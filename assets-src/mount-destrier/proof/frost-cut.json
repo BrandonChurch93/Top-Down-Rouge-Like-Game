@@ -1,0 +1,348 @@
+{
+ "note": "MADE BY assets-src/rider/build-rig.py (assets-src/mount-destrier/frostcut.py). MEASURED on the cut frames: per key the middle of the dark paint of the eye and of the nostril on the horse key, the middle of the open hole of the frost frame (in the key's px), how far the two lie apart, and how many pixels of the frame laid over the key and its edge differ by more than seamLevels of 255 from the horse and frost under their one edge. changedOutsideTheFrame: pixels of that picture which differ from the key under its own edge and lie outside the frame.",
+ "holeWithinPx": 1.5,
+ "seamLevels": 3,
+ "ranks": {
+  "1": {
+   "take": "original/t2_frost.png",
+   "takeSha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33",
+   "keys": {
+    "gallop-1": {
+     "eye": [
+      308.72,
+      57.55
+     ],
+     "nostril": [
+      334.9,
+      96.43
+     ],
+     "hole": [
+      334.98,
+      96.49
+     ],
+     "holePx": 49,
+     "holeFromNostrilPx": 0.097,
+     "takePxAKeyPx": 6.6252,
+     "turnDeg": 2.57,
+     "frostBoxKeyPx": [
+      310,
+      62,
+      352,
+      118
+     ],
+     "frame": [
+      50,
+      64
+     ],
+     "framePixels": 1394,
+     "changedOutsideTheFrame": 0,
+     "horsesEdgeKept": 22,
+     "seamPixels": 0,
+     "seamWorstLevels": 0.6
+    },
+    "gallop-2": {
+     "eye": [
+      304.93,
+      55.65
+     ],
+     "nostril": [
+      329.81,
+      93.86
+     ],
+     "hole": [
+      329.85,
+      93.69
+     ],
+     "holePx": 52,
+     "holeFromNostrilPx": 0.175,
+     "takePxAKeyPx": 6.8114,
+     "turnDeg": 3.46,
+     "frostBoxKeyPx": [
+      306,
+      61,
+      347,
+      115
+     ],
+     "frame": [
+      49,
+      62
+     ],
+     "framePixels": 1328,
+     "changedOutsideTheFrame": 0,
+     "horsesEdgeKept": 12,
+     "seamPixels": 0,
+     "seamWorstLevels": 0.58
+    },
+    "gallop-3": {
+     "eye": [
+      393.98,
+      52.91
+     ],
+     "nostril": [
+      419.66,
+      90.06
+     ],
+     "hole": [
+      419.51,
+      90.16
+     ],
+     "holePx": 45,
+     "holeFromNostrilPx": 0.176,
+     "takePxAKeyPx": 6.877,
+     "turnDeg": 1.87,
+     "frostBoxKeyPx": [
+      396,
+      58,
+      437,
+      111
+     ],
+     "frame": [
+      49,
+      61
+     ],
+     "framePixels": 1276,
+     "changedOutsideTheFrame": 0,
+     "horsesEdgeKept": 19,
+     "seamPixels": 0,
+     "seamWorstLevels": 0.5
+    },
+    "gallop-4": {
+     "eye": [
+      365.24,
+      56.54
+     ],
+     "nostril": [
+      391.78,
+      96.76
+     ],
+     "hole": [
+      391.72,
+      96.61
+     ],
+     "holePx": 57,
+     "holeFromNostrilPx": 0.157,
+     "takePxAKeyPx": 6.4454,
+     "turnDeg": 3.1,
+     "frostBoxKeyPx": [
+      367,
+      62,
+      410,
+      119
+     ],
+     "frame": [
+      51,
+      65
+     ],
+     "framePixels": 1497,
+     "changedOutsideTheFrame": 0,
+     "horsesEdgeKept": 25,
+     "seamPixels": 0,
+     "seamWorstLevels": 0.99
+    },
+    "gallop-5": {
+     "eye": [
+      332.18,
+      51.9
+     ],
+     "nostril": [
+      361.6,
+      91.08
+     ],
+     "hole": [
+      361.59,
+      90.76
+     ],
+     "holePx": 54,
+     "holeFromNostrilPx": 0.324,
+     "takePxAKeyPx": 6.3383,
+     "turnDeg": -0.37,
+     "frostBoxKeyPx": [
+      336,
+      56,
+      380,
+      114
+     ],
+     "frame": [
+      52,
+      66
+     ],
+     "framePixels": 1542,
+     "changedOutsideTheFrame": 0,
+     "horsesEdgeKept": 18,
+     "seamPixels": 0,
+     "seamWorstLevels": 1.19
+    },
+    "gallop-6": {
+     "eye": [
+      304.29,
+      52.64
+     ],
+     "nostril": [
+      333.01,
+      91.39
+     ],
+     "hole": [
+      333.02,
+      91.42
+     ],
+     "holePx": 55,
+     "holeFromNostrilPx": 0.026,
+     "takePxAKeyPx": 6.4377,
+     "turnDeg": -0.02,
+     "frostBoxKeyPx": [
+      308,
+      57,
+      351,
+      114
+     ],
+     "frame": [
+      51,
+      65
+     ],
+     "framePixels": 1478,
+     "changedOutsideTheFrame": 0,
+     "horsesEdgeKept": 17,
+     "seamPixels": 1,
+     "seamWorstLevels": 13.35
+    },
+    "halt-1": {
+     "eye": [
+      297.98,
+      64.03
+     ],
+     "nostril": [
+      326.85,
+      103.38
+     ],
+     "hole": [
+      326.93,
+      103.38
+     ],
+     "holePx": 55,
+     "holeFromNostrilPx": 0.074,
+     "takePxAKeyPx": 6.3635,
+     "turnDeg": 0.25,
+     "frostBoxKeyPx": [
+      301,
+      69,
+      345,
+      126
+     ],
+     "frame": [
+      52,
+      65
+     ],
+     "framePixels": 1501,
+     "changedOutsideTheFrame": 0,
+     "horsesEdgeKept": 8,
+     "seamPixels": 0,
+     "seamWorstLevels": 0.82
+    },
+    "halt-2": {
+     "eye": [
+      309.01,
+      60.85
+     ],
+     "nostril": [
+      328.7,
+      101.34
+     ],
+     "hole": [
+      328.69,
+      101.08
+     ],
+     "holePx": 48,
+     "holeFromNostrilPx": 0.259,
+     "takePxAKeyPx": 6.8973,
+     "turnDeg": 10.6,
+     "frostBoxKeyPx": [
+      306,
+      68,
+      347,
+      122
+     ],
+     "frame": [
+      49,
+      62
+     ],
+     "framePixels": 1312,
+     "changedOutsideTheFrame": 0,
+     "horsesEdgeKept": 7,
+     "seamPixels": 0,
+     "seamWorstLevels": 0.59
+    },
+    "rear-1": {
+     "eye": [
+      232.1,
+      36.0
+     ],
+     "nostril": [
+      281.08,
+      54.24
+     ],
+     "hole": [
+      281.0,
+      54.22
+     ],
+     "holePx": 63,
+     "holeFromNostrilPx": 0.085,
+     "takePxAKeyPx": 5.9413,
+     "turnDeg": -33.05,
+     "frostBoxKeyPx": [
+      252,
+      25,
+      299,
+      78
+     ],
+     "frame": [
+      56,
+      63
+     ],
+     "framePixels": 1768,
+     "changedOutsideTheFrame": 0,
+     "horsesEdgeKept": 13,
+     "seamPixels": 0,
+     "seamWorstLevels": 0.76
+    },
+    "rear-2": {
+     "eye": [
+      139.9,
+      25.01
+     ],
+     "nostril": [
+      188.12,
+      22.16
+     ],
+     "hole": [
+      188.04,
+      22.04
+     ],
+     "holePx": 55,
+     "holeFromNostrilPx": 0.144,
+     "takePxAKeyPx": 6.4292,
+     "turnDeg": -56.86,
+     "frostBoxKeyPx": [
+      154,
+      1,
+      208,
+      46
+     ],
+     "frame": [
+      63,
+      54
+     ],
+     "framePixels": 1568,
+     "changedOutsideTheFrame": 0,
+     "horsesEdgeKept": 13,
+     "seamPixels": 2,
+     "seamWorstLevels": 8.79
+    }
+   }
+  }
+ },
+ "madeFrom": {
+  "what": "the horse keys, their edges and the frost frames, each path with its sha256, a line a file, sorted",
+  "files": 40,
+  "sha256": "e156e98eb405b452638e8c6e4fb522d747be05f85f5c3a40271e0daec50dbe75"
+ }
+}
