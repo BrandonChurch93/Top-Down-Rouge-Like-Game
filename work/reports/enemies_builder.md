@@ -1,5 +1,481 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 4:51 PM MT. ENEMIES 24: landRuleMet; a solid bars a rule's site; a box of no length is its middle; the Cut-in's gates and depth and the delayed body, tested; the lines of BUILD-32B
+
+On ENEMIES 23 (e209752d). MANIFEST NOT MOVED. Merged in, with its own merge commit: LAND RULES 7-8 rev 9
+540acfa4 (origin/agent/land-rules-78). NOT in it: the land rules' rev 10 4ceeeeec (mailed to me at 4:19 PM MT,
+after the whole run below had begun) and ELITES 17. Code rev 7355d12f. Files of mine that changed:
+`src/sim/director/rule-met.ts` (new), `src/sim/director/index.ts`, `src/sim/enemies/landrule.ts`,
+`src/sim/enemies/hand.ts`, `src/sim/enemies/index.ts` (comments at the two other readers of a hazard's
+effect), `src/sim/enemies/bodies.ts` (`depthOf` exported); tests `tests/sim/director/rule-met.test.ts` (new),
+`tests/sim/enemies/site-solid.test.ts` (new), `tests/sim/enemies/cut-in-when.test.ts` (new), and new tests in
+`box.test.ts`, `land-frame.test.ts`, `wayout.test.ts`.
+
+### What it holds
+
+1. `landRuleMet { land }`, once a run (the contract's event; BUILD-30). The director says it on the first tick
+   on which it sees a hazard of the land's rule that acts: one that carries `own.rule` and is no rest
+   (`own.rest`), no claim (`own.claim`) and not spent. `state.director.own.ruleMet` is absent before and
+   `true` after. PICK (director/index.ts): the director's step stands before the enemies' move in a tick, so
+   the event is said on the tick after the rule's first hazard; it is said on a held clock too. It moves the
+   hash of a ride from the tick a rule first acts; the stored rides are LA1.1, where no rule acts, and the
+   replay tests of the whole run are green.
+2. A hazard with effect `solid`, in its tell or live, bars a new rule's site whoever laid it and whether or
+   not it carries `own.rule` (the lead, 11:34 AM MT; `siteFree`, landrule.ts). The ridge is today's only maker
+   of `solid` and was barred by its `own.rule` already, so no present ride changes. The two other readers of
+   `Hazard.effect` in my folder say in a comment what they do with `solid` (BUILD-30 (e)).
+3. A box of no length (hx = hy = 0) is its own middle only, in `shapeTouches` (hand.ts) and `disksOf`
+   (landrule.ts), as the rider's reader has it (the lead, 4:12 PM MT). Before: its width up and down the
+   screen. `land-frame.test.ts` held the old reading in two lines; they now hold the new one.
+4. `depthOf` (bodies.ts) is exported; the Cut-in's depth is read from `deep_L` and a test holds it there.
+5. Tests of what was built before: the Cut-in's two gates; a delayed body's pursuit; the Fan Shot's whole fan.
+
+### MEASURED
+
+- Scratch e65e508f = trial/t34 5e001e6f + 7355d12f (parents in that order; never pushed), niced, alone, 4:18
+  to 4:37 PM MT: `npm test` EXIT 0; 714 files passed; 10,899 tests passed, 1 expected fail, 47 skipped, 13
+  todo, 0 failed; 1,125.94 s. `npm run build` EXIT 0. tsc exit 0 on the scratch before the run.
+- On 7355d12f: tsc exit 0; the quick list (tests/sim/enemies, tests/sim/director, tests/engine-math.test.ts,
+  tests/no-clock.test.ts, tests/data/land-rule-targets.test.ts, tests/sound/pairing.test.ts) 106 files passed,
+  1,651 tests passed, 0 failed, 129.30 s.
+- landRuleMet, printed by its test on the real enemies, the first minute of each land's first level: LA1 none;
+  LA2 tick 336; LA3 none; LA4 none; LA5 none; LA6 none; LA7 none; LA8 tick 80.
+- Rule-offs, each a line taken out or turned and the tests run, the tree left as it was. landRuleMet, 8 red of
+  8: said every tick; `own.ruleMet` not kept; a rest counted; a claim counted; a spent one counted; no rule's
+  name asked; the level put for the land; not said on a held clock. The solid site, 6 red of 6: the line
+  dropped; the enemies' own only; tell only; live only; spent too; any effect. (Run on the commit that holds
+  the two, before rev 9 was merged in.) The Cut-in, 4 red of 5: depth taken as the width; depth read from
+  `wide_L`; the half gate off; the lane gate off (the last two red in build26.test.ts). The fifth, the half
+  gate off, stays green in cut-in-when.test.ts alone: behind the wall the lane gate holds the body too. Each
+  gate has its own red control in build26.test.ts.
+- The box of no length: its two tests were red before the mend (box.test.ts `expected true to be false`;
+  land-frame.test.ts `expected false to be true`) and green after. box.test.ts holds `shapeTouches` and the
+  rider's `boxTouchesRider` to one answer at every point of a grid, for the box of no length and for a lane.
+- Does a caller hand such a box in a ride: MEASURED on 7355d12f with a throw put where
+  each of the two reads such a box (a throwaway, never committed): the stored rides' tests
+  (tests/sim/loop/replay.test.ts, tests/bots/replays.test.ts, tests/capture/replay.test.ts), the bed's rides
+  (run-every-tick, run-scripted, run-away) and all of tests/sim/enemies and tests/sim/director: 108 files,
+  1,711 tests passed, 13 skipped, 2 failed, and the 2 are the two tests above that hand one on purpose. So no
+  caller hands one in those rides, and no stored ride moves (the replay tests are green in the whole run
+  too). STATED, read in the code: the one maker of a box in a hazard is the boss's lunge mark
+  (src/sim/boss/index.ts l.1398), whose length is its card's travel.
+- NOT MEASURED: no rule-off was run for the two new tests of wayout.test.ts (they test what was built; they
+  are no mend).
+
+### BUILD-32B, the lines owed (the mail holds them in short)
+
+1 (h), item 18, the two other gates of the Cut-in's When (ENEMIES-behaviours.md l.129).
+- "If the intercept would cross a blocked surface, wait and use the next sampled location": BUILT. MEASURED:
+  build26.test.ts `no first cut while a solid lies on the way to the intercept; it begins when the way is
+  clear`, green in the quick list; red with the lane gate off.
+- "If a wall blocks that half, keep chasing without a tell until the lane opens": BUILT, as what follows from
+  the two conditions of a start (on its half, and the lane to the intercept free); meanwhile the body walks
+  toward its side point (`flanker_side_offset_L`) round the wall. MEASURED: cut-in-when.test.ts, a wall on the
+  assigned half: 264 ticks walked, 0 tells, 0 marks; the wall gone, it comes onto its half and tells; a
+  control with no wall tells. The pick stands: "on its half" is read as "on its side of the line at all".
+- The mend: the depth is read from `deep_L` (`depthOf`); the test is red when it is read from the width or
+  from `wide_L`. MEASURED.
+
+2 (f), 5d, M9's 23. The six regulars' cards (MEASURED by a scratch over the data: the list names a mark and
+the regular's line says none): Hook, Swarmer; Cut-in, Pack Flanker; Shield Shove, Heavy Shieldbearer; Single
+Bolt, Skirmisher; Shell Snap, Splitter; Back Kick, Plunderer. By M9's words (kit/07-QUALITY-BAR.md l.41): "a
+card with `attack.<card>.ground_mark_for_regular` set to `none` lays none", and its proof "the count of cards
+with a mark and without, each equal to the plan's": the list (pipeline/GROUND-MARKS.tsv) counts the six among
+the cards with a mark, the mark being an elite's, a giant's, a boss's or a lord's; played as a regular each
+lays none. The 23 was ENEMIES 10's count (17 + 6). The line today: "with a ground mark 27 (the list's 27; 21
+laid it before the hit, 6 are a regular's card that lays none), without 10 (the list's 10); 37 cards played, 0
+not built".
+
+4 (b), D.1.
+- What a delayed body does meanwhile (l.38). It stays in its move: it steers as its role does, holds no place,
+  notes no claim and lays nothing; it asks again one `route_probe_step_s` after its own last asking. MEASURED
+  (wayout.test.ts, new): two Boar Raiders, the second set down a tick after the first was refused: the first
+  asked at ticks 25, 31, ... 73, the second at 51, 57, ... 75, each 6 ticks after its own last; told as delayed
+  once each; ticks walked while held 44 and 25. STATED, read in the code and not tested: two bodies refused on
+  ONE tick ask again on one tick; no stagger is built between them. `StartGap` then spaces their starts when
+  the way opens (0.25 s between starts of one behaviour).
+- A card with an answer of its own plays it (l.254). MEASURED (wayout.test.ts, new): the elite Skirmisher's
+  Fan Shot asks for its three rays in one asking; refused three times it lays no ray and enters no wind-up; on
+  the tick a way out is given all three rise together. The other cards' own answers were tested before and are
+  green in the quick list: the Crossing Pair's second cut and the Turnback Ram's and Echo Dive's return are
+  given up (l.141, l.216); Erupt and Double Break give the harmless emergence; the Toad lays no pool (l.266);
+  the Crow Sweep waits where it formed. A given-up one is told as `cancelled`; one that waits, as `delayed`.
+- The 6 starts of seed 20261203 (MEASURED 8:50 AM MT on c7e0aeed, ENEMIES 10's report): 88 calls of the way
+  out = 83 starts + 5 askings again of a held start. Of the 83: begun 82, cancelled 0, held 1 at the end. The
+  three delayed each asked for a sector while the giant's fight ran; two began 22 and 21 ticks after their first
+  refusal; the third was refused 3 ticks before the rider died and the ride ended with it held. So 88 - 82 =
+  5 askings again, which are no starts, and 1 start held at the rider's death.
+- The measure of LR471 (14) point 7, per level. MEASURED on 7355d12f, a throwaway on no branch: the every-tick
+  rider of the bed, seed 20261202, the real modules, 16 levels, each ridden to its end or to twice its length.
+  The rider's own tallies (`wayOutCounts`) and my `wayHeld`. `cancelled` holds the starts given up and the
+  later warnings given up; a swap (a harmless emergence, a neutral splash) is told as `cancelled`: no tally of
+  swaps apart exists (the contract's `tellWayOut` has no word for it; A's to add if it is wanted).
+
+  | Level | Ticks ridden | End | Asked | Begun | Cancelled | Held at end | Delayed |
+  |---|---|---|---|---|---|---|---|
+  | LA1.1 | 33,227 | death | 109 | 109 | 0 | 0 | 0 |
+  | LA1.10 | 21,618 | death | 47 | 47 | 0 | 0 | 0 |
+  | LA2.1 | 51,403 | death | 206 | 206 | 0 | 0 | 0 |
+  | LA2.5 | 9,686 | death | 61 | 42 | 19 | 0 | 21 |
+  | LA3.1 | 34,931 | death | 95 | 92 | 3 | 0 | 4 |
+  | LA3.5 | 12,365 | death | 90 | 87 | 3 | 0 | 4 |
+  | LA4.1 | 72,000 | the cap of twice its length | 78 | 78 | 0 | 0 | 0 |
+  | LA4.5 | 6,338 | death | 30 | 30 | 0 | 0 | 0 |
+  | LA5.1 | 37,032 | death | 340 | 333 | 7 | 0 | 8 |
+  | LA5.5 | 5,555 | death | 25 | 25 | 0 | 0 | 1 |
+  | LA6.1 | 39,968 | death | 493 | 493 | 0 | 0 | 0 |
+  | LA6.5 | 4,696 | death | 35 | 30 | 5 | 0 | 5 |
+  | LA7.1 | 32,921 | death | 181 | 181 | 0 | 0 | 0 |
+  | LA7.5 | 3,820 | death | 29 | 27 | 2 | 0 | 2 |
+  | LA8.1 | 41,469 | death | 227 | 224 | 3 | 0 | 3 |
+  | LA8.10 | 18,378 | death | 55 | 55 | 0 | 0 | 1 |
+  | Sum | | | 2,101 | 2,059 | 42 | 0 | 49 |
+
+  Delayed 49 of 2,101 starts (2.3 percent); cancelled 42 (2.0 percent); begun with no way out 0 in every ride.
+  The most: LA2.5, 21 delayed and 19 cancelled of 61. UNKNOWN: the other 64 levels and the second seed (a ride
+  takes 3 to 90 s here; all 80 need more than an hour of this machine alone).
+
+The lead's line of 4:19 PM MT, minutePlan and the land rules' carriers (O762).
+- (1) The plan has the lines; the build does not read them. ENEMIES-behaviours.md l.643 "This section owns
+  eligible roles and slot order below"; l.645 "Each plus sign adds a slot in left-to-right order. Within a
+  slot, try alternatives left-to-right, preferring roles not scheduled in the previous active block ...
+  Exclude roles without a local roster body, roles not yet taught and a role already chosen earlier in the
+  row"; l.647 "Resolve the ordered role slots before choosing the matching balance profile"; the rows l.652 to
+  l.664. `minutePlan` (plan-of-level.ts l.104 to l.110) is a PICK made for LA1.1 (the map's O3): the slots are
+  the level's taught roles in roster order, the rows are not read. It is right for LA1.1 alone, where every
+  row falls back to Swarmer and Pack Flanker.
+- (2) MEASURED by a throwaway on no branch, on 7355d12f, `minutePlan` for lands 1 to 8, levels 4 to 10 (10
+  minutes on levels 4 to 9, 15 on level 10). LA1 has no rule. Minutes in which the carrier is named:
+
+  | Land | Level 1's carrier (role, roster place) | Level 2's carrier | Level 3's carrier |
+  |---|---|---|---|
+  | LA2 | Briar Thrall (Swarmer, 1): 10 of 10; 15 of 15 | Thorn Archer (Skirmisher, 4): 0 of 10; 1 of 15 | Bramble Pod (Splitter, 6): 0; 0 |
+  | LA3 | Marsh Leech (Pack Flanker, 2): 7 to 9 of 10; 14 of 15 | Venom Toad (Skirmisher, 4): 0 of 10; 1 of 15 | Bloat Corpse (Sapper, 5): 0; 0 |
+  | LA4 | Jackal Raider (Pack Flanker, 2): 7 to 9 of 10; 14 of 15 | Sandstone Golem (Heavy, 3): 3 of 10; 4 of 15 | Dune Scorpion (Charger, 6): 0; 0 |
+  | LA5 | Snow Stalker (Pack Flanker, 2): 7 to 9 of 10; 14 of 15 | Rime Javelineer (Skirmisher, 4): 0 of 10; 1 of 15 | Shatter Wisp (Sapper, 5): 0; 0 |
+  | LA6 | Hellhound (Pack Flanker, 2): 7 to 9 of 10; 14 of 15 | Obsidian Knight (Heavy, 3): 3 of 10; 4 of 15 | Iron Juggernaut (Charger, 6): 0; 0 |
+  | LA7 | Gloam Hound (Pack Flanker, 2): 7 to 9 of 10; 14 of 15 | Will-o'-Wisp (Skirmisher, 4): 0 of 10; 1 of 15 | Glamour Changeling (Splitter, 6): 0; 0 |
+  | LA8 | Marble Acolyte (Swarmer, 1): 10 of 10; 15 of 15 | Choir Cantor (Skirmisher, 4): 0 of 10; 1 of 15 | Dawn Lancer (Charger, 6): 0; 0 |
+
+  Shares where named. A Swarmer: Solo 100, Lesson 40, Pursuit 60, Mix3 55, Rebuild 75, Peak3 45, PeakPair 55,
+  Cap4 40 percent. A Pack Flanker: Lesson 60 (in the minutes a lesson has nothing new), Pursuit 40, Mix3 25,
+  Rebuild 25, Peak3 30, PeakPair 45, Cap4 25. A Heavy in third place: Mix3 20, Peak3 25, Cap4 20. A Skirmisher
+  in fourth place: Cap4 15, the last minute of level 10 alone. A role in fifth place or later: never, on any
+  land, on levels 4 to 10. The Pack Flanker's 7, 8, 9 of 10 are levels 4, 5 to 6, 7 to 9. This agrees with
+  the land rules' agent's measure on LA8 and shows it on all seven lands with a rule.
+- (3) My pick, since the plan is not silent: build the rows. Each minute's slots are resolved from its row by
+  l.645 (a slot a plus sign; alternatives left to right, a role not in the last block first; no untaught
+  role, none without a local body, none chosen earlier in the row; no support twice running; an empty required
+  slot takes an unused Pack Flanker, then Swarmer; an optional one may stay empty), then the profile by
+  BALANCE.md l.220. It needs the rows as data (a view of the data agent's: a row's slots, each with its
+  alternatives and whether it is optional), and it moves every ride past minute 2 on every level but LA1.1.
+  STATED, a reading and not built: by the rows a Skirmisher is offered at 3:00, 4:00 (optional) and 8:00
+  (optional), and a Charger at 6:00 and 9:00, so the Cantor and the Lancer would be named on LA8.4 to LA8.9.
+  Nothing is built for it until the lead says.
+
+### PICKS
+
+114 lines of 21 files (src/sim/enemies and src/sim/director without the elites' folder and the land rules'
+files). New in this rev: 1, in src/sim/director/index.ts (landRuleMet is said on the tick after the rule's
+first hazard, and on a held clock too).
+
+### NOT DONE
+
+- O750: `crowd_land_mult` and `lord_crowd_land_mult` are read by no line of the director (`budgetAt`,
+  plan-of-level.ts). Next rev, with a red test; it moves every ride of lands 4 to 8 (the land rules' agent's
+  rides on LA8 among them).
+- O771, the lords' agent's line: a rule's hazard that another hand spends after the enemies' move leaves the
+  list in the clean-up with no call of its rule. To weigh: a call of the LandRule in the clean-up before the
+  spent leave.
+- The land rules' rev 10 is not merged in.
+- The older list: `postOf` to `e.post` when R73 is on main; the waiting guard's flip if ruled; `Hand.settle?`
+  for the elites; form 'child'; helperRemoved; eliteArrived.veteran; the root and push in the travel of Dive,
+  Crow Sweep, Erupt; a ride with two lesson beats; Briar Snags by `landRuleAttackNumber`; "no contact
+  double-count with the leech" (l.553); the Toad's ring "clipped against solid terrain" (l.266); "when the safe
+  gap remains" (l.242); a ridge rising on a body or a shot inside it.
+- The way-out measure for the other 64 levels.
+
+## Dec 3, 2026, 4:04 PM MT. ENEMIES 23: the director's budget of the Formation's files (BUILD-34 point 1, BUILD-35, O711); the folder's rides name their limit; a withdrawn elite and the warning, measured: no fault
+
+On ENEMIES 22 (6ec49aba), with origin/main f7c9f80a (t33d landed) merged in (9d0d2247). MANIFEST MOVED, by the
+merge of DV26 alone. Merged in, each with its own merge commit:
+LAND RULES 7-8 rev 6 68de3c38, rev 7 067bd0de, rev 8 e68685c7 (origin/agent/land-rules-78; rev 8 is the land
+rules' agent's mend of its own share test for the budget); DV26 48488ac6 and its report b2ff0f35
+(origin/agent/data-views). Code b49fe855 (the budget), 20e5f2f9 (the limits), 25a765c7 (the elite's test). Files
+of mine:
+`src/sim/director/file-budget.ts` (new), `src/sim/director/index.ts`, `tests/sim/director/file-budget.test.ts`
+(new), `tests/sim/director/driver.ts` and the limit named in `events`, `first-minute`, `lesson`, `part`,
+`sweep`, `file-budget` of tests/sim/director; `tests/sim/director/warning-return.test.ts` (new).
+
+### The budget, as ordered (the lead's mails of 2:23, 2:26 and 2:35 PM MT)
+
+- On the row's levels alone (`views.landRuleTargets.levels`, 4 to 10) and only on a level whose roster holds
+  the file's body: a place for one file opens every 60 s divided by the row's upper number of starts
+  (`landRuleTarget('Geometric Formation').starts[0].max`), on the wave clock; so a held clock opens none.
+- An arrival of the body asks for a file only while a place is open; with none open it is an ordinary
+  arrival and no request (`state.director.own.files` stays the count of requests, the land rules' agent's
+  need).
+- A place asked for is held from the request until the rule answers; no second arrival asks on it. A file
+  that entered keeps it taken; a fallback frees it on the tick the answer is read, and is counted.
+- The places that wait never number more than the rule's own cap of the level
+  (`settingNumber(landRuleTarget(...).cap)`, the name read from the row); an opening that finds the cap
+  full is dropped and counted, the pace kept.
+- Nothing is rolled. The rule's cap and its releases are not touched; the director imports nothing of the
+  enemies' folder and reads the answer in the state alone.
+- The book: `state.director.own.fileBook` = { open, nextAt, held [{id, at}], opened, dropped, asked,
+  entered, fellBack }; absent on every level the row does not hold for.
+
+**How the answer is read** (each tick, in the director's step, before the enemies move): entered when a
+hazard that is not spent carries `own.rule` = the rule's name and `own.file` = the file's number; fallen
+back when a body of the file was in view through one whole move of the enemies and no such hazard stands,
+or when no body of the file is left. READ by the land rules' agent (3:11 PM MT, on b49fe855): "No NO from
+me"; the bracket is the rule's only hazard with `own.file`, and it rises in the rule's first tick after a
+marching body's first tick in view, so the reading is a true NO. Its two points checked: (a) READ:
+`src/sim/loop/sim.ts` l.346 to l.348 steps the director and the enemies on every tick alike, and the
+enemies' move has no return before the rules' tick; (b) a body set back to the edge makes a held file wait
+longer, no wrong answer.
+
+**PICKS** (3 new, marked in `src/sim/director/file-budget.ts`)
+- The first place opens on the first tick of the waves (the order names the pace, not the first), so the
+  level's first Acolyte may come in a file as before. To undo: `nextAt` one pace later.
+- A place asked for and not answered yet counts with the open ones under the cap ("the cap is what the
+  rule can take at once"). To undo: `book.open < cap`.
+- The rule's private note of a march is not read: a file refused at its birth is read as fallen back when
+  its first body comes into view, not on the tick after its birth.
+
+**Tests** `tests/sim/director/file-budget.test.ts` (19)
+- The row: the upper number of starts and the levels as the plan's own file writes them, against the data's
+  names; the rule's name is the card's and the rule's own.
+- The places as pure parts: one each pace; never more waiting than the cap; a held place is no open place.
+- The answer read in the state, the rule's side a double: held from the request with no second request;
+  entered by the bracket; a fallback frees the place on the tick it is read; a file gone unseen fell back.
+- THE LAWS, on a ride of a minute on the row's first level, the rule's side a double that answers yes, no,
+  by turns, or lets every file leave unseen (4 x 2 tests): over any stretch no more brackets than the
+  places that waited at its start plus those opened in it (BUILD-35's bound, checked over every stretch
+  by a running maximum); with a body of the kind arriving in every second, no stretch of the plan's
+  drought (`views.landRuleTargets.review.droughtS`) passes without a request.
+- The levels: a level under the row's has no book and every arrival of the kind asks (more requests than
+  the budget would let); each level of the row keeps a book from the waves' first tick.
+- The real rule (`src/sim/enemies/formation.ts`) on LA8.4: the files the director counts as entered are
+  the files whose bracket the rule raised, each of them. Printed: "asked 3, entered 3, fell back 0".
+
+**Red controls** (MEASURED on the budget's code, `/tmp/mut26.py`, the tree left as it was): 14 red of 14:
+every arrival asks; the cap doubled; a fallback that frees nothing; the in-view clause dropped; every level
+budgeted; the pace doubled; a request that takes no place; an entered file that frees its place; the
+request not written; the answers never read; the answer read a move early; a spent bracket read; the
+bracket by the file's number alone; by the rule's name alone.
+
+**"A level of 1 to 3 is as before to the last hash"**: MEASURED by a scratch test (not kept) in two trees,
+the same ride of 45 s (2,700 ticks) with the real enemies: the tree before the budget (7a0af82e) and with
+it gave the same `sim.hash()` on LA8.1 (15d9d4db2c45f13b), LA8.2 (2ec525f5025f4fd0), LA8.3
+(e469e594f37eebf4), and on LA1.5 and LA7.9 (lands with no file); LA8.4 differed, as it must (4ac682c3...
+before, fcd7f713... after).
+
+**What the measure of BUILD-34 1 (g) will meet** (the land rules' agent's to measure; MEASURED here on a
+standing stub rider only): LA8.4, LA8.7 and LA8.10, 120 s each: 16 files asked, 16 entered, 16 brackets, 17
+places opened: 8 a minute. With every file entering, the share entered stands at 100% in that bed, above
+the row's 65 to 85%; a fallback opens its place at once, so where the rule refuses, the requests go on
+past the pace (the "no" ride of the test).
+
+### The rides' limit (the lead's order of 2:59 PM MT)
+
+`tests/sim/director/sweep.test.ts`, 'a level with no flock runs its stampede as before': since ENEMIES 21
+it is one ride in three tests (O696); each now names `RIDE_LIMIT_MS` (60,000 ms, `tests/sim/director/driver.ts`).
+MEASURED, the three parts: inside a whole run alone on the machine (fe8c31d2) 990, 1,197 and 1,828 ms;
+inside a whole run with other work of mine beside it (3a263ae7) 876, 1,119 and 1,863 ms; alone: 744, 839 and 1,509 ms.
+**Whether any other test of tests/sim/director rides as long with no named limit**: YES, before this rev;
+each is given the same limit here. By their time inside the two whole runs (first alone, second loaded):
+- `events.test.ts`: the first stampede warns 1,714 / 4,248 ms; three quarters of the way 995 / 1,415; half
+  the way 866 / 972; comes back through the edge 482 / 1,478.
+- `first-minute.test.ts`: each of the 80 levels' first minute, the longest 2,137 / 2,991 ms; on for half as
+  long 1,459 / 1,859; the rest 1,746 / 1,899; until a body of a hand 1,315 / 1,343.
+- `lesson.test.ts`: 1,171 / 1,726; 1,147 / 1,539; 1,096 / 1,410. `part.test.ts`: 1,350 / 1,911.
+- `sweep.test.ts`, two more: forms a flock 1,315 / 1,823; marks the flock's lane 1,237 / 1,438.
+Tests of the folder that already named a limit: `caps` (19,912 / 35,452 and 15,620 / 28,009 ms, limit
+300,000), `run` (5,758 / 5,167, limit 120,000; two of 600,000), `events` (two of 600,000), `solids` (two of
+120,000). No other test of the folder took 700 ms inside either whole run.
+
+### A withdrawn elite and the giant's warning (the lead's line of 3:30 PM MT, STATED by the screens' agent)
+
+The line: `returnAt` stands at 0 before the first fight, a held elite returns when `tick >= returnAt`, and the
+step's early return holds only while the clock is held or a warning is due; so a withdrawn elite could come
+back inside the warning, against ENEMIES-bosses.md l.71. **NOT A FAULT, MEASURED on main f7c9f80a + mine
+(9d0d2247), on the real modules.** The reading of the code is right as far as it goes: the director's own bar
+(`returnAt`) does not hold through a warning. What holds is the clock: the boss module sets
+`state.clock.held = 'warning'` on the warning's first tick, in the call that withdraws the elites
+(src/sim/boss/index.ts, `warning`; src/sim/boss/lords/frame.ts for a lord), then 'fight', and 'none' only as
+it calls `director.resume` at a middle boss's death; no other line of src/ writes that key. So the step
+returns early on every tick between.
+- The test `tests/sim/director/warning-return.test.ts` (3, each names `RIDE_LIMIT_MS`): the every-tick rider
+  of tests/sim/integration/bed.ts on `buildModules()`, to the first elite on the field; the warning falls
+  due as the loop marks it (`state.due.bossWarning`); for each fight of the first ride's level (the Giant
+  Boar Raider, the Siege-Breaker Ogre): the elite withdraws on the warning's first tick; through the 180
+  ticks to the ring's lock and a second of the fight after it, no eliteReturned and no eliteArrived, the
+  held list keeps its one, the clock is 'warning' then 'fight'. Alone: 3,787, 3,874 and 3,485 ms.
+- The control, in the same file: the clock handed back by hand on the warning's second tick, and the elite is
+  back on the next step (eliteReturned). So the watch sees a return where there is one, and the hold is the
+  clock's alone: a boss module that did not hold the clock would let him back.
+- MEASURED wider by a scratch test (not kept), the tenth level of each of the eight lands, each of its three
+  fights (24 warnings: 16 of a middle boss and 8 of a lord): back 0 in every one, the clock 'warning' then
+  'fight' in every one.
+- A FINDING beside it, for the lords' agent, not mine to mend: MEASURED on LA1.10 and LA4.10 (the same ride, the lord's
+  warning made due over a living elite): the elite stays on the field for the warning's first 60 ticks and
+  withdraws on tick +60, with fieldCleared (src/sim/boss/lords/frame.ts calls `withdrawElites` inside its
+  `clearField`); at a boss's warning he withdraws on the first tick (tests/sim/boss/elites-t0.test.ts, the
+  manager's ruling of Dec 2, 2026, 11:57 PM MT; ENEMIES-elites.md l.19, "The instant a boss or lord ...
+  warning begins"). Whether the ruling was meant for a lord as well is the lead's to say.
+- A belt of the director's own (a mark set by `withdrawElites` and lifted by `resume`) is NOT built: it adds a
+  key to `state.director.own`, and so moves the hash of every state after a warning and the stored rides.
+  Mine to build on a word.
+
+**MEASURED** (this machine, niced)
+- The scratch for the trial after t34, never pushed: 67506155 = trial/t34 5e001e6f + agent/enemies 25a765c7
+  (its two parents; merged with no conflict), alone of my work, the machine's load 4.3: `npm test` EXIT 0:
+  711 files passed; 10,865 tests passed, 1 expected fail, 47 skipped, 13 todo, 0 failed; 1,098.62 s.
+  `npm run build` EXIT 0. tsc 0.
+- 25a765c7 itself (main f7c9f80a + mine): tsc 0; the quick list (tests/sim/enemies, tests/sim/director,
+  engine-math, no-clock, tests/data/land-rule-targets.test.ts, tests/sound/pairing.test.ts) 103 files passed,
+  1,617 tests passed, 0 failed, 124.23 s; `npm run build` EXIT 0.
+- e0202154 (before main f7c9f80a was merged; the budget and the limits on ENEMIES 22): `npm test` EXIT 1:
+  635 of 636 files passed; 9,682 passed, 2 failed, 1 expected fail, 47 skipped, 14 todo; the 2 are
+  tests/sound/pairing.test.ts, DV25's W076 on a tree without SOUND 12 (STATED by the data agent); green in
+  the quick list above once main brought SOUND 12. Build EXIT 0.
+- The sweep's ride inside the scratch's whole run, the machine loaded by others: 725 and 808 ms (half,
+  three quarters); the file 5,559 ms for its 13 tests.
+- The land rules' agent's measure of the budget (STATED by it, 3:54 PM MT, on 20e5f2f9, 16 rides): the book
+  and its own count agree to the file in 12 of 12 rides; brackets a minute 7.3 to 8.0; entered of requests
+  83.8 to 91.6% (the row says 65 to 85%); the longest stretch without a BRACKET while Acolytes arrived 30.6,
+  47.0 and 43.4 s on the new build. The law built here is of REQUESTS (the lead's 2:26 PM words), which a
+  fallback answers with no bracket; a bound on brackets is not built.
+
+**PICKS**: 113 lines of 21 files of mine at 25a765c7 (ENEMIES 22: 110 of 20); the 3 new are in `src/sim/director/file-budget.ts`.
+
+**NOT DONE**: LAND RULES 7-8 rev 9 540acfa4 is not merged here (rev 8 e68685c7 is); `landRuleMet` (written,
+not measured, not in this rev); the site barred by a `solid` hazard (the lead's 11:34 AM ruling; written, not
+measured, not in this rev); then ENEMIES 21's list.
+
+## Dec 3, 2026, 3:16 PM MT. ENEMIES 22: the tell's zero push by ruling (BUILD-34 point 2, O708); hazardEnded for the Skirmisher's shots (E066)
+
+On ENEMIES 21 (0a752a7f; origin/main 3717e06c, not moved). Code fe8c31d2 (hazardEnded), 3a263ae7 (the tell).
+MANIFEST not moved. Files of 3a263ae7: `src/sim/enemies/index.ts` and `src/sim/enemies/charger.ts` (comments
+alone: the rule was built so since BUILD-26 point 3 and kept in ENEMIES 19), `tests/sim/enemies/tell-planted.test.ts`.
+
+### The tell's zero push (the lead's order of 2:23 PM MT)
+
+**The rule as it stands in the code.** A push moves no regular through the tell and the strike of the moves
+ENEMIES-behaviours.md l.36 names; damage lands (l.28); the recovery keeps the card's push. `planted(e)` of
+`src/sim/enemies/index.ts` answers for the module's own cards, `Hand.planted` for a hand's. The PICK that
+stood on `planted` (l.36 against l.83) is replaced by the ruling's words.
+
+**The moves it covers, by name, with their count** (MEASURED on 3a263ae7, the line the test prints; the
+bodies are the 80 regular bodies of the 8 lands' rosters, each asked on a real body in its tell):
+planted in the tell, 48 bodies of 8 cards: Hook 8; Cut-in 8; Shield Shove 8; Single Bolt 7; Ram 5; Back
+Kick 4; Shell Snap 7; Acid Glob and Puddle 1.
+Of l.36's eight moves, seven are cards of their own in that list (Hook, Shield Shove, Shell Snap, Back
+Kick, Cut-in, Single Bolt, Acid Glob); the eighth, the LA8 Cantor's cardinal bolt, is the Choir Cantor
+playing Single Bolt on a grid axis, and is ridden through its real tell with a push written on every tick:
+neither the feet nor the aim moves. The data names l.36's eight by
+`attackCard('behaviours', card).groundMark.regularNone`; the test reads the list from there, not from a
+typed one.
+
+**Any regular's move whose tell is NOT planted by l.36 and so keeps the push**: 32 bodies of 7 cards: Lit
+Fuse 8; Rally 6; Dive 8; Crow Sweep 1; Raise 4; Erupt 4; Fairy-ring Raise 1. Each takes the class's share
+of the table in its tell (asked of `pushShare` with the stage set to the tell).
+
+**The Ram is neither a close strike nor a shot of l.36 and is planted in its tell** (5 bodies): a PICK,
+marked in `src/sim/enemies/charger.ts`, on its card's own words (l.205 "no turning during the tell"; l.207
+"W3 holds a taut line, no creeping"; l.208 "clipping its rear edge at the locked origin"; l.209, the
+Recovery alone, "class-table push"). To undo: one line, named in the comment.
+
+**QUESTION, with my pick.** Four of the seven cards that keep the push say a planting of their own in the
+tell: Lit Fuse (l.280: "Once armed it stays rooted and targetable"; "W1 plants the keg"), Raise ("W1 plants
+rear heel"), Rally ("W1 staff or banner socket plants"), and Crow Sweep says the opposite ("ordinary push
+if hit before launch"). My pick: they keep the push, since the ruling names l.36's moves alone and a
+planted W1 foot is a drawing (the ruling's own reading of l.83); the Ram stays planted as built.
+
+**Red controls** (MEASURED on 3a263ae7, `/tmp/mut25.py`, the tree left as it was): 4 red of 4: the tell
+taken out of `planted` in index.ts; out of the Plunderer's hand; out of the Splitter's; out of the
+Skirmisher's. The real tells with a push on every tick (Hook, Shield Shove, Cut-in, Ram, Single Bolt, Acid
+Glob, Shell Snap; Back Kick by its set stage) stand in `tests/sim/enemies/build26.test.ts` point 3.
+
+**No test of another owner was edited.** The weapons' agent answered the lead that none of its tests
+expects a regular moved through a tell; it is named this sha for its 17 real rides of LA1.1.
+
+**BUILD-32 1 (f), the ASK** (what is built for a boss's helpers): MEASURED by a scratch ride (not kept) on
+this code: four helpers (form `helper`, Boar Raider) beside the rider held at most 2 places at once with
+LA1's WarningBudget of 2. READ: `openBook` of `src/sim/enemies/index.ts` counts every body of owner
+`enemies` that holds a place, of any form; a helper born through `enemies.spawn` plays its body's regular
+cards by the same code and asks the same place. So a boss's helpers' attacks DO take places of the land's
+ceiling today; the boss's and a giant's own do not (they are not this module's bodies). 1 (e): both picks
+refused in BUILD-31 7 (d) and (e) were mended in ENEMIES 19.
+
+### hazardEnded (code fe8c31d2)
+
+Files: `src/sim/enemies/skirmisher.ts`, `src/sim/enemies/index.ts`, `tests/sim/enemies/hazard-ended.test.ts`.
+
+**What was missing.** The contract's event `hazardEnded` ("a hazard is over: a shot ended, hit or missed
+... The enemies send it for their hazards") was sent by no code of this module. The sound's pairing gives
+it one cue of the enemies: E066, "A shot stops on the ground or a wall" (SOUND.md l.453: "A bolt, javelin,
+glob or bolt of light that missed ends at a wall or at its longest reach"), keyed by the body alone, for
+the eight Skirmisher bodies (`src/data/sound-triggers.json`, E066; `src/sound/signals.ts` l.288). So that
+cue never sounded.
+
+**What is sent now.** One `hazardEnded { attack, hit, id, body }` for each shot of the Skirmisher's hand
+(Single Bolt, Fan Shot, the Toad's glob), on the tick it leaves the list, in its shooter's name (a glob
+that outlived its Toad in the dead Toad's: the shot carries its shooter's body):
+- `hit: false`: the module's move ended it at a wall or a standing ridge, or at its reach.
+- `hit: true`: a step that is not this module's spent it (the rider's `takeHits`, between the enemies'
+  move and their clean-up in a tick), or it went with its cast whose one hit landed (l.257).
+- no event: a shot that went with its shooter (every shot but a Toad's glob, l.269), and a shot the
+  rider's rise cleared (the shot carries the run's rises at its release).
+How the end is known: whose step spent the shot. The move notes the spent shots before anything else
+('other') and at its end ('move'); the clean-up says the word before the spent leave.
+
+**Tests** `tests/sim/enemies/hazard-ended.test.ts` (10): to its reach (a miss, on the tick it leaves); a
+wall (a miss, before the reach's time); spent between two steps (a hit); spent between the move and the
+clean-up (a hit); a fan that misses (each ray a miss) and a fan with one ray landed (each ray a hit); gone
+with its shooter (none); a Toad's glob after its Toad's death (a miss, in the Toad's name); a rise's
+clearing (none); a Toad's pool and marks end with no event; the real loop with the real rider: a bolt on
+the standing knight says a hit, his `riderHit` on the same tick or the one before.
+MEASURED: 7 of the first 9 red before the code (the two "none" tests pass on any code that says nothing);
+the real-loop test caught a first cut that read the rider's hit as a miss (the rider's step stands between
+the move and the clean-up); rule-offs 9 red of 9, the tree left as it was.
+
+**PICKS** (3 new, `src/sim/enemies/skirmisher.ts` at `shotsOver`)
+- The shots of this hand say it and no other hazard of the module does (a Toad's pool that ends would
+  sound a shot stopping, the miss being keyed by the body alone).
+- The rays that go with the one that landed each say a hit, the cast's.
+- A glob the lord's entrance cleared after its Toad was gone (ENEMIES-lords.md l.26) reads as a hit.
+
+**For the second hand**: a shot of a hand of its own says nothing here; E066 pairs the eight Skirmisher
+bodies alone.
+
+**MEASURED** (this machine, niced, one run at a time)
+- fe8c31d2: whole `npm test` EXIT 0: 630 files passed; 9,627 tests passed, 1 expected fail, 47 skipped, 14
+  todo; 1,152.92 s; `npm run build` EXIT 0. Nothing else ran beside it.
+- 3a263ae7 (over fe8c31d2: comments in two files of src and one new test file): tsc 0; `npm run build` EXIT 0;
+  the quick list (tests/sim/enemies, tests/sim/director, tests/engine-math.test.ts, tests/no-clock.test.ts)
+  with tests/sim/weapons/plague_mire.test.ts and tests/world/kit/ui_kit.contrast.test.ts: 98 files passed,
+  1,458 tests passed, 0 failed, 140.15 s, EXIT 0.
+- 3a263ae7, whole `npm test`, NOT GREEN ON THIS MACHINE, said as it fell: the first whole run ended EXIT 1,
+  629 of 631 files passed, 9,626 tests passed, 3 failed, each a timeout at the runner's 5,000 ms in two
+  files this rev does not touch (plague_mire.test.ts, 1; ui_kit.contrast.test.ts, 2) while I ran my own
+  rule-offs and scratch rides beside it (my fault: two jobs on two cores); those two files pass in the
+  quick list above. A second whole run, with nothing of mine beside it, was ended by a SIGTERM (EXIT 143)
+  twelve minutes in, with no failed test in its log to that point; who sent it is UNKNOWN.
+- Rule-offs: `/tmp/mut24.py` 9 red of 9 on fe8c31d2; `/tmp/mut25.py` 4 red of 4 on 3a263ae7.
+
+**PICKS**: 110 lines of 20 files of mine (ENEMIES 21: 107 of 20): 3 new at `skirmisher.ts` `shotsOver`; 1 new at
+`charger.ts` (the Ram's tell planted); 1 gone at `index.ts` `planted` (the ruling's words in its place).
+
+**NOT DONE**: the files' budget (BUILD-34 point 1): built, committed apart (b49fe855, not on this branch
+yet), waiting on the land rules' agent's reading and a whole run: ENEMIES 23. `landRuleMet`: no code of
+src/sim sends it. Then as ENEMIES 21's list, less `hazardEnded` for the shots. attackBeat `preview`, `lock`,
+`end`: left.
+**A finding for the land rules' agent** (its file, `src/sim/enemies/formation.ts`): the sound's pairing of
+E096's loop is keyed by attackBeats `Geometric Formation|tell` and `|end` (`src/data/sound-triggers.json`,
+`src/data/sound-ends.json`), and no code sends an attackBeat of that attack today.
+
 ## Dec 3, 2026, 2:06 PM MT. ENEMIES 21: Host.rest, the snap of a killed linker's links, Host.small; three long rides in parts (O696)
 
 On ENEMIES 20 (81b7ee02; origin/main 3717e06c, not moved since). Code a499c0b8. MANIFEST not moved. No

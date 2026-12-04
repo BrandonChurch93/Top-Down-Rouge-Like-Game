@@ -30,8 +30,8 @@
       "name": "gem_tier0",
       "file": "gem_tier0.png",
       "anchor": [
-        34.5,
-        101.0
+        36.0,
+        104.0
       ],
       "from": "original/gem_sheet_t2.png"
     },
@@ -39,8 +39,8 @@
       "name": "gem_tier1",
       "file": "gem_tier1.png",
       "anchor": [
-        63.5,
-        128.0
+        66.5,
+        131.0
       ],
       "from": "original/gem_sheet_t2.png"
     },
@@ -48,8 +48,8 @@
       "name": "gem_tier2",
       "file": "gem_tier2.png",
       "anchor": [
-        79.0,
-        148.0
+        81.0,
+        150.0
       ],
       "from": "original/gem_sheet_t2.png"
     },
@@ -411,15 +411,15 @@
         428,
         635
       ],
-      "scaled_by": 0.169915,
+      "scaled_by": 0.180141,
       "px": [
-        69,
-        105
+        72,
+        110
       ],
       "longest_side_L": 0.3,
       "danger_window_pct_before": 0.0,
       "danger_window_pct_after": 0.0,
-      "low_px": 101,
+      "low_px": 104,
       "edge_px_of_this_file": 10.18
     },
     "gem_tier1": {
@@ -431,15 +431,15 @@
         1221,
         636
       ],
-      "scaled_by": 0.216222,
+      "scaled_by": 0.228578,
       "px": [
-        127,
-        132
+        133,
+        138
       ],
       "longest_side_L": 0.38,
       "danger_window_pct_before": 0.0,
       "danger_window_pct_after": 0.0,
-      "low_px": 128,
+      "low_px": 131,
       "edge_px_of_this_file": 10.18
     },
     "gem_tier2": {
@@ -451,15 +451,15 @@
         2099,
         660
       ],
-      "scaled_by": 0.216253,
+      "scaled_by": 0.225233,
       "px": [
-        158,
-        152
+        163,
+        157
       ],
       "longest_side_L": 0.46,
       "danger_window_pct_before": 0.0,
       "danger_window_pct_after": 0.0,
-      "low_px": 148,
+      "low_px": 150,
       "edge_px_of_this_file": 10.18
     },
     "coin": {
