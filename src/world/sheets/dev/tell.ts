@@ -26,6 +26,13 @@ let seen = new Map<number, Seen>();
 let cam: { x: number; y: number; pixelL: number; now: number } | null = null;
 /** Where the knight's item lay at the last picture, in L: a teller under him is no picture of a tell. */
 let knight: { x: number; y: number } | null = null;
+/**
+ * The one body left out of the next pictures, null for none: its painter is not called, so nothing of it is
+ * drawn and every other body is drawn as before (drawing reads the state and changes nothing). The pixels that
+ * differ between a still with it and a still without it are where that body is DRAWN: its place measured on
+ * the stills themselves, not read from the item it was handed (the lead's rule of Dec 3, 2026, 11:34 PM MT).
+ */
+let left: number | null = null;
 
 /** The sink the painter is handed: the scene's own, with the names of the pictures laid kept on the way. */
 function listening(sink: WorldSink, frames: string[]): WorldSink {
@@ -49,6 +56,7 @@ function watching(painter: WorldPainter): WorldPainter {
       share: whole > 0 && it.stateSince !== undefined ? (now - it.stateSince) / whole : null, frames: [],
     };
     seen.set(it.id, s);
+    if (it.id === left) return;
     painter(item, listening(sink, s.frames));
   };
 }
@@ -90,6 +98,8 @@ const sheetsTell = {
     if (k) register('rider', '', '', (item, sink) => { knight = { x: item.x, y: item.y }; k(item, sink); });
     return { forms: got, ground };
   },
+  /** Leave the body `id` out of the pictures drawn from now on (null: draw every body again). */
+  leaveOut(id: number | null): void { left = id; },
   /** One picture drawn (the draw's `alpha`), and every watched body of it, its place in pixels of the window. */
   ownFrame, clipOf,
   look(alpha: number): { now: number; bodies: Seen[] } {

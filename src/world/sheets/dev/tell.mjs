@@ -95,6 +95,18 @@ try {
   const teller = shot.seen.bodies.find((b) => b.id === found.teller.id), walker = shot.seen.bodies.find((b) => b.id === found.walker.id);
   if (!teller || !walker) throw new Error('the two bodies are not in the picture taken');
   const bytes = pngBytes(shot.url);
+  // the same tick drawn twice more, each time with one of the two bodies left out: where the stills differ is
+  // where that body is drawn (tell.py measures it and marks it). These stills are working files, not proofs.
+  mkdirSync(at('out/work/sheets/tell'), { recursive: true });
+  const without = {};
+  for (const [role, b] of [['teller', teller], ['walker', walker]]) {
+    const url = await page.evaluate(([al, id]) => { window.sheetsTell.leaveOut(id); window.sheetsLevel.show(al); const u = window.sheetsLevel.png(al); window.sheetsTell.leaveOut(null); return u; }, [ALPHA, b.id]);
+    without[role] = `out/work/sheets/tell/without-${role}-${b.id}.png`;
+    writeFileSync(at(without[role]), pngBytes(url));
+  }
+  // and once more whole: the picture after the two is the picture before them, byte for byte (drawing changed nothing)
+  const again = await page.evaluate(([al]) => { window.sheetsLevel.show(al); return window.sheetsLevel.png(al); }, [ALPHA]);
+  if (!pngBytes(again).equals(bytes)) throw new Error('the picture drawn again after a body was left out is not the first picture: the marks would be measured on another picture');
   const slug = `${what.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${state}`;
   const still = `${OUT}/Dusk Knight - ${what} in a ${state} beside one walking through the door, seed ${seed} tick ${found.tick} - ${width}x${height}.png`;
   writeFileSync(at(still), bytes);
@@ -119,7 +131,7 @@ try {
   if (!tellClip || !walkClip || tellClip === walkClip || walkClip !== walk || teller.state !== state || errors.length || outside.length) { failed = true; console.error(`tell: FAULT the teller's clip is "${tellClip}", the walker's "${walkClip}"; ${errors.join(' | ')}`); }
   await context.close();
   if (!failed) {
-    const sheet = spawnSync('python3', [at('src/world/sheets/dev/tell.py'), at(still), at(OUT), what, at(`${OUT}/${slug}.json`)], { encoding: 'utf8' });
+    const sheet = spawnSync('python3', [at('src/world/sheets/dev/tell.py'), at(still), at(OUT), what, at(`${OUT}/${slug}.json`), at(without.teller), at(without.walker)], { encoding: 'utf8' });
     process.stdout.write(sheet.stdout);
     if (sheet.status !== 0) { failed = true; process.stderr.write(sheet.stderr); }
   }
