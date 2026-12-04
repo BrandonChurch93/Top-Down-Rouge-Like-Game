@@ -40,7 +40,10 @@ TAKES: none. PICKS: none new.
 
 NOT DONE: as WORLD 17's list below, but for the landed merge.
 
-AT THE LANDING: (to be written at the landing mail)
+AT THE LANDING (the lead's mail of 1:22 AM MT, Dec 4: main 43ae4af65b8599bed82c3db995d1442215cdc460, landed as it stood): this commit is the merge of that main into 50c474fd (never rebased), and it is the ONE sha handed in for t38, WORLD 18 in WORLD 17's place.
+- MEASURED on the merge's tree against the scratch union 842d5e74 of the whole run above (`git diff --name-only`): no file of code, no test, no picture of the game differs. The paths that differ: the landing's files by path (bots/out/LA1.1.md, config/showcase.json, four files under judged/ and judged/README.md, three under replays/ and replays/README.md), kit/addenda/016 and its README, the reference chat's 91 draft pictures under references/drafts/round-6/, and this report.
+- The ledger: `pipeline/PICTURE-MEMORY.tsv` is the same file in trial/t37 and in the landed main (MEASURED by `git diff --quiet 8bfbdb14 43ae4af6`); made anew on the merge it moves no byte (240 pictures, peak 219.1 MB of 300 MB). My rev changes that file against main, so by the lead's rule a WHOLE RUN on this merge is owed: it is run niced and alone on this sha, and its count, with tsc and the short list's, is in the hand-in mail and is written here with the next rev (this sha holds nothing after it).
+- THE ELITE'S TELL SHEET (pipeline/art/proof/) was made on judged/la1-1-none-seed-20261202-wide.json AS IT STOOD BEFORE THIS LANDING; the landing recorded that ride anew, so the sheet's tick is NOT MEASURED on the landed ride. It is made anew with its two faults mended (the walker marked, both crops of one size) in the next rev.
 
 ## WORLD 17 (the lead's words of 9:40, 10:33, 11:20 and 11:29 PM MT, Dec 3: for t38; the whole run in the wait, on a scratch union with trial/t37)
 

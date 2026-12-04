@@ -3,6 +3,586 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 31 rev 1: hudTop by the bar's kind, figures under the HUD, a Runner's and a lord's ring, the wind still, O850 (written Dec 3, 10:23 PM MT by my clock)
+
+THE ORDER: the lead, 8:49 PM MT (after O845 measure 1), with the 8:06 PM list (the wind still, O850) and BUILD-24's
+count of two rides (7:43 PM). ONE FILE OF THE REPO IS NEW, a test (tests/scenes/level/field-standins.test.ts);
+no file of src/ is touched. Every script, scratch test, table and still is under out/work/scene/ (git ignores
+it): hudtop/, hudfig/, rings/, wind/, p5/. The scratch tests stood untracked in worktrees and are kept there by
+their names (zz-hudtop, zz-cue, zz-rings, zz-hudfig .test.ts).
+
+(6) hudTop BY THE KIND OF BAR: DOES THE PICTURE STEP? (the lead's order of 8:49 PM MT)
+HOW, MEASURED: a scratch tree, never pushed: trial/t36 3e2a662d with the screens' bf45bac6 merged in
+(/tmp/t36f-wt); THE APP'S CORE UNDER NODE, NOT THE BUILT PAGE (createCore with the real modules, the window of
+config/showcase.json), started with each judged ride's own start and seed (LA1.1, rider "none", seed
+20261202) and steered at every step by the riders' policy, as the judged rides are made. The judged files
+hold no input `view` (they are made in node with no app), so only the app's core shows the change. One
+scratch test, untracked: `npx vitest run tests/scenes/level/zz-hudtop.test.ts`, 4 passed; every tick's view
+is in out/work/scene/hudtop/<window>.json, the tables of 30 ticks before to 90 after in TABLE-<window>.txt.
+The wide ride ended as the judged one does (44,946 steps, tick 44,380, clear).
+WHEN THE NUMBER CHANGES, MEASURED: once a ride, BETWEEN the two fights, never at one: 92 ticks after the
+Giant's fight is over, with no fight on hand, when the zoom is back at 1.00 (STATED: src/app/core.ts l.1066
+to l.1078, one input `view` when the next fight's bar is of another kind, sent after `boss_camera_ease_s`).
+    window          the number, L   tick of the change   the Giant's fight over   zoom at the change
+    wide            2.594 to 3.338  23,424               23,332                   1.0000
+    iPad            3.207 to 4.191  23,451               23,359                   1.0000
+    upright phone   5.957 to 6.315  23,658               23,566                   1.0000
+    sideways phone  2.940 to 3.842  23,805               23,713                   1.0000
+THE CAMERA AT THAT TICK, MEASURED: NO STEP AND NO EASE: nothing of the camera moves by it. The centre's move
+at the tick of the change is the move it had the tick before (the knight rides on in the wide ride):
+    window          move at the tick, px   the tick before   change of the move, px   zoom
+    wide            5.70                   5.74              0.036                    1.0000, unchanged
+    iPad            0.03                   0.03              0.002                    unchanged
+    upright phone   0.01                   0.01              0.001                    unchanged
+    sideways phone  0.06                   0.06              0.005                    unchanged
+(the largest move of one tick in the 121 ticks: 9.12, 8.77, 9.08, 8.62 px, all the knight's riding.)
+WHERE THE NUMBER DOES SHOW, MEASURED: at the Ogre's warning the zoom eases over 90 ticks from 1.00, as at
+the Giant's, to another end: wide 1.2500 (the Giant's 1.1736; the captioned block asks 1.2596, over the cap
+of 1.25, so 0.10 L of the 0.40 L band is cut, 6 px; the 6 L floor fits), iPad 1.1231 (the Giant's 1.0338),
+upright none (cap 1.00), sideways 1.25 both. The largest step of the zoom in a tick 0.00417.
+WHAT COULD STEP, STATED (read, not seen in a ride): three readers take the number straight at the tick:
+the scene's coming cue of an elite from above (src/scenes/level/model.ts l.470, l.1433: held at the strip's
+lower side), the rules' ring of an event (src/sim/director/index.ts l.396) and the screens' safe rectangle.
+A cue held at the strip at that tick would drop by the change times the zoom in one tick: 59.5 px wide,
+97.0 iPad, 34.5 upright, 87.0 sideways. Whether one stood there in these rides: see below.
+THE PLAN'S EASE, STATED: game-plan/BALANCE-feel.md l.172 to l.176 and l.136 (`boss_camera_ease_s` = 1.5 s,
+l.447) ease the ZOOM at a ring; no line gives an ease for the strip's height.
+THE COMING CUE AT THE TICK OF THE CHANGE, MEASURED (`npx vitest run tests/scenes/level/zz-cue.test.ts` in the
+same scratch tree, 4 passed, 138 s; the core's every tick fed to a SceneModel, out/work/scene/hudtop/CUE-<window>.json):
+at the tick of the change NO cue was held at the strip in any of the four rides (wide and upright: no cue at
+all; iPad and sideways: one cue each, held at another edge, moved 0.02 and 0.01 L in the tick). So no step was
+SEEN. It can be: of the cue ticks of each ride up to its change, held at the strip's lower side were 530 of 702
+wide, 131 of 535 iPad, 0 of 223 upright, 594 of 733 sideways.
+MY PICK: nothing to mend in the camera. The one thing that could step is the cue's `top` (mine, model.ts); if
+you want it eased, the model eases `top` over `boss_camera_ease_s` from the old number to the new: your word first.
+
+(ii) FIGURES UNDER A HUD PIECE, the four judged rides
+NOT ON THE LANDED t36: counted on main 5c18b0b9's four judged rides (judged/la1-1-none-seed-20261202-<window>.json)
+before t36 landed (36e6bd11, 9:54 PM MT, which made the four rides anew). The count on the landed rides is NOT
+DONE in this rev (the scratch test wants one line mended for t36's StepReport); it is the next thing I run.
+HOW, MEASURED: `npx vitest run tests/scenes/level/zz-hudfig.test.ts` in a worktree of 5c18b0b9 (4 passed): each
+ride replayed in node, every tick's figures from the scene's model (SceneModel), each figure's box by the
+painter's own sums (the digits' widths and height at its size), against the box of every element the live
+screen shows at that tick (the screens' bound + composed layout of the window). out/work/scene/hudfig/HUDFIG-<window>.json.
+    window     figures  touched by a piece  middle under one  wholly in one | figure ticks  touched
+    wide       695      21                  15                9             | 43,457        599
+    iPad       341      4                   4                 3             | 23,271        227
+    upright    1,469    8                   8                 8             | 85,968        91
+    sideways   1,231    92                  83                73            | 71,813        936
+WHICH PIECES, MEASURED:
+- wide (touched ticks: hud 148, boss warning 10, boss bar 441): the clock's words 13 figures, the clock's
+  flourishes 5, the experience bar 2, relic slots 3 to 5 and weapon slots 3 to 5 one figure each (the "111" of
+  O845 5(a), tick 34,453), the health bar, the kills plate and Pause 1 each; the boss warning banner 1; the
+  boss's bar and name plate 1 (id 26275, value 3,663, tick 43,877) for 275 ticks; the Level clear pill 1 (39 ticks).
+- iPad: the boss health bar 2 figures (172 ticks); the clock 2; the experience bar 2; the Level clear pill 1.
+- upright: the boss warning banner 7 figures (77 ticks); the kills plate 1; the gold plate 1.
+- sideways: the clock's words 58 figures (527 ticks); the clock's flourishes 34; the experience bar 28; the gold
+  plate 2; the boss health bar 1 (144 ticks).
+THE LIMITS: a "(words)" piece is the box of its text, not its letters; the shake is not counted; a figure under a
+screen that is not live (level-up, chest) is counted apart and not above. The sideways phone is the worst by far:
+the clock sits where the knight's blows land on what comes from above.
+
+(iii) A RUNNER'S AND A LORD'S RING, once each in the four windows
+WHICH FIGHTS (my call): the RUNNER = LA1.6's first fight (210 s, ring 9 L, plain bar), the level's own ground
+(walled: the view stops at 19.5 L); the LORD = LA1.10's third fight (900 s, ring 8 L, captioned bar).
+HOW, MEASURED: the same scratch tree (t36 + the screens' rev F), the app's core under node, the judged start
+with `level` changed, the riders' policy every step, `keptAlive: true` and `firstRun: false` (my call: the ride
+must reach the fight); `npx vitest run tests/scenes/level/zz-rings.test.ts` 8 passed (1,088 s);
+`node out/work/scene/rings/read.mjs` prints the lines; every tick of each fight in rings/<window>-<who>.json.
+    ride              ask / cap / zoom      zoom eases, ticks   lock     fight ticks  marker laid (side)        body part under strip  knight's least room
+    wide Runner       1.724 / 1.25 / 1.25   12,601 to 12,690    12,780   2,091        155 (top)                 166                    3.014 L
+    iPad Runner       1.518 / 1.25 / 1.25   12,601 to 12,690    12,780   2,149        237 (top)                 273                    2.970 L
+    upright Runner    1.538 / 1.00 / 1.00   none                12,780   2,037        415 (right 205, left 210) 0                      3.031 L
+    sideways Runner   2.025 / 1.25 / 1.25   12,601 to 12,690    12,780   2,165        392 (bottom 194, top 198) 219                    -0.753 L
+    wide lord         1.653 / 1.25 / 1.25   79,325 to 79,414    79,504   17,106       0                         141                    3.076 L
+    iPad lord         1.474 / 1.25 / 1.25   87,114 to 87,203    87,293   16,584       0                         116                    3.542 L
+    upright lord      1.374 / 1.00 / 1.00   none                83,429   14,407       0                         96                     5.784 L
+    sideways lord     2.004 / 1.25 / 1.25   80,632 to 80,721    80,811   15,401       237 (top)                 623                    2.837 L
+In all eight the outer ring (the floor and its band) is never whole in the clear rectangle (0 ticks), as the
+ask over the cap says it cannot be. The zoom's largest step 0.00417 a tick in every one that zooms. Every lord's
+ride ended on the run's clear (ticks 96,682, 103,949, 97,908, 96,284); the marker is laid on every tick the
+body's centre is outside the safe rectangle (the two counts are the same in all eight).
+WHAT I SAW IN THEM, each for its owner (nothing of mine built on any):
+1. THE KNIGHT UNDER THE STRIP, sideways phone, the Runner (MEASURED): for 208 ticks (13,466 to 14,944 by parts)
+   the knight stands above the strip's lower side, by up to 0.753 L; 452 of the 2,165 locked ticks he has less
+   than the 3.0 L of BALANCE-feel.md l.176. The view's top stands at -19.50 L all that while: the map-edge hold
+   (l.175, `camera_wall_overscan_L`; src/sim/rider/index.ts l.297 to l.302) is laid AFTER the keeping (l.290
+   to l.296) and counts no strip, so at the top wall (its inner face at -18.0 L, read back from the hold: 19.50 less the
+   1.5 L overscan) 2.17 L of the floor lies under the strip. iPad Runner: 93
+   ticks under 3.0 L (least 2.970 L), the view's bottom held at +19.50. The riders' file, a reading of the
+   plan (which of l.175 and l.176 yields at a wall under the strip). MY PICK: at the top wall the hold lets the
+   view go on by the strip's height while a ring is locked (the void shown lies under the strip): the manager's.
+2. THE CAMERA SWINGS IN THE WIDE RUNNER'S WARNING (MEASURED): the would-be spot (`ring.x`) jumps 1.99 L from
+   one side of a prop to the other six times (ticks 12,664, 12,729, 12,734, 12,738, 12,761, 12,780) as the
+   rider crosses its line; the shown ring and the camera glide after it (addendum 007 rule 6, glideRing,
+   src/sim/boss/index.ts l.456) at up to 19.2 px a tick and turn about within a tick (the change of the camera's
+   move 29.59 px at tick 12,739; the other seven rides 7.9 to 19.5 px). The boss's and the riders'.
+3. THE SIDEWAYS LORD'S 2.837 L is at the ride's last ticks (28 ticks to 96,284), the zoom easing back after the
+   lord is dead with the ring still called locked: the keeping eases out with the blend. No fault read in it.
+4. THE SCREEN THROUGH A LORD'S FIGHT is `boss_bar/bar_giant` (17,106 ticks wide), then `bar_level_clear` 72:
+   said as seen, the screens'.
+5. PART OF THE BODY UNDER THE STRIP is counted by the body's circle against the strip's lower side: 96 to 623
+   ticks a ride; in the sideways lord's 623 of 15,401.
+
+(iv) THE WIND STILL (the Gargoyle Hound; the dev page, the real rules, seed 1)
+MEASURED: `node src/scenes/level/dev/wind-still.mjs --body enemy_la1_gargoyle_hound` (exit 0; 71.77 s of the
+clock, the hound 36 of 44 ticks into its tell, acts by the rules, card "Cut-in, Pack Flanker") and the same with
+`--unhurt` (exit 0; 83.25 s, 36 of 44). Stills out/work/scene/wind/wind-wide-100.png, wind-wide-400.png,
+wind-wide-unhurt-100.png, wind-wide-unhurt-400.png; their hashes in FACTS.json and FACTS-unhurt.json there.
+WHAT I SEE, having looked at each:
+- wind-wide-100: the dev field with no HUD; the knight in the middle with his sweep's white outline; one hound to
+  his left a little larger than the five that walk, an orange wedge at its head; two props and a red pickup. At
+  100 percent the wound-up hound is told from the others by the wedge alone; its greater size is hard to see.
+- wind-wide-400: the wound-up hound is longer and lower than the walking ones below it, its nose toward the
+  knight, the orange wedge under its nose; a pale cross (a blow's mark) lies over its middle and hides part of
+  it: FAULT of this still, the body was hit in the tell (the reason `--unhurt` is there).
+- wind-wide-unhurt-400: the wound-up hound clear of marks, top right: longer than the walkers, the orange wedge at
+  its nose pointing at the knight, and a small dark red crescent with a white fleck on its back's rim that the
+  walkers do not have. I cannot say from the still what the crescent is meant to be (FAULT: it reads as a wound,
+  not a wind-up). A pale cross lies half over another hound, lower left. Every body is the stand-in shape (a
+  grey oval with two spikes), not a painted one.
+- wind-wide-unhurt-100: as the first, the wound-up hound right of the knight.
+
+O850: THE TWO STAND-INS THE KIT ENDS (`level.number`, `level.enemy.health`)
+NO RED COULD BE HAD, MEASURED: the door drops both by itself. New test tests/scenes/level/field-standins.test.ts,
+green at once (`npx vitest run tests/scenes/level/field-standins.test.ts`, 5 passed): with no pack held both
+ids stay on the list; with the committed public/assets/common/pack.json held and `installField()` run, both
+leave `standInIdsLeft(land)` in every land and no other id moves; every case of the two rows has its painter;
+the rows lay pictures and no stand-in shape; `LevelView.standIns()` names neither.
+PICK (B), a question for you: the static list (standins.ts l.18, l.38, and STAND-INS.md) keeps both rows, as it
+keeps every row that has a painter (the list says what the code can still draw where no pack is held; PARTS.json
+is the register's). If "end the two rows" means the rows leave the static list too, say so: my pick is no.
+
+BUILD-24: THE STRIKES OF TWO RIDES (the built page of main, `node out/work/scene/p5/strikes.mjs wide 3 still none <seed>`)
+ON THE LANDED TREE 36e6bd11, MEASURED (mailed 10:05 PM MT): a worktree at 36e6bd11, `npm run build` exit 0,
+`node out/work/scene/p5/strikes.mjs wide 60 still none 20261202 0 36e6bd11-every60` exit 0 (9:58 to 10:04 PM MT):
+the same ride (43,076 steps to tick 42,651, clear), every step's state read on the built page: 466 strikes, 466
+after a tell, 0 with no tell, 42 with a ground mark in the tell; page errors 0, picture faults 0. A QUICK ride:
+a picture only every 60th tick (718 drawn), so it counts the state the page holds, not each picture. Its 14 rows
+are the same as the two whole rides' below to the letter; of the hazards' rows one name differs (the Crossing
+Pair's now carries `[mark lane]`), no count.
+BEFORE IT, MEASURED, two whole rides of the judged wide ride (LA1.1, rider "none", seed 20261202, a picture every third
+step), each exit 0: the first on the built page of fc03d98d, the second on main 5c18b0b9 (8:40 to 9:46 PM MT,
+3,950 s). Each: 43,076 steps to tick 42,651, the run's clear (kills 6,223, run level 30), 14,223 pictures
+drawn, picture faults 0, page errors 0.
+    ride                 strikes   after a tell   with no tell   with a ground mark in the tell
+    first (fc03d98d)     466       466            0              42
+    second (5c18b0b9)    466       466            0              42
+The 14 rows of strikes, the hazards' lives and the forms are the same in the two files to the letter (compared
+as text). By body: the Boar Raider's Hook 78 regular, 2 event, 1 helper (tell 42 ticks); the Gargoyle Hound's
+Cut-in 342 regular, 1 event (44); the Captain's Rally 5 (54) and Heavy Cleave 1 (57); the Giant Boar's Giant Hook 6
+and G1 2 (54 to 66); the elite Hound's Crossing Pair 6 (51); the elite Boar's Raking Pair 2 (46); the Ogre's B1
+13, B2 1, B3 6 (60 to 78). The 424 strikes with no ground mark in the tell are the regulars', the event's and
+the helper's Hook and Cut-in, whose cards give the tell no mark (the body's wind-up is the tell: the still above).
+The facts: out/work/scene/p5/<build>/P5-FACTS-wide-still-none-20261202.json, and eight stills of the second
+ride (the tell and the strike of the event's Hook, the helper's Hook, the event's Cut-in, the elite's Raking
+Pair), which I looked at in one sheet of cuts about the body at 200 percent (p5/5c18b0b9/sheet.png). WHAT I SEE:
+painted bodies on the painted ground, the knight standing still (the ride's way) among gems and gold lying thick.
+The event's Hook: a crowd of some fifteen Boar Raiders at the knight's left; WHICH one winds up I cannot tell in
+the tell's cut (FAULT for the eye: no body stands out); a spark where it strikes. The helper's Hook: one raider
+behind the knight, a great white flashed body at the right edge in the tell; in the strike the knight is all
+white (his hurt flash) under a sweep's arc. The event's Cut-in: a grey hound above the knight, sparks on him;
+in the strike the knight is white again with a figure "24" at his feet. The elite's Raking Pair: a pale red
+lane on the ground under the knight in the tell, brighter in the strike: the one of the four whose tell reads
+at once. The white flash hides the knight in two of the four strikes.
+
+THE WHOLE RUN ON THIS REV
+MEASURED on 5f463909 (scene-31 with main 36e6bd11, t36 landed, merged in; the code this rev hands), alone
+but for the quick strike ride of 9:58 to 10:04 PM MT in another tree: `nice -n 15 npm test` (9:59 to 10:23 PM
+MT) exit 0: the plan-values check and tsc clean, vitest 778 files passed of 778, 0 failed; 11,713 tests passed,
+1 expected fail, 52 skipped, 9 todo. `npm run build` exit 0. PICKS of the scene 91 (`node tools/picks.mjs`, the
+lines of src/scenes/level and tests/scenes/level; work/PICKS.md put back, not committed): none new in this rev.
+The commit over it holds this report alone.
+
+NOT DONE: nothing mended in the camera, the cue, the ring or the hold (each waits for a word); the HUD figures
+are on 5c18b0b9's rides, not t36's; (6) and the rings are the app's core under node, not the built page (no
+picture was drawn in them); the rings rode one seed and one fight each; O722 waits for the contract's rev; the
+list of the report below stands (lordProps, the lord's boltLine, the Hook and Cut-in stills, O760, 6(b) in three windows).
+
+
+## O845 with BUILD-36B: the camera, the marks and markers on the built page, the ring table, hudTop, the figures (written Dec 3, 8:46 PM MT by my clock)
+
+THE ORDERS: the lead, 7:43, 8:06 and 8:14 PM MT (the manager's word BUILD-36B, 8:09 PM MT). NOTHING IS BUILT and
+no file of the repo is touched: the scripts, their JSON and the stills are under out/work/scene/o845/ (git ignores
+it); the one scratch test stood untracked in a worktree of main and is kept there as zz-o845.test.ts.txt.
+
+HOW, MEASURED: the built page (dist/) of main 5c18b0b9, probe mode, the game; the capture agent's four judged
+rides of that main (judged/la1-1-none-seed-20261202-<window>.json, recorded on 5cf870e5), each in its own window,
+stepped to its end with no picture between, page errors 0, each ending on Victory:
+- `node out/work/scene/o845/camera.mjs <window> <ride>` (7:48 to 7:58 PM MT, exit 0 four times): the arrivals.
+- `node out/work/scene/o845/o845b.mjs <window> <ride> [step] [stop]` (8:31 to 8:34 PM MT, exit 0 four times, and
+  three more to a step): every tick, for every boss, giant and named elite: its centre and circle against the
+  rectangle shown (`state.view`), the strip, and the HUD-safe rectangle (the strip's lower edge + 0.30 L, the
+  other three edges 0.50 L in: the data's views edge_marker_inset_below_top_hud_L and
+  edge_marker_inset_sides_bottom_L, BALANCE-feel.md l.405); for every tell of it the ticks its mark stands (the
+  rules' hazard of that body in its tell), how much of the mark is in the window and clear of the strip (41 to
+  120 points of the shape; a lane's by its centre line), the ticks an attack-entry chevron stands and the ticks
+  the boss's edge marker stands. `node out/work/scene/o845/summary.mjs` prints the lines below from the JSON.
+- THE LIMIT OF IT: the page gives no call for the HUD's elements, so the chevron and the marker are counted BY
+  THE SCREENS' RULE on the page's state (src/ui/edge-marker.ts l.109 bossMarker, l.196 entryChevrons; src/app/game.ts
+  l.260 to l.285), not read from the drawn HUD; one still (below) shows the marker drawn at a tick the count says.
+- "The strip" is the rules' own `view.base.hudTop` times the zoom (the boss's block, plain): 2.59 L wide, 3.21 L
+  iPad, 5.96 L upright phone, 2.94 L sideways phone.
+- `npx vitest run tests/scenes/level/zz-o845.test.ts` in the worktree (2 passed, 70 s): the ring table by the
+  rules' own `ringFit`, and the figures of the wide ride through the scene's model.
+
+### 1. A line a body and a window (the judged rides, LA1.1)
+THE OGRE (boss, the last fight), HIS FIRST CHARGE TELL (card B1, 78 ticks, a lane):
+| window | the tell's ticks | mark stands | mark in the window | mark clear of the strip | chevron | edge marker | his centre past an edge |
+|---|---|---|---|---|---|---|---|
+| wide | 41,572 to 41,650 | 78 | 78, whole | 78 | 0 | 0 | 0 |
+| iPad | 41,599 to 41,677 | 78 | 78, whole | 78 | 0 | 0 | 0 |
+| upright phone | 41,806 to 41,884 | 78 | 78, whole | 78 | 0 | 15 (ticks 41,816 to 41,830) | 0 (his circle across the left edge 19 ticks) |
+| sideways phone | 41,953 to 42,031 | 78 | 78, whole | 78 | 0 | 0 | 0 |
+So on the upright phone the lane's mark stands whole in the window for the whole tell; the marker stands for the
+15 ticks his centre is outside the HUD-safe rectangle (within 0.50 L of the left edge) and not for the 4 more
+his circle is across the edge with his centre inside the rectangle; no chevron stands at any tick.
+ALL THE OGRE'S TELLS OF THE RIDE: wide 12 tells, 786 ticks; iPad 12, 780; upright 8, 534; sideways 9, 548: the
+mark stands at every tick of every tell and some of it is in the window and clear of the strip at every tick
+(least share clear at a tick: the Slam's cone, 0.68 wide, 0.84 upright, 0.75 sideways); chevron 0; marker 15
+(upright, above) and 0. Outside his tells: upright 41 ticks outside the safe rectangle, marker 41 of 41, centre
+past the edge 10 ticks; sideways 3 and 3; wide and iPad 0.
+THE GIANT BOAR RAIDER (a boss fight that is not the last; form `giant`): wide 29 tells, 1,602 ticks; iPad 29,
+1,602; upright 30, 1,638; sideways 32, 1,764: mark at every tick, in the window and clear of the strip at every
+tick; chevron 0; in no tell is he outside the safe rectangle. Outside his tells, upright only: 52 ticks his
+circle is across a side edge, 47 outside the safe rectangle, marker 47 of 47. He is under the strip at no tick
+in any window.
+THE CAPTAINS (named elites, two a ride). By l.127 the boss-icon marker is for "an active Boss, Lord, or Runner":
+the screens' rule gives a Captain none (0 ticks) and gives him the gold guide arrow while that option is on.
+| window | ticks alive | centre past an edge | centre under the strip | Heavy Cleave: tells, ticks, mark in window and clear | Heavy Cleave ticks outside the safe rectangle | Rally tells begun or run with his centre past an edge |
+|---|---|---|---|---|---|---|
+| wide | 27,320 | 7,115 | 2,742 | 15, 855, 855 | 0 | 13 of 54 |
+| iPad | 30,599 | 9,967 | 4,271 | 16, 912, 912 | 1 | 17 of 61 |
+| upright phone | 27,313 | 7,824 | 3,556 | 17, 969, 969 | 7 | 15 of 53 |
+| sideways phone | 16,305 | 3,215 | 2,934 | 17, 969, 969 | 116 | 9 of 34 |
+The Heavy Cleave is his strike that hurts: in no window does one begin or run with his centre past an edge, and
+its cone is in the window and clear of the strip at every tick. The Shield-Wall Rally hurts nobody (a buff,
+ENEMIES-elites.md l.568) and is the one he tells from past the edge and from under the strip. He goes as deep
+as the strip is (deepest 2.59, 3.21, 5.93, 2.94 L above its lower edge).
+NO OFF-SCREEN ATTACK IN THE MEASURE: in the four rides no tell of the Ogre or the Giant begins or runs with his
+centre past an edge, so l.105's case (a strike that originates off screen) did not occur. If it did: STATED from
+src/ui/edge-marker.ts l.196, the screens' rule lays a chevron only for the director's events (a hazard whose
+`own.event` is stampede or ring), none for a boss's or a lord's lane. That is a gap against l.105 and l.127's
+list ("Breaker Charge ... Lord strikes"), the screens', not built by me and not seen to bite in LA1.1.
+
+THE CAPTAIN'S FIRST ARRIVAL (born at tick 5400 in all four), at the tick the rules call him on screen
+(Enemy.onScreenTick, his circle's first crossing):
+| window | edge | his centre | against the strip's lower edge | whole circle clear of the strip | first tell |
+|---|---|---|---|---|---|
+| wide | top | 0.39 L above the top edge (tick 5422) | 2.98 L above it | tick 5837, 6.92 s later | Shield-Wall Rally at tick 5681, his centre 0.23 L ABOVE the top edge |
+| iPad | left | 0.35 L past the left edge (tick 5431), 1.30 L under the top | 1.90 L above it | tick 5537, 1.77 s later | tick 5603, 5.29 L below it |
+| sideways phone | left | 0.35 L past the left edge (tick 5408), 2.32 L under the top | 0.62 L above it | tick 5426, 0.30 s later | tick 5432, 0.82 L below it |
+| upright phone | right | 0.36 L past the right edge (tick 5408) | 4.28 L BELOW it: not under the strip | tick 5418 | Heavy Cleave at tick 5464, 6.20 L below it |
+His circle is 0.43 L. The second Captain (ticks 23,333 to 23,714, the camera still easing back from a ring) comes
+in at the bottom edge on wide, iPad and sideways phone and at the right edge on the upright phone: under no strip.
+AGAINST THE GIANTS' PAINTER'S FIGURES (STATED by the lead: under the strip on iPad 3.70 L and upright phone
+6.64 L; 0.43 L past the right edge on the sideways phone): mine differ. On these rides he is under the strip on
+wide, iPad and sideways phone and not on the upright phone, and comes in at the left on the sideways phone.
+WHY, in part: he reads another ride. Point 6 below finds his wide place in replays/la1-1-none-seed-0.json (a
+computer's ride), not in the judged rides; a computer's ride shown in a phone's window is not that phone's own
+camera (point 4). His iPad and phone figures I did not reproduce: UNKNOWN.
+
+THE OGRE AT HIS FIRST CHARGE TELL (card B1), the first tick of the tell:
+| window | tick | zoom | his centre | his circle (0.60 L) |
+|---|---|---|---|---|
+| upright phone | 41,806 | 1.00 | 0.69 L inside the LEFT edge | 0.09 L inside it |
+| iPad | 41,599 | 1.03 | 5.34 L inside the left edge | inside |
+| wide | 41,572 | 1.17 | 8.68 L inside the left edge | inside |
+| sideways phone | 41,953 | 1.25 | 11.46 L inside the right edge | inside |
+On the upright phone his circle is in view and his painted body is not: the painter's 0.61 L past the edge is his
+picture's half width past a centre 0.69 L inside (STATED: 0.69 + 0.61 = 1.30 L, not measured by me). I read the
+LEFT edge where the lead's mail says right.
+At his birth (tick 41,746) his centre is 0.53 L inside the left edge and his circle 0.07 L past it.
+
+THE STILLS, the interface on, looked at by me (sha256 from the file in its place, first 20 hex):
+- o845-phoneUpright-tick41806-tell_..._ogre_3471 (7a91186dc0c8e4e116df): the Ogre at the left edge, cut by it
+  through his left side; his red health mark pokes in from the edge; the Charge's lane runs from him up and right
+  across the ring, its near corner out of view; the ring's left wall is cut by the left edge, its right wall is in
+  view; the boss's plate and bar under the row. No edge marker is seen for him.
+- o845-wide-tick5681-tell_..._captain_209 (dd4c0c455efca03aedfe): the Captain is NOT in the picture; two arcs of
+  his Rally's mark come down from under the row beside the clock; a marker box and the gold chevrons stand under
+  the row where he is.
+- o845-wide-tick5422-onscreen (ff76ed9a53052a8c0f9c), o845-ipad-tick5431-onscreen (f8d149444d9be7a838ad): a
+  sliver of him at the top (wide) and in the top left corner behind the experience bar (iPad), the gold chevrons
+  by him and a marker box under the row.
+- o845-phoneSideways-tick5408-onscreen (47c1729a86ecf8931f86): a sliver of him at the left edge beside the
+  weapon slots, gold chevrons and a marker box by him.
+- o845-phoneUpright-tick5408-onscreen (94e45450e98b41067416): a sliver of him at the right edge at the knight's
+  height, far under the row, with the chevrons and the marker box.
+
+
+MORE STILLS OF THIS MEASURE, the interface on, looked at by me:
+- o845c-phoneUpright-...-step42545-tick41816-marker (de66187dd016c8043222): the Ogre half cut by the left edge
+  in his tell; the lane's mark whole, from him up and right through the knight; THE MARKER IS DRAWN: a dark tile
+  with a white chevron and a gold skull, lying over the Ogre's own legs, its chevron pointing UP and not at the
+  edge he is cut by. FAULT as I see it (the screens'): a marker for a body in view covers the body.
+- o845b-phoneUpright-...-step42574-tick41845-..._mid (2d18684806b93bc38363): the Ogre whole at the left, a
+  figure 25 and his health mark over him, the lane whole.
+- o845b-phoneUpright-...-step18451-tick18231-side_..._giant_boar_raider_814 (5c74893d7bfaedb1d869): the Giant
+  0.59 L inside the left edge, his left third and half his health mark cut by it; the ring's left wall is past
+  the left edge and its right wall is in view; no marker (his centre is inside the safe rectangle).
+- o845b-phoneUpright-...-step7392-tick7272-under_..._captain_209 (99524322b2f85224eceb): the Captain at the
+  lower edge of the strip beside the slot rows, his health mark over him in view; a stampede's lane across the
+  field with its entry chevron tile at the left edge (the one chevron the screens lay).
+- o845b-phoneUpright-...-step25201-tick24900-under_..._captain_875 (8d142be21eba2cc3a01c): the second Captain
+  with his head and health mark behind the lower slot row, a crowd around him.
+
+### 2. The ring table as built (BALANCE-feel.md l.141 to l.149)
+MEASURED by the rules' own `ringFit` (src/sim/rider/index.ts l.121) on the four judged rides' start views, the
+band counted (0.40 L a side, l.132) and hudTop the plain block; the 6 L rows MEASURED on the page besides
+(both fights of each ride, the zoom at the ring's lock and its greatest: 1.17, 1.03, 1.00, 1.25):
+| window | ring | zoom asked | cap | zoom taken | view (L) | clear height (L) | fits across | fits down | markers |
+|---|---|---|---|---|---|---|---|---|---|
+| wide | boss 6 L | 1.1736 | 1.25 | 1.1736 | 28.17 x 15.84 | 12.80 | yes | yes | 0 ticks in the ride |
+| wide | lord 8 L | 1.5404 | 1.25 | 1.25 | 30.00 x 16.88 | 13.63 | yes | NO | not ridden |
+| wide | runner 9 L | 1.7238 | 1.25 | 1.25 | 30.00 x 16.88 | 13.63 | yes | NO | not ridden |
+| iPad | boss 6 L | 1.0338 | 1.25 | 1.0338 | 21.49 x 16.12 | 12.80 | yes | yes | 0 ticks |
+| iPad | lord 8 L | 1.3569 | 1.25 | 1.25 | 25.98 x 19.49 | 15.48 | yes | NO | not ridden |
+| iPad | runner 9 L | 1.5184 | 1.25 | 1.25 | 25.98 x 19.49 | 15.48 | yes | NO | not ridden |
+| upright phone | boss 6 L | 1.0470 | 1.00 | 1.00 | 12.23 x 26.50 | 20.55 | NO (the floor's 12.0 L fits, the band does not) | yes | 88 ticks (Giant 47, Ogre 41) |
+| upright phone | lord 8 L | 1.3742 | 1.00 | 1.00 | 12.23 x 26.50 | 20.55 | NO | yes | not ridden |
+| upright phone | runner 9 L | 1.5378 | 1.00 | 1.00 | 12.23 x 26.50 | 20.55 | NO | yes | not ridden |
+| sideways phone | boss 6 L | 1.3785 | 1.25 | 1.25 | 33.13 x 15.28 | 11.61 | yes | NO (0.39 L of the floor, 1.19 L with the band) | 3 ticks (Ogre) |
+| sideways phone | lord 8 L | 1.8093 | 1.25 | 1.25 | 33.13 x 15.28 | 11.61 | yes | NO | not ridden |
+| sideways phone | runner 9 L | 2.0247 | 1.25 | 1.25 | 33.13 x 15.28 | 11.61 | yes | NO | not ridden |
+The manager's arithmetic agrees to the digit (1.17, 1.03, 1.38, a lord on the iPad 1.36). The markers follow
+from where the body stands (the screens' rule, a row does not switch them): counted in the 6 L ring alone; no
+lord's or runner's ring was ridden in this measure. Where the ring does not fit, what is built is l.176: the
+rider's camera (src/sim/rider/index.ts, STATED) clamps the fitting axis and blends on the other.
+WITH THE CAPTIONED NUMBER (arithmetic by the same formula from the screens' STATED numbers of 8:28 PM MT, not
+run): a level's last fight on wide would ask 12.8 / (13.5 - 3.338) = 1.26, just over the cap of 1.25 (today 1.17
+fits); the iPad 1.12 (fits); the sideways phone 1.53 (today 1.38, over the cap both ways); the upright phone
+stays at 1.00. So the Ogre's ring stops fitting down on wide by 0.1 L once hudTop is the captioned block.
+
+### 3. hudTop: what the camera reads today
+STATED from the code: the rules' camera reads `state.view.base.hudTop` every tick (src/sim/rider/index.ts l.127
+ringFit, l.286). The number comes ONCE AT THE RUN'S START (RunStart.view.hudTop, src/app/core.ts l.287
+`hudTopShare(lay, textSizePct)`: the boss's block, plain) and again only with an input `view` (a window or a
+Text-size change: core.ts l.889, l.1080; sim.ts l.185). So today it is one number a RUN, not one a fight; no
+caption moves it; the captioned number is never taken. The scene reads the same number times the zoom
+(src/scenes/level/model.ts l.488, l.1463, the coming cue) and takes whatever the state holds: it needs no
+change when the app hands the fight's number in.
+
+### 4. The two places at step 19264 of replays/la1-1-all-seed-0.json
+MEASURED (`o845b.mjs phoneSideways|phoneUpright replays/la1-1-all-seed-0.json 19264 stop`, tick 18,802). THE
+RIDE IS A COMPUTER'S (capRow computer, start view 24 x 13.5 L, hudTop 2.59): its camera holds 28.17 x 15.84 L at
+zoom 1.17, and the scene covers a window of another shape with it (view.ts l.393, the greater of the two
+scales). So the sideways window shows 28.17 x 12.99 L of it (1.43 L cut at the top and at the bottom) and the
+upright window 7.31 x 15.84 L (10.43 L cut at each side): neither is that window's own camera.
+- sideways (26c1655e7c455c850349 with the HUD, 8d5e63b5aa5a15bb5ad8 bare): the Giant (575.8 of 1,760 health)
+  is 5.71 L under the window's top. With the HUD the gold figure 1223 over his health mark is hidden by the
+  boss's bar, only its feet showing; bare, it stands whole between the knight and the mark. SEEN as the lead saw.
+- upright (e9f0cca53bb5c47ac4bc, beeb8db5385e04312624): the Giant's centre is 0.63 L inside the window's right
+  edge; his right side and the right half of his health mark are cut by it; the figure 1223 is whole at this
+  tick, its last digit at the edge.
+WHAT THE PLAN'S CAMERA RULE GIVES: nothing for a ride played in a window it was not ridden in; a phone's own
+ride carries its own view (the judged rides above: the Giant under the strip at no tick, across a side edge 52
+ticks on the upright phone). A figure under a HUD piece is point 5.
+
+### 5. The figures (step 34882 of judged/la1-1-none-seed-20261202-wide.json)
+(a) WHY NO FIGURE OVER THE CAPTAIN. MEASURED: the scratch test's watch of steps 34860 to 34890 and the page's
+two stills at step 34882 (tick 34,459; b445dc744bfd09d84807 with the HUD, e267930554c354266421 bare). He is hit
+at step 34876 (tick 34,453) by mutation_holy for 111.48, a Smite, and the scene lays the figure 111 that tick,
+1.73 L above his centre, rising. At step 34882 it is 3.44 L under the window's top, and THE HUD'S LOWER SLOT ROW
+COVERS IT (the rows end about 278 px, 3.48 L, under the top: read off the still). Bare, 111 stands whole over
+his health mark. He himself is not under the rows: his centre is 5.33 L under the top and 2.73 L below the
+strip's lower edge; his health mark shows just under the lower row. One line: the figure is drawn and the HUD
+lies over it. To note with it: outside a boss fight the slot rows reach deeper (3.48 L) than the number the
+camera calls the strip (2.59 L on wide).
+(b) FIGURES ON ONE ANOTHER. THE PLAN HAS NO LINE for figures at one place (searched game-plan/ for the damage
+numbers' rows: BALANCE-feel.md l.153 to l.161 sets the smallest sizes; GAME-PLAN-settings.md l.38 says which
+hits show a figure: crits, Smite, evolved and boss hits by default). The scene's own rule, a PICK already
+listed (src/scenes/level/model.ts, the figures): one body wears one figure and its hits are added to it;
+figures of different bodies are not kept apart. COUNT, MEASURED in that ride (the scene's model's `number`
+items at every tick, each boxed by the painter's sums of src/world/marks/field.ts: its digits' count times the
+digit step wide, a digit tall): 694 figures in the window in the ride; 84 of them touch another figure's box at
+some tick; 1,117 of the 22,774 ticks with a figure hold a touching pair; at most 13 figures at once and at most
+8 touching at once (tick 40,264). At step 34882 the stills show them: 7 over 7 over 11 on one another by the
+Boar Raider, and a 7 and a 3 side by side that read as 73 (the lead's "7, 73, 11"). LIMIT: no painter is
+registered in node, so a figure's height over a health mark is the stand-in's there; the page's may differ by
+the mark's height.
+
+### 6. The Captain at the wide window's top right corner (the lead, 8:41 PM MT)
+The ride is replays/la1-1-none-seed-0.json (a computer's; found by trying step 5551 in the four la1-1 rides of
+main: in the others he is elsewhere). MEASURED (`o845b.mjs wide replays/la1-1-none-seed-0.json 5551 stop`,
+errors 0): Captain 275, born at tick 5400; the rules call him on screen at tick 5415, 0.94 L inside the right
+edge and 0.39 L above the top edge; at step 5551 (tick 5431) his centre is 0.56 L inside the right edge, 0.49 L
+under the top edge and 2.11 L ABOVE the strip's lower edge: under the strip, in the corner. Of his first 32
+ticks his centre is past an edge 24 and under the strip 8, outside the HUD-safe rectangle all 32.
+THE MARKER: the boss-icon edge marker stands 0 of 32 ticks. He is a named elite, and l.127 gives that marker to
+"an active Boss, Lord, or Runner"; the screens' rule follows it. What stands for him, SEEN in the still with
+the HUD (66d605507836e64fb522; bare 05ba6167da5cf5bf42bd): his feet poke in at the very corner over the end of
+the experience bar; under the Pause box a dim guide-arrow tile with a small chevron pointing up at him (the
+HUD's, with the guide arrows on), and under it the scene's gold double chevron (the coming cue), pointing down
+into the field. Bare, the double chevron alone. So: under the strip he has the gold arrow and the cue, and no
+boss marker; a giant of a boss fight would have the boss marker there (the rule counts the strip: its safe
+rectangle begins 0.30 L under it), but in the four judged rides no Giant or Ogre is under the strip at any tick.
+
+WHAT THE PLAN'S CAMERA RULE GIVES THERE
+1. The Ogre, upright phone. game-plan/BALANCE-feel.md l.137 and l.176: the camera "never zooms out", "follows the
+   knight normally inside the ring, and uses HUD-safe edge markers for anything beyond the side edges"; the table,
+   l.146: "Floor fits (12.0 L)", edge markers "Yes (when off-centre)". The window is 6.11 L to a side (l.103) and
+   the wall line is 6.00 L from the ring's middle (l.132), and a boss enters at the ring's wall
+   (ENEMIES-bosses.md l.79). So the plan's camera, exactly followed, shows a boss on the wall line with his centre
+   0.11 L inside the edge when the knight is at the ring's middle: the picture measured here (0.69 L) is the
+   plan's rule and kinder than its middle case. The marker's border (l.405) is 0.50 L inside the edge and a marker
+   is pinned for a centre OUTSIDE it: at 0.69 L he is inside it and gets none; at the middle case he would get
+   one. No line of the plan keeps a boss's painted body inside the upright phone's window.
+2. The Captain. ENEMIES-elites.md l.18: an elite "enters from an unblocked camera edge" with a gold edge arrow.
+   BALANCE-feel.md l.398: the spawn band is past the visible screen edge. l.404: the logical camera rectangle
+   takes in "the area beneath the top HUD strip". l.405: the marker's border is 0.30 L below the strip. l.172 to
+   l.174: the camera rests on the knight, leads him and catches up; no line turns it to a body that arrives. So
+   the plan's camera, exactly followed, lets an elite come in at the top edge, or at a side within the strip's
+   depth, under the HUD: what the player is given is the gold arrow and the marker. Both are seen in all four.
+3. NOT the camera's, named because the same measure shows it: on wide the Captain's first tell starts with his
+   centre 0.23 L above the top edge, behind the row (he follows a rider riding away; by the rules he is on screen
+   since tick 5422, his circle 0.20 L inside). BALANCE-feel.md l.105 forbids "regular enemies" a tell off screen
+   and names "only bosses, lords, and authored cross-screen events" as the ones that may begin off screen. Whose:
+   the elites' rules, not the scene's. Not measured further.
+
+
+4. ADDED with BUILD-36B's quotes: l.137 and l.127 are kept on the upright phone as measured (zoom 1.00 in both
+   fights; the marker stands at every tick the Ogre's or the Giant's centre is outside the HUD-safe rectangle,
+   88 of 88). l.105's chevron is not built for a boss's lane (the screens') and was not called for in LA1.1.
+
+WAYS ON, none built (each changes the plan's camera or its spawn rule: the lead's word first)
+- (a) Leave the camera; count the strip's depth out of the "unblocked" edges of an arrival (the rules' spawn
+  place, the director's and the elites'). The smallest change, and none to the camera. MY PICK if one is wanted.
+- (b) Leave everything; the marker and the arrow are the plan's answer (what stands now).
+- (c) The upright phone's Ogre: pin a marker by the painted body's side and not the centre (the screens'), or
+  hold the camera on the ring's middle across the narrow side in a boss fight (the rider's step; against l.137).
+
+## SCENE clip rev 1: the walls' clip of a mark's picture, A STAND-IN in front of a wall (written Dec 3, 8:26 PM MT by my clock)
+
+THE ORDER (the lead, 5:31 PM and 6:31 PM MT): "The scene cuts the mark's picture at the same walls ... say
+whether the cut is exact or a stand-in"; "a stand-in never less than what hurts, named so in its report".
+THE ANSWER: A STAND-IN. On a way no wall stands in, the cut is exact (the mark's own rim). In front of a wall
+the picture is cut in slices of a turn's 240th part, each slice reaching as far as the farther of the wall's
+face at its two sides: so the shown mark is never less than what hurts and is more than it only inside a
+wall's body. MEASURED below: places that hurt and are not shown 0; places shown that do not hurt, on the
+floor 0.
+
+THE SHAS, on agent/scene-clip: e555d9c2 is the clip's code and test. Under it: rev 14 (agent/scene-30) and
+the contract's key agent/integration 90b093df (merge 9bc2b9f5: `clipCuts`, `clipWalls`, `clipCentre` with a
+sector's centre), which trial t36 holds. 409c96ad990822d1b3c5fb1ad913986c1802612e is the merge of main
+5c18b0b9 (T35), no conflict: THE TREE THAT WAS RUN WHOLE. Over it only rev 14's report (merge fbf6b4cf) and
+this section, no code: the sha handed in is named in the mail. The clip cannot stand without the key: it
+lands with 90b093df or after it, never before (the lead: "none lands a reader before the key"). Rev 14 does
+not need the clip. J LANES 0393820e (the lead, 7:43 PM MT: "the clip needs J LANES, which is in t36") is NOT
+in this branch: it is not on main, and my branch merges main only. Nothing of the clip reads a box's lane.
+
+WHAT IT HOLDS
+- src/scenes/level/wall-clip.ts (new): `wallCut(cx, cy, r, solids, dir, half)`: null = whole, [] = the
+  middle stands in a wall, else pieces {from, to, r} rising with no gap between them. A round mark, a ring
+  and a sector of half a turn or more: once round. A narrower sector: across its own wedge. Each wall's
+  side is asked once of the contract's `firstHit` with radius 0, the question the rules ask; at a wall's
+  silhouette the tangent's length. `inCut(pieces, cx, cy, x, y)`: a place is in the mark where any piece
+  holds it. `SLICES_A_TURN` 240 and `SIDE_HAIR` are the picture's own (no number of the game).
+- kinds.ts: DrawItem `cut`, the scene's own until WorldItem.cut is in src/contracts/world.ts (the lead's
+  YES of 6:31 PM MT; the contract's agent holds my words for his rev for t37).
+- model.ts: `clipWalls(state)` once a tick; a hazard's item carries `cut` only where the rules cut:
+  `clip === 'walls'`, not a shot, shape circle, ring or sector, and the printed middle equal to
+  `clipCentre(shape)`. Anything else is laid whole.
+- in-mark.ts: `inHazardItem` reads `cut` (the contract's agent, 6:53 PM MT, STATED by him: his box-readers
+  through my model, 0 differ of 165,832 and 0 of 140,572 places).
+- table.ts: the stand-in's draw lays a wedge a piece; and the PICK below.
+- dev/dev.ts `loadClip`, dev/clip-still.mjs: the stills.
+- tests/scenes/level/wall-clip.test.ts (24 tests).
+
+PICK (1 new; the scene's count 91): table.ts `WALL_SOLID`, l.983. A solid of class `wall` is drawn by the
+scene's own stand-in as a Long solid (a spine) or a Small one (round). Before, the scene's draw THREW on it
+("The scene has no row for the solid class "wall""): no map with a wall could be drawn at all. No painter
+is asked for it and SOLID_CLASSES is unchanged (the floors' painter's test reads that list). Easiest to
+undo: one row.
+
+MEASURED (on e555d9c2 where no other sha is named)
+- `WALL_CLIP_OUT=1 npx vitest run tests/scenes/level/wall-clip.test.ts`: 24 passed. Its lattice (a step of
+  U/4, 5,325 places a mark, 12 lays of walls, a circle, a ring, a tell and 8 sectors each) against the
+  contract's `clipCuts`: missed 0 in every row; farthest shown place from a wall 0.000 U.
+- By hand at a step of U/16 (about 83,490 places, 12 lays): missed 0 in every lay; shown and not hurting 7
+  to 284 places, every one inside a wall's body; on the floor 0. At 720 slices: over 3 to 105, floor 0.
+  240 was taken: pieces 16 to 241 a mark.
+- The subset (the scene's, the marks', the effects', the rider's, the floors', capture, app; 124 files,
+  with `--testTimeout 120000` because the page ride held the machine): 123 passed, 1 failed, 1508 tests
+  passed. The one: tests/world/effects/rings.test.ts, red on my tree without the effects' pair 06ba4ccb
+  (known since rev 12; main holds the pair now, and the file is green in the whole run below).
+- `npm run build` on 409c96ad: MEASURED 8:06 PM MT, exit 0 (outside addresses that could be loaded 0).
+- WHOLE RUN, MEASURED: `nice -n 15 npm test` on 409c96ad itself, alone, 8:06 to 8:25 PM MT, exit 0.
+      Test Files  752 passed (752)
+      Tests  11330 passed | 1 expected fail | 52 skipped | 9 todo (11392); vitest's own 1157.09s
+  plan-values check and tsc --noEmit: its first two steps, passed. tests/ui/paint-clip.test.ts, the one
+  time-limit red of rev 14's run under load, is green in it.
+- PICKS of the scene: MEASURED 91 by tools/picks.mjs on 409c96ad.
+- src/data/MANIFEST.json: not moved by me; whatever of it moved came with main's merge and the key's.
+
+THE STILLS (out/work/scene/clip/, FACTS.json beside them with each sha256; made by dev/clip-still.mjs on a
+laid scene, not a ride: no rule of today lays a wall, see NEEDS). Each a pair, keyed and whole, at 100 and
+200 percent. Looked at by me at 200 percent:
+- round, keyed: the disc ends along the wall's face and a wedge of shadow lies behind the post; nothing of
+  the mark behind the wall. FAULTS: no rim line on a cut mark; a saw-tooth stair along the wall's face,
+  lying on the wall's rim; sparse dark specks along the slices' seams.
+- ring (a tell), keyed: the band and the growing fill are cut the same way; the same faults.
+- sector, keyed: the wedge pointing down ends at the wall; the teeth are plainest at its right side.
+- the whole pair of each: the mark painted over wall and post, with its rim line.
+- pixels of the cut that differ within a pair: 194,452, 190,856 and 123,152 of 1,018,080.
+
+NEEDS, none read by guessing
+1. WorldItem.cut in src/contracts/world.ts (the contract's agent, for t37). Until a painter reads it he
+   paints the mark whole: on the page the marks' painter paints a hazard, so THE PAGE SHOWS NO CUT YET
+   (STATED; whole is more than what hurts, never less). The marks' painter is told in a low mail.
+2. No rule of src/sim lays a solid of class `wall` or a hazard with `clip: 'walls'` today (STATED by grep
+   on e555d9c2): the clip is proved on laid scenes only. A ride's still waits for the first maker.
+3. A solid of class `gate` still throws in the scene's draw: no row, no word of the plan for its picture.
+4. A mark printed off what hurts (a footprint whose middle is not `clipCentre`) with the key is laid whole:
+   the contract gives no middle to cut the print from.
+5. A capsule and a box with the key: the contract cuts nothing there (clip.ts), and so does the scene.
+
+NOT DONE: an exact cut (a polygon along the wall's face in place of slices); the rim line of a cut mark;
+a wall's own picture (the stand-in draws it as a Long or a Small solid).
+
+## SCENE 29 rev 14: Reduce Motion's bit on every spark and ring (O817) (written Dec 3, 8:07 PM MT by my clock)
+
+THE SHAS, on agent/scene-30 (agent/scene-29 stays at rev 13 922d02aa, which trial t36 holds):
+- 8929a809: the order of 6:12 PM MT (O817). src/scenes/level/model.ts: the going's cue and the coming's cue
+  (kind `ring`, looks `going` and `coming`), the two rings the model lays itself, carry FLAG.reduceMotion
+  while the option is on. src/scenes/level/kinds.ts: the bit's doc says so. New test
+  tests/scenes/level/reduce-motion.test.ts (3 tests): every item of the kinds spark, ring and burst of a
+  ride with the option on carries the bit, and none with it off.
+- 0c0fe822: tests only. tests/scenes/level/rider-rise-fall.test.ts and since-end.test.ts: the two tests
+  that ride the real rules to a death get the long test's time (LONG_TEST_MS, 60 s; no number of the game).
+  MEASURED under the page ride's load: 4.8 s and 3.5 s of the 5 s limit, red by the limit alone.
+
+RED FIRST, MEASURED before the fix: `npx vitest run tests/scenes/level/reduce-motion.test.ts`: 2 of 3 failed
+(the going's cue and the coming's cue with the option on and no bit). The third passed: the sparks (the
+Smite's with them), the burst and a heal's ring have carried the bit since rev 10 afa4a3b4. That rev was
+not on main fc03d98d (it is on 5c18b0b9): STATED, why the effects' painter still saw the rays on the copy then up.
+After the fix: reduce-motion, going, coming, marks-held, seam-rider: 5 files, 43 passed, 0 failed.
+
+A CLASS ADDED TO WHAT ANOTHER PART READS (the lead's rule of 6:36 PM MT): the items of kind `ring` with
+look `going` and `coming` now carry FLAG.reduceMotion. The marks' painter paints them: told in the rev's mail.
+
+- db21a7959cfe3ebda7740ae53fe92e611632181c: the merge of main 5c18b0b9 (T35), no conflict. Main holds the
+  effects' pair 06ba4ccb and WEAPONS 13 b015c8b6 now, so no scratch is needed: the run is on the branch itself.
+  The sha handed in is the one commit over it that holds this report and no code (named in the mail).
+
+WHOLE RUN, MEASURED: `nice -n 15 npm test` on db21a795 itself, 7:44 to 8:05 PM MT, exit 1.
+    Test Files  1 failed | 747 passed (748)
+    Tests  1 failed | 11276 passed | 1 expected fail | 51 skipped | 9 todo (11338); vitest's own 1250.70s
+  THE ONE RED IS A TIME LIMIT, named with both times (the lead's line of 7:43 PM MT): tests/ui/paint-clip.test.ts,
+  "in every carried file with a window that cuts ...", "Test timed out in 5000ms" at 5358 ms. The run was NOT
+  alone: my four page rides for O845 ran beside it from 7:48 to 7:58 PM MT (Chromium on three of the four cores).
+  Run again alone on the same sha at 8:05 PM MT (`nice -n 15 npx vitest run tests/ui/paint-clip.test.ts`):
+  1 file, 3 passed, 0 failed, that test 2723 ms. Not the scene's file; the file is one of the five the lead named.
+  No other file failed. A second whole run was not made (the lead: no whole run to pass the time).
+plan-values check and tsc --noEmit: the first two steps of that run, passed (it reached vitest).
+`npm run build` on db21a795: MEASURED 8:06 PM MT, exit 0 (outside addresses that could be loaded 0).
+PICKS of the scene: MEASURED 90 by tools/picks.mjs (no new one).
+src/data/MANIFEST.json: not moved by me; whatever of it moved came with main's merge.
+
+OWED, closed by this sha: O817 8929a809.
+NOT DONE in rev 14: nothing of the order is left out. The bit is laid on the item; what a painter does
+with it is the painter's (STATED: the effects' and the marks' painters read it; not measured by me).
+
 ## SCENE 29 rev 13, its whole runs, the two lanes' tests and the hair (written Dec 3, 6:30 PM MT by my clock)
 
 THE SHAS, all on agent/scene-29 over main fc03d98d:

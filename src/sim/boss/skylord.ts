@@ -175,7 +175,7 @@ export function skylordKit(data: SimData, land: number): SkylordKit {
     },
     call: {
       name: kitCard('S3').name,
-      // Card S3, Strike (l.456): "inside it the knight takes a Graze and is not moved".
+      // Card S3, Strike (l.455): "inside it the knight takes a Graze and is not moved".
       class: 'Graze',
       tellS: data.number('skylord.call.tell_s'),
       strikeS: kitCardDurationS('S3', 'Strike'),
@@ -183,7 +183,7 @@ export function skylordKit(data: SimData, land: number): SkylordKit {
       radiusL: kitCardNumber('S3', 'Strike', 'to_L'),
       // The shared rule of l.157: "Travelling bands are 0.6 L thick unless the card says otherwise".
       bandL: proseNumber('travelling_band_thick_L'),
-      // "Up to three Fliers enter at the edges" (l.456).
+      // "Up to three Fliers enter at the edges" (l.455).
       fliers: kitNumber('S3', 'Strike', 'count'),
     },
     cross: {
@@ -937,7 +937,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
 
   /**
    * The shriek's band at a share of its strike; the whole disc as the mark of its tell (card S3).
-   * PICK (l.456 "the shriek's band grows to 3 L; inside it the knight takes a Graze" beside l.157 "hurt only
+   * PICK (l.455 "the shriek's band grows to 3 L; inside it the knight takes a Graze" beside l.157 "hurt only
    * where they are at that moment"): the band's outer edge runs from the Skylord to the card's radius over
    * the strike and the band is the shared thickness deep behind it, as the frame's Warcry Rally.
    */
@@ -946,7 +946,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     return { kind: 'ring', x: body.pos.x, y: body.pos.y, rInner: whole ? 0 : Math.max(0, outer - kit.call.bandL), rOuter: outer };
   }
 
-  /** Up to the card's count of Fliers enter at the marks, no more than the cap leaves room for (l.456, l.107). */
+  /** Up to the card's count of Fliers enter at the marks, no more than the cap leaves room for (l.455, l.107). */
   function callFliers(state: State, ctx: Ctx, fight: BossFight): void {
     const kit = kitFor(state, ctx);
     const own = skylordOwn(fight);
@@ -1151,7 +1151,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
           const second = state.hazards.find((h) => h.id === own.preview);
           const tellS = tellSeconds(ctx.data, own, kit.cross.tellS);
           own.preview = -1;
-          // The lane is the Skylord's own, laid as a capsule: a box is no lane of its (contract 3B, role.ts).
+          // The lane as it was laid: a capsule today (the STAND-IN), a box where the lane's form is one; the
+          // way-out check reads either (role.ts, ownShape; BUILD-36, the box readers).
           const lane = second ? ownShape(second.shape) : null;
           if (second && lane && frame.wayOut(state, ctx, fight, state.rider.pos, tellS, [lane])) {
             second.own['mark_state'] = 'tell';
@@ -1182,7 +1183,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         setOpen(state, ctx, fight, false, tick);
         return beginStep(state, ctx, fight, body, own.step + 1);
       case 'recovery':
-        // "it takes off again" (l.457); the land's rest follows (l.425).
+        // "it takes off again" (l.456); the land's rest follows (l.425).
         own.air = 'air';
         return restNow(state, ctx, fight, body);
       case 'flight':

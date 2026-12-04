@@ -7,7 +7,7 @@
 // and the land he opens are read from his section of the plan (numbers.ts, lordSection).
 import type { Ctx, DangerMarkKind, Hazard, Shape, Tick, Vec } from '../../contract/index';
 import { boltCard, callCard, classOf, fanCard, nameOf, stampCard, timesOf } from './cards';
-import { frontFoot, helperBodies, holdInRing, laid, lay, moment, paceHelper, printLane, spend } from './frame';
+import { frontFoot, helperBodies, holdInRing, laid, lay, moment, paceHelper, printLane, runs, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, head, laneBox, rad, toWall, unitOf } from './geometry';
 import { PLACE, lordHelpers, measure, named } from './numbers';
@@ -48,6 +48,11 @@ function antlerRush(code: string, heading: string): LordCard {
   // "travels at 4.5 L per 0.65 s": the Strike's second length over its second time (its first length is the
   // head's depth and its first time the longest strike).
   const pace = measure(heading, 'Strike', 'L', PLACE.SECOND) / measure(heading, 'Strike', 's', PLACE.SECOND);
+  // "Set the end to 4.5 L or the first rim stop, whichever is nearer": his body stops inside the wall.
+  const travelOf = (c: CardCtx): number => {
+    const ring = c.fight.ring!;
+    return Math.min(far, toWall({ x: ring.x, y: ring.y, r: ring.r - c.body.radius }, c.body.pos, c.own.aim));
+  };
   /** The middle line of a tip: across from the lane's by half the notch and half the tip. */
   const tipFrom = (at: Vec, aim: number, strip: number, side: number): Vec =>
     along(along(at, aim, strip), aim + (side * TURN) / 4, notch / 2 + tip / 2);
@@ -58,10 +63,14 @@ function antlerRush(code: string, heading: string): LordCard {
     ...timesOf(heading),
     call: false,
     ready: () => true,
+    // A run the wall cuts to no tick of its time (frame.ts, runs; O824) is no lane and no run: the card has
+    // no placement at this lock. W1 is his plain fallback (l.133), so the frame takes the harmless plain
+    // recovery (l.30); where another lord's card stands here, its phase's plain fallback.
+    // PICK (l.144 "A clipped lane ends on arrival" names no card for a lane of no time; l.30): as V4's run
+    // (cards.ts, runCard). To undo: `fits` off.
+    fits: (c) => runs(c, travelOf(c), pace),
     tell(c, strikeAt) {
-      const ring = c.fight.ring!;
-      // "Set the end to 4.5 L or the first rim stop, whichever is nearer": his body stops inside the wall.
-      const travel = Math.min(far, toWall({ x: ring.x, y: ring.y, r: ring.r - c.body.radius }, c.body.pos, c.own.aim));
+      const travel = travelOf(c);
       // "A clipped lane ends on arrival and leaves the notch at its actual marked end": the fork is the last
       // stretch of the lane as it is, and the strip what is left before it.
       const fork = Math.min(forkL, travel);
@@ -74,7 +83,9 @@ function antlerRush(code: string, heading: string): LordCard {
       c.own.mem['strip'] = strip;
       // The marks in their order: the strip (when the lane has one), then the left tip and the right.
       // "Tell: Charge lane" (l.142): the strip's rectangle and each tip's are their marks, a charge lane's.
-      if (strip > 0) layStretch(c, this, 'lane', at, c.own.aim, strip, wide, strikeAt, of).own['part'] = 'strip';
+      // A strip whose own time comes to no tick (a run a hair longer than its fork) is not laid: the front is
+      // in the fork from its first tick (O824).
+      if (runs(c, strip, pace)) layStretch(c, this, 'lane', at, c.own.aim, strip, wide, strikeAt, of).own['part'] = 'strip';
       for (const side of [-1, 1]) {
         if (fork > 0) layStretch(c, this, 'lane', tipFrom(at, c.own.aim, strip, side), c.own.aim, fork, tip, strikeAt, of).own['part'] = side < 0 ? 'left' : 'right';
       }
