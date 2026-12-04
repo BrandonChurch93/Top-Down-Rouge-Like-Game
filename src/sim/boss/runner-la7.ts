@@ -36,6 +36,7 @@
 //   name no shadow stretches and no rest is held.
 // - "its hounds' copies cannot be pinned" (l.196): a copy has no shadow here; only this body's is read.
 import type { BossFight, Ctx, Enemy, Json, State, Tick, Vec } from '../contract/index';
+import { sayBeat, sayMoment } from './beats';
 import { dist, laySignOwn, namedOrNull, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 import { runnerOwn } from './runner';
@@ -43,6 +44,9 @@ import type { RunnerSeams } from './runner';
 
 /** The key of fight.own this signature keeps its state under. */
 export const PIN_THE_SHADOW_KEY = 'runner.la7';
+
+/** The signature's name on its card (l.192), and the name its tell is said under. */
+const NAME = 'Pin the Shadow';
 
 /** The seam's own word for "no coin is spilled" (runner.ts, RunnerSeams.shies). No number of the game. */
 const NO_COINS = 0;
@@ -91,7 +95,7 @@ export function pinTheShadow(): Signature<RunnerSeams> {
   return {
     land: 7,
     role: 'Runner',
-    name: 'Pin the Shadow',
+    name: NAME,
     key: PIN_THE_SHADOW_KEY,
     seams: {
       begin(_state, _ctx, fight) {
@@ -154,11 +158,17 @@ export function pinTheShadow(): Signature<RunnerSeams> {
         if (!own.stretch && own.owed !== null && role.phase === 'rest' && role.step === own.owed && !marked(state, body)) {
           own.stretch = { from: tick, until: tick + ctx.ticks(ctx.data.number('horsethief.shadow_s')), step: role.step };
           own.owed = null;
+          // "hob_shadow_stretch; warning (tell) of Pin the Shadow" (the cue B333): the tick the shadow
+          // stretches out. The shadow is no hazard, so the tell is said here, with no hazard and no class
+          // (it hurts nothing), at the horse.
+          sayBeat(ctx, body, NAME, 'none', 'tell', body.pos);
         }
         const shadow = shadowOf(ctx, fight, body);
         if (!shadow || dist(state.rider.pos, shadow.head) > ctx.data.number('rider_body_radius_L')) return null;
         // Pinned, the shadow stays stretched to the end of the opening (`tick` reads it off the role).
         own.pinned = true;
+        // "hob_shadow_pinned; signature or counter moment: Pin the Shadow" (the cue B334): the tick of the pin.
+        sayMoment(ctx, body, 'B334');
         return { openS: ctx.data.number('horsethief.pinned_open_s'), coins: NO_COINS };
       },
     },
