@@ -60,7 +60,11 @@ MEASURED on e135e29e7f173e6969758461baa1ae22a2613703 (the union with main 5a9039
 
 THROWN AWAY: a whole run on b0fdd4d0 begun 7:35:55 AM MT and stopped by me at 7:37:19 AM MT, before it gave a count, to mark the PICKs first; no result is taken from it.
 
-The real browser (tests/app/save/page-check.mjs): NOT RUN on this rev at the hand-in. MEASURED by grep: the check never asks Retry save (0 uses of `retry` in it), and this rev changes Retry save alone (and what `seize` hands back to it). Its last run stands on 74ff41c8 (the section below).
+The real browser (tests/app/save/page-check.mjs): NOT RUN on this rev at the hand-in. MEASURED by grep: the check never asks Retry save (0 uses of `retry` in it), and this rev changes Retry save alone (and what `seize` hands back to it).
+
+RUN AFTER THE HAND-IN, MEASURED on d769ecfe (e135e29e's tree and this report), `node tests/app/save/page-check.mjs`, alone, 8:05:35 to 8:12:20 AM MT: exit 0, ALL PASS, 36 of 36 lines; 9a 0 LATE of 500 takings; 9b 0 LATE of 52; a Take over from a tab that never replies waited 4.02 s. As on 74ff41c8 (the section below).
+
+A time of mine set right: my hand-in mail to the lead is headed 8:06 AM MT; I typed that and did not read it. The machine's clock read 8:05 AM MT when this section was written and 8:05:35 AM MT when the page check began, after the mail.
 
 ### What stays open
 
