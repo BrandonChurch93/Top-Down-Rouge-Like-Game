@@ -308,10 +308,10 @@ export type Interlude = {
   /** True while a beat holds the body on the ground (Beat.ground), and through the stand it ends in. */
   ground: boolean;
   /**
-   * While the body is under (Beat.under): where it comes up, and whether its touch hurt before it went
-   * under. Null: it is above.
+   * While the body is under (Beat.under): where it comes up, whether its touch hurt before it went under,
+   * and what its body said of where it was (Enemy.pose) where it said a thing. Null: it is above.
    */
-  under: { x: number; y: number; contact: boolean } | null;
+  under: { x: number; y: number; contact: boolean; pose?: NonNullable<Enemy['pose']> } | null;
 };
 
 /** The part of a role's bag the beats keep. */
@@ -452,6 +452,9 @@ export function beats(host: BeatHost) {
     if (!body || body.gone) return;
     body.targetable = true;
     body.contact = under.contact;
+    // It says again what it said before it went under (a body that said nothing says nothing).
+    if (under.pose === undefined) delete body.pose;
+    else body.pose = under.pose;
   }
 
   /** A beat begins: its marks lock. */
@@ -460,10 +463,14 @@ export function beats(host: BeatHost) {
     // A beat that takes the place of one under way, in its tell under the ground: the body is up first.
     if (own.inter) surface(state, fight, own.inter);
     const body = beat.under ? enemyById(state, fight.enemyId) : undefined;
-    const under = beat.under && body ? { x: beat.under.toward.x + 0, y: beat.under.toward.y + 0, contact: body.contact } : null;
+    const under: Interlude['under'] = beat.under && body ? { x: beat.under.toward.x + 0, y: beat.under.toward.y + 0, contact: body.contact } : null;
     if (under && body) {
+      if (body.pose !== undefined) under.pose = body.pose;
       body.targetable = false;
       body.contact = false;
+      // Under the ground its body says so (CONTRACT 3, E3, `Enemy.pose` 'under', written by the body's
+      // owner; the lead's order of Dec 4, 2026, 2:01 PM MT), from this tick to the tick it comes up.
+      body.pose = 'under';
     }
     // A beat that takes the place of one that held the body on the ground holds it there.
     const ground = beat.ground === true || own.inter?.ground === true;

@@ -348,7 +348,8 @@ describe.each(CASES)('a beat that takes the $name under (Beat.under)', (c) => {
     const { f, was } = gone(middle);
     expect(was.targetable).toBe(true);
     const o = bag(f);
-    expect(o.inter!.under).toEqual({ ...middle(f), contact: true });
+    // What its body said of where it was is kept with it (the Skylord: 'air'; the others said nothing).
+    expect(o.inter!.under).toEqual({ ...middle(f), contact: true, ...(was.pose === undefined ? {} : { pose: was.pose }) });
     expect(JSON.parse(JSON.stringify(o.inter))).toEqual(o.inter);
     const stood = { ...f.body.pos };
     const tell = f.ctx.ticks(T.tell + extra(f));
@@ -382,19 +383,23 @@ describe.each(CASES)('a beat that takes the $name under (Beat.under)', (c) => {
     tick(f);
     expect(bag(f).inter).toMatchObject({ part: 'strike', under: null });
     expect(f.body.pose).toBe(was.pose);
+    if (c.name === 'Skylord') expect(f.body.pose).toBe(skylordOwn(f.fight).air);
 
     const ended = gone(middle);
     expect(ended.f.body.pose).toBe('under');
     ended.seams.beatTick = () => ({ openS: T.open, coins: 0, skip: 0, slowTo: null });
     tick(ended.f);
     expect(bag(ended.f).inter).toMatchObject({ part: 'stand', under: null });
-    expect(ended.f.body.pose).toBe(ended.was.pose);
+    // The Skylord stands open on the ground (the stand sets it down), and says nothing there.
+    expect(ended.f.body.pose).toBe(c.name === 'Skylord' ? undefined : ended.was.pose);
+    if (c.name === 'Skylord') expect(skylordOwn(ended.f.fight).air).toBe('ground');
 
     const again = gone(middle);
     expect(again.f.body.pose).toBe('under');
     again.f.role.rest(again.f.state, again.f.ctx, again.f.fight, again.f.body, T.open);
     expect(bag(again.f).inter).toBeNull();
-    expect(again.f.body.pose).not.toBe('under');
+    expect(again.f.body.pose).toBe(again.was.pose);
+    if (c.name === 'Skylord') expect(again.f.body.pose).toBe(skylordOwn(again.f.fight).air);
   });
 
   it('a place beyond the ring wall: it comes up inside the wall', () => {
