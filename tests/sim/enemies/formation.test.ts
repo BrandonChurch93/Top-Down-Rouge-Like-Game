@@ -802,6 +802,28 @@ describe('Geometric Formation: the Acolytes\' file', () => {
     for (const e of all) expect(marchingIn(e)).toBe(1);
   });
 
+  it('holds the bracket through the ticks a body of the file is held inside its grace (l.606; the manager\'s BUILD-57, point 10 (c))', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), east(bed), clearRow());
+    const last = all[all.length - 1]!;
+    bed.step(2);
+    const h = bracketOf(bed.state, 1)!;
+    expect(h).toBeDefined();
+    for (const e of all) expect(e.onScreenTick).toBe(last.onScreenTick);
+    // A Freeze as the weapons write it (Enemy.stunUntil), laid on one body inside the file's grace: a tick
+    // the body is held is no tick of its grace, and the frame's one reading (Host.graceOver) is the rule's.
+    const held = graceTicks(bed);
+    last.stunUntil = bed.state.clock.tick + 1 + held;
+    const limit = bed.ctx.data.stepHz * bed.ctx.data.stepHz;
+    let i = 0;
+    for (; i < limit && h.phase !== 'spent'; i++) bed.step(1);
+    expect(i).toBeLessThan(limit);
+    // Spent by the rule's look on the tick the held body's grace is over: as many ticks late as it was held.
+    expect(bed.state.clock.tick).toBe(last.onScreenTick + graceTicks(bed) + held);
+    expect(h.own['out']).toBe('faded');
+    for (const e of all) expect(marchingIn(e)).toBe(1);
+  });
+
   it('marches no body whose word is not whole, and stumbles on none (l.605)', () => {
     const bed = bedAt();
     const e = put(bed, ACOLYTE, east(bed), clearRow());

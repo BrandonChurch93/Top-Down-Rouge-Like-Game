@@ -13,7 +13,7 @@ import { FAMILIES, TEXT_SIZES, carried, laid, said, sayings, storeOn, uncontroll
 import * as road from '../../../src/ui/binders/store';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { OPENS } from '../../../src/ui/binders/g2/deeds';
-import { pressable, unanswered } from './g2-kit';
+import { artOn, artsTold, pressable, unanswered } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -37,6 +37,16 @@ const buyOn = (elements: LayoutElement[]): LayoutElement | null => find(elements
 const fileOf = (moment: string, family: string = FAMILIES[0], size: string = TEXT_SIZES[0]): LayoutFile => FILES.find((f) => f.moment === moment && f.family === family && f.size === size)!.file;
 
 describe('the binder of the Store', () => {
+  it('the thing picked stands in its medallion: a whole picture of an item that is an element of its own, in no panel, is told to the painter by the item\'s file, in every file as bound', () => {
+    let places = [].length;
+    for (const of of LAID) {
+      const alone = shown(of.file, viewOn(of.file.elements)).filter((el) => el.hidden !== true && artOn(el) !== null);
+      expect(artsTold(of.file, alone), of.name).toEqual(alone.map(artOn));
+      places += alone.length;
+    }
+    // The weapons' tab shows one in every family and Text size.
+    expect(places).toBeGreaterThanOrEqual(FAMILIES.length * TEXT_SIZES.length);
+  });
   it('is found by its file; the things, their prices and what opens them are the catalogue\'s rows', () => {
     for (const id of screens) expect(BINDERS[id]).toBe(bind);
     const groups = Object.entries(catalogue).filter(([g]) => g.startsWith(GROUP));

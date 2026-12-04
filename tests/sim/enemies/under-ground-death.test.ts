@@ -210,31 +210,60 @@ describe('a status pays under ground, and a body that dies there dies a true dea
     expect(hitsOf(r.events, r.e.id)).toEqual([]);
   }, LIMIT_MS);
 
-  it('the pick: a part that is not to be hit, and a body of the boss\'s that is not, turn a tick of a status away as before', () => {
-    let asked = 0;
+  /** The loop with the real enemies and a boss whose `damage` counts what it is asked and answers `dealt`. */
+  function withBoss(dealt: (hit: EnemyHit) => number): { sim: Sim; asked: EnemyHit[] } {
+    const asked: EnemyHit[] = [];
     const stubs = stubModules();
     const sim = createSim({ ...firstRideStart(), level: levelId({ land: LAND.number, level: 1 }) }, 1, 'computer', {
       ...stubs, enemies, field,
-      boss: { ...stubs.boss, damage: (state, ctx, e, hit) => { asked += 1; return stubs.boss.damage(state, ctx, e, hit); } },
+      boss: { ...stubs.boss, damage: (_state, _ctx, _e, hit) => { asked.push(hit); return { dealt: dealt(hit), killed: false }; } },
     });
+    return { sim, asked };
+  }
+
+  it('the pick: a part that is not to be hit turns a tick of a status away as before', () => {
+    const { sim, asked } = withBoss(() => 0);
     const rider = sim.state.rider.pos;
     const body = bodyId(sim.data, LAND.code, LAND.burrower);
     const far = settingNumber('despawn_far_margin_L');
     const holder = enemies.spawn(sim.state, sim.ctx, { body, form: 'regular', pos: { x: rider.x + far, y: rider.y }, hpMult: 1, hp: null, slot: -1 });
     const part = enemies.spawn(sim.state, sim.ctx, { body, form: 'part', pos: { x: rider.x + far, y: rider.y + holder.radius * 4 }, hpMult: 1, hp: null, slot: -1, parent: holder.id });
-    const bossBody = enemies.spawn(sim.state, sim.ctx, { body, form: 'regular', pos: { x: rider.x - far, y: rider.y }, hpMult: 1, hp: null, slot: -1 });
-    bossBody.owner = 'boss';
+    // A part of the boss's too: what a part answers outside its card's time is the part's (BUILD-57, 3 (c)).
+    const bossPart = enemies.spawn(sim.state, sim.ctx, { body, form: 'part', pos: { x: rider.x - far, y: rider.y + holder.radius * 4 }, hpMult: 1, hp: null, slot: -1, parent: holder.id });
+    bossPart.owner = 'boss';
     const events: SimEvent[] = [...sim.step().events];
     events.length = 0;
-    for (const e of [part, bossBody]) {
+    for (const e of [part, bossPart]) {
       const hp = e.hp;
       e.targetable = false;
       const hit: EnemyHit = { enemyId: e.id, amount: holder.maxHp / 8, crit: false, weapon: sim.state.meta.start.loadout.starter as DataId, kind: 'status' };
-      expect(enemies.damage(sim.state, sim.ctx, hit), e.form).toEqual({ dealt: 0, killed: false });
+      expect(enemies.damage(sim.state, sim.ctx, hit), e.owner).toEqual({ dealt: 0, killed: false });
       expect(e.hp).toBe(hp);
     }
     events.push(...sim.step().events);
-    expect([hitsOf(events, part.id), hitsOf(events, bossBody.id), asked]).toEqual([[], [], 0]);
+    expect([hitsOf(events, part.id), hitsOf(events, bossPart.id), asked.length]).toEqual([[], [], 0]);
+  }, LIMIT_MS);
+
+  // The manager's BUILD-57, point 3 (a) (work/manager/BUILD-57.md l.20, l.21): "A TICK OF A BLEED OR A BURN PAYS
+  // ON A BODY WHEREVER THE PLAN DOES NOT CALL THAT BODY INVULNERABLE, UNHITTABLE OR GONE. A body the player
+  // cannot aim at is not by that a body that cannot be hurt." The states of a boss's body are the boss's own:
+  // this module hands the tick on and tells the boss's answer; it knows none of them.
+  it('BUILD-57 3 (a): a tick of a status on a body of the boss\'s that is not to be hit is handed on to the boss, whose answer is the answer; a blow is not', () => {
+    const { sim, asked } = withBoss((hit) => hit.amount);
+    const rider = sim.state.rider.pos;
+    const body = bodyId(sim.data, LAND.code, LAND.burrower);
+    const far = settingNumber('despawn_far_margin_L');
+    const bossBody = enemies.spawn(sim.state, sim.ctx, { body, form: 'regular', pos: { x: rider.x - far, y: rider.y }, hpMult: 1, hp: null, slot: -1 });
+    bossBody.owner = 'boss';
+    sim.step();
+    bossBody.targetable = false;
+    const amount = bossBody.maxHp / 8;
+    const hitOfKind = (kind?: HitKind): EnemyHit => ({ enemyId: bossBody.id, amount, crit: false, weapon: sim.state.meta.start.loadout.starter as DataId, ...(kind === undefined ? {} : { kind }) });
+    for (const kind of [undefined, 'direct', 'area'] as const) expect(enemies.damage(sim.state, sim.ctx, hitOfKind(kind)), String(kind)).toEqual({ dealt: 0, killed: false });
+    expect(asked).toEqual([]);
+    const tick = hitOfKind('status');
+    expect(enemies.damage(sim.state, sim.ctx, tick)).toEqual({ dealt: amount, killed: false });
+    expect(asked).toEqual([tick]);
   }, LIMIT_MS);
 
   it('a body that is gone takes no tick: nothing dealt, nothing told, no second death', () => {

@@ -203,6 +203,9 @@ export function emptyBankClapper(): Signature<WarlordSeams> {
        * the approach circle of line 141 and the open sign shows": his place is his middle, and the open sign
        * shows while the window is open.
        * PICK (rule 2 "inside the approach circle" does not say whose the circle's own line is): the line is inside.
+       * BUILD-57 point 4 (a), "A TICK IS DAMAGE AND NEVER A HIT" (F2, F3): a tick of a status the weapon laid
+       * is no hit of l.142. The role does not ask this seam for one (role.ts, `isTick`; warlord.ts, `hit`),
+       * so nothing is read of the hit's kind here: what is asked is a weapon's own hit, and only where he stands.
        */
       rung(state, ctx, fight, body) {
         const own = clapperOwn(fight);

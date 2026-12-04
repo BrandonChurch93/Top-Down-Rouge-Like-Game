@@ -22,6 +22,8 @@ export interface SoundMemory {
   cards: Record<number, string>;
   /** The weapons the knight has carried, by id. */
   carried: DataId[];
+  /** The weapons that evolved, by the id their slot keeps (the base weapon's): the id each became. */
+  evolved: Record<DataId, DataId>;
   /** How many bodies are alive of each body id and of each form (a form's key has FORM_MARK before it). */
   alive: Record<string, number>;
   /** True when a level was earned since the last hand opened: the next hand is no link of a chain. */
@@ -38,7 +40,7 @@ export interface SoundMemory {
 export const landOf = (level: RunStart['level']): string => level.split('.')[0]!;
 
 export function newMemory(start: RunStart): SoundMemory {
-  return { land: landOf(start.level), mount: start.loadout.mount, bodies: {}, cards: {}, carried: [], alive: {}, earned: false, stages: {}, lords: {}, snapped: {} };
+  return { land: landOf(start.level), mount: start.loadout.mount, bodies: {}, cards: {}, carried: [], evolved: {}, alive: {}, earned: false, stages: {}, lords: {}, snapped: {} };
 }
 
 /** The word of a body's snap of its links (src/sim/contract/events.ts, ENEMY_BEATS). */
@@ -59,6 +61,19 @@ function carries(memory: SoundMemory, weapon: DataId | null, out: Signal[]): voi
 
 /** Before a form's name in `alive`, so that no body id is taken for a form. */
 const FORM_MARK = 'form:';
+
+/**
+ * The word the sound list names a weapon by. The rules keep an evolved weapon under its base's id (the
+ * contract's Slot: `item` stays, `form` turns 'evolved'; src/sim/weapons/recipes.ts, applyRecipe, after
+ * exact-rules A1) and say that id in every beat, hit, kill and heal of it. The sound list names the evolved
+ * weapon by its evolved id (game-plan/SOUND.md l.1773 to l.1777, the carriers of W042 to W046:
+ * `storm_falcons; evolved_storm_eagles; the_wild_hunt`, and W046 `evolved_storm_eagles` alone).
+ *
+ * PICK (game-plan/GAME-PLAN-exact-rules.md l.53, D4: "An evolution replaces the weapon in its original slot"):
+ * the sound knows an evolved weapon by the rules' `evolved`, the one place a slot turns evolved, said on that
+ * tick. A slot evolved with no such event would be heard by its base's id; tests/sound/arms.test.ts holds that edge.
+ */
+const named = (memory: SoundMemory, weapon: DataId): DataId => memory.evolved[weapon] ?? weapon;
 
 /** A weapon leaves the knight's hand for good (it evolved, it was fused away): its loop ends. */
 function laysDown(weapon: DataId, out: Signal[]): void {
@@ -101,7 +116,7 @@ const LORD = 'lord';
 const STAGES: Record<string, Record<string, string>> = stagesJson;
 
 function firedBy(memory: SoundMemory, event: Extract<SimEvent, { type: 'weaponFired' }>): DataId {
-  if (event.slot >= NONE) return event.weapon;
+  if (event.slot >= NONE) return named(memory, event.weapon);
   const line = Object.keys(memory.stages).find((word) => event.weapon.endsWith(`_${word}`));
   if (line === undefined) return event.weapon;
   return STAGES[line]?.[String(memory.stages[line])] ?? event.weapon;
@@ -138,7 +153,7 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       const of = memory.bodies[event.id];
       // A hit no weapon of the rider dealt (the contract's `source: 'enemy'`, H13: a Sapper's blast) is credited
       // to no weapon, whatever `weapon` holds; a null there is no weapon either.
-      const weapon: DataId | null = event.source === 'enemy' ? null : (event.weapon as DataId | null);
+      const weapon: DataId | null = event.source === 'enemy' || event.weapon === null ? null : named(memory, event.weapon);
       // A weapon first seen in a hit (a loan, a weapon of a chest) is carried from then.
       carries(memory, weapon, out);
       if (event.guarded) {
@@ -167,7 +182,7 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       delete memory.snapped[event.id];
       if (!event.credit) break;
       const fall = [signal('enemyKilled.body', event.body), signal('enemyKilled.form', event.form)];
-      if (event.weapon !== null) fall.push(signal('enemyKilled.weapon', event.weapon));
+      if (event.weapon !== null) fall.push(signal('enemyKilled.weapon', named(memory, event.weapon)));
       out.push(...(snap === null ? fall : fall.map((half) => ({ ...half, after: snap }))));
       break;
     }
@@ -175,7 +190,8 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       out.push(signal('riderHit', event.class));
       break;
     case 'riderHealed':
-      out.push(signal('riderHealed', event.source));
+      // A weapon that heals says its own id as the source (src/sim/weapons/censer.ts); any other source is no key of `evolved`.
+      out.push(signal('riderHealed', named(memory, event.source)));
       break;
     case 'pickupCollected':
       // A large gem sounds as P002 and not as P001 too ("small or middle", game-plan/SOUND.md l.1460, l.1461).
@@ -218,12 +234,17 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       // game-plan/GAME-PLAN-exact-rules.md l.53 (D4): "An evolution replaces the weapon in its original slot".
       out.push(signal('evolved', event.into));
       laysDown(event.item, out);
+      memory.evolved[event.item] = event.into;
       carries(memory, event.into, out);
       break;
     case 'fused':
       // The same line: a fusion "replaces the earlier occupied parent slot with the fused item and empties the other slot".
       out.push(signal('fused', event.into));
-      for (const parent of event.parents) laysDown(parent, out);
+      // An evolved parent counts (D3): it is laid down by the word it was carried by, and its slot is no more.
+      for (const parent of event.parents) {
+        laysDown(named(memory, parent), out);
+        delete memory.evolved[parent];
+      }
       carries(memory, event.into, out);
       break;
     case 'mutationStage':

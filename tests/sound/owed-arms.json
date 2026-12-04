@@ -1,0 +1,32 @@
+{
+  "note": "The lines of the pairing (cue, trigger, key) of each weapon, evolved weapon and fusion that no ride of tests/sound/arms.test.ts asked for when this list was made: its sender is not there, or the ride does not reach its moment. The list may only fall: SOUND_ARMS_WRITE=1 npx vitest run tests/sound/arms.test.ts lowers it, never by hand.",
+  "arms": {
+    "censer": [
+      "E025 enemyKilled.weapon censer",
+      "W048 weaponFired censer|burn"
+    ],
+    "frost_horn": [
+      "E023 enemyKilled.weapon frost_horn"
+    ],
+    "iron_bulwark": [
+      "W026 weaponFired iron_bulwark|block",
+      "W027 weaponFired iron_bulwark|ready"
+    ],
+    "knight_lance": [
+      "E025 enemyKilled.weapon knight_lance",
+      "W062 enemyHit.weapon knight_lance"
+    ],
+    "evolved_thurible_of_judgement": [
+      "E025 enemyKilled.weapon evolved_thurible_of_judgement",
+      "W048 weaponFired evolved_thurible_of_judgement|burn",
+      "W049 riderHealed evolved_thurible_of_judgement"
+    ],
+    "evolved_aegis_of_the_last_keep": [
+      "W026 weaponFired evolved_aegis_of_the_last_keep|block",
+      "W027 weaponFired evolved_aegis_of_the_last_keep|ready"
+    ],
+    "unbroken_charge": [
+      "W026 weaponFired unbroken_charge|block"
+    ]
+  }
+}
