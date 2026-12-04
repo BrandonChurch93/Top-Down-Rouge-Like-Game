@@ -34,6 +34,15 @@ export const SAFETY_RING = 'safetyRing';
 /** The ring's segment and the rising fleck of that safety (assets-src/rider/build-rig.py, `aura_pieces`). */
 export const SEGMENT_FRAME = `${MOUNT}/aura-segment`;
 export const FLECK_FRAME = `${MOUNT}/aura-fleck`;
+/**
+ * What this painter lays ABOUT him and not ON him: the shadow under him, the ring's segment on the ground, the
+ * rising fleck (the lead's ruling of Dec 4, 2026, 8:23 AM MT: `The count is of what is laid ON him: his body, his
+ * mount, the outline, the gold light on his body. What the painter lays ABOUT him ... is left out`). Every other
+ * frame it lays is a key of his body or his mount, or that key's flash, dark edge or light. A measure of the
+ * painted knight leaves this list out and types no frame name (tests/sim/rider/knight-reach.ts); a frame the
+ * painter lays about him from now on is named here (held by tests/world/rider/about-him.test.ts).
+ */
+export const ABOUT_HIM_FRAMES: readonly string[] = [SHADOW_FRAME, SEGMENT_FRAME, FLECK_FRAME];
 
 /** Where the layers join on one key of the horse; `rise` (L) and `lean` (radians) are the knight's on that key. */
 interface Join { seat: number[]; withers: number[]; poll: number[]; dock: number[]; maneRot: number; rise: number; lean: number }
