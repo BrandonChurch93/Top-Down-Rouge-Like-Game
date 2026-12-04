@@ -24,7 +24,7 @@ export const SKILL_STREAM = 'bots.skill';
 /**
  * What the rider does, for the head of the table: the table says which rider its rows are of.
  */
-export const RIDER_NOTE = 'The rider of these rows (bots/policy.ts, the mends of Dec 2, 2026 after the first table): he rides for the nearest loose thing no body stands over; with nothing loose in sight he rides back to the nearest thing he left (the ground holds no more than `gem_merge_over` gems, and past it a kill\'s XP joins a gem already lying, however far); after a hit that landed he rides out through the bodies while the grace of that hit runs (BALANCE-feel.md l.251; the manager\'s word of 8:05 PM MT); every loose thing in sight pulls him, so a pile outweighs one gem; with nothing free to gather he fights an elite in sight, standing inside his first weapon\'s reach of it, and else rides round the crowd that stands over the gems. The rider of the first table (bots/out at c314eb5) did none of these but the first.';
+export const RIDER_NOTE = 'The rider of these rows (bots/policy.ts, the mends of Dec 2, 2026 after the first table): he rides for the nearest loose thing no body stands over; with nothing loose in sight he rides back to the nearest thing he left (the ground holds no more than `gem_merge_over` gems, and past it a kill\'s XP joins a gem already lying, however far); after a hit that landed he rides out through the bodies while the grace of that hit runs (BALANCE-feel.md l.251; the manager\'s word of 8:05 PM MT); every loose thing in sight pulls him, so a pile outweighs one gem; with nothing free to gather he fights an elite in sight, standing inside his first weapon\'s reach of it, and else rides round the crowd that stands over the gems. By the mends of Dec 3, 2026: a mark that carries an effect and never hurts is no attack to him; a food, a horn, a keg or a phial is his goal until he touches it, and a thing that lies nearer than his look ahead he rides onto; inside a locked ring a thing his look ahead cannot come to is no goal, and he rides round the boss. The rider of the first table (bots/out at c314eb5) did none of these but the first.';
 
 /** The health class word of an elite, as the contract's Enemy.hpClass holds it. */
 export const ELITE_CLASS = 'Elite';
@@ -440,11 +440,19 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
   // touch (game-plan/BALANCE-build.md l.118, "Non-gold, non-gem items use the 0.40 L `pickup_collect_radius_L`
   // ... rather than Lodestone pickup radius"): each is his goal until he is that near it.
   const touch = mind.senses.touchR;
+  // PICK (no order of goals in the plan; the ring's wall is game-plan/ENEMIES-bosses.md l.78): inside a locked ring a thing is his goal only where he can come to it. He judges a heading by
+  // the place one look ahead on (steerOf), and a place past the ring's wall is charged (placeCost): a thing
+  // nearer the wall than that look ahead less the reach it is taken at has no heading that wins, and with it
+  // as his goal he stood beside it for the whole fight (LA4.9, seed 8: a horn 0.21 L inside the wall held him
+  // 9 L off a Warlord that hangs back, to the guard of bots/play.ts). Such a thing waits till the ring opens;
+  // with nothing else loose he rides round the boss. To undo: `takeable` back to `reachable(v)`.
+  const ahead = state.build.derived.mountSpeed * mind.senses.lookS;
+  const takeable = (v: Vec, at: number) => !ring || !ring.locked || dist(v.x, v.y, ring.x, ring.y) < ring.r - mind.senses.bodyR - Math.max(0, ahead - at);
   const lying = [
     ...state.field.pickups.map((t) => ({ pos: t.pos, d: dist(p.x, p.y, t.pos.x, t.pos.y), at: touch })),
     ...[...state.field.gems, ...state.field.coins].map((t) => ({ pos: t.pos, d: dist(p.x, p.y, t.pos.x, t.pos.y), at: reach })),
   ]
-    .filter((t) => t.d > t.at && reachable(t.pos))
+    .filter((t) => t.d > t.at && takeable(t.pos, t.at))
     .sort((a, b) => a.d - b.d);
   const loose = lying.filter((t) => t.d < sight);
   // PICK (no order of goals in the plan): nothing in sight, and things lie where he left them: he rides back to the nearest. (The ground holds no
@@ -558,6 +566,8 @@ export function steerOf(state: State, mind: Mind): Vec {
     }
   }
   const goalD = goal ? dist(p.x, p.y, goal.x, goal.y) : 0;
+  // Whether the goal is a thing that lies to be taken (goalOf gives such a thing's own place).
+  const taken = goal !== null && goal === wanted && [state.field.chests, state.field.pickups, state.field.gems, state.field.coins].some((list) => (list as { pos: Vec }[]).some((t) => t.pos === goal));
   // What lies loose near enough to matter to a place he can reach in the look ahead.
   const draw = state.build.derived.pickupRadius;
   // Each with the reach the rules take it at: a gem and gold at his pickup radius, a pickup at the touch
@@ -595,7 +605,16 @@ export function steerOf(state: State, mind: Mind): Vec {
       const facing = Math.abs(sx) > senses.flip * STEER_GRID ? Math.sign(sx) : state.rider.facing;
       for (const f of seen.foes) if ((f.x - x) * facing > 0 && dist(x, y, f.x, f.y) < strike + f.r) cost -= OWN.fightPull * (f.elite ? OWN.eliteWeight : 1);
     }
-    if (goal) cost -= OWN.goalPull * (goalD - dist(x, y, goal.x, goal.y));
+    if (goal) {
+      // PICK (the plan gives the rider no rule of steering): a thing to take that lies nearer than the look ahead is judged by the place that far along the heading, not by
+      // the place a whole look ahead on: judged by the far place, every heading at a goal nearer than half a
+      // look ahead ended farther from it than he stood, and he stood beside a food or a horn for ever (it is
+      // taken at the touch alone, game-plan/BALANCE-build.md l.118). A goal a look ahead off or farther, and a
+      // goal that is no thing lying (the place beside an elite, round the boss, a body) are judged as before.
+      // To undo: `near` = 1.
+      const near = taken && goalD < reach ? goalD / reach : 1;
+      cost -= OWN.goalPull * (goalD - dist(p.x + (x - p.x) * near, p.y + (y - p.y) * near, goal.x, goal.y));
+    }
     if (sx === mind.steer.x && sy === mind.steer.y) cost -= OWN.keepHeading;
     if (cost < bestCost) {
       bestCost = cost;

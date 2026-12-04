@@ -188,14 +188,18 @@ export function headingFor(ctx: Ctx, e: Enemy, regular: string, elite: string, b
 /**
  * True when a circle touches a hazard's shape. A sector is read by the bearing of the circle's centre. A box
  * (contract 3, H1: a middle, a half length as a vector, a half width across) is read in its own two axes:
- * the circle touches it where its centre lies no farther than its radius from the rectangle.
+ * the circle touches it where its centre lies no farther than its radius from the rectangle. A box of no
+ * length is its middle point alone.
  */
 export function shapeTouches(shape: AnyShape, p: Vec, r: number): boolean {
   if (shape.kind === 'box') {
     const half = hypot(shape.hx, shape.hy);
-    // A box of no length has no long side to read: it stands as its width along the x axis.
-    const ux = half > 0 ? shape.hx / half : 1;
-    const uy = half > 0 ? shape.hy / half : 0;
+    // A box of no length has no normal for its width to lie along (the contract: "plus and minus the unit
+    // normal of (hx, hy) times w"): it is its own middle only, as the rider's reader has it
+    // (src/sim/rider/geometry.ts, boxTouchesRider; the lead's order of Dec 3, 2026, 4:12 PM MT).
+    if (half === 0) return hypot(p.x - shape.x, p.y - shape.y) <= r;
+    const ux = shape.hx / half;
+    const uy = shape.hy / half;
     const along = Math.abs((p.x - shape.x) * ux + (p.y - shape.y) * uy);
     const across = Math.abs((p.y - shape.y) * ux - (p.x - shape.x) * uy);
     return hypot(Math.max(along - half, 0), Math.max(across - shape.w, 0)) <= r;

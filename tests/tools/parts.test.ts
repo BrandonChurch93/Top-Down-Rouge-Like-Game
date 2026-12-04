@@ -78,6 +78,16 @@ function methodTable(): { name: string; units: string[] }[] {
   return out;
 }
 
+/**
+ * The limit of a test that runs pipeline/parts.mjs as a process of its own, in ms: a loaded machine's, no number of the
+ * game. The first run's test starts the script five times and the test of --state three, and each start reads the
+ * whole register and the sources. Alone the first run's test takes 675 ms; in a whole npm test under load it took
+ * 7,119 ms against vitest's own 5,000 ms (the lead's mail of Dec 3, 2026, 3:40 PM MT, of the second boss agent's
+ * whole run). The limit is a minute, a time no run came near: it only keeps a script that hangs from holding the
+ * whole run, and what the tests prove is in their expects.
+ */
+const SCRIPT_LIMIT_MS = 60 * 1000;
+
 describe('parts/PARTS.json beside the data', () => {
   const counts = dataCounts();
   const on: string[] = KINDS.filter((k: any) => k.on).map((k: any) => k.kind);
@@ -187,7 +197,7 @@ describe('parts/PARTS.json beside the data', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
-  });
+  }, SCRIPT_LIMIT_MS);
 
   it('reads the two files of the weapons alike: the catalogue and src/data/weapons.json name the same weapons and fusions', () => {
     expect(counts.weaponsOfTheWeaponsFile).toBe(counts.weapon);
@@ -287,7 +297,7 @@ describe('the rules of the register', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
-  });
+  }, SCRIPT_LIMIT_MS);
 
   it('strikes a kind in one line: with `on: false` the kind registers nothing and the other kinds stand', () => {
     const whole = buildRegister(sources);
