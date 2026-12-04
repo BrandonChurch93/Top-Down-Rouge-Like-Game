@@ -352,8 +352,9 @@ export interface Card {
    * "A tell starts only when the full hurt shape is readable ... Attack attempts ... obscured by UI ... do not
    * enter wind-up" (ENEMIES-behaviours.md l.37; the mapper's row O879 b, bound by the lead's ruling of Dec 3,
    * 2026, 10:09 PM MT: "THE HEAVY CLEAVE IS BOUND (a hurt shape ...)"): a tell of this card, its first and
-   * each later act's, begins only while every shape of it that hurts lies whole in the rectangle shown and
-   * clear of the top strip (./play.ts, inFull).
+   * each later act's, begins only while every shape of it that hurts, as it is painted (BALANCE-feel.md
+   * l.189, `mark_paint_outset_L`), lies whole in the rectangle shown and clear of the top strip (./play.ts,
+   * inFull).
    */
   whole: boolean;
   /** The pause between two acts and what it counts from: the strike's end, or the strike's first tick. */
@@ -684,7 +685,8 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // The Heavy Cleave is bound to the window (the lead's ruling of Dec 3, 2026, 10:09 PM MT, row O879 b;
     // ENEMIES-behaviours.md l.37): no fan of it begins with a part outside the rectangle shown or under the
     // top strip. MEASURED before this line, 40 rides of LA1.1 to LA1.10 in the four windows: 15 of 230 tells
-    // began so, all at the field's top edge (work/reports/elites_builder.md, ELITES 20).
+    // began so by the fan that hurts, all at the field's top edge (work/reports/elites_builder.md, ELITES 20,
+    // with the count by the painted fan).
     // PICK (the row binds the Heavy Cleave; l.37 speaks of every tell): this card alone, its backhand with it,
     // until the lead rules on the hand's other cards. To undo or to widen: `whole` on a card.
     coneCard(hc, 51, -1, true, [], true, backhand, t?.name, true);

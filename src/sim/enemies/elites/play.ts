@@ -980,25 +980,30 @@ function boxRound(s: AnyShape): { x0: number; y0: number; x1: number; y1: number
  * (./cards.ts `whole`: the Heavy Cleave, by the lead's ruling of Dec 3, 2026, 10:09 PM MT on the mapper's row
  * O879 b: "how many Heavy Cleave tells BEGIN with any part of the fan outside the window or under the
  * interface (the top strip, the boss bar, the stick) ... the mend in the rule that starts the tell"). Every
- * shape of the act that hurts, as it would lie were it laid on this tick (`askedOf`), lies whole in the
- * rectangle shown (State.view) and below the top strip's lower edge (work/CAMERA.md: base.hudTop is the
- * strip's height at 1.00x, so times the zoom on the ground; up is the lesser y; the director's ring reads it
- * so, ../../director/index.ts ringMark).
+ * shape of the act that hurts, as it would lie were it laid on this tick (`askedOf`) and as it is painted,
+ * lies whole in the rectangle shown (State.view) and below the top strip's lower edge (work/CAMERA.md:
+ * base.hudTop is the strip's height at 1.00x, so times the zoom on the ground; up is the lesser y; the
+ * director's ring reads it so, ../../director/index.ts ringMark).
+ * As it is painted: "Every floor mark that can hurt the rider is painted as the card's shape grown outward by
+ * `mark_paint_outset_L` on every side, as a true offset (round corners)" (BALANCE-feel.md l.189; the rider's
+ * hurt circle and the ClearancePad, so it is every place his middle can be hurt from with the pad of l.39).
+ * The box round a true offset is the shape's own box, that much wider on every side.
  * PICK (the ruling names "the top strip, the boss bar, the stick"; the rules hold one line of the interface,
  * State.view.base.hudTop, which work/CAMERA.md lays as the strip with the boss's block whether a boss stands
  * or not): the fan keeps clear of that whole height, so it is clear of the top strip and of a boss's bar. The
  * rules hold no place of the stick (LR338: it is drawn where the thumb lands), so no rule can ask it; the
  * contract lacks it. To undo: the line of `top`.
- * PICK (l.37 and the ruling name no margin): the shape's own outline, with no margin: a fan that touches the
- * edge from inside begins.
+ * PICK (l.37 and the ruling name no margin past the paint): the painted outline itself: a painted fan that
+ * touches the edge from inside begins.
  */
-function inFull(state: State, card: Card, act: Act, lock: Lock): boolean {
+function inFull(state: State, ctx: Ctx, card: Card, act: Act, lock: Lock): boolean {
   if (!card.whole) return true;
   const v = state.view;
   const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
+  const paint = ctx.data.number('mark_paint_outset_L');
   for (const asked of askedOf(state, act, lock, state.clock.tick)) {
     const b = boxRound(asked.shape);
-    if (b.x0 < v.x - v.w / 2 || b.x1 > v.x + v.w / 2 || b.y0 < top || b.y1 > v.y + v.h / 2) return false;
+    if (b.x0 - paint < v.x - v.w / 2 || b.x1 + paint > v.x + v.w / 2 || b.y0 - paint < top || b.y1 + paint > v.y + v.h / 2) return false;
   }
   return true;
 }
@@ -1644,7 +1649,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       // "... and `EscapeGap` 2.1 L from real landed feet" (l.108); a trim's "safe route passes" (l.24).
       // "before Orb 2 and Orb 3 lock, re-check sightline, range and `EscapeGap` 2.1 L (abort remaining orbs if
       // blocked ...)" (l.404): the sight of a card that asks one is asked again before each of its later acts.
-      if (lock && clearLane(e, host, next, lock) && inSight(state, e, card) && inFull(state, card, next, lock) && hasRoom(host, e, askedOf(state, next, lock, tick))) beginAct(state, ctx, e, host, bag, cards, bag.act + 1, lock);
+      if (lock && clearLane(e, host, next, lock) && inSight(state, e, card) && inFull(state, ctx, card, next, lock) && hasRoom(host, e, askedOf(state, next, lock, tick))) beginAct(state, ctx, e, host, bag, cards, bag.act + 1, lock);
       else {
         // What the card leaves once its last strike is done was put off for the act that does not come
         // ("If Turnback Lance does not trigger, the single Sand Ridge attempts at the first rush's stop as usual", l.247).
@@ -1700,7 +1705,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
     for (let at = 0; at < cards.length; at++) {
       if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!) || unshown(state, bag, at)) continue;
       const lock = cards[at]!.when(look);
-      if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, cards[at]!) || !inFull(state, cards[at]!, cards[at]!.acts[0]!, lock)) continue;
+      if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, cards[at]!) || !inFull(state, ctx, cards[at]!, cards[at]!.acts[0]!, lock)) continue;
       // "With valid open ground ahead of rider's heading" (l.217): the rings are clamped on the tick of the
       // lock, and a card none of whose places is clear ground with a way out sideways does not begin.
       const clear = cards[at]!.clear;

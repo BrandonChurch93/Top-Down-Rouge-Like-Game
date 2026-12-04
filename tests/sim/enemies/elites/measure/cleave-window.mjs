@@ -22,6 +22,11 @@
 //  - `boss`: the boss's bar stands on that step (runScreen names the screen of the boss's bar) and the pixel
 //    lies above the bottom of the boss's block (hudTopShare);
 // `any` is one of these three: what a replay holds.
+// THE PAINTED FAN, beside the fan that hurts: "Every floor mark that can hurt the rider is painted as the
+// card's shape grown outward by `mark_paint_outset_L` on every side, as a true offset (round corners)"
+// (game-plan/BALANCE-feel.md l.189). `paintAny`, `paintOutside`, `paintStrip`, `paintBoss` and the two
+// `paintStick...` are the same counts over every pixel no farther than that outset from the fan: what the
+// player is shown.
 // THE STICK is not held by a replay nor by the rules: by the setting touch_stick_mode it floats, "nothing is
 // drawn until the first touch, and the ring appears where the thumb lands" (game-plan/LEAD-RULINGS.md,
 // LR338). So it is measured beside the count, on a touch window, at the two places a FIXED stick is given:
@@ -43,7 +48,7 @@ const outAt = args.indexOf('--out');
 const out = outAt >= 0 ? args.splice(outAt, 2)[1] : null;
 if (args.length === 0) throw new Error('name a replay file');
 
-const KEYS = ['any', 'outside', 'strip', 'boss', 'stickPlan', 'stickPage', 'clear', 'pieces'];
+const KEYS = ['any', 'outside', 'strip', 'boss', 'stickPlan', 'stickPage', 'clear', 'pieces', 'paintAny', 'paintOutside', 'paintStrip', 'paintBoss', 'paintStickPlan', 'paintStickPage'];
 /** The tells of each level and window, and of each window over the levels, that begin with a pixel of each kind hidden. */
 function tableOf(rows, rides) {
   const table = {};
@@ -61,7 +66,8 @@ function tableOf(rows, rides) {
   }
   return { table, sum };
 }
-const worstOf = (rows) => Object.fromEntries(['any', 'stickPlan', 'stickPage', 'clear'].map((key) => [key, rows.filter((r) => r[key] > 0).sort((a, b) => b[key] / b.fan - a[key] / a.fan || b[key] - a[key])[0] ?? null]));
+const wholeOf = (r, key) => (key.startsWith('paint') ? r.paintFan : r.fan);
+const worstOf = (rows) => Object.fromEntries(['any', 'stickPlan', 'stickPage', 'clear', 'paintAny'].map((key) => [key, rows.filter((r) => r[key] > 0).sort((a, b) => b[key] / wholeOf(b, key) - a[key] / wholeOf(a, key) || b[key] - a[key])[0] ?? null]));
 
 if (args[0] === '--sum') {
   const all = args.slice(1).map((file) => JSON.parse(readFileSync(file, 'utf8')));
@@ -88,6 +94,9 @@ try {
   const dataIndex = await rules.load('src/data/index.ts');
   const touch = await rules.load('src/app/inputs/touch.ts');
   const textPct = dataIndex.settingNumber('text_size_pct');
+  // The fan as it is painted: "Every floor mark that can hurt the rider is painted as the card's shape grown
+  // outward by `mark_paint_outset_L` on every side, as a true offset (round corners)" (BALANCE-feel.md l.189).
+  const outsetL = dataIndex.settingNumber('mark_paint_outset_L');
   // The card, by its heading in the data (the hazard's `card`).
   const heading = dataIndex.enemyCards.map((c) => c.heading).find((h) => typeof h === 'string' && h.startsWith('Heavy Cleave'));
   if (!heading) throw new Error('the data holds no card whose heading begins with Heavy Cleave');
@@ -162,16 +171,42 @@ try {
         const cx = (s.x - left) * k;
         const cy = (s.y - top) * k;
         const R = s.rOuter * k;
-        const n = { fan: 0, outside: 0, strip: 0, boss: 0, any: 0, stickPlan: 0, stickPage: 0, clear: 0, pieces: 0 };
-        for (let py = Math.floor(cy - R); py <= Math.ceil(cy + R); py++) {
-          for (let px = Math.floor(cx - R); px <= Math.ceil(cx + R); px++) {
+        const n = { fan: 0, outside: 0, strip: 0, boss: 0, any: 0, stickPlan: 0, stickPage: 0, clear: 0, pieces: 0, paintFan: 0, paintOutside: 0, paintStrip: 0, paintBoss: 0, paintAny: 0, paintStickPlan: 0, paintStickPage: 0 };
+        if (s.rInner !== 0) throw new Error(`${file}, step ${step + 1}: the fan has an inner radius, and the painted measure reads none`);
+        const G = outsetL * k;
+        // The two straight sides of the fan, from the apex: how far a place is from the nearer.
+        const sides = [-1, 1].map((sign) => ({ ux: Math.cos(s.dir + sign * s.halfAngle), uy: Math.sin(s.dir + sign * s.halfAngle) }));
+        const toSide = (dx, dy) => Math.min(...sides.map(({ ux, uy }) => {
+          const t = Math.max(0, Math.min(R, dx * ux + dy * uy));
+          return Math.hypot(dx - t * ux, dy - t * uy);
+        }));
+        for (let py = Math.floor(cy - R - G); py <= Math.ceil(cy + R + G); py++) {
+          for (let px = Math.floor(cx - R - G); px <= Math.ceil(cx + R + G); px++) {
             const dx = px + 0.5 - cx;
             const dy = py + 0.5 - cy;
             const d = Math.hypot(dx, dy);
-            if (d > R || d < s.rInner * k) continue;
             let a = Math.atan2(dy, dx) - s.dir;
             a = Math.atan2(Math.sin(a), Math.cos(a));
-            if (Math.abs(a) > s.halfAngle) continue;
+            const inAngle = Math.abs(a) <= s.halfAngle;
+            const inFan = d <= R && inAngle;
+            // The painted fan: every place no farther than the outset from the fan.
+            const inPaint = inFan || (inAngle && d - R <= G) || toSide(dx, dy) <= G;
+            if (!inPaint) continue;
+            {
+              const x = px + 0.5;
+              const y = py + 0.5;
+              const outside = x < 0 || x > size.width || y < 0 || y > size.height;
+              const strip = !outside && y < rowPx;
+              const boss = !outside && bossStands && y < blockPx;
+              n.paintFan++;
+              if (outside) n.paintOutside++;
+              if (strip) n.paintStrip++;
+              if (boss) n.paintBoss++;
+              if (outside || strip || boss) n.paintAny++;
+              if (!outside && stickPlan !== null && Math.hypot(x - stickPlan.x, y - stickPlan.y) <= stickPlan.r) n.paintStickPlan++;
+              if (!outside && stickPage !== null && Math.hypot(x - stickPage.x, y - stickPage.y) <= stickPage.r) n.paintStickPage++;
+            }
+            if (!inFan) continue;
             n.fan++;
             const x = px + 0.5;
             const y = py + 0.5;
@@ -190,7 +225,7 @@ try {
         }
         rows.push({
           file, window: name, level: replay.start.level, seed: replay.seed, step: step + 1, tick: state.clock.tick, tellAt: h.tellAt, form: h.own?.form ?? null,
-          screen: `${screen.id}/${screen.moment}`, zoom: v.zoom, pxPerL: k, origin: { x: cx, y: cy }, radiusPx: R, ...n,
+          screen: `${screen.id}/${screen.moment}`, zoom: v.zoom, pxPerL: k, origin: { x: cx, y: cy }, radiusPx: R, outsetPx: G, ...n,
         });
       }
     }

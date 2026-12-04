@@ -5,10 +5,14 @@
 // attempts blocked by walls, obscured by UI, or denied room do not enter wind-up").
 // What the rules hold of the window: State.view, the rectangle shown, and the top strip's height in its base
 // (work/CAMERA.md: base.hudTop at 1.00x, times the zoom on the ground; up is the lesser y).
+// The fan is the fan as it is painted: "Every floor mark that can hurt the rider is painted as the card's
+// shape grown outward by `mark_paint_outset_L` on every side, as a true offset (round corners)"
+// (game-plan/BALANCE-feel.md l.189).
 // Each case moves the window alone: the body, the rider and the card stay as they are. The fan is read off
 // the hazard the card lays in the open; no number of the game is typed here.
 import { describe, expect, it } from 'vitest';
 import type { Shape, State, Vec } from '../../../../src/sim/contract/index';
+import { settingNumber } from '../../../../src/data/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, start } from './bed';
 import type { EliteBed } from './bed';
@@ -16,6 +20,8 @@ import type { EliteBed } from './bed';
 const ELITE = 'Ironclad Captain';
 const CLEAVE = 'Heavy Cleave, Ironclad Captain';
 const n = (key: string): number => eliteNumber(CLEAVE, key);
+/** How far the paint of a mark lies past the shape that hurts (BALANCE-feel.md l.189). */
+const PAINT = settingNumber('mark_paint_outset_L');
 
 type Sector = Extract<Shape, { kind: 'sector' }>;
 interface Box { x0: number; y0: number; x1: number; y1: number }
@@ -24,8 +30,8 @@ const SIDES: readonly Side[] = ['x0', 'y0', 'x1', 'y1'];
 /** The four bearings of a window's sides, as the rider stands from the body: right, down, left, up. */
 const BEARINGS: readonly Vec[] = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }];
 
-/** The box round a fan, by its apex and the points of its arc: the test's own measure, apart from the hand's. */
-function boxOf(s: Sector): Box {
+/** The box round a fan that hurts, by its apex and the points of its arc: the test's own measure, apart from the hand's. */
+function hurtBox(s: Sector): Box {
   const points: Vec[] = [{ x: s.x, y: s.y }];
   // A count of the test, not of the game: the arc is walked in steps a body's radius never notices.
   const steps = 720;
@@ -77,6 +83,8 @@ function fanOf(to: Vec, veteran = false): Sector {
 }
 
 const grown = (b: Box, by: number): Box => ({ x0: b.x0 - by, y0: b.y0 - by, x1: b.x1 + by, y1: b.y1 + by });
+/** The box round a fan as it is painted: the box of a true offset is the shape's own, wider by the outset on every side. */
+const boxOf = (s: Sector): Box => grown(hurtBox(s), PAINT);
 /** The box with one side moved inward by `by`: that side cuts the fan. */
 const cut = (b: Box, side: Side, by: number): Box => ({ ...b, [side]: b[side] + (side === 'x0' || side === 'y0' ? by : -by) });
 
@@ -104,6 +112,16 @@ describe('Heavy Cleave begins only with its whole fan in the window and clear of
         // The window moves on (the rider rides off the edge), and the same body begins the card.
         show(bed.state, grown(fan, hair));
         expect(begins(bed), 'with the fan whole in sight it begins').toBe(true);
+      });
+    }
+    for (const side of SIDES) {
+      it(`${name}: the window holds the fan that hurts, but its side ${side} cuts the paint: no tell begins`, () => {
+        const sector = fanOf(to);
+        const bed = facing(to);
+        // The side lies between the fan that hurts and the outline of its paint: half the outset past the fan.
+        show(bed.state, { ...grown(boxOf(sector), bed.e.radius), [side]: grown(hurtBox(sector), half(PAINT))[side] });
+        expect(begins(bed), 'the card does not begin').toBe(false);
+        expect(bed.hazards()).toEqual([]);
       });
     }
     it(`${name}: the window is wide enough, but the top strip lies over a part of the fan: no tell begins`, () => {
