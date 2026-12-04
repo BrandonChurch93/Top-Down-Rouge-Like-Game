@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SCENE 33 (the limit audit of the scene's tests) and the four answers mailed after rev 3 (written Dec 4, 1:51 AM MT by my clock)
+## SCENE 33 (the limit audit of the scene's tests) and the four answers mailed after rev 3 (written Dec 4, 1:50 AM MT by my clock; this section mended 1:50 AM)
 
 THE ORDERS: the lead's mails of Dec 4, 1:22 AM (rule 1: a test's time limit is a named number of milliseconds
 of its own, at least 240,000 for a test that rides the real loop, at least 60,000 for one that reads a pack,
@@ -96,8 +96,11 @@ of the contract's.
 STATED: no rule of the scene's makes it; view.ts l.414 draws state.view as the rules hand it. The camera is
 the rider module's (src/sim/rider/index.ts l.221 to l.227, ringFit l.116 to l.131, the ease l.244 to l.263).
 MEASURED on the judged sideways ride (scratch zz-zoom.test.ts.txt, out/work/scene/b41/ZOOM-phone-sideways.json):
-the zoom is off 1.00 only in ticks 18,001 to 23,802 (the Giant's ring, r 6, to 1.25) and 41,714 to 44,072
-(the Ogre's); 1.047 at tick 24,738's neighbourhood is a moment of the ease back, no place it rests.
+at zoom 1.00 the window shows 95.54 px a L; the zoom is off 1.00 only in ticks 18,001 to 23,802 (the Giant's
+ring, r 6, to 1.25: 76.43 px a L) and 41,714 to 44,072 (the Ogre's ring, to 1.25). Tick 24,738 lies in neither
+span: by this table the zoom there is 1.00. So on this ride 92.11 px a L (a zoom of 1.037) can stand only as
+a moment of the ease inside one of the two spans, and it is no place the camera rests. UNKNOWN: which ride
+and which measure gave the bodies' agent 96.4 and tick 24,738; this table does not hold 96.4 at any zoom.
 
 ### Main moved under this rev
 
