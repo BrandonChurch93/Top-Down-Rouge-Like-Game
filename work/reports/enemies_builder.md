@@ -1,5 +1,89 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 9:36 AM MT. A CAST AT THE DEVICE'S CAP (agent/enemies-summon, BUILD-53 point 10, for the trial after the larger one)
+
+MANIFEST NOT MOVED. The branch stands on the join of my two held revs: ae457245 = agent/enemies-o1041
+6f6a1498 merged with agent/enemies-burrower 9d41543a (the one import line of `src/sim/enemies/index.ts` as the
+union of the names, this report by time). It holds main 878347f4 and NOT the contract's t39 rev 04165fca.
+
+THE ORDER (the lead's mail of 8:47 AM MT): "addendum 023 rule 1 reaches every birth told by a circle, a
+regular's Raise included. (a) The clamp takes the cap's room as one more term; where there is no room the cast
+is skipped. (b) THE PROMISE IS OF THE BIRTH: the count told is the count born (told places count as taken from
+the tell on). (c) ASKED ... (d) A caster killed in its tell ends the cast. (e) Red first; the word for the room
+is YOURS".
+
+THE COMMITS: RED dc8ce61f (the two words named in the frame, the two new test files: 12 failed of 13); the
+enemies' code d7969ff4 (the director's 5 red still, each by its own count: "expected 8 to be 6" and the like);
+the director's code 12a8cb9e; the beats' test 6aa06e11; then this report.
+
+### The two words (src/sim/enemies/frame.ts, Host; both optional in the type alone, as `place` is)
+
+- `births(e, child, sites)`: asks, takes nothing. Of `sites`, in the asker's order, those where a child of that
+  body may be born as spawnChild judges a place (a ground body stands free there by the field's own answer),
+  and no more than the cap has room for; with room for k of n legal sites, the first k. The room is the cap's
+  (the one spawnChild's old PICK names: the ordinary, the event's while an event's bodies stand) over the
+  bodies on the field, the bodies the director's warnings have promised and the births every OTHER caster has
+  promised.
+- `promise(e, child, sites)`: the same answer, taken. A caster holds one promise; a new call takes its place,
+  `promise(e, child, [])` ends it. `spawnChild(child, p, e)` of a promising parent spends one place (the told
+  place's own, else the first) and is not refused by the cap. A caster that leaves the field takes its promise
+  with it (the count is read over the bodies not gone, and `leave` drops the key).
+- WHERE IT LIES: in the caster's own bag, `ai.births`, the places x then y. The director reads the count
+  there (its `promisedBirths`), since it imports nothing of the enemies' folder: A STAND-IN, the contract's
+  word asked as R97.
+- "told places count as taken": READ as the cap's places (the room), not the ground's: a body that stands on
+  a told place stops no birth, as it stopped none before (the field's freePlace asks the solids).
+
+### What moved
+
+- `spawnChild`: a child no caster promised is refused where the room is 0, the promised births counted in; a
+  promised child is born whatever the count. Its place: PICK (10 c, the lead's yes of 9:13 AM MT, to the
+  manager as a marked reading): where a solid took the told place in the tell, the child is born at the
+  field's nearest free place and the circle stays where it was told.
+- The Summoner (`summoner.ts`; Raise, Rank Raise and the two Fairy-ring cards, one path): its spots are asked
+  of `births` after its own clamp (LiveAdds, valid spots); none left, no cast; at the tell it promises them;
+  at the strike it bears them and ends the promise.
+- The director (`index.ts`): `arrivalsCap` is lower by the births promised (the waves' arrivals, a file, the
+  room made for a scripted body); `eventRoom` too (an event is told by what is left beside them).
+- `tests/sim/enemies/beats.test.ts` (mine): "a Summoner whose cast bears no body, the cap being full: no
+  summon" stood on the case this order ends (a cast told and not born). In its place: with no room no cast and
+  no beat; a cast that began bears what it told though the cap falls in its tell, and says summon once. The
+  second was not run on the tree before the code (by its old twin it was red there).
+
+### Tests (one clause, one test)
+
+`tests/sim/enemies/summon-cap.test.ts` (8, the real module and its Host): births' answer (first k of n, takes
+nothing, another's promise held against it, one's own not, replaced, ended); an unpromised child refused in
+promised room and a promised one born, the promise spent; Raise with room; Raise with no room (no circle, no
+beat, then casts when room opens); room for one (one circle, one birth at it); the told places held in the
+tell; the caster killed in its tell (circles gone, nothing born, the room free); a solid on a told place.
+`tests/sim/director/summon-room.test.ts` (5, the real loop): the waves stop short of the cap by the promised
+births and the promised are born into it; a promise ended unspent gives the room back; each of the three
+events is told by the room left beside the promised births, every body told is born, and the promised too.
+
+### MEASURED on 6aa06e11, alone
+
+- tsc 0.
+- The quick list, 9:28 to 9:34 AM MT: 147 of 148 files, 2,215 passed, 1 failed, 3 skipped (the elites'), 2
+  todo. THE ONE RED is the known one of my t39 rev that this branch stands on (the lane's mark):
+  tests/sim/director/walls-ride.test.ts, "WALLS: the stored ride replays/la1-1-none-seed-3.json ... plays
+  equal", first unequal checkpoint 24, played hash 23a5488190d0f0fb. On the join ae457245, before any line of
+  this rev, the same test reds at the same checkpoint with the same played hash: THIS REV DOES NOT MOVE THAT
+  RIDE.
+- WHICH RIDES MOVE: of the stored rides, none by reading (the three under replays/ are LA1.1, whose roster
+  has no body that summons by a circle, so no promise is ever made and every count is as it was). A ride
+  moves where a Summoner's cast falls due with the field at its cap less than the cast's count (the cast is
+  smaller or skipped), or where arrivals fall due in a cast's tell with less room than its circles (they
+  wait): UNKNOWN how often on played rides; `node tools/replay.mjs` was NOT run on this rev.
+- PICKS: 1 new (10 c, `src/sim/enemies/index.ts`, spawnChild); 156 marks in 22 files (155 on the join).
+
+### NOT DONE
+
+- No whole run and no build on this rev. The elites' six cards are the elites' builder's, on this sha.
+- R97, the contract's word for the promised room: its wording goes to the contract's builder with the
+  elites' builder's, when its cards stand.
+- A flier's child is legal anywhere, as before; a promise's child that flies is not moved.
+
 ## Dec 4, 2026, 9:09 AM MT. THE BURROWER UNDER THE SOIL IS PLANTED (agent/enemies-burrower, over bcbf43ea, for the larger trial)
 
 MANIFEST NOT MOVED. The lead's ruling of 8:21 AM MT on the weapons' helper's question: "a push on a Burrower
