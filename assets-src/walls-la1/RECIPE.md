@@ -21,12 +21,12 @@ LR229 (at most 3 tries a piece, never the same way twice): one try a piece so fa
 
 | File | sha256 | Size | Model as called | What the file's own block says |
 |---|---|---|---|---|
-| `original/wall_look_t1.png` | `1a0e7641161edddd43d85b96950f3baa3f1531e7cd3e6308543f9bb065caa13b` | 1672 x 941, no alpha | `gpt_image_2_6_sunburst` | a content credentials block (chunk caBX, 21,805 B); read by `tools/marks.mjs` |
-| `original/wall_run_top_t1.png` | `a0507bf32b446110e1021ed2e185bc79ed00d303877e798a071be340ecb94593` | 2172 x 724, with alpha | `gpt_image_2_6_sunburst` | the same |
-| `original/wall_run_left_t1.png` | `882dcd3af84d1c3b37bd248610cd948cb21c7b46a1c84e20d1c5840106efdd75` | 724 x 2172, with alpha | `gpt_image_2_6_sunburst` | the same |
-| `original/wall_corner_t1.png` | `2af6a445a25749a9407dd805ff6f4bfba091de8270a6cb3d8cedbf1c45d7047c` | 1254 x 1254, with alpha | `gpt_image_2_6_sunburst` | the same |
+| `original/wall_look_t1.png` | `1a0e7641161edddd43d85b96950f3baa3f1531e7cd3e6308543f9bb065caa13b` | 1672 x 941, no alpha | `gpt_image_2_6_sunburst` | a content credentials block (chunk caBX, 21,805 B): model `gpt-image`, made Dec 4, 2026, 1:25:56 AM MT |
+| `original/wall_run_top_t1.png` | `a0507bf32b446110e1021ed2e185bc79ed00d303877e798a071be340ecb94593` | 2172 x 724, with alpha | `gpt_image_2_6_sunburst` | a block (21,805 B): `gpt-image`, 1:28:30 AM MT |
+| `original/wall_run_left_t1.png` | `882dcd3af84d1c3b37bd248610cd948cb21c7b46a1c84e20d1c5840106efdd75` | 724 x 2172, with alpha | `gpt_image_2_6_sunburst` | a block (23,578 B): `gpt-image`, 1:30:31 AM MT |
+| `original/wall_corner_t1.png` | `2af6a445a25749a9407dd805ff6f4bfba091de8270a6cb3d8cedbf1c45d7047c` | 1254 x 1254, with alpha | `gpt_image_2_6_sunburst` | a block (23,578 B): `gpt-image`, 1:32:39 AM MT |
 
-Every call named its model; none ran on the tool's default choice; none on seedream_5.
+The blocks as `node tools/marks.mjs --rev 3a54e23d` read them (PASS: 392 pictures read, these four with no row, as takes not kept). The block names the maker's family, not the tool's name of the model. Every call named its model; none ran on the tool's default choice; none on seedream_5.
 
 ## The calls
 
