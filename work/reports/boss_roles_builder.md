@@ -36,7 +36,7 @@ beat's first tick and fills to the tell's end); `lands` (a neutral `also` mark o
 tells ground to come: the lock counts it in its one way-out check). Of a `Ground`: `told` (laid live on
 the tick it is answered, only on a place told: HOOK 2, below); `mark` (the footprint's family, one word for
 all its marks), `shared` (its `once` marks share one hit), `travels` (its last mark goes along its lane, as
-a roll or as a shot): THE DOORS AFTER HOOK 2, below.
+a roll or as a shot; a list of ways: one for each of its last marks, AFTER HOOK 3 below): THE DOORS AFTER HOOK 2, below.
 
 Types of the answers (`Beat`, `BeatMark`, `Joint`, `BeatNow`, `BeatEnd`, `Ground`) are in `beat.ts` and
 re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoop|call|cross`, `perch`,
@@ -48,6 +48,19 @@ and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
+
+## AFTER HOOK 3 (Dec 4, 2026, 12:57 AM MT): for t39
+
+Commits over 8ae826ad (hook 3's frozen lineage); none of this is in hook 3's hand-in.
+
+| What | Asked by | Red, mend | What it is |
+| --- | --- | --- | --- |
+| `Ground.travels` as a list | SIGNS A, 12:30 AM MT (the Ricochet's two shards, LA5-frostpeak-pass.md l.55) | 8fc06b22, 77a154ef | beat.ts: `travels?: Travel | readonly Travel[]`; a list is one Travel for each of the ground's LAST marks in their order (a Travel more than there are marks is none); the marks before them stay; with `shared` all are the first mark's group. One Travel alone is as before. |
+| SIGNS B's c5449a86 merged | SIGNS B, 12:48 AM MT | 1e9f502e (the merge) | bombardier-la8.test.ts: the haul's leading edge is a test (the todo of l.256 turned); bombardier-la8.ts words only. |
+
+MEASURED on 1e9f502e (12:53 to 12:56 AM MT, alone): tests/sim/boss + engine-math + no-clock + tests/sound: 169 files,
+168 passed, 1 failed (beats.test.ts, the moment B643 of runner-la2.ts; cured where trial/t37's data is);
+3,075 passed, 10 skipped, 9 todo; 193.16 s; tsc clean. NOT MEASURED: a whole run with these.
 
 ## HOOK 3 (Dec 4, 2026, 12:52 AM MT): Follow Her Through handed; the doors after hook 2 with their whole run
 
