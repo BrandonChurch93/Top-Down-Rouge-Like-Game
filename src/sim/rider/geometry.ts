@@ -57,8 +57,7 @@ function turnBetween(a: number, b: number): number {
  * and across; what lies past the half length and past the half width is the way from the box's nearest
  * point to his centre, and he is touched where that way is no longer than his radius. So a corner is
  * square: past a corner he is touched within his radius of the corner's point, not of a round end.
- * A box stands (types.ts, "what stands is a middle and a half vector"), so it is tested where he is now,
- * as a circle, a ring and a sector are; the swept test is the capsule's.
+ * This is the test of one place: a rider who stands. His way of the tick is boxSweptByRider's, below.
  * PICK (src/sim/contract/types.ts l.622 to l.624, "plus and minus the unit normal of (hx, hy) times `w`":
  * a box whose half length is zero has no normal, and the contract does not say what it is): it is its
  * middle point alone, with no width, since its width has no way to lie. To undo: the one `if` below.
@@ -73,6 +72,61 @@ export function boxTouchesRider(x: number, y: number, hx: number, hy: number, w:
   const past = Math.max(Math.abs(along) - len, 0);
   const beside = Math.max(Math.abs(across) - w, 0);
   return past * past + beside * beside <= riderRadius * riderRadius;
+}
+
+/**
+ * The swept test of a box against the rider (the lead's order of Dec 3, 2026, 5:27 PM MT: "a box's hit is
+ * read where the rider stands now, not swept as a capsule's is: mend it to swept"). A box stands (types.ts,
+ * "what stands is a middle and a half vector"), so the one motion of the tick is his: his hurt circle on
+ * the whole of his way from `prev` to `pos` against the box where it lies. It is exact for a straight way:
+ * he is touched where his way crosses the box, or where the nearest of the two to each other is no farther
+ * than his radius, and that nearest lies at an end of his way (boxTouchesRider of the end) or at a corner
+ * of the box (the corner's point against his way), since both are convex. A rider who stands is asked
+ * boxTouchesRider and nothing else, so every reader that asks of one place reads what it read.
+ * PICK (the order says "swept as a capsule's is" and not which reading of a sweep): his whole way, both
+ * ends in it, so a rider who stood in the box at the last tick and rode out of it within this one is
+ * touched, as a capsule lane touches him today by its second reading. To undo: drop the line that asks
+ * `prev`, and begin the crossing and the corners past his first place.
+ */
+export function boxSweptByRider(
+  x: number, y: number, hx: number, hy: number, w: number, prev: Vec, pos: Vec, riderRadius: number,
+): boolean {
+  if (boxTouchesRider(x, y, hx, hy, w, pos, riderRadius)) return true;
+  if (prev.x === pos.x && prev.y === pos.y) return false;
+  if (boxTouchesRider(x, y, hx, hy, w, prev, riderRadius)) return true;
+  const len = hypot(hx, hy);
+  // A box with no length is its middle point alone (boxTouchesRider's pick): his way against the point.
+  if (len === 0) return segmentTouchesCircle(prev.x, prev.y, pos.x, pos.y, x, y, riderRadius);
+  // His way in the box's own two axes, along and across, as boxTouchesRider reads a place.
+  const a0 = ((prev.x - x) * hx + (prev.y - y) * hy) / len;
+  const c0 = ((prev.y - y) * hx - (prev.x - x) * hy) / len;
+  const a1 = ((pos.x - x) * hx + (pos.y - y) * hy) / len;
+  const c1 = ((pos.y - y) * hx - (pos.x - x) * hy) / len;
+  // The part of his way between the box's two ends, and the part between its two long sides: where the two
+  // parts share a point of the way, the way crosses the box.
+  let from = 0;
+  let to = 1;
+  for (let axis = 0; axis <= 1; axis++) {
+    const at = axis === 0 ? a0 : c0;
+    const go = (axis === 0 ? a1 : c1) - at;
+    const half = axis === 0 ? len : w;
+    if (go === 0) {
+      if (Math.abs(at) > half) from = to + 1;
+      continue;
+    }
+    const one = (0 - half - at) / go;
+    const other = (half - at) / go;
+    from = Math.max(from, Math.min(one, other));
+    to = Math.min(to, Math.max(one, other));
+  }
+  if (from <= to) return true;
+  // No crossing and no end of the way near: the box's nearest point to the way is one of its four corners.
+  for (const end of [-1, 1] as const) {
+    for (const side of [-1, 1] as const) {
+      if (segmentTouchesCircle(a0, c0, a1, c1, end * len, side * w, riderRadius)) return true;
+    }
+  }
+  return false;
 }
 
 /**
@@ -118,7 +172,7 @@ export function shapeTouchesRider(shape: AnyShape, prev: Vec, pos: Vec, riderRad
       return false;
     }
     case 'box':
-      return boxTouchesRider(shape.x, shape.y, shape.hx, shape.hy, shape.w, pos, riderRadius);
+      return boxSweptByRider(shape.x, shape.y, shape.hx, shape.hy, shape.w, prev, pos, riderRadius);
   }
 }
 
@@ -177,6 +231,13 @@ export function shapeAway(shape: AnyShape, px: number, py: number): Away {
       const ay = shape.hy / half;
       const rx = px - shape.x;
       const ry = py - shape.y;
+      // In the box: 0 and no way, as in every other shape. Asked by boxTouchesRider's own arithmetic, so
+      // `d` is 0 at exactly the places the standing test of no radius holds; the nearest point worked
+      // below lies a rounding off the place itself in a box that is turned, and read some 1e-15 L there
+      // (the contract's table of Dec 3, 2026, 5:21 PM MT; the lead's order of 5:27 PM MT).
+      if (Math.abs((rx * shape.hx + ry * shape.hy) / half) <= half && Math.abs((ry * shape.hx - rx * shape.hy) / half) <= shape.w) {
+        return { d: 0, nx: 0, ny: 1 };
+      }
       const along = Math.max(0 - half, Math.min(half, rx * ax + ry * ay));
       const across = Math.max(0 - shape.w, Math.min(shape.w, ry * ax - rx * ay));
       return awayFrom(px, py, shape.x + ax * along - ay * across, shape.y + ay * along + ax * across, 0);
