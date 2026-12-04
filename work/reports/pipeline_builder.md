@@ -2,6 +2,33 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 4, 2026, 1:52 AM MT: t38's hand-in of DV31, DV32 and DV33 over the landed main 43ae4af6; DV34, the setting of addendum 018
+
+### The hand-in for t38 (mailed 1:27 AM MT; the whole run's count 1:50 AM MT)
+
+- **MOVES src/data/MANIFEST.json**, three times. Each sha is a merge with main 43ae4af6 (t37 landed as it stood), never a rebase:
+  - DV31 `6dae01473766419ba37f39753de22e783991f809` (8a1c5e60 + main): data set `13210521022ecb7b71f23ee100500623da65bf40241c61855c6983842c11104d`.
+  - DV32 `d51ff6c192c19453751ac4ed2e5410826f2ce54e` (952e02c6 + DV31's merge): data set `6185081055de1250536076c8aabc0ae6bf92870e62f3e86591440f30bfe7b7d7`.
+  - DV33 `f12ee22545e026fe8b0686ce079c3e5246c2e753` (4fc5848f + DV32's merge): data set `9c91791ba5a838adfca8cf48872574ffb0327d4e032f93586e8de7b16f174b89`.
+- MEASURED on each merge: `npm run data` 0 settings differ and no file of src/data changed; data:check 0; plan-values 0; touch-wordings 0; quick list 59 files, 540 passed, 1 skipped (DV31); 59 files, 540 passed, 1 skipped (DV32); 60 files, 542 passed, 1 skipped (DV33); 0 failed each.
+- tsc on each merge by itself: RED, 2 errors and no other: src/world/bodies/plan.ts(35,40) and (41,75), TS2339 on type never. It is the bodies' file; its mend is a8312ce7 (first in t38's list). With a8312ce7 and the contract's 431b041f over DV31's merge (scratch 88dc6302, never pushed; plan.ts blob 0695526a = a8312ce7's): tsc 0; the quick list with tests/sim/contract/ticks.test.ts and tests/world/bodies 74 files, 803 passed, 9 skipped, 0 failed.
+- MEASURED, the whole run on t38's head: scratch d43f9b83137cff293f8d2b22a400a0135f91b3fb, never pushed = main 43ae4af6 + DV33's merge f12ee225 + a8312ce7 + 431b041f + the scene's 95c055dd + RIDER 18 5ad62eb0 + SCENE 32 e5d63234 (plan.ts blob equal to a8312ce7's). 1:25:31 to 1:48 AM MT, niced, alone (no other run, build or test on the machine; mails and one note were written beside it): npm test exit 0, 821 files of 821 passed; 12,169 tests passed, 0 failed, 1 expected fail, 52 skipped, 10 todo; 1,317.80 s; tsc 0; build 0; hostcheck PASS; data:check 0; plan-values 0; touch-wordings 0.
+- Earlier, on the union with trial/t37 and the scene's turn alone (81a77aff, 12:18 to 12:41 AM MT): 814 files, 3 failed; 12,131 passed, 5 failed, all tests/world/rider (painter.test.ts 3, double-turn.test.ts 1, reduce-motion.test.ts 1); they are green on d43f9b83 with RIDER 18.
+- NOT RUN WHOLE: DV31's merge with the two mends alone (88dc6302). Its whole run stands on the union with trial/t37 (25a0837a, the block below); src/data, pipeline/ and tests/data are byte for byte the same on trial/t37 8bfbdb14 and on main 43ae4af6 (MEASURED: `git diff --stat` empty).
+- PICKS: 0 new lines.
+
+### DV34 (the lead's mail of 1:41 AM MT; the manager's BUILD-41A; for the walls' trial, not t38)
+
+- **MOVES src/data/MANIFEST.json.** Data set `95cd29a31726180214ca9b3ad8ceccad6830ac30d4180036282e703db3fbeea3`. Main f7132890 (addenda 017 and 018) is merged (d1e253de).
+- What: one row of `pipeline/addenda.where.tsv` (l.4): kit/addenda/018-the-knights-room-above-a-ring.md, heading "## The setting"; the why names the reader (the rider's agent, the camera's lock on a ring that fits, rule 1 of the addendum). The setting `rider_picture_reach_up_L` is read from the addendum's l.11 by the reader of the addenda as it stood (pipeline/lib/addenda.mjs, unchanged): MEASURED raw "1.40 L", value 1.4, unit L; provenance: the file, l.11, source addendum, the heading, the where file's line. 1,271 settings (1,270 before); 11 from the kit's addenda (10 before). The number is not typed anywhere.
+- It stops by name (the reader's stops, held by pipeline/tests/addenda.test.mjs l.50): the addendum not in the clone; the heading gone or twice; the line not `name` = value; the value not a value; no line under the heading ("lays a setting"); a name the plan has already.
+- MEASURED, red first: with the row and src/data not yet made: data:check exit 1 (4 files differ: MANIFEST.json, provenance/settings.json, settings.json, settings.ts); `node --test pipeline/tests/addenda.test.mjs` 1 pass, 2 fail. After `npm run data`: 0 settings differ, pipeline tests 171 pass, 0 fail; data:check 0; quick list 60 files, 543 passed, 1 skipped, 0 failed; tsc 2 errors, the two of src/world/bodies/plan.ts and no other (the tree holds no a8312ce7 until t38 lands).
+- The manager's one line (BUILD-42 3 (a)): YES for a setting whose addendum has its row. tests/data/addenda-settings.test.ts l.16 to l.37 reads each read addendum's list again and holds `settingNumber(name)` to the number of the addendum's own line, the line's number and the count of the lines; pipeline/tests/addenda.test.mjs l.18 to l.41 holds the same from the where file's rows (value, raw, unit, file, line, the manifest's source); data:check holds the made data to a fresh build. One hole was found and is closed in this rev: the vitest file took its addenda from the made data's settings, so a row whose addendum had no setting in the made data was not seen by it (MEASURED: in the red-first state above the old file passed, 2 of 2). The new test (tests/data/addenda-settings.test.ts, "holds every row of pipeline/addenda.where.tsv ...") reads the where file's rows by itself; MEASURED red in that state (1 failed of 3), green after the make.
+- NOT held, and not built: an addendum that lays a setting and has NO row. Addendum 018 stood so on main f7132890 and every test was green (the lead MEASURED data --check OK there). A test that reads every file of kit/addenda for such a line would turn main red the minute the manager pushes an addendum with a setting, until the data's rev lands; my pick is not to build it and to keep the lead's word as the way a new addendum reaches the data. Asked of the lead in the hand-in.
+- PICKS: 0 new lines.
+
+NOT DONE: the whole run of DV34 on a scratch union with t38's head (begun after this push); t39's `enemy_turn_hold_s` and `pickNumber` (built on the never-pushed local/t39-hold, 1a712645, to be made again on the landed main of t38); the keys B171 and B093 of the sound's view (SOUND 21 fcdc73a1 is handed in for t38).
+
 ## Dec 4, 2026, 12:17 AM MT: DV33, the War Banner's two measures in views.behaviourAttacks (014a2ebc; merge of main c4b8418a = cdaef962); whole runs of DV31 on the scratch unions
 
 **MOVES src/data/MANIFEST.json.** Data set: `9c91791ba5a838adfca8cf48872574ffb0327d4e032f93586e8de7b16f174b89` (before it, DV32: `61850810...e7b7d7`). The last move was pushed at 11:16:54 PM MT; this one is pushed after 12:16:54 AM MT.
