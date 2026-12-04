@@ -96,6 +96,35 @@ describe('the elites that withdrew, as the app remembers them', () => {
     expect(core.leaving()).toEqual([]);
   });
 
+  it('one that comes back while the warning stands: the oldest square ends on that tick, the others stand; one with no square holds its turn', () => {
+    const { core, inStep } = coreWith();
+    const ids: number[] = [];
+    inStep((state, ctx) => {
+      warn(state, FIRST);
+      ids.push(withdraw(state, ctx, state.view.w / HALF, 0).id, withdraw(state, ctx, -state.view.w / HALF, 0).id);
+    });
+    // A third leaves with no record of its place: no square, and its turn in the rules' order.
+    inStep((state, ctx) => { withdraw(state, ctx, 0, state.view.h / HALF, false); });
+    inStep((state, ctx) => { ids.push(withdraw(state, ctx, 0, -state.view.h / HALF).id); });
+    expect(core.leaving().map((l) => l.id)).toEqual(ids);
+    const state = core.state()!;
+    // The rules hand the held ones back in the order they left, each a new body (src/sim/director/index.ts).
+    const back = (): void => inStep((s, ctx) => { ctx.emit({ type: 'eliteReturned', id: s.enemies.length, body: fightsOf(s)[FIRST]!.card, hp: WHOLE }); });
+    back();
+    expect(state.boss?.stage).toBe('warning');
+    expect(core.leaving().map((l) => l.id)).toEqual(ids.slice(WHOLE));
+    back();
+    expect(core.leaving().map((l) => l.id)).toEqual(ids.slice(HALF));
+    // The third's turn: it had no square, and the last one's stands.
+    back();
+    expect(core.leaving().map((l) => l.id)).toEqual(ids.slice(HALF));
+    back();
+    expect(core.leaving()).toEqual([]);
+    // One more than left: nothing to end, nothing breaks.
+    back();
+    expect(core.leaving()).toEqual([]);
+  });
+
   it('a new run remembers nothing of the run before', () => {
     const { core, inStep } = coreWith();
     inStep((state, ctx) => { warn(state, FIRST); withdraw(state, ctx, state.view.w, 0); });

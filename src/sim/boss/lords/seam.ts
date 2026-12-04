@@ -47,11 +47,19 @@ export type LordMark = {
   until: number;
 };
 
+/**
+ * The shape of a prop: any shape of the contract, the box among them (CONTRACT 3, H1), as a hazard's shape
+ * is. It is the contract's AnyShape field for field; the box is written out here as a plain type because a
+ * prop is kept in the fight's own bag (BossFight.own, a JsonObject) and the contract's BoxShape is an
+ * interface, which no JSON bag takes. An AnyShape is a PropShape and a PropShape is an AnyShape.
+ */
+export type PropShape = Shape | { kind: 'box'; x: number; y: number; hx: number; hy: number; w: number };
+
 /** A thing a card stands in the ring for a while: V3's pikes. */
 export type LordProp = {
   card: string;
   kind: string;
-  shape: Shape;
+  shape: PropShape;
   from: number;
   until: number;
   /** True when the plan makes it solid: the frame then lays it with the field (frame.ts `standProp`). */
@@ -173,6 +181,22 @@ export interface LordView {
 export function owedSince(fight: BossFight | null, tick: Tick): LordOwed[] {
   if (fight === null || fight.own['kind'] !== 'lord') return [];
   return (fight.own as LordOwn).owed.filter((e) => e.tick >= tick);
+}
+
+/** The one empty list of props, handed for every fight that is no lord's: frozen, so no reader writes in it. */
+const NO_PROPS: readonly LordProp[] = Object.freeze([]);
+
+/**
+ * The props of a lord's fight for the picture, by the fight alone (the scene's NEED, the mapper's O773: "A
+ * reader of the props that takes the fight alone and allocates nothing"): the fight's own list as it stands
+ * at the call, the list `lordView` hands as `props`; the one empty list when there is no fight or the fight
+ * is no lord's. Nothing is built: no data, no view, no array. The list is the fight's: a reader reads it on
+ * the tick it asked and writes nothing in it (a card may hand the fight a new list on a later tick, so a
+ * reader asks again each picture and keeps none).
+ */
+export function lordProps(fight: BossFight | null): readonly LordProp[] {
+  if (fight === null || fight.own['kind'] !== 'lord') return NO_PROPS;
+  return (fight.own as LordOwn).props;
 }
 
 /** The view of a lord's fight; null when the fight is no lord's. `body` is the lord's body (for the notches). */
