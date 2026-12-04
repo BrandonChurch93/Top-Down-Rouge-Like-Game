@@ -262,6 +262,31 @@ describe('the Skylord at a wall of the map (ENEMIES-bosses.md l.435, l.421)', ()
     console.log(`THE SKYLORD ALOFT AT A MAP WALL: ${aloft} ticks off the ground; ${dives} dives, ${fromBeyond} of them on a lane that begins beyond a wall of the map`);
   });
 
+  it('its body\'s circle is inside the map\'s walls on every tick, on the ground and off it: a body is held by its circle (the manager\'s BUILD-55 point 3)', () => {
+    let touched = 0;
+    let plays = 0;
+    for (const strong of [false, true]) {
+      for (const sides of ['east', 'all'] as const) {
+        for (let c = 0; c < cuts(fixture(strong)).length; c++) {
+          for (let r = 0; r < riders(fixture(strong)).length; r++) {
+            const f = fixture(strong);
+            const cut = cuts(f)[c]!;
+            const seen = play(f, walled(f, cut, sides), riders(f)[r]!);
+            const what = `${strong ? 'stronger' : 'plain'}, a wall ${cut} L inside the ring's on ${sides === 'all' ? 'all four sides' : 'the east'}, rider ${r}`;
+            expect(seen.farthest + f.body.radius, `${what}: its circle beyond a wall of the map while on the ground`).toBeLessThanOrEqual(EPS);
+            expect(seen.farthestAloft + f.body.radius, `${what}: its circle beyond a wall of the map while off the ground`).toBeLessThanOrEqual(EPS);
+            plays += 1;
+            // It came to a wall: its circle touched one on some tick.
+            if (Math.max(seen.farthest, seen.farthestAloft) + f.body.radius >= -EPS) touched += 1;
+          }
+        }
+      }
+    }
+    // The test asked what it says: in plays of it the circle stood against a wall of the map.
+    expect(touched).toBeGreaterThan(0);
+    console.log(`THE SKYLORD'S CIRCLE AT A MAP WALL: ${plays} plays, in ${touched} of them its circle touched a wall of the map`);
+  }, FILE_MS);
+
   it('a ring whose middle lies beyond a wall of the map: it lands for its opening at the place inside the walls nearest the middle, and the play goes on', () => {
     for (const strong of [false, true]) {
       const f = fixture(strong);
