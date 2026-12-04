@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest';
 import { TAU } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import { addHazard } from '../../../src/sim/contract/index';
-import type { Enemy, Hazard, Shape, Vec } from '../../../src/sim/contract/index';
+import type { AnyShape, Enemy, Hazard, Shape, Vec } from '../../../src/sim/contract/index';
 import type { Ground } from '../../../src/sim/boss/beat';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierAttack, BombardierKit, Keg } from '../../../src/sim/boss/bombardier';
@@ -420,7 +420,7 @@ describe('Never (l.88): harmless bubbles and trench, no chain, no longer opening
     const m = ferryman();
     const f = m.f;
     const p = pocket(f, LONE);
-    const ofPocket = (marks: Shape[]) => marks.some((s) => s.kind === 'circle' && s.x === p.x && s.y === p.y && s.r === radius(f));
+    const ofPocket = (marks: AnyShape[]) => marks.some((s) => s.kind === 'circle' && s.x === p.x && s.y === p.y && s.r === radius(f));
     f.answer = (marks) => (ofPocket(marks) ? false : undefined);
     // The rider a little off the pocket's middle: the jar's own ring is not the pocket's.
     const off = at(p, 0, radius(f) / 2);
