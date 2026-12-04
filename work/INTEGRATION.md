@@ -930,3 +930,47 @@ MEASURED on the tree of this commit:
 - The new test asks a sector that opens toward the wall and one that opens away from it (the point is the origin, not a place of the arc), with an inner radius over zero: behind the wall cut, short of it and on the far side not, a pillar in the wall's place nothing, no key nothing.
 
 NOT DONE: the same as the section before: nothing reads the key yet.
+
+## The world's contract says a hazard's box and the walls' cut; the table reads the scene's own rows (`agent/integration`, on main `5c18b0b9`; Dec 3, 2026, 7:45 PM MT)
+
+Two things, both ordered by the lead (6:19 PM and 6:48 PM MT), handed in for t37.
+
+1. OWED O803 (`84381ec7`, `tests/sim/integration/box-readers.test.ts` alone). The measured part of the table made the scene's row of a box by hand (two ends and a half width), so a field the scene's model adds was never read. It now lays the box as a hazard in its tell on a bed's state and takes the rows from the scene's own model (`new SceneModel()`, `tick`, `list`, the rows whose `id` is the hazard's), and reads them with `inHazardItem` as they stand.
+
+2. `src/contracts/world.ts` (`cbbce414`, `82f1c2c8`, `060eb0c6`), lent by the lead by name for this one rev. `WorldItem.mark`'s doc says a footprint that is a box in the scene's words (F's mails of 6:32 PM and 6:50 PM MT): the capsule in it end to end and, with it, `size2` (half its length) and `angle`; a live run's lane from the cut. A new optional field `cut` (kind hazard; a circle, a ring or a sector whose hazard carries `Hazard.clip`): what the walls leave of the mark, as wedges about the item's `x`, `y`, in F's words whole. By the lead's word of 6:53 PM MT the docs of `size2` and of `angle` name the hazard's square lane, and `mark`'s doc says that a hazard's box is said by its two ends and a weapon's (kind shape) by its middle and the middle of one short side. One word is not F's: his sentence said "`shape` capsule"; the scene's model (rev 13 `922d02aa`, `src/scenes/level/model.ts` l.1571 `shape = 'capsule';`, l.1619 `it.look = hazardLook(shape, h.class);`) writes the capsule into the look, so the doc reads "its look's shape capsule (`look`, `capsule.<class>`)" (the lead, 6:59 PM MT: "the doc says what the code does").
+
+MEASURED:
+- A script took the comment marks off `world.ts` and found F's words whole: `mark`'s doc, and the six paragraphs of `cut`'s doc.
+- The table on main `5c18b0b9` (this branch's merge `2c2cbae4`; 9 passed, the private file 3 passed; the counts read from the JSON): rows (1) to (5) not right, each with the numbers of the section "The readers of a box with a length" above; row (2), now read through the model, 412 of 165,832 and 6,100 of 140,572 differ, the same as the hand-made row gave.
+- The table on a scratch never pushed (trial/t35 `5cf870e5` + `84381ec7` + the scene's rev 13 `922d02aa`): row (2) 0 differ of 165,832 and 0 of 140,572; rows (1), (3), (4), (5) as before.
+- On `060eb0c6` (before the merge of main): `npm test` exit 0, 710 files, 10,861 passed, 0 failed, 1 expected fail, 48 skipped, 13 todo; build exit 0; replay 7 of 7.
+
+NOT DONE: no code reads `cut` (the scene writes it, the marks' painter reads it: their revs). The table on trial/t36's tip.
+
+## A cut from a place; the key of a stronger boss; a body's picture; three rows of the table held (`agent/integration`, on main `36e6bd11`; Dec 3, 2026, 9:56 PM MT)
+
+Four things, each ordered by the lead (8:26, 8:28, 8:33 and 8:51 PM MT), handed in over the landed t36.
+
+1. `cutFrom(walls, x0, y0, x, y)` (`2990d68b`; `src/sim/contract/clip.ts`): the walls' cut from a place to a place, for an area that is no `Hazard` (the weapons' ask of 8:30 PM MT: a mutation's pulse, breath or trail clips by the contract's one reading, and `clipCuts` takes a hazard with the key alone). It is the line of no width against the solids handed, `firstHit` with no radius; `clipCuts` now calls it from the hazard's centre, so there is one function. Which solids are handed and where the origin lies are the caller's.
+
+2. `BossFight.stronger?: true` (`8d4540f5`; `src/sim/contract/types.ts`), that key alone, cut from CONTRACT 4's list for OWED O722: true when the fight's boss is in its stronger form (game-plan/ENEMIES-bosses.md l.202, l.96), absent = the plain form. The boss module writes it where the fight is made, in a rev of its own (told at 8:56 PM MT). It is hashed with the fight.
+
+3. `WorldItem.picture?: number` (`src/contracts/world.ts`, lent by the lead by name for this one field and its words; OWED O722): which picture of its body's Bestiary entry a body is drawn as, from 1, counted in the order of the catalogue's columns "Base picture" and "Further pictures in the same entry" (game-plan/GAME-PLAN-catalogue.md l.218). A regular's tougher tier, a boss's stronger form and a lord's phase are said by it; the scene writes it into the model's row in a rev of its own after this one.
+
+4. Rows 1, 2 and 4 of the box readers' table are HELD (`tests/sim/integration/box-readers.test.ts`: three tests new, the measured part keeps rows 3 and 5): the lords' `ownShape` hands a box on and what it hands on reads as the box; the land rules' `siteFree` of a box against a point; the scene's `inHazardItem` of the model's own rows of a box. The row names carry the lines of the landed t36.
+
+MEASURED:
+- `cutFrom`, red first: `npx vitest run tests/sim/contract/clip-from.test.ts`, 7 of 7 failed ("cutFrom is not a function"); with the function 7 passed, and `clip.test.ts` 16 passed with `clipCuts` calling it.
+- `BossFight.stronger`, red first by tsc: exit 1, five errors TS2339 on `tests/sim/contract/boss-stronger.test.ts`; with the key tsc exit 0, 2 passed.
+- The three held tests, red first on the tree before t36 (main `5c18b0b9`, this branch's `8d4540f5`): 3 failed, 9 passed (the lords' reader threw "a lord lays no box: this mark is not his"; `siteFree` missed 1,508 of the 14,198 places that touch a long box; `inHazardItem` missed 412 of 9,754). Green on a scratch never pushed (trial/t36 `3e2a662d` + `8d4540f5`): 12 passed; the lords' row 0 differ of 918,628; `siteFree` 0 of 219,312 and 0 of 87,092; `inHazardItem` 0 of 165,832 and 0 of 140,572 (read from the JSON).
+- Still measured, not held, on that scratch: row 5, the boss's `ownShape` (role.ts) gives no shape for 80 boxes of 80; row 3, the marks' painter through `cardOf` and `fill`, 868 of 33,596 differ on a square box turned and 8,220 of 87,092 on boxes shorter than wide.
+- On the landed main `36e6bd11` (this branch's merge `95794f46`): `npx tsc --noEmit -p .` exit 0; the box readers' file 12 passed, the three held among them; its table 23 rows, of which only rows 3 and 5 are not 0, with the numbers above (read from the JSON).
+- A whole run before the landing, on the scratch above with these four things (8:59:57 to 9:22:08 PM MT): `npm test` exit 0, 777 files, 11,693 passed, 0 failed, 1 expected fail, 52 skipped, 9 todo. It is no trial: the whole run on this commit is in the mail of the hand-in.
+
+STATED (read, not run):
+- No stored ride holds a stronger form's fight: the three of replays/ and the four of judged/ start level LA1.1, and the first stronger form is level 5 (game-plan/ENEMIES-bosses.md l.916). So the key moves no stored ride.
+- The catalogue has the order the field counts in: the two columns of l.218, carried in `src/data/catalogue.json` and `src/data/plan-tables/GAME-PLAN-catalogue.json` as the plan's own two cells, raw (the further pictures are one string, "Tougher: EN7-1; rim form: EN27-1", not a list).
+- NOT IN THE FIELD, by the lead's word of 8:51 PM MT: three things the catalogue's column holds beside those the field says: a named elite's veteran picture (16 rows; it is the bit `veteran` of the flags), a regular's rim form (8 rows) and a giant's opening pose (24 rows). Nothing is built for them.
+- What `siteFree` is held for is a box against ONE point: two long shapes that meet sliver on sliver are the land rules' own pick (`src/sim/enemies/landrule.ts`, the comment of `disksOf`), not read by this table.
+
+NOT DONE: nothing writes `BossFight.stronger` or `WorldItem.picture` yet (the boss's rev, the scene's rev) and no painter reads the picture. Rows 3 and 5 stay measured until the marks' painter's rev and the boss roles' rev are on main. The flip of `Hazard.shape` to `HazardShape` and the rest of CONTRACT 4 wait for the lead's order.
