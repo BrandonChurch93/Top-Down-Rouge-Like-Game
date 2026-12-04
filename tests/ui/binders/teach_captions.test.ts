@@ -12,8 +12,10 @@ import {
   BOSS_MOMENTS, CARD_TOOLS, CHEST_COLLECT, CHEST_MOMENTS, FIRST, FIRST_BOSS, FIRST_BOSS_ALT, FIRST_CARD, FIRST_CHEST, HAND_MOMENTS, RIDE,
   RIDE_CAPTION, RIDE_MOMENTS, RIDE_POINT, bind, builtRide, hasSteered, holdsLesson, lessonNow, lessonsOf, lessonsOver, platesOf, rideCaptionSeconds, rideMoment, screens, show, shownFacts,
 } from '../../../src/ui/binders/teach_captions';
-import type { LessonFacts, RideDevice } from '../../../src/ui/binders/teach_captions';
-import type { LayoutFile } from '../../../src/ui/layouts';
+import type { GivenFacts, LessonFacts, RideDevice } from '../../../src/ui/binders/teach_captions';
+import { freshRunUi } from '../../../src/ui/flow';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import type { RunUiFacts } from '../../../src/ui/run-moments';
 import { newAccountLessons } from '../../../src/ui/binders/fixtures/account';
 import { hasWords, words } from '../../../src/ui/words';
 import { READS_FILES_MS } from '../fit/patience';
@@ -289,5 +291,29 @@ describe('the binder of the lessons', () => {
       expect(laid, `${moment} ${window}`).not.toBeNull();
       expect(laid!.items.length).toBeGreaterThan(0);
     }
+  }, CARRIED_FILES_LIMIT_MS);
+
+  // The app's facts (G's mail of Dec 4, 2026, 2:31 AM MT, TEACH FLOW: the flow answers the moment by lessonNow
+  // with the facts it lays on the run's ui as `lesson` and `lessonsSeen`; the binder must show by the same).
+  /** A file bound over a state with what the run's ui gives of the lessons. */
+  const boundWith = (file: LayoutFile, state: State, given: Partial<Pick<GivenFacts, 'lesson' | 'lessonsSeen'>>): LayoutElement[] => {
+    const elements = structuredClone(file.elements);
+    bind(elements, { screen: SCREEN, state, ui: { ...freshRunUi(), ...given } as RunUiFacts, file });
+    return elements;
+  };
+  /** What a file shows of the keys due: those it holds a plate of. */
+  const heldOf = (file: LayoutFile, keys: string[]): string[] => keys.filter((key) => holdsLesson(file.elements, key));
+  it('shows the first boss\'s lesson in the wording of the palette the app names', () => {
+    const marks = files.filter(({ moment }) => moment === BOSS_MOMENTS.marks);
+    expect(marks.length).toBeGreaterThan(0);
+    for (const { file } of files) expect(shownKeys(boundWith(file, warning(), { lesson: { paletteDefault: false } }))).toEqual(heldOf(file, [FIRST_BOSS_ALT]));
+  }, CARRIED_FILES_LIMIT_MS);
+  it('shows the ride\'s lesson of the device the app names', () => {
+    const rides = files.filter(({ moment }) => moment === RIDE_MOMENTS.touch);
+    expect(rides.length).toBeGreaterThan(0);
+    for (const { file } of files) expect(shownKeys(boundWith(file, fresh(), { lesson: { device: 'mouse_point' } }))).toEqual(heldOf(file, [RIDE_POINT]));
+  }, CARRIED_FILES_LIMIT_MS);
+  it('shows no lesson the save the app names has seen', () => {
+    for (const { file } of files) expect(shownKeys(boundWith(file, fresh(), { lessonsSeen: [RIDE] }))).toEqual([]);
   }, CARRIED_FILES_LIMIT_MS);
 });

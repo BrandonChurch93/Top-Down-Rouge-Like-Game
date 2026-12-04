@@ -177,6 +177,13 @@ export const shownFacts = (elements: LayoutElement[]): LessonFacts => ({
 });
 
 /**
+ * What the run's ui gives of the lessons (the app's, laid as `RunFacts` of src/ui/run-moments.ts; G's mail of
+ * Dec 4, 2026, 2:31 AM MT, TEACH FLOW): `lesson`, the facts but the seen ones (the device that last steered,
+ * the marks' palette, what the window holds), and `lessonsSeen`, the save's. Each field is taken by itself.
+ */
+export interface GivenFacts { lesson?: Partial<Omit<LessonFacts, 'seen'>>; lessonsSeen?: readonly string[] }
+
+/**
  * Over a run: the run's own readings, the warning's own words while a boss's warning stands (the ground's
  * binder, src/ui/binders/boss_warning.ts), and the lessons due. With no run (a moment opened by itself) the
  * file stands as composed. The hand and the chest a moment is composed over stay as the file has them: on a
