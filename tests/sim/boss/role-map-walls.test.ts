@@ -31,7 +31,8 @@ import { marksman } from '../../../src/sim/boss/marksman';
 import { footingOf } from '../../../src/sim/boss/role';
 import type { Frame, Role, RoleKit, RoleName } from '../../../src/sim/boss/role';
 import { runner } from '../../../src/sim/boss/runner';
-import { warlord } from '../../../src/sim/boss/warlord';
+import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
+import { strikeTheStandard } from '../../../src/sim/boss/warlord-la1';
 import { rideTo, roleFixture, tick } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
@@ -44,7 +45,9 @@ const MAKE: Record<string, (frame: Frame) => Role<RoleKit>> = {
   Bombardier: (frame) => bombardier(frame, []) as unknown as Role<RoleKit>,
   Marksman: (frame) => marksman(frame, []) as unknown as Role<RoleKit>,
   Runner: (frame) => runner(frame, []) as unknown as Role<RoleKit>,
-  Warlord: (frame) => warlord(frame, []) as unknown as Role<RoleKit>,
+  // The Warchief: the kit alone stands where it entered; with the Keep's signature it runs to its toppled
+  // standard (LA1-borderland-keep.md l.149), which is its ride here.
+  Warlord: (frame) => warlord(frame, [strikeTheStandard()]) as unknown as Role<RoleKit>,
 };
 const GROUND: RoleName[] = ['Bombardier', 'Marksman', 'Runner', 'Warlord'];
 
@@ -77,11 +80,35 @@ function wallsOf(f: RoleFixture, b: { x0: number; x1: number; y0: number; y1: nu
   ];
 }
 
+/**
+ * The Warchief's ride: whenever its standard stands planted and it is not on its way to it, it is set in the
+ * walls' corner farthest from the standard, its edge at both walls, and the standard is toppled by a hit that
+ * fills its bar, as the frame deals a part's hit (role-solids.test.ts, topple): it runs back from the walls.
+ * True where it now runs to its standard.
+ */
+function topple(f: RoleFixture, b: { x0: number; x1: number; y0: number; y1: number }): boolean {
+  const own = warlordOwn(f.fight);
+  if (!own.planted || own.toppled || own.standard < 0 || own.phase === 'start' || own.phase === 'beat' || own.phase === 'toBanner' || own.phase === 'raise') return false;
+  const part = f.state.enemies.find((e) => e.id === own.standard);
+  if (!part || !(part.hp > 0)) return false;
+  const r = f.body.radius;
+  const from = { x: own.banner.x < (b.x0 + b.x1) / 2 ? b.x1 - r : b.x0 + r, y: own.banner.y < (b.y0 + b.y1) / 2 ? b.y1 - r : b.y0 + r };
+  f.body.pos = { ...from };
+  f.body.prev = { ...from };
+  const dealt = Math.min(part.hp, f.data.number('warchief.standard_topple_share') * f.body.maxHp);
+  part.hp -= dealt;
+  f.role.hit!(f.state, f.ctx, f.fight, part, dealt);
+  // The hit moved the phase: read anew, past what the lines above narrowed it to.
+  return (own.phase as string) === 'toBanner';
+}
+
 interface Ride {
   places: Vec[];
-  /** Ticks on which the body's edge was at a wall of the map, and the farthest it went in all. */
+  /** Ticks on which the body's edge was at a wall of the map, and how far it went in all. */
   atWall: number;
   ridden: number;
+  /** The Warchief's runs to its toppled standard. */
+  runs: number;
 }
 
 /**
@@ -100,7 +127,7 @@ function ride(name: RoleName, solid: boolean, cutShare: number, chaseShare: numb
   f.body.pos = { x: Math.min(f.body.pos.x, b.x1 - f.body.radius), y: f.body.pos.y };
   f.body.prev = { ...f.body.pos };
   const knight = f.data.number('rider_body_radius_L');
-  const out: Ride = { places: [], atWall: 0, ridden: 0 };
+  const out: Ride = { places: [], atWall: 0, ridden: 0, runs: 0 };
   let was = { ...f.body.pos };
   for (let i = 0; i < TICKS; i++) {
     const dx = ring.x - f.body.pos.x;
@@ -108,6 +135,10 @@ function ride(name: RoleName, solid: boolean, cutShare: number, chaseShare: numb
     const d = Math.hypot(dx, dy) || 1;
     const to = { x: f.body.pos.x + (dx / d) * chase, y: f.body.pos.y + (dy / d) * chase };
     rideTo(f, { x: Math.max(b.x0 + knight, Math.min(b.x1 - knight, to.x)), y: Math.max(b.y0 + knight, Math.min(b.y1 - knight, to.y)) });
+    if (name === 'Warlord' && topple(f, b)) {
+      out.runs += 1;
+      was = { ...f.body.pos };
+    }
     tick(f);
     const p = { x: f.body.pos.x, y: f.body.pos.y };
     out.places.push(p);
@@ -146,6 +177,7 @@ describe('a role\'s ground body where the field lays the map\'s walls as solids 
     it(`the ${name}: with the walls laid as solids beside the bounds its ride is the ride on the bounds alone, place for place`, () => {
       let atWall = 0;
       let ridden = 0;
+      let runs = 0;
       // The walls a sixth and a half of the ring's radius inside its wall; the rider a quarter and two thirds of it from the body.
       for (const cutShare of [1 / 6, 1 / 2]) {
         for (const chaseShare of [1 / 4, 2 / 3]) {
@@ -155,12 +187,14 @@ describe('a role\'s ground body where the field lays the map\'s walls as solids 
           expect(first, `${name}, walls ${cutShare} of the ring's radius inside, rider ${chaseShare} of it away: the first tick the two rides part`).toBe(-1);
           atWall += alone.atWall;
           ridden += alone.ridden;
+          runs += alone.runs;
         }
       }
       // The test asked what it says: the body rode, and stood with its edge at a wall of the map.
       expect(ridden).toBeGreaterThan(0);
       expect(atWall).toBeGreaterThan(0);
-      console.log(`A GROUND ROLE AND THE WALLS AS SOLIDS, ${name}: ${ridden.toFixed(1)} L ridden over ${TICKS * 4} ticks on the bounds alone, ${atWall} ticks with its edge at a wall`);
+      if (name === 'Warlord') expect(runs).toBeGreaterThan(0);
+      console.log(`A GROUND ROLE AND THE WALLS AS SOLIDS, ${name}: ${ridden.toFixed(1)} L ridden over ${TICKS * 4} ticks on the bounds alone, ${atWall} ticks with its edge at a wall${name === 'Warlord' ? `, ${runs} runs to its standard from the walls' corner` : ''}`);
     });
   }
 });
