@@ -22,10 +22,20 @@ export interface LayoutElement {
   bleed?: boolean;
   /** A box that shows only what lies inside it: "y" a list that scrolls down, true both ways. */
   clip?: boolean | string;
+  /**
+   * On a window whose row scrolls sideways (research/round7/compose/SCHEMA.md l.627): how far in from the
+   * window's left and right edge the row fades out, in the layout's units; 0 is no fade at that side.
+   */
+  fade?: [number, number];
   /** False: a list that scrolls draws no scroll bar (research/round7/compose/SCHEMA.md l.157; default true). */
   scrollbar?: boolean;
   /** The height of a list's rows as the record composed them, its foot's room with them (SCHEMA.md l.154); the composer measures the rows it draws. */
   content_h?: number;
+  /**
+   * The width of what a window that pans sideways holds (research/round7/compose/SCHEMA.md l.156: "`content_w`,
+   * `scroll_x`: the same sideways (no bar is drawn sideways"), in the layout's units.
+   */
+  content_w?: number;
   pin?: string;
   opacity?: number;
   text_key?: string;

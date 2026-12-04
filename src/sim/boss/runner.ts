@@ -52,7 +52,7 @@ import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, V
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, footingOf, freeSpot, held, holdOnGround, layOwn, leadingBand, lingering, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -581,7 +581,9 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       const length = toFirstWall(state.field.bounds ?? null, ring, from, a);
       knives.push({ x0: from.x + 0, y0: from.y + 0, x1: from.x + d.x * length + 0, y1: from.y + d.y * length + 0, length });
     }
-    const marks: Shape[] = knives.map((l) => ({ kind: 'capsule', x0: l.x0, y0: l.y0, x1: l.x1, y1: l.y1, r: k2.wideL / 2 }));
+    // A knife's line as it is told and checked: as wide as the card, past neither of its ends (BUILD-36; the
+    // STAND-IN of role.ts, bandOn). No box in a mark: a Bolt's track is painted with round ends (LR490 l.45).
+    const marks: Shape[] = knives.map((l) => laneTold(l, k2.wideL));
     const tellS = tellSeconds(ctx.data, own, k2.tellS);
     // The knives lock together and are checked as one mark: "the gaps between them are too tight to count as
     // a way out" (l.572; LR471 (3) point 2).
@@ -692,7 +694,9 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
    * card's width and length from the front edge of its body toward the rider, drawn only up to the ring wall
    * (l.153, l.154).
    * PICK (l.578 "Charge lane 1.4 L wide and 5 L long" names no shape of its ends): a capsule whose round
-   * ends lie inside the lane's length, so that the mark is no longer than the card's lane.
+   * ends lie inside the lane's length, so that the mark is no longer than the card's lane. It is the
+   * STAND-IN of role.ts (bandOn, laneTold) until every reader takes a box; the card's rectangle rides in
+   * the hazard's mark as a box for the paint (laneBox; BUILD-36 1 (e)).
    */
   function startGore(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const kit = kitFor(state, ctx);
@@ -706,10 +710,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     // The lane is drawn up to the ring wall or a solid block, and the boar stops there (l.154).
     const length = toSolid(footingOf(state), body.pos, u.x, u.y, body.hurtRadius, body.radius, Math.min(g.longL, toRingWall(ring, from, aim)));
     const lane: Line = { x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, length };
-    const half = Math.min(g.wideL, length) / 2;
-    const mark: Shape = {
-      kind: 'capsule', x0: lane.x0 + u.x * half, y0: lane.y0 + u.y * half, x1: lane.x1 - u.x * half, y1: lane.y1 - u.y * half, r: g.wideL / 2,
-    };
+    // The lane as it is told and checked: the STAND-IN of role.ts (bandOn), past neither end of the card.
+    const mark: Shape = laneTold(lane, g.wideL);
     const tellS = tellSeconds(ctx.data, own, g.tellS);
     if (!frame.wayOut(state, ctx, fight, rider, tellS, [mark])) return plainInstead(state, ctx, fight, body);
     // The land's signature may lay a ring at the lane's end (RunnerSeams.landing): lane and ring are one
@@ -734,6 +736,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
      */
     const hazard = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: g.name, class: g.class, phase: 'tell', shape: mark, liveAt, endAt, once: ringed, raw: frame.raw(state, ctx, g.class), own: {},
+      // The card's rectangle for the paint ("Charge lane 1.4 L wide and 5 L long", l.578; BUILD-36 1 (e)).
+      mark: { kind: 'lane', shape: laneBox(lane, g.wideL), from: state.clock.tick },
     });
     own.hazards = [hazard.id];
     own.landing = null;
@@ -1023,11 +1027,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       own.knives.forEach((l, k) => {
         const hazard = state.hazards.find((h) => h.id === own.hazards[k]);
         if (!hazard || hazard.phase === 'spent' || l.length <= 0) return;
-        const ux = (l.x1 - l.x0) / l.length;
-        const uy = (l.y1 - l.y0) / l.length;
-        const a = l.length * before;
-        const b = l.length * Math.min(1, share);
-        hazard.shape = { kind: 'capsule', x0: l.x0 + ux * a, y0: l.y0 + uy * a, x1: l.x0 + ux * b, y1: l.y0 + uy * b, r: kit.flick.wideL / 2 };
+        // Nothing of it hurts behind the line's start or beyond its end (BUILD-36; role.ts, flownPart).
+        hazard.shape = flownPart(l, kit.flick.wideL, l.length * before, l.length * Math.min(1, share));
       });
     }
     // The burst (l.541): every runner.burst_every_s it rides at Sprint for the burst's time (runner.burst_s,

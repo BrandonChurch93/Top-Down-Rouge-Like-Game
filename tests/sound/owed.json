@@ -137,27 +137,16 @@
     "LA6 Ruin Arbalester": [
       "B254 bossBeat enemy_la6_ruin_arbalester|B254"
     ],
-    "LA6 Marshal of Ruin": [
-      "B263 bossBeat enemy_la6_marshal_of_ruin|B263",
-      "B264 bossBeat enemy_la6_marshal_of_ruin|B264"
-    ],
-    "LA6 Ashen Tithe-Rider": [
-      "B267 bossBeat enemy_la6_ashen_tithe_rider|B267",
-      "B268 bossBeat enemy_la6_ashen_tithe_rider|B268"
-    ],
     "LA6 Giant Iron Juggernaut": [
       "B429 bossBeat enemy_la6_giant_iron_juggernaut|B429"
     ],
     "LA6 Ember Wyrm": [
-      "B260 bossBeat enemy_la6_ember_wyrm|B260",
       "B261 bossBeat enemy_la6_ember_wyrm|B261",
       "B429 bossBeat enemy_la6_ember_wyrm|B429",
       "B590 bossBeat enemy_la6_ember_wyrm|B590"
     ],
     "LA7 Death's-Head Moth": [
       "B314 bossBeat enemy_la7_deaths_head_moth|B314",
-      "B316 bossBeat enemy_la7_deaths_head_moth|B316",
-      "B317 bossBeat enemy_la7_deaths_head_moth|B317",
       "B319 bossBeat enemy_la7_deaths_head_moth|B319"
     ],
     "LA7 Giant Gloam Hound": [
@@ -172,7 +161,6 @@
       "B437 bossBeat enemy_la7_spore_duchess|B437"
     ],
     "LA7 Hob Horse-Thief": [
-      "B333 attackBeat enemy_la7_hob_horse_thief|Pin the Shadow|tell",
       "B334 bossBeat enemy_la7_hob_horse_thief|B334",
       "B428 bossBeat enemy_la7_hob_horse_thief|B428"
     ],
@@ -190,13 +178,9 @@
     "LA7 Hollow Herald": [
       "B320 bossBeat enemy_la7_hollow_herald|B320",
       "B321 bossBeat enemy_la7_hollow_herald|B321",
-      "B324 bossBeat enemy_la7_hollow_herald|B324",
-      "B325 bossBeat enemy_la7_hollow_herald|B325",
-      "B326 bossBeat enemy_la7_hollow_herald|B326"
+      "B324 bossBeat enemy_la7_hollow_herald|B324"
     ],
     "LA8 Hierarch of the Host": [
-      "B393 bossBeat enemy_la8_hierarch_of_the_host|B393",
-      "B394 bossBeat enemy_la8_hierarch_of_the_host|B394",
       "B395 bossBeat enemy_la8_hierarch_of_the_host|B395",
       "B397 bossBeat enemy_la8_hierarch_of_the_host|B397"
     ],
@@ -206,14 +190,10 @@
       "B370 bossBeat enemy_la8_arbiter_of_rays|B370"
     ],
     "LA8 Seraph of the Long Watch": [
-      "B386 bossBeat enemy_la8_seraph_of_the_long_watch|B386",
-      "B388 bossBeat enemy_la8_seraph_of_the_long_watch|B388",
-      "B389 bossBeat enemy_la8_seraph_of_the_long_watch|B389",
       "B391 bossBeat enemy_la8_seraph_of_the_long_watch|B391",
       "B437 bossBeat enemy_la8_seraph_of_the_long_watch|B437"
     ],
     "LA8 Treasury Chariot": [
-      "B404 attackBeat enemy_la8_treasury_chariot|Rails|tell",
       "B406 bossBeat enemy_la8_treasury_chariot|B406",
       "B428 bossBeat enemy_la8_treasury_chariot|B428"
     ],

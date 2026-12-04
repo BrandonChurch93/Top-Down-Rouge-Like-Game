@@ -1,5 +1,449 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SIGNS B: the sounds of the nine signatures, PREPARED on a local scratch, not handed in (2026-12-03 4:28 PM MT)
+
+NOT A REV YET. `src/sim/boss/beats.ts` (sayMoment, sayBeat) is on trial/t34 5e001e6f and not on main
+f7c9f80a; my branch merges main only, so the rev is made on `agent/signs-b` when t34 lands. What follows is
+measured on two local scratches, never pushed:
+
+- scratch 1 = a3c27e1a, one commit over trial/t34 5e001e6f: 22 cues. Its files: the nine
+  `src/sim/boss/{skylord,warlord,runner}-la{6,7,8}.ts`, their nine tests, `tests/sim/boss/signs-b-helpers.ts`,
+  and `tests/sound/owed.json` lowered by the sound's own tool (below).
+- scratch 2 = 8e2f0ecc = scratch 1 + the boss agent's ec9a82a9 (picked as a2af1b1d) + one commit: the
+  Moth's cloud pair (B314, `cloudGone`): `skylord-la7.ts`, its test, owed.json by the tool. It NEEDS
+  ec9a82a9 (`origin/agent/boss-ends`): without it `cloudGone` is no moment the sender knows and
+  tests/sim/boss/beats.test.ts is red. Nothing of it goes on my pushed branch before ec9a82a9 is on main.
+
+### What is said, and where (lines of scratch 2)
+
+| cue | file and line | said on |
+|---|---|---|
+| B260 | skylord-la6.ts l.91 (`tick`) | the tick shard lines of this body go live; once, however many |
+| B590 | skylord-la6.ts l.151 | the tick the slab breaks under the third hit |
+| B261 | skylord-la6.ts l.158 | the same tick, when the smoke reaches the Wyrm |
+| B263 | warlord-la6.ts l.109 (`tick`) | the tick the rifts of a call go live; once a call |
+| B264 | warlord-la6.ts l.131 (`staggers`) | the tick the banner goes out |
+| B267 | runner-la6.ts l.180 (`cooled`) | a trail's first puddle that hardens into coins; none for slag |
+| B268 | runner-la6.ts l.200 (`shies`) | the tick the Rider skids |
+| B316 | skylord-la7.ts l.168 | the tick the Moth has lost the knight |
+| B317 | skylord-la7.ts l.105 (`tick`) | the tick the cloud is fanned away: the tick after the stand's last |
+| B314 | skylord-la7.ts l.128 (`landed`) | scratch 2: the tick the clouds that hang go from none to one |
+| cloudGone | skylord-la7.ts l.113 (`tick`) | scratch 2: the tick they go back to none, by a life run out or by the fan |
+| B325 | warlord-la7.ts l.168 | the tick the stilts tangle |
+| B326 | warlord-la7.ts l.134 (`tick`) | the tick after the topple's stand's last |
+| B333 | runner-la7.ts l.164 | a tell under 'Pin the Shadow', hazard -1, class none, at the horse |
+| B334 | runner-la7.ts l.171 | the tick of the pin |
+| B386 | skylord-la8.ts l.147 (`tick`) | the first tick the watch hand lies along a diameter it did not lie along |
+| B388 | skylord-la8.ts l.214 (`before`) | the tick it comes for its head after a Head Drop (it hovers open, or lifts it) |
+| B389 | skylord-la8.ts l.155 (`tick`) | after a reach in vain: the tick after the role takes the head off at its life's end |
+| B393 | warlord-la8.ts l.500, called l.525 (`begin`) and l.619 (`tick`) | as the fight begins, and each tick the rings stand in line |
+| B394 | warlord-la8.ts l.614 | the first tick of each swing |
+| B395 | warlord-la8.ts l.631 | the tick the square turns at a chime |
+| B397 | warlord-la8.ts l.663 | the tick the square breaks |
+| B404 | runner-la8.ts l.381 (`stride`) | a tell under 'Rails', hazard -1, class none, at the junction, the tick the glint is lit |
+| B406 | runner-la8.ts l.394 (`tips`) | the first tick of a visit the role is told it tips |
+
+### PICKs (each written at its line with "To undo")
+
+- PICK B260 (skylord-la6.ts l.83 to l.86; cues.tsv B260 "the four shard lines fire together"): one sound a
+  volley, not one a line. Lines the role did not lay (LR29) and lines taken away in their tell say nothing.
+- PICK B263 (warlord-la6.ts l.103 to l.108; the cue names the flare, the ring and the burn, and one sound
+  as long as `marshal.rift_life_s`): said as the rifts go live, so the roar ends as they do.
+- PICK B267 (runner-la6.ts l.176 to l.178; one chime, and a trail's puddles harden on one tick): one chime a
+  trail; slag chimes nothing.
+- PICK B316 (skylord-la7.ts l.164 to l.167; the cue names no key pose): the tick it has lost him, when it
+  turns from the Swoop to come down; the stand opens when it has come there.
+- PICK B317, B326, B389 (skylord-la7.ts l.101, warlord-la7.ts l.128, skylord-la8.ts l.150): a signature's
+  `tick` is asked before the role's own step, so an end the role makes inside its tick is seen, and said,
+  on the next tick. A stand broken off by a Rise again ends the same way.
+- PICK B386 (skylord-la8.ts l.142 to l.144): a hand that comes back to the lane it lay along (a dive told
+  and never flown) has stepped nowhere and ticks nothing.
+- PICK B393 (warlord-la8.ts l.519 to l.524; the cue names a stretch of time, "PROPOSAL: a loop", and the
+  data holds a one-shot): said once at the start of each stretch between two alignments. Off with the
+  astrolabe (a data set with no `hierarch.align_s` or `hierarch.reform_s`). STATED, not a new build: the
+  rings swing in a fight with no place for the standard as well (addendum 014, rule 4; `own.align` ran
+  there before this rev), so B393 and B394 are said there; B395 and B397 cannot be.
+- PICK B395 (warlord-la8.ts l.627 to l.630; "each alignment" against l.173 and a fight with no square):
+  said where the square turns, at no alignment that turns nothing.
+- PICK B397 (warlord-la8.ts l.660 to l.662; l.171 a Mace Reave under way plays out first): said on the tick
+  the square breaks, not at the stand.
+- PICK B404, B333: the glint and the shadow are no hazards, so the tell is a bare one (sayBeat), as the
+  data keys it (`...|Rails|tell`, `...|Pin the Shadow|tell`).
+- PICK B406 (runner-la8.ts l.390 to l.393): the role asks `tips` only while it flees with no attack, so a
+  chariot that came onto the inner rail in a tell screeches when the wheel lifts, after it.
+- RULED B314 / cloudGone (the lead's THE MOTH'S CLOUD on the sound's word): one hush for all the clouds.
+
+### MEASURED
+
+- scratch 1 (a3c27e1a, parent 5e001e6f): `tsc --noEmit` exit 0. Focused, niced: `tests/sim/boss
+  tests/engine-math.test.ts tests/no-clock.test.ts tests/sound`: 142 files passed, 2,569 tests passed,
+  10 skipped, 9 todo, 0 failed.
+- scratch 2 (8e2f0ecc, parents as above): `tsc --noEmit` exit 0. The same focused list: 142 files passed,
+  2,575 passed, 10 skipped, 9 todo, 0 failed.
+- Red controls, each the one file's test with one line changed and put back: every call line taken out
+  (24 on scratch 1, 1 to 3 tests red each; the 2 of scratch 2, 4 red each), and 15 guards changed (the
+  condition dropped or halved: B260, B261, B263, B267, B393 at begin, B406, B386, B389 twice, B326 twice,
+  B314, cloudGone three ways): each red, 1 to 4 tests. None passed changed.
+- tests/sound/owed.json is the sound's file. It was lowered by the sound's own tool
+  (`SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`), not by hand: 16 lines fewer on scratch 1
+  (B263 B264 B267 B268 B260 B316 B317 B333 B325 B326 B393 B394 B386 B388 B389 B404), one more on scratch 2
+  (B314). The list then holds 124 lines (scratch 1).
+- The whole `npm test` on scratch 1 (a3c27e1a, its one parent trial/t34 5e001e6f), niced (nice -n 15),
+  alone: exit 0; 707 files passed; 10,891 tests passed, 1 expected fail, 47 skipped, 13 todo, 0 failed
+  (plan-values check and `tsc --noEmit` are the first two steps of that command and passed).
+- NOT RUN: the whole run on scratch 2, the build, the page-checks (the rev touches no page).
+
+### WAITS and not mine
+
+- B261, B590, B334, B395, B397, B406 are said by my files and tested there, and still stand in owed.json:
+  the sound's rides do not reach them (no weapon reaches the slab; no ride pins the shadow, turns or breaks
+  the square, or herds the chariot inward). STATED from the tool's output; the rides are the sound's.
+- The role's own lines still owed are not mine: B319, B320, B321, B324, B391, B428, B429, B437 (J2,
+  /root/boss_roles_builder). B319 ("Lost in the Dust key 3") was NOT BUILT by me.
+- 014 finding LA8.9, the box with no length, the residual of SAVES 5(a): as logged below, unchanged.
+
+## BUILD-32B 3 (c): the readers of a box with no length (SIGNS B's one sentence), Dec 3, 2026
+
+Written Dec 3, 2026, 4:09 PM MT, on the lead's mail of 4:05 PM MT. Read on trial/t34 5e001e6f; of these files only
+src/scenes/level/model.ts and src/sim/boss/warlord-la8.ts differ from main f7c9f80a, and their box lines are
+word for word main's. A box with no length is `hx = 0, hy = 0` with a half width `w` (shapeBox of two equal
+ends makes one, src/sim/contract/state.ts l.229; tests/sim/contract/contract3.test.ts l.248 says of it
+"its middle and its width").
+
+THE ANSWER: NOT every reader reads it as its own middle only. Three do; one holds less; four read its
+width; the rest take a bound or a place and test nothing. Nothing is built for it (the lead's word).
+
+MEASURED by a run on 5e001e6f (a test of mine laid in the tree, run, taken out again; a box of no length at
+the origin, w = 2, a body of no radius at four places):
+
+| place | rider touch | rider away | bots distance | hole holds | enemies shapeTouches | lords inShape |
+|---|---|---|---|---|---|---|
+| the middle | true | 0 | 0 | false | true | true |
+| w/2 up | false | 1 | 1 | false | TRUE | TRUE |
+| w/2 right | false | 1 | 1 | false | false | TRUE |
+| 2w up | false | 4 | 4 | false | false | false |
+
+`laneOf` of it: both ends the middle, r = w. MEASURED too: the five tests of the tree named "no length"
+pass on 5e001e6f clean (warlord-la8 2, rider geometry 1, lords shapes 1, contract3c 1).
+
+The readers, each by file and line (MEASURED by reading, 5e001e6f):
+
+Its own middle only:
+- src/sim/boss/warlord-la8.ts l.179, `holds` (mine): the middle point and nothing else.
+- src/sim/rider/geometry.ts l.70 `boxTouchesRider` (asked by `shapeTouchesRider` l.120): the middle point,
+  no width; l.175 `shapeAway`: the way from the middle point; l.258 `shapeDepth`: 0 everywhere; l.211
+  `shapeDeepest`: 0. (The rider's.)
+- bots/policy.ts l.259 `boxDistance`: the middle alone. (The riders'.)
+
+Less than the middle:
+- src/sim/contract/shapes.ts l.30 `bodyInBox` (the hole of a shape with a hole): it holds no body, not even
+  a body of no radius on its middle. (A's.)
+
+Its width, NOT the middle only:
+- src/sim/enemies/hand.ts l.194 to l.201 `shapeTouches`: "it stands as its width along the x axis": a line
+  through the middle, `w` to either side of it up and down the screen. 16 callers, all in src/sim/enemies
+  (hand.ts l.227, elites/play.ts, burrower.ts, ridges.ts, glamour.ts, landrule.ts l.130). (D's.)
+- src/sim/enemies/landrule.ts l.105 to l.112 `disksOf`: three points, the middle and `w` above and below
+  it. (D's; tests/sim/enemies/land-frame.test.ts l.588, l.589 hold it.)
+- src/sim/boss/lords/geometry.ts l.131 `inShape`: a disc of radius `w` about the middle ("its half width is
+  all it has, round the middle"); l.115 `ownShape` refuses every box aloud. (The lords'.)
+- src/scenes/level/footprint.ts l.75 to l.82 `laneOf`: a square as wide as the box about the middle; l.124
+  `keptLane`: its half width taken whole. (The scene's; tests/scenes/level/hazard-mark.test.ts l.215.)
+
+A bound or a place, no test of what lies in it:
+- src/sim/rider/way-out.ts l.107 `circleAbout`: a circle of radius `w` about the middle, "no less than the
+  shape; it may be more"; read as a cull alone (l.388, l.459). The test proper is geometry.ts above.
+- src/sim/boss/runner-la2.ts l.86 `reachOf`: a reach of `w` from the middle (the Hart's gap keeps off it,
+  l.126). (SIGNS A's.)
+- src/scenes/level/dev/ride.ts l.21 `shapeCentre`: a circle of radius `w` (the dev rider).
+- src/sim/boss/lords/beats.ts l.70 `placeOf`: the middle, a point for an event.
+- src/sim/boss/role.ts l.367 `ownShape`: null for every box (a role reads none of them).
+- src/scenes/level/model.ts l.1584 (a weapon's shape as a row): both ends the middle, size `w`, angle
+  atan2(0, 0); table.ts l.769 lays a 'box' twice its length long, so of no length: STATED nothing is seen
+  (by reading; no picture taken).
+- src/world/marks/dev/on-floor.ts l.32, proof.mjs l.68 (dev measures): length 0, r = w.
+
+Test helpers that read one (not the game): tests/sim/boss/role-helpers.ts l.65 and tests/sim/boss/helpers.ts
+l.401 read it as a disc of radius `w`.
+
+UNKNOWN: whether any caller of shapeBox hands two equal ends in a run (src/sim/weapons/mutation.ts l.432,
+cathedral_of_dawn.ts l.62, saints_ray.ts l.74, src/sim/boss/index.ts l.1422): not ridden, not read through.
+
+## SIGNS B: the moments of the nine signatures, in preparation (no rev yet), Dec 3, 2026
+
+Written Dec 3, 2026, 4:09 PM MT. No file of this is on a pushed branch. On a local scratch over trial/t34 5e001e6f (never
+pushed; beats.ts is on the trial and not on main, and my branch merges main only): the nine signature files
+say their cues through J's `sayMoment` / `sayBeat`, tsc 0 there. STATED until the rev: 22 cue ids named
+(B260 B261 B590, B263 B264, B267 B268, B316 B317, B325 B326, B333 B334, B386 B388 B389, B393 B394 B395 B397,
+B404 B406). Their tests are being written (la6 trio done: warlord-la6 29 passed, runner-la6 25 passed on the
+scratch, MEASURED there). B314 with `cloudGone` waits for J's ec9a82a9 (agent/boss-ends) to be on main.
+The rev is built on agent/signs-b when t34 lands.
+
+## THE SQUARE in a ridden fight of land 8, on trial/t34 5e001e6f, Dec 3, 2026
+
+Written Dec 3, 2026, 3:43 PM MT, on the lead's order of 1:58 PM MT ("When it is pushed, ride LA8 with it in a
+scratch and mail me one line: squares formed, guards with a post"). roles.ts of trial/t34 5e001e6f hands
+`breakTheSquare` to the Warlord (l.50, l.56; J SET+ 9b08f66f). Main f7c9f80a does not hold it yet.
+
+- THE RIDE (a throw-away test in a never-pushed scratch at 5e001e6f, not committed; the hand of J2's
+  tests/sim/boss/warlord-ride.ts): the real loop with every real module (`buildModules`), no role and no
+  signature handed in by the test; the level is the data's first whose fight is the Warlord's in land 8
+  (`fightOf`: LA8.1 fight 1 plain, LA8.7 fight 0 stronger); the knight as a first ride starts; the wave's
+  clock put one tick before the Hierarch's fight, the fights before it marked done; 120 s of fight at
+  the most. Riders: the integration bed's (EveryTickRider seeds 20261202 and 20261203, AwayRider far and
+  straight), each with the knight's health as it falls and again with it filled before every tick (KEPT).
+- MEASURED, the bed's riders, 16 rides (2 forms x 4 riders x kept or not):
+  - in EVERY ride: `warlord.la8` is in the fight's own state; a place for the standard was found (never
+    null); 1 SQUARE FORMED (5.1 to 6.2 s into the fight, read as the fight's seconds less the seconds formed) and it stood to the ride's end (never broken: no
+    bed rider rides in through the open side); 6 posts; 6 GUARDS CARRIED A POST (`Enemy.post`), 6 at once;
+    all 6 STOOD ON THEIR POST (the guard's middle on the post's place).
+  - turns of the square by the rider's place: 0 to 6 in 120 s (0 for the rider pressed on the wall).
+  - plain form: no knight fell in 120 s. Stronger form, health not kept: the knight fell after 63.9 to
+    76.5 s; the square had formed and held its six guards before.
+- MEASURED, a rider of the measure's own who rides round the square to its open side and in at the
+  Hierarch (health KEPT, 120 s, both seeds, both forms; 4 rides): SQUARES FORMED 6, 7, 6, 4, each BROKEN
+  (6, 7, 6, 4), and formed again at the next call; GUARDS THAT CARRIED A POST 13, 14, 13, 10 (6 at once
+  at the most); of them 11, 10, 13, 9 stood on their post before the square was broken.
+- So, in the real loop: the square forms at the call, the enemies' module walks the guards to the posts
+  and stands them there (ENEMIES 21 0a752a7f with R73's `Enemy.post`), the square turns on the rings'
+  clock, and riding in through the open side breaks it, once a loop.
+- NOT MEASURED: a person's ride; the picture of the square (the scene's); the square on any other map
+  than the two the two seeds draw.
+
+## The whole run with SAVES 12 on the trial's tree, Dec 3, 2026
+
+Written Dec 3, 2026, 3:10 PM MT, on the lead's mail of 2:52 PM MT ("a whole npm test, niced and alone, on a
+never-pushed scratch of trial/t33d 50d5c2e4 + f3288dcb + 97ec33d5 + ab594765").
+
+- The scratch: trial/t33d 50d5c2e4 + agent/integration f3288dcb + a261843a + eb0fc32f, then 97ec33d5 and
+  ab594765 merged in, both without a conflict (local sha bee7b797, never pushed). MEASURED: all four of
+  the named revs are ancestors of it.
+- MEASURED, the three steps of `npm test` one after the other, each `nice -n 15`, nothing beside them,
+  2:52 PM to 3:10 PM MT:
+  - `node tools/plan-values.mjs --check`: exit 0.
+  - `tsc --noEmit`: exit 1 on ONE line, tests/world/marks/footprints.test.ts l.13 (TS2739), not mine: the
+    integration's known one, cured by the marks' rev in the same trial (STATED, the lead, 2:45 PM MT).
+    `npm test` as written stops there, so the vitest step was run after it by hand.
+  - `vitest run`, whole: exit 0. 667 files passed, 0 failed; 10,285 tests passed, 1 expected fail,
+    47 skipped, 14 todo; 1,043 s. No time-out, no file run again.
+- Beside the run of 2:25 PM MT (666 files, 10,263 passed, without SAVES 11, SAVES 12 and 97ec33d5):
+  one file and 22 tests more, none fewer.
+
+## SAVES 12: the Victories owed stay as earned; BUILD-32 2 (e) and 2 (g) land 7, Dec 3, 2026
+
+Written Dec 3, 2026, 2:51 PM MT. Rev: agent/saves ab594765 (over SAVES 11 0d61317e; origin/main 3717e06c is in
+it; five files, all mine; no data rev; MANIFEST not moved).
+
+### The ruling and the hole
+
+- STATED (BUILD-32 2 (e), the manager): "Where they ever differ, earning wins: the list stays as it was
+  earned, and no settle and no code is refused for its order alone."
+- The hole, as the second screens helper told it and the lead passed it on (2:42 PM MT), MEASURED by
+  reading 0d61317e and then by test: `rides` of a code was held to a whole count and no more
+  (src/app/save/account.ts, `keyChecks`, the `rides` line), while `pendingFault` refused a list whose
+  ids' counts did not rise ("pending is not oldest first"). A code with a low `rides` made the next ride's
+  id lower than (or of the same count as) one already owed, and its settle was refused for its order alone.
+- One thing more than told: the same check refused EQUAL counts (`ride <= before`).
+
+### What is built (ab594765)
+
+1. PICK, taken by the lead at 2:45 PM MT: the check of the ids' counts is gone from `pendingFault`
+   (account.ts l.305 keeps only "is an id of a ride"). A stored account and a code are taken with the
+   list as it stands: its own order is the order earned, and an id holds no clock (run-id.ts).
+   Why not the other way (raising `rides` at the import and keeping the check): the guard would still
+   refuse a code for its order alone, against the ruling's letter.
+2. "The list stays as it was earned" is kept by a check on a CHANGE of the page, not on ids:
+   `pendingMoved(before, after)` (account.ts l.454), asked by `mustBeAccount` (saves.ts l.702) at every
+   settle and every changeAccount. A change may add at the end and take out (front or middle); it may not
+   put a new Victory before one owed already, nor move one owed behind another. Its message still says
+   "oldest first", so tests/app/save/saves.test.ts l.320 to l.323 stand unchanged. An import and a delete
+   put a whole account in place and are not held to the list they replace.
+3. THE SECOND FAULT (mine, told at 2:45 PM MT, ordered built by the lead the same minute): with `rides`
+   under a count the account holds, a new ride of the same seed took the id of a receipt already paid, and
+   its settle was answered by the old receipt and paid nothing (saves.ts, `settle`: a receipt is paid
+   once). Built: `ridesBegun(account)` (account.ts l.439) = the higher of `rides` and one past the highest
+   count the account holds a receipt of; `Saves.rides()` and `beginRun` read it (saves.ts l.763, l.768),
+   and the ride begun writes the raised count.
+   PICK: the count is raised where it is READ, not where the code is read. The account of such a code
+   goes out again as the code it came in as (M11 of kit/07-QUALITY-BAR.md l.43, "the export code goes out
+   and comes back equal"). A receipt whose key is no id of a ride holds no count.
+   FOR THE SCREENS AGENT (his file, not touched): src/app/core.ts l.247 and l.249 read `saves.rides()`
+   (returning; the next ride's seed). After such a code they now read the raised count; with no such code
+   nothing changes (`ridesBegun` equals `rides` wherever the page itself counted).
+
+### Tests
+
+- New, tests/app/save/saves.test.ts l.340: a code whose Victories owed do not stand by the counts of their
+  ids is previewed, imported, kept in the page, in the page opened again and in the export (equal code);
+  a Victory earned after stands at its end (page, reopened, exported and imported); a sort by the ids and
+  a reverse are refused; a settle that puts its Victory first is refused and keeps nothing; seen ones
+  leave from the front and the middle.
+- New, l.394: for `rides` = 0, 1, 2 over three paid rides of one seed: the code is an account and goes out
+  equal; the next ride of the same seed gets the count 3, a receipt of its own, is PAID (gold up by its
+  gold), and its Victory stands last, also in the page opened again; `ridesBegun` on four small accounts.
+- CHANGED BY THE RULING (not a loosening; each named, with the check that holds the thing after):
+  tests/app/save/export-code.test.ts, the list of refused shapes: (a) `{ ...two, pending: [later, waits] }`
+  (of two Victories owed, the ride begun later first) and (b) two rides of one count (`r0-s1`, `r0-s2`)
+  moved out of the refused; both are now expected `ok: true` WITH the list in the order the code holds
+  (l.279, l.280). What holds the thing after: l.340 (no change of the page moves a Victory owed) and
+  l.394 (no new ride is given a count the account holds).
+- RED CONTROLS, MEASURED (saves.test.ts + export-code.test.ts, 82 tests):
+  - the new tests over SAVES 11's src: 3 failed (the two new tests and the export-code list), 79 passed;
+  - the id check put back alone: 2 failed (l.340: "pending is not oldest first: ... stands after a ride
+    begun later"; the export-code list);
+  - `beginRun` counting from `rides` alone: 1 failed (l.394: expected 'r0-s...' to be 'r3-s...');
+  - `pendingMoved` taken out of `mustBeAccount`: 2 failed (l.292's reorders and l.340's).
+- MEASURED on the tree of ab594765 (before the commit, same files): tsc 0 errors; `npm run build` exit 0;
+  tests/app + tests/core + tests/capture + tests/tools + engine-math + no-clock: 57 files passed,
+  977 passed, 1 skipped (SAVES 11: 975 + the 2 new); tests/app/save/page-check.mjs in a real browser:
+  29 PASS lines, 0 FAIL, "ALL PASS". tests/app/save/hidden-page-check.mjs: NOT RUN on this rev (no file
+  of the hiding changed). Whole npm test of ab594765: NOT RUN; the trial is the judge.
+
+### BUILD-32 2 (g) land 7: the longest rest after Pin Flick that a ride has seen
+
+- AS BUILT (src/sim/boss/runner-la7.ts, `holds` and `shies`; card LA7 l.193, l.196): the rest after the
+  Pin Flick is held until no mark of the Horse-Thief's own stands, then for the stretch
+  (`horsethief.shadow_s` = 3.0 s); pinned, it ends at the pin and the opening (2.0 s) follows.
+- MEASURED on agent/signs-b 97ec33d5, the role's fixture of land 7 (`landFixture`, the Runner with
+  `pinTheShadow`), both forms, four riders of a throw-away test (on its tail; 6 L behind; at its side;
+  onto the shadow's head), each ridden for `level_length_s`; 60 ticks a second:
+  - LONGEST REST SEEN: 4.850 s (291 ticks) = 1.850 s waiting for the Burr Spill's patches to go +
+    3.000 s of stretch. Seen in both forms, rider on its tail (rests 4.65, 4.85, 4.85 s) and once at its
+    side.
+  - with no patch lying: 3.000 s (the stretch alone). Pinned at once: 1.667 to 1.867 s of rest (the wait
+    for the patches and one tick), then the 2.0 s opening.
+  - the same role with no signature: 0.600 s (36 ticks; `boss_rest_by_land_s` land 7 = 0.586 s).
+  - one rest of 0.517 s with no stretch (stronger form, the loop broken off: the PICK at runner-la7.ts
+    l.106). Rider 6 L behind: no Pin Flick was played at all.
+- NOT MEASURED: a ride of the riders' bots or of a person through the whole level (my riders are the
+  fixture's). UNKNOWN whether another rider's path leaves a patch lying longer; the bound by the data is
+  the patch's life (kit card R1, Strike `for_s`) + 3.0 s.
+
+## The roles' M9 with the table whole: my two reds, and the R73 swap's whole run, Dec 3, 2026
+
+Written Dec 3, 2026, 2:26 PM MT, on the lead's mail of 2:19 PM MT ("measure both first ... for each say whether the
+signature is at fault or the test's reading, with the file and the line ... No expect of M9 is loosened to
+pass").
+
+### Revs
+
+- agent/signs-b 97ec33d5: over a261843a (the R73 swap) the report commit a0ee39a0, the cure eb0fc32f (two
+  files: src/sim/boss/skylord-la8.ts, tests/sim/boss/skylord-la8.test.ts) and one more test in the same
+  test file (97ec33d5, no code). It takes a261843a's place on t34's list (the lead, 2:26 PM MT, named
+  eb0fc32f; 97ec33d5 is that with the one test more).
+- The scratch of the measure, never pushed: a261843a + agent/boss f445f9be (the first boss agent's table,
+  taken back out of his tip by f9a64d05) + agent/boss-2 2800c111, with `keepTheHead()` and
+  `emptyTheBanner()` handed in src/sim/boss/roles.ts by hand. tests/sim/boss/m9-roles.test.ts is the same
+  file on main, f445f9be and 2800c111 (MEASURED by git diff).
+
+### MEASURED first: both reds reproduce
+
+tests/sim/boss/m9-roles.test.ts in the scratch: 38 passed, 3 failed. "the Skylord of land 8 ... S1 Clockwise
+Dive (Swoop) was told: expected undefined to be defined"; "the Warlord of land 6 ... W1 Rift Muster: no
+mark: expected 4 to be +0"; the count "[55, 1] to deeply equal [58, 2]".
+
+### skylord-la8, Keep the Head: THE SIGNATURE WAS AT FAULT. Cured.
+
+- What happened, MEASURED by a log of the role's phases under M9's own hand: the Head Drop is told at tick
+  0 with the knight at the ring wall (5.64 L from the middle of a ring of 6 L: his body's radius, 0.36 L,
+  inside it). The head falls there. At the rest's end the knight is within `seraph.guard_range_L` of it,
+  so my `before` gave the role a stand at the head's own place (5.64 L out). The ring holds the Seraph's
+  body its own radius inside the wall (0.6 L: 5.4 L out; role.ts, holdInRing). The role's stand comes to
+  its place and stands only once it is there (beat.ts l.417 on, part 'come'), so it never arrived: phase
+  'beat', part 'come', the body at (5.4, 0), to the level's last tick. S1 was never told. A real hang in a
+  ride: a knight who takes the Head Drop at the wall and stays beside the head stops the fight.
+- The cure: src/sim/boss/skylord-la8.ts l.93 `overHead` and l.186. PICK (l.163 of the file, on card LA8
+  l.142 "it hovers low over the head", which names no place where the head lies beyond the Seraph's reach
+  of the wall): it stands at the place nearest the head that the ring lets its body stand on, on the line
+  from the ring's middle to the head. To undo: l.186 back to the head's own place. No number is typed.
+- The test: tests/sim/boss/skylord-la8.test.ts l.261, "a head that fell by the ring wall, nearer it than
+  the Seraph's body can stand: it comes down at the nearest place the ring lets it stand, hovers open
+  seraph.reach_open_s and fights on". Red control, MEASURED: with l.186 put back to the head's own place it
+  is red ("never reached: it has come down to the head"), the other 26 of the file green; put back.
+- MEASURED on eb0fc32f: tests/sim/boss/skylord-la8.test.ts, skylord-la7.test.ts, tests/engine-math.test.ts,
+  tests/no-clock.test.ts: 4 files passed, 65 passed, 1 todo. In the scratch with the cured file: the
+  Skylord of land 8 is green on M9 with keepTheHead handed (39 passed, 2 failed: the two of warlord-la6).
+- The same question asked of my other signature that gives a stand a place, skylord-la7.ts l.157 (the lost
+  Moth lands at the cloud's edge): it already keeps the place inside the wall by the body's radius (its
+  PICK, l.130). MEASURED: with the knight at 36 places of the wall, ten degrees apart, the Moth lands and
+  stands open in every one. By the sums, with the data's numbers of today (ring 6 L, body 0.6 L, knight
+  0.36 L, the cloud's radius 1.6 L): the place can lie at most 0.00007 L beyond the body's reach, less
+  than any stride, so the stand arrives. NOT CHANGED. With other numbers of the data it could differ:
+  UNKNOWN, not measured.
+- No other signature of mine gives a stand a place (MEASURED by grep of `openS:` in the nine files).
+
+### warlord-la6, Empty the Banner: THE TEST'S READING. The signature is not changed.
+
+- MEASURED by a log line in M9's own loop: the four marks booked on W1 are circles with Hazard.attack
+  `Ember Rift` (src/sim/boss/warlord-la6.ts l.49, l.133), laid at one tick, each with liveAt 66 ticks later
+  in the first loop and 54 ticks later after it: in a tell, before the hit.
+- The card orders them: game-plan/boss-cards/LA6-ashen-citadel.md l.132 "each entry point fills a 0.90 s
+  danger ring (`marshal.rift_tell_s` = 0.90, 0.9 L radius) and burns as a live striped ember rift"; l.135
+  "never ... without its full 0.90 s fill tell".
+- The test: tests/sim/boss/m9-roles.test.ts l.77 to l.88 books every tell hazard of the body on the card
+  the role's loop is on (l.80 filters by the owner alone, l.83 counts); the rifts are laid while the loop is
+  still on W1, so l.137 (`no mark`) is red. The plan's list, pipeline/GROUND-MARKS.tsv l.207, reads the
+  card's table line 126 alone ("W1 Rift Muster: entryMark, none") and holds no row for the signature's
+  ring.
+- Two ways that loosen no expect, neither mine to choose (the test is the second boss agent's, the list
+  the mapper's): the test books a mark on a card only where Hazard.attack is that card's word and holds a
+  mark under another word to "laid in a tell, before its hit"; or the list takes a row for the ring.
+- The count's red ([58, 1] against [58, 2] once the Skylord is cured) is the same red.
+
+### The whole run owed for the R73 swap (the lead, 2:19 PM MT)
+
+- The scratch, never pushed: trial/t33d 50d5c2e4 + agent/integration f3288dcb + a261843a, in its own
+  folder. tsc there: ONE error, tests/world/marks/footprints.test.ts l.13 (four footprints missing; not
+  mine). `npm test` (plan-values, tsc, vitest) therefore stops at tsc, exit 1, and vitest never starts:
+  MEASURED at 2:20 PM MT.
+- DECISION: I ran vitest alone and whole instead (`nice -n 15 npx vitest run`), with eb0fc32f merged into
+  the same scratch, since the cure came before the run. Why: the counts of the tests are what is owed, and
+  the one tsc line is another's, cured by its pair on t34's list (STATED by the lead).
+- MEASURED: `nice -n 15 npx vitest run`, whole and alone (no other run beside it), on a never-pushed
+  scratch of trial/t33d 50d5c2e4 + agent/integration f3288dcb + a261843a + eb0fc32f (scratch sha 8fb37b39),
+  2:25 PM to 2:43 PM MT, exit 0: 666 files passed, 0 failed; 10,263 tests passed, 1 expected fail,
+  47 skipped, 14 todo; 1,057 s. No time-out, no file run again.
+- `npm test` itself stops on that tree at tsc on ONE line, tests/world/marks/footprints.test.ts l.13, not
+  mine (the pair of f3288dcb and MARKS 15 via WORLD 11, the lead's word); the lead took the vitest run for
+  the whole run (2:26 PM MT, point 8) and logged its counts as STATED (2:45 PM MT).
+- 97ec33d5 over eb0fc32f adds one test alone (tests/sim/boss/skylord-la8.test.ts l.291); its file alone,
+  MEASURED: 28 passed. It is not in the whole run. A whole npm test of 97ec33d5 on its own tree: NOT RUN.
+- None of the four tsc lines of f3288dcb alone names a file of mine (src/scenes/level/model.ts l.1266;
+  tests/sim/boss/warlord-ride.ts l.182, l.187; tests/world/marks/footprints.test.ts l.13). On the trial's
+  tree three of the four are gone already.
+
+### The second boss agent's answer, 2:28 PM MT (STATED by it, not measured by me)
+
+- warlord-la6: mended the first way on agent/boss-2-wired eb1e4f7b: m9-roles.test.ts books a mark on a
+  card only where the hazard carries the card (Hazard.card), and holds one with no card to: neither the kit
+  card's name nor the land's name of the attack, and in a tell with its hit still to come. Green there
+  with all 24 handed.
+- skylord-la8: it cured the seam too (beat.ts: every stand's place is brought inside the ring's wall by
+  the body's radius; 40fd59f9 on that branch, d5cc10ae on agent/boss-2). Its cure and mine give the same
+  place; mine stays, nothing to undo. With its cure alone, land 8 is green on M9.
+
+### The two cures of one hang, settled on one scratch (the lead, 2:26 PM MT)
+
+The scratch, never pushed: eb0fc32f + the second boss agent's 40fd59f9 (beat.ts `standAt`). MEASURED on
+tests/sim/boss/skylord-la8.test.ts and tests/sim/boss/beat.test.ts:
+
+| the seam's cure (beat.ts) | my cure (skylord-la8.ts l.186) | result |
+|---|---|---|
+| in | in | 118 passed, 2 todo |
+| out | in | 2 failed: the seam's two tests of beat.test.ts (5.64 and 6 against 5.4); mine green |
+| in | out | before 97ec33d5: all green, so my cure was NOT held beside the seam's. With 97ec33d5: 1 failed, my test at l.291 (5.64 against 5.4) |
+| out | out | 4 failed: the seam's two, my l.261 ("never reached") and my l.291 |
+
+- The test added (97ec33d5): tests/sim/boss/skylord-la8.test.ts l.291, "the place the signature gives the
+  role for that reach is one the Seraph's body can stand on: asked at its own seam, it is the nearest such
+  place to the head". It calls the signature's `before` with no role between, and also holds that a head
+  the body can stand on is reached at its own place. MEASURED on 97ec33d5 alone: the file 28 passed.
+- DECISION: both cures stay. Why: the seam's is the law for every stand of every signature; mine keeps the
+  signature's own word true (it says where it reaches and leans on no silent mending) and keeps the file
+  safe on a tree that has the table of roles but not 40fd59f9. They give the same place. To undo mine:
+  l.186 back to the head's own place, `overHead` and the test at l.291 out; the test at l.261 then stands
+  on the seam's cure.
+
 ## SAVES 11 on main 3717e06c: addendum 015, the save at the hiding, Dec 3, 2026
 
 Written Dec 3, 2026, 1:40 PM MT (the whole run and the mails after it added at 2:18 PM MT), on the lead's mails of 12:48 PM MT ("THE HOLD OF F IS LIFTED: build the cure

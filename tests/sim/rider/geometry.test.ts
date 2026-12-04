@@ -124,13 +124,23 @@ describe('a box (Contract 3, H1): an oriented rectangle with square ends', () =>
       expect(places.map(([x, y]) => touches(turned, at.x + x * c - y * s, at.y + x * s + y * c))).toEqual(asked);
     }
   });
-  it('a box stands: where he was does not count, only where he is', () => {
+  // Until Dec 3, 2026, 5:27 PM MT this test asked the other reading ("a box stands: where he was does not
+  // count, only where he is": the two lines below with `prev` read false). The lead's order of that mail
+  // turned the rule: "a box's hit is read where the rider stands now, not swept as a capsule's is: mend it
+  // to swept". The same three ways are asked; tests/sim/rider/box-swept.test.ts holds the rest.
+  it('a box stands and his way of the tick is swept against it: where he was counts, and a way across it', () => {
     const inside = { x: 0, y: 0 };
     const outside = { x: 0, y: WIDE + R + R };
     expect(shapeTouchesRider(lane, outside, inside, R)).toBe(true);
-    expect(shapeTouchesRider(lane, inside, outside, R)).toBe(false);
-    // Across it in one tick, from one side to the other: no touch, as for a circle, a ring and a sector.
-    expect(shapeTouchesRider(lane, { x: 0, y: -(WIDE + R + R) }, outside, R)).toBe(false);
+    expect(shapeTouchesRider(lane, inside, outside, R)).toBe(true);
+    // Across it in one tick, from one side to the other: a touch, as a capsule lane of the same width gives.
+    const under = { x: 0, y: -(WIDE + R + R) };
+    expect(shapeTouchesRider(lane, under, outside, R)).toBe(true);
+    const round: Shape = { kind: 'capsule', x0: -LONG, y0: 0, x1: LONG, y1: 0, r: WIDE };
+    expect(shapeTouchesRider(round, under, outside, R)).toBe(true);
+    expect(shapeTouchesRider(round, inside, outside, R)).toBe(true);
+    // He stands outside it: no touch.
+    expect(shapeTouchesRider(lane, outside, outside, R)).toBe(false);
   });
   it('a box with no length is its middle point alone', () => {
     expect(boxTouchesRider(0, 0, 0, 0, WIDE, { x: R - HAIR, y: 0 }, R)).toBe(true);
