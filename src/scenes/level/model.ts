@@ -7,8 +7,8 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
-import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
+import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
+import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, barAtTopShows, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
@@ -1089,7 +1089,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false;
     this.out.push(it);
     return it;
@@ -1807,6 +1807,10 @@ export class SceneModel {
       if (s.kind === 'circle' || s.kind === 'ring') it.cut = this.clipOf(h, s.x, s.y, it.size, 0, Math.PI);
       else if (s.kind === 'sector') it.cut = this.clipOf(h, s.x, s.y, it.size, s.dir, s.halfAngle);
     }
+    // The hole of a shape that has one (kinds.ts, DrawItem.hole; kit/REQUESTS.md R81): the rules' box as it
+    // stands, said as a box is said (footprint.ts, laneOf), beside the whole's or the footprint's own places.
+    // A missile has none (footprint.ts, isShot: a holed shape is no missile).
+    if (!shot) it.hole = holeOf(h.shape);
     it.form = h.phase;
     if (printed) it.mark = printed.kind;
     // The rules' two ticks of the mark (kit/REQUESTS.md R29): a painter reckons a live mark's age by them.
@@ -2143,6 +2147,16 @@ function numberLift(look: string, form: EnemyForm | '', r: number): number {
 /** True for a mark of the scene's own that is paint on the floor: listed under every body (list). */
 function isFloorPaint(fx: { kind: string; look: string }): boolean {
   return fx.kind === 'ring' && fx.look === RING_REVIVE_FLOOR;
+}
+
+/**
+ * The hole of a hazard's shape in the item's words (kinds.ts, DrawItem.hole), undefined for a whole shape.
+ * It takes the wider type by name, so that it reads the hole before the flip of Hazard.shape as after it.
+ */
+function holeOf(shape: HazardShape): DrawItem['hole'] {
+  if (!isHoled(shape)) return undefined;
+  const box = laneOf(shape.hole)!;
+  return { x: box.x0, y: box.y0, x2: box.x1, y2: box.y1, size: box.r, size2: box.half ?? 0, angle: box.way ?? 0 };
 }
 
 /** True for the ring of a take: listed under the knight and over the enemies (list; kinds.ts, RINGS_OF_A_TAKE). */

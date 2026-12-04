@@ -520,6 +520,23 @@ function rectEdge(s: PartSink, x: number, y: number, half: number, r: number, tu
 }
 
 /**
+ * The hole of a mark that has one (kinds.ts, DrawItem.hole; kit/REQUESTS.md R81), as the stand-in reads it:
+ * the four sides of its rectangle, each a thin pale line inside it, laid over the mark's own parts. Pale,
+ * the notice's colour, and never the danger's (game-plan/boss-cards/LA7-gloaming-glade.md l.53: "The strip's
+ * edges are drawn with a thin ivory line, never the danger colour"). A hole with no length lays nothing.
+ * PICK (the same line, "left unfilled behind it"; the stand-in's parts are whole shapes laid over each
+ * other and none takes a rectangle out of another): the stand-in still FILLS inside the hole and only lines
+ * it, so the safe strip is shown by its edges and not by bare floor; wrong toward danger only, and only
+ * where no painter of the marks answers. To undo: this function, when a part can be cut.
+ */
+function holeEdge(it: DrawItem, s: PartSink): void {
+  const hole = it.hole;
+  if (hole === undefined || hole.size2 <= 0 || hole.size <= 0) return;
+  const line = Math.max(hole.size * RATIO.warningEdge, lineFloorL(s));
+  rectEdge(s, (hole.x + hole.x2) / 2, (hole.y + hole.y2) / 2, hole.size2, hole.size, hole.angle, line, COLOUR.warning, ALPHA.warningEdge, false);
+}
+
+/**
  * A hazard by its shape, in two readings. The tell: its edge at full size and a fill that grows to meet it
  * as the tell runs. The strike: the whole shape, bright.
  */
@@ -1121,8 +1138,8 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   solid: { standIns: ['level.solid.small', 'level.solid.medium', 'level.solid.long'], parts: solid },
   prop: { standIns: ['level.prop'], parts: prop },
   arena: { standIns: ['level.arena'], parts: arena },
-  warning: { standIns: ['level.warning'], parts: warning },
-  hazard: { standIns: ['level.hazard'], parts: hazard },
+  warning: { standIns: ['level.warning'], parts: (it, s) => { warning(it, s); holeEdge(it, s); } },
+  hazard: { standIns: ['level.hazard'], parts: (it, s) => { hazard(it, s); holeEdge(it, s); } },
   gem: { standIns: ['level.gem'], parts: gem },
   coin: { standIns: ['level.coin'], parts: coin },
   pickup: { standIns: ['level.pickup'], parts: pickup },

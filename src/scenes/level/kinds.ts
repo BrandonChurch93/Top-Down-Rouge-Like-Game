@@ -162,6 +162,17 @@ export interface DrawItem {
    * PM MT); a painter that does not read it paints the mark whole, more than hurts and never less.
    */
   cut: readonly CutPiece[] | undefined;
+  /**
+   * kinds hazard and warning, a mark made of a hazard whose shape has a hole (the contract's HoledShape;
+   * src/contracts/world.ts, WorldItem.hole; kit/REQUESTS.md R81): the hole's rectangle in the item's words,
+   * as a box is said (footprint.ts, laneOf): `x`, `y` and `x2`, `y2` the two ends of the capsule that lies in
+   * it, `size` its half width, `size2` its half length, `angle` its way. The rules' box as it stands, not
+   * cut to the shape. A hole with no length: its middle, and 0 for the three. The mark's own places and
+   * sizes stay the whole's or the printed footprint's. A place is in the mark if it is in the shape as the
+   * item says it, in a piece of `cut` where that is given, and not in this rectangle.
+   * Undefined: the mark is whole. Read at the picture and not kept.
+   */
+  hole: { x: number; y: number; x2: number; y2: number; size: number; size2: number; angle: number } | undefined;
 }
 
 /**
@@ -185,7 +196,7 @@ export function blankItem(): DrawItem {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined,
   };
 }
 
