@@ -51,7 +51,6 @@ const plain = (strong = false): F => roleFixture((frame) => marksman(frame, []),
 const own = (f: F) => marksmanOwn(f.fight);
 const middle = (f: F): Vec => ({ x: f.fight.ring!.x, y: f.fight.ring!.y });
 const radius = (f: F) => n(f, 'hydra.acid.radius_L');
-const extra = (f: F) => n(f, 'boss_first_loop_extra_tell_s');
 const pools = (f: F): Hazard[] => f.state.hazards.filter((h) => h.attack === ACID_BACKWASH);
 // A shot's line is the role's own (bow to wall, what the seam `lines` is handed). The hazard's told shape is
 // the lane as told (role.ts, laneTold: past neither end of the card), so it is not where the line ends.
@@ -231,8 +230,10 @@ describe('Happens (l.59): the reserved glob misses and the pool lies; it hits an
     // "Graze at most once a second": ground that stays, not spent by a touch.
     expect(pool).toMatchObject({ class: 'Graze', once: false, raw: rawOfClass(f, 'Graze'), owner: 'boss', ownerId: f.body.id });
     expect(pool.endAt - pool.liveAt).toBe(f.ctx.ticks(n(f, 'hydra.acid.life_s')));
-    // WAITS (A3, asked of the roles' owner): no tell of its own, but the fight's first loop adds its extra to a tell of none.
-    expect(pool.liveAt - arrived).toBe(f.ctx.ticks(extra(f)));
+    // Ground told already (beat.ts, Ground.told): live on the tick the glob arrives, in the fight's first loop
+    // as in any other, with no tell of its own.
+    expect(pool.liveAt).toBe(arrived);
+    expect(pool.phase).toBe('live');
     expect(acidPool(f.state, f.body)).toBe(pool);
   });
 
@@ -402,7 +403,7 @@ describe('Can do (l.60): the locked retreat wake through the live disk earns the
     expect(h.recovers('fallback')).toBeNull();
   });
 
-  it('the disk must be live when the wake locks: a pool still in its tell earns nothing, and a pool whose life has run earns nothing', () => {
+  it('the disk must be live when the wake locks: live from the glob\'s arrival it earns; a pool not yet live (laid so by the test) earns nothing, and a pool whose life has run earns nothing', () => {
     const h = hydra();
     const f = h.f;
     fan(f);
@@ -410,11 +411,12 @@ describe('Can do (l.60): the locked retreat wake through the live disk earns the
     const pool = pools(f)[0]!;
     const c = pool.shape as Circle;
     const through: Leap = { from: at(c, 1 / 3, 2 * c.r), to: at(c, 1 / 3 + Math.PI, 2 * c.r), rings: [], tellS: 0 };
-    // The first loop's extra holds it in a tell (WAITS, A3).
-    expect(f.state.clock.tick).toBeLessThan(pool.liveAt);
+    // The role lays it live (ground told already); held back a tick by the test, it earns nothing.
+    expect(f.state.clock.tick).toBe(pool.liveAt);
+    pool.liveAt += 1;
     h.leaps(through);
     expect(acidOwn(f.fight).earned).toBe(false);
-    until(f, () => f.state.clock.tick >= pool.liveAt, 'the pool live');
+    pool.liveAt -= 1;
     h.leaps(through);
     expect(acidOwn(f.fight).earned).toBe(true);
     until(f, () => {
@@ -443,14 +445,21 @@ describe('Can do (l.60): the locked retreat wake through the live disk earns the
 });
 
 describe('Never (l.61): no new mark, no damage near the wake but the warned disks', () => {
-  it('with no way out of the pool none is laid (the role\'s check of ground), and the fan flew as the kit\'s', () => {
+  it('the pool asks no check of its own: its ring was shown through the fan\'s whole tell, and it is laid whatever a check would answer then', () => {
     const h = hydra();
     const f = h.f;
     fan(f);
+    // FACT (marksman.ts, lock): the role shows a mark of no class and leaves it out of the lock's way-out
+    // check; the fan's lines, the reserved one among them, are what that check counted.
+    const ring = structuredClone(own(f).neutral[0]) as Circle;
+    expect(ring).toMatchObject({ kind: 'circle', r: radius(f) });
+    expect(f.calls.wayOut.at(-1)!.marks.map((m) => m.kind)).toEqual(linesOf(f, 'fan').map(() => 'capsule'));
+    const checks = f.calls.wayOut.length;
     f.answer = (marks) => (marks.length === 1 && marks[0]!.kind === 'circle' ? false : undefined);
     untilPhase(f, 'recovery', 'fan');
-    expect(pools(f)).toEqual([]);
-    expect(acidPool(f.state, f.body)).toBeNull();
+    expect(f.calls.wayOut).toHaveLength(checks);
+    expect(pools(f)).toHaveLength(1);
+    expect(acidPool(f.state, f.body)).toBe(pools(f)[0]);
     expect(own(f)).toMatchObject({ phase: 'recovery', attack: 'fan' });
   });
 

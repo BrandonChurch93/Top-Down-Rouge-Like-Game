@@ -36,9 +36,12 @@
 // happen (a wake between a body a radius inside the wall and a landing spot card M3's inside_L inside never
 // comes within the disk's radius of the wall).
 //
-// WAITS (asked of the roles' owner, SIGNS A's list of Dec 3, 2026, A3): ground with no tell of its own. The
-// pool is laid with a tell of none; in a first loop the role still lengthens it by
-// boss_first_loop_extra_tell_s (role.ts, tellSeconds), so it goes live that long after arrival there.
+// THE POOL'S MOMENT. The pool is ground told already (beat.ts, Ground.told; the roles' door for SIGNS A's ask
+// A3 of Dec 3, 2026): its place was shown with the fan through the fan's whole tell (l.58), so the role
+// lays it live on the tick the glob arrives ("goes live there on arrival", l.59), in a first loop as in any
+// other, with no tell of its own and no check of a way out then.
+// FACT for the roles' owner (marksman.ts, lock): a mark of no class is shown and left out of the lock's
+// way-out check, so what that check counted of the pool's place is the reserved line, not the ring.
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 import { hypot } from '../../core/math';
@@ -61,7 +64,7 @@ export const ACID_BACKWASH = 'Acid Backwash';
  */
 export const ACID_CENTRE_IN = 1;
 
-/** The pool has no tell of its own: its place was shown with the fan for the fan's whole tell (l.58, l.59). */
+/** The pool has no tell of its own: its place was shown with the fan for the fan's whole tell (l.58, l.59). The role reads no tell of ground that was told. */
 const NO_TELL_S = 0;
 
 export type AcidOwn = {
@@ -163,7 +166,8 @@ export function acidBackwash(): Signature<MarksmanSeams> {
        * Happens (l.59): the reserved glob has flown. "If the reserved glob reaches its endpoint without
        * hitting the rider, a disk ... goes live there on arrival ..., Graze at most once a second. If the glob
        * hits first, no pool." The pool is ground beside the loop: it stays (lingering ground, a hit at most
-       * once in lingering_ground_every_s, beat.ts) and the role checks it for a way out; with none, no pool.
+       * once in lingering_ground_every_s, beat.ts); its ring was shown through the fan's whole tell, and the role
+       * lays it live on this tick (THE POOL'S MOMENT, the file's head).
        */
       flown(_state, ctx, fight, _body, bolt) {
         const own = acidOwn(fight);
@@ -177,6 +181,7 @@ export function acidBackwash(): Signature<MarksmanSeams> {
           lifeS: ctx.data.number('hydra.acid.life_s'),
           once: false,
           marks: [{ kind: 'circle', x: own.x, y: own.y, r: ctx.data.number('hydra.acid.radius_L') }],
+          told: true,
         };
         return pool;
       },
