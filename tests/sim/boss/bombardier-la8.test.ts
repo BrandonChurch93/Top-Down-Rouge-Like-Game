@@ -15,7 +15,7 @@
 //
 // THE TEST'S RIDER: the stub of the rider moves nobody and is hurt by nothing, so a knight who rides is put
 // at his place before every tick.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { bossAttackCards, kitCard, kitCardNumber, soundCues } from '../../../src/data/index';
 import { isHoled, touchesHoled } from '../../../src/sim/contract/index';
 import type { Hazard, HazardShape, Shape, SimEvent, Vec } from '../../../src/sim/contract/index';
@@ -29,6 +29,13 @@ import { cardOf } from '../../../src/world/marks/index';
 import { NEAR, events, rideTo, roleFixture, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { cueAsks, saidAt } from './signs-b-helpers';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
+// 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
+// tests ride a fixture, a second or two the file on a quiet machine, and a whole run on two cores under load
+// has made such files many times slower; no limit nobody named may redden it. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 type F = RoleFixture<BombardierKit>;
 type Capsule = Extract<Shape, { kind: 'capsule' }>;
