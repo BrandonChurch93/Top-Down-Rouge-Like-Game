@@ -120,15 +120,18 @@ describe('what a hit lays under the player\'s flashing (the scene\'s sink.flashi
     expect(flashOf(FLASHING_OFF)).toHaveLength(0);
   });
 
-  it('reduced: no white shape; the body\'s own shape in its dark edge at the contact shadow\'s opacity, laid over, not added', () => {
+  it('reduced: a capped pulse (BUILD-47; the lead\'s ruling of Dec 4, 2026, 6:12 AM MT): the body\'s own shape in on\'s colour at no more than half of on\'s opacity, laid over, not added', () => {
     const f = flashOf(FLASHING_REDUCED);
     const tint = reducedHitTint();
     expect(f).toHaveLength(1);
-    expect(f[0]!.tint).not.toBe(WHITE);
+    // on's colour (the white shape's own), not the dark edge that stood before the ruling
+    expect(f[0]!.tint).toBe(WHITE);
+    expect(f[0]!.tint).not.toBe(lineColour('edge_dark_rgb'));
     expect(f[0]).toMatchObject({ tint: tint.rgb, alpha: tint.alpha, add: false });
-    expect(tint).toEqual({ rgb: lineColour('edge_dark_rgb'), alpha: lineNumber('contact_shadow_alpha_pct') / 100, ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')) });
+    expect(tint).toEqual({ rgb: WHITE, alpha: lineNumber('contact_shadow_alpha_pct') / 100, ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')) });
     expect(tint.alpha).toBeGreaterThan(0);
-    expect(tint.alpha).toBeLessThan(1);
+    // capped: never above half of on's (on lays its shape whole)
+    expect(tint.alpha).toBeLessThanOrEqual(flashOf(undefined)[0]!.alpha / 2);
     // the tint's own time, by its name in the data, from the hit's tick where the item gives it: gone after
     // it though the scene's flag still stands; the white shape is not timed here (the flag is the scene's)
     expect(tint.ticks).toBeGreaterThan(0);
