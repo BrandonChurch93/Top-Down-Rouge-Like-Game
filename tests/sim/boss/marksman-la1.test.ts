@@ -9,7 +9,7 @@
 import { describe, expect, it } from 'vitest';
 import { bossAttackCards, kitCardDurationS, kitCardNumber, soundCues } from '../../../src/data/index';
 import type { Hazard, SimEvent, Vec } from '../../../src/sim/contract/index';
-import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
+import { marksman, marksmanKit, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { MarksmanKit } from '../../../src/sim/boss/marksman';
 import { CRANK_WIND_KEY, crankSpins, crankWind, crankWindOwn } from '../../../src/sim/boss/marksman-la1';
 import { NEAR, at, awayFrom, events, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
@@ -191,6 +191,40 @@ describe('Crank Wind (LA1-borderland-keep.md l.64 to l.70), the Quarrelmaster\'s
     expect(sign(outside).jams).toBe([].length);
     expect(outside.fight.open).toBe(false);
     expect(own(outside).fellBack).toBe(false);
+  });
+
+  // The lead's ruling of Dec 3, 2026, 9:17 PM MT: "the jam is the Fall Back that could not fire, so it reads
+  // the Fall Back's range and no number of its own. One test that the two are one number (change the kit's
+  // When in a fixture: the jam's range follows)."
+  it('Happens: the jam\'s range and the Fall Back\'s When are one number: the kit\'s When changed in a fixture, the jam\'s range follows it', () => {
+    // The kit of a fixture's own data: what the role reads its Fall Back's When from, and no other fixture's.
+    const kitOf = (f: F) => marksmanKit(f.data, LAND);
+
+    // Wider: a rider outside the data's range and inside the changed one jams it.
+    const wide = quarrel();
+    toRecovery(wide);
+    expect(kitOf(wide).fallback.withinL).toBe(WITHIN);
+    expect(kitOf(wide)).toBe(kitOf(wide));
+    kitOf(wide).fallback.withinL = WITHIN + WITHIN;
+    tickAt(wide, WITHIN + NEAR);
+    expect(stands(wide)).toBe(true);
+    expect(sign(wide).jams).toBe([wide].length);
+
+    // Narrower: a rider inside the data's range and outside the changed one does nothing, the spin through.
+    const narrow = quarrel();
+    expect(kitOf(narrow)).not.toBe(kitOf(wide));
+    toRecovery(narrow);
+    kitOf(narrow).fallback.withinL = WITHIN - NEAR - NEAR;
+    while (crankSpins(narrow.fight)) tickAt(narrow, WITHIN - NEAR);
+    expect(sign(narrow).jams).toBe([].length);
+    expect(narrow.fight.open).toBe(false);
+    expect(own(narrow).fellBack).toBe(false);
+
+    // The same ride with the data's range untouched: he jams it.
+    const plainRange = quarrel();
+    toRecovery(plainRange);
+    tickAt(plainRange, WITHIN - NEAR);
+    expect(stands(plainRange)).toBe(true);
   });
 
   it('Happens: it jams on every tick of the spin, the first and the last, and on none after', () => {
