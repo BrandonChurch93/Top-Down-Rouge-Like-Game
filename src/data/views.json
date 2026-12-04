@@ -12095,6 +12095,37 @@
     ],
     "setting": "test_upgrade_set"
   },
+  "touchStickPlace": {
+    "across": {
+      "ipad": {
+        "at": "left",
+        "fromLeft_pt": 103
+      },
+      "sideways_phone": {
+        "at": "left",
+        "fromLeft_pt": 103
+      },
+      "upright_phone": {
+        "at": "middle"
+      }
+    },
+    "centreMovesWithSize": false,
+    "families": [
+      "upright_phone",
+      "sideways_phone",
+      "ipad"
+    ],
+    "fromBottom_pt": 103,
+    "largestRingAcross_pt": 174,
+    "largestSize": "large",
+    "marginUnderLargestRing_pt": 16,
+    "mode": "fixed",
+    "ofSetting": "touch_stick_mode",
+    "raw": "`fixed`: the ring is drawn at rest. Its centre stands 103 pt inside the design box's bottom edge (16 pt of margin under the largest ring, 174 pt across), in the middle of the width on the upright phone, and 103 pt inside the design box's left edge on the sideways phone and the iPad. The centre does not move when the size changes.",
+    "readFromProse": true,
+    "ruling": "LR338",
+    "unit": "pt"
+  },
   "touchStickSize": {
     "ofSetting": "touch_stick_size",
     "on": "iPhone 15/16",

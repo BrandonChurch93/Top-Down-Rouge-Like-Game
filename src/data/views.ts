@@ -181,6 +181,19 @@ export type TouchStickSizeWord =
   | "large"
   | "medium"
   | "small";
+/** Where across the design box the fixed touch stick stands, in the words of the where table for the places of the ruling's sentence (pipeline/touch-stick-place.where.tsv). */
+export type TouchStickAcross =
+  | "left"
+  | "middle";
+/** The window families the ruling's sentence names for the fixed touch stick (a family with no touch stick is not among them). */
+export type TouchStickFamily =
+  | "ipad"
+  | "sideways_phone"
+  | "upright_phone";
+/** The place of a family's fixed touch stick: how far its centre stands inside the design box's bottom edge, where across, and how far inside that edge where the sentence gives a distance. */
+export interface TouchStickPlaceOf { fromBottom_pt: number; at: TouchStickAcross; fromLeft_pt?: number }
+/** Where the touch stick stands when its place is fixed: the one sentence of its ruling (file, line and how it was read stand in provenance/views.json under touchStickPlace). mode: the word of the setting ofSetting the sentence is for. The line's own sum is held by the build: fromBottom_pt is the margin and half the largest ring, and the largest ring is the largest size of views.touchStickSize across, in whole pt. */
+export interface TouchStickPlace { ruling: string; mode: string; ofSetting: SettingName; unit: string; fromBottom_pt: number; marginUnderLargestRing_pt: number; largestRingAcross_pt: number; largestSize: TouchStickSizeWord; families: TouchStickFamily[]; across: Partial<Record<FieldNumberFamily, { at: TouchStickAcross; fromLeft_pt?: number }>>; centreMovesWithSize: boolean; raw: string; readFromProse: boolean }
 export type AttackSpeedClass =
   | "Breaker Charge"
   | "Crow Sweep"
@@ -769,6 +782,7 @@ export interface Views {
   picks: { order: string[]; values: Record<string, PickValue> };
   bossSignatures: { order: string[]; bosses: Record<string, BossSignature> };
   roleCaps: RoleCaps;
+  touchStickPlace: TouchStickPlace;
   cardOverrides: { cell: string; noneWord: string; order: string[]; pairs: Record<string, CardOverride>; byBody: Record<string, string[]> };
   unlocks: { cell: string; kinds: string[]; starterWord: string | null; order: string[]; locks: Record<string, Unlock>; singles: { order: string[]; bySingle: Record<string, SingleCharge> } };
   bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
@@ -861,6 +875,11 @@ export function touchStickRadiusPt(size: TouchStickSizeWord): number {
   const s = views.touchStickSize.sizes[size];
   if (!s) throw new Error('the plan names no radius of the touch stick for ' + size);
   return s.radius_pt;
+}
+/** Where the centre of the touch stick stands for a window family when its place is fixed (the word views.touchStickPlace.mode of the setting views.touchStickPlace.ofSetting): pt inside the design box's bottom edge, and where across. null for a family the ruling's sentence does not name (no touch stick there). The place is the same at every size of the stick. */
+export function touchStickPlace(family: FieldNumberFamily): TouchStickPlaceOf | null {
+  const a = views.touchStickPlace.across[family];
+  return a ? { fromBottom_pt: views.touchStickPlace.fromBottom_pt, ...a } : null;
 }
 /** The level from which boss_chest_odds_from_level<n> holds: the plan's words "From level <n> of a land" beside the setting's name, the same as the cell of its row. */
 export function bossChestOddsFromLevel(): number { return views.bossChestOddsFromLevel.level; }

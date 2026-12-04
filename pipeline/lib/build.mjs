@@ -38,6 +38,7 @@ import { readRosterChildren, RosterChildError } from './rosterchildren.mjs';
 import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
+import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
 import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
 import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
 import { readOwnTables } from './owntables.mjs';
@@ -396,6 +397,23 @@ export function buildData(root, opt = {}) {
     } catch (e) { if (e instanceof RoleCapsError) throw new BuildError(`view roleCaps: ${e.message}`); throw e; }
     views.values.roleCaps = r.value;
     views.provenance.roleCaps = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+  // Where the touch stick stands when its place is fixed: the numbers, the window families and the mode's word
+  // of the one sentence of its ruling (views.touchStickPlace), by the rows of pipeline/touch-stick-place.where.tsv.
+  const touchStickPlace = (() => {
+    const rulingsFile = `${planDir}/LEAD-RULINGS.md`, md = firstRun.byPath.get(rulingsFile);
+    if (!md) throw new BuildError(`view touchStickPlace: the plan holds no file ${rulingsFile}`);
+    const placeWhere = 'pipeline/touch-stick-place.where.tsv';
+    let r;
+    try {
+      r = readTouchStickPlace({ path: placeWhere, text: fs.readFileSync(path.join(root, placeWhere), 'utf8') }, { file: rulingsFile, lines: md.lines },
+        Object.keys(ui.rules.shapes ?? {}), settings, settingsProv, views.values.touchStickSize, views.provenance.touchStickSize);
+    } catch (e) { if (e instanceof TouchStickPlaceError) throw new BuildError(`view touchStickPlace: ${e.message}`); throw e; }
+    views.values.touchStickPlace = r.value;
+    views.provenance.touchStickPlace = r.provenance;
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
     return r;
@@ -834,5 +852,6 @@ export function buildData(root, opt = {}) {
   counts.bossSignatures = bossSignatures.counts;
   counts.cardOverrides = cardOverrides.counts;
   counts.roleCaps = roleCaps.counts;
+  counts.touchStickPlace = touchStickPlace.counts;
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }

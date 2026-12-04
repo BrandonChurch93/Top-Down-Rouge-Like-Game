@@ -16448,6 +16448,54 @@
     "how": "the setting's text, cut at the commas: the word of a choice and the ranks in its brackets",
     "line": 1019
   },
+  "touchStickPlace": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "how": "the one sentence of the ruling LR338, standing once in the file: figures at <n>, the mode's word in code marks at <mode>, window families at <families>; the names are the row's of the where table (pipeline/touch-stick-place.where.tsv:2)",
+    "largestSize": {
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 271
+    },
+    "line": 461,
+    "names": {
+      "centreMovesWithSize": {
+        "words": "The centre does not move when the size changes."
+      },
+      "fromBottom_pt": {
+        "mark": "<n>",
+        "raw": "103"
+      },
+      "largestRingAcross_pt": {
+        "mark": "<n>",
+        "raw": "174"
+      },
+      "left": {
+        "mark": "<families>",
+        "raw": "the sideways phone and the iPad"
+      },
+      "left.fromLeft_pt": {
+        "mark": "<n>",
+        "raw": "103"
+      },
+      "marginUnderLargestRing_pt": {
+        "mark": "<n>",
+        "raw": "16"
+      },
+      "middle": {
+        "mark": "<families>",
+        "raw": "the upright phone"
+      },
+      "mode": {
+        "mark": "<mode>",
+        "raw": "fixed"
+      }
+    },
+    "setting": {
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 521,
+      "name": "touch_stick_mode"
+    },
+    "where": "pipeline/touch-stick-place.where.tsv"
+  },
   "touchStickSize": {
     "file": "game-plan/BALANCE-feel.md",
     "how": "the one line that opens with the setting and its word: the radius of each word in mm, pt and px on the device the line names",
