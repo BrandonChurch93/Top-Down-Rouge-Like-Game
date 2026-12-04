@@ -3346,7 +3346,11 @@ const unsaid: BossModule = {
       ringShown: { x: own.ringShown.x, y: own.ringShown.y },
       ringShownOff: { x: own.ringShownOff.x, y: own.ringShownOff.y },
     };
-    ctx.emit({ type: 'bossWarning', fight: index, card: row.card, role: fightRole(row.row) });
+    // The stronger form is said once, here (ENEMIES-bosses.md l.96 "the word Dread in front"; events.ts,
+    // bossWarning: "`dread` is true for a warning with the Dread look"); a plain form carries no such key.
+    ctx.emit(own.strong
+      ? { type: 'bossWarning', fight: index, card: row.card, role: fightRole(row.row), dread: true }
+      : { type: 'bossWarning', fight: index, card: row.card, role: fightRole(row.row) });
     // The elites withdraw on the warning's first tick (the manager's ruling of Dec 2, 2026, 11:57 PM MT, on
     // ENEMIES-elites.md l.19 "The instant a boss or lord boss_warning_s 3.00 s warning begins ... every living
     // elite halts ... and withdraws", ENEMIES-behaviours.md l.697 and the contract's word at

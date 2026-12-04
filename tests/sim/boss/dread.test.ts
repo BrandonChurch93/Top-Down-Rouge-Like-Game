@@ -16,7 +16,7 @@ const ROWS: Row[] = (() => {
   const out: Row[] = [];
   for (const land of levels) for (const lv of land.levels) lv.fights.forEach((x, fight) => {
     if (x.lord === true) return;
-    out.push({ level: `LA${land.number}.${lv.level}`, fight, card: x.card, strong: x.strongerForm === true });
+    out.push({ level: `LA${land.number}.${lv.level}`, fight, card: String(x.card), strong: x.strongerForm === true });
   });
   return out;
 })();
