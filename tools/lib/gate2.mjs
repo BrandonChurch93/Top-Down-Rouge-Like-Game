@@ -192,13 +192,17 @@ export const MARK_PHRASES = { withMark: 'with a ground mark', without: 'without'
 /**
  * The counts the M9 tests print, summed over their lines. A line gives its two counts by the two phrases,
  * each followed by a whole number: "M9: <whose cards>: with a ground mark 17 ..., without 13 ...". A line
- * that holds no such pair is listed in `unread` and counts nothing.
- * @param {string[]} printed @returns {{ withMark: number, without: number, read: number, unread: string[] }}
+ * that holds one of the phrases and no such pair is listed in `unread` and counts nothing. A line that holds
+ * neither phrase counts no card at all (it says something else of M9, as the bosses' line of the marks laid in
+ * pieces does): it is listed in `beside` and counts nothing.
+ * @param {string[]} printed @returns {{ withMark: number, without: number, read: number, unread: string[], beside: string[] }}
  */
 export function countsPrinted(printed, phrases = MARK_PHRASES) {
   const numberAfter = (line, phrase) => { const m = new RegExp(`(^|[^A-Za-z])${phrase} (\\d+)(?![\\d,.]*\\d)`).exec(line); return m ? Number(m[2]) : null; };
-  const out = { withMark: 0, without: 0, read: 0, unread: [] };
+  const holds = (line, phrase) => new RegExp(`(^|[^A-Za-z])${phrase}([^A-Za-z]|$)`).test(line);
+  const out = { withMark: 0, without: 0, read: 0, unread: [], beside: [] };
   for (const line of printed) {
+    if (!holds(line, phrases.withMark) && !holds(line, phrases.without)) { out.beside.push(line); continue; }
     const withMark = numberAfter(line, phrases.withMark);
     const without = numberAfter(line, phrases.without);
     if (withMark === null || without === null) { out.unread.push(line); continue; }
@@ -219,6 +223,11 @@ export function countsPrinted(printed, phrases = MARK_PHRASES) {
  * of `MARK_PHRASES`, and the gate sums the lines. The sums must be the list's two counts, no more and no less;
  * a line with no such pair is a fault by itself. What the gate cannot see from counts is a card counted by
  * two owners: the mapper's rows say whose each card is.
+ * PICK (tools/GATE-2.md, the row M9, says no more than "a line with no such pair is a fault"; the gate of
+ * Dec 3, 2026, on main fc03d98d read FAIL on M9 with 228 of 228 cards played, by the bosses' new line "M9: marks
+ * laid in pieces ...: 2 casts, 220 pieces that hurt ..., 0 untold", which counts no card): a line that holds
+ * neither phrase is beside the count: it is named in the line and fails nothing, since the two sums are held
+ * against the list in any case. A line that holds one of the phrases and gives no pair stays a fault.
  * @param {{ path: string, list: { cards: number, withMark: number, without: number } | null, exists: boolean, printed: string[] }} m
  * @returns {{ faults: string[], text: string }}
  */
@@ -232,6 +241,8 @@ export function readGroundMarks(m) {
   if (m.printed.length) {
     const sum = countsPrinted(m.printed);
     text += `; the tests' printed lines (${sum.read} read) sum to ${sum.withMark} with a mark and ${sum.without} with none: ${sum.withMark + sum.without} of the ${plural(m.list.cards, 'card')} played`;
+    const cut = (line) => (line.length > 80 ? `${line.slice(0, 80)}...` : line);
+    if (sum.beside.length) text += `; ${plural(sum.beside.length, 'printed line')} beside the count, with neither phrase, counting no card: ${sum.beside.map(cut).join('; ')}`;
     for (const line of sum.unread) faults.push(`a printed line gives no pair of counts ("${MARK_PHRASES.withMark} <n>" and "${MARK_PHRASES.without} <n>"): ${line.length > 80 ? `${line.slice(0, 80)}...` : line}`);
     if (sum.withMark !== m.list.withMark || sum.without !== m.list.without) faults.push(`the count the tests print is not the list's (${m.list.withMark} with a mark, ${m.list.without} with none)`);
   }

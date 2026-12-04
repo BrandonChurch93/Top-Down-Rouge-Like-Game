@@ -295,10 +295,20 @@ describe('M9, the list of ground marks card by card', () => {
     const notTheLists = 'the count the tests print is not the list\'s (2 with a mark, 1 with none)';
     expect(g.readGroundMarks({ ...base, printed: [line('enemies', 1, 1)] }).faults).toEqual([notTheLists]);
     expect(g.readGroundMarks({ ...base, printed: [line('enemies', 2, 1), line('bosses', 1, 0)] }).faults).toEqual([notTheLists]);
-    // A line with no pair of counts is a fault by itself, and counts nothing.
-    const bare = g.readGroundMarks({ ...base, printed: [line('enemies', 2, 1), 'M9: 2 cards with a mark, 1 with none'] });
-    expect(bare.faults).toHaveLength(1);
-    expect(bare.faults[0]).toContain('gives no pair of counts');
+    // A line that holds one of the phrases and no pair of counts is a fault by itself, and counts nothing.
+    for (const half of [`M9: enemies: ${withMark} 2`, `M9: enemies: ${withMark} two, ${without} one`, `M9: 2 cards, 1 ${without}`]) {
+      const bare = g.readGroundMarks({ ...base, printed: [line('enemies', 2, 1), half] });
+      expect(bare.faults, half).toHaveLength(1);
+      expect(bare.faults[0]).toContain('gives no pair of counts');
+    }
+    // A line that holds neither phrase counts no card: it is named beside the count and fails nothing.
+    const pieces = 'M9: marks laid in pieces (two made-up casts): 2 casts, 0 untold';
+    const beside = g.readGroundMarks({ ...base, printed: [line('enemies', 2, 1), pieces] });
+    expect(beside.faults).toEqual([]);
+    expect(beside.text).toContain(`(1 read) sum to 2 with a mark and 1 with none`);
+    expect(beside.text).toContain(`; 1 printed line beside the count, with neither phrase, counting no card: ${pieces}`);
+    // It counts nothing: with no other line the sums are not the list's, and that is the fault.
+    expect(g.readGroundMarks({ ...base, printed: [pieces] }).faults).toEqual([notTheLists]);
     // No printed line: the tests' own reading says so (readTests); the list's half adds no fault.
     expect(g.readGroundMarks({ ...base, printed: [] })).toEqual({ faults: [], text: 'the list pipeline/GROUND-MARKS.tsv: 3 cards, 2 with a mark, 1 with none' });
     expect(g.readGroundMarks({ ...base, exists: false, list: null }).faults).toEqual(['there is no list pipeline/GROUND-MARKS.tsv']);
@@ -308,7 +318,7 @@ describe('M9, the list of ground marks card by card', () => {
   });
   it('reads a count as the whole number after its phrase, never a part of a longer one', () => {
     const [withMark, without] = [g.MARK_PHRASES.withMark, g.MARK_PHRASES.without];
-    expect(g.countsPrinted([`M9: a: ${withMark} 51, ${without} 4.`, `M9: b: ${withMark} 2; ${without} 0`])).toEqual({ withMark: 53, without: 4, read: 2, unread: [] });
+    expect(g.countsPrinted([`M9: a: ${withMark} 51, ${without} 4.`, `M9: b: ${withMark} 2; ${without} 0`])).toEqual({ withMark: 53, without: 4, read: 2, unread: [], beside: [] });
     expect(g.countsPrinted([`M9: a: ${withMark} 1,203, ${without} 4`]).unread).toHaveLength(1);
     expect(g.countsPrinted([`M9: a: ${withMark} 5`]).read).toBe(0);
   });
