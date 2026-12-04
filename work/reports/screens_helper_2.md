@@ -6,6 +6,85 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### ROWS 1 (Dec 3, 2026, 9:37 PM MT): O844 (CAP WIDE 1), O208, O285, O78; O410 and O549 checked; O79 looked at
+
+The lead's mail of 8:26 PM MT (OWED 40, `agent/phase2-map` 9f12556b, my rows that wait on nothing: O78 O79
+O83 O86 O208 O285 O410 O549) and G's ask of 8:20 PM MT (O844). Commits on `agent/screens-2`, oldest first:
+
+| Row | Commit | What |
+|---|---|---|
+| O844 | `25a654df383d1122d122274221821dc07edd255d` | CAP WIDE 1: `pipeline/compose/moments/remap_keys.py` `wide_caps` names the triggers' caps `cap.trigger.wide` (the kit's row; `cap.trigger` is drawn by nothing, G3's finding). 54 files laid again, 8 differ (the four controller moments on the two phones at 100%). `tests/ui/binders/g2-kit.ts`: `G2_WALK_TOOK_MS` and `g2Patience`, a named time limit for three long walks of my tests (the lead's ruling of 1:58 PM MT; G's line of 6:32 PM MT). Carried by G in `agent/screens` 69ef419d (his mail of 9:32 PM MT) |
+| O208 | `d7c63de40` | `src/ui/binders/g2/account.ts`: `revealed`, `fresh` and `doors` are typed off the save's own `Account` (`import type`, the one exception G's frame gives this file); `main_menu.ts` one line; a test in `tests/ui/binders/g2-view.test.ts` |
+| O285 | `33fec291a` | my half of R41: `tests/ui/binders/settings-packs.test.ts` gives every file of the packs' seam (`bindSettings`: every state of the restore row, the four families, the three Text sizes; the 51 files of `src/packs/layouts/settings/`) to the Settings binder unchanged; the row is its one new control and `press` answers null on it. Green at once: the binder needed no change. NOT MINE: the app's call of `settingsLayout` and `pressRestoreRow` (`src/app` is G's; `rg settingsLayout src/app` finds the doorway's type alone) |
+| O78 | `f71f661a0` (red: 3 of 7), `7ffd3689c7ee040590751a1c4f6c897d7009e057` (7 of 7) | `store.ts` (ITEMS, TABS, `lockOf`, `deedTarget`, `kindOf`), `stable.ts` (MOUNTS, LINES) and `upgrades.ts` (KINDS, SINGLES) read the data's own tables by `dataTable`; the tabs and the mutation lines now stand in the plan's own order. `tests/ui/binders/data-tables.test.ts` (7); my own expect in `store.test.ts` (a tab's order against the catalogue) moved with it |
+| O410 | `7887032cb4bd89b8108c99b9ae323e1b0f2cffb7` | `pipeline/compose/README.md`: the 13 screens COMPOSER 5 left not run again after the `lay.py` cure are proved (`lay.py <screen> --prove`): 1,573 files, 1,405 byte-equal, 168 equal but for the root of a path, 0 differ, every run exit 0 |
+
+O78, WHAT STAYS A STAND-IN (waits on the data's owner; the mapper's row says "nothing"):
+- No table names a lock's kind. The cell "Opened by" is prose; its first words ("Owned from start", "Reveal in")
+  still tell start from for-sale and a reveal from a lord. PICK (GAME-PLAN-exact-rules.md l.145, I3), as before.
+- The cell of `achievement_keeper_of_the_bestiary` is words ("176 body IDs from the Bestiary roster (LR65)"), not
+  a number a binder can read by name: the stand-in that counts the lords stays.
+- Catalogue readers O78's words do not name are left as they were: `loadout.ts` (STARTERS, a price),
+  `mount_won.ts`, `outfitter.ts`, `g2/ride.ts`.
+
+O410, WHAT IS LEFT: nothing I know of. The binders read built files (`store.ts` `momentOf` and BUILT,
+`remap_keys.ts` BUILT, `settings.ts` `shakePairs`); the Store's 180 built files are on main; `land_view` proves
+142 of 142 (94c266a3).
+
+O549, CHECKED on origin/main 55509eee, in `pipeline/compose/layouts` and carried in `src/ui/layouts`: store 180
+files `_not_approved`; buy_confirm 48 (`look_banners`, `look_card_frames`, `look_dyes`, `look_horse_cloth`, 12
+each); outfitter `locked_look_lord_not_approved` 9; stable's three `*_stepper_not_approved` 36. The finding
+stands: `dyes_item_achievement_locked_not_approved_sideways_phone_t150` holds no preview.
+
+O79, LOOKED AT (MEASURED by looking: the app built from 7887032cb, `window.game.setTextSize`, `openScreen`, a
+still of the stage in the four windows at 100, 125 and 150%; the pictures of art are stand-in boxes in my build):
+
+| Fault of the row | Now |
+|---|---|
+| ATTACK SPEED on the row's edge (Upgrades, iPad 150%) | NOT SEEN: one line inside its row |
+| A title's rule through its letters | NOT SEEN on UPGRADES (computer 100, 150), REFUND UPGRADES? (computer 100, iPad 150, sideways phone 100), MOUNT WON (sideways phone 100): the rule and its diamond stand under the letters |
+| Plaques cut (World map) | SEEN, as the planning composed it: iPad 150%, the fourth column's plaques are cut by the window's right edge and a pan bar stands under the map; sideways phone 125 and 150%, the second plaque is cut by the tip's panel, a pan bar under it. The map pans |
+| A cream bar over the Equipped plate (Stable, sideways phone 125, 150%) | SEEN, changed: it is the top edge of the mutation panel's frame, cut by the scrolling list's window, as the planning composed it |
+| Pips not seen (Upgrades, computer) | NOT SEEN: one gold pip and four empty ones at 150% |
+| Pictures are stand-ins | stand-in boxes in my build (no art pack in `dist`); UNKNOWN on a build with the packs |
+
+PICK for the two still seen: leave them (a list that scrolls and a map that pans cut what leaves their
+window); a mend would be a build's own `_not_approved` moment in `pipeline/compose/`, not started.
+
+O83, O86: NOT STARTED. O86 looks done by G3 already (`codex_armoury.ts` `armouryMoment` and SHAPES, the lead's
+ruling of 1:37 AM MT: an entry with no composed detail is shown on the detail of its own kind; `codex_bestiary.ts`
+`pageIn`, f0b0d421: a body not met opens the lock's detail, `tests/ui/binders/codex_bestiary_unmet.test.ts`);
+an Armoury tile not met is a silhouette and dead. STATED from the files, not run by me as a check of the row.
+O83 is the ride's lesson (`teach_captions`: G's folder, G3's binder, `RIDE_MOMENTS` gives `touch` and `keys` the
+one moment `teach_ride`): two build moments to compose (the keys' caps on the three touch families, the touch
+ring on the computer), then G3's binder and G's carry.
+
+MEASURED, niced, one at a time:
+- Whole `npm test` on `7887032cb4bd89b8108c99b9ae323e1b0f2cffb7` (before G's carry was merged; 20 minutes): 758
+  files, 756 passed, 2 failed; 11,469 tests: 11,406 passed, 3 failed, 1 expected fail, 50 skipped, 9 todo. The 3
+  are the carry's (`tests/ui/carry.test.ts` 2, `tests/ui/carry-screen.test.ts` 1): my 8 laid files not yet
+  carried. tsc inside it printed nothing.
+- `31f2debbd2ea093462514328dec79b93fd441de6` (the merge of G's 69ef419d, which carries the 8): `npx tsc --noEmit
+  -p .` printed nothing; `tests/ui tests/app tests/tools tests/packs tests/world/kit tests/engine-math.test.ts
+  tests/no-clock.test.ts`: 180 files, 180 passed; 2,151 tests: 2,149 passed, 0 failed, 2 skipped. A whole
+  `npm test` on this head: NOT RUN yet (it is run over the landed t36, as the lead's mail asks).
+- `npm run build` on 7887032cb: exit 0.
+
+---
+
+
+### MAIN fc03d98d merged (Dec 3, 2026, 5:23 PM MT): no file of mine changed, no new rev
+
+`c5a419006` (merge of main fc03d98d, T34 landed), `560a286f9` (merge of G's 0d2ba88c, his rev B). The tree
+differs from the merge of those two in my own files alone (`git merge-tree`: the 87 composed files, 2 moment
+modules, the README, 2 binders, 2 tests, this report). MEASURED on `560a286f9`: `npx tsc --noEmit -p .` printed
+nothing; `tests/ui tests/app tests/tools tests/packs tests/world/kit tests/engine-math.test.ts
+tests/no-clock.test.ts` (began 5:19 PM, ended 5:23 PM MT): 170 files, 168 passed, 2 failed; 2,060 tests: 2,056
+passed, 2 failed, 2 skipped. The 2 are the carry's two as before (the 87 laid, not carried; G's). The kit's
+test is green here. A whole `npm test` on this head: NOT RUN (no rev is handed on it).
+
+---
+
 ### FINDING, the tabs' equal widths (Dec 3, 2026, 4:29 PM MT): the line the lead asked for (his mail stamped 4:28 PM MT)
 
 MEASURED now with a copy of the composer whose `compose.py` and `dk/` equal main f7c9f80a's (`cmp`, `diff -rq`),

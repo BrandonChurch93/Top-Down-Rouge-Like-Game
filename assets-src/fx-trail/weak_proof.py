@@ -17,6 +17,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, '..', 'fx-rings'))
 import redraw_proof as R  # noqa: E402
 from redraw_proof import about, big, row  # noqa: E402
+from sheet_file import write_sheet  # noqa: E402
 import told  # noqa: E402
 
 BEFORE, NOW, TREES = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), sys.argv[3]
@@ -51,12 +52,7 @@ def main():
         sheet.paste(r, (0, y))
         y += r.height
     proof = os.path.join(HERE, 'proof')
-    name = f'Dusk Knight - The fire trail weak half and its cure before and now on grass and paving wide 100 and 400 percent not in a rev - {sheet.width}x{sheet.height}.png'
-    for old in os.listdir(proof):
-        if old.startswith('Dusk Knight - The fire trail weak half and its cure') and old != name:
-            os.remove(os.path.join(proof, old))
-    sheet.save(os.path.join(proof, name))
-    print(f'wrote {name}  {os.path.getsize(os.path.join(proof, name))} bytes')
+    write_sheet(sheet, proof, 'Dusk Knight - The fire trail weak half and its cure before and now on grass and paving wide 100 and 400 percent not in a rev')   # JPEG of quality 92, at most 3 MB a file: parted between its rows if larger
 
 
 if __name__ == '__main__':

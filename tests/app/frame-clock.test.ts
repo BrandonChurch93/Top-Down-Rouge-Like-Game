@@ -7,10 +7,11 @@
 // The lead's ruling of Dec 3, 2026, 5:55 PM MT: the plan's rule stands as written; the ride takes its first
 // tick only when the level's first view has been drawn once, and the clock is set anew at that frame.
 // No number of the game is typed here: the lengths are the rules' own (the stall length, the tick).
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
-import { frameClock } from '../../src/app/frame-clock';
+import { frameClock, onePicture } from '../../src/app/frame-clock';
 import { frameStallPauseS } from '../../src/data/index';
 import { stepHz } from '../../src/sim/index';
 import { quietField, SEED, windowOf } from './helpers';
@@ -54,6 +55,40 @@ describe('the loop\'s clock', () => {
     const clock = frameClock();
     const firsts = [false, false, true, true, true, false, true, true].map((riding, n) => { clock.next(n * TICK_MS, riding); return clock.first(); });
     expect(firsts).toEqual([false, false, true, false, false, false, true, false]);
+  });
+
+  // O832: the wait for the card at the land's first picture, under Node. The loop's one picture is laid in its
+  // order by onePicture (src/app/frame-clock.ts), which src/app/game.ts's loop runs with the page's own doings;
+  // here the doings write down what was asked of them.
+  it('the loop\'s picture at a land\'s first: nothing stepped, the picture painted, THEN the card waited for, once a land', () => {
+    const clock = frameClock();
+    const said: string[] = [];
+    const does = {
+      step: (frameS: number): number => { said.push(`step ${frameS}`); return frameS; },
+      idle: (): void => { said.push('idle'); },
+      paint: (alpha: number): void => { said.push(`paint ${alpha}`); },
+      wait: (): void => { said.push('wait'); },
+    };
+    const picture = (tMs: number, riding: boolean): string[] => { said.length = 0; onePicture(clock, tMs, riding, does); return [...said]; };
+    // No ride, or its land entering: the pad read alone, the picture painted, no wait.
+    expect(picture(0, false)).toEqual(['idle', 'paint 0']);
+    // The land has answered: its first picture steps nothing and is waited for after it is painted.
+    expect(picture(TICK_MS, true)).toEqual(['idle', 'paint 0', 'wait']);
+    // The wait took long (the first drawing on a slow card): the picture after it steps a frame of no length, and waits for nothing.
+    expect(picture(TICK_MS + LONG_MS, true)).toEqual(['step 0', 'paint 0']);
+    // The ride's own pictures: the frame's length to the rules, what they answer to the painter, no wait.
+    expect(picture(TICK_MS + LONG_MS + TICK_MS, true)).toEqual([`step ${TICK_MS / MS}`, `paint ${TICK_MS / MS}`]);
+    // The ride ends and another begins: its land's first picture is waited for again.
+    expect(picture(TICK_MS + LONG_MS + TICK_MS + TICK_MS, false)).toEqual(['idle', 'paint 0']);
+    expect(picture(TICK_MS + LONG_MS + TICK_MS + TICK_MS + TICK_MS, true)).toEqual(['idle', 'paint 0', 'wait']);
+  });
+
+  it('the page\'s loop lays its picture by onePicture and waits by the renderer\'s finish: no other line of src/app/game.ts asks the clock', () => {
+    const source = readFileSync(new URL('../../src/app/game.ts', import.meta.url), 'utf8');
+    const loop = source.slice(source.indexOf('function loop('), source.indexOf('raf = requestAnimationFrame(loop);'));
+    expect(loop).toContain('onePicture(clock, t,');
+    expect(loop).toMatch(/wait: \(\) => \{ if \(stage\) finish\(stage\); \}/);
+    expect(source.match(/clock\.(next|first)\(/g)).toBeNull();
   });
 
   it('the frame after the land is entered takes long: no Pause is laid and no tick of the ride is lost', () => {

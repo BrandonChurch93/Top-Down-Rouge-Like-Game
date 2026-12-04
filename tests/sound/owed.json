@@ -1,5 +1,5 @@
 {
-  "note": "The lines of the pairing (cue, trigger, key) of each middle boss that no ride of tests/sound/owed.test.ts asked for when this list was made: the boss has no sender for them yet. The list only falls: a line is removed in the rev that brings its sender. Made with SOUND_OWED_WRITE=1.",
+  "note": "The lines of the pairing (cue, trigger, key) of each middle boss that no ride of tests/sound/owed.test.ts asked for when this list was made: no ride asked for it (its sender is not there yet, or no ride reaches its act yet). The list only falls: a line is removed in the rev that brings its sender or its ride. Made with SOUND_OWED_WRITE=1.",
   "bosses": {
     "LA1 Siege-Breaker Ogre": [
       "B429 bossBeat enemy_la1_siege_breaker_ogre|B429"
@@ -33,9 +33,6 @@
     "LA2 Hollow Sentinel": [
       "B633 bossBeat enemy_la2_hollow_sentinel|B633"
     ],
-    "LA2 Reliquary Hart": [
-      "B644 bossBeat enemy_la2_reliquary_hart|B644"
-    ],
     "LA2 Giant Barkskin Treant": [
       "B120 bossBeat enemy_la2_giant_barkskin_treant|B120"
     ],
@@ -59,7 +56,6 @@
       "B559 bossBeat enemy_la3_toadback_smuggler|B559"
     ],
     "LA3 Drowned Bell-Captain": [
-      "B146 bossBeat enemy_la3_drowned_bell_captain|B146",
       "B148 bossBeat enemy_la3_drowned_bell_captain|B148"
     ],
     "LA4 Giant Dune Scorpion": [
@@ -86,14 +82,10 @@
     ],
     "LA4 Great Roc": [
       "B179 bossBeat enemy_la4_great_roc|B179",
-      "B182 bossBeat enemy_la4_great_roc|B182",
-      "B184 bossBeat enemy_la4_great_roc|B184"
+      "B182 bossBeat enemy_la4_great_roc|B182"
     ],
     "LA4 Giant Sandstone Golem": [
       "B213 bossBeat enemy_la4_giant_sandstone_golem|B213"
-    ],
-    "LA4 Sand-Khan of the Jackals": [
-      "B190 bossBeat enemy_la4_sand_khan_of_the_jackals|B190"
     ],
     "LA5 Frostbow Draugr": [
       "B223 attackBeat enemy_la5_frostbow_draugr|Wall-Shatter Ricochet|tell",
@@ -101,14 +93,12 @@
       "B225 bossBeat enemy_la5_frostbow_draugr|B225"
     ],
     "LA5 Mammoth Bull": [
-      "B233 bossBeat enemy_la5_mammoth_bull|B233",
-      "B237 bossBeat enemy_la5_mammoth_bull|B237"
+      "B233 bossBeat enemy_la5_mammoth_bull|B233"
     ],
     "LA5 Avalanche Ettin": [
       "B566 bossBeat enemy_la5_avalanche_ettin|B566"
     ],
     "LA5 Draugr Sled-Robber": [
-      "B239 bossBeat enemy_la5_draugr_sled_robber|B239",
       "B428 bossBeat enemy_la5_draugr_sled_robber|B428"
     ],
     "LA5 Icebound Mortarman": [
@@ -117,9 +107,6 @@
     ],
     "LA5 Giant Glacial Ram": [
       "B247 bossBeat enemy_la5_giant_glacial_ram|B247"
-    ],
-    "LA5 Crag Wyvern Matriarch": [
-      "B232 bossBeat enemy_la5_crag_wyvern_matriarch|B232"
     ],
     "LA6 Giant Iron Juggernaut": [
       "B429 bossBeat enemy_la6_giant_iron_juggernaut|B429"
@@ -130,7 +117,6 @@
       "B590 bossBeat enemy_la6_ember_wyrm|B590"
     ],
     "LA7 Death's-Head Moth": [
-      "B314 bossBeat enemy_la7_deaths_head_moth|B314",
       "B319 bossBeat enemy_la7_deaths_head_moth|B319"
     ],
     "LA7 Giant Gloam Hound": [
@@ -143,7 +129,6 @@
       "B437 bossBeat enemy_la7_spore_duchess|B437"
     ],
     "LA7 Hob Horse-Thief": [
-      "B334 bossBeat enemy_la7_hob_horse_thief|B334",
       "B428 bossBeat enemy_la7_hob_horse_thief|B428"
     ],
     "LA7 Lantern Courtier": [
@@ -161,10 +146,6 @@
       "B321 bossBeat enemy_la7_hollow_herald|B321",
       "B324 bossBeat enemy_la7_hollow_herald|B324"
     ],
-    "LA8 Hierarch of the Host": [
-      "B395 bossBeat enemy_la8_hierarch_of_the_host|B395",
-      "B397 bossBeat enemy_la8_hierarch_of_the_host|B397"
-    ],
     "LA8 Arbiter of Rays": [
       "B368 bossBeat enemy_la8_arbiter_of_rays|B368",
       "B369 bossBeat enemy_la8_arbiter_of_rays|B369",
@@ -175,7 +156,6 @@
       "B437 bossBeat enemy_la8_seraph_of_the_long_watch|B437"
     ],
     "LA8 Treasury Chariot": [
-      "B406 bossBeat enemy_la8_treasury_chariot|B406",
       "B428 bossBeat enemy_la8_treasury_chariot|B428"
     ],
     "LA8 Gold-Seam Titan": [

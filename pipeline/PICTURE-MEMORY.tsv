@@ -4,8 +4,64 @@
 # danger line	300 MB
 group	file	width_px	height_px	bytes_loaded	bytes_kept
 base	assets/common/common-0.webp	2048	1780	14581760	0
-LA1	assets/la1/la1-0.webp	4096	4056	66453504	0
+base	assets/items/blight_curse.webp	354	432	611712	0
+base	assets/items/cathedral_of_dawn.webp	432	432	746496	0
+base	assets/items/censer.webp	326	414	539856	0
+base	assets/items/cinder_hatchets.webp	432	418	722304	0
+base	assets/items/comet_flail.webp	432	432	746496	0
+base	assets/items/evolved_aegis_of_the_last_keep.webp	432	432	746496	0
+base	assets/items/evolved_bow_of_the_long_winter.webp	432	432	746496	0
+base	assets/items/evolved_crimson_oath.webp	432	432	746496	0
+base	assets/items/evolved_doom_bell.webp	432	432	746496	0
+base	assets/items/evolved_drowned_fen.webp	432	432	746496	0
+base	assets/items/evolved_eye_of_dawn.webp	432	432	746496	0
+base	assets/items/evolved_hellfire_barrage.webp	432	432	746496	0
+base	assets/items/evolved_horn_of_the_long_winter.webp	432	432	746496	0
+base	assets/items/evolved_maw_of_the_pit.webp	432	432	746496	0
+base	assets/items/evolved_morning_star_of_ruin.webp	432	432	746496	0
+base	assets/items/evolved_pestilence.webp	432	432	746496	0
+base	assets/items/evolved_pyre_of_kings.webp	432	432	746496	0
+base	assets/items/evolved_storm_eagles.webp	432	432	746496	0
+base	assets/items/evolved_sunderlance.webp	432	432	746496	0
+base	assets/items/evolved_thurible_of_judgement.webp	432	432	746496	0
+base	assets/items/evolved_wildfire_volley.webp	432	432	746496	0
+base	assets/items/evolved_winters_crescent.webp	432	432	746496	0
+base	assets/items/evolved_wyrd_stones.webp	432	432	746496	0
+base	assets/items/fireball.webp	338	356	481312	0
+base	assets/items/frost_horn.webp	368	432	635904	0
+base	assets/items/frostfire_maelstrom.webp	432	432	746496	0
+base	assets/items/greatsword.webp	320	432	552960	0
+base	assets/items/iron_bulwark.webp	307	432	530496	0
+base	assets/items/iron_snares.webp	423	393	664956	0
+base	assets/items/knight_lance.webp	320	432	552960	0
+base	assets/items/longbow.webp	228	432	393984	0
+base	assets/items/plague_mire.webp	432	361	623808	0
+base	assets/items/pyre_nova.webp	365	358	522680	0
+base	assets/items/relic_barding.webp	416	404	672256	0
+base	assets/items/relic_fletching.webp	414	397	657432	0
+base	assets/items/relic_gamblers_bones.webp	406	372	604128	0
+base	assets/items/relic_gilded_spurs.webp	432	317	547776	0
+base	assets/items/relic_grimoire.webp	432	395	682560	0
+base	assets/items/relic_hourglass.webp	245	429	420420	0
+base	assets/items/relic_lodestone.webp	418	381	637032	0
+base	assets/items/relic_quiver.webp	428	432	739584	0
+base	assets/items/relic_reliquary.webp	186	432	321408	0
+base	assets/items/relic_scholars_crown.webp	432	310	535680	0
+base	assets/items/relic_trolls_heart.webp	402	417	670536	0
+base	assets/items/relic_whetstone.webp	432	365	630720	0
+base	assets/items/rime_glaive.webp	432	394	680832	0
+base	assets/items/rune_stones.webp	315	351	442260	0
+base	assets/items/saints_ray.webp	386	394	608336	0
+base	assets/items/spiked_flail.webp	339	432	585792	0
+base	assets/items/storm_falcons.webp	428	432	739584	0
+base	assets/items/stormward_snares.webp	432	432	746496	0
+base	assets/items/the_wild_hunt.webp	432	432	746496	0
+base	assets/items/thunder_bell.webp	317	383	485644	0
+base	assets/items/unbroken_charge.webp	432	432	746496	0
+LA1	assets/la1/la1-0.webp	4096	4060	66519040	0
 LA1	assets/la1/la1-1.webp	1094	1094	4787344	0
+base	assets/ui/kit/art.defeat.knight.png	410	141	231240	0
+base	assets/ui/kit/art.defeat.knight.sword.png	410	194	318160	0
 base	assets/ui/kit/badge.gold.png	652	72	187776	0
 menus	assets/ui/kit/badge.iron.png	583	72	167904	37818
 base	assets/ui/kit/banner.danger.png	715	153	437580	0
@@ -180,9 +236,9 @@ base	assets/ui/kit/tooltip.webp	759	314	953304	0
 menus	assets/ui/kit/well.art.chosen.png	564	540	1218240	231712
 menus	assets/ui/kit/well.art.locked.png	564	540	1218240	231982
 base	assets/ui/kit/well.art.png	564	540	1218240	0
-# sum	base	121 files	103.7 MB
+# sum	base	177 files	139.6 MB
 # sum	menus	54 files	27.1 MB
-# sum	LA1	2 files	71.2 MB
+# sum	LA1	2 files	71.3 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
 # sum	LA4	0 files	0.0 MB
@@ -191,4 +247,4 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
 # kept	the files of the menus, as fetched	54 files	7.1 MB
-# peak	the base, the kept bytes of the menus' files and LA1	182.0 MB	of 300 MB
+# peak	the base, the kept bytes of the menus' files and LA1	218.0 MB	of 300 MB

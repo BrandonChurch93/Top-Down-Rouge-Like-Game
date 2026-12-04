@@ -111,6 +111,44 @@ export function decodePng(bytes) {
   return { width, height, data };
 }
 
+/** The colour kinds of a PNG that hold an alpha channel (the PNG's own numbers: grey with alpha, colour with alpha). */
+const KINDS_WITH_ALPHA = [4, 6];
+
+/**
+ * What a PNG file says of itself, for a picture a store asks to be opaque (the app icon): its size, whether the
+ * file holds an alpha channel or a clear colour, the count of its pixels that are not opaque, and the colour
+ * space it names. PICK (no line of the plan says how a PNG names sRGB): the chunk sRGB, or a profile (iCCP)
+ * whose name holds "sRGB", whatever the case of its letters; a file that names neither is not said to be sRGB.
+ * @param {Uint8Array} bytes
+ * @returns {{ width: number, height: number, alpha: string | null, notOpaque: number, space: string | null, srgb: boolean }}
+ */
+export function pictureFacts(bytes) {
+  const picture = decodePng(bytes);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let kind = null;
+  let clear = false;
+  let space = null;
+  let srgb = false;
+  for (let at = SIGN.length; at + 12 <= bytes.length;) {
+    const length = view.getUint32(at);
+    const type = String.fromCharCode(bytes[at + 4], bytes[at + 5], bytes[at + 6], bytes[at + 7]);
+    const data = bytes.subarray(at + 8, at + 8 + length);
+    if (type === 'IHDR') kind = data[9];
+    else if (type === 'tRNS') clear = true;
+    else if (type === 'sRGB') { space = 'sRGB (the chunk sRGB)'; srgb = true; } else if (type === 'iCCP' && space === null) {
+      const end = data.indexOf(0);
+      const name = String.fromCharCode(...data.subarray(0, end === -1 ? 0 : end));
+      space = `the profile "${name}" (iCCP)`;
+      srgb = /srgb/i.test(name);
+    } else if (type === 'IEND') break;
+    at += 12 + length;
+  }
+  let notOpaque = 0;
+  for (let i = 3; i < picture.data.length; i += 4) if (picture.data[i] !== 255) notOpaque += 1;
+  const alpha = KINDS_WITH_ALPHA.includes(kind) ? 'an alpha channel' : clear ? 'a clear colour (tRNS)' : null;
+  return { width: picture.width, height: picture.height, alpha, notOpaque, space, srgb };
+}
+
 const u32 = (n) => Uint8Array.from([(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255]);
 function chunk(type, data) {
   const body = new Uint8Array(4 + data.length);
