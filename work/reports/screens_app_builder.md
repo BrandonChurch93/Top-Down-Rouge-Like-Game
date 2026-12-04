@@ -2,6 +2,86 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## Rev H: the dead Skip's words in the dead ink; the loan at the ride (O341); the six disk walks get a named patience; a boss's or a lord's lane from off the screen gets its chevron; G2's wide trigger cap carried. Dec 3, 2026, 9:32 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 3c67e6546df7fb31820f8e9009904989534ec313, over rev F and rev G (18f3aa6b): 46e3daad3561c9cadeef0e5e29c560022049d376 (dead words), 23eec28fd7da945ea9ae3812e39da8984434d771 (the loan), acfb2166018703d96aca3c161240aa710ddde2ac (the patience), be8f12c40cbd1b674b9ef588c27ac797e2a53c31 (the chevrons), ae37dfb6ed4cc23a119937d82a6793622c86f5e4 (G2's agent/screens-2 25a654df383d1122d122274221821dc07edd255d merged, which holds main 7a5b39ce, documents only) and 3c67e654 (the carry of its eight files).
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-only 18f3aa6b 3c67e654 -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 8, the eight files of `src/ui/layouts/remap_keys/` named below and no other. Against origin/main 55509eee the same count is 87 (the 87 of rev C to rev E that ride in t36; the eight are among them). The sha is named to the sheets' painter in the hand-in so the register and pack.json are made anew in the same trial.
+
+A CORRECTION: my mail to the lead headed "8:35 PM MT" (which rows I take) was sent before 8:28 PM by the clock; the time was written ahead and not read. Every time below is read.
+
+### 1. THE PATIENCE (the lead's order of 8:51 PM MT, first of the four), acfb2166
+
+The tests of `tests/ui/` that read every carried file from the disk and stood on vitest's own 5,000 ms now name a limit of the same kind as every other walk (`patience(...)` of `tests/ui/fit/patience.ts`: the time taken, times `TIMES_OVER`). No expect changed; `CARRY_MS` is as it was; no number of the game moved. SIX GOT IT:
+
+- `tests/ui/carry.test.ts` "every name of CARRY.json and of src/ui/carry/ has its copy, and no copy is there that no list names" (`carryCopiesThere`).
+- `tests/ui/carry.test.ts` "every copy is the bytes its manifest names" (`carryCopyBytes`: 5,061 ms in the contract agent's whole run, STATED by it; alone 681).
+- `tests/ui/carry.test.ts` "no string of any file under src/ui/layouts/ or src/ui/carry/ is a path from a root" (`carryNoRootPath`: 6,007 ms in that run, STATED; alone 864).
+- `tests/ui/carry.test.ts` "where both sources hold a file of one name the planning's is the copy" (`carryBothSources`; skipped where research/ is not checked out, as here).
+- `tests/ui/compose-controls.test.ts` "the Back of a screen is pressed by the id "back", whatever screen it stands on" (`backIdEveryFile`: 1,391 ms beside a whole test of another tree, 8:53 PM MT).
+- `tests/ui/compose-dead.test.ts` "the dead plate of a live plate is what the composed files give" (`deadPlateOfLive`: 1,193 ms in the same run).
+
+Why, in one line: each asks the disk for every carried file, and a whole test of several trees at once makes the disk's file pages slow, not the code. `tests/ui/fit/patience.ts` was last touched by G3; I added six rows to its table and changed no row and no rule of it.
+
+FOUND AND NOT GIVEN ONE IN THIS REV (the whole run of this sha had begun when I found the first; a handed sha holds no unmeasured code), owed in the next:
+- `tests/ui/paint-fill-rows.test.ts` l.82 "one track, one fill part where the kit has the track's picture": it walks every screen's every file on vitest's own limit.
+- The walks of ONE screen's files on vitest's own limit, named for the lead's call (not "every layout"): `tests/ui/fit.test.ts` l.76 and `tests/ui/touch.test.ts` l.137 (one test a screen), `tests/ui/compose-controls.test.ts` l.217 (Settings), `tests/ui/compose-dead.test.ts` l.110 and `tests/ui/compose-pad.test.ts` l.25 and `tests/ui/binders/results_rows.test.ts` l.31 (Victory and Defeat), `tests/ui/binders/mount_won.test.ts` l.68, `tests/ui/binders/codex_bestiary_pairs.test.ts` l.172.
+How they were found: a walk of every `it` of `tests/ui/**/*.test.ts` whose body names `screenFolders(`, `layoutsOf(`, `readdirSync(` or `carriedNames(` and whose closing line names no limit (a scratch script, not committed): 18 hits, the six above, the nine here, and three that read the kit's register and not the layouts (paint-code l.90, paint-glyph l.85, paint-treatment l.308).
+
+### 2. THE CHEVRONS OF A BOSS'S AND A LORD'S LANE (the lead's order of 8:49 PM MT; BALANCE-feel.md l.105, l.127), be8f12c4
+
+- (1) CROW SWEEP IS NOT LAID TODAY. READ: its lane (`src/sim/enemies/crow.ts` l.100 to l.105, `lockSweep`) is a Hazard with `owner: 'enemies'`, `ownerId: -1`, `own.hand: 'crow.band'` and NO `own.event`; the director's stampede turn that is a sweep (`src/sim/director/index.ts` l.482 to l.493) emits `eventStarted` and lays no mark of its own. `entryChevrons` read `own.event` 'stampede' or 'ring' alone. Nothing built for it: asked of the contract's agent (my mail of 8:57 PM MT). Its answer, STATED by it at 8:59 PM MT (read, nothing run): the contract holds no field that says "an authored cross-screen event's lane"; `own.event` is the director's own key; `Hazard.mark.kind` names the footprint's family and should not be bent to this. MY PICK, for the lead's and the enemies' owner's yes: the sweep's band carries `own.event: 'stampede'` beside its hand, written in crow.ts; then the reader lays it with no line changed. To check with that owner: the reader takes the capsule's first end as the entry end, and the band runs from `from + d*r` (crow.ts l.84); that `from` is the entry end is READ, not measured. The contract agent's other road: one optional key on Hazard (such as `entry: 'offscreen'`) written by every maker whose lane starts off the screen, a CONTRACT 4 line on the lead's order.
+- (2) BUILT: a hazard in its tell with `owner === 'boss'` whose shape is a capsule or a box, and whose first end lies off the screen, has the one chevron where its middle line comes into the HUD-safe rectangle (`entryOf`, the stampede's own), for the whole tell and no longer; a lane wholly inside, one that begins on the screen and leaves it, and one begun on the screen under the HUD's inset have none. `eventMarks` is true for such a lane too, so the app borrows the chevron's form in a fight that has no other marker.
+- (3) THE FIELD READ: `Hazard.owner` (`src/sim/contract/types.ts` l.833, `'enemies' | 'boss'`). 'boss' is the module that moves a boss and a lord alike: READ `src/sim/boss/lords/frame.ts` l.299 and l.561 lay a lord's hazards with `owner: 'boss'`, as every file of `src/sim/boss/` does. The contract has the field; no stop.
+- READ, not measured in a ridden fight: every lane of `src/sim/boss/` and `src/sim/boss/lords/` is a capsule built from its origin to its end (`x0, y0` first); no boss lays a box today (a box's would be run as its half vector is given).
+- Red first: `tests/ui/edge-marker.test.ts`, 8 new tests (two a window): 4 failed of 40 before the mend. The other four (no chevron for an origin on the screen) are proven to bite: with the PICK's one line taken out, 4 failed of 40.
+
+### 3. THE DEAD SKIP'S WORDS (the lead's fault of 8:30 PM MT, found by the kit's painter), 46e3daad
+
+- THE RULE, and why this one of the two: on a control that is dead and whose plate is painted dead (`PAINTED_DEAD`), every child that is words alone (no part, no role; a text, a text key or a name id) is its label, marked `as_label` or not: the dead ink, whole, the dead treatment. The icon of such a control is dimmed as before. I did NOT mark the two children in the layouts, because (a) no layout byte moves, so no rev of G2 and no repack hangs on a mend of ink; (b) SCHEMA.md l.265 says it of the tool, "The label of a `disabled` or `locked` control is drawn in the disabled label colour by the tool, whatever its style"; (c) the same omission stands wider than the Skip. MEASURED by `tests/ui/dead-words.test.ts`: 576 word children on painted-dead plates in the carried files, 264 of them not marked `as_label` (banish_confirm, level_up, main_menu, save_notices).
+- Kept as they were: a locked seal's number and Settings' dead rows (not painted-dead plates), and a key cap (its own part).
+- Red first: `tests/ui/dead-words.test.ts` (new), 2 failed of 2; `tests/ui/compose-treatment.test.ts` told the old rule in one test and is turned.
+- SEEN 9:05 PM MT on the built page of 23eec28f (`node tests/app/page-check.mjs stills only=level_up/hand_fallback_only`, all passed, 0 page faults; the wide still looked at): "Skip" and "+18 XP" stand in the same dim ink as "Reroll 2", "Hold 1" and "Banish 1"; the cap S is as the caps R, H and B. The painter's four windows' L* and contrast are not measured by me.
+
+### 4. THE LOAN AT THE RIDE (O341; O353 in part), 23eec28f
+
+- `src/app/bought.ts` (new) and `ride()` of `src/app/core.ts`: a ride begun from a screen starts with what the account bought (`permanentRanks`, the charges by `singleCharge(id).chargeSetting`, `poolUnlocks` = the weapons bought) and with `start.loan = loanAt(level, poolUnlocks)` of `src/sim/cards/index`. A replay's and a capture's start stay their caller's.
+- Red first: `tests/app/loan.test.ts` (new, 9 tests), 6 failed before.
+- NOT in it: the reveal flag (`revealed`, E3) is written by no file of src/app; the loan's card carries no FOUND badge; `firstRun` is still "begun at the Title".
+
+### 5. THE CARRY OF G2'S CAP WIDE 1 (O844), ae37dfb6 and 3c67e654
+
+`node src/ui/carry-screen.mjs remap_keys` after the merge: eight files of `src/ui/layouts/remap_keys/` ({capture_pad, controller_caps, controller_caps_playstation, controller_caps_nintendo}_not_approved_{upright,sideways}_phone.json) and their manifest `src/ui/carry/remap_keys.json`. Each: two part names (`cap.trigger` to `cap.trigger.wide`) and one note; no box moved. G2's two later commits on agent/screens-2 (d7c63de4 O208, 33fec291 O285) are NOT in this rev: not handed to me.
+
+### `Dread Wolfmother` on the upright phone's plate (the lead's question of 8:26 PM MT)
+
+READ `src/ui/paint.ts` l.845: the painter SHRINKS a word that is wider than its room to the room's width; the name is drawn at 423 / 423.10 of its size and nothing of it is clipped.
+
+### Measures
+
+- MEASURED, the whole run of 3c67e654 in a clone of its own, niced, alone, 9:05 to 9:28 PM MT: `npm test`: 758 files, 11,420 passed, 0 failed, 1 expected fail, 49 skipped, 9 todo, 1,193.62 s, exit 0. `npx tsc --noEmit`: 0 lines. `npm run build`: exit 0; dist 3,428 files, 95,390,947 bytes. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.". The five arms of `tests/app/page-check.mjs` (live, fresh, bar, menus, map): each exit 0, "page-check: all passed".
+- MEASURED before it, the whole run of 23eec28f (the dead words and the loan alone), 8:41 to 9:04 PM MT: 758 files, 11,412 passed, 0 failed, 1 expected fail, 49 skipped, 9 todo, 1,221.85 s; build exit 0, dist 3,428 files, 95,387,947 bytes; hostcheck "PASS: no outside address, every loaded path relative and in the site, no size line failed."; the five arms all passed.
+- ON THE NEWEST KIT'S REGISTER (a scratch, never pushed: origin/agent/world-sheets 329ae1d9 merged over 3c67e654), MEASURED 9:06 PM MT, eleven files and NOT the quick list (the whole run had the machine): dead-words, compose-treatment, compose-dead, kit_lacking, paint-kit, carry, binders/remap_keys, edge-marker, paint-code, paint-glyph, app/loan: 11 files, 186 passed, 0 failed. Then the quick list on the same scratch, 9:28 to 9:32 PM MT, alone (`npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts`): 227 files, 2,888 passed, 0 failed, 1 expected fail, 8 skipped, 222.75 s. The sheets' branch has moved since (51da18eb at 9:28 PM MT): not run on that.
+
+### PICKS (4)
+
+- `src/ui/compose.ts`: the word children of a painted-dead control are its label, the layouts' mark not waited for (SCHEMA.md l.59, l.265). To undo: mark the children in the layouts (G2) and drop `words`.
+- `src/app/bought.ts`: `poolUnlocks` is the whole list of the weapons bought (exact-rules l.13).
+- `src/app/core.ts`: the loan is written in `ride`, not in `startRun`, so a replay's and a capture's start stay their caller's (OWED O341).
+- `src/ui/edge-marker.ts`: "off the screen" is outside the view's own rectangle, so a boss's lane begun on the screen under the HUD's inset has no chevron (BALANCE-feel.md l.127; the lead's order of 8:49 PM MT). To undo: one line.
+
+### NOT DONE
+
+- Crow Sweep's chevron (above: waits on a yes for `own.event` on its band, or a contract key). The stampede's own lane is not held to "off the screen" as a boss's is (unchanged).
+- No boss's or lord's fight was ridden to see a chevron on the built page; the tests lay the lane on the state by hand.
+- The patience of `tests/ui/paint-fill-rows.test.ts` l.82, and the lead's call on the nine one-screen walks.
+- G3's two lines of 8:43 PM MT (a plain plate cut by a pane keeps its rect and carries the clip; the HUD's words 3 px low, O640): read, not built.
+- The Defeat art's part (`art.defeat.knight.sword`, `art.defeat.knight`) through `src/ui/binders/results.ts`: after WORLD 16 is on main (the kit's painter was answered at 8:42 PM MT: names and boxes suit; the layout's bytes are G2's).
+- O832; the icons' binding (BUILD-36B point 5, the rev after t37 lands); the reveal flag, the FOUND badge, `firstRun`; riders and captures lend nothing.
+- origin/main stood at 495c7a3d at 9:28 PM MT (27 files of references/ over 55509eee): not merged, not told.
+- The standing list of the section below is unchanged.
+
+
 ## The count of BUILD-36B point 4: the names that take two lines in the upright phone's name plate. NOT A REV, a measure. Dec 3, 2026, 8:24 PM MT
 
 MEASURED 8:22 PM MT on 18f3aa6b by the layout's own text measure in a page (a scratch tool, not committed: the entry of `tests/ui/breaks/page-lines.entry.ts`, which composes a carried file as the app does and breaks each word as the painter draws it, `src/ui/paint.ts` `layingOf`; fed `boss_bar/bar_giant_upright_phone` and `boss_bar/bar_level_clear_upright_phone` at Text 100, 125 and 150 with the element `boss name` saying each name in turn). 0 page faults.
