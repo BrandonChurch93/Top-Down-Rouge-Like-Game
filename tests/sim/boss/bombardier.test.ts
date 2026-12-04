@@ -1386,6 +1386,68 @@ describe('the seams of a land\'s signature (BombardierSeams)', () => {
     expect(told.map((s) => `${s.attack} ${s.nth}`)).toEqual(['lob 0']);
   });
 
+  it('lays: asked once on every tick it is moved, after its clocks (what `burst` told on that tick is known); each ground it answers is laid beside the loop with its own check, a tell and then live; with no way out none is laid', () => {
+    const seams: BombardierSeams = {};
+    const f = fixture(false, seams);
+    const asked: number[] = [];
+    const told: number[] = [];
+    let give = 0;
+    const place = () => at(middle(f), 2, 1);
+    const pool = (name: string, k: number): Ground => ({ name, class: 'Graze', tellS: T.tell, lifeS: T.life, once: false, marks: [{ kind: 'circle', x: place().x + k, y: place().y, r: 1 / 2 }] });
+    seams.burst = () => {
+      told.push(f.state.clock.tick);
+      return null;
+    };
+    seams.lays = () => {
+      const now = f.state.clock.tick;
+      asked.push(now);
+      // The first strike told of on this tick is known here: the clocks ran first.
+      if (give === 0 && told.includes(now)) {
+        give = 1;
+        return [pool('a pool', 0), pool('a pool', 1)];
+      }
+      if (give === 2) {
+        give = 3;
+        return [pool('no pool', 0)];
+      }
+      return null;
+    };
+    const first = f.state.clock.tick;
+    until(f, () => {
+      park(f);
+      return give === 1;
+    }, 'the end of a ring that struck');
+    const laidOn = asked[asked.length - 1]!;
+    // Its own condition: a strike was told of on the tick the ground was given.
+    expect(told).toContain(laidOn);
+    // Asked once a tick, every tick.
+    expect(asked).toEqual(Array.from({ length: laidOn - asked[0]! + 1 }, (_, k) => asked[0]! + k));
+    expect(asked[0]! - first).toBeLessThanOrEqual(1);
+    // Both grounds laid on that tick, each with its own tell (longer by the first loop's extra) and its life.
+    const pools = f.state.hazards.filter((h) => h.attack === 'a pool');
+    expect(pools).toHaveLength(2);
+    for (const p of pools) {
+      expect(p).toMatchObject({ class: 'Graze', once: false, raw: rawOfClass(f, 'Graze') });
+      expect(p.liveAt - laidOn).toBe(f.ctx.ticks(T.tell + extra(f)));
+      expect(p.endAt - p.liveAt).toBe(f.ctx.ticks(T.life));
+    }
+    expect(own(f).ground.map((g) => g.id)).toEqual(expect.arrayContaining(pools.map((p) => p.id)));
+    // Each was checked as its own mark.
+    for (const p of pools) expect(f.calls.wayOut.some((c) => c.marks.length === 1 && c.marks[0]!.kind === 'circle' && c.marks[0]!.x === (p.shape as { x: number }).x)).toBe(true);
+    until(f, () => {
+      park(f);
+      return f.state.clock.tick >= pools[0]!.liveAt;
+    }, 'the strike of the pools');
+    expect(pools.map((p) => p.phase)).toEqual(['live', 'live']);
+    // No way out: none is laid.
+    f.answer = (marks) => (marks.some((m) => m.kind === 'circle' && m.x === place().x && m.r === 1 / 2) ? false : undefined);
+    give = 2;
+    tick(f);
+    expect(give).toBe(3);
+    expect(f.state.hazards.filter((h) => h.attack === 'no pool')).toEqual([]);
+    expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+  });
+
   it('burst: told when each ring\'s strike is over, with whether it hit; ground it answers is laid beside the loop, a tell and then live', () => {
     const seams: BombardierSeams = {};
     const f = fixture(false, seams);
