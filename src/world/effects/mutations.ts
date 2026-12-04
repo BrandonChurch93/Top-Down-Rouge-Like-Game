@@ -25,6 +25,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { BELL_PART, CENSER, CENSER_PART, CURSE_PART } from './open';
 import { shareOf } from './steel';
+import frostPlaces from './frost.json';
 import type { FrameBook, SettingsOf } from './steel';
 
 /** The part of assets-src/ and of the pack (assets-src/fx-trail/part.json). */
@@ -693,35 +694,61 @@ export const FROST = {
 export interface FrostStage { readonly deg: number; readonly lengthL: number }
 
 /**
+ * The place the breath's keys were baked with, written by the cut script and never by hand (assets-src/fx-frost/cut.py;
+ * tests/world/effects/keys.test.ts holds it to the script's own record). `muzzleL`: the horse's muzzle in the PICTURE,
+ * [L ahead of the knight's place, L down the screen; above the ground line is under 0], the mean of the gallop keys
+ * as the knight's painter measured them.
+ */
+export const FROST_PLACES: { readonly madeBy: string; readonly muzzleL: readonly number[] } = frostPlaces;
+
+/**
  * The frost line's breath from its keys (the part fx-frost). It reads: x, y = the cone's point (the knight);
- * size = its length; angle = its direction; arc = its HALF angle, in radians; t = the share of its shown life.
- * `stages`: the stages of the data, for each of which cut.py made three keys named by the stage's angle: the
- * whole key, its front (the near part) and its tail (the far part). The keys of the stage whose angle is
+ * size = its length; angle = its direction; arc = its HALF angle, in radians; t = the share of its shown life;
+ * x2, y2 = THE MUZZLE'S POINT in the picture where the scene names one (another place than x, y), else the
+ * knight's place (the scene of today), and then the muzzle of the keys is taken (`FROST_PLACES`).
+ * `stages`: the stages of the data, for each of which cut.py made four keys named by the stage's angle: the
+ * whole key, its front (the near part), its tail (the far part), and the fall.
+ * THE CONE (the hit shape, which stays the rules': BUILD-57, point 8): the keys of the stage whose angle is
  * nearest are laid from the knight's place along the cone, at the size of the rules' length and made wider or
  * narrower by what is left of the angle, so the frost fills the cone of the rules and no more; nothing of a key
- * lies inside the rider's body's round (the paint begins at his body until the lance's point is given).
+ * lies inside the rider's body's round.
+ * RIGHT OR LEFT (BUILD-57: "the breath follows the picture, right or left; no up and down"): a cone that points
+ * to the left half of the screen is the right one's true mirror (a negative width), never the picture turned
+ * upside down: the fall stays above the cone.
+ * THE FALL (the paint begins at the muzzle; "the slant from the muzzle down to the ground line stands: cold air
+ * falls", the lead, Dec 4, 2026, 1:14 PM MT): the key `fall` is the plumes' beginning above the cone, its anchor
+ * the muzzle, its lower edge cut on the cone's upper side. It is laid with its anchor ON the muzzle, unturned
+ * against the cone, as much larger or smaller as that muzzle stands higher or lower over the cone's upper side
+ * than the keys' own, so its lower edge lies on that side whatever the horse's key; the cone's sides are the
+ * same two lines at every reach of the rules, so the fall is not sized by the reach. A muzzle under that side
+ * has no fall. It is as strong as the cone's near part.
  * THE SINK LAYS WHOLE PICTURES AND CUTS NONE, so the breath runs out and goes by two pictures crossed: until
  * `FROST.outBy` the whole key comes in under the front; from `FROST.tailFrom` the whole key thins under the
  * tail. The second picture's opacity is what is wanting for the two AS ONE to be the opacity meant, so at no
- * moment and in no place is the breath over `FROST.most`. Paint, once; no light is added: a body in the breath
- * is read through it. `gust`: what is laid where the book does not hold the part (the Frost Horn's gust, as before).
+ * moment and in no place is the cone over `FROST.most`; the fall has paint where the cone's keys have none
+ * (measure.py). Paint, once; no light is added: a body in the breath is read through it. `gust`: what is laid
+ * where the book does not hold the part (the Frost Horn's gust, as before).
  */
-export function frostBreath(book: FrameBook, settings: SettingsOf, stages: readonly FrostStage[], gust: WorldPainter): WorldPainter {
+export function frostBreath(book: FrameBook, settings: SettingsOf, stages: readonly FrostStage[], gust: WorldPainter, places: { readonly muzzleL: readonly number[] } = FROST_PLACES): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (stages.length === 0) return;
     const asked = (item.arc * 2) / DEG;
     let stage = stages[0] as FrostStage;
     for (const s of stages) if (Math.abs(s.deg - asked) < Math.abs(stage.deg - asked)) stage = s;
-    const names = { whole: `${FROST_PART}/breath-${stage.deg}`, front: `${FROST_PART}/front-${stage.deg}`, tail: `${FROST_PART}/tail-${stage.deg}` };
-    const whole = book(names.whole), front = book(names.front), tail = book(names.tail);
-    if (!whole || !front || !tail) { gust(item, sink); return; }
+    const names = { whole: `${FROST_PART}/breath-${stage.deg}`, front: `${FROST_PART}/front-${stage.deg}`, tail: `${FROST_PART}/tail-${stage.deg}`, fall: `${FROST_PART}/fall-${stage.deg}` };
+    const whole = book(names.whole), front = book(names.front), tail = book(names.tail), fall = book(names.fall);
+    if (!whole || !front || !tail || !fall) { gust(item, sink); return; }
     if (!(item.size > 0) || !(item.arc > 0) || !(stage.lengthL > 0)) return;
     const t = item.t < 0 ? 0 : item.t;
     if (t >= 1) return;
     const bright = clamp01(settings(sink).brightness);
     if (bright <= 0) return;
     const k = item.size / stage.lengthL;
-    const wide = Math.tan(item.arc) / Math.tan((stage.deg * DEG) / 2);
+    const half = (stage.deg * DEG) / 2;
+    const wide = Math.tan(item.arc) / Math.tan(half);
+    // right or left: a cone to the left is the right one's mirror, turned by what its direction lacks of straight left
+    const side = Math.cos(item.angle) < 0 ? -1 : 1;
+    const rot = side > 0 ? item.angle : item.angle - Math.PI;
     const late = clamp01((t - FROST.tailFrom) / (1 - FROST.tailFrom));
     // the opacity meant where the breath is whole, and the whole key's share of it
     const most = FROST.most * bright * (1 - FROST.fade * late);
@@ -730,11 +757,27 @@ export function frostBreath(book: FrameBook, settings: SettingsOf, stages: reado
     // the picture over it: what is wanting for the two as one to be `most`
     const second = under < most ? (most - under) / (1 - under) : 0;
     const lay = (name: string, f: { wL: number; hL: number; ax: number; ay: number }, alpha: number): void => {
-      if (alpha > 0) sink.picture(name, item.x, item.y, f.wL * k, f.hL * k * wide, item.angle, WHITE, alpha, f.ax, f.ay, false);
+      if (alpha > 0) sink.picture(name, item.x, item.y, side * f.wL * k, f.hL * k * wide, rot, WHITE, alpha, f.ax, f.ay, false);
     };
     lay(names.whole, whole, under);
     if (t < FROST.outBy) lay(names.front, front, second);
     else lay(names.tail, tail, second);
+    // the fall, from the muzzle: as strong as the cone's near part (the most while the breath runs out and stands; then what the whole key is left)
+    const near = t < FROST.outBy ? most : under;
+    const own = places.muzzleL;
+    const ox = own[0] ?? 0, oy = own[1] ?? 0;
+    if (!(near > 0)) return;
+    const c = Math.cos(rot), s = Math.sin(rot);
+    const named = item.x2 !== item.x || item.y2 !== item.y;
+    // the muzzle on the ground plane of the screen, and the same in the key's own frame (ahead, down)
+    const mx = named ? item.x2 : item.x + c * side * ox - s * oy, my = named ? item.y2 : item.y + s * side * ox + c * oy;
+    const ahead = side * (c * (mx - item.x) + s * (my - item.y)), down = -s * (mx - item.x) + c * (my - item.y);
+    // how far over the cone's upper side a place stands; the cone as laid is `wide` times the key across
+    const over = (x: number, y: number): number => -(Math.cos(half) * y + Math.sin(half) * x);
+    const ownOver = over(ox, oy), nowOver = over(ahead, down / wide);
+    if (!(ownOver > 0) || !(nowOver > 0)) return;
+    const scale = nowOver / ownOver;
+    sink.picture(names.fall, mx, my, side * fall.wL * scale, fall.hL * scale * wide, rot, WHITE, near, fall.ax, fall.ay, false);
   };
 }
 
