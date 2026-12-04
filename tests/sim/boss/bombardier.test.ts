@@ -961,6 +961,75 @@ describe('"Its blasts hurt its own side" (l.362)', () => {
     expect(told).toEqual(['lob 0']);
   });
 
+  it('staggersInStand (SIGNS A, Chain Blast): asked on every tick it stands open in a stand, and at no other time; an answer with `blast` takes the share and the stand is open to the later of its own end and the answer\'s seconds from that tick, never shorter; an answer without `blast` does nothing there; what followed the stand follows it', () => {
+    const share = (f: F) => n(f, 'bombardier.self_blast_share');
+    let answer: { openS: number; blast?: boolean } | null = null;
+    const asked: { on: number; phase: string; part: string; open: boolean }[] = [];
+    const seams: BombardierSeams = {
+      blasted: () => ({ openS: T.open }),
+    };
+    const f = fixture(false, seams);
+    seams.staggersInStand = (state, _c, fight, body) => {
+      expect(body.id).toBe(f.body.id);
+      asked.push({ on: state.clock.tick, phase: bombardierOwn(fight).phase, part: bombardierOwn(fight).inter?.part ?? '', open: fight.open });
+      const now = answer;
+      answer = null;
+      return now;
+    };
+    rideTo(f, at(f.body.pos, bearing(f.body.pos, middle(f)), kitCardNumber('Bo1', 'Tell', 'radius_L')));
+    untilPhase(f, 'tell', 'lob');
+    const first = ringsOf(f, 'lob')[0]!.hazard;
+    park(f);
+    until(f, () => f.state.clock.tick >= first.liveAt - 1, 'the tick before the burst');
+    expect(asked).toEqual([]);
+    tick(f);
+    // The kit's stand, by `blasted`: open for the signature's seconds.
+    const began = f.state.clock.tick;
+    const end = began + f.ctx.ticks(T.open);
+    expect(own(f).inter).toMatchObject({ part: 'stand', next: 'blasted' });
+    expect(f.fight.openUntil).toBe(end);
+    expect(f.body.hp).toBeCloseTo(HEALTH * (1 - share(f)), 9);
+    // No answer: asked, and nothing moves.
+    tick(f);
+    expect(asked.at(-1)).toEqual({ on: began + 1, phase: 'beat', part: 'stand', open: true });
+    expect(f.fight.openUntil).toBe(end);
+    expect(own(f).blasted).toBe(1);
+    // An answer without `blast`: nothing.
+    answer = { openS: T.open * 4 };
+    tick(f);
+    expect(f.fight.openUntil).toBe(end);
+    expect(own(f).until).toBe(end);
+    expect(own(f).blasted).toBe(1);
+    expect(f.body.hp).toBeCloseTo(HEALTH * (1 - share(f)), 9);
+    // With `blast`, shorter than what is left of the stand: the share, and the stand keeps its end.
+    answer = { openS: T.open / 4, blast: true };
+    tick(f);
+    expect(own(f).blasted).toBe(2);
+    expect(f.body.hp).toBeCloseTo(HEALTH * (1 - 2 * share(f)), 9);
+    expect(f.fight.openUntil).toBe(end);
+    expect(own(f).until).toBe(end);
+    // With `blast`, longer: the share, and it stands open the answer's seconds from this tick.
+    answer = { openS: T.open * 2, blast: true };
+    tick(f);
+    const longer = f.state.clock.tick + f.ctx.ticks(T.open * 2);
+    expect(longer).toBeGreaterThan(end);
+    expect(own(f).blasted).toBe(3);
+    expect(f.body.hp).toBeCloseTo(HEALTH * (1 - 3 * share(f)), 9);
+    expect(f.fight).toMatchObject({ open: true, openUntil: longer });
+    expect(own(f)).toMatchObject({ phase: 'beat', until: longer });
+    expect(own(f).inter).toMatchObject({ part: 'stand', next: 'blasted' });
+    // It stands open to that end, asked on every tick of it; then what followed the stand follows.
+    until(f, () => own(f).phase !== 'beat', 'the stand\'s end');
+    expect(f.state.clock.tick).toBe(longer);
+    expect(f.fight.open).toBe(false);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'roll', step: 1 });
+    expect(asked.map((a) => a.on)).toEqual(Array.from({ length: longer - began - 1 }, (_, k) => began + 1 + k));
+    expect(asked.every((a) => a.phase === 'beat' && a.part === 'stand' && a.open)).toBe(true);
+    const count = asked.length;
+    ticks(f, 4);
+    expect(asked).toHaveLength(count);
+  });
+
   it('with no signature it is stunned, open, for the kit\'s seconds (l.362 "stunned for 1.5 s, open"), in the place of what is left of the attack and of the rest after it', () => {
     // The seconds: the data's where it names them (bombardier.self_blast_stun_s), the test's own where it names none.
     const probe = fixture(false, undefined, 'data');
