@@ -23,6 +23,10 @@ import { BLOCK_PART, skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordSeams } from '../../../src/sim/boss/skylord';
 import { CLAPPER, STANDARD, warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordSeams } from '../../../src/sim/boss/warlord';
+import { bombardier } from '../../../src/sim/boss/bombardier';
+import { marksman } from '../../../src/sim/boss/marksman';
+import { runner } from '../../../src/sim/boss/runner';
+import type { BeatSeams } from '../../../src/sim/boss/beat';
 import { fightOf, roleFixture, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
@@ -138,4 +142,52 @@ describe('a tick of a status on a boss\'s part is damage and never a hit (BUILD-
   });
 
   it.todo('through the real frame: boss.damage hands its hit to Role.hit (the boss agent\'s three calls in src/sim/boss/index.ts), so a tick of a real Bleed on the Ember Wyrm\'s slab and on the Bell Captain\'s clapper counts nothing');
+});
+
+// The same words of point 4 on the boss's own body: "Where a card ... asks for a hit made from a place, a
+// status tick is none." Six signatures answer a hit on the boss's body by where the rider stands as it
+// lands (the Hart's inside flank, the Owl's stripped side, the Matriarch's flank or back, the Mammoth's flank
+// or rump, a hit in the first wolf's recovery, the sled's slash): the seam `hit` of beat.ts. A tick lands
+// wherever he is, so told as a hit it would be a hit made from his place.
+// PICK (BUILD-57 point 4 is headed THE PARTS and rules a part; its rule's own words name a card that "asks
+// for a hit made from a place" and no body): a tick on the boss's own body is told to no signature's `hit`
+// either. Health a tick takes is still the signature's by its `beat` (asked at every joint of the loop),
+// and the Runner's spill, which goes by its health, counts it. Named to the lead with the hand-in.
+describe('a tick of a status on the boss\'s own body is told to no signature as a hit (BUILD-57 point 4, its rule\'s words; the roles\' builder\'s pick)', () => {
+  const roles = [
+    ['Bombardier', bombardier],
+    ['Marksman', marksman],
+    ['Runner', runner],
+    ['Skylord', skylord],
+    ['Warlord', warlord],
+  ] as const;
+  for (const [name, make] of roles) {
+    it(`the ${name}: on every tick of its first loops a weapon\'s own hit on its body is told to the signature\'s hit, a tick of a status never`, () => {
+      const heard: number[] = [];
+      const seams: BeatSeams = {
+        hit: (_s, _c, _f, _b, dealt) => {
+          heard.push(dealt);
+          return null;
+        },
+      };
+      const sign = { land: fightOf(name, false).land, role: name, name: 'a test', key: 'test', seams };
+      const f = roleFixture((frame: Frame): Role => (make as (frame: Frame, signs: readonly unknown[]) => Role)(frame, [sign]), name);
+      let told = 0;
+      for (let k = 0; k < f.ctx.ticks(20); k += 1) {
+        tick(f);
+        const before = heard.length;
+        f.role.hit!(f.state, f.ctx, f.fight, f.body, 7, blow(f.body, 7, 'status'));
+        expect(heard.length, `tick ${k}: a tick of a status was told as a hit`).toBe(before);
+        f.role.hit!(f.state, f.ctx, f.fight, f.body, 2, blow(f.body, 2, 'direct'));
+        f.role.hit!(f.state, f.ctx, f.fight, f.body, 3, blow(f.body, 3, 'area'));
+        f.role.hit!(f.state, f.ctx, f.fight, f.body, 5);
+        if (heard.length > before) {
+          expect(heard.slice(before)).toEqual([2, 3, 5]);
+          told += 1;
+        }
+      }
+      // The control: the seam is reached by a weapon's own hit on most ticks of the ride.
+      expect(told).toBeGreaterThan(f.ctx.ticks(10));
+    });
+  }
 });
