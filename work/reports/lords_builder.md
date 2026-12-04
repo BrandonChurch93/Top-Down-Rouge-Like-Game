@@ -3,6 +3,49 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 27, O771 ASKS EACH CREST OF ITS OWN RIDGE, THE RULE'S OR AN ELITE'S, branch agent/lords cb67dd51c4a53e8ab3dbaf63d16ab4f2146d99dc (a test file alone; this section is the commit above it), Dec 4, 2026, 5:58 AM MT
+
+THE ORDERS: the enemies' agent's mail of Dec 4, 5:49 AM MT (O771 red on its t39 scratch 0ca0f86d, 120 ticks
+of a crest with no ridge under it: the named elite Obsidian Scarab-Guard's own Sand Ridge); the lead's
+ruling of 5:53 AM MT ("the elites' agent makes the elite's ridge keep its mark live for the crest's time;
+YOU make the test read the elite's ridge by its form ... a ridge with no mark at all stays red"); the
+elites' agent's line of 5:54 AM MT (the mark is known by `own.elite === true` and `own.form === 'ridge'`;
+it carries no `own.hand`). MANIFEST as on main. No file the game loads moves.
+
+WHAT IT HOLDS: tests/sim/enemies/land-rules-ride.test.ts alone. The ride splits the ticks a barrier of the
+enemies stood by the live mark of its footprint and its end under it: a ridge of the rule's hand
+(`ruleCrestTicks`), an elite's ridge (`eliteCrestTicks`), or none (`orphans`). O771 asks: the rule's crests
+stood; `orphans` is 0; the two kinds are the whole. The rest of the file (lives, cap, hits) reads
+`own.hand` alone, as before.
+
+MEASURED:
+- on my tree (main 20f1bbd5 under it), the file alone: 11 passed; "ticks a crest stood 1065: under a live
+  ridge of the rule 1065, of an elite 0, of nobody 0"; together 0. The quick list (tests/sim/boss/lords,
+  tests/sim/enemies, engine-math, no-clock): 164 files, 2,533 passed, 0 failed, 1 todo, 106.43 s; tsc 0.
+- on a scratch of the enemies' t39 head 0ca0f86d with this file copied in, BEFORE the elites' mend: 1
+  failed, 10 passed; "ticks a crest stood 1200: under a live ridge of the rule 1080, of an elite 0, of
+  nobody 120". That red is the ruling's ("a ridge with no mark at all stays red"); it goes green with the
+  elites' rev. An earlier draft of mine (read the elite's bracket by its tell's end and its body) was green
+  there, 11 passed; thrown away for the ruling.
+- NOT MEASURED YET: the pair (this file with the elites' rev) on a scratch of origin/trial/tw bc913752.
+
+A FINDING, MEASURED on the same scratch by a probe (not committed) and by this file's own line ("ticks a
+ridge of the rule and one that is not the rule's were in play together 42"): on LA4.1, seed 20261203, the
+elite's ridge (hazard 131 of body 116) was told at tick 17086 and stood 17128 to 17248; the rule's ridge
+(hazard 132 of body 538) was told at 17093 and went live at 17135. Two ridges in play for 42 ticks, the
+cap 1. STATED, ENEMIES-elites.md l.26: caps "`LandRule.<Rule>Cap` counted across regulars and elites
+together". The rule's count (`ruleInPlay` in src/sim/enemies/landrule.ts, the enemies' agent's) reads the
+hazards of the rule's own attack; the elite's mark is not one. The elites' `ridgesInPlay` reads its own
+marks and the enemies' barriers, so it sees the rule's crest but not the rule's ridge in its tell. Neither
+file is mine. The file measures it (`across`) and does not assert it: the cap test of this file (O771's
+neighbour, "most in play") reads `ruleInPlay` as the rule's owner counts it.
+QUESTION for the lead: whose count mends l.26. MY PICK: one count read by both hands, in the enemies'
+landrule.ts (it owns the cap's name), the elites' hand asking it; red first by the owner; then this file
+asserts `across` is 0.
+
+NOT DONE: O547's rest (a hit of the shards on the real loop, a ridge that stops a shot, other levels and
+seeds); `BossFight.clearAt` (O1043); O823 (after the flip lands).
+
 ## Rev 26, A HELPER'S CHILD IN THE LORD'S CAP; THE LIMITS BY NAME (O1000); W6 AND B4 AT THE WALL (O824); THE FLIP'S ROWS, branch agent/lords 9e5af253e61345ef10ea57db595b772873ea89b3 (the code and the merge of the landed main; this section is the commit above it), Dec 4, 2026, 4:37 AM MT
 
 THE ORDERS: the lead's mails of Dec 4, 1:30 AM ("ONE THING FOR T39": a helper's child and the lord's
