@@ -782,7 +782,7 @@ export const director: DirectorModule = {
       const first = own.minute < state.clock.minute;
       own.minute = state.clock.minute;
       own.arrivals = plan.slots.map(() => 0);
-      if (plan.lessonBeat && first) beginLesson(state, ctx, plan.slots[0]!.role);
+      if (plan.lessonRole !== null && first) beginLesson(state, ctx, plan.lessonRole);
     }
 
     // The elites: a held one returns, one every elite_return_gap_s; a due one arrives outside the clear windows.

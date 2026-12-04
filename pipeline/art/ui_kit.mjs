@@ -178,8 +178,10 @@ export const WELL_FILE = (name) => `kit/${name}.well.png`;
  * cut picture by assets-src/ui-kit/bands/make.py with the record's own walk and written to its index; this
  * script puts it on the frame's row: `band_pt` (the four, in pt at the row's `slice_pt`: the reach in px times
  * `slice_pt` over the top slice), `band_px` (the four reaches in px, where the picture could be read) and
- * `band_from` ("picture": read; "record" or "slice_pt": a frame whose middle is painted cannot be read and keeps
- * what the record's function has for it, its own band_pt in the record or its slice_pt, four times).
+ * `band_from` ("picture": read; "record": a frame whose middle is painted cannot be read and keeps its own
+ * band_pt of the record, four times). A frame that cannot be read and has no band_pt in the record names none
+ * of the three (KIT 14; the lead's ruling of 5:36 PM MT: "a number that is not the band as drawn is not
+ * written"): its reader takes the record's floor inset, as before there was a band.
  */
 export const BANDS = 'bands/bands.json';
 /**
@@ -605,6 +607,11 @@ export function build(root = ROOT) {
     if (b.of !== row.original || b.of_sha256 !== row.sha256) faults.push(`${name}: its band was read on another picture than the frame's (${SRC}/${BANDS}: ${again})`);
     if (b.slice_pt !== row.slice_pt || b.top !== row.slice.top) faults.push(`${name}: its band was laid on another scale than the frame's slice_pt over its top slice (${SRC}/${BANDS}: ${again})`);
     const four = (v) => Array.isArray(v) && v.length === 4 && v.every((n) => typeof n === 'number' && n > 0);
+    if (b.from === 'none') {
+      if (b.band_pt !== null || b.px !== null) { faults.push(`${name}: its row of ${SRC}/${BANDS} names no band and holds one (${again})`); return null; }
+      return {};
+    }
+    if (b.from !== 'picture' && b.from !== 'record') { faults.push(`${name}: its row of ${SRC}/${BANDS} says its band is from ${JSON.stringify(b.from)}, which is neither the picture nor the record (${again})`); return null; }
     if (!four(b.band_pt) || (b.from === 'picture') !== four(b.px)) { faults.push(`${name}: its row of ${SRC}/${BANDS} holds no four numbers (${again})`); return null; }
     return { band_pt: b.band_pt, ...(b.px ? { band_px: b.px } : {}), band_from: b.from };
   };
@@ -871,7 +878,7 @@ export function listOf(register) {
   const lines = [];
   const rows = Object.entries(register.parts);
   lines.push(`PARTS (${rows.length}):`);
-  for (const [name, r] of rows) lines.push(`  ${name}: ${r.kind}${r.kit_kind ? ` (${r.kit_kind})` : ''}, ${r.size.join(' x ')}${r.slice ? `, slice ${r.slice.left} ${r.slice.top} ${r.slice.right} ${r.slice.bottom} at ${r.slice_pt} pt, band ${r.band_px ? `${r.band_px.join(' ')} px, ` : ''}${r.band_pt.join(' ')} pt (${r.band_from})` : ''}${r.caps ? `, caps ${r.caps.join(' ')}` : ''}${r.states ? `, states ${Object.keys(r.states).join(', ')}` : ''}${r.copy_of ? `, ${r.copy_of} in another ink` : ''}, ${r.status ?? 'no status'}${r.asked_by ? `; asked by ${r.asked_by.join(', ')}` : '; leaned on'}`);
+  for (const [name, r] of rows) lines.push(`  ${name}: ${r.kind}${r.kit_kind ? ` (${r.kit_kind})` : ''}, ${r.size.join(' x ')}${r.slice ? `, slice ${r.slice.left} ${r.slice.top} ${r.slice.right} ${r.slice.bottom} at ${r.slice_pt} pt, ${r.band_pt ? `band ${r.band_px ? `${r.band_px.join(' ')} px, ` : ''}${r.band_pt.join(' ')} pt (${r.band_from})` : 'band not read, none named'}` : ''}${r.caps ? `, caps ${r.caps.join(' ')}` : ''}${r.states ? `, states ${Object.keys(r.states).join(', ')}` : ''}${r.copy_of ? `, ${r.copy_of} in another ink` : ''}, ${r.status ?? 'no status'}${r.asked_by ? `; asked by ${r.asked_by.join(', ')}` : '; leaned on'}`);
   const code = Object.keys(register.by_code);
   lines.push(`BY CODE (${code.length}): ${code.join(', ')}`);
   lines.push(`LACKING (${register.lacking.length}):`);
