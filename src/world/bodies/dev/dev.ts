@@ -1080,6 +1080,123 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
     lean: iceLeanOf(0), darkPx: Math.max(1, Math.round(iceBlock().darkL * px)),
   };
 }
+/**
+ * THE OUTLINE'S LEVER (the lead's order of Dec 4, 2026, 2:25 PM MT, on Brandon's question of 2:20 PM MT; A DEV LEVER ALONE, NOTHING OF
+ * THE GAME CHANGED): `pair` the outline pair as built (the dark edge and the pale line, the ivory companion of game-plan/BALANCE-feel.md
+ * l.215, LR323); `dark` the dark edge alone, the pale line not laid; `third` the pale line at a third of its strength; `none` no outline.
+ * The pair is baked into one packed frame (assets-src/<part>/derive.py: each pixel is the two colours mixed by their two coverages, its
+ * alpha their sum), so the page takes a frame apart again: a pixel's share of the pale colour is its place between the two colours
+ * (../plan.ts, edgeAndShadow: both read by name), the pale coverage is laid at the lever's share and the dark as it is.
+ */
+type OutlineHow = 'pair' | 'dark' | 'third' | 'none';
+const THIRD = 1 / 3;
+const PALE_SHARE: Record<OutlineHow, number> = { pair: 1, dark: 0, third: THIRD, none: 0 };
+const leveredEdges = new Map<string, Texture>();
+const BYTE = 255, CHANNELS = 4;
+function leveredEdge(name: string, share: number): Texture | null {
+  const t = frame(name);
+  if (!t || share === 1) return t;
+  const key = `${name}@${share}`;
+  const made = leveredEdges.get(key);
+  if (made) return made;
+  const w = Math.round(t.frame.width), h = Math.round(t.frame.height);
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const c = canvas.getContext('2d', { willReadFrequently: true })!;
+  c.drawImage(t.source.resource as CanvasImageSource, Math.round(t.frame.x), Math.round(t.frame.y), w, h, 0, 0, w, h);
+  const d = c.getImageData(0, 0, w, h);
+  const e = edgeAndShadow();
+  const parts = (rgb: number): [number, number, number] => [(rgb >> 16) & BYTE, (rgb >> 8) & BYTE, rgb & BYTE];
+  const dark = parts(e.darkRgb), pale = parts(e.ivoryRgb);
+  const way = [pale[0] - dark[0], pale[1] - dark[1], pale[2] - dark[2]] as const;
+  const far = way[0] * way[0] + way[1] * way[1] + way[2] * way[2];
+  for (let i = 0; i < d.data.length; i += CHANNELS) {
+    const a = d.data[i + 3]! / BYTE;
+    if (a === 0) continue;
+    const at = Math.min(1, Math.max(0, ((d.data[i]! - dark[0]) * way[0] + (d.data[i + 1]! - dark[1]) * way[1] + (d.data[i + 2]! - dark[2]) * way[2]) / far));
+    const cd = a * (1 - at), ci = a * at * share, sum = cd + ci;
+    if (sum <= 0) { d.data[i + 3] = 0; continue; }
+    for (let k = 0; k < 3; k++) d.data[i + k] = Math.round((dark[k]! * cd + pale[k]! * ci) / sum);
+    d.data[i + 3] = Math.round(sum * BYTE);
+  }
+  c.putImageData(d, 0, 0);
+  const tex = Texture.from(canvas);
+  leveredEdges.set(key, tex);
+  return tex;
+}
+
+/**
+ * LIVING BODIES ON A FLOOR with the outline's lever: each of `bodies` (a painted body of the bodies' painter by its part or id, or a big
+ * one of the giants' painter by its look; `x`, `y` in L, `facing`, its `id`) as its own painter lays it free at tick 0, in the order
+ * given, at `px` pixels a L. `floor`: a PNG's data address laid about the still's middle, or the words `black`, `white` (a flat ground:
+ * a proof reads a still's own coverage from the two). `parts`: which pictures are laid, `s` the contact shadow, `b` the body's own
+ * (its keys, an elite's rim), `e` the outline's frames; a measure's stills lay one or two of them. The stills of one list of bodies are
+ * of one size whatever the lever and the parts: the room is the list's as built.
+ */
+async function outlineStill(bodies: { look: string; form: string; x: number; y: number; id?: number; facing?: 1 | -1 }[], px: number, floor: string, win: StripWindow, how: OutlineHow, parts = 'sbe'): Promise<{ url: string; width: number; height: number; place: { x: number; y: number }; edges: number; frames: string[] }> {
+  const painters = bodies.map((b) => {
+    const big = BIG_LINES.find((l) => l.look === b.look && l.form === b.form);
+    const small = big ? null : BODIES.find((x) => (x.part === b.look || x.id === b.look) && x.forms.includes(b.form)) ?? null;
+    if (!big && !small) throw new Error(`"${b.look}", "${b.form}" is no painted body of the bodies' nor of the giants' painter`);
+    return { painter: big ? big.painter(frameInfo) : small!.real, look: big ? big.look : small!.id };
+  });
+  const sinkOf = (picture: WorldSink['picture'], add: (x: number, y: number, r: number) => void): WorldSink => ({
+    now: 0, widthPx: win.widthPx, pixelL: 1 / px,
+    ...(win.heightPx === undefined ? {} : { heightPx: win.heightPx }),
+    ...(win.capRow === undefined ? {} : { capRow: win.capRow }),
+    add: (_shape: string, x: number, y: number, sx: number, sy: number) => add(x, y, Math.hypot(sx, sy) * HALF_UNIT),
+    picture,
+  } as unknown as WorldSink);
+  const itemOf = (n: number, ox: number, oy: number): WorldItem => {
+    const b = bodies[n]!;
+    return { kind: 'enemy', id: b.id ?? n, x: ox + b.x, y: oy + b.y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: b.facing ?? 1, look: painters[n]!.look, form: b.form, t: 0, value: 1, flags: 0 } as WorldItem;
+  };
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  const reach = (x: number, y: number, r: number): void => { x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r); };
+  for (let n = 0; n < bodies.length; n++) painters[n]!.painter(itemOf(n, 0, 0), sinkOf(((_name, x, y, sx, sy, _rot, _tint, _alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
+    const w0 = Math.abs(sx), h0 = Math.abs(sy), side = Math.max(ax, 1 - ax) * w0;
+    x0 = Math.min(x0, x - side); x1 = Math.max(x1, x + side); y0 = Math.min(y0, y - ay * h0); y1 = Math.max(y1, y + (1 - ay) * h0);
+  }) as WorldSink['picture'], reach));
+  const w = Math.ceil((x1 - x0 + 2 * ICE_ROOM_L) * px), h = Math.ceil((y1 - y0 + 2 * ICE_ROOM_L) * px);
+  const at = { x: Math.round((ICE_ROOM_L - x0) * px) / px, y: Math.round((ICE_ROOM_L - y0) * px) / px };
+  const alone = document.getElementById('strip') as HTMLCanvasElement;
+  if (!app) { app = new Application(); await app.init({ canvas: alone, width: w, height: h, background: 0, antialias: false, preference: 'webgl', preserveDrawingBuffer: true }); app.stage.addChild(row); }
+  app.renderer.resize(w, h);
+  app.renderer.background.color = floor === 'white' ? WHITE_FILL : 0;
+  row.removeChildren().forEach((c) => c.destroy());
+  if (floor !== 'black' && floor !== 'white') {
+    const img = new Image();
+    img.src = floor;
+    await img.decode();
+    if (img.width < w || img.height < h) throw new Error(`the floor is ${img.width}x${img.height} px, the still ${w}x${h}: the floor must cover the still`);
+    const under = new Sprite(Texture.from(img));
+    under.position.set(Math.round((w - img.width) / 2), Math.round((h - img.height) / 2));
+    row.addChild(under);
+  }
+  let edges = 0;
+  const frames: string[] = [];
+  const share = PALE_SHARE[how];
+  const picture = ((name, x, y, sx, sy, rot, tint, alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
+    const edge = name.includes('/edge-'), shadow = name.includes('shadow');
+    if (!parts.includes(edge ? 'e' : shadow ? 's' : 'b')) return;
+    if (edge && how === 'none') return;
+    const t = edge ? leveredEdge(name, share) : frame(name);
+    if (!t) return;
+    if (edge) edges++;
+    const s = new Sprite(t);
+    s.anchor.set(ax, ay);
+    s.position.set(x * px, y * px);
+    s.scale.set((sx * px) / t.width, (sy * px) / t.height);
+    s.rotation = rot;
+    s.tint = tint;
+    s.alpha = alpha;
+    row.addChild(s);
+    if (!edge && !shadow && !name.includes('/flash-')) frames.push(name);
+  }) as WorldSink['picture'];
+  for (let n = 0; n < bodies.length; n++) painters[n]!.painter(itemOf(n, at.x, at.y), sinkOf(picture, () => { throw new Error('a free body laid a shape: the outline\'s still lays pictures alone'); }));
+  app.renderer.render(app.stage);
+  return { url: alone.toDataURL('image/png'), width: w, height: h, place: { x: at.x * px, y: at.y * px }, edges, frames };
+}
 /** How far a body walks in one tick at its own pace of the plan, in L: its roster's gait (../plan.ts, bodyOfPlan) by the setting speed_<gait>. */
 function thawStepL(id: string, elite: boolean): number {
   return settingNumber(`speed_${bodyOfPlan(id, elite).gait.toLowerCase()}` as Parameters<typeof settingNumber>[0]) / ticksOf(1);
@@ -1102,13 +1219,15 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, marksOn, hold, paint, laid, strip, iceStill, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, standIn, where, show, png,
+  load, floorOn, marksOn, hold, paint, laid, strip, iceStill, outlineStill, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
     clips: { move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks, deathStarts: [...body.clips.death.starts], moveStarts: [...body.clips.move.starts], idleStarts: [...body.clips.idle.starts], arrivalStarts: [...body.clips.arrival.starts], hitStarts: [...body.clips.hit.starts] },
   })),
   /** The body radius of a Light body in L, by its name in the data (a pack of the marks' painter stands by it: src/world/marks/dev/pack-places.ts, packRadius). */
+  /** The big bodies of the giants' painter, by look and form (../big/index.ts). */
+  big: BIG_LINES.map((l) => ({ look: l.look, form: l.form, pack: l.pack })),
   lightRadius: (): number => settingNumber('enemy_light_body_radius_L'),
   /** A setting of the data by its name (the marks' densest pack stands by enemy_fodder_body_radius_L, enemy_sep_factor and the window's cap: src/world/marks/dev/pack-places.ts). */
   setting: (name: string): number => settingNumber(name as Parameters<typeof settingNumber>[0]),
