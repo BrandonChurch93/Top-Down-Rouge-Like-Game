@@ -10,6 +10,10 @@ import viewsProvenance from '../../src/data/provenance/views.json';
 const prov = settingsProvenance as unknown as Record<string, { file: string; line: number; source: string; words: string; numberInAWord?: boolean; namedValue?: string; nameIsAPick?: string }>;
 const figures = (t: string) => (t.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the measures a signature writes without a name', () => {
   const byBoss: Record<string, SettingName[]> = {
     'game-plan/boss-cards/LA4-scorched-wastes.md': ['scorpion.spray_lines', 'scorpion.spray_line_wide_L', 'scorpion.spray_line_apart_deg', 'scorpion.spray_line_len_L', 'scorpion.spray_strike_s', 'scorpion.spray_clear_from_L', 'scorpion.spray_flank_within_L'],
@@ -27,7 +31,7 @@ describe('the measures a signature writes without a name', () => {
       expect(settings[name].kind, name).toBe('number');
       if (!p.numberInAWord) expect(figures(p.words), name).toContain(settingNumber(name));
     }
-  });
+  }, READS_MADE_DATA_MS);
   it('keeps the plan\'s own order where a line gives a run of measures', () => {
     expect(settingNumber('ettin.blind_from_L')).toBeLessThan(settingNumber('ettin.blind_to_L'));
     const bearings = (['first', 'second', 'third'] as const).map((w) => settingNumber(`ettin.chunk.bearing_${w}_deg`));
@@ -40,7 +44,7 @@ describe('the measures a signature writes without a name', () => {
     // the spray's lines stand evenly round the tip: the count times the angle between two is the whole turn
     expect(settingNumber('scorpion.spray_lines') * settingNumber('scorpion.spray_line_apart_deg')).toBe(360);
     expect(prov['scorpion.spray_lines']!.numberInAWord).toBe(true);
-  });
+  }, READS_MADE_DATA_MS);
   it('reads the clock of lingering ground from the plan\'s "once a second"', () => {
     const p = prov.lingering_ground_every_s!;
     expect(p.file).toBe('game-plan/ENEMIES-bosses.md');
@@ -48,7 +52,7 @@ describe('the measures a signature writes without a name', () => {
     expect(settings.lingering_ground_every_s.raw).toBe('a');
     expect(p.words).toContain('once a second');
     expect(settingNumber('lingering_ground_every_s')).toBe(settingNumber('scorpion.spray_lines') / settingNumber('scorpion.spray_lines'));
-  });
+  }, READS_MADE_DATA_MS);
   it('reads the damage class of the spray\'s line and of the chunk\'s ring as the plan\'s word, a class the plan sets', () => {
     for (const name of ['scorpion.spray_class', 'ettin.chunk.class'] as SettingName[]) {
       const p = prov[name]!, word = settingWord(name);
@@ -63,7 +67,7 @@ describe('the measures a signature writes without a name', () => {
     }
     expect(prov['scorpion.spray_class']!.line).toBe(prov['scorpion.spray_strike_s']!.line);
     expect(prov['ettin.chunk.class']!.line).toBe(prov['ettin.chunk.ring_L']!.line);
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 describe('the paint of the danger marks', () => {
@@ -77,7 +81,7 @@ describe('the paint of the danger marks', () => {
       expect(typeof n, name).toBe('number');
       if (name === 'pale_edge_dark_share') expect(v.raw).toContain('half'); else expect(figures(v.raw), name).toContain(n);
     }
-  });
+  }, READS_MADE_DATA_MS);
   it('holds each front as the plan writes it: from, run and of', () => {
     for (const shape of ['cone', 'disk'] as const) {
       const from = proseNumber(`${shape}_front_from`), run = proseNumber(`${shape}_front_run`), of = proseNumber(`${shape}_front_of`);
@@ -86,7 +90,7 @@ describe('the paint of the danger marks', () => {
       expect(where[`${shape}_front_from`]!.line).toBe(where[`${shape}_front_of`]!.line);
     }
     expect(proseNumber('mark_fill_from_pct')).toBeLessThan(proseNumber('mark_fill_release_pct'));
-  });
+  }, READS_MADE_DATA_MS);
   it('holds the two colours of a neutral cue as the plan writes them', () => {
     for (const name of ['neutral_cue_outer_rgb', 'neutral_cue_inner_rgb'] as const) {
       expect(settings[name].kind as string, name).toBe('colour');
@@ -94,7 +98,7 @@ describe('the paint of the danger marks', () => {
       expect(prov[name]!.file).toBe('game-plan/GAME-PLAN-settings.md');
     }
     expect(settings.neutral_cue_outer_rgb.raw).not.toBe(settings.neutral_cue_inner_rgb.raw);
-  });
+  }, READS_MADE_DATA_MS);
   it('reads how marks that overlap are ordered and washed as the plan\'s words, each in the code marks of its own setting', () => {
     for (const name of ['mark_draw_order', 'mark_overlap_paint'] as SettingName[]) {
       const p = prov[name]! as (typeof prov)[string] & { wordInCodeMarks?: boolean }, word = settingWord(name);
@@ -108,5 +112,5 @@ describe('the paint of the danger marks', () => {
     // the wash's cap stands on the line of the wash's rule
     expect(prov.mark_overlap_wash_cap!.line).toBe(prov.mark_overlap_paint!.line);
     expect(Number.isInteger(settingNumber('mark_overlap_wash_cap'))).toBe(true);
-  });
+  }, READS_MADE_DATA_MS);
 });

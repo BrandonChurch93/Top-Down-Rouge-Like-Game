@@ -9,6 +9,7 @@ import { readReplayLines, recordCommand } from '../../bots/record';
 import { DoubleSim } from './doubles';
 import type { DoubleScript } from './doubles';
 import { LEVEL_ID, data, read } from './files';
+import { LOOP_MS } from './limits';
 
 const FOLDER = 'replays';
 const LENGTH = data.stepHz;
@@ -37,7 +38,7 @@ describe('the committed replays recorded again', () => {
       { file: 'one-none-seed-0.json', level: LEVEL_ID, rider: 'none', seed: 0, route: '', proves: 'a run that ends in a win plays again.' },
       { file: 'two-all-seed-1.json', level: LEVEL_ID, rider: 'all', seed: 1, route: 'death', proves: 'a defeat plays again.' },
     ]);
-  });
+  }, LOOP_MS);
 
   it('plays each line\'s run, writes its file and its line anew, and keeps the other words', () => {
     const { made, written } = io(`${HEAD}\n${FIRST}\n${SECOND}\n`);
@@ -70,7 +71,7 @@ describe('the committed replays recorded again', () => {
     // Recorded again from what it wrote, the README keeps one line of each kind.
     const again = recordCommand(FOLDER, api((seed) => (seed === 0 ? 'clear' : 'death')), io(readme).made, 'abd');
     expect(again.failures).toEqual([]);
-  });
+  }, LOOP_MS);
 
   it('fails, with the file written, when a run now ends another way than its line said', () => {
     const { made, written } = io(`${HEAD}\n${SECOND}\n`);
@@ -78,9 +79,9 @@ describe('the committed replays recorded again', () => {
     expect(result.failures.length).toBe(1);
     expect(result.failures[0]).toContain('now ends in clear where its line said death');
     expect(written.has(`${FOLDER}/two-all-seed-1.json`)).toBe(true);
-  });
+  }, LOOP_MS);
 
   it('refuses a README that names no replay', () => {
     expect(() => recordCommand(FOLDER, api(() => 'clear'), io(HEAD).made)).toThrow(/names no replay/);
-  });
+  }, LOOP_MS);
 });

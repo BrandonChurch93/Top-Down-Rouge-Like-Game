@@ -5,6 +5,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { buildModules, checkReplay, createSim, firstRideStart, STEER_GRID, ticksOf } from '../../../src/sim/index';
 import { TEST_SEED } from './doubles';
+import { rideLimit } from '../integration/limits';
+
+rideLimit();
 
 const readme = readFileSync(join(import.meta.dirname, '..', '..', '..', 'src', 'sim', 'loop', 'README.md'), 'utf8');
 

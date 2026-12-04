@@ -275,11 +275,26 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
   }
 
   /**
+   * The app's autopilot, where the Game has the call: while a file plays, the file's inputs are the only ones
+   * the rules get. Without it the app tells the rules of its own accord what a player's page tells them (the
+   * top strip's number at a change of bar, src/app/core.ts, step()), which no file recorded off the page holds,
+   * and the page parts from the file's checkpoints at that step (MEASURED Dec 4, 2026, on 43ae4af6, LA1.1,
+   * the rider all: one key of the state parts, view.base.hudTop; the report holds the step).
+   * PICK (src/contracts/game.ts names no call for the autopilot; the app's own Game has it, src/app/game.ts
+   * l.58, `playback`, and its own page turns it on for the address ?replay=, src/app/main.ts l.65): the call
+   * is asked where the Game has it, as setDiagnostic is, and a Game without it plays as before.
+   */
+  function autopilot(on: boolean): void {
+    (game as Game & { playback?: (on: boolean) => void }).playback?.(on);
+  }
+
+  /**
    * The replay's run at its start: the same start, seed and cap row, with every input waiting for its tick, under
    * the file's own build name (Game.startRun, Contract 3: the name is a part of the state hash, so the page meets
    * the file's checkpoints only under it).
    */
   function restart(file: ReplayFile): void {
+    autopilot(true);
     game.startRun(structuredClone(file.start), file.seed, file.capRow, file.buildCommit);
     game.queueInputs(file.inputs);
     const now = needRun();
@@ -401,6 +416,8 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
 
     startRun(start, seed, capRow, buildCommit) {
       loaded = null;
+      // A run started by hand is the Game's own again: its page speaks to the rules as a player's does.
+      autopilot(false);
       if (buildCommit === undefined) game.startRun(start, seed, capRow);
       else game.startRun(start, seed, capRow, buildCommit);
       return needRun();

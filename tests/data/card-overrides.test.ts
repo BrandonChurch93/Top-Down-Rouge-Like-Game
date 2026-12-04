@@ -8,6 +8,10 @@ import viewsProvenance from '../../src/data/provenance/views.json';
 const prov = (viewsProvenance as unknown as { cardOverrides: { file: string; line: number; how: string; where: string; pairs: Record<string, { file: string; line: number }> } }).cardOverrides;
 const held = settings as unknown as Record<string, { kind: string; value: unknown } | undefined>;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('what a boss card sets in place of its kit card', () => {
   const view = views.cardOverrides;
 
@@ -33,7 +37,7 @@ describe('what a boss card sets in place of its kit card', () => {
       expect((card.settings as string[]).includes(p.name), key).toBe(p.isSetting);
     }
     expect(cardOverride(view.pairs[view.order[0]!]!.body, view.pairs[view.order[0]!]!.kitCard, view.pairs[view.order[0]!]!.name + '_')).toBeNull();
-  });
+  }, READS_MADE_DATA_MS);
 
   it('leaves the setting the kit\'s: a pair in place of a setting holds another value than the setting, every other pair of a setting the same', () => {
     let inPlace = 0;
@@ -46,5 +50,5 @@ describe('what a boss card sets in place of its kit card', () => {
       if (!same) inPlace++;
     }
     expect(inPlace).toBeGreaterThan(0);
-  });
+  }, READS_MADE_DATA_MS);
 });
