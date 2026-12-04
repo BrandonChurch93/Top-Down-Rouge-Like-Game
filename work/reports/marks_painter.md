@@ -3,6 +3,40 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held.
 
+## MARKS PROOFS 19 for t38 (Dec 3, 2026, 10:42 to 11:56 PM MT): the whole run in the wait, the stills proved to differ
+
+The lead's mails: 10:42 PM MT ("the tip e4742e37 (pictures, MADE.txt, the report; no src, no tests) rides t38
+by itself: hand it in at the landing mail over the landed main"; Q1 and Q2: YES to both picks; the pair goes
+to Brandon with the words "do not match the approved FX6-3"); 11:29 PM MT (the whole run is made NOW on a
+scratch union with trial/t37, never pushed; at the landing mail the quick list and tsc on the landed merge);
+11:33 PM MT (a sheet that sets two states side by side is made by a script that proves the stills differ).
+
+THE WHOLE RUN IN THE WAIT. MEASURED 11:30 to 11:53 PM MT, niced (nice -n 15), on the scratch merge c263d33d
+(e4742e37 with trial/t37 8bfbdb14d115e61cd6af693e800b2eae98264f90; never pushed, deleted after):
+- `npm test` exit 0: 807 files passed of 807; 12,105 tests passed, 0 failed, 1 expected fail, 51 skipped,
+  9 todo; 1,379.52 s; tsc 0 (inside it). `npm run build` exit 0 (dist/ 3,485 files, 99,157,478 bytes).
+- the scratch differed from trial/t37 by 12 files, 68 lines added: the ten pictures, MADE.txt, this report.
+The commit after e4742e37 adds words to MADE.txt and to this report only (no picture, no src, no tests).
+
+THE STILLS DIFFER. MEASURED 11:36 PM MT on the stills the ten sheets were cut from (MADE.txt, last line,
+has every count). In short: before and now differ in 2,011,714 of 2,073,600 px; before, the mark's pixels
+reach to 1.5, 2.4, 3.0 and 7.5 px of the four corners of its own rectangle (square); now they stand 10.7,
+11.5, 12.7 and 16.1 px back (round). The three moments, the stand-in and the painted ground, the six steps
+of the release and the field pair each differ pair by pair; the four windows are four sizes. The first live
+step 38284 has 11 px of the dark edge colour where 38285 has 5,653 (the pale rim is there); the dark edge
+begins at x 603, 650, 781, 1032 at steps 38285, 38298, 38313, 38341 (the lane is cleared behind).
+The script is by hand (out/work/marks-19/differ.py), NOT in the repo: a tool under src/world/marks/dev/
+would be code on a tip the lead listed as holding none. MY PICK: it comes in with the marks' next rev of
+code as dev/differ.py, with that rev's whole run; until then every sheet of mine is measured with it by hand.
+
+A THING I DID NOT DO, said as it was: at 11:37 PM MT I meant to stop that whole run to start it again with
+the script in the tree, and typed a stop by the commands' names. It was refused before anything ran: a stop
+by name could have ended another agent's run on a shared machine. Nothing was stopped; the run went on to
+its end and is the one counted above. A run of mine is stopped by its own number only, or left to end.
+
+NOT DONE: the quick list and tsc on the landed merge (owed at the landing mail); the hand-in of this tip.
+PICKS of this rev: 0 new (25 in all). Takes: 0 made, 0 kept (code part). Start 2:32 AM MT.
+
 ## MARKS 19 HANDED IN (Dec 3, 2026, 9:56 to 10:38 PM MT): the landed main 36e6bd11 merged, one whole run, the proofs owed
 
 The lead's mail of 9:56 PM MT (T36 landed, main 36e6bd11; "merge the landed main ... say in one line where
