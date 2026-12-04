@@ -122,3 +122,46 @@ export function denseCone(cx: number, cy: number): { x: number; y: number; rInne
   const halfAngle = (enemyAttackNumber(SMALLEST, 'cone_deg') * Math.PI) / 180 / 2;
   return { x: cx, y: cy + reach / 2, rInner: 0, rOuter: reach, dir: -Math.PI / 2, halfAngle };
 }
+
+// A THIN PACK ON A MARK, for the cure's sheet (the lead's order of Dec 4, 2026, 3:55 PM MT: "a thin pack,
+// three to five bodies on a mark, where the line crosses bodies that hide little").
+//
+// PICKS, all the sheet's own and none a number of the game (the order names a count of three to five and
+// no layout): four Gargoyle Hounds on each of the pair page's two marks (the ring and the lane above), each
+// body's place ON the mark's outer line AS PAINTED (the card's own line grown by `mark_paint_outset_L`, by
+// its name: GAME-PLAN-settings.md section 3), so that the line laid again crosses every one of them: about
+// the ring at even bearings from the first, along the lane on its two long sides by turns, at even steps
+// between its ends. To undo: any other layout; what the sheet says it measures on the stills.
+export const THIN = {
+  /** Bodies on each mark: of the lead's three to five. */
+  bodies: 4,
+  /** The first body's bearing about the ring, in turns: an eighth, so that none stands straight above or beside. */
+  first: 1 / 8,
+} as const;
+
+/** The places of the thin pack's bodies on the ring or on the lane about (cx, cy). */
+export function thinPlaces(mark: 'ring' | 'lane', cx: number, cy: number, r: number = packRadius()): { x: number; y: number }[] {
+  const out: { x: number; y: number }[] = [];
+  const grown = settingNumber('mark_paint_outset_L');
+  if (mark === 'ring') {
+    const ring = packRing(cx, cy, r);
+    for (let i = 0; i < THIN.bodies; i++) {
+      const a = (THIN.first + i / THIN.bodies) * Math.PI * 2;
+      out.push({ x: ring.x + Math.cos(a) * (ring.rOuter + grown), y: ring.y + Math.sin(a) * (ring.rOuter + grown) });
+    }
+    return out;
+  }
+  const lane = packLane(cx, cy, r);
+  const dx = lane.x1 - lane.x0;
+  const dy = lane.y1 - lane.y0;
+  const long = Math.hypot(dx, dy);
+  // The lane's way and the way across it, each of length one.
+  const ux = dx / long;
+  const uy = dy / long;
+  for (let i = 0; i < THIN.bodies; i++) {
+    const along = (i + 1) / (THIN.bodies + 1) * long;
+    const side = i % 2 === 0 ? 1 : -1;
+    out.push({ x: lane.x0 + ux * along - uy * (lane.r + grown) * side, y: lane.y0 + uy * along + ux * (lane.r + grown) * side });
+  }
+  return out;
+}

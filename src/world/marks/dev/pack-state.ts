@@ -6,7 +6,7 @@ import { levels, settingNumber } from '../../../data/index';
 import { addEnemy, addHazard, makeFixture, parseLevelId, viewOf } from '../../../sim/contract/index';
 import type { DamageClass, Enemy, Shape, State } from '../../../sim/contract/index';
 import { landCodeOf } from '../../../scenes/level/lands';
-import { PACK, denseCone, densePlaces, packLane, packPlaces, packRing } from './pack-places';
+import { PACK, denseCone, densePlaces, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
 import type { CapName } from './pack-places';
 
 /**
@@ -49,9 +49,10 @@ export interface Asked {
   marks: 'none' | 'tell' | 'live';
   /**
    * What is laid: the two packs of twelve with a ring and a lane (the default), or the densest pack the
-   * cap allows over the land's smallest mark (BUILD-57, 7 (a); pack-places.ts), with the cap's name.
+   * cap allows over the land's smallest mark (BUILD-57, 7 (a); pack-places.ts), with the cap's name, or
+   * the ring and the lane with a thin pack on each, its bodies on the mark's line (the cure's sheet).
    */
-  lay?: 'pair' | 'dense';
+  lay?: 'pair' | 'dense' | 'thin';
   cap?: CapName;
 }
 
@@ -92,8 +93,13 @@ export function packState(asked: Asked, aspect: number): PackState {
     lay({ kind: 'ring', ...packRing(at[0]!.x, at[0]!.y) }, 'Heavy', 'pack ring');
     lay({ kind: 'capsule', ...packLane(at[1]!.x, at[1]!.y) }, 'Hit', 'pack lane');
     if (asked.pack !== 'none') {
-      for (const c of at) {
-        for (const p of packPlaces(c.x, c.y)) hold(placeHound(state, p.x, p.y));
+      if (asked.lay === 'thin') {
+        for (const p of thinPlaces('ring', at[0]!.x, at[0]!.y)) hold(placeHound(state, p.x, p.y));
+        for (const p of thinPlaces('lane', at[1]!.x, at[1]!.y)) hold(placeHound(state, p.x, p.y));
+      } else {
+        for (const c of at) {
+          for (const p of packPlaces(c.x, c.y)) hold(placeHound(state, p.x, p.y));
+        }
       }
     }
   }

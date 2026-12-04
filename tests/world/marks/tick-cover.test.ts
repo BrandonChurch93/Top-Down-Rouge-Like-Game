@@ -8,9 +8,10 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { SceneModel } from '../../../src/scenes/level/model';
+import type { State } from '../../../src/sim/contract/index';
 import type { PackJson } from '../../../src/world/sheets/pack';
 import type { Mask } from '../../../src/world/marks/dev/cover';
-import { packState } from '../../../src/world/marks/dev/pack-state';
+import { packState, placeBoar } from '../../../src/world/marks/dev/pack-state';
 import type { Asked } from '../../../src/world/marks/dev/pack-state';
 import { standBodies, tickCover } from '../../../src/world/marks/dev/tick-cover';
 import { READ_LIMIT_MS } from './limits';
@@ -25,8 +26,9 @@ const POINT_L = 1 / 80;
 const CLEAR: Mask = { w: 1, h: 1, bits: Uint8Array.from([0]) };
 
 /** The picture of the page's still: its state after the page's own two ticks, read between two ticks. */
-function read(asked: Asked, masks: (frame: string) => Mask | null) {
+function read(asked: Asked, masks: (frame: string) => Mask | null, more?: (state: State) => void) {
   const { state, tick } = packState(asked, WIDE);
+  more?.(state);
   const model = new SceneModel();
   model.reset();
   state.clock.tick = 0;
@@ -76,5 +78,41 @@ describe('a tick as the rides\' measure reads it', () => {
     const got = read({ land: 'LA1', pack: 'free', marks: 'none', lay: 'dense', cap: 'cap_computer' }, () => null);
     expect(got.marks).toHaveLength(0);
     expect(got.bodies).toBe(settingNumber('cap_computer'));
+  });
+});
+
+// Whose body lies on a mark (the question of Dec 4, 2026, 3:52 PM MT: how much of a lane's cover is its own
+// runner): a mark's cover with its owner's own pictures left out, beside the cover of all.
+describe('a mark\'s cover with its own body left out', () => {
+  const BARE: Asked = { land: 'LA1', pack: 'none', marks: 'tell', lay: 'dense', cap: 'cap_computer' };
+  /** One Boar Raider in the middle of the cone's reach; `owns`: the mark is its own. */
+  const one = (owns: boolean) => (state: State): void => {
+    const h = state.hazards[0]!;
+    if (h.shape.kind !== 'sector') throw new Error('the dense page lays a sector');
+    const half = h.shape.rOuter / 2;
+    const boar = placeBoar(state, h.shape.x + Math.cos(h.shape.dir) * half, h.shape.y + Math.sin(h.shape.dir) * half);
+    if (owns) h.ownerId = boar.id;
+  };
+  it('a body that is not the mark\'s owner covers it for both counts', () => {
+    const m = read(BARE, () => null, one(false)).marks[0]!;
+    expect(m.seen.covered).toBeGreaterThan(0);
+    expect(m.owner).toBe(false);
+    expect(m.others).toEqual(m.seen);
+  });
+  it('the mark\'s own body covers it for all and not for the others', () => {
+    const m = read(BARE, () => null, one(true)).marks[0]!;
+    expect(m.seen.covered).toBeGreaterThan(0);
+    expect(m.owner).toBe(true);
+    expect(m.others.places).toBe(m.seen.places);
+    expect(m.others.covered).toBe(0);
+    expect(m.others.boxed).toBe(0);
+  });
+  it('in the densest pack, with one body of it the mark\'s owner, the others cover no more than all do', () => {
+    const got = read({ ...BARE, pack: 'free' }, () => null, (state) => { state.hazards[0]!.ownerId = state.enemies[0]!.id; });
+    const m = got.marks[0]!;
+    expect(m.owner).toBe(true);
+    expect(m.others.places).toBe(m.seen.places);
+    expect(m.others.covered).toBeLessThanOrEqual(m.seen.covered);
+    expect(m.others.covered).toBeGreaterThan(0);
   });
 });

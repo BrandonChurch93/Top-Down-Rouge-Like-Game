@@ -18,6 +18,10 @@
 // `--unproved` plays a ride the rules refuse: its stored inputs on this tree, which is no longer the ride
 // that was stored (the bodies and the marks go another way from the first tick the data differ in), and
 // every line of it says so. For a trial of the tool; no number of it is the stored rides'.
+// WHOSE BODY: a mark the rules give to a body (Hazard.ownerId, an enemy's) is counted a second time with
+// that body's own pictures left out (dev/tick-cover.ts, `others`): what the OTHER bodies cover. A runner
+// on its own lane hides its own strike; this says how much of the cover is that. A mark whose owner is
+// not among the bodies listed (a boss's, a dead body's) has the one count for both.
 // A hazard's row says its phase: `live` is the strike (what the lead's words ask), `tell` the warning
 // before it; both are counted, each by itself.
 //
@@ -92,9 +96,11 @@ function said(list, what) {
   if (list.length === 0) return `no ${what}`;
   const worst = list.reduce((p, q) => (q.share > p.share ? q : p));
   const over = (key, least) => list.filter((t) => t[key] > least).length;
-  return `${list.length} ${what}; under the bodies' opaque pixels: median ${pct(median(list.map((t) => t.share)))}, the worst ${pct(worst.share)} (tick ${worst.tick}, ${worst.places} places), `
+  return `${list.length} ${what}; under the bodies' opaque pixels: median ${pct(median(list.map((t) => t.share)))}, the worst ${pct(worst.share)} (tick ${worst.tick}, the replay's step ${worst.step}, ${worst.places} places), `
     + `more than half on ${over('share', HALF)} of ${list.length}, more than nine tenths on ${over('share', NINE_TENTHS)} of ${list.length}; `
-    + `inside the bodies' drawn boxes: median ${pct(median(list.map((t) => t.boxed)))}, more than half on ${over('boxed', HALF)}, more than nine tenths on ${over('boxed', NINE_TENTHS)}`;
+    + `inside the bodies' drawn boxes: median ${pct(median(list.map((t) => t.boxed)))}, more than half on ${over('boxed', HALF)}, more than nine tenths on ${over('boxed', NINE_TENTHS)}; `
+    + `THE MARK'S OWN BODY LEFT OUT (it is among the bodies on ${list.filter((t) => t.owned > 0).length} of ${list.length}), under the others' opaque pixels: median ${pct(median(list.map((t) => t.others)))}, `
+    + `the worst ${pct(list.reduce((p, q) => (q.others > p.others ? q : p)).others)}, more than half on ${over('others', HALF)}, more than nine tenths on ${over('others', NINE_TENTHS)}`;
 }
 
 const rules = await openRules();
@@ -189,10 +195,11 @@ try {
           if (places < LEAST) { few[phase]++; continue; }
           const covered = marks.reduce((n, m) => n + m.seen.covered, 0);
           const boxed = marks.reduce((n, m) => n + m.seen.boxed, 0);
-          ticks[phase].push({ tick: state.clock.tick, places, share: covered / places, boxed: boxed / places, marks: marks.length, bodies: got.bodies });
+          const others = marks.reduce((n, m) => n + m.others.covered, 0);
+          ticks[phase].push({ tick: state.clock.tick, step: s, places, share: covered / places, boxed: boxed / places, others: others / places, owned: marks.filter((m) => m.owner).length, marks: marks.length, bodies: got.bodies });
           for (const m of marks) {
             if (m.seen.places < LEAST || m.seen.places < MOSTLY * m.whole) continue;
-            const row = { tick: state.clock.tick, places: m.seen.places, share: m.seen.covered / m.seen.places, boxed: m.seen.boxed / m.seen.places };
+            const row = { tick: state.clock.tick, step: s, places: m.seen.places, share: m.seen.covered / m.seen.places, boxed: m.seen.boxed / m.seen.places, others: m.others.covered / m.seen.places, owned: m.owner ? 1 : 0 };
             each[phase].push(row);
             const h = state.hazards.find((x) => x.id === m.id);
             const key = `${h ? `${h.owner} ${h.attack}` : 'unknown'} (${m.look}${m.mark ? `, ${m.mark}` : ''}) ${phase}`;
@@ -209,7 +216,7 @@ try {
       console.log(`  THE TELL, mark by mark: ${said(each.tell, 'marks on a tick')}`);
       const attacks = [...byAttack.entries()].sort((p, q) => q[1].length - p[1].length);
       for (const [key, list] of attacks) console.log(`    ${key}: ${said(list, 'marks on a tick')}`);
-      out.push({ ride: name, unproved: unproved !== '', window: w.name, capRow: replay.capRow, from, to, steps: replay.steps, step, ticks, attacks: attacks.map(([key, list]) => ({ key, n: list.length, median: median(list.map((t) => t.share)), worst: Math.max(...list.map((t) => t.share)) })) });
+      out.push({ ride: name, unproved: unproved !== '', window: w.name, capRow: replay.capRow, from, to, steps: replay.steps, step, ticks, attacks: attacks.map(([key, list]) => ({ key, rows: list })) });
     }
     if (typeof a.out === 'string') {
       fs.mkdirSync(path.dirname(at(a.out)), { recursive: true });

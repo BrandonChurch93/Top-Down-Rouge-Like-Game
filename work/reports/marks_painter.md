@@ -3,6 +3,67 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## MARKS ICE 7 (in work; NOT a hand-in yet): whose body covers a mark, and the cure's line for a SHEET (Dec 4, 2026, 3:53 PM MT on)
+
+The lead's mail of 3:55 PM MT: ICE 6 (525e4ae0) TAKEN for the round after; "One column more, a mark's owner
+told from the other bodies; your next rev"; "THE CURE ... NOT built yet. A SHEET first, nothing built".
+No file of the game is changed by this section: all of it lies under `src/world/marks/dev/` and the tests.
+
+### The column: a mark's own body told from the others
+- RED FIRST, MEASURED 3:53 PM MT: `tests/world/marks/tick-cover.test.ts`, 1 file, 3 failed, 6 passed
+  ("expected undefined to be false", "... to be true"); with the code 9 passed.
+- `dev/tick-cover.ts`: a mark's cover carries `owner` (the body the rules name by Hazard.ownerId is among
+  the bodies listed; only for a hazard whose owner is `enemies`) and `others` (the same count with that
+  body's own pictures and stand-in discs left out). A BOSS'S MARK HAS NO OWNER HERE: its number counts the
+  boss's own body with the rest ("it is among the bodies on 0 of N" in every boss's line).
+- `dev/rides-cover.mjs`: every line says the count with the own body left out; the worst tick is named with
+  the replay's step too (a step in which the world stood shows the tick before it, so a tick is no step).
+
+MEASURED 3:55 to 4:07 PM MT on the tree of this commit before the step was added to the lines (the nine
+stored rides of trial/t41 19c2c122, data set e4a6165a4453, none refused; alpha 128; lattice 0.04 L; four
+runs side by side, niced, no whole run beside them). The numbers of ICE 6 came out the same to the tick.
+
+| what | ticks | all bodies: median | over half | over 9/10 | worst | own body left out: median | over half | over 9/10 | worst |
+|---|---|---|---|---|---|---|---|---|---|
+| THE STRIKE, all nine | 6,485 | 11.9% | 457 (7.0%) | 16 | 94.3% (judged 20261202 wide, tick 37845) | 9.7% | 180 (2.8%) | 0 | 81.9% (same ride, tick 32977) |
+| THE TELL, all nine | 22,241 | 6.2% | 242 (1.1%) | 0 | 65.9% (same ride, tick 37844) | 5.8% | 46 (0.2%) | 0 | 59.8% (same ride, tick 17460) |
+| Crossing Pair's lane, live | 608 | 57.1% | 368 | 16 | 94.3% | 26.4% | 147 | 0 | 81.9% |
+| Crossing Pair's lane, tell | 2,015 | 24.1% | 139 | 0 | 65.9% | 8.1% | 20 | 0 | 56.2% |
+| Heavy Cleave, live | 1,317 | 22.2% | 89 | 0 | 64.3% | 16.5% | 33 | 0 | 59.7% |
+| Heavy Cleave, tell | 7,695 | 16.0% | 103 | 0 | 64.6% | 10.4% | 26 | 0 | 59.8% |
+| Raking Pair's cone, tell | 8 | 22.5% | 0 | 0 | 22.7% | 0.0% | 0 | 0 | 0.0% |
+
+The mark's own body is among the bodies on 1,925 of the 6,485 strike ticks and 9,718 of the 22,241 tell
+ticks. Read plainly: about three in five of the strike ticks over half (277 of 457) and four in five of the
+tell ticks over half (196 of 242) are over half only with the mark's own maker counted; every tick over
+nine tenths is; the Raking Pair's cone is covered by its own Boar Raider and by nothing else. With the own
+body left out a tick over half is still only the Crossing Pair's lane or the Heavy Cleave.
+By ride, strike ticks over half, all bodies then own left out: judged 20261202 wide 153, 80; replays
+none-seed-0 89, 38; judged 20261202 phone-upright 76, 30; phone-sideways 72, 26; iPad 58, 6; judged
+20261203 phone-upright 6, 0; judged 20261203 wide 3, 0; none-seed-3 0, 0; all-seed-0 0, 0.
+UNKNOWN: how much of a boss's mark its own boss covers (not split); the same split at alpha 250.
+
+### The cure's line, for the sheet alone (nothing of the game changed)
+- RED FIRST, MEASURED 3:58 PM MT: `tests/world/marks/rim.test.ts`, 1 file failed ("Cannot find module
+  '../../../src/world/marks/dev/rim'"); with the code 10 passed.
+- `dev/rim.ts`: a danger mark's rim laid a second time, part for part what the mark's painter lays last
+  (held by the test on six marks): `pale`, the pale inner edge alone, and `whole`, the dark outer edge
+  and the pale inner edge. PICK (the order says "at most two widths" and names none; GAME-PLAN-settings.md
+  section 3 names the two edges and no third): the two lines are the mark's own two, no new number.
+- `dev/rim-over.ts`: on a dev page the row `hazard` is painted as built and kept, and the knight's painter
+  first lays the kept rims, then the knight. The line lies above every body, its status marks, the health
+  marks and a take's rings, and under the knight and what is listed after him. PICK (the order says "above
+  the bodies" and names no place among what lies over them): right under the knight. Not on the sheet: the
+  danger marks of the row `warning`, a holed mark, a circle that is a shot.
+- `dev/install-rim.ts`, `dev/still.mjs --rim pale|whole`: the same over a stored ride's still.
+- `dev/pack.ts`, `dev/pack-still.mjs --lines pale,whole`: the same on the pack's page; a still that asks
+  the line must count one rim a mark laid over the bodies and a still as built none, or the run fails.
+- `dev/pack-places.ts`, `dev/pack-state.ts`: `lay: 'thin'`, four Gargoyle Hounds on the ring and four on
+  the lane, each body's place on the mark's outer line as painted (PICK: the order names three to five and
+  no layout).
+MEASURED 4:08 PM MT: `npx tsc --noEmit` no line; `npx vitest run tests/world/marks
+tests/scenes/level/standins.test.ts` 19 files, 19 passed, 799 passed, 0 failed. No whole run on this tree.
+
 ## MARKS ICE 6: the share of a hurting mark under the bodies in the stored rides, on trial/t41's head (Dec 4, 2026, 2:39 to 3:52 PM MT). HANDED IN: the commit of this report over b2cc36cf1903180f0952033f493eed08f2fc3883 (the measured code)
 
 The landing mail came 2:39 PM MT (main a5415529); the lead's mail of 2:56 PM MT named this round's head,
