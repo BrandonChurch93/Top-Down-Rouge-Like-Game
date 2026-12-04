@@ -65,6 +65,16 @@ function noEvents(bed: Bed): void {
   const never = bed.sim.data.level(bed.state.meta.start.level).lengthS;
   for (const k of Object.keys(own.next)) own.next[k] = never + never;
 }
+/** The events said not held on a bed so far (the contract's eventNotHeld), counted by the key of the director's own book; none = undefined. */
+function saidNotHeld(bed: Bed): Record<string, number> | undefined {
+  let out: Record<string, number> | undefined;
+  for (const e of bed.events) {
+    if (e.type !== 'eventNotHeld') continue;
+    out ??= {};
+    out[notHeldKey(e.kind, e.why)] = (out[notHeldKey(e.kind, e.why)] ?? 0) + 1;
+  }
+  return out;
+}
 const spawned = (bed: Bed, from = 0): number => bed.events.slice(from).filter((e) => e.type === 'enemySpawned').length;
 const second = (bed: Bed): number => bed.sim.data.stepHz;
 
@@ -209,13 +219,16 @@ describe('the walls\' seam: an arrival with no legal place defers', () => {
     bed.state.clock.wave = bed.sim.ctx.ticks(times[0]!) - second(bed);
     bed.steps(second(bed) - 1);
     expect(own.notHeld?.[key]).toBeUndefined();
+    expect(saidNotHeld(bed)?.[key]).toBeUndefined();
     bed.steps(1 + 1);
     expect(own.notHeld?.[key]).toBe(1);
+    expect(saidNotHeld(bed)?.[key]).toBe(1);
     bed.steps(second(bed));
     // And once for the level: his second time counts nothing more.
     bed.state.clock.wave = bed.sim.ctx.ticks(times[1]!);
     bed.steps(second(bed));
     expect(own.notHeld).toEqual({ [key]: 1 });
+    expect(saidNotHeld(bed)).toEqual({ [key]: 1 });
     expect(runners()).toEqual([]);
     expect(own.gold?.sent ?? 0).toBe(0);
     expect(said()).toBe(0);
@@ -239,6 +252,7 @@ describe('the walls\' seam: an arrival with no legal place defers', () => {
     bed.steps(second(bed));
     expect(ownOf(bed.state).gold?.sent).toBe(1);
     expect(ownOf(bed.state).notHeld).toBeUndefined();
+    expect(saidNotHeld(bed)).toBeUndefined();
   });
 
   it('the level of his lesson is the first, from his first meeting, whose map lays no wall, in each of his lands', () => {
@@ -653,6 +667,7 @@ describe('the walls\' seam: an event on a level with walls', () => {
       expect(own.next[kind]).toBe(due);
       expect(own.noPlace).toEqual([kind]);
       expect(own.notHeld).toBeUndefined();
+      expect(saidNotHeld(bed)).toBeUndefined();
       open(bed);
       bed.steps(1);
       expect(said()).toBe(1);
@@ -660,6 +675,7 @@ describe('the walls\' seam: an event on a level with walls', () => {
       expect(own.next[kind]).toBeGreaterThan(due);
       expect(own.noPlace).toBeUndefined();
       expect(own.notHeld).toBeUndefined();
+      expect(saidNotHeld(bed)).toBeUndefined();
     });
 
     it(`${kind}: its window closes when it would next fall due: it is counted not held once, nothing is said, and the next window opens with its clock one turn on`, () => {
@@ -670,9 +686,11 @@ describe('the walls\' seam: an event on a level with walls', () => {
       bed.steps(second(bed));
       expect(own.next[kind]).toBe(due);
       expect(own.notHeld).toBeUndefined();
+      expect(saidNotHeld(bed)).toBeUndefined();
       bed.steps(second(bed) + 1);
       expect(own.next[kind]).toBe(due + every);
       expect(own.notHeld).toEqual({ [key]: 1 });
+      expect(saidNotHeld(bed)).toEqual({ [key]: 1 });
       expect(said()).toBe(0);
       expect(own.pending).toEqual([]);
       // The next window is asked from its first tick, and closes in its turn.
@@ -680,12 +698,14 @@ describe('the walls\' seam: an event on a level with walls', () => {
       own.next[kind] = bed.state.clock.wave / bed.sim.data.stepHz - every + 1;
       bed.steps(second(bed) + 1);
       expect(own.notHeld).toEqual({ [key]: 1 + 1 });
+      expect(saidNotHeld(bed)).toEqual({ [key]: 1 + 1 });
       expect(said()).toBe(0);
       // A place opens: the event of the window that runs is told, and no window before it is told after it.
       open(bed);
       bed.steps(1);
       expect(said()).toBe(1);
       expect(own.notHeld).toEqual({ [key]: 1 + 1 });
+      expect(saidNotHeld(bed)).toEqual({ [key]: 1 + 1 });
     });
 
     it(`${kind}: an event that waits for another event's gap on an Open Field has a place: its window does not close and nothing is counted`, () => {
@@ -699,6 +719,7 @@ describe('the walls\' seam: an event on a level with walls', () => {
       expect(own.pending.map((p) => p.kind)).toEqual([kind]);
       expect(own.next[kind]).toBe(due + every);
       expect(own.notHeld).toBeUndefined();
+      expect(saidNotHeld(bed)).toBeUndefined();
       expect(own.noPlace).toBeUndefined();
     });
   }
@@ -725,6 +746,7 @@ describe('the walls\' seam: an event on a level with walls', () => {
     bed.steps(second(bed));
     expect(own.next['stampede']).toBe(due + every);
     expect(own.notHeld).toEqual({ [notHeldKey('stampede', 'noPlace')]: 1 });
+    expect(saidNotHeld(bed)).toEqual({ [notHeldKey('stampede', 'noPlace')]: 1 });
     expect(said()).toBe(0);
     expect(flock()).toBe(0);
     // The draws of the window that closed are gone: the size written above is not the next window's.

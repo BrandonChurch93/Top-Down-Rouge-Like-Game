@@ -43,7 +43,7 @@ interface Ride {
   /** Bodies past a wall on the tick they went (never came in). */
   shutOut: Set<number>;
   kinds: Set<string>;
-  /** The events said (eventStarted), by kind; the events not held, by kind and why (the director's count); the gold runners born. */
+  /** The events said (eventStarted), by kind; the events not held, by kind and why (eventNotHeld); the gold runners born. */
   started: Record<string, number>;
   notHeld: Record<string, number>;
   runners: number;
@@ -60,9 +60,9 @@ function watch(first: State): { got: Ride; after(state: State, events: readonly 
       got.steps += 1;
       got.waveS = state.clock.wave / data.stepHz;
       const b = state.field.bounds;
-      got.notHeld = { ...((state.director.own as { notHeld?: Record<string, number> }).notHeld ?? {}) };
       for (const ev of events) {
         if (ev.type === 'eventStarted') got.started[ev.kind] = (got.started[ev.kind] ?? 0) + 1;
+        if (ev.type === 'eventNotHeld') got.notHeld[notHeldKey(ev.kind, ev.why)] = (got.notHeld[notHeldKey(ev.kind, ev.why)] ?? 0) + 1;
         if (ev.type !== 'enemySpawned') continue;
         if (ev.body === runner) got.runners += 1;
         const e = state.enemies.find((x) => x.id === ev.id);
