@@ -1,0 +1,81 @@
+{
+ "tree": "TREE: 8586b80fdfdc33fc64a6b29f2ca318e898abc43a, with 1 uncommitted file(s) of src/ or assets-src/",
+ "replay": "out/work/bots/LA1.1/none/seed-0.json",
+ "step": 18700,
+ "tick": 18440,
+ "pxPerL": 64.91815476190476,
+ "with": {
+  "file": "out/work/giants/land2/fight0-wide-rules.png",
+  "sha256": "16238c8840c333735476253b8aa306ba17dec4343feeb3474fdfc082b095dadc"
+ },
+ "without": {
+  "file": "out/work/giants/land2-none/fight0-wide-rules.png",
+  "sha256": "de7437f91ca10080b2c63d82fecbb3d0e2bc4b3feb45f5f824a40dbdbc02654e"
+ },
+ "beside": "enemy_la2_giant_briar_thrall:-2.6:0:rest,enemy_la2_giant_dire_wolf:2.9:0:rest,enemy_la2_giant_barkskin_treant:-5.2:0:rest,enemy_la2_giant_briar_thrall:-2.6:2.5:tell,enemy_la2_giant_dire_wolf:2.9:2.5:tell,enemy_la2_giant_barkskin_treant:-5.2:2.5:tell",
+ "cells": [
+  {
+   "word": "Giant Briar Thrall, stands (rest)",
+   "box": [
+    685,
+    530,
+    853,
+    722
+   ],
+   "differPx": 8603
+  },
+  {
+   "word": "Giant Dire Wolf, stands (rest)",
+   "box": [
+    1042,
+    530,
+    1210,
+    722
+   ],
+   "differPx": 7851
+  },
+  {
+   "word": "Giant Barkskin Treant, stands (rest)",
+   "box": [
+    516,
+    530,
+    684,
+    722
+   ],
+   "differPx": 11073
+  },
+  {
+   "word": "Giant Briar Thrall, the tell of its first attack",
+   "box": [
+    685,
+    692,
+    853,
+    884
+   ],
+   "differPx": 10084
+  },
+  {
+   "word": "Giant Dire Wolf, the tell of its first attack",
+   "box": [
+    1042,
+    692,
+    1210,
+    884
+   ],
+   "differPx": 8269
+  },
+  {
+   "word": "Giant Barkskin Treant, the tell of its first attack",
+   "box": [
+    516,
+    692,
+    684,
+    884
+   ],
+   "differPx": 12200
+  }
+ ],
+ "differOutsidePx": 0,
+ "sheet": "Dusk Knight - Work In Progress - Land 2 giants drawn by the game beside the Giant Boar Raider on land 1's floor, 100 percent and 200 - 1418x1566.jpg",
+ "bytes": 795963
+}

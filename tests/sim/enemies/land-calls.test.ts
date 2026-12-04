@@ -484,6 +484,39 @@ describe('A land rule\'s step and its start before the body\'s own (LandRule.ste
     expect(placeOf(e)).not.toBeUndefined();
   });
 
+  // The lead's ruling of Dec 4, 2026, 6:12 AM MT (the mapper's rows O1029 and O1099; Fae Glamour, a
+  // Will-o'-Wisp whose copy's point is out of its card's range): "the carrier goes on approaching until the
+  // point is in range". The land rules' ask of 6:36 AM MT: in its band the body goes on at its pursuit
+  // toward the rider, not at its strafe, until the rule steps or lets go.
+  it('a Skirmisher in its band while a rule waits for a place: it goes on toward the rider at its pursuit and does not strafe; nearer than its band it backs away as ever', () => {
+    const bed = makeBed();
+    const e = put(bed, 'LA1', 'Brigand Crossbowman', 'regular', mid(BOLT));
+    let asks = 0;
+    rule({ start: (_s, _c, _h, b) => { if (b.id === e.id) asks += 1; return b.id === e.id; } });
+    until(bed, () => asks > 0);
+    const rider = bed.state.rider.pos;
+    const gap = (): number => Math.sqrt((e.pos.x - rider.x) * (e.pos.x - rider.x) + (e.pos.y - rider.y) * (e.pos.y - rider.y));
+    const line = toward(rider, e.pos);
+    const from = num(BOLT, 'rangeFrom_L');
+    expect(gap()).toBeGreaterThan(from);
+    let steps = 0;
+    // In the band: nearer on every tick, along its own line to the rider (a strafe goes across it).
+    while (gap() >= from) {
+      const was = gap();
+      bed.step();
+      steps += 1;
+      expect(gap()).toBeLessThan(was);
+      near(toward(rider, e.pos), line);
+      expect([e.ai['st'], placeOf(e), e.contact]).toEqual(['move', undefined, true]);
+    }
+    expect(steps).toBeGreaterThan(1);
+    // Nearer than the band: "retreat at Run directly away" (l.238), the rule waiting or not.
+    const was = gap();
+    bed.step();
+    expect(gap()).toBeGreaterThan(was);
+    near(toward(rider, e.pos), line);
+  });
+
   it.each(CARRIERS)('$name: a step begun where the body\'s own card or its own move would run: nothing of its own on that tick', (c) => {
     const bed = makeBed();
     // A Skirmisher nearer than its band (it would back away); a Flanker and a Splitter where their cards begin.

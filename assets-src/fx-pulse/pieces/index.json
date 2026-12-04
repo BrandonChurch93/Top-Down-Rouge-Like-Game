@@ -1,0 +1,71 @@
+{
+  "take": "original/t1_pulse.png",
+  "sha256": "499a18d7befb0ea648c5aa9142d9ba9d93dd6209edc4996fed5e03a57b4d9afa",
+  "shares": {
+    "steel": 0.5,
+    "feather": 0.03,
+    "gap": 0.3,
+    "band": 0.24,
+    "soft": 0.04
+  },
+  "crescents": 4,
+  "canvas": 916,
+  "anchor": [
+    458.0,
+    458.0
+  ],
+  "radiusPx": 440.5,
+  "radiusSetting": "mutation_steel_ironclad",
+  "radiusAt": 1,
+  "radiusL": 1.75,
+  "pieces": {
+    "crescent-1": {
+      "file": "pieces/crescent-1.png",
+      "box": [
+        655,
+        458,
+        910,
+        861
+      ],
+      "painted": 34474,
+      "farthestPx": 452.6
+    },
+    "crescent-2": {
+      "file": "pieces/crescent-2.png",
+      "box": [
+        55,
+        655,
+        458,
+        911
+      ],
+      "painted": 37669,
+      "farthestPx": 452.6
+    },
+    "crescent-3": {
+      "file": "pieces/crescent-3.png",
+      "box": [
+        6,
+        56,
+        261,
+        459
+      ],
+      "painted": 35219,
+      "farthestPx": 452.23
+    },
+    "crescent-4": {
+      "file": "pieces/crescent-4.png",
+      "box": [
+        458,
+        6,
+        860,
+        262
+      ],
+      "painted": 35652,
+      "farthestPx": 452.08
+    }
+  },
+  "blueOverRed": {
+    "take": 58.52,
+    "pieces": 29.26
+  }
+}

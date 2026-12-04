@@ -535,8 +535,10 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       expect(asks.get(name)?.screens, name).toEqual(['defeat']);
       expect(row.asked_by, name).toEqual(['defeat']);
       expect(row.kind, name).toBe('piece');
-      // Defeat stands over a run: the picture is held as the part will be when the layout names it, not as a menu's.
-      expect((row as { hold?: string }).hold, name).toBe('run');
+      // Defeat stands over a land when its ride is over (KIT 26, the lead's order of Dec 4, 2026, 12:57 PM MT): the picture is
+      // let go at a land's load and awaited back before Defeat shows, held as the part will be when the layout names it, not as a menu's.
+      expect((row as { hold?: string }).hold, name).toBe(HOLDS[1]);
+      expect(HOLDS[1], name).toBe('over');
       // A working picture: neither the bind nor the register calls it anything but not approved.
       expect(b.status, name).toBe('not approved');
       expect(row.status, name).toBe('not approved');
