@@ -3175,7 +3175,7 @@
       },
       "DROP": {
         "deep_L": 0.5,
-        "alpha": 0.86,
+        "alpha": 0.74,
         "power": 1.6,
         "beyond_L": 0.62
       },
@@ -3184,19 +3184,21 @@
           0.25,
           0.75
         ],
-        "wide_L": 1.0,
-        "high_L": 0.46,
-        "bow": 0.8,
-        "left": 0.5,
-        "right": 0.33,
+        "wide_L": 1.4,
+        "high_L": 0.34,
+        "bow": 1.0,
+        "left": 0.42,
+        "right": 0.3,
         "tint": [
           0.92,
           0.98,
           1.06
         ],
-        "line_px": 3,
-        "ridge_px": 3,
-        "tuck_px": 3
+        "line_px": 2,
+        "ridge_px": 0,
+        "tuck_px": 3,
+        "flat": 0.75,
+        "blur_px": 4
       },
       "BAY": {
         "sill": 0.9,
@@ -3292,7 +3294,7 @@
           -0.05
         ],
         "crest_wide": 0.035,
-        "crest": 1.16,
+        "crest": 1.3,
         "crest_alpha": 0.7,
         "salt": "walls-la1 river"
       }
@@ -3485,10 +3487,10 @@
         6.0,
         18.0
       ],
-      "high_L": 0.4364,
+      "high_L": 0.3146,
       "rail_high_L": 0.8018,
-      "light": 32.77,
-      "rail_light": 131.92,
+      "light": 30.2,
+      "rail_light": 131.94,
       "lower_than_coping": true,
       "darker_than_rail": true
     },
@@ -3655,9 +3657,9 @@
         50
       ],
       "mean_rgb": [
-        27.8,
-        48.67,
-        49.79
+        28.18,
+        49.29,
+        50.42
       ],
       "px": [
         394,
@@ -3671,7 +3673,7 @@
       "dark_share": 0.1925
     },
     "soft": {
-      "river": 0.483,
+      "river": 0.863,
       "rail_face": 18.616,
       "how": "the mean step of light between two pixels side by side and one over the other, 0 to 255",
       "river_softer": true
@@ -3699,15 +3701,15 @@
     "corner_ul.png": "db3e396a86288f9704a3f146deb63fb46b04134b57542479e1160f685cf31b82",
     "corner_ur.png": "0c0a0dedec680fed7bf4cdc1c06abe3104a30997ec1eeb9a6d76a013a7fca3f6",
     "part.json": "ae95a2ee51ec3650f01d3e62de8dd78900b0362855f2118093606b773c973040",
-    "rail_low.png": "4516aa25cd71e2c9007176a1bcc4dfc150d76ec7415b1e6d3ec2416c43e91877",
-    "rail_low_0.png": "0062e8833f75c559737718e16137f1dcff1f48a26bc2d073f5673384cf7db8f6",
-    "rail_low_1.png": "b8d97df186d4980696bd9c8924db3ccf159f583c60c88341b3072b832efcf104",
-    "rail_low_2.png": "747e8223875d06d7b212d89aa19b49d4a495757d49843882a2053241eeb24be7",
-    "rail_top.png": "b6d4bac6fed4355d768be21e5985c3d1efcfafa765e69b530a09180e1d0a2ded",
-    "rail_top_0.png": "1a98d8e647fa6515b08d870363917e9f5f86bc975ac31ab5026d03e0a8cce3e7",
-    "rail_top_1.png": "1cfd2a5b5479f5c2f476ac95f1541c0651c3c7f906187dea7a7bc2ca962aba6c",
-    "rail_top_2.png": "0a1902986d00c0fabd2f57ac893a3d7e38b3489b4ec1aa691ebec227d3f54eda",
-    "river.png": "fc98228d41a3d614146b2345c587121265e381c503f7f9433951fc945adbf01e",
+    "rail_low.png": "98efc2acd2dadb8ab1dcc9716c4d3958c2cae217f578c824b333f5ed17042eb3",
+    "rail_low_0.png": "76fa986b10834e3a13c5fd59c96c5b159d3876cc1edad7999037ba4f237204ba",
+    "rail_low_1.png": "1f0dbb7886e48c51966a4b1a6388e4ca585383c99f18f2fcf5ae34f98833ad38",
+    "rail_low_2.png": "43ff6264447145508d4f673062054b83ed4ebbf870ba3ce6641d1a487375a18d",
+    "rail_top.png": "0c192b5fa51e394a1664a845d0d6b1f80267801a98fa7b9048a3e7caada89d62",
+    "rail_top_0.png": "93e4706839848c8be715d42c1cea9be46728ec40beaad8f5ad44150b429ae1b7",
+    "rail_top_1.png": "64982e3c29dfd641910a192313c8f67c05e95bc346c4331bd60d2bdcb796dc81",
+    "rail_top_2.png": "f721bbc92310d3779b303416910a3c8667f396b2f97c9b2cb48ce11b7aef04c0",
+    "river.png": "20e2ac3cb4512b807ef29079475f1f5c18cb62f16f162121bc677b256729bb4e",
     "run_left.png": "d7b6bc4a129403b68497fef95634e11f3ffe9bfcf737632f39dcadbf49469310",
     "run_left_0.png": "65d4e4ba62bf42407062c0a4e59f54a14b37c94d98f4a8dca194be19bf032489",
     "run_left_1.png": "51d68e0c292c74dc2efa047648210198ca503144e3dedfa3e22b37c0a7e98a41",

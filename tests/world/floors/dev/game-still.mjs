@@ -6,6 +6,8 @@
 //   --along 24       how far along x from the start the rider's goal lies, in L
 //   --in 2           how far inside the wall the goal lies, in L        --lower   the wall of the greater y
 //   --near 0.3       how near the goal the ride ends, in L              --seconds 40   the most seconds of the rules' clock
+//   --wait 0         then stand for so many seconds of the rules' clock (what falls lies where it fell)
+//   --name <word>    a word in the files' names (two rides of one level)
 //   --seed 20261202  --row computer   --out out/work/floors/game-still   --interface off (the field alone, too)
 // THE RIDE IS THIS SCRIPT'S OWN (no committed replay): from the level's start the rider steers straight at
 // the goal each step and answers an open reward with its first choice, as the walls' dev page rides. The
@@ -30,12 +32,21 @@ const inside = typeof a.in === 'string' ? Number(a.in) : 2;
 const near = typeof a.near === 'string' ? Number(a.near) : 0.3;
 const seconds = typeof a.seconds === 'string' ? Number(a.seconds) : 40;
 const lower = Boolean(a.lower);
+const wait = typeof a.wait === 'string' ? Number(a.wait) : 0;
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/game-still';
 const NEEDS = ['startRun', 'gameState', 'queueInputs', 'advance', 'gamePng', 'run', 'layout'];
 
 /** The ride, in the page: steer at the goal, a step at a time; the same answers to an open reward as the walls' dev page gives. */
-const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz]) => {
+const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz, waitS]) => {
   const show = window.showcase;
+  const answer = (state, overlay) => {
+    if (state.run.gateTick < overlay.inputFrom) return [];
+    if (overlay.kind === 'revive') return [{ type: 'prompt', prompt: 'revive', rise: true }];
+    if (overlay.kind === 'chest') return overlay.stage === 'reveal' ? [{ type: 'skip' }] : overlay.stage === 'choice' ? [{ type: 'prompt', prompt: 'chestChoice', choice: overlay.choices[0] ?? null }] : [{ type: 'prompt', prompt: 'chestCollect' }];
+    if (overlay.banishAsk !== null) return [{ type: 'cancel' }];
+    if (overlay.cards.length === 0) return [{ type: 'skip' }];
+    return [{ type: 'pick', position: 0 }];
+  };
   const first = show.gameState();
   const bound = low ? first.field.bounds.y1 : first.field.bounds.y0;
   if (bound === null) throw new Error('the legal ground has no such wall');
@@ -49,14 +60,16 @@ const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz]) => {
     if (left <= nearL) { end = 'reached'; break; }
     if (state.clock.tick >= maxS * hz) { end = 'clock'; break; }
     const overlay = state.run.overlay;
-    let inputs;
-    if (overlay === null) inputs = [{ type: 'steer', x: Math.round(((goal.x - p.x) / left) * grid) + 0, y: Math.round(((goal.y - p.y) / left) * grid) + 0 }];
-    else if (state.run.gateTick < overlay.inputFrom) inputs = [];
-    else if (overlay.kind === 'revive') inputs = [{ type: 'prompt', prompt: 'revive', rise: true }];
-    else if (overlay.kind === 'chest') inputs = overlay.stage === 'reveal' ? [{ type: 'skip' }] : overlay.stage === 'choice' ? [{ type: 'prompt', prompt: 'chestChoice', choice: overlay.choices[0] ?? null }] : [{ type: 'prompt', prompt: 'chestCollect' }];
-    else if (overlay.banishAsk !== null) inputs = [{ type: 'cancel' }];
-    else if (overlay.cards.length === 0) inputs = [{ type: 'skip' }];
-    else inputs = [{ type: 'pick', position: 0 }];
+    const inputs = overlay === null ? [{ type: 'steer', x: Math.round(((goal.x - p.x) / left) * grid) + 0, y: Math.round(((goal.y - p.y) / left) * grid) + 0 }] : answer(state, overlay);
+    show.queueInputs(inputs.map((i) => ({ ...i, tick: 0 })));
+    show.advance(1);
+  }
+  // Then stand for `waitS` seconds of the rules' clock (no steer), answering an open reward as above: what falls lies where it fell.
+  const until = show.gameState().clock.tick + waitS * hz;
+  for (let steps = 0; steps < 2 * waitS * hz && show.gameState().clock.tick < until && show.gameState().run.end === null; steps++) {
+    const state = show.gameState();
+    const overlay = state.run.overlay;
+    const inputs = overlay === null ? [{ type: 'steer', x: 0, y: 0 }] : answer(state, overlay);
     show.queueInputs(inputs.map((i) => ({ ...i, tick: 0 })));
     show.advance(1);
   }
@@ -64,7 +77,11 @@ const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz]) => {
   return {
     end, goal, tick: s.clock.tick, step: s.run.gateTick, clockS: s.clock.tick / hz, enemies: s.enemies.length, overlay: s.run.overlay === null ? null : s.run.overlay.kind,
     rider: { x: s.rider.pos.x, y: s.rider.pos.y }, view: { x: s.view.x, y: s.view.y, w: s.view.w, h: s.view.h, zoom: s.view.zoom, hudTop: s.view.base.hudTop }, bounds: { ...s.field.bounds },
-    gates: s.field.solids.filter((q) => q.kind === 'gate' || q.gate !== undefined).length, solids: s.field.solids.length,
+    gates: (s.field.solids ?? []).filter((q) => q.class === 'gate').map((q) => ({ id: q.id, x: q.shape.x, y: q.shape.y })),
+    gems: s.field.gems.map((q) => ({ id: q.id, x: q.pos.x, y: q.pos.y, tier: q.tier })),
+    coins: s.field.coins.map((q) => ({ id: q.id, x: q.pos.x, y: q.pos.y, line: q.line })),
+    pickups: s.field.pickups.map((q) => ({ id: q.id, x: q.pos.x, y: q.pos.y, kind: q.kind })),
+    bodies: s.enemies.map((q) => ({ id: q.id, body: q.body, x: q.pos.x, y: q.pos.y })),
   };
 };
 
@@ -85,10 +102,15 @@ try {
     const p = await openGamePage(browser, site.url, win, { needs: NEEDS });
     try {
       await call(p.page, 'startRun', start, seed, row);
-      const ride = await p.page.evaluate(RIDE, [along, inside, near, seconds, lower, grid, hz]);
+      // startRun's start carries the rules' default view (a square). The game on a screen starts a ride with the
+      // window's own view (src/app/core.ts, viewNow): told here the app's own way, by laying the window again
+      // (setWindow: the run rests, then the app sends its `view` input with the strip's depth). Without it the
+      // camera holds a square at the wall and a wide window never shows the wall at all (MEASURED, Dec 4).
+      await p.page.evaluate((name) => window.game.setWindow(name), win.name);
+      const ride = await p.page.evaluate(RIDE, [along, inside, near, seconds, lower, grid, hz, wait]);
       for (const on of a.interface === 'off' ? [true, false] : [true]) {
         const bytes = pngBytes(await p.page.evaluate((o) => window.showcase.gamePng({ interface: o }), on));
-        const name = `game-${level}-${lower ? 'lower-' : ''}${win.name}${on ? '' : '-plain'}.png`;
+        const name = `game-${level}-${typeof a.name === 'string' ? `${a.name}-` : ''}${lower ? 'lower-' : ''}${win.name}${on ? '' : '-plain'}.png`;
         writeFileSync(at(`${OUT}/${name}`), bytes);
         facts.stills.push({ file: name, window: win.name, width: win.width, height: win.height, interface: on, sha256: sha256(bytes), ...ride, layout: on ? await call(p.page, 'layout') : undefined });
         console.log(`game still: ${OUT}/${name}  ${ride.end} at ${ride.clockS.toFixed(2)} s, the knight at ${ride.rider.x.toFixed(2)}, ${ride.rider.y.toFixed(2)} L, ${ride.enemies} enemies${ride.overlay ? `, the ${ride.overlay} open` : ''}`);

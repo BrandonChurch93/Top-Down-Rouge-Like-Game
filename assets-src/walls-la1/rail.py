@@ -29,7 +29,7 @@ import hashlib, math, os, sys
 
 sys.dont_write_bytecode = True
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -48,10 +48,12 @@ RAIL = {'high_L': 0.8, 'between': 2, 'move_L': 0.7, 'end_px': 8, 'ivy_margin_px'
         'upper': (0, 1), 'lower': (2, 1), 'posts_upper': (0, 1, 2, 0, 1, 2, 0), 'posts_lower': (1, 2, 0, 1, 2, 0, 1),
         'ivy': {'hue': (58.0, 150.0), 'sat_from': 0.5, 'share': 0.08, 'least_px': 5}, 'line_share': 2.0}
 # (1) The drop: past the rail's outer edge the bridge's own shade falls on the water, deepest at the stone.
-DROP = {'deep_L': 0.5, 'alpha': 0.86, 'power': 1.6, 'beyond_L': 0.62}
-# (2) The cutwaters: a pier's point, of the rail's own face stones, each flank darker than the rail.
-CUT = {'at': (0.25, 0.75), 'wide_L': 1.0, 'high_L': 0.46, 'bow': 0.8, 'left': 0.5, 'right': 0.33, 'tint': (0.92, 0.98, 1.06),
-       'line_px': 3, 'ridge_px': 3, 'tuck_px': 3}
+DROP = {'deep_L': 0.5, 'alpha': 0.74, 'power': 1.6, 'beyond_L': 0.62}
+# (2) The cutwaters: a pier's point seen from above, a flat cap of the rail's own stone with its joints
+# muted (`flat` of it is the stone blurred over `blur_px`), no ridge: low, broad and darker than the rail.
+# (The first cut stood 0.46 L high and 1 L wide with a ridge and crisp joints, and read as a small tent.)
+CUT = {'at': (0.25, 0.75), 'wide_L': 1.4, 'high_L': 0.34, 'bow': 1.0, 'left': 0.42, 'right': 0.3, 'tint': (0.92, 0.98, 1.06),
+       'line_px': 2, 'ridge_px': 0, 'tuck_px': 3, 'flat': 0.75, 'blur_px': 4}
 # (3) The gate's bay: a sill as deep as the rail, past it a flat landing in shade (the upper rail) or a stair
 # down in shade (the lower rail); the iron is make.py's own (gate_bars), low between the posts.
 BAY = {'sill': 0.9, 'jut_L': 0.3, 'landing': 0.5, 'tint': (0.9, 0.97, 1.06), 'line_px': 3, 'steps': 4, 'step_light': (0.6, 0.24),
@@ -63,7 +65,7 @@ LOW = {'face': 0.72, 'tint': (0.94, 0.98, 1.04), 'kerb': 0.84}
 # flat tones, thin crests on the lines of a soft field of waves; nothing in it moves.
 RIVER = {'boxes': [(120, 30, 380, 110), (760, 20, 1240, 90), (1330, 60, 1560, 130)], 'w_L': 4.0, 'h_L': 2.0,
          'waves': [(1, 2, 1.0), (2, 3, 0.8), (1, 5, 0.7), (3, 4, 0.5), (2, 7, 0.45), (5, 6, 0.3), (3, 9, 0.3)],
-         'dark_under': -0.3, 'dark': 0.9, 'crest_at': (0.34, -0.05), 'crest_wide': 0.035, 'crest': 1.16, 'crest_alpha': 0.7,
+         'dark_under': -0.3, 'dark': 0.9, 'crest_at': (0.34, -0.05), 'crest_wide': 0.035, 'crest': 1.3, 'crest_alpha': 0.7,
          'salt': 'walls-la1 river'}
 
 
@@ -151,7 +153,9 @@ def cutwater(tex, w, h, up, line_rgb):
     """A pier's point seen from above, of the rail's own face stones: its tip up (the upper rail) or down."""
     ty = np.arange(h) % tex.shape[0]
     tx = np.arange(w) % tex.shape[1]
-    fill = tex[ty][:, tx, :3].astype(np.float32)
+    stone = tex[ty][:, tx, :3]
+    soft = np.asarray(Image.fromarray(stone).filter(ImageFilter.GaussianBlur(CUT['blur_px']))).astype(np.float32)
+    fill = stone.astype(np.float32) * (1 - CUT['flat']) + soft * CUT['flat']
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     d = (yy + 0.5) / h if up else 1 - (yy + 0.5) / h            # 0 at the tip, 1 at the base
     half = (w / 2.0) * d ** CUT['bow']
