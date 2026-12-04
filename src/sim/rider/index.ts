@@ -1242,7 +1242,8 @@ function solidsAbout(state: State, ctx: Ctx, x: number, y: number): readonly Sol
   const near = ctx.modules.field.solidsNear?.(state, ctx, { x, y }, ctx.data.number('rider_body_radius_L')) ?? solidsOf(state);
   // Contract 3 (S1; types.ts, Barrier): a barrier that was raised over him he passes until he is once
   // clear of it. The field notes him in its `passing` and takes him out; he only reads it.
-  return near.some((s) => passed(s) || ofMapEdge(s)) ? near.filter((s) => !passed(s) && !ofMapEdge(s)) : near;
+  const edge = heldByBounds(state);
+  return near.some((s) => passed(s) || (edge && ofMapEdge(s))) ? near.filter((s) => !passed(s) && !(edge && ofMapEdge(s))) : near;
 }
 
 /**
@@ -1251,12 +1252,19 @@ function solidsAbout(state: State, ctx: Ctx, x: number, y: number): readonly Sol
  * 'wall', and later each gate as one of class 'gate', with its inner face on the bound's line.
  * PICK (B's to choose by those words; taken by the lead, 10:51 PM MT: "THE KNIGHT STAYS HELD BY THE BOUNDS
  * ALONE (step 5, freeAt and the way out leave the classes wall and gate out of his solids), so nothing of
- * his hold moves and no stored ride of his"): a solid of those two classes is none of his solids.
- * holdInWalls, freeAt's and the camera's reading of state.field.bounds hold him as before the walls were
- * laid, and no touch of a wall is counted twice. With no bounds in the state no wall holds him: the bounds
- * are the one thing read. To undo: `ofMapEdge` answers false, and holdInWalls and the bounds' part of
- * freeAt go.
+ * his hold moves and no stored ride of his"): where the level has bounds, a solid of those two classes is
+ * none of his solids: holdInWalls, freeAt's and the camera's reading of state.field.bounds hold him as
+ * before the walls were laid, and no touch of a wall is counted twice. To undo: `ofMapEdge` answers false,
+ * and holdInWalls and the bounds' part of freeAt go.
+ * On a level with no bounds the map has no wall, so a solid of class 'wall' there is no edge of the map
+ * and holds him as any solid does: only a test lays one today (tests/sim/enemies/sand-ridges.test.ts, the
+ * plug of a doorway between two walls, read by his way out), and the field's own wall where a test takes
+ * the bounds from the state (tests/sim/rider/bounds.test.ts).
  */
+function heldByBounds(state: State): boolean {
+  return state.field.bounds !== undefined && state.field.bounds !== null;
+}
+
 /** True for a solid that is the map's own edge: a wall or a gate (the contract's classes, types.ts SolidClass). */
 function ofMapEdge(s: Solid): boolean {
   return s.class === 'wall' || s.class === 'gate';
