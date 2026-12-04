@@ -504,24 +504,26 @@ export function isBig(e: Enemy): boolean {
   return e.form === 'elite' || e.form === 'namedElite' || e.form === 'giant' || e.form === 'boss' || e.form === 'part';
 }
 
-/** The plan's words of an ordinary body's health class (types.ts, Enemy.hpClass; BALANCE-build.md l.100, l.101: Smite None). */
-const ORDINARY_CLASSES: readonly string[] = ['Fodder', 'Light', 'Medium', 'Heavy'];
-
 /**
  * Whether a hit flagged Smite takes the bonus on this body (BALANCE-build.md l.89; the table's l.98 to l.106).
- * The lead's order of Dec 4, 2026, 4:00 PM MT (BUILD-57 4 (e)): "NO SMITE ON THE PLANTED STAFF. A hit flagged
- * Smite lands plain on it: no bonus, no flag on the hit, nothing shown ... Build it so that a part says for
- * itself whether it takes Smite, the staff saying no; the boss's parts (standard, slab, clapper) stay as they
- * are" (l.89: "An ordinary helper does not inherit its caller's class"; the staff is of the Light health
- * class, ENEMIES-elites.md l.541).
- * PICK (the order names no word for a part to say it by; the contract is frozen): a part says it by the
- * contract's own word of its class, Enemy.hpClass. A part whose own class word is an ordinary body's takes
- * no Smite, as the table's rows l.100 and l.101 give an ordinary body none; a part that says another word or
- * none (the boss's parts, made with no class word) takes it as before. The staff's word is its builder's to
- * write (the elites' rev a96fcbb4, `Light` from the tick it is planted). To undo: this function is isBig again.
+ * The lead's ruling of Dec 4, 2026, 4:28 PM MT (it widens his order of 4:00 PM MT, BUILD-57 4 (e), and changes
+ * his own ruling of 2:03 PM MT for Smite alone): "SMITE ON A PART THAT IS A THING, RULED NOW AND FOR EVERY
+ * SUCH PART (the staff an elite plants, the Warchief's standard, the slab of land 6, the clapper of land 3):
+ * NO SMITE. The plan, BALANCE-build.md l.89: 'Elites, giants, bosses and lords all qualify. An ordinary helper
+ * does not inherit its caller's class'; a part that is a thing is of none of the four classes and inherits
+ * none ... THE WORD: a part says for itself whether it takes Smite, and the default is NO, so nothing is
+ * written where a part is made." A hit flagged Smite lands plain on it: no bonus, no flag on the hit, nothing
+ * shown.
+ * PICK (the ruling names no word; the contract is frozen): the word that stands already for the holds
+ * (`ofTheBar`, the lead's yes of Dec 4, 2026, 1:22 PM MT). A part takes Smite only as a body of the fight's
+ * one bar (the contract's B10, BossFight.enemyIds: the Hammer Warden's second body), where it is its boss;
+ * every other part is a thing and takes none, whatever class word it carries and whoever owns it. Nothing is
+ * written where a part is made. To undo: a word of the contract's on Enemy, read here alone.
+ * Every other form is as it was (`isBig`). `isBig` stands for its other readers (the aim of the weapons that
+ * take the big first, the shares of a hold): no order moves them.
  */
-export function smites(e: Enemy): boolean {
-  if (e.form === 'part') return !ORDINARY_CLASSES.includes(e.hpClass);
+export function smites(state: State | undefined, e: Enemy): boolean {
+  if (e.form === 'part') return ofTheBar(state, e);
   return isBig(e);
 }
 
@@ -643,7 +645,7 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
   if (!options.plain) {
     crit = f.ctx.stream('crit').next() * PERCENT < f.d.critChancePct;
     if (crit) amount *= num('crit_damage_mult');
-    smote = options.smite === true && smites(e);
+    smote = options.smite === true && smites(f.state, e);
     if (smote) amount *= 1 + num('status_smite_bonus');
   }
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: f.id, crit, ...guardFacts(f.state, options) };

@@ -197,7 +197,7 @@ function record(m: Ledgers, own: JsonObject, dealt: number): void {
  */
 function strike(m: M, line: string, e: Enemy, hp: number, guard: Pick<HitOptions, 'from' | 'area'>, smite = false): void {
   let amount = hp * m.pw.P;
-  const smote = smite && smites(e);
+  const smote = smite && smites(m.state, e);
   if (smote) amount *= 1 + num('status_smite_bonus');
   if (amount <= 0) return;
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: mutationId(line), crit: false, ...guardFacts(m.state, guard) };
