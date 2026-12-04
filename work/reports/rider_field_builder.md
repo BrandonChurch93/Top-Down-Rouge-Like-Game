@@ -2,6 +2,22 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 7:19 AM MT: the gates' rev on the landed main 878347f4 (the walls landed), for the gates' trial
+
+`agent/rider-field-gates` 9378fe22b30a1d18fb07d0d92e7ccbd9af975868 = c0737387 + a merge of origin/main
+878347f4bb55fb5a94ddf38b8c92cb2437a6e703 (clean). This entry's commit lies on top of it and holds this file
+alone. MEASURED on 9378fe22, alone (nothing beside it on my machine), 7:17:57 to 7:18:44 AM MT: `npx tsc
+--noEmit -p .` 0; `npx vitest run tests/sim/rider tests/sim/field`: 56 files passed of 56; 1,112 passed,
+4 expected fail, 1 todo; EXIT 0. No second whole run was asked and none was ridden: the whole run stands as
+of the entry below (10e0357e, on trial/tw bc913752).
+
+A stored ride: my rev moves none. STATED: the three stored rides and the six judged rides of this main
+(replays/la1-1-*.json, judged/la1-1-*.json; the capture's d6142293, read by `git show --stat`) are all of
+LA1.1, an Open Field, where no wall and no gate stands; the gates' rev changes the solids of walled fields
+alone. Not measured by a replay on this tree (no ride was asked of me).
+
+Planning pictures (the lead's point 10): none. No picture is made, cut, packed or carried by me in any tree.
+
 ## Dec 4, 2026, 5:51 AM MT: the gates' rev on the walls' trial (origin/trial/tw bc913752), its whole run alone on the union of the three gates' revs (the lead's order of 5:19 AM)
 
 **What stands.** `agent/rider-field-gates` d6cfe3d35a18def89c83f439ab22a441e3802b75 = 3c39527c + a merge of
