@@ -7222,6 +7222,154 @@
       }
     ]
   },
+  "cardOverrides": {
+    "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+    "how": "every `name` = value of the cell \"Overrides\" of each row of a boss card's table of attacks (a cell that opens with \"none\" gives none); the value runs to a semicolon, a comma, a bracket or the cell's end; the kit card by the code that opens the cell \"Kit card\"; the boss by the card's heading as a body of its land's Bestiary; a pair is in place of a setting where the settings hold its name with another value; the header words and the empty word by the rows of pipeline/card-overrides.where.tsv",
+    "line": 108,
+    "pairs": {
+      "enemy_la2_hollowmoon_owl|S2|owl.drop.obstacle_length_L": {
+        "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+        "line": 108
+      },
+      "enemy_la3_fen_hydra_spawn|M3|hydra.fallback.retreat_L": {
+        "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+        "line": 54
+      },
+      "enemy_la3_fen_hydra_spawn|M4|hydra.wall.first_globs": {
+        "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+        "line": 55
+      },
+      "enemy_la3_fen_hydra_spawn|M4|hydra.wall.second_globs": {
+        "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+        "line": 55
+      },
+      "enemy_la3_fen_hydra_spawn|M4|hydra.wall.second_volley_s": {
+        "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+        "line": 55
+      },
+      "enemy_la4_giant_dune_scorpion|B2|scorpion.spray_open_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 36
+      },
+      "enemy_la4_giant_dune_scorpion|B2|scorpion.spray_tell_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 36
+      },
+      "enemy_la4_great_roc|S2|greatroc.roll_len_L": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 123
+      },
+      "enemy_la4_great_roc|S2|greatroc.roll_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 123
+      },
+      "enemy_la4_great_roc|S2|greatroc.roll_width_L": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 123
+      },
+      "enemy_la4_great_roc|S3|greatroc.gust_close_L": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 124
+      },
+      "enemy_la4_great_roc|S3|greatroc.gust_len_L": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 124
+      },
+      "enemy_la4_great_roc|S3|greatroc.gust_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 124
+      },
+      "enemy_la4_great_roc|S3|greatroc.stall_open_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 124
+      },
+      "enemy_la4_jackal_sun_archer|M2|sunarcher.flank_range_L": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 65
+      },
+      "enemy_la4_jackal_sun_archer|M2|sunarcher.mirror_open_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 65
+      },
+      "enemy_la4_sand_khan_of_the_jackals|W1|sandkhan.fork_open_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 151
+      },
+      "enemy_la4_sand_khan_of_the_jackals|W1|sandkhan.fork_trail_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 151
+      },
+      "enemy_la4_sand_khan_of_the_jackals|W1|sandkhan.fork_window_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 151
+      },
+      "enemy_la5_crag_wyvern_matriarch|S3|matriarch.s3_tell_s": {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "line": 102
+      },
+      "enemy_la6_ashen_tithe_rider|R1|tithe_rider.r1_patch_life_s": {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "line": 152
+      },
+      "enemy_la7_deaths_head_moth|S2|deathshead.cloud_life_s": {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 132
+      },
+      "enemy_la7_deaths_head_moth|S2|skylord.block_life_s": {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 132
+      },
+      "enemy_la7_lantern_courtier|M2|marksman.burst.line_shape": {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 76
+      },
+      "enemy_la7_lantern_courtier|M3|marksman.fallback.travel": {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 77
+      },
+      "enemy_la8_arbiter_of_rays|M1|marksman.fan.angle_deg": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 78
+      },
+      "enemy_la8_arbiter_of_rays|M2|marksman.burst.aim": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 79
+      },
+      "enemy_la8_gold_seam_titan|B3|breaker.quake.gaps": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 52
+      },
+      "enemy_la8_seraph_of_the_long_watch|S1|seraph.dive_step_deg": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 135
+      },
+      "enemy_la8_seraph_of_the_long_watch|S1|skylord.swoop.aim": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 135
+      },
+      "enemy_la8_seraph_of_the_long_watch|S4|skylord.cross.aim": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 138
+      },
+      "enemy_la8_smoke_chain_bearer|Bo2|bombardier.fuse_roll.return_leg": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 107
+      },
+      "enemy_la8_smoke_chain_bearer|Bo2|chainbearer.haul_tell_s": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 107
+      },
+      "enemy_la8_smoke_chain_bearer|Bo3|bombardier.powder_ring.orientation": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 108
+      },
+      "enemy_la8_treasury_chariot|R4|runner.fishtail.source": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 195
+      }
+    },
+    "where": "pipeline/card-overrides.where.tsv"
+  },
   "cardWeights": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text, cut at the commas outside brackets: the words, then the weight",
@@ -15722,6 +15870,77 @@
         ]
       }
     }
+  },
+  "roleCaps": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "how": "the numbers of two sentences of the plan, each standing once in the file: a number word at <w>, figures at <n>; the names are the rows' of the where table",
+    "line": 649,
+    "names": {
+      "capstoneBlockRoles": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the number word at place 3 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.",
+        "raw": "four",
+        "words": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10."
+      },
+      "capstoneLevels.from": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the figures at place 4 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.",
+        "raw": "8",
+        "words": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10."
+      },
+      "capstoneLevels.to": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the figures at place 5 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.",
+        "raw": "10",
+        "words": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10."
+      },
+      "eventKinds": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the kinds of the where table, each standing in the sentence, in its order",
+        "line": 649,
+        "words": "An event-only flock or fleeing loot target takes one role place while active."
+      },
+      "eventRolePlaces": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the number word at place 1 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives this number no name in code marks; the name is the one agreed with the enemies agent. The number is the plan's.",
+        "raw": "one",
+        "words": "An event-only flock or fleeing loot target takes one role place while active."
+      },
+      "lessonRegularRoles": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the number word at place 1 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.",
+        "raw": "two",
+        "words": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10."
+      },
+      "ordinaryBlockRoles": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the number word at place 2 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.",
+        "raw": "three",
+        "words": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10."
+      },
+      "words": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the two sentences as the plan writes them",
+        "line": 649,
+        "lines": {
+          "caps": 649,
+          "event": 649
+        }
+      }
+    },
+    "where": "pipeline/role-caps.where.tsv"
   },
   "rosterChildren": {
     "bodies": {

@@ -2,16 +2,34 @@
 // Dec 3, 2026, 2:37 AM MT; src/contracts/world.ts, WorldItem): `speed` from the rules' `vel`, `hitAt` the
 // tick of his last hit with `angle` the way it threw him, `since` the tick his facing last changed.
 // Every expected number is read from the state or worked out from it here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { riderFlipS } from '../../../src/scenes/level/bodies';
 import { FLAG, RING_LOOKS, riderFlashS } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
+
+// The turn's length in this file is given by the file's own hand, above no time, whatever the data holds (the
+// lead's ruling of Dec 3, 2026, 11:20 PM MT, point 4: "green with the row AND with a flip above 0 given by the
+// test's own hand, so no later move of the value reddens them"). The data's `facing_flip_s` went to no time by
+// a row of the pipeline's overrides (the manager's BUILD-38); the flip's rule stays and runs above 0, and is
+// held here. The hand's value: the plan's own (game-plan/BALANCE-feel.md l.520), kept in the data's provenance
+// where a row moved it; else the data's as it stands; and were that no time, the first elite's grace.
+// The turn at no time is held in flip-none.test.ts.
+const { FLIP } = vi.hoisted(() => ({ FLIP: 'facing_flip_s' }));
+vi.mock('../../../src/data/index', async (theirs) => {
+  const real = await theirs<typeof import('../../../src/data/index')>();
+  const provenance = (await import('../../../src/data/provenance/settings.json')).default as unknown as Record<string, { overridden?: { plan_value: string } } | undefined>;
+  const moved = provenance[FLIP]?.overridden;
+  const plan = moved ? Number(moved.plan_value) : real.settingNumber('facing_flip_s');
+  const hand = plan > 0 ? plan : real.settingNumber('arrival_grace_s');
+  return { ...real, settingNumber: (name: string) => (name === FLIP ? hand : real.settingNumber(name as never)) };
+});
 
 function begin(): { model: SceneModel; state: State } {
   return { model: new SceneModel(), state: demoScene(aspectOf(PHASE_1_WINDOWS[0])).state };
@@ -28,14 +46,6 @@ function step(model: SceneModel, state: State, events: SimEvent[] = [], alpha = 
 function hit(state: State, from: number): SimEvent {
   return { type: 'riderHit', tick: state.clock.tick, class: 'Hit', raw: state.rider.maxHp, taken: state.rider.hp, attack: 'a test', from };
 }
-
-/**
- * Whether a turn of his takes time by the data (`facing_flip_s`). Where it takes none (the manager's BUILD-38
- * of Dec 3, 2026, 10:55 PM MT: "On the tick his facing changes he is laid mirrored, whole") his item says no
- * turn at all, held by flip-none.test.ts; the four tests of a turn's ticks below then have nothing to read
- * and are passed over, and stand again with a setting that gives a turn time.
- */
-const TURN_TAKES_TIME = settingNumber('facing_flip_s') > 0;
 
 describe('the rider\'s moments on his item', () => {
   it('says his speed from the rules\' vel, 0 at a halt', () => {
@@ -174,7 +184,7 @@ describe('the rider\'s moments on his item', () => {
     expect(Object.values(FLAG).filter((v) => v === FLAG.reduceMotion)).toHaveLength(1);
   });
 
-  it.runIf(TURN_TAKES_TIME)('says no turn before the first, then the tick his facing last changed, and forgets all at a reset', () => {
+  it('says no turn before the first, then the tick his facing last changed, and forgets all at a reset', () => {
     const { model, state } = begin();
     const r = state.rider;
     const was = r.facing;
@@ -199,7 +209,7 @@ describe('the rider\'s moments on his item', () => {
     expect([it.since, it.hitAt, it.angle]).toEqual([undefined, undefined, 0]);
   });
 
-  it.runIf(TURN_TAKES_TIME)('carries no `since` under Reduce motion, so a painter\'s flip is at once (R18), and carries it again without', () => {
+  it('carries no `since` under Reduce motion, so a painter\'s flip is at once (R18), and carries it again without', () => {
     const { model, state } = begin();
     const r = state.rider;
     step(model, state);
@@ -221,7 +231,7 @@ describe('the rider\'s moments on his item', () => {
     expect(again).toBeGreaterThan(turned);
   });
 
-  it.runIf(TURN_TAKES_TIME)('says the turn before his last beside it (R22): none after one turn, then the tick of the turn before; none under Reduce motion or after a reset', () => {
+  it('says the turn before his last beside it (R22): none after one turn, then the tick of the turn before; none under Reduce motion or after a reset', () => {
     const { model, state } = begin();
     const r = state.rider;
     const turn = (): number => {
@@ -269,9 +279,10 @@ describe('the rider\'s moments on his item', () => {
     expect(others.length).toBeGreaterThan(0);
     for (const it of others) expect([it.speed, it.since, it.hitAt, it.deadAt]).toEqual([undefined, undefined, undefined, undefined]);
   });
-  it.runIf(TURN_TAKES_TIME)('says where a whole flip to his facing would have begun (turnFrom): the turn itself for a lone turn, earlier for a turn inside a flip, through any row of turns', () => {
-    // The flip in ticks, read from the data (game-plan/BALANCE-feel.md l.520).
+  it('says where a whole flip to his facing would have begun (turnFrom): the turn itself for a lone turn, earlier for a turn inside a flip, through any row of turns', () => {
+    // The flip in ticks, by this file's own hand (above), as the model reads it by its own name.
     const flip = settingNumber('facing_flip_s') * settingNumber('sim_step_hz');
+    expect(riderFlipS() * settingNumber('sim_step_hz')).toBe(flip);
     expect(flip).toBeGreaterThan(1);
     /** The turnFrom of each turn of a row whose turns come `gaps` ticks after the one before. */
     const row = (gaps: number[]): { at: number; from: number }[] => {

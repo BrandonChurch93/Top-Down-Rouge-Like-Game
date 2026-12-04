@@ -39,11 +39,11 @@ const STRIKER = 12;
 
 /**
  * The ticks a mark of the dev sheets tells for, and is live for: a length of the sheets' own, so that a
- * setting of the game that goes to no time takes no picture of theirs with it (the lead's order of Dec 3,
- * 2026, 10:57 PM MT: "the dev sheets still make their pictures (give them a span of their own if they need
- * one)"). They read `facing_flip_s` times 8 before.
- * PICK (no line of the plan times a dev sheet): twice `arrival_grace_s`, the ticks they had on the day of
- * that order. To undo: any other named length.
+ * setting of the game that goes to no time takes no picture of theirs with it (the lead's ruling of Dec 3,
+ * 2026, 11:20 PM MT, point 3: "dev.ts's three spans: a span of their own that is not 0 with the row"). They
+ * read `facing_flip_s` times 8 before, 48 ticks on the day of the ruling.
+ * PICK (no line of the plan times a dev sheet): twice `arrival_grace_s`, the same 48 ticks on that day. To
+ * undo: any other named length.
  */
 export function devMarkTicks(): number {
   const TWICE = 2;

@@ -130,3 +130,111 @@ test('sound triggers: a lord gate is keyed by the phase it opens and a mutation 
   const lordFights = clone(views.lordFights); const lord = lordFights.order[0]; lordFights.lords[lord].phases.pop();
   assert.throws(() => run({ lordFights }), (e) => e instanceof SoundTriggerError && e.message.includes(lord) && /holds no phase after its/.test(e.message));
 });
+
+test('sound triggers: a cue of a fall with a beat row fires, after the lines of the fall, at that beat of the members the map lays in another group; the reader stops by name when the map lays none there', () => {
+  const r = run();
+  const join = r.value.join;
+  const head = mapText.split('\n')[0].split('\t');
+  const col = (name) => head.indexOf(name);
+  const mapRows = mapText.split('\n').slice(1).filter(Boolean).map((l) => l.split('\t'));
+  // The cues of the made file with a line of a fall and a line of a beat of a body.
+  const both = sound.cueOrder.filter((id) => made.cues[id].some((p) => p.trigger === 'enemyKilled.body') && made.cues[id].some((p) => p.trigger === 'enemyBeat'));
+  assert.ok(both.length > 0);
+  for (const id of both) {
+    const row = whereRows.find((w) => w.cells[0] === 'beat' && w.cells[1] === id);
+    assert.ok(row, `${id}: its beat stands in a beat row of the where file`);
+    assert.equal(row.cells[2], sound.cues[id].name);
+    assert.ok(prov.cues[id].whereLines.includes(row.line), id);
+    const members = mapRows.filter((c) => c[col('kind')] === 'member' && c[col('cue_ids')].split(/[;,]/).map((s) => s.trim()).includes(id));
+    const others = members.filter((c) => c[col('group')] !== sound.cues[id].group);
+    assert.ok(others.length > 0 && others.length < members.length, id);
+    const falls = made.cues[id].filter((p) => p.trigger === 'enemyKilled.body'), beats = made.cues[id].filter((p) => p.trigger === 'enemyBeat');
+    assert.equal(falls.length, members.length, id);
+    assert.equal(beats.length, others.length, id);
+    // the falls first, then the beats; each beat is of a body that also falls, in the map's order
+    assert.deepEqual(made.cues[id], [...falls, ...beats]);
+    assert.deepEqual(beats.map((p) => p.key), falls.slice(-beats.length).map((p) => `${p.key}${join}${row.cells[4]}`));
+    // without the row: the falls alone
+    const without = whereText.split('\n').filter((l, i) => i !== row.line - 1).join('\n');
+    assert.deepEqual(clone(run({ where: without }).value.cues[id]), falls);
+    // the map lays every member in the cue's own group: no body to say the beat, named
+    const oneGroup = mapText.split('\n').map((l) => { const c = l.split('\t'); if (c[col('kind')] === 'member' && (c[col('cue_ids')] ?? '').split(/[;,]/).map((s) => s.trim()).includes(id)) c[col('group')] = sound.cues[id].group; return c.join('\t'); }).join('\n');
+    assert.throws(() => run({ map: oneGroup }), (e) => e instanceof SoundTriggerError && e.message.includes(id) && /lays no member of the cue in another group/.test(e.message));
+  }
+});
+
+test('sound triggers: a named elite\'s own moment fires at the same beat of each body the map lays as a member of the cue, after the elite, in the map\'s order', () => {
+  const r = run();
+  const join = r.value.join;
+  const head = mapText.split('\n')[0].split('\t');
+  const col = (name) => head.indexOf(name);
+  const cuesOf = (c) => (c[col('cue_ids')] ?? '').split(/[;,]/).map((s) => s.trim());
+  const mapRows = mapText.split('\n').slice(1).filter(Boolean).map((l) => l.split('\t'));
+  // The cues of the made file whose every line is a beat of a body and that have more than one line.
+  const many = sound.cueOrder.filter((id) => made.cues[id].length > 1 && made.cues[id].every((p) => p.trigger === 'enemyBeat') && /^a named elite's own moment/.test(prov.cues[id].how));
+  assert.ok(many.length > 0);
+  for (const id of many) {
+    const row = whereRows.find((w) => w.cells[0] === 'beat' && w.cells[1] === id);
+    assert.ok(row, `${id}: its beat stands in a beat row of the where file`);
+    const members = mapRows.filter((c) => c[col('kind')] === 'member' && cuesOf(c).includes(id));
+    assert.equal(made.cues[id].length, 1 + members.length, id);
+    // one beat for all; the elite first, then the members in the map's order, each a body of the elite's land
+    const said = made.cues[id].map((p) => p.key.split(join));
+    for (const k of said) assert.deepEqual(k.slice(1), [row.cells[4]], id);
+    const land = /^enemy_(la\d)_/.exec(said[0][0])[1];
+    for (const k of said) assert.ok(k[0].startsWith(`enemy_${land}_`), `${id}: ${k[0]}`);
+    assert.equal(new Set(said.map((k) => k[0])).size, said.length, id);
+    members.forEach((c, i) => assert.equal(said[i + 1][0], `enemy_${land}_${c[col('thing')].toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')}`, id));
+    // without the member rows of the map: the elite alone
+    const noMembers = mapText.split('\n').filter((l) => { const c = l.split('\t'); return !(c[col('kind')] === 'member' && cuesOf(c).includes(id)); }).join('\n');
+    assert.deepEqual(clone(run({ map: noMembers }).value.cues[id]), [clone(made.cues[id][0])]);
+  }
+  // a named elite's own moment with no member in the map keeps its one line
+  const one = sound.cueOrder.filter((id) => /^a named elite's own moment, a beat of the body named by its owner$/.test(prov.cues[id].how));
+  assert.ok(one.length > 0);
+  for (const id of one) assert.equal(made.cues[id].length, 1, id);
+});
+
+test('sound triggers: boss words that open "tell of the signature <name>" key the signature, whatever kit card stands after the name; a row that names the last beat of a tell is keyed by the cue', () => {
+  const r = run();
+  const join = r.value.join;
+  const signatures = new Set(Object.values(loadData('views.json').bossSignatures.bosses).map((b) => b.name));
+  // 1. "tell of the signature Empty-Bank Clapper, after W2: ..." (O818, B145).
+  const opens = /^(?:warning \(tell\)|(?:the )?tell) of ((?:the )?signature )([^,(:]+)/i;
+  const signed = sound.cueOrder.filter((id) => sound.cues[id].group === 'B' && opens.test(sound.cues[id].plays_when) && signatures.has(opens.exec(sound.cues[id].plays_when)[2].trim()) && !/\blast beat of\b/.test(sound.cues[id].plays_when));
+  assert.ok(signed.length > 0);
+  let withKit = 0;
+  for (const id of signed) {
+    const name = opens.exec(sound.cues[id].plays_when)[2].trim();
+    assert.equal(made.cues[id].length, 1, id);
+    assert.equal(made.cues[id][0].trigger, 'attackBeat', id);
+    assert.deepEqual(made.cues[id][0].key.split(join).slice(1), [name, 'tell'], id);
+    // a kit card after the name, before the colon: without the word "signature" the reader reads the kit card
+    const head = sound.cues[id].plays_when.split(':')[0];
+    if (!/\b(?:B|M|Bo|S|W|R|G)\d\b/.test(head.slice(head.indexOf(name) + name.length))) continue;
+    withKit++;
+    const cues = clone(sound.cues);
+    cues[id].plays_when = cues[id].plays_when.replace(opens.exec(cues[id].plays_when)[1], '');
+    const other = run({ cues }).value.cues[id];
+    assert.ok(other.every((p) => p.trigger === 'attackBeat' && p.key.split(join)[1] !== name), id);
+  }
+  assert.ok(withKit > 0, 'a row with a kit card after the signature\'s name');
+  // 2. "tell of R1: Bramble Cutoff, last beat of the linked R1 tell: ..." (O818, B643).
+  const later = /\blast beat of (?:the )?[^:]*\btell\b/i;
+  const last = sound.cueOrder.filter((id) => sound.cues[id].group === 'B' && /^(?:the )?tell of /i.test(sound.cues[id].plays_when) && later.test(sound.cues[id].plays_when) && /\(LA\d\)/.test(sound.cues[id].name));
+  assert.ok(last.length > 0);
+  for (const id of last) {
+    assert.equal(made.cues[id].length, 1, id);
+    assert.equal(made.cues[id][0].trigger, 'bossBeat', id);
+    assert.equal(made.cues[id][0].key.split(join)[1], id, id);
+    assert.ok(made.loose.includes(id), id);
+    assert.match(prov.cues[id].how, /later moment of a tell/);
+    // without those words: the first tick of the attack's tell, as its neighbours
+    const cues = clone(sound.cues);
+    cues[id].plays_when = cues[id].plays_when.replace(/,\s*last beat of [^:]*/i, '');
+    const other = run({ cues }).value.cues[id];
+    assert.deepEqual(other.map((p) => p.trigger), ['attackBeat'], id);
+    assert.equal(other[0].key.split(join)[0], made.cues[id][0].key.split(join)[0], id);
+    assert.equal(other[0].key.split(join)[2], 'tell', id);
+  }
+});
