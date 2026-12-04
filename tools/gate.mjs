@@ -480,6 +480,15 @@ export function playTime(wallMs) {
  * line says. `phase`, when the record names another phase's gate of the play proof than this gate's, is said
  * in the line and fails nothing: the pairs are the same play in both (tools/playproof.mjs, `--gate`), and
  * what this phase asks more, the answers never given, is read from the record all the same.
+ * PICKS (the lead's mail of Dec 3, 2026, 7:43 PM MT, PLAYPROOF 4: "stops a ride past its time ... and writes
+ * notGreen: true, pastTime and a command into the record. Your gate's PLAY row reads such a record as NOT GREEN
+ * with its command ..., never FAIL"): a record of this build that says `notGreen: true`, or holds a pair that
+ * did not pass with `pastTime: true`, reads NOT GREEN with the record's own command (the gate's command where
+ * the record names none). A pair stopped in its ride is no fault and is not asked for a route or a still; in a
+ * record that says notGreen a pair that is not there was never begun and is owed, not a fault. PICK (the same
+ * mail names no rule for it): where such a record also holds a pair that fell for a cause of its own, the line
+ * still reads NOT GREEN, as the play proof's own word does (gateVerdict, tools/playproof.mjs), and that pair
+ * stands in the line with its faults: nothing is hidden, and the proof is owed again in any case.
  * A pair that did not pass is said with the record's own faults of it (pairs[].faults, `pairFaults`), where the
  * cause stands (the lead's order of Dec 3, 2026, 4:57 PM MT); these stand first among the faults and every one
  * of them is shown, whatever the count of the other faults.
@@ -515,10 +524,20 @@ export function readPlay(m) {
   // The pairs that did not pass, each with its own faults of the record: said first and never cut by the count
   // of the list, so that every pair that fell stands in the line with its cause.
   const notPassed = [];
+  // Past its time (PLAYPROOF 4): the pairs whose ride was stopped, and, in a record that says notGreen, the
+  // pairs that were never begun. They are owed a run again and are no fault.
+  const said = m.record.notGreen === true;
+  const late = [];
+  const notBegun = [];
   const never = { measured: 0, total: 0, above: [], unmeasured: [] };
   for (const name of m.expected) {
     const p = byName.get(name);
-    if (!p) { faults.push(`the pair ${name} is not in the record`); continue; }
+    if (!p) {
+      if (said) notBegun.push(name);
+      else faults.push(`the pair ${name} is not in the record`);
+      continue;
+    }
+    if (p.pass !== true && p.pastTime === true) { late.push(`${name} (${pairFaults(p.faults)})`); continue; }
     const routes = Array.isArray(p.routes) ? p.routes : [];
     const kept = routes.flatMap((r) => (Array.isArray(r.stills) ? r.stills : [])).map(stillPath);
     const gone = kept.filter((s) => s === null || (!m.elsewhere && !m.exists(s)));
@@ -556,6 +575,18 @@ export function readPlay(m) {
     `${m.neverFails ? '' : `${never.total > 0 || never.unmeasured.length ? ' (no failed check in this phase)' : ''}; the count fails the play proof from Phase ${NEVER_FAILS_FROM_PHASE}`}` +
     `${extra.length ? `; ${extra.length} more pair${extra.length === 1 ? '' : 's'} in the record, not asked by this gate: ${list(extra)}` : ''}` +
     `${all ? `; ${all} fault${all === 1 ? '' : 's'}: ${[...notPassed, ...(faults.length ? [list(faults, 9)] : [])].join('; ')}` : ''}`;
+  if (said || late.length) {
+    const words = (Array.isArray(m.record.pastTime) ? m.record.pastTime : []).map((w) => String(w).trim()).filter((w) => w !== '');
+    const again = typeof m.record.command === 'string' && m.record.command.trim() !== '' ? m.record.command.trim() : m.command;
+    return {
+      state: 'NOT GREEN',
+      text: `${text}; the play proof ran past its time and proves nothing of what it left${said ? ' (the record says notGreen)' : ' (a pair of the record says pastTime)'}: ` +
+        `${words.length ? words.join('; ') : 'the record gives no word of it (pastTime holds none)'}` +
+        `${late.length ? `; stopped in its ride and owed again: ${late.join('; ')}` : ''}` +
+        `${notBegun.length ? `; never begun and owed: ${notBegun.join(', ')}` : ''}` +
+        `${all ? '; the faults above stand beside it' : ''}. Run: ${again}`,
+    };
+  }
   if (all) return { state: 'FAIL', text };
   if (m.neverFails && never.unmeasured.length) return { state: 'NOT GREEN', text: `${text}; the count is not measured on ${never.unmeasured.length} route${never.unmeasured.length === 1 ? '' : 's'}, so it is not proven to be 0. ${run}` };
   return { state: 'PASS', text };

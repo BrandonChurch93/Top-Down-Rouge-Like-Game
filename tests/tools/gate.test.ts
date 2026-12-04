@@ -438,6 +438,74 @@ describe('npm run gate, PLAY read from the record of the nine pairs', () => {
     expect(gate.pairFaults([first], gate.PLAY_FAULTS_ROOM)).toBe(`"${first}"`);
   });
 
+  it('reads a record that ran past its time as NOT GREEN with the record\'s own command, never FAIL', () => {
+    // Made-up words, as the play proof would write them; no value of the game.
+    const again = `a made-up command --pairs ${expected[0]},${expected[1]}`;
+    const word = 'a made-up ride stopped at its time';
+    const cause = 'stopped past its time (a made-up limit)';
+    // A ride stopped in its time's end: the pair holds no route and no still, and the pair after it was never begun.
+    const m = good();
+    m.record!.pairs[0] = { pair: expected[0], pass: false, pastTime: true, faults: [cause], routes: [] };
+    m.record!.pairs.splice(1, 1);
+    Object.assign(m.record!, { notGreen: true, pastTime: [word], command: again });
+    const read = gate.readPlay(m);
+    expect(read.state).toBe('NOT GREEN');
+    expect(read.text).toContain(`${expected.length - 2} of ${expected.length} pairs passed`);
+    expect(read.text).toContain(`the record says notGreen): ${word}`);
+    expect(read.text).toContain(`stopped in its ride and owed again: ${expected[0]} ("${cause}")`);
+    expect(read.text).toContain(`never begun and owed: ${expected[1]}`);
+    expect(read.text.endsWith(`. Run: ${again}`)).toBe(true);
+    // Nothing of it is called a fault: no route, no still and no missing pair is held against a ride that was stopped.
+    expect(read.text).not.toContain(' fault: ');
+    expect(read.text).not.toContain(' faults: ');
+    expect(read.text).not.toContain('is not in the record');
+    expect(read.text).not.toContain('has no route');
+
+    // The whole past its time with every pair played and passed: still NOT GREEN, by the record's word alone.
+    const whole = good();
+    Object.assign(whole.record!, { notGreen: true, pastTime: [word] });
+    const read2 = gate.readPlay(whole);
+    expect(read2.state).toBe('NOT GREEN');
+    // A record that names no command is answered with the gate's own.
+    expect(read2.text.endsWith(`. Run: ${gate.PLAY_COMMAND}`)).toBe(true);
+
+    // A pair that says pastTime in a record that does not say notGreen reads the same, and says which it was.
+    const pairOnly = good();
+    pairOnly.record!.pairs[2] = { pair: expected[2], pass: false, pastTime: true, faults: [cause], routes: [] };
+    const read3 = gate.readPlay(pairOnly);
+    expect(read3.state).toBe('NOT GREEN');
+    expect(read3.text).toContain('a pair of the record says pastTime');
+    expect(read3.text).toContain('the record gives no word of it');
+
+    // A pair that fell for a cause of its own beside a late one: NOT GREEN still, and the pair stands with its faults.
+    const both = good();
+    both.record!.pairs[0] = { pair: expected[0], pass: false, pastTime: true, faults: [cause], routes: [] };
+    both.record!.pairs[1].pass = false;
+    both.record!.pairs[1].faults = ['a made-up cause of its own'];
+    Object.assign(both.record!, { notGreen: true, pastTime: [word], command: again });
+    const read4 = gate.readPlay(both);
+    expect(read4.state).toBe('NOT GREEN');
+    expect(read4.text).toContain(`the pair ${expected[1]} did not pass: "a made-up cause of its own"`);
+    expect(read4.text).toContain('the faults above stand beside it');
+
+    // The red controls. notGreen false and no late pair: a missing pair is a fault and the line is FAIL, as ever.
+    const plain = good();
+    plain.record!.pairs.splice(1, 1);
+    Object.assign(plain.record!, { notGreen: false, pastTime: [] });
+    expect(gate.readPlay(plain).state).toBe('FAIL');
+    // A pair that passed is not made late by the mark, and a clean record with notGreen false passes.
+    const fine = good();
+    fine.record!.pairs[0].pastTime = true;
+    Object.assign(fine.record!, { notGreen: false, pastTime: [] });
+    expect(gate.readPlay(fine).state).toBe('PASS');
+    // A record of another build is of another build first: its notGreen is not this build's.
+    const other = good();
+    Object.assign(other.record!, { notGreen: true, pastTime: [word], command: again, dist: { ...fresh, sha256: H2 } });
+    const read5 = gate.readPlay(other);
+    expect(read5.state).toBe('NOT GREEN');
+    expect(read5.text).toContain('is of another build');
+  });
+
   it('says the play proof\'s own time as the record has it, in whole seconds, and fails nothing by it', () => {
     // A made-up time: so many whole seconds, written in the record's unit, and a part of a second over.
     const seconds = expected.length * expected.length;
