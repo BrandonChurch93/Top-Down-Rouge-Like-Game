@@ -91,6 +91,16 @@ describe('the part of the trail', () => {
     expect(PACKED.ax).toBeCloseTo(0.5, 9);
     expect(trailPieces.paintedOfFrame).toBeCloseTo((2 * Math.max(trailPieces.frame[1]! / 2 - top, bottom - trailPieces.frame[1]! / 2)) / trailPieces.frame[1]!, 4);
   });
+  it("the band's soft sides are lifted by the cut: of the band's painted pixels, under half as many are faint as were painted so", () => {
+    // PICK (assets-src/fx-trail/cut.py, GAIN; RECIPE.md, "The weak half"): the band is the shape that hurts (kit/03-METHOD.md l.110),
+    // and under the ground's cap its faint sides were not told from LA1.1's floors (MEASURED, assets-src/fx-trail/told.py).
+    expect(trailPieces.gain).toBeGreaterThan(1);
+    expect(trailPieces.bandFaint).toBeLessThan(trailPieces.bandFaintAsPainted / 2);
+    expect(trailPieces.bandFaint).toBeGreaterThan(0);
+    // the lift moves no edge: the band, the frame and its painted rows are as the light was painted
+    expect(trailPieces.frame[1]).toBe(trailPieces.bandPx / trailPieces.bandOfFrame);
+    expect(PACKED.hL).toBeCloseTo((trailPieces.paintedRows[1]! - trailPieces.paintedRows[0]!) / (trailPart.size.px / trailPart.size.L), 9);
+  });
   it('the stamps are told apart by the ticks of the plan between two', () => {
     expect(STAMP).toBe(ticksOf(settingNumbers('mutation_fire_trail_cadence')[0]!));
     expect(STAMP).toBeGreaterThan(0);
@@ -140,6 +150,20 @@ describe("the fire line's trail", () => {
       }
     }
     expect(run(paint, stamp({ t: 1 })).reduce((a, x) => a + x.alpha, 0)).toBeCloseTo(CAP * TRAIL.endTo, 12);
+  });
+  it('a patch hurts for its whole life, so its embers stay to be told: whole for more than half its life, and on its last tick more than half of itself', () => {
+    // PICK (work/reports/effects_painter.md, "The fire trail's weak half"; game-plan/BALANCE-build.md l.149: "patch life s"):
+    // MEASURED by assets-src/fx-trail/told.py, a stamp at three tenths of the cap was not told from LA1.1's floors on about half its pixels.
+    expect(TRAIL.fadeFrom).toBeGreaterThan(0.5);
+    expect(TRAIL.endTo).toBeGreaterThan(0.5);
+    const whole = run(paint, stamp({ t: 0 })).reduce((a, x) => a + x.alpha, 0);
+    expect(whole).toBeCloseTo(CAP, 12);
+    expect(run(paint, stamp({ t: 0.5 })).reduce((a, x) => a + x.alpha, 0)).toBeCloseTo(whole, 12);
+    const last = run(paint, stamp({ t: 1 })).reduce((a, x) => a + x.alpha, 0);
+    expect(last).toBeGreaterThan(whole / 2);
+    expect(last).toBeLessThan(whole);
+    // and the cap holds through the whole life: nothing laid is over the most the ground may carry
+    for (let t = 0; t <= 1.0001; t += 0.01) expect(run(paint, stamp({ t })).reduce((a, x) => a + x.alpha, 0)).toBeLessThanOrEqual(CAP + 1e-12);
   });
   it('dies down and never flares: later is never brighter', () => {
     let last = Infinity;

@@ -1,11 +1,17 @@
 // The lords' reading of a hazard's shape (CONTRACT 3, H1: a hazard's shape is any shape of the contract, the
-// box among them; src/sim/contract/types.ts, BoxShape and AnyShape). No lord lays a box: inShape reads one by
-// the contract's own words of it, ownShape refuses one aloud. The figures here are the test's own, places on
-// a plane; no number of the game is typed.
+// box among them; src/sim/contract/types.ts, BoxShape and AnyShape). No lord lays a box as what hurts today
+// (the lead's rule of Dec 3, 2026, 5:27 PM MT); every reader of the lords takes one: inShape reads it by the
+// contract's own words of it, ownShape hands it on, lay lays it, standProp lays a solid one as the capsule in
+// it. The figures here are the test's own, places on a plane; no number of the game is typed.
 import { describe, expect, it } from 'vitest';
 import { shapeBox } from '../../../../src/sim/contract/index';
 import type { AnyShape, Shape, Vec } from '../../../../src/sim/contract/index';
+import { lordOf, lordOwn } from '../../../../src/sim/boss/lords/index';
+import { laid, lay, standProp } from '../../../../src/sim/boss/lords/frame';
+import type { CardCtx, LordCard } from '../../../../src/sim/boss/lords/frame';
 import { inShape, ownShape } from '../../../../src/sim/boss/lords/geometry';
+import { enter, kit, lordFixture } from './helpers';
+import type { LordFixture } from './helpers';
 import { boxTouchesRider } from '../../../../src/sim/rider/geometry';
 
 /** A hair of the test's arithmetic. */
@@ -102,7 +108,7 @@ describe('inShape reads a box as the contract writes it: a middle, a half length
   });
 });
 
-describe('ownShape: a mark a lord laid himself is handed on as the Shape it was laid as', () => {
+describe('ownShape: a mark a lord laid himself is handed on as the shape it was laid as', () => {
   it('every shape a lord lays comes back as it is, the same object', () => {
     const shapes: Shape[] = [
       { kind: 'circle', x: FROM.x, y: FROM.y, r: HALF_WIDTH },
@@ -113,8 +119,51 @@ describe('ownShape: a mark a lord laid himself is handed on as the Shape it was 
     for (const s of shapes) expect(ownShape(s)).toBe(s);
   });
 
-  it('a box is refused aloud: no lord lays one', () => {
+  it('a box is handed on as the box it is, the same object (the table of the readers of a box, work/INTEGRATION.md, Dec 3, 2026: "throws on a box")', () => {
     const any: AnyShape = box;
-    expect(() => ownShape(any)).toThrow(/a lord lays no box/);
+    expect(ownShape(any)).toBe(box);
+  });
+});
+
+describe('a lord\'s frame takes a box (CONTRACT 3B: Hazard.shape is an AnyShape; the lead\'s order of Dec 3, 2026, 5:27 PM MT)', () => {
+  function bed(): { f: LordFixture; c: CardCtx; card: LordCard } {
+    const f = lordFixture({ land: 1 });
+    const body = enter(f);
+    const fight = f.state.boss!;
+    const lord = lordOf(f.ctx, f.land);
+    const c: CardCtx = { state: f.state, ctx: f.ctx, fight, own: lordOwn(fight), body, kit: kit(f), lord };
+    return { f, c, card: lord.cards[lord.section.fallback]! };
+  }
+
+  it('lay: a box is laid as the hazard\'s shape, the box itself, and the way out reads it', () => {
+    const { f, c, card } = bed();
+    const h = lay(c, card, box, f.state.clock.tick + 1, 1);
+    expect(h.shape).toBe(box);
+    expect(f.state.hazards).toContain(h);
+    expect(laid(c)).toEqual([h]);
+  });
+
+  it('standProp: a solid prop that is a box is laid with the field as the capsule that lies in it (the contract\'s SolidShape holds no box), as wide as the box and past neither of its ends; the prop keeps the box', () => {
+    const { f, c, card } = bed();
+    const until = f.state.clock.tick + 2;
+    for (const [shape, long] of [[box, LENGTH], [shapeBox(FROM.x, FROM.y, FROM.x + U.x * HALF_WIDTH, FROM.y + U.y * HALF_WIDTH, HALF_WIDTH), HALF_WIDTH]] as const) {
+      const before = (f.state.field.barriers ?? []).length;
+      standProp(c, { card: card.code, kind: 'test', shape, from: f.state.clock.tick, until, solid: true });
+      const prop = lordOwn(f.state.boss!).props.at(-1)!;
+      expect(prop.shape).toBe(shape);
+      const barriers = f.state.field.barriers ?? [];
+      expect(barriers).toHaveLength(before + 1);
+      const b = barriers.at(-1)!;
+      expect(prop.barrier).toBe(b.id);
+      const solid = b.shape;
+      if (solid.kind !== 'capsule') throw new Error(`the barrier is a ${solid.kind}`);
+      // As wide as the box where the box is at least as long as wide; a shorter box's is as round as it is long.
+      expect(solid.r).toBeCloseTo(Math.min(HALF_WIDTH, long / 2));
+      // Its middle is the box's, its spine lies along the box, and its round ends meet the box's two ends.
+      expect(solid.x).toBeCloseTo(shape.x);
+      expect(solid.y).toBeCloseTo(shape.y);
+      expect(solid.hx * U.y - solid.hy * U.x).toBeCloseTo(0);
+      expect(Math.hypot(solid.hx, solid.hy) + solid.r).toBeCloseTo(long / 2);
+    }
   });
 });

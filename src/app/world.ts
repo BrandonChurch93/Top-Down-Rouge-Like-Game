@@ -40,7 +40,7 @@ export interface TakesFlashing { setFlashing?(word: string | null): void }
 export interface TakesHold { hold?(word: 'run' | 'menus'): Promise<void> }
 
 /** What the door did, for the page's check and a log. */
-export interface WorldReport { level: string | null; entering: boolean; painted: boolean; quality: string | null; flashing: string | null; held: 'run' | 'menus'; faults: readonly string[] }
+export interface WorldReport { level: string | null; entering: boolean; painted: boolean; quality: string | null; flashing: string | null; held: 'run' | 'menus'; holding: boolean; faults: readonly string[] }
 
 /**
  * The lines of the page's stand-ins list for packs that did not load: one a fault, none where all stands. A
@@ -60,6 +60,7 @@ export class WorldBoot {
   private flash: string | null = null;
   /** The time the kit was last told: outside a ride at boot, where it holds every picture. */
   private held: 'run' | 'menus' = 'menus';
+  private coming: Promise<void> | null = null;
   /** The land asked for has answered. */
   private entered = false;
 
@@ -126,12 +127,28 @@ export class WorldBoot {
    * The screens' kit is told the time of its pictures: `run` at a ride's beginning, `menus` when the ride is
    * left, each once at the change and not between (a Retry inside a ride tells nothing). The kit's own queue
    * keeps the order; a call that fails is the kit's stand-ins and no fault of the ride.
+   * Answers the kit's answer to `menus` for the caller to wait for, never one that fails; null where nothing new
+   * was told, where the kit takes no such word, and for `run`.
    */
-  holds(kit: TakesHold, word: 'run' | 'menus'): void {
-    if (word === this.held) return;
+  holds(kit: TakesHold, word: 'run' | 'menus'): Promise<void> | null {
+    if (word === this.held) return null;
     this.held = word;
-    void kit.hold?.(word)?.catch(() => undefined);
+    const asked = kit.hold?.(word);
+    this.coming = null;
+    if (asked === undefined) return null;
+    const settled: Promise<void> = asked.catch(() => undefined).then(() => { if (this.coming === settled) this.coming = null; });
+    // The menus' pictures are waited for (holding); the ride's are not: it is told and goes on.
+    if (word !== 'menus') return null;
+    this.coming = settled;
+    return settled;
   }
+  /**
+   * True from the telling of `menus` until the kit has answered it, well or not: the menus' pictures are being
+   * made again, and no menu is laid until they have come (src/app/game.ts, refresh). The lead's ruling of Dec
+   * 3, 2026, 3:30 PM MT (O732): "the menu's first frame waits with the loading look". It ends at once where the
+   * ride is told before the answer.
+   */
+  holding(): boolean { return this.coming !== null; }
 
-  report(): WorldReport { return { level: this.level, entering: this.entering(), painted: this.stands, quality: this.told, flashing: this.flash, held: this.held, faults: this.door.faults() }; }
+  report(): WorldReport { return { level: this.level, entering: this.entering(), painted: this.stands, quality: this.told, flashing: this.flash, held: this.held, holding: this.holding(), faults: this.door.faults() }; }
 }
