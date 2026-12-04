@@ -2,6 +2,22 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE TWO LISTS OF THE LINE RULE READ FROM THE DATA (Dec 3, 2026, 9:34 PM MT)
+
+Code bf8ef0233 (red 70bf3e7a2 beneath it: 1 failed of 9, "expected true to be false"). The carried open of
+1:58 PM MT (the lead's ruling: the 13 little words and the 1 sentence key move into the data by its maker, the
+swap of the import mine once DV27 is on main). MEASURED: DV27 34cbaffb is an ancestor of origin/main 55509eeef;
+`views.lineBreakRules` equals the file that ends (13 little words, 1 sentence key, 0 differ).
+- `src/ui/line-break.ts`: reads `views.lineBreakRules.little` and `.sentenceKeys`; no other line moved.
+- `src/ui/line-break-rules.json`: ended. `tests/ui/breaks/record-lines.py --fixture` writes the fixture only.
+- `tests/ui/line-break.test.ts`: the test of the two lists now holds that they are the view's and that the
+  folder keeps no copy (9 of 9; the 1,434 rows of the record's lines equal as before).
+THE WHOLE `npm test` on 61e9cb27c, before this swap (9:09 to 9:29 PM MT, niced, alone): 755 files passed, 0 failed;
+11,389 passed, 1 expected fail, 50 skipped, 9 todo; exit 0. QUICK LIST on bf8ef0233 with
+tests/data/line-break-rules.test.ts (9:30 to 9:33 PM MT): 152 files, 1,718 passed, 2 skipped, exit 0; tsc clean;
+build 0 (3,428 files, 95,382,137 bytes); hostcheck PASS. Both before the landed t36 is merged; the whole run is
+made anew on the merge.
+
 ## THE HUD'S 3 PX (O640): THE CAUSE FOUND AND CURED IN THE PAINTER (Dec 3, 2026, 9:10 PM MT)
 
 Code 61e9cb27c (red 7c73467b5 beneath it). FILES: `src/ui/paint.ts` (lent to me), `tests/ui/paint-treatment.test.ts`.
