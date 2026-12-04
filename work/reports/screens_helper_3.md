@@ -2,6 +2,94 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE hl WORD'S COLOUR, THE PAINTER'S HALF; THE THREE UNKNOWNS COUNTED BY CHECKS IN THE TREE; THE LETTER SPACING (Dec 4, 2026, 5:42 AM MT)
+
+The lead's order of 5:09 AM MT, (a) to (c). Code df1d6623b (red ae0959c9c beneath it), on 027695154 = the
+t39 hand-in d5c407762 + G's rev L ed6a43852. MANIFEST.json not moved.
+
+THE WHOLE `npm test` on 027695154 (4:50:34 to 5:14:06 AM MT, niced, alone): exit 0; 871 files; 12,930 passed,
+6 expected fail, 51 skipped, 9 todo. QUICK LIST on df1d6623b (5:29:35 to 5:33:38 AM MT): tsc 0; 175 files,
+1,921 passed, 2 skipped; build 0 (3,538 files, 100,685,932 bytes); hostcheck PASS. No whole run on df1d6623b
+yet: it is made on the merge of G's half.
+
+### (a) THE hl WORD'S COLOUR: the painter's half stands; the composer's half is G's and not yet in
+
+SEEN before any code (the record's proof gallery/found_banner/found_banner_computer.webp beside a still of the
+page): the record draws "Pyre Nova" gold, the page drew it cream as the sentence.
+- RED ae0959c9c: `tests/ui/paint-lit.test.ts` (12 tests; `src/ui/lit` did not exist) and the page check
+  `node tests/ui/stills/lit3.mjs`: each `hl` words element of the carried layouts (12, all found_banner) and
+  two turned looks (centred with a middle word lit too; right-set with the first word lit and the painter's
+  own wrap) is laid three times by the painter, PLAIN (no hl), LIT (its hl) and WHOLE (the whole word in the
+  hl colour), and the DRAWN picture is read: every letter's pixel of LIT is PLAIN's or WHOLE's, the lit
+  strings' are WHOLE's and the rest PLAIN's. Red: 14 of 14 failed in each of the four windows (of LIT as WHOLE 0).
+- GREEN df1d6623b: `src/ui/lit.ts` (`litRuns`: where the strings stand in the drawn lines, every place, a
+  string broken over a line's end a run on each line; `litBands`: the bands of the canvas the runs' letters
+  lie in) and `src/ui/paint.ts` `LitWord`: the word and a copy of it in the hl colour at one place and scale,
+  the copy shown inside the bands and the word outside them. MEASURED: paint-lit 12 of 12; lit3 14 of 14 in
+  each of the four windows, "as neither 0" on every row (wide, as carried at 100%: 4,473 px of letters, 1,004
+  as WHOLE, 3,469 as PLAIN). tests/ui whole: 118 files, 1,305 passed, 2 skipped.
+- THROWN AWAY on the way: the hl colour as a pattern fill of one canvas. MEASURED: of 4,473 px of letters
+  2,333 were neither colour (the pattern drew every letter darker, 7 to 17 of 255, sentence and name alike).
+  Not committed.
+- The painter reads `hl?: { words: readonly string[]; color: Paint }` off the text item (type `Lit`). A word
+  of a treatment drawn in layers takes none (compose.py l.949). The shadow is the word's own. STATED, not
+  measured: a lit word is two canvases and two masks; found_banner holds one such word.
+- NOT YET: compose.ts hands no `hl` (G's file), so the game draws the banner as before; the binder sets the
+  found weapon's name as the hl string (G's file; today the sample 'Pyre Nova' would stay lit whatever is
+  found). G mailed at 5:17 and 5:34 AM MT with the shape. The stills of the banner at 100 and 400 percent
+  beside the record's are made when his half is merged; none is claimed here.
+
+### (b) THE THREE UNKNOWNS OF O640 AND O655, counted on df1d6623b by checks that are in the tree
+
+A CORRECTION of the section below (4:44 AM MT): it said the 3 and the 18 were counted "by a scratch count that
+is in no tree". That was wrong: the two commands were in the tree since Dec 3 (`node tests/ui/breaks/
+page-lines.mjs`, then `tests/ui/breaks/record-lines.py`). Only the 20 of 359 was a scratch count; it is in the
+tree now as `tests/ui/stills/rows3.py`. `record-lines.py` now prints each counted word by name. None of the
+three is a gate, none builds a tolerance, none fails anything.
+
+1. THE WORDS OFF THE PROOF'S ROW (O640; was 20 of 359 on c2fcfc80): **19 of 354, each 1 or 2 px; 335 on the
+   row; no match 9** (`python3 tests/ui/stills/rows3.py`, the same four moments in the four windows, stills of
+   a build of df1d6623b). By name: resume_panel panel: iPad `lettering word` -1, `LEVEL SELECT word` -1, `door
+   STORE` -1; sideways phone `door STORE` -2; upright phone `door STABLE` -2. level_up hand_standard: computer
+   `damage number 164` -1; iPad `damage number 164` -1, `title banner word` +1, `Greatsword foot 1` -1, `tool
+   hold helper` +1; sideways phone `badge Mutation` -1; upright phone `damage number 164` +1, `damage number
+   96` -1, `Greatsword foot 1` -1, `badge Mutation` +1, `tool skip word` +1. codex_bestiary entry: computer
+   `chip Gloaming Glade` +1; the two phones `lore` +2 (a word of many lines: the canvas-a-line row). hud
+   hud_wave: 28 of 28 on the row. The 359 and the 354 differ by the words the measure matches (no match 9).
+2. THE WORDS BESIDE AN ICON THAT BREAK OTHERWISE (O655; was 3 on 77eebbac): **6, on 4 screens** (files 3,261;
+   words drawn 59,039; compared 61,700; with their lines told 26,995). Each has the record's count of lines,
+   broken at another word, and each is a word beside an icon, which the breaker does not tell:
+   resume_panel discard_prompt and incompatible, upright phone: `Resume card, unreadable run, reason line`;
+   save_notices other_tab and settings save_read_only, upright phone at 150%: `banner other_tab words` (the
+   record "Dusk Knight is open / in another tab", the page "Dusk Knight is / open in another tab");
+   teach_captions teach_first_hand and teach_second_hand, sideways phone at 150%: `pane foot 1` (the record
+   "Your mount gains / Frost Breath.", the page "Your mount gains Frost / Breath."). SEEN in that last: the
+   page breaks a name over two lines there, which the record's rule does not. Not cured: the record's tool
+   does not know the room beside an icon, so which lines are right is UNKNOWN.
+3. THE TOLD WORDS WIDER THAN THEIR ROOM (O655; was 18, 15 by the canvas's width alone): **19, 16 by the
+   canvas's width alone**, each one line, each over by less than a pixel but one (buy_confirm's title, 969.68
+   px and 0.72 px of spacing in 969 px, at three Text sizes). By name: buy_confirm look upright phone x3;
+   evolve_fuse_choice choice_two_changes iPad 150% `Sunderlance` (473.01 in 473); kit_swatch swatch computer
+   `Evolves with Whetstone` (291.79 in 291.5); settings `Off` on the computer at 125% (61.51 in 61) and 150%
+   (73.11 in 73), 10 words in 8 files; teach_captions teach_first_boss_alt computer 150% (1,352.06 in 1,352);
+   victory iPad 150% `Blight Curse` x3 (380.36 and 0.64 of spacing in 381: by the spacing only). The painter
+   draws such a word smaller by its old rule. NOT CURED, no tolerance built.
+
+### (c) THE LETTER SPACING AGAINST THE PROOF'S CSS
+
+WHAT IT TAKES, one line: the proof and a still of the same moment, and a word's two halves slid sideways
+against the proof's; the right half's slide less the left's is the letters' room that differs. It was under an
+hour, so it is done: `python3 tests/ui/stills/rows3.py --spacing`.
+MEASURED on df1d6623b, the same four moments, four windows: **98 words with letter spacing, 82 set as the
+proof (0 px between the halves), 9 at +1, 2 at -1; 5 others (+2 twice, -5 twice, +10), all of them dock doors'
+words beside an icon, where the measure takes the icon in.** The 245 words with NO spacing read the same
+spread: 200 at 0, 20 at +1, 18 at -1, 7 others. So the measure finds no spacing other than the proof's beyond
+what it reads where no spacing is drawn. By arithmetic the two are one number: the record writes `tracking_em`
+em of a size in points on a page shown larger by the pixels of a point (compose.py l.943, l.1583), the
+painter tracking x the size in px (`layingOf`). UNKNOWN: whether the lean among the tracked words (+1 nine
+times, -1 twice; the untracked 20 and 18) is the spacing; it would be under a third of a pixel a letter, and a
+whole word is 1 px off at most. Not looked into further.
+
 ## THE t39 HAND-IN IS d5c407762 ON THE LANDED MAIN; O640 AND O655 FOR THE MAPPER (Dec 4, 2026, 4:44 AM MT)
 
 Handed in to the lead at 4:43 AM MT: d5c407762b3e5f0c2172556266c52d3d6d26be29. It is the candidate b8b2da259
