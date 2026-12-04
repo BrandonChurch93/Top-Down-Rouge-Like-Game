@@ -6,6 +6,38 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### LIMITS 1 (Dec 4, 2026, 2:01 AM MT): every test file of the G2 screens sets a named time limit; for t39
+
+`8ded3bf0708af9530616eb7823dd0b8864e494b1` = O83 rev 2 (e79c5db9, the section below) + two commits, tests alone:
+- `8ac8f75ba`, red first: `tests/ui/binders/g2-limits.test.ts`, two tests. (a) every `*.test.ts` of
+  `tests/ui/binders` that reads `./g2-kit` holds the line `vi.setConfig({ testTimeout: G2_READS_FILES_MS });`;
+  (b) no `g2Patience(walk)` is under `G2_READS_FILES_MS`. MEASURED at that commit: 2 of 2 red.
+- `8ded3bf07`, the sweep: that line under the imports of 21 files (`tests/ui/binders/` buy_confirm, data-tables,
+  g2-road, g2-turn, g2-view, land_view-road, loadout-road, main_menu, mount_won, outfitter, refund_confirm,
+  remap_keys, settings-packs, settings, stable, store, teach-ride-devices, title, upgrades, world_map, and
+  `tests/ui/composed-paths.test.ts`); `g2Patience` in `tests/ui/binders/g2-kit.ts` is now the larger of the
+  walk's measured time eight times over and `G2_READS_FILES_MS`. No expect moved; no file of another owner
+  touched (`land_view.test.ts`, `loadout.test.ts`, G's and G3's tests stand as they were).
+
+The lead's rule 1 (mail of 1:22 AM MT): "at least 240,000 for a test that rides the real loop, at least 60,000
+for one that reads a pack, a carried file or decodes pictures; none stands on vitest's own 5,000". MEASURED by
+a search of the 21 files: none steps the loop (what they take of `src/sim` is `buildData`, `firstRideStart` and
+`levelId` of `src/sim/contract/index`), so each takes the 60,000 ms name, and none stands on vitest's own.
+
+MEASURED on `8ded3bf0` (it holds the landed main 43ae4af6; main is f7132890 now, three files of kit/addenda
+over it, not merged here):
+- `npx tsc --noEmit -p .` printed nothing.
+- The quick list, 1:32 to 1:36 AM MT, niced, alone: 183 files, 183 passed; 2,181 tests: 2,179 passed, 0 failed,
+  2 skipped.
+- Whole `npm test`, 1:36 to 1:59 AM MT, niced, ALONE (nothing beside it on my machine): exit 0; 809 files, 809
+  passed; 12,171 tests: 12,110 passed, 0 failed, 1 expected fail, 51 skipped, 9 todo; 1,387.74 s.
+- `npm run build` exit 0; `node tools/hostcheck.mjs` PASS.
+- `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints nothing.
+- `src/data/MANIFEST.json` not moved. No layout, kit or style file touched: nothing for the sheets' painter.
+
+NOT DONE: the scratch union with `origin/trial/t38` (not on origin at 2:00 AM MT) and its whole run; the merge
+of the landed main at the landing mail. Hand-in by mail waits for those (the lead's wait rule, 1:53 AM MT).
+
 ### O83 rev 2 (Dec 4, 2026, 1:30 AM MT): the landed main 43ae4af6 merged, a named time limit for O83's three tests; handed in for t38
 
 `e79c5db9346febd2473e45f7e712029dbca772d8` = O83 rev 1 (7bb9ba38, the section below) + the merge of the landed
