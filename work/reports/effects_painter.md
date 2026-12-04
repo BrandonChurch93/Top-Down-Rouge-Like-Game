@@ -1,5 +1,16 @@
 # effects_painter: report (newest on top)
 
+## THE CENSER'S REV HANDED IN on the landed main 43ae4af6 (written 1:23 AM MT, Dec 4, 2026)
+
+Start 2:32 AM MT, Dec 3; 1371 working minutes at this writing. Takes: 17 made, 16 kept, all `gpt_image_2_6_flare`; none new.
+
+- THE HAND-IN: the tip of `agent/world-effects` that holds this section (its full sha is in the mail), on the merge bc51a3c98f4d9d0939f1cb6abaf2b7b45d558aac of the landed main 43ae4af65b8599bed82c3db995d1442215cdc460 (merged, never rebased; `ASSETS.md` is main's bytes, whole, with this branch's two rows at the end). It holds FX 21 rev 2 (rev 1 06db15c1 is TAKEN) and THE CENSER'S REV (BUILD-37 4): RED ef768584d89b49b992e69643bb9e39ce1f4327c6, GREEN 8d2b7d6a2daacf0a16f78a8c4b8088a7c92eb35c, the dev page's mends, the five sheets made anew (38d4781a), the glints' sheet and its words (no code of the glints).
+- MEASURED, THE WHOLE RUN, on a scratch union that is never pushed (bcf5154c1258df26307272657a4c61eacab5f68f = agent/world-effects 38d4781a + trial/t37 8bfbdb14, which landed as it stood), in a thrown-away worktree, `npm run art` run first, nothing of `public/assets/` committed, niced, 12:41 AM to 1:05 AM MT: `npm test` exit 1: 808 files, 807 passed, 1 failed; 12,115 tests passed, 1 failed, 1 expected fail, 51 skipped, 9 todo (1,375 s); `npm run build` exit 0; `npm run marks` PASS, 389 pictures. A FAULT OF THIS RUN'S WAY, said: light work of mine ran beside it from 12:50 AM (tsc and one test file in another tree); no time limit fell. Since 38d4781a the branch added words, two proof files and this report: no code.
+- THE ONE RED: `tests/doorways/picture-memory.test.ts` M12.8, the ledger is not current: the sheet common-0 is 2048x1684 in `pipeline/PICTURE-MEMORY.tsv` and 2048x1780 as made with the curls. It is the pack's and the ledger's: THE REV GOES THROUGH THE SHEETS' PAINTER, who alone commits register, pack and ledger: WORLD 18 carries it (the sheets' painter, 12:47 AM MT).
+- MEASURED, THE QUICK LIST, on the landed merge bc51a3c9: `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts tests/tools/marks.test.ts`: 17 files, 311 passed, 0 failed, 1 expected fail; `npx tsc --noEmit -p .` 0 errors; `npm run -s marks` PASS, 389 pictures.
+- NOT DONE, in the lead's order (12:44 AM MT): SECOND the glints' rev with the three mends, red first (prepared in a scratch tree, never pushed: its stills are being made); THIRD a sheet, nothing built, of the Censer's cure by form and motion; then the blight puff under the Censer's cap, red first.
+- ONE LINE FOR `kit/REQUESTS.md` (the lead's answer 2 of 12:13 AM MT): a longer life for the chest's ring alone: `src/scenes/level/model.ts` l.658 lists it with the one `this.life.ring` of l.832 (`LIFE_S.ring`, 21 ticks); the number is the scene's.
+
 ## BUILD-37 13: the three glints before and now, at game size in a crowd: A SHEET BEFORE A REV (written 12:05 AM MT, Dec 4, 2026)
 
 Start 2:32 AM MT, Dec 3; 1293 working minutes at this writing. Takes: 17 made, 16 kept; none new (three inked pieces cut by script from the kept `assets-src/fx-rings/original/t1_rings.png`, in a scratch tree that is never pushed).
