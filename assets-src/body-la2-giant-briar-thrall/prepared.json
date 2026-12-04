@@ -1,0 +1,527 @@
+{
+ "state": "PREPARED UP TO THE TAKE: no picture is generated, no take is made",
+ "id": "enemy_la2_giant_briar_thrall",
+ "name": "Giant Briar Thrall",
+ "land": 2,
+ "landName": "Blackwood Weald",
+ "giantOf": "Swarmer",
+ "card": {
+  "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+  "from": 184,
+  "to": 192,
+  "head": {
+   "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+   "line": 184,
+   "quote": "### Giant Briar Thrall"
+  }
+ },
+ "parent": {
+  "key": "EN12-1",
+  "name": "Briar Thrall",
+  "where": "top left",
+  "sheet": "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png",
+  "blob": "8a322b0fde5655a6f93283589fc8b47ffbbf6eb4",
+  "seed": [
+   250,
+   250
+  ],
+  "box": [
+   62,
+   49,
+   500,
+   457
+  ],
+  "paintPx": 81680,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN12-1-briar-thrall-cut.png",
+   "w": 438,
+   "h": 408,
+   "bytes": 251645,
+   "sha256": "db04d776e77e29e50f3de11f69927fc62b32997fb62b2543d1300515571c0ff7"
+  },
+  "crop": {
+   "file": "passed-in/EN12-1-briar-thrall-crop.png",
+   "w": 486,
+   "h": 456,
+   "bytes": 210923,
+   "sha256": "b66c9f46c87c4bcd830c4624cc716d1c7393d0ac51e2dc70ed2acfebe66a5a3e"
+  }
+ },
+ "gait": {
+  "card": "Walk",
+  "rest": "Walk",
+  "from": {
+   "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+   "line": 186,
+   "quote": "jerky Walk, narrow hips and elbows bigger than knees"
+  },
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1",
+   "opening-2"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+   "line": 188,
+   "quote": "Opening, both wrists hang below belt, sockets down; ribs pull inward and leaf apron stirs"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 618,
+   "quote": "leans on its cleaver, snout down, sides heaving, shield dragging"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+  "line": 187,
+  "quote": "Painted apart: twig crown, leaf apron, rooted hips and long claw hands"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "hook-tell",
+   "keys": [
+    "hook-tell-1",
+    "hook-tell-2",
+    "hook-tell-3",
+    "hook-tell-4"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+    "line": 189,
+    "quote": "Tell 4"
+   }
+  },
+  {
+   "clip": "hook-recovery",
+   "keys": [
+    "hook-recovery-1",
+    "hook-recovery-2",
+    "hook-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+    "line": 189,
+    "quote": "Recovery 3"
+   }
+  },
+  {
+   "clip": "cry-tell",
+   "keys": [
+    "cry-tell-1",
+    "cry-tell-2",
+    "cry-tell-3",
+    "cry-tell-4"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+    "line": 191,
+    "quote": "Tell 4"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "figures": 1,
+   "keys": [],
+   "aspect_ratio": "1:1",
+   "passedIn": [
+    "passed-in/EN12-1-briar-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "what": "the Giant Briar Thrall's own painting, alone: the reference pose of every sheet after it",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 5,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-3",
+    "move-4"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "<the crop of the kept look>",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the walk, the card's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+     "line": 186,
+     "quote": "jerky Walk, narrow hips and elbows bigger than knees"
+    }
+   ],
+   "gait": "Walk",
+   "pick": "four keys of the walk, as the Keep's giant has (the regular's walk repainted at the giant's size); the giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "<the crop of the kept look>",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+     "line": 188,
+     "quote": "entry, leaf apron rises, claws uncurl, sockets peer out"
+    }
+   ],
+   "pick": "three keys, one for each of the card's three phrases.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 4,
+   "keys": [
+    "rest-1",
+    "rest-2",
+    "rest-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "<the crop of the kept look>",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+     "line": 188,
+     "quote": "Rest, crown sways and fingers fold, eyes level"
+    }
+   ],
+   "pick": "three keys (eyes level; the crown sways; the fingers fold), as the Keep's giant rests on three.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 3,
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "<the crop of the kept look>",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the opening pose, winded",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+     "line": 188,
+     "quote": "Opening, both wrists hang below belt, sockets down; ribs pull inward and leaf apron stirs"
+    }
+   ],
+   "pick": "two keys, the breath in and the breath out, so that the hold is alive by paint as well as by code (the card: \"keep every hold alive, never frozen for longer than 0.25 s\", l.5); the Keep's giant has one key and breathes by code.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 4,
+   "keys": [
+    "flinch-1",
+    "flinch-2",
+    "flinch-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "<the crop of the kept look>",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+     "line": 188,
+     "quote": "Flinch, crown slews while free wrist folds, sockets recover"
+    }
+   ],
+   "pick": "three keys, as the Keep's giant flinches on three.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_hooktell",
+   "piece": "hook-tell",
+   "figures": 5,
+   "keys": [
+    "hook-tell-1",
+    "hook-tell-2",
+    "hook-tell-3",
+    "hook-tell-4"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "<the crop of the kept look>",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Giant Hook",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+     "line": 189,
+     "quote": "Tell 4: toe roots spread, sockets lower; fingers hook sideways; elbows fan, eyes set; claws form a wide notch"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_hookstrike",
+   "piece": "hook-strike",
+   "figures": 4,
+   "keys": [
+    "hook-strike-1",
+    "hook-strike-2",
+    "hook-strike-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "<the crop of the kept look>",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Giant Hook",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+     "line": 189,
+     "quote": "Impact: paired claws snap across the fan on one beat, eyes through gap"
+    },
+    {
+     "file": "game-plan/ENEMIES-behaviours.md",
+     "line": 106,
+     "quote": "S1 snaps the limb across the fan at damage onset, S2 follows through past the far shoulder, S3 overshoots then starts to settle"
+    },
+    {
+     "file": "game-plan/ENEMIES-behaviours.md",
+     "line": 108,
+     "quote": "3 / 3 / 3, repaint the regular pose set at 2.5x"
+    }
+   ],
+   "pick": "three keys of the strike: the card's impact as the first, then the follow-through and the settle of the inherited move's own card, as the Keep's giant strikes on three.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_hookrecovery",
+   "piece": "hook-recovery",
+   "figures": 4,
+   "keys": [
+    "hook-recovery-1",
+    "hook-recovery-2",
+    "hook-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "<the crop of the kept look>",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Giant Hook",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+     "line": 189,
+     "quote": "Recovery 3: wrists sag; one foot comes under hips; sockets lift as wrists close"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_crytell",
+   "piece": "cry-tell",
+   "figures": 5,
+   "keys": [
+    "cry-tell-1",
+    "cry-tell-2",
+    "cry-tell-3",
+    "cry-tell-4"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "<the crop of the kept look>",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of Warcry Rally",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+     "line": 191,
+     "quote": "Tell 4: wrists cross ribs; hooks rake ribs; narrow crown bends back, eyes high; sockets hold as fingers open at chest"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_crystrike",
+   "piece": "cry-strike",
+   "figures": 3,
+   "keys": [
+    "cry-strike-1",
+    "cry-strike-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "<the crop of the kept look>",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the release of Warcry Rally",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+     "line": 191,
+     "quote": "Impact: hollow trunk groans, head stretches and band starts; travel: loose apron flares while band grows"
+    }
+   ],
+   "pick": "two keys, the card's impact and its travel; the Keep's giant has one.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cryrecovery",
+   "piece": "cry-recovery",
+   "figures": 4,
+   "keys": [
+    "cry-recovery-1",
+    "cry-recovery-2",
+    "cry-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "<the crop of the kept look>",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the recovery of Warcry Rally",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+     "line": 191,
+     "quote": "keys: claws to hips; crown tips down; apron and eyes settle"
+    }
+   ],
+   "pick": "three keys, the three the card names after \"keys:\".",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "<the crop of the kept look>",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the death",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+     "line": 188,
+     "quote": "Death, crown drops, claws flatten, apart-painted leaves and brief sap spray fade"
+    }
+   ],
+   "pick": "three keys, as the Keep's giant dies on three; the falling leaves and the spray are laid by code and by the effects, not painted into a key.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "keys": [
+  "cry-recovery-1",
+  "cry-recovery-2",
+  "cry-recovery-3",
+  "cry-strike-1",
+  "cry-strike-2",
+  "cry-tell-1",
+  "cry-tell-2",
+  "cry-tell-3",
+  "cry-tell-4",
+  "death-1",
+  "death-2",
+  "death-3",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "flinch-3",
+  "hook-recovery-1",
+  "hook-recovery-2",
+  "hook-recovery-3",
+  "hook-strike-1",
+  "hook-strike-2",
+  "hook-strike-3",
+  "hook-tell-1",
+  "hook-tell-2",
+  "hook-tell-3",
+  "hook-tell-4",
+  "move-1",
+  "move-2",
+  "move-3",
+  "move-4",
+  "opening-1",
+  "opening-2",
+  "rest-1",
+  "rest-2",
+  "rest-3"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan."
+}
