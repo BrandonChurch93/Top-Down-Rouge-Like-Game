@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldShape, WorldSink } from '../../../src/contracts/world';
 import { FLAG } from '../../../src/world/index';
 import { PAINTED, bodyLines, installBodies } from '../../../src/world/bodies/index';
-import { FLASHING_OFF, FLASHING_REDUCED, edgeAndShadow, eliteRim, hitLookOf, iceBlock, lineColour, lineNumber, reducedHitTint, veteranRing } from '../../../src/world/bodies/plan';
+import { FLASHING_OFF, FLASHING_REDUCED, HIT_LOOK, edgeAndShadow, eliteRim, hitLookOf, iceBlock, lineColour, lineNumber, reducedHitTint, veteranRing } from '../../../src/world/bodies/plan';
 import { FROZEN_ITEM, ICE, frozenMark, iceLeanOf } from '../../../src/world/bodies/ice';
 import { frozenOf, regularBody, regularPainter, veteranBit } from '../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../src/world/bodies/regular';
@@ -128,7 +128,7 @@ describe('what a hit lays under the player\'s flashing (the scene\'s sink.flashi
     expect(f[0]!.tint).toBe(WHITE);
     expect(f[0]!.tint).not.toBe(lineColour('edge_dark_rgb'));
     expect(f[0]).toMatchObject({ tint: tint.rgb, alpha: tint.alpha, add: false });
-    expect(tint).toEqual({ rgb: WHITE, alpha: lineNumber('contact_shadow_alpha_pct') / 100, ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')) });
+    expect(tint).toEqual({ rgb: WHITE, alpha: HIT_LOOK.reducedAlpha, ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')) });
     expect(tint.alpha).toBeGreaterThan(0);
     // capped: never above half of on's (on lays its shape whole)
     expect(tint.alpha).toBeLessThanOrEqual(flashOf(undefined)[0]!.alpha / 2);

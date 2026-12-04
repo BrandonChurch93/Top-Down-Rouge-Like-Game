@@ -234,27 +234,37 @@ export function hitLookOf(flashing: string | undefined): 'white' | 'tint' | 'non
 const HIT_SHAPE_RGB = 0xffffff;
 
 /**
+ * PICKS of the hit's look: shares, none a number of the plan (as the ice's look values, ice.ts, ICE).
+ * A name of its own for each (the manager's BUILD-49, 35, 4 (b)): no look value of the hit reads a line of the
+ * plan that stands for another thing, so the contact shadow never moves with the hit's tint, nor the tint
+ * with the shadow (tests/world/bodies/hit-look.test.ts holds the two apart).
+ */
+export const HIT_LOOK = {
+  /**
+   * The opacity of the body's white shape under Flashing `reduced`, as a share of on's (on lays it whole).
+   * RULED (BUILD-47, BUILD-49; the lead's mails of Dec 4, 2026, 6:12 to 6:26 AM MT; GAME-PLAN-settings.md
+   * l.36): about a third of on's, never above half, told from no hit at the game's size with no pair beside
+   * it. PICK of the number, taken by the lead: a little over a third; at 100 percent the pale wash is told
+   * from no hit and the body's drawing stays readable through it (the measures: reduced-hit.test.ts).
+   */
+  reducedAlpha: 0.35,
+};
+
+/**
  * The hit under `reduced`: a CAPPED PULSE. The body's own shape (its `flash-` frame) laid over it, not added,
  * in `rgb` at `alpha`, for `ticks` from the hit (`reduce_motion_HitFlash_tint_s`, read here alone; the scene's
  * flag stands `HitFlash_s` from the hit and times nothing of this).
- * RULED (the manager's BUILD-47 and the lead's mail of Dec 4, 2026, 6:12 AM MT; GAME-PLAN-settings.md l.36,
- * `reduced caps luminance pulses and drops bright strike flares`): under reduced the pulse is capped, not
- * gone: on's own colour, about a third of on's, never above half of on's, never a white-out, no rim flare.
- * Under Reduce Motion (l.97, `a gentle 0.05 s opacity tint with no bright pulse`) the same capped shape stands
- * for its time. The dark tint that stood here before moved a body by 13 to 16 of 255 toward the dark and was
- * told from no hit only with the two side by side.
- * PICK of the strength (the plan gives none; the ruling leaves it to the painter's eye at the game's size):
- * the opacity the plan gives the contact shadow (`contact_shadow_alpha_pct`, BALANCE-feel.md l.216), a little
- * over a third: at 100 percent the pale wash is told from no hit with nothing beside it, and the body's
- * drawing stays readable through it. tests/world/bodies/reduced-hit.test.ts holds it over the proofs' seen
- * level and under half of on's on a giant and a small body in the four windows.
+ * RULED (the manager's BUILD-47 and BUILD-49; GAME-PLAN-settings.md l.36, `reduced caps luminance pulses and
+ * drops bright strike flares`): under reduced the pulse is capped, not gone: on's own colour at a capped
+ * opacity, never a white-out, no rim flare. Under Reduce Motion (l.97, `a gentle 0.05 s opacity tint with
+ * no bright pulse`) the same capped shape stands for its time: a tint in a pale colour lightens what it lies
+ * on, and at a third of on's it is gentle. The dark tint that stood here before moved a body by 13 to 16 of
+ * 255 toward the dark and was told from no hit only with the two side by side.
+ * The strength is the hit's own look value (HIT_LOOK.reducedAlpha) and nothing else's.
  * One place for all painted bodies: the giants' painters read this too.
  */
 export function reducedHitTint(): { rgb: number; alpha: number; ticks: number } {
-  return {
-    rgb: HIT_SHAPE_RGB, alpha: lineNumber('contact_shadow_alpha_pct') / PER_CENT,
-    ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')),
-  };
+  return { rgb: HIT_SHAPE_RGB, alpha: HIT_LOOK.reducedAlpha, ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')) };
 }
 
 /** The class of an elite in the plan's table of classes (BALANCE-feel.md, the row Elite). */
