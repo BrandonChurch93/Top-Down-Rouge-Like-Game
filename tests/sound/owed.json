@@ -39,11 +39,7 @@
       "B114 attackBeat enemy_la2_giant_briar_thrall|Briar Snags|tell"
     ],
     "LA2 Hollow Sentinel": [
-      "B632 attackBeat enemy_la2_hollow_sentinel|Crossed Graft|tell",
       "B633 bossBeat enemy_la2_hollow_sentinel|B633"
-    ],
-    "LA2 Reliquary Hart": [
-      "B643 bossBeat enemy_la2_reliquary_hart|B643"
     ],
     "LA2 Rotcap Sporemother": [
       "B094 bossBeat enemy_la2_rotcap_sporemother|B094"
