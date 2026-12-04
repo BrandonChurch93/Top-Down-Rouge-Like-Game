@@ -20,12 +20,13 @@
 // ... pops it"): the weapons aim at bodies and the copy is none; it is with the contract's owner. The
 // outline's threads, ribbons and wisps (l.595, l.598), the step's body keys (l.596), the sounds: the
 // picture's and the sound's (the rule sends two words for the sound: the pop's, `pop` below, and the
-// step's, in `start`). The named elites' use of the rule (l.601): their own cards'.
+// step's, in `start`). The Huntsman of the Glade carries the rule as the named elite he is (l.601,
+// GLAMOUR_NAMED); his cards, and where they ask the rule's `start`, are the second hand's.
 import { CLOCKWISE, addHazard } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { hypot } from '../../core/math';
 import { enemyCardNumber } from '../../data/index';
-import { measure } from './bodies';
+import { measure, rosterBody } from './bodies';
 import type { Host, Laid, LandRule } from './frame';
 import { bagOf, hazardBy, inLesson, keysOf, rooted, shapeTouches, takePlace } from './hand';
 import { carries, onFloor, ruleCap, ruleInPlay } from './landrule';
@@ -45,24 +46,43 @@ export const COPY = 'landrule.glamour';
 export const GLAMOUR_CARRIERS: readonly string[] = ['Gloam Hound', "Will-o'-Wisp", 'Glamour Changeling'];
 
 /**
+ * The named elite that carries the rule (l.601: "The Huntsman, Giant Gloam Hound and Horse-Thief's named
+ * hounds use the same formula, cues, timing, caps and cancellation rules"; ENEMIES-elites.md l.439: "Once per
+ * life, after `arrival_grace_s` and before his first authored attack (LR467 (8)), Huntsman claims one shared
+ * `LandRule.FaeGlamourCap` slot (... across regulars, elites and fight carriers) on first clean view to
+ * project one shadowless teal-white outline copy"). One rule and one cap (the lead's word of Dec 4, 2026,
+ * 3:23 AM MT, by the second hand's agent's mail): his copy is this file's, his cards the second hand's
+ * (elites/play.ts), which asks the rule's `start` where his Glamour Spear-Vault is ready.
+ * NOT HERE: the Giant Gloam Hound and the Horse-Thief's named hounds, bodies of a fight (the lords' and the
+ * giants' own); no one asked for them.
+ */
+export const GLAMOUR_NAMED: readonly string[] = ['Huntsman of the Glade'];
+
+/**
  * The name's answer by a body's id, kept by the data it was read from (as bodies.ts keeps its bodies): the
  * rule is asked of every body on every tick on its land, and the name's test walks the catalogue and the
  * rosters (landrule.carries, rosterBody). Nothing of a run stands here: the data's own answer, read once.
  * On a level of another land the rule's calls ask the land first and no body at all (ruleland.ts).
  */
 const kept = new WeakMap<Ctx['data'], Map<Enemy['body'], boolean>>();
+/** The same for a body that comes as a named elite: its own answer, kept apart from its body's as a regular. */
+const keptNamed = new WeakMap<Ctx['data'], Map<Enemy['body'], boolean>>();
 
 /**
- * True for a body that can show a copy: one of the rule's three, as a regular or an elite (l.601). The
- * answer is landrule.carries' own: its test of the owner and the form first, as it makes it, then the
- * name's, kept by the body's id.
+ * True for a body that can show a copy: one of the rule's three, as a regular or an elite (l.601), or the
+ * named elite that carries it (GLAMOUR_NAMED), as a named elite alone. For the three the answer is
+ * landrule.carries' own: its test of the owner and the form first, as it makes it, then the name's, kept by
+ * the body's id; a named elite's name is read from the roster as that test reads it.
  */
 export function carriesGlamour(ctx: Ctx, e: Enemy): boolean {
-  if (e.owner !== 'enemies' || (e.form !== 'regular' && e.form !== 'elite')) return false;
-  let of = kept.get(ctx.data);
-  if (!of) kept.set(ctx.data, (of = new Map<Enemy['body'], boolean>()));
+  if (e.owner !== 'enemies') return false;
+  const named = e.form === 'namedElite';
+  if (!named && e.form !== 'regular' && e.form !== 'elite') return false;
+  const book = named ? keptNamed : kept;
+  let of = book.get(ctx.data);
+  if (!of) book.set(ctx.data, (of = new Map<Enemy['body'], boolean>()));
   let yes = of.get(e.body);
-  if (yes === undefined) of.set(e.body, (yes = carries(ctx, e, GLAMOUR_CARRIERS)));
+  if (yes === undefined) of.set(e.body, (yes = named ? GLAMOUR_NAMED.includes(rosterBody(ctx.data, e.body).name) : carries(ctx, e, GLAMOUR_CARRIERS)));
   return yes;
 }
 

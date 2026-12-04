@@ -8,7 +8,7 @@ import { CLOCKWISE, addHazard, sharedStatus, solidCircle } from '../../../src/si
 import type { Enemy, EnemyForm, Hazard, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, enemyCards, soundTriggerLines, soundTriggers } from '../../../src/data/index';
 import { bodyDef, bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
-import { COPY, GLAMOUR_CARRIERS, GLAMOUR_RULE, carriesGlamour, copyOf, copyOffset, formed, glamour, glamourMeasures, glamourStage, lessonCap } from '../../../src/sim/enemies/glamour';
+import { COPY, GLAMOUR_CARRIERS, GLAMOUR_NAMED, GLAMOUR_RULE, carriesGlamour, copyOf, copyOffset, formed, glamour, glamourMeasures, glamourStage, lessonCap } from '../../../src/sim/enemies/glamour';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { carries, ruleCap, ruleInPlay } from '../../../src/sim/enemies/landrule';
 import { COUNT_WORDS, NEUTRAL_CLASS, num } from '../../../src/sim/enemies/reads';
@@ -33,6 +33,7 @@ const CAP = 'LandRule.FaeGlamourCap';
 const BOLT = 'Single Bolt, Skirmisher';
 const SNAP = 'Shell Snap, Splitter';
 const [HOUND, WISP, CHANGELING] = GLAMOUR_CARRIERS as [string, string, string];
+const [HUNTSMAN] = GLAMOUR_NAMED as [string];
 
 const raw = (field: string): string => enemyCards.find((c) => c.heading === CARD)!.fields[field]!.raw;
 const idOf = (bed: Bed, name: string, land = LAND) => bodyId(bed.data, land, name);
@@ -209,6 +210,21 @@ describe('Fae Glamour: what the rule reads', () => {
     expect(yes).toBe(GLAMOUR_CARRIERS.length * 2 * 2);
   });
 
+  it('the Huntsman of the Glade carries the rule as the named elite he is, under no other form or owner, and no other body carries it as a named elite (l.601; ENEMIES-elites.md l.439)', () => {
+    const bed = bedAt();
+    const hunter = bed.put(idOf(bed, HUNTSMAN), 'namedElite', { x: 0, y: 0 });
+    const hound = put(bed, HOUND);
+    const forms: readonly EnemyForm[] = ['regular', 'elite', 'namedElite', 'giant', 'boss', 'helper', 'event', 'child', 'part'];
+    const owners: readonly Enemy['owner'][] = ['boss', 'enemies'];
+    const yes: string[] = [];
+    // There and back: the answer is kept by the body's id, and must not ride from one form to another.
+    const asks: Enemy[] = [];
+    for (const b of [hound, hunter]) for (const owner of owners) for (const form of forms) asks.push({ ...b, owner, form });
+    for (const e of [...asks, ...[...asks].reverse()]) if (carriesGlamour(bed.ctx, e)) yes.push(`${e.body === hunter.body ? HUNTSMAN : HOUND} ${e.owner} ${e.form}`);
+    const once = [`${HOUND} enemies regular`, `${HOUND} enemies elite`, `${HUNTSMAN} enemies namedElite`];
+    expect(yes).toEqual([...once, ...[...once].reverse()]);
+  });
+
   it('asks the land first: on a level of a land the rule is not of, no call of the rule asks anything of a body (ruleland.ts; l.514, l.517)', () => {
     // The first Ride: its own bodies and a carrier of each name, each handed to the rule behind a glass.
     const far = makeBed();
@@ -279,6 +295,22 @@ describe('Fae Glamour: the copy', () => {
     bed.step(1);
     expect(copies(bed, e)).toHaveLength(1);
     expect(glamourStage(e)).toBe('copy');
+  });
+
+  it('shows the Huntsman of the Glade no copy in his arrival grace and one on the first tick after it, beside him at the rule\'s offset for his radius, holding one place of the shared cap (ENEMIES-elites.md l.439; l.601)', () => {
+    const bed = bedAt();
+    // Far to the side of the rider, where no card of his own begins (the elites' hand plays his cards).
+    const v = bed.state.view;
+    const e = bed.put(idOf(bed, HUNTSMAN), 'namedElite', { x: v.x + v.w / 4, y: v.y });
+    bed.step(graceTicks(bed));
+    expect([copies(bed, e).length, glamourStage(e), ruleInPlay(bed.state, GLAMOUR_RULE)]).toEqual([0, 'none', 0]);
+    bed.step(1);
+    expect([copies(bed, e).length, glamourStage(e), ruleInPlay(bed.state, GLAMOUR_RULE)]).toEqual([1, 'copy', 1]);
+    const h = copyOf(bed.state, e)!;
+    const m = glamourMeasures();
+    expect(copyOffset(e)).toBe(Math.max(m.offset, 2 * e.radius + m.clearance));
+    expect(h.shape.kind === 'circle' ? h.shape.r : Number.NaN).toBe(e.radius);
+    expect(h.mark).toBeUndefined();
   });
 
   it('lays a circle of the body\'s radius that hurts nothing, with no danger mark, never live (l.595, l.597)', () => {

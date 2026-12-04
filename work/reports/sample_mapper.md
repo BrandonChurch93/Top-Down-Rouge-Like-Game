@@ -6,6 +6,62 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 18 (on agent/land-rules-78), Dec 4, 2026, 3:34 AM MT: the Huntsman of the Glade carries Fae Glamour (one side of a pair with the second hand's agent, for t39); rev 17's whole run
+
+A candidate for t39, on rev 17 (7e977696). Asked by the second hand's agent (elites_builder; its mail of
+3:24 AM MT, which quotes the lead's yes of 3:23 AM MT: "one rule and one cap ... no second copy of the rule in
+your folder. The two sides ride ONE trial"; rows O451, O479, O643). Two files of mine moved:
+src/sim/enemies/glamour.ts, tests/sim/enemies/glamour.test.ts. No file of another owner.
+
+- `GLAMOUR_NAMED` (new, exported): 'Huntsman of the Glade' (ENEMIES-behaviours.md l.601; ENEMIES-elites.md
+  l.439). `carriesGlamour` answers yes for him as a named elite of the enemies, on the rule's land (the
+  rule's calls ask `onRuleLand` first, as before), and for no other form of his body; no other body carries
+  the rule as a named elite. The answer for a named elite is kept apart from the body's as a regular.
+- What follows from it in this file with no further line, MEASURED in the real module: after his arrival
+  grace he is shown one copy, a circle of his radius with no mark, at the rule's offset for his radius, and
+  it holds one place of `LandRule.FaeGlamourCap` beside the regulars' and the elites'.
+- NOT MINE: where his Glamour Spear-Vault asks the rule's `start` (the step) is the second hand's file
+  (elites/play.ts, by its mail). Until that side is in, his copy ends with no step when his first card
+  begins (`look`: a copy whose body is in a card), as l.594 says of a card begun with no step.
+- RED FIRST, MEASURED (3:29 AM MT): 2 red of 2 with the name written and not read; after, the file's 50 green
+  and its 1 todo. No expect moved.
+
+### MEASURED
+
+- REV 17's WHOLE `npm test`, on the scratch 361c0030 (never pushed: 7e977696 merged with origin/trial/t38
+  aeaaa6a4), niced and ALONE (nothing beside it on my machine but the loop that waited for its end),
+  2:43:38 to 3:08:26 AM MT: exit 1; 865 files, 12,933 tests: 12,872 passed, 1 failed, 51 skipped, 9 todo.
+  THE ONE RED is a time limit and no file of mine: tests/world/kit/ui_kit.icon.test.ts (on trial/t38, not on
+  main), "the kit ships the web's files byte for byte under icon/ ...": "Test timed out in 5000ms"
+  (5,114 ms); run again alone at 3:09 AM MT: the file's 7 green, that test 2,058 ms; in the whole run of
+  2:14 AM MT it took 1,705 ms. It names no limit of its own (vitest's 5,000). After it on the same tree:
+  `npm run build` exit 0, `npx tsc --noEmit -p .` exit 0.
+- This rev's tree (3:30 to 3:33 AM MT, alone): tsc exit 0; `npx vitest run tests/sim/enemies
+  tests/sim/director tests/sound`: 124 files, 1,952 tests: 1,951 passed, 0 failed, 0 skipped, 1 todo.
+- This rev's whole `npm test` and build: on the scratch, alone, after this push; in the next entry and the
+  hand-in mail.
+- O548, glamour's side of `LandRule.keep`, built on a second scratch (never pushed: rev 17 merged with the
+  enemies' agent's origin/agent/enemies-t39 dac94f8b) and kept as a patch, not on this branch (the key does
+  not compile before the frame has it): `keep` on glamour's rule, and two played tests in place of the todo
+  (an elite whose copy was popped, and one whose copy stood, withdrawn and returned: no second copy, the
+  chance over, no place of the cap held; a fresh elite beside it is shown one). RED FIRST 2 of 2, then the
+  file's 50 green; tests/sim/enemies and tests/sim/director there: 128 files, 2,049 tests: 2,048 passed,
+  1 failed. THE ONE RED is not mine, MEASURED: tests/sim/director/walls-ride.test.ts, "the stored ride
+  replays/la1-1-none-seed-3.json of LA1.1 plays equal at every checkpoint and at its end" (index 24), red
+  the same on origin/agent/enemies-t39 dac94f8b alone in my clone (3:27 AM MT) and with my two files stashed.
+
+### PICKS
+
+1. glamour.ts, `GLAMOUR_NAMED` (l.601 names three, "The Huntsman, Giant Gloam Hound and Horse-Thief's named
+   hounds"; one was asked): the Huntsman alone; the other two are bodies of a fight and wait for their
+   owners' word. To undo: add the name.
+
+### NOT DONE
+
+- O548 on this branch: waits for `LandRule.keep` on main (the patch above is ready).
+- The Giant Gloam Hound and the Horse-Thief's named hounds (l.601): not asked, not built.
+- As rev 17 for the rest.
+
 ## LORD 5-8 and LAND RULES 7-8 rev 17 (on agent/land-rules-78), Dec 4, 2026, 2:44 AM MT: every test file of mine names its time limit (the lead's rule of 1:22 AM MT); rev 16's whole run
 
 A candidate for t39, on rev 16 (410b337b). Nineteen test files of mine moved, no file of src, no expect, no
