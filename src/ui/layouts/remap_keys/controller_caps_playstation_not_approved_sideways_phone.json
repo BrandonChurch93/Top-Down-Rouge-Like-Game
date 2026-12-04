@@ -1140,7 +1140,7 @@
           46.5,
           29.0
          ],
-         "part": "cap.trigger",
+         "part": "cap.trigger.wide",
          "style": "small_bold",
          "text": "L2",
          "free": true,
@@ -1206,7 +1206,7 @@
           46.5,
           29.0
          ],
-         "part": "cap.trigger",
+         "part": "cap.trigger.wide",
          "style": "small_bold",
          "text": "R2",
          "free": true,
@@ -1287,6 +1287,7 @@
   }
  ],
  "notes": [
-  "NOT APPROVED, the build's own: on the sideways_phone at Text size 100% the read-only row `Button prompts` stands on the tabs' line at its right (294 wide, the tabs 394), not on a line of its own over the list: with a line of its own the list keeps less than one row of height on this shape."
+  "NOT APPROVED, the build's own: on the sideways_phone at Text size 100% the read-only row `Button prompts` stands on the tabs' line at its right (294 wide, the tabs 394), not on a line of its own over the list: with a line of its own the list keeps less than one row of height on this shape.",
+  "NOT APPROVED, the build's own: the 2 caps L2, R2 wear the kit's wide plate `cap.trigger.wide`, as on the computer and the iPad, and not the piece `cap.trigger` the library's cap() names where the word holds in the piece (this shape at Text size 100%): the game holds no painting of the piece, so nothing would draw them. No box moves."
  ]
 }

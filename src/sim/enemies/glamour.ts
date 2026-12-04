@@ -352,11 +352,18 @@ function tick(state: State, ctx: Ctx, host: Host): void {
  * matches the carrier's approach gait" (l.595); the copy ends for a point that fails only where the card
  * may begin from the feet. To undo: drop the copy on every null from the point.
  * "If a slot or `StartGap` is the only thing missing, keep approaching with the copy and try again
- * normally" (l.595): a place refused keeps the copy and the hand goes on to its plain start, which asks the
- * same place for its own shapes. Where a slot or the gap was the cause the plain start is refused as well
- * and the body walks on with its copy; where the way out from the copy's point was the cause and the feet's
- * is kept, the plain tell begins and the copy ends at the next look ("If the first parent tell begins
- * without a completed step, this body cannot attempt another copy", l.594).
+ * normally" (l.595): a place refused for want of a slot or by the gap keeps the copy and the hand goes on
+ * to its plain start, which asks the same place and is refused as well; the body walks on with its copy.
+ * A place refused by the way out is the point failing "against the rest of the tests" ("escape", l.595):
+ * the copy ends, with no pop and no step, and the plain card is the body's to try from its feet. What
+ * refused the place is read from the frame's own order, with no new word of the host: Host.place asks for
+ * the shapes "only when a place is the body's to take" and asks Keep a way out of them last, so a refusal
+ * after the shapes were asked for is the way out's, and one before it is a slot's, the gap's or a hold's.
+ * PICK (l.595, "end the copy and try the plain parent attack independently", gives no time; l.39, "delay
+ * the later attack"): the frame holds a start it refused for want of a way out and asks the way out again
+ * no sooner than one step of its probe later, so the plain card asks from the feet at that asking and not
+ * on the tick the copy ended. To undo: keep the copy on every refusal (`return false` alone below), as it
+ * was until rev 12; the copy's point was then asked first at every asking and the plain card never.
  */
 function start(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readonly Laid[] | null): boolean {
   if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS) || !carriesGlamour(ctx, e)) return false;
@@ -383,7 +390,15 @@ function start(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readon
     return false;
   }
   const shapes = laid;
-  if (!takePlace(host, e, () => shapes)) return false;
+  let asked = false;
+  const taken = takePlace(host, e, () => {
+    asked = true;
+    return shapes;
+  });
+  if (!taken) {
+    if (asked) drop(state, e, 'end');
+    return false;
+  }
   note.st = STAGES.indexOf('step');
   note.left = Math.max(1, ctx.ticks(glamourMeasures().step));
   // The step's word for the sound (contract 3, V2, events.ts, ENEMY_BEATS 'copyStep'; SOUND.md l.575, L078,

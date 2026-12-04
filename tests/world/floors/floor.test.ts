@@ -399,13 +399,18 @@ describe('the floor as pixels at game size (LR330 point 1; floor_pixels.py)', ()
 
   it('the readings were made from these layouts and these pictures, and they pass', () => {
     const r = JSON.parse(readFileSync(join(HERE, 'readings.json'), 'utf8')) as {
-      pass: boolean; layouts_sha256: string; frames_sha256: Record<string, string>;
+      pass: boolean; layouts_sha256: string; frames_sha256: Record<string, string>; base_repeat?: boolean;
       floor: Record<string, { seam_base_alone: { pass: boolean; lines: number }; seam_with_decals: { pass: boolean; lines: number } }>;
       tile: { join: { pass: boolean; lines: unknown[] }; repeat: { pass: boolean; largest: number } };
       dummies: Record<string, { found?: boolean }>;
     };
     expect(r.layouts_sha256).toBe(sha(file));
     for (const [name, hash] of Object.entries(meta.files)) expect(r.frames_sha256[name], name).toBe(hash);
+    // FLOOR 11: the readings were made of the lay the part's own file names: the base one repeating picture (its
+    // "repeat", which the packer carries to the sheet and the loader to how the sheet is read past its edge)
+    const base = (JSON.parse(readFileSync(join(SRC, 'part.json'), 'utf8')) as { frames: { name: string; alone?: boolean; opaque?: boolean; repeat?: boolean }[] }).frames.find((f) => f.name === 'base');
+    expect(base).toMatchObject({ alone: true, opaque: true, repeat: true });
+    expect(r.base_repeat).toBe(true);
     expect(r.pass).toBe(true);
     const names = Object.keys(r.floor);
     for (const w of FOUR) expect(names.some((n) => n.startsWith(`${w}-`)), w).toBe(true);
