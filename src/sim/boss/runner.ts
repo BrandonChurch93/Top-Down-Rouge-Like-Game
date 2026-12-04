@@ -48,7 +48,7 @@ import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { addHazard } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { rad } from './kit';
@@ -324,7 +324,7 @@ export type RunnerOwn = LoopOwn & BeatsOwn & {
    * for the picture. Null with no such ring: none was asked, there was no way out of lane and ring together,
    * or the opening after the charge has ended.
    */
-  landing: { id: number; liveAt: Tick; endAt: Tick; neutral: Shape[] } | null;
+  landing: { id: number; liveAt: Tick; endAt: Tick; neutral: AnyShape[] } | null;
 };
 
 /** The lane of a Wheel and Gore as it locked: from the front edge of its body to the lane's end. */
@@ -335,12 +335,12 @@ export type LandingMark = {
   /** The hazard's `attack`. */
   name: string;
   class: DamageClass;
-  /** The ring, locked with the lane. */
-  ring: Shape;
+  /** The ring, locked with the lane: any shape of the contract, a box among them. */
+  ring: AnyShape;
   /** How long the ring hurts from the charge's arrival, in seconds. */
   lifeS: number;
   /** Marks of no class beside it: no hazard, kept in the bag's `landing` for the picture. */
-  neutral: Shape[];
+  neutral: AnyShape[];
 };
 
 export function runnerOwn(fight: BossFight): RunnerOwn {

@@ -8,6 +8,8 @@
 //                                                      and of its elite alone at the window's size
 //   --windows wide,ipad   only the windows named     --seed 2   another seed (1 where none is given)     --at 60   another second
 //   --out out/work/x      another folder under out/ for what it writes
+//   --row computer        the run in that cap row and not in the window's own (dev/rows.mjs: the wide window rides
+//                         computer, the iPad ipad, both phones phone, as the game's own run does): a control
 //   --probe 30,45,60      only says, for each second named, how many of each painted body stand in the view, which way
 //                         they move and how many elites are in the view
 //   --death 200            instead of the stills: ride to that second, then on to the first painted body that lies
@@ -49,6 +51,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
+import { pageRowOf } from './rows.mjs';
 
 const STILL_KIND = 'png';
 const a = args();
@@ -96,6 +99,9 @@ try {
   mkdirSync(at(OUT), { recursive: true });
   for (const name of names) {
     const { width, height } = cfg.windows[name];
+    // the cap row of the window, as the game's own run rides it (rows.mjs; O535, the lead's yes of Dec 3, 5:49 PM MT)
+    // --row computer: the control, the run in another row than the window's own (which rides moved by the row alone)
+    const row = typeof a.row === 'string' ? a.row : pageRowOf(name);
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const outside = [];
@@ -111,7 +117,7 @@ try {
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const loaded = await page.evaluate(() => window.bodiesDev.load());
-    await page.evaluate(([s, m, k, p]) => { window.bodiesDev.ride(m, p); window.bodiesDev.startRun('computer', s, k); }, [seed, RIDER, MEET, CROSS ? a.part : null]);
+    await page.evaluate(([s, m, k, p, row]) => { window.bodiesDev.ride(m, p); window.bodiesDev.startRun(row, s, k); }, [seed, RIDER, MEET, CROSS ? a.part : null, row]);
     if (typeof a.probe === 'string') {
       // which second shows the crowd: the boars in the view at each second named, and nothing else
       for (const sec of a.probe.split(',').map(Number)) {
@@ -133,10 +139,10 @@ try {
       const starter = typeof a.starter === 'string' ? a.starter : 'longbow';
       // the cap row of the window (LR515: the judged windows' rows), which the page hands a strip's sink with the
       // width and the height; in the level the scene's own sink says height and row since T34's main (R77), and
-      // the page hands nothing there (its runs are all of the row `computer`, and the level names no veteran)
-      const capRow = name === 'wide' ? 'computer' : name === 'ipad' ? 'ipad' : 'phone';
+      // the page hands nothing there (its run rides the window's row, and the level names no veteran)
+      const capRow = row;
       const win = { widthPx: width, heightPx: height, capRow };
-      await page.evaluate(([s, st, r]) => { window.bodiesDev.ride(r); window.bodiesDev.startRun('computer', s, true, st); }, [seed, starter, MEET ? 'meet' : 'round']);
+      await page.evaluate(([s, st, r, row]) => { window.bodiesDev.ride(r); window.bodiesDev.startRun(row, s, true, st); }, [seed, starter, MEET ? 'meet' : 'round', row]);
       await page.evaluate((sec) => { window.bodiesDev.rideTo(sec); window.bodiesDev.paint('on'); }, from);
       // a few ticks into its Freeze, so that the still is of ice that stands
       const INTO = 6;
@@ -197,7 +203,7 @@ try {
         for (const mode of k === 0 ? ['off', 'on'] : ['on']) {
           const shot = await page.evaluate(([t, h, m, id]) => { window.bodiesDev.rideTo((t - 0.5) / h); window.bodiesDev.paint(m); window.bodiesDev.show(0); const url = window.bodiesDev.png(0); const laid = m === 'off' ? null : window.bodiesDev.laid(); window.bodiesDev.paint('on'); window.bodiesDev.show(0); return { url, laid, at: window.bodiesDev.where(id) }; }, [tick, hz, mode, first.id]);
           const file = `${OUT}/death-${name}-${k + 1}-${mode}.${STILL_KIND}`;
-          deaths.push({ file, window: name, width, height, seed, tick, clockS: tick / hz, key: k + 1, painter: mode, body: first.look, form: first.form, part: first.part, id: first.id, deadAtTick: first.tick - first.into, clipTicks: first.of, at: shot.at, pxPerL: first.pxPerL, livingNear: first.livingNear, laid: shot.laid, sha256: save(file, shot.url) });
+          deaths.push({ file, window: name, width, height, capRow: row, seed, tick, clockS: tick / hz, key: k + 1, painter: mode, body: first.look, form: first.form, part: first.part, id: first.id, deadAtTick: first.tick - first.into, clipTicks: first.of, at: shot.at, pxPerL: first.pxPerL, livingNear: first.livingNear, laid: shot.laid, sha256: save(file, shot.url) });
         }
       }
       console.log(`bodies still: ${name}: a death of ${first.part} (${first.form}, id ${first.id}) from tick ${first.tick - first.into}, ${first.of} ticks long; stills at ticks ${Array.from({ length: keys }, (_, k) => k).map((k) => first.tick + Math.round(k * third)).join(', ')}; ${first.x.toFixed(2)}, ${first.y.toFixed(2)} L from the view's middle; ${first.pxPerL.toFixed(2)} px a L`);
@@ -218,7 +224,7 @@ try {
       if (!found) { failed = true; console.error(`bodies still: ${name}: no painted body${only ? ` of ${only}` : ''} played a card of ${cuts} cut${cuts > 1 ? 's' : ''} whole and well inside the view within ${within} s of second ${from} (the ride stood at tick ${rode.tick}${rode.end ? `, the run ended: ${rode.end}` : ''}); ${onTheWay}`); await context.close(); continue; }
       console.log(`bodies still: ${name}: ${found.part} (${found.form}, id ${found.id}) played "${found.card}": ${found.stages.map((g) => `${g.state} ${g.since} to ${g.until}`).join(', ')}; ${onTheWay}`);
       // the same run again from its start: the rules are seeded, so the same body plays the same card on the same ticks
-      await page.evaluate(([s, k]) => { window.bodiesDev.startRun('computer', s, k); window.bodiesDev.paint('on'); }, [seed, MEET]);
+      await page.evaluate(([s, k, row]) => { window.bodiesDev.startRun(row, s, k); window.bodiesDev.paint('on'); }, [seed, MEET, row]);
       const moments = found.stages.flatMap((g) => {
         const mid = Math.floor((g.since + g.until) / 2);
         const ticks = g.state === 'tell' ? [['middle', mid], ['last', g.until - 1]] : g.state === 'strike' ? [['first', g.since], ['middle', mid]] : [['middle', mid]];
@@ -232,7 +238,7 @@ try {
           // the painter must be handed the state the rules were in, and lay a key of that state's clip
           const clip = { tell: 'windup', strike: 'strike', recover: 'recovery' }[m.state];
           if (mode === 'on' && shot.at && (shot.at.state !== m.state || !shot.at.key.startsWith(`${clip}-`))) { failed = true; console.error(`bodies still: ${name}: tick ${m.tick}: the rules say ${m.state}, the scene handed "${shot.at.state}", the painter laid "${shot.at.key}"`); }
-          acts.push({ file, window: name, width, height, seed, tick: m.tick, clockS: m.tick / hz, painter: mode, body: found.look, form: found.form, part: found.part, id: found.id, card: found.card, cut: m.cut + 1, state: m.state, at: m.at, since: m.since, until: m.until, handed: shot.at, pxPerL: start.pxPerL, sha256: save(file, shot.url) });
+          acts.push({ file, window: name, width, height, capRow: row, seed, tick: m.tick, clockS: m.tick / hz, painter: mode, body: found.look, form: found.form, part: found.part, id: found.id, card: found.card, cut: m.cut + 1, state: m.state, at: m.at, since: m.since, until: m.until, handed: shot.at, pxPerL: start.pxPerL, sha256: save(file, shot.url) });
         }
       }
       if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
@@ -251,7 +257,7 @@ try {
       }, [mode]);
       const file = `${OUT}/level-${name}-${mode}.${STILL_KIND}`;
       const sha256 = save(file, shot.url);
-      facts.push({ file, window: name, width, height, seed, clockS: got.clockS, tick: got.tick, bodies: got.enemies, boars: got.boars, boarsInView: got.boarsInView, painted: got.painted, standIns: shot.counts.standIns, pxPerL: got.pxPerL, painter: mode, parts: shot.counts.parts, pictures: shot.counts.pictures, boarsPainted: Object.values(shot.asked)[0], paintedAsked: shot.asked, heading: got.heading, elitesInView: got.elitesInView, laid: shot.laid, sha256 });
+      facts.push({ file, window: name, width, height, capRow: row, seed, clockS: got.clockS, tick: got.tick, bodies: got.enemies, boars: got.boars, boarsInView: got.boarsInView, painted: got.painted, standIns: shot.counts.standIns, pxPerL: got.pxPerL, painter: mode, parts: shot.counts.parts, pictures: shot.counts.pictures, boarsPainted: Object.values(shot.asked)[0], paintedAsked: shot.asked, heading: got.heading, elitesInView: got.elitesInView, laid: shot.laid, sha256 });
       console.log(`bodies still: ${file}  ${width}x${height}  ${got.clockS.toFixed(2)} s, bodies ${got.enemies}, in the view ${Object.entries(got.painted).map(([id, n]) => `${id} ${n.inView}`).join(', ')}; ${got.pxPerL.toFixed(2)} px a L; painter ${mode}: parts ${shot.counts.parts}, pictures ${shot.counts.pictures}, stand-ins flagged ${shot.counts.standIns}, painters asked ${Object.entries(shot.asked).map(([id, n]) => `${id} ${n}`).join(', ')}${shot.laid ? `; handed ${shot.laid.bodies} (${shot.laid.dead} dead, ${shot.laid.elites} elites): ${shot.laid.right} look right, ${shot.laid.left} left; of the living ${shot.laid.withHeading} look the way they move, ${shot.laid.against} against, ${shot.laid.still} stand; breaks of the ground's order ${shot.laid.orderBreaks}` : ''}`);
     }
     // The strips of each body alone, at this window's pixels a L: 100 percent and 400 percent.
