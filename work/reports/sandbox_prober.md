@@ -2,6 +2,38 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 5:55 PM MT: SIGHT 1 probed: the Pause with no press is the stall rule taking the ride's own first frames
+
+THE PROBE: tests/doorways/self-pause-probe.mjs (`node tests/doorways/self-pause-probe.mjs [--window=<name>]
+[--rides=<n>] [--seconds=<n>]`; in no list of the gate; exit 0 either way; rows in out/work/self-pause/probe.json).
+The built page as a person opens it, one press (`menu.title.ride`), then NOTHING is sent to the page. It keeps
+every event of the window and the document a pause can come from (blur, focus, resize, visibilitychange,
+pagehide, pageshow, pointer, touch, key, wheel, gamepad, the canvas' context lost, the visual viewport), every
+message and lock of the profile's claim, the rules' inputs (window.game.replay().inputs) and each frame's gap.
+MEASURED 5:51 to 5:53 PM MT on cf13fb19 (main fc03d98d's game code), the software card, 3 rides a window:
+12 of 12 rides laid Pause with no press, in all four windows, 1.35 to 2.33 s after the HUD was first laid, at
+step 7 or 8 of the ride. (5:50 PM, upright phone alone, 3 of 3: 6.12 s at step 1, 2.35 s at step 8, 1.58 s at
+step 7.)
+WHAT THE PAGE WAS SENT BEFORE IT: nothing. From the ride's beginning on: 0 events of any kind above (no blur,
+no resize, no visibility change, no pointer, no key, no message of the claim); document.hasFocus() true and
+document.hidden false at every frame; the window's size unchanged.
+WHAT THE RULES TOOK: `focusLost`, and nothing else, at tick 6 or 7 (and a second at tick 13 or 14 in 10 of 12).
+THE FRAMES: the land enters (the HUD laid, 0 steps, gaps of 17 ms); then one frame with a gap of 167 to 300 ms
+that runs 6 steps; then ONE FRAME WITH A GAP OF 667 TO 1033 MS; the next frame shows Pause. By window the long
+gap: wide 667 to 767 ms, iPad 950 to 1033 ms, phone upright 867 ms, phone sideways 883 to 933 ms.
+THE CAUSE, READ IN THE CODE: src/app/core.ts l.1113 `if (f.stalled) focusLost();` (the accumulator's `stalled`,
+src/sim/loop/accumulator.ts: a frame longer than the stall length while pause_on_focus_loss is on; the length
+is frameStallPauseS(), the plan's game-plan/BALANCE-feel.md l.412: "Any single frame stall longer than `0.50 s`
+(or tab/app backgrounding) triggers `pause_on_focus_loss = on`"). So the rule does what the plan says; what it
+takes for a stall is the ride's own second painted frame after the land is entered.
+UNKNOWN: why that frame is long (my reading, not measured: the first drawing of the land's pictures, uploaded
+by the software card; LA1 is 71.2 MB loaded by the ledger); whether a real card or a real phone is over the
+stall length there. The capture mode's rides are driven by the capture's clock, so the stored and judged rides
+do not meet it (STATED by the code's shape, not measured here).
+THE EARLIER WORDS, CORRECTED: at 5:07 PM I wrote "never seen in the wide window" and "intermittent"; that was
+on the scratch with the screens' rev and the check's own presses. With no press at all, on main's code, it is
+every ride in every window.
+
 ## Dec 3, 2026, 5:48 PM MT: main fc03d98d merged; the whole run; the check on what trial t35 holds
 
 THE REV: cf13fb19d4b0b9a66f2ac55ad8fed07a505b064c = a7ac1341 (the stand-in check, seam 8's words, the report)
