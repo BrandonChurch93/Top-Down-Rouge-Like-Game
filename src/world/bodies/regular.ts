@@ -21,8 +21,9 @@ const WHITE = 0xffffff;
 
 /** The moment of a body as the scene's item gives it today, and as R7 and step 2 of R1 will (kit/REQUESTS.md). */
 export function momentOf(item: WorldItem): Moment {
-  const more = item as WorldItem & Partial<Omit<Moment, 'id'>>;
-  return { id: item.id, state: more.state, until: more.until, card: more.card, since: more.since, hitAt: more.hitAt, speed: more.speed, deadAt: more.deadAt };
+  // The contract's item carries every one of these since T34's main (src/contracts/world.ts l.150 to l.207); its
+  // `state` is a plain word there and one of the four here, so that one is narrowed.
+  return { id: item.id, state: item.state as Moment['state'], until: item.until, card: item.card, since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt };
 }
 
 export interface RegularBody {
@@ -109,7 +110,7 @@ export function headShift(part: string, key: string, toward: string | undefined,
  * block there where this painter has not laid it.
  */
 export function frozenOf(item: WorldItem): boolean {
-  if ((item as { readonly deadAt?: number }).deadAt !== undefined) return false;
+  if (item.deadAt !== undefined) return false;
   return (item.flags & FLAG.stunned) !== 0 && item.form !== HELPER_FORM;
 }
 /** The form of a lord's helper (src/world/bodies/index.ts, the Boar Raider's third form). */
@@ -222,11 +223,10 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     if (alpha >= 1) {
       const worn = lines !== null && (body.veteran || (veteran !== 0 && (item.flags & veteran) !== 0));
       // `widthPx` (R47) is read where the sink gives it; a sink that gives none draws the upright phone's count.
-      // The window's height and its cap row are read where the sink gives them (asked of the lead for
-      // kit/REQUESTS.md, Dec 3, 2026, 12:32 PM MT): a phone held sideways is the upright phone's screen
+      // The window's height and its cap row are read where the sink gives them (kit/REQUESTS.md R77, the
+      // contract's `heightPx` and `capRow` since T34's main): a phone held sideways is the upright phone's screen
       // (plan.ts, ringScreenWidthPx); a sink that gives neither scales by the width, as before.
-      const win = sink as { readonly widthPx?: number; readonly heightPx?: number; readonly capRow?: string };
-      const rings = worn ? lines.ring(ringScreenWidthPx(win.widthPx ?? 0, win.heightPx ?? 0, win.capRow)) : rimLines;
+      const rings = worn ? lines.ring(ringScreenWidthPx(sink.widthPx ?? 0, sink.heightPx ?? 0, sink.capRow)) : rimLines;
       const shape = rings.length ? frames(`${body.part}/flash-${key}`) : null;
       if (shape) {
         const dark = pose.rimDark ?? 0;
@@ -257,7 +257,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       if (hit === 'white') lay('flash-', item.x, item.y, WHITE, alpha);
       else if (hit === 'tint') {
         // the tint's own time from the hit, where the item gives the hit's tick; else the flag's length
-        const since = (item as { readonly hitAt?: number }).hitAt;
+        const since = item.hitAt;
         if (since === undefined || (sink.now ?? 0) - since < tint.ticks) lay('flash-', item.x, item.y, tint.rgb, tint.alpha * alpha);
       }
     }
