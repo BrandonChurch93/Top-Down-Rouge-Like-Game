@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
 import { leftOf, rightOf, solidCircle, solidGap } from '../../../src/sim/contract/index';
-import type { Bounds, Enemy, Hazard, Shape, Solid, Vec } from '../../../src/sim/contract/index';
+import type { AnyShape, Bounds, Enemy, Hazard, Shape, Solid, Vec } from '../../../src/sim/contract/index';
 import type { Ground } from '../../../src/sim/boss/beat';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierAttack, BombardierKit, BombardierSeams, Burst, Keg } from '../../../src/sim/boss/bombardier';
@@ -1446,6 +1446,48 @@ describe('the seams of a land\'s signature (BombardierSeams)', () => {
     expect(give).toBe(3);
     expect(f.state.hazards.filter((h) => h.attack === 'no pool')).toEqual([]);
     expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+  });
+
+  it('ground that was `told`: laid live on the tick it is answered, with no tell of its own, no extra of a first loop and no second check, even where a check would find no way out; the same ground not `told` waits the extra of a first loop and is checked', () => {
+    for (const wasTold of [true, false]) {
+      const seams: BombardierSeams = {};
+      const f = fixture(false, seams);
+      const place = () => at(middle(f), 2, 1);
+      let laidOn = -1;
+      seams.burst = () => {
+        if (laidOn >= 0) return null;
+        laidOn = f.state.clock.tick;
+        const ground: Ground = { name: 'a cloud', class: 'Graze', tellS: 0, lifeS: T.life, once: false, marks: [{ kind: 'circle', x: place().x, y: place().y, r: 1 / 2 }] };
+        return wasTold ? { ...ground, told: true } : ground;
+      };
+      const ofCloud = (marks: AnyShape[]) => marks.length === 1 && marks[0]!.kind === 'circle' && marks[0]!.x === place().x && marks[0]!.y === place().y;
+      // A check of the cloud alone would find no way out.
+      if (wasTold) f.answer = (marks) => (ofCloud(marks) ? false : undefined);
+      until(f, () => {
+        park(f);
+        return laidOn >= 0;
+      }, 'the end of a ring that struck');
+      // Its own condition: a first loop, whose tells are longer by the extra.
+      expect(own(f).loop).toBe(0);
+      expect(f.ctx.ticks(extra(f))).toBeGreaterThan(0);
+      const clouds = f.state.hazards.filter((h) => h.attack === 'a cloud');
+      expect(clouds).toHaveLength(1);
+      const cloud = clouds[0]!;
+      const checks = f.calls.wayOut.filter((c) => ofCloud(c.marks)).length;
+      if (wasTold) {
+        expect(cloud.phase).toBe('live');
+        expect(cloud.liveAt).toBe(laidOn);
+        expect(checks).toBe(0);
+      } else {
+        expect(cloud.phase).toBe('tell');
+        expect(cloud.liveAt - laidOn).toBe(f.ctx.ticks(extra(f)));
+        expect(checks).toBe(1);
+      }
+      expect(cloud.endAt - cloud.liveAt).toBe(f.ctx.ticks(T.life));
+      expect(own(f).ground.map((g) => g.id)).toContain(cloud.id);
+      ticks(f, cloud.endAt - laidOn);
+      expect(cloud.phase).toBe('spent');
+    }
   });
 
   it('burst: told when each ring\'s strike is over, with whether it hit; ground it answers is laid beside the loop, a tell and then live', () => {
