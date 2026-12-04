@@ -30,6 +30,7 @@ import { readRunnerLands, RunnerLandError } from './runnerlands.mjs';
 import { readUnlocks, UnlockError } from './unlocks.mjs';
 import { readPicks, PickError } from './picks.mjs';
 import { readBossSignatures, BossSignatureError } from './bosssignatures.mjs';
+import { readCardOverrides, CardOverrideError } from './cardoverrides.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readComposeDefaults, ComposeDefaultError } from './composedefaults.mjs';
@@ -462,6 +463,25 @@ export function buildData(root, opt = {}) {
     views.names = Object.keys(views.values).sort(cmp);
     return r;
   })();
+  // What a boss card sets in place of its kit card, pair by pair of its cell "Overrides" (views.cardOverrides).
+  const cardOverrides = (() => {
+    const overridesWhere = 'pipeline/card-overrides.where.tsv';
+    const shown = new Map();
+    for (const [group, g] of Object.entries(catalogue.values.groups)) {
+      const m = /^Bestiary \/ LA(\d+): /.exec(group);
+      if (!m) continue;
+      for (const id of g.order) { const key = `${m[1]}|${g.items[id]['Shown name'].raw}`; shown.set(key, shown.has(key) ? null : id); }
+    }
+    let r;
+    try {
+      r = readCardOverrides({ path: overridesWhere, text: fs.readFileSync(path.join(root, overridesWhere), 'utf8') }, levels.cards.values, levels.cards.provenance, firstRun.byPath, settings, (name, land) => shown.get(`${land}|${name}`) ?? undefined);
+    } catch (e) { if (e instanceof CardOverrideError) throw new BuildError(e.message); throw e; }
+    views.values.cardOverrides = r.value;
+    views.provenance.cardOverrides = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
   // The values no line of the plan gives, each laid by an order with its source beside it (views.picks).
   const picks = (() => {
     const picksWhere = 'pipeline/picks.where.tsv';
@@ -787,5 +807,6 @@ export function buildData(root, opt = {}) {
   counts.unlocks = unlocks.counts;
   counts.picks = picks.counts;
   counts.bossSignatures = bossSignatures.counts;
+  counts.cardOverrides = cardOverrides.counts;
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }

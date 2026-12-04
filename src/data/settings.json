@@ -170,6 +170,12 @@
     "raw": "1.8",
     "value": 1.8
   },
+  "arbiter.bearing_step_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "45",
+    "value": 45
+  },
   "arbiter.bearing_tolerance_L": {
     "kind": "number",
     "parsed": true,
@@ -1207,12 +1213,40 @@
     "unitInValue": "s",
     "value": 0.4
   },
+  "courtier.arch_exit_behind_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 L",
+    "unitInValue": "L",
+    "value": 1
+  },
+  "courtier.arch_mouth_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5 L",
+    "unitInValue": "L",
+    "value": 0.5
+  },
   "courtier.arch_open_s": {
     "kind": "number",
     "parsed": true,
     "raw": "1.5 s",
     "unitInValue": "s",
     "value": 1.5
+  },
+  "courtier.arch_pass_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 s",
+    "unitInValue": "s",
+    "value": 0.25
+  },
+  "courtier.arch_wilt_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 s",
+    "unitInValue": "s",
+    "value": 0.25
   },
   "courtier.caught_open_s": {
     "kind": "number",
@@ -1431,6 +1465,12 @@
     "raw": "0.6 L",
     "unitInValue": "L",
     "value": 0.6
+  },
+  "duchess.wilt_buds_min": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "two",
+    "value": 2
   },
   "duchess.wilt_open_s": {
     "kind": "number",
