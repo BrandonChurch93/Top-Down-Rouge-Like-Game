@@ -11,6 +11,7 @@ const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../../src/data/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
+import { interruptibleFrostBreath } from '../../../src/sim/boss/skylord-la5';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { NEAR, at, boxOfLane, cardLane, events, hazardById, inside, phaseLog, rawOfClass, rideTo, reachAlong, roleFixture, sameCapsule, standing, tick, ticks, toldOfLane, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
@@ -615,6 +616,18 @@ describe('the Skylord\'s loop (l.425, l.427)', () => {
       // The body can be saved with its word.
       expect(JSON.parse(JSON.stringify(f.body)).pose).toBe(f.body.pose);
     }
+
+    // A land's beat that sets it down and lifts it again (the Pass's breath, Beat.ground): the same.
+    const sign = interruptibleFrostBreath();
+    const m: F = roleFixture((frame) => skylord(frame, [sign]), 'Skylord', false, sign.land);
+    m.answer = () => true;
+    let down = 0;
+    while (own(m).loop < 1) {
+      tick(m);
+      if (own(m).phase === 'beat' && own(m).air === 'ground') down += 1;
+      expect(m.body.pose, `tick ${m.state.clock.tick}, ${own(m).phase} ${own(m).attack}`).toBe(said(m));
+    }
+    expect(down).toBeGreaterThan(0);
 
     // Died out of the view: it is set in the air over its shadow, and says so.
     const d = fixture();
