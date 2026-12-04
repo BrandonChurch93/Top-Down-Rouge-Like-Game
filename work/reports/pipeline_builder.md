@@ -2,6 +2,39 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 3, 2026, 8:21 PM MT: DV29, E087 and L078 as the sound's maker makes them (O738); the three key moves of O818 wait for the maker
+
+**MOVES src/data/MANIFEST.json.** Data set `0c23e682495918b6c709d9c3db6564651f5bd190a0dc00b0bd5038bc3870cf73` (DV28: `6bdb4e7a...627d63`). Rev 074512ff0e8711748e80740300f2a03afba0fa40 (the work), over my 5c59e0ea, which holds main 7a5b39ce; this report is the commit after it and changes this file only.
+
+### What it holds (additive: seven lines more in `src/data/sound-triggers.json`, 2,179 to 2,186; no line changed, no shape, no export)
+
+- **E087** ("A banner bearer falls and its links snap", cues.tsv l.213): after its ten `enemyKilled.body` lines, four `enemyBeat <elite>|linksSnap` lines: Ironclad Captain, Coven Mire-Witch, Sun-Priestess, Chime Caller. Ground: the plan's map lays those four as members of the cue in another group than the cue's own (game-plan/sound/coverage.tsv l.1531 to l.1534; their links are cut while the caster lives, ENEMIES-elites.md l.37 and l.57), and the beat is named by one `beat` row of `pipeline/sound-triggers.where.tsv` (l.333). The reader stops with a named fault when the row is there and the map lays no member in another group.
+- **L078** ("Huntsman of the Glade: Glamour copy steps", cues.tsv l.309): after the Huntsman's `enemyBeat ...|copyStep`, the same beat of the three bodies the map lays as members of the cue: Gloam Hound, Will-o'-Wisp, Glamour Changeling (coverage.tsv l.1454 to l.1456; game-plan/SOUND.md l.1934). No new hand row: the beat is the cue's own `beat` row (l.334), the bodies are the map's.
+- Both sets are, line for line and in order, what `src/sound/pairing-ahead.json` on main says the maker is ahead by (E087 14 lines, L078 4 lines). `linksSnap` and `copyStep` are beats of the contract already (src/sim/contract/events.ts l.26).
+- Tests: `pipeline/tests/soundtriggers.test.mjs` +2 (164 pipeline tests), `tests/data/sound-triggers.test.ts` +2.
+
+### MEASURED on 074512ff (Dec 3, 2026, whole run niced, started 8:01 PM MT)
+
+- `npm run data`: 0 settings differ from the plan plus the overrides, 0 between two places of the plan; 164 pipeline tests pass, 0 fail.
+- `npm run data:check`: src/data equals a fresh build, 99 files. `node tools/plan-values.mjs --check`: exit 0. `node src/app/doorways/touch-wordings.mjs --check`: exit 0 (text.json is not touched). `npx tsc --noEmit`: exit 0.
+- whole `npm test`, exit 0: 747 files passed of 747; 11,269 tests passed, 0 failed, 1 expected fail, 51 skipped, 9 todo (11,330); 1,139.22 s.
+- `npm run build`: exit 0. `npm run hostcheck`: PASS, largest committed file 11.55 MiB.
+- PICKS: 0 new (no comment of this rev opens a sentence with the word).
+
+### NOT in DV29: the three key moves of O818 (they are made, on a branch that is not pushed)
+
+The mend of B145 and B643 is written (two rules of the reader: boss words that open "tell of (the) signature <name>" key the signature, and a kit code after the name says when; a row "tell of <attack>: ..., last beat of ... tell" is a moment of the card's own, keyed by the cue). MEASURED on the scratch: it moves three cues, the third by the same fault as B145:
+
+| cue | plan's line | today | mended |
+|---|---|---|---|
+| B145 | cues.tsv l.457 "tell of the signature Empty-Bank Clapper, after W2" | attackBeat `enemy_la3_drowned_bell_captain\|Rallying Roar\|tell` | attackBeat `enemy_la3_drowned_bell_captain\|Empty-Bank Clapper\|tell` |
+| B632 | cues.tsv l.934 "tell of the signature Crossed Graft (1.4 s, once a loop after B3 recovery)" | attackBeat `enemy_la2_hollow_sentinel\|Quake Stomp\|tell` | attackBeat `enemy_la2_hollow_sentinel\|Crossed Graft\|tell` |
+| B643 | cues.tsv l.945 "tell of R1: Bramble Cutoff, last beat of the linked R1 tell" | attackBeat `enemy_la2_reliquary_hart\|Caltrop Spill\|tell` | bossBeat `enemy_la2_reliquary_hart\|B643` (joins the loose list, as B644) |
+
+Why it is not in this rev: MEASURED, with the mend `tests/sound/pairing.test.ts` (2 tests) and `tests/sound/owed.test.ts` (1 test) are red: the three lines are not in the maker's `pairing-ahead.json`, and no ride sends them ("no line outside the owed list is silent"). The sound's maker must lead (the lead's ruling of 7:56 PM); S1 was mailed the moves at 7:54 PM and 8:02 PM and answered at 8:02 PM (STATED by S1): the three are in its `pairing-ahead.json` and `tests/sound/owed.json` at agent/sound eb6a0dce, a rev in work; its hand-in sha for t37 comes after t36 is on main. The lead's ruling on B643's tick (the tick the last key is reached, `tell_last_key_share` x the tell's ticks, sent by the roles' agent) needs nothing of the view but the key. They come as DV30 over S1's rev.
+
+Seen and left as it is (STATED, not searched further): B171 "start of the tell of Sun-Mirror Flank (third shot of M2)" (cues.tsv) is keyed `Tracking Burst|tell`; B170 beside it holds `Sun-Mirror Flank|tell`. The words do not open with "signature", so the mend does not move it; whether it should is the sound's owner's.
+
 ## Dec 3, 2026, 7:53 PM MT: the tells of one tick (the lead's order of 7:43 PM, O814), and my lines for O818 and O819
 
 Nothing is built in this block: a search and five answers. The script is not committed (the order: "nothing built, a table by mail"); it is described here so it can be run again. It reads the made data only (`src/data/*.json` and `src/data/provenance/*.json`) on the tree 13598a97 (my branch with origin/main 5c18b0b9 merged in; MEASURED on it: `npm run data` 0 settings differ, 162 pipeline tests pass, data set `6bdb4e7aedb45edcd28b4827a24b256886cc842098379c8ef8bc987e41627d63` (unchanged from DV28), `data:check` 99 files equal, tsc 0; no whole `npm test` on it, so it is no hand-in).
