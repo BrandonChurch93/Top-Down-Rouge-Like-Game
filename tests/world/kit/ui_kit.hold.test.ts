@@ -11,6 +11,12 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { HALVES, HOLDS, LAYOUTS, OVER_A_RUN, ROOT, SRC, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
 
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). tests/world/kit/ui_kit.test.ts holds that every
+ * suite of the kit's tests names it. */
+const READS_MS = 60_000;
+
 type Part = { file: string; kind: string; size: [number, number]; hold?: string; copy_of?: string; well_mask?: string; states?: Record<string, string>; built_into?: string[]; caps?: unknown; slice?: unknown; slice_pt?: number };
 type El = { part?: string; state?: string; icon?: string; children?: El[] };
 type KitRow = { original?: string; take?: string; kind?: string };
@@ -46,7 +52,7 @@ function filesAsked(screen: string, moments?: string[]): Set<string> {
   return out;
 }
 
-describe('the hold of the kit\'s pictures', () => {
+describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
   it('the register builds with no fault, and there are two words', () => {
     expect(made.faults).toEqual([]);
     expect(HOLDS).toEqual(['run', 'menus']);
@@ -118,7 +124,7 @@ describe('the hold of the kit\'s pictures', () => {
   });
 });
 
-describe('one file for two rows of one original', () => {
+describe('one file for two rows of one original', { timeout: READS_MS }, () => {
   const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
   /** The names of the register by the original the record gives them. */
   const byOriginal = new Map<string, string[]>();
@@ -158,7 +164,7 @@ describe('one file for two rows of one original', () => {
   });
 });
 
-describe('the working out of the hold, on a made tree', () => {
+describe('the working out of the hold, on a made tree', { timeout: READS_MS }, () => {
   const layout = (shape: string, elements: El[]) => JSON.stringify({ shape, elements });
   const over = OVER_A_RUN as { screen: string; moments?: string[]; by?: string }[];
   const CROSSES = [...new Set(over.flatMap((o) => (o.by !== undefined ? [o.by] : [])))];

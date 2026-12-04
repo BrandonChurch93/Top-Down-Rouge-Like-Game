@@ -13,6 +13,12 @@ import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
 
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). tests/world/kit/ui_kit.test.ts holds that every
+ * suite of the kit's tests names it. */
+const READS_MS = 60_000;
+
 type Img = { width: number; height: number; data: Uint8Array };
 type Export = { file: string; size: [number, number]; bytes: number; sha256: string; for: string; ships?: string };
 type Record = {
@@ -70,7 +76,7 @@ function chunks(b: Uint8Array): { width: number; height: number; depth: number; 
 }
 const opaque = (img: Img) => { for (let i = 3; i < img.data.length; i += 4) if (img.data[i] !== 255) return false; return true; };
 
-describe('the app\'s icon by LR159: the corner edit of UI9-4 and the exports of the ruling\'s list', () => {
+describe('the app\'s icon by LR159: the corner edit of UI9-4 and the exports of the ruling\'s list', { timeout: READS_MS }, () => {
   it('holds a record, the picked original and the one take, each by its sha256; not approved', () => {
     expect(there, `${SRC}/${RECORD}`).toBe(true);
     expect(record.ruling).toContain('LR159');

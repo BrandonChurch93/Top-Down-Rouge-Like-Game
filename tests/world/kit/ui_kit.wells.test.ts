@@ -10,6 +10,12 @@ import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { BUILT, BUILT_AS, BUILT_LIST, ROOT, SRC, WELLS, WELL_FILE, asksOf, build } from '../../../pipeline/art/ui_kit.mjs';
 
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). tests/world/kit/ui_kit.test.ts holds that every
+ * suite of the kit's tests names it. */
+const READS_MS = 60_000;
+
 type KitRow = { kind?: string; caps?: [number, number]; well?: number[]; original?: string; sha256?: string; turned?: boolean; size?: [number, number]; proposal?: string; status?: string };
 type Part = { file: string; size: [number, number]; kind: string; caps?: [number, number]; turned?: boolean; well?: number[]; well_record?: number[]; well_mask?: string; from: string; asked_by?: string[]; built_into?: string[] };
 type Well = { file: string; sha256: string; size: [number, number]; of: string; of_sha256: string; record_well: number[]; well: number[]; turned?: boolean; dropped_px: number; closed_px: number };
@@ -83,7 +89,7 @@ function holesOneDeep(m: { rows: boolean[][] }): [number, number, number][] {
   return out;
 }
 
-describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', () => {
+describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', { timeout: READS_MS }, () => {
   it('makes a mask for every track of the record that has two ends, a run and a well, and for nothing else', () => {
     expect(tracks.length).toBeGreaterThan(0);
     expect(Object.keys(index.rows).sort()).toEqual(tracks);
@@ -258,7 +264,7 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', () => {
   });
 });
 
-describe('the knob, taken for the painter (KIT 6 rev 4)', () => {
+describe('the knob, taken for the painter (KIT 6 rev 4)', { timeout: READS_MS }, () => {
   it('lays every name the plan\'s part list builds a thing from, with the things read from the list', () => {
     expect(BUILT).toContain('knob.round');
     const list = JSON.parse(readFileSync(join(ROOT, BUILT_LIST), 'utf8')).built_from_parts as { built_from: string; thing: string }[];
@@ -288,7 +294,7 @@ describe('the knob, taken for the painter (KIT 6 rev 4)', () => {
   });
 });
 
-describe('a row by code the record calls a proposal (the lead\'s pick of Dec 3, 2026, 11:14 AM MT)', () => {
+describe('a row by code the record calls a proposal (the lead\'s pick of Dec 3, 2026, 11:14 AM MT)', { timeout: READS_MS }, () => {
   it('carries the record\'s own words and the record\'s own word of how far it is judged; the gold fill is one', () => {
     const gold = byCode['bar.fill.gold']!;
     expect(gold, 'bar.fill.gold').toBeDefined();

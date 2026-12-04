@@ -4,23 +4,21 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
-## O238, the sheet made again: the Giant Boar Raider in each window's OWN judged ride, on the landed main (10:00 to 10:07 PM MT, Dec 3, 2026)
+## KIT 19: the icon's monochrome layer is the helm with its plume, the eye slit a hole; a named limit on every test file of the kit (1:58 to 2:09 AM MT, Dec 4, 2026)
 
-The lead, 8:49 PM and 9:56 PM MT: each panel from the judged ride of its own window on the landed main, the file and the tick named on the sheet, and per panel whether a figure lies under a HUD piece. No take, nothing generated, no film.
+The lead, 1:58 AM MT (BUILD-41C 3, the manager's two faults on KIT 16's sheet) and 2:03 AM MT (Partner's ruling on the icon; the limit of ui_kit.test.ts). No take, NOTHING GENERATED.
 
-- THE TREE: agent/world-kit 2c040cc4, which is KIT 16 (79ab798a) with the landed main 36e6bd11 (T36) merged; the kit built by `node pipeline/art/ui_kit.mjs` (`--check` whole).
-- THE RIDES, the landed main's own files (blobs by `git ls-tree HEAD judged/`): wide 1f82fd29, iPad d71f978b, upright phone 83bb94a8, sideways phone a685c2b1.
-- THE STEPS, by `node tests/world/kit/field_steps.mjs --replay <ride> --form giant` (the Giant's largest blow with 0.25 to 0.8 of its health left, 6 steps on), MEASURED: wide 21090, iPad 21763, upright phone 20387, sideways phone 21344 (the same four as the rehearsal on the tree before T36).
-- THE STILLS: `node tests/world/kit/field_stills.mjs --replay <ride> --steps <n> --window <its window> --bare`, four each (painted, stand-in, and both with the interface off); every one exit 0, 51 or 53 checkpoints met.
-- THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - kit field in a run, the Giant Boar Raider in each window's own judged ride, painted beside the stand-in in the four windows - 2480x2750.webp` (1,134,576 bytes). Each row names its ride's file and step. LOOKED AT.
-- PER PANEL, a figure under a HUD piece (MEASURED: the px of the figures and marks, found with the interface off, that the interface's own pixels cover):
-  - the wide window, `judged/la1-1-none-seed-20261202-wide.json`, step 21090: NOT SEEN. 0 of 4,154 px. The figure 1177 and the health mark stand over the Giant in the field's middle.
-  - the iPad, `judged/la1-1-none-seed-20261202-ipad.json`, step 21763: SEEN. 3,326 of 8,233 px lie under the interface: the figure 1435 stands under the boss bar's lower rail, its upper half hidden; the health mark below it is whole. The sheet shows the place a third time with the interface off.
-  - the upright phone, `judged/la1-1-none-seed-20261202-phone-upright.json`, step 20387: NOT SEEN. 0 of 8,352 px. The figure 855.
-  - the sideways phone, `judged/la1-1-none-seed-20261202-phone-sideways.json`, step 21344: NOT SEEN. 0 of 7,607 px. The figure 1233.
-- WHAT THIS IS NOT: one step a window is no search of the whole fight. That a figure is not under the interface at these four steps does not say it never is.
-- THE OLD SHEET of the Giant at step 19264 of `replays/la1-1-all-seed-0` is taken out of proof/ in this rev (its iPad and phone panels were a window laid over a computer's ride); it stands in the history at 423a7386.
-- NOT DONE, and a QUESTION: the three other sheets of that stored ride (an elite Boar Raider at step 12116, an elite Gargoyle Hound at step 24350, the Siege-Breaker Ogre at step 38794, each "in the four windows") claim the same of their iPad and phone panels. My pick: leave the files and name them so here; made again from each window's own ride only on the lead's word. ANSWERED by the lead, 10:10 PM MT: not my pick; the three go out of proof/ (KIT 17, above), no remake now.
+- RED FIRST, 14b6f313: a test of `tests/world/kit/ui_kit.icon.test.ts` measures on the layer what a blob lacks: the eye slit as a hole in the ink (at least 400 px, at least twice as wide as tall), the ink's share on the plume's crimson of the master (at least a quarter, and at most three quarters, so the helm is there too), and the record's count. MEASURED red on KIT 16's layer: "the eye slit, a hole in the ink: expected 0 to be greater than or equal to 400", 1 failed, 7 passed.
+- THE CURE, `assets-src/ui-kit/icon/make.py` (`helmet`): by code AND a mask cut by hand from the original. The field is found by colour; four shapes typed in px of the original say what colour cannot: CUT (the line under the helm, below it the cloak, the pauldron and the shoulder plate are left out), BACK and BEVOR (the helm's parts in shadow), SLIT (the eye slit, a hole). The script stops if the slit is not inside the helm or the layer holds a hole that is not the slit. All the numbers are the script's own; none is the game's.
+- MEASURED: `make.py` then `--check`, 15 files, 0 faults. The layer: 39,770 px of ink (was 16,978), one hole of 1,286 px (was none), 3,435 bytes. Of the icon's files only the layer and icon.json moved. NO SHIPPED BYTE MOVED: `node pipeline/art/ui_kit.mjs` gives 188 parts on 183 pictures, 6 by code, 0 lacking, 188 files, 24,425,902 bytes, and the sha256 over every file of public/assets/ui is the same before and after (55cf7c79...).
+- THE SHEET, by `assets-src/ui-kit/proof_icon_mono.py`: `assets-src/ui-kit/proof/Dusk Knight - kit app icon monochrome layer, as it was and as cured, at 1024, 180, 32 and 16 px on a pale and a dark plate, beside the icon in colour - 3216x2588.webp` (545,662 bytes). The old layer is read from git at ea028cf2. The script PROVES the two states differ and stops if not, MEASURED: the layers differ in 25,460 of 186,624 pixels; the stills differ at 1024 px in 234,366 px, at 180 in 8,238, at 32 in 413, at 16 in 131, on each plate; each still is of the size its label says. LOOKED AT by me: at 1024 and 180 px a helm facing right with its visor's beak, its eye slit and the plume behind it; at 32 px the helm's shape can be told and the slit is a faint notch; at 16 px neither can be told.
+- WHAT IT IS NOT: the plume runs off the picture's left and upper edge as in the icon, so the ink has two straight edges there (x = 36, y = 36 of the layer). STATED, not measured on a phone: a launcher shows the layer from 72 to 360, so those edges lie outside what it shows. The silhouette is one mass, the plume not parted from the helm by a gap; whether it should be is Brandon's or the manager's eye.
+- THE 16 PX ICON: NOTHING BUILT (the lead, 1:58 AM MT: "the 16 px stays as the plan's export makes it and goes to Brandon's list"). The mail of 2:03 AM MT names "the 16 px cut: by code" beside the monochrome layer as free; asked back which stands, my pick: nothing built.
+- NO SECOND TAKE. Partner's ruling written into `ASSETS.md` at the take's row and into `icon/icon.json` (`use`): nothing sold, no store listing, nothing more generated before Brandon names the account's plan; outside the look sample of Decision 132; a working picture, not approved. The icon has no README.
+- READ, as ordered: the take's row of ASSETS.md said generated, named `generate_image` and `gpt_image_2_6_sunburst`, and the tool's file lies under original/takes/ with its sha256 (equal to sha256sum of the file, MEASURED); nothing lacked.
+- THE LIMITS (the rule of 1:22 AM MT): `READS_MS = 60_000` on every suite of the nine other test files of tests/world/kit (none rides the loop); a test of ui_kit.test.ts holds it for all ten files. The limit of ui_kit.test.ts itself is KIT 18's (06b80a69, in ea028cf2).
+- MEASURED on the tree of this rev, nothing beside it: tsc 0; the quick list 14 files passed, 163 passed, 1 expected fail (the control), 0 failed; `node tools/marks.mjs` PASS (390 pictures, 390 named by a row). NOT RUN yet: the whole `npm test` and `npm run build`; they are run alone on a scratch union with origin/trial/t38 once it is pushed.
+- O916 (the mapper, 1:32 AM MT; G3, 12:00 AM MT): the band of plate.row was MEANT to go (the lead's ruling of 6:48 PM MT, Dec 3); a test holds it (ui_kit.bands.test.ts: no band_pt on the row, frameIn gives null). Said to both by mail.
 
 ## The hand-in for t38: KIT 17 and KIT 18 over the landed main 43ae4af6 (1:20 to 1:22 AM MT, Dec 4, 2026)
 
@@ -85,6 +83,24 @@ The lead's ruling of 6:48 PM MT (plate.row) and his word of 10:10 PM MT (the thr
   - `Dusk Knight - kit field in a run, the Siege-Breaker Ogre at step 38794, painted beside the stand-in in the four windows - 2340x2580.webp`: added in 0751a5a2, last held at 5678debf.
   - (The Giant's at step 19264: added in 0751a5a2, last held at 2c040cc4.) The sheet of step 34882 stays: it is the wide window in the wide window's own judged ride.
 - NO REMAKE of the three (the lead: only if the judged list's rows ask for the other bodies).
+
+## O238, the sheet made again: the Giant Boar Raider in each window's OWN judged ride, on the landed main (10:00 to 10:07 PM MT, Dec 3, 2026)
+
+The lead, 8:49 PM and 9:56 PM MT: each panel from the judged ride of its own window on the landed main, the file and the tick named on the sheet, and per panel whether a figure lies under a HUD piece. No take, nothing generated, no film.
+
+- THE TREE: agent/world-kit 2c040cc4, which is KIT 16 (79ab798a) with the landed main 36e6bd11 (T36) merged; the kit built by `node pipeline/art/ui_kit.mjs` (`--check` whole).
+- THE RIDES, the landed main's own files (blobs by `git ls-tree HEAD judged/`): wide 1f82fd29, iPad d71f978b, upright phone 83bb94a8, sideways phone a685c2b1.
+- THE STEPS, by `node tests/world/kit/field_steps.mjs --replay <ride> --form giant` (the Giant's largest blow with 0.25 to 0.8 of its health left, 6 steps on), MEASURED: wide 21090, iPad 21763, upright phone 20387, sideways phone 21344 (the same four as the rehearsal on the tree before T36).
+- THE STILLS: `node tests/world/kit/field_stills.mjs --replay <ride> --steps <n> --window <its window> --bare`, four each (painted, stand-in, and both with the interface off); every one exit 0, 51 or 53 checkpoints met.
+- THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - kit field in a run, the Giant Boar Raider in each window's own judged ride, painted beside the stand-in in the four windows - 2480x2750.webp` (1,134,576 bytes). Each row names its ride's file and step. LOOKED AT.
+- PER PANEL, a figure under a HUD piece (MEASURED: the px of the figures and marks, found with the interface off, that the interface's own pixels cover):
+  - the wide window, `judged/la1-1-none-seed-20261202-wide.json`, step 21090: NOT SEEN. 0 of 4,154 px. The figure 1177 and the health mark stand over the Giant in the field's middle.
+  - the iPad, `judged/la1-1-none-seed-20261202-ipad.json`, step 21763: SEEN. 3,326 of 8,233 px lie under the interface: the figure 1435 stands under the boss bar's lower rail, its upper half hidden; the health mark below it is whole. The sheet shows the place a third time with the interface off.
+  - the upright phone, `judged/la1-1-none-seed-20261202-phone-upright.json`, step 20387: NOT SEEN. 0 of 8,352 px. The figure 855.
+  - the sideways phone, `judged/la1-1-none-seed-20261202-phone-sideways.json`, step 21344: NOT SEEN. 0 of 7,607 px. The figure 1233.
+- WHAT THIS IS NOT: one step a window is no search of the whole fight. That a figure is not under the interface at these four steps does not say it never is.
+- THE OLD SHEET of the Giant at step 19264 of `replays/la1-1-all-seed-0` is taken out of proof/ in this rev (its iPad and phone panels were a window laid over a computer's ride); it stands in the history at 423a7386.
+- NOT DONE, and a QUESTION: the three other sheets of that stored ride (an elite Boar Raider at step 12116, an elite Gargoyle Hound at step 24350, the Siege-Breaker Ogre at step 38794, each "in the four windows") claim the same of their iPad and phone panels. My pick: leave the files and name them so here; made again from each window's own ride only on the lead's word. ANSWERED by the lead, 10:10 PM MT: not my pick; the three go out of proof/ (KIT 17, above), no remake now.
 
 ## The Defeat working sheet as a JPEG under 3 MB (10:07 PM MT, Dec 3, 2026)
 

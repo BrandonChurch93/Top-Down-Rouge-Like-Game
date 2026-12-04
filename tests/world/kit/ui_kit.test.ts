@@ -543,6 +543,20 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     expect(all.filter(([name]) => OWN_LIMIT.has(name as string)).length).toBe(OWN_LIMIT.size);
   });
 
+  it('every suite of the kit\'s other test files names the same limit, and no test of them one of its own', () => {
+    const files = readdirSync(join(ROOT, 'tests/world/kit')).filter((n) => n.endsWith('.test.ts')).sort();
+    expect(files.length).toBeGreaterThan(1);
+    for (const name of files) {
+      const text = readFileSync(join(ROOT, 'tests/world/kit', name), 'utf8');
+      expect(text.match(/^const READS_MS = (\d[\d_]*);$/m)?.[1]?.replace(/_/g, ''), name).toBe(String(READS_MS));
+      const suites = text.split('\n').filter((l) => /^\s*describe(\.\w+)?\(/.test(l));
+      expect(suites.length, name).toBeGreaterThan(0);
+      for (const l of suites) expect(l.endsWith(', { timeout: READS_MS }, () => {'), `${name}: ${l}`).toBe(true);
+      // a test outside every suite would stand on the runner's limit
+      expect(text.split('\n').filter((l) => /^(it|test)(\.\w+)?\(/.test(l)), name).toEqual([]);
+    }
+  });
+
   it.fails([...OWN_LIMIT.keys()][0]!, () => {
     // Nothing here can fail but the limit: the same building is green in the test of the same bytes above.
     expect(build(ROOT).faults).toEqual([]);
