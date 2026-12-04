@@ -2,7 +2,7 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## THE NINE STORED RIDES ON THE FINAL (Dec 4, 2026, 11:11 AM MT)
+## THE NINE STORED RIDES ON THE FINAL (Dec 4, 2026, 11:10 AM MT)
 
 - MEASURED: `nice -n 15 npm run replay` on f267cd52034958fcba35006de9de50443954b48f (the gates' main c4e49921
   with my four hands' mends), 10:40:33 to 11:10:23 AM MT: exit 0, "PASS 9 of 9 replays equal at every
