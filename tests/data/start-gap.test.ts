@@ -4,6 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { proseNumber, views } from '../../src/data/index';
 import viewsProvenance from '../../src/data/provenance/views.json';
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('StartGap', () => {
   it('is the plan\'s own name and number, in seconds, on its line of the behaviours, beside WarningBudget', () => {
     const p = (viewsProvenance as unknown as { prose: { values: Record<string, { file: string; line: number; words: string }> } }).prose.values;
@@ -14,7 +18,7 @@ describe('StartGap', () => {
     expect(gap.words).toContain(`${proseNumber('StartGap')} s`);
     expect(proseNumber('StartGap')).toBeGreaterThan(0);
     expect((views.prose as unknown as Record<string, { unit: string }>)['StartGap']!.unit).toBe('s');
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 // The size of a status mark over an enemy in lanes (the effects' painter's ask, by the lead, 5:43 AM MT): the
@@ -28,7 +32,7 @@ describe('status_icon_L', () => {
     expect(icon.line).toBe(border.line + 1);
     expect(icon.words).toContain(`${proseNumber('status_icon_L').toFixed(2)} L`);
     expect((views.prose as unknown as Record<string, { unit: string }>)['status_icon_L']!.unit).toBe('L');
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 // `CaptainBraceKnockback`, the plan's own name for the push cap on the regulars the Ironclad Captain links (the
@@ -43,5 +47,5 @@ describe('CaptainBraceKnockback', () => {
     expect(cap.words).toContain(`${proseNumber('CaptainBraceKnockback').toFixed(2)}x push cap`);
     expect(proseNumber('CaptainBraceKnockback')).toBeGreaterThan(0);
     expect(proseNumber('CaptainBraceKnockback')).toBeLessThanOrEqual(1);
-  });
+  }, READS_MADE_DATA_MS);
 });

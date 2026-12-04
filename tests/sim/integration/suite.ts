@@ -5,9 +5,10 @@ import { buildModules, checkReplay, createSim, playReplay, ticksOf } from '../..
 import type { EndRoute, RunStart } from '../../../src/sim/index';
 import { CAP_STEPS, bedRun, factLines, inputsByTick, level, otherOrder, realModules, resumeFrom, start } from './bed';
 import type { BedRider, BedRun, BedSave } from './bed';
+import { BED_MS } from './limits';
 
-/** The bed's tests have ten minutes each, not five seconds. */
-export const LONG = 600_000;
+/** The bed's tests have ten minutes each, not five seconds (limits.ts). */
+export const LONG = BED_MS;
 
 const ROUTES: readonly EndRoute[] = ['clear', 'death', 'endRun', 'restart', 'leave'];
 

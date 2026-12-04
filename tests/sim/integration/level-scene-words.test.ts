@@ -4,6 +4,9 @@
 // that a scene with neither is a whole scene still.
 import { describe, expect, it } from 'vitest';
 import type { LevelScene } from '../../../src/contracts/level-scene';
+import { readLimit } from './limits';
+
+readLimit();
 
 type Words = Pick<LevelScene, 'cuedBodies' | 'setGuideArrows'>;
 
