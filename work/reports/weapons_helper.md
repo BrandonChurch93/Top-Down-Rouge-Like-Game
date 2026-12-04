@@ -2,7 +2,7 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## SIGNS LA1: Crank Wind and Hold Still, the two land-1 signatures no file held (Dec 3, 2026, 9:20 PM MT)
+## SIGNS LA1: Crank Wind and Hold Still, the two land-1 signatures no file held (Dec 3, 2026, 9:17 PM MT)
 
 Branch agent/signs-la1 over main 7a5b39ce. The order: the lead's mail of 8:30 PM MT; the hook: the lead's
 ruling of 8:39 PM MT (my sha rides the roles' agent's hook rev; I touch neither roles.ts nor its two table
@@ -44,6 +44,12 @@ MEASURED on 2be1d7ef:
   11291 passed, 7 failed, 1 expected fail, 51 skipped, 9 todo. The comment's four lines were edited while it
   ran (about 8:58 PM): the whole run's tree is 2be1d7ef with or without them; the two files, tsc, engine-math
   and no-clock were run again on the rev itself (below).
+
+MEASURED 9:15 PM MT on the rev's code (cb960b7f; this section's later commit changes this file alone):
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/boss/marksman-la1.test.ts tests/sim/boss/bombardier-la1.test.ts
+  tests/engine-math.test.ts tests/no-clock.test.ts tests/sound/owed.test.ts`: 5 files passed, 54 tests passed.
+- `npm run build`: "dist/ holds 3341 files, 94090418 bytes".
 
 THE RED I EXPECT, two files and not the one I named at 8:41 PM: all seven are of the two files not being
 handed in roles.ts, in the roles' agent's two tests:
