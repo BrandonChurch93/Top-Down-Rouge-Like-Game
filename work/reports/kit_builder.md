@@ -22,6 +22,47 @@ The lead, 8:49 PM and 9:56 PM MT: each panel from the judged ride of its own win
 - THE OLD SHEET of the Giant at step 19264 of `replays/la1-1-all-seed-0` is taken out of proof/ in this rev (its iPad and phone panels were a window laid over a computer's ride); it stands in the history at 423a7386.
 - NOT DONE, and a QUESTION: the three other sheets of that stored ride (an elite Boar Raider at step 12116, an elite Gargoyle Hound at step 24350, the Siege-Breaker Ogre at step 38794, each "in the four windows") claim the same of their iPad and phone panels. My pick: leave the files and name them so here; made again from each window's own ride only on the lead's word. ANSWERED by the lead, 10:10 PM MT: not my pick; the three go out of proof/ (KIT 17, above), no remake now.
 
+## KIT 18: every test of tests/world/kit/ui_kit.test.ts stands under a named limit; a control at one ms goes red (12:45 to 12:47 AM MT, Dec 4, 2026)
+
+The lead's order of 12:44 AM MT (two tests of the file fell on the runner's own 5,000 ms in three agents' loaded whole runs; "a NAMED limit of its own, at least 60,000 ms ... a control that shows the limit is read (a limit of 1 ms goes red); nothing else moves").
+
+- WHAT MOVED: `tests/world/kit/ui_kit.test.ts` alone. `READS_MS` (60,000, the runner's ms, with the order's words) is named once and given to the file's one suite (`describe(..., { timeout: READS_MS }, ...)`), so every test of the file stands under it, not only the two that fell: all of them read the built kit, and a test added later cannot stand without it.
+- TWO TESTS MORE: (1) "stands, every test of it, under the limit the suite names, but for the control under its own": reads each test's limit from the runner's own task (`task.suite.tasks`, `timeout`) and holds it to `READS_MS`. (2) THE CONTROL, `it.fails` under `CONTROL_MS` (1 ms): the kit built again; nothing in it can fail but the limit, so it is counted as 1 expected fail in every run from now (the whole run's count of expected fails rises by one).
+- RED first, e660cb80: 1 failed of 25 (the tests stood on the runner's own limit), the control 1 expected fail.
+- MEASURED on the green rev: the file alone 24 passed, 1 expected fail, 0 failed, 10.55 s; tsc 0. THE CONTROL'S CONTROL (not committed): with `CONTROL_MS` set to 60,000 the control is red (its body passes), so the one ms is what fells it.
+- MEASURED on 06b80a69 after the push: the quick list 14 files passed, 161 passed, 1 expected fail, 0 failed; tsc 0.
+- NOT MOVED: no test was made faster; the other files of tests/world/kit keep the runner's own limit (not ordered; none was named as fallen).
+
+## KIT 17's whole run in the wait, on a scratch union with trial/t37: GREEN (11:30 to 11:55 PM MT, Dec 3, 2026)
+
+The lead's rule of 11:29 PM MT: the whole run on a scratch merge of `trial/t37` 8bfbdb14d115e61cd6af693e800b2eae98264f90 with my candidate, never pushed and never handed in. The scratch: 619319b9 = my tip 7d30beaacacb5769731b11bbaf88586aed3b523b with trial/t37 merged in (no conflict; ASSETS.md merged by git), in a thrown-away worktree, removed after.
+
+- MEASURED, after `npm run art`, `npm run kit` and the picture ledger, niced 15, 11:30:35 to 11:54:47 PM MT: `npm test` EXIT 0; Test Files 808 passed of 808, 0 failed; Tests 12,115 passed, 0 failed, 1 expected fail, 51 skipped, 9 todo, of 12,176; 1347.11 s; tsc 0 (in npm test); `npm run build` exit 0; the kit 188 parts on 183 pictures, 6 by code, 0 lacking, 188 files, 24,425,902 bytes; picture-ledger PASS.
+- The paths my branch moves against main, beside the kit's three folders: ASSETS.md, work/reports/kit_builder.md, and under references/working/ the Defeat sheet and its RECIPE.md. None is a file the landing makes anew (the owed lists, the picture memory's ledger, the stored rides, the tables by path, the record).
+- AT THE LANDING MAIL: merge the landed main, the quick list and tsc on that merge, and hand in the full sha with both counts.
+- The sheets' painter joined 98dc70b1 in agent/world-sheets cbd6ce91 for WORLD 17 (its mail of 10:59 PM MT); the same bytes of icon-any and icon-maskable in pairs are meant (the lead's word on KIT 16's pick 3), said to it at 11:31 PM MT.
+- BUILD-37 part 5 (the lead, 10:48 PM MT): a body the large bar shows bears no small bar; the mark's place is the scene's and the marks' painter's, not the kit's (said at 11:31 PM MT); no code of the kit moves. The next sheet (the mark over an elite, the figure over a giant by the body's number) waits on the tree that places them so.
+- The lead's rule of 11:34 PM MT for sheets of two states: `proof_field_run.py` finds the places where the painted still and the stand-in differ on the stills themselves (`places`) and frames them; the O864 sheet sets no two states side by side (one still a panel).
+
+## KIT 17's whole run on 98dc70b1: EXIT 1 by one worker ended, no test failed; that file alone passes (10:12 to 10:39 PM MT, Dec 3, 2026)
+
+In a thrown-away worktree of 98dc70b15a04083a0190088139a6e1e639813ed9 (it holds main 36e6bd11), after `npm run art`, `npm run kit` and the picture ledger, niced 15, 10:12:57 to 10:36:24 PM MT, beside the lead's trial t37 (running since 10:26:04 PM MT) and four pairs of stills of mine (10:13 to 10:16 PM MT, niced 19).
+
+- MEASURED: `npm test` EXIT 1. plan-values and tsc passed (vitest ran). Test Files 775 passed of 776, 0 failed; Tests 11,666 passed, 0 failed, 1 expected fail, 51 skipped, 9 todo, of 11,754; 1316.69 s. The one error: "Worker exited unexpectedly with signal SIGTERM during started state while running test file tests/sim/integration/run-away.test.ts": its 27 tests were not run.
+- THAT FILE ALONE, the same worktree, niced 15, 10:36:45 to 10:38:55 PM MT: 1 file passed; 27 passed, 9 skipped, 0 failed; 128.20 s. Not a fault of the rev by this (no path of the kit is read by that file: UNKNOWN, not looked at; the kit's paths are not under src/sim). Both times: 1316.69 s whole with the worker ended, 128.20 s alone and green.
+- `npm run build` exit 0. The kit: 188 parts on 183 pictures, 6 by code, 0 lacking, 188 files, 24,425,902 bytes. picture-ledger PASS.
+- So NO WHOLE GREEN RUN of 98dc70b1 is claimed. By the lead's rule (5) of 10:28 PM MT the rev is merged with the landed main at the landing mail and run whole again; that run is the one to hand for t38.
+
+## O864: the HUD's fills against the track's well, looked at on the landed main: CUT TO THE WELL in the four windows (10:13 to 10:18 PM MT, Dec 3, 2026)
+
+Owed by me since 8:10 PM MT ("to be looked at again in a still of the landed main"; the mapper's row O864). No code of the game or of the kit moved; a sheet and its script only, committed after the rev handed (98dc70b1), so it rides with the next.
+
+- THE STILLS: the game's own run page on main 36e6bd11 with the kit of 98dc70b1, by `tests/world/kit/field_stills.mjs`, each window in its OWN judged ride (`judged/la1-1-none-seed-20261202-<window>.json`): step 120 (the rider's health whole, 100 / 100; 4 pairs made, exit 0, 1 checkpoint met each) and the Giant's fight (the stills of the damage figures' sheet: wide 21090, iPad 21763, upright phone 20387, sideways phone 21344).
+- MEASURED by `assets-src/ui-kit/proof_hud_wells.py` (a fill found by its colour, the sheet's own rule; a column's rows counted from its first to its last px): the health fill's outermost column holds 2 px of its 37 (wide), 51 (iPad), 45 (upright), 45 (sideways) rows and narrows over 22, 31, 25, 25 columns; the boss bar's fill at its left holds 1 px of 24, 31, 31, 31 rows and narrows over 11, 14, 13, 13 columns. A fill laid as a square would hold all its rows there.
+- SEEN on the sheet, each panel 5 times over: in the four windows the health fill ends in a point inside the gold tip and no red lies on the grass; the boss bar's fill ends in a point inside the grey bevel. The fault of 8:10 PM MT is not on the landed main.
+- NOT LOOKED AT: the XP bar's right end (no still at a whole bar), the Pause's and the chest's bars.
+- `assets-src/ui-kit/proof/Dusk Knight - kit HUD fills against the well of their tracks, the rider's health whole and the boss bar's left end, the four windows - 2981x3634.webp` (768,030 bytes).
+
 ## KIT 17: plate.row names no band; the seal's path is the row seal; the three old sheets out (10:09 to 10:11 PM MT, Dec 3, 2026)
 
 The lead's ruling of 6:48 PM MT (plate.row) and his word of 10:10 PM MT (the three old sheets out in this same rev; no remake now).

@@ -31,9 +31,21 @@ const carried = readdirSync(join(ROOT, LAYOUTS), { withFileTypes: true }).filter
 /** The ids of the plan's part list: what a path into the record's part pictures is read by (`iconName`). */
 const ids = new Set((JSON.parse(readFileSync(join(ROOT, BUILT_LIST), 'utf8')).parts as { id: string }[]).map((one) => one.id));
 
+/**
+ * The limit of a test of this file, in ms of the runner's clock (no number of the game). Every test here reads
+ * the built kit, and many build it again, read the pack or decode pictures; on the runner's own limit they
+ * fell under a loaded whole run on two cores (the lead's mails of Dec 4, 2026, 12:34 and 12:44 AM MT: "at
+ * least 60,000 ms"). The suite names it once, so no test of the file can stand without it.
+ */
+const READS_MS = 60_000;
+/** The control's limit: one ms of the runner's clock, which no building of the kit can keep. */
+const CONTROL_MS = 1;
+/** The tests of this file that name a limit of their own, by name, with it. */
+const OWN_LIMIT = new Map([['THE CONTROL: a limit is read: the kit built again under a limit of one ms goes red', CONTROL_MS]]);
+
 afterAll(() => rmSync(WORK, { recursive: true, force: true }));
 
-describe('the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause', () => {
+describe('the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause', { timeout: READS_MS }, () => {
   it('builds with no fault and lays parts', () => {
     expect(made.faults).toEqual([]);
     expect(Object.keys(register.parts).length).toBeGreaterThan(0);
@@ -523,6 +535,18 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     // Whole in the middle of the line.
     expect(piece.data[(mid * side + mid) * 4 + 3]).toBe(255);
   });
+
+  it('stands, every test of it, under the limit the suite names, but for the control under its own', ({ task }) => {
+    const all = task.suite!.tasks.map((t) => [t.name, (t as { timeout?: number }).timeout]);
+    expect(all.length).toBeGreaterThan(OWN_LIMIT.size);
+    expect(all).toEqual(all.map(([name]) => [name, OWN_LIMIT.get(name as string) ?? READS_MS]));
+    expect(all.filter(([name]) => OWN_LIMIT.has(name as string)).length).toBe(OWN_LIMIT.size);
+  });
+
+  it.fails([...OWN_LIMIT.keys()][0]!, () => {
+    // Nothing here can fail but the limit: the same building is green in the test of the same bytes above.
+    expect(build(ROOT).faults).toEqual([]);
+  }, CONTROL_MS);
 
   it('prints the list of parts, of parts by code and of parts lacking', () => {
     const list = listOf(register);
