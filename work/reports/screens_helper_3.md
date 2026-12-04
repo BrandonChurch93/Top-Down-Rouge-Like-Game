@@ -2,6 +2,56 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE t39 CANDIDATE IS NOW b8b2da259: MY LESSON TESTS MEET G'S CARRY OF THE FOLDER (Dec 4, 2026, 3:40 AM MT)
+
+Candidate: b8b2da259b43a51c2852efffff531b3661216bc1 on agent/screens-3 (pushed 3:15 AM MT; mailed to G 3:15 AM
+MT; MEASURED by ancestry at 3:39 AM MT: it is in origin/agent/screens 7463b135a, so it rides t39 in G's
+hand-in). Over b3012cf1d (the section below) it holds 977eab629, a merge of origin/agent/screens ca3228f60 (G's
+TEACH FLOW: the flow answers `teach_captions` for the ride's and the first boss's lesson, core lays `ui.lesson`
+and `ui.lessonsSeen`, and the folder is carried by a list of its own: 93 files, nine moments, in place of 48
+files, four moments), and one commit of mine, tests alone.
+
+WHAT WAS RED: on the merge 977eab629 four tests of tests/ui/binders/teach_captions.test.ts (G's mail of 3:08
+AM MT, and MEASURED by me): a carried file with no lesson; a lesson due with no plate; a carried moment with
+no state (twice).
+WHAT I FOUND (MEASURED, each of the 93 files read):
+- teach_first_boss_alt 12 files hold `run.teach.first_boss_alt`; teach_ride_controller 6,
+  teach_ride_controller_not_approved 6, teach_ride_keys_not_approved 9 hold `run.teach.ride`.
+- teach_second_hand, 12 files: 6 hold the tools' lesson and 6 hold NONE (computer at Text 100 and 125 percent,
+  iPad at 100 and 125, both phones at 125). They are the six whose first hand's file holds both lessons: the
+  planning composed the second hand with the tools' lesson exactly where the first hand had no room for it
+  (game-plan/SCREENS-run.md l.907, LR497). No fault of the carry.
+THE MEND (b8b2da259; no file of src/ touched; my own expects moved, none of another's):
+- a state and the app's facts for each new moment (the controller's, the build's keys and controller, the
+  other palette's), and the test of the lessons due now ends by holding that EVERY carried moment stood as the
+  lesson due on a file of its own with its plate shown (nine of nine): so the alt plate, the controller's and
+  G2's files are shown by `bind` under the facts G's core lays.
+- a test of its own: the second hand's file holds the tools' lesson where the first hand's of its window and
+  Text size holds it not, and none where it does; where it holds none, none is shown.
+- a moment is laid in as many windows as families hold a file of it (the controller's and the build's are
+  composed for some families alone), in place of "in the four windows".
+- 32 tests in the file.
+STATED by G (3:08 AM MT), not mine: held back by name in CARRY.json: teach_ride_mouse_hold and
+teach_ride_mouse_point (their icons are in no kit), teach_first_chest_reveal (two items longer than their files
+on the upright phone); the hand's and the chest's lessons stay under level_up and chest, OWED. So `mouse_point`
+shows no plate yet, and my test of it holds only that the touch's plate is not shown in its place.
+
+MEASURED:
+- b8b2da259, quick list 3:10:44 to 3:14:46 AM MT, alone: tsc 0; 174 files, 1,899 passed, 2 skipped, 0 failed;
+  build 0 (3,530 files, 99,664,372 bytes); hostcheck PASS.
+- the scratch union daa7f447b5937ea7080e750d66e40125f7d094b9 = origin/trial/t38 aeaaa6a4c merged with 80712fc19
+  (the code b3012cf1d; never pushed): the whole `npm test`, 2:44:59 to 3:08:01 AM MT, niced, ALONE: exit 0;
+  869 files passed; 12,884 passed, 6 expected fail, 51 skipped, 9 todo; build 0 (3,493 files, 100,185,595
+  bytes); hostcheck PASS.
+- the scratch union b9135dc400139bd241fab43aa9a7d3e9ad1d6e09 = origin/trial/t38
+  aeaaa6a4cc4fa9bafb5ac09426ac0d6d249e050d merged with b8b2da259 (no conflict; never pushed, never handed in):
+  the whole `npm test`, 3:15:30 to 3:39:13 AM MT, niced, ALONE (nothing beside it on my machine): exit 0; 871
+  files passed, 0 failed; 12,920 passed, 6 expected fail, 51 skipped, 9 todo; build 0 (3,538 files,
+  100,683,302 bytes); hostcheck PASS.
+NOT DONE: over the landed t38 (no landing mail at 3:40 AM MT; origin/main is 1a9f40bc4, the manager's and the
+reference chat's files alone over f7132890). At the landing: merge the landed main, tsc and the quick list,
+and the full sha with both counts, to the lead and to G.
+
 ## THE t39 CANDIDATE b3012cf1d: THE LIMITS BY G'S WAY, AND THE LESSONS SHOWN BY THE APP'S FACTS (Dec 4, 2026, 2:44 AM MT)
 
 Candidate: b3012cf1d42bc8e54e420cc5ba7dbdfcaf91efbc on agent/screens-3 (pushed 2:43 AM MT). Over 0704eb4a4 it
