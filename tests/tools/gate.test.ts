@@ -373,6 +373,8 @@ describe('npm run gate, PLAY read from the record of the nine pairs', () => {
     const notPassed = good();
     notPassed.record!.pairs[0].pass = false;
     expect(gate.readPlay(notPassed).state).toBe('FAIL');
+    // With no fault in the record the line says that the cause is not there, and names no fault of its own making.
+    expect(gate.readPlay(notPassed).text).toContain(`the pair ${expected[0]} did not pass: the record names no fault of it`);
 
     const unequal = good();
     unequal.record!.pairs[1].routes.push({ route: 'second', seed: 2, end: 'ended-well', steps: 5, hash: H2, checkpoints: 2, equal: false, stills: [] });
@@ -402,6 +404,38 @@ describe('npm run gate, PLAY read from the record of the nine pairs', () => {
     const noRoute = good();
     noRoute.record!.pairs[4].routes = [];
     expect(gate.readPlay(noRoute).state).toBe('FAIL');
+  });
+
+  it('says a pair that did not pass with the faults the record holds of it, word for word, and cuts them to their room', () => {
+    // Made-up words of made-up faults; no value of the game.
+    const first = 'the page stands on a made-up screen, not on Results';
+    const second = 'a made-up error of the page:\n  at a line';
+    const m = good();
+    m.record!.pairs[0].pass = false;
+    m.record!.pairs[0].faults = [first, second];
+    const read = gate.readPlay(m);
+    expect(read.state).toBe('FAIL');
+    // Each fault as the record has it, in the record's order; white space of a fault is laid flat, no word moves.
+    expect(read.text).toContain(`the pair ${expected[0]} did not pass: "${first}"; "${second.replace(/\s+/g, ' ')}"`);
+    expect(read.text).toContain(`${expected.length - 1} of ${expected.length} pairs passed`);
+    expect(read.text).toContain('; 1 fault: ');
+
+    // Every pair that fell stands in the line with its own cause, however many other faults there are.
+    const every = good();
+    every.record!.pairs.forEach((p: any, i: number) => { p.pass = false; p.faults = [`made-up cause ${i}`]; p.routes[0].equal = false; });
+    const all = gate.readPlay(every).text;
+    expected.forEach((pair, i) => expect(all, pair).toContain(`the pair ${pair} did not pass: "made-up cause ${i}"`));
+    expect(all).toContain(`; ${expected.length + expected.length} faults: `);
+
+    // The room: the faults that fit stand whole and the rest are counted; one fault longer than the room is cut and marked.
+    const word = 'x'.repeat(gate.PLAY_FAULTS_ROOM / 2);
+    expect(gate.pairFaults([word, word, word, word])).toBe(`"${word}"; "${word}" and 2 more faults of the pair in the record`);
+    expect(gate.pairFaults([word, word, `${word}y`])).toBe(`"${word}"; "${word}" and 1 more fault of the pair in the record`);
+    const long = 'y'.repeat(gate.PLAY_FAULTS_ROOM + 1);
+    expect(gate.pairFaults([long, word])).toBe(`"${'y'.repeat(gate.PLAY_FAULTS_ROOM)}..." and 1 more fault of the pair in the record`);
+    expect(gate.pairFaults([])).toBe(gate.pairFaults(undefined));
+    expect(gate.pairFaults(['  ', ''])).toBe(gate.pairFaults([]));
+    expect(gate.pairFaults([first], gate.PLAY_FAULTS_ROOM)).toBe(`"${first}"`);
   });
 
   it('a pair with a second route passes when both are equal and one kept a still; a pair not asked is only named', () => {

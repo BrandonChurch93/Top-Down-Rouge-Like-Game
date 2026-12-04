@@ -419,6 +419,35 @@ export function neverOf(route) {
 }
 
 /**
+ * The room one pair's own faults take in the line PLAY, in signs: the gate's line is read whole in a mail, and
+ * nine pairs that all fell must all stand in it. No number of the game.
+ */
+export const PLAY_FAULTS_ROOM = 400;
+
+/**
+ * The faults the record holds of one pair (pairs[].faults, tools/playproof.mjs: the words of what stopped the
+ * pair), as the record has them, each in quotes, in the record's order. They are cut to the room: the faults
+ * that fit stand whole, the first one that does not fit is cut with three dots where it is the only one shown,
+ * and the count of the rest is named. A pair that did not pass and holds no fault says so: the cause is then
+ * not in the record.
+ * @param {unknown} faults @param {number} [room]
+ */
+export function pairFaults(faults, room = PLAY_FAULTS_ROOM) {
+  const words = (Array.isArray(faults) ? faults : []).map((f) => String(f).replace(/\s+/g, ' ').trim()).filter((f) => f !== '');
+  if (words.length === 0) return 'the record names no fault of it (pairs[].faults holds none)';
+  const shown = [];
+  let used = 0;
+  for (const w of words) {
+    if (used + w.length > room) break;
+    shown.push(`"${w}"`);
+    used += w.length;
+  }
+  if (shown.length === 0) shown.push(`"${words[0].slice(0, room)}..."`);
+  const rest = words.length - shown.length;
+  return `${shown.join('; ')}${rest > 0 ? ` and ${rest} more fault${rest === 1 ? '' : 's'} of the pair in the record` : ''}`;
+}
+
+/**
  * PLAY. PASS only if the record is of this commit's built site (its dist sum equals the fresh build's) and
  * holds the expected pairs, each passed, each of its routes with its replay equal, and a still kept.
  * NOT GREEN, with the command to run, when the record is missing or of another build; FAIL when the record is
@@ -439,6 +468,9 @@ export function neverOf(route) {
  * line says. `phase`, when the record names another phase's gate of the play proof than this gate's, is said
  * in the line and fails nothing: the pairs are the same play in both (tools/playproof.mjs, `--gate`), and
  * what this phase asks more, the answers never given, is read from the record all the same.
+ * A pair that did not pass is said with the record's own faults of it (pairs[].faults, `pairFaults`), where the
+ * cause stands (the lead's order of Dec 3, 2026, 4:57 PM MT); these stand first among the faults and every one
+ * of them is shown, whatever the count of the other faults.
  * @param {{
  *   record: any, path: string, fresh: { files: number, bytes: number, sha256: string } | null, freshNote?: string,
  *   expected: string[], exists: (path: string) => boolean, command: string, head?: string, neverFails?: boolean,
@@ -468,6 +500,9 @@ export function readPlay(m) {
   if (m.record.distMovedDuringTheProof === true) faults.push('dist/ moved while the pairs were played (the record says so)');
   const stills = [];
   const passed = [];
+  // The pairs that did not pass, each with its own faults of the record: said first and never cut by the count
+  // of the list, so that every pair that fell stands in the line with its cause.
+  const notPassed = [];
   const never = { measured: 0, total: 0, above: [], unmeasured: [] };
   for (const name of m.expected) {
     const p = byName.get(name);
@@ -476,8 +511,8 @@ export function readPlay(m) {
     const kept = routes.flatMap((r) => (Array.isArray(r.stills) ? r.stills : [])).map(stillPath);
     const gone = kept.filter((s) => s === null || (!m.elsewhere && !m.exists(s)));
     const unequal = routes.filter((r) => r.equal !== true).map((r) => r.route ?? 'a route with no name');
-    const before = faults.length;
-    if (p.pass !== true) faults.push(`the pair ${name} did not pass`);
+    const before = faults.length + notPassed.length;
+    if (p.pass !== true) notPassed.push(`the pair ${name} did not pass: ${pairFaults(p.faults)}`);
     if (routes.length === 0) faults.push(`the pair ${name} has no route`);
     if (unequal.length) faults.push(`the pair ${name}: the headless replay is not equal on ${unequal.join(', ')}`);
     if (routes.length && kept.length === 0) faults.push(`the pair ${name} kept no still`);
@@ -493,10 +528,11 @@ export function readPlay(m) {
       never.above.push(`${name} ${route} ${n}${kinds ? ` (${kinds})` : ''}`);
       if (m.neverFails) faults.push(`the pair ${name}: on ${route} the page took ${n} answer${n === 1 ? '' : 's'} of an open reward that the rider never gave${kinds ? ` (${kinds})` : ''}`);
     }
-    if (faults.length === before) passed.push(`${name} (${routes.length} route${routes.length === 1 ? '' : 's'}: ${routes.map((r) => `${r.route} ${endWord(r.end) ?? 'no end'}`).join(', ')}; ${kept.length} still${kept.length === 1 ? '' : 's'})`);
+    if (faults.length + notPassed.length === before) passed.push(`${name} (${routes.length} route${routes.length === 1 ? '' : 's'}: ${routes.map((r) => `${r.route} ${endWord(r.end) ?? 'no end'}`).join(', ')}; ${kept.length} still${kept.length === 1 ? '' : 's'})`);
     stills.push(...kept.filter((s) => s !== null));
   }
   const extra = [...byName.keys()].filter((n) => !m.expected.includes(n));
+  const all = notPassed.length + faults.length;
   const of = `the record ${m.path} is of this build (commit ${m.record.commit ?? 'not said'}${m.head && m.record.commit && !String(m.head).startsWith(String(m.record.commit)) && !String(m.record.commit).startsWith(String(m.head)) ? `, not this commit ${m.head}, with an equal site` : ''}${m.record.dirty ? ', made with uncommitted paths in the working tree' : ''}${m.phase !== undefined && m.record.phase !== undefined && String(m.record.phase) !== String(m.phase) ? `; it is the play proof's record of the gate of phase ${m.record.phase}, read here for phase ${m.phase}: the same pairs by the same play` : ''}): ${sum}`;
   const text = `${of}; ${passed.length} of ${m.expected.length} pairs passed from Main to the results with the headless replay equal and a still kept` +
     `${passed.length ? `: ${passed.join('; ')}` : ''}` +
@@ -506,8 +542,8 @@ export function readPlay(m) {
     `${never.measured && never.unmeasured.length ? `; not measured on ${never.unmeasured.length}: ${list(never.unmeasured, 9)}` : ''}` +
     `${m.neverFails ? '' : `${never.total > 0 || never.unmeasured.length ? ' (no failed check in this phase)' : ''}; the count fails the play proof from Phase ${NEVER_FAILS_FROM_PHASE}`}` +
     `${extra.length ? `; ${extra.length} more pair${extra.length === 1 ? '' : 's'} in the record, not asked by this gate: ${list(extra)}` : ''}` +
-    `${faults.length ? `; ${faults.length} fault${faults.length === 1 ? '' : 's'}: ${list(faults, 9)}` : ''}`;
-  if (faults.length) return { state: 'FAIL', text };
+    `${all ? `; ${all} fault${all === 1 ? '' : 's'}: ${[...notPassed, ...(faults.length ? [list(faults, 9)] : [])].join('; ')}` : ''}`;
+  if (all) return { state: 'FAIL', text };
   if (m.neverFails && never.unmeasured.length) return { state: 'NOT GREEN', text: `${text}; the count is not measured on ${never.unmeasured.length} route${never.unmeasured.length === 1 ? '' : 's'}, so it is not proven to be 0. ${run}` };
   return { state: 'PASS', text };
 }
