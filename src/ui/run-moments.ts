@@ -18,6 +18,14 @@ export interface RunFacts {
    * tick here; `ruleMetAt` below reads it from a step's events.
    */
   landRuleMetAt?: Tick | null;
+  /**
+   * The Runner that got away on this run, and the world tick it left on: the contract's event `bossEscaped`
+   * (src/sim/contract/events.ts; types.ts, BossFight.escapeLeft: "At 0 the fight ends without a kill: the event
+   * bossEscaped"). `fight` is its place among the level's fights. The record of the fight is gone with the
+   * event (state.boss is null from that step), so the app keeps it here; `gotAwayOf` below reads it from a
+   * step's events. Null or absent: none left, or its notice was taken off for good.
+   */
+  gotAway?: { fight: number; tick: Tick } | null;
   /** The text keys of the lessons the save has seen (the save's, as LessonFacts.seen of teach_captions). */
   lessonsSeen?: readonly string[];
   /**
@@ -51,6 +59,18 @@ export function ruleMetAt(events: readonly SimEvent[], land: number, known: Tick
   if (known !== null) return known;
   for (const event of events) if (event.type === 'landRuleMet' && event.land === land) return event.tick;
   return null;
+}
+
+/**
+ * The Runner that got away, for the app to keep after a step (RunFacts.gotAway): the escape this step's events
+ * tell, on the event's own tick; else what was known. A boss on hand takes it for good (game-plan/SCREENS-run.md
+ * l.89, rule PN: "A boss warning or a boss bar that needs the place takes it at once and the notice is not
+ * brought back").
+ */
+export function gotAwayOf(events: readonly SimEvent[], state: State, known: RunFacts['gotAway'] = null): { fight: number; tick: Tick } | null {
+  if (state.boss !== null) return null;
+  for (const event of events) if (event.type === 'bossEscaped') return { fight: event.fight, tick: event.tick };
+  return known ?? null;
 }
 
 /**
