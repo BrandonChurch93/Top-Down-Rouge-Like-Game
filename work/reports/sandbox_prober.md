@@ -2,6 +2,38 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 4, 2026, 4:44 AM MT: T38 landed; main 20f1bbd5 merged; the whole run on the union; handed in for t39
+
+THE LEAD, 4:10 AM MT: T38 is landed, main 20f1bbd537436b05142e0382ac900c2ad0f3337e (it holds PACKS 3b488c61:
+MEASURED by ancestry); "A hand-in is a full sha in its owner's own mail, with a whole run on a union with THIS
+main."
+MERGED, 4:10 AM MT: 31598ea8fef9d9828c9bfb67269f210cf96ed23c = b0b1a4a1 + main 20f1bbd5, no conflict, never
+rebased. The ledger made anew (`node src/app/doorways/picture-memory.mjs`): no file moved; 240 pictures, peak
+219.1 MB of 300 MB (the base 140.3 MB, the kept bytes 7.5 MB, LA1 71.2 MB; the menus 55 pictures, 28.2 MB).
+MEASURED on 31598ea8's tree, node_modules a real folder of the clone (the lead's rule 8):
+- tsc 0; the quick list 19 files, 106 tests passed, 0 failed (4:10 AM MT).
+- `npm test`, niced, alone (one `date` and one read of the log's tail at 4:27 AM MT; the scratch /tmp/t38s lay
+  idle), 4:11:06 to 4:34:39 AM MT: exit 0: 868 test files passed, 0 failed; 12,875 tests passed, 0 failed, 51
+  skipped, 9 todo, 6 expected fail. tests/world/kit/ui_kit.icon.test.ts (the lead's point 9) did not red.
+- `npm run build` exit 0, then `npm run seams`, alone, 4:34:49 to 4:41:24 AM MT: 7 commands, 7 passed, 0
+  failed; 381.9 s (lost-context 46.5 s, picture-memory 246.1 s, stand-in 75.7 s with its new line 6; its PASS
+  lines were not counted in this run, exit code 0).
+WHAT THE REV HOLDS OVER MAIN 20f1bbd5 (tests/doorways/ and src/app/doorways/seams.json alone, and this file):
+- 81f8a677 (O1008): the three played checks take any screen of LIVE_SCREENS (src/ui/flow.ts, read by name),
+  asked by the screens' agent; green alone and, on scratches, with its ca3228f6 and 7463b135.
+- ca54d1ce (O619): the stand-in check's line 6 (no painted frame holds the menus' pictures and a land's
+  together), its judging held by a test of its own, a test of the run under Mount won, seam 8's words.
+It needs no other agent's sha. The gate's time: seam 8's same command (75.7 s here; 73.0 to 84.9 s before).
+O732, WHAT IS LEFT AFTER 3b488c61 (asked by the mapper, 4:31 AM MT; the rev is on main with T38): nothing of
+mine to build. NOT DONE and not mine to do alone: (1) the check plays the Main menu after a ride left by Pause,
+Leave, End the run (the Defeat screen stands), Main menu; a menu after a ride WON (the Victory's road) is NOT
+PLAYED by the clock (no won ride is played on a page opened as a person opens it); (2) the Upgrades, the Defeat
+screen's other way out, holds no picture of a size the count can tell: the check proves nothing there; which
+other screens the count is blind on is UNKNOWN; (3) a real card and a phone: UNKNOWN until Brandon plays.
+O619, WHAT IS LEFT: a second land beside the first (waits on a second land's sheets); Mount won on the built
+page (NOT PLAYED; held by tests/doorways/mount-won-hold.test.ts on the game's own states); a phone (Brandon's).
+PICKS: 0.
+
 ## Dec 4, 2026, 3:56 AM MT: O619, "a land loaded under" a menu: measured, a line of the stand-in check, a test of Mount won; the screens' 7463b135 played
 
 THE LEAD'S ORDER, 3:19 AM MT (OWED 48: O619 waits on nothing). My line back, 3:22 AM MT: of the row's three
