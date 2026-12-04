@@ -95,6 +95,10 @@ By the kinds of `kit/FAULTS.md`, on the sheet of `proof/` (the piece on the data
 - Not yet seen in the level: the proof is a page of this folder's own on a flat ground, the rider a dark disc.
 - Size against the approved pictures: the bodies and the knight of FX5-3 and FX7-1 are several times larger on the screen than the plan's 0.55 L body the proof is drawn at (LR230, open with Brandon); the effect is sized to the shape of the rules, not to the picture.
 
+## The sheet of a danger mark through a stronger smoke (BUILD-44 (10), Dec 4, 2026; nothing built)
+
+No take; stills of the dev page and a script. The stills: `node src/world/effects/dev/still.mjs --windows wide --replay replays/la1-1-none-seed-0.json --seed 0 --tick <21600|12600> --marks --mark sector,1.5,0.9,0.5 --caps 0.45,0.55,0.65 --out out/work/mark/<pale_wide|dark_wide>`; the phone: `--windows phoneUpright --seed 20261202 --want censer --tick 11000` (`pale_phoneUpright`); the darkest floor at the phone's size: the wide line with `--times <the phone's px a L over the wide window's>` (`dark_phoneSize`). The sheet: `python3 assets-src/fx-censer/mark_proof.py out/work/mark "<the tree, in words>"`; its words: `mark_words.json`. What it proves before it writes: the head of `mark_proof.py`. The measures and the three files with their sha256: `work/reports/effects_painter.md`, FX 25.
+
 ## The prompt, whole
 
 ### `t1_censer.png`
