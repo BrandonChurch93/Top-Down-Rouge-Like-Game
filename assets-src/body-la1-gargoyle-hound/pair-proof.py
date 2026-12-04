@@ -38,7 +38,7 @@ def save(im, what, legend=()):
         if old.startswith(f'Dusk Knight - {what} - '):
             os.remove(os.path.join(PROOF, old))
     path = os.path.join(PROOF, name)
-    im.convert('RGB').save(path, quality=92)
+    S.write(im, path)
     print(f'{name}  {os.path.getsize(path)} bytes')
 
 

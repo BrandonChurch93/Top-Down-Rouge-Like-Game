@@ -47,7 +47,7 @@ def save(im, what, legend=()):
         if old.startswith(f'Dusk Knight - {what} - '):
             os.remove(os.path.join(PROOF, old))
     path = os.path.join(PROOF, name)
-    im.convert('RGB').save(path, quality=92)
+    S.write(im, path)
     print(f'{name}  {os.path.getsize(path)} bytes')
 
 
@@ -110,7 +110,7 @@ def same_rows(got, rows):
             'and on the flat ground the body alone is drawn by that count only.')
 
 
-BUILT = "BUILT: every figure but the first of a row is drawn by the game's own painter of this body from this tree's frames, on the dev page's flat ground (src/world/bodies/dev): no level, no knight, no effect."
+BUILT = "BUILT: every figure but the approved one (the first of each row at 100 percent) is drawn by the game's own painter of this body from this tree's frames, on the dev page's flat ground (src/world/bodies/dev): no level, no knight, no effect."
 
 
 def main():

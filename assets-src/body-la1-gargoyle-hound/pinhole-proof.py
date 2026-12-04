@@ -75,7 +75,7 @@ def main():
         "BUILT: both columns are the game's own window; the knight is the scene's stand-in, the marks and bars are the scene's.",
     ])
     path = os.path.join(PROOF, f'Dusk Knight - {what} - {sheet.width}x{sheet.height}.jpg')
-    sheet.save(path, quality=92)
+    S.write(sheet, path)
     print(f'{os.path.basename(path)}  {os.path.getsize(path)} bytes')
 
 

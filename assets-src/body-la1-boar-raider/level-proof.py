@@ -46,7 +46,7 @@ def save(im, what, kind='jpg', legend=()):
             os.remove(os.path.join(PROOF, old))
     path = os.path.join(PROOF, name)
     if kind == 'jpg':
-        im.convert('RGB').save(path, quality=92)  # a side by side sheet (the lead's rule of Dec 3, 1:03 AM MT)
+        S.write(im, path)  # a side by side sheet: JPEG of quality 92, at most 3 MB (body-common/sheet.py)
     else:
         im.save(path, optimize=True)
     print(f'{name}  {os.path.getsize(path)} bytes')

@@ -17,7 +17,7 @@ phone), every cut at 100 percent (the window's own pixels) unless it is said:
    approved Frost attack (FX4-6) at its own size: no approved picture shows a frozen body, so it stands there
    for the colour and the pointed form of the frost alone, at no size of the game.
 2. The ring. A row a window: each elite as a veteran, by the letter of LR202 (the lines scaled by the window's
-   width) and as ruled (a phone held sideways is the upright phone's screen), then both at 400 percent.
+   width) and as ruled (a phone held sideways is the upright phone's screen), then both at 300 percent.
 
 The level cut is the page's own framing, not a size of the game: FRAME_W by FRAME_H L round the point the
 painter was handed, lifted by LIFT L. No size is typed: the pixels a L and the handed point are read from
@@ -37,6 +37,7 @@ BODIES = ['boar-raider', 'gargoyle-hound', 'boar-raider-elite', 'gargoyle-hound-
 # the page's own framing of a level cut, in L
 FRAME_W, FRAME_H, LIFT = 6.0, 4.0, 0.5
 ZOOM_LEVEL, ZOOM_STRIP = 3, 4
+ZOOM_RING = 3   # the ring's sheet at 400 percent ran over 3 MB under its legend
 DARK = (20, 20, 20)
 # the cut of the approved Frost attack that holds its frost: shares of the picture (left, top, right, bottom)
 FROST = (0.47, 0.06, 0.86, 0.80)
@@ -133,10 +134,10 @@ def main():
     rows = []
     for w in WINDOWS:
         ones = [strip(w, b, f'ring-{how}', 1) for b in BODIES[2:] for how in ('letter', 'ruled')]
-        rows.append(row_of([*ones, *[strip(w, BODIES[2], f'ring-{how}', ZOOM_STRIP) for how in ('letter', 'ruled')]]))
-    lp.save(sheet_of(rows), f"Veteran ring by the screen in the four windows, each elite by the letter of LR202 then as ruled, the Boar Raider elite again at {ZOOM_STRIP}00 percent", legend=[
+        rows.append(row_of([*ones, *[strip(w, BODIES[2], f'ring-{how}', ZOOM_RING) for how in ('letter', 'ruled')]]))
+    lp.save(sheet_of(rows), f"Veteran ring by the screen in the four windows, each elite by the letter of LR202 then as ruled, the Boar Raider elite again at {ZOOM_RING}00 percent", legend=[
         "ROWS, top to bottom: " + ', '.join(lp.S.WINDOWS[w] for w in WINDOWS) + ", each at 100 percent of its window, the body alone on the dev page's flat ground.",
-        f"COLUMNS, left to right: Boar Raider elite as a veteran with its ring by the letter of LR202 (the ring's width by the screen's width); the same as ruled (a phone held sideways is the upright phone's screen); Gargoyle Hound elite by the letter; as ruled; then the Boar Raider elite's two again at {ZOOM_STRIP}00 percent, nearest pixel.",
+        f"COLUMNS, left to right: Boar Raider elite as a veteran with its ring by the letter of LR202 (the ring's width by the screen's width); the same as ruled (a phone held sideways is the upright phone's screen); Gargoyle Hound elite by the letter; as ruled; then the Boar Raider elite's two again at {ZOOM_RING}00 percent, nearest pixel.",
         "MEASURED before this sheet was written (body-common/differ.py): on the sideways phone the letter and the ruling are not one picture; in the other three windows the two readings give one width, and there the same picture twice is the right answer.",
         "BUILT: every figure: the game's own frames of this tree, the ring drawn by code.",
     ])

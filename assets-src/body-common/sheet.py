@@ -50,13 +50,17 @@ def seen_box(fig, ground):
 def at_length(ref, want, upright, ground, what):
     ref = trimmed(ref)
     k = want / (ref.height if upright else ref.width)
-    for _ in range(4):
+    best = None
+    for _ in range(6):   # the nearest whole px to the plan's length, not the first that passes
         fig = ref.resize((max(1, round(ref.width * k)), max(1, round(ref.height * k))), Image.LANCZOS)
         w, h = seen_box(fig, ground)
         got = h if upright else w
-        if abs(got - want) <= WITHIN:
+        if best is None or abs(got - want) < abs(best[1] - want):
+            best = (fig, got)
+        if abs(got - want) <= 0.5:
             break
         k *= want / got   # the soft rim of a scaled edge fell under SEEN: scale by what is seen
+    fig, got = best
     side = 'height' if upright else 'width'
     print(f'MEASURED {what}: the approved figure\'s painted {side} is {got} px, the plan\'s length {want:.1f} px')
     if abs(got - want) > WITHIN:
@@ -106,6 +110,18 @@ def legend(sheet, title, lines):
     return out
 
 
+LIMIT = 3_000_000   # bytes: no proof over 3 MB (the lead's rule of Dec 3, 8:41 PM MT)
+
+
+def write(im, path):
+    """A sheet as JPEG of quality 92 (the lead's rule of Dec 3, 1:03 AM MT); a sheet over the limit is removed and the script stops."""
+    im.convert('RGB').save(path, quality=92)
+    size = os.path.getsize(path)
+    if size > LIMIT:
+        os.remove(path)
+        sys.exit(f'STOPPED, no sheet kept: {os.path.basename(path)} is {size} bytes, the limit is {LIMIT}')
+    return size
+
 KINDS = {'hook': 'the attack', 'walk': 'the walk', 'idle': 'the idle', 'arrival': 'the arrival', 'hit': 'the hit', 'death': 'the death'}
 
 
@@ -141,5 +157,5 @@ def act_columns(stills):
                      + f", tick {s['tick'] - s['since']} of the attack" + (" with the painter OFF (the scene's stand-in)" if s['painter'] == 'off' else '') for s in own)
 
 
-LEVEL = ("BUILT: every figure but the first of a row is a cut of the game's own window in the level, as the rules play the seed (the knight is the scene's stand-in, "
+LEVEL = ("BUILT: every figure but the approved one (the first of each row at 100 percent) is a cut of the game's own window in the level, as the rules play the seed (the knight is the scene's stand-in, "
          "the marks, bars and gold numbers are the scene's): painter on unless a column says off.")
