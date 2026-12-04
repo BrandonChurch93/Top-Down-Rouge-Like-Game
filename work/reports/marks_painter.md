@@ -3,6 +3,361 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## MARKS ICE 6: the share of a hurting mark under the bodies in the stored rides, on trial/t41's head (Dec 4, 2026, 2:39 to 3:52 PM MT). HANDED IN: the commit of this report over b2cc36cf1903180f0952033f493eed08f2fc3883 (the measured code)
+
+The landing mail came 2:39 PM MT (main a5415529); the lead's mail of 2:56 PM MT named this round's head,
+trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51, and "a hand-in for it is ONE sha that holds 19c2c122 by
+a merge (so it holds main), with a whole run alone on that union". Merged: main a5415529 (10f46c4b), then
+trial/t41 19c2c122 (6afd1c7b), both with the trailer. src/data/MANIFEST.json DOES NOT MOVE by my commits
+(none of them touches src/data).
+
+### What is new since ICE 2 (a8e0bf9a, in trial/t41)
+- ICE 3 (2e9fe824): the densest pack over the land's smallest mark, the page, the stills, three sheets.
+- ICE 4 (e85c4596): the judge of test (a), held against free.
+- ICE 5 (bcf2b2ef, 287277e5): the tool of the rides' measure.
+- ICE 6 (this): both merges; the three dense sheets made anew on the union (b2cc36cf); the rides' numbers.
+
+### The rides' measure (the lead's order of 1:19 PM MT). BY GEOMETRY OF THE FRAMES' OPAQUE PIXELS, the drawn boxes beside it
+MEASURED 2:57 to 3:15 PM MT on 6afd1c7b (my branch with trial/t41 19c2c122), by
+`node src/world/marks/dev/rides-cover.mjs --rides <list> --out <json>` in four runs side by side (the nine
+rides in two lists, each at the masks of alpha 128 and of alpha 250; niced; no whole run beside them). THE
+NINE STORED RIDES ARE THE TRIAL'S (the capture's 56127fd8, data set e4a6165a4453), read only and NOT
+REFUSED; none was mended. They are not main's rides: main's nine (data 716636919da3) I began at 2:40 PM and
+stopped at 2:56 PM when the base moved; no number of main's rides is said here.
+A place of the mark (a lattice of 0.04 L) is covered where a body's frame, laid as its painter lays it, has
+a pixel of alpha 128 or more over it. Not counted: the knight, shots, effects, the HUD, contact shadows, ice.
+13 painters of bodies named; no body with no painter on any judged tick; the most bodies on a judged tick
+149 (the iPad's ride), 53 to 126 in the others: the cap is reached on no tick with a mark.
+
+ALL NINE RIDES, alpha 128:
+- THE STRIKE: 6,485 ticks with a hurting mark live in the view. Median 11.9% of the mark under bodies; the
+  worst tick 94.3% (judged 20261202 wide, tick 37845); more than half on 457 of 6,485 (7.0%); more than nine
+  tenths on 16 of 6,485 (0.2%). Inside the drawn boxes: median 20.1%, over half 1,013, over nine tenths 118.
+- THE TELL: 22,241 ticks. Median 6.2%; the worst 65.9% (the same ride, tick 37844); more than half on 242 of
+  22,241 (1.1%); more than nine tenths on none.
+- At alpha 250 (the soft rims not counted): strike median 11.2%, worst 90.8%, over half 352, over nine
+  tenths 1; tell median 5.9%, worst 61.9%, over half 148, over nine tenths 0.
+- WHICH MARKS (mark by mark, alpha 128): every tick over half is one of two attacks of the enemies. The
+  Crossing Pair's lane in its strike: over half on 368 of 608, over nine tenths on 16 of 608 (all 16 of the
+  nine rides); in its tell over half on 139 of 2,015. The Heavy Cleave: strike over half on 89 of 1,317,
+  tell on 103 of 7,695. No mark of the boss is over 31% covered on any tick. The Raking Pair's cone (the
+  land's smallest mark, the one on the dense sheet) is in the view on 8 ticks of one ride, 22.7% at most.
+- UNKNOWN: how much of the Crossing Pair's cover is the pair's own two bodies running down their own lane
+  (the strike's mark is small, about 820 to 1,000 places); the tool does not tell a mark's owner from the
+  other bodies. One more column would say it; not built.
+
+PER RIDE AND WINDOW, alpha 128 (boxes beside):
+- judged/la1-1-none-seed-20261202-ipad.json (ipad, cap row ipad, 46521 steps)
+  - strike: 1112 ticks, median 10.3%, worst 81.6% (tick 30833, 993 places, 102 bodies), over half 58, over nine tenths 0; boxes: median 17.4%, worst 95.5%, over half 181, over nine tenths 18
+  - tell: 3471 ticks, median 5.8%, worst 52.5% (tick 14160, 7062 places, 51 bodies), over half 5, over nine tenths 0; boxes: median 9.0%, worst 65.6%, over half 119, over nine tenths 0
+- judged/la1-1-none-seed-20261202-phone-sideways.json (phoneSideways, cap row phone, 47043 steps)
+  - strike: 1241 ticks, median 13.0%, worst 90.1% (tick 40189, 827 places, 89 bodies), over half 72, over nine tenths 1; boxes: median 21.9%, worst 97.9%, over half 201, over nine tenths 6
+  - tell: 4048 ticks, median 6.0%, worst 62.3% (tick 36088, 2106 places, 57 bodies), over half 45, over nine tenths 0; boxes: median 10.8%, worst 78.3%, over half 276, over nine tenths 0
+- judged/la1-1-none-seed-20261202-phone-upright.json (phoneUpright, cap row phone, 45299 steps)
+  - strike: 1087 ticks, median 11.5%, worst 91.4% (tick 38122, 824 places, 106 bodies), over half 76, over nine tenths 1; boxes: median 19.7%, worst 100.0%, over half 161, over nine tenths 14
+  - tell: 3540 ticks, median 6.0%, worst 61.8% (tick 31270, 2105 places, 85 bodies), over half 39, over nine tenths 0; boxes: median 10.8%, worst 71.1%, over half 139, over nine tenths 0
+- judged/la1-1-none-seed-20261203-phone-upright.json (phoneUpright, cap row phone, 39063 steps)
+  - strike: 430 ticks, median 11.8%, worst 68.0% (tick 32559, 819 places, 62 bodies), over half 6, over nine tenths 0; boxes: median 19.9%, worst 87.5%, over half 16, over nine tenths 0
+  - tell: 1500 ticks, median 9.1%, worst 33.3% (tick 32555, 2106 places, 59 bodies), over half 0, over nine tenths 0; boxes: median 14.3%, worst 44.9%, over half 0, over nine tenths 0
+- judged/la1-1-none-seed-20261202-wide.json (wide, cap row computer, 44355 steps)
+  - strike: 1048 ticks, median 16.0%, worst 94.3% (tick 37845, 825 places, 85 bodies), over half 153, over nine tenths 10; boxes: median 27.4%, worst 100.0%, over half 263, over nine tenths 54
+  - tell: 3585 ticks, median 6.1%, worst 65.9% (tick 37844, 2113 places, 85 bodies), over half 120, over nine tenths 0; boxes: median 11.0%, worst 79.8%, over half 325, over nine tenths 0
+- judged/la1-1-none-seed-20261203-wide.json (wide, cap row computer, 39069 steps)
+  - strike: 446 ticks, median 12.7%, worst 52.2% (tick 32916, 993 places, 68 bodies), over half 3, over nine tenths 0; boxes: median 20.5%, worst 67.5%, over half 20, over nine tenths 0
+  - tell: 1943 ticks, median 11.1%, worst 27.1% (tick 14472, 7065 places, 43 bodies), over half 0, over nine tenths 0; boxes: median 17.0%, worst 40.1%, over half 0, over nine tenths 0
+- replays/la1-1-all-seed-0.json (wide, cap row computer, 39146 steps)
+  - strike: 257 ticks, median 7.0%, worst 30.0% (tick 18628, 1017 places, 7 bodies), over half 0, over nine tenths 0; boxes: median 11.3%, worst 51.4%, over half 4, over nine tenths 0
+  - tell: 959 ticks, median 5.9%, worst 19.0% (tick 24427, 2127 places, 64 bodies), over half 0, over nine tenths 0; boxes: median 9.7%, worst 29.4%, over half 0, over nine tenths 0
+- replays/la1-1-none-seed-0.json (wide, cap row computer, 42154 steps)
+  - strike: 804 ticks, median 13.9%, worst 92.8% (tick 28522, 824 places, 95 bodies), over half 89, over nine tenths 4; boxes: median 22.9%, worst 100.0%, over half 167, over nine tenths 26
+  - tell: 2796 ticks, median 9.5%, worst 65.2% (tick 36815, 2108 places, 122 bodies), over half 33, over nine tenths 0; boxes: median 14.0%, worst 82.4%, over half 113, over nine tenths 0
+- replays/la1-1-none-seed-3.json (wide, cap row computer, 13961 steps)
+  - strike: 60 ticks, median 12.6%, worst 15.8% (tick 5720, 7062 places, 24 bodies), over half 0, over nine tenths 0; boxes: median 21.7%, worst 27.4%, over half 0, over nine tenths 0
+  - tell: 399 ticks, median 10.9%, worst 16.2% (tick 7735, 7057 places, 21 bodies), over half 0, over nine tenths 0; boxes: median 17.4%, worst 26.6%, over half 0, over nine tenths 0
+- ALL NINE, strike: 6485 ticks, median 11.9%, worst 94.3% (tick 37845, 825 places, 85 bodies), over half 457, over nine tenths 16; boxes: median 20.1%, worst 100.0%, over half 1013, over nine tenths 118
+- ALL NINE, tell: 22241 ticks, median 6.2%, worst 65.9% (tick 37844, 2113 places, 85 bodies), over half 242, over nine tenths 0; boxes: median 10.9%, worst 82.4%, over half 972, over nine tenths 0
+
+PER RIDE AND WINDOW, alpha 250:
+- judged/la1-1-none-seed-20261202-ipad.json (ipad, cap row ipad, 46521 steps)
+  - strike: 1112 ticks, median 9.9%, worst 77.1% (tick 30833, 993 places, 102 bodies), over half 48, over nine tenths 0
+  - tell: 3471 ticks, median 5.6%, worst 48.5% (tick 14162, 7062 places, 51 bodies), over half 0, over nine tenths 0
+- judged/la1-1-none-seed-20261202-phone-sideways.json (phoneSideways, cap row phone, 47043 steps)
+  - strike: 1241 ticks, median 12.4%, worst 85.2% (tick 40189, 827 places, 89 bodies), over half 45, over nine tenths 0
+  - tell: 4048 ticks, median 5.8%, worst 60.3% (tick 36091, 2106 places, 58 bodies), over half 30, over nine tenths 0
+- judged/la1-1-none-seed-20261202-phone-upright.json (phoneUpright, cap row phone, 45299 steps)
+  - strike: 1087 ticks, median 10.9%, worst 87.4% (tick 38122, 824 places, 106 bodies), over half 59, over nine tenths 0
+  - tell: 3540 ticks, median 5.7%, worst 58.0% (tick 31270, 2105 places, 85 bodies), over half 20, over nine tenths 0
+- judged/la1-1-none-seed-20261203-phone-upright.json (phoneUpright, cap row phone, 39063 steps)
+  - strike: 430 ticks, median 10.6%, worst 61.8% (tick 32559, 819 places, 62 bodies), over half 4, over nine tenths 0
+  - tell: 1500 ticks, median 8.2%, worst 30.7% (tick 32556, 2106 places, 59 bodies), over half 0, over nine tenths 0
+- judged/la1-1-none-seed-20261202-wide.json (wide, cap row computer, 44355 steps)
+  - strike: 1048 ticks, median 15.3%, worst 90.8% (tick 37845, 825 places, 85 bodies), over half 115, over nine tenths 1
+  - tell: 3585 ticks, median 5.8%, worst 61.9% (tick 37844, 2113 places, 85 bodies), over half 72, over nine tenths 0
+- judged/la1-1-none-seed-20261203-wide.json (wide, cap row computer, 39069 steps)
+  - strike: 446 ticks, median 11.3%, worst 50.3% (tick 32915, 910 places, 68 bodies), over half 1, over nine tenths 0
+  - tell: 1943 ticks, median 9.8%, worst 25.7% (tick 23975, 2109 places, 50 bodies), over half 0, over nine tenths 0
+- replays/la1-1-all-seed-0.json (wide, cap row computer, 39146 steps)
+  - strike: 257 ticks, median 6.1%, worst 28.6% (tick 18628, 1017 places, 7 bodies), over half 0, over nine tenths 0
+  - tell: 959 ticks, median 5.7%, worst 18.6% (tick 24427, 2127 places, 64 bodies), over half 0, over nine tenths 0
+- replays/la1-1-none-seed-0.json (wide, cap row computer, 42154 steps)
+  - strike: 804 ticks, median 12.8%, worst 88.8% (tick 28522, 824 places, 95 bodies), over half 80, over nine tenths 0
+  - tell: 2796 ticks, median 8.5%, worst 59.4% (tick 36814, 2108 places, 122 bodies), over half 26, over nine tenths 0
+- replays/la1-1-none-seed-3.json (wide, cap row computer, 13961 steps)
+  - strike: 60 ticks, median 11.2%, worst 13.7% (tick 5720, 7062 places, 24 bodies), over half 0, over nine tenths 0
+  - tell: 399 ticks, median 9.6%, worst 14.4% (tick 7739, 7057 places, 21 bodies), over half 0, over nine tenths 0
+- ALL NINE, strike: 6485 ticks, median 11.2%, worst 90.8% (tick 37845, 825 places, 85 bodies), over half 352, over nine tenths 1
+- ALL NINE, tell: 22241 ticks, median 5.9%, worst 61.9% (tick 37844, 2113 places, 85 bodies), over half 148, over nine tenths 0
+
+### The dense sheet on the union: the held pack's ice is the bodies' glass (3fd18c11 is in trial/t41)
+MEASURED 2:57 PM MT: 36 dense stills remade on the union; the three sheets made anew by the script that
+proves its stills differ each from each (differ.py, `refuse_equal`) and measures the mark's box on the still
+(131 x 136 px wide, 157 x 163 px upright phone); they are committed under assets-src/marks/proof/ in the
+names they had (1,530,910 B, 1,531,315 B, 2,137,063 B). On main alone (before the trial's merge) 36 of 36
+stills had the sha256 they had at 1:14 PM.
+THE JUDGE, HELD AGAINST FREE, ON THE UNION: FAILS 8 of 8, and far nearer than on the ice of code: held, 22
+to 31 of 29 to 49 patches still show some of the mark and 3 to 19 are hidden whole (on the ice of code 27 to
+47 of them were hidden whole).
+- LA5 wide tell: the free pack leaves 31 patches of the mark of 4 px or more (36 crumbs of fewer than 4 px left out), 667 px in all; held, 23 of 31 patches still show some of the mark and 8 of 31 are hidden whole; 177 of the 667 px seen free are seen held too, and 24 px only held: FAILS
+- LA2 wide tell: the free pack leaves 29 patches of the mark of 4 px or more (37 crumbs of fewer than 4 px left out), 689 px in all; held, 22 of 29 patches still show some of the mark and 7 of 29 are hidden whole; 180 of the 689 px seen free are seen held too, and 14 px only held: FAILS
+- LA5 wide live: the free pack leaves 34 patches of the mark of 4 px or more (32 crumbs of fewer than 4 px left out), 697 px in all; held, 23 of 34 patches still show some of the mark and 11 of 34 are hidden whole; 206 of the 697 px seen free are seen held too, and 23 px only held: FAILS
+- LA2 wide live: the free pack leaves 31 patches of the mark of 4 px or more (35 crumbs of fewer than 4 px left out), 725 px in all; held, 28 of 31 patches still show some of the mark and 3 of 31 are hidden whole; 216 of the 725 px seen free are seen held too, and 20 px only held: FAILS
+- LA5 phoneUpright tell: the free pack leaves 32 patches of the mark of 4 px or more (38 crumbs of fewer than 4 px left out), 987 px in all; held, 24 of 32 patches still show some of the mark and 8 of 32 are hidden whole; 287 of the 987 px seen free are seen held too, and 28 px only held: FAILS
+- LA2 phoneUpright tell: the free pack leaves 43 patches of the mark of 4 px or more (22 crumbs of fewer than 4 px left out), 1008 px in all; held, 24 of 43 patches still show some of the mark and 19 of 43 are hidden whole; 264 of the 1008 px seen free are seen held too, and 34 px only held: FAILS
+- LA5 phoneUpright live: the free pack leaves 34 patches of the mark of 4 px or more (34 crumbs of fewer than 4 px left out), 1029 px in all; held, 25 of 34 patches still show some of the mark and 9 of 34 are hidden whole; 318 of the 1029 px seen free are seen held too, and 28 px only held: FAILS
+- LA2 phoneUpright live: the free pack leaves 49 patches of the mark of 4 px or more (17 crumbs of fewer than 4 px left out), 1055 px in all; held, 31 of 49 patches still show some of the mark and 18 of 49 are hidden whole; 299 of the 1055 px seen free are seen held too, and 41 px only held: FAILS
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds, no number): under the free pack the mark is a few pink
+specks and no shape; under the held pack a few paler specks and no shape; the mark's edge is told nowhere
+as a line under either.
+
+### The cure, named in one line (no sheet before the lead's word)
+The mark's own rim stroked a second time ABOVE the bodies as a thin line, the fill staying under them (so
+addendum 025 rule 1 stands for the fill). COST: one more stroke per live mark of an outline the painter
+already builds (shapes.ts, `stroke`); one more place in the scene's order above the bodies (a line for
+kit/REQUESTS.md, the scene's); a line across every body that stands on a mark in thin packs too, so it wants
+its own sheet at both densities before it is kept. In the rides it would matter for two attacks only (the
+Crossing Pair's lane, the Heavy Cleave).
+
+### MEASURED on the union b2cc36cf (my branch with trial/t41 19c2c122), ALONE and niced
+- `npm test` (plan-values --check, tsc --noEmit, vitest), 3:15:19 to 3:50:07 PM MT, exit 0: 1,051 files,
+  1,051 passed, 0 failed; 16,610 passed, 0 failed, 6 expected fail, 77 skipped, 15 todo; 2,080 s. tsc inside
+  it: no line. No red file to name (the bar-view red of the last round is gone with the riders' mend).
+- `npm run build`, 3:50:07 to 3:50:22 PM MT, exit 0 (built in 6.57 s); the tree was clean after it.
+- ALONE: nothing ran beside it on my machine but my reads of its log and, in its first minute, the draft of
+  this text under /tmp. Nothing was written into the tree during it. The commit of this report over b2cc36cf
+  holds this file and no line of code.
+- Marks' own tests with the scene's stand-ins test, on the union before the whole run, 3:00 PM MT: 18 files,
+  785 passed.
+- TAKES: 0 made, 0 kept (a part of code). Start 2:32 AM MT, Dec 3; about 2,178 working minutes at 3:52 PM MT, Dec 4.
+
+### NOT DONE
+- R115, the gate gaps in the arena's band: red first when the scene hands the ring's gates.
+- MARKS 22 (paint stops at walls by `paintCut`), the holed fill as one part, test (c) on a real strip.
+- The owner's own bodies told apart in the rides' measure (above).
+- tests/world/marks/tick-cover.test.ts was written after its code (ICE 5): not red first.
+
+## MARKS ICE 5: the tool for the rides' measure, built ahead of the landing (Dec 4, 2026, 1:24 to 1:37 PM MT). NOT HANDED IN, NO NUMBER OF THE RIDES YET
+
+The lead, 1:19 PM MT: "after the landing mail, from the stored rides (read only), for every tick on which a
+hurting mark is live: the share of the mark that bodies' pictures cover; say the median, the worst tick, and
+on how many ticks of how many more than half and more than nine tenths is covered, per ride and window; by
+geometry of the drawn boxes or by stills, your pick, and say which."
+
+- MY PICK: BY GEOMETRY, and finer than the boxes: the mark's places on a lattice of the ground, each place
+  covered where a body's frame, laid as its own painter lays it, has a pixel of alpha 128 or more of 255 over
+  it. The drawn boxes' count stands beside it in every line as the most it could be (a box is mostly clear:
+  40.8% of la1's body frames' pixels are of alpha 128 or more, MEASURED). Why not stills: a still per tick of
+  nine rides is a picture batch the short disk forbids, and a still cannot say which pixel is a body's.
+- WHAT IS COUNTED: the bodies the scene lists on that tick (its own list, src/scenes/level/model.ts), alive
+  and dead, with their own painters named from the packs' json and no picture loaded. NOT COUNTED: the
+  knight, shots, effects, the HUD, a body's contact shadow (laid at 35% at most, BALANCE-feel.md l.216: under
+  half strength), ice drawn by code. A mark of which less than half lies in the view is left out of the
+  mark-by-mark lines; a tick or a mark of fewer than 50 places is judged by nothing (the measure's own).
+- THE FILES: `src/world/marks/dev/cover.ts` (the share of a mark under pictures), `dev/frame-masks.py` (the
+  frames' opaque pixels, a bit a pixel, refused where a sheet is not the pack's), `dev/pack-state.ts` (the dev
+  page's state, moved out of dev/pack.ts so that Node reads the very state the stills draw), `dev/tick-cover.ts`
+  (a tick: the scene's list, the mark, the bodies), `dev/rides-cover.mjs` (the runner: per ride THE STRIKE and
+  THE TELL, tick by tick and mark by mark and per attack; median, worst tick, more than half, more than nine
+  tenths; `--dense` holds the geometry against the dense stills).
+- RED FIRST (MEASURED): `tests/world/marks/cover.test.ts` before the code, 1:27 PM MT: 1 file failed, the
+  module not found, no test counted; with the code 15 passed. `tests/world/marks/tick-cover.test.ts` was
+  written AFTER its code (6 passed): not red first, said so here.
+- THE PAGE IS WHAT IT WAS (MEASURED 1:34 PM MT): 18 dense stills (LA5, wide and upright phone) and 9 pair
+  stills (LA5 wide) remade through the page on pack-state.ts: 27 of 27 of the same sha256 as before.
+- THE GEOMETRY HELD AGAINST THE STILLS (MEASURED, `node src/world/marks/dev/rides-cover.mjs --dense
+  out/work/marks/pack-dense`, the densest pack over the smallest mark, tell, LA5): every body has its painter
+  (300 and 150, 0 stand-ins); inside the drawn boxes 100.0% of the mark in both windows.
+  Under pixels of alpha 128 or more: 96.3% wide, 96.7% upright phone at the step 0.04 L; 96.8% and 96.7% at
+  0.0125 L. Under pixels of alpha 250 or more: 90.9% and 91.0%. THE STILLS say 94.3 to 94.8% of the mark's
+  pixels no longer differ under the free pack. So the measure at 128 reads about 2 points MORE covered than
+  the stills and the one at 250 about 4 points LESS: the stills lie between, and the difference is the soft
+  rim of a body (alpha 128 to 249), which thins a mark and does not hide it whole. NOT PROVED beyond that:
+  one layout, one kind of body, one mark. The rides' lines will carry both cuts. (the runner twice, the second
+  time on `--masks` of `frame-masks.py --opaque 250`; its first line names the cut it reads; MEASURED 1:36 PM
+  MT on the dense state: 96.3% at 128, 90.5% at 250, step 0.04 L).
+- A TRIAL OF THE RUNNER, UNPROVED AND NO NUMBER OF THE RIDES (MEASURED 1:32 PM MT, 9 s for 6,000 steps):
+  on this tree (the trial's head with my revs) THE RULES REFUSE ALL NINE STORED RIDES: they were made on the
+  data set 95cd29a31726, the data here is 716636919da3. Nothing mended, as ordered; the landing remakes them
+  (STATED by the earlier landings' commits, "the stored rides and the judged rides made on the landed tree").
+  With `--unproved` the runner played the stored inputs of replays/la1-1-none-seed-3.json on this tree, which
+  is NOT the stored ride, to see that it runs: 53 ticks with a tell in the view, median 9.9% under opaque
+  pixels, no tick over half. That line proves the tool runs and nothing else.
+- MEASURED 1:35 PM MT: `npx tsc --noEmit` no line; tests/world/marks with the scene's stand-ins test: 18
+  files, 785 passed. No whole run: not a hand-in.
+- NOT DONE: the rides' numbers (after the landing mail, on the remade rides); the cure's sheet (none before
+  the lead's word); R115's gate gaps; MARKS 22.
+
+## MARKS ICE 4: test (a) judged HELD AGAINST FREE, the judge (Dec 4, 2026, 1:19 to 1:23 PM MT). NOT HANDED IN
+
+The lead, 1:19 PM MT, on ICE 3's wide sheet ("under the free pack a few pink specks that are no shape;
+under the held pack nothing. Your finding stands: at the rules' nearest the BODIES hide the mark, not the
+ice"): "RULED. QUESTION 1: YES, your pick: test (a) is judged HELD AGAINST FREE for the take that is kept:
+the held pack hides no more of the land's smallest mark than the free pack does, by your script on these
+stills, on both floors and both windows, tell and strike. Build the judge that way."
+
+- THE JUDGE (dev/ice_tests.py, `against_test`, `against_line`): the joined patches of the mark that still
+  differ with the free pack are what the free pack leaves to the eye; a patch is hidden where NO pixel of
+  it still differs with the held pack. Thinned is seen; no share is ruled (BUILD-57.md l.42). A patch of
+  fewer than CRUMB (4, two by two; the measure's own, no number of the game) pixels is a crumb of an
+  antialiased rim and is judged by nothing; the crumbs are counted in the line. Where the free pack leaves
+  no patch there is nothing to judge and the line says so.
+- THE TOOL: `python3 src/world/marks/dev/dense-sheet.py --dir out/work/marks/pack-dense --window
+  wide,phoneUpright --marks tell,live --lands LA5,LA2 --judge` judges the eight (two floors, two windows,
+  tell and strike) and ends with a fault where one fails. `whole_test` (the words as they stand) stays in
+  the line beside it. The three sheets of ICE 3 are byte for byte what they were (MEASURED, sha256).
+- RED FIRST (MEASURED): `tests/world/marks/ice-judge.test.ts` before the code, 1:20 PM MT: 1 file, 8 of 8
+  failed ("cannot import name 'CRUMB' from 'ice_tests'"); with the code 8 passed. MEASURED 1:22 PM MT:
+  `npx tsc --noEmit` no line; tests/world/marks with the scene's stand-ins test: 16 files, 762 passed.
+- THE JUDGE ON THE ICE OF CODE (MEASURED on ICE 3's 36 stills): FAILS on 8 of 8. This is the red the kept
+  take is judged against; the bodies' builder has the commands (my mail of 1:17 PM MT).
+
+- dense sheet: LA5 wide tell: TEST (a) held against free: the free pack leaves 31 patches of the mark of 4 px or more (36 crumbs of fewer than 4 px left out), 667 px in all; held, 2 of 31 patches still show some of the mark and 29 of 31 are hidden whole; 2 of the 667 px seen free are seen held too, and 0 px only held: FAILS
+- dense sheet: LA2 wide tell: TEST (a) held against free: the free pack leaves 29 patches of the mark of 4 px or more (37 crumbs of fewer than 4 px left out), 689 px in all; held, 2 of 29 patches still show some of the mark and 27 of 29 are hidden whole; 6 of the 689 px seen free are seen held too, and 0 px only held: FAILS
+- dense sheet: LA5 wide live: TEST (a) held against free: the free pack leaves 34 patches of the mark of 4 px or more (32 crumbs of fewer than 4 px left out), 697 px in all; held, 2 of 34 patches still show some of the mark and 32 of 34 are hidden whole; 2 of the 697 px seen free are seen held too, and 0 px only held: FAILS
+- dense sheet: LA2 wide live: TEST (a) held against free: the free pack leaves 31 patches of the mark of 4 px or more (35 crumbs of fewer than 4 px left out), 725 px in all; held, 2 of 31 patches still show some of the mark and 29 of 31 are hidden whole; 6 of the 725 px seen free are seen held too, and 0 px only held: FAILS
+- dense sheet: LA5 phoneUpright tell: TEST (a) held against free: the free pack leaves 32 patches of the mark of 4 px or more (38 crumbs of fewer than 4 px left out), 986 px in all; held, 5 of 32 patches still show some of the mark and 27 of 32 are hidden whole; 9 of the 986 px seen free are seen held too, and 1 px only held: FAILS
+- dense sheet: LA2 phoneUpright tell: TEST (a) held against free: the free pack leaves 43 patches of the mark of 4 px or more (22 crumbs of fewer than 4 px left out), 1008 px in all; held, 2 of 43 patches still show some of the mark and 41 of 43 are hidden whole; 6 of the 1008 px seen free are seen held too, and 0 px only held: FAILS
+- dense sheet: LA5 phoneUpright live: TEST (a) held against free: the free pack leaves 34 patches of the mark of 4 px or more (34 crumbs of fewer than 4 px left out), 1029 px in all; held, 6 of 34 patches still show some of the mark and 28 of 34 are hidden whole; 10 of the 1029 px seen free are seen held too, and 0 px only held: FAILS
+- dense sheet: LA2 phoneUpright live: TEST (a) held against free: the free pack leaves 49 patches of the mark of 4 px or more (17 crumbs of fewer than 4 px left out), 1056 px in all; held, 2 of 49 patches still show some of the mark and 47 of 49 are hidden whole; 6 of the 1056 px seen free are seen held too, and 0 px only held: FAILS
+- dense sheet: TEST (a) held against free FAILS on 8 of 8: LA5 wide tell; LA2 wide tell; LA5 wide live; LA2 wide live; LA5 phoneUpright tell; LA2 phoneUpright tell; LA5 phoneUpright live; LA2 phoneUpright live
+
+- A CURE THAT LEAVES RULE 1 WHOLE (named, as the lead asked; NO sheet of it before the lead's word): the
+  mark's own edge lines stroked a second time above the bodies, the fill staying under them. What it would
+  cost: of the marks, one more stroke of an outline the painter already builds for each live mark (no new
+  shape; src/world/marks/shapes.ts `stroke`); of the scene, one more place in the order above the bodies
+  (a line for kit/REQUESTS.md); of the look, a line across every body that stands on a mark, in a thin pack
+  too, where today the body is clean, so it wants its own sheet at both densities before it is kept. The
+  other I see: the bodies that stand on a live hurting mark take the mark's colour at their feet (the
+  bodies' part, not mine; a point-in-mark test a body a frame).
+- OWED AFTER THE LANDING MAIL (the lead, 1:19 PM MT): from the stored rides, read only, for every tick on
+  which a hurting mark is live, the share of the mark that the bodies' pictures cover (median, worst tick,
+  ticks over a half and over nine tenths, per ride and window); and R115: between the jambs of an unbarred
+  gate of a Runner ring the arena's band is not drawn (red first, when the scene hands the gates).
+
+## MARKS ICE 3: BUILD-57 point 7 (a), the smallest mark under the densest pack (Dec 4, 2026, 12:38 to 1:20 PM MT). NOT HANDED IN
+
+The lead's mail of 12:17 PM MT and work/manager/BUILD-57.md l.42 to l.46, read whole: "(a) No mark is hidden
+whole by held bodies: the smallest mark of the land under the densest pack the cap allows is on the sheet."
+Branch `agent/world-marks-dense`, from MARKS ICE 2's a8e0bf9a. The lead, 1:14 PM MT: "7 (a) red first, a rev
+of its own, after the landing mail"; "the cap of 7 (a) is the window's ordinary cap". So: no whole run yet,
+no hand-in; it is merged with the main the trial leaves and run whole there.
+
+### What is laid (dev/pack-places.ts, dev/pack.ts asked `lay: 'dense'`)
+
+- THE SMALLEST MARK OF LA1: the Cone of the elite Boar Raider's Raking Pair ("Each cut is a stationary 0.75
+  L, 55-degree Cone", ENEMIES-behaviours.md l.95; a regular's Hook lays no mark, l.81), reach and arc read
+  from the data by name (`enemyAttackNumber`, `reach_L`, `cone_deg`). The land's other marks are larger:
+  the lanes of Cut-in and Crossing Pair by the test; the captain's, the giant's and the Ogre's cards by my
+  reading of the plan only (UNKNOWN by measure).
+- THE DENSEST PACK: Boar Raiders (Fodder, the data's smallest body radius) with their middles
+  `enemy_sep_factor` times the two radii apart (BALANCE-feel.md l.248), rows half a place aside (each body
+  touched by six), as many as the window's cap: `cap_computer` 300 wide, `cap_phone` 150 on the upright phone.
+- PICKS of the sheet (none a number of the game): the cone points up the screen, the middle of its reach on
+  the pack's middle; no body stands at its point. To undo: pack-places.ts, `denseCone`.
+
+### RED FIRST (MEASURED)
+
+`tests/world/marks/ice-dense.test.ts` alone before the code, 1:12 PM MT: 1 file failed, 8 of 8 tests failed
+("denseRadius is not a function" and the like). With the code: 8 passed. It holds that the sheet lays what
+the words ask: the body is the smallest the data names; two middles stand as near as the separation leaves
+them; for each of the three caps as many bodies as the cap, none nearer another than the rules leave, every
+body about the mark touched by six, the painted cone whole inside the pack; the cone is the Raking Pair's by
+name, the Hook's own, smaller than the land's lanes, and the marks' painter lays it in tell and strike.
+MEASURED 1:16 PM MT: `npx tsc --noEmit` no line; tests/world/marks with the scene's stand-ins test: 15
+files, 753 passed, 0 failed.
+
+### THE ANSWER (MEASURED on drawn stills; 36 stills, four measures, three sheets kept)
+
+TEST (a) FAILS WITH THE ICE OF CODE, on both floors, both windows, tell and strike: of the mark's 12,823 px
+(wide) and 18,634 px (upright phone), 2 to 10 px still differ under the held pack. AND THE FREE PACK ALREADY
+HIDES NEARLY ALL OF IT: 5.2 to 5.7% of the mark's pixels still differ between the free bodies (667 to
+1,056 px), and the mark keeps 3.2 to 3.6% of what it changes on the bare floor; its edge is told on 19.8 to
+28.0% of its places, the longest stretch not told 50 to 76 px of 372 to 450. At the rules' own nearest
+(0.90 times 0.40 L = 0.36 L between two middles) the Boar Raider's picture is wider and higher than that
+way, so the free pack is a carpet: 98.0 to 99.7% of the cut about the mark is covered wide.
+What a fresh eye would fault (kit/FAULTS.md's kinds, no number): free, the cone is a few pink specks between
+shoulders and reads as no shape ("one thing reads as another": specks of the mark read as dirt of the
+bodies); held, nothing of it is there. So the best any ice can do on this sheet is the free pack's specks.
+The cure is not the marks' by the rulings that stand (addendum 025, "A mark under held bodies", rule 1:
+"a danger mark is drawn under the bodies"; BUILD-57 9 (d): "It is the solid that gives way, never the mark
+or the body"): here it is the BODIES that hide the mark, and no line rules that. ASKED of the lead, my pick
+in the mail.
+
+The measure's own numbers (dev/ice_tests.py; none a number of the game): NEAR 8 levels of 255, SPECK 40 px
+(for (a), fewer than SPECK px of the whole mark still differing is "hidden whole"), NEIGH 1.3, RIM 2 px,
+LINE 160 px.
+
+The measure's lines (dense-sheet.py, word for word, the `differ:` lines left out):
+
+- dense sheet: LA5 wide: the bare floor's median colour #9CAAC1, luminance 0.397
+- dense sheet: LA5 wide tell: the pack as laid, STATED by the page: 300 bodies (the setting cap_computer); MEASURED in the cut of 354 x 354 px about the mark: the free pack covers 99.7% of it, the held one 100.0%; the mark's box 131 x 136 px, 12823 px of mark; TEST (a): with the free pack 667 of them still differ (5.2%) and the mark keeps 3.3% of its change; with the held pack 2 still differ (0.0%) and it keeps 0.1%: FAILS, the held pack hides the mark whole (fewer than 40 px of it differ)
+- dense sheet: LA5 wide tell: TEST (c): the mark's edge, 372 places long: under the free pack 104 of 372 (28.0%) places are told, under the held one 0 of 372 (0.0%); the longest stretch not told: 50 px free, 372 px held
+- dense sheet: LA2 wide: the bare floor's median colour #484A49, luminance 0.068
+- dense sheet: LA2 wide tell: the pack as laid, STATED by the page: 300 bodies (the setting cap_computer); MEASURED in the cut of 354 x 354 px about the mark: the free pack covers 98.0% of it, the held one 100.0%; the mark's box 131 x 136 px, 12823 px of mark; TEST (a): with the free pack 689 of them still differ (5.4%) and the mark keeps 3.5% of its change; with the held pack 6 still differ (0.0%) and it keeps 0.1%: FAILS, the held pack hides the mark whole (fewer than 40 px of it differ)
+- dense sheet: LA2 wide tell: TEST (c): the mark's edge, 372 places long: under the free pack 74 of 372 (19.9%) places are told, under the held one 0 of 372 (0.0%); the longest stretch not told: 57 px free, 372 px held
+- dense sheet: dense-wide-tell.png: 1110 x 1408 px, 1524448 B
+- dense sheet: TEST (a) fails on 2 of 2 floors
+- dense sheet: LA5 wide: the bare floor's median colour #9CAAC1, luminance 0.397
+- dense sheet: LA5 wide live: the pack as laid, STATED by the page: 300 bodies (the setting cap_computer); MEASURED in the cut of 354 x 354 px about the mark: the free pack covers 99.7% of it, the held one 100.0%; the mark's box 131 x 136 px, 12823 px of mark; TEST (a): with the free pack 697 of them still differ (5.4%) and the mark keeps 3.4% of its change; with the held pack 2 still differ (0.0%) and it keeps 0.1%: FAILS, the held pack hides the mark whole (fewer than 40 px of it differ)
+- dense sheet: LA5 wide live: TEST (c): the mark's edge, 372 places long: under the free pack 104 of 372 (28.0%) places are told, under the held one 0 of 372 (0.0%); the longest stretch not told: 50 px free, 372 px held
+- dense sheet: LA2 wide: the bare floor's median colour #484A49, luminance 0.068
+- dense sheet: LA2 wide live: the pack as laid, STATED by the page: 300 bodies (the setting cap_computer); MEASURED in the cut of 354 x 354 px about the mark: the free pack covers 98.0% of it, the held one 100.0%; the mark's box 131 x 136 px, 12823 px of mark; TEST (a): with the free pack 725 of them still differ (5.7%) and the mark keeps 3.5% of its change; with the held pack 6 still differ (0.0%) and it keeps 0.1%: FAILS, the held pack hides the mark whole (fewer than 40 px of it differ)
+- dense sheet: LA2 wide live: TEST (c): the mark's edge, 372 places long: under the free pack 74 of 372 (19.9%) places are told, under the held one 0 of 372 (0.0%); the longest stretch not told: 57 px free, 372 px held
+- dense sheet: dense-wide-live.png: 1110 x 1408 px, 1524750 B
+- dense sheet: TEST (a) fails on 2 of 2 floors
+- dense sheet: LA5 phoneUpright: the bare floor's median colour #9CAAC1, luminance 0.397
+- dense sheet: LA5 phoneUpright tell: the pack as laid, STATED by the page: 150 bodies (the setting cap_phone); MEASURED in the cut of 424 x 424 px about the mark: the free pack covers 87.3% of it, the held one 90.5%; the mark's box 157 x 163 px, 18634 px of mark; TEST (a): with the free pack 986 of them still differ (5.3%) and the mark keeps 3.5% of its change; with the held pack 10 still differ (0.1%) and it keeps 0.1%: FAILS, the held pack hides the mark whole (fewer than 40 px of it differ)
+- dense sheet: LA5 phoneUpright tell: TEST (c): the mark's edge, 450 places long: under the free pack 114 of 450 (25.3%) places are told, under the held one 1 of 450 (0.2%); the longest stretch not told: 69 px free, 449 px held
+- dense sheet: LA2 phoneUpright: the bare floor's median colour #484A49, luminance 0.068
+- dense sheet: LA2 phoneUpright tell: the pack as laid, STATED by the page: 150 bodies (the setting cap_phone); MEASURED in the cut of 424 x 424 px about the mark: the free pack covers 85.4% of it, the held one 90.5%; the mark's box 157 x 163 px, 18634 px of mark; TEST (a): with the free pack 1008 of them still differ (5.4%) and the mark keeps 3.2% of its change; with the held pack 6 still differ (0.0%) and it keeps 0.1%: FAILS, the held pack hides the mark whole (fewer than 40 px of it differ)
+- dense sheet: LA2 phoneUpright tell: TEST (c): the mark's edge, 450 places long: under the free pack 89 of 450 (19.8%) places are told, under the held one 0 of 450 (0.0%); the longest stretch not told: 76 px free, 450 px held
+- dense sheet: dense-phoneUpright-tell.png: 1320 x 1656 px, 2054008 B
+- dense sheet: TEST (a) fails on 2 of 2 floors
+- dense sheet: LA5 phoneUpright: the bare floor's median colour #9CAAC1, luminance 0.397
+- dense sheet: LA5 phoneUpright live: the pack as laid, STATED by the page: 150 bodies (the setting cap_phone); MEASURED in the cut of 424 x 424 px about the mark: the free pack covers 87.3% of it, the held one 90.5%; the mark's box 157 x 163 px, 18634 px of mark; TEST (a): with the free pack 1029 of them still differ (5.5%) and the mark keeps 3.6% of its change; with the held pack 10 still differ (0.1%) and it keeps 0.1%: FAILS, the held pack hides the mark whole (fewer than 40 px of it differ)
+- dense sheet: LA5 phoneUpright live: TEST (c): the mark's edge, 450 places long: under the free pack 114 of 450 (25.3%) places are told, under the held one 1 of 450 (0.2%); the longest stretch not told: 69 px free, 449 px held
+- dense sheet: LA2 phoneUpright: the bare floor's median colour #484A49, luminance 0.068
+- dense sheet: LA2 phoneUpright live: the pack as laid, STATED by the page: 150 bodies (the setting cap_phone); MEASURED in the cut of 424 x 424 px about the mark: the free pack covers 85.4% of it, the held one 90.5%; the mark's box 157 x 163 px, 18634 px of mark; TEST (a): with the free pack 1056 of them still differ (5.7%) and the mark keeps 3.2% of its change; with the held pack 6 still differ (0.0%) and it keeps 0.1%: FAILS, the held pack hides the mark whole (fewer than 40 px of it differ)
+- dense sheet: LA2 phoneUpright live: TEST (c): the mark's edge, 450 places long: under the free pack 89 of 450 (19.8%) places are told, under the held one 0 of 450 (0.0%); the longest stretch not told: 76 px free, 450 px held
+- dense sheet: dense-phoneUpright-live.png: 1320 x 1656 px, 2054305 B
+- dense sheet: TEST (a) fails on 2 of 2 floors
+
+### My own measure of tests (b) and (c) on the pack of twelve (dev/pack-sheet.py, the ice of code)
+
+Beside the bodies' builder's (his: 168 of 168 gaps, STATED). Mine, gap by gap between two neighbours of the
+free pack and along the outlines of the mark as drawn; wide, tell (the sheet is byte for byte MARKS ICE 2's):
+
+- pack sheet: LA5 wide tell ring: TEST (b): 23 gaps between neighbours, 23 of them show the mark free (40 px or more of it); held, 23 still show some of it and 0 show none; the gap that keeps least: 1051 of 1740 px (60.4%); the three least counts held: 182, 305, 1051 px: HOLDS
+- pack sheet: LA5 wide tell ring: TEST (c): the mark's edge, 918 places long: under the free pack 84 of 124 (67.7%) places are told, under the held one 154 of 195 (79.0%); the longest stretch not told: 25 px free, 26 px held
+- pack sheet: LA5 wide tell ring: TEST (c): the edge of the safe hole inside the mark, 230 places long: under the free pack 82 of 88 (93.2%) places are told, under the held one 118 of 140 (84.3%); the longest stretch not told: 4 px free, 8 px held
+- pack sheet: LA5 wide tell lane: TEST (b): 23 gaps between neighbours, 21 of them show the mark free (40 px or more of it); held, 21 still show some of it and 0 show none; the gap that keeps least: 18 of 114 px (15.8%); the three least counts held: 18, 97, 129 px: HOLDS
+- pack sheet: LA5 wide tell lane: TEST (c): the mark's edge, 950 places long: under the free pack 145 of 184 (78.8%) places are told, under the held one 191 of 278 (68.7%); the longest stretch not told: 12 px free, 17 px held
+- pack sheet: LA2 wide tell ring: TEST (b): 23 gaps between neighbours, 23 of them show the mark free (40 px or more of it); held, 23 still show some of it and 0 show none; the gap that keeps least: 1070 of 1843 px (58.1%); the three least counts held: 188, 308, 1070 px: HOLDS
+- pack sheet: LA2 wide tell ring: TEST (c): the mark's edge, 918 places long: under the free pack 78 of 121 (64.5%) places are told, under the held one 147 of 192 (76.6%); the longest stretch not told: 27 px free, 26 px held
+- pack sheet: LA2 wide tell ring: TEST (c): the edge of the safe hole inside the mark, 230 places long: under the free pack 75 of 84 (89.3%) places are told, under the held one 113 of 138 (81.9%); the longest stretch not told: 5 px free, 8 px held
+- pack sheet: LA2 wide tell lane: TEST (b): 23 gaps between neighbours, 21 of them show the mark free (40 px or more of it); held, 21 still show some of it and 0 show none; the gap that keeps least: 15 of 122 px (12.3%); the three least counts held: 15, 91, 103 px: HOLDS
+- pack sheet: LA2 wide tell lane: TEST (c): the mark's edge, 950 places long: under the free pack 117 of 162 (72.2%) places are told, under the held one 187 of 278 (67.3%); the longest stretch not told: 14 px free, 18 px held
+- pack sheet: TEST (b) holds in all 4 packs
+
 ## MARKS ICE 2: the hand-in on the larger trial's head (Dec 4, 2026, 11:58 AM to 1:12 PM MT)
 
 The lead's mails of 11:58 AM and 12:31 PM MT: merge origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e,

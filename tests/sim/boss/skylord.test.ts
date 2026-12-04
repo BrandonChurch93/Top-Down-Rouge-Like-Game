@@ -11,6 +11,7 @@ const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../../src/data/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
+import { interruptibleFrostBreath } from '../../../src/sim/boss/skylord-la5';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { NEAR, at, boxOfLane, cardLane, events, hazardById, inside, phaseLog, rawOfClass, rideTo, reachAlong, roleFixture, sameCapsule, standing, tick, ticks, toldOfLane, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
@@ -594,6 +595,62 @@ describe('the Skylord\'s loop (l.425, l.427)', () => {
       expect(Math.hypot(f.body.pos.x - ring.x, f.body.pos.y - ring.y)).toBeLessThanOrEqual(ring.r - f.body.radius + NEAR);
       if (i % 7 === 0) expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
     }
+  });
+
+  it('says where its body is (contract 3, E3, Enemy.pose; the lead\'s order of Dec 4, 2026, 2:01 PM MT): \'air\' on every tick it is in the air and on no other, \'out\' while it is out of the view, nothing on the ground; through a whole loop of both forms, at a death out of the view and at a Rise again', () => {
+    /** What the body is to say for the bag's word of where it is: nothing reads as the ground (E3). */
+    const said = (f: F) => (own(f).air === 'ground' ? undefined : own(f).air);
+    for (const strong of [false, true]) {
+      const f = fixture(strong);
+      // From the fight's first moment: it comes in flying (l.417).
+      expect(own(f).air).toBe('air');
+      expect(f.body.pose).toBe('air');
+      const seen = new Set<string>();
+      while (own(f).loop < 1) {
+        tick(f);
+        seen.add(own(f).air);
+        expect(f.body.pose, `tick ${f.state.clock.tick}, ${own(f).phase} ${own(f).attack}`).toBe(said(f));
+      }
+      // The loop held all three: in the air, out of the view (a dive's wind-up), on the ground (the perch, the call, the opening).
+      expect([...seen].sort()).toEqual(['air', 'ground', 'out']);
+      // The body can be saved with its word.
+      expect(JSON.parse(JSON.stringify(f.body)).pose).toBe(f.body.pose);
+    }
+
+    // A land's beat that sets it down and lifts it again (the Pass's breath, Beat.ground): the same.
+    const sign = interruptibleFrostBreath();
+    const m: F = roleFixture((frame) => skylord(frame, [sign]), 'Skylord', false, sign.land);
+    m.answer = () => true;
+    let down = 0;
+    while (own(m).loop < 1) {
+      tick(m);
+      if (own(m).phase === 'beat' && own(m).air === 'ground') down += 1;
+      expect(m.body.pose, `tick ${m.state.clock.tick}, ${own(m).phase} ${own(m).attack}`).toBe(said(m));
+    }
+    expect(down).toBeGreaterThan(0);
+
+    // Died out of the view: it is set in the air over its shadow, and says so.
+    const d = fixture();
+    untilPhase(d, 'tell', 'swoop');
+    ticks(d, 3);
+    expect(own(d).air).toBe('out');
+    expect(d.body.pose).toBe('out');
+    d.role.died!(d.state, d.ctx, d.fight, d.body);
+    expect(own(d).air).toBe('air');
+    expect(d.body.pose).toBe('air');
+
+    // A Rise again on the ground (the perch): it takes off, and says so on every tick after.
+    const r = fixture();
+    untilPhase(r, 'perch');
+    expect(own(r).air).toBe('ground');
+    expect(r.body.pose).toBeUndefined();
+    r.role.rest(r.state, r.ctx, r.fight, r.body, n(r, 'revive_boss_rest_s'));
+    expect(own(r).air).toBe('air');
+    expect(r.body.pose).toBe('air');
+    until(r, () => {
+      expect(r.body.pose).toBe(said(r));
+      return own(r).phase === 'tell';
+    }, 'the tell after the rest');
   });
 
   it('at a Rise again spends its marks, closes its opening, rests the seconds given and starts the loop again with plain tells', () => {

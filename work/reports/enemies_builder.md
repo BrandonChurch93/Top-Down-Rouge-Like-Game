@@ -1,5 +1,110 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 3:31 PM MT. D FROM 1 (agent/enemies-grace, over D GRACE 2 6fed38f9): R113 enemyHit.from at the enemies' senders, R97 enemies.promisedBirths and the director's reading of it, two cases more of the grace
+
+MANIFEST NOT MOVED BY ME (the merges bring main's and the trial's; no path of src/data/ is in a commit of
+mine). For the round after (the lead's landing mail of 2:39 PM MT and the mail of 2:56 PM MT). Code tip
+5118e2025b41cd5b6398d03de38d8960aeaa4829; this report is the one commit over it. It holds main a5415529 and
+trial/t41's head 19c2c122991fa47588853dd9fd7093ef282a8f51 by merges (first aff077ff, the head named at 2:39 PM,
+in 85567465; then 19c2c122 in 5118e202, clean, no path of mine in it).
+
+1. R113, enemyHit.from (src/sim/contract/events.ts, the contract's 94440daa: "the middle of the blast or of the
+   body that dealt it on the tick of the hit ...; a new object, never the request's; absent where the hit has
+   no place, and on every hit whose source is no enemy"). Red 2c3f00d6 (7 of 12 red, measured when it was made and not run again), then three mends:
+   - enemies.damage (9302baa6): `fromOf(hit)` on its two lines that tell a hit, a body's and a part's: the
+     request's `from` where the request says `source: 'enemy'` and names a place, as an object of the event's
+     own; nothing on a foe's hit with no place; nothing on any other hit whatever its request holds.
+   - Host.hurt, H13 (56586f4a): `hurt(target, cls, by, from?: Vec)` in src/sim/enemies/frame.ts. The place is
+     `from`, the blast's middle, where the strike gives one; else the place of `by`, the body that hurt; with
+     neither, none is named. A new object each time. `from` is OPTIONAL, as the frame's later words are (the
+     stand-in hosts of other builders' beds are Host literals).
+   - the Sapper's blast (427b1365): blastBodies hands its `centre` to host.hurt (so a Dead Fuse's blast, where
+     no body is left to have dealt it, still names its place), and names it on its request to boss.damage,
+     `from: { x: centre.x, y: centre.y }`, for the boss's builder to copy to its own event.
+   Tests: tests/sim/enemies/hit-source.test.ts (2 new), hurt-hit.test.ts (a new describe; the fourth case's
+   expects carry `from`), sapper-boss.test.ts (`hitOf(o, raw, by)` with `from`). The contract's own
+   tests/sim/contract/enemy-hit-from.test.ts green beside them.
+   NOT MINE and not done here: boss.damage's copy of the request's `from` to its event (the boss's builder).
+2. R97, promisedBirths (src/sim/contract/modules.ts l.557-570: "The director reads this word and no bag of a
+   body's `ai`"; "absent is 0"). Red 1b1f5df4 (3 red, measured when it was made and not run again: "8 to be 6", "4 to be 6",
+   "undefined to be 0").
+   - the enemies (0403bc3c): `promisedBirths: (state) => promisedBirths(state, null)` on the module: the births
+     the casts that stand have promised and not yet borne; it reads and moves nothing. The bag key `births`
+     stays this module's alone.
+   - the director (c4b5f5a9): its stand-in that read `e.ai['births']` is gone;
+     `ctx.modules.enemies.promisedBirths?.(state) ?? 0`; eventRoom and arrivalsCap take ctx (five call sites).
+     It still imports nothing of the enemies' folder.
+   Tests: tests/sim/enemies/summon-cap.test.ts (a new describe), tests/sim/director/summon-room.test.ts (a new
+   describe, two cases over a stand-in module that speaks a word of its own, so a bag read fails).
+3. THE GRACE, TWO CASES MORE (the lead, 1:19 PM and 2:33 PM MT: "one test each, no hurry"), 54b40fdb, in
+   tests/sim/enemies/grace-freeze.test.ts (7 cases now): an elite's own card (the elite held inside its grace
+   tells later than its twin by the ticks it was held) and a stun (two short holds that both end inside the
+   grace add up). GREEN AS BUILT: no mend under them, so neither was ever red; they pin what D GRACE 2 built.
+4. MEASURED on 5118e202, ALONE on the machine:
+   whole run `nice -n 15 npm test`, 2:56:05 PM to 3:30:57 PM MT (vitest's own start; 2,091.41 s): 1,048 files,
+   1,048 passed, 0 failed; 16,582 passed, 0 failed, 6 expected fail, 78 skipped, 15 todo; exit 0. No red file
+   (tests/world/kit/ui_kit.icon.test.ts green; tests/bots/bar-view.test.ts green, the riders' c07dfdbf is in
+   the trial). Then `npm run build`: exit 0. Beside the run on the machine: reads of files (git log, git diff,
+   rg, sed), this draft under /tmp, the polls of the run's own output; no tsc, no test, no build, no mail, and
+   nothing written in the run's tree.
+   Before it, on 54b40fdb (the same code without the merge of 19c2c122), the quick list 2:49:16 to 2:55:37 PM
+   MT: 165 files, 165 passed; 3,666 passed, 1 skipped, 1 todo, 0 failed. `npx tsc --noEmit`: 0 on 54b40fdb and
+   0 on 5118e202, before the run.
+5. TRAILER: once, last line, on every commit and merge of mine over 6fed38f9 (read by a loop over
+   6fed38f9..HEAD). The loop named two merges that are NOT mine, 7bd8fe39 and f1d75fff (the lords' line, in the
+   trial): the trailer is there once, but git's "# Conflicts:" lines stand after it.
+6. PICKS: 169 in 23 files, as on 6fed38f9; none new.
+7. R117's CLAUSE IS NOT IN THIS SHA, as ruled at 2:33 PM MT: it stands apart on origin/agent/enemies-tick
+   475541722ba9073cae46dd8d6eacabb2af4d3c58 (red b02b5f02, mend 47554172, over 6fed38f9; quick list only, no
+   whole run of mine) for the boss's builder's one union. UNKNOWN to me: whether that union is made.
+8. NOT DONE: R89, O878, ENEMIES 29. No sound sender added or moved (tests/sound/owed.json untouched;
+   owed.test.ts and pairing.test.ts green in the quick list).
+
+## Dec 4, 2026, 2:32 PM MT. D GRACE 2 (agent/enemies-grace): the arrival grace stands in a Freeze, one reading for every file, the Summoner's child's grace with it, the guard's line and the land rules' sha merged
+
+MANIFEST NOT MOVED. For the round after (the lead's rulings of 1:19 PM and 1:53 PM MT). Code tip
+963e2d7809d980f64dcd44337778ffc2aa87e5b1; this report is the one commit over it. Under it: D GUARD 1 3771747e
+(taken), D GRACE 1 88acbfb8 (BUILD-57 10 (c), red then by the land rules' eight cases), and:
+
+1. Host.graceOver (the lead's ruling 2 of 1:19 PM MT: "the land rules' file keeps no reading of its own of the
+   grace"): `graceOver?(e: Enemy): boolean` in src/sim/enemies/frame.ts, given always by the module's host
+   (hostOf, src/sim/enemies/index.ts). The arrival grace alone: false before the body was on screen, through
+   the grace and through every tick it was held inside it; true from the tick it ends. OPTIONAL, as the
+   frame's later words are (place, room, follow): the elites' bed and other stand-in hosts are object literals
+   of Host in files that are not mine, and a required word breaks their tsc. Red 53c6d7a0 (the word in
+   frame.ts and the test; undefined), mend 2fb6e57e.
+2. THE SUMMONER'S CHILD (the lead's yes 1 of 1:19 PM MT; ENEMIES-behaviours.md l.369, "use touch and Hook only
+   after 0.60 s grace on appearance"; BALANCE-build.md l.94, LR80): the grace of its appearance stands while
+   the child is held. `holdSummon` (src/sim/enemies/summoner.ts), called by the module's standStill; a grace
+   that has ended takes nothing. Its Hook's cooldown stood already (standStill's own). Red 53c6d7a0 (a child
+   held past the arrival's grace and inside the appearance's touched on the thaw: 146 against 156), mend
+   7394e40b. tests/sim/enemies/grace-freeze.test.ts: 5 cases.
+3. MERGED: the guard's line 3771747e (9069e668; the report's order alone conflicted) and the land rules'
+   origin/agent/land-rules-grace 2a5076cca1650533fe2063436641e7ae0c86d37b (963e2d78; its four paths, none
+   mine): formation.ts asks `host.graceOver?.(e) ?? true` and keeps no reading of the grace; the eight cases
+   of glamour.test.ts stand through the grace by a zero speed and hold from its end, no expect moved (its
+   builder's word and measure).
+4. MEASURED on 963e2d78, alone on the machine:
+   whole run `nice -n 15 npm test`, 1:59:30 PM to 2:31:50 PM MT (vitest's own start; 1,940.05 s): 993 files,
+   992 passed, 1 failed; 15,942 passed, 5 failed, 6 expected fail, 57 skipped, 13 todo. The one red file is
+   tests/bots/bar-view.test.ts (5 of 17), the riders' own, known on the head 0592589f (mended in eeb09f67, not
+   merged here: this rev touches no tests/bots). Then `npm run build`: exit 0. `npx tsc --noEmit`: 0, before
+   the run. Beside the run on the machine: reads of files (git show, rg), this draft under /tmp, one mail to
+   the weapons' builder; no tsc, no test, no build, and nothing written in the run's tree.
+   Before it, on 9069e668 (without the land rules' sha), the quick list 1:53 to 1:59 PM MT: 163 files, 162
+   passed; 3,608 passed, 8 failed: the eight of glamour.test.ts alone, which 2a5076cc turns.
+5. PICKS: 169 in 23 files (the grace's old PICK is gone since D GRACE 1); none new of mine. The land rules'
+   file marks one of its own (formation.ts l.410, what a host that hands no graceOver means).
+6. NOT DONE: one test each for an elite's own card and a stun under the grace (the lead: no hurry). R97
+   promisedBirths and R113 enemyHit.from wait for the landing mail. R89, O878, ENEMIES 29.
+7. ASKED BY THE WEAPONS' BUILDER (2:08 PM MT), BUILD-57 3 (a): a status tick on a boss's body that is not
+   targetable pays in states 5 and 6 and stays lost in 4, 8 and 9. NOT WRITTEN on any sha: enemies.damage's
+   first line turns such a tick away before boss.damage is called (the PICK over it, since 2944d3f8), and
+   boss.damage reads no `targetable`. MY PICK, put to the lead: mine is one clause (every status tick on a
+   boss's body that is not a part goes on to boss.damage; I read no state of the boss's); the boss's builder's
+   is the guard in boss.damage for 4 and 8 (the lords' for 9) and how a kill out of sight is seen (3 (d)). My
+   clause lands with or after that guard, never before: alone it makes 4, 8 and 9 pay.
+
 ## Dec 4, 2026, 1:50 PM MT. D GUARD 1 (agent/enemies-summon, over D LINE 1 4fb4ba10): the guard under the HUD's parts over the field (R82, the contract's hudOverGround)
 
 MANIFEST NOT MOVED. Two commits over the taken sha 4fb4ba10, laid anew by cherry-pick from the never-pushed
@@ -24,6 +129,62 @@ agent/enemies-grace.
    the land rules' builder; no tsc, no test, no build, and nothing written in the run's tree.
 4. PICKS: 170 in 23 files; none new.
 5. NOT DONE: as D LINE 1 and D GRACE 1.
+
+## Dec 4, 2026, 1:15 PM MT. D GRACE 1, NOT HANDED IN (agent/enemies-grace, over D LINE 1 4fb4ba10): the arrival grace stands in a Freeze (BUILD-57 10 (c)); eight cases of the land rules' glamour.test.ts stand against it
+
+MANIFEST NOT MOVED. The manager's BUILD-57, point 10 (c) (work/manager/BUILD-57.md l.62 on main 204ce03a, read
+whole before the build): "the plan's letter is against the pick ... Its builder's reason in one line, or the
+plan's line is built, red first." I hold no reason that stands against LR80; the plan's line is built.
+
+1. THE RULE. "When a regular or an elite freezes, its body and all its clocks stop ... At the thaw the body,
+   clocks and marks resume from the same point" (BALANCE-build.md l.94, LR80); the grace "starts on first
+   visible entry" and "While it runs, an enemy cannot attack or harm by touch" (ENEMIES-behaviours.md l.29).
+   A tick the body is held inside its arrival grace is no tick of the grace: at the thaw as much of it is
+   left as when the Freeze took the body. A Freeze after the grace has ended lengthens nothing.
+2. RED 7274f819 (tests/sim/enemies/grace-freeze.test.ts, new, three cases on the module's own bed; 2 red, the
+   guard green): a Skirmisher frozen half way through its grace for the grace's whole length told on the tick
+   it thawed (tick 37 for 49) and touched on that tick.
+   MEND db06e855 (src/sim/enemies/index.ts alone): `standStill` counts the ticks a body is held inside its
+   grace in the body's own bag (`graceHeld`, with `graceOf`, the Enemy.onScreenTick they are of, so that a
+   grace that counts anew, the Burrower's pop-up and an elite's return, has none); `graceOver` adds them.
+   Enemy.onScreenTick is NOT moved: it stays "the tick it first came on screen" as the contract's comment has
+   it, and its other readers (the scene's `since`, the director's file answers, the Glamour's order) read
+   what they read. The old PICK over graceOver is gone (169 in 23 files).
+3. HOLDS FOR: every regular and every elite of the module's frame, by the one function (graceOver is asked
+   by the cooldowns' resume, the touch, the hands' mayStart and the frame's own start). A stun holds a body
+   by the same field (Enemy.stunUntil) and the same function, so its grace stands in a stun too. STATED, no
+   test of an elite's own card or of a stun.
+4. NOT MINE, one line each for their owners:
+   - src/sim/enemies/formation.ts l.385 keeps a copy of graceOver that reads Enemy.onScreenTick alone (the
+     land rules' file): a file's body frozen inside its grace is read there on live time.
+   - a Summoner's child has a grace of its card (`childGrace_s`, ENEMIES-behaviours.md l.369; summoner.ts,
+     mine): its card's cooldowns already stand in a Freeze (they are the frame's), its touch grace
+     (`graceUntil`) runs on live time. QUESTION with my pick: by the same letter of LR80 it stands too; not
+     built, one clause more, red first, on the lead's word.
+5. MEASURED:
+   - tsc: 0.
+   - WHOLE RUN `nice -n 15 npm test` on db06e855, 12:41:05 PM to 1:13:22 PM MT (1,937.04 s), nothing beside
+     it: 993 files, 990 passed, 3 failed; 15,926 passed, 15 failed, 6 expected fail, 57 skipped, 13 todo.
+     `npm run build` after it: exit 0.
+   - THE THREE RED FILES: the riders' tests/bots/bar-view.test.ts (5 of 17, the trial's known red);
+     tests/sim/enemies/lesson.test.ts (2, MINE); tests/sim/enemies/glamour.test.ts (8 of 61, the land
+     rules').
+   - lesson.test.ts, MENDED c2404585: its two rides held a body by Enemy.stunUntil from its first tick, as
+     a means to have it ready late; under the plan's line that hold stops the grace. The hold now begins as
+     the grace ends (one ride) and is dropped (the other: both bodies are ready on the tick their grace
+     ends). No expect moved. MEASURED after it: lesson 10/10, grace-freeze 3/3.
+   - glamour.test.ts, NOT MINE, NOT TOUCHED: eight cases hold a carrier by `stunUntil` from its first tick
+     (five through `heldAt` and l.1038 with Number.MAX_SAFE_INTEGER; l.382, l.412, l.932) and then wait for
+     its grace to end so that the copy is laid. Under LR80 a body frozen from its first tick never ends its
+     grace, and no copy is laid: "Error: no whole copy" five times, and three expects of a copy.
+     MEASURED in a scratch copy of the file, restored, not committed: with `e.slowMult = 0;
+     bed.step(graceTicks(bed)); e.slowMult = 1;` laid before the hold in `heldAt` and at l.1038 (the body
+     stands through its grace by a root's zero speed, and is held from the grace's end), five of the eight
+     are green; the other three (l.382, l.412, l.932) need the same turn by their owner.
+   - SO: NO HAND-IN. This rev is red until the land rules' owner turns those eight; then one more whole
+     run on the union. No whole run was made on c2404585.
+6. NOT DONE: as D LINE 1; the child's touch grace (point 4).
+
 
 ## Dec 4, 2026, 12:36 PM MT. D LINE 1 ON THE TRIAL'S HEAD (agent/enemies-summon): the one line merged with origin/trial/t39 0592589f; the Wisp's wait (O1029, O1099); the Flier's last step
 

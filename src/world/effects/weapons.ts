@@ -199,9 +199,29 @@ function curseOf(vine: WorldPainter, facts: ShapeFacts): WorldPainter {
   };
 }
 
+/**
+ * R88 (kit/REQUESTS.md; src/contracts/world.ts, WorldPainter.dimInMark; the lead's ruling of Dec 4, 2026, 4:46 AM
+ * MT: "the scene's sink holds a listed look's pictures at effect_in_mark_alpha inside the danger marks as painted
+ * (R87) and round a drawn missile, to the pixel ... you set it on the eight you paint ... Nothing of yours dims a
+ * whole picture"): the looks of the weapons, of those this folder paints, that the plan names as held down inside
+ * a mark (game-plan/BALANCE-weapons.md l.1206: "Greatsword (Crimson Oath circle), Knight's Lance (Sunderlance
+ * line and burst), Fireball, Pyre Nova, Frost Horn, Iron Bulwark, Thunder Bell, ... Censer, ..."): seven looks,
+ * eight pictures (the Lance's thrust and its Sunder burst are one look).
+ * PICK (the same line): the Greatsword is listed WHOLE, every cut and every form, where the plan's words in
+ * brackets name the Crimson Oath circle alone: a painter is named a look, in every form (index.ts), and a cut's
+ * arc across a mark is as bright a shape as the round. To undo: name the Greatsword's evolved form a painter of
+ * its own in index.ts and say the word on that one alone.
+ */
+export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer'];
+
+/** The painter, saying the word of a listed look (WorldPainter.dimInMark). It lays what it laid: the scene's sink does the dimming. */
+export function listed(painter: WorldPainter): WorldPainter {
+  return Object.assign(painter, { dimInMark: true as const });
+}
+
 /** The lines of the register: every weapon of LA1.1 that lays a shape. */
 export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: ShapeFacts): ShapeLine[] {
-  return [
+  const lines: ShapeLine[] = [
     // one sector a cut, at the knight, for the cut's hit window; the evolved third cut is a whole round
     { look: 'greatsword', painter: only('sector', fading(settings, of.greatsword)) },
     // a capsule a thrust; a circle the burst the evolved line ends in
@@ -224,4 +244,5 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // a thread a strike, from where the curse leaves to the body struck, on the strike's one tick
     { look: 'blight_curse', painter: curseOf(of.curse(settings), facts) },
   ];
+  return lines.map((l) => (DIM_IN_MARK.includes(l.look) ? { look: l.look, painter: listed(l.painter) } : l));
 }
