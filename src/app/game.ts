@@ -46,8 +46,8 @@ import { createLevelScene } from './scene';
 import { watchPageHidden } from './save/index';
 import type { Saved, Saves } from './save/index';
 import { choicesOf } from './store';
-import { failedPacks, WorldBoot } from './world';
-import type { TakesFlashing, TakesQuality, WorldReport } from './world';
+import { cuedOf, failedPacks, WorldBoot } from './world';
+import type { NamesCued, TakesFlashing, TakesGuideArrows, TakesQuality, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
 export interface AppGame extends Game {
@@ -73,6 +73,9 @@ export interface AppGame extends Game {
   flashings(): string[];
   setFlashing(word: string): void;
   reduceMotion(): boolean;
+  /** The setting Guide arrows, read and set (the scene is told at the next drawing). */
+  guideArrows(): boolean;
+  setGuideArrows(on: boolean): void;
   /** Every screen moment that has a layout, as "id/moment". */
   moments(): string[];
   /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
@@ -145,8 +148,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   // The word of the player's flashing, after the quality: at boot before the first drawing, and at each change
   // (the setting's, Reduce Motion's, the device's).
   const tellFlashing = (): void => world.flashing(scene as TakesFlashing, core.flashing());
+  // The player's Guide arrows, for the scene's own gold cues of an elite going off and coming on (settings l.39).
+  const tellArrows = (): void => world.guideArrows(scene as TakesGuideArrows, core.store.guideArrows());
   tellQuality();
   tellFlashing();
+  tellArrows();
   // The kit committed in the tree (src/ui/paint.ts): its pictures load once; the page's `ready` waits for them, so
   // a still taken after it shows the kit as it will stay. A picture that fails stays its stand-in, named in the list.
   const kit = committedKit();
@@ -308,7 +314,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       }
       // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
       // border, and one that would lie over the block goes under it (clearOfHud).
-      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row));
+      // An elite whose coming cue the scene draws has no arrow of the app's: one cue where both would say it.
+      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row, cuedOf(scene as NamesCued)));
       if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row));
       // A danger mark lies on top of a gold one where they meet (inDrawOrder).
       const more = inDrawOrder(danger, gold);
@@ -368,6 +375,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     if (state === null) world.end();
     tellQuality();
     tellFlashing();
+    tellArrows();
     const shown = state !== null && !world.entering();
     scene.root.visible = shown;
     if (shown) scene.draw(state, alpha);
@@ -649,6 +657,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     setGraphicsQuality(word) { core.store.setGraphicsQuality(word); },
     flashings: () => choicesOf('flashing'),
     setFlashing(word) { core.store.setSetting('flashing', word); },
+    guideArrows: () => core.store.guideArrows(),
+    setGuideArrows(on) { core.store.setGuideArrows(on); },
     reduceMotion: () => core.options().reduceMotion,
     state: () => core.state(),
     stateHash: () => core.stateHash(),
