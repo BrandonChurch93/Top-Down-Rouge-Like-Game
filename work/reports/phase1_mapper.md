@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 42 in work, tenth note: the fetch of 12:20 AM MT laid (the data's DV33); five reports of the fetch of 12:28 AM MT read, not yet laid (Dec 4, 2026, 12:29 AM MT, read from the clock)
+
+Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, in t37's list (the lead's mail of 10:28 PM MT, Dec 3, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
+
+- MEASURED at 12:29 AM MT by `git ls-remote`: main is c4b8418a (addendum 016 over bced987f; not t37's landing: no landing mail has come); `trial/t37` is on origin at 8bfbdb14 (not merged, not read); `agent/gate` stands at 6546cfec (no new gate block). Not merged by me.
+- The landing's pass was tried once more over the store as a dry run (MEASURED, 12:15 AM MT, with every listed rev taken as landed): 26 of 26, exit 0, no row left speaking of t37 as to come; then the store was laid back.
+- Read whole and laid since the ninth note, every quoted piece checked against the report's text by the script: the data's block of 12:17 AM MT (DV33, the War Banner's two measures, made and pushed, not ordered by the lead, no whole run: new row O917, the data's own; DV31's whole run on a scratch union with 1 red file of 812, two time limits of the kit's test, green alone: O873; the tsc red of the bodies' plan without its mend: O173; O36).
+- Rows that took a line from a head's commit subject alone, each saying so: O859 (door B9's red test and mend on `agent/boss-2`; card 5 on `agent/signs-b-cards` f36c459d).
+- Read whole at the fetch of 12:28 AM MT and NOT YET LAID (in work now): the boss roles' (the doors after hook 2, for hook 3), the capture's (JUDGED T38, nine views, 27 of 70; a correction of its own), the riders' (t37's stored rides and LA1.1's table by path, made in the wait), the scene's (SCENE 32 rev 1 with SCENE FLIP rev 2), the screens' third helper's (O83 and O753).
+- The store now (MEASURED by the script, on the reports as laid, not a pushed rev): 602 open rows of 917 ids; 27 new since rev 41 (O891 to O917); 5 closed (O840, O615, O90, O425, O745); by what a row waits on: nothing 208, the lead 202, another owner 121, not owed 32, Brandon 28, CONTRACT 4 8, the data 3, UNKNOWN 0.
+- 62 open rows wait on "the lead: t37 and its landing" (MEASURED by the script).
+- NOT DONE: the five reports above; section 4.5's table (waits for the gate's block); the merge of main (at the landing mail); the landing's pass for true; the owners' mails for rows newly their own (sent once, after rev 42 is pushed). No npm test: nothing but words is in work.
+
 ## OWED rev 42 in work, ninth note: the fetches of 11:59 PM and 12:10 AM MT laid (seven reports) (Dec 4, 2026, 12:13 AM MT, read from the clock)
 
 Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, in t37's list (the lead's mail of 10:28 PM MT, Dec 3, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
