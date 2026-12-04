@@ -31,7 +31,7 @@ import type { GameCalls } from '../../../../capture/game-interface';
 import type { WorldItem, WorldSink } from '../../../../contracts/world';
 import { FLAG, enter, entered, frame, frameInfo, paint, unregister } from '../../../index';
 import { installBodies } from '../../index';
-import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DROWNED_PART, GIANT_HOUND_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, ogreBody } from '../index';
+import { LINES as BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DROWNED_PART, GIANT_HOUND_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, ogreBody } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment } from '../index';
 import { partKeys } from '../plan';
 import type { PartName } from '../plan';

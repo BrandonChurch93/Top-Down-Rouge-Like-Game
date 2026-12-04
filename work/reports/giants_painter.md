@@ -1,5 +1,44 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, LAND 3'S SHEETS AND CODE, THE LINE THAT WAITS FOR ITS PACK, ON THE TRIAL'S HEAD (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 12:06 PM MT of Dec 4 (2,014 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 11:24 AM MT: after the Houndmaster's code, "then land 3's sheets; then land 2's game-drawn still."
+- The lead's mail of 11:58 AM MT: "The base of the next round is the trial's head: origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e ... Merge it into your branch now (merge, never rebase, never force), run tsc and your whole run alone on that union, and hand in ONE sha with the run's numbers by 2:15 PM."
+- The sheets' builder's mail of 11:54 AM MT, carrying the lead's order to it: "the Houndmaster and the Leech are NOT packed".
+
+### What was made
+
+- LAND 3'S SHEETS, 40 takes, all `gpt_image_2_6_flare`, 16:9, transparent ground, each passed the body's kept look and the approved sheet EN14; made 11:43 to 11:44 AM MT; all 40 kept as first takes. Giant Bog Drowned 12 sheets, 37 keys (480 px the height); Giant Marsh Leech 16 sheets, 42 keys (492 px the length); Giant Mire Troll 12 sheets, 37 keys (452 px the height). The tool's files stand under each `original/` with their sha256 (takes.json), 40 rows at the end of ASSETS.md's table Pictures, one sheet of every cut key beside the kept look under each `proof/`. WORKING PICTURES: Brandon has not seen them.
+- LAND 3'S CODE: `GIANT_DROWNED_PART` (giant.ts), `GIANT_LEECH_PART` (flanker.ts), `GIANT_TROLL_PART` (heavy.ts), three lines of `LINES` and of the tops, keys.json and tops.json for 12 parts, `tests/world/bodies/big/land3.test.ts`; the dev page knows land 2's and land 3's giants for `--beside`.
+- THE LINE THAT WAITS (`WAITING`, src/world/bodies/big/index.ts; `LINES` is every painter, `BODIES` what the game names): the door registers every line named for a pack that stands and a painter whose frames no pack holds lays nothing, so a body with a line and no frames in its standing pack would not be seen at play. The Houndmaster waits: the game names no line and asks no top of him, his stand-in shows as before. `tests/world/bodies/big/packed.test.ts` reads the packs on disk and fails where a named line's frames are not in its pack.
+- Merge of trial/t39 0592589fb65cbc9928d859da74709862bbc6639e: no conflict.
+
+### MEASURED
+
+- RED FIRST, land 3 (12:00 PM MT): `land3.test.ts` over the six files of e184288afd48fb8d1e2091b42cab68e104c0b93e it reads (index.ts, giant.ts, flanker.ts, heavy.ts, keys.json, tops.json): 9 tests failed, the first "expected 'enemy_la1_giant_boar_raider' to be 'enemy_la3_giant_bog_drowned'".
+- RED FIRST, the waiting line (12:04 PM MT): `packed.test.ts` with `WAITING` empty: 1 failed, "enemy_la1_houndmaster (namedElite): 168 frames of its part are not in pack la1, the first body-la1-houndmaster/move-1". On the head's public/assets/la1/pack.json: 0 frames of body-la1-houndmaster of 1,257.
+- On this tree: `npx tsc --noEmit -p .` no line; `keys.mjs --check` and `tops.mjs --check` pass (12 parts); `npm run -s marks` PASS, 582 pictures, 0 with no row; `npx vitest run tests/world/bodies/big`: 15 files, 14 passed, 1 failed; 270 tests passed, 1 failed, 18 skipped.
+- THE ONE RED OF MINE ON THE HEAD IS THE PACK'S: `top.test.ts`, Giant Battering Rammer, "holds every frame of the committed sheet, and the sheet reaches it": the head's pack of land 1 holds his keys of 0c0dfa1c7d0dfc1da6849c15524e41a74b84b43b; e7097604 (in 10043d1b5461943200a0a9e3b0dfcceb023aa792) took his one ram anew, 66 of his 105 frame lines changed, the names are the same. Nine frames of the old pack reach above the new numbers. It was skipped on main c4e49921 (that pack did not hold him). Not mended: green is the pack of land 1 made from this branch.
+- THE WHOLE RUN OF e184288afd48fb8d1e2091b42cab68e104c0b93e IS VOID: begun 11:41:50 AM MT, it ended with no last line at about 11:58 AM MT while the disk stood at 0 bytes free (a `git archive` of mine for a red-first asked the remote for blobs and filled it; two stale tmp packs deleted, 4.1 GB free after). No count of it is claimed.
+- The whole run of this tree: begins alone after this commit; its numbers go in the mail.
+
+### Faults named for a fresh eye (no retake made: what reads well stays)
+
+- Giant Mire Troll: flinch-1, flinch-2 and shove-recovery-2 show a pale round belly the look does not show (the shield swung aside); flinch-2 lifts the club more than a twitch; the shove-recovery sheet's last figure stands 6 px from the canvas's right edge.
+- Giant Bog Drowned: the last two keys of the cry's tell throw the head far back.
+- Giant Marsh Leech: pounce-tell-3 is a tight stacked spiral.
+
+### NOT DONE
+
+- No still of land 3 or of land 2 drawn by the game yet. No fresh eye has judged land 3's keys.
+- The Houndmaster's line waits for a pack of land 1 that holds his 168 frames; the lash's lane under the painted thrown collars stays unjudged at play.
+- The regular Battering Rammer has no code line: the head holds no column Heavy in `src/world/bodies/plan.ts` (STATED by the bodies' builder, 11:38 AM MT: agent/world-bodies 9bfc25a0b8563e7badf9988d5c33cc03637f40dd, not on the head). Packed without a line he is drawn by the pack's plain painter (src/world/sheets/pack.ts, `lookPainter`): the first key of his first set, still.
+- The ring on the Captain's line (waits for the lead's word), O392.
+
 ## Dec 4, 2026, THE HOUNDMASTER'S CODE AND HIS STILL DRAWN BY THE GAME (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 11:40 AM MT of Dec 4 (1,988 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

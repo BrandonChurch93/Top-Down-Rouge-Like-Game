@@ -13,7 +13,7 @@ import { FLAG } from '../../../../src/world/index';
 import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, edgeAndShadow, stepHz } from '../../../../src/world/bodies/plan';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { BODIES, CAPTAIN_PART, HOUNDMASTER_PART, TOPS, bigTopL, captainBody, elitePainter, elitePoseAt, houndmasterBody, partTopL } from '../../../../src/world/bodies/big/index';
+import { BODIES, CAPTAIN_PART, HOUNDMASTER_PART, LINES, TOPS, WAITING, bigTopL, captainBody, elitePainter, elitePoseAt, houndmasterBody, partTopL } from '../../../../src/world/bodies/big/index';
 import { bigLineColour, eliteClipTable, eliteShadowShare, partKeys } from '../../../../src/world/bodies/big/plan';
 
 /** The time a test that reads a carried file may take (the lead's rule of Dec 4, 2026, 1:22 AM MT). A time of the test runner, no number of the game. */
@@ -143,14 +143,18 @@ describe('the Houndmaster\'s painter and his line', () => {
 
   it('stands in the big bodies\' list once, on his part\'s pack, look and form, with a top of his own', () => {
     const keys = partKeys(P);
-    const lines = BODIES.filter((b) => b.look === keys.look);
+    const lines = LINES.filter((b) => b.look === keys.look);
     expect(lines).toHaveLength(1);
     expect(lines[0]).toMatchObject({ pack: keys.pack, look: 'enemy_la1_houndmaster', form: 'namedElite' });
     const s = sink(0);
     lines[0]!.painter(every)(item(), s.sink);
     expect(s.laid[1]!.frame).toBe(`${P}/move-1`);
-    expect(TOPS.filter((t) => t.look === keys.look && t.form === keys.form)).toHaveLength(1);
-    expect(bigTopL(keys.look, keys.form)).toBe(partTopL(P));
-    expect(bigTopL(keys.look, keys.form)!).toBeGreaterThan(drawnLengthL('Elite'));
+    expect(partTopL(P)).toBeGreaterThan(drawnLengthL('Elite'));
+    // while he waits for his pack (WAITING, src/world/bodies/big/index.ts) the game names no line and asks no
+    // top of him: the scene's stand-in shows, as before his painter was written
+    const waiting = WAITING.some((w) => w.look === keys.look && w.form === keys.form);
+    expect(BODIES.filter((b) => b.look === keys.look)).toHaveLength(waiting ? 0 : 1);
+    expect(TOPS.filter((t) => t.look === keys.look && t.form === keys.form)).toHaveLength(waiting ? 0 : 1);
+    expect(bigTopL(keys.look, keys.form)).toBe(waiting ? undefined : partTopL(P));
   });
 });

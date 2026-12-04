@@ -88,7 +88,8 @@ const DROWNED = partKeys(GIANT_DROWNED_PART);
 const LEECH = partKeys(GIANT_LEECH_PART);
 const TROLL = partKeys(GIANT_TROLL_PART);
 
-export const BODIES: readonly BodyLine[] = [
+/** Every big body that has a painter, whether a pack of the game holds its frames or not. The dev page draws from this list. */
+export const LINES: readonly BodyLine[] = [
   { pack: GIANT.pack, look: GIANT.look, form: GIANT.form, painter: (frames: FrameBook) => bigPainter(giantOnce(), frames) },
   { pack: OGRE.pack, look: OGRE.look, form: OGRE.form, painter: (frames: FrameBook) => bigPainter(ogreOnce(), frames) },
   { pack: CAPTAIN.pack, look: CAPTAIN.look, form: CAPTAIN.form, painter: (frames: FrameBook) => elitePainter(captainOnce(), frames) },
@@ -102,6 +103,28 @@ export const BODIES: readonly BodyLine[] = [
   { pack: LEECH.pack, look: LEECH.look, form: LEECH.form, painter: (frames: FrameBook) => bigPainter(leechOnce(), frames) },
   { pack: TROLL.pack, look: TROLL.look, form: TROLL.form, painter: (frames: FrameBook) => bigPainter(trollOnce(), frames) },
 ];
+
+/** A line that waits: a body whose painter stands and whose frames the pack on disk does not hold. */
+export interface WaitingLine { readonly look: string; readonly form: string; readonly why: string }
+
+/**
+ * The lines that wait for their pack. The door (src/world/index.ts, `stand`) registers every line named for a
+ * pack that stands, whether the pack holds the line's frames or not, and a painter whose frames no pack holds
+ * lays nothing (src/world/sheets/pack.ts, `lay`): the body would not be seen at play. So a body whose pack is
+ * on the game's list (src/world/sheets/packs.json) while its frames are not in that pack is named here: it is
+ * left out of BODIES and of TOPS, the scene draws its stand-in and asks no top of it, as before its painter
+ * was written. Its row leaves this list in the rev that follows the pack that holds its frames.
+ * tests/world/bodies/big/packed.test.ts reads the packs on disk and fails where a line of BODIES asks for a
+ * frame its pack does not hold. A body of a pack that is not on the list needs no row: the door never asks
+ * for that pack.
+ */
+export const WAITING: readonly WaitingLine[] = [
+  { look: HOUNDMASTER.look, form: HOUNDMASTER.form, why: 'MEASURED Dec 4, 2026, 12:04 PM MT on trial/t39 0592589f: public/assets/la1/pack.json holds no frame of body-la1-houndmaster (the sheets\' builder\'s mail of 11:54 AM MT: he is not packed in the next pack of land 1 by the lead\'s order)' },
+];
+const waits = (look: string, form: string): boolean => WAITING.some((w) => w.look === look && w.form === form);
+
+/** The lines the game names (src/world/bodies/index.ts reads this list): every line of LINES that does not wait. */
+export const BODIES: readonly BodyLine[] = LINES.filter((l) => !waits(l.look, l.form));
 
 /** A body's highest drawn top: its look, its form and the number, in L above the item's place (its ground point). */
 export interface BigTop { readonly look: string; readonly form: string; readonly topL: number }
@@ -128,17 +151,17 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
  * /root/bodies_builder's `bodyTopL(look, form)` (src/world/bodies/top.ts) reads these lines, so the scene asks
  * one name for every body.
  */
-export const TOPS: readonly BigTop[] = TOP_LINES.map((line) => ({ look: line.keys.look, form: line.keys.form, get topL(): number { return partTopL(line.part); } }));
+export const TOPS: readonly BigTop[] = TOP_LINES.filter((line) => !waits(line.keys.look, line.keys.form)).map((line) => ({ look: line.keys.look, form: line.keys.form, get topL(): number { return partTopL(line.part); } }));
 
 /**
  * The highest drawn top of a big body, in L above the item's place (the ground point its keys hang on): the same
  * for every pose, so a mark lifted above it lies on no raised weapon and does not hop. `size`, where given, is
  * the item's size: a body the rules made larger than its radius of the data is drawn larger by that share, and
- * so is its top. Undefined for a look and form no big body has.
+ * so is its top. Undefined for a look and form no big body has, and for a body that waits for its pack (WAITING).
  */
 export function bigTopL(look: string, form: string, size?: number): number | undefined {
   const line = TOP_LINES.find((l) => l.keys.look === look && l.keys.form === form);
-  if (!line) return undefined;
+  if (!line || waits(look, form)) return undefined;
   const radius = line.radiusL();
   const scale = size !== undefined && size > 0 && radius > 0 ? size / radius : 1;
   return partTopL(line.part) * scale;
