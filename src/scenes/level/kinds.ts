@@ -111,7 +111,12 @@ export interface DrawItem {
    * where he was never hit. It comes and goes with `hitAt`.
    */
   endAt: number | undefined;
-  /** kind enemy, a living body: what it does now (src/contracts/world.ts, WorldItem.state; kit/REQUESTS.md R7, R19). */
+  /**
+   * kind enemy, a living body: what it does now (src/contracts/world.ts, WorldItem.state; kit/REQUESTS.md R7, R19).
+   * kind burst: the id of the mutation line whose circle the rules laid about the fallen body on the tick of
+   * its death (`mutation_blight`: the Blight's strike at a death, the manager's BUILD-47, point 4); absent on
+   * every other burst (model.ts, lineAbout).
+   */
   state: string | undefined;
   stateSince: number | undefined;
   until: number | undefined;
@@ -617,6 +622,8 @@ export const WEAPON_SHAPE_PHASES = ['tell', 'armed', 'live'] as const satisfies 
  * PICK (kit/REQUESTS.md R24, "kept a short named time after `until`", names no length, and no setting of
  * the plan does): 0.1 s, the life of the scene's own trace of a hit, which stood for a weapon's swing until
  * the shapes came. A number of the scene's drawing, not of the game: no rule reads it.
+ * One sort of shape is listed longer (kit/REQUESTS.md R91; model.ts, keptAfter): a mutation line's circle of
+ * one tick, on the very ticks a burst born on its tick is (standin-style.ts, LIFE_S.burst).
  */
 export const SHAPE_KEPT_S = 0.1;
 
@@ -918,6 +925,11 @@ export const GROUND_SHAPE_LOOKS: readonly string[] = ['mutation_fire', 'censer',
 
 /** The head of a mutation line's id as the rules name its shapes and its damage (src/sim/weapons/frame.ts, mutationId). */
 const MUTATION_HEAD = 'mutation_';
+
+/** True for the id of a mutation line as the rules name its shapes (WeaponShape.weapon, `mutation_<line>`). */
+export function isMutationLine(weapon: string): boolean {
+  return weapon.startsWith(MUTATION_HEAD);
+}
 
 /**
  * Every look and form a weapon's shape can be listed with (WeaponShape.weapon and .form): each weapon of the
