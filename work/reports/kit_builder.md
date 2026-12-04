@@ -3,7 +3,7 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
-## KIT 26 TAKEN (the lead, 2:01 PM MT, Dec 4, 2026; written 2:02 PM MT)
+## KIT 26 TAKEN (the lead, 2:01 PM MT, Dec 4, 2026; written 2:01 PM MT)
 
 - THE LEAD: c3d54c58 TAKEN for the round after, one sha, in d951a479's place. STATED by it: d951a479, 0592589f and the packs' 236a9d36 are its ancestors; it lies clean on the round's tree after 29 others (the sheets' builder's held.json with its new word beside HOLDS, no clash). THE TWO PICKS: YES both (RIDE_OVER; the save notices stay `run`).
 - NEXT, the lead's: nothing new before the landing mail. When the sheets' builder hands its commit of the pack on the round's sha, I read its register against my HOLDS and mail one line: equal, or what differs.
