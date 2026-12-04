@@ -214,12 +214,27 @@ const treatmentOf = (item: Item & { kind: 'text' }): string | undefined => item.
  * 2026 on the record's proof of hud wave, upright phone: the page's words stood about a tenth of their size
  * lower than the proof's; by this box they stand where the page's own CSS lays them. With no face to measure
  * (`face` null: no canvas) the lines are the canvas's own box, as before.
+ *
+ * The page is laid in POINTS and shown larger (compose.py l.1583: the viewport in points, `device_scale_factor`
+ * the pixels of a point), and the browser lays a line in whole points: the face's rise and fall are whole at the
+ * word's size in points, and of what the line is taller than the two, half goes over the rise, FLOORED to a whole
+ * point. So where the face is told in points (`unit`) the baseline lies `(floor(half) + rise) * unit` under the
+ * line's top. MEASURED Dec 3, 2026 in the build's own browser with the kit's face: a 14 pt word in a 21 pt room at
+ * 3 px a point stands on rows 256 to 284, the same word at 42 px in a 63 px room on 258 to 286; the record's
+ * proof of hud wave, upright phone, has `624` on 256 to 284 and the page had it on 259 to 287.
  */
-export interface LineBox { top: number; height: number; /** What the canvas is wider than its letters, at their right: a shadow's reach. None where not given. */ spare?: number }
-export function lineBox(line: number, lines: number, laid: { ascent: number; content: number }, face: { rise: number; fall: number } | null): LineBox {
+export interface LineBox { top: number; height: number; /** What the canvas is wider than its letters, at their right: a shadow's reach. None where not given. */ spare?: number; /** The first line's baseline under the line's top, where the face was told in points: the browser puts a baseline on a whole point. */ base?: number; /** The pixels of a point, told with `base`. */ unit?: number }
+/** A face's rise and fall. With `unit` (the pixels of a point) the two are the face's at the word's size in points, whole as the browser rounds them. */
+export interface FaceLine { rise: number; fall: number; unit?: number }
+/** The browser's layout counts in this many parts of a point; a half that is a whole point but for the arithmetic's last digit stays whole. */
+const LAYOUT_PARTS = 64;
+export function lineBox(line: number, lines: number, laid: { ascent: number; content: number }, face: FaceLine | null): LineBox {
   const more = line * (Math.max(1, lines) - 1);
   if (face === null) return { top: 0, height: Math.max(line, laid.content) + more };
-  return { top: laid.ascent + Math.max(0, (line - laid.content) / 2) - (line + face.rise - face.fall) / 2, height: line + more };
+  const under = face.unit === undefined
+    ? (line + face.rise - face.fall) / 2
+    : (Math.floor(Math.round(((line / face.unit - (face.rise + face.fall)) / 2) * LAYOUT_PARTS) / LAYOUT_PARTS) + face.rise) * face.unit;
+  return { top: laid.ascent + Math.max(0, (line - laid.content) / 2) - under, height: line + more, ...(face.unit !== undefined ? { base: under, unit: face.unit } : {}) };
 }
 
 /** Where a word's canvas is put so its lines stand in the room as told: left, middle or right; top, middle or foot. `width` is the canvas's, drawn; `fit` the scale it is drawn at. */
@@ -227,7 +242,12 @@ export function wordPlace(rect: Rect, align: 'left' | 'center' | 'right', valign
   const h = box.height * fit;
   const top = valign === 'top' ? rect.y : valign === 'bottom' ? rect.y + rect.height - h : rect.y + (rect.height - h) / 2;
   const x = align === 'left' ? rect.x : align === 'right' ? rect.x + rect.width - width : rect.x + (rect.width - width) / 2;
-  return { x: Math.round(x), y: Math.round(top - box.top * fit) };
+  // The browser puts a line's baseline on a whole POINT of its layout, then the letters on it: the same here, the baseline first, then the canvas.
+  // MEASURED Dec 3, 2026 in the build's browser, twelve words of 12 to 34 pt at 1, 2 and 3 px a point: each baseline on the row this gives.
+  const unit = box.unit ?? 1;
+  // The canvas draws its own letters on a whole row, a half going down (MEASURED the same day: filled at 60.5 the last row of ink is 60, at 60.375 it is 59).
+  const y = box.base === undefined ? Math.round(top - box.top * fit) : Math.round(Math.round((top + box.base * fit) / unit) * unit - Math.round(box.top + box.base) * fit);
+  return { x: Math.round(x), y };
 }
 
 /** How a word's lines are made and its letters spaced. */
@@ -821,7 +841,7 @@ export class ScreenPainter {
     const dress: Dress | null = treatmentDress(name);
     // A word of a treatment in one colour wears that row's shadow, its lengths the layout's (compose.py l.1513, `text-shadow`).
     const cast = dress === null && item.unit !== undefined ? softOf(treatmentShadow(name), item.unit) : null;
-    const label = JSON.stringify([drawn, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast, spacing]);
+    const label = JSON.stringify([drawn, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast, spacing, item.unit ?? 0]);
     let text = this.pool.get(label)?.pop();
     if (!text) {
       const style = new TextStyle({
@@ -830,7 +850,10 @@ export class ScreenPainter {
       });
       // Measured before the shadow is told: the canvas counts a shadow's reach to the word's width and height.
       const laid = CanvasTextMetrics.measureText(drawn, style);
-      const box: LineBox = { ...lineBox(laid.lineHeight, laid.lines.length, { ascent: laid.fontProperties.ascent, content: laid.fontProperties.fontSize }, faceOf(style._fontString)), ...(cast !== null ? { spare: cast.distance } : {}) };
+      // The face is asked at the word's size in points where the item tells the pixels of a point: the page's lines are laid in points.
+      const inPoints = item.unit !== undefined && item.unit > 0 ? faceOf(new TextStyle({ fontFamily: face, fontSize: Math.max(1, item.sizePx) / item.unit, fontWeight: String(item.weight) as '700' })._fontString) : null;
+      const faceLine: FaceLine | null = inPoints !== null ? { ...inPoints, unit: item.unit! } : faceOf(style._fontString);
+      const box: LineBox = { ...lineBox(laid.lineHeight, laid.lines.length, { ascent: laid.fontProperties.ascent, content: laid.fontProperties.fontSize }, faceLine), ...(cast !== null ? { spare: cast.distance } : {}) };
       if (cast !== null) { style.dropShadow = cast; style.padding = Math.ceil(cast.blur + cast.distance); }
       // The ramp runs down the word's lines as the page lays them.
       if (dress !== null && name !== undefined) style.fill = rampFill(name, dress, box, laid.lines.length);

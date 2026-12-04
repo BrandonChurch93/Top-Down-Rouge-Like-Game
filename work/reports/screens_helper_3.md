@@ -2,6 +2,182 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE SCREENS' REV H HELD; A WORD OF MANY LINES, WHY ITS LATER LINES STAND 1 TO 3 PX LOW (Dec 3, 2026, 9:41 PM MT)
+
+Tip f6db367ae = bf8ef0233 + a merge of origin/agent/screens 69ef419da (rev H, code 3c67e654); no conflict;
+`src/ui/paint.ts` not touched by it. Not yet over the landed t36 (origin/main 495c7a3d3 does not hold rev E).
+- QUICK LIST on f6db367ae (9:36 to 9:39 PM MT): 155 files, 1,753 passed, 2 skipped, exit 0; tsc clean; build 0
+  (3,428 files, 95,390,939 bytes); hostcheck PASS.
+- THE NEWEST KIT'S REGISTER (the lead's rule of 5:52 PM MT): tests/ui on a never-pushed scratch of bf8ef0233
+  with `public/assets/ui/kit` of origin/agent/world-sheets 93439e360 laid over (9:34 to 9:36 PM MT): 103 files,
+  1,170 passed, 2 skipped, exit 0.
+- THE BESTIARY'S LORE, +2 on the two phones (the section below, LEFT): looked into, MEASURED on the upright
+  phone's still against the proof, line by line: line 1 on the proof's rows (2053 to 2075), lines 2 to 5 lower by
+  1, 2, 2 and 3 px. CAUSE: the browser puts EVERY line's baseline on a whole point (a 16 pt word's lines of
+  19.2 pt fall 19, 19, 19, 19 points apart there, 57 px each), the canvas draws all lines of a word at one pitch
+  (57.6 px) from the first. One pitch cannot give those steps (they differ by a whole point, 3 px on a phone).
+  NOT CURED: the cure is a canvas a line (each told line put on its own whole point), more canvases for a word
+  of many lines, cost on a phone UNKNOWN. Not built; my pick is to leave it until someone sees it on a phone.
+
+## THE TWO LISTS OF THE LINE RULE READ FROM THE DATA (Dec 3, 2026, 9:34 PM MT)
+
+Code bf8ef0233 (red 70bf3e7a2 beneath it: 1 failed of 9, "expected true to be false"). The carried open of
+1:58 PM MT (the lead's ruling: the 13 little words and the 1 sentence key move into the data by its maker, the
+swap of the import mine once DV27 is on main). MEASURED: DV27 34cbaffb is an ancestor of origin/main 55509eeef;
+`views.lineBreakRules` equals the file that ends (13 little words, 1 sentence key, 0 differ).
+- `src/ui/line-break.ts`: reads `views.lineBreakRules.little` and `.sentenceKeys`; no other line moved.
+- `src/ui/line-break-rules.json`: ended. `tests/ui/breaks/record-lines.py --fixture` writes the fixture only.
+- `tests/ui/line-break.test.ts`: the test of the two lists now holds that they are the view's and that the
+  folder keeps no copy (9 of 9; the 1,434 rows of the record's lines equal as before).
+THE WHOLE `npm test` on 61e9cb27c, before this swap (9:09 to 9:29 PM MT, niced, alone): 755 files passed, 0 failed;
+11,389 passed, 1 expected fail, 50 skipped, 9 todo; exit 0. QUICK LIST on bf8ef0233 with
+tests/data/line-break-rules.test.ts (9:30 to 9:33 PM MT): 152 files, 1,718 passed, 2 skipped, exit 0; tsc clean;
+build 0 (3,428 files, 95,382,137 bytes); hostcheck PASS. Both before the landed t36 is merged; the whole run is
+made anew on the merge.
+
+## THE HUD'S 3 PX (O640): THE CAUSE FOUND AND CURED IN THE PAINTER (Dec 3, 2026, 9:10 PM MT)
+
+Code 61e9cb27c (red 7c73467b5 beneath it). FILES: `src/ui/paint.ts` (lent to me), `tests/ui/paint-treatment.test.ts`.
+The section below this one called the cause UNKNOWN; this one replaces that line. G's question 2 of 9:09 PM MT
+(what the proof's tool does in a room taller than the line) is answered here; G2 need not be asked.
+
+THE CAUSE (MEASURED by experiment in the build's own browser, the kit's Vollkorn, the tool's own CSS of a word:
+`.el > .in (flex, align-items) > span`, line-height 1.2; 27 cases of 12 to 34 pt at 1, 2 and 3 px a point, plain
+and layered words; the scratch page is not committed). The compose tool lays its page in POINTS and shows it
+larger (research/round7/compose/compose.py l.1583: the viewport in points, `device_scale_factor` the pixels of
+a point). So the browser lays a line in points, not in pixels, and three things follow that the painter did not do:
+1. the face's rise and fall are WHOLE at the word's size in points (14 pt: 13 and 6; 30 pt: 29 and 13), not the
+   pixel size's (42 px: 40 and 19);
+2. of what the line is taller than rise + fall, half goes over the rise, FLOORED to a whole point;
+3. the baseline is then put on a whole POINT of the layout (so on a row that is a multiple of 3 on a phone).
+   Every one of the 27 cases stands on `round(lineTop + floor((line - (rise + fall)) / 2) + rise) * px a point`.
+And one of the canvas: 4. it draws its own letters on a whole row, a half going DOWN (filled at 60.5 the last
+row of ink is 60, at 60.375 it is 59), where the painter put the canvas by the counted baseline, a row off for
+a word whose own baseline falls on a half (30 px: 27.5).
+A layered word (`.fx`, inline-grid) stands on the same row as a plain one (`.tx`): measured, 5 pairs.
+
+THE CHANGE. `lineBox` takes the face told in points (`FaceLine.unit`, the pixels of a point) and tells the
+baseline by 1 and 2 (`LineBox.base`, `.unit`); `wordPlace` puts the baseline on a whole point (3), then the
+canvas by the row it draws on (4); the painter asks the face at the word's size in points where the item tells
+`unit`, and the pool's label holds the unit. An item with no `unit` is laid as before. Of a word of more lines
+only the first line's baseline is set so; each later line is one canvas pitch on (not a whole point each).
+RED FIRST, one clause one test: 7c73467b5 (1 failed of 24: the box in points); the whole point (expected 216 to
+be 215) and the canvas's row (expected 200 to be 199) were each seen red on the work tree before their line of
+code. `tests/ui/paint-treatment.test.ts` 26 of 26.
+
+MEASURED, stills of a build of the code against the record's proofs (research/round7/compose/gallery):
+- hud wave, the gold `624` (rows of ink, proof / before / after): upright phone 256-284 / 259-287 / 256-284;
+  sideways phone 88-116 / 91-119 / 88-116; iPad 121-151 / 122-152 / 121-151; computer 64-86 / 65-87 / 64-86.
+- words whose letters' stems stand on the proof's rows (best shift 0 of -5..5, by the row sums of the sideways
+  steps of tone, which a plate's rim and a soft shadow do not move), before -> after, same build but for the change:
+  hud wave 2 of 28 -> 28 of 28 (four windows); resume panel computer 15 -> 26 of 26, upright phone 7 -> 30 of
+  32, iPad 8 -> 26 of 29, sideways phone 2 -> 17 of 18. Together 34 of 133 -> 127 of 133.
+- after only (my older stills of these two are of older code, no fair before): level up, hand standard 52 of 53,
+  37 of 42, 35 of 36, 42 of 46; codex bestiary entry 16 of 17, 8 of 9, 8 of 9, 14 of 14.
+LEFT, not looked into (20 of 359 words, each 1 or 2 px but one): the dock doors' words with an icon (-1, -2,
+the same before the change: the measure takes the icon in, likely not the word); `Resume card line 1` 32 pt
+upright phone +1; the menu's `lettering word` iPad -1 (the same before); the bestiary's lore on the two phones
++2 (a word of many lines in a pane); two 12 pt badges, four floating damage numbers and six more by 1 px;
+`LEVEL SELECT helper` iPad +3 (the same before). The clock's
+foot rows by threshold stay 3 to 5 px short of the proof's in all windows (its top agrees; the outline's ramp,
+not the place). A window that is none of the four has no proof: there the rule is kept by arithmetic only.
+STATED, not measured: one more face asked per new word's style (`faceOf` at the size in points), no cost a frame.
+
+QUICK LIST on 61e9cb27c (9:03 to 9:06 PM MT): 151 files, 1,716 passed, 2 skipped, exit 0; tsc clean; build 0
+(3,428 files, 95,382,577 bytes); hostcheck PASS. The whole `npm test` is run after the landed t36 is merged.
+
+## THE ROWS OF OWED 40 THAT WAIT ON NOTHING: O462, O640, O538, O620 (Dec 3, 2026, 8:43 PM MT)
+
+The lead's order of 8:26 PM MT (OWED 40, agent/phase2-map 9f12556b). O87, O292, O384, O472: one line each, mailed
+at 8:28 PM MT (O87 done; O292 one line; O384 built, in the screens' rev E; O472 waits on BUILD-32B (i) E).
+Everything below is MEASURED on my head 243fdba1f (main 7a5b39ce + the screens' rev E 45b4e7a3, main's own
+register) unless it says otherwise; the stills are of a build of that sha (`out/work/stills/screens-3/`, not
+committed). ONE FILE CHANGED: `tests/ui/paint-well.test.ts` (a35b973dc, two tests). No code of the game moved.
+
+### O462: the two things seen. Both cured; one small new thing, the composer's
+
+How measured: a still of the page, the same still after the wheel is turned over the pane, and the two laid
+over each other: what moves outside the pane's box is what is drawn outside it.
+
+- (1) The Bestiary's lore past the pane's foot (`codex_bestiary/lord_entry`, upright phone, Text 1, 1.25, 1.5):
+  CURED. The lore, the frame and the stats move only inside the pane (48,816 to 1131,2454 px). The frame grows
+  with the lore (the frame's foot 2421 at Text 1.5, inside the pane) and is cut by its clip when scrolled
+  (`panel.frame` rect y 285, clip y 816). The lore carries no clip at rest because it lies whole in the pane.
+- (2) The Armoury's chip "Evolved Forms" (`codex_armoury/early`, sideways phone, Text 1.5): CURED. The chip's
+  plate and word carry the clip 666,285 540x120 px, whose right edge 1206 is the chips' row's; the word fades
+  to the ground under the row's fade: the brightest pixel of the column falls 235 (x 1134), 190, 132, 76, 54,
+  48 (x 1205), and 47 at x 1207 is the ground's own. Nothing of the word past the edge.
+- On main 7a5b39ce ALONE the two are not both cured: the mask (`Cut`) is there since T32, the row's fade and
+  pan and the frame that grows are in rev E (t36's list). The layout files of both screens are the same on
+  main and on my head (`git diff --stat`, empty). When t36 lands, this row's answer holds for main.
+- NEW, small, not the painter's: a plain plate (the stand-in of the lord's phase picture, no kit piece) cut
+  by a pane is cut by SHRINKING its rect (`src/ui/compose.ts`), and its border is 12 px drawn across the
+  rect's edge. So 6 px (2 pt) of border show beyond the pane's foot and top (rows 2454 to 2459 and 810 to
+  815), and the plate looks closed where it is only cut. A plate with a kit piece is not so: it keeps its
+  rect and carries a clip. One line to the screens' agent; I build nothing (its file).
+
+### O640: `scroll.track`'s shape; the hud's 3 px
+
+- `wellShape` turns the mask rightly: MEASURED. The shape's file is the track's file's shape (206x538 both,
+  upright); its well lies 19, 19, 19, 20 px in from the file's left, top, right, foot, which is the register's
+  `well` [19,19,20,19] read lying down (the file's top is the read picture's left). `wellShape` gives the
+  track's own laying with the shape's address, `turned` with it, and the painter lays both by one function.
+  HELD NOW by two tests (a35b973dc, `tests/ui/paint-well.test.ts`, 10 of 10): a turned track's shape is laid
+  turned as its track (red when `wellShape` drops `turned`: 1 failed of 10; green again restored); in the
+  committed register each shape's picture is its track's picture's size (5 of 5 read, 1 turned).
+- It is drawn nowhere today: of 27 carried files that ask `scroll.track` (the World Map's pan bar), no fill
+  names it as its well (0 items); the thumb is a part of its own. The shape costs one loaded picture.
+- SEEN on a still (`world_map/fully_open`, sideways phone): the bar lies down, the track's cap at its left
+  end, the thumb's points at its two ends. R61 (caps on the wrong sides) is not there. The thumb is as high
+  as the track's whole box and covers its rims: as the layout file gives it (6 pt both); not judged.
+- The hud's 3 px: MEASURED AGAIN, it stands, and it is narrower than I said. On `hud_wave`, upright phone,
+  against the record's proof (gallery/hud/hud_wave_upright_phone.webp): the four 42 px words in their 63 px
+  rooms stand 3 px LOWER on the page: `Level 21` rows 259 to 287 (proof 256 to 284), `624` the same, `2,504`
+  328 to 356 (325 to 353), `79 / 100` 258 to 285 (255 to 284). The 63 px clock in its 81 px room agrees
+  (249 both). So it is not the treatment (light and outline both) and not the face's rise: it is the room
+  of 1.5 lines. CAUSE UNKNOWN: the composer tells all five `valign: middle`, `lineHeight: 1.2`; I have not
+  read how the compose tool's page places a word in a room taller than its line. With the screens' agent.
+- The cost of a dressed word on a phone: UNKNOWN. No phone here; a headless desktop browser draws by
+  software and would give a number that says nothing of a phone. It needs a device in Brandon's hand.
+
+### O538: what was NOT DONE, today
+
+- The 15 icons that were rings: NONE is a ring. Of 67 icon names the 3,216 carried files ask, 65 have a row
+  with a picture in the register and 2 (`icon.arrow`, `icon.plus`) are drawn by strokes. SEEN: the padlock on
+  the Armoury's tiles not met is the kit's picture (`codex_armoury/early`, wide). BUILD-33 (d), the ring
+  where the padlock should be: gone with the register's row, nothing to wire.
+- `bar.fill.gold`: drawn by code from the register's `by_code` row (with red and cyan). The turned scroll
+  bar: the rows are there and laid turned (above).
+- The plates' `.lit` overlay and the tint by `Item.shade`: NOT BUILT, and nothing asks them: no carried file
+  holds `shade` (0 of 3,216), no part or state named `lit`, no register row of that name, no `shade` in
+  `src/ui/compose.ts`. I build neither until a file asks.
+- The names with no row today: `cap.trigger` (16 elements) alone; the screens' agent carries it (O500).
+- What the filters cost on a phone: UNKNOWN, as the dressed word above.
+
+### O620: what was NOT DONE, today
+
+- controller_lost, mount_won and the save's notices opened inside a ride: BUILT (561fb6ec, the ride walk),
+  in the screens' rev E, in t36's list; not on main 7a5b39ce.
+- The mask's cost a frame: UNKNOWN, as above (a phone).
+
+## O500 RULED; ONE CORRECTION OF THE WORDS FOR THE MANAGER (Dec 3, 2026, 7:13 PM MT)
+
+No file of mine changed; no rev. The lead, 7:12 PM MT: both picks taken (a row's `painted_as` does not count as
+the state's picture; `slot | filled` stays counted); the five names stay counted; cap.trigger stays the screens'
+agent's; nothing more is built on O500; the screens' rev F carries the whole run.
+
+- CORRECTION sent to the lead at 7:13 PM MT. Its words for the manager were "a button that cannot be pressed is
+  drawn as one that can". My count does not show that: the 0 px is against the part's own plain state, and the
+  part is the dead plate itself (button.disabled and button.disabled.run970 are their own pictures, `painted_as:
+  disabled` in the register; button.tool.spent is the dashed plate by code, `painted_as: disabled`). MEASURED by
+  drawn3: each paints (25,375, 85,012 and 33,363 px) and the state adds 0. STATED by the register and the kit's
+  painter's table, NOT MEASURED by me: that the dead plate reads as dead beside a live one.
+- "A filled slot is drawn as an empty one" holds of the slot's plate only. MEASURED on the carried layouts: all
+  901 `slot | filled` elements have children (the first: a card's art and its rank pips); 701 of the 755 slots
+  with no state have none.
+- Asked of the screens' agent for rev F's whole run (7:13 PM MT): kit_lacking 3 of 3 inside it (its three
+  patience rows were taken alone, not inside a whole test), its two printed lines, and drawn3 if it has 15 s.
+
 ## O500: THE KIT'S COUNT BY THE NEW RULE, 26 NAMES BEFORE, 5 LEFT (Dec 3, 2026, 7:10 PM MT)
 
 The lead's order of 6:48 PM MT and its yes of 6:50 PM MT. Test and reader only: no layout, no register, no
