@@ -88,9 +88,13 @@ const LEVEL_CLEAR = 'bar_level_clear';
  *   final lord hit ... replace the phase badge and any `Guarded` caption with `Level clear` ... Hold through
  *   the 6-pose death". (That line settles what this file picked before for a lord's death: the fight's bar.)
  * - a Runner's: the gate clock under the bar; paused while the Runner cannot be hit (l.975, LR63; the
- *   rules count the clock on the ticks its body is targetable, src/sim/boss/runner.ts). A Runner's fight
- *   whose record holds no escape clock shows the plain bar: a gate clock that the rules do not count would
- *   say a thing that is not so. Once the clock has run out (BossFight.escapeLeft at 0) `Escaping` stands
+ *   rules count the clock on the ticks its body is targetable, src/sim/boss/runner.ts). PICK (l.975 sets the
+ *   second bar "directly beneath the Runner's health bar" and names no time before it; the Runner's role says
+ *   `escapeLeft` from its first step after its entry, runner.ts sayFight, so through the entry the record
+ *   holds none): the clock stands whole there, as it is, and the bar keeps one shape from the fight's first
+ *   tick (before, the plain bar stood through the entry and the second bar came a moment in). To undo: the
+ *   plain bar's moment where `escapeLeft` is undefined, here, and 0 for it in src/ui/binders/boss_bar.ts.
+ *   Once the clock has run out (BossFight.escapeLeft at 0) `Escaping` stands
  *   between its chevrons in the clock's place (l.975: "the second bar's text switches to `Escaping`"), in
  *   reach or out of it: nothing is left to pause.
  * - the Twins': their bar with the divider and the line `One health for both`.
@@ -101,17 +105,26 @@ const LEVEL_CLEAR = 'bar_level_clear';
  * PICK (game-plan/ENEMIES-lords.md l.42 and l.43 name no bar for the death's keys of a boss that is no lord):
  * its fight's bar stays, empty with its health, until the stage is `dead`.
  */
+/**
+ * Whether a lord stands in his break or in his death: by the fight's stage, or by his pose. The lords' frame
+ * writes the two stages behind a switch that is off (src/sim/boss/lords/seam.ts,
+ * LORD_WRITES_BREAK_AND_DYING_STAGES: "Off, the stage stays 'fight' through both and a reader tells the break
+ * and the dying by `BossFight.pose` ('break', 'dying'), which is written either way"), so the pose is what the
+ * page gets today; the stage is read too, for the day the switch is on. (Found by riding his fight on the
+ * built page: the bar that read the stage alone never showed `Guarded`.)
+ */
+const lordIn = (boss: NonNullable<State['boss']>, word: 'break' | 'dying'): boolean => boss.stage === word || boss.pose === word;
+
 function standingBar(state: State): string {
   const boss = state.boss;
   const fight = fightOf(state);
   if (boss === null || fight === null) return barMomentsOf('bar')[0];
   const kind = barKindOf(fight);
   const [first, second, third] = barMomentsOf(kind);
-  if (kind === 'captioned') return boss.stage === 'dying' ? LEVEL_CLEAR : boss.stage === 'break' ? second! : first;
+  if (kind === 'captioned') return lordIn(boss, 'dying') ? LEVEL_CLEAR : lordIn(boss, 'break') ? second! : first;
   if (kind === 'runner') {
-    if (boss.escapeLeft === undefined) return barMomentsOf('bar')[0];
     // Run out: `Escaping`, and nothing is left to pause.
-    if (boss.escapeLeft <= 0) return third!;
+    if (boss.escapeLeft !== undefined && boss.escapeLeft <= 0) return third!;
     return enemyById(state, boss.enemyId)?.targetable === false ? second! : first;
   }
   return first;
