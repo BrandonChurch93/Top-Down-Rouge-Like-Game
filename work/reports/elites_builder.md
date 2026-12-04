@@ -2,6 +2,56 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## A SUMMON AT THE CAP (the manager's BUILD-53, point 10): BUILT ON A SCRATCH, NOT A REV, nothing of it on agent/elites (Dec 4, 2026, 9:43 AM MT)
+
+Why no rev: the hand's code calls two words of the frame (src/sim/enemies/frame.ts, Host.births and
+Host.promise) that stand on D's origin/agent/enemies-summon 8d4c4d578b369cc24a7c7f4cb93dd8c4972b150a and on no
+main; with them agent/elites would not compile on main. The three commits are local (scratch/summon, never
+pushed) and were sent to D as patches at 9:44 AM MT; they come onto agent/elites when D's frame is on a main.
+
+THE CASE (READ at 7:50 AM MT, then measured red): an elite's summon laid its neutral spawn circles at the tell
+for the batch its card clamps (ENEMIES-elites.md l.21, l.74 to l.77) and the device's cap, and the place's
+legality, were asked only at each birth (src/sim/enemies/index.ts spawnChild), so a circle could be shown for
+a body not born (kit/addenda/023, rule 1). The manager (BUILD-53, 10, as the lead told it at 8:47 AM MT): the
+clamp takes the cap's room as one more term, no room no cast; the count told is the count born.
+
+THE SIX CARDS THAT SUMMON BY CIRCLES (the list asked of me; no other card of the hand bears a body):
+Kennel Call, Houndmaster (l.72); Briar Ring Call, Elder Briar Witch (l.149); Drowned Toll, Coven Mire-Witch
+(l.204; it rallies too, and is cast for its rally alone when no birth has room); Drift Summon, Blizzard Caller
+(l.347); Cinder Muster, Brimstone Warlock (l.413); Fairy Ring Snare, Armillary Countess (l.461; its disk
+hurts, and the card is skipped whole when no birth has room, as before under LiveAdds).
+
+WHAT THE THREE COMMITS HOLD (local shas; base = agent/elites 5ac13a93 merged with D's 8d4c4d57):
+- 4521fd631874dfbddb35f56d264f8756ef00746c RED, 9f085bd4270b091435264c67c8ca9bc4773a5b8e RED:
+  tests/sim/enemies/elites/summon-cap.test.ts, 24 tests, each with its own 240,000 ms.
+  In the real module (tests/sim/enemies/driver makeBed), the six cards: the list is the plan's six; on an open
+  field told = born and one 'summon' beat; with room at the cap for one body, one circle and one body; with no
+  room, no cast, no circle, no body, no beat, and the same field casts when the row is its own again. The
+  cap is set as state.meta.capRow.ordinary = the bodies standing + the room (D, 9:38 AM: "fits my count").
+  In the hand's own bed (Kennel Call), the bed's host lent the two words by the test: neither word, the card
+  as it was; `births` asked in the "When" and at the tell of every site clear of the rider, not yet clamped;
+  the tell promises the batch of the answer; the circles lie on the promise's answer; `promise(e, child, [])`
+  once on the strike's first tick, after the births; a site not legal costs no legal site behind it (l.21,
+  the min of three terms); `births` answers none, the card does not begin and nothing is promised.
+- f68c27b8643fb70b133b1d221be8ddf377e1615c code: cards.ts `births` (the sites clear of the rider, then
+  `look.bear`, then the first min(batch, LiveAdds - live)); Look.bear; play.ts lookAt (Host.births, the child
+  by its shown name in the body's land), the act's first tick (Host.promise, circles on its answer),
+  strikeBegins (the promise ended after the births). A host with neither word: as before. A cast is cut only
+  by the body leaving the field (the hand's `leave`), where D's frame drops the promise itself.
+
+MEASURED on the scratch, alone:
+- red, D's frame without my code: 16 failed, 8 passed of 24 (the first red alone on 5ac13a93: 12 failed, 7
+  passed of 19).
+- green with f68c27b8: 24 of 24; tsc 0; the quick list 121 of 121 files, 1,879 passed, 0 failed, 3 skipped,
+  1 todo. No whole run.
+
+WHICH STORED RIDES MOVE BY THE HAND'S PART: STATED, not measured: none on main as it stands, since no elite
+enters a ride there (the elites' entry is D's and on no main), and a hand whose host lends neither word plays
+as before. UNKNOWN once the entry is on a main: a ride moves where a summon was told with less room at the
+cap than its clamped batch, or with a site on a solid.
+
+PICKS: none new. NOT DONE: no whole run; nothing on agent/elites.
+
 ## ELITES 24, the snag's cast dropped (O1092) and the ridge's site at rest as the module's mark (O1093) (Dec 4, 2026, 7:48 AM MT), branch agent/elites, code rev 08b63203d3142d8b226d0905d4f5feeea290ddcb
 
 Over ELITES 23 (82a18a40; listed as 05bf7aa6, report only over it). The union: origin/main
