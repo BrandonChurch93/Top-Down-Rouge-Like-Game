@@ -42,6 +42,8 @@
 //                                               no still: THE OUTLINE AFTER A LORD'S HIT, the wide window, MY OWN RIDE begun at that level's lord
 //                                               (riderLevel.lordStart), the stick never touched: a picture a tick of the safety that hit began,
 //                                               then the same after another body's hit; into out/work/rider/lord/ (lord-reduce/ with --reduce on)
+//     --revive <step> ... --film <lead>,<tail> [--on yes]   no sheet's pictures: a clip of the rise at the game's own speed, into --out
+//     --revive <step> ... --near <L>               who stands within <L> of him by the rules on each picture, into revive.json
 //     --only                                    with --strip: the strip alone, no still of the four windows
 //     --movie <step> --ticks 240 --words "<what>"   no still: a clip of the wide window at the game's own speed, a picture a step from that step
 //                                               on, into --out as `Dusk Knight - <what> - <W>x<H>.mp4` (BUILD-31 (d): the hit judged in motion)
@@ -66,7 +68,11 @@ const cfg = config();
 const replay = typeof a.replay === 'string' ? a.replay : 'replays/la1-1-none-seed-0.json';
 const packBase = typeof a.base === 'string' ? a.base : '/out/work/rider/assets/';
 const OUT = typeof a.out === 'string' ? a.out : 'assets-src/rider/proof';
+// no film is committed (the lead's rule of Dec 3, 8:41 PM MT): every clip goes under out/, which git does not track
+const FILM = typeof a.out === 'string' ? a.out : 'out/work/rider/film';
 const stillStep = Number(a.still);
+// --window <key>: with --revive or --death, that one of the four judged windows in place of the wide one (its pictures into <folder>-<key>/)
+const only = typeof a.window === 'string' ? a.window : 'wide';
 const clipStep = a.clip === undefined ? null : Number(a.clip);
 const clipSeconds = typeof a.seconds === 'string' ? Number(a.seconds) : 5;
 if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !(a.strip !== undefined && a.only) && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
@@ -90,6 +96,7 @@ let failed = false;
 const facts = { made: `node src/world/rider/dev/proof.mjs --replay ${replay} --still ${stillStep}${clipStep === null ? '' : ` --clip ${clipStep} --seconds ${clipSeconds}`}`, browser: version, drawing, replay, base: packBase, windows: {}, clip: null };
 try {
   mkdirSync(at(OUT), { recursive: true });
+  mkdirSync(at(FILM), { recursive: true });
   for (const [key, w] of windows) {
     const { width, height } = w;
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
@@ -164,7 +171,7 @@ try {
         last = await page.evaluate((s) => { const got = window.riderLevel.stepTo(s); return { ...got, url: window.riderLevel.png(0) }; }, step);
         writeFileSync(at(`${dir}/${String(step).padStart(5, '0')}.png`), pngBytes(last.url));
       }
-      const mp4 = `${OUT}/Dusk Knight - Rider stop and start, own ride on the inputs of ${name} with the stick let go at step ${stopAt} and given again at step ${again}, steps ${from} to ${to} - ${width}x${height}.mp4`;
+      const mp4 = `${FILM}/Dusk Knight - Rider stop and start, own ride on the inputs of ${name} with the stick let go at step ${stopAt} and given again at step ${again}, steps ${from} to ${to} - ${width}x${height}.mp4`;
       const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(loaded.hz), '-start_number', String(from), '-i', at(`${dir}/%05d.png`), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', at(mp4)], { encoding: 'utf8' });
       if (enc.status !== 0) throw new Error(`ffmpeg: ${enc.stderr}`);
       const inside = (list) => list.filter((s) => s >= from && s <= to);
@@ -186,7 +193,7 @@ try {
         last = await page.evaluate((s) => { const got = window.riderLevel.stepTo(s); return { ...got, url: window.riderLevel.jpeg(0, 0.95) }; }, from + i);
         writeFileSync(join(dir, `${String(i).padStart(5, '0')}.jpg`), Buffer.from(last.url.slice(last.url.indexOf(',') + 1), 'base64'));
       }
-      const mp4 = `${OUT}/Dusk Knight - ${a.words} - ${width}x${height}.mp4`;
+      const mp4 = `${FILM}/Dusk Knight - ${a.words} - ${width}x${height}.mp4`;
       const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(loaded.hz), '-i', join(dir, '%05d.jpg'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', at(mp4)], { encoding: 'utf8' });
       rmSync(dir, { recursive: true, force: true });
       if (enc.status !== 0) throw new Error(`ffmpeg: ${enc.stderr}`);
@@ -226,14 +233,18 @@ try {
     }
     if (a.revive !== undefined) {
       // no still: the revive prompt and the rise by the rules, then the death that follows (the pictures never committed)
-      if (key !== 'wide') { await context.close(); continue; }
-      const dir = 'out/work/rider/revive';
+      if (key !== only) { await context.close(); continue; }
+      const dir = `out/work/rider/revive${key === 'wide' ? '' : `-${key}`}`;
       rmSync(at(dir), { recursive: true, force: true });
       mkdirSync(at(dir), { recursive: true });
       const from = Number(a.revive);
+      const riders = {};
+      const near = {};
       const shoot = async (file) => {
         const got = await page.evaluate(() => { const counts = window.riderLevel.show(0); return { rider: counts.rider, url: window.riderLevel.png(0) }; });
         writeFileSync(at(`${dir}/${file}.png`), pngBytes(got.url));
+        riders[file] = got.rider;   // where he stands on each picture: he rides on and the camera follows him late
+        if (a.near !== undefined) near[file] = await page.evaluate((n) => window.riderLevel.near(n), Number(a.near));   // --near <L>: who stands by him on each picture
         return got.rider;
       };
       const list = (v, d) => String(v ?? d).split(',').map(Number);
@@ -248,11 +259,48 @@ try {
         past = age;
         fact.promptRider = await shoot(`prompt-${String(age).padStart(5, '0')}`);
       }
+      // --film: the last <lead> steps of the gate before the answer, a picture a step (the prompt's guard is long past by then or is waited out here)
+      const leadShots = [];
+      if (a.film !== undefined) {
+        const [lead] = list(a.film, '60,60');
+        for (let k = 0; k < lead; k++) leadShots.push(await page.evaluate(() => { window.riderLevel.idle(1); return window.riderLevel.jpeg(0, 0.95); }));
+      }
       fact.rise = await page.evaluate(() => window.riderLevel.answer(true));
       if (!fact.rise.revived) throw new Error(`the answer raised no rise: ${JSON.stringify(fact.rise)}`);
       // --on: from the rise he rides on, the last steering before the stick was let go given anew (away from those who felled him)
       if (a.on !== undefined) fact.rodeOn = await page.evaluate(() => window.riderLevel.rideOn());
       const life = fact.rise.safetyUntil - fact.rise.tick;
+      if (a.film !== undefined) {
+        // --film <lead>,<tail>: no sheet's pictures, a clip at the game's own speed: <lead> steps of the gate under the prompt (the
+        // world stands; taken above, before the answer), the tick of the rise, each tick of its safety and <tail> ticks more; a
+        // picture a tick of the world, the pictures never kept. A world that does not reach the next tick ends the clip in an error.
+        const [lead, tail] = list(a.film, '60,60');
+        const frames = mkdtempSync(join(tmpdir(), 'rider-rise-'));
+        let n = 0;
+        const frame = async () => {
+          const url = await page.evaluate(() => window.riderLevel.jpeg(0, 0.95));
+          writeFileSync(join(frames, `${String(n++).padStart(5, '0')}.jpg`), Buffer.from(url.slice(url.indexOf(',') + 1), 'base64'));
+        };
+        fact.film = { lead, tail, life, pictures: 0 };
+        for (const url of leadShots) writeFileSync(join(frames, `${String(n++).padStart(5, '0')}.jpg`), Buffer.from(url.slice(url.indexOf(',') + 1), 'base64'));
+        await frame();
+        for (let t = 1; t <= life + tail; t++) {
+          const went = await page.evaluate(([to, lim]) => window.riderLevel.toTick(to, lim), [fact.rise.tick + t, Number(a.limit ?? 8000)]);
+          if (went.tick !== fact.rise.tick + t) throw new Error(`the world did not reach tick ${fact.rise.tick + t}: ${JSON.stringify(went)}`);
+          await frame();
+        }
+        fact.film.pictures = n;
+        const mp4 = `${FILM}/Dusk Knight - Knight rises by the rules at play speed, own ride of ${name} fallen at step ${prompt.step} - ${width}x${height}.mp4`;
+        const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(loaded.hz), '-i', join(frames, '%05d.jpg'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', at(mp4)], { encoding: 'utf8' });
+        rmSync(frames, { recursive: true, force: true });
+        if (enc.status !== 0) throw new Error(`ffmpeg: ${enc.stderr}`);
+        fact.riders = riders;
+        writeFileSync(at(`${dir}/revive.json`), JSON.stringify(fact, null, 2) + '\n');
+        console.log(`proof: rise clip ${mp4}: ${statSync(at(mp4)).size} bytes, ${n} pictures at ${loaded.hz} a second: ${lead} steps under the prompt, the rise at tick ${fact.rise.tick}, its safety of ${life} ticks, ${tail} ticks more; prompt at step ${prompt.step}`);
+        if (errors.length || outside.length) { failed = true; console.error(`proof: FAULT in the rise's clip: ${errors.join(' | ')}`); }
+        await context.close();
+        break;
+      }
       // the world's ticks after the tick the rise was answered on; the last two are the safety's last tick and the tick it ends
       fact.riseTicks = [0, 2, 6, Math.floor(life / 4), Math.floor(life / 2), Math.floor(life * 3 / 4), Math.floor(life * 5 / 6), life - 1, life];
       // --last <before>,<after>: every tick from <before> ticks ahead of the safety's end to <after> ticks past it, so its end is seen
@@ -277,6 +325,8 @@ try {
           fact.fallRider = await shoot(`fall-${String(age).padStart(5, '0')}`);
         }
       }
+      fact.riders = riders;
+      if (a.near !== undefined) fact.near = near;
       writeFileSync(at(`${dir}/revive.json`), JSON.stringify(fact, null, 2) + '\n');
       console.log(`proof: revive prompt at step ${prompt.step} (tick ${prompt.tick}, health ${prompt.hp}, charges ${prompt.reviveLeft}); risen at tick ${fact.rise.tick} after ${fact.rise.waited} steps of the guard, safety until ${fact.rise.safetyUntil}${fact.death ? `; death at step ${fact.death.step}` : ''}; pictures in ${dir}`);
       if (errors.length || outside.length) { failed = true; console.error(`proof: FAULT in the revive: ${errors.join(' | ')}`); }
@@ -285,8 +335,8 @@ try {
     }
     if (a.death !== undefined) {
       // no still: the fall by the rules' own death (the pictures never committed)
-      if (key !== 'wide') { await context.close(); continue; }
-      const dir = 'out/work/rider/fall';
+      if (key !== only) { await context.close(); continue; }
+      const dir = `out/work/rider/fall${key === 'wide' ? '' : `-${key}`}`;
       rmSync(at(dir), { recursive: true, force: true });
       mkdirSync(at(dir), { recursive: true });
       const from = Number(a.death);
@@ -305,7 +355,7 @@ try {
       }
       writeFileSync(at(`${dir}/fall.json`), JSON.stringify({ replay, ownRide: `the replay's inputs, the stick let go for good at step ${from}`, step: end.step, reduce: a.reduce ?? null, endRoute: end.end, hpAtEnd: end.hp, worldTickAtLast: stood.tick, gateTickAtLast: stood.gateTick, deathTicks: ticks, hz: loaded.hz, ages, width, height, rider, treeData: loaded.treeData, sameData: loaded.sameData }, null, 2) + '\n');
       if (a.film) {
-        const mp4 = `${OUT}/Dusk Knight - Knight falls in the death moment, a working picture, own ride of ${name} ended by death at step ${end.step} - ${width}x${height}.mp4`;
+        const mp4 = `${FILM}/Dusk Knight - Knight falls in the death moment, a working picture, own ride of ${name} ended by death at step ${end.step} - ${width}x${height}.mp4`;
         const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(loaded.hz), '-i', at(`${dir}/%05d.jpg`), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', at(mp4)], { encoding: 'utf8' });
         if (enc.status !== 0) throw new Error(`ffmpeg: ${enc.stderr}`);
         rmSync(at(dir), { recursive: true, force: true });
@@ -333,7 +383,7 @@ try {
       }
       writeFileSync(at(`${dir}/fall.json`), JSON.stringify({ replay, step: stood.step, tick: stood.tick, deathTicks: ticks, hz: loaded.hz, ages, width, height, rider, treeData: loaded.treeData, sameData: loaded.sameData }, null, 2) + '\n');
       if (a.film) {
-        const mp4 = `${OUT}/Dusk Knight - Knight falls in the death moment, a working picture, own ride of ${name} stood still at step ${stood.step} - ${width}x${height}.mp4`;
+        const mp4 = `${FILM}/Dusk Knight - Knight falls in the death moment, a working picture, own ride of ${name} stood still at step ${stood.step} - ${width}x${height}.mp4`;
         const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(loaded.hz), '-i', at(`${dir}/%05d.png`), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', at(mp4)], { encoding: 'utf8' });
         if (enc.status !== 0) throw new Error(`ffmpeg: ${enc.stderr}`);
         console.log(`proof: fall clip ${mp4}: ${statSync(at(mp4)).size} bytes, ${ages.length} pictures at ${loaded.hz} a second`);
@@ -381,7 +431,7 @@ try {
         last = await page.evaluate((s) => { const got = window.riderLevel.stepTo(s); return { ...got, url: window.riderLevel.png(0) }; }, clipStep + i + 1);
         writeFileSync(join(dir, `${String(i).padStart(5, '0')}.png`), pngBytes(last.url));
       }
-      const mp4 = `${OUT}/Dusk Knight - Rider gallop turn and hit, own ride of ${name} steps ${clipStep + 1} to ${clipStep + pictures} - ${width}x${height}.mp4`;
+      const mp4 = `${FILM}/Dusk Knight - Rider gallop turn and hit, own ride of ${name} steps ${clipStep + 1} to ${clipStep + pictures} - ${width}x${height}.mp4`;
       const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(loaded.hz), '-i', join(dir, '%05d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', at(mp4)], { encoding: 'utf8' });
       rmSync(dir, { recursive: true, force: true });
       if (enc.status !== 0) throw new Error(`ffmpeg: ${enc.stderr}`);
