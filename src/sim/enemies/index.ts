@@ -1800,6 +1800,12 @@ export function hostOf(state: State, ctx: Ctx): Host {
       if (target.owner !== 'enemies' || target.gone || target.hp <= 0 || isPart(target)) return false;
       const dealt = Math.min(rawOf(state, ctx, cls), target.hp);
       target.hp -= dealt;
+      // Contract 3, H13 (src/sim/contract/events.ts l.69, "one for each hit that lands"; l.75 to l.78, "a hit
+      // no weapon of the rider dealt (the Sapper's blast, the Dead Fuse) says `source: 'enemy'` ...
+      // `weapon` may be null on such a hit"; the lead's yes of Dec 4, 2026, 10:30 AM MT): the hit is told,
+      // of no weapon, with what landed, where the struck body stands. No guard is asked and no kill is
+      // told: what such a death pays is `fall`'s.
+      ctx.emit({ type: 'enemyHit', id: target.id, weapon: null, amount: dealt, crit: false, pos: { x: target.pos.x, y: target.pos.y }, source: 'enemy' });
       if (target.hp > 0) return false;
       fall(state, ctx, target, true);
       return true;
