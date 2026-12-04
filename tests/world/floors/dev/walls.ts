@@ -338,12 +338,15 @@ const wallsDev = {
    * kit/REQUESTS.md: the ground's item carries the legal ground as a wall's item does): from now the game's
    * painter of this level's ground is handed its item with the state's own `field.bounds` on it, and nothing
    * else of the item is changed. What it then lays is read back from the DRAWN picture alone. After `world`.
+   * SINCE R106 (the scene's ground item carries its bounds: src/scenes/level/model.ts, on trial/t41) the scene
+   * does this itself, so `deck(false)` is the stand-in the other way round: the item is handed on WITHOUT its
+   * bounds, and the painter lays the field's floor, as the Bridge was laid before R106.
    */
-  deck(): { ground: boolean; bounds: Bounds } {
+  deck(on = true): { ground: boolean; bounds: Bounds } {
     const level = levelId(need().state.meta.level);
     const land = level.split('.')[0] ?? '';
     const game = lookFor('ground', land, '');
-    if (game !== null) paint(packOf(level), 'ground', land, ANY, (item, sink) => game({ ...item, bounds: need().state.field.bounds } as WorldItem, sink));
+    if (game !== null) paint(packOf(level), 'ground', land, ANY, (item, sink) => game({ ...item, bounds: on ? need().state.field.bounds : undefined } as WorldItem, sink));
     return { ground: game !== null, bounds: { ...ground() } };
   },
   /**

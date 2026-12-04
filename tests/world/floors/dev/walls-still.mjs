@@ -75,6 +75,10 @@ const thingsAsked = Boolean(a.things);
 //   --packed         the packs under out/ are those an earlier run of this script made on this tree: none is made
 //                    anew (so that two runs may stand side by side; a first run without it comes before).
 const packed = Boolean(a.packed);
+//   --field          the ground's item is handed to the game's painter WITHOUT its bounds: the field's floor on a
+//                    Bridge, as it was laid before R106 (since R106 the scene hands the bounds itself: the deck shows).
+const fieldAsked = Boolean(a.field);
+if (fieldAsked && Boolean(a.deck)) { console.error('walls still: --field is ridden without --deck'); process.exit(1); }
 const feet = Boolean(a.feet);
 const earth = typeof a.earth === 'string' ? Number(a.earth) : null;
 const quiet = Boolean(a.quiet);
@@ -172,6 +176,10 @@ try {
       const laid = await page.evaluate(() => window.wallsDev.deck());
       if (!laid.ground) { failed = true; console.error(`walls still: ${name}: no painter of the ground stands for the deck`); }
     }
+    if (fieldAsked) {
+      const laid = await page.evaluate(() => window.wallsDev.deck(false));
+      if (!laid.ground) { failed = true; console.error(`walls still: ${name}: no painter of the ground stands for the field's floor`); }
+    }
     if (feet) await page.evaluate(() => window.wallsDev.wallOrder('under'));
     if (earth !== null) {
       const grey = Math.round(earth * 255);
@@ -233,7 +241,7 @@ try {
     await context.close();
   }
   const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/walls-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed}${right ? ' --corner right' : ''}${gate ? ' --gate' : ''}${lower ? ' --lower' : ''}${side ? ' --side' : ''}${bridge ? ` --bridge --along ${along}` : ''}${deck ? ' --deck' : ''}${a['own-view'] ? ' --own-view' : ''}${wait ? ` --wait ${wait}` : ''}${thingsAsked ? ' --things' : ''}${feet ? ' --feet' : ''}${earth !== null ? ` --earth ${earth}` : ''}${quiet ? ' --quiet' : ''}${packed ? ' --packed' : ''}`, feet, earth, quiet, earthPatches, tree, browser: version, drawing, stills: facts }, null, 2));
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/walls-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed}${right ? ' --corner right' : ''}${gate ? ' --gate' : ''}${lower ? ' --lower' : ''}${side ? ' --side' : ''}${bridge ? ` --bridge --along ${along}` : ''}${deck ? ' --deck' : ''}${a['own-view'] ? ' --own-view' : ''}${wait ? ` --wait ${wait}` : ''}${thingsAsked ? ' --things' : ''}${feet ? ' --feet' : ''}${earth !== null ? ` --earth ${earth}` : ''}${quiet ? ' --quiet' : ''}${packed ? ' --packed' : ''}${fieldAsked ? ' --field' : ''}`, field: fieldAsked, feet, earth, quiet, earthPatches, tree, browser: version, drawing, stills: facts }, null, 2));
   console.log(`walls still: ${version}, ${drawing}; the tree ${tree}`);
 } catch (e) {
   failed = true;
