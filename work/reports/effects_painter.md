@@ -42,7 +42,15 @@ Start 2:32 AM MT, Dec 3; 1,715 working minutes at this writing. Takes: 20 made, 
 - THE CENSER'S TWO FAULTS OF FX 27 (a curl across a mark's border is cut in two; inside a large mark the smoke is nearly unseen): NO FAULT OF THE BUILD, RULED (BUILD-49, FX 27 (a) (b)): they are the price of the 40 percent rule and are named so on the sheets from now on; not mine to cure.
 - THE CENSER AT 0.55 OUTSIDE A MARK: RULED (BUILD-47 1), base and evolved; built only in the one trial with R87 and R88; until then the cap of 0.35 stands and nothing of mine moved. The Cathedral of Dawn's smoke keeps the cap.
 
-### (g) NOT DONE
+### (g) The runs, MEASURED (written 7:49 AM MT)
+
+- QUICK LIST on a23744a7e6e0f4de6b01a8feac8b3642c2b2c7b7 (this branch with main 878347f4bb55fb5a94ddf38b8c92cb2437a6e703 merged, the walls' landing), alone: `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts tests/tools/marks.test.ts` 17 files, 324 passed, 1 expected fail, 0 failed; `npx tsc --noEmit` 0; `npm run -s marks` PASS, 0 faults.
+- WHOLE RUN on a23744a7, ALONE (nothing beside it on my machine), in a thrown-away worktree with a node_modules of its own, `npm run art` first, nothing of `public/assets/` committed, 7:21 to 7:48 AM MT: `npm test` exit 1: 881 files, 880 passed, 1 failed; 13,292 tests: 13,222 passed, 1 failed, 6 expected fail, 51 skipped, 12 todo; plan-values --check and tsc clean; `npm run build` exit 0; `npm run -s marks` exit 0. THE ONE RED is `tests/doorways/picture-memory.test.ts` M12.8 (the ledger file is not current once the art has run on a painter's tree: `pipeline/PICTURE-MEMORY.tsv` is the sheets' painter's and the lead's, made anew at a landing; the same red as in every whole run of mine since FX 13). No time-limit red.
+- A RUN THROWN AWAY, both times named: a whole run on 3d48c7cf (the union with main 94be93b7) begun 7:07 AM MT was stopped at 7:21 AM MT, unfinished, on the lead's mail of 7:17 AM (main moved to 878347f4; a hand-in is run on a union with that main).
+- THE BOX stands in the bodies' hand-in 49205ac38ab830155be6069e5f7b722fb0bbe029 (STATED by its builder, 7:17 AM MT; listed for t39 as BODY TINT); THE WORD on `agent/scene-burst-word` 4aae5bb7359e96c34e2e9517bf01a3d918c260ce (STATED by the scene's builder, 7:40 AM MT by its clock; not handed in yet).
+- THE RIDES MOVED with that main (the stored and the judged rides were made anew): the ticks of my first stills and the ticks I named to the capture agent at 7:10 AM MT are stale and are searched anew.
+
+### (h) NOT DONE
 
 - The sheet of the burst with R84 beside FX5-6 (in work); the film's ride and ticks for the capture agent (BUILD-49 (2)); the stills of the built trial (BUILD-47 1); `dimInMark` on my eight looks (R88, after the contract's and the scene's revs); O811's other windows; the crowd on the smoke and a missile on the judged rides.
 
