@@ -123,6 +123,14 @@ export interface DrawItem {
   /** kind ground: a lord's locked ring as it is drawn (src/contracts/world.ts, WorldItem.lordRing). */
   lordRing: { x: number; y: number; r: number } | undefined;
   /**
+   * kind enemy: which picture of its body's Bestiary entry the body is drawn as (src/contracts/world.ts,
+   * WorldItem.picture; OWED O722): undefined = the first (FIRST_PICTURE). A regular on a level of the tougher
+   * tier: the further one (FURTHER_PICTURE). A lord: the fight's phase from the second on. The stand-ins
+   * read it not at all (the lead's order of Dec 3, 2026, 8:33 PM MT: "the page draws the first picture
+   * until a painter has a further one (no stand-in tint of your own for it)").
+   */
+  picture: number | undefined;
+  /**
    * kind enemy, the scene's own (no field of src/contracts/world.ts; a painter reads `state`, `stateSince`
    * and `until`): the wind-up a stand-in shows by code. `wind` runs from 0 to -1 through a tell (drawn back,
    * `windShare`) and from 1 to 0 through a strike (let go); 0 at every other time and on every other kind.
@@ -148,11 +156,27 @@ export interface DrawItem {
   cut: readonly CutPiece[] | undefined;
 }
 
+/**
+ * The place of a body's picture inside its Bestiary entry, as src/contracts/world.ts counts it (WorldItem.picture:
+ * "1 is the base picture, 2 the first of the further pictures as that column lists them"; game-plan/
+ * GAME-PLAN-catalogue.md l.218): the first, which an item with no `picture` is, and the one after it, a
+ * regular's of the tougher tier and a boss's in its stronger form. An order of the contract, no number of the game.
+ */
+export const FIRST_PICTURE = 1;
+export const FURTHER_PICTURE = FIRST_PICTURE + 1;
+/**
+ * The level of a land from which its regulars are of the tougher tier (game-plan/BALANCE.md l.958, the
+ * setting `tier2_from_level`; the rules read the same setting, src/sim/enemies/reads.ts).
+ */
+export function tougherFromLevel(): number {
+  return settingNumber('tier2_from_level');
+}
+
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
-    state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined,
+    state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, picture: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined,
   };
 }

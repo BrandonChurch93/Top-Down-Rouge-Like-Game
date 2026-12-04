@@ -12,7 +12,7 @@ import type { AnyShape, BossFight, Enemy, EnemyForm, Hazard, Shape, SimEvent, So
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
-  STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE,
+  STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, facingHoldS, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
@@ -265,6 +265,8 @@ export class SceneModel {
   private landCode = '';
   /** Whether the run's level is one from which the land's named elites are veterans (veteranBit). */
   private veterans = false;
+  /** The level is one of the tougher tier of its land's regulars (kinds.ts, tougherFromLevel). */
+  private tougher = false;
 
   private readonly life = {
     flash: ticksOf(hitFlashS()),
@@ -884,6 +886,7 @@ export class SceneModel {
       const ref = parseLevelId(id);
       this.landCode = landCodeOf(ref.land);
       this.veterans = ref.level >= veteranFromLevel();
+      this.tougher = ref.level >= tougherFromLevel();
       this.landId = id;
     }
     return this.landCode;
@@ -918,6 +921,30 @@ export class SceneModel {
     return this.veterans && form === 'namedElite' ? FLAG.veteran : 0;
   }
 
+  /**
+   * The picture of a body inside its Bestiary entry (src/contracts/world.ts, WorldItem.picture; OWED O722):
+   * undefined = the first.
+   *  - A regular on a level of its land from the setting `tier2_from_level` on (game-plan/BALANCE.md l.958;
+   *    the rules give the tier by the level's number alone, src/sim/enemies/reads.ts): the further picture.
+   *    PICK (src/contracts/world.ts says "a regular" and names no other body; the plan's line of the
+   *    tougher forms, game-plan/GAME-PLAN-systems.md l.521, names no form either): the form `regular`
+   *    alone; an elite, a named elite, a giant, a helper, an event's body, a child and a part say nothing.
+   *    To undo: one more form in the test of this line.
+   *  - A lord's body (the fight's own, the fight's role the lord's): the fight's phase from the second on
+   *    (BossFight.phase; absent = the first).
+   * NOT DONE: a boss that is no lord in its stronger form (BossFight.stronger, the contract's key, which
+   * is not on main yet).
+   */
+  private pictureOf(state: State, form: string, id: number, fight: BossFight | null): number | undefined {
+    this.landOf(state);
+    if (form === 'regular') return this.tougher ? FURTHER_PICTURE : undefined;
+    if (fight && fight.enemyId === id && fight.role === LORD_ROLE) {
+      const phase = fight.phase;
+      return phase !== undefined && phase > FIRST_PICTURE ? phase : undefined;
+    }
+    return undefined;
+  }
+
   private item(kind: ItemKind, id: number, x: number, y: number, size: number): DrawItem {
     let it = this.pool[this.used];
     if (!it) {
@@ -927,7 +954,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false;
     this.out.push(it);
     return it;
@@ -1188,6 +1215,7 @@ export class SceneModel {
       it.facing = g.facing;
       it.angle = Math.atan2(g.dy, g.dx);
       it.flags = FLAG.leaving | this.veteranBit(state, g.form);
+      it.picture = this.pictureOf(state, g.form, g.id, fight);
     }
 
     // The bodies that died: each at the place it died, for a painter alone (bodies.ts).
@@ -1206,6 +1234,7 @@ export class SceneModel {
       it.hitAt = d.hitAt;
       it.deadAt = d.at;
       it.flags |= this.veteranBit(state, d.form);
+      it.picture = this.pictureOf(state, d.form, d.id, fight);
       const flashed = this.flashAt.get(d.id);
       if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
     }
@@ -1247,6 +1276,7 @@ export class SceneModel {
       if (e.carriesGold) it.flags |= FLAG.carriesGold;
       if (fight && fight.open && fight.enemyId === e.id) it.flags |= FLAG.open;
       it.flags |= this.veteranBit(state, e.form);
+      it.picture = this.pictureOf(state, e.form, e.id, fight);
       // What it does now (kit/REQUESTS.md R7, R19): the fight's pose for a body of the fight, else its own act.
       const act = e.act;
       if (act) {
