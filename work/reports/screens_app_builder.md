@@ -2,7 +2,7 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
-## Rev F and rev G: the lost drawing context saves, pauses and waits for a fresh press; the top strip by the kind of bar (ruling C); the bar's notches read the fight's phases; G3's O500 under it; main 5c18b0b9 (T35) merged under all. Dec 3, 2026, 8:21 PM MT
+## Rev F and rev G: the lost drawing context saves, pauses and waits for a fresh press; the top strip by the kind of bar (ruling C); the bar's notches read the fight's phases; G3's O500 under it; main 5c18b0b9 (T35) merged under all. Dec 3, 2026, 8:20 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is 18f3aa6b586e084fe0697dc3c4896e677479b53b: rev F 754f1c1b4b258273d527b67c66ccff9682c96814, rev G 6130aeb1cb20c1e84a2020ef5c212f9b6cecbdaf and 2d582376 on it, G3's O500 (agent/screens-3 2e96139e8dca480a976f5322e5fe9a2458b6b71c, tests and its reader only) merged over them (f0871a3e), and the landed main 5c18b0b92c7f2d0eab94899b14de5982662097f3 (T35) merged over that. Rev E 45b4e7a3 (in trial t36) is under it. The tip adds this section alone. READ at 8:10 PM MT: origin/main is 7a5b39ce, one commit over 5c18b0b9 that changes `kit/` (3 files) and `work/` (29) and no code; the lead named 5c18b0b9 and that is the one merged.
 
@@ -71,7 +71,7 @@ THE TABLE, MEASURED (a scratch walk of the carried layouts through `pinnedRect` 
 - The riders and the capture pass no kind yet (theirs; told by mail with this rev).
 - Standing, unchanged: the ending and credits finale on no road; a saved Victory shown again from its receipt; `fresh` for a mount; the read-only page's mount road not measured; O832 (the wait for the card `finish` has no test under Node); O833; the pan bar; the clipboard; Controls group at the next opening; the banner's reason line on other menus; `button.disabled` out of `PAINTED_DEAD` when WORLD 12 is on main; `LINE_HEIGHT`; two real tabs (owed before Play review 2); Resume and Abandon; Import's paste box; remapped keys not saved; Defeat's dash contrast; scroll gaps; pad default; `Item.shade`; Bestiary's empty pane; the first frame's loading look; the seven readers of `stage === 'fight'` wait for L1; a Runner's escape bar has no composed layout.
 
-## The thinning sheet (the lead's ruling D of 5:46 PM MT): NOT A REV, a sheet for the manager's and Brandon's eye. Dec 3, 2026, 8:21 PM MT
+## The thinning sheet (the lead's ruling D of 5:46 PM MT): NOT A REV, a sheet for the manager's and Brandon's eye. Dec 3, 2026, 8:20 PM MT
 
 Four pictures, one a window, mailed to the lead with this section (they are not in the repo: `out/` is ignored, and no folder of mine is a place for a sheet; the two scratch tools that make them, `thin-sheet.mjs` and `thin-sheet.py`, are not committed either). Nothing is built for it.
 
