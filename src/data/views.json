@@ -10670,12 +10670,20 @@
   },
   "picks": {
     "order": [
-      "elite_boar_raider_weapon_hand"
+      "elite_boar_raider_weapon_hand",
+      "enemy_turn_hold_s"
     ],
     "values": {
       "elite_boar_raider_weapon_hand": {
         "source": "PICK: the hand that holds the weapon when the elite Boar Raider faces the picture's right (the lead's order of Dec 3, 2026, 6:14 AM MT; the word is his pick, the name is the data agent's). Source: the bodies' painter's eye on EN27, Dec 3, 2026; not measured; the manager's BUILD-26 point 7. The keys are mirrored by code with the facing, so the second fan of the Raking Pair turns to the far side from this hand, turned over with the facing.",
         "value": "right"
+      },
+      "enemy_turn_hold_s": {
+        "number": 0.1,
+        "planValueOf": "facing_flip_s",
+        "source": "PICK: how long an enemy's body holds its turn before it is laid mirrored. The plan gives no number for an enemy's turn; the scene's agent picked the plan's own value of facing_flip_s for it (src/scenes/level/bodies.ts), and that value stays the enemy's when the row of pipeline/OVERRIDES.tsv puts the rider's to nothing, since Brandon's words of Dec 3, 2026, 10:45 PM MT speak of the knight alone (the lead's ruling of Dec 3, 2026, 11:20 PM MT; laid here by the lead's order of 11:39 PM MT). The number is not typed: it is read from the plan's line of facing_flip_s as it stood before that row. The name is the scene's.",
+        "unit": "s",
+        "value": "0.10"
       }
     }
   },
