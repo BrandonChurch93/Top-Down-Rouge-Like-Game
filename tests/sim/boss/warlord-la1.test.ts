@@ -327,6 +327,29 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
   });
 });
 
+describe('Strike the Standard on a share the plan does not hold (the lead\'s order of Dec 4, 2026, 2:02 PM MT)', () => {
+  it.each<[string, (share: number) => number]>([
+    ['0', () => 0],
+    ['under 0', (share) => -share],
+    ['no number (NaN)', () => Number.NaN],
+  ])('warchief.standard_topple_share of %s: no body of no health enters the field; the standard is no target, through a whole loop', (_name, of) => {
+    const f = chief();
+    renamed(f, 'warchief.standard_topple_share', of(n(f, 'warchief.standard_topple_share')));
+    let planted = 0;
+    while (own(f).loop < 1) {
+      tick(f);
+      if (own(f).planted) planted += 1;
+      for (const e of f.state.enemies) expect(e.maxHp > 0, `tick ${f.state.clock.tick}: a body of ${e.maxHp} health`).toBe(true);
+      expect(own(f).standard).toBe(-1);
+      expect(own(f).toppled).toBe(false);
+    }
+    // The banner itself was planted as the kit plants it: the role's loop goes on with no bar.
+    expect(planted).toBeGreaterThan(0);
+    expect(own(f).standardCaught).toBe(0);
+    expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+  });
+});
+
 describe('Strike the Standard, Happens (LA1 l.149)', () => {
   /** The Reave's tell with the Warlord a way off its standard, and the hit that topples the standard. */
   function toppled(f: F) {
