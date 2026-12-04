@@ -2,6 +2,106 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## O500: THE KIT'S COUNT BY THE NEW RULE, 26 NAMES BEFORE, 5 LEFT (Dec 3, 2026, 7:11 PM MT)
+
+The lead's order of 6:48 PM MT and its yes of 6:50 PM MT. Test and reader only: no layout, no register, no
+picture, no line of src/ touched. Commits on agent/screens-3: 45a1470a6 (the red), 15643a0b9 (the reader),
+4ee529dd2 (the merge of the screens' rev E 45b4e7a35; the sha handed to the screens' agent).
+
+THE COUNT TODAY WAS NOT 25 (said to the lead at 6:49 PM MT before anything was built): 26 names, the 26th
+cap.trigger. MEASURED on 4ee529dd2, main's register, and the same on WORLD 14's (KIT 14's) register:
+141,924 elements name a part.
+
+| | names | what |
+|---|---|---|
+| THE OLD RULE (a row of `parts`; for a state, a part named under the row's `states`) | 26 | 5 parts with no row (1,874 elements), 21 states with no part named |
+| THE NEW RULE (O500) | 5 | 1,772 elements, each listed below with the reader's reason |
+
+THE NAMES LEFT (each stays counted, as ordered: "What fails (1) or (2) stays counted and is listed by name"):
+
+| name | elements | fails | why, and the px (drawn3) |
+|---|---|---|---|
+| slot, filled | 901 | (2) | `no_look`: the styles give `filled` no filter and no effect; the painter lays the plain part; 0 px of 93,636 change |
+| button.disabled, disabled | 783 | (2) | `painted_as`: the row says the picture IS the disabled plate; the painter lays no look on it (paint.ts `look`); 0 px of 143,916 change |
+| button.tool.spent, disabled | 48 | (2) | `painted_as`: the by_code row says the same; the drawer by code lays no look; 0 px of 153,174 change. NEW BY NAME: the old count read no state of a part with no row. The part itself is drawn by code (33,363 px) |
+| button.disabled.run970, disabled | 24 | (2) | `painted_as`, as button.disabled; 0 px of 324,864 change |
+| cap.trigger | 16 | (1) | `no_row`: no row of `parts`, none of `by_code`, no drawer; 0 px painted. The screens' own to settle (its 8 not-approved remap layouts), the lead's line of 6:50 PM MT, sent to the screens' agent at 6:53 PM MT |
+
+THE 22 THAT COUNT AS DRAWN NOW, each seen by the painter's draw calls (the test) and by pixels (the tool):
+bar.fill.red, bar.fill.cyan, bar.fill.gold, button.tool.spent by code (15,756, 23,760, 19,176 and 33,363 px
+painted in the first box a layout gives each); and 18 states by a look: button.iconbox.pause dimmed (5,495 px
+changed), key.square empty (1,833), path.dash ahead (220), plate.row selected (43,856), button.dock locked
+(23,857), slot ready (10,816), plaque.land selected (41,118), card.frame.default selected (67,887),
+button.small.gold armed (15,259), field.text error (37,963), panel.gold disabled (175,995), plate.row disabled
+(27,328), button.small.gold selected (38,623), cap.round listening (4,024), card.frame.default held (215,733),
+key.square listening (3,805), card.frame.gold selected (46,372), button.iron locked (23,787).
+
+WHAT IS BUILT
+- `tests/ui/fit/drawn.ts`, THE READER: of a part in a state in a box, how the painter draws it, from what the
+  painter reads (`lay`, `rowOf`, `codeOf`, `rampBands`, `dashesOf`, `stateLook`, PAINTED_DEAD), in the painter's
+  order. (1) a part with no row is drawn by code where `by_code` holds a row of a kind with a drawer (ramp,
+  dashed, glyph) and the drawer has paint for the box. (2) a styles' own state is drawn where the painter lays
+  a look that is not the plain part: a matrix that moves a colour, or a glow with alpha that lies beside the
+  part's picture (a blur or a step aside). Each no has a reason (the file's head lists them).
+- `tests/ui/kit_lacking.test.ts`: three tests. The count by both rules, always printed in two lines with the
+  names left (the tables with PRINT_LACKING=1); still a report, no red on a count. Then the reader HELD TO THE
+  PAINTER: for each of the 5 parts with no row, and each of the 21 states and the one state of a by_code part,
+  a carried file that names it is composed as the app composes it and laid by src/ui/paint.ts in node (a list
+  moved a window's height at a time where the part lies under its foot: cap.trigger does in all 8 files), and
+  the draw calls are read: for (1) the fills and strokes with ink on the drawing the painter names with the
+  part; for (2) the holders and glow copies the painter lays for the state, less those it lays for the same
+  file with that state taken off. The reader's yes must be the painter's yes, and its no the painter's no.
+- `tests/ui/stills/drawn3.mjs` with `drawn3.entry.ts`, THE PIXELS (a look tool, not a test: node has no canvas
+  and the repo no decoder): the committed kit's own pictures in a browser, each name laid alone by the painter,
+  the canvas read; a part against the empty canvas, a state against the same part plain. Ends with 1 where the
+  reader and the pixels disagree.
+- `tests/ui/fit/patience.ts`: three rows (984, 594, 1,457 ms, the greatest of three runs with two and three
+  busy loops beside them, 7:02 to 7:03 PM MT); the typed 120_000 of this test is gone.
+
+RED FIRST (MEASURED 6:59 PM MT, commit 45a1470a6: the test with the new rule and a reader that says nothing is
+drawn): 3 failed of 3. "bar.fill.cyan in banish_confirm/banish_carried_computer.json: the painter lays 5 fills
+and strokes with ink on a drawing named bar.fill.cyan; the reader says no_reader"; "button.iconbox.pause |
+dimmed in banish_confirm/banish_carried_computer.json: the painter lays 1 things for the state that it does not
+lay for the plain part; the reader says no_reader".
+RED CONTROLS on the finished reader (MEASURED 7:01 PM MT, each a one-line change, none committed): the reader
+made to call cap.trigger drawn by code: red ("the painter lays 0 fills and strokes with ink"); made to call
+slot filled drawn: red ("the painter lays 0 things for the state"); made to forget that a matrix moves a
+colour: red (button.iconbox.pause dimmed, "the painter lays 1 things"). One control stays green and is said
+here: with the row's `painted_as` unread the count does not move, because compose.ts PAINTED_DEAD names the
+same two plates.
+
+MEASURED
+- On 4ee529dd2 with main's register, 7:04:16 to 7:07:23 PM MT, niced: tsc --noEmit no output; the quick list
+  150 files passed, 0 failed; 1,709 tests: 1,707 passed, 2 skipped; build 0 (3,425 files, 94,835,502 bytes);
+  hostcheck PASS. kit_lacking 3 of 3. drawn3: 27 looked at, the reader and the pixels disagree on 0, page
+  faults 0, pictures not loaded 0.
+- On a scratch never pushed, 4ee529dd2 with public/assets/ui/kit of the sheets' painter's newest (origin/
+  agent/world-sheets 44d7963da; the same kit folder as 97f43fcb9, WORLD 14 with KIT 14), 7:07 PM MT on:
+  kit_lacking 3 of 3 with the same two lines (26 before, the same 5 left); drawn3 the same 27 lines to the
+  px, disagree 0. tests/ui there, 7:08:14 to 7:10:05 PM MT, niced: 103 files passed, 0
+  failed; 1,167 tests: 1,165 passed, 2 skipped.
+- NOT RUN: a whole `npm test`.
+
+STATED, NOT MEASURED
+- The px are counted in the first box a carried layout gives each name, on the wide window's pt, alone on a
+  dark canvas with 96 px of room: not on each of the 141,924 elements, and not on a composed screen. The test
+  reads draw calls on one carried file a name; the count itself asks the reader of every element in its own box.
+- MY READING of "the styles name that state for that part": the styles' states are one list for every part
+  (src/data/ui/styles.json `states` names no part). Which part bears a state is the layout's to say; whether
+  the part takes the look is the painter's (`painted_as`, PAINTED_DEAD, a picture of its own).
+- A bar's fill with no box of its own (659 elements: bar.fill.cyan 647, bar.fill.red 12) lies in its track's
+  well: the count asks the reader of it in a box of one unit, which says only that it has a box.
+
+PICKS: none.
+
+QUESTIONS, each with my pick
+1. The three `painted_as` names (855 elements) fail (2) by the letter: no px changes against the plain part,
+   because the plain part IS the state's picture (the register says so on the row). MY PICK: they stay counted
+   and listed, as ordered, until the lead says a row's `painted_as` counts as the state's picture; then it is
+   one line of the reader and the count is 2.
+2. slot, filled (901): the styles name the state and give it nothing to draw. MY PICK: stays counted; whether
+   a filled slot should look other than an empty one is the record's and the manager's, not the count's.
+
 ## KIT 14'S REGISTER: GREEN ON THE SCREENS' REV D2; D2 MERGED (Dec 3, 2026, 6:21 PM MT)
 
 No file of mine changed; no rev. The lead's ask of 6:12 PM MT (one measure by 6:35 PM), answered at 6:14 PM MT to
