@@ -3,7 +3,7 @@
 // withdrawal and the return of the elites. It never imports the enemies' folder: it calls
 // ctx.modules.enemies.spawn and reads bodies by their data ids.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { addHazard, enemyById, firstHit, insideBounds, solidsOf, solidsReach, stopsFlier, stopsGround } from '../contract/index';
+import { addHazard, enemyById, firstHit, insideBounds, shapeBox, solidsOf, solidsReach, stopsFlier, stopsGround } from '../contract/index';
 import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject, LevelData, State, Vec } from '../contract/index';
 import { baseHp, bodyRadius, budgetAt, eliteSlots, goldLessonLevel, goldRunner, goldTimesS, hpGrowth, inClearWindow, liveShares, minutePlan, mixOf, owedCounts, owedSlot, quietAt, taughtBodies } from './plan-of-level';
 import type { LiveNow, MinutePlan, WaveBody } from './plan-of-level';
@@ -622,7 +622,10 @@ function markEvent(state: State, ctx: Ctx, p: Pending): void {
     // The lane ends at a wall: its middle line is cut to the walls' rectangle drawn in by the lane's half
     // width, so that the whole capsule, round ends and all, lies inside (a capsule has no centre the
     // contract's clip could cut it from: clip.ts, clipCentre).
-    mark('Stampede lane', walled ? laneInside(state, lane) ?? lane : lane, { dir: p.angle });
+    const laid = walled ? laneInside(state, lane) ?? lane : lane;
+    // The stampede's mark, as the Crow Sweep's band carries it (the lead's ruling of 9:37 PM MT, Dec 3: "the
+    // edge chevron reads mark.kind stampede"): the lane's own rectangle as it is laid, end to end and as wide.
+    mark('Stampede lane', laid, { dir: p.angle }).mark = { kind: 'stampede', shape: shapeBox(laid.x0, laid.y0, laid.x1, laid.y1, laid.r), from: state.clock.tick };
   } else if (p.kind === 'ring' && walled) {
     // The born arcs, as deep as the ring's ranks (ringAtWalls).
     ringAtWalls(state, ctx, p);
