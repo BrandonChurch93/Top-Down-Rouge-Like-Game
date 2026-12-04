@@ -217,6 +217,17 @@ export class SceneModel {
    */
   private readonly shapesSeen = new Map<number, SeenShape>();
   private readonly shapeKept = ticksOf(SHAPE_KEPT_S);
+  /**
+   * How many ticks a shape that left the rules' list is listed on: the scene's short time (SHAPE_KEPT_S); a
+   * mutation line's circle of one tick, a burst's life less its own tick, so that it is listed on the very
+   * ticks the burst of a death of its tick is (kit/REQUESTS.md R91, the lead's ruling of Dec 4, 2026, 7:51 AM
+   * MT, the effects' painter's ask: "the blight's stain on the floor lasts as long as the splash on the dying
+   * body"). Counted in the rules' ticks as every kept shape is: where the world stands at a gate the burst's
+   * life runs on by the gate's ticks (stoodFor) and the kept shape's does not.
+   */
+  private keptAfter(it: DrawItem): number {
+    return isLineFlash(it) ? this.life.burst - 1 : this.shapeKept;
+  }
   /** The hazards seen live: one that turns live is new to it. */
   private readonly hazardLive = new Set<number>();
 
@@ -616,7 +627,7 @@ export class SceneModel {
       }
       seen.tick = now;
     }
-    for (const [id, seen] of this.shapesSeen) if (seen.tick > now || now - seen.tick > this.shapeKept) this.shapesSeen.delete(id);
+    for (const [id, seen] of this.shapesSeen) if (seen.tick > now || now - seen.tick > this.keptAfter(seen.item)) this.shapesSeen.delete(id);
 
     // Where each hazard's tell began: the tick it was first seen. One that left is forgotten.
     const hazards = state.hazards;
@@ -1971,6 +1982,15 @@ function blowAngle(state: State, x: number, y: number): number {
 
 const NO_SOLIDS: readonly Solid[] = [];
 const NO_SHAPES: readonly WeaponShape[] = [];
+
+/**
+ * True for the item of a mutation line's circle that the rules list for one tick alone (R91): the Blight's
+ * spread and puff, and each other line's circle of one tick (src/sim/weapons/mutation.ts lays them
+ * `from: m.now, until: m.now`).
+ */
+function isLineFlash(it: DrawItem): boolean {
+  return it.shape === 'circle' && it.until !== undefined && it.until === it.stateSince && isMutationLine(it.look);
+}
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape { tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem }

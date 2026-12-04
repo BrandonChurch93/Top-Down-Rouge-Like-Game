@@ -603,6 +603,8 @@ export const WEAPON_SHAPE_PHASES = ['tell', 'armed', 'live'] as const satisfies 
  * PICK (kit/REQUESTS.md R24, "kept a short named time after `until`", names no length, and no setting of
  * the plan does): 0.1 s, the life of the scene's own trace of a hit, which stood for a weapon's swing until
  * the shapes came. A number of the scene's drawing, not of the game: no rule reads it.
+ * One sort of shape is listed longer (kit/REQUESTS.md R91; model.ts, keptAfter): a mutation line's circle of
+ * one tick, on the very ticks a burst born on its tick is (standin-style.ts, LIFE_S.burst).
  */
 export const SHAPE_KEPT_S = 0.1;
 
