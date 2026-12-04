@@ -1,5 +1,74 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## JUDGED T38: the nine views of groups A and B (18 to 27 of 70), written Dec 4, 2026, 12:18 AM MT (sandbox clock, TZ=America/Boise date)
+
+Orders: the lead's mails of 10:42 PM MT ("YES: A and B as JUDGED T38, 9 views, 18 to 27, after PLAYPROOF 5"; the fusion; "SEVERAL: three where a ride holds three at once; if none of the rides holds three, two, with the count said in the views line as a limit") and 11:13 PM MT (the fusion's measure goes to the manager, "Build nothing on it before the word"; arsenal "stays on the rider none with two evolved and the limit said in its row"; "Say in the row that the kit's word is several (kit/02-SUBJECT.md l.151) and that the ride shows two").
+
+### A CORRECTION to the PLAYPROOF 5 block below (the lead's question of 11:13 PM MT)
+"Beside the lead's trial t37" and "the lead's trial t37 riding on the same machine" were an ASSUMPTION of mine, never measured, and wrong. MEASURED 11:15 PM MT (hostname, nproc, ps): this machine is my own, 4 cores, no process on it but mine. What rode beside my whole run of 10:36 PM was only my own rides for the judged list (niced 19); the gate of 9:59 PM had my four replays of the judged rides beside it and no trial; the frames legs and the gate's pair of 11:03 to 11:08 PM rode alone. The two first-second Pauses of `--frames 1` on the tree with the cure were therefore laid on a software card alone. The report held the wrong word in one place (the gate of 9:59 PM, "the lead's trial t37 from 10:26 PM"); it is mended in the block below and marked "(mended)". My mail of 11:10 PM held it too and was taken back by my mail of 11:16 PM.
+
+### What JUDGED T38 holds, a line a thing
+1. tools/judged.mjs, PLAN: group A, three screens at the first moment the plan's list gives each (`screen:stable` for rider still 2, `screen:world_map` and `screen:store` for screens-menus still 2 and 4); group B, six rules: rider still 3 `mutationFinalStage` and clip `mutationRising`; arsenal still 1 `evolvedInCrowd`, still 3 `pickupsAndStatuses`, clip `firstWeaponEvolves`; screens-run clip `chestIntoEvolution`. Each of the three units has a clip length now (20 s). `askOf(unit, hz)` gives a unit's rules its clip's length in steps.
+2. tools/lib/judged-find.mjs: the six rules. A rule of a clip takes the clip's length in steps and lays its moment in the clip's middle (`clipAround`); `firstWeaponEvolves` gives the clip's length too (`lengthSteps`); `evolvedInCrowd` gives `limit` when the ride holds fewer than three evolved weapons at once (`SEVERAL`, `SEVERAL_LEAST`, `SEVERAL_SAID`) and refuses a ride that holds fewer than two.
+3. tools/lib/judged-ride.mjs: `factsOf` gives four more facts of a state (the mount's mutation by element and stage, the elements at the last stage, the pickups lying in the view, the enemies in the view whose body shows a status); `traceMeasures(rules)` reads a mutation's last stage from the data's view `mutation_final_stage`, so that "its third stage" is no typed number; `traceOf` takes the measures.
+4. tools/judged.mjs, the setter and `--check`: a clip's length is the rule's where the rule finds one, the plan's else; `limit` is written into the view, taken off when a later ride has none, and `--check` holds the clip's length and the limit against the replay.
+5. tools/lib/judged-list.mjs: a row says the view's limit after the table's own words (and after the end, where both stand), as it says a ride's end.
+6. config/showcase.json (`units.<id>.views`, `viewsNote`) and judged/ (README and the four rides), written by `node tools/judged.mjs --set all`; the `waitsOn` of the three views of these units that still wait, by hand.
+7. Tests: tests/capture/judged-find.test.ts (12 new: each rule on made-up traces, what each refuses), judged-set.test.ts (the plan against the config; the new facts; the measure read from the data; a found clip length; the limit written and taken off), judged-list.test.ts (the limit in a row).
+
+### The nine views as set (MEASURED, Dec 3, 11:21 to 11:31 PM MT, `node tools/judged.mjs --set all`, exit 0, PASS 6 units from 4 rides; LA1.1, rider none, seed 20261202 in every window; data set 6bdb4e7aedb4)
+| View | Window | Second (step) | What stands there, by its rule |
+| --- | --- | --- | --- |
+| rider still 2 | iPad | no ride | the screen stable/stall_save_a |
+| screens-menus still 2 | upright phone | no ride | the screen world_map/realm_save_a |
+| screens-menus still 4 | sideways phone | no ride | the screen store/tab_weapons |
+| rider still 3 | upright phone | 646.233 (38,774) | 113 enemies in the view, the most while a mutation stands at its last stage (Steel, Holy) |
+| rider clip | wide | 550.95 (33,057), 20 s | the mutation Holy rises to its last stage at step 33,656, in the middle of the clip (stage 1 at step 513, stage 2 at 6,820) |
+| arsenal still 1 | wide | 698.383 (41,903) | 117 enemies in the view while the knight holds 2 evolved weapons (knight_lance, censer). A LIMIT, said in the row: the kit's word is several (kit/02-SUBJECT.md l.151) and this ride shows 2 at once, never 3 |
+| arsenal still 3 | iPad | 646.233 (38,774) | 2 pickups in the view, the most beside a status, and 12 enemies that show a status |
+| arsenal clip | wide | 18.733 (1,124), 562.2 s | censer from the step the knight first holds it (rank 1) to its evolved form (step 33,656) and 20 s on |
+| screens-run clip | wide | 550.417 (33,025), 20 s | chest 2 of 4 (steps 33,593 to 33,655) opens into the evolved form of censer, in the middle of the clip |
+
+- The 15 views set before were found again where they stood (the setter's own words for each unit; the rides end as T36's: wide 44,946, ipad 44,970, phoneUpright 44,399, phoneSideways 44,741, all Clear, the screen Victory). MEASURED Dec 4, 12:20 AM MT on the wide ride: its start, inputs, step count and end are equal to the file before; its checkpoints' hashes are new, because the state that is hashed holds the file's buildCommit (src/sim/contract/state.ts l.92; 3e2a662d before, 181b2a8c now), and both files replay equal at 112 of 112 checkpoints on this tree (`node tools/replay.mjs`). The three other rides, read field by field: start, inputs, steps, end, seed, data set and cap row equal to the files before.
+- `npm run view -- --list` now: "27 of 70 views set (14 units, 3 whole: sample, screens-run, game)", exit 0, read after the commit (before it the tool calls each ride OUTGROWN, because its file is not committed as it stands: 6 of 70).
+- Two things a judge should know. (1) The rider's clip and the screens-run clip show the same 20 s of the same wide ride but for 32 steps: the mutation Holy reaches its last stage by the chest that evolves the censer, as the rules have it (BALANCE-build.md l.140: evolved or fused is the last stage). (2) The arsenal's clip is 562.2 s long, the weapon's whole road; a shorter reading is a word of the lead's.
+- rider still 3 (upright phone) and arsenal still 3 (iPad) stand on the same step, 38,774, in two rides. NOT EXPLAINED by me: read as the level's own course (one wave for both rides); the two rules and the two rides share nothing else. UNKNOWN whether it is more.
+- Not set of these units, 3: arsenal still 2 (the fusion: the manager's word on the seed), rider still 4 (the drake in another land: a start no rider gives), screens-menus clip (a clip of the menus is not built).
+
+### The fusion (MEASURED 10:44 to 10:52 PM MT, a scratch tree at 5ea7e0c8, the tool's own `recordRide`, LA1.1)
+- Seed 20261202, rider all: wide Clear at step 39,044, ipad 39,326, phoneUpright 39,164: `fused` 0 in each; 3 evolved in each (censer, knight_lance, longbow), three held at once from step 35,287, 34,762 and 35,402.
+- Seed 20261203, rider all, phoneUpright: Clear at step 38,390; `fused` 1: comet_flail (spiked_flail and fireball) at step 29,004; evolved greatsword 11,725, spiked_flail 19,344, thunder_bell 24,287.
+- Why none on the kit's seed: a fusion needs both parents carried at the rank cap (src/sim/weapons/recipes.ts l.51 to l.55), and the rider of 20261202 never holds a pair of the six.
+- STATED by the lead (11:13 PM MT): this goes to the manager; his pick until the word is the ride of 20261203; nothing is built on it. Nothing is.
+
+### PICKS of JUDGED T38 (4 new; my files hold 52 PICKS in 13 files, by the lead's grammar; 48 before)
+- tools/judged.mjs, PLAN (kit/07-QUALITY-BAR.md l.104, l.107): the Stable, the World map and the Store are each the screen at the first moment the plan's list gives it.
+- tools/judged.mjs, PLAN (kit/07-QUALITY-BAR.md l.104 to l.106, l.97): the six views in the same rides; the three clips 20 s; the weapon's road as long as the road is.
+- tools/lib/judged-find.mjs, mutationRising (kit/07-QUALITY-BAR.md l.104): the clip shows the last rise.
+- tools/lib/judged-find.mjs, firstWeaponEvolves (kit/07-QUALITY-BAR.md l.105, l.97): the clip's length is found with its start.
+
+### MEASURED for JUDGED T38
+Two trees, each named. The code is 836dd60864f2e1510664cd0d84ac210c40f329b5 (agent/capture; over PLAYPROOF 5's 181b2a8c, over the merge of main bced987f). The scratch union is a merge of that commit with origin/trial/t37 8bfbdb14d115e61cd6af693e800b2eae98264f90, never pushed, never handed in (the lead's rule of 11:29 PM MT), with the judged rides made anew on it (its data set is 882170ab990b, not 6bdb4e7aedb4, and a ride refuses another data set: src/sim/loop/replay.ts l.23).
+
+On agent/capture 836dd608 (the quick list):
+- MEASURED Dec 3, 11:35 PM MT: `npx vitest run tests/capture`: 15 files passed, 0 failed; 257 tests passed, 0 failed, 0 skipped. `npx tsc --noEmit -p .` exit 0. `rm -rf dist; npm run build` exit 0, dist 3,428 files, 0 paths not relative, 0 outside addresses that could be loaded.
+- MEASURED 11:32 to 11:35 PM MT: `node tools/judged.mjs --check` exit 0, "21 views of the config found again at their seconds in their replays" (the 6 others are screens with no ride).
+- NOT RUN on this tree: the whole npm test. By the lead's rule of 11:29 PM the whole run is the union's.
+
+On the scratch union (836dd608 with trial/t37 8bfbdb14):
+- MEASURED Dec 3, 11:42 to 11:46 PM MT: `nice -n 15 node tools/judged.mjs --set all` exit 0, PASS 6 units from 4 rides on the data set 882170ab990b: every one of the 27 views found again by its rule where it stood; the four rides end as before (wide Clear at 44,946, ipad 44,970, phoneUpright 44,399, phoneSideways 44,741, the screen Victory).
+- MEASURED Dec 3, 11:46:58 PM to Dec 4, 12:08:57 AM MT: `nice -n 15 npm test`, alone on my machine, exit 0, 1,313.52 s: 808 files passed, 0 failed; 12,151 tests passed, 0 failed, 1 expected fail, 52 skipped, 9 todo.
+- MEASURED 11:46 PM: tsc exit 0. 12:09 AM: `rm -rf dist; npm run build` exit 0, dist 3,485 files.
+- MEASURED 12:09:28 to 12:13:14 AM MT: `node tools/playproof.mjs --gate 2 --pairs wide-keyboard`: the pair PASS, returning route, Clear, 40,771 steps, state hash 8ee499f05e0fd206, the headless replay EQUAL (118 checkpoints); its real-frames leg green, 463 steps in 90 frames, longest 467 ms, 0 Pauses. The tool's last line reads "GATE 2 FAIL 1 of 9 pairs passed" as it does for every run of fewer than nine pairs (exit 1): no gate is claimed.
+- MEASURED, `node tools/playproof.mjs --frames 1`, twice. 12:09:24 AM, 4 s after the build ended: RED, exit 1, "page.goto: Target page, context or browser has been closed", then "browser.newContext: Target page, context or browser has been closed": the browser was gone before a page stood. No time limit; the cause is UNKNOWN (no step of the game ran). Run again alone 12:16:41 to 12:17:35 AM: exit 0, 2 of 2 legs green; wide-keyboard 465 steps in 87 frames, longest 467 ms, 0 Pauses; phoneUpright-touch 307 steps in 66 frames, longest 667 ms, 6 frames over the stall's 500 ms, 1 Pause laid (15.8 s, step 242, a frame of 633 ms) and pressed on. The first-second rule is not judged on a software card, as the tool says.
+- MEASURED 12:13 to 12:16 AM MT: `node tools/judged.mjs --check` exit 0, 21 views found again; `npm run view -- --list` exit 0, 27 of 70.
+
+
+### NOT DONE
+- The fusion's view and the wide still with three evolved weapons: the manager's word came at 12:13 AM MT, Dec 4 (BUILD-40 point 6, by the lead's mail): the fusion's view on seed 20261203's upright phone ride; arsenal still 1 moves once to the first seed after 20261202 whose wide ride holds three. Not in this rev (its config still says the view waits on the word): the next rev.
+- The screens agent's top strip with a kind (18f3aa6b, in t37): the default kind is the plain bar, so my two files read as before; followed once it lands.
+- After t37 lands the rides are made anew by path on the trial's head, as ruled; the nine views are found again by the same rules there.
+
 ## PLAYPROOF 5: the real-frames leg; the pause's measure; the judged list after t36; the play proof of the landed main 36e6bd11, of trial t36 and of main 5c18b0b9; trial t36's judged rides, written Dec 3, 2026, 11:09 PM MT (sandbox clock, TZ=America/Boise date)
 
 Orders: the lead's mails of 6:25 PM MT (the real-frames leg: "a short leg and never a whole ride, the pairs wide-keyboard and phoneUpright-touch: the page by its plain address, Ride pressed by the device, nothing sent for the named span, a fault of the record if the screen is Pause or replay().inputs hold a focusLost or a pause the proof did not send"), 6:32 PM MT (the three kinds of Pause; "If the software card makes the leg useless by that (more pauses than play), say so with the counts and I rule again"), 7:43 PM MT (the play proof on the landed main; the judged rides on trial/t36; 5 legs a pair alone, 5 under load, one under the browser's CPU throttle) 8:15 PM MT (one commit by path over trial/t36's tip), 8:54 PM MT (the built page of the landed main against the tip's), 9:17 PM MT (the views that are next) and 9:56 PM MT (t36 landed, 36e6bd11; the software card ruled, three bounds).
@@ -60,7 +129,7 @@ While the browser draws by software (no `--gpu`) the leg is red only by what no 
 
 ### The landed main 36e6bd111462ccba22b83b48fbf73dcf288da059 (t36), MEASURED on a tree that is exactly it (detached, clean, built anew)
 - The built page against the tip's (the lead's order of 8:54 PM MT): NOT EQUAL to the byte. Both builds 3,428 files; the list of the tip's files has the sha256 4d937c5eb1e77038317cae8961fe1e989014d4b4dfbe0f4668b44485ddd3c07a, the landed main's f12f413c595ec009a650766d6d400a107f6bcf65859c58076ef76f5ecd0c4ce8; 8 files differ: the three rides of replays/ (the riders' rides made anew), assets/window-*.js (one value of 64 characters, hashes.config, the hash of config/showcase.json; the same length, 150,842 bytes), assets/game-*.js (8 bytes, the name of the window file it loads; 2,182,714 bytes both), assets/index-*.js and index.html (their names; STATED the same cause, not read further).
-- So the proof was ridden again, both routes: `node tools/playproof.mjs --gate 2`, the tree's own tool, exit 0, 9:59:20 to 10:35:14 PM MT, 2,151 s by its own count (my four replays of the judged rides rode beside it 10:02 to 10:07 PM, the lead's trial t37 from 10:26 PM): GATE 2 PASS, 9 of 9 pairs, 12 rides to Clear, the headless replay EQUAL in each; dist 3,428 files, sum 534ebdc1b5824738. The record out/work/playproof/phase-2.json: 40,330 B, sha256 e0a4ee8e8905b5b86d532142333065a76a5735f6e4a93644cbaca684355e275f (mailed as a copy).
+- So the proof was ridden again, both routes: `node tools/playproof.mjs --gate 2`, the tree's own tool, exit 0, 9:59:20 to 10:35:14 PM MT, 2,151 s by its own count (my four replays of the judged rides rode beside it 10:02 to 10:07 PM, no other process: (mended) the words "the lead's trial t37 from 10:26 PM" stood here and were an assumption of mine, wrong; the machine is my own): GATE 2 PASS, 9 of 9 pairs, 12 rides to Clear, the headless replay EQUAL in each; dist 3,428 files, sum 534ebdc1b5824738. The record out/work/playproof/phase-2.json: 40,330 B, sha256 e0a4ee8e8905b5b86d532142333065a76a5735f6e4a93644cbaca684355e275f (mailed as a copy).
   - returning: wide keyboard 40,771 steps 6b91e1b2480dd12f, touch 41,235 8df04c72b35377c1, controller 41,754 5539f61910f1c998; ipad keyboard 41,661 f0e32c46a7b0ea04, touch 42,156 001df7e9cf18d6b1, controller 41,191 7443a5d1497483ab; phoneUpright keyboard 41,348 02dfc973dcfee034, touch 41,948 779efa69b08de3cc, controller 41,516 a0c13658cf8c1d34.
   - first: wide-keyboard 41,050 f69743221c9d3114; ipad-touch 41,480 9995766830b80b6a; phoneUpright-touch 42,111 d8795e5fc9f8b89e.
   - The step counts are the tip's, ride for ride; the hashes differ, as the built pages do.
