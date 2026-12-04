@@ -3,6 +3,140 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## The round after the larger trial: SCENE 46 to 54 on the trial's head, without SCENE 45 (written Dec 4, 1:02 PM MT by my clock)
+
+ORDERED: the lead, 11:58 AM: merge the trial's head origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e,
+whole run alone on the union, ONE sha by 2:15 PM. The lead, 12:17 PM (BUILD-57, point 9): SCENE 45 does not
+land with a mark's strip hidden behind a pillar; my line of 12:18 PM: SCENE 45 and R93 leave the round and come
+with their sheet; the lead, 12:20 PM: taken, the hand-in is the branch on the trial's head with no commit of
+SCENE 45.
+
+THE SHA: e450684b667058aa9b5c0407e9120415d04b7f5e (agent/scene-round-b), read with `git rev-parse HEAD` and read back with `git ls-remote`.
+Its base is 0592589f itself (`git merge-base` gives it); nine commits over it, each with the trailer, each
+under src/scenes/level/ and tests/scenes/level/ alone (`git diff 0592589f --name-only`: 18 files, none
+outside). MANIFEST not moved by me.
+
+HOW IT WAS MADE, plainly. SCENE 46 to 53 were first built on agent/scene-enemy-hit, which stands on SCENE 45
+(d17aa2c5). When SCENE 45 left the round I made scene-round-b from 0592589f and picked the eight commits over
+(`git cherry-pick`), so the eight have new shas here and their first shas stay on agent/scene-enemy-hit,
+unforced and unrebased. Two picks met SCENE 45's lines in model.ts and were joined by hand (SCENE 49: the
+small method `solidItem` came over with it; SCENE 52: the lines of the standing solids left out). SCENE 54 was
+built on scene-round-b itself. When SCENE 45 comes back it is merged over this and the same two places meet
+again.
+
+### What it holds, a line a thing (each red first; the red and the green MEASURED by `npx vitest run <file>`)
+- SCENE 46, R109 (the lead, 11:51 AM): a hit whose `source` is the enemy lists no trace, jolts nothing and is
+  credited to no slot; the flash and the spark stay. Its number is one word, `ENEMY_HIT_NUMBERED` of kinds.ts
+  (false: none in any setting, the lead's pick until the manager's word). enemy-source-hit.test.ts: 3 failed,
+  1 passed, then 4 passed.
+- SCENE 47, R94: a kept shape's item says `keptUntil`, the last tick the scene lists it. kept-until.test.ts,
+  1 test.
+- SCENE 48, R105: the dead item of a body that showed `frozen` at its last living tick keeps FLAG.stunned.
+  On a dead item the bit says the Freeze alone (a plain stun gives none). dead-frozen.test.ts: 1 failed, 1
+  passed, then 2 passed. NOT SEEN: a Freeze laid on the very tick of the death (the scene looks at a body once
+  a tick, after the events, and a dead body is not looked at).
+- SCENE 49, R106 and the floors' builder's ask of 11:50 AM: the ground's item and a gate's item carry the
+  state's own `field.bounds`, as a wall's item does under R80. ground-bounds.test.ts: 1 failed, 1 passed, then
+  2 passed; wall-bounds.test.ts now lets the ground and a gate carry them.
+- SCENE 50, the clipsMark row (the lead, 5:52 AM): a mark's picture is cut at the solids the contract's
+  `clipsMark` names, so a gate cuts as the wall does; before, the picture read `class === 'wall'` by hand and
+  showed a mark whole behind a gate where the rules cut it. wall-clip.test.ts: 2 failed, 22 passed, then 24.
+- SCENE 51, BUILD-55's cap: a body begins a flash at most three times a second with Flashing on, once
+  reduced, never off; the Smite has no case. The three is the plan's cell "avoid >3 flashes/s"
+  (GAME-PLAN-settings.md l.353), read from the plan's table in the data; the one is `flash_vignette_pulse_max_per_s`.
+  flash-cap.test.ts: 6 failed, 8 passed, then 14 passed; model.test.ts reads on's count.
+- SCENE 52, R99 (the lead, 10:30 AM, "as picked"): a walled map's walls and gates are listed after everything
+  painted on the floor (marks, ground shapes, a revive's floor paint, the safety's ring), under the loose
+  things and every body; the walls first, then the gates. edge-order.test.ts: 2 failed, then 2 passed;
+  map-walls.test.ts's order line turned with it.
+- SCENE 53, R108: a line's splash at a death (the death's burst that says a mutation line) is listed on the
+  floor, under every danger mark and every body; a burst that says no line stays over the bodies. The stain
+  that stays is not this item: it is the line's own shape, kept by `keptUntil`. splash-order.test.ts: 1
+  failed, then 1 passed.
+- SCENE 54, R104's first half and BUILD-57 10 (e): the ice of a held body says `stateSince` (the first tick
+  of the hold as the scene saw it) and `until` (Enemy.stunUntil), never status.frozenUntil; and the ice
+  sorted with its body has its test (as built since R78: farther body, its ice, nearer body, its ice).
+  ice-of-a-body.test.ts: 1 failed, 2 passed, then 3 passed; seam-18.test.ts and rider-rise-fall.test.ts let
+  the ice say the two ticks.
+
+### MEASURED on e450684b
+- The quick list first: `nice -n 15 npx vitest run tests/scenes/level`: 73 of 73 files, 436 passed, 0 failed, ended 12:24 PM.
+- THE WHOLE RUN, in the main clone on a node_modules of its own, niced: `nice -n 15 npm test`, begun 12:25:15 PM,
+  ended 1:01:24 PM (vitest's own count 2,160.71 s). plan-values: equal. tsc: no line. vitest: 993 files, 992
+  passed, 1 failed; 14,791 tests: 14,710 passed, 5 failed, 6 expected fail, 57 skipped, 13 todo.
+- THE ONE RED FILE is tests/bots/bar-view.test.ts, 5 of its 17: the riders' test the lead named at 12:31 PM
+  (mended on eeb09f67, which this branch does not hold, as ordered: the rev touches nothing of tests/bots). Not
+  mine, not mended. Every other file green; no time-limit red, tests/world/kit/ui_kit.icon.test.ts green.
+- WHAT RAN BESIDE IT, said plainly: no other run, build or picture work. Light work alone: `git fetch`, `git
+  show` of BUILD-57 and addendum 025 from origin/main, `rg` and `sed` in game-plan/, and this report's text
+  written to /tmp. By the lead's word of 8:13 AM that takes nothing from the run.
+- `npm run build`, right after, alone: exit 0, ended 1:01:40 PM; dist/ holds 3,649 files, 112,760,801 B; paths
+  not relative 0; outside addresses that could be loaded 0.
+- `npx tsc --noEmit -p .` again after the run: 0 lines.
+
+### PICKS: 114 of the scene's (`node tools/picks.mjs`, the lines of src/scenes/level and tests/scenes/level counted, work/PICKS.md put back). New in this rev, each in a comment with its line:
+1. kinds.ts, `ENEMY_HIT_NUMBERED = false`: the lead's pick to the manager; one word switches it.
+2. kinds.ts, `NO_BLOW_ANGLE`: the spark of an enemy's hit has no way of a blow (the event names no place the
+   blast came from).
+3. kinds.ts, hitFlashMostPerS: the count in a second is laid as an EVEN REST (a third of a second between
+   two starts with Flashing on), as the one a second was laid before. Stricter than the ruling's letter: two
+   hits nearer than a third of a second show one flash. The other reading (three starts at once, then none
+   for the rest of the second) is one line of model.ts.
+4. model.ts, R99: the edge lies under the gems, the gold, the pickups and the chests.
+5. model.ts, R108: the splash lies under every danger mark, so no mark is veiled by it.
+
+### NEEDS (no word in the contract or the data; not read by guessing)
+- The data has no name for the plan's most flashes a second (GAME-PLAN-settings.md l.353, "avoid >3
+  flashes/s"): the scene reads the plan's table cell by its words. A named number is the pipeline's.
+- enemyHit names no place a blast came from: the spark of an enemy's hit carries no way.
+- The data's `camera_shake_light_hit_min_L` and `max_L` are 0 today, so R109's test counts the jolts at the
+  model's own door and not by a moved picture.
+- src/contracts/world.ts: a doc line each for `bounds` on the ground's and a gate's item (today it says
+  "Absent: on every other item"), for FLAG.stunned on a dead item (R105), for `stateSince` and `until` on the
+  ice (R104; the contract's builder wrote the sentence on agent/contract-round 1973a66f, not on this head).
+
+### TOLD TO OTHER PARTS (no class was added to a list another part's test reads; these are what each sees change)
+- The floors' painter: `bounds` on the ground's and a gate's item; the walls and gates now come after the
+  marks and the floor's paint in the list.
+- The marks' painter: a mark with the key beside a gate now comes with cut pieces, as beside a wall.
+- The bodies' builder: three flashes a second with Flashing on (its dev tool
+  src/world/bodies/big/dev/window-moments.mjs l.146 calls `hitFlashMostPerS()` with no word and now gets on's
+  count, a wait of a third of a second); FLAG.stunned on the dead item of a body that died in a Freeze; the
+  ice's two ticks.
+- The effects' painter: no trace for an enemy's hit; the splash under the marks; `keptUntil`.
+
+### NOT DONE
+- SCENE 45 (R93) and its sheet for BUILD-57, point 9 (a), (b), (c), with the three stills committed on a
+  branch; 9 (e), the dead on their side of a solid and a flyer over every solid (the word on Enemy is asked of
+  the contract's builder by a row).
+- The thaw's own item (R104's second half; addendum 025, rule 9: with the painted ice, nothing waits).
+- R98: what is left of it after BUILD-57 10 (e) is the cone's place alone: the breath's cone listed after the
+  bodies (and so over their ice, which is sorted with them) and under the health marks, the knight and the
+  shots; today a weapon's shape that is no ground shape is listed after the shots. Not built.
+- R95 `paintCut` (the type is on agent/contract-round, not on this head); R107 the ring's gates (the floors'
+  builder paints them by BUILD-57, question 1); R100; R88; the flash made from the key (the sheets' cut).
+- The film of a pack at one flash a second and at three; the wall's built still with the interface on; the
+  dead under ground with the bodies' builder; `BossFight.openIds`; O722, O865, O922, O959, O1082; the take's
+  ring still; RIDER_FORM to `RiderItemForm`.
+- No still was made for this rev: the nine things are words on the list and its order, and each has its test.
+  What each LOOKS like (the walls over a mark's unclipped end, the splash under a mark, three flashes a second
+  on a pack) is owed with the sheet and the film named above, and nothing here says it was looked at.
+
+### QUESTIONS, each with my pick (the manager's seat has ended, 12:48 PM: they are the lead's)
+1. R99 against BUILD-57, point 9 (a). With the walls and gates listed after the marks, a map's wall hides the
+   part of a danger mark that laps onto the wall's body. A mark that carries the key is cut there by the rules
+   and by its picture (SCENE 50), so nothing of it is hidden; a mark WITHOUT the key (an attack a wall does not
+   stop) would have its end under the wall's picture. The plan: `An active mark always draws over terrain`
+   (ENEMIES-behaviours.md l.25) and the same line has `Boundary walls and Sand Ridges still stop the attacks
+   their own cards name`. MY PICK: R99 stands as ruled at 10:30 AM (the wall is the field's edge and no prop,
+   no legal ground lies under its picture, and the grey pill of the safety ring at a wall is the fault R99
+   ends); the unclipped mark's end at a wall is shown on SCENE 45's sheet as its fourth case. To turn it is one
+   block of model.ts moved back before the marks (and edge-order.test.ts with it).
+2. The flash's count laid as an even rest (pick 3 above), stricter than "at most three in any one second".
+   MY PICK: the even rest, since a pack hit by one sweep then flashes as one beat and not as a stutter.
+3. R109: ruled at 12:48 PM (no number in any setting; flash and spark stay). Nothing is open; the switch stays
+   one word for Brandon's later word.
+
 ## The scene's final for the larger trial, the gates' landed main, and BUILD-56's lines (written Dec 4, 11:10 AM MT by my clock)
 
 The lead's landing mail of 10:30 AM: main c4e49921194f085fe13acf34129f40f56903ac34 (the gates landed).
