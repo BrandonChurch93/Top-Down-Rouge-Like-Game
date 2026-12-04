@@ -3,7 +3,7 @@
 // null). The file's boxes stay the composer's: the app shows the moment momentOf names for the view (the
 // detail card is composed in four forms) and this binder says its words, ranks, prices and what is dead.
 // See src/ui/bind.ts for a binder's shape.
-import { planTable, pricePerRankWeights, settingNumber, strings } from '../../data/index';
+import { dataTableIds, dataTableNumber, pricePerRankWeights, settingNumber, strings } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { NO_VALUE, count, each, find, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
@@ -28,23 +28,13 @@ export interface ForgeView {
 }
 
 const KEY = 'menu.upgrades.';
-const ID = /`([a-z_]+)`/;
-const plain = (cell: string): number => Number(cell.replace(/,/g, ''));
-const balance = (column: string) => planTable('BALANCE').tables.find((t) => t.header.includes(column));
-const idOf = (cell: string | undefined): string | null => (cell === undefined ? null : ID.exec(cell)?.[1] ?? null);
+/** The cell of a kind's base price, by the plan's own header (game-plan/BALANCE.md l.99, the table of Permanent upgrades). */
+const BASE = 'Base price';
 
-/**
- * The ten kinds in the plan's order, each with its base price. PICK (game-plan/BALANCE.md l.99, the table of
- * Permanent upgrades): no setting holds a kind's base price, so it is read from the plan's own cell until
- * the data agent's table lands (DATA1).
- */
-export const KINDS: readonly { id: string; base: number }[] = (() => {
-  const t = balance('Base price');
-  const at = t?.header.indexOf('Base price') ?? -1;
-  return (t?.rows ?? []).flatMap((row) => { const id = idOf(row[0]); return id === null ? [] : [{ id, base: plain(row[at] ?? '') }]; });
-})();
-/** The three single purchases in the plan's order (game-plan/BALANCE.md l.115); the price of each is its setting. */
-export const SINGLES: readonly string[] = (balance('Single purchase')?.rows ?? []).flatMap((row) => idOf(row[0]) ?? []);
+/** The ten kinds in the plan's order, each with its base price: the upgrades' table of the data (`dataTable('upgrades')`). */
+export const KINDS: readonly { id: string; base: number }[] = dataTableIds('upgrades').map((id) => ({ id, base: dataTableNumber('upgrades', id, BASE) }));
+/** The three single purchases in the plan's order (game-plan/BALANCE.md l.115): the data's table of them; the price of each is its setting. */
+export const SINGLES: readonly string[] = dataTableIds('upgradeSingles');
 
 export const isKind = (id: string): boolean => KINDS.some((k) => k.id === id);
 export const isSingle = (id: string): boolean => SINGLES.includes(id);
