@@ -3,6 +3,37 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## T37's HAND-IN OVER MAIN 36e6bd11; THE AIM THAT KEPT EVERY SHOT FROM THE BOSS (Dec 3, 2026, 10:20 PM MT)
+
+THE HAND-IN: agent/riders 9fdbdcc68ea5ab0a126e07d7b5685a78cdf87af9 = ddb1b4b9 merged with main 36e6bd11 (t36
+landed; the trailer in the merge's message). `git diff origin/main 9fdbdcc6` is four files: bots/levels-ride.ts,
+bots/README.md, tests/bots/levels.test.ts (RIDERS M6 TWO COUNTS, 6c5757ce) and this report.
+THE WHOLE RUN, MEASURED on 9fdbdcc6 itself, in my full clone, niced, alone but for one probe of 40 s at nice 19
+(below), 9:56 to 10:19 PM: `npm test` exit 0: 775 files passed of 775; 11,686 tests passed, 0 failed, 52 skipped, 1
+expected fail, 9 todo (11,748); 1,340.8 s. `npx tsc --noEmit` exit 0, no line. `npm run build` exit 0 (paths
+not relative 0; outside addresses that could be loaded 0). Beside the lead's count of main 36e6bd11 in a fresh
+clone (11,682 passed, 51 skipped; STATED, its mail of 9:56 PM): my five new tests make 11,687, and one test
+reads skipped here that passed there; UNKNOWN which (a guess, not measured: one that skips where dist/ is
+absent; I had removed dist/ for room on the disk before the run). Pushed and mailed at 10:20 PM. Main had moved
+to bced987f by then (Progress update 22, files of work/lead alone, src the same tree 07df6e6c: MEASURED); it
+is not in the handed sha. This section is not in the handed sha either: it is a commit of the report alone
+over it.
+
+THE AIM (the lead's order of 9:56 PM, its (2)). MEASURED, 9:57 to 9:58 PM, on the tree of fc03d98d laid in a
+folder of /tmp by `git archive` (src, bots, tools, config, game-plan), the standing ride of LA1.10, upright
+phone, seed 0, stopped at step 24,340 by the probe of the section below with the view and the aim added: it is
+the aim, not the reach. src/sim/weapons/frame.ts l.298 to l.303, `aimable`, takes only the bodies whose centre
+is inside the view plus `aim_view_margin_L` (1.0 L; game-plan/BALANCE-weapons.md l.71, "a foe is a target only
+while its centre is inside the view plus this margin, on every device shape"). The view is 12.23 L wide and
+centred at x -11.41 (the rider's own x), so the aim ends 7.115 L to a side; the Warchief stands at x -21.10,
+9.69 L off. `foes(state)` holds the boss and its standard (ids 1464, 1465); `aimable(state)` holds neither (it
+holds two other bodies, ids 1511 and 1512). STATED: by the windows' widths (20.8, 24 and 26.5 L) the same aim
+ends 11.4, 13.0 and 14.25 L to a side in the ipad, the wide and the sideways phone, where the three rides ended.
+STATED, gone to the manager by the lead with this line: a locked fight has no end of its own.
+
+THE LEAD'S WORDS OF 9:56 PM: the answer of 9:31 PM is taken whole; no more rides of those two levels. 300
+seeds: after the gate's trial's table by level, not before. No table by level until the lead says.
+
 ## THE GATE'S TWO RIDES WITH NO END (LA1.10, LA5.9, UPRIGHT PHONE): THE RIDER STOOD; MENDED BY ed42b3dcd (Dec 3, 2026, 9:31 PM MT)
 
 THE LEAD'S ORDER (9:17 PM): the tools agent's gate on agent/gate 0430e6d9 (main fc03d98d, T34) read 78 of 80
