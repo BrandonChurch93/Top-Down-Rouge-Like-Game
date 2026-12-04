@@ -2,6 +2,54 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## THE GATE AND AN ELITE'S SHOT (row O1084), built on a scratch and not yet on this branch (Dec 4, 2026, 6:46 AM MT)
+
+The order (the lead, 5:52 AM MT): read what the plan says a gate does to a shot; if it ends one, red first,
+then the contract's word in the place of the class named by hand; base a scratch of trial/tw bc913752 with
+agent/contract-gate merged; hand-in for t39 on the main the gates' landing mail names.
+
+THE PLAN (read): game-plan/ENEMIES-elites.md l.20, "danger marks and projectiles clip strictly at solid
+boundary walls (plus LA4 Sand Ridges for floor-level shots), never at field pillars"; game-plan/BALANCE-feel.md
+l.307 (LR71), "permanent NPC-only barred perimeter gates ... solid to the knight and ordinary enemies, passable
+only by an escaping Plunderer", "centred on its four walls". The plan names no shot and no mark that goes
+through a gate; the gate stands in the line of the boundary's walls. The contract's table (solids.ts
+SOLID_STOPS on agent/contract-gate, the lead's PICK of Dec 3, 10:49 PM MT) gives the gate the wall's row.
+My reading: a shot and a mark end at a gate, so it is built.
+
+WHAT IS BUILT, on the local scratch scratch/gate (this branch's 05bf7aa6 with origin/agent/contract-gate
+ec907f992db41356bde4018ae58bc440173c021c merged, which holds trial/tw bc913752; never pushed), two commits
+kept to be picked onto this branch once the gates' landing names a main (patches kept at /tmp/el/gate):
+- d0210092ff51ccd4feab05e7695e6b4f26214c44 RED, tests alone: tests/sim/enemies/elites/walls.test.ts asks a
+  gate where it asked a wall (every card of the sixteen that lays a shot or a strip, the Split-Orb's split)
+  and no longer holds a gate with the pillars; tests/sim/enemies/elites/sight.test.ts the same for the six
+  cards with a sight and for the Tri-Orb's second and third orb. A gate is laid as the contract lays one
+  (class 'gate', passableBy: GATE_PASSER). The gate tests of walls.test.ts name a limit of their own, 60,000 ms.
+- 59cdb343fe5564991c9b862c046b7f87455c6842 the code: src/sim/enemies/elites/play.ts `wallsOf` asks
+  `stopsShot(s)` for a shot and `clipsMark(s)` for a mark, in the place of `s.class === 'wall'` and of the
+  barrier's stopsShots read by hand. One function; every use of it (flight, lanes, sweep, sight) follows.
+  No other class is named by hand in src/sim/enemies/elites/ (rg, MEASURED: none).
+
+MEASURED on the scratch (not a whole run; nothing here is handed in):
+- red first, on d0210092: walls.test.ts + sight.test.ts 17 failed, 79 passed (96); 16 of the 17 name a gate,
+  the 17th is the Split-Orb's test with its new gate line.
+- on 59cdb343: the same two files 96 passed of 96; tsc exit 0.
+- quick list on 59cdb343: 112 files, 111 passed, 1 failed; 1795 passed, 4 failed, 3 skipped, 1 todo. The
+  4 are tests/sim/rider/walls-clip.test.ts (B's file), "gate: expected +0 to be 1" and its fellows: its list
+  OTHERS holds the gate with the classes that cut nothing. MEASURED the same 4 of 19 with my change stashed
+  (on d0210092), so they are of the contract's rev alone and not of mine; READ (not run): B's
+  origin/agent/rider-field-gates c0737387 changes that list to `!SOLID_STOPS[c].clips`.
+
+NOT DONE: the pick onto agent/elites, the whole run and the hand-in wait on the gates' landing mail (the code
+needs `clipsMark` and the test `GATE_PASSER`, which no main holds yet). shards.ts is the lords' (O1087).
+
+THE LEAD'S POINT OF 6:12 AM (an event with no room under a cap waits unsaid): READ of my hand, nothing found.
+The 'summon' beat is said only when host.spawnChild bore a body (play.ts strikeBegins, `if (called)`); the
+ridge's and the patch's tell are said after the cap is asked and the hazard laid (seedRidge, seedPatch).
+
+THE RIDERS' ANSWER on O681/O683 (STATED by /root/riders_builder, 6:41 AM MT): no stored ride gives the counts
+(replays/ holds 9 rides of LA1.1 alone; bots/out/levels.json counts by event type, no id, no hazard); a ride
+with a listener is needed, which is what the block RIDE MEASURES below is. My counts stand as mine.
+
 ## ELITES 23, the Sand Ridge: its mark live under its crest, the land's rule named, one count (Dec 4, 2026, 6:10 AM MT), branch agent/elites, code rev bf1d654d032ff090fedf563dc66f490f9fe563d2
 
 The order: D's red of 5:49 AM MT (tests/sim/enemies/land-rules-ride.test.ts O771 on its t39 scratch, "expected
