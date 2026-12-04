@@ -194,7 +194,9 @@ export const SOLID_SHADOW = { wide: 1.15 } as const;
  *  - `tuft`: the small things at a wall's foot (the kept floor's own stones and flowers, pack la1): one cell
  *    of `cellL` along the wall holds one at most, `share` of the cells do, and it lies at most `outL` into
  *    the field from the foot line, past `inShare` of its own depth. By eye beside the approved LA1, where loose blocks and flowers lie at the
- *    feet of its ruins.
+ *    feet of its ruins. `inShare` is a half since Dec 4, 2026 (from 0.3): its middle half its depth in, so all of
+ *    it lies on the ground's side of the face line. The small things are the foot's now, laid under the marks
+ *    (walls.ts, MAP_WALL_FOOT), and the wall, laid over the marks, would cut what of one lay past the line.
  *  - `seamSalt`: the salt of the tufts' hash, so that they are not the floor's own cells.
  *  - `beyond`: the dusk laid over the floor past a wall: one box of `colour` at `alpha` (darker and cooler
  *    than the field: the ground out there is not the field), and over it `steps` more of `stepAlpha`, the
@@ -215,7 +217,7 @@ export const SOLID_SHADOW = { wide: 1.15 } as const;
  *    together), which is the look's own water (the lead's "a river in shade past it", Dec 4, 2026, 10:00 AM MT).
  */
 export const WALL_LOOK = {
-  tuft: { cellL: 1.6, share: 0.55, outL: 0.22, inShare: 0.3, frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'flowers_violet', 'flowers_yellow'] },
+  tuft: { cellL: 1.6, share: 0.55, outL: 0.22, inShare: 0.5, frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'flowers_violet', 'flowers_yellow'] },
   seamSalt: 0x77a11,
   /** A wall of the field that is no edge of a walled map and has no picture of the land: a flat of the stone's own grey, so that what stops a body is never unseen. */
   plain: { colour: 0x6e6c70, edge: 0x3c3a40, edgeShare: 0.18 },

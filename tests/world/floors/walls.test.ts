@@ -16,7 +16,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import type { Bounds } from '../../../src/sim/contract/types';
 import { WALL_LOOK } from '../../../src/world/floors/look';
 import { SOLIDS, registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
-import { RAIL_FRAMES, WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
+import { FOOT_FRAMES, RAIL_FRAMES, WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
 import { lookFor } from '../../../src/world/index';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { PHASE_1_WINDOWS, aspectOf } from '../../scenes/level/run';
@@ -321,21 +321,29 @@ describe('the map wall is IN the game: the switch', () => {
     // Each run is cut along its length into pieces <run>_0, <run>_1, ... (the sheets' builder's word of Dec 4, 2026,
     // 6:18 AM MT: a run in one frame left a sheet nearly empty); the painter lays them end to end. The corners whole.
     const names = part.frames.map((f) => f.name);
+    const pieces = names.filter((n) => !n.endsWith(FOOT_FRAMES.foot));
     // The lower wall too (the lead's answer to the fifth sheet, Dec 4, 2026, 7:36 AM MT: "YES, build it as on the sheet"):
     // its run's pieces and its two towers.
     const named: string[] = [...WALL_FRAMES.corner.y0, ...WALL_FRAMES.corner.y1];
     for (const run of [WALL_FRAMES.run.x0, WALL_FRAMES.run.x1, WALL_FRAMES.run.y0, WALL_FRAMES.run.y1]) {
-      const count = names.filter((n) => n.startsWith(`${run}_`)).length;
+      const count = pieces.filter((n) => n.startsWith(`${run}_`)).length;
       expect(count, `${run}: its pieces`).toBeGreaterThan(0);
       for (let k = 0; k < count; k++) named.push(`${run}_${k}`);
     }
     // The Bridge's rail (the lead's mail of Dec 4, 2026, 10:00 AM MT): its two runs' pieces and the river's tile.
     for (const run of [RAIL_FRAMES.run.y0, RAIL_FRAMES.run.y1]) {
-      const count = names.filter((n) => n.startsWith(`${run}_`)).length;
+      const count = pieces.filter((n) => n.startsWith(`${run}_`)).length;
       expect(count, `${run}: its pieces`).toBeGreaterThan(0);
       for (let k = 0; k < count; k++) named.push(`${run}_${k}`);
     }
     named.push(RAIL_FRAMES.river);
+    // THE FEET (the lead's ruling of Dec 4, 2026, 1:25 PM MT): each piece whose picture lay past its face line on
+    // the ground's side is cut there, and its foot is a frame of its own: the upper wall's, the two side walls',
+    // the upper rail's and the two upper towers'. A lower piece has none: all of it lies past the bound.
+    for (const run of [WALL_FRAMES.run.x0, WALL_FRAMES.run.x1, WALL_FRAMES.run.y0, RAIL_FRAMES.run.y0]) {
+      for (const n of [...named]) if (n.startsWith(`${run}_`)) named.push(`${n}${FOOT_FRAMES.foot}`);
+    }
+    for (const corner of WALL_FRAMES.corner.y0) named.push(`${corner}${FOOT_FRAMES.foot}`);
     expect([...names].sort()).toEqual([...named].sort());
     for (const f of part.frames) {
       expect(existsSync(join(dir, f.file)), f.file).toBe(true);

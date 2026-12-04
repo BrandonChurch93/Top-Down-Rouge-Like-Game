@@ -1093,6 +1093,71 @@ def cut_run(files, facts, name, axis, anchor, take):
     return frames
 
 
+# THE WALL AND ITS FOOT (the lead's ruling of Dec 4, 2026, 1:25 PM MT, on the floors' measure of 1:09 PM: "make.py
+# cuts each piece at its face line into WALL and FOOT ... the wall's painter then lays 0 px inside the ground's
+# bounds, opaque or shaded"). The scene lists a map's walls after the marks (kit/REQUESTS.md R99), so what a
+# wall's picture holds on the ground's side of its face line (its thrown shade, the spots of its lowest stones)
+# covered a mark there. Where the ground lies from a piece's anchor, by the piece's name; a piece not named here
+# has all of its picture past the face line (the lower wall's, the lower rail's, the lower towers', the river).
+FOOT = {'foot': '_foot', 'side': '_side'}
+GROUND_LIES = (('run_top_', 'below'), ('rail_top_', 'below'), ('run_left_', 'right'), ('run_right_', 'left'), ('corner_ul', 'below right'), ('corner_ur', 'below left'))
+
+
+def cut_at_face(files, frames, facts):
+    """Each piece named in GROUND_LIES cut on its face line (the anchor's row or column) into the WALL, which keeps
+    the piece's name, file and anchor, and its FOOT, a file and a frame <name>_foot from the same take whose
+    anchor lies on the same point. A corner's ground is a quarter: what of it lies under the face line beside
+    the ground (the side wall's own top) is a second piece of the wall, <name>_side. A corner's anchor may lie
+    mid px across: the wall's side piece ends on the whole px before it, the foot begins there. No px is
+    changed, none is dropped: the parts laid on one anchor are the piece as it was (`joined_equal`, read back
+    here). A part with no px of any alpha is not written. The frames are returned with each foot after its wall."""
+    out, feet = [], {}
+    for f in frames:
+        where = next((w for pre, w in GROUND_LIES if f['name'].startswith(pre)), None)
+        if where is None:
+            assert f['anchor'][1] == 0.0, f       # all of it past the face: a lower piece, or the river
+            out.append(f); continue
+        img = files[f['file']]
+        ax, ay = f['anchor']
+        assert ay == int(ay), f
+        ay = int(ay)
+        parts = []                                # (suffix, the part, where its upper left px lay in the piece)
+        if where == 'below':
+            wall, parts = img[:ay], [(FOOT['foot'], img[ay:], (0, ay))]
+        elif where == 'right':
+            assert ax == int(ax), f
+            wall, parts = img[:, :int(ax)], [(FOOT['foot'], img[:, int(ax):], (int(ax), 0))]
+        elif where == 'left':
+            assert ax == int(ax), f
+            # The wall's part begins at the anchor's column: its own anchor moves to its first column.
+            wall, parts = img[:, int(ax):], [(FOOT['foot'], img[:, :int(ax)], (0, 0))]
+        else:
+            c = math.floor(ax) if where == 'below right' else math.ceil(ax)
+            wall = img[:ay]
+            under = img[ay:]
+            parts = [(FOOT['side'], under[:, :c], (0, ay)), (FOOT['foot'], under[:, c:], (c, ay))] if where == 'below right' else [(FOOT['side'], under[:, c:], (c, ay)), (FOOT['foot'], under[:, :c], (0, ay))]
+        at = (int(ax), 0) if where == 'left' else (0, 0)
+        files[f['file']] = wall
+        out.append({**f, 'anchor': [float(ax - at[0]), float(f['anchor'][1] - at[1])]})
+        back = np.zeros_like(img)
+        back[at[1]:at[1] + wall.shape[0], at[0]:at[0] + wall.shape[1]] = wall
+        said = {'ground_lies': where, 'wall_px': [int(wall.shape[1]), int(wall.shape[0])]}
+        for suffix, part, (x, y) in parts:
+            back[y:y + part.shape[0], x:x + part.shape[1]] = part
+            key = suffix[1:] + '_px'
+            if not part[..., 3].any():
+                said[key] = [0, 0]; continue
+            files[f['name'] + suffix + '.png'] = part
+            out.append({'name': f['name'] + suffix, 'file': f['name'] + suffix + '.png', 'anchor': [float(ax - x), float(f['anchor'][1] - y)], 'from': f['from']})
+            said[key] = [int(part.shape[1]), int(part.shape[0])]
+        said['joined_equal'] = bool(np.array_equal(back, img))
+        assert said['joined_equal'], f
+        # What of the WALL's part now lies on the ground's side of the face: nothing, by the cut.
+        feet[f['name']] = said
+    facts['feet'] = feet
+    return out
+
+
 def build():
     facts = {'originals': {t: sha(os.path.join(HERE, t)) for t in (TAKE_TOP, TAKE_LEFT, TAKE_CORNER)}}
     run_l = setting(RUN_SETTING)
@@ -1509,6 +1574,7 @@ def build():
             *rail_frames,
         ],
     }
+    part['frames'] = cut_at_face(files, part['frames'], facts)
     facts['px_per_L'] = round(ppl, 6)
     facts['sharpest_px_per_L'] = round(ppl_want, 6)
     facts['run_L'] = run_l
