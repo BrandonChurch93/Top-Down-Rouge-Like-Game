@@ -1,5 +1,39 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## PLAY ROUTES and M9 CONDITION (Dec 3, 2026, 9:40 PM MT; the lead's mail of 9:17 PM MT)
+
+- PLAY ROUTES (3a34968c; the lead's order (2)). The gate's PLAY row passed on T34's main on a record of one
+  route a pair (the first launch alone), which the lead's ruling of 4:24 PM MT no longer takes. Now
+  `owedRoutes` (tools/gate.mjs) asks the play proof's own rule (`routesOf`, `firstLaunchInput` of
+  tools/playproof.mjs: the returning route in every pair, the first launch once a window) and `readPlay` reads a
+  pair that holds no ride of a route it is owed as not passed and owed again: NOT GREEN with the command, never
+  PASS. The line says the rides of the record by route beside the rides owed. A fault the gate reads by itself
+  (a pair missing, a replay not equal, a still, an answer never given, a pair that holds its routes and did not
+  pass) stays FAIL, with the owed routes named beside it. Both calls of readPlay hand the owed routes, and the
+  test reads the gate's source for it. Red first: MEASURED on the gate before it, 1 failed of 39.
+  MEASURED on the record of T34's gate (out/work/playproof/phase-2.json, commit 2a04a57a, the site equal):
+  the new row reads NOT GREEN, "0 of 9 pairs passed ...; the rides of the record by route: first 9 (9 rides);
+  owed to the gate: returning 9, first 3 (12 rides); 9 pairs with a route owed and not ridden: ... Run: node
+  tools/playproof.mjs --gate 2". So T34's PLAY PASS is of the first route alone, as the lead reports it.
+  PICK (tools/gate.mjs readPlay; the order names no rule for it): a pair that lacks a route and did not pass
+  stands among the owed with the record's faults of it and is no FAIL by that alone, since the play proof
+  itself fails a pair for a route not ridden (`--routes` under `--gate`).
+- M9 CONDITION (2351c10b; the lead's condition (1)). tests/tools/gate2.test.ts: (a) each of the six tests that
+  print a counted line of M9 today (the enemies, the named elites, the bosses' loop, the roles, the lords of
+  lands 1 to 4 and 5 to 8) still prints one line "M9: " with both count phrases, each before a number; no
+  statement of tests/sim holds one phrase alone; every other "M9: " statement holds neither and is named beside
+  the count. (b) With the real list (pipeline/GROUND-MARKS.tsv) and a line a set: all lines give no fault and
+  the sum is the list's own count of cards; a line taken out, a line that loses both phrases, a line counted
+  twice are red by the sum; a line with one phrase is red by itself. The line with neither phrase is printed
+  in the gate's row as named and not read. STATED (read with git, not run): on trial/t36 3e2a662d the six
+  statements stand, and tools/playproof.mjs gives the calls the row asks.
+- The two rides with no end (the lead's (3)): sent whole to the riders' agent at 9:33 PM MT. Both are of the
+  window phoneUpright (cap row phone), seed 0: LA1.10 (ticks 431640, the wave clock 300 s, the first fight
+  warned and met and never won) and LA5.9 (ticks 287699, 210 s, the same); the other three windows of each
+  level ended clear, three fights won.
+- NOT DONE: the reader of M12.14 for the icon's 1024 px file (red first, when the kit's painter names the
+  path); the gate, whole, on the landed t36 (on the lead's mail of the landing).
+
 ## GATE T34 and the gate's rev for t37 (Dec 3, 2026, 9:14 PM MT)
 
 A section time below was written wrong and is mended here: TEST LIMITS was written at 4:20 PM MT (it said 4:30).
