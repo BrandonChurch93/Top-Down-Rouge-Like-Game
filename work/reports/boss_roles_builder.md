@@ -14,7 +14,7 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill`, `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
 | `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2) |
-| `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught) |
+| `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught) |
 
 The ground (ROLES SOLIDS, below), all in `src/sim/boss/role.ts`: `footingOf(state)` gives a `Footing` (the
 solids that stand, the map's walls of `state.field.bounds`, the plan's feelers); `fleeStep(ring, r, rider,
@@ -52,6 +52,81 @@ check by the boss agent's frame); the test frame records it as `RoleCalls.wayOut
 
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
+
+## HOOK 5: CROSSFIRE IS ON (SIGNS B's card 6), the two words of `twin`, a stun's cut mended, for t39 (Dec 4, 2026, 6:05 AM MT)
+
+The lead's word of 5:09 AM MT: the two words and card 6 ride t39 if handed as one full sha with a whole run
+of my own on a union with the main of that hour. The measured tree is
+`e62db7a7957aa33e73ba70342e1882c89e7c0253`; it holds main `94be93b7326f39246fff706fff778b841a15136f` (the
+main of this hour, read again after the run: not moved). The sha handed in is this section over it: a commit
+of this file alone.
+
+**What it holds over 47f01834 (TAKEN for t39), oldest first.**
+
+| Commit | What |
+| --- | --- |
+| cc6ab469 (red), 2802558e | `twin`'s answer holds two words more, asked by SIGNS B at 4:44 AM MT: `run` (that tick the second body goes at Run: LA6-ashen-citadel.md l.77 "both wardens break into a heavy clanking jog outward at Run speed") and `open` (that tick it stands open and still, no seconds of its own: l.76, l.77 "2.0 s open for both wardens"). MEASURED red: 3 failed, 12 passed. |
+| 1e5c257a | merge of main ad9e467e (kit/ and work/ alone) |
+| a5b7cd4b (red), c08ad385 | SIGNS B's FINDING of 5:16 AM MT in `bombardier.ts`: a blast that stunned the first body cleared the rings of the same attack that had not yet burst on that tick, so of four that burst together only some burst. Now the stun's cut clears only a ring whose tell is not over (`!b.lit && tick < b.liveAt`); the rings due on the tick of the blast burst. MEASURED red: 1 failed, 48 passed; after: the ten bombardier test files 222 of 222. |
+| 2b13a853 | merge of SIGNS B's `7c2b3e5aa79cde4588800d21211c200ebe6f39d2` (card 6, `bombardier-la6.ts` and its test; Follow Her Through reads its four numbers by name). MEASURED red by it, as B said: 6 failed in the two table tests. |
+| 28d5aead | HOOK 5 by hand: `roles.ts` hands `crossfire()` to the Bombardier in its land's place; `roles-table.test.ts` and `roles-wired.test.ts` name the file and its maker. Since this hook each of the eight lands of the Marksman and of the Bombardier has its hand. MEASURED after: the two table tests green; RED by one test of the boss agent's: `shared-part.test.ts` (d), "no fight of the data lays a part that shares the bar today", which the card ends by being on. Asked of J at 5:24 AM MT; not touched by me. |
+| d61c72c6 | merge of main 94be93b7 (pictures of references/ alone) |
+| e62db7a7 | merge of the boss agent's `44122fff7e7ff89512b4dba1d1ef6f811138dea1` (agent/boss-crossfire-d: (d) said anew in `tests/sim/boss/shared-part.test.ts` alone, J's file, J's words). It reads: 120 fights of middle bosses, 2 with a part that shares the bar, "each the Bombardier of land 6 with its hammer". |
+
+**MEASURED on e62db7a7, the whole run, alone** (niced, nothing beside it on the machine but the wait loop;
+no commit during it): begun 5:38:48 AM MT, `npm test` exit 0 at 6:03:24 AM: 873 of 873 files; 13,023 tests
+passed, 6 expected fail, 51 skipped, 9 todo (13,089), 0 failed; 1,467.92 s. `npm run build` exit 0 at
+6:03:36 AM. tsc 0 (inside npm test, and alone before it).
+The probe (never committed; `Hazard.shape` and `LaidShape.shape` typed HazardShape, tsc, then put back), on
+e62db7a7: 528 errors overall; under sim/boss (not lords/) 117, all in the boss agent's files (the same 16
+files and counts as on cbacdd35); mine 0, SIGNS A's 0, SIGNS B's 0, card 6 among them.
+The sound's tool (`SOUND_OWED_WRITE=1`), run on 28d5aead and again on e62db7a7: it wrote nothing.
+
+**A run thrown away, no fault.** A whole run on 1e5c257a begun 5:06:47 AM MT was stopped by my hand at
+5:20:26 AM MT to take card 6 and the finding in. Nothing is said from it.
+
+**Said plainly.**
+- The red commit a5b7cd4b says "5:22 AM MT"; the machine's clock read 5:21:23 after it. The hour of every
+  commit since is read off the clock in the commit's own command.
+- 28d5aead was pushed red (one test, not mine, named in its subject) so that J could build on it; it was
+  mailed to J alone as red, never handed in.
+- At 5:36 AM MT git on this machine named no author ("Author identity unknown"): the clone holds no
+  user.name and no user.email, and the machine no longer gives them; the merge at 5:28 AM still had them.
+  I set the two in this clone's own config (.git/config, nowhere else) to the name and address every commit
+  of this branch already carries, read off my own commit d61c72c6 and typed by nobody. STATED so that the
+  lead can say otherwise. UNKNOWN: why the machine stopped giving them.
+
+**The two picks of `bombardier.ts` that stand as picks (the lead's word of 5:09 AM MT), each with its line.**
+1. One blast takes one share off the one bar, however many of the two bodies it catches. LA6-ashen-citadel.md
+   l.81 "it deals `bombardier.self_blast_share` damage to their shared health bar" names one blast and one
+   bar, and not a blast that reaches both. To undo: a share a body caught.
+2. The second body's open stand cuts nothing of the loop. l.81 names the struck warden's stagger and not what
+   becomes of the attack under way; l.160 "its marks not yet live are cleared" is said of the boss's stagger,
+   and the loop is the first body's. An attack thrown from the second body while it stands is the
+   signature's to hold back.
+No pick is new since 47f01834 in a file of mine. Card 6's own picks are SIGNS B's, in B's report.
+
+**SIGNS B's two notes of 5:16 AM MT, and my pick on each.**
+- MEASURED by B: the second body is asked before the loop's step, so with the word `open` the Hammer stands
+  open one tick after `fight.open`, and as many ticks. MY PICK: left as it is; B's test holds exactly that,
+  and no line of the card names a tick. Tick for tick would need the role to ask the second body after the
+  loop's step: one move in `bombardier.ts`, if ordered.
+- A second and third ring of one Lob take a share again on a Hammer already open (up to three shares a Lob).
+  As built: pick 1 above is one share a blast, and each ring is a blast of its own; `bombardier-twin.test.ts`
+  says it. UNKNOWN whether the plan wants one share an attack: no line names it.
+
+**NOT DONE.**
+- O895 (the mapper, 5:15 AM MT): `warlord.ts` `marksOf`'s `neutral: Shape[]` and `trails.shapes` stay typed
+  Shape. They may open to any shape of the contract once SIGNS A's 010adfbf (in A's 8febc6fa, handed in for
+  t39, not on main) is main: I build on nothing that is not main. Red first, the trial after.
+- O857: SIGNS A's WAITS A2 and A3, not built; neither blocks a hook.
+- BUILD-37 9 (b), the Skylord held aloft inside the walls: after the contract's walls' seam is main.
+
+**For the trial's union, from J (5:36 AM MT), STATED by J from a scratch merge of J's agent/boss-39 f94b16d0
+with this branch, not measured by me:** `shared-part.test.ts` meets clean; `tests/sim/boss/lane-ends.test.ts`
+is my file and conflicts with J's 8825aec7 (the same mend as my 862e84d4 with other comments): my side
+whole, J's falls; `tests/sound/owed.json`: both lowered it by the tool, so the tool again after the union,
+nothing by hand.
 
 ## T39 HAND-IN ON THE LANDED MAIN: the flip mend, hook 4, the Frame's `raised`, CROSSFIRE'S DOOR (the role's half) (Dec 4, 2026, 5:01 AM MT)
 
