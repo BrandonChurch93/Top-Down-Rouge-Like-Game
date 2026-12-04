@@ -1,5 +1,46 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 11:33 AM MT. D HURT 1 (agent/enemies-summon, on top of D UNDER 1 3e37b560): Host.hurt tells the hit it lands
+
+MANIFEST NOT MOVED. Three commits over 3e37b560 (red 1b46c5eb, code fafdff57, this report with one line
+number of a test's comment); the tree holds main 878347f4 as SUMMON 1 does (NOT the gates' main c4e49921:
+the line comes after the larger trial, on the main it leaves, by the lead's 11:07 AM and 11:24 AM).
+
+THE YES (the lead, 10:30 AM, point 4): "Host.hurt as a new sender of enemyHit: YES, red first". The lines of
+the contract read (told to the contract's builder at 10:45 AM): src/sim/contract/events.ts l.69, "one for
+each hit that lands"; l.75 to l.78 (H13), "a hit no weapon of the rider dealt (the Sapper's blast, the Dead
+Fuse) says `source: 'enemy'`; such a hit is credited to no weapon ... `weapon` may be null on such a hit".
+
+WHAT IT HOLDS (src/sim/enemies/index.ts, Host.hurt, one line): after the health is taken, one
+`enemyHit { id: the struck body, weapon: null, amount: what landed (the class's damage, or what was left of
+the body's health), crit: false, pos: the struck body's, source: 'enemy' }`. Nothing where nothing lands (a
+body gone or at no health, a part, a body the boss owns: the guard above it, unmoved). No guard is asked, no
+`smite`, no `shockSpent`. A lethal strike tells the hit and still no enemyKilled, no kill counted (`fall`'s
+standing PICK: no credit), as before. Sole caller: sapper.ts `blastBodies` (the live blast and the Dead Fuse).
+
+MEASURED
+- tests/sim/enemies/hurt-hit.test.ts, 4 tests, real module on the bed of driver.ts: a strike that leaves the
+  body alive; a strike that kills (amount = what was left; no kill told, stats.kills unmoved); nothing told
+  for a gone body, a part, a boss's body; a real Sapper's live blast on the Ogre-Knight beside it and the Dead
+  Fuse of a Sapper killed by the starter weapon (the Sapper's own end by its blast tells no hit of itself).
+- RED FIRST: on 1b46c5eb 3 of 4 red ("expected [] to deeply equal [ { type: 'enemyHit' ..."); the fourth
+  (nothing lands) is green there and RED with the telling moved above the guard (4 of 4 red, tried and put back).
+- The sounds' owed list: tests/sound/owed.test.ts 6/6 and tests/sound/pairing.test.ts 9/9 pass with no
+  rewrite (SOUND_OWED_WRITE not run: nothing moved). src/sound/signals.ts l.136 already reads `source ===
+  'enemy'` as no weapon.
+- tsc exit 0. QUICK LIST, alone, 11:27 to 11:33 AM MT on fafdff57: 153 files, 152 passed, 1 failed; 2,386
+  passed, 1 failed, 3 skipped, 2 todo. The red is tests/sim/director/walls-ride.test.ts, the stored ride
+  replays/la1-1-none-seed-3.json at checkpoint 24: the same red with the same played values as on 3e37b560
+  (diff of the two outputs: equal), known on this tree (the t39 stampede-lane mark; a main's matter).
+- After the quick list one line number in the test's head comment was set right (l.68 to l.69); the file was
+  run again alone, 4/4, tsc 0.
+- PICKs 162 in 23 files (none new).
+
+STATED: readers that sum hits by weapon (the screens' model.ts l.648, the weapons) were not run here beyond
+tsc; the whole run on the main the trial leaves is where they are measured.
+
+NOT DONE: no whole run (it is this line's one whole run after the trial); no ride with a Sapper stored.
+
 ## Dec 4, 2026, 11:23 AM MT. D UNDER 1 (agent/enemies-summon, on top of D WALLS 1 68cb60ac): a status pays under ground; a true death there
 
 MANIFEST NOT MOVED. Two commits over 68cb60ac; the tree holds main 878347f4 as SUMMON 1 does (NOT yet the

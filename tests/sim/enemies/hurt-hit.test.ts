@@ -1,6 +1,6 @@
 // A STRIKE OF A BODY ON ANOTHER BODY IS TOLD AS A HIT (contract 3, H13: src/sim/contract/events.ts l.75 to
 // l.78, "a hit no weapon of the rider dealt (the Sapper's blast, the Dead Fuse) says `source: 'enemy'`; such
-// a hit is credited to no weapon ... `weapon` may be null on such a hit"; l.68, "one for each hit that
+// a hit is credited to no weapon ... `weapon` may be null on such a hit"; l.69, "one for each hit that
 // lands"; ENEMIES-behaviours.md l.283, l.305). The lead's yes of Dec 4, 2026, 10:30 AM MT: Host.hurt, by
 // which the Sapper's blast and the Dead Fuse land on other bodies, tells one enemyHit for each hit that
 // lands. What such a death pays stays as it was (index.ts, fall: no kill is told, no credit).
