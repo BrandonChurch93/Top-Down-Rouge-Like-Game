@@ -1,5 +1,19 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 12:49 PM MT, Dec 4: HAND-IN for the next trial, on the larger trial's head 0592589f: the A7 cure and halt(); ONE RED FILE in the whole run, the head's own
+
+HAND-IN: agent/signs-b 79bb0625425898f0fd52fb75e20a762be5feb582 (the measured sha; this report is the commit after it and moves no file of src/ or tests/). It is 59ab3797 (the A7 cure and halt() on main c4e49921, whole run green there, the section below) merged with origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e, as the lead's mail of 11:58 AM asks. Merge, no rebase, no force; no conflict; the trailer once. It takes 4414d8c7's place.
+
+- WHOLE RUN, MEASURED on 79bb0625, ALONE on the machine (nothing beside it): 11:59:27 AM to 12:33:27 PM MT, exit 1, 986 test files: 985 passed, 1 FAILED; 14,690 tests passed, 5 FAILED, 6 expected fail, 57 skipped, 13 todo; 2,029.81 s (log /tmp/whole-T.log, not committed).
+- THE ONE RED FILE: tests/bots/bar-view.test.ts, 5 of 17 failed (the level told is a lord's; wide, ipad, phoneUpright, phoneSideways: the app tells the rules the same views). It is the riders' file and the red the lead's mail of 11:58 AM names on the head; I touched nothing of it.
+- CONTROL, MEASURED: the same file alone on the head 0592589f itself, with no commit of mine (detached, the same node_modules), 12:33:54 to 12:41:04 PM MT: exit 1, the SAME 5 of 17 failed, by name, 12 passed. So the red is the head's, not this rev's. Every other file of the whole run: green.
+- MEASURED on 79bb0625, alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 passed.
+- IN A REAL BROWSER (Chromium), MEASURED on 79bb0625, each alone: the older-build check 12:41:33 to 12:41:49 PM MT, exit 0, ALL PASS, 16 judged PASS, 0 FAIL, 6 SEEN; the page check 12:41:54 to 12:48:42 PM MT, exit 0, ALL PASS, 38 judged lines, 0 FAIL, 9a 0 LATE of 500, 9b 0 LATE of 52, section 10 (halt) three lines PASS.
+- WHAT DIFFERS FROM THE HEAD, MEASURED (7 paths): src/app/save/saves.ts; tests/app/save/halt.test.ts (new), hiding.test.ts, old-build-check.mjs, page-check.mjs, page/entry.ts; this report.
+- A STORED RIDE: STATED not moved (no path of src/sim, src/data, bots/ or replays/ differs from the head). NOT MEASURED by a replay. No test of mine reads replays/ or judged/.
+- NOT RUN on this union: halt's 12 controls (red on main c4e49921's union at 10:35 AM, the section below), the A7 cure's three controls and the red revs (the old main); other browsers than Chromium.
+- NOT DONE BY THIS REV, as before: no page of the game calls halt until the screens' half lands on a union with it.
+
 ## 11:12 AM MT, Dec 4: HAND-IN for the round after the larger trial: the A7 cure and halt() on main c4e49921, WHOLE RUN green
 
 HAND-IN: agent/signs-b 4414d8c7efbc6aa025c68f62eb802cdc516ae8ea (the measured tree; this report is the commit after it and moves no file of src/ or tests/). It is cd604b83 (the A7 cure 5ac5aebf, the older-build check's line E 51924cc1, halt() cd604b83, each red first) merged with the larger trial's final b5f7fa64, so with main c4e49921194f085fe13acf34129f40f56903ac34, and the report commit of the section below. What each rev is and how it was made red first is in the section below (points 3 and 5).
