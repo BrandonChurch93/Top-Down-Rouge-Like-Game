@@ -436,6 +436,42 @@ describe('Loose Drum: the push and the roll (l.57, l.59)', () => {
     expect(d(f).hit).toBe(false);
   });
 
+  it('it breaks on a pillar in its way, as on the ring of light (l.27): gone on the tick it meets it, the pillar stays, nobody is staggered', () => {
+    const run = (withPillar: boolean): { on: string; x: number } => {
+      const f = titan();
+      smashed(f);
+      const dr = drum(f);
+      const ring = f.state.boss!.ring!;
+      const b = bossBody(f);
+      b.pos = { x: ring.x, y: ring.y - ring.r / 2 };
+      // A round pillar on the drum's roll line, west of it: as wide as the drum is across.
+      const pillar = { id: 1, class: 'pillar' as const, shape: { kind: 'circle' as const, x: dr.x - half(f) * 6, y: dr.y, r: half(f) } };
+      if (withPillar) f.state.field.solids = [pillar];
+      pushWest(f);
+      until(f, () => {
+        b.pos = { x: ring.x, y: ring.y - ring.r / 2 };
+        return d(f).drums.length === 0;
+      }, 'the drum breaks');
+      expect(d(f).brokeAt).toBe(f.state.clock.tick);
+      expect(d(f).hit).toBe(false);
+      expect(own(f).phase === 'earned').toBe(false);
+      if (withPillar) {
+        expect(f.state.field.solids).toEqual([pillar]);
+        // It met the pillar on this tick and had not the tick before.
+        const met = (x: number): number => solidGap(drumShape(f.ctx, { x, y: d(f).brokeY, rollsX: true }), pillar.shape.x, pillar.shape.y, pillar.shape.r);
+        expect(met(d(f).brokeX)).toBeLessThanOrEqual(0);
+        expect(met(d(f).brokeX + stride(f))).toBeGreaterThan(0);
+      }
+      return { on: d(f).brokeOn, x: d(f).brokeX };
+    };
+    const stopped = run(true);
+    const free = run(false);
+    expect(stopped.on).toBe('solid');
+    // With no pillar the same drum rolls on past that place, to the ring of light.
+    expect(free.on).toBe('ring');
+    expect(free.x).toBeLessThan(stopped.x);
+  });
+
   it('what it says (beats.ts, sayMoment): the roll on the tick the push starts it, once; the break on the tick it breaks on the ring of light or on a body, and the shins where it breaks on the Titan, one of the two and never both; a drum nobody pushes says nothing', () => {
     const ROLL = /drum_roll_rumble/;
     const SHINS = /drum_hit_shins/;
@@ -879,6 +915,35 @@ describe('Loose Drum: the Titan it strikes (l.57; ENEMIES-bosses.md l.161)', () 
     const over = lane(true);
     expect(over.lane).toBe(clear.lane);
     expect(over.toWall).toBe(clear.toWall);
+  });
+
+  it('a Charge that runs over a lying drum leaves it lying: the Titan\'s body goes through it, and the drum neither rolls nor breaks nor staggers it', () => {
+    const f = titan();
+    smashed(f);
+    const dr = drum(f);
+    until(f, () => own(f).phase === 'opening' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the opening');
+    const b = bossBody(f);
+    // The Titan west of the drum, its body a hair off the drum's side; the rider east, past the drum.
+    b.pos = { x: dr.x - half(f) - b.radius - NEAR, y: dr.y };
+    b.prev = { ...b.pos };
+    rideTo(f, { x: dr.x + half(f) + knight(f) * 2, y: dr.y });
+    tick(f);
+    expect(own(f).attack).toBe('charge');
+    expect(Math.cos(own(f).aim)).toBeGreaterThan(0);
+    untilPhase(f, 'strike', 'charge');
+    let through = 0;
+    while (own(f).phase === 'strike' && d(f).drums.length === 1) {
+      if (solidGap(drumShape(f.ctx, dr), b.pos.x, b.pos.y, b.radius) < 0) through += 1;
+      expect(dr.way).toBe(0);
+      expect(barriers(f).some((x) => x.id === dr.solid)).toBe(true);
+      expect(d(f).hit).toBe(false);
+      tick(f);
+    }
+    // The drum lay under the run to the end of its own time, and the run went on.
+    expect(through).toBeGreaterThan(0);
+    expect(d(f).brokeOn).toBe('');
+    expect(own(f).phase).toBe('strike');
+    expect(f.state.clock.tick).toBeGreaterThanOrEqual(dr.until);
   });
 
   it('READING: how long after a Smash ends the next Charge is told, against the drum\'s time on the floor', () => {

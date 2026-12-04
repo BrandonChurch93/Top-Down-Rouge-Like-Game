@@ -19,7 +19,7 @@ import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
 import { frame as worldFrame } from '../../world/index';
-import { endGateTick, groundAlphaMax, isGroundShape, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
+import { endGateTick, groundAlphaMax, groundShownAt, isGroundShape, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
 import { WashGate, WASH_TURN } from './wash';
 import { inMark, shotClearL } from './in-mark';
@@ -36,6 +36,22 @@ export const GROUND_LAYER = 'ground looks';
 /** True for an item of the list that is laid in the ground looks' layer. */
 function isGroundLook(it: DrawItem): boolean {
   return it.kind === 'shape' && isGroundShape(it.look);
+}
+
+/**
+ * Whether the ground looks' layer is shown once at the most (the game, always) or its parts are laid plainly
+ * at the strengths they asked, as a view with no such layer lays them.
+ */
+let groundCapped = true;
+
+/**
+ * For a dev page's and a test's red control (dev/ground-cap.mjs: "the layer off reads over the cap"; the
+ * lead's order of Dec 3, 2026, 2:51 PM MT): false lays the ground looks plainly, in their own box still, so
+ * that what they are laid at can be measured apart from the rest of the picture; true is the game's.
+ * Nothing of the game calls it.
+ */
+export function setGroundCapped(on: boolean): void {
+  groundCapped = on;
 }
 
 /** No list: between two pictures nothing is being laid. */
@@ -117,6 +133,9 @@ interface Layer {
   head?: Turn;
   /** Whether the picture being laid has opened its ground looks' layer yet. */
   grounded: boolean;
+  /** Of the ground looks' layer: its one filter, and whether it is on the layer now (groundCapped). */
+  cap?: AlphaFilter;
+  capped?: boolean;
 }
 
 function makeLayer(most = 0): Layer {
@@ -437,12 +456,18 @@ export class LevelView implements LevelScene {
     if (!ground) {
       ground = makeLayer(groundAlphaMax());
       ground.box.label = GROUND_LAYER;
-      ground.box.filters = [new AlphaFilter({ alpha: ground.most, resolution: 'inherit', antialias: 'inherit' })];
+      // Shown at the cap's floor on a screen's channel, never at a strength a screen rounds up over it
+      // (kinds.ts, groundShownAt). A part's own strength stays its share of the cap itself (`most`).
+      ground.cap = new AlphaFilter({ alpha: groundShownAt(), resolution: 'inherit', antialias: 'inherit' });
       ground.head = this.makeTurn();
       layer.ground = ground;
     }
     if (layer.grounded) return ground;
     layer.grounded = true;
+    if (ground.capped !== groundCapped) {
+      ground.capped = groundCapped;
+      ground.box.filters = groundCapped ? [ground.cap!] : null;
+    }
     ground.used = 0;
     ground.pictures = 0;
     const box = layer.box;
@@ -576,7 +601,7 @@ export class LevelView implements LevelScene {
     if (layer.most > 0) {
       // In the ground looks' layer: no wash, and the part's strength over the most the layer is shown at.
       mark = 0;
-      alpha = Math.min(1, alpha / layer.most);
+      if (groundCapped) alpha = Math.min(1, alpha / layer.most);
     }
     let g = layer.parts[layer.used];
     if (!g) {
@@ -622,7 +647,7 @@ export class LevelView implements LevelScene {
     // ground look's picture that adds light (`add`) is laid in the layer with the others, so it adds to the
     // layer and not to the ground, and the whole stays under the most. It is fainter than it was laid
     // alone on the ground. To undo: lay a picture with `add` in the picture's own layer (`this.world`).
-    if (layer.most > 0) alpha = Math.min(1, alpha / layer.most);
+    if (layer.most > 0 && groundCapped) alpha = Math.min(1, alpha / layer.most);
     const at = layer.used;
     let g = layer.parts[at];
     if (!g) {

@@ -11,7 +11,7 @@
 // rider's (contract 3, W5: Rider.rearHoof), and the rider's place while he has not written it.
 import { fusions, weapons as weaponRows } from '../../data/index';
 import { shapeBox, stepSeconds } from '../contract/index';
-import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, State } from '../contract/index';
+import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, State, Vec } from '../contract/index';
 import {
   addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, foes,
   freeze, guardFacts, inCapsule, inCircle, inSector, isBig, killsForHalo, killsNoted, mutationId, nearestFirst, num,
@@ -313,6 +313,21 @@ function fire(m: M, stage: number, own: JsonObject): void {
   }
 }
 
+/** An arc has no width of its own (the PICK below). */
+const NO_WIDTH = 0;
+
+/**
+ * For the scene (contract 3, W1; game-plan/GAME-PLAN-systems.md l.330, "an arc leaps from the mane to a near
+ * foe now and then", "arcs chain between foes"): one leap of the Storm line's arc, from where it leaves (the
+ * knight's place, or the foe it jumps from) to the foe it strikes, live on the tick of the strike alone.
+ * PICK (game-plan/BALANCE-build.md l.153, l.154 give the arc a radius to seek in and no width): a leap is a
+ * capsule of no radius, its two ends alone, as the Blight Curse's thread is (blight_curse.ts). To undo: a
+ * width of the data in `r`.
+ */
+function bolt(f: Fire, name: string, from: Vec, to: Vec): void {
+  show(f, name, { kind: 'capsule', x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: NO_WIDTH }, { from: f.now, until: f.now });
+}
+
 function storm(m: M, stage: number, own: JsonObject): void {
   const [minSpeed, gallopS, sparkRadius, scanS, rearm] = tuple('storm', 1);
   const f = fireOf(m, 'storm', own);
@@ -346,6 +361,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
   // "jump radius from last foe"): the arc leaps from the mount, a direct hit from the knight's place, and
   // each jump from the foe it leaves.
   strike(m, 'storm', first, hp!, { from: at });
+  bolt(f, `arc@${m.now}`, at, first.pos);
   if (stage < 3) return;
   const [jumps, jumpRadius, jumpHp] = tuple('storm', 3);
   const visited = [first.id];
@@ -355,6 +371,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
     if (!next) break;
     visited.push(next.id);
     strike(m, 'storm', next, jumpHp!, { from: last.pos });
+    bolt(f, `jump${i}@${m.now}`, last.pos, next.pos);
     last = next;
   }
 }
@@ -441,7 +458,15 @@ function holy(m: M, stage: number, own: JsonObject): void {
       if (order.length > 0) beat(f, 'fire', r.pos);
       // For a guard: a flash on the chosen bodies, with no body of its own and no place on the ground: a
       // direct hit that passes.
-      for (const e of order.slice(0, most)) strike(m, 'holy', e, hp!, { from: null }, true);
+      order.slice(0, most).forEach((e, i) => {
+        strike(m, 'holy', e, hp!, { from: null }, true);
+        // For the scene (contract 3, W1; game-plan/GAME-PLAN-systems.md l.334, "a flash Smites the strongest
+        // foes on screen now and then"): the flash on each chosen body, on the tick of its strike alone.
+        // PICK (game-plan/BALANCE-build.md l.160 gives the flash a count of bodies and no size): the flash is
+        // shown as the body it falls on, a circle at the body's place as wide as the body is to a hit
+        // (`hurtRadius`). To undo: a size of the data in `r`.
+        show(f, `glory${i}@${m.now}`, { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius }, { from: m.now, until: m.now });
+      });
     }
   }
 }
