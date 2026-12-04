@@ -9,6 +9,16 @@ import { canLoad, loadPack } from '../../../src/world/sheets/load';
 import { drop, hold, lookPainter, scaleFor, type PackJson } from '../../../src/world/sheets/pack';
 import { ROOT, buildAll } from '../../../pipeline/art/pack.mjs';
 
+/**
+ * The time limit of every test of this file, a named number of its own (the lead's rule of
+ * Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack, a carried file or
+ * decodes pictures; none stands on vitest's own 5,000). It is a limit of the machine's
+ * time, not an expect of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+
+
 const json = buildAll({ src: join(ROOT, 'pipeline/art/test-part'), format: 'png' }).packs.get('test')!.json as PackJson;
 const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'enemy', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: 'regular', t: 0, value: 1, flags: 0, ...over });
 function sink(now = 0) {

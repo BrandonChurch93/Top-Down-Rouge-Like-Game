@@ -12,17 +12,18 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { BANDS, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
+import { frameIn, type KitRegister } from '../../../src/ui/kit-register';
 
 type Sides = { left: number; top: number; right: number; bottom: number };
 type KitRow = { kind?: string; original?: string; sha256?: string; slice?: Sides; slice_pt?: number; band_pt?: number };
 type Part = { file: string; size: [number, number]; kind: string; slice?: Sides; slice_pt?: number; floor_inset_pt?: number; band_pt?: number[]; band_px?: number[]; band_from?: string; copy_of?: string; states?: Record<string, string> };
-type Band = { of: string; of_sha256: string; size: [number, number]; slice_pt: number; top: number; px: number[] | null; unread?: string[]; band_pt: number[] | null; from: string };
+type Band = { of: string; of_sha256: string; size: [number, number]; slice_pt: number; top: number; px: number[] | null; unread?: string[]; band_pt: number[] | null; from: string; ruled?: string };
 
 const made = build(ROOT);
 const parts = (made.register as { parts: Record<string, Part> }).parts;
 const files = made.files as Map<string, Uint8Array>;
 const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, KitRow>;
-const index = JSON.parse(readFileSync(join(ROOT, SRC, BANDS), 'utf8')) as { measure: { file: string; blob: string; lines: [number, number]; sha256: string; function: string; walk: string }; order: string[]; rows: Record<string, Band> };
+const index = JSON.parse(readFileSync(join(ROOT, SRC, BANDS), 'utf8')) as { measure: { file: string; blob: string; lines: [number, number]; sha256: string; function: string; walk: string }; order: string[]; rows: Record<string, Band>; ruled_none?: Record<string, string> };
 const maker = readFileSync(join(ROOT, SRC, 'bands/make.py'), 'utf8');
 
 /** The frames: the rows of the record that are frames and have a picture. Read from kit.json, not from the index. */
@@ -32,6 +33,10 @@ const laid = Object.entries(parts).filter(([, p]) => p.kind === 'frame');
 /** To the hundredth, as the maker rounds. */
 const hundredth = (v: number) => Math.round(v * 100) / 100;
 const SIDES = ['left', 'top', 'right', 'bottom'] as const;
+/** The frames ruled to name no band though their row of the record says one: the index's own list, each with its ruling. */
+const ruled = index.ruled_none ?? {};
+/** The row the lead ruled so (Dec 3, 2026, 6:48 PM MT: "plate.row names no band"). */
+const ROW = 'plate.row';
 
 /** A frame's shipped PNG: its middle row from the left and from the right, its middle column from the top and from the bottom (alpha), in the order of SIDES. */
 function middleLines(name: string): number[][] {
@@ -104,12 +109,49 @@ describe('the bands of the frames as drawn (KIT 13, KIT 14)', () => {
       expect(b.px, name).toBeNull();
       expect(b.unread!.length, name).toBeGreaterThan(0);
       for (const side of b.unread!) expect(SIDES as readonly string[], name).toContain(side);
-      const one = r.band_pt;
+      // A frame ruled to name no band (below) names none though its row of the record says one.
+      const one = ruled[name] === undefined ? r.band_pt : undefined;
       expect([name, b.from, b.band_pt]).toEqual([name, one !== undefined ? 'record' : 'none', one !== undefined ? [one, one, one, one] : null]);
       const row = parts[name];
       if (row && one === undefined) expect([name, row.band_pt, row.band_px, row.band_from]).toEqual([name, undefined, undefined, undefined]);
     }
     for (const name of frames.filter((n) => index.rows[n]!.from === 'picture')) expect(index.rows[name]!.unread, name).toBeUndefined();
+  });
+
+  it('plate.row names no band: its band_pt of the record is its gold line\'s inner edge, not where its face begins, so the register\'s row carries none and a reader of a frame\'s room finds nothing on it', () => {
+    // The lead's ruling of Dec 3, 2026, 6:48 PM MT ("plate.row names no band ... the register's row of plate.row
+    // carries no band_pt"), on the measure of work/reports/kit_builder.md ("plate.row: which line is the band").
+    expect(Object.keys(ruled)).toEqual([ROW]);
+    for (const why of Object.values(ruled)) expect(why.length).toBeGreaterThan(0);
+    // The record's own row is not touched: it still says its number, and the frame still cannot be read.
+    expect(typeof kit[ROW]!.band_pt).toBe('number');
+    const b = index.rows[ROW]!;
+    expect([b.from, b.band_pt, b.px, b.ruled]).toEqual(['none', null, null, ruled[ROW]]);
+    expect(b.unread!.length).toBeGreaterThan(0);
+    // Only a ruled row carries the word, and a ruled row is one the record names a band for.
+    for (const name of frames) expect(index.rows[name]!.ruled, name).toBe(ruled[name]);
+    for (const name of Object.keys(ruled)) expect(kit[name]?.band_pt, name).not.toBeUndefined();
+    // The register: nothing of a band, and no floor inset either (the two things a reader of a frame's room takes:
+    // the screens' `frameIn` reads `band_pt`, else `floor_inset_pt`, else gives null and the word is held as composed).
+    const row = parts[ROW]!;
+    expect(row.kind).toBe('frame');
+    expect([row.band_pt, row.band_px, row.band_from, row.floor_inset_pt]).toEqual([undefined, undefined, undefined, undefined]);
+    // The other frame that keeps the record's own band is let be.
+    const kept = frames.filter((n) => index.rows[n]!.from === 'record');
+    expect(kept.length).toBeGreaterThan(0);
+    expect(kept).not.toContain(ROW);
+    // The maker types no number for it: the list is names and words.
+    expect(maker).toMatch(/RULED_NONE = \{/);
+    expect(/RULED_NONE = \{[^}]*\d+\.\d+[^}]*\}/.test(maker)).toBe(false);
+  });
+
+  it('the screens\' reader of a frame\'s room (frameIn) gives null on plate.row, so a word laid on it is held as composed; a frame whose band is read still gives its band', () => {
+    // The lead's ruling of Dec 3, 2026, 6:48 PM MT: "frameIn on a plate.row gives null (a head word on it is held as composed)".
+    const register = made.register as unknown as KitRegister;
+    expect(frameIn(register, ROW)).toBeNull();
+    const read = laid.filter(([, p]) => p.band_from === 'picture').map(([name]) => name);
+    expect(read.length).toBeGreaterThan(0);
+    for (const name of read) expect(frameIn(register, name)?.band, name).toBe(Math.max(...parts[name]!.band_pt!));
   });
 
   it('reads the same on the shipped PNG frames: ink right before the reach, and from the reach to the middle of the line nothing as strong as it; a frame not read has a painted middle', () => {

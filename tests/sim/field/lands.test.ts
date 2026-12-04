@@ -7,13 +7,17 @@
 // rules a land changes one thing: where the solids stand, since the ground's seed takes the land. Which
 // drawn prop a solid shows in a land is the scene's, from the land, the solid's class and its id.
 // Every expected number is read from the data or computed from it; none of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels, planTable, settingNumber } from '../../../src/data/index';
 import { levelId, solidGap, solidsOf } from '../../../src/sim/contract/index';
 import type { Fixture, Solid, SolidShape, Vec } from '../../../src/sim/contract/index';
 import { OPEN_FIELD, cellId, cellSide, mapShape, solidsNear } from '../../../src/sim/field/solids';
 import { BED_SEEDS } from '../integration/bed';
 import { fieldFixture } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const GAP = settingNumber('prop_min_gap_L');
 const START_CLEAR = settingNumber('prop_start_clear_L');

@@ -30,6 +30,48 @@
     "paleShare": 0.75,
     "mostOfARoundPainted": 0.7991
   },
+  "curls": {
+    "sheet": "original/t3_curls.png",
+    "sha256": "b544b776e7210c9257912dc417d484c5c47ab50b7abb6c07ddef2e806d3b0f8e",
+    "curls": 8,
+    "middle": [
+      628.3,
+      614.4
+    ],
+    "shrunkBy": 0.6502,
+    "movedOutPx": [
+      0.0,
+      6.5,
+      9.1,
+      9.1,
+      9.8,
+      11.7,
+      17.1,
+      21.7
+    ],
+    "reachPx": [
+      397.6,
+      398.6,
+      398.6,
+      398.7,
+      398.8,
+      399.0,
+      399.0,
+      399.2
+    ],
+    "innerPx": 233.0,
+    "atDeg": [
+      42,
+      91,
+      140,
+      181,
+      225,
+      269,
+      316,
+      360
+    ],
+    "mostOfARoundPainted": 0.811
+  },
   "pieces": {
     "smoke": {
       "paintBox": [
@@ -45,6 +87,14 @@
         143,
         878,
         881
+      ]
+    },
+    "curls": {
+      "paintBox": [
+        116,
+        116,
+        909,
+        908
       ]
     }
   }
