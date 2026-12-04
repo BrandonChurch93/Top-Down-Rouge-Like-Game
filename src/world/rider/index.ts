@@ -341,6 +341,9 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
       tailRot = RIG.haltTurn.tail * slack;
     }
   }
+  // BUILD-38 (the manager on Brandon's words, Dec 3, 2026): `A turn narrows the rider by nothing. On the tick his
+  // facing changes he is laid mirrored, whole`. That is the data's `facing_flip_s` at 0: the flip then has no
+  // ticks and the lines below are not run; they stay for a value above 0 (the lead's pick: nothing deleted).
   // the squash flip: the width runs from the old facing through nothing to the new one over `facing_flip_s`.
   // It steps by the whole tick of the rules and is read at the middle of that tick, so the steps stand evenly
   // either side of nothing and no picture lays a rider of no width: the least is one part in `flipTicks` of his
@@ -439,7 +442,16 @@ export function flashShare(flags: number, cap: number = world.FLAG.hitTint): num
  * `reduced` lays the capped shape wherever the item carries `flash`, `off` lays none. `sinceEnd`: the ticks
  * since the run's end, where the page's sink carries none.
  */
-export interface Proof { alter?: (item: WorldItem, now: number) => WorldItem; flashing?: 'reduced' | 'off'; sinceEnd?: (now: number) => number | undefined }
+export interface Proof {
+  alter?: (item: WorldItem, now: number) => WorldItem;
+  flashing?: 'reduced' | 'off';
+  sinceEnd?: (now: number) => number | undefined;
+  /**
+   * A length of the squash flip that is not the data's, in ticks: the flip's own tests and a proof of the turn as
+   * it was. The game gives none: since BUILD-38 the data's `facing_flip_s` is to be 0 and he is mirrored whole.
+   */
+  flipTicks?: number;
+}
 
 /**
  * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `cape` is one of the two
@@ -447,8 +459,9 @@ export interface Proof { alter?: (item: WorldItem, now: number) => WorldItem; fl
  * `line` is one of the two ways the outline meets the white shape (FlashLine); `proof` is a proof page's.
  */
 export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = true, line: FlashLine = FLASH_LINE, proof: Proof = {}): WorldPainter {
+  let own: RiderPlan | undefined;
   return (given: WorldItem, sink: WorldSink): void => {
-    const p = riderPlan();
+    const p = proof.flipTicks === undefined ? riderPlan() : (own ??= { ...riderPlan(), flipTicks: proof.flipTicks });
     const item = proof.alter ? proof.alter(given, sink.now ?? 0) : given;
     // `sinceEnd` is WorldSink's own name since main fc03d98d (src/contracts/world.ts l.302; R79): the gate's
     // ticks since the run's end, absent while the run goes on; without it the fall shows its last picture.

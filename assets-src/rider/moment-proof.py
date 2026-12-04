@@ -316,5 +316,70 @@ elif mode == 'prompt':
     bar(d, W, BAR + CH, f"{BIG}00 percent. The prompt itself is the screens' and not on this page; the body on his place is the foe that felled him.")
     bar(d, W, H - BAR, tree_words)
     print(save(sheet, f"Knight under the revive prompt drawn whole, before and now, own ride of {os.path.basename(facts[1]['replay'])[:-5]} fallen at step {at}"))
+elif mode == 'turn':
+    # ONE ROW of the turn as it is since BUILD-38 (the plain mirror): a picture a tick from step <at> on, the wide window at
+    # 100 percent, cut round the rider (the camera keeps him near the middle). Reads out/work/rider/strip/ as
+    # proof.mjs --strip <at> --ticks 16 --only wrote it; the facing's change is read off the pictures by nobody: the steps are
+    # named under each and the scan (proof.mjs --scan) names the turn's step, given as the 4th word.
+    CW, CH, N = 200, 180, 12
+    turned = int(sys.argv[4])
+    W, H = CW * N, BAR + CH + BAR + BAR
+    sheet, d = new(W, H)
+    for i in range(N):
+        im = Image.open(os.path.join(ROOT, f'out/work/rider/strip/{at + i:05d}.png')).convert('RGB')
+        cx, cy = im.width // 2, im.height // 2 - CH // 6
+        sheet.paste(im.crop((cx - CW // 2, cy - CH // 2, cx + CW // 2, cy + CH // 2)), (i * CW, BAR))
+        d.text((i * CW + CW // 2, BAR + CH + BAR // 2), f"step {at + i}" + (', HE TURNS' if at + i == turned else ''), font=font, fill=(232, 230, 222), anchor='mm')
+    bar(d, W, 0, f"THE TURN AS IT IS (BUILD-38): on the tick his facing changes he is laid mirrored, whole. A picture a tick, 100 percent, the wide window. facing_flip_s {settings['facing_flip_s']['raw']} in this working tree.")
+    bar(d, W, H - BAR, tree_words)
+    print(save(sheet, f"Rider turn as it is, the plain mirror, one row a tick, own ride of la1-1-none-seed-0 steps {at} to {at + N - 1}"))
+elif mode in ('floor-pick', 'floor'):
+    # The aura over the palest and the darkest piece of the floor (BUILD-37 10 (c)). `floor-pick`: from the field's picture of
+    # `proof.mjs --floor <step>` (no enemy on it), the mean lightness (Rec. 709 luma of the picture's own 0 to 255) of every piece
+    # PIECE_L square, EDGE_L clear of the window's edges and of the rider; prints the two as --place for the second run.
+    # `floor`: the sheet. The measures are the sheet's own, none of the game's.
+    import numpy as np
+    PIECE_L, EDGE_L = 1.25, 2.5
+    folder = os.path.join(ROOT, 'out/work/rider/floor')
+    fact = json.load(open(os.path.join(folder, 'floor.json')))
+    if fact['step'] != at or fact['enemies'] != 0: sys.exit(f"the field's picture is of step {fact['step']} with {fact['enemies']} enemies")
+    field = Image.open(os.path.join(folder, 'floor.png')).convert('RGB')
+    px = np.asarray(field).astype(float)
+    luma = 0.2126 * px[..., 0] + 0.7152 * px[..., 1] + 0.0722 * px[..., 2]
+    p, rx, ry = fact['rider']['pxPerL'], fact['rider']['x'], fact['rider']['y']
+    S, E = int(PIECE_L * p), int(EDGE_L * p)
+    def light(cx, cy): return float(luma[round(cy - S / 2):round(cy + S / 2), round(cx - S / 2):round(cx + S / 2)].mean())
+    if mode == 'floor-pick':
+        pieces = []
+        for cy in range(E, field.height - E, 8):
+            for cx in range(E, field.width - E, 8):
+                if abs(cx - rx) < E and abs(cy - ry) < E: continue
+                pieces.append((light(cx, cy), cx, cy))
+        pieces.sort()
+        dark, pale = pieces[0], pieces[-1]
+        print(f"darkest {dark[0]:.1f}, palest {pale[0]:.1f} of 255, over {len(pieces)} pieces")
+        print('--place "' + ';'.join(f'{(c[1] - rx) / p:.2f},{(c[2] - ry) / p:.2f}' for c in (pale, dark)) + '"')
+    else:
+        place = json.load(open(os.path.join(folder, 'place.json')))
+        CW, CH, BW, BH, BIG, LIFT = 300, 260, 200, 180, 3, 40
+        W, H = max(6 * CW, 2 * BW * BIG), BAR + CH + BAR + BH * BIG + BAR
+        sheet, d = new(W, H)
+        said = []
+        for i, name in enumerate(('palest', 'darkest')):
+            r0 = place['plain'][i]
+            said.append(f"{name} {light(r0['x'], r0['y']):.1f}")
+            x, y = round(r0['x']), round(r0['y']) - LIFT
+            x0 = (W - 6 * CW) // 2 + i * 3 * CW
+            sheet.paste(field.crop((x - CW // 2, y - CH // 2, x + CW // 2, y + CH // 2)), (x0, BAR))
+            for k, kind in enumerate(('plain', 'aura')):
+                r = place[kind][i]
+                im = Image.open(os.path.join(folder, f'{kind}-{i}.png')).convert('RGB')
+                x, y = round(r['x']), round(r['y']) - LIFT
+                sheet.paste(im.crop((x - CW // 2, y - CH // 2, x + CW // 2, y + CH // 2)), (x0 + (k + 1) * CW, BAR))
+                if kind == 'aura': sheet.paste(im.crop((x - BW // 2, y - BH // 2, x + BW // 2, y + BH // 2)).resize((BW * BIG, BH * BIG), Image.NEAREST), ((W - 2 * BW * BIG) // 2 + i * BW * BIG, BAR + CH + BAR))
+        bar(d, W, 0, f"THE GOLDEN AURA OVER THE PALEST (left three) AND THE DARKEST (right three) PIECE OF THE FLOOR seen at step {at}, wide window, 100 percent: the floor alone, the knight laid there, the same with the aura {place['after']} ticks after a rise.")
+        bar(d, W, BAR + CH, f"{BIG}00 percent, with the aura. Mean lightness of the piece ({PIECE_L} L square, Rec. 709 luma of 255): {', '.join(said)}. His picture alone is laid there by the proof page; the rise is the page's hand.")
+        bar(d, W, H - BAR, tree_words)
+        print(save(sheet, f"Golden aura over the palest and the darkest floor, own ride of {os.path.basename(fact['replay'])[:-5]} at step {at}, laid there by the proof page"))
 else:
-    sys.exit('moment-proof.py flashing|aura|fall|revive|end|lord|windows-rise|windows-fall|prompt <step> "<words of the tree>"')
+    sys.exit('moment-proof.py flashing|aura|fall|revive|end|lord|windows-rise|windows-fall|prompt|floor-pick|floor <step> "<words of the tree>"')

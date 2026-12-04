@@ -44,6 +44,7 @@
 //                                               then the same after another body's hit; into out/work/rider/lord/ (lord-reduce/ with --reduce on)
 //     --revive <step> ... --film <lead>,<tail> [--on yes]   no sheet's pictures: a clip of the rise at the game's own speed, into --out
 //     --revive <step> ... --near <L>               who stands within <L> of him by the rules on each picture, into revive.json
+//     --floor <step> [--place "dx,dy;dx,dy" --after 30]   no still: the field at <step>; with --place his picture alone on those pieces of it, plain and with the aura
 //     --only                                    with --strip: the strip alone, no still of the four windows
 //     --movie <step> --ticks 240 --words "<what>"   no still: a clip of the wide window at the game's own speed, a picture a step from that step
 //                                               on, into --out as `Dusk Knight - <what> - <W>x<H>.mp4` (BUILD-31 (d): the hit judged in motion)
@@ -75,7 +76,7 @@ const stillStep = Number(a.still);
 const only = typeof a.window === 'string' ? a.window : 'wide';
 const clipStep = a.clip === undefined ? null : Number(a.clip);
 const clipSeconds = typeof a.seconds === 'string' ? Number(a.seconds) : 5;
-if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !(a.strip !== undefined && a.only) && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
+if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.floor === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !(a.strip !== undefined && a.only) && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
 const file = JSON.parse(readFileSync(at(replay), 'utf8'));
 const name = basename(replay, '.json');
 const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 'object');
@@ -363,6 +364,50 @@ try {
       }
       console.log(`proof: death at step ${end.step} (route ${end.end}, health ${end.hp}); ${ages.length} pictures after it over ${ticks} ticks in ${dir}; the world's tick at the last ${stood.tick}, the gate's ${stood.gateTick}`);
       if (errors.length || outside.length) { failed = true; console.error(`proof: FAULT in the death: ${errors.join(' | ')}`); }
+      await context.close();
+      break;
+    }
+    if (a.floor !== undefined) {
+      // no still: THE AURA OVER TWO PIECES OF THE FLOOR, the wide window. The ride stepped to <step>; without --place one picture of
+      // the field (floor.png, floor.json) from which the sheet's script names the palest and the darkest piece; with
+      // --place "dx,dy;dx,dy" (L from the rider's own place) his picture alone is laid on each: plain, then a rise by the page's
+      // hand at that step and the world stepped --after ticks on: with the aura. The pictures never committed.
+      if (key !== 'wide') { await context.close(); continue; }
+      const dir = 'out/work/rider/floor';
+      mkdirSync(at(dir), { recursive: true });
+      const stood = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.floor));
+      const shot = async (file) => {
+        const got = await page.evaluate(() => { const counts = window.riderLevel.show(0); return { rider: counts.rider, url: window.riderLevel.png(0) }; });
+        writeFileSync(at(`${dir}/${file}.png`), pngBytes(got.url));
+        return got.rider;
+      };
+      const fact = { replay, step: stood.step, tick: stood.tick, enemies: stood.enemies, hz: loaded.hz, width, height, treeData: loaded.treeData, sameData: loaded.sameData };
+      if (a.place === undefined) {
+        fact.rider = await shot('floor');
+        writeFileSync(at(`${dir}/floor.json`), JSON.stringify(fact, null, 2) + '\n');
+        console.log(`proof: the field at step ${stood.step} (tick ${stood.tick}, ${stood.enemies} enemies) in ${dir}/floor.png`);
+      } else {
+        const places = String(a.place).split(';').map((p) => p.split(',').map(Number));
+        const after = Number(a.after ?? 30);
+        fact.places = places; fact.after = after; fact.plain = []; fact.aura = [];
+        for (const [i, [dx, dy]] of places.entries()) {
+          await page.evaluate(([x, y]) => window.riderLevel.place(x, y), [dx, dy]);
+          fact.plain.push(await shot(`plain-${i}`));
+        }
+        await page.evaluate(() => window.riderLevel.place(null, 0));
+        fact.rise = await page.evaluate(() => window.riderLevel.rise());
+        // the world rides on, so the same piece of the field is named anew from where the rider is now
+        fact.was = await page.evaluate(() => window.riderLevel.where());
+        fact.rode = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.floor) + after);
+        const moved = await page.evaluate(() => window.riderLevel.where());
+        for (const [i, [dx, dy]] of places.entries()) {
+          await page.evaluate(([x, y]) => window.riderLevel.place(x, y), [dx - (moved.x - fact.was.x), dy - (moved.y - fact.was.y)]);
+          fact.aura.push(await shot(`aura-${i}`));
+        }
+        writeFileSync(at(`${dir}/place.json`), JSON.stringify(fact, null, 2) + '\n');
+        console.log(`proof: the aura on ${places.length} pieces of the floor at step ${stood.step}, ${after} ticks after a rise by the page's hand, in ${dir}`);
+      }
+      if (errors.length || outside.length) { failed = true; console.error(`proof: FAULT on the floor's page: ${errors.join(' | ')}`); }
       await context.close();
       break;
     }

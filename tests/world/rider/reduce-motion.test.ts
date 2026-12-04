@@ -51,7 +51,11 @@ describe('Reduce motion: the rider\'s painter on the scene\'s own item', () => {
     }
   });
 
-  it('and with the setting off the same turn of the same scene is the squash: narrower than whole on its first tick, whole again after facing_flip_s', () => {
+  it('and with the setting off the same turn of the same scene is the squash: narrower than whole on its first tick, whole again after facing_flip_s', (ctx) => {
+    // BUILD-38: the data's `facing_flip_s` is to be 0 and he is mirrored whole; the scene reads the flip's length from
+    // the data, so on such a tree it names no squash to lay and this test of the squash is moot: it skips itself
+    // (tests/world/rider/turn-whole.test.ts holds the turn there; painter.test.ts holds the flip's code on a length of its own).
+    if (flip === 0) ctx.skip();
     const { model, state } = begin();
     model.setReduceMotion(false);
     step(model, state);

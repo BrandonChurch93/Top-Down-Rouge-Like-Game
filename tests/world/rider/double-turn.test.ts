@@ -33,7 +33,11 @@ const turn = (state: State): void => { state.rider.facing = state.rider.facing =
 describe('a turn inside a turn: the rider\'s painter on the scene\'s own item', () => {
   const flip = riderPlan().flipTicks;
 
-  it('the scene names the turn before, and the second turn starts where the first stood: no jump of width on any tick, no picture of no width at any quarter of a tick, whole again in the time he was away', () => {
+  it('the scene names the turn before, and the second turn starts where the first stood: no jump of width on any tick, no picture of no width at any quarter of a tick, whole again in the time he was away', (ctx) => {
+    // BUILD-38: the data's `facing_flip_s` is to be 0 and he is mirrored whole; the scene reads the flip's length from
+    // the data, so on such a tree it names no squash to lay and this test of the squash is moot: it skips itself
+    // (tests/world/rider/turn-whole.test.ts holds the turn there; painter.test.ts holds the flip's code on a length of its own).
+    if (flip === 0) ctx.skip();
     expect(flip).toBeGreaterThanOrEqual(4);
     for (let back = 1; back < flip; back += 1) {
       const { model, state } = begin();
@@ -78,6 +82,10 @@ describe('a turn inside a turn: the rider\'s painter on the scene\'s own item', 
   // (on main since 2b954df4, T31), and from that tree on this test runs; where a scene's item carries none it
   // skips itself.
   it('takes a third turn inside the second, and every turn of a row, up where he stood, where the scene gives turnFrom: rows of five turns 1 to 5 ticks apart, no jump of width on any tick, no picture of no width at any quarter of a tick', (ctx) => {
+    // BUILD-38: the data's `facing_flip_s` is to be 0 and he is mirrored whole; the scene reads the flip's length from
+    // the data, so on such a tree it names no squash to lay and this test of the squash is moot: it skips itself
+    // (tests/world/rider/turn-whole.test.ts holds the turn there; painter.test.ts holds the flip's code on a length of its own).
+    if (flip === 0) ctx.skip();
     const given = (item: WorldItem): number | undefined => item.turnFrom;
     {
       const { model, state } = begin();
