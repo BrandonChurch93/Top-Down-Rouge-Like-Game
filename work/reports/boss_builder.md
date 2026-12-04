@@ -40,7 +40,7 @@ test of a kill), 4b42775e and 89a39c5d (cardOf).
   as it is. Whether those are "marks not yet released" of l.72 is the enemies' agent's to say; I spend
   nothing whose `effect` says it cannot hurt.
 - A RULE MOVER: a ride in which a harmful mark of the enemies outlives its maker to a clearing moves from
-  that tick. Which stored rides move: see MEASURED, the replay.
+  that tick. No stored ride moves (MEASURED below, the replay: 7 of 7).
 
 ### 2. B632, the tell of Crossed Graft (O851; game-plan/sound/cues.tsv l.934)
 
@@ -104,8 +104,10 @@ test of a kill), 4b42775e and 89a39c5d (cardOf).
   the replay stopped for it): 3 of 3 passed, that test 14,856 ms.
 - `nice -n 15 npx tsc --noEmit -p .`: exit 0. `nice -n 15 npm run build`: exit 0 ("built in 5.07s").
 - The boss folder on 89a39c5d (`npx vitest run tests/sim/boss`): 148 files, 2,660 passed, 10 skipped, 9 todo.
-- `npm run replay`: NOT IN at this stamp. The first replay of g43 was stopped by me (by its process group) to run
-  the timed-out file alone; started again alone at 10:21 PM MT on the same scratch. Its line is added here.
+- `nice -n 15 npm run replay`, on the same scratch at 89a39c5d, alone, 10:21 to 10:43 PM MT (the first
+  replay of g43 was stopped by me, by its process group, to run the timed-out file alone): exit 0, "PASS 7 of
+  7 replays equal at every checkpoint and at the end, and at 30, 60, 120 pictures a second". The clearing
+  mend moves no stored ride: all seven are LA1.1 (added 10:44 PM MT).
 
 ### PICKS
 
