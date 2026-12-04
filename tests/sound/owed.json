@@ -79,9 +79,6 @@
       "B179 bossBeat enemy_la4_great_roc|B179",
       "B182 bossBeat enemy_la4_great_roc|B182"
     ],
-    "LA4 Giant Sandstone Golem": [
-      "B213 bossBeat enemy_la4_giant_sandstone_golem|B213"
-    ],
     "LA5 Frostbow Draugr": [
       "B223 attackBeat enemy_la5_frostbow_draugr|Wall-Shatter Ricochet|tell",
       "B224 bossBeat enemy_la5_frostbow_draugr|B224",
