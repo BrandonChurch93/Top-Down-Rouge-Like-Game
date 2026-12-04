@@ -142,6 +142,40 @@ describe('a part that shares its boss\'s bar (index.ts, damage)', () => {
     expect(second.hp).toBe(second.maxHp - amount);
   });
 
+  it('the fight names every body of the one bar (contract, BossFight.enemyIds, B10: "in id order, `enemyId` among them"): both ids by the tick\'s end, and from a hit', () => {
+    const { f, first, second } = pair();
+    const fight = f.state.boss!;
+    // The second body was laid after the tick's step: nothing is told yet.
+    expect('enemyIds' in fight).toBe(false);
+    tick(f);
+    const ids = [first.id, second.id].sort((p, q) => p - q);
+    expect(fight.enemyIds).toEqual(ids);
+    expect(fight.enemyIds).toContain(fight.enemyId);
+    // A hit tells it too, on a fight no tick has told yet.
+    const other = pair();
+    expect('enemyIds' in other.f.state.boss!).toBe(false);
+    strike(other.f, other.second, other.first.maxHp / [other.first, other.second].length);
+    expect(other.f.state.boss!.enemyIds).toEqual([other.first.id, other.second.id].sort((p, q) => p - q));
+  });
+
+  it('absent = the one body of `enemyId`: a part with no such word is never named, and the key is gone on the tick the sharing part is', () => {
+    const { f, first, second } = pair();
+    const fight = f.state.boss!;
+    tick(f);
+    expect(fight.enemyIds).toHaveLength([first, second].length);
+    // The word taken off the part (a role's to do): the fight is the one body's again.
+    delete second.ai['shared'];
+    tick(f);
+    expect('enemyIds' in fight).toBe(false);
+    // Back on, and the part itself gone.
+    second.ai['shared'] = true;
+    tick(f);
+    expect(fight.enemyIds).toHaveLength([first, second].length);
+    second.gone = true;
+    tick(f);
+    expect('enemyIds' in fight).toBe(false);
+  });
+
   it('(d) no fight of the data lays a part that shares the bar today: every middle boss, two loops of each fight, the rider standing', () => {
     const seen = new Set<string>();
     let fights = 0;
@@ -168,6 +202,7 @@ describe('a part that shares its boss\'s bar (index.ts, damage)', () => {
               if (e.form === 'part') parts += 1;
               expect(e.ai['shared'], `${x.who} of ${level}: a body of the boss's that shares its bar`).toBeUndefined();
             }
+            expect(f.state.boss !== null && 'enemyIds' in f.state.boss, `${x.who} of ${level}: the fight names more bodies than its one`).toBe(false);
           }
           fights += 1;
         });
