@@ -41,6 +41,51 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## BUILD-36: the lanes of the five roles, measured against their cards (Dec 3, 2026, 5:24 PM MT)
+
+The lead's mail of 5:01 PM MT. MEASURED 5:21 to 5:23 PM MT on my tip 9dc01bf5 (the merge of main fc03d98d
+into agent/boss-2; the role files are main's but for the Roc's perch), by a scratch test in my folder,
+deleted after its run; no file of the branch changed. The measure: each role alone on the test frame
+(`roleFixture`, no signature), plain and stronger, 9,000 ticks each (the Runner with a rider kept 2.5 L from
+it, the others with a rider who stands; the Skylord in land 4 too, for its rolling drum). On every tick each
+boss hazard whose shape is a capsule is laid against the card's line as the role's own bag holds it (the
+line `x0, y0, x1, y1` in `fight.own` that the capsule's axis lies on): "back" is how far the shape reaches
+behind the line's start, "front" how far beyond its end, each the largest seen; 0 is "to the end and no
+farther". Every shape of these is a capsule today (`kind: 'capsule'`), none a box; none reaches beyond its
+card to the SIDES (its radius is half the card's width), and each covers less than the card's rectangle
+in its four corners (the round ends).
+
+| Card | The card's lane | The told shape | Told: beyond start / end | What hurts | Hurts: beyond start / end |
+| --- | --- | --- | --- | --- | --- |
+| S1 Swoop, S4 Cross Swoop (l.431, l.464) | 1.8 L wide, ring wall to ring wall (12 L) | capsule on the whole line, radius 0.9; its mark `stampede` carries the same capsule | 0.9 / 0.9, both beyond the ring's wall | the leading 1.8 L (`leadingBand`), a capsule along the lane | 1.633 / 0: on the dive's first ticks the band's back lies behind the wall it starts at |
+| S2 Block Drop's rolling drum, land 4 (LA4-scorched-wastes.md l.123) | 3.0 L long, 1.0 L wide, from where the block lands | capsule on the whole line, radius 0.5 | 0.5 / 0.5 | a capsule over the way rolled in the tick, radius 0.5 | 0.5 / 0.417 |
+| M1 Fan Volley, M2 Tracking Burst, M4 Bolt Wall (l.314, l.327, l.348) | 0.25 L wide, from the bow to the ring wall (6.2 to 10.6 L in the rides) | capsule on the whole line, radius 0.125 | 0.125 / 0.125 | a capsule over the part flown in the tick, radius 0.125 | 0.125 / 0.125 |
+| R2 Knife Flick (l.567) | 0.25 L wide, from the body's edge to the first wall | capsule on the whole line, radius 0.125 | 0.125 / 0.125 | as the bolts | 0.125 / 0.125 |
+| R3 Wheel and Gore (l.577) | 1.4 L wide, 5 L long | capsule drawn in by 0.7 at both ends, radius 0.7 | 0 / 0 | the leading 1 L (`leadingBand`, l.155) | 0.861 / 0: on the charge's first ticks the band's back lies behind the lane's start, over the boar |
+| Bo2 Fuse Roll (l.385) | 1.0 L wide, 7 L long | capsule drawn in by 0.5 at both ends, radius 0.5 | 0 / 0 | the leading 1 L (`leadingBand`) | 0.947 / 0: as the Gore, over the Bombardier |
+| W4 Muster Line (l.521, l.524) | a row 1.2 L deep, wall to wall, one gap 2.1 L wide | two capsules, one a side of the aisle, radius 10.6 | into the aisle 0; 10.6 beyond the ring's two walls along the march | two capsules across the march, radius 0.6, depth 1.2 | into the aisle 0 (the round end touches its edge); 0.6 beyond the ring's wall at the row's far ends; depth 1.2, the card's |
+
+Not a lane or a line with a length and a width, by their shapes in the same rides: S2 Block Drop (circle),
+S3 Rookery Call (ring), R1 the caltrops (circles), R4 Cart Fishtail (sector), Bo1, Bo3, Bo4 (circles), M3
+(circles), W1 to W3 (no capsule laid).
+
+WHAT HURTS BEYOND ITS CARD (faults by BUILD-36; mended first in my next rev, a red test first):
+
+1. `leadingBand` (role.ts) at a travel's start: the band is `deep` long behind its front from the first
+   tick, so while the front is less than `deep` along the lane its back lies behind the lane's start: R3
+   0.861 L (over the boar's own place: a rider beside the boar, within the lane's half width, is hurt
+   where no lane is drawn), Bo2 0.947 L, S1 and S4 1.633 L (behind the ring's wall, where no rider stands).
+2. The flying shots (M1, M2, M4, R2) and the land 4 drum: the capsule over the part flown in the tick has
+   its round ends on the line's own ends, so it hurts half a width (0.125 L; the drum 0.5 L) behind the
+   start on the first tick and beyond the end on the last (for the shots beyond a wall; for the drum
+   beyond where it halts, on open floor).
+3. The Muster Line's row hurts 0.6 L beyond the ring's wall at its far ends, where no rider stands; it
+   hurts nothing in the aisle.
+
+WHAT IS TOLD BEYOND ITS CARD (the form is the boss agent's and the contract agent's to settle; nothing
+built): S1, S4, the bolts, the knives and the drum by half a width at each end; the Muster Line's two sides
+beyond the ring's wall. R3 and Bo2 are told to their ends and no farther, less the four corners.
+
 ## BUILD-32B: the manager's three asks, measured (Dec 3, 2026, 4:30 PM MT)
 
 The lead's mail of 4:05 PM MT. Nothing is built for any of it. All three measured on 20d4dc9c (main
