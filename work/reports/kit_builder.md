@@ -3,6 +3,13 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
+## THE SHEETS' REGISTER READ AGAINST HOLDS: EQUAL; MAIN MERGED (2:29 to 2:43 PM MT, Dec 4, 2026; written 2:43 PM MT)
+
+- THE SHEETS' BUILDER, 2:29 PM MT: the round's packs on trial/t41 aff077ff handed in as 7f227947ca04788d752f806870da76222e316014 (origin/agent/world-sheets-t41). MEASURED by me in a worktree of that sha (removed after): KIT 26 c3d54c58 is its ancestor; pipeline/art/ui_kit.mjs, assets-src/ui-kit and tests/world/kit do not differ from it; `node pipeline/art/ui_kit.mjs --check` whole, 203 parts on 197 pictures, 202 files, 28,030,975 bytes; holdsOf on that tree against the committed files: 0 faults, 203 rows and 191 sheets with a word, 0 differ (run 101, over 35, menus 55); `over_screens` equals asksOver over both halves' screens (nine); the kit built there equals the committed pack.json row for row and register.json byte for byte. Against my build of c3d54c58: every file's word the same, only register.json's bytes differ (the screens' two mouse lessons), no picture's. Mailed to the lead, one line and its measure, 2:41 PM MT.
+- THE LEAD, 2:39 PM MT, the landing mail: main a54155291fac91162d53f0ffaf8e611070722d58 since 2:35 PM MT; this round is trial/t41 aff077ff, closed; the round after wants one sha that holds main by a merge and a whole run alone on its union with trial/t41's head.
+- MERGED main a5415529 into the branch = 4f35dffce6e85531929bc63f2c7d0624bfc64c07 (no conflict). MEASURED on it, 2:42 PM MT: tsc 0; the kit built 203 parts on 197 pictures, 202 files, 28,031,023 bytes; quick list 19 of 19 files, 216 passed, 1 expected fail (29.71 s). `--check` against main's committed pack faults ("not what the sources give now") until the sheets' pack of this round lands: main's pack is older than KIT 26. NOT a hand-in: no whole run on it, nothing new in it.
+- IN HAND: nothing of the kit waits. A part or a row asked by name is answered; no new picture.
+
 ## KIT 26 TAKEN (the lead, 2:01 PM MT, Dec 4, 2026; written 2:01 PM MT)
 
 - THE LEAD: c3d54c58 TAKEN for the round after, one sha, in d951a479's place. STATED by it: d951a479, 0592589f and the packs' 236a9d36 are its ancestors; it lies clean on the round's tree after 29 others (the sheets' builder's held.json with its new word beside HOLDS, no clash). THE TWO PICKS: YES both (RIDE_OVER; the save notices stay `run`).
