@@ -1,5 +1,33 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 4, 2026, BODIES 2: THE HERALD'S WALK TAKEN AGAIN WITH THE HORN LOW (take 2), AND BOTH WALKS LAID AS LOOPS BEFORE A CUT (the lead's mail of 9:56 AM MT). Branch `agent/bodies-q4`. No key cut yet, no code of the game, no `part.json`.
+
+Written at 10:07 AM MT. Start of the bodies' work: 9:36 AM MT, Dec 4. Takes: 3 made in all (Crossbowman 1, Herald 2), every one `gpt_image_2_6_flare` named in the call; kept: the Crossbowman's take 1 as his walk (the lead's ruling); the Herald's take 1 as the model for wind-up and strike, his take 2 held. The tripwire of 12 with none kept: Herald 2 of 12.
+
+### What it holds
+- `assets-src/body-la1-warhorn-herald/original/t2_move.png` (2146x733, sha256 c7c05dfc730acf652460c34b45c6947848e29f6dc011fe219c48b398053b949e, made 9:59 AM MT; the file's caBX block says gpt-image-2.6-flare), its prompt in `original/prompts.json` and whole in `RECIPE.md`, a row of `ASSETS.md`.
+- `loop-sheet.py` in both folders (one script): the walk at the clip's own rate tick by tick at the game's size on land 1's floor beside the Boar Raider's walk, the keys at 300 percent, a film of three seconds under `out/work/bodies-q4/` (NOT committed). It reads the step rate, the clip table's row Move, the gaits and the drawn lengths from `src/data` and types none of them; it proves before it writes (the count of keys; no two keys one picture; every tick differs from the one before it exactly where a key changes; the film's frames with different keys differ).
+- `look-sheet.py` (both folders, one script): takes a look file by name, writes its measures to the file the look names, reads the helm's share for each figure (`soldierBands`) and draws a tick where it measured the helm.
+- Three sheets under `proof/`: the Herald's first sheet of take 2 (2400x3879, 2,755,508 B, quality 88), the Herald's loop (3410x2260, 2,641,711 B, quality 92), the Crossbowman's loop (3074x1997, 2,026,631 B, quality 92).
+
+### MEASURED
+- Herald take 2 at the cut's size: the soldier 364, 367, 364, 368 px for the approved 362; the banner's top 428 to 436 px over the feet for 430, its cloth 265 to 270 px tall for 256 and 108 to 175 px wide for 130 (it streams on two keys and hangs on two); the danger colour 0 px on every key. The first figure (the copy asked) is again the smaller: 333 px wide for 384.
+- Loops, at the game's size: Crossbowman 4 keys at 8 a second (Walk), loop 30 ticks, heights 56, 56, 54, 56 px; Herald 4 keys at 6 a second (Slow), loop 40 ticks, heights 74, 75, 74, 75 px, the soldier 63, 63, 63, 64 px.
+- THE COLUMN A KEY IS SET ON: with the keys on the middle of the stance (the bodies' `cut-keys.py`) the head's middle jolts 6.6 px across the Crossbowman's loop and 4.9 px across the Herald's (on a passing key he stands on the rear boot with the body ahead of it); on the middle of the paint's weight it jolts 0.6 px and 1.6 px. The Boar Raider's own keys, the same measure on the stance: 2.2 px at most.
+- NOT RUN: `npm test`, `tsc`, the build. No code of the game and no test changed.
+
+### PICKS
+- PICK (the lead's mail of 9:56 AM, `so that the short far step and the twin steps are judged as a walk`; `assets-src/body-la1-battering-rammer/loop-proof.py` at d2eee4e2 sets its keys on the paint's weight): the keys of both bodies are set on the middle of the paint's weight. One option of `keys.json` in my copy of `cut-keys.py`; said to the bodies' builder.
+- PICK (this folder's `look.json`, `soldierBands`): the helm's share of each figure's box is read off the figure's line of highest paint and drawn on the sheet as a tick.
+
+### What a fresh eye would fault: on the sheets and in each `RECIPE.md`, whole.
+
+### A LESSON of BODIES 1's slip: I name my own folders in a command; never a glob over `assets-src/body-la1-*`, which holds three owners' folders.
+
+### NOT DONE
+- The Crossbowman's keys and his other sheets (next, without the lead's word); the Herald's keys (after the lead's word on take 2).
+- The upper left corner still with the interface on, the lance's point for each facing (both after the larger trial lands); O366, O907.
+
 ## Dec 4, 2026, BODIES 1: THE FIRST SHEETS OF THE BRIGAND CROSSBOWMAN (EN1-4) AND THE WARHORN HERALD (EN2-1), one take each, the walk (the lead's mails of 9:28 and 9:32 AM MT; the bodies' builder's of 9:31 AM). Branch `agent/bodies-q4`, from the taken wall still cb061f32. No key cut, no code, no `part.json`.
 
 Start of this work: 9:36 AM MT, Dec 4 (after the wall still's mail). Written at 9:51 AM MT. Working minutes on the two bodies: about 16. Takes: 2 made (one a body), both `gpt_image_2_6_flare` named in the call, both held for the lead's word; the tripwire of 12 with none kept: 1 of 12 each. The rider's count stays 10 made, 10 kept.

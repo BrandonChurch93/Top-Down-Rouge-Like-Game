@@ -4,7 +4,7 @@ floor, at the palest and at the darkest place, beside the approved figure, at 10
 mail of Dec 4, 2026, 9:28 AM MT: `the first sheet (the look or the walk) laid at the game's size on land 1's
 painted floor, palest and darkest place, beside the approved figure at 100 and 300 percent`).
 
-  python3 assets-src/<body>/look-sheet.py            from the repo's root, after the floor's stills
+  python3 assets-src/<body>/look-sheet.py [look.json] from the repo's root, after the floor's stills
                                                       (assets-src/rider/floor-proof.sh: out/work/rider/floor-r23/)
 
 It reads look.json beside it (which take, which figure is which, the body's class in the plan's table, its
@@ -17,7 +17,7 @@ two keys are equal pixel for pixel; every figure laid on the floor is read back 
 less the plain floor) and stands as tall as the one factor says, within a pixel. Where one does not hold it
 stops with `NOT PROVEN` and writes nothing. The sheet's own picks, no number of the game, are the named values.
 """
-import importlib.util, io, json, os, subprocess, sys, tempfile
+import importlib.util, io, json, os, re, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
@@ -154,7 +154,7 @@ def wrap(draw, text, font, width):
 
 
 def main():
-    look = json.load(open(os.path.join(HERE, 'look.json')))
+    look = json.load(open(os.path.join(HERE, sys.argv[1] if len(sys.argv) > 1 else 'look.json')))
     tool = danger_tool()
     approved = trim(Image.open(os.path.join(HERE, look['approved'])).convert('RGBA'))
     take = Image.open(os.path.join(HERE, look['take'])).convert('RGBA')
@@ -168,8 +168,9 @@ def main():
     cal = cuts[names.index('cal')]
     L = drawn_length(look['className'])
     band = look.get('soldierBand')
+    bands = look.get('soldierBands', {})    # where a figure's helm stands at another share of its box (the horn low: a narrower box)
     length_px = approved.height - (helm_top(approved, band) if band else 0)   # what the drawn length measures on the approved figure
-    cal_px = cal.height - (helm_top(cal, band) if band else 0)                # the same measure on the take's cal
+    cal_px = cal.height - (helm_top(cal, bands.get('cal', band)) if band else 0)                # the same measure on the take's cal
     s = length_px / cal_px                                              # the sheet's one factor: the cal's measure as long as the approved figure's
     place = json.load(open(os.path.join(ROOT, FLOOR, 'place.json')))
     px_l = place['plain'][0]['pxPerL']
@@ -187,7 +188,7 @@ def main():
     feet = [b[3] for b in boxes]
     for (n, im), i in zip(at_cut, range(-1, len(cuts))):
         d = danger_of(tool, im, look['danger'] == 'quarrel')
-        top = helm_top(im, band) if band else 0
+        top = helm_top(im, bands.get(n, band)) if band else 0
         rows.append({'name': n, 'w': im.width, 'h': im.height, 'soldier': im.height - top, 'over': top,
                      'feetRow': None if i < 0 else feet[i], 'danger': d})
     base = rows[0]
@@ -285,15 +286,21 @@ def main():
     sheet = Image.new('RGB', (WIDE, H), (24, 24, 28))
     d = ImageDraw.Draw(sheet)
     y = M
+    take_no = re.match(r't(\d+)_', os.path.basename(look['take'])).group(1)
     for f, l in head_lines:
         d.text((M, y), l, font=f, fill=(240, 236, 224) if f is f_t else (205, 205, 205)); y += f.size + 10
     y += 20
-    d.text((M, y), f'THE APPROVED {look["label"]} (left, at the take\'s scale) AND TAKE 1 WHOLE, as the tool returned it ({take.width}x{take.height}, shown at {100 * tk_s:.0f} percent on mid grey)', font=f_h, fill=(240, 200, 120)); y += 40
+    d.text((M, y), f'THE APPROVED {look["label"]} (left, at the take\'s scale) AND TAKE {take_no} WHOLE, as the tool returned it ({take.width}x{take.height}, shown at {100 * tk_s:.0f} percent on mid grey)', font=f_h, fill=(240, 200, 120)); y += 40
     d.rectangle((M, y, M + ap_w, y + row1_h), fill=GREY)
     d.rectangle((2 * M + ap_w, y, 2 * M + ap_w + tk.width, y + row1_h), fill=GREY)
     cal_box = boxes[names.index('cal')]
     sheet.paste(ap, (M + (ap_w - ap.width) // 2, y + round(cal_box[3] * tk_s) - ap.height), ap)
     sheet.paste(tk, (2 * M + ap_w, y), tk)
+    if band:   # the helm's top as measured, drawn on each figure of the take: the measure can be checked by eye
+        for n, b, c in zip(names, boxes, cuts):
+            bd = bands.get(n, band)
+            hy = y + round((b[1] + helm_top(c, bd)) * tk_s)
+            d.line([(2 * M + ap_w + round((b[0] + bd[0] * c.width) * tk_s), hy), (2 * M + ap_w + round((b[0] + bd[1] * c.width) * tk_s), hy)], fill=(120, 230, 255), width=2)
     y += row1_h + 6
     d.text((M + 6, y), 'approved ' + look['label'], font=f_s, fill=(220, 220, 220))
     for n, b in zip(names, boxes):
@@ -328,10 +335,11 @@ def main():
     open(os.path.join(HERE, 'proof', name), 'wb').write(buf.getvalue())
     json.dump({'sheet': name, 'bytes': buf.tell(), 'quality': q, 'sheetFactor': s, 'gameFactor': g, 'L': L, 'pxPerL': px_l, 'lengthPx': length_px,
                'figures': [{k: v for k, v in r.items()} for r in rows], 'readBack': read_back, 'takeBoxes': boxes},
-              open(os.path.join(HERE, 'proof', 'look-sheet.json'), 'w'), indent=1)
+              open(os.path.join(HERE, 'proof', look.get('measures', 'look-sheet.json')), 'w'), indent=1)
     print(name, buf.tell(), 'B, quality', q)
     for l in m:
         print(l)
 
 
-main()
+if __name__ == '__main__':
+    main()
