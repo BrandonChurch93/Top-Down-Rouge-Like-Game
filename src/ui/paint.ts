@@ -22,11 +22,15 @@
 // MIRRORED (O539): a part whose item carries `flip` is drawn mirrored in its own box, before any `clip` cuts it.
 // BY STROKES: an icon the record draws by strokes in the label's colour (src/ui/icon-strokes.ts: icon.arrow,
 // icon.plus) is drawn from its glyph in the data, where the register has no picture of that name.
+// LIT (the record's `hl`, src/ui/lit.ts): a word in one colour whose item carries `hl` is drawn twice at one
+// place, in its own colour and in the `hl` colour, and each is shown where its letters are (`LitWord`): no
+// letter moves, each letter is drawn in one colour as any word is, and the shadow is the word's.
 import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
+import { litBands, litRuns, type Lit } from './lit';
 import { addressOf, addressesOf, codeOf, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
@@ -229,6 +233,15 @@ const trackOf = (item: Item): { piece: Piece; rect: Rect } | undefined => (item.
 /** The treatment of the styles a word is drawn in, told on the word's item by its name (compose.ts: the style's own, or the dead label's). */
 const treatmentOf = (item: Item & { kind: 'text' }): string | undefined => item.treatment;
 /**
+ * The strings of a word that are drawn in another colour, told on the word's item (`hl`: the element's strings
+ * and its `hl_color`, else the styles'; the composer's to hand, the lead's ruling of Dec 4, 2026, 5:09 AM MT).
+ * Null where the item carries none or no string of it is a letter.
+ */
+const litOf = (item: Item & { kind: 'text' }): Lit | null => {
+  const lit: Lit | undefined = item.hl;
+  return lit !== undefined && lit.words.some((word) => word !== '') ? lit : null;
+};
+/**
  * The lines of a word as the compose tool's page lays them, in the pixels of the word's own canvas: `top` is
  * where the first line begins under the canvas's top (over it where negative), `height` all the lines, each
  * `line` high. The page centres the FACE's rise and fall on each line (the baseline lies half the line and half
@@ -341,6 +354,38 @@ export class Cut extends Container {
     for (const one of drawn) this.addChild(one);
     this.addChild(this.window);
     this.mask = this.window;
+  }
+}
+
+/**
+ * A word with lit strings (src/ui/lit.ts): the word in its own colour and a copy of it in the lit colour, the
+ * same letters at the same place and scale, each with the word's shadow. The copy is shown inside the bands of
+ * the lit runs and the word outside them, so every pixel is the one's or the other's as it would stand alone.
+ * The bands are in the pixels the two are placed in. The words go back to the pool by `release`.
+ */
+export class LitWord extends Container {
+  readonly inside: Graphics;
+  readonly outside: Graphics;
+  constructor(readonly word: Text, readonly lit: Text, readonly bands: readonly Rect[]) {
+    super();
+    this.inside = new Graphics();
+    this.outside = new Graphics();
+    for (const band of bands) {
+      this.inside.rect(band.x, band.y, band.width, band.height);
+      this.outside.rect(band.x, band.y, band.width, band.height);
+    }
+    this.inside.fill();
+    this.outside.fill();
+    this.addChild(word, lit, this.inside, this.outside);
+    lit.mask = this.inside;
+    word.setMask({ mask: this.outside, inverse: true });
+  }
+  /** The two words, each without its mask and out of this holder. */
+  release(): Text[] {
+    this.word.mask = null;
+    this.lit.mask = null;
+    this.removeChild(this.word, this.lit);
+    return [this.word, this.lit];
   }
 }
 
@@ -597,6 +642,8 @@ export class ScreenPainter {
     if (key === this.key) return;
     this.key = key;
     const put = (child: Container): void => {
+      // A lit word's two words go back to the pool; its holder and the holder's two masks are let go.
+      if (child instanceof LitWord) { for (const inner of child.release()) put(inner); child.destroy({ children: true }); return; }
       if (child instanceof Text) {
         const list = this.pool.get(child.label) ?? [];
         list.push(child);
@@ -963,7 +1010,8 @@ export class ScreenPainter {
    */
   private dressed(item: Item & { kind: 'text' }, text: Text): Container[] {
     const dress = treatmentDress(treatmentOf(item));
-    if (dress === null) return [text];
+    // A word in one colour: itself, or with its lit strings (compose.py l.949: a style drawn in layers takes none).
+    if (dress === null) return [this.lit(item, text) ?? text];
     const fit = text.scale.x;
     const em = item.sizePx * fit;
     const out: Container[] = [];
@@ -983,6 +1031,43 @@ export class ScreenPainter {
       out.push(edge);
     }
     return [...out, text];
+  }
+
+  /**
+   * A word whose item carries lit strings, as the word and its copy in the lit colour (`LitWord`). Null where
+   * the item carries none, where no string stands in the drawn lines, or with no canvas to measure the lines on
+   * (a test under Node): the word is then drawn alone.
+   */
+  private lit(item: Item & { kind: 'text' }, text: Text): LitWord | null {
+    const lit = litOf(item);
+    if (lit === null || typeof document === 'undefined') return null;
+    const style = text.style;
+    const laid = CanvasTextMetrics.measureText(text.text, style);
+    const runs = litRuns(laid.lines, lit.words);
+    if (runs.length === 0) return null;
+    // The widths of a line's first letters, by the canvas's own measure of the word's face, on one line.
+    const single = style.clone();
+    single.wordWrap = false;
+    single.dropShadow = false;
+    const wide = (line: number, upTo: number): number => (upTo <= 0 ? 0 : CanvasTextMetrics.measureText((laid.lines[line] ?? '').slice(0, upTo), single).lineWidths[0] ?? 0);
+    const left = (line: number): number => (style.align === 'center' ? (laid.maxLineWidth - (laid.lineWidths[line] ?? 0)) / 2 : style.align === 'right' ? laid.maxLineWidth - (laid.lineWidths[line] ?? 0) : 0);
+    // The canvas's room about the lines (a shadow's reach) and a pixel more: the outer bands cover it.
+    const room = Math.ceil(style.padding) + 1;
+    const fit = text.scale.x;
+    const bands = litBands(runs, { lines: laid.lines, wide, left, lineHeight: laid.lineHeight, spacing: style.letterSpacing, pad: room, width: laid.width + room * 2, height: laid.height + room * 2 })
+      .map((band) => ({ x: text.x + (band.x - room) * fit, y: text.y + (band.y - room) * fit, width: band.width * fit, height: band.height * fit }));
+    const label = JSON.stringify([text.label, 'lit', lit.color.color]);
+    let copy = this.pool.get(label)?.pop();
+    if (!copy) {
+      const inLit = style.clone();
+      inLit.fill = lit.color.color;
+      copy = new Text({ text: text.text, style: inLit });
+      copy.label = label;
+    }
+    copy.scale.set(fit);
+    copy.position.set(text.x, text.y);
+    copy.alpha = item.alpha * lit.color.alpha;
+    return new LitWord(text, copy, bands);
   }
 
   /** A copy of a word's letters in one colour, with a stroke of that colour and a soft shadow where given: a layer of its treatment. From the pool like any word. */
