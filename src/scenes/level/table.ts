@@ -78,6 +78,13 @@ export interface PictureSink extends PartSink {
   readonly markPalette?: string;
   inMark?: WorldSink['inMark'];
   /**
+   * Whether a box of the ground, in L, touches an enemy danger mark of this picture AS PAINTED (in-mark.ts,
+   * markOver; the lead's ask of Dec 4, 2026, 3:33 PM MT, for the ice of a held body). Not a drawn missile,
+   * not a warning. The scene's own word until src/contracts/world.ts says it of WorldSink; a painter reads it
+   * as absent where the one who lays cannot say.
+   */
+  markOver?(x0: number, y0: number, x1: number, y1: number): boolean;
+  /**
    * A piece of a picture: what of the frame, laid as `picture` lays it, lies inside the box from (x0, y0) to
    * (x1, y1), in L; a bound may be without end (Infinity). The box is of the picture's own frame: the ground
    * turned by `rot` about the picture's place (x, y), so the box's sides run along the picture's (with no

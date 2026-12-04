@@ -155,6 +155,11 @@ function toCard(it: DrawItem, x: number, y: number): number {
  */
 export function inPaintedMark(it: DrawItem, x: number, y: number, outset: number = markOutsetL()): boolean {
   if (toCard(it, x, y) > outset) return false;
+  return inPaintLeft(it, x, y, outset);
+}
+
+/** inPaintedMark's second half, for a place already known to lie within `outset` of the card: the cut and the hole. */
+function inPaintLeft(it: DrawItem, x: number, y: number, outset: number): boolean {
   const shape = hazardLookParts(it.look).shape;
   if (it.cut && (shape === 'circle' || shape === 'ring' || shape === 'sector') && !inCutGrown(it.cut, it.x, it.y, x, y, it.size, outset)) return false;
   const hole = it.hole;
@@ -197,4 +202,137 @@ export function inMark(list: readonly DrawItem[], x: number, y: number, clearL: 
     }
   }
   return false;
+}
+
+/**
+ * How many times a box is halved each way in the search for a painted place of it (boxInPaintedMark): the
+ * finest places asked are the middles of a lattice of 2^3 by 2^3 over the box.
+ * PICK (the lead's ask of Dec 4, 2026, 3:33 PM MT, says "touches an enemy danger mark ... AS PAINTED" and no
+ * fineness of the answer; no line of the plan gives one): three halvings, the same in every window, so that
+ * every picture and a replay get one answer. The scene's own fineness, no number of the game. To undo: this
+ * count.
+ */
+export const MARK_OVER_HALVINGS = 3;
+
+/** A rounding's width of a turn, in radians: a cut's piece is taken this much wider before a box is called clear of it. */
+const SPAN_HAIR = 1e-6;
+
+/**
+ * Whether no place of the box about (cx, cy) can be painted by `it` for its hole or its cut, whatever its
+ * distance to the card (so the search need not halve it):
+ *  - the hole (inPaintLeft): the whole box lies deeper in the hole's rectangle than the outset;
+ *  - the cut (inCutGrown): seen from the mark's middle the box lies in the turn of no piece that reaches as
+ *    far as the box's nearest place. A piece reaches its own length, and one that reaches the card's rim
+ *    reaches the painted rim.
+ * It errs toward no: a box it cannot judge (the mark's middle inside its reach) is not called clear.
+ */
+function clearOfPaint(it: DrawItem, cx: number, cy: number, hx: number, hy: number, outset: number): boolean {
+  const hole = it.hole;
+  if (hole && hole.size > outset && hole.size2 > outset) {
+    const dx = cx - (hole.x + hole.x2) / 2;
+    const dy = cy - (hole.y + hole.y2) / 2;
+    const ux = Math.abs(cos(hole.angle));
+    const uy = Math.abs(sin(hole.angle));
+    const along = Math.abs(dx * cos(hole.angle) + dy * sin(hole.angle)) + hx * ux + hy * uy;
+    const across = Math.abs(dy * cos(hole.angle) - dx * sin(hole.angle)) + hx * uy + hy * ux;
+    if (along < hole.size2 - outset && across < hole.size - outset) return true;
+  }
+  const cut = it.cut;
+  if (!cut) return false;
+  const shape = hazardLookParts(it.look).shape;
+  if (shape !== 'circle' && shape !== 'ring' && shape !== 'sector') return false;
+  const dx = cx - it.x;
+  const dy = cy - it.y;
+  const d = hypot(dx, dy);
+  const reach = hypot(hx, hy);
+  if (d <= reach) return false;
+  const near = d - reach;
+  const way = atan2(dy, dx);
+  const span = Math.asin(reach / d) + SPAN_HAIR;
+  for (let i = 0; i < cut.length; i++) {
+    const p = cut[i]!;
+    const half = (p.to - p.from) / 2;
+    if (half < Math.PI && turnBetween(way, (p.from + p.to) / 2) > half + span) continue;
+    const far = p.r >= it.size ? Math.max(p.r, it.size + outset) : p.r;
+    if (near <= far) return false;
+  }
+  return true;
+}
+
+/**
+ * Whether the box about (cx, cy), `hx` and `hy` its half sides, holds a painted place of `it`, by halving:
+ *  - its middle is painted: yes;
+ *  - its middle lies farther from the card's shape than the outset and the box's own reach together: no
+ *    place of it is painted (toCard is a distance, so it changes no faster than the place moves): no;
+ *  - the whole of it lies in the mark's hole or in what a wall cut away (clearOfPaint): no;
+ *  - else its four quarters are asked, `left` times at the most.
+ * So it never says yes where no place of the box is painted, and it says yes wherever a middle of the
+ * finest lattice is painted. Between the two (a touch thinner than a cell of that lattice) it may say no.
+ */
+function paintInBox(it: DrawItem, cx: number, cy: number, hx: number, hy: number, outset: number, left: number): boolean {
+  const d = toCard(it, cx, cy);
+  if (d <= outset && inPaintLeft(it, cx, cy, outset)) return true;
+  if (d - hypot(hx, hy) > outset) return false;
+  if (left <= 0 || (hx <= 0 && hy <= 0)) return false;
+  if (clearOfPaint(it, cx, cy, hx, hy, outset)) return false;
+  const qx = hx / 2;
+  const qy = hy / 2;
+  const next = left - 1;
+  return paintInBox(it, cx - qx, cy - qy, qx, qy, outset, next)
+    || paintInBox(it, cx + qx, cy - qy, qx, qy, outset, next)
+    || paintInBox(it, cx - qx, cy + qy, qx, qy, outset, next)
+    || paintInBox(it, cx + qx, cy + qy, qx, qy, outset, next);
+}
+
+/**
+ * paintInBox of a whole box, and its four corners asked too where its middle is neither painted nor far: a
+ * box says yes wherever the point's word (inPaintedMark) says yes at its middle or at a corner of it.
+ */
+function boxTouches(it: DrawItem, cx: number, cy: number, hx: number, hy: number, outset: number): boolean {
+  const d = toCard(it, cx, cy);
+  if (d <= outset && inPaintLeft(it, cx, cy, outset)) return true;
+  if (d - hypot(hx, hy) > outset) return false;
+  if (hx <= 0 && hy <= 0) return false;
+  if (clearOfPaint(it, cx, cy, hx, hy, outset)) return false;
+  if (inPaintedMark(it, cx - hx, cy - hy, outset) || inPaintedMark(it, cx + hx, cy - hy, outset) || inPaintedMark(it, cx - hx, cy + hy, outset) || inPaintedMark(it, cx + hx, cy + hy, outset)) return true;
+  const qx = hx / 2;
+  const qy = hy / 2;
+  const next = MARK_OVER_HALVINGS - 1;
+  return paintInBox(it, cx - qx, cy - qy, qx, qy, outset, next)
+    || paintInBox(it, cx + qx, cy - qy, qx, qy, outset, next)
+    || paintInBox(it, cx - qx, cy + qy, qx, qy, outset, next)
+    || paintInBox(it, cx + qx, cy + qy, qx, qy, outset, next);
+}
+
+/**
+ * Whether the box of the ground from (x0, y0) to (x1, y1), in L, touches the hazard item `it` AS PAINTED
+ * (inPaintedMark's own mark: the card's shape grown by the outset, its cut and its hole), to the fineness of
+ * MARK_OVER_HALVINGS. The two corners may be said either way round.
+ */
+export function boxInPaintedMark(it: DrawItem, x0: number, y0: number, x1: number, y1: number, outset: number = markOutsetL()): boolean {
+  return boxTouches(it, (x0 + x1) / 2, (y0 + y1) / 2, Math.abs(x1 - x0) / 2, Math.abs(y1 - y0) / 2, outset);
+}
+
+/**
+ * Whether a box of the ground touches an enemy danger mark of the list AS PAINTED (the lead's ask of Dec 4,
+ * 2026, 3:33 PM MT, for the ice of a held body; `sink.markOver`): every item of the kind `hazard`, from its
+ * tell until it is gone, as inMark counts them. NOT a drawn missile (the kind `shot`) and NOT a warning: the
+ * ask names neither. A list of the picture's hazards alone (hazardsOf) costs the count of its marks.
+ */
+export function markOver(list: readonly DrawItem[], x0: number, y0: number, x1: number, y1: number, outset: number = markOutsetL()): boolean {
+  const cx = (x0 + x1) / 2;
+  const cy = (y0 + y1) / 2;
+  const hx = Math.abs(x1 - x0) / 2;
+  const hy = Math.abs(y1 - y0) / 2;
+  for (const it of list) {
+    if (it.kind === 'hazard' && boxTouches(it, cx, cy, hx, hy, outset)) return true;
+  }
+  return false;
+}
+
+/** The danger marks of a picture's list, into `out` (emptied first): what markOver asks. */
+export function hazardsOf(list: readonly DrawItem[], out: DrawItem[]): DrawItem[] {
+  out.length = 0;
+  for (const it of list) if (it.kind === 'hazard') out.push(it);
+  return out;
 }
