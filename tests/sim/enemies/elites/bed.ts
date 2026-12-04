@@ -526,8 +526,9 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
     if (canHurtNow(bed)) lastHarm = tick;
     const live = bed.hazards().filter((h) => h.phase === 'live');
     if (live.length > 0 && tick < began + ctx.ticks(n(tellKey))) early = true;
-    // A slow patch is no mark of a strike: it is live while it slows, and never hurts (CONTRACT 3, H5).
-    if (live.some((h) => h.own['harm'] !== true && h.effect !== 'slow')) neutralLive = true;
+    // A slow patch is no mark of a strike: it is live while it slows, and never hurts (CONTRACT 3, H5). Nor is
+    // a solid to be: it lies live under its crest while the crest stands, and never hurts (CONTRACT 3B).
+    if (live.some((h) => h.own['harm'] !== true && h.effect !== 'slow' && h.effect !== 'solid')) neutralLive = true;
     hits.forEach((spot, i) => { if (bed.touched(spot)) hit[i] = true; });
     misses.forEach((spot, i) => { if (bed.touched(spot)) missed[i] = true; });
   });

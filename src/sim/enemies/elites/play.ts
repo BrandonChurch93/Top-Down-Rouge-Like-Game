@@ -1113,15 +1113,38 @@ function layPools(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
   }
 }
 
-/** What a ridge's bracket carries to the tick it packs: the solid to raise and the ticks it stands. */
-interface Packed extends JsonObject { x: number; y: number; hx: number; hy: number; r: number; solid: number }
+/** What a ridge's bracket carries to the tick it packs: the solid to raise. Its ticks are the mark's own, `liveAt` to `endAt`. */
+interface Packed extends JsonObject { x: number; y: number; hx: number; hy: number; r: number }
 
-/** The ridges of the land in play: the brackets that are warned and the barriers the enemies raised that stand. */
+/**
+ * The ridges of the land in play: the brackets that are warned and the barriers the enemies raised that stand.
+ * A crest that stands is one ridge, counted by its barrier: the mark that lies live under it (`own.ridge`
+ * null from the tick it packed) is not counted a second time.
+ */
 function ridgesInPlay(state: State): number {
   let n = 0;
-  for (const h of state.hazards) if (h.own['ridge'] !== undefined && h.phase !== 'spent') n += 1;
+  for (const h of state.hazards) if (h.own['ridge'] !== undefined && h.own['ridge'] !== null && h.phase !== 'spent') n += 1;
   for (const b of state.field.barriers ?? []) if (b.owner === 'enemies') n += 1;
   return n;
+}
+
+/**
+ * "Drop pending or live land effects on an arena boundary or stage end, not merely because their source gets
+ * hit" (ENEMIES-behaviours.md l.517). True on a tick one of the two falls on.
+ * PICK (l.517 names no tick; ENEMIES-elites.md l.26: the elite uses its land's rule as the regulars do): the
+ * very read of the regulars' Sand Ridges, ../ridges.ts `atBoundary` (its PICK says why each line): the clock
+ * held 'cleared'; a fight's warning from the tick it ends on; a fight that is dying or dead. Written here
+ * and not imported: a hand reads the frame, the contract, the data and ../hand.ts, nothing else of the
+ * module's folder (the owner's rule; its word of Dec 4, 2026, 5:55 AM MT: "keep your own read with its PICK
+ * naming ridges.ts atBoundary"). tests/sim/enemies/elites/ridge-crest.test.ts asks every state of its table
+ * of that function too, so the two cannot part in silence. To undo: the body of this function.
+ */
+function landBoundary(state: State): boolean {
+  if (state.clock.held === 'cleared') return true;
+  const fight = state.boss;
+  if (!fight) return false;
+  if (fight.stage === 'warning') return state.clock.tick >= fight.warningUntil;
+  return fight.stage === 'dying' || fight.stage === 'dead';
 }
 
 /**
@@ -1129,6 +1152,14 @@ function ridgesInPlay(state: State): number {
  * the locked bearing, its near face `ahead` L forward of the stopped feet or of the strip's far tip. It is
  * warned by a neutral bracket for its tell, a hazard that never hurts and stays after its body; at the
  * tell's end `packRidges` raises the solid. Omitted cleanly when the cap or the placement fails.
+ * The bracket is the contract's solid to be (../../contract/types.ts, Hazard.effect 'solid', 3B: "Its shape
+ * is the very footprint of the barrier its maker raises through the field at `liveAt`, and `liveAt` and
+ * `endAt` are the ticks that barrier stands from and until ... its maker keeps the hazard to `endAt` for the
+ * scene"), as the regulars' ridge is (l.26, "the exact mark, sizes, times"): one hazard is the ridge from its
+ * tell's first tick to its solid's last, so the crest is drawn by it, the rider's way out reads it in its
+ * tell as a solid from `liveAt`, and no crest stands with no mark over it (MEASURED red by the owner on the
+ * real loop, Dec 4, 2026, 5:49 AM MT: 120 ticks of an Obsidian Scarab-Guard's crest with no hazard, while
+ * the bracket was a mark of effect 'none' that ended with its tell).
  *  - "If a Ram ended on a solid, do not spawn behind or through it": a rush that was cut leaves none.
  *  - "the whole shape and both tips on visible, open floor, clear of current marks and solids": no solid and
  *    no mark that is pending or live under any part of it; its site has rested (`siteFree`).
@@ -1169,11 +1200,11 @@ function seedRidge(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, card: Card, 
   };
   if (!wayOut(tips[0]!, -1) && !wayOut(tips[1]!, 1)) return;
   const at = tick + ridge.tell;
-  const packed: Packed = { x: mid.x, y: mid.y, hx, hy, r, solid: ridge.solid };
+  const packed: Packed = { x: mid.x, y: mid.y, hx, hy, r };
   const h = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'tell',
     shape: { kind: 'capsule', x0: tips[0]!.x, y0: tips[0]!.y, x1: tips[1]!.x, y1: tips[1]!.y, r },
-    liveAt: at, endAt: at, once: true, raw: 0, effect: 'none', tellAt: tick,
+    liveAt: at, endAt: at + ridge.solid, once: false, raw: 0, effect: 'solid', tellAt: tick,
     own: { elite: true, form: 'ridge', harm: false, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, ridge: packed, stays: true, body: e.body },
   });
   ctx.emit({ type: 'attackBeat', id: e.id, hazard: h.id, body: e.body, attack: RIDGES, class: 'none', beat: 'tell', pos: { x: mid.x, y: mid.y }, liveAt: at });
@@ -1327,24 +1358,59 @@ function crossing(shots: readonly Hazard[]): Vec | null {
 }
 
 /**
- * The brackets whose tell is over, once a tick: "At tell end recheck no rider or ground body overlaps ... If
+ * The crest of a ridge that is over before its time is lowered, once: before the mark's own end only, for
+ * at that end the field takes the barrier off itself ("At solid expiry collision drops immediately",
+ * ENEMIES-behaviours.md l.565) and nothing is left to lower.
+ */
+function lowerCrest(state: State, ctx: Ctx, h: Hazard): void {
+  const crest = h.own['crest'];
+  if (typeof crest !== 'number') return;
+  if (state.clock.tick < h.endAt) ctx.modules.field.lower?.(state, ctx, crest);
+  delete h.own['crest'];
+}
+
+/**
+ * The ridges of this hand, once a tick, before any body thinks.
+ * The brackets whose tell is over: "At tell end recheck no rider or ground body overlaps ... If
  * either fails, go straight to harmless crumble; do not delay or displace anything. Otherwise ... its exact
  * footprint is solid" (ENEMIES-behaviours.md l.564). The solid is the field's (CONTRACT 3, S1, `raise`): it
  * stops the shots at its near edge ("Straight floor-level projectiles from either side ... terminate at the
- * near edge") and is taken off by the field at its `until`. A field that holds no `raise` raises nothing.
+ * near edge") and is taken off by the field at its `until`, the mark's `endAt`: the mark lies live under the
+ * crest to that tick and the module's clock spends it there. A field that holds no `raise` raises nothing.
+ * A ridge that does not rise is spent on that tick ("A solid that does not rise after all ... is spent or
+ * removed on that tick, so no later asking sees a solid that never stood", types.ts, 3B).
+ * A mark that is spent before its end, by whatever hand, has its crest lowered here when the list still holds
+ * it at this step (spent before the enemies' step of a tick); one that left the list in a clean-up between
+ * two steps is not seen by a hand, which the frame calls for no spent hazard (Hand has no `spent`).
+ * On the land's boundary (l.517; `landBoundary`) every ridge of the hand, pending or live, is dropped on that
+ * tick and its crest lowered with it: the lords' clearing leaves a hazard of effect 'solid' to its maker
+ * (../../boss/lords/frame.ts, clearField).
  */
 function packRidges(state: State, ctx: Ctx): void {
   const tick = state.clock.tick;
+  const drop = landBoundary(state);
   for (const h of state.hazards) {
     const packed = h.own['ridge'] as Packed | null | undefined;
-    if (!packed || tick < h.liveAt) continue;
+    if (packed === undefined) continue;
+    if (drop && h.phase !== 'spent') h.phase = 'spent';
+    if (h.phase === 'spent') {
+      lowerCrest(state, ctx, h);
+      continue;
+    }
+    if (packed === null || tick < h.liveAt) continue;
     h.own['ridge'] = null;
     const shape: SolidShape = { kind: 'capsule', x: packed.x, y: packed.y, hx: packed.hx, hy: packed.hy, r: packed.r };
     const rider = state.rider.pos;
-    if (solidGap(shape, rider.x, rider.y, ctx.data.number('rider_body_radius_L')) < 0) continue;
-    if (state.enemies.some((o) => !o.gone && (o.pose ?? 'ground') === 'ground' && solidGap(shape, o.pos.x, o.pos.y, o.radius) < 0)) continue;
-    if (ctx.modules.field.raise === undefined) continue;
-    ctx.modules.field.raise(state, ctx, { shape, until: tick + packed.solid, owner: 'enemies', ownerId: h.ownerId, stopsShots: true });
+    const crest = solidGap(shape, rider.x, rider.y, ctx.data.number('rider_body_radius_L')) < 0
+      || state.enemies.some((o) => !o.gone && (o.pose ?? 'ground') === 'ground' && solidGap(shape, o.pos.x, o.pos.y, o.radius) < 0)
+      ? undefined
+      : ctx.modules.field.raise?.(state, ctx, { shape, until: h.endAt, owner: 'enemies', ownerId: h.ownerId, stopsShots: true });
+    if (crest === undefined) {
+      // The harmless crumble: over on the tick it would have stood from.
+      h.phase = 'spent';
+      continue;
+    }
+    h.own['crest'] = crest;
     // "S1 packs into a continuous low crest" (l.563): the ridge's strike, on the tick it is solid.
     ctx.emit({ type: 'attackBeat', id: h.ownerId, hazard: h.id, body: h.own['body'] as DataId, attack: RIDGES, class: 'none', beat: 'strike', pos: { x: packed.x, y: packed.y } });
   }
