@@ -1,5 +1,42 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 4, 2026, 3:46 PM MT: FROST 3, THE FROST CUT, RANK 1 (MU6-1) ON THE TEN HORSE KEYS UNDER ONE EDGE (the lead's ruling of 1:01 PM: `Q1 take 2, yes. Q2 one edge round horse and frost, yes: the rig's white rim is never broken by a layer. Q3 yes: MU6-1's size stays ... THE CUT (the ten horse keys, the one edge, then ranks 2 and 3 once rank 1 is seen in the game) is for a round after the next landing, red first where a test can hold it (the frost's middle at the nostril's place on every key; one rim)`; the landing mail of 2:39 PM, point 5)
+
+Start: 2:42 PM MT. Built and pushed at 3:04 PM MT; the whole run 3:05 to 3:43 PM MT; written at 3:46 PM MT. About 64 working minutes, 38 of them the whole run. Takes: none (frost takes stay 2; take 2 is the one cut).
+
+THE SHA: `agent/world-rider-24` 32c0616d601cfadcbc01b0837aa902fb7d1078ff = 125b00365 (the cut) merged with trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 (so it holds main a54155291). `src/data/MANIFEST.json` DOES NOT MOVE against 19c2c122: `git diff 19c2c122 32c0616d` names only my folders, the frost's row of `ASSETS.md` and this file. This block is a commit of this file alone over that sha.
+
+### What it holds
+- `assets-src/mount-destrier/frostcut.py` (new) and the hooks in `assets-src/rider/build-rig.py`: per horse key the frost alone of take 2 (the chin's icicles off by the mask of FROST 2) is turned and scaled so that its open hole lies on the key's nostril, and the frame is cut as what must lie over the key and its own edge so that the two together show the horse and the frost under ONE `edge_of` of their union. Where the union's edge is thinner than the horse's own (the narrow gaps between spikes) the horse's edge is kept.
+- 20 new frames in `assets-src/mount-destrier/part.json`: `frost-1-horse-<key>` and its white shape `flash-frost-1-horse-<key>` for the ten keys (gallop 1 to 6, halt 1 and 2, rear 1 and 2); `frost/index.json` (each frame's take, its sha256, its box); `proof/frost-cut.json` (the measures and one sha256 over the horse keys, their edges and the frost frames). The horse keys, their edges and `rig.json` are byte for byte as they were.
+- `assets-src/mount-destrier/frost-marks.json`, `cut`: the rank's take, the seeds of eye and nostril per key, the reaches. No number of the game.
+- `src/world/rider/index.ts`: `FROST`, `frostRank(item)` (the word `frost<rank>` among the words of `item.look`), the frost frame laid after the horse (the highest cut rank at or under the item's), its white shape in the hurt's ring. PICK: no gold light (`rim-`) on the frost.
+- `tests/world/rider/frost.test.ts` (new, 10 tests; SEEN RED before the painter's code: 7 failed, 3 passed), `tests/world/rider/keys.test.ts` (the frost frames' take read from `frost/index.json`).
+- Dev only: `src/world/rider/dev/proof.mjs --frost <rank>`, `level.ts` `?frost=`; `assets-src/mount-destrier/frost-proof.py` with `frost-game-sheet.json`; `RECIPE.md`, the section `THE FROST CUT, rank 1 (MU6-1)`.
+- The look files of FROST 1, FROST 2 and OUTLINE 1 ride in this sha.
+
+### MEASURED
+- THE WHOLE RUN, in a thrown-away worktree of 32c0616d with its own real `node_modules` (`npm ci`), niced, gc off, after `npm run art` (exit 0; it left `public/assets/common/common-0.webp` and `pack.json` changed in the worktree: the run stood on the packs with the frost frames; they are Q1's to commit): `npx tsc --noEmit` exit 0; `npm test`: 1,048 files, 1,048 passed, 0 failed; 16,579 tests passed, 6 expected fail, 77 skipped, 15 todo (16,677); 2,095.19 s by vitest (3:07:42 to 3:42:47 PM MT); `npm run build` exit 0. No red file. ALONE BUT FOR THIS: while it ran, in the clone, one `git fetch` and one `git merge` of the data's dcebc288, reads of files and edits of text; no python, no node, no vitest, no build beside it.
+- THE CUT (`proof/frost-cut.json`): the frost's hole lies 0.026 to 0.324 key px from the nostril's middle on all ten keys (the test's bound is the marks' `holeWithinPx`); frames 49 to 62 px wide and 57 to 66 px tall; pixels that differ by more than 3 of 255 from the horse and frost under one edge: 0 on eight keys, 1 on gallop 6 (worst 13.35 levels), 3 on rear 2 (worst 8.79); nothing changed outside the frame on any key.
+- THE SHEET (`assets-src/mount-destrier/proof/Dusk Knight - The Destrier, frost rank 1 in the game, cut frames, the rank said by the proof page - 1874x1663.jpg`, 1,087,348 B, JPEG quality 92; made by `frost-proof.py`, which stops with NOT PROVEN unless each still with the frost differs from its still without): pixels that differ by more than 6 of 255, and their box, on the stills themselves: wide (80 px a L): halt 95 px in 11 by 15; gallop 104 px in 11 by 14; hit 128 px in 19 by 22; down 32 px in 9 by 13. Upright phone (96.44 px a L): halt 138 px in 14 by 18; gallop 206 px in 21 by 23; hit 182 px in 21 by 28; down 56 px in 12 by 16.
+- Before the merge of t41: `npx vitest run tests/engine-math.test.ts tests/no-clock.test.ts tests/world/rider tests/tools/marks.test.ts`: 15 files, 199 passed; `node tools/marks.mjs` PASS.
+
+### THE RANK IS SAID BY THE PROOF PAGE ALONE
+No frost shows in the game: nothing writes the mount's mutation into the rider's item. THE ONE LINE FOR kit/REQUESTS.md: the rider's item says the mount's mutation line and stage in `look` as one word `<line><stage>` (`frost1`; nothing with none), from `state.build.mutation`.
+
+### PICKS
+- The frost's HOLE is held at the nostril, not the frost's box's middle (FROST 2, measured: the box's middle moved when the chin was shortened). `tests/world/rider/frost.test.ts`; the ruling's words are `the frost's middle at the nostril's place`.
+- No gold light on the frost after a rise (`src/world/rider/index.ts`, the frost layer): the ice is not his armour.
+- A higher rank than the cut ones shows the highest cut rank at or under it (rank 2 or 3 shows rank 1 until they are cut).
+
+### WHAT A FRESH EYE WOULD FAULT
+- ONE THING READS AS ANOTHER: at the game's size the pale blue cap can read as a white muzzle of the horse, not as ice.
+- DOES NOT MATCH THE APPROVED PICTURE: the fine spikes of MU6-1 are under a pixel at the game's size; the rim takes what is left of them.
+
+### NOT DONE
+- Ranks 2 and 3 (the ruling: once rank 1 is seen in the game). The contrast pass is measured without the frost. The frost was not looked at facing left nor under the aura.
+- READ on main a5415529: BUILD-53 to BUILD-57 and addenda 024 and 025; no difference from the lead's mails found. 026, BUILD-57B and BUILD-58 are not on main.
+
 ## Dec 4, 2026, 2:38 PM MT: OUTLINE 1, THE OUTLINE THREE WAYS, A LOOK FOR BRANDON (the lead's mail of 2:25 PM on Brandon's words of 2:20 PM: `I wonder if the characters would look better with a black outline instead of a white one? ... The white outline kind of feels like it's lowering the sharpness or the quality of the actual characters.`)
 
 Start: 2:25 PM MT. Written at 2:38 PM MT; about 13 working minutes. Takes: none. A DEV LEVER ALONE: nothing under src/ or tests/, no key, no edge frame, no part.json, no rig changed; the game is as in column 1.
