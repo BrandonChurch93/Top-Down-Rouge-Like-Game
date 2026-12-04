@@ -3,6 +3,31 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 41, the enemy's turn hold read from the data (written Dec 4, 6:30 AM MT by my clock)
+
+THE REV: agent/scene-turn-hold 7b4d4479feb3acbd5d0ea83d614e091f210297e0. It is NOT on agent/scene-32 and not
+part of the t39 rev (6ea7523e). It stands over the data's DV35, 37eecbdbc187af960e3f4ea46a03d6daebf39702
+(origin/agent/data-views), merged at dd170dd9b, so it MOVES src/data/MANIFEST.json through DV35 and through
+nothing of mine; and over main 94be93b7326f39246fff706fff778b841a15136f, merged at the tip.
+
+WHAT IT HOLDS (commit 54acf1cea06d598ee2df417f67b1f2710ea0b746, the lead's order O918):
+ - src/scenes/level/bodies.ts: enemyTurnHoldS() returns pickNumber('enemy_turn_hold_s'), the data's row; the
+   scene's own constant ENEMY_TURN_HOLD_S is gone. No number of it is typed in src/scenes any more.
+ - tests/scenes/level/seam-bodies.test.ts: the expected hold is read from the data by the same name.
+
+MEASURED:
+ - Red first, on the merge of DV35 before the line: `npx vitest run tests/scenes/level/seam-bodies.test.ts`,
+   1 failed, 10 passed. After: seam-bodies, flip-none and seam-rider together, 28 passed, 0 failed.
+ - Whole run on 7b4d4479, niced, alone on the machine from 6:03:14 AM to 6:28:29 AM MT (`nice -n 15 npm test`):
+   870 files of 870 passed; 12,891 tests passed, 0 failed, 6 expected fail, 52 skipped, 9 todo; tsc 0 lines
+   (inside npm test); exit 0. Beside it I only read files and git objects and sent mail: no vitest, no build,
+   no browser, no worktree made.
+ - `npm run build` after it, alone: exit 0 at 6:28:41 AM MT.
+ - PICKS of src/scenes/level and tests/scenes/level by tools/picks.mjs: 108 (the file put back, not committed).
+STATED: no stored ride moves (the rev changes where a number of the picture is read from, not a rule); the
+whole run's stored rides are green, which is the measure of it.
+NOT DONE: nothing of this rev. The turn hold's row is a PICK of the data (pickNumber), not of the scene.
+
 ## R88 before any build: how, memory, cost; and the Moth's lane (written Dec 4, 5:56 AM MT by my clock)
 
 NOTHING OF THIS IS ON A BRANCH. The numbers are from a trial of the method in a scratch (/tmp/r88-wt, at
