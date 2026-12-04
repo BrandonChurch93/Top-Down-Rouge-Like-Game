@@ -1,5 +1,55 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 19 (code 20ecb446 and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
+
+For the trial after t35. It is SOUND 18 (b8bb7320, in t35 by the lead's mail of 5:19 PM MT) merged with the landed
+main and one change of a made file. No code of the rules or of the sound moved.
+
+### What it holds
+
+- The merge of main fc03d98d (T34 landed) into agent/sound: 53bfbe1c, by `git merge`, never rebased, never forced
+  (the lead's mail of 5:19 PM MT: "cut every new rev from it").
+- W076 leaves src/sound/pairing-ahead.json: the data's view on main fc03d98d holds it. The file is as the maker
+  makes it (`SOUND_PAIRING_WRITE=1 npx vitest run tests/sound/pairing.test.ts`), two cues ahead now: E087 (14 lines)
+  and L078 (4 lines). The diff is the W076 row gone and L078's trailing comma.
+- tests/sound/owed.json is main's, byte for byte (`git diff origin/main -- tests/sound/owed.json`: empty): 140 lines
+  in 127 cues, the count my own tool gave before the landing. Not written by me (the lead's ruling of 1:52 PM MT).
+
+### PICKS: 31 marked, none new (STATED: the count is SOUND 18's; this rev adds no code)
+
+### MEASURED
+
+- On 20ecb446 (parents: 53bfbe1c, which is b8bb7320 merged with main fc03d98d), 5:22 PM to 5:41 PM MT:
+  - `nice -n 15 npm test`, alone: exit 0; 708 files passed, 0 failed; 10,834 passed, 0 failed, 1 expected fail,
+    47 skipped, 13 todo; 1,087.97 s.
+  - `npm run build`: exit 0; 3,338 files, 93,538,205 bytes in dist.
+  - `nice -n 15 npx tsc --noEmit`: exit 0.
+  - `npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts` (on the same bytes, a moment
+    before the commit): 11 files, 96 passed, 0 failed, 0 skipped. The pairing's line: 1,356 cues by the data's view,
+    2 ahead of it.
+- The Matriarch's eight rides on the landed main (tests/sound/matriarch.test.ts, the same run; the lead's mail of
+  3:22 PM MT owed them). The first four ticks of each beat:
+  - LA5.4 long, standing, chasing and sweeping alike: breath tell 11 times (639, 1645, 2627, 3609); breath strike 11
+    (711, 1705, 2687, 3669); Call tell 11, on the breath tell's ticks; Call strike 11 (735, 1729, 2711, 3693).
+  - LA5.8 long, 8 of each. Standing: tell 639, 2047, 3407, 4767; breath strike 711, 2107, 3467, 4827; Call strike
+    735, 2131, 3491, 4851. Chasing: tell 639, 2023, 3359, 4695; breath strike 711, 2083, 3419, 4755; Call strike
+    735, 2107, 3443, 4779. Sweeping: tell 639, 2047, 3393, 4754; breath strike 711, 2107, 3453, 4814; Call strike
+    735, 2131, 3477, 4838.
+  - The two kill rides: one tell of each at 639, no strike of either.
+  - B571's UNKNOWN is closed by the third test of that file: a breath cut in its inhale says `Rookery Call|strike`
+    0 times; left alone, 1 time. B230 the inhale and B686 the shriek are asked for on one tick (the lead's ruling).
+- No red control in this rev: no code moved. SOUND 17's stands (the key move put back: 2 failed, 1 passed).
+
+### NOT DONE
+
+- E087 and L078 ride in the ahead file until the data's view has them (mailed to the data at 4:28 PM MT).
+- No sender of `linksSnap` or of `copyStep` is on main fc03d98d: no ride of mine hears E087's four snap lines or
+  L078 yet. UNKNOWN until a sender lands.
+- The list of 140 is lowered only by the trial's run of my tool, or by a sender's rev that runs it (SIGNS B's mail
+  of 4:29 PM MT names 16 lines). Not by my hand.
+- 13 ends no rule of today sends are their owners' (the first boss agent 2, the second 10, SIGNS B 1): STATED,
+  counted earlier today and not counted again on this sha.
+
 ## SOUND 18 (code c0c9eda3 and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
 
 Takes SOUND 17's place in the trial after t34 (the lead's mail of 4:12 PM MT). It is SOUND 17 and one change.
