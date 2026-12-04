@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { AHEAD, GLYPHS, LAYOUTS, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, asksOf, build, check, faceOf, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { AHEAD, GLYPHS, LAYOUTS, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, STOOD_FOR, asksOf, build, check, faceOf, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 import { licencesBesideFonts } from '../../../tools/lib/outside.mjs';
 
@@ -19,6 +19,8 @@ type Register = { version: number; originals: Record<string, string>; fonts: Rec
 const WORK = join(ROOT, 'out/work/kit-vitest');
 /** The pieces that are a picture of the kit mirrored (assets-src/ui-kit/pieces/make.py, `mirror`), by the name they are bound to. */
 const MIRRORED = ['icon.step_right'];
+/** The pieces that are a box of the picture Brandon picked for Defeat (pieces/make.py, `cut`), by the name they are bound to. */
+const CUT = ['art.defeat.knight', 'art.defeat.knight.sword'];
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
 const made = build(ROOT);
 const register = made.register as Register;
@@ -309,13 +311,14 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     const binds = JSON.parse(readFileSync(join(ROOT, SRC, 'binds.json'), 'utf8')).rows as Record<string, { piece?: string; take?: string }>;
     const taken = Object.entries(binds).filter(([, b]) => b.piece !== undefined);
     // KIT 12: a mirrored piece is one more; its `take` is the kit's own picture (its own test below).
-    expect(taken.map(([name]) => name).sort()).toEqual(['icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right']);
+    // The Defeat art's two cuts are two more; their `take` is the picked picture's byte copy (their own test below).
+    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, 'icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right']);
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {
       const take = `${SRC}/${b.take}`;
       // The take lies with the tool's files, and is the file the kit holds. A mirrored piece's is a picture of the kit.
-      expect(b.take, name).toMatch(MIRRORED.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
+      expect(b.take, name).toMatch(CUT.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
       expect(sha(readFileSync(join(ROOT, take))), name).toBe(kit[name]!.take_sha256);
       // The game's file is the piece, byte for byte; its original, in the register and in the pack, is the take.
       const row = register.parts[name]!;
@@ -327,6 +330,57 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       expect(Object.keys(pack.originals), name).not.toContain(`${SRC}/${b.piece}`);
       expect(register.lacking.map((l) => l.name), name).not.toContain(name);
     }
+  });
+
+  it('holds the Defeat art as two cuts of the picture Brandon picked, pixel for pixel, registered not approved, asked by the placeholder\'s name', () => {
+    const binds = JSON.parse(readFileSync(join(ROOT, SRC, 'binds.json'), 'utf8')).rows as Record<string, { piece: string; take: string; take_from?: string; status: string }>;
+    const asks = asksOf(ROOT);
+    // Every name STOOD_FOR gives is one of the two, and each is asked by Defeat alone: by the placeholder's name or by the part itself.
+    expect([...new Set(Object.values(STOOD_FOR))].sort()).toEqual(CUT);
+    const asking = (name: string) => readdirSync(join(ROOT, LAYOUTS, 'defeat')).filter((f) => {
+      const hit = (e: { name?: string; part?: string; children?: unknown[] }): boolean => e.part === name || (e.part === undefined && typeof e.name === 'string' && (STOOD_FOR as Record<string, string>)[e.name] === name) || (e.children ?? []).some((c) => hit(c as never));
+      return (JSON.parse(readFileSync(join(ROOT, LAYOUTS, 'defeat', f), 'utf8')).elements as never[]).some((e) => hit(e));
+    });
+    let picked: { width: number; height: number; data: Uint8Array } | null = null;
+    for (const name of CUT) {
+      const b = binds[name]!, row = register.parts[name]! as Row & { status?: string; asked_by?: string[] };
+      expect(asking(name).length, name).toBeGreaterThan(0);
+      expect(asks.get(name)?.screens, name).toEqual(['defeat']);
+      expect(row.asked_by, name).toEqual(['defeat']);
+      expect(row.kind, name).toBe('piece');
+      // Defeat stands over a run: the picture is held as the part will be when the layout names it, not as a menu's.
+      expect((row as { hold?: string }).hold, name).toBe('run');
+      // A working picture: neither the bind nor the register calls it anything but not approved.
+      expect(b.status, name).toBe('not approved');
+      expect(row.status, name).toBe('not approved');
+      // The take is the picked picture of the planning record, one file for both.
+      expect(b.take_from, name).toBe(`references/drafts/round-4/clean/${b.take.slice('original/picked/'.length)}`);
+      expect(b.take, name).toBe(binds[CUT[0]!]!.take);
+      picked ??= decodePng(readFileSync(join(ROOT, SRC, b.take)), b.take) as { width: number; height: number; data: Uint8Array };
+      // Pixel for pixel a box of it: the piece's every px is the picture's px at one place, the same for all of them.
+      const cut = decodePng(Buffer.from(files.get(row.file)!), row.file) as { width: number; height: number; data: Uint8Array };
+      expect([cut.width, cut.height], name).toEqual(row.size);
+      const places: string[] = [];
+      for (let y0 = 0; y0 + cut.height <= picked.height && places.length < 2; y0++) for (let x0 = 0; x0 + cut.width <= picked.width && places.length < 2; x0++) {
+        let same = true;
+        for (let k = 0; same && k < cut.width * cut.height; k += 97) {
+          const i = k * 4, j = ((y0 + Math.floor(k / cut.width)) * picked.width + x0 + (k % cut.width)) * 4;
+          same = cut.data[i] === picked.data[j] && cut.data[i + 1] === picked.data[j + 1] && cut.data[i + 2] === picked.data[j + 2];
+        }
+        if (!same) continue;
+        let unlike = 0;
+        for (let y = 0; y < cut.height; y++) for (let x = 0; x < cut.width; x++) {
+          const i = (y * cut.width + x) * 4, j = ((y0 + y) * picked.width + x0 + x) * 4;
+          if (cut.data[i] !== picked.data[j] || cut.data[i + 1] !== picked.data[j + 1] || cut.data[i + 2] !== picked.data[j + 2] || cut.data[i + 3] !== 255) unlike += 1;
+        }
+        if (unlike === 0) places.push(`${x0},${y0}`);
+      }
+      expect(places.length, `${name}: the places of the picked picture it is a box of`).toBe(1);
+    }
+    // The two are one knight: the same left edge, top and width; the one without the sword is the shorter.
+    const [knight, sword] = [register.parts['art.defeat.knight']!, register.parts['art.defeat.knight.sword']!];
+    expect(knight.size[0]).toBe(sword.size[0]);
+    expect(knight.size[1]).toBeLessThan(sword.size[1]);
   });
 
   it('lays the stepper\'s right arrow as a piece of its own: the left arrow\'s picture mirrored left to right, pixel for pixel (KIT 12)', () => {

@@ -6,7 +6,7 @@
 // Every place and time below is made of the card's and the trim's own numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
 import { eliteTrimClass, eliteTrimNumber, eliteTrimOfCard } from '../../../../src/data/index';
-import { addHazard } from '../../../../src/sim/contract/index';
+import { addHazard, HAZARD_CLIPS } from '../../../../src/sim/contract/index';
 import type { AnyShape, Vec } from '../../../../src/sim/contract/index';
 import { cardsOfElite, eliteClass, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card } from '../../../../src/sim/enemies/elites/index';
@@ -799,7 +799,7 @@ describe('Ashen Finality: the veteran trim of X-Cleave Finish, Dread Champion (E
   it('it reads: the card bears a ring of the trim\'s own radius, times and class for the death', () => {
     const { plain, card, ticks } = reads(h);
     expect(plain.death).toBeNull();
-    expect(card.death).toEqual({ cls: eliteTrimClass(eliteOf(h)), r: t('finalityRadius_L'), tell: ticks(t('finalityTell_s')), live: ticks(t('finalityStrike_s')) });
+    expect(card.death).toEqual({ cls: eliteTrimClass(eliteOf(h)), r: t('finalityRadius_L'), tell: ticks(t('finalityTell_s')), live: ticks(t('finalityStrike_s')), clip: HAZARD_CLIPS[0] });
     expect(card.acts.map((a) => a.marks.length)).toEqual(plain.acts.map((a) => a.marks.length));
   });
 
