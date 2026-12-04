@@ -3,6 +3,49 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 28, THE CAP IS ONE COUNT ACROSS REGULARS AND ELITES, ASSERTED; THE PAIR WITH THE ELITES' RIDGE, branch agent/lords 2bc4247cbe47b2912effb06110ea280fcda4ea20 (a test file alone; this section is the commit above it), Dec 4, 2026, 6:17 AM MT
+
+THE ORDER: the lead's ruling of Dec 4, 6:01 AM MT on Rev 27's question: the one count is the enemies'
+`ruleInPlay` under `ruleCap`; the elites' ridge names the rule and asks that count (ordered of the elites'
+agent); "YOUR HALF: make the test ASSERT the count it prints today (across), red on the enemies' t39 scratch
+before the elites' mend and green with it". MANIFEST as on main. No file the game loads moves.
+
+WHAT IT HOLDS: tests/sim/enemies/land-rules-ride.test.ts alone, 12 tests (one new). The ride counts the
+ridges in play on every tick by its own eyes, not by the rule's count: a mark of the rule's hand or an
+elite's (own.elite and the form 'ridge'), told or live, and a crest with no live mark of its own. New test:
+never more of them than `ruleCap`, and at least one (ENEMIES-elites.md l.26). Rev 27's `across` (ticks a
+ridge of the rule and another were in play together) is replaced by this count: once the elite's mark
+names the rule the old measure would have counted the elite's ridge against itself.
+
+MEASURED, each a run of the file (tsc 0 on each tree):
+- my tree (main 20f1bbd5): 12 passed; most ridges 1, over the cap 0. The quick list: 164 files, 2,534
+  passed, 0 failed, 1 todo, 115.19 s.
+- the enemies' t39 head 0ca0f86d + this file, before any mend of the elites: 2 failed, 10 passed ("of
+  nobody 120"; "most ridges in play 2, ticks over the cap 42").
+- the same + the elites' first mend (92d60177, the mark live under the crest): 1 failed, 11 passed: O771
+  green ("of the rule 1080, of an elite 120, of nobody 0"); the cap red (2; 42).
+- THE PAIR, the same + the elites' bf1d654d032ff090fedf563dc66f490f9fe563d2 (the mark names own.rule; the
+  cap asks ruleInPlay under ruleCap): this file and the elites' tests/sim/enemies/elites/ridge-crest.test.ts:
+  2 files, 54 passed, 0 failed; "ridges told 34 ... of the rule 1080, of an elite 120, of nobody 0; most
+  ridges in play, the rule's and the elites' together, 1, ticks over the cap 0". The ride moved after the
+  tick the rule's second ridge is no longer laid (told 35 before, 34 now), as it must.
+- THE PAIR on origin/trial/tw bc913752 + bf1d654d + 2bc4247c (a scratch, never pushed): tsc 0; the quick
+  list 169 files, 2,614 passed, 0 failed, 3 skipped, 1 todo, 121.63 s. No elite's crest arises on that ride
+  (elite 0), so the elite's branch is exercised only with the enemies' t39 entry (d214df6a).
+- NO WHOLE RUN of mine: a test file alone. The elites' agent runs its own on bf1d654d (STATED by its mail).
+
+BESIDE IT, NOT IN THIS REV: branch agent/lords-clear-at efb89f4ba2ee29a26cb48eb1c754e8b1546cb1e3 (this rev
+merged with the contract's agent/contract-t39 3e02cd6c98dd7ea18d10cee4bc20f96599aa564c, then O1043): a
+lord's fight tells `BossFight.clearAt` where it is made, beside warningUntil (frame.ts, one key);
+tests/sim/boss/lords/clear-at.test.ts, 16 tests over the eight lands, red first (16 failed, then 16
+passed). MEASURED there: tsc 0; tests/sim/boss, tests/sim/enemies, tests/sim/contract, engine-math,
+no-clock: 306 files, 5,031 passed, 0 failed, 10 skipped, 8 todo, 215.74 s. Its whole run is NOT RUN: the
+contract's sha alone carries 8 reds of other owners' gates (STATED by the contract's agent, 6:04 AM MT), so
+the whole run belongs on a union with the gates' revs. It moves the state's hash on every tick from a
+lord's warning on (one more key of the fight).
+
+NOT DONE: O547's rest; O1087 (shards.ts l.62 asks the class by hand; newly mine by the mapper); O823.
+
 ## Rev 27, O771 ASKS EACH CREST OF ITS OWN RIDGE, THE RULE'S OR AN ELITE'S, branch agent/lords cb67dd51c4a53e8ab3dbaf63d16ab4f2146d99dc (a test file alone; this section is the commit above it), Dec 4, 2026, 5:58 AM MT
 
 THE ORDERS: the enemies' agent's mail of Dec 4, 5:49 AM MT (O771 red on its t39 scratch 0ca0f86d, 120 ticks
