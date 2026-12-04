@@ -8,13 +8,21 @@
 // slide is nothing; its Charge, told into the solid, had no run and ended at once in a Wall Stun, which takes
 // the next rest's place: so it never walked again.
 // Whether the way is open is found here by a walk of the test's own along the line, not by the module's sum.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { NEAR, at, bossBody, bossFixture, enter, own, rideTo, tick } from './helpers';
 import { proseNumber } from '../../../src/data/index';
 import { pushOut, solidCapsule, solidCircle, solidGap, solidsOf } from '../../../src/sim/contract/index';
 import type { BossFixture } from './helpers';
 import type { BossPhase } from '../../../src/sim/boss/index';
 import type { Solid, Vec } from '../../../src/sim/contract/index';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** The step of the test's walk along a line; no number of the game. */
 const GRID_L = 1 / 64;

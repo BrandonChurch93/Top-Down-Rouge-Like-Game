@@ -27,8 +27,8 @@ const planLine = (file, n) => recordText(file).split('\n')[n - 1];
 const readPlan = (dir, byPath) => { for (const f of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) { if (f.isDirectory()) readPlan(`${dir}/${f.name}`, byPath); else if (f.name.endsWith('.md')) byPath.set(`${dir}/${f.name}`, parseMd(fs.readFileSync(path.join(ROOT, dir, f.name), 'utf8'))); } };
 const flat = (rows) => rows.flatMap((r) => r.times_s);
 // The views readViews makes: every view but the ones made over the enemy cards (lib/attacks.mjs), the boss cards,
-// the text file's rows and the type roles (lib/extras.mjs; their tests are in extras.test.mjs) and the defaults of the composed keys (lib/composedefaults.mjs) and the children of the roster bodies (lib/rosterchildren.mjs) and the targets of the land rules (lib/landruletargets.mjs) and the two lists of the line rule (lib/linebreakrules.mjs) and the minute pattern inside a level (lib/minutepattern.mjs).
-const { enemyAttacks: attacks, eliteAttacks: _eliteAttacks, behaviourAttacks: _behaviourAttacks, inheritedAttacks: _inheritedAttacks, landRuleAttacks: _landRuleAttacks, bossSignatures: _bossSignatures, cardOverrides: _cardOverrides, roleCaps: _roleCaps, kitNumbers: _kitNumbers, courtyardPillars: _courtyardPillars, lordFights: _lordFights, eliteBodies: _eliteBodies, landMults: _landMults, lordRules: _lordRules, eliteTrims: _eliteTrims, eliteTrimNumbers: _eliteTrimNumbers, bestiaryWords: _bestiaryWords, bestiaryClasses: _bestiaryClasses, runnerLands: _runnerLands, unlocks: _unlocks, picks: _picks, bossHelperCaps: helperCaps, relicCardLines: _cardLines, fieldNumberSizes: _numberSizes, composeDefaults: _composeDefaults, rosterChildren: _rosterChildren, landRuleTargets: _landRuleTargets, lineBreakRules: _lineBreakRules, minutePattern: _minutePattern, ...viewsOfThePlan } = views;
+// the text file's rows and the type roles (lib/extras.mjs; their tests are in extras.test.mjs) and the defaults of the composed keys (lib/composedefaults.mjs) and the children of the roster bodies (lib/rosterchildren.mjs) and the targets of the land rules (lib/landruletargets.mjs) and the two lists of the line rule (lib/linebreakrules.mjs) and the minute pattern inside a level (lib/minutepattern.mjs) and the fixed place of the touch stick (lib/touchstickplace.mjs; its test is touchstickplace.test.mjs) and the most flashes of a body in a second (lib/hitflashmost.mjs; its test is hitflashmost.test.mjs).
+const { enemyAttacks: attacks, eliteAttacks: _eliteAttacks, behaviourAttacks: _behaviourAttacks, inheritedAttacks: _inheritedAttacks, landRuleAttacks: _landRuleAttacks, bossSignatures: _bossSignatures, cardOverrides: _cardOverrides, roleCaps: _roleCaps, touchStickPlace: _touchStickPlace, hitFlashMostPerS: _hitFlashMostPerS, kitNumbers: _kitNumbers, courtyardPillars: _courtyardPillars, lordFights: _lordFights, eliteBodies: _eliteBodies, landMults: _landMults, lordRules: _lordRules, eliteTrims: _eliteTrims, eliteTrimNumbers: _eliteTrimNumbers, bestiaryWords: _bestiaryWords, bestiaryClasses: _bestiaryClasses, runnerLands: _runnerLands, unlocks: _unlocks, picks: _picks, bossHelperCaps: helperCaps, relicCardLines: _cardLines, fieldNumberSizes: _numberSizes, composeDefaults: _composeDefaults, rosterChildren: _rosterChildren, landRuleTargets: _landRuleTargets, lineBreakRules: _lineBreakRules, minutePattern: _minutePattern, ...viewsOfThePlan } = views;
 
 test('views: every view has its plan file and line; a view of a setting stands on the setting\'s own line', () => {
   assert.deepEqual(Object.keys(views).sort(), Object.keys(prov).sort());
@@ -544,4 +544,43 @@ test('views: a row of several names gives each number of its words its own name,
   assert.throws(() => readViews(gone, planDir, settings, settingsProv, { path: wherePath, text }), (e) => e instanceof ViewError && e.message.includes('stand 0 times'));
   // a number before <cells> is not read
   assert.throws(() => run(['x_a_view', file, `<n> ${again}`].join('\t'), twice), (e) => e instanceof ViewError && e.message.includes('a number stands before <cells>'));
+});
+
+// The mapper's O873 (the older NOT DONE of DV31): a length a boss card says again in other places, and that a
+// decision record's row says again, is held equal to the one place its setting reads. The other places are rows of
+// pipeline/views.where.tsv that name the setting; the settings are the rows of pipeline/settings.prose.tsv whose
+// words stand on a boss card. Nothing is typed here but the two tables' names.
+test('views: every other place of the plan that says a boss card\'s own length again is a row that names its setting, on another place than the setting\'s, and the build fails when that place alone moves', () => {
+  const planDir = path.dirname(CONFIG.plan.door);
+  const byPath = new Map();
+  readPlan(planDir, byPath);
+  const wherePath = 'pipeline/views.where.tsv';
+  const text = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
+  const rows = text.split('\n').slice(1).filter(Boolean).map((l) => l.split('\t'));
+  const cardSettings = fs.readFileSync(path.join(ROOT, 'pipeline/settings.prose.tsv'), 'utf8').split('\n').slice(1).filter(Boolean).map((l) => l.split('\t')).filter((c) => c[1].startsWith('boss-cards/')).map((c) => c[0]);
+  assert.ok(cardSettings.length > 0);
+  const again = rows.filter((c) => (c[3] ?? '').startsWith('setting:') && cardSettings.includes(c[3].slice('setting:'.length)));
+  // the Lantern Courtier's exit point (said four times on its card) and the Sun-Archer's mirrors (the card's look,
+  // its entry, and the row of the mirrors in the table of the prop footprints) are among them
+  const bySetting = new Map();
+  for (const c of again) bySetting.set(c[3].slice('setting:'.length), [...(bySetting.get(c[3].slice('setting:'.length)) ?? []), c]);
+  const said = [...bySetting.keys()];
+  assert.ok(said.some((n) => n.startsWith('courtier.')) && said.some((n) => n.startsWith('sunarcher.')), `settings of a boss card said again: ${said.join(', ') || 'none'}`);
+  const run = (plan) => readViews(plan, planDir, settings, settingsProv, { path: wherePath, text });
+  for (const [view, , , agrees] of again) {
+    const name = agrees.slice('setting:'.length), v = views.prose[view], pp = prov.prose.values[view], sp = settingsProv[name];
+    assert.equal(v.value, settings[name].value, view);
+    assert.equal(pp.agreesWith, agrees, view);
+    const line = planLine(pp.file, pp.line);
+    assert.ok(line.includes(v.raw), `${view}: ${pp.file}:${pp.line}`);
+    // another place than the setting's: another line, or other words of the same line
+    const settingWords = sp.words ?? sp.raw ?? '';
+    assert.ok(pp.file !== sp.file || pp.line !== sp.line || (settingWords && !settingWords.includes(v.raw) && !v.raw.includes(settingWords)), `${view} stands on the setting's own words`);
+    // red control: that place alone says another number
+    const md = byPath.get(pp.file);
+    const changed = v.raw.replace(/\d+(?:\.\d+)?/, (n) => String(Number(n) + 1));
+    assert.notEqual(changed, v.raw, view);
+    const moved = new Map([...byPath, [pp.file, parseMd(md.lines.map((l, i) => (i === pp.line - 1 ? l.replace(v.raw, changed) : l)).join('\n'))]]);
+    assert.throws(() => run(moved), (e) => e instanceof ViewError && e.message.includes(`the setting ${name}`) && e.message.includes('differ in the plan'), view);
+  }
 });

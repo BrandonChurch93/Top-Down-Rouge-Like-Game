@@ -4,6 +4,7 @@
 // its partners, a slot and a row of the build what the knight carries, a row of the damage its weapon. Before
 // this the built page drew the sample's picture beside the run's name (SEEN, Dec 3, 2026: Pause's second row
 // "Knight's Lance" with the Greatsword's picture; the card "Troll's Heart" with the Whetstone's).
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { weapons } from '../../src/data/index';
 import { bound } from '../../src/ui/bound';

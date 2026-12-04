@@ -9,7 +9,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cos, sin } from '../../../src/core/math';
 import { enemyCards, proseNumber, settingNumber } from '../../../src/data/index';
-import type { AnyShape, Enemy, EnemyForm, Hazard, State, Vec } from '../../../src/sim/contract/index';
+import { wholeOf } from '../../../src/sim/contract/index';
+import type { AnyShape, Enemy, EnemyForm, Hazard, HazardShape, State, Vec } from '../../../src/sim/contract/index';
 import { HANDS } from '../../../src/sim/enemies/hands';
 import { hasRoom, mayBegin } from '../../../src/sim/enemies/hand';
 import { bodyDef, bodyId, enemies, hostOf, startGapS, wayHeld } from '../../../src/sim/enemies/index';
@@ -420,7 +421,10 @@ function offLine(s: Extract<AnyShape, { kind: 'capsule' }>, x: number, y: number
 }
 
 /** True when a hazard's shape lies in the shape asked: a shot on its lane's middle line and as wide, a zone about the blast's middle and no wider. */
-function within(asked: AnyShape, got: AnyShape): boolean {
+function within(askedOf: HazardShape, gotOf: HazardShape): boolean {
+  // Each read whole, a hole filled (contract 3, wholeOf): the test asks where a shape reaches.
+  const asked = wholeOf(askedOf);
+  const got = wholeOf(gotOf);
   if (asked.kind === 'capsule' && got.kind === 'capsule') return got.r === asked.r && offLine(asked, got.x0, got.y0) <= HAIR && offLine(asked, got.x1, got.y1) <= HAIR;
   if (asked.kind === 'circle' && (got.kind === 'circle' || got.kind === 'ring')) return got.x === asked.x && got.y === asked.y && (got.kind === 'circle' ? got.r : got.rOuter) <= asked.r;
   return false;

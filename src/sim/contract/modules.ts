@@ -279,8 +279,10 @@ export interface RiderModule {
   rewardsClosed(state: State, ctx: Ctx): void;
   /**
    * For the loop, while the run is settling (after Clear): the camera's step alone, once in every tick of the
-   * fly-in, before `field.settle`. It writes the view (state.view.x, y, zoom) and the rider's own camera
-   * state and nothing else: it moves no body, reads no input and draws no random number. The lead's ruling of
+   * fly-in, before `field.settle`. It writes the view (state.view.x, y, zoom), the rider's own camera
+   * state and rider.prev (laid on rider.pos: he is not stepped in the settling, so a picture between two
+   * ticks finds him where he stands; the scene's finding and the lead's order of Dec 4, 2026, 12:23 AM MT)
+   * and nothing else: it moves no body, reads no input and draws no random number. The lead's ruling of
    * Dec 2, 2026, 9:11 PM MT (the manager's point 6): the camera's way back from a ring starts however the
    * fight ends and must move, not stand, so its ease runs in the settling too. Optional: a rider that has
    * none leaves the view where step 5 left it.
@@ -487,6 +489,21 @@ export interface WeaponsModule {
    * `hardSlowS` seconds, on locomotion only, the strongest slow standing. `source` is the pickup's kind word.
    */
   freeze?(state: State, ctx: Ctx, enemyId: number, freezeS: number, hardSlow: number, hardSlowS: number, source: string): void;
+  /**
+   * R111 (kit/REQUESTS.md; the weapons' builder's row of Dec 4, 2026, 12:27 PM MT with the lords' builder's
+   * yes; the manager's BUILD-57, question 4: "Bleed and Burn end on the lord at each gate"), for the lords
+   * (ENEMIES-lords.md l.38, "cancel every tell, strike, pool, helper and old-phase damage over time on the
+   * lord"): every Bleed and every Burn that stands on this body ends now. No tick of them is paid after the
+   * call, on this tick or later; the shared key `burning` goes with the Burn. Nothing else on the body
+   * ends (Chill, a Freeze, Rot, Shock, a root, a slow, the Chain, a card's mark). It sends no event and
+   * pays no tick. It may be called from inside enemies.damage or boss.damage, so from inside the weapons'
+   * own step while their tick loop runs; a body that is gone or unknown is passed by. It is the weapons'
+   * because the Bleed and the Burn stand in their status bag, which no other module reads (as `freeze`).
+   * WHO CALLS IT: the lords' frame in its gate alone, today (src/sim/boss/lords/frame.ts, gate()), as
+   * `ctx.modules.weapons.endDots?.(state, ctx, body.id)`; a second caller is a new row. No state field, no
+   * event, no hashed key. Absent = nothing ends, as before.
+   */
+  endDots?(state: State, ctx: Ctx, enemyId: number): void;
 }
 
 /** S4, src/sim/enemies/: the regular bodies, their elite forms, the named elite, attack cards, contact, removal. */
@@ -537,6 +554,20 @@ export interface EnemiesModule {
    * before, and no card of Phase 1 reads it.
    */
   pushShare?(state: State, ctx: Ctx, enemy: Enemy, from?: Vec): number;
+  /**
+   * R97 (kit/REQUESTS.md; the lead's order of Dec 4, 2026, 9:16 AM MT; the manager's BUILD-53, point 10 (b),
+   * and its word of 8:47 AM MT: "THE PROMISE IS OF THE BIRTH: the count told is the count born (told places
+   * count as taken from the tell on)"), for the director: the count of bodies the summons that stand have
+   * promised and not yet borne, one for each place a cast has told, from the tick of its tell to the tick of
+   * its birth. The director holds that room under its caps: the room of an event that falls due and the
+   * count at which the arrivals stop are lower by it. A promise is dropped, and the count falls on that
+   * tick, when the body is born, when its caster is gone, and when the caster ends the cast itself. Reads
+   * only; moves nothing and draws no number of a stream.
+   * Optional as every call added after the first contract, with the state alone (it asks nothing of a
+   * context); absent is 0: a module that summons nothing holds no word, and the stub holds none. The
+   * director reads this word and no bag of a body's `ai`.
+   */
+  promisedBirths?(state: State): number;
 }
 
 /** S5, src/sim/director/: the budget, the minute plan, caps, spawn places, elite slots, events. */

@@ -4,6 +4,7 @@
 // ground"; the lead's BUILD-33, point 11 (d): the Bestiary's land row is cut under the fade, not hard). One mask a
 // window; the things under it are drawn as they are without it. The boxes of this file are made up (no number of
 // the game); the carried files are read as they stand.
+import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { compose, type Composed, type Fade, type Item } from '../../src/ui/compose';
 import type { LayoutFile } from '../../src/ui/layouts';

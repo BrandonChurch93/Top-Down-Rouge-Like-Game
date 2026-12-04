@@ -51,7 +51,7 @@ def grows(el):          # compose.py l.775
     return bool(S['styles'][el['style']].get('scales', True))
 
 
-def record(el, txt, size, ts, shape):
+def record(el, txt, size, ts, shape, taken=None):
     """-> (the record's lines, or None where it cannot be said here; a word of why or how)"""
     st = S['styles'].get(el.get('style'))
     if st is None or 'box' not in el: return None, 'no style or no box'
@@ -70,12 +70,22 @@ def record(el, txt, size, ts, shape):
     state = S.get('states', {}).get(el.get('state')) if el.get('state') else None
     icon = el.get('icon') or ('icon.padlock' if isinstance(state, dict) and state.get('padlock') and el.get('padlock', True) is not False else None)
     kw = dict(weight=el.get('weight'), tracking_em=el.get('tracking_em'))
-    if icon:
+    if icon and taken is None:
         # The tool hands the browser the words as they are; the icon takes its height (a square, STATED) and its gap from the room.
         side = el.get('icon_side', 'left')
         room = w - pl - pr - (0 if side == 'top' else el.get('icon_h', round(h * 0.5, 2)) + el.get('gap', 8))
         return m.wrap(txt, el['style'], size, room, **kw), 'icon'
-    room_w = w - pl - pr
+    # Beside an icon whose room the page tells (`taken`: the icon's own width and its gap, as the painter sums them;
+    # the lead's ruling of Dec 4, 2026, 6:22 AM MT): the record's own rules in what the icon leaves.
+    room_w = w - pl - pr - (taken or 0)
+    if icon:
+        lines_, how_ = ruled(el, txt, size, room_w, h, kw)
+        return lines_, 'icon: ' + how_
+    return ruled(el, txt, size, room_w, h, kw)
+
+
+def ruled(el, txt, size, room_w, h, kw):
+    """The record's rules on words in a room of a known width (compose.py text_html l.931-939, glue_last l.801-846)."""
     pv = R.get('pair_last_word'); pair = pv == 'all' or (bool(pv) and el.get('align', 'center') == 'center')
     how = el.get('break') or ('sentence' if (R.get('sentence_first') and room_w and room_w > 0) else None)
     if how and room_w <= 0: how = None
@@ -123,6 +133,27 @@ def write_fixture(rows, counts):
         f.write(' "rows": [\n' + ',\n'.join('  ' + json.dumps(r, ensure_ascii=False) for r in rows) + '\n ]\n}\n')
 
 
+_NAMES = None
+def split_names(lines):
+    """The names of the catalogue, of two words or more, that a line's end of these lines falls inside."""
+    global _NAMES
+    if len(lines) < 2: return []
+    if _NAMES is None:
+        from dk import strings as st
+        _NAMES = sorted({str(st.names.name(i) or '').replace(NBSP, ' ').strip() for i in st.names.ids()} - {''})
+        _NAMES = [n for n in _NAMES if ' ' in n]
+    clean = [' '.join(l.replace(WJ, '').replace(NBSP, ' ').split()) for l in lines]
+    text = ' '.join(clean); ends = []; at = 0
+    for l in clean[:-1]: at += len(l); ends.append(at); at += 1          # the blank that stands for the line's end
+    out = []
+    for name in _NAMES:
+        i = text.find(name)
+        while i >= 0:
+            if any(i < e < i + len(name) for e in ends): out.append(name)
+            i = text.find(name, i + 1)
+    return out
+
+
 def wordsOf(lines): return [[q for q in l.replace(WJ, '').replace(NBSP, ' ').split() if q not in SEP] for l in lines]
 def key(text, w, s, n):
     # by its letters: a word whose lines are told carries line ends for blanks and no separator dot at a line's end
@@ -132,7 +163,7 @@ def key(text, w, s, n):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]; fixture = '--fixture' in sys.argv[1:]; rows = {}
     src = args[0] if args else 'out/work/breaks/page.jsonl'
-    n = collections.Counter(); screens = collections.defaultdict(collections.Counter); why = collections.Counter(); shapes = collections.Counter(); out = []
+    n = collections.Counter(); screens = collections.defaultdict(collections.Counter); why = collections.Counter(); shapes = collections.Counter(); out = []; wider = []; split = []; spared = []
     for line in open(src, encoding='utf-8'):
         f = json.loads(line); ts = float(f.get('text_scale') or 1); n['files'] += 1
         page = collections.defaultdict(list)
@@ -149,12 +180,17 @@ def main():
             if len({json.dumps(g['page']) for g in got}) > 1: n['the page gives two answers to one key'] += 1; continue
             g = got[0]; n['compared'] += 1
             if abs(m.size_at(el['style'], el['size'], ts, element_scales=el.get('scales'), fixed_size=el.get('fixed_size'), shape=f['shape']) - e['size']) > 1e-6: n['size of the page is not the record\'s'] += 1
-            try: rec, how = record(el, e['text'], e['size'], ts, f['shape'])
+            try: rec, how = record(el, e['text'], e['size'], ts, f['shape'], g.get('taken'))
             except Exception as x: n['the record\'s tool raised'] += 1; why[f'raised {type(x).__name__}'] += 1; continue
             if rec is None: n['room not known here'] += 1; why[how] += 1; continue
+            cut = split_names(g['page'])
+            if cut:          # a name the page sets over a line's end: does the record keep it whole (dk/measure.py l.395-416, the names glued in a sentence)?
+                kept = split_names(rec); fit = [nm for nm in cut if nm not in kept]
+                n['elements with a name over a line\'s end'] += 1
+                if fit: n['of them, the record keeps the name whole'] += 1; spared.append((f['screen'], f['name'], bool(g.get('icon')), fit, g['page'], rec))
             if len(rec) > 1 or len(g['page']) > 1:
                 n['on two lines or more by either'] += 1
-                if how != 'icon':          # no row for words beside an icon: the tool does not know that room (compose.py l.1392, room_w None)
+                if not how.startswith('icon'):          # no row for words beside an icon: the tool does not know that room (compose.py l.1392, room_w None)
                     r = row_of(el, e['text'], f['shape'], ts, rec, how, f['screen']); rk = json.dumps([r['el'], r['shape'], r['text_scale'], r['text']], sort_keys=True)
                     r = rows.setdefault(rk, r); r['n'] = r.get('n', 0) + 1
                     if wordsOf(rec) != wordsOf(g['page']): r['differs'] = True
@@ -165,9 +201,18 @@ def main():
         n['words drawn that no element of the file answers to'] += sum(len(v) for k, v in page.items() if k not in asked)
         n['of the words drawn, break otherwise'] += sum(len(page[k]) for k in other)
         n['words drawn on two lines or more'] += sum(1 for it in f['items'] if len(it['page']) > 1)
+        # a name of the catalogue (the record's own list, dk/strings.py `names`) whose words the page sets on two lines
+        for it in f['items']:
+            cut = split_names(it['page'])
+            if cut:
+                n['words drawn with a name over a line\'s end'] += 1
+                split.append((f['screen'], f['name'], bool(it.get('icon')), cut, it['page']))
         n['words drawn with their lines told'] += sum(1 for it in f['items'] if it.get('told'))
         # a told line the canvas finds wider than its room (the painter then draws the word smaller): the canvas's width and the trailing letter spacing against the room, px
-        n['told and wider than the room on the canvas'] += sum(1 for it in f['items'] if it.get('told') and it['wide'] + it.get('spacing', 0) > it['widthPx'] + 1e-6)
+        over = [it for it in f['items'] if it.get('told') and it['wide'] + it.get('spacing', 0) > it['widthPx'] + 1e-6]
+        n['told and wider than the room on the canvas'] += len(over)
+        n['told and wider than the room by the canvas\'s width alone'] += sum(1 for it in over if it['wide'] > it['widthPx'] + 1e-6)
+        wider.extend((f['screen'], f['name'], it) for it in over)
     os.makedirs('out/work/breaks', exist_ok=True)
     json.dump(out, open('out/work/breaks/differ.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     if fixture:
@@ -182,6 +227,11 @@ def main():
     print('shapes:', ', '.join(f'{k} {v}' for k, v in sorted(shapes.items())))
     print(f'screens ({len(screens)}):')
     for s, c in sorted(screens.items(), key=lambda kv: -sum(kv[1].values())): print(f'  {s} {sum(c.values())}: ' + ', '.join(f'{k} {v}' for k, v in c.most_common()))
+    # each of the two counts by name (the lead's mail of Dec 4, 2026, 5:09 AM MT: counted by a check in the tree; no tolerance is built)
+    for d in out: print(f"  break otherwise: {d['screen']}/{d['file']}: {d['who'].split(' > ')[-1]} ({d['how']}; {d['kind']}): the record {json.dumps(d['record'], ensure_ascii=False)}, the page {json.dumps(d['page'], ensure_ascii=False)}")
+    for screen, name, icon, cut, page in split: print(f"  a name over a line's end: {screen}/{name}{' (beside an icon)' if icon else ''}: {', '.join(cut)}: the page {json.dumps(page, ensure_ascii=False)}")
+    for screen, name, icon, fit, page, rec in spared: print(f"  a name over a line's end that the record keeps whole: {screen}/{name}{' (beside an icon)' if icon else ''}: {', '.join(fit)}: the page {json.dumps(page, ensure_ascii=False)}, the record {json.dumps(rec, ensure_ascii=False)}")
+    for screen, name, it in wider: print(f"  wider than its room: {screen}/{name}: {json.dumps(it['text'], ensure_ascii=False)}: the canvas {it['wide']:.2f} px and {it.get('spacing', 0):.2f} px of letter spacing after it in {it['widthPx']:g} px")
 
 
 if __name__ == '__main__': main()

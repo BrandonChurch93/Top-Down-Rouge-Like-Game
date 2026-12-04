@@ -4,25 +4,28 @@
 // Twin Charge its stone clips with no stun; the strip behind the stone that the Quake's band is left unfilled
 // in, when it is shown and when not, and the tantrum a knight in the strip earns. Every expected number is
 // read from the settings, the kit's cards or off the kit's own marks.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SOUND_KEY_JOIN, kitCardNumber, levels, soundTriggers } from '../../../src/data/index';
 import { STANDING_STONE_KEY, standingStone, standingStoneOwn } from '../../../src/sim/boss/breaker-la7';
+import { boss } from '../../../src/sim/boss/index';
+import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { breakerSigns } from '../../../src/sim/boss/roles';
 import { RIDER_PASSING, solidCircle, solidGap } from '../../../src/sim/contract/index';
-import type { AnyShape, Barrier, Hazard, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, bossBody, bossFixture, enter, events, hazard, held, hit, laneOf, momentOf, moments, own, planNumber, radians, rideTo, tick, until, untilPhase, untold } from './helpers';
+import type { Barrier, Hazard, HazardShape, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
+import { NEAR, at, bossBody, bossFixture, enter, events, hazard, held, hit, laneOf, momentOf, moments, own, planNumber, radians, rideTo, tick, tickWithHits, until, untilPhase, untold } from './helpers';
 import type { BossFixture } from './helpers';
 
 const SIGN = standingStone();
 const LAND = SIGN.land;
 
 /** The Briar Boggart in its ring, plain or stronger: the first such fight of the land. */
-function boggart(strong = false, land = LAND): BossFixture {
+function boggart(strong = false, land = LAND, rider = false): BossFixture {
   for (const lv of levels.find((l) => l.number === land)!.levels) {
     const fight = lv.fights.findIndex((x) => x.role === 'Breaker' && (x.strongerForm === true) === strong);
     if (fight < 0) continue;
     const level: LevelId = `LA${land}.${lv.level}`;
-    const f = bossFixture({ level });
+    // With `rider` the rider's module is the real one, so the band can land on him (helpers.ts, tickWithHits).
+    const f = bossFixture(rider ? { level, rider } : { level });
     enter(f, fight);
     expect(own(f).kind).toBe('breaker');
     return f;
@@ -403,6 +406,8 @@ const GRAIN_TURNS = 360;
 const FINE_L = GRAIN_L / 2;
 /** The time a test that measures the floor place by place may take: a test's own clock, no number of the game. */
 const FLOOR_MS = 60_000;
+// Every test of this file has it: the tests of the band beside the stone ride whole tells place by place too.
+vi.setConfig({ testTimeout: FLOOR_MS });
 
 function halfL(f: BossFixture): number {
   return f.data.number('boggart.lee_width_L') / 2;
@@ -462,7 +467,7 @@ function byStrip(lee: { x: number; y: number; dir: number }, p: Vec): { along: n
  * How far a place lies from a shape of a tell, nothing inside it: a circle, a ring, or a piece of a ring
  * between two straight sides (the sector of the contract), each by its own lines and arcs, with no sampling.
  */
-function fromShape(shape: AnyShape, p: Vec): number {
+function fromShape(shape: HazardShape, p: Vec): number {
   if (shape.kind === 'circle') return Math.max(0, Math.hypot(p.x - shape.x, p.y - shape.y) - shape.r);
   if (shape.kind !== 'sector' && shape.kind !== 'ring') throw new Error(`a tell piece of the Quake is no ${shape.kind}`);
   const d = Math.hypot(p.x - shape.x, p.y - shape.y);
@@ -1053,4 +1058,295 @@ describe('Standing Stone: the tantrum (l.54, l.55, l.57)', () => {
     until(f, () => own(f).phase === 'opening' || own(f).phase === 'earned', 'what follows the Quake');
     expect(own(f).phase).toBe('opening');
   });
+});
+
+// O532 (J LA7, NOT TESTED until now): a Rise again while a strip is shown or a tantrum is owed. "The boss keeps
+// its health; every tell and strike of its own is spent, an opening closes" and it "starts its loop again from
+// the first attack" (ENEMIES-bosses.md l.196; LR34): the strip goes with the Quake it belonged to, a tantrum
+// the cut Quake had earned is owed no longer, and the stone is taken up (breaker-la7.ts, the PICK of `rose`).
+describe('Standing Stone: a Rise again in a Quake with a strip (ENEMIES-bosses.md l.196; l.53, l.54)', () => {
+  /** The knight's Rise again, as the rider's module calls it (the contract's revision 1: BossModule.rest). */
+  function rise(f: BossFixture): void {
+    boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
+  }
+
+  /** What the signature holds with no stone, no strip and no tantrum owed: the place of the last stone is kept, read by nothing. */
+  function bare(f: BossFixture) {
+    return { armed: false, x: s(f).x, y: s(f).y, solid: -1, lee: null, mark: -1, passed: false, tantrum: false };
+  }
+
+  /**
+   * Rides from a Rise again to the loop's opening, the knight in no strip: where the Quake of the loop that
+   * began again shows one, he stands on its line on the Boggart's other side, away from the stone. Gives
+   * every phase with its attack that was met, in order, each once as it began.
+   */
+  function toOpening(f: BossFixture): string[] {
+    const seen: string[] = [];
+    until(f, () => {
+      const now = `${own(f).phase}/${own(f).attack}`;
+      if (seen.at(-1) !== now) seen.push(now);
+      if (own(f).phase === 'tell' && own(f).attack === 'quake' && s(f).lee !== null) rideTo(f, inStrip(f, -s(f).lee!.fromL, 0));
+      return own(f).phase === 'opening';
+    }, 'the opening of the loop that began again');
+    return seen;
+  }
+
+  it('in the tell, the strip shown: every piece of the band is spent, no strip is held by the signature or the frame, the stone is taken up, and the loop begins again at the Charge', () => {
+    const f = boggart();
+    const pound = momentOf(f, /boggart_tantrum_pound/);
+    sheltered(f);
+    expect(own(f).phase).toBe('tell');
+    expect(marks(f, 'tell').length).toBeGreaterThan(1);
+    expect(own(f).lee).not.toBeNull();
+    expect(own(f).pieces.length).toBeGreaterThan(0);
+    expect(barriers(f)).toHaveLength(1);
+    rise(f);
+    expect(f.state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent')).toEqual([]);
+    expect(s(f)).toEqual(bare(f));
+    expect(own(f).lee).toBeNull();
+    expect(own(f).pieces).toEqual([]);
+    expect(barriers(f)).toHaveLength(0);
+    expect(own(f).phase).toBe('rest');
+    expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(f.data.number('revive_boss_rest_s')));
+    const seen = toOpening(f);
+    expect(seen[0]).toBe('rest/');
+    expect(seen[1]).toBe('tell/charge');
+    expect(seen.some((x) => x.startsWith('earned/'))).toBe(false);
+    expect(moments(f, pound)).toEqual([]);
+  });
+
+  it('in the strike, after the band passed the stone with the knight in the strip: the tantrum it had earned is owed no longer, and none is played in the loop that begins again', () => {
+    const f = boggart();
+    const pound = momentOf(f, /boggart_tantrum_pound/);
+    sheltered(f);
+    const lee = { ...s(f).lee! };
+    rideTo(f, inStrip(f, lee.fromL + lee.halfL, 0));
+    untilPhase(f, 'strike', 'quake');
+    until(f, () => s(f).passed, 'the band passes the stone');
+    expect(own(f).phase).toBe('strike');
+    expect(s(f).tantrum).toBe(true);
+    expect(marks(f, 'live').length).toBeGreaterThan(0);
+    rise(f);
+    expect(f.state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent')).toEqual([]);
+    expect(s(f)).toEqual(bare(f));
+    expect(own(f).lee).toBeNull();
+    expect(own(f).pieces).toEqual([]);
+    expect(barriers(f)).toHaveLength(0);
+    expect(f.state.boss!.open).toBe(false);
+    const seen = toOpening(f);
+    expect(seen.slice(0, 2)).toEqual(['rest/', 'tell/charge']);
+    expect(seen.some((x) => x.startsWith('earned/'))).toBe(false);
+    expect(moments(f, pound)).toEqual([]);
+  });
+
+  it('in the recovery, the tantrum owed and not yet begun: it is owed no longer; in the tantrum itself: the opening closes and the loop begins again', () => {
+    const f = boggart();
+    const pound = momentOf(f, /boggart_tantrum_pound/);
+    sheltered(f);
+    const lee = { ...s(f).lee! };
+    rideTo(f, inStrip(f, lee.fromL + lee.halfL, 0));
+    untilPhase(f, 'recovery', 'quake');
+    expect(s(f).tantrum).toBe(true);
+    rise(f);
+    expect(s(f)).toEqual(bare(f));
+    expect(barriers(f)).toHaveLength(0);
+    const seen = toOpening(f);
+    expect(seen.slice(0, 2)).toEqual(['rest/', 'tell/charge']);
+    expect(seen.some((x) => x.startsWith('earned/'))).toBe(false);
+    expect(moments(f, pound)).toEqual([]);
+
+    const g = boggart();
+    sheltered(g);
+    const leeG = { ...s(g).lee! };
+    rideTo(g, inStrip(g, leeG.fromL + leeG.halfL, 0));
+    until(g, () => own(g).phase === 'earned', 'the tantrum');
+    expect(g.state.boss!.open).toBe(true);
+    expect(moments(g, pound)).toHaveLength(1);
+    tick(g);
+    rise(g);
+    expect(g.state.boss!.open).toBe(false);
+    expect(s(g)).toEqual(bare(g));
+    expect(barriers(g)).toHaveLength(0);
+    const after = toOpening(g);
+    expect(after.slice(0, 2)).toEqual(['rest/', 'tell/charge']);
+    expect(after.some((x) => x.startsWith('earned/'))).toBe(false);
+    // The one pound of the tantrum that was cut, and no second.
+    expect(moments(g, pound)).toHaveLength(1);
+  });
+});
+
+// O532 (J LA7, NOT TESTED until now): the strip against the real rider's hit. The tests above judge places of
+// the floor; here the rider's own module takes the band's hits (its step 10, takeHits) on a knight who stands
+// through the Quake's whole tell and strike. "The band passes on both sides of the stone and the strip behind
+// it stays safe" (LA7-gloaming-glade.md l.54).
+describe('Standing Stone: the strip against the real rider (l.53, l.54)', () => {
+  type Lee = NonNullable<ReturnType<typeof s>['lee']>;
+
+  /**
+   * The Quake with its strip shown, ridden from its tell to its recovery with the real rider held at a place
+   * given by the strip's own measures. Gives the hits that landed on him, and whether he stood in the kit's gap.
+   */
+  function stood(place: (lee: Lee, f: BossFixture) => { along: number; across: number }): { hits: SimEvent[]; gap: boolean; from: number; told: string; moved: number } {
+    const f = boggart(false, LAND, true);
+    sheltered(f);
+    const lee = { ...s(f).lee! };
+    const where = place(lee, f);
+    const p = inStrip(f, where.along, where.across);
+    const before = events(f, 'riderHit').length;
+    // The name the Quake's marks carry, as its tell shows it.
+    const told = marks(f, 'tell')[0]!.attack;
+    // Long enough for the tell and the strike: a limit of the test, no number of the game.
+    const limit = f.ctx.ticks(f.data.number('level_length_s'));
+    let ticks = 0;
+    // How far the rider's own step carried him from the place he was put at, at most: he stands.
+    let moved = 0;
+    while (!(own(f).phase === 'recovery' && own(f).attack === 'quake')) {
+      rideTo(f, p);
+      f.state.rider.prev = { ...p };
+      tickWithHits(f);
+      moved = Math.max(moved, Math.hypot(f.state.rider.pos.x - p.x, f.state.rider.pos.y - p.y));
+      ticks += 1;
+      if (ticks > limit) throw new Error('never reached: the Quake\'s recovery');
+    }
+    return { hits: events(f, 'riderHit').slice(before), gap: inGap(f, p, 0), from: bossBody(f).id, told, moved };
+  }
+
+  /** So many places along the strip, evenly from its near end to its far end: a count of the test. */
+  const ALONG = 8;
+  const alongs = (from: number, to: number): number[] => Array.from({ length: ALONG + 1 }, (_, i) => from + ((to - from) * i) / ALONG);
+
+  it('a knight on the strip\'s middle line, from the stone\'s far side to the ring wall, is hit by nothing through the whole Quake', () => {
+    let places = 0;
+    for (let i = 0; i <= ALONG; i++) {
+      const got = stood((lee, f) => {
+        // His body clear of the stone at the near end and of the ring wall at the far end, so that the
+        // rider's own step moves him nowhere; the band's hit is asked with his hurt radius, which is less.
+        const body = f.data.number('rider_body_radius_L');
+        expect(f.data.number('rider_hurt_radius_L')).toBeLessThanOrEqual(body);
+        return { along: alongs(lee.fromL + body + NEAR, lee.toL - body - NEAR)[i]!, across: 0 };
+      });
+      expect(got.moved, `place ${i}: he stands where he was put`).toBeLessThan(NEAR);
+      expect(got.gap, `place ${i}: not in the kit's gap, so the strip alone keeps him`).toBe(false);
+      expect(got.hits, `place ${i} of the middle line`).toEqual([]);
+      places += 1;
+    }
+    expect(places).toBe(ALONG + 1);
+  });
+
+  it('the same knight beside the strip, a body\'s width past its edge and out of the kit\'s gap, is hit by the Quake', () => {
+    for (const side of [1, -1]) {
+      const got = stood((lee, f) => ({ along: lee.fromL + lee.halfL, across: side * (lee.halfL + 2 * f.data.number('rider_hurt_radius_L')) }));
+      expect(got.gap).toBe(false);
+      expect(got.hits.length, `side ${side}`).toBeGreaterThan(0);
+      expect(got.moved).toBeLessThan(NEAR);
+      for (const h of got.hits) expect(h.type === 'riderHit' && h.from === got.from && h.attack).toBe(got.told);
+    }
+  });
+});
+
+// O1062 (J LA7 EDGE, NOT TESTED until now): the kit's gap against the real rider's hit, at the gap's very
+// edge. The tests of the edge above judge places of no width by the contract's shapes; here the rider's own
+// module takes the band's hits (step 10, takeHits) on a knight who stands, and where his hurt circle lies is
+// judged by the rider's own reading of a shape (src/sim/rider/geometry.ts, shapeTouchesRider). "A gap of 50
+// degrees is cut out of it, with its middle 110 degrees round from the line to the knight" (the kit's B3):
+// a knight the tell shows clear at the gap's edge is hit by nothing, and one a little over the edge is hit.
+describe('the Quake\'s gap against the real rider, at the gap\'s edge (O1062)', () => {
+  /** How many halvings find the last place the tell shows clear: more than a double has bits. No number of the game. */
+  const HALVINGS = 80;
+
+  /** The Quake with its strip shown and the real rider; the fight stands in the Quake's tell. */
+  function told(): { f: BossFixture; b: Vec; r: number; hurt: number; tells: Hazard['shape'][]; gap: number } {
+    const f = boggart(false, LAND, true);
+    sheltered(f);
+    const b = { ...bossBody(f).pos };
+    return {
+      f, b,
+      // The middle of the band's way: the floor the band crosses whole.
+      r: (BAND.fromL + BAND.toL) / 2,
+      hurt: f.data.number('rider_hurt_radius_L'),
+      tells: marks(f, 'tell').map((h) => h.shape),
+      gap: radians(f.data.number('breaker.quake.gap_deg')),
+    };
+  }
+
+  /** The knight of the real rider held at a place from the tell to the Quake's recovery: the hits that landed on him. */
+  function stoodAt(q: ReturnType<typeof told>, angle: number): { hits: SimEvent[]; moved: number; from: number; attack: string } {
+    const { f } = q;
+    const p = at(q.b, angle, q.r);
+    const before = events(f, 'riderHit').length;
+    const attack = marks(f, 'tell')[0]!.attack;
+    const limit = f.ctx.ticks(f.data.number('level_length_s'));
+    let ticks = 0;
+    let moved = 0;
+    while (!(own(f).phase === 'recovery' && own(f).attack === 'quake')) {
+      rideTo(f, p);
+      f.state.rider.prev = { ...p };
+      tickWithHits(f);
+      moved = Math.max(moved, Math.hypot(f.state.rider.pos.x - p.x, f.state.rider.pos.y - p.y));
+      ticks += 1;
+      if (ticks > limit) throw new Error('never reached: the Quake\'s recovery');
+    }
+    return { hits: events(f, 'riderHit').slice(before), moved, from: bossBody(f).id, attack };
+  }
+
+  /** Does the tell show the knight clear at this angle: no piece of it touches his hurt circle, by the rider's own reading. */
+  const shownClear = (q: ReturnType<typeof told>, angle: number): boolean => {
+    const p = at(q.b, angle, q.r);
+    return !q.tells.some((shape) => shapeTouchesRider(shape, p, p, q.hurt));
+  };
+
+  /**
+   * On one side of the gap, the last angle from the gap's middle at which the tell shows the knight clear and
+   * the first at which it does not: two doubles with none between them, or as near as HALVINGS bring them.
+   */
+  function edgeOf(q: ReturnType<typeof told>, side: number): { clear: number; marked: number } {
+    const mid = own(q.f).gapMid;
+    let clear = mid;
+    let marked = mid + (side * q.gap) / 2;
+    expect(shownClear(q, clear), 'the gap\'s middle is shown clear').toBe(true);
+    expect(shownClear(q, marked), 'a knight on the gap\'s edge line is not').toBe(false);
+    for (let i = 0; i < HALVINGS; i++) {
+      const half = (clear + marked) / 2;
+      if (half === clear || half === marked) break;
+      if (shownClear(q, half)) clear = half; else marked = half;
+    }
+    return { clear, marked };
+  }
+
+  for (const side of [1, -1]) {
+    it(`${side > 0 ? 'the edge the gap ends at' : 'the edge the gap begins at'}: the knight at the last place the tell shows him clear is hit by nothing through the whole Quake, and half his hurt circle over the edge he is hit`, () => {
+      const q = told();
+      const { clear, marked } = edgeOf(q, side);
+      // The two places are one hair of the angle apart, and both in the gap by his centre: his circle reaches the edge.
+      expect(Math.abs(marked - clear)).toBeLessThan(NEAR);
+      expect(inGap(q.f, at(q.b, clear, q.r), 0)).toBe(true);
+      // The control of the place: it is not behind the stone, where the strip would keep him anyway.
+      const lee = s(q.f).lee!;
+      expect(Math.abs(byStrip(lee, at(q.b, clear, q.r)).across)).toBeGreaterThan(lee.halfL + q.hurt);
+
+      const safe = stoodAt(q, clear);
+      expect(safe.moved, 'he stands where he was put').toBeLessThan(NEAR);
+      expect(safe.hits, 'shown clear by the tell, at the gap\'s very edge').toEqual([]);
+
+      // The same Quake anew, the knight half his hurt circle further round, over the edge: the band lands on him.
+      const q2 = told();
+      const over = stoodAt(q2, marked + (side * q2.hurt) / 2 / q2.r);
+      expect(over.moved).toBeLessThan(NEAR);
+      expect(over.hits.length, 'half a hurt circle over the edge').toBeGreaterThan(0);
+      for (const h of over.hits) expect(h.type === 'riderHit' && h.from === over.from && h.attack).toBe(over.attack);
+
+      // The reading: how far over the edge the first hit lies, by rides of the real rider, each a Quake anew.
+      // The frame ends a strike's piece a rounding short of the gap (J LA7 EDGE), so the first place the tell
+      // marks is not hurt; the floor between is narrower than the test's hair.
+      let unhurt = marked;
+      let hurt = marked + (side * q.hurt) / 2 / q.r;
+      for (let i = 0; i < HALVINGS; i++) {
+        const half = (unhurt + hurt) / 2;
+        if (half === unhurt || half === hurt) break;
+        if (stoodAt(told(), half).hits.length > 0) hurt = half; else unhurt = half;
+      }
+      expect(Math.abs(hurt - marked)).toBeLessThan(NEAR);
+      console.log(`READING LA7 gap's edge against the real rider, side ${side}: the knight ${q.r} L out, hurt radius ${q.hurt} L; the last angle shown clear and the first marked ${Math.abs(marked - clear).toExponential(2)} rad apart; the first hit ${Math.abs(hurt - marked).toExponential(2)} rad beyond the first marked place (${(Math.abs(hurt - marked) * q.r).toExponential(2)} L of floor the tell marks and no strike hurts)`);
+    });
+  }
 });

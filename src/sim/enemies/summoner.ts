@@ -141,9 +141,12 @@ function startCast(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
   lock(e, dir);
   e.vel = { x: 0, y: 0 };
   enter(state, ctx, e, 'tell', num(heading, 'tell_s'));
+  play.swarm = swarmBody(ctx, e.body);
+  // BUILD-53, point 10 (b), "THE PROMISE IS OF THE BIRTH: the count told is the count born (told places count
+  // as taken from the tell on)": the cap holds a place for each circle from here to the births (Host.promise).
+  if (host.promise) spots = host.promise(e, play.swarm as DataId, spots);
   play.xs = spots.map((p) => p.x);
   play.ys = spots.map((p) => p.y);
-  play.swarm = swarmBody(ctx, e.body);
   // The cues (l.367): "Neutral broken spawn circles at child spots". They hurt nothing: spent on the tick
   // their tell ends.
   play.marks = spots.map((p) => addHazard(state, {
@@ -181,6 +184,8 @@ function bear(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): vo
     const cds = keysOf(child).cds;
     if (Array.isArray(cds)) for (const [at, until] of cds.entries()) cds[at] = Math.max(until, graceUntil);
   }
+  // The cast is over: what is left of its promise ends with it.
+  host.promise?.(e, play.swarm as DataId, []);
   // Contract 3, V2: the bodies it called arrive, once a cast.
   if (born > 0) ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'summon' });
   play.xs = [];
@@ -233,7 +238,10 @@ export const summoner: Hand = {
       const aim = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
       if (tick >= (k.cds[0] ?? 0) && inProgress(state, ROLE) < castCap(state) && host.mayStart(e)) {
         // "Skip if no valid spot is available" (l.377); "Do not cast if all spots fail" (l.388).
-        const spots = castSpots(state, ctx, e, heading, aim);
+        // BUILD-53, point 10 (a): "The clamp takes the cap's room as one more term; where there is no room
+        // the cast is skipped" (Host.births: the first of the spots the cap has room for).
+        const valid = castSpots(state, ctx, e, heading, aim);
+        const spots = host.births ? host.births(e, swarmBody(ctx, e.body), valid) : valid;
         // The land's place, asked last (Host.place; l.38, "or active spawn cue").
         // Keep a way out (l.39): the ring's disk alone can hurt, for the one tick the tell ends on; a cast
         // with no ring lays no damage shape and asks nothing.

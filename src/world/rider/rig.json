@@ -34,6 +34,10 @@
    "lean": 0.03,
    "hoof": 0.0048,
    "touch": false,
+   "muzzle": [
+    0.5058,
+    -0.5041
+   ],
    "maneRot": 0.5801
   },
   "gallop-2": {
@@ -57,6 +61,10 @@
    "lean": 0.06,
    "hoof": 0.0712,
    "touch": true,
+   "muzzle": [
+    0.4973,
+    -0.5208
+   ],
    "maneRot": 0.5739
   },
   "gallop-3": {
@@ -80,6 +88,10 @@
    "lean": 0.1,
    "hoof": 0.0712,
    "touch": true,
+   "muzzle": [
+    0.5223,
+    -0.4243
+   ],
    "maneRot": 0.5711
   },
   "gallop-4": {
@@ -103,6 +115,10 @@
    "lean": 0.11,
    "hoof": 0.0712,
    "touch": true,
+   "muzzle": [
+    0.5087,
+    -0.4866
+   ],
    "maneRot": 0.5205
   },
   "gallop-5": {
@@ -126,6 +142,10 @@
    "lean": 0.08,
    "hoof": 0.0712,
    "touch": true,
+   "muzzle": [
+    0.5237,
+    -0.5579
+   ],
    "maneRot": 0.3557
   },
   "gallop-6": {
@@ -149,6 +169,10 @@
    "lean": 0.05,
    "hoof": -0.0156,
    "touch": false,
+   "muzzle": [
+    0.5055,
+    -0.569
+   ],
    "maneRot": 0.3735
   },
   "halt-1": {
@@ -172,6 +196,10 @@
    "lean": 0,
    "hoof": 0.0712,
    "touch": true,
+   "muzzle": [
+    0.4739,
+    -0.6617
+   ],
    "maneRot": 0.1298
   },
   "halt-2": {
@@ -195,6 +223,10 @@
    "lean": 0,
    "hoof": 0.0712,
    "touch": true,
+   "muzzle": [
+    0.4777,
+    -0.5742
+   ],
    "maneRot": 0.4451
   },
   "rear-1": {
@@ -218,6 +250,10 @@
    "lean": 0,
    "hoof": 0.0712,
    "touch": true,
+   "muzzle": [
+    0.2153,
+    -1.0623
+   ],
    "maneRot": -0.6771
   },
   "rear-2": {
@@ -241,6 +277,10 @@
    "lean": 0,
    "hoof": 0.0712,
    "touch": true,
+   "muzzle": [
+    0.0738,
+    -1.4006
+   ],
    "maneRot": -0.9657
   }
  },
@@ -313,10 +353,54 @@
  },
  "look": {
   "flashCap": 0.45,
-  "auraShare": 0.07,
-  "auraSheen": 0.25,
-  "auraLeast": 2,
-  "auraWide": 3.5,
-  "auraRounds": 3
+  "auraFallL": 0.26,
+  "auraCurve": 1.3,
+  "auraFromDeg": 20,
+  "auraLeast": 0.4,
+  "auraNarrow": 0.4,
+  "auraSmoothL": 0.02,
+  "auraShadeL": 0.1,
+  "auraShadeDeepL": 0.03,
+  "auraShadeStepL": 0.0033,
+  "auraLegsFromL": 0.34,
+  "auraLegsWholeL": 0.46,
+  "auraHairDeep": 0.33,
+  "auraOwnFrom": 0.25,
+  "auraOwnWhole": 0.5,
+  "auraOwnDark": 0.35,
+  "auraOwnLift": 1.5,
+  "auraOwnGold": 0.3,
+  "auraSeen": 0.1,
+  "auraRoundMost": 0.6,
+  "auraDownMost": 0.05,
+  "auraUpLeast": 0.5,
+  "auraGlaze": 0.85,
+  "auraHigh": 0.5,
+  "auraLow": 0.3,
+  "auraBreathS": 1,
+  "auraOutS": 0.15,
+  "ringSlots": 8,
+  "ringCover": 0.6,
+  "ringAlpha": 1,
+  "ringGold": 1,
+  "ringThin": 0.6,
+  "ringEdge": 0.5,
+  "ringEdgeAlpha": 0.6,
+  "fleckCount": 56,
+  "fleckOfRing": 0.55,
+  "fleckLifeS": 0.9,
+  "fleckLeast": 0.5,
+  "fleckAcrossL": 0.26,
+  "fleckTall": 1.5,
+  "fleckAlpha": 0.9,
+  "fleckLight": 0.6,
+  "fleckGold": 0.2,
+  "fleckOfGround": 0.35,
+  "fleckHoofRise": 0.3,
+  "fleckThin": 0.5,
+  "fleckSpreadL": 0.1,
+  "fleckCrownRise": 0.6,
+  "fleckHelm": 0.84,
+  "fleckOverMost": 0.05
  }
 }

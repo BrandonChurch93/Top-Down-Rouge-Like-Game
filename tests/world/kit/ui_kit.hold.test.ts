@@ -1,5 +1,11 @@
 // The kit rev after WORLD 9: the hold of every picture (`hold`: "run" or "menus"), and one file for two rows
 // the record gives one original (the lead's rulings of Dec 3, 2026, 12:03 PM MT).
+// KIT 26: a third word, `over` (the lead's order of Dec 4, 2026, 12:57 PM MT: "NO WAIT INSIDE A RIDE: nothing a
+// ride can show while it goes or stands still (the HUD, the lesson, banners, the boss bar, Level up, a chest,
+// Pause, evolution, fusion, revive) is loaded or made at its first showing; what is let go is what is never drawn
+// while a ride goes; those are let go at a land's load and awaited back before their screen shows (Defeat,
+// Victory, Mount won, Settings, and what else you find by the same test)"; the name and its meaning by the packs'
+// builder's line of the same day).
 //
 // The words are worked out by pipeline/art/ui_kit.mjs `holdsOf` from the carried layouts and the two screen
 // lists of the data; this file holds what the register and the pack say, walks the layouts once more by itself,
@@ -9,9 +15,15 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { HALVES, HOLDS, LAYOUTS, OVER_A_RUN, ROOT, SRC, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
+import { AWAITED, HALVES, HOLDS, LAYOUTS, OFFERED, OVER_A_RUN, RIDE_OVER, ROOT, SRC, asksOver, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
 
-type Part = { file: string; kind: string; size: [number, number]; hold?: string; copy_of?: string; well_mask?: string; states?: Record<string, string>; built_into?: string[]; caps?: unknown; slice?: unknown; slice_pt?: number };
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). tests/world/kit/ui_kit.test.ts holds that every
+ * suite of the kit's tests names it. */
+const READS_MS = 60_000;
+
+type Part = { file: string; kind: string; size: [number, number]; hold?: string; copy_of?: string; well_mask?: string; states?: Record<string, string>; built_into?: string[]; awaited_by?: string[]; asked_by?: string[]; caps?: unknown; slice?: unknown; slice_pt?: number };
 type El = { part?: string; state?: string; icon?: string; children?: El[] };
 type KitRow = { original?: string; take?: string; kind?: string };
 
@@ -21,7 +33,16 @@ const files = made.files as Map<string, Uint8Array>;
 const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8')) as { sheets: { file: string; sha256: string; hold?: string }[] };
 const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, KitRow>;
 const PICTURE = /\.(png|webp)$/;
-const [RUN, MENUS] = HOLDS as [string, string];
+const [RUN, OVER, MENUS] = HOLDS as [string, string, string];
+/** A row of OVER_A_RUN: a screen of the menus half that can stand over a loaded land; `in_a_ride`, the plan's line by which it can stand over a ride that stands still, so that its pictures stay of a run. */
+type OverRow = { screen: string; moments?: string[]; by?: string; app?: string; in_a_ride?: string };
+const OVER_ROWS = OVER_A_RUN as OverRow[];
+/** The screens of the run half that stand only when the ride is over. */
+const ENDED = new Set(RIDE_OVER as string[]);
+/** The lead's own list of what a ride shows while it goes or stands still (12:57 PM MT, Dec 4, 2026), by the data's ids. */
+const THE_LEADS = ['hud', 'teach_captions', 'found_banner', 'boss_bar', 'level_up', 'chest', 'pause', 'evolution', 'fusion', 'revive_prompt'];
+/** And its list of what is let go, of the run half ("Defeat, Victory"). */
+const THE_LEADS_OVER = ['defeat', 'victory'];
 const holdOfFile = new Map(pack.sheets.filter((s) => s.hold !== undefined).map((s) => [s.file, s.hold!]));
 
 /** Every file the layouts of a screen name, by this file's own walk (the moments wanted, or all). */
@@ -46,13 +67,13 @@ function filesAsked(screen: string, moments?: string[]): Set<string> {
   return out;
 }
 
-describe('the hold of the kit\'s pictures', () => {
-  it('the register builds with no fault, and there are two words', () => {
+describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
+  it('the register builds with no fault, and there are three words', () => {
     expect(made.faults).toEqual([]);
-    expect(HOLDS).toEqual(['run', 'menus']);
+    expect(HOLDS).toEqual(['run', 'over', 'menus']);
   });
 
-  it('every picture of the pack has one of the two words, and what is no picture has none', () => {
+  it('every picture of the pack has one of the words, and what is no picture has none', () => {
     // But the app's icon (LR159): of its files under icon/ the game loads one, the register's part's, which
     // has its word as every part's picture has; the others are the page's (the manifest's, the tab's), which
     // no painter loads and no hold holds, so they have no word.
@@ -64,7 +85,7 @@ describe('the hold of the kit\'s pictures', () => {
       else expect(s.hold, s.file).toBeUndefined();
     }
     expect(pictures).toBeGreaterThan(0);
-    expect(new Set(holdOfFile.values()).size, 'both words are in use').toBe(HOLDS.length);
+    expect(new Set(holdOfFile.values()).size, 'every word is in use').toBe(HOLDS.length);
   });
 
   it('the word is the file\'s: every row of a file says the pack\'s word, and a well\'s mask its track\'s', () => {
@@ -77,31 +98,74 @@ describe('the hold of the kit\'s pictures', () => {
     for (const f of holdOfFile.keys()) expect(rowed.has(f), f).toBe(true);
   });
 
-  it('no picture a screen of the run half names is released under a land', () => {
-    const run = (JSON.parse(readFileSync(join(ROOT, HALVES.run), 'utf8')) as { screens: { id: string }[] }).screens.map((s) => s.id);
-    expect(run.length).toBeGreaterThan(0);
-    let seen = 0;
-    for (const screen of run) for (const f of filesAsked(screen)) { seen += 1; expect(holdOfFile.get(f), `${screen}: ${f}`).toBe(RUN); }
-    expect(seen).toBeGreaterThan(0);
+  /** The screens of the run half a ride shows while it goes or stands still: all but the ones that stand when it is over. */
+  const runHalf = (JSON.parse(readFileSync(join(ROOT, HALVES.run), 'utf8')) as { screens: { id: string }[] }).screens.map((s) => s.id);
+  const going = runHalf.filter((s) => !ENDED.has(s));
+
+  it('the screens that stand when the ride is over are the lead\'s, and every screen of its list of a going or standing ride is not one', () => {
+    expect([...ENDED].sort()).toEqual(THE_LEADS_OVER);
+    for (const s of ENDED) expect(runHalf, s).toContain(s);
+    for (const s of THE_LEADS) { expect(runHalf, s).toContain(s); expect(ENDED.has(s), s).toBe(false); }
   });
 
-  it('nor one of a screen of the menus half that the run half\'s cross references let stand in a run', () => {
-    const run = JSON.parse(readFileSync(join(ROOT, HALVES.run), 'utf8')) as { cross_references: { id: string }[] };
-    type Over = { screen: string; moments?: string[]; by?: string };
-    const list = OVER_A_RUN as Over[];
-    // Every cross reference of the data is stood by, and the list names none the data does not hold.
-    expect([...new Set(list.flatMap((o) => (o.by !== undefined ? [o.by] : [])))].sort()).toEqual(run.cross_references.map((x) => x.id).sort());
-    for (const { screen, moments } of list) {
+  it('no picture a ride can show while it goes or stands still is let go: it is of a run', () => {
+    expect(going.length).toBeGreaterThan(0);
+    let seen = 0;
+    for (const screen of going) for (const f of filesAsked(screen)) { seen += 1; expect(holdOfFile.get(f), `${screen}: ${f}`).toBe(RUN); }
+    expect(seen).toBeGreaterThan(0);
+    // And of a screen of the menus half that the plan lets stand over a ride that stands still (`in_a_ride`).
+    for (const { screen, moments } of OVER_ROWS.filter((o) => o.in_a_ride !== undefined)) {
       const asked = filesAsked(screen, moments);
       expect(asked.size, screen).toBeGreaterThan(0);
       for (const f of asked) expect(holdOfFile.get(f), `${screen}: ${f}`).toBe(RUN);
     }
   });
 
+  it('a picture never drawn while a ride goes is not held over a run: what only the screens over a ride that is over or behind Pause name is `over`', () => {
+    const run = JSON.parse(readFileSync(join(ROOT, HALVES.run), 'utf8')) as { cross_references: { id: string }[] };
+    // Every cross reference of the data is stood by, and the list names none the data does not hold.
+    expect([...new Set(OVER_ROWS.flatMap((o) => (o.by !== undefined ? [o.by] : [])))].sort()).toEqual(run.cross_references.map((x) => x.id).sort());
+    const held = holdsOf(ROOT, parts) as { holds: Map<string, string>; askedBy: Map<string, string[]>; faults: string[] };
+    /** What keeps a picture of a run: a going or standing ride's screen names it, or a row that says `in_a_ride` does in the moments it names, or a control is built from it, or such a screen waits for it. */
+    const rides = new Set([...going, ...OVER_ROWS.filter((o) => o.in_a_ride !== undefined).map((o) => o.screen)]);
+    const kept = new Set<string>();
+    for (const screen of going) for (const f of filesAsked(screen)) kept.add(f);
+    // (Of a row that says `in_a_ride`, only its named moments: its other moments stand before a ride, at the launch.)
+    for (const { screen, moments } of OVER_ROWS.filter((o) => o.in_a_ride !== undefined)) for (const f of filesAsked(screen, moments)) kept.add(f);
+    for (const row of Object.values(parts)) if ((row.built_into ?? []).length > 0 || (row.awaited_by ?? []).some((s) => rides.has(s))) for (const f of [row.file, row.well_mask]) if (f) kept.add(f);
+    const overScreens: [string, string[] | undefined][] = [...[...ENDED].map((s): [string, undefined] => [s, undefined]), ...OVER_ROWS.filter((o) => o.in_a_ride === undefined).map((o): [string, string[] | undefined] => [o.screen, o.moments])];
+    expect(overScreens.length).toBeGreaterThan(ENDED.size);
+    let over = 0;
+    for (const [screen, moments] of overScreens) {
+      const asked = filesAsked(screen, moments);
+      expect(asked.size, screen).toBeGreaterThan(0);
+      for (const f of asked) {
+        const word = holdOfFile.get(f);
+        // Never of the menus: the screen stands over a loaded land.
+        expect([RUN, OVER], `${screen}: ${f}`).toContain(word);
+        const inARide = kept.has(f);
+        expect(word, `${screen}: ${f} (${inARide ? 'a ride that goes or stands still shows it' : 'no ride that goes or stands still shows it'})`).toBe(inARide ? RUN : OVER);
+        if (word === OVER) over += 1;
+      }
+    }
+    expect(over).toBeGreaterThan(0);
+    // And the other way: a picture of the word `over` is named by one of those screens or awaited by one, and by no screen of a going or standing ride.
+    const names = new Set(overScreens.map(([s]) => s));
+    for (const [file, word] of held.holds) {
+      if (word !== OVER) continue;
+      const by = held.askedBy.get(file) ?? [];
+      for (const s of by) expect(going.includes(s), `${file} is over and ${s} names it`).toBe(false);
+      const waited = Object.values(parts).some((r) => (r.file === file || r.well_mask === file) && (r.awaited_by ?? []).some((s) => names.has(s)));
+      expect(by.some((s) => names.has(s)) || waited, `${file} is over and no screen over a land names it`).toBe(true);
+    }
+  });
+
   it('a picture marked for the menus is named by no screen that stands in a run, and a part built into a control is of a run', () => {
     const held = holdsOf(ROOT, parts) as { holds: Map<string, string>; askedBy: Map<string, string[]>; faults: string[] };
     expect(held.faults).toEqual([]);
-    const run = new Set((JSON.parse(readFileSync(join(ROOT, HALVES.run), 'utf8')) as { screens: { id: string }[] }).screens.map((s) => s.id));
+    const run = new Set(runHalf);
+    const whole = new Set([...ENDED, ...OVER_ROWS.filter((o) => o.moments === undefined && o.in_a_ride === undefined).map((o) => o.screen)]);
+    const ride = new Set(going);
     let menus = 0;
     for (const [file, word] of held.holds) {
       expect(holdOfFile.get(file), file).toBe(word);
@@ -112,18 +176,89 @@ describe('the hold of the kit\'s pictures', () => {
     expect(menus).toBeGreaterThan(0);
     for (const [name, row] of Object.entries(parts)) if ((row.built_into ?? []).length > 0) expect(row.hold, name).toBe(RUN);
     // The lead's ruling of 12:03 PM MT: a picture no layout names and no control is built from is kept, of the menus.
+    // KIT 21: but a picture a screen waits for before its carried layouts name it (`awaited_by`), held as that screen
+    // will hold it: of a run where the screen is of the run half, so the word does not move when the layout lands.
+    let awaited = 0;
     for (const [name, row] of Object.entries(parts)) {
-      if (!held.askedBy.has(row.file) && (row.built_into ?? []).length === 0) expect(row.hold, name).toBe(MENUS);
+      const waits = row.awaited_by ?? [];
+      if (waits.length > 0) {
+        awaited += 1;
+        // (KIT 24: but where the row lays another row's picture, `copy_of`: the one file is that row's too, and a layout may name that one.)
+        if (row.copy_of === undefined) expect(held.askedBy.has(row.file), `${name}: awaited and named by a carried layout`).toBe(false);
+        expect(row.hold, name).toBe(waits.some((s) => ride.has(s)) ? RUN : waits.some((s) => whole.has(s)) ? OVER : MENUS);
+      } else if (!held.askedBy.has(row.file) && (row.built_into ?? []).length === 0) expect(row.hold, name).toBe(MENUS);
     }
+    // Every awaited name of the script has a row that says so, or a carried layout names it by now.
+    // (KIT 23: an awaited name may be a row by code, which has no picture and so no hold: it says who waits for it, or nothing once it is named.)
+    const byCode = (made.register as { by_code: Record<string, { awaited_by?: string[] } | undefined> }).by_code;
+    for (const name of Object.keys(AWAITED)) {
+      const row = parts[name];
+      if (row === undefined) { expect(byCode[name], `${name}: neither a picture nor a row by code`).toBeDefined(); continue; }
+      expect((row.awaited_by ?? []).length > 0 || held.askedBy.has(row.file), name).toBe(true);
+      // A track that is awaited holds the mask of its well as it holds its picture.
+      if (row.well_mask !== undefined) expect(held.holds.get(row.well_mask), `${name}: its well's mask`).toBe(held.holds.get(row.file));
+    }
+    // KIT 24: and every name offered ahead of its layouts (OFFERED) says who waits for it, or a carried layout names it by now.
+    for (const name of Object.keys(OFFERED)) {
+      const row = parts[name];
+      expect(row, name).toBeDefined();
+      expect((row!.awaited_by ?? []).length > 0 || (row!.asked_by ?? []).length > 0, name).toBe(true);
+    }
+    expect(awaited).toBeLessThanOrEqual(Object.keys(AWAITED).length + Object.keys(OFFERED).length);
   });
 });
 
-describe('one file for two rows of one original', () => {
+describe('the screens that ask the state `over`', { timeout: READS_MS }, () => {
+  // The packs' builder's line to the four owners (Dec 4, 2026, 1:16 PM MT, its (2)): "the list of the screens that ask
+  // the state `over` (Victory, Defeat and the rows of OVER_A_RUN that are not `run`) is the kit's builder's, as ONE
+  // exported function beside OVER_A_RUN (a screen's id in, true or false out); the screens' builder reads it and types no list."
+  const ids = (half: string) => (JSON.parse(readFileSync(join(ROOT, half), 'utf8')) as { screens: { id: string }[] }).screens.map((s) => s.id);
+  const all = [...ids(HALVES.run), ...ids(HALVES.menus)];
+
+  it('one function, a screen\'s id in, true or false out: Victory, Defeat and the rows of OVER_A_RUN that are not of a ride', () => {
+    expect(all.length).toBeGreaterThan(THE_LEADS.length);
+    for (const id of all) {
+      const want = ENDED.has(id) || OVER_ROWS.some((o) => o.screen === id && o.in_a_ride === undefined);
+      expect(asksOver(id), id).toBe(want);
+    }
+    // The lead's own words (12:57 PM MT): "Defeat, Victory, Mount won, Settings" ask it; what a ride shows does not.
+    for (const id of [...THE_LEADS_OVER, 'mount_won', 'settings']) expect(asksOver(id), id).toBe(true);
+    for (const id of THE_LEADS) expect(asksOver(id), id).toBe(false);
+    // The save notices stand over a ride that stands still: of a run. A screen of the menus alone, and a name that is no screen, ask nothing.
+    for (const { screen } of OVER_ROWS.filter((o) => o.in_a_ride !== undefined)) expect(asksOver(screen), screen).toBe(false);
+    expect(asksOver('main_menu'), 'main_menu').toBe(false);
+    expect(all).toContain('main_menu');
+    expect(asksOver('no_such_screen')).toBe(false);
+  });
+
+  it('the register carries the same list for the game, which cannot read the script: `over_screens`, sorted', () => {
+    const list = (made.register as { over_screens?: string[] }).over_screens;
+    expect(list).toEqual(all.filter((id) => asksOver(id)).sort());
+    expect(list!.length).toBeGreaterThan(THE_LEADS_OVER.length);
+  });
+
+  it('every picture of the word `over` is named or awaited by a screen of that list', () => {
+    const held = holdsOf(ROOT, parts) as { holds: Map<string, string>; askedBy: Map<string, string[]> };
+    let n = 0;
+    for (const [file, word] of held.holds) {
+      if (word !== OVER) continue;
+      n += 1;
+      const waited = Object.values(parts).some((r) => (r.file === file || r.well_mask === file) && (r.awaited_by ?? []).some((s) => asksOver(s)));
+      expect((held.askedBy.get(file) ?? []).some((s) => asksOver(s)) || waited, file).toBe(true);
+    }
+    expect(n).toBeGreaterThan(0);
+  });
+});
+
+describe('one file for two rows of one original', { timeout: READS_MS }, () => {
   const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
   /** The names of the register by the original the record gives them. */
   const byOriginal = new Map<string, string[]>();
   for (const [name, r] of Object.entries(kit)) if (typeof r.original === 'string' && !r.take && parts[name] && !parts[name]!.states) byOriginal.set(r.original, [...(byOriginal.get(r.original) ?? []), name]);
-  const shared = [...byOriginal.values()].filter((names) => names.length > 1).map((names) => names.sort());
+  // The first of the names owns the file; a name offered ahead of its layouts (OFFERED, KIT 24) goes after every
+  // other, so that an offered row never renames a file the kit ships (well.art.field.locked before well.art.locked).
+  const offeredLast = (a: string, b: string): number => (Number(Object.hasOwn(OFFERED, a)) - Number(Object.hasOwn(OFFERED, b))) || (a < b ? -1 : a > b ? 1 : 0);
+  const shared = [...byOriginal.values()].filter((names) => names.length > 1).map((names) => names.sort(offeredLast));
 
   it('no picture ships twice', () => {
     // But the two the plan's own list asks as two: the web manifest's `maskable` and `any` entries of one
@@ -158,22 +293,28 @@ describe('one file for two rows of one original', () => {
   });
 });
 
-describe('the working out of the hold, on a made tree', () => {
+describe('the working out of the hold, on a made tree', { timeout: READS_MS }, () => {
   const layout = (shape: string, elements: El[]) => JSON.stringify({ shape, elements });
-  const over = OVER_A_RUN as { screen: string; moments?: string[]; by?: string }[];
+  const over = OVER_ROWS;
   const CROSSES = [...new Set(over.flatMap((o) => (o.by !== undefined ? [o.by] : [])))];
   function tree(cross: string[] = CROSSES) {
     const root = mkdtempSync(join(tmpdir(), 'kit-hold-'));
     const menus = [{ id: 'a_menu', moments: [{ id: 'm' }] }, ...over.map((o) => ({ id: o.screen, moments: [...(o.moments ?? []).map((id) => ({ id })), { id: 'another' }] }))];
     mkdirSync(join(root, 'src/data/ui'), { recursive: true });
-    writeFileSync(join(root, HALVES.run), JSON.stringify({ screens: [{ id: 'a_run' }], cross_references: cross.map((id) => ({ id })) }));
+    writeFileSync(join(root, HALVES.run), JSON.stringify({ screens: [{ id: 'a_run' }, ...[...ENDED].map((id) => ({ id }))], cross_references: cross.map((id) => ({ id })) }));
     writeFileSync(join(root, HALVES.menus), JSON.stringify({ screens: menus }));
     const put = (screen: string, file: string, text: string) => { mkdirSync(join(root, LAYOUTS, screen), { recursive: true }); writeFileSync(join(root, LAYOUTS, screen, file), text); };
     put('a_run', 'm_wide.json', layout('wide', [{ part: 'track' }, { part: 'pips', state: 'full', children: [{ icon: 'icon.run' }] }]));
     put('a_menu', 'm_wide.json', layout('wide', [{ part: 'plaque' }, { part: 'pips', state: 'empty' }, { part: 'both' }]));
-    const withMoments = over.find((o) => (o.moments ?? []).length > 0)!;
+    // A moment of a menus screen the plan lets stand over a ride that stands still, and another moment of it.
+    const withMoments = over.find((o) => (o.moments ?? []).length > 0 && o.in_a_ride !== undefined)!;
     put(withMoments.screen, `${withMoments.moments![0]}_wide_t125.json`, layout('wide', [{ part: 'banner' }, { part: 'both' }]));
     put(withMoments.screen, 'another_wide.json', layout('wide', [{ part: 'notice' }]));
+    // A screen of the run half that stands when the ride is over, and a menus screen that stands over a land behind Pause or after the ride.
+    put([...ENDED][0]!, 'm_wide.json', layout('wide', [{ part: 'pennant' }, { part: 'track' }, { part: 'shared' }]));
+    const behind = over.find((o) => o.moments === undefined && o.in_a_ride === undefined)!;
+    put(behind.screen, 'm_wide.json', layout('wide', [{ part: 'cog' }, { part: 'plaque2' }, { part: 'shared' }]));
+    put('a_menu', 'n_wide.json', layout('wide', [{ part: 'plaque2' }]));
     return { root, done: () => rmSync(root, { recursive: true, force: true }) };
   }
   const row = (file: string, more: Partial<Part> = {}): Part => ({ file, kind: 'piece', size: [1, 1], ...more });
@@ -189,6 +330,11 @@ describe('the working out of the hold, on a made tree', () => {
     notice: row('kit/notice.png'),
     knob: row('kit/knob.png', { built_into: ['Slider'] }),
     unasked: row('kit/unasked.png'),
+    pennant: row('kit/pennant.png'),
+    cog: row('kit/cog.png'),
+    plaque2: row('kit/plaque2.png'),
+    shared: row('kit/shared.png'),
+    waited: row('kit/waited.png', { awaited_by: [[...ENDED][0]!] }),
   });
 
   it('gives each picture its word', () => {
@@ -202,11 +348,16 @@ describe('the working out of the hold, on a made tree', () => {
         'kit/pips.empty.png': MENUS, // the state a menu alone names
         'kit/icon.run.png': RUN, // an icon, in a child
         'kit/plaque.png': MENUS,
-        'kit/both.png': RUN, // a menu names it, and a moment that stands in a run
-        'kit/banner.png': RUN, // a moment of a menus screen that stands in a run
+        'kit/both.png': RUN, // a menu names it, and a moment that stands over a ride that stands still
+        'kit/banner.png': RUN, // a moment of a menus screen that stands over a ride that stands still
         'kit/notice.png': MENUS, // another moment of the same screen
         'kit/knob.png': RUN, // built into a control
         'kit/unasked.png': MENUS,
+        'kit/pennant.png': OVER, // a screen of a ride that is over alone names it
+        'kit/cog.png': OVER, // a menus screen behind Pause alone names it
+        'kit/plaque2.png': OVER, // that screen and a menu: the stronger word
+        'kit/shared.png': OVER, // two screens over a land, none of a going ride
+        'kit/waited.png': OVER, // awaited by a screen of a ride that is over
       });
     } finally { t.done(); }
   });

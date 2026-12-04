@@ -60,6 +60,10 @@ export interface DecalKind {
    * 40 tiles a side).
    */
   readonly tries?: number;
+  /** The height of a cell, in L, where its cells are no squares (`cellL` is then their width). */
+  readonly cellHL?: number;
+  /** True: every other row of its cells lies half a cell on along x, as the courses of a paved way do. */
+  readonly bond?: boolean;
 }
 
 /**
@@ -72,6 +76,9 @@ export interface DecalKind {
  * at 0.7 the floor reads 0.299 to 0.329 earth, 0.127 to 0.145 dense, its dense earth (173, 135, 64).
  */
 const WEAR_ALPHA = 0.7;
+
+/** The paving of the field (its picks: the comment over DECALS). */
+const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], cellL: 2.8, share: 0.77, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2 };
 
 /**
  * From the ground up: the wear (broad worn paths, turned any way, so that they cross and join), then the
@@ -93,10 +100,34 @@ const WEAR_ALPHA = 0.7;
  */
 export const DECALS: readonly DecalKind[] = [
   { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4, share: 0.9, turns: 'any', alpha: WEAR_ALPHA, roam: true },
-  { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], cellL: 2.8, share: 0.77, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2 },
+  PAVING,
   { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1 },
   { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1 },
 ];
+
+/**
+ * THE BRIDGE'S DECK (the lead's word of Dec 4, 2026, 10:00 AM MT, (b): "the kept floor with its paving laid denser
+ * on the Bridge's levels by script, no take"; the plan's Bridge is a way between two parapets, BALANCE-feel.md
+ * l.306). On a ground that is open along x and walled above and below, a kind named here lies by this row in
+ * every cell whose middle lies between the two walls, and its field's row lies there no more; a kind not
+ * named lies as on the field. The frames are the field's own: no new picture enters the pack.
+ * PICK, B (the lead's ruling of Dec 4, 2026, 11:07 AM MT, after the eleventh sheet: "B, AS YOU PICKED, as the
+ * working look (A reads as islands of paving in a field; B reads as a worn paved way, nearer a deck)"; Brandon's
+ * eye at the play review is the pass): the paving in COURSES along the way, as a paved way is laid: a cell
+ * narrower than the widest group (2.46 L) and half as high as the highest (1.16 L), every other course half
+ * a cell on, each group on the middle of its own course, no thin stretches, each group over its patch of
+ * wear; `share` of the cells hold one. A group so lies over the course before it: the courses are laid from
+ * the upper wall down, so a group covers only what lies farther up the picture (layout.ts, lay), and its own
+ * patch of wear dims the slabs it lies on, as earth over old stone.
+ * (A, until the ruling: a cell as large as the largest group, 2.6 by 1.25 L, 0.86 of the cells: no group on
+ * another; slab tops MEASURED 14.4 percent of the deck in the wide window where B holds 28.6.)
+ * NAMED AS IT IS (the same ruling, (b) and (c)): slabs of a course are cut by the slabs of the next; six
+ * groups recur, each mirrored in about half of its cells by the script (layout.ts, lay: `sx`) and none
+ * turned, because the pictures' slabs carry their side faces on their two lower edges.
+ */
+export const DECK: Readonly<Record<string, DecalKind>> = {
+  paving: { name: PAVING.name, frames: PAVING.frames, cellL: 2.2, cellHL: 0.55, share: 0.94, turns: PAVING.turns, alpha: PAVING.alpha, under: ['wear_e'], underShare: 1, underAlpha: WEAR_ALPHA, bond: true },
+};
 
 /**
  * The share of the decals kept at each word of `graphics_quality` (GAME-PLAN-settings.md, line 41: it "scales
@@ -153,3 +184,43 @@ export const BREAK = { burstShare: 0.2, fadeShare: 0.5 } as const;
  * than the stone, so that it darkens the grass at its foot and is not seen as a shape of its own.
  */
 export const SOLID_SHADOW = { wide: 1.15 } as const;
+
+/**
+ * The map walls of land 1 (kit/addenda/016-the-hold-under-the-strip.md, rule 6; game-plan/BALANCE-feel.md
+ * l.175; kit/02-SUBJECT.md l.21). WORKING picks of the floors' builder for the first sheet (the lead's order
+ * of Dec 4, 2026, 1:06 AM MT): nothing here is in the game until the lead's word on the sheet and the
+ * manager's on the look. No depth of a wall is typed: the scene gives each wall's depth with its item, the
+ * pictures' sizes are the pack's.
+ *  - `tuft`: the small things at a wall's foot (the kept floor's own stones and flowers, pack la1): one cell
+ *    of `cellL` along the wall holds one at most, `share` of the cells do, and it lies at most `outL` into
+ *    the field from the foot line, past `inShare` of its own depth. By eye beside the approved LA1, where loose blocks and flowers lie at the
+ *    feet of its ruins.
+ *  - `seamSalt`: the salt of the tufts' hash, so that they are not the floor's own cells.
+ *  - `beyond`: the dusk laid over the floor past a wall: one box of `colour` at `alpha` (darker and cooler
+ *    than the field: the ground out there is not the field), and over it `steps` more of `stepAlpha`, the
+ *    first begun `fromL` past the face and each next `stepL` farther, so that the ground is lost in the dusk
+ *    the farther out it lies (the mend by script of the lead's eye of Dec 4, 2026, 2:31 AM MT). By eye on
+ *    the dev page's stills beside the approved LA1, whose ground falls darker and bluer toward its upper edge.
+ *  - `past`: the things of the land that stand in the ground past a wall, under that dusk (the manager's word
+ *    of work/manager/BUILD-43.md, 7, point 5; game-plan/BALANCE-feel.md l.175: no empty void beyond the wall):
+ *    the kept floor's own solids (pack la1; a frame named twice is laid twice as often). One cell of `cellL`
+ *    along the wall holds one at most, `share` of the cells do; its foot lies `gapL` to `gapL + reachL` past
+ *    the wall's own picture. By eye beside the approved LA1, whose ruins stand in loose groups.
+ *  - `gate`: a gate of the rules that no run of the wall paints (walls.ts, gatePainter): a dark opening and pale
+ *    bars across it, `bars` of them, each `barShare` of its step wide. By eye: iron in shade, as the painted
+ *    gates' bars; never drawn where a run holds its gate.
+ *  - `river`: the water past a Bridge's rail (walls.ts, 1r): the colour of the one box laid under the river's
+ *    tile, so that no line of the floor shows where two tiles meet between two pixels. It is the tile's own
+ *    mean colour as assets-src/walls-la1/make.json reads it back (`rail.river.mean_rgb`; a test holds the two
+ *    together), which is the look's own water (the lead's "a river in shade past it", Dec 4, 2026, 10:00 AM MT).
+ */
+export const WALL_LOOK = {
+  tuft: { cellL: 1.6, share: 0.55, outL: 0.22, inShare: 0.3, frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'flowers_violet', 'flowers_yellow'] },
+  seamSalt: 0x77a11,
+  /** A wall of the field that is no edge of a walled map and has no picture of the land: a flat of the stone's own grey, so that what stops a body is never unseen. */
+  plain: { colour: 0x6e6c70, edge: 0x3c3a40, edgeShare: 0.18 },
+  beyond: { colour: 0x081426, alpha: 0.4, fromL: 0.9, stepL: 0.3, steps: 6, stepAlpha: 0.13 },
+  river: { colour: 0x1c3132 },
+  gate: { opening: 0x17130f, bar: 0x8f8a80, bars: 5, barShare: 0.36 },
+  past: { cellL: 2.3, share: 0.5, gapL: 0.1, reachL: 2.0, frames: ['solid_pillar_a', 'solid_small_stone', 'solid_pillar_c', 'solid_medium_rubble', 'solid_small_stump', 'solid_pillar_b', 'solid_small_stone', 'solid_small_pillar', 'solid_medium_rubble', 'solid_pillar_c'] },
+} as const;

@@ -2,13 +2,17 @@
 // the clip's keys (ENEMIES-animation.md, section 4), the hold rule (section 5), and that a pose is arithmetic
 // on the tick and nothing else.
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { visibleArea } from '../../../src/core/window';
 import { enemyAttackNumber, settingNumber } from '../../../src/data/index';
+import type { EnemyAttackCard } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { attackAt, attackOf, clipsOf, frameOf, keyAt, poseAt, tellLoad } from '../../../src/world/bodies/clip';
 import type { Moment, Pose } from '../../../src/world/bodies/clip';
 import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, eliteClipTable, regularClipTable, stepHz } from '../../../src/world/bodies/plan';
+import { BODY_TEST_LIMIT_MS } from './limit';
+
+vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 /** The painted bodies as the data says them: the role, the class, the gait and the card of each (game-plan/ENEMIES-rosters.md). */
 const BODIES = [
@@ -230,7 +234,7 @@ describe(`the ${B.name} as an elite`, () => {
   });
 
   it('times that card by src/data in ticks as the rules count them, a full tell of the plan\'s least or more', () => {
-    expect([own.times.tell, own.times.strike, own.times.recovery]).toEqual([ticksOf(enemyAttackNumber(own.times.card, 'tell_s')), ticksOf(enemyAttackNumber(own.times.card, 'strike_s')), ticksOf(enemyAttackNumber(own.times.card, 'recovery_s'))]);
+    expect([own.times.tell, own.times.strike, own.times.recovery]).toEqual((['tell_s', 'strike_s', 'recovery_s'] as const).map((name) => ticksOf(enemyAttackNumber(own.times.card as EnemyAttackCard, name))));
     // ENEMIES-behaviours.md l.72: `a full damaging tell of at least 0.70 s`, the regular's own card's tell here
     expect(own.times.tellS).toBeGreaterThanOrEqual(enemyAttackNumber(B.card, 'tell_s'));
   });

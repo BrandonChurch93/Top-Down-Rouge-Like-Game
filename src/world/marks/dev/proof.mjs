@@ -11,6 +11,8 @@
 // 3. pairs.py lays each mark beside its approved moment at the same size and at 300%; sheet.py lays the four
 //    windows on one sheet, the boss's ring of the warning beside the locked one, and the strike's first
 //    step beside the one after it at 300% (the rim accent; only on a tree whose scene hands the tick: R29).
+//    Neither writes a sheet where two of the pictures it sets side by side are one and the same, pixel for
+//    pixel (differ.py's refuse_equal; the lead's rule of Dec 3, 2026, 11:33 PM MT): the run ends there.
 // 4. Each file goes to --out under the name `Dusk Knight - Marks <what> - <W>x<H>.<ext>`, with the ride's words
 //    in it, and MADE.txt there lists them; the files an earlier MADE.txt lists are taken away first, so the
 //    folder never holds two rides of one picture. A run of still.mjs whose files all stand in --work is not

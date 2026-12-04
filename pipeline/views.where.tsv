@@ -118,3 +118,13 @@ giant_ram_from_L, giant_ram_to_L	ENEMIES-behaviours.md	from <n> to <n> L with a 
 LandRule.SiteRest	ENEMIES-behaviours.md	use `LandRule.SiteRest` <n> s from the end of the live phase before the same footprint may host another instance	
 land_rule_early_from_level, land_rule_early_to_level, land_rule_early_cap	ENEMIES-behaviours.md	Levels <n> to <n> use a cap of <w> across the land	
 land_rule_cap_setting_from_level, land_rule_cap_setting_to_level	ENEMIES-behaviours.md	The table gives starting settings for levels <n> to <n>	
+courtier_arch_exit_behind_L_at_the_pass	boss-cards/LA7-gloaming-glade.md	s later, <n> L behind her	setting:courtier.arch_exit_behind_L
+courtier_arch_exit_behind_L_at_the_check	boss-cards/LA7-gloaming-glade.md	on his exact exit point <n> L behind her	setting:courtier.arch_exit_behind_L
+courtier_arch_exit_behind_L_at_the_picture	boss-cards/LA7-gloaming-glade.md	hoof-mark on the moss <n> L behind her	setting:courtier.arch_exit_behind_L
+sunarcher_mirror_width_L_at_the_look	boss-cards/LA4-scorched-wastes.md	desert sun-mirrors (<n> L wide,	setting:sunarcher.mirror_width_L
+sunarcher_mirror_thick_L_at_the_look	boss-cards/LA4-scorched-wastes.md	<n> L thick, polished gold front face and dark matte slate back	setting:sunarcher.mirror_thick_L
+sunarcher_mirror_offset_L_at_the_entry	boss-cards/LA4-scorched-wastes.md	sun-mirrors rise cleanly from the sand <n> L left and right of arena centre	setting:sunarcher.mirror_offset_L
+sunarcher_mirror_width_at_the_prop_footprints	BALANCE-feel.md	Two bronze sun-mirrors | <n> ×	setting:sunarcher.mirror_width_L
+sunarcher_mirror_thick_at_the_prop_footprints	BALANCE-feel.md	× <n> each, centres	setting:sunarcher.mirror_thick_L
+sunarcher_mirror_offset_at_the_prop_footprints	BALANCE-feel.md	each, centres <n> either side of arena centre	setting:sunarcher.mirror_offset_L
+flashes_max_per_s	GAME-PLAN-settings.md	avoid ><n> flashes/s over	

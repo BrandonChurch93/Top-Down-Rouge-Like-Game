@@ -1,0 +1,1343 @@
+{
+ "state": "BUILT: 26 takes made, 35 keys cut of 35 by src/world/bodies/big/dev/build.py; part.json stands",
+ "id": "enemy_la1_giant_battering_rammer",
+ "name": "Giant Battering Rammer",
+ "land": 1,
+ "landName": "Borderland Keep",
+ "giantOf": "Telegraphed Charger",
+ "card": {
+  "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+  "from": 211,
+  "to": 222,
+  "head": {
+   "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+   "line": 211,
+   "quote": "## Giant Battering Rammer (giant of the Telegraphed Charger)"
+  }
+ },
+ "parent": {
+  "key": "EN3-5",
+  "name": "Giant Battering Rammer",
+  "where": "bottom right",
+  "sheet": "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+  "blob": "b9d5c63e6f706eab3ac0eb7da9473aa999f1e016",
+  "seed": [
+   1137,
+   686
+  ],
+  "box": [
+   905,
+   444,
+   1383,
+   924
+  ],
+  "paintPx": 144443,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN3-5-giant-battering-rammer-cut.png",
+   "w": 478,
+   "h": 480,
+   "bytes": 403535,
+   "sha256": "50ce5787d4f11d286984f30d4f353515afa2177caf48af58c227ed3dd14b35d2"
+  },
+  "crop": {
+   "file": "passed-in/EN3-5-giant-battering-rammer-crop.png",
+   "w": 526,
+   "h": 528,
+   "bytes": 344110,
+   "sha256": "34ffa391089a7dda0803c72bcb29bf571a7be454f950c35ee6a5b53aecd29793"
+  }
+ },
+ "detail": {
+  "file": "passed-in/EN3-5-ram-detail.png",
+  "of": "passed-in/EN3-5-giant-battering-rammer-crop.png",
+  "box": [
+   20,
+   15,
+   340,
+   335
+  ],
+  "times": 3,
+  "what": "the ram on its back as the approved painting has it, squared timbers bound by riveted iron bands",
+  "w": 960,
+  "h": 960,
+  "bytes": 1016886,
+  "sha256": "781755f71aed4c7dd528091dbf223ab4003edbaa73ba8898907248333bb965d1"
+ },
+ "drawn": true,
+ "drawnBy": {
+  "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+  "line": 213,
+  "quote": "Picture: EN3, drawn (bottom right of the sheet)"
+ },
+ "gait": {
+  "card": "Walk",
+  "rest": "Walk",
+  "from": {
+   "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+   "line": 214,
+   "quote": "Walks heavily"
+  },
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+   "line": 217,
+   "quote": "Opening pose: the ram dropped across its feet, hands on its knees, head hung"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 620,
+   "quote": "the ram dropped across its feet, hands on its knees, head hung"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+  "line": 214,
+  "quote": "Painted apart: the log ram (unslings to the front); the helm"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "ram-tell",
+   "keys": [
+    "ram-tell-1",
+    "ram-tell-2",
+    "ram-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+    "line": 220,
+    "quote": "Tell 3"
+   }
+  },
+  {
+   "clip": "ram-strike",
+   "keys": [
+    "ram-strike-1",
+    "ram-strike-2",
+    "ram-strike-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+    "line": 220,
+    "quote": "Strike 3"
+   }
+  },
+  {
+   "clip": "ram-recovery",
+   "keys": [
+    "ram-recovery-1",
+    "ram-recovery-2",
+    "ram-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+    "line": 220,
+    "quote": "Recovery 3"
+   }
+  },
+  {
+   "clip": "breaker-tell",
+   "keys": [
+    "breaker-tell-1",
+    "breaker-tell-2",
+    "breaker-tell-3",
+    "breaker-tell-4"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+    "line": 221,
+    "quote": "Tell 4"
+   }
+  },
+  {
+   "clip": "breaker-strike",
+   "keys": [
+    "breaker-strike-1",
+    "breaker-strike-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+    "line": 221,
+    "quote": "Strike 2"
+   }
+  },
+  {
+   "clip": "breaker-recovery",
+   "keys": [
+    "breaker-recovery-1",
+    "breaker-recovery-2",
+    "breaker-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+    "line": 221,
+    "quote": "Recovery 3"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 5,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-3",
+    "move-4"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the heavy walk, the card's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 214,
+     "quote": "Walks heavily"
+    }
+   ],
+   "gait": "Walk",
+   "pick": "four keys of the walk, as the Keep's first giant has; the card's gait is a walk, so the same keys are the walk it rests at and no second set is asked.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 215,
+     "quote": "Entry: 1, it breaks through the stakes with its shoulder; 2, straightens under the log; 3, bangs its fists together"
+    }
+   ],
+   "pick": "three keys, one for each of the card's three; the stakes are no part of the body and are not painted.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 4,
+   "keys": [
+    "rest-1",
+    "rest-2",
+    "rest-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 216,
+     "quote": "Rest: 1, bent under the log; 2, a grunt; 3, a stamp"
+    }
+   ],
+   "pick": "three keys, the card's three; the breath steam is the effects', not painted into a key.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 2,
+   "keys": [
+    "opening-1"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the opening pose, winded",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 217,
+     "quote": "Opening pose: the ram dropped across its feet, hands on its knees, head hung"
+    },
+    {
+     "file": "game-plan/ENEMIES-bosses.md",
+     "line": 620,
+     "quote": "the ram dropped across its feet, hands on its knees, head hung"
+    }
+   ],
+   "pick": "one key, held and breathing by code, as the Keep's first giant has one (the card: \"Held and breathing\").",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 4,
+   "keys": [
+    "flinch-1",
+    "flinch-2",
+    "flinch-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 218,
+     "quote": "Flinch: 1, the helm rings; 2, a step back; 3, settles"
+    }
+   ],
+   "pick": "three keys, the card's three.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_ramtell",
+   "piece": "ram-tell",
+   "figures": 4,
+   "keys": [
+    "ram-tell-1",
+    "ram-tell-2",
+    "ram-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Giant Ram",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 220,
+     "quote": "Tell 3: swings the log forward under the arm; lowers the head; scuffs a foot (held)"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_ramstrike",
+   "piece": "ram-strike",
+   "figures": 4,
+   "keys": [
+    "ram-strike-1",
+    "ram-strike-2",
+    "ram-strike-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Giant Ram",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 220,
+     "quote": "S1, the launch, first stride; S2, the travel pose, the run with the log levelled; S3, the arrival and brake as movement ends, with no second hit"
+    },
+    {
+     "file": "game-plan/ENEMIES-behaviours.md",
+     "line": 230,
+     "quote": "S1 launches in the drive pose, S2 extends during travel, S3 brakes at the endpoint or earlier blocked stop"
+    },
+    {
+     "file": "game-plan/ENEMIES-behaviours.md",
+     "line": 232,
+     "quote": "3 / 3 / 3, repainted at 2.5x"
+    }
+   ],
+   "pick": "three keys, the card's S1, S2 and S3.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_ramrecovery",
+   "piece": "ram-recovery",
+   "figures": 4,
+   "keys": [
+    "ram-recovery-1",
+    "ram-recovery-2",
+    "ram-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Giant Ram",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 220,
+     "quote": "Recovery 3: skid; log down; heave up"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_breakertell",
+   "piece": "breaker-tell",
+   "figures": 5,
+   "keys": [
+    "breaker-tell-1",
+    "breaker-tell-2",
+    "breaker-tell-3",
+    "breaker-tell-4"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the wind-up of Wall Breaker",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 221,
+     "quote": "Tell 4: swings the log ram off its back; levels it; stamps once; stamps a third time (held)"
+    }
+   ],
+   "pick": "four keys, the card's four; the log carried in both hands across the chest is the painter's, so that this tell does not read as the Ram's; no line of the plan dresses the two tells apart.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_breakerstrike",
+   "piece": "breaker-strike",
+   "figures": 3,
+   "keys": [
+    "breaker-strike-1",
+    "breaker-strike-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the strike of Wall Breaker",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 221,
+     "quote": "Strike 2: travel pose, the run; impact pose, the ram driven into the ground at the lane's end as the end ring's damage starts"
+    }
+   ],
+   "pick": "two keys, the card's two; the cracked ground and the ring are the effects', not painted into a key.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_breakerrecovery",
+   "piece": "breaker-recovery",
+   "figures": 4,
+   "keys": [
+    "breaker-recovery-1",
+    "breaker-recovery-2",
+    "breaker-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the recovery of Wall Breaker",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 221,
+     "quote": "Recovery 3: the ram stuck upright; it heaves at it; it pulls it free, open"
+    }
+   ],
+   "pick": "three keys, the card's three.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the death",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 219,
+     "quote": "Death: 1, drops the ram; 2, staggers; 3, falls across the ram; 4, a short spray, fading"
+    }
+   ],
+   "pick": "three keys, as the Keep's first giant dies on three; the card's fourth, \"a short spray, fading\", is laid by code (the last key fades) and by the effects, not painted into a key.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "again": [
+  {
+   "file": "t2_opening",
+   "piece": "opening",
+   "take": 2,
+   "adds": "Mind this above all, since the sheets before got it wrong: THE RAM IS NOT A ROUND LOG AND NOT A TREE TRUNK. It is the thing strapped on the brute's back in image 1, and image 3 is a close view of it, cut out of image 1: a bundle of four squared timber beams of rough-hewn warm brown wood lying side by side, their ends uneven, broken off and splintered, bound together by three flat bands of dull grey iron, each band with two round rivets showing. It has no head, no cap, no tip, no studs, no spikes, no pale end and no carved face: both of its ends are only the ragged brown ends of the beams, and no end shows growth rings. It is about as long as the brute is tall and about as thick as the brute's thigh. Paint this same one ram in every figure of the sheet: the same four beams, the same length and thickness, the same three riveted bands at the same places along it, the same brown; where it is seen end on, the square ends of four beams show. There is only one ram: in every figure where it is in the hands, under the arm or on the ground, the brute's back is bare, with nothing on its back or behind its helm but the leather straps of the harness, and no piece of wood shows above its shoulders. In figure 2 the ram lies level on the ground line across the front of its boots, seen from its side, whole, both ends seen."
+  },
+  {
+   "file": "t2_ramtell",
+   "piece": "ram-tell",
+   "take": 2,
+   "adds": "Mind this above all, since the sheets before got it wrong: THE RAM IS NOT A ROUND LOG AND NOT A TREE TRUNK. It is the thing strapped on the brute's back in image 1, and image 3 is a close view of it, cut out of image 1: a bundle of four squared timber beams of rough-hewn warm brown wood lying side by side, their ends uneven, broken off and splintered, bound together by three flat bands of dull grey iron, each band with two round rivets showing. It has no head, no cap, no tip, no studs, no spikes, no pale end and no carved face: both of its ends are only the ragged brown ends of the beams, and no end shows growth rings. It is about as long as the brute is tall and about as thick as the brute's thigh. Paint this same one ram in every figure of the sheet: the same four beams, the same length and thickness, the same three riveted bands at the same places along it, the same brown; where it is seen end on, the square ends of four beams show. There is only one ram: in every figure where it is in the hands, under the arm or on the ground, the brute's back is bare, with nothing on its back or behind its helm but the leather straps of the harness, and no piece of wood shows above its shoulders. In figures 3 and 4 the front end of the ram, the end that leads toward the right, is the plain ragged end of the four beams and nothing else."
+  },
+  {
+   "file": "t2_ramstrike",
+   "piece": "ram-strike",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: in figures 2, 3 and 4 the log is NOT on its back. It is in its arms, held level under the arm nearer the viewer like a lance with its blunt front end leading toward the right, and its back is bare: nothing at all is on its back or behind its helm but the leather straps of the harness. There is one log only; it is the same log that is on its back in image 1: short and thick, about as long as the brute is tall, of rough split brown wood with both ends ragged and splintered, bound by three riveted iron straps."
+  },
+  {
+   "file": "t3_ramstrike",
+   "piece": "ram-strike",
+   "take": 3,
+   "adds": "Mind this above all, since the sheets before got it wrong: THE RAM IS NOT A ROUND LOG AND NOT A TREE TRUNK. It is the thing strapped on the brute's back in image 1, and image 3 is a close view of it, cut out of image 1: a bundle of four squared timber beams of rough-hewn warm brown wood lying side by side, their ends uneven, broken off and splintered, bound together by three flat bands of dull grey iron, each band with two round rivets showing. It has no head, no cap, no tip, no studs, no spikes, no pale end and no carved face: both of its ends are only the ragged brown ends of the beams, and no end shows growth rings. It is about as long as the brute is tall and about as thick as the brute's thigh. Paint this same one ram in every figure of the sheet: the same four beams, the same length and thickness, the same three riveted bands at the same places along it, the same brown; where it is seen end on, the square ends of four beams show. There is only one ram: in every figure where it is in the hands, under the arm or on the ground, the brute's back is bare, with nothing on its back or behind its helm but the leather straps of the harness, and no piece of wood shows above its shoulders. In figures 2, 3 and 4 the ram is in its arms, held level under the arm nearer the viewer like a lance, its plain ragged front end leading toward the right."
+  },
+  {
+   "file": "t4_ramstrike",
+   "piece": "ram-strike",
+   "take": 4,
+   "adds": "Mind this above all, since the sheets before got it wrong: THE RAM IS NOT A ROUND LOG AND NOT A TREE TRUNK. It is the thing strapped on the brute's back in image 1, and image 3 is a close view of it, cut out of image 1: a bundle of four squared timber beams of rough-hewn warm brown wood lying side by side, their ends uneven, broken off and splintered, bound together by three flat bands of dull grey iron, each band with two round rivets showing. It has no head, no cap, no tip, no studs, no spikes, no pale end and no carved face: both of its ends are only the ragged brown ends of the beams, and no end shows growth rings. It is about as long as the brute is tall and about as thick as the brute's thigh. Paint this same one ram in every figure of the sheet: the same four beams, the same length and thickness, the same three riveted bands at the same places along it, the same brown; where it is seen end on, the square ends of four beams show. There is only one ram: in every figure where it is in the hands, under the arm or on the ground, the brute's back is bare, with nothing on its back or behind its helm but the leather straps of the harness, and no piece of wood shows above its shoulders. In figures 2, 3 and 4 the ram is in its arms, held level under the arm nearer the viewer like a lance, its plain ragged front end leading toward the right.\n\nMind this too, since the last sheet got it wrong: ONLY FIGURE 1 carries the ram on its back. In every other figure of this sheet the ram has been taken off the back and is in the brute's hands; there the back is bare and the harness is empty: no timber, no beam, no bundle and no wood at all is on the back or behind the helm. Never paint two rams in one figure. Image 4 is another sheet of this same brute: in its second figure the ram lies on the ground, whole, seen from its side, and the brute's back is bare. That is the ram and that is the bare back: paint that same ram, with its three riveted bands, in the hands here."
+  },
+  {
+   "file": "t2_ramrecovery",
+   "piece": "ram-recovery",
+   "take": 2,
+   "adds": "Mind this above all, since the sheets before got it wrong: THE RAM IS NOT A ROUND LOG AND NOT A TREE TRUNK. It is the thing strapped on the brute's back in image 1, and image 3 is a close view of it, cut out of image 1: a bundle of four squared timber beams of rough-hewn warm brown wood lying side by side, their ends uneven, broken off and splintered, bound together by three flat bands of dull grey iron, each band with two round rivets showing. It has no head, no cap, no tip, no studs, no spikes, no pale end and no carved face: both of its ends are only the ragged brown ends of the beams, and no end shows growth rings. It is about as long as the brute is tall and about as thick as the brute's thigh. Paint this same one ram in every figure of the sheet: the same four beams, the same length and thickness, the same three riveted bands at the same places along it, the same brown; where it is seen end on, the square ends of four beams show. There is only one ram: in every figure where it is in the hands, under the arm or on the ground, the brute's back is bare, with nothing on its back or behind its helm but the leather straps of the harness, and no piece of wood shows above its shoulders."
+  },
+  {
+   "file": "t3_ramrecovery",
+   "piece": "ram-recovery",
+   "take": 3,
+   "adds": "Mind this above all, since the sheets before got it wrong: THE RAM IS NOT A ROUND LOG AND NOT A TREE TRUNK. It is the thing strapped on the brute's back in image 1, and image 3 is a close view of it, cut out of image 1: a bundle of four squared timber beams of rough-hewn warm brown wood lying side by side, their ends uneven, broken off and splintered, bound together by three flat bands of dull grey iron, each band with two round rivets showing. It has no head, no cap, no tip, no studs, no spikes, no pale end and no carved face: both of its ends are only the ragged brown ends of the beams, and no end shows growth rings. It is about as long as the brute is tall and about as thick as the brute's thigh. Paint this same one ram in every figure of the sheet: the same four beams, the same length and thickness, the same three riveted bands at the same places along it, the same brown; where it is seen end on, the square ends of four beams show. There is only one ram: in every figure where it is in the hands, under the arm or on the ground, the brute's back is bare, with nothing on its back or behind its helm but the leather straps of the harness, and no piece of wood shows above its shoulders.\n\nMind this too, since the last sheet got it wrong: ONLY FIGURE 1 carries the ram on its back. In every other figure of this sheet the ram has been taken off the back and is in the brute's hands; there the back is bare and the harness is empty: no timber, no beam, no bundle and no wood at all is on the back or behind the helm. Never paint two rams in one figure. Image 4 is another sheet of this same brute: in its second figure the ram lies on the ground, whole, seen from its side, and the brute's back is bare. That is the ram and that is the bare back: paint that same ram, with its three riveted bands, in the hands here."
+  },
+  {
+   "file": "t2_breakertell",
+   "piece": "breaker-tell",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: there is ONE log only. In every figure where the log is in its hands, under its arm or on the ground, the brute's back is bare: nothing at all is on its back or behind its helm but the leather straps of the harness, and no piece of wood shows above its shoulders. The log in its hands is the same log that is on its back in image 1: short and thick, about as long as the brute is tall, of rough split brown wood with both ends ragged and splintered, bound by three riveted iron straps."
+  },
+  {
+   "file": "t3_breakertell",
+   "piece": "breaker-tell",
+   "take": 3,
+   "adds": "Mind this above all, since the sheets before got it wrong: THE RAM IS NOT A ROUND LOG AND NOT A TREE TRUNK. It is the thing strapped on the brute's back in image 1, and image 3 is a close view of it, cut out of image 1: a bundle of four squared timber beams of rough-hewn warm brown wood lying side by side, their ends uneven, broken off and splintered, bound together by three flat bands of dull grey iron, each band with two round rivets showing. It has no head, no cap, no tip, no studs, no spikes, no pale end and no carved face: both of its ends are only the ragged brown ends of the beams, and no end shows growth rings. It is about as long as the brute is tall and about as thick as the brute's thigh. Paint this same one ram in every figure of the sheet: the same four beams, the same length and thickness, the same three riveted bands at the same places along it, the same brown; where it is seen end on, the square ends of four beams show. There is only one ram: in every figure where it is in the hands, under the arm or on the ground, the brute's back is bare, with nothing on its back or behind its helm but the leather straps of the harness, and no piece of wood shows above its shoulders."
+  },
+  {
+   "file": "t2_breakerstrike",
+   "piece": "breaker-strike",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: there is ONE log only. In every figure where the log is in its hands, under its arm or on the ground, the brute's back is bare: nothing at all is on its back or behind its helm but the leather straps of the harness, and no piece of wood shows above its shoulders. The log in its hands is the same log that is on its back in image 1: short and thick, about as long as the brute is tall, of rough split brown wood with both ends ragged and splintered, bound by three riveted iron straps."
+  },
+  {
+   "file": "t3_breakerstrike",
+   "piece": "breaker-strike",
+   "take": 3,
+   "adds": "Mind this above all, since the sheets before got it wrong: THE RAM IS NOT A ROUND LOG AND NOT A TREE TRUNK. It is the thing strapped on the brute's back in image 1, and image 3 is a close view of it, cut out of image 1: a bundle of four squared timber beams of rough-hewn warm brown wood lying side by side, their ends uneven, broken off and splintered, bound together by three flat bands of dull grey iron, each band with two round rivets showing. It has no head, no cap, no tip, no studs, no spikes, no pale end and no carved face: both of its ends are only the ragged brown ends of the beams, and no end shows growth rings. It is about as long as the brute is tall and about as thick as the brute's thigh. Paint this same one ram in every figure of the sheet: the same four beams, the same length and thickness, the same three riveted bands at the same places along it, the same brown; where it is seen end on, the square ends of four beams show. There is only one ram: in every figure where it is in the hands, under the arm or on the ground, the brute's back is bare, with nothing on its back or behind its helm but the leather straps of the harness, and no piece of wood shows above its shoulders."
+  },
+  {
+   "file": "t2_breakerrecovery",
+   "piece": "breaker-recovery",
+   "take": 2,
+   "adds": "Mind this above all, since the sheets before got it wrong: THE RAM IS NOT A ROUND LOG AND NOT A TREE TRUNK. It is the thing strapped on the brute's back in image 1, and image 3 is a close view of it, cut out of image 1: a bundle of four squared timber beams of rough-hewn warm brown wood lying side by side, their ends uneven, broken off and splintered, bound together by three flat bands of dull grey iron, each band with two round rivets showing. It has no head, no cap, no tip, no studs, no spikes, no pale end and no carved face: both of its ends are only the ragged brown ends of the beams, and no end shows growth rings. It is about as long as the brute is tall and about as thick as the brute's thigh. Paint this same one ram in every figure of the sheet: the same four beams, the same length and thickness, the same three riveted bands at the same places along it, the same brown; where it is seen end on, the square ends of four beams show. There is only one ram: in every figure where it is in the hands, under the arm or on the ground, the brute's back is bare, with nothing on its back or behind its helm but the leather straps of the harness, and no piece of wood shows above its shoulders. In figure 2 the ram stands upright by itself, whole, its lower end on the ground line."
+  },
+  {
+   "file": "t2_death",
+   "piece": "death",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: in figure 4 the log is plainly seen. It lies level on the ground line, seen from its side, and the brute lies face down across its middle, so that both ends of the log stick out well beyond the body, one to the left and one to the right. There is one log only, and in figures 3 and 4 nothing is on the brute's back."
+  },
+  {
+   "file": "t3_death",
+   "piece": "death",
+   "take": 3,
+   "adds": "Mind this above all, since the sheets before got it wrong: THE RAM IS NOT A ROUND LOG AND NOT A TREE TRUNK. It is the thing strapped on the brute's back in image 1, and image 3 is a close view of it, cut out of image 1: a bundle of four squared timber beams of rough-hewn warm brown wood lying side by side, their ends uneven, broken off and splintered, bound together by three flat bands of dull grey iron, each band with two round rivets showing. It has no head, no cap, no tip, no studs, no spikes, no pale end and no carved face: both of its ends are only the ragged brown ends of the beams, and no end shows growth rings. It is about as long as the brute is tall and about as thick as the brute's thigh. Paint this same one ram in every figure of the sheet: the same four beams, the same length and thickness, the same three riveted bands at the same places along it, the same brown; where it is seen end on, the square ends of four beams show. There is only one ram: in every figure where it is in the hands, under the arm or on the ground, the brute's back is bare, with nothing on its back or behind its helm but the leather straps of the harness, and no piece of wood shows above its shoulders. In figure 4 the ram is plainly seen: it lies level on the ground line, seen from its side, and the brute lies face down across its middle, so that both ragged ends of the ram stick out well beyond the body, one to the left and one to the right."
+  }
+ ],
+ "built": {
+  "keys": 35,
+  "keyNames": [
+   "breaker-recovery-1",
+   "breaker-recovery-2",
+   "breaker-recovery-3",
+   "breaker-strike-1",
+   "breaker-strike-2",
+   "breaker-tell-1",
+   "breaker-tell-2",
+   "breaker-tell-3",
+   "breaker-tell-4",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4",
+   "open-1",
+   "ram-recovery-1",
+   "ram-recovery-2",
+   "ram-recovery-3",
+   "ram-strike-1",
+   "ram-strike-2",
+   "ram-strike-3",
+   "ram-tell-1",
+   "ram-tell-2",
+   "ram-tell-3",
+   "rest-1",
+   "rest-2",
+   "rest-3"
+  ],
+  "sheets": [
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_move.png",
+   "original/t1_rest.png",
+   "original/t2_breakerrecovery.png",
+   "original/t2_opening.png",
+   "original/t2_ramtell.png",
+   "original/t3_breakerstrike.png",
+   "original/t3_breakertell.png",
+   "original/t3_death.png",
+   "original/t3_ramrecovery.png",
+   "original/t4_ramstrike.png"
+  ],
+  "clips": {
+   "move": 4,
+   "entry": 3,
+   "rest": 3,
+   "flinch": 3,
+   "open": 1,
+   "ram-tell": 3,
+   "breaker-tell": 4,
+   "breaker-strike": 2,
+   "breaker-recovery": 3,
+   "death": 3,
+   "ram-strike": 3,
+   "ram-recovery": 3
+  },
+  "reference": {
+   "file": "passed-in/EN3-5-giant-battering-rammer-cut.png",
+   "measure": "height",
+   "px": 480
+  },
+  "anchor": "feet"
+ },
+ "made": [
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:50 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1814718,
+   "sha256": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4",
+   "kept": true,
+   "why": "KEPT whole: figure 1 is the approved pose again, figures 2 to 5 the four keys of the walk (a step, passing, the other step, passing), the log on its back, the helm, the harness, the cord and the boots the approved painting's in all five. The approved sheet was passed as a copy of the same pixels (every pixel compared), not the blob's own bytes. MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2107,
+   "h": 746,
+   "bytes": 1868866,
+   "sha256": "311c6600963e8f97d5f773080a7ae12f374c5404ef0d1e7bcf812865a9adc13f",
+   "kept": true,
+   "why": "KEPT whole: the shoulder driven forward, straightened under the log, the fists knocked together. MEASURED: the tool gave 2107x746 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2073,
+   "h": 759,
+   "bytes": 1932229,
+   "sha256": "ec85a241ba2772f80f8096f1d0fca6164988cbf6bfd0140af7ef76848454b496",
+   "kept": true,
+   "why": "KEPT whole: bent under the log, the chest heaved up, a foot lifted to stamp. MEASURED: the tool gave 2073x759 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1803309,
+   "sha256": "36f2ce3e02de60f7e99cdc3bd4eddb60768475a1e633fc7bee09467243b9bf00",
+   "kept": false,
+   "why": "NOT IN USE since the mend of the ram (the manager's one fault, the lead's mail of Dec 4, 2026, 9:56 AM MT; it was kept, and the keys of 0c0dfa1c7d0dfc1da6849c15524e41a74b84b43b are cut from it): the ram on the ground reads as a round log. Before: KEPT whole: the ram on the ground across its boots, the hands on the knees, the helm hung, the back bare, as the card's line says. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1870753,
+   "sha256": "02da0f04cb7892919fff5bfe27e816777a8ace47caa9fb38a1afd2e294570830",
+   "kept": true,
+   "why": "KEPT whole: the helm knocked back with a hand up, a step back with the arms out, settled. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_ramtell",
+   "piece": "ram-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:54 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_ramtell",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1616201,
+   "sha256": "7b1a57dddc2d40a93aa4b993f43ec966d33269a8d15de2c8c3c30922a73e5ad7",
+   "kept": false,
+   "why": "NOT IN USE since the mend of the ram (the manager's one fault, the lead's mail of Dec 4, 2026, 9:56 AM MT; it was kept, and the keys of 0c0dfa1c7d0dfc1da6849c15524e41a74b84b43b are cut from it): the ram has a pale studded head in two of its keys. Before: KEPT whole: the log swung under the arm, the helm lowered over it, the rear foot dragged back; one log in all three. A small knob of the harness stands behind the helm, no second log. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_ramstrike",
+   "piece": "ram-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:54 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_ramstrike",
+   "w": 2078,
+   "h": 757,
+   "bytes": 1628428,
+   "sha256": "2e164bf73817d8fbaafd50ebf0962bd34ecec6ecbfe83dc7aed7ebffd1ac4e0d",
+   "kept": false,
+   "why": "NOT KEPT: the log is on its back in all three keys of the charge, where the card's line has it levelled (S2, the run with the log levelled). MEASURED: the tool gave 2078x757 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_ramrecovery",
+   "piece": "ram-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:54 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_ramrecovery",
+   "w": 2038,
+   "h": 771,
+   "bytes": 1642490,
+   "sha256": "57c0d1a225ac7884a94fb626f71f37f7a54fced58cd31f8c62e6cc6728793a66",
+   "kept": false,
+   "why": "NOT IN USE since the mend of the ram (the manager's one fault, the lead's mail of Dec 4, 2026, 9:56 AM MT; it was kept, and the keys of 0c0dfa1c7d0dfc1da6849c15524e41a74b84b43b are cut from it): the ram reads as a round log seen end on, with rings. Before: KEPT whole: the skid with the log swung wide, the log's end on the ground, the log heaved up onto the shoulder; one log. MEASURED: the tool gave 2038x771 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_breakertell",
+   "piece": "breaker-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:55 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_breakertell",
+   "w": 2025,
+   "h": 777,
+   "bytes": 1664984,
+   "sha256": "773ed0b716acbbe7a76d92be512c65ad7881b027facf5662b9edb4215bc9e472",
+   "kept": false,
+   "why": "NOT KEPT: a second log stands on its back in figures 3, 4 and 5 while one is in its hands. Made on the second call: the first call of this take failed in the tool (its request, no picture). MEASURED: the tool gave 2025x777 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_breakerstrike",
+   "piece": "breaker-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:54 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_breakerstrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1947278,
+   "sha256": "c2ec4518d92ef0e22373c4cf14f826f68a6095a529ab9b57713a3f5ab0fc3cc0",
+   "kept": false,
+   "why": "NOT KEPT: a second log stands on its back in both keys while one is in its hands. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_breakerrecovery",
+   "piece": "breaker-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:54 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_breakerrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1835529,
+   "sha256": "43f7a6029363c07bacbe6cd2d8a7b115cb8b61e44cdad843a60555935254196b",
+   "kept": false,
+   "why": "NOT IN USE since the mend of the ram (the manager's one fault, the lead's mail of Dec 4, 2026, 9:56 AM MT; it was kept, and the keys of 0c0dfa1c7d0dfc1da6849c15524e41a74b84b43b are cut from it): its ram is a bundle of planks, but not the one ram of the other sheets. Before: KEPT whole: the ram upright alone with the brute beside it, the brute heaving at it, the ram torn free across the chest; the back bare in all three. MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:54 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1428830,
+   "sha256": "8e0ea0125900a1e5983acb688e616f7145e5c1cb193c84e6a93c436427b9d451",
+   "kept": false,
+   "why": "NOT KEPT: in the last key the brute lies face down and no log is seen, where the card's line has it fallen across the ram. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_ramstrike",
+   "piece": "ram-strike",
+   "take": 2,
+   "at": "Dec 4, 2026, 7:58 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t2_ramstrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1557861,
+   "sha256": "93048e548a056cc6bce75a7548cc1f56eb0103153afe8ca0d842985173cf7c51",
+   "kept": false,
+   "why": "NOT IN USE since the mend of the ram (the manager's one fault, the lead's mail of Dec 4, 2026, 9:56 AM MT; it was kept, and the keys of 0c0dfa1c7d0dfc1da6849c15524e41a74b84b43b are cut from it): the ram reads as one round log. Before: KEPT whole: the log level under the arm in the launch, the run and the brake, the back bare. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_breakertell",
+   "piece": "breaker-tell",
+   "take": 2,
+   "at": "Dec 4, 2026, 7:58 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t2_breakertell",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1338657,
+   "sha256": "0a31034cce9ae35c00784aff8078c40810ac9e614056299238e64afa9b3c4b71",
+   "kept": false,
+   "why": "NOT IN USE since the mend of the ram (the manager's one fault, the lead's mail of Dec 4, 2026, 9:56 AM MT; it was kept, and the keys of 0c0dfa1c7d0dfc1da6849c15524e41a74b84b43b are cut from it): the ram reads as round logs. Before: KEPT whole: the log lifted over the helm, levelled across the chest, a foot lifted to stamp, the last stamp with the log drawn back along the hip; one log. MEASURED: the tool gave 1774x887 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_breakerstrike",
+   "piece": "breaker-strike",
+   "take": 2,
+   "at": "Dec 4, 2026, 7:58 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t2_breakerstrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1516332,
+   "sha256": "dfd2be6e2339826d90b34698db212e78de0724e1b6ab2f1d7a96dcaf218552ae",
+   "kept": false,
+   "why": "NOT IN USE since the mend of the ram (the manager's one fault, the lead's mail of Dec 4, 2026, 9:56 AM MT; it was kept, and the keys of 0c0dfa1c7d0dfc1da6849c15524e41a74b84b43b are cut from it): the ram reads as round logs. Before: KEPT whole: the run with the log at the hip, the log driven upright into the ground under both fists; one log, the back bare. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_death",
+   "piece": "death",
+   "take": 2,
+   "at": "Dec 4, 2026, 7:59 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t2_death",
+   "w": 2079,
+   "h": 756,
+   "bytes": 1469728,
+   "sha256": "81d2a5e0c941a4bf2f86127a9aea53309b48ffb9b6ff10bf31f88468cfae2aee",
+   "kept": false,
+   "why": "NOT IN USE since the mend of the ram (the manager's one fault, the lead's mail of Dec 4, 2026, 9:56 AM MT; it was kept, and the keys of 0c0dfa1c7d0dfc1da6849c15524e41a74b84b43b are cut from it): the ram reads as a round log. Before: KEPT whole: the log slipping off, the stagger over the log on the ground, fallen face down across the log with both its ends in sight. Made on the second call: the first call of this take failed in the tool (no picture). MEASURED: the tool gave 2079x756 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_opening",
+   "piece": "opening",
+   "take": 2,
+   "at": "Dec 4, 2026, 10:08 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "passed-in/EN3-5-ram-detail.png"
+   ],
+   "prompt": "t2_opening",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1725145,
+   "sha256": "a7fcdcea51b570b8c9585a41b353021cd5bfdf54b766f2393980ddbdeda7c602",
+   "kept": true,
+   "why": "KEPT: the one ram of the approved painting, off its back: a bundle of squared beams with three riveted iron bands and ragged ends, lying on the ground line across its boots; the back bare; hands on knees, the helm hung. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_ramtell",
+   "piece": "ram-tell",
+   "take": 2,
+   "at": "Dec 4, 2026, 10:08 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "passed-in/EN3-5-ram-detail.png"
+   ],
+   "prompt": "t2_ramtell",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2192932,
+   "sha256": "a3a6e861ec4b99b45b9438ab337ee166265a32304b6463742d90d9b8eb94e125",
+   "kept": true,
+   "why": "KEPT: the ram under the arm in all three keys is the bundle of beams with riveted iron bands, its front end the plain ragged end of the beams: no head, no studs. FAULTS: two bands show where three were asked; the knob of the harness's top bracket still stands behind the helm. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t3_ramstrike",
+   "piece": "ram-strike",
+   "take": 3,
+   "at": "Dec 4, 2026, 10:08 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "passed-in/EN3-5-ram-detail.png"
+   ],
+   "prompt": "t3_ramstrike",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2088755,
+   "sha256": "9129777872df4539b478ac6080d61bcfe371bede64b9624a3553b66046495ba1",
+   "kept": false,
+   "why": "NOT KEPT: the ram stays on its back in all four figures, and a second, round, banded log is in its hands in figures 3 and 4; figure 2 holds nothing. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_ramrecovery",
+   "piece": "ram-recovery",
+   "take": 2,
+   "at": "Dec 4, 2026, 10:08 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "passed-in/EN3-5-ram-detail.png"
+   ],
+   "prompt": "t2_ramrecovery",
+   "w": 2056,
+   "h": 765,
+   "bytes": 1435637,
+   "sha256": "cec81fc58d5ccec412d00d88a10fddcd9fbfaf9b4b1132d1165a54c72c5e5002",
+   "kept": false,
+   "why": "NOT KEPT: in figure 2 the ram is on its back and a second bundle is in its hands; the bundle is of round poles, their ends round. MEASURED: the tool gave 2056x765 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t3_breakertell",
+   "piece": "breaker-tell",
+   "take": 3,
+   "at": "Dec 4, 2026, 10:08 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "passed-in/EN3-5-ram-detail.png"
+   ],
+   "prompt": "t3_breakertell",
+   "w": 2043,
+   "h": 770,
+   "bytes": 1769067,
+   "sha256": "fb7106488ae41d20ea4592f89fd258c1dac836c20291a4dfc30b35dbe2ab7e32",
+   "kept": true,
+   "why": "KEPT: the ram held in both fists across the chest in all four keys is the bundle of beams with three riveted iron bands and ragged ends. FAULTS: it is thicker here than under the arm in the ram's tell; the knob of the harness's top bracket still stands behind the helm in three keys. MEASURED: the tool gave 2043x770 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t3_breakerstrike",
+   "piece": "breaker-strike",
+   "take": 3,
+   "at": "Dec 4, 2026, 10:08 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "passed-in/EN3-5-ram-detail.png"
+   ],
+   "prompt": "t3_breakerstrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1428844,
+   "sha256": "49c7783fe1128f8ebee40446bf7c8048f9b1e0124075aabb88b58c45530c4946",
+   "kept": true,
+   "why": "KEPT: the ram in the run and driven into the ground is the bundle of beams with riveted iron bands and ragged ends. FAULTS: two bands show where three were asked, and its beams are thinner than on the breaker's tell. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_breakerrecovery",
+   "piece": "breaker-recovery",
+   "take": 2,
+   "at": "Dec 4, 2026, 10:08 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "passed-in/EN3-5-ram-detail.png"
+   ],
+   "prompt": "t2_breakerrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1832897,
+   "sha256": "50abcdb90465bba577f757a92362875788d77c39b24d4c1eaf574fac8f7e246e",
+   "kept": true,
+   "why": "KEPT: the ram upright alone with the brute beside it, the brute heaving at it, the ram torn free across the chest: the bundle of beams with three riveted iron bands and ragged ends in all three; the back bare. FAULT: in the last key the helm is small and turned. MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 islands of paint (the upright ram stands by itself beside the brute); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t3_death",
+   "piece": "death",
+   "take": 3,
+   "at": "Dec 4, 2026, 10:08 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "passed-in/EN3-5-ram-detail.png"
+   ],
+   "prompt": "t3_death",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2059978,
+   "sha256": "323f9047e47d8921825e750d6cb514eb00a39cfaaa80f6ac40a6d968cba79b2a",
+   "kept": true,
+   "why": "KEPT: the ram sliding off behind its legs, lying on the ground line behind its heels and under the fallen brute is the bundle of beams with riveted iron bands. FAULTS: one or two bands show where three were asked; in the last key only one end of the ram sticks out from under the body. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t4_ramstrike",
+   "piece": "ram-strike",
+   "take": 4,
+   "at": "Dec 4, 2026, 10:10 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "passed-in/EN3-5-ram-detail.png",
+    "original/t2_opening.png"
+   ],
+   "prompt": "t4_ramstrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1154925,
+   "sha256": "f444b4e6c8baf62734a21c077a8a67de6038d1f87df5264715e26062486094a3",
+   "kept": true,
+   "why": "KEPT: the one ram level under the near arm in the launch, the run and the brake: the bundle of beams with riveted iron bands, its front end plain and ragged; the back bare in all three. FAULT: two bands show where three were asked. MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t3_ramrecovery",
+   "piece": "ram-recovery",
+   "take": 3,
+   "at": "Dec 4, 2026, 10:10 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-5-giant-battering-rammer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "passed-in/EN3-5-ram-detail.png",
+    "original/t2_opening.png"
+   ],
+   "prompt": "t3_ramrecovery",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1357893,
+   "sha256": "6c5a7422332b51397c2699aea2f714547f1745a6a739a00e335e48b3c81dedf5",
+   "kept": true,
+   "why": "KEPT: the one ram swung out in both hands, down on the ground line under both hands, and heaved up over the shoulder: the bundle of beams with riveted iron bands and ragged ends; the back bare. FAULT: in the middle key the whole ram lies on the ground where its front end alone was asked down. MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  }
+ ],
+ "keys": [
+  "breaker-recovery-1",
+  "breaker-recovery-2",
+  "breaker-recovery-3",
+  "breaker-strike-1",
+  "breaker-strike-2",
+  "breaker-tell-1",
+  "breaker-tell-2",
+  "breaker-tell-3",
+  "breaker-tell-4",
+  "death-1",
+  "death-2",
+  "death-3",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "flinch-3",
+  "move-1",
+  "move-2",
+  "move-3",
+  "move-4",
+  "opening-1",
+  "ram-recovery-1",
+  "ram-recovery-2",
+  "ram-recovery-3",
+  "ram-strike-1",
+  "ram-strike-2",
+  "ram-strike-3",
+  "ram-tell-1",
+  "ram-tell-2",
+  "ram-tell-3",
+  "rest-1",
+  "rest-2",
+  "rest-3"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

@@ -8,14 +8,21 @@
 // a shape on the ground, a tick or more before it hurts.
 // STAND-IN: which rows of the list are this folder's is the mapper's to lay (the lead's mail of Dec 3, 2026,
 // 6:11 AM MT); until its rows come the set above is the one read, and every other row is left to its owner.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { attackCard, attackCardHas, attackCardLaysMark, bossAttackCards, groundMarkCounts, levels } from '../../../src/data/index';
 import type { BossAttack, BossAttackCard } from '../../../src/data/index';
 import { standingStone } from '../../../src/sim/boss/breaker-la7';
 import { kitOf } from '../../../src/sim/boss/kit';
-import type { AnyShape, Hazard, LevelId } from '../../../src/sim/contract/index';
+import type { AnyShape, Hazard, HazardShape, LevelId } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, groundOf, own, rideTo, tick, untold } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * The time a test of this file may take: a test's own clock, no number of the game. Its long tests ride whole
+ * fights tick by tick, so none stands on vitest's own limit (the lead's rule of Dec 4, 1:22 AM MT).
+ */
+const LONG_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: LONG_TEST_MS });
 
 /** What a mark was when the test first saw it, and whether it hurt later. */
 interface Seen { card: string; kind: string; firstPhase: string; toldTicks: number; hurt: boolean }
@@ -32,7 +39,7 @@ const GRAIN_L = 1 / 16;
 interface Floor { groups: number; pieces: number; places: number; untold: number; late: number; thin: number }
 
 /** A control of the test: the shape it lays in the place of a piece that hurts, or null to leave this piece as the module laid it. */
-type Spoil = (piece: Hazard) => AnyShape | null;
+type Spoil = (piece: Hazard) => HazardShape | null;
 
 /**
  * A control of the test: whether a piece of a tell is left unseen on a tick, as if the module had laid it
@@ -91,9 +98,9 @@ function awayOf(f: BossFixture): number {
 function play(f: BossFixture, spoil?: Spoil, hide?: Hide): { seen: Seen[]; floor: Floor } {
   const seen = new Map<number, Seen>();
   /** What the tell of a group showed: the shape of every piece of it on every tick of its tell. */
-  const shown = new Map<number, Map<string, AnyShape>>();
+  const shown = new Map<number, Map<string, HazardShape>>();
   /** What each tick of a group's tell showed, a tick an entry; ticks that showed the same shapes are one entry. */
-  const ticksShown = new Map<number, Map<string, AnyShape[]>>();
+  const ticksShown = new Map<number, Map<string, HazardShape[]>>();
   /** The ticks of a group's tell seen so far. */
   const toldTicks = new Map<number, number>();
   const floor: Floor = { groups: 0, pieces: 0, places: 0, untold: 0, late: 0, thin: 0 };
@@ -108,7 +115,7 @@ function play(f: BossFixture, spoil?: Spoil, hide?: Hide): { seen: Seen[]; floor
     // The next loop's first tell is the next loop's.
     if (own(f).loop !== 0) break;
     /** What this tick's tells show, by group: held against the pieces that hurt from the next tick on. */
-    const now = new Map<number, AnyShape[]>();
+    const now = new Map<number, HazardShape[]>();
     for (const h of f.state.hazards as Hazard[]) {
       if (h.owner !== 'boss') continue;
       // The hazards of one cast are one mark (the contract's H2, Hazard.group): a Quake whose band is left
@@ -134,7 +141,7 @@ function play(f: BossFixture, spoil?: Spoil, hide?: Hide): { seen: Seen[]; floor
           const laidElse = spoil !== undefined && !spoiled ? spoil(h) : null;
           if (laidElse !== null) spoiled = true;
           const piece = laidElse ?? h.shape;
-          const ticks = ticksShown.get(mark) ?? new Map<string, AnyShape[]>();
+          const ticks = ticksShown.get(mark) ?? new Map<string, HazardShape[]>();
           // A piece that stands as it stood, with its group's tell as it was, is not sampled again.
           const key = `${mark} ${tells.size} ${ticks.size} ${JSON.stringify(piece)}`;
           let was = sampled.get(key);

@@ -7,6 +7,7 @@
 // hit, 'guard' for a hit a guard halved and 'smite' for a hit that took the Smite bonus (R76); kind `burst`, the look being the dead body's form; kind `ring`,
 // the look one of rings.ts' RING_LOOKS (a hit on the rider is the marks' painter's).
 import * as world from '../index';
+import * as bodies from '../bodies/index';
 import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 import { enemyAttackNumber, proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
 import type { EnemyAttackCard } from '../../data/index';
@@ -21,7 +22,8 @@ import type { RingLook } from './rings';
 import { SMITE, smiteSpark } from './smite';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
-import { WINGS, mutationShapeLines, sporePuff, stormSparks, trailFire } from './mutations';
+import { WINGS, frostBreath, mutationShapeLines, rotBurst, sporePuff, steelPulse, stormSparks, trailFire } from './mutations';
+import type { BodyBox, BodyBoxOf, FrostStage } from './mutations';
 import { STATUS_KIND, STATUS_LOOKS, statusMark } from './status';
 import type { StatusFacts, StatusLook } from './status';
 import { SWING_KIND, hookSwing } from './swing';
@@ -214,6 +216,27 @@ export function deathFacts(): DeathFacts {
   return { dry: STONE, upToL: packedUpToL() };
 }
 
+/**
+ * The box of a dying body's picture, asked of the bodies' painter where its answer stands (src/world/bodies/index.ts,
+ * `deathBoxL`: the seam of BUILD-47 2, agreed by mail on the morning of Dec 4, 2026; one owner a file, the
+ * function is the bodies'). Read where it stands, so that this file builds on a tree that has it and on one that has
+ * not: null there, and for a body that folder does not paint, and the burst keeps to the disc of the body's radius.
+ */
+export const bodyBoxOf: BodyBoxOf = (look, form) => {
+  const ask = (bodies as { deathBoxL?: (look: string, form: string) => BodyBox | null }).deathBoxL;
+  return ask ? ask(look, form) : null;
+};
+
+/**
+ * What the register is given for a `burst`: the death's own pieces (steel.ts), and over them, on a body the
+ * blight's spread burst from, the rot's flash and its splash inside that body's picture (mutations.ts, rotBurst).
+ */
+export function deathPainter(book: FrameBook, boxOf: BodyBoxOf = bodyBoxOf): WorldPainter {
+  const death = steelDeath(book, effects, paintedForL(), deathFacts());
+  const rot = rotBurst(book, effects, boxOf);
+  return (item, sink): void => { death(item, sink); rot(item, sink); };
+}
+
 /** The numbers of the data the weapons' fit reads (weapons.ts, ShapeFacts), each by its name. */
 export function shapeFacts(): ShapeFacts {
   const lob = settingNumber('w_fireball_lob_s'), windup = settingNumber('w_fireball_windup_s');
@@ -256,6 +279,25 @@ export function trailBandL(): number {
 export function wingArcDeg(): number {
   return arcsOfTheData()[0] ?? 0;
 }
+/**
+ * The stages of the frost line's breath as the data names them, each by its setting: the second number its
+ * length in L, the third its whole angle in degrees (game-plan/BALANCE-build.md l.155 to l.157). The keys of
+ * the part fx-frost are cut for these (assets-src/fx-frost/cut.py reads the same three settings).
+ */
+export function frostStagesOfTheData(): FrostStage[] {
+  return (['mutation_frost_frost_breath', 'mutation_frost_rime_horns', 'mutation_frost_winter_crown'] as const).map((name) => {
+    const row = settingNumbers(name);
+    return { lengthL: row[1] ?? 0, deg: row[2] ?? 0 };
+  });
+}
+/**
+ * The radius of the steel line's pulse: the second number of `mutation_steel_ironclad`
+ * (game-plan/BALANCE-build.md l.148), which the crescents' brightest round stands for
+ * (assets-src/fx-pulse/part.json, `size.L`, held to this by tests/world/effects/keys.test.ts).
+ */
+export function pulseRadiusL(): number {
+  return settingNumbers('mutation_steel_ironclad')[1] ?? 0;
+}
 /** The painter of the fire line's trail over a frame book. */
 export function trailPainter(book: FrameBook): WorldPainter {
   return trailFire(book, effects, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL());
@@ -270,11 +312,11 @@ export function trailPainter(book: FrameBook): WorldPainter {
 export function mutationLines(book: FrameBook): ShapeLine[] {
   return mutationShapeLines({
     trail: (s) => trailFire(book, s, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL()),
-    gust: (s) => hornGust(book, s, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING)),
-    wave: (s) => bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING)),
+    gust: (s) => frostBreath(book, s, frostStagesOfTheData(), hornGust(book, s, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING))),
+    wave: (s) => steelPulse(book, s, pulseRadiusL(), bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING))),
     sparks: (s) => stormSparks(book, s),
     wing: (s) => greatswordCut(book, s, [wingArcDeg()], swingPaintedForL(), WINGS.tint, WINGS),
-    puff: (s) => sporePuff(book, s, settingNumber(CENSER_PART_SETTING)),
+    puff: (s) => sporePuff(book, s, settingNumber(CENSER_PART_SETTING), settingNumber('weapon_ground_alpha_max')),
   }, effects, { flashLifeTicks: sunderLifeTicks(), wingArcDeg: wingArcDeg(), riderBodyL: settingNumber(RINGS_PART_SETTING) });
 }
 
@@ -336,7 +378,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   const { paint, frameInfo } = register;
   if (!paint || !frameInfo) return 0;
   const any = register.ANY ?? '*';
-  paint(PACK, 'burst', any, any, steelDeath(frameInfo, effects, paintedForL(), deathFacts()));
+  paint(PACK, 'burst', any, any, deathPainter(frameInfo));
   paint(PACK, 'spark', '', any, hitSpark(frameInfo, effects, paintedForL()));
   paint(PACK, 'spark', GUARD, any, guardSpark(frameInfo, effects, paintedForL()));
   // The spark of a hit that took the Smite bonus (kit/REQUESTS.md R76; game-plan/GAME-PLAN-systems.md l.177

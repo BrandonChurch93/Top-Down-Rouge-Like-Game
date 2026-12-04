@@ -1,6 +1,334 @@
 # Report of core_math_builder (newest on top)
 
-## SOUND 21, for t38 (on agent/sound, NOT handed in: it waits on t37's landing), Dec 3, 2026, Mountain Time (written 11:45 PM MT)
+## SOUND 25, over SOUND 24 for the round after the larger trial: the ends held to the data's view; four rows of the map read (Dec 4, 2026; written 1:26 PM MT)
+
+One commit of code over SOUND 24 (173ff789, taken by the lead's mail of 12:48 PM MT): b153a22f, a test alone.
+The base is still the larger trial's head 0592589f with main 204ce03a merged (the section below).
+
+- b153a22f, the map's row O217 ("the ends are held to the view by no test of the sound's"):
+  tests/sound/ends.test.ts gains one test and one comparer, `notAsTheView`. The sound's ends (src/sound/ends.json,
+  made from the pairing by tests/sound/gen/ends-gen.ts) are held to the data's view `soundEnds.ends`
+  (src/data/sound-ends.json, made by pipeline/data.mjs from the plan): the same loops in the same order, each
+  loop's lines the same, trigger and key, in order. MEASURED: 83 loops, 242 lines, 0 loops differ.
+  RED FIRST, said as it went: the two files were equal before the test was written, so the test's own red is
+  its three controls on copies of the sound's ends (a key moved, a line more, a loop gone: each is seen, at
+  its own loop alone, from either side). A red I did not plan came first all the same: my first form also
+  held the order of `soundEnds.loops`, which is another order than the view's keys (it begins M001; the
+  ends begin A001); that line now holds the two as sets and the keys of `ends` to the keys of the view.
+  No file the game loads moved; no number is typed.
+- The other half of O217 is done since SOUND 9: src/sound/pairing.ts l.17 reads the data's view
+  (`soundTriggers.cues`) with pairing-ahead.json laid over, and that file is `{}` since SOUND 24. What stays
+  as the row has it: src/sound/ends.ts reads the sound's own made file (now held to the view), and
+  `TriggerSource` keeps the word `contract3` (src/sound/triggers.ts l.18), used by nothing. Not built: both
+  move a file the game loads for no change that is heard.
+- MEASURED, whole run on b153a22f, main clone (node_modules a real folder), niced, alone (nothing beside it
+  on my machine), 12:53:08 to 1:26:00 PM MT: `npm test` exit 1: 985 files, 984 passed, 1 FAILED; 14,682
+  tests passed, 5 failed, 6 expected fail, 57 skipped, 13 todo (1,945.80 s); `npm run build` exit 0 (dist
+  3,649 files, 112,759,116 bytes); `npx tsc --noEmit` exit 0. Log /tmp/s25-t39head.log.
+  THE ONE RED FILE is again tests/bots/bar-view.test.ts, 5 of 17: the trial head's own (the lead's mail of
+  11:58 AM MT; its mend eeb09f67 is in the trial's second pass, the lead's mail of 12:48 PM MT). Not touched.
+- MEASURED before it on b153a22f (12:51 to 12:52 PM MT, alone): tsc exit 0; the quick list 15 files,
+  127 passed, 0 failed (one test more than SOUND 24's 126).
+
+### Four rows of the map, read on this tree (no code)
+
+- O146 (the count of cues over the rides of the 80 levels) is made by the riders' tool and stands on main:
+  bots/out/levels.md l.155 (STATED by that file, made by `npm run levels` through `SoundCounter` and `reachOf`
+  of src/sound/count.ts; not run by me): "1073 cues fired in 320 rides, of 1275 the rules of today can fire,
+  of 1356 in the sound list"; l.1233 names the 202 not reached; l.1235 "Fired and not named by the list (0;
+  there must be none): none." It was made with the sound at fcdc73a1 (SOUND 21), so before SOUND 22 to 25 and
+  before the senders of the larger trial: the 202 are older than tests/sound/owed.json's 59 lines.
+- O362 (whether the three giant moves are sent under the pairing's names): MEASURED by rg. The kit names them
+  as the pairing does: src/sim/boss/kit.ts l.136 `Giant Hook`, l.157 `Giant Cut-in`, l.214 `Giant Ram`, l.238
+  `Giant Shield Shove`; the data's view holds 11, 9, 5 and 5 lines that name them; tests/sound/owed.json
+  holds no line that names any of the four, and that list is every line of a middle boss that no ride of
+  tests/sound/owed.test.ts asks for.
+- O881 (whether B093 is keyed at the right strike): yes, by my reading (STATED from the code, and the owed
+  list). The data keys it at a moment of its own, `bossBeat enemy_la2_rotcap_sporemother|B093` (DV35); the
+  first signs' sender says that moment in src/sim/boss/bombardier-la2.ts l.141, on the tick the last lob's
+  ring bursts and only where it is rimmed, which is the row's own words (game-plan/sound/cues.tsv l.405:
+  "strike of the last Bo1 Spore Lob, only when its ring carries the second striped rim of Backdraft Bloom: at
+  the blast"). The Sporemother has no line left in owed.json, so a ride asks for it.
+- O868 (B171): the data's view keys B171 with B170 at `Sun-Mirror Flank|tell`, as its words name; no line of
+  the Sun-Archer naming B171 or B170 is left in owed.json.
+- PICKS: none new (33 stand).
+
+## SOUND 24, for the round after the larger trial: pairing-ahead.json made anew (Dec 4, 2026; written 12:36 PM MT)
+
+The map's rows O868 and O881. Built on the larger trial's head by the lead's mail of 11:58 AM MT ("The base
+of the next round is the trial's head: origin/trial/t39 0592589f ... Merge it into your branch now"): that
+mail is why a trial's branch lies in agent/sound this once.
+
+- d8d5620f: the merge of origin/trial/t39 0592589f (36 revs on main c4e49921) into agent/sound dbccc8b3. It
+  holds the data's DV35 37eecbdb and the first signs' B093 sender 3b34da89 (MEASURED by ancestry). It brought
+  one change into my folders: tests/sound/owed.json as the trial lowered it by my tool, 74 lines to 59
+  (the trial's commit 0592589f, "the sound's owed lines made anew").
+- 7205a7e2: src/sound/pairing-ahead.json made by `SOUND_PAIRING_WRITE=1 npx vitest run
+  tests/sound/pairing.test.ts`, never by hand: B093 and B171 leave, the file is `{}`; the pairing reads
+  1,356 cues by the data's view, 0 ahead of it. NO RED CAME FIRST AND NONE COULD: the two lines said what the
+  view says by now, so the pairing test was green before the tool (it printed "2 more of the file the view
+  holds by now") and is green after it; no cue is paired otherwise than before.
+- The owed tool (SOUND_OWED_WRITE=1) run after it moved nothing: 59 lines stand.
+- MEASURED on 7205a7e2, alone, niced, 12:01 to 12:02 PM MT: tsc exit 0; the quick list 15 files, 126 passed,
+  0 failed; the acted rides 38 of 19 acts, 38 ask for their cue.
+- MEASURED, whole run on 7205a7e2, main clone (node_modules a real folder), niced, alone (nothing beside it
+  on my machine), 12:02:31 to 12:35:49 PM MT: `npm test` exit 1: 985 files, 984 passed, 1 FAILED; 14,681
+  tests passed, 5 failed, 6 expected fail, 57 skipped, 13 todo (1,972.00 s); `npm run build` exit 0 (dist
+  3,649 files, 112,759,116 bytes); `npx tsc --noEmit` exit 0. Log /tmp/s24-t39head.log.
+- THE ONE RED FILE is tests/bots/bar-view.test.ts, 5 of 17 failed: the red of the trial's head itself, which
+  the lead's mail of 11:58 AM MT names ("5 of 17 failed ... nobody else touches it"). Not mended and not
+  touched by me. The file names no path of the sound (MEASURED: `rg -n sound tests/bots/bar-view.test.ts`
+  finds nothing); its first failure is at its l.202, `levelFactsOf(TOLD_LEVEL, data).lord` false. UNKNOWN by
+  my own run: that it is red on 0592589f without my commit (I ran no whole run on the bare head; the lead's
+  count is the same 5 of 17).
+- 7c0aa425: the merge of main 204ce03a over it (BUILD-53 to 57, addenda 024 and 025, update 25: 28 files of
+  kit/ and work/, none the game loads; MEASURED by `git diff --name-only c4e49921 origin/main`). MEASURED on
+  it, alone, 12:36 to 12:37 PM MT: tsc exit 0; `node tools/plan-values.mjs --check` exit 0; the quick list
+  15 files, 126 passed, 0 failed. No whole run on it.
+- PICKS: none new (33 stand).
+- NOT DONE: when the lead names the mended head, one more merge, tsc and the quick list alone; a second whole
+  run only if the mend touches a file under src/.
+
+## SOUND 23 on the gates' main, the final for the larger trial (Dec 4, 2026; written 10:33 AM MT)
+
+No code of the sound moved since 86f60329 (taken by the lead's mail of 7:49 AM MT). One merge lies over it:
+dfeb49a0, of main c4e49921 (the gates landed, the lead's mail of 10:30 AM MT). By that mail no whole run is
+asked of this rev; the whole run that stands is the one on 87a88964 (the section below).
+
+- MEASURED on dfeb49a0, alone, niced, 10:31 to 10:33 AM MT: `npx tsc --noEmit` exit 0; the sound's own tool
+  (SOUND_OWED_WRITE=1) moved nothing in tests/sound/owed.json (`git status --short` empty after it); the
+  quick list (tests/sound, tests/engine-math.test.ts, tests/no-clock.test.ts) 15 files, 126 passed, 0 failed;
+  the acted rides 38 of 19 acts, 38 ask for their cue; the pairing reads 1,356 cues, 2 ahead of the view.
+- The merge brought nothing into src/sound or tests/sound (MEASURED: `git diff --cached --stat HEAD -- src/sound
+  tests/sound` empty before the merge's commit). No stored ride is moved by the sound.
+- Still open as below: src/sound/pairing-ahead.json anew once DV35 and the B093 sender are on a main (the
+  lead's mail of 7:49 AM MT: left to me after that landing; the trial does not write it).
+
+## SOUND 22 and SOUND 23 on the walls' main, for t39 (Dec 4, 2026; written 7:47 AM MT)
+
+No code of the sound moved since 9608a39b. Two merges of main lie over it: 87a88964 (main 878347f4, the walls
+landed) and a second (main 5a9039bf: BUILD-47 to 52 and addenda 022 and 023, nine files of kit/addenda and
+work/manager, no file the game loads; MEASURED by `git diff --name-only 878347f4 origin/main`).
+
+- The walls' main brought one change into a file of mine by another hand: tests/sound/events.ts, two lines
+  (the name `eventNotHeld` in EVERY_EVENT and one made event in theRest()), commit b1749360, lent by name by
+  the lead (1:41 AM MT) as its message says (STATED). No cue of the plan is paired with that event (MEASURED:
+  `rg eventNotHeld src/sound src/data/sound-triggers.json` finds nothing), so it asks for no sound.
+- tests/sound/owed.json: the sound's own tool (SOUND_OWED_WRITE=1) was run on 87a88964 and moved nothing
+  (MEASURED: `git status --short` empty after it). 74 lines stand.
+- MEASURED, whole run on 87a88964, main clone, niced, alone (nothing beside it on my machine), 7:20:31 to
+  7:46:39 AM MT: `npm test` exit 0, 883 files passed of 883, 13,229 passed, 0 failed, 6 expected fail,
+  52 skipped, 12 todo (1,543.27 s); `npm run build` exit 0 (dist 3,493 files, 100,199,859 bytes);
+  `npx tsc --noEmit` exit 0. Log /tmp/s22-walls.log.
+- MEASURED before it on 87a88964 (7:18 to 7:20 AM MT): tsc exit 0; the quick list (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 15 files, 126 passed; the acted rides 38 of 19 acts,
+  38 ask for their cue.
+- The map's rows O605, O751, O821 and O880 (the lead's order of 5:48 AM MT): each is done by SOUND 22 and
+  said so in one line to the lead and to the mapper at 5:49 AM MT. O605's line on W045 is not owed: the plan
+  names the Hunt under W045 (game-plan/SOUND.md l.1776).
+
+### Still open (not mine to commit yet)
+
+- src/sound/pairing-ahead.json (O868, O881) is made anew when DV35 (37eecbdb) and the first signs' B093
+  sender (3b34da89) are on main. MEASURED 5:50 to 5:53 AM MT on a scratch union never pushed (the walls'
+  trial bc913752 + agent/sound 9608a39b + the data's tip f4c4c575 + 3b34da89): before the tools the pairing
+  test is green with 2 lines the view holds by now and the owed test has 1 red (the list is behind); the
+  pairing tool empties the file (B093 and B171 leave), the owed tool takes the Sporemother's one B093 line
+  out; after both the quick list is 15 files, 126 passed, tsc exit 0. No whole run was made on that union.
+
+## SOUND 22 and SOUND 23, handed in for t39 (Dec 4, 2026; written 4:46 AM MT)
+
+One branch, one sha, two revs, each in commits of its own: SOUND 22 (the cuts c239292b, the rides of O738 and
+O605 2c4ada71, the acted rides and owed.json fd948c49) and SOUND 23 (O1009: red first b8488c14, the mend
+3a9a7dec). The code is measured on fd948c49; the handed sha adds over it this report and one comment of
+tests/sound/links.test.ts (the two senders' lines as the landed main has them), after which tsc and that file
+were run again.
+
+### SOUND 23, the map's row O1009 (HIS RULING, the lead's mail of 3:40 AM MT: "YES, your pick: no second ask, on the sound's side, red first, a rev of its own for t39")
+
+- THE TWO SENDERS that ask for E087 on one tick, by file and line on main cdde0066, both the enemies' module's,
+  in one call of `enemies.kill`: (1) src/sim/enemies/index.ts l.677, in `dies`: `ctx.emit({ type: 'enemyBeat',
+  ..., beat: 'linksSnap' })`, said when a body other than itself is still linked to the falling body; (2)
+  src/sim/enemies/index.ts l.2058, in `kill`: `ctx.emit({ type: 'enemyKilled', ... })`, the fall. The cue has a
+  line for each for the four elites: `enemyBeat <body>|linksSnap` and `enemyKilled.body <body>`
+  (src/data/sound-triggers.json, E087, fourteen lines by HIS RULING of Dec 3, 4:05 PM MT). The module is as its
+  words say (the snap, then the fall); neither sender is at fault. The six regular bearers have no snap line, so
+  their fall asked once before and asks once now.
+- THE MEND, on the sound's side: src/sound/signals.ts keeps the tick of a body's snap in the memory
+  (`SoundMemory.snapped`) and sends the fall of a body that said its snap on that same tick as the snap's second
+  half (`Signal.after`, src/sound/triggers.ts); src/sound/pairing.ts, `cuesOf`: a second half asks for no cue
+  its first half asked for. No cue's id is typed: it holds for any cue keyed at both. A fall on a later tick
+  than a snap is a sound of its own. Built as HIS RULING, no PICK.
+- RED FIRST, MEASURED on b8488c14 at 3:53 AM MT: tests/sound/links.test.ts 1 failed, 9 passed (the Witch's fall
+  asked a second time). GREEN on 3a9a7dec at 3:54 AM MT: 10 passed; printed: the Witch linked at tick 97 until
+  307, felled at 97, E087 asked for once (by the snap), counted once by `cueCounts`; the bound, the Captain in
+  the real module: his link cut at tick 185 (until 319), felled at 186: E087 asked for at 185 by the snap and at
+  186 by the fall, counted twice.
+- MEASURED, the WHOLE run with SOUND 23 on a never-pushed scratch a8d006f9 (origin/trial/t38 aeaaa6a4 with
+  agent/sound 3a9a7dec and the acts), niced and ALONE, 3:55:36 to 4:19:10 AM MT: `npm test` exit 0, 867 files,
+  12,886 passed, 0 failed, 6 expected fail, 52 skipped, 9 todo (1,389.96 s); build exit 0; tsc exit 0. No counted
+  ride of the tree moved by it (no file of another's went red).
+
+### The hand-in's measures
+
+- MEASURED, the WHOLE run on fd948c49 (agent/sound with the landed main cdde0066 merged: t38's 20f1bbd5 and the
+  manager's BUILD-43 to 45), in the main clone on its own node_modules, niced and ALONE (nothing beside it on my
+  machine), 4:21:56 to 4:45:14 AM MT: `npm test` exit 0, 867 files of 867, 12,886 passed, 0 failed, 6 expected
+  fail, 52 skipped, 9 todo (1,376.62 s); `npm run build` exit 0 (dist: 3,493 files, 100,185,916 bytes);
+  `npx tsc --noEmit` exit 0. The landed main alone, STATED from the lead's mail of 4:10 AM MT: 865 files,
+  12,867 passed. Mine holds 2 files more (tests/sound/cuts.test.ts, tests/sound/links.test.ts).
+- MEASURED before it on the merge, 4:21 AM MT: tsc exit 0; the quick list 15 files, 126 passed, 0 failed; the
+  acted rides: 38 rides of 19 acts, 38 ask for their cue.
+- tests/sound/owed.json by the sound's own tool on the landed merge (`SOUND_OWED_WRITE=1 npx vitest run
+  tests/sound/owed.test.ts`): 83 lines in 45 lists (main's) to 74 in 40; fallen: B130, B295, B296, B358, B359,
+  B566, B633, B650, B666. The file is byte for byte the scratch's (MEASURED by diff).
+- MEASURED, the WHOLE run of SOUND 22 with O738 and O605 and without SOUND 23, on the never-pushed scratch
+  7437b71d, niced and ALONE, 3:28:52 to 3:52:10 AM MT: `npm test` exit 0, 867 files, 12,885 passed, 0 failed, 6
+  expected fail, 52 skipped, 9 todo (1,374.87 s); build exit 0; tsc exit 0.
+- PICKS: 33 marked in src/sound and tests/sound, 2 of them new since SOUND 21 (tests/sound/gen/cuts-gen.ts
+  `CUT_AT`; src/sound/engine.ts, the oldest voice is the one cut). SOUND 23 adds none.
+- src/data/MANIFEST.json: not moved. One made file is new: src/sound/cuts.json (2 rows).
+
+### Still open
+
+- The Huntsman's own L078 line (the map's row O758) has no sender, MEASURED by rg over src/sim on the landed
+  tree: `copyStep` is sent at one place, src/sim/enemies/glamour.ts l.409, for a carrier of `GLAMOUR_CARRIERS`
+  (l.45: the Gloam Hound, the Will-o'-Wisp, the Glamour Changeling); the Huntsman's card names his copy and step
+  as a wait of the elites' own (src/sim/enemies/elites/cards.ts l.1171, "the Fae Glamour copy and step (l.439 to
+  l.441)"). The line sounds on the day the elites' hand sends the word for his body; nothing of the sound's.
+- src/sound/pairing-ahead.json is remade by the tool (`SOUND_PAIRING_WRITE=1`) on a tree that holds the data's
+  DV35 (37eecbdb, handed in for t39: STATED, the data's mail of 4:19 AM MT): the map's rows O868 and O881.
+- Stay in owed.json, none the sound's to lower: no sender for B114, B007, B008, B430, B439, U004, B010; B093
+  and B171 with DV35; B261 and B590, which no ride of the game as played reaches.
+- O605's two other lines: W045 at `the_wild_hunt|land` beside W077 (not in the ruling, not touched); ends.ts and
+  triggers.ts do not read the data's views (the map's O217).
+- Seen once, cause UNKNOWN: `git fetch -q origin` in the scratch worktree printed "Segmentation fault (core
+  dumped)" at 3:52 AM MT; the refs had come (read back), no core file was left in either tree, and the same
+  fetch in the main clone ran clean.
+
+## SOUND 22 as it was in work while t38 ran (Dec 4, 2026; written 3:10 AM MT, the rows of OWED 48 added 3:28 AM MT; handed in above)
+
+### What it holds
+
+- THE CUTS (on agent/sound, c239292b): a cue played once that a later moment cuts short. src/sound/cuts.json (made
+  by tests/sound/gen/cuts-gen.ts, `SOUND_CUTS_WRITE=1 npx vitest run tests/sound/cuts.test.ts`): 2 rows, B302 (cut
+  by B303) and B123 (cut by its own strike); src/sound/cuts.ts reads it; src/sound/count.ts counts a cut
+  (`Moves.cut`, `cutShort()`); src/sound/session.ts and src/sound/engine.ts take it; tests/sound/cuts.test.ts, 8
+  tests. 2 PICKS: `CUT_AT = { B302: 'B303' }` (cuts-gen.ts; game-plan/sound/cues.tsv l.614, l.615) and the oldest
+  voice of the cue is the one cut (engine.ts; cues.tsv l.614).
+- THE ACTED RIDES, 8 acts more (19 in all), each in the plain and the stronger form: tests/sound/acts.ts,
+  acts.test.ts, bosses.ts (`also`). They read senders that are on origin/trial/t38 and not on main, so they are
+  on a NEVER-PUSHED scratch (origin/trial/t38 aeaaa6a4 merged with c239292b; scratch f3735060) until t38 lands.
+
+| Cue | Boss | The ride | The owner's exports it reads |
+| --- | --- | --- | --- |
+| B633 | LA2 Hollow Sentinel (Crossed Graft) | across the middle of the seam its roots offer and back before the fill closes; the hold runs out | graftOwn (breaker-la2) |
+| B650 | LA4 Giant Dune Scorpion (Venom Spray) | from the Stinger Drop's lock to the nearest place by its flank that threatens it | sprayOwn, sprayLines, threatens (breaker-la4); bossOwn (boss/index) |
+| B566 | LA5 Avalanche Ettin (Two-Head Quarrel) | to the middle of the blind side and keeps to it until the heads quarrel | quarrelOwn, blindMid (breaker-la5); bossOwn |
+| B358 | LA8 Gold-Seam Titan (Loose Drum) | into the side of the lying drum, on its roll line | looseDrumOwn, type Drum (breaker-la8) |
+| B359 | LA8 Gold-Seam Titan | round, so that the drum lies between him and the Titan on its roll line; pushed into the Titan | looseDrumOwn, Drum |
+| B666 | LA8 Gold-Seam Titan | the drum pushed away from the Titan; it rolls to the ring of light | looseDrumOwn, Drum |
+| B295 (B296 with it) | LA7 Lantern Courtier (Follow Her Through) | he closes on her, she Falls Back through the arches, he rides into the near arch while it stands; the fixture with the real rider (`real`, tickWithWall) | followOwn, archesOf (marksman-la7); marksmanKit (marksman) |
+| B130 | LA3 Fen Hydra-Spawn (Acid Backwash) | he keeps behind her on the wall's side until she stands off the wall in an opening; takes her Fan Volley where its first line leaves the pool on her way back; rides round her so her Fall Back's wake runs through it | acidOwn, ACID_CENTRE_IN (marksman-la3); marksmanOwn, marksmanKit (marksman); toFirstWall (role.ts) |
+
+  The Titan's rides set state.rider.steer as they ride (the drum reads his steering). The Hydra's ride is a
+  reckoning of the knight's (`backwashPlan`): the numbers by their names from the kit and the data; where the
+  reckoning finds no stand it rides another loop; `made` holds it by acidOwn().earned. What it rests on, MEASURED
+  by a reckoning of my own (not the game's): a wake crosses a pool only when she stands about 1.0 to 4.4 L from
+  the ring's middle (never from the wall, where she enters), and a pool of a loop's last fan still stands at the
+  next loop's first fan and bars its ring, so he stays within card M1's When of her until then.
+- tests/sound/owed.json on the scratch, by the tool (`SOUND_OWED_WRITE=1`): 83 lines in 45 lists (the trial's
+  aeaaa6a4) to 74 in 40; fallen: B633, B130, B650, B566, B295, B296, B358, B359, B666.
+
+- THE MAPPER'S ROWS OF OWED 48 (the lead's order of 3:19 AM MT), on agent/sound 2c4ada71, tests only:
+  - O738, tests/sound/links.test.ts, 9 tests: E087 heard at the snap of each of the four elites' links, on the
+    owners' own beds, each with its red control (the same ride with no body linked: no snap, nothing asked).
+    The Ironclad Captain's Heavy Cleave comes to its Recovery (ENEMIES-elites.md l.57), the Chime Caller's staff
+    is broken (l.542), a regular walks out of the Sun-Priestess's zone (l.275): on the elites' bed
+    (tests/sim/enemies/elites/bed.ts), the way of the owner's tests/sim/enemies/elites/links-snap.test.ts. The
+    Coven Mire-Witch's links are cut by her fall alone (l.208): in the real module on the enemies' bed, felled by
+    a hit of her whole health through `enemies.damage`. MEASURED (printed by the test, 3:27 AM MT): the snap said
+    and E087 asked for once on tick 162 (Captain), 102 (Caller), 96 (Priestess; her zone's end 355); the Witch
+    linked at tick 97 until 307, felled at 97.
+  - FOUND by it, MEASURED: at the Witch's fall with a link live E087 is asked for TWICE on the one tick, once by
+    `enemyBeat <body>|linksSnap` and once by `enemyKilled.body <body>`: the module says the snap and then the
+    fall, two moments, and the cue has a line for each (the ruling's fourteen). The engine starts a voice for each
+    (src/sound/engine.ts, `fire`). The same holds for each of the four elites felled while a link is live (STATED
+    from src/sim/enemies/index.ts, `dies`; ridden for the Witch alone). The plan's row tells one sound ("Every
+    link from the bearer to its pack breaks, then the bearer falls"). Not changed here: it would move the counts
+    of E087 in every counted ride (bots/out/levels.md holds one). The test holds what is measured. ASKED of the
+    lead in the hand-in, with my pick: the fall of a body that said its snap on the same tick asks for E087 no
+    second time, on the sound's side, as a rev of its own.
+  - O605, tests/sound/hunt.test.ts, 2 tests more (5): a volley of the Wild Hunt whose foe is gone before its
+    arrows are due, on the weapons' own bed (tests/sim/weapons/helper.ts), read from the slot's own state
+    (`attackNo`, `loosed`) and the contract's shapes. MEASURED (printed, 3:27 AM MT): 1 volley begun, came due,
+    0 arrows, `volley` said at no tick, W076 asked for at no tick; the red control with the foe left: 2 arrows
+    from tick 9, `volley` said and W076 asked for on tick 9, once. The row's two other NOT DONE lines are not
+    touched: W045 at `the_wild_hunt|land` beside W077 (not in the ruling), and ends.ts and triggers.ts not
+    reading the data's views (the mapper's O217).
+- MEASURED on agent/sound 2c4ada71, 3:27 AM MT: `npx tsc --noEmit` exit 0; the quick list (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 15 files, 125 passed, 0 failed. The whole `npm test` on
+  2c4ada71: NOT run (it is run on the landed merge, as the wait rule says).
+
+### Measured on the scratch (never pushed, never handed in)
+
+- MEASURED, the WHOLE run on scratch 3a9b981b (trial/t38 aeaaa6a4 + c239292b + the acts), niced and ALONE (nothing
+  beside it on my machine), 2:45:17 to 3:08:58 AM MT: `npm test` exit 0, 866 files of 866, 12,874 passed, 0
+  failed, 6 expected fail, 52 skipped, 9 todo (1,393.13 s); `npm run build` exit 0 (dist: 3,493 files,
+  100,185,599 bytes); `npx tsc --noEmit` exit 0.
+- MEASURED after it on f3735060 (one string of acts.ts changed: the Hydra's ride named as it is ridden), 3:10 AM
+  MT: tsc exit 0; tests/sound/acts.test.ts 1 file, 3 passed: 38 rides of 19 acts, 38 ask for their cue.
+- MEASURED on the scratch, 2:45 AM MT: the quick list 14 files, 114 passed, 0 failed.
+
+### Not acts, and why
+
+- No sender on the trial's tree (MEASURED by rg over src/sim, 2:29 AM MT), so they stay owed: B114 (the Giant
+  Briar Thrall's Briar Snags tell: the only senders are the enemies' module's, none in src/sim/boss); the Runner's
+  moments of every middle boss, B007 `lastSeconds`, B008 `sprint`, B430 `coins`, B439 and U004 `gate` (the words
+  stand in src/sim/contract/events.ts l.153 alone); B010.
+- B093 and B171: their keys move with the data's DV35 (STATED, the data's mail of 3:08 AM MT: pushed d4683794,
+  for t39). src/sound/pairing-ahead.json is remade by the tool only on a tree that holds DV35.
+- B261, B590 (the Ember Wyrm): no ride of the game as played reaches them (said before).
+
+### Owed still
+
+- The hand-in itself: after t38's landing mail, the landed main merged, the acts copied over, the tools run, a
+  WHOLE run on the landed merge, then the full sha by mail.
+- B023 (silent in a jam): a note; the Huntsman's own L078 line has no sender (UNKNOWN whose).
+
+## After SOUND 21's hand-in, Dec 4, 2026, Mountain Time (written 1:56 AM MT)
+
+- T38 started on main f7132890 with SOUND 21 fcdc73a1 as its rev 27 (the lead's mail of 1:53 AM MT). STATED from that
+  mail: tests/sound/owed.json conflicts at SOUND 21 in the trial's rehearsal; the trial's side stands and the file is
+  made anew by the sound's own write after the merges.
+- tests/sound/events.ts is LENT to the contract for eventNotHeld (the lead, 1:41 AM MT): commit b1749360 on
+  agent/contract-gate, two lines (the name in EVERY_EVENT, one made event in theRest()). Nothing of mine follows: no
+  cue of the plan, no pairing, no row of owed.json. MEASURED on a never-pushed scratch (bcc6c976 merged with
+  b1749360, clean), 1:55 AM MT: tsc exit 0; the quick list 13 files, 106 passed, 0 failed. It rides the walls' trial.
+- Owed to SOUND 22, none begun: B302's stop by B303 (O880); acted rides for the signature cards t38 lands (SIGNS A
+  da7d88f9, SIGNS B d8d38ab8, J2's hook 3 b3cc67e5), each after its sender is on main; the senders of B093 and B171.
+
+## SOUND 21, HANDED IN for t38: fcdc73a115761a005b7b0d887283d84a0a26a3ae (mailed 1:24 AM MT, Dec 4, 2026; this section written 1:47 AM MT)
+
+### The hand-in, over the landed main (43ae4af6, merged at 3586e722)
+
+- fcdc73a1 holds what is told below (the maker's two rows, owed.json, the glamour's ride) and, new at the merge:
+  - src/sound/pairing-ahead.json remade by the tool on the merge: 2 ahead of the data (B093, B171).
+  - tests/sound/owed.json: 104 lines as merged, green as merged (owed.test.ts 6 passed); no tool run was needed.
+  - HIS RULING (the lead, 1:22 AM MT, rule 1): tests/sound/limits.ts names SOUND_TEST_LIMIT_MS (240,000) and every
+    test file of tests/sound takes it by vi.setConfig; matriarch.test.ts's two limits of 120,000 are raised to it.
+  - git config gc.auto 0 in my clone (rule 3).
+- MEASURED on fcdc73a1's tree, 1:23 AM MT: `nice -n 15 npx tsc --noEmit` exit 0; the quick list
+  (`npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`) 13 files, 106 passed, 0 failed.
+- MEASURED, the WHOLE run on fcdc73a1, niced (nice -n 15) and ALONE (nothing beside it on my machine), 1:23:55 to
+  1:46:09 AM MT: `npm test` exit 0, 808 files of 808, 12,111 passed, 0 failed, 1 expected fail, 52 skipped, 9 todo
+  (1,328.17 s); then `npm run build` exit 0 (dist: 3,485 files, 99,156,285 bytes); then `npx tsc --noEmit` exit 0.
+- PICKS: 31 marked (STATED, SOUND 18's count); 0 new since SOUND 20 (MEASURED: `git diff 6def551c fcdc73a1 --
+  src/sound tests/sound | rg "^\+.*PICK"` gives one line, a comment that names the PICK that stands).
+- NOT DONE: no sender of B093 nor of B171; B302's stop by B303 (O880); acted rides for the signature cards not on
+  main; the Huntsman's own L078 line.
+
+## SOUND 21, as it was written while t37 ran, Dec 3, 2026, Mountain Time (written 11:45 PM MT)
 
 ### What it holds
 

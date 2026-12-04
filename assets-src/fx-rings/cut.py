@@ -216,6 +216,72 @@ def dash(px, radius):
     return out, {'inner': inner, 'outer': outer, 'halfDeg': DASH_HALF_DEG, 'softDeg': DASH_SOFT_DEG, 'atDeg': DASH_AT_DEG}
 
 
+# BUILD-37 13 (the manager's word by the lead, Dec 3 2026, 10:48 PM MT: "size and an inked edge do that, not a
+# halo"; "a pickup is told from a gem by its FORM"): three INKED pieces cut from the same sheet, each the shape of
+# a light's bright part with its haze left out, filled with the light's own colour (its heart pale) and edged with
+# a dark line, to be laid as paint: `chip` (the blue glint's four points: a gem taken), `tick` (one point of the
+# gold glint: a pickup taken is a crown of them round an empty middle) and `star` (the starburst: a chest dropped).
+# No picture is generated and nothing is painted in but the edge, which is the shape's own outline grown outward.
+INK = (38, 24, 16)   # PICK: the edge's colour, the dark umber of the bodies' ink lines (read on approved FX7-1 by eye)
+INKED = {            # PICKS, each a share or a count of pixels of the pack: level = the alpha the shape is cut at; wide = the piece's width in the pack; edge = the line's width as a share of that width
+    'chip': {'level': 0.5, 'wide': 48, 'edge': 0.085},
+    'tick': {'level': 0.5, 'wide': 16, 'edge': 0.2},
+    # MENDED (the lead, Dec 4, 2026, 12:13 AM MT: "the chest's burst, white with a heavy edge, reads as a blow:
+    # treasure's gold in it and a lighter edge"): the fill keeps the light's own gold (pale: how far its heart is
+    # brought to white, in place of INK_PALE), the line is thinner and is a dark gold, not the bodies' umber
+    'star': {'level': 0.6, 'wide': 150, 'edge': 0.018, 'pale': 0.15, 'ink': (122, 74, 18)},
+}
+TICK_FROM = 0.55     # PICK: a tick is the gold glint's upper point from this share of the way from its heart to its tip
+INK_PALE = 0.6       # PICK: how far the fill's heart is brought to white (the edge of the fill keeps the light's own colour)
+
+
+def inked(px, level, wide, edge, keep=None, pale=None, ink=None):
+    """The shape of a light where its alpha is over `level` (the largest patch alone; `keep`: a mask that says
+    which part of the piece is taken), filled with its own colour and edged with INK; shrunk to `wide` pixels."""
+    from scipy import ndimage as ndi
+    a = px[:, :, 3].astype(np.float32) / 255.0
+    a = ndi.gaussian_filter(a, 1.0)
+    shape = a >= level
+    if keep is not None:
+        shape &= keep
+    lab, n = ndi.label(shape)
+    if n == 0:
+        raise SystemExit('no shape at this level')
+    shape = lab == (1 + int(np.argmax(ndi.sum(shape, lab, range(1, n + 1)))))
+    ys, xs = np.nonzero(shape)
+    x0, y0, x1, y1 = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+    k = wide / float(x1 - x0)
+    line = max(1.0, edge * (x1 - x0))                       # the edge in the sheet's pixels
+    pad = int(np.ceil(line)) + 3
+    box_ = (slice(max(0, y0 - pad), min(px.shape[0], y1 + pad)), slice(max(0, x0 - pad), min(px.shape[1], x1 + pad)))
+    shape, a, rgb = shape[box_], a[box_], px[box_][:, :, :3].astype(np.float32)
+    shape = np.pad(shape, pad); a = np.pad(a, pad); rgb = np.pad(rgb, ((pad, pad), (pad, pad), (0, 0)))
+    far = ndi.distance_transform_edt(~shape)                # the distance of every pixel outside the shape from it
+    inside = ndi.distance_transform_edt(shape)
+    cover = np.clip(line + 0.5 - far, 0.0, 1.0)             # the edge's alpha, soft over one pixel
+    fill = np.clip(inside, 0.0, 1.0)                        # the fill over the edge, soft over one pixel
+    to_white = np.clip((a - level) / max(1e-6, 1.0 - level), 0.0, 1.0)[:, :, None] * (INK_PALE if pale is None else pale)
+    colour = rgb * (1.0 - to_white) + 255.0 * to_white
+    out = np.zeros(shape.shape + (4,), np.float32)
+    out[:, :, :3] = np.array(INK if ink is None else ink, np.float32)[None, None, :] * (1.0 - fill[:, :, None]) + colour * fill[:, :, None]
+    out[:, :, 3] = np.maximum(cover, shape.astype(np.float32)) * 255.0
+    out[out[:, :, 3] <= 0] = 0
+    return scaled(np.round(out).astype(np.uint8), k), {'level': level, 'wide': wide, 'edge': edge, 'pale': INK_PALE if pale is None else pale, 'ink': list(INK if ink is None else ink), 'cutPx': [x1 - x0, y1 - y0], 'linePx': round(line * k, 2)}
+
+
+def inked_pieces(gem, pickup, burst):
+    """The three inked pieces: [(name, pixels, facts)]."""
+    out = []
+    out.append(('chip',) + inked(gem, **INKED['chip']))
+    # one point of the gold glint: what lies above its heart by more than TICK_FROM of the way to the tip
+    hx, hy = heart(pickup)
+    yy = np.mgrid[0:pickup.shape[0], 0:pickup.shape[1]][0]
+    top = int(np.nonzero((pickup[:, :, 3] >= INKED['tick']['level'] * 255).any(axis=1))[0].min())
+    out.append(('tick',) + inked(pickup, keep=yy < hy - (hy - top) * TICK_FROM, **INKED['tick']))
+    out.append(('star',) + inked(burst, **INKED['star']))
+    return out
+
+
 def main():
     px, sha = sheet(SHEET)
     (gem, *_), (pickup, *_), (burst, *_), (heal, *_), (level, *_) = parts(px, 5, 1)
@@ -248,6 +314,14 @@ def main():
     x0, y0, x1, y1 = box(out['dash'])
     index['sizePx']['dash'] = [x1 - x0, y1 - y0]
     index['share']['dash'] = k_level
+    index['inked'] = {}
+    for name, piece, facts in inked_pieces(gem, pickup, burst):
+        out[name] = place(piece, piece.shape[1] / 2.0, piece.shape[0] / 2.0)
+        # the frame as the pack cuts it: the box of every pixel that is not clear (pipeline/art/lib/image.mjs, alphaBox),
+        # the soft rim of the edge with it; the piece as cut here stands in a clear margin that the pack trims away
+        ys, xs = np.nonzero(out[name][:, :, 3] > 0)
+        index['sizePx'][name] = [int(xs.max()) + 1 - int(xs.min()), int(ys.max()) + 1 - int(ys.min())]
+        index['inked'][name] = facts
     write(index, out)
 
 

@@ -16,8 +16,8 @@ describe('eventNotHeld: a field event that fell due and could not be held', () =
     expect(names.filter((n) => n === 'eventNotHeld').length).toBe(1);
   });
 
-  it('says why in one of two words, a closed list that tsc holds whole', () => {
-    const every = { noPlace: true, walled: true } satisfies Record<NotHeldWhy, true>;
+  it('says why in one of three words, a closed list that tsc holds whole', () => {
+    const every = { noPlace: true, walled: true, noRoom: true } satisfies Record<NotHeldWhy, true>;
     expect([...NOT_HELD_WHYS].sort()).toEqual(Object.keys(every).sort());
     expect(new Set(NOT_HELD_WHYS).size).toBe(NOT_HELD_WHYS.length);
   });

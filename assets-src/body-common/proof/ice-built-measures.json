@@ -1,0 +1,544 @@
+{
+ "strip": [
+  {
+   "file": "Dusk Knight - Ice of a Freeze as built, the crystals, the two holds, part 1 of 3, wide, the two holds and the marks - 2687x3405.jpg",
+   "bytes": 2605400
+  },
+  {
+   "file": "Dusk Knight - Ice of a Freeze as built, the crystals, the two holds, part 2 of 3, upright phone, the two holds - 3158x2310.jpg",
+   "bytes": 2144305
+  },
+  {
+   "file": "Dusk Knight - Ice of a Freeze as built, the crystals, the two holds, part 3 of 3, upright phone, the marks - 2139x2229.jpg",
+   "bytes": 1477913
+  }
+ ],
+ "tree": "TREE: 789f5751554c6c3841eb75eb0c578476b7de5f8a, no uncommitted file of src/ or assets-src/",
+ "pairsProvedToDiffer": 38,
+ "floors": {
+  "wide": {
+   "palest": {
+    "file": "out/work/bodies/ice-floors-la1/floor-palest-wide.png",
+    "land": "LA1",
+    "picture": "out/work/bodies/floor-painted-wide.png",
+    "pictureSha256": "00babd015959668cef952f46413138dca655f6bf29486269496f1f66830d90ca",
+    "placePx": [
+     140,
+     420
+    ],
+    "luminance": 0.23217695734849716,
+    "pxPerL": 80,
+    "zoom": 1,
+    "sidePx": 560,
+    "cutL": 7.0,
+    "cutsSearched": 16
+   },
+   "darkest": {
+    "file": "out/work/bodies/ice-floors-la1/floor-darkest-wide.png",
+    "land": "LA1",
+    "picture": "out/work/bodies/floor-painted-wide.png",
+    "pictureSha256": "00babd015959668cef952f46413138dca655f6bf29486269496f1f66830d90ca",
+    "placePx": [
+     1120,
+     420
+    ],
+    "luminance": 0.21450555751363387,
+    "pxPerL": 80,
+    "zoom": 1,
+    "sidePx": 560,
+    "cutL": 7.0,
+    "cutsSearched": 16
+   }
+  },
+  "phoneUpright": {
+   "palest": {
+    "file": "out/work/bodies/ice-floors-la1/floor-palest-phoneUpright.png",
+    "land": "LA1",
+    "picture": "out/work/bodies/floor-painted-phoneUpright.png",
+    "pictureSha256": "956a269bebbae17a7873332d952e43d730fad7002557b43cc2ec746d06f14e6e",
+    "placePx": [
+     338,
+     0
+    ],
+    "luminance": 0.23009634719688513,
+    "pxPerL": 96.44169222903548,
+    "zoom": 1,
+    "sidePx": 675,
+    "cutL": 6.999047656660459,
+    "cutsSearched": 18
+   },
+   "darkest": {
+    "file": "out/work/bodies/ice-floors-la1/floor-darkest-phoneUpright.png",
+    "land": "LA1",
+    "picture": "out/work/bodies/floor-painted-phoneUpright.png",
+    "pictureSha256": "956a269bebbae17a7873332d952e43d730fad7002557b43cc2ec746d06f14e6e",
+    "placePx": [
+     169,
+     1521
+    ],
+    "luminance": 0.21944825100506865,
+    "pxPerL": 96.44169222903548,
+    "zoom": 1,
+    "sidePx": 675,
+    "cutL": 6.999047656660459,
+    "cutsSearched": 18
+   }
+  }
+ },
+ "level": {
+  "seed": 20261202,
+  "from": 30,
+  "within": 600,
+  "freeze": "a stand-in of the page, in a copy of the state handed to the scene for the picture; the run is not touched",
+  "marks": {
+   "rows": 5,
+   "field": true
+  }
+ },
+ "hold1": [
+  {
+   "window": "wide",
+   "floor": "palest",
+   "pxPerL": 80,
+   "bodyBoxPx": {
+    "x": 33.644143665200005,
+    "y": 34.62255999999999,
+    "w": 38.918304,
+    "h": 51.68447999999999
+   },
+   "middleThirdPx": 13.0,
+   "middlePixels": 670,
+   "solidIceOverMiddlePx": {
+    "built": 0,
+    "offered": 20
+   }
+  },
+  {
+   "window": "wide",
+   "floor": "darkest",
+   "pxPerL": 80,
+   "bodyBoxPx": {
+    "x": 33.644143665200005,
+    "y": 34.62255999999999,
+    "w": 38.918304,
+    "h": 51.68447999999999
+   },
+   "middleThirdPx": 13.0,
+   "middlePixels": 670,
+   "solidIceOverMiddlePx": {
+    "built": 0,
+    "offered": 20
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "floor": "palest",
+   "pxPerL": 96.44169222903548,
+   "bodyBoxPx": {
+    "x": 40.6661057566224,
+    "y": 40.88549391150505,
+    "w": 46.916838705550504,
+    "h": 62.30673391472175
+   },
+   "middleThirdPx": 15.6,
+   "middlePixels": 976,
+   "solidIceOverMiddlePx": {
+    "built": 0,
+    "offered": 29
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "pxPerL": 96.44169222903548,
+   "bodyBoxPx": {
+    "x": 40.6661057566224,
+    "y": 40.88549391150505,
+    "w": 46.916838705550504,
+    "h": 62.30673391472175
+   },
+   "middleThirdPx": 15.6,
+   "middlePixels": 976,
+   "solidIceOverMiddlePx": {
+    "built": 0,
+    "offered": 29
+   }
+  }
+ ],
+ "rim": [
+  {
+   "window": "wide",
+   "floor": "palest",
+   "pxPerL": 80,
+   "goldLinePx": 469,
+   "ofThemInTheCrystal": 469,
+   "bare": {
+    "gold": "#D19E3F",
+    "contrastGoldToTheDarkEdgeBesideIt": 7.03
+   },
+   "asBuilt": {
+    "goldLinePxHiddenBySolidIceOrAnEdge": 54,
+    "goldLinePxAsOnTheBareBody": 415,
+    "zones": {
+     "in the lit facet": {
+      "goldLinePx": 106,
+      "colour": "#D19E3F",
+      "redOverBlue": 145.6,
+      "redOverBlueBare": 145.9,
+      "contrastGoldToTheDarkEdgeBesideIt": 2.31,
+      "contrastBare": 7.05
+     },
+     "in the facet turned away": {
+      "goldLinePx": 75,
+      "colour": "#D19E3F",
+      "redOverBlue": 145.7,
+      "redOverBlueBare": 145.9,
+      "contrastGoldToTheDarkEdgeBesideIt": 3.49,
+      "contrastBare": 7.24
+     },
+     "in the middle": {
+      "goldLinePx": 234,
+      "colour": "#D19E3F",
+      "redOverBlue": 145.5,
+      "redOverBlueBare": 145.7,
+      "contrastGoldToTheDarkEdgeBesideIt": 3.56,
+      "contrastBare": 6.93
+     }
+    }
+   },
+   "crystalWholeOver": {
+    "goldLinePxHiddenBySolidIceOrAnEdge": 54,
+    "goldLinePxAsOnTheBareBody": 0,
+    "zones": {
+     "in the lit facet": {
+      "goldLinePx": 106,
+      "colour": "#C3D3C2",
+      "redOverBlue": 0.8,
+      "redOverBlueBare": 145.9,
+      "contrastGoldToTheDarkEdgeBesideIt": 1.37,
+      "contrastBare": 7.05
+     },
+     "in the facet turned away": {
+      "goldLinePx": 75,
+      "colour": "#AAC0AE",
+      "redOverBlue": -4.6,
+      "redOverBlueBare": 145.9,
+      "contrastGoldToTheDarkEdgeBesideIt": 1.65,
+      "contrastBare": 7.24
+     },
+     "in the middle": {
+      "goldLinePx": 234,
+      "colour": "#BAC3A1",
+      "redOverBlue": 24.7,
+      "redOverBlueBare": 145.7,
+      "contrastGoldToTheDarkEdgeBesideIt": 2.05,
+      "contrastBare": 6.93
+     }
+    }
+   }
+  },
+  {
+   "window": "wide",
+   "floor": "darkest",
+   "pxPerL": 80,
+   "goldLinePx": 469,
+   "ofThemInTheCrystal": 469,
+   "bare": {
+    "gold": "#D19E3F",
+    "contrastGoldToTheDarkEdgeBesideIt": 7.03
+   },
+   "asBuilt": {
+    "goldLinePxHiddenBySolidIceOrAnEdge": 54,
+    "goldLinePxAsOnTheBareBody": 415,
+    "zones": {
+     "in the lit facet": {
+      "goldLinePx": 106,
+      "colour": "#D19E3F",
+      "redOverBlue": 145.6,
+      "redOverBlueBare": 145.9,
+      "contrastGoldToTheDarkEdgeBesideIt": 2.31,
+      "contrastBare": 7.05
+     },
+     "in the facet turned away": {
+      "goldLinePx": 75,
+      "colour": "#D19E3F",
+      "redOverBlue": 145.7,
+      "redOverBlueBare": 145.9,
+      "contrastGoldToTheDarkEdgeBesideIt": 3.49,
+      "contrastBare": 7.24
+     },
+     "in the middle": {
+      "goldLinePx": 234,
+      "colour": "#D19E3F",
+      "redOverBlue": 145.5,
+      "redOverBlueBare": 145.7,
+      "contrastGoldToTheDarkEdgeBesideIt": 3.56,
+      "contrastBare": 6.93
+     }
+    }
+   },
+   "crystalWholeOver": {
+    "goldLinePxHiddenBySolidIceOrAnEdge": 54,
+    "goldLinePxAsOnTheBareBody": 0,
+    "zones": {
+     "in the lit facet": {
+      "goldLinePx": 106,
+      "colour": "#C3D3C2",
+      "redOverBlue": 0.8,
+      "redOverBlueBare": 145.9,
+      "contrastGoldToTheDarkEdgeBesideIt": 1.37,
+      "contrastBare": 7.05
+     },
+     "in the facet turned away": {
+      "goldLinePx": 75,
+      "colour": "#AAC0AE",
+      "redOverBlue": -4.6,
+      "redOverBlueBare": 145.9,
+      "contrastGoldToTheDarkEdgeBesideIt": 1.65,
+      "contrastBare": 7.24
+     },
+     "in the middle": {
+      "goldLinePx": 234,
+      "colour": "#BAC3A1",
+      "redOverBlue": 24.7,
+      "redOverBlueBare": 145.7,
+      "contrastGoldToTheDarkEdgeBesideIt": 2.05,
+      "contrastBare": 6.93
+     }
+    }
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "floor": "palest",
+   "pxPerL": 96.44169222903548,
+   "goldLinePx": 540,
+   "ofThemInTheCrystal": 540,
+   "bare": {
+    "gold": "#CF9C3F",
+    "contrastGoldToTheDarkEdgeBesideIt": 6.97
+   },
+   "asBuilt": {
+    "goldLinePxHiddenBySolidIceOrAnEdge": 68,
+    "goldLinePxAsOnTheBareBody": 472,
+    "zones": {
+     "in the lit facet": {
+      "goldLinePx": 127,
+      "colour": "#CF9D3F",
+      "redOverBlue": 144.1,
+      "redOverBlueBare": 144.6,
+      "contrastGoldToTheDarkEdgeBesideIt": 2.44,
+      "contrastBare": 7.09
+     },
+     "in the facet turned away": {
+      "goldLinePx": 89,
+      "colour": "#D09E3F",
+      "redOverBlue": 145.2,
+      "redOverBlueBare": 145.4,
+      "contrastGoldToTheDarkEdgeBesideIt": 3.9,
+      "contrastBare": 7.23
+     },
+     "in the middle": {
+      "goldLinePx": 256,
+      "colour": "#CD9B3F",
+      "redOverBlue": 142.8,
+      "redOverBlueBare": 143.1,
+      "contrastGoldToTheDarkEdgeBesideIt": 3.39,
+      "contrastBare": 6.78
+     }
+    }
+   },
+   "crystalWholeOver": {
+    "goldLinePxHiddenBySolidIceOrAnEdge": 68,
+    "goldLinePxAsOnTheBareBody": 0,
+    "zones": {
+     "in the lit facet": {
+      "goldLinePx": 127,
+      "colour": "#C2D3C3",
+      "redOverBlue": -0.5,
+      "redOverBlueBare": 144.6,
+      "contrastGoldToTheDarkEdgeBesideIt": 1.37,
+      "contrastBare": 7.09
+     },
+     "in the facet turned away": {
+      "goldLinePx": 89,
+      "colour": "#A9C0AE",
+      "redOverBlue": -4.7,
+      "redOverBlueBare": 145.4,
+      "contrastGoldToTheDarkEdgeBesideIt": 1.58,
+      "contrastBare": 7.23
+     },
+     "in the middle": {
+      "goldLinePx": 256,
+      "colour": "#B8C3A2",
+      "redOverBlue": 21.7,
+      "redOverBlueBare": 143.1,
+      "contrastGoldToTheDarkEdgeBesideIt": 1.98,
+      "contrastBare": 6.78
+     }
+    }
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "pxPerL": 96.44169222903548,
+   "goldLinePx": 540,
+   "ofThemInTheCrystal": 540,
+   "bare": {
+    "gold": "#CF9C3F",
+    "contrastGoldToTheDarkEdgeBesideIt": 6.97
+   },
+   "asBuilt": {
+    "goldLinePxHiddenBySolidIceOrAnEdge": 68,
+    "goldLinePxAsOnTheBareBody": 472,
+    "zones": {
+     "in the lit facet": {
+      "goldLinePx": 127,
+      "colour": "#CF9D3F",
+      "redOverBlue": 144.1,
+      "redOverBlueBare": 144.6,
+      "contrastGoldToTheDarkEdgeBesideIt": 2.44,
+      "contrastBare": 7.09
+     },
+     "in the facet turned away": {
+      "goldLinePx": 89,
+      "colour": "#D09E3F",
+      "redOverBlue": 145.2,
+      "redOverBlueBare": 145.4,
+      "contrastGoldToTheDarkEdgeBesideIt": 3.9,
+      "contrastBare": 7.23
+     },
+     "in the middle": {
+      "goldLinePx": 256,
+      "colour": "#CD9B3F",
+      "redOverBlue": 142.8,
+      "redOverBlueBare": 143.1,
+      "contrastGoldToTheDarkEdgeBesideIt": 3.39,
+      "contrastBare": 6.78
+     }
+    }
+   },
+   "crystalWholeOver": {
+    "goldLinePxHiddenBySolidIceOrAnEdge": 68,
+    "goldLinePxAsOnTheBareBody": 0,
+    "zones": {
+     "in the lit facet": {
+      "goldLinePx": 127,
+      "colour": "#C2D3C3",
+      "redOverBlue": -0.5,
+      "redOverBlueBare": 144.6,
+      "contrastGoldToTheDarkEdgeBesideIt": 1.37,
+      "contrastBare": 7.09
+     },
+     "in the facet turned away": {
+      "goldLinePx": 89,
+      "colour": "#A9C0AE",
+      "redOverBlue": -4.7,
+      "redOverBlueBare": 145.4,
+      "contrastGoldToTheDarkEdgeBesideIt": 1.58,
+      "contrastBare": 7.23
+     },
+     "in the middle": {
+      "goldLinePx": 256,
+      "colour": "#B8C3A2",
+      "redOverBlue": 21.7,
+      "redOverBlueBare": 143.1,
+      "contrastGoldToTheDarkEdgeBesideIt": 1.98,
+      "contrastBare": 6.78
+     }
+    }
+   }
+  }
+ ],
+ "marks": [
+  {
+   "window": "wide",
+   "want": "elite",
+   "tick": 10840,
+   "body": "body-la1-boar-raider-elite",
+   "form": "elite",
+   "pxPerL": 80,
+   "zoom": 1,
+   "iceDrawnPx": {
+    "left": 1316,
+    "top": 22,
+    "width": 122,
+    "height": 160,
+    "changed": 13143
+   },
+   "healthMarkPx": 1506,
+   "healthMarkInsideTheIceBoxPx": 0,
+   "ofThemChangedByTheIce": 0
+  },
+  {
+   "window": "wide",
+   "want": "danger",
+   "tick": 5781,
+   "body": "body-la1-gargoyle-hound",
+   "form": "regular",
+   "pxPerL": 80,
+   "zoom": 1,
+   "marksThatWarnUnderIt": [
+    "Heavy Cleave"
+   ],
+   "iceDrawnPx": {
+    "left": 1044,
+    "top": 589,
+    "width": 82,
+    "height": 53,
+    "changed": 2818
+   },
+   "dangerMarkPx": 60456,
+   "dangerMarkUnderTheIcePx": 2031,
+   "ofThemStillChangedByTheMarkPx": 1088,
+   "ofThemSeenByMoreThan15Of255": 36,
+   "ofThemHiddenPx": 943,
+   "markStrengthUnderTheIce": 0.222
+  },
+  {
+   "window": "phoneUpright",
+   "want": "elite",
+   "tick": 10834,
+   "body": "body-la1-boar-raider-elite",
+   "form": "elite",
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "iceDrawnPx": {
+    "left": 929,
+    "top": 1318,
+    "width": 151,
+    "height": 196,
+    "changed": 19125
+   },
+   "healthMarkPx": 2234,
+   "healthMarkInsideTheIceBoxPx": 0,
+   "ofThemChangedByTheIce": 0
+  },
+  {
+   "window": "phoneUpright",
+   "want": "danger",
+   "tick": 5517,
+   "body": "body-la1-boar-raider",
+   "form": "regular",
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "marksThatWarnUnderIt": [
+    "Shield-Wall Rally"
+   ],
+   "iceDrawnPx": {
+    "left": 287,
+    "top": 901,
+    "width": 61,
+    "height": 82,
+    "changed": 2527
+   },
+   "dangerMarkPx": 15339,
+   "dangerMarkUnderTheIcePx": 51,
+   "ofThemStillChangedByTheMarkPx": 21,
+   "ofThemSeenByMoreThan15Of255": 2,
+   "ofThemHiddenPx": 30,
+   "markStrengthUnderTheIce": 0.19
+  }
+ ]
+}

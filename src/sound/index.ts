@@ -1,8 +1,10 @@
-// The sound's own door: the names of what fires a cue, the pairing of all the cues, what ends each loop, the
-// signals of an event of the rules, the count of a run and of a sitting of the app, and the silent engine.
+// The sound's own door: the names of what fires a cue, the pairing of all the cues, what ends each loop, what cuts
+// a cue played once, the signals of an event of the rules, the count of a run and of a sitting of the app, and the
+// silent engine.
 export * from './triggers';
 export * from './pairing';
 export * from './ends';
+export * from './cuts';
 export * from './lines';
 export * from './signals';
 export * from './tracks';

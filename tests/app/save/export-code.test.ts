@@ -1,13 +1,20 @@
 // M11 of kit/07-QUALITY-BAR.md l.43: "the export code goes out and comes back equal", and every fixture
 // of game-plan/model/check_settings.py, section 3, that touches saves, each under the fixture's own name.
 // Every vector is read from the plan's kept output (kit.ts); none is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   canonical, checkOf, crc32c, decodeCode, encodeCode, exportCode, fromBase64url, lockLine, newAccount, readAccount, readCode, readRun, toBase64url, utf8,
 } from '../../../src/app/save/index';
 import type { Account, Json } from '../../../src/app/save/index';
 import { catalogue, dataTable, dataTableIds, levels, strings } from '../../../src/data/index';
 import { planRules, planVectors } from './kit';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
+// 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
+// tests read the save's own parts, well under a second the file on a quiet machine, and a whole run on two cores under load
+// has made quick files many times slower; no limit nobody named may redden it. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 const rules = planRules();
 /** The permanent upgrades and the single purchases of the data, and the ranks an upgrade has: as many as its row has prices. */

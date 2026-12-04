@@ -1,0 +1,158 @@
+{
+  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_ironclad_captain --what \"Ironclad Captain rally\" --replay judged/la1-1-none-seed-20261202-wide.json --teller namedElite --forms namedElite --self --card \"Shield-Wall Rally\" --to 760",
+  "tree": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
+  "head": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "window": "wide",
+  "width": 1920,
+  "height": 1080,
+  "seed": 20261202,
+  "tick": 6161,
+  "now": 6161.5,
+  "alpha": 0.5,
+  "ride": {
+    "actsOfTheForm": 68,
+    "replay": "judged/la1-1-none-seed-20261202-wide.json",
+    "sha256": "34886396d762174146498e292de960d33494bf6541a44f153d9c64ac52ad2454",
+    "steps": 45436,
+    "checkpoints": {
+      "passed": 17,
+      "equal": 17,
+      "of": 117
+    }
+  },
+  "door": {
+    "level": "LA1.1",
+    "pack": "la1",
+    "ready": true,
+    "stood": true,
+    "faults": [],
+    "ground": true
+  },
+  "watch": {
+    "forms": [
+      "namedElite"
+    ],
+    "ground": "LA1"
+  },
+  "counts": {
+    "parts": 353,
+    "pool": 364,
+    "dynamicShapes": 9,
+    "pictures": 310,
+    "standIns": 6,
+    "standInIds": [
+      "level.enemy",
+      "level.enemy.form",
+      "level.enemy.flash",
+      "level.elite.going",
+      "level.shot",
+      "level.weapon.trace"
+    ]
+  },
+  "tellClip": "rally-tell",
+  "walkClip": "move",
+  "tellersInWindow": 1,
+  "walkersInWindow": 0,
+  "teller": {
+    "id": 209,
+    "form": "namedElite",
+    "state": "tell",
+    "stateSince": 6134,
+    "until": 6188,
+    "card": "Shield-Wall Rally, Ironclad Captain",
+    "x": -23.709795052845028,
+    "y": -13.952097159169687,
+    "size": 0.43,
+    "facing": 1,
+    "px": 814.8378157998943,
+    "py": 335.1385493891827,
+    "rPx": 34.4,
+    "share": 0.5092592592592593,
+    "frames": [
+      "body-common/shadow",
+      "body-la1-ironclad-captain/rally-tell-2",
+      "body-la1-ironclad-captain/edge-rally-tell-2",
+      "body-la1-ironclad-captain/rim-rally-tell-2"
+    ]
+  },
+  "walker": {
+    "id": 209,
+    "form": "namedElite",
+    "state": null,
+    "stateSince": null,
+    "until": null,
+    "card": null,
+    "x": -27.701884881268583,
+    "y": -14.486356795592219,
+    "size": 0.43,
+    "facing": 1,
+    "px": 839.6819992798896,
+    "py": 769.0966929415699,
+    "rPx": 34.4,
+    "share": null,
+    "frames": [
+      "body-common/shadow",
+      "body-la1-ironclad-captain/move-6",
+      "body-la1-ironclad-captain/edge-move-6",
+      "body-la1-ironclad-captain/rim-move-6"
+    ]
+  },
+  "self": true,
+  "walk": {
+    "tick": 6036,
+    "now": 6036.5,
+    "checkpoints": {
+      "passed": 17,
+      "equal": 17,
+      "of": 117
+    },
+    "bytes": 5312348,
+    "sha256": "08903b8c5080d39848a011675b8619def9d4a6241aa56836f6a974a88a7a3218",
+    "kept": false
+  },
+  "file": "pipeline/art/proof/Dusk Knight - Ironclad Captain rally in a tell beside one walking through the door, seed 20261202 tick 6161 - 1920x1080.png",
+  "bytes": 5256836,
+  "sha256": "e15210b2fcb52886f55a773a66430f46792fe36a045626829de45d04f866a09e",
+  "outside": 0,
+  "errors": [],
+  "drawn": {
+    "how": "the same tick drawn again with the one body left out; the box of the pixels of the two stills that differ, in pixels of the window (x0, y0, x1, y1), and their count",
+    "teller": {
+      "box": [
+        761,
+        240,
+        869,
+        352
+      ],
+      "pixels": 7921
+    },
+    "walker": {
+      "box": [
+        786,
+        664,
+        894,
+        786
+      ],
+      "pixels": 8065
+    },
+    "cuts": [
+      [
+        660,
+        141,
+        970,
+        451
+      ],
+      [
+        685,
+        570,
+        995,
+        880
+      ]
+    ],
+    "side": 310,
+    "unlike": 96100
+  },
+  "sheet": "pipeline/art/proof/Dusk Knight - Ironclad Captain rally in its tell beside itself walking at 400 percent, seed 20261202 ticks 6036 and 6161 - 2488x1382.jpg"
+}

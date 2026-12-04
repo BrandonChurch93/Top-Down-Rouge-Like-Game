@@ -1,6 +1,7 @@
 // The binder of the revive prompt: the rules' own overlay, the health a rise gives and the revives left, the
 // two buttons as inputs of the rules, over the run's own HUD. Every expectation is read from the data, the
 // state or the file as carried.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { byKey, count, healthVars } from '../../../src/ui/bind';

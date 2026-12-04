@@ -3,6 +3,7 @@
 // research/round7/compose/SCHEMA.md l.544: "a bar fill cut to the shape of its track's well. The element is a
 // child of the track ... and it has no `box` (or the track's whole box) ... `amount` runs over the well from tip
 // to tip". The well is read from the register the painter draws by; nothing of it is typed here.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';

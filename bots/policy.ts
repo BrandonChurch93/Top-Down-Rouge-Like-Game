@@ -133,13 +133,19 @@ export interface Mind {
   lord: boolean;
   /** Each mark or shot met: whether he reacted. By the hazard's id. */
   marks: Map<number, boolean>;
+  /** Each mark he was shown: the shape it held when he last saw it in its tell. By the hazard's id. */
+  shown: Map<number, AnyShape>;
   /** Each body that would touch: whether he reacted, and the tick after which an unseen touch is judged again. */
   bodies: Map<number, { reacted: boolean; until: number }>;
   tally: Record<AttackKind, AttackTally>;
   /** The steering last given, on the grid. */
   steer: Vec;
+  /** The way he rides round a boss: 1 a quarter turn on, -1 a quarter turn back (goalOf turns it at a locked ring's wall). */
+  round: 1 | -1;
   /** The reach in L of a weapon by rank (the plan's w_<weapon>_radius_L); an empty list for a weapon with no such row. */
   strikeOf: (weapon: string) => readonly number[];
+  /** The weapon he takes whenever a hand offers it (MindOptions.holds); null: he takes cards by the model's score alone. */
+  holds: string | null;
 }
 
 export interface MindOptions {
@@ -150,6 +156,13 @@ export interface MindOptions {
   /** True when RunStart.modelWay is on. */
   modelWay: boolean;
   lord: boolean;
+  /**
+   * A named switch, off when absent (the lead's ruling of Dec 4, 2026, 8:56 AM MT, point 10): the data id of
+   * a weapon he takes whenever a hand offers it, new or a rank of it, and after it the relic of its recipe
+   * (bestCard). It is his mind's alone: nothing of the rules moves. The second table of the riders
+   * (bots/held.ts) rides with it, one ride for each weapon that lays a status.
+   */
+  holds?: string | null;
 }
 
 export function makeMind(options: MindOptions): Mind {
@@ -161,10 +174,13 @@ export function makeMind(options: MindOptions): Mind {
     ownDraws: !options.modelWay,
     lord: options.lord,
     marks: new Map(),
+    shown: new Map(),
     bodies: new Map(),
     tally: { contact: { met: 0, reacted: 0 }, tell: { met: 0, reacted: 0 }, boss: { met: 0, reacted: 0 } },
     steer: { x: 0, y: 0 },
+    round: 1,
     strikeOf: strikes(options.data),
+    holds: options.holds ?? null,
   };
 }
 
@@ -208,8 +224,21 @@ export function scoreCard(card: HandCard, state: State, mind: Mind): number {
   return 0;
 }
 
-/** The place of the best card: the first of the highest score, as the model's `max` takes it. */
+/**
+ * The place of the best card: the first of the highest score, as the model's `max` takes it.
+ * PICK (game-plan/model/balance_model.py l.257, Build.score, knows no rider who wants one weapon): with `holds` on,
+ * the first card of that weapon comes before every score, and after it the first card of the relic of its
+ * recipe, so that the weapon reaches its last rank and its evolved form as soon as the hands allow. To undo:
+ * the switch off, which is how every table but the second rides.
+ */
 export function bestCard(hand: HandOverlay, state: State, mind: Mind): number {
+  if (mind.holds !== null) {
+    const wanted = [mind.holds, mind.recipes[mind.holds]];
+    for (const item of wanted) {
+      const at = item === undefined ? -1 : hand.cards.findIndex((card) => card.item === item);
+      if (at >= 0) return at;
+    }
+  }
   let best = 0;
   let bestScore = -Infinity;
   hand.cards.forEach((card, i) => {
@@ -298,6 +327,32 @@ export function threatShape(h: Hazard, senses: Senses): AnyShape {
   return { kind: 'capsule', x0: s.x0, y0: s.y0, x1: s.x1 + (s.x1 - s.x0) * reach, y1: s.y1 + (s.y1 - s.y0) * reach, r: s.r };
 }
 
+/** Whether two shapes are one: the same kind and the same numbers. */
+function sameShape(a: AnyShape, b: AnyShape): boolean {
+  const left = a as unknown as Record<string, unknown>;
+  const right = b as unknown as Record<string, unknown>;
+  const keys = Object.keys(left);
+  return keys.length === Object.keys(right).length && keys.every((key) => left[key] === right[key]);
+}
+
+/**
+ * The lane a strike was told by, for as long as the strike is live and lies elsewhere than it was told (the
+ * lead's ruling of Dec 4, 2026, 5:24 AM MT: "the rider keeps out of a lane he was shown until its hazard is
+ * spent (the mark's shape as it stood in its tell, held in the rider's own memory)"). A strike that flies its
+ * lane holds in the state only the bit it sweeps this step (a body that swoops down a line); the ground ahead
+ * of it is as deadly as it was told, and the state no longer says so. A strike that lies where it was told has
+ * no lane apart from itself: undefined. Nothing of the rules is read but the hazard's own shape and phase.
+ */
+function laneOf(h: Hazard, mind: Mind): AnyShape | undefined {
+  const lies = wholeOf(h.shape);
+  if (h.phase === 'tell') {
+    mind.shown.set(h.id, lies);
+    return undefined;
+  }
+  const told = mind.shown.get(h.id);
+  return told !== undefined && !sameShape(told, lies) ? told : undefined;
+}
+
 // ---------------------------------------------------------------------------------------------------
 // Seeing the attacks (ruling O10)
 
@@ -359,17 +414,25 @@ export function see(state: State, mind: Mind): Seen {
     if (h.effect !== undefined) continue;
     live.add(h.id);
     const shape = threatShape(h, senses);
+    const lane = laneOf(h, mind);
     let reacted = mind.marks.get(h.id);
     if (reacted === undefined) {
       // PICK (ruling O10, "an attack that would land", gives no test): the attack would land when the rider
       // stands in it, or within his own width of it.
-      if (shapeDistance(shape, rider.x, rider.y) >= margin) continue;
+      // PICK (the lead's ruling of Dec 4, 2026, 5:24 AM MT, on the lane he was shown, does not say when a
+      // strike he first comes near while it flies is met): its lane counts as the strike does, so he draws for
+      // it when he comes within his own width of the lane. To undo: measure `shape` alone here.
+      const near = lane === undefined ? shapeDistance(shape, rider.x, rider.y) : Math.min(shapeDistance(shape, rider.x, rider.y), shapeDistance(lane, rider.x, rider.y));
+      if (near >= margin) continue;
       reacted = draw(mind, h.owner === 'boss' ? (mind.lord && state.boss?.last ? 'lord' : 'boss') : 'tell');
       mind.marks.set(h.id, reacted);
     }
-    if (reacted) shapes.push(shape);
+    if (!reacted) continue;
+    shapes.push(shape);
+    if (lane !== undefined) shapes.push(lane);
   }
   for (const id of mind.marks.keys()) if (!live.has(id)) mind.marks.delete(id);
+  for (const id of mind.shown.keys()) if (!live.has(id)) mind.shown.delete(id);
 
   const bodies: Seen['bodies'] = [];
   const foes: Seen['foes'] = [];
@@ -442,7 +505,13 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
   };
   const ring = state.boss?.ring;
   const reachable = (v: Vec) => !ring || !ring.locked || dist(v.x, v.y, ring.x, ring.y) < ring.r - mind.senses.bodyR;
-  const chest = nearest(state.field.chests.filter((c) => !c.opened && !c.touched && reachable(c.pos)));
+  // PICK (no order of goals in the plan; the ring's wall is game-plan/ENEMIES-bosses.md l.78): a chest is opened at the touch as a food is taken (src/sim/field/, one touch for both), and inside a
+  // locked ring it is his goal only where his look ahead can come to it, as a loose thing is below (inReach):
+  // a chest nearer the wall than a look ahead less the touch held him beside it for a whole fight (the weapons'
+  // helper's measure, work/reports/weapons_helper.md: LA6.7 seed 0, a chest 8.41 L from the middle of a 9 L
+  // ring, he stood 0.98 L from it on 1,747 ticks while the Runner rode off). It waits till the ring opens.
+  // To undo: `inReach(...)` back to `reachable(c.pos)`.
+  const chest = nearest(state.field.chests.filter((c) => !c.opened && !c.touched && inReach(state, mind.senses, c.pos, mind.senses.touchR)));
   if (chest) return chest.pos;
   const sight = Math.max(state.view.w, state.view.h) / 2;
   // PICK (the plan gives the rider no order of goals): an elite in sight is fought when nothing free is there to gather: its fall drops the chest (the first comes at 1:30).
@@ -513,8 +582,29 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
     // Round the boss: a point a quarter turn on, on the circle one look ahead outside its body.
     const away = atan2(p.y - boss.pos.y, p.x - boss.pos.x);
     const stand = boss.radius + mind.senses.bodyR + state.build.derived.mountSpeed * mind.senses.lookS;
-    const on = away + Math.PI / 4;
-    return { x: boss.pos.x + cos(on) * stand, y: boss.pos.y + sin(on) * stand };
+    const at = (way: 1 | -1): Vec => {
+      const on = away + (way * Math.PI) / 4;
+      return { x: boss.pos.x + cos(on) * stand, y: boss.pos.y + sin(on) * stand };
+    };
+    const to = at(mind.round);
+    if (reachable(to)) return to;
+    // PICK (the plan gives the rider no way round a boss; the ring's wall is game-plan/ENEMIES-bosses.md l.78): the point a quarter turn on lies past the locked ring's wall (a boss that stands at the wall, a Runner
+    // that rides along it): he turns and rides round the other way, and keeps that way till its point lies past
+    // the wall in turn; where both do, he rides for the boss's side toward the ring's middle. With the point past
+    // the wall as his goal every heading at it was charged (placeCost) and he stood where he was, a body's width
+    // from the boss, till its next strike (LA7.7, seed 2, the third fight, on an older main: 376 ticks on one
+    // place, 0.96 to 1.27 L from the Briar Boggart, four of the five strikes that landed taken in such a stand
+    // or just after it; the Runners' fights of the seventh levels: a place past the wall held 42 to 195 ticks;
+    // work/reports/riders_builder.md).
+    // To undo: `return to` alone, and `round` never turned.
+    const back = at(mind.round === 1 ? -1 : 1);
+    if (reachable(back)) {
+      mind.round = mind.round === 1 ? -1 : 1;
+      return back;
+    }
+    const d = dist(boss.pos.x, boss.pos.y, ring!.x, ring!.y);
+    const inside = d > 0 ? { x: boss.pos.x + ((ring!.x - boss.pos.x) / d) * stand, y: boss.pos.y + ((ring!.y - boss.pos.y) / d) * stand } : to;
+    return reachable(inside) ? inside : to;
   }
   // PICK (no order of goals in the plan; the goal of last resort): nothing to gather: he rides to the fight, at the nearest body in sight.
   const near = Math.min(state.view.w, state.view.h) / 2;
@@ -644,7 +734,14 @@ export function steerOf(state: State, mind: Mind): Vec {
       // goal that is no thing lying (the place beside an elite, round the boss, a body) are judged as before.
       // To undo: `near` = 1.
       const near = taken && goalD < reach ? goalD / reach : 1;
-      cost -= OWN.goalPull * (goalD - dist(p.x + (x - p.x) * near, p.y + (y - p.y) * near, goal.x, goal.y));
+      // PICK (the plan gives the rider no rule of steering): the way a heading makes toward such a near thing is counted as the same share of a whole look ahead
+      // (divided by `near`): the thing pulls as hard at any distance inside the look ahead as it does one
+      // look ahead off. Counted in L as it was, its pull shrank as he neared it, and gems that the place one
+      // look ahead the other way would draw in (gatherPull, a fixed sum a gem) outweighed it from some
+      // distance on: he rode a thought at the thing and a thought back for the rest of the ride (LA6.5,
+      // seed 3, on trial/tg a736b981: a phial 0.76 to 0.99 L off, three gems behind him, a boss that stood
+      // far off; work/reports/riders_builder.md). To undo: drop `/ near`.
+      if (near > 0) cost -= (OWN.goalPull * (goalD - dist(p.x + (x - p.x) * near, p.y + (y - p.y) * near, goal.x, goal.y))) / near;
     }
     if (sx === mind.steer.x && sy === mind.steer.y) cost -= OWN.keepHeading;
     if (cost < bestCost) {
