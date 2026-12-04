@@ -1,5 +1,101 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 49: ONE sha = J 48 + the roles' builder's 8bc59882 whole (still-knight.test.ts keeps the cases of both); the two scans thinned for a whole run, the whole lattice behind a flag; a keeper for a boss's death seen whole (Dec 4, 2026, 2:35 PM MT)
+
+agent/boss-39. THE MEASURED CODE IS a2fdf53b664f3788e5c54c73fefc47d0b38e5518 (J 48 4fe3ac5b + the two commits
+of mine below + the merges of agent/boss-2 3f90e40d and then 8bc59882d191a80dcf7a8d40b3dd213f9bf59985, each a
+merge with the trailer); this report alone lies above it. NO FILE OF src/ IS MOVED BY ME against J 48: the
+commits of mine are tests alone. What moves in src/ comes with the merges and is the roles' builder's
+(beat.ts, bombardier.ts, marksman.ts, role.ts, runner.ts, skylord.ts, warlord.ts): its rule mover, not mine.
+src/data/MANIFEST.json not moved.
+
+What it holds, a commit a thing:
+
+- 39f13e3b, A KEEPER for BUILD-57, 3 (d) (the frame's hold of a role's died()): tests/sim/boss/role-kill.test.ts.
+  Each role's died() is wrapped (vi.mock of roles.ts) and moves the body; held: the picture's place, the pile
+  and the chest are laid where the body lies AFTER died(). GREEN AT FIRST on this head (the frame already
+  reads the body's place after died()); the mutant "died() told after the pile" reds 9 of 9 of its cases.
+  NOT HELD, named: `emitHit` says the killing hit's enemyHit with the body's place BEFORE died().
+- 8823bee9, THE THIN SCANS (the lead's order of 1:01 PM): still-knight-measure.ts gives `ALL`
+  (STILL_KNIGHT=all), THIN_OPEN_L = 3, THIN_WALL_L = 4, `lattice(b, band, grain)`. In a whole run the giants
+  ride a lattice of 3 L (25 places a fight, 21 fights) and the Breakers the walls' own row every 4 L with the
+  corners (36 places a Courtyard, 8 a Bridge, 20 fights). With the flag the giants ride the lattice of 1 L as
+  in J 48 and the Breakers THE WHOLE lattice of 1 L of their fields (more than J 48's band of 1 L).
+- 78610fb6, THE MERGE (the lead's order of 1:09 PM). One conflict, add/add, tests/sim/boss/still-knight.test.ts.
+  Laid as agreed with the roles' builder (its mail of 1:12 PM: YES): my head and cases first as they stood;
+  below the line "THE ROLES' PART" its head, measure and cases word for word in one block `{ ... }` set in by
+  two spaces; its imports alone lifted to the file's head and joined with mine. WHOSE LINES: above that line
+  mine, below it the roles' builder's, the import block shared. NONE DROPPED, MEASURED: `vitest list` of my
+  file as at 8823bee9, of its file as at 3f90e40d, and of the merged file: the same names (13 + 2 = 15 named
+  lines); run: 17 of mine + 15 of its (13 + 2 todo) = 32.
+- a2fdf53b, THE SECOND MERGE (the lead's order of 1:54 PM: 8bc59882 whole, in the place of 3f90e40d). The same
+  one file again; the roles' part below the line is now its part as it stands at 8bc59882 (the lead's two
+  rulings of 12:57 PM written in; 1 todo, not 2; no expect moved), my part untouched.
+
+### MEASURED, THE WHOLE RUN on a2fdf53b, alone
+
+`nice -n 15 npm test`, then tsc, then `npm run build`, 1:57:59 to 2:34:27 PM, nothing beside it on my machine
+but reads of files and one mail (/tmp/g63.log):
+- npm test: 996 files, 995 passed, 1 failed; 14,816 passed, 5 failed, 6 expected fail, 57 skipped, 16 todo;
+  2,161.37 s. THE ONE RED FILE is tests/bots/bar-view.test.ts, 5 of 17 (the trial's own red, the riders',
+  the lead's mail of 12:31 PM: not mine; its mend eeb09f67 is not merged here by his word).
+- tsc --noEmit: 0. npm run build: 0 (dist/ 3,649 files, 107.54 MiB).
+- picks --check: not run apart on this sha (work/PICKS.md is the lead's).
+
+### MEASURED on 78610fb6 (the first merge; each run alone, niced)
+
+- tests/sim/boss whole, `nice -n 15 npx vitest run tests/sim/boss`, 1:17:49 to 1:23:46 PM: 193 files, 193
+  passed; 3,412 passed, 0 failed, 10 skipped, 10 todo; 349.57 s. tsc 0 (/tmp/q49.log). In it:
+  still-knight.test.ts 32 tests (2 todo) 348 s; still-knight-lands 21 tests 55.0 s; still-knight-giants 22
+  tests 20.3 s (THE TWO TOGETHER 75 s, under the 120 s ordered); role-kill 11 tests; the roles' files green,
+  among them runner-gate-prop 17 tests 51 s, walk-wall-prop 3, skylord-map-wall 9, runner-ring 3.
+- NOTE, not mine to cut: still-knight.test.ts is now the folder's longest file. Alone, 1:11:17 to 1:17:04 PM:
+  345 s, of which my land 1 scans about 157 s (the Breaker of LA1.3's whole lattice 96 s) and the roles' part
+  about 187 s (12 fights, 2 to 35 s each). MY PICK if the lead wants it cheaper: land 1's whole lattice goes
+  behind the same flag as the other lands and a whole run rides the thin one; I build it on a word.
+- THE WHOLE LATTICE, `STILL_KNIGHT=all nice -n 15 npx vitest run tests/sim/boss/still-knight-giants.test.ts
+  tests/sim/boss/still-knight-lands.test.ts`, alone, 1:24:00 to
+  1:56:47 PM: 2 files, 43 passed, 0 failed, 1,964.93 s (giants 133 s, lands 1,964 s; /tmp/all49.log).
+  THE GIANTS, 21 fights, 169 places each: 0 bare, 0 faults, longest 2.00 to 2.80 s.
+  THE BREAKERS, 20 fights, 1,345 places a Courtyard, 293 to 299 a Bridge. Lands 2 to 7 (16 fights): 0 bare,
+  0 faults, longest 3.27 to 6.40 s (LA3.8, a Bridge, the knight at (-2.00, 10.64)). Land 8, printed and not
+  held (the Titan's drum, the lead's ruling: it stands as built): LA8.3 and LA8.6 74 of 1,345 places with a
+  bare loop, 7.85 s; LA8.8 (Bridge) 0 bare, 7.50 s; LA8.9 2 of 1,345 bare, 10.05 s (the knight at
+  (-13.64, 17.36)). 0 faults and nothing mute everywhere.
+  AGAINST J 48's BAND OF 1 L (280 places a Courtyard, 52 a Bridge; /tmp/q48.tbl): the inner field adds NO
+  bare place in any land (land 8's counts are the band's own: 74, 74, 0, 2, and its times the same 7.85,
+  7.85, 7.50, 10.05 s); in lands 2 to 7 it lifts the longest time of some fights (LA2.9 3.53 to 5.07 s at
+  (-13.64, -12.64); LA7.9 4.40 to 5.60 s) and never above the band's own 6.40 s.
+  AGAINST THE THIN ROW: LA8.9's 2 bare places and its 10.05 s, and LA8.8's 7.50 s, are not on it (thin: LA8.9
+  0 bare 7.50 s, LA8.8 3.10 s); land 8 is printed and not held, so no held line is lost by it.
+- THE THIN SCANS' READINGS (8823bee9, /tmp/thin1.log, 1:04:33 to 1:05:28 PM, the two files side by side: 21 s
+  + 53 s, 43 tests green): giants 21 fights, 25 places each, 0 bare, 0 faults, longest 2.00 to 2.53 s; the
+  Breakers of lands 2 to 7: 0 bare, 0 faults, longest 3.20 to 6.40 s (LA3.8); LA8.3 and LA8.6: 19 of 36
+  places with a bare loop, 7.85 s (the Titan's drum, stands as built, the lead's ruling); LA8.9: 0 bare,
+  7.50 s; LA8.8 (Bridge): 0 bare, 3.10 s.
+- THE BITE OF THE THIN SCANS (mutants in src/sim/boss/index.ts against the two thin files alone,
+  /tmp/mut49thin.log, 1:05:44 to 1:09:53 PM, on 8823bee9): "gives never set" RED (10 failed), "leansOnWall
+  false" RED (10 failed), "charge never gives" RED (6 failed); "lunge ends off the rim" and "gate not read"
+  ALIVE against these two files. Both are held red by named tests elsewhere (run-stop.test.ts; "a gate reads
+  as the wall it stands in" in still-knight.test.ts): J 48's 20 of 20. WHAT THE THIN SCAN LOSES: the one place
+  of LA2.1 at (-6, 2) (the lunge's rim) and the gate's point of a Bridge's rail, both found by the 1 L lattice
+  alone. MY PICK: thin as it is; the two findings have their own tests; the flag's run on each hand-in rides
+  the rest.
+- NOT RUN on a2fdf53b: the flag's whole lattice (run on 78610fb6, above; the second merge moves the roles'
+  files, none of the frame's), the 9 stored rides, the 20 mutants of J 48.
+
+### PICKS
+
+None new of mine (tests alone). The merge brings the roles' builder's.
+
+### NOT DONE, next, each red first, a rev of its own
+
+- THE LOCK with no class in it (BUILD-57, 1 (c); the lead's YES of 12:20 PM), with the reading by field shape
+  of the locks that find no spot.
+- The sixth word (`hit`) at the frame's three calls of role.hit: on a head I may build on that holds the roles'
+  builder's role.ts with it: 8bc59882 holds it and the lead's mail of 1:54 PM lets me build on it. Until
+  then the frame hands five words, so a role reads every hit as no tick (STATED by its builder).
+
 ## J 48: the three things before J 47 is merged: (a) the Bridge's 6.80 s was a fault of J 47 against the gates, mended; (b) the scan of all lands is a keeper; (c) a lunge that a solid stops ends on the solid's rim (Dec 4, 2026, 12:58 PM MT)
 
 agent/boss-39, over J 47 (301414f8). THE MEASURED CODE IS 10f0619f8e1652a7df9e877f5cc5290b43d6b356 (= the five
