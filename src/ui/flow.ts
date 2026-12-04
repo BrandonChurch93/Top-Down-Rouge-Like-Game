@@ -6,6 +6,7 @@ import { fusions } from '../data/weapons';
 import { bossStands } from './bind';
 import { redrawDim, summaryForm } from './binders/chest';
 import { momentOf as evolutionReveal } from './binders/evolution';
+import { gotAwayMoment } from './binders/boss_bar';
 import { momentOf as foundBanner } from './binders/found_banner';
 import { momentOf as fusionReveal } from './binders/fusion';
 import { momentOf as landRule } from './binders/land_rules';
@@ -201,6 +202,11 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
   // the banner of the weapon found, the notice of the land's rule. Each answers null where its fact is not held.
   const safety = postRevive(state, ui);
   if (safety !== null) return at('post_revive', safety);
+  // The Runner that got away: its notice, a moment of the bar's own screen (rule PN, SCREENS-run.md l.89, l.975).
+  // PICK (l.89 names what takes the place of a passing notice, "A boss warning or a boss bar", and says nothing
+  // of the safety after a revive, which is no notice): the safety stands first, as over the two notices below.
+  const gotAway = gotAwayMoment(state, ui);
+  if (gotAway !== null) return at('boss_bar', gotAway);
   const found = foundBanner(state, ui);
   if (found !== null) return at('found_banner', found);
   const rule = landRule(state, ui);

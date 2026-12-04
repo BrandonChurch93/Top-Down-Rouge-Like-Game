@@ -1779,6 +1779,54 @@
    "sha256": "8ea8de75617273cc65c3537cf48ea122a4824d787e21c03a4605a2e99113a65c",
    "bytes": 16369
   },
+  "boss_bar/bar_runner_got_away_computer.json": {
+   "sha256": "e77f82b2230c1b55bc1c294ab8e0fb14556087d6488c1573054d254bcec9d476",
+   "bytes": 12439
+  },
+  "boss_bar/bar_runner_got_away_computer_t125.json": {
+   "sha256": "164ccd5db26230b693281cda5ce2f54b688f430d2a188f0826c2feb77aaae2f9",
+   "bytes": 12440
+  },
+  "boss_bar/bar_runner_got_away_computer_t150.json": {
+   "sha256": "b08cd1bf77908f3c24aefe505bc05a0d496995d0be504c673e2420e03672bf6c",
+   "bytes": 12484
+  },
+  "boss_bar/bar_runner_got_away_ipad.json": {
+   "sha256": "2453f068442e5c473b92e30d2e29641034df6a645c67971dd1fcb9a916ed05d5",
+   "bytes": 12409
+  },
+  "boss_bar/bar_runner_got_away_ipad_t125.json": {
+   "sha256": "f404329733208fa45ccdb805335b952df305404ca01bddb01c205e25819e3f01",
+   "bytes": 12410
+  },
+  "boss_bar/bar_runner_got_away_ipad_t150.json": {
+   "sha256": "d864c1d64791e38fa3af67c19d8e8066d31f431ba02b7e12f1d40b6fad35f4fd",
+   "bytes": 12452
+  },
+  "boss_bar/bar_runner_got_away_upright_phone.json": {
+   "sha256": "b1f0ca7a57614cb99c3008cbeedab3d43329797ef3056b95b4b67490df5f4378",
+   "bytes": 10483
+  },
+  "boss_bar/bar_runner_got_away_upright_phone_t125.json": {
+   "sha256": "82eb439e6803e05b5ae295d32a742130811545f8bf7fb5b572787ffb356cf642",
+   "bytes": 10484
+  },
+  "boss_bar/bar_runner_got_away_upright_phone_t150.json": {
+   "sha256": "04d369929a472c6b5d72e9422dae929534d581a417823f0a3b061f167153af92",
+   "bytes": 10687
+  },
+  "boss_bar/bar_runner_got_away_sideways_phone.json": {
+   "sha256": "7df6da44c2eaf28055d6674d4af672c13e9f852a6095a9e167f7ee187854c25c",
+   "bytes": 12393
+  },
+  "boss_bar/bar_runner_got_away_sideways_phone_t125.json": {
+   "sha256": "001a0ff2b7b2bac7aa3c0ba823ccc735ce7a1b31611b003f627daf6cf34bcc60",
+   "bytes": 12598
+  },
+  "boss_bar/bar_runner_got_away_sideways_phone_t150.json": {
+   "sha256": "960b87588a3b5fa8e1a7e5b78ffaf984eeb69a932b413bdf018ac30ab9fc13ce",
+   "bytes": 12437
+  },
   "boss_bar/bar_runner_paused_computer.json": {
    "sha256": "26ed051b2b0d248d7348718d4a85f2c26fd0b29c1bf3e5c7dd4b15f4cefdd550",
    "bytes": 13969
