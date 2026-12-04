@@ -280,6 +280,15 @@ export interface LandRule {
   /** The rule's name, as its hazards carry it in `attack` and `own.rule`. */
   rule: string;
   /**
+   * The name of an entry of a carrier's own bag (`e.ai`) that the rule keeps there and that an elite
+   * withdrawn at a boss's warning takes with it (ENEMIES-bosses.md l.71: the elites return "each keeping its
+   * own health and attack timers"; the lead's O548). Where the body carries the entry as it is withdrawn,
+   * the module writes it into the bag's `note` (`{ [keep]: entry }`), the director keeps the note beside
+   * the timers and hands it back, and the module puts the entry back under its own name, the note gone,
+   * before any rule or hand thinks of the body that returned. A body without the entry leaves with no note.
+   */
+  keep?: string;
+  /**
    * A body's authored attack ended, once for each completed sequence (of a linked pair the last completed
    * movement alone; never a cancelled one, never a shot that went with its shooter, never a Dead Fuse).
    * Every body of the module is passed: the rule answers for its own carriers.

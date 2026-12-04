@@ -74,7 +74,7 @@ describe('a carrier withdrawn at a boss\'s warning keeps the entry its rule name
 
   it('a body that leaves another way writes no note', () => {
     withRule();
-    for (const how of ['silent', 'clearedOnScreen', 'clearedOffScreen'] as const) {
+    for (const how of ['silent', 'clearedOnScreen', 'faded'] as const) {
       const bed = makeBed();
       const e = far(bed);
       e.ai[KEY] = NOTE;

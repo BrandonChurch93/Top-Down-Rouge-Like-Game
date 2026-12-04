@@ -26,7 +26,7 @@ import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { cardBox, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
-import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTick } from './rules';
+import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { classOrNone, marked } from './reads';
 import { onPost, outward, postOf } from './post';
@@ -1884,6 +1884,8 @@ export const enemies: EnemiesModule = {
         if (h.phase === 'tell' && tick >= h.liveAt) h.phase = 'live';
         if (h.phase !== 'spent' && tick >= h.endAt) h.phase = 'spent';
       }
+      // A body that returned takes up what a land rule kept on it (LandRule.keep), before any rule or hand thinks.
+      for (const e of state.enemies) if (e.ai['note'] !== undefined) rulesTakeUp(e);
       // What lives apart from a body (a shot in flight, a pool, a brood that rises), before any body thinks.
       const host = hostOf(state, ctx);
       for (const { hand } of HANDS) hand.tick?.(state, ctx, host);
@@ -2153,7 +2155,10 @@ export const enemies: EnemiesModule = {
     // An elite withdrawn keeps its attack timers (ENEMIES-bosses.md l.71): what is left of each cooldown stays
     // in its bag for the one who holds it; an attack under way is dropped.
     if (how === 'withdrawn') aiOf(e).left = aiOf(e).cds.map((c) => Math.max(0, c - state.clock.tick));
+    // And what a land rule keeps on its carrier (LandRule.keep), read before the body lets go of anything.
+    const note = how === 'withdrawn' ? rulesKeep(e) : null;
     leave(state, ctx, e);
+    if (note !== null) e.ai['note'] = note;
     // The second hand keeps its timers in its own bag and writes what is left of each as it lets the body go.
     if (how === 'withdrawn' && elites.plays(e)) aiOf(e).left = eliteBagOf(e, 0).left.slice();
     // Ruling O14: at a boss warning a body on screen leaves its gems and coins where it fell, with no credit

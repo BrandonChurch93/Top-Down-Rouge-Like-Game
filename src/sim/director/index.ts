@@ -1504,6 +1504,9 @@ export const director: DirectorModule = {
         // A stand-in (SpawnRequest holds no timers): the timers the body left with are handed back in its own
         // bag, as the enemies wrote them; the director does not read them.
         if (kept && kept.left !== undefined) e.ai['left'] = kept.left;
+        // And the note a land rule kept on its carrier (the enemies' LandRule.keep), where there is one.
+        const note = kept?.['note'];
+        if (note !== undefined) e.ai['note'] = note;
         own.elites.push({ id: e.id, slot: held.slot });
         own.returnAt = tick + ctx.ticks(data.number('elite_return_gap_s'));
         ctx.emit({ type: 'eliteReturned', id: e.id, body: e.body, hp: e.hp });
@@ -1546,7 +1549,11 @@ export const director: DirectorModule = {
       const ry = e.pos.y - state.view.y;
       ctx.modules.enemies.remove(state, ctx, e.id, 'withdrawn');
       // The enemies leave the timers of a withdrawn body in its own bag (`left`): kept as they are.
-      own.kept.push({ left: e.ai['left'], rx, ry });
+      const kept: Kept = { left: e.ai['left'], rx, ry };
+      // The note of a land rule's (the enemies' own word, `note` in the bag): kept as it is, where there is one.
+      const note = e.ai['note'];
+      if (note !== undefined) kept['note'] = note;
+      own.kept.push(kept);
     }
     own.elites = [];
     dropPending(state);
