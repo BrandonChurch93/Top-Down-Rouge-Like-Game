@@ -240,6 +240,23 @@ function routeOpen(state: State, ctx: Ctx, h: Hazard): boolean {
  * on with it. Spent on the tick it would have stood from, so that no later asking reads a solid that never
  * stood (contract 3B).
  */
+/**
+ * A ridge, and nothing else that carries the rule's name: a rest of a site and a claim are named to the rule
+ * too (`own.rest`, `own.claim`; LandRule.spent) and hold no crest.
+ */
+const isRidge = (h: Hazard): boolean => h.own['hand'] === RIDGE && h.own['rest'] !== true && h.own['claim'] !== true;
+
+/**
+ * The crest of a spent ridge is lowered, once: before the ridge's own end only, for at that end the field
+ * takes the barrier off itself (l.565) and nothing is left to lower.
+ */
+function lowerCrest(state: State, ctx: Ctx, h: Hazard): void {
+  const solid = h.own['solid'];
+  if (typeof solid !== 'number') return;
+  if (state.clock.tick < h.endAt) ctx.modules.field.lower?.(state, ctx, solid);
+  delete h.own['solid'];
+}
+
 function crumble(state: State, h: Hazard): void {
   h.phase = 'spent';
   for (const rest of state.hazards) if (rest.own['rest'] === true && rest.own['rule'] === RIDGE_RULE && rest.own['of'] === h.id) rest.phase = 'spent';
@@ -315,7 +332,9 @@ export const ridges: LandRule = {
    * "At solid expiry collision drops immediately" (l.565): the field takes the barrier off in the clean-up
    * of the tick of its `until`, the hazard's end. The knight moves before the enemies in a tick, so he meets
    * the crest from the tick after its raise to that tick: the solid's time in ticks.
-   * A ridge that another hand spent before its time is lowered with it.
+   * A ridge that is spent before its time is lowered with it: here, in the enemies' step, when it was spent
+   * before or in it (a crumble's crest is off the ground before the boss's step of that tick), and in
+   * `spent`, below, when another hand spent it after this step.
    * On an arena's boundary and at a stage's end (l.517; atBoundary) every ridge, pending or live, crumbles
    * on that tick and its crest is lowered on it; the rest of its site goes with it, as with any crumble (no
    * carrier stands to use the site, and a site that rested through a fight would outlast the ridge it was
@@ -325,15 +344,9 @@ export const ridges: LandRule = {
     const tick = state.clock.tick;
     if (atBoundary(state)) for (const h of state.hazards) if (h.own['hand'] === RIDGE && h.phase !== 'spent') crumble(state, h);
     for (const h of state.hazards) {
-      if (h.own['hand'] !== RIDGE) continue;
+      if (!isRidge(h)) continue;
+      if (h.phase === 'spent') { lowerCrest(state, ctx, h); continue; }
       const solid = h.own['solid'];
-      if (h.phase === 'spent') {
-        if (typeof solid === 'number' && tick < h.endAt) {
-          ctx.modules.field.lower?.(state, ctx, solid);
-          delete h.own['solid'];
-        }
-        continue;
-      }
       if (solid !== undefined || tick < h.liveAt) continue;
       const shape = ridgeSolid(h);
       const id = !overlapped(state, ctx, shape) && routeRound(state, ctx, ridgeOf(h)) && routeOpen(state, ctx, h)
@@ -342,5 +355,18 @@ export const ridges: LandRule = {
       if (id === undefined) crumble(state, h);
       else h.own['solid'] = id;
     }
+  },
+
+  /**
+   * A ridge that is spent leaves the list at this tick's end (LandRule.spent, called in the module's
+   * clean-up for each spent hazard of the rule, whoever spent it): the crest that stands for it is lowered
+   * on that tick, so that no barrier stands on with no ridge. The rule's own tick saw only a ridge spent
+   * before the enemies' step; one spent after it (another module's step of the same tick) left the list in
+   * that tick's clean-up and its crest stood to its `until` (O771). At the ridge's own end the field takes
+   * the barrier off itself ("At solid expiry collision drops immediately", l.565): nothing is lowered then.
+   * A rest of a site carries the rule's name too (`own.rest`) and holds no crest: it is passed by.
+   */
+  spent(state: State, ctx: Ctx, _host: Host, h: Hazard): void {
+    if (isRidge(h)) lowerCrest(state, ctx, h);
   },
 };
