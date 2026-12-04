@@ -2,7 +2,7 @@
 
 ## Dec 4, 2026, THE OGRE'S ENTRY AND THE THREE HITS IN THE IPAD AND THE TWO PHONES, MADE AGAIN (the map's row O392; branch agent/world-giants)
 
-Start: 2:32 AM MT of Dec 3. Written at 1:47 PM MT of Dec 4 (2,115 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+Start: 2:32 AM MT of Dec 3. Written at 1:46 PM MT of Dec 4 (2,114 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
 ### Why
 
