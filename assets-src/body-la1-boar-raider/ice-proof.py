@@ -37,7 +37,7 @@ BODIES = ['boar-raider', 'gargoyle-hound', 'boar-raider-elite', 'gargoyle-hound-
 # the page's own framing of a level cut, in L
 FRAME_W, FRAME_H, LIFT = 6.0, 4.0, 0.5
 ZOOM_LEVEL, ZOOM_STRIP = 3, 4
-ZOOM_RING = 3   # the ring's sheet at 400 percent ran over 3 MB under its legend
+ZOOM_RING = 3   # the ring's sheet at 400 percent ran over 3 MB under its legend: the 100 percent strip, each pixel 3 by 3
 DARK = (20, 20, 20)
 # the cut of the approved Frost attack that holds its frost: shares of the picture (left, top, right, bottom)
 FROST = (0.47, 0.06, 0.86, 0.80)
@@ -82,6 +82,11 @@ def cut(still, zoom=1):
 
 def strip(window, body, what, zoom):
     return Image.open(os.path.join(OUT, f'strip-{window}-{body}-{what}-{zoom}x.png')).convert('RGB')
+
+
+def zoomed(im, k):
+    """The strip itself, each pixel k by k (nearest pixel): the page writes its own zooms at 1 and 4 only."""
+    return im.resize((im.width * k, im.height * k), Image.NEAREST)
 
 
 def main():
@@ -134,7 +139,7 @@ def main():
     rows = []
     for w in WINDOWS:
         ones = [strip(w, b, f'ring-{how}', 1) for b in BODIES[2:] for how in ('letter', 'ruled')]
-        rows.append(row_of([*ones, *[strip(w, BODIES[2], f'ring-{how}', ZOOM_RING) for how in ('letter', 'ruled')]]))
+        rows.append(row_of([*ones, *[zoomed(strip(w, BODIES[2], f'ring-{how}', 1), ZOOM_RING) for how in ('letter', 'ruled')]]))
     lp.save(sheet_of(rows), f"Veteran ring by the screen in the four windows, each elite by the letter of LR202 then as ruled, the Boar Raider elite again at {ZOOM_RING}00 percent", legend=[
         "ROWS, top to bottom: " + ', '.join(lp.S.WINDOWS[w] for w in WINDOWS) + ", each at 100 percent of its window, the body alone on the dev page's flat ground.",
         f"COLUMNS, left to right: Boar Raider elite as a veteran with its ring by the letter of LR202 (the ring's width by the screen's width); the same as ruled (a phone held sideways is the upright phone's screen); Gargoyle Hound elite by the letter; as ruled; then the Boar Raider elite's two again at {ZOOM_RING}00 percent, nearest pixel.",
