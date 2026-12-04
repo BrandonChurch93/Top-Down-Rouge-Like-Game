@@ -2,6 +2,218 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O742, the evolved Iron Snares further: levels 2, 4, 7 of lands 2 to 8 (Dec 4, 2026)
+
+Written at 03:52 MT (24-hour clock, read at the writing). By the lead's yes of 3:21 AM MT ("carry on; say with it which ride and seed each number is from"). A measure for the manager; no rule moved, nothing tuned; this commit holds the report alone. The code under it is e4bf4f72 (the hand-in for t38).
+
+A FAULT OF MY OWN: my line to the lead stamped "3:21 AM MT" was typed; the clock read 03:20 just before and just after it.
+
+Which ride and seed each number is from: every number of this section and of the section below it (7 (f)) is from rides of the rider `all`, seeds 0, 1, 2 and 3 (the riders' own first four), one ride a seed a level, the knight holding `iron_snares` evolved at `rank_cap` from the first tick (my stand-in start, as before). A row of a table by level pools the four seeds' fights of that boss on that level; the two tables "by seed" at the foot give each fight alone, seed by seed, for both sections. No number is from the rider `none`, from a base form, or from another seed.
+
+What was run (MEASURED, 3:20 AM to 3:52 AM MT, on the tree of c015b474 = the code of e4bf4f72 on the landed main 43ae4af6; the scratch ride file its one untracked file, removed after, `git status --short` empty): `MAW_LEVEL=<level> MAW_RIDERS=all MAW_FORM=evolved MAW_SEEDS=0,1,2,3 MAW_OUT=<file> npx vitest run tests/sim/weapons/zz_maw.test.ts`, once a level, for levels 2, 4 and 7 of lands 2 to 8: 21 levels, 84 of 84 tests passed (every ride to its end without a throw), three abreast; no whole run stood beside them.
+
+How the 84 rides ended: 78 cleared, 6 ended in death: all four of LA7.7 (at 256 s, 244 s, 235 s, 372 s, seeds 0 to 3) and two of LA8.7 (seed 1 at 724 s, seed 3 at 493 s). With my start, so no number of the riders' table; said because it was seen. One ride (LA5.2, seed 2) fused the Snares away before its second boss: that fight is left out. 214 fights are counted.
+
+Pooled:
+
+| Fights | Count | With no Snare damage | Snares of all damage | Share | Snares a second on the boss | Seconds a fight | Jaws sprung | Touching a waiting jaw | Nearer than every jaw | Farther |
+|---|---|---|---|---|---|---|---|---|---|---|
+| these 21 levels | 214 | 11 | 139919 of 1137523 | 12.3% | 27.4 | 23.9 | 1492 | 3.7% | 15.8% | 80.5% |
+| these 21: the first fight of a level | 84 | 0 | 60186 of 284192 | 21.2% | 32.9 | 21.8 | 657 | 4.2% | 18.6% | 77.2% |
+| these 21: later fights | 130 | 11 | 79733 of 853331 | 9.3% | 24.3 | 25.2 | 835 | 3.4% | 14.2% | 82.3% |
+| all 43 levels of this section and 7 (f) | 434 | 15 | 318637 of 2992655 | 10.6% | 27.3 | 26.9 | 3206 | 4.0% | 17.2% | 78.7% |
+
+Over the whole ride (the 83 rides of these 21 levels that held the Maw at the end): 9,880,304 of 33,459,494 damage, 29.5%.
+
+What it says:
+- The same size again: 27.4 a second on a boss over these 21 levels (22 levels of 7 (f): 27.2; LA1.1: 25 to 28).
+- One fight the Maw does not meet: the second boss of a seventh level. The Gold Thief on a Sand Strider (LA4.7), the Draugr Sled Robber (LA5.7) and the Ashen Tithe Rider (LA6.7) hold 7 of the 11 fights with no Snare damage (LA4.7 seeds 0, 1, 3; LA5.7 seeds 0, 1, 3; LA6.7 seed 0): 3.5, 9.0 and 6.0 a second pooled, and the body is farther than every jaw 96.5%, 92.0% and 95.4% of its fight. In those fights it takes little from any weapon (LA4.7: 971, 1054, 7177 and 323 by all; LA5.7 seed 3: 0 by all) and its last stage is `gone`: it reads as a runner that leaves. STATED from the numbers; I did not read its card. On LA4.2 the same Gold Thief is fought as any boss (20.9 a second, 16.7%, no fight with none). The Fox Plunder Rider of land 1 read the same way in 7 (f) (9.4 and 11.2 a second). A body that flees the knight does not cross jaws laid round him; the plan's check row is for a boss "in reach". Whether that is wanted is the manager's; nothing is changed.
+- The other 4 fights with none, one each: the Drowned Bell Captain (LA3.4, seed 2), the Sand Khan of the Jackals (LA4.4, seed 1), the Mammoth Bull (LA5.2, seed 1), the Twin Forge Wardens (LA6.4, seed 1).
+- Highest: the Death's-Head Moth of LA7.4 (57.1 a second), the Giant Marsh Leech of LA3.2 (49.6), the Crag Wyvern Matriarch of LA5.4 (49.1).
+
+By level and boss (pooled over seeds 0 to 3; in brackets the median and the least to the most of the four fights):
+
+| Level | Boss | Fights | With no Snare damage | Snares of all damage | Share | Snares a second on the boss | Seconds a fight | Jaws sprung | Touching a waiting jaw | Nearer than every jaw | Farther |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| LA2.2 | giant_briar_thrall | 4 | 0 | 935 of 8112 | 11.5% (12.5; 5.9 to 15.3) | 25.8 (27.2; 11.9 to 43.7) | 9.1 | 17 | 3.9% | 26.4% | 69.7% |
+| LA2.2 | hollow_sentinel | 4 | 0 | 1550 of 20532 | 7.5% (6.6; 4.6 to 12.4) | 27.2 (24.0; 18.2 to 43.3) | 14.2 | 12 | 2.6% | 18.3% | 78.9% |
+| LA2.4 | giant_barkskin_treant | 4 | 0 | 1825 of 8949 | 20.4% (23.6; 6.8 to 27.8) | 35.0 (36.1; 15.8 to 49.3) | 13.0 | 14 | 5.2% | 35.3% | 59.5% |
+| LA2.4 | hollowmoon_owl | 4 | 0 | 2945 of 16789 | 17.5% (13.5; 7.7 to 35.4) | 46.9 (36.8; 18.3 to 104.3) | 15.7 | 28 | 6.1% | 18.6% | 75.5% |
+| LA2.4 | briar_huntmistress | 4 | 0 | 1948 of 23550 | 8.3% (8.1; 6.0 to 10.9) | 27.2 (28.1; 19.7 to 36.1) | 17.9 | 16 | 3.8% | 8.4% | 87.8% |
+| LA2.7 | hollow_sentinel | 4 | 0 | 2568 of 12872 | 20.0% (14.2; 11.6 to 39.8) | 30.3 (22.7; 18.4 to 55.9) | 21.2 | 24 | 3.7% | 16.2% | 80.0% |
+| LA2.7 | reliquary_hart | 4 | 0 | 2936 of 23070 | 12.7% (9.7; 6.3 to 24.1) | 21.5 (17.9; 9.4 to 38.2) | 34.1 | 25 | 2.1% | 15.8% | 82.2% |
+| LA2.7 | hollowmoon_owl | 4 | 0 | 3408 of 33788 | 10.1% (10.7; 4.7 to 14.3) | 34.1 (36.0; 16.2 to 47.4) | 25.0 | 43 | 6.5% | 17.6% | 76.1% |
+| LA3.2 | giant_marsh_leech | 4 | 0 | 1805 of 8800 | 20.5% (19.7; 15.5 to 27.1) | 49.6 (44.3; 39.7 to 72.8) | 9.1 | 17 | 3.0% | 17.9% | 79.4% |
+| LA3.2 | bloodfen_mosquito_queen | 4 | 0 | 1978 of 22198 | 8.9% (7.8; 6.5 to 13.5) | 27.7 (24.2; 19.4 to 45.8) | 17.8 | 25 | 4.1% | 13.6% | 82.2% |
+| LA3.4 | giant_mire_troll | 4 | 0 | 1849 of 9753 | 19.0% (20.1; 12.5 to 23.1) | 33.1 (35.2; 24.6 to 36.2) | 14.0 | 16 | 4.8% | 14.7% | 80.6% |
+| LA3.4 | drowned_bell_captain | 4 | 1 | 1005 of 18356 | 5.5% (5.6; 0.0 to 10.7) | 12.5 (14.4; 0.0 to 28.3) | 20.1 | 22 | 2.4% | 20.0% | 77.4% |
+| LA3.4 | marsh_gas_ferryman | 4 | 0 | 2110 of 23772 | 8.9% (8.4; 7.2 to 11.3) | 26.9 (25.0; 20.3 to 42.4) | 19.6 | 16 | 5.4% | 6.1% | 88.4% |
+| LA3.7 | bloodfen_mosquito_queen | 4 | 0 | 4450 of 14092 | 31.6% (33.4; 18.3 to 41.2) | 45.4 (44.3; 33.0 to 62.5) | 24.5 | 49 | 5.2% | 14.8% | 79.9% |
+| LA3.7 | toadback_smuggler | 4 | 0 | 2328 of 25575 | 9.1% (8.8; 5.9 to 12.9) | 17.6 (16.3; 11.7 to 26.9) | 33.0 | 17 | 1.6% | 18.3% | 80.0% |
+| LA3.7 | drowned_colossus | 4 | 0 | 3385 of 36850 | 9.2% (9.9; 4.7 to 12.1) | 38.4 (41.3; 23.5 to 47.0) | 22.1 | 24 | 2.0% | 18.5% | 79.6% |
+| LA4.2 | gold_thief_on_a_sand_strider | 4 | 0 | 1985 of 11864 | 16.7% (17.1; 11.3 to 21.4) | 20.9 (21.3; 14.9 to 27.1) | 23.7 | 21 | 4.1% | 14.2% | 81.6% |
+| LA4.2 | giant_sand_skitterer | 4 | 0 | 1083 of 19220 | 5.6% (5.5; 3.0 to 8.6) | 21.9 (21.5; 13.3 to 35.0) | 12.4 | 14 | 3.0% | 32.6% | 64.6% |
+| LA4.4 | giant_sandstone_golem | 4 | 0 | 1655 of 10596 | 15.6% (14.5; 12.9 to 20.6) | 23.6 (22.3; 16.9 to 36.6) | 17.5 | 14 | 2.1% | 24.0% | 73.9% |
+| LA4.4 | sand_khan_of_the_jackals | 4 | 1 | 1461 of 19864 | 7.4% (7.1; 0.0 to 15.2) | 18.8 (19.2; 0.0 to 42.4) | 19.4 | 22 | 1.2% | 13.1% | 85.7% |
+| LA4.4 | giant_dune_scorpion | 4 | 0 | 1352 of 27812 | 4.9% (4.3; 3.3 to 7.6) | 20.9 (18.3; 13.7 to 34.4) | 16.2 | 11 | 1.7% | 19.3% | 78.8% |
+| LA4.7 | great_roc | 4 | 0 | 5293 of 19136 | 27.7% (28.6; 18.4 to 35.1) | 45.6 (46.9; 34.5 to 53.4) | 29.0 | 64 | 4.7% | 28.3% | 67.1% |
+| LA4.7 | gold_thief_on_a_sand_strider | 4 | 3 | 468 of 9525 | 4.9% (0.0; 0.0 to 6.5) | 3.5 (0.0; 0.0 to 13.6) | 33.6 | 4 | 1.0% | 2.5% | 96.5% |
+| LA4.7 | jackal_sun_archer | 4 | 0 | 2827 of 40188 | 7.0% (7.8; 2.5 to 10.0) | 27.3 (26.5; 10.0 to 51.6) | 25.9 | 20 | 3.3% | 10.9% | 85.8% |
+| LA5.2 | giant_snow_stalker | 4 | 0 | 1504 of 10184 | 14.8% (14.3; 10.8 to 19.7) | 30.4 (26.8; 23.7 to 47.4) | 12.4 | 13 | 2.6% | 27.7% | 69.4% |
+| LA5.2 | mammoth_bull | 3 | 1 | 929 of 19332 | 4.8% (3.7; 0.0 to 10.7) | 13.3 (8.7; 0.0 to 34.9) | 23.4 | 12 | 3.0% | 11.1% | 85.9% |
+| LA5.4 | giant_glacial_ram | 4 | 0 | 2854 of 11366 | 25.1% (29.4; 8.4 to 33.1) | 45.2 (52.4; 15.4 to 64.1) | 15.8 | 24 | 6.7% | 23.0% | 70.4% |
+| LA5.4 | crag_wyvern_matriarch | 4 | 0 | 3386 of 21372 | 15.8% (15.1; 11.3 to 21.8) | 49.1 (44.9; 31.1 to 85.8) | 17.3 | 35 | 2.9% | 21.3% | 75.9% |
+| LA5.4 | frostbow_draugr | 4 | 0 | 1939 of 29884 | 6.5% (7.5; 2.0 to 8.9) | 22.9 (26.3; 8.1 to 28.1) | 21.2 | 15 | 3.8% | 12.6% | 83.4% |
+| LA5.7 | frostbow_draugr | 4 | 0 | 3584 of 20664 | 17.3% (17.5; 9.6 to 24.8) | 20.1 (19.4; 12.0 to 30.7) | 44.5 | 29 | 3.5% | 4.6% | 91.8% |
+| LA5.7 | draugr_sled_robber | 4 | 3 | 1294 of 9963 | 13.0% (0.0; 0.0 to 19.8) | 9.0 (0.0; 0.0 to 33.0) | 35.8 | 12 | 1.0% | 6.9% | 92.0% |
+| LA5.7 | mammoth_bull | 4 | 0 | 2712 of 43392 | 6.3% (7.3; 1.2 to 9.2) | 17.6 (20.5; 3.3 to 27.0) | 38.5 | 32 | 3.1% | 21.7% | 75.1% |
+| LA6.2 | giant_ash_thrall | 4 | 0 | 1827 of 10872 | 16.8% (16.7; 11.0 to 22.8) | 35.9 (36.6; 23.6 to 51.1) | 12.7 | 18 | 3.7% | 24.2% | 72.1% |
+| LA6.2 | ruin_arbalester | 4 | 0 | 1620 of 27468 | 5.9% (4.6; 1.5 to 12.8) | 12.6 (16.8; 1.4 to 42.2) | 32.2 | 15 | 2.0% | 3.7% | 94.3% |
+| LA6.4 | giant_iron_juggernaut | 4 | 0 | 2610 of 12170 | 21.4% (18.8; 15.8 to 32.4) | 40.5 (40.1; 28.2 to 52.3) | 16.1 | 29 | 5.1% | 11.2% | 83.7% |
+| LA6.4 | ember_wyrm | 4 | 0 | 3238 of 22884 | 14.1% (14.5; 9.0 to 18.7) | 46.9 (46.4; 27.0 to 74.9) | 17.3 | 33 | 6.7% | 17.2% | 76.3% |
+| LA6.4 | twin_forge_wardens | 4 | 1 | 1893 of 29152 | 6.5% (8.0; 0.0 to 10.2) | 24.3 (30.9; 0.0 to 44.0) | 19.5 | 14 | 4.6% | 12.3% | 82.8% |
+| LA6.7 | twin_forge_wardens | 4 | 0 | 5159 of 19824 | 26.0% (25.8; 21.8 to 31.1) | 32.4 (35.3; 24.2 to 38.4) | 39.8 | 53 | 4.2% | 17.0% | 78.7% |
+| LA6.7 | ashen_tithe_rider | 4 | 1 | 809 of 10249 | 7.9% (7.3; 0.0 to 33.3) | 6.0 (5.8; 0.0 to 12.0) | 33.5 | 7 | 0.5% | 4.1% | 95.4% |
+| LA6.7 | basalt_behemoth | 4 | 0 | 3759 of 46592 | 8.1% (6.5; 3.8 to 15.5) | 28.8 (28.1; 17.1 to 35.2) | 32.6 | 34 | 2.1% | 14.0% | 83.8% |
+| LA7.2 | giant_gloam_hound | 4 | 0 | 2073 of 11528 | 18.0% (18.5; 9.8 to 25.3) | 42.9 (51.4; 18.8 to 57.6) | 12.1 | 17 | 6.2% | 15.7% | 78.1% |
+| LA7.2 | briar_boggart | 4 | 0 | 1945 of 29272 | 6.6% (7.6; 2.7 to 8.6) | 26.2 (25.8; 15.9 to 35.9) | 18.5 | 14 | 2.0% | 38.2% | 59.9% |
+| LA7.4 | giant_blackthorn_knight | 4 | 0 | 1589 of 13008 | 12.2% (11.1; 7.4 to 19.2) | 22.6 (22.0; 14.2 to 32.1) | 17.6 | 12 | 3.7% | 20.7% | 75.5% |
+| LA7.4 | hollow_herald | 4 | 0 | 2838 of 24392 | 11.6% (13.3; 2.0 to 18.0) | 20.0 (26.8; 2.8 to 41.4) | 35.4 | 60 | 3.5% | 19.1% | 77.4% |
+| LA7.4 | deaths_head_moth | 4 | 0 | 5326 of 34148 | 15.6% (16.2; 10.6 to 19.3) | 57.1 (58.0; 46.8 to 64.1) | 23.3 | 48 | 7.2% | 17.9% | 74.6% |
+| LA7.7 | deaths_head_moth | 4 | 0 | 5897 of 19134 | 30.8% (30.5; 25.3 to 38.9) | 41.6 (40.2; 32.2 to 53.8) | 35.4 | 74 | 5.1% | 23.6% | 71.3% |
+| LA8.2 | giant_dawn_lancer | 4 | 0 | 2281 of 12220 | 18.7% (19.1; 10.0 to 26.4) | 41.5 (38.4; 23.1 to 71.0) | 13.7 | 23 | 2.9% | 15.1% | 82.0% |
+| LA8.2 | arbiter_of_rays | 4 | 0 | 2784 of 31020 | 9.0% (9.2; 5.1 to 12.4) | 25.9 (23.9; 19.8 to 35.4) | 26.8 | 20 | 3.9% | 10.4% | 85.8% |
+| LA8.4 | giant_marble_acolyte | 4 | 0 | 2980 of 13812 | 21.6% (22.2; 12.9 to 29.1) | 33.9 (34.1; 26.3 to 39.8) | 22.0 | 46 | 3.9% | 23.5% | 72.6% |
+| LA8.4 | smoke_chain_bearer | 4 | 0 | 2009 of 24307 | 8.3% (7.3; 2.3 to 17.1) | 18.4 (15.5; 5.3 to 37.6) | 27.3 | 24 | 3.8% | 4.0% | 91.9% |
+| LA8.4 | hierarch_of_the_host | 4 | 0 | 3840 of 36232 | 10.6% (9.3; 3.3 to 20.4) | 30.0 (29.2; 13.3 to 40.0) | 32.0 | 56 | 4.9% | 9.5% | 85.5% |
+| LA8.7 | hierarch_of_the_host | 4 | 0 | 5463 of 25236 | 21.6% (22.9; 15.3 to 25.6) | 25.0 (24.8; 18.6 to 32.7) | 54.6 | 83 | 4.3% | 17.7% | 78.1% |
+| LA8.7 | treasury_chariot | 4 | 0 | 2789 of 18081 | 15.4% (11.9; 5.1 to 18.7) | 23.4 (18.2; 2.5 to 45.9) | 29.8 | 24 | 1.9% | 19.0% | 79.0% |
+| LA8.7 | seraph_of_the_long_watch | 3 | 0 | 5839 of 34502 | 16.9% (17.0; 16.2 to 18.0) | 42.1 (42.3; 38.7 to 48.5) | 46.2 | 81 | 11.1% | 18.8% | 70.1% |
+
+By seed, these 21 levels (rider `all`; a cell: the Snares' damage of all damage on the boss, and the fight's length):
+
+| Level | Boss | Seed by seed |
+|---|---|---|
+| LA2.2 | giant_briar_thrall | seed 0: 258 of 2028 in 11.3 s; seed 1: 310 of 2028 in 7.1 s; seed 2: 247 of 2028 in 7.8 s; seed 3: 120 of 2028 in 10.1 s |
+| LA2.2 | hollow_sentinel | seed 0: 359 of 5133 in 12.7 s; seed 1: 238 of 5133 in 12.1 s; seed 2: 637 of 5133 in 14.7 s; seed 3: 316 of 5133 in 17.4 s |
+| LA2.4 | giant_barkskin_treant | seed 0: 545 of 2246 in 15.5 s; seed 1: 152 of 2246 in 9.6 s; seed 2: 615 of 2211 in 16.6 s; seed 3: 513 of 2246 in 10.4 s |
+| LA2.4 | hollowmoon_owl | seed 0: 357 of 4212 in 15.6 s; seed 1: 772 of 4153 in 15.2 s; seed 2: 1492 of 4212 in 14.3 s; seed 3: 324 of 4212 in 17.7 s |
+| LA2.4 | briar_huntmistress | seed 0: 354 of 5897 in 17.0 s; seed 1: 440 of 5897 in 22.3 s; seed 2: 512 of 5859 in 14.2 s; seed 3: 642 of 5897 in 18.1 s |
+| LA2.7 | hollow_sentinel | seed 0: 496 of 3218 in 26.9 s; seed 1: 419 of 3218 in 17.8 s; seed 2: 1280 of 3218 in 22.9 s; seed 3: 373 of 3218 in 17.1 s |
+| LA2.7 | reliquary_hart | seed 0: 489 of 6033 in 28.9 s; seed 1: 678 of 5998 in 36.0 s; seed 2: 317 of 5006 in 33.6 s; seed 3: 1452 of 6033 in 38.0 s |
+| LA2.7 | hollowmoon_owl | seed 0: 956 of 8447 in 25.4 s; seed 1: 1205 of 8447 in 25.4 s; seed 2: 850 of 8447 in 24.7 s; seed 3: 397 of 8447 in 24.5 s |
+| LA3.2 | giant_marsh_leech | seed 0: 456 of 2200 in 10.5 s; seed 1: 597 of 2200 in 8.2 s; seed 2: 411 of 2200 in 9.1 s; seed 3: 341 of 2200 in 8.6 s |
+| LA3.2 | bloodfen_mosquito_queen | seed 0: 458 of 5570 in 16.8 s; seed 1: 358 of 5526 in 18.5 s; seed 2: 746 of 5532 in 16.3 s; seed 3: 416 of 5570 in 19.7 s |
+| LA3.4 | giant_mire_troll | seed 0: 558 of 2412 in 15.4 s; seed 1: 305 of 2447 in 12.4 s; seed 2: 561 of 2447 in 15.9 s; seed 3: 425 of 2447 in 12.1 s |
+| LA3.4 | drowned_bell_captain | seed 0: 489 of 4589 in 17.3 s; seed 1: 279 of 4589 in 17.0 s; seed 2: 0 of 4589 in 26.7 s; seed 3: 237 of 4589 in 19.2 s |
+| LA3.4 | marsh_gas_ferryman | seed 0: 449 of 5654 in 17.0 s; seed 1: 683 of 6039 in 16.1 s; seed 2: 573 of 6425 in 28.2 s; seed 3: 405 of 5654 in 17.1 s |
+| LA3.7 | bloodfen_mosquito_queen | seed 0: 1207 of 3523 in 26.9 s; seed 1: 1144 of 3523 in 18.3 s; seed 2: 1453 of 3523 in 33.3 s; seed 3: 646 of 3523 in 19.6 s |
+| LA3.7 | toadback_smuggler | seed 0: 392 of 6605 in 33.6 s; seed 1: 851 of 6605 in 31.6 s; seed 2: 495 of 5760 in 35.0 s; seed 3: 590 of 6605 in 32.0 s |
+| LA3.7 | drowned_colossus | seed 0: 901 of 9208 in 19.8 s; seed 1: 935 of 9247 in 19.9 s; seed 2: 1117 of 9247 in 30.1 s; seed 3: 432 of 9148 in 18.4 s |
+| LA4.2 | gold_thief_on_a_sand_strider | seed 0: 336 of 2966 in 22.6 s; seed 1: 634 of 2966 in 26.4 s; seed 2: 517 of 2966 in 19.1 s; seed 3: 498 of 2966 in 26.7 s |
+| LA4.2 | giant_sand_skitterer | seed 0: 413 of 4805 in 11.8 s; seed 1: 144 of 4805 in 9.2 s; seed 2: 290 of 4805 in 10.6 s; seed 3: 236 of 4805 in 17.8 s |
+| LA4.4 | giant_sandstone_golem | seed 0: 390 of 2649 in 18.0 s; seed 1: 545 of 2649 in 14.9 s; seed 2: 377 of 2649 in 22.3 s; seed 3: 343 of 2649 in 14.9 s |
+| LA4.4 | sand_khan_of_the_jackals | seed 0: 125 of 4966 in 24.1 s; seed 1: 0 of 4966 in 18.2 s; seed 2: 581 of 4966 in 17.5 s; seed 3: 755 of 4966 in 17.8 s |
+| LA4.4 | giant_dune_scorpion | seed 0: 281 of 6953 in 14.9 s; seed 1: 317 of 6953 in 17.8 s; seed 2: 526 of 6953 in 15.3 s; seed 3: 228 of 6953 in 16.7 s |
+| LA4.7 | great_roc | seed 0: 1681 of 4784 in 36.6 s; seed 1: 1322 of 4784 in 27.6 s; seed 2: 1410 of 4784 in 26.4 s; seed 3: 880 of 4784 in 25.5 s |
+| LA4.7 | gold_thief_on_a_sand_strider | seed 0: 0 of 971 in 32.2 s; seed 1: 0 of 1054 in 31.8 s; seed 2: 468 of 7177 in 34.5 s; seed 3: 0 of 323 in 35.8 s |
+| LA4.7 | jackal_sun_archer | seed 0: 622 of 10047 in 29.2 s; seed 1: 947 of 10047 in 29.8 s; seed 2: 1007 of 10047 in 19.5 s; seed 3: 251 of 10047 in 25.1 s |
+| LA5.2 | giant_snow_stalker | seed 0: 431 of 2546 in 16.3 s; seed 1: 296 of 2546 in 10.9 s; seed 2: 502 of 2546 in 10.6 s; seed 3: 275 of 2546 in 11.6 s |
+| LA5.2 | mammoth_bull | seed 0: 691 of 6444 in 19.8 s; seed 1: 0 of 6444 in 22.8 s; seed 2: left out (Snares fused away); seed 3: 238 of 6444 in 27.5 s |
+| LA5.4 | giant_glacial_ram | seed 0: 940 of 2850 in 20.6 s; seed 1: 734 of 2850 in 12.4 s; seed 2: 943 of 2850 in 14.7 s; seed 3: 237 of 2816 in 15.4 s |
+| LA5.4 | crag_wyvern_matriarch | seed 0: 652 of 5343 in 17.9 s; seed 1: 961 of 5343 in 18.0 s; seed 2: 1167 of 5343 in 13.6 s; seed 3: 606 of 5343 in 19.5 s |
+| LA5.4 | frostbow_draugr | seed 0: 590 of 7481 in 21.0 s; seed 1: 664 of 7441 in 24.4 s; seed 2: 148 of 7481 in 18.3 s; seed 3: 537 of 7481 in 21.1 s |
+| LA5.7 | frostbow_draugr | seed 0: 1280 of 5166 in 41.7 s; seed 1: 848 of 5166 in 39.8 s; seed 2: 959 of 5166 in 54.9 s; seed 3: 497 of 5166 in 41.5 s |
+| LA5.7 | draugr_sled_robber | seed 0: 0 of 2224 in 35.6 s; seed 1: 0 of 1189 in 33.4 s; seed 2: 1294 of 6550 in 39.2 s; seed 3: 0 of 0 in 34.8 s |
+| LA5.7 | mammoth_bull | seed 0: 877 of 10848 in 32.5 s; seed 1: 131 of 10848 in 39.2 s; seed 2: 1001 of 10848 in 46.0 s; seed 3: 703 of 10848 in 36.5 s |
+| LA6.2 | giant_ash_thrall | seed 0: 375 of 2718 in 15.9 s; seed 1: 621 of 2718 in 13.4 s; seed 2: 531 of 2718 in 10.4 s; seed 3: 300 of 2718 in 11.2 s |
+| LA6.2 | ruin_arbalester | seed 0: 458 of 6881 in 19.3 s; seed 1: 883 of 6881 in 20.9 s; seed 2: 179 of 6881 in 18.3 s; seed 3: 100 of 6825 in 70.3 s |
+| LA6.4 | giant_iron_juggernaut | seed 0: 989 of 3051 in 18.9 s; seed 1: 541 of 3051 in 13.7 s; seed 2: 482 of 3051 in 17.1 s; seed 3: 598 of 3017 in 14.7 s |
+| LA6.4 | ember_wyrm | seed 0: 824 of 5721 in 18.9 s; seed 1: 830 of 5721 in 16.9 s; seed 2: 1071 of 5721 in 14.3 s; seed 3: 513 of 5721 in 19.0 s |
+| LA6.4 | twin_forge_wardens | seed 0: 719 of 7528 in 21.2 s; seed 1: 0 of 7528 in 24.1 s; seed 2: 718 of 7048 in 16.3 s; seed 3: 456 of 7048 in 16.3 s |
+| LA6.7 | twin_forge_wardens | seed 0: 1396 of 4881 in 42.4 s; seed 1: 1063 of 4881 in 28.2 s; seed 2: 1194 of 5214 in 49.4 s; seed 3: 1506 of 4848 in 39.2 s |
+| LA6.7 | ashen_tithe_rider | seed 0: 0 of 915 in 31.9 s; seed 1: 433 of 7208 in 36.1 s; seed 2: 117 of 1348 in 34.7 s; seed 3: 259 of 778 in 31.2 s |
+| LA6.7 | basalt_behemoth | seed 0: 920 of 11648 in 27.1 s; seed 1: 442 of 11648 in 25.8 s; seed 2: 1807 of 11648 in 51.3 s; seed 3: 590 of 11648 in 26.4 s |
+| LA7.2 | giant_gloam_hound | seed 0: 731 of 2891 in 12.7 s; seed 1: 510 of 2891 in 10.1 s; seed 2: 550 of 2855 in 10.5 s; seed 3: 282 of 2891 in 15.0 s |
+| LA7.2 | briar_boggart | seed 0: 494 of 7318 in 17.6 s; seed 1: 200 of 7318 in 12.6 s; seed 2: 632 of 7318 in 17.6 s; seed 3: 619 of 7318 in 26.3 s |
+| LA7.4 | giant_blackthorn_knight | seed 0: 625 of 3252 in 21.4 s; seed 1: 468 of 3252 in 14.6 s; seed 2: 255 of 3252 in 17.9 s; seed 3: 241 of 3252 in 16.3 s |
+| LA7.4 | hollow_herald | seed 0: 873 of 6098 in 21.1 s; seed 1: 743 of 6098 in 22.2 s; seed 2: 122 of 6098 in 43.8 s; seed 3: 1100 of 6098 in 54.5 s |
+| LA7.4 | deaths_head_moth | seed 0: 1339 of 8537 in 23.2 s; seed 1: 1430 of 8537 in 22.3 s; seed 2: 907 of 8537 in 19.4 s; seed 3: 1650 of 8537 in 28.3 s |
+| LA7.7 | deaths_head_moth | seed 0: 2290 of 5889 in 42.6 s (ride ended in it); seed 1: 1225 of 4843 in 30.7 s (ride ended in it); seed 2: 885 of 2474 in 21.9 s (ride ended in it); seed 3: 1497 of 5928 in 46.5 s |
+| LA8.2 | giant_dawn_lancer | seed 0: 482 of 3028 in 14.6 s; seed 1: 809 of 3064 in 11.4 s; seed 2: 307 of 3064 in 13.3 s; seed 3: 683 of 3064 in 15.6 s |
+| LA8.2 | arbiter_of_rays | seed 0: 628 of 7755 in 25.2 s; seed 1: 959 of 7755 in 27.1 s; seed 2: 394 of 7755 in 19.9 s; seed 3: 803 of 7755 in 35.2 s |
+| LA8.4 | giant_marble_acolyte | seed 0: 717 of 3453 in 20.9 s; seed 1: 444 of 3453 in 16.9 s; seed 2: 1004 of 3453 in 29.6 s; seed 3: 815 of 3453 in 20.5 s |
+| LA8.4 | smoke_chain_bearer | seed 0: 744 of 6086 in 19.8 s; seed 1: 142 of 6086 in 21.8 s; seed 2: 975 of 5698 in 39.8 s; seed 3: 148 of 6437 in 27.8 s |
+| LA8.4 | hierarch_of_the_host | seed 0: 1068 of 9065 in 26.7 s; seed 1: 620 of 9065 in 28.6 s; seed 2: 1852 of 9065 in 50.3 s; seed 3: 300 of 9037 in 22.6 s |
+| LA8.7 | hierarch_of_the_host | seed 0: 964 of 6309 in 51.9 s; seed 1: 1612 of 6309 in 49.3 s; seed 2: 1362 of 6309 in 61.5 s; seed 3: 1525 of 6309 in 55.7 s |
+| LA8.7 | treasury_chariot | seed 0: 88 of 1484 in 35.3 s; seed 1: 1637 of 9162 in 35.7 s; seed 2: 941 of 5041 in 36.8 s; seed 3: 123 of 2394 in 11.4 s (ride ended in it) |
+| LA8.7 | seraph_of_the_long_watch | seed 0: 2148 of 13249 in 50.8 s; seed 1: 1441 of 8004 in 29.7 s (ride ended in it); seed 2: 2250 of 13249 in 58.1 s |
+
+By seed, the 22 levels of 7 (f) below (rider `all`):
+
+| Level | Boss | Seed by seed |
+|---|---|---|
+| LA1.2 | giant_gargoyle_hound | seed 0: 599 of 1820 in 9.1 s; seed 1: 263 of 1855 in 8.8 s; seed 2: 664 of 1855 in 7.8 s; seed 3: 225 of 1855 in 7.9 s |
+| LA1.2 | brigand_quarrelmaster | seed 0: 322 of 4696 in 15.5 s; seed 1: 439 of 4696 in 15.9 s; seed 2: 444 of 4696 in 12.9 s; seed 3: 682 of 4696 in 24.1 s |
+| LA1.3 | siege_breaker_ogre | seed 0: 314 of 2438 in 13.8 s; seed 1: 414 of 2438 in 9.4 s; seed 2: 377 of 2438 in 21.4 s; seed 3: 0 of 2438 in 14.1 s |
+| LA1.3 | fox_plunder_rider | seed 0: 432 of 3656 in 18.1 s; seed 1: 0 of 0 in 32.4 s; seed 2: 184 of 3656 in 19.2 s; seed 3: 235 of 3656 in 21.3 s |
+| LA1.3 | powder_badger | seed 0: 292 of 4812 in 16.4 s; seed 1: 441 of 5119 in 16.9 s; seed 2: 220 of 5119 in 14.3 s; seed 3: 125 of 5119 in 14.6 s |
+| LA1.4 | brigand_quarrelmaster | seed 0: 349 of 2556 in 18.2 s; seed 1: 263 of 2556 in 17.9 s; seed 2: 416 of 2556 in 24.3 s; seed 3: 705 of 2556 in 19.9 s |
+| LA1.4 | giant_battering_rammer | seed 0: 465 of 3068 in 10.8 s; seed 1: 414 of 3068 in 10.2 s; seed 2: 489 of 3068 in 10.1 s; seed 3: 465 of 3068 in 11.0 s |
+| LA1.4 | battlement_gargoyle | seed 0: 1066 of 5368 in 15.5 s; seed 1: 1180 of 5368 in 16.4 s; seed 2: 1172 of 5368 in 15.8 s; seed 3: 612 of 5368 in 16.0 s |
+| LA1.5 | powder_badger | seed 0: 668 of 2515 in 21.1 s; seed 1: 438 of 2515 in 12.9 s; seed 2: 112 of 2515 in 24.6 s; seed 3: 498 of 2515 in 17.4 s |
+| LA1.5 | battlement_gargoyle | seed 0: 373 of 4013 in 14.8 s; seed 1: 224 of 4013 in 12.3 s; seed 2: 759 of 3975 in 16.4 s; seed 3: 378 of 4013 in 14.2 s |
+| LA1.5 | siege_breaker_ogre | seed 0: 849 of 7022 in 16.1 s; seed 1: 464 of 7022 in 15.3 s; seed 2: 177 of 7022 in 15.7 s; seed 3: 494 of 7022 in 14.5 s |
+| LA1.6 | fox_plunder_rider | seed 0: 520 of 2794 in 21.9 s; seed 1: 498 of 2794 in 23.3 s; seed 2: 882 of 2794 in 28.1 s; seed 3: 542 of 2794 in 23.5 s |
+| LA1.6 | brigand_quarrelmaster | seed 0: 667 of 5239 in 16.0 s; seed 1: 341 of 5239 in 16.8 s; seed 2: 878 of 5239 in 16.1 s; seed 3: 626 of 5239 in 25.2 s |
+| LA1.6 | skull_banner_warchief | seed 0: 303 of 5867 in 15.7 s; seed 1: 524 of 5867 in 14.0 s; seed 2: 143 of 5867 in 11.0 s; seed 3: 340 of 5867 in 14.1 s |
+| LA1.7 | battlement_gargoyle | seed 0: 1143 of 3641 in 31.9 s; seed 1: 1061 of 3641 in 23.5 s; seed 2: 961 of 3641 in 28.6 s; seed 3: 818 of 3641 in 22.2 s |
+| LA1.7 | fox_plunder_rider | seed 0: 296 of 5462 in 23.4 s; seed 1: 613 of 5462 in 32.1 s; seed 2: 0 of 1180 in 33.9 s; seed 3: 414 of 5462 in 28.4 s |
+| LA1.7 | powder_badger | seed 0: 312 of 7187 in 19.4 s; seed 1: 1080 of 7646 in 25.0 s; seed 2: 883 of 7646 in 29.6 s; seed 3: 866 of 7646 in 21.4 s |
+| LA1.8 | skull_banner_warchief | seed 0: 853 of 2996 in 19.3 s; seed 1: 0 of 3032 in 16.7 s; seed 2: 620 of 2996 in 24.4 s; seed 3: 172 of 3032 in 23.3 s |
+| LA1.8 | siege_breaker_ogre | seed 0: 343 of 5684 in 17.8 s; seed 1: 503 of 5636 in 16.1 s; seed 2: 584 of 5684 in 15.8 s; seed 3: 494 of 5684 in 16.1 s |
+| LA1.8 | brigand_quarrelmaster | seed 0: 544 of 7958 in 21.5 s; seed 1: 477 of 7958 in 26.8 s; seed 2: 455 of 7958 in 19.2 s; seed 3: 660 of 7958 in 26.1 s |
+| LA1.9 | powder_badger | seed 0: 914 of 3666 in 24.5 s; seed 1: 548 of 3702 in 22.2 s; seed 2: 1372 of 3871 in 35.2 s; seed 3: 762 of 3702 in 31.5 s |
+| LA1.9 | battlement_gargoyle | seed 0: 1047 of 5907 in 20.7 s; seed 1: 879 of 5907 in 19.6 s; seed 2: 1854 of 5907 in 37.0 s; seed 3: 623 of 5907 in 23.6 s |
+| LA1.9 | skull_banner_warchief | seed 0: 445 of 8270 in 21.3 s; seed 1: 390 of 8270 in 22.5 s; seed 2: 826 of 8227 in 32.5 s; seed 3: 478 of 8270 in 56.8 s |
+| LA2.1 | giant_dire_wolf | seed 0: 492 of 1918 in 9.3 s; seed 1: 398 of 1879 in 6.2 s; seed 2: 713 of 1918 in 14.6 s; seed 3: 54 of 1918 in 9.0 s |
+| LA2.1 | briar_huntmistress | seed 0: 290 of 4856 in 14.1 s; seed 1: 176 of 4856 in 23.8 s; seed 2: 182 of 4856 in 20.0 s; seed 3: 807 of 4856 in 19.4 s |
+| LA2.10 | wolfmother_thane | seed 0: 604 of 4534 in 37.4 s; seed 1: 397 of 4534 in 31.3 s; seed 2: 540 of 4534 in 24.3 s; seed 3: 660 of 4534 in 30.3 s |
+| LA2.10 | hollow_sentinel | seed 0: 831 of 6802 in 18.9 s; seed 1: 91 of 6802 in 17.0 s; seed 2: 898 of 6802 in 15.2 s; seed 3: 991 of 6802 in 26.1 s |
+| LA2.10 | the_horned_warden | seed 0: 3647 of 36540 in 99.8 s; seed 1: 1812 of 36540 in 95.2 s; seed 2: left out (Snares fused away); seed 3: 1842 of 36540 in 102.4 s |
+| LA3.1 | giant_bog_drowned | seed 0: 321 of 2077 in 16.6 s; seed 1: 132 of 2077 in 9.0 s; seed 2: 656 of 2077 in 15.6 s; seed 3: 134 of 2077 in 9.0 s |
+| LA3.1 | marsh_gas_ferryman | seed 0: 257 of 4898 in 16.2 s; seed 1: 398 of 5257 in 15.3 s; seed 2: 844 of 4941 in 22.8 s; seed 3: 261 of 4941 in 21.2 s |
+| LA3.10 | drowned_colossus | seed 0: 1254 of 4982 in 31.2 s; seed 1: 967 of 4982 in 19.1 s; seed 2: 622 of 4982 in 22.1 s; seed 3: 1008 of 4982 in 18.5 s |
+| LA3.10 | drowned_bell_captain | seed 0: 213 of 7438 in 35.6 s; seed 1: 413 of 7474 in 30.8 s; seed 2: 292 of 7474 in 21.1 s; seed 3: 460 of 7474 in 28.6 s |
+| LA3.10 | the_drowned_baron | seed 0: 2467 of 36236 in 97.5 s; seed 1: 2332 of 36236 in 115.2 s; seed 2: left out (Snares fused away); seed 3: 1737 of 36198 in 72.0 s |
+| LA4.1 | giant_jackal_raider | seed 0: 603 of 2235 in 11.4 s; seed 1: 312 of 2235 in 10.9 s; seed 2: 443 of 2202 in 16.8 s; seed 3: 412 of 2235 in 9.1 s |
+| LA4.1 | giant_dune_scorpion | seed 0: 311 of 5658 in 14.2 s; seed 1: 701 of 5658 in 18.1 s; seed 2: 1484 of 5658 in 20.8 s; seed 3: 490 of 5658 in 18.7 s |
+| LA4.10 | cinder_dung_roller | seed 0: 1006 of 4779 in 37.6 s; seed 1: 1122 of 5430 in 31.8 s; seed 2: 1009 of 5430 in 28.7 s; seed 3: 1072 of 5430 in 33.0 s |
+| LA4.10 | giant_dune_scorpion | seed 0: 709 of 8146 in 20.5 s; seed 1: 599 of 8146 in 24.1 s; seed 2: 721 of 8146 in 19.4 s; seed 3: 396 of 8146 in 22.4 s |
+| LA4.10 | pharaoh_of_dust | seed 0: 855 of 42180 in 109.8 s; seed 1: 940 of 42180 in 110.4 s; seed 2: 3733 of 42180 in 83.4 s; seed 3: 1562 of 42180 in 77.7 s |
+| LA5.1 | giant_frost_draugr | seed 0: 391 of 2394 in 12.7 s; seed 1: 138 of 2394 in 11.6 s; seed 2: 248 of 2394 in 12.5 s; seed 3: 168 of 2394 in 11.7 s |
+| LA5.1 | frostbow_draugr | seed 0: 539 of 6059 in 17.3 s; seed 1: 747 of 6059 in 21.3 s; seed 2: 227 of 5603 in 13.6 s; seed 3: 379 of 6059 in 32.4 s |
+| LA5.10 | crag_wyvern_matriarch | seed 0: 1574 of 5878 in 46.0 s; seed 1: 1055 of 4434 in 28.2 s (ride ended in it); seed 2: 1315 of 5878 in 30.3 s; seed 3: 584 of 5513 in 36.8 s (ride ended in it) |
+| LA5.10 | avalanche_ettin | seed 0: 990 of 8818 in 24.1 s; seed 2: 792 of 8767 in 19.0 s |
+| LA5.10 | the_winter_sovereign | seed 0: 1506 of 47113 in 124.3 s; seed 2: left out (Snares fused away) |
+| LA6.1 | giant_hellhound | seed 0: 254 of 2552 in 13.8 s; seed 1: 394 of 2552 in 10.3 s; seed 2: 293 of 2552 in 10.6 s; seed 3: 415 of 2552 in 10.2 s |
+| LA6.1 | twin_forge_wardens | seed 0: 444 of 6072 in 17.3 s; seed 1: 173 of 6460 in 25.3 s; seed 2: 383 of 6420 in 15.6 s; seed 3: 898 of 6072 in 23.3 s |
+| LA6.10 | ember_wyrm | seed 0: 1839 of 6326 in 48.4 s; seed 1: 1344 of 6326 in 32.4 s; seed 2: 1446 of 6326 in 45.4 s; seed 3: 1101 of 6326 in 36.1 s |
+| LA6.10 | basalt_behemoth | seed 0: 625 of 9490 in 32.0 s; seed 1: 515 of 9490 in 18.6 s; seed 2: 998 of 9448 in 18.0 s; seed 3: 861 of 9490 in 27.0 s |
+| LA6.10 | the_ashen_monarch | seed 0: 3794 of 52543 in 144.7 s; seed 1: left out (Snares fused away); seed 2: left out (Snares fused away); seed 3: 2540 of 52506 in 103.0 s |
+| LA7.1 | giant_redcap_cutthroat | seed 0: 377 of 2710 in 14.9 s; seed 1: 441 of 2671 in 12.2 s; seed 2: 669 of 2675 in 10.7 s; seed 3: 501 of 2710 in 12.0 s |
+| LA7.1 | deaths_head_moth | seed 0: 983 of 6861 in 17.5 s; seed 1: 481 of 6861 in 21.8 s; seed 2: 1142 of 6861 in 17.3 s; seed 3: 657 of 6861 in 24.9 s |
+| LA7.10 | hollow_herald | seed 0: 721 of 6774 in 51.3 s; seed 1: 394 of 6774 in 51.7 s; seed 2: 1534 of 6774 in 44.6 s; seed 3: 693 of 6774 in 43.5 s |
+| LA7.10 | briar_boggart | seed 0: 1371 of 10162 in 29.1 s; seed 1: 812 of 10162 in 26.2 s; seed 2: 1156 of 10162 in 19.0 s; seed 3: 1317 of 10162 in 43.8 s |
+| LA7.10 | the_gloaming_queen | seed 0: 4156 of 50401 in 139.7 s; seed 1: 4788 of 50401 in 167.0 s; seed 2: left out (Snares fused away); seed 3: 3296 of 50401 in 163.5 s |
+| LA8.1 | giant_brazen_eye_wheel | seed 0: 377 of 2869 in 13.5 s; seed 1: 263 of 2869 in 13.7 s; seed 2: 560 of 2869 in 11.4 s; seed 3: 245 of 2869 in 10.9 s |
+| LA8.1 | hierarch_of_the_host | seed 0: 813 of 7262 in 21.4 s; seed 1: 1862 of 7262 in 39.8 s; seed 2: 275 of 7262 in 16.2 s; seed 3: 856 of 7196 in 29.4 s |
+| LA8.10 | smoke_chain_bearer | seed 0: 1234 of 6356 in 49.4 s; seed 1: 1129 of 6789 in 35.5 s; seed 2: 1362 of 6789 in 37.0 s; seed 3: 1117 of 6356 in 48.9 s |
+| LA8.10 | gold_seam_titan | seed 0: 1298 of 10833 in 27.9 s; seed 1: 1131 of 10833 in 19.5 s; seed 2: 1327 of 10833 in 19.1 s; seed 3: 1796 of 10833 in 44.1 s |
+| LA8.10 | the_dawn_archon | seed 0: 5106 of 58148 in 154.3 s (ride ended in it); seed 1: left out (Snares fused away); seed 2: left out (Snares fused away); seed 3: 4579 of 62526 in 214.0 s |
+
+NOT DONE: levels 3, 5, 6, 8, 9 of lands 2 to 8 (35 levels; held back for the walls' trial, as I hold the lead's order of it); rider `none`; a ride with the Snares evolved by the cards alone; bites split from Bleed. PICKS: none new, no code moved. O19, by the lead's word of 3:21 AM MT: no cut picture is built now, the whole shape stands as the pick it is (mutation.ts l.118), the row waits on the lead's eye after the walls' trial.
+
 ## BUILD-37 point 7 (f): the evolved Iron Snares on the bosses of 22 more levels (Dec 4, 2026)
 
 Written at 02:21 MT (24-hour clock, read at the writing). A measure for the manager; no rule moved, nothing tuned. This commit holds the report alone, no code and no test; the code under it is e4bf4f72335df6e349b5581bbc1c37dfc7d3652c (the hand-in for t38, on the landed main 43ae4af6).
