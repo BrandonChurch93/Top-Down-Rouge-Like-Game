@@ -4,7 +4,7 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, levelId, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
+import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, clippedAt, enemyById, levelId, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
 import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
@@ -1565,6 +1565,10 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       }
       if (h.phase !== 'live') continue;
       if (!shapeTouchesRider(h.shape, r.prev, r.pos, radius)) continue;
+      // The walls' clip (Hazard.clip; game-plan/ENEMIES-elites.md l.20, l.188, l.390, l.479; the lead's
+      // order of Dec 3, 2026, 5:31 PM MT): it does not hurt at a place whose line of no width from the
+      // shape's centre to his ground pivot is cut by a wall. The one reading is the contract's.
+      if (h.clip !== undefined && clippedAt(state, h, r.pos.x, r.pos.y)) continue;
       const clock = overlapClock(h);
       if (clock !== null) touched.push(clock);
       (strikes ??= []).push({ height: ctx.data.number(classSetting(h.class)), hazard: h, at, body: null });
