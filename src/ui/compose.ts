@@ -96,9 +96,18 @@ export interface Sweep { from: { x: number; y: number }; to: { x: number; y: num
  */
 export interface Wash { layers: (Radial | Sweep)[]; ground: Paint | null }
 
+/**
+ * The words of a sentence drawn in another colour (the record: research/round7/compose/compose.py l.955 to
+ * l.956, "for wd in el.get('hl', [])": every occurrence of each string, in the element's `hl_color`, else
+ * styles.json `hl_color`). `words` are the element's strings as they stand after the binder. Named only on a
+ * word of a plain treatment (l.949: "\"color\" and \"hl\" work on the plain treatments only; this style is
+ * drawn in layers") that keeps its style's own colour. The painter fills the runs (src/ui/paint.ts, G3's).
+ */
+export interface Highlit { words: readonly string[]; color: Paint }
+
 export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; well?: { piece: Piece; rect: Rect }; fade?: Fade }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; fade?: Fade };
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; fade?: Fade; hl?: Highlit };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -444,11 +453,23 @@ function readFaces(items: Item[], plain: Set<Item>): void {
   }
 }
 
-function textPaint(style: string | undefined): { color: Paint; weight: number; treatment: string | null; tracking: number | null } {
+function textPaint(style: string | undefined): { color: Paint; weight: number; treatment: string | null; tracking: number | null; plain: boolean } {
   const row = style !== undefined ? st.styles[style] : undefined;
   const t = row ? st.treatments[row.treatment] : undefined;
   const css = t?.color ?? t?.fill ?? st.icon_colors.light;
-  return { color: must(css), weight: row?.weight ?? st.styles['text']!.weight ?? 0, treatment: row !== undefined && t !== undefined ? row.treatment : null, tracking: row?.tracking_em ?? null };
+  // `plain`: the treatment is one colour and no layers (the record's test, compose.py l.946: "if 'fill' in t").
+  return { color: must(css), weight: row?.weight ?? st.styles['text']!.weight ?? 0, treatment: row !== undefined && t !== undefined ? row.treatment : null, tracking: row?.tracking_em ?? null, plain: t !== undefined && t.fill === undefined };
+}
+/**
+ * The run of another colour an element's word tells, or null: its `hl` strings where one is no empty string, on
+ * a plain treatment, in its own `hl_color`, else the styles' (compose.py l.955 to l.956). A colour that cannot
+ * be read tells no run.
+ */
+function highlit(el: LayoutElement, plain: boolean): Highlit | null {
+  const words = (el.hl ?? []).map(String).filter((h) => h !== '');
+  if (!plain || words.length === 0) return null;
+  const color = parsePaint(el.hl_color ?? st.hl_color);
+  return color !== null ? { words, color } : null;
 }
 
 /**
@@ -950,6 +971,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           lines, lineHeight: el.line_height ?? LINE_HEIGHT, alpha: wordAlpha, unit: scale,
           ...(beside !== null ? { icon: beside } : {}),
           ...(told !== null ? { told } : {}),
+          // The words of another colour (the found weapon's name in its banner). A dead label is its state's ink, whole: it tells none.
+          ...(ink === null && highlit(el, paint.plain) !== null ? { hl: highlit(el, paint.plain)! } : {}),
           // The room between letters, in em of the word's size: the element's own, else its style's (styles.json
           // `tracking_em`; the record writes it as letter-spacing, compose.py l.943). Named only where one is given.
           ...((el.tracking_em ?? paint.tracking) !== null ? { tracking: (el.tracking_em ?? paint.tracking)! } : {}),
