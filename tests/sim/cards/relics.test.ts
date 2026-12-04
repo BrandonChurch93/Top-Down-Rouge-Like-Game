@@ -11,12 +11,12 @@
 // (BALANCE-build.md l.64 to l.71). What is the test's own is said where it stands (a spacing, a count of
 // cycles, a guard of a loop).
 import { describe, expect, it } from 'vitest';
-import { bossChestOddsFromLevel, catalogue, settingColumns, settingNumber, settingNumbers } from '../../../src/data/index';
+import { bossChestOddsFromLevel, catalogue, fusions, settingColumns, settingNumber, settingNumbers } from '../../../src/data/index';
 import type { RelicId, SettingName } from '../../../src/data/index';
 import { STEER_GRID, makeFixture, stepSeconds, stubEnemies, ticksOf } from '../../../src/sim/contract/index';
 import type { DataId, Enemy, EnemyHit, Fixture, FixtureOptions, SimEvent, WeaponShape } from '../../../src/sim/contract/index';
 import { buildModules } from '../../../src/sim/index';
-import { RELIC_IDS, WEAPON_IDS } from '../../../src/sim/cards/pool';
+import { RELIC_IDS, WEAPON_IDS, fusionParents } from '../../../src/sim/cards/pool';
 import { SKIP_SOURCE } from '../../../src/sim/cards/index';
 import { xpNeed } from '../../../src/sim/cards/xp';
 import { PERCENT } from '../../../src/sim/weapons/frame';
@@ -66,7 +66,9 @@ function ride(weapon: DataId, relic: RelicId | null, rank: number, options: Fixt
       },
     },
   });
-  f.state.build.weapons = [{ item: weapon, rank: firstRank(), form: 'base', since: f.state.clock.tick, own: {} }];
+  // A fusion stands in its slot as a fusion, at the last rank (its parents' rank when they are fused).
+  const fused = fusions[weapon] !== undefined;
+  f.state.build.weapons = [{ item: weapon, rank: fused ? RANKS.at(-1)! : firstRank(), form: fused ? 'fusion' : 'base', since: f.state.clock.tick, own: {} }];
   f.state.build.relics = [];
   f.modules.weapons.rebuild(f.state, f.ctx);
   if (relic !== null) for (let i = 0; i < rank; i++) f.modules.cards.grant(f.state, f.ctx, relic);
@@ -323,8 +325,8 @@ relic('relic_reliquary', () => {
    * The ticks the weapon's first thing on the ground or in the air stands in the phase its life is: the
    * weapon alone at its first rank, the knight still, step 7 alone; the thing is followed by its shape's id.
    */
-  const lived = (weapon: DataId, rank: number): { ticks: number; f: Ride } => {
-    const how = LIVES[weapon]!;
+  const lived = (weapon: DataId, rank: number, as: DataId = weapon): { ticks: number; f: Ride } => {
+    const how = LIVES[as]!;
     const f = ride(weapon, rank === 0 ? null : 'relic_reliquary', rank);
     if (how.foe) still(f, settingNumber('aim_densest_grid_L'), 0);
     let first: number | undefined;
@@ -355,6 +357,32 @@ relic('relic_reliquary', () => {
     });
     it(`${name}: each rank's ${cell} is longer than the rank's before it`, () => {
       const all = [0, ...RANKS].map((rank) => lived(idOf(name), rank).ticks);
+      for (let i = 1; i < all.length; i++) expect(all[i]!).toBeGreaterThan(all[i - 1]!);
+    });
+  }
+  // "Fusions take the stats of the parent part they come from: ... Stormward Snares as Snares" (BALANCE-weapons.md
+  // l.1239): a fusion of a parent the table gives a duration keeps that parent's life, and the relic lengthens
+  // it as it lengthens the parent's. The fusions are the data's; the parent's life is read as the parent's is.
+  const fusedOf = Object.keys(fusions).flatMap((fusion) => fusionParents(fusion)
+    .filter((parent) => eligible.map(idOf).includes(parent))
+    .map((parent) => ({ fusion: fusion as DataId, parent })));
+  it('a fusion of the armoury has a parent the plan gives a duration, and its proof is below', () => {
+    expect(fusedOf.length).toBeGreaterThan(0);
+  });
+  for (const { fusion, parent } of fusedOf) {
+    const cell = table.rows.find((r) => idOf(r[0]!) === parent)![column]!;
+    it.each([0, ...RANKS])(`${fusions[fusion]!.armoury['Shown name']} as ${shownName(parent)}, rank %i: its ${cell} is the parent's row's times one and the relic's share, to the tick`, (rank) => {
+      const seconds = LIVES[parent]!.seconds();
+      const mult = rank === 0 ? 1 : scalar('relic_reliquary', rank, 'weapon_duration_mult_cap');
+      const { ticks, f } = lived(fusion, rank, parent);
+      expect(f.state.build.weapons.map((w) => [w.item, w.form])).toEqual([[fusion, 'fusion']]);
+      expect(f.state.build.derived.durationMult).toBeCloseTo(mult, 12);
+      expect(ticks).toBe(f.ctx.ticks(seconds * mult));
+      // The fusion's life is its parent's, to the tick, at every rank of the relic.
+      expect(ticks).toBe(lived(parent, rank).ticks);
+    });
+    it(`${fusions[fusion]!.armoury['Shown name']}: each rank's ${cell} is longer than the rank's before it`, () => {
+      const all = [0, ...RANKS].map((rank) => lived(fusion, rank, parent).ticks);
       for (let i = 1; i < all.length; i++) expect(all[i]!).toBeGreaterThan(all[i - 1]!);
     });
   }
