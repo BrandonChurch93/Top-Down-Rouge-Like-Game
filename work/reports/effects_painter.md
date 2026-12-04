@@ -1,5 +1,17 @@
 # effects_painter: report (newest on top)
 
+## THE ROT'S TAKE 3, A LOOK ONLY: THE SPLASH LOW AND AS WIDE AGAINST ITS BODY AS FX5-6 (written 11:13 AM MT, Dec 4, 2026)
+
+Start 2:32 AM MT, Dec 3; 1,961 working minutes at this writing. Takes: 25 made, 24 kept, all `gpt_image_2_6_flare`; one new (the Rot's take 3, 10:41 AM MT). Tripwire counts (Decision 132; no cap): fx-rot 3 of 12, fx-frost 1, fx-pulse 1. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE ORDER: the manager's BUILD-55, point 4 (the lead's mail of 9:56 AM) and BUILD-56 (6) (11:07 AM): the splash low and as wide against its body as FX5-6; a third take; the end a DARK stain with one thin wisp.
+- WHAT IS HERE: `assets-src/fx-rot/original/t3_rot.png` (the tool's file, bytes untouched, sha256 `fa00001f38a39e15f857a43b1a482eeeb53b4dbc39c03a18d53dad7c54ab18d6`; its prompt whole in `original/prompts.json` and RECIPE.md); the look's sheet in two parts under `assets-src/fx-rot/proof/` by `assets-src/fx-rot/take3_proof.py`; one row at the end of ASSETS.md. NOTHING IS CUT, no key is replaced, no file the game loads moved: the keys of FX 29 ride until the lead's yes.
+- THE WIDTH, STATED: read by eye on FX5-6 moment 2 and drawn on the sheet (2.04 and 2.22 of the body; the mean 2.13 is laid). A measure by colour was tried first and thrown away: it gave 4.8, because the pool's green is not parted from the grass by colour.
+- MEASURED on the laid stills (four deaths, the palest and the darkest floor, the wide window and the upright phone; ticks +1, +4, +8, +15): 1.88 to 2.14 box widths wide; 0.38 to 0.63 of a boar raider's box high, 0.69 to 1.17 of the gargoyle hound's; the middle within 1 px of the box's (0 wanted); each laid still differs from the one it was laid on, and from take 2's keys as built on the same tick (1,491 px in the wide window, 4,180 px on the upright phone). THE PIECE IS LAID BY THE SCRIPT IN MEMORY OVER THE BUILT GAME'S STILL: it is not the build.
+- RAN: `python3 assets-src/fx-rot/take3_proof.py` (both parts written, 2,088,678 and 1,869,809 bytes); `npm run -s marks`: PASS, 396 pictures, 0 faults. No test ran for this commit: no code of the game moved.
+- MY FAULTS AND MY PICK are on the sheet and in `assets-src/fx-rot/look_words.json` (`rot3`): it covers the feet of the bodies beside it (wants the scene's layer under the living bodies); the bursting piece is half under the death's white flash; a sticker's outline on the palest floor at 300 percent; the end is not yet the dark stain with one wisp; the width is read by eye. PICK: take 3 holds as the look; the end is take 1's dark stain with one of the built curls as the wisp, no new take.
+- NOT DONE: the keys from take 3; the new measure of O1056 (red first); the film.
+
 ## FX 29: THE KEYS OF THE ROT, THE PULSE AND THE FROST AS FILES FOR THE PACK, AND THE PAINTERS THAT READ THEM (written 10:10 AM MT, Dec 4, 2026)
 
 Start 2:32 AM MT, Dec 3; 1,898 working minutes at this writing. Takes: 24 made, 23 kept, all `gpt_image_2_6_flare`; none new (a cut by script of a kept original is not a take). Tripwire counts (Decision 132; no cap): fx-rot 2 of 12, fx-frost 1, fx-pulse 1. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
