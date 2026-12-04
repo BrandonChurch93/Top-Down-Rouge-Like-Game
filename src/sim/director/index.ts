@@ -203,20 +203,39 @@ function promised(state: State): number {
 }
 
 /**
+ * The births the casts under way have promised (the manager's BUILD-53, point 10, as the lead told it on Dec
+ * 4, 2026, 8:47 AM MT: "THE PROMISE IS OF THE BIRTH: the count told is the count born (told places count as
+ * taken from the tell on)"): a place under the cap for each circle a cast has laid, from its tell to its
+ * births. A stand-in (the contract holds no word of a promise, asked as R97; the director imports nothing of
+ * the enemies' folder): the count is read in the casters' own bags, where the enemies' Host.promise writes
+ * the places, x then y, under `births`; a caster that is gone promises none.
+ */
+function promisedBirths(state: State): number {
+  let n = 0;
+  for (const e of state.enemies) {
+    const at = e.gone ? undefined : e.ai['births'];
+    if (Array.isArray(at)) n += at.length / 2;
+  }
+  return n;
+}
+
+/**
  * The room an event that falls due has: what the event's cap leaves over the bodies on the field (addendum
- * 017, rule 1: the cap "is of the bodies the director lays") and over those a running warning has promised.
+ * 017, rule 1: the cap "is of the bodies the director lays"), over those a running warning has promised and
+ * over the births a cast has promised.
  */
 function eventRoom(state: State): number {
-  return Math.max(0, state.meta.capRow.event - bodies(state).length - promised(state));
+  return Math.max(0, state.meta.capRow.event - bodies(state).length - promised(state) - promisedBirths(state));
 }
 
 /**
  * Where the arrivals of the waves and the scripted bodies stop: the ordinary cap, and never in the room a
  * running warning has promised its bodies (BUILD-47 (b)). With the plan's rows the ordinary cap is always
- * the lower: no event is larger than what the event's cap holds over the ordinary one.
+ * the lower: no event is larger than what the event's cap holds over the ordinary one. Nor in the room a cast
+ * has promised its births (BUILD-53, point 10 (b); promisedBirths): the count they stop at is lower by those.
  */
 function arrivalsCap(state: State): number {
-  return Math.min(ordinaryCap(state), state.meta.capRow.event - promised(state));
+  return Math.min(ordinaryCap(state), state.meta.capRow.event - promised(state)) - promisedBirths(state);
 }
 
 /** The rider's heading: where he rides, or where he faces when he stands still. */

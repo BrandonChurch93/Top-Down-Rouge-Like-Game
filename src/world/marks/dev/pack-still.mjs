@@ -1,0 +1,83 @@
+// The stills of a pack under ice, from the marks' dev page (dev/pack.html; BUILD-56 point 2):
+//   node src/world/marks/dev/pack-still.mjs --lands LA5,LA2 --windows wide
+// For each land and window, and for the marks in their tell and in their strike, the same moment six times:
+//   <land>-<window>-<marks>-<pack>.png   marks: tell | live | none     pack: free | held | none
+// so that a sheet can say of every pixel what the mark alone changes (marks against none), under no body,
+// under the free pack and under the held one. `--lands all` takes every land of the data (to find the
+// palest and the darkest floor as drawn). `--floors` writes only the bare floor of each land.
+// The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
+// The PNGs go to out/work/marks/pack/ (git ignores it), with FACTS.json beside them.
+import { createHash } from 'node:crypto';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { createServer } from 'vite';
+import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
+import { launch, pngBytes } from '../../../../tools/browser.mjs';
+
+const STILL_KIND = 'png';
+const a = args();
+const cfg = config();
+const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide'];
+for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`pack still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/pack';
+const PAGE = '/src/world/marks/dev/pack.html';
+
+const server = await createServer({
+  configFile: false, root: ROOT, logLevel: 'error',
+  server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
+  optimizeDeps: { entries: ['src/world/marks/dev/pack.html'] },
+  cacheDir: at('out/work/marks/.vite-pack'),
+});
+await server.listen();
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
+let failed = false;
+
+try {
+  mkdirSync(at(OUT), { recursive: true });
+  const facts = [];
+  for (const name of names) {
+    const { width, height } = cfg.windows[name];
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const outside = [];
+    const errors = [];
+    // Nothing is asked of another site: a request that is not to this server is refused and counted.
+    await page.route('**/*', (route) => {
+      const url = route.request().url();
+      if (url.startsWith(base) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+      outside.push(url);
+      return route.abort();
+    });
+    page.on('pageerror', (e) => errors.push(String(e.message ?? e)));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.goto(base + PAGE);
+    await page.waitForFunction(() => Boolean(window.packDev), null, { timeout: 120000 }).catch(() => { throw new Error(`the pack page did not start: ${errors.join(' | ') || 'no error was given'}`); });
+    const world = await page.evaluate(() => ({ shared: window.packDev.shared, land: window.packDev.land, faults: window.packDev.faults() }));
+    if (!world.shared || !world.land) throw new Error(`the packs do not stand (shared ${world.shared}, la1 ${world.land}): ${world.faults.join(' | ')}`);
+    const lands = a.lands === 'all' ? await page.evaluate(() => window.packDev.lands()) : typeof a.lands === 'string' ? a.lands.split(',') : ['LA1'];
+    const shots = a.floors ? [['none', 'none']] : [['tell', 'none'], ['tell', 'free'], ['tell', 'held'], ['live', 'none'], ['live', 'free'], ['live', 'held'], ['none', 'none'], ['none', 'free'], ['none', 'held']];
+    for (const land of lands) {
+      for (const [marks, pack] of shots) {
+        const loaded = await page.evaluate((q) => window.packDev.load(q), { land, pack, marks });
+        const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
+        const file = `${OUT}/${land}-${name}-${marks}-${pack}.${STILL_KIND}`;
+        writeFileSync(at(file), bytes);
+        const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
+        facts.push({ file, land, window: name, width, height, marks, pack, enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, packs: loaded.packs, bytes: bytes.length, sha256: sha });
+        console.log(`pack still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${loaded.hazards} hazards, ${bytes.length} bytes, sha256 ${sha}`);
+      }
+    }
+    if (outside.length) { failed = true; console.error(`pack still: ${outside.length} requests to another site were refused: ${outside.slice(0, 3).join(', ')}`); }
+    if (errors.length) { failed = true; console.error(`pack still: errors of the page: ${errors.join(' | ')}`); }
+    await context.close();
+  }
+  writeFileSync(at(`${OUT}/FACTS${a.floors ? '-floors' : ''}.json`), JSON.stringify({ browser: version, drawing, stills: facts }, null, 1) + '\n');
+  console.log(`pack still: browser ${version}, drawn in ${drawing}; ${facts.length} stills in ${OUT}/`);
+} catch (e) {
+  failed = true;
+  console.error(`pack still: ${e.message ?? e}`);
+} finally {
+  await browser.close();
+  await server.close();
+}
+process.exit(failed ? 1 : 0);
