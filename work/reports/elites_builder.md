@@ -2,6 +2,75 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 24, the snag's cast dropped (O1092) and the ridge's site at rest as the module's mark (O1093) (Dec 4, 2026, 7:48 AM MT), branch agent/elites, code rev 08b63203d3142d8b226d0905d4f5feeea290ddcb
+
+Over ELITES 23 (82a18a40; listed as 05bf7aa6, report only over it). The union: origin/main
+878347f4bb55fb5a94ddf38b8c92cb2437a6e703 (the walls landed, the lead's mail of 7:17 AM MT) merged at 08b63203.
+
+WHAT IT HOLDS (each red first, the red commit named):
+- O1092 (D's word of 6:14 AM MT, "no own.cast on a one-hazard effect that names a rule"). play.ts seedPatch:
+  the Alpha Dire Wolf's snag (a patch that is the land's rule) carries `own.rule` and no `own.cast`; the Elder
+  Briar Witch's glyph, no rule, keeps her cast's number. Why: the frame's count of a rule in play
+  (../landrule.ts ruleInPlay; ENEMIES-behaviours.md l.523) reads a number under own.cast as the one name of a
+  cast of several hazards, and a hand's cast number is one body's own count, alike on two bodies.
+  Red cb2e046f: tests/sim/enemies/elites/patches.test.ts "the snag names the rule and no cast's number of its
+  Wolf: another Wolf's snag of his like-numbered cast is a second in play", "expected 1 to be 2", 1 failed of
+  18. Code d7343414: 18 of 18. The second snag of the test is the first as the hand laid it, given to another
+  owner far from the ride (a bed holds one elite); the test's own limit is 60,000 ms.
+- O1093. play.ts seedRidge: the site of an elite's Sand Ridge rests through `host.rest(e, h)` where the host
+  holds one (../frame.ts Host.rest: the module's mark, `own.rest`, `own.site` the ridge's own capsule, `own.of`
+  the ridge's id, until the mark's endAt and LandRule.SiteRest), so the land's own read of a free site
+  (../landrule.ts siteFree) and every hand's sees it; a host with none (a bed of one hand) keeps it in the
+  hand's list as before, now with the ridge's id (Site.of). packRidges: a ridge that crumbles ends its site's
+  rest with it (`unrest`), in the module's mark and in the list alike.
+  Red de6ba78a: ridge-crest.test.ts 4 failed of 47 ("expected +0 to be 1": no mark of a rest; the crumbled
+  ridge's site still in the list); the control, a bed with no Host.rest, passed.
+  Code 0157b0ee: 47 of 47.
+  Tests moved with it, none looser: bed.ts actHolds asks "a hazard holds its card's heading" of the hand's
+  hazards and passes by the module's rest mark (`own.rest`: laid by the module under the body's id with the
+  rule's name as its attack); bed.ts `rulesOf(cards)` names the rules a hand's cards lay (a patch that is a
+  rule, and now a ridge), read by module.test.ts and soak.test.ts where they asked "a rest is of a rule a card
+  lays": on the real module both were red at once with the code (3 failed: "expected [] to include 'Sand
+  Ridges'"), which is the module's rest of my ridge seen on the real loop.
+- WHAT MOVES IN THE GAME (STATED of the code, not measured on a ride): in land 4 a ridge of the land's rule is
+  no longer laid on the footprint of an elite's ridge for LandRule.SiteRest after its end (it was refused only
+  while the elite's ridge stood); the footprint at rest is the ridge's capsule, where the hand's list held a
+  disk of half its length round its middle; a crumbled elite's ridge leaves its site free at once, where the
+  list held it for the solid's time and the rest. The rest now outlives the body (the list went with it).
+
+MEASURED:
+- whole run on 08b63203, alone (nothing beside it on this machine), niced, 7:21:00 to 7:47:29 AM MT: npm test
+  exit 0, 885 of 885 files, 13,282 passed, 0 failed, 6 expected fail, 54 skipped, 12 todo (1565.88 s); npm
+  run build exit 0 (logs /tmp/el/whole30.log, /tmp/el/build30.log). The files that read the stored rides are
+  in it and green, so no stored ride moves (the stored rides are LA1.1; the two cards are of lands 2 and 4).
+- THROWN AWAY: a whole run on 0157b0ee (the union with the main before, 94be93b7) begun 6:58:23 AM and stopped
+  by me at 7:19:24 AM, when the lead's mail named the new main; its log held no red line by then, and it is no measure.
+- quick list on 08b63203: 112 files, 1795 passed, 3 skipped, 1 todo; tsc exit 0. On 0157b0ee: 111 files,
+  1781 passed, 3 skipped, 1 todo.
+- the pair, on a never-pushed scratch (0157b0ee + D's t39 without the entry 90263d348a36d4d987cc50c71d6cf46ed7114ebe
+  + LORD 29 80baa42742530ace0af80a3217869f0d3a78a37c), tests/sim/enemies whole: 110 files, 1772 passed, 3
+  skipped, 1 todo; tsc 0. The lords' ride there: "most ridges in play, the rule's and the elites' together, 1,
+  ticks over the cap 0"; "of an elite 0" (no elite enters on D's rev without the entry, so the pair says
+  nothing of an elite's ridge on the real loop; ridge-crest.test.ts and module.test.ts do).
+
+PICKS: 72 (play.ts 45, cards.ts 26, reads.ts 1). +1: `unrest` (play.ts; ENEMIES-behaviours.md l.523, "use
+`LandRule.SiteRest` 1.50 s from the end of the live phase", names no rest for a ridge that never stood; the
+land's own ridge ends it in ../ridges.ts crumble): a crumbled ridge leaves no site at rest. To undo: the call
+of `unrest` in packRidges. The PICK on where an elite's sites rest (siteFree's header) now names the pool and
+the glyph alone.
+
+NOT DONE:
+- the gate (O1084): built on a scratch, the block below; waits on the gates' landing.
+- Host.clear (D's frame, on agent/enemies-t39 and no main): the call in takePlace's held branch, my first rev
+  on a main that holds it.
+- the Huntsman's walk on the real loop (L2's ask of 6:36 AM): the hand's part is pinned already
+  (glamour-step.test.ts "answered wait", "answered step"); the walk itself needs L2's rev 22 on a main.
+- O1088 stands (a mark that leaves the list between two steps is not seen by a hand).
+
+QUESTION to D, with my pick: `unrest` spends the module's mark of a rest (`own.rest`, `own.of` the ridge) by
+its phase, as ../ridges.ts crumble does for the land's own; the frame holds no call for it. MY PICK: it stands
+as it is; if D would rather lend a call (Host.unrest), I take it in the next rev.
+
 ## THE GATE AND AN ELITE'S SHOT (row O1084), built on a scratch and not yet on this branch (Dec 4, 2026, 6:46 AM MT)
 
 The order (the lead, 5:52 AM MT): read what the plan says a gate does to a shot; if it ends one, red first,
