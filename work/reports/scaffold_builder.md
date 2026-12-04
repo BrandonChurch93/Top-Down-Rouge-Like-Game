@@ -1,5 +1,14 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 8:17 AM MT, Dec 4: O1110, whether a tool opens a one-writer store whose plain name holds the record that is no account
+
+No code moved. The question (the map's row O1110, from the 6:51 AM section's "What stays open"): a page with one writer on a store whose plain name holds the record that is no account reads "invalid"; does a tool open such a store?
+
+- MEASURED by search over src/, tools/ and tests/ on 1d904b13: the game's page makes its save in one place, src/app/main.ts l.39, and has one writer only where the browser gives no locks or no channel (`pageTabs`, src/app/save/claim.ts l.303). It is asked of the browser at each launch; no flag of the build or of a tool sets it.
+- MEASURED by search: no file of tools/ or tests/ outside tests/app/save takes `navigator.locks` or `BroadcastChannel` away from a page (0 hits), and none keeps a browser profile from one run to the next (`launchPersistentContext`, `storageState`, `userDataDir`: 0 hits). The files that drive a browser: tools/lib/game-page.mjs, tools/browser.mjs, tests/world/floors/dev/floor-still.mjs, tests/app/hidden-page-check.mjs and the two checks of tests/app/save.
+- So: NO TOOL opens such a store. STATED, not run: each tool's page begins on an empty store, so its plain name holds nothing.
+- What could still meet it, UNKNOWN: one browser profile that gave the locks and the channel at one launch and gives none at a later one (a browser made older, or a setting that takes one of the two away). The other way round (none first, both later) is 021 rule 7's own case and is tested ("brought once"). What such a page then shows: "the local data cannot be read", nothing written over it, the player's to reset (H9). Not built on; it is the lead's to say whether it is owed anything.
+
 ## 8:05 AM MT, Dec 4: RETRY SAVE AFTER A BLOCKED STORE (H7 l.131), red first; and A FAULT OF MINE IN c61c2a02, mended here
 
 Hand-in: agent/signs-b e135e29e7f173e6969758461baa1ae22a2613703 (the measured tree; this report is the commit after it, no file of src/ or tests/ in it). It takes c61c2a02's place. The red rev: b2e3589ec975492f228301e216825974951d0fbf. The mend: 4e38326e5a38ec2d14ad4307e1b466e63ad06538; its merge with main 5a9039bf100bd8ffb7dadcd70078bfbf69cc238c is b0fdd4d0 (no conflict; no file of mine in main's); e135e29e is the commit after it that marks the three PICKs at their lines (comment lines only: `git diff b0fdd4d0 e135e29e` holds no line of code).
