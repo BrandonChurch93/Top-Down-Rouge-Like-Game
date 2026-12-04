@@ -6,6 +6,164 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 14, Dec 3, 2026, 9:56 PM MT: the end of a bracket that leaves with no end said (LandRule.spent)
+
+A NOT DONE of mine since rev 7, built on the frame's `LandRule.spent` (the enemies' agent's, O771; on main
+with t36). On rev 13 (597088c6) and a merge of origin/main 36e6bd11 (the landed t36) (7bae3e6e, 9:56 PM MT). Two files of mine moved:
+src/sim/enemies/formation.ts, tests/sim/enemies/formation.test.ts. No file of another owner.
+
+- `spent` (new, in the rule's list): a bracket that leaves the list and carries no `out` of the rule's (the
+  frame spent it with the body it was laid for at a removal with no death, the far removal; or another hand
+  spent it) says its 'end' on that tick, once, and is marked `out: 'gone'`. The word names the body the
+  bracket was laid for (still in the list on that tick), as the tell did (the lead's ruling of 4:05 PM MT:
+  "one pair a file"; ENEMIES-behaviours.md l.606). The bodies left march on; the rule lays a new bracket on
+  the next tick while a grace still runs, with its own tell and end.
+- `letGo`: the bracket the frame spent with a killed body now carries the release's word (`out`: 'hit')
+  when its end is said, so that `spent` says none again. One expect of my own test moved with it
+  ("says the end by a body that marched when the one the bracket was laid for is killed": `out` was
+  undefined, is 'hit'). `out` is read by my tests alone (MEASURED by search of src and tests).
+- Two tests, red first (MEASURED red before the mend, and red again with `spent` taken out of the rule's
+  list in my copy): "says the end of a bracket whose own body leaves the field with no death, on that tick,
+  and the file's next bracket says its own pair"; "says the end of a bracket another hand spent, on that
+  tick, its bodies marching on".
+
+### MEASURED (on this rev's tree)
+
+- On the tree of e3bc988b (this rev's code; the commit after it moves this file alone), 10:20 PM MT:
+  `npx tsc --noEmit -p .` exit 0; `npm test` exit 0: 775 files, 11,755 tests: 11,694 passed (the one
+  expected fail among them, as vitest counts it), 0 failed, 51 skipped, 10 todo; `npm run build` exit 0.
+- Before the merge, on a scratch never pushed (rev 13 and origin/trial/t36 3e2a662d and this rev's two
+  files), 9:43 PM MT: tsc 0; `npm test` exit 0: 775 files, 11,755 tests: 11,694 passed, 0 failed, 51
+  skipped, 10 todo.
+
+### PICKS
+
+None new.
+
+### NOT DONE
+
+As rev 13, but for its line of the bracket's end, which is built here.
+
+## LAND RULES 7-8 rev 13 (LORD 5-8), Dec 3, 2026, 8:50 PM MT: the four other rows of OWED 40 (O130, O215, O216, O504)
+
+By the lead's order of 8:26 PM MT ("then the rest, the smallest first"). On rev 12 (1155e974). One file of
+tests moved, no file of src. The mapper closes rows; these are my lines to it.
+
+- O215 (A7's turned fit has no test of its own): DONE ALREADY. READ: tests/sim/boss/lords/monarch-cards.test.ts,
+  "a pair that leaves no room on the rider's bearing is turned as one pair to the nearest turn that does"
+  (there since LORD 5-8 rev 3). MEASURED green in this rev's run below.
+- O130 (the events of the rim): DONE ALREADY, as rev 12's entry says. READ: tests/sim/boss/lords/sovereign-cards.test.ts,
+  the block "the warned rim for the scene and its moments (contract 3, B13 and V3)": `ringChanged` told
+  once on the tick the wall stands on the warned rim, a rider inside and a rider outside. MEASURED green below.
+- O216, its first half (the Monarch's own moments): DONE ALREADY by what the contract carries. READ: the
+  contract's list of `bossBeat` moments names none of the Monarch's; tests/sim/boss/lords/sound-rows-late.test.ts
+  asks every line of every sound row of lords 5 to 8 to be said in a whole fight, and its list of lines
+  that wait is empty. MEASURED green below.
+- O216, its second half (the hazards' group that outlives its card): ONE TEST, new, in
+  tests/sim/boss/lords/monarch-cards.test.ts: "a rider the first embers hurt meets no dotted ring after the
+  card: the one hit of the cast outlives its strike, through the hold and into the tell of A4 (l.34, l.520)".
+  No code of mine or of the first lords' agent moved: the frame's hold (its file, not mine) keeps it.
+  MEASURED: green; with the frame's line that ends a landed card's hazards taken out in my copy (not in the
+  clone), it and two others go red.
+- O504, its first half (the Winter Sovereign's fight with the rider held across the ring did not end in
+  60,000 ticks): TRACED, no fault. MEASURED by a probe I did not keep (land 5, the rider set across the ring
+  from the lord and a hit on every tick, 60,000 ticks): 53,804 of the 60,000 ticks stand in F3's strike in
+  phase 2, the lord's life unchanged from before tick 10,000 to the end, `ring.next` warned with no `at`,
+  the rider's feet farther from the middle than the warned rim on every sampled tick, no fallback. That is
+  F3's wait as the manager ruled it (BUILD-22, point 3: "for as long as the rider is outside the wall drawn
+  in, the lord is as in a phase break, unhittable and harmless ... All of it ends on the tick the rider
+  stands inside"): a rider held outside never rides in, so the fight waits. Asked already by
+  tests/sim/boss/lords/sovereign-cards.test.ts, "MEASURED for the ruling: a rider who stays outside for as
+  long as a lord's level is long, a hit on every tick: the lord took no damage and told nothing; the fight
+  took up on the tick he rode in". The same probe on land 6 (the Ashen Monarch) ended in 17,995 ticks.
+- O504, its second half (the rides' locks moved with main, which change): UNKNOWN still, not traced. No
+  test asks a count of locks.
+
+### MEASURED (8:48 PM MT, on this rev's tree)
+
+- `npx tsc --noEmit -p .`: exit 0.
+- `npx vitest run tests/sim/boss/lords`: 52 files, 801 tests: 801 passed, 0 failed, 0 skipped, 0 todo.
+- The whole `npm test` and `npm run build`: not run for this rev; they are run after the merge of the
+  landed t36, before the hand-in. No file of src moved since rev 12's build (exit 0).
+
+### PICKS
+
+None new.
+
+### NOT DONE
+
+As rev 12, and: O504's second half (which change of main moved the rides' locks).
+
+## LAND RULES 7-8 rev 12, Dec 3, 2026, 8:43 PM MT: what refused the copy's place, a re-entry played, "clear" of the Cantor's ray, the elite Lancer's return asked of the rule
+
+By the lead's order of 8:26 PM MT (OWED 40, agent/phase2-map 9f12556b: the rows O548 and O563 first). On
+rev 11 (67d90786) and two merges of origin/main: fc03d98d (c641670f, 5:23 PM MT; my log of that time: 104 files,
+1,743 passed, tsc 0, build 0) and 7a5b39ce (f02dbd12, T35 landed). `src/data/MANIFEST.json` not moved by me.
+Four files changed: `src/sim/enemies/glamour.ts`, `src/sim/enemies/formation.ts` (comments alone),
+`tests/sim/enemies/glamour.test.ts`, `tests/sim/enemies/formation.test.ts`. No file of another owner.
+
+- O548, "a refused place does not say what refused it" (ENEMIES-behaviours.md l.595): BUILT in
+  `glamour.ts`, `start`. A place refused by Keep a way out ends the copy, with no pop and no step, and the
+  plain card is the body's to try from its feet; a place refused by a slot, the gap or a hold keeps the copy,
+  as before. What refused it is read from the frame's own order, with no new word of the host: Host.place
+  asks for the shapes only when a place is the body's to take and asks the way out of them last. MEASURED
+  red first: before the mend the copy stood after the way out's refusal. READ in the code: the copy's point
+  was then asked first at every asking, so the plain card was never asked while the copy stood. PICK 1 (l.595 gives no time; l.39): the frame holds a
+  start it refused for want of a way out for one step of its probe, so the plain card asks from the feet at
+  that asking and not on the tick the copy ended. Tests: 3 (the Wisp's and the Changeling's with the
+  riders' way out doubled as the enemies' wayout.test.ts doubles it; one where the place says no unasked).
+- O548, "no re-entry played in a test" (l.598): the straggler's re-entry is PLAYED (1 test): an elite whose
+  copy popped, set far past the edge, is set back at the ring by the frame with a fresh arrival; it is shown
+  no second copy where a fresh elite beside it is shown one. No line of src: the frame keeps the same body
+  and its bag. The boss withdrawal is NOT BUILT, and MEASURED red in a probe (8:40 PM MT; pop an elite
+  Gloam Hound's copy, `enemies.remove` 'withdrawn', a second of ticks, `enemies.spawn` of the same body with
+  its health and the word `left` set as the director sets it): the body that returns is shown a second copy.
+  The cause: the director spawns a new body and hands back the frame's word `left` alone
+  (director/index.ts, "A stand-in"), so the rule's note does not ride; the rule reads no bag word the
+  contract does not carry, so it cannot know the body. It stands as one `it.todo` with the measure in its
+  comment. QUESTION 1 below.
+- O563, "clear" of the Cantor's ray (l.605; l.242): BUILT ALREADY, by the hand, and now asked by tests. The
+  Skirmisher's hand asks its `lineFree` of the aim the rule gives, on the same tick and before the land's
+  place (skirmisher.ts, the enemies' agent's): a wall, or a ridge that stops shots, between the body and the
+  rider's place along the axis begins no tell, a wall beyond the rider hides nothing, no prop stops a shot.
+  My comment in formation.ts that said "NOT BUILT: clear ... nothing in the state can stand in a ray" was
+  stale and is replaced. PICK 2 (l.605 does not say whether an axis that is not clear is passed over for
+  the next legal one): it is not; the Cantor seeks on. A test holds the two measures that make the pick and
+  its undo the same game (the band begins farther out than two axes can both hold the rider). Tests: 3.
+- O563, the elite Lancer's return leg on the grid (l.216, l.605, l.609): MY SIDE is asked by a test (1):
+  `gridAim`, asked from the landed feet in the first recovery, answers by the first leg's law (the axis; the
+  plain aim once taught; none in the lesson). NOT BUILT in the game: the hand does not ask (charger.ts, "A
+  return leg is never asked"), so the return is aimed at the rider. The ask is one line of the hand's owner.
+  QUESTION 2 below.
+- O564: DONE ALREADY (the file is built, revs 3 to 5, on main). O608: the first Hook's share is counted
+  since rev 9; the grid's share waits on the manager's answer to my question 1 of rev 9 (BUILD-36 and 36A
+  hold no word of it). O130: DONE ALREADY: `tests/sim/boss/lords/sovereign-cards.test.ts` asks `ringChanged`
+  at l.306 to l.341 and l.475 to l.480 (MEASURED by search on this tree), and sovereign.ts sends it.
+- The lead's ruling of 5:27 PM MT on boxes, READ in the two files, not tested: formation.ts reads the shape
+  of its own bracket alone (a capsule it laid); glamour.ts reads its own copy's circle, and asks every other
+  warning's shape of the enemies' agent's `shapeTouches` (hand.ts), whose box reading is that agent's and
+  stands in the lead's table. No line of mine reads a box by itself.
+- MEASURED (8:43 PM MT, on this tree): `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/sim/enemies
+  tests/sim/director tests/sound`: 114 files, 1,859 tests: 1,858 passed, 0 failed, 0 skipped, 1 todo (mine,
+  above); `npm run build` exit 0.
+- MEASURED in my dev copy, rule-offs, 8 red of 8: `lineFree` off; a refusal by the way out keeps the copy;
+  every refusal ends the copy; a re-entry clears the rule's note; props stop shots; every ridge stops
+  shots; a wall beyond the rider hides; a return is given the plain aim.
+- The whole `npm test`: not run yet for this rev; it is run after the merge of the landed t36, by the
+  lead's order, and its counts go in the hand-in mail and in the next entry.
+- PICKS 2: `src/sim/enemies/glamour.ts` (`start`), `src/sim/enemies/formation.ts` (`gridAim`'s comment).
+- NOT DONE: the boss withdrawal (above); the hand's ask for the return leg (above); carried from rev 10:
+  no 'end' for a bracket whose own body is removed with no death (`LandRule.spent?` is on main now: next
+  rev); L078's key Huntsman-only until the sound widens; the grid's share of Cantor and Lancer attacks.
+- QUESTION 1 (the game's frame): an elite that returns after a warning is a new body, and nothing the
+  contract carries says it is the one that left. MY PICK: the frame carries a rule's note through a
+  withdrawal inside its own word `left` (a `LandRule` names the bag key it keeps), no line of the director
+  and none of the contract; mine is then one word in glamour.ts and the test.
+- QUESTION 2 (the game): is the elite Lancer's return a grid Ram on LA8? MY PICK: yes, by the first leg's
+  law ("each locked separately", l.216; "No second crossing direction", l.605; a taught body with no legal
+  axis takes the plain return, l.609), and no answer of the rule skips the return (l.216). It needs the
+  hand's one line.
+
 ## LAND RULES 7-8 rev 11, Dec 3, 2026, 5:12 PM MT: the Lancer's lane read as a capsule or a box (one test, no line of src)
 
 On rev 10 (4ceeeeec; origin/main f7c9f80a is in it and had not moved). `src/data/MANIFEST.json` not moved by

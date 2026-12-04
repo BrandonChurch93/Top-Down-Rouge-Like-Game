@@ -75,6 +75,8 @@ interface Ride {
   owed: LordOwed[];
   /** The codes of the cards that reached their strike, in order, by phase. */
   struck: { phase: number; card: string }[];
+  /** The codes of the cards that began, in order, by phase: by their tell, or by the harmless plain recovery (l.30) that took their slot. */
+  begun: { phase: number; card: string }[];
   phases: number[];
   mostHelpers: number;
   hits: number;
@@ -148,7 +150,7 @@ function ride(seed: number): Ride {
   for (let i = 0; i < LEVELS; i += 1) sim.modules.cards.gainXp(state, sim.ctx, sim.modules.cards.xpForNextLevel(state, sim.ctx), 'test');
 
   const kiter = new AwayRider(seed, 'far');
-  const out: Ride = { state, events: [], owed: [], struck: [], phases: [], mostHelpers: 0, hits: 0, won: null, hash: '', steps: 0, cleared: -1, inside: 0, locks: { all: 0, over: 0, overTold: 0, overCounted: 0, atWall: 0 } };
+  const out: Ride = { state, events: [], owed: [], struck: [], begun: [], phases: [], mostHelpers: 0, hits: 0, won: null, hash: '', steps: 0, cleared: -1, inside: 0, locks: { all: 0, over: 0, overTold: 0, overCounted: 0, atWall: 0 } };
   let last = { step: '', from: -1 };
   const riderR = data.number('rider_body_radius_L');
   let step = '';
@@ -184,6 +186,7 @@ function ride(seed: number): Ride {
         out.locks.atWall += 1;
       }
     }
+    if (told || harmless) out.begun.push({ phase: own.phase, card: own.card });
     if (own.step === 'strike' && step !== 'strike') out.struck.push({ phase: own.phase, card: own.card });
     step = own.step;
     out.mostHelpers = Math.max(out.mostHelpers, own.helpers.length);
@@ -286,10 +289,11 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
     expect(gates.map((e) => e.phase)).toEqual(r.phases.slice(1));
     for (const e of gates) expect(e).toMatchObject({ fight: lordAt, card: section.name });
     for (const phase of r.phases) {
-      const first = r.struck.find((s) => s.phase === phase);
+      const first = r.begun.find((s) => s.phase === phase);
       const order = section.order[phase - 1]!;
       // The first card of a phase (its one-time entry card where it has one), or the plain fallback when the
-      // rider stood outside its range.
+      // rider stood outside its range. A card begins by its tell or, where the plain fallback itself has no
+      // placement (O824: W1 against the wall, a run of no tick), by its harmless plain recovery (l.30).
       expect([section.entry[phase - 1] ?? order[0], section.fallback]).toContain(first?.card);
     }
   }, RIDE_MS);

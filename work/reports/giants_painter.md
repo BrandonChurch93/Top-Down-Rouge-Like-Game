@@ -1,5 +1,211 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, GIANTS RUN (the map's row O393 whole: the Ogre's Charge run painted again as four poses, the Smash's club measured; the proof within 3 MB a file; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 9:45 PM MT (1153 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is 8b4757b6 (it holds main 55509eee); this report is the commit after it and changes no other file. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Why
+
+- The lead's word of 8:41 PM MT: my rows of the map's OWED that wait on nothing. I took O393 whole (my line of 8:42 PM MT). It changes a body, so by the same word the Giant's kept keys PNG of 11,114,823 bytes leaves the tree and the proof is made again.
+
+### O393, piece by piece
+
+- (A) the boot on the ground key to key, and (B) the two long steps alike. Found first (8:45 PM MT, looking at take 4's four keys side by side): the run was two poses shown twice, a near step and a drop, so the boots could not be set by time. Painted again, 7 takes (5 to 11) of the piece `Breaker Charge, strike`. Take 5 (`gpt_image_2_6_flare`, the legs named near and far) painted the same two poses. Asked another way from take 6 (kit/03-METHOD.md l.73, never a third try the same way): `gpt_image_2_6_sunburst`, one asked figure a sheet, the legs named his own right and left, a kept key passed in "as this key, on the other leg". Takes 7 and 9 held as poses but their standing boot was painted behind the body (MEASURED 0.91 and 0.75 L); takes 10 and 11 ask the standing leg "as a pillar under the hips". Kept: take 8 the near step, 10 the rise, 6 the far step, 11 the drop (`game-plan/ENEMIES-behaviours.md` l.624, the run's order). MEASURED by `run-steps.py`: the boot on the ground asks 0.609, 0.589, 0.631 and 0.493 L where the rules give 0.571 L a pose (before: 0.768, 0.242, 0.65, 0.603); the largest miss 0.078 L (before 0.33 L), under the 0.133 L the body covers in one tick; a cycle 2.322 L painted against 2.286 L, 101.6 percent (before 99.0). The near step has the lit leg leading, the far step the dark leg leading from behind the red flap: they no longer read alike. No time of `ogre.ts` and no line of a painter changed; `tops.json` has the Ogre's new frames' hash alone (his top and side are the same figures).
+- (C) no smear into and out of the run: not a fault by the plan. `game-plan/ENEMIES-animation.md` l.55: the change from the last tell key to the first strike key "is a cut on the frame the tell ends: `steps(1, start)`, no in-between"; l.50: a body with no moving layer changes key to key "by a cut on the key's time ...; the code squash and tilt carry the motion between". `big.ts` does that. UNKNOWN whether the eye asks for more at the game's size.
+- (D) the Smash's club, MEASURED key by key against EN4-1 (`club-measure.py` on the marks of `club-marks.json`, laid by eye on a 10 px grid at 300 percent, a mark good to about 6 px; pixels of the keys). Length, pommel's end to head's end: EN4-1 309.5; `smash-tell-2` 334.1; `smash-recovery-2` 368.4; `smash-recovery-3` 279.9; hidden pommel in `smash-tell-3` and `smash-recovery-1` (286.6 and 280.4 show); end on in `smash-tell-1` and `smash-strike-1`. Head across its inner band: EN4-1 81.4; the Smash 79.7 to 91.8. Pommel cap: 28.6; the Smash 28.0 to 34.1. So the recipe's line was wrong in two places and is corrected: the Smash's club is thinner in no key, and it is not shorter where it stands on its head in `smash-recovery-2` (it is the Smash's longest there). What stands: the length changes key to key (0.90 to 1.19 of EN4-1's), most from `smash-recovery-2` to `smash-recovery-3`. The run's levelled club, measured the same way: 393.1 to 407.1 long (1.27 to 1.32), head 78.1 to 88.1. UNKNOWN whether the eye faults it: a club turned away is drawn shorter and no key shows EN4-1's club side on. Not repainted.
+
+### What the rev holds
+
+- The Ogre's part: `original/t5_chargestrike.png` to `t11_chargestrike.png` (the tool's files, untouched), 5 crops of `passed-in/`, `keys/charge-strike-1` to `-4` and their `edge/` and `flash/`, `keys.json`, `marks.json`, `part.json`, `make-prompts.py` and `original/prompts.json` (30 prompts, the 23 before unchanged), `crop-run.py`, `club-marks.json`, `club-measure.py`, `club-measure.json`, `run-proof.py`, `keys-proof.py` and `level-proof.py` (sheets of whole rows within 3 MB), RECIPE.md, proof pictures. `original/t4_chargestrike.png` stays, NOT IN USE.
+- `src/world/bodies/big/tops.json`: the Ogre's `framesSha256`.
+- The Giant's part: `keys-proof.py` writes a JPEG at quality 92 in whole rows within 3 MB (one sheet, 2,988,410 bytes); the PNG of 11,114,823 bytes is out of the tree; RECIPE.md says so. No key of the Giant or the Captain changed.
+- ASSETS.md: 7 rows at the end of table Pictures (takes 5 to 11), each with its model as named in the call.
+
+### MEASURED
+
+- Every take is 1672x941 RGBA, 16:9, transparent, and names its model in the call. The files' own `caBX` blocks: take 5 says version `gpt-image-2.6-flare`; takes 6 to 11, each called with `model: "gpt_image_2_6_sunburst"`, say version `gpt-image` (6 files of 6). That answers the UNKNOWN of ASSETS.md, Terms ("which of the tool's two default models ... writes the version `gpt-image`"): by these six files, sunburst. That section is not mine to edit.
+- The tone (mean lightness of the paint, 0 to 255): EN4-1 71.6; the run now 76.3, 74.9, 70.9, 73.6 (take 4's: 61.1 to 63.0); the Charge's tell 66.0 to 66.6, its impact 65.5. The run is now lighter than the tell and the impact by 4 to 11, where it was darker by 3 to 5.
+- The keys' scale: the run's four keys are brought down (0.582 to 0.604), where take 4's were enlarged 1.26.
+- `nice -n 15 node src/world/bodies/big/dev/proof.mjs --only ogre --pack made` on 97548289 with this rev's proof scripts in the tree (the keys and the code are the same in 8b4757b6): 9:11 to 9:18 PM MT, exit 0, 0 lines TO SEE; the same moments as GIANTS STATE 3 (the Charge's tell at step 38984; the strike from frame 137 of its clip). The packs are MADE OF `assets-src/` here: the committed pack of la1 holds take 4's run until a WORLD rev packs these keys. I looked at the strip's sheets 2 and 3, the close look and the before and now picture. The Smash's, the entry's, the frozen and the hit pictures are NOT made again (no key of theirs changed): they are of main 7a5b39ce with the committed packs.
+- No file over 3,000,000 bytes in my three parts (`find ... -size +3000000c`: 0); the largest this rev adds or changes is 2,988,410 bytes. Against f7801f0d in my folders and ASSETS.md: 60 files (23 added, 34 changed, 3 removed).
+- The Charge's film of this run (5 seconds, 1920x1080, 7,083,201 bytes, sha256 2a9e7c93…f72d31) is under out/ and with this rev's mail, not in the tree.
+- `npx tsc --noEmit -p .`: exit 0. `nice -n 15 npx vitest run tests/world/bodies/big`: 6 files, 103 passed.
+- The whole test, `nice -n 15 npm test`, alone, on 8b4757b6: 9:21 to 9:40 PM MT, EXIT 1, 19.4 minutes: 745 files passed of 746; 11,262 tests passed, 1 failed, 1 expected fail, 50 skipped, 9 todo. THE ONE RED: `tests/world/sheets/held.test.ts` (`is named by the packer with its reason, and its frames are in no pack of the game`), 18 lines, each `public/assets/la1: the source ... has changed since the pack; run npm run art` or the same of an original: the committed pack of la1 is older than the run's keys. The pack is the sheets' painter's alone to commit, so this rev cannot be green alone; it is green once packed, as far as I ran: in my tree, NOTHING OF IT COMMITTED, `npm run art` (exit 0, 59 seconds; `la1-0.webp` 4096x4060 where it was 4096x4056, and `pack.json`; `la1-1.webp` and the common pack the same bytes), then `nice -n 15 npx vitest run tests/world`: 55 files, 909 passed, 1 expected fail, 8 skipped; then the 5 other test files that read the packs: 4 green, and `tests/doorways/picture-memory.test.ts` red until `node src/app/doorways/picture-memory.mjs` writes `pipeline/PICTURE-MEMORY.tsv` again (la1-0 from 66,453,504 to 66,519,040 bytes once loaded, the level's sum from 71.2 to 71.3 MB), then green with `tests/world/sheets` (6 files, 54 passed). The three files put back by `git checkout`. The whole test was NOT run again on the packed tree. Before the whole test: posix_fadvise DONTNEED on the tree, .git and node_modules and one read of them. A first start of it at 9:20 PM MT ran twice at once by my fault of the shell; both were stopped and one was started alone at 9:21.
+
+### Takes
+
+- Giant Boar Raider 24, Siege-Breaker Ogre 30, Ironclad Captain 15. The piece `Breaker Charge, strike` stands at 11 of the tripwire's 12: one more take and it trips.
+- FALLBACK: open until Brandon names the account's plan; nothing is built on it.
+
+### NOT DONE, open
+
+- The run's head and body are a little larger than in the tell's last key and the impact (by eye, RECIPE.md); the run is lighter than both (MEASURED above). No take was spent on either: one take is left before the tripwire.
+- The club's length from key to key (above); the keys not measured are named in RECIPE.md.
+- As before and not this rev's: the club, the chains and the head as layers; the rim at the widths of LR175; R12; the death's spray; the Captain's ring; O845; the top strip.
+
+### QUESTIONS, each with my pick
+
+1. The run is lighter than the tell and the impact by 4 to 11 of 255. Level the sheets by a tint in code, or leave? My pick: leave; code tints by the plan's named tints alone (`kit/03-METHOD.md` l.31), and a levelling tint is a new rule.
+2. The club's length key to key in the Smash (0.90 to 1.19 of EN4-1's). Repaint `smash-recovery-3` (1 take made of 12 on that piece), or leave to Brandon's eye? My pick: leave until he sees the strip; no fault is named by measure alone.
+
+## Dec 3, 2026, GIANTS STATE 3 (the proof within 3 MB a file and made again on the landed main; the films out of the tree; what stays of older rides; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 8:38 PM MT (1086 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is 27b98a4c (it holds main 7a5b39ce, T35 landed); this report is the commit after it and changes no other file. It holds GIANTS STATE 2 (3b7f2dd9, pushed at 7:37 PM MT over main fc03d98d and not handed in: T35 landed while its whole test ran, and I stopped that run).
+
+### Why
+
+- STATED by the sheets' painter (7:15 PM MT; the mapper's O847) and by the lead (7:43 PM MT): GIANTS STATE e67a93fb is not taken: it added ten JPEG proof sheets of 3.2 to 7.7 MB, over the proof rule's 3 MB a file, and an mp4 of 13,917,549 bytes. The lead's word: the ten sheets under the rule, the mp4 out of the tree and with the report's mail, the branch over the landed main.
+- MEASURED after the merge of main: T35 made the committed `replays/la1-1-none-seed-0.json` anew (data set 4477112bf688, 40,863 steps; my pictures were of data set 850ac3a4f170, 41,603 steps) and packed la1 again. Every moment of my proof moved, so the pictures "of the committed replay" were of a replay main no longer holds. I made them again.
+
+### What the rev holds (four proof scripts, proof pictures, three recipes; no painter, part, key, frame, pack or test file changed since 044c15cb)
+
+- `src/world/bodies/big/dev/window-proof.py`: the three windows' stills side by side at the largest of 100, 90, 80, 70, 60, 50 percent of their size at which the sheet is at most 3 MB at quality 92; the name says the percent. All 7 sheets are at 90 percent, 5268x2332, 2.74 to 2.93 MB. They are the capture agent's rides of main fc03d98d, not made again on the landed main.
+- The three parts' `level-proof.py`: a strip over 3 MB is laid as the fewest sheets of whole rows that each fit, named `sheet 1 of n`, at 200 percent as before; `film()` lays a film over 3 MB under the run's folder of out/, not in proof/, and says its path, bytes and sha256.
+- The wide pictures, the strips and the states of the three bodies, made again on this tree (the committed replay of T35, the committed packs). The three RECIPE.md say the steps.
+- Out of the tree: the four films of the attacks (each over 3 MB) and the clip `entry then the first Breaker Charge` of my ride of main b636686e (the Charge's film of the committed replay now holds the whole entry before the tell).
+
+### MEASURED on the tree of 27b98a4c
+
+- `nice -n 15 node src/world/bodies/big/dev/proof.mjs --only captain`: the first try ended with 1 after 37 seconds (`the big bodies page did not start: no error was given`; cause UNKNOWN, it was the first run after the merge); the same command again: exit 0 in 4.8 minutes, 0 lines TO SEE. `--only giant,ogre`: exit 0 in 14.6 minutes, 0 lines TO SEE. Beside it `still.mjs --fight 1 --moment tell:smash:0.85 --nth seen --clip 5 --lead 1`: exit 0 in 13.8 minutes. `still.mjs --fight 1 --moment entry::0.12 --windows wide`: exit 0 in 1.4 minutes. `state.mjs`: exit 0 in 2.1 minutes, 6 stills; `state-proof.py`: exit 0. After `film()` was written, each part's `level-proof.py` again on those runs (the giant, the Ogre's Charge, Smash and entry, the Captain): exit 0 each.
+- The moments on the landed replay: the giant's Giant Hook tell, step 18679; the Ogre's Breaker Charge tell, step 38984, and his Overhead Smash tell, step 39295; the Captain's Heavy Cleave tell, step 6265 (each the first such tell at which the body stands whole inside the wide window with the knight not over it, by the script's test); the Ogre's entry 7 ticks in, step 38865. No clip holds a step with a panel of the game open (on the replay before: 38 and 62 steps of the Ogre's two).
+- The strips: the giant's one sheet (2.47 MB); the Ogre's Charge 4 sheets (2.12, 2.09, 2.09, 0.50 MB), his Smash 3 (2.26, 2.29, 1.65 MB); the Captain's 4 (1.90, 2.03, 2.03, 1.06 MB: the Rally follows the Cleave at once and the strip holds both).
+- Frozen and hit under `reduced`: the giant at steps 19268 and 18468, the Ogre 39194 and 38894, the Captain 10486 and 6232.
+- The four films, each 5 seconds at 1920x1080, under out/ and with this rev's mail: the giant's Hook 3,874,466 bytes (sha256 a4e58547…), the Ogre's Charge 7,076,150 (e1492121…), his Smash 5,968,497 (c16704b8…), the Captain's Cleave 13,668,528 (603a2694…). The whole sha256 are in the three RECIPE.md.
+- Against WORLD 15 (c3de8df6), in my folders: 55 files added or changed, the largest 2,934,846 bytes; none over 3 MB. Files over 3 MB left in my three proof/ folders: 3, each on main with the same bytes and not touched by this rev: `Siege-Breaker Ogre every key alone at 400 percent of the wide window - 5748x7568.jpg` (3,209,699), `Siege-Breaker Ogre kept keys beside the approved EN4-1 Ogre - 5580x6194.jpg` (3,535,961), `Giant Boar Raider kept keys beside the approved EN3 giant - 4620x3820.png` (11,114,823). The first came out 3,209,609 bytes on this tree and is left as on main; the other five `every key alone` pictures are this tree's (against the committed: the largest difference 9 of 255, 229 of 1,311,786 pixels over 3 in the one I counted; la1 was packed again on main).
+- I looked at every picture the runs changed (the wide sheets, the close looks, the strips' sheets, the states, the entry): rows whole, none cut through a picture.
+- The whole test, `nice -n 15 npm test`, alone, on 27b98a4c: 8:18 to 8:38 PM MT, exit 0, 20.0 minutes: 746 files passed of 746; 11,263 tests passed, 1 expected fail, 50 skipped, 9 todo. Before it: posix_fadvise DONTNEED on the tree, .git and node_modules and one read of them (the cure of GIANTS STATE, no byte touched).
+
+### TO SEE on the landed replay, as the game draws it
+
+- The giant's Hook tell still: he is white whole in the hit flash, and the knight's horse stands over his shoulder.
+- The Ogre's Charge tell still: a ring of the knight's lies over his legs. His Smash tell still: the knight stands at his head, a number of the game over it.
+- The Captain's arrival (step 5551): he stands at the wide window's top right corner, past its edge and under the top strip; the picture `arriving wide` shows the strip and an edge of him, NOT his arrival. On the last sheet of his strip he walks under the top strip's panels. Both are the top strip's question, with the manager through the lead (O845).
+
+### The lead's question on the clip, and my pick
+
+No line of the kit that I found lets a clip of that size in or names a size for a film (searched: kit/*.md for `3 MB` and `mp4`; kit/00, kit/03, kit/06 and kit/shared for clip, video or film beside proof, commit, size or attach). So the Captain's film is out, by the lead's word. PICK, mine, to be ruled: the same for every film over 3 MB (three more, 3.87 to 7.08 MB), since the rule is "a file" as the sheets' painter states it. If the lead wants the smaller films in the tree, `film()` takes one number. On main today under another part: `assets-src/body-la1-gargoyle-hound/proof/…with their attacks 5 seconds - 1920x1080.mp4`, 9,847,331 bytes (not mine).
+
+### What stays of my older rides (the mapper's O394)
+
+- The clip `entry then the first Breaker Charge`: out of the tree with this rev.
+- The two pictures named `Work In Progress` stay: each carries its ride in its name (`my own ride of WORLD 5 86378726`); they are records of what I saw on that ride (the knight over the Ogre at the first Smash's tell; the Quake Stomp's tell beside its strike).
+
+### Handed to the sheets' painter (the mapper's O695, O392, O847)
+
+GIANTS STATE cc3c84ad was handed to /root/sheets_builder with e67a93fb right after 7:06 PM MT and not taken (the sheets' sizes). This rev goes to it with this report's sha, one line.
+
+### NOT DONE
+
+- The iPad's and the two phones' pictures on the landed main: they are the capture agent's rides of main fc03d98d. No frozen or hit still there; the Warcry, the Rally and a second Ogre loop there; R12 is not mine; no tightening of the giants' top until the bar's place is ruled.
+- The three files over 3 MB that are on main (named above) are not made again. My pick: leave them; say if they should be cut.
+- Every landing that makes the committed replay anew moves these moments again. My pick: the proof is made again only with a rev that changes a body, and RECIPE.md names the main each picture is of.
+- FALLBACK (whole painted keys with squash and tilt by code, kit/03) stays open until Brandon names the account's plan; nothing is built on it.
+- Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Takes
+
+None in this rev. Giant Boar Raider 24, Siege-Breaker Ogre 23, Ironclad Captain 15, as before.
+
+## Dec 3, 2026, GIANTS STATE (each big body frozen and hit under reduced flashing, in the level; the proof cut to the wide window; the iPad and the two phones on the capture agent's rides; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 7:06 PM MT (994 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is cc3c84ad (it holds main fc03d98d); this report is the commit after it and changes no other file.
+
+### What the rev holds (dev tools, proof pictures, recipes; no painter, part, key, frame or test file changes since 044c15cb)
+
+- `src/world/bodies/big/dev/state.mjs`, `state-proof.py` (new) and `dev.ts` (the page says what the painter was last handed, and sets the player's flashing): the committed replay on the dev page at the wide window, the body told by the rules. A still of each big body frozen and one hit with the player's flashing at `reduced`, laid a body a sheet at 100 and 400 percent (the lead's YES of 2:00 PM MT).
+- `dev/still.mjs`, `dev/proof.mjs` and the three parts' `level-proof.py`: the wide window alone is drawn and made proof (the lead's ruling of 5:21 PM and YES of 5:31 PM MT). Out of the three proof/ folders: the 19 pictures that showed the iPad and the two phones as the wide ride's cut, and my own upright still of rev c09cbbc2 with its tool `dev/window-ride.mjs` (the capture agent's tool does the same, its word; its still stands in the place of mine).
+- `dev/window-proof.py` (new): lays the CAPTURE AGENT'S stills, whole and at their own size, the three windows side by side, a body and a moment, into the part's proof/ (7 sheets); it refuses a still whose sha256 is not the one of the capture agent's table. The stills themselves (21 files, 141 MB) and the rides stay under out/, not committed.
+- The Ogre's Overhead Smash and entry pictures are now of the committed replay at the wide window, not of my older rides (an open item of mine closed). Still of older rides: the clip named `entry then the first Breaker Charge` and the two pictures named `Work In Progress`.
+- Two take sheets renamed from `at the upright phone's size` to `at the size they were judged at` (RECIPE.md and my two rows of ASSETS.md say it): MEASURED on the pictures against their keys' own pixels, they were laid at about 190 px a L, where the built upright phone has 96.44. The script that laid them is not in the tree: why is UNKNOWN. The two takes' verdicts do not rest on a size (a stake painted in; the blade's length from key to key).
+
+### MEASURED on cc3c84ad
+
+- `nice -n 15 node src/world/bodies/big/dev/state.mjs` (replay `la1-1-none-seed-0`, committed packs): exit 0 in 97 seconds, 6 stills. Each line: the scene's item as the painter was last handed it, and the rules.
+  - Giant Boar Raider: frozen at step 18773 (item: no flash, stunned; rules: stunned, shows `frozen`); hit at step 18464 (flashing `reduced`; item: flash, not stunned; the painter's sink holds `reduced`).
+  - Siege-Breaker Ogre: frozen at step 40860, in the second of the 3 spans the rules hold him frozen in (in the first the knight stands over him); hit at step 39942.
+  - Ironclad Captain: frozen at step 13879; hit at step 6842.
+- I looked at the three sheets at 100 and 400 percent. Frozen: each body stands still in its key under the ice block the scene draws over it, the bar over it. Hit under `reduced`: none is drawn white; the giant and the Ogre look darker than in their plain stills; the Captain's tint is hard to tell from his plain look at 100 percent (said before, still so). In the Ogre's hit still a ring of the knight's weapons lies over his legs, as the game draws it.
+- `nice -n 15 node src/world/bodies/big/dev/proof.mjs`: exit 0 in 16.4 minutes, 1 line TO SEE (the Ogre's Charge clip holds 38 steps with a panel open). Moments, each the first with the body whole inside the wide window, under the top strip, the knight not over it: the giant's first Giant Hook tell, step 18714; the Ogre's first Breaker Charge tell, step 40005; the Captain's second Heavy Cleave tell, step 8252 (at the first he is not whole inside the wide window); his arrival, step 5548. As the scene's item says the body and as the rules say it: the same bytes, each body.
+- Two more runs of `still.mjs` on the committed replay, wide: the Ogre's first Overhead Smash tell, step 40267 (its clip holds 62 steps with a panel open), and his entry, step 39866. Both exit 0.
+- I looked at every picture the runs changed. To see, as the game draws it: at the Charge's tell (step 40005) the knight's burst and a ring cover most of the Ogre in the wide still; the Smash's and the entry's stills show him clear. The Captain's arrival still shows him under the top strip's panels at the top edge. The pictures named `every key alone` came out the same but for the JPEG's noise (the 100 percent ones measured against the committed: the largest difference 3 of 255) and are left as committed.
+- `nice -n 15 npx tsc --noEmit` exit 0; `node src/world/bodies/big/tops.mjs --check` exit 0.
+- The whole test, `nice -n 15 npm test`, alone: two runs on cc3c84ad. The second, 6:47 to 7:05 PM MT: exit 0 in 18.5 minutes, 708 files passed, 10,849 tests passed, 1 expected fail, 46 skipped, 13 todo.
+  - The first, 6:11 to 6:32 PM MT: exit 1 in 21.2 minutes, 8 tests of 5 files timed out and no other failed: tests/tools/picture-helpers.test.ts (2), tests/ui/carry.test.ts (2), tests/ui/paint-clip.test.ts (1), tests/world/kit/ui_kit.test.ts (2), tests/world/sheets/held.test.ts (1). None is a file of mine and none reads a file this rev changed.
+  - Why, MEASURED: the files of my work tree read slowly from the machine's memory, not from the code. The pack's check (`checkAll` of pipeline/art/pack.mjs, what held.test.ts times) took 35 to 42 seconds four times running with no fault, 38 of them inside the file read (node's profile); the Ogre's 23 originals (42 MB) read in 2.7 seconds each round from the work tree and in 12 milliseconds from a copy made that minute, with no block read from the disk (`vmstat`). After I told the kernel to let go of its kept pages of the tree's files (`posix_fadvise` DONTNEED, no file's bytes touched) and read them once, the same 23 files read in 12 milliseconds, the check ran in 6.8 seconds, the five files alone passed (63 tests, 2 skipped, exit 0) and the whole test passed as above. Why the kept pages had grown slow is UNKNOWN (the kernel's log names four `virtual machine fork` lines today).
+
+### The iPad and the two phones: which of the capture agent's rides each line stands on
+
+STATED by /root/capture_replay_builder (mail of 5:51 PM MT, its table GIANTS-STILLS.md, main fc03d98d): LA1.1, rider none, seed 0, three rides each BEGUN in its window's own shape (tools/lib/judged-ride.mjs, `windowStart`), the stills by tools/view.mjs in the ride's own window. The rides' sha256 begin: iPad 1ba695a09321 (41,665 steps), upright phone 8b0779d88203 (41,201 steps), sideways phone 3024ab8424ac (41,138 steps). MEASURED by me: the 21 stills' sha256 are the table's (`window-proof.py`, exit 0); the upright ride holds the same start, inputs, steps and end as my own ride of rev c09cbbc2; the body's place against the view's middle is reckoned from the table's numbers, and "whole inside" is by the frames' farthest top and side (tops.json) under the top strip's share of each ride's start view. I looked at all 21 stills, and at each body in them at 100 percent.
+
+| body, moment | iPad ride: step, still | upright phone ride: step, still | sideways phone ride: step, still | whole inside, under the top strip |
+|---|---|---|---|---|
+| Ogre, entry, 7 ticks in | 39672, 5073bfea2160 | 39583, acb1a1f60811 | 39290, 447bd8ac83d6 | all three |
+| Ogre, Breaker Charge tell at 85 percent | 39791, f5b3bb444def | 39702, 796c31e7a425 | 39409, c91e8a70f5c2 | iPad yes; upright NO, his farthest side passes the right edge by 0.61 L; sideways NO, his top 0.09 L into the top strip |
+| Ogre, Overhead Smash tell at 85 percent | 40112, 55e9fd894e51 | 39932, 640938a81b27 | 39654, 503311955039 | all three |
+| Ogre, Quake Stomp tell at 85 percent | 40335, 66875e98d05b | 40133, 6590ea8ba14e | 39980, 7fdbc599cc9a | all three |
+| Giant, Giant Hook tell at 85 percent | 18697, 737fbe284e06 | 18679, f98ffa1ba503 | 18614, 0f42d9d7d22a | all three |
+| Captain, Heavy Cleave tell at 90 percent | 5861, cac0fefa7c1f | 6114, a3be45edc02d | 6294, 78d253b74390 | all three |
+| Captain, arrival at 70 percent of its grace | 5544, 0abb6370d898 | 5544, 65d480b4fbff | 5582, 5eed6f921975 | none: iPad, his top 3.70 L into the top strip; upright, 6.64 L into it and his side 0.18 L past the right edge; sideways, his side 0.43 L past the right edge |
+
+- The painted bodies, not the stand-ins, are drawn in all three windows at every one of these moments (seen in the stills).
+- STATED by the capture agent on my question: its four judged rides each begin in their own window's shape; only `npm run view --window <another>` on a stored replay plays a recording in a window not its own, and says so by name.
+- The Ogre's entry in the upright phone: 4.49 L right of the view's middle at step 39583, whole inside. It agrees with my measure of rev c09cbbc2 to the hundredth.
+- To see, not mine to mend: (1) in the upright phone the window follows the knight and the ring is wider than the window, so at 85 percent of the first Charge's tell the Ogre is cut by the right edge (the still shows it) and the tell's box runs out of the window; (2) the Captain arrives where the top strip covers him in the iPad and the upright phone (the rules count him on screen from tick 5407 there).
+- Withdrawn lines of this report below (the Ogre "off the screen" in the upright phone, "none of the 7 tells had him whole inside the upright phone", every line about the iPad and the phones before 5:28 PM MT) stay withdrawn; the table above stands in their place.
+
+### NOT DONE
+
+- No still of a frozen or a hit body in the iPad or a phone: the states are of the wide window alone.
+- The Giant Boar Raider's and the Captain's other moments (the Warcry, the Rally) in the iPad and the phones; any second loop of the Ogre there.
+- R12 (the bar and the number over a body) is not mine; no tightening of the giants' top until the bar's place is ruled.
+- FALLBACK (whole painted keys with squash and tilt by code, kit/03) stays open until Brandon names the account's plan; nothing is built on it.
+- Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Takes
+
+None in this rev. Giant Boar Raider 24, Siege-Breaker Ogre 23, Ironclad Captain 15, as before.
+
+## Dec 3, 2026, GIANTS WINDOW (what the "3.65 L a side" of my proof was; the Ogre's entry measured on a ride begun in the upright phone; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 5:28 PM MT. MEASURED is what I ran on the files; STATED is what another hand said.
+
+### What was wrong in my proof (the manager's BUILD-32B 2 (g) 5e, through the lead)
+
+- MEASURED: the "3.65 L a side" was half the ground across in my proof's upright-phone still, by `src/world/bodies/big/dev/still.mjs` and its FACTS file. The proof plays ONE ride, the committed replay, begun in the wide window's shape (its start's view, 24 x 13.5 L; 28.17 x 15.84 L at that tick), and draws it in each window by the scene's cut (px a L, the larger of width over view width and height over view height). So its four windows of one tick show unlike ground: wide 28.17 x 15.84 L, iPad 21.13 x 15.84, upright phone 7.31 x 15.84, sideways phone 28.17 x 12.99. A fault of my proof against kit/02-SUBJECT.md l.19.
+- WITHDRAWN until a ride of each window's own shape is measured: every line of this report below, and of the proof's logs, that says a body stands outside, or not whole inside, the iPad or a phone (the Ogre's entry "off the screen" on the upright phone; "none of the 7 tells had him whole inside the upright phone"; the proof's TO SEE lines for those windows). The pictures of proof/ named iPad, upright phone and sideways phone are that cut too; they stay until the next rev takes them out.
+- RULED by the lead at 5:21 PM MT (my pick): my proof keeps the wide still alone; what the iPad and the two phones show comes from the capture agent's rides. Asked of /root/capture_replay_builder by one mail at 5:27 PM MT (LA1.1, rider none, seed 0; the Ogre's entry and tells first, then the Giant Hook's tell, the Captain's Heavy Cleave tell and arrival). No ride of his is in hand yet: no line here stands on one.
+
+### MEASURED on main fc03d98d (this branch at b61e8391: main merged, no file of mine changed by it)
+
+- `src/world/bodies/big/dev/window-ride.mjs` (new, a dev tool): rides the riders (bots/, their own start, mind and loop) at a named window's shape, as the app begins a play there (src/app/core.ts, `viewNow` and `capRowOfWindow`), and writes a replay under out/. Run once: `--window phoneUpright`, rider none, seed 0, LA1.1: exit 0 in 84 seconds; family upright_phone, cap row phone, top strip 0.2248 of the height; the view at the start 12.225 x 26.503 L; the run ends clear in 41,201 steps; played again from its file: equal at 117 of 117 checkpoints.
+- That ride played on my dev page in the upright phone, 1179x2556, the committed packs (`still.mjs --fight 1 --windows phoneUpright --probe 40`, then `--moment entry::0.12`): the view is 12.23 by 26.50 L at every phase of the Ogre's fight, 96.44 px a L. The plan's row (game-plan/BALANCE-feel.md l.59): 12.23 x 26.50 L and 96.4 px a L. So the built upright window shows the plan's ground across, 6.11 L a side.
+- The Ogre's entry on that ride: at the phase's first tick he stands 4.97 L right of the view's middle, 7 ticks in (step 39583) 4.49 L; 6.11 L a side. With the frames' farthest side (1.18 L, tops.json) he is whole inside the window at 7 ticks in (5.67 L), and at the first tick the widest frame of the part would pass the edge by 0.04 L (that frame is of the Charge, not of the entry: the entry's own keys were not measured apart). I looked at the still: he stands whole inside the window at the ring's right edge, the bar and the number over his head.
+- His seven tells on that ride (three loops; Charge, Smash, Quake), at each tell's first tick, by the probe's places: from the view's middle 3.75, 1.58, 0.91, 1.89, 0.03, 0.15 and 0.30 L across and 3.58 L up to 1.25 L down. With the one number of his top (3.461 L) and his side (1.18 L) each stands inside the window and under the top strip; the nearest is the first Charge's tell, 0.25 L under the strip. Measured at the first tick of each tell alone, by arithmetic on the rules' places, not on a picture.
+- MEASURED, not mine to mend: the top strip of that window as built is 22.5 percent of the height (5.96 L; `hudTopShareOf`, the block composed with the boss's bar, the first Text size), where the plan's row gives 16% and a clear height of 22.26 L (l.59); as built the clear height is 20.55 L.
+- Proof: `assets-src/body-la1-siege-breaker-ogre/proof/Dusk Knight - Siege-Breaker Ogre entry upright phone, a ride begun in that window - 1179x2556.png`.
+- On b61e8391 before this commit: `nice -n 15 npx tsc --noEmit` exit 0; `tops.mjs --check` exit 0; `npx vitest run tests/world/bodies tests/engine-math.test.ts tests/no-clock.test.ts`: 13 files, 229 passed, 4 skipped.
+
+### NOT DONE
+
+- The whole `npm test` on this rev (it adds a dev tool no test loads, a picture and this report).
+- The proof's tools cut to the wide still alone, and the cut pictures of the other windows taken out of proof/.
+- The Giant Boar Raider and the Ironclad Captain on a ride of a window's own shape; the iPad and the sideways phone for any body.
+- The frozen and the reduced-hit still of each big body in the level (the lead's YES of 2:00 PM MT; main holds WORLD 11 now).
+- FALLBACK (whole painted keys with squash and tilt by code, kit/03) stays open until Brandon names the account's plan; nothing is built on it.
+- Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+## Dec 3, 2026, GIANTS ON T34 (the whole test of the trial's tree with the giants' rev; no file of the game changed; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 4:00 PM MT. MEASURED is what I ran on the files; STATED is what another hand said.
+
+- 631f61b7: main f7c9f80a (STATED by the lead at 3:30 PM MT: T33D landed) merged into the branch; no rebase. MEASURED on it: `nice -n 15 npx tsc --noEmit` exit 0; `node src/world/bodies/big/tops.mjs --check` exit 0; `npx vitest run tests/world/bodies tests/engine-math.test.ts tests/no-clock.test.ts`: 13 files, 229 passed, 4 skipped. The whole `npm test` was not run on 631f61b7 itself.
+- By the lead's order of 3:40 PM MT: a scratch, f753544d, made by merging 631f61b7 into trial/t34 5e001e6f (parents: 5e001e6f, then 631f61b7; no conflict; it differs from trial/t34 by seven files, all mine: `src/world/bodies/big/index.ts`, `top.ts`, `tops.json`, `tops.mjs`, `tests/world/bodies/big/keys.test.ts`, `top.test.ts`, this report). Never pushed; the local branch is deleted; trial/t34 is not merged into this branch.
+- MEASURED on the scratch: the whole `npm test` (nice -n 15, alone): exit 0 in 18.4 minutes; 708 test files passed of 708; 10,849 tests passed, 1 expected fail, 46 skipped, 13 todo; no red.
+- NOT DONE on the scratch: the build, the host check, the level proof. STATED by the lead at 3:40 PM MT: trial/t34 itself was not yet green when the scratch was made.
+- No picture made. Takes stand: Giant Boar Raider 24, Siege-Breaker Ogre 23, Ironclad Captain 15.
+- FALLBACK (whole painted keys with squash and tilt by code, kit/03) stays open until Brandon names the account's plan; nothing is built on it.
+- Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## Dec 3, 2026, GIANTS TOP (one number a body: its highest drawn top, for the scene's health bar; and GIANTS HIT 2 measured whole; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 2:53 PM MT. MEASURED is what I ran on the files; STATED is what another hand said.

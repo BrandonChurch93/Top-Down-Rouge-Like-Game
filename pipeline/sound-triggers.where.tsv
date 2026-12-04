@@ -330,6 +330,7 @@ status	W069	Storm hit: Shock is set, then spent on the next hit	statusLaid	shock
 status	W071	Blight hit: Rot takes hold	statusLaid	rot
 beatAsked	L075	Elder Briar Witch: Hex-Cross Root Glyph	enemyBeat	glyph
 beatAsked	L076	Alpha Dire Wolf: Briar Snag catches	enemyBeat	snag
+beat	E087	A banner bearer falls and its links snap	enemyBeat	linksSnap
 beat	L078	Huntsman of the Glade: Glamour copy steps (thread-snap)	enemyBeat	copyStep
 beat	L079	Chime Caller: planted chime-staff is broken	enemyBeat	staffBroken
 beatAsked	L080	Chime Caller: Harmonic Cadence refresh pulse	enemyBeat	cadence
