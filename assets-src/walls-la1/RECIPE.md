@@ -354,7 +354,7 @@ WORKING pictures, not approved. No file of the game is changed by this sheet: th
 - OUT in the mean of the two windows, parts of a hundred: the smallest body: field 86, B 73, mend 1 63, mend 2 80, 1 and 2 74; the horn: field 82, B 61, mend 1 57, mend 2 73, 1 and 2 72; the keg: field 76, B 51, mend 1 50, mend 2 69, 1 and 2 67.
 - My pick on the sheet: mend 2 alone. The takes in it: the paving `original/floor_decals_t6.png` and the worn earth `original/floor_earth_t7.png` of floor-la1 (model `gpt_image_2_6_flare`), the base tile `original/floor_base_t9.png` (model `gpt_image_2_6_sunburst`); the thirteenth sheet's legend named the base's model for the whole floor, which was wrong for the paving and the earth.
 
-## THE TOPS BY COLUMN OF WHAT STANDS (Dec 4, 2026, 4:05 to 4:40 PM MT; the lead's ruling of 3:53 PM MT; the scene's builder's question of 3:55 PM MT, yes, the same round). No take, no picture changed
+## THE TOPS BY COLUMN OF WHAT STANDS (Dec 4, 2026, 4:05 to 4:23 PM MT; the lead's ruling of 3:53 PM MT; the scene's builder's question of 3:55 PM MT, yes, the same round). No take, no picture changed
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
@@ -373,6 +373,16 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 WORKING picture, not approved.
 
 - `proof/Dusk Knight - Working - Walled Courtyard gate G1 north on trial t41 - 1920x1984.jpg`: the game's own page of the build of origin/trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 (a worktree, `npm run build`), the interface on, the wide window, LA1.3, seed 20261202, a new save's first rider steered straight up, step 265, the knight at (0, -17.49); the window px for px and the box 480,150 to 1440,450 of it at 200 percent, nearest px; my own ride, no committed replay; the scratch script and the PNG are not kept. What a fresh eye would fault is in `work/reports/floors_builder.md`, the block of 4:40 PM.
+
+## THE UPPER GATE'S PIERS: THE FACE UNDER THEM IS THE RUN'S OWN (Dec 4, 2026, 4:39 to 4:58 PM MT; the lead's mail of 4:38 PM MT on the still of gate G1 north). No take: by script
+
+- THE FAULT, as the lead named it: "the dark hairlines where the wall's pieces join are a seam". THE CAUSE, MEASURED on the made run: not a join of two pieces. `gate_bay()` lays a pier at each side of the upper gate (a merlon's own columns of the ring, from its top to the foot) and paints the bay's dark line down both sides of it; the line down the OUTER side stood on the wall's face from the merlon to the foot, at 1608 and 1938 px of the 3547 px run.
+- THE MEND (`make.py`, `face_as_run()`, `GATE['jamb_px']` 2): after the run is cast and worn as before, the same run WITH NO BAY is cast by the same shares and worn by the same salt (the wall as it passes), and under each pier, from the course line under the merlon's block (`low_course_foot`, source row 65) down to the foot, each px takes the passing wall's colour wherever both stand there, up to 2 columns of the pier's own at the iron (the jamb's line stays). The merlon's block stays whole with its own outline. No alpha moves, so no outline, no top by column and no `part.json` moves.
+- MEASURED: `make.json` `run_top.gate.joint` (the lower run's own read-back, `joint_facts`, on the rows under the merlons): dark upright columns 4 before, 0 after; the least share of the light beside 0.213 and 0.224 before, 1.014 and 0.87 after. Per pier `face_as_run`: 20,151 and 20,149 px taken, 3 and 15 px kept the pier's own (where the passing wall is not solid).
+- MEASURED on the made pieces: `run_top.png` differs from the one before in 14,146 px, all in columns 1605 to 1675 and 1871 to 1941, rows 35 to 138; 0 px of alpha differ; `run_top_1.png` and `run_top_2.png` change, `run_top_0.png`, `run_top_3.png`, every other picture and `part.json` are byte for byte as before (`git status`).
+- THE COUNT THAT HOLDS IT (`tests/world/floors/walls.test.ts`, red first in ee3bc165): on the joined pieces the game loads, the columns where 0.7 of the solid rows are darker than 0.6 of the darker neighbour 3 px away, outside the gate's opening: 2 before (1608, 1938), 0 after, on the upper run and on the lower.
+- WHICH GATES: the upper wall's alone carried it. The lower wall's was mended on Dec 4 (`LOWER['gate']['face_as_run']`, the eighth sheet) and counts 0. The side walls' gates stand between stubs seen from above and the Bridge's rails' between painted posts; each has its own outline, which the count above would take for a line, so they are NOT under the count: looked at, at 200 percent, by eye alone.
+- A FRESH EYE WOULD FAULT: the wall's stones now end cut square at the iron with no post; the merlon's block over each pier keeps a short dark upright at its outer side where it stands before the top course; the gate still reads as a grille set flat against the wall (named for the look sample, not this rev's).
 
 ## NOT DONE
 

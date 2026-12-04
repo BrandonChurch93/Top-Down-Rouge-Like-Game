@@ -127,7 +127,7 @@ BREACH = {'cells': 7, 'share': 0.86, 'wander_l': 1.1, 'low_l': (1.3, 3.4), 'deep
 GATE_SETTING = 'escape_gate_width_L'
 # The name of the setting that says how far past a wall's inner face the camera shows (BALANCE-feel.md l.175, l.460).
 OVERSCAN_SETTING = 'camera_wall_overscan_L'
-GATE = {'pier_margin_px': 9, 'bar_step_px': 30, 'bar_px': 8, 'rail_px': 10, 'spear_px': 18, 'rise_px': 34, 'top_under_px': 26,
+GATE = {'pier_margin_px': 9, 'bar_step_px': 30, 'bar_px': 8, 'rail_px': 10, 'spear_px': 18, 'rise_px': 34, 'top_under_px': 26, 'jamb_px': 2,
         'iron': {'line': [9, 10, 13], 'dark': [33, 36, 43], 'mid': [62, 67, 76], 'light': [112, 119, 128]}}
 # (i) THE FOOT: the shade is the wall's own outline thrown down and to the right (the light of LA1 comes from
 # the upper left): as deep as `per_height` of the wall's height above the place, moved right by `lean` of the
@@ -913,6 +913,24 @@ def second_parapet(strip, src, line_rgb, salt):
 LOWER = {'in_part': True, 'order': (1, 2, 0), 'walk_bands': 2, 'walk_moves': (0.43, 0.17), 'face_more': False, 'ground_least_L': 0.25, 'lip_px': 3,
          'top': {'paler': 1.14, 'sat': 0.82, 'dark_kept': 0.4, 'light_kept': 0.6, 'moss_kept': 0.0, 'shade_px': 9, 'shade_depth': 0.5}, 'drop_salt': 'walls-la1 run_low', 'wear_salt': 'low',
          'gate': {'sill_as_walk': True, 'sill_light': 1.0, 'step_px': 9, 'step_depth': 0.0, 'face_as_run': True, 'jamb_px': 2}}
+def face_as_run(made, passes, gate, row0, jamb_px):
+    """The face under the upper gate's piers is the run's own. `made`: the run with its bay and piers, cast and worn;
+    `passes`: the same run with no bay, cast by the same shares and worn by the same salt (the wall as it passes).
+    Under each pier, from `row0` (the course line under the merlon's block: the block stays whole) down to the foot,
+    a px takes the passing wall's colour wherever both stand there (both solid), up to `jamb_px` of the pier's own
+    columns at the iron. No alpha moves, so no outline and no top moves; nothing else of `made` changes: the cast
+    and the wear were read before this."""
+    out = made.copy()
+    for pier in gate['piers']:
+        to, end = pier['at_px']
+        c0, c1 = (to, end - jamb_px) if pier['side'] == 'left' else (to + jamb_px, end)
+        both = (passes[row0:, c0:c1, 3] >= SOLID) & (made[row0:, c0:c1, 3] >= SOLID)
+        out[row0:, c0:c1, :3] = np.where(both[..., None], passes[row0:, c0:c1, :3], made[row0:, c0:c1, :3])
+        pier['face_as_run'] = {'rows_src_px': [int(row0), int(made.shape[0])], 'columns_src_px': [int(c0), int(c1)],
+                               'px': int(both.sum()), 'px_kept_the_piers_own': int((made[row0:, c0:c1, 3] >= SOLID).sum() - both.sum())}
+    return out
+
+
 JOINT = {'beside_px': 40, 'near_px': 3, 'share': 0.75}   # how a dark upright joint is read back (joint_facts)
 
 def joint_facts(low, g0, g1, row0):
@@ -1222,7 +1240,15 @@ def build():
     top_of[gate['x_l']:gate['x_r']] = gate['sill_top']
     cast_top, la1_top = cast_both(bayed)
     cast_top = worn(cast_top, top_of, 'top')
+    # The face under the piers is the run's own (GATE['jamb_px']; the lead's mail of Dec 4, 2026, 4:38 PM MT, on the
+    # still of gate G1 north in the game: the bay's dark line down each pier's outer side read as a seam of the wall).
+    # Laid after the cast and the wear are read, so no px of the run moves but under the two piers.
+    passes = settled(grown(*weathered(cast_both(broken, bayed)[0], top_of, 'top'), la1['moss']), la1, la1_spread)[0]
+    cast_top = face_as_run(cast_top, passes, gate, breaches['rows_px']['low_course_foot'], GATE['jamb_px'])
     cast_top, bars = gate_bars(cast_top, gate)
+    # Read back from the made upper run, as the lower run's is (joint_facts), on the rows under the merlons' blocks:
+    # no dark upright joint under a pier's outer side.
+    gate['joint'] = joint_facts(cast_top, gate['piers'][0]['at_px'][0], gate['piers'][1]['at_px'][1], breaches['rows_px']['low_course_foot'])
     k = run_px / cast_top.shape[1]
     top = scaled(cast_top, run_px, int(round(cast_top.shape[0] * k)))
     hw = top.shape[0]

@@ -1017,7 +1017,19 @@
           "at_px": [
             2791,
             2907
-          ]
+          ],
+          "face_as_run": {
+            "rows_src_px": [
+              65,
+              242
+            ],
+            "columns_src_px": [
+              2791,
+              2905
+            ],
+            "px": 20151,
+            "px_kept_the_piers_own": 3
+          }
         },
         {
           "side": "right",
@@ -1029,10 +1041,37 @@
           "at_px": [
             3249,
             3365
-          ]
+          ],
+          "face_as_run": {
+            "rows_src_px": [
+              65,
+              242
+            ],
+            "columns_src_px": [
+              3251,
+              3365
+            ],
+            "px": 20149,
+            "px_kept_the_piers_own": 15
+          }
         }
       ],
       "wide_L": 2.0,
+      "joint": {
+        "rows_src_px": [
+          65,
+          242
+        ],
+        "columns_px": 0,
+        "left": {
+          "least_share_of_the_light_beside": 1.014,
+          "columns_px": 0
+        },
+        "right": {
+          "least_share_of_the_light_beside": 0.87,
+          "columns_px": 0
+        }
+      },
       "bars": 11,
       "top_rows_px": [
         24,
@@ -1062,12 +1101,12 @@
     },
     "is": {
       "stone": {
-        "hue": 30.67,
+        "hue": 30.64,
         "sat": 0.295,
         "light": 0.545
       },
       "moss": {
-        "hue": 70.0,
+        "hue": 69.86,
         "sat": 0.686,
         "share": 0.1
       }
@@ -4158,12 +4197,12 @@
     "run_right_2_foot.png": "edba7ed5e08ec05a222608b035059ef0afb6c42ef2812a90bb1fef6b1e9bd8f6",
     "run_right_3.png": "f3eeb6f456ef1de99891b5b48bd0a0ac018ac040aeea37536a0a9b337201671d",
     "run_right_3_foot.png": "da68cca736ab6b218350088fce4d41d0a5f4eff56d3fa6fec33c22a5b5045228",
-    "run_top.png": "58c546df32a99b79d8fe89fc7bd6c38cca91979544b8bfd3c4ed2db5aa0312c3",
+    "run_top.png": "9742aed3d3c9d884537e6332a4d3277fd25639c787eecd21cedb10615b0ab717",
     "run_top_0.png": "0fea9e7c10eb027de25e8d7848ae0a557d36969248b136e7abd223935c46a93e",
     "run_top_0_foot.png": "318bb35b1eca6775025e1069b75aa2f03b6f69b8f9efbe66aa910ff6368e0b84",
-    "run_top_1.png": "8215c102273d199449ef30e3ebca67f68da6ea7e3bba9a7306806d689ed5007c",
+    "run_top_1.png": "67770d93d5907609352537e37cb3cb674f5417e12c13e17ac695a7caa8a83cdf",
     "run_top_1_foot.png": "55241a2b7f22c9728dde09415eb6553a2f007a35a745158022b9d525eb062254",
-    "run_top_2.png": "0af4d70c1da969026a1ca1b85ccbfeca39e00026bdfd188394bc7a8582b8f09a",
+    "run_top_2.png": "b6ab150b1a482fbdad0c2c983a9869ce960c51c2eb8b57e4174ace2d304e5884",
     "run_top_2_foot.png": "5c2a63f0452360d048d863bd837d40863f76809fc8a87ef711d5f000b263c681",
     "run_top_3.png": "1eb0dab69cde3f813ea4bc564c9bb514c594aa967d87a8a4068ff47cc9f65f9a",
     "run_top_3_foot.png": "7a6aab3b9c07c923df4afc6b99ca81bae1f503de57e0ff722545787e6e6eab1a"
