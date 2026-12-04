@@ -1,14 +1,43 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:50 PM MT (918 working minutes), finished and held.
 
-## MARKS 18, NOT HANDED IN (Dec 3, 2026, from 5:01 PM MT): BUILD-36, a square-ended lane with round corners
+## MARKS 18 (Dec 3, 2026, 5:01 to 5:47 PM MT): BUILD-36, a square-ended lane with round corners. FINISHED AND HELD
 
 Branch `agent/world-marks-offset` (apart, by the lead's YES of 5:05 PM MT; `agent/world-marks` stays at
-MARKS 17: code b6a8fa6a, the report's tip 1febd7cc). It is handed in only after the boss agent's mend is
-handed in (the lead's order of 5:01 PM MT: "the rules' shape first ... then the paint, in the same trial or a
-later one, never an earlier"). Until then nothing of it is in a handed tip.
+MARKS 17: code b6a8fa6a, the report's tip 1febd7cc). Code sha b65f59f6 (ff309450 the red test, 75c23bd8 the
+paint, 88f5ca34 the first pair, bbd4fcd9 the report so far, 2195a4b1 the merge of main fc03d98d, never
+rebased, 10ac4830 and b65f59f6 the second pair); this report's commit lies over it and changes this file
+alone. HELD by the lead's order of 5:01 PM MT ("the rules' shape first ... then the paint, in the same trial
+or a later one, never an earlier"): it enters a trial only with the boss agent's lanes mend or after it.
+Nothing of it is in `agent/world-marks`.
+
+MEASURED ON b65f59f6 (the branch with main fc03d98d merged; no scratch), niced, alone, 5:24 to 5:43 PM MT:
+`npm test` exit 0: plan-values --check passed, tsc 0, vitest 707 files passed, 10,883 passed, 0 failed,
+1 expected fail, 46 skipped, 13 todo, 1,134.36 s; `npm run build` exit 0 (dist/ 3,338 files, 93,544,934
+bytes). tests/world/marks alone: 5 files, 279 passed. `npm run mark-floor -- --check`: PASS (lines below, of
+75c23bd8; the merge of main changed no file of the marks).
+
+WITH THE BOSS AGENT'S MEND (its mail of 5:18 PM MT: the mark of a boss's lane is the contract's box equal to
+the card's rectangle; the shape that hurts is a stand-in capsule inside it; "paint from mark.shape, never from
+shape, for a lane"). The scene already draws a lane from the printed footprint through laneOf (model.ts
+l.1412 to l.1443, on main), so nothing is asked of the scene for it. MEASURED on two scratches, never pushed,
+deleted after:
+- f8f9756e (this branch at 2195a4b1 with agent/boss-lanes f61945e2), 5:19 to 5:23 PM MT: tsc 0;
+  tests/world/marks 279 passed; an own ride of LA1.1 seed 0 clear after 39,003 steps; by dev/ticks.mjs the
+  Charge's mark at step 38252 is a box 8.00 L long and 1.60 L wide, the shape that hurts a capsule inside it;
+  off the dark rim of the still the paint is 609 px by 173 px, 3.52 times as long as wide: 8.94 L by 2.54 L
+  (the same code on the rules of today: 718 px by 173 px, 4.15 times: 10.54 L by 2.54 L).
+- 29e7b091 (b65f59f6 with agent/boss-lanes 0393820e, the boss agent's tip at 5:45 PM MT), 5:44 to 5:46 PM MT:
+  tsc 0; tests/world/marks 279 passed; the same ride clear after 39,003 steps; the Charge's mark the same box.
+  No whole run was made on a scratch: the boss agent's sha is not named as handed in yet.
+- The Stampede lane of that ride (the enemies' agent's) still carries no mark and hurts as a capsule 1.00 L
+  in half width: it is painted as the rectangle that holds that capsule, grown, corners round, until the
+  enemies' mend carries its rectangle.
+- The lead's mail of 5:27 PM MT (the box readers' table, ruled): every lane mend uses the stand-in capsule
+  and carries the card's rectangle in the mark as a box for the paint; "the scene's laneOf and the marks'
+  painter read a box longer than wide rightly, MEASURED in the table". No line of it names a file of mine.
 
 THE ORDER (the manager's BUILD-36, 4:54 PM MT, by the lead's mail of 5:01 PM MT): "the paint is the card's
 rectangle grown by 0.47 L as a true offset with round corners, 8.94 L by 2.54 L for the Charge ... the
@@ -66,8 +95,7 @@ THE TEST, RED FIRST (MEASURED)
   `npm run mark-floor -- --check` PASS: LA1 10th percentile 3.68:1, 99.7% of the dark edge has its pale edge
   within 12 px; LA2 3.39:1, 100.0%; LA8 6.27:1, 100.0% (the same lines as MARKS 17: the three pairs hold no
   lane's corner). The run was made before the last change of that commit, comments alone (tsc 0 after it).
-- NOT RUN: the whole `npm test` and `npm run build`. They are owed on the rev that is handed in, on a
-  scratch of the trial's tip of that hour, niced, alone.
+- The whole `npm test` and `npm run build`: above, on b65f59f6.
 
 THE PICTURE (assets-src/marks/proof/, its line in MADE.txt)
 - `Dusk Knight - Marks pair BUILD-36 square-ended lane before with square corners and now with round corners
@@ -76,6 +104,11 @@ THE PICTURE (assets-src/marks/proof/, its line in MADE.txt)
   now, at 100% and 300%, on the painted floor of LA1 and on the stand-in ground, beside the approved FX6-3
   moment 2. MEASURED: before and now differ in about 1,600 pixels a still, all inside the lane's own box, at
   its four corners.
+- `Dusk Knight - Marks pair BUILD-36 Breaker Charge on the rules of today 10.54 L long and with the boss
+  lanes mend 8.94 L long own ride on a scratch - 1488x2374.png` (10ac4830; its time in MADE.txt mended in
+  b65f59f6: I had written a time not read off the clock): the same code of the marks on the rules of today
+  (left) and with the boss agent's mend f61945e2 on the scratch f8f9756e, my own ride made there (right), on
+  the painted floor and the stand-in ground at step 38291 and the live lane at step 38345.
 - What a fresh eye would fault (kit/FAULTS.md l.7; no number, rule 6): "does not match the approved
   picture": the lane of FX6-3 has square corners in all three moments and this one's are round. It is the
   order (BUILD-36 names GAME-PLAN-settings.md l.132 over the picture); I say it so that nobody finds it
@@ -83,8 +116,9 @@ THE PICTURE (assets-src/marks/proof/, its line in MADE.txt)
   widths round the corner.
 
 NOT DONE
-- The hand-in, the whole run, the mail of the rev: they wait for the boss agent's mail of what the mark
-  carries and for its mend to be handed in.
+- Landing: held until the boss agent's lanes mend is handed in (asked of it at 5:25 PM MT which sha and
+  when; no answer by 5:47 PM MT).
+- No whole run with the boss agent's mend: two scratches measured the marks' tests, tsc and a ride (above).
 - A lane shorter than it is wide has no way of its own until the scene hands `angle` and `size2` (asked;
   the lead's 5:05 PM MT: it goes to the scene's agent and into kit/REQUESTS.md): I paint what is handed.
 - The neutral looks on a lane (the bracket, the plain dashes) lie on the card's rectangle itself, not grown:
