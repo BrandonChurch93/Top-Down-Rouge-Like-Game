@@ -1,9 +1,9 @@
 # The ledger of picture memory (game-plan/STORES.md l.175). Made by `node src/app/doorways/picture-memory.mjs` from the pictures under public/; never edited by hand.
-# A picture costs its width times its height times 4 bytes (red, green, blue, alpha) while it is loaded. The base stays loaded (a pack's hold "run", or none); the menus (a pack's hold "menus") are released when a land is loaded and loaded again when the menus stand, and their files are kept as they were fetched meanwhile (bytes_kept), so the peak counts them; a land's pictures are loaded for that land and released after it.
+# A picture costs its width times its height times 4 bytes (red, green, blue, alpha) while it is loaded. The base stays loaded (a pack's hold "run", or none); the menus (a pack's hold "menus") are released when a land is loaded and loaded again when the menus stand, and their files are kept as they were fetched meanwhile (bytes_kept), so the peak counts them; a land's pictures are loaded for that land and released after it. A picture marked "over" (drawn only by screens that stand over a land whose ride neither goes nor stands still) or "asked" (held only while something that can show it stands) is let go while a ride goes and can stand beside the menus and beside a land: the peak counts both groups whole with either, and their files as kept.
 # sheet side at most	4096 px
 # danger line	300 MB
 group	file	width_px	height_px	bytes_loaded	bytes_kept
-base	assets/common/common-0.webp	2048	1756	14385152	0
+base	assets/common/common-0.webp	4096	1240	20316160	0
 base	assets/items/blight_curse.webp	354	432	611712	0
 base	assets/items/cathedral_of_dawn.webp	432	432	746496	0
 base	assets/items/censer.webp	326	414	539856	0
@@ -68,8 +68,8 @@ base	assets/ui/icon/icon-any-192.png	192	192	147456	0
 menus	assets/ui/icon/icon-any-512.png	512	512	1048576	454285
 base	assets/ui/icon/icon-maskable-192.png	192	192	147456	0
 base	assets/ui/icon/icon-maskable-512.png	512	512	1048576	0
-base	assets/ui/kit/art.defeat.knight.png	410	141	231240	0
-base	assets/ui/kit/art.defeat.knight.sword.png	410	194	318160	0
+over	assets/ui/kit/art.defeat.knight.png	410	141	231240	113126
+over	assets/ui/kit/art.defeat.knight.sword.png	410	194	318160	156630
 base	assets/ui/kit/badge.gold.png	652	72	187776	0
 menus	assets/ui/kit/badge.iron.png	583	72	167904	37818
 base	assets/ui/kit/banner.danger.png	715	153	437580	0
@@ -105,8 +105,8 @@ base	assets/ui/kit/button.small.gold.png	1278	192	981504	0
 base	assets/ui/kit/button.small.iron.png	1115	192	856320	0
 base	assets/ui/kit/cap.bumper.webp	436	206	359264	0
 base	assets/ui/kit/cap.round.webp	297	304	361152	0
-base	assets/ui/kit/cap.small.webp	386	208	321152	0
-base	assets/ui/kit/cap.trigger.wide.png	1405	462	2596440	0
+over	assets/ui/kit/cap.small.webp	386	208	321152	83994
+over	assets/ui/kit/cap.trigger.wide.png	1405	462	2596440	761897
 base	assets/ui/kit/card.frame.dark.png	1160	447	2074080	0
 base	assets/ui/kit/card.frame.default.png	1075	374	1608200	0
 base	assets/ui/kit/card.frame.evolved.webp	2046	602	4926768	0
@@ -119,13 +119,13 @@ base	assets/ui/kit/divider.arm.png	961	155	595820	0
 base	assets/ui/kit/divider.star.png	143	155	88660	0
 base	assets/ui/kit/divider.webp	1393	211	1175692	0
 menus	assets/ui/kit/field.text.png	969	154	596904	145452
-base	assets/ui/kit/floor.iron.webp	1536	1024	6291456	0
+over	assets/ui/kit/floor.iron.webp	1536	1024	6291456	1617060
 base	assets/ui/kit/floor.parchment.webp	1530	969	5930280	0
-base	assets/ui/kit/flourish.rule.png	1185	72	341280	0
-base	assets/ui/kit/frame.page.corners.t2.png	1500	800	4800000	0
-base	assets/ui/kit/frame.page.rails.t1.png	1499	800	4796800	0
+over	assets/ui/kit/flourish.rule.png	1185	72	341280	48038
+over	assets/ui/kit/frame.page.corners.t2.png	1500	800	4800000	203825
+over	assets/ui/kit/frame.page.rails.t1.png	1499	800	4796800	160073
 base	assets/ui/kit/frame.ready.webp	352	346	487168	0
-base	assets/ui/kit/header.bar.png	1363	216	1177632	0
+over	assets/ui/kit/header.bar.png	1363	216	1177632	293574
 base	assets/ui/kit/header.plate.png	1390	240	1334400	0
 menus	assets/ui/kit/icon.achievement.all_six_ablaze.png	228	228	207936	89717
 menus	assets/ui/kit/icon.achievement.bound_in_union.png	228	228	207936	96620
@@ -171,22 +171,22 @@ base	assets/ui/kit/icon.quit.png	74	75	22200	0
 base	assets/ui/kit/icon.reroll.png	69	65	17940	0
 base	assets/ui/kit/icon.restart.png	69	75	20700	0
 base	assets/ui/kit/icon.resume.png	64	75	19200	0
-base	assets/ui/kit/icon.single.card_pair.png	48	45	8640	0
-base	assets/ui/kit/icon.single.chest.png	48	37	7104	0
-base	assets/ui/kit/icon.single.winged_heart.png	48	34	6528	0
+over	assets/ui/kit/icon.single.card_pair.png	48	45	8640	5648
+over	assets/ui/kit/icon.single.chest.png	48	37	7104	4871
+over	assets/ui/kit/icon.single.winged_heart.png	48	34	6528	3736
 base	assets/ui/kit/icon.skip.png	75	62	18600	0
-base	assets/ui/kit/icon.stat.area.png	36	33	4752	0
-base	assets/ui/kit/icon.stat.armour.png	31	36	4464	0
-base	assets/ui/kit/icon.stat.attack_speed.png	36	34	4896	0
-base	assets/ui/kit/icon.stat.damage.png	36	36	5184	0
-base	assets/ui/kit/icon.stat.gold.png	33	36	4752	0
-base	assets/ui/kit/icon.stat.healing.png	36	36	5184	0
-base	assets/ui/kit/icon.stat.health.png	36	33	4752	0
-base	assets/ui/kit/icon.stat.hourglass.png	90	113	40680	0
-base	assets/ui/kit/icon.stat.level.png	87	102	35496	0
-base	assets/ui/kit/icon.stat.mount_speed.png	36	36	5184	0
-base	assets/ui/kit/icon.stat.pickup.png	35	36	5040	0
-base	assets/ui/kit/icon.stat.xp.png	36	36	5184	0
+over	assets/ui/kit/icon.stat.area.png	36	33	4752	2702
+over	assets/ui/kit/icon.stat.armour.png	31	36	4464	3170
+over	assets/ui/kit/icon.stat.attack_speed.png	36	34	4896	3201
+over	assets/ui/kit/icon.stat.damage.png	36	36	5184	2392
+over	assets/ui/kit/icon.stat.gold.png	33	36	4752	3295
+over	assets/ui/kit/icon.stat.healing.png	36	36	5184	3599
+over	assets/ui/kit/icon.stat.health.png	36	33	4752	2876
+over	assets/ui/kit/icon.stat.hourglass.png	90	113	40680	21221
+over	assets/ui/kit/icon.stat.level.png	87	102	35496	9253
+over	assets/ui/kit/icon.stat.mount_speed.png	36	36	5184	3497
+over	assets/ui/kit/icon.stat.pickup.png	35	36	5040	2784
+over	assets/ui/kit/icon.stat.xp.png	36	36	5184	3499
 base	assets/ui/kit/icon.step_left.png	55	72	15840	0
 base	assets/ui/kit/icon.step_right.png	55	72	15840	0
 menus	assets/ui/kit/icon.tick.png	73	66	19272	6357
@@ -205,10 +205,10 @@ menus	assets/ui/kit/node.open.webp	350	352	492800	143940
 base	assets/ui/kit/panel.crest.png	407	113	183964	0
 base	assets/ui/kit/panel.frame.webp	1439	917	5278252	0
 menus	assets/ui/kit/panel.gold.png	1283	861	4418652	1625889
-base	assets/ui/kit/panel.parchment.frame.webp	721	720	2076480	0
-base	assets/ui/kit/panel.parchment.ornament.png	216	162	139968	0
+over	assets/ui/kit/panel.parchment.frame.webp	721	720	2076480	55198
+over	assets/ui/kit/panel.parchment.ornament.png	216	162	139968	30047
 menus	assets/ui/kit/path.dash.travelled.png	27	11	1188	873
-base	assets/ui/kit/pennant.victory.png	780	197	614640	0
+over	assets/ui/kit/pennant.victory.png	780	197	614640	178358
 base	assets/ui/kit/pill.dark.plain.h160.png	847	160	542080	0
 base	assets/ui/kit/pill.dark.plain.png	381	72	109728	0
 base	assets/ui/kit/pill.dark.png	302	90	108720	0
@@ -218,22 +218,22 @@ base	assets/ui/kit/pips.diamond.empty.png	60	63	15120	0
 base	assets/ui/kit/pips.diamond.filled.png	60	63	15120	0
 menus	assets/ui/kit/pips.dot.empty.png	61	63	15372	6624
 menus	assets/ui/kit/pips.dot.filled.png	61	63	15372	8069
-base	assets/ui/kit/pips.square.empty.webp	236	239	225616	0
-base	assets/ui/kit/pips.square.filled.webp	236	238	224672	0
+over	assets/ui/kit/pips.square.empty.webp	236	239	225616	71826
+over	assets/ui/kit/pips.square.filled.webp	236	238	224672	86626
 base	assets/ui/kit/pips.star.filled.png	256	241	246784	0
 menus	assets/ui/kit/plaque.land.png	1927	681	5249148	699643
 base	assets/ui/kit/plate.boss_name.png	1809	159	1150524	0
 base	assets/ui/kit/plate.lesson.png	1189	133	632548	0
 base	assets/ui/kit/plate.lesson.stud.png	18	18	1296	0
 base	assets/ui/kit/plate.level.png	407	58	94424	0
-base	assets/ui/kit/plate.name.mount.png	1416	154	872256	0
+over	assets/ui/kit/plate.name.mount.png	1416	154	872256	174020
 base	assets/ui/kit/plate.note.png	1066	150	639600	0
 base	assets/ui/kit/plate.notice.png	1391	139	773396	0
 base	assets/ui/kit/plate.notice.stud.png	9	9	324	0
 base	assets/ui/kit/plate.row.webp	2040	478	3900480	0
-base	assets/ui/kit/plate.wallet.png	585	156	365040	0
+over	assets/ui/kit/plate.wallet.png	585	156	365040	94737
 menus	assets/ui/kit/plinth.webp	1712	414	2835072	873882
-base	assets/ui/kit/ring.medallion.png	411	375	616500	0
+over	assets/ui/kit/ring.medallion.png	411	375	616500	88102
 menus	assets/ui/kit/scroll.thumb.png	36	127	18288	6805
 menus	assets/ui/kit/scroll.track.webp	206	538	443312	108202
 menus	assets/ui/kit/scroll.track.well.png	206	538	443312	1159
@@ -242,7 +242,7 @@ base	assets/ui/kit/seal.png	240	240	230400	0
 base	assets/ui/kit/seal.star.pale.png	115	120	55200	0
 base	assets/ui/kit/seal.star.wax.png	115	120	55200	0
 base	assets/ui/kit/section.pill.png	800	120	384000	0
-base	assets/ui/kit/section.strip.gold.png	864	108	373248	0
+over	assets/ui/kit/section.strip.gold.png	864	108	373248	137078
 base	assets/ui/kit/section.strip.iron.webp	2078	214	1778768	0
 base	assets/ui/kit/slot.hud.final.png	440	440	774400	0
 base	assets/ui/kit/slot.hud.png	220	220	193600	0
@@ -253,12 +253,14 @@ base	assets/ui/kit/tab.selected.png	677	192	519936	0
 base	assets/ui/kit/tab.unselected.png	671	192	515328	0
 menus	assets/ui/kit/tag.new.png	240	87	83520	22826
 base	assets/ui/kit/timer.flourish.png	200	99	79200	0
-base	assets/ui/kit/tooltip.pointer.webp	239	217	207452	0
-base	assets/ui/kit/tooltip.webp	759	314	953304	0
+over	assets/ui/kit/tooltip.pointer.webp	239	217	207452	41804
+over	assets/ui/kit/tooltip.webp	759	314	953304	111940
 menus	assets/ui/kit/well.art.chosen.png	564	540	1218240	231712
 menus	assets/ui/kit/well.art.locked.png	564	540	1218240	231982
 base	assets/ui/kit/well.art.png	564	540	1218240	0
-# sum	base	197 files	151.5 MB
+# sum	base	162 files	129.7 MB
+# sum	over	35 files	27.7 MB
+# sum	asked	0 files	0.0 MB
 # sum	menus	55 files	28.2 MB
 # sum	LA1	3 files	118.0 MB
 # sum	LA2	0 files	0.0 MB
@@ -269,4 +271,5 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
 # kept	the files of the menus, as fetched	55 files	7.5 MB
-# peak	the base, the kept bytes of the menus' files and LA1	277.0 MB	of 300 MB
+# kept	the files marked over, as fetched	35 files	4.6 MB
+# peak	the base, the pictures marked over, the kept bytes of the let-go files and LA1	287.5 MB	of 300 MB

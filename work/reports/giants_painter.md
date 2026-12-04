@@ -1,5 +1,69 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, THE OGRE'S ENTRY AND THE THREE HITS IN THE IPAD AND THE TWO PHONES, MADE AGAIN (the map's row O392; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 1:46 PM MT of Dec 4 (2,114 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 1:09 PM MT: "YOUR ORDER OF WORK stays land 1 first: the Houndmaster's WAITING row when his pack lands, the regular Rammer with the column Heavy, the Captain's ring, O392." The first three wait on others (below); O392 is the one I can do.
+- Row O392 of `work/OWED.md`: "the stills made again on main 5a9039bf, which holds f00e5946, with a ride of each window's own shape"; my report of 6:46 AM MT: "the bodies' new tint under reduced changes the three hit sheets: owed, by script".
+
+### What was made
+
+- Three rides of my own recorded anew on the tree 757fc0305fa4ae6014d90a02cfc9603c5eb1a813 (it holds the trial's head 0592589fb65cbc9928d859da74709862bbc6639e), LA1.1, rider none, seed 0, each begun in its window's own shape: `nice -n 15 node src/world/bodies/big/dev/window-moments.mjs --hits`, 1:10 to 1:35 PM MT, exit 0. Rides and 49 stills stay under out/ (377 MB), not committed.
+- NEW, under the Ogre's part, no file of src/: `entry-measure.mjs` (his entry read from the rules in each ride, `proof/entry-measures.json`, two stills of the upright phone) and `entry-proof.py` (the sheet).
+- Sheets: the Ogre's entry in the upright phone (new); his later loop's three tells and his ice in the three windows (4, in the place of those of the rides of 6955172e); the hit under Flashing on, reduced and off of the Giant Boar Raider, the Ogre and the Captain (3, in the place of those of seed 20261202, which are out of the tree). One bullet in each of the three RECIPE.md.
+
+### MEASURED
+
+- Each ride "recorded and played again equal": iPad 41,788 steps, upright phone 41,481, sideways phone 42,172.
+- THE OGRE'S ENTRY IN THE UPRIGHT PHONE: at step 39852, the first at which the fight's body is the Ogre, he stands 5.35 L left of the view's middle in a view 12.23 L across; the widest frame of his part would pass the window's left side by 0.41 L; whole inside under the top strip from step 39870, 18 steps on. iPad and sideways phone: whole inside at the first step. The two stills differ in 2,744,134 px. SEEN: the figure drawn at the first step stands inside the window's side. HE ENTERS ON THE SCREEN. (My measure of rev c09cbbc2, of another ride: 0.04 L past the side, whole 7 ticks in.)
+- His later loop in the upright phone: the Breaker Charge's tell (step 40816), the Overhead Smash's (40998) and the ice (40181) whole inside, under the top strip, the knight not over him. THE QUAKE STOMP'S TELL (41185): whole inside, but the knight stands over him, in all three windows, at the one time each ride holds.
+- The hits: on, reduced and off differ inside the body's box in all nine (the least pair 6,474 px, the Captain in the iPad). SEEN: under `reduced` a grey wash with the body's shapes through it, where the sheets before showed the tint hard to tell.
+- `npm run -s marks`: PASS, 582 pictures read, 0 with no row. `npx vitest run tests/world/bodies tests/packs/rules.test.ts`: 30 files, 29 passed, 1 failed (481 tests: 453 passed, 1 failed, 27 skipped): `tests/world/bodies/big/top.test.ts`, the Giant Battering Rammer against the head's pack, the red named with 15e2448636d699803af780151ec609294c93d104. NO WHOLE RUN was made: no file under src/ or tests/ changed since that sha.
+
+### FAULTS I NAME
+
+- In the upright phone the Boar's hit (step 18530) and the Ogre's (step 39855, 3 steps after his entry) stand at the window's left side: their boxes are cut by it, and a panel of the game lies over the Boar's lower half. The ride holds one clear hit of each.
+- The Quake Stomp's tell shows the knight and the marks and little of the Ogre in this ride; its picture clear of the knight is still the one of seed 20261202, of an older tree.
+
+### STATED by the lead, logged here
+
+- 1:09 PM MT: 757fc0305fa4ae6014d90a02cfc9603c5eb1a813 TAKEN for the round after in the place of 15e24486; land 1's floor is enough for the look of la2 and la3; they are packed only after the packs' round has landed. FAULTS OWED WITH LAND 3, not for now: "the tell with the hook clear of the body's outline, and the Leech's fore-body reared so that it stands as tall as it lies long; one take each at the most, offered on a sheet first."
+- 1:14 PM MT: "THE HOUNDMASTER WAITS ONE ROUND" (the iPad's played peak with him 296.3 MB, without 282.5); "Your WAITING row stays until then".
+
+### NOT DONE
+
+- The Boar's and the Captain's other window sheets (Warcry Rally, Shield-Wall Rally, ice) were not made again: no key of theirs changed.
+- The Houndmaster's WAITING row; the regular Battering Rammer's line (the column Heavy is not on main); the ring on the Captain's line (the lead says when); the faults owed with land 3.
+
+## Dec 4, 2026, LAND 2'S AND LAND 3'S GIANTS DRAWN BY THE GAME (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 1:03 PM MT of Dec 4 (2,071 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 12:57 PM MT: "NEXT for you: land 2's game-drawn still"; "la2 goes on the game's list after its game-drawn still is seen by me; la3 after my look at your three key sheets ... and its own game-drawn still"; "you say in one line in which level and at what time of its clock the rules first place him".
+- The lead's mail of 12:48 PM MT: 15e2448636d699803af780151ec609294c93d104 "TAKEN for the round after".
+
+### What was made
+
+- `assets-src/body-la2-giant-briar-thrall/level-proof.py` and `assets-src/body-la3-giant-bog-drowned/level-proof.py`, each with its sheet and `level-measures.json` under `proof/`: the land's three giants, standing and in the tell of their first attack, drawn by their own painters through the scene's sink beside the Giant Boar Raider in the first fight of a ride of LA1.1. No file under src/ or tests/ changed since 15e2448636d699803af780151ec609294c93d104.
+
+### MEASURED
+
+- THE COMMITTED REPLAYS ARE REFUSED ON THIS HEAD (12:45 PM MT): "This replay was made on the data set 95cd29a3...; the data set here is 71663691.... It is refused and not played." (STATED by the lead at 11:58 AM MT: the capture's builder makes them anew.) So the stills play a ride of the bots made on this tree: `node bots/run.mjs --level LA1.1 --seeds 1 --rider none`, 1 of 1 rides reached an end, "equal at 121 of 121 checkpoints and at the end"; the file stays under out/.
+- The stills: wide window 1920x1080, step 18700, tick 18440, 64.92 px a L, packs made of assets-src/ (la2: 348 frames, 42,401,792 bytes of picture memory; la3: 348 frames, 40,501,248 bytes; la1 with every part of this tree: 1,506 frames, 126,422,160 bytes).
+- Land 2: in each of the six cells the still with them and the still without differ by more than 15 of 255 in 8,603, 7,851, 11,073, 10,084, 8,269 and 12,200 px; 0 px differ outside the cells. Land 3: 7,744, 6,866, 10,395, 9,892, 6,354 and 12,004 px; 0 px outside.
+- WHERE THE RULES FIRST PLACE THE HOUNDMASTER, read from the data and not ridden: he is E2 of LA1 (src/data/plan-tables/ENEMIES-behaviours.json, table L686); level 2's slot 1 is E2 (table L678); slot 1 of levels 1 and 2 falls at 90 s of the wave clock (src/data/views.json, eliteTimes, setting elite_times_s). So LA1.2, 1:30 of the wave clock. `node bots/run.mjs --level LA1.2` did not ride ("the cells table has no row for land 1, level 2, rider none"); bots/out/levels.md says LA1.2, seed 0: 5 of 5 elites met.
+- THE EYE on the two sheets: all six of each land stand whole on the floor with their rim, at the Boar's size. The Giant Bog Drowned's tell parts little from its stand at this size (the hook a little higher); the Giant Marsh Leech, lying, reads smaller than the upright giants at the same drawn length.
+
+### NOT DONE
+
+- The floor under them is land 1's: no level of land 2 or 3 is ridden by a ride I can play. Their place is the page's, not the rules'.
+- The Houndmaster's WAITING row stays until the pack of land 1 that holds him lands. The regular Battering Rammer's line waits for the column Heavy. The ring on the Captain's line, O392.
+
 ## Dec 4, 2026, LAND 3'S SHEETS AND CODE, THE LINE THAT WAITS FOR ITS PACK, ON THE TRIAL'S HEAD (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 12:06 PM MT of Dec 4 (2,014 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
