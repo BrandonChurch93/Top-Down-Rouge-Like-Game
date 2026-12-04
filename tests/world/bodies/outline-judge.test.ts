@@ -25,7 +25,7 @@ const MINE: [string, string][] = [
 interface Place { worst: number; best: number; patches: number[] }
 interface Judge {
   strength: number; line: number; gate: number; patches: number; windows: string[]; floors: string[]; underGate: string[]; checkWorst: number;
-  bodies: Record<string, { edges: string | null; windows: Record<string, Record<string, Place | number>> }>;
+  bodies: Record<string, { part: string; edges: string | null; windows: Record<string, Record<string, Place | number>> }>;
 }
 const judge = (existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : null) as Judge | null;
 const config = JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8')) as { windows: Record<string, unknown> };
@@ -64,8 +64,10 @@ describe('the judge of the outline as baked', () => {
     expect(under, `${part}: under the gate ${judge!.gate}`).toEqual([]);
   });
 
-  it('names no body under the gate, the giants\' painter\'s among them', () => {
+  it('names no body under the gate, the giants\' painter\'s among them, and measured each one\'s edge frames as they lie', () => {
     expect(judge!.underGate).toEqual([]);
+    const stale = Object.entries(judge!.bodies).filter(([, b]) => b.edges !== edgesSha(b.part)).map(([name]) => name);
+    expect(stale, 'baked after the judge\'s run; run the judge again').toEqual([]);
     for (const [name, b] of Object.entries(judge!.bodies)) for (const w of judge!.windows) for (const f of judge!.floors) {
       expect((b.windows[w]![f] as Place).worst, `${name}, ${w}, ${f}`).toBeGreaterThanOrEqual(judge!.gate);
     }
