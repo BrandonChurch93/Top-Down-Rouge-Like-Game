@@ -340,14 +340,23 @@ export const PUFF = {
    * glow on the floor are danger's alone, game-plan/LEAD-RULINGS.md l.377).
    */
   body: CENSER.under,
-  /** At a death: the strike's second lay, as light on the body that bursts (LR328 (3): light sits on a thing or a body). */
-  glow: 0.45,
-  /** At a death: the strike in the middle is laid at the most as large as the pack holds it, from this share of that. */
+  /**
+   * At a death: what the rot leaves on the floor under the curls, a faint dark stain (BUILD-47 2, the manager, by
+   * the lead's mail of Dec 4, 2026, 6:12 AM MT: "What lies on the floor beyond, the stain and the spread's curls,
+   * stays in the capped layer"; the approved FX5-6, kit/06-ASSETS.md l.130 to l.132, moment 3). The Blight Curse's
+   * strike as a shape, in `stainTint`, laid flat (`stainFlat` of its painted height), at the most as large as the
+   * pack holds it (`most`), at `stain` of the curls' own most opacity, in by `stainBy` of the shown life and out
+   * with it; with the curls under it never over the plan's most for a ground effect. Paint, once; no light.
+   */
+  stain: 0.6,
+  /** A dark moss, no red in it: never the danger colour (game-plan/BALANCE-weapons.md l.1212). A colour, not a number of the game. */
+  stainTint: 0x22331a,
+  stainFlat: 0.55,
+  stainBy: 0.35,
   most: 1,
-  strikeFrom: 0.6,
   /**
    * A circle whose middle is within this share of its radius of the knight's shown place is his own puff: no
-   * strike on him. (A puff is laid at his place on one tick and listed on where it lay while he rides on, so
+   * stain under him. (A puff is laid at his place on one tick and listed on where it lay while he rides on, so
    * the two places are not one after that tick.)
    */
   own: 0.3,
@@ -362,11 +371,12 @@ export const PUFF_FRAME = `${CENSER_PART}/curls`;
  * the circle's middle; size = its radius; x2, y2 = the knight's shown place (kit/REQUESTS.md R48); t = the
  * share of the shown life. `radiusL`: the radius the curls end at as painted (the Censer's part.json).
  * The curls are thrown out to the rules' radius in the blight's green and thin to nothing: paint, once. Where the
- * circle is not the knight's own (a death's; `PUFF.own`), the Blight Curse's strike is laid in its middle: the rot
- * bursts from the body. `mostAlpha`: the plan's most opacity of a ground effect (game-plan/BALANCE-weapons.md
- * l.1211): the curls lie on the floor and are laid at `PUFF.body` of it on the tick they are laid and at less
- * after. The strike at a death is no paint of the floor: it sits on the body that bursts and keeps its own
- * strength (a PICK, said in work/reports).
+ * circle is not the knight's own (a death's; `PUFF.own`), a faint dark stain is left in its middle (`PUFF.stain`).
+ * `mostAlpha`: the plan's most opacity of a ground effect (game-plan/BALANCE-weapons.md l.1211): the curls lie
+ * on the floor and are laid at `PUFF.body` of it on the tick they are laid and at less after, and the stain over
+ * them is held so that the two together stay at or under it.
+ * NOTHING HERE IS A STRIKE OR A LIGHT (BUILD-47 2): the bright strike at a death is the dying body's own look,
+ * laid by `rotBurst` below on the death's `burst` item, outside the ground's layer and inside the body's picture.
  */
 export function sporePuff(book: FrameBook, settings: SettingsOf, radiusL: number, mostAlpha: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
@@ -381,13 +391,106 @@ export function sporePuff(book: FrameBook, settings: SettingsOf, radiusL: number
     const k = (item.size / radiusL) * (PUFF.from + (1 - PUFF.from) * out);
     const rot = shareOf(Number(item.id) || 0, 0) * TURN;
     const most = mostAlpha < 0 ? 0 : mostAlpha > 1 ? 1 : mostAlpha;
-    if (most > 0) sink.picture(PUFF_FRAME, item.x, item.y, smoke.wL * k, smoke.hL * k, rot, PUFF.tint, alpha * most * PUFF.body, smoke.ax, smoke.ay, false);
+    if (!(most > 0)) return;
+    const curls = alpha * most * PUFF.body;
+    sink.picture(PUFF_FRAME, item.x, item.y, smoke.wL * k, smoke.hL * k, rot, PUFF.tint, curls, smoke.ax, smoke.ay, false);
     if (Math.hypot(item.x2 - item.x, item.y2 - item.y) <= item.size * PUFF.own) return;
-    const strike = book(`${CURSE_PART}/strike`);
+    const strike = book(STRIKE_FRAME);
     if (!strike || !(strike.wL > 0)) return;
-    const s = Math.min(PUFF.most, (2 * item.size) / strike.wL) * (PUFF.strikeFrom + (1 - PUFF.strikeFrom) * out);
-    sink.picture(`${CURSE_PART}/strike`, item.x, item.y, strike.wL * s, strike.hL * s, rot, WHITE, alpha, strike.ax, strike.ay, false);
-    sink.picture(`${CURSE_PART}/strike`, item.x, item.y, strike.wL * s, strike.hL * s, rot, WHITE, alpha * PUFF.glow, strike.ax, strike.ay, true);
+    // the stain: in as the bright moment on the body goes, out with the shown life; under the cap with the curls
+    const shown = clamp01(t / PUFF.stainBy) * (1 - t) * Math.min(1, settings(sink).brightness);
+    const room = curls < most ? (most - curls) / (1 - curls) : 0;
+    const stain = Math.min(shown * most * PUFF.body * PUFF.stain, room);
+    if (!(stain > 0)) return;
+    const s = Math.min(PUFF.most, (2 * item.size) / strike.wL);
+    sink.picture(STRIKE_FRAME, item.x, item.y, strike.wL * s, strike.hL * s * PUFF.stainFlat, 0, PUFF.stainTint, stain, strike.ax, strike.ay, false);
+  };
+}
+
+/** The box of a dying body's picture about its place, in L, at facing 1 (src/world/bodies/index.ts, deathBoxL): each side a length. */
+export interface BodyBox { readonly left: number; readonly right: number; readonly up: number; readonly down: number; readonly ticks?: number }
+/** Who says the box of the body that died, by its look and its form; null: no painted body (the scene's stand-in). */
+export type BodyBoxOf = (look: string, form: string) => BodyBox | null | undefined;
+
+/** The words of the player's `flashing` (game-plan/GAME-PLAN-settings.md l.36), as `WorldSink.flashing` hands them. Words of a setting, not numbers. */
+const FLASHING_REDUCED = 'reduced', FLASHING_OFF = 'off';
+
+/** The frame of the rot's burst and of its stain: the Blight Curse's strike (open.ts, curseVine). */
+const STRIKE_FRAME = `${CURSE_PART}/strike`;
+
+// PICKS of the rot's burst at a death: shares (of the body's box, of the burst's shown life, of an opacity).
+export const ROT_BURST = {
+  /** The flash is this share of its size on the first picture and whole when it is gone; its size is the largest that fits the body's box, at the most as the pack holds it. */
+  from: 0.7,
+  /** The flash on the body is gone at this share of the burst's shown life (the approved FX5-6: bright in moments 1 and 2 of 3). */
+  flashGone: 0.6,
+  /** The flash's second lay, as light on the body that bursts (LR328 (3): light sits on a thing or a body). */
+  glow: 0.45,
+  /** The splash at the feet: its opacity on the first picture; it thins to nothing at the end of the burst. */
+  splash: 0.85,
+  /** The splash lies flat: this share of the strike's painted height. */
+  splashFlat: 0.4,
+  /**
+   * Under `flashing` reduced (GAME-PLAN-settings.md l.36, "caps luminance pulses and drops bright strike flares"):
+   * the light is dropped and the flash's paint is held at or under this opacity.
+   */
+  reducedCap: 0.5,
+} as const;
+
+/**
+ * The rot's burst at a death (BUILD-47 2, the manager, by the lead's mail of Dec 4, 2026, 6:12 AM MT; O1056):
+ * "the strike at a death is the dying body's own look, drawn with the body and outside the capped ground layer;
+ * the flash and the splash at its feet keep within the body's own picture and last no longer than the death."
+ * It answers the death's `burst` item (src/scenes/level/model.ts, enemyKilled), and only one whose `state` is
+ * the blight line's id: the scene's word that the rules laid the spread's circle about the fallen body on the
+ * tick of its death (src/sim/weapons/mutation.ts l.558 to l.561). It reads: x, y = the body's place; size = its
+ * radius; look, form = the body's; t = the share of the burst's shown life. It changes nothing and hurts
+ * nothing (game-plan/BALANCE-build.md l.163).
+ * WITHIN THE BODY'S PICTURE: `boxOf` gives the box of the dying body's picture about its place at facing 1;
+ * the burst item carries no facing, so the narrower of the box's two sides is taken for both, which holds
+ * whichever way the body faced. Null (a big body, a stand-in): the disc of the item's radius, as a square.
+ * Two pieces, both the Blight Curse's strike, neither turned, neither larger than the pack holds it:
+ * the splash, flat at the foot of the box, paint; over it the flash on the middle of the box, as paint and then
+ * as light (`glow`), gone at `flashGone`.
+ * NO LONGER THAN THE DEATH: it is laid only while the scene lists the burst, which is no longer than the
+ * shortest death of the plan's table (tests/world/effects/flashes.test.ts keeps the two numbers together).
+ * The player's settings: every opacity is multiplied by `vfx_brightness_pct` (game-plan/BALANCE-weapons.md
+ * l.1209); `flashing` reduced drops the light and caps the flash's paint, off drops the flash whole and leaves
+ * the splash, which is paint that only thins. The strike's green is the blight's, never the danger colour (l.1212).
+ */
+export function rotBurst(book: FrameBook, settings: SettingsOf, boxOf: BodyBoxOf): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (item.state !== MUTATION_BLIGHT) return;
+    const t = clamp01(item.t);
+    if (t >= 1) return;
+    const f = book(STRIKE_FRAME);
+    if (!f || !(f.wL > 0) || !(f.hL > 0)) return;
+    const bright = clamp01(settings(sink).brightness);
+    if (bright <= 0) return;
+    const box = boxOf(item.look, item.form);
+    const r = item.size > 0 ? item.size : 0;
+    const half = box ? Math.min(box.left, box.right) : r, up = box ? box.up : r, down = box ? box.down : r;
+    const high = up + down;
+    if (!(half > 0) || !(high > 0)) return;
+    // a picture's place for its box to stand with its left at x0 and its top at y0, whatever the frame's anchor
+    const lay = (x0: number, y0: number, w: number, h: number, alpha: number, add: boolean): void => {
+      if (alpha > 0) sink.picture(STRIKE_FRAME, x0 + f.ax * w, y0 + f.ay * h, w, h, 0, WHITE, alpha > 1 ? 1 : alpha, f.ax, f.ay, add);
+    };
+    // 1. the splash at the feet: as wide as the box allows, flat, its lower edge on the box's
+    const wide = Math.min(1, (2 * half) / f.wL, high / (f.hL * ROT_BURST.splashFlat));
+    const sw = f.wL * wide, sh = f.hL * wide * ROT_BURST.splashFlat;
+    lay(item.x - sw / 2, item.y + down - sh, sw, sh, ROT_BURST.splash * (1 - t * t) * bright, false);
+    // 2. the flash on the body: on the middle of the box, the largest that fits it
+    const word = sink.flashing;
+    if (word === FLASHING_OFF || t >= ROT_BURST.flashGone) return;
+    const u = t / ROT_BURST.flashGone;
+    const fit = Math.min(1, (2 * half) / f.wL, high / f.hL) * (ROT_BURST.from + (1 - ROT_BURST.from) * (1 - (1 - u) * (1 - u)));
+    const fw = f.wL * fit, fh = f.hL * fit;
+    const fx = item.x - fw / 2, fy = item.y + (down - up) / 2 - fh / 2;
+    const lit = (1 - u * u) * bright;
+    if (word === FLASHING_REDUCED) { lay(fx, fy, fw, fh, Math.min(lit, ROT_BURST.reducedCap), false); return; }
+    lay(fx, fy, fw, fh, lit, false);
+    lay(fx, fy, fw, fh, lit * ROT_BURST.glow, true);
   };
 }
 
