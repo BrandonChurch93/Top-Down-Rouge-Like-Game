@@ -2,7 +2,7 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 4, 2026, 3:11 AM MT: the walls' whole run on the ruled union; a third red found there and mended on my side (B ROOM 2); the walls' tip for the walls' trial
+## Dec 4, 2026, 3:10 AM MT: the walls' whole run on the ruled union; a third red found there and mended on my side (B ROOM 2); the walls' tip for the walls' trial
 
 Orders: the lead's mails of 1:52 AM and 2:14 AM (the walls' whole run alone on the never-pushed union of origin/trial/t38 with DV34 a18fda51, the contract's words and my walls' tip; the contract's two reds named by file and no other red excused; "mail the one full sha with the count"); the contract's mail of 2:24 AM (the bed's two mended, tests alone: agent/integration 155b71f2).
 
