@@ -31,6 +31,27 @@ export const SHADOW_FRAME = 'body-common/shadow';
  * ring of the safety after a rise and nothing else.
  */
 export const SAFETY_RING = 'safetyRing';
+/**
+ * THE FROST ON THE DESTRIER'S NOSE (MU6; the lead's ruling of Dec 4, 2026, 1:01 PM MT). The word of the mount's
+ * frost line; its frames are `<MOUNT>/frost-<rank>-horse-<key>` with their white shapes `flash-frost-...`
+ * (assets-src/mount-destrier/frostcut.py), one a key of the horse.
+ */
+export const FROST = 'frost';
+/**
+ * The frost rank the rider's item tells, 0 where it tells none. PICK (the scene tells the mount's mutation
+ * stage in no field of the item today, src/sim/contract/types.ts `Build.mutation`; asked of the lead for
+ * kit/REQUESTS.md): the item's `look` holds a word a line of the mount's mutation, `<line><stage>`, with
+ * spaces between; '' with none. A proof page sets it by `Proof.alter`.
+ */
+export function frostRank(item: WorldItem): number {
+  if (item.look === '') return 0;
+  for (const word of item.look.split(' ')) {
+    if (!word.startsWith(FROST)) continue;
+    const rank = Number(word.slice(FROST.length));
+    if (Number.isInteger(rank) && rank > 0) return rank;
+  }
+  return 0;
+}
 /** The ring's segment and the rising fleck of that safety (assets-src/rider/build-rig.py, `aura_pieces`). */
 export const SEGMENT_FRAME = `${MOUNT}/aura-segment`;
 export const FLECK_FRAME = `${MOUNT}/aura-fleck`;
@@ -742,6 +763,15 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const cos = Math.cos(join.lean), sin = Math.sin(join.lean);
     const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];
     const here = [0, 0];
+    // THE FROST: the frame of the highest rank that is cut at or under the item's, for the key the horse is laid
+    // on; '' where the item names none or none is cut. Laid as a layer of its own straight over the horse's (its
+    // key, its edge and the horse's light after a rise), under the mane: it holds the union's one edge already
+    // and wears none of its own. PICK: the gold light of a rise is not laid on the frost, which has no `rim-` frame.
+    let frost = '';
+    for (let rank = frostRank(item); rank > 0 && frost === ''; rank--) {
+      const name = `${FROST}-${rank}-horse-${pose.state}`;
+      if (frames(`${MOUNT}/${name}`)) frost = name;
+    }
     // every layer's own shape (its `flash-` frame, the key in white) laid RING_LAYS times round its place, `far`
     // outside it, in one colour: the stuff of the aura and of the hurt's outline, on his own picture and under it
     const ring = (far: number, tint: number, share: number, add = false): void => {
@@ -755,6 +785,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       };
       lay(`${MOUNT}/flash-${pose.tail}`, join.dock, pose.tailRot);
       lay(`${MOUNT}/flash-horse-${pose.state}`, here, 0);
+      if (frost !== '') lay(`${MOUNT}/flash-${frost}`, here, 0);
       lay(`${MOUNT}/flash-${pose.mane}`, join.poll, join.maneRot);
       lay(`${KNIGHT}/flash-${pose.cape}`, collar, pose.capeRot);
       lay(`${KNIGHT}/flash-knight`, seat, join.lean);
@@ -778,8 +809,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const rig: [string, string, readonly number[], number, boolean][] = [
       [MOUNT, pose.tail, join.dock, pose.tailRot, true],
       [MOUNT, `horse-${pose.state}`, here, 0, true],
-      [MOUNT, pose.mane, join.poll, join.maneRot, true],
     ];
+    if (frost !== '') rig.push([MOUNT, frost, here, 0, false]);
+    rig.push([MOUNT, pose.mane, join.poll, join.maneRot, true]);
     if (pose.fall) {
       // the death moment: the knight out of the saddle, with his cape and his lance in the key
       rig.push([KNIGHT, pose.fall.key, pose.fall.at, pose.fall.rot, true]);

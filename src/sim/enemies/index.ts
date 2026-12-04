@@ -32,7 +32,7 @@ import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, marked } from './reads';
 import { onPost, outward, postOf } from './post';
 import type { Post } from './post';
-import { inSummonGrace, isSummon } from './summoner';
+import { holdSummon, inSummonGrace, isSummon } from './summoner';
 
 export { CARD_READS, bodyDef, bodyId, cardDef, gaitSpeed, measure } from './bodies';
 export { SWITCHES, hookCap, planNumber, startGapS, warningBudget } from './plan';
@@ -69,6 +69,13 @@ interface Ai {
   cutShort?: number;
   /** The last tick a land rule's step carried the body (LandRule.step): through it the place stays its own. */
   ruleStep?: number;
+  /**
+   * The ticks a Freeze or a stun held the body inside its arrival grace, and the Enemy.onScreenTick they are
+   * of (standStill): the grace ends that many ticks later. Absent on a body never held in its grace; a grace
+   * that counts anew (onScreenTick set again) has none of them.
+   */
+  graceHeld?: number;
+  graceOf?: number;
   /** A rally: the tick its link ends, the body that linked it, and whether its next Graze strike is raised. */
   rallyUntil: number;
   rallyBy: number;
@@ -176,13 +183,18 @@ export function attacking(e: Enemy): boolean {
 
 /**
  * True from the end of the arrival grace (BALANCE-feel.md l.399): it counts from the first tick on screen.
- * PICK (BALANCE-feel.md l.399, LR91: the body "must wait at least `arrival_grace_s`" after it "crosses onto
- * the visible screen"; BALANCE-build.md l.96, LR80, stops "all its clocks" in a Freeze and does not name this
- * one): the grace is the screen's wait, not a clock of the body, and runs on while the body is frozen. To
- * undo: shift Enemy.onScreenTick by a tick in standStill.
+ * The grace is a clock of the body (it "starts on first visible entry", ENEMIES-behaviours.md l.29) and
+ * stands with it in a Freeze: "When a regular or an elite freezes, its body and all its clocks stop ... At
+ * the thaw the body, clocks and marks resume from the same point" (BALANCE-build.md l.94, LR80; the manager's
+ * BUILD-57, point 10 (c), Dec 4, 2026: "the plan's letter is against the pick"). The ticks it stood are
+ * counted in the body's own bag (standStill); Enemy.onScreenTick stays the tick the body first came on
+ * screen, as the contract has it.
  */
 function graceOver(state: State, ctx: Ctx, e: Enemy): boolean {
-  return e.onScreenTick >= 0 && state.clock.tick >= e.onScreenTick + ctx.ticks(ctx.data.number('arrival_grace_s'));
+  if (e.onScreenTick < 0) return false;
+  const ai = aiOf(e);
+  const held = ai.graceOf === e.onScreenTick ? ai.graceHeld ?? 0 : 0;
+  return state.clock.tick >= e.onScreenTick + ctx.ticks(ctx.data.number('arrival_grace_s')) + held;
 }
 
 /**
@@ -357,8 +369,8 @@ function promisedBodies(state: State): number {
 
 /**
  * The key of a body's bag under which the births it has promised lie (Host.promise): their places, x then y,
- * a pair a birth. The director reads the count there (its promisedBirths): a stand-in, since the contract
- * holds no word of a promise (asked as R97).
+ * a pair a birth. The bag is this module's alone: the director asks the contract's word for the count
+ * (R97, EnemiesModule.promisedBirths, below) and reads no bag.
  */
 const BIRTHS = 'births';
 
@@ -1295,9 +1307,17 @@ function resume(state: State, ctx: Ctx, e: Enemy): void {
 }
 
 /** A tick of a freeze or a stun: the body neither moves nor attacks, and its clocks stand (ENEMIES-elites.md l.20). */
-function standStill(state: State, e: Enemy): void {
+function standStill(state: State, ctx: Ctx, e: Enemy): void {
   const ai = aiOf(e);
   const tick = state.clock.tick;
+  // The arrival grace is a clock of the body: a tick the body is held inside it is no tick of the grace
+  // (graceOver; BUILD-57, point 10 (c)). A grace that has ended, or has not begun, takes nothing.
+  if (e.onScreenTick >= 0 && !graceOver(state, ctx, e)) {
+    ai.graceHeld = ai.graceOf === e.onScreenTick ? (ai.graceHeld ?? 0) + 1 : 1;
+    ai.graceOf = e.onScreenTick;
+  }
+  // A Summoner's child: the grace of its appearance is a clock of the body too, and stands with it.
+  holdSummon(state, e);
   ai.until += 1;
   ai.cds = ai.cds.map((c) => (c > tick ? c + 1 : c));
   // A land rule's step that the hold caught stands with the body (Fae Glamour, l.597, "Freeze pauses a
@@ -1504,7 +1524,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   const solids = solidsFor(state, ctx, e, def);
   takePush(state, ctx, e, solids);
   if (tick < e.stunUntil) {
-    standStill(state, e);
+    standStill(state, ctx, e);
     return;
   }
 
@@ -1660,7 +1680,7 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
   const solids = solidsFor(state, ctx, e, def);
   takePush(state, ctx, e, solids);
   if (tick < e.stunUntil) {
-    standStill(state, e);
+    standStill(state, ctx, e);
     hand.hold(state, ctx, e);
     return;
   }
@@ -1721,6 +1741,7 @@ export function hostOf(state: State, ctx: Ctx): Host {
   const dt = 1 / ctx.data.stepHz;
   const defOf = (e: Enemy): BodyDef => bodyDef(ctx.data, e.body, e.form);
   const host: Host = {
+    graceOver: (e: Enemy): boolean => graceOver(state, ctx, e),
     mayStart(e: Enemy): boolean {
       if (!graceOver(state, ctx, e) || !onScreen(state, e) || heldBack(state, e)) return false;
       // A guard of a square (./post.ts): a hand's card begins on its post alone, while the knight is on the
@@ -1856,7 +1877,7 @@ export function hostOf(state: State, ctx: Ctx): Host {
       else e.ai[BIRTHS] = taken.flatMap((p) => [p.x, p.y]);
       return taken;
     },
-    hurt(target: Enemy, cls: DamageClass, _by: Enemy | null): boolean {
+    hurt(target: Enemy, cls: DamageClass, by: Enemy | null, from?: Vec): boolean {
       // A part is broken by the rider alone (ENEMIES-elites.md l.540, "if the rider destroys the planted
       // Chime-Staff"): another body's blast leaves it.
       if (target.owner !== 'enemies' || target.gone || target.hp <= 0 || isPart(target)) return false;
@@ -1867,7 +1888,14 @@ export function hostOf(state: State, ctx: Ctx): Host {
       // `weapon` may be null on such a hit"; the lead's yes of Dec 4, 2026, 10:30 AM MT): the hit is told,
       // of no weapon, with what landed, where the struck body stands. No guard is asked and no kill is
       // told: what such a death pays is `fall`'s.
-      ctx.emit({ type: 'enemyHit', id: target.id, weapon: null, amount: dealt, crit: false, pos: { x: target.pos.x, y: target.pos.y }, source: 'enemy' });
+      // R113 (events.ts, enemyHit.from: "filled by a sender that lands a foe's hit with no request"): the
+      // blast's middle where the strike names one, else the place of the body that hurt; a place of the
+      // event's own. With neither the hit has no place to come from, and none is named.
+      const place = from ?? (by ? by.pos : undefined);
+      ctx.emit({
+        type: 'enemyHit', id: target.id, weapon: null, amount: dealt, crit: false, pos: { x: target.pos.x, y: target.pos.y }, source: 'enemy',
+        ...(place === undefined ? {} : { from: { x: place.x, y: place.y } }),
+      });
       if (target.hp > 0) return false;
       fall(state, ctx, target, true);
       return true;
@@ -1886,6 +1914,17 @@ export function hostOf(state: State, ctx: Ctx): Host {
     };
   }
   return host;
+}
+
+/**
+ * R113 (src/sim/contract/events.ts, enemyHit.from): the place a foe's blow came from, for the event of a hit
+ * this module lands: the request's own `from` where the request says `source: 'enemy'` and names a place,
+ * as a place of the event's own (never the request's object); nothing on a foe's hit with no place, and
+ * nothing on any other hit, whatever its request holds ("there the blow's way is from the knight, as
+ * before, so no event of the knight's hits moves").
+ */
+function fromOf(hit: EnemyHit): { from?: Vec } {
+  return hit.source === 'enemy' && hit.from !== undefined ? { from: { x: hit.from.x, y: hit.from.y } } : {};
 }
 
 /**
@@ -2216,6 +2255,10 @@ export const enemies: EnemiesModule = {
     if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
   },
 
+  // R97 (src/sim/contract/modules.ts, EnemiesModule.promisedBirths; BUILD-53, point 10 (b)): the births the
+  // casts that stand have promised and not yet borne, one for each place told. It reads and moves nothing.
+  promisedBirths: (state: State): number => promisedBirths(state, null),
+
   spawn(state: State, ctx: Ctx, request: SpawnRequest): Enemy {
     const def = bodyDef(ctx.data, request.body, request.form);
     const maxHp = def.hp * request.hpMult;
@@ -2271,10 +2314,14 @@ export const enemies: EnemiesModule = {
     // tell), and "a body that dies under ground dies a true death": the kill below is the one kill there
     // is, at the place the body is, the ripple's head, with its drop; its hand lets go of what it told
     // (Hand.leave) and it does not come up. A blow of any other kind, or of none, misses as before.
-    // PICK (BUILD-55, point 5, speaks of a body under ground; no line of a part outside its holder's tell
-    // or of a body of the boss's): a part and a boss's body that are not to be hit turn a tick away as
-    // before. To undo: the two clauses after `kind`.
-    if (!e.targetable && !(hit.kind === 'status' && e.owner === 'enemies' && !isPart(e))) return { dealt: 0, killed: false };
+    // The manager's BUILD-57, point 3 (work/manager/BUILD-57.md l.20): "A TICK OF A BLEED OR A BURN PAYS ON A
+    // BODY WHEREVER THE PLAN DOES NOT CALL THAT BODY INVULNERABLE, UNHITTABLE OR GONE. A body the player
+    // cannot aim at is not by that a body that cannot be hurt." So a tick on a body of the boss's that is not
+    // to be hit is handed on to the boss as a blow on one that is (3 (a): the unseen leap, the Skylord out
+    // of the view), and the boss's answer is the answer: which of its states are invulnerable, leaving or
+    // shielded (3 (b)) is the boss's and the lords' to say; this module knows none of them. A part outside
+    // the time its card makes it a target "answers nothing, as built" (3 (c)), whoever's it is.
+    if (!e.targetable && !(hit.kind === 'status' && !isPart(e))) return { dealt: 0, killed: false };
     if (e.owner === 'boss') return ctx.modules.boss.damage(state, ctx, e, hit);
     // Contract 3A3: what lands on a part of the enemies' is handed to its holder's hand, which keeps the
     // part's own health in its card's state; the part's `hp` is never read or spent here, and the holder's
@@ -2291,6 +2338,7 @@ export const enemies: EnemiesModule = {
         type: 'enemyHit', id: e.id, weapon: hit.weapon, amount: landed, crit: hit.crit, pos: { x: e.pos.x, y: e.pos.y },
         ...(hit.smite === true ? { smite: true } : {}), ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
         ...(hit.source === undefined ? {} : { source: hit.source }),
+        ...fromOf(hit),
       });
       return { dealt: landed, killed: false };
     }
@@ -2334,6 +2382,7 @@ export const enemies: EnemiesModule = {
       // Contract 3, H13 (EnemyHit.weapon: "the event enemyHit then carries `source: 'enemy'` too"): a hit no
       // weapon of the rider dealt says so on the event as on the request; absent when the request has none.
       ...(hit.source === undefined ? {} : { source: hit.source }),
+      ...fromOf(hit),
     });
     const killed = e.hp <= 0;
     if (killed) enemies.kill(state, ctx, e.id, hit.weapon);
