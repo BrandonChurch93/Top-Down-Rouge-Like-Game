@@ -1952,8 +1952,8 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
     }
   });
 
-  it('died in an unseen leap (BUILD-57 point 3 (d), \"A BOSS\'S DEATH IS SEEN WHOLE\": a tick of a status kills her in the arches): the role sets her where she is next seen, at her leap\'s landing, a target again, before the frame lays the pile; a leap that is seen leaves her where she is', () => {
-    for (const mode of ['unseen', 'plain'] as const) {
+  it('died in an unseen leap (BUILD-57 point 3 (d), \"A BOSS\'S DEATH IS SEEN WHOLE\": a tick of a status kills her in the arches): the role sets her where she is next seen, at her leap\'s landing, a target again, before the frame lays the pile; a leap that is seen, and the tell of an unseen one, leave her where she is', () => {
+    for (const mode of ['unseen', 'plain', 'tell'] as const) {
       const seams: MarksmanSeams = {};
       const f = fixture(false, seams);
       seams.leaps = () => (mode === 'plain' ? null : { unseen: true });
@@ -1967,6 +1967,17 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
       stage(f, body, at(body, 2 / 3, kitCardNumber('M3', 'When', 'within_L') / 2));
       tick(f);
       expect(own(f)).toMatchObject({ phase: 'tell', attack: 'fallback' });
+      if (mode === 'tell') {
+        // Killed in the tell of an unseen leap: she is seen there, and dies where she stands.
+        tick(f);
+        expect(own(f)).toMatchObject({ phase: 'tell', attack: 'fallback' });
+        expect('unseen' in own(f)).toBe(true);
+        const there = { ...f.body.pos };
+        f.role.died!(f.state, f.ctx, f.fight, f.body);
+        expect(f.body.pos, 'the tell of an unseen leap: she dies where she is').toEqual(there);
+        expect(heard).toEqual([{ at: there, targetable: true }]);
+        continue;
+      }
       until(f, () => own(f).phase === 'strike', 'the leap');
       // One tick into the leap: she is between its two ends.
       tick(f);
