@@ -2,6 +2,30 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 4, 2026, 7:52 AM MT: the walls landed; main 878347f4 merged; the whole run and the seams on the union
+
+THE LEAD, 4:46 AM MT: "PACKS 061594d5d892f1b3b4d08ab329f840b4540059ef TAKEN for t39; no merge of main's record
+files is wanted under it." THE LEAD, 7:17 AM MT: the walls are landed, main
+878347f4bb55fb5a94ddf38b8c92cb2437a6e703; "merge origin/main now"; for t39 "when I name the gates-landed main,
+each owner merges it, runs tsc and its quick list alone, and mails the final full sha."
+MERGED, 7:18 AM MT: bedcd39f7115ee3d394d900a99e962224c099ca5 = 061594d5 + main 878347f4, no conflict, never
+rebased (the merge's message was written anew once before its push; nothing pushed was moved). The ledger made
+anew: no file moved (240 pictures, peak 219.1 MB of 300 MB).
+MEASURED on bedcd39f's tree, node_modules a real folder of the clone:
+- tsc 0; the quick list 19 files, 106 tests passed, 0 failed (7:18 AM MT).
+- `npm test`, niced, alone (nothing of mine beside it; no read of its log before its end), 7:18:54 to 7:45:32
+  AM MT: exit 0: 884 test files passed, 0 failed; 13,218 tests passed, 0 failed, 51 skipped, 12 todo, 6
+  expected fail.
+- `npm run build` exit 0, then `npm run seams`, alone, 7:45:36 to 7:52:14 AM MT: 7 commands, 7 passed, 0
+  failed; 383.5 s (lost-context 47.1 s, picture-memory 247.0 s, stand-in 75.3 s).
+THE LEAD'S POINT 10 of 7:17 AM MT (pictures carried from references/ or research/), answered 7:19 AM MT: none;
+agent/packs over main holds tests/doorways/, src/app/doorways/seams.json and this file alone (MEASURED by diff:
+0 picture files) and does not hold agent/world-kit 78b3b5b8 (MEASURED by ancestry). Ended by the lead's mail of
+7:23 AM MT; nothing of it touches this branch.
+NOT HANDED IN ANEW: 061594d5 stands taken for t39; the final sha comes at the gates-landed main (merge, tsc,
+the quick list alone).
+PICKS: 0.
+
 ## Dec 4, 2026, 4:42 AM MT: T38 landed; main 20f1bbd5 merged; the whole run on the union; handed in for t39
 
 THE LEAD, 4:10 AM MT: T38 is landed, main 20f1bbd537436b05142e0382ac900c2ad0f3337e (it holds PACKS 3b488c61:
