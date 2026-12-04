@@ -21,6 +21,9 @@
   ],
   "bandOfFrame": 0.5,
   "lengthInBands": 1.5,
+  "gain": 2.0,
+  "bandFaintAsPainted": 0.1388,
+  "bandFaint": 0.0526,
   "paintedRows": [
     28,
     295
