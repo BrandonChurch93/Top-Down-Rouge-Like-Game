@@ -17,7 +17,8 @@ Run: node src/world/bodies/dev/still.mjs --seed <seed> --at <second> --clip 5
      under that the strips of the hound alone (Cut-in key by key; the snap tick by tick; the run; idle, arrival,
      hit with its flash, death);
   the pair: the wide still with no painter named (the scene's stand-ins) beside the same tick painted;
-  the clip: the frames of out/work/bodies/clip/ as an mp4 at the rules' step.
+  the clip: the frames of out/work/bodies/clip/ as an mp4 at the rules' step, written under out/work/bodies/ and
+     never into proof/ (no film is committed: the lead, Dec 3, 2026, 8:41 PM MT); it is attached when it is shown.
 
 No size is typed: the stills' pixels a L are read from out/work/bodies/FACTS.json and the drawn length from
 the plan's table by proof.py. The pictures hold no word: the file names say what each holds.
@@ -170,10 +171,12 @@ def main():
     if clips and os.path.isdir(clip) and os.listdir(clip):
         c = clips[0]
         what = f'Gargoyle Hound and Boar Raider in the level wide with their attacks {round(c["frames"] / c["perSecond"])} seconds'
-        for old in os.listdir(PROOF):
-            if old.startswith(f'Dusk Knight - {what} - '):
-                os.remove(os.path.join(PROOF, old))
-        path = os.path.join(PROOF, f'Dusk Knight - {what} - {c["width"]}x{c["height"]}.mp4')
+        # the film lies outside the tree; one an older run of this script left in proof/ goes
+        for folder in (PROOF, OUT):
+            for old in os.listdir(folder):
+                if old.startswith(f'Dusk Knight - {what} - ') and old.endswith('.mp4'):
+                    os.remove(os.path.join(folder, old))
+        path = os.path.join(OUT, f'Dusk Knight - {what} - {c["width"]}x{c["height"]}.mp4')
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(c['perSecond']), '-i', os.path.join(clip, '%04d.png'),
                         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-movflags', '+faststart', path], check=True)
         print(f'{os.path.basename(path)}  {os.path.getsize(path)} bytes')

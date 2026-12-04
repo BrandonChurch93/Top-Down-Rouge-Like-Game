@@ -13,7 +13,7 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
-import { carried, laid as built, pressable, sayings, unanswered, uncontrolled } from './g2-kit';
+import { carried, g2Patience, laid as built, pressable, sayings, unanswered, uncontrolled } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 /** The planning's files as carried; the files the build composed of the view on the two phones (not approved), read where they are laid, carried or not. */
@@ -140,7 +140,7 @@ describe(title, () => {
       // With no prompt up, Back is the road's: the view is left.
       expect(press(rest, CONTROL.back), c.name).toBeNull();
     }
-  });
+  }, g2Patience('remapSlotListens'));
 
   it('the composed prompt of each device is what a slot that listens shows, at the larger Text sizes too', () => {
     const sizes = new Set(FILES.filter((c) => named(c.file.elements, PROMPT) !== null).map((c) => c.size));

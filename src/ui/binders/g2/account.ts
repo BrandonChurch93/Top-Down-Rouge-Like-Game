@@ -29,19 +29,18 @@ export interface Kept {
   /** The saved ride, where the app has one; not a key of the account save. */
   run?: unknown;
   /**
-   * HOLES of the account on main (d8ad8b5b), each given by the app until the save keeps it (agent/saves
-   * 0d51742 holds them; they are read off `Account` here when that is on main): the found weapons
-   * revealed, by id (the reveal flag of GAME-PLAN-exact-rules.md l.71, E3: revealed is not bought), and the
-   * things not yet seen, which carry the NEW badge.
+   * The found weapons revealed, by id (the reveal flag of GAME-PLAN-exact-rules.md l.71, E3: revealed is not
+   * bought), and the things not yet seen, which carry the NEW badge: the save's own keys, each type read off
+   * `Account` like the keys above. Not named (a view made by hand, a fixture): none.
    */
-  revealed?: readonly string[];
-  fresh?: readonly string[];
+  revealed?: Readonly<Account['revealed']>;
+  fresh?: Readonly<Account['fresh']>;
   /**
-   * HOLE of the account (main 1f6cef35 keeps no flag of either): the doors of Main that are earned, by the
-   * end of their text key (`codex`: the first boss kill; `stable`: the first mutation;
-   * GAME-PLAN-exact-rules.md l.145, I3). Given by the app until the save keeps it; not named: none earned.
+   * The doors of Main that are earned, as the save keeps them: each by the name its lock line has in
+   * src/data's text (`menu.main.<door>_lock`; `codex`: the first boss kill; `stable`: the first mutation;
+   * GAME-PLAN-exact-rules.md l.145, I3). Not named: none earned.
    */
-  doors?: readonly string[];
+  doors?: Readonly<Account['doors']>;
 }
 
 /** The save's whole account is a Kept: tsc fails here when a key read above leaves the save or changes its type. */
@@ -122,7 +121,7 @@ export function rideOf(account: Kept): SavedRun | undefined {
 
 /**
  * The fixed account of src/ui/binders/fixtures/ in the save's shape: its wallet, every level before its open
- * level cleared, its saved run. The stand-in read until the save's account is on main.
+ * level cleared, its saved run. A test's and a still's account: the app hands the save's own (`kept`).
  */
 export function keptOf(fixture: Fixture): Kept {
   const clears: Record<string, number[]> = {};

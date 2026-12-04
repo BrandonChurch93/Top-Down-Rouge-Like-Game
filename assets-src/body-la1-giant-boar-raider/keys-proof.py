@@ -5,7 +5,7 @@ giant has on EN3, and below them every key at the size of the sharpest window, w
 Run: python3 assets-src/body-la1-giant-boar-raider/keys-proof.py
 Reads keys/ (cut-keys.py), keys.json, part.json and passed-in/; types no size of the game: the game size is
 part.json's L times the pixels a L the pack keeps, read from pipeline/art/PACK.md's own line."""
-import json, os, re
+import io, json, os, re
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -66,12 +66,26 @@ def main():
         x = 8 + (i % per_row) * sw
         out.paste(im, (x - round(cw * k * 0.1), y0 + LABEL + 10 + (i // per_row) * (sh + 10)), im)
     os.makedirs(os.path.join(HERE, 'proof'), exist_ok=True)
-    name = f'Dusk Knight - Giant Boar Raider kept keys beside the approved EN3 giant - {W}x{H}.png'
+    what = 'Dusk Knight - Giant Boar Raider kept keys beside the approved EN3 giant'
     for old in os.listdir(os.path.join(HERE, 'proof')):
-        if old.startswith('Dusk Knight - Giant Boar Raider kept keys beside'):
+        if old.startswith(what):
             os.remove(os.path.join(HERE, 'proof', old))
-    out.save(os.path.join(HERE, 'proof', name), optimize=True)
-    print(name)
+    # the proof rule's most a file is 3 MB (the lead's word of Dec 3, 2026, 8:41 PM MT): the fewest sheets of whole
+    # rows of keys that each hold it at quality 92; the band of the sharpest window goes with the last
+    def jpeg(im):
+        b = io.BytesIO(); im.save(b, 'JPEG', quality=92); return b.getvalue()
+    tall = ch + LABEL
+    for n in range(1, rows + 1):
+        per = -(-rows // n)
+        starts = list(range(0, rows, per))
+        cuts = [out.crop((0, a * tall, W, H if a == starts[-1] else (a + per) * tall)) for a in starts]
+        data = [jpeg(c) for c in cuts]
+        if n == rows or all(len(b) <= 3_000_000 for b in data):
+            break
+    for i, (c, b) in enumerate(zip(cuts, data)):
+        name = what + (f', sheet {i + 1} of {len(cuts)}' if len(cuts) > 1 else '') + f' - {c.width}x{c.height}.jpg'
+        open(os.path.join(HERE, 'proof', name), 'wb').write(b)
+        print(name, len(b), 'bytes')
 
 
 if __name__ == '__main__':
