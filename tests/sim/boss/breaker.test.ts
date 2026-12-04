@@ -150,13 +150,18 @@ describe('Breaker Charge (card B1)', () => {
       // The body is where the pace puts it.
       expect(Math.hypot(b.pos.x - from.x, b.pos.y - from.y)).toBeCloseTo((pace * i) / f.data.stepHz);
       const front = at(b.pos, aim, hurt);
+      // The band is cut at the lane's start (the lead's ruling of Dec 3, 2026, 5:25 PM MT, BUILD-36: "the
+      // Charge's ... leading edge hurts nowhere behind the card's near end (the lane's start); its depth
+      // (boss_leading_edge_L), its width and its place at the body's front are otherwise untouched"): it is as
+      // deep as the front has gone, up to its own depth.
+      const deep = Math.min(edge, (pace * i) / f.data.stepHz);
       // The band at the front hurts, to its depth and no farther back; nothing ahead of the front does.
       expect(inside(h.shape, at(front, aim, -NEAR))).toBe(true);
-      expect(inside(h.shape, at(front, aim, -(edge - NEAR)))).toBe(true);
-      expect(inside(h.shape, at(front, aim, -(edge + NEAR)))).toBe(false);
+      expect(inside(h.shape, at(front, aim, -(deep - NEAR)))).toBe(true);
+      expect(inside(h.shape, at(front, aim, -(deep + NEAR)))).toBe(false);
       expect(inside(h.shape, at(front, aim, NEAR))).toBe(false);
       // As wide as the lane at its middle line.
-      const mid = at(front, aim, -edge / 2);
+      const mid = at(front, aim, -deep / 2);
       expect(inside(h.shape, at(mid, aim + Math.PI / 2, hurt - NEAR))).toBe(true);
       expect(inside(h.shape, at(mid, aim + Math.PI / 2, hurt + NEAR))).toBe(false);
       tick(f);
