@@ -10,14 +10,19 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
-import { settingNumber, type SettingName } from '../../../src/data/index';
-import { blankItem } from '../../../src/scenes/level/kinds';
+import { levels, settingNumber, type SettingName } from '../../../src/data/index';
+import { MAP_GATE, MAP_WALL, blankItem } from '../../../src/scenes/level/kinds';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { levelId } from '../../../src/sim/contract/data';
 import type { Bounds } from '../../../src/sim/contract/types';
-import { bridgeGateX } from '../../../src/sim/field/maps';
+import { BRIDGE, WALLED_COURTYARD, bridgeGateX, mapShape } from '../../../src/sim/field/maps';
+import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import { WALL_LOOK } from '../../../src/world/floors/look';
-import { RAIL_FRAMES, RAIL_RUN_SETTING, WALLS_PART, WALL_FRAMES, isRail, railOrigin, wallPainter, type WallSide } from '../../../src/world/floors/walls';
+import { registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
+import { MAP_GATE_CLASS, RAIL_FRAMES, RAIL_RUN_SETTING, WALLS_PART, WALL_FRAMES, gateIsPainted, gatePainter, isRail, railOrigin, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
+import { lookFor } from '../../../src/world/index';
 import { drop, hold } from '../../../src/world/sheets/pack';
-import { READ_MS, SUMS_MS } from './limits';
+import { READ_MS, RIDE_MS, SUMS_MS } from './limits';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const PART = 'rail-test';
@@ -218,5 +223,139 @@ describe('the Bridge\'s rail', () => {
     expect(tile?.from).toBe(rail.look);
     const [r, g, b] = rail.river.mean_rgb.map((c) => Math.round(c)) as [number, number, number];
     expect(WALL_LOOK.river.colour).toBe((r << 16) | (g << 8) | b);
+  });
+});
+
+// THE GATES OF THE RULES. The scene lists each gate of the rules as an item of its own (`solid`, `gate`)
+// after the map's walls (the scene's builder, Dec 4, 2026, 10:13 AM MT); with no painter named for it the
+// scene's stand-in, a pale capsule with bars, lies over the gate the wall's run paints there. The gates'
+// painter lays nothing where a run holds its painted gate, and a dark opening with bars anywhere else.
+describe('the gates of the rules on land 1\'s walled levels, as the scene lists them', () => {
+  const SEED = 20261202;
+  // The game's own part, as a pack of the test: the same frames' names, the test's sizes.
+  const SIDE = { wL: 1.5, hL: 36, ax: 0.8, ay: 0 };
+  const game = (rail: boolean): object => ({ packer: 1, pack: 'gates-test', frames: {
+    [`${WALLS_PART}/${WALL_FRAMES.run.y0}`]: frame(WALL_RUN), [`${WALLS_PART}/${WALL_FRAMES.run.y1}`]: frame(WALL_RUN),
+    [`${WALLS_PART}/${WALL_FRAMES.run.x0}`]: frame(SIDE), [`${WALLS_PART}/${WALL_FRAMES.run.x1}`]: frame(SIDE),
+    ...(rail ? { [`${WALLS_PART}/${RAIL_FRAMES.run.y0}_0`]: frame(TOP[0]), [`${WALLS_PART}/${RAIL_FRAMES.run.y0}_1`]: frame(TOP[1]), [`${WALLS_PART}/${RAIL_FRAMES.run.y1}_0`]: frame(LOW), [`${WALLS_PART}/${RAIL_FRAMES.river}`]: frame(TILE) } : {}),
+  } });
+  /** The first level of land 1 of a map shape, started by the rules: its state. */
+  function levelOf(shape: string) {
+    const land = levels[0]!;
+    for (const row of land.levels) {
+      const sim = createSim({ ...firstRideStart(), level: levelId({ land: land.number, level: row.level }) }, SEED, 'computer', buildModules());
+      if (mapShape(sim.state) === shape) return sim.state;
+    }
+    throw new Error(`land 1 has no level of the shape ${shape}`);
+  }
+  /** Every gate of the rules of a state with the wall it stands in, as the scene lists them with the view's middle on the gate. */
+  function listed(state: ReturnType<typeof levelOf>): { gate: WorldItem; wall: WorldItem }[] {
+    const out: { gate: WorldItem; wall: WorldItem }[] = [];
+    const gates = (state.field.solids ?? []).filter((q) => q.class === MAP_GATE);
+    for (const g of gates) {
+      state.view.x = g.shape.x;
+      state.view.y = g.shape.y;
+      const model = new SceneModel();
+      model.tick(state, []);
+      const items = model.list(state, 0).filter((it) => it.kind === 'solid').map((it) => ({ ...it }) as unknown as WorldItem);
+      const gate = items.find((it) => it.look === MAP_GATE && it.id === g.id);
+      expect(gate, `the gate ${g.id} of the rules is an item of the scene's list`).toBeDefined();
+      const along = gate!.x2 > 0;
+      const wall = items.find((it) => it.look === MAP_WALL && (it.x2 > 0) === along && Math.abs(along ? it.y - gate!.y : it.x - gate!.x) <= it.size);
+      expect(wall, `the wall the gate ${g.id} stands in`).toBeDefined();
+      // The wall carries the legal ground as the scene fills it under R80 (walls.test.ts holds that fill by itself).
+      out.push({ gate: gate!, wall: { ...wall!, bounds: state.field.bounds } as unknown as WorldItem });
+    }
+    return out;
+  }
+
+  it('on the Bridge every gate of the rules stands in the middle of a run the rail\'s painter lays, and the gates\' painter lays nothing over it', { timeout: RIDE_MS }, () => {
+    const state = levelOf(BRIDGE);
+    const pairs = listed(state);
+    expect(pairs.length).toBeGreaterThan(1);
+    const sides = new Set<string>();
+    hold(game(true) as never);
+    try {
+      for (const { gate, wall: w } of pairs) {
+        const side = sideOf(w);
+        expect(side === 'y0' || side === 'y1', `the gate ${gate.id}: its wall is the upper or the lower`).toBe(true);
+        sides.add(side!);
+        const laid: Laid[] = [];
+        wallPainter(WALLS_PART, { side: sideOf })(w, sinkOf(laid));
+        const runs = laid.filter((q) => q.what === `${WALLS_PART}/${RAIL_FRAMES.run[side as 'y0' | 'y1']}_0`);
+        expect(runs.some((q) => Math.abs(q.x + SPACING / 2 - gate.x) < 1e-9), `the gate ${gate.id} at ${gate.x} L: a run's middle`).toBe(true);
+        expect(gateIsPainted(WALLS_PART, gate)).toBe(true);
+        const over: Laid[] = [];
+        gatePainter(WALLS_PART)(gate, sinkOf(over));
+        expect(over, `nothing over the painted gate ${gate.id}`).toEqual([]);
+      }
+    } finally { drop(game(true) as never); }
+    expect([...sides].sort()).toEqual(['y0', 'y1']);
+  });
+
+  it('on the Courtyard every gate of the rules stands in the middle of its wall, where each run holds its painted gate, and the gates\' painter lays nothing over it', { timeout: RIDE_MS }, () => {
+    const state = levelOf(WALLED_COURTYARD);
+    const pairs = listed(state);
+    expect(pairs.length).toBe(settingNumber('courtyard_escape_gate_count'));
+    const sides = new Set<string>();
+    hold(game(false) as never);
+    try {
+      for (const { gate, wall: w } of pairs) {
+        const side = sideOf(w)!;
+        sides.add(side);
+        const b = state.field.bounds!;
+        // the run is laid from corner to corner and holds its gate in its middle (walls.test.ts; make.json)
+        if (side === 'y0' || side === 'y1') expect(gate.x).toBe((b.x0! + b.x1!) / 2); else expect(gate.y).toBe((b.y0! + b.y1!) / 2);
+        expect(gateIsPainted(WALLS_PART, gate), `the gate ${gate.id} in the wall ${side}`).toBe(true);
+        const over: Laid[] = [];
+        gatePainter(WALLS_PART)(gate, sinkOf(over));
+        expect(over).toEqual([]);
+      }
+    } finally { drop(game(false) as never); }
+    expect([...sides].sort()).toEqual(['x0', 'x1', 'y0', 'y1']);
+  });
+
+  it('a gate no run paints is never unseen: a dark opening as wide as the plan\'s gate and pale bars across its depth; so is every gate when the pack holds no run', { timeout: SUMS_MS }, () => {
+    const R = 0.75, SPINE = 1.75;
+    const gate = (x: number, y: number, along: boolean): WorldItem => Object.freeze({ ...blankItem(), kind: 'solid', look: MAP_GATE, id: 3, x, y, x2: along ? SPINE : 0, y2: along ? 0 : SPINE, size: R }) as unknown as WorldItem;
+    const wide = settingNumber('escape_gate_width_L');
+    const open = (laid: Laid[], g: WorldItem, along: boolean): void => {
+      expect(laid.length).toBe(1 + WALL_LOOK.gate.bars);
+      expect(laid[0]).toMatchObject({ what: 'box', x: g.x, y: g.y, sx: wide, sy: 2 * R, colour: WALL_LOOK.gate.opening, alpha: 1 });
+      for (const bar of laid.slice(1)) {
+        expect(bar).toMatchObject({ what: 'box', sy: 2 * R, colour: WALL_LOOK.gate.bar });
+        expect(bar.sx).toBeLessThan(wide / WALL_LOOK.gate.bars);
+        expect(Math.abs((along ? bar.x - g.x : bar.y - g.y))).toBeLessThan(wide / 2);
+      }
+    };
+    hold(game(true) as never);
+    try {
+      // between two gates of the rules on the upper rail; off the middle of a side wall
+      for (const [g, along] of [[gate(SPACING / 4, -11.75, true), true], [gate(SPACING / 2, -11.75, true), true], [gate(SPACING, 11.75, true), true], [gate(-18.75, 3, false), false]] as const) {
+        expect(gateIsPainted(WALLS_PART, g)).toBe(false);
+        const laid: Laid[] = [];
+        gatePainter(WALLS_PART)(g, sinkOf(laid));
+        open(laid, g, along);
+      }
+    } finally { drop(game(true) as never); }
+    // no pack: no run paints it
+    const g = gate(0, -18.75, true);
+    expect(gateIsPainted(WALLS_PART, g)).toBe(false);
+    const laid: Laid[] = [];
+    gatePainter(WALLS_PART)(g, sinkOf(laid));
+    open(laid, g, true);
+  });
+
+  it('the solids\' painter of the game names the gates\' painter for a solid of the look gate', { timeout: SUMS_MS }, () => {
+    expect(MAP_GATE_CLASS).toBe(MAP_GATE);
+    hold(game(true) as never); registerSolids();
+    try {
+      const painter = lookFor('solid', MAP_GATE, '');
+      expect(painter, 'the game names a painter for a solid of the look gate').not.toBeNull();
+      const laid: Laid[] = [];
+      painter!(Object.freeze({ ...blankItem(), kind: 'solid', look: MAP_GATE, id: 3, x: SPACING, y: -11.75, x2: 1.75, y2: 0, size: 0.75 }) as unknown as WorldItem, sinkOf(laid));
+      expect(laid).toEqual([]);
+    } finally { unregisterSolids(); drop(game(true) as never); }
+    expect(lookFor('solid', MAP_GATE, '')).toBeNull();
   });
 });

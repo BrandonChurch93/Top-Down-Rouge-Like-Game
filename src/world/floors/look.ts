@@ -198,6 +198,9 @@ export const SOLID_SHADOW = { wide: 1.15 } as const;
  *    the kept floor's own solids (pack la1; a frame named twice is laid twice as often). One cell of `cellL`
  *    along the wall holds one at most, `share` of the cells do; its foot lies `gapL` to `gapL + reachL` past
  *    the wall's own picture. By eye beside the approved LA1, whose ruins stand in loose groups.
+ *  - `gate`: a gate of the rules that no run of the wall paints (walls.ts, gatePainter): a dark opening and pale
+ *    bars across it, `bars` of them, each `barShare` of its step wide. By eye: iron in shade, as the painted
+ *    gates' bars; never drawn where a run holds its gate.
  *  - `river`: the water past a Bridge's rail (walls.ts, 1r): the colour of the one box laid under the river's
  *    tile, so that no line of the floor shows where two tiles meet between two pixels. It is the tile's own
  *    mean colour as assets-src/walls-la1/make.json reads it back (`rail.river.mean_rgb`; a test holds the two
@@ -210,5 +213,6 @@ export const WALL_LOOK = {
   plain: { colour: 0x6e6c70, edge: 0x3c3a40, edgeShare: 0.18 },
   beyond: { colour: 0x081426, alpha: 0.4, fromL: 0.9, stepL: 0.3, steps: 6, stepAlpha: 0.13 },
   river: { colour: 0x1c3132 },
+  gate: { opening: 0x17130f, bar: 0x8f8a80, bars: 5, barShare: 0.36 },
   past: { cellL: 2.3, share: 0.5, gapL: 0.1, reachL: 2.0, frames: ['solid_pillar_a', 'solid_small_stone', 'solid_pillar_c', 'solid_medium_rubble', 'solid_small_stump', 'solid_pillar_b', 'solid_small_stone', 'solid_small_pillar', 'solid_medium_rubble', 'solid_pillar_c'] },
 } as const;

@@ -147,6 +147,65 @@ const stepsTo = (at: number, from: number, step: number): number => Math.floor((
 /** A share in [0, 1) from 8 bits of a hash. */
 const share8 = (n: number, bit: number): number => ((n >>> bit) & 0xff) / 256;
 
+/** The contract's class of a gate in a walled map's edge (src/sim/contract/types.ts, SolidClass): the look of the scene's gate items. */
+export const MAP_GATE_CLASS: SolidClass = 'gate';
+
+/** The plan's width of a gate (game-plan/BALANCE-feel.md l.307, "escape_gate_width_L = 2.0 L"). */
+const GATE_WIDTH_SETTING = 'escape_gate_width_L';
+
+/**
+ * Whether a run of the wall's pictures holds a PAINTED gate where this gate of the rules stands (the scene
+ * lists each gate of the rules as an item of its own after the map's walls: its middle, its half spine, its
+ * radius; the scene's builder, Dec 4, 2026, 10:13 AM MT). The walls of a walled map lie evenly about the
+ * start (src/sim/field/maps.ts, wallsOf: halfX, halfY), and a gate's item carries no legal ground, so its
+ * wall is read from the side of the start its middle lies on:
+ *  - a gate along y stands in a side wall, whose run holds its gate in its own middle (O1121): level with
+ *    the start;
+ *  - a gate along x above the start stands in the upper wall: level with the start in the Courtyard's run,
+ *    and a whole spacing of the Bridge's gates on in the rail's (railOrigin);
+ *  - a gate along x below it in the lower wall: level with the start, or half a spacing on in the rail's.
+ * And the pack must hold a run of that wall. A gate anywhere else is no painted one.
+ */
+export function gateIsPainted(part: string, item: WorldItem): boolean {
+  const held = (frame: string): boolean => frameInfo(`${part}/${frame}`) !== null || frameInfo(`${part}/${frame}_0`) !== null;
+  const whole = (n: number): boolean => Math.abs(n - Math.round(n)) < 1e-6;
+  if (item.y2 > 0 && !(item.x2 > 0)) return item.y === 0 && item.x !== 0 && held(WALL_FRAMES.run[item.x < 0 ? 'x0' : 'x1']);
+  if (!(item.x2 > 0) || item.y === 0) return false;
+  const side = item.y < 0 ? 'y0' : 'y1';
+  const spacing = settingNumber(RAIL_RUN_SETTING);
+  if (held(RAIL_FRAMES.run[side]) && whole((item.x - railOrigin(side, spacing)) / spacing - 1 / 2)) return true;
+  return item.x === 0 && held(WALL_FRAMES.run[side]);
+}
+
+/**
+ * The painter of a gate of the rules (`solid`, `gate`). Where a run of the wall holds its painted gate there
+ * it lays NOTHING: the wall's painter has laid the iron, the posts and the shade with the run, and the
+ * scene's stand-in (a pale capsule with bars) no longer lies over it. Anywhere else (a gate no run paints,
+ * or a pack without the wall's runs) it lays a dark opening with pale bars across the gate's own depth, as
+ * wide as the plan's gate and never longer than the gate itself, so that a gate of the rules is never unseen.
+ * It reads the item and changes nothing.
+ */
+export function gatePainter(part: string): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (gateIsPainted(part, item)) return;
+    const g = WALL_LOOK.gate;
+    const half = Math.hypot(item.x2 ?? 0, item.y2 ?? 0);
+    const ux = half > 0 ? (item.x2 ?? 0) / half : 1, uy = half > 0 ? (item.y2 ?? 0) / half : 0;
+    const turn = Math.atan2(uy, ux);
+    const wide = Math.min(settingNumber(GATE_WIDTH_SETTING), (half + item.size) * 2);
+    const deep = item.size * 2;
+    sink.add('box', item.x, item.y, wide, deep, turn, g.opening, 1);
+    const pitch = wide / g.bars;
+    for (let n = 0; n < g.bars; n++) {
+      const at = -wide / 2 + pitch * (n + 1 / 2);
+      sink.add('box', item.x + ux * at, item.y + uy * at, pitch * g.barShare, deep, turn, g.bar, 1);
+    }
+  };
+}
+
+/** The gates' painter of the game: beside the wall's pictures of the part walls-la1. */
+export const mapGate: WorldPainter = gatePainter(WALLS_PART);
+
 export function wallPainter(part: string, hand: WallHand): WorldPainter {
   const name = (frame: string): string => `${part}/${frame}`;
   return (item: WorldItem, sink: WorldSink): void => {
