@@ -3,6 +3,12 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
+## The states' sheet RULED; one still more on the upright phone; KIT 25 ordered (the lead's mail of 9:57 AM MT, Dec 4, 2026; written 10:02 AM MT)
+
+- RULED: the two states' rows STAY in KIT 24. (a) YES: a chosen tile's rim at the gold line's thickness by the element's own `slice_pt`; the cut corners growing with it taken; the lighter middle of the ground taken as a working look. Which `slice_pt` goes into a layout is the screens' agent's: told to `/root/screens_app_builder` by mail, 9:59 AM MT (low priority, no answer asked). (b) YES: KIT 25, not into WORLD 22.
+- ASKED with KIT 25: one still more where the chosen tile is in sight on the upright phone. READ from the carried layouts: at `outfitter/tab_horse_cloth` the chosen tile (Crimson Sunbursts) and a locked one (Midnight Chevrons) stand side by side at the top of the list, unscrolled. MADE: `assets-src/ui-kit/proof/Dusk Knight - The picture field's states chosen and locked on the upright phone, by the game's painter - 3381x1046.webp` (195,034 bytes), `proof_looks.py states_phone` (the states' sheet's own code, given a moment, the tiles and the windows).
+- MEASURED by the script before the sheet was written: 153,731 px differ from the game's, all inside 1039 x 162 px; chosen at the gold line's against the tile's line 71,260 px, all inside 505 x 156 px (the tile 506 x 156 by the layout).
+- SEEN (STATED): the chosen rim at the gold line's thickness is a bevelled line, thinner to the eye than today's flat gold band, and reads gold; the locked rim reads as a thin pale line, lighter than the code tiles' bronze. Said in the hand-in mail.
 
 ## KIT 24 TAKEN; the chest's box ruled (the lead's mail of 9:56 AM MT, Dec 4, 2026; written 9:57 AM MT)
 
