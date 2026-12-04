@@ -19,6 +19,7 @@ import { freshRunUi } from '../../../src/ui/flow';
 import { nameOf } from '../../../src/ui/words';
 import carry from '../../../src/ui/carry/codex_bestiary.json';
 import { FAMILIES, TEXT_SIZES, everyFile, wordFaults } from './screens3_helpers';
+import { patience } from '../fit/patience';
 
 // The table of widths is its own chunk of the game: it is here before anything is measured.
 await widths();
@@ -29,8 +30,6 @@ const files = everyFile(SCREEN);
 const a = shownView();
 const lands = rosters.map((l) => l.code);
 const WIDE = FAMILIES.filter((family) => !pagedIn(family));
-/** The longest the many pages may take to show on a machine under load: a tool's limit, no number of the game. */
-const SHOW_MS = 120_000;
 /** A box's width: its third number. */
 const W = [SCREEN, SCREEN].length;
 const five = pairs();
@@ -121,7 +120,7 @@ describe('the Bestiary\'s pages of the build\'s own: a land\'s page with a body\
       shown += 1;
     }
     console.log(`bestiary pairs: ${shown} pages of a land and a body shown on the ${laid.length} laid files`);
-  }, SHOW_MS);
+  }, patience('bestiaryPairsEveryLand'));
 
   it('with the pairs among the road\'s moments every body of a land opens beside its land\'s page, and every chip of a land opens it; without them, as before', () => {
     for (const land of lands) {

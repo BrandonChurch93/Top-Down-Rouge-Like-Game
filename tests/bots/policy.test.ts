@@ -28,7 +28,7 @@ function body(state: State, x: number, y: number, more: Partial<Enemy> = {}): En
   } as Omit<Enemy, 'id'>);
 }
 
-function mark(state: State, shape: Shape, more: Partial<Hazard> = {}): Hazard {
+function mark(state: State, shape: AnyShape, more: Partial<Hazard> = {}): Hazard {
   return addHazard(state, { ownerId: 0, owner: 'enemies', attack: 'test_mark', class: 'Hit', phase: 'tell', shape, liveAt: state.clock.tick + data.stepHz, endAt: state.clock.tick + 2 * data.stepHz, once: false, own: {}, ...more } as Omit<Hazard, 'id'>);
 }
 
@@ -450,6 +450,45 @@ describe('steering by a plain rule', () => {
     const sector: Shape = { kind: 'sector', x: 0, y: 0, rInner: 0, rOuter: 2, dir: 0, halfAngle: Math.PI / 4 };
     expect(shapeDistance(sector, 1, 0)).toBeLessThanOrEqual(0);
     expect(shapeDistance(sector, -1, 0)).toBeGreaterThan(0);
+  });
+
+  it('takes a lane laid as a box: it threatens where it lies, told or live, and he leaves it by its short side (the lead, Dec 3, 2026, 5:27 PM MT)', () => {
+    // A lane longer than wide, in look aheads: he stands inside it, a quarter of a look ahead from one long
+    // side and three quarters from the other, three look aheads from either end.
+    const lane = (along: 'x' | 'y', more: Partial<Hazard> = {}) => {
+      const state = fresh();
+      const mind = mindOf();
+      const reach = reachOf(state, mind);
+      const p = state.rider.pos;
+      const shape: AnyShape = along === 'x'
+        ? { kind: 'box', x: p.x, y: p.y - reach / 4, hx: 3 * reach, hy: 0, w: reach / 2 }
+        : { kind: 'box', x: p.x - reach / 4, y: p.y, hx: 0, hy: 3 * reach, w: reach / 2 };
+      const hazard = mark(state, shape, more);
+      return { state, mind, shape, hazard };
+    };
+    // It is judged where it lies, whatever its phase: a box is no shot (types.ts, Shape: a shot is a capsule),
+    // so the line of threatShape that draws a shot on never moves it.
+    for (const more of [{}, { phase: 'live' as const }, { phase: 'live' as const, once: true }]) {
+      const { mind, shape, hazard } = lane('x', more);
+      expect(threatShape(hazard, mind.senses)).toBe(shape);
+    }
+    for (const more of [{}, { phase: 'live' as const, once: true }]) {
+      const across = lane('x', more);
+      expect(shapeDistance(across.shape, across.state.rider.pos.x, across.state.rider.pos.y)).toBeLessThan(0);
+      const steer = steerOf(across.state, across.mind);
+      expect(steer.y).toBeGreaterThan(0);
+      expect(Math.abs(steer.y)).toBeGreaterThan(Math.abs(steer.x));
+      const place = after(across.state, across.mind, steer);
+      expect(shapeDistance(across.shape, place.x, place.y)).toBeGreaterThan(0);
+      expect(across.mind.tally.tell).toEqual({ met: 1, reacted: 1 });
+    }
+    // The same lane turned a quarter: the short way out is now across x.
+    const turned = lane('y');
+    const steer = steerOf(turned.state, turned.mind);
+    expect(steer.x).toBeGreaterThan(0);
+    expect(Math.abs(steer.x)).toBeGreaterThan(Math.abs(steer.y));
+    const place = after(turned.state, turned.mind, steer);
+    expect(shapeDistance(turned.shape, place.x, place.y)).toBeGreaterThan(0);
   });
 
   it('measures a box by its middle, its half length as a vector and its half width (CONTRACT 3, BoxShape)', () => {
