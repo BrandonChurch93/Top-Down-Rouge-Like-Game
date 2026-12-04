@@ -3,7 +3,7 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face's licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "69e336d3e2badcd5cb1fce27999519bac3e309e386e35bc4d19f318baa8d04d5",
-    "assets-src/ui-kit/kit.json": "22cf0bb3a3661a2f6c3e8bcf33e9943f4ec2102e7260d0262620068a188e9fa7"
+    "assets-src/ui-kit/kit.json": "d5858f56c548d84d6f766e0bce6e87285fc043b64c39809dbe75bb62cf5123e6"
   },
   "originals": {
     "assets-src/ui-kit/fonts/Vollkorn-OFL.txt": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
@@ -180,6 +180,9 @@
     "assets-src/ui-kit/original/slot.slot.webp": "761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d",
     "assets-src/ui-kit/original/stepper.plate.plate.webp": "aabca1620604f6f91e14cb9f9abc5146c66e505fc798b83e6f22d6df516f7b93",
     "assets-src/ui-kit/original/takes/app_icon_t1.png": "60b53da08592fa4e320a5dedd572aedb34b0aefc27feea8f98234ad9c6234cf2",
+    "assets-src/ui-kit/original/takes/chest_closed_t1.png": "8d5c53f69f5b2d4c3447ddb015367811d6a3f7db127e075fc8aaee58e5abc01f",
+    "assets-src/ui-kit/original/takes/chest_open_t1.png": "4bc8f3fa57e6279f6396dcfaa77aba6f150bbbd0f1e2ec2088ebda3e27a473d9",
+    "assets-src/ui-kit/original/takes/divider_t1.png": "dec9cde8c7a0d159237bba2bc994d3d4b46796966ceddbfe4d95b2f960fc2dbb",
     "assets-src/ui-kit/original/takes/icon_close_t2.png": "8e0fbe2622b5ecf34607359ec4bfccb010af20309863b59af6ebf1cfdd755a10",
     "assets-src/ui-kit/original/takes/icon_guide_arrow_t1.png": "07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b",
     "assets-src/ui-kit/original/takes/icon_quit_t1.png": "022ba8b2958141c4f1f6a13c81f12df9bbac4ba8d7f74231e66400cc469491d3",
@@ -499,6 +502,18 @@
       "hold": "run"
     },
     {
+      "file": "kit/chest.front.closed.png",
+      "bytes": 1443056,
+      "sha256": "6a16eb326dd440972d8cdc574bb9730f7ce1711c7051707403eefeb063ab8153",
+      "hold": "run"
+    },
+    {
+      "file": "kit/chest.front.open.png",
+      "bytes": 1840859,
+      "sha256": "c3ec68cc6718c31ce5652df15ae3ef0bd5fb4e8ac2beaf9751834651fa90fe09",
+      "hold": "run"
+    },
+    {
       "file": "kit/chip.selected.png",
       "bytes": 119207,
       "sha256": "5b6a5089ee215bf332c3e80b4df6c03be3d2eae3711386ae8afe8e200707928f",
@@ -509,6 +524,18 @@
       "bytes": 125303,
       "sha256": "4997d4b8e7d203e21cddd7b0b8309ee6191c6e99725bc08b80bfa83940f96a32",
       "hold": "menus"
+    },
+    {
+      "file": "kit/divider.arm.png",
+      "bytes": 55973,
+      "sha256": "8d7a41657d7a3c9efc1c706b0a08cad3447654ac2e6f7486d25cb5e9cd17306f",
+      "hold": "run"
+    },
+    {
+      "file": "kit/divider.star.png",
+      "bytes": 25835,
+      "sha256": "a3cbeb07739fe6cb731aa671f3ea418f21b33f9fd77d2631c74316ed028c6c30",
+      "hold": "run"
     },
     {
       "file": "kit/divider.webp",
@@ -1208,8 +1235,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 142849,
-      "sha256": "d328b7ccec6ecd7593d731fd61a54edca865cafe1dcced611e0ed18c19773107"
+      "bytes": 159030,
+      "sha256": "7189597838080831cc568572c84ab45e4328d3ed5029fd316a1487c14d50e522"
     },
     {
       "file": "kit/ring.medallion.png",
@@ -1889,8 +1916,28 @@
         "assets-src/ui-kit/original/redraw/card.frame.gold.frame.png"
       ]
     },
-    "chip.selected/whole": {
+    "chest.front.closed/whole": {
       "sheet": 53,
+      "x": 0,
+      "y": 0,
+      "w": 1098,
+      "h": 685,
+      "from": [
+        "assets-src/ui-kit/original/takes/chest_closed_t1.png"
+      ]
+    },
+    "chest.front.open/whole": {
+      "sheet": 54,
+      "x": 0,
+      "y": 0,
+      "w": 1098,
+      "h": 906,
+      "from": [
+        "assets-src/ui-kit/original/takes/chest_open_t1.png"
+      ]
+    },
+    "chip.selected/whole": {
+      "sheet": 55,
       "x": 0,
       "y": 0,
       "w": 655,
@@ -1900,7 +1947,7 @@
       ]
     },
     "chip.unselected/whole": {
-      "sheet": 54,
+      "sheet": 56,
       "x": 0,
       "y": 0,
       "w": 652,
@@ -1909,8 +1956,28 @@
         "assets-src/ui-kit/original/redraw/chip.unselected.png"
       ]
     },
+    "divider.arm/whole": {
+      "sheet": 57,
+      "x": 0,
+      "y": 0,
+      "w": 961,
+      "h": 155,
+      "from": [
+        "assets-src/ui-kit/original/takes/divider_t1.png"
+      ]
+    },
+    "divider.star/whole": {
+      "sheet": 58,
+      "x": 0,
+      "y": 0,
+      "w": 143,
+      "h": 155,
+      "from": [
+        "assets-src/ui-kit/original/takes/divider_t1.png"
+      ]
+    },
     "divider/whole": {
-      "sheet": 55,
+      "sheet": 59,
       "x": 0,
       "y": 0,
       "w": 1393,
@@ -1920,7 +1987,7 @@
       ]
     },
     "field.text/whole": {
-      "sheet": 56,
+      "sheet": 60,
       "x": 0,
       "y": 0,
       "w": 969,
@@ -1930,7 +1997,7 @@
       ]
     },
     "floor.iron/whole": {
-      "sheet": 57,
+      "sheet": 61,
       "x": 0,
       "y": 0,
       "w": 1536,
@@ -1940,7 +2007,7 @@
       ]
     },
     "floor.parchment/whole": {
-      "sheet": 58,
+      "sheet": 62,
       "x": 0,
       "y": 0,
       "w": 1530,
@@ -1950,7 +2017,7 @@
       ]
     },
     "flourish.rule/whole": {
-      "sheet": 59,
+      "sheet": 63,
       "x": 0,
       "y": 0,
       "w": 1185,
@@ -1960,7 +2027,7 @@
       ]
     },
     "frame.page.corners.t2/whole": {
-      "sheet": 60,
+      "sheet": 64,
       "x": 0,
       "y": 0,
       "w": 1500,
@@ -1970,7 +2037,7 @@
       ]
     },
     "frame.page.rails.t1/whole": {
-      "sheet": 61,
+      "sheet": 65,
       "x": 0,
       "y": 0,
       "w": 1499,
@@ -1980,7 +2047,7 @@
       ]
     },
     "frame.ready/whole": {
-      "sheet": 62,
+      "sheet": 66,
       "x": 0,
       "y": 0,
       "w": 352,
@@ -1990,7 +2057,7 @@
       ]
     },
     "header.bar/whole": {
-      "sheet": 63,
+      "sheet": 67,
       "x": 0,
       "y": 0,
       "w": 1363,
@@ -2000,7 +2067,7 @@
       ]
     },
     "header.plate/whole": {
-      "sheet": 64,
+      "sheet": 68,
       "x": 0,
       "y": 0,
       "w": 1390,
@@ -2010,7 +2077,7 @@
       ]
     },
     "icon.achievement.all_six_ablaze/whole": {
-      "sheet": 65,
+      "sheet": 69,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2020,7 +2087,7 @@
       ]
     },
     "icon.achievement.bound_in_union/whole": {
-      "sheet": 66,
+      "sheet": 70,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2030,7 +2097,7 @@
       ]
     },
     "icon.achievement.dawnbringer/whole": {
-      "sheet": 67,
+      "sheet": 71,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2040,7 +2107,7 @@
       ]
     },
     "icon.achievement.forge_master/whole": {
-      "sheet": 68,
+      "sheet": 72,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2050,7 +2117,7 @@
       ]
     },
     "icon.achievement.keeper_of_the_bestiary/whole": {
-      "sheet": 69,
+      "sheet": 73,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2060,7 +2127,7 @@
       ]
     },
     "icon.achievement.rider_of_every_beast/whole": {
-      "sheet": 70,
+      "sheet": 74,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2070,7 +2137,7 @@
       ]
     },
     "icon.achievement.slayer_of_hosts/whole": {
-      "sheet": 71,
+      "sheet": 75,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2080,7 +2147,7 @@
       ]
     },
     "icon.achievement.unbroken_oath/whole": {
-      "sheet": 72,
+      "sheet": 76,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2090,7 +2157,7 @@
       ]
     },
     "icon.achievement.unscathed/whole": {
-      "sheet": 73,
+      "sheet": 77,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2100,7 +2167,7 @@
       ]
     },
     "icon.back/whole": {
-      "sheet": 74,
+      "sheet": 78,
       "x": 0,
       "y": 0,
       "w": 107,
@@ -2110,7 +2177,7 @@
       ]
     },
     "icon.banish/whole": {
-      "sheet": 75,
+      "sheet": 79,
       "x": 0,
       "y": 0,
       "w": 72,
@@ -2120,7 +2187,7 @@
       ]
     },
     "icon.book/whole": {
-      "sheet": 76,
+      "sheet": 80,
       "x": 0,
       "y": 0,
       "w": 141,
@@ -2130,7 +2197,7 @@
       ]
     },
     "icon.boss_skull/whole": {
-      "sheet": 77,
+      "sheet": 81,
       "x": 0,
       "y": 0,
       "w": 99,
@@ -2140,7 +2207,7 @@
       ]
     },
     "icon.castle/whole": {
-      "sheet": 78,
+      "sheet": 82,
       "x": 0,
       "y": 0,
       "w": 45,
@@ -2150,7 +2217,7 @@
       ]
     },
     "icon.chevrons/whole": {
-      "sheet": 79,
+      "sheet": 83,
       "x": 0,
       "y": 0,
       "w": 60,
@@ -2160,7 +2227,7 @@
       ]
     },
     "icon.close/whole": {
-      "sheet": 80,
+      "sheet": 84,
       "x": 0,
       "y": 0,
       "w": 75,
@@ -2170,7 +2237,7 @@
       ]
     },
     "icon.coin/whole": {
-      "sheet": 81,
+      "sheet": 85,
       "x": 0,
       "y": 0,
       "w": 58,
@@ -2180,7 +2247,7 @@
       ]
     },
     "icon.controller_lost/whole": {
-      "sheet": 82,
+      "sheet": 86,
       "x": 0,
       "y": 0,
       "w": 253,
@@ -2190,7 +2257,7 @@
       ]
     },
     "icon.crossed_swords/whole": {
-      "sheet": 83,
+      "sheet": 87,
       "x": 0,
       "y": 0,
       "w": 45,
@@ -2200,7 +2267,7 @@
       ]
     },
     "icon.crown/whole": {
-      "sheet": 84,
+      "sheet": 88,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2210,7 +2277,7 @@
       ]
     },
     "icon.element.blight/whole": {
-      "sheet": 85,
+      "sheet": 89,
       "x": 0,
       "y": 0,
       "w": 186,
@@ -2220,7 +2287,7 @@
       ]
     },
     "icon.element.fire/whole": {
-      "sheet": 86,
+      "sheet": 90,
       "x": 0,
       "y": 0,
       "w": 186,
@@ -2230,7 +2297,7 @@
       ]
     },
     "icon.element.frost/whole": {
-      "sheet": 87,
+      "sheet": 91,
       "x": 0,
       "y": 0,
       "w": 186,
@@ -2240,7 +2307,7 @@
       ]
     },
     "icon.element.holy/whole": {
-      "sheet": 88,
+      "sheet": 92,
       "x": 0,
       "y": 0,
       "w": 186,
@@ -2250,7 +2317,7 @@
       ]
     },
     "icon.element.steel/whole": {
-      "sheet": 89,
+      "sheet": 93,
       "x": 0,
       "y": 0,
       "w": 186,
@@ -2260,7 +2327,7 @@
       ]
     },
     "icon.element.storm/whole": {
-      "sheet": 90,
+      "sheet": 94,
       "x": 0,
       "y": 0,
       "w": 186,
@@ -2270,7 +2337,7 @@
       ]
     },
     "icon.gate/whole": {
-      "sheet": 91,
+      "sheet": 95,
       "x": 0,
       "y": 0,
       "w": 66,
@@ -2280,7 +2347,7 @@
       ]
     },
     "icon.gear/whole": {
-      "sheet": 92,
+      "sheet": 96,
       "x": 0,
       "y": 0,
       "w": 106,
@@ -2290,7 +2357,7 @@
       ]
     },
     "icon.guide_arrow/whole": {
-      "sheet": 93,
+      "sheet": 97,
       "x": 0,
       "y": 0,
       "w": 75,
@@ -2300,7 +2367,7 @@
       ]
     },
     "icon.hits_taken/whole": {
-      "sheet": 94,
+      "sheet": 98,
       "x": 0,
       "y": 0,
       "w": 33,
@@ -2310,7 +2377,7 @@
       ]
     },
     "icon.hold/whole": {
-      "sheet": 95,
+      "sheet": 99,
       "x": 0,
       "y": 0,
       "w": 61,
@@ -2320,7 +2387,7 @@
       ]
     },
     "icon.horse.gold/whole": {
-      "sheet": 96,
+      "sheet": 100,
       "x": 0,
       "y": 0,
       "w": 123,
@@ -2330,7 +2397,7 @@
       ]
     },
     "icon.horseshoe/whole": {
-      "sheet": 97,
+      "sheet": 101,
       "x": 0,
       "y": 0,
       "w": 49,
@@ -2340,7 +2407,7 @@
       ]
     },
     "icon.land_badge.flame/whole": {
-      "sheet": 98,
+      "sheet": 102,
       "x": 0,
       "y": 0,
       "w": 71,
@@ -2350,7 +2417,7 @@
       ]
     },
     "icon.land_badge.tower/whole": {
-      "sheet": 99,
+      "sheet": 103,
       "x": 0,
       "y": 0,
       "w": 70,
@@ -2360,7 +2427,7 @@
       ]
     },
     "icon.laurel_padlock/whole": {
-      "sheet": 100,
+      "sheet": 104,
       "x": 0,
       "y": 0,
       "w": 210,
@@ -2370,7 +2437,7 @@
       ]
     },
     "icon.lesson.mouse/whole": {
-      "sheet": 101,
+      "sheet": 105,
       "x": 0,
       "y": 0,
       "w": 78,
@@ -2380,7 +2447,7 @@
       ]
     },
     "icon.lesson.mouse_hold/whole": {
-      "sheet": 102,
+      "sheet": 106,
       "x": 0,
       "y": 0,
       "w": 78,
@@ -2390,7 +2457,7 @@
       ]
     },
     "icon.padlock/whole": {
-      "sheet": 103,
+      "sheet": 107,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -2400,7 +2467,7 @@
       ]
     },
     "icon.pause/whole": {
-      "sheet": 104,
+      "sheet": 108,
       "x": 0,
       "y": 0,
       "w": 75,
@@ -2410,7 +2477,7 @@
       ]
     },
     "icon.quit/whole": {
-      "sheet": 105,
+      "sheet": 109,
       "x": 0,
       "y": 0,
       "w": 74,
@@ -2420,7 +2487,7 @@
       ]
     },
     "icon.reroll/whole": {
-      "sheet": 106,
+      "sheet": 110,
       "x": 0,
       "y": 0,
       "w": 69,
@@ -2430,7 +2497,7 @@
       ]
     },
     "icon.restart/whole": {
-      "sheet": 107,
+      "sheet": 111,
       "x": 0,
       "y": 0,
       "w": 69,
@@ -2440,7 +2507,7 @@
       ]
     },
     "icon.resume/whole": {
-      "sheet": 108,
+      "sheet": 112,
       "x": 0,
       "y": 0,
       "w": 64,
@@ -2450,7 +2517,7 @@
       ]
     },
     "icon.single.card_pair/whole": {
-      "sheet": 109,
+      "sheet": 113,
       "x": 0,
       "y": 0,
       "w": 48,
@@ -2460,7 +2527,7 @@
       ]
     },
     "icon.single.chest/whole": {
-      "sheet": 110,
+      "sheet": 114,
       "x": 0,
       "y": 0,
       "w": 48,
@@ -2470,7 +2537,7 @@
       ]
     },
     "icon.single.winged_heart/whole": {
-      "sheet": 111,
+      "sheet": 115,
       "x": 0,
       "y": 0,
       "w": 48,
@@ -2480,7 +2547,7 @@
       ]
     },
     "icon.skip/whole": {
-      "sheet": 112,
+      "sheet": 116,
       "x": 0,
       "y": 0,
       "w": 75,
@@ -2490,7 +2557,7 @@
       ]
     },
     "icon.stat.area/whole": {
-      "sheet": 113,
+      "sheet": 117,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2500,7 +2567,7 @@
       ]
     },
     "icon.stat.armour/whole": {
-      "sheet": 114,
+      "sheet": 118,
       "x": 0,
       "y": 0,
       "w": 31,
@@ -2510,7 +2577,7 @@
       ]
     },
     "icon.stat.attack_speed/whole": {
-      "sheet": 115,
+      "sheet": 119,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2520,7 +2587,7 @@
       ]
     },
     "icon.stat.damage/whole": {
-      "sheet": 116,
+      "sheet": 120,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2530,7 +2597,7 @@
       ]
     },
     "icon.stat.gold/whole": {
-      "sheet": 117,
+      "sheet": 121,
       "x": 0,
       "y": 0,
       "w": 33,
@@ -2540,7 +2607,7 @@
       ]
     },
     "icon.stat.healing/whole": {
-      "sheet": 118,
+      "sheet": 122,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2550,7 +2617,7 @@
       ]
     },
     "icon.stat.health/whole": {
-      "sheet": 119,
+      "sheet": 123,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2560,7 +2627,7 @@
       ]
     },
     "icon.stat.hourglass/whole": {
-      "sheet": 120,
+      "sheet": 124,
       "x": 0,
       "y": 0,
       "w": 90,
@@ -2570,7 +2637,7 @@
       ]
     },
     "icon.stat.level/whole": {
-      "sheet": 121,
+      "sheet": 125,
       "x": 0,
       "y": 0,
       "w": 87,
@@ -2580,7 +2647,7 @@
       ]
     },
     "icon.stat.mount_speed/whole": {
-      "sheet": 122,
+      "sheet": 126,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2590,7 +2657,7 @@
       ]
     },
     "icon.stat.pickup/whole": {
-      "sheet": 123,
+      "sheet": 127,
       "x": 0,
       "y": 0,
       "w": 35,
@@ -2600,7 +2667,7 @@
       ]
     },
     "icon.stat.xp/whole": {
-      "sheet": 124,
+      "sheet": 128,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2610,7 +2677,7 @@
       ]
     },
     "icon.step_left/whole": {
-      "sheet": 125,
+      "sheet": 129,
       "x": 0,
       "y": 0,
       "w": 55,
@@ -2620,7 +2687,7 @@
       ]
     },
     "icon.step_right/whole": {
-      "sheet": 126,
+      "sheet": 130,
       "x": 0,
       "y": 0,
       "w": 55,
@@ -2630,7 +2697,7 @@
       ]
     },
     "icon.tick/whole": {
-      "sheet": 127,
+      "sheet": 131,
       "x": 0,
       "y": 0,
       "w": 73,
@@ -2640,7 +2707,7 @@
       ]
     },
     "icon.turn_left/whole": {
-      "sheet": 128,
+      "sheet": 132,
       "x": 0,
       "y": 0,
       "w": 76,
@@ -2650,7 +2717,7 @@
       ]
     },
     "icon.warning/whole": {
-      "sheet": 129,
+      "sheet": 133,
       "x": 0,
       "y": 0,
       "w": 99,
@@ -2660,7 +2727,7 @@
       ]
     },
     "key.square/whole": {
-      "sheet": 130,
+      "sheet": 134,
       "x": 0,
       "y": 0,
       "w": 304,
@@ -2670,7 +2737,7 @@
       ]
     },
     "key.wide/whole": {
-      "sheet": 131,
+      "sheet": 135,
       "x": 0,
       "y": 0,
       "w": 924,
@@ -2680,7 +2747,7 @@
       ]
     },
     "knob.round/whole": {
-      "sheet": 132,
+      "sheet": 136,
       "x": 0,
       "y": 0,
       "w": 111,
@@ -2690,7 +2757,7 @@
       ]
     },
     "marker.chest/whole": {
-      "sheet": 133,
+      "sheet": 137,
       "x": 0,
       "y": 0,
       "w": 156,
@@ -2700,7 +2767,7 @@
       ]
     },
     "medallion.element/whole": {
-      "sheet": 134,
+      "sheet": 138,
       "x": 0,
       "y": 0,
       "w": 118,
@@ -2710,7 +2777,7 @@
       ]
     },
     "node.badge/whole": {
-      "sheet": 135,
+      "sheet": 139,
       "x": 0,
       "y": 0,
       "w": 251,
@@ -2720,7 +2787,7 @@
       ]
     },
     "node.cleared/whole": {
-      "sheet": 136,
+      "sheet": 140,
       "x": 0,
       "y": 0,
       "w": 352,
@@ -2730,7 +2797,7 @@
       ]
     },
     "node.current/whole": {
-      "sheet": 137,
+      "sheet": 141,
       "x": 0,
       "y": 0,
       "w": 176,
@@ -2740,7 +2807,7 @@
       ]
     },
     "node.locked/whole": {
-      "sheet": 138,
+      "sheet": 142,
       "x": 0,
       "y": 0,
       "w": 352,
@@ -2750,7 +2817,7 @@
       ]
     },
     "node.open/whole": {
-      "sheet": 139,
+      "sheet": 143,
       "x": 0,
       "y": 0,
       "w": 350,
@@ -2760,7 +2827,7 @@
       ]
     },
     "panel.crest/whole": {
-      "sheet": 140,
+      "sheet": 144,
       "x": 0,
       "y": 0,
       "w": 407,
@@ -2770,7 +2837,7 @@
       ]
     },
     "panel.frame/whole": {
-      "sheet": 141,
+      "sheet": 145,
       "x": 0,
       "y": 0,
       "w": 1439,
@@ -2780,7 +2847,7 @@
       ]
     },
     "panel.gold/whole": {
-      "sheet": 142,
+      "sheet": 146,
       "x": 0,
       "y": 0,
       "w": 1283,
@@ -2790,7 +2857,7 @@
       ]
     },
     "panel.parchment.frame/whole": {
-      "sheet": 143,
+      "sheet": 147,
       "x": 0,
       "y": 0,
       "w": 721,
@@ -2800,7 +2867,7 @@
       ]
     },
     "panel.parchment.ornament/whole": {
-      "sheet": 144,
+      "sheet": 148,
       "x": 0,
       "y": 0,
       "w": 216,
@@ -2810,7 +2877,7 @@
       ]
     },
     "path.dash.travelled/whole": {
-      "sheet": 145,
+      "sheet": 149,
       "x": 0,
       "y": 0,
       "w": 27,
@@ -2820,7 +2887,7 @@
       ]
     },
     "pennant.victory/whole": {
-      "sheet": 146,
+      "sheet": 150,
       "x": 0,
       "y": 0,
       "w": 780,
@@ -2830,7 +2897,7 @@
       ]
     },
     "pill.dark.plain.h160/whole": {
-      "sheet": 147,
+      "sheet": 151,
       "x": 0,
       "y": 0,
       "w": 847,
@@ -2840,7 +2907,7 @@
       ]
     },
     "pill.dark.plain/whole": {
-      "sheet": 148,
+      "sheet": 152,
       "x": 0,
       "y": 0,
       "w": 381,
@@ -2850,7 +2917,7 @@
       ]
     },
     "pill.dark/whole": {
-      "sheet": 149,
+      "sheet": 153,
       "x": 0,
       "y": 0,
       "w": 302,
@@ -2860,7 +2927,7 @@
       ]
     },
     "pill.dark.riveted/whole": {
-      "sheet": 150,
+      "sheet": 154,
       "x": 0,
       "y": 0,
       "w": 821,
@@ -2870,7 +2937,7 @@
       ]
     },
     "pill.pale/whole": {
-      "sheet": 151,
+      "sheet": 155,
       "x": 0,
       "y": 0,
       "w": 206,
@@ -2880,7 +2947,7 @@
       ]
     },
     "pips.diamond.empty/whole": {
-      "sheet": 152,
+      "sheet": 156,
       "x": 0,
       "y": 0,
       "w": 60,
@@ -2890,7 +2957,7 @@
       ]
     },
     "pips.diamond.filled/whole": {
-      "sheet": 153,
+      "sheet": 157,
       "x": 0,
       "y": 0,
       "w": 60,
@@ -2900,7 +2967,7 @@
       ]
     },
     "pips.dot.empty/whole": {
-      "sheet": 154,
+      "sheet": 158,
       "x": 0,
       "y": 0,
       "w": 61,
@@ -2910,7 +2977,7 @@
       ]
     },
     "pips.dot.filled/whole": {
-      "sheet": 155,
+      "sheet": 159,
       "x": 0,
       "y": 0,
       "w": 61,
@@ -2920,7 +2987,7 @@
       ]
     },
     "pips.square.empty/whole": {
-      "sheet": 156,
+      "sheet": 160,
       "x": 0,
       "y": 0,
       "w": 236,
@@ -2930,7 +2997,7 @@
       ]
     },
     "pips.square.filled/whole": {
-      "sheet": 157,
+      "sheet": 161,
       "x": 0,
       "y": 0,
       "w": 236,
@@ -2940,7 +3007,7 @@
       ]
     },
     "pips.star.filled/whole": {
-      "sheet": 158,
+      "sheet": 162,
       "x": 0,
       "y": 0,
       "w": 256,
@@ -2950,7 +3017,7 @@
       ]
     },
     "plaque.land/whole": {
-      "sheet": 159,
+      "sheet": 163,
       "x": 0,
       "y": 0,
       "w": 1927,
@@ -2960,7 +3027,7 @@
       ]
     },
     "plate.boss_name/whole": {
-      "sheet": 160,
+      "sheet": 164,
       "x": 0,
       "y": 0,
       "w": 1809,
@@ -2970,7 +3037,7 @@
       ]
     },
     "plate.lesson/whole": {
-      "sheet": 161,
+      "sheet": 165,
       "x": 0,
       "y": 0,
       "w": 1189,
@@ -2980,7 +3047,7 @@
       ]
     },
     "plate.lesson.stud/whole": {
-      "sheet": 162,
+      "sheet": 166,
       "x": 0,
       "y": 0,
       "w": 18,
@@ -2990,7 +3057,7 @@
       ]
     },
     "plate.level/whole": {
-      "sheet": 163,
+      "sheet": 167,
       "x": 0,
       "y": 0,
       "w": 407,
@@ -3000,7 +3067,7 @@
       ]
     },
     "plate.name.mount/whole": {
-      "sheet": 164,
+      "sheet": 168,
       "x": 0,
       "y": 0,
       "w": 1416,
@@ -3010,7 +3077,7 @@
       ]
     },
     "plate.note/whole": {
-      "sheet": 165,
+      "sheet": 169,
       "x": 0,
       "y": 0,
       "w": 1066,
@@ -3020,7 +3087,7 @@
       ]
     },
     "plate.notice/whole": {
-      "sheet": 166,
+      "sheet": 170,
       "x": 0,
       "y": 0,
       "w": 1391,
@@ -3030,7 +3097,7 @@
       ]
     },
     "plate.notice.stud/whole": {
-      "sheet": 167,
+      "sheet": 171,
       "x": 0,
       "y": 0,
       "w": 9,
@@ -3040,7 +3107,7 @@
       ]
     },
     "plate.row/whole": {
-      "sheet": 168,
+      "sheet": 172,
       "x": 0,
       "y": 0,
       "w": 2040,
@@ -3050,7 +3117,7 @@
       ]
     },
     "plate.wallet/whole": {
-      "sheet": 169,
+      "sheet": 173,
       "x": 0,
       "y": 0,
       "w": 585,
@@ -3060,7 +3127,7 @@
       ]
     },
     "plinth/whole": {
-      "sheet": 170,
+      "sheet": 174,
       "x": 0,
       "y": 0,
       "w": 1712,
@@ -3070,10 +3137,10 @@
       ]
     },
     "register/whole": {
-      "sheet": 171
+      "sheet": 175
     },
     "ring.medallion/whole": {
-      "sheet": 172,
+      "sheet": 176,
       "x": 0,
       "y": 0,
       "w": 411,
@@ -3083,7 +3150,7 @@
       ]
     },
     "scroll.thumb/whole": {
-      "sheet": 173,
+      "sheet": 177,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -3093,7 +3160,7 @@
       ]
     },
     "scroll.track/whole": {
-      "sheet": 174,
+      "sheet": 178,
       "x": 0,
       "y": 0,
       "w": 206,
@@ -3103,7 +3170,7 @@
       ]
     },
     "scroll.track.well/whole": {
-      "sheet": 175,
+      "sheet": 179,
       "x": 0,
       "y": 0,
       "w": 206,
@@ -3113,7 +3180,7 @@
       ]
     },
     "seal.collar/whole": {
-      "sheet": 176,
+      "sheet": 180,
       "x": 0,
       "y": 0,
       "w": 216,
@@ -3123,7 +3190,7 @@
       ]
     },
     "seal/whole": {
-      "sheet": 177,
+      "sheet": 181,
       "x": 0,
       "y": 0,
       "w": 240,
@@ -3133,7 +3200,7 @@
       ]
     },
     "seal.star.pale/whole": {
-      "sheet": 178,
+      "sheet": 182,
       "x": 0,
       "y": 0,
       "w": 115,
@@ -3143,7 +3210,7 @@
       ]
     },
     "seal.star.wax/whole": {
-      "sheet": 179,
+      "sheet": 183,
       "x": 0,
       "y": 0,
       "w": 115,
@@ -3153,7 +3220,7 @@
       ]
     },
     "section.pill/whole": {
-      "sheet": 180,
+      "sheet": 184,
       "x": 0,
       "y": 0,
       "w": 800,
@@ -3163,7 +3230,7 @@
       ]
     },
     "section.strip.gold/whole": {
-      "sheet": 181,
+      "sheet": 185,
       "x": 0,
       "y": 0,
       "w": 864,
@@ -3173,7 +3240,7 @@
       ]
     },
     "section.strip.iron/whole": {
-      "sheet": 182,
+      "sheet": 186,
       "x": 0,
       "y": 0,
       "w": 2078,
@@ -3183,7 +3250,7 @@
       ]
     },
     "slot.hud.final/whole": {
-      "sheet": 183,
+      "sheet": 187,
       "x": 0,
       "y": 0,
       "w": 440,
@@ -3193,7 +3260,7 @@
       ]
     },
     "slot.hud/whole": {
-      "sheet": 184,
+      "sheet": 188,
       "x": 0,
       "y": 0,
       "w": 220,
@@ -3203,7 +3270,7 @@
       ]
     },
     "slot/whole": {
-      "sheet": 185,
+      "sheet": 189,
       "x": 0,
       "y": 0,
       "w": 414,
@@ -3213,7 +3280,7 @@
       ]
     },
     "stepper.plate/whole": {
-      "sheet": 186,
+      "sheet": 190,
       "x": 0,
       "y": 0,
       "w": 2080,
@@ -3223,7 +3290,7 @@
       ]
     },
     "strip.parchment/whole": {
-      "sheet": 187,
+      "sheet": 191,
       "x": 0,
       "y": 0,
       "w": 771,
@@ -3233,7 +3300,7 @@
       ]
     },
     "tab.selected/whole": {
-      "sheet": 188,
+      "sheet": 192,
       "x": 0,
       "y": 0,
       "w": 677,
@@ -3243,7 +3310,7 @@
       ]
     },
     "tab.unselected/whole": {
-      "sheet": 189,
+      "sheet": 193,
       "x": 0,
       "y": 0,
       "w": 671,
@@ -3253,7 +3320,7 @@
       ]
     },
     "tag.new/whole": {
-      "sheet": 190,
+      "sheet": 194,
       "x": 0,
       "y": 0,
       "w": 240,
@@ -3263,7 +3330,7 @@
       ]
     },
     "timer.flourish/whole": {
-      "sheet": 191,
+      "sheet": 195,
       "x": 0,
       "y": 0,
       "w": 200,
@@ -3273,7 +3340,7 @@
       ]
     },
     "tooltip.pointer/whole": {
-      "sheet": 192,
+      "sheet": 196,
       "x": 0,
       "y": 0,
       "w": 239,
@@ -3283,7 +3350,7 @@
       ]
     },
     "tooltip/whole": {
-      "sheet": 193,
+      "sheet": 197,
       "x": 0,
       "y": 0,
       "w": 759,
@@ -3293,7 +3360,7 @@
       ]
     },
     "well.art.chosen/whole": {
-      "sheet": 194,
+      "sheet": 198,
       "x": 0,
       "y": 0,
       "w": 564,
@@ -3303,7 +3370,7 @@
       ]
     },
     "well.art.locked/whole": {
-      "sheet": 195,
+      "sheet": 199,
       "x": 0,
       "y": 0,
       "w": 564,
@@ -3313,7 +3380,7 @@
       ]
     },
     "well.art/whole": {
-      "sheet": 196,
+      "sheet": 200,
       "x": 0,
       "y": 0,
       "w": 564,

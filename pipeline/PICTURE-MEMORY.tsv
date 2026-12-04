@@ -111,8 +111,12 @@ base	assets/ui/kit/card.frame.dark.png	1160	447	2074080	0
 base	assets/ui/kit/card.frame.default.png	1075	374	1608200	0
 base	assets/ui/kit/card.frame.evolved.webp	2046	602	4926768	0
 base	assets/ui/kit/card.frame.gold.png	1191	531	2529684	0
+base	assets/ui/kit/chest.front.closed.png	1098	685	3008520	0
+base	assets/ui/kit/chest.front.open.png	1098	906	3979152	0
 menus	assets/ui/kit/chip.selected.png	655	156	408720	119207
 menus	assets/ui/kit/chip.unselected.png	652	156	406848	125303
+base	assets/ui/kit/divider.arm.png	961	155	595820	0
+base	assets/ui/kit/divider.star.png	143	155	88660	0
 base	assets/ui/kit/divider.webp	1393	211	1175692	0
 menus	assets/ui/kit/field.text.png	969	154	596904	145452
 base	assets/ui/kit/floor.iron.webp	1536	1024	6291456	0
@@ -254,7 +258,7 @@ base	assets/ui/kit/tooltip.webp	759	314	953304	0
 menus	assets/ui/kit/well.art.chosen.png	564	540	1218240	231712
 menus	assets/ui/kit/well.art.locked.png	564	540	1218240	231982
 base	assets/ui/kit/well.art.png	564	540	1218240	0
-# sum	base	193 files	143.8 MB
+# sum	base	197 files	151.5 MB
 # sum	menus	55 files	28.2 MB
 # sum	LA1	3 files	110.8 MB
 # sum	LA2	0 files	0.0 MB
@@ -265,4 +269,4 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
 # kept	the files of the menus, as fetched	55 files	7.5 MB
-# peak	the base, the kept bytes of the menus' files and LA1	262.2 MB	of 300 MB
+# peak	the base, the kept bytes of the menus' files and LA1	269.8 MB	of 300 MB
