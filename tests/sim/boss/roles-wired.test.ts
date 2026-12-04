@@ -70,13 +70,44 @@ vi.mock('../../../src/sim/boss/runner-la5', (load) => watch.file('runner-la5.ts'
 vi.mock('../../../src/sim/boss/runner-la6', (load) => watch.file('runner-la6.ts', load as Load));
 vi.mock('../../../src/sim/boss/runner-la7', (load) => watch.file('runner-la7.ts', load as Load));
 vi.mock('../../../src/sim/boss/runner-la8', (load) => watch.file('runner-la8.ts', load as Load));
+vi.mock('../../../src/sim/boss/marksman-la1', (load) => watch.file('marksman-la1.ts', load as Load));
+vi.mock('../../../src/sim/boss/bombardier-la1', (load) => watch.file('bombardier-la1.ts', load as Load));
+vi.mock('../../../src/sim/boss/marksman-la2', (load) => watch.file('marksman-la2.ts', load as Load));
+vi.mock('../../../src/sim/boss/marksman-la3', (load) => watch.file('marksman-la3.ts', load as Load));
+vi.mock('../../../src/sim/boss/bombardier-la2', (load) => watch.file('bombardier-la2.ts', load as Load));
+vi.mock('../../../src/sim/boss/bombardier-la3', (load) => watch.file('bombardier-la3.ts', load as Load));
+vi.mock('../../../src/sim/boss/marksman-la6', (load) => watch.file('marksman-la6.ts', load as Load));
+vi.mock('../../../src/sim/boss/marksman-la8', (load) => watch.file('marksman-la8.ts', load as Load));
+vi.mock('../../../src/sim/boss/bombardier-la7', (load) => watch.file('bombardier-la7.ts', load as Load));
+vi.mock('../../../src/sim/boss/bombardier-la8', (load) => watch.file('bombardier-la8.ts', load as Load));
 
 /** The files watched above, as the lines above name them: a file of the folder that is not here turns the first test red. */
 const WATCHED: string[] = [];
 for (const role of ['skylord', 'warlord', 'runner']) for (let land = 1; land <= 8; land += 1) WATCHED.push(`${role}-la${land}.ts`);
+// The Marksman's and the Bombardier's, a land as its hand is in (the lead's ruling of Dec 3, 2026, 8:39 PM MT).
+WATCHED.push('marksman-la1.ts', 'bombardier-la1.ts');
+WATCHED.push('marksman-la2.ts', 'marksman-la3.ts', 'bombardier-la2.ts', 'bombardier-la3.ts');
+WATCHED.push('marksman-la6.ts', 'marksman-la8.ts', 'bombardier-la7.ts', 'bombardier-la8.ts');
+
+/**
+ * THE CARDS HELD by the Marksman and the Bombardier, file by file, by the maker rolesOn calls (the lead's
+ * limit of Dec 3, 2026, 11:02 PM MT: this table names which cards each role holds).
+ */
+const MAKER: Record<string, string> = {
+  'marksman-la1.ts': 'crankWind',
+  'marksman-la2.ts': 'thornStakes',
+  'marksman-la3.ts': 'acidBackwash',
+  'marksman-la6.ts': 'slagFusedGroove',
+  'marksman-la8.ts': 'fixedAngles',
+  'bombardier-la1.ts': 'holdStill',
+  'bombardier-la2.ts': 'backdraftBloom',
+  'bombardier-la3.ts': 'falseMoorings',
+  'bombardier-la7.ts': 'trampleTheBuds',
+  'bombardier-la8.ts': 'snagTheChain',
+};
 
 const FOLDER = path.resolve(__dirname, '../../../src/sim/boss');
-const ROLE_OF: Record<string, RoleName> = { skylord: 'Skylord', warlord: 'Warlord', runner: 'Runner' };
+const ROLE_OF: Record<string, RoleName> = { skylord: 'Skylord', warlord: 'Warlord', runner: 'Runner', marksman: 'Marksman', bombardier: 'Bombardier' };
 /** The signature files of the roles of this table, off the folder: `<role>-la<land>.ts`. */
 const FILES = fs.readdirSync(FOLDER)
   .map((n) => /^(skylord|warlord|runner|marksman|bombardier)-la(\d+)\.ts$/.exec(n))
@@ -86,6 +117,10 @@ const FILES = fs.readdirSync(FOLDER)
 describe('the roles\' table: every land\'s signature of the folder is handed to its role by rolesOn', () => {
   it('watches every signature file of the folder (a new file needs its line of vi.mock above)', () => {
     expect(FILES.map((f) => f.file).sort()).toEqual([...WATCHED].sort());
+  });
+
+  it('names the maker of every card the Marksman and the Bombardier hold, and of no file that is not theirs', () => {
+    expect(Object.keys(MAKER).sort()).toEqual(FILES.filter((f) => f.role === 'marksman' || f.role === 'bombardier').map((f) => f.file).sort());
   });
 
   for (const { file, role, land } of FILES) {
@@ -101,6 +136,8 @@ describe('the roles\' table: every land\'s signature of the folder is handed to 
       // rolesOn made this file's signature, for this land and this role ...
       const mine = watch.made.filter((m) => m.file === file);
       expect(mine.map((m) => `${m.role} of land ${m.land}`), `the signatures of ${file} that rolesOn made`).toEqual([`${name} of land ${land}`]);
+      // ... by the maker this table names for the card, where it names one ...
+      if (MAKER[file] !== undefined) expect(mine.map((m) => m.name)).toEqual([MAKER[file]]);
       // ... and the role read its seams in the fight, and those of no other file.
       expect([...new Set(watch.read)], `the files whose signature's seams the ${name} read in land ${land}`).toEqual([file]);
     });

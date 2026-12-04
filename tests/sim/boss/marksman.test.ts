@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
 import { CLOCKWISE } from '../../../src/sim/contract/index';
-import type { Shape, Vec } from '../../../src/sim/contract/index';
+import type { AnyShape, Shape, Vec } from '../../../src/sim/contract/index';
 import type { Ground } from '../../../src/sim/boss/beat';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Bolt, Flown, Leap, MarksmanKit, MarksmanSeams } from '../../../src/sim/boss/marksman';
@@ -1183,6 +1183,45 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
     expect(asked).toEqual(['fan', 'burst', 'fan', 'fan']);
   });
 
+  it('before with `waitS`: it comes to the place, stands there shut for the wait, then open for the seconds, and the attack begins with its full tell; a wait with no opening is never open', () => {
+    for (const openS of [T.open, 0]) {
+      let answered = 0;
+      const seams: MarksmanSeams = {};
+      const f = fixture(false, seams);
+      const place = () => at(middle(f), 2, 1);
+      seams.before = (_s, _c, _f, _b, attack) => {
+        if (attack !== 'burst' || answered > 0) return null;
+        answered += 1;
+        return { at: place(), openS, waitS: T.tell };
+      };
+      until(f, () => {
+        park(f);
+        return own(f).inter?.part === 'stand';
+      }, 'the stand before the attack');
+      // Its own condition: it has come to the place and nothing of the attack has begun.
+      expect(f.body.pos).toEqual(place());
+      expect(standing(f)).toHaveLength(0);
+      // The wait: every tick of it shut.
+      const wait = f.ctx.ticks(T.tell);
+      for (let k = 0; k < wait; k += 1) {
+        expect(f.fight.open, `tick ${k} of the wait`).toBe(false);
+        expect(own(f).phase).toBe('beat');
+        tick(f);
+      }
+      // Then the opening, if it has one, its whole time.
+      const open = f.ctx.ticks(openS);
+      for (let k = 0; k < open; k += 1) {
+        expect(f.fight.open, `tick ${k} of the opening`).toBe(true);
+        expect(own(f).phase).toBe('beat');
+        tick(f);
+      }
+      expect(f.fight.open).toBe(false);
+      expect(own(f)).toMatchObject({ phase: 'tell', attack: 'burst', step: 1 });
+      expect(own(f).until - own(f).from).toBe(f.ctx.ticks(n(f, 'marksman.burst.tell_s') + extra(f)));
+      expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+    }
+  });
+
   it('lines and locked: the answer\'s lines stand in the place of the kit\'s and are checked with its other marks; a neutral mark is no hazard; each line flies its delay after the tell\'s end; `locked` is told what locked', () => {
     const seams: MarksmanSeams = {};
     const f = fixture(false, seams);
@@ -1247,6 +1286,168 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
     untilPhase(f, 'recovery', 'burst');
     expect(seen.slice(1).map((s) => `${s.attack} ${s.nth}`)).toEqual(['burst 0', 'burst 1']);
     expect(told.slice(1).map((s) => `${s.attack} ${s.nth}`)).toEqual(['burst 0']);
+  });
+
+  it('lays: asked once on every tick it is moved, after its clocks (what `flown` told on that tick is known); each ground it answers is laid beside the loop with its own check, a tell and then live; with no way out none is laid', () => {
+    const seams: MarksmanSeams = {};
+    const f = fixture(false, seams);
+    const asked: number[] = [];
+    const told: number[] = [];
+    let give = 0;
+    const place = () => at(middle(f), 2, 1);
+    const pool = (name: string, k: number): Ground => ({ name, class: 'Graze', tellS: T.tell, lifeS: T.life, once: false, marks: [{ kind: 'circle', x: place().x + k, y: place().y, r: 1 / 2 }] });
+    seams.flown = () => {
+      told.push(f.state.clock.tick);
+      return null;
+    };
+    seams.lays = () => {
+      const now = f.state.clock.tick;
+      asked.push(now);
+      // The first strike told of on this tick is known here: the clocks ran first.
+      if (give === 0 && told.includes(now)) {
+        give = 1;
+        return [pool('a pool', 0), pool('a pool', 1)];
+      }
+      if (give === 2) {
+        give = 3;
+        return [pool('no pool', 0)];
+      }
+      return null;
+    };
+    const first = f.state.clock.tick;
+    until(f, () => {
+      park(f);
+      return give === 1;
+    }, 'the end of a line that struck');
+    const laidOn = asked[asked.length - 1]!;
+    // Its own condition: a strike was told of on the tick the ground was given.
+    expect(told).toContain(laidOn);
+    // Asked once a tick, every tick.
+    expect(asked).toEqual(Array.from({ length: laidOn - asked[0]! + 1 }, (_, k) => asked[0]! + k));
+    expect(asked[0]! - first).toBeLessThanOrEqual(1);
+    // Both grounds laid on that tick, each with its own tell (longer by the first loop's extra) and its life.
+    const pools = f.state.hazards.filter((h) => h.attack === 'a pool');
+    expect(pools).toHaveLength(2);
+    for (const p of pools) {
+      expect(p).toMatchObject({ class: 'Graze', once: false, raw: rawOfClass(f, 'Graze') });
+      expect(p.liveAt - laidOn).toBe(f.ctx.ticks(T.tell + extra(f)));
+      expect(p.endAt - p.liveAt).toBe(f.ctx.ticks(T.life));
+    }
+    expect(own(f).ground.map((g) => g.id)).toEqual(expect.arrayContaining(pools.map((p) => p.id)));
+    // Each was checked as its own mark.
+    for (const p of pools) expect(f.calls.wayOut.some((c) => c.marks.length === 1 && c.marks[0]!.kind === 'circle' && c.marks[0]!.x === (p.shape as { x: number }).x)).toBe(true);
+    until(f, () => {
+      park(f);
+      return f.state.clock.tick >= pools[0]!.liveAt;
+    }, 'the strike of the pools');
+    expect(pools.map((p) => p.phase)).toEqual(['live', 'live']);
+    // No way out: none is laid.
+    f.answer = (marks) => (marks.some((m) => m.kind === 'circle' && m.x === place().x && m.r === 1 / 2) ? false : undefined);
+    give = 2;
+    tick(f);
+    expect(give).toBe(3);
+    expect(f.state.hazards.filter((h) => h.attack === 'no pool')).toEqual([]);
+    expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+  });
+
+  it('ground that was `told`: laid live on the tick it is answered, with no tell of its own and no second check, only where it is the place told: the same shape at the same place, a mark that locked with the attack, was counted in the way-out check of that lock (`lands`) and stood there for the whole tell the card gives it (BUILD-24: no strike with nothing drawn before it); elsewhere, of another size, untold, shown but not counted, or before the tell is over, none is laid', () => {
+    for (const mode of ['told', 'elsewhere', 'wider', 'untold', 'uncounted', 'early'] as const) {
+      const seams: MarksmanSeams = {};
+      const f = fixture(false, seams);
+      const place = () => at(middle(f), 2, 1);
+      const disk = (): AnyShape => ({ kind: 'circle', x: place().x, y: place().y, r: 1 / 2 });
+      const mark = (): AnyShape => {
+        if (mode === 'elsewhere') return { kind: 'circle', x: place().x + 1, y: place().y, r: 1 / 2 };
+        if (mode === 'wider') return { kind: 'circle', x: place().x, y: place().y, r: 1 };
+        return disk();
+      };
+      const cloud = (): Ground => ({ name: 'a cloud', class: 'Graze', tellS: 0, lifeS: T.life, once: false, told: true, marks: [mark()] });
+      let lockedOn = -1;
+      let laidOn = -1;
+      // The signature tells the place with the attack: a neutral mark that locks with its lines.
+      seams.lines = (_s, _c, _f, _b, attack, nth, kit) => {
+        if (attack !== 'fan' || nth !== 0 || lockedOn >= 0) return null;
+        lockedOn = f.state.clock.tick;
+        return mode === 'untold' ? null : { lines: kit, also: [{ shape: disk(), class: null, ...(mode === 'uncounted' ? {} : { lands: true }) }] };
+      };
+      seams.flown = () => {
+        if (laidOn >= 0 || mode === 'early') return null;
+        laidOn = f.state.clock.tick;
+        return cloud();
+      };
+      // Before the tell is over: handed on the tick after the lock.
+      seams.lays = () => {
+        if (mode !== 'early' || laidOn >= 0 || lockedOn < 0 || f.state.clock.tick <= lockedOn) return null;
+        laidOn = f.state.clock.tick;
+        return [cloud()];
+      };
+      const ofCloud = (marks: AnyShape[]) => marks.length === 1 && JSON.stringify(marks[0]) === JSON.stringify(mark());
+      // A check of the cloud alone would find no way out.
+      f.answer = (marks) => (ofCloud(marks) ? false : undefined);
+      const shown = () => own(f).neutral.some((m) => JSON.stringify(m) === JSON.stringify(disk()));
+      let stood = 0;
+      until(f, () => {
+        park(f);
+        if (laidOn >= 0) return true;
+        // The mark told stands on every tick from its lock on.
+        if (lockedOn >= 0 && shown()) stood += 1;
+        return false;
+      }, 'the end of a line that struck');
+      // Its own conditions: a first loop, whose tells are longer by the extra; the lock was asked.
+      expect(own(f).loop).toBe(0);
+      expect(lockedOn).toBeGreaterThanOrEqual(0);
+      const tell = f.ctx.ticks(n(f, 'marksman.fan.tell_s') + extra(f));
+      expect(tell).toBeGreaterThan(1);
+      const clouds = f.state.hazards.filter((h) => h.attack === 'a cloud');
+      expect(f.calls.wayOut.filter((c) => ofCloud(c.marks)), `${mode}: no second check`).toEqual([]);
+      // The place told to come was counted with the attack's own marks in the lock's one check, where `lands` says so.
+      const counted = f.calls.wayOut.filter((c) => c.marks.length > 1 && c.marks.some((m) => JSON.stringify(m) === JSON.stringify(disk())));
+      expect(counted.length > 0, `${mode}: counted at the lock`).toBe(mode !== 'untold' && mode !== 'uncounted');
+      if (mode !== 'told') {
+        expect(clouds, `${mode}: none is laid`).toEqual([]);
+        if (mode === 'early') expect(laidOn - lockedOn).toBeLessThan(tell);
+        continue;
+      }
+      // The place told: the mark stood there on every tick from the lock to the tick the ground is laid,
+      // no less than the whole tell the card gives the attack.
+      expect(stood).toBe(laidOn - lockedOn);
+      expect(laidOn - lockedOn).toBeGreaterThanOrEqual(tell);
+      // The ground laid is the place told: the same shape at the same place, live on that tick.
+      expect(clouds).toHaveLength(1);
+      const laid = clouds[0]!;
+      expect(laid.shape).toEqual(disk());
+      expect(laid.phase).toBe('live');
+      expect(laid.liveAt).toBe(laidOn);
+      expect(laid.endAt - laid.liveAt).toBe(f.ctx.ticks(T.life));
+      expect(own(f).ground.map((g) => g.id)).toContain(laid.id);
+      expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+      ticks(f, laid.endAt - laidOn);
+      expect(laid.phase).toBe('spent');
+    }
+  });
+
+  it('ground that is not `told` and has no tell of its own: in a first loop it waits the extra of a first loop and is checked', () => {
+    const seams: MarksmanSeams = {};
+    const f = fixture(false, seams);
+    const place = () => at(middle(f), 2, 1);
+    let laidOn = -1;
+    seams.flown = () => {
+      if (laidOn >= 0) return null;
+      laidOn = f.state.clock.tick;
+      const ground: Ground = { name: 'a cloud', class: 'Graze', tellS: 0, lifeS: T.life, once: false, marks: [{ kind: 'circle', x: place().x, y: place().y, r: 1 / 2 }] };
+      return ground;
+    };
+    until(f, () => {
+      park(f);
+      return laidOn >= 0;
+    }, 'the end of a line that struck');
+    expect(own(f).loop).toBe(0);
+    expect(f.ctx.ticks(extra(f))).toBeGreaterThan(0);
+    const clouds = f.state.hazards.filter((h) => h.attack === 'a cloud');
+    expect(clouds).toHaveLength(1);
+    expect(clouds[0]!.phase).toBe('tell');
+    expect(clouds[0]!.liveAt - laidOn).toBe(f.ctx.ticks(extra(f)));
+    expect(f.calls.wayOut.filter((c) => c.marks.length === 1 && c.marks[0]!.kind === 'circle' && c.marks[0]!.x === place().x && c.marks[0]!.y === place().y)).toHaveLength(1);
   });
 
   it('flown: told when each line\'s strike is over, with whether it hit; ground it answers is laid beside the loop, a tell and then live', () => {

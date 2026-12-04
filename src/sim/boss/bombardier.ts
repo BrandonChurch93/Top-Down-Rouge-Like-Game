@@ -36,8 +36,8 @@ import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, leftOf, rightOf } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
-import { beats, beatsOwn } from './beat';
-import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
+import { beats, beatsOwn, sameShape } from './beat';
+import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
@@ -89,8 +89,10 @@ export interface BombardierSeams extends BeatSeams {
    * Asked each time an attack of the loop would begin, and again after each stand it answered. With a place
    * the Bombardier comes there at Walk and stands for the seconds, open while they are more than none, and
    * the attack is asked for again; with `skip` the attack is left out and what follows it follows.
+   * `waitS`: having come there it first stands that long, shut, and the open seconds follow the wait (a
+   * stand of a wait alone is never open: LA8-dawnreach-terrace.md, the Arbiter's sidestep).
    */
-  before?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): { at: Vec | null; openS: number } | { skip: true } | null;
+  before?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): { at: Vec | null; openS: number; waitS?: number } | { skip: true } | null;
   /**
    * Asked when rings would lock, before their way-out check: each ring of a Keg Lob (`nth` its number, from
    * 0), the end ring of a Fuse Roll, the four of a Powder Ring, the one of a Great Barrel. The answer's rings
@@ -113,6 +115,13 @@ export interface BombardierSeams extends BeatSeams {
   blasted?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, blast: Blast): { openS: number } | null;
   /** Told when a ring's strike is over. The answer is ground laid beside the loop (beat.ts). */
   burst?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, blast: Burst): Ground | null;
+  /**
+   * Asked once on every tick the Bombardier is moved, a held tick too, after its clocks (what `burst` told on
+   * this tick is known). Each ground of the answer is laid beside the loop as `burst`'s is (beat.ts,
+   * `ground`: its own check, its own tell, lingering when it stays); one with no way out is not laid. A
+   * signature finds what was laid among state.hazards by the ground's name and the body's id.
+   */
+  lays?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): Ground[] | null;
   /**
    * Asked on every tick but those of the walk in, an opening and a beat. An answer breaks off what it does:
    * rings not yet burst and a keg not yet rolling are cleared, what strikes finishes (l.160), it stands open
@@ -263,6 +272,12 @@ export type BombardierOwn = LoopOwn & BeatsOwn & {
   /** A signature's marks that locked with rings: their hazards, and the neutral ones for the drawing. */
   also: { id: number; liveAt: Tick; endAt: Tick }[];
   neutral: AnyShape[];
+  /**
+   * Every mark a signature answered as `also` at a lock, while it stands, with the tick it locked and the
+   * tick its tell is over (beat.ts, ToldMark; Ground.told). Left out until a signature answers one: the
+   * plain kit's bag is as it was.
+   */
+  told?: ToldMark[];
   /** A Keg Lob under way: the tick of its first throw, the kegs thrown, whether a failed check cancelled the rest, and the tick the last thrown ring ends. */
   lob: { began: Tick; thrown: number; cancelled: boolean; ends: Tick };
   /** The rolling keg of a Fuse Roll: its hazard (-1 when none rolls or waits), its lane from the front edge of the body to the lane's end, the tick it starts to roll and the tick it comes to the end. */
@@ -380,7 +395,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const rings = changed?.rings ?? kitRings;
     const also = changed?.also ?? [];
     const marks: AnyShape[] = [...with_, ...rings.map(circle)];
-    for (const m of also) if (m.class !== null) marks.push(m.shape);
+    // What hurts is checked, and a neutral mark that tells ground to come there (`lands`).
+    for (const m of also) if (m.class !== null || m.lands === true) marks.push(m.shape);
     if (marks.length === 0) return false;
     for (const b of own.blasts) if (!b.lit) marks.push(circle(b));
     if (!frame.wayOut(state, ctx, fight, state.rider.pos, tellS, marks)) return false;
@@ -398,6 +414,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       own.blasts.push({ id: hazard.id, attack, nth: nth + k, x: r.x + 0, y: r.y + 0, r: r.r, liveAt: from, endAt: from + strike, lit: false, self: false, fell: [] });
     });
     for (const m of also) {
+      // What the signature tells with the attack, kept while it stands (Ground.told).
+      (own.told ??= []).push({ shape: { ...m.shape }, from: state.clock.tick, liveAt: state.clock.tick + ctx.ticks(tellS), counted: marks.some((c) => sameShape(c, m.shape)) });
       if (m.class === null) {
         own.neutral.push(m.shape);
         continue;
@@ -702,6 +720,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
   const bt = beats({
     frame,
     bag: bombardierOwn,
+    told: (fight) => bombardierOwn(fight).told ?? [],
     seams: seamsFor,
     round: (fight) => bombardierOwn(fight).round,
     go(state, ctx, fight, body, next, instead) {
@@ -740,6 +759,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         own.also = own.also.filter((p) => !unlit.has(p.id));
       }
       own.neutral = [];
+      if (own.told !== undefined) own.told = [];
       own.lob.cancelled = true;
       if (fight.open) setOpen(state, ctx, fight, false, tick);
       return word;
@@ -795,7 +815,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const first = seamsFor(state)?.before?.(state, ctx, fight, body, attack) ?? null;
     if (first) {
       if ('skip' in first) return after(state, ctx, fight, body);
-      return bt.stand(state, ctx, fight, body, first.openS, first.at, attack, false);
+      return bt.stand(state, ctx, fight, body, first.openS, first.at, attack, false, first.waitS ?? 0);
     }
     switch (attack) {
       case 'lob': return startLob(state, ctx, fight);
@@ -817,6 +837,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
   function recover(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack, seconds: number): void {
     const own = bombardierOwn(fight);
     own.neutral = [];
+    if (own.told !== undefined) own.told = [];
     const stand = seamsFor(state)?.recovers?.(state, ctx, fight, body, attack) ?? null;
     if (stand) return bt.stand(state, ctx, fight, body, stand.openS, null, attack, true);
     // "Recovery: straight into the opening" (l.400), "Recovery: none for the barrel" (l.412).
@@ -1031,6 +1052,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       stepBody(ctx, body, () => {
         bt.pre(state, ctx, fight, body);
         clocks(state, ctx, fight, body);
+        // Ground the land's signature lays on a tick of its own.
+        for (const ground of seamsFor(state)?.lays?.(state, ctx, fight, body) ?? []) bt.ground(state, ctx, fight, body, ground);
         // A Freeze holds its rest, its recovery and its opening, and no wind-up, no tell and no strike (LR67).
         const part = own.inter?.part;
         const attacking = own.phase === 'windup' || own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike';
@@ -1062,6 +1085,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       own.blasts = [];
       own.also = [];
       own.neutral = [];
+      if (own.told !== undefined) own.told = [];
       own.lob.cancelled = true;
       own.roll.id = -1;
       if (fight.open) setOpen(state, ctx, fight, false, tick);
