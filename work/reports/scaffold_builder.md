@@ -1,5 +1,47 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SIGNS B: the sounds of the nine signatures, REV c9ed4e23, handed in for t36 (2026-12-03 5:43 PM MT)
+
+REV: c9ed4e23361da207251bd77c458bb05769b3dd92 on `agent/signs-b` = the merge of main fc03d98d (e93fd339)
++ one commit. It is the diff of scratch 1 of the section below (a3c27e1a over trial/t34 5e001e6f), applied
+to the same files on main (they stood on main as on the trial tip), with tests/sound/owed.json made anew
+by the sound's own tool on this tree. The lead ruled at 5:25 PM MT: it rides t36; the trial writes
+owed.json anew on the merged tree.
+
+MEASURED on c9ed4e23:
+- `tsc --noEmit` exit 0.
+- Focused, niced (`tests/sim/boss tests/engine-math.test.ts tests/no-clock.test.ts tests/sound`): 142 files
+  passed; 2,569 passed, 10 skipped, 9 todo, 0 failed.
+- The whole `npm test`, niced (nice -n 15), alone: exit 0; 707 files passed; 10,891 passed, 0 failed,
+  1 expected fail, 47 skipped, 13 todo (10,952 in all). The lead's trial on fc03d98d: 10,832 passed, 46
+  skipped. The rev adds 60 tests (59 `it`, one of them over two forms; counted in the diff). One test of
+  main that passes on the lead's machine is skipped on mine: STATED (47 skipped stood in my whole runs
+  before this rev); UNKNOWN which one; no file of mine skips.
+- NOT RUN: the build, the page-checks (the rev touches no page and no file the build's pages read apart
+  from the nine signature files).
+
+Lines in the rev: as the table below, but for skylord-la7.ts, which holds no cloud pair here: B317 l.104
+(its PICK l.100), B316 l.158 (its PICK l.154 to l.157).
+
+NOT IN THE REV: the Moth's cloud pair (B314, `cloudGone`), scratch 2 below. It waits for the boss agent's
+ec9a82a9 on main.
+
+### DECISION: the seam of MOUNT WON, answered to the screens' agent (G), no build
+
+G asked at 5:24 PM MT for a YES on how his settle and his screens write a mount won. Answered YES to all
+three points, no file of mine changed, no key added. What the save holds him to, read on main fc03d98d
+(STATED from the code, not run for his case):
+- src/app/save/account.ts l.291 to l.306 (`pendingFault`): `mount` a Stable id or '', `land` a land's code
+  or '', one entry a run, never an entry with nothing unseen, the run an id of a ride; l.421 to l.423: the
+  run has a receipt.
+- account.ts l.454 to l.469 (`pendingMoved`): a new entry stands at the end; taking one out moves none.
+- src/app/save/saves.ts l.838 to l.860 (`settle`): the receipt is in the draft before `also` runs; a ride
+  already paid and a page that reads only never call `also`.
+- saves.ts l.726 to l.735 (`changeAccount`): the emptying that leaves nothing unseen and the taking-out
+  must be one change, or the draft is no account and the call throws; a page that reads only changes
+  nothing in memory.
+WHY no build: every rule he needs is held already by the checks above; his plan fits them as written.
+
 ## SIGNS B: the sounds of the nine signatures, PREPARED on a local scratch, not handed in (2026-12-03 4:28 PM MT)
 
 NOT A REV YET. `src/sim/boss/beats.ts` (sayMoment, sayBeat) is on trial/t34 5e001e6f and not on main
