@@ -295,17 +295,24 @@ function openingLines(input: TableInput, group: RiderRuns[]): string[] {
   return out;
 }
 
+/**
+ * The highest counts beside the cap (M6; the manager's BUILD-41B, 2 (b), in the lead's mail of Dec 4, 2026,
+ * 1:12 AM MT): every body alive and the director's count are both printed, and the director's count is the one judged.
+ */
 function capLines(input: TableInput, group: RiderRuns[]): string[] {
   const cap = input.capRow;
-  const out = [
-    bar(['Rider', 'Most bodies alive in any run', 'Seed', 'Most on screen', `Cap, ordinary (cap_${cap.name})`, `Cap, event (cap_event_${cap.name})`, 'Within the cap (M6)']),
-    bar(['---', '---', '---', '---', '---', '---', '---']),
-  ];
+  const heads = ['Rider', 'Most bodies alive in any run (every body)', 'Seed', "The director's count, most in any run", 'Seed', 'Most on screen', `Cap, ordinary (cap_${cap.name})`, `Cap, event (cap_event_${cap.name})`, "The director's count within the cap (M6)"];
+  const out = [bar(heads), bar(heads.map(() => '---'))];
+  const topOf = (records: readonly RunRecord[], of: (r: RunRecord) => number): RunRecord | null => records.reduce<RunRecord | null>((a, r) => (a === null || of(r) > of(a) ? r : a), null);
   for (const runs of group) {
-    const top = runs.records.reduce<RunRecord | null>((a, r) => (a === null || r.maxAlive > a.maxAlive ? r : a), null);
+    const top = topOf(runs.records, (r) => r.maxAlive);
+    const topLaid = topOf(runs.records, (r) => r.maxLaid);
     const screen = Math.max(0, ...runs.records.map((r) => r.maxOnScreen));
-    const most = top?.maxAlive ?? 0;
-    out.push(bar([runs.rider, most, top?.seed ?? '-', screen, cap.ordinary, cap.event, most <= cap.ordinary ? 'yes, within the ordinary cap' : most <= cap.event ? 'within the event cap only' : 'NO: over the event cap']));
+    const laid = topLaid?.maxLaid ?? 0;
+    out.push(bar([
+      runs.rider, top?.maxAlive ?? 0, top?.seed ?? '-', laid, topLaid?.seed ?? '-', screen, cap.ordinary, cap.event,
+      laid <= cap.ordinary ? 'yes, within the ordinary cap' : laid <= cap.event ? 'within the event cap only' : 'NO: over the event cap',
+    ]));
   }
   return out;
 }
