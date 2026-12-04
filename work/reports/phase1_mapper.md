@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## PARTS rev: every test of tests/tools/parts.test.ts under a named limit; OWED rev 43 being laid, not handed in (Dec 4, 2026, 1:47 AM MT, read from the clock)
+
+No hand-in of OWED is in this block: rev 42 (`agent/phase2-map` 934da804) is still the newest handed in. `src/data/MANIFEST.json` is not moved.
+
+- THE LEAD'S RULE 1 of 1:22 AM MT in my folder: `tests/tools/parts.test.ts` had a named limit on 2 of its 17 tests (`SCRIPT_LIMIT_MS`, since Dec 3) and 15 on vitest's own 5,000 ms. Now all 17 name one: the 15 take `FILE_LIMIT_MS` (60,000 ms, the least the rule names for a test that reads a carried file; a PICK, marked in the file; none of the 17 rides the loop). No expect moved, no source moved, so no red first.
+- A FAULT OF MINE, corrected here: my notes said the file "names no time limit"; 2 of 17 did (MEASURED by `grep -c`).
+- Main merged: origin/main f7132890 into `agent/parts` as 30023384 (a merge, the trailer once). Main moved from 43ae4af6 by two addenda of the manager's alone, 017 (the bodies a cap counts) and 018 (the knight's room above a ring): MEASURED by `git diff --stat 43ae4af6 origin/main` (3 files under `kit/addenda/`); it is no landing.
+- MEASURED on that merge with the test's change laid on it, nothing beside either on my machine: `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/tools/parts`: 1 file of 1 passed, 17 tests passed, 0 failed, 0 skipped. No whole npm test: the rev changes one test file of my own folder and this report, and none of the paths the landing made anew.
+- OWED rev 43, laid so far from my fetches of 1:33 and 1:41 AM MT (MEASURED by the script that builds the store; not pushed as a file yet): 625 open rows of 968 ids, 25 new (O944 to O968), 5 closed by D's lines for the gate (O30, O39, O252, O590, O661).
+- Laid from the owners' blocks, each read whole: the kit's, the sheets', the effects', the cards', the marks', the packs', G2's and C2's (hand-ins over the landed main); LORD 25 (L1's mail to me of 1:26 AM MT); J 38; ENEMIES 27b and 28; SCENE 32 rev 2 and rev 3; the weapons' one sha e4bf4f72; LORD 5-8 rev 15; the screens' rev J.
+- Laid from main: addendum 017 rules M6's one over as no fault (row O862 goes to not owed) and leaves three UNKNOWNs (row O966) and the gate's two counts (row O965, T1's); addendum 018 gives the setting the data's DV34 waited for (row O936 waits on nothing now).
+- Read by their subjects alone and said so in the rows: `agent/capture` 84c28034, `agent/screens-2` 8ded3bf0, `agent/world-effects` 68484fbf, and the contract's three new branches (`agent/contract-event-not-held`, `agent/contract-gate`, `agent/contract-flip-probe`; row O968).
+- NOT DONE: section 4.5's table from the gate: `agent/gate` stands at 6546cfec at both fetches, with no gate block on 43ae4af6 (MEASURED by the heads' list). The rev's file is not generated yet.
+- A FAULT OF MINE in the mails of rev 42, corrected by a second mail at the time: my mail to D2 called both candidates of ASKS rev 26 D2's; O924's is D2's, O920's is F's.
+
 ## OWED rev 42: T37 landed (main 43ae4af6); handed in for t38 as 934da804 (Dec 4, 2026, 1:31 AM MT, read from the clock)
 
 OWED 42 is `agent/phase2-map` 934da804c07b78a334d27abc2245de186fffa8a3, mailed to the lead with the full sha before the close of t38's list (1:52 AM MT, the lead's mail of 1:22 AM MT, STATED). `src/data/MANIFEST.json` moved by the merge of main alone.

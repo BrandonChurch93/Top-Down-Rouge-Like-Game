@@ -88,6 +88,14 @@ function methodTable(): { name: string; units: string[] }[] {
  */
 const SCRIPT_LIMIT_MS = 60 * 1000;
 
+/**
+ * The time limit of every other test of this file, in milliseconds, named here and not left to vitest's own 5,000 ms
+ * (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: a test that reads a carried file has a named limit of its own, at
+ * least 60,000 ms). Each of them reads the committed register, the data or a carried file; none rides the loop.
+ * PICK: the least the rule names, the same minute as the scripts' (no line of the plan: a rule of the build).
+ */
+const FILE_LIMIT_MS = 60 * 1000;
+
 describe('parts/PARTS.json beside the data', () => {
   const counts = dataCounts();
   const on: string[] = KINDS.filter((k: any) => k.on).map((k: any) => k.kind);
@@ -103,7 +111,7 @@ describe('parts/PARTS.json beside the data', () => {
     expect(held.length).toBe(table.reduce((n, r) => n + r.data!, 0) + counts.pickupsAndChests);
     expect(Object.keys(register.counts.by_kind).sort()).toEqual([...on].sort());
     expect(register.counts.parts).toBe(held.length);
-  });
+  }, FILE_LIMIT_MS);
 
   it('leaves no row of the table of kit/03-METHOD.md without parts, and puts every part in one row and a unit of that row', () => {
     const table = methodTable();
@@ -130,11 +138,11 @@ describe('parts/PARTS.json beside the data', () => {
     // a row with no part is a fault of the check
     const none = rowTable(parts.filter((p) => p.row !== 'film'), register.rows).filter((r: any) => r.parts === 0);
     expect(none.map((r: any) => r.row)).toEqual(['film']);
-  });
+  }, FILE_LIMIT_MS);
 
   it('names the scene\'s stand-ins as the scene itself does (src/scenes/level/parts.ts)', () => {
     expect(byKind('scene_stand_in').map((p) => p.id)).toEqual(everyStandIn());
-  });
+  }, FILE_LIMIT_MS);
 
   it('counts the music once: every music line of the data is a cue, and the heard things are the cues', () => {
     const sound = json(`${data}sound.json`);
@@ -143,7 +151,7 @@ describe('parts/PARTS.json beside the data', () => {
     expect(byKind('music_line')).toEqual([]);
     for (const p of byKind('sound_cue')) expect(p.unit).toBe('game');
     expect(held.filter((p) => p.row === 'sound').length).toBe(Object.keys(sound.cues).length);
-  });
+  }, FILE_LIMIT_MS);
 
   it('marks the first level\'s parts: the first land\'s floor, bodies of that land, the knight and a mount, starting weapons', () => {
     const first = json(`${data}levels.json`).lands[0];
@@ -152,7 +160,7 @@ describe('parts/PARTS.json beside the data', () => {
     for (const p of sample.filter((q) => q.kind === 'body' || q.kind === 'attack')) expect(p.unit).toBe(`land-${first.number}`);
     for (const kind of ['body', 'mount', 'weapon', 'weapon_effect', 'scene_stand_in']) expect(sample.filter((p) => p.kind === kind).length, kind).toBeGreaterThan(0);
     expect(register.counts.sample).toBe(sample.length);
-  });
+  }, FILE_LIMIT_MS);
 
   it('marks the screens a first run meets by the list of parts/FIRST-RUN.json, each with its stand-in lines, and no screen that nobody proves', () => {
     // Read here a second time, not through the script: the list, the two lists of screens, the register's marks.
@@ -174,7 +182,7 @@ describe('parts/PARTS.json beside the data', () => {
     const not = screens.filter((id) => !met.includes(id));
     expect(not.length).toBe(screens.length - met.length);
     for (const id of not) expect(byKind('screen').find((p) => p.id === id)!.sample, id).toBeUndefined();
-  });
+  }, FILE_LIMIT_MS);
 
   it('writes the first run\'s list by --first-run alone, and refuses a screen or a way it does not know', () => {
     const dir = mkdtempSync(join(tmpdir(), 'parts-'));
@@ -202,7 +210,7 @@ describe('parts/PARTS.json beside the data', () => {
   it('reads the two files of the weapons alike: the catalogue and src/data/weapons.json name the same weapons and fusions', () => {
     expect(counts.weaponsOfTheWeaponsFile).toBe(counts.weapon);
     expect(counts.fusionsOfTheWeaponsFile).toBe(counts.fusion);
-  });
+  }, FILE_LIMIT_MS);
 
   it('is what the script gives now from the sources (the committed file is not stale), part by part', () => {
     const fresh = buildRegister(readSources(root), register);
@@ -212,7 +220,7 @@ describe('parts/PARTS.json beside the data', () => {
     expect(record.badState).toEqual([]);
     expect(record.register.byKind).toEqual(record.data.byKind);
     expect(serialize(fresh)).toBe(readFileSync(join(root, REGISTER_FILE), 'utf8'));
-  });
+  }, FILE_LIMIT_MS);
 
   it('gives every part an id of its own within its kind, a unit of the config, and one of the three states', () => {
     const units = new Set(Object.keys(cfg.units));
@@ -224,7 +232,7 @@ describe('parts/PARTS.json beside the data', () => {
       expect(p.file === null ? p.hash : typeof p.hash, `${p.kind}:${p.id}`).toBe(p.file === null ? null : 'string');
     }
     expect(STATES).toEqual(['stand-in', 'built', 'fallback']);
-  });
+  }, FILE_LIMIT_MS);
 
   it('puts every land\'s bodies, attacks and ground in that land\'s unit, and every land has some', () => {
     const lands: { number: number }[] = json(`${data}levels.json`).lands;
@@ -234,7 +242,7 @@ describe('parts/PARTS.json beside the data', () => {
     for (const kind of ['body', 'attack', 'land_ground']) for (const p of byKind(kind)) expect(p.unit).toMatch(/^land-[0-9]+$/);
     // the floor a land's stand-in draws is in that land's unit
     for (const land of lands.slice(1) as any[]) expect(byKind('scene_stand_in').find((p) => p.id === `level.ground.${land.code}`)?.unit).toBe(`land-${land.number}`);
-  });
+  }, FILE_LIMIT_MS);
 
   it('reads as many stand-in lines out of STAND-INS.md as the file itself counts', () => {
     const text = recordText(root, STAND_INS_FILE);
@@ -242,7 +250,7 @@ describe('parts/PARTS.json beside the data', () => {
     expect(lines.length).toBe(standInCountStated(text).lines);
     expect(new Set(lines.map((l) => l.split(' ')[0])).size).toBe(standInCountStated(text).screens);
     expect(new Set(lines).size).toBe(lines.length);
-  });
+  }, FILE_LIMIT_MS);
 });
 
 describe('the rules of the register', () => {
@@ -260,7 +268,7 @@ describe('the rules of the register', () => {
     expect(compare(after, after).gone).toEqual([lost]);
     // and it comes back unmarked when the sources name it again
     expect(buildRegister(sources, after).parts.filter((p: Part) => p.gone)).toEqual([]);
-  });
+  }, FILE_LIMIT_MS);
 
   it('never moves a state: a new part is a stand-in, a part that is there keeps the state it has', () => {
     const before = buildRegister(sources);
@@ -277,7 +285,7 @@ describe('the rules of the register', () => {
     expect(record.register.byState.built).toBe(1);
     const bad = { ...before, parts: before.parts.map((p: Part, i: number) => (i === 0 ? { ...p, state: 'approved' } : p)) };
     expect(() => buildRegister(sources, bad)).toThrow(/state "approved"/);
-  });
+  }, FILE_LIMIT_MS);
 
   it('moves a state by --state alone, part by named part, and refuses a part or a state it does not know', () => {
     const dir = mkdtempSync(join(tmpdir(), 'parts-'));
@@ -309,7 +317,7 @@ describe('the rules of the register', () => {
     const over = buildRegister(sources, whole, new Map(), () => null, struck);
     expect(over.parts.length).toBe(whole.parts.length);
     expect(over.counts.gone).toBe(whole.counts.by_kind.sound_cue);
-  });
+  }, FILE_LIMIT_MS);
 
   it('takes a part\'s file from the list of files and hashes it; refuses a unit the config does not name', () => {
     const first = buildRegister(sources).parts[0];
@@ -318,5 +326,5 @@ describe('the rules of the register', () => {
     expect(withFile.parts[0]).toMatchObject({ file: 'some/file.png', hash: 'hash of some/file.png', state: 'stand-in' });
     expect(withFile.parts[1]).toMatchObject({ file: null, hash: null });
     expect(() => buildRegister({ ...sources, units: sources.units.filter((u: string) => u !== first.unit) })).toThrow(/does not name/);
-  });
+  }, FILE_LIMIT_MS);
 });
