@@ -728,6 +728,19 @@ export function laidOf(root: Container): Container[] {
   return root.children.flatMap((child) => (child instanceof Faded ? child.children.filter((inner) => inner !== child.ramp) : [child]));
 }
 
+/**
+ * What makes a word's texture its own: its letters as drawn, size, weight, colour or treatment, the width it
+ * wraps in, its lines' setting, the face, its shadow and spacing. Two words of one label are drawn from one
+ * texture; a word whose label was not on the stage is a texture made in the frame it is first drawn.
+ */
+export function wordLabel(item: Item & { kind: 'text' }, face: string): string {
+  const { wrap, spacing, drawn } = layingOf(item);
+  const name = treatmentOf(item);
+  const dress: Dress | null = treatmentDress(name);
+  const cast = dress === null && item.unit !== undefined ? softOf(treatmentShadow(name), item.unit) : null;
+  return JSON.stringify([drawn, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast, spacing, item.unit ?? 0]);
+}
+
 export class ScreenPainter {
   readonly root = new Container();
   private key = '';
@@ -1247,7 +1260,7 @@ export class ScreenPainter {
     const dress: Dress | null = treatmentDress(name);
     // A word of a treatment in one colour wears that row's shadow, its lengths the layout's (compose.py l.1513, `text-shadow`).
     const cast = dress === null && item.unit !== undefined ? softOf(treatmentShadow(name), item.unit) : null;
-    const label = JSON.stringify([drawn, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast, spacing, item.unit ?? 0]);
+    const label = wordLabel(item, face);
     let text = this.pool.get(label)?.pop();
     if (!text) {
       const style = new TextStyle({
