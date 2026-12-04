@@ -1,16 +1,27 @@
 {
-  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_boar_raider --what \"Boar Raider\"",
-  "tree": "386202a90d55795674f2c54327ab02941a8f6177",
-  "head": "386202a90d55795674f2c54327ab02941a8f6177",
+  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_boar_raider --what \"Boar Raider\" --replay judged/la1-1-none-seed-20261202-wide.json --teller regular --forms regular,event,helper",
+  "tree": "84f7076ed9176054dd2caf63d070cf66a6cecf5c",
+  "head": "84f7076ed9176054dd2caf63d070cf66a6cecf5c",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "window": "wide",
   "width": 1920,
   "height": 1080,
   "seed": 20261202,
-  "tick": 156,
-  "now": 156.5,
+  "tick": 1066,
+  "now": 1066.5,
   "alpha": 0.5,
+  "ride": {
+    "actsOfTheForm": 535,
+    "replay": "judged/la1-1-none-seed-20261202-wide.json",
+    "sha256": "20cd7ba7fc978fa02b3e59ae2a8babbcb6ed6fb6f174b545670244c830b6041c",
+    "steps": 44946,
+    "checkpoints": {
+      "passed": 3,
+      "equal": 3,
+      "of": 112
+    }
+  },
   "door": {
     "level": "LA1.1",
     "pack": "la1",
@@ -28,10 +39,10 @@
     "ground": "LA1"
   },
   "counts": {
-    "parts": 297,
-    "pool": 306,
+    "parts": 186,
+    "pool": 186,
     "dynamicShapes": 0,
-    "pictures": 296,
+    "pictures": 185,
     "standIns": 6,
     "standInIds": [
       "level.enemy",
@@ -45,22 +56,22 @@
   "tellClip": "windup",
   "walkClip": "move",
   "tellersInWindow": 1,
-  "walkersInWindow": 2,
+  "walkersInWindow": 6,
   "teller": {
-    "id": 4,
+    "id": 31,
     "form": "regular",
     "state": "tell",
-    "stateSince": 130,
-    "until": 172,
+    "stateSince": 1045,
+    "until": 1087,
     "card": "Hook, Swarmer",
-    "x": 5.013109105762438,
-    "y": 5.90445011227913,
+    "x": -7.572796364385999,
+    "y": -8.172118272082823,
     "size": 0.2,
-    "facing": 1,
-    "px": 925.6258124307901,
-    "py": 467.94436476065334,
+    "facing": -1,
+    "px": 1015.7817235686146,
+    "py": 756.260393862316,
     "rPx": 16,
-    "share": 0.6309523809523809,
+    "share": 0.5119047619047619,
     "frames": [
       "body-common/shadow",
       "body-la1-boar-raider/windup-2",
@@ -68,29 +79,67 @@
     ]
   },
   "walker": {
-    "id": 6,
+    "id": 35,
     "form": "regular",
     "state": null,
     "stateSince": null,
     "until": null,
     "card": null,
-    "x": 6.737028448255871,
-    "y": 10.667934351842263,
+    "x": -7.361817290760056,
+    "y": -9.884579769986727,
     "size": 0.2,
     "facing": -1,
-    "px": 1063.5393598302649,
-    "py": 849.0231039257039,
+    "px": 1032.66004945869,
+    "py": 619.2634740300037,
     "rPx": 16,
     "share": null,
     "frames": [
       "body-common/shadow",
-      "body-la1-boar-raider/move-4",
-      "body-la1-boar-raider/edge-move-4"
+      "body-la1-boar-raider/move-1",
+      "body-la1-boar-raider/edge-move-1"
     ]
   },
-  "file": "pipeline/art/proof/Dusk Knight - Boar Raider in a tell beside one walking through the door, seed 20261202 tick 156 - 1920x1080.png",
-  "bytes": 5200618,
-  "sha256": "81b3e9a16b7dbc9da01e1f5a328139494a01dfbd10f455fec5c8cb6d0e75f3e0",
+  "file": "pipeline/art/proof/Dusk Knight - Boar Raider in a tell beside one walking through the door, seed 20261202 tick 1066 - 1920x1080.png",
+  "bytes": 5231984,
+  "sha256": "1d40ff35db8d15f888c34dd09a6c54feda80929728ff5ebc56ed3c1a673d66d1",
   "outside": 0,
-  "errors": []
+  "errors": [],
+  "drawn": {
+    "how": "the same tick drawn again with the one body left out; the box of the pixels of the two stills that differ, in pixels of the window (x0, y0, x1, y1), and their count",
+    "teller": {
+      "box": [
+        994,
+        712,
+        1038,
+        763
+      ],
+      "pixels": 1521
+    },
+    "walker": {
+      "box": [
+        1011,
+        573,
+        1055,
+        626
+      ],
+      "pixels": 1717
+    },
+    "cuts": [
+      [
+        944,
+        665,
+        1088,
+        809
+      ],
+      [
+        961,
+        527,
+        1105,
+        671
+      ]
+    ],
+    "side": 144,
+    "unlike": 20736
+  },
+  "sheet": "pipeline/art/proof/Dusk Knight - Boar Raider in its tell beside one walking at 400 percent, seed 20261202 tick 1066 - 1160x718.jpg"
 }
