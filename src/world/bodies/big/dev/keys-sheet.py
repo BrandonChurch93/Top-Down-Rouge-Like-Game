@@ -12,6 +12,8 @@ from PIL import Image, ImageDraw
 
 GROUND = (58, 60, 68)
 
+REF = 'the approved painting'   # what the first cell of every row is: said in the cell and in the file's name
+
 
 def main():
     folder = sys.argv[1]
@@ -29,6 +31,8 @@ def main():
     cols = max(len(k) for k in sets.values()) + 1
     sheet = Image.new('RGB', (cols * cw, len(sets) * ch), GROUND)
     draw = ImageDraw.Draw(sheet)
+    global REF
+    REF = 'the approved painting' if plan['drawn'] else 'the kept look, a working picture,'
     if plan['drawn']:
         ref = Image.open(os.path.join(folder, plan['parent']['cut']['file'])).convert('RGBA')
     else:
@@ -51,12 +55,12 @@ def main():
             draw.line([(ox, gy), (ox + cw - 1, gy)], fill=(96, 100, 112))
             draw.line([(gx, gy - 6), (gx, gy + 6)], fill=(150, 156, 170))
             sheet.paste(cell, (ox, oy), cell)
-            draw.text((ox + 6, oy + 4), 'the approved painting' if key is None else key, fill=(210, 214, 224))
+            draw.text((ox + 6, oy + 4), REF if key is None else key, fill=(210, 214, 224))
     os.makedirs(os.path.join(folder, 'proof'), exist_ok=True)
     for old in os.listdir(os.path.join(folder, 'proof')):
-        if ' every cut key beside the approved painting ' in old:
+        if ' every cut key beside the ' in old:
             os.remove(os.path.join(folder, 'proof', old))
-    name = (f"Dusk Knight - Work In Progress - {plan['name']} every cut key beside the approved painting at {round(share * 100)} percent "
+    name = (f"Dusk Knight - Work In Progress - {plan['name']} every cut key beside {REF} at {round(share * 100)} percent "
             f"of the painting's size - {sheet.width}x{sheet.height}.jpg")
     sheet.save(os.path.join(folder, 'proof', name), quality=92)
     print(name, os.path.getsize(os.path.join(folder, 'proof', name)))

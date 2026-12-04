@@ -40,7 +40,10 @@ ALPHA_MIN = 24          # a pixel "holds paint" above this alpha (the keys' cutt
 MARGIN = 24             # the white margin of a crop (the Keep's giant's crop stands on the same)
 MODELS = ('gpt_image_2_6_flare', 'gpt_image_2_6_sunburst', 'nano_banana_2_1', 'nano_banana_pro')
 GAITS = ('Slow', 'Walk', 'Run', 'Sprint')   # slowest first: ENEMIES-behaviours.md, Units
-SENTENCE = 'Whether generated pictures may ship in the game that is sold is open until Brandon names the account\'s plan.'
+# The line every status carries, word for word: Partner's ruling of Dec 4, 2026, 8:26 AM MT, as the lead's mail of 8:47 AM MT
+# gives it. It replaces the line of Dec 3 ("Whether generated pictures may ship ... the account's plan."), WITHDRAWN.
+# A folder prepared before the ruling keeps the old line until it is prepared again: nothing is made again for the line.
+SENTENCE = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 EN3_GIANT = 'assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png'
 
 

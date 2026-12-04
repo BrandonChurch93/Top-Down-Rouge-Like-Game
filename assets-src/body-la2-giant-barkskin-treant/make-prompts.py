@@ -151,7 +151,34 @@ BODY = {
                               "the feet, both arms straight down on it, the body bowed over the slab."),
             ('slam-strike-2', "The shock carries: the same planted pose, the body sprung up a little from the blow, the "
                               "orange shoulder caps bobbed upward and tilted.")),
-          pick='two keys, the card\'s impact and its travel.'),
+          pick='two keys, the card\'s impact and its travel.',
+          again={2: "Mind this above all, since the last try got it wrong: in figures 2 and 3 the slab is ONE flat plank, "
+                    "seen as in image 1, and never two planks side by side and never a thick block. In figure 2 and in "
+                    "figure 3 alike the slab stands planted upright on the ground line in front of both feet with its "
+                    "lower edge in the ground, and both hands rest on its top edge. Figure 3 is NOT the pose of image 1: "
+                    "the slab is still planted in front of it exactly as in figure 2, the hands still on its top edge; "
+                    "only the body has sprung up a little behind it and the orange shoulder caps have bobbed upward.",
+                 3: "Mind this above all, since the last two tries got it wrong: there is exactly ONE slab in each figure, and "
+                    "it is one flat plank as in image 1, never a thick block and never two planks. In figure 2 and in "
+                    "figure 3 that one slab stands planted upright on the ground line in front of both feet, and both hands "
+                    "rest on its top edge; its leading arm reaches down to the planted slab and carries nothing else, and "
+                    "nothing stands behind its shoulder or beside its body: no second slab anywhere. Figure 3 is figure 2 "
+                    "drawn a second time, the same planted slab, the same hands on its top edge, with two small differences "
+                    "only: the body has sprung up a little behind the slab and the orange shoulder caps have bobbed upward "
+                    "and tilted. Figure 3 is NOT the pose of image 1.",
+                 4: "Mind this above all, since the last tries got it wrong. Figures 2 and 3 are the same pose drawn twice: the "
+                    "body crouched behind its slab, which stands upright in the ground in front of its feet, with both hands "
+                    "gripping the slab's top edge. In figures 2 and 3 the slab is in the ground and in its hands; it is not "
+                    "on its arm. In figure 3 the outline around the body is plain: above the planted slab only the head, the "
+                    "two shoulders with their orange caps and the two arms are seen, and to the right of its shoulders there "
+                    "is only empty background. The only differences between figure 2 and figure 3: in figure 3 the body "
+                    "stands a little higher behind the slab, the head is lifted and the orange shoulder caps are tilted upward.",
+                 5: "Mind this above all, since the last tries got it wrong by drawing a second slab behind figure 3. Figure 3 "
+                    "is changed from what is written above: it is a LOWER pose than figure 2, not a higher one. In figure 3 "
+                    "the body is pressed down hard behind the planted slab, lower than in figure 2, the knees bent deep, the "
+                    "elbows flared out wide to both sides, the head ducked so that only its eyes and the top of its head show "
+                    "over the slab's top edge, both hands gripping that top edge, the orange shoulder caps bobbed upward and "
+                    "tilted. In figures 2 and 3 the slab stands in the ground in its hands, one flat plank; it is not on its arm."}),
         P('slam-recovery', 'the recovery of Bulwark Slam, open from the back', [(209, 'wrists bend over slab, back seam opens, sap breathes and shoulders settle')],
           B("These three are its recovery after the slam; the slab still stands in the ground in front of it and it is open "
             "from the back.",
