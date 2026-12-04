@@ -15,8 +15,14 @@ import {
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
 import type { FillFacts } from './fills';
+import { markFaults, markLine, newMarkFacts, newMarkWatch } from './marks';
+import type { MarkFacts } from './marks';
 import { newRingFacts, newRingWatch, notePushes, ringLine, watchRing } from './ring';
 import type { RingFacts } from './ring';
+import { newPostFacts, newPostWatch, postFaults, postLine, postsAfter, postsBefore } from './posts';
+import type { PostFacts } from './posts';
+import { newSolidFacts, newSolidWatch, solidFaults, solidLine } from './solid-to-be';
+import type { SolidFacts } from './solid-to-be';
 import { newWayFacts, noteWay, wayLine } from './way';
 import type { WayFacts } from './way';
 
@@ -63,6 +69,8 @@ export interface Spy {
   landed: number;
   /** Called when a function of a module has given back, with its name and what it was called with. */
   after: ((label: string, args: unknown[]) => void) | null;
+  /** Called when a function of a module begins, with its name and how many functions of modules run above it (R73: who wrote a post). */
+  before: ((label: string, above: number) => void) | null;
 }
 
 export function spyOn(modules: Modules): Spy {
@@ -83,6 +91,7 @@ export function spyOn(modules: Modules): Spy {
       wrapped[key] = (...args: unknown[]) => {
         if (depth === 0) calls.push(label);
         else nested[label] = (nested[label] ?? 0) + 1;
+        spy.before?.(label, depth);
         depth += 1;
         try {
           const result = (fn as (...a: unknown[]) => unknown).apply(module, args);
@@ -106,6 +115,7 @@ export function spyOn(modules: Modules): Spy {
     nested,
     landed: 0,
     after: null,
+    before: null,
   };
   return spy;
 }
@@ -404,6 +414,11 @@ export interface Facts {
   fills: FillFacts;
   /** The starts that asked a way out, as the rider and the enemies count them (way.ts). */
   way: WayFacts;
+  /** The printed footprints of the hazards, by their words, and the neutral ones that strayed (marks.ts). */
+  marks: MarkFacts;
+  /** The hazards that will be a solid, and those that stood live with no barrier under them (solid-to-be.ts). */
+  solids: SolidFacts;
+  posts: PostFacts;
 }
 
 function newFacts(): Facts {
@@ -423,6 +438,9 @@ function newFacts(): Facts {
     ring: newRingFacts(),
     fills: newFillFacts(),
     way: newWayFacts(),
+    marks: newMarkFacts(),
+    solids: newSolidFacts(),
+    posts: newPostFacts(),
   };
 }
 
@@ -572,6 +590,9 @@ export function factLines(name: string, real: readonly string[], f: Facts): stri
     ringLine(f.ring),
     fillLine(f.fills),
     wayLine(f.way),
+    markLine(f.marks),
+    solidLine(f.solids),
+    postLine(f.posts),
   ];
 }
 
@@ -866,8 +887,13 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
   const watch = newWatch(sim.state);
   const ringWatch = newRingWatch();
   const fillWatch = newFillWatch(sim.state);
+  const markWatch = newMarkWatch();
+  const solidWatch = newSolidWatch();
+  const postWatch = newPostWatch();
+  spy.before = (label, above) => note(postsBefore(sim.state, postWatch, facts.posts, label, above));
   spy.after = (label) => {
     if (label === 'enemies.push') notePushes(facts.ring, ringWatch, sim.state);
+    note(postsAfter(sim.state, postWatch, facts.posts, label));
   };
   const state = sim.state;
   facts.rider.lowestHp = state.rider.hp;
@@ -910,6 +936,9 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
     note(creditFaults(report.events, state, watch));
     note(stateFaults(state, report.worldTick, watch, zeros));
     note(fillFaults(report.events, state, report.worldTick, fillWatch, facts.fills, pickupBefore));
+    note(markFaults(state, markWatch, facts.marks));
+    note(solidFaults(state, solidWatch, facts.solids));
+    note(postFaults(state, postWatch, facts.posts));
     countEvents(facts, report.events);
     fightFacts(facts, report.events, state);
     watchRing(facts.ring, ringWatch, state, report.worldTick);

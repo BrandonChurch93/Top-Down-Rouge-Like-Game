@@ -80,6 +80,11 @@ export interface Playing {
   attack: string;
   /** The tick the phase ends: a tell's is the tick its strike begins. */
   until: Tick;
+  /**
+   * True where a signature's beat plays in this card's place (beat.ts, Beat.instead): the beat's marks carry
+   * the beat's own name, so the card's tell and strike are said off the act, as a card's that lays no mark.
+   */
+  standIn?: boolean;
 }
 
 /** The codes of the kit cards that lay no mark (attack-cards.json: every row of a boss's table that plays the card says `lays: false`). */
@@ -101,6 +106,12 @@ const MOMENTS: ReadonlySet<string> = /* @__PURE__ */ (() => {
 /** The kit's own name of a card by its code; '' where the code is no kit card's (a giant's inherited move: the frame names it). */
 export function kitNameOf(code: string): string {
   return (kitCards as Record<string, { name: string } | undefined>)[code]?.name ?? '';
+}
+
+/** The code of the kit card of this name; '' where no kit card carries it. */
+export function kitCodeOf(name: string): string {
+  for (const [code, card] of Object.entries(kitCards as Record<string, { name: string }>)) if (card.name === name) return code;
+  return '';
 }
 
 /** Whether the data says a card of this code lays no mark: its tell and strike are said off the body's act. */
@@ -186,6 +197,8 @@ export function sayMarks(state: State, ctx: Ctx, mem: BeatsOwn, silent: readonly
  * rests (ENEMIES-bosses.md l.196), which lets a cut tell be told again, and a cut recovery is followed by a tell.
  * A card that lays no mark and has no strike of its own time (W1, Call to Arms: ENEMIES-bosses.md l.492 "the
  * strike has no time of its own") says its 'strike' on the first tick of its recovery, before the recovery.
+ * A card in whose place a signature's beat plays (`Playing.standIn`) is said the same way: its tell with the
+ * beat's tell, its strike where the beat's strike ran through to its recovery.
  */
 export function sayAct(ctx: Ctx, body: { id: number; body: DataId; pos: Vec; gone: boolean }, mem: BeatsOwn, playing: Playing): void {
   // A body that is gone plays nothing.
@@ -202,7 +215,7 @@ export function sayAct(ctx: Ctx, body: { id: number; body: DataId; pos: Vec; gon
     mem.struck = false;
     mem.recovered = false;
   }
-  const bare = laysNoMark(playing.card);
+  const bare = playing.standIn === true || laysNoMark(playing.card);
   if (playing.state === 'tell') {
     if (bare && !mem.told) sayBeat(ctx, body, playing.attack, 'none', 'tell', body.pos, playing.until);
     mem.told = true;
