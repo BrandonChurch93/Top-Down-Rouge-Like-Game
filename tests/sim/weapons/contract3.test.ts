@@ -371,7 +371,7 @@ describe('contract 3: the things on the field', () => {
   // The lead's order of Dec 4, 2026, 4:00 PM MT (BUILD-57 4 (e)) stands over the pick for Smite: "NO SMITE ON
   // THE PLANTED STAFF. A hit flagged Smite lands plain on it: no bonus, no flag on the hit, nothing shown";
   // "the boss's parts (standard, slab, clapper) stay as they are". The staff says its own class word, Light
-  // (ENEMIES-elites.md l.540; frame.ts, smites); the Censer at a row that Smites is ridden with the three.
+  // (ENEMIES-elites.md l.541; frame.ts, smites); the Censer at a row that Smites is ridden with the three.
   it('contract 3A3 under the order of the holds and the order of Smite: a part that is a thing is hit like the elite that holds it, the same hits and the same statuses but for the holds: no root, Freeze, Chill, slow or push on it, the enemies\' part and the boss\'s alike; and the staff, which says Light, takes each Smite hit plain', () => {
     const LAID_HOLDS: readonly LaidStatus[] = ['root', 'freeze', 'chill'];
     const SHOWN_HOLDS: readonly ShownStatus[] = ['root', 'frozen', 'slow', 'chill'];

@@ -31,7 +31,7 @@ const toFreeze = settingNumber('status_chill_stacks_to_freeze');
 
 type Kind = 'the enemies\' part (the planted Chime-Staff)' | 'the boss\'s part with a bar of its own (the standard, the slab, the clapper)';
 const THINGS: Kind[] = ['the enemies\' part (the planted Chime-Staff)', 'the boss\'s part with a bar of its own (the standard, the slab, the clapper)'];
-/** The class word the plan gives the planted Chime-Staff (ENEMIES-elites.md l.540). */
+/** The class word the plan gives the planted Chime-Staff (ENEMIES-elites.md l.541). */
 const STAFF_CLASS = 'Light';
 
 interface Scene { fx: WeaponFixture; boss: Enemy; thing: Enemy; twin: Enemy; plain: Enemy }
@@ -49,7 +49,7 @@ function scene(kind: Kind): Scene {
   twin.owner = 'boss';
   const thing = still(fx, off, 0, 'part');
   thing.owner = kind === THINGS[0] ? 'enemies' : 'boss';
-  // The planted staff says its own class word (ENEMIES-elites.md l.540, "`Light` health class"); a boss's
+  // The planted staff says its own class word (ENEMIES-elites.md l.541, "`Light` health class"); a boss's
   // part says none, as it is made today.
   if (kind === THINGS[0]) thing.hpClass = STAFF_CLASS;
   const plain = still(fx, off, 0);

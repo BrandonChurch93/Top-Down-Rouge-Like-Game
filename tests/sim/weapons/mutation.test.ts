@@ -619,7 +619,7 @@ describe('Holy', () => {
 
   // The lead's order of Dec 4, 2026, 4:00 PM MT (BUILD-57 4 (e)): "NO SMITE ON THE PLANTED STAFF. A hit
   // flagged Smite lands plain on it: no bonus, no flag on the hit". A part says by its own class word whether
-  // it takes Smite (frame.ts, `smites`); the staff's is Light (ENEMIES-elites.md l.540).
+  // it takes Smite (frame.ts, `smites`); the staff's is Light (ENEMIES-elites.md l.541).
   it('stage 3: the flash lands plain on a part that says Light (the planted staff): no bonus and no flag; on a part that says none, as before', () => {
     const [period, , hp] = tuple('mutation_holy_radiant_glory');
     for (const [word, mult, flag] of [['Light', 1, undefined], ['', 1 + settingNumber('status_smite_bonus'), true]] as const) {

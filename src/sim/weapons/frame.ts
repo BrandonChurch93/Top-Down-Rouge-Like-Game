@@ -504,7 +504,7 @@ export function isBig(e: Enemy): boolean {
   return e.form === 'elite' || e.form === 'namedElite' || e.form === 'giant' || e.form === 'boss' || e.form === 'part';
 }
 
-/** The plan's words of an ordinary body's health class (types.ts, Enemy.hpClass; BALANCE-build.md l.99, l.100: Smite None). */
+/** The plan's words of an ordinary body's health class (types.ts, Enemy.hpClass; BALANCE-build.md l.100, l.101: Smite None). */
 const ORDINARY_CLASSES: readonly string[] = ['Fodder', 'Light', 'Medium', 'Heavy'];
 
 /**
@@ -513,10 +513,10 @@ const ORDINARY_CLASSES: readonly string[] = ['Fodder', 'Light', 'Medium', 'Heavy
  * Smite lands plain on it: no bonus, no flag on the hit, nothing shown ... Build it so that a part says for
  * itself whether it takes Smite, the staff saying no; the boss's parts (standard, slab, clapper) stay as they
  * are" (l.89: "An ordinary helper does not inherit its caller's class"; the staff is of the Light health
- * class, ENEMIES-elites.md l.540).
+ * class, ENEMIES-elites.md l.541).
  * PICK (the order names no word for a part to say it by; the contract is frozen): a part says it by the
  * contract's own word of its class, Enemy.hpClass. A part whose own class word is an ordinary body's takes
- * no Smite, as the table's rows l.99 and l.100 give an ordinary body none; a part that says another word or
+ * no Smite, as the table's rows l.100 and l.101 give an ordinary body none; a part that says another word or
  * none (the boss's parts, made with no class word) takes it as before. The staff's word is its builder's to
  * write (the elites' rev a96fcbb4, `Light` from the tick it is planted). To undo: this function is isBig again.
  */

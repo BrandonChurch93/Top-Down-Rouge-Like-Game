@@ -1,8 +1,8 @@
 // The lead's order of Dec 4, 2026, 4:00 PM MT (the manager's BUILD-57, point 4 (e), ruled on the elites'
 // builder's text): "NO SMITE ON THE PLANTED STAFF. A hit flagged Smite lands plain on it: no bonus, no flag
 // on the hit, nothing shown" (game-plan/BALANCE-build.md l.89: "An ordinary helper does not inherit its
-// caller's class"; the recipient table's rows l.99 and l.100: an ordinary body, Smite None; the staff is of
-// the Light health class, game-plan/ENEMIES-elites.md l.540). "Rot and Shock on the staff stand as built;
+// caller's class"; the recipient table's rows l.100 and l.101: an ordinary body, Smite None; the staff is of
+// the Light health class, game-plan/ENEMIES-elites.md l.541). "Rot and Shock on the staff stand as built;
 // Chill none, as built" (part_thing.test.ts). "Build it so that a part says for itself whether it takes
 // Smite, the staff saying no; the boss's parts (standard, slab, clapper) stay as they are."
 // HOW A PART SAYS IT (PICK, frame.ts, `smites`): by the contract's own word of a body's class, Enemy.hpClass
@@ -23,9 +23,9 @@ const row = checkRows(SOURCE)[0]!;
 const basis = rowSetting('w_greatsword_damage', row);
 const bonus = settingNumber('status_smite_bonus');
 
-/** The plan's words of an ordinary body's health class (the contract's list, types.ts, Enemy.hpClass; BALANCE-build.md l.99, l.100). */
+/** The plan's words of an ordinary body's health class (the contract's list, types.ts, Enemy.hpClass; BALANCE-build.md l.100, l.101). */
 const ORDINARY = ['Fodder', 'Light', 'Medium', 'Heavy'] as const;
-/** The class word the plan gives the planted Chime-Staff (ENEMIES-elites.md l.540). */
+/** The class word the plan gives the planted Chime-Staff (ENEMIES-elites.md l.541). */
 const STAFF = 'Light';
 /** The class words of a part that takes Smite as before: none (the boss's parts as they are made today), an elite's, a boss's. */
 const OTHER = ['', 'Elite', 'Boss'] as const;
