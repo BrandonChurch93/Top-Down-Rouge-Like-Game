@@ -3,13 +3,13 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
-## KIT 25 ON THE TRIAL'S HEAD, handed in: d951a479 (11:58 AM to 12:38 PM MT, Dec 4, 2026; written 12:38 PM MT)
+## KIT 25 ON THE TRIAL'S HEAD, handed in: d951a479 (11:58 AM to 12:37 PM MT, Dec 4, 2026; written 12:37 PM MT)
 
 - THE LEAD, 11:12 AM MT: KIT 25 266cc8a1 taken for the round after the larger trial; the locked rim's pale line on the phone: KEEP, shown to Brandon with the Outfitter at the play review. THE LEAD, 11:58 AM MT: the larger trial has one red file and runs a second pass; the base of the next round is origin/trial/t39 0592589f; merge it, whole run alone, ONE sha by 2:15 PM MT.
 - MERGED: trial/t39 0592589fb65cbc9928d859da74709862bbc6639e into the branch (by the lead's own mail; no conflict) = d951a4791f36c81be43a8928db2eb749492198ff, pushed 12:00 PM MT.
 - MEASURED on it: kit 203 parts on 197 pictures, 202 files, 28,030,777 bytes, whole; quick list 19 of 19 files, 212 passed, 1 expected fail (28.90 s); tsc 0; marks PASS (449 pictures read, 444 by a row; the 5 with no row are under assets-src/body-la1-giant-*, another's).
 - THE WHOLE RUN, ALONE, MEASURED (clean worktree /tmp/wt-25b, node_modules a real copy; 12:01:45 to 12:36:50 PM MT): `npm run art`, `npm run kit`, `node src/app/doorways/picture-memory.mjs` each exit 0; `npm test` 12:03:28 to 12:36:38 PM MT exit 1: 984 of 985 files passed, 14,683 tests passed, 5 failed, 56 skipped, 6 expected fail, 13 todo (1,976.08 s); the one red file tests/bots/bar-view.test.ts, 5 of 17, is the trial's own red, named by the lead at 12:31 PM MT (its mend eeb09f67 is the riders', not merged here); `npm run build` exit 0 (dist 3,649 files, 112,759,302 bytes). The worktree removed.
-- Handed in by mail at 12:38 PM MT, the full sha. BUILD-57 10 (b) (work/manager/BUILD-57.md l.61 on main 204ce03a): the chest's box eased over the reveal's last beat with no new picture: YES; it is the screens' agent's and asks nothing of the kit.
+- Handed in by mail at 12:37 PM MT, the full sha. BUILD-57 10 (b) (work/manager/BUILD-57.md l.61 on main 204ce03a): the chest's box eased over the reveal's last beat with no new picture: YES; it is the screens' agent's and asks nothing of the kit.
 - FOR KNOWING (the lead to the packs' builder, 12:16 PM MT): about 134 MB of the kit's pictures are held through a ride that never shows them; letting the menus' pictures go at a land's load is a rev of its own whose owners the lead names; nobody cuts before that. Nothing of the kit built for it.
 
 
