@@ -272,3 +272,50 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA8	0 files	0.0 MB
 # kept	the files of the menus, as fetched	55 files	7.5 MB
 # peak	the base, the kept bytes of the menus' files and LA1	269.8 MB	of 300 MB
+# forecast	LA1	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.813 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
+# forecast	LA1	MEASURED	ground	floor-la1, props-la1, walls-la1	73 frames	21.4 MB
+# forecast	LA1	MEASURED	regular	Boar Raider	69 frames	0.6 MB	body-la1-boar-raider
+# forecast	LA1	MEASURED	regular	Gargoyle Hound	69 frames	0.7 MB	body-la1-gargoyle-hound
+# forecast	LA1	FORECAST	regular	Ogre-Knight	69 frames	1.6 to 2.3 MB	as Boar Raider, Gargoyle Hound, at 1.05 L
+# forecast	LA1	FORECAST	regular	Brigand Crossbowman	69 frames	0.7 to 1.0 MB	as Boar Raider, Gargoyle Hound, at 0.7 L
+# forecast	LA1	FORECAST	regular	Siege Sapper	69 frames	0.7 to 1.0 MB	as Boar Raider, Gargoyle Hound, at 0.7 L
+# forecast	LA1	FORECAST	regular	Warhorn Herald	69 frames	0.9 to 1.3 MB	as Boar Raider, Gargoyle Hound, at 0.78 L
+# forecast	LA1	FORECAST	regular	Battering Rammer	69 frames	1.6 to 2.3 MB	as Boar Raider, Gargoyle Hound, at 1.05 L
+# forecast	LA1	FORECAST	regular	Rookery Gargoyle	69 frames	0.7 to 1.0 MB	as Boar Raider, Gargoyle Hound, at 0.7 L
+# forecast	LA1	FORECAST	regular	Carrion Crow-Swarm	69 frames	0.4 to 0.6 MB	as Boar Raider, Gargoyle Hound, at 0.55 L
+# forecast	LA1	FORECAST	regular	Camp Looter	69 frames	0.7 to 1.0 MB	as Boar Raider, Gargoyle Hound, at 0.7 L
+# forecast	LA1	MEASURED	eliteForm	Boar Raider	202 frames	8.6 MB	body-la1-boar-raider-elite
+# forecast	LA1	MEASURED	eliteForm	Gargoyle Hound	202 frames	5.9 MB	body-la1-gargoyle-hound-elite
+# forecast	LA1	FORECAST	eliteForm	Ogre-Knight	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	FORECAST	eliteForm	Brigand Crossbowman	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	FORECAST	eliteForm	Siege Sapper	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	FORECAST	eliteForm	Warhorn Herald	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	FORECAST	eliteForm	Battering Rammer	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	FORECAST	eliteForm	Rookery Gargoyle	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	FORECAST	eliteForm	Carrion Crow-Swarm	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	FORECAST	eliteForm	Camp Looter	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	MEASURED	namedElite	Ironclad Captain	168 frames	9.1 MB	body-la1-ironclad-captain
+# forecast	LA1	FORECAST	namedElite	Houndmaster	168 frames	9.1 MB	as Ironclad Captain, at 1.35 L
+# forecast	LA1	MEASURED	giant	Giant Boar Raider	99 frames	10.8 MB	body-la1-giant-boar-raider
+# forecast	LA1	MEASURED	giant	Giant Gargoyle Hound	111 frames	7.9 MB	body-la1-giant-gargoyle-hound
+# forecast	LA1	MEASURED	giant	Giant Battering Rammer	105 frames	12.5 MB	body-la1-giant-battering-rammer
+# forecast	LA1	MEASURED	boss	Siege-Breaker Ogre	159 frames	12.6 MB	body-la1-siege-breaker-ogre
+# forecast	LA1	FORECAST	boss	Brigand Quarrelmaster	159 frames	12.6 MB	as Siege-Breaker Ogre, at 1.85 L
+# forecast	LA1	FORECAST	boss	Fox Plunder-Rider	159 frames	12.6 MB	as Siege-Breaker Ogre, at 1.85 L
+# forecast	LA1	FORECAST	boss	Powder-Badger	159 frames	12.6 MB	as Siege-Breaker Ogre, at 1.85 L
+# forecast	LA1	FORECAST	boss	Battlement Gargoyle	159 frames	12.6 MB	as Siege-Breaker Ogre, at 1.85 L
+# forecast	LA1	FORECAST	boss	Skull-Banner Warchief	159 frames	12.6 MB	as Siege-Breaker Ogre, at 1.85 L
+# forecast	LA1	FORECAST	lord	Castellan Vane	159 frames	17.9 MB	as Siege-Breaker Ogre, at 2.2 L
+# forecast	LA1	FORECAST	whole	the frames 234.4 to 259.5 MB, 90.1 MB of them MEASURED	as sheets 288.2 to 319.1 MB
+# forecast	LA1	FORECAST	the land's own pack	the ground, the regulars, the elite forms and the named elites	as sheets 134.7 to 165.6 MB
+# forecast	LA1	FORECAST	level 1	the land's own pack and Giant Boar Raider, Siege-Breaker Ogre	as sheets 163.4 to 194.3 MB	with the flash made at the draw 115.9 to 135.1 MB
+# forecast	LA1	FORECAST	level 2	the land's own pack and Giant Gargoyle Hound, Brigand Quarrelmaster	as sheets 160.0 to 190.9 MB	with the flash made at the draw 113.6 to 132.8 MB
+# forecast	LA1	FORECAST	level 3	the land's own pack and Siege-Breaker Ogre, Fox Plunder-Rider, Powder-Badger	as sheets 181.2 to 212.1 MB	with the flash made at the draw 127.8 to 147.0 MB
+# forecast	LA1	FORECAST	level 4	the land's own pack and Brigand Quarrelmaster, Giant Battering Rammer, Battlement Gargoyle	as sheets 181.1 to 212.0 MB	with the flash made at the draw 127.7 to 146.9 MB
+# forecast	LA1	FORECAST	level 5	the land's own pack and Powder-Badger, Battlement Gargoyle, Siege-Breaker Ogre	as sheets 181.2 to 212.1 MB	with the flash made at the draw 127.8 to 147.0 MB
+# forecast	LA1	FORECAST	level 6	the land's own pack and Fox Plunder-Rider, Brigand Quarrelmaster, Skull-Banner Warchief	as sheets 181.2 to 212.1 MB	with the flash made at the draw 127.8 to 147.0 MB
+# forecast	LA1	FORECAST	level 7	the land's own pack and Battlement Gargoyle, Fox Plunder-Rider, Powder-Badger	as sheets 181.2 to 212.1 MB	with the flash made at the draw 127.8 to 147.0 MB
+# forecast	LA1	FORECAST	level 8	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Brigand Quarrelmaster	as sheets 181.2 to 212.1 MB	with the flash made at the draw 127.8 to 147.0 MB
+# forecast	LA1	FORECAST	level 9	the land's own pack and Powder-Badger, Battlement Gargoyle, Skull-Banner Warchief	as sheets 181.2 to 212.1 MB	with the flash made at the draw 127.8 to 147.0 MB
+# forecast	LA1	FORECAST	level 10	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Castellan Vane	as sheets 187.7 to 218.6 MB	with the flash made at the draw 132.1 to 151.3 MB
+# forecast	LA1	FORECAST	the heaviest level, 10, beside the 159.0 MB this ledger counts beside a land	346.7 to 377.6 MB of 300 MB	with the flash made at the draw 291.1 to 310.3 MB of 300 MB
