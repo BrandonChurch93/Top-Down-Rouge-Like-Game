@@ -3,7 +3,7 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
-## MARKS 21 TAKEN FOR T39; the walls' main merged (Dec 4, 2026, 5:54 to 7:22 AM MT)
+## MARKS 21 TAKEN FOR T39; the walls' main merged (Dec 4, 2026, 5:54 to 7:21 AM MT)
 
 The lead, 5:54 AM MT: MARKS 21 012b4f47 is taken for t39 (it starts after the gates land, so the rider's
 walls-clip.test.ts is green under it). The four picks RULED as picked: (1) the line inside the hole is the
@@ -24,7 +24,7 @@ THE WALLS' MAIN (the lead's mail of 7:17 AM MT, main 878347f4): fetched and merg
 origin/main`. One conflict, in work/INTEGRATION.md (the contract's file, which this branch holds as A's
 4f8615a4 has it): both sides kept, A's t39 section and after it the walls' trial's section, the order of A's
 own merge 0f82a6af (MEASURED: my file differs from 0f82a6af's only by the 14 lines A wrote after 4f8615a4).
-MEASURED on the merge ae41ce68, 7:19 to 7:22 AM MT: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/marks`:
+MEASURED on the merge ae41ce68, 7:19 to 7:20 AM MT: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/marks`:
 12 files, 720 passed, 0 failed, 0 skipped; 56.04 s; `node tools/plan-values.mjs --check` exit 0. No whole run (the lead: "no third whole run"). The lead's question of 7:17 AM MT, point 10:
 no picture of this branch was cut or converted from a file of references/ or research/ since 4:41 AM MT (the
 four hole sheets are cut from the game's own page); agent/world-kit 78b3b5b8 is not in this branch (MEASURED
