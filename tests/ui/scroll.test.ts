@@ -62,11 +62,13 @@ describe('a list longer than its box', () => {
       for (const c of [top, mid, end]) {
         const own = c.items.filter((item) => item.kind === 'rect' && !plain.items.some((p) => JSON.stringify(p) === JSON.stringify(item)));
         for (const item of own) {
-          // What shows of a face: a part of the kit past the box keeps its own box and carries the part in sight (`clip`).
+          // What shows of a face: a part of the kit past the box keeps its own box and carries the part in sight (`clip`);
+          // so does a piece that holds a picture or a ground that fades (a rule that fades at its ends), which would
+          // be squeezed if its box were shrunk (compose.ts `cut`, tests/ui/compose-picture-cut.test.ts).
           const seen = item.clip ?? item.rect;
           expect(seen.y).toBeGreaterThanOrEqual(box.y);
           expect(seen.y + seen.height).toBeLessThanOrEqual(box.y + box.height);
-          if (item.clip !== undefined) expect(item.kind === 'rect' && item.piece !== undefined).toBe(true);
+          if (item.clip !== undefined) expect(item.kind === 'rect' && (item.piece !== undefined || item.art !== undefined || item.glow !== undefined || item.wash !== undefined)).toBe(true);
         }
       }
     });
