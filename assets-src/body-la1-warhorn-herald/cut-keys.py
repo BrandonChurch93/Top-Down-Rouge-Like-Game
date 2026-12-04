@@ -19,9 +19,9 @@ What it does, and nothing else:
      bodies' builder, Dec 4, 2026, 10:08 AM MT; its answer: the loader reads neither keys.json nor the stance's
      column): on a passing key of the walk this man stands on the rear boot with the body ahead of it, and on
      the stance's middle his head jolts 4.9 px at the game's size from key to key (MEASURED by loop-sheet.py),
-     on the paint's weight 1.6 px; and over all 23 keys the middle of his mustard surcoat stands +0.3 to +4.5 px
-     from the paint's weight on the standing keys and -6.9 to +1.6 px from the stance's middle (MEASURED Dec 4,
-     10:25 AM MT), so every sheet is set on the paint's weight;
+     on the paint's weight 1.6 px; the lead ruled at 10:30 AM MT that the keys are set on the middle of the
+     paint's weight. MEASURED on the keys so cut (10:30 AM MT): over the 20 keys that are not the death the middle
+     of his mustard skirt at the hips stands -0.7 to +5.7 px, at the game's size, from that column;
   5. writes keys/<name>.png and keys/index.json (the box of the paint, the factor, the sheet, its sha256).
 No colour is changed and nothing is painted in or out.
 """
