@@ -194,3 +194,47 @@ test('sound triggers: a named elite\'s own moment fires at the same beat of each
   assert.ok(one.length > 0);
   for (const id of one) assert.equal(made.cues[id].length, 1, id);
 });
+
+test('sound triggers: boss words that open "tell of the signature <name>" key the signature, whatever kit card stands after the name; a row that names the last beat of a tell is keyed by the cue', () => {
+  const r = run();
+  const join = r.value.join;
+  const signatures = new Set(Object.values(loadData('views.json').bossSignatures.bosses).map((b) => b.name));
+  // 1. "tell of the signature Empty-Bank Clapper, after W2: ..." (O818, B145).
+  const opens = /^(?:warning \(tell\)|(?:the )?tell) of ((?:the )?signature )([^,(:]+)/i;
+  const signed = sound.cueOrder.filter((id) => sound.cues[id].group === 'B' && opens.test(sound.cues[id].plays_when) && signatures.has(opens.exec(sound.cues[id].plays_when)[2].trim()) && !/\blast beat of\b/.test(sound.cues[id].plays_when));
+  assert.ok(signed.length > 0);
+  let withKit = 0;
+  for (const id of signed) {
+    const name = opens.exec(sound.cues[id].plays_when)[2].trim();
+    assert.equal(made.cues[id].length, 1, id);
+    assert.equal(made.cues[id][0].trigger, 'attackBeat', id);
+    assert.deepEqual(made.cues[id][0].key.split(join).slice(1), [name, 'tell'], id);
+    // a kit card after the name, before the colon: without the word "signature" the reader reads the kit card
+    const head = sound.cues[id].plays_when.split(':')[0];
+    if (!/\b(?:B|M|Bo|S|W|R|G)\d\b/.test(head.slice(head.indexOf(name) + name.length))) continue;
+    withKit++;
+    const cues = clone(sound.cues);
+    cues[id].plays_when = cues[id].plays_when.replace(opens.exec(cues[id].plays_when)[1], '');
+    const other = run({ cues }).value.cues[id];
+    assert.ok(other.every((p) => p.trigger === 'attackBeat' && p.key.split(join)[1] !== name), id);
+  }
+  assert.ok(withKit > 0, 'a row with a kit card after the signature\'s name');
+  // 2. "tell of R1: Bramble Cutoff, last beat of the linked R1 tell: ..." (O818, B643).
+  const later = /\blast beat of (?:the )?[^:]*\btell\b/i;
+  const last = sound.cueOrder.filter((id) => sound.cues[id].group === 'B' && /^(?:the )?tell of /i.test(sound.cues[id].plays_when) && later.test(sound.cues[id].plays_when) && /\(LA\d\)/.test(sound.cues[id].name));
+  assert.ok(last.length > 0);
+  for (const id of last) {
+    assert.equal(made.cues[id].length, 1, id);
+    assert.equal(made.cues[id][0].trigger, 'bossBeat', id);
+    assert.equal(made.cues[id][0].key.split(join)[1], id, id);
+    assert.ok(made.loose.includes(id), id);
+    assert.match(prov.cues[id].how, /later moment of a tell/);
+    // without those words: the first tick of the attack's tell, as its neighbours
+    const cues = clone(sound.cues);
+    cues[id].plays_when = cues[id].plays_when.replace(/,\s*last beat of [^:]*/i, '');
+    const other = run({ cues }).value.cues[id];
+    assert.deepEqual(other.map((p) => p.trigger), ['attackBeat'], id);
+    assert.equal(other[0].key.split(join)[0], made.cues[id][0].key.split(join)[0], id);
+    assert.equal(other[0].key.split(join)[2], 'tell', id);
+  }
+});
