@@ -2,7 +2,7 @@
 // prop at its spawn (the plan's drop_chances), the mark of tactical_carrier_share of the eligible regulars
 // with the item drawn among the three, the field limits reserved and loose together, and what becomes of a
 // reservation. Every expected number is read from the data's views and settings; none is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber, tacticalCarrierShares, tacticalItemChances } from '../../../src/data/index';
 import { Random } from '../../../src/core/rng';
 import type { Stream } from '../../../src/core/rng';
@@ -12,6 +12,10 @@ import { LINE, PICKUP, PROP, field, tacticalCount } from '../../../src/sim/field
 import { body } from '../rider/helpers';
 import { fieldFixture, tick } from './helpers';
 import type { FieldFixture } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const BREAK = ticksOf(settingNumber('breakable_every_s'));
 const FOOD = ticksOf(settingNumber('food_every_s'));

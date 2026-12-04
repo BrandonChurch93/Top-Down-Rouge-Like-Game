@@ -1,9 +1,11 @@
 // The Plunderer (game-plan/ENEMIES-behaviours.md l.486 to l.500): a body that flees the rider with its gold,
 // bursts into a Sprint when he is close, wards a straight chase off once with a Back Kick, and escapes off
 // the camera when its clock is over. It never hunts: the hand moves the body on every tick.
+// "If the safe escape for the rider is not clear, continue running" (l.492): the kick asks the rider's way
+// out of the host's door for a place, last of its questions, with the cone it would lay (Keep a way out,
+// l.39); refused, it runs on and its one kick is still its own (tests/sim/enemies/plunderer-wayout.test.ts).
 // NOT BUILT: the escape gates of the Walled Courtyard and the Bridge (l.488, BALANCE-feel.md l.307: the
-// contract holds no gate; on every field the body flees as on the Open Field); "If the safe escape for the
-// rider is not clear, continue running" (l.492: the way out rule, ENEMIES-behaviours.md l.39, is not built).
+// contract holds no gate; on every field the body flees as on the Open Field).
 import { atan2, cos } from '../../core/math';
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';

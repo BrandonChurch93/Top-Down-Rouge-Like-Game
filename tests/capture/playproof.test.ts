@@ -2,7 +2,7 @@
 // The whole proof runs in the machine's Chromium (`node tools/playproof.mjs`), not here.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ANSWER_KINDS, GATE_PHASES, INPUTS, LANDS_FILE, LANDS_OUT, LANDS_RECORD, OUT, ROUTES_ASKED, SEAM, WINDOWS, answersTaken, chestOwnPress, landLine, landRides, landsPlace, axesOf, firstLaunchInput, focusFollower, gatePairs, gateRecord, keysOf, padScript, routesOf, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
 import { Focus } from '../../src/app/inputs/intents';
 import { Stream, hashString } from '../../src/core/rng';
@@ -11,6 +11,14 @@ import type { InputEvent, ReplayFile } from '../../src/sim/index';
 import showcase from '../../config/showcase.json';
 import { readLands } from '../../tools/lib/gate2.mjs';
 import { levelId } from '../../src/sim/index';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: its tests read carried files (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 for such a test, none on the
+ * runner's own limit).
+ */
+const READ_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: READ_LIMIT_MS, hookTimeout: READ_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const K = SEAM.keys.steer;

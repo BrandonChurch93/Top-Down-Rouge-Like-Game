@@ -11,7 +11,7 @@
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
 // data, by its name or by its place in the plan's words (THE SEAM OF THE DATA: the data names few of them).
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
-import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, spend, wayOut } from './frame';
+import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, gateAngle, head, lane, rad, toWall, unitOf, wrap } from './geometry';
 import { QUARTER, base, firstLegal, say, tellSeconds } from './late';
@@ -101,7 +101,8 @@ function justiciarPoint(code: string, heading: string): LordCard {
       const room = dist(c.state.rider.pos, c.body.pos) - (c.body.radius + c.kit.riderBodyR);
       c.own.mem['step'] = Math.max(0, Math.min(stepL, room, toWall({ x: ring.x, y: ring.y, r: ring.r - c.body.radius }, c.body.pos, c.own.aim)));
       const of = c.ctx.ticks(strikeS);
-      lay(c, this, lane(at, c.own.aim, long, wide), strikeAt, of);
+      // "Tell: 1.1 L wide Bolt line to 5.2 L" (l.665): its rectangle is its mark (frame.ts, layLane).
+      layLane(c, this, 'boltLine', at, c.own.aim, long, wide, strikeAt, of);
       return of;
     },
     strike(c, t, of) {
@@ -144,7 +145,8 @@ function divideTheTerrace(code: string, heading: string): LordCard {
       const ring = c.fight.ring!;
       const first = gateAngle() + (c.own.phase === turnedIn ? turned : 0);
       const of = c.ctx.ticks(strikeS);
-      for (let i = 0; i < rays; i++) lay(c, this, lane(ring, first + (i * TURN) / rays, ring.r, wide), strikeAt, of);
+      // "Tell: Four radial 0.85 L Bolt lines" (l.676): each ray's rectangle is its mark (frame.ts, layLane).
+      for (let i = 0; i < rays; i++) layLane(c, this, 'boltLine', ring, first + (i * TURN) / rays, ring.r, wide, strikeAt, of);
       return of;
     },
     strike(c, t) {
@@ -193,7 +195,8 @@ function processionOfBlades(code: string, heading: string): LordCard {
       const picked = laidOut[firstLegal(c, strikeAt, laidOut.map((pair) => pair.map((s) => lane(s.from, s.aim, s.length, wide))))]!;
       const of = c.ctx.ticks(strikeS);
       for (const s of picked) {
-        const h = lay(c, this, lane(s.from, s.aim, s.length, wide), strikeAt, of);
+        // "Tell: Two Stampede lanes" (l.687): each strip's rectangle is its mark (frame.ts, layLane).
+        const h = layLane(c, this, 'stampede', s.from, s.aim, s.length, wide, strikeAt, of);
         h.own['x'] = s.from.x;
         h.own['y'] = s.from.y;
         h.own['aim'] = s.aim;
@@ -325,7 +328,8 @@ function threeEdicts(code: string, heading: string): LordCard {
         // (geometry.ts): a side ends at its vertices, not past them.
         const from = along(ring, first + (i * TURN) / sides, vertexR);
         const to = along(ring, first + ((i + 1) * TURN) / sides, vertexR);
-        lay(c, this, lane(from, bearing(from, to), dist(from, to), wide), strikeAt, of).own['side'] = i;
+        // "Tell: Three 0.85 L Bolt line segments" (l.709): each side's rectangle is its mark (frame.ts, layLane).
+        layLane(c, this, 'boltLine', from, bearing(from, to), dist(from, to), wide, strikeAt, of).own['side'] = i;
       }
       return of;
     },
@@ -499,7 +503,8 @@ function hingeLine(code: string, heading: string, inlayR: number): LordCard {
       c.own.mem['aim'] = line.aim;
       c.own.mem['length'] = line.length;
       const of = Math.max(1, c.ctx.ticks((line.length * paceS) / paceL));
-      lay(c, this, lane(hinge, line.aim, line.length, wide), strikeAt, of);
+      // "Tell: ... Rectangular tip runs along the Bolt line" (l.731): its rectangle is its mark (frame.ts, layLane).
+      layLane(c, this, 'boltLine', hinge, line.aim, line.length, wide, strikeAt, of);
       return of;
     },
     strike(c, t, of) {

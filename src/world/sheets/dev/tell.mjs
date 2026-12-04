@@ -10,12 +10,15 @@
 //   --to 240 --stride 6 --skip 0   the rules' clock it gives up at; ticks between two looks; moments passed by
 //   --clear 6                      the teller's least way from the knight, in its own radii (he is drawn over it)
 //   --teller elite                 the one form the teller must be of (default: any watched form), the walker of any
+//   --replay judged/<file>.json    ride this committed replay (its own seed, start and inputs) in the place of
+//                                  the page's rider, whose slow round may fall before an elite tells; the
+//                                  file's checkpoints are held against the run's own up to the picture
 //   --joined "<words>"             the tree it ran in when that is not a pushed rev (a scratch join), kept in the record
 //   --seed 20261202 --window wide --base /assets/ --out pipeline/art/proof
 // Exit 0 only when the tell was found and the teller's own frame is of another clip than the walker's.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
@@ -32,7 +35,9 @@ const state = typeof a.state === 'string' ? a.state : 'tell';
 const walk = typeof a.walk === 'string' ? a.walk : 'move';
 const num = (v, d) => (typeof v === 'string' ? Number(v) : d);
 const share = num(a.share, 0.5), to = num(a.to, 240), stride = num(a.stride, 6), skip = num(a.skip, 0), clear = num(a.clear, 6);
-const seed = num(a.seed, 20261202);
+const replay = typeof a.replay === 'string' ? { path: a.replay, text: readFileSync(at(a.replay)) } : null;
+const replayFile = replay === null ? null : JSON.parse(replay.text.toString('utf8'));
+const seed = replayFile === null ? num(a.seed, 20261202) : replayFile.seed;
 const OUT = typeof a.out === 'string' ? a.out : 'pipeline/art/proof';
 const packBase = typeof a.base === 'string' ? a.base : '/assets/';
 const PAGE = '/src/world/sheets/dev/tell.html';
@@ -68,19 +73,25 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto(base + PAGE);
   await page.waitForFunction(() => Boolean(window.sheetsLevel) && Boolean(window.sheetsTell), null, { timeout: 60000 }).catch(() => { throw new Error(`the page did not start: ${errors.join(' | ') || 'no error was given'}`); });
-  await page.evaluate(([s]) => window.sheetsLevel.startRun('computer', s), [seed]);
+  if (replayFile === null) await page.evaluate(([s]) => window.sheetsLevel.startRun('computer', s), [seed]);
+  else await page.evaluate(([f]) => window.sheetsLevel.startReplay(f), [replayFile]);
   const door = await page.evaluate(([b]) => window.sheetsLevel.world(b), [packBase]);
   if (!door.ready || !door.stood || door.faults.length) throw new Error(`the door did not stand: ${JSON.stringify(door)}`);
   const watch = await page.evaluate(([l, f, g]) => window.sheetsTell.watch(l, f, g), [look, forms, [door.level.split('.')[0], door.pack.toUpperCase()]]);
   if (!watch.forms.length || watch.ground === null) throw new Error(`nothing to watch: ${JSON.stringify(watch)}`);
-  const found = await page.evaluate(([st, w, sh, t, n, k, al, c, tf]) => window.sheetsTell.find(st, w, sh, t, n, k, al, c, tf), [state, walk, share, to, stride, skip, ALPHA, clear, typeof a.teller === 'string' ? a.teller : '']);
+  // a replay and a teller's form: the file is played once with no picture for the spans that form is in the state, and the ride looks only there
+  const acts = replayFile !== null && typeof a.teller === 'string' ? await page.evaluate(([f, tf, st]) => window.sheetsLevel.actsIn(f, tf, st), [replayFile, a.teller, state]) : null;
+  if (acts !== null) for (const [k, n] of Object.entries(acts.reduce((m, x) => ({ ...m, [`${x.body}, card "${x.card}"`]: (m[`${x.body}, card "${x.card}"`] ?? 0) + 1 }), {}))) console.log(`tell: ${n} of ${k}`);
+  if (acts !== null) console.log(`tell: ${replay.path}: ${acts.length} acts "${state}" of form ${a.teller}${acts.length ? `, the first at tick ${acts[0].since} (${acts[0].body}, card "${acts[0].card}")` : ''}`);
+  const found = await page.evaluate(([st, w, sh, t, n, k, al, c, tf, on]) => window.sheetsTell.find(st, w, sh, t, n, k, al, c, tf, on), [state, walk, share, to, stride, skip, ALPHA, clear, typeof a.teller === 'string' ? a.teller : '', acts === null ? null : acts.map((x) => [x.since, x.until])]);
   if (found === null) {
     const why = await page.evaluate(() => window.sheetsTell.stopped);
-    const where = why === null || why.end === 'clock' ? `before ${to} s of the rules' clock` : `before the ride stopped at tick ${why.tick} (${why.clockS.toFixed(1)} s of the rules' clock, end "${why.end}": the page's own ride is a slow round with no hand on it, so a run may be over before the ${to} s asked for)`;
-    const form = why !== null && why.tellerForm !== '' ? `; bodies of form ${why.tellerForm} seen at the looks: ${why.ofForm}` : '';
+    const where = why === null || why.end === 'clock' ? `before ${to} s of the rules' clock` : `before the ride stopped at tick ${why.tick} (${why.clockS.toFixed(1)} s of the rules' clock, end "${why.end}": ${replay === null ? `the page's own ride is a slow round with no hand on it, so a run may be over before the ${to} s asked for` : `the replay ${replay.path}`})`;
+    const form = why !== null && why.tellerForm !== '' ? `; bodies of form ${why.tellerForm} seen at the looks: ${why.ofForm}; looks with one saying "${state}" ${why.why.said}, whole in the window ${why.why.inside}, far enough spent ${why.why.spent}, not flashed by a hit ${why.why.unflashed}, clear of the knight too ${why.why.clear}, with a walker beside ${why.why.walker}; the first teller's frames: ${why.why.frames.join(', ')}` : '';
     throw new Error(`no ${what} said "${state}" beside one walking, both whole in the window, ${where}${form} (the scene of this tree may not say what a body does: kit/REQUESTS.md R7)`);
   }
-  const shot = await page.evaluate(([al]) => ({ seen: window.sheetsTell.look(al), counts: window.sheetsLevel.show(al), url: window.sheetsLevel.png(al) }), [ALPHA]);
+  const shot = await page.evaluate(([al]) => ({ seen: window.sheetsTell.look(al), counts: window.sheetsLevel.show(al), url: window.sheetsLevel.png(al), held: window.sheetsLevel.held() }), [ALPHA]);
+  if (shot.held !== null && shot.held.equal !== shot.held.passed) throw new Error(`the ride is not the replay's: ${shot.held.equal} of the ${shot.held.passed} checkpoints passed are the file's`);
   const teller = shot.seen.bodies.find((b) => b.id === found.teller.id), walker = shot.seen.bodies.find((b) => b.id === found.walker.id);
   if (!teller || !walker) throw new Error('the two bodies are not in the picture taken');
   const bytes = pngBytes(shot.url);
@@ -89,13 +100,15 @@ try {
   writeFileSync(at(still), bytes);
   // the frame of the body itself (not its shadow, its outline pair, its flash): the teller's is of another
   // clip than the walker's, which is the walk the scene's `move` asks for
-  const own = (b) => b.frames.find((f) => !/shadow|\/(edge|flash|head|nohead)-/.test(f)) ?? '';
-  const clipOf = (f) => (f.split('/').pop() ?? '').replace(/-\d+$/, '');
+  // (an elite has no whole frame: its body is `nohead-<clip>-n` under its crest's `head-<clip>-n`, over a ring of flash frames)
+  const own = (b) => b.frames.find((f) => !/shadow|\/(edge|flash|head|nohead)-/.test(f)) ?? b.frames.find((f) => /\/nohead-/.test(f) && !/\/flash-/.test(f)) ?? '';
+  const clipOf = (f) => (f.split('/').pop() ?? '').replace(/-\d+$/, '').replace(/^nohead-/, '');
   const tellClip = clipOf(own(teller)), walkClip = clipOf(own(walker));
   const facts = {
-    made: `node src/world/sheets/dev/tell.mjs --look ${look} --what "${what}"${skip ? ` --skip ${skip}` : ''}${typeof a.clear === 'string' ? ` --clear ${clear}` : ''}${typeof a.share === 'string' ? ` --share ${share}` : ''}`,
+    made: `node src/world/sheets/dev/tell.mjs --look ${look} --what "${what}"${replay ? ` --replay ${replay.path}` : ''}${typeof a.teller === 'string' ? ` --teller ${a.teller} --forms ${forms.join(',')}` : ''}${typeof a.to === 'string' ? ` --to ${to}` : ''}${skip ? ` --skip ${skip}` : ''}${typeof a.clear === 'string' ? ` --clear ${clear}` : ''}${typeof a.share === 'string' ? ` --share ${share}` : ''}`,
     tree: typeof a.joined === 'string' ? a.joined : git('rev-parse', 'HEAD'), head: git('rev-parse', 'HEAD'),
     browser: version, drawing, window: name, width, height, seed, tick: found.tick, now: shot.seen.now, alpha: ALPHA,
+    ride: replay === null ? 'the page\'s own rider' : { actsOfTheForm: acts === null ? null : acts.length, replay: replay.path, sha256: createHash('sha256').update(replay.text).digest('hex'), steps: replayFile.steps, checkpoints: shot.held },
     door, watch, counts: shot.counts, tellClip, walkClip, tellersInWindow: found.tellers, walkersInWindow: found.walkers, teller, walker,
     file: still, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), outside: outside.length, errors,
   };

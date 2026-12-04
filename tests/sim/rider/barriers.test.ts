@@ -3,7 +3,7 @@
 // terrain walls, solid props, or Sand Ridges"), and one that was raised over him with `passUntilClear` he
 // passes until he is once clear of it. On the real rider and the real field. No expected number is typed:
 // the sizes are settings and sums of them, and what he would do with no barrier is ridden beside him.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { RIDER_PASSING, STEER_GRID, solidGap } from '../../../src/sim/contract/index';
 import type { Barrier, BarrierAsk, Fixture, RiderHit, SolidShape, Vec } from '../../../src/sim/contract/index';
@@ -11,6 +11,10 @@ import { field } from '../../../src/sim/field/index';
 import { freePlace } from '../../../src/sim/field/solids';
 import { phasing, rider } from '../../../src/sim/rider/index';
 import { fieldFixture } from '../field/helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const R = settingNumber('prop_small_radius_L');

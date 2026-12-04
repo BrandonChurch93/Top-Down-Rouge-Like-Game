@@ -2,6 +2,136 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 4, 2026, 12:17 AM MT: DV33, the War Banner's two measures in views.behaviourAttacks (014a2ebc; merge of main c4b8418a = cdaef962); whole runs of DV31 on the scratch unions
+
+**MOVES src/data/MANIFEST.json.** Data set: `9c91791ba5a838adfca8cf48872574ffb0327d4e032f93586e8de7b16f174b89` (before it, DV32: `61850810...e7b7d7`). The last move was pushed at 11:16:54 PM MT; this one is pushed after 12:16:54 AM MT.
+
+### DV33 (the weapons' helper's ask of 11:32 PM and 11:58 PM MT, row O36; not ordered by the lead: my pick is to hand it in for t38 behind DV32, because it blocks the helper's row and changes no entry that stands)
+
+- What: `seekWithin_L` and `riderCircle_L` on the cards "Rally, War Banner" and "Marching Rally, elite War Banner" of `views.behaviourAttacks` (`cards[h].numbers`, and the view's `names`, 2 more). MEASURED values 3.5 and 1.25, both from game-plan/ENEMIES-behaviours.md l.410 ("eligible regulars within 3.50 L", "Stop outside the rider's 1.25 L circle"). The names are the helper's, taken as asked.
+- How it is read: the line is no card's field but the behaviour's own (the one line of words under "### War Banner", l.408, before its first card, l.412). `pipeline/lib/behaviourlines.mjs` hands each card of a behaviour that line as the field `Behaviour`, only in the copy the reader of `pipeline/behaviour-numbers.where.tsv` is given; four rows read it (`Behaviour~eligible regulars within`, `Behaviour~Stop outside the rider's`: the first number after the plan's words). src/data/enemy-cards.json and its provenance are byte for byte as they were (MEASURED: `git diff --stat` names views.json, views.ts, provenance/views.json, MANIFEST.json alone under src/data).
+- The three rules: the provenance of each number names the file, l.410, the read and the where file's line; `provenance/views.json` holds `behaviourAttacks.behaviourField` (the field's name, how it is read, and for each of the 12 behaviours that have one such line: its line, its heading's line, its cards). It stops by name: the line gone or a second line of words under the heading ("has no field Behaviour"), the words before the number gone ("holds no number after the words"), a card with a field of that name of its own (BehaviourLineError). No number is typed.
+- Additive: no entry that stood changes shape or kind; no export of src/data/index.ts is renamed; `BehaviourAttackMeasure` grows by the two names. The line numbers of the where file kept in provenance/views.json move by 2 or 4 for the rows below the new ones (the rows stand with their cards).
+- MEASURED, red first: with the rows and the code and src/data not yet made, `npm run data:check` exit 1 (4 files differ: MANIFEST.json, provenance/views.json, views.json, views.ts) and tests/data/behaviour-lines.test.ts fails. After `npm run data`: 0 settings differ, pipeline tests 171 pass, 0 fail (170 before; the new one holds the read against the plan read again and the three stops). On the merge cdaef962: data:check exit 0, plan-values exit 0, touch-wordings exit 0, tsc exit 0; quick list (tests/tools, tests/data, engine-math, no-clock) 60 files, 530 passed, 1 skipped; with tests/sim/enemies added (on 014a2ebc) 153 files, 2,053 passed, 1 skipped (hands.test.ts reads every name of the view against the cards: green).
+- New files: pipeline/lib/behaviourlines.mjs, tests/data/behaviour-lines.test.ts (2 tests). Changed: pipeline/lib/build.mjs, pipeline/behaviour-numbers.where.tsv (4 rows), pipeline/tests/behaviournumbers.test.mjs, pipeline/README.md. PICKS: 0 new lines.
+- Main moved to c4b8418a (addendum 016, two files under kit/addenda; no setting made, STATED by the addendum): merged, no file of mine touched.
+
+### DV31 on the scratch unions (never pushed)
+
+- 11:40 PM MT: a whole run on 62f5c734 (8a1c5e60 + trial/t37 8bfbdb14 + a two-line stand-in of src/world/bodies/plan.ts laid by hand) was begun and KILLED at 11:48 PM MT: by the lead's word of 11:47 PM MT such a run stands only if plan.ts is byte for byte a8312ce7's, and it was not (blob 2855a08f against 0695526a). No count of it is claimed.
+- MEASURED, the whole run on 25a0837a22405772a0062ccca9e44005af30e8ae = trial/t37 8bfbdb14 + a8312ce7 (the bodies' mend) + 431b041f (the contract's ticks test) + 8a1c5e60 (DV31), 11:48:15 PM to 12:12 AM MT, niced: data:check 0 (data set 13210521...), plan-values 0, touch-wordings 0, tsc 0, build 0, hostcheck 0; npm test exit 1: 812 files, 811 passed, 1 failed; 12,128 passed, 2 failed, 1 expected fail, 52 skipped, 10 todo; 1,364.39 s. The two reds are time-limit reds of tests/world/kit/ui_kit.test.ts ("gives the same bytes from the same sources" 5,732 ms; "holds what lies in public/assets/ui/ ..." 6,569 ms; the limit 5,000 ms). Run again alone on the same tree: 1 file, 22 passed, 0 failed; the two took 4,248 ms and 3,246 ms. Not a fault of the tree; the file is the kit painter's, not mine. `git rev-parse 25a0837a:src/world/bodies/plan.ts` = 0695526aa832d499031ee30252119fd17d8fb084 = a8312ce7's.
+- The tsc red the lead named (11:38 PM MT): src/world/bodies/plan.ts(35,40) and (41,75), TS2339 on type never, on 8a1c5e60 + trial/t37 without the mend (MEASURED on f705a505). My earlier whole runs of DV31 (ba93db79) and DV32 (d2548eaa) did not meet it: tsc 0 on both, BODY ROWS ce08d112 in neither.
+
+NOT DONE: the hand-ins of DV31 and DV32 (at the landing mail of t37); the whole run of DV33 on a scratch union; t39's `enemy_turn_hold_s` and `pickNumber`; the moves of the keys B171 and B093 after SOUND 21.
+
+## Dec 3, 2026, 11:16 PM MT: DV31 with the view roleCaps (8a1c5e60) and DV32, facing_flip_s 0.10 to 0 by one row of the overrides (049df596); pushed, not yet handed in
+
+**MOVES src/data/MANIFEST.json**, twice. Data set with roleCaps (8a1c5e60): `13210521022ecb7b71f23ee100500623da65bf40241c61855c6983842c11104d`. Data set with the row (049df596, DV32): `6185081055de1250536076c8aabc0ae6bf92870e62f3e86591440f30bfe7b7d7`. Pushed before the hour of the last move was over (10:45 PM MT), on the lead's word of 10:57 PM MT ("YOURS, NOW", "the minute it is pushed").
+
+### DV32: the row (the lead's mail of 10:57 PM MT; the manager's BUILD-38 of 10:55 PM MT on Brandon's words of 10:45 PM MT)
+
+- `pipeline/OVERRIDES.tsv` l.6: setting `facing_flip_s`; plan_file game-plan/BALANCE-feel.md; plan_line 520; plan_value 0.10; new_value 0; the reason: Brandon's two sentences and the manager's ruling, word for word; date 2026-12-03; who_asked: the Rougelite manager, mail BUILD-38 of Dec 3, 2026, 10:55 PM MT. No plan file is touched.
+- MEASURED, red first: with the row written and src/data not yet made, `npm run data:check` exit 1 ("src/data/ is not what the plan and the overrides make. 3 file(s) differ: MANIFEST.json, provenance/settings.json, settings.json") and `node --test pipeline/tests/data.test.mjs` 12 pass, 3 fail (the committed data equals a fresh build; two tests of an override). After `npm run data`: settings.json `facing_flip_s` raw "0", value 0, unit s, overridden true; its record in provenance/settings.json keeps plan_value "0.10", the line 520, the reason and who asked; 0 settings differ from the plan plus the overrides; 5 rows of the overrides; 170 pipeline tests pass, 0 fail.
+- The view `reduce_motion_facing_flip_s` stays 0 (MEASURED: views.json; its line GAME-PLAN-settings.md l.102 is not touched).
+- It is the first row over a setting of a plan TABLE (the four before it are numbers of prose and of cards). Three tests of mine held "every setting is the plan's own text" and now read the plan's text of such a setting from the row's record: `pipeline/tests/data.test.mjs` (two tests of an override, a helper `planOf`), `pipeline/tests/m3.test.mjs` (the fixture of check_feel.py: the plan's 0.10 is the record's). `tests/data/views4.test.ts` l.317 held the still form SHORTER than the setting; it now holds it shorter than the plan's number of the record and no longer than the setting.
+
+**Every file under src that reads the value** (MEASURED on 049df596, `rg facing_flip_s src` outside src/data):
+
+| file | line | what it does with it |
+|---|---|---|
+| src/world/rider/index.ts | l.122 | `flipTicks: settingNumber('facing_flip_s') * hz`: the painter's squash flip (words at l.6, l.61, l.349). NOT in the lead's list. |
+| src/scenes/level/bodies.ts | l.79 | `facingHoldS()`; l.186 `hold = ticksOf(facingHoldS())`: the seconds between two turns of an ENEMY body, a pick of the scene's (l.69 to l.74) |
+| src/scenes/level/model.ts | l.429 | `flip = facingHoldS() * stepHz()`: where a turn inside a turn takes up (the words at l.427) |
+| src/scenes/level/dev/dev.ts | l.270, l.305, l.333 | `span = ticksOf(settingNumber('facing_flip_s')) * 8`: the span of three dev pages, 0 ticks with the row |
+| src/contracts/world.ts | l.158 | words only |
+
+No file of src/sim reads it (MEASURED: `rg facing_flip_s src/sim` gives nothing; src/sim/rider/index.ts reads `facing_flip_deadzone` alone, l.866 and l.1489).
+
+**What goes red with the row, in folders that are not mine** (MEASURED on 049df596: `npx vitest run tests/world/rider tests/scenes/level/seam-rider.test.ts tests/scenes/level/seam-bodies.test.ts`: 8 files, 5 failed; 77 tests, 70 passed, 7 failed):
+
+- tests/world/rider/painter.test.ts, 3: "turns by a squash flip over facing_flip_s ...", "takes a turn begun inside an unfinished turn up where that one stood ...", "never lays a rider of no width between two ticks either ..."
+- tests/world/rider/reduce-motion.test.ts, 1: "and with the setting off the same turn of the same scene is the squash ..."
+- tests/world/rider/double-turn.test.ts, 1: "the scene names the turn before, and the second turn starts where the first stood ..."
+- tests/scenes/level/seam-rider.test.ts, 1: "says where a whole flip to his facing would have begun (turnFrom) ..."
+- tests/scenes/level/seam-bodies.test.ts, 1: "turns a body by a dead zone and a hold, counted in ticks"
+- The last is not the rider: with the row an enemy body's hold between two turns is 0 ticks too (the scene's pick reads the mount's setting for it). Whether an enemy keeps a hold is the scene agent's pick or the lead's ruling; the row's record keeps the plan's 0.10 for a reader that wants it (`provenance/settings.json`, `facing_flip_s.overridden.plan_value`).
+- UNKNOWN until the whole run: any other red (a whole run of 049df596 is not made yet).
+
+**A stored ride's sums**: STATED by the code, not measured by a ride: no rule reads the value (above), so a state's sum cannot move by it. A stored ride is refused all the same until made anew, as after every move of the data set: src/sim/loop/replay.ts refuses a file of another data set by name.
+
+### DV31, the view roleCaps (8a1c5e60)
+
+`views.roleCaps`, accessor `roleCaps()`, type `RoleCaps`; asked by the enemies agent (the lead's mail of 10:33 PM MT; its yes of 10:41 PM MT). Read from the two sentences of the rule "Escalation", game-plan/ENEMIES-behaviours.md l.649, by `pipeline/role-caps.where.tsv` (`<w>` a number word, `<n>` figures) and `pipeline/lib/rolecaps.mjs`. MEASURED in views.json: lessonRegularRoles 2 ("two"), ordinaryBlockRoles 3 ("three"), capstoneBlockRoles 4 ("four"), capstoneLevels from 8 to 10, eventRolePlaces 1 ("one"), eventKinds "event-only flock" and "fleeing loot target", words.caps and words.event the sentences as written. It stops by name when a sentence stands 0 or 2 times, a word is no number word, a kind no longer stands in its sentence, the levels run the wrong way, or the where table holds a figure, a name too few or a name twice. The names are a pick of the name, agreed with the enemies agent, written in the where table. Which starts are "late capstone blocks" is not held: the plan does not say (that agent's pick or the lead's ruling). 48 to 49 views; nothing else changed. Tests: `pipeline/tests/rolecaps.test.mjs` (2), `tests/data/role-caps.test.ts` (2); README, one paragraph.
+
+- MEASURED on the never-pushed tree ba93db79512e55d4006f81b08904f461b1f2652f (8a1c5e60 merged with SOUND 20 6def551c), whole run niced, started 10:50 PM MT: data:check, plan-values, touch-wordings, tsc each exit 0; whole `npm test` exit 0: 778 files passed of 778, 11,691 passed, 0 failed, 1 expected fail, 52 skipped, 9 todo (11,753); 1,263.15 s; build exit 0; hostcheck PASS.
+
+**Answered, no code** (the scaffold agent's mail of 10:41 PM MT, O885: a word of the data for the knight's pass through the Courtier's arches): no new name. `bossSignature('enemy_la7_lantern_courtier').name` = "Follow Her Through" is on main (`views.bossSignatures`; the card says the same, LA7-gloaming-glade.md l.80). `marksman.fallback.travel` = "through the arches" is HER travel; a setting for his pass would be a word no line of the plan gives.
+
+### NOT DONE
+
+- The whole run of DV32 and the hand-in for t38 (after the landing mail of t37, over the landed main).
+- The seven red tests above: the painter's and the scene's, not mine to touch.
+- Older, unchanged: as in the block below.
+
+## Dec 3, 2026, 10:45 PM MT: DV31, thirty values of the plan's words as settings (O173 and two orders of the lead) and the view cardOverrides
+
+**MOVES src/data/MANIFEST.json.** Data set `52abcb1ae6bfd30c55f5649a43638bd41c11510c07344e64d0481ac4168705a9` (DV30: `882170ab...31b181`). It holds DV30 (cfeba6d6), so it is merged after SOUND 20 and DV30, in that order.
+
+### What it holds (additive: 1,240 to 1,270 settings, one view more, 47 to 48; no entry, shape or export changed)
+
+Thirty rows of `pipeline/settings.prose.tsv`, each reading the plan's own words (the make stops by name when the words no longer stand once in the file; no number or colour is typed) and each marked as a pick of the NAME, which the plan does not give; the values are the plan's.
+
+| name | value read (MEASURED in settings.json) | plan's line |
+|---|---|---|
+| elite_rim_gold_px, elite_rim_gold_rgb, elite_rim_dark_px, elite_rim_dark_rgb | 2 px, #D9A441, 1 px, #1A1410 | game-plan/LEAD-RULINGS.md l.232 (LR175) |
+| elite_rim_proof_desktop_px, elite_rim_proof_phone_px | 108, 130 | LEAD-RULINGS.md l.232 |
+| veteran_ring_light_px, veteran_ring_light_rgb, veteran_ring_dark_px, veteran_ring_dark_rgb | 2 px, #F2EBDD, 1 px, #1A1410 | LEAD-RULINGS.md l.259 (LR202) |
+| veteran_ring_phone_width_px | 1179 | LEAD-RULINGS.md l.259 |
+| ice_rgb | #A6E9FF | game-plan/GAME-PLAN-settings.md l.121 |
+| sunarcher.mirror_offset_L, sunarcher.mirror_width_L, sunarcher.mirror_thick_L, sunarcher.mirror_angle_deg, sunarcher.mirror_wall_clear_L | 3.5 L, 1.0 L, 0.3 L, 45, 2.0 L | game-plan/boss-cards/LA4-scorched-wastes.md l.70 |
+| dungroller.chain_radius_L, dungroller.chain_beat_s | 1.0 L, 0.15 s | LA4-scorched-wastes.md l.99, l.100 |
+| frostbow.shard_length_L, frostbow.shard_width_L, frostbow.shard_angle_deg | 2.30 L, 0.18 L, 35 | game-plan/boss-cards/LA5-frostpeak-pass.md l.54 |
+| frostbow.shard_travel_s | 0.50 s | LA5-frostpeak-pass.md l.55 |
+| mortarman.spike_across_L | 1.0 L | LA5-frostpeak-pass.md l.80 |
+| courtier.arch_mouth_L, courtier.arch_pass_s, courtier.arch_exit_behind_L | 0.5 L, 0.25 s, 1.0 L | game-plan/boss-cards/LA7-gloaming-glade.md l.82 |
+| courtier.arch_wilt_s | 0.25 s | LA7-gloaming-glade.md l.84 |
+| duchess.wilt_buds_min | 2 (the plan's word "two") | LA7-gloaming-glade.md l.110 |
+| arbiter.bearing_step_deg | 45 | game-plan/boss-cards/LA8-dawnreach-terrace.md l.78 |
+
+- Whose names: the first twelve are the working names of the painted bodies' owner (its mail Q3, O173; its test holds "where the name stands in src/data its value equals the line's", green before and after, its mail of 8:40 PM MT). The next twelve are the SIGNS A agent's (the lead's order of 8:42 PM MT). The last six are agreed with the scaffold agent (the lead's order of 9:02 PM MT; `duchess.wilt_buds_min` is its own ask of 9:06 PM MT).
+- The Arbiter's row is l.78 of LA8-dawnreach-terrace.md (my mail of 9:06 PM MT to the scaffold agent said l.70: wrong).
+- `courtier.arch_exit_behind_L`: the card says "1.0 L behind her" three times (l.82 twice, l.84); the row reads the first ("his exit point, 1.0 L behind her, is drawn"). The other two are not held against it (STATED: they say the same today).
+- A new mark of the rows, `<anycolour>`: another colour of the same words that the row does not read (as `<any>` for a number).
+- Also said by the plan, not read by a row: game-plan/BALANCE-feel.md l.362 (PR15-1) gives the sun-mirrors as 1.00 by 0.30, centres 3.50 either side; LA4-scorched-wastes.md l.53 (the picture's words) and l.296 repeat the width, the thickness and the ring's 1.0 L. They agree with the rows today (MEASURED by reading); nothing holds them equal.
+
+**The view `cardOverrides`** (`views.cardOverrides`, accessor `cardOverride(body, kitCard, name)`, null where there is none): every pair of a name in code marks and a value in the cell "Overrides" of a row of a boss card's table of attacks. MEASURED: 192 rows have the cell, 171 open with "none" (121 "none", 46 "None.", 2 "none; ...", 2 "none (...)"), 21 cells hold 35 pairs of 15 bodies. Key `<body>|<kit card>|<name>`; each pair has the land, the shown name, the attack, the kit card's code, the plan's own name, the value (number with its unit where it reads as one, else the cell's words up to a semicolon, a comma or a bracket), `isSetting`, `inPlaceOfSetting`, file and line.
+
+- Two pairs stand in place of a setting, which keeps the kit's value in settings.json: `enemy_la8_arbiter_of_rays|M1|marksman.fan.angle_deg` = 180 (the kit's 40, ENEMIES-bosses.md l.315; card l.78) and `enemy_la7_deaths_head_moth|S2|skylord.block_life_s` = 0 (the kit's 6.0, BALANCE.md l.1091; card LA7-gloaming-glade.md l.132).
+- 24 pairs are numbers the card names itself, equal to their setting; 9 are words for names the settings do not hold (`marksman.burst.line_shape` = arc, `marksman.fallback.travel` = through the arches, `breaker.quake.gaps` = four, `marksman.burst.aim` = nearest compass bearing, `bombardier.fuse_roll.return_leg` = haul-back, `bombardier.powder_ring.orientation` = compass, `skylord.swoop.aim`, `skylord.cross.aim`, `runner.fishtail.source` = chest light). A word is carried as the cell writes it; nothing reads its meaning.
+- Reader `pipeline/lib/cardoverrides.mjs`; header words and the empty word in `pipeline/card-overrides.where.tsv`. It stops by name when a cell neither opens with the empty word nor holds a pair, when it does both, when a value is empty, when the kit card's cell opens with no code, when the boss is no body of its land's Bestiary, when a key stands twice, or when the row's line no longer holds the cell.
+- Tests: `pipeline/tests/cardoverrides.test.mjs` (3), `pipeline/tests/owntables.test.mjs` (+2 for the mark), `tests/data/card-overrides.test.ts` (2). `pipeline/README.md`: two paragraphs.
+
+### MEASURED
+
+- On b62348d17fddcc5db22cfb9e4690b2ff58250659 (the work e5f6bf3e over DV30 78c89596, which holds main bced987f): `npm run data`: 0 settings differ from the plan plus the overrides, 0 between two places of the plan; 168 pipeline tests pass, 0 fail; data set as above; working tree clean after it.
+- On the never-pushed tree 5204b2949180b2160fac3dd21818e56f0dc88f26 = b62348d1 merged with SOUND 20 6def551ce17a3c37ef35fdb241678cfa2dd75c21 (agent/sound), whole run niced, started 10:22 PM MT: `npm run data:check`, `node tools/plan-values.mjs --check`, `node src/app/doorways/touch-wordings.mjs --check`, `npx tsc --noEmit` each exit 0; whole `npm test` exit 0: 777 files passed of 777, 11,689 tests passed, 0 failed, 1 expected fail, 52 skipped, 9 todo (11,751); 1,267.73 s; `npm run build` exit 0; hostcheck PASS (largest committed file 11.55 MiB).
+- Before the landing of T36, on the never-pushed tree edfbd5cc (the same work over main 495c7a3d and agent/sound 9b23c263): whole `npm test` exit 0: 749 files, 11,275 passed, 0 failed, 1 expected fail, 51 skipped, 9 todo; 1,128.95 s; build 0; hostcheck PASS.
+- The thirty values of the table above and the 35 pairs: read from the made `src/data/settings.json`, `provenance/settings.json` and `views.json` by a script, not by eye alone.
+- PICKS: 0 new lines of work/PICKS.md are expected (the thirty names are picks of rows of `pipeline/settings.prose.tsv`, a table the picks tool does not list; `tests/tools/picks.test.ts` passed in the whole run).
+
+### STATED
+
+- SOUND 20 is 6def551c (the sound agent's mail of 10:20 PM MT); DV30 78c89596 is listed for t37 after it (the lead's mail of 9:56 PM MT). DV31 alone over a main without SOUND 20 would be red in the three tests of tests/sound that DV30 is red in.
+- The bodies' reading of the twelve names and the two sign agents' reading of the eighteen are their revs', not in this one.
+
+### NOT DONE
+
+- No row holds the three places of "1.0 L behind her" equal, nor BALANCE-feel.md's PR15-1 against the card.
+- The words of the nine word-valued pairs are not parsed into kinds (arc, compass, ...): the agents that read them hold their own meaning.
+- B171 (Sun-Mirror Flank keyed `Tracking Burst|tell`) stays as noted in the block below.
+- Older, unchanged: clauses l.647 to l.649 of the minute pattern; other schema defaults (lines, pad, gap); `ettin.chunk.count`; mark_paint.py-only numbers; lesson-showing rules; 8 word-valued appendix rows; the forms table.
+- Asked after the run, not in this rev: the view `roleCaps` (ENEMIES-behaviours.md l.649; the enemies agent's yes of 10:41 PM MT) and a word of the data for the knight's pass through the Courtier's arches (the scaffold agent's mail of 10:41 PM MT, O885). Both are for the hand-in of t38 with this rev, as one move of the data set.
+
 ## Dec 3, 2026, 10:21 PM MT: DV30 over the landed main (T36, 36e6bd11), for t37
 
 **Does not move the data set:** `882170ab990b368ddef6024c52d59d50d1e9060a2946dd3a7a1ff21c9e31b181`, as DV30 cfeba6d6 (MEASURED by `npm run data` on the merge). The rev is this report over two merges of origin/main into DV30 cfeba6d6a1cc59f5ba351391643d954898ef8115: 473e735a45ee50652701984bca38312951f50e8d (main 36e6bd111462ccba22b83b48fbf73dcf288da059, T36 landed) and aea5208a8337d817e9805e30273396430c550732 (main bced987f00cf72a2933b56e8ecf0bf4cfaaf3038, progress update 22: kit/CLOCK.json, kit/PROGRESS.md and two files of work/lead/, nothing else, MEASURED by the names of the diff). Nothing of the work changed; what it holds is in the block below.

@@ -7,7 +7,7 @@
 // line names in its own words are read from the plan's line again, and a time is so many steps of the probe.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { enemyCardNumber, settingNumber } from '../../../src/data/index';
 import { WAY_OUT_OUTCOMES as CONTRACT_OUTCOMES, hashState, makeFixture, placeFree, shapeBox, solidCapsule, solidsOf, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { AnyShape, BossFight, Fixture, Hazard, RiderModule, Shape, Solid, Vec } from '../../../src/sim/contract/index';
@@ -16,6 +16,10 @@ import { rider } from '../../../src/sim/rider/index';
 import { WAY_OUT_OUTCOMES, diskCounts, diskDistances, probeBearings, probeStepS, tellWayOut, wayOut, wayOutCounts } from '../../../src/sim/rider/way-out';
 import type { Laid } from '../../../src/sim/rider/way-out';
 import { ROOT, body, hazard } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const LINE = readFileSync(join(ROOT, 'game-plan', 'ENEMIES-behaviours.md'), 'utf8').split('\n').find((l) => l.startsWith('- **Keep a way out**'))!;
 const TWO = 1 + 1;

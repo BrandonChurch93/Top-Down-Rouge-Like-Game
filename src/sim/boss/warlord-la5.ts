@@ -31,7 +31,8 @@
 // one from each rail of the platform, locked on the beat's first tick, the Bolt line's time as the tell, the
 // throw, and the rest of `mammoth.crew_window_s` as the recovery; and the word that a hit from its flank or
 // its rump in that recovery rattles the platform (`hit`: the beat ends, the Mammoth stands open
-// `mammoth.platform_stagger_s`, at most once a loop, and the crew misses its next beat).
+// `mammoth.platform_stagger_s`, at most once a loop, and the crew misses its next beat: that beat's time
+// passes all the same, as a silent beat of another name with no line, no throw and no rattle window).
 // And the crew's places of the Warlord's cap (`riders`: l.132 "counted in the Warlord's cap of 6 helpers",
 // l.135 "2 on platform plus up to 4 on the ground"): a place a rail, kept out of what the role calls.
 // Its state: the joint it last answered, the two lines' ways (for the scene), the loop of its last stagger,
@@ -59,7 +60,16 @@ export const PLATFORM_CREW_KEY = 'warlord.la5';
 /** The name on the land card (l.131). */
 export const PLATFORM_CREW = 'Platform Crew';
 
+/**
+ * The name of the beat a silenced crew misses: the crew's timer runs with the crew silent. Not the card's
+ * name, so nothing keyed to the crew's beat (the throw's cue, the rattle window, a scene's crew) reads it.
+ */
+export const PLATFORM_CREW_SILENT = 'Platform Crew, silent';
+
 const LAND = 5;
+
+/** Whole thousandths in a second: a unit of time, not a number of the game (the clock's own, contract/ticks.ts). */
+const MS_PER_S = 1000;
 
 /** The Warlord's own words for W1 and W2 (warlord.ts, WarlordAttack): the crew's beat follows these. */
 const AFTER: readonly string[] = ['call', 'roar'];
@@ -111,7 +121,8 @@ export function platformCrew(): Signature<WarlordSeams> {
 
       /**
        * Sees (l.132), Happens (l.133, the throw), Loop (l.137): the crew's beat, once after each W1 and each
-       * W2, at the first joint the role asks at after it; a silenced crew misses that one beat.
+       * W2, at the first joint the role asks at after it; a silenced crew misses that one beat, whose time
+       * passes with the crew silent.
        * PICK (l.132 "leans over the timber rail" names no place): a Javelineer at each side of the
        * platform, on the rim of the Mammoth's body a quarter turn to either side of its facing.
        * PICK (l.132 "projects a ... Bolt line ... across a 240 deg forward-and-side arc" names no aim):
@@ -123,8 +134,16 @@ export function platformCrew(): Signature<WarlordSeams> {
        * The Mammoth does not turn in the beat (`face` null): the rider can ride round it.
        * THE LEAD'S PICK (work/lead/to-manager/mail-13.md, 1 (c), on the manager's ASK of BUILD-32 2 (c);
        * l.133 "miss their next crew beat", "at most once per loop"): the silence is not tied to the loop,
-       * so a rattle at a loop's last crew beat is missed at the next loop's first; and the missed beat's
-       * `mammoth.crew_window_s` does not pass: the role goes straight on to what the joint was to begin.
+       * so a rattle at a loop's last crew beat is missed at the next loop's first.
+       * HIS RULING (the manager, BUILD-37 7 (d), Dec 3, 2026, 10:45 PM MT; it overturns the second part of
+       * that pick): "the missed beat's 1.5 s passes, with the crew silent. The beat is a timer of its own
+       * (l.132, l.137), and what the rattle takes is the crew's part in it, not the beat (l.134 silencing
+       * the crew for the next beat). So in a silent beat: no Bolt line, no throw, no rattle window, and the
+       * loop keeps its length. A rider who earned the stagger is not paid with a faster loop."
+       * PICK (the ruling's "the loop keeps its length"; l.137 names the window, not the throw's tick): the
+       * silent beat is as long to the tick as a thrown one, so its strike is the one step the thrown beat's
+       * least strike takes (a beat that lays no hazard strikes for its `strikeS` alone, beat.ts): written
+       * as the whole thousandths of a second in a step, which the clock rounds up to one step (LR86).
        */
       beat(state, ctx, fight, body, joint) {
         if (!AFTER.includes(joint.last)) return null;
@@ -132,13 +151,27 @@ export function platformCrew(): Signature<WarlordSeams> {
         const served = `${joint.loop}:${joint.last}:${joint.nth}`;
         if (own.served === served) return null;
         own.served = served;
+        const boltTellS = ctx.data.number('mammoth.crew_bolt_tell_s');
+        const recoveryS = ctx.data.number('mammoth.crew_window_s') - boltTellS;
         if (own.silenced) {
           own.silenced = false;
-          return null;
+          own.lines = [];
+          return {
+            name: PLATFORM_CREW_SILENT,
+            marks: [],
+            clearOf: null,
+            tellS: boltTellS,
+            strikeS: Math.floor(MS_PER_S / ctx.data.stepHz) / MS_PER_S,
+            recoveryS,
+            openS: 0,
+            instead: false,
+            by: body.id,
+            face: null,
+            helpers: null,
+          };
         }
         const facing = warlordOwn(fight).aim;
         const half = rad(ctx.data.number('mammoth.crew_arc_deg')) / 2;
-        const boltTellS = ctx.data.number('mammoth.crew_bolt_tell_s');
         const boltLenL = ctx.data.number('mammoth.crew_bolt_len_L');
         const rider = state.rider.pos;
         const marks: { shape: Shape; class: 'Hit'; once: true }[] = [];
@@ -162,7 +195,7 @@ export function platformCrew(): Signature<WarlordSeams> {
           clearOf: null,
           tellS: boltTellS,
           strikeS: 0,
-          recoveryS: ctx.data.number('mammoth.crew_window_s') - boltTellS,
+          recoveryS,
           openS: 0,
           instead: false,
           by: body.id,
@@ -180,7 +213,7 @@ export function platformCrew(): Signature<WarlordSeams> {
       /**
        * Happens (l.133), Can do (l.134): a hit on its flank or its rump while the crew recovers rattles the
        * platform: the beat ends, the Mammoth stands open `mammoth.platform_stagger_s`, at most once a loop,
-       * and the crew misses its next beat.
+       * and the crew misses its next beat. A silent beat has no such window (its name is not the crew's).
        * PICK (the role's `hit` tells no place of the blow, WAITS): the blow comes from where the rider is.
        * PICK (l.133 "the Mammoth's flank or rump" names no angle): he is at its flank or its rump when he
        * is no further ahead of its middle, along its facing, than he is to its side: all of it but the

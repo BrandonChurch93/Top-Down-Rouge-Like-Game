@@ -11,6 +11,16 @@ import { webpEncoder } from '../../../pipeline/art/lib/webp.mjs';
 import { PACKS, holdSide, loadPack } from '../../../src/world/sheets/load';
 import type { PackJson } from '../../../src/world/sheets/pack';
 
+/**
+ * The time limit of every test of this file, a named number of its own (the lead's rule of
+ * Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack, a carried file or
+ * decodes pictures; none stands on vitest's own 5,000). It is a limit of the machine's
+ * time, not an expect of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+
+
 const TEST_PART = join(ROOT, 'pipeline/art/test-part');
 const WORK = join(ROOT, 'out/work/repeat-vitest');
 const format: 'webp' | 'png' = webpEncoder().ok ? 'webp' : 'png';
