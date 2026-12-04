@@ -2,6 +2,71 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 8:59 PM MT: B CLIP WHOLE a01dd675 (over B WALLS CLIP 129feddc): OWED O447, the cost of a call measured again; a clipped shape no wall can cut within his reach is read as with no key
+
+The order (the lead's mail of 8:26 PM MT, on OWED 40 9f12556b): "O552 and O553 first (the gate's M9 names them: solidToBe reads the word 'solid' as a string), then O447 (the way out for a knight who lies over a body that blocks), then O650 (the keg on the standard as a test in the repo)"; "If a row is done already ... say so in one line with its id".
+
+THE FOUR ROWS (my line to the lead of 8:28 PM MT; MEASURED by `git merge-base --is-ancestor` to origin/main 7a5b39ce and by the six files run on 129feddc: 6 files, 36 passed):
+- O553, done already: `solidToBe` reads `h.effect === 'solid'` by the contract's `HazardEffect` since B SOLID 2 2f70686f (src/sim/rider/way-out.ts); no string stand-in and no cast of the word in tests/sim/rider or tests/sim/field (`rg`, MEASURED). The row's first sentence is its state of 10:01 AM MT.
+- O552, done already: the ride with L1's ridge laid as 'solid' and raised is tests/sim/rider/ridge-ride.test.ts, 7729f78f, in main's tree.
+- O650, done already: the keg on the standard is tests/sim/field/keg-standard.test.ts, cd2b6a2a; the Caller's own staff in a ridden fight is tests/sim/field/keg-staff.test.ts, 7729f78f; both in main's tree.
+- O447: the knight over a body that blocks is B PRESSED bd908ca6, on main (tests/sim/rider/way-out-pressed.test.ts). Left of the row: "the cost of a call measured again". This entry.
+
+THE COST, MEASURED (8:30 to 8:35 PM MT; the scratch bench of /tmp/bench, not committed: node on a vite ssr bundle, second pass after a warm-up, ms a call, 0 / 12 solids of the level; the machine otherwise idle):
+| The asking | 129feddc | a01dd675 |
+|---|---|---|
+| he need not move (a far shape) | 0.0006 / 0.0023 | the same code |
+| a lane over him | 0.016 / 0.089 | the same code |
+| the named worst (no way out, a corridor 2 L wide, 1.5 s) | 0.34 / 0.47 | 0.37 / 0.48 |
+| 13 thin stripes 1.5 L apart, 1.5 s, no way out | 0.99 / 1.41 | 0.97 / 1.36 |
+| the same two with the Sand Ridges' cap of solids to be near him | 0.64 / 0.66; 1.29 / 1.48 | 0.54 / 0.67; 1.26 / 1.48 |
+| PRESSED (a giant half his body deep in him): a lane over him | 0.015 / 0.082 | 0.021 / 0.075 |
+| PRESSED: the corridor; the 13 stripes | 0.29 / 0.29; 0.86 / 0.70 | 0.27 / 0.28; 0.85 / 0.69 |
+| a disk of the state that floods his ground at 1.5 s, no key | 0.0015 / 0.0007 | 0.0019 / 0.0007 |
+| the same disk CLIPPED, no wall on the field | 0.32 / 0.92 | 0.0041 / 0.0015 |
+| the same disk clipped, with the 13 stripes laid, no wall | 2.20 / 2.21 | 0.011 / 0.0046 |
+| the same disk clipped, 4 walls 6 L from him (inside his reach of 1.5 s) | 1.01 / 1.77 | 1.03 / 1.81 |
+| the same with the 13 stripes, 4 walls: THE WORST MEASURED | 3.18 / 3.18 | 3.19 / 3.16 |
+| a clipped disk of 6 L that hurts at 1.5 s, 4 walls (no way out) | 1.00 / 1.79 | 0.99 / 1.77 |
+| the same disk, no key | 0.24 / 0.16 | 0.30 / 0.15 |
+What it says:
+- The pressed start (B PRESSED) costs nothing: the same or less than the knight who stands clear.
+- The walls' clip is what costs. A shape a wall may shorten sets no floor of the soonest disk and fells no bearing (`lost`), so a clipped shape that floods his ground has the whole probe ridden: 200 to 1,000 times the same shape with no key, and up to 3.2 ms a call in the hardest ground I made (the old worst was 1.5 ms).
+- BUILT for it (a01dd675, src/sim/rider/way-out.ts, 14 lines in `wayOut`): a clipped shape is taken whole, its `cut` dropped, where no wall can cut it at any place he can come to before the latest end. The proof in the code's comment: every place the probe asks of lies nearer to his start than `pace x (last - now)`; so the line from the centre to such a place stays within that width of the line from the centre to his start; where the contract's `firstHit` of a circle that wide (his body and pad added), swept from the centre to his start, meets no wall, no line is cut. And where the contract names the shape no centre (a capsule, a box): cut nowhere, whole. On a field with no wall, or with its walls farther than his ride, a clipped shape costs what one with no key costs.
+- NOT cut: with a wall inside his reach the cost stands (the two rows of 4 walls). A finer pruning, bearing by bearing, is not built: UNKNOWN whether a ride needs it; the numbers above are the worst I could make, not a ride's.
+
+WHAT MOVES IN AN ANSWER, MEASURED (a scratch measure outside the repo, /tmp/bench/same.ts: 20,000 random grounds of 0 to 4 walls, 0 to 3 pillars, 1 to 3 hazards (disk, ring, sector; 4 in 5 clipped; live or warned), each asked with the cut and with the cut switched off by a flag patched into a copy of the source for the bundle alone, the source put back and compared equal):
+- 19,988 answers the same; 12 differ, every one a ride for a ride (another place or another tick of the same kind of answer), none a way for none or none for a way. The cause is the probe's own squares (STATED by the code: a point `lost` holds no square, so another point may take it): the same difference a shape with no key has always had against a probe with no pruning.
+- In 5,959 of the grounds every clipped shape was taken whole: in all 5,959 the answer is the one the same ground gives with no key at all, to the bit. That is the rule as built: where no wall is within his reach, the key changes nothing.
+- 7,435 clipped shapes taken whole in the 20,000; answers with the cut: 13,664 none, 767 need not move, 5,569 a ride.
+
+THE TESTS (tests/sim/rider/walls-clip.test.ts, 19; 3 new). What a test can see of a cost: the probe that is not ridden asks the field for its solids once, one that rides out asks again. Red first, MEASURED before the code: 3 of 3 red ("expected 2 to be 1").
+- on a field with no wall, or with solids that are no walls: no way out, and the field is asked as often as with no key;
+- with a wall farther from him and from the line to the centre than he can ride before the latest end: the same;
+- the key on a shape the contract names no centre for, behind a wall: the same.
+That a wall within his reach still cuts is asked by the tests of B WALLS CLIP (the ride into the shadow; the pinned rides).
+The red controls, MEASURED (one change each, the file run, the sources put back and compared equal; red of 19): the 8 of B WALLS CLIP: 3, 1, 1, 4, 1, 2, 5, 1; and 4 new:
+| Control | Red |
+|---|---|
+| 9. the tube has no width (a wall counts only on the line to his start) | 1 |
+| 10. no clipped shape is taken whole | 3 |
+| 11. a shape with no centre is not taken whole | 1 |
+| 12. every clipped shape is taken whole | 2 |
+
+MEASURED:
+- `npx tsc --noEmit` on a01dd675: clean.
+- The focused set on a01dd675 (`npx vitest run tests/sim/rider tests/sim/field tests/sim/contract tests/sim/integration tests/engine-math.test.ts tests/no-clock.test.ts tests/data/addenda-settings.test.ts`): 85 files passed; 1,288 passed, 30 skipped.
+- The whole run on a scratch never pushed, 50528f50 (parents a01dd675 and main 7a5b39ce, the landed T35), 8:38 to 8:58 PM MT, `nice -n 15 npm test`: exit 0; 752 files passed; 11,326 passed, 0 failed, 1 expected fail, 52 skipped, 9 todo; 1,215 s. `nice -n 15 npm run build` there: exit 0. No whole run on a01dd675 alone.
+
+PICKS: 0 new (way-out.ts 9).
+
+STATED, the row's other limits, not builds without a ruling (my pick: leave all three until ruled): bodies and shots are taken as they stand at the asking; a door narrower than about a step may be missed (errs to "no way out"); the first travel of the probe does not ask the place he stands on (with the manager, the lead's mail of 6:12 PM MT).
+
+NOT DONE:
+- The whole `npm test` on the main that holds the landed t36: it waits for the lead's mail of the landing; the rev is handed in after it.
+- No ride (npm run bots): none ordered.
+- The screens' note of 8:21 PM MT (the top strip's kind; a rider that passes no kind parts from the page's ride from the level's last fight on; tests/sim/rider/camera.test.ts is among the files it names): read, nothing built; "nothing of yours is red" (STATED by G). No order names it.
+
 ## Dec 3, 2026, 6:45 PM MT: B WALLS CLIP e3bda5e9 (holds the contract's 90b093df, main fc03d98d, B BOX SWEPT): step 10 and the way out read `Hazard.clip`; the stand-in of waveDamageMult is deleted
 
 THIS BRANCH NOW HOLDS THE CONTRACT'S e7256452 (merge 95021128, on the lead's YES of 6:12 PM MT) AND ITS 90b093df, the sector's form (merge 7ae98199; the contract's branch tip read at 6:20 PM MT, by the same mail's "the reader takes a sector too ... the contract's agent gives the key that form"). The lead's condition stands and I read it of both: f38fff66 stays the sha for t36, and no rev of this branch is listed before the contract's own rev with those commits is on main or ahead of it in the same list. src/data/MANIFEST.json is not moved by me.
