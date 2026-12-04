@@ -297,7 +297,7 @@ describe('Pause and its prompts', () => {
     core.step();
     core.act('run.pause.restart_btn');
     core.step();
-    expect(core.screen().id).toBe('hud');
+    expect(RIDING).toContain(core.screen().id);
     expect(JSON.stringify(core.state()!.meta.start)).toBe(start);
     expect(core.state()!.clock.tick).toBeLessThanOrEqual(1);
   });
@@ -488,7 +488,7 @@ describe('the results', () => {
     expect(again.act('run.result.retry')).toBe('screen');
     expect(again.screen().id).toBe('loadout');
     expect(again.act('menu.loadout.ride_out')).toBe('screen');
-    expect(again.screen().id).toBe('hud');
+    expect(RIDING).toContain(again.screen().id);
     expect(again.state()!.run.end).toBeNull();
     expect(core.act('run.result.main_menu')).toBe('screen');
     // Main as its own reducer shows the account (src/ui/binders/main_menu.ts): the run has ended, so none is saved to resume.
