@@ -348,7 +348,10 @@ function letGo(state: State, ctx: Ctx, id: number, why: 'near' | 'hit' | 'blocke
   // rule hears of the death) has no `out` yet and is still in the list: its end is said here too. The
   // word goes with the bodies that marched until this call: a second call finds none and says nothing.
   const went = h ?? state.hazards.find((z) => z.own['hand'] === BRACKET && z.own['file'] === id && z.own['out'] === undefined);
-  if (went && one) sendBeat(ctx, went, one, 'end');
+  if (went && one) {
+    went.own['out'] = why;
+    sendBeat(ctx, went, one, 'end');
+  }
 }
 
 /**
@@ -366,10 +369,10 @@ function letGo(state: State, ctx: Ctx, id: number, why: 'near' | 'hit' | 'blocke
  * PICK (the bracket goes at the last member's grace, l.606, while the file may march on to its release,
  * l.608; the ruling says "or"): the 'end' is said at the first of the two; a file that marches on
  * unbracketed says no second word. To undo: send it from `letGo` alone and keep the id in the rule's note.
- * NOT SAID: the end of a bracket whose first body the frame takes off the field with no death (the far
- * removal: the rule hears of a death, LandRule.died, and of no removal). The rule lays a new bracket on
- * the next tick while a grace still runs, with its own tell and end; where none runs, the data's other
- * lines end the loop (sound-ends.json: the last body of the name gone, the run's end).
+ * A bracket that leaves the list with no end said (the frame takes its own body off the field with no
+ * death, the far removal: the rule hears of a death, LandRule.died, and of no removal; or another hand
+ * spent it) says it in `spent` below, on the tick it leaves. The rule lays a new bracket on the next tick
+ * while a grace still runs, with its own tell and end.
  */
 function sendBeat(ctx: Ctx, h: Hazard, member: Enemy, beat: 'tell' | 'end'): void {
   const s = h.shape;
@@ -515,6 +518,22 @@ function march(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
   return true;
 }
 
+/**
+ * A bracket leaves the list (LandRule.spent, the frame's: once for each, before the spent leave, whoever
+ * spent it). One whose end the rule said carries the rule's `out`; one that carries none was spent by
+ * another hand (the frame, with the body it was laid for, at a removal with no death) and its 'end' is
+ * said here, once (the lead's ruling of 4:05 PM MT above: "one pair a file"; l.606). The word names the
+ * body the bracket was laid for, still in the list on this tick, or else a body of its file.
+ * `out`: 'gone'.
+ */
+function spent(state: State, ctx: Ctx, _host: Host, h: Hazard): void {
+  if (h.own['hand'] !== BRACKET || h.own['out'] !== undefined) return;
+  const member = state.enemies.find((o) => o.id === h.ownerId) ?? state.enemies.find((o) => fileWord(o)?.id === h.own['file']);
+  if (!member) return;
+  h.own['out'] = 'gone';
+  sendBeat(ctx, h, member, 'end');
+}
+
 /** A body was killed: "when any member is hit" (l.608): its file is let go. */
 function died(state: State, ctx: Ctx, _host: Host, e: Enemy): void {
   if (!onLand(state, ctx)) return;
@@ -525,7 +544,7 @@ function died(state: State, ctx: Ctx, _host: Host, e: Enemy): void {
 /**
  * The rule as the module's list holds it (rules.ts): its name, and the calls it answers. `aim`: asked by
  * the Skirmisher's hand and the Charger's where a card takes its aim, before the land's place; `heading` is
- * the card that would begin. `tick`, `march`, `died`: the Acolytes' file. Each call is the frame's, placed
+ * the card that would begin. `tick`, `march`, `died`, `spent`: the Acolytes' file. Each call is the frame's, placed
  * by its owner.
  */
 export const formation: LandRule & { aim(state: State, ctx: Ctx, host: Host, e: Enemy, heading: string, plain: Vec): Vec | null } = {
@@ -534,4 +553,5 @@ export const formation: LandRule & { aim(state: State, ctx: Ctx, host: Host, e: 
   tick,
   march,
   died,
+  spent,
 };

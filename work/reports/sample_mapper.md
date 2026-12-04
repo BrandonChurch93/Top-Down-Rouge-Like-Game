@@ -6,6 +6,39 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 14, Dec 3, 2026, 9:56 PM MT: the end of a bracket that leaves with no end said (LandRule.spent)
+
+A NOT DONE of mine since rev 7, built on the frame's `LandRule.spent` (the enemies' agent's, O771; on main
+with t36). On rev 13 (597088c6) and a merge of origin/main 36e6bd11 (the landed t36) (7bae3e6e, 9:56 PM MT). Two files of mine moved:
+src/sim/enemies/formation.ts, tests/sim/enemies/formation.test.ts. No file of another owner.
+
+- `spent` (new, in the rule's list): a bracket that leaves the list and carries no `out` of the rule's (the
+  frame spent it with the body it was laid for at a removal with no death, the far removal; or another hand
+  spent it) says its 'end' on that tick, once, and is marked `out: 'gone'`. The word names the body the
+  bracket was laid for (still in the list on that tick), as the tell did (the lead's ruling of 4:05 PM MT:
+  "one pair a file"; ENEMIES-behaviours.md l.606). The bodies left march on; the rule lays a new bracket on
+  the next tick while a grace still runs, with its own tell and end.
+- `letGo`: the bracket the frame spent with a killed body now carries the release's word (`out`: 'hit')
+  when its end is said, so that `spent` says none again. One expect of my own test moved with it
+  ("says the end by a body that marched when the one the bracket was laid for is killed": `out` was
+  undefined, is 'hit'). `out` is read by my tests alone (MEASURED by search of src and tests).
+- Two tests, red first (MEASURED red before the mend, and red again with `spent` taken out of the rule's
+  list in my copy): "says the end of a bracket whose own body leaves the field with no death, on that tick,
+  and the file's next bracket says its own pair"; "says the end of a bracket another hand spent, on that
+  tick, its bodies marching on".
+
+### MEASURED (on this rev's tree)
+
+- Written in the next commit, which moves this file alone: the whole run is made on this commit's tree.
+
+### PICKS
+
+None new.
+
+### NOT DONE
+
+As rev 13, but for its line of the bracket's end, which is built here.
+
 ## LAND RULES 7-8 rev 13 (LORD 5-8), Dec 3, 2026, 8:50 PM MT: the four other rows of OWED 40 (O130, O215, O216, O504)
 
 By the lead's order of 8:26 PM MT ("then the rest, the smallest first"). On rev 12 (1155e974). One file of

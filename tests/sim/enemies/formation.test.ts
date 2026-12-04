@@ -1009,9 +1009,10 @@ describe('Geometric Formation: the Acolytes\' file', () => {
     const h = bracketOf(bed.state, 1)!;
     const head = all[0]!;
     enemies.kill(bed.state, bed.ctx, head.id, null);
-    // The frame spent the bracket with its body, before the rule heard of the death: no `out` is written.
+    // The frame spent the bracket with its body, before the rule heard of the death: the rule's word of
+    // the release is written on it as the end is said.
     expect(h.phase).toBe('spent');
-    expect(h.own['out']).toBeUndefined();
+    expect(h.own['out']).toBe('hit');
     for (const e of all) expect(marchingIn(e)).toBe(-1);
     bed.step(1);
     const said = words(bed);
@@ -1020,6 +1021,51 @@ describe('Geometric Formation: the Acolytes\' file', () => {
     expect(said[1]!.hazard).toBe(h.id);
     expect(said[1]!.body).toBe(head.body);
     expect(said[1]!.pos).toEqual(mid(h));
+  });
+
+  it('says the end of a bracket whose own body leaves the field with no death, on that tick, and the file\'s next bracket says its own pair (LandRule.spent; l.606)', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), east(bed), clearRow());
+    bed.step(2);
+    const h = bracketOf(bed.state, 1)!;
+    const head = all[0]!;
+    expect(h.ownerId).toBe(head.id);
+    // The far removal's way (index.ts, cleanUp): no death, so the rule hears of none (LandRule.died).
+    enemies.remove(bed.state, bed.ctx, head.id, 'silent');
+    expect(h.phase).toBe('spent');
+    expect(h.own['out']).toBeUndefined();
+    const at = bed.state.clock.tick;
+    enemies.cleanUp(bed.state, bed.ctx);
+    expect(bed.state.hazards).not.toContain(h);
+    expect(h.own['out']).toBe('gone');
+    // The bodies left march on (no release of l.608 has come), under a new bracket while a grace runs.
+    for (const e of all.slice(1)) expect(marchingIn(e)).toBe(1);
+    bed.step(1);
+    const said = words(bed);
+    expect(said.slice(0, 2).map((ev) => ev.beat)).toEqual(['tell', 'end']);
+    expect(said[1]).toEqual({ ...said[0]!, beat: 'end', pos: mid(h), tick: at });
+    expect(said[1]!.body).toBe(head.body);
+    const next = bracketOf(bed.state, 1)!;
+    expect(next.id).not.toBe(h.id);
+    bed.step(graceTicks(bed));
+    expect(spent(next)).toBe(true);
+    expect(words(bed).map((ev) => [ev.beat, ev.hazard])).toEqual([['tell', h.id], ['end', h.id], ['tell', next.id], ['end', next.id]]);
+  });
+
+  it('says the end of a bracket another hand spent, on that tick, its bodies marching on (LandRule.spent, O771)', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), east(bed), clearRow());
+    bed.step(2);
+    const h = bracketOf(bed.state, 1)!;
+    h.phase = 'spent';
+    const at = bed.state.clock.tick;
+    enemies.cleanUp(bed.state, bed.ctx);
+    expect(h.own['out']).toBe('gone');
+    for (const e of all) expect(marchingIn(e)).toBe(1);
+    bed.step(1);
+    const said = words(bed).filter((ev) => ev.hazard === h.id);
+    expect(said.map((ev) => ev.beat)).toEqual(['tell', 'end']);
+    expect(said[1]).toEqual({ ...said[0]!, beat: 'end', pos: mid(h), tick: at });
   });
 
   it('says one end for a file, however many of its bodies die on a tick (l.608)', () => {
