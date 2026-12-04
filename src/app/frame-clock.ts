@@ -21,6 +21,12 @@ export interface FrameClock {
    * the frame in seconds, or null where this picture steps nothing.
    */
   next(tMs: number, riding: boolean): number | null;
+  /**
+   * True where the picture last asked for is a land's first: the page draws it and waits until the card has
+   * drawn it (src/core/renderer.ts, `finish`), so the cost of the first drawing lies in this picture and not
+   * in one after it.
+   */
+  first(): boolean;
 }
 
 export function frameClock(): FrameClock {
@@ -28,14 +34,17 @@ export function frameClock(): FrameClock {
   let last: number | null = null;
   /** The land of this ride has been drawn once. */
   let drawn = false;
+  let first = false;
   return {
     next(tMs, riding) {
+      first = riding && !drawn;
       if (!riding) { drawn = false; last = null; return null; }
       // The land's first picture: drawn with no step, and the clock begins after it.
-      if (!drawn) { drawn = true; last = null; return null; }
+      if (first) { drawn = true; last = null; return null; }
       const frameS = last === null ? 0 : (tMs - last) / MS_PER_S;
       last = tMs;
       return frameS;
     },
+    first: () => first,
   };
 }

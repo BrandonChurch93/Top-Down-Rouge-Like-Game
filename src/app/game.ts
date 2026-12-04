@@ -560,6 +560,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       alpha = core.frame(frameS);
     } else pollPad();
     paint(alpha);
+    // The land's first picture is waited for until the card has drawn it: what the first drawing costs (the
+    // pictures laid on the card, the programs made) lies in this picture, before the ride's clock begins.
+    if (clock.first() && stage) finish(stage);
     raf = requestAnimationFrame(loop);
   }
 

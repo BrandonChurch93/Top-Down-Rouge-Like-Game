@@ -50,6 +50,12 @@ describe('the loop\'s clock', () => {
     expect([TICK_MS, TICK_MS + TICK_MS, LONG_MS + LONG_MS].map((t) => clock.next(t, false))).toEqual([null, null, null]);
   });
 
+  it('names the land\'s first picture, once a land: the page waits there until the card has drawn it', () => {
+    const clock = frameClock();
+    const firsts = [false, false, true, true, true, false, true, true].map((riding, n) => { clock.next(n * TICK_MS, riding); return clock.first(); });
+    expect(firsts).toEqual([false, false, true, false, false, false, true, false]);
+  });
+
   it('the frame after the land is entered takes long: no Pause is laid and no tick of the ride is lost', () => {
     const after = short(stepHz(), true);
     // The land enters (no step); it has answered; its first drawing takes long, or short; then the ride's own pictures.
