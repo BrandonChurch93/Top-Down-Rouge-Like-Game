@@ -1,5 +1,36 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, THE HOUNDMASTER'S CODE AND HIS STILL DRAWN BY THE GAME (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 11:41 AM MT of Dec 4 (1,989 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 11:24 AM MT: 10043d1b5461943200a0a9e3b0dfcceb023aa792 "TAKEN as working looks"; "ORDER OF WORK NOW, on your own branch: first the Houndmaster's code to a measured hand-in over this sha (red first, whole run alone; I merge it with the main the trial leaves, about 1:15 PM MT if green); then land 3's sheets; then land 2's game-drawn still."
+
+### What was made
+
+- `src/world/bodies/big/named.ts`: `namedEliteBody(part, prefixOf)`, the named elite's states (move, idle, arrival, tell, strike, recovery of each card, hit, death) that the Captain's file held alone; `captain.ts` now calls it and draws as before.
+- `src/world/bodies/big/houndmaster.ts`: `houndmasterBody`; the rules' form `summon` plays the clips `kennel-*`, the form `lash` the clips `lash-*`. `index.ts`: his line of `BODIES` (pack la1, form namedElite, `elitePainter`) and of `TOPS`. `keys.mjs`, `keys.json`, `tops.json`: his part (9 parts).
+- `tests/world/bodies/big/houndmaster.body.test.ts` (8 tests) and one line of `painter.test.ts`.
+- `src/world/bodies/big/dev/dev.ts`, `dev/still.mjs`: `--beside` takes a named elite held in a state of a card.
+- `assets-src/body-la1-houndmaster/level-proof.py` and its sheet under `proof/`: six Houndmasters drawn by the game beside the Ironclad Captain at one step of the committed replay la1-1-none-seed-0.
+
+### MEASURED
+
+- RED FIRST: `houndmaster.body.test.ts` on 10043d1b5461943200a0a9e3b0dfcceb023aa792 (11:25 AM MT): 1 file failed, "TypeError: houndmasterBody is not a function".
+- On 1aae5dc62b6a3c92869c1133b3fabb535be80e08: `npx tsc --noEmit -p .` no line; `npx vitest run tests/world/bodies/big`: 13 files passed, 217 tests passed, 15 skipped; `keys.mjs --check` and `tops.mjs --check` pass.
+- NO COMMITTED REPLAY HOLDS HIM: the three replays of `replays/` played in the rules alone hold the Captain, the Giant Boar and the Ogre and no body `enemy_la1_houndmaster`. So his still is the dev page's: his place beside the Captain is the page's, not the rules'; the painter, the pack, the sink, the floor and the size are the game's.
+- The still (wide window 1920x1080, step 6265, tick 6145, 80 px a L, packs made of assets-src/): in each of the six cells the still with him and the still without differ by more than 15 of 255 in 8,431, 10,954, 8,830, 9,140, 11,947 and 12,080 px; 1 px differs outside the cells (`proof/level-measures.json`).
+- THE EYE on the sheet: he stands whole on the floor at the Captain's size with the gold rim of an elite; three rings are seen in each of the six; where the Captain's cone and the crowd lie over him (stands, Kennel Call's tell) the collars are the part that stays plain.
+- The whole run of this tree: begins after this commit; its end goes in the mail.
+
+### NOT DONE
+
+- The regular Battering Rammer has no code line: main c4e49921194f085fe13acf34129f40f56903ac34 holds no column Heavy in `src/world/bodies/plan.ts` (STATED by the bodies' builder, 11:38 AM MT: handed in as agent/world-bodies 9bfc25a0b8563e7badf9988d5c33cc03637f40dd, "not on main until the lead takes it"). His part is ready for pack la1.
+- The Houndmaster is in no committed pack; the lash's lane under the painted thrown collars is unjudged at play (the rules place him in no ride).
+- Land 3's sheets, land 2's game-drawn still, the ring on the Captain's line (waits for the lead's word), O392.
+
 ## Dec 4, 2026, THE HOUNDMASTER'S FIRST KEYS, THE GIANT MARSH LEECH'S LOOK AGAIN (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 10:56 AM MT of Dec 4 (1,944 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call: `gpt_image_2_6_flare`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
