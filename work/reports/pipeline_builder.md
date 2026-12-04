@@ -2,6 +2,15 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 4, 2026, 2:38 AM MT: DV34's whole run over origin/trial/t38, green
+
+- MEASURED, the whole run: scratch 36c7566e4e9c44caf4c4c1799241dac4ac56fff2, never pushed and never handed in = origin/trial/t38 aeaaa6a4cc4fa9bafb5ac09426ac0d6d249e050d + DV34's tip 3cfd1f4da60cbc756e6e218c31935a29edf1cbbd (a clean merge; src/world/bodies/plan.ts is the blob of a8312ce7). 2:14:23 to 2:38:12 AM MT, niced, ALONE: no other run, build or test on the machine; two mails and one note were written beside it.
+  - npm test exit 0: 865 files of 865 passed; 12,867 tests passed, 0 failed, 6 expected fail, 52 skipped, 9 todo; 1,384.75 s.
+  - tsc 0; build 0; hostcheck PASS; data:check 0; plan-values 0; touch-wordings 0.
+- DV34's tip 3cfd1f4d holds, over the block below: the setting of addendum 018 (76fe504b) and the named time limits of every test of tests/data (40bde418, 42d972b5); data set `95cd29a31726180214ca9b3ad8ceccad6830ac30d4180036282e703db3fbeea3`. By itself (it holds main f7132890, without t38): quick list 60 files, 543 passed, 1 skipped, 0 failed; tsc 2 errors, the two of src/world/bodies/plan.ts (a8312ce7 mends them and is first in t38's list).
+- The hand-in is owed at t38's landing mail (the lead's wait rule of 1:53 AM MT): merge the landed main, the quick list and tsc on the merge, the full sha with both counts.
+- BUILT, local and not pushed (for t39; one data move an hour, DV34 moved it at 1:53 AM MT): the sound maker's two lines of SOUND 21 (B171 at the tell of Sun-Mirror Flank, the mapper's O868; B093 keyed by the cue, O881) and `enemy_turn_hold_s` with `pickNumber`. Its block is written when it is pushed.
+
 ## Dec 4, 2026, 1:52 AM MT: t38's hand-in of DV31, DV32 and DV33 over the landed main 43ae4af6; DV34, the setting of addendum 018
 
 ### The hand-in for t38 (mailed 1:27 AM MT; the whole run's count 1:50 AM MT)
