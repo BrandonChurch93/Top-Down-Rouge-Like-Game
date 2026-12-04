@@ -19,7 +19,7 @@ import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { bannerAuraOwn, emptyTheBanner, EMBER_RIFT, EMPTY_THE_BANNER_KEY } from '../../../src/sim/boss/warlord-la6';
 import { at, NEAR, rideTo, tick } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { landFixture, named, turns, unnamed, withStandIns } from './signs-b-helpers';
+import { cueAsks, landFixture, named, saidAt, turns, unnamed, withStandIns } from './signs-b-helpers';
 
 type F = RoleFixture<WarlordKit>;
 
@@ -519,5 +519,66 @@ describe('Empty the Banner, the numbers the card writes with no name (LA6 l.132,
     for (const name of ['marshal.rift_tell_s', 'marshal.rift_life_s', 'marshal.aura_radius_L', 'marshal.isolate_s', 'marshal.isolate_open_s']) {
       expect(unnamed(name)).toBe(false);
     }
+  });
+});
+
+describe('Empty the Banner, its sounds (game-plan/sound/cues.tsv, B263 and B264)', () => {
+  it('the data asks for both cues by a moment of the Marshal, and of the Dread Marshal', () => {
+    for (const strong of [false, true]) {
+      const f = marshal(strong);
+      expect(cueAsks(f, 'B263', 'bossBeat', 'B263')).toBe(true);
+      expect(cueAsks(f, 'B264', 'bossBeat', 'B264')).toBe(true);
+    }
+  });
+
+  it('B263, the rift flame: said on the tick the rifts of a call go live, once for them all, and not while they fill or burn', () => {
+    const f = marshal();
+    called(f);
+    const laid = rifts(f);
+    expect(laid.length).toBeGreaterThan(1);
+    const all = guards(f).length;
+    run(f, all, () => f.state.clock.tick === laid[0]!.liveAt - 1, 'the last tick of the fill');
+    expect(saidAt(f, 'B263')).toEqual([]);
+    step(f, all);
+    expect(saidAt(f, 'B263')).toEqual([laid[0]!.liveAt]);
+    // The cue is as long as the burn (marshal.rift_life_s): nothing more of it while these rifts burn.
+    run(f, all, () => f.state.clock.tick === laid[0]!.endAt, 'the burn ends');
+    expect(saidAt(f, 'B263')).toEqual([laid[0]!.liveAt]);
+  });
+
+  it('B263 is said again for the rifts of the next call, and never by a role with no signature', () => {
+    const f = marshal();
+    called(f);
+    const first = rifts(f)[0]!.liveAt;
+    const all = () => guards(f).length;
+    run(f, all(), () => rifts(f).some((h) => h.liveAt > first), 'the next call\'s rifts are laid');
+    const second = rifts(f).find((h) => h.liveAt > first)!.liveAt;
+    run(f, all(), () => f.state.clock.tick === second, 'they go live');
+    expect(saidAt(f, 'B263')).toEqual([first, second]);
+    const p = plain();
+    run(p, 0, () => own(p).loop >= 1, 'a whole loop');
+    expect(saidAt(p, 'B263')).toEqual([]);
+    expect(saidAt(p, 'B264')).toEqual([]);
+  });
+
+  it('B264, the banner snuffed: said on the tick the banner goes out, once, and not through the kneel', () => {
+    const f = marshal();
+    called(f);
+    step(f, guards(f).length);
+    for (let k = 1; k < isolate(f); k++) step(f, 0);
+    expect(saidAt(f, 'B264')).toEqual([]);
+    step(f, 0);
+    expect(own(f).phase).toBe('beat');
+    const out = f.state.clock.tick;
+    expect(saidAt(f, 'B264')).toEqual([out]);
+    run(f, 0, () => !f.fight.open, 'the kneel ends');
+    expect(saidAt(f, 'B264')).toEqual([out]);
+  });
+
+  it('B264 is not said while a guard stands in the aura, however long', () => {
+    const f = marshal();
+    called(f);
+    for (let k = 0; k < isolate(f) + isolate(f); k++) step(f, guards(f).length);
+    expect(saidAt(f, 'B264')).toEqual([]);
   });
 });
