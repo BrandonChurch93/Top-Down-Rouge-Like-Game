@@ -28,6 +28,10 @@ mail is why a trial's branch lies in agent/sound this once.
   finds nothing); its first failure is at its l.202, `levelFactsOf(TOLD_LEVEL, data).lord` false. UNKNOWN by
   my own run: that it is red on 0592589f without my commit (I ran no whole run on the bare head; the lead's
   count is the same 5 of 17).
+- 7c0aa425: the merge of main 204ce03a over it (BUILD-53 to 57, addenda 024 and 025, update 25: 28 files of
+  kit/ and work/, none the game loads; MEASURED by `git diff --name-only c4e49921 origin/main`). MEASURED on
+  it, alone, 12:36 to 12:37 PM MT: tsc exit 0; `node tools/plan-values.mjs --check` exit 0; the quick list
+  15 files, 126 passed, 0 failed. No whole run on it.
 - PICKS: none new (33 stand).
 - NOT DONE: when the lead names the mended head, one more merge, tsc and the quick list alone; a second whole
   run only if the mend touches a file under src/.
