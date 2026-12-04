@@ -122,6 +122,9 @@ interface Going { id: number; born: number; end: number; x: number; y: number; d
 /** The rules' view at a tick, as the model keeps it. */
 interface ViewAt { tick: number; x: number; y: number; w: number; h: number; zoom: number }
 
+/** Nobody (cuedBodies with the cues off). */
+const NO_BODIES: readonly number[] = Object.freeze([]);
+
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 const clamp01 = (t: number): number => (t < 0 ? 0 : t > 1 ? 1 : t);
 
@@ -231,6 +234,8 @@ export class SceneModel {
    * and the rules' rectangle of the tick before it. `zoomStood`: the zoom did not change at the last tick.
    */
   private reduceMotion = false;
+  /** The player's Guide arrows (setGuideArrows). */
+  private guideArrows = true;
   private cutAt = -1;
   private readonly cutFrom: Camera = { x: 0, y: 0, w: 0, h: 0 };
   private zoomStood = true;
@@ -300,7 +305,7 @@ export class SceneModel {
    * (src/contracts/level-scene.ts, LevelScene.cuedBodies).
    */
   cuedBodies(): readonly number[] {
-    return this.cued;
+    return this.guideArrows ? this.cued : NO_BODIES;
   }
 
   /** Forget everything of a run. */
@@ -355,6 +360,17 @@ export class SceneModel {
    */
   setReduceMotion(on: boolean): void {
     this.reduceMotion = on;
+  }
+
+  /**
+   * The player's Guide arrows, on or off (the manager's BUILD-37, point 3 (f), as the lead mailed it on Dec 3,
+   * 2026, 10:48 PM MT: the gold cues of an elite going off and coming on "are the plan's elite edge arrows and
+   * go with Guide arrows off"; game-plan/GAME-PLAN-exact-rules.md l.236, J30, "The chest and elite arrows
+   * disappear"; game-plan/GAME-PLAN-settings.md l.188). On until it is called; off, neither cue is listed and
+   * cuedBodies() names nobody. It is the player's word and stands through reset().
+   */
+  setGuideArrows(on: boolean): void {
+    this.guideArrows = on;
   }
 
   /**
@@ -1521,6 +1537,8 @@ export class SceneModel {
     // bodies, the knight, the shots and the weapons' shapes, under the marks that began in play and the
     // numbers; in the order the elites were taken off.
     for (const g of this.goingShown) {
+      // None with the player's Guide arrows off (setGuideArrows): his body goes off as before.
+      if (!this.guideArrows) break;
       const it = this.item('ring', g.id, lerp(g.px, g.x, a), lerp(g.py, g.y, a), g.radius);
       it.look = RING_GOING;
       it.form = g.form;
@@ -1548,7 +1566,7 @@ export class SceneModel {
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
       // Listed where the tick said so (tick(), cuedBodies), and nowhere else.
-      if (!c.listed) continue;
+      if (!c.listed || !this.guideArrows) continue;
       // Counted from the tick the scene took for it (tick(), the PICK of the cue's time); for a state the
       // scene was not ticked with since the rules had him on screen, from the rules' tick.
       const from = c.shown >= 0 ? c.shown : c.hid ? -1 : e.onScreenTick;

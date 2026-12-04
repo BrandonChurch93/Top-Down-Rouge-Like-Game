@@ -224,6 +224,14 @@ export class LevelView implements LevelScene {
     this.model.setReduceMotion(on);
   }
 
+  /**
+   * The player's Guide arrows, on or off (model.ts, setGuideArrows): off, the scene lists no gold cue of an
+   * elite going off or coming on. On until it is called.
+   */
+  setGuideArrows(on: boolean): void {
+    this.model.setGuideArrows(on);
+  }
+
   /** The shake of the last picture: its most move in L, and what it moved and rolled the picture by. */
   shake(): { x: number; y: number; roll: number; amplitudeL: number } {
     return { ...this.model.shake };
