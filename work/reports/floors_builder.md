@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 9:36 AM MT, Dec 4: GATES 1, THE HAND-IN (the lead's answer of 9:13 AM MT to the two sheets: the lower gate YES as on the eighth sheet, the side gates YES by script as built); no take
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE WHOLE RUN, ALONE (nothing beside it on my machine but the waiting; 9:08:11 to 9:35:13 AM MT; logs under out/work/floors/runs/gates-bf84c48f.*), on bf84c48ffe9f096e14ccb382c81ce79ac94c49a1, which holds main 5a9039bf100bd8ffb7dadcd70078bfbf69cc238c. MEASURED: npm test 882 files, 880 passed, 2 failed; 13,305 tests, 13,234 passed, 2 failed, 6 expected fail, 51 skipped, 12 todo; 1602.40 s. npm run build exit 0. tsc 0 lines (before the run, on the same tree).
+- THE TWO REDS, said plainly, the same two as on WALLS 5: `tests/world/floors/walls.test.ts` R80 (the scene's walls carry no legal ground without the scene's fill; green on the scratch union that holds it) and `tests/world/sheets/held.test.ts` (until the sheets' builder packs). No other red.
+- This commit holds this block alone; no other file changed after the run.
+- BY THE LEAD, 9:13 AM MT: for my next pass by script, not in this hand-in: the lower gate's sill mossier than the walk beside it, and the dark upright line across the walk at each end of the bay. The side gates go to Brandon's eye with the six faults named; no take unless he faults them. The pack: WORLD 22 by the sheets' builder after this hand-in (the pieces that hold new pixels: run_left_1, run_left_2, run_right_1, run_right_2, run_low_1, run_low_2; the frames' names unchanged). NEXT: the Bridge (levels 5 and 8), one take of its look to the lead before any cut, beside a still of what the game lays there today, and one line whether land 1 lists a plainWall.
+- NOT DONE: the Bridge's still of today and its look; the lower gate's next pass (the two faults above); O427 (after R93).
+
 ## 9:08 AM MT, Dec 4: THE SIDE WALLS' GATES (O1121) AND THE LOWER GATE IN THE WALL'S OUTER FACE, both by script, each with its sheet (the lead's mails of 7:36 and 8:47 AM MT); no take
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. (The line of Dec 3 on what may ship is withdrawn by the lead's mail of 8:47 AM MT; no sheet already made is made again for it.)
