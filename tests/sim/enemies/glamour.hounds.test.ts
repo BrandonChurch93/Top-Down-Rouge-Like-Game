@@ -12,8 +12,10 @@
 // boss bears it (src/sim/boss/index.ts, the helpers' birth); the fight is the contract's (State.boss), its
 // card the level's row's name. Played in the real module; every number is read from the data.
 import { describe, expect, it, vi } from 'vitest';
-import type { BossFight, Enemy, Hazard, Vec } from '../../../src/sim/contract/index';
+import { makeFixture } from '../../../src/sim/contract/index';
+import type { BossFight, Enemy, Fixture, Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
 import { levels } from '../../../src/data/index';
+import { boss } from '../../../src/sim/boss/index';
 import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
 import { COPY, GLAMOUR_CARRIERS, copyOf, copyOffset, formed, glamourMeasures, glamourStage, lessonCap } from '../../../src/sim/enemies/glamour';
 import { ruleCap } from '../../../src/sim/enemies/landrule';
@@ -306,5 +308,55 @@ describe('Fae Glamour on the Hob Horse-Thief\'s hounds: the caps, the step and t
     enemies.remove(bed.state, bed.ctx, e.id, 'withdrawn');
     expect(h.phase).toBe('spent');
     expect(standing(bed)).toHaveLength(0);
+  });
+});
+
+/**
+ * The real fight: the boss module and the enemies' module together on a level of the land that holds the
+ * Horse-Thief, the other modules the contract's stubs (the knight stands and nothing hurts him). A tick is
+ * the two modules' steps in the loop's order (src/sim/loop/sim.ts: the enemies' move, the boss's, then the
+ * enemies' clean-up). It proves what the rule reads of a real fight: the card's name in State.boss and the
+ * form and the body of a hound as the boss bears it.
+ */
+function realFight(): { f: Fixture; level: LevelId; index: number } {
+  for (const lv of landOf(LAND).levels) {
+    const level = `${LAND}.${lv.level}` as LevelId;
+    const f = makeFixture({ modules: { boss, enemies }, start: { level } });
+    const index = f.data.level(level).fights.findIndex((x) => x.card === THIEF);
+    if (index >= 0) return { f, level, index };
+  }
+  throw new Error(`no level of ${LAND} holds ${THIEF}`);
+}
+
+function realTick(f: Fixture): void {
+  f.state.clock.tick += 1;
+  enemies.move(f.state, f.ctx);
+  boss.move(f.state, f.ctx);
+  enemies.cleanUp(f.state, f.ctx);
+  f.ctx.takeEvents();
+}
+
+describe('Fae Glamour on the Hob Horse-Thief\'s hounds: in the real fight', () => {
+  it('the hounds the Horse-Thief lets loose are helpers of the Gloam Hound\'s body, and each shows a copy in the fight (l.199)', () => {
+    const { f, index } = realFight();
+    expect(f.state.meta.level.land).toBe(landNumber(LAND));
+    f.state.due.bossWarning = index;
+    boss.warning(f.state, f.ctx);
+    expect(f.state.boss?.card).toBe(THIEF);
+    const limit = f.ctx.ticks(f.data.number('level_length_s'));
+    const withCopy = new Set<number>();
+    const born = new Set<number>();
+    for (let i = 0; i < limit && (born.size === 0 || withCopy.size < born.size) && f.state.boss !== null; i++) {
+      realTick(f);
+      for (const e of f.state.enemies) {
+        if (e.form !== 'helper' || e.gone) continue;
+        born.add(e.id);
+        expect(e.owner).toBe('enemies');
+        expect(e.body).toBe(bodyId(f.data, LAND, HOUND));
+        if (copyOf(f.state, e) !== undefined) withCopy.add(e.id);
+      }
+    }
+    expect(born.size).toBeGreaterThan(0);
+    expect([...withCopy].sort()).toEqual([...born].sort());
   });
 });
