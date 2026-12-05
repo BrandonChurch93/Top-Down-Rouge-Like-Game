@@ -754,6 +754,67 @@ try {
       await w.context.close();
     }
   }
+  // THE SLOWED MARK AND THE SPARK ON A BIG BODY, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the lead's rulings of Dec 5, 2026, 6:39 AM and
+  // 2:58 AM MT; dev.ts, bigNow, slowHere, sparkHere). --slowed scan:600,36000,30 says the ticks at which a living big body stands in the window
+  // (and its act); --slowed 18300[,..] makes the stills of each tick on the big body nearest the knight: bare; the slowed mark as built, as paint
+  // alone and at his heels; then ONE stand-in guarded hit (--sparkhit plain: a plain hit) as this main shows it and as on a big body.
+  if (typeof a.slowed === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    if (a.slowed.startsWith('scan:')) {
+      const [from, to, step] = a.slowed.slice(5).split(',').map(Number);
+      const w = await open(names[0]);
+      const found = [];
+      let last = { end: 'reached', tick: from };
+      for (let t = from; t <= to && last.end === 'reached'; t += step) {
+        const got = await w.page.evaluate(([x]) => { const g = window.effectsDev.rideToTick(x); return { g, n: window.effectsDev.bigNow() }; }, [t]);
+        last = got.g;
+        if (got.n.big.length) found.push(got.n);
+      }
+      writeFileSync(`${OUT}/slowed-scan-${names[0]}.json`, JSON.stringify({ window: names[0], seed, level: typeof a.level === 'string' ? a.level : null, from, to: last.tick, step, end: last.end, found }));
+      console.log(`effects still: ${names[0]}: ridden to ${last.tick} (${last.end}); a big body in the window at ${found.length} of the readings; first ${found.slice(0, 16).map((f) => `${f.tick}:${f.big[0].form}:${f.big[0].state || '-'}:${f.big[0].share}:${f.big[0].dL}`).join(' ')}`);
+      await w.context.close();
+    } else {
+      const ticks = a.slowed.split(',').map(Number).sort((x, y) => x - y);
+      const by = 'the dev page: the living big body nearest the knight shown as slowed in a copy of the state (dev.ts, slowHere) and one stand-in hit handed to the scene (sparkHere); not of a ride, nothing of it in the game';
+      for (const name of names) {
+        const w = await open(name);
+        await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+        const facts = [];
+        for (const t of ticks) {
+          const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+          if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+          const now = await w.page.evaluate(() => window.effectsDev.bigNow());
+          if (!now.big.length) { failed = true; console.error(`effects still: ${name}: tick ${t}: no living big body stands in the window`); continue; }
+          const body = now.big[0];
+          const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by, body, marksOfHis: now.marks };
+          const shoot = async (what, more) => {
+            const shot = await w.page.evaluate(() => { const counts = window.effectsDev.show(1); return { url: window.effectsDev.png(1), unpainted: counts.unpainted, shapes: window.effectsDev.shapesListed(), bodies: window.effectsDev.bodies(), knight: window.effectsDev.riderNow() }; });
+            const file = save(`slowed-${name}-t${t}-${what}.png`, shot.url);
+            facts.push({ ...base, file, what, ...more, unpainted: shot.unpainted, shapes: shot.shapes, seen: shot.bodies.find((b) => b.id === body.id) ?? null, knight: shot.knight });
+            console.log(`effects still: ${file}  ${body.form} ${body.body} ${body.state || 'at rest'} ${body.share}`);
+          };
+          await w.page.evaluate(() => window.effectsDev.slowHere([]));
+          await shoot('bare', {});
+          // --bareonly: the bare still alone, to find the floors (the sheet's script reads the floor round the body)
+          if (a.bareonly) continue;
+          for (const look of ['built', 'paint', 'heels', 'heelslit']) {
+            await w.page.evaluate(([id, l]) => window.effectsDev.slowHere([id], l), [body.id, look]);
+            await shoot(look, { look });
+          }
+          await w.page.evaluate(() => window.effectsDev.slowHere([]));
+          const guarded = a.sparkhit !== 'plain';
+          const laid = await w.page.evaluate(([id, g]) => window.effectsDev.sparkHere(id, g), [body.id, guarded]);
+          for (const [what, as] of [['spark-bare', 'none'], ['spark-before', 'main'], ['spark-after', 'big']]) {
+            await w.page.evaluate(([x]) => window.effectsDev.sparkAs(x), [as]);
+            await shoot(what, { spark: laid, guarded });
+          }
+          await w.page.evaluate(() => window.effectsDev.sparkHere(0, false));
+        }
+        writeFileSync(`${OUT}/slowed-${name}.json`, JSON.stringify(facts));
+        await w.context.close();
+      }
+    }
+  } else
   // THE CROSSBOWMAN'S QUARREL IN FLIGHT AND HIS SIGHT'S GLINT, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the lead's order of Dec 5, 2026,
   // 2:20 AM MT; dev.ts, quarrelsHere; dev/quarrel.ts). --points <release.json of the knight's painter> names the bow's front end and the sight.
   // --quarrel scan:600,18000,30 says the ticks at which a living regular Crossbowman stands in the window (and his act);

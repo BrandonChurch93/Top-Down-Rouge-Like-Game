@@ -73,6 +73,13 @@ export const LOOK = {
    */
   bigMid: 1,
   bigSide: 0.6,
+  /**
+   * PICK B4 (seen on the still of Dec 5, 2026, upright phone, a blow from below him: the glint sat between his
+   * knees): the side step counts in full across the picture and by this share up and down it, since he stands UP
+   * from his ground point and a blow from the near side meets his front, not his feet. So the spark stays on his
+   * trunk: between (bigMid - bigSide * bigSideUp) and (bigMid + bigSide * bigSideUp) of his radius above the ground.
+   */
+  bigSideUp: 0.5,
   /** The second, smaller spray to the other side (FX4-3_m1: two and three arcs a body). */
   secondSpray: 0.7,
   /** The heart of a death's flash is gone by this share of the death (FX4-2_m1 has it, _m2 has none). */
@@ -173,7 +180,7 @@ export function sparkAt(item: WorldItem, unitL: number): { x: number; y: number;
   const r = item.size2;
   if (!BIG_FORMS.has(item.form) || !(r > 0)) return { x: item.x, y: item.y - unitL * LOOK.hitLift, big: false };
   const [ux, uy] = wayOf(item);
-  return { x: item.x - ux * r * LOOK.bigSide, y: item.y - uy * r * LOOK.bigSide - r * LOOK.bigMid, big: true };
+  return { x: item.x - ux * r * LOOK.bigSide, y: item.y - uy * r * LOOK.bigSide * LOOK.bigSideUp - r * LOOK.bigMid, big: true };
 }
 /** A blow this near to straight up or down the screen names no side: the body's id says it. */
 const NO_SIDE = 1e-6;
@@ -277,7 +284,10 @@ export function guardSpark(book: FrameBook, settings: SettingsOf, unitL: number)
     const k = LOOK.guardScale * mix(LOOK.guardGrow, thrown(t));
     const { x, y, big } = sparkAt(item, unitL);
     const flip = shareOf(item.id, 1) < 0.5;
-    const first = 1 - clamp01(t / LOOK.fadeFrom);
+    // PICK B3 (seen on the still of a giant's tell, Dec 5, 2026: a third of its life in, the glint alone was all but
+    // gone): on a big body no ring takes the glint's place, so the glint fades over the spark's WHOLE life; on a
+    // regular it is out at `fadeFrom`, where the ring is at its strongest.
+    const first = big ? 1 - t : 1 - clamp01(t / LOOK.fadeFrom);
     heart(sink, book, 'guard-1', x, y, k, flip, 0, first * bright);
     // the broken ring lies round a regular's body; round a big body's feet it read as a dome: the glint alone (LOOK.bigMid)
     if (big) return;

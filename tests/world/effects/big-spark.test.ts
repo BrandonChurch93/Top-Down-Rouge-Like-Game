@@ -31,7 +31,7 @@ function lay(painter: ReturnType<typeof hitSpark>, it0: WorldItem): Laid[] {
 const short = (l: Laid[]): string[] => l.map((x) => x.frame.startsWith(`${PART}/`) ? x.frame.slice(PART.length + 1) : x.frame);
 const BIG = [...BIG_FORMS];
 /** Where the ruling puts it: the body's mid height, on the side the blow came from. */
-const WANT = { x: AT.x - Math.cos(WAY) * BIG_R * LOOK.bigSide, y: AT.y - Math.sin(WAY) * BIG_R * LOOK.bigSide - BIG_R * LOOK.bigMid };
+const WANT = { x: AT.x - Math.cos(WAY) * BIG_R * LOOK.bigSide, y: AT.y - Math.sin(WAY) * BIG_R * LOOK.bigSide * LOOK.bigSideUp - BIG_R * LOOK.bigMid };
 
 describe('where a spark stands', () => {
   it('names the big forms: a giant, a boss or lord, a part of one, and no other', () => {
@@ -67,21 +67,58 @@ describe('where a spark stands', () => {
 });
 
 describe('the three sparks on a big body', () => {
+  it('stays on his trunk whatever side the blow came from: the side step counts in full across and by a share up and down (RED before the cure: at his knee for a blow from the near side)', () => {
+    // seen on the still of Dec 5, 2026 (upright phone, a blow from below him): the glint sat between his knees
+    expect(LOOK.bigSideUp).toBeGreaterThan(0);
+    expect(LOOK.bigSideUp).toBeLessThan(1);
+    const low = AT.y - BIG_R * (LOOK.bigMid - LOOK.bigSide * LOOK.bigSideUp), high = AT.y - BIG_R * (LOOK.bigMid + LOOK.bigSide * LOOK.bigSideUp);
+    for (let i = 0; i < 16; i++) {
+      const way = (i / 16) * Math.PI * 2;
+      const at = sparkAt({ ...item({ form: 'giant', size2: BIG_R }), angle: way }, UNIT);
+      expect(at.y).toBeLessThanOrEqual(low + 1e-9);
+      expect(at.y).toBeGreaterThanOrEqual(high - 1e-9);
+      expect(at.x).toBeCloseTo(AT.x - Math.cos(way) * BIG_R * LOOK.bigSide, 12);
+    }
+    // never lower than half his mid height
+    expect(low).toBeLessThanOrEqual(AT.y - BIG_R * LOOK.bigMid / 2);
+  });
   it('a guarded hit lays the glint alone, no ring, at that place, its size kept (RED before the build: glint and ring at his feet)', () => {
     for (const t of [0, 0.1, 0.3, 0.6, 0.9]) {
       const small = lay(guardSpark(every, on, UNIT), item({ t }));
       const big = lay(guardSpark(every, on, UNIT), item({ t, form: 'giant', size2: BIG_R }));
       expect(short(big).filter((n) => n === 'guard-2')).toEqual([]);
       const glints = big.filter((l) => l.frame.endsWith('/guard-1')), was = small.filter((l) => l.frame.endsWith('/guard-1'));
-      expect(glints.length).toBe(was.length);
-      for (let i = 0; i < glints.length; i++) {
+      // one glint while the spark lives; a regular's is out where its ring takes over (PICK B3, the test below)
+      expect(glints.length).toBe(1);
+      for (let i = 0; i < was.length; i++) {
         expect(glints[i]!.x).toBeCloseTo(WANT.x, 12);
         expect(glints[i]!.y).toBeCloseTo(WANT.y, 12);
-        expect([glints[i]!.sx, glints[i]!.sy, glints[i]!.alpha]).toEqual([was[i]!.sx, was[i]!.sy, was[i]!.alpha]);
+        expect([glints[i]!.sx, glints[i]!.sy]).toEqual([was[i]!.sx, was[i]!.sy]);
+        // as strong as a regular's at the hit, and never fainter after it (PICK B3, the test below)
+        expect(glints[i]!.alpha).toBeGreaterThanOrEqual(was[i]!.alpha);
+        if (t === 0) expect(glints[i]!.alpha).toBe(was[i]!.alpha);
       }
     }
     // the glint is laid at all
     expect(short(lay(guardSpark(every, on, UNIT), item({ t: 0, form: 'boss', size2: BIG_R })))).toContain('guard-1');
+  });
+  it('the glint of a big body lasts the spark\'s whole life, since no ring takes its place (RED before the cure: gone at the share the ring takes over)', () => {
+    // seen on the still of Dec 5, 2026 (a giant\'s tell at 300 percent): a third of its life in, the glint alone was all but gone
+    const paint = guardSpark(every, on, UNIT);
+    for (const t of [LOOK.fadeFrom, (LOOK.fadeFrom + 1) / 2]) {
+      const big = lay(paint, item({ look: 'guard', form: 'giant', size2: BIG_R, t }));
+      expect(short(big)).toEqual(['guard-1']);
+      expect(big[0]!.alpha).toBeGreaterThan(0);
+      // on a regular the glint is out by then and the ring is what shows
+      const regular = lay(paint, item({ look: 'guard', form: 'regular', size2: UNIT, t }));
+      expect(regular.find((l) => l.frame.endsWith('guard-1'))?.alpha ?? 0).toBe(0);
+      expect(short(regular)).toContain('guard-2');
+    }
+    // it fades all the way: fainter with every share, nothing at the end
+    const at = (t: number): number => lay(paint, item({ look: 'guard', form: 'giant', size2: BIG_R, t }))[0]?.alpha ?? 0;
+    expect(at(0)).toBe(1);
+    expect(at(0.5)).toBeLessThan(at(0.25));
+    expect(at(1)).toBe(0);
   });
   it('the ring stays on a regular body, as painted and approved', () => {
     const names = short(lay(guardSpark(every, on, UNIT), item({ t: 0.6, form: 'regular', size2: 0.2 })));

@@ -40,7 +40,7 @@ import { PAINTED, bodyLines } from '../../bodies/index';
 import { momentOf, regularBody, regularPainter } from '../../bodies/regular';
 import { bodyBoxOf, deathPainter, pennantFacts, pulseRadiusL } from '../index';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
-import { guardSpark, hitSpark, steelDeath } from '../steel';
+import { guardSpark, hitSpark, steelDeath, BIG_FORMS } from '../steel';
 import { MUTATION_BLIGHT, MUTATION_FIRE, rotBurst, trailFire } from '../mutations';
 import { REDUCE_MOTION, RING_LOOKS } from '../rings';
 import { PENNANT as PENNANT_WORDS, RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS, rallyPennant } from '../status';
@@ -295,7 +295,7 @@ function shownState0(): State {
   const st1 = marked && marked.on && marked.tick === real.clock.tick ? ({ ...st0, hazards: [...st0.hazards, marked.hazard] } as unknown as State) : st0;
   // the Banner's stand-in is laid FIRST of the two, as the rules would have laid an outline whose tell began before the mark's
   const st = bannered && bannered.on && bannered.tick === real.clock.tick ? ({ ...st1, hazards: [bannered.hazard as unknown as State['hazards'][number], ...st1.hazards] } as unknown as State) : st1;
-  if (!held.length && !iced.length && !striking && !bare) return st;
+  if (!held.length && !iced.length && !striking && !bare && !slowedShown) return st;
   const now = st.clock.tick;
   const at = st.rider.pos;
   // `bare`: the hit shape of a regular's Hook is not shown to the scene, as the scene's next rev lists none (kit/REQUESTS.md R72)
@@ -306,6 +306,8 @@ function shownState0(): State {
   return { ...st, hazards, enemies: st.enemies.map((e) => {
     if (iced.includes(e.id)) return { ...e, stunUntil: now + ticksOf(settingNumber('status_freeze_s')), shown: [...((e as unknown as { shown?: string[] }).shown ?? []).filter((w) => w !== FROZEN_LOOK), FROZEN_LOOK] };
     if (held.includes(e.id)) return { ...e, stunUntil: now + 1 };
+    // `slowHere`: slowed as one stack of Chill slows a body (src/sim/weapons/frame.ts, `status_chill_slow_per_stack`), in the copy alone
+    if (slowedShown && slowedShown.ids.includes(e.id)) return { ...e, slowMult: 1 - settingNumber('status_chill_slow_per_stack') };
     if (striking && striking.ids.includes(e.id)) {
       const dx = at.x - e.pos.x, dy = at.y - e.pos.y, d = Math.hypot(dx, dy) || 1;
       const since = now - Math.round(striking.share * striking.ticks);
@@ -316,6 +318,31 @@ function shownState0(): State {
 }
 /** True: the scene is shown the state without the hit shapes of the regulars' Hooks (`bareHooks`), for a still alone. */
 let bare = false;
+/**
+ * THE SLOWED MARK ON A BIG BODY, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the lead's ruling of Dec 5, 2026, 6:39 AM MT on
+ * the row O1445: "A SHEET FIRST, nothing built: the ring as built beside the ring as paint alone (no light) and one more
+ * offer of your own that reads as a status ON him and not as a ground mark OF his"). The bodies named are shown to the
+ * scene as slowed in a copy of the state (`slowHere`); the looks: `built` the game's own painter untouched; `paint` the
+ * same painter, its light not laid; `heels` the same painter, no light, the ring at SLOW_HEELS of its size about his
+ * ground point (PICK of the sheet: a rime ring round his heels, well inside his outline); `heelslit` the same small
+ * ring with its light.
+ */
+type SlowLook = 'built' | 'paint' | 'heels' | 'heelslit';
+const SLOW_HEELS = 0.42;
+let slowedShown: { ids: number[]; look: SlowLook } | null = null;
+let slowWrapped = false;
+/** The big forms (../steel.ts, BIG_FORMS: giant, boss, part). */
+const isBig = (form: string): boolean => BIG_FORMS.has(form);
+/**
+ * THE SPARK ON A BIG BODY, ONE STILL BEFORE AND AFTER (the lead's ruling of Dec 5, 2026, 2:58 AM MT). `sparkHere` hands the
+ * scene one stand-in event of a hit on the body named, as the rules write it (src/sim/contract/events.ts, enemyHit), on
+ * a tick more of the scene on this state; `sparkAs('main')` then shows the spark as a main without the body's form and
+ * radius on the spark's item shows it (the item's `form` '' and `size2` 0: main 5c604899), `sparkAs('big')` as the scene
+ * of T47 stamps them (scene_builder, Dec 5, 2026, 6:45 AM MT: `form` the struck body's form word, `size2` its radius),
+ * `sparkAs('none')` not at all (the bare still of the same tick more).
+ */
+let sparkOn: { id: number; x: number; y: number; form: string; r: number; as: 'none' | 'main' | 'big' } | null = null;
+let sparkWrapped = false;
 /** The bodies shown to the scene as striking (`strikeHere`), for a still alone; null in a ride. */
 let striking: { ids: number[]; share: number; ticks: number } | null = null;
 /** The body whose regular's painter the page wrapped (`swings`), and that painter as the bodies' painter named it. */
@@ -1115,6 +1142,73 @@ const effectsDev = {
     });
     return { bowman: man ? man.id : null, at: man ? { x: man.pos.x, y: man.pos.y } : null, flights: flights.length, stepL: step, settleL: settingNumber('shot_settle_L') };
   },
+  /** The living big bodies (giant, boss, part) in the window at this tick, nearest the knight first: their act and the share of it spent. */
+  bigNow(): { tick: number; big: { id: number; body: string; form: string; state: string; card: string; share: number; px: number; py: number; rPx: number; dL: number }[]; marks: number } {
+    const st = need().state;
+    const at = st.rider.pos, v = st.view, now = st.clock.tick;
+    const k = Math.max(width / v.w, height / v.h);
+    const big = [...st.enemies].filter((e) => (e as unknown as { hp: number }).hp > 0 && isBig(e.form)).map((e) => {
+      const act = e.act as unknown as { state?: string; card?: string; since?: number; until?: number } | undefined;
+      const span = act && act.until !== undefined && act.since !== undefined ? act.until - act.since : 0;
+      return { id: e.id, body: String(e.body), form: e.form, state: String(act?.state ?? ''), card: String(act?.card ?? ''), share: span > 0 ? Math.round(((now - act!.since!) / span) * 100) / 100 : 0,
+        px: Math.round((width / 2 + (e.pos.x - v.x) * k) * 10) / 10, py: Math.round((height / 2 + (e.pos.y - v.y) * k) * 10) / 10, rPx: Math.round(e.radius * k * 10) / 10, dL: Math.round(Math.hypot(e.pos.x - at.x, e.pos.y - at.y) * 100) / 100 };
+    }).filter((b) => b.px >= 0 && b.px < width && b.py >= 0 && b.py < height).sort((a, b) => a.dL - b.dL);
+    return { tick: now, big, marks: st.hazards.filter((h) => h.owner === 'enemies' && big.some((b) => b.id === h.ownerId)).length };
+  },
+  /**
+   * For a sheet alone: the bodies named are SHOWN to the scene as slowed, in a copy of the state, under the look named
+   * (SlowLook above); an empty list ends it. The state of the rules is not written. Answers the ids.
+   */
+  slowHere(ids: number[], look: SlowLook = 'built'): number[] {
+    slowedShown = ids.length ? { ids: [...ids], look } : null;
+    if (!slowWrapped) {
+      const before = lookFor(STATUS_KIND, 'slowed', '');
+      if (before) {
+        slowWrapped = true;
+        register(STATUS_KIND, 'slowed', ANY, (item, sink) => {
+          const s = slowedShown;
+          if (!s || s.look === 'built' || !s.ids.includes(item.id)) { before(item, sink); return; }
+          // the game's own painter, its light not laid (the eleventh word of `picture`: laid as light)
+          const noLight = Object.create(sink) as WorldSink;
+          noLight.picture = (name, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { if (add !== true) sink.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add); };
+          before(s.look === 'paint' ? item : { ...item, size: item.size * SLOW_HEELS }, s.look === 'heelslit' ? sink : noLight);
+        });
+      }
+    }
+    return slowedShown ? slowedShown.ids : [];
+  },
+  /**
+   * For one still: a stand-in hit on the body named (guarded or plain), `share` of the spark's life ago, handed to the
+   * scene on a tick more of this state (the state of the rules is not written). Call it ONCE a tick: each call lays one
+   * spark more. Answers the body's place in the window and what the wrap will stamp. 0: ends the wrap's stamping.
+   */
+  sparkHere(id: number, guarded: boolean, share = 0.3): { id: number; form: string; px: number; py: number; rPx: number; lifeTicks: number; ago: number } | null {
+    if (!(id > 0)) { sparkOn = null; return null; }
+    const st = need().state, v = st.view;
+    const e = st.enemies.find((x) => x.id === id);
+    if (!e) return null;
+    const life = (scene as unknown as { model: { life: { spark: number } } }).model.life.spark;
+    const ago = Math.round(life * share);
+    sparkOn = { id, x: e.pos.x, y: e.pos.y, form: e.form, r: e.radius, as: 'main' };
+    for (const look of ['', GUARD]) {
+      if (sparkWrapped) break;
+      const before = lookFor('spark', look, '');
+      if (!before) continue;
+      register('spark', look, ANY, (item, sink) => {
+        const s = sparkOn;
+        if (!s || Math.hypot(item.x - s.x, item.y - s.y) > s.r / 100) { before(item, sink); return; }
+        if (s.as === 'none') return;
+        before(s.as === 'big' ? { ...item, form: s.form, size2: s.r } : { ...item, form: '', size2: 0 }, sink);
+      });
+    }
+    sparkWrapped = true;
+    const ev = { type: 'enemyHit', id, tick: st.clock.tick - ago, weapon: st.build.weapons[0]?.item ?? null, amount: 1, crit: false, pos: { x: e.pos.x, y: e.pos.y }, ...(guarded ? { guarded: true } : {}) };
+    scene.tick(shownState(), [ev] as unknown as Parameters<typeof scene.tick>[1]);
+    const k = Math.max(width / v.w, height / v.h);
+    return { id, form: e.form, px: Math.round((width / 2 + (e.pos.x - v.x) * k) * 10) / 10, py: Math.round((height / 2 + (e.pos.y - v.y) * k) * 10) / 10, rPx: Math.round(e.radius * k * 10) / 10, lifeTicks: life, ago };
+  },
+  /** The stand-in spark of `sparkHere` shown as on a big body (`big`: the item says the body's form and radius), as main 5c604899 shows it (`main`) or not at all (`none`). */
+  sparkAs(as: 'none' | 'main' | 'big'): string { if (sparkOn) sparkOn.as = as; return sparkOn ? sparkOn.as : ''; },
   /** The living regular Crossbowmen of the window at this tick, nearest the knight first, with the act each is in, and how many of their shots fly: for finding a still's tick. Reads only. */
   bowmenNow(): { tick: number; men: { id: number; state: string; card: string; dL: number }[]; shots: number } {
     const st = need().state;

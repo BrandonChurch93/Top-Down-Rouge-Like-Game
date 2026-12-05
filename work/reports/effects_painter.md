@@ -1,5 +1,39 @@
 # effects_painter: report (newest on top)
 
+## Q7 TWO SHEETS ON BIG FORMS (THE SLOWED MARK, NOTHING BUILT; THE GUARD'S SPARK BEFORE AND AFTER) AND PICKS B3, B4 (written 7:39 AM MT, Dec 5, 2026)
+
+Start 2:32 AM MT, Dec 3; 3187 working minutes at this writing. Takes: 31 made, all `gpt_image_2_6_flare`; none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Both sheets: main 5c604899, seed 20261202, land 1 level 1, the Giant Boar Raider (the first giant a player meets), wide and upright phone at 100 and 300 percent. Made by `assets-src/fx-rings/big_forms_proof.py` from stills of `src/world/effects/dev/still.mjs --slowed <ticks>` (dev page, `show(1)`, bodies of the pack `npm run art` made on 61d63ff9). The figures are in `assets-src/fx-rings/proof/big-forms-measured.json`; they are a builder's own probe read from the DRAWN stills (MEASURED by the script; STATED as to the game until a test holds them: the tests named below hold the places and the fades, not the pixels).
+
+### 1. O1445, the slowed mark on a big form: A SHEET, NOTHING BUILT
+
+Files (two parts, a row a still): `assets-src/fx-rings/proof/Dusk Knight - O1445 the slowed mark on a giant as built, as paint alone and at his heels, ... - main 5c604899 part 1 of 2 - 2600x1814.jpg` (1,661,210 B) and `part 2 of 2 - 2600x1672.jpg` (1,450,149 B).
+
+- The three looks: AS BUILT (the game's painter untouched: paint and light, his radius times `STATUS.slowed.line`); PAINT ALONE (the same, its light not laid); MY OFFER (the same ring WITH its light at 0.42 of that size about his ground point: a rime ring at his heels, well inside his outline). He is shown slowed in a COPY of the state (one stack of Chill); the ride is not touched.
+- Rows: wide ticks 21020 (tell of Giant Hook, floor 0.214), 21140 (rest, 0.203), 22420 (tell of G1, 0.156: his own red mark tints the floor), 22680 (rest, 0.220); upright phone 20100 (rest, 0.205), 21300 (tell of G1, 0.160), 22680 (rest, 0.218), 23260 (tell of Giant Hook, 0.217). Land 1's floor round him spans only 0.20 to 0.22 at rest on this ride: "palest and darkest" are that far apart and no farther. His own danger marks stand in the tells' stills (G1's ring round him, Giant Hook's sector).
+- MEASURED on the stills: every look unlike every other and unlike the bare still, pixel for pixel, in all 8 rows; built box 138 to 141 px for a rim of 124.8 px (wide), 163 to 170 for 150.5 (upright); its middle within 0.7 px of his ground point; my offer 58x57 to 59x59 px for 52.4 (wide), 68 to 71 for 63.2 (upright): 0.414 to 0.422 of the built box (0.42 wanted); the light brightens 7,647 to 7,655 px (wide), 10,666 to 11,139 px (upright) and darkens none.
+- FAULTS a fresh eye would name (kit/FAULTS.md kinds). AS BUILT: one thing reads as another (drawn OVER his shins at his full girth it reads as a bubble or a second danger ring of his own, the more beside G1's ring, which is a ring round him too); parts pass through each other (the ring crosses his legs). PAINT ALONE: the same two, calmer; flat (the ring loses its ice without the light). MY OFFER: one thing reads as another, less (a small ring between his feet could be taken for a pickup's ring); at 100 percent on the wide window it is 58 px, small beside a 130 px body; parts pass through each other still (it is drawn over his boots). All three: the two rest rows 21140 (wide) and 20100 (upright) carry a hit of the ride's own and regulars over his feet, so they read less cleanly than the rest rows 22680.
+- MY PICK: MY OFFER (small, with its light). It reads as a thing ON him, it cannot be taken for a mark OF his at any size the giants' marks have, and it keeps the look approved on regulars. In a build the status item would have to say the body's form (one line for kit/REQUESTS.md: "the status item says the body's form word, as the spark does since T47") or my painter decides by the radius alone (my pick if the line waits: no ask of the scene).
+
+### 2. The guard's spark on a big form, BEFORE and AFTER (ruled 2:58 AM): BUILT, in the next sha
+
+File: `assets-src/fx-rings/proof/Dusk Knight - the guards spark on a giant in a tell BEFORE and AFTER at 100 and 300 percent, wide and upright phone - main 5c604899 - 2104x2510.jpg` (1,520,302 B). Four tells (the ruling asked ONE still: the first row, wide tick 21020, is that one; the three more show the other sides of the blow).
+
+- BEFORE: the spark's item without the body's form and radius, which is what main 5c604899's scene hands (ring and glint at the chest's lift of a regular: his shins). AFTER: with them, as the scene's T47 stamps them (STATED by scene_builder 6:45 AM; not on this main, so the dev page lays them: a stand-in, read back from the drawn picture).
+- MEASURED: before, after and the bare still unlike pixel for pixel in all 8 stills; BEFORE middle 18.3 to 18.6 px (wide), 22.3 to 22.7 px (upright) over his ground point; AFTER off the place wanted by 0.4 to 1.3 px in the wide rows and 1.0 to 1.5 px in the upright (0 wanted; the box of a faded star is read to the pixel, not finer). No ring in any AFTER.
+- PICK B3 (`src/world/effects/steel.ts`, guardSpark): on a big body the glint fades over the spark's WHOLE life, since no ring takes its place; on a regular it is out at `LOOK.fadeFrom`. Seen on the first draft: a third of its life in, the glint alone was all but gone. Red first: `tests/world/effects/big-spark.test.ts` "the glint of a big body lasts the spark's whole life" failed (1 failed), then the build.
+- PICK B4 (`steel.ts`, `LOOK.bigSideUp` 0.5): the side step counts in full across the picture and by half up and down it. Seen on the first draft (upright, tick 21300, a blow from below him): the glint sat between his knees, 26.5 px up on a body some 150 px tall; now 42.5 px. Red first: "stays on his trunk whatever side the blow came from" failed with four more that read the place, then the build.
+- FAULTS: one thing reads as another (the piece `fx-steel/guard-1` carries small arcs and shards of its own, so "no ring" is true of the ring piece and not of every arc: a clean glint is a new cut from the kept take, no take); does not match the approved picture (the approved guard spark is glint THEN ring; a big body gets the glint alone, by the ruling); in rows where the ride's own hit lands on the same tick an orange spark or his white hit flash stands in both stills (not the stand-in).
+
+### 3. MEASURED after B3 and B4 (7:36 AM)
+
+`npx vitest run tests/world/effects/ tests/engine-math.test.ts tests/no-clock.test.ts`: 24 files, 394 passed, 0 failed, 1 expected fail, 0 skipped. `npx tsc --noEmit` exit 0. No build, no whole run: this commit is WORK, no hand-in; the whole run waits on the main T47 lands on (main was 5c604899 at 7:39 AM).
+
+### 4. NOT DONE
+
+The hand-in of the arrowed shot and the big spark (whole run on T47's main); the big spark checked with the scene's real `form` and `size2`; the kegs sheet, the Quarrelmaster's bolt, the phones' 3 px rim; the mapper's rows O1459 to O1466; O401, O776, O1221, O690, O400.
+
 ## Q7 THE ARROWED SHOT IN THE GAME AND THE SPARK ON BIG FORMS, WRITTEN AND MEASURED IN PART; NOT YET HANDED IN (written 7:18 AM MT, Dec 5, 2026)
 
 Start 2:32 AM MT, Dec 3; 3166 working minutes at this writing. Takes: 31 made, all `gpt_image_2_6_flare`; none new. Tripwire counts (a tripwire, no cap): fx-quarrel 4 of 12, fx-rot 3, fx-frost 2, fx-pulse 2. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
