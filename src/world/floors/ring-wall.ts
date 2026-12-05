@@ -24,15 +24,24 @@
 //      the stake hangs down the screen. No px of any piece lies inside the solid edge (a test holds it by
 //      every laid picture's whole box, rising, standing and broken).
 //   3. The stakes are walked along that foot line at one pitch; a hash of the place's count picks which of
-//      the twelve stands there and HOW FAR ITS FOOT IS SUNK: a whole number of device px down the screen
-//      (the sink's `pixelL`), so the tips are uneven and no picture is scaled. Laid from the highest foot to
-//      the lowest, so that a lower one lies over a higher one.
+//      the twelve stands there and HOW FAR IT IS SUNK INTO THE GROUND: a whole number of device px down the
+//      screen (the sink's `pixelL`), so the tips are uneven and no picture is scaled. WHAT IS SUNK IS CUT FROM
+//      ITS FOOT (`cutFoot`, the twelfth number of `WorldSink.picture`; the lead's ruling of Dec 5, 2026,
+//      9:15 AM MT on the twenty-ninth sheet's fault "the feet are as uneven as the tips"): the foot of what
+//      is drawn stands on the foot line under every stake, level. Laid from the highest to the lowest, so
+//      that a lower one lies over a higher one.
 //   4. The torn banners hang to each side of the highest and of the lowest point, each with its spar on the
 //      tips' line.
 //   5. A Runner's gates are read off the item's list: a gate whose `dir` points up the screen stands at the
 //      top, else at the bottom; barred, one picture between the two posts' feet; open, its two posts, the
 //      bars leaning outside. No stake and no banner stands in a gate's way.
-//   6. THE RISE AND THE BREAK run by the item's share alone (look.ts, RING_WALL.rise and .fall).
+//   6. THE RISE AND THE BREAK run by the item's share alone (look.ts, RING_WALL.rise and .fall). THE RISE IS
+//      NO SQUASH (the same ruling; the sheet's fault "while it rises each stake is its picture squashed from
+//      the foot"): a stake and a gate come up OUT OF THE GROUND, laid lower by what is still hidden and that
+//      much cut from the foot, so the foot of what is drawn never moves; a banner hangs where it hangs and is
+//      shown from its spar down, the rest cut. What is hidden is a whole number of device px. A sink that
+//      leaves `cutFoot` unread draws the frame whole (the contract's word): the scene's sink of the draw
+//      reads it from its T48 on.
 // It reads the item and the sink's px, asks no clock, changes nothing and keeps nothing between two pictures.
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 import { mix32 } from '../../core/rng';
@@ -57,11 +66,17 @@ const clamp01 = (v: number): number => (v > 0 ? (v < 1 ? v : 1) : 0);
 
 interface Piece {
   frame: string; f: FrameInfo; x: number; y: number; key: number;
-  /** How much of its height stands (the rise), and how strong it is drawn. */
-  tall: number; alpha: number;
-  /** A stake: a shade lies at its foot. */
-  shade: boolean;
+  /** The share of its frame cut from its foot (`cutFoot`), and how strong it is drawn. */
+  cut: number; alpha: number;
+  /** A stake: a shade lies at its foot on the foot line, `shadeY`, as strong as the stake stands (`up`). */
+  shade: boolean; shadeY: number; up: number;
 }
+
+/**
+ * `WorldSink.picture` with its twelfth number. THE CAST GOES when the contract's T48 lands on main (the word
+ * is in its 461e781b0cae4a9db5f65cb1a41830b628561fb8; the lead, Dec 5, 2026, 10:27 AM MT: this use rides T49).
+ */
+type CutPicture = (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number, ay: number, add: boolean, cutFoot: number) => void;
 
 /** How near the ring's middle the box of a picture laid at (x, y) comes. */
 function nearest(f: FrameInfo, x: number, y: number, cx: number, cy: number): number {
@@ -128,9 +143,14 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
   const lying = dead ? 1 - clamp01((t - fall.fadeFrom) / (1 - fall.fadeFrom)) : 1;
   const hung = dead ? 1 - clamp01(t / fall.by) : 1;
 
-  // The sink of a foot: whole device px, as many steps as lie in the look's sink.
+  // The sink of a stake: whole device px, as many steps as lie in the look's sink.
   const px = sink.pixelL !== undefined && sink.pixelL > 0 ? sink.pixelL : 0;
   const steps = px > 0 ? Math.floor(RING_WALL.sinkL / px + 1e-9) : 0;
+  /** What is hidden of a thing `h` tall that stands `up` of the way, `sunk` of it in the ground for good: whole device px. */
+  const hiddenOf = (h: number, up: number, sunk: number): number => {
+    const hid = h - up * (h - sunk);
+    return px > 0 ? Math.min(h, Math.max(sunk, Math.round(hid / px) * px)) : hid;
+  };
 
   const pieces: Piece[] = [];
   let j = 0;
@@ -145,23 +165,27 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
     if (inGate(at.x, f.wL, Math.sin(a) < 0)) continue;
     // Two more numbers of the same hash, each 0 to 1: how far the foot is sunk, and when the stake breaks.
     const u = ((which >>> 8) & 0xff) / 0xff, v = ((which >>> 16) & 0xff) / 0xff;
-    const y = at.y + Math.round(u * steps) * px;
+    const sunk = Math.round(u * steps) * px;
+    const y = at.y + sunk;
     if (dead && t > v * fall.by) {
       // Broken: the first of the three pictures, from the hash on, whose whole box lies outside the solid edge.
       for (let b = 0; b < F.broken.length; b++) {
         const frame = named(F.broken[(which + b) % F.broken.length]!);
         const bf = frameInfo(frame);
         if (bf === null || nearest(bf, at.x, y, cx, cy) < r) continue;
-        pieces.push({ frame, f: bf, x: at.x, y, key: y, tall: 1, alpha: lying, shade: false });
+        pieces.push({ frame, f: bf, x: at.x, y, key: y, cut: 0, alpha: lying, shade: false, shadeY: y, up: 1 });
         break;
       }
       continue;
     }
+    // Standing: laid lower by what is hidden (what is sunk, and while it rises what has not come up) and
+    // that much cut from the foot: the foot of what is drawn stands on the foot line. Sorted as it stands whole.
     const up = risen(a);
-    if (up > 0) pieces.push({ frame: named(`${F.stake}${i}`), f, x: at.x, y, key: y, tall: up, alpha: 1, shade: true });
+    const hidden = hiddenOf(f.hL, up, sunk);
+    if (up > 0 && hidden < f.hL) pieces.push({ frame: named(`${F.stake}${i}`), f, x: at.x, y: at.y + hidden, key: y, cut: hidden / f.hL, alpha: 1, shade: true, shadeY: at.y, up });
   }
   // The banners: each with its spar on the tips' line at its place, laid after the stakes it hangs on; it
-  // unrolls from the spar once its stakes are half up.
+  // unrolls from the spar once its stakes are half up: it hangs where it hangs, what has not unrolled cut.
   for (let b = 0; hung > 0 && b < RING_WALL.bannerAt.length; b++) {
     const frame = named(`${F.blue}${b % RING_WALL.blues}`);
     const f = frameInfo(frame);
@@ -177,7 +201,8 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
     const y = lower ? Math.max(at.y - tall, cy + reach) : Math.min(at.y - tall, cy - reach - f.hL);
     const from = Math.min(startOf(a) + rise.each / 2, 1 - rise.banner);
     const up = dead ? 1 : eased(clamp01((t - from) / rise.banner));
-    if (up > 0) pieces.push({ frame, f, x: at.x, y, key: at.y + f.wL, tall: up, alpha: hung, shade: false });
+    const rolled = hiddenOf(f.hL, up, 0);
+    if (up > 0 && rolled < f.hL) pieces.push({ frame, f, x: at.x, y, key: at.y + f.wL, cut: rolled / f.hL, alpha: hung, shade: false, shadeY: y, up });
   }
   // The gates of a Runner's ring (LR277): they rise with the wall at their place and fade with what lies.
   for (const [gate, top] of [[gateTop, true], [gateBottom, false]] as const) {
@@ -188,14 +213,16 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
     for (const [frame, dx, f] of list) {
       if (f === null) continue;
       const y = top ? cy - foot : cy + low + f.hL;
-      pieces.push({ frame: named(frame), f, x: cx + dx, y, key: y, tall: up, alpha: lying, shade: false });
+      const hidden = hiddenOf(f.hL, up, 0);
+      if (hidden < f.hL) pieces.push({ frame: named(frame), f, x: cx + dx, y: y + hidden, key: y, cut: hidden / f.hL, alpha: lying, shade: false, shadeY: y, up });
     }
   }
   pieces.sort((p, q) => p.key - q.key || p.x - q.x);
   const sh = RING_WALL.shade;
-  for (const p of pieces) if (p.shade) sink.add('disc', p.x, p.y, wide * sh.wide, wide * sh.deep, 0, sh.colour, sh.alpha * p.tall);
-  // A piece grows from its anchor (a stake's foot, a banner's spar): its width is the picture's own always.
-  for (const p of pieces) sink.picture(p.frame, p.x, p.y, p.f.wL, p.f.hL * p.tall, 0, WHITE, p.alpha, p.f.ax, p.f.ay);
+  for (const p of pieces) if (p.shade) sink.add('disc', p.x, p.shadeY, wide * sh.wide, wide * sh.deep, 0, sh.colour, sh.alpha * p.up);
+  // Every piece is its picture at its own size, always: what does not stand yet, and what is sunk, is cut from its foot.
+  const cutting = sink as unknown as { picture: CutPicture };
+  for (const p of pieces) cutting.picture(p.frame, p.x, p.y, p.f.wL, p.f.hL, 0, WHITE, p.alpha, p.f.ax, p.f.ay, false, p.cut);
 };
 
 /**
