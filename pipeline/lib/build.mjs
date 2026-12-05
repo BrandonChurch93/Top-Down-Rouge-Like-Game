@@ -38,6 +38,7 @@ import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readComposeDefaults, ComposeDefaultError } from './composedefaults.mjs';
 import { readRosterChildren, RosterChildError } from './rosterchildren.mjs';
 import { readRosterRaises, RosterRaiseError } from './rosterraises.mjs';
+import { readEliteMoveSounds, EliteMoveSoundError } from './elitemovesounds.mjs';
 import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
@@ -755,6 +756,20 @@ export function buildData(root, opt = {}) {
     { path: soundPlan, text: readSource(soundPlan) }, { path: soundEndsWhere, text: fs.readFileSync(path.join(root, soundEndsWhere), 'utf8') }, kitCards.values);
   // A trigger no line names waits on no one: it leaves (the lead's ruling of Dec 4, 2026, 11:03 PM MT, O1324).
   for (const name of triggersThatWait(soundTriggers.value, soundEnds.value)) throw new SoundEndError(`${soundWhere}:${soundTriggers.provenance.triggers[name].line}: the trigger "${name}" is named by no line that starts a cue and by no end of a loop: a row that waits on no one leaves the list`);
+  // The sound of an elite form's move: the rate of the plan's line (game-plan/SOUND.md, section 5.3) and, beside
+  // the lines of the sound triggers, the lines of each elite card made of its regular's (views.eliteMoveSounds).
+  const eliteMoveSounds = (() => {
+    const eliteSoundsWhere = 'pipeline/elite-move-sounds.where.tsv', cardsFile = `${planDir}/ENEMIES-behaviours.md`;
+    try {
+      const r = readEliteMoveSounds({ path: eliteSoundsWhere, text: fs.readFileSync(path.join(root, eliteSoundsWhere), 'utf8') }, { path: soundPlan, text: readSource(soundPlan) },
+        { path: cardsFile, text: readSource(cardsFile) }, behaviourNumbers.behaviourField.lines, soundTriggers.value, soundEnds.value.loops);
+      views.values.eliteMoveSounds = r.value;
+      views.provenance.eliteMoveSounds = r.provenance;
+      views.counts.views++;
+      views.names = Object.keys(views.values).sort(cmp);
+      return r;
+    } catch (e) { if (e instanceof EliteMoveSoundError) throw new BuildError(e.message); throw e; }
+  })();
 
   // The plan commit: every plan file read must be the file of that commit.
   let planCommitFull = null;
@@ -933,6 +948,7 @@ export function buildData(root, opt = {}) {
   counts.runnerLands = runnerLands.counts;
   counts.runnerStrongerSpill = runnerStrongerSpill.counts;
   counts.rosterRaises = rosterRaises.counts;
+  counts.eliteMoveSounds = eliteMoveSounds.counts;
   counts.unlocks = unlocks.counts;
   counts.picks = picks.counts;
   counts.bossSignatures = bossSignatures.counts;
