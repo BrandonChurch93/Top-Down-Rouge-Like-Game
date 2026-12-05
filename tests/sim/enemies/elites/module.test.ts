@@ -525,8 +525,18 @@ describe('the named elites in the real module', () => {
     };
     const ceiling = (bed: Bed): number => warningBudget(bed.state.meta.level.land);
     const death = (bed: Bed) => veteranCards(bed).find((c) => c.death !== null)!.death!;
-    /** The i-th of a row of places far from the rider, the rings of which stand clear of one another. */
-    const far = (bed: Bed, i: number) => ({ x: bed.state.rider.pos.x + eliteNumber(RUSH, 'range_L') * (i + 2), y: bed.state.rider.pos.y });
+    /**
+     * The i-th of a column of places far from the rider, the rings of which stand clear of one another and each
+     * whole in the window: two of his rush's ranges ahead of the rider, the first level with him and each two
+     * after it a range farther up and down the column. (They stood in a row away from him, all but the first
+     * past the window's side: a ring the window does not show whole is skipped now, ENEMIES-behaviours.md l.37,
+     * the mapper's row O925, ./cards-window.test.ts.)
+     */
+    const far = (bed: Bed, i: number) => {
+      const range = eliteNumber(RUSH, 'range_L');
+      const steps = Math.ceil(i / 2);
+      return { x: bed.state.rider.pos.x + range + range, y: bed.state.rider.pos.y + (i % 2 === 1 ? steps : -steps) * range };
+    };
     const rings = (bed: Bed): Hazard[] => bed.state.hazards.filter((h) => h.own['stays'] === true && h.phase !== 'spent');
     /** The places of the land in use, as the module counts them: the bodies' and the follow-ups'. */
     const inUse = (bed: Bed): number =>
