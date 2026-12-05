@@ -369,6 +369,30 @@ describe('the breath and the pulse, shapes of one tick', () => {
     for (let i = 1; i < seen.length; i++) { expect(seen[i]!.item.size).toBeGreaterThan(seen[i - 1]!.item.size); expect(seen[i]!.item.size).toBeLessThanOrEqual(3); }
     expect(seen.at(-1)!.item.t).toBeCloseTo((facts.flashLifeTicks - 1) / facts.flashLifeTicks, 12);
   });
+  it('R94 (the lead, Dec 4, 2026, 11:09 AM MT: "the wave\'s last quarter never drawn (the scene keeps 6 ticks, you count 8): mend with keptUntil"): on an item that names `keptUntil` the share of life is read from the ITEM, `sink.now` less `endAt` over `keptUntil` less `endAt`, 0 at `endAt` and 1 at `keptUntil`, whatever length the scene keeps; the last tick it is listed is drawn at the whole', () => {
+    for (const kept of [3, 6, 11]) {
+      const seen: Seen[] = [];
+      const p = pulseOf(spy(seen), facts);
+      const c = item({ look: MUTATION_STEEL, shape: 'circle', size: 3, stateSince: 50, until: 50, t: 1 });
+      run(p, c, 50);                                                                        // the tick it is laid: in the rules' list, no `endAt`
+      for (let now = 51; now <= 50 + kept + 2; now++) run(p, { ...c, endAt: 50, keptUntil: 50 + kept } as WorldItem, now);
+      expect(seen.map((x) => x.item.t)).toEqual(Array.from({ length: kept + 1 }, (_, i) => i / kept));
+      expect(seen.at(-1)!.item.size).toBeCloseTo(3, 12);                                    // the front at the rules' radius on the last tick listed
+      const b: Seen[] = [];
+      const g = breathOf(spy(b), facts);
+      const sector = item({ look: MUTATION_FROST, shape: 'sector', size: 2, arc: 0.4, angle: 1, stateSince: 50, until: 50, t: 1 });
+      for (let now = 50; now <= 50 + kept + 2; now++) run(g, { ...sector, ...(now > 50 ? { endAt: 50, keptUntil: 50 + kept } : {}) } as WorldItem, now);
+      expect(b.map((x) => x.item.t)).toEqual(Array.from({ length: kept + 1 }, (_, i) => i / kept));
+    }
+    // a kept time of no length is spent whole (src/contracts/world.ts, keptUntil: "a reader divides by nothing")
+    const seen: Seen[] = [];
+    run(pulseOf(spy(seen), facts), item({ look: MUTATION_STEEL, shape: 'circle', size: 3, stateSince: 50, until: 50, endAt: 50, keptUntil: 50, t: 1 }), 50);
+    expect(seen.map((x) => x.item.t)).toEqual([1]);
+    // without `keptUntil` (a scene that names none): as before, over the shortest hit's time
+    const old: Seen[] = [];
+    for (let now = 51; now <= 60; now++) run(pulseOf(spy(old), facts), item({ look: MUTATION_STEEL, shape: 'circle', size: 3, stateSince: 50, until: 50, endAt: 50, t: 1 }), now);
+    expect(old.length).toBe(facts.flashLifeTicks - 1);
+  });
   it('with no life to count over, or no tick it was laid at, nothing is shown', () => {
     const seen: Seen[] = [];
     run(breathOf(spy(seen), { flashLifeTicks: 0 }), item({ shape: 'sector', stateSince: 1 }), 1);

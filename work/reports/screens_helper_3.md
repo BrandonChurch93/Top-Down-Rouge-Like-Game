@@ -2,6 +2,185 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE PACKS' ROUND ON THIS ROUND'S TRIAL (trial/t41 19c2c122): A RIDE TOLD WITH NO LIST, THE KIT'S ONE WORD, THE WALK (Dec 4, 2026, 3:29 PM MT; the whole run added 4:07 PM MT)
+
+THE BASE (the lead, 2:39 and 2:56 PM MT): a hand-in for the round after holds trial/t41
+19c2c122991fa47588853dd9fd7093ef282a8f51 by a merge (so main a5415529), with a whole run alone on that union.
+Merged: main a5415529 (48285b0e3), then trial/t41 19c2c122 (5b67e8cb4). ONE CONFLICT, pipeline/PICTURE-MEMORY.tsv,
+a MADE file of the packs' builder's: written anew by its own tool (`node src/app/doorways/picture-memory.mjs`),
+no line by hand; the lead's merge of this sha into a trial meets the same and mends it the same way.
+THROWN AWAY, both times named: a whole run on 8b672102e (the old base, trial/t39), 2:17:55 to 2:43 PM MT,
+stopped at the landing mail; a whole run on a local union with the list's head aff077ff, 2:46:13 to 2:59 PM MT,
+stopped when the trial's head moved to 19c2c122.
+
+WHAT THE UNION SHOWED (the trial carries the kit's builder's 35 rows of hold `over`; my loader lets them go)
+1. THE APP DOES NOT SPEAK THE WORD YET: src/app/game.ts tells `run` and `menus` and never `over` (the calls are
+   the screens' builder's, ordered, in no pushed branch at 3:05 PM MT). With my loader as it was, Defeat,
+   Victory, Settings, Upgrades and their prompts would have stood bare on the page. BUILT, red first (82fa90e86,
+   4 red; 6dbf9be98 green): `kit.hold('run')` with NO list lets go the menus' pictures alone, as the trial's
+   head does, and keeps every single picture; `kit.hold('run', list)` (an empty list is a list) is the app's
+   yes to the whole: `over` and the single pictures off the list go. PICK, at `Kit.hold` in src/ui/paint.ts
+   (game-plan/STORES.md l.175). So this sha changes nothing a player sees but the words' pool; the gain of
+   `over` and of the items comes with the screens' builder's one call. Told to it, 3:06 PM MT.
+2. `asksOver(register, screenId)` in src/ui/kit-register.ts reads the register's `over_screens` (the kit's
+   builder's list, written from its own `asksOver`); no screen is typed. For the screens' builder's call and
+   for my walk.
+3. A FAULT OF A WORD, THE KIT'S, FOUND BY MY WALK (tests/ui/paint-hold-ride.test.ts, the app's own core walked
+   in four windows; a screen of `over_screens` is judged by what the time over a ride holds, a ride's own by
+   what a ride holds): `floor.iron` (kit/floor.iron.webp, 1536 by 1024) carries `over`, and it is the FLOOR OF A
+   FRAME (a frame row's `floor`; kit-register.ts `floorOf`) on level_up, chest, pause, evolve_fuse_choice,
+   fusion, revive_prompt, banish_confirm, restart_confirm, end_run_confirm, leave_prompt, controller_lost. It
+   is the only `over` picture a ride's own screen asks. The kit's walk did not follow a row's `floor`. The
+   kit's builder mended it at once: origin/agent/world-kit 05b93ef47 (ONE row, over -> run; STATED by it: 102
+   run, 34 over, 55 menus). The committed pack is the sheets' builder's: it packs on the kit's builder's ONE
+   sha, due within the hour (its mail of 3:21 PM MT).
+   MEASURED: on the committed register the walk is RED, 12 of 18 tests, every miss floor.iron on those eleven
+   screens; with the register the kit's tool builds from 05b93ef47 (`DK_KIT_REGISTER`, 3:19 PM MT) 18 of 18.
+   THE RED IS TRUE AND STAYS until the pack is committed: it says what a ride would lack once the app gives
+   its list. The page is safe meanwhile by 1.
+
+MEASURED on the union (my machine, niced)
+- 6dbf9be98 (this hand-in's code): tsc 0; tests/ui/paint-over.test.ts 16 of 16, paint-hold 12 of 12,
+  paint-words 8 of 8; the quick list with tests/doorways and tests/world/kit, 3:10:26 to 3:17:34 PM MT: 213
+  files, 212 passed, 1 failed (the walk, 12 tests); 2,186 passed, 1 expected fail, 2 skipped.
+- 8d107826a (6dbf9be98 + the kit's 05b93ef47; src/, public/ and tests/ui the same, READ by `git diff --stat`),
+  3:20:32 to 3:26:58 PM MT: build 0 (3,655 files, 115,457,615 B); the played picture-memory check exit 0, 43
+  PASS; the stand-in check exit 0, 55 PASS; hostcheck PASS. In a ride begun after every screen was shown:
+  wide 251.2, iPad 236.1, upright phone 224.5, sideways phone 224.6 MB; from the Title 146.7, 146.5, 146.4,
+  146.4 MB (the trial's land is 118.0 MB, 7.2 MB more than the head before). No number of the trial's head
+  without my loader was measured by me on these pictures: UNKNOWN; the packs' builder's lines L3 and L4 are
+  the comparison.
+  On 8d107826a one more test is red, tests/world/kit/ui_kit.test.ts (1): the committed pack is not what the
+  kit's sources give now; the sheets' builder's pack cures it. That is why the hand-in is 6dbf9be98's line
+  without the kit's sha, on the branch agent/screens-3-packs-alone.
+
+THE WHOLE RUN on a6aba93b1 (6dbf9be98 + this report; it holds trial/t41 19c2c122 by the merge 5b67e8cb4),
+`nice -n 15 npm test`, ALONE (beside it only the wait, two reads of the clock and of the log's count),
+3:29:19 to 4:06:13 PM MT: exit 1; 1,052 files, 1,051 passed, 1 failed; 16,596 passed, 12 failed, 6 expected
+fail, 77 skipped, 15 todo. THE ONE RED FILE is mine, tests/ui/paint-hold-ride.test.ts, 12 of 18: the walk of
+a ride, every miss `floor.iron` on a ride's own screen (3 above); it goes green with the kit's builder's row
+(05b93ef47, in its 6132407b8) once the sheets' builder has packed it (MEASURED 18 of 18 by `DK_KIT_REGISTER`).
+No time-limit red. After it, on the same tree: build 0 (3,655 files, 115,457,615 B), hostcheck PASS.
+PICKS: 2, both in src/ui/paint.ts: `IDLE_WORDS_BYTES` (8,000,000; game-plan/STORES.md l.175) and a ride told
+with no list (at `Kit.hold`, with `Kit.ask`'s; game-plan/STORES.md l.175, pipeline/art/PACK.md "The single
+pictures").
+NOT DONE: the app's calls (`over` awaited before Defeat, Victory, Mount won, Settings and the rest of
+`over_screens`; the ride's list): the screens' builder's, after its R118 and R119 by the lead's order. The
+kit's pack with floor.iron as `run`: the sheets' builder's, on the kit's builder's one sha. `asked` on the
+items' pack: the sheets' builder's. The lines L3 and L4: the packs' builder's. AN ASK TAKEN: the screens'
+builder writes the painter's side of a layout's `rotate` (`turn`) in its R118 rev, in src/ui/paint.ts beside
+`mirrored()`, with my yes of 3:18 PM MT.
+
+## THE PACKS' ROUND: THE LOADER'S THIRD TIME, THE ITEMS' KEEPING, THE WORDS' POOL (Dec 4, 2026, 2:18 PM MT; built and measured, not handed in)
+
+THE ORDER (the lead, 12:57 PM MT): in src/ui/paint.ts (1) the loader lets go, at a land's load, the pictures
+whose word says a ride never draws them, and awaits them back before their screen shows; (2) an item's single
+picture is kept only as its word allows; (3) the textures the page makes itself are counted, pooled and let go
+like pictures; the rule NO WAIT INSIDE A RIDE; the aim, the iPad's played line at about 189 MB.
+BRANCH agent/screens-3-packs, off origin/trial/t39 0592589f + my BESIDE 14685c63a + the packs' builder's ledger
+236a9d36 (merged to cut on, at its word). Red 9da479a01, green fe75e4cc2, the measure a6e0903ed.
+THE WORD (agreed 1:09 to 1:16 PM MT with the packs' builder and the kit's builder): the register's row `hold`
+is `run`, `over` or `menus`; the stronger word wins a file; a row with no word is `run`.
+
+WHAT IS BUILT
+- src/ui/kit-register.ts: `Hold = 'run' | 'over' | 'menus'`; `heldIn(register, word)` by ADDRESS: a ride holds
+  what a row that is neither `menus` nor `over` reads, the time over a ride what a row that is not `menus`
+  reads, the menus all. I type no screen's name; the word is read from the row alone.
+- src/ui/paint.ts, `Kit.hold(word, asked?)`: the three times; `asked` with `run` is the ride's list of single
+  pictures (addresses): they have come when the call settles, every other single picture held is let go; a
+  picture let go while it was on its way is not held when it comes; a picture is never loaded twice at once.
+  With no list the singles stay as they were (the app gives the list; PICK, written at `Kit.ask` with its plan
+  line, pipeline/art/PACK.md "The single pictures"). A single asked in a ride off the list is loaded all the
+  same and goes at the next ride's telling.
+- the bytes: `browserIo` keeps the packed bytes of every address a ride does not hold, so `over` and the
+  singles come back with no network (the rule was already so; a test holds it for `over`).
+- THE WORDS' POOL. READ in pixi.js 8.23.0 and proven by tests on the library's own calls: a destroyed word
+  gives its texture back to the library's one pool (TexturePool, by AbstractTextSystem.returnTexture) and that
+  pool never frees a texture (autoGarbageCollect false); the filters' textures lie in the same pool. That is
+  the prober's 52.9 MB. Now: `idleWords()` counts the idle textures a word gave back (told by the mark the
+  library sets on them, alphaMode no-premultiply-alpha); `wordsHeld()` = those + the textures of the words on
+  every painter's stage, each once; `Kit.words()` gives it out; `Kit.turn()` counts the turns of the holding.
+  LET GO: at every turn of the holding every idle texture of the pool, a word's and a filter's
+  (TexturePool.clear), and again at a painter's first new screen after the turn (the words of the screen that
+  stood at the turn lie idle only then); between two turns the idle word textures once they weigh more than
+  `IDLE_WORDS_BYTES` = 8,000,000 (PICK, the painter's own number; game-plan/STORES.md l.175 gives the line of
+  300 MB and no share of it to the lettering). A filter's idle texture is not touched between turns (the
+  ground's is used every picture).
+  A word's texture is made in the frame the word is first drawn; none is made ahead (the lead's YES, 1:14 PM).
+  TWO PRIVATE NAMES of the library are read (`_buckets`, `_dropTextures`); pixi.js is pinned at 8.23.0 and
+  tests/ui/paint-words.test.ts fails if either stops doing what it does.
+
+MEASURED (my machine, niced)
+- tsc 0. tests/ui/paint-over.test.ts 11 of 11 (8 red before), tests/ui/paint-words.test.ts 8 of 8 (8 red
+  before), tests/ui/paint-hold.test.ts and paint-hold-ride.test.ts green as they were.
+- THE LEAD'S MEASURE (tests/ui/words-made.test.ts; the stored rides of replays/ played by the app's own core,
+  a step a picture, the iPad's window; a texture made = a label on the painter's stage that was not on it the
+  picture before; node, so counted by the painter's labels and not on a card):
+    la1-1-all-seed-0: 39,056 pictures; 6,006 made; the most in one picture 44 (Level up's hand, step 19,626);
+      43 pictures made more than four: Level up 27, the chest 7, the wave's banner 3, evolution and fusion 5,
+      the boss warning 1.
+    la1-1-none-seed-3: 13,429 pictures; 2,184 made; most 40 (Level up); 22 over four (Level up 13, the wave's
+      banner 4, the chest 3, fusion 1, evolution 1).
+    la1-1-none-seed-0: 15,211 pictures; 1,576 made; most 40 (Level up); 12 over four (Level up 10, banner 2).
+      THE FILE SAYS 41,106 steps: the app's core ended this ride at 15,211. Not looked into; not mine.
+  So one picture makes up to 44 word textures, and it is the picture that opens Level up; a going ride's own
+  pictures over four are the wave's banner, 2 to 4 a ride.
+- THE PLAYED CHECK ON MY BUILD, FIRST (tests/doorways/picture-memory-check.mjs as it stood, on a6e0903ed,
+  1:24:27 to 1:29:12 PM MT, exit 1): 8 FAIL lines, two a window, both the packs' builder's: "the land's sheets
+  are released when the run is left" (freed of the land's 110.8 MB: wide 109.9, iPad 104.7, upright phone
+  107.6, sideways phone 107.8) and "the next ride loads the land again and holds no second copy". CAUSE: both
+  compared the page's whole live bytes; the Title's lettering is let go at the ride's beginning and made anew
+  after it, the HUD's goes then: freed = land + HUD's words - Title's words. The land WAS given back (21, 17,
+  17, 17 textures). Told to the packs' builder; the check is its; it mended it (the land judged by its own
+  files, `===` to the byte) on origin/agent/packs a946b37c, merged here as c3f22e463.
+- THE PLAYED CHECK AGAIN, on c3f22e463 (built anew; 2:11:50 to 2:16:27 PM MT with the build): exit 0, 43 PASS
+  lines, no FAIL. Held in a ride begun after every screen was shown (the line the order aims at), with the
+  packs' builder's numbers of the trial's head beside it (its report, 12:44 PM MT):
+      wide            235.2 MB   (271.5)
+      iPad            223.0 MB   (275.1)
+      upright phone   211.5 MB   (243.3)
+      sideways phone  211.6 MB   (265.5)
+  A ride from the Title: 133.6, 133.4, 133.3, 133.4 MB (iPad 141.3 before). THE AIM OF 189 MB IS NOT REACHED
+  BY MY PART ALONE and I say so: this is the words' pool only. The register of this head carries no `over` row
+  yet (the kit's builder's, agent/world-kit) and the app gives no list of a ride's single pictures (the
+  screens' builder's call), so every item's picture once shown and the 35 `over` files are still held in the
+  ride. The loader lets them go the moment the rows and the list are there (tests/ui/paint-over.test.ts).
+  The page's own textures in that ride, by a sum of mine over the check's record (the sizes of a power of two
+  that no row of pipeline/PICTURE-MEMORY.tsv has; a rough count, the packs' builder's L4 is the line): iPad 16
+  textures, 1.9 MB, the same as in a ride from the Title (it MEASURED 188 textures, 53.9 MB before); wide 20,
+  1.7 MB; upright 16, 1.8 MB; sideways 16, 1.8 MB.
+- tests/doorways/stand-in-check.mjs on a6e0903ed's build (ended about 1:31 PM MT): exit 0, 55 PASS, no FAIL.
+- THE QUICK LIST on d1212704b (a6e0903ed + this report), 1:31:17 to 1:37:07 PM MT: tsc 0; 189 files, 2,027
+  passed, 2 skipped, 0 failed; build 0 (3,649 files, 112,760,962 B); hostcheck PASS.
+- THE WHOLE RUN on d1212704b, `nice -n 15 npm test`, ALONE (beside it only the wait and the reading of two
+  mails), 1:37:20 to 2:11:06 PM MT: exit 1; 989 files, 988 passed, 1 failed; 14,709 passed, 5 failed, 6
+  expected fail, 56 skipped, 13 todo. The one red file is the riders' tests/bots/bar-view.test.ts, 5 tests,
+  the trial's known red; nothing of mine red; no time-limit red.
+- On c3f22e463 (the merge of a946b37c: the packs' builder's files only, none under src/ui): tsc 0; 5 files, 44
+  tests of the two doorways' tests and my three painter's tests green; build 0; the played check above. NO
+  WHOLE RUN ON c3f22e463 YET.
+
+NOT DONE: the calls (`over` before Defeat, Victory, Mount won, Settings; the ride's list of single pictures)
+are the screens' builder's; the `over` rows the kit's builder's; `asked` on the items' pack the sheets'
+builder's; the lines L3 and L4 the packs' builder's (on its scratch). The new main is not merged: no landing
+mail names it yet (origin/main 204ce03a moves work/ and kit/ only, READ by `git diff --stat`).
+
+## THE TRIAL'S HEAD: BESIDE HANDED IN ON IT, O1113 CLOSED (Dec 4, 2026, 1:14 PM MT)
+
+- BESIDE on origin/trial/t39 0592589f: agent/screens-3-beside 14685c63a3c15922449a1e95f1487ccf79911463 = BESIDE
+  613b46bfe + a merge of the trial's head, 4 paths over it, 0 under src/. MEASURED, niced, ALONE, 12:35:33 to
+  1:07:27 PM MT: tsc 0; npm test exit 1; 986 files, 985 passed, 1 failed; 14,685 passed, 5 failed, 6 expected
+  fail, 56 skipped, 13 todo; the one red file the riders' tests/bots/bar-view.test.ts (5 of 17), the trial's
+  known red; build 0 (3,649 files, 112,759,269 B); hostcheck PASS. TAKEN by the lead at 1:14 PM MT.
+- agent/screens-3 + the trial's head (567e7e649, with G's mouse lessons): whole run alone 12:00:30 to 12:34:04
+  PM MT: 987 files, 2 failed: bar-view's five and tests/world/kit/ui_kit.test.ts (the register and the pack
+  are not what the sources give now: the six carried files of the mouse's lessons ask a pack made anew). Told
+  to G at 12:36 PM; the lead: it is the sheets' builder's on the round's head.
+- O1113 (the words beside a padlock). MEASURED on the carried files: 219 words stand in the state `locked`,
+  216 the two dock doors of main_menu (each beside an icon of its own, one line, never wrapped), 3 the kit
+  swatch's; none is told lines, none can break. RULED by the lead, 1:14 PM MT: closed as nothing to build
+  until a locked word of two lines is carried.
+
 ## BESIDE WHOLE: NO NAME IS BROKEN BESIDE AN ICON, IN THE FOUR WINDOWS; HAND-IN (Dec 4, 2026, 8:04 AM MT)
 
 CODE 4fca641bba615643b571b61dc684e2e275c9bcb2 = my 095ba894d (`linesTold(..., taken?)`, the section below) +
