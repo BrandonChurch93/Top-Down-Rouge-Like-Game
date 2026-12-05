@@ -214,10 +214,12 @@ def words(look):
 def finish(rows, folder, stem):
     sheet = Image.new('RGB', (R.W, sum(r.height for r in rows) + R.PAD), R.BG)
     y = 0
+    ends = []
     for r in rows:
         sheet.paste(r, (0, y))
         y += r.height
-    for n in write_sheet(sheet, folder, stem):
+        ends.append(y)   # a sheet is parted at a row's end alone (sheet_file.parts_of)
+    for n in write_sheet(sheet, folder, stem, ends):
         print(n, os.path.getsize(os.path.join(folder, n)))
 
 

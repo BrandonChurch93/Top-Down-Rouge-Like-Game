@@ -1,0 +1,7 @@
+what	words	why
+rule	the elite form of a regular enemy's move plays the regular's sound one fixed step lower	the plan's rule (game-plan/SOUND.md, section 5.3): the words the line of the rule must hold; the lead's ruling of Dec 4, 2026, 11:37 PM MT: "the plans line rules"
+rate	a playback rate of <n>, about	the rate the regular's sound is played at, on the line of the rule; one number, read in figures from the plan
+count	<n> of the <n> elite and giant cards of the behaviours file do this and <n> add a short sound of their own	the plan's own count on the line of the rule, held to the cards and the lines: so many play the regular's sound alone, of so many cards that bear the word of the row elite or of the row giant, and so many add a sound of their own (an elite card whose attack a line of the sound triggers names already)
+elite	elite	the word that marks the card of an elite form in a card's heading of game-plan/ENEMIES-behaviours.md, after the name of its attack ("Braced Shove, elite Heavy Shieldbearer")
+giant	giant	the word that marks the card of a giant's inherited move in a card's heading of game-plan/ENEMIES-behaviours.md ("Giant Hook, inherited giant Swarmer move"); counted for the row count alone: a giant's move has lines of its own and takes none here
+trigger	attackBeat	the trigger of the sound's list whose lines name a body, an attack and a beat (pipeline/sound-triggers.where.tsv)

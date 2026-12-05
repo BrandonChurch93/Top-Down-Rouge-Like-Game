@@ -1975,9 +1975,20 @@ function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
 /**
  * Soft separation (BALANCE-feel.md l.248): the centres of two bodies in pursuit are kept enemy_sep_factor
  * times the sum of their radii apart, each pushed no faster than enemy_sep_push_L_s. A body in a tell, a
- * strike or a recovery is anchored and is not moved.
+ * strike or a recovery is anchored and is not moved. A body under the soil is no body of the crowd.
  */
-function separate(ctx: Ctx, bodies: Enemy[]): void {
+function separate(ctx: Ctx, all: Enemy[]): void {
+  // PICK (ENEMIES-behaviours.md l.462, "Underground, body has no contact and ordinary hits miss", says it of
+  // the rider's touch and of hits and names no crowd; BALANCE-feel.md l.248 names "enemy centres"): a
+  // Burrower under the soil is out of the separation both ways, neither pushed by the bodies above it nor
+  // pushing them, so it comes to the point it travels to at its Run (l.462) and moves nothing it is not
+  // seen to touch. To undo: this filter.
+  const bodies = all.filter((e) => {
+    if (handOf(e) !== burrower || !underground(e)) return true;
+    // The crowd holds no body it does not meet.
+    aiOf(e).wait = 0;
+    return false;
+  });
   const factor = ctx.data.number('enemy_sep_factor');
   const most = ctx.data.number('enemy_sep_push_L_s') / ctx.data.stepHz;
   let cell = 0;

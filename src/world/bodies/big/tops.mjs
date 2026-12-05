@@ -11,6 +11,10 @@
 // anchor's column out to the outer edge of the farthest. In L by the part's own size (`L` for `px` of part.json,
 // which tests/world/bodies/big/keys.test.ts holds to the plan). The code's stretch and lean are not in the file:
 // src/world/bodies/big/top.ts adds them by the plan's limits.
+// `keys`: for each key of the part (an `edge-`, a `rim-` and a `flash-` frame are their key's), the corners of its
+// frames, each `[up, out]` in L: how high a frame reaches and how far to a side, the highest first; a frame that
+// another of its key reaches at least as far both up and out is left out (one corner a key, where the outline
+// or the rim holds the rest). top.ts stretches and leans each corner by what the painter gives that key.
 // `framesSha256` marks what was read: the part's anchor and size and every frame's name and bytes, in the part's
 // order. tests/world/bodies/big/top.test.ts makes the mark again from the files (no picture is decoded for it)
 // and goes red when a part changed and this file did not; the whole reading again is `--check`.
@@ -49,6 +53,26 @@ export function reach(picture, anchor) {
   return { topPx: anchor[1] - top, sidePx: Math.max(anchor[0] - left, right + 1 - anchor[0]) };
 }
 
+/** The key a frame is a picture of: an outline, a rim and a flash shape are their key's. */
+export function keyOf(frame) {
+  return frame.replace(/^(?:edge|rim|flash)-/, '');
+}
+
+/**
+ * Of pairs `[up, out]`, those that no other pair reaches at least as far both up and out: the highest first.
+ * @param {readonly (readonly [number, number])[]} pairs
+ */
+export function corners(pairs) {
+  const kept = [];
+  for (const p of [...pairs].sort((a, b) => b[0] - a[0] || b[1] - a[1])) if (kept.length === 0 || p[1] > kept[kept.length - 1][1]) kept.push(p);
+  return kept;
+}
+
+/** The file's text: one line a key. */
+export function textOf(tops) {
+  return JSON.stringify(tops, null, 1).replace(/\[\n\s+(-?[\d.]+),\n\s+(-?[\d.]+)\n\s+\]/g, '[$1, $2]').replace(/\[\n\s+(\[[^\]\n]*\](?:,\n\s+\[[^\]\n]*\])*)\n\s+\]/g, (_, rows) => `[${rows.replace(/,\n\s+/g, ', ')}]`) + '\n';
+}
+
 /** The reach of one frame file of a part. */
 export function reachOfFile(root, part, file, anchor) {
   return reach(decodePng(readFileSync(join(root, 'assets-src', part, file))), anchor);
@@ -81,21 +105,27 @@ export function read(root = ROOT) {
     const part = JSON.parse(readFileSync(file, 'utf8'));
     if (part.looks.length !== 1) throw new Error(`tops: ${name} holds ${part.looks.length} looks; one is read`);
     let topPx = 0, topFrame = '', sidePx = 0, sideFrame = '';
+    const byKey = new Map();
     for (const f of part.frames) {
       const r = reachOfFile(root, name, f.file, part.anchor);
       if (r === null) throw new Error(`tops: ${name}: the frame ${f.name} is clear all over`);
       if (r.topPx > topPx) { topPx = r.topPx; topFrame = f.name; }
       if (r.sidePx > sidePx) { sidePx = r.sidePx; sideFrame = f.name; }
+      const key = keyOf(f.name);
+      if (!byKey.has(key)) byKey.set(key, []);
+      byKey.get(key).push([r.topPx, r.sidePx]);
     }
     const perPx = part.size.L / part.size.px;
-    parts[name] = { look: part.looks[0].look, form: part.looks[0].form, frames: part.frames.length, topPx, topFrame, sidePx, sideFrame, topL: round(topPx * perPx), sideL: round(sidePx * perPx), framesSha256: mark(name, root) };
+    const keys = {};
+    for (const [key, pairs] of byKey) keys[key] = corners(pairs).map(([up, out]) => [round(up * perPx), round(out * perPx)]);
+    parts[name] = { look: part.looks[0].look, form: part.looks[0].form, frames: part.frames.length, topPx, topFrame, sidePx, sideFrame, topL: round(topPx * perPx), sideL: round(sidePx * perPx), keys, framesSha256: mark(name, root) };
   }
-  return { note: 'MADE BY src/world/bodies/big/tops.mjs from every frame of assets-src/<part>/. Never edit by hand. In L above the ground point and to a side of it, the frames as painted: src/world/bodies/big/top.ts adds the stretch and the lean of the code.', parts };
+  return { note: 'MADE BY src/world/bodies/big/tops.mjs from every frame of assets-src/<part>/. Never edit by hand. In L above the ground point and to a side of it, the frames as painted: src/world/bodies/big/top.ts adds the stretch and the lean of the code, key by key (`keys`: each key\'s corners, `[up, out]` in L).', parts };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const now = read();
-  const made = JSON.stringify(now, null, 1) + '\n', count = Object.keys(now.parts).length;
+  const made = textOf(now), count = Object.keys(now.parts).length;
   if (process.argv.includes('--check')) {
     const kept = readFileSync(join(ROOT, OUT), 'utf8');
     if (kept !== made) { console.error(`tops --check: ${OUT} is not what the parts hold now; run node src/world/bodies/big/tops.mjs`); process.exit(1); }

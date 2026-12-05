@@ -1110,15 +1110,21 @@ function alive(state: State, id: number): boolean {
 /**
  * What stands on the field on this tick, as far as the rows ask (./plan-of-level.ts, LiveNow): a lesson's
  * beat and whether it is an event-only lesson's; the gold runner; an event in play, as the sweep counts it
- * (formSweep: a warning that runs, or a body it brought); the row's last quiet seconds.
+ * (formSweep: a warning that runs, or a body it brought); the event-only flock (ENEMIES-behaviours.md l.649,
+ * "while active"); the row's last quiet seconds.
+ * PICK (l.649, "while active", names no start and no end of the flock's time): from the step its bodies form
+ * outside an edge (its own hand marks the lane from then) to the step the last of them is off the field. To
+ * undo: one line here.
  */
 export function liveNow(state: State, ctx: Ctx, level: LevelData): LiveNow {
   const own = ownOf(state);
+  const brought = bodies(state).filter((e) => e.form === 'event');
   return {
     lessonBeat: state.clock.tick < own.lessonUntil,
     eventLesson: own.eventBeatUntil !== undefined && state.clock.tick < own.eventBeatUntil,
     gold: own.gold !== undefined && own.gold.id >= 0 && alive(state, own.gold.id),
-    scripted: own.pending.length > 0 || bodies(state).some((e) => e.form === 'event'),
+    scripted: own.pending.length > 0 || brought.length > 0,
+    flock: brought.some((e) => e.role === SWEEP_ROLE),
     quiet: quietAt(level, waveS(state, ctx)),
   };
 }
