@@ -44,7 +44,6 @@ import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { needOf, over, widestPiece } from '../ui/own-words';
 import { designBox } from '../ui/window-rule';
 import type { Family } from '../ui/window-rule';
-import { hasWords } from '../ui/words';
 import { packOf } from '../world/index';
 import { PACKS } from '../world/sheets/load';
 import { ROADS } from './roads';
@@ -52,13 +51,8 @@ import type { RoadScreen } from './roads';
 
 /** The word of the build's environment that opens the door, and the value that gives it (src/app/main.ts reads them). */
 export const REVIEW_WORD = 'VITE_REVIEW_COPY';
-/** The key of the line (ordered of the data builder by the lead, Dec 5, 2026, 12:06 AM MT). */
+/** The key of the line: the table of words holds it (src/data/text.json), and the line is read from there alone (row O1407). */
 export const REVIEW_LINE = 'menu.review.open_levels';
-/**
- * STAND-IN, until the data holds `REVIEW_LINE`: the lead's working words (12:07 AM MT), a local copy of that one
- * row, as the lead ordered at 12:06 AM MT. Where the table holds the key this is not read.
- */
-export const REVIEW_LINE_STAND_IN = 'Review copy: every loaded level is open.';
 /** The name of the line's element: a built game that holds this name holds the door. */
 export const REVIEW_NAME = 'review line (the review door of the play copy, src/app/review-door.ts)';
 /** The name of the borrowed button. */
@@ -148,7 +142,7 @@ function withLine(file: LayoutFile): LayoutFile {
   const shape = shapes[file.shape]!;
   const gap = shape.gap_min;
   const d = designBox(file.shape);
-  const said = hasWords(REVIEW_LINE) ? { text_key: REVIEW_LINE } : { text: REVIEW_LINE_STAND_IN };
+  const said = { text_key: REVIEW_LINE };
   const el = (x: number, y: number, width: number): LayoutElement | null => {
     if (!(width > 0)) return null;
     const made: LayoutElement = { name: REVIEW_NAME, box: [x, y, width, 0], style: 'small', size: shape.label_min, scales: true, ...said };
@@ -214,7 +208,7 @@ function withLaneLine(file: LayoutFile): LayoutFile {
   const all = laneThings(file);
   const shape = shapes[file.shape]!;
   const gap = shape.gap_min;
-  const said = hasWords(REVIEW_LINE) ? { text_key: REVIEW_LINE } : { text: REVIEW_LINE_STAND_IN };
+  const said = { text_key: REVIEW_LINE };
   const h = boxOf(header);
   const [left, right] = [h[X], h[X] + h[W]];
   /** The line at a place, as high as its words ask at that width; `top` is given the height and answers the line's top. */
