@@ -70,6 +70,11 @@ seam: outside the contract's folder the four words stand only in tests/sim/contr
 (`Host.ruleStart` is the enemies' own frame's word and cannot be asked by a boss's body; the seam is its
 way.) To build it is two halves: the enemies' answer and the frame's four calls; no round is named.
 
+THE RULE FILES' MOVE, as told to A at 10:41 PM MT: beats.ts's `sayChain` sends one event (`bossBeat`, B429)
+and sets nothing (STATED, read: its body is one call of sayMoment, which emits); the hash covers the state
+but `log` (STATED: src/sim/contract/README.md), so no hashed thing moves. `npm run replay` was NOT RUN by me
+on this rev: UNKNOWN by measure; the whole run's 1129 files passed.
+
 PICKS: 1 (src/sim/boss/index.ts l.2790, B429's tick: said where a lunge or a charge begins its strike).
 NOT DONE: O1300 (the cut at one made angle; waits for the Quake as a holed shape; no round named). The
 flag's whole lattice (only on the lead's word). The 4 giants' bossBeat lines (B247, B613, B347, B611: they
