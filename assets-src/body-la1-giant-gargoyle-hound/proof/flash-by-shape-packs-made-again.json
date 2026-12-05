@@ -1,0 +1,111 @@
+{
+ "body": "Giant Gargoyle Hound",
+ "before": "BEFORE, caad0704: the painter asks the pack for the stored flash frame",
+ "after": "AFTER, 965039a9 and the packs made again without the flash frames (not committed: the sheets builder's)",
+ "windows": [
+  {
+   "window": "wide",
+   "level": "LA1.2",
+   "seed": "0",
+   "step": 18521,
+   "ride": "2f2f73b710a9",
+   "box": [
+    520,
+    548,
+    699,
+    681
+   ],
+   "counts": {
+    "on": {
+     "box": 37,
+     "boxPx": 23807,
+     "most": 1,
+     "whole": 1710,
+     "wholePx": 2073600,
+     "mostWhole": 1,
+     "before": "la1-2-none-seed-0-wide-s18521-wide.png",
+     "beforeSha256": "68e09ea1af95",
+     "after": "la1-2-none-seed-0-wide-s18521-wide.png",
+     "afterSha256": "dff80f0173a8"
+    },
+    "reduced": {
+     "box": 40,
+     "boxPx": 23807,
+     "most": 1,
+     "whole": 1713,
+     "wholePx": 2073600,
+     "mostWhole": 1,
+     "before": "la1-2-none-seed-0-wide-s18521-wide-flashing-reduced.png",
+     "beforeSha256": "889808682afc",
+     "after": "la1-2-none-seed-0-wide-s18521-wide-flashing-reduced.png",
+     "afterSha256": "c506efe9dffa"
+    },
+    "off": {
+     "box": 48,
+     "boxPx": 23807,
+     "most": 1,
+     "whole": 1721,
+     "wholePx": 2073600,
+     "mostWhole": 1,
+     "before": "la1-2-none-seed-0-wide-s18521-wide-flashing-off.png",
+     "beforeSha256": "e2b0b0c1bc06",
+     "after": "la1-2-none-seed-0-wide-s18521-wide-flashing-off.png",
+     "afterSha256": "f3859811446f"
+    }
+   },
+   "pxPerL": 64.918
+  },
+  {
+   "window": "phoneUpright",
+   "level": "LA1.2",
+   "seed": "0",
+   "step": 18568,
+   "ride": "2c0b49f8fab2",
+   "box": [
+    888,
+    945,
+    1153,
+    1142
+   ],
+   "counts": {
+    "on": {
+     "box": 201,
+     "boxPx": 52205,
+     "most": 1,
+     "whole": 3241,
+     "wholePx": 3013524,
+     "mostWhole": 1,
+     "before": "la1-2-none-seed-0-phone-upright-s18568-phoneUpright.png",
+     "beforeSha256": "14ece28d11fa",
+     "after": "la1-2-none-seed-0-phone-upright-s18568-phoneUpright.png",
+     "afterSha256": "95e86a991fb3"
+    },
+    "reduced": {
+     "box": 220,
+     "boxPx": 52205,
+     "most": 1,
+     "whole": 3260,
+     "wholePx": 3013524,
+     "mostWhole": 1,
+     "before": "la1-2-none-seed-0-phone-upright-s18568-phoneUpright-flashing-reduced.png",
+     "beforeSha256": "c439a957ac5e",
+     "after": "la1-2-none-seed-0-phone-upright-s18568-phoneUpright-flashing-reduced.png",
+     "afterSha256": "5db3ff2cb08e"
+    },
+    "off": {
+     "box": 229,
+     "boxPx": 52205,
+     "most": 1,
+     "whole": 3269,
+     "wholePx": 3013524,
+     "mostWhole": 1,
+     "before": "la1-2-none-seed-0-phone-upright-s18568-phoneUpright-flashing-off.png",
+     "beforeSha256": "773b7c1748c1",
+     "after": "la1-2-none-seed-0-phone-upright-s18568-phoneUpright-flashing-off.png",
+     "afterSha256": "5ffdb2ffd8cc"
+    }
+   },
+   "pxPerL": 96.442
+  }
+ ]
+}

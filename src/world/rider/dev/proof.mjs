@@ -17,8 +17,6 @@
 //                                               ride runs to its end, <limit> steps at most: the picture of him down. Into out/work/rider/states/.
 //     --frost <rank>                            with any of the others: THE FROST BY THE PAGE'S HAND: his item made to say that rank of the frost in its
 //                                               `look` (level.ts; index.ts `frostRank`); the states then go to out/work/rider/states-frost<rank>/
-//     --flash stored                            with any of the others: THE WHITE SHAPES AS THEIR STORED FRAMES though the scene's sink makes them at the
-//                                               draw (index.ts, Proof `stored`); with --states or --death the pictures go to <folder>-stored/.
 //                                               --tag <word> with --states or --death: into <folder>-<word>/ (a second base of packs beside the first)
 //     --hurt off                                with any of the others: no outline of the hurt (the flash as it was before rule 7 of addendum 012)
 //     --reduce on                               with any of the others: Reduce Motion on, as the app sets it (the scene told, the rules given
@@ -113,7 +111,7 @@ const gilts = typeof a.gold !== 'string' ? [] : a.gold.split(';').map((one) => {
   return [name, how];
 });
 const capeLook = a.cape === 'bare' ? 'bare' : 'edged';
-const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : '', a.flashing === 'reduced' || a.flashing === 'off' ? `flashing=${a.flashing}` : '', a.frost === undefined ? '' : `frost=${Number(a.frost)}`, a.flash === 'stored' ? 'flash=stored' : ''].filter(Boolean).join('&');
+const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : '', a.flashing === 'reduced' || a.flashing === 'off' ? `flashing=${a.flashing}` : '', a.frost === undefined ? '' : `frost=${Number(a.frost)}`].filter(Boolean).join('&');
 const LEVEL = `/src/world/rider/dev/level.html${asked ? `?${asked}` : ''}`;
 
 const server = await createServer({
@@ -159,7 +157,7 @@ try {
       break;
     }
     if (a.states !== undefined) {
-      const dir = (a.frost === undefined ? 'out/work/rider/states' : `out/work/rider/states-frost${Number(a.frost)}`) + (a.flash === 'stored' ? '-stored' : '') + (typeof a.tag === 'string' ? `-${a.tag}` : '');
+      const dir = (a.frost === undefined ? 'out/work/rider/states' : `out/work/rider/states-frost${Number(a.frost)}`) + (typeof a.tag === 'string' ? `-${a.tag}` : '');
       mkdirSync(at(dir), { recursive: true });
       const haltStep = Number(a.states), after = Number(a.after ?? 100), limit = Number(a.limit ?? 6000);
       const shots = {};
@@ -378,7 +376,7 @@ try {
     if (a.death !== undefined) {
       // no still: the fall by the rules' own death (the pictures never committed)
       if (key !== only) { await context.close(); continue; }
-      const dir = `out/work/rider/fall${key === 'wide' ? '' : `-${key}`}` + (a.flash === 'stored' ? '-stored' : '') + (a.death !== undefined && typeof a.tag === 'string' ? `-${a.tag}` : '');
+      const dir = `out/work/rider/fall${key === 'wide' ? '' : `-${key}`}` + (a.death !== undefined && typeof a.tag === 'string' ? `-${a.tag}` : '');
       rmSync(at(dir), { recursive: true, force: true });
       mkdirSync(at(dir), { recursive: true });
       const from = Number(a.death);
