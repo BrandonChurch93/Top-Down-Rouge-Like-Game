@@ -754,6 +754,50 @@ try {
       await w.context.close();
     }
   }
+  // THE POWDER-BADGER'S KEGS, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the lead's order of Dec 5, 2026, 3:56 AM MT; dev.ts, kegsHere;
+  // dev/kegs.ts). --kegs 22680[,..] makes the stills of each tick: bare; three Landing rings of Card Bo1 a throw apart, alone and with their
+  // kegs in the air; three blasts at three ages, their rings alone and with them; four rolling kegs. Places in L from the middle of the window.
+  if (typeof a.kegs === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const ticks = a.kegs.split(',').map(Number).sort((x, y) => x - y);
+    const by = 'the dev page: stand-in Landing rings shown to the scene in a copy of the state and the draft painter of dev/kegs.ts on stand-in shots (dev.ts, kegsHere); not of a ride, no Badger stands here, nothing of it in the game';
+    // --kegsat dx,dy: the sheet's things moved so far (in L) from the middle of the window, to open floor
+    const off = typeof a.kegsat === 'string' ? a.kegsat.split(',').map(Number) : [0, 0];
+    const there = (p) => ({ ...p, dx: p.dx + off[0], dy: p.dy + off[1] });
+    const spots = [{ dx: 2.0, dy: -1.6 }, { dx: -2.3, dy: 1.2 }, { dx: 1.2, dy: 2.6 }].map(there);
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
+        const shoot = async (what, opts) => {
+          const shot = await w.page.evaluate(([o]) => { const laid = window.effectsDev.kegsHere(o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [opts]);
+          const file = save(`kegs-${name}-t${t}-${what}.png`, shot.url);
+          facts.push({ ...base, file, what, laid: shot.laid, unpainted: shot.unpainted, knight: shot.knight });
+          console.log(`effects still: ${file}`);
+        };
+        await shoot('bare', null);
+        // the throws a gap apart: the share of each tell at one moment is read of the page (the tell's and the gap's ticks, by name from src/data)
+        const first = await w.page.evaluate(() => window.effectsDev.kegsHere({ lobs: [] }));
+        const gap = first.gapTicks / first.tellTicks;
+        const from = there({ dx: -1.5, dy: -3.2 });
+        const lobs = spots.map((sp, i) => ({ ...sp, share: 0.9 - gap * i }));
+        await shoot('lob-rings', { from, lobs, kegs: false });
+        await shoot('lob', { from, lobs });
+        const blasts = spots.map((sp, i) => ({ ...sp, share: [0.06, 0.4, 0.75][i] }));
+        await shoot('blast-rings', { from, blasts, kegs: false });
+        await shoot('blast', { from, blasts });
+        const rolls = [{ dx: -2.6, dy: -2.4, way: 0, rolled: 0.5 }, { dx: 1.6, dy: -2.4, way: 0, rolled: 1.5 }, { dx: 2.8, dy: 1.2, way: Math.PI / 2, rolled: 0.5 }, { dx: -2.6, dy: 2.2, way: -Math.PI / 4, rolled: 1.5 }].map(there);
+        await shoot('roll', { rolls });
+        await w.page.evaluate(() => window.effectsDev.kegsHere(null));
+      }
+      writeFileSync(`${OUT}/kegs-${name}.json`, JSON.stringify(facts));
+      await w.context.close();
+    }
+  }
   // THE SLOWED MARK AND THE SPARK ON A BIG BODY, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the lead's rulings of Dec 5, 2026, 6:39 AM and
   // 2:58 AM MT; dev.ts, bigNow, slowHere, sparkHere). --slowed scan:600,36000,30 says the ticks at which a living big body stands in the window
   // (and its act); --slowed 18300[,..] makes the stills of each tick on the big body nearest the knight: bare; the slowed mark as built, as paint

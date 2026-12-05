@@ -1,0 +1,194 @@
+// THE POWDER-BADGER'S KEGS, A SHEET'S DRAFT, NOTHING OF IT IN THE GAME (the lead's order of Dec 5, 2026,
+// 3:56 AM MT: "AN ENEMY'S SHOT IS YOURS ... then Badger's kegs ... A sheet each to me first, on land 1's
+// floor, wide and upright phone at 100 and 300 percent ... No takes without my word; say what you would
+// need"; again 5:45 AM MT: "the arrow sheet, the kegs sheet, the Quarrelmaster's bolt").
+//
+// THE PLAN (game-plan/ENEMIES-bosses.md):
+//   l.375 (Card Bo1, Keg Lob, Tell): "three Landing rings (FX6-6, FX6-7) of radius 1.4 L, each where the rider
+//     is at the moment of its throw; throws are 0.4 s apart. Each fill closes inward as the keg's shadow grows
+//     in the ring, over 1.0 s."
+//   l.377 (Strike): "each keg lands at the end of its fill and bursts; the whole ring hurts at once, 0.15 s.
+//     Heavy. Black smoke and splinters, no fire left behind."
+//   l.379: "Also to be drawn: the keg in flight, tumbling, and the blast (with the effects)."
+//   l.388 (Card Bo2, Fuse Roll, Strike): "the keg rolls along the lane at Run; it hurts what it touches (Hit)
+//     and bursts at the end of the lane"; l.390: "Also to be drawn: the rolling keg."
+//
+// NO TAKE: every picture here is a kept piece of a pack: the keg is land 1's own pickup (props-la1/pickup_keg,
+// the props' part), the smoke is the steel part's dust laid dark, the splinters its shards laid in a wood
+// colour, the flash its spark. What a take would mend is said on the sheet.
+//
+// The numbers of the game (the ring's radius, the tell's time, the strike's time, the gap of the throws) are
+// handed in by the page, which reads them by name from src/data: none is typed here. What stands in KEG is the
+// LOOK alone: each a PICK of the sheet, marked.
+import type { WorldSink } from '../../../contracts/world';
+import { edgeAndShadow } from '../../bodies/plan';
+import type { FrameBook } from '../steel';
+
+const TURN = Math.PI * 2;
+const WHITE = 0xffffff;
+const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
+const mix = (a: number, b: number, t: number): number => a + (b - a) * t;
+
+export const KEG_FRAME = 'props-la1/pickup_keg';
+const STEEL = 'fx-steel';
+
+/** The look of the kegs: every line a PICK of the sheet (no line of the plan gives one). */
+export const KEG = {
+  /** PICK K1 (l.379 "the keg in flight, tumbling"): the top of the arc over the ground, as a share of the Landing ring's radius. */
+  peakOfRing: 1.6,
+  /** PICK K2: whole turns of the tumble over one flight. */
+  turns: 1.5,
+  /** PICK K3: the keg drawn this much larger at the top of its arc (nearer the eye) than on the ground. */
+  nearer: 0.25,
+  /** PICK K4 (l.375 "the keg's shadow grows in the ring"): the shadow lies on the ring's MIDDLE from the throw on (where the keg will land, not under where it is), from this share of the keg's width to the whole of it. */
+  shadowFrom: 0.3,
+  /** The shadow's height against its width (a flat disc on the ground). */
+  shadowFlat: 0.5,
+  /** PICK K5: the shadow's paint at the throw and at the landing, as shares of the plan's own shot shadow (`shot_shadow_alpha`). */
+  shadowAlphaFrom: 0.5, shadowAlphaTo: 1.6,
+  /** The shadow as this many discs over each other (a soft edge), as a shot's (../shots.ts). */
+  shadowDiscs: 7, shadowSoft: 0.3,
+  /** The lit fuse: the rope's end in the keg's own picture, from the picture's middle in shares of its width and height (MEASURED on the piece: the rope's tip stands at its top right corner). */
+  fuseAt: { x: 0.44, y: -0.4 },
+  /** PICK K6: the fuse's spark, of the keg's width, and its two sizes turn about by the tick (a sputter). */
+  fuseSize: 0.45, fuseBeat: 3,
+  /** PICK K7 (l.377 "Black smoke and splinters, no fire left behind"): the blast lives this many times the strike's own time. */
+  blastLives: 5,
+  /** The flash is spent with the strike; under `flashing` off it is not laid and under `reduced` it is paint of this much at most. */
+  flashOfRing: 1.15, flashReduced: 0.2,
+  /** The smoke: this many puffs about the middle, from and to these shares of the ring's radius, each this large at birth and at the end (times its picture), rising this share of the ring's radius. */
+  puffs: 7, smokeFrom: 0.15, smokeTo: 0.62, puffFrom: 1.2, puffTo: 2.6, rise: 0.35,
+  /** The dust piece is pale: it is laid dark (a tint multiplies). */
+  smoke: 0x1c1a1a, smokeAlpha: 0.8,
+  /** A smaller, paler copy on each puff's upper left, so that the smoke has a lit side and does not lie flat. */
+  smokeLit: 0x5a5552, smokeLitAlpha: 0.4, smokeLitSize: 0.62, smokeLitOff: 0.16,
+  /** The splinters: the steel part's shards in a wood colour, thrown from and to these shares of the ring's radius. */
+  wood: 0xb07a40, splinters: 5, splinterFrom: 0.25, splinterTo: 1.05, splinterSize: 0.55,
+  /** The scorch left on the ground: a dark soft disc of this share of the ring's radius, gone with the smoke. */
+  scorch: 0.5, scorchAlpha: 0.45,
+  /** PICK K8 (l.390 "the rolling keg"): the keg lies across its way; its picture is turned over each half turn of a keg of its own girth (two faces: the rope over, the rope under); dust behind it. */
+  rollDust: 0.8, rollDustAlpha: 0.5,
+} as const;
+
+/** A keg in the air. Places in L. */
+export interface KegFlight {
+  id: number;
+  /** The ground point it left and how high over it. */
+  from: { x: number; y: number; up: number };
+  /** The middle of its Landing ring. */
+  to: { x: number; y: number };
+  /** The ring's radius, in L. */
+  ringL: number;
+  /** The share of the tell that is spent, 0 the throw, 1 the landing. */
+  share: number;
+}
+
+/** The keg's middle as drawn, its turn and its size. */
+export function kegAt(k: KegFlight): { x: number; y: number; height: number; rot: number; scale: number; ground: { x: number; y: number } } {
+  const t = clamp01(k.share);
+  const gx = mix(k.from.x, k.to.x, t), gy = mix(k.from.y, k.to.y, t);
+  const arc = 4 * t * (1 - t);
+  const height = k.from.up * (1 - t) + KEG.peakOfRing * k.ringL * arc;
+  const side = k.to.x >= k.from.x ? 1 : -1;
+  return { x: gx, y: gy - height, height, rot: side * KEG.turns * TURN * t, scale: 1 + KEG.nearer * arc, ground: { x: gx, y: gy } };
+}
+
+function softDisc(sink: WorldSink, x: number, y: number, w: number, h: number, colour: number, alpha: number): void {
+  const each = 1 - Math.pow(1 - clamp01(alpha), 1 / KEG.shadowDiscs);
+  for (let i = 0; i < KEG.shadowDiscs; i++) {
+    const g = 1 + KEG.shadowSoft * (0.5 - i / (KEG.shadowDiscs - 1));
+    sink.add('disc', x, y, w * g, h * g, 0, colour, each);
+  }
+}
+
+function fuse(sink: WorldSink, book: FrameBook, x: number, y: number, wL: number, hL: number, rot: number, flipped: boolean): void {
+  if (sink.flashing === 'off') return;
+  const sp = book(`${STEEL}/spark-3`);
+  if (!sp) return;
+  const fx = KEG.fuseAt.x * wL, fy = KEG.fuseAt.y * hL * (flipped ? -1 : 1);
+  const px = x + fx * Math.cos(rot) - fy * Math.sin(rot), py = y + fx * Math.sin(rot) + fy * Math.cos(rot);
+  const beat = Math.floor((sink.now ?? 0) / KEG.fuseBeat) % 2;
+  const s = (wL * KEG.fuseSize * (beat ? 1 : 0.7)) / sp.wL;
+  sink.picture(`${STEEL}/spark-3`, px, py, sp.wL * s, sp.hL * s, beat ? 0.6 : 0, WHITE, sink.flashing === 'reduced' ? KEG.flashReduced : 1, 0.5, 0.5, sink.flashing !== 'reduced');
+}
+
+/** THE KEG IN FLIGHT: its shadow growing on the ring's middle, the keg tumbling on its arc, its fuse lit. `shadowAlpha`: the plan's `shot_shadow_alpha`. */
+export function kegFlight(sink: WorldSink, book: FrameBook, k: KegFlight, shadowAlpha: number): boolean {
+  const f = book(KEG_FRAME);
+  if (!f) return false;
+  const t = clamp01(k.share);
+  const sw = (f.wL / 2) * mix(KEG.shadowFrom, 1, t);
+  softDisc(sink, k.to.x, k.to.y, sw, sw * KEG.shadowFlat, edgeAndShadow().shadowRgb, shadowAlpha * mix(KEG.shadowAlphaFrom, KEG.shadowAlphaTo, t));
+  const at = kegAt(k);
+  sink.picture(KEG_FRAME, at.x, at.y, f.wL * at.scale, f.hL * at.scale, at.rot, WHITE, 1, 0.5, 0.5);
+  fuse(sink, book, at.x, at.y, f.wL * at.scale, f.hL * at.scale, at.rot, false);
+  return true;
+}
+
+/** A blast: its middle, the ring's radius, the ticks since the keg landed, the strike's ticks. */
+export interface KegBlast { id: number; at: { x: number; y: number }; ringL: number; ago: number; strikeTicks: number }
+
+/** THE BLAST: a flash spent with the strike, splinters thrown out, black smoke that rises and thins, a scorch; no fire left behind. */
+export function kegBlast(sink: WorldSink, book: FrameBook, b: KegBlast): boolean {
+  const life = Math.max(1, b.strikeTicks * KEG.blastLives);
+  if (b.ago < 0 || b.ago >= life) return false;
+  const t = b.ago / life, left = 1 - t;
+  const R = b.ringL;
+  softDisc(sink, b.at.x, b.at.y, R * KEG.scorch, R * KEG.scorch * KEG.shadowFlat, edgeAndShadow().shadowRgb, KEG.scorchAlpha * left);
+  const out = 1 - (1 - t) * (1 - t);
+  // the black smoke: puffs about the middle that swell, rise and thin
+  const dust = [book(`${STEEL}/dust-1`), book(`${STEEL}/dust-2`)];
+  for (let i = 0; i < KEG.puffs; i++) {
+    const piece = dust[i % 2];
+    if (!piece) continue;
+    const name = `${STEEL}/dust-${(i % 2) + 1}`;
+    const a = (TURN * i) / KEG.puffs + (b.id % 3) * 0.7;
+    const d = i === 0 ? 0 : R * mix(KEG.smokeFrom, KEG.smokeTo, out);
+    const s = mix(KEG.puffFrom, KEG.puffTo, out) * (i === 0 ? 1.3 : 1) * (R / 1.4);
+    const x = b.at.x + Math.cos(a) * d, y = b.at.y + Math.sin(a) * d * 0.6 - R * KEG.rise * out;
+    const alpha = KEG.smokeAlpha * clamp01(left * 1.4);
+    sink.picture(name, x, y, (i % 2 ? -1 : 1) * piece.wL * s, piece.hL * s, a * 0.5, KEG.smoke, alpha, 0.5, 0.5);
+    sink.picture(name, x - piece.wL * s * KEG.smokeLitOff, y - piece.hL * s * KEG.smokeLitOff, (i % 2 ? -1 : 1) * piece.wL * s * KEG.smokeLitSize, piece.hL * s * KEG.smokeLitSize, a * 0.5, KEG.smokeLit, KEG.smokeLitAlpha * alpha, 0.5, 0.5);
+  }
+  // the splinters: thrown fast, then slowing (an ease out), each turned about the middle
+  const shards = book(`${STEEL}/shards`);
+  if (shards) for (let i = 0; i < KEG.splinters; i++) {
+    const a = (TURN * (i + 0.5 * (b.id % 2))) / KEG.splinters + 0.4;
+    const d = R * mix(KEG.splinterFrom, KEG.splinterTo, out);
+    const s = (KEG.splinterSize * R) / shards.wL;
+    sink.picture(`${STEEL}/shards`, b.at.x + Math.cos(a) * d, b.at.y + Math.sin(a) * d * 0.7 - R * 0.25 * Math.sin(Math.PI * out), shards.wL * s, shards.hL * s, a + out * 2, KEG.wood, clamp01(left * 1.6), 0.5, 0.5);
+  }
+  // the flash: spent with the strike
+  const spark = book(`${STEEL}/spark-1`);
+  if (spark && b.ago < b.strikeTicks && sink.flashing !== 'off') {
+    const s = (2 * R * KEG.flashOfRing) / spark.wL * mix(0.6, 1, b.ago / b.strikeTicks);
+    const alpha = 1 - b.ago / b.strikeTicks;
+    sink.picture(`${STEEL}/spark-1`, b.at.x, b.at.y - R * 0.1, spark.wL * s, spark.hL * s, 0, WHITE, sink.flashing === 'reduced' ? Math.min(KEG.flashReduced, alpha) : alpha, 0.5, 0.5, sink.flashing !== 'reduced');
+  }
+  return true;
+}
+
+/** A rolling keg: its ground point, its way on the ground (radians), how far it has rolled (L). */
+export interface KegRoll { id: number; at: { x: number; y: number }; way: number; rolled: number }
+
+/** THE ROLLING KEG: on its side across its way, turned over each half turn of its own girth, its shadow under it, dust behind, its fuse lit. */
+export function kegRoll(sink: WorldSink, book: FrameBook, k: KegRoll, shadowAlpha: number): boolean {
+  const f = book(KEG_FRAME);
+  if (!f) return false;
+  const dx = Math.cos(k.way), dy = Math.sin(k.way);
+  softDisc(sink, k.at.x, k.at.y, f.wL / 2, (f.wL / 2) * KEG.shadowFlat, edgeAndShadow().shadowRgb, shadowAlpha * KEG.shadowAlphaTo);
+  const dust = book(`${STEEL}/dust-1`);
+  if (dust) for (let i = 1; i <= 3; i++) {
+    const s = KEG.rollDust * (0.6 + 0.25 * i) * (f.wL / dust.wL);
+    sink.picture(`${STEEL}/dust-1`, k.at.x - dx * f.hL * 0.7 * i, k.at.y - dy * f.hL * 0.7 * i, dust.wL * s, dust.hL * s, k.way, WHITE, KEG.rollDustAlpha / i, 0.5, 0.5);
+  }
+  // the keg's girth: its picture's height is its width across (it lies on its side in the picture)
+  const half = (Math.PI * f.hL) / 2;
+  const flipped = Math.floor(k.rolled / half) % 2 === 1;
+  // its picture lies along the row: across its way it stands a quarter turn on
+  const rot = k.way + Math.PI / 2;
+  const mid = { x: k.at.x, y: k.at.y - f.hL * 0.5 };
+  sink.picture(KEG_FRAME, mid.x, mid.y, f.wL, flipped ? -f.hL : f.hL, rot, WHITE, 1, 0.5, 0.5);
+  fuse(sink, book, mid.x, mid.y, f.wL, f.hL, rot, flipped);
+  return true;
+}

@@ -1,5 +1,44 @@
 # effects_painter: report (newest on top)
 
+## Q7 THE KEGS SHEET (the Powder-Badger's Keg Lob, blast and rolling keg): A SHEET FIRST, NOTHING BUILT, NO TAKE (written 8:11 AM MT, Dec 5, 2026)
+
+Start 2:32 AM MT, Dec 3; 3219 working minutes at this writing. Takes: 31 made, all `gpt_image_2_6_flare`; none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Ordered Dec 5, 3:56 AM MT ("then Badger's kegs ... A sheet each to me first, on land 1's floor, wide and upright phone at 100 and 300 percent ... No takes without my word; say what you would need") and 5:45 AM MT (the order of the sheets).
+
+### 1. What the plan asks and what stands today
+
+- `game-plan/ENEMIES-bosses.md` l.375 (Card Bo1, Tell): three Landing rings of radius 1.4 L, throws 0.4 s apart, "Each fill closes inward as the keg's shadow grows in the ring, over 1.0 s"; l.377 (Strike): "Black smoke and splinters, no fire left behind"; l.379: "Also to be drawn: the keg in flight, tumbling, and the blast (with the effects)"; l.388, l.390 (Card Bo2): "Also to be drawn: the rolling keg".
+- MEASURED by reading the code of main 5c604899: the scene hands NO item for a keg in the air, a blast or a rolling keg (src/scenes/level/model.ts names none; the rules keep them in the boss's own state, src/sim/boss/bombardier.ts, `own.blasts`, `own.roll`); no body is painted for `enemy_la1_powder_badger`; UNKNOWN whether a level of this main reaches him (I found none).
+- So the sheet is a STAND-IN on the dev page: the Landing rings are hazards built as the rules build them (bombardier.ts, lock: a circle of the card's radius, class Heavy, tell `bombardier.lob.tell_s`, strike by the card: all by name from src/data), shown to the scene in a copy of the state and drawn by the marks' own painter; each keg, blast and rolling keg rides a stand-in shot and is laid by a DRAFT painter, `src/world/effects/dev/kegs.ts` (not loaded by the game). Places are the page's, on open floor of the giant's ring (level 1.1, tick 22680).
+
+### 2. The draft's picks (dev/kegs.ts, `KEG`; each marked there; no line of the plan gives one)
+
+- K1 the top of the arc 1.6 of the ring's radius over the ground; K2 one and a half turns of tumble in a flight; K3 the keg a quarter larger at the top of its arc; K4 the shadow lies on the ring's MIDDLE from the throw on and grows to the keg's own width (l.375's words); K5 its paint by the plan's `shot_shadow_alpha`; K6 a lit fuse at the rope's end, sputtering by the tick; K7 the blast lives 5 times the strike's time: a flash spent with the strike, splinters thrown out, dark puffs that swell, rise and thin, a scorch gone with the smoke; K8 the rolling keg across its way, turned over each half turn of its own girth.
+- The keg's size is the pickup's own (props-la1/pickup_keg, 0.74 by 0.54 L by the pack); the paw's height is a PICK of the page (2 body radii of a boss) until his body is painted and his paw measured, as the Quarrelmaster's bow mouth was.
+- Under `flashing` off the flash and the fuse's spark are not laid; under reduced they are paint, capped.
+
+### 3. The sheet and its measures
+
+`assets-src/fx-keg/proof/Dusk Knight - the Powder-Badgers kegs, a sheet first, the keg in the air, the blast and the rolling keg, wide and upright phone at 100 and 300 percent - main 5c604899 part 1 of 2 - 2624x2424.jpg` (wide) and `part 2 of 2 - 2624x2222.jpg` (upright phone); `kegs_proof.py`, `proof/kegs-measured.json`. Stills: `node src/world/effects/dev/still.mjs --windows <w> --level 1.1 --kegs 22680 --kegsat <dx,dy>`, pack made of this tree's assets-src.
+
+MEASURED on the drawn stills (the script asserts each pair unlike pixel for pixel: bare and rings, rings and rings with kegs, bare and rings of the blasts, those and the blasts, bare and the rolling kegs, and the three states against each other):
+- the rings painted to a radius of 149 px for 149.6 wanted (wide) and 180 for 180.3 (upright): the card's 1.4 L grown by the marks' `mark_paint_outset_L` (src/world/marks/paint.ts l.5);
+- the shadow on the ring's middle 24x12, 44x22, 64x32 px at 6, 30 and 54 of the tell's 60 ticks (wide), 30x15, 53x26, 77x38 (upright): it grows; its middle within 0.4 px of the ring's (0 wanted);
+- each keg's paint about the place the page said, its middle off it by 3.4 to 21 px wide, 3.7 to 25 px upright (0 wanted; the rope hangs to one side of the keg and turns with it, so the box of the paint is not the keg's own middle: a measure of the keg's body alone is NOT made);
+- the blasts' paint 31792, 49569, 59147 px at 3, 18 and 34 of 45 ticks (wide), their box 1.44 to 1.72 of the ring's own width and height;
+- the four rolling kegs' paint 3824, 3817, 3647, 4663 px (wide), 5572, 5498, 5264, 6852 px (upright).
+These figures are of my own script on my own stills: STATED until a test holds them (no test: nothing is built).
+
+### 4. What a fresh eye would fault (kit/FAULTS.md) and what I would need
+
+- One thing reads as another: the ROLLING keg reads as a keg standing on end. The kept picture is a keg lying along the row; turned across its way it shows its flat end. It has two faces alone: motion would stutter.
+- Flat material: the smoke is the steel part's one soft dust piece laid dark, no curl, and it thins to a grey stain late in its life; the splinters are steel shards in a wood colour and read as chips, not staves.
+- One thing reads as another: the keg in the air is the pickup's own picture; a player may read a pickup falling.
+- Empty: no Badger throws it (no body); the keg leaves a point in the air.
+- NEEDED for a build: (1) ONE LINE for kit/REQUESTS.md: the scene lists an item for each keg in the air (its ring's middle, the paw it left, the ticks of its throw and its landing), for each blast (its middle, its tick) and for the rolling keg (its place, its way). (2) For the rolling keg, the smoke and the staves ONE take, on the lead's word: a sheet of the Badger's own keg (4 frames rolling seen from the game's angle, 1 tumbling, 2 puffs of black smoke, 1 burst of staves and hoops), `gpt_image_2_6_flare`, transparent. (3) His painted body, for the paw.
+- MY PICK: the lob and the blast as drawn are good enough to build on kept pieces once the scene hands the items; the rolling keg waits for the take.
+
 ## Q7 BUILT ON THE RULINGS OF 7:43 AM: THE SLOWED MARK AT A BIG FORM'S HEELS, THE CLEAN GLINT, PICK B5; NOT YET HANDED IN (written 7:56 AM MT, Dec 5, 2026)
 
 Start 2:32 AM MT, Dec 3; 3204 working minutes at this writing. Takes: 31 made, all `gpt_image_2_6_flare`; none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
