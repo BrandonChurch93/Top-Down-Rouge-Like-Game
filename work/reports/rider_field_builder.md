@@ -2,6 +2,117 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 6:43 AM MT: B DOOR 1, O447's last limit measured (a narrow door; tests only, the probe not changed; for T48)
+
+Branch `agent/rider-field-door`, cut from `agent/rider-field-pen` 010f904c360de2d5d2391f5d07eb6fcc691492be
+(B PEN 1 with main 5c604899, T46, merged; taken for T47 by the lead's mail of 6:15 AM MT). Since the cut: A
+tests/sim/rider/way-out-door.ts, A tests/sim/rider/way-out-door.test.ts, A
+tests/sim/rider/way-out-door-rides.test.ts, this report. No src, no data; src/data/MANIFEST.json not moved.
+No path of another owner touched; no expect of another's test moved.
+
+THE MERGE OF T46 (not said in a report until now, it would have moved the sha): 010f904c is 1ee69b69 with
+main 5c604899 merged, a merge commit with the trailer. MEASURED on it, alone, 6:08:48 to 6:13:22 AM MT: `npx
+tsc --noEmit` exit 0; `npx vitest run tests/sim/rider tests/sim/field tests/sim/weapons/made_7e_grid.test.ts`
+70 files, 70 passed; 2,047 passed, 4 expected fail; exit 0 (the grid, the one red of my whole run on the
+join, is green on the merge).
+
+THE ROW (work/OWED.md, O447): "a door narrower than about a step may be missed (errs to no way out)". The
+lead's yes of 5:46 AM MT: "O447's last limit as a MEASURE held by a test, no change to the probe before the
+closing gate, a cure only as a question to me with the rides it would move", and "of the nulls the squares
+give where a half-size square finds a way, how many fall on an asking with nothing laid ... by land".
+
+THE MEASURE'S SECOND LOOK (way-out-door.ts, halfSquares): the same wayOut, handed a ctx whose `ticks`
+answers half as many for `route_probe_step_s` alone. So it rides half as far a step, twice as often, over
+squares half as wide. Nothing of src is changed; no hand of the game asks it.
+
+1. MADE DOORS (way-out-door.test.ts; runs in every npm test; MEASURED alone: 8 tests, 6 passed, 2 expected
+   fail, 5.3 s; `WAY_OUT_DOOR_SAY=1 npx vitest run tests/sim/rider/way-out-door.test.ts` prints the table).
+   A wall of two solids across his way with one door, a shape that will hurt over all of his side, time to
+   spare: the door is the one way out. Swept over 33 places of the door to the side of his straight ride.
+   Each cell: places with a way by the squares / by the half-size squares, of 33. A new save's speed, 4 L a
+   second (a step 0.4 L); the width is how much wider the door is than his padded body (1.02 L).
+
+   | wider by | pillars | pillars, 1/4 turned | pillars, 1/2 turned | long | long, 1/4 turned | long, 1/2 turned |
+   |---|---|---|---|---|---|---|
+   | -1/8 step (shut) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+   | 0 | 1 / 1 | 0 / 0 | 0 / 0 | 1 / 1 | 0 / 0 | 0 / 0 |
+   | 1/8 step (0.05 L) | 13 / 25 | 13 / 23 | 9 / 23 | 13 / 25 | 0 / 0 | 0 / 5 |
+   | 2/8 step (0.10 L) | 26 / 33 | 29 / 33 | 25 / 32 | 25 / 33 | 0 / 33 | 8 / 32 |
+   | 3/8 step (0.15 L) | 33 / 33 | 33 / 33 | 33 / 33 | 32 / 33 | 30 / 33 | 28 / 33 |
+   | 4/8 to 8/8 step | 33 / 33 | 33 / 33 | 33 / 33 | 33 / 33 | 33 / 33 | 33 / 33 |
+
+   ("pillars": the door is the round ends of the wall's two halves; "long": three steps long with straight
+   sides; "turned": the scene turned by that part of the angle between two bearings, 22.5 degrees.)
+
+   THE PLAN'S OWN LEAST ROUTE AS A DOOR (ENEMIES-behaviours.md l.39, "between two solids 1.16 L",
+   `way_out_clear_L`; 0.14 L wider than his padded body), same cells:
+
+   | speed | pillars | pillars, 1/4 | pillars, 1/2 | long | long, 1/4 | long, 1/2 |
+   |---|---|---|---|---|---|---|
+   | 4 L a second (a new save) | 33 / 33 | 33 / 33 | 32 / 33 | 32 / 33 | 25 / 33 | 23 / 33 |
+   | 4.8 L a second (`mount_speed_cap_L_s`) | 27 / 33 | 27 / 33 | 28 / 32 | 26 / 33 | 2 / 33 | 20 / 32 |
+
+   WHAT THE TESTS HOLD: (a) a door narrower than his padded body is a way by neither look: the limit never
+   errs to a way; (b) a door half a step or more wider than his padded body is found at every place, every
+   kind, every turn; (c) AS BUILT, narrower than half a step some open doors are answered as no way out
+   where the half-size squares find the way, and the plan's 1.16 L door is among them at both speeds; (d)
+   the half-size look finds a door at no fewer places than the squares in every row; and two `it.fails`,
+   WANTED, NOT SO TODAY: every open door found; the 1.16 L door found at every place at both speeds.
+
+   SO THE ROW'S WORDS ARE TOO WIDE BY HALF AND TOO KIND IN ONE PLACE: on these doors nothing half a step
+   (0.2 L at a new save's speed) or more wider than his body is missed, not "about a step"; but the plan's
+   own least route between two solids, 1.16 L, IS narrower than that, and a long door of that width that
+   lies off the bearings is missed at most places at the mount's top speed (2 of 33 found).
+
+2. RIDES (way-out-door-rides.test.ts). In every npm test: one ride, LA1.1 by a new save's rider, asked
+   only what holds for any ride (the sums; neither asking moves the state's hash). MEASURED alone: 1 test
+   passed, 12.3 s. THE WHOLE MEASURE is a hand's run of the same file, `WAY_OUT_DOOR=whole nice -n 15 npx
+   vitest run tests/sim/rider/way-out-door-rides.test.ts`: MEASURED on this tree, alone, 6:22:24 to 6:42:18
+   AM MT, 1 test passed, 1,191.6 s, 20 whole rides (the first level of each land by a new save's rider and
+   by the all-upgrades rider, seed 1; LA4.6 and LA4.10 by the all-upgrades rider, seeds 1 and 2). Every
+   asking a hand of the game made, answered by both looks ("bare": asked with nothing laid, a ridge's lay or
+   raise or an effect's lay):
+
+   | land | rides | asked | of them bare | none by the squares | of them bare | MISSED (none by the squares, a way by the half-size) | of them bare | the other way round |
+   |---|---|---|---|---|---|---|---|---|
+   | 1 | 2 | 263 | 0 | 0 | 0 | 0 | 0 | 0 |
+   | 2 | 2 | 328 | 18 | 3 | 0 | 0 | 0 | 1 |
+   | 3 | 2 | 452 | 38 | 0 | 0 | 0 | 0 | 0 |
+   | 4 (the Sand Ridges) | 6 | 4,998 | 608 | 60 | 0 | 0 | 0 | 6 |
+   | 5 | 2 | 531 | 64 | 3 | 0 | 0 | 0 | 0 |
+   | 6 | 2 | 1,081 | 501 | 1 | 0 | 1 | 0 | 0 |
+   | 7 | 2 | 519 | 0 | 3 | 0 | 1 | 0 | 2 |
+   | 8 | 2 | 638 | 0 | 2 | 0 | 0 | 0 | 1 |
+   | all | 20 | 8,810 | 1,229 | 72 | 0 | 2 | 0 | 10 |
+
+   THE LEAD'S QUESTION, by land: of the askings with nothing laid, NONE was answered "no way out" by the
+   squares at all (0 of 1,229; 0 of 608 on the Sand Ridges' land), so none was missed: in these rides O611
+   cost no ridge its raise and no effect its lay. Of all askings the squares missed a way the half-size
+   look finds at 2 of 8,810 (LA6.1 and LA7.1, the all-upgrades rider, one asking each, a shape laid); the
+   half-size look found none where the squares find a way at 10 (my reading, not measured: it asks his
+   speed among bodies at twice the places, so in a crowd it is no wider look than the squares).
+   A ride is what the whole game makes of a seed: these counts are this tree's (T46's main with B PEN 1) and
+   no count of a ride is an expected number of the test.
+
+   STATED, my own probe before the test was written (a throwaway file, not committed; same wrapper): LA4.3,
+   LA4.5 and LA4.8 by the all-upgrades rider on seeds 1 and 2, six rides: asked 4,039, bare 390, none 70
+   (bare 0), missed 3 (one tick of LA4.5 seed 2, three askings, a shape laid), the other way round 23.
+
+3. A CURE, NOT BUILT AND NOT ASKED. The figure shows no need: 2 askings of 8,810, none of them bare, and
+   the limit errs to "no way out" alone (an attack waits or is given up, a ridge crumbles; never a hit he
+   could not leave). STATED, a throwaway change on my tree, reverted and not committed: with squares of
+   half a step at the plan's own 0.10 s step the pillar doors are found more often (1.16 L at 4.8 L a
+   second: 33, 33, 33 of 33) but the long door off the bearings is not (1.16 L at 4.8 L a second, a quarter
+   turned: 5 of 33): there the limit is the stride and the 16 bearings, which are the plan's own words
+   (l.39, "`route_probe_step_s` 0.10 s and `route_probe_directions` 16"), not my squares. A cure of that is
+   a change of the plan's numbers and would move every ride that asks the way out.
+
+PICKS: none (a measure; no rule of the game is read anew).
+
+NOT DONE: the whole measure is not ridden by the whole npm test (it would add about 20 minutes alone);
+it is a hand's run, named above. No cure. The mapper's row O1443 (src/world/rider/dev/wall-ride.mjs) is not
+mine: the path and its one commit cb061f32b are the knight painter's; said to the mapper at 6:35 AM MT.
+
 ## Dec 5, 2026, 5:38 AM MT: B PEN 1, the way out of a barrier alone (OWED O611, gate line M9; for T47)
 
 Branch `agent/rider-field-pen`, cut from trial/t46 7df387d3 (which holds B EASE 1 758a96fb) and holding the
