@@ -7,6 +7,30 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## T47: THE GUARD OVER THE LANDED MAIN 5c604899 (ONE sha); THE RECORD OF TWELVE HANDED ON AT THE LANDING, written Dec 5, 2026, 6:11 AM MT (sandbox clock by `TZ=America/Boise date`)
+
+Orders: the lead's mails of Dec 5, 5:18 AM (hold the record against the landed main's dist and hand it on) and 6:08 AM (T46 landed: main 5c6048991dc6201c6fff1fdd63265e876e0c529c, tree d93120f20f72cd76f895fe4c24239d24a978f808; the guard hand-in over this main as ONE sha for T47).
+
+### The record of twelve at the landing
+- MEASURED 6:02 AM: origin/main 5c6048991dc6201c6fff1fdd63265e876e0c529c has the tree of the child 958ffeb0 (d93120f2). Built from a clean checkout of it (`npm run build`, exit 0): dist 3,668 files, 122,670,702 bytes, sum 2ac8d6b1ddf298d0995c38dbed9f4eea189fb28c34dab093a715db023eba360f, equal to the record's.
+- The record handed to the scaffold's and the tools' builders at 6:02 AM: the one made on the child (alone, 4:58:58 to 5:17:14 AM; GATE 2 PASS 12 of 12 pairs, the real-frames leg 2 of 2; sha256 cc6a58596ab9e777d6edca50af1bcf519eb7e84e9a0fa8df49021f47957fa24c). Its commit field names the child; the twelve were NOT ridden again on 5c604899 (same tree, same dist).
+- STATED by the scaffold's builder (its mail of 6:06 AM): the record is in its place with the same sha256, the closing gate's own build has the same sum, and its gate holds a record by the dist's sum.
+
+### The guard hand-in (this commit: the merge of main 5c604899 into agent/capture-guard)
+- What it holds beyond main, by path: `tools/lib/judged-ride.mjs` (`playersRide(replay, { rules, cfg, bar? })`), `tests/capture/players-ride.test.ts` (new; every file of replays/ and judged/), `tests/capture/game-interface.test.ts` (the true-door test), this report. No file under src/. src/data/MANIFEST.json not moved.
+- MEASURED on the merged tree, alone, 6:03:20 to 6:11:14 AM: `npx tsc --noEmit -p .` exit 0; `npx vitest run` of the 29 files that read a stored ride or the capture's tools and all of tests/capture: 40 files passed, 659 tests passed, 1 skipped, 1 todo, 465 s, exit 0. One line of noise in it: "WebSocket server error: Port 24678 is already in use" (tests/capture/rates.test.ts; no test red).
+- NOT RUN: the whole `npm test` (the rev touches no file under src/; the lead's rule asks a whole run where a rev touched src).
+- AT T47's JOIN every real ride moves by design (D PACK, ELITES 33): tests/capture/players-ride.test.ts reads the nine stored rides and is green only on rides of the join's data set and rules; it is to be read after the nine, the six and the twelve are recorded anew.
+- The first ten minutes looked at (my own eye, STATED): twelve stills by the view tool's true door (`gamePng`, alpha 1) on the child's page, the upright-phone judged ride of seed 20261203 at seconds 2, 20, 60, 150, 300, 450, 600 and replays/la1-1-all-seed-0.json in the sideways phone at seconds 8, 90, 240, 420, 570: no new fault seen. The white broken ring about the elite at second 300 reads to me as the plan's "broken neutral aura" about a body (src/sim/contract/types.ts l.853, the Captain's rally aura); I did not hold it against the world's painter.
+
+### The first Level up's opening picture, where its script goes (my own probe, a scratch under out/work/, STATED until a test holds it; software card)
+- Run: the child 958ffeb0's page built unminified into out/work/ (never committed), the wide judged ride by `?mode=autopilot`, Chromium's own CPU profile over steps 300 to 700 and 700 to 3,200, ALONE, 5:43 to 5:47 AM.
+- The picture in which the FIRST Level up opens (step 501): script 119.5 ms. By the profile: showScreen 107.5 ms, of it the glow of src/ui/compose.ts l.957 (radialOf, with washBytes of src/ui/paint.ts l.799) 42.1 ms in plain script (washBytes itself 25.3 ms), 51 calls of texImage2D (1.01 megapixels, the screen's words each as a picture of its own) 24.0 ms, the words' measuring about 8 ms.
+- The later Level ups open in 32.8 ms (step 1,173), 63.2 ms (step 1,900) and 38.7 ms (step 3,015): the glow is not made again; 43 to 46 calls of texSubImage2D (0.67 to 0.78 megapixels) each time.
+- Also seen between steps 700 and 3,200: one stretch of 82 ms that is the garbage collector alone (with the profiler on; UNKNOWN without it and on a real machine).
+- What it means for a player is UNKNOWN on a real card: the rules stand still while the Level up opens, so a tenth of a second there is before a choice and not inside the fight. For the screens' builders, not a row asked.
+
+
 ## T46: THE SIX ON THE UNION, R134's AFTER, THE REVIEW DOOR RIDDEN IN LANDS 4 AND 5, THE TWELVE ON THE JOIN AND ON THE CHILD, THE GUARD ON THE NEW NINE, written Dec 5, 2026, 5:38 AM MT (sandbox clock by `TZ=America/Boise date`)
 
 Orders: the lead's mails of Dec 5, 2:38 AM (the data set moves to d9acfedf; the six anew on the union's head as ONE child), 2:46 AM (R134's after on the union), 3:24 AM (the union trial/t46 7df387d3a573f131ad1c649fbabc48c720e5b5c9, tree 564597d4037682c13fe1215db358b5f1173af0ed; the probe, the six, the review-door rides of lands 4 and 5, the twelve).
