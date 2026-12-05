@@ -3,6 +3,88 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## MARKS 24: the aura's own colour, the second listing counted once, the Archon's slabs seen (Dec 4, 2026, 10:33 PM to 11:35 PM MT)
+
+HAND-IN: the sha of this commit, mailed to the lead (branch agent/world-marks-dense), over the taken MARKS 23 261eda97 and holding main
+aad6367d by a merge. It holds NO branch of another that is not handed in: neither the pipeline builder's DV49
+(7de59484) nor the scene builder's R123 listing (18e09ea8); both were measured on local unions that were
+never pushed and are deleted.
+
+WHAT IT HOLDS
+- THE AURA'S COLOUR (the lead's answer 3 of 10:32 PM MT: "a colour word of the aura own in the data, warm
+  bone, read by name, no strength under 1"). `src/world/marks/numbers.ts`: the name `neutral_aura_inner_rgb`
+  (AURA_INNER_NAME), read from the data's picks (`views.picks`, the pipeline builder's ruling of 10:44 PM
+  MT: "a PICK of the view picks ..., NOT settingWord"), by `auraInnerOf`; `paint.ts`: a neutral cue whose form
+  is `aura` wears it, every other neutral cue the off-white as before; strength 1.
+  PICK 33 (the lead's answer 3; the pipeline builder's mail of 10:44 PM MT, point 2): where the data holds no
+  such pick, or one that is no colour word, the aura wears the cue's off-white `neutral_cue_inner_rgb` and
+  nothing throws (the lead's rule: a throw in a painter must never stop the picture). To undo: delete the
+  fallback when DV49 is in main. ON THIS SHA THE DATA HOLDS NO SUCH PICK: the aura is drawn off-white, as
+  before, until the lead joins DV49 at T45; then it is warm bone with no change of mine.
+  The row I sent (my mail to the pipeline builder of 10:36 PM MT, naming the lead's mail and its hour):
+  name `neutral_aura_inner_rgb`, value `#CABA9C`. PICK of the value: the effects painter's bone as it is
+  DRAWN (its `#EAD3A9` at its strength 0.7 over land 1's floor; origin/agent/world-effects,
+  src/world/effects/banner.ts and assets-src/fx-banner/proof/circle-measured.json), so that at strength 1 my
+  aura reads as its measured circle read. Laid by the pipeline builder as pipeline/picks.where.tsv l.4 (DV49).
+  Red first: 86ab2d64 (5 of 7 red), 21d39d1f green (from the settings); then the tests changed red to the
+  picks (4 of 7 red), 1d8973e3 green. Tests: tests/world/marks/aura-colour.test.ts (3),
+  aura-colour-named.test.ts (4, the data's index mocked with the pick added), looks.test.ts.
+- THE AURA MEASURED ON DRAWN STILLS, on a local union of 1d8973e3 with DV49 7de59484 (the pick real, the
+  word found on the picture to the bit): `src/world/marks/dev/aura-band.py`. An own ride of LA1.1 (seed 0,
+  wide; the stored judged ride is refused on DV49's data set), the Captain's Shield-Wall Rally at three
+  steps. MEASURED: the bone against the median floor under it 1.88:1, 2.07:1, 1.85:1; pixel by pixel the
+  tenth to the ninetieth part 1.44 to 2.87:1; 71 to 75% of its pixels inside LR290 (3)'s band 1.5:1 to
+  2.5:1; the floor against the graphite 3.2 to 3.4:1. UNKNOWN: lands 2 to 8.
+  A fresh eye would fault (no number, rule 6): over land 1's pale paving the bone all but joins the stone
+  (the least pixel 1.01:1) and the dash is told by its graphite alone; the graphite is now the louder half.
+- THE SECOND LISTING (the scene builder's mail of 10:33 PM MT: with its switch on, 4 of its tests red from
+  `dev/tick-cover.ts` counting a mark twice). Red first (2 of 12), 689e8492: a mark is counted by its first
+  listing (`item.line !== true`); 92cb7451: line-holed.test.ts takes the first listing, tick-cover.test.ts's
+  type. MEASURED on a local union of 92cb7451 with scene-r123 18e09ea8 and its switch set on by hand (never
+  committed): tsc exit 0; tests/world/marks and tests/scenes/level/mark-line.test.ts, 28 files, 1,070 passed,
+  0 failed. Said to the scene builder at 10:44 PM MT.
+- THE ARCHON'S SLABS (the mapper's row O1313, mine by its pick). `dev/slabs.ts` (the card read by name; the
+  boards as archon.ts lays them), `dev/pack-state.ts` and `pack-still.mjs` (`--lay slabs`),
+  `dev/slab-sheet.py`; red first (6 of 6), then green: tests/world/marks/slabs.test.ts. A DEV LAY, not a ride
+  of the Archon. The sheet is read back from the drawn stills (tell, strike and bare floor proved to differ).
+  MEASURED: the gate-aligned board is drawn 435 x 436 px where two sides are 360 px: 75 px wider, the
+  paint's outset twice (the data's mark_paint_outset_L), which is how wide two neighbours' paints overlap.
+  A fresh eye would fault (no number): one thing reads as another (four squares read as a pinwheel of four
+  bars about a dark disc; the true seams are drawn nowhere; in the tell the two beats look alike, and the
+  plan's bars of l.698 are not painted: the painter is handed no beat); parts pass through each other (the
+  four rims cross and run through each other's fill); a hard line of the tell's front through each slab.
+- THE SWEEP (the lead's point 4 of 10:32 PM MT): NO HIT, so no mail. Looked at: paint.ts, index.ts (the
+  guard's edge is graphite), field.ts, the dev pages (the maker's green box is a dev page's alone), the elite
+  gold (on purpose), the aura about a body (a mark on the ground, ruled), the ice (on purpose).
+
+MEASURED ON THE HAND-IN'S TREE (d92c0114b7a3971fd425ea22b7f9c54b920c6153; the commit over it holds this report alone)
+- `npm test` (nice -n 15, ALONE: nothing ran beside it on my machine but the writing of this report; gc off
+  in the clone), started 10:55 PM MT: 1,134 files, 1,134 passed, 0 failed; 18,029 tests: 17,931 passed,
+  0 failed, 6 expected fail, 77 skipped, 15 todo; 2,322 s; exit 0. No red file, so none to explain.
+- `npm run build` right after it, alone: exit 0 (0 outside addresses that could be loaded).
+- `npx tsc --noEmit -p .`: exit 0 (on 34da8c44's tree, before the merge of main, which brought no code).
+- Free space after the run: 4.6 G of 25 G (df).
+
+PROOFS (assets-src/marks/proof/, entries on top of MADE.txt)
+- Dusk Knight - Marks 24 aura warm bone LA1.1 main e72159e3 with DV49 7de59484 - 1469x1686.png, aura-band-measured.json
+- Dusk Knight - Marks 24 Archon slabs as listed and painted dev lay LA8 wide main aad6367d - 1175x1408.png, slab-sheet-measured.json
+
+NOT DONE
+- The aura in the game's own picture in warm bone: waits on DV49 in main (T45).
+- The line measured in the game (strip, batches, frame time): waits on R123's landing and its switch.
+- MARKS 22's sheets on T44's joined tree: waits on the lead's mail of its head.
+- R115's gate gaps: waits on the scene's list (red first then).
+- The slabs' look: named, nothing built (the question below).
+
+QUESTIONS, each with my pick
+1. The slabs read as a pinwheel and say no beat. My pick: NAMED, NOTHING BUILT NOW (Phase II of land 8's
+   lord; the true cure is a look of the slabs' own, for Phase 3's look sample). The least build that would
+   help before that, if the lead wants it: the scene lists the slab's beat (the rules' `own.part`) and I
+   paint the plan's "one bar for the first opposite pair, two slotted bars for the second"
+   (ENEMIES-lords.md l.698), red first. It needs a row of the scene; it is not mine to start.
+
+Takes: 0 made, 0 kept (a code part). Start 2:32 AM MT, Dec 3, 2026; 2,642 working minutes at 11:35 PM MT, Dec 4 (the clock read at this writing).
+
 ## After MARKS 23: the strip of the upright phone, and what it corrects (Dec 4, 2026, 10:21 to 10:27 PM MT)
 
 No code is changed: two sheets, MADE.txt's entry on top, this section. The sha of this commit differs from the
