@@ -6,6 +6,28 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### The probe of T44, the reading (Dec 4, 2026, 11:12 PM MT); no rev, 5dd9cfd2 stands as handed
+
+The lead's job of 11:03 PM MT: eight things a fresh eye saw on the built page of trial/t44 a3d67a98; read each
+against the composed layouts and the plan, then mend the faults for T46. Read on main aad6367d with my O78
+(`git diff --name-only HEAD origin/trial/t44 -- src/ui` names my four binders alone). MEASURED where it says so,
+by two scratch tests that are not committed (a hand bound with `bound('level_up', ...)` as tests/app/card-fit
+does; `compose` of `settings/group_sound`).
+
+| | What was seen | Reading | Where it stands |
+|---|---|---|---|
+| a | A new card says New twice | AS COMPOSED | `level_up/hand_standard_*`: the card Whetstone holds the tag `run.card.badge_new` and the rank words `run.card.rank_new`; game-plan/GAME-PLAN-text.md l.145, l.146 ("the rank line still reads `New`") |
+| b | Evolves Censer beside Evolves with Gilded Spurs | AS COMPOSED | text.md l.148 `run.card.partner_evolve` (a weapon's card) and l.149 `run.card.partner_evolves_one` (a relic's card); `censer` is named Censer (catalogue l.192) |
+| c | Troll's Heart's four lines tight to the card's edge, both phones | AS COMPOSED in its room | MEASURED: bound in places 2 and 3 its lowest line ends 8.0 pt over the card's lower edge on both phones; every composed phone card leaves 8.0 pt (upright 157.5/129/128.5 high, sideways 96.5/78/80). The binder keeps the sample's height a place and sets the four lines smaller to hold them: 13.9 pt of 14 upright, 12.8 pt of 14 sideways (the foot 11.9 and 10.9 of 12) |
+| d | Under a hand the level seal is a blank red disc | DROPPED BY THE BUILD | The 24 composed hands of wide, iPad and upright phone hold `level seal` (part `seal`) with `level-ups waiting` (+2) on it and no star; `src/ui/bind.ts` l.117 hides the count when none waits and lays nothing in its place. The HUD's files without a count and Pause's hold `level seal star` (part `seal.star.pale`) |
+| e | Sideways phone: the hand and Pause leave one red bar with no label | AS COMPOSED | The 8 sideways hands and Pause's sideways files hold of the HUD `health bar` and `health` (`run.hud.health`, `{hp} / {max_hp}`) alone; SCREENS-run.md l.329 makes the composed file the layout of record |
+| f | iPad Title: RIDE off the axis of the centred title | AS COMPOSED | All 8 iPad files of `title`: `lettering word` x 24 to 1000 pt, `RIDE` or `MAIN MENU` x 24 to 480 pt, the rider's layer x 531 to 987 pt |
+| g | Settings, Sound: no slider, track or switch; upright phone rows half empty | DROPPED BY THE BUILD | The composed rows hold `... slider` (role `slider`, `value`) and `Mute in background toggle` (role `toggle`, `on`); on the upright phone the slider's box is the row's lower half ([12, 36, 287, 48] of a row 92 high). MEASURED: `compose` lays 0 items inside each of the three sliders' boxes and the toggle's, wide and upright phone; it makes the sliders' press things and the row's. `src/ui/binders/settings.ts` sets `value`, `control`, `on` and the words. research/round7/compose/SCHEMA.md l.189 to 195: a toggle is `toggle.track` (on or off) and `knob.round`; a slider is `bar.groove.track`, `bar.fill.gold` up to the value and `knob.round`. `assets-src/ui-kit/kit.json` holds `bar.groove.track`, `bar.fill.gold`, `knob.round`; it holds no `toggle.track` |
+| h | A dead tool's key chip keeps its bright letter | ruled by the lead, nothing to build | |
+
+Whose: `src/ui/bind.ts` (d) and `src/ui/compose.ts` (g) are G's. Asked G's yes at 11:12 PM MT with a pick for
+each; nothing of his is touched before his word. The toggle's track is art the kit does not hold.
+
 ### O78 (Dec 4, 2026, 11:06 PM MT): my four binders ask the data what opens a thing (`unlockOf`)
 
 Holds main `aad6367d97d430eb96b43568613295a3f8cc0951` by a merge (`a6bb46ab`; before it main e72159e3 by
