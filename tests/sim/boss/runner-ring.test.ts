@@ -55,8 +55,11 @@ const ALL = process.env['RUNNER_RING'] === 'all';
 /** The locks ridden a level, and how far over an open way of the field the rider is put for them. */
 const LOCKS = ALL ? 50 : 4;
 const SPREAD_L = 40;
-/** The fights ridden to their end a level. */
-const RIDES = ALL ? 10 : 1;
+/**
+ * The fights ridden to their end a level. RUNNER_RING_RIDES in the environment names another count for one
+ * measure (the lead's ask of Dec 4, 2026, 10:11 PM MT, the escapes by the nearer gate: 10 a level met none).
+ */
+const RIDES = Number(process.env['RUNNER_RING_RIDES'] ?? (ALL ? 10 : 1));
 /**
  * The time limits, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a named number of the
  * test's own, at least 240,000 for a test that rides the real loop, at least 60,000 for one that reads a
@@ -64,7 +67,7 @@ const RIDES = ALL ? 10 : 1;
  * The locks and the rides ride the real loop; the sweep asks ringSpot over a lattice of each level's field.
  */
 const LOCKS_MS = 600_000;
-const RIDES_MS = 900_000;
+const RIDES_MS = 900_000 * Math.max(1, Math.ceil(RIDES / 10));
 const SWEEP_MS = 600_000;
 /** The sweep: half the side of the lattice on an open way, its step there, and its step across a walled way. */
 const SWEEP_HALF_L = 50;
