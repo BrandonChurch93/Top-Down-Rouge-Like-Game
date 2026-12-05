@@ -1,0 +1,562 @@
+{
+ "canvas": {
+  "width": 896,
+  "height": 768,
+  "footX": 448,
+  "footY": 720
+ },
+ "keys": {
+  "move-1": {
+   "sheet": "original/t2_move.png",
+   "sheetSha256": "c7c05dfc730acf652460c34b45c6947848e29f6dc011fe219c48b398053b949e",
+   "sheetBox": [
+    403,
+    107,
+    850,
+    631
+   ],
+   "factor": 0.81716,
+   "box": [
+    264,
+    292,
+    365,
+    428
+   ],
+   "calHelmRow": 88,
+   "calBox": [
+    17,
+    101,
+    424,
+    632
+   ]
+  },
+  "move-2": {
+   "sheet": "original/t2_move.png",
+   "sheetSha256": "c7c05dfc730acf652460c34b45c6947848e29f6dc011fe219c48b398053b949e",
+   "sheetBox": [
+    898,
+    100,
+    1252,
+    633
+   ],
+   "factor": 0.81716,
+   "box": [
+    320,
+    284,
+    289,
+    436
+   ],
+   "calHelmRow": 88,
+   "calBox": [
+    17,
+    101,
+    424,
+    632
+   ]
+  },
+  "move-3": {
+   "sheet": "original/t2_move.png",
+   "sheetSha256": "c7c05dfc730acf652460c34b45c6947848e29f6dc011fe219c48b398053b949e",
+   "sheetBox": [
+    1332,
+    107,
+    1705,
+    631
+   ],
+   "factor": 0.81716,
+   "box": [
+    321,
+    292,
+    305,
+    428
+   ],
+   "calHelmRow": 88,
+   "calBox": [
+    17,
+    101,
+    424,
+    632
+   ]
+  },
+  "move-4": {
+   "sheet": "original/t2_move.png",
+   "sheetSha256": "c7c05dfc730acf652460c34b45c6947848e29f6dc011fe219c48b398053b949e",
+   "sheetBox": [
+    1716,
+    100,
+    2105,
+    632
+   ],
+   "factor": 0.81716,
+   "box": [
+    293,
+    285,
+    318,
+    435
+   ],
+   "calHelmRow": 88,
+   "calBox": [
+    17,
+    101,
+    424,
+    632
+   ]
+  },
+  "idle-1": {
+   "sheet": "original/t1_idlehit.png",
+   "sheetSha256": "eba3be4e155e0093e50d602202f55df19242c8f8be2540d711e4067b32e07dd8",
+   "sheetBox": [
+    511,
+    96,
+    842,
+    672
+   ],
+   "factor": 0.76533,
+   "box": [
+    330,
+    279,
+    253,
+    441
+   ],
+   "calHelmRow": 110,
+   "calBox": [
+    56,
+    84,
+    514,
+    667
+   ]
+  },
+  "idle-2": {
+   "sheet": "original/t1_idlehit.png",
+   "sheetSha256": "eba3be4e155e0093e50d602202f55df19242c8f8be2540d711e4067b32e07dd8",
+   "sheetBox": [
+    849,
+    93,
+    1209,
+    672
+   ],
+   "factor": 0.76533,
+   "box": [
+    316,
+    277,
+    276,
+    443
+   ],
+   "calHelmRow": 110,
+   "calBox": [
+    56,
+    84,
+    514,
+    667
+   ]
+  },
+  "hit-1": {
+   "sheet": "original/t1_idlehit.png",
+   "sheetSha256": "eba3be4e155e0093e50d602202f55df19242c8f8be2540d711e4067b32e07dd8",
+   "sheetBox": [
+    1204,
+    115,
+    1626,
+    672
+   ],
+   "factor": 0.76533,
+   "box": [
+    299,
+    294,
+    323,
+    426
+   ],
+   "calHelmRow": 110,
+   "calBox": [
+    56,
+    84,
+    514,
+    667
+   ]
+  },
+  "hit-2": {
+   "sheet": "original/t1_idlehit.png",
+   "sheetSha256": "eba3be4e155e0093e50d602202f55df19242c8f8be2540d711e4067b32e07dd8",
+   "sheetBox": [
+    1638,
+    110,
+    2028,
+    671
+   ],
+   "factor": 0.76533,
+   "box": [
+    305,
+    291,
+    298,
+    429
+   ],
+   "calHelmRow": 110,
+   "calBox": [
+    56,
+    84,
+    514,
+    667
+   ]
+  },
+  "arrival-1": {
+   "sheet": "original/t1_arrival.png",
+   "sheetSha256": "3218bb2a9066ab897a675788de81d7af3868768c3a2350be84bd5a610c4f061f",
+   "sheetBox": [
+    466,
+    131,
+    974,
+    717
+   ],
+   "factor": 0.72545,
+   "box": [
+    262,
+    295,
+    369,
+    425
+   ],
+   "calHelmRow": 107,
+   "calBox": [
+    38,
+    112,
+    526,
+    718
+   ]
+  },
+  "arrival-2": {
+   "sheet": "original/t1_arrival.png",
+   "sheetSha256": "3218bb2a9066ab897a675788de81d7af3868768c3a2350be84bd5a610c4f061f",
+   "sheetBox": [
+    973,
+    137,
+    1347,
+    719
+   ],
+   "factor": 0.72545,
+   "box": [
+    322,
+    298,
+    271,
+    422
+   ],
+   "calHelmRow": 107,
+   "calBox": [
+    38,
+    112,
+    526,
+    718
+   ]
+  },
+  "arrival-3": {
+   "sheet": "original/t1_arrival.png",
+   "sheetSha256": "3218bb2a9066ab897a675788de81d7af3868768c3a2350be84bd5a610c4f061f",
+   "sheetBox": [
+    1384,
+    113,
+    1758,
+    717
+   ],
+   "factor": 0.72545,
+   "box": [
+    324,
+    282,
+    271,
+    438
+   ],
+   "calHelmRow": 107,
+   "calBox": [
+    38,
+    112,
+    526,
+    718
+   ]
+  },
+  "windup-1": {
+   "sheet": "original/t1_windup.png",
+   "sheetSha256": "05bb1684430add0fc31b64439f0136d592c0c487a8e3dbdc7914db30aac90bb2",
+   "sheetBox": [
+    554,
+    121,
+    1008,
+    726
+   ],
+   "factor": 0.74333,
+   "box": [
+    298,
+    270,
+    337,
+    450
+   ],
+   "calHelmRow": 110,
+   "calBox": [
+    60,
+    129,
+    509,
+    726
+   ]
+  },
+  "windup-2": {
+   "sheet": "original/t1_windup.png",
+   "sheetSha256": "05bb1684430add0fc31b64439f0136d592c0c487a8e3dbdc7914db30aac90bb2",
+   "sheetBox": [
+    1026,
+    84,
+    1517,
+    726
+   ],
+   "factor": 0.74333,
+   "box": [
+    268,
+    243,
+    365,
+    477
+   ],
+   "calHelmRow": 110,
+   "calBox": [
+    60,
+    129,
+    509,
+    726
+   ]
+  },
+  "windup-3": {
+   "sheet": "original/t1_windup.png",
+   "sheetSha256": "05bb1684430add0fc31b64439f0136d592c0c487a8e3dbdc7914db30aac90bb2",
+   "sheetBox": [
+    1558,
+    33,
+    2028,
+    727
+   ],
+   "factor": 0.74333,
+   "box": [
+    275,
+    204,
+    349,
+    516
+   ],
+   "calHelmRow": 110,
+   "calBox": [
+    60,
+    129,
+    509,
+    726
+   ]
+  },
+  "strike-1": {
+   "sheet": "original/t1_strike.png",
+   "sheetSha256": "b45e35ce7f43e5b4a9f9fa815d6c2e56f1a6c1c6a28cf32f13b6acd308757801",
+   "sheetBox": [
+    518,
+    31,
+    1006,
+    730
+   ],
+   "factor": 0.70155,
+   "box": [
+    288,
+    230,
+    342,
+    490
+   ],
+   "calHelmRow": 120,
+   "calBox": [
+    60,
+    95,
+    515,
+    731
+   ]
+  },
+  "strike-2": {
+   "sheet": "original/t1_strike.png",
+   "sheetSha256": "b45e35ce7f43e5b4a9f9fa815d6c2e56f1a6c1c6a28cf32f13b6acd308757801",
+   "sheetBox": [
+    943,
+    30,
+    1521,
+    730
+   ],
+   "factor": 0.70155,
+   "box": [
+    229,
+    229,
+    405,
+    491
+   ],
+   "calHelmRow": 120,
+   "calBox": [
+    60,
+    95,
+    515,
+    731
+   ]
+  },
+  "strike-3": {
+   "sheet": "original/t1_strike.png",
+   "sheetSha256": "b45e35ce7f43e5b4a9f9fa815d6c2e56f1a6c1c6a28cf32f13b6acd308757801",
+   "sheetBox": [
+    1552,
+    109,
+    1997,
+    730
+   ],
+   "factor": 0.70155,
+   "box": [
+    304,
+    284,
+    312,
+    436
+   ],
+   "calHelmRow": 120,
+   "calBox": [
+    60,
+    95,
+    515,
+    731
+   ]
+  },
+  "recovery-1": {
+   "sheet": "original/t1_recovery.png",
+   "sheetSha256": "6bacadb0b3cf8d63ce3a4c70445d9263f59a09f9f9f33e8f822732fd3617a508",
+   "sheetBox": [
+    610,
+    85,
+    1051,
+    704
+   ],
+   "factor": 0.69084,
+   "box": [
+    312,
+    292,
+    305,
+    428
+   ],
+   "calHelmRow": 135,
+   "calBox": [
+    72,
+    36,
+    585,
+    695
+   ]
+  },
+  "recovery-2": {
+   "sheet": "original/t1_recovery.png",
+   "sheetSha256": "6bacadb0b3cf8d63ce3a4c70445d9263f59a09f9f9f33e8f822732fd3617a508",
+   "sheetBox": [
+    1079,
+    59,
+    1502,
+    702
+   ],
+   "factor": 0.69084,
+   "box": [
+    311,
+    276,
+    292,
+    444
+   ],
+   "calHelmRow": 135,
+   "calBox": [
+    72,
+    36,
+    585,
+    695
+   ]
+  },
+  "recovery-3": {
+   "sheet": "original/t1_recovery.png",
+   "sheetSha256": "6bacadb0b3cf8d63ce3a4c70445d9263f59a09f9f9f33e8f822732fd3617a508",
+   "sheetBox": [
+    1582,
+    63,
+    1947,
+    712
+   ],
+   "factor": 0.69084,
+   "box": [
+    336,
+    272,
+    252,
+    448
+   ],
+   "calHelmRow": 135,
+   "calBox": [
+    72,
+    36,
+    585,
+    695
+   ]
+  },
+  "death-1": {
+   "sheet": "original/t1_death.png",
+   "sheetSha256": "08c5fe7633eee8cec926333dc3fbfcdbca6a44d5c308d155e60e56f97accbe69",
+   "sheetBox": [
+    494,
+    78,
+    995,
+    663
+   ],
+   "factor": 0.77516,
+   "box": [
+    235,
+    267,
+    388,
+    453
+   ],
+   "calHelmRow": 111,
+   "calBox": [
+    48,
+    84,
+    509,
+    662
+   ]
+  },
+  "death-2": {
+   "sheet": "original/t1_death.png",
+   "sheetSha256": "08c5fe7633eee8cec926333dc3fbfcdbca6a44d5c308d155e60e56f97accbe69",
+   "sheetBox": [
+    1018,
+    244,
+    1453,
+    693
+   ],
+   "factor": 0.77516,
+   "box": [
+    304,
+    372,
+    337,
+    348
+   ],
+   "calHelmRow": 111,
+   "calBox": [
+    48,
+    84,
+    509,
+    662
+   ]
+  },
+  "death-3": {
+   "sheet": "original/t1_death.png",
+   "sheetSha256": "08c5fe7633eee8cec926333dc3fbfcdbca6a44d5c308d155e60e56f97accbe69",
+   "sheetBox": [
+    1485,
+    489,
+    1940,
+    711
+   ],
+   "factor": 0.77516,
+   "box": [
+    249,
+    548,
+    353,
+    172
+   ],
+   "calHelmRow": 111,
+   "calBox": [
+    48,
+    84,
+    509,
+    662
+   ]
+  }
+ }
+}

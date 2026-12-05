@@ -36,7 +36,7 @@ From `takes.json` of this folder (the painter's book) and the files it names, ME
 
 ## The card
 
-`game-plan/boss-cards/LA4-scorched-wastes.md` l.201 to l.218. The giant of the land's Swarmer. Parent EN16-1, approved; the card: "parent art is not a drawn giant", so the giant's own painting is the first take (the look), and every sheet after it is passed the kept look as its reference pose.
+`game-plan/boss-cards/LA4-scorched-wastes.md` l.201 to l.218. The giant of the land's Swarmer. Parent EN16-1, approved; the card: "Giant 2.5x painting to be drawn separately (never bitmap-scaled)" (l.203), so the giant's own painting is the first take (the look), and every sheet after it is passed the kept look as its reference pose.
 
 ## The gait
 
@@ -83,7 +83,7 @@ Counts the card gives by a number, and the keys that answer them: entry 3 (l.206
 ## PICKS
 
 - PICK (`kit/03-METHOD.md`, Bodies: keys by image generation with the body's approved picture passed in, one facing, each key alone on a ground the pack can cut by alpha): one sheet a clip, with the look asked first on every sheet as a figure of known size, so that a script brings every sheet to one scale (the way of the Keep's three big bodies).
-- PICK (`game-plan/ENEMIES-bosses.md` l.623, "each giant is a separate painting"; this card's "to be drawn independently at boss size, not upscaled"): the look is painted anew from the parent, and the keys from the look; no key of the regular is enlarged.
+- PICK (`game-plan/ENEMIES-bosses.md` l.623, "each giant is a separate painting"; `game-plan/boss-cards/LA4-scorched-wastes.md` l.203, "Giant 2.5x painting to be drawn separately (never bitmap-scaled)"): the look is painted anew from the parent, and the keys from the look; no key of the regular is enlarged.
 - PICK (`game-plan/BALANCE-feel.md` l.240, "| Giant | 2.5x |"): the look's own length will stand for the class Giant's drawn length; the number is the plan's and is read from its table when `part.json` is made, not typed here.
 - PICK (`game-plan/boss-cards/LA4-scorched-wastes.md` l.205, "Painted apart: Twin gold-edged pincer mandibles"): the keys are whole painted keys moved by squash and tilt by code, as the Keep's three big bodies stand today (`kit/03-METHOD.md`, the named fallback, open until Brandon names the account's plan). The parts the card names as painted apart are NOT prepared as layers; that waits on the same answer.
 - PICK (`t1_move`; `game-plan/boss-cards/LA4-scorched-wastes.md` l.204, "Travels at Walk with a rapid, clattering six-legged scuttle straight toward the knight, antennae sweeping ahead"): three keys of the scuttle on a sheet of four figures (the body is broad); played move-1, move-2, move-3, move-2. The giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624).
