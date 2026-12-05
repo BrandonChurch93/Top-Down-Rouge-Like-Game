@@ -1,5 +1,39 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## T44: THE PLAY PROOF'S WALK FAILED ON MAIN SINCE R119 AND IS MENDED (b8f87911, RIDES T44); THE SIX OF judged/ ON THE JOIN OF t44 (b0b36a82, TAKEN); THE TWELVE PAIRS FOR T45 (CODE ON THIS BRANCH, NOT YET MEASURED WHOLE, NOT HANDED IN), written Dec 4, 2026, 11:16 PM MT (sandbox clock, TZ=America/Boise)
+
+Orders: the lead's mails of 9:53 PM (t42's tables stay on their branch; the six anew on T44; after the landing the play proof, then both tables; the sideways phone in the proof by play ruled yes for T45, twelve pairs, side by side tried first), 10:11 and 10:14 PM (the cut; early hand-in), 10:29 PM (b8f87911 rides T44; the head a3d67a98; the six at once), 11:00 PM (the six are in; the whole proof by play on the landed main). src/data/MANIFEST.json does not move in any commit of mine.
+
+### A FAULT FOUND: the walk of the play proof failed on every pair on main e72159e3 (t43)
+- MEASURED 10:02 to 10:11 PM on the build of e72159e3: `node tools/playproof.mjs --gate 2` with one pair, and with all, FAIL at the first press that starts a level: "The screen gives no control for the way on from loadout (menu.loadout.ride_out); it gives: pause".
+- Why, MEASURED by reading and by a patched copy: since R119 (src/app/core.ts `onLandAsk` / `landAnswer`; src/app/game.ts `draw` waits while `pending`) the press that starts a level begins the ride only after the door has answered for the land, and the door answers in a picture. The walk pressed, stepped once, and read the screen before any picture was drawn.
+- The mend, in `playRoute` of tools/playproof.mjs alone: after the press and its one `advance(1)`, if nothing moved, one `picture(renderGame)`, then the screen is read. Nothing of the proof is loosened: the same presses, the same counts, the same replay.
+- RED FIRST: tests/capture/playproof-ride.test.ts, `stand({ asksLand })` on the fake page: 2 red, then 10 passed.
+- HANDED IN 10:25 PM, TAKEN 10:29 PM (STATED by the lead: laid over the cut as its last merge): agent/capture-t44-walk = b8f879118476f169447387c72e0745127375701d, tree 307c0709a9d9f90166b6f07643fe1a758de54b65, a child of dafe1b0c (my merge of main aad6367d). MEASURED on it: tsc 0; the 4 playproof test files 84 passed; `--gate 2 --pairs phoneUpright-touch,ipad-controller` PASS 2 of 2, 10:12:15 to 10:24:33 PM; `--pairs wide-keyboard` PASS, 10:07 to 10:11 PM. No whole npm test on it by me (the lead's word: it comes with the round).
+- Said plainly: the play proof of d45fe8dc (9 of 9, 9:19 PM) was the last whole pass; e72159e3 landed at 9:28 PM and I did not run the proof on it until 10:02 PM. From 9:28 PM to T44's landing main holds a walk that cannot pass.
+
+### The six on the join of t44
+- HANDED IN 10:53 PM (early, by the lead's order), TAKEN (STATED by the lead 11:00 PM: in the joined head 119a6b1a; origin/trial/t44 = 3934a37de4f9bb676abe3005090b7a4d88f2faf5, tree 6e0ac467): agent/capture-t44 = b0b36a821d76be6224d020059843c58c06e24b1c, tree 58c3fb6d726c1fb47497eb436ab8b5d5efd221ee, one child of a3d67a98d0ffb900ca3f5f7a03e3a21cde15fcfd. 8 paths, all M, read from the index before the commit: config/showcase.json, judged/README.md, the six rides. Nothing under replays/.
+- Made by `node tools/judged.mjs --set all` on the built tree of a3d67a98 with a real node_modules, alone, 10:30:26 to 10:48:20 PM, exit 0. The data set moved (DV46) from 51ca9190b72e to c3806d43db8c1acad837e150093b2448d58c543cf01c38be113b73402ab7cc70.
+- MEASURED by a script against t43's six: each is equal in start, inputs, steps and end; what moved is dataHash, buildCommit and every checkpoint's hash. config/showcase.json: the six `viewsNote` lines alone (date, data hash); no view moved. judged/README.md: 7 lines (the data hash).
+- MEASURED ends: seed 20261202 ipad 46,521 steps, clear at tick 45,852; phone-sideways 47,043, clear 46,375; phone-upright 45,299, clear 44,650; wide 44,355, clear 43,606; seed 20261203 phone-upright 39,063, clear 38,170; seed 20261205 wide 39,090, clear 38,198.
+- MEASURED after the hand-in: `node tools/judged.mjs --check`, 10:48:33 to 10:53:52 PM, exit 0, "PASS 22 views of the config found again at their seconds in their replays; 6 of 6 views of a screen stand on the built page" (beside tsc, tsc 0). `node tools/replay.mjs --twice --all-rates` on the six in two processes, nothing else beside, 10:54:32 to 11:05:43 PM, exit 0 each, "PASS 3 of 3" twice. ALONE, on the tree of trial/t44 3934a37d (with the riders' builder's three): the 29 ride-reading test files, 11:05:56 to 11:12:09 PM: 29 passed; 455 tests passed, 1 skipped, 1 todo.
+- The carry test on the tree of a3d67a98: 0 missing.
+
+### The twelve pairs (T45): what is on this branch, and what is not measured
+- Code, commit 61146900d (tools/playproof.mjs, tests/capture/playproof.test.ts, tests/capture/playproof-time.test.ts): `WINDOWS` holds the sideways phone (a test holds it equal to the windows of config/showcase.json, so no name is typed twice); `--side-by-side` under `--gate` runs each window in a process of its own and all write one record; a record is read anew and written inside a hold (`<file>.hold`, `withHold`, `HOLD_WAIT_MS`); the rider is bundled into a folder of the run's own (`riderDir(pid)`); the record keeps the clock spans of its runs (`runs`), and `wallMs` is the clock's time they covered (`spansMs`, `gateRuns`, `gateTime`).
+- PICKS: (1) tools/playproof.mjs l.481: the gate's hour is on the clock's time the record's runs covered; runs one after another add up as before, runs side by side count the clock once (the lead's rulings of Dec 3, 5:58 PM and Dec 4, 9:53 PM name the hour and not how side-by-side runs count). (2) a record without `runs` (made before this rev) counts by its `wallMs`.
+- Said plainly of red first: the tests of the windows, the spans, the laying of pairs and the hold were red first (7 red: 6 of time and laying, 1 of the windows). The tests of `sideArgs` and `gateLine` were written AFTER their code.
+- MEASURED with twelve: tests/tools and the playproof tests: 444 passed, 1 red, tests/tools/gate.test.ts l.330 (`expect(expected.length).toBe(9)`), the tools' builder's, to be turned in the same cut by the lead's word.
+- NOT MEASURED yet: twelve pairs one after another against twelve side by side (the same PASS lines, the same counts of stills, the same sums of what was pressed). The first side-by-side try (10:02 PM) failed whole by the walk's fault above and proved nothing of side by side. It is owed after the landed main's play proof.
+
+### NOT DONE
+- The whole proof by play of T44's landed main, nine pairs, alone, with the tool as it stands in main: when the lead names the main.
+- Both tables (bots/out/levels.md, bots/out/LA1.1.md) anew on the landed main, by path, for the round after.
+- The twelve pairs' two runs, a whole npm test alone and the hand-in of T45.
+- t42's tables (d0de2cab) stay on agent/capture-t42-bots as that main's measure (the lead's ruling of 9:53 PM).
+- The 42 views of a ride not set; the painter's second stretch; BUILD-55's two films (when asked).
+
 ## THE SIX OF judged/ FOR THE JOIN OF t43 (HANDED IN, TAKEN); THE NINE OF t42 TAKEN, ITS TEST TURNED BY ITS OWNER; t42's LEVELS RIDE, written Dec 4, 2026, 9:48 PM MT (sandbox clock, TZ=America/Boise)
 
 Orders: the lead's mails of 5:41 PM (the nine of t42 stand as made; the stored-rides test is turned by the contract's builder), 7:34 PM (t43 is cut; the stored rides anew on the sheets' sha; then the play proof of main d45fe8dc), 7:58 PM twice (the sheets' sha 24523517; my part is the six of judged/ and config/showcase.json, nothing under replays/), 8:47 PM (53c31d74 taken; the table of t42 still wanted). src/data/MANIFEST.json does not move.
