@@ -1,3 +1,18 @@
+## Dec 5, 2026, the Brigand Quarrelmaster's third sheet (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 4:32 AM MT of Dec 5 (3,000 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json does not move. No code of the game changed; no test was run on this sha; it is handed for no landing.
+- The lead's ruling of 4:27 AM MT on the second sheet (f811943c680d770f317504e5213de9bf1261c82a): hand-over up at 30 and down at 45, yes; takes 12 and 13, yes; the hood a third small layer, yes; the steps at 75 and 90 up shown again with the retake, the mouth's jump named, the easing my pick.
+- MADE: takes 12 and 13 (`gpt_image_2_6_flare`): the two painted aims again. `third-sheet.py`: four sheets under `assets-src/body-la1-brigand-quarrelmaster/proof/`, made on the tree 70279b4876eae785a724f2e031be1d2f6b9abdea (it holds main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf).
+- MEASURED: the mouth's jump at the hand-over, the level layer to the second take: up 0.172 L (the first take 0.31), down 0.064 L (the first take 0.19). The bow's head across: the level layer 203 px of the canvas, the second take up 150, down 168: the retakes did not cure the size. The second take up has four bolt heads again; its crank is in the layer. The second take down has five heads and no crank.
+- FOUND (STATED, my eye): up the screen the LEVEL layer with the hood laid over it keeps his face, the bow's full size and five heads at every step from 30 to 90: one layer, no hand-over, no pop. At 75 and 90 up the bow stands above his hood, held over his head. Down the screen the hand-over at 45 stands; at 75 and 90 the bow lies across his shins.
+- MY PICKS, each a question to the lead: up the screen one layer (the level layer, the hood over the bow at every aim), the up layer not used; the easing down by a shift that fades over 15 degrees.
+- TAKES of the Quarrelmaster: 13 (the walk 1, the rest 2, the entry 1, the flinch 1, the death 1, the opening 1, the body layer 1, the bow layer 1, the aim up 2, the aim down 2).
+- NOT DONE: nothing cut for the game; no crank layer; no key but the walk and the rest; no code of his; no ride of his fight; the Houndmaster's sheet at play and the Rammer's flash frames (both wait on the main that follows T46 by name).
+
 ## Dec 5, 2026, the Brigand Quarrelmaster's second sheet (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 4:25 AM MT of Dec 5 (2,993 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
