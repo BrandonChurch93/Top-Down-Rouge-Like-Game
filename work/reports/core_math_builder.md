@@ -1,5 +1,81 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 29, on the cut trial/t44: what the rules say and the sound has no name for, held by two made lists that only fall; row O362, the open half (Dec 4, 2026; written 11:37 PM MT)
+
+SOUND 28 (0dc8b0c6) was taken for T44 by the lead's mail of 10:14 PM MT: "Go on with the next rows of your own
+list for T45". I took the open half of the map's row O362 (my line to the lead, 10:17 PM MT): "the names the
+rules SEND are held to the pairing's only on the first level's ride and the 72 bosses".
+
+Commits over SOUND 28's report commit e4913e8d: 413658c4 (merge of the cut 203ea24e), 2e84061c (red), b9e53b86
+(merge of the cut a3d67a98), c69bd74a (the made list), 6d2ddeae (merge of the cut 3934a37d: stored rides and
+config/showcase.json, no file of src), and this report. Over the cut three files of mine: tests/sound/deaf.test.ts
+(new), tests/sound/deaf.json (new, made), tests/sound/arms.ts (one word: AtRider is exported). No file of src.
+src/data/MANIFEST.json does not move.
+
+WHAT IT HOLDS (tests/sound/deaf.test.ts, 7 tests):
+- The first level of each of the 8 lands of the data is ridden twice on the bed's first seed: by the bed's rider
+  who steers every tick, for the level's whole length or till he falls, and by the rider who rides at the nearest
+  body, till he falls. 16 rides, ridden as the file is read. The sound hears each as it hears a run.
+- A signal is heard when a line of the pairing or of the loops' ends fits it. MEASURED: 442 kinds of signal;
+  303 heard, 139 deaf.
+- WORDS: a word of a deaf signal's key that no line of the pairing or of the ends names at any trigger is held in
+  tests/sound/deaf.json. MEASURED, 9 lines of 4 words: the forms `event` and `giant` (enemySpawned.form,
+  enemyHit.form, enemyKilled.form; `giant` at lastGone.form too) and the cards `Crossing Pair` and `Raking Pair`
+  (attackBeat). A strange word outside the list fails; a listed word that a line names now fails.
+- CARDS, from the data alone, no ride: the attack cards whose name no line of attackBeat names. MEASURED, 12 of
+  156: Raking Pair, Crossing Pair, Braced Shove, Fan Shot, Deep Fuse, Elite Shell Snap, Backlog Brood, Rank Raise,
+  Fairy-ring Rank Raise, Echo Dive, Double Break (the eleven cards of an elite form) and Split. The same two
+  rules hold the list.
+- Red control: with every line that names one heard attack struck out, that attack is strange and no other word.
+- The tool: SOUND_DEAF_WRITE=1 npx vitest run tests/sound/deaf.test.ts; it only lowers.
+
+FOUND (not a fault of a sender; a rule of the plan that nothing builds yet):
+- game-plan/SOUND.md l.157: "the elite form of a regular enemy's move plays the regular's sound one fixed step
+  lower, set once here: a playback rate of 0.89 ... 15 of the 17 elite and giant cards of the behaviours file do
+  this and 2 add a short sound of their own." MEASURED: the two with a sound of their own are paired (L001
+  Turnback Ram, L002 Marching Rally); the eleven other cards of an elite form have no line at attackBeat, so an
+  elite regular's own attack is silent today (on the rides: Raking Pair once in LA4.1, Crossing Pair once in
+  LA6.1). MEASURED by rg: no 0.89 and no "playback rate" in src/data (the .ts and .json
+  files) or pipeline/*.tsv; no rate, pitch or detune in src/sound/engine.ts, session.ts, lines.ts. No row of work/OWED.md rev 109 names l.157 (rg: no hit). Asked of the lead in
+  the mail, with my pick; not built here: the lines and the number are the data's.
+- Split is not silent: E076 and E077 sound it at enemyKilled.body (MEASURED, read in src/data/sound-triggers.json).
+  It stays on the list of cards because no line of attackBeat names it: the list says so, it does not judge.
+- The forms event and giant: L005 and L006 name the forms elite and namedElite only (MEASURED, the same file); a
+  giant's hit is sounded by its body (B003 at enemyHit.body). UNKNOWN whether the plan wants a sound keyed to
+  either form: I found no row that asks for one and did not read all of SOUND.md for it.
+
+WHAT IT DOES NOT HOLD (said in the file's head):
+- The other 126 deaf kinds, of words the sound names elsewhere, are counted and printed by trigger, not listed
+  (attackBeat 52, enemySpawned.body 28, hazardEnded.owner 16, hazardEnded 8, weaponCarried 6, enemyKilled.body 6,
+  lastGone.body 5, the three form triggers 4 each, enemyHit.weapon 4, lastGone.form 2): which of them a ride
+  sends turns on the ride's luck, and a list of them would go red at a change of a ride that is no fault of the
+  sound. So "every signal no line fits" of my line of 10:17 PM is narrowed to the words no line names anywhere.
+- Words sent only beyond the first level of a land, or only by another rider. A listed word that no ride sends
+  today stays until the tool drops it.
+- Of the two riders, the one who rides at the nearest body falls within 2,313 ticks in every land (MEASURED),
+  so what he adds is small; the bed's rider fell before the level's end in LA1.1, LA5.1 and LA6.1.
+- THE COST: the file rides for about 350 s alone as it is read (MEASURED 347.69 s and 355.86 s).
+
+PICKS: none new; 34 stand. No number of the game is typed: the levels are the data's, a ride's length the
+level's own, the seed and the riders the bed's.
+
+MEASURED:
+- Red first, 2e84061c: npx vitest run tests/sound/deaf.test.ts, 2 failed, 5 passed (the 9 words and the 12 cards
+  told, no list yet).
+- Whole run ALONE on c69bd74a (holds the cut a3d67a98 and main aad6367d), nothing beside it, niced, 10:47:23 PM
+  to 11:31:28 PM MT: npm test exit 1: 1,152 of 1,153 files passed, 1 failed; 18,376 tests passed, 3 failed, 6
+  expected fail, 79 skipped, 15 todo (2,615.16 s). npm run build exit 0 (3,657 files, 119,134,017 bytes in
+  dist). npx tsc --noEmit exit 0. Log /tmp/s29.log. Free disk 9.7 GB before and after.
+- THE ONE RED FILE is not the sound's: tests/ui/words-made.test.ts, 3 tests, each "expected '51ca9190...' to be
+  'c3806d43...'" at its l.106: the stored rides are of the data set 51ca9190 and the tree's is c3806d43
+  (src/data/MANIFEST.json l.304). The cut's own stored rides; my diff over the cut is the four files named above.
+- On 6d2ddeae (the cut 3934a37d merged: the rides made anew): npx tsc --noEmit exit 0; npx vitest run
+  tests/ui/words-made.test.ts alone, 11:32 PM to 11:36 PM MT: 1 file passed, 3 tests passed, 0 failed (260.19 s).
+  So the one red of the whole run is mended by the cut's own rides.
+- NOT MEASURED: no whole run on 6d2ddeae (its diff over c69bd74a is the cut's: 7 files of judged/, 4 of
+  replays/, config/showcase.json, a report); the bare cut was not run by me; no sound was played (ElevenLabs
+  0); the game was not played.
+
 ## SOUND 28, on main e72159e3 (the landing of T43): the dead word contract3 leaves the sound's files, row O217 (Dec 4, 2026; written 10:13 PM MT)
 
 SOUND 27 (a7990f9b) landed with T43 (the lead's mail of 9:30 PM MT; main e72159e3 holds it: MEASURED, git diff
