@@ -3,6 +3,112 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## THE FIELD'S ZOOM: THE SHEETS AND THE LIST (the lead's order of Dec 5, 12:39 PM MT; written Dec 5, 12:58 PM MT by my clock)
+
+NOTHING OF THE GAME IS BUILT. agent/scene-t49 `66b1efea94cb0cd5228664012ffac595a35848b4` (on main `1fe21cdc`; not a
+hand-in: no whole run on it) holds two things of the dev page alone: the door `viewAt(factor)` / `viewBack()`
+(src/scenes/level/dev/dev.ts: the page's hand on state.view's w, h and zoom for ONE picture, put back before the
+ride goes on, so no rule reads it) and the script src/scenes/level/dev/zoom-still.mjs.
+
+### 1. The sheets (out/work/scene/zoom/, git ignores it; FACTS.json and run.log beside them)
+
+MEASURED: `node src/scenes/level/dev/zoom-still.mjs --main 1fe21cdc`, exit 0, 12:55 PM. A ride of the real rules on
+level 1 of land 1 (seed 1, the dev rider, the knight kept alive by the contract's switch of a test), stopped at
+5.00 s and 120.00 s of the clock; at each stop the SAME state is drawn at 0.67, 0.75, 0.83 and 1.00.
+
+- Whole windows, each picture at half size, closest first and today's 1.00 last (2 by 2; the upright phone 4 in a
+  row): `A1-zoom-wide-0m05`, `A2-zoom-wide-2m00`, `B1-zoom-ipad-0m05`, `B2-zoom-ipad-2m00`,
+  `C1-zoom-phoneSideways-0m05`, `C2-zoom-phoneSideways-2m00`, `D1-zoom-phoneUpright-0m05`,
+  `D2-zoom-phoneUpright-2m00`, each `-main1fe21cdc.jpg`, 812,857 to 1,153,810 B.
+- Crops at 100 percent of the device's pixels, 0.75 left of 1.00, the knight with the two regulars nearest him:
+  `F-zoom-crop-ipad-075-beside-100-2m01-main1fe21cdc.png` (2,486,706 B; tick 7266) and
+  `H-zoom-crop-phoneUpright-075-beside-100-2m01-main1fe21cdc.png` (1,756,512 B; tick 7244).
+- NO WORD stands on a sheet: tests/scenes/level/standins.test.ts lets the scene's folder draw no letter (my first
+  form wrote labels and that test went red on it; I took the labels out, not the test). Over each picture two bars
+  say it: the upper bar is the zoom's share of the picture's width, the lower one a ruler of pieces 1 L long.
+- MEASURED, the script's own proof that the pictures differ, each from the one before it on its sheet: between
+  518,335 and 518,364 of 518,400 px (wide), 786,011 to 786,389 of 786,432 (iPad), 753,227 to 753,987 of 754,020
+  (the two phones); the crops by the whole picture at 0.75 against 1.00: 3,145,325 of 3,145,728 px (iPad),
+  3,013,153 of 3,013,524 (upright phone). A pair that did not differ fails the script.
+- MEASURED, pixels a L at 0.67 / 0.75 / 0.83 / 1.00: wide 119.40 / 106.67 / 96.39 / 80.00; iPad 147.07 / 131.38 /
+  118.72 / 98.53; both phones 143.94 / 128.59 / 116.19 / 96.44. Against the pack's cut of 98.53 px a L, 0.75 draws
+  it 1.08 (wide), 1.33 (iPad) and 1.31 (phones) times its cut; 0.67 draws it 1.21, 1.49 and 1.46 times.
+- MEASURED, bodies in view of those alive (the crowd is the one the rules made at 1.00), at 0.67 / 0.75 / 0.83 /
+  1.00: at 5 s wide 7, 8, 9, 9 of 13; iPad 7, 7, 8, 9 of 13; sideways phone 7, 8, 8, 9 of 13; upright phone 8, 10,
+  10, 12 of 13. At 120 s wide 3, 3, 6, 9 of 45; iPad 11, 19, 25, 32 of 53; sideways phone 5, 5, 6, 12 of 48; upright
+  phone 4, 7, 8, 9 of 46.
+
+WHAT I SEE (all ten looked at, the crops at their own size):
+
+- Every whole picture: the grass floor runs to every edge at every zoom, no seam, no bare strip, no tile line; the
+  props (the broken wall, the ring of stones, the stump) are cut cleanly by the window's edge. At 2:00 a danger
+  lane crosses each window and its two lines read at every zoom.
+- At 0:05 the knight and a dozen fodder: at 0.75 the knight reads as a figure and not a token, most on the phones
+  and the iPad; on the wide window 0.75 is a small step (1.08 times the pack's cut).
+- At 2:00 the closer views lose the crowd: the pack of hounds that fills the lower right of the iPad at 1.00 is
+  half out of the picture at 0.75 and nearly gone at 0.67; on the wide window 3 bodies of 45 are left in view.
+  What comes at the knight comes from outside the picture.
+- The crops: enlarged 1.31 to 1.33 times, the knight, his horse and the hounds keep their dark outlines and
+  their shapes; nothing breaks into blocks. They are SOFTER than at 1.00: the knight's mail and the red of his
+  cloak lose their finest lines, and the grass softens most (the largest flat of fine grain). It reads as a
+  painted picture a little out of focus, not as a fault of the drawing. A pack cut for 131 px a L would cure it.
+- FAULTS OF THE SHEETS, not of the game: no HUD stands on them (the dev page draws the field alone); F's lower
+  hound is half under a hit's spark; in H the knight stands on a lane's edge and a second lane's mark crosses the
+  cut; no wall of a walled map is in them (level 1 is the open field).
+
+### 2. THE LIST, by reading: what in the scene assumes a zoom of 1 or more (STATED but where it says MEASURED)
+
+1. THE CAMERA assumes nothing: `cameraAt` (model.ts l.1760 to 1776) draws state.view as it stands, between two
+   ticks by `lerp`; the view fills the canvas by `k = max(width / cam.w, height / cam.h)` (view.ts l.657).
+   MEASURED by the sheets: the door writes w, h and zoom under 1 and the scene draws them.
+2. CULLING assumes nothing: `seen` (model.ts l.1849) is the camera's own halves, the shake's reach and
+   `size x RATIO.cull`. A closer view lists fewer things.
+3. THE FLOOR assumes nothing: the ground's item is `cam.w + 2 reach` by `cam.h + 2 reach` (model.ts l.1856); the
+   floors' painter lays its box a tile past every edge and tiles the box (src/world/floors/index.ts l.33 to 43).
+   MEASURED in the 32 pictures: no seam at an edge.
+4. THE WALLS' DEPTH assumes nothing: `mapWallDepths` (kinds.ts l.833 to 845) works from view.w, view.h and
+   `hudTop x zoom` and is never less than `camera_wall_overscan_L`. NOT SEEN in a still (the open field). One
+   small thing: it reads the view of the TICK, not the camera between two ticks; a drift's gap there is one
+   tick's drift, far under the overscan.
+5. THE TOP STRIP IN L is `view.base.hudTop x view.zoom` in four places (kinds.ts l.835; model.ts l.664, l.863,
+   l.2738): right at any zoom so long as the rules keep w = base.w x zoom and h = base.h x zoom.
+6. MARKS AND NUMBERS: `pointL = pxPerPt / k` and `pixelL = 1 / k` are set at every picture (view.ts l.660 to
+   662). So a damage number and every floor of a line or digit (table.ts l.130 to 139, l.1252; the painters'
+   `widths`) keep their device pixels at any zoom. What is set in L grows with the view: a mark's line is 1.33
+   times as thick at 0.75, a stand-in health bar (standin-style.ts l.254 to 260, by the body's radius) grows with
+   its body. So at 0.75 a number is the same size over a body 1.33 times larger. No fault, a look to judge.
+7. THE SHAKE IS IN L (model.ts l.1840, `trauma x camera_shake_max_L`): at a closer view it is larger on the
+   screen. Computed from the data's ceiling and the measured pixels a L: 27.6 px on the iPad at 1.00, 36.8 px at
+   0.75. The culling's reach follows the amplitude (l.1848), so nothing is bared.
+8. REDUCE MOTION'S CUT (model.ts l.741 to 756): ANY change of the rules' zoom after a tick it stood at starts one
+   0.20 s cross-fade and sets the camera on the view as it stands. A drift that never stops makes ONE at its
+   first tick; a drift that a driver stops and starts makes one at EVERY start.
+9. THE GHOST OF A CUT (view.ts l.630): its texture is capped at the canvas's longer side: assumes nothing.
+10. THE ELITES' CUES (model.ts l.873 to 890) read the rules' view at the tick: they follow.
+11. THE PACK is cut at 98.53 px a L and is drawn larger than its cut for the first time (figures in 1).
+12. NOT THE SCENE'S, seen in passing: src/sim/contract/types.ts l.1665 says "zoom is 1 outside a ring fight
+    (ZOOM_NONE)", and hash.ts rule 6 leaves a zoom of ZOOM_NONE out of the hash: a field's zoom under 1 enters the
+    hash from the first tick (the contract builder's and the replay's to weigh).
+13. MY TESTS: none holds the zoom at 1 or more (`rg zoom tests/scenes/level`, read); floors.test.ts and
+    map-gate.test.ts ride lists of zooms of their own.
+
+### 3. The lead's two working picks
+
+- THE DRIFT EXEMPT FROM THE CROSS-FADE: I AGREE, and the fact is row 8: unexempt, a drift that the crowd's driver
+  stops and starts lays a 0.20 s ghost of the picture before over a change no eye can see, at every start. MY PICK
+  of how, the easiest to undo and no change to the contract: a cut is a step of the zoom LARGER than the drift's
+  own most in one tick, computed from the rider field builder's named rate and the tick's length (no number
+  typed); a ring's step under Reduce motion is far over it. I need the setting's name from him.
+- THE SHAKE'S L TIMES THE ZOOM: I AGREE for the field (under 1.00 it keeps today's pixels), with ONE FACT AGAINST
+  the plain form: view.zoom is one number, so the same line would lift a ring's shake (zoom over 1.00) over the
+  plan's "hard ceiling" in L (game-plan/BALANCE-feel.md l.177) and change every ring fight of today. MY PICK:
+  times the smaller of 1 and the zoom, so that nothing of today's rings moves.
+
+NOT BUILT: either pick, anything of the game. NOT RUN on 66b1efea: a whole npm test, the build (the quick list was
+green on 5cf6bc27, the commit before it: 195 files, 2,422 passed, 0 failed, 0 skipped; 66b1efea adds the dev door
+and the script alone; MEASURED on it: tsc 0, and tests/scenes/level/standins.test.ts with tests/no-clock.test.ts,
+2 files, 8 passed).
+
 ## THE SCENE'S ONE SHA FOR T48: THE LINE'S SWITCH WITH ITS CURE, THE ENTRY MARKS, THE BARRIERS, O1082 AND THE PAINTERS' ASKS (written Dec 5, 11:20 AM MT by my clock)
 
 ### 1. THE HAND-IN: agent/scene-t48 `203d22b9f3df925195fc84c1371d096a1607549b`
