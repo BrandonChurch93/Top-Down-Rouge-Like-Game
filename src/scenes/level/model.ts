@@ -15,8 +15,8 @@ import {
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
-import type { DeadBody } from './bodies';
-import { BodyMoments, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
+import type { BlastBody, DeadBody } from './bodies';
+import { BLAST_RECOVER, BLAST_STRIKE, BodyMoments, POSE_ALOFT, blastOf, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { figureTopOver, topOver, turnedBoxOf } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { BARRIER_SINK_TICKS, GoneBarriers, goneTicks, passesRider, sinks } from './gone-barriers';
@@ -449,7 +449,7 @@ export class SceneModel {
   /** The item a standing solid's painter is asked with, to measure its picture (measure.ts, turnedBoxOf): never listed. */
   private readonly probe: DrawItem = blankItem();
   /** The dead and the goings that lie before a standing solid, each as its place in its own list and the solid's place in `standing`: laid right after that solid. */
-  private readonly beforeSolid: { dead: boolean; at: number; solid: number }[] = [];
+  private readonly beforeSolid: { dead: boolean; blast?: true; at: number; solid: number }[] = [];
   private readonly markOutset = markOutsetL();
   /** The share a standing solid's part over its foot is seen through at: behind it a mark or a body, and the knight. */
   private readonly seenThrough = solidSeenThroughShare();
@@ -749,6 +749,15 @@ export class SceneModel {
       this.ringDiedAt = -1;
     }
     for (const e of events) this.onEvent(state, e);
+    // A body that perished at its own live blast (Departure.blast, T48; O1608): kept for its card's strike
+    // and recovery (bodies.ts, BlastBody), before the look below forgets the body. The record stays in the
+    // state for two ticks; the keeper takes it once.
+    // STAND-IN (the word is the contract's of T48, 461e781b on agent/contract-t48, not on main 1fe21cdc):
+    // read through blastOf until that main is merged; then `d.blast` plainly.
+    for (const d of state.departed) {
+      const blast = blastOf(d);
+      if (blast) this.moments.blasted(d.enemyId, d.tick, d.pos.x, d.pos.y, blast.strikeUntil, blast.recoverUntil);
+    }
     this.moments.tick(state);
     // The rider's turn: the tick his facing is another than at the tick before.
     const faces = state.rider.facing;
@@ -2168,6 +2177,41 @@ export class SceneModel {
       if (solid >= 0) beforeSolid.push({ dead: true, at: k, solid });
       else layDead(d);
     }
+    // The bodies that perished at their own live blast (bodies.ts, BlastBody; Departure.blast; O1608): each
+    // at the place it left, as itself, in its card's strike and then in its recovery, with the words, the
+    // ticks, the card and the aim a living body's item says (EnemyAct), and no `deadAt`: it did not die of a
+    // blow, and its painter plays the two states and no death.
+    // PICKS (the ruling, "the scene keeps an item at `pos`", names no place in the order and no stand-in):
+    //  - laid with the dead, after them, under every living body, and on the dead's side of a standing
+    //    solid: the bodies its blast struck are over it. To undo: lay it among the living by its y.
+    //  - only where a painter answers for the body, as the dead: the stand-in's body is gone at its blast,
+    //    as before. To undo: drop the lookFor.
+    const layBlast = (b: BlastBody): void => {
+      const it = this.item('enemy', b.id, b.x, b.y, b.radius);
+      it.look = bodyLook(b.body).id;
+      it.form = b.form;
+      it.facing = b.facing;
+      it.speed = 0;
+      it.since = b.since;
+      it.hitAt = b.hitAt;
+      const strikes = now < b.strikeUntil;
+      it.state = strikes ? BLAST_STRIKE : BLAST_RECOVER;
+      it.stateSince = strikes ? b.at : b.strikeUntil;
+      it.until = strikes ? b.strikeUntil : b.recoverUntil;
+      it.card = b.card;
+      it.angle = b.aim;
+      it.flags |= this.veteranBit(state, b.form);
+      it.picture = this.pictureOf(state, b.form, b.id, fight);
+    };
+    const blastBodies = this.moments.blasts;
+    for (let k = 0; k < blastBodies.length; k++) {
+      const b = blastBodies[k]!;
+      if (now + a >= b.recoverUntil || !seen(b.x, b.y, b.radius)) continue;
+      if (!lookFor('enemy', bodyLook(b.body).id, b.form)) continue;
+      const solid = this.solidBehind(b.x, b.y, b.radius, b.air);
+      if (solid >= 0) beforeSolid.push({ dead: false, blast: true, at: k, solid });
+      else layBlast(b);
+    }
     // Lays the standing solid at the place `k` of their order, and after it the dead and the goings before it.
     const layStanding = (k: number): void => {
       const st = standing[k]!;
@@ -2182,6 +2226,7 @@ export class SceneModel {
       for (const b of beforeSolid) {
         if (b.solid !== k) continue;
         if (b.dead) layDead(deadBodies[b.at]!);
+        else if (b.blast === true) layBlast(blastBodies[b.at]!);
         else layGoing(this.goings[b.at]!);
       }
     };

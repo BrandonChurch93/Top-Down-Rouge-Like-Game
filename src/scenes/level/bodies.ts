@@ -5,7 +5,7 @@
 // rules and is moved once a tick, so the same run gives the same pictures at any picture rate.
 import { planTable, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
-import type { Enemy, EnemyAct, EnemyPose, State } from '../../sim/contract/index';
+import type { Departure, Enemy, EnemyAct, EnemyPose, State } from '../../sim/contract/index';
 import { STATUS_FROZEN } from './kinds';
 import { RATIO } from './standin-style';
 
@@ -248,6 +248,9 @@ interface Memo {
   frozenSince: number | undefined;
   /** Whether its owner said it aloft (Enemy.pose, 'air') at the tick it was last seen alive. */
   air: boolean;
+  /** The card of its act at the tick it was last seen alive ('' with no act), and the act's aim as an item says it (0 with none). */
+  card: string;
+  aim: number;
 }
 
 /** The pose of a body aloft (src/sim/contract/types.ts, EnemyPose: "a Flier, a boss aloft"; its owner writes it each tick). */
@@ -284,23 +287,83 @@ export interface DeadBody {
   air: boolean;
 }
 
+/**
+ * A body that perished at its own live blast (src/sim/contract/types.ts, Departure.blast, T48; the mapper's
+ * row O1608; the lead's ruling of Dec 5, 2026, 8:29 AM MT), as the scene keeps it for a painter: "the scene
+ * keeps an item at `pos` for the strike and the recovery of a body that is no longer in the list".
+ */
+export interface BlastBody {
+  id: number;
+  /** The tick it left, the tick its card's strike ends and the tick its recovery ends (Departure.tick, blast). */
+  at: number;
+  strikeUntil: number;
+  recoverUntil: number;
+  x: number;
+  y: number;
+  radius: number;
+  body: string;
+  form: Enemy['form'];
+  facing: 1 | -1;
+  since: number | undefined;
+  hitAt: number | undefined;
+  /** The card it wound up and its aim, as its living item said them at the last tick it was seen alive. */
+  card: string;
+  aim: number;
+  air: boolean;
+}
+
+/** The ticks of a blast's card on a leaving record (Departure.blast). */
+export interface BlastTicks { strikeUntil: number; recoverUntil: number }
+
+/**
+ * The ticks of the blast a body perished at, where its record carries them.
+ * STAND-IN: the word is the contract's of T48 (`Departure.blast`, 461e781b on agent/contract-t48), not on
+ * main 1fe21cdc: read here by its name until that main is merged; then the model reads `d.blast` and this
+ * goes.
+ */
+export function blastOf(d: Departure): BlastTicks | undefined {
+  return (d as Departure & { blast?: BlastTicks }).blast;
+}
+
+/** The words of a living body's act that a body kept at its blast says (EnemyAct.state). */
+export const BLAST_STRIKE: EnemyAct['state'] = 'strike';
+export const BLAST_RECOVER: EnemyAct['state'] = 'recover';
+
 export class BodyMoments {
   private readonly memo = new Map<number, Memo>();
   private readonly deadShare = facingDeadShare();
   private readonly hold = ticksOf(enemyTurnHoldS());
   /** The bodies that died and are still listed, the oldest first. */
   readonly dead: DeadBody[] = [];
+  /** The bodies that perished at their own live blast and are still listed, the oldest first. */
+  readonly blasts: BlastBody[] = [];
 
   reset(): void {
     this.memo.clear();
     this.dead.length = 0;
+    this.blasts.length = 0;
+  }
+
+  /**
+   * The body `id` perished at its own live blast at `tick`, at `x`, `y`: kept until `recoverUntil`. Called
+   * before this tick's look (tick, below), while the body's memo still stands. Nothing is kept of a body the
+   * scene never saw alive, and a record read a second time (it stays in the state for two ticks) keeps
+   * nothing more.
+   */
+  blasted(id: number, tick: number, x: number, y: number, strikeUntil: number, recoverUntil: number): BlastBody | null {
+    const m = this.memo.get(id);
+    if (!m || m.body === '' || m.facing === 0) return null;
+    for (const b of this.blasts) if (b.id === id) return null;
+    const kept: BlastBody = { id, at: tick, strikeUntil, recoverUntil, x, y, radius: m.radius, body: m.body, form: m.form, facing: m.facing, since: m.since, hitAt: m.hitAt, card: m.card, aim: m.aim, air: m.air };
+    this.blasts.push(kept);
+    return kept;
   }
 
   /** A hit of the body that no guard halved, at `tick`. */
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false, frozenSince: undefined, air: false };
+      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false, frozenSince: undefined, air: false, card: '', aim: 0 };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
@@ -339,7 +402,7 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false, frozenSince: undefined, air: false };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false, frozenSince: undefined, air: false, card: '', aim: 0 };
         this.memo.set(e.id, m);
       }
       m.seen = now;
@@ -349,6 +412,8 @@ export class BodyMoments {
       m.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       m.frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
       m.air = e.pose === POSE_ALOFT;
+      m.card = e.act !== undefined ? e.act.card : '';
+      m.aim = e.act !== undefined && (e.act.dir.x !== 0 || e.act.dir.y !== 0) ? Math.atan2(e.act.dir.y, e.act.dir.x) : 0;
       // A hold begins on the first tick the rules show it and ends on the first tick they do not: a hold
       // laid anew after a thaw has its own first tick.
       if (!m.frozen) m.frozenSince = undefined;
@@ -396,6 +461,9 @@ export class BodyMoments {
     let kept = 0;
     for (const d of this.dead) if (now < d.until) this.dead[kept++] = d;
     this.dead.length = kept;
+    kept = 0;
+    for (const b of this.blasts) if (now < b.recoverUntil) this.blasts[kept++] = b;
+    this.blasts.length = kept;
   }
 
   /** The side the body looks to at the state's tick; 0 where this tick was not shown to the scene. */
