@@ -7,7 +7,8 @@ import type { Binder } from '../bind';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { fitPills, growOwnWords, ownNeeds, pillPads } from '../own-words';
 import type { Hold, Picked } from '../own-words';
-import { fusions, levels, planTable, relics, weapons } from '../../data/index';
+import { fusions, levels, planTable, relics, views, weapons } from '../../data/index';
+import type { Unlock } from '../../data/index';
 import { hasWords, nameOf } from '../words';
 import { saveA } from './fixtures/account';
 import type { Step } from '../road';
@@ -30,12 +31,16 @@ export function shownView(): ArmouryView {
   return { wallet: a.wallet, revealed: a.revealed, made: a.made, bought: a.bought };
 }
 
-const OPENED = 'Opened by';
-const REVEAL = /^Reveal in (\w+) level (\d+)/;
-/** Where a found weapon is found (the Store's own cell of the plan), or null for a weapon that is not found on a level. */
+/**
+ * The kind of a lock that opens by a find on a level: a kind of the data's own view of what opens an entry
+ * (src/data/views.ts `views.unlocks.kinds`; O1338: the store's column was typed here and its cell read by a
+ * pattern of this file's own until Dec 5, 2026).
+ */
+export const FOUND_KIND = 'found';
+/** Where a found weapon is found (the view's lock of the entry: its land's code and its level), or null for an entry that is not found on a level. */
 export function foundAt(id: string): { land: string; level: number } | null {
-  const hit = REVEAL.exec(weapons[id]?.store?.[OPENED]?.raw ?? '');
-  return hit === null ? null : { land: hit[1]!, level: Number(hit[2]) };
+  const lock = (views.unlocks.locks as Record<string, Unlock | undefined>)[id];
+  return lock === undefined || lock.kind !== FOUND_KIND || lock.land === null || lock.level === null ? null : { land: lock.land, level: lock.level };
 }
 const landOf = (code: string): { number: number; name: string } => {
   const land = levels.find((l) => l.code === code);

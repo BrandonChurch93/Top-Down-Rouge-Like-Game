@@ -15,6 +15,8 @@
 //
 // Nothing here is a number of the game: the cap is handed in (kinds.ts, markWashCap).
 
+import { COUNT_BITS } from './dim';
+
 /** What of WebGL 2 the gate calls: so a test can stand a counted pixel in its place. */
 export type WashGl = Pick<WebGL2RenderingContext,
   | 'STENCIL_TEST' | 'DEPTH_TEST' | 'STENCIL_BUFFER_BIT' | 'DEPTH_BUFFER_BIT' | 'GREATER' | 'NOTEQUAL' | 'LESS' | 'KEEP' | 'INCR'
@@ -24,7 +26,7 @@ export type WashGl = Pick<WebGL2RenderingContext,
 /** The label of a node of the view that turns the gate and is no part of the picture (view.ts, Turn). */
 export const WASH_TURN = 'wash gate';
 
-/** Every bit of a stencil's count. */
+/** Every bit of a stencil, and the bits of its count: the one left is the dim's (dim.ts, DIM_BIT; R88). */
 const ALL_BITS = 0xff;
 /**
  * How many marks a picture tells apart by depth: far under what the least depth buffer of WebGL (16 bits)
@@ -57,10 +59,11 @@ export class WashGate {
     if (!(mark >= 1)) throw new Error(`A mark's number for the wash's count is 1 or more, got ${mark}`);
     if (!(cap >= 1)) throw new Error(`The most washes on a pixel is 1 or more, got ${cap}`);
     if (!this.on) {
-      if (fresh || !this.used) this.clear(gl);
+      // The count starts from nothing; the dim's bit, where the picture wrote it before its first wash, stands.
+      if (fresh || !this.used) this.clear(gl, COUNT_BITS);
       gl.enable(gl.STENCIL_TEST);
-      // Laid where the cap is greater than the count; a part laid raises the count.
-      gl.stencilFunc(gl.GREATER, Math.min(cap, ALL_BITS), ALL_BITS);
+      // Laid where the cap is greater than the count; a part laid raises the count. The dim's bit is not read.
+      gl.stencilFunc(gl.GREATER, Math.min(cap, COUNT_BITS), COUNT_BITS);
       gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
       gl.enable(gl.DEPTH_TEST);
       // Laid where the last wash on the pixel was another mark's; a part laid writes its mark.
@@ -96,16 +99,18 @@ export class WashGate {
   end(gl: WashGl): boolean {
     if (!this.used) return false;
     this.after(gl);
-    this.clear(gl);
+    this.clear(gl, ALL_BITS);
     this.used = false;
     return true;
   }
 
-  private clear(gl: WashGl): void {
-    gl.stencilMask(ALL_BITS);
+  /** The bits `bits` of the stencil and the whole depth cleared; every bit of the stencil is written after it, as before it. */
+  private clear(gl: WashGl, bits: number): void {
+    gl.stencilMask(bits);
     gl.clearStencil(0);
     gl.depthMask(true);
     gl.clearDepth(1);
     gl.clear(gl.STENCIL_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (bits !== ALL_BITS) gl.stencilMask(ALL_BITS);
   }
 }

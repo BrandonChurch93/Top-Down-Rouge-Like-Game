@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 import type { GivePart, GiveWay } from './give-way';
@@ -563,6 +563,16 @@ export type StatusLook = (typeof STATUS_MARKS)[number]['look'] | typeof STATUS_F
 export const STATUS_LOOKS: readonly StatusLook[] = /* @__PURE__ */ (() => [...STATUS_MARKS.map((m) => m.look), STATUS_FROZEN])();
 
 /**
+ * The look of the status item of a body the War Banner's rally stands on (kit/REQUESTS.md R131, ruled by the
+ * lead on Dec 4, 2026, 9:58 PM MT: "The scene lists an item of kind `status`, look `rallied`, for a living
+ * body whose `rallyUntil` is past now: last of its marks, `until` its `rallyUntil`, `stateSince` the
+ * refresh's tick ... listed only when `FX 34` stands"; game-plan/ENEMIES-behaviours.md l.417, "a small ragged
+ * pennant above it"). The word is the effects' painter's (src/world/effects/status.ts, RALLIED_LOOK). It is
+ * no look of STATUS_LOOKS: the scene has no stand-in for it and lists it only where a painter answers it.
+ */
+export const STATUS_RALLIED = 'rallied';
+
+/**
  * The swing of a regular's close strike (kit/REQUESTS.md R72; game-plan/ENEMIES-behaviours.md l.84, "One thin
  * crescent at the edge follows the swing"; the seam agreed with the effects' painter on Dec 3, 2026, 12:22
  * PM MT; the line of WorldKind lent by the lead's mail of 1:52 PM MT): one item of the kind `swing` for each
@@ -594,6 +604,18 @@ export function barAtTopShows(state: State, id: number): boolean {
   if (fight === null) return false;
   return fight.enemyIds !== undefined ? fight.enemyIds.includes(id) : fight.enemyId === id;
 }
+
+/**
+ * The class of a RAISED solid (src/sim/contract/types.ts, Barrier; Contract 3, S1): a solid another module
+ * lays for a time, which blocks and never hurts (the Battlement Gargoyle's fallen block, Castellan Vane's
+ * pike rows, a Sand Ridge). It stands in state.field.barriers, and each live one is an item of the kind
+ * `solid` with this look (model.ts; the lead's order of Dec 5, 2026, 3:56 AM MT: "A RAISED SOLID IS NOT
+ * DRAWN ... a live barrier is an item of the list at its place").
+ * It is not in SOLID_CLASSES: that list is read by the floors' painter's test and is not widened here. A
+ * painter named for ('solid', BARRIER) is asked as for every item; with none it is drawn by the stand-in
+ * of a solid of its shape (table.ts, SHAPED_SOLIDS).
+ */
+export const BARRIER: SolidClass = 'barrier';
 
 /** Every class of a solid prop of the contract. The draw table has a row for each (table.ts, SOLID_ROW). */
 export const SOLID_CLASSES = ['small', 'medium', 'long', 'pillar'] as const satisfies readonly SolidClass[];
@@ -633,6 +655,16 @@ export function solidAnchorY(shape: { readonly y: number }): number {
  * setting, by the like rule. To undo: this function.
  */
 export function solidSeenThroughShare(): number {
+  return settingNumber('effect_in_mark_alpha');
+}
+
+/**
+ * The share of its opacity a listed weapon's picture is drawn at inside an enemy danger mark and round a
+ * drawn enemy missile (kit/REQUESTS.md R88; game-plan/BALANCE-weapons.md l.1210, `effect_in_mark_alpha`:
+ * "inside an enemy danger mark, the listed weapons draw at this share of their opacity (after
+ * `vfx_brightness_pct`); the mark itself is never dimmed"). The view lays it (view.ts, dim.ts).
+ */
+export function listedInMarkShare(): number {
   return settingNumber('effect_in_mark_alpha');
 }
 
@@ -753,6 +785,36 @@ export const WEAPON_SHAPES = ['circle', 'capsule', 'sector', 'ring', 'box'] as c
 export const WEAPON_SHAPE_PHASES = ['tell', 'armed', 'live'] as const satisfies readonly WeaponShape['phase'][];
 
 /**
+ * The shield of the Unbroken Charge (game-plan/BALANCE-weapons.md l.1100, "while couched the shield also
+ * blocks one enemy hit"; the lead's order of Dec 5, 2026, 2:05 AM MT; the effects' painter's words of 2:08 AM
+ * MT, the mapper's row O961): items of the kind `shape`, the fusion's look, the shape `sector`, at the
+ * knight, told apart by `state`.
+ * - CHARGE_BLOCK, the scene's own: one item from the tick of the rules' beat `block` of the fusion
+ *   (src/sim/contract/events.ts, weaponFired) for the ticks a spark lives, following the knight: x, y his
+ *   shown place, `angle` his facing in radians, `t` the share of that life gone (0 on the block's tick), and
+ *   as every shape `value` the slot, `form` the slot's form, `stateSince` the block's tick. No size and no
+ *   arc: the painter's own.
+ *   PICK (the painter's words: "for as many ticks as my spark of a guarded hit lives (my own number, by
+ *   name)"; no plan line gives the flash a length): the life of the scene's own spark (standin-style.ts,
+ *   LIFE_S.spark), the ticks the item of a guarded hit's spark is listed, so the two end on one picture.
+ *   To undo: the life handed at model.ts, shapes.
+ * - CHARGE_ARMED, the rules': a shape of the rules' list in the phase `armed` ("'armed' while it waits",
+ *   src/sim/weapons/frame.ts) is listed as every shape is, but for two things: it is not listed on a
+ *   picture where the block's item is ("While `block` is listed `armed` is not"), and it is not kept on
+ *   after it left the rules' list ("ends on the first [tick] that is not"). The rules lay no such shape yet:
+ *   what says the block would take the next hit lies in the weapon's own bag, which the scene does not
+ *   read. A need of the weapons' rules, asked of the lead on Dec 5, 2026.
+ */
+export const CHARGE_LOOK = 'unbroken_charge';
+export const CHARGE_SHIELD_SHAPE = 'sector' satisfies AnyShape['kind'];
+export const CHARGE_ARMED = 'armed' satisfies WeaponShape['phase'];
+export const CHARGE_BLOCK = 'block' satisfies WeaponBeat;
+/** True for the item of the Charge's shield, in either state. */
+export function isChargeShield(it: { look: string; shape?: string | undefined }): boolean {
+  return it.look === CHARGE_LOOK && it.shape === CHARGE_SHIELD_SHAPE;
+}
+
+/**
  * How long the scene lists a weapon's shape on after it left the rules' list, in seconds of the rules' clock.
  * PICK (kit/REQUESTS.md R24, "kept a short named time after `until`", names no length, and no setting of
  * the plan does): 0.1 s, the life of the scene's own trace of a hit, which stood for a weapon's swing until
@@ -828,10 +890,13 @@ export const WARNING_SOLID = 'solid';
  * has them.
  * PICK (the ruling above names no look for a slow hazard before its maker writes one, and forbids a danger
  * look): until then a slow hazard is listed under `neutral` too. To undo: isPlainNeutral below.
- * A NEED of the contract (kit/REQUESTS.md R71, the lead's): the plan gives some of these marks a look of
- * their own ("a neutral broken spark at the death point", game-plan/ENEMIES-behaviours.md l.302; the
- * bone-gold aura, game-plan/ENEMIES-elites.md l.568); a hazard does not name its mark, and the scene reads
- * neither the attack's name nor the bag for it, so `neutral` is one look for all of them.
+ * The plan gives some of these marks a look of their own ("a neutral broken spark at the death point",
+ * game-plan/ENEMIES-behaviours.md l.302; the bone-gold aura, game-plan/ENEMIES-elites.md l.568). A hazard
+ * names its mark since kit/REQUESTS.md R71 (src/sim/contract/types.ts, Hazard.mark and NEUTRAL_MARK_KINDS),
+ * and the scene hands the printed word on in the item's `mark` (model.ts, hazard: `it.mark = printed.kind`);
+ * it reads neither the attack's name nor the bag. Where a maker writes no word yet (the lead's mail of Dec 5,
+ * 2026, 4:22 AM MT: the `aura` is the elites' builder's to write, the `spark` the enemies' builder's),
+ * `neutral` is one look for all of them, as before.
  */
 export const WARNING_NEUTRAL = 'neutral';
 
@@ -948,6 +1013,33 @@ export function gemLook(tier: number): string {
 export function gemEdgeColour(fallback: number): number {
   const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('gem_edge_rgb'));
   return m ? parseInt(m[1]!, 16) : fallback;
+}
+
+/**
+ * How far a shot in flight is drawn above its ground point, in L (game-plan/BALANCE-feel.md l.198: "Shots in
+ * flight are drawn lifted above their ground shadow by `shot_flight_height_L` ... The shadow marks the ground
+ * point"). The item of a shot says the ground point (the rules' place): the lift is the drawing's, up the
+ * screen, and the round the listed weapons give way in is about the drawn missile (the same file, l.206).
+ * PICK (game-plan/BALANCE-feel.md l.204, "the shot appears at the painted muzzle of the S1 key ... and its
+ * height eases to the flight height within its first `shot_settle_L` of travel": no painter names a muzzle
+ * yet, and a hazard says no place it was loosed from): a shot is at the flight height from its first picture
+ * to its last, with no easing. To undo: this function's readers take a height by the travel.
+ */
+export function shotLiftL(): number {
+  return settingNumber('shot_flight_height_L');
+}
+
+/**
+ * The shadow of a shot in flight, on its ground point (game-plan/BALANCE-feel.md l.200: "on the centre of the
+ * collision disk, as wide as the disk and half as tall (`shot_shadow_w_share`, `shot_shadow_h_share`) ...
+ * Colour the plan's contact-shadow colour ... strength `shot_shadow_alpha`"): its width and height as shares
+ * of the disk's, its colour as a number and its strength. The soft edge (`shot_shadow_feather_L`) is the
+ * painted shot's: a stand-in's shadow has a hard edge.
+ */
+export function shotShadow(): { wShare: number; hShare: number; colour: number; alpha: number } {
+  const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('contact_shadow_rgb'));
+  if (!m) throw new Error(`The scene reads no colour from contact_shadow_rgb: "${settingWord('contact_shadow_rgb')}"`);
+  return { wShare: settingNumber('shot_shadow_w_share'), hShare: settingNumber('shot_shadow_h_share'), colour: parseInt(m[1]!, 16), alpha: settingNumber('shot_shadow_alpha') };
 }
 
 /** The looks of gold on the ground. */
