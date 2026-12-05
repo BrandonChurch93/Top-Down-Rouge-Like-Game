@@ -16,6 +16,7 @@ import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/windo
 import type { Family, Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { patience } from './fit/patience';
+import { isEdgeBand } from './fit/edge-band';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
 
 type Plate = Extract<Item, { kind: 'rect' | 'ellipse' | 'ring' }>;
@@ -91,7 +92,9 @@ describe('the rules of the carried layouts', () => {
       const own = all.filter((el) => lined(el) && !stroked(el));
       // The fog's soft sides and bands are lines too (tests/ui/fog.test.ts holds them): counted apart.
       const fog = all.filter((el) => FOG.test(el.name) && lined({ ...el, name: '' }));
-      const made = washes(composed(file).items).filter((item) => linearOnly(item.wash));
+      // An edge's bands are lines too (tests/ui/edge.test.ts holds them, O1624): left out here by the file's own fills.
+      const fills = all.flatMap((el) => typeof el.fill === 'string' ? [el.fill] : []);
+      const made = washes(composed(file).items).filter((item) => linearOnly(item.wash) && !isEdgeBand(fills, item.rect, item.wash));
       // No more than the file holds (a piece a window cuts wholly away is not composed), and none with a stroke.
       expect(made.length, `${screen}/${name}`).toBeLessThanOrEqual(own.length + fog.length);
       for (const item of made) expect(item.stroke, `${screen}/${name}`).toBeNull();
