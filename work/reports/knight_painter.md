@@ -1,8 +1,8 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
-## Dec 4, 2026, 5:55 PM MT: FROST 5, THE NOT DONE LIST CLOSED BY STILLS (the lead's mail of 5:43 PM: `your NOT DONE list (ranks 2 and 3 under the aura, in the fall, facing left), stills alone, no whole run`)
+## Dec 4, 2026, 5:51 PM MT: FROST 5, THE NOT DONE LIST CLOSED BY STILLS (the lead's mail of 5:43 PM: `your NOT DONE list (ranks 2 and 3 under the aura, in the fall, facing left), stills alone, no whole run`)
 
-Start: 5:44 PM MT. Written at 5:55 PM MT; about 11 working minutes. Takes: none. No frame changed.
+Start: 5:44 PM MT. Written at 5:51 PM MT; about 7 working minutes (the head first said 5:55 PM, written without the clock read; set right at 5:54 PM by `TZ=America/Boise date`). Takes: none. No frame changed.
 
 - THE LEAD'S RULING OF 5:43 PM on FROST 5 388f9887, kept here. Q1 YES: the seam mark's change stands as its own commit before the ranks. Q2 YES for this hand-in: the ice stays at the takes' size, nothing enlarged; the fault DOES NOT MATCH THE APPROVED PICTURE (horns 0.64, crown 0.76 where MU6-2 and MU6-3 have about 1.05 and 1.3) stays open by name and goes to the look sample of Phase 3, with the question whether taller ice may pass under the lance's shaft; no take for it now. Q3 YES: the beard's dark goes with the legs to the look sample of Phase 3. The hand-in is made on the joined head of trial/t42 (5e31edd5, mailed 5:50 PM), not on 4948a563.
 - THE SHEET: `assets-src/mount-destrier/proof/Dusk Knight - The Destrier, the ranks of the frost facing left, under the gold and through the fall, wide window at 300 percent - 1900x3074.jpg` (JPEG quality 92, under 3 MB), made by `frost-more-proof.py` (words in `frost-more-sheet.json`, measures in `proof/frost-more.json`). Six stills of the wide window, four ranks each: facing left at the gallop (step 120); the gold after a rise on him (step 128, the rise said by the page at 122); the fall by the rules at 0, 8, 16 and 40 ticks after the end.
