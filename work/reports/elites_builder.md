@@ -2,7 +2,7 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## ELITES 35, the hand-in for T48 (Dec 5, 2026, 11:18 AM MT), branch agent/elites, code rev 6eabccef02466f87780782491b748f922df624a1
+## ELITES 35, the hand-in for T48 (Dec 5, 2026, 11:17 AM MT), branch agent/elites, code rev 6eabccef02466f87780782491b748f922df624a1
 
 ONE sha; it holds main 1fe21cdc332245c9fd7e1812825e96689e230025 (T47 landed) by a merge (e6baf76a). It rides T48 ONLY
 TOGETHER with D's clearAt cure (agent/enemies-t48 fbc8af8b, src/sim/enemies/hand.ts) and the roles' inLiveMark child:
