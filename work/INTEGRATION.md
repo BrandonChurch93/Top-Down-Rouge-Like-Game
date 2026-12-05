@@ -1285,3 +1285,11 @@ The field zoom (the README's last section): `fieldZoomStart`, `fieldZoomChoices`
 
 PICKS new in this section: `events.ts`, `barrierEnded` an event and not the barrier kept in the list; `types.ts`, `BARRIER_ENDS` two words for an early end (`game-plan/boss-cards/LA1-borderland-keep.md` l.122); `state.ts`, `crowdInBase`'s rectangle is closed.
 
+
+## T49 handed in, and T50's first line: the scene's word `held` (`agent/contract-t50`; Dec 5, 2026, 3:14 PM MT)
+
+T49's ONE SHA, MEASURED: `agent/contract-t49` `35cd23093a178fa7da16fbd3c0ea55fcc4e3305d` (main `c2535c66` merged in; `src/data/MANIFEST.json` not moved). `npm test` whole, alone, in a tree of exactly that sha with node_modules by `npm ci`: 1:41:11 to 2:57:40 PM MT, exit 0; 1,384 files passed of 1,384; 22,539 tests: 22,416 passed, 0 failed, 6 expected fail, 102 skipped, 15 todo; 4,571.22 s. `npm run build` 2:57:49 to 2:58:13 PM MT, exit 0: 3,720 files, 133,501,735 bytes; outside addresses 0, the font's licence text aside (2 addresses, counted as the licence's). Taken by the lead at 3:01 PM MT. Its base is that sha, not the rides' head: no DV64 and no other builder's child of T49 rode in it.
+
+The start stays hashed (the lead's question of 1:35 PM MT, his yes of 2:00 PM MT; `kit/addenda/031`, rule 13): a ride that carries `ZOOM_NONE` and one that carries none, on data at `ZOOM_NONE`, are one ride but for the start they hold; MEASURED on the real modules, 9,000 calls (`tests/sim/integration/field-zoom-same.test.ts`).
+
+`LevelScene.held?(look, form): boolean` (`src/contracts/level-scene.ts`, the one line lent by name; the scene's words of 2:53 PM MT with its number of 3:08 PM MT, the lead's yes of 2:55 PM MT): whether the scene still holds a picture of a body of that look and form, said from its memory as of its last `tick()`; read by the caller that lets a fight's sheets go, after the scene's `tick()` and before its `draw()` of that tick; absent, the caller lets nothing go before the level's end. Held by `tests/sim/integration/level-scene-held.test.ts` (3 tests; red first by tsc, 8 lines): a scene without it is whole; asked by a look and a form it answers a flag, and a fight goes only where every look of it answers no; the sentence's eight bounds read from the file. STATED, not measured here: the scene's answer (`agent/scene-t50`), the caller (the sheets' door's).
