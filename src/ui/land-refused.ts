@@ -78,23 +78,28 @@ export const keyed = (el: LayoutElement, key: string): void => { delete el.text;
 const AFTER_SENTENCE = /(?<=[.?!]["\u201d\u2019)]?) /;
 
 /**
- * The notice as it is laid: "Two sentences, each on its own line where the width holds it" (the second ruling,
- * 3). Its words are the table's (`PLATE_WORDS.notice`), and the data marks that key "each sentence starts a
- * line" (`views.lineBreakRules.sentenceKeys`). FOUND when the key was laid on the form's own notice: the
- * record's breaker starts the sentences of a marked key each on a line only where the words do NOT stand on
- * one line (src/ui/line-break.ts `bySentence`, dk/measure.py by_sentence); in the files whose box holds the
- * whole notice on one line it is one line (tests/ui/land-refused.test.ts names them).
- * PICK (the lead's yes of Dec 4, 2026, 6:56 PM MT to "a sentence an element", a stand-in; it was to go when the
- * data's mark rode, and the mark alone does not give the ruling's two lines): the notice is laid a sentence
- * an element, each a piece of the key's words cut at a sentence's end, in the notice's own box, style and size,
- * one under the other and together about the box's middle. Each takes the lines its own words need in the
- * box's width (src/ui/own-words.ts `needOf`): one where the width holds the sentence. Where the table of
- * widths has not come the sentences share the box evenly (the page lays the screen again when it has).
- * Easiest to undo: `keyed(notice, PLATE_WORDS.notice)` in the place of this function's rows.
+ * The notice as it is laid. The lead's ruling of Dec 4, 2026, 10:49 PM MT: "a sentence is an element and breaks
+ * only where the words do not fit; two lines is the most, not the must." Its words are the table's
+ * (`PLATE_WORDS.notice`), and the data marks that key "each sentence starts a line"
+ * (`views.lineBreakRules.sentenceKeys`).
+ * WHERE THE BOX HOLDS THE WHOLE NOTICE ON ONE LINE it is laid whole, by its key, on that one line, in the
+ * notice's own box (the record's breaker gives a marked key one line there: src/ui/line-break.ts `bySentence`).
+ * WHERE IT DOES NOT, a sentence is an element (the second ruling, 3; the lead's yes of 6:56 PM MT): each a piece
+ * of the key's words cut at a sentence's end, in the notice's own box, style and size, one under the other and
+ * together about the box's middle. Each takes the lines its own words need in the box's width
+ * (src/ui/own-words.ts `needOf`): one where the width holds the sentence. Where the table of widths has not
+ * come the sentences share the box evenly (the page lays the screen again when it has).
+ * FOUND, not cured here: on the upright phone at Text size 150 the first sentence needs two lines of its own, so
+ * the notice stands on three; the ruling's "two lines is the most" does not hold in that one file.
  * `key`: the notice's words, where another plate of the same form lays its own (src/ui/fault-plate.ts).
  */
 export function noticeRows(notice: LayoutElement, form: LayoutFile, key: string = PLATE_WORDS.notice): LayoutElement[] {
   const [x, y, w, h] = notice.box as [number, number, number, number];
+  const whole = structuredClone(notice);
+  keyed(whole, key);
+  const all = needOf(whole, form, words(key));
+  // The box holds the whole notice on one line: it is laid whole, in the notice's own box.
+  if (all !== null && all.lines === 1) { whole.lines = all.lines; return [whole]; }
   const pieces = words(key).split(AFTER_SENTENCE);
   const rows = pieces.map((sentence, i) => {
     const el = structuredClone(notice);
