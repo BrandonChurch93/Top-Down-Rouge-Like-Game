@@ -23,7 +23,8 @@
 // picture stays in that still.
 // A throw of the page must never stop the picture: what the page adds is tried, the game's own is not.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
-import { ANY, lookFor, register } from '../../index';
+import { lookFor, register } from '../../index';
+import { overOwnMark } from './own-mark';
 import { BOX_COLOUR, type MakerOf } from './rim-over';
 
 /** What the page shows of the game's line: see the head of this file. */
@@ -131,10 +132,9 @@ export function lineGame(which: LineShow | null, maker: MakerOf | null = null): 
   closing = false;
   makers.clear();
   shown.clear();
-  const stands = lookFor('hazard', ANY, ANY);
-  if (stands === null || stands === overMark) return;
-  built = stands;
-  register('hazard', ANY, ANY, overMark);
+  // One view of a page stands on a mark's line at a time, the last put; under it the game's own (dev/own-mark.ts).
+  const own = overOwnMark(overMark);
+  if (own !== null) built = own;
 }
 
 /** How many second items (items with `line`) reached the page so far: none means the scene lists none. */
