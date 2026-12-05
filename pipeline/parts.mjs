@@ -51,6 +51,15 @@ export const PACKS_DIR = 'public/assets';
  */
 export const PAINTED_KIND = 'enemy';
 export const TOUGHER_FORMS = ['elite'];
+/**
+ * HELD BY ANOTHER OWNER'S TEST. tests/world/bodies/big/prepared.test.ts l.119 (the giants' painter's) holds every
+ * giant whose folder of SOURCES_DIR carries a HELD_FILE to the state `stand-in`, also where the folder is built
+ * and a pack paints it. That file is not this script's owner's to change: a painted body with a HELD_FILE in its
+ * folder is named apart and its state is left as it stands, until that test's owner changes its line.
+ * To undo, once it has: set HELD_FILE to null, then run the line `--painted` prints.
+ */
+export const SOURCES_DIR = 'assets-src';
+export const HELD_FILE = 'prepared.json';
 
 /** The unit of a land by its number: the config names them `land-<number>`. */
 const landUnit = (n) => `land-${n}`;
@@ -512,23 +521,27 @@ export function paintedBodies(root) {
     if (!Array.isArray(looks)) continue;
     for (const l of looks) {
       if (l?.kind !== PAINTED_KIND || typeof l.look !== 'string' || TOUGHER_FORMS.includes(l.form)) continue;
-      if (!found.has(l.look)) found.set(l.look, []);
-      found.get(l.look).push({ pack, form: l.form });
+      if (!found.has(l.look)) found.set(l.look, { where: [], held: false });
+      const b = found.get(l.look);
+      b.where.push({ pack, form: l.form });
+      if (HELD_FILE && typeof l.part === 'string' && fs.existsSync(path.join(root, SOURCES_DIR, l.part, HELD_FILE))) b.held = true;
     }
   }
-  return [...found.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([id, where]) => ({ id, where }));
+  return [...found.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([id, b]) => ({ id, where: b.where, held: b.held }));
 }
 
 /**
- * The register's bodies beside what the packs paint: the painted bodies the register counts a stand-in, the bodies
- * it counts built that no pack paints, and the painted looks that are no body of the register.
+ * The register's bodies beside what the packs paint: the painted bodies the register counts a stand-in (those
+ * another owner's test holds there are named apart, in `held`), the bodies it counts built that no pack paints,
+ * and the painted looks that are no body of the register.
  */
 export function comparePainted(register, painted) {
   const bodies = new Map((register?.parts ?? []).filter((p) => p.kind === 'body' && !p.gone).map((p) => [p.id, p]));
   const ids = new Set(painted.map((b) => b.id));
   return {
     painted: painted.map((b) => b.id),
-    standIn: painted.filter((b) => bodies.get(b.id)?.state === 'stand-in').map((b) => b.id),
+    standIn: painted.filter((b) => !b.held && bodies.get(b.id)?.state === 'stand-in').map((b) => b.id),
+    held: painted.filter((b) => b.held).map((b) => b.id),
     builtUnpainted: [...bodies.values()].filter((p) => p.state === 'built' && !ids.has(p.id)).map((p) => p.id),
     unknown: painted.filter((b) => !bodies.has(b.id)).map((b) => b.id),
   };
@@ -624,9 +637,9 @@ function main() {
     const held = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : null;
     const painted = paintedBodies(root);
     const state = new Map((held?.parts ?? []).filter((p) => p.kind === 'body').map((p) => [p.id, p.state]));
-    for (const b of painted) console.log(`parts:   ${(state.get(b.id) ?? 'NO BODY OF THE REGISTER').padEnd(9)} ${b.id}  (${b.where.map((w) => `${w.pack} ${w.form}`).join(', ')})`);
+    for (const b of painted) console.log(`parts:   ${(state.get(b.id) ?? 'NO BODY OF THE REGISTER').padEnd(9)} ${b.id}  (${b.where.map((w) => `${w.pack} ${w.form}`).join(', ')})${b.held ? `  HELD: its folder of ${SOURCES_DIR} carries ${HELD_FILE}` : ''}`);
     const c = comparePainted(held, painted);
-    console.log(`parts: bodies a pack of ${PACKS_DIR} paints: ${c.painted.length}; counted a stand-in among them: ${c.standIn.length}; counted built and painted by no pack: ${c.builtUnpainted.length}; looks that are no body of the register: ${c.unknown.length}`);
+    console.log(`parts: bodies a pack of ${PACKS_DIR} paints: ${c.painted.length}; counted a stand-in among them and free to move: ${c.standIn.length}; held a stand-in by another owner's test (tests/world/bodies/big/prepared.test.ts): ${c.held.length}; counted built and painted by no pack: ${c.builtUnpainted.length}; looks that are no body of the register: ${c.unknown.length}`);
     if (c.standIn.length) console.log(`parts: to move them: ${paintedCommand(c.standIn)}`);
     return;
   }
@@ -648,7 +661,7 @@ function main() {
     // Said, not failed on (PICK: the gate's step stays the register beside the data; tests/tools/parts-painted.test.ts
     // is what holds a painted body out of the stand-ins, so that a new pack is red in a test and not in the gate's step).
     const paint = comparePainted(committed === null ? null : JSON.parse(committed), paintedBodies(root));
-    console.log(`parts: bodies a pack of ${PACKS_DIR} paints: ${paint.painted.length}; counted a stand-in among them: ${paint.standIn.length}${paint.standIn.length ? ` (first: ${paint.standIn[0]}; npm run parts -- --painted)` : ''}`);
+    console.log(`parts: bodies a pack of ${PACKS_DIR} paints: ${paint.painted.length}; counted a stand-in among them and free to move: ${paint.standIn.length}${paint.standIn.length ? ` (first: ${paint.standIn[0]}; npm run parts -- --painted)` : ''}; held a stand-in by another owner's test: ${paint.held.length}`);
     console.log(`parts: record ${path.relative(root, recordFile)}`);
     const faults = [];
     if (committed === null) faults.push(`${where} is not there`);

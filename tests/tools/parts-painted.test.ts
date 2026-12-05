@@ -17,7 +17,7 @@ const FILE_LIMIT_MS = 60 * 1000;
 vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 // The script is plain .mjs: its shapes are read here as they come.
-const { REGISTER_FILE, PACKS_DIR, PAINTED_KIND, TOUGHER_FORMS, paintedBodies, comparePainted, paintedCommand } = script as any;
+const { REGISTER_FILE, PACKS_DIR, PAINTED_KIND, TOUGHER_FORMS, SOURCES_DIR, HELD_FILE, paintedBodies, comparePainted, paintedCommand } = script as any;
 
 const root = join(import.meta.dirname, '..', '..');
 type Part = { id: string; kind: string; state: string; gone?: true };
@@ -32,16 +32,24 @@ function paintedHere(): Map<string, string[]> {
     if (!existsSync(file)) continue;
     const looks: unknown = JSON.parse(readFileSync(file, 'utf8')).looks;
     if (!Array.isArray(looks)) continue;
-    for (const l of looks as { kind?: string; look?: string; form?: string }[]) {
+    for (const l of looks as { kind?: string; look?: string; form?: string; part?: string }[]) {
       if (l.kind !== PAINTED_KIND || typeof l.look !== 'string') continue;
       if ((TOUGHER_FORMS as string[]).includes(String(l.form))) continue;
       out.set(l.look, [...(out.get(l.look) ?? []), `${pack} ${l.form}`]);
+      if (HELD_FILE && typeof l.part === 'string' && existsSync(join(root, SOURCES_DIR, l.part, HELD_FILE))) heldHere.add(l.look);
     }
   }
   return out;
 }
+/**
+ * The painted bodies another owner's test holds a stand-in (tests/world/bodies/big/prepared.test.ts l.119, the
+ * giants' painter's: every giant whose folder carries the file HELD_FILE). They are left as they stand and named.
+ */
+const heldHere = new Set<string>();
 const painted = paintedHere();
 const ids = [...painted.keys()].sort();
+const free = ids.filter((id) => !heldHere.has(id));
+const held = ids.filter((id) => heldHere.has(id));
 
 describe('the parts register and the committed packs', () => {
   it('reads painted bodies from the packs: the list is not empty, and every tougher look paints a body that has a look of its own', () => {
@@ -62,9 +70,12 @@ describe('the parts register and the committed packs', () => {
     expect(ids.filter((id) => !bodies.has(id))).toEqual([]);
   });
 
-  it('counts no body a pack paints a stand-in', () => {
-    const standIn = ids.filter((id) => bodies.get(id)?.state === 'stand-in');
+  it('counts no body a pack paints a stand-in, but for those another owner\'s test holds there', () => {
+    expect(free.length).toBeGreaterThan(0);
+    const standIn = free.filter((id) => bodies.get(id)?.state === 'stand-in');
     expect(standIn, `painted in a pack and counted a stand-in. Run: ${paintedCommand(standIn)}`).toEqual([]);
+    // what is held is held whole: a held body moved here would turn its owner's test red
+    expect(held.filter((id) => bodies.get(id)?.state !== 'stand-in')).toEqual([]);
   });
 
   it('counts no body built that no pack paints', () => {
@@ -73,16 +84,18 @@ describe('the parts register and the committed packs', () => {
   });
 
   it('the script reads the same bodies from the packs, and its comparison says what this file finds', () => {
-    const byScript = paintedBodies(root) as { id: string; where: { pack: string; form: string }[] }[];
+    const byScript = paintedBodies(root) as { id: string; where: { pack: string; form: string }[]; held: boolean }[];
     expect(byScript.map((b) => b.id)).toEqual(ids);
     for (const b of byScript) expect(b.where.map((w) => `${w.pack} ${w.form}`)).toEqual(painted.get(b.id));
     const c = comparePainted(register, byScript);
     expect(c.painted).toEqual(ids);
-    expect(c.standIn).toEqual(ids.filter((id) => bodies.get(id)?.state === 'stand-in'));
+    expect(byScript.filter((b) => b.held).map((b) => b.id)).toEqual(held);
+    expect(c.held).toEqual(held);
+    expect(c.standIn).toEqual(free.filter((id) => bodies.get(id)?.state === 'stand-in'));
     expect(c.unknown).toEqual(ids.filter((id) => !bodies.has(id)));
     // a register that counts every body a stand-in is told so, body by body, and a body built with no paint is named
     const all = { parts: [...bodies.values()].map((p) => ({ ...p, state: 'stand-in' })) };
-    expect(comparePainted(all, byScript).standIn).toEqual(ids);
+    expect(comparePainted(all, byScript).standIn).toEqual(free);
     const other = [...bodies.keys()].find((id) => !painted.has(id))!;
     const one = { parts: [...bodies.values()].map((p) => ({ ...p, state: p.id === other ? 'built' : 'stand-in' })) };
     expect(comparePainted(one, byScript).builtUnpainted).toEqual([other]);
@@ -99,7 +112,7 @@ describe('the parts register and the committed packs', () => {
       const said = run('--painted');
       expect(said.status).toBe(0);
       expect(readFileSync(out, 'utf8')).toBe(before);
-      const owed = ids.filter((id) => copy.parts.find((p: Part) => p.kind === 'body' && p.id === id)?.state === 'stand-in');
+      const owed = free.filter((id) => copy.parts.find((p: Part) => p.kind === 'body' && p.id === id)?.state === 'stand-in');
       if (owed.length) expect(said.stdout).toContain(paintedCommand(owed));
       else expect(said.stdout).not.toContain('to move them');
       for (const id of ids) expect(said.stdout).toContain(id);

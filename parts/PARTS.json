@@ -158,7 +158,8 @@
       ],
       "parts": 79,
       "by_state": {
-        "stand-in": 79
+        "built": 5,
+        "stand-in": 74
       }
     },
     {
@@ -194,7 +195,8 @@
       ],
       "parts": 268,
       "by_state": {
-        "stand-in": 268
+        "built": 9,
+        "stand-in": 259
       }
     },
     {
@@ -362,26 +364,27 @@
       "film": 1
     },
     "by_state": {
-      "stand-in": 2310
+      "built": 9,
+      "stand-in": 2301
     }
   },
   "parts": [
-    {"id":"enemy_la1_boar_raider","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null,"sample":true},
-    {"id":"enemy_la1_gargoyle_hound","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null,"sample":true},
-    {"id":"enemy_la1_ogre_knight","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la1_brigand_crossbowman","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
+    {"id":"enemy_la1_boar_raider","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null,"sample":true},
+    {"id":"enemy_la1_gargoyle_hound","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null,"sample":true},
+    {"id":"enemy_la1_ogre_knight","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null},
+    {"id":"enemy_la1_brigand_crossbowman","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null},
     {"id":"enemy_la1_siege_sapper","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la1_warhorn_herald","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
+    {"id":"enemy_la1_warhorn_herald","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null},
     {"id":"enemy_la1_battering_rammer","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la1_rookery_gargoyle","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la1_carrion_crow_swarm","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la1_camp_looter","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la1_ironclad_captain","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null,"sample":true},
-    {"id":"enemy_la1_houndmaster","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la1_giant_boar_raider","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null,"sample":true},
+    {"id":"enemy_la1_ironclad_captain","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null,"sample":true},
+    {"id":"enemy_la1_houndmaster","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null},
+    {"id":"enemy_la1_giant_boar_raider","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null,"sample":true},
     {"id":"enemy_la1_giant_gargoyle_hound","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la1_giant_battering_rammer","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la1_siege_breaker_ogre","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null,"sample":true},
+    {"id":"enemy_la1_siege_breaker_ogre","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null,"sample":true},
     {"id":"enemy_la1_brigand_quarrelmaster","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la1_powder_badger","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la1_battlement_gargoyle","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
