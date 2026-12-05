@@ -18,7 +18,7 @@
 //     the lid's moment had not sent it, the sounds of the moving part fade as at a Skip, and a count cut so
 //     sounds no end (rules 10 and 11);
 //  5. rows that would flash faster than the measure allows: the flash that would be one too many is left
-//     out (rule 11);
+//     out and counted in `leftOut` (rule 11);
 //  6. a moment whose row has no length is no moment: it stops here by name (rule 2).
 import { stepHz, ticksOf } from '../../sim/contract/index';
 import type { TriggerName } from '../../sound/triggers';
@@ -182,10 +182,12 @@ function moving(ask: Ask, data: ShowData, at: number): Moment[] {
  * PICK 5 (kit/addenda/030, rule 11: "the show holds no more than chest_flashes_most_per_s flashes in any one
  * second" and "The flashes are these and no others"; no line says which gives way where a row's length would
  * make the two disagree): the measure stands, and a flash that would be one too many in the second that ends
- * on it is left out. By the rows as they read today none is.
+ * on it is left out. By the rows as they read today none is. A flash left out is never silent (the lead's word
+ * of Dec 5, 2026, 11:29 AM MT): `all` holds every step the rule names and `kept` those that stand, so the
+ * schedule says how many it left out, and tests/app/chest-show holds that number at 0 by today's rows.
  */
-function lights(ask: Ask, data: ShowData, moments: Moment[], at: number): number[] {
-  if (!ask.flashing) return [];
+function lights(ask: Ask, data: ShowData, moments: Moment[], at: number): { all: number[]; kept: number[] } {
+  if (!ask.flashing) return { all: [], kept: [] };
   const rises = moments.filter((m) => m.name === 'lock').map((m) => m.first);
   const peak = moments.find((m) => m.name === 'peak');
   if (peak !== undefined && at > 0) {
@@ -195,7 +197,7 @@ function lights(ask: Ask, data: ShowData, moments: Moment[], at: number): number
   const second = stepHz();
   const kept: number[] = [];
   for (const step of rises) if (kept.filter((f) => f > step - second).length < data.flashesMost) kept.push(step);
-  return kept;
+  return { all: rises, kept };
 }
 
 /** The moments begun before a step, the one the step falls in cut on it. */
@@ -254,10 +256,11 @@ export function chestShow(ask: Ask, data: ShowData): Show {
   const peak = moments.find((m) => m.name === 'peak');
   // Rule 3: the figure counts from 0 through moment 4 and stands whole at the last lock's end.
   const gold: Show['gold'] = peak === undefined ? still : { first: locks[0]!.first, whole: peak.first };
-  const flashes = lights(ask, data, moments, at);
+  const lit = lights(ask, data, moments, at);
+  const flashes = lit.kept;
   // The wheel of rays stands on the peak of the greatest count alone, and turns; it does not flash (rule 11).
   const rays = (m: Moment[]): boolean => ask.flashing && at === data.counts.length - 1 && m.some((x) => x.name === 'peak');
-  const whole: Show = { moments, steps, gold, flashes, leftOut: 0, rays: rays(moments), cut: null, then: decision(by) };
+  const whole: Show = { moments, steps, gold, flashes, leftOut: lit.all.length - flashes.length, rays: rays(moments), cut: null, then: decision(by) };
 
   /** The moving part cut on a step: what stood before it, the gold whole at once, no end of a count cut (rule 8). */
   const cutOn = (step: number, cues: Cue[]): Show => {
@@ -267,7 +270,7 @@ export function chestShow(ask: Ask, data: ShowData): Show {
       steps: step,
       gold: { first: gold.first !== null && gold.first < step ? gold.first : null, whole: gold.whole === null ? null : Math.min(step, gold.whole) },
       flashes: flashes.filter((f) => f < step),
-      leftOut: 0,
+      leftOut: lit.all.filter((f) => f < step).length - flashes.filter((f) => f < step).length,
       rays: rays(begun),
       cut: { at: step, cues, fades: sounding(moments, step, data) },
       then: decision(by),
