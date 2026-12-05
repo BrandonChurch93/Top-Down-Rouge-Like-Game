@@ -3341,6 +3341,22 @@
       "kind": "piece",
       "status": "not approved",
       "bound": "KIT 36. The round seat of a button's icon: a WORKING PICTURE, NOT APPROVED, OFFERED ahead of the layouts (the lead's words of Dec 5, 2026, 8:26 AM MT: \"the seat is UI5-1s seat; the rule of the take is a spindle, thicker and taller than UI5-1s hair line ... YES your pick: the seat a kit picture, the rule drawn by the layout as its other gold lines are, hair-thin as UI5-1 has it; no second take\"). The approved Main Menu (UI5-1) seats each button's icon in a round socket at the plate's left end with a thin gold rule after it; the carried layouts of abandon_confirm, main_menu, resume_panel and save_notices set the icon and the word as one centred group and say so (`STAND-IN on `button.iron`: the icon ... has no seat at the plate's left end with a rule after it, as painted`), and the kit held no seat. Take 1 (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, written before the call) holds the seat and, right of a clear gap, a rule; the rule is NOT taken. The piece is made from the take by pieces/make.py: the take's first figure from the left (all that lies left of its widest clear gap), ITS ALPHA LIFTED BY THE SCRIPT, cut to its drawn box, reduced once to the height the trim's plan gives it (pipeline/art/ui_kit.trim.mjs `recut`: until a layout lays it, the height of the tallest box that holds its stand-in, a button's whole box; from then on its own widest draw). It is a round socket: a dark grey-brown disc in a ring of pale steel with a dark line outside it, empty; the layout lays the icon over it. No layout names it yet: its row says who waits for it (`awaited_by`).",
+      "seat": {
+        "on": [
+          "button.iron",
+          "button.second2",
+          "button.gold",
+          "button.disabled"
+        ],
+        "across": 0.47,
+        "in": 0.65,
+        "icon": 0.58,
+        "rule_in": 1.08,
+        "rule_tall": 0.59,
+        "rule_thick": 0.024,
+        "rule_fill": "linear-gradient(#0000,#b58a2e,#0000)",
+        "gap": 0.17
+      },
       "original": "pieces/button.seat.png",
       "take": "original/takes/icon_seat_t1.png",
       "take_sha256": "38b5b5ba005212bb5f34f23be323e0d4c950da10f5171157596075dfba7adc02",

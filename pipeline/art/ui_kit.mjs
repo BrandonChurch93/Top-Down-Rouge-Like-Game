@@ -224,6 +224,30 @@ export const AWAITED = {
 const SEATED = ['button.iron', 'button.second2', 'button.gold', 'button.disabled'];
 const SEAT_ICONS = ['icon.crossed_swords', 'icon.castle'];
 /**
+ * THE WORDS THE PAINTER LAYS A SEAT BY (KIT 38; the lead's word of Dec 5, 2026, 8:58 AM MT: the seat is laid by the
+ * painter, no layout moves, "every number of the seat ... as WORDS of the row button.seat, so that he reads them
+ * by name and types none"). A bind's `seat` (assets-src/ui-kit/binds.json, with its `seat_why`): each length a
+ * share of the plate's drawn height, `icon` a share of the seat's own width, `rule_fill` a paint as the layouts
+ * write one. The script adds `on`, the plates a seat stands on (SEATED), and holds the words to their kinds and
+ * to their order along the plate: the seat inside the plate from its tip, the rule after the seat.
+ */
+export const SEAT_SHARES = ['across', 'in', 'icon', 'rule_in', 'rule_tall', 'rule_thick', 'gap'];
+export const SEAT_PAINT = 'rule_fill';
+export const SEAT_ON = 'on';
+export function seatOf(name, seat) {
+  const fault = (why) => new Error(`${BINDS}: ${name}: its seat ${why}`);
+  if (seat === null || typeof seat !== 'object' || Array.isArray(seat)) throw fault('is no row of words');
+  const known = [...SEAT_SHARES, SEAT_PAINT];
+  for (const word of Object.keys(seat)) if (!known.includes(word)) throw fault(`says ${word}, no word of a seat (${known.join(', ')})`);
+  for (const word of SEAT_SHARES) if (!(typeof seat[word] === 'number' && seat[word] > 0 && Number.isFinite(seat[word]))) throw fault(`gives no ${word} that is a share over nothing`);
+  if (!(typeof seat[SEAT_PAINT] === 'string' && seat[SEAT_PAINT].length > 0)) throw fault(`gives no ${SEAT_PAINT}`);
+  // Along the plate from its left tip: the seat whole inside the plate, the rule clear of the seat; the icon inside the seat; the rule no taller than the plate.
+  if (!(seat.in - seat.across / 2 > 0)) throw fault('reaches left of the plate\'s tip');
+  if (!(seat.rule_in - seat.rule_thick / 2 > seat.in + seat.across / 2)) throw fault('has its rule on the seat, not after it');
+  if (!(seat.icon < 1 && seat.across < 1 && seat.rule_tall < 1)) throw fault('is larger than what holds it (the icon in the seat; the seat and the rule in the plate\'s height)');
+  return { [SEAT_ON]: [...SEATED], ...seat };
+}
+/**
  * Names offered ahead of the layouts that will name them, where the planning record holds no row of the name
  * and no layout of it (KIT 24; the lead's rulings of Dec 4, 2026, 7:47 and 7:57 AM MT, on the looks he saw): a
  * carried layout still holds a STAND-IN where the piece will stand, and says so in its own `note`. Each name
@@ -566,7 +590,7 @@ export function overSide(files, side = SIDE_MOST) {
  * cut of 145 px holds that draw with no enlarging. Easy to undo: one line of this table and `--take`.
  */
 export const LARGER_CUT = { 'plate.level': 'plate.level.h145' };
-const CARRIED = [WINDOW_KEY, 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row'];
+const CARRIED = [WINDOW_KEY, 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row', 'seat'];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 // `stretch` (release 6 of the record, research/round7/compose/SCHEMA.md l.634: one picture resampled whole to its
 // box, once, never cut, mirrored or tiled; one row holds it, bar.boss.dread.floor): PICK (KIT 23): the register's
@@ -961,6 +985,8 @@ export function take(root = ROOT, rev = 'origin/main') {
     if (inPlace) row.record_row = Object.fromEntries(RECORD_ROW_KEEPS.filter((k) => rows[bound][k] !== undefined).map((k) => [k, rows[bound][k]]));
     for (const key of BOUND_KINDS[boundKind]) { if (b[key] === undefined) throw new Error(`${BINDS}: ${bound} is a ${boundKind} with no ${key}`); row[key] = b[key]; }
     if (boundKind === 'frame' && b.middle !== undefined) row.middle = b.middle;
+    // The words the painter lays a seat by (`seatOf`): its numbers as the bind writes them, the plates as the script names them.
+    if (b.seat !== undefined) row.seat = seatOf(bound, b.seat);
     // The word of its window (WINDOW_KEY): one family of the window rule; the row is fetched and decoded in that family alone.
     if (b[WINDOW_KEY] !== undefined) {
       if (!familiesOf(root).includes(b[WINDOW_KEY])) throw new Error(`${BINDS}: ${bound} says the window ${JSON.stringify(b[WINDOW_KEY])}, no family of the window rule (${familiesOf(root).join(', ')})`);
