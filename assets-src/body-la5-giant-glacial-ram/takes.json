@@ -1,0 +1,137 @@
+[
+ {
+  "file": "t1_look",
+  "piece": "look",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown massive, the double-coiled banded horns with their icicles, the ice spines and the four cuffs on it, in the broad stance of the regular. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge, and the figure stands whole by a hair: its highest ice spine ends 1 px under the top edge and its lowest hoof 1 px over the bottom edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: three keys of the stiff-legged trot, the legs changing under one heavy body, the head and the horns carried level. The bands and the cuffs are the rust-brown of the look. MEASURED: the tool gave 2155x730 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:29 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the card's three poses: reared with the head high and a forehoof raised; the head lowered; stood square. SEEN: the reference pose and the reared pose share columns of the canvas and stand apart as islands of paint. MEASURED: the tool gave 2068x760 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:29 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the broad four-hoofed stance twice, the second with the near forehoof set a little forward and the head a little lower. MEASURED: the tool gave 2117x743 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:29 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the winded pose twice, the head hung low to the ground with the horns' tips near the ground line; the second with the head a little raised and the jaws open. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:29 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: flinch one reared back with the head thrown up and the jaws open; flinch two back down on four hooves. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_ramtell",
+  "piece": "ram-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:31 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the three poses of the wind-up, the head and the horns going lower in each, the last crouched with the brow near the ground line. SEEN: the first two tell poses are close to one another. MEASURED: the tool gave 2024x777 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_ramstrike",
+  "piece": "ram-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:31 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the travel pose, a stretched gallop with the head down and the horns leading; the hit, reared with the head thrown up. MEASURED: the tool gave 1991x790 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_ramrecovery",
+  "piece": "ram-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:31 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT: in recovery two, the shake, the head is turned toward the camera and drawn small, and one horn is drawn uncoiled, a long thick club hanging off the head: the horn changes its shape. My own words asked the head \"turned and tilted hard to one side\". Recovery one and three read. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_breakertella",
+  "piece": "breaker-tell-a",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:31 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the first two poses of Wall Breaker's wind-up: the head lowered with a forehoof pawing; drawn back onto the haunches. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_breakertellb",
+  "piece": "breaker-tell-b",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:31 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the last two poses of the wind-up, the spine crystals brighter and taller, the body set low and forward on spread forelegs. MEASURED: the tool gave 2046x768 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_breakerstrike",
+  "piece": "breaker-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:31 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the travel pose, the full gallop with the head down; the impact, the brow driven down and the hind legs kicked up off the ground. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_breakerrecovery",
+  "piece": "breaker-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:31 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: three poses of the recovery: the head hung dazed, the brow on the ground line, the head lifted again. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_death",
+  "piece": "death",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:31 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the stagger with the knees giving; fallen on its side with the legs out; the low remains, flatter and smaller. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_ramrecovery",
+  "piece": "ram-recovery",
+  "take": 2,
+  "at": "Dec 4, 2026, 8:35 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: recovery one braced with the head snapped upright and high; recovery two, the shake, the head tipped nose-down in side view with both horns in their tight coil, the near horn rolled higher; recovery three the rest stance. Bands and cuffs the rust-brown of the look. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ }
+]

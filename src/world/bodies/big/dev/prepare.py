@@ -295,8 +295,11 @@ def prepare(body, folder):
         **({'drawnBy': quoted(card['file'], body['drawn']['line'], body['drawn']['quote'])} if drawn else {}),
         # the kept look cut and laid on white, the picture every sheet of keys is passed
         **({'look': kept_look} if kept_look else {}),
+        # `gait.file`, `gait.pick`: a card that names no gait by its word takes its kind's, quoted from the plan's
+        # behaviours, and the plan says that it is a pick (land 5's cards paint the stride and name no pace)
         'gait': {'card': body['gait']['card'], 'rest': body['gait']['rest'],
-                 'from': quoted(card['file'], body['gait']['line'], body['gait']['quote']),
+                 'from': quoted(body['gait'].get('file', card['file']), body['gait']['line'], body['gait']['quote']),
+                 **({'pick': body['gait']['pick']} if body['gait'].get('pick') else {}),
                  'rule': 'the card\'s gait where a card names one; in a rest a giant stands or walks at Walk and never faster '
                          'than its card\'s gait (the lead, Dec 4, 2026, 6:12 AM MT)'},
         'opening': {'keys': [k for t in takes if t['piece'] == 'opening' for k in t['keys']],
@@ -304,6 +307,8 @@ def prepare(body, folder):
                     'idea': quoted('game-plan/ENEMIES-bosses.md', body['opening']['ideaLine'], body['opening']['ideaQuote']),
                     'owed': quoted('game-plan/ENEMIES-bosses.md', 616, 'to be drawn')},
         'apart': quoted(card['file'], body['apart']['line'], body['apart']['quote']),
+        # `toDraw`: the card's own words that the giant's painting is not drawn yet (the recipe quotes them)
+        **({'toDraw': quoted(card['file'], body['toDraw']['line'], body['toDraw']['quote'])} if body.get('toDraw') else {}),
         'size': quoted('game-plan/BALANCE-feel.md', 240, '| Giant | 2.5x |'),
         'counts': counts,
         'takes': takes,
@@ -334,7 +339,9 @@ def built_of(folder):
     index = json.load(open(os.path.join(folder, 'keys', 'index.json'), encoding='utf8'))
     sets = json.load(open(part, encoding='utf8'))['looks'][0]['sets']
     return {'keys': len(index['keys']), 'keyNames': sorted(index['keys']), 'sheets': sorted({k['sheet'] for k in index['keys'].values()}),
-            'clips': {c: len(k) for c, k in sets.items()}, 'reference': index['reference'], 'anchor': index['anchor']}
+            'clips': {c: len(k) for c, k in sets.items()}, 'reference': index['reference'], 'anchor': index['anchor'],
+            # a key cut by its own factor on top of its sheet's (cut.json, scale): named only where one stands
+            **({'own': {n: k['own'] for n, k in sorted(index['keys'].items()) if 'own' in k}} if any('own' in k for k in index['keys'].values()) else {})}
 
 
 def takes_made(folder, takes, prompts):
@@ -426,7 +433,8 @@ def recipe(body, plan, prompts, folder):
     a(f"- Checked by `tests/world/bodies/big/prepared.test.ts`: every quote stands on the line it is cited from, the cuts are the bytes named here, each sheet's prompt asks for exactly the figures its keys need, each take names its model, and the only pictures of the folder are the two cuts, the takes booked below (each the bytes of its sha256) and what lies under `proof/`.\n")
     if plan.get('built'):
         b = plan['built']
-        a(f"- `keys/` ({b['keys']} keys, one file each on one canvas, and `index.json`: the sheet, its sha256, the figure's box on it, the sheet's one factor), `edge/` and `flash/` (the outline pair and the hit flash of each key), `part.json` (the frames and the sets the painter asks by clip) and `marks.json` (each made file's original and its sha256): all written by `src/world/bodies/big/dev/build.py` from the kept sheets; `cut.json`, where it stands, holds what the cut needs said of this body. The sheets are scaled so that their first figure, the reference pose, is {b['reference']['px']} px in its {b['reference']['measure']}, the approved painting's own (`{b['reference']['file']}`); the anchor of a key is its {'centre of paint' if b['anchor'] == 'mass' else 'stance'}. The plan's clip `opening` is the part's `open`.")
+        own_words = (' and, on top of it, the own factor of ' + ', '.join(f'`{n}` ({f})' for n, f in b['own'].items()) + ' (`cut.json`, `scale`)') if b.get('own') else ''
+        a(f"- `keys/` ({b['keys']} keys, one file each on one canvas, and `index.json`: the sheet, its sha256, the figure's box on it, the sheet's one factor{own_words}), `edge/` and `flash/` (the outline pair and the hit flash of each key), `part.json` (the frames and the sets the painter asks by clip) and `marks.json` (each made file's original and its sha256): all written by `src/world/bodies/big/dev/build.py` from the kept sheets; `cut.json`, where it stands, holds what the cut needs said of this body. The sheets are scaled so that their first figure, the reference pose, is {b['reference']['px']} px in its {b['reference']['measure']}, the approved painting's own (`{b['reference']['file']}`); the anchor of a key is its {'centre of paint' if b['anchor'] == 'mass' else 'stance'}. The plan's clip `opening` is the part's `open`.")
     if made:
         a("## The takes made\n")
         a("From `takes.json` of this folder (the painter's book) and the files it names, MEASURED by `prepare.py`. Every call: tool `generate_image`, background transparent, the prompt and the pictures passed in as below.\n")
@@ -440,10 +448,13 @@ def recipe(body, plan, prompts, folder):
     a(f"`{plan['card']['file']}` l.{plan['card']['from']} to l.{plan['card']['to']}. The giant of the land's {body['giantOf']}. " + (
         f"Its picture is {p['key']}, approved and drawn ({cite(plan['drawnBy'])}): the look is Brandon's approved painting, no take is made of it, and every sheet is passed that painting, cut off its sheet, as its reference pose.\n"
         if plan['drawn'] else
-        f"Parent {p['key']}, approved; the card: \"parent art is not a drawn giant\", so the giant's own painting is the first take (the look), and every sheet after it is passed the kept look as its reference pose.\n"))
+        f"Parent {p['key']}, approved; the card: \"{plan['toDraw']['quote'] if plan.get('toDraw') else 'parent art is not a drawn giant'}\"{' (l.' + str(plan['toDraw']['line']) + ')' if plan.get('toDraw') else ''}, so the giant's own painting is the first take (the look), and every sheet after it is passed the kept look as its reference pose.\n"))
     a("## The gait\n")
     g = plan['gait']
-    a(f"- The card's gait: **{g['card']}** ({cite(g['from'])}). The move's keys are painted in that gait.")
+    if g.get('pick'):
+        a(f"- PICK: {g['pick']}: **{g['card']}** ({cite(g['from'])}). The move's keys are painted in that gait.")
+    else:
+        a(f"- The card's gait: **{g['card']}** ({cite(g['from'])}). The move's keys are painted in that gait.")
     a(f"- In a rest: it stands or walks at **{g['rest']}** ({g['rule']}).")
     for t in sheets:
         if t.get('gait'):
@@ -476,7 +487,10 @@ def recipe(body, plan, prompts, folder):
     if plan['drawn']:
         a("- PICK (`game-plan/ENEMIES-bosses.md` l.623, \"each giant is a separate painting (EN3 did this for the Keep)\"): the keys are painted from the giant's own approved painting; no key of the regular is enlarged, and no look is taken again (the lead's mail of Dec 4, 2026, 7:23 AM MT: \"nothing is made again for its own sake\").")
     else:
-        a("- PICK (`game-plan/ENEMIES-bosses.md` l.623, \"each giant is a separate painting\"; this card's \"to be drawn independently at boss size, not upscaled\"): the look is painted anew from the parent, and the keys from the look; no key of the regular is enlarged.")
+        # a card with its own words that the giant is to be drawn (`toDraw`, lands 4 and 5) is quoted by them
+        own = (f"`{plan['toDraw']['file']}` l.{plan['toDraw']['line']}, \"{plan['toDraw']['quote']}\"" if plan.get('toDraw')
+               else "this card's \"to be drawn independently at boss size, not upscaled\"")
+        a(f"- PICK (`game-plan/ENEMIES-bosses.md` l.623, \"each giant is a separate painting\"; {own}): the look is painted anew from the parent, and the keys from the look; no key of the regular is enlarged.")
     a(f"- PICK ({cite(plan['size'])}): {"the approved painting's" if plan['drawn'] else "the look's"} own length will stand for the class Giant's drawn length; the number is the plan's and is read from its table when `part.json` is made, not typed here.")
     a(f"- PICK ({cite(plan['apart'])}): the keys are whole painted keys moved by squash and tilt by code, as the Keep's three big bodies stand today (`kit/03-METHOD.md`, the named fallback, open until Brandon names the account's plan). The parts the card names as painted apart are NOT prepared as layers; that waits on the same answer.")
     for t in sheets:

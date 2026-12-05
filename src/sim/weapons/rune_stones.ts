@@ -107,6 +107,11 @@ function edge(place: number, way: number, centre: number, halfSide: number): { p
 
 /** The share of a stretch gone when it begins at or in a solid (src/sim/contract/solids.ts, SolidHit.t: "0: it starts inside"). */
 const AT_ONCE = 0;
+/**
+ * A stone's own word, kept from the tick it turned at a barrier's near edge to its next stretch and no longer:
+ * a stone that did not turn there carries no such word, so a stone's kept state is as it was before the word.
+ */
+const EDGE = 'edge';
 
 /** A stone's tick. False when the stone is over. */
 function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
@@ -145,8 +150,16 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   // direction there is not stopped by it: that leg does not reach the ridge. A leg into the barrier or along
   // it ends at once, having hit nothing. A stone that has hit nothing is judged as before. To undo: drop
   // `leaves`.
+  // PICK (l.564 names the near edge and says nothing of a shot that is inside a barrier when it rises, as a
+  // Sand Ridge's crest does at its tell's end): that leg alone is let go, the one that begins at the edge the
+  // stone turned at on the tick before (EDGE, set at the turn and read once). A stone that stands in a
+  // barrier for any other cause, one that rose on it, ends where it stood, whatever it had hit and whichever
+  // way it flew, as the Longbow's arrow, the Hunt's and the glaive do: no part of its way lies through the
+  // barrier. To undo: read `s.taken.length > 0` in place of `turned`.
   const met = shotMeets(f, from.x, from.y, s.x, s.y, s.radius);
-  const leaves = met !== null && met.t === AT_ONCE && s.taken.length > 0 && s.dx * met.nx + s.dy * met.ny > 0;
+  const turned = s[EDGE] === true;
+  delete s[EDGE];
+  const leaves = met !== null && met.t === AT_ONCE && turned && s.dx * met.nx + s.dy * met.ny > 0;
   const stop = met !== null && !leaves ? met : null;
   if (stop) {
     s.x = stop.x;
@@ -179,6 +192,8 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
       // The beat `bounce` (game-plan/SOUND.md l.313, "A stone hits a foe and turns to the next").
       beat(f, 'bounce', { x: s.x, y: s.y });
       s.bounces -= 1;
+      // The turn was made at a barrier's near edge: the next leg begins there (the pick of `leaves`, above).
+      if (stop) s[EDGE] = true;
       const far = hypot(next.pos.x - s.x, next.pos.y - s.y);
       if (far > 0) {
         s.dx = (next.pos.x - s.x) / far;

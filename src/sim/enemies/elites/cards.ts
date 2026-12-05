@@ -61,8 +61,8 @@ export interface Line { x: number; y: number; ux: number; uy: number; len: numbe
  * `line`: the lane of a rush, a lash or a strip as its card words it, kept so that ./play.ts can lay a strip no
  * farther than its first wall and can print the card's rectangle (`rect`) beside the shape that hurts. A shot
  * has none: its line is the ground its disk sweeps.
- * `shape` is an AnyShape so that a lane may be handed on as the contract's box the day the STAND-IN ends
- * (`lane` below); today every maker of this file gives a Shape.
+ * `shape` is an AnyShape: a lane, a lash and a strip are handed on as the contract's box (`lane` below; row
+ * O785), every other mark as a Shape.
  */
 export interface Laid { shape: AnyShape; motion: Motion; line?: Line }
 
@@ -365,8 +365,13 @@ export interface Card {
    * enter wind-up" (ENEMIES-behaviours.md l.37; the mapper's row O879 b, bound by the lead's ruling of Dec 3,
    * 2026, 10:09 PM MT: "THE HEAVY CLEAVE IS BOUND (a hurt shape ...)"): a tell of this card, its first and
    * each later act's, begins only while every shape of it that hurts, as it is painted (BALANCE-feel.md
-   * l.189, `mark_paint_outset_L`), lies whole in the rectangle shown and clear of the top strip (./play.ts,
-   * inFull).
+   * l.189, `mark_paint_outset_L`), lies whole in the rectangle shown, clear of the top strip and of the HUD's
+   * parts over the field (./play.ts, inFull).
+   * EVERY CARD WITH A MARK THAT HURTS is bound (the mapper's row O925; the manager's BUILD-44, 3: "ALL CARDS
+   * AND THE CROWD'S: ... all in the end, staged, red first, the count by card"; l.37 speaks of every tell):
+   * `build` below says it for a card that names nothing. A card with no mark that hurts has no shape to
+   * hold and stays unbound (the nine that say none at their start wait on the lead, row O1100). To undo for
+   * one card: `whole: false` on it. The counts by card, before and after: work/reports/elites_builder.md.
    */
   whole: boolean;
   /**
@@ -440,42 +445,38 @@ function unit(x: number, y: number, fx: number, fy: number): Vec {
 }
 
 /**
- * The shapes. A lane, a strip and a lash are capsules SET IN by half their width at both ends (a shot's line
- * is not a lane and is not set in: `flight`):
- * the round ends lie inside the card's length, so the shape reaches nothing behind its origin and nothing past
- * its length (the lead's pick of Dec 3, 2026, 6:22 AM MT, until the manager rules, as the module's own lanes,
- * ../charger.ts, ../crow.ts, ../splitter.ts; the cards' words: l.111, l.442 "hurtbox clipped inside lane",
- * l.521 "strictly inside the four bars", l.86, l.440 "anchored at his boots").
- * STAND-IN (the manager's BUILD-36 of Dec 3, 2026, 4:54 PM MT, "a lane hurts, is checked for a way out and is
- * painted as its card's rectangle, square at its two ends"; the lead's order of 5:27 PM MT, point 1: "UNTIL I
- * MAIL THAT THE TABLE READS RIGHT FOR EVERY READER, NO HAZARD THAT HURTS IS LAID AS A BOX ON MAIN ... what
- * hurts, what is told and what the way-out asks is a capsule as wide as the lane, drawn in at both ends so it
- * reaches past neither end of the card (the four corners short) ...; the card's rectangle is carried in the
- * hazard's mark as a box for the paint"): `lane` is that capsule and `rect` that rectangle. A round corner
- * cuts the lane short there and never reaches past it, so the paint shows no less than what hurts. To end the
- * stand-in: `lane` gives `rect`'s box (and a head's part of it), and nothing else of this folder changes
- * (./play.ts knows a lane by `long`, a capsule or a box). To undo: `lane`.
- * `from` and `to` take the part of the lane between two distances, for a head that moves along it: its front
- * edge is at `to`, and it is never less deep than it is wide, since a round head cannot be.
- * PICK (no card words a lane shorter than it is wide; one cut by a wall may be): such a lane is a round as
- * wide as it is long, between the origin and its end. To undo: the first line of `lane`.
+ * The shapes. A lane, a strip and a lash are their card's rectangle, the contract's box, square at its two
+ * ends: from the origin to the card's length, the card's width across (the manager's BUILD-36 of Dec 3, 2026,
+ * 4:54 PM MT, "a lane hurts, is checked for a way out and is painted as its card's rectangle, square at its
+ * two ends"; the cards' words: l.111, l.442 "hurtbox clipped inside lane", l.521 "strictly inside the four
+ * bars", l.86, l.440 "anchored at his boots"). The shape reaches nothing behind its origin and nothing past its
+ * length, and its four corners are in it. A shot's line is no lane: `flight`, round at its ends.
+ * THE STAND-IN HAS ENDED (the lead's order of Dec 4, 2026, 9:30 PM MT, row O785: "the boxes in the stand-ins
+ * place, as BUILD-36 rules (the box readers table reads right ...)"). Until then what hurt, what was told and
+ * what the way out asked was a capsule as wide as the lane, drawn in at both ends, the four corners short (the
+ * lead's order of Dec 3, 2026, 5:27 PM MT, point 1). `lane` is now the box that `rect` prints, and a head's
+ * part of it. To undo: `lane` (the capsule is in the history of this file, at 06c51521).
+ * `from` and `to` take the part of the lane between two distances, for a head that moves along it: its back
+ * edge is at `from` and its front edge at `to`, both kept inside the lane. A head is as deep as the two say:
+ * a box may be less deep than it is wide, as a round head could not.
+ * A lane of no length (a wall at its origin) is the contract's box of no length: its middle point.
  */
-export function lane(x: number, y: number, ux: number, uy: number, len: number, wide: number, from = 0, to = len): Shape {
-  const r = Math.max(0, Math.min(wide, len) / 2);
-  const inside = (d: number): number => Math.min(Math.max(d, r), Math.max(r, len - r));
-  const b = inside(to - r);
-  const a = Math.min(inside(from + r), b);
-  return { kind: 'capsule', x0: x + ux * a, y0: y + uy * a, x1: x + ux * b, y1: y + uy * b, r };
+export function lane(x: number, y: number, ux: number, uy: number, len: number, wide: number, from = 0, to = len): BoxShape {
+  const inside = (d: number): number => Math.min(Math.max(d, 0), Math.max(0, len));
+  const b = inside(to);
+  const a = Math.min(inside(from), b);
+  return shapeBox(x + ux * a, y + uy * a, x + ux * b, y + uy * b, wide / 2);
 }
 /**
  * A lane as its card draws it: the rectangle from its origin to its length, its width across, square at its two
- * ends, as the contract's box (BUILD-36). Printed in `Hazard.mark` beside the STAND-IN that hurts (`lane`).
+ * ends, as the contract's box (BUILD-36). Printed in `Hazard.mark`; the shape that hurts is the same box
+ * (`lane`), and a head's part of it while a head moves.
  * A lane of no length (a wall at its origin) is the contract's box of no length: its middle point.
  */
 export function rect(l: Line): BoxShape {
   return shapeBox(l.x, l.y, l.x + l.ux * l.len, l.y + l.uy * l.len, l.wide / 2);
 }
-/** A lane with a head that moves along it (a rush, a lash): the stand-in that is told, and the card's lane. */
+/** A lane with a head that moves along it (a rush, a lash): the rectangle that is told, and the card's lane. */
 function run(x: number, y: number, ux: number, uy: number, len: number, wide: number): Pick<Laid, 'shape' | 'line'> {
   return { shape: lane(x, y, ux, uy, len, wide), line: { x, y, ux, uy, len, wide } };
 }
@@ -585,7 +586,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       heading: c.heading, name: c.heading.slice(0, comma).trim(), elite: c.heading.slice(comma + 1).trim(), line: c.line,
       form: c.form, forms: c.forms, waits: c.waits ?? [], acts: c.acts, rest: c.rest ?? 0,
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
-      cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false, whole: c.whole ?? false, glamour: c.glamour ?? false,
+      cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false, whole: c.whole ?? c.acts.some((a) => a.marks.some((m) => m.cls !== null)), glamour: c.glamour ?? false,
       when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, death: c.death ?? null, ridge: c.ridge ?? null, patch: c.patch ?? null, prop: c.prop ?? null, trim: c.trim ?? null,
       ...(c.clear ? { clear: c.clear } : {}),
     });
@@ -621,10 +622,10 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   // The forms shared by more than one card.
 
   /** A cone at the body's feet. */
-  const coneCard = (h: string, line: number, other: number, open: boolean, waits: string[], snaps = false, more: Act[] = [], trim?: string, whole = false): void => {
+  const coneCard = (h: string, line: number, other: number, open: boolean, waits: string[], snaps = false, more: Act[] = [], trim?: string): void => {
     const n = (k: string): number => eliteNumber(h, k);
     add({
-      heading: h, line, form: 'cone', forms: 'cone', waits, open, snaps, whole, ...(trim === undefined ? {} : { trim }),
+      heading: h, line, form: 'cone', forms: 'cone', waits, open, snaps, ...(trim === undefined ? {} : { trim }),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'cone', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: cone(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('cone_deg')), motion: STAND }) })],
@@ -709,9 +710,9 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // top strip. MEASURED before this line, 40 rides of LA1.1 to LA1.10 in the four windows: 15 of 230 tells
     // began so by the fan that hurts, all at the field's top edge (work/reports/elites_builder.md, ELITES 20,
     // with the count by the painted fan).
-    // PICK (the row binds the Heavy Cleave; l.37 speaks of every tell): this card alone, its backhand with it,
-    // until the lead rules on the hand's other cards. To undo or to widen: `whole` on a card.
-    coneCard(hc, 51, -1, true, [], true, backhand, t?.name, true);
+    // It was bound alone at first, its backhand with it (a pick then: the row bound the Heavy Cleave; l.37
+    // speaks of every tell). Row O925 widens it to every card with a mark that hurts (`whole`, above; `add`).
+    coneCard(hc, 51, -1, true, [], true, backhand, t?.name);
   }
 
   // 2. Houndmaster (l.64).

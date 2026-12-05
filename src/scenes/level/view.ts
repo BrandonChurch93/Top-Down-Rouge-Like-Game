@@ -22,8 +22,10 @@ import { frame as worldFrame } from '../../world/index';
 import { endGateTick, groundAlphaMax, groundShownAt, isGroundShape, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
 import { WashGate, WASH_TURN } from './wash';
-import { inMark, shotClearL } from './in-mark';
+import { hazardsOf, inMark, markOutsetL, markOver, shotClearL } from './in-mark';
 import { FlatPicture } from './flat-picture';
+import { LaidBoxes } from './laid-box';
+import type { LaidBox } from '../../contracts/world';
 
 /**
  * The label of the one layer of the ground looks (kit/REQUESTS.md R70; kinds.ts, GROUND_SHAPE_LOOKS,
@@ -167,7 +169,28 @@ export class LevelView implements LevelScene {
   /** The list a painter is called with a part of, for `sink.inMark`; none between two pictures. */
   private laying: readonly DrawItem[] = NO_ITEMS;
   private readonly shotClear = shotClearL();
-  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; shapeOf: NonNullable<PictureSink['shapeOf']>; part: NonNullable<PictureSink['part']>; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean } = {
+  private readonly markOutset = markOutsetL();
+  /** The danger marks of the list being laid, for `sink.markOver`: gathered at a picture's first ask, once a picture. */
+  private readonly marksOfLaying: DrawItem[] = [];
+  private marksGathered = false;
+  private marksLaying(): readonly DrawItem[] {
+    if (!this.marksGathered) {
+      hazardsOf(this.laying, this.marksOfLaying);
+      this.marksGathered = true;
+    }
+    return this.marksOfLaying;
+  }
+  /**
+   * The boxes of the bodies' pictures (laid-box.ts; `sink.laidBox`, R123): of the tick's picture, and of the
+   * picture before a cut apart, so that the second never answers for the first. `laid`: of the one being laid.
+   */
+  private readonly laidWorld = new LaidBoxes();
+  private readonly laidGhost = new LaidBoxes();
+  private laid = this.laidWorld;
+  /** Whether the item being laid is a body (the kind `enemy`), and its id: its pictures are noted (noteLaid). */
+  private bodyLaying = false;
+  private bodyId = 0;
+  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; shapeOf: NonNullable<PictureSink['shapeOf']>; part: NonNullable<PictureSink['part']>; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean; markOver: (x0: number, y0: number, x1: number, y1: number) => boolean; laidBox: NonNullable<PictureSink['laidBox']> } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
     picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, false),
@@ -176,6 +199,9 @@ export class LevelView implements LevelScene {
     part: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1) => this.piece(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1),
     // Of the list that is being laid (kit/REQUESTS.md R50; in-mark.ts).
     inMark: (x, y) => inMark(this.laying, x, y, this.shotClear),
+    markOver: (x0, y0, x1, y1) => markOver(this.marksLaying(), x0, y0, x1, y1, this.markOutset),
+    // Of the pictures laid so far in the picture that is being laid (kit/REQUESTS.md R123; laid-box.ts).
+    laidBox: (id) => this.laid.of(id),
     pointL: 0,
     pixelL: 0,
     widthPx: 0,
@@ -323,6 +349,31 @@ export class LevelView implements LevelScene {
   }
 
   /**
+   * The line's switch of this view (kinds.ts, MARK_LINE_LISTED, by which it starts; model.ts,
+   * SceneModel.markLine): whether a danger mark is listed a second time as its pale line (R123; addendum 029,
+   * rule 9). For a test and a dev page's measure with and without the line; the game sets it nowhere.
+   */
+  get markLine(): boolean {
+    return this.model.markLine;
+  }
+  set markLine(on: boolean) {
+    this.model.markLine = on;
+  }
+
+  /**
+   * The box on the ground, in L, about every picture the last draw() laid for the body with the id `id` (the
+   * id of its item of the kind enemy, a body's own id of the rules), in the tick's picture; null where it
+   * laid none for it (the body is gone, off the view, or a stand-in's shapes). What `sink.laidBox` answers a
+   * painter at the picture's end (kit/REQUESTS.md R123; laid-box.ts), kept until the next draw(): for the
+   * one who must know a body's picture as it was drawn (the lead's ruling of Dec 4, 2026, 6:56 PM MT, the
+   * giant's box: "it follows the picture's own width, read from the view's laidBox of R123"). The box is the
+   * view's own, written again at the next asking: read it, do not keep it.
+   */
+  laidBox(id: number): LaidBox | null {
+    return this.laidWorld.of(id);
+  }
+
+  /**
    * The ids of the elites whose coming cue the pictures of the last tick() list (model.ts, cuedBodies): the
    * app lays no edge marker of its own on a body named here (the manager's BUILD-37, point 3).
    */
@@ -446,9 +497,14 @@ export class LevelView implements LevelScene {
     this.washItem = -1;
     this.marks = 0;
     this.laying = list;
+    this.marksGathered = false;
+    this.laid = layer === this.ghost ? this.laidGhost : this.laidWorld;
+    this.laid.reset();
     for (let i = 0; i < list.length; i++) {
       this.item = i;
       const it = list[i]!;
+      this.bodyLaying = it.kind === 'enemy';
+      this.bodyId = it.id;
       // The ground looks are laid in their one layer (R70), everything else in the picture's own.
       if (isGroundLook(it)) this.into = this.groundOf(layer);
       else this.into = layer;
@@ -456,6 +512,9 @@ export class LevelView implements LevelScene {
     }
     this.into = layer;
     this.laying = NO_ITEMS;
+    this.marksGathered = false;
+    this.bodyLaying = false;
+    this.laid = this.laidWorld;
     // After every part of a picture that laid a wash, its count is ended.
     if (layer.tail) layer.tail.node.visible = layer.washed;
     this.hide(layer, layer.used);
@@ -673,6 +732,22 @@ export class LevelView implements LevelScene {
     pic.flat = flat;
     const anchor = texture.defaultAnchor;
     pic.anchor.set(ax ?? anchor?.x ?? 0.5, ay ?? anchor?.y ?? 0.5);
+    if (this.bodyLaying) {
+      // A body's picture, for `sink.laidBox` (R123): the stretch the frame holds of the picture (a trimmed
+      // frame's `trim`, as `piece` holds a piece to it), about the picture's place, mirrored where it is.
+      const w = texture.orig.width;
+      const h = texture.orig.height;
+      const trim = texture.trim;
+      const kx = sx / w;
+      const ky = sy / h;
+      const px = pic.anchor.x * w;
+      const py = pic.anchor.y * h;
+      const u0 = trim ? trim.x : 0;
+      const v0 = trim ? trim.y : 0;
+      const u1 = trim ? trim.x + trim.width : w;
+      const v1 = trim ? trim.y + trim.height : h;
+      this.laid.note(this.bodyId, this.item, x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot);
+    }
     pic.position.set(x, y);
     // The whole frame at the width and the height asked, in L, whatever its pixels; a negative one mirrors.
     pic.scale.set(sx / texture.width, sy / texture.height);
@@ -787,6 +862,7 @@ export class LevelView implements LevelScene {
     // The piece's own corner about the picture's place, turned with the picture.
     const ox = (u0 - px) * kx;
     const oy = (v0 - py) * ky;
+    if (this.bodyLaying) this.laid.note(this.bodyId, this.item, x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot);
     if (rot === 0) pic.position.set(x + ox, y + oy);
     else {
       const c = Math.cos(rot);

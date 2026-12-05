@@ -1,5 +1,307 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 5, 2026, 12:31 AM MT. D NEXT 1 (agent/enemies-next): the Plunderer's burst tests (O1331), the Burrower out of the separation, the O1298 measure pinned, postOf from the contract (O649); O224, O1302 and O1303 read
+
+MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine). Cut from D SLOT 1
+cc260154227df2dd8ccbd9689ab4a6d9b5e08f95; holds main f66c178ee9f7fc7c641195aee51167059aedc21a (T44 landed) by
+the merge f3b4a53f37ebc10468579925c8282dc85e8367cf, which is the tree of the whole run. Six commits of mine
+under the merge:
+
+1. THE PLUNDERER'S BURST, THE TESTS FIRST (the lead's order of 10:49 PM MT; ENEMIES-behaviours.md l.488,
+   l.492). 6419f0a0ac48768d39e6a1f3835664fe455b0be3 and a9b3dfee91fa04e1e8b57f186bcb36fa4faba4e2.
+   - THE READING: the burst does NOT break the kick against the plan. With the three names in the data a
+     fresh body with the rider inside the kick's 0.70 L stands inside the burst's 1.20 L, so it bursts on
+     its first tick (l.488, "Once within 1.20 L of the rider, can Sprint for `plunderer_burst_s`") and a
+     body whose "movement is ... already in a Sprint burst" kicks at no one (l.492). The kick then comes in
+     the rest (2.80 s of Run; the kick's tell, strike and recovery are 1.24 s), and the body bursts again
+     when the rest is over. Every red test was red because its bed laid a FRESH body at half the kick's
+     range. So the tests turn, and no rule of the game moves.
+   - WHAT TURNED: tests/sim/enemies/handbed.ts has `spendBurst(bed, e)`: the two clocks of the body's bag
+     as the hand leaves them at a burst's end, the rest the data's own; it writes nothing where the data
+     names no burst, so each test stands with the burst in the data and without it. The kick's beds of
+     plunderer.test.ts, m9, mark-none, rally-class and wayout lay it before the kick. plunderer-wayout.test.ts
+     is the weapons helper's: its yes by mail of 11:28 PM MT ("lay the two lines ... in your rev ... so one
+     sha holds all 15"); two lines of setup, no expect moved. plunderer.ts: `playOf` and `Play` exported for
+     the bed, the header says both readings; no other line of src.
+   - ONE NEW TEST (plunderer.test.ts): where the data names a burst the fresh body sprints its whole burst
+     with no warning, warns on the first tick of its Run, only runs to the rest's end however near the rider
+     is, and sprints again on the tick the rest is over; where the data names none it warns at once.
+   - MEASURED, the burst OFF (today's data): in the whole run below. MEASURED, the burst ON, on a scratch
+     merge of the pipeline's side branch origin/agent/data-views-plunderer
+     fc818e8b20b0373a3733edf6ba21ab6fc26536d9 (settings 0.7 and 2.8 read back; never pushed, deleted): on
+     6419f0a0 the quick list 169 of 170 files, 3,714 passed, 4 failed (the four of plunderer-wayout, not yet
+     turned), 1 skipped, END 11:35:24 PM MT; on a9b3dfee the seven files that name the kick (the six and
+     hands.test.ts): 117 of 117. The 16 reds before the turn, on a stand-in of the three names: the 15 the
+     pipeline named (m9 1, mark-none 1, plunderer 6, plunderer-wayout 4, rally-class 1, wayout 2) and one of
+     hands.test.ts that was my stand-in's own lack (the card's row), green on the true branch.
+   - NOT MEASURED: the whole run with the burst ON (the pipeline builder's, over this sha, as it wrote).
+     The director's and the real loop's tests of the gold runner were green with the burst ON in the quick
+     list above; what the burst does to a real chase of a gold runner (how often the kick still comes) is
+     UNKNOWN.
+2. THE BURROWER UNDER THE SOIL IS OUT OF THE SEPARATION, BOTH WAYS (the weapons helper's finding of 10:26 PM
+   MT and its pick, taken). b3eb5e308826586e455b412be7690372beb1b1bc (tests/sim/enemies/burrower-crowd.test.ts,
+   three tests, 2 of 3 red) and 60843b5003f5dab6b3edd57534fe48758f04e234 (the mend, src/sim/enemies/index.ts,
+   `separate`): a body under the soil is neither pushed by the bodies above it nor pushes them, and the
+   crowd's hold (`ai.wait`) is not laid on it. One PICK (ENEMIES-behaviours.md l.462, "Underground, body has
+   no contact and ordinary hits miss", names no crowd). The helper's second finding (a root laid in step 7 of
+   tick N stops the stride from tick N+2) is not acted on: no ask.
+3. THE O1298 MEASURE, PINNED. 28b6fc8f5d00913728961a47820c4e1c09b7118c, tests/sim/enemies/birth-walls.test.ts
+   (one test added to the file; red when the ring's clause of legalBirth is taken out, MEASURED). The question: does a brood's
+   circle laid before a ring locks bear a child past the ring's wall. MEASURED: 14 Splitters (regular and
+   elite, LA2 to LA8), 1,120 made deaths; 2,560 first circles, 1,536 of them past or across the wall's line
+   when the ring locked; 448 second circles (laid with the ring locked), 0 past; 1,472 children born, 0 past
+   or across the wall; 1,536 circles bore no child; the nearest child 0.0953 L inside the wall. COUNT: 0.
+   What follows (my pick): nothing to build. A circle cut off by a wall that locks later shows its harmless
+   cue and bears no child (told is not born for that circle); STATED: the warning's clearing spends such
+   circles before a fight anyway.
+4. O649. 65f97793be4c29c762e068450d50e0edfe39265c, src/sim/enemies/post.ts: `postOf` returns the contract's
+   `e.post`, and `Post` is the contract's `EnemyPost`. post.test.ts 15 of 15.
+5. READ, NOT BUILT (three one-line answers).
+   - O224, "Cinder Fall never at a called guard's death": ALREADY BUILT since ENEMIES 11 (0b509643):
+     `carries` (src/sim/enemies/landrule.ts l.193 to l.196) answers no for every form but 'regular' and
+     'elite', the boss's frame spawns its guards with form 'helper' (src/sim/boss/index.ts l.2422, read), and
+     tests/sim/enemies/cinder-fall.test.ts l.130 ("no pulse for a helper ...") is green in the whole run
+     below. So the todo at tests/sim/boss/warlord-la6.test.ts l.524 is free for its owner now.
+   - O1302, the Horse-Thief's hounds of land 7: the Flanker's card asks the start of the land's rule for
+     every body (src/sim/enemies/index.ts, rulesStart), and the rule's own start (glamour.ts,
+     carriesGlamour: the sample mapper's file) answers no for form 'helper'. So the hounds get NO copy: NOT
+     BUILT against the boss card LA7-gloaming-glade.md l.199 and ENEMIES-behaviours.md l.601 (glamour.ts
+     itself says NOT HERE at l.56).
+   - O1303, the carrier in a fight: the Queen's pair is no carrier by ENEMIES-lords.md l.558 ("G4 calls the
+     base Cut-in only, with no regular land rule"), built so. The one line to build for O1302 would stand in
+     glamour.ts (the sample mapper's), telling the Runner's hounds from the Queen's pair.
+6. MEASURED, THE QUICK LIST (tests/sim/enemies, tests/sim/director, engine-math, no-clock, land-rule-targets,
+   sound pairing and owed), the burst OFF, on 65f97793 (before the two commits of 1 and before the merge),
+   END 11:21:45 PM MT: 170 files passed, 3,717 tests passed, 1 skipped, 415 s. With the burst OFF after the
+   turn: the six files of the kick on the tree of 6419f0a0, 113 of 113; plunderer-wayout on a9b3dfee, 5 of 5. `npx tsc --noEmit` 0 on a9b3dfee
+   and on the merge f3b4a53f.
+7. MEASURED, THE WHOLE RUN, ALONE on the merge f3b4a53f (nothing beside it on the machine: I read mails and
+   source and polled the wait), niced: `npm test` 11:52:28 PM to
+   12:30:44 AM MT, 2,288 s, EXIT 0: 1,154 files, 1,154 passed, 0 failed; 18,488 tests: 18,390 passed, 0
+   failed, 6 expected fail, 78 skipped, 14 todo. `npm run build` after it, alone: EXIT 0.
+   A whole run on a9b3dfee (before main moved) was begun 11:36:16 PM and STOPPED by me at 11:52:01 PM MT when
+   T44 landed: thrown away, no count of it is used.
+8. DISK: 7.9 GB free of 25 GB at 12:31 AM MT (df). No clone or tree made for this rev beyond /tmp/wtm.
+
+PICKS: 171 in 23 files of mine on the merge (173 on D SLOT 1, one added here, and three of banner.ts fewer
+by main: the weapons helper's 1de44d0c, landed with T44, cites them as the manager's ruling); the one added: src/sim/enemies/index.ts, `separate` (ENEMIES-behaviours.md l.462): a
+Burrower under the soil is out of the separation both ways. To undo: its filter.
+
+CLOCK WARTS of the last hand-in, said: the heading of D SLOT 1 reads 11:04 PM (the clock read 11:03:31 PM);
+my two mails said 11:08 and 11:09 PM (the clock read 11:07:32 and 11:07:55 PM).
+
+NOT DONE: the pack mend and R130's fill (for the round after T45, ruled 11:12 PM MT; the pack's measure
+before the mend is in my mail of 11:08 PM: LA1.1, both bed seeds, the 8 s circle: 26 to 41 pursuing pairs
+under the 0.90 at every sampled tick, least 0.7268 and 0.6273 of the radii's sum); R89's door (O1332, the four calls of the
+contract's seam in the module's object: see QUESTIONS); O706 (no order); the O1035 count; ENEMIES 29 and O878 (not begun).
+
+QUESTIONS, each with my pick:
+- O1302: who builds the hounds' copy. My pick: the sample mapper, one line in its glamour.ts; I build
+  nothing in its file.
+- O1332 (R89's door: EnemiesModule.landRuleAim, landRuleStart, landRuleCarry, landRuleEnded in
+  src/sim/enemies/index.ts): the sample mapper's mail of 11:59 PM MT names the four lines its rules need
+  (agent/land-rules-giants 16548ad2) and says the door is mine. No module answers them on main (MEASURED by
+  git grep). My pick: I build the door red first in my next rev, for the round after T45, so that it lands
+  in one round with the boss's asking (the sample mapper's pick too); say so if it is wanted sooner.
+
+## Dec 4, 2026, 11:04 PM MT. D SLOT 1 (agent/enemies-slot): the event-only flock's role place (O1100 question 2, ruled 8:57 PM MT)
+
+MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine). For T45. Cut from D MARCH 1
+67fe795fdbd88611637ddc6247bea4e176d76f26. Two commits of code: 75bf6749190637739806e03b908d0e3551c91104 (the
+tests, red) and aaf04cf4e2c1765e46c0938bab04bd517ffb71ab (the mend). Four files: src/sim/director/index.ts,
+src/sim/director/plan-of-level.ts, tests/sim/director/flock-place.test.ts (new), tests/sim/director/
+role-caps.test.ts (its todo is now the test).
+
+1. WHAT IS BUILT (ENEMIES-behaviours.md l.645, l.647, l.649, as ruled). While a Crow Sweep's flock is active
+   (a living body of form 'event' and the role 'Swarmer (event)') in a minute whose sending slots already
+   fill the block's count (data's roleCaps(): the ordinary count, the capstone count on the capstone levels),
+   one slot of the minute is zero and the shares are made anew over the others, no later slot sliding into
+   an earlier weight: the row's optional slot, else its last slot that names no lesson, never the first
+   unless it is the only one. The event does not wait for a block with room. Bodies of that slot already on
+   the field are not touched. The slot returns on the step the last body of the flock is off the field.
+   Where: liveNow (index.ts) reads `flock`; liveShares and flockSlot (plan-of-level.ts) give the slot;
+   MinutePlan.roleCap and blockRoles(level) carry the count. No number typed: every count is the data's.
+2. TESTS, red first. On 75bf6749 (tests alone): 8 of 18 failed in the two files (and tsc not 0 on that
+   commit, said in its message: the tests name fields the mend adds). On aaf04cf4: 18 of 18. One clause, one
+   test: the full block gives its optional slot; a block with room gives none; the shares are made anew
+   without a slide; the slot returns; living bodies keep their scripts; the "else" branch and "never the
+   first" on made-up rows (no minute of the game reaches either); the count of the capstone levels.
+3. MEASURED, THE QUICK LIST on the committed tree (tests/sim/enemies, tests/sim/director, engine-math,
+   no-clock, land-rule-targets, sound pairing and owed), END 10:14:05 PM MT: 169 files passed, 3,713 tests
+   passed, 1 skipped, 402 s. `npx tsc --noEmit` 0.
+4. MEASURED, THE WHOLE RUN, ALONE on aaf04cf4 (nothing beside it on the machine: I read mails and polled the
+   wait), niced: `npm test` 10:15:20 PM to 10:52:57 PM MT, 2,257 s: 1,127 files, 1,127 passed, 0 failed;
+   17,780 tests: 17,682 passed, 0 failed, 6 expected fail, 78 skipped, 14 todo (one fewer than D MARCH 1:
+   the todo of role-caps). `npm run build` after it, alone: EXIT 0.
+5. THE MINUTES THAT GIVE A SLOT, MEASURED by a scratch reading of every row of the game (not committed): ten.
+   LA1 levels 5, 6 and 7, each in minute 4 (the Sapper's optional slot), minute 6 (the Pack Flanker's) and
+   minute 8 (the Skirmisher's); LA1 level 10 in minute 14 (the War Banner's). In every one the slot given is
+   the row's optional slot. LA1.10 minute 8, slot two, is the row's own scripted-event clause and is as it
+   was.
+6. WHICH RIDES MOVE.
+   - The nine STORED rides (replays/ 3, judged/ 6): NONE moves. MEASURED in the whole run of 4: all nine
+     replay equal at every checkpoint and at the end. All nine are LA1.1, which has no such minute.
+   - Rides of LA1.5, 1.6, 1.7 and 1.10 move ONLY where a flock is alive in one of the ten minutes of 5.
+     MEASURED, real loop, seed 20261202, 72,000 steps or to the end, the bare tree (67fe795f's two director
+     files) against mine, end hashes:
+       LA1.3 steer up and steer 0: equal (3e335286715eca4a; no flock).
+       LA1.5 steer up: equal (549dc4a1fcefde51). LA1.5 steer 0: flock in minute 2 only (c514b027ad10e296
+         on mine; the bare ride of this one was not made: UNKNOWN, STATED equal by the minute).
+       LA1.6 steer up: MOVES (bare 177536067c6837ef, mine 873408b90bd69d98; flock steps in minutes 2, 3, 5
+         and 6: 311, 310, 187, 164 on both).
+       LA1.6 steer 0: MOVES (bare 25fbdc4810da3bd4, mine 41c2357333a1c3a5; minutes 2, 3, 5, 6).
+       LA1.7 steer up: equal (20e4b596c5a7b3c8; flock in minute 2 only).
+       LA1.7 steer 0: MOVES (bare 01f897e5406e967a, clear at tick 49723, 4,304 kills; mine
+         36cb1103c0088e5f, clear at tick 49675, 4,581 kills; flock in minutes 2, 3, 5, 6 and 8).
+     LA1.10 was not ridden: STATED by 5 that a ride of it with a flock alive in minute 14 moves.
+     So a stored ride of LA1.6, of LA1.7 (where the flock lives into minute 6 or 8) or of LA1.10 made
+     before this rev is made anew at the join; one of LA1.5 only if a flock of it lives in minute 4, 6 or 8.
+7. DISK: 8.1 GB free of 25 GB at 11:02 PM MT (df). No clone or tree made for this rev beyond /tmp/wtm.
+
+PICKS: 173 in 23 files of mine; five added, all of this rule, each with its line and its undo:
+- src/sim/director/index.ts, liveNow (l.649, "while active"): from the step the flock's bodies form outside
+  an edge to the step the last of them is off the field.
+- src/sim/director/plan-of-level.ts, liveShares (four): "fill the count" counts the slots that send on this
+  tick, after the other clauses; of two optional slots, the last that sends; a "lesson slot" is one the row
+  writes with a lesson's name; when the first slot is all that is left, none is given and the block is one
+  over its count for the flock's time (no minute of the game comes to it).
+
+O1171 (enemyHit copies the request's source): NOTHING TO BUILD. It is built and on main: commit 7fe8bd3e
+("enemies.damage copies the request's source to the event enemyHit, on a body and on a part (contract 3,
+H13)"), test tests/sim/enemies/hit-source.test.ts; MEASURED by ancestry on origin/main aad6367d and green in
+the whole run of 4.
+
+NOT DONE, in order: the O224 line (Cinder Fall never at a called guard's death; the line is in my
+landrule.ts); the O1298 measure (a brood's circle laid before a ring locks); O1331, the Plunderer's burst
+(my tests first, then the pipeline's rows, one cut); the weapons helper's finding of 10:26 PM MT (a Burrower
+under the soil in the separation); the one line of O1302 and O1303; O649 (postOf from the contract's field).
+Also as below: the beat (ruled out), the second exact cut (not now), O706 (no order), R89 and O1332 (the
+lead's), O1035's count, ENEMIES 29, O878.
+
+## Dec 4, 2026, 10:02 PM MT. D MARCH 1, THE HAND-IN (agent/enemies-march): R126 on the landed main, by merges; the second whole run alone, all green
+
+MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine; the merges bring the trial's and main's).
+For T44. What is built, its tests and the measures behind it stand as in the section below; this section
+names what came after 9:22 PM MT. (The heading below read 9:23 PM MT; the clock I had read was 9:22:45 PM.)
+
+1. THE TRIAL'S HEAD MOVED during the first whole run to the join e19d8229b12ffb97d7d5cd726feb5cdfbeaec1f9 (the
+   stored rides made anew on it). Merged as a1aaff6e6ea02f1f7635cbd9970a0fced7a60e74. T43 landed at 9:28 PM
+   MT as main e72159e3 (the tree of e19d8229); main then moved to aad6367d97d430eb96b43568613295a3f8cc0951
+   (the lead's update 27: kit/CLOCK.json, kit/PROGRESS.md, kit/REQUESTS.md and five files of work/lead/; no
+   path of src/ or tests/). Merged as dabb0e3ed70b1600ba5576e856cb1a7b2ac1d7f4, whose message names e72159e3:
+   it holds e72159e3 and aad6367d both. Not amended (never rewritten); said here instead.
+2. MEASURED on a1aaff6e, THE SECOND WHOLE RUN, ALONE (nothing beside it on the machine: I read mails and
+   polled the wait), niced: `npm test` 9:23:49 PM to 10:00:48 PM MT, 2,219 s of vitest: 1,126 files, 1,126
+   passed, 0 failed; 17,769 tests: 17,670 passed, 0 failed, 6 expected fail, 78 skipped, 15 todo. `npm run
+   build` after it, alone: EXIT 0. The three red files of the first run (the cut's expected red) are green on
+   the join.
+3. MEASURED on dabb0e3e (the handed tree; over a1aaff6e it differs by the eight files of 1 alone): `npx tsc
+   --noEmit` 0; tests/tools (the tests that read the kit's files), 10:01:41 PM MT: 17 files, 358 passed, 1
+   skipped, 14 s. The whole run was NOT run again on dabb0e3e: STATED, not measured, that three files of the
+   kit and five of work/lead/ move no other test.
+4. THE STORED RIDES (the lead's (iii)), MEASURED in the whole run of 2: the nine stored rides of the trial
+   (replays/ 3, judged/ 6, made anew on the join) replay equal on my sha at every checkpoint and at the end
+   (tests/capture/judged-ride.test.ts and the stored-rides tests green; none red, none skipped for its data
+   set). All nine are LA1.1, an Open Field, where the cut never acts; the four walled rides of the section
+   below (bare against mine, equal end hashes) are the measure where it does.
+5. DISK: 8.1 GB free of 25 GB at 10:01 PM MT (df). No clone or tree made for this rev beyond /tmp/wtm.
+
+PICKS: 168 in 23 files of mine; none added or taken by this rev.
+
+NOT DONE, in the lead's order of 8:57 PM and 9:30 PM MT: O1100 question 2 (the event's slot, a rev of its
+own, next); O1171 (enemyHit copies the request's source); the O1191 measure (a brood's circle laid before a
+ring locks); the O224 line (Cinder Fall never at a called guard's death). Also as below: the beat (ruled
+out), the second exact cut (not now), R89, O1035's count, ENEMIES 29, O878.
+
+## Dec 4, 2026, 9:22 PM MT. D MARCH 1 (agent/enemies-march): R126, the exact cut of the march; the beat not built
+
+MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine). For T44. Code tip
+93449ca8d6884964825d0e8eca8cdb16318e3007; this report is the one commit over it. The branch was cut from
+origin/trial/t43 af162fd8 and holds the trial's head 2e2aa8ecd5be0c9187137b35f86f0a2883ee8afd by a merge
+(93449ca8: an addendum of the kit alone came with it, no path of mine). Commits: d0e6deb0 (the tests, red),
+bd88922c (the mend, and test (a) moved, see 3), 93449ca8 (the merge).
+
+THE RULING (the lead, 7:56 PM MT, on my measures of 7:55 PM MT): "R126 is the exact cut of the march; the beat
+and its row ev_no_place_retry_s are not built and not asked of the data."
+
+1. WHAT IS BUILT (src/sim/director/index.ts, freeOutward and the new pastWalls; nothing else of the rules).
+   The march walks a blocked place outward a body's radius a step and asks field.freePlace at each point. A
+   point whose centre is past a wall of state.field.bounds, on a way that does not lead back across that
+   wall, is never free and neither is any point after it: the field holds a thing inside the walls before it
+   looks at a solid. There the field is no longer asked; the march is walked to its end by the same sums (the
+   same additions in the same order), so the place given is the place given before, to the last bit. A field
+   with no freePlace (the stubs) is asked nothing and cuts nothing, as before. No draw, no setting, no
+   event's tick, no place moves.
+2. THE LAW IT STANDS ON, named by the lead to the field's builder: on the real field a place whose centre is
+   past a bound is never given back unmoved. Test (c) holds it on every walled level of the game; it reds if
+   the field's hold changes.
+3. THE TESTS, tests/sim/director/march.test.ts (7), red first (d0e6deb0; red measured again on the last form
+   of the tests with the mend stashed: 3 red on their own clauses, 4 green):
+   - (a) a waiting second in the corner of a Courtyard's top wall and its left, on the real loop with every
+     real module: two rides of one level and seed step for step, the stampede due in the one and no event in
+     the other, so what the one asks of the field over the other is the waiting event's. Each step it is
+     asked with a new draw of `spawn.event` and waits unsaid; over the second the field is asked no more than
+     bodies x arcs x lays x the second's steps (ev_stampede_size's `to`, EDGES_CLOCKWISE.length, the two lays
+     of eventFits, stepHz: no typed number). Red without the mend: 53,659 asks against 9,600; with it 1,296.
+     TWO THINGS MOVED FROM WHAT I WROTE AT 7:55 PM, both said here: the rider stands in the corner and not at
+     the wall's middle, because at the middle in the bed's view (18 by 18) a lane along the wall is found
+     within the second (step 47), so the wait ends; and the bound is held by the second's steps together, not
+     by each step alone, because a body whose place a wall holds on a way along that wall is still asked at
+     each point of its march (at the wall's middle: 24 to 211 asks a step after the cut, 432 to 630 before).
+   - (a1) a centre past a wall, walked on away from it: 0 asks (7 before). (a2) a place inside that a wall
+     holds, walked out through it: asked only while its centre is not past (1; 7 before).
+   - (b) THE PLAIN MARCH AS THE JUDGE (the lead's (i)), kept in the test alone: on every level of the game with
+     walls (all eight lands; a level is walled where the field wrote bounds with an edge), over places at
+     each wall (seven offsets across the face, two along it), 8 ways and every body radius of the enemies'
+     classes: the place equal by Object.is on x and y, and the same object where the place itself is free.
+   - (c) the law of 2. (d) a field with no such word, walls on the state: the place as it is.
+4. THE STORED RIDES (the lead's (iii)). MEASURED 8:10 to 8:33 PM MT by a throwaway test (not committed): none
+   of the nine stored rides (replays/ 3, judged/ 6) is of this trial's data set (the loop refuses each by
+   name, as the cut's expected red says), so none replays against its file on the cut or on my sha. Played by
+   their inputs on this tree's data, each of the nine gives the same end hash and the same hash at every
+   checkpoint with the cut's director and with mine (48 to 128 checkpoints a ride). All nine are LA1.1, an
+   Open Field: the cut never acts in them. So also four rides of walled levels, 8:34 to 8:42 PM MT, the cut's
+   director against the committed one, equal end hashes: LA1.3 seed 0 at the top wall (355de9276d867427,
+   48,876 steps, clear at tick 48,573, 4 windows closed with no place), LA1.5 seed 0 (e5d7f43304fc96e5),
+   LA1.6 seed 7 at the left wall (ea3cf8c75ff5ad30, 50,000 steps), LA2.9 seed 3 at the bottom wall
+   (b0c8378d74049244, 50,000 steps, 4 windows closed).
+5. THE MEASURES BEHIND THE RULING (7:37 to 7:54 PM MT, throwaway tests on origin/trial/t43 af162fd8, each ride
+   alone; the field builder's own ride: LA1.3, seed 0, view 24 by 13.5 with hudTop 2.59375 and hudTray
+   3.4875, firstRun false, steered up).
+   - 14,437 waiting steps, all the stampede's; 647 asks of field.freePlace a step before, 66 after; 8.88 of
+     9.34 million asks were the march of a place past a wall. The plain march and the cut run side by side
+     over 924,468 marches: no place differed.
+   - Time, the step timed whole: a waiting step 2.19 ms before, 1.55 ms after; any other step 0.70 to 0.72.
+     With every module's call timed (the wrappers add to each): enemies.move 0.80 against 0.39 and
+     weapons.fire 0.16 against 0.10 in a waiting step, with 61.7 bodies alive against 31.9 in the other steps
+     after the first wait; the director's own 0.42 against 0.13; field.freePlace 0.08.
+   - Why not the beat (LA1.3, seed 20261202, the bed's view, 48 draws probed a step: two sizes, two bodies,
+     twelve bearings): the draws that fit are 0 of 48 at the wall, 6 to 8 from 0.5 to 2 L off it, 24 at 4 L, 48
+     only from 10.3 L. STATED from that curve, not ridden: a rider 1 L off a wall is told in about 7 steps
+     today and in about 200 at a beat of 30 steps.
+   - A FAULT OF MY MAIL OF 7:55 PM, corrected: I wrote the stampede's share at the wall as 0 of 48. That held
+     in that ride's view at its place; in the bed's 18 by 18 view at the top wall's middle a lane along the
+     wall is found (3, above). The curve's other numbers stand as measured.
+6. UNKNOWN, logged by the lead's word and not profiled: where the director's own 0.29 ms over lies in a
+   waiting step (four lays a step).
+
+MEASURED on 93449ca8, the whole run ALONE (nothing beside it on the machine: I read three mails and polled
+the wait), niced: `npm test` 8:43:09 PM to 9:21:28 PM MT, 2,292 s of vitest: plan-values held, tsc 0;
+1,124 files: 1,121 passed, 3 failed; 17,763 tests: 17,658 passed, 5 failed, 6 expected fail, 79 skipped, 15
+todo. THE THREE RED FILES are of the cut's expected red (the lead's mail of 7:34 PM MT), not mine and not
+touched: tests/ui/words-made.test.ts (3: the three stored rides in the window ipad), tests/world/sheets/
+held.test.ts (1), tests/world/sheets/passed.test.ts (1). The stored-rides test and the replay proofs did not
+red here: they skip by name where no stored ride is of the tree's data set. `npm run build` after it, alone:
+EXIT 0. tests/sim/director/march.test.ts in that run: 7 passed, 3.1 s. The run began 31 s before the end of
+the disk's 0 B window (8:42 to 8:43:40 PM MT, the lead's mail of 8:57 PM): nothing in it failed for the disk
+or reads oddly. Before it, alone: tests/sim/director, 32 files, 462 passed, 1 todo, 294 s (on bd88922c).
+PICKS: 168 in 23 files of mine (the count's command as before; no PICK added or taken by this rev; I did not
+search why the count read 169 at D FROM 1).
+
+NOT DONE: the beat (ruled out); a second exact cut in the lays (the lead: not now); O1100 question 2 (the
+event-only flock's role place, ruled 8:57 PM MT: a rev of its own after this one); R89 (waits the lead's
+order); O1035's count (the script is gone, not counted again); ENEMIES 29 and O878 (not begun).
+
 ## Dec 4, 2026, 3:31 PM MT. D FROM 1 (agent/enemies-grace, over D GRACE 2 6fed38f9): R113 enemyHit.from at the enemies' senders, R97 enemies.promisedBirths and the director's reading of it, two cases more of the grace
 
 MANIFEST NOT MOVED BY ME (the merges bring main's and the trial's; no path of src/data/ is in a commit of

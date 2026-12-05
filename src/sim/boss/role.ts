@@ -22,10 +22,11 @@
 //
 // No number of the game is typed here.
 import { TAU, atan2, cos, hypot, sin } from '../../core/math';
-import { kitCard, proseNumber } from '../../data/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, kitCard, proseNumber, soundCues, soundTriggers } from '../../data/index';
 import type { KitCardCode, SettingName } from '../../data/index';
 import { addEnemy, firstHit, moveRound, placeFree, shapeBox, solidGap, solidNormal, solidsOf } from '../contract/index';
-import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, Enemy, EnemyForm, EnemyHit, Hazard, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, DataId, Enemy, EnemyForm, EnemyHit, Hazard, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
+import { sayMoment } from './beats';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
 export type RoleName = 'Skylord' | 'Warlord' | 'Runner' | 'Marksman' | 'Bombardier' | 'Breaker';
@@ -352,6 +353,66 @@ export function cardCount(code: KitCardCode, field: string, pattern: RegExp): nu
   return at + 1;
 }
 
+/**
+ * A count the plan writes as a word in the name of a sound cue ("last five seconds"), read off the cue's own
+ * name in the data: of the cue the data keys to this moment of every body, the word that stands where the
+ * pattern's one group is. Nothing (0) where the data holds no such cue or its name no such word.
+ */
+export function momentCount(moment: string, pattern: RegExp): number {
+  for (const [cue, lines] of Object.entries(soundTriggers.cues)) {
+    if (!lines.some((l) => l.trigger === 'bossBeat' && l.key === SOUND_KEY_ANY + SOUND_KEY_JOIN + moment)) continue;
+    const name = String((soundCues as Record<string, Record<string, string | number | null>>)[cue]?.['name'] ?? '');
+    const at = COUNT_WORDS.indexOf(name.match(pattern)?.[1]?.toLowerCase() ?? '');
+    if (at >= 0) return at + 1;
+  }
+  return 0;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The moments of a family's cue whose bodies more than one role plays (beats.ts, sayMoment: a cue is named at
+// one place of the folder; the lead's ruling of Dec 4, 2026, 8:58 PM MT). Each is sent for a body the data
+// keys the cue to, for no other; the roles call these where the moment is theirs.
+
+/**
+ * The family caltrop (game-plan/sound/cues.tsv: "small spikes scattered on the ground (Marksman Fall Back,
+ * Runner Caltrop Spill)", "the patch is thrown and lands"): said on the tick the caltrops land in their rings.
+ */
+export function sayCaltrops(ctx: Ctx, body: { id: number; body: DataId }): void {
+  sayMoment(ctx, body, 'B428');
+}
+
+/** The ticks a cue of the plan's sound list plays, by its own length there; 0 where the list holds no such cue or names no length. */
+export function cueTicks(ctx: Ctx, cue: string): number {
+  const s = Number((soundCues as Record<string, Record<string, string | number | null>>)[cue]?.['length_s'] ?? 0);
+  return Number.isFinite(s) && s > 0 ? ctx.ticks(s) : 0;
+}
+
+/**
+ * Whether this tick is the one on which the cue of a thing that falls begins: of a thing thrown or let go
+ * on `from` that lands on `landsAt` (`from` null on a tick after the throw's, where the asker keeps no tick
+ * of the throw: the throw's own tick was asked with it).
+ * PICK (game-plan/sound/cues.tsv, the cues of a falling thing, "between the throw or drop and the landing",
+ * name no tick between the two; the cues' own rows: "ending just before it lands", "cut just before it
+ * lands"): the cue begins its own length before the thing lands, so that it ends as the thing lands; on
+ * the tick of the throw where the fall is shorter than the cue.
+ */
+export function fallBegins(ctx: Ctx, cue: string, tick: Tick, from: Tick | null, landsAt: Tick): boolean {
+  const at = landsAt - cueTicks(ctx, cue);
+  return tick === (from === null ? at : Math.max(from, at));
+}
+
+/** The family falling_whistle's own word. */
+const FALL = 'B437';
+
+/**
+ * The family falling_whistle (game-plan/sound/cues.tsv: "a thrown or dropped thing falls toward its mark",
+ * "between the throw or drop and the landing"): said on the tick its fall's cue begins (`fallBegins`), of a
+ * thing thrown or let go on `from` that lands on `landsAt`. A role calls it on every tick of the fall.
+ */
+export function sayFall(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, from: Tick | null, landsAt: Tick): void {
+  if (fallBegins(ctx, FALL, tick, from, landsAt)) sayMoment(ctx, body, FALL);
+}
+
 // ---------------------------------------------------------------------------------------------------
 // Geometry (angles in radians, atan2(y, x); y grows down the screen)
 
@@ -614,6 +675,11 @@ export function stepToward(body: Enemy, to: Vec, stride: number): boolean {
 /** No measure of the game: the rounding two bodies that touch may differ by (as the frame's own EDGE). */
 const EDGE = 1 / (1 << 30);
 
+/** True where two places are one, to the rounding two bodies that touch may differ by. */
+export function samePlace(a: Vec, b: Vec): boolean {
+  return dist(a, b) <= EDGE;
+}
+
 /** No measure of the game: how many times a place is put clear of a solid and back inside the wall (freeSpot). */
 const FREE_TRIES = 8;
 
@@ -759,9 +825,14 @@ function steer(g: Footing, r: number, from: Vec, ux: number, uy: number, feelL: 
   const side = mid < 0 ? 1 : mid > 0 ? -1 : 1;
   const out = solidNormal(met.shape, from.x, from.y);
   const lateral = (out.x * ux + out.y * uy) * side;
+  // A way along the solid's own edge (the body on the edge, its goal on the same edge) has no nearer side:
+  // within the rounding of two unit ways it is the way's own. MEASURED before it
+  // (tests/sim/boss/runner-gap-hunt.test.ts, THE WEDGE, red first): there the sign of a sum of rounding
+  // chose the side anew on each stride, and a Runner a third of a length from its gate stepped to and fro.
+  const along = Math.abs(lateral) <= EDGE;
   round.of = met.id;
   round.turned = false;
-  round.turn = lateral > 0 || (lateral === 0 && out.x * uy - out.y * ux >= 0) ? 1 : -1;
+  round.turn = (!along && lateral > 0) || (along && out.x * uy - out.y * ux >= 0) ? 1 : -1;
   return { x: (0 - out.y) * round.turn, y: out.x * round.turn };
 }
 
@@ -840,7 +911,11 @@ export function roundSolids(g: Footing, ring: Ring | null, r: number, from: Vec,
  */
 export function freeSpot(g: Footing, ring: Ring | null, r: number, at: Vec, from?: Vec): Vec {
   // `from`: where the body stands. With it, a place it cannot come to is no goal (`reachOf`).
-  const reach = from === undefined ? null : reachOf(g, ring, r, from);
+  return freeSpotBy(g, ring, r, at, from === undefined ? null : reachOf(g, ring, r, from));
+}
+
+/** freeSpot with the word of the ground the body stands on reckoned already (`reachOf`; null: every place). */
+function freeSpotBy(g: Footing, ring: Ring | null, r: number, at: Vec, reach: ((p: Vec) => boolean) | null): Vec {
   let p = inBounds(g.bounds, r, at);
   for (let i = 0; i < FREE_TRIES; i++) {
     if (placeFree(g.solids, p.x, p.y, r, i === 0 ? 0 : -EDGE)) {
@@ -1158,11 +1233,19 @@ export function rideGoal(g: Footing, ring: Ring | null, r: number, to: Vec, from
  * Gives true when the body stands on it: on the nearest free place to it (freeSpot). On bare ground (no
  * solid, no wall of a map) it is stepToward, bit for bit. `hug`: round a solid it keeps to the solid's own
  * edge (roundSolids); left out, it rides as it rode.
+ * It keeps to the piece of ground it stands on (`reachOf`): a stride that would end on another piece is
+ * not taken, and that side of the solid it rounds is shut, as where a wall holds it (roundSolids). Its goal
+ * lies on its own piece, so such a stride leads away from it. MEASURED before it
+ * (tests/sim/boss/runner-gap-hunt.test.ts, ABOUT THE GATE, red first): between a long prop and the ring's
+ * wall, where the room is the body's own width to within the rounding of a stride, the Runner on the
+ * prop's edge was let through by the stride and was then, by the reckoning of the ground, in a room no way
+ * leads out of: it was through its gate at the far end of that room, beside the gate's own place.
  */
 export function rideToward(g: Footing, ring: Ring | null, body: Enemy, to: Vec, stride: number, round: Round, hug = false): boolean {
   if (bare(g)) return stepToward(body, to, stride);
   const from = { x: body.pos.x, y: body.pos.y };
-  const goal = rideGoal(g, ring, body.radius, to, from);
+  const reach = reachOf(g, ring, body.radius, from);
+  const goal = freeSpotBy(g, ring, body.radius, to, reach);
   const away = dist(from, goal);
   if (away <= stride || away <= 0) {
     // The last stride: it stands on the goal, put clear of a solid that touches the goal's own place.
@@ -1173,7 +1256,15 @@ export function rideToward(g: Footing, ring: Ring | null, body: Enemy, to: Vec, 
     return true;
   }
   const wished = { x: from.x + ((goal.x - from.x) / away) * stride, y: from.y + ((goal.y - from.y) / away) * stride };
-  const at = roundSolids(g, ring, body.radius, from, wished, away, round, hug);
+  let at = roundSolids(g, ring, body.radius, from, wished, away, round, hug);
+  if (reach !== null && !reach(at)) {
+    // Off its own piece of ground: it stands, and turns to the solid's other side, once for that solid.
+    at = from;
+    if (round.turn !== 0 && !round.turned) {
+      round.turn = -round.turn;
+      round.turned = true;
+    }
+  }
   body.pos.x = at.x;
   body.pos.y = at.y;
   return false;
@@ -1317,9 +1408,13 @@ export type { Beat, BeatEnd, BeatMark, BeatNow, BeatSeams, Ground, Joint } from 
  * Its form is the contract's word `'part'` (CONTRACT 3, B15; src/sim/contract/types.ts, EnemyForm: "a boss's
  * part that is a target and is neither the boss nor a helper ... A reader that sorts by form treats a part as
  * the boss's: aimed at and hit like the boss, drawn by its `body`"). So the weapons read it as a hard body
- * and a big one, as they read its boss (src/sim/weapons/frame.ts: no push moves it, Smite and the steps of
- * its health are the boss's). It carries no health class and no form the mount stands against (the rider's
- * standOf): the mount rides through it. It is no `'helper'`: it is counted in no helper cap.
+ * and a big one for their aim, as they read its boss (src/sim/weapons/frame.ts, `isBig`: no push moves it).
+ * A part that is a thing is not its boss in two things, by the lead's rulings of Dec 4, 2026: it pays no
+ * kill effect by a bar of its own (1:01 PM MT; the weapons' `stepped`), and it takes no Smite (4:28 PM MT,
+ * on BALANCE-build.md l.89; the weapons' `smites`): "a part says for itself whether it takes Smite, and the
+ * default is NO, so nothing is written where a part is made". Nothing of either is written here.
+ * It carries no health class and no form the mount stands against (the rider's standOf): the mount rides
+ * through it. It is no `'helper'`: it is counted in no helper cap.
  */
 export const PART_FORM: EnemyForm = 'part';
 

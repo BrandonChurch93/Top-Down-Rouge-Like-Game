@@ -1,0 +1,1117 @@
+{
+ "state": "BUILT: 18 takes made, 35 keys cut of 35 by src/world/bodies/big/dev/build.py; part.json stands",
+ "id": "enemy_la5_giant_snow_stalker",
+ "name": "Giant Snow Stalker",
+ "land": 5,
+ "landName": "Frostpeak Pass",
+ "giantOf": "Pack Flanker",
+ "card": {
+  "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+  "from": 184,
+  "to": 196,
+  "head": {
+   "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+   "line": 184,
+   "quote": "### Giant Snow Stalker"
+  }
+ },
+ "parent": {
+  "key": "EN18-2",
+  "name": "Snow Stalker",
+  "where": "top middle",
+  "sheet": "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png",
+  "blob": "0969dc466fc56d7bd0e4b8d24a32567c18db4c04",
+  "seed": [
+   819,
+   257
+  ],
+  "box": [
+   550,
+   170,
+   1087,
+   432
+  ],
+  "paintPx": 72187,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN18-2-snow-stalker-cut.png",
+   "w": 537,
+   "h": 262,
+   "bytes": 205464,
+   "sha256": "4465e958f025c661252e76f2af246837a772c7427a16da47e406e43856173e60"
+  },
+  "crop": {
+   "file": "passed-in/EN18-2-snow-stalker-crop.png",
+   "w": 585,
+   "h": 310,
+   "bytes": 172864,
+   "sha256": "b7253a347b9cc694481281262552fa503c9c78c0917f68ece18b0570f36fe498"
+  }
+ },
+ "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-snow-stalker-crop.png",
+  "of": "original/t2_look.png",
+  "ofSha256": "00d1ee3ce21b93a9ee49d53818ed1e4457e15ad77ebd69fe7805314a5433e293",
+  "box": [
+   112,
+   16,
+   1514,
+   1003
+  ],
+  "w": 1450,
+  "h": 1035,
+  "bytes": 1498079,
+  "sha256": "89fb35c7debd70f568ad0b3ba52242332687a7962e9eac3e5bc508663505dfaa",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  }
+ },
+ "gait": {
+  "card": "Run",
+  "rest": "Walk",
+  "from": {
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 125,
+   "quote": "Light, Run until `flank_near_L` 1.70 L"
+  },
+  "pick": "this card names no gait by its word (`game-plan/boss-cards/LA5-frostpeak-pass.md` l.187 paints the stride, \"silent, spring-loaded flanking lope\", and names no pace); the gait is its kind's, the Pack Flanker's",
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1",
+   "opening-2"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+   "line": 191,
+   "quote": "Opening pose (held, and what breathes): Belly nearly brushing the snow with forelegs splayed wide and head panting low between the paws, ears slack and amber eyes squinting; flanks heave fast and warm mist rises from the open jaws"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 619,
+   "quote": "sits back on its haunches, wings drooped, tongue out, chain collar slack"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+  "line": 188,
+  "quote": "Painted apart: Head and hinged jaw, neck ruff and dorsal mane, torso, near foreleg, far foreleg, hind legs, bushy tail"
+ },
+ "toDraw": {
+  "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+  "line": 186,
+  "quote": "Picture: To be drawn, 2.5x the knight's size, painted right-facing three-quarter and mirrored, based on MEASURED Round 3 `EN18-2` (Snow Stalker)"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "cutin-tell",
+   "keys": [
+    "cutin-tell-1",
+    "cutin-tell-2",
+    "cutin-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 194,
+    "quote": "Tell poses (3)"
+   }
+  },
+  {
+   "clip": "cutin-strike",
+   "keys": [
+    "cutin-strike-1",
+    "cutin-strike-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 194,
+    "quote": "Strike poses (2)"
+   }
+  },
+  {
+   "clip": "cutin-recovery",
+   "keys": [
+    "cutin-recovery-1",
+    "cutin-recovery-2",
+    "cutin-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 194,
+    "quote": "Recovery poses (3, 0.60 s)"
+   }
+  },
+  {
+   "clip": "pounce-tell",
+   "keys": [
+    "pounce-tell-1",
+    "pounce-tell-2",
+    "pounce-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 195,
+    "quote": "Tell poses (3 per pounce)"
+   }
+  },
+  {
+   "clip": "pounce-recovery",
+   "keys": [
+    "pounce-recovery-1",
+    "pounce-recovery-2",
+    "pounce-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 195,
+    "quote": "Recovery poses (3, 1.0 s open after the third pounce)"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "figures": 1,
+   "keys": [],
+   "aspect_ratio": "1:1",
+   "passedIn": [
+    "passed-in/EN18-2-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "what": "the Giant Snow Stalker's own painting, alone: the reference pose of every sheet after it",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 4,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the lope, its kind's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 187,
+     "quote": "silent, spring-loaded flanking lope with head held lower than the shoulders, paws splaying wide on snow and dark-tipped mane bristling on every turn"
+    }
+   ],
+   "gait": "Run",
+   "pick": "three keys of the lope (gathered, the spring, the landing); the giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pace",
+   "piece": "pace",
+   "figures": 4,
+   "keys": [
+    "pace-1",
+    "pace-2",
+    "pace-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the walk it rests at",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 187,
+     "quote": "silent, spring-loaded flanking lope with head held lower than the shoulders, paws splaying wide on snow and dark-tipped mane bristling on every turn"
+    }
+   ],
+   "gait": "Walk",
+   "pick": "a walk of three keys beside the run, since its kind's gait is Run and a giant in a rest stands or walks at Walk (the lead, Dec 4, 2026, 6:12 AM MT); the card names no walk, so these keys stand on the rule and not on a line of the card. The fourth key of the walk's loop is pace-2 again (pace-1, pace-2, pace-3, pace-2).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 189,
+     "quote": "1. Bounds silently over a low snow ridge, forepaws tucked tight and tail streamed flat, amber eyes locked on the rider. 2. Drops into a wide four-paw braking crouch, snow spraying ahead, fangs bared and ears pinned, eyes burning orange. 3. Creeps two slow paces sideways on the flank, ruff bristling, amber eyes tracking"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 3,
+   "keys": [
+    "rest-1",
+    "rest-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 190,
+     "quote": "1. Low prowling stance with chin tucked close to the snow, tail swaying slow behind, amber eyes fixed on the rider's flank. 2. Shifts weight lightly from paw to paw with a soft snarl, dorsal hackles rising, eyes steady"
+    }
+   ],
+   "pick": "two keys, the card's two poses; the breathing ribs, the vapour and the twitch of the tail tip between them are small motion by code and the effects.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 3,
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the opening pose, winded",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 191,
+     "quote": "Opening pose (held, and what breathes): Belly nearly brushing the snow with forelegs splayed wide and head panting low between the paws, ears slack and amber eyes squinting; flanks heave fast and warm mist rises from the open jaws"
+    }
+   ],
+   "pick": "two keys of the card's one held pose: the breath in and the breath out (\"flanks heave fast\"); the warm mist is the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 3,
+   "keys": [
+    "flinch-1",
+    "flinch-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 192,
+     "quote": "1. Skids backward off its forepaws, jaws snapping sharply at the air, amber eyes flaring wide. 2. Digs hind claws into the snow and drops straight back into a low prowl, eyes glaring"
+    }
+   ],
+   "pick": "two keys, the card's two poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutintell",
+   "piece": "cutin-tell",
+   "figures": 4,
+   "keys": [
+    "cutin-tell-1",
+    "cutin-tell-2",
+    "cutin-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Giant Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 194,
+     "quote": "Tell poses (3): 1. Drops chest flat onto the snow, haunches bunched high, ears pinned back and amber eyes locked down the lane. 2. Hind claws dig deep furrows into the crust, fangs bared wide, tail straight behind, eyes burning. 3. Held coiled spring crouch vibrating with breath mist, muzzle pointed straight down the filled lane, amber eyes fierce"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutinstrike",
+   "piece": "cutin-strike",
+   "figures": 3,
+   "keys": [
+    "cutin-strike-1",
+    "cutin-strike-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Giant Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 194,
+     "quote": "Strike poses (2): 1. Travel pose: stretched low horizontal pounce down the 2.25 L lane, paws extended, jaws wide, eyes blazing. 2. Impact pose: heavy fang-and-claw snap at the lane end, forepaws landing hard, amber eyes bright"
+    }
+   ],
+   "pick": "two keys, the card's own count (`game-plan/ENEMIES-behaviours.md` l.157 gives the regular's move three; this card dresses it on a travel pose and an impact pose), as RULED on land 4's by the lead (Dec 4, 2026, 3:53 PM MT).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutinrecovery",
+   "piece": "cutin-recovery",
+   "figures": 4,
+   "keys": [
+    "cutin-recovery-1",
+    "cutin-recovery-2",
+    "cutin-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Giant Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 194,
+     "quote": "Recovery poses (3, 0.60 s): 1. Skids half a pace on wide paws, snow puffing ahead, eyes tracking. 2. Gathers hind legs back under the hips, ruff shaking off snow, eyes steady. 3. Settles into low prowling rest, amber eyes locked on the rider"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncetell",
+   "piece": "pounce-tell",
+   "figures": 4,
+   "keys": [
+    "pounce-tell-1",
+    "pounce-tell-2",
+    "pounce-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 195,
+     "quote": "Tell poses (3 per pounce): 1. Pivots sharply on the forepaws to face the rider's new bearing, haunches dropping low, amber eyes locking. 2. Haunches coil tight with snow kicking from the hind claws, jaws parting wide, eyes burning orange. 3. Held taut spring poise at the back of the filled lane, dorsal mane bristling, amber eyes fierce"
+    }
+   ],
+   "pick": "three keys, the card's three poses, used for each of the three pounces.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncestrike",
+   "piece": "pounce-strike",
+   "figures": 4,
+   "keys": [
+    "pounce-travel-1",
+    "pounce-strike-1",
+    "pounce-crouch-1"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "a pounce of Pounce Chain: its travel, its impact and the crouch between two",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 195,
+     "quote": "Strike poses (2 per pounce, 3 beats): 1. Travel pose: full-stretch leap across the 2.25 L lane, paws reaching, fangs bared, eyes blazing. 2. Impact pose: snapping bite-and-rake touchdown into a 0.15 s spring crouch (or skid on the third pounce), amber eyes bright"
+    }
+   ],
+   "pick": "one key of the travel and one of the impact for all three pounces (the card: \"2 per pounce\") and one key of the crouch between two (the card: \"a 0.15 s spring crouch\").",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncerecovery",
+   "piece": "pounce-recovery",
+   "figures": 4,
+   "keys": [
+    "pounce-recovery-1",
+    "pounce-recovery-2",
+    "pounce-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the recovery of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 195,
+     "quote": "Recovery poses (3, 1.0 s open after the third pounce): 1. Skids long across the snow into the open Opening pose, forelegs splayed and jaws panting mist. 2. Holds the panting open sprawl while chest heaves and ears droop, amber eyes blinking. 3. Scrambles back onto all four paws into prowling rest, eyes refocusing"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the death",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 193,
+     "quote": "1. Forelegs fold mid-stride, wolf tumbling sideways across the snow with fangs parting slack, amber eyes dimming. 2. Lies stretched on its flank as frost crawls up the mottled fur, tail going still, eyes closing dark. 3. Dissolves into a short fading spray of grey-white frost fur and snow mist that clears cleanly, leaving no pool and no loose parts"
+    }
+   ],
+   "pick": "three keys, the card's three poses: the last is the low remains the code fades; the spray of frost fur, the mist and the fade are laid by code and by the effects, not painted into a key.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "again": [
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the last try let the tail stream out level behind the body, so that the wolf itself was drawn small in the picture, and its coat was a pale grey close to the colour of snow. This figure's tail hangs DOWN, close against the back of its hind legs, and nothing reaches out behind its rump; its coat is dark slate grey and charcoal; and the body, from nose to rump, is drawn as large as the picture allows.",
+   "reworded": "the lead's ruling of Dec 4, 2026, 7:43 PM MT: ONE second take of the look, the tail low and close, the coat a shade darker, before any key of his; a sheet copies its look, so the look is asked in the words every sheet now carries"
+  },
+  {
+   "file": "t2_move",
+   "piece": "move",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: in the last try the coat changed from figure to figure, dark in the first two and an overall paler grey in the last two. The coat is the same dark slate grey with a charcoal back in every figure of the sheet, never an overall paler grey. In every pose a paler light, a soft cool grey, lies along the top line of the back, over the near shoulder and down the front of each near leg, so that the back, the shoulder and the near legs each read apart from the dark coat around them when the figure is seen very small."
+  },
+  {
+   "file": "t2_flinch",
+   "piece": "flinch",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: in the last try flinch one sat upright on its haunches like a begging dog, the back standing straight up and the forepaws dangling. Flinch one stays long and low: it skids BACKWARD, the hindquarters dropped almost onto the ground line, the back sloping up only gently from the rump to the shoulders, both forelegs stretched stiff out in front with the forepaws just off the ground line, the head jerked up and back and the jaws snapping at the air. The figure is as long as image 1 and only a little taller."
+  },
+  {
+   "file": "t2_cutinrecovery",
+   "piece": "cutin-recovery",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: in the last try the coat grew paler from figure to figure, and the last two figures were turned toward the camera. Every figure here has exactly the dark slate coat of image 1, as dark as image 1, and every body is seen from the same side as image 1; only the head turns, and only a little."
+  }
+ ],
+ "built": {
+  "keys": 35,
+  "keyNames": [
+   "cutin-recovery-1",
+   "cutin-recovery-2",
+   "cutin-recovery-3",
+   "cutin-strike-1",
+   "cutin-strike-2",
+   "cutin-tell-1",
+   "cutin-tell-2",
+   "cutin-tell-3",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "move-1",
+   "move-2",
+   "move-3",
+   "open-1",
+   "open-2",
+   "pace-1",
+   "pace-2",
+   "pace-3",
+   "pounce-crouch-1",
+   "pounce-recovery-1",
+   "pounce-recovery-2",
+   "pounce-recovery-3",
+   "pounce-strike-1",
+   "pounce-tell-1",
+   "pounce-tell-2",
+   "pounce-tell-3",
+   "pounce-travel-1",
+   "rest-1",
+   "rest-2"
+  ],
+  "sheets": [
+   "original/t1_cutinstrike.png",
+   "original/t1_cutintell.png",
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_opening.png",
+   "original/t1_pace.png",
+   "original/t1_pouncerecovery.png",
+   "original/t1_pouncestrike.png",
+   "original/t1_pouncetell.png",
+   "original/t1_rest.png",
+   "original/t2_cutinrecovery.png",
+   "original/t2_flinch.png",
+   "original/t2_move.png"
+  ],
+  "clips": {
+   "move": 3,
+   "pace": 3,
+   "entry": 3,
+   "rest": 2,
+   "open": 2,
+   "cutin-tell": 3,
+   "cutin-strike": 2,
+   "pounce-tell": 3,
+   "pounce-travel": 1,
+   "pounce-strike": 1,
+   "pounce-crouch": 1,
+   "pounce-recovery": 3,
+   "death": 3,
+   "flinch": 2,
+   "cutin-recovery": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-snow-stalker-crop.png",
+   "measure": "width",
+   "px": 486,
+   "pxFrom": "original/t2_move.png"
+  },
+  "anchor": "mass"
+ },
+ "made": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:05 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN18-2-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t1_look",
+   "w": 1536,
+   "h": 1024,
+   "bytes": 2271426,
+   "sha256": "7f84702ca1f8be05be33e299803f4e1d5b753874c30c28412a197c96f8042235",
+   "kept": false,
+   "why": "NOT KEPT as the look from Dec 4, 2026, 7:47 PM MT: its tail streams out behind where it was asked low and close, so the body is drawn smaller than the other two giants of its land, and its coat is near the snow's lightness (the painter's own fault list on the sheet of 7:38 PM MT); the lead ruled at 7:43 PM MT ONE second take, the tail low and close, the coat a shade darker, before any key of his. A sheet copies its look, so the look is taken again. It stays in original/ as the first look the lead saw, on the first sheet of proof/. AS BOOKED: KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown massive, standing in the low prowl the card names, the mane, the pale ruff and the frost-caked paws on it. NOT as asked: the tail streams out behind where it was asked low and close. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "at": "Dec 4, 2026, 7:47 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN18-2-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t2_look",
+   "w": 1536,
+   "h": 1024,
+   "bytes": 2270457,
+   "sha256": "00d1ee3ce21b93a9ee49d53818ed1e4457e15ad77ebd69fe7805314a5433e293",
+   "kept": true,
+   "why": "KEPT as the look, a working picture: the ONE second take the lead ruled. The tail hangs down and curls in against the hind legs, nothing reaches out behind the rump, and the body from muzzle to rump fills the picture; the coat is dark slate grey with a charcoal back and mane, a pale ruff and muzzle; the paws oversized, pale with frost, dark-clawed; the fangs and both amber eyes read. SEEN: it reaches forward in a long low stalk, the near forepaw far out in front, more a stalking stride than a stand on four flat paws. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2172,
+   "h": 724,
+   "bytes": 966231,
+   "sha256": "5281f356ee4247c2e6064d11c33944d490f768d240f76ef7907628d6ff8216a8",
+   "kept": false,
+   "why": "NOT KEPT: taken before the lead's ruling of 8:22 PM MT on what the sheets ask, and the coat changes from figure to figure, dark in the reference pose and the gathered key, an overall paler grey in the spring and the landing, where every key was asked as dark as the look. The three keys themselves read as a lope. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_move",
+   "piece": "move",
+   "take": 2,
+   "at": "Dec 4, 2026, 8:29 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t2_move",
+   "w": 2067,
+   "h": 761,
+   "bytes": 974607,
+   "sha256": "893ec41f65213f2f8c1b4a204b8b9c6b5f567b76a12d435ab38553b690cc5d6a",
+   "kept": true,
+   "why": "KEPT: the lope asked again with the ruled words. Gathered with the back arched and the paws together; the spring stretched long with the tail straight behind; the landing on both forepaws. The coat is one dark slate grey in all three keys with a paler flank and near legs; the tail is out behind in the spring and the landing, as the poses say. MEASURED: the tool gave 2067x761 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pace",
+   "piece": "pace",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:29 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pace",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1001103,
+   "sha256": "12dfe6ea27f0ddc17fd1e09484da9f9043badfacf946d36af89277f6b3cdbb79",
+   "kept": true,
+   "why": "KEPT: three keys of the slow prowling walk, the head lower than the shoulders, the tail low behind the hind legs in all three; the near forepaw lifts in the second. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:29 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1017333,
+   "sha256": "6d38aee387ec5a4552f3c3cc5a2eb98465d575543ec97ecbf1ec687f7ee32c76",
+   "kept": true,
+   "why": "KEPT: the card's three poses: the leap out, forelegs tucked and tail streaming; the low landing crouch; the prowling stance with the head low. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:29 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2137,
+   "h": 736,
+   "bytes": 1223200,
+   "sha256": "141d1bd0ea340758a9b95097eba540f237c487c5e85392ab18a90825abf86de0",
+   "kept": true,
+   "why": "KEPT: the low prowling stance twice, the second with the hackles higher and the snarl wider. SEEN: in both the tail is carried out behind, level, not tucked: the pose's own words and the card's (\"tail swaying slow behind\"). MEASURED: the tool gave 2137x736 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:30 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 2132,
+   "h": 737,
+   "bytes": 1140954,
+   "sha256": "4eef6362bf3d148d3a979f5d895c1a329a7a63703d55b127aa0a11eeffe11a44",
+   "kept": true,
+   "why": "KEPT: the winded pose twice: the belly down, the forelegs splayed, the tongue out, the head low between the paws; the second flatter, the ribs showing. MEASURED: the tool gave 2132x737 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:30 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1347042,
+   "sha256": "222878bd202ed8c6906bd4f568ce615d02b7a9b1b2f788994d9faa846c63b152",
+   "kept": false,
+   "why": "NOT KEPT: flinch one sits upright on its haunches with the back standing straight and both forepaws dangling, a begging dog more than a wolf knocked back; the card's word is \"skids backward off its forepaws\". My own words asked it \"thrown back onto its haunches, both forepaws off the ground line and pulled in\". Flinch two reads. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutintell",
+   "piece": "cutin-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:31 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutintell",
+   "w": 2172,
+   "h": 724,
+   "bytes": 974073,
+   "sha256": "ba7d3d9e6f12362a3c9b5fba942f40799c934ec30b05a580160ffc49a5ab3eaf",
+   "kept": true,
+   "why": "KEPT: the three poses of the wind-up: the chest dropped with the haunches high; the tail straight behind and the fangs bared; the coiled crouch with the muzzle level. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutinstrike",
+   "piece": "cutin-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:30 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutinstrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1170513,
+   "sha256": "3bf26233ade272a6256d1d94fa3d5d5ab9f39df1e44f178aa11877c701f4c434",
+   "kept": true,
+   "why": "KEPT: the travel pose stretched long and low with the tail streaming; the landing with the head down and the forepaws planted. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutinrecovery",
+   "piece": "cutin-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:30 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutinrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1144986,
+   "sha256": "af6717e461c9a4beb78bbbd4e13f9796e007499c41623a74c265aa3134510649",
+   "kept": false,
+   "why": "NOT KEPT: the last two figures turn the whole body toward the camera, a three-quarter front view with the pale chest and ruff showing, where every other key of his is a side view; to my eye they read paler. MEASURED afterwards: the median luminance of the four figures is 59.1, 62.0, 57.2, 57.0, so the coat itself is no paler; it is the turned body that shows more pale fur. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncetell",
+   "piece": "pounce-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:30 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncetell",
+   "w": 2056,
+   "h": 765,
+   "bytes": 1097089,
+   "sha256": "2acd7e0417f6f828c3c9d514cd2b13e29ba064d822e002f310c42e06f5b71d24",
+   "kept": true,
+   "why": "KEPT: the three poses of a pounce's wind-up: the pivot on the forepaws with the haunches dropping; the haunches coiled tight, sat back; the held spring poise. MEASURED: the tool gave 2056x765 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncestrike",
+   "piece": "pounce-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:30 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncestrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1040484,
+   "sha256": "8be85a0dc9a396696af7d0fdd119ebb7121b83db7f3eaef4af7dc8764ff67db6",
+   "kept": true,
+   "why": "KEPT: the leap in the air, the landing with the forepaws reaching, the short curled crouch between pounces. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncerecovery",
+   "piece": "pounce-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:31 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncerecovery",
+   "w": 2117,
+   "h": 743,
+   "bytes": 920600,
+   "sha256": "c16f19ee755b1025d13ac94c2e768b53b50b3b7b50402270e035baa7e9d8941b",
+   "kept": true,
+   "why": "KEPT: sprawled flat on the belly with the legs out, panting flat with the tongue out, pushing up again on the forelegs. MEASURED: the tool gave 2117x743 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:30 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2172,
+   "h": 724,
+   "bytes": 906675,
+   "sha256": "2a869c22b91953354f87162d6298c1e56d9f125c1bfb425a872e2d18533a6e53",
+   "kept": true,
+   "why": "KEPT: the forelegs folding with the jaws slack; stretched on its flank with frost over the lower coat; the low pale remains, frosted all over. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_flinch",
+   "piece": "flinch",
+   "take": 2,
+   "at": "Dec 4, 2026, 8:37 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t2_flinch",
+   "w": 2048,
+   "h": 768,
+   "bytes": 1594912,
+   "sha256": "109c83787718c3c196c6caf88d1c568061989d52ad31357447811dcda20385c7",
+   "kept": true,
+   "why": "KEPT: flinch one long and low, the hindquarters dropped onto the ground line, the back sloping up to the shoulders, both forelegs stretched out in front with the paws off the ground, the head jerked up and the jaws open at the air; flinch two back in the low prowl, the tail out behind. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_cutinrecovery",
+   "piece": "cutin-recovery",
+   "take": 2,
+   "at": "Dec 4, 2026, 8:37 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t2_cutinrecovery",
+   "w": 2076,
+   "h": 758,
+   "bytes": 1010909,
+   "sha256": "2559a1358f0347c547e540d3bcb8e8aed6fdc6951fa5fdbbf52267e53156b7cc",
+   "kept": true,
+   "why": "KEPT: all four figures in the side view of the look: braced with the head up; the hind legs stepped in, the body level; the low prowl with the head turned back over the near shoulder. MEASURED: the median luminance of the four figures is 55.5, 59.9, 58.2, 56.2. The words of this take's last paragraph say the last try's coat grew paler: that was my eye, not the measure (see take 1). MEASURED: the tool gave 2076x758 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  }
+ ],
+ "keys": [
+  "cutin-recovery-1",
+  "cutin-recovery-2",
+  "cutin-recovery-3",
+  "cutin-strike-1",
+  "cutin-strike-2",
+  "cutin-tell-1",
+  "cutin-tell-2",
+  "cutin-tell-3",
+  "death-1",
+  "death-2",
+  "death-3",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "move-1",
+  "move-2",
+  "move-3",
+  "opening-1",
+  "opening-2",
+  "pace-1",
+  "pace-2",
+  "pace-3",
+  "pounce-crouch-1",
+  "pounce-recovery-1",
+  "pounce-recovery-2",
+  "pounce-recovery-3",
+  "pounce-strike-1",
+  "pounce-tell-1",
+  "pounce-tell-2",
+  "pounce-tell-3",
+  "pounce-travel-1",
+  "rest-1",
+  "rest-2"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

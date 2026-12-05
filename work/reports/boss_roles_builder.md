@@ -62,13 +62,487 @@ belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
 boss.damage was handed it, `isTick(hit)` true for a tick of a status; a tick is told to no signature's
 `struck` (a fallen block), `rung` (the clapper) or `hit` (the body); the standard's `struck` sums it.
 `died()` of the Marksman and the Skylord set the body where it is next seen. `rideGoal` (`role.ts`),
-`runnerLeaves` and `runnerGatePoints` (`runner.ts`): the place a ride ends on, told beforehand.
+`runnerLeaves` and `runnerGatePoints` (`runner.ts`): the place a ride ends on, told beforehand. With no
+`from`, `runnerLeaves` reckons from the ring's middle (THE HUNT, below).
 `shut?(state, ctx, fight, body)` (THE SECOND SHA, below): true while the plan calls the body invulnerable
 (a beat holds it under, `Beat.under`); a reading, it writes nothing; every role of the kit answers it
 (`Beats.shut(fight)` in `beat.ts`). `Enemy.pose` (contract 3, E3) is written by the roles since THE SECOND
 SHA: the Skylord says 'air' while its bag's `air` is 'air', 'out' while it is 'out', nothing on the ground;
 `Beat.under` says 'under' from the tick the body goes under to the tick it comes up, and then what the body
 said before. A signature never writes `Enemy.pose`.
+
+## FOR T45: the main f66c178e (T44) and SOUND 30 fde4f47d joined to fe1d565e, ONE sha (Dec 5, 2026, 12:12 AM MT)
+
+By the lead's mails of 11:50 PM and 11:57 PM. No code of mine is new here: the lands' 17 senders are not in this sha.
+
+- MERGES (no rebase, no force): 3bba5804344cda12cd69013bfb99ea67e414b5f6 = fe1d565e + main f66c178ee9f7fc7c641195aee51167059aedc21a, no conflict;
+  a14fd7140a8beef736ad9cab7cae34c9057a8074 = 3bba5804 + SOUND 30 fde4f47d90bfd127dbe8b0de371137c1d2075eaa, ONE conflict.
+- WHAT MOVED (MEASURED by `git diff --stat` / `--name-only`). By main: 417 files; of src/sim/boss NONE; of tests/sim/boss and tests/sound six,
+  none mine: escape-gems-ride, lords/over-loop, signs-la1-loop (new), skylord-la6-ride (new), sound/count, sound/ends. By SOUND 30: tests/sound/acts.ts,
+  arms.ts, deaf.json (new), deaf.test.ts (new), owed.json, and the sound's report. No file of mine moved by either merge.
+- THE CONFLICT, tests/sound/owed.json, the block LA4 Jackal Sun-Archer: mine took B428 out, the sound's took B172 out. Both removals stand. The file was
+  written by the sound's own tool on the joined tree (`SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`, 4 passed), then read by the plain run
+  (6 passed). MEASURED by reading the three files' lines: joined 28, mine (fe1d565e) 31, the sound's 57; none added against either parent; against mine
+  B172, B261, B590 go (the sound's own); the joined set is exactly the lines both parents hold.
+- MEASURED on a14fd714, nothing beside it (12:03:03 to 12:11:50 AM MT): tsc --noEmit EXIT 0; `vitest run tests/sim/boss tests/sound
+  tests/engine-math.test.ts tests/no-clock.test.ts` EXIT 0: 232 files passed, 0 failed; 4,135 passed, 0 failed, 10 skipped, 11 todo of 4,156 (519.23 s).
+  No whole run and no build on this sha (the lead's word: none where the merge moves no file of mine); the last whole run alone is the one on 83192418.
+- THROWN AWAY: a first run on 3bba5804 (tsc EXIT 0 at 11:51:11 PM; vitest begun 11:51:11 PM, killed at 12:00:59 AM unfinished) when the order of 11:57 PM
+  asked for the second merge; nothing is claimed from it but the tsc.
+- Free disk 8.6 G of 25 G (12:03 AM).
+- CORRECTIONS to the section below. (a) Its Q6 is ruled (11:50 PM): a sender whose tick stands in a signature's file is ONE ROW to that file's owner, no
+  edit of mine. (b) My mails of last night to the sound and to the mapper carried "11:50 PM MT" without a fresh read of the clock; the clock stood at 11:49 PM.
+- ROWS SENT at 11:52 PM (low): to J (runnerGateShut; the one call `role.entry?.(...)` in runLoop, answered YES at 11:59 PM, built after my sha that holds
+  the word; the Powder Ring's 'recovery' through `sayBeat` from bombardier.ts, answered YES with the card's own class and a test of exactly once);
+  to the scene (B668 is the scene's); to the mapper (the re-supply, l.370 against the cue B010's row); to SIGNS B (B319 on Lost in the Dust key 3; answered at
+  midnight: export `blink` from skylord.ts, they call it).
+- NOT DONE, next: the lands' 17 senders (red 864de1e4 on a side branch, 18 failed of 25 with src stashed; the mend unmeasured, in no handed sha), the
+  Powder Ring's recovery (B031, B306), the export of `blink`, the pipeline's CART_COINS gap once DV47 is on main.
+
+## THE OTHER GATE UNBARS (the ruling of 10:11 PM) and THE SENDERS, land 1 and every body's six (the order of 8:58 PM) (Dec 4, 2026, 11:48 PM MT)
+
+Code sha `83192418289755c0210532c8cbd805fa721cdefe` (the whole run and the build are of it); the hand-in is the
+sha of this report's commit, which moves this file alone. Built on 5efc5370 (handed 10:06 PM, taken for T44);
+main is not merged in (T44 had not landed when the whole run began).
+
+### What it holds
+
+1. **THE OTHER GATE UNBARS** (3d18c8df red, 936b73f9 the mend; `src/sim/boss/runner.ts`, `toGate`). Where the
+   gate farthest from the knight is shut on the tick the bar empties and the other is not, the other unbars,
+   `ring.gates` says it and the Runner rides for it. Where both are shut the farthest unbars as l.542 has it
+   (MEASURED 0 such locks in the whole hunt). A marked PICK on ENEMIES-bosses.md l.542 with the ruling's words.
+   `runnerGateShut(g, ring, r, gate)` is exported from runner.ts: the word the lock may ask which gate is
+   shut (told to the boss builder by a low mail). `samePlace` is new in role.ts.
+2. **THE SENDERS** (cb79ff4d red, 83192418 the mend). Every moment goes out through `sayMoment` of beats.ts;
+   no file of mine builds an event by hand. By body and tick:
+   - The Runner (`runner.ts`): `gate` (B439, U004) on the tick the bar empties and the gate unbars;
+     `lastSeconds` (B007) on the tick the bar comes to each whole second left, within the count the cue's own
+     name gives ("last five seconds", read by `momentCount`); `sprint` (B008) and the Gold-Thief's hiss (B196)
+     on the tick a burst begins; `coins` (B430) on each paid spill; the caltrops (B428) on the tick they land.
+   - The Bombardier (`bombardier.ts`): a keg's fall (B437) and the Smoke-Chain Bearer's cast (B669), the
+     cue's own length before the keg lands; the re-supply (B010), a clink a keg thrown, spread over the rest
+     or the opening.
+   - The Skylord (`skylord.ts`): the block's fall (B543, B437), the cue's own length before it lands; the new
+     block or log (B544, B642) on the tick the rest after the Block Drop begins; the stronger form's wings
+     (B045, B391) once as the fight begins.
+   - Land 1's signatures: the Gargoyle's crash (B043, `skylord-la1.ts`); the Warchief's topple (B051,
+     `warlord-la1.ts`) and heave (B052, `warlord.ts`, where the phase `raise` begins).
+   - The Marksman (`marksman.ts`): the caltrops (B428) on the tick the Fall Back's tell ends and they lie.
+   - `role.ts`: `momentCount`, `sayCaltrops`, `cueTicks`, `fallBegins`, `FALL`, `sayFall` (a family's cue is
+     named at one place for every role, as J's reading of beats.test.ts wants).
+3. **tests/sound/owed.json lowered by the sound's own tool** (`SOUND_OWED_WRITE=1 npx vitest run
+   tests/sound/owed.test.ts`), in the sha that builds the senders. MEASURED by the file read as JSON at both
+   shas: 57 lines before, 31 after, 26 removed, 0 added (`git diff --numstat`: 5 added, 51 removed; the 5 are
+   the last line of a list written again without its comma). The 26: B428 at eight bodies, B437 at four,
+   B043, B045, B543, B544, B642, B196, B391, B669, and every body's six (B007, B008, B010, B430, B439, U004).
+4. `tests/sim/boss/bombardier-la1.test.ts`: its exact lists of the Badger's moments now leave out the kit's
+   own two (the keg's fall, the kegs coming back), whose ticks `bombardier.test.ts` proves. No check taken away.
+
+### MEASURED
+
+- **Whole run, alone**, on 83192418 (`nice -n 15 npm test`, 11:08:43 PM to 11:48:07 PM MT, 2,356 s): EXIT 0;
+  plan-values --check passed, tsc --noEmit passed; **1,129 files passed of 1,129, 0 failed; 17,804 tests
+  passed, 0 failed, 77 skipped, 7 expected fail, 16 todo, of 17,904**. Beside it on my machine: no test, no
+  tsc, no build; only reads and text edits in my other worktree (the next lands' senders, unmeasured, not in
+  this sha). One fault of mine: one `git show origin/main:` of one plan file at about 11:15 PM went without
+  GIT_NO_LAZY_FETCH=1 (the lead's rule of 8:57 PM); the next carried it.
+- **Build**: `nice -n 15 npm run build` after it, alone: EXIT 0, "built in 5.32s", ended 11:48:21 PM MT.
+- **Free disk**: 8.7 G of 25 G (`df -h /home/user`, 11:48 PM MT, after the run).
+- **tsc** 0 errors (11:08 PM, before the whole run). **The probe** (never committed): 7 errors, 0 in
+  `sim/boss` less `lords/`. **Picks**: 1,963 in 406 files (`node tools/picks.mjs`; work/PICKS.md put back).
+- **Red first, the senders** (cb79ff4d, tests alone, 10:56 PM): the six files 25 failed, 254 passed, 1 todo of
+  280: runner.test.ts 6, bombardier.test.ts 8, skylord.test.ts 6, marksman.test.ts 3, skylord-la1.test.ts 1,
+  warlord-la1.test.ts 1. tsc 2 errors there, both the Bombardier's bag field (`kegs`) the tests read.
+  After the mend (11:07 PM): those six, bombardier-la1, J's beats.test.ts and moments.test.ts and
+  tests/sound/owed.test.ts: 10 files, 334 passed, 1 todo, 0 failed. Both measured in a second worktree
+  beside the Runner's hunt in the main clone: a measure, not a whole run.
+- **Red first, the other gate** (3d18c8df): runner-other-gate.test.ts 32 failed of 65; the hunt's suite 1
+  failed (8 faults in 15,360 rides). After the mend (10:29 to 10:31 PM): runner-other-gate 65 of 65;
+  runner.test.ts 50 of 50; runner-gate-prop "the made case" 9 of 9; runner-ring, runner-lock* and
+  runner-la*, 12 files, 274 passed, 1 todo.
+- **The whole hunt on 936b73f9** (`RUNNER_HUNT=all`, 10:40:56 to 11:06:14 PM, 1,516 s): 3 passed. On the
+  levels' own fields: Walled Courtyard 38,504 locks, a gate shut at 1,696; Open Field 22,581, 0; Bridge
+  14,737, 77; both gates shut at 0. THE ROLE'S OWN CHOICE with the knight where he stands at the lock: the
+  nearer gate unbarred at 0 of the Courtyard's, 0 of the Open Field's, 77 of the Bridge's; a shut gate
+  unbarred with the other open at 0; through an open gate a part of the Runner outside the gap at 0.
+
+### THE OWED MEASURE (the ruling's "240 rides ... with the count of escapes by the nearer gate")
+
+- **The 240 rides of the real loop** (tests/sim/boss/runner-ring.test.ts; before on 3d18c8df, after on
+  936b73f9 10:38:11 to 10:40:56 PM, 3 passed): 240 escapes both times (Courtyard 80, Open Field 90, Bridge
+  70); **0 by the nearer gate**, and 0 far gates shut at the unbarring in these 240, before and after. The
+  240 hold no case, so there is no number of theirs to give.
+- So I rode **1,200 fights** (the same test, 50 a level by `RUNNER_RING_RIDES`; a measure of mine, the kept
+  test stays at its 240). Before (73a7aadd, 10:23:42 to 10:29:31 PM): 1,200 escapes; 37 by a shut gate with
+  the other open (Courtyard 35 of 400, Bridge 2 of 350, Open Field 0 of 450). After (936b73f9, 10:31:51 to
+  10:37:52 PM): the same 37 rides leave by the nearer gate, 0 shut gates unbarred; the other 1,163 rides are
+  the same to the tick.
+- **Ticks from the unbarring to the wall, the 37** (60 ticks a second):
+
+  | Shape | Rides | Far gate (before): least, median, most | Nearer gate (after): least, median, most | After less before: least, most |
+  | --- | --- | --- | --- | --- |
+  | Walled Courtyard | 35 | 45, 149, 314 | 159, 236, 364 | -155, +246 (median +87) |
+  | Bridge | 2 | 27, 140 (mean 83.5) | 246, 290 (mean 268) | +106, +263 |
+
+  The rider's last chance is **shorter in 7 of the 37 and longer in 30**. Why longer, STATED from the rides'
+  lines, not proved apart: before the mend the Runner rode for a gate it could not reach and was gone at the
+  nearest free place to it on the wall, often close by; now it crosses the ring to the open gate. By level:
+  LA2.3 5, LA3.3 5, LA5.3 5, LA6.3 5, LA7.3 5, LA8.3 4, LA1.3 3, LA1.6 3, LA2.5 1, LA4.5 1.
+- runner-gate-prop.test.ts: one test became two by the ruling (a prop on the far gate's place: the other
+  unbars; a prop on both: the far one, as before). No check taken away.
+
+### PICKS of this rev (each marked in the code with its plan line)
+
+- runner.ts `toGate`, `runnerGateShut`: the ruling of 10:11 PM on ENEMIES-bosses.md l.542 (above).
+- role.ts `fallBegins`: a falling thing's cue begins its own length (the cue's `length_s`) before the thing
+  lands, or on the throw's tick where the fall is shorter; the cues' rows say "between the throw or drop and
+  the landing" and name no tick. So a Rise again that takes the thing says nothing.
+- skylord.ts: B544 and B642 on the tick the rest after the Block Drop begins (l.425 and the cues' "the rest
+  after S2 Block Drop" name no tick of the rest).
+- bombardier.ts `kegsBack`: the re-supply plays in the rest or the opening (l.370), against the cue's row "in
+  the recovery"; a clink a keg thrown in the loop, spread evenly (l.370 "one at a time" names no spacing).
+- runner.ts: the Sprint's moment is silent while a signature's `pace` holds the gait (l.541 names no burst
+  there); `lastSeconds` once a whole second left (the cue's "each time the bar's clock steps" names no step);
+  `coins` on a paid spill alone (l.545 names no sound of a fifth past the cap).
+
+### NOT DONE
+
+- **B051 and B052 stay on the owed list**: the Warchief's topple and heave have their senders here (proved in
+  warlord-la1.test.ts), and no ride of tests/sound strikes the standard. The acted ride is the sound's
+  (tests/sound/acts.ts); told to the sound's builder by a low mail. UNKNOWN whether the real module's ride
+  can strike the standard today.
+- **The other lands' senders, 18 lines**: LA3 B132 B136 B150 B153 B559 B148; LA4 B201 B660 B179 B182; LA5
+  B233; LA6 B429 (through `sayChain`, last); LA7 B319 B320 B321 B324; LA8 B668 B368. A land at a time, next.
+- `lastSeconds` "faster as the bar empties": the cue's row names no rate; a test marked todo, one tick a
+  second stands.
+- The pipeline's `runnerStrongerSpill(land)` (DV47 b548b68e) in place of runner.ts's `CART_COINS`: waits
+  for DV47 on main.
+- As before: the real-frame case of a tick (tick-no-hit.test.ts, todo); O895; SIGNS A's A2 and A3 (O857); the
+  pipeline's optional asks of 5:48 PM; whether my tests read J's killing-tick order (82600c95) UNKNOWN.
+- A fault of mine, small: my low mails of about 10:06 to 10:07 PM carried "10:08 PM MT" with no clock read.
+
+### QUESTIONS, each with my pick (built on the pick)
+
+1. A falling cue begins its own length before the landing (above). Pick: as built.
+2. B544/B642 on the rest's first tick. Pick: as built.
+3. The re-supply in the rest or the opening, evenly spread. Pick: as built; the cue's row "in the recovery"
+   is the plan's to mend (l.370 names the rest or the opening).
+4. B430 is keyed to every body (`*|coins`); B559 (the Smuggler: "two pouches ... no coins") and B660 (the
+   Gold-Thief) are keyed to their bodies for the same moment. Pick: when I build those two, each body says
+   what the data keys to it, so the Smuggler would sound B430 and B559 together. A row of the plan could
+   key B430 off the Smuggler; that is the sound's or Brandon's, not mine.
+5. A gate drawn wider than the Runner's body needs the room handed to `runnerGateShut`. Pick: no room, the
+   frame's stand-in (half the gap is the body's radius), until the data names the width.
+6. Senders whose tick stands in a signature's file of lands 2 to 8 (SIGNS A's and SIGNS B's files; the
+   order calls the lines mine). Pick: I say them from my role's file through a seam the signature already
+   answers where one fits; where none fits I add the one call to the signature's file and name the file in
+   the mail.
+
+### To the mapper (Q2 of 10:11 PM)
+
+One row: `fleeStep` is not held to a start in a room no way leads into; nothing is built for it.
+
+## THE HUNT WITH THE DRAWN GAP: three mends of the ride, the whole hunt at 0; a gate left shut leaves one open and the knight comes to it; no Smite on the standard (Dec 4, 2026, 10:06 PM MT)
+
+The lead's order of 6:52 PM MT (BUILD-57 1 (d), `work/manager/BUILD-57.md` l.11) and his word of 7:34 PM MT
+(the hand-in is built on the cut `origin/trial/t43` af162fd867bc8706cc4cddd8f743ac5f4a58e017 and rides t44).
+One sha holds the hunt and the no-Smite test (his word of 6:56 PM MT). `src/data/MANIFEST.json` is not moved
+by me. The measured code is `f4f5650f117c3d4c009bdef1e6322a55d2aa1708`; above it lie the merge of main
+(290742fa9890756e0102aae8f91db946f350641c, main's own files alone) and this report alone.
+
+### What the sha holds, a line a thing
+
+- `tests/sim/boss/runner-gap-hunt.test.ts` (new, kept): THE HUNT, three times (ABOUT THE GATE, ON MADE
+  GROUND, ON THE LEVELS' OWN FIELDS). The ring is put where the lock's own law puts it (`ringSpot` with
+  `ringGates`, the boss agent's); THE TEST'S HAND puts a Runner in it with its escape time run out, and it
+  leaves by each gate from several places. Held: every ride through within the bound and over no prop; to
+  an open gate no part of the Runner outside the drawn gap; at a lock where the test's own grid finds a
+  spot, 0 rides outside; at a lock with a gate left shut one gate is open and the knight's own body comes
+  to its place (the lead's ask of 8:22 PM MT). The suite rides a share (27,744 rides); the whole hunt is
+  `RUNNER_HUNT=all npx vitest run tests/sim/boss/runner-gap-hunt.test.ts` (1,281,576 rides; 1,339 s
+  alone on f4f5650f). Its limits are named: GATE_MS, MADE_MS, FIELDS_MS, 600,000 each (3,600,000 for the whole hunt).
+- `tests/sim/boss/runner-ring.test.ts`, THE RIDES: the whole fights on the real loop read the same thing at
+  the wall (the `bossEscaped` event's place against the gate's own): one more printed line a field shape.
+- `src/sim/boss/runner.ts`, `runnerLeaves` (mend 1, one PICK): with no `from` the word is of a Runner that
+  stands at the ring's middle.
+- `src/sim/boss/role.ts`, `rideToward` (mend 2): a ride keeps to the piece of ground it stands on.
+- `src/sim/boss/role.ts`, `steer` (mend 3): a way along a solid's own edge is the way's own, not a side
+  chosen by a rounding.
+- `tests/sim/boss/warlord-la1.test.ts` l.156: the standard takes Rot and Shock as built and no Smite (the
+  lead's ruling of 4:28 PM MT), by the weapons' word `smites(state, e)`.
+- `tests/sim/boss/runner-ring.test.ts` (8f992be5, 4:47 PM MT, held by the bosses' J 51 already): the
+  test's law takes the gates, as the lock does since THE LOCK.
+
+### The shas, in order
+
+| Sha | What | MEASURED |
+| --- | --- | --- |
+| `9b8610df` | RED: the standard takes no Smite; `smites` is not on that head | warlord-la1.test.ts 1 failed, 24 passed; tsc red by the import alone |
+| `6341f770` | merge of the weapons' f0653b33 (`smites`) | the quick list 273 of 273 files, 5,049 passed |
+| `f2add01a` | words only: role.ts's note on a part | - |
+| `b4a3e251`, `15dc31af` | merges of the bosses' J 51 2f0247b3 and the weapons' cb8f8e73 (6:53 PM MT) | tsc 0 |
+| `1b54fd0f` | RED: the hunt; ABOUT THE GATE finds the fault | 1 failed, 2 passed: a long prop, a gate left shut at 32 of 624 locks, all by a room no way leads into, a free spot at all 32; 68 of 96 rides outside the gap, 1.231 L at the most |
+| `69cc5f90` | mend 1, runner.ts | 8 locks, 8 rides, 0.170 L at the most left (the hair cases) |
+| `706af2a7` | mend 2, role.ts rideToward | the hunt 3 of 3; with the lock's and the gate's tests 52 of 52 |
+| `61135352` | RED: THE PLACES THE WHOLE HUNT FOUND, ridden by name in the share | 1 failed, 2 passed: 4 rides not through within the bound |
+| `a7c83e22` | mend 3, role.ts steer | 3 of 3; 52 of 52 |
+| `f5c2c6b2` | the hunt's line names the locks with both gates shut | - |
+| `281a6220` | merge of origin/trial/t43 af162fd8 (7:53 PM MT), 0 conflicts | tsc 0; the whole hunt 3 of 3, 0 faults in 1,281,480 rides; a whole run alone, 8:15:37 to 8:54:58 PM MT: 1,124 files, 3 failed (the cut's expected reds alone), 17,655 passed, 2,353.64 s; build 0 |
+| `f4f5650f` | the test alone: one gate open and the knight comes to it, held; the yard's pillars counted; the riders' builder's place; the shut locks inside the walls named | the share 3 of 3 (8:55 PM MT); everything below |
+
+### The three faults and their mends
+
+1. A GATE IN A SHUT ROOM WAS TAKEN FOR OPEN (red 1b54fd0f, mend 69cc5f90). A long prop along the wall
+   before a gate, each end nearer the wall than the Runner is wide, leaves a room over its middle. The
+   gate's own place lay in that room: it is clear, and the lock (which asks `runnerLeaves` with no place
+   the body stands on) took the gate for open; the Runner, on the ring's open ground, cannot come there and
+   left beside the prop, up to 1.231 L from the gate's own place. Mend: with no `from`, `runnerLeaves`
+   reckons from the ring's middle (the nearest free place to it), so the word is of a Runner on the ring's
+   open ground. A PICK at `runnerLeaves` (BUILD-57 l.10 names no place the Runner stands on when the lock
+   asks). Nothing of the boss agent's is touched: his lock and his two tests ask the same word and are
+   green (runner-lock.test.ts 21 of 21, runner-lock-sweep.test.ts 1 of 1).
+2. A RIDE THROUGH A PINCH OF THE BODY'S OWN WIDTH (the 8 locks left; mend 706af2a7). Where the room between
+   a long prop's end and the ring's wall is the body's width to within 1e-9, the stride along the prop's
+   edge let the Runner through, the reckoning of the ground then held it in the room, and it was through
+   0.170 L beside its gate's place. Mend: `rideToward` reckons the ground once a stride (`reachOf`) and
+   takes no stride that ends on another piece; it turns to the solid's other side, once for that solid, as
+   where a wall holds it.
+3. THE WEDGE (red 61135352, mend a7c83e22), found by the whole hunt alone, on the Open Field, at 2 locks of
+   22,581 (LA1.7, the knight at (42, -38); LA4.2, the knight at (0, 22)). The lock's slide ends on the edge
+   of the spots it may take: there a gate's own place TOUCHES a long prop that lies along the wall just
+   inside it (the room between prop and wall is the Runner's width and a hair: 0.004 L more at the narrowest place
+   of its way in, MEASURED at LA4.2 (0, 22)). The Runner comes in along the prop's edge; a third of a length from the gate its goal lies on
+   the same edge, the straight way IS the edge's way, and `steer` chose the side to round the prop by the
+   sign of a sum that is there nothing but rounding (1e-16), anew on each stride: it stepped to and fro and
+   was never through (4 rides of 909,768). Mend: within `EDGE` (the file's own rounding measure) the side
+   is the way's own, as it already was where the sum was exactly nothing. The same four places stood on
+   the bosses' J 51 without my mends (MEASURED in a scratch test, not kept): the fault was in the tree
+   before the hunt.
+
+### MEASURED on f4f5650f (the cut merged), the whole measures
+
+The whole hunt, `RUNNER_HUNT=all`, 8:56:24 to 9:18:43 PM MT, nothing beside it (on that commit's tree, before
+it was committed): 3 of 3, 0 faults in 1,281,576 rides. With half the drawn gap 0.600 L
+(the frame's stand-in, `ringGates`):
+
+| Hunt | Locks | The ring slides | A gate left shut | Rides | To an open gate, outside the gap | To a shut gate, outside | Of them where a spot exists |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ABOUT THE GATE, a small prop | 1,464 | 132 | 0 | 17,568 | 0 | 0 | 0 |
+| ABOUT THE GATE, a medium prop | 1,464 | 136 | 0 | 17,568 | 0 | 0 | 0 |
+| ABOUT THE GATE, a long prop | 11,712 | 1,944 | 0 | 140,544 | 0 | 0 | 0 |
+| ON MADE GROUND, a small prop | 1,680 | 192 | 0 | 20,160 | 0 | 0 | 0 |
+| ON MADE GROUND, a medium prop | 1,632 | 288 | 0 | 19,584 | 0 | 0 | 0 |
+| ON MADE GROUND, a long prop | 13,024 | 2,592 | 0 | 156,288 | 0 | 0 | 0 |
+| THE FIELDS, Walled Courtyard (8 levels) | 38,504 | 34,312 | 1,696 (a pocket left at 360) | 462,048 | 0 of 451,872 | 10,176 of 10,176, 2.251 L at the most | 0 |
+| THE FIELDS, Open Field (9 levels) | 22,581 | 15,865 | 0 | 270,972 | 0 of 270,966 | 0 | 0 |
+| THE FIELDS, Bridge (7 levels) | 14,737 | 14,070 | 77 (a pocket left at 1,145) | 176,844 | 0 of 176,382 | 462 of 462, 1.705 L at the most | 0 |
+
+Not through within the bound: 0. Over a prop or through a wall on a tick: 0. The longest ride 518 ticks.
+On the Open Field 6 more rides began in a room the ring's middle cannot come to (below). The Courtyard's
+lattice is 38,496 locks with 1,688 shut; the other 8 are the riders' builder's place, a level each (below).
+
+THE TWO LINES OF BUILD-57 1 (d), by field shape, MEASURED on the lattice (seed 1 a level):
+- The locks of a Runner's ring that find no such spot: Walled Courtyard 1,688 of 38,496 (4.4%) on the
+  lattice; Open Field 0 of 22,581; Bridge 77 of 14,737 (0.5%). The test's own grid finds no free spot in the slide's reach at any
+  of them.
+- The rides in which a part of the Runner is outside the gap as it passes the wall: 0 of 899,220 to an open
+  gate and 0 wherever a spot exists (0 wanted); 10,638 of 10,638 to the shut gate of the 1,773 locks where
+  none exists (the 1,765 above and the 8 of the riders' builder's place).
+
+### THE LEAD'S TWO ASKS OF 8:22 PM MT
+
+(1) MEASURED by the kept test, a fault where it fails (`hunt`, "A GATE LEFT SHUT"), the whole hunt above:
+- Bridge: a gate left shut at 77 of 14,737 locks; both gates at 0; the other gate is open at 77 of 77, and
+  every ride to an open gate is through within the bound and inside the drawn gap (0 of 176,382 outside).
+- Walled Courtyard: 1,696 of 38,504; both at 0; open at 1,696 of 1,696; 0 of 451,872 outside.
+- THE KNIGHT: his own body, from where he stands at the lock, comes to the open gate's place at 77 of 77
+  and at 1,696 of 1,696 (the test's own search: a grid of an eighth of his body over the ring's ground,
+  the free places joined; a way narrower than the grid is not found by it, so "comes" is sure and "comes
+  not" would not be).
+- THE POCKET AT THE 20: it is made by the very solid that lies on the shut gate's place, at the far wall
+  from the knight: its edge is 13.3 L to 16.2 L from his (at one lock, LA5.5 (48, -10.14), a second solid
+  6.272 L from him makes another). At 12 of the 20 he stands 0.015 L to 0.100 L inside the wall beside the
+  OPEN gate. No solid shuts him in: the solids do not move, so a place he walks to is a place he walks
+  back from. A body across a pocket's mouth is rule 1 of addendum 007's (a boss's body blocks the way
+  out); the Runner's kit has no rest and no attack that pins (the lead's standing order). No lock leaves
+  the knight no gate: no fault of play found.
+(2) The 20 locks, named by the whole hunt ("RUNNER GAP HUNT A GATE SHUT INSIDE THE WALLS", a line a lock:
+the level, the knight's place which is the lattice place, the ring's middle, the slide, the solid on the
+gate's place with its class, id and middle, the pocket's solids) and mailed to the boss builder, a low copy
+to the lead, between 9:20:08 and 9:21:36 PM MT by the clock (the two mails' heads say "9:22 PM, clock read":
+A FAULT OF MINE, the clock was not read for them):
+
+| Level | The knight | The ring's middle | Slid, L | Gate shut | The solid on its place |
+| --- | --- | --- | --- | --- | --- |
+| LA2.5 | (22, -10.14) | (22.000, -1.600) | 8.540 | bottom | long, id 10, at (22.158, 6.940) |
+| LA3.5 | (-18, 8.36) | (-18.891, 1.600) | 6.818 | top | small, id 6, at (-19.362, -6.950) |
+| LA3.5 | (-12, -10.14) | (-11.451, -1.600) | 8.558 | bottom | small, id 1, at (-10.980, 6.950) |
+| LA3.5 | (12, -10.14) | (12.000, -1.600) | 8.540 | bottom | long, id 3, at (11.404, 6.717) |
+| LA3.5 | (20, 8.36) | (20.000, 1.600) | 6.760 | top | medium, id 10, at (20.822, -6.500) |
+| LA4.5 | (-46, -10.14) | (-45.938, -1.600) | 8.540 | bottom | medium, id 28, at (-44.842, 6.500) |
+| LA4.5 | (-46, -8.14) | (-45.938, -1.600) | 6.540 | bottom | medium, id 28, at (-44.842, 6.500) |
+| LA4.5 | (-44, -10.14) | (-44.000, -1.600) | 8.540 | bottom | medium, id 28, at (-44.842, 6.500) |
+| LA4.5 | (-36, 8.36) | (-36.000, 1.600) | 6.760 | top | long, id 15, at (-35.265, -6.491) |
+| LA5.5 | (20, -10.14) | (20.723, -1.600) | 8.571 | bottom | long, id 10, at (22.034, 6.604) |
+| LA5.5 | (20, -8.14) | (20.723, -1.600) | 6.580 | bottom | long, id 10, at (22.034, 6.604) |
+| LA5.5 | (22, -10.14) | (22.000, -1.600) | 8.540 | bottom | long, id 10, at (22.034, 6.604) |
+| LA5.5 | (32, -10.14) | (32.000, -1.600) | 8.540 | bottom | long, id 21, at (32.479, 6.866) |
+| LA5.5 | (48, -10.14) | (48.000, -1.600) | 8.540 | bottom | medium, id 36, at (47.825, 6.500) |
+| LA6.5 | (-32, -10.14) | (-32.838, -1.600) | 8.581 | bottom | small, id 15, at (-32.463, 6.950) |
+| LA6.5 | (36, 8.36) | (36.000, 1.600) | 6.760 | top | long, id 21, at (35.075, -6.411) |
+| LA6.5 | (38, 6.86) | (35.478, 0.339) | 6.992 | top | long, id 21, at (35.075, -6.411) |
+| LA6.5 | (38, 8.36) | (36.627, 1.600) | 6.898 | top | long, id 21, at (35.075, -6.411) |
+| LA7.5 | (10, -10.14) | (11.211, -1.600) | 8.625 | bottom | long, id 3, at (9.766, 6.670) |
+| LA7.5 | (32, -10.14) | (32.000, -1.600) | 8.540 | bottom | small, id 21, at (32.600, 6.950) |
+
+The solids on the gates' places: long at 11 locks, medium at 5, small at 4. At (38, 6.86) of LA6.5 the
+solid makes no pocket by the test's count (its edge is farther from the wall than way_out_clear_L, and
+still on the gate's place).
+
+THE RIDERS' BUILDER'S PLACE (its mails of 8:03 PM and 8:29 PM MT, seed 88): ridden by name on every level
+of the Walled Courtyard at seed 1 and said by the test. MEASURED, the same on all 8 levels (LA1.3, LA1.6,
+LA2.3, LA3.3, LA5.3, LA6.3, LA7.3, LA8.3): the knight at (17.263, -0.763), the ring at (8.623, -0.763), slid
+8.640 L (the reach of his body), the ring's outer edge over the map's wall; the bottom gate shut with the
+yard's own pillar, id 2 at (7.5, 7.5), on its place; the top gate open and the knight's body comes to it.
+So a gate can be shut by a thing of the map that is not its wall. A FAULT OF THE TEST, MENDED in f4f5650f:
+its own check of a gate's place read the three prop classes alone and did not count a pillar; it now
+counts every solid that is not the map's wall or gate, as `ringSpot` does. On the lattice no gate was shut
+by a pillar (the shut locks stand at 1,688 with the pillars counted; the pockets left rise from 0 to 360).
+
+What shuts the gate at those locks (a scratch reading of the lock alone on 281a6220, not kept):
+- Walled Courtyard, all 1,688: the ring's outer edge is over a map's wall (rule 5 gave way by the least,
+  the slide at the body's reach) and the gate's own place lies beyond that wall: the top gate at 808, the
+  bottom at 880, never both.
+- Bridge, 57 of 77: the ring's outer edge over a map's wall, a prop on the top gate's place (the riders'
+  builder's kind). The other 20: the ring WHOLE INSIDE the walls, its middle on the bridge's line (slide
+  6.5 to 8.6 L), a prop on a gate's place and a pocket left as well: rule 4's way. Never both gates.
+- This differs from the riders' builder's 5 places (STATED by him, 8:03 PM MT: at all 5 the ring's outer
+  edge is over a wall) in the 20 alone; mailed to the lead in one line at 8:16 PM MT.
+
+The real loop, `RUNNER_RING=all npx vitest run tests/sim/boss/runner-ring.test.ts`, 7:53 to 7:56 PM MT: 3 of
+3. THE RIDES, 10 seeds a level, 240 fights, all end by the gate: Walled Courtyard 80, Open Field 90, Bridge
+70; the gate taken was open at the lock at 240 of 240; a part of the body outside the gap: 0. THE LOCKS, 50
+seeds a level, 1,200 locks: `ringSpot` at the knight's place of the lock's tick gives the locked ring's own
+spot at 1,200 of 1,200.
+
+STATED by the lead (7:05 PM and 8:00 PM MT, the riders' builder's measures, not mine): on J 51's tree 600
+fights, on the cut 2,400, all end by the gate; wherever a spot exists, 0 rides outside the gap. RULED by
+the lead: a lock where the map's wall leaves no ring that holds the knight counts as no such spot, rule 5
+stands over the gates; at the prop places the same ("No prop moves that spot").
+
+### The two picks of the bosses' J 51, named beside the finding
+
+- `src/sim/boss/index.ts` l.493 (`ringGates`): half the drawn gap is the Runner's own body radius until
+  its painter names the width. Every number above is read with that stand-in: "outside the gap" is
+  "anywhere but on the gate's own place". A wider gap can only lower the counts at the shut locks; the
+  counts to an open gate are 0 at the narrowest gap there is.
+- `src/sim/boss/index.ts` l.374 (`ringSpot`): where no spot in reach is free, a pocket counts before a shut
+  gate. The Bridge's 20 locks inside the walls are that order at work: a pocket and a shut gate are both
+  left, and my grid finds no spot free of both.
+- Mine, new: `src/sim/boss/runner.ts` l.187 (`runnerLeaves`, BUILD-57 l.10), above.
+
+### What the hunt does not measure, and what it found beside its question
+
+- A START IN A ROOM. On the Open Field a long prop along the wall, away from any gate, each end nearer the
+  wall than the Runner is wide (and farther than way_out_clear_L, so no pocket by rule 2), shuts a room
+  off. The test's hand began 6 rides of 270,972 in such a room (5 locks of 22,581): the Runner was through
+  where it stood, up to 8.495 L from its gate. Counted and printed apart, NOT held. UNKNOWN whether a
+  Runner comes into such a room in play: none of the 240 real-loop rides did, a charge stops at the first
+  solid, and since mend 2 its own ride takes no stride off its piece of ground; its flight (`fleeStep`) is
+  not held to that. Asked of the lead with my pick (leave it; build nothing).
+- The hunt rides the Runner's last ride alone, from places the test chooses; the whole fight is THE RIDES.
+- The test's grid (half a body) finds no spot narrower than itself; "the test's grid finds no spot" is not
+  "no spot exists". At the 1,765 locks the lock's own search finds none either.
+- Seed 1 a level: the field's props at one seed. The riders' builder's measure is the seeds (100 a level).
+- The gap's width is a stand-in (above).
+
+### The stored rides
+
+`node tools/replay.mjs` on the nine stored rides, 7:40 to 7:46 PM MT on a7c83e22 (before the cut's merge):
+8 of 9 equal; `judged/la1-1-none-seed-20261202-wide.json` differs at checkpoint 102 of 125 (world tick
+38,427). NOT by my mends: with role.ts as it stood before mends 2 and 3 the same checkpoint differs with the
+same played hash (f8e20933b1d4980d); the ride is equal on the bosses' J 51 2f0247b3 and differs on b4a3e251
+(J 51 merged into f2add01a, before the hunt), and those two trees differ in `src` by the weapons'
+`frame.ts` and `mutation.ts` (f0653b33, no Smite on a part that is a thing) and by words of role.ts alone
+(read by `git diff`). So the ruled change of Smite moves that one ride; the cut holds it (cb8f8e73), and
+the lead's mail of 7:34 PM names the nine stored rides as made anew in t43's join. On the cut itself the
+replay is expected red (the old data set) and was not run again.
+
+### The whole run
+
+MEASURED, the whole run ALONE on the measured code `f4f5650f117c3d4c009bdef1e6322a55d2aa1708` (nothing
+beside it on the machine but reads of files; no test, no write of a tree): 9:20:08 PM to 9:59:14 PM MT,
+`nice -n 15 npm test`: plan-values --check and tsc --noEmit 0; vitest 1,124 files, 1,121 passed, 3 failed;
+17,759 tests, 17,655 passed, 5 failed, 6 expected fail, 78 skipped, 15 todo; 2,337.02 s. The 5 red are the
+cut's own, none of mine, and are green on main (below): `tests/ui/words-made.test.ts` (3, the stored rides
+la1-1-all-seed-0, la1-1-none-seed-0, la1-1-none-seed-3 in the window ipad), `tests/world/sheets/held.test.ts`
+(1), `tests/world/sheets/passed.test.ts` (1). `npm run build` 0, ended 9:59:28 PM MT.
+
+The whole run before it, on `281a62201355a11c76afb6cb07da63722ab7d76d` (the same src; f4f5650f moves the
+hunt's test file alone): 8:15:37 PM to 8:54:58 PM MT, alone, 1,124 files, 3 failed (the same three files),
+17,655 passed, 5 failed, 6 expected fail, 78 skipped, 15 todo, 2,353.64 s; build 0 at 8:55:13 PM MT. It
+crossed the lead's disk window of 8:42 to 8:43:40 PM MT and ended with the expected reds alone, so it stands
+by his word of 8:57 PM.
+
+THE MERGE OF MAIN lies above the measured code: `290742fa9890756e0102aae8f91db946f350641c` holds main
+`aad6367d97d430eb96b43568613295a3f8cc0951` (PROGRESS update 27; it holds the main the lead named,
+e72159e37b65f10ae78241cfa8d759b338da1fe3, T43 landed) by a merge, no rebase, no force. My rev touched no
+file of src since the whole run of f4f5650f: the merge brings main's own files alone (41 paths; of src:
+`src/contracts/world.ts`, `src/sim/contract/README.md`, `src/world/sheets/pack.ts`,
+`src/world/sheets/packs.json`). MEASURED on the merge, no whole run: tsc --noEmit 0 (10:00 PM MT); 9 files
+of 9, 80 tests of 80, 10:00:15 to 10:04:45 PM MT, 267.16 s: runner-gap-hunt (the share), warlord-la1,
+runner-lock, engine-math, no-clock, sound/owed, and the three files red on the cut (sheets/held,
+sheets/passed, ui/words-made), green here. `tests/sound/owed.json` by the sound's own tool
+(`SOUND_OWED_WRITE=1`): 4 of 4, the file unmoved (`git status` empty). THE PROBE (never committed): 7
+errors, 0 in `src/sim/boss` less `lords/`. `node tools/picks.mjs`: 1,953 picks in 406 files
+(`work/PICKS.md` put back, not committed). Free disk at the hand-in: 9.0 G of 25 G (`df -h`, 9:59 PM MT).
+
+### QUESTIONS, each with my pick
+
+1. THE LEAD'S OF 7:05 PM: does the Runner leaving at the map's wall, short of the ring's gate, read as an
+   escape? MY JUDGEMENT: no. It is gone at a wall of the map where no gap is drawn: the gap's own place
+   lies beyond that wall, by up to 2.251 L on my lattice (1,688 of 38,496 Courtyard locks, 4.4%; 48 of 400
+   real-loop locks at 50 seeds a level, 12%). It reads as a boss that vanishes into a wall. MY PICK, not
+   built: where the gate farthest from the knight lies beyond a map's wall, the OTHER gate unbars; MEASURED:
+   at all 1,688 the other gate is open (both gates shut at 0). A PICK on ENEMIES-bosses.md l.542 ("the gate
+   farthest from the knight unbars"), which names no gate beyond a wall. Its cost: the Runner then rides
+   toward the knight's side. The same would serve the Bridge's 77 (both gates shut at 0). Nothing is built
+   before the lead's word.
+2. A START IN A ROOM (above): my pick is to leave it and build nothing; if the lead wants it shut, the
+   lock is the boss agent's (a third count beside the pocket and the shut gate), and the word he would ask
+   is mine to give.
+
+### Still NOT DONE
+
+- The real-frame case of a tick (`tests/sim/boss/tick-no-hit.test.ts`, it.todo).
+- Whether a test of mine reads the boss agent's order on the killing tick (82600c95): UNKNOWN, not read.
+- O895; SIGNS A's A2 and A3 (O857); the pipeline's optional asks of 5:48 PM MT.
+
+## AFTER THE SECOND SHA: taken; the list for the data's check (Dec 4, 2026, 4:00 PM MT)
+
+No line of src or tests moves in this commit: the report alone.
+
+- The lead, 3:53 PM MT: `514490eae011cdcd03edb4c56e9ecd4b98998f99` is TAKEN for the round after, in the
+  place of 8bc59882. Q1 YES (the Skylord out of the view says 'out'). Q2 YES (the Marksman's unseen leap
+  says no pose). The three new picks stand. STATED by the lead: the pipeline's DV42 (`bd54999a`) lays the
+  bounds on the five shares.
+- By his word I mailed the pipeline's builder (clock read 4:00:15 PM MT before it; the mail's own
+  first line says 4:01, written ahead of the clock) the counts read as a loop's bound and the
+  divisors, one line each with its bound (by reading on 514490ea; none run at a bad value): the kit cards'
+  counts M1, M2, M3, R1, R2, W1 Tell, S3 Strike, Bo1 (whole, at least 1, finite); boss_helper_cap of each
+  role; the Runner cards' `.spill.pouches`, `.spill.coins` and every coins setting handed to its spill
+  (whole, at least 0, finite); `pouch`, `coin` above 0; speed_run, knight_ride_speed_L_s,
+  skylord.swoop.pace_L_per_s, R3's long_L, the Skylord cards' `.roll_len_L` (above 0, finite); every `_s`
+  read through ctx.ticks (at least 0, finite).
+- CORRECTION to the section below (THE ORDER OF 2:02 PM): `/ kit.helperCap` (bombardier.ts l.450) and
+  `/ kit.call.marks` (warlord.ts l.556) at 0 are NOT a fault: each stands inside a loop that runs no turn at
+  a count of 0, so nothing is divided. W1 Strike count (the guards) and Bo3 Tell count are safe at any value
+  (held under the cap; a slice of four). Two divisors that section did not name: `runner.ts` l.775
+  (R3's long_L) and `warlord.ts` l.846 (the Muster's pace, speed_run by the ride speed).
+- The weapons' builder, 3:59 PM MT (STATED): agent/weapons is `a56a07172d90f33886f0141fa74a9a9b7f28e912`
+  (8de7f819 + trial/t41 19c2c122 + one new test file); its one red is my l.172, which my sha moves.
+- The boss's builder, 3:46 PM MT (STATED): his union 9f79bf0c holds dd02a81e (Role.shut); no line of his
+  frame's files writes `Enemy.pose` on a body (the lords' files he did not read).
 
 ## THE SECOND SHA: the weapons' mend, the body's pose, the shares held, Role.shut (Dec 4, 2026, 3:44 PM MT)
 

@@ -678,6 +678,21 @@ export interface Enemy {
   /** E5 (ENEMIES-behaviours.md l.417): the War Banner's rally stands on this body until this tick, for the scene's pennant. The rule itself stays in the enemies' own bag. Absent = none. */
   rallyUntil?: Tick;
   /**
+   * R130 (ENEMIES-behaviours.md l.428, the elite War Banner's Marching Rally: "At 1.50 s after release, one
+   * harmless bone pulse restores the next-Graze boost on each live link that has used it; any unused boost
+   * remains one"; the lead's order of Dec 4, 2026, 9:58 PM MT): the tick on which a rally's refresh last
+   * passed over this linked body, for the scene's and the effects painter's pulse. Written by the body's
+   * owner alone (the enemies' rules, the Banner's hand), on the tick of the refresh, on each live body
+   * linked to that Banner; deleted where rallyUntil is deleted (the link's end, the Banner's death). The
+   * rule itself (which boost was used, which is one again) stays in the enemies' own bag: a reader shows
+   * its pulse from this tick for a length of its own and reads nothing else of it. Absent = no refresh
+   * has passed over this link. No event and no call go with it.
+   * PICK (ENEMIES-behaviours.md l.428 and l.430: the plan names "a single neutral refresh pulse on the
+   * shared aura layer" and does not say whether a link whose boost was not used shows it): the tick is
+   * written on EVERY live link of the Banner, used or not, for the pulse is one and the aura is shared.
+   */
+  rallyRefreshedAt?: Tick;
+  /**
    * E7 (b) (ENEMIES-bosses.md l.485; ENEMIES-lords.md l.41): damage this body takes from a weapon's hit is
    * multiplied by this; absent = 1. A boss or a lord writes it on its helpers; enemies.damage reads it.
    */
@@ -1189,8 +1204,11 @@ export interface FieldGate {
  * the field on a walled map (ENEMIES-behaviours.md l.25, "Walled Courtyard and Bridge have solid boundary
  * walls"), and it stops more than a prop does: SOLID_STOPS of solids.ts. What the field owes of a wall:
  *  - one or more for each edge of state.field.bounds that is not null, in state.field.solids and by
- *    solidsOf, field.solidsNear, freePlace and freePlaceAlong as any solid; none for an open way (the Bridge
- *    along its length) and none on an Open Field, whose states hash as before;
+ *    solidsOf and field.solidsNear as any solid; none for an open way (the Bridge along its length) and
+ *    none on an Open Field, whose states hash as before. The two placers do NOT read it as any solid (the
+ *    words of modules.ts, FieldModule, and the lead's order of Dec 4, 2026, 9:45 PM MT): freePlace does
+ *    not read a map's wall for its pad, and freePlaceAlong reads "NO wall, a map's or a ring's: its caller
+ *    holds the place to those", a map's gate with its walls;
  *  - its shape is a capsule whose flat inner face lies exactly ON the bound's line, never inside it (the
  *    boss's ring search holds on that alone), with its spine to the edge's ends or past them, so that the
  *    edge is covered whole (the flat face runs as far as the spine; a round end lies behind the line); the

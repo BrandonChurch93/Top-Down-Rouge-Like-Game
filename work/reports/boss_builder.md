@@ -1,5 +1,457 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 54 OVER THE LANDED MAIN f66c178e (T44), a merge and no code (Dec 4, 2026, 11:59 PM MT)
+
+ebed393f8506b0f1d41f809b1f5ba308ca4cd38e = d85666ab merged with main f66c178e (no conflict). MEASURED, `git
+diff --stat origin/main HEAD`: nine files, all mine or by leave: src/sim/boss/beats.ts, src/sim/boss/index.ts,
+five test files of tests/sim/boss, tests/sound/owed.json (9 lines removed, none added), this report.
+src/data/MANIFEST.json not moved against main (`git diff --quiet`, exit 0).
+MEASURED on ebed393f, alone, niced, 11:50:53 to 11:58:06 PM MST (/tmp/g80.log): `node tools/plan-values.mjs
+--check` exit 0; `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/boss tests/sound`: 229 files passed, 0
+failed; 3,987 tests passed, 0 failed, 0 expected fail, 10 skipped, 10 todo; 419.82 s. NOT RUN on ebed393f:
+the whole npm test, the build, the flag's lattice (run on T44's union a3d67a98, below; main's tree is the
+trial's later head 3934a37d, STATED by the lead, not compared by me).
+
+ASKED OF ME AND NOT BUILT:
+- J2 (11:52 PM): one call in index.ts runLoop, `role.entry?.(state, ctx, fight, boss)`, on every tick of a
+  role's entry (agreed by the lead at 11:50 PM, STATED by J2). Role is J2's (role.ts) and has no such word on
+  main: I build the call, red first, on J2's rev once its sha is named. Not for T45.
+- The sample mapper (11:59 PM): what its rules expect of a giant's asking of the R89 seam (agent/
+  land-rules-giants 16548ad2). The lead's word of 10:49 PM stands: "build nothing of it" until the owner is
+  named. READ, not built (STATED): the three moments fit the frame's loop as it stands: `tries` is where an
+  inherited Cut-in or Ram is ready (landRuleStart), `startTell` takes the aim and lays the tell on the same
+  tick (landRuleAim), and the carry is a question at the head of a giant's tick between cards.
+
+## THE FLAG'S WHOLE LATTICE ON T44'S UNION, on the lead's word of 10:50 PM MT (Dec 4, 2026): GREEN, no code moved
+
+ON origin/trial/t44 a3d67a98d0ffb900ca3f5f7a03e3a21cde15fcfd (checked out detached in my one tree; no file
+moved, nothing committed there), ALONE, niced, 10:50:42 PM to 11:04:42 PM MST by the run's own two `date`
+lines (/tmp/g79.log): `STILL_KNIGHT=all nice -n 15 npx vitest run tests/sim/boss/still-knight-giants.test.ts
+tests/sim/boss/still-knight-lands.test.ts tests/sim/boss/still-knight.test.ts -t "BUILD-55, point 3"`.
+MEASURED: exit 0. Test Files 3 passed (3). Tests 52 passed, 0 failed, 22 skipped (the roles' part of
+still-knight.test.ts, left out by the name) (74). Duration 837.91 s. Free disk 7.6G of 25G before and after.
+- 47 fights read (counted off the run's printed lines). Tells without their counted way out: 0 in all 47.
+- Places with a loop in which nothing was told: 0 in 44 fights; LA8.3 and LA8.6 74 each, LA8.9 2: land 8's
+  known finding, the same counts as on 3ac379a0 and 770c1f1a (ruled then: "it stands as built"). The longest
+  time between two attacks 10.05 s (LA8.9), as before.
+- The lattices are whole, by their sizes: 14 fights of 1,345 places (a Courtyard), 24 of 169 (a giant's
+  field), 9 Bridges of 293 to 299 places.
+- NO RED: so no place and no owner to name, and nothing that blocks T44's landing: on this lattice no knight
+  who stands still is left unattacked outside land 8's ruled finding, and no tell lacks its way out.
+- THE HOURS: 14 minutes of machine (the run), against 1,866 s on 770c1f1a and 1,974 s on 3ac379a0: why it is
+  quicker now is UNKNOWN (the places and tests are the same count; the machine's other load is not mine to read).
+
+## J 54, HANDED IN FOR T45 (Dec 4, 2026, 10:41 PM MT): the whole run alone, the rider who only rides away INSIDE THE GIANT'S RING on the real loop (O1318), one line on the Giant Gloam Hound (O1301)
+
+agent/boss-39. THE CODE AND ITS WHOLE RUN: 0426f4eab8705f747f58e2883209542762965a62. Above it: c55cb50f, the
+merge of main aad6367d (MEASURED, `git diff --stat 0426f4ea c55cb50f -- src tests tools package.json
+package-lock.json vite.config.ts tsconfig.json config`: nothing; it brings kit/CLOCK.json, kit/PROGRESS.md,
+kit/REQUESTS.md and five files of work/lead/, words alone); then one new test file,
+tests/sim/boss/giant-heavy-level.test.ts (a READING, below); then this report. src/data/MANIFEST.json not
+moved (MEASURED: `git diff --quiet e72159e3 HEAD -- src/data/MANIFEST.json`, exit 0).
+
+WHAT J 54 HOLDS is the section that follows J 53's below ("J 54, THE CODE AS WRITTEN AT 9:12 PM MT"): the counts
+of O747 and O702, B429 sent through `sayChain` of beats.ts, tests/sound/owed.json lowered by the sound's tool
+(MEASURED again against main e72159e3: `git diff --numstat e72159e3 HEAD -- tests/sound/owed.json`: 0 added,
+9 removed). Since then: the merge of main e72159e3 (02111a90), the merge of J 53 523ba0f5 (0426f4ea; it
+brings B ALONG 1's two files of src/sim/field/, the field's, and my test's it.fails turned plain).
+
+THE WHOLE RUN, ALONE, niced, of 0426f4ea (started 9:58:39 PM MST, ended 10:37:39 PM MST by the run's own two
+`date` lines; /tmp/g76.log; nothing else ran in the tree beside it):
+- MEASURED `npm test`: exit 0. Test Files 1129 passed (1129). Tests 17704 passed, 6 expected fail, 78
+  skipped, 15 todo (17803). 0 failed. Duration 2311.47 s.
+- MEASURED `npx tsc --noEmit`: exit 0. MEASURED `npm run build`: exit 0.
+- MEASURED `node tools/picks.mjs --check`: exit 1, "work/PICKS.md is not what a fresh writing gives (1953
+  picks in 406 files)": the one new PICK of mine (B429's tick, src/sim/boss/index.ts l.2790); work/PICKS.md
+  is not mine to write.
+- MEASURED free disk (`df -h /`, before and after the run): 7.8G of 25G.
+A whole run of 02111a90 was started at 9:30 PM and STOPPED UNFINISHED by me at 9:49 PM on the lead's order
+of 9:45 PM (/tmp/g74.log): it measures nothing.
+ABOVE THE WHOLE RUN (the new test file and the words of main), MEASURED on the tree with both: `npx tsc
+--noEmit` exit 0; `npx vitest run tests/sim/boss/giant-heavy-level.test.ts`: 1 file, 1 passed, 0 failed,
+5.68 s (/tmp/g78.log). No whole run of the head itself: STATED, not hidden.
+
+O1318, THE RIDER WHO ONLY RIDES AWAY, INSIDE THE GIANT'S RING AS A LEVEL LAYS IT (the lead, 10:00 PM MT).
+tests/sim/boss/giant-heavy-level.test.ts, new, a READING: no count is typed, the lines are printed; held is
+only that each fight is reached, that the giant plays its loop and that no loop's last place is counted
+twice. THE REAL LOOP with every real module (createSim, buildModules), seed 1, each level of the data that
+holds a giant made of the Heavy, from one tick before the fight's mark: the level's own field, the ring
+where the frame lays it, the knight ridden by the rider module at his own speed and held by the ring's wall.
+The steer is giant-heavy.test.ts's `kites`, mark for mark; the count is read off bossOwn tick by tick.
+LAND 1 HAS NO GIANT HEAVY (the data: LA1.4's giant is made of the Charger): the four levels that have one
+are read instead. MEASURED (300 s each, the span of addendum 011's rule 6 and addendum 005's rule 7; none ended sooner: see below):
+
+| level, body | loops | Shoves | Slams | places passed | hits on the knight | far slot open, ticks | nearest in the slot, L | median in the slot, L |
+|---|---|---|---|---|---|---|---|---|
+| LA2.4 Giant Barkskin Treant | 28 | 15 | 15 | 14 | 1 | 2352 | 4.114 | 4.542 |
+| LA3.4 Giant Mire Troll | 29 | 16 | 15 | 14 | 1 | 2352 | 4.120 | 4.563 |
+| LA4.4 Giant Sandstone Golem | 29 | 15 | 14 | 15 | 0 | 2520 | 4.165 | 4.594 |
+| LA7.4 Giant Blackthorn Knight | 29 | 15 | 15 | 15 | 0 | 2520 | 4.175 | 4.656 |
+
+In all four: the ring 6.000 L, the Slam's When within 4 L (both read from the run, not typed); 0 Shoves in
+the Slam's place, 0 rests there; 0 ticks of the far slot with the When held and nothing started.
+BESIDE IT, the fixture's reading (giant-heavy.test.ts, "READING G4 kiter 300 s", MEASURED earlier today and
+in the whole run): 28 loops, 15 Shoves, 14 Slams, 15 places passed, 0 hits.
+WHAT IT SAYS: THE RING DOES NOT HOLD HIM NEAR ENOUGH. A rider who circles the ring's wall keeps the giant,
+at its Slow gait, just outside the Slam's When for the whole of the far slot (4.11 to 4.18 L at the nearest
+against 4 L), and every second loop passes the Slam's place, in the level as in the fixture. The far slot
+matters in the game as played against this rider; the lever is the lead's and Brandon's, nothing is built.
+WHAT IT DOES NOT SAY: (1) "the fight's own length": no level's fight ended inside 300 s, because the knight
+here is the first ride's with no level taken, kept alive by the test; his weapons took 0.5 to 2.4 hundredths
+of the giant's health in 300 s (health left 0.988, 0.976, 0.994, 0.995 of the whole). A played knight of
+that minute is stronger and his fight shorter: how long is UNKNOWN, not measured. (2) One seed (1), one
+steer; a rider who also turns in to strike is not this reading.
+
+O1301, THE GIANT GLOAM HOUND AND THE START OF THE LAND'S RULE, ONE LINE, READ NOT BUILT (STATED; `git grep`,
+nothing run): NO. The body, its Giant Cut-in and its Pounce Chain are played by the frame
+(src/sim/boss/index.ts: a giant of the Pack Flanker takes 'cutin' and 'pounce'), and no line of
+src/sim/boss/ calls the contract's seam for it (R89: landRuleAim, landRuleStart, landRuleCarry,
+landRuleEnded of EnemiesModule, src/sim/contract/modules.ts); nor does any module under src/sim answer the
+seam: outside the contract's folder the four words stand only in tests/sim/contract/land-rule-seam.test.ts.
+(`Host.ruleStart` is the enemies' own frame's word and cannot be asked by a boss's body; the seam is its
+way.) To build it is two halves: the enemies' answer and the frame's four calls; no round is named.
+
+THE RULE FILES' MOVE, as told to A at 10:41 PM MT: beats.ts's `sayChain` sends one event (`bossBeat`, B429)
+and sets nothing (STATED, read: its body is one call of sayMoment, which emits); the hash covers the state
+but `log` (STATED: src/sim/contract/README.md), so no hashed thing moves. `npm run replay` was NOT RUN by me
+on this rev: UNKNOWN by measure; the whole run's 1129 files passed.
+
+PICKS: 1 (src/sim/boss/index.ts l.2790, B429's tick: said where a lunge or a charge begins its strike).
+NOT DONE: O1300 (the cut at one made angle; waits for the Quake as a holed shape; no round named). The
+flag's whole lattice (only on the lead's word). The 4 giants' bossBeat lines (B247, B613, B347, B611: they
+wait, the lead 8:58 PM). The 46 lines of a role, the Ember Wyrm's call of `sayChain` among them, are J2's. O1301's
+build (above). No whole run of the head above 0426f4ea.
+
+## J 53, TAKEN FOR T44 (handed in Dec 4, 2026, 9:57 PM MT; the lead took it at 10:00 PM MT)
+
+agent/boss-40 = 523ba0f5e6886d417090509205e52f959f4b7f91: the merge (49d5e0d6) of J 52 89a247f6 with the
+field's B ALONG 1 8b81c94a, and one commit: the `it.fails` of tests/sim/boss/escape-gems-ride.test.ts turned
+plain, nothing else. NO whole run of my own (the lead's order of 9:45 PM).
+- MEASURED `ESCAPE_RIDE=all npx vitest run tests/sim/boss/escape-gems-ride.test.ts`: 6 passed, 160.34 s; 180
+  escapes, 0 gems early (/tmp/j53_escape.log).
+- MEASURED `npx vitest run tests/sim/boss`: 210 files, 3,829 passed, 0 failed, 0 expected fail, 10 skipped,
+  10 todo; `npx tsc --noEmit` exit 0 (/tmp/g75.log).
+- O679, the tests that hold the condition: tests/sim/boss/breaker-la8.test.ts (the ring of light; a body, a
+  helper; the pillar; the Titan; the knight neither stops nor breaks it).
+- O435, the two measures of rule 6 of addendum 011: with the mend alone (Dec 3, f86b0e45) 29 loops, 30
+  Shoves, 29 Slams, 0 places passed; since the giants' gait (J 43, O1071) MEASURED Dec 4 by
+  giant-heavy.test.ts: 28 loops, 15 Shoves, 14 Slams, 15 passed, 0 hits; the far slot 168 ticks, 2.8 s.
+  RULED by the lead at 10:00 PM MT: the row stays closed, nothing is built on it.
+
+## J 54, THE CODE AS WRITTEN AT 9:12 PM MT (then headed "J 53, NOT HANDED IN YET"; the lead named it J 54 at 10:00 PM MT): the two counts of the lead's order of 8:31 PM MT (O747, O702), one sender of mine (B429, a PICK) through one call of beats.ts, the sound's owed list lowered by its tool on the lead's leave
+
+agent/boss-39. THE HEAD OF THE CODE IS 71188d90f0669486f7e2b17cd1603b840380db39; this report alone lies above
+it. Built on the cut af162fd8 (through ed2e5990, J 52). NO WHOLE RUN YET: the lead's order is "one sha over
+the landed main of t43 once I name it", and it is not named. src/data/MANIFEST.json not moved (MEASURED: `git
+diff --quiet af162fd8 HEAD -- src/data/MANIFEST.json`, exit 0). Files outside tests/sim/boss moved against the
+cut (MEASURED: `git diff --name-status af162fd8 HEAD -- src tests/sound`): src/sim/boss/beats.ts (one call
+more, `sayChain`), src/sim/boss/index.ts (one line of code and its comment: an event more is sent,
+`bossBeat`; no state of the rules moves), tests/sound/owed.json (below).
+
+THE BLOCKER OF 8:57 PM IS LIFTED BY THE LEAD'S RULINGS OF 8:58 PM MT:
+(a) tests/sound/owed.json, LOWERED BY ME ON THE LEAD'S LEAVE ("you have my leave for this one write outside
+    your folders"), in 71188d90, by the sound's own tool alone (`SOUND_OWED_WRITE=1 npx vitest run
+    tests/sound/owed.test.ts`). MEASURED, the file's diff (`git diff --numstat`: 0 added, 9 removed): the
+    three entries "LA1 Siege-Breaker Ogre", "LA1 Giant Gargoyle Hound" and "LA6 Giant Iron Juggernaut", each
+    its one line "B429 bossBeat <body>|B429", gone; nothing added, nothing else moved; the same diff the tool
+    gave at 8:47 PM (`diff` against /tmp/j53_owed_fall.diff: none). The Ember Wyrm's B429 stays in the file
+    (l.68). The rev that built the sender (3b1b1974) is one commit below and is red alone by those three
+    lines: it was pushed before the ruling and is not rewritten; 71188d90 is green.
+(b) The 46 lines of a role are J2's (ordered of J2 by the lead); the 4 of a giant wait.
+(c) BUILT: `sayChain(ctx, body)`, exported by src/sim/boss/beats.ts (l.164), names B429 at its one place; the
+    frame calls it (index.ts l.2796); J2's skylord-la6.ts is to call it for the Ember Wyrm. J2 told the
+    call's name at 9:05 PM. RED FIRST 1477926a (beats.test.ts: 2 failed, 26 passed: "expected 'undefined' to
+    be 'function'", and "index.ts types B429, keyed to Ember Wyrm too, a Skylord's"). The reading of
+    beats.test.ts now reads beats.ts too: a word typed in a call beats.ts exports is typed there, the files
+    that call it are the ones that say it, a moment is still typed at one place, and a file that types a
+    moment keyed to a body of another file's is red. MUTANTS, 12 of 12 red (/tmp/mut57.py, /tmp/mut57.log;
+    both files put back): the seven of mut56 on the frame's line; the frame types the word again; the call
+    says nothing; names another moment; says it for every body; says it twice.
+
+What it holds, a thing a line:
+
+- 5aead36f, tests/sim/boss/runner-lock-sweep.test.ts: THE ONE LINE OWED of 8:31 PM, pinned. The sweep counts,
+  kind by kind, the places where NO gate stays open, and holds that there is none in any shape, lattice or
+  hunt. MEASURED (`RUNNER_LOCK=all`, 1 passed, 52.04 s, /tmp/j53_both_pin_all.log): 0 among the Bridge
+  lattice's 155 gates left shut and its 18 with nothing given up, 0 among the Courtyard's 1,688, 0 among the
+  hunt's 16. Mailed 8:33 PM.
+- ba3d58c0, tests/sim/boss/plain-kit-count.test.ts (new): O747, THE PLAIN-KIT COUNT AS A KEPT TEST, no count
+  typed. Two readings. THE TABLE: every fight of the data's levels by kind, and for each fight of a role
+  whether roles.ts hands that role a signature of the fight's land (the five makers and breakerSigns are
+  wrapped and keep what they are called with). THE PLAY: the data's first fight of each role in each land,
+  20 s of it on the real loop with every real module, each seam of each handed signature counting its calls.
+  MEASURED ON THE CUT'S CODE (`npx vitest run tests/sim/boss/plain-kit-count.test.ts`: 1 file, 2 passed,
+  9.21 s; the file moves nothing of src/):
+  224 fights = 8 of a lord, 24 of a giant (no signature, LR74, ENEMIES-bosses.md l.612), 192 of a role
+  (Bombardier 32, Breaker 40, Marksman 32, Runner 24, Skylord 32, Warlord 32). With a signature of its land
+  handed: 192. THE PLAIN KIT AND NO SIGNATURE: 0 fights, so no name. 48 signatures handed (6 roles, 8 lands),
+  none with no seam, none for a land or role the data has no fight of. THE PLAY: 48 of 48 fights reached; 0
+  with no call of its own signature; 0 calling another land's or role's.
+  WHAT THE PLAY DOES NOT SAY: that a signature's play is whole. In its 20 s with a rider who keeps away, two
+  fights call `begin` and no other seam: LA4.2 Gold-Thief on a Sand Strider ("Sand-Plunge Collapse", 1 of
+  its 4 seams) and LA5.3 Draugr Sled-Robber ("Cut Loose", 1 of 5). Their own tests are J2's and are not read
+  by this count. The line of each of the 48, with its seams and their calls, is printed by the test.
+  MUTANTS, 3 of 3 red by the name of the fights (/tmp/mut55.py, roles.ts put back after each): the Breaker of
+  land 3 taken out of breakerSigns: 5 fights named; the Runner of land 4 out: 3; the Bombardier of land 1
+  out: 4.
+- bc48e97f (red first) and 3b1b1974, O702, THE COUNT OF bossBeat LINES WITH NO SENDER, BY LAND
+  (tests/sim/boss/beats.test.ts, the reading of "each cue named at one place", mended in two ways: it reads a
+  moment named by a file's own word, `const SNIFF = 'B033'`, which it did not, and so counted 16 sent moments
+  as owed; and a family's cue named in one file counts as sent only for the bodies that file plays).
+  MEASURED ON THE CUT'S CODE (bc48e97f, which moves no file of src/): 143 lines of the middle bosses (128
+  moments), 90 with a sender, 53 WITH NONE: land 1 10, land 2 2, land 3 7, land 4 7, land 5 3, land 6 2,
+  land 7 10, land 8 6, every body 6.
+  MEASURED ON 3b1b1974 (with B429): 93 with a sender, 50 WITH NONE: land 1 8, land 2 2, land 3 7, land 4 7,
+  land 5 3, land 6 1, land 7 10, land 8 6, every body 6. By name:
+  LA1: Powder-Badger B437; Fox Plunder-Rider B428; Battlement Gargoyle B043 B045 B543 B544; Skull-Banner
+  Warchief B051 B052. LA2: Briar Huntmistress B428; Hollowmoon Owl B642. LA3: Marsh-Gas Ferryman B132 B136
+  B437; Toadback Smuggler B150 B153 B559; Drowned Bell-Captain B148. LA4: Jackal Sun-Archer B428; Gold-Thief
+  B196 B201 B428 B660; Great Roc B179 B182. LA5: Draugr Sled-Robber B428; Mammoth Bull B233; Giant Glacial
+  Ram B247. LA6: Ember Wyrm B429. LA7: Spore Duchess B437; Lantern Courtier B428; Hob Horse-Thief B428;
+  Death's-Head Moth B319; Hollow Herald B320 B321 B324; Giant Blackthorn Knight B613; Giant Gloam Hound B347
+  B611. LA8: Smoke-Chain Bearer B668 B669; Arbiter of Rays B368; Treasury Chariot B428; Seraph of the Long
+  Watch B391 B437. Every body: lastSeconds (B007), sprint (B008), B010, coins (B430), gate (B439, U004).
+  WHOSE, by the file that plays the body: 46 are a role's (40 of a land and the 6 of every body: the Runner's
+  four of V4 and the Bombardier's re-supply), in files that are J2's; 4 are a giant's and wait as before:
+  B247 (the Glacial Ram's "every step of the trot": a step of the picture, no tick of the rules), B613
+  (UNKNOWN, the manager's), B347 and B611 (the enemies' glamour).
+  HOW THIS DIFFERS FROM THE SOUND'S LIST (tests/sound/owed.json on the cut: 59 lines, 56 of them bossBeat):
+  its 56 are my 53 and three more that HAVE a sender and that no ride of the sound's reaches: B172 (LA4
+  Jackal Sun-Archer), B261 and B590 (LA6 Ember Wyrm). Its other 3 are attackBeat lines.
+- 3b1b1974, src/sim/boss/index.ts: LAND 1'S, WHAT IS MINE OF IT: B429, the loose chain worn on a body (the
+  family chain_body; SOUND.md l.1947: the Ogre, the Gargoyle Hound, the Iron Juggernaut, and the Ember Wyrm).
+  RED FIRST bc48e97f (moments.test.ts: 1 failed, "Breaker of land 1: expected [] to deeply equal [{ moment:
+  'B429', tick: 318 }, ...]"). It is said on the tick a run of the frame's body begins, once a run: a Charge,
+  each run of a Twin Charge, a Cut-in, each lunge of a Pounce Chain, a Ram, a Wall Breaker; for the bodies the
+  data keys it to and no other. THIS TAKES BACK MY WORD OF J 40 that B429 is "the scene's step": the sound
+  hears the rules' events, a run's start and the app's (src/sound/triggers.ts) and nothing of the scene's, so
+  a cue keyed to bossBeat sounds only if the boss sends it.
+  The Ember Wyrm's B429 is NOT sent: it is a Skylord, its kit is played by J2's file, which calls
+  `sayChain` of beats.ts for it (ruling (c) above; 71188d90). NOT DONE, J2's.
+  MUTANTS, 7 of 7 red (/tmp/mut56.py; index.ts put back): the line out; charges only; no Twin Charge; lunges
+  only; every strike; twice a run; no Ram or Wall Breaker.
+- LAND 1'S OTHER 8 AND EVERY BODY'S 6: NOT BUILT, not mine by rule 4. Each happens inside a role's kit or
+  signature, in a file of J2's: B428 the caltrops "thrown and land" (runner.ts, R1), B437 the keg's whistle
+  "between the throw or drop and the landing" (bombardier.ts, Bo1), B043 and B543 and B544 (skylord.ts and
+  skylord-la1.ts: Stone on Stone's crash, the block's fall, the rest after the Block Drop), B045 (the Dread
+  Gargoyle's wing loop, the whole fight), B051 and B052 (warlord-la1.ts, Strike the Standard).
+
+MEASURED on 71188d90, alone, niced, 9:05 to 9:12 PM (/tmp/g73.log): `npx vitest run tests/sim/boss`: 211 files,
+211 passed; 3,832 tests passed, 0 failed, 1 expected fail, 10 skipped, 10 todo; 273.63 s. `npx vitest run
+tests/sound`: 14 files, 14 passed; 118 tests passed, 0 failed; 116.09 s; it prints "56 lines in 46 cues of 28
+of 72 middle bosses and 6 keyed to every body are asked for by nothing ... By trigger: bossBeat 53,
+attackBeat 3". tests/sim/integration/contract3-events.test.ts and tests/sim/contract/contract3.test.ts: 2
+files, 42 passed. `npx tsc --noEmit` exit 0.
+(Before the lowering, on 3b1b1974, 8:49 to 8:56 PM, /tmp/g71.log and /tmp/g72.log: the boss folder 3,831
+passed; the sound's folder and the two contract files 16 files, 1 failed, owed.test.ts by the three lines.)
+NOT MEASURED: `npm test` whole, `npm run build` (the whole run waits on the named main).
+`node tools/picks.mjs --check`: exit 1, "1953 picks in 406 files" (it was 1,952 on J 52: my one new PICK;
+work/PICKS.md is not mine to write).
+
+J2'S 20 BRIDGE LOCKS, READ AGAIN BY MY SWEEP (J2's mail of 9:22 PM MT by its clock: 20 Bridge places of seed 1
+where a gate is shut by a solid that stands and the ring lies whole inside the walls, measured by its
+runner-gap-hunt.test.ts on agent/boss-2 f4f5650f). All 20 lie on my sweep's own lattice. MEASURED on 71188d90
+(a scratch copy of runner-lock-sweep.test.ts that prints each such place, `RUNNER_LOCK=all`, 1 passed, 47.85 s,
+/tmp/j53_j2places.log; the copy is in no commit): 20 OF 20 READ THE SAME by both hands: the ring's middle and
+its slide to three places, the gate shut, the one solid's id, the other gate open; a pocket at 19 and none at
+LA6.5 (38, 6.86). By my kinds: 12 where rule 5 has given the keep-inside up, 8 where it has given nothing up.
+My finer lattice holds 45 such places (27 and 18, the Bridge's line of the sweep: 155 gates left shut, 110
+where rule 5 has given way); none of the 45, and none of the 155, with both gates shut. Nothing of my files
+moves for it: the kept test already prints these and holds no count of them (the pin's "NOT HELD, printed").
+J2's (a) and (b) (runnerLeaves reckoned from the ring's middle; rideToward's stride) are on its branch and
+NOT MEASURED by me on mine: they reach my lock tests when its sha lands.
+
+PICKS (1 new): src/sim/boss/index.ts l.2790: the cue B429's words, "the body coils, steps or flies"
+(game-plan/sound/cues.tsv l.741), name three things a body does and no tick. Of the three the kit's rules
+hold a tick of this frame for one, "flies": the run of a strike ("a charging run with the club levelled and
+chains flying back", boss-cards/LA1-borderland-keep.md l.31). A step and a coil are poses of the picture
+(l.22, "the chains (sway with each step)"). To undo: take the line out, or say it at a tell's first tick too.
+
+NOT DONE: the whole run and the hand-in (the main is not named); the Ember Wyrm's B429 (J2's call of
+`sayChain`); the 46 lines of a role (J2's, ordered by the lead) and the 4 of a giant that wait (B247, B613,
+B347, B611); `it.fails` of escape-gems-ride.test.ts stays until the field's mend lands; O1062's new row waits
+for the Quake as a holed shape; the flag's lattice only on the lead's word. O747's open line: that a
+signature's play is whole is not said by the count (LA4.2 Gold-Thief, LA5.3 Draugr Sled-Robber).
+
+QUESTIONS: none open; (a), (b), (c) of 8:57 PM ruled by the lead at 8:58 PM MT, as above.
+
+## J 52: three measures in my test files alone: the pin of the rulings on a gate left shut, made again on the hunt's places and worded as measured; O1153 (the way-out check for a fight whose body is gone); O1061's rest (a Runner's gems on a level's real field in a played escape); ONE FINDING, the field's (Dec 4, 2026, 8:30 PM MT)
+
+agent/boss-39. THE HEAD OF THE CODE IS 5a6dc3ce04be6f0bdf2b37495a7747c36859dbac; this report alone lies above
+it. THE WHOLE RUN ALONE IS OF ed2e5990d46f6077a5c2e33fb782d5767356e91a; above it lie two commits of ONE TEST
+FILE, tests/sim/boss/runner-lock-sweep.test.ts (f6458749 red first, 5a6dc3ce the pin worded as measured), by
+the lead's order of 8:00 PM MT, which came while that run was under way ("No whole run asked for this
+alone; it rides J 52's"): they are measured by that file at both sizes, by the boss folder and by tsc, and
+by no whole run. ed2e5990 is BUILT ON THE CUT, as the lead's mail of 7:34 PM MT has it: a merge with the trailer of
+origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017 (which holds main d45fe8dc and J 51 2f0247b3) above
+my 419f14e5. AGAINST THE CUT THE TREE MOVES THREE TEST FILES OF MINE AND THIS REPORT, nothing else (MEASURED:
+`git diff --name-only af162fd8 5a6dc3ce`: tests/sim/boss/escape-gems-ride.test.ts, field-walls.test.ts,
+runner-lock-sweep.test.ts). NO FILE OF src/ MOVED BY ME. No rule moves; nothing goes to A.
+src/data/MANIFEST.json not moved by me (it is the cut's own, MEASURED by git diff --quiet against the cut).
+A whole run begun at 7:21 PM on 419f14e5 (t42's head) was STOPPED UNFINISHED by me at 7:35 PM on that mail,
+with no failed file shown in what it had printed; it measures nothing. Every figure below was run anew on
+ed2e5990 after the merge and is the same as on 419f14e5.
+
+A CORRECTION OF MY OWN (mailed 6:56 PM MT): my line of 6:54 PM named O435 as next; O435 is built (J ADDENDUM
+010, mended by addendum 011) and waits on the lead's word. And of the lead's 6:52 PM line, taken by him at
+6:56 PM: the kept sweep printed its counts and pinned none of them; 344fabcf pins what the ruling rests on.
+
+What it holds, a thing a line:
+
+- THE PIN, FIRST FORM (344fabcf, tests/sim/boss/runner-lock-sweep.test.ts): on the Open Field a free spot is
+  found at every place of the sweep (NO SPOT 0); on the Walled Courtyard a gate is left shut at some place,
+  and at every such place by the map's wall alone. MEASURED on the cut: `RUNNER_LOCK=all` 1 passed, 43.56 s,
+  its three lines of counts the same as J 51's. TRUE OF THE LATTICE OF SEED 1 AND NOT A LAW: see the next.
+- THE PIN MADE AGAIN ON THE HUNT'S PLACES AND WORDED AS MEASURED (f6458749 red, 5a6dc3ce): below.
+- O1153 (6b9fb06e, tests/sim/boss/field-walls.test.ts, 2 tests): WHAT I FOUND FIRST: the frame plays no
+  tick of a fight whose body is gone (`play` returns before the loop), so no fight of the game reaches the
+  way-out check with its body gone; the arm is reached through the frame's hand to a role alone
+  (FRAME.wayOut). Test 1 holds that: the same Breaker's fight in a Courtyard's corner, with its body it
+  tells on a check that found a way; with its body gone from the lock, in twice those ticks, nothing is
+  laid and no check is run. Test 2 reaches the arm: FRAME.wayOut asked for that fight with its body gone,
+  the knight's edge on the map's wall and no mark near: with the field's walls the place counted lies
+  2.575 L inside them (half of way_out_clear_L is 0.580); with no wall in the list it is his own place,
+  0.360 L inside. THE MUTANT of J 44 (that arm reads no map wall): RED on test 2 alone (1 failed, 10 passed).
+- O1061's REST (419f14e5, tests/sim/boss/escape-gems-ride.test.ts, new, 6 tests): below.
+
+THE HUNT'S PLACES (the lead's order of 8:00 PM MT; the riders' builder's mail of 8:03 PM MT: five places,
+16 fights, where a gate of a Runner's ring is shut by a solid that is not the map's wall).
+- HOW THE SWEEP READS THEM: by the hunt's own hand, the roles' builder's of runner-ring.test.ts (the rider
+  put on the field by the seed, ridden to the lock by the bed's `far`), copied mark for mark; the hunt's
+  seeds (88 on the Courtyard; 26, 30, 34, 36 on the Bridge) on EVERY Runner level of the shape, 8 and 28
+  locks; at the knight's place of the lock's tick the sweep's own reading (ringSpot with the gates), and
+  that spot is the locked ring's own at all 36. Counted apart from the lattice, whose lines are unmoved.
+- THE SWEEP AND THE HUNT DIFFER ON NO PLACE. MEASURED (`npx vitest run
+  tests/sim/boss/runner-lock-sweep.test.ts`, lines RUNNER LOCK THE HUNT'S PLACE): all 16 fights, the same
+  knight, ring, gate and distance to the third place: the Courtyard's 8 (the bottom gate, by 0.018 L, the
+  ring's edge 0.023 L beyond the wall); the Bridge's 8 (the bottom gate, by 0.169; 0.126, 0.494, 1.536;
+  0.975, 0.218; 1.574, 0.728 L; the ring's edge 0.031 to 0.057 L beyond the wall). The other 20 Bridge
+  locks of those seeds leave no gate shut.
+- WHICH SOLID (the hunt's UNKNOWN): on the Courtyard, on all 8 levels, ONE SOLID OF CLASS `pillar`, a
+  circle of 0.550 L at 7.500, 7.500: a thing of the map, not a strewn prop, as the riders' builder
+  guessed (its own reading of 8:29 PM MT says the same: the yard's pillar, id 2). On the Bridge strewn
+  props: class `medium` (a circle of 1.000 L, at y 6.500) at 5 fights, `small` (0.550 L, at y 6.950) at 2,
+  `long` (a bar of 0.500 L from y 6.046 to y 7.000) at 1; the riders' builder's line names the same eight.
+- WHY THERE: at all 16 the knight is farther from every spot whole inside the walls than the radius less
+  his body, so ringSpot returns at its first return (src/sim/boss/index.ts l.392, "None of those inside
+  the walls either: the least that holds him"), before a prop or a gate is read. STATED from the code;
+  MEASURED by the slide (8.640 L at all 16) and the ring's edge beyond the wall.
+- RED FIRST (f6458749): the first form's pin asked of the lattice and the hunt's places: 1 failed,
+  "expected 8 to be +0" (the Courtyard's 8).
+- THE PIN AS IT STANDS (5a6dc3ce), no count typed: Open Field, a free spot at every place; Walled
+  Courtyard, at the lattice's places a gate is left shut somewhere and never with a solid that stands at
+  a spot whole inside the walls; the hunt's places, on the Courtyard and on the Bridge: a gate left shut
+  with a solid that stands is there, each at a spot where rule 5 has given way (the ring's edge beyond a
+  wall), none at a spot whole inside the walls.
+- MEASURED (`RUNNER_LOCK=all`, 8:23:58 to 8:24:46 PM, 1 passed, 46.61 s; the suite's size 1 passed, 3.05 s):
+  the gates left shut, by what left them shut. Walled Courtyard, lattice: 1,688, all by the map's wall
+  alone; the hunt's: 8, all with the pillar where rule 5 has given way. Bridge, the hunt's: 8, all with a
+  prop where rule 5 has given way. BRIDGE, LATTICE (seed 1; the places are the measure's, not a player's):
+  155, none by the wall alone: 110 where rule 5 has given way, 27 at a spot whole inside the walls where
+  rule 5 has given the keep-inside up, 18 at one where it has given nothing up (rule 4's way: no spot in
+  the reach is free; the PICK of l.374). PRINTED AND NOT HELD. STATED from the riders' builder's mail: its
+  2,400 fights hold none of the last two kinds; the lattice finds 45 at seed 1.
+- MUTANTS on the sweep alone (6 of J 51's and one new, python3 /tmp/mut54.py, 8:23 PM): 4 RED (rule 5's
+  first return left out; gates ignored; the early return on no pocket alone; shut gates not ranked); the 2
+  green on the sweep (no edge of a shut gate among the candidates; a map's own edge read as a solid at a
+  gate) are RED on tests/sim/boss/runner-lock.test.ts (2 of 2, run today). NO MUTANT made for the arm
+  "there is one at the hunt's places": it holds a fact of today's law and turns red the day rule 5's own
+  spot reads a gate.
+
+O1061's REST, MEASURED: THE GEMS ON A LEVEL'S REAL FIELD IN A PLAYED ESCAPE
+(`ESCAPE_RIDE=all nice -n 15 npx vitest run tests/sim/boss/escape-gems-ride.test.ts`, on ed2e5990, 7:36:24
+to 7:39:04 PM, 5 passed, 1 expected fail, 158.43 s, /tmp/j52_cut_all.log; before the merge, on 419f14e5,
+254.73 s beside another's run, the same counts. The suite's size is one level a map shape, one seed, far.) The real loop with every real module, from one tick before the
+fight's mark on the wave clock; the bed's riders (far, straight, the kiter), seeds 1 to 3, on each of the 24
+levels that hold a Runner: 216 rides; and each level and seed once more with the knight set with his edge
+on the map's far walls one tick before the warning and standing through it (the measure's place, not a
+player's), then `far`: 72 rides. A tap on the real field's `place` (every call goes through untouched)
+reads what the boss's module asks as the fight ends. No rider's place is a player's.
+
+- 288 of 288 rides end in an escape (none killed, none unended).
+- HELD in every one: `runner.escape_gem_count` gems asked, each the same share of
+  runner.escape_payout_levels level-ups as they stood on that tick; each where a gem may lie by the real
+  field's freePlace as it stood then; each inside the map's walls by the test's own reading of the bounds;
+  the k-th on the line from the k-th place of the circle (the first at the top, clockwise as seen) to the
+  ring's middle, past neither end; after the tick the whole worth is on the ground or taken up.
+- WHERE THEY LIE, by map shape, ridden (216): Open Field 81 rides, 36 gems moved in on 27 of them, the
+  farthest 0.552 L; Bridge 63 rides, 63 moved in on 45, the farthest 0.576 L; Walled Courtyard 72 rides,
+  none moved in (no ring of a ridden escape crossed a wall). At the wall (72): Walled Courtyard 24 rides,
+  240 places of the circle past a map's wall, 312 gems moved in, the farthest 2.531 L; Bridge 21 rides,
+  no place past the rail (the lock keeps the circle inside it), 78 moved in, the farthest 2.116 L; Open
+  Field 27 rides, 18 moved in.
+- No gem stood on the field before any escape (0 of 288), so no share ever joined a standing gem (the
+  field's law of the crowded ground, gem_merge_over, is not reached by an escape on these rides).
+- THE FIRST PLACE where one may (rule 10): on the Open Field, 108 rides, HELD: 0 gems lie past a place of
+  their way where a gem may lie (1,217 places before the moved gems walked at 1/64 L). ON A FIELD WITH A
+  MAP'S WALL IT IS NOT SO: THE FINDING below.
+- MUTANTS (python3 /tmp/mut53.py, 10 changes of src/sim/boss/index.ts, each against this file,
+  /tmp/j52_mutants.log, 7:19:43 to 7:20:46 PM): 9 RED (a gem stays on the circle; no walk after the field's
+  call; laid the other way round; one gem short; every gem at the middle; each gem the whole worth; the
+  first not at the top; the walk strides twice as far; the field's place taken at the walk's first step).
+  GREEN: "a place the call gives past the middle is taken": no real field of a ride gives one; it is held
+  RED by the fixture's test (MEASURED on ed2e5990, 7:36 PM: the same mutant against
+  tests/sim/boss/escape-gems.test.ts, 1 failed, 10 passed: "a place the call gives past the ring's middle
+  is not taken: the gem lies at the middle"). So each of the ten is red in a kept file.
+
+THE FINDING (the field's, not this folder's): ON A FIELD WITH A MAP'S WALL A GEM NEAR THE WALL LIES FARTHER
+IN THAN THE FIRST PLACE WHERE ONE MAY. MEASURED on the 180 escapes of the Walled Courtyard and the Bridge:
+267 gems lie past a place of their own way where the real field's freePlace lets a gem lie, by at most
+0.671 L (Courtyard, at the wall: 168 gems on 24 of 24 rides; Bridge: 36 on 36 of 63 ridden rides, by 0.180
+L, and 63 on 21 of 21 at the wall, by 0.580 L; Courtyard ridden: 0). THE SEAT, STATED from the two files and
+MEASURED by the control: the frame asks the field's freePlaceAlong first (the lead's ruling on O1061). The
+contract says of it (src/sim/contract/modules.ts l.435) "NO wall, a map's or a ring's: its caller holds the
+place to those". The real field's own (src/sim/field/solids.ts l.692, on the cut) reads every solid of solidsNear, and
+since the walls' seam a map's wall and its gates stand in that list, so it keeps a gem the knight's way
+(half of way_out_clear_L) from a wall's face; the field's freePlace (l.617) filters the map's edge out and
+lets a thing lie "against a wall's face with no clear". THE CONTROL: the same 180 rides on a field with no
+freePlaceAlong (the frame's own walk by freePlace): 0 gems past such a place. HOW IT IS HELD: the law as
+`it.fails`, "WANTED BY RULE 10, NOT SO TODAY" (the pattern of tests/sim/rider/prev-at-rest.test.ts); the
+day the field's call reads no wall that test turns red and is made a plain one. NOTHING MENDED ON MY SIDE:
+the call is the field's, and a guard of mine would copy the field's own clear. What the player sees of it:
+a gem up to 0.671 L nearer the ring's middle than rule 10 puts it, on a walled field, beside a wall.
+
+TWO READINGS, measured beside it:
+- "Nothing flies at the escape. From then on each is a gem as any other" (rule 10): the field's own step
+  follows the boss's in the tick, so on the very tick of the escape a gem laid within the rider's draw is
+  drawn toward him, and one at his body is taken up. MEASURED: of the 216 ridden escapes a gem is drawn
+  in that tick on 148 and one share (1 of 24) is taken up in it on 59 (207 of 216); at the wall 50 and 22
+  (72 of 72). The riders of the bed keep from the Runner and so end near the wall; a player may not.
+  Held by the test as built (a gem moved within the tick lies nearer the rider than it was asked).
+- The real field's freePlace is not the same to the last bits from one asking to the next at a solid's
+  edge: 4.4e-16 L at the most (LA3.7). The test holds a gem's place to 1e-6 L of the field's word, as
+  the frame takes such a place (gemPlace, `off <= EDGE`).
+
+MEASURED, THE WHOLE RUN ALONE, on ed2e5990 (7:40:03 to 8:18:36 PM MT, nothing else of mine running,
+/tmp/g69.log): `nice -n 15 npm test`: 1,124 files, 1,121 passed, 3 FAILED; 17,658 tests passed, 5 failed,
+7 expected fail, 79 skipped, 15 todo; 2,282.45 s. THE 3 RED FILES ARE OF THE LEAD'S LIST OF 7:34 PM, EXPECTED
+RED ON THE BARE CUT: tests/ui/words-made.test.ts (3 tests), tests/world/sheets/passed.test.ts (1),
+tests/world/sheets/held.test.ts (1). Nothing else is red. Of that list, GREEN on this run (for the lead's
+record): tests/sim/integration/stored-rides.test.ts (2 tests, 1 skipped), tests/doorways/picture-memory.test.ts,
+tests/capture/replay.test.ts, tests/sim/loop/replay.test.ts, tests/bots/replays.test.ts. `npx tsc --noEmit`: 0.
+`npm run build`: 0. ABOVE IT, on 5a6dc3ce (8:25:09 to 8:29:46 PM MT, /tmp/g70.log):
+`nice -n 15 npx vitest run tests/sim/boss`: 210 files, 210 passed; 3,828 tests passed, 0 failed, 1 expected
+fail, 10 skipped, 10 todo; 268.53 s. `npx tsc --noEmit`: 0. NOT RUN on 5a6dc3ce: the whole `npm test` and the
+build (one test file moved; the lead's word of 8:00 PM MT). The flag's whole lattice: NOT RUN, no file of
+src/sim/boss or of a role moves.
+
+PICKS: none new. `node tools/picks.mjs --check` on 5a6dc3ce: exit 1, "work/PICKS.md is not what a fresh
+writing gives (1952 picks in 406 files)"; the file is the lead's to write, not mine.
+
+NOT DONE: O702 (the middle bosses' moments after J 40's four); O747 (the plain-kit count, next time it
+moves); the scene's drawing of the gems and the real rider's pickup past the escape's own tick (the scene's
+and the field's); the flag's whole lattice (no file of src/sim/boss or of a role moves by this rev);
+`node tools/replay.mjs` (no file of src/
+moves). Waiting on others, not mine to move: O376, O604, O779, O842, O954, O955, O435, O436, O438, O475,
+O1062, O1067, O1117.
+
+QUESTIONS, each with my pick:
+1. The field's freePlaceAlong reads a map's wall and its gates, against the contract's word for it. MY PICK:
+   the field's builder leaves the map's edge out of it, as freePlace does (one filter); nothing on my side;
+   I make the it.fails a plain test on the head that holds the mend.
+2. A gem drawn, or one share taken up, on the very tick of the escape. MY PICK: stands as built; "from then
+   on" begins with the tick the gems are laid, and the order of the modules in a tick is not mine.
+
 ## J 51: THE LOCK of a Runner's ring and its two gates (BUILD-57 1 (c)), its sweep by field shape (1 (d)); the text on Rot, Shock, Chill and Smite on a boss's parts (Dec 4, 2026, 6:36 PM MT)
 
 agent/boss-39. THE MEASURED CODE IS d960d846eda5454608274d30a25bd00f00c8ef7b; this report alone lies above

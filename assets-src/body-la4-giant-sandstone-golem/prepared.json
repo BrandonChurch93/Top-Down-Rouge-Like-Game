@@ -1,5 +1,5 @@
 {
- "state": "BUILT: 15 takes made, 33 keys cut of 33 by src/world/bodies/big/dev/build.py; part.json stands",
+ "state": "BUILT: 16 takes made, 33 keys cut of 33 by src/world/bodies/big/dev/build.py; part.json stands",
  "id": "enemy_la4_giant_sandstone_golem",
  "name": "Giant Sandstone Golem",
  "land": 4,
@@ -106,6 +106,11 @@
   "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
   "line": 247,
   "quote": "Painted apart: Bolted domed sandstone shield arm"
+ },
+ "toDraw": {
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "line": 245,
+  "quote": "Giant 2.5x painting to be drawn separately (never bitmap-scaled)"
  },
  "size": {
   "file": "game-plan/BALANCE-feel.md",
@@ -624,6 +629,12 @@
    "piece": "entry",
    "take": 2,
    "adds": "Mind this above all, since the last try got it wrong: the last try laid a pale haze over the whole picture and a soft shadow round every figure. The background is fully transparent and empty: nothing at all is painted outside the four figures, no haze, no mist, no soft shadow, no ground."
+  },
+  {
+   "file": "t2_flinch",
+   "piece": "flinch",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: in the last try the rocked-back figure was drawn leaner than image 1 and built of small rounded rubble, with a smaller head, a smaller shield and smaller feet. In every pose of this sheet it is the same massive body as image 1, built of the same few LARGE square-cut sandstone blocks: its head is as broad as in image 1, its domed shield as long and as broad as in image 1, its feet as broad as in image 1, and its limbs as thick and as short as in image 1. There is no rubble and there are no small round stones anywhere on it; its chest is of large cut blocks behind the indigo cloth. Only the pose changes, never the build."
   }
  ],
  "built": {
@@ -666,7 +677,6 @@
   "sheets": [
    "original/t1_deatha.png",
    "original/t1_deathb.png",
-   "original/t1_flinch.png",
    "original/t1_move.png",
    "original/t1_opening.png",
    "original/t1_rest.png",
@@ -676,13 +686,13 @@
    "original/t1_slamrecovery.png",
    "original/t1_slamstrike.png",
    "original/t1_slamtell.png",
-   "original/t2_entry.png"
+   "original/t2_entry.png",
+   "original/t2_flinch.png"
   ],
   "clips": {
    "move": 4,
    "rest": 2,
    "open": 2,
-   "flinch": 2,
    "shove-tell": 3,
    "shove-strike": 1,
    "shove-recovery": 3,
@@ -690,7 +700,8 @@
    "slam-strike": 1,
    "slam-recovery": 3,
    "death": 6,
-   "entry": 3
+   "entry": 3,
+   "flinch": 2
   },
   "reference": {
    "file": "passed-in/look-giant-sandstone-golem-crop.png",
@@ -698,7 +709,11 @@
    "px": 412,
    "pxFrom": "original/t1_move.png"
   },
-  "anchor": "feet"
+  "anchor": "feet",
+  "own": {
+   "flinch-1": 1.1,
+   "flinch-2": 0.98
+  }
  },
  "made": [
   {
@@ -837,8 +852,8 @@
    "h": 724,
    "bytes": 2288531,
    "sha256": "e0f0b0012ac42d54a64b38fa8936543d87ea868be3b807966741c24cd59ba878",
-   "kept": true,
-   "why": "KEPT: rocked back with the front foot lifted, the hand thrown open and the shield arm swung away; then both feet stamped down and the shield back at its front. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+   "kept": false,
+   "why": "NOT IN USE since the lead's ruling of Dec 4, 2026, 10:32 PM MT, which keeps take 2 in its place: no key is cut from it. It was the piece's kept take until then: rocked back with the front foot lifted, the hand thrown open and the shield arm swung away; then both feet stamped down and the shield back at its front. Its rocked-back figure is drawn leaner than the look and of small rounded rubble (MEASURED on the tool's file against the look, on a 50 px grid: the head 0.86, the shield's long side 0.87, the planted foot 0.92). MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
   },
   {
    "file": "t1_shovetell",
@@ -1046,6 +1061,29 @@
    "sha256": "0ea6ba55688e9810069277451c280cc2048273505f56182f4cdadc7560976a6d",
    "kept": true,
    "why": "KEPT: the background clear; low behind the shield pushed ahead; the stamp with the near foot raised high; the bare fist clenched before the chest at full height. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_flinch",
+   "piece": "flinch",
+   "take": 2,
+   "at": "Dec 4, 2026, 8:26 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t2_flinch",
+   "w": 2172,
+   "h": 724,
+   "bytes": 2332267,
+   "sha256": "18a52418b5bef3fb4b5b29cacfecb8cce500e7ff22c7ea13c1368050bcc60d7b",
+   "kept": true,
+   "why": "KEPT by the lead's ruling of Dec 4, 2026, 10:32 PM MT (\"the Golem flinch take 2: YES, with a factor a key as you measured (flinch-1 by 1.10, flinch-2 by 0.98, so the foot falls within a twentieth)\"): the ONE new take the lead ruled at 8:22 PM MT (large cut blocks, no rubble on the chest). The sheet's two poses are not painted at one size, so each key is cut by its own factor on top of the sheet's (cut.json, scale: flinch-1 by 1.1, flinch-2 by 0.98). MEASURED AFTER the cut on the cut keys (proof/flinch-take-2-measures.json, the marks drawn on the proof sheet; about 2 px a mark; flinch-2's marks are the trial's carried through its own factor and seen to sit on the same places) against the rests' head 76.0 and 76.0 px, the shield's long side 237.4 and 228.3, the planted foot 151.0 and 143.0: flinch-1 78.0, 225.0, 151.7 (1.026, 0.966, 1.032 of their mean); flinch-2 75.9, 220.9, 153.8 (0.999, 0.949, 1.046 of their mean: the shield a thousandth under the twentieth, inside the marks' 2 px). Outside a twentieth of one rest alone: flinch-2's foot against rest-2 (1.076) and its shield against rest-1 (0.930), flinch-1's foot against rest-2 (1.061) and its shield against rest-1 (0.948); the two rests are themselves 4 percent apart in the shield and 5.6 in the foot. By the sheet's one factor the two stood at 70.9, 204.5, 137.9 and 77.5, 225.4, 157.0. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
   }
  ],
  "keys": [

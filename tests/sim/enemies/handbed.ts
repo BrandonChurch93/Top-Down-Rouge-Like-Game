@@ -9,6 +9,7 @@ import type { DamageClass, DataId, Enemy, EnemyForm, Fixture, Hazard, Vec } from
 import { GAITS, bodyId, gaitSpeed, rosterBody } from '../../../src/sim/enemies/bodies';
 import type { Gait, Hand, Host, SmallChild } from '../../../src/sim/enemies/frame';
 import { keysOf } from '../../../src/sim/enemies/hand';
+import { burstOf, playOf } from '../../../src/sim/enemies/plunderer';
 import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 
 /**
@@ -177,4 +178,20 @@ export function makeHandBed(hands: readonly Hand[], seed?: number): HandBed {
   }
 
   return bed;
+}
+
+/**
+ * A Plunderer whose burst is spent on this tick, its rest under way (game-plan/ENEMIES-behaviours.md l.488,
+ * "can Sprint for `plunderer_burst_s` ..., then Run for at least `plunderer_burst_rest_s` before bursting
+ * again"): the two clocks of its bag as the hand leaves them at a burst's end, the rest the data's own. A
+ * test of the Back Kick lays it before the kick, since the kick comes only of a body whose "movement is not
+ * already in a Sprint burst" (l.492) and a fresh body with the rider that near bursts first. Where the data
+ * names no burst there is none to spend, and nothing is written.
+ */
+export function spendBurst(bed: HandBed, e: Enemy): void {
+  const burst = burstOf(bed.state, bed.ctx);
+  if (!burst) return;
+  const play = playOf(e);
+  play.burstUntil = bed.state.clock.tick;
+  play.restUntil = play.burstUntil + bed.ctx.ticks(burst.rest_s);
 }

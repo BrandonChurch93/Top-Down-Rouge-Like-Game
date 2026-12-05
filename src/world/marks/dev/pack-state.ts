@@ -3,11 +3,12 @@
 // (dev/rides-cover.mjs --dense) reads the same state under Node and holds its geometry against the page's
 // drawn stills. It reads no clock and types no number of the game.
 import { levels, settingNumber } from '../../../data/index';
-import { addEnemy, addHazard, makeFixture, parseLevelId, viewOf } from '../../../sim/contract/index';
-import type { DamageClass, Enemy, EnemyForm, Shape, State } from '../../../sim/contract/index';
+import { addEnemy, addHazard, makeFixture, parseLevelId, shapeBox, shapeHoled, viewOf } from '../../../sim/contract/index';
+import type { AnyShape, DamageClass, Enemy, EnemyForm, HazardShape, State } from '../../../sim/contract/index';
 import { landCodeOf } from '../../../scenes/level/lands';
-import { PACK, barPlaces, denseCone, densePlaces, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
+import { PACK, barPlaces, denseCone, densePlaces, holedPlaces, holedStrip, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
 import type { CapName } from './pack-places';
+import { slabBoard, slabCard } from './slabs';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -52,9 +53,14 @@ export interface Asked {
    * cap allows over the land's smallest mark (BUILD-57, 7 (a); pack-places.ts), with the cap's name, or
    * the ring and the lane with a thin pack on each, its bodies on the mark's line (the cure's sheet), or
    * the ring alone with an elite body under its line, whose health mark the line runs through, and plain
-   * bodies along the line behind that mark (the still of the line under a health mark: pack-places.ts).
+   * bodies along the line behind that mark (the still of the line under a health mark: pack-places.ts),
+   * or the ring alone with a strip cut out of it (the rules' own shape with a hole), the thin pack on its
+   * outer line and a body on each long side of the strip (addendum 029 rule 7's sheet: pack-places.ts),
+   * or the Dawn Archon's slabs of the Marble Sentence and no body: two boards of four, the gate-aligned
+   * and the diagonal, as the rules lay them (dev/slabs.ts; the mapper's row O1313). Asked `live`, they
+   * stand at the strike's first tick: the first pair live, the second still told (ENEMIES-lords.md l.700).
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs';
   cap?: CapName;
 }
 
@@ -72,10 +78,12 @@ export function packState(asked: Asked, aspect: number): PackState {
   const v = state.view;
   const far = Math.max(v.w, v.h) * PACK.aside;
   const at = v.w >= v.h ? [{ x: -far, y: 0 }, { x: far, y: 0 }] : [{ x: 0, y: -far }, { x: 0, y: far }];
-  const lay = (shape: Shape, cls: DamageClass, attack: string): void => {
+  const lay = (shape: HazardShape, cls: DamageClass, attack: string): void => {
     if (asked.marks === 'none') return;
     const live = asked.marks === 'live';
-    addHazard(state, { ownerId: -1, owner: 'enemies', attack, class: cls, phase: live ? 'live' : 'tell', shape, liveAt: live ? 0 : tick * 2, endAt: tick * 4, once: false, own: {} });
+    // The rules' Hazard holds no shape with a hole yet (src/sim/contract/types.ts, Hazard.shape: AnyShape); the
+    // scene's model reads one all the same (model.ts, wholeOf and holeOf of `h.shape`), so the page lays it so.
+    addHazard(state, { ownerId: -1, owner: 'enemies', attack, class: cls, phase: live ? 'live' : 'tell', shape: shape as AnyShape, liveAt: live ? 0 : tick * 2, endAt: tick * 4, once: false, own: {} });
   };
   // A frozen body, as the weapons' Freeze leaves one: stunned to the same tick, and shown as frozen.
   const hold = (e: Enemy): void => {
@@ -90,6 +98,21 @@ export function packState(asked: Asked, aspect: number): PackState {
     if (asked.pack !== 'none') {
       if (!asked.cap) throw new Error('The densest pack is asked with the name of its cap (cap_phone, cap_ipad or cap_computer)');
       for (const p of densePlaces(c.x, c.y, settingNumber(asked.cap))) hold(placeBoar(state, p.x, p.y));
+      // THE MARK'S MAKER, for the cure's line (the lead's ruling of Dec 4, 2026, 4:34 PM MT: "NEVER ACROSS THE
+      // MARK'S OWN MAKER"). PICK (the sheet's own; the ruling names no maker for a dev pack, and the card's
+      // line, ENEMIES-behaviours.md l.95, says the cut is "a stationary ... Cone" and not where its maker
+      // stands): the body whose middle lies nearest the cone's point. The rules' word for a maker is
+      // Hazard.ownerId; no picture as built reads it for a cone (src/scenes/level/model.ts reads the owner
+      // for a lane alone).
+      const cone = state.hazards[state.hazards.length - 1];
+      if (cone && cone.shape.kind === 'sector') {
+        const point = cone.shape;
+        let near: Enemy | null = null;
+        for (const e of state.enemies) {
+          if (near === null || Math.hypot(e.pos.x - point.x, e.pos.y - point.y) < Math.hypot(near.pos.x - point.x, near.pos.y - point.y)) near = e;
+        }
+        if (near) cone.ownerId = near.id;
+      }
     }
   } else if (asked.lay === 'bar') {
     const c = at[0]!;
@@ -98,6 +121,33 @@ export function packState(asked: Asked, aspect: number): PackState {
       const places = barPlaces(c.x, c.y);
       for (const p of places.behind) hold(placeHound(state, p.x, p.y));
       hold(placeHound(state, places.elite.x, places.elite.y, 'elite'));
+    }
+  } else if (asked.lay === 'slabs') {
+    // A lord's hazards as his frame lays them (src/sim/boss/lords/frame.ts, lay: owner 'boss', the card's
+    // name and class, once, `own.card`; archon.ts: `own.part`), but for the lord himself: none stands here
+    // (ownerId -1), and no strength is written (the page hurts nobody). All four are told to one tick
+    // (archon.ts, tell: every slab is laid to `strikeAt`); at the strike's first tick the first pair is live.
+    if (asked.marks !== 'none') {
+      const card = slabCard();
+      const live = asked.marks === 'live';
+      const liveAt = live ? tick : tick * 2;
+      at.forEach((c, k) => {
+        for (const slab of slabBoard(card, c, k > 0)) {
+          addHazard(state, {
+            ownerId: -1, owner: 'boss', attack: card.name, class: card.cls, phase: live && slab.part === 'first' ? 'live' : 'tell',
+            shape: slab.shape, liveAt, endAt: liveAt + Math.round(card.strikeS * tick), once: true, own: { card: card.code, part: slab.part },
+          });
+        }
+      });
+    }
+  } else if (asked.lay === 'holed') {
+    const c = at[0]!;
+    const strip = holedStrip(c.x, c.y);
+    // No body made it (ownerId -1, as every mark of this page but the dense cone): the line is laid whole.
+    lay(shapeHoled({ kind: 'ring', ...packRing(c.x, c.y) }, shapeBox(strip.x0, strip.y0, strip.x1, strip.y1, strip.half)), 'Heavy', 'pack holed ring');
+    if (asked.pack !== 'none') {
+      for (const p of thinPlaces('ring', c.x, c.y)) hold(placeHound(state, p.x, p.y));
+      for (const p of holedPlaces(c.x, c.y)) hold(placeHound(state, p.x, p.y));
     }
   } else {
     lay({ kind: 'ring', ...packRing(at[0]!.x, at[0]!.y) }, 'Heavy', 'pack ring');
@@ -113,5 +163,5 @@ export function packState(asked: Asked, aspect: number): PackState {
       }
     }
   }
-  return { state, tick, at: dense || asked.lay === 'bar' ? at.slice(0, 1) : at };
+  return { state, tick, at: dense || asked.lay === 'bar' || asked.lay === 'holed' ? at.slice(0, 1) : at };
 }

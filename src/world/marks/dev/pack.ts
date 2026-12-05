@@ -20,7 +20,9 @@ import { install } from '../../index';
 import { packState } from './pack-state';
 import type { Asked } from './pack-state';
 import type { CapName } from './pack-places';
+import { makerIn } from './maker';
 import { rimOver, rimsLaid } from './rim-over';
+import type { RimShow } from './rim-over';
 import type { RimLine } from './rim';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -38,13 +40,18 @@ const door = install('/assets/');
 const shared = await door.ready;
 const land = await door.enter('LA1');
 
+/** How the cure's line is asked: with the mark's maker or as if nobody made it, and what is shown in its place. */
+interface LineAsk { maker?: boolean; show?: RimShow }
+
 /**
  * `line`: the cure's sheet alone (dev/rim-over.ts): each danger mark's rim laid again over the bodies, the
  * pale edge alone or the rim whole; null or absent, the picture as the game draws it.
+ * `how`: `maker` false lays the line as if nobody made the mark (whole); `show` lays the maker's box or the
+ * picture bare of the maker in the line's place (a sheet's proof). Left out: the line, less its maker.
  */
-function load(asked: Asked, line: RimLine | null = null): { land: string; enemies: number; hazards: number; pxPerL: number; packs: { x: number; y: number }[] } {
-  rimOver(line);
+function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { land: string; enemies: number; hazards: number; makers: number; pxPerL: number; packs: { x: number; y: number }[] } {
   const { state, tick, at } = packState(asked, width / height);
+  rimOver(line, how.maker === false ? null : (mark) => makerIn(state, mark), how.show ?? 'line');
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;
@@ -56,7 +63,10 @@ function load(asked: Asked, line: RimLine | null = null): { land: string; enemie
   shown = state;
   const px = Math.max(width / v.w, height / v.h);
   return {
-    land: asked.land, enemies: state.enemies.length, hazards: state.hazards.length, pxPerL: px,
+    land: asked.land, enemies: state.enemies.length, hazards: state.hazards.length,
+    // The marks a body of this state made (the rules' word, Hazard.ownerId), by dev/maker.ts.
+    makers: state.hazards.filter((h) => h.owner === 'enemies' && state.enemies.some((e) => e.id === h.ownerId)).length,
+    pxPerL: px,
     packs: at.map((c) => ({ x: width / 2 + (c.x - v.x) * px, y: height / 2 + (c.y - v.y) * px })),
   };
 }
@@ -84,7 +94,7 @@ declare global {
 window.packDev = packDev;
 
 // Opened by hand: ?land=LA5&pack=held&marks=tell (and &lay=dense&cap=cap_computer for the densest pack;
-// &lay=thin for the thin pack; &line=pale or &line=whole for the cure's line)
+// &lay=thin for the thin pack; &lay=slabs&pack=none for the Archon's slabs; &line=pale or &line=whole for the cure's line)
 const q = new URLSearchParams(window.location.search);
 if (q.has('land')) {
   load({

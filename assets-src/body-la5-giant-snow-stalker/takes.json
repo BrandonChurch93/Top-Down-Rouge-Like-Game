@@ -1,0 +1,164 @@
+[
+ {
+  "file": "t1_look",
+  "piece": "look",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT as the look from Dec 4, 2026, 7:47 PM MT: its tail streams out behind where it was asked low and close, so the body is drawn smaller than the other two giants of its land, and its coat is near the snow's lightness (the painter's own fault list on the sheet of 7:38 PM MT); the lead ruled at 7:43 PM MT ONE second take, the tail low and close, the coat a shade darker, before any key of his. A sheet copies its look, so the look is taken again. It stays in original/ as the first look the lead saw, on the first sheet of proof/. AS BOOKED: KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown massive, standing in the low prowl the card names, the mane, the pale ruff and the frost-caked paws on it. NOT as asked: the tail streams out behind where it was asked low and close. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_look",
+  "piece": "look",
+  "take": 2,
+  "at": "Dec 4, 2026, 7:47 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT as the look, a working picture: the ONE second take the lead ruled. The tail hangs down and curls in against the hind legs, nothing reaches out behind the rump, and the body from muzzle to rump fills the picture; the coat is dark slate grey with a charcoal back and mane, a pale ruff and muzzle; the paws oversized, pale with frost, dark-clawed; the fangs and both amber eyes read. SEEN: it reaches forward in a long low stalk, the near forepaw far out in front, more a stalking stride than a stand on four flat paws. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT: taken before the lead's ruling of 8:22 PM MT on what the sheets ask, and the coat changes from figure to figure, dark in the reference pose and the gathered key, an overall paler grey in the spring and the landing, where every key was asked as dark as the look. The three keys themselves read as a lope. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_move",
+  "piece": "move",
+  "take": 2,
+  "at": "Dec 4, 2026, 8:29 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the lope asked again with the ruled words. Gathered with the back arched and the paws together; the spring stretched long with the tail straight behind; the landing on both forepaws. The coat is one dark slate grey in all three keys with a paler flank and near legs; the tail is out behind in the spring and the landing, as the poses say. MEASURED: the tool gave 2067x761 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pace",
+  "piece": "pace",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:29 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: three keys of the slow prowling walk, the head lower than the shoulders, the tail low behind the hind legs in all three; the near forepaw lifts in the second. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:29 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the card's three poses: the leap out, forelegs tucked and tail streaming; the low landing crouch; the prowling stance with the head low. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:29 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the low prowling stance twice, the second with the hackles higher and the snarl wider. SEEN: in both the tail is carried out behind, level, not tucked: the pose's own words and the card's (\"tail swaying slow behind\"). MEASURED: the tool gave 2137x736 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:30 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the winded pose twice: the belly down, the forelegs splayed, the tongue out, the head low between the paws; the second flatter, the ribs showing. MEASURED: the tool gave 2132x737 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:30 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT: flinch one sits upright on its haunches with the back standing straight and both forepaws dangling, a begging dog more than a wolf knocked back; the card's word is \"skids backward off its forepaws\". My own words asked it \"thrown back onto its haunches, both forepaws off the ground line and pulled in\". Flinch two reads. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutintell",
+  "piece": "cutin-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:31 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the three poses of the wind-up: the chest dropped with the haunches high; the tail straight behind and the fangs bared; the coiled crouch with the muzzle level. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutinstrike",
+  "piece": "cutin-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:30 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the travel pose stretched long and low with the tail streaming; the landing with the head down and the forepaws planted. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutinrecovery",
+  "piece": "cutin-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:30 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT: the last two figures turn the whole body toward the camera, a three-quarter front view with the pale chest and ruff showing, where every other key of his is a side view; to my eye they read paler. MEASURED afterwards: the median luminance of the four figures is 59.1, 62.0, 57.2, 57.0, so the coat itself is no paler; it is the turned body that shows more pale fur. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncetell",
+  "piece": "pounce-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:30 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the three poses of a pounce's wind-up: the pivot on the forepaws with the haunches dropping; the haunches coiled tight, sat back; the held spring poise. MEASURED: the tool gave 2056x765 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncestrike",
+  "piece": "pounce-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:30 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the leap in the air, the landing with the forepaws reaching, the short curled crouch between pounces. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncerecovery",
+  "piece": "pounce-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:31 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: sprawled flat on the belly with the legs out, panting flat with the tongue out, pushing up again on the forelegs. MEASURED: the tool gave 2117x743 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_death",
+  "piece": "death",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:30 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the forelegs folding with the jaws slack; stretched on its flank with frost over the lower coat; the low pale remains, frosted all over. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_flinch",
+  "piece": "flinch",
+  "take": 2,
+  "at": "Dec 4, 2026, 8:37 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: flinch one long and low, the hindquarters dropped onto the ground line, the back sloping up to the shoulders, both forelegs stretched out in front with the paws off the ground, the head jerked up and the jaws open at the air; flinch two back in the low prowl, the tail out behind. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_cutinrecovery",
+  "piece": "cutin-recovery",
+  "take": 2,
+  "at": "Dec 4, 2026, 8:37 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: all four figures in the side view of the look: braced with the head up; the hind legs stepped in, the body level; the low prowl with the head turned back over the near shoulder. MEASURED: the median luminance of the four figures is 55.5, 59.9, 58.2, 56.2. The words of this take's last paragraph say the last try's coat grew paler: that was my eye, not the measure (see take 1). MEASURED: the tool gave 2076x758 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ }
+]

@@ -2,6 +2,369 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## HELPER ROWS 7 rev a: the five rows of BUILD-53 point 7 on the real loop (7a to 7e), for T45 (Dec 4, 2026, 11:54 PM MT)
+
+Asked by the weapons' builder's mail of 9:32 PM MT, by the lead's order (work/manager/BUILD-53.md l.38 to l.43);
+the lead's mail of 10:14 PM MT: "the weapons builders rows of BUILD-53 point 7, T45". Tests alone: NO LINE OF
+SRC moved over rows 6 (MEASURED: `git diff --name-only 4ff04c38 HEAD -- src tests` names the seven files of
+tests/sim/weapons/ below and nothing else). Holds the main aad6367d by one merge (4f6ba8c6, parents 89d142b6
+and aad6367d; no conflict, no rebase, no force; that main brought no src). src/data/MANIFEST.json NOT moved
+(MEASURED: `git diff --quiet origin/main HEAD -- src/data/MANIFEST.json`, exit 0). Against that main the
+branch still changes the two files of rows 5 (src/sim/enemies/banner.ts, src/sim/weapons/rune_stones.ts),
+taken for T44 and not yet on main.
+
+THE BED, tests/sim/weapons/made_loop.ts: createSim with every module of buildModules but the director; a
+rider who stands; the bodies the test puts by the enemies' own spawn, made whole before every step; a weapon
+taken up by the build's own slot and the weapons' rebuild; a snare of the weapon's own drop carried to a
+place. Every time limit is LOOP_MS = 240,000 ms by name. No number of the game is typed: rows, settings and
+the state's own ticks.
+
+THE ONE LINE (7e, asked back): 517 CELLS, 0 RED. 511 in the grid (16 lays by 40 states of 13 behaviours, less
+129 the bed brought no weapon to) and 6 on the giant (3 lays by 2 states, none unreached).
+
+### What each row holds (MEASURED: `npx vitest run tests/sim/weapons/made_7 tests/engine-math.test.ts tests/no-clock.test.ts`, 8 files, 563 passed, 0 failed, 0 skipped; tsc 0)
+
+- 7a, made_7a_root_mid_travel.test.ts, 4 tests: a Burrower springs a carried Iron Snare in its dig; the root
+  is the row's, whole; rooted under the soil it stands; when the root ends it travels on and is up when the
+  travel's time ends, short of its point; and so for a snare laid at every tick of the dig.
+- 7b, made_7b_under_ground.test.ts, 4 tests (Iron Snares base and the Maw): armed snares where it goes under
+  and on its way spring none and its ride is the twin's; a second body springs a snare beside it and takes
+  the snap, the root, the bites and the pull, the Burrower in the snap's circle nothing.
+- 7c, made_7c_freeze_under_ground.test.ts, 6 tests: the Phial's Freeze on a Burrower under the soil, by the
+  call and by a real Phial under the rider: laid whole, the body stands, the travel's clock stands with it,
+  the ride after the thaw is the twin's that much later. THE LINE ASKED: under the soil, Frozen, e.shown
+  holds 'frozen' alone, from the tick after it is laid; statusLaid says 'freeze' by the Phial's name; the
+  pose stays 'under' and the body no target (kept as built by the test).
+- 7d, made_7d_share_zero.test.ts, 14 tests: the Heavy Shieldbearer and the Telegraphed Charger of land 1;
+  fireball, pyre_nova, iron_bulwark taken up so that the hit lands at a share of 0 (in the tell or the
+  strike): no push laid, none waits, the body is the twin's tick for tick; the control is the same weapon's
+  hit above a share of 0, which leaves a push.
+- 7e, made_7e_grid.test.ts, 512 tests (511 cells and the grid's own): every control laid by a weapon's own
+  word on every state a behaviour's twin shows, the clauses the enemies' grid's. See below.
+- 7e, made_7e_hard_slow.test.ts, 7 tests (6 cells): the hard slow on the real giant of land 1's first fight
+  (the warning asked as the director asks it, State.due.bossWarning; the real boss module does the rest).
+
+### 7e, the grid (MEASURED: `npx vitest run tests/sim/weapons/made_7e_grid.test.ts --reporter=verbose`, 512 passed, about 54 s, all of it the finding of the cells)
+
+- THE BEHAVIOURS, 13: land 1's ten that are no elite by class (Swarmer, Pack Flanker, Heavy Shieldbearer,
+  Skirmisher, Sapper, War Banner, Telegraphed Charger, Flier, Swarmer (event), Plunderer), then the three of
+  land 2 no land before has (Splitter, Summoner, Burrower). Lands 3 to 8 add no behaviour: the grid's loop
+  runs over all eight rosters and finds 13.
+- THE STATES, 40 stretches of the twins: walking, tell, travelling strike, recovery, in the air on land 1;
+  under ground and untargetable on the Burrower.
+- THE LAYS, 16, with the cells each made: root by the Iron Snares 40; pull by the Maw 40; push by fireball
+  30, pyre_nova 25, iron_bulwark 25, unbroken_charge 25 (its wave), the Steel pulse of mutation.ts 25, the
+  Maelstrom's fire ring on its own Freeze 26; Freeze by frost_horn evolved 30, longbow evolved 38,
+  frostfire_maelstrom 30, the call weapons.freeze 40; slow (Chill) by frost_horn 29, rime_glaive 34, longbow
+  36, the_wild_hunt 38. By control: root 40, pull 40, push 156, Freeze 138, slow 137. Land 1: 389 cells;
+  land 2: 122.
+- WHERE THE BODY IS NO TARGET (the Burrower under ground, and untargetable as it comes up): 30 cells of the
+  15 lays that aim say that nothing lands while the weapon is carried through the stretch and the ride is
+  the twin's; the call lands there (2 cells).
+- NOT REACHED, 129, each named with why in the test's second line: 112 "no control of it lands on the body",
+  17 where a control lands outside the stretch on some try. They are three kinds. (1) A body that keeps its
+  range (Skirmisher, Summoner), walks off (Plunderer) or flies its band (the Crow flock) stands outside a
+  weapon laid round the standing knight: the Pyre, the Bulwark, the Charge's wave, the pulse, the Horn, the
+  Maelstrom. (2) The Burrower comes up ON the standing rider's very point (MEASURED: distance 0 through its
+  tell and its recovery, share 1, hit by the Pyre at step 145, no push laid): a push from the point the body
+  stands on has no way (frame.ts, push, `len === 0`), so its 12 push cells in tell and recovery are none.
+  (3) Short stretches a weapon's own cycle does not meet (the Charger's walking 24 to 37; the Swarmer's
+  recovery under the fireball). NOT DONE: a second bed with a moving knight to reach these.
+- THE GRID BITES, five rule-offs MEASURED (scratch /tmp/mut.sh, each restored, `cmp` equal): frame.ts push
+  without `if (share <= 0) return false` 64 failed of 512; frame.ts foes without `e.targetable` 21 failed of
+  516; enemies/index.ts standStill without the cooldowns' shift 4 failed; frame.ts tickStatuses with the
+  Chill's loss doubled 29 failed; the same line without the root's stop 24 failed.
+
+### 7e, the hard slow (MEASURED: `npx vitest run tests/sim/weapons/made_7e_hard_slow.test.ts`, 7 passed, 1.7 s)
+
+The twin's giant walks at steps 225 to 306 and tells at 307 to 372. Root of the Iron Snares: no root, a slow
+of hard_body_control_slow for the root's time by elite_push_root_share (24 ticks), in both states. Freeze of
+frost_horn evolved: walking, nothing committed, it is stopped for the resisted length (LR67); in its tell it
+takes the slow for that length (23 ticks), no stop. The call weapons.freeze: phial_hard_body_slow for
+phial_hard_body_slow_s (120 ticks), never a stop. Asked of each slow: slowMult is 1 less the loss from the
+next tick to the slow's end; walking, the second step after is the twin's less the loss; in the tell, the
+tell ends on the twin's step and what commits it is the twin's shape for shape. Rule-offs MEASURED: frame.ts
+root without the hard body's branch, 1 failed of 5 (the root holds it and a lay is not found); freeze with
+`committed` turned, 2 of 7; freezeFrom without the hard body's branch, 2 of 7; boss/index.ts l.2501 without
+`boss.slowMult`, 2 of 7.
+
+### Rule-offs of 7a to 7d (MEASURED again 11:09 to 11:12 PM MT, scratch, each restored)
+
+- frame.ts foes without `e.targetable`: 7a, 7b, 7c together 4 failed of 14.
+- frame.ts tickStatuses without the root's stop: 7a 2 failed of 4.
+- frame.ts freezeFrom without `e.stunUntil`: 7c 4 failed of 6.
+- 7d: frame.ts push without the share's gate, 6 failed of 14; enemies/index.ts without `if (planted(e))
+  return 0`, 8 of 14.
+
+### FINDINGS (no src of anyone touched; each with my pick)
+
+1. FOR THE ENEMIES' BUILDER, mailed 10:26 PM MT, RULED 11:27 PM MT (my pick taken, see the last section): a Burrower under the soil takes part in the
+   crowd's soft separation (src/sim/enemies/index.ts, separate). MEASURED before that mail, not run again: alone it
+   is up at tick 76; with a body put a trigger radius ahead its stride falls, it is up at tick 112 and 0.151 L
+   short; a rooted body above it is moved 0.0475 L a tick. MY PICK: under the soil it is out of the
+   separation both ways. 7b's second test reads the marks a control leaves there and no twin, and says why.
+2. AS BUILT, said to the enemies' and the weapons' builder: a weapon's root or Chill is laid in step 7 of tick
+   N, written as slowMult by the statuses' turn of N+1, and the walk stops from N+2; it frees a tick late
+   the same way. A travelling strike stops at once (the hands read the root itself). The grid's clauses say
+   so by name. Pick: as built.
+3. AS BUILT, QUESTION for the weapons' builder, pick "as built": a Freeze or a root of L ticks holds L-1
+   moves (the move of the tick it is laid on is made before step 7). The Phial's 120 ticks: the Burrower is
+   up 119 ticks later.
+4. A snare armed on the dig's last tick does not spring (MEASURED before 10:29 PM MT, not run again; 7a's
+   last test reads the cases that sprang).
+5. A PUSH ON A FROZEN BODY MOVES IT (enemies/index.ts, think: takePush before the stun's check). MEASURED by
+   the 26 cells of the Maelstrom's fire ring on its own Freeze: frozen, the body's next step is the push
+   and nothing else. game-plan/BALANCE-build.md l.94 to l.112 does not say. Pick: as built.
+6. THE LINES' TURN DOES NOTHING WHILE NO WEAPON IS CARRIED (mutation.ts l.606), and counts the rider's hits
+   from the turn before: the Steel pulse of the grid needs a weapon carried a tick before the made hit. As
+   built, a fact of the made case.
+7. A PICK IN MY TEST, marked PICK (made_7e_grid.test.ts, the Freeze's clause; BALANCE-build.md l.94): "At
+   the thaw the body, clocks and marks resume from the same point" is read of the frozen body's own clocks.
+   MEASURED on the Summoner of land 2, frozen at step 306 by the call: its cooldown stands 119 ticks later
+   (488 to 607), its place and distance are the twin's (4.568 L), and its second cast begins at step 620 and
+   not 606: its two adds, which the Freeze did not hold, have a card under way through 619 where the twin's
+   have none, and the cast waits for the land's place. So where other bodies stand on the field and the twin
+   begins a card the frozen body does not, the reading ends there. To undo: drop the one `if`.
+8. A PUSH FROM THE BODY'S OWN POINT IS NONE (frame.ts, push, `len === 0`): the Burrower on the rider under
+   the Pyre, the Charger resting on the rider (7d's control steps round it). The plan does not say; a body
+   exactly on the source is rare with a riding knight. Pick: as built.
+9. THE STEEL PULSE'S MADE HIT: the test ends the rider's safety by hand before it (a hit inside it is
+   turned away and no pulse comes): the test's hand, said in the lay's comment.
+
+PICKS: 1 new, marked (finding 7, tests/sim/weapons/made_7e_grid.test.ts). NOT DONE: lands 3 to 8 add no
+behaviour, so no cell; elites are outside (the enemies' grid's own bound); the 129 stretches above.
+QUESTIONS: findings 3, 5 and 8 (the weapons' builder's), each built on my pick "as built".
+
+### The whole run and the build
+
+- THE WHOLE RUN, ALONE, niced (`nice -n 15 npm test`: plan-values --check, tsc --noEmit, vitest run), on
+  4f6ba8c6 (the rows over the main aad6367d), 11:12:38 to 11:51:27 PM MT, exit 0. MEASURED: 1,135 of 1,135
+  files passed, 0 failed; 18,349 tests: 18,250 passed, 0 failed, 6 expected fail, 78 skipped, 15 todo
+  (2,320.73 s). Nothing ran beside it on this machine: two mails to the enemies' builder went out in it and
+  no command. tests/world/kit/ui_kit.icon.test.ts did not red.
+- THEN T44 LANDED (the lead's mail of 11:50 PM MT): main f66c178e, merged in by one merge (d47ee2e4, parents
+  4f6ba8c6 and f66c178e; no conflict, no rebase, no force). Against that main the branch holds my seven
+  files of tests/sim/weapons/ and this report and NO src (MEASURED: `git diff --name-only origin/main HEAD
+  -- src` is empty; the two files of rows 5 are main's now).
+- ON THE MERGED SHA d47ee2e4, MEASURED 11:52 to 11:54 PM MT: `npx tsc --noEmit` exit 0; `npx vitest run
+  tests/sim/weapons/made_7 tests/engine-math.test.ts tests/no-clock.test.ts
+  tests/sim/enemies/plunderer-wayout.test.ts tests/sim/enemies/control-grid.test.ts`, 10 files, 1,779
+  passed, 0 failed, 0 skipped, 59 s, the grid's line the same (511 cells, 129 not reached; the giant's 6);
+  `nice -n 15 npm run build` exit 0 (built in 4.65 s).
+- NOT MEASURED BY ME: a whole run on the merged sha. Its src is main's, whose whole run is the contract
+  builder's on the trial head (STATED, the lead's mail); the rev touches no src since my last whole run. I
+  run one alone after this hand-in and mail only a red.
+- THE DISK: 11 GB free of 25 (`df -h /`), no new tree made.
+- FINDING 1 IS RULED by the enemies' builder's mail of 11:27 PM MT: my pick taken (a body under the soil is
+  out of the separation both ways), built red first, its commits b3eb5e30 and 60843b50, riding its next
+  hand-in (STATED). The same mail asked my yes for two lines of setup in my
+  tests/sim/enemies/plunderer-wayout.test.ts (spendBurst of its bed, for the Plunderer's burst): GIVEN
+  11:28 PM MT; the enemies' builder lays them in its rev, I do not touch the file.
+
+## ROW O706, MEASURED ON THE LANDED MAIN OF T43: the solids' helper takes 15.0 percent of a step in the Iron Bulwark's rank 1 ride (Dec 4, 2026, 10:11 PM MT)
+
+Asked by the lead's mail of 9:30 PM MT ("ride the Iron Bulwarks rank 1 once and tell me what share of a step
+the solids helper takes now; a share above a tenth comes back to me with the three costliest callers"). A
+measure alone: no line of src or tests moved; this commit holds this section alone, over the handed
+c7a71b57 (tree of 2a8d6ab1 = main e72159e3 and my two files of rows 5).
+
+MEASURED, alone on the machine (the whole run and the build were over), niced, one ride, 10:09:50 to
+10:10:21 PM MT: `nice -n 15 npx vitest run tests/sim/weapons/iron_bulwark.real.test.ts -t "rank 1 from the
+start.+the ride" --execArgv=--cpu-prof --execArgv=--cpu-prof-dir=/tmp/cp` (1 passed, 3 skipped; the ride
+28.65 s; the replay not played), then the profile read by a scratch reader (/tmp/prof.mjs, not committed):
+own time of every function whose file is src/sim/contract/solids.ts, among the samples that stand under
+`step` of src/sim/loop/sim.ts.
+
+- THE SHARE: 4.08 s of the 27.15 s under `step` = 15.0 PERCENT of a step (the whole profile 29.41 s).
+  Above a tenth, so it comes back. The field's own src/sim/field/solids.ts: 0.29 s, 1.1 percent.
+- THE THREE COSTLIEST CALLERS (the first frame outside solids.ts above each sample), all of
+  src/sim/enemies/index.ts, D's file:
+  1. `wayRound` (source l.1040; its `firstHit` calls at l.1045 and l.1061): 2.85 s, 10.5 percent of a step.
+  2. `move` (the profile's l.2202; its `moveRound` at source l.2172 among them): 0.76 s, 2.8 percent.
+  3. `pursue` (source l.1422; `moveRound` at l.1440): 0.37 s, 1.4 percent.
+  Nothing else is over 0.05 s.
+- solids.ts by its own functions: `enterShape` 1.99 s (7.3 percent), `fromSpine` 1.24 s (4.6), `moveRound`
+  0.50 s (1.8), `enterCircle` 0.16 s, `firstHit` 0.13 s.
+- The step by its modules, for the size of it: enemies 18.39 s (67.7 percent), director 3.45 s (12.7),
+  weapons 2.10 s (7.7), rider 1.36 s (5.0), the loop 1.23 s (4.5), field 0.46 s (1.7).
+- SAID: one ride, one profile, the sampling's own cost in it; the lines of `enterShape`, `fromSpine` and
+  `move` are the profile's (the code as vitest runs it), not the source's. Not compared by me with a profile
+  of the main before the field's cut: the weapons' builder's older words (row O706, a fifth of its time, the
+  ride and its replay in one profile) are STATED, not measured again.
+
+## HELPER ROWS 6 rev a: Cinder Hatchets on a rising crest (on loan), Crank Wind and Hold Still in the real loop (O861) (Dec 4, 2026, 10:10 PM MT)
+
+Built on the landed main of t43, e72159e37b65f10ae78241cfa8d759b338da1fe3, by one merge (2a8d6ab1, parents
+8a46be6a and e72159e3; no conflict, no rebase, no force), as the lead's mail of 9:30 PM MT asks; for T44.
+src/data/MANIFEST.json NOT moved (MEASURED: `git diff --quiet origin/main HEAD -- src/data/MANIFEST.json`,
+exit 0). Over rows 5 (126ebe05, taken for T44) this rev adds two test files and no line of src: against the
+main the branch changes the same two files of the game as rows 5, byte for byte (MEASURED: `git diff --quiet
+126ebe05 HEAD -- src/sim/enemies/banner.ts src/sim/weapons/rune_stones.ts`, exit 0; `git diff --name-only
+origin/main HEAD -- src` names those two alone).
+
+- (i) CINDER HATCHETS ON A RISING CREST, ON LOAN from the weapons' builder (the lead's mail of 8:29 PM MT; the
+  loan is named in the commit's words, 0b6021e3): tests/sim/weapons/crest_rises_on_hatchet.test.ts, 18 tests,
+  about 750 ms alone. No line of src/sim/weapons/cinder_hatchets.ts is touched: NO FAULT FOUND. In the
+  weapons' fixture the crest of a Sand Ridge (the data's measures, the field's own `raise` with stopsShots)
+  is raised on a hatchet that stands in its footprint: the first base row and the evolved row, a hatchet that
+  has hit nothing and one that has hit a foe, each in the crest's near half, its middle and its far half.
+  Asked of each: it is gone on that tick, it bursts where it stood as at any end, nothing of it is shown past
+  that place, and the foe behind the crest takes no hit of it while the crest stands.
+  - RED FIRST was owed and there was no red: the code as it stood passed all 18. The test's worth is shown by
+    five RULE-OFFS, MEASURED (scratch, each restored, `cmp` equal; `npx vitest run
+    tests/sim/weapons/crest_rises_on_hatchet.test.ts`): the frame's shotStop deaf to a stretch that begins
+    inside, 12 failed of 18; the hatchet's own stop deaf to it, 12; no burst at a stop, 3; the burst at the
+    hatchet's place instead of the foe's, 3; the crest raised with stopsShots false, 12.
+  - FOUND, not a fault, said for the weapons' builder: a neighbour hatchet whose body (its radius) overlaps
+    the crest when it rises ends too, though its middle is outside the footprint. The test asks it by the
+    hatchet's radius.
+- (ii) O861, CRANK WIND AND HOLD STILL IN A WHOLE FIGHT OF THE REAL LOOP (8a46be6a). The lead's one line:
+  NONE STOOD. STATED by `rg`: the two signatures' keys and readers (`marksman.la1`, `crankSpins`,
+  `crankWindOwn`, `bombardier.la1`, `holdStillOwn`) were named only in tests/sim/boss/marksman-la1.test.ts
+  and bombardier-la1.test.ts (the role's fixture, the signature handed in by the test), roles-wired.test.ts
+  and roles-table.test.ts (the table) and tests/world/rider/painter.test.ts. BUILT:
+  tests/sim/boss/signs-la1-loop.test.ts, 6 tests, about 1.8 s alone, each with a limit of its own of 240,000
+  ms, no line of src. `createSim` with `buildModules()`, every module the game's own; land 1's first plain
+  Marksman fight (LA1.2, its second fight) and its first plain Bombardier fight (LA1.3, its third), the level
+  started as the game starts it and its wave clock set a tick before the fight (as bombardier-run.test.ts
+  starts its fights); the rider's health and the boss's filled every tick. Two riders a signature:
+  - Crank Wind, the rider who keeps off past the Fall Back's range and rides in at the shooter while the
+    crank spins: two jams, each on a tick after the crank spun, he within the range, `jammed` that tick, the
+    fumble (the cue `quarrel_fumble`, by its name of the sound list) said once by the boss's body on that
+    tick, open until that tick and `quarrel.jam_open_s`; every spin began on the first tick of a Fan Volley's
+    recovery; no Fall Back while it spun. The rider who keeps off: two spins, each no longer than
+    `quarrel.crank_wind_s`, no jam, no fumble.
+  - Hold Still, the rider who lets go in the ring's middle: two kegs dropped, each after he stood
+    `badger.still_s`, the sniff, the yelp and the sputter said by the boss's body on that tick and at no
+    other, open until that tick and `badger.singed_paw_open_s`, and from a drop to its opening's end no mark
+    of the body laid ("a dropped keg never bursts"). The rider who rides round the middle and never stops:
+    two Keg Lobs thrown whole, rings laid, no keg dropped, none of the three said.
+  - RED CONTROL, MEASURED (scratch, each restored, `cmp` equal; `npx vitest run
+    tests/sim/boss/signs-la1-loop.test.ts`): `crankWind()` out of the Marksman's list in src/sim/boss/roles.ts,
+    3 failed of 6 ("the fight holds no state of a signature under marksman.la1"); `holdStill()` out of the
+    Bombardier's, 3 failed of 6; and three rule-offs more: the fumble unsaid in marksman-la1.ts, 1 failed;
+    its range never met, 2; the Badger's stood-still always true in bombardier-la1.ts, 1.
+  - The roles' builder was told the file's name by mail (low) at 8:36 PM MT, before it was built.
+- (iii) O1048, ITS FIRST LINE: already answered, in this file's section "THE MANAGER'S ASK, BUILD-46 item 13"
+  (5:30 AM MT): the seven are Runners by their cards, none touched a jaw, and the rider did not chase. Not
+  measured again on this main (not under half an hour: the trace is a scratch test, not committed). CLOSED by
+  the lead's mail of 9:30 PM MT.
+- THE BANNER'S SKIP (the mappers' row O950; the lead's mail of 9:30 PM MT, "your rev 4 3f348542 is on no
+  main: bring it in with rows 6"): it is in this sha and was in rows 5. MEASURED: `git merge-base
+  --is-ancestor 3f348542 HEAD`, exit 0 (by the merge 05020c6d of agent/helper-enemies 85ff64c1, which holds
+  3f348542); `rg -n "skipIf|\.skip\(" tests/sim/enemies/banner-seek.test.ts` finds nothing.
+
+MEASURED ON 2a8d6ab1 (the merge; the commit over it holds this section alone):
+- `npx tsc --noEmit`: exit 0.
+- My quick list, `npx vitest run` of signs-la1-loop, crest_rises_on_hatchet, crest_rises_on_shot,
+  lesson-late-tell, banner-seek, banner.test, tests/engine-math.test.ts, tests/no-clock.test.ts: 8 files, 84
+  passed, 0 failed (7.5 s).
+- THE WHOLE RUN, ALONE: `nice -n 15 npm test`, 9:31:16 to 10:08:41 PM MT, exit 0.
+  Test Files: 1,129, 1,129 passed, 0 failed.
+  Tests: 17,802: 17,703 passed, 0 failed, 6 expected fail, 78 skipped, 15 todo. Duration 2,235.73 s.
+  Beside it on this machine: no test, no build, no node of mine; a few reads of files and the writing of this
+  section.
+- `nice -n 15 npm run build`, alone: exit 0 (10:08:54 to 10:09:08 PM MT).
+- THE DISK: 11 GB of 25 GB free at the hand-in (`df -h /`). No new tree was made.
+
+NOT MEASURED, said: the nine stored rides were not played on this sha (the last play was on 70969457 in rows
+5, 9 of 9 equal; this rev adds no line of src over rows 5, and the lead's mail of 9:30 PM MT says DV46 moves
+the data set and every stored ride is made anew on T44's join).
+
+PICKS: 8, the seven of rows 5 (src/sim/enemies/flier.ts, two; crow.ts; sapper.ts;
+tests/sim/enemies/sand-ridges-shot.test.ts; src/sim/weapons/rune_stones.ts l.153;
+tests/sim/weapons/crest_rises_on_shot.test.ts l.10) and one new: tests/sim/weapons/crest_rises_on_hatchet.test.ts
+l.13 (game-plan l.564 names the near edge and is silent on a shot that is inside the footprint when the crest
+rises: the hatchet ends where it stood and bursts as at any end). The two of O1148 the lead ruled YES at
+8:29 PM MT (a push on a Burrower after it broke out is left; a push on a crow in its flight out is left) stand
+as marked picks, nothing built.
+
+NOT DONE: the measure of row O706 (the solids' helper's share of a step in the Iron Bulwark's rank 1 ride on
+this main) is not in this section: it is a ride timed alone, after the whole run, and goes to the lead by its
+own mail and into the next section here. The sand's puff. Nothing else of the lead's list of 8:29 PM MT.
+
+QUESTIONS: none.
+
+## HELPER ROWS 5 rev a: the Banner's skip out (O950), a crest rising on a shot inside, the late tell (Dec 4, 2026, 8:26 PM MT)
+
+Built on the cut of round t43, origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017, by one merge
+(95820b62, parents 70969457 and af162fd8; no conflict, no rebase, no force), as the lead's mail of 7:34 PM MT
+asks; it rides t44. src/data/MANIFEST.json NOT moved (MEASURED: `git diff --quiet af162fd8 HEAD --
+src/data/MANIFEST.json`, exit 0). Against the cut the branch changes two files of the game, both mine
+(src/sim/enemies/banner.ts, src/sim/weapons/rune_stones.ts), one test of mine and adds two test files.
+The three rows were named to the lead in one line at 6:54 PM MT; the third to the enemies' builder at 7:30 PM MT.
+
+- O950, THE BANNER'S SKIP COMES OUT. By a merge of my own unlanded agent/helper-enemies 85ff64c1 (05020c6d):
+  src/sim/enemies/banner.ts and tests/sim/enemies/banner-seek.test.ts no longer skip the seek where the data's
+  key is absent; the comments cite BUILD-43 item 8.
+  RED CONTROL, MEASURED (scratch: the key `seekWithin_L` renamed in src/data/views.json, restored, `cmp`
+  equal; `npx vitest run tests/sim/enemies/banner-seek.test.ts tests/sim/enemies/banner.test.ts`): with the
+  skip out, 2 files failed, 27 tests: 21 failed, 6 passed; the same control on 09ae74ea's two files (the skip
+  in): 28 tests: 1 failed, 10 passed, 17 skipped. So the absent key is now red and no longer silent.
+- A CREST THAT RISES ON A SHOT INSIDE IT, MY THREE WEAPONS: tests/sim/weapons/crest_rises_on_shot.test.ts,
+  14 tests, 652 ms alone. In the weapons' fixture the crest of a Sand Ridge (the data's own measures, the
+  field's own `raise` with stopsShots) is raised on a shot that stands in its footprint: Rime Glaive on its
+  way out and on its way back, The Wild Hunt's arrow, a Rune Stone that has hit nothing and one that has hit
+  a foe, each in the crest's near half, its middle and its far half; and a stone on the tick after it turned
+  at a foe where no barrier stood. Asked of each: it is gone on that tick, says `end` at the place it stood,
+  nothing of it is shown past that place, and the foe behind the crest takes no hit while the crest stands.
+  - RED FIRST, a7358a9b: 1 failed of 13. A FAULT OF MINE, MENDED (5c12cc11): a Rune Stone that had hit a foe
+    and stood in the far half of a crest when it rose flew on out of the far face and hit the foe behind it.
+    src/sim/weapons/rune_stones.ts let every leg that began inside a barrier go when the stone had a hit and
+    flew outward; that licence was meant for the one leg that begins at the edge the stone turned at. Now the
+    stone carries the word `edge` from that turn to its next stretch, read once and dropped, and only that
+    leg is let go. PICK in the file (ENEMIES-behaviours.md l.564 names the near edge and nothing of a shot
+    inside a rising barrier); to undo: read `s.taken.length > 0` in place of `turned`.
+  - RULE-OFFS, MEASURED by scratch mutations, each restored and `cmp` equal: weapons/frame.ts shotStop deaf
+    to a stretch that begins inside a barrier: 3 failed of 13; the stone's own stop deaf to it: 6 failed of
+    13; the word never laid: this file green, stops_shots.test.ts 1 failed of 19; the word laid at every
+    turn, a foe's too: 1 failed of 14 (the 14th test, written for it; before it this was not caught); the
+    mend taken off: 2 failed of 14.
+  - THE STORED RIDES DO NOT MOVE BY IT, MEASURED on 70969457 (the code of this rev on t42's joined head,
+    whose rides are of its data set): `node tools/replay.mjs replays/*.json judged/*.json`, 8:18:54 to
+    8:25:13 PM MT, exit 0, "9 of 9 replays equal at every checkpoint and at the end". On the cut itself the
+    nine rides are of the old data set and refuse the play (the lead's expected red), so there it is
+    UNKNOWN until the capture's builder has made them anew.
+  - NOT PLAYED: Cinder Hatchets and the Longbow are the weapons' builder's; the Longbow's arrow is asked in
+    tests/sim/enemies/sand-ridges-shot.test.ts, the hatchet nowhere by me.
+- THE LATE TELL: tests/sim/director/lesson-late-tell.test.ts, 3 tests, 6.2 s alone. The bound of
+  noteLessonTell (`tick >= lessonUntil`), which lesson-two-beats.test.ts left unasked. No line of
+  src/sim/director/ is touched.
+  - THE SCAN, MEASURED 7:13 to 7:29 PM MT (a scratch test, deleted): every level with a lesson's beat, 43
+    rides, seed 20261202, each one minute past its last beat. A beat with no tell in it and a tell of its role
+    after it is live in the Splitter's beat alone: LA4.5, LA5.5, LA6.5, LA8.5 (one beat) and LA3.3, LA7.3
+    (the second beat). The Heavy Shieldbearer's beat (the second level of every land), the Splitter's of
+    LA2.3 and the Flier's of LA2.4 and LA4.4 see no tell at all in the bed, in the beat or after it.
+  - THE RIDE: LA4.5, found by the plan's rows as the first level whose one lesson is the Splitter's. MEASURED
+    (the file's printed line): the beat from tick 3600 to 4680, 14 Splitters arrive in it, no tick of a tell
+    in it; the first tell after it on tick 5820, 225 ticks of a tell after it; the bag holds a note on 0
+    ticks; 6,900 ticks ridden.
+  - RED CONTROL, MEASURED (scratch: the bound taken out of director/index.ts, restored, `cmp` equal): this
+    file 1 failed of 3; lesson.test.ts and lesson-two-beats.test.ts green on it (15 passed), so nothing else
+    asked the bound.
+  - NOT ASKED: a tell written on the beat's last tick, which the director sees on the tick the beat ends; no
+    ride of the scan brings a first tell there.
+- PICKS: 7. Five stand from before: src/sim/enemies/flier.ts two, crow.ts, sapper.ts;
+  tests/sim/enemies/sand-ridges-shot.test.ts. Two NEW: src/sim/weapons/rune_stones.ts l.153
+  (the leg let go); tests/sim/weapons/crest_rises_on_shot.test.ts l.10 (the same line of the plan, the test's
+  side). banner.ts holds three older ones (l.22, l.151, l.227), landed with the Banner.
+- MEASURED, ALONE (nothing beside it on this machine), on 95820b62, `nice -n 15 npm test`, 7:39:26 to 8:17:26
+  PM MT: exit 1. Test Files 1,125: 1,122 passed, 3 failed. Tests 17,772: 17,667 passed, 5 failed, 79 skipped,
+  15 todo, 6 expected fail. THE THREE RED FILES ARE OF THE LEAD'S LIST FOR THE BARE CUT (7:34 PM MT) and of
+  its causes: tests/ui/words-made.test.ts, 3 tests (the three rides of replays/, a hash of the old data
+  set); tests/world/sheets/held.test.ts 1 and passed.test.ts 1 (149 frames of packs not made anew). Nothing
+  else is red. Of the same list, on this machine: tests/sim/integration/stored-rides.test.ts is 1 passed, 1
+  SKIPPED (the play, by its own skip for another data set); tests/doorways/picture-memory.test.ts 10 passed.
+  tsc 0 (`npx tsc --noEmit` on 95820b62, and again as a step of npm test). `nice -n 15 npm run build`, 8:17:49 to 8:18:04 PM MT, alone: exit 0.
+  A RUN THROWN AWAY: a whole run on 70969457 begun 7:32:37 PM MT was stopped by me at 7:37 PM MT, unfinished,
+  when the lead's mail moved the hand-in onto the cut.
+  Quick lists before it: on 5c12cc11, `npx vitest run tests/sim/weapons tests/engine-math.test.ts
+  tests/no-clock.test.ts`: 70 files, 1,510 passed, 1 skipped, 430 s; on 95820b62 my nine files (the two new,
+  stops_shots, rune_stones, rune_stones.real, banner-seek, banner, engine-math, no-clock): 9 files, 146 passed.
+- NOT DONE: Cinder Hatchets on a rising crest (the weapons' builder's); the sand's puff; O861, O1048, O1077,
+  O1150 (each waits on another's hand, as the owed list says), O1148 q1 and q3 (the lead's), O1174 (the
+  weapons' builder's).
+
 ## HELPER ROWS 4 rev a: O430 (a level's two lesson beats) and O651's shot (Dec 4, 2026, 6:35 PM MT)
 
 Built on the joined head of trial/t42, 5e31edd518ab8d16a68fa4fbc59fb46dfb8a02d8, by two merges (0c5d24b8 of the
@@ -571,6 +934,178 @@ of src changed). Whole output: cutin-rule-off.txt.
 - A caution on the measure: a ride with the rule and a ride without part early (seed 20261202: 2,396
   kills on, 3,282 off), so a seed's pair is two different fights; the sums are the measure, and six
   seeds of one level are few.
+
+## THE MANAGER'S ASK, BUILD-46 item 13: the fights where the evolved Snares deal nothing (Dec 4, 2026, 5:30 AM MT)
+
+Asked by the lead's mail of 4:46 AM MT; the mapper's row O1048. No src moved, nothing of tests/ committed:
+this section is the whole of the commit. The 11 fights are the weapons' builder's (its mail of 4:47 AM MT,
+row O742 of agent/weapons 90d773ba: rider `all`, the evolved Snares at rank_cap from tick 0, seeds 0 to 3).
+
+THE ANSWER IN FOUR LINES
+1. The seven are three bodies, each a Runner by its card, each the Dread form at 7:00 of a seventh level.
+   By the card a Runner runs "always away from the rider" round a 9 L ring and leaves at 30 s. READ.
+2. In all seven the Runner never touched a jaw: its hurt circle came no nearer than 0.07 to 2.35 L to any
+   waiting jaw's trigger circle, 0 jaws sprang on it, it was targetable on every tick, and the fight ended
+   in bossEscaped at 31.8 to 35.8 s. MEASURED, tick by tick.
+3. But the body's flight is half the cause. In all seven the KNIGHT DID NOT CHASE: for the whole fight the
+   rider's mind (bots/policy.ts) held one goal, a chest it never opened (5 fights) or a pickup it never took
+   (2), and rode to and fro 0.9 to 3.4 L from it, or stood; the jaws lay round that spot and the Runner
+   never came nearer to him than 4.57 to 10.00 L. Where the knight closed in (other seeds of the same
+   levels, and four of the seven themselves on today's main) the same bodies sprang jaws and took 433 to
+   1,294 of Snare damage. MEASURED.
+4. The other four are bosses that stand (0.10 to 0.20 L/s), killed by the other weapons; no jaw landed
+   within trigger reach of them, and the jaws other bodies sprang bit out of reach. MEASURED; a matter of
+   where four jaws on the knight's diagonals fall, not of a rule.
+
+READ (STATED), by `git show origin/main:<path>`:
+- game-plan/boss-cards/LA4-scorched-wastes.md l.167 "Gold-Thief on a Sand Strider (Runner)", l.193 (escape);
+  LA5-frostpeak-pass.md l.140 "Draugr Sled-Robber (Runner)", l.164 "always hittable", l.165 (escape);
+  LA6-ashen-citadel.md l.139 "Ashen Tithe-Rider (Runner)", l.163 "always hittable", l.164 (escape).
+  game-plan/ENEMIES-bosses.md l.1016, l.1051, l.1086: level 7, 7:00, the Dread form, "Runner, stronger form".
+- The role, game-plan/ENEMIES-bosses.md: l.82 `boss_arena_radius_runner_L` = 9 L; l.541 "it runs at Run,
+  always away from the rider, curving along the inside of the ring wall so it never corners itself ... The
+  knight at full speed is faster than its Run, so a straight chase gains on it"; l.542 `runner.escape_s` =
+  30 s; l.543 "it rides through the gate and is gone".
+- Its code: src/sim/boss/runner.ts (the flight by `fleeStep` of role.ts, straight away from the rider and
+  along the wall where the stride would meet it; `leaving` at the escape time; the event bossEscaped) and
+  the lands' own runner-la4.ts, runner-la5.ts, runner-la6.ts. It does what the card says.
+- The Snares, game-plan/BALANCE-weapons.md: l.134 "Evolved: four snares at 2.2 L round the knight at 45,
+  135, 225 and 315 deg from the facing"; l.618 trigger 0.4 L, "a foe whose hurt circle touches this circle
+  springs the snare"; l.619 6.0 s armed; l.620 12 alive; l.635 "jaws 0.6 L ... drop cooldown 3.0 s"; l.637
+  "A foe following the knight's track walks over every snare of a drop", Area scales the ring. Code:
+  src/sim/weapons/iron_snares.ts (`spring`: a waiting jaw springs on a targetable body inside its trigger).
+  So a body that keeps more than the ring (2.75 to 3.28 L at these rides' Area of 1.25 to 1.49) and its own
+  0.80 L and the 0.4 L off the knight touches a jaw only where the knight has gone from.
+- The rider's mind, bots/policy.ts: `goalOf` (l.409) puts an unopened chest first, then what lies loose,
+  and "Round the boss" (l.492) last; `steerOf` (l.546) sums for each of 16 headings the goal's pull against
+  the pull of gems within his pickup radius of the place a look ahead on (`gatherPull`) and of the pile
+  round him (`pilePull`); its own comment (l.446 to l.451) names a horn near the wall that "held him ... for
+  the whole fight" and mends that for pickups (`takeable`), not for chests (`reachable`).
+
+MEASURED. The tool is a scratch test, not committed (tests/sim/weapons/zz_trace.test.ts, md5 fc11d480...;
+C's zz_maw ride with the boss, the knight and every jaw written each tick). On C's tree c015b474 (before
+t38), where my rides give C's own lines again (LA4.7 seed 0: from 463 s, 0 of 971). The run was made
+twice there (4:52:04 to 5:04:46 AM and, with the goal and the places added, 5:07:11 to 5:20:12 AM MT; 16
+fights each, the same fight lines both times); neither was a whole run and other rides ran beside them (the
+numbers are counts of a seeded ride, no times). One level of it: `TRACE_DIR=/tmp/x TRACE_LEVEL=LA4.7 TRACE_SEEDS=0,1,2,3
+TRACE_BOSS=enemy_la4_gold_thief_on_a_sand_strider npx vitest run tests/sim/weapons/zz_trace.test.ts`.
+
+| Fight | end | boss to knight, least / median (L) | nearest its hurt circle came to a waiting jaw's trigger (L) | jaws sprung by it | the knight's goal, ticks held of the fight's | knight to that goal from 5 s of the fight on, least to most (L) |
+|---|---|---|---|---|---|---|
+| LA4.7 s0 gold_thief | bossEscaped 32.1 s | 8.16 / 13.76 | 1.68 | 0 | a phial, 1835 of 1929 | 1.21 to 1.45 |
+| LA4.7 s1 gold_thief | bossEscaped 31.8 s | 8.46 / 13.76 | 1.96 | 0 | a keg, 1841 of 1908 | 1.98 to 2.30 |
+| LA4.7 s3 gold_thief | bossEscaped 35.8 s | 6.32 / 12.78 | 1.26 | 0 | a chest, 2145 of 2145 | 1.51 to 2.15 |
+| LA5.7 s0 sled_robber | bossEscaped 35.6 s | 4.57 / 8.11 | 1.17 | 0 | a chest, 2138 of 2138 | 0.96 to 1.42 |
+| LA5.7 s1 sled_robber | bossEscaped 33.4 s | 6.68 / 11.58 | 2.35 | 0 (2 sprang, the boss 11.37 and 12.02 L off) | a chest, 2004 of 2004 | 1.61 to 3.35 |
+| LA5.7 s3 sled_robber | bossEscaped 34.8 s | 10.00 / 14.32 | 0.64 | 0 | a chest, 2089 of 2089 | 0.90 to 1.14 |
+| LA6.7 s0 tithe_rider | bossEscaped 31.9 s | 6.96 / 14.77 | 0.07 | 0 | a chest, 1916 of 1916 | 0.98 to 0.98 (he stood: one place on 1747 ticks) |
+
+In all seven: ticks not targetable 0; the Runner's path 3.24 to 3.33 L/s. The chest or pickup had lain
+since 376 to 460 s of the level and the fights began at 452 to 468 s; in LA6.7 s0 the chest had been his
+goal without a break for 78 s before the fight, in LA4.7 s3 for 27 s (a second scratch, zz_probe.test.ts,
+md5 5a59f0cd..., 5:21:57 to 5:27:09 AM MT).
+
+Why he does not reach it (the same probe, the sums of `steerOf` printed at 10 s of each fight by a copy of
+bots/policy.ts that adds nine lines of printing, in the scratch alone): no danger mark, no body, no solid
+within 3 L of the goal in 5 of 7 (the nearest in the other two 1.59 and 2.56 L off; `wayRound` gives the
+goal itself in all seven). In six the sum's winner turns between two opposite headings every few ticks
+(every third in LA5.7 s0; 20 thoughts a second): e.g. LA5.7 s0, the heading away from the chest -38.33
+(gems in reach of the place a look ahead on -18.00, the pile -31.47, the goal +11.14) against -37.55 toward
+it, and three ticks on the other way round; 151 to 325 loose things lay within the pile's reach of him.
+He takes neither the chest nor the gems. In LA6.7 s0 the chest lies 8.41 L from the middle of the
+9 L ring; standing wins (-23.69) over every heading: READ, the place a look ahead on toward it lies past the
+wall (the case the comment at l.446 mends for pickups alone).
+
+The controls, same tree, same tool: LA4.7 s2 (knight to 0.04 L; bossKilled; Snares 468 of 7177; 4 jaws
+sprung, the boss's edge inside the trigger each time), LA5.7 s2 (0.71 L; 1294 of 6550), LA6.7 s1 (0.80 L;
+433 of 7208); LA6.7 s2 and s3 (117 and 259: the knight held by a chest and a keg as above; 1 and 2 jaws
+sprung by the Runner riding over ground he had left, 8.38 to 11.15 L from him).
+
+On today's main (my tree f9fa1bd9 = 20f1bbd5, t38 landed, and comments of mine; 4:52:04 to 5:04:53 AM MT,
+the first tool, beside the run above), the same 11: Snare damage 0 in LA5.7 s0, LA5.7 s3, LA6.7 s0 and
+LA4.4 s1 alone, each ride number for number the ride of c015b474. Moved by t38: LA4.7 s0 547 of 5980, s1
+713 of 6519, s3 712 of 6311 (the knight came to 0.11, 0.84, 1.05 L); LA5.7 s1 688 of 7748, bossKilled;
+LA3.4 s2 373; LA5.2 s1 838; LA6.4 s1 847. `git diff c015b474 f9fa1bd9 -- bots` is empty (0 bytes): what moved
+those rides is not the riders' code. UNKNOWN which part of t38.
+
+The other four (c015b474):
+
+| Fight | role | fight | boss's path | nearest its hurt circle came to an ARMED jaw's trigger (L) | jaws sprung, and the boss's edge from each at that tick's end (L) |
+|---|---|---|---|---|---|
+| LA3.4 s2 drowned_bell_captain | Warlord | 26.7 s, killed | 0.20 L/s | 0.46 | 7; 1.24 to 4.91 |
+| LA4.4 s1 sand_khan_of_the_jackals | Warlord | 18.2 s, killed | 0.13 L/s | 0.52 | 5; 1.43 to 1.80 |
+| LA5.2 s1 mammoth_bull | Warlord | 22.8 s, killed | 0.10 L/s | 0.45 | 2 (by huskarls); 0.87 and 1.04 |
+| LA6.4 s1 twin_forge_wardens | Bombardier | 24.1 s, killed | 0.13 L/s | 0.77 | 1; 6.99 |
+
+The knight's median distance from them 2.89 to 3.25 L (he rides "round the boss", l.492). The cause as the
+ride tells it: a boss that stands springs a jaw only when one LANDS within 0.4 L and its own 0.80 L of it,
+and the four jaws land on the knight's four diagonals at 2.2 L times Area; in these four fights none did,
+and a jaw another body sprang bites 0.6 L times Area round itself, short of the boss. No rule keeps a
+standing boss out. UNKNOWN: LA6.4 s1's damage by all weapons, 7528, against the body's 8009 at the start
+(`enemyIds` names no second body there).
+
+NOT DONE, not asked of me: BUILD-46 item 13's other line (the four rides of level 7 of land 7 that ended in
+death). FOR THE RIDERS' OWNER, beyond the ask: a rider held beside an unopened chest for a whole fight, and
+up to 78 s before it, is a fault of bots/policy.ts that reaches past the Snares' row (every Runner it lets
+go, every chest it leaves). How far: UNKNOWN, not measured.
+
+## HELPER ROWS rev 4, for t39: the Banner's comments cite the manager's ruling (Dec 4, 2026, 4:40 AM MT)
+
+It takes the place of rev 3 (30ef5d70) for t39 and holds all of it. Branch agent/helper-enemies; code
+3f34854220d7fb2051524b718cc0edd6fbfd6325 = rev 3, one commit of comments (1de44d0c), and origin/main
+cdde0066 merged in (the manager's BUILD-43, 44, 45 under work/manager/, three files, no conflict); the rev
+is the commit that adds this section.
+
+- banner.ts, comments alone. The manager's mail BUILD-43, Dec 4, 2026, 3:27 AM MT, item 8, rules the
+  Banner's four readings: three are the card's own words (the group; a linked regular still of the group;
+  no step that ends inside the rider's circle) and the fourth (the free direction where the way directly
+  away is blocked) stands as a pick. The three comments now cite that mail and no longer carry the word
+  PICK; the fourth keeps it and names the ruling. PICKS of mine in the file: 1 (l.151), where rev 3 had 4.
+
+MEASURED:
+- Comments alone: `git diff f0c8dbf1 1de44d0c --numstat` gives banner.ts 12 lines in, 9 out (and rev 3's
+  section of this report, 30 in), and none of banner.ts's is other than a `//` line (`grep -cvE "^[+-]\s*//"` over the diff's own lines: 0). `npx esbuild
+  --loader=ts --format=esm` of banner.ts at f0c8dbf1 and at this rev: 7052 B each, the same sha256
+  (ea13053f...43b45c). So the whole run of rev 3 (4:12 to 4:36 AM MT, alone, on f0c8dbf1: 865 files passed;
+  12932 tests, 12865 passed, 0 failed, 52 skipped) stands for this code; no whole run was made on this rev.
+- On 3f348542: `npx tsc --noEmit` exit 0; quick list `npx vitest run tests/sim/enemies
+  tests/engine-math.test.ts tests/no-clock.test.ts`: 104 files, 104 passed; 1669 tests, 1668 passed, 0
+  skipped, 1 todo (4:40 AM MT).
+- Over origin/main cdde0066 the rev differs in src/sim/enemies/banner.ts,
+  tests/sim/enemies/banner-seek.test.ts and this report (`git diff --name-only origin/main`).
+
+NOT MEASURED on this rev: `npm run build` (STATED: rev 3's stands, the module being byte-equal once
+transpiled).
+
+## HELPER ROWS rev 3, for t39: the skip of the Banner's clauses comes out (Dec 4, 2026, 4:37 AM MT)
+
+Owed by the lead's ruling of 1:11 AM MT, Dec 4 (the mapper's O950). Branch agent/helper-enemies; code
+f0c8dbf1d2e9291590edbd5e542425f01cb80da0 = the landed main 20f1bbd5 (T38; it holds HELPER ROWS rev 2 and
+DV33) merged in (cfd50adf, no conflict, the same tree as main) and one commit over it; the rev is the commit
+that adds this section. Over main it differs in two files (MEASURED `git diff --name-only origin/main
+f0c8dbf1`): src/sim/enemies/banner.ts, tests/sim/enemies/banner-seek.test.ts.
+
+- banner-seek.test.ts: `describe.skipIf(!NAMED)` is a plain `describe`; the 17 clauses of l.410 always
+  run. The one test that ran in a tree without the names (and its branch on the data) is gone: 17 tests.
+- banner.ts, `seek`: the `has` before the two reads is gone; the hand reads both measures by `num`, which
+  throws for a name the data does not hold, as every other measure of a card does. No other line moved.
+
+RED CONTROL, MEASURED (the two names taken out of both cards in a copy of src/data/views.json, not
+committed, restored by `git checkout`): `npx vitest run tests/sim/enemies/banner-seek.test.ts
+tests/sim/enemies/banner.test.ts`: 2 files failed; 27 tests, 21 failed (all 17 of banner-seek, 4 of
+banner.test.ts, whose Banner now throws in its move), 6 passed. With the data whole: green (below).
+
+MEASURED on f0c8dbf1:
+- `npx tsc --noEmit` exit 0. `npm run build`: "dist/ holds 3493 files, 100185253 bytes".
+- Quick list `npx vitest run tests/sim/enemies tests/engine-math.test.ts tests/no-clock.test.ts`: 104
+  files, 104 passed; 1669 tests, 1668 passed, 0 skipped, 1 todo.
+- Whole, `nice -n 15 npm test`, 4:12 to 4:36 AM MT (1435.52 s), ALONE on this machine (I ran nothing
+  beside it): 865 files, 865 passed, 0 failed; 12932 tests, 12865 passed, 0 failed, 6 expected fail, 52
+  skipped, 9 todo. Against the lead's count on main (12,867 passed, 51 skipped, 12,933 tests): one test
+  fewer (the one taken out), and one skipped more in my sparse clone, as in every run of mine.
+
+PICKS: none new (the four of rev 1 stand at banner.ts l.151, l.161, l.164, l.183 now, MEASURED by `rg -n
+PICK`: lines went out above them). NOT DONE: nothing of this line.
 
 ## HELPER ROWS rev 2: rev 1 merged with the landed main 43ae4af6 (T37) (Dec 4, 2026, 1:24 AM MT)
 

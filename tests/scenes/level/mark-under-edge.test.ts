@@ -15,6 +15,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { inPaintedMark, markOutsetL } from '../../../src/scenes/level/in-mark';
 import { MAP_GATE, MAP_WALL } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
+import { isWallFoot } from '../../../src/scenes/level/wall-foot';
 import { SceneModel } from '../../../src/scenes/level/model';
 import showcase from '../../../config/showcase.json';
 import { aspectOf, copy } from './run';
@@ -36,7 +37,8 @@ const EPS = 1e-9;
 /** The test's own id of a mark's owner: no body of the state. */
 const NOBODY = -1;
 
-const isEdge = (it: DrawItem): boolean => it.kind === 'solid' && (it.look === MAP_WALL || it.look === MAP_GATE);
+/** The edge that stands over the floor's paint: a wall's foot (wall-foot.ts, R116) is the same item listed under the marks, and is not it. */
+const isEdge = (it: DrawItem): boolean => it.kind === 'solid' && (it.look === MAP_WALL || it.look === MAP_GATE) && !isWallFoot(it);
 
 /** How far a place is from the body of an edge's item (a spine and a radius, its round ends counted): under zero inside it. */
 function gap(it: DrawItem, x: number, y: number): number {
@@ -110,7 +112,7 @@ function laid(window: string, open: boolean): Laid {
   const model = new SceneModel();
   model.tick(state, dev.events);
   const list = copy(model.list(state, 0));
-  return { bounds: b, edges: list.filter(isEdge), marks: list.filter((it) => it.kind === 'hazard') };
+  return { bounds: b, edges: list.filter(isEdge), marks: list.filter((it) => it.kind === 'hazard' && it.line !== true) };
 }
 
 /**

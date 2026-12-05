@@ -2,6 +2,99 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## The Holy flash's Smite shown on its body (a mend, red first); three picks marked where they stand; my word on the helper's findings 2, 3, 5, 6, 8 (Dec 5, 2026)
+
+Written at 00:40 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED (MEASURED: `git diff --name-only origin/main HEAD` names four files: src/sim/weapons/frame.ts, src/sim/weapons/mutation.ts, tests/sim/weapons/mutation.test.ts, tests/sim/weapons/push_share.test.ts).
+
+### The sha
+
+- CODE, MEASURED: 9fd294fcceb43a77468dc618c952ac4c42eb7ce0 (tree 71f9c862) = main f66c178ee9f7fc7c641195aee51167059aedc21a (T44 landed) + three commits of mine. agent/weapons (9cf1099e) was an ancestor of that main, so the sha holds main by ancestry (a fast-forward, no merge commit). `git fetch` at 00:39 MT: main is still f66c178e. The commit that carries this report is the one over it; it moves no file but this one.
+- The three commits, each with the trailer once as its last line:
+  - 1a0f6663e: three PICK comments in src/sim/weapons/frame.ts and one keeping test in tests/sim/weapons/push_share.test.ts (8 tests before, 9 now). No rule moved.
+  - b67b4ee24: RED FIRST, one test in tests/sim/weapons/mutation.test.ts (57 before, 58 now): "stage 3: a big body the flash strikes with Smite shows `smite` on the tick of that strike".
+  - 9fd294fcc: the mend. frame.ts exports `noteSmite(e)` (the mark `hit` already wrote for a weapon's Smite); mutation.ts `strike` calls it when its hit took Smite.
+
+### The mend: the Holy flash's Smite was not shown on its body
+
+- THE FAULT (carried in my NOT DONE since the section below): a weapon's hit that takes Smite marks the body so that Enemy.shown holds `smite` on that tick (frame.ts, the PICK on BALANCE-build.md l.89, "Flag of this hit, not a debuff"). The Holy flash of the mutations (mutation.ts `strike`) deals its damage by its own road and did not write that mark, so a big body the flash struck with Smite showed nothing.
+- RED, MEASURED on b67b4ee24: `npx vitest run tests/sim/weapons/mutation.test.ts`: 1 red of 58, "expected [] to deeply equal [ 600 ]" (the ticks on which the body shows `smite`, against the ticks of the flash's strikes read from the events).
+- GREEN, MEASURED on 9fd294fcc: the same file 58 of 58; with part_smite, contract3 and part_thing: 366 of 366.
+- WHAT MAY MOVE, NOT MEASURED: a stored ride in which the Holy flash takes Smite on an elite, a giant, a boss or a lord now holds `smite` in that body's Enemy.shown on that tick. No rule of damage, no event and no draw of a stream moved (STATED by the diff: one call that writes a tick on the body). No ride was run by me.
+
+### The three picks marked (rule 5: a thing the plan does not settle is marked where it stands)
+
+Each stood as built and unmarked; the helper's rows 7 found them (work/reports/weapons_helper.md at agent/helper-rows2 acaedeff, findings 2, 3 and 8, STATED by its report). Nothing of the rules moved; the comments name the plan's file and line and how to undo.
+
+- PICK A, frame.ts `push`, `if (len === 0) return false` (BALANCE-build.md l.112, "clip displacement along the line away from the source", names no way for a body that stands on the source's very point): no push. Easiest to undo: give the line a way there. KEPT BY A TEST (push_share.test.ts, "a push from the very point the body stands on"): MEASURED with the guard taken out in a scratch, 1 red of 9, "expected { x: NaN, y: NaN, tick: 6 } to be undefined"; put back by `git checkout`.
+- PICK B, frame.ts, the doc of `tickStatuses` (BALANCE-build.md l.94, l.108 "A root lasts its full authored time", l.110; the plan counts seconds, not the tick a length is read on): a control of L ticks laid in the weapons' step of tick N stands until N + L and is read `until > tick`, so a Freeze holds the L - 1 moves of the ticks N+1 to N+L-1 (the bodies move before the weapons in a tick: src/sim/loop/sim.ts l.341 to l.374, STATED). MEASURED by the helper, not by me: 119 moves of 120. To undo: lay `until` one tick later.
+- PICK C, the same doc: a root, a Chill or a slow is written to slowMult by the statuses' turn of tick N+1 (the turn runs before the weapons of that tick) and is read by a walk from N+2; it leaves one tick late by the same order. To undo: write slowMult in the call that lays the control.
+
+### My word on the helper's findings (its picks were each "as built")
+
+- 2 (a root or Chill laid on tick N stops or slows the walk from N+2): AS BUILT, PICK C above.
+- 3 (a Freeze or root of L ticks holds L - 1 moves): AS BUILT, PICK B above; ASKED of the lead with that pick, because work/manager/BUILD-53.md point 7c says the body "comes up later by the Freeze's length" and as built it is the length less one tick. Laying `until` a tick later would move every stored ride that holds a Freeze or a root (NOT MEASURED).
+- 5 (a push on a Frozen body moves it; 26 cells of the Maelstrom's fire ring on its own Freeze): AS BUILT, and it is the plan's letter (STATED): BALANCE-weapons.md l.1115, "The fire ring pushes 0.8 L, leaves Burn, and a foe still Frozen when it is hit shatters"; the table of BALANCE-build.md l.98 to l.106 has no row or word that a Frozen body takes no push. The code that moves it is the enemies' (enemies/index.ts, `takePush` before `if (tick < e.stunUntil)`, STATED); not mine to move, and no fault in it by this reading.
+- 6 (the mutations' turn does nothing while no weapon is carried, mutation.ts `tickMutations`): a FACT, no pick: a mutation is a stage of a carried weapon, and the knight always carries one in the game (STATED). A made case without a weapon is a bed's matter.
+- 8 (a push from the body's own point is none): AS BUILT, PICK A above, now kept by a test.
+
+### MEASURED: the whole run, alone
+
+- `npm test` then `npm run build` on 9fd294fcc, nothing beside them on my machine from start to end (I waited and read only the clock and the log): started 00:00:16 MT, tests ended 00:39:07, build ended 00:39:21.
+  - plan-values: both lines equal. tsc --noEmit: 0 (the run goes on to vitest only past it).
+  - vitest: 1,152 files passed of 1,152; 18,375 tests passed, 6 expected fail, 78 skipped, 15 todo (18,474); 2,322.6 s. test exit 0.
+  - build exit 0.
+- Free space of the disk at the hand-in: 6.4G (`df -h /home/user`).
+- No ride (bots, play proof) was run.
+
+### NOT DONE
+
+- `isBig` reads a thing as big for the aim and the flash's order: the lead's open point, unchanged.
+- The capsule's end (R114) against the body's real end on the real loop: not measured.
+- The length of a control (finding 3) stands as built until the lead says otherwise.
+- The helper's rows 7 (acaedeff, tests only) are not in this sha; they are the helper's hand-in.
+
+## Row O1196: a Bleed and a Burn on a Burrower under the soil, the real loop (the elite, the Burn's death, what it shows); row O1174 sent (Dec 4, 2026)
+
+Written at 21:58 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED (MEASURED: `git diff --name-only e72159e3 ac6dbcd1` names one file, tests/sim/weapons/burrower_loop.test.ts).
+
+### The sha
+
+- TESTS, MEASURED: ac6dbcd1d80f3b465eb3e640519d1c802fc91856 (tree 468d4936) = main e72159e37b65f10ae78241cfa8d759b338da1fe3 (T43 landed) + one commit of mine. agent/weapons was an ancestor of that main, so the merge of 21:31 MT was a fast-forward: there is no merge commit, the sha holds main by ancestry. The commit that carries this report is the one over it.
+- No file of src/ moved. One file of tests: tests/sim/weapons/burrower_loop.test.ts (3 tests before, 12 now). The trailer stands once as the last line.
+
+### (2) Row O1196, what stood and what is added
+
+- WHAT STOOD ALREADY (STATED by the file on main; the mapper's row had it as not begun): tests/sim/weapons/burrower_loop.test.ts, 3 tests on the real loop with every real module (the director's first plain Burrower of LA2.5): every tick of a Bleed, and of a Burn, due under the soil lands at basis x share x status_dot_tick_s and lowers the health by that; a Bleed's tick that kills it there is a true death. The weapons' side (frame.ts tickStatuses pays on every body that is not gone, a target or not) and the enemies' overturn (landed) hold it. No mend was owed, so no red commit stands: the tests come on green.
+- ADDED, 9 tests, the same real loop, every number from the data, the settings or the twin ride:
+  - the ELITE of BUILD-55's scope ("the Burrower, regular and elite"), 2 tests: every tick of a Bleed, of a Burn, due under the soil lands on an elite Burrower, as large as the settings make it.
+  - what the body SHOWS, 4 tests (regular and elite, Bleed and Burn): Enemy.shown holds the status on every tick the body is under the soil with the status standing (the two edge ticks, the one it is laid at and the one it ends at, are not asked).
+  - the DEATHS the first kill test did not play, 3 tests: a Burn's tick that kills a regular under the soil; a Bleed's and a Burn's that kill an elite there. Each: enemyKilled told once, on the tick, by the status's weapon, credit true, at the place the body is under the soil; `burning` true for the Burn and not for the Bleed; every gem falls on that tick; a chest it drops lies where it died; it does not come up (off the field, no mark of its own on the ground, no hit after); it pays what the same death above ground pays (deaths, the gems' experience, the chests' sources).
+- THE ELITE IS A MADE CASE, and why (STATED: game-plan/ENEMIES-behaviours.md l.676 to l.695): the plan's table of the elite slots gives a slot to a Swarmer, a Flanker, a Heavy Shieldbearer, a Skirmisher and the two named bodies of a land; none to a Burrower. So no ride of the director brings an elite Burrower (its card, Double Break, l.475, stands all the same). The test puts one, by the enemies' own word (EnemiesModule.spawn, form 'elite', the body's own health, no slot), where the director's first plain Burrower is met. Whether an elite Burrower can reach a field by another road (a boss's or a lord's call) is UNKNOWN to me: not searched.
+- FOUND ON THE WAY, no fault: on this ride the Burn's one cadence falls on the very tick the plain body goes under (tick 3940, the first tick it reads no target), and a Burn laid later joins that cadence (BALANCE-build.md l.86), so no killing Burn laid while it is a target can pay first inside that stretch; the body goes under once in the ride. The kill tests therefore lay the standing status `wait` ticks after the body is met: the least wait under one status tick for which a kill lands under the soil, found by riding, not typed. The plain body's Bleed needs none (the first kill test lays it with none); the waits found for the three new kills were not printed, so their sizes are UNKNOWN beyond being under one status tick. That the plain body goes under once in that ride and that the cadence falls on tick 3940 are MEASURED by a print of the scratch (one stretch, 3940 to 4012; the Burn's ticks due every 15 from 3625).
+- PICK: none. No number typed: the one of the request (hpMult, the body's own health) and "no slot" are the contract's words, named.
+
+### MEASURED
+
+- `npx tsc --noEmit`: exit 0, on the tree of ac6dbcd1.
+- `npx vitest run tests/sim/weapons/burrower_loop.test.ts`: 12 passed of 12, 41.6 s (its limit is its own 240,000 ms a test).
+- THE TEETH, each a rule turned off in a scratch of frame.ts, run, and taken back by `git checkout` (never committed): tickStatuses passing by a body that is no target: 8 red of 12 (every tick test and every kill test); showStatuses passing by such a body: 4 red of 12 (the four that ask what is shown); addBurn not writing `burning`: 2 red of 12 (the two Burn deaths).
+- `npx vitest run tests/sim/weapons`, 21:50 to 21:57 MT, nothing beside it: 68 files passed of 68, 1,513 tests passed, 1 skipped (blight_curse.real.test.ts, as before), 436.7 s.
+- `node tools/plan-values.mjs --check`: exit 0. `npm run build`: exit 0, 15 s.
+- NOT RUN: the whole `npm test` on this sha. No file of src/ moved since main e72159e3, whose whole run is the lead's (1,125 of 1,125 files, STATED by the lead's mail of 9:30 PM MT). No ride (bots, play proof) was run; no stored ride can move by a test alone.
+- Free space of the disk at the writing: 6.6G.
+
+### (1) Row O1174: the rows of BUILD-53 point 7, sent to the weapons' helper at 21:33 MT
+
+- One mail, five rows (work/manager/BUILD-53.md l.39 to l.43), each a test of the real loop with the control laid by a real weapon: 7a a root of an Iron Snare that ends in mid-travel; 7b a real Burrower under a carried snare and under a jaw of the Maw springs none; 7c weapons.freeze on a Burrower under the soil, and what it shows; 7d a real weapon's push at a share of 0; 7e the weapons' cells of the grid of the controls (D's grid lays them by the contract's fields with stub weapons). The helper took them at 9:34 PM MT, after its rows 6, not for T44's cut (STATED by its mail).
+- The Cinder Hatchet in a rising crest's footprint: built by the helper on the lead's loan (0b6021e3 on agent/helper-rows2, 18 tests, no fault found, STATED by its mail); not mine to build twice.
+
+### NOT DONE
+
+- An elite Burrower that the game itself brings: none exists by the plan's slots; the made case stands for it.
+- The other states that cannot be struck (BUILD-57 point 3: the Marksman's unseen leap and the Skylord out of the view are tests/sim/weapons/unseen_ticks.test.ts; the rest stand as built): nothing new here.
+- The rows 7a to 7e: the helper's, not begun (STATED).
+- Carried from the section below, unchanged: `isBig` reads a thing as big for the aim and the flash's order (the lead's open point); the Holy flash's Smite not shown on its body; the capsule's end against the body's real end on the real loop.
+
 ## No Smite on a part that is a thing (`smites`), and R114: one capsule a body the Steel pulse pushes; on origin/trial/t42 by a merge (Dec 4, 2026)
 
 Written at 17:49 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED by this sha (MEASURED: `git diff --name-only 4948a563 2192021e` names six files, all of src/sim/weapons and tests/sim/weapons; `git diff --name-only a56a0717 2192021e -- src/data/MANIFEST.json` names none). By the lead's orders of 4:00 PM MT (BUILD-57 4 (e), no Smite on the planted staff; R114), his widening of 4:28 PM MT (no Smite on EVERY part that is a thing; "THE WORD ... the default is NO"), his reading of the word at 4:32 PM MT ("That is the ruling as I meant it"), and his mail of 4:56 PM MT ("a hand-in from now on builds on origin/trial/t42 by a merge").

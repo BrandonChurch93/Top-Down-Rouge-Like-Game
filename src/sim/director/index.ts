@@ -314,12 +314,46 @@ function freeAt(state: State, ctx: Ctx, place: Vec, radius: number): boolean {
  * nearest free place is not taken here, because it may lie nearer the screen than the place asked. A flier's
  * place is read as a ground body's: the director reads bodies by their data ids and not whether they fly.
  * With none free on the way the last is given, and enemies.spawn puts the body clear.
+ * R126 (the lead's ruling of Dec 4, 2026, 7:56 PM MT: "R126 is the exact cut of the march"): a point whose
+ * centre is past a wall, on a way that does not lead back across that wall, is never free and neither is any
+ * point after it, for the field holds a thing inside the walls (pastWalls); the field is not asked there and
+ * the march is walked to its end by the same sums, so the place given is the place given before, to the last
+ * bit (tests/sim/director/march.test.ts holds the plain march as the judge). MEASURED Dec 4, 2026, on LA1.3
+ * at the top wall: 647 asks of the field a waiting step before, 66 after; no place, draw or tick moved.
  */
 export function freeOutward(state: State, ctx: Ctx, place: Vec, radius: number, ux: number, uy: number): Vec {
   let at = place;
   const steps = radius > 0 ? Math.ceil(solidsReach(ctx.data) / radius) : 0;
-  for (let i = 0; i < steps && !freeAt(state, ctx, at, radius); i++) at = { x: at.x + ux * radius, y: at.y + uy * radius };
+  // A field with no word of free places calls every place free (freeAt): nothing is cut there.
+  const held = ctx.modules.field.freePlace !== undefined;
+  for (let i = 0; i < steps; i++) {
+    if (held && pastWalls(state, at, ux, uy)) {
+      let x = at.x;
+      let y = at.y;
+      for (; i < steps; i++) {
+        x = x + ux * radius;
+        y = y + uy * radius;
+      }
+      return { x, y };
+    }
+    if (freeAt(state, ctx, at, radius)) break;
+    at = { x: at.x + ux * radius, y: at.y + uy * radius };
+  }
   return at;
+}
+
+/**
+ * True when a place's centre is past a wall of the level and the way (ux, uy) does not lead back across that
+ * wall: every place further along the way is past it too. The field gives no such place back unmoved, whatever
+ * the thing's radius (the contract's Field.bounds: "The camera's clamp, the director's spawn points, the
+ * ring's slide and freePlace read it"; the field holds a thing inside the walls before it looks at a solid),
+ * so freeAt is false there without the asking. A way with no wall (a null edge) and an Open Field hold nobody.
+ */
+function pastWalls(state: State, at: Vec, ux: number, uy: number): boolean {
+  const b = state.field.bounds;
+  if (b === undefined || b === null) return false;
+  return (b.x0 !== null && at.x < b.x0 && ux <= 0) || (b.x1 !== null && at.x > b.x1 && ux >= 0)
+    || (b.y0 !== null && at.y < b.y0 && uy <= 0) || (b.y1 !== null && at.y > b.y1 && uy >= 0);
 }
 
 /** The point where a ray from the view's centre crosses the view's rectangle grown by `out` on every side. */
@@ -1076,15 +1110,21 @@ function alive(state: State, id: number): boolean {
 /**
  * What stands on the field on this tick, as far as the rows ask (./plan-of-level.ts, LiveNow): a lesson's
  * beat and whether it is an event-only lesson's; the gold runner; an event in play, as the sweep counts it
- * (formSweep: a warning that runs, or a body it brought); the row's last quiet seconds.
+ * (formSweep: a warning that runs, or a body it brought); the event-only flock (ENEMIES-behaviours.md l.649,
+ * "while active"); the row's last quiet seconds.
+ * PICK (l.649, "while active", names no start and no end of the flock's time): from the step its bodies form
+ * outside an edge (its own hand marks the lane from then) to the step the last of them is off the field. To
+ * undo: one line here.
  */
 export function liveNow(state: State, ctx: Ctx, level: LevelData): LiveNow {
   const own = ownOf(state);
+  const brought = bodies(state).filter((e) => e.form === 'event');
   return {
     lessonBeat: state.clock.tick < own.lessonUntil,
     eventLesson: own.eventBeatUntil !== undefined && state.clock.tick < own.eventBeatUntil,
     gold: own.gold !== undefined && own.gold.id >= 0 && alive(state, own.gold.id),
-    scripted: own.pending.length > 0 || bodies(state).some((e) => e.form === 'event'),
+    scripted: own.pending.length > 0 || brought.length > 0,
+    flock: brought.some((e) => e.role === SWEEP_ROLE),
     quiet: quietAt(level, waveS(state, ctx)),
   };
 }

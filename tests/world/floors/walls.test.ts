@@ -16,7 +16,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import type { Bounds } from '../../../src/sim/contract/types';
 import { WALL_LOOK } from '../../../src/world/floors/look';
 import { SOLIDS, registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
-import { FOOT_FRAMES, RAIL_FRAMES, WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
+import { FOOT_FRAMES, MAP_WALL_FOOT, RAIL_FRAMES, WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
 import { lookFor } from '../../../src/world/index';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { PHASE_1_WINDOWS, aspectOf } from '../../scenes/level/run';
@@ -253,7 +253,12 @@ describe('R80: the scene\'s own walls carry the legal ground the painter reads',
     model.tick(state, dev.events);
     const walls = model.list(state, 0).filter((it) => it.kind === 'solid' && it.look === MAP_WALL).map((it) => ({ ...it }) as unknown as WorldItem);
     const byId = new Map<number, WallSide>((Object.keys(MAP_WALL_IDS) as WallSide[]).map((side) => [MAP_WALL_IDS[side], side]));
-    expect(walls.map((w) => byId.get(w.id)).sort()).toEqual(['x0', 'y0']);
+    // R116 (the lines lent to the scene's builder by the lead, Dec 4, 2026, 8:34 PM MT): the scene lists each
+    // wall twice, once in the wall's own form and once more as its foot; a foot that goes missing is red here.
+    const sidesOf = (form: string): (WallSide | undefined)[] => walls.filter((w) => w.form === form).map((w) => byId.get(w.id)).sort();
+    expect(sidesOf('')).toEqual(['x0', 'y0']);
+    expect(sidesOf(MAP_WALL_FOOT)).toEqual(['x0', 'y0']);
+    expect(walls.length).toBe(sidesOf('').length + sidesOf(MAP_WALL_FOOT).length);
     for (const w of walls) {
       expect(groundOf(w), `the wall ${byId.get(w.id)} carries the legal ground`).toEqual(ground);
       // the side the painter of the game reads from the item's own place is the side the scene's id names
@@ -407,6 +412,44 @@ describe('the map wall is IN the game: the switch', () => {
     expect(joint?.columns_as_the_run_px).toBe(joint?.of_px);
     // no new piece: the lower run is cut into as many pieces as GATES 1 had
     expect(made.run_low.pieces.count).toBe(4);
+  });
+
+  it('each of the map wall\'s two gates is a way through the wall: a threshold as deep as the lower wall\'s walk, a side of each pier, the upper\'s iron at the far side and the lower\'s in the near face', { timeout: READ_MS }, () => {
+    // The lead's mail of Dec 4, 2026, 9:45 PM MT, on the nineteenth sheet: "OFFER 2 ALONE is cut, for the upper and
+    // the lower wall's gate in one hand-in", after one pass: "(a) the threshold reads as a top that is walked on ...;
+    // lay it as the lower wall's walk is laid ...; (b) ... one soft shade falling from the iron toward the viewer,
+    // not stripes; (c) its two ends are the piers' sides, not straight uprights". Read from make.json, which
+    // make.py writes from the made runs (way_through; rows and columns of the take, 0 at the run's first).
+    type Way = { threshold_rows_src_px: [number, number]; deep_src_px: number; iron_columns_src_px: [number, number]; iron_foot_row_src_px: number; iron_at: string;
+      sides: { side: string; columns_src_px: [number, number] }[]; shade: { stripes: number; deepest_row_src_px: number; least_row_src_px: number } };
+    type Run = { rows_src_px?: { walk: number }; gate: { x_l: number; x_r: number; way?: Way } };
+    const made = JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as Record<string, Run>;
+    const walk = made.run_low!.rows_src_px!.walk;
+    for (const [name, at] of [[WALL_FRAMES.run.y0, 'the far side'], [WALL_FRAMES.run.y1, 'the near face']] as const) {
+      const gate = made[name]!.gate;
+      const way = gate.way;
+      expect(way, `${name}: make.json reads the way back`).toBeDefined();
+      if (way === undefined) continue;
+      expect(way.deep_src_px, `${name}: as deep as the lower wall's walk`).toBe(walk);
+      expect(way.threshold_rows_src_px[1] - way.threshold_rows_src_px[0]).toBe(way.deep_src_px);
+      expect(way.iron_at, `${name}: where the iron hangs`).toBe(at);
+      // a side of each pier, inside the gate's own width: the two ends are the piers' sides
+      expect(way.sides.map((s) => s.side)).toEqual(['left', 'right']);
+      expect(way.sides[0]!.columns_src_px[0]).toBe(gate.x_l);
+      expect(way.sides[1]!.columns_src_px[1]).toBe(gate.x_r);
+      if (at === 'the far side') {
+        // the iron between the piers' sides, its foot at the threshold's far edge
+        expect(way.iron_columns_src_px).toEqual([way.sides[0]!.columns_src_px[1], way.sides[1]!.columns_src_px[0]]);
+        expect(Math.abs(way.iron_foot_row_src_px - way.threshold_rows_src_px[0])).toBeLessThanOrEqual(1);
+      } else {
+        // the iron over the gate's whole width, its foot at the wall's foot: the way is seen through it
+        expect(way.iron_columns_src_px).toEqual([gate.x_l, gate.x_r]);
+        expect(Math.abs(way.iron_foot_row_src_px - way.threshold_rows_src_px[1])).toBeLessThanOrEqual(1);
+      }
+      // one soft shade, read back from the made threshold: no stripes, deepest at the far edge
+      expect(way.shade.stripes, `${name}: the shade's stripes`).toBe(0);
+      expect(way.shade.deepest_row_src_px).toBeLessThan(way.shade.least_row_src_px);
+    }
   });
 
   it('no dark upright line stands on the upper wall\'s face beside its gate, nor on the lower\'s: the run\'s own stones pass under the piers, and the count on the pieces the game loads is 0', { timeout: READ_MS }, () => {

@@ -10,8 +10,8 @@ import { hashUnit } from '../../core/rng';
 import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
-  ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
+  ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight,
   STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
@@ -30,6 +30,7 @@ import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, 
 import type { GiveWay } from './give-way';
 import { inPaintedMark, markOutsetL } from './in-mark';
 import { wallCut } from './wall-clip';
+import { WALL_FOOT_FORM } from './wall-foot';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
 import { bodyTopL } from '../../world/bodies/top';
@@ -368,6 +369,14 @@ export class SceneModel {
   /** The depths of a walled map's four walls for the view that stands (kinds.ts, mapWallDepths): one object, filled anew a picture. */
   private readonly wallDepths = { x0: 0, x1: 0, y0: 0, y1: 0 };
   private ringDiedAt = -1;
+  /** Where in the list of the picture being made the marks stand that are listed once more as their line (list; R123). */
+  private readonly lined: number[] = [];
+  /**
+   * The line's switch as this model reads it (kinds.ts, MARK_LINE_LISTED; addendum 029, rule 9): the game
+   * never turns it. A dev page and a test do, to set the two pictures side by side (rule 10: "beside the
+   * same without the line").
+   */
+  markLine: boolean = MARK_LINE_LISTED;
   /** The rules' view at the last tick shown to the model and at the one before it: a picture lies between the two. */
   private viewNow: ViewAt | null = null;
   private viewBefore: ViewAt | null = null;
@@ -639,8 +648,9 @@ export class SceneModel {
     // The ring of the fight under way, where it was drawn last while locked: remembered for the band's fade
     // after the boss's death. That is the locked centre once the shown spot has closed on it; a boss that
     // dies before it has (the glide ends with the fight) leaves the band where the ring was last drawn, so
-    // that nothing steps at the death.
-    if (fight && fight.ring && fight.ring.locked && fight.stage === 'fight') {
+    // that nothing steps at the death. A lord's break and his dying are the fight here too (kinds.ts,
+    // drawnStage): the ring is kept at its place through both.
+    if (fight && fight.ring && fight.ring.locked && drawnStage(fight.stage) === 'fight') {
       this.ringSeen = { id: fight.fight, x: at.x, y: at.y, r: fight.ring.r };
       this.ringDiedAt = -1;
     }
@@ -1406,8 +1416,9 @@ export class SceneModel {
    *    x) runs from corner to corner, and its round ends lie in what the other covers.
    *  - Along a way that is open (the Bridge along x: Bounds, null), the wall runs the picture's stretch and
    *    its own depth past each edge of it: its ends are never in the picture.
+   * `form`: the items' form; the walls themselves say none, their feet the foot's (wall-foot.ts, R116).
    */
-  private mapWalls(b: Bounds, view: State['view'], cx: number, cy: number, hw: number, hh: number): void {
+  private mapWalls(b: Bounds, view: State['view'], cx: number, cy: number, hw: number, hh: number, form: string): void {
     const d = mapWallDepths(b, view, this.wallDepths);
     const left = cx - hw;
     const right = cx + hw;
@@ -1416,23 +1427,24 @@ export class SceneModel {
     // The walls along y (a bound of x), then those along x over their ends.
     const y0 = b.y0 ?? top - d.x0;
     const y1 = b.y1 ?? bottom + d.x1;
-    if (b.x0 !== null && left < b.x0) this.mapWall(MAP_WALL_IDS.x0, b, b.x0 - d.x0 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x0 / 2);
-    if (b.x1 !== null && right > b.x1) this.mapWall(MAP_WALL_IDS.x1, b, b.x1 + d.x1 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x1 / 2);
+    if (b.x0 !== null && left < b.x0) this.mapWall(MAP_WALL_IDS.x0, b, form, b.x0 - d.x0 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x0 / 2);
+    if (b.x1 !== null && right > b.x1) this.mapWall(MAP_WALL_IDS.x1, b, form, b.x1 + d.x1 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x1 / 2);
     if (b.y0 !== null && top < b.y0) {
       const x0 = (b.x0 ?? left) - Math.max(d.x0, d.y0);
       const x1 = (b.x1 ?? right) + Math.max(d.x1, d.y0);
-      this.mapWall(MAP_WALL_IDS.y0, b, (x0 + x1) / 2, b.y0 - d.y0 / 2, (x1 - x0) / 2, 0, d.y0 / 2);
+      this.mapWall(MAP_WALL_IDS.y0, b, form, (x0 + x1) / 2, b.y0 - d.y0 / 2, (x1 - x0) / 2, 0, d.y0 / 2);
     }
     if (b.y1 !== null && bottom > b.y1) {
       const x0 = (b.x0 ?? left) - Math.max(d.x0, d.y1);
       const x1 = (b.x1 ?? right) + Math.max(d.x1, d.y1);
-      this.mapWall(MAP_WALL_IDS.y1, b, (x0 + x1) / 2, b.y1 + d.y1 / 2, (x1 - x0) / 2, 0, d.y1 / 2);
+      this.mapWall(MAP_WALL_IDS.y1, b, form, (x0 + x1) / 2, b.y1 + d.y1 / 2, (x1 - x0) / 2, 0, d.y1 / 2);
     }
   }
 
-  private mapWall(id: number, b: Bounds, x: number, y: number, hx: number, hy: number, r: number): void {
+  private mapWall(id: number, b: Bounds, form: string, x: number, y: number, hx: number, hy: number, r: number): void {
     const it = this.item('solid', id, x, y, r);
     it.look = MAP_WALL;
+    it.form = form;
     it.x2 = hx;
     it.y2 = hy;
     // The legal ground itself, for the wall's painter (kinds.ts, DrawItem.bounds; kit/REQUESTS.md R80): the
@@ -1475,6 +1487,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined;
+    it.line = undefined; it.maker = undefined;
     this.out.push(it);
     return it;
   }
@@ -1592,6 +1605,16 @@ export class SceneModel {
       ground.lordRing = ring;
     }
 
+    // The feet of a walled map's walls (wall-foot.ts; kit/REQUESTS.md R116; the lead's order of Dec 4, 2026,
+    // 8:22 PM MT): each wall the picture reaches listed once more, the same item with the foot's form, "AFTER
+    // the ground and BEFORE the danger marks". Its painter lays the wall's cast shade and the small things at
+    // its foot (src/world/floors/walls.ts), which a mark at the foot lies over; the wall above stays where it
+    // is, over the marks (below, R99).
+    // PICK (the row names the two ends and no place among the floor's own things between them): right after
+    // the ground, as the floor's paint: under a solid that lies flat, a prop, a boss's ring, a lord's props
+    // and every splash. To undo: move this one line down.
+    if (state.field.bounds !== undefined) this.mapWalls(state.field.bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach, WALL_FOOT_FORM);
+
     // The solid props near the view (the window the field keeps: src/sim/contract/README.md, "The solids").
     // They do not move: no place between two ticks.
     // A solid that stands (kinds.ts, STANDING_SOLIDS) is not listed here: it is kept for the bodies' order
@@ -1668,7 +1691,8 @@ export class SceneModel {
     } else if (fight && fight.ring && fight.stage !== 'dead') {
       const spot = this.ringDrawnAt(fight, now, a);
       const it = this.item('arena', fight.fight, spot.x, spot.y, fight.ring.r);
-      it.form = fight.stage;
+      // A lord's break and his dying draw as the fight draws (kinds.ts, drawnStage).
+      it.form = drawnStage(fight.stage);
       if (fight.ring.locked) {
         it.flags |= FLAG.set;
         it.t = this.wallRises > 0 ? clamp01((now + a - fight.warningUntil) / this.wallRises) : 1;
@@ -1705,7 +1729,15 @@ export class SceneModel {
     // layer (the manager's BUILD-47, point 4 (b)). The stain that stays is not this item: it is the line's
     // own shape, kept by `keptUntil` among the ground shapes. To undo: move this one line.
     for (const fx of this.effects) if (isSplash(fx)) this.effect(fx, flashNow, a, rx, ry);
-    for (const h of marks) this.hazard(h, now, a, false, state.enemies);
+    // Each mark of rule 6 is listed once more as its line, after the bodies (below; R123, addendum 029): where
+    // its items stand in the list is kept.
+    const lined = this.lined;
+    lined.length = 0;
+    for (const h of marks) {
+      const from = this.out.length;
+      this.hazard(h, now, a, false, state.enemies);
+      if (this.markLine && isLined(h)) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') lined.push(i);
+    }
     if (fight) this.wallMarks(state, fight, now, a);
 
     // The knight's weapons' shapes that lie on the ground (kit/REQUESTS.md R60; the lead's ruling of Dec 3,
@@ -1716,7 +1748,7 @@ export class SceneModel {
     // ground danger mark under them reads"): over the danger marks, as that line has them, and under the
     // gems, the gold, the pickups and the chests, which nothing of the knight's should veil. To undo: move
     // this one call.
-    this.shapes(state, now, a, rx, ry, true);
+    this.shapes(state, now, a, rx, ry, SHAPE_LAYER.ground);
 
     // A revive's paint on the floor (kinds.ts, RING_REVIVE_FLOOR; the lead's order of Dec 3, 2026, 1:52 PM
     // MT: "They are floor paint: laid under every body"): under every body and the knight, over the ground
@@ -1743,7 +1775,7 @@ export class SceneModel {
     // PICK (the ruling names no place among the things over the floor): under the gems, the gold, the
     // pickups and the chests, which lie on the legal ground and are never to be hidden by its edge. To undo:
     // move this block.
-    if (bounds !== undefined) this.mapWalls(bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach);
+    if (bounds !== undefined) this.mapWalls(bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach, '');
     for (let pass = 0; pass < EDGE_PASSES.length; pass++) {
       for (const so of edge) {
         if (so.class !== EDGE_PASSES[pass]) continue;
@@ -1982,6 +2014,25 @@ export class SceneModel {
     // The solids lower down than every body.
     layUpTo(true, 0);
 
+    // THE LINE of each danger mark (kit/REQUESTS.md R123; kit/addenda/029-the-pale-line-of-a-danger-mark.md,
+    // rule 5: "The line lies above every body and above a body's status marks and ice. It lies under every
+    // health mark, under the knight and under all that is drawn after him"): every mark of rule 6 (kinds.ts,
+    // isLined), once more, in the order the marks were laid in (the soonest last, on top), with every field
+    // of the first and the word `line` (src/contracts/world.ts, WorldItem.line: "every field of the mark
+    // stands on it as on the first, the same numbers of the same picture"). In every picture the mark is
+    // listed in, its tell and its strike alike, holed or whole (rule 7). With the switch off (markLine;
+    // kinds.ts, MARK_LINE_LISTED; rule 9) none is listed and the list is as it was.
+    // PICK (rule 5 says "above every body" and names no place against a solid that stands lower down than
+    // every body, which is laid right above; kit/02-SUBJECT.md l.82 orders what stands and not a mark's
+    // line): after those solids too, so the line is the last thing before the health marks, as it is over
+    // every solid that stands among the bodies. To undo: move this block above the `layUpTo(true, 0)` over it.
+    for (const i of this.lined) {
+      const first = this.out[i]!;
+      const it = this.item('hazard', first.id, first.x, first.y, first.size);
+      Object.assign(it, first);
+      it.line = true;
+    }
+
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
     // every body and under the rider. Its place is the bar's middle: clear of the body as drawn where a
     // painter lays the body (R12), and where the stand-in's own top is where none does.
@@ -2007,6 +2058,16 @@ export class SceneModel {
     // him is not the cure if it hides him). MEASURED by the effects' painter: listed over him, a take's glint
     // lay on the horse's body when he rode down the screen. It rests on that word and on no plan line.
     // To undo: isTakeRing gives false.
+    // Before them, in the same pass, the knight's own steel pulse (its circle) and his frost breath (its
+    // sector), live and kept alike (kit/REQUESTS.md R124; the lead's order of Dec 4, 2026, 5:29 PM MT: "THE
+    // KNIGHT'S PICTURE IS DRAWN OVER HIS OWN STEEL PULSE AND HIS OWN FROST BREATH ... under the knight and
+    // over every enemy and its marks, after the bodies and their health marks, before the rider's item";
+    // kinds.ts, SHAPES_UNDER_THE_KNIGHT). "Known and wanted with it: the striking parts of winding bodies and
+    // the enemy shots then lie OVER the pulse and the breath."
+    // PICK (the order names the pass and not the order inside it; no plan line): the shapes first, the rings
+    // of a take over them, so that a take's small glint is not lost under a wave as wide as the pulse.
+    // To undo: the two lines change places.
+    this.shapes(state, now, a, rx, ry, SHAPE_LAYER.underKnight);
     for (const fx of this.effects) if (isTakeRing(fx)) this.effect(fx, flashNow, a, rx, ry);
 
     const r = this.item('rider', 0, rx, ry, this.riderR);
@@ -2108,11 +2169,12 @@ export class SceneModel {
 
     // The knight's weapons' shapes (R24), over the shots: those of the rules' list in its order (slot order),
     // then those that left it, kept on for the scene's short time. The shapes that lie on the ground are not
-    // among them: they were laid under the bodies (above; kinds.ts, GROUND_SHAPE_LOOKS).
+    // among them: they were laid under the bodies (above; kinds.ts, GROUND_SHAPE_LOOKS). Nor are the pulse's
+    // circle and the breath's sector: they were laid under the knight (above; R124).
     // PICK (no line of the plan orders a weapon's shape among the bodies; game-plan/BALANCE-feel.md l.326:
     // a solid never blocks "player weapons"): over the bodies, the knight and the shots, so that none hides
     // where a weapon hits; under the scene's own marks of a hit.
-    this.shapes(state, now, a, rx, ry, false);
+    this.shapes(state, now, a, rx, ry, SHAPE_LAYER.over);
 
     // The gold cue of each elite going off that this picture shows (kit/REQUESTS.md R36): an item of its own
     // on the kind `ring`, the look `going`, at his shown place, with his way, his radius and his form; `t`
@@ -2194,12 +2256,13 @@ export class SceneModel {
   }
 
   /**
-   * The knight's weapons' shapes of one layer: those that lie on the ground (`ground`), or the others. Those
-   * of the rules' list in its order (slot order), then those that left it, kept on for the scene's short time.
+   * The knight's weapons' shapes of one layer (shapeLayer): those that lie on the ground, those listed under
+   * the knight, or the others. Those of the rules' list in its order (slot order), then those that left it,
+   * kept on for the scene's short time. Every shape is of one layer and no other, so it is listed once.
    */
-  private shapes(state: State, now: number, a: number, rx: number, ry: number, ground: boolean): void {
+  private shapes(state: State, now: number, a: number, rx: number, ry: number, layer: ShapeLayer): void {
     for (const sh of state.shapes ?? NO_SHAPES) {
-      if (isGroundShape(sh.weapon) !== ground) continue;
+      if (shapeLayer(sh.weapon, sh.shape.kind) !== layer) continue;
       const seen = this.shapesSeen.get(sh.id);
       const kept = seen !== undefined && seen.tick === now;
       const it = this.item('shape', sh.id, 0, 0, 0);
@@ -2222,7 +2285,7 @@ export class SceneModel {
       it.t = span > 0 ? clamp01((now + a - sh.from) / span) : 1;
     }
     for (const [id, seen] of this.shapesSeen) {
-      if (seen.tick >= now || isGroundShape(seen.item.look) !== ground) continue;
+      if (seen.tick >= now || shapeLayer(seen.item.look, seen.item.shape) !== layer) continue;
       const from = seen.item;
       const it = this.item('shape', id, from.x, from.y, from.size);
       it.x2 = from.x2; it.y2 = from.y2; it.size2 = from.size2; it.angle = from.angle; it.arc = from.arc;
@@ -2377,6 +2440,10 @@ export class SceneModel {
       }
     } else {
       it.look = hazardLook(shape, h.class);
+      // The body that laid it (kinds.ts, DrawItem.maker; R123): the rules' owner where a body of the row
+      // enemy made it (src/sim/contract/types.ts, Hazard.ownerId: "The enemy that made it (its id), or -1
+      // for one of the field"); none on a boss's mark.
+      if (!shot && h.owner === 'enemies' && h.ownerId >= 0) it.maker = h.ownerId;
     }
     if (h.phase !== 'tell') {
       it.t = 1;
@@ -2746,6 +2813,22 @@ function holeOf(shape: HazardShape): DrawItem['hole'] {
   if (!isHoled(shape)) return undefined;
   const box = laneOf(shape.hole)!;
   return { x: box.x0, y: box.y0, x2: box.x1, y2: box.y1, size: box.r, size2: box.half ?? 0, angle: box.way ?? 0 };
+}
+
+/** The three places of the list a weapon's shape is listed at (list; shapes). */
+const SHAPE_LAYER = { ground: 'ground', underKnight: 'underKnight', over: 'over' } as const;
+type ShapeLayer = (typeof SHAPE_LAYER)[keyof typeof SHAPE_LAYER];
+
+/**
+ * The place of a weapon's shape of that look and that kind of geometry: on the ground under every body
+ * (kinds.ts, GROUND_SHAPE_LOOKS), under the knight and over the enemies (SHAPES_UNDER_THE_KNIGHT, R124), or
+ * over the bodies, the knight and the shots as every other shape is. A ground look is on the ground whatever
+ * its geometry, as before R124. The kind is the rules' own (WeaponShape.shape.kind), as the item keeps it
+ * for a kept shape.
+ */
+function shapeLayer(look: string, kind: string | undefined): ShapeLayer {
+  if (isGroundShape(look)) return SHAPE_LAYER.ground;
+  return isShapeUnderTheKnight(look, kind) ? SHAPE_LAYER.underKnight : SHAPE_LAYER.over;
 }
 
 /** True for the ring of a take: listed under the knight and over the enemies (list; kinds.ts, RINGS_OF_A_TAKE). */

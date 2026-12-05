@@ -10,6 +10,7 @@ import type { Bounds, SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { GROUND_SHAPE_LOOKS, MAP_GATE, MAP_WALL, RIDER_FORM, RING_REVIVE_FLOOR, isGroundShape, isKnight, riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
+import { isWallFoot } from '../../../src/scenes/level/wall-foot';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
 
@@ -21,7 +22,8 @@ const ALPHAS = [0, 0.5, 1] as const;
 const UNDER: readonly ItemKind[] = ['ground', 'arena', 'warning', 'hazard'];
 const OVER: readonly ItemKind[] = ['gem', 'coin', 'pickup', 'chest', 'enemy', 'status', 'health', 'shot', 'trace', 'spark', 'burst', 'number'];
 
-const isEdge = (it: DrawItem): boolean => it.kind === 'solid' && (it.look === MAP_WALL || it.look === MAP_GATE);
+/** The edge that stands over the floor's paint: a wall's foot (wall-foot.ts, R116) is the same item listed under the marks, and is not it. */
+const isEdge = (it: DrawItem): boolean => it.kind === 'solid' && (it.look === MAP_WALL || it.look === MAP_GATE) && !isWallFoot(it);
 
 /**
  * The demo state with the rules' safety running, a ground shape of the knight's about him, a danger mark on
@@ -72,7 +74,7 @@ describe('a walled map\'s edge in the list (R99)', () => {
           expect(lastEdge - firstEdge + 1, name).toBe(edges.length);
           // What lies on the floor, each kind met: before the edge's first item.
           const floor = [
-            ...list.filter((it) => UNDER.includes(it.kind)),
+            ...list.filter((it) => UNDER.includes(it.kind) && it.line !== true),
             ...list.filter((it) => it.kind === 'shape' && isGroundShape(it.look)),
             ...list.filter((it) => it.kind === 'ring' && it.look === RING_REVIVE_FLOOR),
             ...list.filter((it) => it.kind === 'rider' && it.form === RIDER_FORM.safetyRing),

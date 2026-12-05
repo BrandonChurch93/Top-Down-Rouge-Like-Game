@@ -1,0 +1,284 @@
+{
+ "made_by": [
+  "cut-keys.py",
+  "derive.py"
+ ],
+ "files": {
+  "assets-src/body-la1-brigand-crossbowman/keys/arrival-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_arrival.png",
+   "sha256": "198ead82d661ead0dd2b8a4f402598a57c6acb7510ed97690c270aa793eb9a54"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/arrival-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_arrival.png",
+   "sha256": "198ead82d661ead0dd2b8a4f402598a57c6acb7510ed97690c270aa793eb9a54"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/arrival-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_arrival.png",
+   "sha256": "198ead82d661ead0dd2b8a4f402598a57c6acb7510ed97690c270aa793eb9a54"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/arrival-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_arrival.png",
+   "sha256": "198ead82d661ead0dd2b8a4f402598a57c6acb7510ed97690c270aa793eb9a54"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/arrival-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_arrival.png",
+   "sha256": "198ead82d661ead0dd2b8a4f402598a57c6acb7510ed97690c270aa793eb9a54"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/arrival-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_arrival.png",
+   "sha256": "198ead82d661ead0dd2b8a4f402598a57c6acb7510ed97690c270aa793eb9a54"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/arrival-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_arrival.png",
+   "sha256": "198ead82d661ead0dd2b8a4f402598a57c6acb7510ed97690c270aa793eb9a54"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/arrival-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_arrival.png",
+   "sha256": "198ead82d661ead0dd2b8a4f402598a57c6acb7510ed97690c270aa793eb9a54"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/arrival-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_arrival.png",
+   "sha256": "198ead82d661ead0dd2b8a4f402598a57c6acb7510ed97690c270aa793eb9a54"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/death-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_death.png",
+   "sha256": "8af475bb7f79b8a86804c83147e82543bc019630029a867065451425263b1403"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/death-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_death.png",
+   "sha256": "8af475bb7f79b8a86804c83147e82543bc019630029a867065451425263b1403"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/death-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_death.png",
+   "sha256": "8af475bb7f79b8a86804c83147e82543bc019630029a867065451425263b1403"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/death-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_death.png",
+   "sha256": "8af475bb7f79b8a86804c83147e82543bc019630029a867065451425263b1403"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/death-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_death.png",
+   "sha256": "8af475bb7f79b8a86804c83147e82543bc019630029a867065451425263b1403"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/death-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_death.png",
+   "sha256": "8af475bb7f79b8a86804c83147e82543bc019630029a867065451425263b1403"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/death-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_death.png",
+   "sha256": "8af475bb7f79b8a86804c83147e82543bc019630029a867065451425263b1403"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/death-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_death.png",
+   "sha256": "8af475bb7f79b8a86804c83147e82543bc019630029a867065451425263b1403"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/death-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_death.png",
+   "sha256": "8af475bb7f79b8a86804c83147e82543bc019630029a867065451425263b1403"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/hit-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png",
+   "sha256": "9399514ce6470ed592599b17f771561a2081d0b281a69cf28f569853cd770946"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/hit-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png",
+   "sha256": "9399514ce6470ed592599b17f771561a2081d0b281a69cf28f569853cd770946"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/hit-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png",
+   "sha256": "9399514ce6470ed592599b17f771561a2081d0b281a69cf28f569853cd770946"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/hit-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png",
+   "sha256": "9399514ce6470ed592599b17f771561a2081d0b281a69cf28f569853cd770946"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/hit-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png",
+   "sha256": "9399514ce6470ed592599b17f771561a2081d0b281a69cf28f569853cd770946"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/hit-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png",
+   "sha256": "9399514ce6470ed592599b17f771561a2081d0b281a69cf28f569853cd770946"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/idle-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png",
+   "sha256": "9399514ce6470ed592599b17f771561a2081d0b281a69cf28f569853cd770946"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/idle-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png",
+   "sha256": "9399514ce6470ed592599b17f771561a2081d0b281a69cf28f569853cd770946"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/idle-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png",
+   "sha256": "9399514ce6470ed592599b17f771561a2081d0b281a69cf28f569853cd770946"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/idle-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png",
+   "sha256": "9399514ce6470ed592599b17f771561a2081d0b281a69cf28f569853cd770946"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/idle-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png",
+   "sha256": "9399514ce6470ed592599b17f771561a2081d0b281a69cf28f569853cd770946"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/idle-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png",
+   "sha256": "9399514ce6470ed592599b17f771561a2081d0b281a69cf28f569853cd770946"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/move-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_move.png",
+   "sha256": "a973f6a731d18289b85bbd7c76579cdd406d683aa6447f2a75fde8ff4227d0e3"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/move-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_move.png",
+   "sha256": "a973f6a731d18289b85bbd7c76579cdd406d683aa6447f2a75fde8ff4227d0e3"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/move-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_move.png",
+   "sha256": "a973f6a731d18289b85bbd7c76579cdd406d683aa6447f2a75fde8ff4227d0e3"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/move-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_move.png",
+   "sha256": "a973f6a731d18289b85bbd7c76579cdd406d683aa6447f2a75fde8ff4227d0e3"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/move-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_move.png",
+   "sha256": "a973f6a731d18289b85bbd7c76579cdd406d683aa6447f2a75fde8ff4227d0e3"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/move-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_move.png",
+   "sha256": "a973f6a731d18289b85bbd7c76579cdd406d683aa6447f2a75fde8ff4227d0e3"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/move-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_move.png",
+   "sha256": "a973f6a731d18289b85bbd7c76579cdd406d683aa6447f2a75fde8ff4227d0e3"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/move-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_move.png",
+   "sha256": "a973f6a731d18289b85bbd7c76579cdd406d683aa6447f2a75fde8ff4227d0e3"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/move-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_move.png",
+   "sha256": "a973f6a731d18289b85bbd7c76579cdd406d683aa6447f2a75fde8ff4227d0e3"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/move-4.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_move.png",
+   "sha256": "a973f6a731d18289b85bbd7c76579cdd406d683aa6447f2a75fde8ff4227d0e3"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/move-4.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_move.png",
+   "sha256": "a973f6a731d18289b85bbd7c76579cdd406d683aa6447f2a75fde8ff4227d0e3"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/move-4.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_move.png",
+   "sha256": "a973f6a731d18289b85bbd7c76579cdd406d683aa6447f2a75fde8ff4227d0e3"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/recovery-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_recovery.png",
+   "sha256": "5055bff2ad2517390b2cd19d919e44b30b71289512bcf9b383d2fc94a90c3bdd"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/recovery-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_recovery.png",
+   "sha256": "5055bff2ad2517390b2cd19d919e44b30b71289512bcf9b383d2fc94a90c3bdd"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/recovery-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_recovery.png",
+   "sha256": "5055bff2ad2517390b2cd19d919e44b30b71289512bcf9b383d2fc94a90c3bdd"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/recovery-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_recovery.png",
+   "sha256": "5055bff2ad2517390b2cd19d919e44b30b71289512bcf9b383d2fc94a90c3bdd"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/recovery-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_recovery.png",
+   "sha256": "5055bff2ad2517390b2cd19d919e44b30b71289512bcf9b383d2fc94a90c3bdd"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/recovery-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_recovery.png",
+   "sha256": "5055bff2ad2517390b2cd19d919e44b30b71289512bcf9b383d2fc94a90c3bdd"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/recovery-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_recovery.png",
+   "sha256": "5055bff2ad2517390b2cd19d919e44b30b71289512bcf9b383d2fc94a90c3bdd"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/recovery-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_recovery.png",
+   "sha256": "5055bff2ad2517390b2cd19d919e44b30b71289512bcf9b383d2fc94a90c3bdd"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/recovery-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_recovery.png",
+   "sha256": "5055bff2ad2517390b2cd19d919e44b30b71289512bcf9b383d2fc94a90c3bdd"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/strike-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_strike.png",
+   "sha256": "27e46883632a03147c28559c772aba24e71ec0888cac52f34587b80a760b99a6"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/strike-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_strike.png",
+   "sha256": "27e46883632a03147c28559c772aba24e71ec0888cac52f34587b80a760b99a6"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/strike-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_strike.png",
+   "sha256": "27e46883632a03147c28559c772aba24e71ec0888cac52f34587b80a760b99a6"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/strike-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_strike.png",
+   "sha256": "27e46883632a03147c28559c772aba24e71ec0888cac52f34587b80a760b99a6"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/strike-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_strike.png",
+   "sha256": "27e46883632a03147c28559c772aba24e71ec0888cac52f34587b80a760b99a6"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/strike-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_strike.png",
+   "sha256": "27e46883632a03147c28559c772aba24e71ec0888cac52f34587b80a760b99a6"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/strike-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_strike.png",
+   "sha256": "27e46883632a03147c28559c772aba24e71ec0888cac52f34587b80a760b99a6"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/strike-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_strike.png",
+   "sha256": "27e46883632a03147c28559c772aba24e71ec0888cac52f34587b80a760b99a6"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/strike-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_strike.png",
+   "sha256": "27e46883632a03147c28559c772aba24e71ec0888cac52f34587b80a760b99a6"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/windup-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_windup.png",
+   "sha256": "b171a02d3849fb5e2b99d9c3491cabe72a419fd46c0c7db15204518f44b03ddb"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/windup-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_windup.png",
+   "sha256": "b171a02d3849fb5e2b99d9c3491cabe72a419fd46c0c7db15204518f44b03ddb"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/windup-1.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_windup.png",
+   "sha256": "b171a02d3849fb5e2b99d9c3491cabe72a419fd46c0c7db15204518f44b03ddb"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/windup-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_windup.png",
+   "sha256": "b171a02d3849fb5e2b99d9c3491cabe72a419fd46c0c7db15204518f44b03ddb"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/windup-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_windup.png",
+   "sha256": "b171a02d3849fb5e2b99d9c3491cabe72a419fd46c0c7db15204518f44b03ddb"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/windup-2.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_windup.png",
+   "sha256": "b171a02d3849fb5e2b99d9c3491cabe72a419fd46c0c7db15204518f44b03ddb"
+  },
+  "assets-src/body-la1-brigand-crossbowman/keys/windup-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_windup.png",
+   "sha256": "b171a02d3849fb5e2b99d9c3491cabe72a419fd46c0c7db15204518f44b03ddb"
+  },
+  "assets-src/body-la1-brigand-crossbowman/edge/windup-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_windup.png",
+   "sha256": "b171a02d3849fb5e2b99d9c3491cabe72a419fd46c0c7db15204518f44b03ddb"
+  },
+  "assets-src/body-la1-brigand-crossbowman/flash/windup-3.png": {
+   "original": "assets-src/body-la1-brigand-crossbowman/original/t1_windup.png",
+   "sha256": "b171a02d3849fb5e2b99d9c3491cabe72a419fd46c0c7db15204518f44b03ddb"
+  }
+ }
+}
