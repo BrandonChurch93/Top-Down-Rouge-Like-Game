@@ -58,7 +58,23 @@
    "pitchPx": 57.38,
    "highPx": 719,
    "underPx": 47,
-   "widePx": 317
+   "widePx": 317,
+   "barOff": {
+    "left": {
+     "wasPx": 137,
+     "isPx": 149
+    },
+    "right": {
+     "wasPx": 140,
+     "isPx": 149
+    },
+    "rows": [
+     527,
+     562
+    ],
+    "halfPitchPx": 143.44,
+    "overPx": 6
+   }
   }
  },
  "reference": {

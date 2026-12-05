@@ -1,15 +1,16 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
-## Dec 5, 2026, 8:22 AM MT (clock read at writing): PIKES 1 (the pike clump's keys and the three sheets at the game's size; the height to be ruled)
+## Dec 5, 2026, 8:26 AM MT (clock read at writing): PIKES 1 (the pike clump's keys and the three sheets at the game's size; the height to be ruled)
 
 ### PIKES 1, `agent/body-vane` (over 78bd36b1; the pike part's folder, one row of ASSETS.md, this report; no code of the game, no test, no frame of a pack)
 - THE ORDER (the lead, Dec 5, 7:16 AM MT, point 5): the keys, then the sheet at the game's size, built floor, 100 percent, wide and upright phone: (a) the clumps as one closed row with the gap open; (b) the standing row at two heights with Vane, the knight and a Battering Rammer before and behind it, and whether the row takes the floor's rule; (c) the rising and sinking as steps of the game's clock beside the Heavy.
 - WHAT IS MADE (`assets-src/body-la1-castellan-vane-pikes/`): `keys.json`, `cut-keys.py`, `keys/` (rise-1, rise-2, rise-3, stand-1, index.json), `row-sheet.py`, `RECIPE.md`, five sheets and `row-sheet.json` under `proof/`. `part.json` is NOT written: the height is not ruled.
+- THE BAR (the floors' builder's line by the lead, 8:24 AM MT): `stand-1`'s locking bar runs off both sides (`cut-keys.py`, `bar_off`): MEASURED 137 and 140 px from the foot before, 149 px on both now, half the clump's pitch 143.44 px. LOOKED AT: three clumps a pitch apart at the key's own pixels, and the wide sheet's row at 300 percent: one bar, no join seen.
 - MEASURED by `row-sheet.py` before it writes: wide, at Vane's shoulder (1.804 L): 10 clumps a half, 3 px at most between two clumps against 6 px between two pikes, no hole in the chips, the gap 2.04 L bare; wide, at the mounted knight's helmet (1.17 L): 15 clumps a half, 3 px at most between two clumps against 4 px between two pikes, no hole in the chips, the gap 2.06 L bare. The upright phone's figures are in `RECIPE.md`. No two pictures set side by side are equal.
 - THE CLOCK (read from src/data, 60 ticks a second): Heavy on tick 11 of the strike's 21; the prop from tick 12 to 79 (READ in the lords' code, not run); the first tip one tick after the Heavy.
 - THE FLOOR'S RULE: not taken as built (READ, not run: main 5c604899 kinds.ts l.599; agent/scene-t48 a4fddd60 model.ts l.1775 to l.1781). The sheet shows the row whole and thinned by this script's stand-in of give-way.ts: STATED.
 - STATED: the two heights (a ruler by eye); the ring's radius (the lords' builder's probe).
-- WHAT A FRESH EYE WOULD FAULT: the eight rows of the pike part's `RECIPE.md`.
+- WHAT A FRESH EYE WOULD FAULT: the nine rows of the pike part's `RECIPE.md`.
 - LOOKED AT by me: the five sheets whole; the wide sheet of the two heights at its own pixels in its upper half.
 - TAKES: none in this block. The pike part stands at 1 made, 1 kept; Vane at 28 made, 27 kept.
 - NOT RUN: no whole run, no npm test, no tsc (nothing they read is changed). Two runs of my own proof page for the stills (`proof.mjs --lance 59 --few`, wide and upright phone), each alone.

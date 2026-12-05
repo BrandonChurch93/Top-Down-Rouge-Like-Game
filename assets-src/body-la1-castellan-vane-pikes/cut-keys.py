@@ -39,6 +39,38 @@ def scaled(im, f):
     return Image.fromarray(np.clip(np.round(np.concatenate([rgb, al], -1)), 0, 255).astype(np.uint8), 'RGBA')
 
 
+def bar_off(can, foot_x, pitch, rule, name):
+    """The locking bar run off both sides of the clump (the floors' builder's line, the lead, Dec 5, 2026, 8:24 AM MT:
+    the bars of neighbour clumps meet end to end and the join shows unless a clump's bar runs off both sides).
+    The bar's rows are those that hold paint in the bare column between two pikes. Its end cap goes, and the bar's own
+    iron between the two outer pikes is laid on outward, mirrored, to half the clump's pitch and `overPx` more."""
+    px = np.asarray(can).copy(); al = px[..., 3] >= ALPHA_MIN
+    half = pitch * PIKES / 2
+    between = int(round(foot_x - pitch * 1.5))                      # the bare column between the first two pikes
+    rows = np.where(al[:, between - 2:between + 3].all(1))[0]
+    rows = rows[rows < al.shape[0] // 2 + 200]
+    runs = np.split(rows, np.where(np.diff(rows) > 1)[0] + 1)
+    bar = max(runs, key=len); y0, y1 = int(bar[0]), int(bar[-1]) + 1
+    if not (rule['barRowsMin'] <= y1 - y0 <= rule['barRowsMax']): stop(f'{name}: the bar is {y1 - y0} rows high, outside what keys.json names')
+    mid = (y0 + y1) // 2; xs = np.where(al[mid])[0]; x0, x1 = int(xs[0]), int(xs[-1]) + 1
+    cap = rule['capPx']; plain = int(round(pitch * rule['plainShare']))     # the plain iron between two rivets
+    out = {}
+    for side in (-1, 1):
+        inner = x0 + cap if side < 0 else x1 - cap                   # where the kept bar ends
+        to = int(round(foot_x + side * (half + rule['overPx'])))      # where the bar must reach
+        n = abs(to - inner)
+        if n > plain: stop(f'{name}: the bar must run {n} px on and the plain iron between two rivets is {plain} px')
+        c = int(round(foot_x + side * pitch * 1.5))                   # the middle between the two outer pikes
+        src = px[y0:y1, c - plain // 2:c - plain // 2 + n][:, ::-1] if side > 0 else px[y0:y1, c + plain // 2 - n:c + plain // 2][:, ::-1]
+        if side < 0:
+            px[y0:y1, x0:inner] = 0; px[y0:y1, to:inner] = src
+        else:
+            px[y0:y1, inner:x1] = 0; px[y0:y1, inner:to] = src
+        out['left' if side < 0 else 'right'] = dict(wasPx=abs(int(round(foot_x)) - (x0 if side < 0 else x1)), isPx=abs(int(round(foot_x)) - to))
+    out.update(rows=[y0, y1], halfPitchPx=round(half, 2), overPx=rule['overPx'])
+    return Image.fromarray(px, 'RGBA'), out
+
+
 def main():
     k = json.load(open(os.path.join(HERE, 'keys.json')))
     im = Image.open(os.path.join(HERE, k['sheet'])).convert('RGBA')
@@ -74,6 +106,9 @@ def main():
         px = round(cv['footX'] - (mid - f['x0']) * factor)
         py = round(cv['footY'] - (gy - f['top']) * factor)
         can = Image.new('RGBA', (cv['width'], cv['height']), (0, 0, 0, 0)); can.alpha_composite(cut, (px, py))
+        off = None
+        if f['name'] in k.get('barOff', {}).get('keys', []):
+            can, off = bar_off(can, cv['footX'], ref['pitch'], k['barOff'], f['name'])
         al = np.asarray(can)[..., 3] >= ALPHA_MIN
         yy, xx = np.where(al)
         if xx.min() <= 0 or yy.min() <= 0 or xx.max() >= cv['width'] - 1 or yy.max() >= cv['height'] - 1: stop(f"{f['name']}: paint at the canvas's edge")
@@ -83,6 +118,7 @@ def main():
         index['keys'][f['name']] = dict(box=[int(xx.min()), int(yy.min()), int(xx.max()) + 1, int(yy.max()) + 1], factor=round(factor, 4),
                                         pitchPx=round(f['pitch'] * factor, 2), highPx=int(cv['footY'] - yy.min()), underPx=under,
                                         widePx=int(xx.max() + 1 - xx.min()))
+        if off: index['keys'][f['name']]['barOff'] = off
     st = index['keys']['stand-1']
     index['reference'] = dict(heightPx=st['highPx'], say='the standing clump from its ground line to its tallest tip, on the canvas')
     index['clumpPitchPx'] = round(st['pitchPx'] * PIKES, 2)

@@ -2,7 +2,7 @@
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
-Kept by knight_painter (Q4), by the lead's order of Dec 5, 2026, 3:44 AM MT (the lord's props with Vane) and its ruling of 7:16 AM MT, point 5 (the look is right; the clump as the part, laid by code side by side; the height not ruled). Written Dec 5, 2026, 8:22 AM MT (clock read at writing).
+Kept by knight_painter (Q4), by the lead's order of Dec 5, 2026, 3:44 AM MT (the lord's props with Vane) and its ruling of 7:16 AM MT, point 5 (the look is right; the clump as the part, laid by code side by side; the height not ruled). Written Dec 5, 2026, 8:26 AM MT (clock read at writing).
 
 ## What the card asks (game-plan/ENEMIES-lords.md, V3)
 
@@ -18,6 +18,8 @@ Kept by knight_painter (Q4), by the lead's order of Dec 5, 2026, 3:44 AM MT (the
 - `python3 assets-src/body-la1-castellan-vane-pikes/cut-keys.py` finds the four figures by the empty columns between them and lays each on a canvas of 400 by 900 with the middle of its five pikes on footX and its ground line on footY (200, 800).
 - THE ANCHOR is the ground line: where the shafts go into the chips, read by eye at 300 percent on the take (`keys.json`, `groundY`, with its words). It is the row's spine. The front half of the collar of chips lies before it, and `keys.json` names that for each key in `ground`.
 - ONE SCALE: the figures are held to the standing clump by the pitch of their five pikes. MEASURED (`keys/index.json`): `rise-1` factor 1.0775, 162 px high over the line, 331 px wide; `rise-2` factor 1.0338, 367 px high over the line, 320 px wide; `rise-3` factor 0.9935, 525 px high over the line, 316 px wide; `stand-1` factor 1.0, 719 px high over the line, 317 px wide. The standing clump is 719 px from its ground line to its tallest tip (`reference.heightPx`).
+- THE BAR RUNS OFF BOTH SIDES of `stand-1` (the floors' builder's line by the lead, Dec 5, 2026, 8:24 AM MT: the bars of neighbour clumps meet end to end and the join shows otherwise). `cut-keys.py` (`bar_off`; `keys.json`, `barOff`, with its words) takes the bar's end cap off and lays the bar's own plain iron on outward, mirrored, to half the clump's pitch and 6 px more. MEASURED: the bar reached 137 px left and 140 px right of the foot and now reaches 149 px on both; half the pitch is 143.44 px, so two clumps a pitch apart lap by 12 px of the canvas. The paint is the take's own iron moved; no pixel is drawn by hand.
+- FOR WHOEVER LAYS IT: four keys, one canvas, one foot anchor (`keys/index.json`: `canvas.footX`, `canvas.footY`); the step from clump to clump is `clumpPitchPx` of the canvas AT MOST (not the key's box: the collar and the bar lap the neighbour).
 - THE SETS: `rise` (three keys), `stand` (one). The sinking is the rise's keys from last to first: not painted anew, so not a set (the giants' painter's rule: a set not painted anew is left out and said here).
 - NOT WRITTEN: `part.json`. The part's size is its height, and the height is not ruled; no pack holds it.
 
@@ -60,8 +62,9 @@ Not as built. READ, not run: on main 5c604899 the scene has no row for a raised 
 4. FLICKER OR POP: `rise-1` is scaled up by its pikes' pitch and its collar is a little wider than the standing clump's; the collar changes by a few pixels of the canvas from key to key of the rise.
 5. MOTION THAT STUTTERS: the rise is three keys of 3 ticks; the locked bar is there from one tick to the next. Not judged in motion: no clip is made (no film is committed).
 6. PICTURE OUT OF STEP WITH THE CARD: the first tip stands on tick 12, one tick after the Heavy (tick 11; the card: "At 0.18 s: first pike tip"): on the Heavy's tick there is no prop to paint. No eye sees one tick; named.
-7. NO SHADOW under the row: none is painted into a key (the giants' painter's rule) and the sheets lay none.
-8. THE FLOOR of the sheets is LA1.4's open ground; the lord's ward of flagstones is not laid, so the chips are not seen against paving.
+7. VISIBLE SEAM OR EDGE, at the row's two ends: the bar now ends cut, with no cap, a little past the last pike. Not seen at the game's size on the sheets; it would show at a close view.
+8. NO SHADOW under the row: none is painted into a key (the giants' painter's rule) and the sheets lay none.
+9. THE FLOOR of the sheets is LA1.4's open ground; the lord's ward of flagstones is not laid, so the chips are not seen against paving.
 
 ## Not done
 
