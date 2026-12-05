@@ -6,7 +6,7 @@ import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import kitParts from '../../src/data/ui/kit_parts.json';
 import rules from '../../src/data/ui/rules.json';
-import { compose, iconPart, STEPPER_ICONS } from '../../src/ui/compose';
+import { compose, iconPart, standInPart, STEPPER_ICONS } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
 import { STROKED_ICONS } from '../../src/ui/icon-strokes';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
@@ -135,7 +135,10 @@ describe('an icon beside words', () => {
       // The same file twice: no part cut, then every part cut. The items are the same but for their alpha.
       const bare = composed(file), cut = composed(file, () => true);
       const parts = (items: Item[]): (Item & { kind: 'rect' | 'ellipse' | 'ring' })[] => items.filter((item): item is Item & { kind: 'rect' | 'ellipse' | 'ring' } => item.kind !== 'text' && item.piece !== undefined && item.ink === undefined);
-      const a = parts(bare), b = parts(cut);
+      // A picture that stands in for a piece is told only where the kit has cut it (compose.ts `standInPart`;
+      // tests/ui/compose-stand-in-piece.test.ts holds those): no part of this count.
+      const stood = new Set(everyElement(file).map(({ el }) => standInPart(el.picture, () => true)));
+      const a = parts(bare), b = parts(cut).filter((item) => !stood.has(item.piece!.part));
       expect(b.length, `${screen}/${name}`).toBe(a.length);
       a.forEach((item, i) => {
         const other = b[i]!;
