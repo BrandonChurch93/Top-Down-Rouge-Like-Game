@@ -3,6 +3,88 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE GUST'S SETTLE, RULED: two children (the carried front on a named third, PICK 60; the band rests and thins), their sheet and clips (Dec 5, 2026, 1:06 PM MT)
+
+The lead, 12:11 PM MT, on the settle's first sheet (15bdf057) and its two clips: "(1) YES: the carried front
+goes on by a third of its last step. The share is ONE named number in the rules or the painters own table,
+not typed twice, a PICK ..., Brandons lever. (2) YES: the bands own dashes rest where they stood at the
+strikes last tick and thin by the hangs own rule; a child of its own, red first ... no dash lies beyond the
+reach; no dash is stronger at any tick after the last than it was at the last; no dash is born after the
+last tick; nothing of the settle is left 30 ticks after the last; no paint of the strikes own ticks moves by
+one pixel (the test you have)." HAND-IN: "one sha over 15bdf057, both children in it, the sheet as before
+... and one clip a window at real speed. In the sheets words: the count of ticks to nothing, and whether any
+two neighbouring ticks still differ by a step the eye meets."
+
+WHAT IS BUILT, red first, each a rev (the head also holds the chevrons' child 077ab306 and its sheets
+f4e22619, which are not part of this ruling):
+
+- 5efebaa5: tests/world/marks/gust-rest.test.ts, 7 tests written before the child: RED on the painter of
+  15bdf057 at 12:46 PM MT, 5 failed and 2 passed (the two green as they must be: no two parts at one place;
+  nothing beyond the reach). ONE EDIT AFTER THE RED, marked where it stands (the step's bound: a tenth of the
+  strongest part's strength); as edited, on that painter again, 5 failed and 2 passed (12:49 PM MT).
+  numbers.ts `GUST.settleStepOf` 1/3 (PICK 60, both of the lead's measures in its mark); gust.ts
+  `gustSettleStepOf()` (the scene's word for it), `lift()` (the strike's own loop, read by the strike and
+  by the rest), and the rest: past the card's reach the picture is the strike's last tick's; no part is
+  lifted anew; the band's dust, paler hearts and straws thin evenly with the carried front's way and are
+  nothing when it has gone `hangL` past the reach; what hung thins by the hang's rule as before.
+- 33ab6f23: an eighth test, NO LAST WINK, from the child's own first stills (28 to 29 ticks after, the
+  brightest pixel fell 19 levels of 255 to nothing): RED on the child at 12:55 PM MT, 1 failed and 7 passed.
+  numbers.ts `GUST.restLeast` 1/510 (half a level of 255): at rest a part the strike's last tick laid is
+  laid until it is weaker than this, not cut at the table's `faint`.
+
+A RULE BUILT ROUND, SAID TO THE LEAD: "thin by the hangs own rule" and "nothing ... left 30 ticks after" do
+not meet as written. The hang's rule is read from the band's back; a dash at the band's front lies up to
+0.2 L ahead of it, so it would be left 1.2 L of the carried front's way: 36 ticks at a third of the step.
+So the rule is read from the strike's last tick: every part at rest is nothing when the carried front has
+gone `hangL` (1.0 L) past the card's reach: 30 ticks. `gustSettleReachL()` is now the card's reach and
+`hangL` (it was the band's depth more). MY PICK, said: the paler hearts and the straws rest with the dust
+(the ruling names "the bands own dashes"); a straw at rest no longer tumbles (S7).
+
+RESTATED, each marked where it stands: gust-settle.test.ts (five), gust-hang.test.ts (two), gust.test.ts
+(two lines): what they asked of the band past the card's reach they ask of the strike's ticks. The sum of
+the strike's own ticks is the same to the figure ('22715 parts, 508653d6').
+
+THE SHEETS (src/world/marks/dev/settle-sheet.py, settle-faults.txt; stills of every tick, 0 to 32 after the
+strike's last, with and without the gust handed, made 12:57 to 12:58 PM MT from 33ab6f23 and deleted after
+the sheets; the sheets made 1:03 and 1:04 PM MT), in assets-src/marks/proof/:
+`Dusk Knight - Marks Roar gust settle rest sheet wide on main 1fe21cdc - 2416x2380.png` (1,430,060 B) and
+`Dusk Knight - Marks Roar gust settle rest sheet upright phone on main 1fe21cdc - 2758x2784.png`
+(1,808,327 B); the tool's lines in `settle-rest-sheet-read.txt`. Each: three wholes at 33% (the last tick,
+14 and 28 after), sixteen cells at 100% (the last tick; 2 after WITHOUT the children; every second tick, 2
+to 28), fifteen spots at 300%. Both looked at by me, whole and in cuts.
+MEASURED (differ.py): 120 pairs of stills a sheet, each unlike each.
+STATED (the tool's figures; no test holds them), both windows alike:
+- THE COUNT: 30 ticks to nothing: the first still that is one with its floor, pixel for pixel, is 30 after
+  the strike's last; 31 and 32 too. (The test holds 30 of the painter's parts: MEASURED there.)
+- THE STEPS: by the lead's measure (pixels more than 12 levels off the floor) the most lost in one tick is
+  8.3 in 100 of the last tick's (25 to 26); the brightest pixel falls 10 levels at the most in one tick (28
+  to 29); no pixel changes by more than 10 levels in one tick. The first child: 148 to 52 in two frames.
+- The lead's measure, wide, every tick 0 to 29: 10206, 10036, 9854, 9610, 9331, 9012, 8711, 8439, 8158,
+  7883, 7626, 7377, 7077, 6834, 6553, 6335, 6113, 5843, 5592, 5372, 5081, 4697, 4224, 3655, 3097, 2573,
+  1727, 1085, 242, 0. The brightest pixel: 149, 148, 146, 144, 142, 139, 137, 134, 131, 128, 124, 121, 117,
+  113, 109, 105, 100, 95, 90, 85, 79, 72, 67, 59, 52, 44, 36, 27, 19, 9.
+
+THE CLIPS (not committed: no film is; out/work/marks/settle/clip/, made 1:01 and 1:02 PM MT by
+`gust-still.mjs --clip --settle`): wide 1920x1080 (1,125,354 B) and upright phone 1180x2556 (1,422,976 B;
+the window is 1179 broad, the film a pixel more), each 66 pictures at 60 a second: 21 of the strike, 30
+after it, 15 of the floor; 51 unlike. I looked at four frames of the wide one: NOT SEEN AT SPEED by me.
+
+MY OWN LIST OF FAULTS (on the sheets, S1 to S8): S1 the pop: by these stills gone; S2 nothing moves, spreads
+or softens: an after-image of the band more than dust that settles; S3 the band's dashes at rest stand as a
+dotted arc at the reach for half a second (l.500 "no ring line"); S4 a slow start and a quicker end, no
+step; S5 half a second of dust after a strike of one second, on every Roar (the lever: the share); S6
+hardly seen at 100% from about twenty ticks after; S7 a straw stops in mid tumble; S8 nothing settles where
+the ring wall cut the front. NOT SHOWN: motion on the sheet, sound, the real Warlord, other lands.
+
+NOTHING IS WIRED: no builder of the scene lists the gust, and the scene's piece that carries the front on
+past the strike (form 'live', size on by its last step times `gustSettleStepOf()` a tick, until it is past
+`gustSettleReachL()`) is not built: the lead looks first.
+
+MEASURED before the whole run: the gust's five files 58 passed of 58 (12:56 PM MT); tsc exit 0 (12:56 PM MT,
+alone); the quick list 49 files, 1,402 passed, 0 failed at 12:51 PM MT on 5efebaa5 (not run again on
+33ab6f23). The whole run and the build: in the section above this one when they are done, or NOT RUN.
+Takes: 0 made, 0 kept. Working minutes: 3,309 at 12:39 PM MT.
+
 ## THE LANE'S TRAVELLING CHEVRONS, WAY A: the child (PICK 59) and its four sheets; sheets and not a hand-in (Dec 5, 2026, 12:38 PM MT)
 
 The mapper's row O1630 (11:44 AM MT: "a danger lane has no sign of its way"); my answer to the lead, 11:46 AM

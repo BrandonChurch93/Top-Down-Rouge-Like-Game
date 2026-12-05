@@ -1,32 +1,38 @@
-"""The Rallying Roar's gust, THE SETTLE'S SHEET: the strike's last tick and the ticks after it, the dust that
-hung thinning where the gust was spent (Q6's proof; PICK 58; the lead's word of Dec 5, 2026, 11:29 AM MT: "One
-thing in the childs sheet: the last strike tick and the eleven after it, a picture every two ticks, at 100
-percent in the wide window and the upright phone").
+"""The Rallying Roar's gust, THE SETTLE'S SHEET: the strike's last tick and every second tick after it to
+nothing, the gust's litter at rest and thinning where the gust was spent (Q6's proof; PICK 58, PICK 60; the
+lead's ruling of Dec 5, 2026, 12:11 PM MT: "the sheet as before (the strikes last tick and every second tick
+after it to nothing, wide and upright phone, 100 and 300 percent, your own S list first) ... In the sheets
+words: the count of ticks to nothing, and whether any two neighbouring ticks still differ by a step the eye
+meets").
 
     python3 src/world/marks/dev/settle-sheet.py --dir <stills> --land <LA1> --window <wide|phoneUpright>
         --title <words> --faults <file> --out <out.png>
 
-`<stills>` holds gust-still.mjs --settle's files and FACTS.json: `settle-NN`, the Roar NN ticks after its
-strike's last with its front carried on by hand, and `floor-NN`, the same tick with nothing handed. `<file>`
-is the painter's own list of faults, a line each.
+`<stills>` holds gust-still.mjs --settle's files and FACTS.json: for EVERY tick `settle-NN`, the Roar NN ticks
+after its strike's last with its front carried on by hand, and `floor-NN`, the same tick with nothing handed.
+`<file>` is the painter's own list of faults, a line each.
 
-The sheet: the ring at a third of the page's size at each shown tick; then one cut of the window at the page's
-own size (100%) at each, and the same cut two ticks after the strike's last WITHOUT the child; then one spot of
-that cut at 300% at each (nearest neighbour: every pixel of the page three times its size).
+The sheet: the ring at a third of the page's size at three of the shown ticks; then one cut of the window at
+the page's own size (100%) at every second tick, and the same cut two ticks after the strike's last WITHOUT
+the children; then one spot of that cut at 300% at each (nearest neighbour: every pixel three times its size).
 
 The measure, every line read from the drawn stills (the lead's rule of Dec 3, 2026, 11:33 PM MT), a tool's
-figures (STATED):
+figures (STATED), of EVERY tick and not the shown alone:
   - the stills the sheet sets side by side differ, each from each (differ.py, `refuse_equal`): this one is
     MEASURED, and the tool writes no sheet where two are one. A still of the settle that is one with its
     floor, pixel for pixel, is not shown: the sheet says in words that the dust is gone there;
   - whether the floors (nothing handed) of all the ticks are one picture;
-  - THE LITTER of a tick: where its still differs from the same tick with nothing handed: its pixels, by how
-    many levels of 255 it differs from its floor on the mean and at the most, how far from the banner's foot
-    it lies (the nearest and the farthest half hundredth of its pixels left out; the farthest pixel of all);
-  - how many of a tick's litter pixels were no litter at the strike's last tick (dust that has moved or is
-    new), and the most pixels lost from one shown tick to the next, as a share of the strike's last tick's.
-A pixel "differs" where a channel is NEAR or more levels of 255 apart: the measure's own. No number of the
-game is typed: the pixels to one L and the places on the screen are FACTS.json's. Reads PIL and numpy.
+  - THE COUNT OF TICKS TO NOTHING: the first tick whose still is one with its floor, pixel for pixel, and
+    whether every later still is one too;
+  - THE LITTER of a tick: where its still differs from the same tick with nothing handed: its pixels by the
+    tool's own measure (a channel NEAR or more levels of 255 apart) and by THE LEAD'S (more than LEAD_OVER
+    levels off the bare floor: his count on the clips), the brightest pixel (the most levels from its floor),
+    how far from the banner's foot it lies;
+  - THE STEPS between two NEIGHBOURING ticks: the most pixels lost (the lead's measure), as a share of the
+    strike's last tick's; the most the brightest pixel falls; and the most ANY ONE PIXEL changes, in levels;
+  - how many of a tick's litter pixels were no litter at the strike's last tick (dust that has moved or is new).
+No number of the game is typed: the pixels to one L and the places on the screen are FACTS.json's. Reads PIL
+and numpy.
 """
 import json
 import math
@@ -40,19 +46,26 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from differ import refuse_equal, unlike  # noqa: E402
 
 NEAR = 4
+# The lead's measure on the clips (Dec 5, 2026, 12:11 PM MT): "pixels more than 12 levels of 255 off the bare floor".
+LEAD_OVER = 12
+# The sheet shows every so many ticks, and the whole ring at so many of the shown.
+EVERY = 2
+WHOLES = 3
 MOST_BYTES = 3_000_000
 GUTTER = 12
 LABEL = 36
 PANEL = 640
 PANEL_MOST = 3600
 # The cut at 100%, in L, and the step of the search for its place, in pixels.
-CUT_L = (5.0, 5.0)
+CUT_L = (3.5, 3.5)
 STEP = 8
 WHOLE = 1 / 3
 BEYOND_L = 0.5
-PER_ROW = 3
+PER_ROW = 6
 # The spot at 300%, in L, and how many times its size.
-SPOT_L = 1.3
+SPOT_L = 1.1
+# The spot holds no body: it lies so far, in L, from the rider's, the Warlord's and each guard's place at the least.
+CLEAR_L = 0.45
 BIG = 3
 INK = (232, 232, 228)
 PAPER = (26, 26, 28)
@@ -60,14 +73,14 @@ BOX = (255, 255, 255)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 WORDS = [
-    ("THE RULING (the lead, Dec 5, 2026, 11:29 AM MT, on the fault G3 of the third sheet beb338a8)",
-     "\"YOUR PICK 58, THE SETTLE: YES, built red first as ONE child that can be left out, as you lay it: my bounds (2) and (3) of 8:54 AM stand word for word for every tick OF THE STRIKE and no paint of the strike moves, held by a test; past the cards reach nothing is lifted anew, nothing lies beyond the reach or ahead of the carried front, what hung at the strikes last tick thins by the same rule and is never stronger than it was. ... One thing in the childs sheet: the last strike tick and the eleven after it, a picture every two ticks, at 100 percent in the wide window and the upright phone.\""),
+    ("THE RULING (the lead, Dec 5, 2026, 12:11 PM MT, on the settle's first sheet 15bdf057 and its two clips)",
+     "\"(1) YES: the carried front goes on by a third of its last step. The share is ONE named number in the rules or the painters own table ..., Brandons lever. (2) YES: the bands own dashes rest where they stood at the strikes last tick and thin by the hangs own rule; a child of its own, red first ... Its bounds, each held by the test: no dash lies beyond the reach; no dash is stronger at any tick after the last than it was at the last; no dash is born after the last tick; nothing of the settle is left 30 ticks after the last; no paint of the strikes own ticks moves by one pixel ... In the sheets words: the count of ticks to nothing, and whether any two neighbouring ticks still differ by a step the eye meets. I rule by eye on that sheet whether S1 is closed.\""),
     ("THE PLAN'S WORDS (game-plan/ENEMIES-bosses.md, card W2; not edited)",
      "l.500: \"On release a neutral gust spreads from the banner, 0 to 6 L: separated puffs of the land's own litter, thin and pale, with no ring line, no band edge, no fill, no glow and no danger colour\". l.502: \"its front of separated puffs is 0.4 L deep and has no line and no edge\". The plan says nothing of what is left when the gust is spent. No approved picture shows it."),
-    ("WHAT THE CHILD DOES (src/world/marks/gust.ts, gustSettleReachL; tests/world/marks/gust-settle.test.ts, 9 tests written before the painter, 4 of them red on it)",
-     "THE GUST IS SPENT AT ITS REACH. Handed a front past the card's reach the painter lifts nothing anew and lays nothing beyond the reach: the band's litter is cut at the reach as before; a puff of dust that hangs is carried no farther: it rests where it hung and thins by the hang's own rule as the carried front leaves it behind, never more than half the band's strongest at the strike's last tick. No paint of the strike moves (held by a test: the sum of every part of every tick of the strike is as it was). LEFT OUT (nobody hands a front past the reach): the picture is today's."),
+    ("WHAT THE TWO CHILDREN DO (src/world/marks/gust.ts; numbers.ts GUST.settleStepOf, PICK 60; tests/world/marks/gust-rest.test.ts, 8 tests: 7 written before the child, 5 of them red on the painter of 15bdf057; the eighth, no last wink, red on the child's first make)",
+     "THE GUST IS SPENT AT ITS REACH AND NOTHING MOVES AFTER IT. Handed a front past the card's reach the painter lays the strike's last tick's picture at rest: no part is lifted anew, none lies beyond the reach, none is stronger than it was. The band's own dust, paler hearts and straws thin evenly with the carried front's way and are nothing when it has gone the hang's 1.0 L past the reach; what hung thins by the hang's rule as before. The front is carried on by a NAMED third of its own last step a tick: thirty ticks to the settle's end. THE HANG'S RULE IS READ FROM THE STRIKE'S LAST TICK: read from the band's back a dash at the band's front would be left 36 ticks, over the ruling's 30. No paint of the strike moves (the sum of every part of every tick of the strike is as it was). LEFT OUT (nobody hands a front past the reach): the picture is today's."),
     ("WHAT THE PAGE LAYS BY HAND, AND THE STAND-INS",
-     "No builder of the scene lists the gust: the page hands it to its painter by hand, and after the strike's last tick it hands the front carried on by its own last step a tick (the scene builder's word of 11:23 AM MT; HIS PIECE IS NOT BUILT). The Warlord and the guards are STAND-INS of land 1's pack, standing still. No banner is drawn."),
+     "No builder of the scene lists the gust: the page hands it to its painter by hand, and after the strike's last tick it hands the front carried on by the named share of its last step a tick (THE SCENE'S PIECE IS NOT BUILT). The Warlord and the guards are STAND-INS of land 1's pack, standing still. No banner is drawn."),
 ]
 
 
@@ -113,34 +126,46 @@ def main(argv):
         m = far(settle[n], floor[n])
         px = int(m.sum())
         same = unlike(settle[n], floor[n]) is None
+        levels = np.abs(settle[n].astype(np.int16) - floor[n].astype(np.int16)).max(axis=-1)
+        g = {"px": px, "mask": m, "same": same, "levels": levels, "lead": int((levels > LEAD_OVER).sum()), "most": int(levels.max())}
+        got[n] = g
         if px == 0:
-            got[n] = {"px": 0, "mask": m, "same": same}
             note(f"{n} ticks after: no litter ({'one with its floor, pixel for pixel' if same else 'its still differs from its floor by less than the measure reads'})")
             continue
-        levels = np.abs(settle[n].astype(np.int16) - floor[n].astype(np.int16)).max(axis=-1)
         d = dist[m]
-        got[n] = {"px": px, "mask": m, "same": same, "levels": levels, "mean": float(levels[m].mean()), "most": int(levels[m].max()), "near": float(np.percentile(d, 0.5)), "front": float(np.percentile(d, 99.5)), "farthest": float(d.max())}
+        g.update({"mean": float(levels[m].mean()), "near": float(np.percentile(d, 0.5)), "front": float(np.percentile(d, 99.5)), "farthest": float(d.max())})
     first = got[0]
-    if first["px"] == 0:
+    if first["px"] == 0 or first["lead"] == 0:
         raise SystemExit(f"{who}: REFUSED: the strike's last tick shows no litter")
-    prev = None
-    worst = 0.0
     for n in ticks:
         g = got[n]
         if g["px"]:
-            new = int((g["mask"] & ~first["mask"]).sum())
-            g["new"] = new
-            note(f"{n} ticks after: {g['px']} px of litter ({g['px'] / first['px'] * 100:.0f} in 100 of the strike's last tick's), {g['near']:.2f} to {g['front']:.2f} L from the banner's foot (the farthest pixel {g['farthest']:.2f} L, {(g['farthest'] - first['farthest']) * ppl:+.1f} px against the last tick's); "
-                 f"it differs from its floor by {g['mean']:.0f} levels of 255 on the mean, {g['most']} at the most; {new} of its pixels were no litter at the strike's last tick")
-        if prev is not None:
-            worst = max(worst, (got[prev]["px"] - g["px"]) / first["px"])
-        prev = n
-    note(f"the most litter lost from one shown tick to the next: {worst * 100:.0f} in 100 of the strike's last tick's")
+            g["new"] = int((g["mask"] & ~first["mask"]).sum())
+            note(f"{n} ticks after: {g['px']} px of litter ({g['px'] / first['px'] * 100:.0f} in 100 of the strike's last tick's; {g['lead']} px more than {LEAD_OVER} levels off the floor), {g['near']:.2f} to {g['front']:.2f} L from the banner's foot (the farthest pixel {g['farthest']:.2f} L); "
+                 f"it differs from its floor by {g['mean']:.0f} levels of 255 on the mean, {g['most']} at the most; {g['new']} of its pixels were no litter at the strike's last tick")
+    # THE COUNT OF TICKS TO NOTHING: the first still that is one with its floor; every later one must be too.
+    nothing = next((n for n in ticks if got[n]["same"]), None)
+    if nothing is None:
+        raise SystemExit(f"{who}: REFUSED: no still is one with its floor: the stills do not run to nothing")
+    after_nothing = all(got[n]["same"] for n in ticks if n >= nothing)
+    if ticks != list(range(ticks[-1] + 1)):
+        raise SystemExit(f"{who}: REFUSED: the stills are not of every tick: {ticks}")
+    note(f"THE COUNT: the first still that is one with its floor, pixel for pixel, is {nothing} ticks after the strike's last; every later still ({', '.join(str(n) for n in ticks if n > nothing)}) is {'one with its floor too' if after_nothing else 'NOT one with its floor'}")
+    # THE STEPS between two neighbouring ticks (every tick, not the shown alone).
+    lost, fall, jump = (0.0, 0), (0, 0), (0, 0)
+    for n in ticks[:-1]:
+        a, b = got[n], got[n + 1]
+        lost = max(lost, ((a["lead"] - b["lead"]) / first["lead"], n))
+        fall = max(fall, (a["most"] - b["most"], n))
+        jump = max(jump, (int(np.abs(a["levels"] - b["levels"]).max()), n))
+    note(f"THE STEPS between neighbouring ticks: the most litter lost (the lead's measure) {lost[0] * 100:.1f} in 100 of the strike's last tick's ({lost[1]} to {lost[1] + 1}); the brightest pixel falls {fall[0]} levels at the most ({fall[1]} to {fall[1] + 1}); the most any one pixel changes {jump[0]} levels ({jump[1]} to {jump[1] + 1})")
+    note(f"the lead's measure at every tick: {', '.join(str(got[n]['lead']) for n in ticks)}")
+    note(f"the brightest pixel at every tick: {', '.join(str(got[n]['most']) for n in ticks)}")
 
     # A still of the settle that is one with its floor is not shown twice: the words say the dust is gone.
-    shown = [n for n in ticks if not got[n]["same"]]
-    gone = [n for n in ticks if got[n]["same"]]
-    without = next((n for n in ticks if n > 0), None)
+    shown = [n for n in ticks if n % EVERY == 0 and not got[n]["same"]]
+    gone = [n for n in ticks if n % EVERY == 0 and got[n]["same"]]
+    without = next((n for n in shown if n > 0), None)
     if without is None:
         raise SystemExit(f"{who}: there is no still after the strike's last tick")
     lines = refuse_equal([(f"settle {n}", settle[n]) for n in shown] + [(f"floor {without} (without the child)", floor[without])], who)
@@ -168,8 +193,13 @@ def main(argv):
         strong = (first["levels"] * first["mask"]).astype(np.int64)
     acc = np.pad(strong.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
     best, sx, sy = -1, x0, y0
+    bodies = [f0["rider"], f0["banner"]] + list(f0.get("guardsAt", []))
+    clear = CLEAR_L * ppl
     for y in range(y0, y0 + ch - sp + 1, STEP // 2):
         for x in range(x0, x0 + cw - sp + 1, STEP // 2):
+            # A STAND-IN or the knight in the spot hides the dust it is there to show.
+            if any(x - clear < b["x"] < x + sp + clear and y - clear < b["y"] < y + sp + clear for b in bodies):
+                continue
             q = int(acc[y + sp, x + sp] - acc[y, x + sp] - acc[y + sp, x] + acc[y, x])
             if q > best:
                 best, sx, sy = q, x, y
@@ -207,18 +237,21 @@ def main(argv):
         say(where, bold, 0)
         say(words, small, 6)
     say("READ FROM THESE STILLS (dev/settle-sheet.py; a tool's figures, STATED)", bold, 0)
-    lit = [n for n in ticks if got[n]["px"]]
+    lit = [n for n in shown if got[n]["px"]]
+    every = ticks
+    ticks = [n for n in every if n % EVERY == 0]
     say(f"The stills set side by side differ, each from each ({len(lines)} pairs: differ.py, MEASURED). "
-        f"The floors (nothing handed) of all the ticks are {('one picture, pixel for pixel: WITHOUT THE CHILD every tick after the strike\'s last is cell ' + str(len(shown) + 2)) if one_floor else 'not one picture'}. "
-        f"THE LITTER is where a still differs from the same tick with nothing handed. TICKS AFTER THE STRIKE'S LAST: {', '.join(str(n) for n in ticks)}. "
-        f"ITS PIXELS: {', '.join(str(got[n]['px']) for n in ticks)}; in 100 of the strike's last tick's: {', '.join(f'{got[n]['px'] / first['px'] * 100:.0f}' for n in ticks)}. "
-        f"The most lost from one shown tick to the next: {worst * 100:.0f} in 100 of the last tick's. "
-        f"HOW STRONG, in levels of 255 from the floor under it, on the mean (and at the most): {', '.join(f'{got[n]['mean']:.0f} ({got[n]['most']})' for n in lit)}. "
-        f"WHERE, in L from the banner's foot, nearest to farthest: {', '.join(f'{got[n]['near']:.2f} to {got[n]['front']:.2f}' for n in lit)}. "
-        f"NOTHING BEYOND: the farthest pixel of litter against the strike's last tick's: {', '.join(f'{(got[n]['farthest'] - first['farthest']) * ppl:+.1f}' for n in lit if n > 0)} px. "
-        f"NOTHING ANEW, as far as a picture tells: of a tick's litter pixels, so many were no litter at the strike's last tick: {', '.join(str(got[n]['new']) for n in lit if n > 0)}. "
+        f"The floors (nothing handed) of all {len(every)} ticks are {('one picture, pixel for pixel: WITHOUT THE CHILDREN every tick after the strike\'s last is cell ' + str(min(WHOLES, len(shown)) + 2)) if one_floor else 'not one picture'}. "
+        f"THE COUNT OF TICKS TO NOTHING: {nothing} (the first tick after the strike's last whose still is one with its floor, pixel for pixel; {'every later still is one with its floor too' if after_nothing else 'A LATER STILL IS NOT'}); a still was made of every tick, 0 to {every[-1]}. "
+        f"THE STEPS BETWEEN TWO NEIGHBOURING TICKS, of all {len(every)}: the most litter lost in one tick, by the lead's measure (pixels more than {LEAD_OVER} levels of 255 off the floor), is {lost[0] * 100:.1f} in 100 of the strike's last tick's ({lost[1]} to {lost[1] + 1} ticks after); the brightest pixel falls {fall[0]} levels at the most in one tick ({fall[1]} to {fall[1] + 1}); the most ANY ONE PIXEL changes in one tick is {jump[0]} levels of 255 ({jump[1]} to {jump[1] + 1}). "
+        f"THE LEAD'S MEASURE at the shown ticks ({', '.join(str(n) for n in ticks)}): {', '.join(str(got[n]['lead']) for n in ticks)} px. "
+        f"THE BRIGHTEST PIXEL, levels of 255 from its floor, at the same ticks: {', '.join(str(got[n]['most']) for n in ticks)}. "
+        f"THE LITTER by the tool's own measure (a channel {NEAR} levels or more from the same tick with nothing handed), in 100 of the strike's last tick's: {', '.join(f'{got[n]['px'] / first['px'] * 100:.0f}' for n in ticks)}; on the mean {', '.join(f'{got[n]['mean']:.0f}' for n in lit)} levels from the floor. "
+        f"WHERE, in L from the banner's foot, nearest to farthest, at the strike's last tick {first['near']:.2f} to {first['front']:.2f}. "
+        f"NOTHING BEYOND: the farthest pixel of litter against the strike's last tick's, at the most {max((got[n]['farthest'] - first['farthest']) * ppl for n in every if n > 0 and got[n]['px']):+.1f} px at any tick. "
+        f"NOTHING ANEW AND NOTHING MOVED, as far as a picture tells: of a tick's litter pixels, so many were no litter at the strike's last tick, at the most {max(got[n]['new'] for n in every if n > 0 and got[n]['px'])} at any tick. "
         + (f"GONE: {', '.join(str(n) for n in gone)} ticks after the strike's last the still is one with its floor, pixel for pixel: not shown. " if gone else "No shown tick is one with its floor. ")
-        + f"The cut of the cells at 100% is {cw} x {ch} px, placed where the most dust is left after the strike's last tick (the white box in cell 1, the sheet's own); the spot at {BIG * 100}% is {sp} x {sp} px of it, at ({sx - x0}, {sy - y0}) in the cut, where that dust differs the most from its floor.", small, 6)
+        + f"The cut of the cells at 100% is {cw} x {ch} px, placed where the most dust is left after the strike's last tick (the white box in cell 1, the sheet's own); the spot at {BIG * 100}% is {sp} x {sp} px of it, where that dust differs the most from its floor and no body stands.")
     faults = arg(argv, "--faults")
     if faults:
         say("WHAT A FRESH EYE WOULD FAULT (the painter's own list, kinds of kit/FAULTS.md)", bold, 0)
@@ -242,14 +275,16 @@ def main(argv):
     def when(n):
         return "THE STRIKE'S LAST TICK" if n == 0 else f"{n} TICKS AFTER"
 
-    wholes = [(whole(settle[n], n == 0), f"{WHOLE * 100:.0f}%: {when(n)}" + (". The box: the cut below. STAND-INS" if n == 0 else "")) for n in shown]
-    cuts = [(cut(settle[n]), f"100%: {when(n)}" + (": the band and what hangs behind it" if n == 0 else ", WITH THE CHILD")) for n in shown]
-    cuts.insert(1, (cut(floor[without]), f"100%: {without} TICKS AFTER, WITHOUT THE CHILD (today): nothing; and so every tick after"))
+    # The whole ring at so many of the shown ticks, spread from the first to the last.
+    picked = sorted({shown[round(k * (len(shown) - 1) / max(1, WHOLES - 1))] for k in range(min(WHOLES, len(shown)))})
+    wholes = [(whole(settle[n], n == 0), f"{WHOLE * 100:.0f}%: {when(n)}" + (". The box: the cut below. STAND-INS" if n == 0 else "")) for n in picked]
+    cuts = [(cut(settle[n]), f"100%: {when(n)}" + (": the band and what hangs" if n == 0 else "")) for n in shown]
+    cuts.insert(1, (cut(floor[without]), f"100%: {without} TICKS AFTER, WITHOUT THE CHILDREN (today): nothing"))
     def spot(pic):
         return Image.fromarray(pic[sy:sy + sp, sx:sx + sp]).resize((sp * BIG, sp * BIG), Image.NEAREST)
 
     spots = [(spot(settle[n]), f"{BIG * 100}%: {when(n)}") for n in shown]
-    rows = [wholes] + [cuts[i:i + PER_ROW] for i in range(0, len(cuts), PER_ROW)] + [spots]
+    rows = [wholes] + [cuts[i:i + PER_ROW] for i in range(0, len(cuts), PER_ROW)] + [spots[i:i + PER_ROW] for i in range(0, len(spots), PER_ROW)]
 
     grid_w = max(sum(im.width for im, _ in cells) + GUTTER * (len(cells) - 1) for cells in rows)
     top = 66
@@ -276,7 +311,7 @@ def main(argv):
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     sheet.save(out, optimize=True)
     size = os.path.getsize(out)
-    print(f"{who}: wrote {out}, {width_px} x {height}, {size} B; the cell WITHOUT THE CHILD is cell {len(wholes) + 2}")
+    print(f"{who}: wrote {out}, {width_px} x {height}, {size} B; the cell WITHOUT THE CHILDREN is cell {len(wholes) + 2}")
     if size >= MOST_BYTES:
         os.remove(out)
         raise SystemExit(f"{who}: the sheet is {size} B, {MOST_BYTES} B or more: not kept")
