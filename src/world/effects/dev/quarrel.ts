@@ -101,14 +101,26 @@ const WHITE = 0xffffff;
  * holds (the lead's ruling A: "the lines carry the fit where the shaft is thin"); `code`, the code's own arrow (the
  * sheet of 4:24 AM, the stand-in where no piece is cut).
  */
-export type QuarrelLook = 'hugged' | 'fitted' | 'code' | 'stout' | 'stoutfitted';
+export type QuarrelLook = 'hugged' | 'fitted' | 'code' | 'stout' | 'stoutfitted' | 'arrowed' | 'arrowedwide';
 /**
  * THE STOUT QUARREL (the lead's ruling of Dec 5, 2026, 5:11 AM MT: "ONE MORE ROUND OF TAKES ... a STOUT quarrel, as a
  * crossbow's bolt is ... So the two lines, which follow the piece's own outline, draw an arrow and not a pill, and the
  * fit holds with NO ring at mid-shaft: measure it"). Look `stout`: the stout piece, hugged, no ring; `stoutfitted`: the
  * same with the ring, for the measure's sake. A trial part of the sheets' own pack (`fx-quarrel-stout`), not of the game.
+ * DROPPED by the lead's ruling of Dec 5, 2026, 5:45 AM MT ("the stout one is not plainly better ... nothing of them goes
+ * into a pack"): no pack holds these frames, and the two looks fall back to the code arrow. Kept as the record of the sheet.
  */
 export const STOUT = 'fx-quarrel-stout/quarrel', STOUT_MASK = 'fx-quarrel-stout/quarrel-mask';
+/**
+ * Look `arrowed`, A SHEET (the lead's ruling of Dec 5, 2026, 5:45 AM MT: "YES, a sheet first ...: the painted quarrel laid
+ * INSIDE the code arrow's own two lines, the grey fill giving way to the paint, the lines keeping the arrow's corners. No
+ * take"; the stout takes are dropped, so the piece is the kept slim one). The two lines stand as the code arrow's own
+ * corners; inside them the arrow's own dark paint, and over it the painted quarrel at its true size, so that no floor
+ * shows between the piece and its lines. `arrowedwide`: the same with the piece laid as broad as the arrow itself (its
+ * breadth alone grown; a stretched picture, shown to be judged). Plan: BALANCE-feel.md l.200 ("Both lie outside the
+ * missile's own outline").
+ */
+const isArrowed = (l: QuarrelLook): boolean => l === 'arrowed' || l === 'arrowedwide';
 const isStout = (l: QuarrelLook): boolean => l === 'stout' || l === 'stoutfitted';
 
 function clamp01(v: number): number { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -173,7 +185,8 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
     // code's own arrow below stands in only where it does not.
     const PIECE = isStout(look()) ? STOUT : PAINTED, PIECE_MASK = isStout(look()) ? STOUT_MASK : MASK;
     const painted = look() !== 'code' && book ? book(PIECE) : null, mask = painted && book ? book(PIECE_MASK) : null;
-    const wide = painted && mask ? painted.hL : r * Math.max(QUARREL.headWide, QUARREL.vaneWide);
+    const arrowed = isArrowed(look()) && !!painted;
+    const wide = painted && mask && !arrowed ? painted.hL : r * Math.max(QUARREL.headWide, QUARREL.vaneWide);
     const parts: Part[] = [
       { shape: 'box', at: -headLen / 2, long: len - headLen, wide: r * QUARREL.shaftWide, colour: QUARREL.shaft },
       { shape: 'tri', at: -len / 2 + vaneLen / 2, long: vaneLen, wide: r * QUARREL.vaneWide, colour: QUARREL.vane },
@@ -200,7 +213,7 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
     const plainDark = whole(settingNumber('shot_rim_dark_L'), 2);
     const bright = px > 0 ? Math.max(whole(settingNumber('shot_rim_bright_L'), 1), plainDark) : settingNumber('shot_rim_bright_L');
     const dark = whole(settingNumber('shot_rim_dark_L') * (n.highlight ? 2 : 1), 2);
-    if (painted && mask) {
+    if (painted && mask && !arrowed) {
       // the quarrel's own outline, tinted, pushed out evenly round a turn: a line that hugs the painted missile
       const hug = (colour: number, grow: number): void => {
         for (let i = 0; i < QUARREL.maskCopies; i++) {
@@ -228,6 +241,7 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
     for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.rim, 1, bright + dark, QUARREL.rimCopies);
     for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.bright, 1, bright, QUARREL.rimCopies);
     for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, p.colour, 1, 0, 0);
+    if (arrowed && painted) sink.picture(PIECE, at.x, at.y, painted.wL, look() === 'arrowedwide' ? wide : painted.hL, f.way, WHITE, 1, painted.ax, painted.ay);
   };
 }
 

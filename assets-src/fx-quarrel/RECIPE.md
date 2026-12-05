@@ -135,3 +135,11 @@ The whole is about four times as long as it is broad and symmetrical about its l
 Painted in the style of image 1: painterly brush strokes, rich colour, crisp readable shapes, a thin dark brown-black painted outline round the whole object, lit softly and evenly from above. Its colours are dark wood brown, grey iron and tan feather only. No red, no crimson, no magenta, no pink and no purple anywhere, and no glow of any colour.
 ```
 
+## The stout round DROPPED (the lead, Dec 5, 2026, 5:45 AM MT)
+
+"FITTED STANDS, by the rule I gave: the stout one is not plainly better. FX 36 takes fitted. The stout takes t2, t3, t4 are dropped; nothing of them goes into a pack." The three files stay under `original/` (bytes untouched, their rows in ASSETS.md and a note row after them). Removed from this folder at 5:50 AM MT: `pieces/quarrel-stout.png`, `pieces/quarrel-stout-mask.png`, `pieces/index-stout.json`, `part-stout.waits.json` (`python3 cut.py stout` makes them again; `stout_proof.py` is the record of the mailed sheet and needs them in a trial pack). The dev painter's looks `stout` and `stoutfitted` fall back to the code arrow where the pack holds no such piece.
+
+## The paint inside the code arrow's lines: a sheet (the lead, Dec 5, 2026, 5:45 AM MT)
+
+"YES, a sheet first ...: the painted quarrel laid INSIDE the code arrow's own two lines, the grey fill giving way to the paint, the lines keeping the arrow's corners. No take." Look `arrowed` of `src/world/effects/dev/quarrel.ts` (the kept slim piece of take 1 at its true size over the arrow's own dark paint; `arrowedwide`: the piece's breadth grown to the arrow's, measured, not shown). `arrowed_proof.py` makes the sheet and `proof/quarrel-arrowed-measured.json`. No new take, no new piece, no byte of any pack.
+
