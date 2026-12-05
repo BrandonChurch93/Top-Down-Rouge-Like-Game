@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { playersRide, windowStart } from '../../tools/lib/judged-ride.mjs';
-import { JUDGED_DIR, REPLAY_DIR, committedReplays } from '../../tools/lib/replay-run.mjs';
+import { JUDGED_DIR, REPLAY_DIR, committedReplays, playFile } from '../../tools/lib/replay-run.mjs';
 import * as bots from '../../bots/index';
 import * as dataIndex from '../../src/data/index';
 import * as sim from '../../src/sim/index';
@@ -58,6 +58,7 @@ describe('the guard of a player\'s ride', () => {
     expect(got.faults).toEqual([]);
     expect(got.pass).toBe(true);
     expect(Object.keys(cfg.windows)).toContain(got.window);
+    expect(cfg.windows[got.window!]!.width).toBeGreaterThan(0);
     expect(got.steps).toBe(short.steps);
   });
 
@@ -129,7 +130,8 @@ describe('the guard of a player\'s ride', () => {
     const bar = {
       barMemoAtStart: hudTop.barMemoAtStart,
       viewInputOf: hudTop.viewInputOf,
-      barOwedNow: (memo: hudTop.BarMemo, state: State) => (state.clock.tick === at ? memo.told : null),
+      // The step is the count of every call of step() (Run.gateTick), the clock a file's inputs are filed by.
+      barOwedNow: (memo: hudTop.BarMemo, state: State) => (state.run.gateTick === at ? memo.told : null),
     };
     const lacks = await guard(short, { bar });
     expect(lacks.pass).toBe(false);
@@ -139,6 +141,9 @@ describe('the guard of a player\'s ride', () => {
     const holds = structuredClone(short);
     const input = { tick: at, ...hudTop.viewInputOf(short.start.view) } as InputEvent;
     holds.inputs = [...holds.inputs.filter((i) => i.tick <= at), input, ...holds.inputs.filter((i) => i.tick > at)];
+    // A view told moves the state, so the ride that holds it has its own checkpoints: the ones the rules give it.
+    holds.checkpoints = (playFile(rules, holds) as { checkpoints: ReplayFile['checkpoints'] }).checkpoints;
+    expect(holds.checkpoints).not.toEqual(short.checkpoints);
     const ok = await guard(holds, { bar });
     expect(ok.faults).toEqual([]);
     expect(ok.viewInputs).toBe(1);
