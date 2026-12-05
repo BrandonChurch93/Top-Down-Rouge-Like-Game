@@ -3,6 +3,101 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## THE 60 RIDES AT THE GATE ON THE LANDED MAIN f66c178e: THE BEFORE OF THE PACK MEND (Dec 5, 2026, 12:25 AM MT)
+
+The rev: one commit over main f66c178ee9f7fc7c641195aee51167059aedc21a (t44 landed; tree
+6e0ac467020305f654d2a834f50560eef898ca02). It holds bots/gate/LA1.1-before-the-pack-mend.md (the table as
+the command made it, not a byte changed) and this entry. No code, no ride of replays/; src/data/MANIFEST.json
+does not move. bots/out/LA1.1.md (the capture builder's by path) is not touched.
+
+MEASURED, ALONE on my machine (nothing beside it; a ride of land 6 I had begun was stopped before it and is
+thrown away), on a checkout of main f66c178e itself: `node bots/run.mjs --level LA1.1 --seeds 20 --out
+out/work/bots/LA1.1-main-f66c178e.md`, 11:52:05 PM Dec 4 to 12:23:23 AM Dec 5 (1,875.2 s, 31.25 s a ride),
+exit 0: "bots: PASS  60 of 60 rides reached an end without error". The record out/work/bots/LA1.1/run.json
+names commit f66c178e and tree 6e0ac467; data set c3806d43db8c1acad837e150093b2448d58c543cf01c38be113b73402ab7cc70.
+The rides: LA1.1, three riders (none, expected, all) by seeds 0 to 19, the wide window, cap row computer. The
+riders none and expected ride the same rides on LA1.1 (the same start) and are read against their own bands.
+
+THE THREE LINES (MEASURED; the times are the world's own ticks at the end over the data's 60 steps a second,
+so the stops for a hand of cards are not in them; read from the 60 replay files under out/work/bots/LA1.1/):
+- CLEARED: none 19 of 20, expected 19 of 20, all 20 of 20. Last table: 18, 18 and 20.
+- FELL: none and expected 1 of 20 (seed 3, at 3:46, before the first boss); all 0. Last table: 2 (seeds 3 and 16), 2, 0.
+- THE MEDIAN TIME OF A CLEAR: none and expected 11:08 (least 10:38, most 12:57); all 10:34 (least 10:23,
+  most 11:03). The level's clock is 10:00; the rest is the fights. The median calls of step() a run: 40,887,
+  40,887 and 39,057 (last table: 40,979, 40,979 and 39,015).
+
+THE LAST TABLE beside it is the one that stands on main at bots/out/LA1.1.md: made by this same command on the
+walls' trial (data 95cd29a3, build bc913752; on main by c4e49921, Dec 4, 5:29 PM). Between the two stand the
+rounds t42, t43 and t44, so what moved is the sum of them and is not laid at one door by this table.
+
+THE SHORT FORM (rows with a band; [band] figure READING (last figure, reading)):
+Clear rate, first attempt, level 1 of a land: none [85% or more] 95% MET (last 90% met); expected [90% or more] 95% MET (last 90% met); all [95% or more] 100% MET (last 100% met).
+Health lost per minute: none [25 to 40%] 7.9% NOT MET (last 11.0% not met); expected [15 to 30%] 7.9% NOT MET (last 11.0% at the edge); all [5 to 30%] 1.6% NOT MET (last 2.0% not met).
+Worst single minute: none [60 to 90%] 27.5% NOT MET (last 41.3% not met); expected [50 to 100%] 27.5% NOT MET (last 41.3% at the edge); all [under 90%] 11.4% MET (last 12.7% met).
+Minute of first evolution, 10 minute level: expected [median 4:00 to 7:00] 5.0 min MET (last 5.0 min met); all [median 4:00 to 6:00] 3.2 min NOT MET (last 3.2 min not met).
+Cards per 10 minute clear: expected [24 to 32] 25 MET (last 24.5 met); all [28 to 34] 31 MET (last 31 met).
+Chests per clear: expected [6] 6 MET (last 6 met); all [6] 6 MET (last 6 met).
+Boss kill time, middle boss: expected [30 to 70 s] 30.1 s MET (last 38.4 s met); all [20 to 60 s] 13.2 s NOT MET (last 13.1 s not met).
+Boss kill time, last boss of a level: expected [25 to 60 s] 23.2 s AT THE EDGE (last 25.0 s at the edge); all [15 to 45 s] 13.3 s AT THE EDGE (last 12.9 s at the edge).
+First level-up card: expected [8 to 17 s into a run] 9.0 s MET (last 9.0 s met); all [8 to 17 s into a run] 7.1 s AT THE EDGE (last 7.1 s at the edge).
+First chest of the first run: expected [about two minutes] 269.6 s NOT JUDGED (last 300 s not judged); all [about two minutes] 133.3 s NOT JUDGED (last 134.3 s not judged).
+Full 6 + 6 build at rank 5 inside one 10 minute level: expected [never] 0 of 20 runs MET (last 0 of 20 runs met); all [never] 0 of 20 runs MET (last 0 of 20 runs met).
+
+THE READINGS: of 33 rows of this level, met 13, not met 7, at the edge 3, no band for this rider 8, not judged
+(the plan gives no edge) 2. Last table: met 13, not met 5, at the edge 5, 8 and 2. TWO READINGS MOVED, both of
+the expected rider and both from at the edge to not met: health lost per minute (7.9%, band 15 to 30%; last
+11.0%) and the worst single minute (27.5%, band 50 to 100%; last 41.3%). Both say the same thing: on this main
+the first level hurts the rider less than its bands ask, and less than on the last table. No lever is pulled
+(the lead's word of Dec 3: no number of BALANCE.md moves on a table of one level).
+
+EVERY ROW, side by side (MEASURED by a scratch reader of the two files, /tmp/t36/cmp-table.mjs; 26 of 33
+figures moved, 2 readings moved):
+
+| Row | Rider | Band | This main | Reading | Last table | Reading | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Clear rate, first attempt, level 1 of a land (l.45) | none | 85% or more | 95% (20 seeds, 95% 76.4 to 99.1) | met | 90% (20 seeds, 95% 69.9 to 97.2) | met | figure moves |
+| Clear rate, first attempt, level 1 of a land (l.45) | expected | 90% or more | 95% (20 seeds, 95% 76.4 to 99.1) | met | 90% (20 seeds, 95% 69.9 to 97.2) | met | figure moves |
+| Clear rate, first attempt, level 1 of a land (l.45) | all | 95% or more | 100% (20 seeds, 95% 83.9 to 100) | met | 100% (20 seeds, 95% 83.9 to 100) | met | stands |
+| Health lost per minute (l.51) | none | 25 to 40% | 7.9% (20 seeds, 95% 6 to 11; least 3.1, most 26.5) | not met | 11.0% (20 seeds, 95% 8.2 to 19.2; least 5, most 35.8) | not met | figure moves |
+| Health lost per minute (l.51) | expected | 15 to 30% | 7.9% (20 seeds, 95% 6 to 11; least 3.1, most 26.5) | not met | 11.0% (20 seeds, 95% 8.2 to 19.2; least 5, most 35.8) | at the edge | READING MOVES |
+| Health lost per minute (l.51) | all | 5 to 30% | 1.6% (20 seeds, 95% 0.9 to 2.4; least 0, most 3.3) | not met | 2.0% (20 seeds, 95% 1.3 to 3.1; least 0.8, most 5.2) | not met | figure moves |
+| Worst single minute (l.52) | none | 60 to 90% | 27.5% (20 seeds, 95% 20 to 40; least 8, most 68.2) | not met | 41.3% (20 seeds, 95% 29.2 to 55.4; least 21, most 100) | not met | figure moves |
+| Worst single minute (l.52) | expected | 50 to 100% (lord levels may go over) | 27.5% (20 seeds, 95% 20 to 40; least 8, most 68.2) | not met | 41.3% (20 seeds, 95% 29.2 to 55.4; least 21, most 100) | at the edge | READING MOVES |
+| Worst single minute (l.52) | all | under 90% | 11.4% (20 seeds, 95% 4.1 to 16.3; least 0, most 22.9) | met | 12.7% (20 seeds, 95% 8.5 to 20; least 4.7, most 32.7) | met | figure moves |
+| Minute of first evolution, 10 minute level (l.53) | none | - | 5.0 min (20 seeds, 95% 4.5 to 5.0; least 3.4, most 7.3) | no band for this rider | 5.0 min (19 runs with an evolution of 20 seeds, 95% 4.5 to 5.0; least 3.5, most 7.1) | no band for this rider | figure moves |
+| Minute of first evolution, 10 minute level (l.53) | expected | median 4:00 to 7:00 (40 to 70% of the clock, from the balance plan) | 5.0 min (20 seeds, 95% 4.5 to 5.0; least 3.4, most 7.3) | met | 5.0 min (19 runs with an evolution of 20 seeds, 95% 4.5 to 5.0; least 3.5, most 7.1) | met | figure moves |
+| Minute of first evolution, 10 minute level (l.53) | all | median 4:00 to 6:00 | 3.2 min (20 seeds, 95% 2.3 to 3.3; least 2.0, most 5.0) | not met | 3.2 min (20 seeds, 95% 2.4 to 3.4; least 2.1, most 5.0) | not met | figure moves |
+| Cards per 10 minute clear (l.54) | none | - | 25 (19 clears of 20 seeds, 95% 23 to 27; least 19, most 29) | no band for this rider | 24.5 (18 clears of 20 seeds, 95% 22 to 27; least 20, most 29) | no band for this rider | figure moves |
+| Cards per 10 minute clear (l.54) | expected | 24 to 32 | 25 (19 clears of 20 seeds, 95% 23 to 27; least 19, most 29) | met | 24.5 (18 clears of 20 seeds, 95% 22 to 27; least 20, most 29) | met | figure moves |
+| Cards per 10 minute clear (l.54) | all | 28 to 34 | 31 (20 seeds, 95% 30 to 32; least 29, most 33) | met | 31 (20 seeds, 95% 30 to 32; least 29, most 33) | met | stands |
+| Chests per clear (l.55) | none | - | 6 (19 clears of 20 seeds, 95% 6 to 6; least 5, most 6) | no band for this rider | 6 (18 clears of 20 seeds, 95% 6 to 6; least 4, most 6) | no band for this rider | figure moves |
+| Chests per clear (l.55) | expected | 6 (two-boss level) or 7 (three-boss level) | 6 (19 clears of 20 seeds, 95% 6 to 6; least 5, most 6) | met | 6 (18 clears of 20 seeds, 95% 6 to 6; least 4, most 6) | met | figure moves |
+| Chests per clear (l.55) | all | 6 (two-boss level) or 7 (three-boss level) | 6 (20 seeds, 95% 6 to 6; least 6, most 6) | met | 6 (20 seeds, 95% 6 to 6; least 6, most 6) | met | stands |
+| Boss kill time, middle boss (l.56) | none | - | 30.1 s (19 runs that won it of 20 seeds, 95% 19.0 to 54.3; least 15.9, most 109.8) | no band for this rider | 38.4 s (18 runs that won it of 20 seeds, 95% 16.7 to 50.2; least 13.8, most 87.1) | no band for this rider | figure moves |
+| Boss kill time, middle boss (l.56) | expected | 30 to 70 s | 30.1 s (19 runs that won it of 20 seeds, 95% 19.0 to 54.3; least 15.9, most 109.8) | met | 38.4 s (18 runs that won it of 20 seeds, 95% 16.7 to 50.2; least 13.8, most 87.1) | met | figure moves |
+| Boss kill time, middle boss (l.56) | all | 20 to 60 s | 13.2 s (20 seeds, 95% 8.7 to 16.5; least 7.7, most 24.2) | not met | 13.1 s (20 seeds, 95% 9.3 to 16.8; least 7.3, most 20.1) | not met | figure moves |
+| Boss kill time, last boss of a level (l.57) | none | - | 23.2 s (19 runs that won it of 20 seeds, 95% 19.5 to 29.6; least 13.1, most 59.6) | no band for this rider | 25.0 s (18 runs that won it of 20 seeds, 95% 19.4 to 29.1; least 13.1, most 49.9) | no band for this rider | figure moves |
+| Boss kill time, last boss of a level (l.57) | expected | 25 to 60 s | 23.2 s (19 runs that won it of 20 seeds, 95% 19.5 to 29.6; least 13.1, most 59.6) | at the edge | 25.0 s (18 runs that won it of 20 seeds, 95% 19.4 to 29.1; least 13.1, most 49.9) | at the edge | figure moves |
+| Boss kill time, last boss of a level (l.57) | all | 15 to 45 s | 13.3 s (20 seeds, 95% 11.2 to 17.1; least 7.3, most 31.3) | at the edge | 12.9 s (20 seeds, 95% 10.5 to 17.4; least 8.2, most 30.4) | at the edge | figure moves |
+| First level-up card (l.59) | none | - | 9.0 s (20 seeds, 95% 7.5 to 11.5; least 7, most 14.8) | no band for this rider | 9.0 s (20 seeds, 95% 7.8 to 11.5; least 7, most 14.8) | no band for this rider | figure moves |
+| First level-up card (l.59) | expected | 8 to 17 s into a run (LR88) | 9.0 s (20 seeds, 95% 7.5 to 11.5; least 7, most 14.8) | met | 9.0 s (20 seeds, 95% 7.8 to 11.5; least 7, most 14.8) | met | figure moves |
+| First level-up card (l.59) | all | 8 to 17 s into a run (LR88) | 7.1 s (20 seeds, 95% 6.1 to 8.5; least 5.3, most 10.9) | at the edge | 7.1 s (20 seeds, 95% 6.1 to 8.5; least 5.3, most 10.9) | at the edge | stands |
+| First chest of the first run (l.60) | none | - | 269.6 s (20 seeds, 95% 234.6 to 300.6; least 155, most 302.5) | no band for this rider | 300 s (19 runs with a chest of 20 seeds, 95% 267.4 to 300.5; least 167.3, most 302.2) | no band for this rider | figure moves |
+| First chest of the first run (l.60) | expected | about two minutes (LR88); the first elite stays at 1:30 | 269.6 s (20 seeds, 95% 234.6 to 300.6; least 155, most 302.5) | not judged: the plan gives no edge | 300 s (19 runs with a chest of 20 seeds, 95% 267.4 to 300.5; least 167.3, most 302.2) | not judged: the plan gives no edge | figure moves |
+| First chest of the first run (l.60) | all | about two minutes (LR88); the first elite stays at 1:30 | 133.3 s (20 seeds, 95% 122.0 to 157.8; least 113.0, most 178.7) | not judged: the plan gives no edge | 134.3 s (20 seeds, 95% 123.3 to 161.6; least 111.5, most 215.0) | not judged: the plan gives no edge | figure moves |
+| Full 6 + 6 build at rank 5 inside one 10 minute level (l.61) | none | - | 0 of 20 runs | no band for this rider | 0 of 20 runs | no band for this rider | stands |
+| Full 6 + 6 build at rank 5 inside one 10 minute level (l.61) | expected | never | 0 of 20 runs | met | 0 of 20 runs | met | stands |
+| Full 6 + 6 build at rank 5 inside one 10 minute level (l.61) | all | never | 0 of 20 runs | met | 0 of 20 runs | met | stands |
+
+A THING OF THE TOOLS, STATED (read, not run): tools/review.mjs l.203 to 211 takes as "the riders' table" the
+newest text file under out/bots/ or bots/ that holds the table's header; with this second table under bots/
+it may read this one in place of bots/out/LA1.1.md. This one is the table of this main; the tools builder's to
+say if the review must read the other.
+
+NOT MEASURED on this rev: the whole npm test and the build (no code in it). PICKS: 0 new in code; the two of
+the hand-in (the file's place bots/gate/, the last table = bots/out/LA1.1.md) stand by the lead's word of
+11:50 PM. NOT DONE: (B) the rows O1172 and O1156 (next); the AFTER of this table, on the pack mend's sha.
+
 ## RIDERS-T: THE THREE RIDES ANEW ON T44'S HEAD a3d67a98 (Dec 4, 2026, 10:38 PM MT)
 
 The rev: ONE child of the head of trial t44, a3d67a98d0ffb900ca3f5f7a03e3a21cde15fcfd (the lead's mail of
