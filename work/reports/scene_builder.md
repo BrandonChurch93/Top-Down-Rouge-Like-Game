@@ -3,7 +3,70 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SCENE T49: THE HAND-IN (agent/scene-t49 `f58369b810eed3802ad4f40a2295a1e0617b539b`; written Dec 5, 2:48 PM MT by my clock)
+## WHEN A DEAD FIGHT'S LAST PICTURE IS OFF THE FIELD (the sheets' builder's question of 2:33 PM; written Dec 5, 2:51 PM MT by my clock)
+
+Read on agent/scene-t49 f58369b8 (src = main c2535c66 + the scene's T49). STATED = read in the code, not run. The tick
+counts are a probe of mine (a scratch vitest file that printed the scene's own functions, 2:50 PM, deleted, not
+committed): STATED until a test holds them. Nothing built.
+
+### (1) The body of a boss, a giant, a lord after the record
+- The record is the event `enemyKilled` (model.ts, onEvent, case 'enemyKilled'): `moments.killed` (bodies.ts,
+  BodyMoments.killed) keeps a DeadBody with `until = tick + deadBodyListedTicks(form)` (bodies.ts l.208).
+  Probe: a regular, an elite, a helper 27 ticks (the plan's longest Death clip, 0.44 s); form `giant` 68 ticks
+  (boss_death_hitstop_s + boss_death_fall_s); form `boss` 180 ticks (a PICK: the form tells no lord from a boss, so
+  both take lord_death_s where it is the longer).
+- It is LISTED (model.ts, list, layDead, l.2244 to 2271) only while `now + alpha < until`, only in view (`seen`) and
+  only while a painter answers (`lookFor('enemy', look, form)`). What is drawn of those ticks is the painter's
+  (src/contracts/world.ts, WorldItem.deadAt: it draws nothing once its own death is spent): UNKNOWN to me per body.
+- A LORD: the killing hit is not the record. He stands in state.enemies, alive, through the step `dying`
+  (src/sim/boss/lords/frame.ts, lock: lord_death_s, probe 180 ticks) and the scene draws him as a living body
+  (kinds.ts, drawnStage). Then `finish` sends enemyKilled and the 180 ticks above begin. So up to 360 ticks from the
+  killing hit. STATED.
+- THE RUNNER THAT ESCAPES (src/sim/boss/index.ts, leave): removed `faded`, no enemyKilled, and the scene reads no
+  `bossEscaped`: he is in no picture from that tick on. STATED. (The Plunderer, no fight's body, is drawn on through
+  his gate by gate-leaving.ts until he has crossed.)
+- AT THE RUN'S END (the last boss, a lord): the clock stops, so `until` never comes and the dead body stays listed on
+  the still field behind Results. STATED.
+- The burst (model.ts, case 'enemyKilled': kind `burst`, `look` the dead body's look, `form` its form): 18 ticks
+  (LIFE_S.burst). Whether the effects' painter wears the body's frames for it: UNKNOWN, his.
+- No corpse lies, no after-image. A flash on the dead item for the flash's length, inside the listing.
+
+### (2) Parts, helpers, marks
+- Parts and helpers: clearMade (src/sim/boss/index.ts l.3353) removes them `faded` at the death's or the escape's
+  tick, with no enemyKilled: the scene keeps nothing of them; their last picture is the last before that tick. STATED.
+  A lord's helpers at his lock (frame.ts, lock, `cancel`): UNKNOWN (not read).
+- A body that perished at its own blast (Departure.blast, O1608): kept until recoverUntil (bodies.ts, blasted).
+- The boss's hazards are `spent` at that tick; a shape that left the rules' list is listed 6 ticks more (model.ts,
+  keptAfter l.372, `keptUntil` l.2832; a mutation line's flash 17). The marks' painter's frames.
+- The ring's band: 48 ticks after `bossKilled` (model.ts l.848, arenaBandFadesS).
+- A boss's barrier that ended: 30 ticks flat or 9 sinking (gone-barriers.ts); look `barrier`, the floors'.
+- Elites taken off at a warning (model.ts, goings): up to the warning's end or 180 ticks. Not a fight's body.
+- REDUCE MOTION'S GHOST (view.ts, fade, dropGhost): for 12 ticks after a cut the picture before the cut stands as one
+  cached texture made of sprites that wear the frames of that picture.
+
+### (3) The seam: my pick
+YES to the scene answering, from its MEMORY and not from its last picture (a dead body off the view is in no picture
+and may come into view inside its time): `held(look, form): boolean` on the scene, true while a living body of the
+state wears it, or a dead body, a blast body, a going, a gate leaver or a burst of it is not yet spent, or the ghost
+stands. It needs one line of src/contracts/level-scene.ts (the lead's). T50, red first, on the lead's word; nothing
+of it is built. With it one rule for the caller: let a group go AFTER the scene's `tick` and BEFORE its `draw` of
+that tick, never between a `draw` and the render.
+
+### (4) A group let go while a sprite holds its texture
+- The view asks `frameOf(name)` anew for every part of every picture (view.ts, picture l.1157, the piece l.1280).
+  Null: the part is NOT LAID. That is no stand-in: the stand-in is laid only where `lookFor` answers null for the
+  item (table.ts, layItem l.1483). So, STATED: if the group's LINES leave the register with its textures, a living
+  body of it shows its stand-in, a dead or blast body is not listed at all (model.ts l.2267, l.2302) and the
+  stand-in's burst shows at a death; if the textures go and the line stays, the body is drawn by nothing.
+- A pooled sprite keeps its last texture until the next `draw`: there it is hidden (view.ts, hide) or handed its new
+  texture (sprite, l.1229). No throw as long as `draw` runs before the next render: STATED, NOT RUN. A render of the
+  old stage with no `draw` of the scene before it (a paused loop, a still by window.game.draw() alone): UNKNOWN,
+  wrong picture or a throw.
+- A place's own window on a sheet (view.ts, `layer.cuts`, a Texture on the sheet's source) keeps the source's name
+  until that place lays a piece again; it is hidden meanwhile. Whether that holds memory back: UNKNOWN.
+- The ghost's 12 ticks: UNKNOWN whether the engine redraws the cached picture when a texture under it is let go.
+
+## SCENE T49: THE HAND-IN (agent/scene-t49 `f58369b810eed3802ad4f40a2295a1e0617b539b`; written Dec 5, 2:47 PM MT by my clock; a first stamp said 2:48, not read from the clock)
 
 It holds main `c2535c667522c30a533a7c697ab913909764f26d` (T48) by the merge `c5dbf3114e563d5a5a5046c2c916c92a5f154d0c`
 (a merge, no rebase, no force; tsc 0 at the merge). src/data/MANIFEST.json is not moved by me.
