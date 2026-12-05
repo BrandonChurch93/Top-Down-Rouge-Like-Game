@@ -1072,12 +1072,89 @@
           "columns_px": 0
         }
       },
-      "bars": 11,
+      "bars": 9,
       "top_rows_px": [
         24,
         58
       ],
       "iron_first_row_px": 6,
+      "way": {
+        "threshold_rows_src_px": [
+          182,
+          242
+        ],
+        "deep_src_px": 60,
+        "iron_columns_src_px": [
+          2931,
+          3225
+        ],
+        "iron_foot_row_src_px": 183,
+        "iron_at": "the far side",
+        "open_rows_src_px": [
+          0,
+          182
+        ],
+        "sides": [
+          {
+            "side": "left",
+            "columns_src_px": [
+              2907,
+              2931
+            ],
+            "from_columns_src_px": [
+              2859,
+              2907
+            ]
+          },
+          {
+            "side": "right",
+            "columns_src_px": [
+              3225,
+              3249
+            ],
+            "from_columns_src_px": [
+              3249,
+              3297
+            ]
+          }
+        ],
+        "shade": {
+          "deepest_row_src_px": 190,
+          "least_row_src_px": 238,
+          "lost_most": 0.462,
+          "lost_least": 0.069,
+          "stripes": 0
+        },
+        "pick": {
+          "moves": [
+            0.43,
+            0.63
+          ],
+          "low_move": 0.31,
+          "jamb_px": 24,
+          "jamb_from_px": 48,
+          "jamb_left_shade": 0.42,
+          "jamb_right_shade": 0.2,
+          "jamb_top_px": 6,
+          "edge_px": 3,
+          "edge_dark": 0.45,
+          "shade": 0.62,
+          "shade_reach": 1.0,
+          "shade_soft_px": 5,
+          "pier_shade": 0.45
+        },
+        "flags_rows_src_px": [
+          66,
+          94
+        ],
+        "top": {
+          "moss_px_share": 0.142,
+          "middle_light": [
+            0.667,
+            0.76
+          ]
+        }
+      },
       "setting": "escape_gate_width_L"
     },
     "toward_la1": {
@@ -1101,14 +1178,14 @@
     },
     "is": {
       "stone": {
-        "hue": 30.64,
-        "sat": 0.295,
+        "hue": 30.43,
+        "sat": 0.292,
         "light": 0.545
       },
       "moss": {
-        "hue": 69.86,
+        "hue": 69.85,
         "sat": 0.686,
-        "share": 0.1
+        "share": 0.099
       }
     },
     "fallen_blocks": [],
@@ -2860,6 +2937,54 @@
         86
       ],
       "iron_first_row_px": 34,
+      "way": {
+        "threshold_rows_src_px": [
+          133,
+          193
+        ],
+        "deep_src_px": 60,
+        "iron_columns_src_px": [
+          2907,
+          3249
+        ],
+        "iron_foot_row_src_px": 192,
+        "iron_at": "the near face",
+        "open_rows_src_px": [
+          60,
+          133
+        ],
+        "sides": [
+          {
+            "side": "left",
+            "columns_src_px": [
+              2907,
+              2931
+            ],
+            "from_columns_src_px": [
+              2859,
+              2907
+            ]
+          },
+          {
+            "side": "right",
+            "columns_src_px": [
+              3225,
+              3249
+            ],
+            "from_columns_src_px": [
+              3249,
+              3297
+            ]
+          }
+        ],
+        "shade": {
+          "deepest_row_src_px": 141,
+          "least_row_src_px": 189,
+          "lost_most": 0.462,
+          "lost_least": 0.069,
+          "stripes": 0
+        }
+      },
       "sill_rows_px": [
         0,
         60
@@ -2927,9 +3052,9 @@
     },
     "is": {
       "stone": {
-        "hue": 29.3,
-        "sat": 0.269,
-        "light": 0.62
+        "hue": 29.23,
+        "sat": 0.267,
+        "light": 0.616
       },
       "moss": {
         "hue": 69.43,
@@ -4061,7 +4186,7 @@
         0
       ],
       "run_low.png": [
-        357508,
+        354399,
         0
       ],
       "run_low_0.png": [
@@ -4069,11 +4194,11 @@
         0
       ],
       "run_low_1.png": [
-        86705,
+        85213,
         0
       ],
       "run_low_2.png": [
-        87124,
+        85507,
         0
       ],
       "run_low_3.png": [
@@ -4117,7 +4242,7 @@
         0
       ],
       "run_top.png": [
-        390816,
+        387357,
         0
       ],
       "run_top_0.png": [
@@ -4129,7 +4254,7 @@
         0
       ],
       "run_top_1.png": [
-        93012,
+        91245,
         0
       ],
       "run_top_1_foot.png": [
@@ -4137,7 +4262,7 @@
         0
       ],
       "run_top_2.png": [
-        95228,
+        93536,
         0
       ],
       "run_top_2_foot.png": [
@@ -4161,7 +4286,7 @@
     "corner_ul_foot.png": "d1df6be323637847d2aebc850b04db6faadbebfa89747ad19831dde3525a75cc",
     "corner_ur.png": "d8cb8ec1ef71608d52684482b689af4b6f277fc5356ee9993ac9fcf168539843",
     "corner_ur_foot.png": "146968cf27a6bdb75a12c350eeceee38cd9c2c4314d1a84b4ac1d77ab289f3b0",
-    "part.json": "4938b9925cf06b424624fb488ea18e1ad3cac06db62110aaaa625ae4111794bc",
+    "part.json": "84fbe14b2307dc4a2afcf3fa8e4a918b09f0b17d477f6baeb435cf6f507c7d7a",
     "rail_low.png": "23fb9c4a5aee111daded23c68207d775a8934739ecf946c9db818bef55e17791",
     "rail_low_0.png": "f95d9182d2a5c9c6a34540834411a4ea70cc96d08ce110c5a1818b648f6f8874",
     "rail_low_1.png": "0ecdb47929076ad6641a9a2c0e4a0723f4c11ef9937a10dbf41f40a87a716ef4",
@@ -4183,10 +4308,10 @@
     "run_left_2_foot.png": "913cea01339e0b989d21b36829977d774ec6f8cdc5a900a5c0f8ed8d1440c015",
     "run_left_3.png": "2bba1f61779abbe8986046d43c315ecf6fa8baf12da56108a75a6c7b546cecb8",
     "run_left_3_foot.png": "6e4c37b421f5f3a112fa885976b807ecb1010fde9ded4bec0c2cbac31bd9cd28",
-    "run_low.png": "6c5974ba021605ebf6d6c783cc08476d23462fda57a71f25357e97425792b9cf",
+    "run_low.png": "0cba90d264110a498b3c5af8a71cf654e811db18134a671cc6def65e183d1ffa",
     "run_low_0.png": "5c432312c1b10c4dfcb24ac5190ff9d3c5744f628cf32f3bd2e057a3c524e373",
-    "run_low_1.png": "cae718cc327785cf7c197c66d18f58212546a71647fbfcb1e6947f8702591af7",
-    "run_low_2.png": "cbc6a72004a4a2f456c3692a105eda0c3159d51001220df65e3dfd47ba5debb9",
+    "run_low_1.png": "1fcc9766dcf62107e24c94c0926e41840209fa81ee8acb80607d68f786b1f8ea",
+    "run_low_2.png": "c3bb59ab584029cc08e4a10fb4ed90324fa4e5fd967de555d56e02ee4536cdd4",
     "run_low_3.png": "d2b93ba3d73726ca1188c9eca1311572fff63101b68bd7a7d13bfbcfefedd61b",
     "run_right.png": "5b11c90eaa74e146ba5f62c2ae6411e4a54b6f9c1459c4d006ecd5b15d49573c",
     "run_right_0.png": "5b60bef0a3c0637e9e7ac1473caa11e5ca639e387fa41f11b963123dde8ad4fb",
@@ -4197,13 +4322,13 @@
     "run_right_2_foot.png": "edba7ed5e08ec05a222608b035059ef0afb6c42ef2812a90bb1fef6b1e9bd8f6",
     "run_right_3.png": "f3eeb6f456ef1de99891b5b48bd0a0ac018ac040aeea37536a0a9b337201671d",
     "run_right_3_foot.png": "da68cca736ab6b218350088fce4d41d0a5f4eff56d3fa6fec33c22a5b5045228",
-    "run_top.png": "9742aed3d3c9d884537e6332a4d3277fd25639c787eecd21cedb10615b0ab717",
+    "run_top.png": "258ceb1d25b97cd354a1d6ede101cf45d70b0e79314dd1080ff0dd6718ac681a",
     "run_top_0.png": "0fea9e7c10eb027de25e8d7848ae0a557d36969248b136e7abd223935c46a93e",
     "run_top_0_foot.png": "318bb35b1eca6775025e1069b75aa2f03b6f69b8f9efbe66aa910ff6368e0b84",
-    "run_top_1.png": "67770d93d5907609352537e37cb3cb674f5417e12c13e17ac695a7caa8a83cdf",
-    "run_top_1_foot.png": "55241a2b7f22c9728dde09415eb6553a2f007a35a745158022b9d525eb062254",
-    "run_top_2.png": "b6ab150b1a482fbdad0c2c983a9869ce960c51c2eb8b57e4174ace2d304e5884",
-    "run_top_2_foot.png": "5c2a63f0452360d048d863bd837d40863f76809fc8a87ef711d5f000b263c681",
+    "run_top_1.png": "c6abc9a337d46f78d95040844f40d0d9dc84ef0de3aae9c1f037acb19027890e",
+    "run_top_1_foot.png": "8794b5bc88c3552e1495a05b23ab3ff864fd69237d450f6ef814a2432832f6db",
+    "run_top_2.png": "a3e9541d1d7f6b63a1260d56bc3657ccb1cf73a946c1cbc73b2494e2dfc802ed",
+    "run_top_2_foot.png": "955ab5f87a15e0c48681e41c27060533080b15505ff097d5475c2a6fc515a01b",
     "run_top_3.png": "1eb0dab69cde3f813ea4bc564c9bb514c594aa967d87a8a4068ff47cc9f65f9a",
     "run_top_3_foot.png": "7a6aab3b9c07c923df4afc6b99ca81bae1f503de57e0ff722545787e6e6eab1a"
   }
