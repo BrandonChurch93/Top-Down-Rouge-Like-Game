@@ -1724,7 +1724,24 @@ try {
     /** How far the ride is ridden before the door is opened, and how long the plate is watched: a check's patience, no number of the game. */
     const RIDDEN_TICKS = 90;
     const WATCH_MS = 700;
+    /**
+     * Where the plate may draw, in the window's pixels: the box of the form's panel with what its head lays
+     * outside it (the crest), from the carried file of the window's family (src/ui/fault-plate.ts: the plate is
+     * that panel, shorter by the rows it does not lay, about the same middle).
+     */
+    const plateRoom = (laid) => {
+      const file = JSON.parse(readFileSync(at('src', 'ui', 'layouts', 'save_notices', `unreadable_${laid.family}.json`), 'utf8'));
+      const whole = file.elements.find((el) => el.children === undefined && el.box !== undefined).box;
+      const panel = file.elements.find((el) => el.children !== undefined && el.box !== undefined);
+      const boxes = [panel.box, ...panel.children.filter((c) => c.box !== undefined).map((c) => [panel.box[0] + c.box[0], panel.box[1] + c.box[1], c.box[2], c.box[3]])];
+      const k = laid.widthPx / whole[2];
+      const x0 = Math.min(...boxes.map((b) => b[0])), y0 = Math.min(...boxes.map((b) => b[1]));
+      const x1 = Math.max(...boxes.map((b) => b[0] + b[2])), y1 = Math.max(...boxes.map((b) => b[1] + b[3]));
+      return { x0: Math.floor(x0 * k), y0: Math.floor(y0 * k), x1: Math.ceil(x1 * k), y1: Math.ceil(y1 * k) };
+    };
+    const oneWindow = process.argv.find((a) => a.startsWith('window='))?.slice('window='.length) ?? null;
     for (const [name, size] of windows) {
+      if (oneWindow !== null && oneWindow !== name) continue;
       for (const input of INPUTS) {
         const tag = `${name}: fault, ${input}`;
         const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1, hasTouch: input === 'a tap' });
@@ -1781,6 +1798,36 @@ try {
         const focus = await run(() => window.game.focus());
         if (stills && input === INPUTS[0]) await still(page, `fault--${name}--plate`);
         const drawn = await read();
+        // NOTHING OF THE SCREENS STANDS UNDER THE PLATE ("no button looks live and does nothing"; BUILD-55 2 (b):
+        // "It says only what is true at that moment"): the ride's top strip with its Pause button, a lesson's
+        // line, a hand or the Pause that stood when the loop threw are not drawn. Read in the picture itself:
+        // outside the plate's room the page with the plate is, pixel for pixel, the stilled field alone.
+        const under = laid.fault ? { fault: laid.fault } : await run(async (room) => {
+          const g = window.game;
+          const c = document.getElementById('stage');
+          const grab = async (options) => {
+            await g.draw(options);
+            const copy = document.createElement('canvas');
+            copy.width = c.width; copy.height = c.height;
+            const pen = copy.getContext('2d');
+            pen.drawImage(c, 0, 0);
+            return pen.getImageData(0, 0, c.width, c.height).data;
+          };
+          const plate = await grab({});
+          const field = await grab({ interface: false });
+          await g.draw();
+          let outside = 0, inside = 0;
+          const reach = { x0: c.width, y0: c.height, x1: -1, y1: -1 };
+          for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
+            const i = (y * c.width + x) * 4;
+            if (plate[i] === field[i] && plate[i + 1] === field[i + 1] && plate[i + 2] === field[i + 2] && plate[i + 3] === field[i + 3]) continue;
+            if (x >= room.x0 && x < room.x1 && y >= room.y0 && y < room.y1) { inside += 1; continue; }
+            outside += 1;
+            reach.x0 = Math.min(reach.x0, x); reach.y0 = Math.min(reach.y0, y); reach.x1 = Math.max(reach.x1, x); reach.y1 = Math.max(reach.y1, y);
+          }
+          return { outside, inside, room, reach: outside === 0 ? null : reach };
+        }, plateRoom(laid));
+        say(under.outside === 0 && under.inside > 0, `${tag}: nothing of the screens stands under the plate: outside the plate's room the picture with the plate is the stilled field's alone, pixel for pixel: ${JSON.stringify(under)}`);
         const doorTold = told.filter((line) => line.includes(DOOR)).length;
         say(laid.widthPx === size.width && laid.heightPx === size.height && riding && halted && at.screen?.id === PLATE && JSON.stringify(at.controls) === JSON.stringify([[ACTION, true]]) && at.tick !== null && at.tick >= before.tick
           && later.tick === at.tick && drawn.tick === at.tick && at.door === 1 && later.door === 1 && drawn.door === 1 && focus === (keys ? ACTION : input === 'a click' || input === 'a tap' ? null : focus) && later.store === at.store && drawn.store === at.store && later.sounds === at.sounds && later.screen?.id === PLATE
