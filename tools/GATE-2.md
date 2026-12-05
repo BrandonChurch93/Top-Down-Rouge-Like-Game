@@ -50,9 +50,9 @@ probe of each and nothing more of it (the lead's ruling of Dec 5, 2026, 1:08 AM 
 
 | Option | The run, word for word | Lines it stands for | The gate's own probe |
 |---|---|---|---|
-| `--tests-record` | `npm test -- --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-tests.json`, then `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-deep.json` | M1's tests, DEEP, M7 to M13 | none (the gate still builds, and rides M2, M3, M5, M6 and the rest) |
-| `--replay-record` | `npm run replay`, then `node tools/determinism.mjs --replays-only` | M4, and what M12 and JUDGED read of it | the first committed ride played again, every result held against the record's |
-| `--levels-record` | `npm run levels -- --out out/work/bots/levels.md` | LEVELS, and what M6 and M10 read of it | the first level of each land in the record's first window, each ride held against the record's |
+| `--tests-record` | `npm test -- --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-tests.json`, then `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-deep.json` | M1's tests, DEEP, M7 to M9, M11, M13, and the seams of M12 whose proof is a test of `npm test` | none (the gate still builds, and rides M2, M3, M5, M6 and the rest) |
+| `--replay-record` | `npm run replay`, then `node tools/determinism.mjs --replays-only` | M4, the seam of M12 that reads the line M4, and what JUDGED reads of it | the first committed ride played again, every result held against the record's |
+| `--levels-record` | `npm run levels -- --out out/work/bots/levels.md` | LEVELS, M10, and what M6 reads of it | the first level of each land in the record's first window, each ride held against the record's |
 | `--held-record` | `npm run levels -- --holds status --out out/work/bots/held.md` | HELD | the first weapon on the first level in the first window |
 | `--programs-record` | `node tests/ui/programs-page-check.mjs --window=all` | PROGRAMS | the same command with `--steps=1000` in the first window: the same exit code and last line |
 
@@ -72,6 +72,9 @@ its bytes and sha256.
   than 0, or with a file that is not the one it was made with makes every line it stands for FAIL, never
   NOT RUN, and the gate rides nothing in its place. The line says why first.
 - A probe that differs from its record makes the same lines FAIL, and names each difference.
+- A seam of M12 is held by the records its own proof read and no other: one proved by a command, a picture or
+  a file is the gate's own line. A record that does not stand, or whose probe differs, still fails every
+  seam.
 - A record not handed means the gate rides that run itself. M5 is always the gate's own.
 - Each held line says after its own words `HELD BY A RECORD (<kind>): made by <maker>, <hour>, sha256 <sum>`,
   and the gate's last line counts the lines it rode or read itself and the lines it held by a record. PLAY,

@@ -903,8 +903,8 @@ const log = [];
 // The records handed to this gate, by kind (phase 2; tools/lib/gate-record.mjs): a line a record stands for
 // says so after its own words, and reads FAIL where the record does not stand or the gate's probe differs.
 const handed = {};
-const say = (id, state, text) => {
-  const m = markLine({ id, state, text }, handed);
+const say = (id, state, text, only) => {
+  const m = markLine({ id, state, text }, handed, only);
   // PLAY is never ridden by a gate: where its record was handed, the line is counted with the held ones.
   if (id === 'PLAY' && typeof a['play-record'] === 'string') m.held = ['play'];
   lines.push(m.held.length ? m : { id: m.id, state: m.state, text: m.text });
@@ -991,7 +991,8 @@ function rideOrHold(kind, runs) {
   }
   return runs.map((r, i) => {
     const c = h.record.commands[i];
-    const out = h.files.get(printFile(i))?.toString('utf8') ?? '';
+    // The maker writes a print with no colours; one that carries them is read as the gate's own run is.
+    const out = (h.files.get(printFile(i))?.toString('utf8') ?? '').replace(/\u001b\[[0-9;]*m/g, '');
     log.push(`===== ${r.shown}: HELD BY A RECORD, not ridden here: exit code ${c.code}, ${Number(c.seconds).toFixed(2)} s, ${c.began} to ${c.ended}, by ${h.held.maker}`, out);
     return { code: c.code, seconds: Number(c.seconds), out, stdout: out, stderr: '', lastLine: String(c.lastLine ?? '') };
   });
@@ -1298,7 +1299,12 @@ if (two) {
     }
     // The pictures the ledger names (seam 14, the icon): each read here, once.
     const pictures = Object.fromEntries(ledgerPictures(ledger).map((path) => [path, pictureOf(at(path))]));
-    for (const l of readM12({ seams, ledger, file: P.seams.plan, tests: p2.tests, exists: tracked, commands, pictures, lines: { M4: p2.m4 }, phase: Number(phase) })) say(l.id, l.state, l.text);
+    for (const l of readM12({ seams, ledger, file: P.seams.plan, tests: p2.tests, exists: tracked, commands, pictures, lines: { M4: p2.m4 }, phase: Number(phase) })) {
+      // A seam is held by the records its own proof read: the tests' where a test of npm test is its proof, the
+      // stored rides' where it reads the line M4; a seam proved by a command, a picture or a file is the gate's own.
+      const R = l.reads ?? { tests: false, lines: [] };
+      say(l.id, l.state, l.text, [...(R.tests ? ['tests'] : []), ...(R.lines.includes('M4') ? ['replay'] : [])]);
+    }
   }
   // M13: the packs' tests by name, on the showcase build (npm test) and on the proof build (npm run packs).
   {

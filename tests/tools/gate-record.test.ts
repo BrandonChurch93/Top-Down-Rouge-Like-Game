@@ -62,7 +62,7 @@ describe('a record of the gate', () => {
     expect(Object.keys(RECORD_LINES)).toEqual(RECORD_KINDS);
     expect(kindsOf('M1')).toEqual(['tests']);
     expect(kindsOf('M4')).toEqual(['replay']);
-    expect(kindsOf('M10')).toEqual(['tests', 'levels']);
+    expect(kindsOf('M10')).toEqual(['levels']);
     expect(kindsOf('M12.3')).toEqual(['tests', 'replay']);
     expect(kindsOf('M6')).toEqual(['levels']);
     expect(kindsOf('LEVELS')).toEqual(['levels']);
@@ -153,7 +153,23 @@ describe('a line held by a record', () => {
     expect(markLine({ id: 'M5', state: 'PASS', text: 'x' }, { tests: stands })).toEqual({ id: 'M5', state: 'PASS', text: 'x', held: [] });
     expect(markLine({ id: 'M8', state: 'PASS', text: 'x' }, {})).toEqual({ id: 'M8', state: 'PASS', text: 'x', held: [] });
     // A line two records stand for is held by the one that was handed.
-    expect(markLine({ id: 'M10', state: 'PASS', text: 'x' }, { tests: stands }).held).toEqual(['tests']);
+    expect(markLine({ id: 'M12.3', state: 'PASS', text: 'x' }, { tests: stands }).held).toEqual(['tests']);
+    // M10 reads the record of the levels alone: the tests' record does not stand for it.
+    expect(markLine({ id: 'M10', state: 'PASS', text: 'x' }, { tests: stands }).held).toEqual([]);
+  });
+  it('holds a line by the records it read alone, where the reader says which: a seam proved by a command is the gate\'s own', () => {
+    const replay = { ...stands, held: { ...stands.held, kind: 'replay' } };
+    const both = { tests: stands, replay };
+    expect(markLine({ id: 'M12.1', state: 'PASS', text: 'x' }, both).held).toEqual(['tests', 'replay']);
+    expect(markLine({ id: 'M12.1', state: 'PASS', text: 'x' }, both, [])).toEqual({ id: 'M12.1', state: 'PASS', text: 'x', held: [] });
+    expect(markLine({ id: 'M12.3', state: 'PASS', text: 'x' }, both, ['tests']).held).toEqual(['tests']);
+    expect(markLine({ id: 'M12.6', state: 'PASS', text: 'x' }, both, ['replay']).held).toEqual(['replay']);
+    // A kind the line is not of is never added by the reader's word.
+    expect(markLine({ id: 'M12.6', state: 'PASS', text: 'x' }, both, ['levels', 'replay']).held).toEqual(['replay']);
+    // A record that does not stand, or whose probe differs, fails every line of its kind, read or not.
+    expect(markLine({ id: 'M12.1', state: 'PASS', text: 'x' }, { tests: fails, replay }, [])).toMatchObject({ state: 'FAIL', held: ['tests'] });
+    const differs = { ...replay, probe: { shown: 'a probe', faults: ['a difference'], text: '' } };
+    expect(markLine({ id: 'M12.1', state: 'PASS', text: 'x' }, { tests: stands, replay: differs }, [])).toMatchObject({ state: 'FAIL', held: ['replay'] });
   });
   it('counts, for the gate\'s last line, the lines the gate rode itself and the lines held by a record', () => {
     const lines = [{ id: 'M1', held: ['tests'] }, { id: 'M2', held: [] }, { id: 'M10', held: ['tests', 'levels'] }, { id: 'PLAY', held: ['play'] }];

@@ -40,7 +40,7 @@ export const RECORD_KINDS = ['tests', 'replay', 'levels', 'held', 'programs'];
  * cues of the ride of the levels; M12: its tests, and whether M4 passed).
  */
 export const RECORD_LINES = {
-  tests: ['M1', 'DEEP', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12', 'M13'],
+  tests: ['M1', 'DEEP', 'M7', 'M8', 'M9', 'M11', 'M12', 'M13'],
   replay: ['M4', 'M12', 'JUDGED'],
   levels: ['M6', 'M10', 'LEVELS'],
   held: ['HELD'],
@@ -154,10 +154,13 @@ export function heldWords(held) {
  * every record stands and its probe agrees; else the line reads FAIL and says why first.
  * @param {{ id: string, state: string, text: string }} line
  * @param {Record<string, { faults: string[], held: any, probe?: { shown: string, faults: string[], text: string } | null }>} handed by kind
+ * @param {string[]} [only] the kinds the line's reader says it read (a seam of M12 proved by a command read no
+ *   record); a kind whose record does not stand, or whose probe differs, marks the line all the same
  * @returns {{ id: string, state: string, text: string, held: string[] }}
  */
-export function markLine(line, handed) {
-  const kinds = kindsOf(line.id).filter((k) => handed[k]);
+export function markLine(line, handed, only) {
+  const red = (k) => handed[k].faults.length > 0 || (handed[k].probe?.faults.length ?? 0) > 0;
+  const kinds = kindsOf(line.id).filter((k) => handed[k]).filter((k) => !only || only.includes(k) || red(k));
   if (kinds.length === 0) return { ...line, held: [] };
   const before = [];
   const after = [];

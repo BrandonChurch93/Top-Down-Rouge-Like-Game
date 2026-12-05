@@ -613,7 +613,7 @@ export function readPicture(m) {
  *   tests: { file: string, titles: string[], status: string }[], exists: (path: string) => boolean,
  *   commands: Record<string, { shown: string, code: number | null, missing?: string }>, lines: Record<string, string>, phase: number,
  * }} m
- * @returns {{ id: string, state: string, text: string }[]}
+ * @returns {{ id: string, state: string, text: string, reads?: { tests: boolean, lines: string[] } }[]}
  */
 export function readM12(m) {
   if (m.seams.length === 0) return [{ id: 'M12', state: 'FAIL', text: `${m.file} holds no list of seams in its section 4` }];
@@ -625,16 +625,19 @@ export function readM12(m) {
     const where = `seam ${s.n} (${m.file} l.${s.line}: "${s.opens}")`;
     const asks = s.provedBy ? `; the plan asks: ${s.provedBy}` : '';
     const moved = rows.find((r) => r.opens && !s.opens.startsWith(r.opens));
+    // What the line read of the tests of npm test and of another line of this gate (a gate by records marks by it).
+    const reads = { tests: false, lines: /** @type {string[]} */ ([]) };
     if (moved) {
-      out.push({ id, state: 'FAIL', text: `${where}: the ledger's row ${s.n} opens "${moved.opens}": the plan's list moved under the ledger` });
+      out.push({ id, state: 'FAIL', text: `${where}: the ledger's row ${s.n} opens "${moved.opens}": the plan's list moved under the ledger`, reads });
       continue;
     }
     const due = row && /^\d+$/.test(row.due ?? '') ? Number(row.due) : m.phase;
-    if (due > m.phase) { out.push({ id, state: 'NOT DUE', text: `${where}: proof none yet; it is Phase ${due}'s${asks}` }); continue; }
+    if (due > m.phase) { out.push({ id, state: 'NOT DUE', text: `${where}: proof none yet; it is Phase ${due}'s${asks}`, reads }); continue; }
     /** @type {{ state: string, words: string }[]} */
     const proofs = [];
     const own = testsOfMeasure(m.tests, id);
     if (own.length) {
+      reads.tests = true;
       const files = [...new Set(own.map((t) => t.file))].sort();
       const bad = own.filter((t) => t.status !== 'passed');
       proofs.push({ state: bad.length ? 'FAIL' : 'PASS', words: `${files.join(', ')} (${plural(own.length, 'test')} of npm test, ${own.length - bad.length} passed${bad.length ? `; not passed: ${list(bad.map((t) => `${t.titles.join(' > ')} (${t.status})`), 3)}` : ''})` });
@@ -650,19 +653,20 @@ export function readM12(m) {
       } else if (r.how === 'picture') {
         proofs.push(readPicture({ path: proof, asked: squareOf(s.text), picture: m.pictures?.[proof], note: r.note }));
       } else if (r.how === 'line') {
+        reads.lines.push(proof);
         const state = m.lines[proof];
         proofs.push({ state: state === 'PASS' ? 'PASS' : state === 'NOT GREEN' || state === 'NOT BUILT' ? state : 'FAIL', words: `the line ${proof} of this gate, which reads ${state ?? 'nothing'}${note}` });
       } else {
         proofs.push({ state: m.exists(proof) ? 'PASS' : 'MISSING', words: `${proof}${m.exists(proof) ? '' : ', which does not exist'}${note}` });
       }
     }
-    if (proofs.length === 0) { out.push({ id, state: 'NOT BUILT', text: `not built: ${where}: proof none${row?.owner ? `. Owner: ${row.owner}` : ''}${asks}` }); continue; }
+    if (proofs.length === 0) { out.push({ id, state: 'NOT BUILT', text: `not built: ${where}: proof none${row?.owner ? `. Owner: ${row.owner}` : ''}${asks}`, reads }); continue; }
     // A file that does not exist fails its seam; where a seam has several proofs and none of them is in the tree yet, it is not built.
     const nothingYet = proofs.length > 1 && proofs.every((p) => p.state === 'MISSING' || p.state === 'NOT BUILT');
     for (const p of proofs) if (p.state === 'MISSING') p.state = nothingYet ? 'NOT BUILT' : 'FAIL';
     const state = ['FAIL', 'NOT BUILT', 'NOT GREEN'].find((k) => proofs.some((p) => p.state === k)) ?? 'PASS';
     const owner = state === 'NOT BUILT' && row?.owner ? `. Owner: ${row.owner}` : '';
-    out.push({ id, state, text: `${state === 'NOT BUILT' ? 'not built: ' : ''}${where}: proof ${proofs.map((p) => p.words).join('; and ')}${owner}${asks}` });
+    out.push({ id, state, text: `${state === 'NOT BUILT' ? 'not built: ' : ''}${where}: proof ${proofs.map((p) => p.words).join('; and ')}${owner}${asks}`, reads });
   }
   return out;
 }
