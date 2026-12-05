@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { ANY, CUE_IDS, KEY_JOIN, LOOP_CUES, OWN_TRACKS, SoundCounter, TRIGGERS, endSourcesOf, ends, endsOf, isLoop, linesFrom, movesOf, pairing, sourcesOf, unsent } from '../../src/sound/index';
+import { ANY, CUE_IDS, KEY_JOIN, LOOP_CUES, OWN_TRACKS, SoundCounter, TRIGGERS, TRIGGER_SOURCES, endSourcesOf, ends, endsOf, isLoop, linesFrom, movesOf, pairing, sourcesOf, unsent } from '../../src/sound/index';
 import type { Signal } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
 import { soundEnds } from '../../src/data/index';
@@ -69,12 +69,11 @@ describe('what ends each loop of the sound list', () => {
 
   it('a loop the rules of today can start, the rules of today can end; a loop of the screens, the screens; of the scene, the scene', () => {
     for (const cue of LOOP_CUES) {
-      for (const source of ['rules', 'app', 'scene'] as const) {
+      for (const source of TRIGGER_SOURCES) {
         if (sourcesOf(cue).includes(source)) expect(endSourcesOf(cue), `${cue}, started by ${source}`).toContain(source);
       }
     }
     console.log(`loops: ${LOOP_CUES.length}; with an end of today's events: ${LOOP_CUES.filter((cue) => endSourcesOf(cue).includes('rules')).length}; `
-      + `with an end that waits on CONTRACT 3: ${LOOP_CUES.filter((cue) => endSourcesOf(cue).includes('contract3')).length}; `
       + `ended by the screens: ${LOOP_CUES.filter((cue) => endSourcesOf(cue).includes('app')).length}; by the scene: ${LOOP_CUES.filter((cue) => endSourcesOf(cue).includes('scene')).length}`);
   });
 

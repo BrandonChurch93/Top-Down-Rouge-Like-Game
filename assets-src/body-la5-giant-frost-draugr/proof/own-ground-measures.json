@@ -1,0 +1,189 @@
+{
+ "tree": "TREE: ca5f3a0cf659f50a7aea29f9a9e032010d419383, no uncommitted file of src/ or assets-src/",
+ "approved": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+ "approvedSha256": "01baca952ec942bedeac8e08ec8df21a7e650ff6c8727cf6a02fbce7d0881433",
+ "pxPerL": 64.91815476190476,
+ "drawnLengthL": 1.85,
+ "looks": [
+  {
+   "name": "Giant Frost Draugr",
+   "model": "gpt_image_2_6_flare",
+   "canvas": [
+    1145,
+    1374
+   ],
+   "outline": [
+    942,
+    1284
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  },
+  {
+   "name": "Giant Snow Stalker",
+   "model": "gpt_image_2_6_flare",
+   "canvas": [
+    1536,
+    1024
+   ],
+   "outline": [
+    1436,
+    904
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  },
+  {
+   "name": "Giant Glacial Ram",
+   "model": "gpt_image_2_6_flare",
+   "canvas": [
+    1536,
+    1024
+   ],
+   "outline": [
+    1398,
+    1022
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  }
+ ],
+ "grounds": [
+  {
+   "ground": "open snow",
+   "patch": [
+    800,
+    270,
+    1370,
+    490
+   ],
+   "laidTimes": 1,
+   "looks": [
+    {
+     "name": "Giant Frost Draugr",
+     "asTaken": {
+      "p10": 2.6,
+      "middle": 4.51,
+      "contourPx": 602,
+      "differPx": 5394
+     },
+     "darkEdge": {
+      "p10": 3.21,
+      "middle": 6.04,
+      "contourPx": 560,
+      "differPx": 5708
+     }
+    },
+    {
+     "name": "Giant Snow Stalker",
+     "asTaken": {
+      "p10": 3.08,
+      "middle": 5.34,
+      "contourPx": 504,
+      "differPx": 5147
+     },
+     "darkEdge": {
+      "p10": 3.08,
+      "middle": 5.57,
+      "contourPx": 453,
+      "differPx": 5409
+     }
+    },
+    {
+     "name": "Giant Glacial Ram",
+     "asTaken": {
+      "p10": 2.69,
+      "middle": 4.57,
+      "contourPx": 485,
+      "differPx": 6580
+     },
+     "darkEdge": {
+      "p10": 3.29,
+      "middle": 5.92,
+      "contourPx": 441,
+      "differPx": 6805
+     }
+    }
+   ]
+  },
+  {
+   "ground": "the dark paving",
+   "patch": [
+    520,
+    390,
+    780,
+    610
+   ],
+   "laidTimes": 3,
+   "looks": [
+    {
+     "name": "Giant Frost Draugr",
+     "asTaken": {
+      "p10": 1.78,
+      "middle": 3.4,
+      "contourPx": 602,
+      "differPx": 5354
+     },
+     "darkEdge": {
+      "p10": 2.41,
+      "middle": 4.28,
+      "contourPx": 560,
+      "differPx": 5685
+     }
+    },
+    {
+     "name": "Giant Snow Stalker",
+     "asTaken": {
+      "p10": 2.21,
+      "middle": 3.71,
+      "contourPx": 504,
+      "differPx": 5040
+     },
+     "darkEdge": {
+      "p10": 2.21,
+      "middle": 3.82,
+      "contourPx": 453,
+      "differPx": 5298
+     }
+    },
+    {
+     "name": "Giant Glacial Ram",
+     "asTaken": {
+      "p10": 1.73,
+      "middle": 3.23,
+      "contourPx": 485,
+      "differPx": 6545
+     },
+     "darkEdge": {
+      "p10": 1.97,
+      "middle": 3.94,
+      "contourPx": 441,
+      "differPx": 6750
+     }
+    }
+   ]
+  }
+ ],
+ "faults": [
+  "ALL THREE are laid by the page with no rim and no shadow, so they lie flat on the ground: a fault of how a first look is laid, not of the paint. The ground is a painting's, not the game's floor: how they read on the game's floor of land 5 is UNKNOWN.",
+  "GIANT FROST DRAUGR: stands tall as asked and reads well on the snow, dark slate and brown on pale. HIS BROADSWORD LIES ACROSS BOTH SHINS, so the blade and the legs are one tangle at 100 percent, and the blade's pale grey face is near the snow's own lightness: the sword, which his two attacks are read by, is his weakest part on the snow. The two cyan eyes are two or three pixels and hardly seen. On the dark paving his boots and shins sink into the stones. CHANGE I WOULD ASK: the blade darker, rust-dark with one pale edge, and held clear of the legs in the reference pose.",
+  "GIANT SNOW STALKER: NEAREST TO THE SNOW of the three, grey fur on blue-grey snow; it is held by its dark line, the charcoal back and the pale ruff, and the amber eyes read. NOT AS ASKED: THE TAIL STREAMS OUT BEHIND where it was asked low and close, so by its longer side (tail to muzzle) the body is drawn smaller than the other two and reads least like a giant: the fault of the Jackal's first take on land 4 over again. On the dark paving its legs and belly sink into the stones. CHANGE I WOULD ASK: a second take of the look, the tail low and close and the coat a shade darker.",
+  "GIANT GLACIAL RAM: READS BEST and largest, a dark brown mass on the snow with the cyan spines and the banded horns clear. The horn bands and the cuffs came copper-brown, as the approved regular wears them, where the card says iron. The pale horns and the pale spines are near the snow's lightness and are held by their dark line alone. On the dark paving its legs sink into the stones. It stands whole in the tool's canvas by one pixel at the top and at the bottom. CHANGE I WOULD ASK: none of the look; every sheet is asked with a wider margin.",
+  "ON THE DARK PAVING all three lose their feet by the painter's rough measure (under 2.5 at the tenth part even with the dark edge), on the open snow none does (3.08 and over with the dark edge): the snow carries them, the paving does not. The Giant Glacial Ram on the dark paving, 1.97, is under the gate of a giant with the dark edge alone (`kit/addenda/027-the-outlines-pale-line.md`, rule 6) BY THIS ROUGH MEASURE ON A REFERENCE GROUND, which is not the judge and not a floor of the game. The pale line is gone by ruling, so on dark stones the rim and the shadow of the played body are what is left to part them: not shown here.",
+  "The tool gave 1145x1374, 1536x1024 and 1536x1024 where 1:1 was asked."
+ ],
+ "sheet": "Dusk Knight - Work In Progress - Land 5 giants as first looks on the approved Frostpeak Pass, a reference ground, 100 percent and 200 - 1590x3098.jpg",
+ "bytes": 1477593
+}

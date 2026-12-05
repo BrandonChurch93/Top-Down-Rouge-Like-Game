@@ -25,6 +25,7 @@ BODY = {
     'opening': {'line': 250, 'quote': OPENING,
                 'ideaLine': 621, 'ideaQuote': 'shield or bark arm planted in the ground, leaning on it, sap steaming from the cracks'},
     'apart': {'line': 247, 'quote': 'Painted apart: Bolted domed sandstone shield arm'},
+    'toDraw': {'line': 245, 'quote': 'Giant 2.5x painting to be drawn separately (never bitmap-scaled)'},
     'counts': [(248, '3 poses', 'entry'), (249, '2 poses', 'rest'), (250, '2 poses', 'opening'), (251, '2 poses', 'flinch'),
                (252, '6 poses', 'death'), (254, 'Tell (3 poses)', 'shove-tell'), (254, 'Strike (1 impact pose', 'shove-strike'),
                (254, 'Recovery (3 poses', 'shove-recovery'), (258, 'Tell (3 poses', 'slam-tell'),
