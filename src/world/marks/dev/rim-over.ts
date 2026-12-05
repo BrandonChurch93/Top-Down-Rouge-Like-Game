@@ -31,6 +31,14 @@
 // stead: `box`, the maker's box laid flat in one colour where the line would lie, so that a still says what
 // box was cut by; and `bare`, the picture with the maker's pictures not laid, so that a still held against
 // the picture as built says which pixels the maker drew.
+// SINCE MARKS 23 (kit/addenda/029-the-pale-line-of-a-danger-mark.md) THE PALE LINE IS THE GAME'S OWN PAINTER:
+// the page lists the kept mark a second time as the scene will (R123), the same item with `line` true and
+// its maker's id, through the painter of the row hazard that stood before this page (paint.ts, lineOf), on
+// a sink whose `laidBox` answers with the box recorded here. So a still of this page shows the code the
+// game will run; the page stands in only for the scene's listing and for the view's box. The whole rim
+// (`whole`, for a sheet that sets the two side by side) is still rim.ts. An item that already carries
+// `line` (a scene that lists the second item itself) is painted as built, and the page then lays no line
+// of its own for that mark.
 // Not this page's: a maker the page's state no longer holds (a body that died) is nobody here, and the line
 // crosses its dying picture; in the game the item's id and the view's box will hold for it too.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
@@ -65,14 +73,40 @@ let laid = 0;
 // The middle of a picture: where its anchor lies when the one who lays names none (WorldSink.picture).
 const HALF = 0.5;
 
+/**
+ * The pale line of a kept mark by the game's own painter: the item a second time with `line` and its maker's
+ * id, on a sink that counts what reaches the picture and answers `laidBox` with the box recorded here (for
+ * a body this page knows nothing of, with the sink's own word where it has one). Answers whether any part
+ * was laid.
+ */
+function gamesLine(k: { it: WorldItem; maker: number | undefined }, sink: WorldSink): boolean {
+  let any = false;
+  const over = Object.create(sink) as { -readonly [K in keyof WorldSink]: WorldSink[K] };
+  over.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => { any = true; sink.add(shape, x, y, sx, sy, rot, colour, alpha, p0, p1); };
+  over.laidBox = (id) => {
+    const made = makers.get(id);
+    if (made !== undefined) return made.now === sink.now ? made.box : null;
+    return sink.laidBox ? sink.laidBox(id) : null;
+  };
+  const again = { ...k.it, line: true as const, ...(k.maker === undefined ? {} : { maker: k.maker }) };
+  built!(again as WorldItem, over);
+  return any;
+}
+
 /** The kept rims of this picture, laid now: above all that was laid before, each less its maker's box. */
 function layKept(sink: WorldSink): void {
   if (line !== null && show === 'line') {
     for (const k of kept) {
       if (k.now !== sink.now) continue;
-      const made = k.maker === undefined ? undefined : makers.get(k.maker);
-      const box: Box | null = made !== undefined && made.now === sink.now ? made.box : null;
-      try { if (rim(k.it, sink, line, box)) laid++; } catch { /* a throw must never stop the picture */ }
+      try {
+        if (line === 'pale') {
+          if (gamesLine(k, sink)) laid++;
+          continue;
+        }
+        const made = k.maker === undefined ? undefined : makers.get(k.maker);
+        const box: Box | null = made !== undefined && made.now === sink.now ? made.box : null;
+        if (rim(k.it, sink, line, box)) laid++;
+      } catch { /* a throw must never stop the picture */ }
     }
   }
   if (line !== null && show === 'box') {
@@ -143,6 +177,12 @@ const overHealth: WorldPainter = (it, sink) => {
 const overMark: WorldPainter = (it, sink) => {
   built!(it, sink);
   if (line === null) return;
+  if (it.line) {
+    // A scene that lists the second item itself: it was painted as the line just now, so the page lays
+    // none for that mark: its first listing is kept no longer.
+    for (let i = kept.length - 1; i >= 0; i--) if (kept[i]!.it.id === it.id && kept[i]!.now === sink.now) kept.splice(i, 1);
+    return;
+  }
   let maker: Maker | null = null;
   try { maker = makerOf === null ? null : makerOf(it); } catch { /* a page that cannot say says nobody */ }
   kept.push({ it: { ...it }, now: sink.now, maker: maker?.id });

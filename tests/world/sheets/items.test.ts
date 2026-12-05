@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { ITEMS, ROOT, buildItems, checkItems, isolate, readRecipe, webpSize, writeItems } from '../../../pipeline/art/items.mjs';
 import { mine } from '../../../pipeline/art/pack.mjs';
+import { ASKED, HOLD_FIELD, holdsOf } from '../../../src/app/doorways/picture-memory.mjs';
 
 /**
  * The time limit of every test of this file, a named number of its own (the lead's rule of
@@ -21,7 +22,7 @@ vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 
 type Item = { id: string; kind: string; original: string; from: string; sha256: string; box: [number, number, number, number] | null; join: number | null; status: string };
-type Sheet = { file: string; width: number; height: number; bytes: number; sha256: string };
+type Sheet = { file: string; width: number; height: number; bytes: number; sha256: string; hold?: string };
 
 const WORK = join(ROOT, 'out/work/items-vitest');
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
@@ -162,6 +163,25 @@ describe('the item icons: the files of public/assets/items/', () => {
     const r = checkItems();
     expect(r.faults).toEqual([]);
     expect(r.files).toBe(recipe.items.length);
+  });
+
+  // The lead's order of Dec 4, 2026, 12:57 PM MT, point 2, and the packs' builder's line of 1:16 PM MT, point 5:
+  // each item's picture carries in the items' pack the word the loader needs to keep in memory only what a
+  // run can show. The word is the ledger's own (`asked`), on the field the ledger reads (`hold`).
+  it('carry, each on its row of the pack, the word by which a picture is held only while something that can show it stands', () => {
+    expect(pack.sheets.length).toBe(recipe.items.length);
+    for (const s of pack.sheets) expect((s as Record<string, unknown>)[HOLD_FIELD], s.file).toBe(ASKED);
+    expect(ITEMS.hold).toBe(ASKED);
+    const read = holdsOf(join(ROOT, 'public')) as Map<string, string>;
+    for (const s of pack.sheets) expect(read.get(`assets/${ITEMS.folder}/${s.file}`), s.file).toBe(ASKED);
+    // a row that lost its word, or carries another, is a fault of the check, never passed in silence
+    const out = join(WORK, 'word');
+    rmSync(out, { recursive: true, force: true });
+    cpSync(join(ROOT, ITEMS.out), out, { recursive: true });
+    const json = JSON.parse(readFileSync(join(out, ITEMS.json), 'utf8')) as { sheets: Record<string, unknown>[] };
+    delete json.sheets[0][HOLD_FIELD];
+    writeFileSync(join(out, ITEMS.json), JSON.stringify(json));
+    expect(checkItems({ out }).faults.some((f: string) => f.includes(String(json.sheets[0].file)) && f.includes(HOLD_FIELD))).toBe(true);
   });
 
   it('are one file an item, named by its id, no longer than the recipe\'s long side and never scaled up', () => {

@@ -32,6 +32,9 @@ const BODIES = [
   { name: 'Giant Sand Skitterer', part: 'body-la4-giant-sand-skitterer', look: 'enemy_la4_giant_sand_skitterer', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
   { name: 'Giant Jackal Raider', part: 'body-la4-giant-jackal-raider', look: 'enemy_la4_giant_jackal_raider', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
   { name: 'Giant Sandstone Golem', part: 'body-la4-giant-sandstone-golem', look: 'enemy_la4_giant_sandstone_golem', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Frost Draugr', part: 'body-la5-giant-frost-draugr', look: 'enemy_la5_giant_frost_draugr', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Snow Stalker', part: 'body-la5-giant-snow-stalker', look: 'enemy_la5_giant_snow_stalker', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Glacial Ram', part: 'body-la5-giant-glacial-ram', look: 'enemy_la5_giant_glacial_ram', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
 ] as const;
 
 interface Part {

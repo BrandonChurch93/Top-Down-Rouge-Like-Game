@@ -16,7 +16,7 @@ import type { SimEvent, Vec } from '../../../src/sim/contract/index';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierKit } from '../../../src/sim/boss/bombardier';
 import { HOLD_STILL_KEY, holdStill, holdStillOwn } from '../../../src/sim/boss/bombardier-la1';
-import { at, awayFrom, events, phaseLog, rideTo, roleFixture, standing, tick, until } from './role-helpers';
+import { at, awayFrom, events, momentsNamed, phaseLog, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture<BombardierKit>;
@@ -95,9 +95,16 @@ const cue = (name: string): string => {
   expect(found).toHaveLength([name].length);
   return found[0]![0];
 };
-/** The moments of the boss said since a count of events. */
-const momentsSince = (f: F, from: number) =>
-  (events(f, 'bossBeat') as Extract<SimEvent, { type: 'bossBeat' }>[]).slice(from).map((e) => e.moment);
+/**
+ * The moments of the kit's own that the body says whatever its signature does: a keg's fall and the kegs
+ * coming back (tests/sim/boss/bombardier.test.ts proves their ticks), named by the plan's words of their cues.
+ */
+const kitsOwn = (f: F) => momentsNamed(f.body.body, /between the throw or drop and the landing|the kegs come back onto the frame/);
+/** The moments of the boss said since a count of events, every one but the kit's own. */
+const momentsSince = (f: F, from: number) => {
+  const kit = kitsOwn(f);
+  return (events(f, 'bossBeat') as Extract<SimEvent, { type: 'bossBeat' }>[]).slice(from).map((e) => e.moment).filter((m) => !kit.includes(m));
+};
 
 /**
  * The rider rides to the last tick but `still` before a throw of the Keg Lob and stands from then on: at the
