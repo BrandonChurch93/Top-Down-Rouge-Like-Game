@@ -17,7 +17,7 @@ import type { WorldSink } from '../../../src/contracts/world';
 import { kitCardDurationS, kitCardNumber, kitNumber, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { PACK, flickLegTicks, installEffects, strayCoinDropTicks, strayCoinLifeTicks, strayFacts } from '../../../src/world/effects/index';
-import { COIN, LEG_PIECE, STRAY_KIND, STRAY_LOOKS, coinAt, coinStray, flickLeg, legAt, strayPainter } from '../../../src/world/effects/strays';
+import { COIN, LEG_KNIFE, LEG_PIECE, STRAY_KIND, STRAY_LOOKS, coinAt, coinStray, flickLeg, legAt, legPieceOf, strayPainter } from '../../../src/world/effects/strays';
 import type { StrayItem } from '../../../src/world/effects/strays';
 import type { FrameBook } from '../../../src/world/effects/steel';
 
@@ -194,7 +194,7 @@ describe('the leg of the knives from the hand to the root', () => {
     }
   });
   it('lays another frame of the pack where one is named (a take\'s trial on a sheet), by that frame\'s own size, and the game\'s piece where none is', () => {
-    const OTHER = 'fx-knife/knife';
+    const OTHER = 'fx-trial/other';
     const other: FrameBook = (name) => (name === OTHER ? { ...PIECE, wL: PIECE.wL * 0.9, hL: PIECE.hL * 2 } : name === LEG_PIECE ? PIECE : undefined);
     const a = sinkOf(), b = sinkOf();
     flickLeg(a.sink, other, leg(0.6), 'both', OTHER);
@@ -209,6 +209,35 @@ describe('the leg of the knives from the hand to the root', () => {
     flickLeg(c.sink, held, leg(0.6), 'pieces', OTHER);
     expect(c.pics).toHaveLength(0);
     expect(c.parts.filter((p) => p.shape === 'box')).toHaveLength(3);
+  });
+  it('THE KNIFE OF ITS OWN: where the pack holds the Runner\'s knife the leg lays it by its own size; where it holds none, the quarrel stands in; the painter of the look does the same', () => {
+    const KNIFE = { wL: 0.5, hL: 0.1, ax: 0.5, ay: 0.5 };
+    const both: FrameBook = (name) => (name === LEG_KNIFE ? KNIFE : name === LEG_PIECE ? PIECE : undefined);
+    expect(LEG_KNIFE).not.toBe(LEG_PIECE);
+    expect(legPieceOf(both)).toBe(LEG_KNIFE);
+    expect(legPieceOf(held)).toBe(LEG_PIECE);
+    expect(legPieceOf(none)).toBe(LEG_PIECE);
+    const a = sinkOf(), b = sinkOf();
+    flickLeg(a.sink, both, leg(0.6), 'both');
+    flickLeg(b.sink, held, leg(0.6), 'both');
+    expect(a.pics).toHaveLength(3);
+    for (const p of a.pics) { expect(p.frame).toBe(LEG_KNIFE); expect(p.sx).toBe(KNIFE.wL); expect(p.sy).toBe(KNIFE.hL); }
+    for (const p of b.pics) expect(p.frame).toBe(LEG_PIECE);
+    // the same places and the same shadows: the piece changes the picture, never where the leg is
+    a.pics.forEach((p, i) => { expect(p.x).toBe(b.pics[i]!.x); expect(p.y).toBe(b.pics[i]!.y); expect(p.rot).toBe(b.pics[i]!.rot); });
+    expect(a.parts.filter((p) => p.shape === 'disc')).toEqual(b.parts.filter((p) => p.shape === 'disc'));
+    // the quarrel can still be named (a sheet's still of the stand-in)
+    const c = sinkOf();
+    flickLeg(c.sink, both, leg(0.6), 'both', LEG_PIECE);
+    for (const p of c.pics) expect(p.frame).toBe(LEG_PIECE);
+    // the look's own painter: the scene's item, the knife where the pack holds it
+    const it0 = { id: 9, x: 0, y: 0, x2: 3, y2: 1, size: 0.125, angle: 0, t: 0.5 };
+    const d = sinkOf(), e = sinkOf();
+    strayPainter('flick_leg', both, () => ({ knives: 3, flightL: 0.4 }))(it0, d.sink);
+    strayPainter('flick_leg', held, () => ({ knives: 3, flightL: 0.4 }))(it0, e.sink);
+    expect(d.pics).toHaveLength(3);
+    for (const p of d.pics) expect(p.frame).toBe(LEG_KNIFE);
+    for (const p of e.pics) expect(p.frame).toBe(LEG_PIECE);
   });
   it('where the pack holds no missile a knife is a dark box of the code, never nothing (a leg is seen in every land)', () => {
     const s = sinkOf();
