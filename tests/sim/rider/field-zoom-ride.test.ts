@@ -21,6 +21,8 @@ import { RIDE_LIMIT_MS } from './ride-limit';
 vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
 
 const PER_CENT = 100;
+/** The ticks of the ring's ease: the way back from a fight. */
+const EASE = ticks(MADE.number('boss_camera_ease_s'));
 const SMALL = Number.EPSILON * PER_CENT;
 
 /** A ride of the first level under a data: the sim and what steps it. */
@@ -62,36 +64,50 @@ for (const t of TRIED) {
         expect(off.sim.state.clock.tick).toBeGreaterThan(0);
       });
 
-      it(`(b) seed ${seed}: from the Ride to the field's 1.00 the zoom never falls, never passes 1.00 and moves no more than the rate allows`, () => {
+      it(`(b) seed ${seed}: from the Ride to the field's 1.00 the zoom in the field never falls, never passes 1.00 and moves no more than the rate allows, through whatever fights come before`, () => {
         const one = rideOf(t.data, seed);
-        const v = one.sim.state.view;
+        const state = one.sim.state;
+        const v = state.view;
         expect(v.zoom).toBe(t.n.start);
         expect(v.w).toBe(v.base.w * t.n.start);
         expect(v.h).toBe(v.base.h * t.n.start);
         expect(camOf(one.sim).field).toBe(t.n.start);
+        /** The zoom of the last tick in the field, and that tick; the last tick of a fight. */
         let last = v.zoom;
+        let lastAt = state.clock.tick;
+        let foughtAt = -EASE - 1;
         let between = 0;
-        // To the field's 1.00, or to the first fight: a ring's zoom is its own (field-zoom-ring.test.ts).
-        for (let i = 0; i < STEPS && one.sim.state.run.end === null && v.zoom < ZOOM_NONE; i++) {
+        // A tick is "in the field" when no fight stands and the way back from the last one is over; a
+        // ring's zoom and its way back are their own (field-zoom-ring.test.ts).
+        for (let i = 0; i < STEPS + STEPS && state.run.end === null && state.clock.wave < STEPS && camOf(one.sim).field !== undefined; i++) {
+          const tick = state.clock.tick;
           one.step();
-          if (one.sim.state.boss !== null) break;
-          expect(v.zoom).toBeGreaterThanOrEqual(last);
-          expect(v.zoom).toBeLessThanOrEqual(ZOOM_NONE);
-          expect(v.zoom - last).toBeLessThanOrEqual(stepMost(t.n) + SMALL);
+          if (state.clock.tick === tick) continue;
           expect(v.w).toBe(v.base.w * v.zoom);
           expect(v.h).toBe(v.base.h * v.zoom);
+          if (state.boss !== null) {
+            foughtAt = state.clock.tick;
+            expect(v.zoom).toBeGreaterThanOrEqual(last);
+            continue;
+          }
+          if (state.clock.tick - foughtAt <= EASE) continue;
+          expect(v.zoom).toBeGreaterThanOrEqual(last);
+          expect(v.zoom).toBeLessThanOrEqual(ZOOM_NONE);
+          expect(v.zoom - last).toBeLessThanOrEqual(stepMost(t.n) * (state.clock.tick - lastAt) + SMALL);
+          expect(v.zoom).toBe(camOf(one.sim).field ?? ZOOM_NONE);
           if (v.zoom > t.n.start && v.zoom < ZOOM_NONE) between += 1;
           last = v.zoom;
+          lastAt = state.clock.tick;
         }
-        expect(one.sim.state.run.end).toBeNull();
-        expect(one.sim.state.boss).toBeNull();
+        expect(state.run.end).toBeNull();
         expect(between).toBeGreaterThan(0);
-        expect(v.zoom).toBe(ZOOM_NONE);
         expect(camOf(one.sim).field).toBeUndefined();
         expect(camOf(one.sim).crowd).toBeUndefined();
-        // And on from there it is the view of before the rule.
-        for (let i = 0; i < ticks(t.n.smoothS) && one.sim.state.run.end === null && one.sim.state.boss === null; i++) {
+        // And on from there the field's view is the one of before the rule.
+        for (let i = 0; i < EASE + EASE && state.run.end === null; i++) {
           one.step();
+          if (state.boss !== null) foughtAt = state.clock.tick;
+          if (state.boss !== null || state.clock.tick - foughtAt <= EASE) continue;
           expect(v.zoom).toBe(ZOOM_NONE);
           expect(v.w).toBe(v.base.w);
           expect(v.h).toBe(v.base.h);
