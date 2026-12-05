@@ -1,5 +1,60 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## THE LIST FOR THE IDLE BUILDERS, asked by the lead at 9:10 PM MT; mailed to the lead (Dec 4, 2026, 9:19 PM MT)
+
+- `src/data/MANIFEST.json`: NOT moved by a commit of mine. No rev of OWED in this block: the list is read from rev 109's store (`agent/phase2-map` 9c9802256485be3b26b7a4c7c8081410438e3e79), nothing written to `work/OWED.md`.
+- ONE FETCH of two refs alone, at 9:13 PM MT: main d45fe8dc611af1ea67b7b7bef1cdad44a11a66a1 (not moved), `trial/t43` e19d8229b12ffb97d7d5cd726feb5cdfbeaec1f9 (the cut af162fd8 with its join). No other head fetched: an owner's branch may hold more than the trial head does (UNKNOWN).
+- HOW A ROW CAME ONTO THE LIST: every open row of the eleven owners was read (rev 109: lords 11, elites 23, weapons' helper 8, weapons 9, kit 12, effects 37, screens helper 2 11, sample 10, sound 6, cards 7, scaffold 26: MEASURED by script), and the rows of other owners whose wait names one of them. A row is listed when its next step is the owner's own. M: the thing owed was looked for by `git grep` or `git show` on e19d8229 and stands as the line says. S: the row's own source says so and I did not read it anew tonight.
+- NOT RUN: no test, no build, no gate. Which line the gate reads NOT BUILT is UNKNOWN to me (the tools' builder's whole gate on d45fe8dc is running, STATED by the lead).
+- TWO ROWS I TOOK OFF AFTER A SECOND READ: O264 and O950 each showed a todo or a skip by `git grep`, and each stands under a condition on the data's names that the data of e19d8229 no longer meets (MEASURED by reading `tests/sim/boss/runner-la7.test.ts` l.477 and `tests/sim/enemies/banner-seek.test.ts` l.52, l.69, and the names in `src/data/`). Neither file was run.
+- THE MAIL, as sent:
+
+```
+MAPPER to the lead, 9:18 PM MT (clock read). THE LIST FOR THE IDLE BUILDERS, from OWED rev 109 (9c980225; rev 108 and five rows more, none of these owners'), read against the trial head e19d8229 and main d45fe8dc (one fetch of the two, 9:13 PM MT). M = MEASURED by me on e19d8229; S = STATED by the row's source, not read anew. No test run. The gate was not run by me: which line it reads NOT BUILT is UNKNOWN to me; the order below is by the rows' own gate words, then what a player sees.
+
+lords_builder (2)
+O1289 S: rule 6's lock ridden on other rides, lands 3 to 8; tests/sim/boss/lords/over-loop.test.ts
+O958 S: one line: do its marks outlive a boss warning's clearing; src/sim/enemies/index.ts (fieldClears)
+elites_builder (3)
+O1227 S: its keeper: no root, no Freeze on the planted staff; tests/sim/enemies/elites/ (the weapons' mend cb8f8e73 is in the cut: M)
+O958 S: one line: is an elite's cleared shot told as ended; src/sim/enemies/elites/play.ts
+O136 S: the other veteran trims' numbers, rows mailed to the data; src/data/views.ts l.780 (eliteAttacks)
+weapons_helper (0): no row whose next step is its own now. O950: the data names both measures on e19d8229 (M: src/data/views.json), so the skip at tests/sim/enemies/banner-seek.test.ts l.69 does not hold by its own condition (read, not run); its rev 4 3f348542 is on no main and not in the cut (M): RULE G1, my one line to it at the landing. O706 is yours to order after the landing; O1174 waits on the weapons builder.
+weapons_builder (2)
+O1174 S: send the helper the rows of BUILD-53 point 7; work/manager/BUILD-53.md
+O1196 S: a Bleed and a Burn under ground, on the real loop; src/sim/weapons/frame.ts (tickStatuses); the enemies' overturn landed (row O1203 closed)
+kit_builder (2)
+O1188 S: read the packs' register against the kit's HOLDS; assets-src/ui-kit/
+O863 S: measure a dead Skip's ink at the four windows; src/ui/compose.ts l.530, l.544 (lines by Q8)
+effects_painter (9)
+O36: one sheet: the Banner's octagon skin and refresh pulse; src/sim/enemies/banner.ts (your 9:10 PM)
+O961 M: the Unbroken Charge has no look; its tells draw nothing; src/world/effects/weapons.ts (no line of src/world/effects names it)
+O1140 S: its word on the Censer's six film files; no file (the capture's mail of 3:47 PM MT)
+O776 S: the fire trail: new sheet, stage 3, three windows; assets-src/fx-trail/
+O690 S: the Smite's stored-ride stills again, the rows RAYS; the effects' dev page
+O1221 S: the frost's breath on one sheet, then the takes; assets-src/fx-frost/, fx-rot/, fx-pulse/
+O401 S: the status marks by status_icon_L; the Fireball's scorch; src/world/effects/
+O400 S: the weapons' pieces at the other three windows; work/reports/effects_painter.md (FX 12)
+O234 S: the death: quality, flashing and reduce motion not read; work/reports/effects_painter.md l.14
+screens_helper_2 (1)
+O78 M: the binders still read Opened by, not unlockOf; src/ui/binders/store.ts l.46 (also loadout, mount_won, evolution, codex_armoury); unlockOf stands in src/data/views.ts
+sample_mapper (1)
+O958 S: one line: do the land rules' marks outlive the clearing; src/sim/enemies/index.ts (fieldClears)
+core_math_builder (1)
+O217 M: the dead word contract3 leaves the sound's files; src/sound/triggers.ts l.7, l.18; tests/sound/count.test.ts l.114; tests/sound/ends.test.ts l.77
+cards_chests_builder (0): no row whose next step is its own. O946's comment is built (M: marksman-la3.ts l.30, marksman-la2.ts l.30); O53 and O54 are paid, a56a0717 is on main (M); O196 waits on the save and the screens; O336, O390, O677 are yours.
+scaffold_builder (3)
+O882 M: route the icon and a web manifest, red first; index.html l.8 (no .webmanifest in the tree)
+O860 S: the hot slab reads the role's landed target; src/sim/boss/ (the file not named in the row)
+O511 S: Take over in a second browser, NOT COVERED; src/app/save/claim.ts l.13
+the seven floor readers (0): floor_reader_1 to 7 stand in the agents' list (M, 9:11 PM MT); no row of OWED names one, and what they were made for is in no mail I hold: UNKNOWN. PICK (your ask of 9:10 PM MT): I place no row under them. Rows with no owner named that are a read or a measure and can begin now: O1252 (addendum 028 rule 4: draw calls and frame time before the packs ride), O1255 (the host check's read of the largest side), O1217 (what is drawn of a Freeze under ground, one line), O903 (the white foe under the Revive prompt: whose).
+
+WAITS, not their own step: lords O397 (33 reads by place, M) and sample O375 (134, M) wait on the data's names; lords O1182 on the field's mend and the scene's lines; elites O1274, O785, O1088, O560 and kit O634, O756 on your word; sound O694, O361 on the senders.
+FOUND BUILT on e19d8229 (M, by reading, nothing run), so not listed, each read again for my next rev: O606, O700, O714, O997, O946; O264's todo is declared only while the data names no head, and the data names it; O705's three cues are out of tests/sound/owed.json; O1147's ad7742db and O347's 24d918f0 are on main.
+QUESTION, with my pick: O224 (Cinder Fall never at a called guard's death; the todo stands at tests/sim/boss/warlord-la6.test.ts l.524, M) stands under the elites by the enemies' word, but cinderFall is in src/sim/enemies/index.ts l.28 (M). PICK: the enemies builder's line, then the scaffold's test; I leave it off the elites' list.
+NOT DONE: your 9:10 PM rulings are not laid (rev 110, on the landed main when you name it); the S rows are not read anew against e19d8229. The list with its measures is in work/reports/phase1_mapper.md on agent/parts.
+```
+
 ## OWED rev 109, PUSHED, NOT handed in: the lead's rulings of 8:22 PM MT laid; nothing landed since rev 108 (Dec 4, 2026, 8:34 PM MT)
 
 - `src/data/MANIFEST.json`: NOT moved by a commit of mine. My branch holds the cut's, as in rev 108.
