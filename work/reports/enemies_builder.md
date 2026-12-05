@@ -1,5 +1,79 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 11:04 PM MT. D SLOT 1 (agent/enemies-slot): the event-only flock's role place (O1100 question 2, ruled 8:57 PM MT)
+
+MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine). For T45. Cut from D MARCH 1
+67fe795fdbd88611637ddc6247bea4e176d76f26. Two commits of code: 75bf6749190637739806e03b908d0e3551c91104 (the
+tests, red) and aaf04cf4e2c1765e46c0938bab04bd517ffb71ab (the mend). Four files: src/sim/director/index.ts,
+src/sim/director/plan-of-level.ts, tests/sim/director/flock-place.test.ts (new), tests/sim/director/
+role-caps.test.ts (its todo is now the test).
+
+1. WHAT IS BUILT (ENEMIES-behaviours.md l.645, l.647, l.649, as ruled). While a Crow Sweep's flock is active
+   (a living body of form 'event' and the role 'Swarmer (event)') in a minute whose sending slots already
+   fill the block's count (data's roleCaps(): the ordinary count, the capstone count on the capstone levels),
+   one slot of the minute is zero and the shares are made anew over the others, no later slot sliding into
+   an earlier weight: the row's optional slot, else its last slot that names no lesson, never the first
+   unless it is the only one. The event does not wait for a block with room. Bodies of that slot already on
+   the field are not touched. The slot returns on the step the last body of the flock is off the field.
+   Where: liveNow (index.ts) reads `flock`; liveShares and flockSlot (plan-of-level.ts) give the slot;
+   MinutePlan.roleCap and blockRoles(level) carry the count. No number typed: every count is the data's.
+2. TESTS, red first. On 75bf6749 (tests alone): 8 of 18 failed in the two files (and tsc not 0 on that
+   commit, said in its message: the tests name fields the mend adds). On aaf04cf4: 18 of 18. One clause, one
+   test: the full block gives its optional slot; a block with room gives none; the shares are made anew
+   without a slide; the slot returns; living bodies keep their scripts; the "else" branch and "never the
+   first" on made-up rows (no minute of the game reaches either); the count of the capstone levels.
+3. MEASURED, THE QUICK LIST on the committed tree (tests/sim/enemies, tests/sim/director, engine-math,
+   no-clock, land-rule-targets, sound pairing and owed), END 10:14:05 PM MT: 169 files passed, 3,713 tests
+   passed, 1 skipped, 402 s. `npx tsc --noEmit` 0.
+4. MEASURED, THE WHOLE RUN, ALONE on aaf04cf4 (nothing beside it on the machine: I read mails and polled the
+   wait), niced: `npm test` 10:15:20 PM to 10:52:57 PM MT, 2,257 s: 1,127 files, 1,127 passed, 0 failed;
+   17,780 tests: 17,682 passed, 0 failed, 6 expected fail, 78 skipped, 14 todo (one fewer than D MARCH 1:
+   the todo of role-caps). `npm run build` after it, alone: EXIT 0.
+5. THE MINUTES THAT GIVE A SLOT, MEASURED by a scratch reading of every row of the game (not committed): ten.
+   LA1 levels 5, 6 and 7, each in minute 4 (the Sapper's optional slot), minute 6 (the Pack Flanker's) and
+   minute 8 (the Skirmisher's); LA1 level 10 in minute 14 (the War Banner's). In every one the slot given is
+   the row's optional slot. LA1.10 minute 8, slot two, is the row's own scripted-event clause and is as it
+   was.
+6. WHICH RIDES MOVE.
+   - The nine STORED rides (replays/ 3, judged/ 6): NONE moves. MEASURED in the whole run of 4: all nine
+     replay equal at every checkpoint and at the end. All nine are LA1.1, which has no such minute.
+   - Rides of LA1.5, 1.6, 1.7 and 1.10 move ONLY where a flock is alive in one of the ten minutes of 5.
+     MEASURED, real loop, seed 20261202, 72,000 steps or to the end, the bare tree (67fe795f's two director
+     files) against mine, end hashes:
+       LA1.3 steer up and steer 0: equal (3e335286715eca4a; no flock).
+       LA1.5 steer up: equal (549dc4a1fcefde51). LA1.5 steer 0: flock in minute 2 only (c514b027ad10e296
+         on mine; the bare ride of this one was not made: UNKNOWN, STATED equal by the minute).
+       LA1.6 steer up: MOVES (bare 177536067c6837ef, mine 873408b90bd69d98; flock steps in minutes 2, 3, 5
+         and 6: 311, 310, 187, 164 on both).
+       LA1.6 steer 0: MOVES (bare 25fbdc4810da3bd4, mine 41c2357333a1c3a5; minutes 2, 3, 5, 6).
+       LA1.7 steer up: equal (20e4b596c5a7b3c8; flock in minute 2 only).
+       LA1.7 steer 0: MOVES (bare 01f897e5406e967a, clear at tick 49723, 4,304 kills; mine
+         36cb1103c0088e5f, clear at tick 49675, 4,581 kills; flock in minutes 2, 3, 5, 6 and 8).
+     LA1.10 was not ridden: STATED by 5 that a ride of it with a flock alive in minute 14 moves.
+     So a stored ride of LA1.6, of LA1.7 (where the flock lives into minute 6 or 8) or of LA1.10 made
+     before this rev is made anew at the join; one of LA1.5 only if a flock of it lives in minute 4, 6 or 8.
+7. DISK: 8.1 GB free of 25 GB at 11:02 PM MT (df). No clone or tree made for this rev beyond /tmp/wtm.
+
+PICKS: 173 in 23 files of mine; five added, all of this rule, each with its line and its undo:
+- src/sim/director/index.ts, liveNow (l.649, "while active"): from the step the flock's bodies form outside
+  an edge to the step the last of them is off the field.
+- src/sim/director/plan-of-level.ts, liveShares (four): "fill the count" counts the slots that send on this
+  tick, after the other clauses; of two optional slots, the last that sends; a "lesson slot" is one the row
+  writes with a lesson's name; when the first slot is all that is left, none is given and the block is one
+  over its count for the flock's time (no minute of the game comes to it).
+
+O1171 (enemyHit copies the request's source): NOTHING TO BUILD. It is built and on main: commit 7fe8bd3e
+("enemies.damage copies the request's source to the event enemyHit, on a body and on a part (contract 3,
+H13)"), test tests/sim/enemies/hit-source.test.ts; MEASURED by ancestry on origin/main aad6367d and green in
+the whole run of 4.
+
+NOT DONE, in order: the O224 line (Cinder Fall never at a called guard's death; the line is in my
+landrule.ts); the O1298 measure (a brood's circle laid before a ring locks); O1331, the Plunderer's burst
+(my tests first, then the pipeline's rows, one cut); the weapons helper's finding of 10:26 PM MT (a Burrower
+under the soil in the separation); the one line of O1302 and O1303; O649 (postOf from the contract's field).
+Also as below: the beat (ruled out), the second exact cut (not now), O706 (no order), R89 and O1332 (the
+lead's), O1035's count, ENEMIES 29, O878.
+
 ## Dec 4, 2026, 10:02 PM MT. D MARCH 1, THE HAND-IN (agent/enemies-march): R126 on the landed main, by merges; the second whole run alone, all green
 
 MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine; the merges bring the trial's and main's).
