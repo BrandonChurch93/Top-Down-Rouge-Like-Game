@@ -2,6 +2,19 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## The merge of the main of T45 (739c642a) into agent/weapons (Dec 5, 2026)
+
+Written at 02:30 MT (24-hour clock, read at the writing). The order: the lead's mail of 2:20 AM MT, "merge this main and say whether a file of yours moved".
+
+- THE SHA, MEASURED: the merge commit fcc6136ea2538a2568f076df8418b7ce3bb5a9e4 (parents b2073ed18e097c34f75119ba00c090e4a7310153, the hand-in taken for T46, and main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf); a merge, no rebase, no force; its message carries the trailer once. The commit that carries this section is the one over it and moves this file alone.
+- NO CONFLICT, MEASURED. Mine over this main (`git diff --name-only origin/main HEAD`): src/sim/weapons/frame.ts, src/sim/weapons/mutation.ts, tests/sim/weapons/mutation.test.ts, tests/sim/weapons/steel_pulse_loop.test.ts and this report; no other path.
+- WHAT THE MAIN MOVED UNDER MY FOLDERS, MEASURED (`git diff --name-only b2073ed18 HEAD -- src/sim/weapons tests/sim/weapons`): no file of src/sim/weapons; in tests/sim/weapons the helper's seven files (made_7a_root_mid_travel, made_7b_under_ground, made_7c_freeze_under_ground, made_7d_share_zero, made_7e_grid, made_7e_hard_slow .test.ts and made_loop.ts), none written by me. src/data/MANIFEST.json is moved by the main, not by me.
+- WHAT THE MAIN MOVED THAT MY MEND READS: src/sim/enemies/clip.ts is not moved (MEASURED by name); src/sim/enemies/index.ts is moved in `separate` alone (a Burrower under the soil is out of the separation, STATED from the diff), not in the taking of a push.
+- tsc --noEmit: exit 0, MEASURED on the merge.
+- `npx vitest run tests/sim/weapons`, ALONE (nothing beside it on my machine), 02:21:06 to 02:30:11 MT, MEASURED: 77 files of 77, 2,106 passed, 1 skipped, exit 0. The real loop's file of R114 (steel_pulse_loop.test.ts) is among them and green on this main.
+- NOT RUN at this writing: the whole `npm test` and `npm run build` on the merge. The last whole run of my code is that of e557b2eb on the main before (01:14:19 to 01:53:55 MT, green); no line of src was written by me since. A whole run of the merge is started alone after this push and its outcome goes to the lead in one line.
+- Free disk: 6.0G, MEASURED (`df -h`).
+
 ## R114 on the real loop: the Steel pulse's capsule ends where the body's owner puts it by the push (Dec 5, 2026)
 
 Written at 01:54 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED (MEASURED: `git diff --name-only origin/main HEAD` names five files of src/sim/weapons and tests/sim/weapons and this report). The order: the lead's mail of 12:41 AM MT, "NEXT: R114, the capsules end on the real loop".
