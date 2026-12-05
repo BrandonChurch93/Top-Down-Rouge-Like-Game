@@ -411,6 +411,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       const turned = word !== at;
       // A RIDE LEFT (`RIDE_LEFT_FREES_SINGLES`): the word turns to the menus' from a ride's time.
       const left = RIDE_LEFT_FREES_SINGLES && turned && word === MENUS && at !== null;
+      // THE MENUS TOLD AT THE MENUS, or first (a window that turned to another family): what the family left
+      // held stays until the new family's has come, so the screen that stands is never drawn without its painting.
+      const stays = left || (word === MENUS && (at === null || at === MENUS));
       at = word;
       if (turned) turns += 1;
       if (io === null) { if (turned) spillAll(); return; }
@@ -435,12 +438,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; }
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
       };
-      if (!left) await letGo();
+      if (!stays) await letGo();
       // The words of the time before go with its pictures, before the pictures of this time are made.
       if (turned) spillAll();
       await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address)).map((address) => load(io, address)));
-      // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn.
-      if (left) await letGo();
+      // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn. A turn at the menus: the same of the family left.
+      if (stays) await letGo();
       // What the ride before held on the card is the library's to let go again, as it was (`Kit.card`).
       for (const [picture, was] of onCard) if (!picture.destroyed) picture.source.autoGarbageCollect = was;
       onCard.clear();
