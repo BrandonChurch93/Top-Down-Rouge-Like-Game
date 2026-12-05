@@ -2,6 +2,72 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 32, R130: the Chime Caller's Cadence writes the contract's Enemy.rallyRefreshedAt on the tick of its pulse (Dec 5, 2026, 3:11 AM MT), branch agent/elites, code rev 85e245a644f7a01888c7d69ff18578e68b62c79d
+
+THE ORDER (the lead, Dec 4, 2026, 11:03 PM MT): "the contract has a new word, Enemy.rallyRefreshedAt ... Your play.ts
+l.904 to l.907 holds a refresh of its own (a named elites rally by host.link): write the word there too, red first,
+in the same round as the enemies builders fill, so that the stored rides move once." The enemies' builder named
+the line (its mail of Dec 5, 1:25 AM MT). T45 landed at 2:20 AM MT (main 739c642a); this rev holds that main by
+the merge 4c490be1. THE ROUND: T47, beside the enemies' builder's pack rev (the lead's mail of 2:24 AM MT).
+
+THE CHAIN, on ELITES 31 (bd13a3ce):
+- 4c490be11d0fd6c8a5f50ceeac29848d7da9af78: the merge of main 739c642a (T45).
+- 88af37a7dda0c9f349e3e1726668605135737e95: the test alone. MEASURED on it: chime-caller.test.ts 1 failed
+  ("expected undefined to be 147", the pulse's tick as the bed read it, typed nowhere), 13 passed.
+- 85e245a644f7a01888c7d69ff18578e68b62c79d: the rule. MEASURED: chime-caller.test.ts 14 passed; tsc 0. THE CODE
+  REV of whole run 41. Against main 739c642a it differs in two files: play.ts (5 lines) and the test (43 lines).
+
+WHAT CHANGED (src/sim/enemies/elites/play.ts, `refresh`, right after `host.link(e, live, bag.rallyUntil, false);`):
+`for (const o of live) o.rallyRefreshedAt = state.clock.tick;` and its comment. `live` is the list the pulse links
+again: the bodies the rally linked that still live and still stand linked. Nothing else of my folder changed.
+
+THE TEST (tests/sim/enemies/elites/chime-caller.test.ts, one new case, on my bed): three regulars linked by the
+Cadence, a fourth that comes after the link, one of the three fallen before the pulse. Before the pulse none says
+a refresh; on the pulse's tick the two living linked ones say that tick, the fallen one and the one never linked
+say none; as long again later the tick stands as written (one pulse only); a Caller that leaves before its pulse
+writes none. No number of the game is typed.
+
+WHAT THIS SHA DOES NOT HOLD, by reading (rg over src and tests on 85e245a6):
+- Nobody takes the word off on this sha: the enemies' builder's side (its `unlink` deletes it beside rallyUntil,
+  its host.link deletes it where a link is laid anew; STATED by its mail) is on its own branch, not on main
+  739c642a. My test does not ask the taking off: the bed's stand-in unlink is not the real host's.
+- Nobody of src reads the word on this sha (the only hits outside my folder: the contract's types.ts, its README
+  and tests/sim/contract/rally-refreshed.test.ts).
+- So the two revs are meant for one round, as ordered.
+
+STORED RIDES: the order says this moves them. MEASURED in whole run 41: no test failed, so no stored ride that a
+test of the whole run holds moved on this sha alone. Whether one moves beside the enemies' builder's fill:
+UNKNOWN, not run by me (its rev is not in my tree). The riders' nine replays: not run by me.
+
+WHOLE RUN 41, alone and niced (nothing beside it on my machine but the clock and the log's tail), on 85e245a6,
+2:21:47 to 3:09:40 AM MT, MEASURED:
+- npm test exit 0: plan-values --check ok, tsc 0; test files 1,200 passed, 0 failed; tests 19,779: 19,678
+  passed, 0 failed, 6 expected fail, 80 skipped, 15 todo; vitest's own time 2,834 s.
+- npm run build exit 0.
+- Free disk after it: 9.9 G. src/data/MANIFEST.json: not moved by me (equal to main 739c642a's).
+
+PICKS: none new. 81 lines say PICK in my folder as in ELITES 31 (play.ts 56, cards.ts 24, reads.ts 1).
+
+MEASURED AFTER ELITES 31 WAS HANDED IN (mailed then, written here now):
+- THE CORNERS' PAINT (the lead's hold of 12:38 AM MT; measured about 1:09 AM MT on bd13a3ce by a scratch test,
+  not committed, so every figure here is a probe's: STATED until a test holds it). 9 cards (6 rushes, the Lash,
+  2 strips), 76 rides, 72,120 corners of the hurting box: the scene's `inPaintedMark` says in for 72,120; the
+  painter's parts drawn in by 1/1024 of the outset 72,120, drawn out by as much 72,120, half an outset past
+  72,120, one and a half outsets past (in the tell) 0; the exact corner point 69,202 (the 2,918 misses read as
+  rounding on the seam; the cause was not traced). No fault found.
+- THE COUNT BY CARD on main f66c178e (T44), 12:37 to 1:06 AM MT, 32 rides, a probe's figures: 703 starts, 621 on
+  a tell's first tick, 82 later (74 in a recover, 4 in a strike, 3 in none, 1 in a tell), 0 hidden; equal line
+  for line to T43's.
+
+NOT DONE:
+- The count by card on the boxes' tree (ELITES 31 and later): offered to the lead for the next hand-in; it is
+  run after this hand-in, never beside a whole run, and mailed low.
+- The riders' nine replays: not run.
+- No look at a played game: nothing of this rev is painted.
+
+ROWS: O1088 (a mark of mine leaving the list between two steps): nothing is left to build by my reading (no path
+of the game does it; STATED, ELITES 30's block); the mapper is told, to put its closing to the lead.
+
 ## ELITES 31, O785: the stand-in ends; a lane, a lash and a strip hurt, are told and ask their way out as their card's rectangle, the contract's box (Dec 5, 2026, 12:37 AM MT), branch agent/elites, code rev eb4b040471dfcb9848281d2dee1dab9d8f63b8e6
 
 THE ORDER (the lead, Dec 4, 2026, 9:30 PM MT, item 4): "row O785, a rev of its own after T44, red first: the boxes
