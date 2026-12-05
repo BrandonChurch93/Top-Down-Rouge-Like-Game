@@ -20,7 +20,7 @@ Nothing goes to the boss roles builder.
 four judged windows, 4 commands side by side, 11:35:34 to 11:42:41 PM Dec 4 (424.5 s), nothing else beside.
 Exit 1 by the command's own rule (a level "reached its own end" only on a clear): 32 of 32 rides ended, 0
 threw, 0 without an end.
-- LA6.5: 16 of 16 rides end in death, at 9,699 to 22,097 calls of step() (2:38 to 4:05 of the wave clock); 9
+- LA6.5: 16 of 16 rides end in death, at 9,699 to 22,097 calls of step() (2:38 to 4:05 of the wave clock); 10
   met the first fight, 1 won it; none lived to the Runner's fight. So the expected rider does not reach the
   place of row O1156 at all. Why he falls so soon on LA6.5 is UNKNOWN to me (not asked, not examined).
 - LA6.1: 6 clears (seed 0 in all four windows; seed 2 on the iPad and the phone held sideways), each with the
