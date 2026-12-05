@@ -41,7 +41,7 @@ import type { Ctx, LevelId, Modules, State, Vec } from '../../../src/sim/index';
 import { PROP_CLASSES, solidGap } from '../../../src/sim/contract/index';
 import type { Bounds, Solid, SolidShape } from '../../../src/sim/contract/index';
 import { levels, proseNumber } from '../../../src/data/index';
-import { ringSpot } from '../../../src/sim/boss/index';
+import { ringGates, ringSpot } from '../../../src/sim/boss/index';
 import type { RingGround } from '../../../src/sim/boss/index';
 import { runnerOwn } from '../../../src/sim/boss/runner';
 import { mapShape, wallsOf } from '../../../src/sim/field/maps';
@@ -381,8 +381,10 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
         if (ground === null) free += 1;
         else if (fromWalledGround(ground.bounds, knight) <= R - KEEP) kept += 1;
         else atWall += 1;
-        // The sweep's law is the lock's: the same spot from the knight's place of the lock's tick.
-        const spot = ringSpot(modules.field.solidsNear?.(state, sim.ctx, knight, reachOf(ground)) ?? [], knight, R, CLEAR, KEEP, ground);
+        // The sweep's law is the lock's: the same spot from the knight's place of the lock's tick. The law of
+        // a Runner's ring has the gates in it since THE LOCK (BUILD-57 1 (c): no ring is locked where a solid
+        // shuts a gate), so the gates are handed as lockSpot hands them (ringGates, the boss agent's).
+        const spot = ringSpot(modules.field.solidsNear?.(state, sim.ctx, knight, reachOf(ground)) ?? [], knight, R, CLEAR, KEEP, ground, ringGates(state, bodyR));
         all += 1;
         if (Math.hypot(spot.x - ring.x, spot.y - ring.y) <= EDGE) same += 1;
         byShape.set(lock.shape, [...(byShape.get(lock.shape) ?? []), lock]);
@@ -497,7 +499,9 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
           const near = modules.field.solidsNear?.(state, sim.ctx, knight, reachOf(ground)) ?? [];
           // A place inside a solid is no place of a knight.
           if (near.some((s) => solidGap(s.shape, x, y) < RIDER_R)) continue;
-          const spot = ringSpot(near, knight, R, CLEAR, KEEP, ground);
+          // The lock's own law, the gates in it (THE LOCK, BUILD-57 1 (c)): what it owes the knight is held
+          // on the spot a lock there would take, a slide for a gate among them.
+          const spot = ringSpot(near, knight, R, CLEAR, KEEP, ground, ringGates(state, bodyR));
           const lock = read(state, sim.ctx, modules.field, spot, knight, walls, bodyR);
           holdsTheKnight(ground, spot, knight, lock, `${level.id} at ${x}, ${y}`);
           if (ground !== null && fromWalledGround(ground.bounds, knight) > R - KEEP) atWall += 1;
