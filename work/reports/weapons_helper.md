@@ -2,6 +2,31 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## HELPER ROWS 7 rev e on the main of T47: the merge 55913a9a, with a whole run alone, for T48 (Dec 5, 2026, 11:09 AM MT)
+
+Every time below was read off the machine's clock (TZ=America/Boise date), Dec 5, 2026.
+
+WHAT IT IS (MEASURED by git): the merge 55913a9a1c7bf313db9e717c8965fb6dcb28e07e, parents b4fdd0dace91a40487857fc56546fc4b0e49b3af (my last pushed head) and main 1fe21cdc332245c9fd7e1812825e96689e230025 (T47, landed 9:53 AM). A new merge commit on top; no sha handed in before was touched. Against main it changes this report alone (`git diff --stat origin/main 55913a9a`: work/reports/weapons_helper.md); no src, no test, no data. src/data/MANIFEST.json is main's (`git diff --quiet origin/main HEAD -- src/data/MANIFEST.json`, exit 0). The two test files of rev e (tests/sim/weapons/made_7e_grid.test.ts, tests/sim/enemies/sapper-boss-wave.test.ts) are already in main by 61829ceb.
+
+MEASURED on 55913a9a, each alone on the machine:
+
+| what | command | when (AM MT) | result |
+|---|---|---|---|
+| types | `npx tsc --noEmit` | 9:55:40 | exit 0 |
+| focused list | `npx vitest run tests/sim/weapons/made_7 tests/sim/weapons/made_loop tests/sim/enemies/sapper-boss tests/engine-math.test.ts tests/no-clock.test.ts` | 9:56:02 to 10:00:37 | 11 files passed; 717 tests passed, 0 failed, 0 skipped; 270.83 s; the grid 640 cells, 0 not reached, NAMED (2) |
+| build | `npm run build` | 10:00:54 to 10:01:13 | exit 0 |
+| WHOLE RUN | `nice -n 15 npm test` (plan-values check, tsc, vitest run) | 10:01:14 to 11:08:38 | exit 0; Test Files 1286 passed (1286); Tests 21067 passed, 0 failed, 6 expected fail, 91 skipped, 16 todo (21180); Duration 4031.03 s |
+
+THE WHOLE RUN WAS ALONE: nothing ran beside it on this machine. What I did in its time were waits on its log's last line, six reads of that log by sed and grep since 10:43 AM (10:43, 10:48, 10:52, 10:56, 11:01, 11:05), the clock, `df -h /` once (10:43 AM), and no git call, no node, no test. It is the first whole run of rev e that ended: the two before it (6:04:47 to 6:31:47 AM on 4ba76826; 6:38:20 to 7:03:55 AM on 61829ceb) were stopped and thrown away, as the sections below say.
+
+THE DISK'S TWO MINUTES (the lead's note of 10:14 AM, the shared disk at 0 bytes free about 10:08 to 10:10 AM): the run's log holds no ENOSPC and no red (`grep -E "FAIL| × |ENOSPC"` on the log: nothing). No file was run again. tests/world/kit/ui_kit.icon.test.ts did not time out. My own disk: 9.5 GB free of 25 at 11:08 AM.
+
+ONE FIGURE I CANNOT SQUARE: my notes of the lead's mail of 9:54 AM hold main's own whole run as 21,068 passed of 21,180. Mine reads 21,067 passed of the same 21,180, with 0 failed. The one test is not located: the run's reporter does not name skipped tests, and the tree holds tests that skip by a condition (`rg -c "skipIf|runIf" tests` names twenty files and more). STATED, not measured: the figure of main; UNKNOWN: which test.
+
+PICKS: 2, none new, both in tests/sim/weapons/made_7e_grid.test.ts (the Summoner's thaw, BALANCE-build.md l.94; push's own point, l.112). The three picks as built stand.
+
+NOT DONE: no rule-off of the Sapper's wave test; the names of the reds after the third of each rule-off were not kept (the section below); the thirteen rule-offs were run on the join 11bc7acd, not again on this main. MEASURED by `git rev-parse <tree>:<path>` on the join 11bc7acd, this head and origin/main: the grid file is blob 6eb208e0 and the wave test blob 42c94a9f on all three; the src under them was not compared.
+
 ## HELPER ROWS 7 rev e: the rule-offs of revs a to d run again on the newest grid file (the mapper's O1451) (Dec 5, 2026, 8:51 AM MT)
 
 Report alone; no code moved since 4ba76826. Thirteen rule-offs, each MEASURED: one line of src changed in the
