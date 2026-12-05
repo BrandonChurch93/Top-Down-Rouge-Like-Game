@@ -27,10 +27,10 @@
 // end of a plate): a cooled plate stays until a Column Crush shatters it or the fight ends. To undo: a life
 // for a plate here, by a name of the data.
 //
-// WAITS: "Graze once per second inside" (l.28) is the shared clock of lingering ground (ENEMIES-bosses.md
-// l.158 "one Graze at most once a second"), and the data names no such second. Until it does the crack is a
-// hazard that stays with no clock of its own (the contract's Hazard.again absent): the rider's own safety
-// after a hit is all that spaces its touches, as with every lingering ground of the bosses today.
+// "Graze once per second inside" (l.28) is the clock of lingering ground (ENEMIES-bosses.md l.158 "one Graze
+// at most once a second, on one shared clock"; the data's `lingering_ground_every_s`): the crack of one
+// Charge is a cast of its own, laid through the role's `lingering` (role.ts), which gives it its group and
+// its clock. The rider keeps the clock.
 //
 // Every number is read by its name from src/data/ or off the kit's own mark. No number of the game is typed here.
 import { addHazard } from '../contract/index';
@@ -39,7 +39,7 @@ import { sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
 import { laneAway, laneBox, laneOfMark, laneTold } from './lane';
 import type { Lane } from './lane';
-import { laySignOwn, signOwn } from './role';
+import { laySignOwn, lingering, signOwn } from './role';
 
 /** The key of fight.own this signature keeps its state under. */
 export const CRACKED_STEP_PLATES_KEY = 'breaker.la6';
@@ -134,7 +134,7 @@ export function crackedStepPlates(): BreakerSignature {
           // After a shatter no crack burns for the rest of that loop (l.29): it is laid cooling.
           const hotUntil = own.calm ? tick : tick + ctx.ticks(ctx.data.number('behemoth.crack_hot_s'));
           const lane = own.lane;
-          const hazard = own.calm ? -1 : addHazard(state, {
+          const laid = own.calm ? null : addHazard(state, {
             ownerId: boss.id, owner: 'boss', attack: NAME, class: 'Graze', phase: 'live',
             // "nothing of a lane hurts beyond its card's rectangle" (the ruling BUILD-36, point one;
             // GAME-PLAN-settings.md l.133): the crack hurts by the lane's told shape, which lies in the
@@ -142,8 +142,10 @@ export function crackedStepPlates(): BreakerSignature {
             shape: laneTold(lane),
             liveAt: tick, endAt: hotUntil, once: false, raw: now.raw('Graze'), own: {},
             mark: { kind: 'lane', shape: laneBox(lane), from: tick },
-          }).id;
-          own.cracks.push({ ...lane, id: own.next, hotUntil, cooledAt: hotUntil + coolT, hazard, flash: false });
+          });
+          // "Graze once per second inside" (l.28): lingering ground, one cast a crack (role.ts, lingering).
+          if (laid) lingering(ctx, [laid]);
+          own.cracks.push({ ...lane, id: own.next, hotUntil, cooledAt: hotUntil + coolT, hazard: laid ? laid.id : -1, flash: false });
           // "starts when Magma Rush (B1) has run its lane: the lane hisses hot for 2.0 s, then cools for 2.0 s
           // into the grey step plate" (the cue B251, game-plan/sound/cues.tsv).
           // PICK (the cue's words name a lane that hisses hot, and none that is laid cooling after a shatter):
