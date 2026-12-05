@@ -40,28 +40,49 @@ export function levelFiles({ land, level, levels, groupOf }) {
 }
 
 /**
- * THROUGH A CHANGE OF LEVEL THE HELD BYTES NEVER PASS THE HEAVIER OF THE TWO (the lead's ruling of Dec 5, 2026,
- * 8:40 AM MT, and of 9:17 AM MT: "if the game holds two levels lists for even one step, the row must count
- * that"). The ledger counts of a land its heaviest level alone; that holds only while no page holds the lists
- * of two levels at once. The played check rides a change and hands in: `from` and `to`, each ride's `level`,
- * the bytes it `heldBytes` in all and those of them its land's own sheets (`landBytes`); `samples`, what the
- * page held after each picture drawn through the change (`at`, `heldBytes`, `landBytes`); `peakBytes`, the
- * page's own peak through the change (counted at every texture made, so between two pictures too); and
- * `grainBytes`, the grain of the count (the page's own lettering). The faults, by name:
- * a picture at which the land's own sheets weigh more than the heavier of the two levels' (both lists held);
- * and a peak that passes, by more than the grain, the most held in either ride or at a picture whose land is
- * one level's (held between two pictures, where no picture shows it). What a screen of the change holds
- * beside the land (Victory's own pictures) is no fault of the loader: such a picture is in the most held.
- * What was not ridden is no pass: no picture read, or a ride after the change that holds nothing of its land.
+ * THROUGH A CHANGE OF LEVEL THE PAGE NEVER HOLDS TWO LEVELS' LISTS (the lead's rulings of Dec 5, 2026, 8:40 AM
+ * and 9:17 AM MT: "if the game holds two levels lists for even one step, the row must count that"; and of
+ * 12:16 PM MT, the clause as it stands: "the peak through a change of level is judged against the most held
+ * BESIDE the land at any picture plus the heavier levels list ... Keep the old figure in the record as a told
+ * line (held between two pictures: N bytes), not a judge"). The ledger counts of a land its heaviest level
+ * alone; that holds only while no page holds the lists of two levels at once. The played check rides a change
+ * and hands in: `from` and `to`, each ride's `level`, the bytes it `heldBytes` in all and those of them its
+ * land's own sheets (`landBytes`); `samples`, what the page held after each picture drawn through the change
+ * (`at`, `heldBytes`, `landBytes`); `peakBytes`, the page's own peak through the change (counted at every
+ * texture made, so between two pictures too); and `grainBytes`, the grain of the count (the page's own
+ * lettering). `changeTold` gives the figures: the heavier of the two levels' lists, the most held BESIDE the
+ * land at a picture (or in either ride) and where, their sum (the limit), the most held in all at a picture
+ * and where, and what the peak holds over that: held between two pictures, told and no judge (a picture of
+ * the window's own size let go a picture late is no second list; the first reading of this clause, the peak
+ * against the most a picture shows, was red on it on the trial of T48 by 3,981,312 bytes).
+ * THE FAULTS, by name: a picture at which the land's own sheets weigh more than the heavier of the two levels'
+ * (both lists held); and a peak that passes, by more than the grain, the limit (more than one level's list
+ * was held between two pictures, where no picture shows it). What a screen of the change holds beside the
+ * land (Victory's own pictures) is no fault of the loader: it is in the most held beside the land.
+ * WHAT IS NOT JUDGED IS NO PASS: no picture read; a ride that holds nothing of its land; and lists so light
+ * that the clause cannot tell a second one (the lighter list must weigh more than what is held beside the land
+ * differs across the pictures, and the grain: else both lists at the lightest picture stand under the limit).
  */
+const besideOf = (s) => s.heldBytes - s.landBytes;
+export function changeTold({ from, to, samples, peakBytes }) {
+  const heavierBytes = Math.max(from.landBytes, to.landBytes);
+  // The pictures of one level's list or of none; one that holds more of the land is a fault of its own and in no sum here.
+  const read = [{ ...from, at: `the ride of ${from.level}` }, ...samples.filter((s) => s.landBytes <= heavierBytes), { ...to, at: `the ride of ${to.level}` }];
+  const beside = read.reduce((a, b) => (besideOf(b) > besideOf(a) ? b : a), read[1] ?? read[0]);
+  const most = read.reduce((a, b) => (b.heldBytes > a.heldBytes ? b : a), read[1] ?? read[0]);
+  return { heavierBytes, besideBytes: besideOf(beside), besideAt: beside.at, limitBytes: besideOf(beside) + heavierBytes, mostBytes: most.heldBytes, mostAt: most.at, betweenBytes: Math.max(0, peakBytes - most.heldBytes) };
+}
 export function changeFaults({ from, to, samples, peakBytes, grainBytes = 0 }) {
   const road = `from ${from.level} to ${to.level}`;
   if (samples.length === 0) return [`${road}: no picture was read through the change: nothing is judged`];
   if (!(to.landBytes > 0) || !(from.landBytes > 0)) return [`${road}: the ride of ${to.landBytes > 0 ? from.level : to.level} holds nothing of its land: nothing is judged`];
-  const heavier = Math.max(from.landBytes, to.landBytes);
+  const told = changeTold({ from, to, samples, peakBytes });
   const faults = [];
-  for (const s of samples) if (s.landBytes > heavier) faults.push(`${road}: at ${s.at} the land's own sheets hold ${s.landBytes} bytes, more than the heavier of the two levels' (${heavier}): the lists of both levels are held at once`);
-  const most = Math.max(from.heldBytes, to.heldBytes, ...samples.filter((s) => s.landBytes <= heavier).map((s) => s.heldBytes));
-  if (peakBytes > most + grainBytes) faults.push(`${road}: the page's peak through the change, ${peakBytes} bytes, passes the most held in either ride or at a picture read through it (${most} bytes${grainBytes > 0 ? `, and the grain of the count, ${grainBytes}` : ''}): more was held between two pictures than any picture shows`);
+  for (const s of samples) if (s.landBytes > told.heavierBytes) faults.push(`${road}: at ${s.at} the land's own sheets hold ${s.landBytes} bytes, more than the heavier of the two levels' (${told.heavierBytes}): the lists of both levels are held at once`);
+  const read = samples.filter((s) => s.landBytes <= told.heavierBytes);
+  const least = Math.min(besideOf(from), besideOf(to), ...read.map(besideOf));
+  const lighter = Math.min(from.landBytes, to.landBytes);
+  if (lighter <= told.besideBytes - least + grainBytes) faults.push(`${road}: the clause cannot tell a second list: the lighter of the two levels' lists weighs ${lighter} bytes, and what is held beside the land differs by ${told.besideBytes - least} bytes across the pictures${grainBytes > 0 ? ` (the grain of the count, ${grainBytes})` : ''}: nothing is judged of the peak`);
+  else if (peakBytes > told.limitBytes + grainBytes) faults.push(`${road}: the page's peak through the change, ${peakBytes} bytes, passes the most held beside the land at a picture (${told.besideBytes} bytes, at ${told.besideAt}) with the heavier of the two levels' list (${told.heavierBytes} bytes): ${told.limitBytes} bytes${grainBytes > 0 ? `, and the grain of the count, ${grainBytes}` : ''}: more than one level's list was held between two pictures`);
   return faults;
 }

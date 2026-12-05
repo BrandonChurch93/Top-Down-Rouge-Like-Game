@@ -14,7 +14,7 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { COLUMNS, LEVELS, LEVEL_LINE, heaviestLevels, levelsOf } from '../../src/app/doorways/level-table.mjs';
 import { BASE, PLAYED, PLAYED_STATE, RUN, TRIPWIRE, landCodes, ledgerText, mb, measure, planLine, playedJudged, playedRow, sum } from '../../src/app/doorways/picture-memory.mjs';
-import { changeFaults } from './level-held.mjs';
+import { changeFaults, changeTold } from './level-held.mjs';
 import * as held from './level-held.mjs';
 
 const root = resolve(__dirname, '..', '..');
@@ -131,28 +131,42 @@ describe('a land\'s row in the ledger\'s peak is its heaviest level', () => {
     expect(playedJudged(under, codes).faults).toEqual([]);
   }, READ_MS);
 
-  it('through a change of level the held bytes never pass the heavier of the two: a loader that holds both is a fault by name', () => {
-    const from = { level: `${first}.1`, heldBytes: 500, landBytes: 50 };
-    const to = { level: `${first}.2`, heldBytes: 520, landBytes: 70 };
-    // The game's loader: the land of the level left is let go before the next is loaded.
-    const kept = [{ at: 'victory', heldBytes: 510, landBytes: 50 }, { at: 'loadout', heldBytes: 300, landBytes: 0 }, { at: 'ride', heldBytes: 520, landBytes: 70 }];
-    expect(changeFaults({ from, to, samples: kept, peakBytes: 520, grainBytes: 0 })).toEqual([]);
-    // A made-up loader that holds both levels' lists for one picture.
-    const both = [{ at: 'victory', heldBytes: 510, landBytes: 50 }, { at: 'loadout', heldBytes: 570, landBytes: 120 }, { at: 'ride', heldBytes: 520, landBytes: 70 }];
-    const faults = changeFaults({ from, to, samples: both, peakBytes: 570, grainBytes: 0 });
+  it('through a change of level the page never holds two levels\' lists: the peak is held against the most held beside the land at any picture with the heavier level\'s list, and a loader that holds both is a fault by name', () => {
+    // The lead's ruling of Dec 5, 2026, 12:16 PM MT: "the peak through a change of level is judged against the most
+    // held BESIDE the land at any picture plus the heavier levels list. Its test on the made loader holds BOTH
+    // ends: a loader that holds two lists for one picture FAILS it; a loader that holds one picture of the
+    // windows own size between two pictures PASSES it. Keep the old figure in the record as a told line (held
+    // between two pictures: N bytes), not a judge."
+    const from = { level: `${first}.1`, heldBytes: 500, landBytes: 200 };
+    const to = { level: `${first}.2`, heldBytes: 560, landBytes: 260 };
+    // The game's loader: the land of the level left is let go before the next is loaded. Beside the land: 320 under Victory, 250 on the Loadout, 300 in the ride.
+    const kept = [{ at: 'victory', heldBytes: 520, landBytes: 200 }, { at: 'loadout', heldBytes: 250, landBytes: 0 }, { at: 'ride', heldBytes: 560, landBytes: 260 }];
+    expect(changeFaults({ from, to, samples: kept, peakBytes: 560, grainBytes: 0 })).toEqual([]);
+    expect(changeTold({ from, to, samples: kept, peakBytes: 560 })).toEqual({ heavierBytes: 260, besideBytes: 320, besideAt: 'victory', limitBytes: 580, mostBytes: 560, mostAt: 'ride', betweenBytes: 0 });
+    // ONE END: a made-up loader that holds both levels' lists for one picture.
+    const both = [kept[0]!, { at: 'loadout', heldBytes: 710, landBytes: 460 }, kept[2]!];
+    const faults = changeFaults({ from, to, samples: both, peakBytes: 710, grainBytes: 0 });
     expect(faults).toHaveLength(2);
-    expect(faults[0]).toMatch(new RegExp(`^from ${first}\\.1 to ${first}\\.2: at loadout the land's own sheets hold 120 bytes, more than the heavier of the two levels' \\(70\\)`));
-    expect(faults[1]).toMatch(/the page's peak through the change, 570 bytes, passes the most held in either/);
-    // A loader that holds both between two pictures: no sample sees it, the page's own peak does.
-    const unseen = changeFaults({ from, to, samples: kept, peakBytes: 590, grainBytes: 0 });
+    expect(faults[0]).toMatch(new RegExp(`^from ${first}\\.1 to ${first}\\.2: at loadout the land's own sheets hold 460 bytes, more than the heavier of the two levels' \\(260\\)`));
+    expect(faults[1]).toMatch(/the page's peak through the change, 710 bytes, passes the most held beside the land at a picture \(320 bytes, at victory\) with the heavier of the two levels' list \(260 bytes\): 580 bytes/);
+    // And one that holds both between two pictures: no picture sees it, the page's own peak does (the Loadout's 250, and both lists).
+    const unseen = changeFaults({ from, to, samples: kept, peakBytes: 250 + 200 + 260, grainBytes: 0 });
     expect(unseen).toHaveLength(1);
-    expect(unseen[0]).toMatch(/the page's peak through the change, 590 bytes/);
-    // What the screens of the change hold beside the land (Victory's own pictures) is no fault of the loader: the
-    // peak is held against the most held in either ride or at a sample whose land is one level's.
-    expect(changeFaults({ from, to, samples: [{ at: 'victory', heldBytes: 560, landBytes: 50 }, ...kept.slice(1)], peakBytes: 560, grainBytes: 0 })).toEqual([]);
+    expect(unseen[0]).toMatch(/the page's peak through the change, 710 bytes, passes the most held beside the land/);
+    // THE OTHER END: one picture of the window's own size (16 here) held between two pictures, over the ride begun,
+    // is no second list: it passes, and is told as what was held between two pictures, no judge.
+    expect(changeFaults({ from, to, samples: kept, peakBytes: 576, grainBytes: 0 })).toEqual([]);
+    expect(changeTold({ from, to, samples: kept, peakBytes: 576 }).betweenBytes).toBe(16);
+    // What the screens of the change hold beside the land (Victory's own pictures) is in the most held beside it.
+    expect(changeFaults({ from, to, samples: [{ at: 'victory', heldBytes: 620, landBytes: 200 }, ...kept.slice(1)], peakBytes: 620, grainBytes: 0 })).toEqual([]);
     // A grain of the count (the page's own lettering) is no fault; a byte over it is.
-    expect(changeFaults({ from, to, samples: kept, peakBytes: 525, grainBytes: 5 })).toEqual([]);
-    expect(changeFaults({ from, to, samples: kept, peakBytes: 526, grainBytes: 5 })).toHaveLength(1);
+    expect(changeFaults({ from, to, samples: kept, peakBytes: 585, grainBytes: 5 })).toEqual([]);
+    expect(changeFaults({ from, to, samples: kept, peakBytes: 586, grainBytes: 5 })).toHaveLength(1);
+    // The clause tells a second list from a picture only while the lighter list weighs more than what is held
+    // beside the land differs across the pictures (here 320 less 250): lists lighter than that are not judged, by name.
+    const light = changeFaults({ from: { ...from, heldBytes: 370, landBytes: 70 }, to: { ...to, heldBytes: 360, landBytes: 60 }, samples: [{ at: 'victory', heldBytes: 390, landBytes: 70 }, kept[1]!, { at: 'ride', heldBytes: 360, landBytes: 60 }], peakBytes: 390, grainBytes: 0 });
+    expect(light).toHaveLength(1);
+    expect(light[0]).toMatch(/cannot tell a second list/);
     // What was not ridden is no pass.
     expect(changeFaults({ from, to, samples: [], peakBytes: 520, grainBytes: 0 })[0]).toMatch(/no picture/);
     expect(changeFaults({ from, to: { ...to, landBytes: 0 }, samples: kept, peakBytes: 520, grainBytes: 0 })[0]).toMatch(/holds nothing of its land/);
