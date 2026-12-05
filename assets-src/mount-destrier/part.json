@@ -26,15 +26,6 @@
       "from": "original/t2_horse.png"
     },
     {
-      "name": "flash-horse-gallop-1",
-      "file": "flash/horse-gallop-1.png",
-      "anchor": [
-        178.54,
-        266.39
-      ],
-      "from": "original/t2_horse.png"
-    },
-    {
       "name": "rim-horse-gallop-1",
       "file": "rim/horse-gallop-1.png",
       "anchor": [
@@ -55,15 +46,6 @@
     {
       "name": "edge-horse-gallop-2",
       "file": "edge/horse-gallop-2.png",
-      "anchor": [
-        176.4,
-        269.0
-      ],
-      "from": "original/t2_horse.png"
-    },
-    {
-      "name": "flash-horse-gallop-2",
-      "file": "flash/horse-gallop-2.png",
       "anchor": [
         176.4,
         269.0
@@ -98,15 +80,6 @@
       "from": "original/t2_horse.png"
     },
     {
-      "name": "flash-horse-gallop-3",
-      "file": "flash/horse-gallop-3.png",
-      "anchor": [
-        258.99,
-        233.0
-      ],
-      "from": "original/t2_horse.png"
-    },
-    {
       "name": "rim-horse-gallop-3",
       "file": "rim/horse-gallop-3.png",
       "anchor": [
@@ -127,15 +100,6 @@
     {
       "name": "edge-horse-gallop-4",
       "file": "edge/horse-gallop-4.png",
-      "anchor": [
-        235.56,
-        261.0
-      ],
-      "from": "original/t2_horse.png"
-    },
-    {
-      "name": "flash-horse-gallop-4",
-      "file": "flash/horse-gallop-4.png",
       "anchor": [
         235.56,
         261.0
@@ -170,15 +134,6 @@
       "from": "original/t2_horse.png"
     },
     {
-      "name": "flash-horse-gallop-5",
-      "file": "flash/horse-gallop-5.png",
-      "anchor": [
-        201.52,
-        278.0
-      ],
-      "from": "original/t2_horse.png"
-    },
-    {
       "name": "rim-horse-gallop-5",
       "file": "rim/horse-gallop-5.png",
       "anchor": [
@@ -199,15 +154,6 @@
     {
       "name": "edge-horse-gallop-6",
       "file": "edge/horse-gallop-6.png",
-      "anchor": [
-        178.66,
-        283.25
-      ],
-      "from": "original/t2_horse.png"
-    },
-    {
-      "name": "flash-horse-gallop-6",
-      "file": "flash/horse-gallop-6.png",
       "anchor": [
         178.66,
         283.25
@@ -242,15 +188,6 @@
       "from": "original/t3_halt.png"
     },
     {
-      "name": "flash-horse-halt-1",
-      "file": "flash/horse-halt-1.png",
-      "anchor": [
-        184.31,
-        325.0
-      ],
-      "from": "original/t3_halt.png"
-    },
-    {
       "name": "rim-horse-halt-1",
       "file": "rim/horse-halt-1.png",
       "anchor": [
@@ -271,15 +208,6 @@
     {
       "name": "edge-horse-halt-2",
       "file": "edge/horse-halt-2.png",
-      "anchor": [
-        184.01,
-        290.0
-      ],
-      "from": "original/t3_halt.png"
-    },
-    {
-      "name": "flash-horse-halt-2",
-      "file": "flash/horse-halt-2.png",
       "anchor": [
         184.01,
         290.0
@@ -314,15 +242,6 @@
       "from": "original/t4_rear.png"
     },
     {
-      "name": "flash-horse-rear-1",
-      "file": "flash/horse-rear-1.png",
-      "anchor": [
-        226.44,
-        416.0
-      ],
-      "from": "original/t4_rear.png"
-    },
-    {
       "name": "rim-horse-rear-1",
       "file": "rim/horse-rear-1.png",
       "anchor": [
@@ -343,15 +262,6 @@
     {
       "name": "edge-horse-rear-2",
       "file": "edge/horse-rear-2.png",
-      "anchor": [
-        183.14,
-        501.0
-      ],
-      "from": "original/t4_rear.png"
-    },
-    {
-      "name": "flash-horse-rear-2",
-      "file": "flash/horse-rear-2.png",
       "anchor": [
         183.14,
         501.0
@@ -386,15 +296,6 @@
       "from": "original/t2_mane.png"
     },
     {
-      "name": "flash-mane-1",
-      "file": "flash/mane-1.png",
-      "anchor": [
-        158.75,
-        25.74
-      ],
-      "from": "original/t2_mane.png"
-    },
-    {
       "name": "rim-mane-1",
       "file": "rim/mane-1.png",
       "anchor": [
@@ -415,15 +316,6 @@
     {
       "name": "edge-mane-2",
       "file": "edge/mane-2.png",
-      "anchor": [
-        152.48,
-        30.88
-      ],
-      "from": "original/t2_mane.png"
-    },
-    {
-      "name": "flash-mane-2",
-      "file": "flash/mane-2.png",
       "anchor": [
         152.48,
         30.88
@@ -458,15 +350,6 @@
       "from": "original/t2_mane.png"
     },
     {
-      "name": "flash-mane-3",
-      "file": "flash/mane-3.png",
-      "anchor": [
-        164.87,
-        27.71
-      ],
-      "from": "original/t2_mane.png"
-    },
-    {
       "name": "rim-mane-3",
       "file": "rim/mane-3.png",
       "anchor": [
@@ -487,15 +370,6 @@
     {
       "name": "edge-tail-1",
       "file": "edge/tail-1.png",
-      "anchor": [
-        140.05,
-        49.93
-      ],
-      "from": "original/t1_manetail.png"
-    },
-    {
-      "name": "flash-tail-1",
-      "file": "flash/tail-1.png",
       "anchor": [
         140.05,
         49.93
@@ -530,15 +404,6 @@
       "from": "original/t1_manetail.png"
     },
     {
-      "name": "flash-tail-2",
-      "file": "flash/tail-2.png",
-      "anchor": [
-        145.15,
-        32.26
-      ],
-      "from": "original/t1_manetail.png"
-    },
-    {
       "name": "rim-tail-2",
       "file": "rim/tail-2.png",
       "anchor": [
@@ -559,15 +424,6 @@
     {
       "name": "edge-tail-3",
       "file": "edge/tail-3.png",
-      "anchor": [
-        143.45,
-        30.67
-      ],
-      "from": "original/t1_manetail.png"
-    },
-    {
-      "name": "flash-tail-3",
-      "file": "flash/tail-3.png",
       "anchor": [
         143.45,
         30.67
