@@ -16,7 +16,8 @@ hand-in 4b6e0bc19273c91772196dd18e17dd2f71bbeb28 by those alone, so no whole run
   place: least 42, median 81, most 141 a tick (of 338 to 415 there); the whole line with no box in the same
   band: 33, 77, 135; THE CUT'S OWN SHARE: +0 to +9 px a tick (wide: -3 to +4). The line's ends move by at
   most 4 px. ON 4 OF THE 11 STEPS THE COUNT OF THE LINE'S ENDS CHANGES: an end of 1 to 4 px on the box's
-  bottom side, 40 to 44 px from its corner, is there on 9 ticks and gone on 2 (steps 31645 and 31650).
+  bottom side, 40 to 44 px from its corner, is there on 10 ticks and gone on 2 (steps 31645 and 31650; this line said 9 until 10:28 PM MT:
+  a miscount of mine, the mail to the lead said 10).
   The box as drawn 156 x 84 px, then 162 to 163 x 85 to 88 px from step 31645 (the maker's frame changes
   once: its left side moves 5 px against the ground).
   THE STRIKE, 6 ticks (steps 38689 to 38694), the maker moving 0.0738 L a tick: 60 to 120 px change place,
