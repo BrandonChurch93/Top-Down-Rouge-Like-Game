@@ -7,7 +7,7 @@
 // registered no Sprite is ever made and the level draws as it did before the seam.
 //
 // STAND-IN: every part here wears stand-in art (table.ts, standins.ts).
-import { AlphaFilter, Container, Graphics, Rectangle, RenderContainer, State as DrawState, STENCIL_MODES, Texture } from 'pixi.js';
+import { AlphaFilter, Container, DOMAdapter, Graphics, Rectangle, RenderContainer, State as DrawState, STENCIL_MODES, Texture } from 'pixi.js';
 import type { GraphicsContext, Renderer, WebGLRenderer } from 'pixi.js';
 import type { LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
 import type { CapRowName, SimEvent, State } from '../../sim/contract/index';
@@ -33,6 +33,20 @@ export const WARM_PICTURE = 'warm';
 export const WARM_CAP = 'warm cap';
 /** How far that picture lies clear of the canvas's first corner, in pixels of the canvas. A measure of the card, no number of the game. */
 const WARM_CLEAR_PX = 1;
+
+/**
+ * Whether the engine can be given a canvas here (its adapter's own door, which a filter's program is made
+ * through): true on every page; false in a test's node with no page, where the door throws. Nothing but
+ * that door's own failure is caught: a filter that cannot be made on a page still fails aloud.
+ */
+function canMakeACanvas(): boolean {
+  try {
+    DOMAdapter.get().createCanvas(WARM_CLEAR_PX, WARM_CLEAR_PX);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * The label of the one layer of the ground looks (kit/REQUESTS.md R70; kinds.ts, GROUND_SHAPE_LOOKS,
@@ -279,7 +293,10 @@ export class LevelView implements LevelScene {
     this.root.addChild(this.warm);
     this.warmCap.label = WARM_CAP;
     this.warmCap.addChild(new FlatPicture(Texture.WHITE));
-    this.warmCap.filters = [new AlphaFilter({ alpha: 0, resolution: 'inherit', antialias: 'inherit' })];
+    // Where no canvas can be made (a test's node with no page: the engine makes a filter's program by asking
+    // a canvas of its adapter) nothing is ever drawn and there is nothing to warm: the box stands empty of
+    // a filter there, as the cap of the ground looks is made at a ground look alone.
+    if (canMakeACanvas()) this.warmCap.filters = [new AlphaFilter({ alpha: 0, resolution: 'inherit', antialias: 'inherit' })];
     this.root.addChild(this.warmCap);
     // The frame of a diagnostic view stays the scene's last child, over all.
     this.root.addChild(this.frame);
