@@ -26,11 +26,22 @@ type Table = Record<string, Record<string, Record<string, Face | undefined> | un
 let faces: Table | null = null;
 let asked: Promise<void> | null = null;
 let owed = false;
-/** Ask for the table of widths (once); the promise ends when it has come. A test awaits it before it measures. */
+/**
+ * Ask for the table of widths (once); the promise ends when it has come. A test awaits it before it measures.
+ * An asking that FAILS (the chunk is a file of the built game and can be lost as any file) is told to the one
+ * who asked and then forgotten: the next asking asks the chunk anew (G's ask of Dec 5, 2026, 4:04 AM MT: a
+ * kept failure "is never asked again [...] no ride begins until the page is loaded anew").
+ */
 export function widths(): Promise<void> {
-  asked ??= import('./face-table').then((made) => { faces = made.faces as unknown as Table; owed = false; });
-  return asked;
+  if (asked !== null) return asked;
+  const mine: Promise<void> = import('./face-table')
+    .then((made) => { faces = made.faces as unknown as Table; owed = false; })
+    .catch((why: unknown) => { if (asked === mine) asked = null; throw why; });
+  asked = mine;
+  return mine;
 }
+/** A measure's own asking: nobody waits for it, so its failure is heard here; the next measure asks again. */
+const askForMeasure = (): void => { widths().catch(() => { /* the screen stands as composed; `widths` forgot the asking */ }); };
 /**
  * The table's coming, where a measure was asked for before it had come and it still has not: what was laid
  * then stands as composed, and is laid again when this ends. Null where nothing waits on the table.
@@ -52,7 +63,7 @@ const [X, Y, W, H] = [0, 1, 2, 3] as const;
 function faceOf(style: string | undefined, weight?: number, trackingEm?: number): { face: Face; tracking: number } | null {
   const row = style === undefined ? undefined : styleRows[style];
   if (row === undefined) return null;
-  if (faces === null) { owed = true; void widths(); return null; }
+  if (faces === null) { owed = true; askForMeasure(); return null; }
   const tracking = trackingEm ?? row.tracking_em ?? 0;
   const face = faces[row.font]?.[String(weight ?? row.weight)]?.[tracking !== 0 ? 'tracked' : 'plain'];
   return face === undefined ? null : { face, tracking };

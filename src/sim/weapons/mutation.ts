@@ -553,7 +553,7 @@ function holy(m: M, stage: number, own: JsonObject): void {
     const [period, most, hp] = tuple('holy', 3);
     if (every(m, own, 'gloryAt', period!)) {
       // The strongest visible bodies (aim_strongest_rule): the big ones first, then the most health left.
-      const order = aimable(m.state).sort((a, b) => Number(isBig(b)) - Number(isBig(a)) || b.hp - a.hp || a.id - b.id);
+      const order = aimable(m.state).sort((a, b) => Number(isBig(b, m.state)) - Number(isBig(a, m.state)) || b.hp - a.hp || a.id - b.id);
       if (order.length > 0) beat(f, 'fire', r.pos);
       // For a guard: a flash on the chosen bodies, with no body of its own and no place on the ground: a
       // direct hit that passes.

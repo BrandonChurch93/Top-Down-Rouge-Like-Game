@@ -43,6 +43,14 @@
 //   - every tick: on each bed in its order the weapon is taken up on every tick of a window round the
 //     stretch's first step, not on the three places and the doubled leads alone (the Crow flock's recovery
 //     is reached by a ball taken up on two ticks of one bed); the first few such stretches only (SCANS).
+// A BODY'S OWN CLOCKS THAT NO STATE SHOWS (rev e, Dec 5, 2026, the lead's order of 4:30 AM MT): the Camp
+// Looter's Sprint and the rest after it run inside his 'walking' (plunderer.ts, playOf: burstUntil, restUntil;
+// ENEMIES-behaviours.md l.488), so a Freeze that fell inside one was a cell by luck alone (on T46's join the
+// Sprint ran out in the Freeze and one cell of two saw it). Each frame holds what is left of the two, and
+// every Freeze cell reads that both stand through the Freeze (LR80, "its body and all its clocks stop");
+// and TWO CELLS ARE NAMED, found on the twin and not typed: the Looter frozen by the call in his Sprint, and
+// in his rest after it, before a rider who STANDS (a rider who rides is nearer at the thaw than the twin's
+// was, and the Sprint reads his distance). Where the data names no burst the two are not asked.
 // A PUSH ON ITS OWN POINT: a body that stands on the very point its push comes from is pushed no way (a PICK,
 // ruled as built: see the clause). Where a weapon's push finds the body there on every bed that reaches the
 // stretch, that is the cell, and it reads that none is laid; a bed on which a push is laid is taken first.
@@ -55,6 +63,7 @@ import { hypot } from '../../../src/core/math';
 import { STEER_GRID, firstHit, fliersSolids, hashState, levelId, sharedStatus, solidsOf } from '../../../src/sim/contract/index';
 import type { AnyShape, DataId, Enemy, InputBody, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { bodyDef, bodyId } from '../../../src/sim/enemies/index';
+import { burstOf, playOf } from '../../../src/sim/enemies/plunderer';
 import { PICKUP } from '../../../src/sim/field/index';
 import { inCircle } from '../../../src/sim/weapons/frame';
 import { mutationId } from '../../../src/sim/weapons/mutation';
@@ -124,6 +133,11 @@ const BEDS: Bed[] = [
 const PAIR: Bed = { near: QUARTER, way: STANDS, second: true };
 const bedName = (b: Bed): string => b.second ? 'a second body behind the rider' : `${b.near === QUARTER ? '' : `the body put 1/${b.near} of the view before the rider`}${b.near !== QUARTER && b.way !== STANDS ? ', ' : ''}${b.way === AT_IT ? 'the rider riding at it' : b.way === AWAY ? 'the rider riding away from it' : ''}${b.late === undefined ? '' : b.late === A_TICK ? ' from the grace\'s end' : ` from ${b.late} graces in`}`;
 
+/** The behaviour with two clocks of its own inside its walk, the Sprint and the rest after it (plunderer.ts): a name of the data. */
+const LOOTER = 'Plunderer';
+/** The Looter's two clocks, in the order a frame holds them, as a named cell says them. */
+const CLOCKS = ['in his Sprint', 'in his rest after it'] as const;
+
 /** The behaviour whose warning and band are its flock's, not a body's (the Crow Sweep): a name of the data. */
 const FLOCK = 'Swarmer (event)';
 
@@ -152,6 +166,8 @@ interface Frame {
   share: number;
   /** The other bodies alive on the field (a Summoner's adds, a Splitter's children). */
   others: number;
+  /** What is left, in ticks, of the body's own clocks that no state shows (CLOCKS: the Looter's two); none for another body. */
+  clocks: number[];
 }
 
 interface Behaviour { land: number; code: string; role: string; name: string; body: DataId }
@@ -286,6 +302,7 @@ function ride(b: Behaviour, lay: Lay | null, at: number, end: number | null, ste
         push: asked !== undefined && asked.tick === state.clock.tick ? { x: asked.x, y: asked.y } : null,
         share: e.gone ? NONE : m.modules.enemies.pushShare!(state, ctx, e, rider),
         others: state.enemies.filter((o) => o !== e && !o.gone).length,
+        clocks: e.role === LOOTER ? [playOf(e).burstUntil, playOf(e).restUntil].map((until) => Math.max(NONE, until - state.clock.tick)) : [],
       };
       out.frames.push(f);
       if (act === 'move') out.stride = Math.max(out.stride, far(e.pos, was));
@@ -510,7 +527,7 @@ function onBed(s: Stretch, bed: Bed): Stretch | undefined {
   return all.find((o) => o.state === s.state);
 }
 
-interface Cell { s: Stretch; lay: Lay; got: Ride; /** True for a stretch in which the body is no target and the lay asks one: nothing is to land. */ none: boolean }
+interface Cell { s: Stretch; lay: Lay; got: Ride; /** True for a stretch in which the body is no target and the lay asks one: nothing is to land. */ none: boolean; /** A named cell's word: the clock of the body the Freeze falls in. */ word?: string }
 
 /** The ride is the twin's up to and with a step. */
 const asTwin = (t: Ride, g: Ride, upTo: number): boolean => {
@@ -667,6 +684,36 @@ for (const s of STRETCHES) {
     }
     if (cell === null) UNREACHED.push(`${lay.control} by ${lay.by}${lay.iced ? ' on its own Freeze' : ''}: ${s.b.role}, '${s.state}' (${whys.join(', ')})`);
     else CELLS.push(cell);
+  }
+}
+
+/**
+ * THE NAMED CELLS: the Looter frozen by the call inside each of his two clocks, on the first bed with a
+ * standing rider whose twin shows the clock running after the arrival's grace (the Sprint: its first such
+ * step; the rest: the first step with the Sprint over and the rest not). None where the data names no burst.
+ */
+const NAMED: Cell[] = [];
+/** True where the data names the Looter's burst (plunderer.ts, burstOf): the two named cells are then asked. */
+let bursts = false;
+{
+  const call = LAYS.find((l) => l.control === 'Freeze' && !l.aims)!;
+  const walk = STRETCHES.find((s) => s.b.role === LOOTER && s.state === 'walking');
+  if (walk !== undefined) {
+    const m = made(levelId({ land: walk.b.land, level: FIRST }), null);
+    bursts = burstOf(m.sim.state, m.sim.ctx) !== null;
+  }
+  for (let c = NONE; walk !== undefined && bursts && c < CLOCKS.length; c++) {
+    for (const bed of BEDS.filter((b) => b.way === STANDS)) {
+      const on = onBed(walk, bed);
+      if (on === undefined) continue;
+      // The clock runs, and every clock before it in the list is over.
+      const at = on.twin.frames.findIndex((f, i) => i >= on.twin.graceN && f.states.includes('walking') && f.clocks[c]! > NONE && f.clocks.slice(NONE, c).every((left) => left === NONE));
+      if (at < 0) continue;
+      const got = ride(on.b, call, at, null, null, bed);
+      if (got.threw !== null || got.at !== at || !asTwin(on.twin, got, at)) continue;
+      NAMED.push({ s: on, lay: call, got, none: false, word: CLOCKS[c]! });
+      break;
+    }
   }
 }
 
@@ -830,6 +877,10 @@ function faults(cell: Cell): string[] {
         break;
       }
     }
+    // "its body and all its clocks stop": what is left of each clock of the body's own that no state shows
+    // (the Looter's Sprint and his rest after it) on the step the Freeze is laid is left on its last held step.
+    const stood = g[Math.min(at + held, g.length - A_TICK)]!.clocks;
+    if (stood.some((left, i) => left !== g[at]!.clocks[i])) out.push(`frozen, its own clocks run on: ${g[at]!.clocks.join(' and ')} ticks were left at the Freeze, ${stood.join(' and ')} at its last held step`);
     // "Its danger marks stay as they are and stop filling": a warning at the Freeze is a warning yet at the thaw
     // (the enemies' grid's PICK: a land rule's effect is the land's and fills on).
     const kept = g[Math.min(at + held, g.length - A_TICK)]!.marks;
@@ -924,6 +975,9 @@ describe('BUILD-53 point 7 (e): the grid of the controls, each laid by a weapon\
     const roles = [...new Set(STRETCHES.map((s) => s.b.role))];
     console.log(`WEAPONS' GRID: ${CELLS.length} cells: ${LAYS.length} lays by ${STRETCHES.length} states of ${roles.length} behaviours, less ${UNREACHED.length} not reached; ${CELLS.filter((c) => c.s.bed !== HOME).length} of the cells on another bed than the grid's own (${[...BEDS.slice(A_TICK), PAIR].map((b) => `${bedName(b)}: ${CELLS.filter((c) => c.s.bed === b).length}`).join('; ')}); ${CELLS.filter(ownPoint).length} of the pushes on the push's own point. ${roles.map((r) => `${r}: ${STRETCHES.filter((s) => s.b.role === r).map((s) => `${s.state} ${s.first}-${s.last}`).join(', ')}`).join('; ')}`);
     console.log(`WEAPONS' GRID, NOT REACHED (${UNREACHED.length}): ${UNREACHED.join('; ')}`);
+    console.log(`WEAPONS' GRID, NAMED (${NAMED.length}): ${NAMED.map((c) => `${c.s.b.role} ${c.word}, step ${c.got.at}, ${c.got.frames[c.got.at]!.clocks.join(' and ')} ticks left${c.s.bed === HOME ? '' : `, ${bedName(c.s.bed)}`}`).join('; ')}${bursts ? '' : 'the data names no burst of the Looter'}`);
+    // The Looter's two clocks, each with its named cell, where the data names his burst.
+    expect(NAMED.map((c) => c.word)).toEqual(bursts ? [...CLOCKS] : []);
     expect(CELLS.length + UNREACHED.length).toBe(LAYS.length * STRETCHES.length);
     // None is left unreached (rev d): a control a weapon no longer lays is red here by the names of its
     // stretches, and not a shorter grid that passes. A stretch that is truly beyond every bed is a finding.
@@ -932,7 +986,7 @@ describe('BUILD-53 point 7 (e): the grid of the controls, each laid by a weapon\
     for (const control of CONTROLS) for (const state of new Set(STRETCHES.map((s) => s.state))) expect(CELLS.some((c) => c.lay.control === control && c.s.state === state), `${control} in '${state}'`).toBe(true);
   }, LOOP_MS);
 
-  it.each(CELLS.map((c) => [`${c.s.b.code} ${c.s.b.role} (${c.s.b.name}): ${c.lay.control} by ${c.lay.by}${c.lay.iced ? ' on its own Freeze' : ''} in the state '${c.s.state}'${c.none ? ', where it is no target' : ` (step ${c.lay.iced ? c.got.iced : c.got.at}${c.s.bed === HOME ? '' : `, ${bedName(c.s.bed)}`}${ownPoint(c) ? ', on the push\'s own point' : ''})`}`, c] as const))('%s', (_name, c) => {
+  it.each([...CELLS, ...NAMED].map((c) => [`${c.s.b.code} ${c.s.b.role} (${c.s.b.name}): ${c.lay.control} by ${c.lay.by}${c.lay.iced ? ' on its own Freeze' : ''} in the state '${c.s.state}'${c.word === undefined ? '' : `, ${c.word}`}${c.none ? ', where it is no target' : ` (step ${c.lay.iced ? c.got.iced : c.got.at}${c.s.bed === HOME ? '' : `, ${bedName(c.s.bed)}`}${ownPoint(c) ? ', on the push\'s own point' : ''})`}`, c] as const))('%s', (_name, c) => {
     const got = faults(c);
     if (got.length > 0) console.log(`RED ${_name}: ${got.join(' | ')}`);
     expect(got).toEqual([]);

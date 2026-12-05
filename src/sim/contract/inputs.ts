@@ -83,8 +83,11 @@ export type InputBody =
    * R96: `hudTray` is the foot of the HUD's tray in that window, in the same unit, whole (types.ts,
    * ViewSize.hudTray): sent only where the tray hangs lower than the strip's foot; absent is the one way to
    * say none (never 0), and an input without it takes the tray away.
+   * O592: `hudRow` is the foot of the top HUD's row alone in that window, in the same unit, whole (types.ts,
+   * ViewSize.hudRow): sent only where the row's foot is above the foot of the boss's block (`hudTop`); absent
+   * is the one way to say none (never 0), and an input without it takes the row away.
    */
-  | { type: 'view'; w: number; h: number; hudTop?: number; hudOver?: HudRect[]; hudTray?: number }
+  | { type: 'view'; w: number; h: number; hudTop?: number; hudOver?: HudRect[]; hudTray?: number; hudRow?: number }
   /**
    * The player changed an option that reaches the rules (PlayerOptions of types.ts). It holds the keys that
    * changed; a key that is absent stays as it stands. Taken at the gate of the call it comes in, under any
