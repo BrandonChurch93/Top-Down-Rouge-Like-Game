@@ -284,7 +284,7 @@ describe('the second hand at a middle boss\'s warning and its clearing of the fi
   });
 
   it('a Dire Wolf who withdraws over his live snag: it is gone on that tick (l.103, "clears marks")', () => {
-    withdrawsClean('Alpha Dire Wolf', 'patch', 'live', false, true);
+    withdrawsClean('Alpha Dire Wolf', 'patch', 'live', true, true);
   });
 
   it('a Briar Witch who withdraws with her two bolts in flight: they are gone on that tick, no end is told of them and the glyph warned at their crossing goes with them (l.135; l.19)', () => {
