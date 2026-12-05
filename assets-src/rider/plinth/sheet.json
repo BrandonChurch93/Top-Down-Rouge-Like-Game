@@ -1,0 +1,21 @@
+{
+ "title": "Dusk Knight: the knight on the Loadout's plinth, a working picture cut from the keys (the mapper's row O1501), as a binder would lay it in the four windows",
+ "file": "Knight on the plinth of the Loadout, the halt cut from the keys, his two sides in the four windows beside the approved UI6-2",
+ "says": "WHAT IT IS: one transparent picture, the knight on the Destrier at the halt with the cape hanging, laid by a script from the keys the game rides with; no take was made. He has TWO SIDES: this picture and its mirror; an arrow's press flips him. NOT BUILT AND NAMED: six of the turn's eight stops (three-quarter front, head-on, three-quarter back, back and two mirrors), and the chosen weapon in his hand (he holds the lance whatever is chosen, as he does in play). The binding is the app's builder's: nothing here is the game's own page. On the iPad the last cell shows the fit with no cap, which is NOT built, for the lead's question whether the capped knight reads small on his stone.",
+ "faults": "does not match the approved picture (UI6-2 shows him at a gathered gallop with the cape flying, larger on the stone, and the horse's far legs lifted: here he stands, by the ruling); flat or plastic material (no shadow under the hooves on the stone, so he can read as laid on it); one thing reads as another (in the mirror the lance is in his other hand and the cape's sun is mirrored); blurry where it should be sharp is NOT seen by me at the capped fit, and is mild on the horse in the uncapped cell.",
+ "approved": {
+  "file": "references/approved/Dusk Knight - Approved - UI6-2 - Loadout screen - 1672x941.png",
+  "crop": [
+   0,
+   120,
+   670,
+   880
+  ],
+  "ground": [
+   30,
+   130,
+   100,
+   160
+  ]
+ }
+}

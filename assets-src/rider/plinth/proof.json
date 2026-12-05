@@ -1,0 +1,47 @@
+{
+ "file": "../proof/Dusk Knight - Knight on the plinth of the Loadout, the halt cut from the keys, his two sides in the four windows beside the approved UI6-2 - 2640x2567.jpg",
+ "bytes": 1355257,
+ "sha256": "9925d9bba0bc0d37db2dd0629568fa72d8047d6f6dc41d6a84eea518eeb9c594",
+ "picture": "8a1aa757bf44ec9e3c28e0a5ebaccc5a68bfefeba194770e423e4eb55330dfea",
+ "ground": [
+  22,
+  18,
+  16
+ ],
+ "windows": {
+  "computer": {
+   "pxThatDiffer": 89266,
+   "scale": 0.8742393509127789,
+   "cellPx": [
+    684,
+    574
+   ]
+  },
+  "ipad": {
+   "pxThatDiffer": 116697,
+   "scale": 1,
+   "cellPx": [
+    848,
+    713
+   ],
+   "uncapped": 1.101419878296146,
+   "pxThatDifferUncapped": 124083
+  },
+  "upright_phone": {
+   "pxThatDiffer": 67650,
+   "scale": 0.7606490872210954,
+   "cellPx": [
+    604,
+    506
+   ]
+  },
+  "sideways_phone": {
+   "pxThatDiffer": 73945,
+   "scale": 0.7941176470588235,
+   "cellPx": [
+    628,
+    527
+   ]
+  }
+ }
+}
