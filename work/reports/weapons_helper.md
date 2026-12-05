@@ -2,7 +2,7 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## HELPER ROWS 7 rev a: the five rows of BUILD-53 point 7 on the real loop (7a to 7e), for T45 (Dec 4, 2026, 11:55 PM MT)
+## HELPER ROWS 7 rev a: the five rows of BUILD-53 point 7 on the real loop (7a to 7e), for T45 (Dec 4, 2026, 11:54 PM MT)
 
 Asked by the weapons' builder's mail of 9:32 PM MT, by the lead's order (work/manager/BUILD-53.md l.38 to l.43);
 the lead's mail of 10:14 PM MT: "the weapons builders rows of BUILD-53 point 7, T45". Tests alone: NO LINE OF
