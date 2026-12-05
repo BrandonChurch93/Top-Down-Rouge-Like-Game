@@ -172,6 +172,29 @@ describe('the chest\'s edge marker shows a chest on the composed plate, dimmer t
     });
   }
 
+  // AT A CORNER (the lead's word of Dec 5, 2026, 12:32 PM MT: "which way the plate turns at a corner and that the
+  // test holds it"): a chest beyond a corner has ONE marker, pinned on one of the corner's two sides (the side
+  // l.405's pin lands on), and its plate points off that very side, never along the border and never inward.
+  for (const window of WINDOWS) for (const [across, down] of [['left', 'top'], ['right', 'top'], ['left', 'bottom'], ['right', 'bottom']] as [Side, Side][]) {
+    it(`${window}, a chest beyond the ${down} ${across} corner: one marker on one of the corner's two sides, its plate pointing off the side it is pinned on`, () => {
+      const { state, lay, forms, made, row } = ride(window);
+      const v = state.view;
+      state.field.chests.push({ id: state.field.chests.length, pos: { x: BEYOND[across](v).x, y: BEYOND[down](v).y }, source: 'elite', baseGold: NONE, opened: false, touched: false });
+      const markers = guideMarkers(forms, state, lay, row, [], has);
+      expect(markers.length).toBe(1);
+      const side = ([across, down] as Side[]).find((s) => markers[0]!.name === `${CHEST_MARKER}, ${s}`);
+      expect(side, markers[0]!.name).toBeDefined();
+      const plates = boxes(made(markers, has), PLATE);
+      expect(plates.length).toBe(1);
+      const turn = ((plates[0] as { turn?: number }).turn ?? 0) * (Math.PI / HALF_TURN);
+      const points = { x: OFF.right.x * cos(turn) - OFF.right.y * sin(turn), y: OFF.right.x * sin(turn) + OFF.right.y * cos(turn) };
+      expect(points.x).toBeCloseTo(OFF[side!].x);
+      expect(points.y).toBeCloseTo(OFF[side!].y);
+      // The one line that says which side it was, for the report.
+      console.log(`CORNER ${window} ${down} ${across}: pinned on ${side}, turn ${(plates[0] as { turn?: number }).turn ?? 0}`);
+    });
+  }
+
   it('where the kit holds no piece of a chest the marker is laid as before the piece: its picture named, nothing thrown', () => {
     const { state, lay, forms, made, row } = ride(WINDOWS[0]!);
     state.field.chests.push({ id: state.field.chests.length, pos: BEYOND.right(state.view), source: 'elite', baseGold: NONE, opened: false, touched: false });
