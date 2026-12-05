@@ -2,6 +2,62 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## A CORRECTION to ELITES 35 and 36, and THE PATCH WORD, not a hand-in (Dec 5, 2026, 11:47 AM MT), branch agent/elites-patch, code rev ff3d30ae78933fe7007a1d919a2a0aeb074ea805
+
+THE CORRECTION (mailed to the lead 11:39 AM MT; his answer 11:40 AM: the ruling stands, the bar is every hash a test
+holds). ELITES 35's block below says of the nine stored rides "so every later hash and the end hash move". That was
+an inference, not a measure, and it is WRONG. The replay prints the first checkpoint that differs and no more.
+MEASURED: for all nine the played END hash and the played end (route, tick, gold, level, kills) are EQUAL to the
+recorded ones, on 6eabccef (the replay's record of 11:07 to 11:16 AM, read again) and on ff3d30ae (replay 11:29 to
+11:37 AM, alone). What differs is checkpoints in the middle. THE COUNT, MEASURED on ff3d30ae, alone, 11:38 to
+11:46 AM MT (a script of mine over tools/lib/replay-run.mjs, playFile; not in the tree), 52 of 1,029 in all:
+- replays/la1-1-all-seed-0: 1 of 129 (24)
+- replays/la1-1-none-seed-0: 5 of 119 (27, 28, 29, 43, 62)
+- replays/la1-1-none-seed-3: 1 of 45 (18)
+- judged/la1-1-none-seed-20261202-ipad: 3 of 118 (39, 43, 71)
+- judged/la1-1-none-seed-20261202-phone-sideways: 11 of 115 (21, 27, 31, 35, 36, 39, 44, 59, 60, 73, 93)
+- judged/la1-1-none-seed-20261202-phone-upright: 12 of 120 (23, 42, 43, 46, 66, 79, 80, 83, 84, 91, 92, 93)
+- judged/la1-1-none-seed-20261202-wide: 5 of 114 (20, 75, 78, 89, 90)
+- judged/la1-1-none-seed-20261203-phone-upright: 8 of 125 (24, 25, 32, 34, 35, 44, 45, 46)
+- judged/la1-1-none-seed-20261203-wide: 6 of 124 (24, 25, 42, 44, 45, 69)
+Each first one is the one ELITES 35 named. The count was taken on ff3d30ae alone; on 6eabccef only the first of each
+and the equal ends are measured. READ, not measured: an elite's aura is a neutral hazard on the list while he
+strikes (36121b72); a hazard is state, so a checkpoint taken while one lies differs, and no rule reads it, so the
+ride comes back to the recorded hashes. The three red files of whole run 44 stay red: each asks every checkpoint.
+
+THE PATCH WORD (the lead's ruling of 7:52 AM MT; the contract's agent/contract-t48 461e781b, handed in 11:10 AM):
+- ec9e887f: merge of 461e781b into agent/elites-patch (a child of ELITES 36 43177d56; 43177d56 itself is not moved).
+- 6ae64554 red: three files alone (patches, bile-belly-troll, field-cleared): 6 failed, 33
+  passed.
+- ff3d30ae rule: the Troll Bile Pools (layPools), the Briar Snag and the Hex-Cross Root Glyph write
+  Hazard.mark = { kind 'patch', a copy of the hazard's own circle, from the tick its tell begins }. The three
+  files: 39 passed. On the real loop too (field-cleared: the Troll's pool and the Wolf's snag, the snag laid by the
+  module's own follow-up).
+- PICK, marked at layPools and in the test (ENEMIES-elites.md l.177, "each legal pool locks a ... Landing ring",
+  "Graze once per rider overlap"; the contract's "the patches of one cast share Hazard.group"): the pools of one
+  wake name NO group. Hazard.group is the word of one shared hit (H2) and the rider keeps a staying hazard's
+  overlap by it (src/sim/rider/words.ts), so under one number a rider who walks from one pool of a wake into the
+  next is grazed once for the two. To undo: one number a wake. PICKS: 82 (play.ts 57, cards.ts 24, reads.ts 1).
+- No rule of src/sim reads a mark's kind 'patch' (READ: rg of `.mark` in src/sim). The word is state.
+MEASURED on ff3d30ae: tsc 0; quick list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0,
+engine-math, no-clock): 199 files, 4,183 passed, 1 skipped, 0 failed, 140.37 s. The nine stored rides: the played
+end hash of each equal to that on 6eabccef (and to the recorded). By reading: the three patches are LA2's and
+LA3's cards and every stored ride is LA1.1.
+NOT RUN on ff3d30ae: whole npm test, npm run build. It is not a hand-in.
+
+THE TROLL'S POOL CASE of field-cleared.test.ts, TRACED (the lead's yes of 11:24 AM), not changed. It does not lean
+on a denied way out. MEASURED by a probe that is not in the file (each ask of the way out, its tick, its shape, its
+answer), the ride with the level's regulars and alone, under main's way-out.ts and under ce278665's:
+- main's: at tick 269 the Troll's stop (on the standing knight, the Troll's circle over him) asks a pool and is
+  DENIED; the next spot of the wake (1.85, -0.41) is asked on the same tick, answered a way, and is the pool that is
+  live at 314. With the regulars 19 asks of other bodies' cards (sectors) are denied from 272 to 314, and two of his own next card at 313 and 314.
+- ce278665's: at 269 the stop's pool is answered a way and is laid ON the knight (-0.20, 0.05); it is the pool that
+  is live at 314. No denial stands before it. The denials at 313 and 314 are the Troll's own next card (a circle
+  round his feet, on the knight) and one sector of a regular.
+So a pool is live at the same tick under both, a different pool: with the denial the wake's next spot, without it
+the stop. THE CASE WOULD TURN RED under a later rule of the way out only if it denied EVERY spot of the wake on
+tick 269 (the stop and each trail spot), for then no pool is laid before he leaves.
+
 ## ELITES 36, the child for T49 (Dec 5, 2026, 11:23 AM MT), branch agent/elites, code rev 64bbec02a51c8f931aac3ff090f25b9848e94f77
 
 Over ELITES 35 (6f97944e), a test alone: no file of src moved, so no whole run was made and whole run 44 on 6eabccef
