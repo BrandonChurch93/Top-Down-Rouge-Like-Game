@@ -43,11 +43,11 @@
 //   clear   : every part of him in the HUD-clear rectangle;
 //   astride : the rest (a part of him in clear view, a part beyond a side or under the block).
 // Held: a marker at every step of `beyond` and `under`, inside the HUD-safe rectangle; none at any step of
-// `clear`. The order's letter asks one at every step of `astride` too; the marker's ruling R118 (the lead's of
-// Dec 4, 2026, 2:47 PM MT, src/ui/edge-marker.ts bossMarker: "the marker is laid only while NO part of the
-// body's picture box lies inside that same HUD-safe rectangle") lays none while a part of him is inside the
-// HUD-safe rectangle. That clause is written as the letter has it and marked WANTED, NOT SO TODAY (it.fails),
-// with the count printed: reported, not bent.
+// `clear`; and `astride` as the marker's ruling R118 has it (the lead's of Dec 4, 2026, 2:47 PM MT,
+// src/ui/edge-marker.ts bossMarker: "the marker is laid only while NO part of the body's picture box lies
+// inside that same HUD-safe rectangle"): a marker where no part of him is inside the HUD-safe rectangle, none
+// where a part is. The order's letter ("any part") asked one at every step of `astride`; the lead ruled on
+// Dec 5, 2026, 4:14 AM MT that R118 stands: "a lord with a part of him in clear view needs no marker".
 //
 // No number of the game is typed. The figures of LORD 39's mail stand once, as the mail wrote them (MAILED),
 // and are compared with what the functions and the state give.
@@ -436,15 +436,7 @@ for (const name of WINDOWS) {
         expect([...t.sides]).toEqual(['top']);
       });
 
-      // WANTED BY THE LETTER OF THE ORDER OF 2:40 AM MT ("any part of the lord's body ... outside the window or
-      // under the top block"), NOT SO TODAY: R118 lays no marker while a part of his picture is inside the
-      // HUD-safe rectangle. Green here means the letter does not hold; the day it holds this turns red and the
-      // `fails` is taken off.
-      it.fails('clause (2), astride, WANTED BY THE ORDER\'S LETTER, NOT SO TODAY (R118): at every step where a part of him is in clear view and a part beyond a side or under the block, his marker is laid', () => {
-        const t = rode().bands.astride;
-        expect(t.drawn).toBe(t.steps);
-      });
-
+      // The order's letter of 2:40 AM MT asked a marker for "any part" of him out of clear view; R118 lays none while a part of him is inside the HUD-safe rectangle, and stands (the lead, Dec 5, 2026, 4:14 AM MT).
       it('clause (2), astride, as R118 has it: a marker at every such step where no part of him is inside the HUD-safe rectangle, and at none where a part is', () => {
         const r = rode();
         expect({ drawn: r.astrideOutOfSafe.drawn, safe: r.astrideOutOfSafe.safe }).toEqual({ drawn: r.astrideOutOfSafe.steps, safe: r.astrideOutOfSafe.steps });

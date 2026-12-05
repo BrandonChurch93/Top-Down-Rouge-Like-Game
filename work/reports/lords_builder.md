@@ -3,6 +3,27 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 42, THE LETTER'S CLAUSE LEAVES THE FILE. Tests alone (no src). Branch agent/lords-ride, on LORD 41 98668e5b (holds main 739c642a)
+
+Written 4:27 AM MT, Dec 5 (clock read). THE RULING (the lead, Dec 5, 4:14 AM MT): "R118 STANDS as built. The letter of
+my order (any part) was loose and mine: a lord with a part of him in clear view needs no marker ... the
+it.fails clauses that hold my letter LEAVE the file in your next sha ... one comment line names the letter and
+R118's rule. Tests alone, the file's own run is enough for it." Also ruled: the switch LORD_RIDE=all stands, the
+four whole rides are run by me alone before each landing and their line mailed; my three picks stand.
+
+WHAT MOVED: tests/sim/boss/lords/lord-ride-by-play.test.ts alone. The `it.fails` clause is gone (one in each
+ride's block); one comment line in its place names the letter and R118; the file's head says the same. The
+green clause of R118 (astride: a marker where no part of him is inside the HUD-safe rectangle, none where a
+part is) stays, unmoved. No other expect moved.
+
+RUNS (MEASURED), the file alone, nothing else running:
+- without the switch: 41 tests, 30 passed, 11 skipped, 0 failed; vitest 6.42 s.
+- LORD_RIDE=all: 77 tests, 63 passed, 14 skipped, 0 failed; vitest 698.13 s, wall 11 min 40 s. The four rides
+  ended `clear` at the same steps as LORD 41's (wide 79369, ipad 85209, phoneUpright 88636, phoneSideways 122833).
+- tsc --noEmit: exit 0.
+NOT RUN: the whole `npm test`, the quick list and the build, on this sha (the lead's word: the file's own run
+is enough); LORD 41's whole run stands for everything but this file. Main fetched: 739c642a, unmoved.
+
 ## LORD 41, THE TEST THAT HOLDS THE RIDE BY PLAY. Tests alone (no src). Branch agent/lords-ride, on LORD 40 8aeced74 (holds main 739c642a)
 
 Written 4:12 AM MT, Dec 5 (clock read). THE ORDER (the lead, Dec 5, 2:40 AM MT): "THE TEST THAT HOLDS THE RIDE BY
