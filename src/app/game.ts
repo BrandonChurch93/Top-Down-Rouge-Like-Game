@@ -22,6 +22,7 @@ import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { PLATE_FORM, plateView } from '../ui/land-refused';
+import { ringAt } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
 import { committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import { iconWidth } from '../ui/beside';
@@ -55,7 +56,8 @@ import { createLevelScene } from './scene';
 import { watchPageHidden } from './save/index';
 import type { Saved, Saves } from './save/index';
 import { choicesOf } from './store';
-import { cuedOf, failedPacks, WorldBoot } from './world';
+import { ridePictures } from './ride-list';
+import { cuedOf, failedPacks, timeOf, WorldBoot } from './world';
 import type { NamesCued, TakesFlashing, TakesGuideArrows, TakesQuality, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
@@ -69,6 +71,11 @@ export interface AppGame extends Game {
   openLive(id: string, moment?: string): void;
   /** What the door to the painted world did (src/app/world.ts): the level entered, whether its pictures stand, the quality told, the faults. */
   world(): WorldReport;
+  /**
+   * The single pictures a screen asked for inside a ride that the kit neither held nor had on its way
+   * (src/ui/paint.ts `Kit.late`): none where the ride's list (src/app/ride-list.ts) was true. For the page's check.
+   */
+  lateAsks(): string[];
   /**
    * The screen moment whose composition stands on the canvas, as "id/moment"; null before the first. It is the
    * screen before while the screen that stands waits to be laid: for its layout, or, after a ride, for the menus'
@@ -190,7 +197,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const keys = new KeySteer();
   const pad = new PadReader();
   const stick = new TouchStick(1);
-  const ring = { color: parsePaint(styles.focus_ring.gold)!.color, width: styles.focus_ring.gold_w };
+  const ringColor = parsePaint(styles.focus_ring.gold)!.color;
   let stage: Stage | null = null;
   let composed: Composed | null = null;
   /** True while the screen showing waits for its layout: the controls laid are the screen before's. */
@@ -225,6 +232,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const pace = framePace();
   let raf = 0;
   const pending = new Set<Promise<unknown>>();
+  /** The single pictures of the ride on hand (src/app/ride-list.ts), made where it begins: the pool is fixed at Ride. */
+  let rideList: string[] | null = null;
 
   // Reduce motion is one value set in two places (the lead's word of Dec 2, 9:10 PM MT): the rules hold it
   // (RunStart.options and the input `options`, src/app/core.ts), and the scene is told here, at the start of a
@@ -250,7 +259,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   core.onRun = () => {
     scene.reset(); calmTold = null; tellCalm();
     // The land of the level that begins: asked for now, waited for before the scene shows (paint) and, by the clock, before the rules step (loop).
-    world.holds(kit, 'run');
+    // The kit is told the ride with its list of single pictures (src/app/ride-list.ts; the lead's ruling of Dec
+    // 4, 2026, 6:25 PM MT): they are waited for with the land, so no hand, chest or slot fetches one in the ride.
+    rideList = ridePictures(core.state()!);
+    const listed = world.holds(kit, 'run', rideList);
+    if (listed !== null) { pending.add(listed); void listed.finally(() => pending.delete(listed)); }
     const entered = world.begin(core.state()!.meta.start.level);
     pending.add(entered);
     void entered.finally(() => pending.delete(entered));
@@ -282,11 +295,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // secondary assets load", kit/02-SUBJECT.md l.98 a control's "loading" state): the look is the one this page
     // has for a screen whose layout has not come, below: the picture of the screen before stays, and nothing of
     // it can be pressed. No new form is drawn.
-    if (core.state() === null) {
-      const coming = world.holds(kit, 'menus');
-      if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
-      if (world.holding()) { stale = true; return; }
-    }
+    // A ride is on hand: a screen of the time over it (the register's own list: Defeat, Victory, the screens
+    // behind a pause) is laid only when the pictures of that time have come, the same way (the lead's order of
+    // Dec 4, 2026, 12:57 PM MT: such a screen "asks the loader for its pictures and shows its first frame only
+    // when they are there"); back on a screen of the ride the kit is told the ride again, with its list, and
+    // nothing is waited for (the ride's pictures never went).
+    const riding = core.state();
+    if (riding === null) rideList = null;
+    const time = timeOf(kit.register, riding !== null, core.screen().id);
+    const coming = time === 'run' ? world.holds(kit, time, rideList ?? (rideList = ridePictures(riding!))) : world.holds(kit, time);
+    if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
+    if (world.holding()) { stale = true; return; }
     // The land of a level pressed is asked for (R119): the picture that stands stays and nothing of it can be
     // pressed, the look this page has for a screen that has not come (the PICK above).
     if (core.asking()) { stale = true; return; }
@@ -334,7 +353,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (held === null) owed = true;
       return held;
     };
-    let laid = plated ? plateView(whole) : bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
+    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
     if (owed) { stale = true; return; }
     // A binder that measures its own words asked for the widths' table before it had come (src/ui/own-words.ts,
     // G3's seam): the screen is not laid until it has, as with a sibling's file, and is laid again then.
@@ -433,6 +452,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const shown = state !== null && !world.entering();
     scene.root.visible = shown;
     if (shown) scene.draw(state, alpha);
+    // The screen that stands is told to the keys' focus whichever device leads (the way back from the view of a land that did not load).
+    focus.sees(core.screen());
     const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), controlsNow());
     let on = id === null ? undefined : composed!.controls.find((c) => c.id === id && c.enabled);
     // The keys' and the pad's focus on a control its list does not show whole: the list is moved to it, once as
@@ -447,7 +468,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         on = composed!.controls.find((c) => c.id === id && c.enabled);
       }
     }
-    painter.show(composed, on?.drawn ?? null, ring, on?.over);
+    // The ring stands the style's offset off the control's edge, in the window's units (src/app/focus-ring.ts).
+    const ring = on === undefined ? null : ringAt(on.drawn, core.layout().pxPerUnit);
+    painter.show(composed, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
     stage.renderer.render(root);
   }
 
@@ -599,7 +622,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const bar = list !== null && e.pointerType === 'mouse' && onBar(list, p);
     const hit = bar ? null : controlAt(p);
     // Where along the control the press landed, none to all: a slider is set there ("tap its groove", GAME-PLAN-settings.md l.297).
-    if (hit !== null) { core.act(hit.id, hit.drawn.width > 0 ? (p.x - hit.drawn.x) / hit.drawn.width : undefined); e.preventDefault(); return; }
+    if (hit !== null) { focus.press(core.screen(), hit.id); core.act(hit.id, hit.drawn.width > 0 ? (p.x - hit.drawn.x) / hit.drawn.width : undefined); e.preventDefault(); return; }
     if (list !== null) {
       if (bar && list.thumb !== undefined && (p.y < list.thumb.y || p.y >= list.thumb.y + list.thumb.height)) scrollTo(list, barTo(list, p.y));
       drag = { pointer: e.pointerId, name: list.name, x: p.x, y: p.y, bar };
@@ -802,6 +825,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     seedNextRun(seed) { core.seedNextRun(seed); },
     playback(on) { core.setPlayback(on); },
     world: () => world.report(),
+    lateAsks: () => [...(kit.late?.() ?? [])],
     laid: () => (composed === null ? null : scrollOf),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),

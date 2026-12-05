@@ -35,6 +35,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
+import { ridePictures } from '../../src/app/ride-list';
 import { noWorld, WorldBoot, type TakesHold } from '../../src/app/world';
 import type { Item } from '../../src/ui/compose';
 import { ITEM_IDS, ITEMS_AT, itemAddress } from '../../src/ui/item-art';
@@ -53,7 +54,7 @@ const RUN = 'run' satisfies Hold;
  * is moved with it by the app's builder: my yes to that edit is given here (the screens' third helper, Dec 4,
  * 2026), and to no other line of this file.
  */
-const told = (world: WorldBoot, kit: TakesHold, _core: Core): void => { world.holds(kit, RUN); };
+const told = (world: WorldBoot, kit: TakesHold, core: Core): void => { world.holds(kit, RUN, ridePictures(core.state()!)); };
 
 /** The window played: the iPad's, whose played line the packs' order speaks of; `DK_RIDE_LIST_WINDOWS=all` plays the four. */
 const PLAYED = 'ipad';
