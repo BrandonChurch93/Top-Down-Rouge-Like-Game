@@ -42,6 +42,7 @@ import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './ro
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
 import { muzzleAt } from '../../world/rider/index';
+import { MOUNT_BAR_ID, mountBar, mountBarWay } from './mount-bar';
 import { bodyTopL } from '../../world/bodies/top';
 import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarLift, healthBarTop } from './standin-style';
 
@@ -508,6 +509,13 @@ export class SceneModel {
    * they were before the stack, each at its own place whatever stands there.
    */
   numbersUnstacked = false;
+  /**
+   * The health bar under the mount, for the SHEET'S page alone (mount-bar.ts; the lead's ruling of Dec 5,
+   * 2026, 3:17 PM MT: "A SHEET FIRST, nothing wired"): `under` lists it before every enemy's body, `over`
+   * after every enemy's body and health mark and before the knight's own item. Null, the game: none is
+   * listed and the setting is read by no one. A word of neither throws at the picture.
+   */
+  mountBarDev: string | null = null;
   /** How many numbers the stack's cap let go since reset() (stackNumbers; the ruling's (b) and (d)). */
   numbersLetGo = 0;
   /** The numbers born in the tick being taken, in the order of their hits (number; emptied by stackNumbers). */
@@ -1472,6 +1480,15 @@ export class SceneModel {
     fx.overLook = look;
     fx.overForm = form;
     fx.overR = radius;
+  }
+
+  /** The sheet's stand-in of the health bar under the mount (mountBarDev; mount-bar.ts): one `health` item under the knight's shown place, gone with him when he falls. */
+  private mountBarItem(state: State, rx: number, ry: number): void {
+    const rider = state.rider;
+    const bar = rider.hp > 0 ? mountBar() : null;
+    if (!bar) return;
+    const it = this.item('health', MOUNT_BAR_ID, rx, ry + bar.below, bar.radius);
+    it.value = rider.maxHp > 0 ? clamp01(rider.hp / rider.maxHp) : 0;
   }
 
   /**
@@ -2543,6 +2560,7 @@ export class SceneModel {
     //
     // What each standing solid of this picture gives way to (BUILD-57, point 9; decideStanding), before the
     // first thing is laid that keeps a side of one.
+    if (this.mountBarDev !== null && mountBarWay(this.mountBarDev) === 'under') this.mountBarItem(state, rx, ry);
     this.decideStanding(a);
     const beforeSolid = this.beforeSolid;
     beforeSolid.length = 0;
@@ -2907,6 +2925,7 @@ export class SceneModel {
     // To undo: the two lines change places.
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.underKnight);
     for (const fx of this.effects) if (isTakeRing(fx)) this.effect(fx, flashNow, a, rx, ry);
+    if (this.mountBarDev !== null && mountBarWay(this.mountBarDev) === 'over') this.mountBarItem(state, rx, ry);
 
     const r = this.item('rider', 0, rx, ry, this.riderR);
     r.size2 = MOUNT_HALF_LENGTH_L;
