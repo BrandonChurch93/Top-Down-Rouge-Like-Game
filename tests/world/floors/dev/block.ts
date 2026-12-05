@@ -16,6 +16,11 @@
 //               enemy and no danger mark. The rules' state is not touched. For the eye to compare, the same
 //               copy may hold solid props of the land's own classes beside the block (`beside`), which the
 //               game's own painter draws.
+//   `marks`     ONCE, FOR THE EYE (the lead's word of Dec 5, 2026, 5:15 AM MT: "the block ONCE inside a fight's
+//               marks (a ring and a lane over it, stand-ins said)"): the same copy may hold two hazards in their
+//               tell, laid by the page and made by no rule: a lane of the Swoop's own mark word that ends at
+//               the block, and a ring band of the Call's that passes over it. Their sizes are the page's, in
+//               the block's radius; the game's own painter of the marks draws them.
 //   the painter: the working painter of block-look.ts, registered by this page for (`solid`, `barrier`) from
 //               a pack of its own under out/. Which piece a block wears is the page's switch, by the solid's id.
 // The page reads no clock. No part of the built site.
@@ -25,7 +30,7 @@ import { levels, settingNumber } from '../../../../src/data/index';
 import { kitNumber } from '../../../../src/data/views';
 import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../../src/sim/index';
 import type { CapRowName, InputBody, Sim, State } from '../../../../src/sim/index';
-import type { Bounds, Solid } from '../../../../src/sim/contract/types';
+import type { Bounds, Hazard, Solid } from '../../../../src/sim/contract/types';
 import { createLevelScene } from '../../../../src/scenes/level/index';
 import type { LevelView } from '../../../../src/scenes/level/view';
 import { levelId } from '../../../../src/sim/contract/data';
@@ -144,11 +149,11 @@ const blockDev = {
    * A STAND-IN (see the head of the file): the scene is shown a copy of the state with a round solid of the
    * class `barrier` at each place of `lay`, wearing the piece named. `false`: the run's own state again.
    */
-  blocks(lay: { x: number; y: number; show: BlockShow; beside?: 'small' | 'medium' }[] | false, shadow = true): { ids: number[]; r: number } {
+  blocks(lay: { x: number; y: number; show: BlockShow; beside?: 'small' | 'medium' }[] | false, shadow = true, marks?: { at: { x: number; y: number }; laneL: number; ringFromL: number; tellTicks: number }): { ids: number[]; r: number; marks: number } {
     const st = need().state;
     worn.by.clear();
     worn.shadow = shadow;
-    if (lay === false) { shown = null; scene.tick(st, []); return { ids: [], r: blockR() }; }
+    if (lay === false) { shown = null; scene.tick(st, []); return { ids: [], r: blockR(), marks: 0 }; }
     const own = st.field.solids ?? [];
     let next = own.reduce((m, s) => Math.max(m, s.id), 0) + 1;
     const r = blockR();
@@ -159,9 +164,20 @@ const blockDev = {
       worn.by.set(id, b.show);
       return { id, class: BARRIER, shape: { kind: 'circle', x: b.x, y: b.y, r } } as Solid;
     });
-    shown = { ...st, field: { ...st.field, solids: [...own, ...more] }, enemies: [], hazards: [] } as State;
+    // `marks`, a stand-in (see the head of the file): a lane that ends at the place and a ring band over it, half told.
+    const hazards: Hazard[] = [];
+    if (marks !== undefined) {
+      const tick = st.clock.tick;
+      const told = { ownerId: -1, owner: 'boss' as const, class: 'Heavy' as const, phase: 'tell' as const, liveAt: tick + marks.tellTicks, endAt: tick + marks.tellTicks + 1, once: false, own: {} };
+      const lane = { kind: 'box' as const, x: marks.at.x - marks.laneL / 2, y: marks.at.y, hx: marks.laneL / 2, hy: 0, w: r };
+      const ring = { kind: 'ring' as const, x: marks.at.x, y: marks.at.y + marks.ringFromL, rInner: marks.ringFromL - r, rOuter: marks.ringFromL + r };
+      let hid = st.hazards.reduce((m, h) => Math.max(m, h.id), 0) + 1;
+      hazards.push({ ...told, id: hid++, attack: 'Swoop', shape: lane, mark: { kind: 'stampede', shape: lane, from: tick - marks.tellTicks } });
+      hazards.push({ ...told, id: hid++, attack: 'Call', shape: ring, mark: { kind: 'ring', shape: ring, from: tick - marks.tellTicks } });
+    }
+    shown = { ...st, field: { ...st.field, solids: [...own, ...more] }, enemies: [], hazards } as State;
     scene.tick(shown, []);
-    return { ids: [...worn.by.keys()], r };
+    return { ids: [...worn.by.keys()], r, marks: hazards.length };
   },
   /** The view the next picture is drawn in. Read only. */
   viewNow(): { x: number; y: number; w: number; h: number; zoom: number; pxPerL: number } {
