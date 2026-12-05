@@ -65,7 +65,6 @@ export function newWords(list: readonly Made[], index: number): string[];
 export function lineOf(list: readonly Made[], index: number): string;
 export function smallOf(win: { width: number; height: number }, side: number): { width: number; height: number };
 export const SMALL_SIDE: number;
-export function scaleOf(win: { width: number; height: number }, small: { width: number; height: number }, pxPerPt: number): number;
 export function leastOf(win: { width: number; height: number }, side: number, named: (copy: { width: number; height: number }) => boolean | Promise<boolean>): Promise<{ width: number; height: number } | null>;
 export const FILE: string;
 export const WORDS: string;

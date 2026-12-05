@@ -328,12 +328,23 @@ export function smallOf(win, side) {
 export const SMALL_SIDE = 240;
 
 /**
- * The small copy's pixels of a point: the window's own (`pxPerPt`), made smaller as its sides are, so the copy
- * is the same window IN POINTS and the window rule gives it the window's own family (LR515: the iPad's family
- * is given only from a scale up; a copy told at one pixel a point was a small window of points, and of another
- * family: found Dec 5, 2026, 11:43 AM MT, `--window=ipad` rode nothing).
+ * The smallest copy of a window, in its shape, that the rule names the window's own family (the lead's order of
+ * Dec 5, 2026, 2:04 PM MT: "a small copy sized by the rule itself ... no number typed in the check"). `named`
+ * is the rule's own answer for a copy, asked of the page at one pixel a point as a player's window is; it may
+ * answer later. From `side` up, never larger than the window; null where the rule does not name the window
+ * itself. The rule gives a family from a size up (LR515, `ipad_from`), so the least is found by halving: the
+ * rule is asked a handful of times.
  */
-export function scaleOf(win, small, pxPerPt) {
+export async function leastOf(win, side, named) {
   const long = Math.max(win.width, win.height);
-  return (pxPerPt * Math.max(small.width, small.height)) / long;
+  let under = Math.min(side, long);
+  if (await named(smallOf(win, under))) return smallOf(win, under);
+  if (under === long || !(await named(smallOf(win, long)))) return null;
+  let at = long;
+  while (at - under > 1) {
+    const mid = Math.floor((under + at) / 2);
+    if (await named(smallOf(win, mid))) at = mid;
+    else under = mid;
+  }
+  return smallOf(win, at);
 }
