@@ -87,9 +87,156 @@ REST = ("The figures, left to right:\n" + FIRST + "\n"
         "hand rests on the front of the crossbow with its gloved thumb laid across the row of five bolt heads, "
         "testing their points; the hooded head is bent down a little to look at them.")
 
+SCALE = ("One scale: his hood, his head, his hands and his boots are exactly the same size in every figure as in "
+         "figure 1; he is never drawn larger or smaller from figure to figure.")
+
+# Take 2 of the rest (Dec 5, 2026): take 1 stood him 6 to 9 percent taller than figure 1 and drew the lowered bow
+# end-on, slimmer than the approved one. Asked more: no taller than figure 1, the bow lowered but seen from its side.
+REST_2 = ("The figures, left to right:\n" + FIRST + "\n"
+          "Figures 2 to 4 are his resting stance between attacks. In all three he keeps the same build and the same "
+          "height as figure 1: his knees stay a little bent and his shoulders a little hunched, his feet apart, and "
+          "the top of his hood is at exactly the same height as the top of figure 1's hood, never higher. In all "
+          "three the crossbow is held LOW in both hands, lowered to the height of his belt and tilted so that the "
+          "bolt heads point forward and a little down toward the ground to the right. Lowered, the crossbow is still "
+          "seen from the same side as in image 1 and at exactly the same size: its whole broad flat wooden stock, its "
+          "curved bow limb across the front and its row of five separate bolt heads are all plainly seen, as large "
+          "as in figure 1; it is NOT turned end-on toward the viewer and it does not shrink. The crank handle sticks "
+          "out behind his rear elbow as in figure 1. He is not aiming.\n"
+          "2. Rest one: standing with the feet apart, the crossbow low across his waist in both hands, the hooded "
+          "head lifted and turned to watch to the right, eyes narrowed over the mask.\n"
+          "3. Rest two: a half step sideways: the same low crossbow in both hands, the weight on the rear leg, the "
+          "front boot lifted a little off the ground and swung toward the viewer in a small careful side step, the "
+          "cloak's hem swaying with it.\n"
+          "4. Rest three: the feet apart again; the rear hand alone holds the low crossbow by its stock, and the "
+          "front hand rests on top of the front of the crossbow with its gloved thumb laid across the row of five "
+          "bolt heads, testing their points; the hooded head is bent down a little to look at them.")
+
+ENTRY = ("The figures, left to right:\n" + FIRST + "\n"
+         "Figures 2 to 5 are the four keys of his arrival, in order: he vaults in from the left, lands, rises and "
+         "readies the crossbow.\n"
+         "2. The vault: he is in the air, in mid-leap toward the right, both boots clear off the ground line by the "
+         "height of his own shin, the knees tucked up under him, the body leaning forward; the crossbow is hugged "
+         "against his chest in both arms; the ragged green and gold cloak flares up and out behind him to the left "
+         "like a spread wing.\n"
+         "3. The landing: he has landed in a deep crouch, both boots flat on the ground line, the knees bent so far "
+         "that his hips are level with his knees, the back rounded, the hooded head down; the crossbow is held "
+         "close across his thighs; the cloak is still settling, its hem lifted a little behind him.\n"
+         "4. He stands and swings the crossbow up: rising out of the crouch, the legs half straightened in a wide "
+         "stance, both arms swinging the crossbow up from his waist toward his shoulder, so that it points forward "
+         "and upward to the right at a slant; the head lifting to look to the right.\n"
+         "5. A quick turn of the crank: the braced wide stance of figure 1, the crossbow levelled and pointing to "
+         "the right in his front hand, while his rear hand has taken hold of the round wooden grip of the crank "
+         "handle and is turning it: the crank handle now points straight up from the back end of the stock instead "
+         "of back.")
+
+FLINCH = ("The figures, left to right:\n" + FIRST + "\n"
+          "Figures 2 to 4 are the three keys of his flinch as a blow from the right strikes him. His boots stay "
+          "where they are in all three, in the wide stance of figure 1.\n"
+          "2. The hood jerks back: his head and the green hood are snapped back and up, away from the right, the "
+          "chin lifted, the shoulders thrown back, the back arched a little; the crossbow is still held up in both "
+          "hands but jolted, its front end knocked upward so that the bolt heads point up to the right at a slant.\n"
+          "3. The crossbow dips: he doubles forward over it, the shoulders hunched, the hooded head ducked down and "
+          "forward; the crossbow has dropped to the height of his thighs and its front end sags, the bolt heads "
+          "pointing down toward the ground to the right; the knees buckle a little.\n"
+          "4. He steadies: nearly the pose of figure 1 again, but not yet fully raised: the crossbow is brought "
+          "back up level at the height of his belly, a little lower than in figure 1, the head up again and "
+          "watching to the right, the knees bent and braced.")
+
+GEAR_DEATH = ("The gear: the crossbow is exactly the crossbow of image 1 and exactly its size, "
+              f"{BOW}; it never grows or shrinks; there is only one crossbow. In figures 2, 3 and 4 it is no longer in "
+              "his hands. The hood stays up and the mask stays over his nose and mouth in every figure; the quiver "
+              "stays on his hip; the cloak, the bracers, the gloves, the belt, the trousers and the fur-topped boots "
+              "do not change. No blood, no wound, no pool, no cut-off limb. Nothing carries a mark, a sign or a letter.")
+
+DEATH = ("The figures, left to right:\n" + FIRST + "\n"
+         "Figures 2 to 4 are the three keys of his death, in order. They are drawn with more empty space between "
+         "them than usual, because the last one lies down.\n"
+         "2. The crossbow drops from his hands: he still stands, knees giving way, the body swaying backward, both "
+         "gloved hands open and empty in front of his chest, the fingers spread; the crossbow has just left them "
+         "and is falling: it hangs in the air in front of his knees, tipped nose-down, clear of his hands, close "
+         "in front of him.\n"
+         "3. He clutches his chest and sinks to his knees: he kneels on both knees on the ground line, the body "
+         "sagging forward, one gloved hand pressed to the middle of his chest, the other arm hanging limp, the "
+         "hooded head bowed; the crossbow lies flat on the ground line just in front of his knees, to the right, "
+         "touching them.\n"
+         "4. He has fallen on his side: he lies still on the ground line on his side, stretched out along it, his "
+         "hooded head toward the right and his boots toward the left, his back toward the viewer's upper side and "
+         "the green and gold cloak spread over him and around him like a blanket; one arm lies out in front of "
+         "him; the crossbow lies flat on the ground line beside his chest, touching his arm. The lying figure is "
+         "as long from hood to boots as figure 1 is tall.")
+
+OPEN = ("The figures, left to right:\n" + FIRST + "\n"
+        "Figures 2 and 3 are his reload: he is down on one knee, cranking the crossbow hard. In both, he kneels on "
+        "the knee of the viewer's side, that knee and the toe of that boot on the ground line, the other leg bent "
+        "in front of him with its boot flat on the ground line; the crossbow stands upright on the ground line in "
+        "front of him, to the right, on its front end: the curved bow limb and the five bolt heads are at the "
+        "bottom, resting on the ground, the flat stock rises straight up, and the crank handle is at the top, at "
+        "the height of his chest; his front hand steadies the top of the stock and his rear hand grips the round "
+        "wooden grip of the crank handle. His body is bent forward over the work, the hooded head down, watching "
+        "the crank. The kneeling figure is about two thirds as tall as figure 1.\n"
+        "2. The crank at the top of its turn: the crank handle points up and away from him, his rear arm stretched "
+        "out to it, the shoulders lifted.\n"
+        "3. The crank at the bottom of its turn: the crank handle points down and toward him, his rear arm pulled "
+        "in with the elbow bent sharply behind him, the shoulders dropped and the back rounded lower.")
+
+# THE BOW APART (the lead's ruling of Dec 5, 2026, 4:02 AM MT; the card l.50: "Painted apart: the crossbow (aims on
+# its own pivot at the shoulder)"): two layers of a paper doll. The body without the bow and without arms; the
+# crossbow with the two arms that hold it, alone. Figure 1 of each sheet is the scale figure, as on every sheet.
+def layers(count):
+    return (f"Draw one wide landscape sprite sheet (16:9) holding exactly {count} separate pictures in a single "
+            "horizontal row, with wide clear empty space between them so that they do not touch or overlap and nothing "
+            "is cut off by the picture's edge. Everything is drawn at the same scale and in the same hand-painted "
+            "style, with the same dark outline round every separate piece, the same colours and the same soft "
+            "top-left light as image 1, facing right in the same three-quarter side view as image 1. Fully "
+            "transparent background. No ground, no floor, no cast shadow, no dust, no motion lines, no glow, no "
+            "sparks, no flying bolts, no blood, no text, no letters, no numbers, no labels, no arrows, no frames, no "
+            "borders, no extra characters.")
+
+
+WHY = ("These pictures are the layers of a paper-doll game sprite: in the game the crossbow, with the arms that hold "
+       "it, is laid over the body as its own layer and turns about his shoulder to aim. So the body is painted once "
+       "without the crossbow and without his arms, and the crossbow with his arms is painted once alone.")
+
+BODY = ("The pictures, left to right:\n" + FIRST + "\n"
+        "2. THE BODY LAYER: the same man as figure 1, at exactly the same size, in exactly the same braced wide "
+        "stance, the same boots in the same places, the same hood and mask with the head turned the same way, the "
+        "same ragged green and gold cloak, belt, quiver, trousers and boots, BUT WITHOUT THE CROSSBOW AND WITHOUT "
+        "HIS ARMS. There is no crossbow, no crank handle and no bolt anywhere in this picture. There is no arm in "
+        "this picture: no upper arm, no elbow, no forearm, no leather bracer, no glove, no hand. The cloak's ragged "
+        "shoulder mantle lies closed over both shoulders like a short cape and nothing comes out from under it. "
+        "Everything the crossbow and the arms hide in figure 1 is painted whole here: the front of his chest in "
+        "the brown leather jerkin under the cloak's gold-edged collar, his belly, the whole broad studded belt "
+        "with its brass buckle, and the front of the cloak hanging from the shoulders down to the hips. He looks "
+        "like the same brigand standing braced with his cloak drawn round him.")
+
+ARMS = ("The pictures, left to right:\n" + FIRST + "\n"
+        "2. THE CROSSBOW-AND-ARMS LAYER, alone: exactly the crossbow of figure 1, at exactly the same size, held "
+        "at exactly the same angle (level, pointing to the right) by exactly the same two arms in the same grip as "
+        f"in figure 1, and NOTHING ELSE of the man. The crossbow is whole: {BOW}. The arm on the viewer's side is "
+        "drawn whole from its shoulder to its hand: a round shoulder cap of the same ragged dark green cloak cloth "
+        "with its frayed gold-yellow edge, then the elbow in its mottled grey-brown sleeve, then the thick "
+        "stitched brown leather bracer, then the brown leather glove gripping the back of the stock, as in figure "
+        "1. The far arm reaches under the stock from behind: its brown glove holds the stock from below near the "
+        "front and its bracer shows behind the stock, as in figure 1. There is no head, no hood, no mask, no "
+        "chest, no cloak below the shoulder cap, no belt, no quiver, no legs and no boots in this picture: only "
+        "the crossbow, the two arms and the one round shoulder cap, floating in empty space at the height of "
+        "figure 1's chest.")
+
+GEAR_LAYER = ("The crossbow, wherever it is drawn, is exactly the crossbow of image 1 and exactly its size; it never "
+              "grows or shrinks, never becomes a plain one-bolt crossbow; there is only one in each picture that has "
+              "one, with exactly five bolts in one row and exactly one crank handle at its back end. Nothing carries "
+              "a mark, a sign or a letter.")
+
 PROMPTS = {
     't1_move.png': '\n\n'.join([WHO, sheet(5), MOVE, GEAR]),
     't1_rest.png': '\n\n'.join([WHO, sheet(4), REST, GEAR]),
+    't2_rest.png': '\n\n'.join([WHO, sheet(4), REST_2, GEAR, SCALE]),
+    't1_entry.png': '\n\n'.join([WHO, sheet(5), ENTRY, GEAR, SCALE]),
+    't1_flinch.png': '\n\n'.join([WHO, sheet(4), FLINCH, GEAR, SCALE]),
+    't1_death.png': '\n\n'.join([WHO, sheet(4), DEATH, GEAR_DEATH, SCALE]),
+    't1_open.png': '\n\n'.join([WHO, sheet(3), OPEN, GEAR, SCALE]),
+    't1_body.png': '\n\n'.join([WHO, layers(2), WHY, BODY, SCALE]),
+    't1_arms.png': '\n\n'.join([WHO, layers(2), WHY, ARMS, GEAR_LAYER]),
 }
 
 if __name__ == '__main__':

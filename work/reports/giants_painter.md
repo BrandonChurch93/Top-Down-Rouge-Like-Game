@@ -1,3 +1,18 @@
+## Dec 5, 2026, the Brigand Quarrelmaster's pivot proof (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 4:13 AM MT of Dec 5 (2,981 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json does not move. No code changed; no test was run on this sha; it is handed for no landing.
+- The lead's ruling of 4:02 AM MT on the first sheet (0ca32d437197e63f1f6b577883237a49ccd0bba2): his size by his height, yes; the bow apart, on a pivot at the shoulder (the card's l.50), not my three painted aims; the proof of the pivot first.
+- MADE: two takes (`gpt_image_2_6_flare`, one each, both good at the first): the body without bow and arms, and the bow with both arms and a cap of the cloak. `cut-layers.py` lays both on the keys' canvas; `pivot-proof.py` turns the bow to -90, -60, -30, 0, 30, 60 and 90 degrees over the body, mirrored, at 100 and 300 percent on land 1's painted floor in the wide window and the upright phone, a lane's mark along each line: five sheets under `assets-src/body-la1-brigand-quarrelmaster/proof/`.
+- WHERE IT BREAKS (STATED, my eye): stands at -30, 0, 30; reads at 60 down but for the crank; breaks at -60 and -90 (the stock covers his head) and at 90 (the bow across his own legs). Nothing was laid between 30 and 60.
+- MEASURED: the pivot 0.25 L behind his feet's middle and 1.50 L above them; the mouth 1.16 L from it; at a level aim the mouth is 0.89 L before his feet and 1.27 L above them.
+- HELD, not cut: five takes made between 4:00 and 4:02 AM MT before the ruling came (the rest again, the entry, the flinch, the death, the opening), the bow whole in each.
+- Takes of this boss: 9 (the walk 1, the rest 2, the entry 1, the flinch 1, the death 1, the opening 1, the body layer 1, the bow layer 1).
+- PICKS, each a question to the lead: the level layer turns between 30 up and 30 down, and two painted layers more (up, down) take the rest, the hand-over found on a second sheet; the line on the floor stays the sim's. NOT DONE: the crank as its own layer; any key; any code.
+
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
 ## Dec 5, 2026, the Brigand Quarrelmaster's first sheet (branch agent/world-giants)

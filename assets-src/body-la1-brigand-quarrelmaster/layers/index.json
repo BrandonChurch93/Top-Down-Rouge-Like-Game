@@ -1,0 +1,61 @@
+{
+ "canvas": {
+  "width": 1400,
+  "height": 1000,
+  "footX": 700,
+  "footY": 900
+ },
+ "body": {
+  "sheet": "original/t1_body.png",
+  "sheetSha256": "2162a54cb4bfa2b3c65a45e58408b90332c4fc40b6b7838714929073aa5676ea",
+  "sheetBox": [
+   986,
+   47,
+   1633,
+   894
+  ],
+  "factor": 0.60449,
+  "box": [
+   495,
+   388,
+   391,
+   512
+  ],
+  "tallerThanScaleFigure": 1.0
+ },
+ "bow": {
+  "sheet": "original/t1_arms.png",
+  "sheetSha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3",
+  "sheetBox": [
+   942,
+   195,
+   1672,
+   539
+  ],
+  "factor": 0.58182,
+  "box": [
+   530,
+   422,
+   425,
+   200
+  ],
+  "matchOffRms": 67.1,
+  "matchAtInScaleFigure": [
+   86,
+   59
+  ],
+  "pivot": [
+   630.8,
+   485.5
+  ],
+  "capPixels": 6822,
+  "lineFrom": [
+   826.7,
+   523.8
+  ],
+  "mouth": [
+   950.7,
+   508.7
+  ]
+ }
+}

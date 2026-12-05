@@ -1,0 +1,33 @@
+{
+ "why": "The lead's ruling of Dec 5, 2026, 4:02 AM MT on the card's own line (game-plan/boss-cards/LA1-borderland-keep.md l.50): the crossbow WITH BOTH FOREARMS is one layer that turns at the shoulder; the body under it has no bow and no arms; the crank is to be a small layer of its own (NOT YET cut: it is still part of the bow layer here).",
+ "body": {
+  "sheet": "t1_body.png",
+  "figures": [
+   "cal",
+   "body"
+  ]
+ },
+ "bow": {
+  "sheet": "t1_arms.png",
+  "figures": [
+   "cal",
+   "bow"
+  ],
+  "placed": "where the layer's crossbow lies best over the scale figure's own (the right 70 percent of the layer matched over the scale figure by cut-layers.py; the shoulder cap is left out of the match because the scale figure's mantle covers it)",
+  "matchShare": 0.7,
+  "pivot": "the middle of the shoulder cap's green cloth (the green of the layer's left 40 percent), found by cut-layers.py",
+  "capShare": 0.4,
+  "line": {
+   "said": "the middle bolt of the five, in the layer's own pixels on the tool's sheet, picked by eye on a grid: where it leaves the stock and its tip. The lane's mark is laid from the tip along this line.",
+   "from": [
+    510,
+    175
+   ],
+   "tip": [
+    723,
+    149
+   ]
+  }
+ },
+ "breaks": "it STANDS at -30, 0 and 30: man and bow read as one and the bow lies on its lane. At 60 down the line still reads as an aim, but the crank stands up over his shoulder like a stick. It BREAKS at -60 and -90: the stock covers his hood and his face, and at -90 he holds the bow over his head like a banner. It BREAKS at 90: the bow hangs down across his own legs and its mouth is at his boots. No angle between 30 and 60 was laid either way: where a painted aim must take over is not yet found."
+}
