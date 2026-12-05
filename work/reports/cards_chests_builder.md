@@ -2,7 +2,7 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
-## SIGNS A: F2, the chest's front drawn (not yet handed in, for T48); the picture-memory check of T46's child; the read and the strip of the chest's cut. Dec 5, 2026, 7:10 AM MT
+## SIGNS A: F2, the chest's front drawn (not yet handed in, for T48); the picture-memory check of T46's child; the read and the strip of the chest's cut. Dec 5, 2026, 7:09 AM MT
 - THE PICTURE-MEMORY CHECK ON T46's CHILD (the lead's order of 5:21 AM MT; mailed 5:37 AM MT), MEASURED on 958ffeb09d6b4f09bee8ae7524d18659d20110e7, 5:21:26 to 5:35:50 AM MT, alone: exit 0, 85 PASS, 0 FAIL, last line `picture-memory: PASS`. By window, the two times and the two memories it prints: wide 23,179 ms, 32,426 ms, 228.7 MB, 234.0 MB; ipad 42,040, 48,418, 234.1, 239.3; phoneUpright 37,282, 49,064, 231.1, 245.5; phoneSideways 37,371, 46,860, 230.9, 242.5.
 - T46 LANDED 5:59 AM MT: main 5c6048991dc6201c6fff1fdd63265e876e0c529c (tree d93120f20f72cd76f895fe4c24239d24a978f808, the child's). Merged into agent/signs-a as 05f54a94a365b7864ab475b7aff063611135b235 (pushed 6:10 AM MT) and into this chain.
 - F2, WHO OWNS WHAT (STATED by git log, mailed 5:39 AM MT): the chest's layouts are the carried composed files (no hand of the build), the binder of a picture is src/ui/compose.ts, the screens' builder's. No objection from the screens' builder (5:40 AM), the kit's builder (5:41 AM: lay chest.front.closed and chest.front.open as pieces, whole and centred in the layout's own box, move no box) and the lead (5:45 AM: no layout edited, in compose.ts alone, red first). The second screens helper was told my lines (5:41 AM, no answer).
