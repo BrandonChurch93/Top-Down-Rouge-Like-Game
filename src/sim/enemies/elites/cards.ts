@@ -329,6 +329,12 @@ export interface Prop {
   bodyR: number;
   /** The health of its class on the first level, before what a level adds. */
   hp: number;
+  /**
+   * The health class word of the plan the thing says of itself (the contract's Enemy.hpClass): its own, never
+   * its holder's, so a reader that asks a part what it is (the weapons' Smite, by the lead's ruling of Dec 4,
+   * 2026, 4:00 PM MT: "NO Smite on the staff ... the staff is of the Light health class") is answered by it.
+   */
+  cls: string;
   /** The card's recovery when the thing was broken. */
   recovery: number;
 }
@@ -1351,7 +1357,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       // planted (kit/addenda/012-sizes-and-lengths.md, rule 3: "No setting is made").
       // PICK (l.540 names the class and the addendum its target circle; neither names the circle of its body,
       // which touches nothing and blocks nothing): the Light row's own, `enemy_light_body_radius_L`. To undo: `bodyR`.
-      prop: { ahead: n('plant_L'), hurtR: settingNumber('enemy_light_hurt_radius_L'), bodyR: settingNumber('enemy_light_body_radius_L'), hp: settingNumber('hp_light'), recovery: ticks(n('brokenRecovery_s')) },
+      prop: { ahead: n('plant_L'), hurtR: settingNumber('enemy_light_hurt_radius_L'), bodyR: settingNumber('enemy_light_body_radius_L'), hp: settingNumber('hp_light'), cls: 'Light', recovery: ticks(n('brokenRecovery_s')) },
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         // The arc is the whole turn less the notch that opens on the rider (l.541): it is centred on the staff and faces away from him.
