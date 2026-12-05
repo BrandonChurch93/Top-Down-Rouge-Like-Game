@@ -2,6 +2,83 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 8:22 AM MT: B HEAVY 1, the way out reads a Heavy as his own step does; the knight's own ride out measured (for T48; NOT yet handed in: the whole run waits for T47's main)
+
+Branch `agent/rider-field-heavy`, cut from B DOOR 1 bd3c651c20d78ec6148b3f57f9270613651a2467. Since the cut:
+M src/sim/rider/way-out.ts, A tests/sim/rider/way-out-heavy.test.ts (commit 37678a70, the cure with its
+red-first test), A tests/sim/rider/heavy-hold.test.ts (commit 157dc1a9, tests only), this report. No data;
+src/data/MANIFEST.json not moved. No path of another owner touched; no expect of another's test moved.
+
+THE CASE (the enemies' builder, 6:49 and 7:07 AM MT; the lead's orders of 7:50 and 8:16 AM MT): with "Heavy
+weight pushes light weight" (ENEMIES-behaviours.md l.26) built into the crowd's walk (agent/enemies-pack
+7d691d11) a Sandstone Golem comes to stand on the standing knight's very place, and
+tests/sim/rider/ridge-ride.test.ts reds 2 of 2 at l.234 (the way out at the ridge's end is null).
+
+THE CAUSE, MEASURED on 7d691d11 (7:50 AM MT): ridge-ride red 2 of 2 as it stands; green 2 of 2 with the
+Heavy's slow taken from the probe (a throwaway), and green 2 of 2 with the Heavy slowing only a bearing that
+rides into it. A Heavy is no solid to the reader (stand.ts: 'heavy'). The fault was the reader's own PICK
+(strideAt: "a Heavy or an Elite his circle overlaps slows him whichever way he rides ... the probe takes the
+slower"): from under a Golem every stride of the probe went at `rider_heavy_block_mult`, where his own step
+(index.ts, throughBodies) slows him only riding INTO it and not at all from its very centre.
+
+THE PLAN: BALANCE-feel.md l.250 ("pushing directly against one slides the knight smoothly around its
+circular flank at `rider_heavy_block_mult` ..., never `0.0x` and never trapping the mount");
+ENEMIES-behaviours.md l.26 ("heavies block the direct path ..., and always allow sliding around the body");
+l.39 ("reachable space at the rider's actual speed after any crowd yield"). No line names a body on his very
+place.
+
+THE KNIGHT HIMSELF, MEASURED (tests/sim/rider/heavy-hold.test.ts; the real loop, every real module, the
+first level of the Sand Ridges' land, the Golem put by the enemies' own spawn, two seeds, eight ways of the
+stick; `HEAVY_HOLD_SAY=1` prints each ride):
+- on 7d691d11, 8:20:38 AM MT: 4 of 4 tests. LAID on his very place (16 rides): clear of its circle in 23
+  ticks of the named 40 (twice the ticks the slide's speed takes over the two circles' reach); 0 ticks
+  still; least move in one tick 0.200 of a whole stride (the first tick from rest). WALKED through a ring of
+  eight small carriers (16 rides): the Golem 0.000 L off his place at tick 199 to 200; out in 22 to 23 ticks
+  of 40; 0 still; least 0.200.
+- on this branch (main T46 + mine), 8:20 AM MT: 4 of 4. WALKED: the Golem comes to 0.000 L of his place in
+  11 of 16 rides and holds his place from 0.283 to 0.312 L off in the other 5: main shows a Heavy on his
+  very place today, without the enemies' rev.
+
+THE CURE (src/sim/rider/way-out.ts): strideAt is paceAt: it gives his stride `free` and `held` at a place
+and the line to each Heavy or Elite his circle overlaps there; the probe's loop rides each bearing at `held`
+where it rides into one of them (ridesInto: the bearing's part toward the body is more than nothing, as
+throughBodies has it) and at `free` on every other; a small body is friction on every bearing, as before.
+- RED FIRST, MEASURED 8:10 AM MT: tests/sim/rider/way-out-heavy.test.ts 9 failed of 15 without the change
+  (the Heavy on his very place, behind his bearing and square to it, by a Heavy, an Elite and an elite
+  form), 15 passed with it. A Heavy ahead on his bearing still costs him a step; a small body behind him
+  still takes its share.
+- MEASURED 8:11 AM MT (beside a probe ride of my own in the second clone; no time is claimed): tsc --noEmit
+  exit 0; `npx vitest run tests/sim/rider tests/sim/field`: 72 files passed; 1,428 passed, 6 expected fail.
+- MEASURED on 7d691d11 with the cure's diff laid on (applies clean), 8:20:56 AM MT: ridge-ride 2 of 2,
+  way-out-heavy 15 of 15, heavy-hold 4 of 4.
+
+THE RIDES IT MOVES, MEASURED (`node tools/replay.mjs replays/*.json judged/*.json` on 37678a70, 8:12:09 to
+8:17:48 AM MT; and the same two with a throwaway of the same reading at 7:51 AM MT): 7 of 9 equal at every
+checkpoint and at the end. MOVED: judged/la1-1-none-seed-20261202-phone-sideways.json (checkpoint 88 of 121)
+and judged/la1-1-none-seed-20261205-wide.json (checkpoint 29 of 122). Both pass without the change
+(7:59 AM MT). They are to be recorded anew at the join.
+
+WHAT IT IS WORTH ON RIDES, STATED (a throwaway of the same reading in the second clone, on 716c2563,
+7:59:23 to 8:26:50 AM MT; no test holds it): 17 rides (the first level of each land by a new save's rider
+and by the all-upgrades rider, and LA4.6 by the all-upgrades rider; seed 1), each ridden as built with every
+asking answered both ways, then ridden again with the cure. Asked 5,534; with a Heavy or an Elite on his
+circle 56; null as built 45; of those a WAY by the cure 34 (none on an asking with nothing laid); a way as
+built and null by the cure 0. By ride: LA2.1 'none' 3 of 3 nulls, LA7.1 'all' 2 of 3, LA4.6 'all' 29 of 33;
+no other ride had a null the cure turns. The ride itself moved (another hash at its end) in those 3 of 17.
+So three nulls in four of these rides were this misreading, most of them in the Sand Ridges' land.
+
+PICKS (way-out.ts, paceAt): the old pick stands in part (the bodies are counted where they stand at the
+asking); its clause "slows him whichever way he rides" is gone. One pick is now SAID that was so before: a
+bearing that rides into a Heavy is ridden straight on at the slide's speed, not turned along the flank
+(BALANCE-feel.md l.250 gives the slide's speed, not the probe's path).
+
+SEEN ON THE WAY (STATED, a reading of one test's figure, no test holds it): a stride shorter than a square
+of the probe that ends in a square already held is dropped, so slowed strides on one bearing do not add up
+(way-out-heavy, the Heavy ahead: out in 3 steps where two strides at the slide's speed would do). It errs to
+"no way out" and is O447's limit again (the squares); B DOOR 1's rides measure counts it among the missed.
+
+NOT DONE: the whole run (the rev touches src): after T47's landing, on the union with that main.
+
 ## Dec 5, 2026, 7:49 AM MT: B DOOR 1, the whole run on 716c2563 (a report-only commit over the measured sha)
 
 MEASURED, whole run ALONE in a second clone (dk-run, detached at
