@@ -1,5 +1,118 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 53, NOT HANDED IN: the two counts of the lead's order of 8:31 PM MT (O747, O702), one sender of mine (B429, a PICK), and a BLOCKER on a file that is not mine (Dec 4, 2026, 8:57 PM MT)
+
+agent/boss-39. THE HEAD OF THE CODE IS 3b1b1974bc55e43719ea1f8d29dd4f2c4e9d2e19; this report alone lies above
+it. Built on the cut af162fd8 (through ed2e5990, J 52). NO WHOLE RUN YET: the lead's order is "one sha over
+the landed main of t43 once I name it", and it is not named. THIS HEAD HOLDS ONE RED THAT I DO NOT MEND ON MY
+SIDE: tests/sound/owed.test.ts (the BLOCKER below). src/data/MANIFEST.json not moved (MEASURED: `git diff
+--quiet af162fd8 3b1b1974 -- src/data/MANIFEST.json`, exit 0). One file of src/ moved by me: src/sim/boss/index.ts,
+one line of code and its comment: an event more is sent (`bossBeat`), no state of the rules moves.
+
+BLOCKER. With the sender of B429 the sound's owed list is three lines behind, and its own test says so:
+"LA1 Siege-Breaker Ogre", "LA1 Giant Gargoyle Hound" and "LA6 Giant Iron Juggernaut", each "B429 ... is asked
+for now. Remove it from tests/sound/owed.json". MEASURED on 3b1b1974, alone, 8:54 to 8:56 PM (/tmp/g72.log):
+`npx vitest run tests/sound tests/sim/integration/contract3-events.test.ts tests/sim/contract/contract3.test.ts`:
+16 files, 15 passed, 1 failed; 159 tests passed, 1 failed. tests/sound/owed.json is the sound's file and not
+mine. I ran the sound's own tool on my tree (`SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`: it
+took out those three lines and nothing else, and the test then ran 4 passed), and my commit that held the
+file was stopped as a write outside my folders. I put the file back as the cut has it; it is in no commit of
+mine. ASKED OF THE LEAD: who lowers it. MY PICK: I do, by the sound's tool alone, in the same sha, on the
+lead's word; else the sound's builder on this branch's head. Until then no sha of this rev is handed.
+
+What it holds, a thing a line:
+
+- 5aead36f, tests/sim/boss/runner-lock-sweep.test.ts: THE ONE LINE OWED of 8:31 PM, pinned. The sweep counts,
+  kind by kind, the places where NO gate stays open, and holds that there is none in any shape, lattice or
+  hunt. MEASURED (`RUNNER_LOCK=all`, 1 passed, 52.04 s, /tmp/j53_both_pin_all.log): 0 among the Bridge
+  lattice's 155 gates left shut and its 18 with nothing given up, 0 among the Courtyard's 1,688, 0 among the
+  hunt's 16. Mailed 8:33 PM.
+- ba3d58c0, tests/sim/boss/plain-kit-count.test.ts (new): O747, THE PLAIN-KIT COUNT AS A KEPT TEST, no count
+  typed. Two readings. THE TABLE: every fight of the data's levels by kind, and for each fight of a role
+  whether roles.ts hands that role a signature of the fight's land (the five makers and breakerSigns are
+  wrapped and keep what they are called with). THE PLAY: the data's first fight of each role in each land,
+  20 s of it on the real loop with every real module, each seam of each handed signature counting its calls.
+  MEASURED ON THE CUT'S CODE (`npx vitest run tests/sim/boss/plain-kit-count.test.ts`: 1 file, 2 passed,
+  9.21 s; the file moves nothing of src/):
+  224 fights = 8 of a lord, 24 of a giant (no signature, LR74, ENEMIES-bosses.md l.612), 192 of a role
+  (Bombardier 32, Breaker 40, Marksman 32, Runner 24, Skylord 32, Warlord 32). With a signature of its land
+  handed: 192. THE PLAIN KIT AND NO SIGNATURE: 0 fights, so no name. 48 signatures handed (6 roles, 8 lands),
+  none with no seam, none for a land or role the data has no fight of. THE PLAY: 48 of 48 fights reached; 0
+  with no call of its own signature; 0 calling another land's or role's.
+  WHAT THE PLAY DOES NOT SAY: that a signature's play is whole. In its 20 s with a rider who keeps away, two
+  fights call `begin` and no other seam: LA4.2 Gold-Thief on a Sand Strider ("Sand-Plunge Collapse", 1 of
+  its 4 seams) and LA5.3 Draugr Sled-Robber ("Cut Loose", 1 of 5). Their own tests are J2's and are not read
+  by this count. The line of each of the 48, with its seams and their calls, is printed by the test.
+  MUTANTS, 3 of 3 red by the name of the fights (/tmp/mut55.py, roles.ts put back after each): the Breaker of
+  land 3 taken out of breakerSigns: 5 fights named; the Runner of land 4 out: 3; the Bombardier of land 1
+  out: 4.
+- bc48e97f (red first) and 3b1b1974, O702, THE COUNT OF bossBeat LINES WITH NO SENDER, BY LAND
+  (tests/sim/boss/beats.test.ts, the reading of "each cue named at one place", mended in two ways: it reads a
+  moment named by a file's own word, `const SNIFF = 'B033'`, which it did not, and so counted 16 sent moments
+  as owed; and a family's cue named in one file counts as sent only for the bodies that file plays).
+  MEASURED ON THE CUT'S CODE (bc48e97f, which moves no file of src/): 143 lines of the middle bosses (128
+  moments), 90 with a sender, 53 WITH NONE: land 1 10, land 2 2, land 3 7, land 4 7, land 5 3, land 6 2,
+  land 7 10, land 8 6, every body 6.
+  MEASURED ON 3b1b1974 (with B429): 93 with a sender, 50 WITH NONE: land 1 8, land 2 2, land 3 7, land 4 7,
+  land 5 3, land 6 1, land 7 10, land 8 6, every body 6. By name:
+  LA1: Powder-Badger B437; Fox Plunder-Rider B428; Battlement Gargoyle B043 B045 B543 B544; Skull-Banner
+  Warchief B051 B052. LA2: Briar Huntmistress B428; Hollowmoon Owl B642. LA3: Marsh-Gas Ferryman B132 B136
+  B437; Toadback Smuggler B150 B153 B559; Drowned Bell-Captain B148. LA4: Jackal Sun-Archer B428; Gold-Thief
+  B196 B201 B428 B660; Great Roc B179 B182. LA5: Draugr Sled-Robber B428; Mammoth Bull B233; Giant Glacial
+  Ram B247. LA6: Ember Wyrm B429. LA7: Spore Duchess B437; Lantern Courtier B428; Hob Horse-Thief B428;
+  Death's-Head Moth B319; Hollow Herald B320 B321 B324; Giant Blackthorn Knight B613; Giant Gloam Hound B347
+  B611. LA8: Smoke-Chain Bearer B668 B669; Arbiter of Rays B368; Treasury Chariot B428; Seraph of the Long
+  Watch B391 B437. Every body: lastSeconds (B007), sprint (B008), B010, coins (B430), gate (B439, U004).
+  WHOSE, by the file that plays the body: 46 are a role's (40 of a land and the 6 of every body: the Runner's
+  four of V4 and the Bombardier's re-supply), in files that are J2's; 4 are a giant's and wait as before:
+  B247 (the Glacial Ram's "every step of the trot": a step of the picture, no tick of the rules), B613
+  (UNKNOWN, the manager's), B347 and B611 (the enemies' glamour).
+  HOW THIS DIFFERS FROM THE SOUND'S LIST (tests/sound/owed.json on the cut: 59 lines, 56 of them bossBeat):
+  its 56 are my 53 and three more that HAVE a sender and that no ride of the sound's reaches: B172 (LA4
+  Jackal Sun-Archer), B261 and B590 (LA6 Ember Wyrm). Its other 3 are attackBeat lines.
+- 3b1b1974, src/sim/boss/index.ts: LAND 1'S, WHAT IS MINE OF IT: B429, the loose chain worn on a body (the
+  family chain_body; SOUND.md l.1947: the Ogre, the Gargoyle Hound, the Iron Juggernaut, and the Ember Wyrm).
+  RED FIRST bc48e97f (moments.test.ts: 1 failed, "Breaker of land 1: expected [] to deeply equal [{ moment:
+  'B429', tick: 318 }, ...]"). It is said on the tick a run of the frame's body begins, once a run: a Charge,
+  each run of a Twin Charge, a Cut-in, each lunge of a Pounce Chain, a Ram, a Wall Breaker; for the bodies the
+  data keys it to and no other. THIS TAKES BACK MY WORD OF J 40 that B429 is "the scene's step": the sound
+  hears the rules' events, a run's start and the app's (src/sound/triggers.ts) and nothing of the scene's, so
+  a cue keyed to bossBeat sounds only if the boss sends it.
+  The Ember Wyrm's B429 is NOT sent: it is a Skylord, its kit is played by J2's file, and a moment may be
+  named at one place of the folder (beats.test.ts), so J2's file cannot name it beside mine. NOT DONE.
+  MUTANTS, 7 of 7 red (/tmp/mut56.py; index.ts put back): the line out; charges only; no Twin Charge; lunges
+  only; every strike; twice a run; no Ram or Wall Breaker.
+- LAND 1'S OTHER 8 AND EVERY BODY'S 6: NOT BUILT, not mine by rule 4. Each happens inside a role's kit or
+  signature, in a file of J2's: B428 the caltrops "thrown and land" (runner.ts, R1), B437 the keg's whistle
+  "between the throw or drop and the landing" (bombardier.ts, Bo1), B043 and B543 and B544 (skylord.ts and
+  skylord-la1.ts: Stone on Stone's crash, the block's fall, the rest after the Block Drop), B045 (the Dread
+  Gargoyle's wing loop, the whole fight), B051 and B052 (warlord-la1.ts, Strike the Standard).
+
+MEASURED on 3b1b1974, alone, 8:49 to 8:54 PM (/tmp/g71.log): `npx vitest run tests/sim/boss`: 211 files, 211
+passed; 3,831 tests passed, 0 failed, 1 expected fail, 10 skipped, 10 todo; 270.44 s. `npx tsc --noEmit` exit 0.
+NOT MEASURED: `npm test` whole, `npm run build` (the whole run waits on the named main).
+`node tools/picks.mjs --check`: exit 1, "1953 picks in 406 files" (it was 1,952 on J 52: my one new PICK;
+work/PICKS.md is not mine to write).
+
+PICKS (1 new): src/sim/boss/index.ts l.2789: the cue B429's words, "the body coils, steps or flies"
+(game-plan/sound/cues.tsv l.741), name three things a body does and no tick. Of the three the kit's rules
+hold a tick of this frame for one, "flies": the run of a strike ("a charging run with the club levelled and
+chains flying back", boss-cards/LA1-borderland-keep.md l.31). A step and a coil are poses of the picture
+(l.22, "the chains (sway with each step)"). To undo: take the line out, or say it at a tell's first tick too.
+
+NOT DONE: the whole run and the hand-in (the main is not named; the BLOCKER); the Ember Wyrm's B429; land 1's
+other 8 lines and every body's 6 (J2's files); `it.fails` of escape-gems-ride.test.ts stays until the
+field's mend lands; O1062's new row waits for the Quake as a holed shape; the flag's lattice only on the
+lead's word.
+
+QUESTIONS, each with my pick:
+(a) tests/sound/owed.json, three lines behind: who lowers it. MY PICK: I, by the sound's tool alone, in this
+    rev's sha, on the lead's word.
+(b) Land 1's other 8 lines and every body's 6: whose. MY PICK: J2's, in its own files, where each tick is.
+(c) The Ember Wyrm's B429, and so the rule "a moment is named at one place": MY PICK: a role's file says a
+    family's cue through one call that beats.ts exports and the frame's line uses too, so the cue stays
+    named once; I build that call on the lead's word, J2 calls it.
+
 ## J 52: three measures in my test files alone: the pin of the rulings on a gate left shut, made again on the hunt's places and worded as measured; O1153 (the way-out check for a fight whose body is gone); O1061's rest (a Runner's gems on a level's real field in a played escape); ONE FINDING, the field's (Dec 4, 2026, 8:30 PM MT)
 
 agent/boss-39. THE HEAD OF THE CODE IS 5a6dc3ce04be6f0bdf2b37495a7747c36859dbac; this report alone lies above
