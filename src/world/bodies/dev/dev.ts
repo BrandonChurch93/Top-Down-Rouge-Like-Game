@@ -892,8 +892,10 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   /** The page's own: the room a figure gets, in L (the keys' canvas is about one L wide); an elite's by how much longer it is drawn. */
   // a regular taller than the room over the feet (the Ogre-Knight, of the Heavy row): by its kept top (top.ts) and a tenth of an L
   const FOOT = 0.82, CLEAR = 0.1;
-  const tall = b.elite ? 0 : ((bodyTopL(b.id, b.forms[0]!) ?? 0) + CLEAR) / FOOT;
-  const grow = b.elite ? b.body.drawnL / bodyOf(b.id).body.drawnL : Math.max(1, tall);
+  // an elite too: the elite of a Heavy stands over the room its length's share gives it (MEASURED Dec 5, 2026: the
+  // elite Ogre-Knight's head was cut by a cell of 1.29 L, his feet at 0.82 of it)
+  const tall = ((bodyTopL(b.id, b.forms[0]!) ?? 0) + CLEAR) / FOOT;
+  const grow = Math.max(b.elite ? b.body.drawnL / bodyOf(b.id).body.drawnL : 1, tall);
   const CELL_W = Math.max(1.1 * grow, more.cellWL ?? 0), CELL_H = 1.0 * grow;
   let shapes = 0;
   const w = Math.ceil(moments.length * CELL_W * px), h = Math.ceil(CELL_H * px);

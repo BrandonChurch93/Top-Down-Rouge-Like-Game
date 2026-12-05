@@ -58,6 +58,8 @@
 //                          <folder>/floors.json (play-<window>-<clip>-<nn>-<ground>.png, PLAY.json)
 //   --every 3              with --play: a still every that many ticks (3 where none is given)
 //   --cell 2.4             with --play: the least width of a still in L (a strike that reaches past the page's cell)
+//   --clips walk,idle      with --play: only those of its clips (walk, card, death, hit, arrival, idle); all where none
+//                          is given. For a part whose other clips are not cut yet (an elite's first sheet of the walk)
 //   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
@@ -187,6 +189,11 @@ try {
         idle: steps(b.clips.idle).map((t) => ({ idle: t })),
       };
       const GROUNDS = [['flat', null], ...Object.keys(floors).map((f) => [f, f])];
+      if (typeof a.clips === 'string') {
+        const asked = a.clips.split(',');
+        for (const c of asked) if (!(c in CLIPS)) throw new Error(`--clips: "${c}" is no clip of --play (${Object.keys(CLIPS).join(', ')})`);
+        for (const c of Object.keys(CLIPS)) if (!asked.includes(c)) delete CLIPS[c];
+      }
       for (const [clip, moments] of Object.entries(CLIPS)) {
         for (const [k, m] of moments.entries()) {
           for (const [ground, floor] of GROUNDS) {
