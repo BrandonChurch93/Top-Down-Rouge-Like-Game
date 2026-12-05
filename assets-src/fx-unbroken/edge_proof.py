@@ -97,10 +97,13 @@ def gauge(still, bare, contour):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--') and ':' in a]
     main_sha = sys.argv[sys.argv.index('--main') + 1] if '--main' in sys.argv else 'UNKNOWN'
+    # --tag <t>: the stills of out/work/edge<t>_<window> (--tag 5: land 5's floor, the palest of the plan's eight medians, GAME-PLAN-settings.md l.218; a stand-in floor by code until that land is painted)
+    tag = sys.argv[sys.argv.index('--tag') + 1] if '--tag' in sys.argv else ''
+    where = 'on the palest floor a stored ride reaches in each window' if not tag else f'on land {tag}\'s floor (the palest land of the plan; the scene\'s stand-in floor by code, that land is not painted), the page\'s own rider'
     out, rows = {}, []
     for arg in args:
         window, tick = arg.split(':')[0], int(arg.split(':')[1])
-        folder = os.path.join(ROOT, 'out', 'work', f'edge_{window}')
+        folder = os.path.join(ROOT, 'out', 'work', f'edge{tag}_{window}')
         facts = json.load(open(os.path.join(folder, 'FACTS.json')))
         ofs = [s for s in facts['stills'] if s['window'] == window and s['tick'] == tick]
         px = ofs[0]['pxPerL']
@@ -145,7 +148,7 @@ def main():
     cellW = CW * ZOOM + CW + PAD
     sheet = Image.new('RGB', (PAD + 3 * (cellW + PAD), head + len(rows) * (CH * ZOOM + 96 + PAD) + 20), BG)
     d = ImageDraw.Draw(sheet)
-    d.text((PAD, PAD), f'O961, the Unbroken Charge\'s READY crescent with the dark edge the game\'s bodies have, on the palest floor a stored ride reaches in each window. Seed 20261202, main {main_sha}. A sheet, nothing of it in the game.', font=f, fill=INK)
+    d.text((PAD, PAD), f'O961, the Unbroken Charge\'s READY crescent with the dark edge the game\'s bodies have, {where}. Seed 20261202, main {main_sha}. A sheet, nothing of it in the game.', font=f, fill=INK)
     d.text((PAD, PAD + 30), f'The edge: the crescent\'s own piece laid {CHARGE["edgeCopies"]:g} times under it in the bodies\' edge colour (edge_dark_rgb), pushed out {CHARGE["edgeOut"]:g} of the bodies\' whole dark edge (edge_dark_L), at {CHARGE["edgeAlpha"]:g} of the crescent\'s paint. No new frame.', font=small, fill=INK)
     d.text((PAD, PAD + 54), f'MEASURED on these stills by the script, the plan\'s gauge for a body\'s edge (BALANCE-feel.md l.216): the 10th percentile, over the crescent\'s contour, of the contrast of the best ink within {NEAR} px against the nearest bare floor; the plan\'s pass number {GAUGE:g}:1.', font=small, fill=INK)
     d.text((PAD, PAD + 78), LINE, font=small, fill=DIM)
@@ -169,12 +172,12 @@ def main():
             for k, line in enumerate(said):
                 d.text((x, y + CH * ZOOM + 6 + k * 22), line, font=small, fill=INK)
     os.makedirs(os.path.join(HERE, 'proof'), exist_ok=True)
-    what = f'O961 Unbroken Charge ready crescent with the bodies dark edge on the palest floor in {len(rows)} windows - main {main_sha}'
+    what = f'O961 Unbroken Charge ready crescent with the bodies dark edge on ' + ('the palest floor of a ride of land 1' if not tag else f'land {tag}s floor the palest of the plan') + f' in {len(rows)} windows - main {main_sha}'
     path = os.path.join(HERE, 'proof', f'Dusk Knight - {what} - {sheet.width}x{sheet.height}.png')
     sheet.save(path, optimize=True)
     size = os.path.getsize(path)
     assert size <= 3_000_000, size
-    json.dump(out, open(os.path.join(HERE, 'proof', 'edge-measured.json'), 'w'), indent=1)
+    json.dump(out, open(os.path.join(HERE, 'proof', f'edge{tag}-measured.json'), 'w'), indent=1)
     print(os.path.relpath(path, ROOT), size)
 
 

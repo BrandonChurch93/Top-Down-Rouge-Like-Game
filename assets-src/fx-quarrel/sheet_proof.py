@@ -117,9 +117,15 @@ def measure_flight(still, bare, shot, px, shadow_rgb):
     reach = (setting('shot_body_max_len_L') + setting('shot_tail_len_L')) * px + 3 * r
     x0, x1 = int(max(0, min(gx, dx) - reach)), int(min(still.shape[1], max(gx, dx) + reach))
     y0, y1 = int(max(0, min(gy, dy) - reach)), int(min(still.shape[0], max(gy, dy) + reach))
+    if x1 <= x0 or y1 <= y0:   # a shot off the window: nothing measured
+        return {'shadowPx': 0, 'missilePx': 0}, np.zeros((0, 0), bool), np.zeros((0, 0), bool), (x0, y0)
     s, b = still[y0:y1, x0:x1], bare[y0:y1, x0:x1]
     own = diff(s, b)
     sh = shadow_like(s, b, shadow_rgb, setting('shot_shadow_alpha')) & own
+    # a shadow is looked for where the rule lays one and nowhere else (a dark shaft over a dark floor is like a shadow to the colour test: seen Dec 5): the disk's box on the ground point, a soft edge and 2 px wider
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    room = setting('shot_shadow_feather_L') * px + 2
+    sh &= (np.abs(xx + 0.5 - gx) <= r * setting('shot_shadow_w_share') + room) & (np.abs(yy + 0.5 - gy) <= r * setting('shot_shadow_h_share') + room)
     # the shadow's own piece: the one about the ground point
     lab, n = ndimage.label(sh)
     at = lab[int(min(max(gy - y0, 0), sh.shape[0] - 1)), int(min(max(gx - x0, 0), sh.shape[1] - 1))]
@@ -136,9 +142,12 @@ def measure_flight(still, bare, shot, px, shadow_rgb):
     if piece.any():
         # the missile without its tail: the tail is a blend (no pixel of it is far from the floor in every channel); the body and its lines are whole paint
         far = np.abs(s.astype(int) - b.astype(int)).max(axis=2)
-        away = ndimage.distance_transform_edt(~piece)
+        # the rule's word is `a drawn pixel of the shot`: for the fit a pixel is drawn where the still differs from the bare one AT ALL (the dark rim over a dark floor differs by less than what the eye's mask asks: seen Dec 5, 4.0 px read where 3.0 is drawn); the shadow's own box is left out
+        drawn = (np.abs(s.astype(int) - b.astype(int)).sum(axis=2) > 0) & ~sh
+        away = ndimage.distance_transform_edt(~drawn)
         disk = np.hypot(*np.mgrid[y0:y1, x0:x1][::-1] - np.array([dx, dy])[:, None, None]) <= r
         out['fitFarthestPx'] = round(float(away[disk].max()), 2) if disk.any() else None
+        out['fitFarthestSeenPx'] = round(float(ndimage.distance_transform_edt(~piece)[disk].max()), 2) if disk.any() else None
         out['fitWantedPx'] = round(setting('shot_fit_tolerance_L') * px, 2)
         out['box'] = [x0, y0, x1, y1]
     return out, piece, shadow, (x0, y0)
@@ -191,7 +200,7 @@ def main():
         front = xs.max() if face > 0 else xs.min()
         col = ys[np.abs(xs - front) <= 1]
         found = [float(front + (1 if face > 0 else 0)), float((col.min() + col.max()) / 2 + 0.5)]
-        m['release'] = {'facing': face, 'frontOnTheDrawnBodyPx': [round(found[0], 2), round(found[1], 2)], 'pointLaidPx': man['releasePx'], 'offsetPx': [round(man['releasePx'][0] - found[0], 2), round(man['releasePx'][1] - found[1], 2)],
+        m['release'] = {'facing': face, 'key': man.get('key'), 'tiltRad': round(man.get('tilt', 0), 4), 'squash': round(man.get('squash', 0), 4), 'frontOnTheDrawnBodyPx': [round(found[0], 2), round(found[1], 2)], 'pointLaidPx': man['releasePx'], 'offsetPx': [round(man['releasePx'][0] - found[0], 2), round(man['releasePx'][1] - found[1], 2)],
                         'frontForwardL': round(abs(found[0] - gx) / px, 4), 'frontUpL': round((gy - found[1]) / px, 4), 'wantedForwardL': fb['points']['release']['forward'], 'wantedUpL': fb['points']['release']['up']}
         m['flights'] = {}
         cells = []
@@ -211,7 +220,7 @@ def main():
                 fm['first']['middleOffAcrossPx'] = round(float((across.min() + across.max()) / 2), 2)
                 fm['first']['aheadOfMiddlePx'] = round(float(along.max()), 2)
             settled = []
-            for s in fall['seen']['shots'][1:]:
+            for s in fall['seen']['shots']:
                 g, pc, sh, (bx, by) = measure_flight(allf, bare, s, px, shadow_rgb)
                 row = {'travelledL': round(s['travelled'], 3), **g}
                 if pc.any() and sh.any():
@@ -220,7 +229,7 @@ def main():
                     row['acrossPx'] = round(float(across.max() - across.min()), 2)
                     row['aheadPx'] = round(float(along.max()), 2)
                     row['behindPx'] = round(float(-along.min()), 2)
-                    row['heightOverShadowPx'] = round(float(g['shadow']['cy'] - s['drawnPx'][1]), 2) if what == 'row' else None
+                    row['heightOverShadowPx'] = round(float(g['shadow']['cy'] - s['drawnPx'][1]), 2) if what == 'row' and s['travelled'] >= setting('shot_settle_L') else None
                 settled.append(row)
             fm['settled'] = settled
             m['flights'][what] = fm
@@ -291,7 +300,7 @@ def main():
     Z = 3
     for window, m, cells, gl, man in rows:
         px = m['pxPerL']
-        cw, ch = int(3.4 * px), int(2.6 * px)
+        cw, ch = int(2.4 * px), int(1.8 * px)
         gx, gy = man['groundPx']
         cols = []
         lit = [g for g in gl if g[0]['paintedPx'] > 0]
@@ -300,16 +309,16 @@ def main():
         cols.append((f'W3, the glint (W3 share {best[0]["w3Share"]})', best[1], best[3]['sightPx']))
         for what, bare, first, allf, game, fall, ffirst in cells:
             cols.append((f'S1, flying {what}: the first step', first, ffirst['seen']['shots'][0]['drawnPx']))
-        sheet = Image.new('RGB', (PAD + len(cols) * (cw * Z + PAD), 130 + ch * Z + 150), BG)
+        sheet = Image.new('RGB', (max(PAD + len(cols) * (cw * Z + PAD), 2300), 130 + ch * Z + 90), BG)
         d = ImageDraw.Draw(sheet)
         d.text((PAD, PAD), f'O1398, the Crossbowman\'s SIGHT GLINT on W3 and his QUARREL LEAVING THE BOW on S1, {NAMES.get(window, window)}, {px:.1f} px a L, at 300 percent. A sheet, by code alone: nothing built in the game, no take, 0 bytes.', font=f, fill=INK)
         d.text((PAD, PAD + 28), f'Main {main_sha}; the body and release.json of the knight\'s painter {bodies_sha}; {m["rideAs"] or "a stored ride"}; tick {m["tick"]}. The dev page shows the living Crossbowman nearest the knight in the act and lays stand-in shots as the rules lay them.', font=small, fill=DIM)
         r = m['release']
-        d.text((PAD, PAD + 50), f'MEASURED on these stills: the bow\'s front end found on the drawn body at {r["frontForwardL"]} L forward, {r["frontUpL"]} L up (release.json: {r["wantedForwardL"]}, {r["wantedUpL"]}); the point laid lies {r["offsetPx"][0]:+g}, {r["offsetPx"][1]:+g} px from it (0 wanted).', font=small, fill=INK)
+        d.text((PAD, PAD + 50), f'MEASURED on these stills: the outermost drawn pixel of the bow\'s front end (its dark outline with it) stands {r["frontForwardL"]} L forward, {r["frontUpL"]} L up of his ground point; release.json says {r["wantedForwardL"]}, {r["wantedUpL"]} on the key; the point laid, turned with the body\'s lean on {r["key"]} ({r["tiltRad"]} rad), lies {r["offsetPx"][0]:+g}, {r["offsetPx"][1]:+g} px from that pixel (0 wanted).', font=small, fill=INK)
         d.text((PAD, PAD + 72), LINE, font=small, fill=DIM)
         for i, (label, arr, (cx, cy)) in enumerate(cols):
             x = PAD + i * (cw * Z + PAD)
-            x0, y0 = window_of(arr, (gx + cx) / 2, (gy + cy) / 2 - 0.3 * px, 0)[0] - cw // 2, int((gy + cy) / 2 - 0.3 * px) - ch // 2
+            x0, y0 = int(gx + 0.25 * px * face) - cw // 2, int(gy - 0.35 * px) - ch // 2
             x0, y0 = max(0, min(arr.shape[1] - cw, x0)), max(0, min(arr.shape[0] - ch, y0))
             sheet.paste(Image.fromarray(arr[y0:y0 + ch, x0:x0 + cw]).resize((cw * Z, ch * Z), Image.NEAREST), (x, 130))
             d.text((x, 108), label, font=small, fill=INK)
@@ -326,9 +335,11 @@ def main():
         sheet.save(path, optimize=True)
         made.append(path)
     # SHEET 2: the flights at 100 percent, a row a window: along the row, up, down, each beside the game's today
-    if rows:
+    # a sheet holds two windows (four made a file over the 3,000,000 B a proof may weigh: MEASURED 3,114,135 B, Dec 5)
+    for part in range(0, len(rows), 2):
+        rows2 = rows[part:part + 2]
         tiles = []
-        for window, m, cells, gl, man in rows:
+        for window, m, cells, gl, man in rows2:
             px = m['pxPerL']
             gx, gy = man['groundPx']
             for what, bare, first, allf, game, fall, ffirst in cells:
@@ -340,9 +351,9 @@ def main():
                 tiles.append((window, what, allf[y0:y1, x0:x1], game[y0:y1, x0:x1], m))
         wmax = max(t[2].shape[1] for t in tiles)
         H = 120 + sum(max(t[2].shape[0], 60) + 64 for t in tiles) + 20
-        sheet = Image.new('RGB', (PAD * 3 + 2 * wmax, H), BG)
+        sheet = Image.new('RGB', (max(PAD * 3 + 2 * wmax, 1900), H), BG)
         d = ImageDraw.Draw(sheet)
-        d.text((PAD, PAD), 'O1398, the QUARREL IN FLIGHT at 100 percent: four moments of one flight in one still, along the row, up and down the picture. LEFT the sheet\'s look, RIGHT what the game lays today.', font=f, fill=INK)
+        d.text((PAD, PAD), 'O1398, the QUARREL IN FLIGHT at 100 percent: three moments of one flight in one still, along the row, up and down the picture. LEFT the sheet\'s look, RIGHT what the game lays today.', font=f, fill=INK)
         d.text((PAD, PAD + 28), f'Main {main_sha}; bodies {bodies_sha}. The keys only mirror: his bow points along the row whatever way he shoots (the lead\'s word of 2:43 AM MT: judged on this sheet). By code alone, nothing built.', font=small, fill=DIM)
         d.text((PAD, PAD + 50), LINE, font=small, fill=DIM)
         y = 120
@@ -351,13 +362,13 @@ def main():
             st = [s for s in fm['settled'] if 'acrossPx' in s]
             hs = [s['heightOverShadowPx'] for s in st if s.get('heightOverShadowPx') is not None]
             sw = [f'{s["shadow"]["w"]}x{s["shadow"]["h"]}' for s in fm['settled'] if 'shadow' in s]
-            want = fm['settled'][0].get('shadow', {})
-            d.text((PAD, y), f'{NAMES.get(window, window)}, {m["pxPerL"]:.1f} px a L, flying {what}: lengths flown {[fm["first"]["travelledL"]] + [s["travelledL"] for s in fm["settled"]]} L', font=small, fill=INK)
-            d.text((PAD, y + 20), f'MEASURED: shadows {", ".join(sw)} px ({want.get("wantW")}x{want.get("wantH")} wanted); ' + (f'height over the shadow {hs} px ({round(setting("shot_flight_height_L") * m["pxPerL"], 2)} wanted); ' if hs else '') + f'fit farthest {[s.get("fitFarthestPx") for s in fm["settled"]]} px ({fm["first"].get("fitWantedPx")} allowed)', font=small, fill=INK)
+            want = next((s['shadow'] for s in fm['settled'] if 'shadow' in s), {})
+            d.text((PAD, y), f'{NAMES.get(window, window)}, {m["pxPerL"]:.1f} px a L, flying {what}: lengths flown {[s["travelledL"] for s in fm["settled"]]} L (the first while it settles from the bow\'s front end to its line, over {setting("shot_settle_L")} L)', font=small, fill=INK)
+            d.text((PAD, y + 20), f'MEASURED: ' + (f'shadows {", ".join(sw)} px ({want.get("wantW")}x{want.get("wantH")} wanted); ' if sw else 'no shadow found whole (the tail or the missile lies over it); ') + (f'height over the shadow {hs} px ({round(setting("shot_flight_height_L") * m["pxPerL"], 2)} wanted); ' if hs else '') + f'fit farthest {[s.get("fitFarthestPx") for s in fm["settled"]]} px ({fm["first"].get("fitWantedPx")} allowed)', font=small, fill=INK)
             sheet.paste(Image.fromarray(a), (PAD, y + 44))
             sheet.paste(Image.fromarray(g), (PAD * 2 + wmax, y + 44))
             y += max(a.shape[0], 60) + 64
-        path = os.path.join(HERE, 'proof', f'Dusk Knight - O1398 quarrel in flight along the row, up and down, four windows, 100 percent - main {main_sha} - {sheet.width}x{sheet.height}.png')
+        path = os.path.join(HERE, 'proof', f'Dusk Knight - O1398 quarrel in flight along the row, up and down, {' and '.join(r[0] for r in rows2)}, 100 percent - main {main_sha} - {sheet.width}x{sheet.height}.png')
         sheet.save(path, optimize=True)
         made.append(path)
     # SHEET 3: the palest and the darkest floor, the four windows, at 100 percent

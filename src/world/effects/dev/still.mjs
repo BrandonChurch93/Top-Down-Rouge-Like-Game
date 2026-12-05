@@ -809,13 +809,14 @@ try {
           const row = man.facing > 0 ? 0 : Math.PI;
           await shoot('s1-nobody', { shots: 'none', glint: false, bodies: false, pose: { ...strike, way: row } });
           // the flights' lengths: the first step of the rules, then shares of the plan's settling length (read of the page, typed nowhere)
-          const lengths = [first.laid.stepL, ...[0.5, 1, 2.4, 4.4].map((k) => first.laid.settleL * k)];
+          // PICK of the sheet: the first step alone in its own still; in the still of the flights one moment while it settles and two settled, far enough apart that no tail lies over the missile behind it
+          const lengths = [first.laid.stepL, ...[0.6, 4, 7.4].map((k) => first.laid.settleL * k)];
           for (const [what, way] of [['row', row], ['up', UP], ['down', DOWN]]) {
             // the bare still of the same pose: what the flights' stills are cut against
-            await shoot(`s1-${what}-bare`, { shots: 'none', glint: false, pose: { ...strike, way }, flights: lengths.map((l) => ({ way, travelled: l })) });
-            await shoot(`s1-${what}`, { shots: 'sheet', glint: false, pose: { ...strike, way }, flights: lengths.map((l) => ({ way, travelled: l })) });
+            await shoot(`s1-${what}-bare`, { shots: 'none', glint: false, pose: { ...strike, way }, flights: lengths.slice(1).map((l) => ({ way, travelled: l })) });
+            await shoot(`s1-${what}`, { shots: 'sheet', glint: false, pose: { ...strike, way }, flights: lengths.slice(1).map((l) => ({ way, travelled: l })) });
             await shoot(`s1-${what}-first`, { shots: 'sheet', glint: false, pose: { ...strike, way }, flights: [{ way, travelled: lengths[0] }] });
-            await shoot(`s1-${what}-game`, { shots: 'game', glint: false, pose: { ...strike, way }, flights: lengths.map((l) => ({ way, travelled: l })) });
+            await shoot(`s1-${what}-game`, { shots: 'game', glint: false, pose: { ...strike, way }, flights: lengths.slice(1).map((l) => ({ way, travelled: l })) });
           }
           for (const sh of [0.5, 0.75, 0.85, 0.97]) {
             await shoot(`tell-s${Math.round(sh * 100)}-noglint`, { shots: 'none', glint: false, pose: { state: 'tell', share: sh, way: row } });

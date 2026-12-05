@@ -50,11 +50,12 @@ export const QUARREL = {
   /** Q1 (BALANCE-feel.md l.203 "a painted missile is at most `shot_body_max_len_L` long"): the quarrel's own length, tip to nock, as a share of that most. */
   len: 1,
   /** Q1: its parts as shares of that length (the head, the vanes; the shaft runs the whole of it under both), and their widths as shares of the collision disk's radius (the item's size). */
+  /** The arrow of the approved picture (references/approved, FX6-1_m2: a shaft, a broad head, vanes as broad as the head), with the shaft as thick as the rule of the fit asks: with a shaft of 0.5 the disk's side points stood 4.0 px from the shot's paint where the rule allows 3.2 (BALANCE-feel.md l.203, `shot_fit_tolerance_L`; MEASURED on the wide still of Dec 5 by assets-src/fx-quarrel/sheet_proof.py). */
   headLen: 0.32,
   headWide: 1.25,
   vaneLen: 0.3,
-  vaneWide: 1.05,
-  shaftWide: 0.5,
+  vaneWide: 1.15,
+  shaftWide: 0.7,
   /** Q2 (l.200 "The painted missile itself carries no danger colour"): dark ash for the shaft, dark iron for the head, tanned hide for the vanes: paint of the missile, colours of no palette of danger, and DARK, so that the missile stands as a shape inside the palette's bright line (a pale head is lost in it: seen on the first still of Dec 5). */
   shaft: 0x3a2c20,
   head: 0x565c64,
