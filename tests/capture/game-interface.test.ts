@@ -424,6 +424,25 @@ describe('one frame, and info', () => {
     await expect(gameCalls(game).gamePng()).rejects.toThrow(/canvas/);
   });
 
+  // THE DOOR THAT DRAWS A STILL TRUE (the lead's order of Dec 5, 2026, 2:24 AM MT; work/reports/capture_replay_builder.md):
+  // a still by game.draw() with no word is painted at alpha 0 and its view is a tick late; gamePng with no word
+  // asks the whole step (alpha at the top of its range, the same the page's loop reaches at a step's end) with
+  // the interface, and reads the canvas after that one drawing and before any other.
+  it('gamePng with no word draws the picture once at the whole step with the interface, and reads the canvas after it', async () => {
+    const game = fake();
+    const read: number[] = [];
+    const canvas = { toDataURL: (type: string) => { read.push(game.seen.draws.length); return `data:${type};base64,`; } };
+    const calls = gameCalls(game, { canvas });
+    await calls.loadReplay(short);
+    calls.toTick(hz);
+    await calls.gamePng();
+    const whole = (await calls.renderGame()).alpha;
+    expect(game.seen.draws[0]).toEqual({ interface: true, alpha: whole });
+    expect(whole).toBeGreaterThan(0);
+    await expect(calls.renderGame({ alpha: whole + whole })).rejects.toThrow(/alpha/);
+    expect(read).toEqual([game.seen.draws.length - 1]);
+  });
+
   it('lists the stand-ins of the scene and of the screens in info()', async () => {
     const game = fake();
     const calls = gameCalls(game);
