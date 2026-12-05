@@ -33,8 +33,8 @@ export function landOfEntryCard(card: string): number {
   return land;
 }
 
-/** How the knight is steered on a tick: away from the ring's middle, towards it, or not at all. */
-export type Way = 'out' | 'in' | 'still';
+/** How the knight is steered on a tick: away from the ring's middle, towards it, not at all, or straight at a place. */
+export type Way = 'out' | 'in' | 'still' | { x: number; y: number };
 
 export interface LordRide {
   sim: ReturnType<typeof createSim>;
@@ -89,10 +89,12 @@ export function lordRide(land: number, share: number, ranks: Record<string, numb
     let inputs: InputBody[] = [];
     const ring = state.boss?.ring;
     if (state.run.overlay !== null) inputs = hands.inputs(state);
-    else if (way !== 'still' && ring) {
-      const sign = way === 'out' ? 1 : -1;
-      let dx = (state.rider.pos.x - ring.x) * sign;
-      let dy = (state.rider.pos.y - ring.y) * sign;
+    else if (way !== 'still' && (ring || typeof way === 'object')) {
+      const sign = way === 'in' ? -1 : 1;
+      const from = typeof way === 'object' ? state.rider.pos : ring!;
+      const to = typeof way === 'object' ? way : state.rider.pos;
+      let dx = (to.x - from.x) * sign;
+      let dy = (to.y - from.y) * sign;
       let d = Math.sqrt(dx * dx + dy * dy);
       // A knight on the very middle has no way out of his own: the ring's own first bearing.
       if (d === 0) { dx = 1; dy = 0; d = 1; }

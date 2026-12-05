@@ -19,7 +19,7 @@ import { BRIDGE, WALLED_COURTYARD, bridgeGateX, mapShape } from '../../../src/si
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import { WALL_LOOK } from '../../../src/world/floors/look';
 import { registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
-import { MAP_GATE_CLASS, RAIL_FRAMES, RAIL_RUN_SETTING, WALLS_PART, WALL_FRAMES, gateIsPainted, gatePainter, isRail, railOrigin, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
+import { FOOT_FRAMES, MAP_GATE_CLASS, RAIL_FRAMES, RAIL_RUN_SETTING, WALLS_PART, WALL_FRAMES, gateIsPainted, gatePainter, isRail, railOrigin, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
 import { lookFor } from '../../../src/world/index';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { READ_MS, RIDE_MS, SUMS_MS } from './limits';
@@ -194,8 +194,12 @@ describe('the Bridge\'s rail', () => {
     for (const [name, run] of [[RAIL_FRAMES.run.y0, rail.rail_top], [RAIL_FRAMES.run.y1, rail.rail_low]] as const) {
       expect(run.wall_px[0], `${name}: its length`).toBe(rail.run_px);
       expect(run.gate_iron.bars, `${name}: its iron`).toBeGreaterThan(0);
-      const frames = part.frames.filter((f) => f.name.startsWith(`${name}_`));
+      // The run's pieces; and, of the upper rail, each piece's foot, cut from it on the face line (walls.ts, MAP_WALL_FOOT).
+      const frames = part.frames.filter((f) => f.name.startsWith(`${name}_`) && !f.name.endsWith(FOOT_FRAMES.foot));
       expect(frames.length).toBe(run.pieces.count);
+      const feet = part.frames.filter((f) => f.name.startsWith(`${name}_`) && f.name.endsWith(FOOT_FRAMES.foot));
+      expect(feet.map((f) => f.name).sort()).toEqual(name === RAIL_FRAMES.run.y0 ? frames.map((f) => `${f.name}${FOOT_FRAMES.foot}`).sort() : []);
+      for (const f of feet) expect(f.from).toBe(rail.from);
       for (const f of frames) {
         expect(f.from).toBe(rail.from);
         expect(f.anchor).toEqual(run.anchor_px);
