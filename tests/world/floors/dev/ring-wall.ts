@@ -36,7 +36,7 @@ import type { WorldDoor } from '../../../../src/world/index';
 import { hudTopShareOf } from '../../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../../src/ui/window-rule';
 import { RING_WALL, ringWall } from './ring-look';
-import type { RingGates } from './ring-look';
+import type { RingGates, RingLook } from './ring-look';
 
 const PER_CENT = 100;
 /** The pack of the working pictures (assets-src/walls-la1/ring.py, part.json). */
@@ -54,7 +54,7 @@ let run: Sim | null = null;
 let door: WorldDoor | null = null;
 let shown: State | null = null;
 /** The page's switch of the working wall, and what the painter was handed and laid at the last picture. */
-const wall = { on: true, laid: 0, rings: 0, gates: 'none' as RingGates };
+const wall = { on: true, laid: 0, rings: 0, gates: 'none' as RingGates, look: { banners: 'grey', picket: 'neat' } as RingLook };
 
 function need(): Sim {
   if (!run) throw new Error('No run is started: call ringDev.startRun first');
@@ -190,7 +190,7 @@ const ringDev = {
       wall.rings++;
       if (!wall.on || (item.flags & FLAG.set) === 0 || item.form === 'dead') return;
       wall.gates = gatesOf(now());
-      wall.laid += ringWall(sink, { x: item.x, y: item.y, r: item.size }, bandL, wall.gates);
+      wall.laid += ringWall(sink, { x: item.x, y: item.y, r: item.size }, bandL, wall.gates, wall.look);
     });
     // The Runner's stand-in picture, at the plan's drawn length of a Boss, its foot at the body's place.
     const frame = `${RING_WALL.part}/runner_standin`;
@@ -201,6 +201,11 @@ const ringDev = {
       lay(sink, frame, item.x, item.y + item.size, drawn / f.wL, item.facing < 0);
     });
     return { level, ready, stood, ring, faults: [...door.faults()], arena: marks !== null, stake: frameInfo(`${RING_WALL.part}/stake_0`) !== null, runnerL: drawn };
+  },
+  /** Which banners hang and how the stakes stand, for the next pictures (ring-look.ts, RingLook). */
+  look(banners: RingLook['banners'], picket: RingLook['picket']): RingLook {
+    wall.look = { banners, picket };
+    return wall.look;
   },
   /** The working wall on or off for the next pictures. */
   wall(on: boolean): boolean {

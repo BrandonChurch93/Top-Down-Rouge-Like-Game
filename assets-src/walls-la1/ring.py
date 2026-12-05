@@ -9,7 +9,8 @@ NOTHING OF THIS IS IN THE GAME: it writes a part of its own under out/ (git igno
 part.json for the game's own packer, which the dev page tests/world/floors/dev/ring-wall.ts enters as a pack of
 its own (`ringdev`). No file of assets-src/ and none of public/assets/ is written.
 
-FROM THE TWO TAKES (the tool's files, bytes untouched: original/ring_stakes_t1.png, original/ring_gate_t1.png):
+FROM THE THREE TAKES (the tool's files, bytes untouched: original/ring_stakes_t1.png, original/ring_gate_t1.png,
+original/ring_banners_t1.png):
 each piece is one joined part of a take's paint (the parts told by the take's own alpha), cut by its box,
 its alpha cleaned (the tool leaves a faint haze about its paint and its solid paint a few steps under whole:
 under HAZE of 255 becomes clear, SOLID of 255 and over becomes whole) and scaled down, by its alpha's weight,
@@ -35,13 +36,16 @@ PART = 'ring-la1'
 PACK = 'ringdev'
 STAKES = 'original/ring_stakes_t1.png'
 GATE = 'original/ring_gate_t1.png'
+BANNERS = 'original/ring_banners_t1.png'   # take 10: the banners anew, bluer and larger (the lead's ruling 3 of Dec 5, 2026, 4:39 AM MT)
 EN5 = 'references/approved/Dusk Knight - Approved - EN5 - Borderland Keep bosses B - 1672x941.png'
 FOX_BOX = (1120, 330, 1672, 870)     # proof13.py, FOX_BOX
 HAZE, SOLID = 40, 245                # of 255
 JOINED = 128                         # of 255: a px with this alpha or more is paint, to tell the joined parts
 SMALL = 300                          # px: a joined part smaller than this is no piece of its own
 STAKE_L = 0.8                        # PICK: how tall a stake stands, in L
-BANNER_L = 0.8                       # PICK: how wide a banner's spar is, in L
+BANNER_L = 0.8                       # PICK: how wide a banner's spar is, in L (take 7's four, the twenty-seventh sheet's)
+BLUE_L = 1.0                         # PICK: how wide a spar of take 10's banners is, in L
+BLUE_LEFT_OUT = (4,)                 # PICK: of take 10's six, in reading order, the ones not cut (the pale cross: it reads as a flag of the world)
 FOOT_ROWS = 6                        # px of the take: the rows over a piece's lowest row its foot is read in
 POST_ROWS = (16, 6)                  # px of the take: the rows over a gate's lowest row its posts' feet are read in
 
@@ -130,6 +134,27 @@ def main():
     for i, b in enumerate(banners):
         p = a[b[1]:b[3], b[0]:b[2]]
         write(f'banner_{i}', p, kb, (p.shape[1] / 2, 0), [STAKES])
+    # TAKE 10'S BANNERS: six, in reading order (the upper row, then the lower), each one joined part with what
+    # of its cloth hangs loose of it (its box takes in the smaller parts that lie inside it).
+    t = clean(np.asarray(Image.open(os.path.join(HERE, BANNERS)).convert('RGBA')))
+    tb = [b for b in parts(t) if b[2] - b[0] > 250]
+    assert len(tb) == 6, f'take 10 holds {len(tb)} banners, not six'
+    tb = sorted(tb, key=lambda b: (b[1] > t.shape[0] * 0.4, b[0]))
+    kt = BLUE_L * px_per_l / float(np.median([b[2] - b[0] for b in tb]))
+    lab, _ = ndimage.label(t[..., 3] >= JOINED)
+    n_blue = 0
+    for i, b in enumerate(tb):
+        if i in BLUE_LEFT_OUT: continue
+        # Its box, and with it every joined part whose middle lies under its spar (a strip torn loose of it).
+        x0, y0, x1, y1 = b
+        for sl in ndimage.find_objects(lab):
+            cx, cy = (sl[1].start + sl[1].stop) / 2, (sl[0].start + sl[0].stop) / 2
+            if x0 <= cx < x1 and y0 <= cy < y1 + 80: y1 = max(y1, sl[0].stop); x0 = min(x0, sl[1].start); x1 = max(x1, sl[1].stop)
+        p = t[y0:y1, x0:x1]
+        write(f'blue_{n_blue}', p, kt, ((b[0] + b[2]) / 2 - x0, 0), [BANNERS])
+        n_blue += 1
+    said['blue'] = {'count': n_blue, 'of': len(tb), 'leftOut': list(BLUE_LEFT_OUT), 'spanL': BLUE_L, 'scale': round(kt, 5)}
+
     # What is left of a broken stake: the lying one, the stump, and the loose splinters with the rope as one piece.
     rest = [b for b in low if b not in banners]
     lying = max(rest, key=lambda b: b[2] - b[0])
@@ -189,7 +214,7 @@ def main():
     write('runner_standin', fox, 1.0, (fox.shape[1] / 2, fox.shape[0]), ['original/en5.txt'])
     said['runner'] = {'from': EN5, 'box': FOX_BOX, 'px': [fox.shape[1], fox.shape[0]]}
 
-    for src in (STAKES, GATE): shutil.copyfile(os.path.join(HERE, src), os.path.join(folder, src))
+    for src in (STAKES, GATE, BANNERS): shutil.copyfile(os.path.join(HERE, src), os.path.join(folder, src))
     part = {
         'part': PART, 'pack': PACK,
         'working': 'WORKING pictures cut by script for a look sheet (the lead\'s order of Dec 5, 2026, 3:44 AM MT): not approved, not in the game, in no pack the game loads.',

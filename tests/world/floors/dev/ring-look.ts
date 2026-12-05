@@ -32,6 +32,9 @@
 //   5. A Runner's ring: at the top and at the bottom the stakes leave the gate's place free; the gate barred
 //      is one picture between the two posts' feet, the gate unbarred its two posts, the bars leaning outside.
 //      The clear way between the posts is look.ts RING_GATE.widthL (`runner_ring_gate_width_L`).
+//   6. THREE LOOKS for the twenty-eighth sheet (the lead's rulings of Dec 5, 2026, 4:39 AM MT), `RingLook`: the
+//      twenty-seventh sheet's (take 7's banners, the neat picket), take 10's bluer banners, and with them the
+//      uneven picket (RING_WALL.uneven: a size and a lean for each stake from the hash of its place).
 // It reads what it is handed and changes nothing; it keeps nothing between two pictures.
 import type { WorldSink } from '../../../../src/contracts/world';
 import { mix32 } from '../../../../src/core/rng';
@@ -61,17 +64,35 @@ export const RING_WALL = {
   shade: { colour: 0x141008, alpha: 0.3, wide: 0.75, deep: 0.3 },
   /** How far past a gate's post the stakes begin, as a share of a stake's width. */
   gateGap: 0.2,
+  /** Take 10's banners (assets-src/walls-la1/ring.py, `blue_<i>`): how many were cut. */
+  blues: 5,
+  /**
+   * THE UNEVEN PICKET (the lead's word of Dec 5, 2026, 4:39 AM MT: "uneven heights and a lean of a few degrees
+   * picked by the same hash of the place"; no take, the same twelve pictures): a stake stands at a size from
+   * `small` to `large` of its picture's own and leans up to `leanDeg` to either side, about its foot; both
+   * from the hash of its place's count, the same in every picture. The foot line is laid for the largest, so
+   * that no tip comes nearer the ring than the neat picket's; the feet stand nearer each other (`pitchShare`
+   * of a stake's width), so that the smallest two side by side still touch.
+   */
+  uneven: { small: 0.86, large: 1.1, leanDeg: 3.5, pitchShare: 0.82 },
+  /** How near the solid edge a banner of the upper half may hang: a share of the band (the lower half's hang from the tips' line, tipInBand). */
+  bannerInBand: 0.05,
 } as const;
+
+/** Which banners hang and how the stakes stand: the twenty-seventh sheet's look is `grey` and `neat`. */
+export interface RingLook { banners: 'grey' | 'blue' | 'none'; picket: 'neat' | 'uneven' }
+export const RING_LOOK_27: RingLook = { banners: 'grey', picket: 'neat' };
 
 /** The gates of the ring drawn: none (a boss's ring), both barred, or the one named unbarred. */
 export type RingGates = 'none' | 'barred' | 'top' | 'bottom';
 
-interface Piece { frame: string; x: number; y: number; key: number }
+interface Piece { frame: string; x: number; y: number; key: number; scale: number; rot: number }
 
 const TURN = Math.PI * 2;
+const DEG = TURN / 360;
 
 /** The wall of a ring, whole: its stakes, banners and gates. Gives how many pictures it laid. */
-export function ringWall(sink: WorldSink, ring: { x: number; y: number; r: number }, bandL: number, gates: RingGates): number {
+export function ringWall(sink: WorldSink, ring: { x: number; y: number; r: number }, bandL: number, gates: RingGates, look: RingLook = RING_LOOK_27): number {
   const part = RING_WALL.part;
   const first = frameInfo(`${part}/stake_0`);
   if (first === null) return 0;
@@ -82,6 +103,12 @@ export function ringWall(sink: WorldSink, ring: { x: number; y: number; r: numbe
     tall = Math.max(tall, f.hL);
     wide += f.wL / RING_WALL.stakes;
   }
+  const un = RING_WALL.uneven;
+  const uneven = look.picket === 'uneven';
+  // A banner's spar lies on the tips of the stakes as painted; the foot line of the lower half is laid for the
+  // tallest a stake can stand.
+  const tips = tall;
+  if (uneven) tall *= un.large;
   const foot = ring.r + bandL * RING_WALL.footInBand;
   const low = ring.r + bandL * RING_WALL.tipInBand;
   /** The foot of a thing `h` tall at the place `a` of the ring (see 2). */
@@ -100,7 +127,7 @@ export function ringWall(sink: WorldSink, ring: { x: number; y: number; r: numbe
     before = at;
   }
   const whole = along[n]!;
-  const count = Math.max(1, Math.round(whole / (wide * RING_WALL.pitchShare)));
+  const count = Math.max(1, Math.round(whole / (wide * (uneven ? un.pitchShare : RING_WALL.pitchShare))));
   const pieces: Piece[] = [];
   const barred = frameInfo(`${part}/gate_barred`);
   const openLeft = frameInfo(`${part}/gate_open_left`);
@@ -117,21 +144,27 @@ export function ringWall(sink: WorldSink, ring: { x: number; y: number; r: numbe
     const frame = `${part}/stake_${which % RING_WALL.stakes}`;
     const at = footOf(a, tall);
     if (free > 0 && Math.abs(at.x - ring.x) < free + wide / 2) continue;
-    pieces.push({ frame, x: at.x, y: at.y, key: at.y });
+    // Two more numbers of the same hash, each 0 to 1: the size and the lean.
+    const u = ((which >>> 8) & 0xff) / 0xff, v = ((which >>> 16) & 0xff) / 0xff;
+    const scale = uneven ? un.small + (un.large - un.small) * u : 1;
+    const rot = uneven ? (v * 2 - 1) * un.leanDeg * DEG : 0;
+    pieces.push({ frame, x: at.x, y: at.y, key: at.y, scale, rot });
   }
   // The banners: each with its spar on the tips of the stakes at its place, laid after the stakes it hangs on.
-  for (let b = 0; b < RING_WALL.bannerAt.length; b++) {
-    const name = `${part}/banner_${b % RING_WALL.banners}`;
+  for (let b = 0; look.banners !== 'none' && b < RING_WALL.bannerAt.length; b++) {
+    const name = look.banners === 'blue' ? `${part}/blue_${b % RING_WALL.blues}` : `${part}/banner_${b % RING_WALL.banners}`;
     const f = frameInfo(name);
     if (f === null) continue;
     const at = footOf(RING_WALL.bannerAt[b]! * TURN, tall);
     if (free > 0 && Math.abs(at.x - ring.x) < free + f.wL / 2) continue;
     // The corner of the picture nearest the ring's middle is kept outside the circle `low` (see 2).
     const near = Math.max(0, Math.abs(at.x - ring.x) - f.wL / 2);
-    const reach = Math.sqrt(Math.max(0, low * low - near * near));
     const lower = Math.sin(RING_WALL.bannerAt[b]! * TURN) > 0;
-    const y = lower ? Math.max(at.y - tall, ring.y + reach) : Math.min(at.y - tall, ring.y - reach - f.hL);
-    pieces.push({ frame: name, x: at.x, y, key: at.y + f.wL });
+    // Take 10's banners on the upper half hang to just outside the solid edge; the twenty-seventh sheet's to the tips' line.
+    const keep = lower || look.banners === 'grey' ? low : ring.r + bandL * RING_WALL.bannerInBand;
+    const reach = Math.sqrt(Math.max(0, keep * keep - near * near));
+    const y = lower ? Math.max(at.y - tips, ring.y + reach) : Math.min(at.y - tips, ring.y - reach - f.hL);
+    pieces.push({ frame: name, x: at.x, y, key: at.y + f.wL, scale: 1, rot: 0 });
   }
   // The gates of a Runner's ring: at the top and at the bottom (LR277).
   if (gates !== 'none' && barred !== null) {
@@ -141,7 +174,7 @@ export function ringWall(sink: WorldSink, ring: { x: number; y: number; r: numbe
       for (const [frame, dx, f] of list) {
         if (f === null) continue;
         const y = side === 'top' ? ring.y - foot : ring.y + low + f.hL;
-        pieces.push({ frame, x: ring.x + dx, y, key: y });
+        pieces.push({ frame, x: ring.x + dx, y, key: y, scale: 1, rot: 0 });
       }
     }
   }
@@ -149,6 +182,6 @@ export function ringWall(sink: WorldSink, ring: { x: number; y: number; r: numbe
   const sh = RING_WALL.shade;
   for (const p of pieces) if (p.frame.includes('/stake_')) sink.add('disc', p.x, p.y, wide * sh.wide, wide * sh.deep, 0, sh.colour, sh.alpha);
   let laid = 0;
-  for (const p of pieces) if (lay(sink, p.frame, p.x, p.y)) laid++;
+  for (const p of pieces) if (lay(sink, p.frame, p.x, p.y, p.scale, false, p.rot)) laid++;
   return laid;
 }

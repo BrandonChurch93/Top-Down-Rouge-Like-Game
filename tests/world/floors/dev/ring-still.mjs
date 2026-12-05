@@ -3,6 +3,7 @@
 // the knight kept alive by the rules' own test switch, to the minute of a boss of the first land.
 //   node tests/world/floors/dev/ring-still.mjs --map                       the floor of each level, whole, for places.py
 //   node tests/world/floors/dev/ring-still.mjs --windows wide,phoneUpright  the stills, from out/work/floors/ring/places.json
+//   --looks   the three looks of the wall side by side (to out/work/floors/ring-looks/)
 //   --only boss|runner   one subject        --floors pale,dark        --packed   the packs under out/ are kept as they are
 // EVERY PICTURE IS DRAWN AT THE WHOLE TICK (alpha 1) by the page's own scene, after the scene was ticked with
 // that tick: not by window.game.draw(). It packs assets-src/ into out/work/floors/assets/ and the working cut
@@ -22,7 +23,7 @@ const seed = typeof a.seed === 'string' ? Number(a.seed) : cfg.seed ?? 1;
 const PACK_OUT = 'out/work/floors/assets';
 const RING_SRC = 'out/work/floors/ring-src';
 const RING_OUT = 'out/work/floors/assets-ring';
-const OUT = 'out/work/floors/ring';
+const OUT = a.looks ? 'out/work/floors/ring-looks' : 'out/work/floors/ring';
 const PAGE = '/tests/world/floors/dev/ring-wall.html';
 /**
  * THE SUBJECTS, the rider's way (no number of the game): the level of the first land whose first boss is the
@@ -115,7 +116,7 @@ try {
       await context.close();
     }
   } else {
-    const places = JSON.parse(readFileSync(at(`${OUT}/places.json`), 'utf8'));
+    const places = JSON.parse(readFileSync(at('out/work/floors/ring/places.json'), 'utf8'));
     for (const name of names) for (const subject of only) for (const floor of floors) {
       const place = places[subject][floor];
       const { context, page, errors, width, height } = await open(name);
@@ -129,7 +130,35 @@ try {
       if (rode.end !== 'fight') { failed = true; console.error(`ring still: ${tag}: no locked fight was reached (${rode.end})`); await context.close(); continue; }
       const ring = rode.fight.ring;
       const more = { window: name, width, height, subject, floor, seed, level: started.level, keptAlive: started.keptAlive, place, door };
-      if (subject === 'boss') {
+      if (a.looks) {
+        // THE LOOKS SIDE BY SIDE (the lead's word of Dec 5, 2026, 4:39 AM MT): the twenty-seventh sheet's wall,
+        // the same with take 10's banners, and the uneven picket with them (and each picket without a banner, for the
+        // script that reads the banners back from the picture); one tick, one view, the wall alone differs.
+        let under = null, state = 'wall', lay = null;
+        if (subject === 'boss') await page.evaluate(([n]) => window.ringDev.ticks(n), [WAY.afterLockTicks]);
+        else {
+          under = { x: ring.x, y: ring.y - ring.r + WAY.underGateL };
+          await page.evaluate(([g, n, s]) => window.ringDev.rideTo(g, n, s), [under, WAY.nearL, rode.clockS + 12]);
+        }
+        const waited = await calm(page, under);
+        const fight = await page.evaluate(() => window.ringDev.fightNow());
+        const at2 = await page.evaluate(() => window.ringDev.ticks(0));
+        const bodies = await page.evaluate(() => window.ringDev.bodiesNow());
+        const f = { ...more, fight, rider: { x: at2.x, y: at2.y }, tick: at2.tick, clockS: at2.clockS, bodies, waitedTicks: waited };
+        if (subject === 'runner') {
+          const where = { x: fight.ring.x, y: fight.ring.y - fight.ring.r + fight.boss.radius * 2.5 };
+          lay = { gates: 'none', runnerAt: where, laid: await page.evaluate(([w]) => window.ringDev.gate({ open: 'none', at: w, others: true }), [where]) };
+          state = 'barred';
+        }
+        await page.evaluate(() => window.ringDev.wall(true));
+        for (const [look, banners, picket] of [['grey-neat', 'grey', 'neat'], ['blue-neat', 'blue', 'neat'], ['blue-uneven', 'blue', 'uneven'], ['none-neat', 'none', 'neat'], ['none-uneven', 'none', 'uneven']]) {
+          await page.evaluate(([b, p]) => window.ringDev.look(b, p), [banners, picket]);
+          await still(page, `${tag}-${look}`, { ...f, state, look, ...(lay ? { standIn: lay } : {}) });
+        }
+        await page.evaluate(() => window.ringDev.wall(false));
+        await still(page, `${tag}-bare`, { ...f, state: 'bare', look: 'bare', ...(lay ? { standIn: lay } : {}) });
+        if (subject === 'runner') await page.evaluate(() => window.ringDev.gate(false));
+      } else if (subject === 'boss') {
         await page.evaluate(([n]) => window.ringDev.ticks(n), [WAY.afterLockTicks]);
         const waited = await calm(page, null);
         const fight = await page.evaluate(() => window.ringDev.fightNow());
