@@ -1,0 +1,399 @@
+#!/usr/bin/env python3
+"""Writes the prompts of Castellan Vane's sheets into original/prompts.json, each under the file its take is asked
+as, BEFORE the take is made.
+
+  python3 assets-src/body-la1-castellan-vane/make-prompts.py
+
+Each take is an edit of ONE passed-in row (rows.py: one figure of the approved picture several times in a row),
+passed in ALONE; figure 1 stays as it is (the yardstick, no key) and the others are new poses at its scale. The poses
+are the card's words (game-plan/ENEMIES-lords.md l.48 to l.125). The way is the Fox Plunder-Rider's baked sheets'.
+A prompt already in prompts.json is NOT written again: a made take keeps the words that made it.
+TAKES names for each file the row passed in and the model named in the call.
+"""
+import json, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MODEL = 'gpt_image_2_6_flare'
+
+LOOK = {
+    'p1': ("a tall knight in battered blue-grey steel plate armour trimmed with brass: a full closed helmet with a slit visor and a tall dark-blue feather plume, brass-edged "
+           "shoulder plates, a long dark-blue cloak with a pale gold border that hangs from his shoulders to his ankles, a blue tabard with a ragged pale hem down his front, "
+           "steel gauntlets, leg plates and boots. He carries a tall HALBERD: one straight brown wooden shaft with brass bands and a brass butt cap, a brass spike at its top, "
+           "one big curved crescent steel blade below the spike, and a small ragged blue pennon with a white castle tower hanging from the shaft under the blade"),
+    'p2': ("a grizzled knight in battered blue-grey steel plate armour trimmed with brass over chain mail: an open-faced half helmet with a short dark crest, his grey-bearded "
+           "face bare, brass-edged shoulder plates, mail sleeves, a short tattered dark-blue cloak torn off at his hips, a blue tabard with a ragged pale hem down his front, "
+           "steel gauntlets, leg plates and boots. Slung across his back is a short pole with a ragged blue BANNER bearing a white castle tower, which sticks up behind his "
+           "rear shoulder. He carries a tall HALBERD in both hands: one straight brown wooden shaft with brass bands, a spike and one big curved crescent steel blade at its "
+           "head; this halberd carries no pennon. In image 1 he is crouched in a low guard with the halberd level, its blade behind him to the left"),
+    'p3': ("a grizzled old knight, bare-headed, with cropped grey hair and a grey beard, in a battered blue-grey steel breastplate trimmed with brass over a long chain-mail "
+           "shirt with mail sleeves, mail leggings, steel knee plates and boots, a short torn dark-blue cloth at his hips, and a torn blue cloth with a white castle tower "
+           "wrapped round his forward upper arm. He wears no helmet and no cloak. In both hands he holds a SHORT BROKEN HALBERD like a short spear: a brown wooden shaft "
+           "broken off short, about as long as his two arms spread, with one hooked curved steel blade at its tip. In image 1 he is crouched low in a two-handed thrust to "
+           "the right"),
+}
+
+SAME = {
+    'p1': "the helmet, the breastplate and shoulder plates, the gauntlets, the leg plates and boots, the cloak's cloth and border, the tabard",
+    'p2': "the half helmet and his bearded face, the breastplate and shoulder plates, the mail sleeves, the gauntlets, the leg plates and boots, the tabard, the banner on his back",
+    'p3': "his bare grey head and beard, the breastplate, the mail sleeves and leggings, the knee plates and boots, the blue tower cloth on his arm",
+}
+WHO = {'p1': 'knight', 'p2': 'knight', 'p3': 'old knight'}
+
+HALBERD = {
+    'p1': ("THE HALBERD is one rigid straight pole and never bends; in every figure it is exactly as long as in figure 1 (from its butt to its spike a little longer than the "
+           "knight is tall from his boots to the top of his helmet), with the same crescent blade, the same spike and the same small blue tower pennon under the blade; the "
+           "pennon hangs or trails as the pose says. He never lets go of it: at least one gauntlet is always on the shaft."),
+    'p2': ("THE HALBERD is one rigid straight pole and never bends; in every figure it is exactly as long as in figure 1 (from its butt to its spike a little longer than the "
+           "knight would be tall standing upright), with the same one crescent blade and spike and NO pennon. He never lets go of it: at least one gauntlet is always on the "
+           "shaft. Each figure shows exactly one halberd. THE BANNER stays slung on his back on its short pole in every figure, the white tower on blue plainly seen, unless a "
+           "pose says he takes it in his hand. Standing upright he is about one and a half times as tall as figure 1 is in its crouch: the size of his head, armour and limbs "
+           "never changes."),
+    'p3': ("THE BROKEN HALBERD is one rigid straight short pole and never bends; in every figure it is exactly as long as in figure 1, with the same one hooked blade at its tip "
+           "and a splintered broken end at its butt. He never lets go of it: at least one hand is always on the shaft. Each figure shows exactly one weapon. Standing upright he "
+           "is about one and a half times as tall as figure 1 is in its crouch: the size of his head, armour and limbs never changes."),
+}
+
+
+def sheet(phase, count, act, poses, more=''):
+    n = {4: 'four', 5: 'five'}[count]
+    last = {4: 'FIGURES 2, 3 AND 4', 5: 'FIGURES 2, 3, 4 AND 5'}[count]
+    new = {4: 'three', 5: 'four'}[count]
+    return (f"Image 1 is a sprite sheet on a transparent background that shows the same figure {n} times in one row: {LOOK[phase]}.\n\n"
+            f"Redraw this sheet with exactly {n} figures in one row, with clear empty space between them. FIGURE 1, the leftmost, STAYS EXACTLY AS IT IS IN IMAGE 1: the same "
+            "place, the same size, the same pose, nothing changed.\n\n"
+            f"{last} are the same {WHO[phase]}, DRAWN AT EXACTLY THE SCALE OF FIGURE 1, in {new} new poses, each in the middle of the place where a figure of image 1 stands. In each of "
+            f"them these are exactly as large and painted exactly as in figure 1: {SAME[phase]}. Do not draw a figure smaller to make room: every pose fits in its place, and a pose that reaches wide uses the empty space "
+            "beside it. The knight faces right, in the same three-quarter side view as figure 1, in every figure.\n\n"
+            f"{HALBERD[phase]}\n\n"
+            "THE GROUND: there is no ground drawn. Every boot that a pose calls planted stands on one same invisible horizontal line, the line the boots of figure 1 stand on.\n\n"
+            f"THE ACT, left to right in the new figures: {act}\n\n{poses}\n\n{more}"
+            "Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same battered "
+            "blue steel and brass, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.\n\n"
+            "Fully transparent background. No ground, no floor, no cast shadow, no dust, no sparks, no motion lines, no speed streaks, no swing trail, no glow, no sparkle stars, "
+            "no breath cloud, no blood, no text, no letters, no numbers, no labels, no frames, no borders.\n\n"
+            "COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glints are amber, orange or gold.")
+
+
+WHOLE, TAKES = {}, {}
+
+TAKES['t1_p1march.png'] = 'passed-in/p1-five.png'
+WHOLE['t1_p1march.png'] = sheet('p1', 5,
+    "the knight marches to the right with a slow heavy tread, halts, and comes on guard.",
+    "2. Marching, first step: his forward leg (the one nearer the right edge) is straight and its heel has just come down and takes his weight; his rear leg is bent, its heel "
+    "lifted, only the toe on the line. He carries the halberd upright in both hands in front of him, tilted a little forward, its butt lifted clear of the ground, the blade "
+    "riding high above his helmet. The plume trails back to the left; the cloak hangs behind him and swings a little.\n"
+    "3. Marching, second step: the legs have changed places. The other leg is now forward and takes his weight; the leg that was forward is behind, its boot lifted clear of "
+    "the ground, the knee bent. The cloak swings back to the left and shows both legs to the knee. The halberd is still upright in both hands, its butt clear of the ground; "
+    "the plume trails back.\n"
+    "4. The halt, a held pose: his rear boot has closed up to a wide planted stance, both boots flat on the line, the knees straight. He plants the butt of the halberd on "
+    "the line beside his forward boot, both gauntlets HIGH on the shaft at chest and shoulder height, the shaft straight up and the blade upright above his helmet. The cloak "
+    "and the plume have settled and hang still.\n"
+    "5. On guard, a held pose: his feet are apart, the forward knee bent, his weight low. He holds the halberd in both hands slanted across his body, the butt low behind his "
+    "rear hip to the left, the spike and the crescent blade forward and up to the right at the height of his helmet, the blade's edge turned to the right. The pennon hangs. "
+    "The cloak hangs behind him.")
+
+TAKES['t1_p1sweeptell.png'] = 'passed-in/p1-four.png'
+WHOLE['t1_p1sweeptell.png'] = sheet('p1', 4,
+    "the knight winds up a heavy low sweep of the halberd: he draws the blade back behind him to the left, ready to swing it forward to the right. He does not swing yet.",
+    "2. The heel plants: he has stepped his forward boot down flat on the line and bent that knee; his rear elbow pulls back. The halberd, in both hands, has tipped from "
+    "upright to a slant: the butt forward and low to the right at knee height, the blade back over his rear shoulder to the upper left. The cloak swings.\n"
+    "3. The blade drops: the halberd now lies low and nearly level behind him, both hands on the shaft at his rear hip, the blade and spike pointing back to the LEFT at the "
+    "height of his knee, well clear behind the cloak; the butt points forward to the right past his forward hip. His chest turns away from the right, toward the viewer; his "
+    "helmet still looks to the right.\n"
+    "4. Coiled, a held pose: he is wound up as far as he can turn. Both knees are bent, the forward boot planted, his chest twisted round to the left, his forward shoulder "
+    "dropped and leading to the right; the halberd is held level at hip height far behind him, its blade the farthest thing to the LEFT, edge turned toward the right, ready "
+    "to be swung. His helmet looks to the right over the forward shoulder. The plume and the cloak are thrown a little to the right by the twist.")
+
+TAKES['t1_p1sweep.png'] = 'passed-in/p1-four.png'
+WHOLE['t1_p1sweep.png'] = sheet('p1', 4,
+    "the heavy low sweep itself: the halberd's blade swings round low from behind him on the left, across his front, to the right, and stops; then he gathers himself.",
+    "2. The blade enters low: his rear heel twists and his hips drive round. The halberd is in mid swing, level and LOW at the height of his shin, pointing down and toward "
+    "the viewer and a little to the right, the blade leading, both arms reaching down, his chest turned to the viewer. The cloak flies out to the left behind the turn.\n"
+    "3. The blade crosses the front, the farthest reach: he is in a deep wide lunge to the right, the forward knee bent low, the rear leg stretched straight back. Both arms "
+    "are stretched out to the RIGHT and the halberd lies level and low at knee height pointing straight to the RIGHT at its full length, the crescent blade and the spike "
+    "the farthest thing to the right, the blade's edge down. The cloak and the plume stream back to the left.\n"
+    "4. The catch: the swing has stopped past his forward hip. He stands half risen, feet wide, elbows bent, and has caught the shaft against his body: the halberd slants "
+    "with its blade low to the right near the ground line and its butt up behind his rear shoulder. His helmet is bowed a little. The cloak settles back around his legs.")
+
+TAKES['t1_p1thrusttell.png'] = 'passed-in/p1-four.png'
+WHOLE['t1_p1thrusttell.png'] = sheet('p1', 4,
+    "the knight winds up a straight spear thrust to the right with the halberd's top spike. He does not thrust yet.",
+    "2. The pole comes across the chest: he has lifted the halberd off the ground and holds it in both hands slanted across his breastplate, the butt down to the left by his "
+    "rear hip, the spike and blade up to the right above his forward shoulder. His feet are together, upright.\n"
+    "3. The step back: his rear boot has stepped back to the left and takes his weight on its heel, the rear knee bent; the forward leg is straight, its boot flat. The "
+    "halberd comes down toward level: both hands at his rear hip, the spike and blade pointing to the right and a little up, at the height of his chest.\n"
+    "4. Levelled, a held pose: he sits back on his bent rear leg, perfectly still, both gauntlets tight on the shaft at his rear hip, the rear elbow drawn far back. The "
+    "halberd is exactly LEVEL at the height of his waist, pointing straight to the RIGHT like a spear, the spike its foremost point, the crescent blade just behind the "
+    "spike with its edge down; the butt sticks out behind him to the left. His helmet is lowered behind the shaft, looking along it. The cloak hangs.")
+
+TAKES['t1_p1thrust.png'] = 'passed-in/p1-four.png'
+WHOLE['t1_p1thrust.png'] = sheet('p1', 4,
+    "the straight spear thrust itself to the right with the halberd's top spike, and how he gathers the halberd back.",
+    "2. The push: his rear heel drives off the line and his weight goes forward onto the bending forward knee. The halberd is level at waist height pointing straight to "
+    "the right; his rear hand shoves the shaft forward, his forward hand lets it slide, so that half of the shaft is already out in front of his forward hand.\n"
+    "3. The full thrust, the farthest reach: a deep long lunge to the right, the forward knee bent low over its boot, the rear leg stretched straight back, his body leaning "
+    "forward over the forward knee. Both arms are thrust out straight to the RIGHT; the halberd lies exactly level at waist height at its full length in front of him, the "
+    "spike and the blade the farthest thing to the right, far beyond his forward boot; only the last short piece of the shaft is still behind his hands. The cloak and the "
+    "plume stream straight back to the left.\n"
+    "4. Drawing in: he has pulled his forward boot half back and stands with bent knees; both elbows are folded close to his sides and the halberd is drawn in tight against "
+    "his body, slanted, the blade up to the right at the height of his helmet, the butt down to the left behind his rear heel, which is lifted. The cloak swings forward.")
+
+# Takes 4 and 5 (t1_p1sweep, t1_p1thrust) kept the passed-in figure's upright halberd head and pennon behind the helmet
+# beside the halberd the pose asked: two halberds in one figure. Asked again with this said outright.
+ONE = ("ONLY ONE HALBERD IN EACH FIGURE. The upright halberd that every figure of image 1 holds is NOT kept where it stood in figures 2, 3 and 4: it is that same one halberd, moved "
+       "to where the pose says. Each figure shows exactly one shaft, one spike, one crescent blade and one tower pennon, and they are where the pose puts them; nothing stands "
+       "up behind the helmet or the shoulder, and no second blade, second spike or second pennon is anywhere. The crescent blade is always plainly seen, broad, beside the "
+       "spike.\n\n")
+
+TAKES['t2_p1sweep.png'] = 'passed-in/p1-four.png'
+WHOLE['t2_p1sweep.png'] = sheet('p1', 4,
+    "the heavy low sweep itself: the halberd's blade swings round low from behind him on the left, across his front, to the right, and stops; then he gathers himself.",
+    "2. The blade enters low: his rear heel twists and his hips drive round. Both arms reach down and the halberd is in mid swing, slanting DOWN from his hands at his hip "
+    "to its blade, which is low in front of his shins, toward the viewer and a little to the right, almost on the ground line; the butt points up and back to the left behind "
+    "his rear elbow. His chest is turned to the viewer. The cloak flies out to the left behind the turn.\n"
+    "3. The blade crosses the front, the farthest reach: he is in a deep wide lunge to the right, the forward knee bent low, the rear leg stretched straight back. Both arms "
+    "are stretched out to the RIGHT and the halberd lies level and low at knee height pointing straight to the RIGHT at its full length, the crescent blade and the spike "
+    "the farthest thing to the right, the blade's edge down, the pennon trailing under the shaft. The cloak and the plume stream back to the left.\n"
+    "4. The catch: the swing has stopped past his forward hip. He stands half risen, feet wide, elbows bent, and has caught the shaft against his body: the halberd slants "
+    "with its blade low to the right near the ground line and its butt up behind his rear shoulder. His helmet is bowed a little. The cloak settles back around his legs.",
+    more=ONE)
+
+TAKES['t2_p1thrust.png'] = 'passed-in/p1-four.png'
+WHOLE['t2_p1thrust.png'] = sheet('p1', 4,
+    "a straight spear thrust to the right with the halberd's top spike: levelled and held, then the push, and afterwards how he stands spent.",
+    "2. Levelled, a held pose: he sits back on his bent rear leg, perfectly still, both gauntlets tight on the shaft at his rear hip, the rear elbow drawn far back. The "
+    "halberd is exactly LEVEL at the height of his waist, pointing straight to the RIGHT like a spear: the spike is its foremost point and the broad crescent blade sits "
+    "just behind the spike with its edge turned down, the pennon hanging under it; the butt sticks out behind him to the left. His helmet is lowered, looking along the "
+    "shaft. The cloak hangs.\n"
+    "3. The push: his rear heel drives off the line and his weight goes forward onto the bending forward knee. The halberd is level at waist height pointing straight to "
+    "the right; his rear hand shoves the shaft forward and his forward hand lets it slide, so that half of the shaft is already out in front of his forward hand, the spike "
+    "and the crescent blade well ahead of his forward knee.\n"
+    "4. Spent, a held pose: he stands upright and open, feet apart, his chest and breastplate turned square toward the viewer and lifted as he breathes in, his shoulders "
+    "dropped. He holds the halberd loosely in one gauntlet at his side; its shaft slants down to the right and the spike and the crescent blade rest LOW on the ground line "
+    "to the right of his forward boot, the butt up beside his shoulder. His helmet is bowed. The cloak hangs.",
+    more=ONE)
+
+# PHASE II: every sheet a row of four (the yardstick is the approved Phase II figure in its crouch).
+def p2(name, act, poses):
+    TAKES[name] = 'passed-in/p2-four.png'
+    WHOLE[name] = sheet('p2', 4, act, poses)
+
+
+p2('t1_p2march.png',
+   "the knight stalks to the right with the halberd carried low, and comes on guard.",
+   "2. Stalking, first step: he walks upright but hunched a little forward. His forward leg (the one nearer the right edge) is straight and its heel has just come down "
+   "and takes his weight; his rear leg is bent, its heel lifted, only the toe on the line. He carries the halberd LOW in both hands across his hips, slanting down to the "
+   "right, the blade and spike low in front of his forward shin, the butt up behind his rear hip. The torn cloak swings a little.\n"
+   "3. Stalking, second step: the legs have changed places. The other leg is now forward and takes his weight; the leg that was forward is behind, its boot lifted clear "
+   "of the ground, the knee bent. The halberd is still carried low across his hips, blade low to the right; the torn cloak swings back to the left.\n"
+   "4. On guard, a held pose: feet wide apart and flat on the line, both knees bent, his weight low and even. He holds the halberd in both hands level at his hip, pointing "
+   "to the right, the spike and the crescent blade forward of his forward knee with the blade's edge down, the butt behind him. His bearded face looks to the right.")
+
+p2('t1_p2piketell.png',
+   "the knight calls a row of iron pikes up out of the paving: he lifts the halberd, plants its butt and spreads his free hand over the ground. Nothing comes out of the "
+   "ground in this sheet; no pike is drawn.",
+   "2. The pole across his crest: he stands upright, feet apart, and has raised the halberd in both hands LEVEL above his head, across the crest of his helmet, the blade "
+   "to the right, the butt to the left, both arms up.\n"
+   "3. The butt planted: he has brought the halberd down upright in front of him and planted its butt on the line beside his forward boot; his rear hand grips the shaft "
+   "at the height of his chest, the blade upright above his head. His other arm, the free one, reaches forward and down to the right, the gauntlet open with its fingers "
+   "spread toward the ground.\n"
+   "4. The palm flat, a held pose: he has sunk into bent knees, the halberd still upright with its butt planted and one gauntlet on the shaft. His free arm is stretched "
+   "out to the right at the height of his hip, the gauntlet held perfectly FLAT, palm down, fingers together, as if pressing something down. His face looks down along "
+   "the arm.")
+
+p2('t1_p2pike.png',
+   "the knight has called the pikes up and now lets them go: he turns his palm up, then lowers the halberd and lifts it away. No pike is drawn in this sheet.",
+   "2. The palm turns up, sharp: knees bent, the halberd upright with its butt planted and one gauntlet on the shaft. His free arm is flung UP to the right to the height "
+   "of his shoulder, the gauntlet open with the palm turned UP and the fingers spread, as if lifting something out of the ground. His head is thrown back a little, his "
+   "mouth open in a shout.\n"
+   "3. The pole tip dropped: he stands half upright, feet apart. He holds the halberd in both hands slanted down to the right, its blade and spike resting low on the "
+   "ground line in front of him, the butt up by his rear shoulder. His head is turned away from the right and looks out toward the viewer, watching.\n"
+   "4. Lifting the butt: he stands upright, feet together, and has lifted the halberd clear of the ground, upright in front of his chest in both hands, the blade above "
+   "his head, the butt at the height of his knee. His face looks to the right again.")
+
+p2('t1_p2banner.png',
+   "the knight calls his men to the gate with the banner from his back: he reaches for it, lifts the tower high, and puts it back. In this sheet the banner leaves his "
+   "back and is held in his free hand; the halberd stays in his other hand.",
+   "2. Reaching back: he stands upright and square, feet apart, his shoulders squared. The halberd stands upright beside him, its butt on the line, held in his forward "
+   "gauntlet. His other arm reaches up and back over his rear shoulder and grips the short pole of the banner on his back.\n"
+   "3. The tower raised, a held pose: he stands at his full height and thrusts the banner straight up above his head in his raised fist, the arm straight, the ragged blue "
+   "cloth with the white castle tower spread open to the viewer and plainly seen, the highest thing in the figure. Nothing is on his back now. The halberd still stands "
+   "upright in his other gauntlet, its butt on the line. His head is thrown back, his mouth open in a shout.\n"
+   "4. Back on guard: the banner is slung on his back again as in figure 1. His free hand has dropped to the shaft; he leans forward with bent knees and brings the "
+   "halberd down in both hands, slanted, the blade forward and low to the right at knee height, the butt up behind his rear shoulder.")
+
+p2('t1_p2thrusttell.png',
+   "the knight winds up a straight spear thrust to the right with the halberd's top spike, and begins it.",
+   "2. The pole comes across the chest: he stands upright, feet together, and holds the halberd in both hands slanted across his breastplate, the butt down to the left by "
+   "his rear hip, the spike and blade up to the right above his forward shoulder.\n"
+   "3. Levelled, a held pose: he sits back on his bent rear leg, perfectly still, both gauntlets tight on the shaft at his rear hip, the rear elbow drawn far back. The "
+   "halberd is exactly LEVEL at the height of his waist, pointing straight to the RIGHT like a spear: the spike is its foremost point and the broad crescent blade sits "
+   "just behind the spike with its edge turned down; the butt sticks out behind him to the left. His bearded face is lowered, looking along the shaft.\n"
+   "4. The push: his rear heel drives off the line and his weight goes forward onto the bending forward knee. The halberd is level at waist height pointing straight to "
+   "the right; his rear hand shoves the shaft forward and his forward hand lets it slide, so that half of the shaft is already out in front of his forward hand, the spike "
+   "and the crescent blade well ahead of his forward knee.")
+
+p2('t1_p2thrust.png',
+   "the straight spear thrust itself to the right with the halberd's top spike, and how he stands after it.",
+   "2. The full thrust, the farthest reach: a deep long lunge to the right, the forward knee bent low over its boot, the rear leg stretched straight back, his body leaning "
+   "forward over the forward knee. Both arms are thrust out straight to the RIGHT; the halberd lies exactly level at waist height at its full length in front of him, the "
+   "spike and the crescent blade the farthest thing to the right, far beyond his forward boot; only the last short piece of the shaft is still behind his hands. The torn "
+   "cloak streams straight back to the left.\n"
+   "3. Drawing in: he has pulled his forward boot half back and stands with bent knees; both elbows are folded close to his sides and the halberd is drawn in tight against "
+   "his body, slanted, the blade up to the right at the height of his head, the butt down to the left behind his rear heel, which is lifted.\n"
+   "4. Spent, a held pose: he stands upright and open, feet apart, his chest and breastplate turned square toward the viewer and lifted as he breathes in, his shoulders "
+   "dropped, his mouth open. He holds the halberd loosely in one gauntlet at his side; its shaft slants down to the right and the spike and the crescent blade rest LOW on "
+   "the ground line to the right of his forward boot, the butt up beside his shoulder.")
+
+p2('t1_p2flinch.png',
+   "the knight is struck and recoils, then stands at ease.",
+   "2. Struck: a blow from the right has hit him. His head and his forward shoulder are thrown back to the left, his back arched, his forward boot lifted off the line as "
+   "he rocks onto his rear heel; his forward arm is flung up and open, and he holds the halberd in his rear gauntlet alone, upright but tilted back to the left. His eyes "
+   "are shut tight and his teeth bared.\n"
+   "3. Catching himself: he is bent forward at the waist, both boots back on the line and wide apart, both gauntlets on the shaft again; the halberd stands slanted in "
+   "front of him with its butt on the line and he leans his weight on it. His head hangs, looking at the ground.\n"
+   "4. Standing, a held pose: he stands at his full height, upright and still, feet a little apart, facing right. The halberd stands upright beside his forward boot, its "
+   "butt on the line, held in his forward gauntlet at the height of his chest, the blade above his head; his other arm hangs at his side. His bearded face looks to the "
+   "right. The torn cloak hangs.")
+
+# PHASE III: every sheet a row of four (the yardstick is the approved Phase III figure in its low thrust).
+def p3(name, act, poses):
+    TAKES[name] = 'passed-in/p3-four.png'
+    WHOLE[name] = sheet('p3', 4, act, poses)
+
+
+p3('t1_p3march.png',
+   "the old knight comes on to the right, tired and dogged, the broken halberd held like a short spear, and comes on guard.",
+   "2. Trudging, first step: he walks upright but stooped. His forward leg (the one nearer the right edge) is straight and its heel has just come down and takes his "
+   "weight; his rear leg is bent, its heel lifted, only the toe on the line. He carries the broken halberd in both hands at his hip, slanting down to the right, the hooked "
+   "blade low in front of his forward knee.\n"
+   "3. Trudging, second step: the legs have changed places. The other leg is now forward and takes his weight; the leg that was forward is behind, its boot lifted clear "
+   "of the ground, the knee bent. The broken halberd is still at his hip in both hands, the hooked blade low to the right; the torn cloth at his hips swings back.\n"
+   "4. On guard, a held pose: feet wide apart and flat on the line, both knees bent, his weight low. He holds the broken halberd in both hands level at his waist, pointing "
+   "to the right, the hooked blade forward of his forward knee. His bearded face glares to the right.")
+
+p3('t1_p3hooktell.png',
+   "the old knight winds up a backhanded sweep of the hook: he loads the blade beside his forward hip and looks away over his other shoulder. He does not swing yet.",
+   "2. The shaft across his knees: he stands with bent knees, feet apart, and holds the broken halberd in both hands flat and LEVEL across the front of his knees, the "
+   "hooked blade to the right, the broken butt to the left.\n"
+   "3. The hand slides back: his forward hand has slid back along the shaft to meet his rear hand, both hands now close together near the broken butt; the hooked blade "
+   "has swung forward and down to the right, beside and just ahead of his forward hip, low. His shoulders begin to turn to the left.\n"
+   "4. Loaded, a held pose: he is wound up, knees bent, his weight on his forward leg. The hooked blade is held low beside his forward hip on the right, its hook turned "
+   "back toward the left; both arms are drawn across his body. His chest is turned toward the viewer and his HEAD IS TURNED AWAY from the right: he looks back over his "
+   "other shoulder to the LEFT.")
+
+p3('t1_p3hook.png',
+   "the backhanded sweep itself: the hook swings round low from his right, back across his front, to the left behind him; then he stumbles and catches himself.",
+   "2. The hook enters low: his rear heel pulls back and his hips begin to reverse. Both arms reach down to the right and the broken halberd slants down from his hands to "
+   "its hooked blade, which is low on the right near the ground line, the hook leading back toward the left. His head still looks to the left.\n"
+   "3. The sweep's end, the farthest reach: his hips have turned right round to the LEFT. He stands in a wide stance with both arms swung across to the left; the broken "
+   "halberd is level at the height of his chest and points to the LEFT behind him, the hooked blade the farthest thing to the left, the broken butt by his upper arm on the "
+   "right. His chest is turned to the left and his head looks to the left along the blade. The torn cloth flies out to the right.\n"
+   "4. The stumble: he has stumbled one step, off balance, facing right again: one boot is lifted and crossing in front of the other, his body tipped forward, and one hand "
+   "has caught the shaft at its middle while the other arm is flung out for balance; the broken halberd hangs slanted, the hooked blade down by his knee.")
+
+p3('t1_p3lasttell.png',
+   "the old knight gathers himself for a last headlong charge to the right, the broken halberd levelled like a spear. His feet do not move yet.",
+   "2. The halberd goes low: he bends forward, his forward shoulder dropped, and lowers the broken halberd in both hands until the hooked blade is at the height of his "
+   "shin, pointing to the right and down.\n"
+   "3. The rear knee folds: he has sunk deep, the rear knee bent almost to the line and the rear heel lifted like a sprinter's, the forward boot flat. The torn cloth at "
+   "his hips hangs straight down. The broken halberd is level at the height of his hip, the hook turned so that its curve shows in profile, pointing to the right.\n"
+   "4. Set, a held pose: coiled like a spring in the same deep crouch, his body leaning far forward over the forward knee, his head low and his bearded face glaring to the "
+   "right. Both hands drive the broken halberd forward at arm's length, level, the hooked blade well ahead of his forward boot. Both boots still hold their place on the "
+   "line.")
+
+p3('t1_p3last.png',
+   "the last headlong charge itself to the right, the broken halberd driven ahead of him like a spear, and the skidding stop.",
+   "2. The push off: his rear leg has driven straight and its boot leaves the line; the forward knee lifts. His body leans far forward to the right, almost falling into the "
+   "run; both hands hold the broken halberd level at his hip, the hooked blade ahead of him.\n"
+   "3. Full forward lean, travelling: he runs flat out to the right in the longest stride, his body leaning forward at a steep slant, the forward leg reaching far ahead "
+   "with its heel about to land, the rear leg stretched far back off the line. Both arms are thrust out ahead and the broken halberd is level at the height of his chest, "
+   "the hooked blade the farthest thing to the right. His mouth is open in a roar. The torn cloth and the blue tower cloth on his arm stream straight back to the left.\n"
+   "4. The skid: both boots are planted far apart and flat, the forward leg straight and braced out ahead of him to the right, the rear knee bent, his body thrown BACK "
+   "against the stop, leaning to the left. The broken halberd is still level in both hands, pointing to the right. The torn cloth swings forward to the right.")
+
+p3('t1_p3lastrec.png',
+   "after the charge: the old knight gathers himself, or he goes down on a knee spent and hauls himself up by the haft.",
+   "2. The shaft before the chest: his rear knee has dipped low without touching the line, and he swings the broken halberd UPRIGHT in front of his chest in both hands, "
+   "the hooked blade above his head, the broken butt at his belt. His head is up, looking to the right.\n"
+   "3. The knee lands, a held pose: he is down on his rear knee, which rests on the line, the forward boot flat with its knee up. The broken halberd is out to the SIDE, "
+   "toward the viewer and to the right, its hooked blade resting low on the line and pointing away from him, held loosely in one hand. His other hand is on his raised "
+   "knee. His chest is turned to the viewer and heaves; his head hangs and his mouth is open.\n"
+   "4. Pulling himself up: the broken halberd stands upright with its broken butt planted on the line in front of him, the hooked blade up; both hands grip the shaft high "
+   "and he hauls himself up by it, the rear knee just leaving the line, his back bent, his head between his arms.")
+
+p3('t1_p3thrusttell.png',
+   "the old knight winds up a short straight thrust to the right with the broken halberd, and begins it.",
+   "2. The pole comes across the chest: he stands upright, feet together, and holds the broken halberd in both hands slanted across his breastplate, the broken butt down "
+   "to the left by his rear hip, the hooked blade up to the right above his forward shoulder.\n"
+   "3. Levelled, a held pose: he sits back on his bent rear leg, perfectly still, both hands tight on the shaft at his rear hip, the rear elbow drawn far back. The broken "
+   "halberd is exactly LEVEL at the height of his waist, pointing straight to the RIGHT, the hooked blade its foremost point, just ahead of his forward hand. His "
+   "bearded face is lowered, looking along the shaft.\n"
+   "4. The push: his rear heel drives off the line and his weight goes forward onto the bending forward knee; both arms begin to straighten and the broken halberd, level "
+   "at waist height, is pushed out to the right, the hooked blade ahead of his forward knee.")
+
+p3('t1_p3thrust.png',
+   "the short straight thrust itself to the right with the broken halberd, and how he stands after it.",
+   "2. The full thrust, the farthest reach: a deep long lunge to the right, the forward knee bent low over its boot, the rear leg stretched straight back, his body leaning "
+   "forward over the forward knee. Both arms are thrust out straight to the RIGHT; the broken halberd lies exactly level at waist height in front of him, the hooked blade "
+   "the farthest thing to the right, beyond his forward boot. The torn cloth streams back to the left.\n"
+   "3. Drawing in: he has pulled his forward boot half back and stands with bent knees; both elbows are folded close to his sides and the broken halberd is drawn in tight "
+   "against his body, slanted, the hooked blade up to the right at the height of his head, the broken butt down by his rear hip. His rear heel is lifted.\n"
+   "4. Spent, a held pose: he stands upright and open, feet apart, his chest and breastplate turned square toward the viewer and lifted as he breathes in, his shoulders "
+   "dropped, his mouth open. He holds the broken halberd loosely in one hand at his side, slanting down to the right, its hooked blade resting LOW near the ground line to "
+   "the right of his forward boot.")
+
+p3('t1_p3flinch.png',
+   "the old knight is struck and recoils, then stands.",
+   "2. Struck: a blow from the right has hit him. His head and his forward shoulder are thrown back to the left, his back arched, his forward boot lifted off the line as "
+   "he rocks onto his rear heel; his forward arm is flung up and open, and he holds the broken halberd in his rear hand alone, its blade tipped up and back. His eyes are "
+   "shut tight and his teeth bared.\n"
+   "3. Catching himself: he is bent forward at the waist, both boots back on the line and wide apart, both hands on the shaft again; the broken halberd stands in front of "
+   "him with its broken butt on the line and he leans his weight on it. His head hangs, looking at the ground.\n"
+   "4. Standing, a held pose: he stands at his full height, upright and still, feet a little apart, facing right, his chest rising with a breath. He holds the broken "
+   "halberd in his forward hand, upright beside him, the hooked blade at the height of his head, the broken butt at his knee; his other arm hangs at his side. His bearded "
+   "face looks to the right.")
+
+# PHASE I again: the flinch and the challenge; the first gate (the card: `unhooks the mantle and lifts the face guard`).
+TAKES['t1_p1flinch.png'] = 'passed-in/p1-four.png'
+WHOLE['t1_p1flinch.png'] = sheet('p1', 4,
+    "the knight is struck and recoils; and, apart from that, his challenge as he enters.",
+    "2. Struck: a blow from the right has hit him. His helmet and his forward shoulder are thrown back to the left, his back arched, his forward boot lifted off the line as "
+    "he rocks onto his rear heel; his forward arm is flung up and open, and he holds the halberd in his rear gauntlet alone, upright but tilted back to the left, its butt "
+    "off the ground. The plume whips forward to the right; the cloak swings forward round his legs.\n"
+    "3. Catching himself: he is bent forward at the waist, both boots back on the line and wide apart, both gauntlets on the shaft again; the halberd stands slanted in "
+    "front of him with its butt on the line and he leans his weight on it, the blade above his helmet. His helmet hangs, looking at the ground. The cloak hangs.\n"
+    "4. The challenge, a held pose: he stands at his full height, feet apart, chest out. He holds the halberd out to the right at arm's length in his forward fist, upright, "
+    "its butt planted on the line a step in front of his forward boot, the blade high above his helmet; the tower pennon snaps out to the right in a gust. His other fist is "
+    "on his hip. The cloak billows out to the left behind him.",
+    more=ONE)
+
+TAKES['t1_gate1.png'] = 'passed-in/p1-four.png'
+WHOLE['t1_gate1.png'] = sheet('p1', 4,
+    "the knight, hard hit, throws off his cloak and opens his helmet to fight on.",
+    "2. Staggered: he is bent forward, knees bent, leaning on the halberd, which stands upright with its butt on the line, gripped in his forward gauntlet at the height of "
+    "his chest. His other gauntlet is at his throat on the brass clasp of the cloak. His helmet is bowed.\n"
+    "3. The cloak comes off: he has straightened up. His free arm is flung out behind him to the left and has torn the cloak from his shoulders: the whole blue cloak "
+    "hangs in the air behind him from that fist, clear of his back, falling. His shoulders, back and legs are bare of it now, steel plate all the way down. The halberd "
+    "stands upright in his forward gauntlet.\n"
+    "4. The face guard up, a held pose: he wears NO cloak. He stands square, feet apart. His free gauntlet has pushed the visor of his helmet UP onto its brow: his "
+    "bearded face, grey beard and hard eyes are bare and plainly seen under the raised visor. The plume is broken off short, a ragged stub of dark feathers. The halberd "
+    "stands upright in his forward gauntlet, its butt on the line.",
+    more=ONE)
+
+
+def main():
+    path = os.path.join(HERE, 'original', 'prompts.json')
+    have = json.load(open(path)) if os.path.exists(path) else {}
+    for name, text in WHOLE.items():
+        if name in have:
+            if have[name]['prompt'] != text:
+                print(f'{name}: its take keeps the words that made it (make-prompts.py differs now)')
+            continue
+        have[name] = {'prompt': text, 'passedIn': TAKES[name], 'model': MODEL}
+        print('written', name, len(text), 'chars')
+    json.dump(have, open(path, 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    main()
