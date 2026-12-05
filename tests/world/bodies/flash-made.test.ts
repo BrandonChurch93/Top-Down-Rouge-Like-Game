@@ -3,7 +3,10 @@
 // plain frame, so that the scene can match it within 1 of 255), and a test that holds the made flash to today's
 // frames. No look changes."). The rule is src/world/bodies/flash.ts (flashOf, flashFrom). This file holds it to every
 // flash frame of the bodies' builder's five parts as it lies in assets-src/ today: pixel for pixel, no channel off.
-import { readFileSync } from 'node:fs';
+// SINCE THE LEAD'S RULING OF Dec 4, 2026, 11:12 PM MT the flash of a whole key is a file of assets-src/ (flash/<key>.png,
+// written by derive.py as before) and a frame of no pack (part.json names it no more; flash-out.test.ts): this file
+// reads those FILES. The flash of the two layers of a head that travels stays a frame of part.json.
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { FLASH, flashFrom, flashOf } from '../../../src/world/bodies/flash';
@@ -49,24 +52,23 @@ describe('THE FLASH MADE AT THE DRAW: the rule (flash.ts) against today\'s flash
   });
 
   for (const part of BODIES) {
-    it(`${part}: every flash frame the draw makes is today's frame pixel for pixel (no channel off); every key has one`, () => {
+    it(`${part}: the flash file of every whole key (flash/<key>.png) is what the rule makes of the key's own frame, pixel for pixel (no channel off); every key has one, and part.json names none of them for a pack`, () => {
       const frames = framesOf(part);
       const flashes = [...frames.keys()].filter((n) => n.startsWith(FLASH.prefix));
-      const made = flashes.filter((n) => flashFrom(`${part}/${n}`) !== null);
-      const stored = flashes.filter((n) => flashFrom(`${part}/${n}`) === null);
-      expect(made.length).toBeGreaterThan(0);
-      expect(stored.length > 0).toBe(WITH_LAYERS.includes(part));
-      for (const name of made) {
-        const from = flashFrom(`${part}/${name}`)!.slice(part.length + 1);
-        const plain = frames.get(from);
-        expect(`${name} of ${plain?.name}`).toBe(`${name} of ${from}`);
-        const key = readPng(join(ROOT, 'assets-src', part, plain!.file)), flash = readPng(join(ROOT, 'assets-src', part, frames.get(name)!.file));
+      // what part.json still names of the flash is what the draw cannot make: the layers, where the part has them
+      expect(flashes.filter((n) => flashFrom(`${part}/${n}`) !== null)).toEqual([]);
+      expect(flashes.length > 0).toBe(WITH_LAYERS.includes(part));
+      // every whole key of the part (what is no edge, no flash and no layer)
+      const keys = [...frames.keys()].filter((n) => !n.startsWith(FLASH.prefix) && !n.startsWith('edge-') && !FLASH.stored.some((l) => n.startsWith(l)));
+      expect(keys.length).toBeGreaterThan(0);
+      for (const name of keys) {
+        expect(flashFrom(`${part}/${FLASH.prefix}${name}`)).toBe(`${part}/${name}`);
+        const key = readPng(join(ROOT, 'assets-src', part, frames.get(name)!.file)), flash = readPng(join(ROOT, 'assets-src', part, 'flash', `${name}.png`));
         expect([flash.width, flash.height]).toEqual([key.width, key.height]);
         expect(`${name}: ${off(flashOf(key.rgba), flash.rgba)} bytes off`).toBe(`${name}: 0 bytes off`);
       }
-      // every whole key of the part (what is no edge, no flash and no layer) has its flash among the made
-      const keys = [...frames.keys()].filter((n) => !n.startsWith(FLASH.prefix) && !n.startsWith('edge-') && !FLASH.stored.some((l) => n.startsWith(l)));
-      expect(made.map((n) => n.slice(FLASH.prefix.length)).sort()).toEqual(keys.sort());
+      // and flash/ holds no file that is no key's
+      expect(readdirSync(join(ROOT, 'assets-src', part, 'flash')).sort()).toEqual(keys.map((k) => `${k}.png`).sort());
     });
   }
 
