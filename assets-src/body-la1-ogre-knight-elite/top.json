@@ -1,8 +1,8 @@
 {
  "part": "body-la1-ogre-knight-elite",
- "topL": 1.5428,
- "at": "body-la1-ogre-knight-elite/edge-strike-1 Braced Shove, elite Heavy Shieldbearer strike tick 60",
- "posesL": 1.5428,
+ "topL": 1.5335,
+ "at": "body-la1-ogre-knight-elite/flash-head-death-1 death tick 0.25",
+ "posesL": 1.5335,
  "framesL": 1.5319,
  "made": "BODIES_WRITE=1 npx vitest run tests/world/bodies/top.test.ts, from public/assets/la1/pack.json (npm run art) and the painter's poses; never typed by hand"
 }

@@ -34,6 +34,7 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   { id: 'enemy_la1_ogre_knight', pack: 'la1', part: 'body-la1-ogre-knight', forms: ['regular', 'event', 'helper'] },
   { id: 'enemy_la1_boar_raider', pack: 'la1', part: 'body-la1-boar-raider-elite', forms: ['elite'], elite: true },
   { id: 'enemy_la1_gargoyle_hound', pack: 'la1', part: 'body-la1-gargoyle-hound-elite', forms: ['elite'], elite: true },
+  { id: 'enemy_la1_ogre_knight', pack: 'la1', part: 'body-la1-ogre-knight-elite', forms: ['elite'], elite: true },
   // THE BRIGAND CROSSBOWMAN AND THE WARHORN HERALD, after the lines that stood (the places in this list are
   // read by tests). The mapper's row O1183; the lead's word of Dec 5, 2026, 12:18 AM MT. Painted by the knight's painter, in its folders (part.json: 23 whole keys and their outline
   // pair, no flash frame; BODIES 7, 863f81f8); their lines are this folder's. Each is a 1x regular of its

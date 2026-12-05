@@ -94,6 +94,10 @@ def main():
     shared = sorted(k for names in sheets.values() for k in names if k not in ('cal', 'unused'))
     sheets.update(own['sheets'])
     spec['sheets'] = sheets
+    if own.get('rearHeel'):
+        # an own sheet set by the rear boot's heel, as the regular's of that clip is (cut-keys.py of a body
+        # whose card stamps within its stance); a sheet the elite left out is named no longer
+        spec['rearHeel'] = [s for s in spec.get('rearHeel', []) if s in sheets] + list(own['rearHeel'])
     if own['sheets']:
         spec['note'] += (f" This elite's own sheets ({', '.join(sorted(own['sheets']))}; own.json) hold its own keys of "
                          f"{', '.join(sorted(own_clips))}; every other key is its regular's.")
