@@ -1,10 +1,10 @@
 {
- "tree": "TREE: aae00eed5157fd4e6a0606b3440eac170f2ea417, with 9 uncommitted file(s) of src/ or assets-src/",
- "dataSet": "e4a6165a44535914f82ed41eb6250cc2d880b0d7cd6f6656d74f5ac3866e1109",
+ "tree": "TREE: 06e154202c169eb1d48e1a9d0fd63a271804d7ec, no uncommitted file of src/ or assets-src/",
+ "dataSet": "51ca9190b72ed0083b78e8dff02190c5e8e7d1b4d1490f01a4f98c28b34143a4",
  "by": "markOver (a box of the ground), as the scene's sink answers; the fallback (inMark alone, places) beside it",
  "packs": {
   "common": [
-   "d95511e997c7512834b9778f6659719b66d0dbf31fb1b5080ce6363f6a61d8ec"
+   "37e355e3c2408f9c424956bf7ac6e0e957b98d5cad92e3a80c55fb5fdec09e32"
   ],
   "items": [
    "351452cee04ecd3a8ce40970ad6feff101de21f6d7b7731ad148810dabb4639d",
@@ -63,9 +63,12 @@
    "8167429e06e7a5e9f9ce58a18f8f700c4236cb4045bd5c760c5d0592479d92c9"
   ],
   "la1": [
-   "52093160a56c2022f2fabd555551c100fe05270707760be623311dd236abf616",
-   "b252b22a648d31608d968e12c4f743d4edef73f74e42f064adf745760543b1d3",
+   "33220e23e9da51af74da257ff1f0eb4087d2b624d51246bd8f075cdc38561c3a",
+   "085f2fd62f3b761f9074b13b0f75bfee622d17c0665e0faec38ec9ca72854543",
    "5f656fe1a55da3e91bd4b3277731256dd0c1521eaa5220f41945fc7f4fdcefe8"
+  ],
+  "la4": [
+   "382f62b5c11bafca3e3876d8c364efd725c0210b80572911f6481db46306af57"
   ],
   "ui": [
    "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
@@ -439,7 +442,7 @@
    "mostTurnsAt": null,
    "plainByMissileAloneBodyTicks": 0,
    "heldNotPainted": 0,
-   "endsAsStored": false
+   "endsAsStored": true
   },
   {
    "ride": "judged/la1-1-none-seed-20261203-phone-upright.json",
@@ -503,21 +506,21 @@
   }
  },
  "pair": {
-  "sheet": "Dusk Knight - Ice of a Freeze over a danger mark, the tick on which the most held bodies turn on the stored rides, before and after, wide at 100 percent - 2258x1845.jpg",
+  "sheet": "Dusk Knight - Ice of a Freeze over a danger mark, the tick on which the most held bodies turn on the stored rides, before and after, wide at 100 percent - 2258x1818.jpg",
   "stills": [
    {
     "what": "before",
     "tick": 8062,
     "steps": 8262,
     "held": 17,
-    "sha256": "9b53cbb12eacbc3fdbacb646a86a30c48088f782c2c85bd7ece2957249a7eb62"
+    "sha256": "7f48b09ba8f22f2e3fa5f583bcdf8c585160773889645670d549d28ade768b19"
    },
    {
     "what": "after",
     "tick": 8063,
     "steps": 8263,
     "held": 17,
-    "sha256": "d9eda7d875b0e9e4e6a00bb09ed0aa30d080b8380da67b4d966c3eb993d5e8f8"
+    "sha256": "5afaced39b4e1b7a8212c05588d0b91f154491fe368dbe0a2ce5b69e88f848cd"
    }
   ],
   "differPx": {
@@ -531,6 +534,6 @@
   "window": "wide",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
-  "sheetTree": "TREE: b61ac2b8f5b6b94ab161b4a44677802c4b1296eb, with 9 uncommitted file(s) of src/ or assets-src/ (the 9 are src/data of 425af596, the rides' data set; the measure and the stills were made on aae00eed, one commit of this sheet's script before)"
+  "sheetTree": "TREE: 06e154202c169eb1d48e1a9d0fd63a271804d7ec, no uncommitted file of src/ or assets-src/"
  }
 }
