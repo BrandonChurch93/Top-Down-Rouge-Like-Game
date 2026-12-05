@@ -2,7 +2,8 @@
 // Ironclad Captain, and the land's two further giants, the Giant Gargoyle Hound and the Giant Battering Rammer;
 // land 2's three giants: the Giant Briar Thrall, the Giant Dire Wolf and the Giant Barkskin Treant; land 1's
 // second named elite, the Houndmaster; and land 3's three giants: the Giant Bog Drowned, the Giant Marsh Leech and
-// the Giant Mire Troll.
+// the Giant Mire Troll; and land 4's three giants: the Giant Sand Skitterer, the Giant Jackal Raider and the Giant
+// Sandstone Golem.
 // Two doors, one list:
 //   BODIES        the lines /root/bodies_builder's `installBodies()` names after its own (src/world/bodies/index.ts);
 //   installBig()  the pack's install line (/root/sheets_builder's): names the same lines, safe to call twice,
@@ -15,9 +16,9 @@ import { CAPTAIN_PART, captainBody } from './captain';
 import { GIANT_RAMMER_PART, chargerGiantBody } from './charger';
 import type { EliteBody } from './elite';
 import { elitePainter } from './elite';
-import { GIANT_HOUND_PART, GIANT_LEECH_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
-import { GIANT_BOAR_PART, GIANT_DROWNED_PART, GIANT_THRALL_PART, giantBody } from './giant';
-import { GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
+import { GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
+import { GIANT_BOAR_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, giantBody } from './giant';
+import { GIANT_GOLEM_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
 import { HOUNDMASTER_PART, houndmasterBody } from './houndmaster';
 import { OGRE_PART, ogreBody } from './ogre';
 import type { BigBody } from './painter';
@@ -68,6 +69,9 @@ const treantOnce = once(() => heavyGiantBody(GIANT_TREANT_PART));
 const drownedOnce = once(() => giantBody(GIANT_DROWNED_PART));
 const leechOnce = once(() => flankerGiantBody(GIANT_LEECH_PART));
 const trollOnce = once(() => heavyGiantBody(GIANT_TROLL_PART));
+const skittererOnce = once(() => giantBody(GIANT_SKITTERER_PART));
+const jackalOnce = once(() => flankerGiantBody(GIANT_JACKAL_PART));
+const golemOnce = once(() => heavyGiantBody(GIANT_GOLEM_PART));
 
 let houndmaster: EliteBody | null = null;
 function houndmasterOnce(): EliteBody {
@@ -87,6 +91,9 @@ const HOUNDMASTER = partKeys(HOUNDMASTER_PART);
 const DROWNED = partKeys(GIANT_DROWNED_PART);
 const LEECH = partKeys(GIANT_LEECH_PART);
 const TROLL = partKeys(GIANT_TROLL_PART);
+const SKITTERER = partKeys(GIANT_SKITTERER_PART);
+const JACKAL = partKeys(GIANT_JACKAL_PART);
+const GOLEM = partKeys(GIANT_GOLEM_PART);
 
 /** Every big body that has a painter, whether a pack of the game holds its frames or not. The dev page draws from this list. */
 export const LINES: readonly BodyLine[] = [
@@ -102,6 +109,9 @@ export const LINES: readonly BodyLine[] = [
   { pack: DROWNED.pack, look: DROWNED.look, form: DROWNED.form, painter: (frames: FrameBook) => bigPainter(drownedOnce(), frames) },
   { pack: LEECH.pack, look: LEECH.look, form: LEECH.form, painter: (frames: FrameBook) => bigPainter(leechOnce(), frames) },
   { pack: TROLL.pack, look: TROLL.look, form: TROLL.form, painter: (frames: FrameBook) => bigPainter(trollOnce(), frames) },
+  { pack: SKITTERER.pack, look: SKITTERER.look, form: SKITTERER.form, painter: (frames: FrameBook) => bigPainter(skittererOnce(), frames) },
+  { pack: JACKAL.pack, look: JACKAL.look, form: JACKAL.form, painter: (frames: FrameBook) => bigPainter(jackalOnce(), frames) },
+  { pack: GOLEM.pack, look: GOLEM.look, form: GOLEM.form, painter: (frames: FrameBook) => bigPainter(golemOnce(), frames) },
 ];
 
 /** A line that waits: a body whose painter stands and whose frames the pack on disk does not hold. */
@@ -142,6 +152,9 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
   { part: GIANT_DROWNED_PART, keys: DROWNED, radiusL: () => drownedOnce().radiusL },
   { part: GIANT_LEECH_PART, keys: LEECH, radiusL: () => leechOnce().radiusL },
   { part: GIANT_TROLL_PART, keys: TROLL, radiusL: () => trollOnce().radiusL },
+  { part: GIANT_SKITTERER_PART, keys: SKITTERER, radiusL: () => skittererOnce().radiusL },
+  { part: GIANT_JACKAL_PART, keys: JACKAL, radiusL: () => jackalOnce().radiusL },
+  { part: GIANT_GOLEM_PART, keys: GOLEM, radiusL: () => golemOnce().radiusL },
 ];
 
 /**
@@ -173,14 +186,14 @@ export function installBig(): number {
   return BODIES.length;
 }
 
-export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART } from './giant';
+export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART } from './giant';
 export { ogreBody, OGRE_PART } from './ogre';
 export { captainBody, CAPTAIN_PART } from './captain';
 export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
 export { namedEliteBody } from './named';
 export type { CardPrefix } from './named';
-export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART } from './flanker';
-export { heavyGiantBody, GIANT_TREANT_PART, GIANT_TROLL_PART } from './heavy';
+export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_JACKAL_PART } from './flanker';
+export { heavyGiantBody, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_GOLEM_PART } from './heavy';
 export { chargerGiantBody, GIANT_RAMMER_PART } from './charger';
 export { elitePainter, elitePoseAt, eliteMomentOf, eliteAttackOf, eliteRingOf, eliteRingSteps } from './elite';
 export type { EliteBody, EliteClips, EliteAttack, EliteMoment, ElitePose } from './elite';
