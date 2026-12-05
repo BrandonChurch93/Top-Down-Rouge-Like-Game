@@ -63,7 +63,7 @@ console.log(`settings parsed: ${c.settingsParsed}; kept as the plan's text, not 
 for (const n of built.notParsed.filter((x) => x.what === 'setting')) console.log(`  not parsed: ${n.name} (${n.file}:${n.line})${built.viewOfSetting[n.name] ? `; read as the view ${built.viewOfSetting[n.name]}` : ''}`);
 console.log(`not parsed, all kinds: ${c.notParsed} (each by name with its file and line in ${rel(path.join(dataDir, 'provenance/not-parsed.json'))})`);
 console.log(`settings that differ between two places of the plan: ${c.differInsideThePlan}`);
-console.log(`strings: ${c.strings} (${c.stringsInTextFile} in the text file, ${c.stringsInOtherFiles} in other plan files); rank cards: ${c.rankCards}; placeholders: ${c.placeholders}`);
+console.log(`strings: ${c.strings} (${c.stringsInTextFile} in the text file, ${c.stringsInOtherFiles} in other plan files, ${c.stringsLaidAsPicks} laid as marked picks by pipeline/words.picks.tsv); rank cards: ${c.rankCards}; placeholders: ${c.placeholders}`);
 console.log(`sound events: ${c.soundCues}; music: ${c.music}`);
 console.log(`plan tables carried: ${c.planTables} (${c.planTableRows} rows); interface lists: ${c.uiFiles}`);
 console.log(`first run: ${c.firstRun.needs} needs under ${c.firstRun.sections} plan headings, ${c.firstRun.tables} tables, ${c.firstRun.settingsNamed} setting names; the level: ${c.firstRun.levelBodies} bodies, ${c.firstRun.levelFights} fights`);

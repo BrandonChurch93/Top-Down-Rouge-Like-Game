@@ -9,6 +9,7 @@ import { FLAG } from '../index';
 import type { BodyClips, Moment } from './clip';
 import { clipsOf, frameOf, poseAt } from './clip';
 import { mixRgb } from './colour';
+import { FLASH, flashFrom } from './flash';
 import { glassStands, iceOverMark, iceVeil, layIce, noteBody } from './ice';
 import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 
@@ -163,6 +164,18 @@ export function eliteLines(): { readonly rim: readonly Line[]; readonly ring: re
  */
 export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0, veteran = veteranBit()): WorldPainter {
   const look = edgeAndShadow();
+  // Which plain frame a flash frame of this body is the shape of, where the draw can make it and the book holds
+  // that frame (flash.ts, flashFrom; null: it stays stored): asked once a frame's name, kept for the painter.
+  const made = new Map<string, string | null>();
+  const madeOf = (flash: string): string | null => {
+    let from = made.get(flash);
+    if (from === undefined) {
+      from = flashFrom(flash);
+      if (from !== null && !frames(from)) from = null;
+      made.set(flash, from);
+    }
+    return from;
+  };
   // PICK (game-plan/BALANCE-feel.md l.222 gives one shadow, 0.75 L wide, for every enemy; l.235 gives the
   // Fodder a drawn length under it): the shadow is no wider than the body's drawn length, and keeps the plan's shape.
   const shadowShare = Math.min(1, body.drawnL / look.shadowWL);
@@ -202,9 +215,18 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     const shift = alpha >= 1 ? headShift(body.part, key, pose.toward, pose.travel, frames, headCapL) : null;
     // One picture of the key, moved by (sx, sy) L of the picture's own space: it moves by its anchor, so the
     // facing's mirror, the squash and the lean take a moved head with the body.
+    // THE FLASH MADE AT THE DRAW (flash.ts; the contract's WorldSink.shapeOf): a flash frame is its plain frame's
+    // shape in one colour, so where the sink has the word and the draw can make it (madeOf: not a layer of
+    // FLASH.stored), the plain frame's shape is asked by the flash frame's own numbers, in its place of the
+    // order; where the sink has not the word, the stored frame as before it. No look changes.
     const one = (name: string, x: number, y: number, rgb: number, a: number, sx = 0, sy = 0): void => {
-      const p = frames(`${body.part}/${name}`);
-      if (p) sink.picture(`${body.part}/${name}`, x, y, p.wL * scale * item.facing, p.hL * scale * (1 + pose.squash), rot, rgb, a, p.ax - sx / p.wL, p.ay - sy / p.hL);
+      const frame = `${body.part}/${name}`;
+      const p = frames(frame);
+      if (!p) return;
+      const w = p.wL * scale * item.facing, h = p.hL * scale * (1 + pose.squash), ax = p.ax - sx / p.wL, ay = p.ay - sy / p.hL;
+      const from = sink.shapeOf !== undefined && name.startsWith(FLASH.prefix) ? madeOf(frame) : null;
+      if (from !== null) sink.shapeOf!(from, x, y, w, h, rot, rgb, a, ax, ay);
+      else sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay);
     };
     // One layer of the key (`kind` empty, `edge-` or `flash-`): the whole key's, or, while the head travels,
     // what stays and the head moved by its shift.
