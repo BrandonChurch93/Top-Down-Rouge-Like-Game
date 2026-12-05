@@ -3,6 +3,40 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-T: THE THREE RIDES ANEW ON T44'S HEAD a3d67a98 (Dec 4, 2026, 10:38 PM MT)
+
+The rev: ONE child of the head of trial t44, a3d67a98d0ffb900ca3f5f7a03e3a21cde15fcfd (the lead's mail of
+10:29 PM). It holds the three files of replays/, replays/README.md and this entry; no code. Made by
+`node bots/run.mjs --record replays` on the bare head, 10:33:12 to 10:36:57 PM, exit 0 ("3 of 3 replays
+recorded", 222.1 s). The data set read from src/data/MANIFEST.json: c3806d43db8c1acad837e150093b2448d58c543cf01c38be113b73402ab7cc70
+(t43's was 51ca9190). src/data/MANIFEST.json does not move by this rev.
+
+MEASURED, each file read against its file of t43 (0111db56), key by key:
+
+| ride | steps | checkpoints | end | hash of the last checkpoint | inputs | start | steps and end | checkpoint hashes |
+|---|---|---|---|---|---|---|---|---|
+| la1-1-none-seed-0.json | 42,154 | 117 | clear at tick 41,466 | 28973691d328111d | stand | stands | stand | 117 of 117 move, no tick or cause moves |
+| la1-1-none-seed-3.json | 13,961 | 48 | death at tick 13,578 | 68c1caa70a192771 | stand | stands | stand | 48 of 48 move, no tick or cause moves |
+| la1-1-all-seed-0.json | 39,096 | 128 | clear at tick 38,165 | a8440652b18c9966 | stand | stands | stand | 128 of 128 move, no tick or cause moves |
+
+So the boss roles' three mends of the Runner's ride and the enemies' exact cut of the march move no input, no
+step and no end of a ride of LA1.1: banked gold, run level and kills at the end are those of t43 (1,133, 25,
+3,313; 221, 15, 1,159; 1,442, 33, 5,795, read from the files' `end`).
+
+A FINDING ON THE HASHES. I recorded the three first on the first cut 4b7a59ab (10:12 to 10:15 PM, before the
+head was named; not committed). Those files and these differ in `buildCommit` and in every checkpoint hash and
+in nothing else, with one data set and no line of src/sim between the two trees. MEASURED on the head's tree:
+the file of seed 3 made on 4b7a59ab replays equal there (48 of 48, end hash 9695f6f64d26bc7d) and the file
+made on the head replays equal there too (48 of 48, end hash 68c1caa70a192771). So a ride's hashes move with
+the build it names, read from its own file, and a ride recorded on one tree stays good on a later tree whose
+rules and data stand. On 4b7a59ab the three passed `node tools/replay.mjs --twice --all-rates` (3 of 3, 10:16
+to 10:24 PM) and tsc was 0; tests/bots/replays.test.ts and tests/ui/words-made.test.ts were 2 of 2 files, 7 of
+7 tests there; `node tools/determinism.mjs --replays-only` passed my three and refused the six judged rides by
+name for their data set (51ca9190), which are the capture builder's to make anew.
+
+NOT MEASURED at the commit: the replay of the three, tsc and the two test files on this sha; they follow the
+push and go to the lead by mail and into the next entry. PICKS: 0 new.
+
 ## RIDERS-S: THE REPORT OF T43'S MEASURES OVER MAIN e72159e3, AND THE REPLAY PROOF OF T43 (Dec 4, 2026, 9:31 PM MT)
 
 The rev: a merge of main e72159e37b65f10ae78241cfa8d759b338da1fe3 (t43 landed) into my branch and this entry.
