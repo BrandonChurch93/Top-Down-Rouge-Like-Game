@@ -489,6 +489,54 @@ export interface WeaponsModule {
    * `hardSlowS` seconds, on locomotion only, the strongest slow standing. `source` is the pickup's kind word.
    */
   freeze?(state: State, ctx: Ctx, enemyId: number, freezeS: number, hardSlow: number, hardSlowS: number, source: string): void;
+  /**
+   * R111 (kit/REQUESTS.md; the weapons' builder's row of Dec 4, 2026, 12:27 PM MT with the lords' builder's
+   * yes; the manager's BUILD-57, point 5 (its question 4), work/manager/BUILD-57.md l.35: "Bleed and Burn
+   * end on the lord at each gate"), for the lords (ENEMIES-lords.md l.38, "cancel every tell, strike, pool,
+   * helper and old-phase damage over time on the lord"): every Bleed and every Burn that stands on this body ends now. No tick of them is paid after the
+   * call, on this tick or later; the shared key `burning` goes with the Burn. Nothing else on the body
+   * ends (Chill, a Freeze, Rot, Shock, a root, a slow, the Chain, a card's mark). It sends no event and
+   * pays no tick. It may be called from inside enemies.damage or boss.damage, so from inside the weapons'
+   * own step while their tick loop runs; a body that is gone or unknown is passed by. It is the weapons'
+   * because the Bleed and the Burn stand in their status bag, which no other module reads (as `freeze`).
+   * WHO CALLS IT: the lords' frame in its gate alone, today (src/sim/boss/lords/frame.ts, gate()), as
+   * `ctx.modules.weapons.endDots?.(state, ctx, body.id)`; a second caller is a new row. No state field, no
+   * event, no hashed key. Absent = nothing ends, as before.
+   */
+  endDots?(state: State, ctx: Ctx, enemyId: number): void;
+}
+
+/**
+ * R89 (the lead's ruling of Dec 4, 2026, 4:50 AM MT: "the land's rule at a giant's inherited attack goes
+ * through a SEAM OF THE CONTRACT ... a word by which a boss's body asks its land's rule at an inherited
+ * attack's start and strike"; game-plan/ENEMIES-behaviours.md l.159, "If this body carries a land rule,
+ * apply it to this attack as on its regular (LR74), including Fae Glamour for the Giant Gloam Hound
+ * (LR55)"; ENEMIES-bosses.md l.612, the giants that carry one): how the land's rules answered a boss's body
+ * whose inherited card is ready (EnemiesModule.landRuleStart). 'none': no rule took the tick, the body goes
+ * on as ever. 'step': a rule took the body's place of the land and began a step that carries the body
+ * (Fae Glamour's, l.595): the boss does nothing more with the body on this tick and asks `landRuleCarry`
+ * from the next tick on. 'wait': a rule took the tick with no place (it waits for one): no card begins on
+ * this tick and the body moves as ever.
+ */
+export const LAND_RULE_STARTS = ['none', 'wait', 'step'] as const;
+export type LandRuleStart = (typeof LAND_RULE_STARTS)[number];
+
+/**
+ * R89: where and how a boss's body's inherited attack ended, as the land's rules are told of it
+ * (EnemiesModule.landRuleEnded). The same four things a regular's hand tells of its own card's end.
+ */
+export interface LandRuleEnd {
+  /**
+   * The ground point the attack ended at: the stopped feet of a rush (the Giant Cut-in, the Giant Ram), the
+   * tip of a standing cone (the Giant Hook, the Giant Shield Shove).
+   */
+  at: Vec;
+  /** The attack's bearing as it was locked, a unit vector. */
+  dir: Vec;
+  /** The heading of the attack's card, as the plan writes it and the data's tables are read by it. */
+  card: string;
+  /** True for a rush that a solid or a root stopped short of its lane's end. */
+  blocked: boolean;
 }
 
 /** S4, src/sim/enemies/: the regular bodies, their elite forms, the named elite, attack cards, contact, removal. */
@@ -502,9 +550,28 @@ export interface EnemiesModule {
   spawn(state: State, ctx: Ctx, request: SpawnRequest): Enemy;
   /**
    * For the weapons: a hit on any enemy. A body owned by the boss is passed on to boss.damage. Whichever of
-   * the two lands the hit emits `enemyHit`, once; the weapons never do (revision 1). A hit on a gone or an
-   * untargetable body is turned away HERE, for the boss's bodies too: this is the one place, and boss.damage
-   * is never asked for such a body.
+   * the two lands the hit emits `enemyHit`, once; the weapons never do (revision 1). A hit on a gone body,
+   * and a BLOW on an untargetable body, is turned away HERE, for the boss's bodies too: this is the one
+   * place, and boss.damage is never asked for a gone body or by a blow on a body that is not to be hit.
+   * A TICK OF A STATUS IS NO BLOW (`kind: 'status'`; the manager's BUILD-55, point 5, work/manager/
+   * BUILD-55.md l.39 to l.43, which overturns the reading of ENEMIES-behaviours.md l.462 for a status
+   * alone: "A BLEED OR A BURN PAYS EACH TICK AS IT COMES DUE, UNDER GROUND AS ABOVE IT"; BUILD-57, point 3,
+   * BUILD-57.md l.20: "A TICK OF A BLEED OR A BURN PAYS ON A BODY WHEREVER THE PLAN DOES NOT CALL THAT BODY
+   * INVULNERABLE, UNHITTABLE OR GONE"; BALANCE-build.md l.92, "Stop on death and expiry, not on an
+   * out-of-view target"). So untargetable alone does not turn a tick away:
+   *  - on a body of the enemies' that is no part (the Burrower under the soil) it lands, here, and a body
+   *    it kills dies a true death where it is (BUILD-55 5 (b));
+   *  - on a body of the boss's that is not to be hit, the answer is the boss's, by the state the body is in
+   *    (BUILD-57 3 (a) and (b): it pays in the Marksman's unseen leap and on the Skylord out of the view; it
+   *    is lost, the status's time running on, in the Gold-Thief's dive, on a boss's body leaving, and on a
+   *    lord in its entrance, in a phase break, dying or under a card's own shield). Row R117 builds it
+   *    (the lead's mail of Dec 4, 2026, 2:39 PM MT): the enemies hand such a tick on to boss.damage, which
+   *    guards by its own state, so boss.damage MAY be asked for an untargetable body of its own by a tick,
+   *    and by a tick alone. Until R117 stands the enemies turn it away, as built;
+   *  - on a part outside the time its card makes it a target it answers nothing (BUILD-57 3 (c)), and on a
+   *    part "A TICK IS DAMAGE AND NEVER A HIT" (BUILD-57, point 4, l.28): where a card counts hits or asks
+   *    for a hit made from a place, a tick is none. The part's owner reads the hit's kind for it.
+   * No new word: the hit's own `kind` is the whole of it, and a sender of a tick fills it.
    */
   damage(state: State, ctx: Ctx, hit: EnemyHit): EnemyHitResult;
   /**
@@ -539,6 +606,66 @@ export interface EnemiesModule {
    * before, and no card of Phase 1 reads it.
    */
   pushShare?(state: State, ctx: Ctx, enemy: Enemy, from?: Vec): number;
+  /**
+   * R89, the four calls by which a boss's body asks its land's rule at an inherited attack (LR74; see
+   * LAND_RULE_STARTS). The boss calls them for a body it owns, where a regular's hand of the enemies asks
+   * the same of its own card; the enemies' side fills them, each rule answering for the bodies that carry
+   * it (a body that carries none is answered as if no rule stood); the boss imports nothing of
+   * src/sim/enemies. All four are optional and the stub holds none: a caller that finds none goes on as
+   * ever (the plain aim, no rule's start, no carry, no end told).
+   * PICK (ENEMIES-behaviours.md l.159, "apply it to this attack as on its regular", names no moment; the
+   * ruling names "start and strike"): the moments are the four a regular's own card has with a land rule,
+   * so that a rule is written once for both: the aim and the start at the attack's start, the step between
+   * the start and the tell, and the end of the strike. To undo: drop a call; no state is kept by them.
+   *
+   * landRuleAim: the land rules' say of the card's aim, asked where the body takes it and before its lane,
+   * its place and its way out are asked. `card` is the card's heading as the plan writes it; `plain` the
+   * body's own unit bearing. The answer is `plain` where no rule has a say, a unit bearing of a rule's own,
+   * or null: the card does not begin on this tick.
+   */
+  landRuleAim?(state: State, ctx: Ctx, body: Enemy, card: string, plain: Vec): Vec | null;
+  /**
+   * R89: a land rule's start before the body's own, asked once the inherited card is ready to make its
+   * attempt but for where the feet stand, the place and the way out ("test the fully formed copy's position
+   * first, rather than requiring the original feet to be in range", ENEMIES-behaviours.md l.595). `ready`
+   * reads the card's own When at `body.pos` as it stands when called and gives the shapes the card would
+   * lay from there, or null where it would not begin; a rule may set `body.pos` for the call and sets it
+   * back. The answer is one of LAND_RULE_STARTS.
+   */
+  landRuleStart?(state: State, ctx: Ctx, body: Enemy, ready: () => readonly LaidShape[] | null): LandRuleStart;
+  /**
+   * R89: true while a step that a rule began at `landRuleStart` carries the body, asked by the boss once a
+   * tick for a body between its cards, from the tick after the 'step' answer: the rule moved the body on
+   * this tick, the boss runs nothing of its own for it, and the body gives no touch ("During the step the
+   * real carrier stays hittable, but causes no body touch", l.597). On the first tick it answers false the
+   * body is the boss's again and its card is tried from where it stands, with its full tell ("immediately
+   * run the full parent Wind-up from that actual origin", l.596).
+   */
+  landRuleCarry?(state: State, ctx: Ctx, body: Enemy): boolean;
+  /**
+   * R89: the body's inherited attack ended, said by the boss once for each completed attack where the
+   * card's last strike is over (never for a cancelled one), as a regular's hand says its own card's end.
+   * The rules that follow an attack's end lay their effect from it, under their own caps and placement
+   * (ENEMIES-behaviours.md l.519, "Post-strike effects read the legal endpoint at the end of the parent
+   * move, using actual clipped travel").
+   */
+  landRuleEnded?(state: State, ctx: Ctx, body: Enemy, end: LandRuleEnd): void;
+  /**
+   * R97 (kit/REQUESTS.md; the lead's order of Dec 4, 2026, 9:16 AM MT; the manager's BUILD-53, point 10 (b),
+   * work/manager/BUILD-53.md l.60: "THE PROMISE IS OF THE BIRTH: the count told is the count born. What the
+   * director lays between the tell and the birth may not break it (the told places counted as taken from
+   * the tell, or its like; the way is the owners')"; point 10 at l.58, ENEMIES-elites.md l.21, "marking
+   * only the exact count of circles that will actually spawn"), for the director: the count of bodies the
+   * summons that stand have promised and not yet borne, one for each place a cast has told, from the tick of its tell to the tick of
+   * its birth. The director holds that room under its caps: the room of an event that falls due and the
+   * count at which the arrivals stop are lower by it. A promise is dropped, and the count falls on that
+   * tick, when the body is born, when its caster is gone, and when the caster ends the cast itself. Reads
+   * only; moves nothing and draws no number of a stream.
+   * Optional as every call added after the first contract, with the state alone (it asks nothing of a
+   * context); absent is 0: a module that summons nothing holds no word, and the stub holds none. The
+   * director reads this word and no bag of a body's `ai`.
+   */
+  promisedBirths?(state: State): number;
 }
 
 /** S5, src/sim/director/: the budget, the minute plan, caps, spawn places, elite slots, events. */
@@ -559,7 +686,12 @@ export interface BossModule {
   move(state: State, ctx: Ctx): void;
   /** Step 14: the warning of state.due.bossWarning starts. Clears due.bossWarning, sets clock.held. */
   warning(state: State, ctx: Ctx): void;
-  /** For the enemies: a weapon's hit on a body the boss owns. On the last boss's death sets clock.held to 'cleared'. */
+  /**
+   * For the enemies: a weapon's hit on a body the boss owns. On the last boss's death sets clock.held to 'cleared'.
+   * Asked for no gone body and by no blow on a body that is not to be hit (enemies.damage turns those away);
+   * by a tick of a status (`hit.kind` 'status') it may be asked for a body of its own that is not to be hit,
+   * and answers by that body's state (enemies.damage says the rule: BUILD-57, point 3; row R117).
+   */
   damage(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit): EnemyHitResult;
   /**
    * Revision 1, for the rider: the boss's rest after a Rise again (exact-rules J10; the setting

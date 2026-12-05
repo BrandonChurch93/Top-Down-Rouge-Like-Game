@@ -1,0 +1,1093 @@
+{
+ "state": "BUILT: 15 takes made, 33 keys cut of 33 by src/world/bodies/big/dev/build.py; part.json stands",
+ "id": "enemy_la4_giant_sandstone_golem",
+ "name": "Giant Sandstone Golem",
+ "land": 4,
+ "landName": "Scorched Wastes",
+ "giantOf": "Heavy Shieldbearer",
+ "card": {
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "from": 243,
+  "to": 260,
+  "head": {
+   "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+   "line": 243,
+   "quote": "### Giant Sandstone Golem"
+  }
+ },
+ "parent": {
+  "key": "EN16-3",
+  "name": "Sandstone Golem",
+  "where": "top right",
+  "sheet": "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png",
+  "blob": "1cc3b9c4c7d559466542f218fc7104378f2f1ce3",
+  "seed": [
+   1300,
+   300
+  ],
+  "box": [
+   1111,
+   23,
+   1614,
+   480
+  ],
+  "paintPx": 160782,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN16-3-sandstone-golem-cut.png",
+   "w": 503,
+   "h": 457,
+   "bytes": 443278,
+   "sha256": "e1833d6e92bb72cd59e55725ae69b58598f8703a12bbae322358883a7f15c6f9"
+  },
+  "crop": {
+   "file": "passed-in/EN16-3-sandstone-golem-crop.png",
+   "w": 551,
+   "h": 505,
+   "bytes": 376170,
+   "sha256": "26c1a9b62131a2c5c52fc01ce7c1058cabb0305f2338b825b5f4ada8172f4f8e"
+  }
+ },
+ "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-sandstone-golem-crop.png",
+  "of": "original/t1_look.png",
+  "ofSha256": "9f99cef400bb966766dbd6baa136b9cd9d725bdbc34724c7e9815cd4786640a0",
+  "box": [
+   25,
+   8,
+   1251,
+   1193
+  ],
+  "w": 1274,
+  "h": 1233,
+  "bytes": 2152499,
+  "sha256": "3c4362027ba5d4ed4d88acc9eb82ba905166679f222022e803bc66b1f0a28102",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  }
+ },
+ "gait": {
+  "card": "Slow",
+  "rest": "Slow",
+  "from": {
+   "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+   "line": 246,
+   "quote": "Travels at Slow with heavy, ground-shaking stomps, domed shield held angled across its front"
+  },
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1",
+   "opening-2"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+   "line": 250,
+   "quote": "Opening pose (held, and what breathes): 2 poses held and breathing"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 621,
+   "quote": "shield or bark arm planted in the ground, leaning on it, sap steaming from the cracks"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "line": 247,
+  "quote": "Painted apart: Bolted domed sandstone shield arm"
+ },
+ "toDraw": {
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "line": 245,
+  "quote": "Giant 2.5x painting to be drawn separately (never bitmap-scaled)"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "entry",
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 248,
+    "quote": "3 poses"
+   }
+  },
+  {
+   "clip": "rest",
+   "keys": [
+    "rest-1",
+    "rest-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 249,
+    "quote": "2 poses"
+   }
+  },
+  {
+   "clip": "opening",
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 250,
+    "quote": "2 poses"
+   }
+  },
+  {
+   "clip": "flinch",
+   "keys": [
+    "flinch-1",
+    "flinch-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 251,
+    "quote": "2 poses"
+   }
+  },
+  {
+   "clip": "death",
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3",
+    "death-4",
+    "death-5",
+    "death-6"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 252,
+    "quote": "6 poses"
+   }
+  },
+  {
+   "clip": "shove-tell",
+   "keys": [
+    "shove-tell-1",
+    "shove-tell-2",
+    "shove-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 254,
+    "quote": "Tell (3 poses)"
+   }
+  },
+  {
+   "clip": "shove-strike",
+   "keys": [
+    "shove-strike-1"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 254,
+    "quote": "Strike (1 impact pose"
+   }
+  },
+  {
+   "clip": "shove-recovery",
+   "keys": [
+    "shove-recovery-1",
+    "shove-recovery-2",
+    "shove-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 254,
+    "quote": "Recovery (3 poses"
+   }
+  },
+  {
+   "clip": "slam-tell",
+   "keys": [
+    "slam-tell-1",
+    "slam-tell-2",
+    "slam-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 258,
+    "quote": "Tell (3 poses"
+   }
+  },
+  {
+   "clip": "slam-strike",
+   "keys": [
+    "slam-strike-1"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 258,
+    "quote": "Strike (1 impact pose"
+   }
+  },
+  {
+   "clip": "slam-recovery",
+   "keys": [
+    "slam-recovery-1",
+    "slam-recovery-2",
+    "slam-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 258,
+    "quote": "Recovery (3 poses"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "figures": 1,
+   "keys": [],
+   "aspect_ratio": "1:1",
+   "passedIn": [
+    "passed-in/EN16-3-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "what": "the Giant Sandstone Golem's own painting, alone: the reference pose of every sheet after it",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 5,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-3",
+    "move-4"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the stomp, the card's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 246,
+     "quote": "Travels at Slow with heavy, ground-shaking stomps, domed shield held angled across its front"
+    }
+   ],
+   "gait": "Slow",
+   "pick": "four keys of the stomp, as the Keep's giant has four of its walk; the giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 248,
+     "quote": "1: huge iron-banded sandstone shield shoulders through the sand wall. 2: heavy blocky torso and stone feet stamp onto the arena flagstones, shaking up dust. 3: bare stone right fist clenches with a grinding crunch as teal eyes flare bright beneath the brow"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 3,
+   "keys": [
+    "rest-1",
+    "rest-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 249,
+     "quote": "1: solid wide-legged stance, domed shield squared forward, right fist hung low. 2: slight grinding shift of the shoulder blocks"
+    }
+   ],
+   "pick": "two keys, the card's two poses; the trickle of sand, the stir of the cloth and the pulse of the eyes between them are small motion by code and the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 3,
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the opening pose, winded",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 250,
+     "quote": "Opening pose (held, and what breathes): 2 poses held and breathing"
+    },
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 250,
+     "quote": "1: lower rim of the domed shield rests planted in the floor, giant leaning heavy onto the left forearm while the bare stone right fist hangs slack at its knee and pale teal dust vents from its exposed back seams. 2: blocky torso sags lower with a slow grinding groan, teal eye glow dimming"
+    }
+   ],
+   "pick": "two keys, the card's two poses; the venting dust is the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 3,
+   "keys": [
+    "flinch-1",
+    "flinch-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 251,
+     "quote": "1: stone torso rocks back half a step, mortar dust puffing from the shoulder joints. 2: heavy feet stamp down to lock stance again"
+    }
+   ],
+   "pick": "two keys, the card's two poses; the puff of mortar dust is the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_shovetell",
+   "piece": "shove-tell",
+   "figures": 4,
+   "keys": [
+    "shove-tell-1",
+    "shove-tell-2",
+    "shove-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Giant Shield Shove, here Sandstone Bulwark Shove",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 254,
+     "quote": "Tell (3 poses): wide stone heels grind into the floor, shield dipping enough to reveal the glowing teal eyes; upper iron rim tilts forward as torso rocks onto the back heel; bare right fist braces behind the lower shield rim while chin tucks low"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_shovestrike",
+   "piece": "shove-strike",
+   "figures": 2,
+   "keys": [
+    "shove-strike-1"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Giant Shield Shove",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 254,
+     "quote": "Strike (1 impact pose across 0.16 s): stamps forward within its stance without moving the foot anchor, punching the entire domed shield face outward across the Cone with indigo cloth trailing"
+    }
+   ],
+   "pick": "one key of the strike, the card's own count (`game-plan/ENEMIES-behaviours.md` gives the regular's move three, as the Keep's giant strikes on three; this card dresses it on one impact pose): the card, RULED by the lead (Dec 4, 2026, 3:53 PM MT).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_shoverecovery",
+   "piece": "shove-recovery",
+   "figures": 4,
+   "keys": [
+    "shove-recovery-1",
+    "shove-recovery-2",
+    "shove-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Giant Shield Shove",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 254,
+     "quote": "Recovery (3 poses across 0.70 s, guard down): domed shield hangs heavy and extended; torso leans slightly forward exposing its unguarded back blocks; slowly hauls the shield back to its ribs"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_slamtell",
+   "piece": "slam-tell",
+   "figures": 4,
+   "keys": [
+    "slam-tell-1",
+    "slam-tell-2",
+    "slam-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of Bulwark Slam, here Monolith Drop",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 258,
+     "quote": "Tell (3 poses across 1.0 s): bare stone right fist grips the edge of the bolted left-arm shield; both massive arms haul the domed shield high above the blocky head, teal eyes blazing beneath; holds poised at peak height with rose sand raining off the iron bands"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_slamstrike",
+   "piece": "slam-strike",
+   "figures": 2,
+   "keys": [
+    "slam-strike-1"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the release of Bulwark Slam",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 258,
+     "quote": "Strike (1 impact pose across 0.8 s): slams the lower iron rim of the domed shield straight down into the temple flagstones as the sandstone shockwave band starts outward from 1 to 4 L (Heavy)"
+    }
+   ],
+   "pick": "one key, the card's one impact pose; the band of the shockwave is the effects', not painted into a key.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_slamrecovery",
+   "piece": "slam-recovery",
+   "figures": 4,
+   "keys": [
+    "slam-recovery-1",
+    "slam-recovery-2",
+    "slam-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the recovery of Bulwark Slam, open from the back",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 258,
+     "quote": "Recovery (3 poses across 1.0 s, open from behind only for `open_bonus_giant`): shield edge wedged deep in the cracked stone; broad back blocks spread open venting pale teal dust; strains with both arms to wrench the shield upright again"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_deatha",
+   "piece": "death-a",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the death, its first three keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 252,
+     "quote": "1: 0.12 s hitstop freeze with a sandstone dust ring. 2: teal eyes flicker once and go dark. 3: iron straps snap off the domed shield with a dull clang. 4: shield tips flat onto the flagstones. 5: blocky torso and right arm unstack into a neat collapsing heap of rose stone. 6: stone heap crumbles into fading desert sand over 1.0 s"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_deathb",
+   "piece": "death-b",
+   "figures": 4,
+   "keys": [
+    "death-4",
+    "death-5",
+    "death-6"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the death, its last three keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 252,
+     "quote": "1: 0.12 s hitstop freeze with a sandstone dust ring. 2: teal eyes flicker once and go dark. 3: iron straps snap off the domed shield with a dull clang. 4: shield tips flat onto the flagstones. 5: blocky torso and right arm unstack into a neat collapsing heap of rose stone. 6: stone heap crumbles into fading desert sand over 1.0 s"
+    }
+   ],
+   "pick": "the card's six poses as six keys on two sheets: the first is the body struck rigid for the hitstop, the last is the low heap the code fades; the dust ring, the sparks and the fade are laid by code and by the effects, not painted into a key.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "again": [
+  {
+   "file": "t2_entry",
+   "piece": "entry",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the last try laid a pale haze over the whole picture and a soft shadow round every figure. The background is fully transparent and empty: nothing at all is painted outside the four figures, no haze, no mist, no soft shadow, no ground."
+  }
+ ],
+ "built": {
+  "keys": 33,
+  "keyNames": [
+   "death-1",
+   "death-2",
+   "death-3",
+   "death-4",
+   "death-5",
+   "death-6",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4",
+   "open-1",
+   "open-2",
+   "rest-1",
+   "rest-2",
+   "shove-recovery-1",
+   "shove-recovery-2",
+   "shove-recovery-3",
+   "shove-strike-1",
+   "shove-tell-1",
+   "shove-tell-2",
+   "shove-tell-3",
+   "slam-recovery-1",
+   "slam-recovery-2",
+   "slam-recovery-3",
+   "slam-strike-1",
+   "slam-tell-1",
+   "slam-tell-2",
+   "slam-tell-3"
+  ],
+  "sheets": [
+   "original/t1_deatha.png",
+   "original/t1_deathb.png",
+   "original/t1_flinch.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_rest.png",
+   "original/t1_shoverecovery.png",
+   "original/t1_shovestrike.png",
+   "original/t1_shovetell.png",
+   "original/t1_slamrecovery.png",
+   "original/t1_slamstrike.png",
+   "original/t1_slamtell.png",
+   "original/t2_entry.png"
+  ],
+  "clips": {
+   "move": 4,
+   "rest": 2,
+   "open": 2,
+   "flinch": 2,
+   "shove-tell": 3,
+   "shove-strike": 1,
+   "shove-recovery": 3,
+   "slam-tell": 3,
+   "slam-strike": 1,
+   "slam-recovery": 3,
+   "death": 6,
+   "entry": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-sandstone-golem-crop.png",
+   "measure": "width",
+   "px": 412,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "feet"
+ },
+ "made": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "take": 1,
+   "at": "Dec 4, 2026, 2:00 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN16-3-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t1_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 2621076,
+   "sha256": "9f99cef400bb966766dbd6baa136b9cd9d725bdbc34724c7e9815cd4786640a0",
+   "kept": true,
+   "why": "KEPT as the first look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; grooves cut along the shield's three iron straps, no letters. MEASURED: the tool gave 1254x1254 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:04 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1587602,
+   "sha256": "c58f1859b1bdbafb42bff4412f9f9fc0679b448c872cb72a776fde897fdec6fa",
+   "kept": true,
+   "why": "KEPT: four keys of the stomp, a short wide stride with the shield across its front in every key; the fist swings. The shield keeps its three dark straps and its dark rim. MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:04 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2062,
+   "h": 763,
+   "bytes": 2939043,
+   "sha256": "7c7443ae7906f273a4f427f2f7c47dd511b0af8b38a85e836f3e3231d265ea3e",
+   "kept": false,
+   "why": "NOT KEPT: the tool laid a pale haze over the whole canvas and a soft shadow round every figure; no pixel of the sheet is clear (MEASURED: none at alpha 0). The three poses themselves read: low behind the shield, the stamp with the foot raised, the fist clenched at full height. MEASURED: the tool gave 2062x763 where 16:9 was asked; 1 figures stand apart; 5193 solid pixels on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:04 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2043,
+   "h": 770,
+   "bytes": 2446924,
+   "sha256": "3e52a8470ef6de66d1355a7f3011b87e59504766c20d57ce6741c1f638531350",
+   "kept": true,
+   "why": "KEPT: the wide stance with the shield squared forward; the same with the near shoulder raised and the fist lower. MEASURED: the tool gave 2043x770 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:04 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2546136,
+   "sha256": "38a3fd259059c55076236b2646a9c6e40b763bec2bb0fdfab8948216fef055a3",
+   "kept": true,
+   "why": "KEPT: the shield's rim stood on the ground and the giant leaning on it; the same sagged lower with the head hung. Reads as spent and open. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:04 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2172,
+   "h": 724,
+   "bytes": 2288531,
+   "sha256": "e0f0b0012ac42d54a64b38fa8936543d87ea868be3b807966741c24cd59ba878",
+   "kept": true,
+   "why": "KEPT: rocked back with the front foot lifted, the hand thrown open and the shield arm swung away; then both feet stamped down and the shield back at its front. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_shovetell",
+   "piece": "shove-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:04 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_shovetell",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2339211,
+   "sha256": "178eff123feaba0cf0407c03b24524a7648f682f8da31f96f9bdeeac28dbf767",
+   "kept": true,
+   "why": "KEPT: the shield dipped; the torso rocked back; held low behind the shield with the fist set to its rim. The three differ less than the Keep's wind-ups: the last, held, is the lowest and reads as loaded. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_shovestrike",
+   "piece": "shove-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:04 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_shovestrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1988440,
+   "sha256": "ddca58726203ab796b63c98db5154f97d728586813cff2bd12aa25d8eeefaaeb",
+   "kept": true,
+   "why": "KEPT: the front foot stamped ahead and the whole shield punched far out in front on both arms, the indigo cloth streaming behind. One impact pose, the card's count. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_shoverecovery",
+   "piece": "shove-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:04 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_shoverecovery",
+   "w": 2134,
+   "h": 737,
+   "bytes": 2003638,
+   "sha256": "b5c190a6e4c6a3d38997d4a749e3b3562086a2a56101b0050cac39793a2e1832",
+   "kept": true,
+   "why": "KEPT: the shield hanging low at arm's length; the torso leaned forward with the back in sight; the shield hauled home. None reads as a wind-up. MEASURED: the tool gave 2134x737 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_slamtell",
+   "piece": "slam-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:04 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_slamtell",
+   "w": 2172,
+   "h": 724,
+   "bytes": 2058728,
+   "sha256": "e46881cf0ac08cef591d91faeb1642d1536ff40a61d549ec715b82d1dd68a978",
+   "kept": true,
+   "why": "KEPT: the fist gripping the shield's rim; the shield hauled up past the head; held level high above the head like a roof. The tell reads at once. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_slamstrike",
+   "piece": "slam-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:04 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_slamstrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 2232617,
+   "sha256": "91869f2137888691b55c538549fe1d2f4d033afa9b4e1647dbf291b0b7b5afa9",
+   "kept": true,
+   "why": "KEPT: the shield stood upright with its lower rim on the ground, both fists on its upper rim, the body bent over it. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_slamrecovery",
+   "piece": "slam-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:04 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_slamrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 2064746,
+   "sha256": "be9d99f464114216a4e6d55fff0b584418876295ad7bb8a40faac1bab49a36f2",
+   "kept": true,
+   "why": "KEPT: bent double over the wedged shield; the head down and the back the highest part; the wrench with the shield pulled nearly upright. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_deatha",
+   "piece": "death-a",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:04 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_deatha",
+   "w": 2023,
+   "h": 777,
+   "bytes": 1799182,
+   "sha256": "ae7ee24457c9ca5993a56a64c89da4a9139afd5d3342c4612a3521bf58a88e08",
+   "kept": true,
+   "why": "KEPT: struck rigid with the hand thrown open and the shield arm wide; the eyes dark and the head sunk; down on a fist with the iron straps sprung loose off the shield. MEASURED: the tool gave 2023x777 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_deathb",
+   "piece": "death-b",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:04 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_deathb",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1391964,
+   "sha256": "bb226f454c10d30ac0099a3c9c7a7a2c551690112aedcc0e42b83b3b1a09106f",
+   "kept": true,
+   "why": "KEPT: the shield flat on the ground with the body sunk behind it; a low heap of blocks under the cloth with the flat shield beside it; the same heap lower and smaller. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_entry",
+   "piece": "entry",
+   "take": 2,
+   "at": "Dec 4, 2026, 4:08 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t2_entry",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2431147,
+   "sha256": "0ea6ba55688e9810069277451c280cc2048273505f56182f4cdadc7560976a6d",
+   "kept": true,
+   "why": "KEPT: the background clear; low behind the shield pushed ahead; the stamp with the near foot raised high; the bare fist clenched before the chest at full height. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  }
+ ],
+ "keys": [
+  "death-1",
+  "death-2",
+  "death-3",
+  "death-4",
+  "death-5",
+  "death-6",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "move-1",
+  "move-2",
+  "move-3",
+  "move-4",
+  "opening-1",
+  "opening-2",
+  "rest-1",
+  "rest-2",
+  "shove-recovery-1",
+  "shove-recovery-2",
+  "shove-recovery-3",
+  "shove-strike-1",
+  "shove-tell-1",
+  "shove-tell-2",
+  "shove-tell-3",
+  "slam-recovery-1",
+  "slam-recovery-2",
+  "slam-recovery-3",
+  "slam-strike-1",
+  "slam-tell-1",
+  "slam-tell-2",
+  "slam-tell-3"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

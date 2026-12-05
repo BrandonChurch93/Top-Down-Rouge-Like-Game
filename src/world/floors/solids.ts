@@ -10,7 +10,7 @@ import { ANY, frameInfo, paint, register, unregister } from '../index';
 import { SOLID_SHADOW, WALL_LOOK } from './look';
 import made from './solids.json';
 import { shadowOf } from './things';
-import { MAP_WALL_CLASS, groundOf, mapWall } from './walls';
+import { MAP_GATE_CLASS, MAP_WALL_CLASS, MAP_WALL_FOOT, groundOf, mapGate, mapWall, mapWallFoot } from './walls';
 
 /** One row of solids.json (assets-src/floor-la1/solids.py). */
 export interface SolidRow {
@@ -123,6 +123,7 @@ export function plainWall(item: WorldItem, sink: WorldSink): void {
  * walled map's edge, as the scene lists it) is handed to the map wall's painter (walls.ts); every other solid
  * of the class, and every other class, is laid from its rows as before. The walls' class has a painter even
  * where no row of the land is of it: the map's edge is no row.
+ * A gate of the map's edge (the scene lists each gate of the rules as its own item) has the gates' painter.
  */
 function painters(): ReadonlyMap<string, WorldPainter> {
   const out = new Map<string, WorldPainter>();
@@ -133,20 +134,35 @@ function painters(): ReadonlyMap<string, WorldPainter> {
     else if (field) field(item, sink);
     else plainWall(item, sink);
   });
+  // A gate of the rules in a walled map's edge: the wall's run holds its painted gate, and where none does a
+  // dark opening with bars is laid (walls.ts, gatePainter). Without it the scene's stand-in lies over the
+  // painted gate.
+  out.set(MAP_GATE_CLASS, mapGate);
   return out;
 }
+
+/**
+ * The foot of a map's wall (walls.ts, MAP_WALL_FOOT): the wall's item of that form, which the scene lists under
+ * the marks (kit/REQUESTS.md R116). A wall of the field carries no legal ground and has no such foot.
+ */
+const wallFoot: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
+  if (groundOf(item) !== null) mapWallFoot(item, sink);
+};
 
 /** Name the painters of the solids for as long as their pack stands (`paint` of src/world/index.ts). */
 export function paintSolids(): void {
   for (const [cls, painter] of painters()) paint(SOLIDS_PACK, 'solid', cls, ANY, painter);
+  paint(SOLIDS_PACK, 'solid', MAP_WALL_CLASS, MAP_WALL_FOOT, wallFoot);
 }
 
 /** Name them outright, with no pack (a test). */
 export function registerSolids(): void {
   for (const [cls, painter] of painters()) register('solid', cls, ANY, painter);
+  register('solid', MAP_WALL_CLASS, MAP_WALL_FOOT, wallFoot);
 }
 
 /** Take them back (a test). */
 export function unregisterSolids(): void {
   for (const cls of painters().keys()) unregister('solid', cls, ANY);
+  unregister('solid', MAP_WALL_CLASS, MAP_WALL_FOOT);
 }

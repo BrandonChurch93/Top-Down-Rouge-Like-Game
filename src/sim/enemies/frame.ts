@@ -62,6 +62,15 @@ export interface Host {
    */
   mayStart(e: Enemy): boolean;
   /**
+   * The one reading of the arrival grace (BALANCE-feel.md l.399; ENEMIES-behaviours.md l.29), for every file
+   * that asks after it alone (a land rule's bracket; the lead, Dec 4, 2026, 1:19 PM MT: "the land rules' file
+   * keeps no reading of its own of the grace"): false until the body has been on screen for the grace, the
+   * ticks it was held inside it (a Freeze, a stun: BALANCE-build.md l.94, LR80) not counted; true from the
+   * tick the grace ends. Nothing of the screen now or of a boss's hold, which `mayStart` adds. The module's
+   * host (hostOf) always gives it; optional as the frame's later words are, for a bed's stand-in host.
+   */
+  graceOver?(e: Enemy): boolean;
+  /**
    * The land's WarningBudget (ENEMIES-behaviours.md l.38; BALANCE.md l.331): one count of places for every
    * card of the module and of every hand. A hand asks it on the tick a card would begin, after `mayStart` and
    * after every condition of its own: true, and one place is the body's from this tick, the tell's first,
@@ -155,7 +164,9 @@ export interface Host {
    * A hand asks it once its card is ready but for the feet's own "When", the place and the way out.
    * 'none': no rule took the tick, the hand goes on as ever. 'step': a rule took the body's place and began
    * a step; the hand does nothing more and says `busy`. 'wait': a rule took the tick with no place (it
-   * waits for one); the hand begins no card on this tick and moves as ever.
+   * waits for one); the hand begins no card on this tick and moves as ever, but a hand that would hold its
+   * distance goes on toward the rider instead (the Skirmisher in its band: the lead's ruling of Dec 4, 2026,
+   * 6:12 AM MT, "the carrier goes on approaching until the point is in range").
    */
   ruleStart?(e: Enemy, ready: () => readonly Laid[] | null): 'none' | 'wait' | 'step';
   /**
@@ -194,6 +205,29 @@ export interface Host {
    */
   spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild): Enemy | null;
   /**
+   * The births a cast may tell (the manager's BUILD-53, point 10, as the lead told it on Dec 4, 2026, 8:47 AM
+   * MT; kit/addenda/023, rule 1, "No warning is shown for a body that is not born"; ENEMIES-elites.md l.21,
+   * "marking only the exact count of circles that will actually spawn"; ENEMIES-behaviours.md l.366, "skip if
+   * cap or spawn budget is full, or use fewer valid positions"): of `sites`, in the asker's order, those where
+   * a child of the body `child` may be born as `spawnChild` judges a place, and no more of them than the cap
+   * has room for; with room for k of n legal sites, the first k (never none because all n do not fit). The
+   * room is the cap's over the bodies on the field, the bodies the director's warnings have promised and the
+   * births every OTHER caster has promised; `e`'s own promise is not held against it. It asks, and takes
+   * nothing: a hand asks it in its card's "When" and skips the cast when the answer is empty.
+   * Optional in the type alone, as `place` is: a bed of one hand may have none.
+   */
+  births?(e: Enemy, child: DataId, sites: readonly Vec[]): Vec[];
+  /**
+   * The same answer as `births`, taken: from this call on the cap holds a place for each site of the answer
+   * ("THE PROMISE IS OF THE BIRTH: the count told is the count born (told places count as taken from the tell
+   * on)"), so no arrival, no event and no child of another body is born into them. A caster holds one
+   * promise: a new call takes the old one's place, and `promise(e, child, [])` ends it. `spawnChild(child, p,
+   * e)` of a promising parent spends one place of it and is not refused by the cap. A caster that leaves the
+   * field takes its promise with it ("A caster killed in its tell ends the cast").
+   * Optional in the type alone, as `place` is.
+   */
+  promise?(e: Enemy, child: DataId, sites: readonly Vec[]): Vec[];
+  /**
    * True for a Small Child (ENEMIES-behaviours.md l.343): a body `spawnChild` made with `small`, and no
    * other; a child born as its roster has it is none, nor is any body the waves or a fight brought.
    * Optional in the type alone, as `place` is: a bed of one hand may have none.
@@ -203,8 +237,11 @@ export interface Host {
    * A strike of a body lands on another body (a Sapper's blast, "Heavy to rider and enemies"): the class's
    * damage of the level is dealt to `target`; true when it died of it. The module rules what such a death
    * pays; it calls the dead body's hand (`died`, weapon null) as for a kill.
+   * R113 (src/sim/contract/events.ts, enemyHit.from: "the middle of the blast or of the body that dealt it
+   * on the tick of the hit"): `from` is the blast's middle, where the strike has one; without it the place
+   * is `by`'s; with neither the hit that is told names no place.
    */
-  hurt(target: Enemy, cls: DamageClass, by: Enemy | null): boolean;
+  hurt(target: Enemy, cls: DamageClass, by: Enemy | null, from?: Vec): boolean;
   /** The body dies by its own card (a Sapper at its blast): what it leaves is the module's rule; no `died` is called. */
   perish(e: Enemy): void;
   /** The body leaves the field alive by its own card (a Plunderer that got away): no kill, nothing left. */

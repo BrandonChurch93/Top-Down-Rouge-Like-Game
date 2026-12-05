@@ -4,14 +4,17 @@
 // is what the built site does not do yet on this branch: it names the painted bodies (`installBodies()`, which
 // names the big ones after the regulars, and `installBig()`, the pack's own door) and enters the packs made of
 // assets-src/ under out/work/. The page reads no clock. On `window.bigDev`:
-//   load(base)    the painters named, the packs entered;
+//   load(base, more, standing)  the painters named, the packs entered: the bodies' own and the further ones named
+//                 (`more`); told which packs stand in `base` (`standing`, dev/standing.mjs), a body's pack that does
+//                 not stand is named (`absent`) and not entered, and `pick` refuses a body of such a pack by name;
 //   says(mode)    who tells the giant its moment: 'item' (the scene's item alone, as the built site has it
 //                 today: entry, walk, rest, opening, flinch, death), 'rules' (the page hands the painter the
 //                 fight's own state of the rules, state.boss.own: its phase, the tick it ends, its attack and
 //                 whether the first loop's extra tell runs; what the scene's item is asked to carry) or 'off'
 //                 (the line is taken out: the scene's stand-in shows);
 //   fight()       what the rules say of the fight now;
-//   pick(id)      the body the page speaks of from now on: the giant, the boss, or a named elite (the Captain);
+//   pick(id)      the body the page speaks of from now on: the giant, the boss, or a named elite (the Captain,
+//                 the Houndmaster);
 //   elite()       what the rules say of the picked elite now (src/sim/enemies/index.ts, `ai`), in fight()'s words;
 //   strip(...)    one body alone on a flat ground, drawn by the same painter through a sink of the page's own.
 //   painted()     the last item of the shown body the scene handed its painter (its flags, its hit's tick) and the
@@ -21,16 +24,19 @@
 //   beside(list)  further big bodies drawn beside the shown one, each by its own painter through the scene's own
 //                 sink, at the place of the shown body's item moved by `dx`, `dy` (L), in the state named: a
 //                 picture of bodies the rules do not place there (a land's giants seen together). No rule reads it.
+//                 A look no code of the big bodies names (a FIRST LOOK, packed as a part of one frame into a
+//                 further pack) is drawn by the painter the game's own door stands for it (`lookFor`), state `look`.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
 import { Application, Container, Sprite } from 'pixi.js';
 import { createGame } from '../../../../app/game';
 import type { AppGame } from '../../../../app/game';
 import { installGameInterface } from '../../../../capture/game-interface';
 import type { GameCalls } from '../../../../capture/game-interface';
-import type { WorldItem, WorldSink } from '../../../../contracts/world';
-import { FLAG, enter, entered, frame, frameInfo, paint, unregister } from '../../../index';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../../contracts/world';
+import { FLAG, enter, entered, frame, frameInfo, lookFor, paint, unregister } from '../../../index';
 import { installBodies } from '../../index';
-import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_HOUND_PART, GIANT_RAMMER_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, installBig, ogreBody } from '../index';
+import { packsToEnter } from './packs';
+import { LINES as BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, ogreBody } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment } from '../index';
 import { partKeys } from '../plan';
 import type { PartName } from '../plan';
@@ -40,11 +46,16 @@ const game = createGame({ canvas, drive: 'driven' }) as AppGame;
 const calls: GameCalls = installGameInterface(game, { canvas, base: { ready: game.ready, info: () => ({ page: 'big bodies dev' }) } });
 
 /** The big bodies the page can show; the one shown is picked by its id (`pick`), the giant until then. */
-const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART), flankerGiantBody(GIANT_HOUND_PART), chargerGiantBody(GIANT_RAMMER_PART)];
+const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART), flankerGiantBody(GIANT_HOUND_PART), chargerGiantBody(GIANT_RAMMER_PART),
+  giantBody(GIANT_THRALL_PART), flankerGiantBody(GIANT_WOLF_PART), heavyGiantBody(GIANT_TREANT_PART),
+  giantBody(GIANT_DROWNED_PART), flankerGiantBody(GIANT_LEECH_PART), heavyGiantBody(GIANT_TROLL_PART),
+  giantBody(GIANT_SKITTERER_PART), flankerGiantBody(GIANT_JACKAL_PART), heavyGiantBody(GIANT_GOLEM_PART)];
 let GIANT: BigBody = ALL[0]!;
 let LINE = BODIES.find((b) => b.look === GIANT.id)!;
+/** The bodies' packs that do not stand in the folder the page was given (`load`): none until it is told. */
+let ABSENT: string[] = [];
 /** The named elites the page can show; while one is picked, `ELITE` holds it and the page's calls speak of it. */
-const ELITES: readonly EliteBody[] = [captainBody(CAPTAIN_PART)];
+const ELITES: readonly EliteBody[] = [captainBody(CAPTAIN_PART), houndmasterBody(HOUNDMASTER_PART)];
 let ELITE: EliteBody | null = null;
 
 /** What the page says of the body it shows. */
@@ -70,6 +81,8 @@ function info(): Record<string, unknown> {
 function pick(look: string): Record<string, unknown> {
   const body = ALL.find((b) => b.id === look), elite = ELITES.find((b) => b.id === look);
   if (!body && !elite) throw new Error(`The page holds no big body "${look}"`);
+  const line = BODIES.find((b) => b.look === look);
+  if (line && ABSENT.includes(line.pack)) throw new Error(`The pack "${line.pack}" of "${look}" does not stand in the folder the page was given: it has no painted look here`);
   says('item');
   if (body) GIANT = body;
   ELITE = elite ?? null;
@@ -77,13 +90,15 @@ function pick(look: string): Record<string, unknown> {
   return info();
 }
 
-async function load(base: string): Promise<{ named: number; big: number; entered: string[] }> {
+async function load(base: string, more: readonly string[] = [], standing?: readonly string[]): Promise<{ named: number; big: number; entered: string[]; absent: string[] }> {
   await game.ready;
   const named = installBodies();
   const big = installBig();
-  const packs = ['common', ...new Set(BODIES.map((b) => b.pack))];
-  for (const name of packs) await enter(name, base);
-  return { named, big, entered: packs.filter((n) => entered(n)) };
+  // told which packs stand in `base`, the bodies' packs that do not are named and not entered (dev/packs.ts)
+  const packs = packsToEnter(BODIES, more, standing);
+  ABSENT = [...packs.absent];
+  for (const name of packs.enter) await enter(name, base);
+  return { named, big, entered: packs.enter.filter((n) => entered(n)), absent: [...packs.absent] };
 }
 
 /** The fight's own state of the rules, as plain data. */
@@ -148,15 +163,31 @@ function elite(): Record<string, unknown> | null {
  * own painter through the sink the scene hands the shown body's painter, so at the game's size and on the game's
  * floor; the rules place none of them, and they face as the shown body faces.
  */
-interface Beside { readonly look: string; readonly dx: number; readonly dy: number; readonly state: string }
-let BESIDE: readonly { body: BigBody; dx: number; dy: number; state: string }[] = [];
+// A named elite beside (the Houndmaster, whom the rules place in no level a committed replay rides): `state` is
+// `rest` (he stands), `move` (he runs) or a state of a card (`tell`, `strike`, `recover`) with the card's place
+// among his cards and how far through the clip he is held (a share from 0 to 1): the moment is handed to his
+// own painter in the words the scene's item carries (R19), held at that share while the level plays on.
+/** The form a first look is packed under: the giants' own (`form` of their lines). */
+const PLAIN_FORM = 'giant';
+interface Beside { readonly look: string; readonly dx: number; readonly dy: number; readonly state: string; readonly card?: number; readonly share?: number }
+let BESIDE: readonly { body?: BigBody; elite?: EliteBody; plain?: WorldPainter; id: string; dx: number; dy: number; state: string; card: number; share: number }[] = [];
 function beside(list: readonly Beside[]): string[] {
   BESIDE = list.map((b) => {
-    const body = ALL.find((x) => x.id === b.look);
-    if (!body) throw new Error(`The page holds no big body "${b.look}"`);
-    return { body, dx: b.dx, dy: b.dy, state: b.state };
+    const body = ALL.find((x) => x.id === b.look), elite = ELITES.find((x) => x.id === b.look);
+    // a look no code names: the painter the door stands for a packed look of a pack entered (a first look, one frame)
+    const plain = !body && !elite ? lookFor('enemy', b.look, PLAIN_FORM) : null;
+    if (!body && !elite && !plain) throw new Error(`The page holds no big body "${b.look}" and no pack entered holds that look`);
+    return { ...(body ? { body } : {}), ...(elite && !body ? { elite } : {}), ...(plain ? { plain } : {}), id: b.look, dx: b.dx, dy: b.dy, state: b.state, card: b.card ?? 0, share: b.share ?? 0 };
   });
-  return BESIDE.map((b) => b.body.id);
+  return BESIDE.map((b) => `${b.id} ${b.plain ? 'the pack\'s plain look' : b.state}${b.elite ? ` card ${b.card} at ${b.share}` : ''}`);
+}
+
+/** The moment of an elite drawn beside: its state held at a share of its clip, counted from the sink's own tick. */
+function besideMoment(elite: EliteBody, b: { state: string; card: number; share: number }, id: number, now: number): EliteMoment {
+  const a = elite.clips.attacks[b.card];
+  const clip = !a ? undefined : b.state === 'tell' ? a.tell : b.state === 'strike' ? a.strike : b.state === 'recover' ? a.recovery : undefined;
+  if (clip) return { id, state: b.state, until: now + clip.ticks * (1 - b.share), card: b.card };
+  return b.state === 'move' ? { id } : { id, speed: 0 };
 }
 
 let asked = 0;
@@ -168,8 +199,11 @@ function says(mode: 'off' | 'item' | 'rules'): void {
     last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null };
     painter(item, sink);
     BESIDE.forEach((b, k) => {
-      const form = BODIES.find((l) => l.look === b.body.id)?.form ?? item.form;
-      bigPainter(b.body, frameInfo, (it) => ({ id: it.id, state: b.state, open: false }))({ ...item, id: item.id + k + 1, x: item.x + b.dx, y: item.y + b.dy, look: b.body.id, form, size: b.body.radiusL, flags: 0, hitAt: undefined, deadAt: undefined }, sink);
+      const form = BODIES.find((l) => l.look === b.id)?.form ?? item.form;
+      const own = { ...item, id: item.id + k + 1, x: item.x + b.dx, y: item.y + b.dy, look: b.id, form, flags: 0, hitAt: undefined, deadAt: undefined };
+      if (b.body) bigPainter(b.body, frameInfo, (it) => ({ id: it.id, state: b.state, open: false }))({ ...own, size: b.body.radiusL }, sink);
+      else if (b.elite) { const el = b.elite; elitePainter(el, frameInfo, (it) => besideMoment(el, b, it.id, sink.now ?? 0))({ ...own, size: el.radiusL }, sink); }
+      else if (b.plain) b.plain({ ...own, form: PLAIN_FORM }, sink);
     });
   });
 }

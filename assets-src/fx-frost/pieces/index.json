@@ -1,0 +1,386 @@
+{
+  "take": "original/t2_frost.png",
+  "sha256": "c59bb04036d8761b172edeb37d277cfa8e820baef90ae470731136ecfb918139",
+  "shares": {
+    "soft": 0.08,
+    "sideDeg": 3.0,
+    "from": 0.45,
+    "gone": 0.6,
+    "line": 0.5,
+    "fallL": 0.45
+  },
+  "pxPerL": 144,
+  "lengthPx": 518.4,
+  "longestL": 3.6,
+  "longestSetting": "mutation_frost_winter_crown",
+  "bodySetting": "rider_body_radius_L",
+  "muzzle": {
+    "source": "origin/agent/world-rider-24 at f5c56488fe9301883bf4d5a3b784d6dbcbbe1dda: assets-src/mount-destrier/proof/muzzle.json",
+    "meanOf": [
+      "horse-gallop-1",
+      "horse-gallop-2",
+      "horse-gallop-3",
+      "horse-gallop-4",
+      "horse-gallop-5",
+      "horse-gallop-6"
+    ],
+    "L": [
+      0.5105,
+      -0.5105
+    ],
+    "keys": {
+      "horse-gallop-1": [
+        0.506,
+        -0.504
+      ],
+      "horse-gallop-2": [
+        0.497,
+        -0.521
+      ],
+      "horse-gallop-3": [
+        0.522,
+        -0.424
+      ],
+      "horse-gallop-4": [
+        0.509,
+        -0.487
+      ],
+      "horse-gallop-5": [
+        0.524,
+        -0.558
+      ],
+      "horse-gallop-6": [
+        0.505,
+        -0.569
+      ],
+      "horse-halt-1": [
+        0.474,
+        -0.662
+      ],
+      "horse-halt-2": [
+        0.478,
+        -0.574
+      ],
+      "horse-rear-1": [
+        0.215,
+        -1.062
+      ],
+      "horse-rear-2": [
+        0.074,
+        -1.401
+      ]
+    }
+  },
+  "linePx": [
+    6116,
+    13911,
+    23407
+  ],
+  "stages": [
+    {
+      "setting": "mutation_frost_frost_breath",
+      "lengthL": 1.6,
+      "angleDeg": 45,
+      "fan": [
+        [
+          0,
+          1.05,
+          -0.4,
+          1.4
+        ],
+        [
+          0,
+          1.05,
+          0.5,
+          1.4
+        ]
+      ]
+    },
+    {
+      "setting": "mutation_frost_rime_horns",
+      "lengthL": 2.5,
+      "angleDeg": 55,
+      "fan": [
+        [
+          1,
+          1,
+          -0.5,
+          1.25
+        ],
+        [
+          1,
+          1,
+          0.1,
+          1.2
+        ],
+        [
+          1,
+          1,
+          0.65,
+          1.2
+        ]
+      ]
+    },
+    {
+      "setting": "mutation_frost_winter_crown",
+      "lengthL": 3.6,
+      "angleDeg": 60,
+      "fan": [
+        [
+          2,
+          1,
+          -0.62,
+          1.2
+        ],
+        [
+          2,
+          1,
+          0,
+          1.2
+        ],
+        [
+          2,
+          1,
+          0.62,
+          1.2
+        ],
+        [
+          1,
+          0.62,
+          0.85,
+          1.2
+        ]
+      ]
+    }
+  ],
+  "pieces": {
+    "breath-45": {
+      "file": "pieces/breath-45.png",
+      "px": [
+        232,
+        180
+      ],
+      "anchor": [
+        0.0,
+        90.0
+      ],
+      "box": [
+        83,
+        5,
+        230,
+        169
+      ],
+      "painted": 16861,
+      "sha256": "8cfac2c080d2e6bd3ca8107697ffe1026b780bdcdb7603bf1b509266d0d30ea6"
+    },
+    "front-45": {
+      "file": "pieces/front-45.png",
+      "px": [
+        232,
+        180
+      ],
+      "anchor": [
+        0.0,
+        90.0
+      ],
+      "box": [
+        83,
+        53,
+        103,
+        108
+      ],
+      "painted": 734,
+      "sha256": "0b970be8de26bcedcb1875716ddfe4c0a2f887a5a6569adf5fabbf62848a3709"
+    },
+    "tail-45": {
+      "file": "pieces/tail-45.png",
+      "px": [
+        232,
+        180
+      ],
+      "anchor": [
+        0.0,
+        90.0
+      ],
+      "box": [
+        130,
+        5,
+        230,
+        169
+      ],
+      "painted": 12814,
+      "sha256": "fbe2d69569e46f24f64afc912ddb91924a70606734ad808b2e3b19bfc55453a7"
+    },
+    "fall-45": {
+      "file": "pieces/fall-45.png",
+      "px": [
+        69,
+        62
+      ],
+      "anchor": [
+        4.5120000000000005,
+        20.488
+      ],
+      "box": [
+        3,
+        1,
+        69,
+        62
+      ],
+      "painted": 2586,
+      "sha256": "4ee99e36e935ccf874863152f54ceeb31e81d8b053d55aa72d7a6e8f678404ad"
+    },
+    "breath-55": {
+      "file": "pieces/breath-55.png",
+      "px": [
+        361,
+        336
+      ],
+      "anchor": [
+        0.0,
+        168.0
+      ],
+      "box": [
+        86,
+        13,
+        358,
+        318
+      ],
+      "painted": 53750,
+      "sha256": "4589ded9acba6eae78a0cc205e3a4f22cd6d57ad43547303bf1c95e645086f41"
+    },
+    "front-55": {
+      "file": "pieces/front-55.png",
+      "px": [
+        361,
+        336
+      ],
+      "anchor": [
+        0.0,
+        168.0
+      ],
+      "box": [
+        86,
+        97,
+        161,
+        221
+      ],
+      "painted": 6027,
+      "sha256": "cc302eb5aef878ff1a35e53cb644c2d9418fe22e290a22d8f5a8d9642c3e5086"
+    },
+    "tail-55": {
+      "file": "pieces/tail-55.png",
+      "px": [
+        361,
+        336
+      ],
+      "anchor": [
+        0.0,
+        168.0
+      ],
+      "box": [
+        196,
+        13,
+        358,
+        318
+      ],
+      "painted": 37547,
+      "sha256": "5db33f65fe39c31b920b12450ba90b1a2b683463bd12bfb2fc27753646bc368a"
+    },
+    "fall-55": {
+      "file": "pieces/fall-55.png",
+      "px": [
+        68,
+        68
+      ],
+      "anchor": [
+        3.5120000000000005,
+        36.488
+      ],
+      "box": [
+        2,
+        0,
+        68,
+        68
+      ],
+      "painted": 2391,
+      "sha256": "7f992c8fee261fc64647cc2329c64c6a5ab5dc6e64aaa1023308e56da8d85fbd"
+    },
+    "breath-60": {
+      "file": "pieces/breath-60.png",
+      "px": [
+        520,
+        522
+      ],
+      "anchor": [
+        0.0,
+        261.0
+      ],
+      "box": [
+        80,
+        18,
+        516,
+        488
+      ],
+      "painted": 127766,
+      "sha256": "1c91227238e1fc154f549d6d09f90e045f9de7aca2c2b77abb618b1276e9c53a"
+    },
+    "front-60": {
+      "file": "pieces/front-60.png",
+      "px": [
+        520,
+        522
+      ],
+      "anchor": [
+        0.0,
+        261.0
+      ],
+      "box": [
+        80,
+        150,
+        232,
+        372
+      ],
+      "painted": 22807,
+      "sha256": "b711b30f93733eb8a6b69ccfa2d38013bb6ccaf46d1b52cee7e4626998443fc2"
+    },
+    "tail-60": {
+      "file": "pieces/tail-60.png",
+      "px": [
+        520,
+        522
+      ],
+      "anchor": [
+        0.0,
+        261.0
+      ],
+      "box": [
+        276,
+        18,
+        516,
+        488
+      ],
+      "painted": 81826,
+      "sha256": "3e44048c304185eb933ece05a5e6989c81ddc4d552449afbadce91bae9f0a529"
+    },
+    "fall-60": {
+      "file": "pieces/fall-60.png",
+      "px": [
+        69,
+        73
+      ],
+      "anchor": [
+        4.5120000000000005,
+        43.488
+      ],
+      "box": [
+        3,
+        0,
+        69,
+        73
+      ],
+      "painted": 2437,
+      "sha256": "2daaaea529cbeb404f01a590ec7a07e5acfe54ac2c84a175174cd54acd52e1e8"
+    }
+  }
+}

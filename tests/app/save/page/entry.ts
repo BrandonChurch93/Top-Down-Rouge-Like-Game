@@ -154,6 +154,8 @@ const check = {
   preview: (code: string) => saves.previewCode(code),
   confirm: (code: string) => saves.confirmImport(code),
   deleteAll: () => saves.deleteAll(),
+  /** The page's loop has thrown, as the app will say it (src/app/save/saves.ts, `halt`). */
+  halt: (): void => saves.halt(),
   keys(): Record<string, number> {
     const out: Record<string, number> = {};
     for (let i = 0; i < localStorage.length; i++) {

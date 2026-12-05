@@ -4,7 +4,7 @@
 // stand-in, and every body not named here stays a stand-in and still flags itself.
 import * as world from '../index';
 import type { WorldKind, WorldPainter } from '../../contracts/world';
-import { FROZEN_ITEM, frozenMark } from './ice';
+import { FROZEN_ITEM, THAWED_ITEM, frozenMarkOf, thawMarkOf } from './ice';
 import type { FrameBook } from './regular';
 import { regularBody, regularPainter } from './regular';
 
@@ -16,10 +16,15 @@ import { regularBody, regularPainter } from './regular';
  * and `event`, each on the regular's radius: one body, one painter.
  * The form `elite` (work/SAMPLE-MAP.md l.42 and l.44: the elite versions of both stand in LA1.1) is the same
  * body from its elite part: the regular's keys at the Elite's length, with the elite rim by code (P8).
+ * The Ogre-Knight is a regular of the Heavy row (plan.ts, bodyOfPlan: `heavy`): the Heavy column's 27 keys.
  */
 export const PAINTED: readonly { readonly id: string; readonly pack: string; readonly part: string; readonly forms: readonly string[]; readonly elite?: true }[] = [
   { id: 'enemy_la1_boar_raider', pack: 'la1', part: 'body-la1-boar-raider', forms: ['regular', 'event', 'helper'] },
   { id: 'enemy_la1_gargoyle_hound', pack: 'la1', part: 'body-la1-gargoyle-hound', forms: ['regular', 'event'] },
+  // PICK (game-plan/ENEMIES-rosters.md, Land 1, 3. Ogre-Knight: a regular first met at Level 2): the form
+  // `regular` alone. As a guard of the Keep's warlord (src/sim/boss/warlord.ts l.19) he is a `helper`, and no
+  // replay has measured that he stands on the regular's radius there: the scene's stand-in shows him then.
+  { id: 'enemy_la1_ogre_knight', pack: 'la1', part: 'body-la1-ogre-knight', forms: ['regular'] },
   { id: 'enemy_la1_boar_raider', pack: 'la1', part: 'body-la1-boar-raider-elite', forms: ['elite'], elite: true },
   { id: 'enemy_la1_gargoyle_hound', pack: 'la1', part: 'body-la1-gargoyle-hound-elite', forms: ['elite'], elite: true },
 ];
@@ -103,12 +108,17 @@ export function installBodies(register: Sheets = world as Sheets): number {
     paint(line.pack, 'enemy', line.look, line.form, line.painter(frameInfo));
     named++;
   }
-  // The ice of the scene's `frozen` item (ice.ts, frozenMark), once for each pack that holds painted bodies:
-  // it is of code alone, and stands with the bodies it is laid over. `status` is the scene's agent's word of
+  // The ice of the scene's `frozen` item (ice.ts, frozenMarkOf), once for each pack that holds painted bodies:
+  // of the painted pieces where the register's frames hold them, else of code alone; it stands with the
+  // bodies it is laid over. `status` is the scene's agent's word of
   // Dec 3, 2026, 12:56 PM MT (R78), a kind of the contract since T34's main (src/contracts/world.ts l.15 to
   // l.17); a scene that lists no such item never asks for it.
   for (const pack of new Set(bodyLines().map((line) => line.pack))) {
-    paint(pack, FROZEN_ITEM.kind, FROZEN_ITEM.look, FROZEN_ITEM.form, frozenMark);
+    paint(pack, FROZEN_ITEM.kind, FROZEN_ITEM.look, FROZEN_ITEM.form, frozenMarkOf(frameInfo));
+    named++;
+    // The thaw (BUILD-56 point 1; ice.ts, thawMarkOf): the scene's item `thawed`, asked of the lead on Dec 4,
+    // 2026; a scene that lists no such item never asks for it, and the ice goes at once as before.
+    paint(pack, THAWED_ITEM.kind, THAWED_ITEM.look, THAWED_ITEM.form, thawMarkOf(frameInfo));
     named++;
   }
   return named;

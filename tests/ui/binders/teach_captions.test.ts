@@ -235,6 +235,8 @@ describe('the binder of the lessons', () => {
   /** What the app must name for a carried moment to be the one that stands; none named: the shown facts. */
   const givenOf: Record<string, GivenFacts> = {
     [RIDE_MOMENTS.controller]: { lesson: { device: 'controller' } },
+    [RIDE_MOMENTS.mouse_hold]: { lesson: { device: 'mouse_hold' } },
+    [RIDE_MOMENTS.mouse_point]: { lesson: { device: 'mouse_point' } },
     ...Object.fromEntries(DEVICES.map((device) => [builtRide(device), { lesson: { device, holds: (moment: string) => moment === builtRide(device) } }])),
     [BOSS_MOMENTS.alt]: { lesson: { paletteDefault: false } },
   };

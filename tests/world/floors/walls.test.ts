@@ -16,10 +16,11 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import type { Bounds } from '../../../src/sim/contract/types';
 import { WALL_LOOK } from '../../../src/world/floors/look';
 import { SOLIDS, registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
-import { WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
+import { FOOT_FRAMES, MAP_WALL_FOOT, RAIL_FRAMES, WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
 import { lookFor } from '../../../src/world/index';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { PHASE_1_WINDOWS, aspectOf } from '../../scenes/level/run';
+import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { READ_MS, SUMS_MS } from './limits';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
@@ -252,7 +253,12 @@ describe('R80: the scene\'s own walls carry the legal ground the painter reads',
     model.tick(state, dev.events);
     const walls = model.list(state, 0).filter((it) => it.kind === 'solid' && it.look === MAP_WALL).map((it) => ({ ...it }) as unknown as WorldItem);
     const byId = new Map<number, WallSide>((Object.keys(MAP_WALL_IDS) as WallSide[]).map((side) => [MAP_WALL_IDS[side], side]));
-    expect(walls.map((w) => byId.get(w.id)).sort()).toEqual(['x0', 'y0']);
+    // R116 (the lines lent to the scene's builder by the lead, Dec 4, 2026, 8:34 PM MT): the scene lists each
+    // wall twice, once in the wall's own form and once more as its foot; a foot that goes missing is red here.
+    const sidesOf = (form: string): (WallSide | undefined)[] => walls.filter((w) => w.form === form).map((w) => byId.get(w.id)).sort();
+    expect(sidesOf('')).toEqual(['x0', 'y0']);
+    expect(sidesOf(MAP_WALL_FOOT)).toEqual(['x0', 'y0']);
+    expect(walls.length).toBe(sidesOf('').length + sidesOf(MAP_WALL_FOOT).length);
     for (const w of walls) {
       expect(groundOf(w), `the wall ${byId.get(w.id)} carries the legal ground`).toEqual(ground);
       // the side the painter of the game reads from the item's own place is the side the scene's id names
@@ -321,14 +327,29 @@ describe('the map wall is IN the game: the switch', () => {
     // Each run is cut along its length into pieces <run>_0, <run>_1, ... (the sheets' builder's word of Dec 4, 2026,
     // 6:18 AM MT: a run in one frame left a sheet nearly empty); the painter lays them end to end. The corners whole.
     const names = part.frames.map((f) => f.name);
+    const pieces = names.filter((n) => !n.endsWith(FOOT_FRAMES.foot));
     // The lower wall too (the lead's answer to the fifth sheet, Dec 4, 2026, 7:36 AM MT: "YES, build it as on the sheet"):
     // its run's pieces and its two towers.
     const named: string[] = [...WALL_FRAMES.corner.y0, ...WALL_FRAMES.corner.y1];
     for (const run of [WALL_FRAMES.run.x0, WALL_FRAMES.run.x1, WALL_FRAMES.run.y0, WALL_FRAMES.run.y1]) {
-      const count = names.filter((n) => n.startsWith(`${run}_`)).length;
+      const count = pieces.filter((n) => n.startsWith(`${run}_`)).length;
       expect(count, `${run}: its pieces`).toBeGreaterThan(0);
       for (let k = 0; k < count; k++) named.push(`${run}_${k}`);
     }
+    // The Bridge's rail (the lead's mail of Dec 4, 2026, 10:00 AM MT): its two runs' pieces and the river's tile.
+    for (const run of [RAIL_FRAMES.run.y0, RAIL_FRAMES.run.y1]) {
+      const count = pieces.filter((n) => n.startsWith(`${run}_`)).length;
+      expect(count, `${run}: its pieces`).toBeGreaterThan(0);
+      for (let k = 0; k < count; k++) named.push(`${run}_${k}`);
+    }
+    named.push(RAIL_FRAMES.river);
+    // THE FEET (the lead's ruling of Dec 4, 2026, 1:25 PM MT): each piece whose picture lay past its face line on
+    // the ground's side is cut there, and its foot is a frame of its own: the upper wall's, the two side walls',
+    // the upper rail's and the two upper towers'. A lower piece has none: all of it lies past the bound.
+    for (const run of [WALL_FRAMES.run.x0, WALL_FRAMES.run.x1, WALL_FRAMES.run.y0, RAIL_FRAMES.run.y0]) {
+      for (const n of [...named]) if (n.startsWith(`${run}_`)) named.push(`${n}${FOOT_FRAMES.foot}`);
+    }
+    for (const corner of WALL_FRAMES.corner.y0) named.push(`${corner}${FOOT_FRAMES.foot}`);
     expect([...names].sort()).toEqual([...named].sort());
     for (const f of part.frames) {
       expect(existsSync(join(dir, f.file)), f.file).toBe(true);
@@ -367,6 +388,73 @@ describe('the map wall is IN the game: the switch', () => {
     expect(low.gate.iron_first_row_px ?? -1).toBeGreaterThanOrEqual(merlonTop);
     expect(Math.min(...low.gate.top_rows_px), 'the top rail').toBeGreaterThan(merlonTop);
     expect(low.gate.sill_rows_px).toEqual([0, low.rows_src_px.walk]);
+  });
+
+  it('the lower gate\'s sill is no mossier than the walk beside it, and no dark line stands across the walk at an end of the bay', { timeout: READ_MS }, () => {
+    // The lead's mail of Dec 4, 2026, 9:13 AM MT: "Two of your own faults I see at 100 percent and want in your next
+    // pass by script ...: the sill mossier than the walk beside it, and the dark upright line across the walk at each
+    // end of the bay." Read back by make.py from the made run (sill_facts), over the walk's clear rows.
+    type Sill = { moss_px_share: number; walk_beside_moss_px_share: [number, number]; line_columns_px: number };
+    const sill = (JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { run_low: { gate: { sill?: Sill } } }).run_low.gate.sill;
+    expect(sill, 'make.json reads the sill back').toBeDefined();
+    expect(sill?.moss_px_share ?? Infinity).toBeLessThanOrEqual(Math.max(...(sill?.walk_beside_moss_px_share ?? [0])));
+    expect(sill?.line_columns_px).toBe(0);
+  });
+
+  it('no dark upright joint stands on the lower wall under a pier\'s outer side: the run\'s own stones pass under the piers', { timeout: READ_MS }, () => {
+    // The lead's mail of Dec 4, 2026, 10:30 AM MT, (b): "the joint under the piers by script in the same hand-in, if
+    // no new piece is made" (my own fault 4 on the tenth sheet). Read back by make.py from the made run (joint_facts).
+    type Joint = { columns_px: number; columns_as_the_run_px: number; of_px: number };
+    const made = JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { run_low: { gate: { joint?: Joint }; pieces: { count: number } } };
+    const joint = made.run_low.gate.joint;
+    expect(joint, 'make.json reads the joint back').toBeDefined();
+    expect(joint?.columns_px).toBe(0);
+    expect(joint?.columns_as_the_run_px).toBe(joint?.of_px);
+    // no new piece: the lower run is cut into as many pieces as GATES 1 had
+    expect(made.run_low.pieces.count).toBe(4);
+  });
+
+  it('no dark upright line stands on the upper wall\'s face beside its gate, nor on the lower\'s: the run\'s own stones pass under the piers, and the count on the pieces the game loads is 0', { timeout: READ_MS }, () => {
+    // The lead's mail of Dec 4, 2026, 4:38 PM MT, on the still of gate G1 north in the game: "the dark hairlines where
+    // the wall's pieces join are a seam, a fault at every gate, and are mended with R116's rev ..., with a count that
+    // holds it". MEASURED before the mend: the line is no join of two pieces; it is the bay's dark line down the
+    // outer side of each pier of the upper wall, painted by make.py (gate_bay), at 1608 and 1938 px of the run.
+    const dir = join(ROOT, 'assets-src', WALLS_PART);
+    type Joint = { columns_px: number };
+    const made = JSON.parse(readFileSync(join(dir, 'make.json'), 'utf8')) as Record<string, { gate: { joint?: Joint }; pieces: { count: number } }>;
+    const part = JSON.parse(readFileSync(join(dir, 'part.json'), 'utf8')) as { size: { px: number; setting: SettingName } };
+    // (1) make.py's own reading of the made upper run (joint_facts), as the lower run's is held above.
+    const joint = made[WALL_FRAMES.run.y0]!.gate.joint;
+    expect(joint, 'make.json reads the upper run\'s joint back').toBeDefined();
+    expect(joint?.columns_px).toBe(0);
+    // (2) THE COUNT, on the px of the pieces the game loads, by this test's own reading: a column is a dark upright
+    // line where, on at least LINE_SHARE of the rows that are painted through in it and REACH px to each side, it is
+    // darker than DARK of the darker of those two. Outside the gate's own opening (the plan's width about the run's
+    // middle, and JAMB px for the jamb's line at the iron) there is none.
+    const REACH = 3, DARK = 0.6, LINE_SHARE = 0.7, ROWS_LEAST = 30, SOLID = 200, JAMB = 3;
+    const lum = (d: Uint8Array, i: number): number => 0.299 * d[i]! + 0.587 * d[i + 1]! + 0.114 * d[i + 2]!;
+    for (const run of [WALL_FRAMES.run.y0, WALL_FRAMES.run.y1]) {
+      const lines: number[] = [];
+      let x0 = 0;
+      const pieces = Array.from({ length: made[run]!.pieces.count }, (_, k) => decodePng(readFileSync(join(dir, `${run}_${k}.png`))) as { width: number; height: number; data: Uint8Array });
+      const width = pieces.reduce((n, p) => n + p.width, 0);
+      expect(width).toBe(part.size.px);
+      const half = (settingNumber('escape_gate_width_L') / 2) * (width / settingNumber(part.size.setting)) + JAMB;
+      for (const p of pieces) {
+        for (let x = REACH; x < p.width - REACH; x++) {
+          let rows = 0, dark = 0;
+          for (let y = 0; y < p.height; y++) {
+            const i = (y * p.width + x) * 4, l = i - REACH * 4, r = i + REACH * 4;
+            if (p.data[i + 3]! < SOLID || p.data[l + 3]! < SOLID || p.data[r + 3]! < SOLID) continue;
+            rows++;
+            if (lum(p.data, i) < DARK * Math.min(lum(p.data, l), lum(p.data, r))) dark++;
+          }
+          if (rows >= ROWS_LEAST && dark >= LINE_SHARE * rows && Math.abs(x0 + x + 0.5 - width / 2) > half) lines.push(x0 + x);
+        }
+        x0 += p.width;
+      }
+      expect(lines, `${run}: the dark upright lines outside the gate's opening, in px of the run`).toEqual([]);
+    }
   });
 
   it('no code of src/ names the wall\'s painter but its own file and the solids\' painter, which hands it its walls', { timeout: READ_MS }, () => {

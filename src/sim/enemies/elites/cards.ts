@@ -133,6 +133,12 @@ export interface Look {
   regulars(r: number, who: Whom): Enemy[];
   /** The children of this body that live. */
   adds: number;
+  /**
+   * Of these sites, in their order, those a child of that shown name would be born at now: the place legal
+   * for it and inside the room the device's cap leaves (../frame.ts, Host.births: it asks and takes nothing).
+   * Under a host that lends no such word, every site.
+   */
+  bear(child: string, sites: readonly Vec[]): Vec[];
   lock(): Lock;
 }
 
@@ -323,6 +329,12 @@ export interface Prop {
   bodyR: number;
   /** The health of its class on the first level, before what a level adds. */
   hp: number;
+  /**
+   * The health class word of the plan the thing says of itself (the contract's Enemy.hpClass): its own, never
+   * its holder's, so a reader that asks a part what it is (the weapons' Smite, by the lead's ruling of Dec 4,
+   * 2026, 4:00 PM MT: "NO Smite on the staff ... the staff is of the Light health class") is answered by it.
+   */
+  cls: string;
   /** The card's recovery when the thing was broken. */
   recovery: number;
 }
@@ -353,8 +365,13 @@ export interface Card {
    * enter wind-up" (ENEMIES-behaviours.md l.37; the mapper's row O879 b, bound by the lead's ruling of Dec 3,
    * 2026, 10:09 PM MT: "THE HEAVY CLEAVE IS BOUND (a hurt shape ...)"): a tell of this card, its first and
    * each later act's, begins only while every shape of it that hurts, as it is painted (BALANCE-feel.md
-   * l.189, `mark_paint_outset_L`), lies whole in the rectangle shown and clear of the top strip (./play.ts,
-   * inFull).
+   * l.189, `mark_paint_outset_L`), lies whole in the rectangle shown, clear of the top strip and of the HUD's
+   * parts over the field (./play.ts, inFull).
+   * EVERY CARD WITH A MARK THAT HURTS is bound (the mapper's row O925; the manager's BUILD-44, 3: "ALL CARDS
+   * AND THE CROWD'S: ... all in the end, staged, red first, the count by card"; l.37 speaks of every tell):
+   * `build` below says it for a card that names nothing. A card with no mark that hurts has no shape to
+   * hold and stays unbound (the nine that say none at their start wait on the lead, row O1100). To undo for
+   * one card: `whole: false` on it. The counts by card, before and after: work/reports/elites_builder.md.
    */
   whole: boolean;
   /**
@@ -573,7 +590,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       heading: c.heading, name: c.heading.slice(0, comma).trim(), elite: c.heading.slice(comma + 1).trim(), line: c.line,
       form: c.form, forms: c.forms, waits: c.waits ?? [], acts: c.acts, rest: c.rest ?? 0,
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
-      cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false, whole: c.whole ?? false, glamour: c.glamour ?? false,
+      cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false, whole: c.whole ?? c.acts.some((a) => a.marks.some((m) => m.cls !== null)), glamour: c.glamour ?? false,
       when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, death: c.death ?? null, ridge: c.ridge ?? null, patch: c.patch ?? null, prop: c.prop ?? null, trim: c.trim ?? null,
       ...(c.clear ? { clear: c.clear } : {}),
     });
@@ -609,10 +626,10 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   // The forms shared by more than one card.
 
   /** A cone at the body's feet. */
-  const coneCard = (h: string, line: number, other: number, open: boolean, waits: string[], snaps = false, more: Act[] = [], trim?: string, whole = false): void => {
+  const coneCard = (h: string, line: number, other: number, open: boolean, waits: string[], snaps = false, more: Act[] = [], trim?: string): void => {
     const n = (k: string): number => eliteNumber(h, k);
     add({
-      heading: h, line, form: 'cone', forms: 'cone', waits, open, snaps, whole, ...(trim === undefined ? {} : { trim }),
+      heading: h, line, form: 'cone', forms: 'cone', waits, open, snaps, ...(trim === undefined ? {} : { trim }),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'cone', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: cone(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('cone_deg')), motion: STAND }) })],
@@ -697,9 +714,9 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // top strip. MEASURED before this line, 40 rides of LA1.1 to LA1.10 in the four windows: 15 of 230 tells
     // began so by the fan that hurts, all at the field's top edge (work/reports/elites_builder.md, ELITES 20,
     // with the count by the painted fan).
-    // PICK (the row binds the Heavy Cleave; l.37 speaks of every tell): this card alone, its backhand with it,
-    // until the lead rules on the hand's other cards. To undo or to widen: `whole` on a card.
-    coneCard(hc, 51, -1, true, [], true, backhand, t?.name, true);
+    // It was bound alone at first, its backhand with it (a pick then: the row bound the Heavy Cleave; l.37
+    // speaks of every tell). Row O925 widens it to every card with a mark that hurts (`whole`, above; `add`).
+    coneCard(hc, 51, -1, true, [], true, backhand, t?.name);
   }
 
   // 2. Houndmaster (l.64).
@@ -1345,7 +1362,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       // planted (kit/addenda/012-sizes-and-lengths.md, rule 3: "No setting is made").
       // PICK (l.540 names the class and the addendum its target circle; neither names the circle of its body,
       // which touches nothing and blocks nothing): the Light row's own, `enemy_light_body_radius_L`. To undo: `bodyR`.
-      prop: { ahead: n('plant_L'), hurtR: settingNumber('enemy_light_hurt_radius_L'), bodyR: settingNumber('enemy_light_body_radius_L'), hp: settingNumber('hp_light'), recovery: ticks(n('brokenRecovery_s')) },
+      prop: { ahead: n('plant_L'), hurtR: settingNumber('enemy_light_hurt_radius_L'), bodyR: settingNumber('enemy_light_body_radius_L'), hp: settingNumber('hp_light'), cls: 'Light', recovery: ticks(n('brokenRecovery_s')) },
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         // The arc is the whole turn less the notch that opens on the rider (l.541): it is centred on the staff and faces away from him.
@@ -1368,17 +1385,18 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
 const CARDINALS: readonly Vec[] = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }];
 
 /**
- * The births of a summon on this lock: the sites far enough from the rider, clamped to the batch and to what
- * the cap of live children leaves (l.21: min(batch, LiveAdds - live, valid sites)).
+ * The births of a summon on this lock (l.21: "Every summon cast clamps its spawn batch to `min(requested,
+ * LiveAdds - current_live_adds, valid_sites)` (never overshooting `LiveAdds`, skipping the summon cleanly if
+ * zero slots or zero valid sites at least 1.50 L from the rider fit, and marking only the exact count of
+ * circles that will actually spawn)"). The valid sites are the card's, far enough from the rider, that the
+ * module would bear a child at now: the place legal for it and inside the room of the device's cap (the
+ * manager's BUILD-53, point 10 a: "The clamp takes the cap's room as one more term; where there is no room
+ * the cast is skipped"; kit/addenda/023, rule 1: "No warning is shown for a body that is not born"). Of those,
+ * in the card's order, the batch and no more than the cap of this body's live children leaves.
  */
 export function births(s: Summon, look: Look, l: Lock): Vec[] {
-  const room = Math.min(s.batch, s.cap - look.adds);
-  const out: Vec[] = [];
-  for (const p of s.spots(l)) {
-    if (out.length >= room) break;
-    if (hypot(p.x - l.ax, p.y - l.ay) >= s.clear) out.push(p);
-  }
-  return out;
+  const clear = s.spots(l).filter((p) => hypot(p.x - l.ax, p.y - l.ay) >= s.clear);
+  return look.bear(s.child, clear).slice(0, Math.max(0, Math.min(s.batch, s.cap - look.adds)));
 }
 
 const built = new Map<string, Card[]>();

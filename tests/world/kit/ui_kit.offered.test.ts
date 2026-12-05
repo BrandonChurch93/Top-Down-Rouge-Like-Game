@@ -47,6 +47,12 @@ const REACH = 68;
 /** The layout whose line the field's rim is held to, and its element (the wide window's tile by code, at the plain size of the words). */
 const TILE = { layout: 'teach_captions/teach_first_chest_summary_computer.json', element: 'Greatsword picture tile' };
 
+/** How a stand-in's note begins, and the words by which a note says it waits for the kit's tile as nine slices (READ on the carried layouts' notes). */
+const STAND_IN = 'STAND-IN';
+const NINE = 'until well.art is painted as a nine-slice';
+/** How many letters of a note a failure shows: the test's own, no number of the game. */
+const SHOWN = 72;
+
 const made = build(ROOT);
 const parts = (made.register as { parts: Record<string, Row>; lacking: { name: string }[] }).parts;
 const files = made.files as Map<string, Uint8Array>;
@@ -287,6 +293,17 @@ describe('the pieces offered ahead of the layouts that will name them (KIT 24)',
     })();
     expect(typeof tile?.stroke_w).toBe('number');
     for (const rim of rims) expect(Math.abs((rim * row.slice_pt!) / slice.top - tile!.stroke_w!), `a rim of ${rim} px`).toBeLessThanOrEqual(NEAR);
+  });
+
+  it('every stand-in of the carried layouts that waits for well.art as nine slices is one the field\'s row names: none is left out of who waits', () => {
+    const notes = (OFFERED as Record<string, string[]>)['well.art.field']!;
+    const waiting = elements().filter(([, e]) => typeof e.note === 'string' && e.note.startsWith(STAND_IN) && e.note.includes(NINE));
+    expect(waiting.length).toBeGreaterThan(0);
+    const unnamed = [...new Set(waiting.filter(([, e]) => !notes.some((n) => e.note!.startsWith(n))).map(([screen, e]) => `${screen}: ${e.note!.slice(0, SHOWN)}`))];
+    expect(unnamed).toEqual([]);
+    // And the row says every screen of them waits, until a layout names the part.
+    const screens = [...new Set(waiting.map(([screen]) => screen))].sort();
+    if ((parts['well.art.field']!.asked_by ?? []).length === 0) expect(parts['well.art.field']!.awaited_by).toEqual(screens);
   });
 
   it('a tile that changes its state does not move: the two states are cut and drawn as the field is, and each is told from it on its picture', () => {

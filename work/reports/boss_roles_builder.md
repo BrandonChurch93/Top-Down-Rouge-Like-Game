@@ -14,14 +14,18 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill`, `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
 | `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2) |
-| `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught), `raises` (SIGNS A's A1, AFTER THE WALLS below: the solids a ring's blast is about to raise; `burst`'s blast then holds `shut?: true` where they would leave no way out) |
+| `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught), `raises` (SIGNS A's A1, A1 BY THE CARD'S READING below: the solids a ring's blast is about to raise; `burst`'s blast then holds `shut?: true` where the marks alone leave a counted way out and the solids would take it) |
 
 The ground (ROLES SOLIDS, below), all in `src/sim/boss/role.ts`: `footingOf(state)` gives a `Footing` (the
 solids that stand less the map's own walls and gates, AFTER THE WALLS below; the map's walls of
 `state.field.bounds`; the plan's feelers); `fleeStep(ring, r, rider,
 from, stride, footing?)` takes it as its last word (left out: the bare ring, as before) and its `Flight`
 carries `round?` (the turn kept round a prop); `roundSolids`, `rideToward`, `freeSpot`, `toSolid`,
-`inBounds`, `holdOnGround`. A signature that reckons a way by `fleeStep` hands it `footingOf(state)` and
+`inBounds`, `holdOnGround`. `freeSpot(g, ring, r, at, from?)` (THE RUNNER AT ITS GATE, below): the place
+is found where the push-out runs out, and with `from` it is one the body there can come to; `rideToward`
+hands `from`. `roundSolids` and `rideToward` take a last word `hug` (THE WHOLE MEND, below; left out: as
+before, bit for bit): round a solid the body keeps to the solid's own edge; the Runner's ride for its gate
+asks it, and since AFTER THE TRIAL'S BASE (below) the Warlord's run to its standard and a beat's coming body. A signature that reckons a way by `fleeStep` hands it `footingOf(state)` and
 keeps the `round` it answers, so that its reckoning is the body's ride (the Fox's trail does).
 `BeatHost.round?(fight)` in `beat.ts`: a ground role hands its bag's turn, and a beat's coming body goes
 round the props by it; a flier leaves it out.
@@ -54,6 +58,971 @@ check by the boss agent's frame); the test frame records it as `RoleCalls.wayOut
 
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
+`hit?(state, ctx, fight, body, dealt, hit?)` (AFTER BUILD-57, below): the sixth word is the hit as
+boss.damage was handed it, `isTick(hit)` true for a tick of a status; a tick is told to no signature's
+`struck` (a fallen block), `rung` (the clapper) or `hit` (the body); the standard's `struck` sums it.
+`died()` of the Marksman and the Skylord set the body where it is next seen. `rideGoal` (`role.ts`),
+`runnerLeaves` and `runnerGatePoints` (`runner.ts`): the place a ride ends on, told beforehand. With no
+`from`, `runnerLeaves` reckons from the ring's middle (THE HUNT, below).
+`shut?(state, ctx, fight, body)` (THE SECOND SHA, below): true while the plan calls the body invulnerable
+(a beat holds it under, `Beat.under`); a reading, it writes nothing; every role of the kit answers it
+(`Beats.shut(fight)` in `beat.ts`). `Enemy.pose` (contract 3, E3) is written by the roles since THE SECOND
+SHA: the Skylord says 'air' while its bag's `air` is 'air', 'out' while it is 'out', nothing on the ground;
+`Beat.under` says 'under' from the tick the body goes under to the tick it comes up, and then what the body
+said before. A signature never writes `Enemy.pose`.
+
+## THE HUNT WITH THE DRAWN GAP: three mends of the ride, the whole hunt at 0; a gate left shut leaves one open and the knight comes to it; no Smite on the standard (Dec 4, 2026, 10:06 PM MT)
+
+The lead's order of 6:52 PM MT (BUILD-57 1 (d), `work/manager/BUILD-57.md` l.11) and his word of 7:34 PM MT
+(the hand-in is built on the cut `origin/trial/t43` af162fd867bc8706cc4cddd8f743ac5f4a58e017 and rides t44).
+One sha holds the hunt and the no-Smite test (his word of 6:56 PM MT). `src/data/MANIFEST.json` is not moved
+by me. The measured code is `f4f5650f117c3d4c009bdef1e6322a55d2aa1708`; above it lie the merge of main
+(290742fa9890756e0102aae8f91db946f350641c, main's own files alone) and this report alone.
+
+### What the sha holds, a line a thing
+
+- `tests/sim/boss/runner-gap-hunt.test.ts` (new, kept): THE HUNT, three times (ABOUT THE GATE, ON MADE
+  GROUND, ON THE LEVELS' OWN FIELDS). The ring is put where the lock's own law puts it (`ringSpot` with
+  `ringGates`, the boss agent's); THE TEST'S HAND puts a Runner in it with its escape time run out, and it
+  leaves by each gate from several places. Held: every ride through within the bound and over no prop; to
+  an open gate no part of the Runner outside the drawn gap; at a lock where the test's own grid finds a
+  spot, 0 rides outside; at a lock with a gate left shut one gate is open and the knight's own body comes
+  to its place (the lead's ask of 8:22 PM MT). The suite rides a share (27,744 rides); the whole hunt is
+  `RUNNER_HUNT=all npx vitest run tests/sim/boss/runner-gap-hunt.test.ts` (1,281,576 rides; 1,339 s
+  alone on f4f5650f). Its limits are named: GATE_MS, MADE_MS, FIELDS_MS, 600,000 each (3,600,000 for the whole hunt).
+- `tests/sim/boss/runner-ring.test.ts`, THE RIDES: the whole fights on the real loop read the same thing at
+  the wall (the `bossEscaped` event's place against the gate's own): one more printed line a field shape.
+- `src/sim/boss/runner.ts`, `runnerLeaves` (mend 1, one PICK): with no `from` the word is of a Runner that
+  stands at the ring's middle.
+- `src/sim/boss/role.ts`, `rideToward` (mend 2): a ride keeps to the piece of ground it stands on.
+- `src/sim/boss/role.ts`, `steer` (mend 3): a way along a solid's own edge is the way's own, not a side
+  chosen by a rounding.
+- `tests/sim/boss/warlord-la1.test.ts` l.156: the standard takes Rot and Shock as built and no Smite (the
+  lead's ruling of 4:28 PM MT), by the weapons' word `smites(state, e)`.
+- `tests/sim/boss/runner-ring.test.ts` (8f992be5, 4:47 PM MT, held by the bosses' J 51 already): the
+  test's law takes the gates, as the lock does since THE LOCK.
+
+### The shas, in order
+
+| Sha | What | MEASURED |
+| --- | --- | --- |
+| `9b8610df` | RED: the standard takes no Smite; `smites` is not on that head | warlord-la1.test.ts 1 failed, 24 passed; tsc red by the import alone |
+| `6341f770` | merge of the weapons' f0653b33 (`smites`) | the quick list 273 of 273 files, 5,049 passed |
+| `f2add01a` | words only: role.ts's note on a part | - |
+| `b4a3e251`, `15dc31af` | merges of the bosses' J 51 2f0247b3 and the weapons' cb8f8e73 (6:53 PM MT) | tsc 0 |
+| `1b54fd0f` | RED: the hunt; ABOUT THE GATE finds the fault | 1 failed, 2 passed: a long prop, a gate left shut at 32 of 624 locks, all by a room no way leads into, a free spot at all 32; 68 of 96 rides outside the gap, 1.231 L at the most |
+| `69cc5f90` | mend 1, runner.ts | 8 locks, 8 rides, 0.170 L at the most left (the hair cases) |
+| `706af2a7` | mend 2, role.ts rideToward | the hunt 3 of 3; with the lock's and the gate's tests 52 of 52 |
+| `61135352` | RED: THE PLACES THE WHOLE HUNT FOUND, ridden by name in the share | 1 failed, 2 passed: 4 rides not through within the bound |
+| `a7c83e22` | mend 3, role.ts steer | 3 of 3; 52 of 52 |
+| `f5c2c6b2` | the hunt's line names the locks with both gates shut | - |
+| `281a6220` | merge of origin/trial/t43 af162fd8 (7:53 PM MT), 0 conflicts | tsc 0; the whole hunt 3 of 3, 0 faults in 1,281,480 rides; a whole run alone, 8:15:37 to 8:54:58 PM MT: 1,124 files, 3 failed (the cut's expected reds alone), 17,655 passed, 2,353.64 s; build 0 |
+| `f4f5650f` | the test alone: one gate open and the knight comes to it, held; the yard's pillars counted; the riders' builder's place; the shut locks inside the walls named | the share 3 of 3 (8:55 PM MT); everything below |
+
+### The three faults and their mends
+
+1. A GATE IN A SHUT ROOM WAS TAKEN FOR OPEN (red 1b54fd0f, mend 69cc5f90). A long prop along the wall
+   before a gate, each end nearer the wall than the Runner is wide, leaves a room over its middle. The
+   gate's own place lay in that room: it is clear, and the lock (which asks `runnerLeaves` with no place
+   the body stands on) took the gate for open; the Runner, on the ring's open ground, cannot come there and
+   left beside the prop, up to 1.231 L from the gate's own place. Mend: with no `from`, `runnerLeaves`
+   reckons from the ring's middle (the nearest free place to it), so the word is of a Runner on the ring's
+   open ground. A PICK at `runnerLeaves` (BUILD-57 l.10 names no place the Runner stands on when the lock
+   asks). Nothing of the boss agent's is touched: his lock and his two tests ask the same word and are
+   green (runner-lock.test.ts 21 of 21, runner-lock-sweep.test.ts 1 of 1).
+2. A RIDE THROUGH A PINCH OF THE BODY'S OWN WIDTH (the 8 locks left; mend 706af2a7). Where the room between
+   a long prop's end and the ring's wall is the body's width to within 1e-9, the stride along the prop's
+   edge let the Runner through, the reckoning of the ground then held it in the room, and it was through
+   0.170 L beside its gate's place. Mend: `rideToward` reckons the ground once a stride (`reachOf`) and
+   takes no stride that ends on another piece; it turns to the solid's other side, once for that solid, as
+   where a wall holds it.
+3. THE WEDGE (red 61135352, mend a7c83e22), found by the whole hunt alone, on the Open Field, at 2 locks of
+   22,581 (LA1.7, the knight at (42, -38); LA4.2, the knight at (0, 22)). The lock's slide ends on the edge
+   of the spots it may take: there a gate's own place TOUCHES a long prop that lies along the wall just
+   inside it (the room between prop and wall is the Runner's width and a hair: 0.004 L more at the narrowest place
+   of its way in, MEASURED at LA4.2 (0, 22)). The Runner comes in along the prop's edge; a third of a length from the gate its goal lies on
+   the same edge, the straight way IS the edge's way, and `steer` chose the side to round the prop by the
+   sign of a sum that is there nothing but rounding (1e-16), anew on each stride: it stepped to and fro and
+   was never through (4 rides of 909,768). Mend: within `EDGE` (the file's own rounding measure) the side
+   is the way's own, as it already was where the sum was exactly nothing. The same four places stood on
+   the bosses' J 51 without my mends (MEASURED in a scratch test, not kept): the fault was in the tree
+   before the hunt.
+
+### MEASURED on f4f5650f (the cut merged), the whole measures
+
+The whole hunt, `RUNNER_HUNT=all`, 8:56:24 to 9:18:43 PM MT, nothing beside it (on that commit's tree, before
+it was committed): 3 of 3, 0 faults in 1,281,576 rides. With half the drawn gap 0.600 L
+(the frame's stand-in, `ringGates`):
+
+| Hunt | Locks | The ring slides | A gate left shut | Rides | To an open gate, outside the gap | To a shut gate, outside | Of them where a spot exists |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ABOUT THE GATE, a small prop | 1,464 | 132 | 0 | 17,568 | 0 | 0 | 0 |
+| ABOUT THE GATE, a medium prop | 1,464 | 136 | 0 | 17,568 | 0 | 0 | 0 |
+| ABOUT THE GATE, a long prop | 11,712 | 1,944 | 0 | 140,544 | 0 | 0 | 0 |
+| ON MADE GROUND, a small prop | 1,680 | 192 | 0 | 20,160 | 0 | 0 | 0 |
+| ON MADE GROUND, a medium prop | 1,632 | 288 | 0 | 19,584 | 0 | 0 | 0 |
+| ON MADE GROUND, a long prop | 13,024 | 2,592 | 0 | 156,288 | 0 | 0 | 0 |
+| THE FIELDS, Walled Courtyard (8 levels) | 38,504 | 34,312 | 1,696 (a pocket left at 360) | 462,048 | 0 of 451,872 | 10,176 of 10,176, 2.251 L at the most | 0 |
+| THE FIELDS, Open Field (9 levels) | 22,581 | 15,865 | 0 | 270,972 | 0 of 270,966 | 0 | 0 |
+| THE FIELDS, Bridge (7 levels) | 14,737 | 14,070 | 77 (a pocket left at 1,145) | 176,844 | 0 of 176,382 | 462 of 462, 1.705 L at the most | 0 |
+
+Not through within the bound: 0. Over a prop or through a wall on a tick: 0. The longest ride 518 ticks.
+On the Open Field 6 more rides began in a room the ring's middle cannot come to (below). The Courtyard's
+lattice is 38,496 locks with 1,688 shut; the other 8 are the riders' builder's place, a level each (below).
+
+THE TWO LINES OF BUILD-57 1 (d), by field shape, MEASURED on the lattice (seed 1 a level):
+- The locks of a Runner's ring that find no such spot: Walled Courtyard 1,688 of 38,496 (4.4%) on the
+  lattice; Open Field 0 of 22,581; Bridge 77 of 14,737 (0.5%). The test's own grid finds no free spot in the slide's reach at any
+  of them.
+- The rides in which a part of the Runner is outside the gap as it passes the wall: 0 of 899,220 to an open
+  gate and 0 wherever a spot exists (0 wanted); 10,638 of 10,638 to the shut gate of the 1,773 locks where
+  none exists (the 1,765 above and the 8 of the riders' builder's place).
+
+### THE LEAD'S TWO ASKS OF 8:22 PM MT
+
+(1) MEASURED by the kept test, a fault where it fails (`hunt`, "A GATE LEFT SHUT"), the whole hunt above:
+- Bridge: a gate left shut at 77 of 14,737 locks; both gates at 0; the other gate is open at 77 of 77, and
+  every ride to an open gate is through within the bound and inside the drawn gap (0 of 176,382 outside).
+- Walled Courtyard: 1,696 of 38,504; both at 0; open at 1,696 of 1,696; 0 of 451,872 outside.
+- THE KNIGHT: his own body, from where he stands at the lock, comes to the open gate's place at 77 of 77
+  and at 1,696 of 1,696 (the test's own search: a grid of an eighth of his body over the ring's ground,
+  the free places joined; a way narrower than the grid is not found by it, so "comes" is sure and "comes
+  not" would not be).
+- THE POCKET AT THE 20: it is made by the very solid that lies on the shut gate's place, at the far wall
+  from the knight: its edge is 13.3 L to 16.2 L from his (at one lock, LA5.5 (48, -10.14), a second solid
+  6.272 L from him makes another). At 12 of the 20 he stands 0.015 L to 0.100 L inside the wall beside the
+  OPEN gate. No solid shuts him in: the solids do not move, so a place he walks to is a place he walks
+  back from. A body across a pocket's mouth is rule 1 of addendum 007's (a boss's body blocks the way
+  out); the Runner's kit has no rest and no attack that pins (the lead's standing order). No lock leaves
+  the knight no gate: no fault of play found.
+(2) The 20 locks, named by the whole hunt ("RUNNER GAP HUNT A GATE SHUT INSIDE THE WALLS", a line a lock:
+the level, the knight's place which is the lattice place, the ring's middle, the slide, the solid on the
+gate's place with its class, id and middle, the pocket's solids) and mailed to the boss builder, a low copy
+to the lead, between 9:20:08 and 9:21:36 PM MT by the clock (the two mails' heads say "9:22 PM, clock read":
+A FAULT OF MINE, the clock was not read for them):
+
+| Level | The knight | The ring's middle | Slid, L | Gate shut | The solid on its place |
+| --- | --- | --- | --- | --- | --- |
+| LA2.5 | (22, -10.14) | (22.000, -1.600) | 8.540 | bottom | long, id 10, at (22.158, 6.940) |
+| LA3.5 | (-18, 8.36) | (-18.891, 1.600) | 6.818 | top | small, id 6, at (-19.362, -6.950) |
+| LA3.5 | (-12, -10.14) | (-11.451, -1.600) | 8.558 | bottom | small, id 1, at (-10.980, 6.950) |
+| LA3.5 | (12, -10.14) | (12.000, -1.600) | 8.540 | bottom | long, id 3, at (11.404, 6.717) |
+| LA3.5 | (20, 8.36) | (20.000, 1.600) | 6.760 | top | medium, id 10, at (20.822, -6.500) |
+| LA4.5 | (-46, -10.14) | (-45.938, -1.600) | 8.540 | bottom | medium, id 28, at (-44.842, 6.500) |
+| LA4.5 | (-46, -8.14) | (-45.938, -1.600) | 6.540 | bottom | medium, id 28, at (-44.842, 6.500) |
+| LA4.5 | (-44, -10.14) | (-44.000, -1.600) | 8.540 | bottom | medium, id 28, at (-44.842, 6.500) |
+| LA4.5 | (-36, 8.36) | (-36.000, 1.600) | 6.760 | top | long, id 15, at (-35.265, -6.491) |
+| LA5.5 | (20, -10.14) | (20.723, -1.600) | 8.571 | bottom | long, id 10, at (22.034, 6.604) |
+| LA5.5 | (20, -8.14) | (20.723, -1.600) | 6.580 | bottom | long, id 10, at (22.034, 6.604) |
+| LA5.5 | (22, -10.14) | (22.000, -1.600) | 8.540 | bottom | long, id 10, at (22.034, 6.604) |
+| LA5.5 | (32, -10.14) | (32.000, -1.600) | 8.540 | bottom | long, id 21, at (32.479, 6.866) |
+| LA5.5 | (48, -10.14) | (48.000, -1.600) | 8.540 | bottom | medium, id 36, at (47.825, 6.500) |
+| LA6.5 | (-32, -10.14) | (-32.838, -1.600) | 8.581 | bottom | small, id 15, at (-32.463, 6.950) |
+| LA6.5 | (36, 8.36) | (36.000, 1.600) | 6.760 | top | long, id 21, at (35.075, -6.411) |
+| LA6.5 | (38, 6.86) | (35.478, 0.339) | 6.992 | top | long, id 21, at (35.075, -6.411) |
+| LA6.5 | (38, 8.36) | (36.627, 1.600) | 6.898 | top | long, id 21, at (35.075, -6.411) |
+| LA7.5 | (10, -10.14) | (11.211, -1.600) | 8.625 | bottom | long, id 3, at (9.766, 6.670) |
+| LA7.5 | (32, -10.14) | (32.000, -1.600) | 8.540 | bottom | small, id 21, at (32.600, 6.950) |
+
+The solids on the gates' places: long at 11 locks, medium at 5, small at 4. At (38, 6.86) of LA6.5 the
+solid makes no pocket by the test's count (its edge is farther from the wall than way_out_clear_L, and
+still on the gate's place).
+
+THE RIDERS' BUILDER'S PLACE (its mails of 8:03 PM and 8:29 PM MT, seed 88): ridden by name on every level
+of the Walled Courtyard at seed 1 and said by the test. MEASURED, the same on all 8 levels (LA1.3, LA1.6,
+LA2.3, LA3.3, LA5.3, LA6.3, LA7.3, LA8.3): the knight at (17.263, -0.763), the ring at (8.623, -0.763), slid
+8.640 L (the reach of his body), the ring's outer edge over the map's wall; the bottom gate shut with the
+yard's own pillar, id 2 at (7.5, 7.5), on its place; the top gate open and the knight's body comes to it.
+So a gate can be shut by a thing of the map that is not its wall. A FAULT OF THE TEST, MENDED in f4f5650f:
+its own check of a gate's place read the three prop classes alone and did not count a pillar; it now
+counts every solid that is not the map's wall or gate, as `ringSpot` does. On the lattice no gate was shut
+by a pillar (the shut locks stand at 1,688 with the pillars counted; the pockets left rise from 0 to 360).
+
+What shuts the gate at those locks (a scratch reading of the lock alone on 281a6220, not kept):
+- Walled Courtyard, all 1,688: the ring's outer edge is over a map's wall (rule 5 gave way by the least,
+  the slide at the body's reach) and the gate's own place lies beyond that wall: the top gate at 808, the
+  bottom at 880, never both.
+- Bridge, 57 of 77: the ring's outer edge over a map's wall, a prop on the top gate's place (the riders'
+  builder's kind). The other 20: the ring WHOLE INSIDE the walls, its middle on the bridge's line (slide
+  6.5 to 8.6 L), a prop on a gate's place and a pocket left as well: rule 4's way. Never both gates.
+- This differs from the riders' builder's 5 places (STATED by him, 8:03 PM MT: at all 5 the ring's outer
+  edge is over a wall) in the 20 alone; mailed to the lead in one line at 8:16 PM MT.
+
+The real loop, `RUNNER_RING=all npx vitest run tests/sim/boss/runner-ring.test.ts`, 7:53 to 7:56 PM MT: 3 of
+3. THE RIDES, 10 seeds a level, 240 fights, all end by the gate: Walled Courtyard 80, Open Field 90, Bridge
+70; the gate taken was open at the lock at 240 of 240; a part of the body outside the gap: 0. THE LOCKS, 50
+seeds a level, 1,200 locks: `ringSpot` at the knight's place of the lock's tick gives the locked ring's own
+spot at 1,200 of 1,200.
+
+STATED by the lead (7:05 PM and 8:00 PM MT, the riders' builder's measures, not mine): on J 51's tree 600
+fights, on the cut 2,400, all end by the gate; wherever a spot exists, 0 rides outside the gap. RULED by
+the lead: a lock where the map's wall leaves no ring that holds the knight counts as no such spot, rule 5
+stands over the gates; at the prop places the same ("No prop moves that spot").
+
+### The two picks of the bosses' J 51, named beside the finding
+
+- `src/sim/boss/index.ts` l.493 (`ringGates`): half the drawn gap is the Runner's own body radius until
+  its painter names the width. Every number above is read with that stand-in: "outside the gap" is
+  "anywhere but on the gate's own place". A wider gap can only lower the counts at the shut locks; the
+  counts to an open gate are 0 at the narrowest gap there is.
+- `src/sim/boss/index.ts` l.374 (`ringSpot`): where no spot in reach is free, a pocket counts before a shut
+  gate. The Bridge's 20 locks inside the walls are that order at work: a pocket and a shut gate are both
+  left, and my grid finds no spot free of both.
+- Mine, new: `src/sim/boss/runner.ts` l.187 (`runnerLeaves`, BUILD-57 l.10), above.
+
+### What the hunt does not measure, and what it found beside its question
+
+- A START IN A ROOM. On the Open Field a long prop along the wall, away from any gate, each end nearer the
+  wall than the Runner is wide (and farther than way_out_clear_L, so no pocket by rule 2), shuts a room
+  off. The test's hand began 6 rides of 270,972 in such a room (5 locks of 22,581): the Runner was through
+  where it stood, up to 8.495 L from its gate. Counted and printed apart, NOT held. UNKNOWN whether a
+  Runner comes into such a room in play: none of the 240 real-loop rides did, a charge stops at the first
+  solid, and since mend 2 its own ride takes no stride off its piece of ground; its flight (`fleeStep`) is
+  not held to that. Asked of the lead with my pick (leave it; build nothing).
+- The hunt rides the Runner's last ride alone, from places the test chooses; the whole fight is THE RIDES.
+- The test's grid (half a body) finds no spot narrower than itself; "the test's grid finds no spot" is not
+  "no spot exists". At the 1,765 locks the lock's own search finds none either.
+- Seed 1 a level: the field's props at one seed. The riders' builder's measure is the seeds (100 a level).
+- The gap's width is a stand-in (above).
+
+### The stored rides
+
+`node tools/replay.mjs` on the nine stored rides, 7:40 to 7:46 PM MT on a7c83e22 (before the cut's merge):
+8 of 9 equal; `judged/la1-1-none-seed-20261202-wide.json` differs at checkpoint 102 of 125 (world tick
+38,427). NOT by my mends: with role.ts as it stood before mends 2 and 3 the same checkpoint differs with the
+same played hash (f8e20933b1d4980d); the ride is equal on the bosses' J 51 2f0247b3 and differs on b4a3e251
+(J 51 merged into f2add01a, before the hunt), and those two trees differ in `src` by the weapons'
+`frame.ts` and `mutation.ts` (f0653b33, no Smite on a part that is a thing) and by words of role.ts alone
+(read by `git diff`). So the ruled change of Smite moves that one ride; the cut holds it (cb8f8e73), and
+the lead's mail of 7:34 PM names the nine stored rides as made anew in t43's join. On the cut itself the
+replay is expected red (the old data set) and was not run again.
+
+### The whole run
+
+MEASURED, the whole run ALONE on the measured code `f4f5650f117c3d4c009bdef1e6322a55d2aa1708` (nothing
+beside it on the machine but reads of files; no test, no write of a tree): 9:20:08 PM to 9:59:14 PM MT,
+`nice -n 15 npm test`: plan-values --check and tsc --noEmit 0; vitest 1,124 files, 1,121 passed, 3 failed;
+17,759 tests, 17,655 passed, 5 failed, 6 expected fail, 78 skipped, 15 todo; 2,337.02 s. The 5 red are the
+cut's own, none of mine, and are green on main (below): `tests/ui/words-made.test.ts` (3, the stored rides
+la1-1-all-seed-0, la1-1-none-seed-0, la1-1-none-seed-3 in the window ipad), `tests/world/sheets/held.test.ts`
+(1), `tests/world/sheets/passed.test.ts` (1). `npm run build` 0, ended 9:59:28 PM MT.
+
+The whole run before it, on `281a62201355a11c76afb6cb07da63722ab7d76d` (the same src; f4f5650f moves the
+hunt's test file alone): 8:15:37 PM to 8:54:58 PM MT, alone, 1,124 files, 3 failed (the same three files),
+17,655 passed, 5 failed, 6 expected fail, 78 skipped, 15 todo, 2,353.64 s; build 0 at 8:55:13 PM MT. It
+crossed the lead's disk window of 8:42 to 8:43:40 PM MT and ended with the expected reds alone, so it stands
+by his word of 8:57 PM.
+
+THE MERGE OF MAIN lies above the measured code: `290742fa9890756e0102aae8f91db946f350641c` holds main
+`aad6367d97d430eb96b43568613295a3f8cc0951` (PROGRESS update 27; it holds the main the lead named,
+e72159e37b65f10ae78241cfa8d759b338da1fe3, T43 landed) by a merge, no rebase, no force. My rev touched no
+file of src since the whole run of f4f5650f: the merge brings main's own files alone (41 paths; of src:
+`src/contracts/world.ts`, `src/sim/contract/README.md`, `src/world/sheets/pack.ts`,
+`src/world/sheets/packs.json`). MEASURED on the merge, no whole run: tsc --noEmit 0 (10:00 PM MT); 9 files
+of 9, 80 tests of 80, 10:00:15 to 10:04:45 PM MT, 267.16 s: runner-gap-hunt (the share), warlord-la1,
+runner-lock, engine-math, no-clock, sound/owed, and the three files red on the cut (sheets/held,
+sheets/passed, ui/words-made), green here. `tests/sound/owed.json` by the sound's own tool
+(`SOUND_OWED_WRITE=1`): 4 of 4, the file unmoved (`git status` empty). THE PROBE (never committed): 7
+errors, 0 in `src/sim/boss` less `lords/`. `node tools/picks.mjs`: 1,953 picks in 406 files
+(`work/PICKS.md` put back, not committed). Free disk at the hand-in: 9.0 G of 25 G (`df -h`, 9:59 PM MT).
+
+### QUESTIONS, each with my pick
+
+1. THE LEAD'S OF 7:05 PM: does the Runner leaving at the map's wall, short of the ring's gate, read as an
+   escape? MY JUDGEMENT: no. It is gone at a wall of the map where no gap is drawn: the gap's own place
+   lies beyond that wall, by up to 2.251 L on my lattice (1,688 of 38,496 Courtyard locks, 4.4%; 48 of 400
+   real-loop locks at 50 seeds a level, 12%). It reads as a boss that vanishes into a wall. MY PICK, not
+   built: where the gate farthest from the knight lies beyond a map's wall, the OTHER gate unbars; MEASURED:
+   at all 1,688 the other gate is open (both gates shut at 0). A PICK on ENEMIES-bosses.md l.542 ("the gate
+   farthest from the knight unbars"), which names no gate beyond a wall. Its cost: the Runner then rides
+   toward the knight's side. The same would serve the Bridge's 77 (both gates shut at 0). Nothing is built
+   before the lead's word.
+2. A START IN A ROOM (above): my pick is to leave it and build nothing; if the lead wants it shut, the
+   lock is the boss agent's (a third count beside the pocket and the shut gate), and the word he would ask
+   is mine to give.
+
+### Still NOT DONE
+
+- The real-frame case of a tick (`tests/sim/boss/tick-no-hit.test.ts`, it.todo).
+- Whether a test of mine reads the boss agent's order on the killing tick (82600c95): UNKNOWN, not read.
+- O895; SIGNS A's A2 and A3 (O857); the pipeline's optional asks of 5:48 PM MT.
+
+## AFTER THE SECOND SHA: taken; the list for the data's check (Dec 4, 2026, 4:00 PM MT)
+
+No line of src or tests moves in this commit: the report alone.
+
+- The lead, 3:53 PM MT: `514490eae011cdcd03edb4c56e9ecd4b98998f99` is TAKEN for the round after, in the
+  place of 8bc59882. Q1 YES (the Skylord out of the view says 'out'). Q2 YES (the Marksman's unseen leap
+  says no pose). The three new picks stand. STATED by the lead: the pipeline's DV42 (`bd54999a`) lays the
+  bounds on the five shares.
+- By his word I mailed the pipeline's builder (clock read 4:00:15 PM MT before it; the mail's own
+  first line says 4:01, written ahead of the clock) the counts read as a loop's bound and the
+  divisors, one line each with its bound (by reading on 514490ea; none run at a bad value): the kit cards'
+  counts M1, M2, M3, R1, R2, W1 Tell, S3 Strike, Bo1 (whole, at least 1, finite); boss_helper_cap of each
+  role; the Runner cards' `.spill.pouches`, `.spill.coins` and every coins setting handed to its spill
+  (whole, at least 0, finite); `pouch`, `coin` above 0; speed_run, knight_ride_speed_L_s,
+  skylord.swoop.pace_L_per_s, R3's long_L, the Skylord cards' `.roll_len_L` (above 0, finite); every `_s`
+  read through ctx.ticks (at least 0, finite).
+- CORRECTION to the section below (THE ORDER OF 2:02 PM): `/ kit.helperCap` (bombardier.ts l.450) and
+  `/ kit.call.marks` (warlord.ts l.556) at 0 are NOT a fault: each stands inside a loop that runs no turn at
+  a count of 0, so nothing is divided. W1 Strike count (the guards) and Bo3 Tell count are safe at any value
+  (held under the cap; a slice of four). Two divisors that section did not name: `runner.ts` l.775
+  (R3's long_L) and `warlord.ts` l.846 (the Muster's pace, speed_run by the ride speed).
+- The weapons' builder, 3:59 PM MT (STATED): agent/weapons is `a56a07172d90f33886f0141fa74a9a9b7f28e912`
+  (8de7f819 + trial/t41 19c2c122 + one new test file); its one red is my l.172, which my sha moves.
+- The boss's builder, 3:46 PM MT (STATED): his union 9f79bf0c holds dd02a81e (Role.shut); no line of his
+  frame's files writes `Enemy.pose` on a body (the lords' files he did not read).
+
+## THE SECOND SHA: the weapons' mend, the body's pose, the shares held, Role.shut (Dec 4, 2026, 3:44 PM MT)
+
+For the round after, by the lead's mails of 2:01, 2:02, 2:03, 2:39 and 2:56 PM MT. ONE sha: the hand-in
+of 1:53 PM (`8bc59882d191a80dcf7a8d40b3dd213f9bf59985`) + the weapons' handed sha by a merge + main by a
+merge + the trial's head by a merge + the builds below. THE HAND-IN is the sha of this report's commit, in
+my mail; the code under it is `9796127714a357d71df51468a414554d3ce3e30e`. `src/data/MANIFEST.json` does not
+move (MEASURED: `git diff origin/trial/t41 HEAD -- src/data` is empty).
+
+**What it holds**, oldest first (each build red first and its own commit; counts MEASURED at the commit):
+
+| Commit | What |
+| --- | --- |
+| `279bb1952` | Merge of the weapons' `8de7f8192ca703b025298ac110127d48c98a79c7`. |
+| `b8b0c1c65` | The standard's case (one topple pays no kill effect by a bar of its own) is green over the mend; `warlord-la1.test.ts` l.172 moved over it (2 files, 30 passed, 1 todo). |
+| `5b366762f`, `3e5a33bc4` | The Skylord's body says `Enemy.pose` (red: 1 failed, 26 passed). |
+| `f4c50ef4b`, `9685c92b2` | A body a beat takes under says 'under' (red: 3 failed, 103 passed, 2 todo). |
+| `23774e68c`, `f227ae9f5` | The Runner's count of spills ends by its own bound (red: 2 failed, 48 passed). |
+| `0971d0f1c`, `64503caf3` | Three shares held in the code (red: 7 failed, 101 passed, 2 todo). |
+| `ded253888` | Merge of main `a54155291fac91162d53f0ffaf8e611070722d58`. |
+| `271f3199b`, `dd02a81e2` | `Role.shut`, the boss's builder's ask of 2:37 PM (red: 8 failed, 106 passed, 2 todo; green: 114 passed, 2 todo). |
+| `979612771` | Merge of trial/t41 `19c2c122991fa47588853dd9fd7093ef282a8f51`. No conflict in any of the three merges. |
+
+### MEASURED
+
+- THE WHOLE RUN, alone, niced (`nice -n 15`), on `9796127714a357d71df51468a414554d3ce3e30e` (it holds
+  19c2c122 by a merge, so the head is the union), 2:58:13 to 3:35:08 PM MT: `npm test` exit 0;
+  plan-values --check passed; `tsc --noEmit` clean; vitest **1,049 of 1,049 files passed; 16,637 passed,
+  6 expected fail, 77 skipped, 15 todo, 0 failed**; 2,206.06 s. `npm run build` exit 0 at 3:35:22 PM
+  (dist/ 3,655 files). No red file to name.
+- TWO RUNS THROWN AWAY, both stopped by my own hand for a new base, neither worked beside: on
+  `64503caf` (over 0592589f), 2:22:28 to 2:43:59 PM, stopped at the landing mail (red so far: bar-view's
+  five, the trial's own); on a scratch union of `dd02a81e` with trial/t41 `aff077ff`, 2:52:32 to 2:57:39 PM,
+  stopped at the mail that named 19c2c122 (red so far: one case of a pack test, "holds what lies in
+  public/assets/ui/ ... to the sources as they are now"; the sheets' packs came with 19c2c122, and the
+  whole run above holds it green).
+- Quick list (tests/sim/boss, engine-math, no-clock, tests/sound): on `64503caf`, 2:17:01 to 2:22:12 PM,
+  202 of 202 files, 3,482 passed, 10 skipped, 9 todo; on the scratch union with `aff077ff`, 2:47:07 to
+  2:52:12 PM, 206 of 206 files, 3,551 passed, 10 skipped, 9 todo.
+- THE NINE STORED RIDES (the capture's `56127fd8`, in 19c2c122), `node tools/replay.mjs` on the three of
+  replays/ and the six of judged/, 3:36:41 to 3:42:49 PM: **9 of 9 equal at every checkpoint and at the
+  end. None moves** (all nine are LA1.1, the Breaker's; no role of mine is in them). UNKNOWN: a stored ride
+  of a land of my roles; there is none.
+- The sound's owed tool (`SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`): 4 passed, the tree
+  clean after it. THE PROBE (never committed, `git checkout src/sim/contract` after): 7 errors overall, 0
+  in src/sim/boss (the seven: contract/modules.ts 1, world/rider/dev/level.ts 1, contract3c.test.ts 1,
+  integration/solid-to-be.test.ts 2, integration/solid-to-be.ts 2).
+
+### THE ORDER OF 2:01 PM: the body's pose
+
+`skylord.ts`: one setter `aloft(own, body, air)` writes the bag's `air` and the body's pose together;
+seventeen writes go through it or beside it (sixteen calls and the fight's begin). The message of commit
+`3e5a33bc` says "sixteen"; seventeen is the count. The test (`skylord.test.ts`, "says where its body is")
+rides a whole loop and the Pass's breath and holds, on every tick, pose === 'air' while own.air is 'air',
+'out' while 'out', and no pose on the ground.
+
+THE READERS OF `Enemy.pose`, read by `git grep` on 0592589f, on 8de7f819 and on this head:
+
+- Code that reads it: `src/sim/enemies/ridges.ts` l.206 (`overlapped`, the Sand Ridges of LA4);
+  `src/sim/enemies/elites/play.ts` l.1430 (the Burrower's crest; l.160 reads 'under' of the Burrower alone);
+  the enemies' own writer (`index.ts` setPose, for bodies of owner 'enemies' only);
+  `tests/sim/enemies/land-rules-ride.test.ts` l.117.
+- Comments only: `contract/hits.ts` l.8, `contract/solids.ts` l.37, `weapons/frame.ts` l.1091 to 1094,
+  `rider/index.ts` l.1927. `src/world`, `src/scenes`, `src/app`, `src/ui` read `BossFight.pose`, never
+  `Enemy.pose`.
+
+What changes once the pose is said, one line each:
+
+- A HIT on him: nothing. The weapons read `Enemy.targetable`, written as before.
+- A PUSH: nothing. No push reads the pose.
+- A SOLID: he is held by none today and by none after (the Skylord reads no solid: `holdInRing` and
+  `inWalls`). What changes: a ridge (LA4's land rule, the Burrower's crest) whose tell ends under him while
+  he is in the air or out of the view now RISES, where today it crumbles; on the ground he is counted as
+  today.
+- HIS SHADOW and the scene: no reader, nothing drawn moves.
+- No STOP case: no hit that lands today is taken from the rider, and he passes no solid that holds him today.
+
+Any other body aloft or under the ground in a role of mine:
+
+- `Beat.under` (`beat.ts`; used by SIGNS A's Sand Strider in `runner-la4.ts`, LA4 being the land of the
+  Sand Ridges): writes 'under' from the tick the body goes under to the tick it comes up, and then what the
+  body said before (`Interlude.under.pose`). Edge, NAMED and UNKNOWN (not measured in a fight): a ridge may
+  now rise over a Strider under the ground, where today it crumbles.
+- The Marksman's unseen leap (LA7 "through the arches (unseen ...)"): says NO pose. She is on the ground
+  behind arches, neither aloft nor under. QUESTION 2 below.
+
+### THE ORDER OF 2:02 PM: the shares
+
+- `runner.ts`: `partsLost(from, lost, parts, whole)` and `spillPays(kit, own, pouches, coins)`; the loop
+  runs under `Number.isFinite(parts)` and ends at the first part that pays nothing or adds no gold. The
+  test (`runner.test.ts`, "the Runner's gold on a share the plan does not hold"): 0, 1e-9 and NaN, each
+  under a counter of turns; at the plan's own share nothing moves.
+- `warlord.ts`: `heldShare` holds `warlord.banner_guard_share` between nothing and the whole (over the
+  whole: a guard takes nothing; under nothing or NaN: the whole); the standard with a bar not above nothing
+  is no target and has no body (`tend`).
+- `bombardier.ts`: a blast of its own takes health only where the loss is above nothing and under the
+  body's health; under nothing or NaN it takes none and adds none.
+- NAMED, not mine: `boss_kill_proc_every_share` at 0 is `src/sim/weapons/frame.ts` l.555, the weapons'.
+- NAMED for the data's bounds, NOT held in the code (a count read as a loop's bound, a pace read as a
+  divisor): the Marksman's `c.count`; the Runner's caltrop `c.count`, the spill's pouches and coins; the
+  Warlord's `kit.call.marks` and its guards; the Skylord's count of fliers; the Bombardier's
+  `kit.helperCap`; `bombardier.ts` l.873 `length / kit.runLs` and `skylord.ts` l.647
+  `lane.length / kit.swoop.paceLs` (a pace of 0 gives ticks without end, and is not JSON-safe);
+  `/ kit.helperCap` and `/ kit.call.marks` at 0.
+
+### THE ASK OF 2:37 PM: Role.shut
+
+`role.ts`: `shut?(state, ctx, fight, body): boolean`, true while the plan calls the body invulnerable
+(LA4-scorched-wastes.md l.187 "invulnerable while submerged"). `beat.ts`: `Beats.shut(fight)` is
+`Interlude.under` not null; false with no bag yet. The five roles answer with it. A method: no state and no
+stored ride moves by it (MEASURED: the test compares the state's JSON before and after the asking). The
+ruling R117 I hold as STATED by the boss's builder; the lead's own mail of it did not come to me. The
+frame's side (a status's tick on a body that is no target and is shut deals nothing) is his.
+
+### PICKS (3 new, each a comment that opens with the word and cites its plan line)
+
+1. `src/sim/boss/skylord.ts` l.514: 'out' is written while the bag's `air` is 'out' (ENEMIES-bosses.md
+   l.433 "it climbs steeply out of the view; its shadow shrinks to a spot"; E3 names 'out' for a boss that
+   climbs out). The order names 'air' alone. QUESTION 1.
+2. `src/sim/boss/runner.ts` l.1311: a share that makes no whole count of parts (0, NaN) spills nothing
+   (l.545 "each time it loses a fifth of its health").
+3. `src/sim/boss/warlord.ts` l.1046: a standard whose bar is not above nothing is no target and has no body
+   (LA1 l.148, l.149).
+
+### QUESTIONS, each with my pick (built on the pick)
+
+1. The Skylord out of the view: 'out', or 'air' as the order's words say? PICK 'out' (E3's own word for it).
+   No reader tells the two apart today.
+2. The Marksman's unseen leap: a pose? PICK none.
+
+### CORRECTIONS to my own words
+
+- Commit `3e5a33bc`: "sixteen" writes; SEVENTEEN.
+- Merge commit `279bb1952`: "l.172 red on this merge alone" is STATED (the weapons' builder's run), not
+  measured by me.
+- The standard's case red (25 kill effects by one topple) was MEASURED on a scratch on `8d7e6e2a`'s tree
+  at 1:10 PM; on this sha it is green.
+
+### NOT DONE
+
+- The real-frame case of a tick (`tests/sim/boss/tick-no-hit.test.ts`, `it.todo`): waits for the boss's
+  builder's frame handing `hit` at `role.hit` (his 428cfa38) on a head I may build on.
+- `tests/sim/boss/still-knight.test.ts`: NOT touched by any commit after 8bc59882; its merge is the boss's
+  builder's.
+- The boss's builder's mover of 2:52 PM (the killing hit said after `died()`): UNKNOWN whether a test of
+  mine reads that order; his union's run tells, and I move the line he names.
+- O895; SIGNS A's A2 and A3 (O857): open as before.
+
+## AFTER BUILD-57: a tick is no hit, the two died(), runnerLeaves, the lead's check on the still knight (Dec 4, 2026, 1:53 PM MT)
+
+On the hand-in of 12:52 PM MT (`3f90e40d76b36044ec67809d52f2a053d4043755`, taken by the lead at 12:57 PM
+MT for the round after), same base (`origin/trial/t39` `0592589fb65cbc9928d859da74709862bbc6639e`; nothing
+merged since). Each build red first and its own commit. THE HAND-IN is the sha of this report's commit,
+in my mail.
+
+**NEW IN THE SEAMS' LIST** (all in files of mine; nothing of SIGNS A's or B's moved):
+- `Role.hit?(state, ctx, fight, body, dealt, hit?: EnemyHit)` (`role.ts`): the sixth word is the hit as
+  boss.damage was handed it; `isTick(hit)` (`role.ts`) is true for a hit of the kind 'status'. Left out:
+  a weapon's own hit, as every hit was before. THE FRAME DOES NOT HAND IT YET (the boss agent's three
+  calls of role.hit in src/sim/boss/index.ts; agreed with him by mail, 12:56 PM MT: his first rev on a
+  head that holds this role.ts). Until then nothing of this section's point 1 is in the game.
+- `rideGoal(g, ring, r, to, from?)` (`role.ts`): the place a ride for `to` ends on; `rideToward` heads
+  for it and no other.
+- `runnerLeaves(g, ring, r, gate, from?): Vec` and `runnerGatePoints(ring): { top, bottom }`
+  (`runner.ts`), asked by the boss agent for the ring's lock (12:56 PM MT): where a Runner of radius `r`
+  passes the wall at a gate. `gate` is the gate's point on the wall, as the Runner's own state holds it.
+- `died()` of the Marksman and of the Skylord set the body where it is next seen (point 2).
+
+**1. A TICK OF A STATUS IS DAMAGE AND NEVER A HIT** (BUILD-57 point 4, F1 to F3).
+- RED `0d650cc6dea2c539273057d80ae1a7082397265f`: tests/sim/boss/tick-no-hit.test.ts 2 failed, 1 passed,
+  1 todo. The red test found one fault more: the wrapper that stamps a role's card (`stamped`, role.ts)
+  dropped the sixth word.
+- THE MEND `3a4f171fed843656bd81d561f47b5bd8ef1701c4`: F1, a fallen block's target (skylord.ts hit()): a
+  tick refills the part's bar and is told to no signature (`struck`). F2 and F3, the land's placed
+  target (warlord.ts hit()): a tick refills the clapper's bar and rings nothing (`rung`), on its own tick
+  or in a later window. STANDS: the standard sums a tick as a weapon's (the card sums damage).
+- WHETHER F3'S TIMES REACH (the lead's UNKNOWN): UNKNOWN still. I measured no real Bleed on the Bell
+  Captain's clapper in the real loop; the role's side is shut whether they reach or not.
+- THE SAME RULE ON THE BOSS'S OWN BODY, A PICK (at the line in beat.ts, on point 4's own words "asks for
+  a hit made from a place"; the point is headed THE PARTS and rules no body). RED
+  `b6bafad38ebf4e071aaf890f3c3a69191620ea86`: 5 failed (the five roles), 3 passed, 1 todo. THE MEND
+  `c7c5edc6f239bf2d20239534bf3286ff6ce997b5`: `bt.hit` of beat.ts takes the hit and tells a tick to no
+  signature's `hit`; the five roles hand it on. Six signatures answer that seam by where the rider
+  stands as the hit lands (runner-la2, runner-la5, skylord-la2, skylord-la5, warlord-la2, warlord-la5):
+  none of their files is touched. The health a tick takes is still theirs by `beat`, asked at every
+  joint; the Runner's spill goes by its health and counts a tick. If the lead says no: revert that one
+  commit and its red.
+- NOT DONE: the real-frame case (a real Bleed on the Ember Wyrm's slab and the Bell Captain's clapper
+  through boss.damage) is an `it.todo` of tick-no-hit.test.ts until the frame hands the hit.
+
+**2. A BOSS'S DEATH IS SEEN WHOLE** (BUILD-57 point 3 (d); the plan agreed with the boss agent, 12:19 and
+12:56 PM MT: the frame's die() calls the role's died() before it lays the pile, the chest or the event,
+and reads the body's place after it; that hold of the frame is his, red first).
+- THE MARKSMAN. RED `6a12a5ad9f2f40b2f19364430710aa4540b8f6f6` (1 failed: she lay between the leap's two
+  ends, no target). THE MEND `b60f0f487fc567af8466e7f27d80da04559a4370`: killed in the strike of a leap
+  her signature called unseen she is set at her leap's landing, a target again, before the signature is
+  told (`ended`). The landing is the leap's own end, cut at a solid on its way: a place she stands on. In
+  the TELL of an unseen leap she is seen and stays (`unseen` stands in the bag from the lock: my first
+  mend moved her there too; found by reading, a case added, and it bites: MEASURED red without the
+  phase's check). A leap that is seen leaves her where she is.
+- THE SKYLORD. RED `02f06a5506cb71412651ad1b571d67f44a5b5446` (1 failed: air 'out', no target). THE MEND
+  `8d7e6e2ae8c3f41fba66fe1b4041ce40fb627aa7`: killed out of the view it is set air 'air', a target
+  again. Its shadow's place IS the body's own place, held inside the ring's wall and the map's on every
+  tick: nothing steps. In the view it dies where it is.
+- IN ONE LINE, as the lead asked: the role's died() sets the body where it is next seen (her leap's
+  landing; the air over its shadow), a target again, and the frame pays once there.
+- THE STORED RIDES THAT MOVE (BUILD-57 3 (e)): UNKNOWN. A ride moves only where a tick kills a boss in
+  one of the two states; I ran no replay on this head (`node tools/replay.mjs` not run).
+
+**3. runnerLeaves** `11311504212d889f1c42feae589ceda108326a8c`. No motion changed: the ride and `toGate`
+read the same two functions. tests/sim/boss/runner-gate-prop.test.ts, 4 new cases: the gates' points are
+the state's own; with no prop it is the gate's point drawn in by the body and the ride ends on it; with
+the made case's prop before either gate, told from where the body stands on every tick of the ride from
+four starts it is one place, free, and the ride ends on it.
+
+**4. THE STILL KNIGHT, the lead's rulings of 12:57 PM MT** `3345c32c5be30b7260bc1b468eca90d50c969ae5`
+(tests/sim/boss/still-knight.test.ts, comments and todos only, no expect moved).
+- (a) THE RUNNER: no bound. "BUILD-55 point 3 forbids a place to win from without playing; a knight who
+  stands still against a Runner wins nothing: the Runner flees by its cards' When and its fight ends by
+  its leaving." The todo stays with this reason beside it.
+- (b) THE PLAIN WARLORD: "the kit as the plan writes it, while its guards lay the danger". Its todo is
+  ended by the ruling (1 todo in the file, was 2); the expect on its guards' danger tells stands.
+- THE CHECK ASKED (scratch, never committed; real loop, seed BED_SEEDS[0], the knight sends nothing, his
+  health and the boss's filled every tick; LA1.6 fight 2 and LA1.8 fight 0 plain, LA1.9 fight 2 and
+  LA1.10 fight 0 stronger; the middle and (3, 2)). MEASURED 12:58 to 1:00 PM MT on `3a4f171f`:
+  - The last guard never stays dead: with his weapons as they are, in 180 s the guards are never all
+    dead on LA1.6, LA1.8, LA1.9 (2 to 6 alive at each 5 s mark); on LA1.10 once, for 3.1 s.
+  - The made case (from 20 s every guard is held at a thousandth of its health, 120 s): all dead 20
+    times (plain), 12 times (stronger); new ones back after 0.1 to 3.4 s (plain), 0.0 to 9.8 s (stronger).
+    The longest time with no tell of a danger AND no hit on him: 7.55 s (LA1.6), 5.08 s (LA1.8, middle),
+    6.25 s (both stronger). The longest with no tell of a danger alone: 17.78 s, 14.35 s, 13.85 s.
+  - With guards at full health he is hurt mostly by TOUCH, which has no tell: 336 to 349 contact hits in
+    180 s against 3 to 8 told attacks; the longest with no danger tell 53.50 s (LA1.6), 47.83 s (LA1.8),
+    with neither tell nor hit 4.03 s and 4.45 s. A CORRECTION of my word "attacked by its guards' tells".
+  - TAKEN by the lead, 1:02 PM MT: no red; the guards' touch is the enemies' kit.
+
+**5. THE STANDARD'S BAR AND THE KILL EFFECTS** (the lead's line asked, BUILD-57 point 4 (d)). MY LINE OF
+12:55 PM MT: the weapons' `stepped` counts the form 'part', so the standard pays kill effects by the
+steps of its own bar. RULED 1:01 PM MT: "A PART PAYS NO KILL EFFECT BY A BAR OF ITS OWN"; the mend is the
+weapons' builder's. MINE, as ordered: one case, red first on a scratch (kept out of the tree): struck
+alone through one whole raise, the weapons' `killEffects` on the standard sum to 0. MEASURED RED on this
+head: 25 for one topple. Agreed with the weapons' builder (1:07 PM MT): he names me his sha, I merge
+it, move tests/sim/boss/warlord-la1.test.ts l.172 (`stepped(part)`) to false and add the case; my
+hand-in then carries his under it. NOT IN THIS HAND-IN.
+
+**MISTAKES OF MINE IN THIS STRETCH.** (1) My mail to the boss agent headed 12:58 PM MT was written at
+about 12:55 PM: I had not read the clock. (2) My mail to the lead of 1:00 PM MT named a sha "5ea1c..."
+that is no sha; corrected in the next mail with the two true ones. (3) The Marksman's first mend moved
+her in the tell too; caught before the push. (4) My mail to the weapons' builder headed "1:46 PM MT (clock
+not read)" was written at about 1:31 PM: a time guessed from my waits. A read of the clock costs nothing
+beside a whole run; I read it from now on, always.
+
+**MEASURED ON THE HAND-IN.** Head of the code `c7c5edc6f239bf2d20239534bf3286ff6ce997b5`; this
+report's commit moves nothing but this file.
+- WHOLE RUN, ALONE, niced (nothing beside it on the machine but one read of its own log at 1:42 PM MT and
+  two mails): 1:17:23 to 1:51:35 PM MT. `npm test`: plan-values --check and tsc --noEmit clean; vitest
+  989 files, 988 passed, 1 failed; 14,730 passed, 5 failed, 6 expected fail, 56 skipped, 15 todo;
+  2,044.96 s. THE ONE RED FILE is tests/bots/bar-view.test.ts (5 of 17), the trial's own on `0592589f`,
+  not mine (the lead's mail of 12:31 PM MT; its mend `eeb09f67` is not merged, as ordered).
+- `npm run build`: exit 0, 1:51:48 PM MT.
+- QUICK LIST (tests/sim/boss, engine-math, no-clock, tests/sound) before it, 1:12:23 to 1:17:10 PM MT:
+  202 of 202 files, 3,465 passed, 10 skipped, 9 todo.
+- THE SOUND'S OWED TOOL (`SOUND_OWED_WRITE=1`): wrote nothing. THE PROBE (never committed): 7 errors
+  overall, 0 in src/sim/boss less lords/.
+- NOT RUN on this head: `node tools/replay.mjs`.
+- STATED, not measured: nothing of point 1 or of the two died() is reached in the game until the boss
+  agent's frame hands the hit and holds the place after died().
+
+## AFTER THE TRIAL'S BASE: the Skylord held by his circle, three walks that stood for ever, the lattice measure (Dec 4, 2026, 12:52 PM MT)
+
+The lead's three builds of 11:23 AM MT, each red first and each its own commit, on the union with the
+base of the next round, `origin/trial/t39` `0592589fb65cbc9928d859da74709862bbc6639e` (the lead's mail of
+11:58 AM MT). THE HAND-IN is the sha of this report's commit, in my mail. The merge of the trial's head
+(`5f97ca2bc`) changed no file of mine under src/sim/boss (MEASURED: `git diff` of my eight role files over
+the merge is empty); src/data/MANIFEST.json moved with the trial's head, not by me.
+
+**1. THE SKYLORD IS HELD BY HIS CIRCLE** (the manager's BUILD-55 point 3; the lead's yes of 11:07 AM MT).
+- RED `a2dc3571dbfcf9cfe42c1985d4f404f6c594a507`: tests/sim/boss/skylord-map-wall.test.ts 1 failed, 8
+  passed of 9: his circle lay over a map's wall, held by his middle alone.
+- THE MEND `c2e61e516f88c2c520a56c8ec512ed96aff74934`: `inWalls(state, at, r)` takes the body's radius at
+  every place it holds: the opening's goal, a card's stand (`before`, `staggers`), the tear at the ring's
+  wall, the hold on every tick, and the dive's start. A perch or a dive whose lane's own place would lay
+  the circle over a wall is at the nearest place inside; the lane's mark and what hurts run the lane as
+  the card says. Between two facing walls nearer than the body is wide: the middle. No step in a frame
+  (each place is held on the tick it is set, so he lands where he flew), no knight moved, no number typed.
+  The PICK at `inWalls` (BALANCE-feel.md l.332) is rewritten, not new.
+- EXPECTS MOVED WITH THE RULE, said plainly: the opening and the two stands at a wall are asked at the
+  wall less the body's radius (they were asked at the wall's line); a perch and a dive's start whose
+  circle stands against a wall are asked at the lane's own place held by the circle; every other perch
+  and start is asked as before, word for word. MEASURED: 9 of 9 (64 plays, the circle touches a wall in
+  64, 6 perches and starts held against one).
+- A CORRECTION OF MY LINE 3 OF 10:51 AM MT (below): I wrote that his perch "needs nothing". Wrong: the
+  perch and the dive's start stand `inside_L` ALONG THE LANE, so on a lane that meets a wall aslant the
+  circle could lie over the wall. The hold on every tick now holds them.
+- A CORRECTION OF MY LINE 4 OF 10:51 AM MT: "the Skylord is aloft" as a reason his body shuts no corner
+  was wrong. In its rests he flies at the rider and stops where his body meets the rider's.
+
+**2. THREE WALKS WITH NO CLOCK OF THEIR OWN** (the lead's (2): hug "only if a made case stands"). Made
+cases stand, so it is built.
+- THE HUNTS, scratch, never committed: `rideToward` alone, with no hug, by a prop at the ring's wall: 515
+  of 402,873 rides stood for ever; with hug 0 of 402,873 (the longest 917 ticks of a bound of 2,121). The
+  Warlord with its phase set by hand: the ride to its standard 149 of 84,446, the step back 279 of 84,446.
+- RED `9f051eba4`: tests/sim/boss/walk-wall-prop.test.ts, three sweeps of 4,377 walks, 3 failed of 3:
+  the run to the standard 6 stand; the step back after a Reave 17; a stand's coming body (beat.ts) 12.
+- THE MEND `b10a84619`: the run to the standard (warlord.ts, `toBanner`) and a beat's coming body
+  (beat.ts) ask `hug`, as the Runner's gate ride does: 0 and 0 stand (the longest 287 ticks of 707, and
+  392 of 943). THE STEP BACK DOES NOT: with the hug it was WORSE, 29 of 4,377 (its end is a length along
+  a line and may lie in the prop or its pocket, where a hug rides round the prop for ever). It ends with
+  the card's step instead: once its strides toward the step's end, whether or not the ground gave way,
+  add up to the card's step and one stride more. One PICK (warlord.ts, the phase `back`;
+  ENEMIES-bosses.md l.513 "It then steps back 1.5 L toward the banner" names a step and no walk round a
+  prop that stands on it). 0 stand, the longest 50 ticks; a step no prop holds ends on the tick it always
+  did (warlord.test.ts unchanged and green). The Warlord's walk to a signature's place (`toPlace`) had its
+  own end already; the rests' rides (warlord.ts, bombardier.ts) have a clock and never held a fight.
+- No rest and no attack pins the knight by it: these are walks of the boss's own body.
+
+**3. THE LATTICE MEASURE** (BUILD-55 point 4; with the boss agent's: J had none pushed when I looked, so
+this one stands for my five roles alone). `0efc4912c`, tests/sim/boss/still-knight.test.ts: the real loop,
+the 12 fights of my roles in land 1 on its walled levels, a knight who sends no steering, his health and
+the boss's filled every tick, 60 s a ride, seed `BED_SEEDS[0]`; a lattice of 1 L, three deep, along the
+Courtyard's walls and corners (48 places) and the Bridge's rails (6), and the map's middle beside it.
+A tell is the boss's own `attackBeat`; a way out is a new note of the frame on the tick of the tell.
+MEASURED 12:05 to 12:08 PM MT: 13 passed, 2 todo.
+
+| Fight | Longest time with no tell, middle | On the lattice (where) | Loops in 60 s | Danger tells of its own / with no way out | Danger tells of other bodies |
+| --- | --- | --- | --- | --- | --- |
+| LA1.3 Runner | 33.48 s (the whole fight) | 35.85 s (-15.64, 0) | 0 | 15 / 0 | 105 |
+| LA1.3 Bombardier | 7.25 s | 7.25 s | 5 | 1,558 / 0 | 767 |
+| LA1.5 Bombardier (Bridge) | 7.25 s | 7.25 s | 5 | 218 / 0 | 95 |
+| LA1.5 Skylord (Bridge) | 7.65 s | 7.45 s | 3 | 112 / 0 | 119 |
+| LA1.6 Runner | 33.48 s (the whole fight) | 35.85 s (-15.64, 0) | 0 | 15 / 0 | 105 |
+| LA1.6 Marksman, stronger | 4.00 s | 4.00 s | 4 | 4,418 / 0 | 0 |
+| LA1.6 Warlord | 3.80 s | 5.30 s (17.64, 17.64) | 6 | 0 / 0 | 288 |
+| LA1.8 Warlord (Bridge) | 4.40 s | 4.60 s (0, 10.64) | 6 | 0 / 0 | 62 |
+| LA1.8 Marksman, stronger (Bridge) | 4.00 s | 4.00 s | 4 | 673 / 0 | 0 |
+| LA1.9 Bombardier, stronger | 7.70 s | 7.70 s | 4 | 1,372 / 0 | 584 |
+| LA1.9 Skylord, stronger | 7.65 s | 7.65 s | 2 | 878 / 0 | 623 |
+| LA1.9 Warlord, stronger | 6.75 s | 6.75 s | 3 | 392 / 0 | 321 |
+
+- NO RED OF THE GAME WAS FOUND BY IT, said plainly, though the order was red first. No place of the
+  lattice is one where a whole loop passes with no tell, and no danger of a role's own was told without
+  its counted way out (0 of 9,651). The first run (11:54 AM MT) was red twice by an expect of my own,
+  that every role lays a danger of its own: the plain Warlord lays none on a knight who stands still,
+  at a wall or in the open (below). That expect now counts its guards' dangers; the rest is as first written.
+- THAT IT BITES, by a scratch never committed: a Marksman made to rest for ever while the knight is by
+  the north or south wall reds it at (-17.64, -17.64): 58.00 s with no tell, a loop being 15.00 s.
+- WHAT IT DOES NOT MEASURE: one seed; 60 s; land 1 only; places off the lattice; a knight who moves; the
+  way out of another body's danger (its own module's). The game moved the knight in the Skylord's
+  fights only (5.11 L at the most on LA1.5, 4.02 L on LA1.9): UNKNOWN to me by what; not chased.
+- TWO FINDINGS FOR THE LEAD, each a todo in the file and a question in my mail:
+  (a) THE RUNNER tells a knight who stands still nothing at the middle in its whole fight (33.47 s; up to
+  35.85 s at a place of the lattice); its Caltrop Spill is told at some places only. It flees, by its
+  cards' When. No bound is asked of it by the test.
+  (b) THE PLAIN WARLORD's own body lays no danger on him anywhere: it tells its Call to Arms and its
+  Rallying Roar (no hazard of their own), and its Scimitar Reave wants him within reach while the Warlord
+  keeps its length. He is attacked by its guards (288 and 62 tells of a danger). The stronger form lays its
+  Muster Line.
+
+MEASURED on the hand-in's code (`5f97ca2bc`, the union; the report's commit adds this file alone):
+- tsc 0 (alone, 12:09 PM MT). The quick list (tests/sim/boss, engine-math, no-clock, tests/sound) 12:09:31 to
+  12:14:34 PM MT: 201 of 201 files, 3,451 passed, 10 skipped, 9 todo, 300.31 s (I wrote this report's
+  draft beside it; it is no whole run).
+- THE WHOLE RUN, ALONE (nothing beside it on my machine; niced 15), `npm test` 12:14:49 to 12:50:06 PM MT:
+  plan-values --check and tsc passed; vitest 988 files: 987 passed, 1 failed; 14,716 passed, 5 failed, 6
+  expected fail, 56 skipped, 15 todo; 2,108.49 s. THE ONE RED FILE is tests/bots/bar-view.test.ts, 5 of
+  17: the trial's own red on 0592589f, the riders' (the lead's mails of 11:58 AM and 12:31 PM MT), not
+  mine and not touched. tests/world/kit/ui_kit.icon.test.ts did not red.
+- `npm run build` after it, alone: exit 0 (12:50:19 PM MT).
+- The sound's owed tool (`SOUND_OWED_WRITE=1`): 4 of 4, wrote nothing (`git status` empty).
+- THE PROBE (never committed; Hazard.shape and LaidShape.shape as HazardShape): 7 errors overall on this
+  head, 0 under src/sim/boss.
+- NOT RUN on this head: `node tools/replay.mjs` (the nine stored rides are of the main before it and are
+  made anew by the capture's builder; the lead's mail of 11:58 AM MT). On `47aa7c11` the replay was 9 of 9
+  PASS, plain, 11:16:14 to 11:22:39 AM MT. No test of mine that reads replays/ or judged/ was red in the
+  whole run.
+
+AFTER THE MANAGER'S SEAT (the lead's mail of 12:48 PM MT): lines of mine once asked of the manager, named
+again. (a) May a Runner's gate face a prop, a body 1.2 L wide at a gate with 1.16 L of room (THE RUNNER AT
+ITS GATE, below): ruled by BUILD-57 question 1 as the lead passed it on (the lock, the boss agent's to
+build). (b) May a gate face a map's wall, as on a Bridge both do: my pick stands, the gates stay at the
+top and the bottom (LR277). (c) The Fox's trail (far below): UNKNOWN to me whether ruled since; my pick as
+built stands. The two findings of the lattice measure above are new.
+
+BUILD-57 (the lead's digest of 12:17 PM MT; the mail itself was not yet under work/manager/ on origin/main
+when I looked at 12:51 PM MT, so NOT READ WHOLE and nothing of it is built here): point 4's three faults
+F1, F2, F3 (a tick of a Bleed or a Burn counted as a hit by a part), the one line asked of me (what the
+standard's own bar pays in kill effects), and the two `died()` of 3 (d) with the boss agent. Next rev.
+
+NOT DONE:
+- The mended head of the trial (0592589f plus the riders' mend): one more merge when the lead names it.
+- J's line of 9:30 AM MT (LA6.1's Twin Forge-Wardens' health; a Runner's `escapeLeft`): UNKNOWN to me, not
+  examined, no work asked.
+- O895, SIGNS A's waits A2 and A3 (O857), the Skylord's ticks aloft on the wide ride: as below.
+
+## THE RUNNER AT ITS GATE, THE WHOLE MEND: it keeps to a prop's own edge; J2's final for the larger trial (Dec 4, 2026, 11:16 AM MT)
+
+Two things, one history.
+
+**J2's FINAL FOR THE LARGER TRIAL** (the lead's mail of 10:30 AM MT): `5d7a0701a5472c768217be4c6bc6c42cd713c9fd`,
+branch `agent/boss-2-t39`: J2 `7f08d282` with main `c4e49921` (the gates landed) merged in, nothing else;
+the Runner's mend is not in it. It is a branch of its own only so that the held-out mend stays out of the
+larger trial; it is merged into `agent/boss-2` (`bca05eb2`), so there is one history. MEASURED on it, alone:
+tsc 0; the quick list 10:35:06 to 10:38:42 AM MT, 192 of 192 files, 3,336 passed, 10 skipped, 7 todo,
+214.71 s; the sound's owed tool 4 of 4, wrote nothing; `node tools/replay.mjs` plain (once each, no
+`--twice`, no rates) 10:39:59 to 10:45:55 AM MT: 9 of 9 PASS (3 under replays/, 6 under judged/), so it moves
+no stored ride. Mailed 10:46 AM MT.
+
+**THE WHOLE MEND OF THE RUNNER AT ITS GATE.** `515aca56` (below) was handed at 10:08 AM MT and HELD OUT by
+my own mail of 10:14 AM MT: it is replaced by this rev.
+
+- HOW IT WAS FOUND: measuring the manager's BUILD-55 point 1 (the farthest place a Runner is through) I
+  swept finer than the committed sweep, and a case stood. The committed sweep of `cc0918a9` held a long prop
+  along, across and at one slant, at 17 places; it passed by the luck of its grid. MEASURED on `cc0918a9`,
+  scratch: 24 of 26,136 rides stood, every one a long prop aslant before the gate; a prop anywhere else in
+  the ring, 0 of 41,748.
+- THE FAULT (mine, `roundSolids` of role.ts): the walk round a solid goes a feeler's length off its edge.
+  On the long prop's OPEN side, where the room to the ring's wall is wider than the body and narrower than
+  the body and the feeler, the ring's wall held that walk; the walk took the side for shut, turned about
+  (once for that solid, as built), and ended in the dead end across the pinch, where it stood for ever.
+- RED FIRST `e737836d`: THE FINE SWEEP among the tests of tests/sim/boss/runner-gate-prop.test.ts (a small
+  prop, a medium prop and a long prop at 8 angles of half a turn; 121 places along the wall about the
+  gate; 4 rooms from `way_out_clear_L` to a touch over the body's width; 3 starts; a test a gate): 2 failed, 15 passed of 17; 12 of 14,520 rides a gate stood.
+- THE MEND `860101a1`: `roundSolids(..., round, hug = false)` and `rideToward(..., round, hug = false)`.
+  With `hug`, while a turn is kept round a solid, the stride's end is drawn in to that solid's own edge
+  and the stride keeps its length: the body goes along the edge itself, and the wall holds it only where
+  the room is less than its own width. Left out, a ride is as it was, bit for bit. ONLY the Runner's ride
+  for its gate asks it (runner.ts l.1064). No number tried, none tuned. No new PICK: the PICK at the
+  Runner's gate ride (runner.ts, addendum 007 rule 2 and ENEMIES-bosses.md l.542 "it steers round it along
+  the wall", read as along the block's own edge) already says the edge; its comment now says what was
+  measured.
+- A NARROWER MEND TRIED AND THROWN AWAY, MEASURED: hug only where the goal touches a solid: 4 of 14,520
+  rides a gate still stood (a free gate place beside a pinch). Hence always, for the gate ride.
+
+MEASURED on the mend:
+- tests/sim/boss/runner-gate-prop.test.ts 17 of 17 (10:29 AM MT; again with main c4e49921 merged, 10:47 AM
+  MT, 48.07 s); tsc 0.
+- Scratch sweeps, never committed (a copy of the test file with wider lists): the measure's 26,136 rides:
+  0 stand; a prop anywhere in the ring, 37 starts: 0 of 41,748, the longest ride 489 of 1,061 ticks; THE
+  HUNT, 10:22 to 10:27 AM MT: 12 rooms from `way_out_clear_L` to 2.5 L, 65 places (41 about the gate, 24
+  round the ring), a small, a medium and a long prop at 8 angles, 25 starts with the pockets at the wall
+  beside the gate: 0 of 195,000 a gate stand (390,000 in all), the longest ride 521 (bottom) and 505 (top)
+  of 1,061 ticks.
+- The quick list on `860101a1` (before this main), alone, 10:29:27 to 10:33:21 AM MT: 193 of 193 files,
+  3,353 passed, 10 skipped, 7 todo, 232.42 s.
+- THE WHOLE RUN on `bca05eb2edc2823aa957339c4992374224c00d47` (the mend with main c4e49921), ALONE
+  (nothing run beside it: no test, no tsc, no build, no replay; this report was written in /tmp, source
+  read by rg and sed, and two mails sent while it ran): 10:47:35 to 11:14:19 AM MT, exit 0: 897 of 897 files, 13,449
+  passed, 6 expected fail, 51 skipped, 13 todo, 0 failed, 1,597.13 s. `npm run build` exit 0 at 11:14:33 AM MT.
+- The sound's owed tool after it: 4 of 4, wrote nothing (11:15 AM MT). The probe (never committed): 525 overall,
+  117 in sim/boss, all J's files, mine 0.
+
+LINE (4) OF THE 10:08 SECTION, CORRECTED: `hug` is asked by the Runner's gate ride alone. The Warlord's
+walk back (warlord.ts l.1241 `back`) and its ride to its standard (l.1259 `toBanner`) and a beat's coming
+body (beat.ts l.758) wait for arrival, keep the walk a feeler's length off, and could stand the same way
+beside a long prop aslant at the ring's wall. `toPlace` (l.1253) has its own end; the rest's walk (l.1271)
+and the Bombardier's twin and keep-ride (bombardier.ts l.638, l.1236) wait for nothing. NOT DONE; my pick:
+`hug` for those three in a next rev, red first with a made case each, since it changes their rides bit
+for bit and so needs its own run and its own word on the stored rides.
+
+**BUILD-55, THE LINES ASKED OF ME.**
+
+1. THE FARTHEST PLACE A RUNNER IS THROUGH (MEASURED 10:27 AM MT on the mend's code, scratch, 26,136 rides;
+   the worst of each class is the prop on the gate's axis with its edge `way_out_clear_L` from the wall):
+   along the wall from the gate's point, a Small prop 0.35 L (its middle 0.69 L from the gate's point, its
+   far edge 0.95 L to the side); a Medium 0.42 L (0.73 L; 1.02 L); a Long along the wall 1.32 L (1.41 L;
+   1.92 L). THE DRAWN GAP TODAY: none. `ring.gates` (src/sim/contract/types.ts l.1279) has no reader outside
+   src/sim/boss on main c4e49921 (read: `rg "\.gates\b" src` finds the contract's README alone); the ring
+   is the scene's stand-in, a whole line; the scene's builder would draw it. The gates' landing drew a
+   map's escape gate, not a ring's. A gap that held the worst body whole would be twice (the place to the
+   side and the body's radius): 1.9 L, 2.04 L, 3.84 L. The still mailed to the lead (not committed) is a
+   drawing to scale from the sim's own numbers, no frame of the game.
+2. THE BOX-IN ON THE 72 LOBS: SIGNS A's count, his measure of 10:31 AM MT on `aece64e2` (A1's final; it
+   holds `7f08d282`): each of four 72-lob runs 0 clusters shut; 5, 5, 2 and 3 box-ins (before the mend: 79
+   shut, 0 box-ins); the late dodger's 73 lobs: 0 shut, 7 box-ins (before: 87 shut, 0). STATED to me by
+   him; not run by me.
+3. THE SKYLORD: his middle is his PIVOT ALONE. `inWalls` (skylord.ts l.492) is `inBounds(bounds, 0, at)`,
+   and its PICK says "Its body's edge may lie over the wall's line by its radius or less"
+   (`enemy_boss_body_radius_L`). WHAT HIS PERCH NEEDS: nothing where the lane's part inside the map is
+   longer than twice `inside_L`: the perch and the dive's start stand `inside_L` (card S1, Recovery)
+   inside the wall by the middle (perchAlong l.459, startAlong l.477), more than his radius; on a shorter
+   part they stand at its middle. WHAT DOES NEED IT, to hold the circle: the five places held by `inWalls`
+   (the opening's goal l.1031, a card's stand l.1045 and l.1413, the tear at the ring's wall l.1159, the
+   hold aloft l.1346) would take the body's radius. NOT BUILT; my pick: the circle, red first, in the next
+   rev, since the manager's word is that a body is held by its circle.
+4. NO CORNER WITHOUT AN ATTACK: UNKNOWN by measure; nothing of it is measured yet. READ: every one of the
+   five takes l.144 and l.145's fall (no way out: the plain attack; none of that either: the rest), and the
+   frame's check counts the boss's own body as a solid (index.ts, wayOutOf), so wherever the check fails
+   for every card of a loop the knight is not attacked. None of the five walks its body up to a knight
+   who stands (the Marksman falls back, the Bombardier keeps its range, the Warlord hangs back
+   `warlord.keep_L` or stands on its standard's place, the Runner flees, the Skylord is aloft), so the road
+   by which a body shuts a corner is not theirs as a rule. The two places to measure first: the Skylord's
+   perch, `inside_L` inside the wall at the far end of a lane through the knight, which is beside a knight
+   who stands at a wall; and a body that ends a strike beside him (the Runner's dash, a Warlord's card).
+   THE MEASURE (the lattice of 1 L over the Walled Courtyard's corners and walls and the Bridge's rails,
+   each role of land 1, the longest time with no tell, no tell without its counted way out) is NOT BUILT:
+   red first, after the larger trial and before Play review 2, with the boss agent's.
+5. UNTARGETABLE STATES: mailed to the weapons' builder (/root/weapons_builder) at 10:49 AM MT (the mail's
+   heading says 10:56, a time I wrote without reading the clock; corrected to it at once). Every state is
+   `Enemy.targetable = false`: a beat's body under ground (beat.ts l.465, up at l.453; any role, by a
+   signature's word); the Marksman's unseen leap (marksman.ts l.913); the Skylord out of the view through
+   the Swoop's and the Cross Swoop's wind-up (skylord.ts l.986, a target again at l.1179); parts while
+   their role says so (role.ts l.1322, l.1332; warlord.ts l.1086, 1103, 1134; skylord.ts l.1114;
+   bombardier.ts l.620). The Runner's kit has none of its own; its escape clock counts only ticks on which
+   it is a target (runner.ts l.1178, LR63). A tick today, READ, not my code: the timers run on, a tick
+   deals nothing (`enemies.damage`, src/sim/enemies/index.ts l.2039), a push or a root is dropped
+   (src/sim/contract/types.ts l.667 to 669). No test of mine plays a Bleed or a Burn on a body under ground.
+
+THE LEAD'S ANSWERS (11:07 AM MT): (1) the still is a DRAWING to scale and is named so wherever it is
+shown; the ring's gap is now an ask to the scene for its round after the trial. (3) The Skylord held by
+his circle at the five places: YES, my pick, red first, my next rev, after the trial. (4) The lattice
+measure as ordered; the two places named first are right. J2 `5d7a0701` rides the larger trial (trial/t39,
+from about 11:20 AM MT); the Runner's whole mend comes after it, on the main it leaves.
+(This block stood between lines 3 and 4 of the list until the next section's rev; moved here, word for word.)
+
+NOT DONE:
+- `hug` for the Warlord's two walks and a beat's coming body (above); the Skylord's circle at a map's wall
+  (BUILD-55, 3); the lattice measure (BUILD-55, 4).
+- J's line of 9:30 AM MT (LA6.1's Twin Forge-Wardens' health; a Runner's `escapeLeft`): UNKNOWN to me, not
+  examined, no work asked.
+- O895, SIGNS A's waits A2 and A3 (O857), the Skylord's ticks aloft on the wide ride: as below.
+
+A MISTAKE OF MINE, said plainly: `515aca56` was handed with a sweep too coarse to find what a finer one
+found six minutes later. The finer sweep is now a test, and the hunt above was run before this hand-in.
+The heading of the section below says 10:08 AM; it was written at 10:07 AM.
+
+## THE RUNNER AT ITS GATE: the place is FOUND, and it is one the body can come to (Dec 4, 2026, 10:08 AM MT)
+
+The lead's order of 9:11 AM MT (a fault of the runner in main, MEASURED by the weapons' builder at 9:09 AM
+MT on trial/tg a736b981: LA6.5 seed 3, the Ashen Tithe-Rider, body radius 0.6, leaves for its bottom gate at
+tick 29,109 and never comes through; a medium prop stands 1.164 L from the gate's point).
+
+- THE FAULT (mine, `freeSpot` of role.ts): the place a body rides for was taken by eight push-outs of the
+  contract. Between a prop and the ring's wall with less room than the body they run out, the place handed
+  is not free, `rideToward` never says true, `own.escaped` is never set. MEASURED here in the made case
+  (that ring, that prop's room, a Runner of radius 0.6): the body stands beside the prop, phase gate, for
+  ever (RED `225c206e`: tests/sim/boss/runner-gate-prop.test.ts 7 failed, 6 passed of 13).
+- THE MEND (`cc0918a9`), by the rule built at runner.ts l.41 to 45 (through at the nearest free place to
+  its gate): the eight tries stay (a ride that came through changes by no bit: the quick list below is
+  green with no expect of another file touched); where they run out, or hand a place the body cannot come
+  to, `nearestFree` FINDS the place. The ground's edge for a body of radius r is arcs and lines: the ring
+  drawn in by r, the map's walls drawn in by r, each solid grown by r (a circle; a capsule: two end circles
+  and two side lines). Every foot of the goal on an edge and every meeting of two edges is asked whether
+  it is free; the nearest free one is the place. No number tried, none tuned.
+- THE SECOND FIND (MEASURED in the sweep before it was mended): a long prop (the field's `long` class)
+  along the ring's wall, each end nearer the wall than the body is wide, leaves free room over its middle
+  that is shut on both sides and nearer the gate than any place beside the prop. The nearest free place
+  was one the body could never come to; it stood off the ring's middle for ever. `reachOf(g, ring, r,
+  from)`: a solid that covers the ground's edge on two stretches or more makes a room; a room the body at
+  `from` does not stand in is no goal for it. `rideToward` hands `from` (the body's place).
+- PICKS, 2 new in role.ts: at `reachOf` (l.953; ENEMIES-bosses.md l.542 "it steers round it along the
+  wall" gives a blocked way a way round and names no rule for room no way leads to) and at `nearestFree`
+  (l.1054; l.542, and kit/addenda/007 rules 2 and 8: a prop may stand `way_out_clear_L` from a ring's
+  wall, and whether a gate may face a prop is not ruled).
+- THE BOUND, named from the plan's lines: the ticks of once round the ring at the kit's Run (l.540 "it runs
+  at Run ... curving along the inside of the ring wall", l.542 "it steers round it along the wall"): TAU x
+  the ring's radius / `kit.runLs`, 1,061 ticks for the cards' Runner, read by name.
+- THE SWEEP (a test, 3,288 cases): every Runner body of the cards (all eight lands, both forms: the data
+  hold one radius, 0.6, so the widest and the narrowest are one body, and the test says so by reading
+  them); both gates; a medium prop and a long prop (along, across and aslant; "large" read as the field's
+  `long` class, no class is named large); the room to the wall clear, between, two body-halves less and
+  more a touch, a body and a half; 17 places along the wall about the gate; 3 starts; no map's wall (1,020
+  cases a gate, the longest ride 611 ticks), a map's wall behind the gate at the band (318, longest 208),
+  a wall across the ring (306, longest 87 and 128). Each case: through within the bound, and no farther
+  from its gate than the nearest place the test's own grid joins to the body's start.
+- LINE (4), READ: every ride by `rideToward` took its goal from `freeSpot`'s tries: the Runner's gate
+  (runner.ts l.1062); the Warlord's walk back to its goal and its ride to its standard (warlord.ts l.1241
+  `back`, l.1259 `toBanner`: both wait for true and could stand the same way; l.1253 `toPlace` has its own
+  end, the strides of a ring's diameter, and l.1271 waits for nothing); the Bombardier's twin and its
+  keep-ride (bombardier.ts l.638, l.1236: neither waits for arrival, so nothing stands); a beat's coming
+  body (beat.ts l.758: waits for arrival, could stand the same way). `freeSpot` is asked directly at
+  runner.ts l.973 and beat.ts l.784, with no `from`: they take the found place and not the reach. The mend
+  is in `freeSpot` and `rideToward`, so every one of these takes it; none has a made case of its own
+  beyond the Runner's (NOT DONE, below).
+- LINE (5), for the manager: a gap of the plan's. kit/addenda/007 rule 2 lets a prop stand
+  `way_out_clear_L` (1.16 L, BALANCE.md l.1085, LR458) from a ring's wall; rule 8 says of the Runner's
+  ring "whether one of its two gates may face a prop or a map wall after a slide is not ruled here";
+  BALANCE-feel.md l.324's "wider than a Giant's 1.20 L body ... no dead-end pockets" is said of
+  `prop_min_gap_L` (two props, a prop and a map wall), not of a ring's wall; ENEMIES-bosses.md l.542
+  covers a block on the way, not at the gate. No line I can name covers a body 1.2 L wide at a gate with
+  1.16 L of room.
+
+MEASURED:
+- RED `225c206e`: runner-gate-prop.test.ts 7 failed, 6 passed of 13.
+- `cc0918a9`: tsc 0; runner-gate-prop.test.ts 15 of 15; eight scratch mutants of role.ts, each red, none
+  committed: `nearestFree` hands nothing (9 failed of 15), `reachOf` hands nothing (4), `rideToward` hands
+  no `from` (4), no meeting of two circles (9), a meeting not asked whether it is free (7), a room needs
+  six crossings (4), the farthest free meeting (8), a tried place the body cannot come to is kept (4).
+- The quick list on `cc0918a9`, alone, 9:35:42 to 9:39:24 AM MT: 193 of 193 files, 3,351 passed, 10
+  skipped, 7 todo, 220.44 s.
+- The sound's owed tool at 9:40 AM MT: 4 of 4, wrote nothing. The probe (never committed): 525 overall,
+  117 in sim/boss, all J's files, mine 0.
+- The whole run on `cc0918a942c19f58f7a54b0c681ed1d4a7bca2b2` (it holds main 5a9039bf), ALONE (nothing
+  beside it: the report was written in /tmp while it ran, no test, no tsc, no build), 9:40:48 to 10:07:08
+  AM MT, exit 0: 892 of 892 files, 13,398 passed, 6 expected fail, 51 skipped, 12 todo, 1,573.23 s.
+  `npm run build` exit 0 at 10:07:19 AM MT.
+
+NOT DONE:
+- No made case of the Warlord, the Bombardier's twin or a beat's coming body beside a prop at the wall:
+  they take the mend through `freeSpot` and `rideToward`, and are proven only by their own files staying
+  green.
+- J's line of 9:30 AM MT, passed on from D (STATED, measured by neither of us): LA6.1's Twin Forge-Wardens
+  hold their whole health after 600,000 steps with an unsteered knight kept alive, and a Runner's record
+  holds no `escapeLeft` through its entry. UNKNOWN to me; not examined, no work asked.
+- Why the rider all stops fighting ten seconds into that fight on the trial's tree: not mine (the lead).
+- O895, SIGNS A's waits A2 and A3 (O857), the Skylord's ticks aloft on the wide ride: as below.
+
+## A1 BY THE CARD'S READING: a cluster is shut only where it is the cluster that takes the way out (Dec 4, 2026, 9:20 AM MT)
+
+SIGNS A's find of 8:14 AM MT, the lead's ruling of 8:19 AM MT (reading (a), a marked reading that goes to
+the manager). The card: game-plan/boss-cards/LA5-frostpeak-pass.md l.80 ("Every blast ... leaves a solid
+cluster") and l.83 ("never raises a cluster where it would leave the knight no counted way out (LR29); that
+blast then leaves none"). The section below and the comments of b1c21999 named the card's file wrongly
+(LA5-frozen-reach.md, no such file); the code's comments now name it rightly.
+
+- THE FAULT (mine, in `clearWith` of b1c21999): one check, with the solids counted as raised. MEASURED by
+  SIGNS A on the real frame: at a Keg Lob ring's burst the soonest later ring is 15 ticks off, the frame's
+  reach is then nothing, and the check found no way with the cluster or without it: 79 clusters shut in 72
+  Lobs, no box-in, the sound's B569 `bossBeat` heard in no ride (on his c8bb86f3, not on a sha of mine: no
+  card on my shas answers `raises`).
+- THE MEND (`7f08d282`, RED `e08c0400` before it): `clearWith` asks the frame of the marks alone first.
+  No way out of them: the solids take none that was there, nothing is shut, and the check with the solids
+  is not asked. A way out of them: asked again with `raised`, and `shut` only where that finds none. No
+  mark in its tell: nothing asked, as before. The seam `raises` and `Burst.shut` keep their shapes.
+- At a burst a card now sees 0, 1 or 2 askings of `Frame.wayOut`.
+- The test frame (tests/sim/boss/role-helpers.ts): `answer(marks, raised?)`; the test frame always hands
+  `raised` (an empty list where the check named none), so a test answers the two askings apart.
+- Tests (tests/sim/boss/bombardier-raises.test.ts, 8): three written anew (two askings, the first with no
+  solid, the second with the cluster, the same marks, seconds and place; `shut` only on true then false;
+  a neutral `lands` mark is in both askings), one new (no way of the marks alone: asked once, no `shut`,
+  the loop goes on).
+- PICKS: 1 new at `clearWith` (LA5-frostpeak-pass.md l.83, the lead's ruling named in it); the two of
+  b1c21999 stand, their file's name mended.
+
+MEASURED:
+- RED `e08c0400`: tsc 0; bombardier-raises.test.ts 4 failed, 4 passed of 8.
+- `7f08d282`: tsc 0; bombardier-raises.test.ts 8 of 8; five scratch mutants of `clearWith`, each red, none
+  committed: never asks alone (4 failed of 8), shut when the marks alone leave none (1), never asks with
+  the solids (3), the first asking handed the solids too (3), the second answer turned about (2).
+- The quick list (tests/sim/boss, engine-math, no-clock, tests/sound) on `7f08d282`, alone, 8:20:48 to
+  8:24:18 AM MT: 192 of 192 files, 3,336 passed, 10 skipped, 7 todo, 207.78 s.
+- Whole run 1 on `7f08d282`, alone, 8:25:33 to 8:51:31 AM MT, exit 1: 890 of 891 files, 13,382 passed, 1
+  failed: tests/world/kit/ui_kit.hold.test.ts "gives each picture its word", a time-limit red at vitest's
+  own 5,000 ms (no file of mine). Run again alone: 10 of 10, that test 1,001 ms (the file 2.58 s).
+- Whole run 2 on `7f08d282`, alone, 8:52:27 to 9:19:49 AM MT, exit 0: 891 of 891 files, 13,383 passed, 6
+  expected fail, 51 skipped, 12 todo, 1,634.85 s. `npm run build` exit 0 at 9:20:01 AM MT.
+- The sound's owed tool: 4 of 4, wrote nothing. The probe (never committed): 525 overall, mine 0.
+- My mail to SIGNS A of this rev was stamped 8:27 AM MT; the clock read about 8:20 AM MT (my fault: the
+  time was written before the clock was read).
+
+NOT DONE: SIGNS A's card on this rev is his (he merges 7f08d282, writes his one test anew, runs whole and
+hands in A1 with B569 heard again); the rest as the section below.
 
 ## AFTER THE WALLS: a ground role held twice (mended), the Skylord inside the walls aloft (BUILD-37 9 (b)), SIGNS A's A1 (Dec 4, 2026, 8:16 AM MT)
 

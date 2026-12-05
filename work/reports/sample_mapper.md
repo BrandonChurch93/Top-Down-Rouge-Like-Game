@@ -6,6 +6,57 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## The grace stands in a Freeze: eight cases of the Glamour's tests turned, the Formation's bracket asks the frame's one reading (Dec 4, 2026, 1:54 PM MT)
+
+Branch agent/land-rules-grace, over the enemies' origin/agent/enemies-grace (88acbfb8, then 7394e40b merged).
+The order is the lead's of 1:19 PM MT (STATED): BUILD-57 10 (c), "a tick a body is held (a Freeze, a stun)
+inside its arrival grace is no tick of the grace"; (1) turn the eight cases, "no expect moved; your own
+files alone"; (2) "the land rules' file keeps no reading of its own; it asks D's one function ... red first";
+"NO whole run of your own (D makes it on the union)".
+
+- (1) tests/sim/enemies/glamour.test.ts, commit 7559b5b7: eight cases held a carrier by Enemy.stunUntil
+  from its first tick and waited for its grace to end. The hold was a means in all eight (a body that
+  stands still), a claim in none. One helper, `stand` (with `brace`): the body stands through its grace by
+  a zero speed (Enemy.slowMult) and is held from the first tick after it. No expect moved. Two cases needed
+  more than the helper: "is not laid on the rider ..." takes the copy's point at the grace's last tick, as
+  the hold begins (a body at zero speed still turns to its goal through the grace; a held one does not);
+  "ends a copy that is not whole yet ..." is not held after the grace (its old hold ended with the grace too:
+  MEASURED on the trial's head 0592589f, the body walked on the grace's first free tick).
+  MEASURED on 88acbfb8 before: glamour.test.ts 8 failed (4 files: 8 failed, 115 passed). MEASURED on
+  7559b5b7, alone: tsc 0; glamour, formation, formation.share, grace-freeze: 4 files, 123 passed, 0 failed.
+- (2) RED FIRST, commit 4bd6953a: one new test of tests/sim/enemies/formation.test.ts, "holds the bracket
+  through the ticks a body of the file is held inside its grace". MEASURED red on formation.ts's own
+  reading: the bracket faded at tick 25 of the bed, expected 49.
+- (2) THE MEND, on the enemies' 7394e40b (merge 0616ba13): src/sim/enemies/formation.ts keeps no reading of
+  the grace; its own `graceOver` is deleted and the bracket's line asks `host.graceOver?.(e) ?? true`
+  (Host.graceOver is the enemies' builder's, optional in the frame for stand-in hosts). The line still
+  reads Enemy.onScreenTick once for "no member has come into view yet" (no bracket before that): that is
+  the view, not the grace.
+  PICK (ENEMIES-behaviours.md l.606; the enemies' builder's pick, taken): a stand-in host that hands no
+  `graceOver` has no grace to speak of, every grace reads as over and no bracket stands. Marked at `tick`.
+- MEASURED on the mend's tree, alone, 1:53 PM MT: tsc 0; glamour, formation, formation.share, grace-freeze:
+  4 files, 126 passed, 0 failed; rule-keep, the director's file-budget, tell-planted: 3 files, 29 passed.
+- NOT MEASURED by me, by the order: the whole npm test and the build (the enemies' builder makes them on
+  the union and hands in one sha). UNKNOWN until then: every file beside the seven above.
+- PICKS: 1 (src/sim/enemies/formation.ts). Raised limits: none. Stored or judged rides: not read by me here.
+
+## The larger trial holds the keep side; my files read green on its head; nothing of mine is held for the round after (Dec 4, 2026, 12:01 PM MT)
+
+- The lead's mail of 11:07 AM MT (STATED): "Land rules keep a19d0655 rides the trial (the fall-back 7ea391f4
+  is not needed: D's final holds LandRule.keep)". MEASURED: a19d0655 is an ancestor of origin/trial/t39
+  0592589fb65cbc9928d859da74709862bbc6639e (`git merge-base --is-ancestor`).
+- The lead's mail of 11:58 AM MT (STATED): one red file in the trial, the riders' tests/bots/bar-view.test.ts
+  (not mine); a hand-in for the round after is built on the trial's head by 2:15 PM.
+- MEASURED on the trial's head 0592589f, checked out detached and read only (no branch of mine holds it),
+  alone: tsc exit 0 (12:00:31 PM MT); my 19 test files (glamour, the two
+  of formation, the 16 of the lords of lands 5 to 8) with rule-keep.test.ts and the elites' two pair files,
+  12:00:36 to 12:01:21 PM MT: 22 files, 410 passed, 1 skipped, 0 failed. None of my test files reads
+  replays/ or judged/ (searched by word), so the rides made anew move none.
+- NOTHING OF MINE IS HELD FOR THE ROUND AFTER. What stays open is not mine to begin: the Will-o'-Wisp's
+  walk-on while the rule waits (the enemies' hand, after its O1041); the giant's inherited attack (R89:
+  the contract's word is in no file under src on the trial's head, MEASURED by search; no mail of it has
+  come); the elites' test of the Huntsman's whole walk (its own, on the main that holds rev 22).
+
 ## The gates' main merged into both branches; rev 20 (keep) is the listed rev of the larger trial; the stride question read (Dec 4, 2026, 10:45 AM MT)
 
 - The lead's mail of 7:58 AM MT (STATED): rev 20, the keep side, e09f9e7f "is TAKEN for the larger trial as

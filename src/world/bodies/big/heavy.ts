@@ -1,0 +1,45 @@
+// A giant of the Heavy Shieldbearer (game-plan/ENEMIES-bosses.md, the giants' table and card G4): the Giant
+// Barkskin Treant of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.203 to l.210; its kind is EN12's
+// treant) and the Giant Mire Troll of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.206 to l.210; its kind is
+// EN14's troll) and the Giant Sandstone Golem of land 4 (game-plan/boss-cards/LA4-scorched-wastes.md l.243 to l.258;
+// its kind is EN16's golem). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
+import { stepHz } from '../plan';
+import type { BigClips } from './big';
+import { even } from './big';
+import { cardAttack, need } from './cards';
+import type { BigBody } from './painter';
+import type { PartName } from './plan';
+import { bigTimes, codeMotionOfBig, giantMovePoseRate, giantShadowShare, kitOfLand, landOf, partKeys } from './plan';
+
+/** The part of assets-src/ that holds its keys. Its id, pack and form are the part's own (keys.json). */
+export const GIANT_TREANT_PART: PartName = 'body-la2-giant-barkskin-treant';
+export const GIANT_TROLL_PART: PartName = 'body-la3-giant-mire-troll';
+export const GIANT_GOLEM_PART: PartName = 'body-la4-giant-sandstone-golem';
+
+/** The names the boss module gives a giant Heavy's two attacks (src/sim/boss/index.ts, AttackName). */
+const SHOVE = 'shove';
+const BULWARK = 'bulwark';
+
+/**
+ * A giant Heavy's body of a part: the clips of its keys on the times of the kit of its land. The inherited Giant
+ * Shield Shove's keys are `shove-*`; the Bulwark Slam's are `slam-*` (the card, l.209: "Impact: slab edge gouges
+ * the ground; travel: shelf caps bob as warned band grows", the strike's two keys over the band's own time).
+ */
+export function heavyGiantBody(part: PartName = GIANT_TREANT_PART): BigBody {
+  const keys = partKeys(part), id = keys.look;
+  const kit = kitOfLand(landOf(id)), times = bigTimes(landOf(id)), g = kit.giant;
+  const n = (clip: string) => need(keys.clips, clip, part);
+  const clips: BigClips = {
+    entry: even(n('entry'), n('entry') * times.entryKey),
+    // a pose a second by the gait of the regular it grows from; not rounded to whole ticks
+    move: even(n('move'), (n('move') * stepHz()) / giantMovePoseRate(id), true),
+    rest: even(n('rest'), times.rest),
+    flinch: even(n('flinch'), times.flinch),
+    openKeys: n('open'),
+    deathKeys: n('death'),
+    attacks: [cardAttack(SHOVE, 'shove', g.shove, n, times), cardAttack(BULWARK, 'slam', g.bulwark, n, times)],
+    times,
+    motion: codeMotionOfBig(),
+  };
+  return { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id) };
+}

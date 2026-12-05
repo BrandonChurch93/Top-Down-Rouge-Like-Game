@@ -6571,6 +6571,19 @@
     ],
     "setting": "ev_gold_runner_times_s"
   },
+  "hitFlashMostPerS": {
+    "ofSetting": "flashing",
+    "order": [
+      "on",
+      "reduced",
+      "off"
+    ],
+    "perS": {
+      "off": 0,
+      "on": 3,
+      "reduced": 1
+    }
+  },
   "inheritedAttacks": {
     "cards": {
       "Giant Ram, inherited giant Telegraphed Charger move": {
@@ -7187,6 +7200,7 @@
       "to"
     ],
     "sentenceKeys": [
+      "menu.land.refused_notice",
       "run.teach.first_chest"
     ]
   },
@@ -11063,6 +11077,12 @@
       "readFromProse": true,
       "unit": "",
       "value": 1
+    },
+    "flashes_max_per_s": {
+      "raw": "avoid >3 flashes/s over",
+      "readFromProse": true,
+      "unit": "",
+      "value": 3
     },
     "front_surround_min_px": {
       "raw": "never under 2 px, written as a width in L",

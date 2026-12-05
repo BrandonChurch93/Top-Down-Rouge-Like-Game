@@ -1,11 +1,12 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
-import { catalogue, dataTableIds, enemyCards, fusions, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
+import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { AnyShape, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SolidClass, State, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
+import type { GivePart, GiveWay } from './give-way';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
@@ -112,12 +113,37 @@ export interface DrawItem {
    */
   endAt: number | undefined;
   /**
+   * kind shape, on a kept shape alone (kit/REQUESTS.md R94; src/contracts/world.ts, `keptUntil`): the last
+   * tick the scene lists it, whichever length of the scene's keeps it (model.ts, keptAfter). Undefined while
+   * the shape is in the rules' list and on every other kind.
+   */
+  keptUntil: number | undefined;
+  /**
+   * kind solid, on a solid that stands (STANDING_SOLIDS) alone, while it gives way to what lies behind it
+   * (the lead's rulings of Dec 4, 2026, 12:17 PM MT, BUILD-57, point 9 (d): "It is the solid that gives way,
+   * never the mark or the body", and 2:18 PM MT): what the solid keeps for that (give-way.ts), the model's
+   * own record and not a copy. The scene cuts the picture by it itself (table.ts, layItem): the foot whole,
+   * the part over it at each column's strength; a painter reads nothing for it. Absent: the solid is whole.
+   * Not a word of src/contracts/world.ts.
+   */
+  gives: GiveWay | undefined;
+  /**
+   * kind solid, with `gives`: which of the solid's two items this is. `under`: the solid in its own place of
+   * the order. `over`: the part over its foot once more, laid right after the knight where he is behind it.
+   */
+  givePart: GivePart | undefined;
+  /**
    * kind enemy, a living body: what it does now (src/contracts/world.ts, WorldItem.state; kit/REQUESTS.md R7, R19).
    * kind burst: the id of the mutation line whose circle the rules laid about the fallen body on the tick of
    * its death (`mutation_blight`: the Blight's strike at a death, the manager's BUILD-47, point 4); absent on
    * every other burst (model.ts, lineAbout).
    */
   state: string | undefined;
+  /**
+   * With `until`, the ticks of what `state` says. Also, with no `state`: kind status of the look
+   * STATUS_FROZEN, the ice of a held body (kit/REQUESTS.md R104): the first tick of the hold as the scene saw
+   * it, and in `until` the hold's end as the rules hold it (Enemy.stunUntil). No other status mark says either.
+   */
   stateSince: number | undefined;
   until: number | undefined;
   card: string | undefined;
@@ -132,7 +158,10 @@ export interface DrawItem {
    * legal ground, its four edges in L, null where the way is open (kit/REQUESTS.md R80; the lead's ruling of
    * Dec 4, 2026, 2:56 AM MT: "the state's own field.bounds ... read and not kept, as lordRing is on the
    * ground's item"). The rules' own object: a painter reads it at the picture and keeps none of it.
-   * Undefined on every other item, and on a wall drawn as it lies among the solids of a state with no bounds.
+   * kind ground, and kind solid of the look MAP_GATE (kit/REQUESTS.md R106, the floors' painter's asks): the
+   * same object, so the floor's painter knows the legal ground and a gate's painter the wall it stands in.
+   * Undefined on every other item, and on every item of a state with no bounds (a wall drawn as it lies
+   * among the solids too).
    */
   bounds: Bounds | undefined;
   /**
@@ -199,7 +228,7 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined,
   };
@@ -526,6 +555,68 @@ export function barAtTopShows(state: State, id: number): boolean {
 export const SOLID_CLASSES = ['small', 'medium', 'long', 'pillar'] as const satisfies readonly SolidClass[];
 
 /**
+ * The classes of a solid that STANDS: one listed among the bodies by its ground anchor, so that a body higher
+ * up the screen than the anchor is drawn before it and one lower down after it (R93, the lead's ruling of
+ * Dec 4, 2026, 8:47 AM MT, from the floors' sheet O343: "a standing solid is listed among the bodies by its
+ * ground anchor (kit/02-SUBJECT.md l.82) in place of under every body"; the kit's line: "everything that
+ * stands is sorted by its ground anchor, so a body lower on the screen is drawn over one higher up").
+ * PICK (the ruling says "a standing solid" and names no class; game-plan/BALANCE-feel.md l.314 to l.318 draws
+ * every interior class as a thing with a height: pillars, stones, towers, walls): every class of a solid
+ * prop stands. The two classes of a walled map's edge (MAP_WALL, MAP_GATE) are not in the list: they lie
+ * where they lay, under every mark and every body. To undo for a class: drop it from this list.
+ */
+export const STANDING_SOLIDS: readonly SolidClass[] = SOLID_CLASSES;
+
+/**
+ * The ground anchor of a standing solid, in L down the screen: the y its item is sorted among the bodies by.
+ * PICK (kit/02-SUBJECT.md l.82 names the anchor and not where a solid's lies; the floors' painter lays a
+ * solid's picture "with its ground pivot on the place the rules hold", src/world/floors/solids.ts l.4): the
+ * middle of the shape as the rules hold it, as a body's anchor is its place. One number a solid, so a long
+ * wall that runs askew is sorted by its middle, not by where a body stands along it. To undo: this function.
+ */
+export function solidAnchorY(shape: { readonly y: number }): number {
+  return shape.y;
+}
+
+/**
+ * The share of its strength a standing solid's picture is laid at while a danger mark, a living body or the
+ * knight lies behind it (BUILD-57, point 9 (a) to (d): "NO PART OF A DANGER MARK IS HIDDEN BY A PROP", "A
+ * LIVING BODY IS NEVER HIDDEN WHOLE BY A PROP", "THE KNIGHT IS NEVER HIDDEN BY A PROP", "It is the solid that
+ * gives way").
+ * PICK (the ruling names the outcome and no share; the plan has one share for a thing that is drawn over a
+ * danger mark and must leave it readable, game-plan/BALANCE-weapons.md l.1208 to l.1210: "inside an enemy
+ * danger mark, the listed weapons draw at this share of their opacity", `effect_in_mark_alpha`): that
+ * setting, by the like rule. To undo: this function.
+ */
+export function solidSeenThroughShare(): number {
+  return settingNumber('effect_in_mark_alpha');
+}
+
+/**
+ * The share of its strength the part of a standing solid over its foot is laid at over the knight while he
+ * is behind it (the lead's ruling of Dec 4, 2026, 2:18 PM MT, point 5: "Q2, the share 0.40 above the foot:
+ * KEEP for (a) and (b). For (c), the knight: show his cell at 0.40 and at 0.25, side by side; I pick from
+ * the sheet").
+ * RULED from the sheet (the lead, Dec 4, 2026, 3:53 PM MT, Q1: 0.40): the same share as for a mark and a body.
+ */
+export function solidOverKnightShare(): number {
+  return solidSeenThroughShare();
+}
+
+/**
+ * How long a standing solid takes to give way and to come back, in seconds (the lead's ruling of Dec 4,
+ * 2026, 2:18 PM MT, point 4: "A FADE, in and out, by ticks ... your pick of its length between 0.10 and
+ * 0.20 s ... The same under Reduce Motion").
+ * PICK (no line of the plan times a prop that gives way; game-plan/GAME-PLAN-settings.md l.104 and l.182
+ * have one length over which a thing of the ground fades in, with Reduce Motion and without, "the missing
+ * pieces of the edge fade in over the same 0.15 s"): that setting, `mark_preview_close_s`, which lies
+ * between the two bounds of the ruling. To undo: this function.
+ */
+export function solidGivesS(): number {
+  return settingNumber('mark_preview_close_s');
+}
+
+/**
  * The walls of a walled map as the scene draws them from the legal ground the state holds
  * (state.field.bounds; the lead's order of Dec 3, 2026, 10:42 PM MT, point 4: "the walls drawn from
  * state.field.bounds as a stand-in (a Long solid along each bound, drawn outside the inner face) ... no
@@ -632,6 +723,18 @@ export const SHAPE_KEPT_S = 0.1;
  * events bossWarning and ringLocked carry it): a word of the rules' contract, which names it in prose alone.
  */
 export const LORD_ROLE = 'lord';
+
+/**
+ * The stage the scene draws a fight in (src/sim/contract/types.ts, BossStage: "'break' is a lord's phase
+ * break ... 'dying' runs for lord_death_s after victory locks"; the lead's order of Dec 4, 2026, 8:04 PM MT:
+ * "a lord in a break or dying must draw as the fight draws: the ring kept at its place, the arena item in the
+ * fight's form"). The lords' frame writes the two behind its switch (src/sim/boss/lords/seam.ts,
+ * LORD_WRITES_BREAK_AND_DYING_STAGES); with it off the stage is 'fight' through both, so nothing drawn today
+ * changes. What a break or a death shows of its own is the fight's pose and the lords' moments, not the ring.
+ */
+export function drawnStage(stage: BossStage): 'warning' | 'fight' | 'dead' {
+  return stage === 'break' || stage === 'dying' ? 'fight' : stage;
+}
 
 /** The four shapes of the contract. */
 export const HAZARD_SHAPES = ['circle', 'capsule', 'sector', 'ring'] as const;
@@ -957,6 +1060,27 @@ export function isGroundShape(look: string): boolean {
 }
 
 /**
+ * The knight's weapons' shapes that are listed under the knight and over every enemy and its marks, each by
+ * its look and the kind of its shape (kit/REQUESTS.md R124; the lead's order of Dec 4, 2026, 5:29 PM MT:
+ * "THE KNIGHT'S PICTURE IS DRAWN OVER HIS OWN STEEL PULSE AND HIS OWN FROST BREATH ... the pulse's circle
+ * (the look of mutation_steel that the painter steelPulse draws) and the breath's sector (mutation_frost,
+ * frostBreath) are listed in the pass that ... already holds for the rings of a take"; "NOT in the row: any
+ * other look of his weapons"). The pulse's CAPSULE (the bundle of a pushed body) is not of the row (the
+ * lead's ruling of 5:34 PM MT, point 2: "It stays as (iii) of 4:00 PM says"). It rests on that word and on
+ * no plan line. To undo: an empty list.
+ */
+export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  ['mutation_steel', 'circle'],
+  ['mutation_frost', 'sector'],
+];
+
+/** True for a weapon's shape of that look and kind that is listed under the knight (SHAPES_UNDER_THE_KNIGHT). */
+export function isShapeUnderTheKnight(look: string, shape: string | undefined): boolean {
+  for (const [l, s] of SHAPES_UNDER_THE_KNIGHT) if (l === look && s === shape) return true;
+  return false;
+}
+
+/**
  * The most opacity the ground looks are drawn at, all of them together (kit/REQUESTS.md R70, the lead's
  * pick of one cap; game-plan/BALANCE-weapons.md l.1211, `weapon_ground_alpha_max`: ground effects "never
  * draw above this opacity anywhere, so a ground danger mark under them reads"). A share above 0, 1 at most.
@@ -1015,6 +1139,45 @@ export const MOUNT_HALF_LENGTH_L = 1 / 2;
 export function damageNumbersWord(): string {
   return settingWord('damage_numbers');
 }
+
+/**
+ * The word of a hit no weapon of the rider dealt (src/sim/contract/events.ts, enemyHit: "a hit no weapon of
+ * the rider dealt (the Sapper's blast, the Dead Fuse) says `source: 'enemy'`; such a hit is credited to no
+ * weapon, whatever `weapon` holds"). Such a hit lists no trace from the knight and jolts nothing; the body's
+ * flash and the spark stay (kit/REQUESTS.md R109; the lead's order of Dec 4, 2026, 11:51 AM MT).
+ */
+export const HIT_BY_ENEMY = 'enemy' satisfies NonNullable<Extract<SimEvent, { type: 'enemyHit' }>['source']>;
+
+/**
+ * Whether a hit no weapon of the rider dealt gets a damage number where the setting would give a weapon's
+ * hit of its kind one.
+ * PICK (game-plan/GAME-PLAN-settings.md l.38 names the hits of the rider's weapons, "crits, evolved-weapon
+ * hits and boss hits", and no hit one foe deals another; the lead's order of Dec 4, 2026, 11:51 AM MT: "The
+ * number waits on the manager's word (my pick to it: none in any setting); build it so that one line
+ * switches it"): none, in every word of the setting. To undo: `true` here, and such a hit is numbered as a
+ * weapon's hit of its kind is; nothing else reads the pick (hitNumbered below).
+ */
+export const ENEMY_HIT_NUMBERED: boolean = false;
+
+/**
+ * Whether a hit gets a damage number: `word` the setting damage_numbers, `big` whether the hit is a big one
+ * (isBigHit), `byEnemy` whether no weapon of the rider dealt it (HIT_BY_ENEMY).
+ */
+export function hitNumbered(word: string, big: boolean, byEnemy: boolean): boolean {
+  if (word !== 'all' && word !== 'off' && word !== 'big_hits') throw new Error(`The scene has no rule for damage_numbers "${word}"`);
+  if (byEnemy && !ENEMY_HIT_NUMBERED) return false;
+  return word === 'all' || (word === 'big_hits' && big);
+}
+
+/**
+ * The way a spark says where no blow of the knight's made it (a hit by HIT_BY_ENEMY).
+ * PICK (the event names no place the blast came from: src/sim/contract/events.ts, enemyHit holds the struck
+ * body's `pos` alone; kit/REQUESTS.md R15 gives the spark "the direction of the blow", which for every other
+ * hit is the way from the knight): the way 0, one way for every such spark, and not the way from the knight,
+ * who dealt nothing. A need of the contract: the place the blast came from. To undo: blowAngle in its place
+ * (model.ts, case enemyHit).
+ */
+export const NO_BLOW_ANGLE = 0;
 
 /**
  * The forms whose body is a boss's for a hit's number: a boss's and a giant's (src/sim/contract/types.ts
@@ -1186,14 +1349,41 @@ export function hitFlashS(): number {
 }
 
 /**
- * The most flashes one body shows in a second. PICK (game-plan/GAME-PLAN-settings.md l.96 and l.97 give the
- * flash its length and no rest between two flashes of one body; game-plan/ENEMIES-behaviours.md l.588 says a
- * bright pulse is "never a strobe"): a borrowed cap, the one the same row of the plan gives its other pulse,
- * the boss warning's, "(up to 1/s)". A body hit over and over wears its own colours between two flashes;
- * every hit still leaves its trace, its spark and its number.
+ * The most flashes the plan lets a thing show in a second: "avoid >3 flashes/s over 20% screen" (the cell of
+ * game-plan/GAME-PLAN-settings.md l.353, read from the plan's own table in the data: the number has no name
+ * of its own there yet, which is asked of the lead). Read once.
  */
-export function hitFlashMostPerS(): number {
-  return proseNumber('flash_vignette_pulse_max_per_s');
+let planMostFlashes: number | undefined;
+function planFlashesMostPerS(): number {
+  if (planMostFlashes === undefined) {
+    const cell = planTable('GAME-PLAN-settings').tables.flatMap((t) => t.rows.flat()).find((c) => c.includes('flashes/s'));
+    const read = cell === undefined ? null : />(\d+) flashes\/s/.exec(cell);
+    if (read === null) throw new Error('The plan\'s cell of the most flashes a second (GAME-PLAN-settings.md l.353) is not in the data');
+    planMostFlashes = Number(read[1]);
+  }
+  return planMostFlashes;
+}
+
+/**
+ * The most times one body begins a flash in a second, by the word of the player's `flashing` (the manager's
+ * BUILD-55, by the lead's mail of Dec 4, 2026, 9:56 AM MT: "WITH FLASHING ON A BODY BEGINS A FLASH AT MOST
+ * THREE TIMES IN ANY ONE SECOND; with Flashing reduced once a second, as picked; with Flashing off never",
+ * game-plan/GAME-PLAN-settings.md l.353; the Smite has no case of its own).
+ *  - `on`: the plan's own most (planFlashesMostPerS).
+ *  - `reduced`: the cap the same row of the plan gives its other pulse, the boss warning's, "(up to 1/s)"
+ *    (l.96): the pick the ruling keeps.
+ *  - `off`: none.
+ * No word handed: the setting's start, as the model shows it (model.ts, setFlashing).
+ * PICK (the ruling gives the count in a second and not how the flashes lie in it): an even rest, the second
+ * shared out among the count (model.ts, flashEvery), as the one flash a second was laid before the ruling.
+ * It is stricter than the ruling's letter: two hits nearer than a share show one flash, where the letter
+ * would let a body spend its three at once and then wear its colours for the rest of the second. To undo:
+ * the one line of model.ts, case enemyHit, that asks the rest. A body hit over and over wears its own
+ * colours between two flashes; every hit still leaves its trace, its spark and its number.
+ */
+export function hitFlashMostPerS(word: string = FLASHING.on): number {
+  if (word === FLASHING.off) return 0;
+  return word === FLASHING.reduced ? proseNumber('flash_vignette_pulse_max_per_s') : planFlashesMostPerS();
 }
 
 // ---------------------------------------------------------------------------------------------------

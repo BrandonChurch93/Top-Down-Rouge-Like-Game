@@ -203,20 +203,33 @@ function promised(state: State): number {
 }
 
 /**
- * The room an event that falls due has: what the event's cap leaves over the bodies on the field (addendum
- * 017, rule 1: the cap "is of the bodies the director lays") and over those a running warning has promised.
+ * The births the casts under way have promised (the manager's BUILD-53, point 10, as the lead told it on Dec
+ * 4, 2026, 8:47 AM MT: "THE PROMISE IS OF THE BIRTH: the count told is the count born (told places count as
+ * taken from the tell on)"): a place under the cap for each circle a cast has laid, from its tell to its
+ * births. The count is the contract's word (R97, EnemiesModule.promisedBirths: "The director reads this word
+ * and no bag of a body's `ai`"; "absent is 0": a module that summons nothing holds no word).
  */
-function eventRoom(state: State): number {
-  return Math.max(0, state.meta.capRow.event - bodies(state).length - promised(state));
+function promisedBirths(state: State, ctx: Ctx): number {
+  return ctx.modules.enemies.promisedBirths?.(state) ?? 0;
+}
+
+/**
+ * The room an event that falls due has: what the event's cap leaves over the bodies on the field (addendum
+ * 017, rule 1: the cap "is of the bodies the director lays"), over those a running warning has promised and
+ * over the births a cast has promised.
+ */
+function eventRoom(state: State, ctx: Ctx): number {
+  return Math.max(0, state.meta.capRow.event - bodies(state).length - promised(state) - promisedBirths(state, ctx));
 }
 
 /**
  * Where the arrivals of the waves and the scripted bodies stop: the ordinary cap, and never in the room a
  * running warning has promised its bodies (BUILD-47 (b)). With the plan's rows the ordinary cap is always
- * the lower: no event is larger than what the event's cap holds over the ordinary one.
+ * the lower: no event is larger than what the event's cap holds over the ordinary one. Nor in the room a cast
+ * has promised its births (BUILD-53, point 10 (b); promisedBirths): the count they stop at is lower by those.
  */
-function arrivalsCap(state: State): number {
-  return Math.min(ordinaryCap(state), state.meta.capRow.event - promised(state));
+function arrivalsCap(state: State, ctx: Ctx): number {
+  return Math.min(ordinaryCap(state), state.meta.capRow.event - promised(state)) - promisedBirths(state, ctx);
 }
 
 /** The rider's heading: where he rides, or where he faces when he stands still. */
@@ -301,12 +314,46 @@ function freeAt(state: State, ctx: Ctx, place: Vec, radius: number): boolean {
  * nearest free place is not taken here, because it may lie nearer the screen than the place asked. A flier's
  * place is read as a ground body's: the director reads bodies by their data ids and not whether they fly.
  * With none free on the way the last is given, and enemies.spawn puts the body clear.
+ * R126 (the lead's ruling of Dec 4, 2026, 7:56 PM MT: "R126 is the exact cut of the march"): a point whose
+ * centre is past a wall, on a way that does not lead back across that wall, is never free and neither is any
+ * point after it, for the field holds a thing inside the walls (pastWalls); the field is not asked there and
+ * the march is walked to its end by the same sums, so the place given is the place given before, to the last
+ * bit (tests/sim/director/march.test.ts holds the plain march as the judge). MEASURED Dec 4, 2026, on LA1.3
+ * at the top wall: 647 asks of the field a waiting step before, 66 after; no place, draw or tick moved.
  */
 export function freeOutward(state: State, ctx: Ctx, place: Vec, radius: number, ux: number, uy: number): Vec {
   let at = place;
   const steps = radius > 0 ? Math.ceil(solidsReach(ctx.data) / radius) : 0;
-  for (let i = 0; i < steps && !freeAt(state, ctx, at, radius); i++) at = { x: at.x + ux * radius, y: at.y + uy * radius };
+  // A field with no word of free places calls every place free (freeAt): nothing is cut there.
+  const held = ctx.modules.field.freePlace !== undefined;
+  for (let i = 0; i < steps; i++) {
+    if (held && pastWalls(state, at, ux, uy)) {
+      let x = at.x;
+      let y = at.y;
+      for (; i < steps; i++) {
+        x = x + ux * radius;
+        y = y + uy * radius;
+      }
+      return { x, y };
+    }
+    if (freeAt(state, ctx, at, radius)) break;
+    at = { x: at.x + ux * radius, y: at.y + uy * radius };
+  }
   return at;
+}
+
+/**
+ * True when a place's centre is past a wall of the level and the way (ux, uy) does not lead back across that
+ * wall: every place further along the way is past it too. The field gives no such place back unmoved, whatever
+ * the thing's radius (the contract's Field.bounds: "The camera's clamp, the director's spawn points, the
+ * ring's slide and freePlace read it"; the field holds a thing inside the walls before it looks at a solid),
+ * so freeAt is false there without the asking. A way with no wall (a null edge) and an Open Field hold nobody.
+ */
+function pastWalls(state: State, at: Vec, ux: number, uy: number): boolean {
+  const b = state.field.bounds;
+  if (b === undefined || b === null) return false;
+  return (b.x0 !== null && at.x < b.x0 && ux <= 0) || (b.x1 !== null && at.x > b.x1 && ux >= 0)
+    || (b.y0 !== null && at.y < b.y0 && uy <= 0) || (b.y1 !== null && at.y > b.y1 && uy >= 0);
 }
 
 /** The point where a ray from the view's centre crosses the view's rectangle grown by `out` on every side. */
@@ -818,7 +865,7 @@ function request(state: State, ctx: Ctx, body: DataId, form: EnemyForm, pos: Vec
 /** Make room under the cap for a scripted body: the newest ordinary body off screen leaves in silence. */
 function makeRoom(state: State, ctx: Ctx): void {
   const all = bodies(state);
-  if (all.length < arrivalsCap(state)) return;
+  if (all.length < arrivalsCap(state, ctx)) return;
   const ordinary = all.filter((e) => e.form === 'regular');
   const out = [...ordinary].reverse().find((e) => pastEdge(state, e.pos, e.radius) >= 0) ?? ordinary[ordinary.length - 1];
   if (out) ctx.modules.enemies.remove(state, ctx, out.id, 'silent');
@@ -992,7 +1039,7 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
     // PICK (the same ruling: "Whether a part too small to read as its event waits instead is the enemies'
     // agent's marked pick"; BALANCE.md l.325 to l.327 give each event its size and no least part of it): a
     // part of one body or more is told. To undo: ask `room < least` here, with the least a kind reads by.
-    const room = eventRoom(state);
+    const room = eventRoom(state, ctx);
     if (room === 0) {
       noteNoRoom(state, kind);
       continue;
@@ -1143,7 +1190,7 @@ function formSweep(state: State, ctx: Ctx, body: { id: DataId; hpClass: string; 
   }
   // The flock forms at once, so it is told by the part that is born; with room for none it waits unsaid in
   // its window (BUILD-47 (b); eventRoom).
-  const room = eventRoom(state);
+  const room = eventRoom(state, ctx);
   if (room === 0) return 'noRoom';
   const size = Math.min(own.sweepDue.size, room);
   if (size === 0) return 'wait';
@@ -1430,7 +1477,7 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan, sh
     own.acc -= 1;
     const at = owedSlot(shares, own.arrivals);
     const slot = plan.slots[at]!;
-    if (count >= arrivalsCap(state)) {
+    if (count >= arrivalsCap(state, ctx)) {
       // The cap stops the director: the budget it could not spawn becomes health (cap_toughness_convert).
       state.director.unspawned += 1;
       stopped += baseHp(data, slot.hpClass, 'regular') * growth;
@@ -1450,7 +1497,7 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan, sh
       // spawns by themselves"; l.523, "do not increase the wave population"). Whether a file marches is the
       // enemies' (the rule's cap and its lesson, l.605, "first a single open file"). To undo: drop this
       // branch.
-      const born = sendFile(state, ctx, slot, at, Math.min(fileMost(data), arrivalsCap(state) - count));
+      const born = sendFile(state, ctx, slot, at, Math.min(fileMost(data), arrivalsCap(state, ctx) - count));
       if (born === 0) {
         // No legal place inside the walls on this tick (BALANCE-feel.md l.398, "or defers"): the arrival is
         // kept and asked again on the next tick, as below.

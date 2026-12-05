@@ -13,6 +13,9 @@ import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from '
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
 import { gateWidthL } from './kinds';
+import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
+import type { GivePart, GiveWay } from './give-way';
+import { isWallFoot } from './wall-foot';
 
 /** The unit shapes drawn once by code (shapes.ts) and laid many times. */
 export const STATIC_SHAPES = [
@@ -75,6 +78,35 @@ export interface PictureSink extends PartSink {
   readonly highlightAttacks?: boolean;
   readonly markPalette?: string;
   inMark?: WorldSink['inMark'];
+  /**
+   * Whether a box of the ground, in L, touches an enemy danger mark of this picture AS PAINTED (in-mark.ts,
+   * markOver; the lead's ask of Dec 4, 2026, 3:33 PM MT, for the ice of a held body). Not a drawn missile,
+   * not a warning. The contract's word (src/contracts/world.ts, WorldSink.markOver); a painter reads it as
+   * absent where the one who lays cannot say.
+   */
+  markOver?: WorldSink['markOver'];
+  /**
+   * A piece of a picture: what of the frame, laid as `picture` lays it, lies inside the box from (x0, y0) to
+   * (x1, y1), in L; a bound may be without end (Infinity). The box is of the picture's own frame: the ground
+   * turned by `rot` about the picture's place (x, y), so the box's sides run along the picture's (with no
+   * turn, a box of the ground). The scene's own, for a standing solid that gives way (layItem; give-way.ts):
+   * no word of src/contracts/world.ts, and no painter is handed it. Absent: a sink that cannot cut a
+   * picture; the whole picture is then laid at the least strength of its pieces.
+   */
+  part?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number): void;
+  /**
+   * A frame's SHAPE in one colour, made at the draw (the lead's order of Dec 4, 2026, 1:21 PM MT, the flash of
+   * a struck body made at the draw; flat-picture.ts): the frame's own alpha in the colour `rgb` at the
+   * strength `alpha`, laid where and as `picture` lays the frame (the same place, size, turn and anchor;
+   * `add` as there). No picture is made and none is kept; it ends no batch.
+   * PICK (the word's name and its place: no word of src/contracts/world.ts yet; the contract's builder names
+   * it, the lead's ruling of Dec 4, 2026, 3:53 PM MT, "The contract's builder names both words", said of the
+   * solids' two and taken here the same way): the scene's own, optional, until the contract's stands; then
+   * this line is `WorldSink['...']`. To undo: rename it here, in view.ts and in the test.
+   * Absent: a sink that cannot make it (a measuring sink; the sink that cuts a solid's picture, cutBy); the
+   * painter then lays its stored frame by `picture`, as today.
+   */
+  shapeOf?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, rgb: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
 }
 
 /** The seam holds: the scene's sink is the contract's, and its shapes are the contract's, one for one. */
@@ -1230,6 +1262,107 @@ export function painterOf(it: DrawItem): WorldPainter | null {
   return lookFor(it.kind, it.look, it.form);
 }
 
+/** A sink that lays a standing solid's pictures cut by what the solid gives way to: one for each sink it lays into, made once. */
+interface Cutter { sink: PictureSink; give: GiveWay; part: GivePart; seen: number }
+const cutters = new WeakMap<PictureSink, Cutter>();
+
+/** The strength a column's part over the foot has in the item in hand. */
+function strengthOf(g: GiveWay, part: GivePart, c: number): number {
+  return part === 'over' ? g.over[c]! : g.under[c]!;
+}
+
+/**
+ * Lays one picture of a standing solid that gives way (give-way.ts; the lead's ruling of Dec 4, 2026, 2:18 PM
+ * MT, points 1 and 2), cut in pieces by the sink's `part`:
+ *  - across, in the solid's columns; neighbours of one strength and one foot's top are laid as one piece,
+ *    and neighbours that are whole as one piece whatever their foot's top;
+ *  - down, at the top of the foot: the foot whole (in the solid's own place alone: the part laid after the
+ *    knight has no foot), over it the ramp's steps (FOOT_RAMP_STEPS, each FOOT_RAMP_STEP_OF_RADIUS of the
+ *    solid's radius high), and over those the rest at the column's strength.
+ * The columns and the foot's top are of the frame of `g` (the ground turned as the solid's picture is,
+ * GiveWay.rot), so a picture turned as `g` says is cut along its own sides. A piece of no strength is not
+ * laid. A sink that cannot cut, or a picture turned otherwise than `g` says (none of a solid's is), takes
+ * the whole picture at the least strength of the columns (in the solid's own place) or the greatest (the
+ * part laid after the knight): never more of a solid over what lies behind it than its columns say.
+ */
+function layCut(s: PictureSink, g: GiveWay, part: GivePart, frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean | undefined): void {
+  const over = part === 'over';
+  if (!s.part || rot !== g.rot) {
+    let k = strengthOf(g, part, 0);
+    for (let c = 1; c < g.n; c++) k = over ? Math.max(k, strengthOf(g, part, c)) : Math.min(k, strengthOf(g, part, c));
+    if (k > 0) s.picture(frame, x, y, sx, sy, rot, tint, alpha * k, ax, ay, add);
+    return;
+  }
+  // From the frame of `g` (turned about the solid's place) to the picture's own (turned about its place):
+  // the same turn, so a move alone; none where the picture is laid on the solid's place, as a solid's is.
+  let dx = 0;
+  let dy = 0;
+  if (rot !== 0 && (x !== g.px || y !== g.py)) {
+    const ox = x - g.px;
+    const oy = y - g.py;
+    dx = ox - (ox * g.cos + oy * g.sin);
+    dy = oy - (-ox * g.sin + oy * g.cos);
+  }
+  const step = g.r * FOOT_RAMP_STEP_OF_RADIUS;
+  const lay = add === true;
+  for (let c = 0; c < g.n;) {
+    const k = strengthOf(g, part, c);
+    const whole = !over && k === 1;
+    const line = g.line[c]! + dy;
+    let to = c + 1;
+    while (to < g.n && strengthOf(g, part, to) === k && (whole || g.line[to] === g.line[c])) to++;
+    const x0 = c === 0 ? -Infinity : g.left + c * g.width + dx;
+    const x1 = to === g.n ? Infinity : g.left + to * g.width + dx;
+    c = to;
+    if (whole) {
+      // Whole from top to bottom: one piece.
+      s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, x0, -Infinity, x1, Infinity);
+      continue;
+    }
+    // The foot, whole, in the solid's own place.
+    if (!over) s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, x0, line, x1, Infinity);
+    // The ramp over it, from the foot up.
+    for (let i = 1; i <= FOOT_RAMP_STEPS; i++) {
+      const strength = over ? rampOver(k, i) : rampUnder(k, i);
+      if (strength > 0 && step > 0) s.part(frame, x, y, sx, sy, rot, tint, alpha * strength, ax, ay, lay, x0, line - i * step, x1, line - (i - 1) * step);
+    }
+    // The rest, at the column's strength.
+    if (k > 0) s.part(frame, x, y, sx, sy, rot, tint, alpha * k, ax, ay, lay, x0, -Infinity, x1, line - FOOT_RAMP_STEPS * step);
+  }
+}
+
+/**
+ * The sink `s` for a standing solid that gives way: the picture that stands, the last its painter lays
+ * (GiveWay.pictures; measure.ts, turnedBoxOf), is cut by `g` (layCut), and nothing else of it is changed (the
+ * moment, the sizes and the settings are read through to `s`). What lies on the ground under it, the shapes
+ * a painter lays and the pictures before the last (a solid's shadow, coded or painted, lies on the ground
+ * whatever stands on it), stays as it is in the solid's own place, and is not laid a second time with the
+ * part that goes after the knight.
+ */
+function cutBy(s: PictureSink, g: GiveWay, part: GivePart): PictureSink {
+  let t = cutters.get(s);
+  if (!t) {
+    const made: Cutter = { sink: s, give: g, part, seen: 0 };
+    const sink = Object.create(s) as { add: PictureSink['add']; picture: PictureSink['picture']; shapeOf: PictureSink['shapeOf'] };
+    // A shape is not cut here: the sink says it cannot make one, and the painter lays its stored frame by
+    // `picture`, which is cut (PictureSink.shapeOf, absent). No solid's painter lays a shape today.
+    sink.shapeOf = undefined;
+    sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => { if (made.part !== 'over') s.add(shape, x, y, sx, sy, rot, colour, alpha, p0, p1); };
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => {
+      made.seen++;
+      if (made.seen >= made.give.pictures) layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
+      else if (made.part !== 'over') s.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
+    };
+    made.sink = sink as PictureSink;
+    cutters.set(s, made);
+    t = made;
+  }
+  t.give = g;
+  t.part = part;
+  t.seen = 0;
+  return t.sink;
+}
+
 /**
  * Lays one thing: by its painter of src/world/ where one is registered for its kind, look and form; else by
  * its stand-in, exactly as before the seam. The scene lays nothing over a painted thing: what it once kept
@@ -1241,10 +1374,18 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   const row = DRAW_TABLE[it.kind];
   if (!row) throw new Error(`The scene's draw table has no row for the kind "${String(it.kind)}": its rows are ${ITEM_KINDS.join(', ')}`);
   const painter = lookFor(it.kind, it.look, it.form);
+  // The foot of a map's wall (wall-foot.ts, R116) is laid by the painter named for the foot and by nothing
+  // else: a stand-in is laid once, by the wall's own item, and the wall's painter of every form (a pack whose
+  // code names no foot) is not handed the wall a second time, under the marks.
+  if (isWallFoot(it) && (!painter || painter === lookFor(it.kind, it.look, ''))) return false;
   if (!painter) {
+    // A stand-in is its foot alone: it never gives way, and is not laid a second time after the knight.
+    if (it.givePart === 'over') return false;
     row.parts(it, s);
     return false;
   }
+  // A solid that gives way (kinds.ts, DrawItem.gives): its pictures are cut by what it keeps for that.
+  if (it.gives !== undefined) s = cutBy(s, it.gives, it.givePart ?? 'under');
   if (painting) painting(true);
   try {
     painter(asWorldItem(it), asWorldSink(s));

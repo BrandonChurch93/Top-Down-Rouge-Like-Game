@@ -1,0 +1,256 @@
+{
+ "note": "MADE BY assets-src/rider/legs-look.py. A LOOK: nothing built. The measure of each state by the knight's own judge (contrast-pass.py; a cure's in its thrown-away copy), and MEASURED on the stills themselves, a window, a pose, a cure: the pixels that differ from the ruled still, on how many of them the cure's still is the lighter, how many of them lie in the cut round the legs, and in that cut the pixels as dark as the dark edge.",
+ "levels": 6,
+ "asDarkAsTheEdge": "every channel within 24 of 255 of #141516",
+ "states": {
+  "ruled": {
+   "name": "THE RULED EDGE (as baked): the dark edge half inside the paint, half outside, everywhere",
+   "stoppedUnderTheFloor": false,
+   "floor": 2.5,
+   "passAtLeast": 3.0,
+   "atThePlansHeight": {
+    "patches": 9,
+    "passing": 9,
+    "least": 3.15
+   },
+   "atTheWindows": {
+    "iPad": {
+     "least": 2.7,
+     "under": 0,
+     "patches": 9
+    },
+    "sideways phone": {
+     "least": 2.73,
+     "under": 0,
+     "patches": 9
+    },
+    "upright phone": {
+     "least": 2.73,
+     "under": 0,
+     "patches": 9
+    },
+    "wide screen": {
+     "least": 3.06,
+     "under": 0,
+     "patches": 9
+    }
+   },
+   "holdsTheFloor": true
+  },
+  "thindarkhalf": {
+   "name": "CURE 1, THE PAINTER'S PICK: on a thin dark limb the edge's inner half is half as wide",
+   "stoppedUnderTheFloor": false,
+   "floor": 2.5,
+   "passAtLeast": 3.0,
+   "atThePlansHeight": {
+    "patches": 9,
+    "passing": 9,
+    "least": 3.04
+   },
+   "atTheWindows": {
+    "iPad": {
+     "least": 2.68,
+     "under": 0,
+     "patches": 9
+    },
+    "sideways phone": {
+     "least": 2.72,
+     "under": 0,
+     "patches": 9
+    },
+    "upright phone": {
+     "least": 2.72,
+     "under": 0,
+     "patches": 9
+    },
+    "wide screen": {
+     "least": 2.96,
+     "under": 0,
+     "patches": 9
+    }
+   },
+   "holdsTheFloor": true
+  },
+  "thindark": {
+   "name": "CURE 2: on a thin dark limb the edge's inner half is gone; the edge lies outside the paint",
+   "stoppedUnderTheFloor": true,
+   "floor": 2.5,
+   "passAtLeast": 3.0,
+   "atThePlansHeight": {
+    "patches": 9,
+    "passing": 1,
+    "least": 2.65
+   },
+   "atTheWindows": {
+    "iPad": {
+     "least": 2.36,
+     "under": 5,
+     "patches": 9
+    },
+    "sideways phone": {
+     "least": 2.48,
+     "under": 1,
+     "patches": 9
+    },
+    "upright phone": {
+     "least": 2.48,
+     "under": 1,
+     "patches": 9
+    },
+    "wide screen": {
+     "least": 2.59,
+     "under": 0,
+     "patches": 9
+    }
+   },
+   "holdsTheFloor": false
+  }
+ },
+ "stills": {
+  "iPad": {
+   "halt": {
+    "pxPerL": 98.53,
+    "at": [
+     1558.1,
+     1157.6
+    ],
+    "cut": [
+     1435,
+     1015,
+     1730,
+     1197
+    ],
+    "legsCut": [
+     1484,
+     1079,
+     1632,
+     1187
+    ],
+    "ruled": {
+     "pixelsOfTheLegsCutAsDarkAsTheEdge": 1782
+    },
+    "thindarkhalf": {
+     "pixelsThatDiffer": 905,
+     "ofThemTheCuresStillIsTheLighter": 827,
+     "ofThemInTheLegsCut": 416,
+     "pixelsOfTheLegsCutAsDarkAsTheEdge": 1692
+    },
+    "thindark": {
+     "pixelsThatDiffer": 1728,
+     "ofThemTheCuresStillIsTheLighter": 1507,
+     "ofThemInTheLegsCut": 974,
+     "pixelsOfTheLegsCutAsDarkAsTheEdge": 1567
+    }
+   },
+   "gallop": {
+    "pxPerL": 98.53,
+    "at": [
+     1558.1,
+     1157.6
+    ],
+    "cut": [
+     1435,
+     1015,
+     1730,
+     1197
+    ],
+    "legsCut": [
+     1484,
+     1079,
+     1632,
+     1187
+    ],
+    "ruled": {
+     "pixelsOfTheLegsCutAsDarkAsTheEdge": 1810
+    },
+    "thindarkhalf": {
+     "pixelsThatDiffer": 1120,
+     "ofThemTheCuresStillIsTheLighter": 1043,
+     "ofThemInTheLegsCut": 433,
+     "pixelsOfTheLegsCutAsDarkAsTheEdge": 1712
+    },
+    "thindark": {
+     "pixelsThatDiffer": 1951,
+     "ofThemTheCuresStillIsTheLighter": 1816,
+     "ofThemInTheLegsCut": 837,
+     "pixelsOfTheLegsCutAsDarkAsTheEdge": 1450
+    }
+   }
+  },
+  "upright phone": {
+   "halt": {
+    "pxPerL": 96.44,
+    "at": [
+     321.4,
+     264.9
+    ],
+    "cut": [
+     201,
+     125,
+     490,
+     303
+    ],
+    "legsCut": [
+     249,
+     188,
+     394,
+     294
+    ],
+    "ruled": {
+     "pixelsOfTheLegsCutAsDarkAsTheEdge": 2026
+    },
+    "thindarkhalf": {
+     "pixelsThatDiffer": 903,
+     "ofThemTheCuresStillIsTheLighter": 825,
+     "ofThemInTheLegsCut": 468,
+     "pixelsOfTheLegsCutAsDarkAsTheEdge": 1914
+    },
+    "thindark": {
+     "pixelsThatDiffer": 1691,
+     "ofThemTheCuresStillIsTheLighter": 1450,
+     "ofThemInTheLegsCut": 963,
+     "pixelsOfTheLegsCutAsDarkAsTheEdge": 1711
+    }
+   },
+   "gallop": {
+    "pxPerL": 96.44,
+    "at": [
+     321.4,
+     264.9
+    ],
+    "cut": [
+     201,
+     125,
+     490,
+     303
+    ],
+    "legsCut": [
+     249,
+     188,
+     394,
+     294
+    ],
+    "ruled": {
+     "pixelsOfTheLegsCutAsDarkAsTheEdge": 2097
+    },
+    "thindarkhalf": {
+     "pixelsThatDiffer": 995,
+     "ofThemTheCuresStillIsTheLighter": 899,
+     "ofThemInTheLegsCut": 345,
+     "pixelsOfTheLegsCutAsDarkAsTheEdge": 2024
+    },
+    "thindark": {
+     "pixelsThatDiffer": 1820,
+     "ofThemTheCuresStillIsTheLighter": 1600,
+     "ofThemInTheLegsCut": 767,
+     "pixelsOfTheLegsCutAsDarkAsTheEdge": 1855
+    }
+   }
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The Destrier's legs, the ruled dark edge beside two cures by the bake's script, halt and gallop on the darkest place, iPad and upright phone at 100 and 300 percent - 1562x3057.jpg",
+  "bytes": 1887368,
+  "jpegQuality": 92
+ }
+}

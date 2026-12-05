@@ -18,14 +18,35 @@
 // crystal's edges and the shards before it: the rim's two lines lie over the shaft at their full strength.
 // A body with no rim wears the whole crystal over it, as the sheet showed it.
 //
-// WHEN THE FREEZE ENDS the ice is gone at once, with no fade and no breaking. PICK: the plan names the ice
-// (GAME-PLAN-systems.md l.175) and the thaw's rule (game-plan/BALANCE-build.md l.94, LR80: "At the thaw the
-// body, clocks and marks resume from the same point") and is silent on what the ice does then; the ice is
-// laid for as long as the rules show the body frozen (Enemy.shown, E14) and for no tick more, so that what is
-// drawn frozen is what the rules hold frozen.
+// THE PAINTED ICE, THE LAY GLASS (the lead's ruling of Dec 4, 2026, 11:59 AM MT, on the manager's BUILD-56
+// point 3: "THE PAINTED ICE PIECE IS THE ROAD; the code ice is the working look until a painted piece is
+// kept"; "GLASS IS THE LAY THAT IS CUT"): where the book of frames a painter is handed holds the pieces of the
+// part assets-src/body-ice (cut from the second take by its cut-pieces.py, packed into the shared pack by
+// `npm run art`), the ice is laid of them and no shape of code is laid at all: a cluster BEHIND the body,
+// seen through; the body under the pale wash of its own shape (the veil, on every held body); one or two thin
+// panes before its sides, never over the face; an uneven row of three shards before its feet, set aside of
+// its middle. Where the book holds no such piece (no pack entered; a pack made before the cut) the crystals
+// of code stand, whole, as before. A generated working picture until Brandon has seen it.
+//
+// WHEN THE FREEZE ENDS ON A BODY THAT LIVES, THE ICE BREAKS AND FALLS AWAY (the manager's BUILD-56 point 1,
+// RULED: "THE ICE NEVER LEAVES A LIVING BODY IN ONE FRAME"; the plan names the ice, GAME-PLAN-systems.md l.175,
+// and the thaw's rule, game-plan/BALANCE-build.md l.94, LR80, and is silent on how the ice leaves). The rules
+// are not touched: the ice is laid as held for as long as the rules show the body frozen (Enemy.shown, E14)
+// and for no tick more; from the thaw's own tick the body is drawn free and never as held, and the thaw is an
+// item of its own (THAWED_ITEM, thawMarkOf, layThaw, below): the first picture is already broken, a fallen
+// heap at the feet and one or two chunks that drop straight down beside the body, at the place the ice stood,
+// while the body moves on; all of it thins and is gone, and nothing is left on the floor. No piece flies, no
+// flash, no sound, never the danger colour. Under Reduce Motion the ice as it stood fades plainly and nothing
+// moves. It is lesser than any death (smaller, weaker, shorter: plan.ts, thawTimes) and lays nothing of a
+// body. The pieces are two frames of the shared pack, shared by every body. Until the scene lists the item
+// (asked of the lead on Dec 4, 2026) the ice goes at once, as before.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { mixRgb } from './colour';
-import { iceBlock } from './plan';
+import { FLAG } from '../sheets/words';
+import { iceBlock, thawTimes } from './plan';
+
+const HALF = 1 / 2;
+const WHITE = 0xffffff;
 
 /**
  * PICKS of the ice's look: shares of its box (the body's box and a margin), of a turn, and opacities, none a
@@ -78,8 +99,110 @@ export const ICE = {
   clear: 1 / 3,
 } as const;
 
+/**
+ * PICKS of the painted ice's lay (GLASS): the frames of the part, and shares of the ice's box and opacities,
+ * none a number of the game. As shown on the sheets of Dec 4, 2026 (take 2, the lay `glass`), but for the
+ * feet's row (the lead's word of 11:59 AM MT: the row "still reads to me as a flower": "lay the feet's row
+ * uneven (pieces of unequal height, not mirrored about the body's middle, two or three and not a full fan)").
+ */
+export const GLASS = {
+  /** The part of the shared pack that holds the pieces (assets-src/body-ice/part.json). */
+  part: 'body-ice',
+  /** The clusters that stand behind a held body, one a body by its id. */
+  behind: ['cluster-1', 'cluster-2', 'cluster-3'],
+  /** The row before the feet: three shards of unequal height in one picture. */
+  row: 'row',
+  /** The thin panes before the body's sides. */
+  panes: ['pane-1', 'pane-2'],
+  /** The fallen pieces of a thaw (BUILD-56 point 1); not laid on a held body. */
+  fallen: ['heap', 'chunk'],
+  /** How see-through each is laid (the approved ice is seen through): the cluster, a pane, the row. */
+  seeBehind: 0.5,
+  seePane: 0.36,
+  seeBefore: 0.56,
+  /** The cluster: as tall as this share of the ice's box (the code crystal's shaft and point together stood as high), its foot this share of the box's height above the box's foot (behind the feet). */
+  tall: ICE.shaft + ICE.point,
+  footBehind: 0.06,
+  /** A pack's clusters stand unequal: each body's by its id at one of these shares of the height it would stand. */
+  tallBy: [1, 0.94, 0.88],
+  /** The row: as wide as this share of the ice's box, its middle this share of the box's width aside of the body's middle, its foot this share of the box's height below the box's foot (before the feet). */
+  rowWide: 0.62,
+  rowAside: 0.19,
+  footBefore: 0.06,
+  /**
+   * The panes: the first stands before the body's BACK side, the second (on every second body) before its
+   * FRONT side and lower, under the face. Each: its foot's middle this share of the box's width from the
+   * box's middle, as tall as this share of the box's height.
+   */
+  paneAt: [0.33, 0.36],
+  paneTall: [0.74, 0.42],
+  /** The most pictures a body's ice is: the cluster, two panes, the row (the wash is the body's own shape, its painter's). */
+  pictures: 4,
+} as const;
+
+/** What the ice asks of a frame: the size the pack says it stands for and its anchor (the shape of regular.ts, FrameBook). */
+export type IceBook = (name: string) => { readonly wL: number; readonly hL: number; readonly ax: number; readonly ay: number } | null;
+const GLASS_LAY: readonly string[] = [...GLASS.behind, GLASS.row, ...GLASS.panes].map((n) => `${GLASS.part}/${n}`);
+
+/** Whether a book holds every piece the lay GLASS is laid of: no body is laid of half a look. */
+export function glassStands(book: IceBook | null | undefined): book is IceBook {
+  if (!book) return false;
+  for (const name of GLASS_LAY) if (book(name) === null) return false;
+  return true;
+}
+
+/**
+ * One piece of the painted ice, `tall` high (or, `wide` given, that wide), its foot's middle at (x, y),
+ * mirrored where `mirror` is -1, in the ice's box `bw` wide about `cx`. Says how many pictures it laid.
+ * EVERY PIECE STAYS WITH ITS BODY (BUILD-57 point 7 (b): "the solid parts of a body's ice stay with that body
+ * and close no gap to the next"): a piece wider than the ice's box is made smaller, its shape kept, and one
+ * that would stand over the box's side is set inward until it stands inside.
+ */
+function layPiece(sink: WorldSink, book: IceBook, short: string, cx: number, bw: number, x: number, y: number, tall: number, wide: number, mirror: number, alpha: number): number {
+  const name = `${GLASS.part}/${short}`, p = book(name);
+  if (p === null || !(p.wL > 0) || !(p.hL > 0) || !(alpha > 0)) return 0;
+  const scale = Math.min(wide > 0 ? wide / p.wL : tall / p.hL, bw / p.wL);
+  const pw = p.wL * scale, left = (mirror < 0 ? 1 - p.ax : p.ax) * pw;
+  const at = Math.min(Math.max(x, cx - bw * HALF + left), cx + bw * HALF - (pw - left));
+  sink.picture(name, at, y, mirror * pw, p.hL * scale, 0, WHITE, alpha, p.ax, p.ay);
+  return 1;
+}
+
+/**
+ * One layer of the painted ice round a body's box: `behind` the cluster (laid before the body's own
+ * pictures), `before` the panes and then the row (laid after the body and its wash). `back`: the side the
+ * body's back is on (1 right, -1 left): the first pane stands there, away from the face. Every piece is laid
+ * by the pack's own shape of it, its anchor the middle of its foot line, and none leaves the ice's box
+ * sideways. Says how many pictures it laid.
+ */
+export function layGlass(sink: WorldSink, book: IceBook, cx: number, cy: number, w: number, h: number, id: number, alpha: number, layer: 'behind' | 'before', back: 1 | -1 = -1): number {
+  if (!(w > 0) || !(h > 0) || !(alpha > 0)) return 0;
+  const bw = w * (1 + 2 * ICE.pad), bh = h * (1 + 2 * ICE.pad), foot = cy + bh * HALF;
+  const n = Math.abs(Math.trunc(id));
+  const piece = (short: string, x: number, y: number, tall: number, wide: number, mirror: number, see: number): number => layPiece(sink, book, short, cx, bw, x, y, tall, wide, mirror, alpha * see);
+  if (layer === 'behind') {
+    // THE CLUSTER FITS ITS BODY: of the clusters, those that held inside the ice's box still stand as high as the box
+    // (a tall cluster behind a tall body, the wide low one behind a long low body); where none does, all of them
+    const high = (short: string): number => { const p = book(`${GLASS.part}/${short}`); return p === null || !(p.wL > 0) ? 0 : Math.min(bh * GLASS.tall, (bw * p.hL) / p.wL); };
+    const fits = GLASS.behind.filter((c) => high(c) >= bh);
+    const of = fits.length > 0 ? fits : GLASS.behind;
+    // by the body's id: the cluster, mirrored on every second turn through them, and its height's share on every second turn of those: neighbours wear different pictures behind them
+    const turn = of.length, short = of[n % turn]!;
+    return piece(short, cx, foot - bh * GLASS.footBehind, high(short) * GLASS.tallBy[Math.floor(n / (2 * turn)) % GLASS.tallBy.length]!, 0, Math.floor(n / turn) % 2 === 1 ? -1 : 1, GLASS.seeBehind);
+  }
+  // the panes lean away from the body's middle (the take's lean is to the right): the back one on every body, the front one on every second
+  let laid = 0;
+  const sides: number[] = n % 2 === 1 ? [back, -back] : [back];
+  sides.forEach((side, k) => {
+    laid += piece(GLASS.panes[(n + k) % GLASS.panes.length]!, cx + side * bw * GLASS.paneAt[k]!, foot, bh * GLASS.paneTall[k]!, 0, side, GLASS.seePane);
+  });
+  // the row: aside of the body's middle, before the front foot of a body with one pane and before the back foot of a body with two; its tallest shard (the take's left) outward
+  const aside = n % 2 === 1 ? back : -back;
+  laid += piece(GLASS.row, cx + aside * bw * GLASS.rowAside, foot + bh * GLASS.footBefore, 0, bw * GLASS.rowWide, -aside, GLASS.seeBefore);
+  return laid;
+}
+
 const TURN = 2 * Math.PI;
-const HALF = 1 / 2;
 const UP = -TURN / 4;
 /** The golden share: neighbouring ids lie far apart on it. A constant of arithmetic. */
 const GOLDEN = (Math.sqrt(5) - 1) / 2;
@@ -127,7 +250,7 @@ export function iceGround(sink: WorldSink, cx: number, cy: number, w: number, h:
   return { ice, bw, bh, short: Math.min(bw, bh), dark, light, tones, box, line, tri, shard };
 }
 
-/** The crystal whole, or one of its halves round a body that wears a rim: `under` it (ICE.under shapes), `over` it (the others). */
+/** The ice whole, or one of its halves round a body that stands in it: `under` it (the crystal's ICE.under shapes; the painted cluster), `over` it (the others). */
 export type IceHalf = 'whole' | 'under' | 'over';
 
 /** The ice's veil over a rimmed body's own shape: the plan's ice, as see-through as the shaft. */
@@ -140,15 +263,22 @@ export type IceShard = readonly [at: number, wide: number, long: number, lean: n
 
 /**
  * Lay the ice over a body whose box (what its picture covers on the ground) has its middle at (cx, cy) and is
- * `w` by `h` L. `alpha`: the body's own (a body that fades takes its ice with it). `half`: the whole crystal,
- * or, round a body that wears a rim, the half laid under it and then the half laid over it.
+ * `w` by `h` L. `alpha`: the body's own (a body that fades takes its ice with it). `half`: the whole ice,
+ * or, round a body that stands IN its ice, the half laid under it and then the half laid over it.
+ * `book`: the frames the asker's pack holds; where they hold the painted pieces (glassStands) the ice is the
+ * lay GLASS (`under`: the cluster; `over`: the panes and the row; `whole`: all of them over the body, for a
+ * body whose painter laid nothing under it), with `back` the side the body's back is on; else, and with no
+ * book, the crystals of code.
  */
-export function layIce(sink: WorldSink, cx: number, cy: number, w: number, h: number, id: number, alpha: number, half: IceHalf = 'whole'): void {
-  layCrystals(sink, cx, cy, w, h, id, alpha, ICE.shards, half);
+export function layIce(sink: WorldSink, cx: number, cy: number, w: number, h: number, id: number, alpha: number, half: IceHalf = 'whole', book: IceBook | null = null, back: 1 | -1 = -1): void {
+  if (glassStands(book)) {
+    if (half !== 'over') layGlass(sink, book, cx, cy, w, h, id, alpha, 'behind', back);
+    if (half !== 'under') layGlass(sink, book, cx, cy, w, h, id, alpha, 'before', back);
+  } else layCrystals(sink, cx, cy, w, h, id, alpha, ICE.shards, half);
   // the half under a rimmed body is no ice worn yet: its painter tells the box and lays the other half
   if (half === 'under' || !(w > 0) || !(h > 0) || !(alpha > 0)) return;
-  if (last !== null && last.id === id && last.now === (sink.now ?? 0)) last.iced = true;
-  else last = { id, now: sink.now ?? 0, cx, cy, w, h, alpha, iced: true };
+  if (last !== null && last.id === id && last.now === (sink.now ?? 0) && last.held) last.iced = true;
+  else last = { id, now: sink.now ?? 0, cx, cy, w, h, alpha, iced: true, held: true, within: false };
 }
 
 /**
@@ -189,7 +319,7 @@ export function layCrystals(sink: WorldSink, cx: number, cy: number, w: number, 
  * in the same picture, and is asked by the body's id and the picture's moment: so the same list gives the
  * same picture, and nothing is carried from one moment to the next.
  */
-let last: { id: number; now: number; cx: number; cy: number; w: number; h: number; alpha: number; iced: boolean } | null = null;
+let last: { id: number; now: number; cx: number; cy: number; w: number; h: number; alpha: number; iced: boolean; held: boolean; within: boolean } | null = null;
 
 /**
  * The box the ice was laid round last: the body's id, the box's middle and its sides in L, the body's opacity;
@@ -202,9 +332,20 @@ export function icedBox(): { id: number; cx: number; cy: number; w: number; h: n
   return { id, cx, cy, w, h, alpha };
 }
 
-/** A painter tells the box of the body it has just painted (its middle and its sides in L, and its opacity). */
-export function noteBody(sink: WorldSink, id: number, cx: number, cy: number, w: number, h: number, alpha: number): void {
-  last = { id, now: sink.now ?? 0, cx, cy, w, h, alpha, iced: false };
+/**
+ * A painter tells the box of the body it has just painted (its middle and its sides in L, and its opacity).
+ * The one record is written again and none is made a body: a painter may tell every body it paints.
+ * `held`: the body is held (the word a painter that tells held bodies alone need not say). The scene's `frozen`
+ * item reads the box of a body told HELD alone (one told free is taken for a stand-in's, as before the thaw);
+ * the scene's `thawed` item reads the box of either.
+ * `within`: this painter stands a held body IN its ice (it lays the half under the body itself: regular.ts).
+ * The thaw under Reduce Motion reads it: of such a body's ice the half that stood OVER it fades and the half
+ * that stood under it is not laid (the thaw's item comes after its body: what stood behind the body would
+ * step before it); a body told without it wore its ice whole over it, and the whole fades.
+ */
+export function noteBody(sink: WorldSink, id: number, cx: number, cy: number, w: number, h: number, alpha: number, held = true, within = false): void {
+  if (last === null) { last = { id, now: sink.now ?? 0, cx, cy, w, h, alpha, iced: false, held, within }; return; }
+  last.id = id; last.now = sink.now ?? 0; last.cx = cx; last.cy = cy; last.w = w; last.h = h; last.alpha = alpha; last.iced = false; last.held = held; last.within = within;
 }
 
 /**
@@ -217,11 +358,138 @@ export function noteBody(sink: WorldSink, id: number, cx: number, cy: number, w:
  *   box's middle the item's place and its sides the item's diameter (the scene draws a stand-in round its
  *   place by its radius; the plan gives the ice no size).
  */
-export const frozenMark: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
-  const told = last !== null && last.id === item.id && last.now === (sink.now ?? 0) ? last : null;
-  if (told === null) layIce(sink, item.x, item.y, 2 * item.size, 2 * item.size, item.id, 1);
-  else if (!told.iced) layIce(sink, told.cx, told.cy, told.w, told.h, item.id, told.alpha);
-};
+export const frozenMark: WorldPainter = frozenMarkOf(null);
+
+/**
+ * That painter with the frames its pack holds (the register's book): the painted pieces where the book holds
+ * them (all of them over the body, the first pane on the side the item does not look to), else the crystals
+ * of code. `frozenMark` is the painter of code alone, whatever the packs hold.
+ */
+export function frozenMarkOf(book: IceBook | null): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    const told = last !== null && last.id === item.id && last.now === (sink.now ?? 0) && last.held ? last : null;
+    const back = item.facing < 0 ? 1 : -1;
+    if (told === null) layIce(sink, item.x, item.y, 2 * item.size, 2 * item.size, item.id, 1, 'whole', book, back);
+    else if (!told.iced) layIce(sink, told.cx, told.cy, told.w, told.h, item.id, told.alpha, 'whole', book, back);
+  };
+}
 
 /** The scene's words of that item: its kind, its look and its form. */
 export const FROZEN_ITEM = { kind: 'status', look: 'frozen', form: '' } as const;
+
+/**
+ * PICKS of the thaw's look (BUILD-56 point 1): shares of the ice's box, of the thaw's own time and opacities,
+ * none a number of the game; its two times are the plan's by name (plan.ts, thawTimes).
+ */
+export const THAW = {
+  /** The fallen heap at the feet, then the chunk that drops: the two frames a thaw is laid of, shared by every body. */
+  heap: GLASS.fallen[0],
+  chunk: GLASS.fallen[1],
+  /** The heap: as wide as this share of the ice's box, its middle this share of the box's width aside of the body's middle (the side the row stood on), as see-through as this at the thaw's tick: weaker than the row and the cluster it was (GLASS.seeBefore, GLASS.seeBehind). */
+  heapWide: 0.7,
+  heapAside: 0.1,
+  seeHeap: 0.46,
+  /**
+   * The chunks: the first drops beside the body's BACK, the second (on every second body, as the second pane)
+   * beside its FRONT, smaller and from lower. Each: its foot's middle this share of the box's width from the
+   * box's middle, as tall as this share of the box's height, its foot at the thaw's tick this share of the
+   * box's height above the box's foot.
+   */
+  chunkAt: [0.34, 0.36],
+  chunkTall: [0.3, 0.22],
+  chunkFrom: [0.34, 0.2],
+  seeChunk: 0.42,
+  /** A chunk is down after this share of the break; it drops faster as it drops (by the square of its share): it falls, it is not thrown. */
+  down: 0.55,
+  /** Every piece is as strong as at the thaw's tick until this share of the break is spent, then thins evenly to nothing at its end. */
+  holds: 0.3,
+  /** The most pictures the thaw of one body is: the heap and two chunks. Fewer than the held ice's (GLASS.pictures). */
+  pictures: 3,
+  /** The ice of code: the solid shards at the foot alone, each this share as long as it stood at the thaw's tick, sinking to nothing; no shaft, no point, no line of the tall crystal. */
+  low: 0.5,
+  /** The shapes the thaw of one body is with the ice of code: each shard its dark line and its face. */
+  shapes: 2 * ICE.shards.length,
+  /**
+   * Under Reduce Motion: the ice as it stood, still, begun at this share of its held strength (the first picture is already not the held
+   * one) and thinning evenly to nothing. Of a body that stood IN its ice, the half that stood over it alone: the thaw is laid after its
+   * body, and the cluster that stood behind the body would step before it (a pop, where a plain fade is asked).
+   */
+  fadeFrom: 0.7,
+} as const;
+
+/** Whether a book holds the fallen pieces a thaw is laid of. */
+export function thawStands(book: IceBook | null | undefined): book is IceBook {
+  return !!book && book(`${GLASS.part}/${THAW.heap}`) !== null && book(`${GLASS.part}/${THAW.chunk}`) !== null;
+}
+
+/**
+ * The thaw of the ice that stood round a body's box (its middle at (cx, cy), `w` by `h` L: the place the body
+ * was held at), `t` of its life spent (0 at the thaw's own tick, 1 at its end: plan.ts, thawTimes().ticks).
+ * `alpha`: the body's own. `reduce`: Reduce Motion is on. `back`: the side the body's back is on.
+ * With the pieces in the book: the heap and one or two chunks; else the foot's shards of code. Under Reduce
+ * Motion the ice as it stood (the lay GLASS; of the ice of code the foot's shards alone), thinning: `stood` says which of it lay over the
+ * body, the half `over` (a body that stood in its ice) or the `whole` (a body that wore it whole over it).
+ * Says how many pictures and shapes it laid. It reads no clock and keeps nothing: the same body at the same
+ * share gives the same picture.
+ */
+export function layThaw(sink: WorldSink, book: IceBook | null, cx: number, cy: number, w: number, h: number, id: number, alpha: number, t: number, reduce: boolean, back: 1 | -1 = -1, stood: 'over' | 'whole' = 'over'): number {
+  if (!(w > 0) || !(h > 0) || !(alpha > 0) || !(t >= 0)) return 0;
+  const times = thawTimes(), age = t * times.ticks;
+  if (reduce) {
+    const left = 1 - age / times.fadeTicks;
+    if (!(left > 0)) return 0;
+    const a = alpha * THAW.fadeFrom * left;
+    if (glassStands(book)) return (stood === 'whole' ? layGlass(sink, book, cx, cy, w, h, id, a, 'behind', back) : 0) + layGlass(sink, book, cx, cy, w, h, id, a, 'before', back);
+    // the ice of code: the foot's shards as the moving thaw's first picture has them, still, thinning; never the tall crystal (over a body that has walked on, in its walking picture's box, it stood larger than the hold: the thaw's sheet stopped on it, Dec 4, 2026, 2:58 PM MT)
+    const { bw, bh, tones, shard } = iceGround(sink, cx, cy, w, h, id, a * THAW.seeHeap);
+    for (const [at, w0, long, lean, tone] of ICE.shards) shard(at * bw, bh * HALF, long * bh * THAW.low, w0 * bw, UP + lean * TURN, tones[tone]!, null);
+    return THAW.shapes;
+  }
+  const spent = age / times.breakTicks;
+  if (!(spent < 1)) return 0;
+  const thin = spent <= THAW.holds ? 1 : (1 - spent) / (1 - THAW.holds);
+  if (!thawStands(book)) {
+    // as see-through as the painted thaw's heap: a solid shard changed its few pixels more than the hold had changed its many (the thaw's sheet stopped on it, Dec 4, 2026, 2:46 PM MT)
+    const { bw, bh, tones, shard } = iceGround(sink, cx, cy, w, h, id, alpha * thin * THAW.seeHeap);
+    for (const [at, w0, long, lean, tone] of ICE.shards) shard(at * bw, bh * HALF, long * bh * THAW.low * (1 - spent), w0 * bw, UP + lean * TURN, tones[tone]!, null);
+    return THAW.shapes;
+  }
+  const bw = w * (1 + 2 * ICE.pad), bh = h * (1 + 2 * ICE.pad), foot = cy + bh * HALF;
+  const n = Math.abs(Math.trunc(id));
+  // the chunks first (they drop beside the body, behind the heap), then the heap before the feet
+  const fall = Math.min(1, spent / THAW.down);
+  const sides: number[] = n % 2 === 1 ? [back, -back] : [back];
+  let laid = 0;
+  sides.forEach((side, k) => {
+    laid += layPiece(sink, book, THAW.chunk, cx, bw, cx + side * bw * THAW.chunkAt[k]!, foot - bh * THAW.chunkFrom[k]! * (1 - fall * fall), bh * THAW.chunkTall[k]!, 0, side, alpha * THAW.seeChunk * thin);
+  });
+  const aside = n % 2 === 1 ? back : -back;
+  laid += layPiece(sink, book, THAW.heap, cx, bw, cx + aside * bw * THAW.heapAside, foot + bh * GLASS.footBefore, 0, bw * THAW.heapWide, -aside, alpha * THAW.seeHeap * thin);
+  return laid;
+}
+
+/**
+ * The scene's words of the thaw's item (asked of the lead for kit/REQUESTS.md on Dec 4, 2026; PICK until it
+ * is listed): one item `status`, `thawed`, right after a living body, from the first tick `frozen` is gone
+ * from its Enemy.shown and for thawTimes().ticks ticks: `id` the body's; `x`, `y` the body's shown place AT
+ * THE THAW'S TICK (the ice falls where it stood); `x2`, `y2` the body's shown place in this picture; `size`
+ * its radius; `facing` its; `t` the share of the thaw's life that is spent; `flags` the body's, and the bit
+ * `reduceMotion` while the option is on. None for a dead body, none for a body held anew.
+ */
+export const THAWED_ITEM = { kind: 'status', look: 'thawed', form: '' } as const;
+
+/**
+ * The painter of that item, with the frames its pack holds. The body before it told its box (regular.ts tells
+ * every body's): the ice falls round that box, set where the body stood at the thaw's tick. No painter told
+ * of that body (a stand-in of the scene's; a body whose painter tells a held body alone): PICK, as
+ * frozenMarkOf's: round the disc of the item's radius at the item's place.
+ */
+export function thawMarkOf(book: IceBook | null): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    const told = last !== null && last.id === item.id && last.now === (sink.now ?? 0) ? last : null;
+    const back = item.facing < 0 ? 1 : -1;
+    const reduce = (item.flags & FLAG.reduceMotion) !== 0;
+    if (told === null) layThaw(sink, book, item.x, item.y, 2 * item.size, 2 * item.size, item.id, 1, item.t, reduce, back, 'whole');
+    else layThaw(sink, book, item.x + (told.cx - item.x2), item.y + (told.cy - item.y2), told.w, told.h, item.id, told.alpha, item.t, reduce, back, told.within ? 'over' : 'whole');
+  };
+}

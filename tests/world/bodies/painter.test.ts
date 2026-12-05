@@ -86,13 +86,15 @@ describe('the painter of a regular painted body', () => {
 
   it('names its painter for the pack that holds its frames, and nothing while no pack can stand', () => {
     const named: string[] = [];
-    // the bodies' lines; the one line a pack more is the ice of the scene's `frozen` item (frozen.test.ts)
+    // the bodies' lines; the two lines a pack more are the ice of the scene's `frozen` item (frozen.test.ts) and its thaw (thaw.test.ts)
     const packs = new Set(bodyLines().map((l) => l.pack)).size;
-    expect(installBodies({ paint: (pack, kind, look, form) => { if (kind === 'enemy') named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every })).toBe(bodyLines().length + packs);
+    expect(installBodies({ paint: (pack, kind, look, form) => { if (kind === 'enemy') named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every })).toBe(bodyLines().length + 2 * packs);
     // each body in each form it comes in at the regular's size (work/SAMPLE-MAP.md l.41, l.43); then the big bodies' own lines
-    expect(named.slice(0, 7)).toEqual([
+    expect(named.slice(0, 8)).toEqual([
       'la1 enemy enemy_la1_boar_raider regular', 'la1 enemy enemy_la1_boar_raider event', 'la1 enemy enemy_la1_boar_raider helper',
       'la1 enemy enemy_la1_gargoyle_hound regular', 'la1 enemy enemy_la1_gargoyle_hound event',
+      // the Ogre-Knight, a Heavy regular (EN1-3), from his own part
+      'la1 enemy enemy_la1_ogre_knight regular',
       // the elite of each (work/SAMPLE-MAP.md l.42, l.44), from its own part
       'la1 enemy enemy_la1_boar_raider elite', 'la1 enemy enemy_la1_gargoyle_hound elite',
     ]);

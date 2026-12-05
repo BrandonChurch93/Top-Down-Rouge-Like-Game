@@ -5389,6 +5389,50 @@
     ],
     "status": "PROPOSAL (LR14; drawn `BEST TIME 8:21` is MEASURED, retired)"
   },
+  "menu.land.refused_back_loadout": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The button of the way back on the full view of a land that did not load (the view of `menu.land.refused_head`), when the press that asked for the land came from the loadout (`menu.loadout.title`); one line",
+    "line": 5,
+    "pick": "PICK: the words of the way back on the full view of a land that did not load, where it leads to the loadout. No line of the plan gives these words (the plan's own word of the way back, menu.common.back, is BACK, and names no place). They are the screens' builder's, ruled by the lead: its yes of Dec 4, 2026, 7:40 PM MT to the screens' builder (\"BACK on the view of a land not loaded says where it leads\", as the screens' builder's mail of 7:42 PM MT carries it) and its mail of 8:03 PM MT to the data's builder (\"My yes of 7:40 PM to the screens app builder is the ruling: they are working words until Brandons word\"); the key's name is the screens' builder's pick. To undo: take this row out. When the plan comes to give the key, the build stops and names this row.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.land.refused_back_title": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The button of the way back on the full view of a land that did not load (the view of `menu.land.refused_head`), when the press that asked for the land came from the title screen; one line",
+    "line": 4,
+    "pick": "PICK: the words of the way back on the full view of a land that did not load, where it leads to the title screen. No line of the plan gives these words (the plan's own word of the way back, menu.common.back, is BACK, and names no place). They are the screens' builder's, ruled by the lead: its yes of Dec 4, 2026, 7:40 PM MT to the screens' builder (\"BACK on the view of a land not loaded says where it leads\", as the screens' builder's mail of 7:42 PM MT carries it) and its mail of 8:03 PM MT to the data's builder (\"My yes of 7:40 PM to the screens app builder is the ruling: they are working words until Brandons word\"); the key's name is the screens' builder's pick. To undo: take this row out. When the plan comes to give the key, the build stops and names this row.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.land.refused_head": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Head of the full view of a land that did not load, the recovery panel's own (the form `save_notices`, the moment `unreadable`); one line, as the row of `menu.save.incompatible_title`",
+    "line": 2,
+    "pick": "PICK: the head of the full view of a land that did not load. No line of the plan gives these words. They are the lead's, in its ruling of Dec 4, 2026, 6:16 PM MT (R119's second ruling: \"the plate becomes the recovery panel's own full view\"): \"menu.land.refused_head: LAND NOT LOADED. It follows the plan's own head of the same panel, menu.save.incompatible_title, SAVE NOT LOADED (game-plan/GAME-PLAN-text.md l.395); one line, as that row.\" \"Both stay marked picks: working words until Brandon's word.\" First laid by the lead's rulings of Dec 4, 2026, 2:58 PM MT (R119) and 5:51 PM MT (\"Lay them as marked picks citing my word of 2:58 PM\"); the key's name is the screens' builder's pick (its mail of 5:12 PM MT). To undo: take this row out. When the plan comes to give the key, the build stops and names this row.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.land.refused_notice": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Notice under `menu.land.refused_head` on the same view. Each sentence starts a line: a PICK of the data's builder on the ask of the screens' builder (its mail of Dec 4, 2026, 6:29 PM MT, which carries point 3 of the lead's ruling of 6:16 PM MT so: \"Two sentences, each on its own line where the width holds it\"; MEASURED by the screens' builder: without the mark the breaker of the record sets both sentences on one line in 5 of the form's 12 files)",
+    "line": 3,
+    "pick": "PICK: the notice of the full view of a land that did not load. No line of the plan gives these words. They are the lead's, in its ruling of Dec 4, 2026, 6:16 PM MT (R119's second ruling: \"the plate becomes the recovery panel's own full view\"): \"menu.land.refused_notice: This land could not be loaded. Nothing is lost.\" \"Both stay marked picks: working words until Brandon's word.\" First laid by the lead's rulings of Dec 4, 2026, 2:58 PM MT (R119) and 5:51 PM MT (\"Lay them as marked picks citing my word of 2:58 PM\"); the key's name is the screens' builder's pick (its mail of 5:12 PM MT). To undo: take this row out. When the plan comes to give the key, the build stops and names this row.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "menu.land.start": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "",

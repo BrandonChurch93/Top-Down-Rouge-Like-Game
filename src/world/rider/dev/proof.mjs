@@ -15,6 +15,11 @@
 //                                               at <halt step> (he stands), at the 3rd tick of his first turn after <after>, on the tick after his
 //                                               first hit after that, at a gallop some ticks on; then the stick is let go for good (letGo) and the
 //                                               ride runs to its end, <limit> steps at most: the picture of him down. Into out/work/rider/states/.
+//     --frost <rank>                            with any of the others: THE FROST BY THE PAGE'S HAND: his item made to say that rank of the frost in its
+//                                               `look` (level.ts; index.ts `frostRank`); the states then go to out/work/rider/states-frost<rank>/
+//     --flash stored                            with any of the others: THE WHITE SHAPES AS THEIR STORED FRAMES though the scene's sink makes them at the
+//                                               draw (index.ts, Proof `stored`); with --states or --death the pictures go to <folder>-stored/.
+//                                               --tag <word> with --states or --death: into <folder>-<word>/ (a second base of packs beside the first)
 //     --hurt off                                with any of the others: no outline of the hurt (the flash as it was before rule 7 of addendum 012)
 //     --reduce on                               with any of the others: Reduce Motion on, as the app sets it (the scene told, the rules given
 //                                               the option with the first step's inputs): MY OWN RIDE, the replay's inputs with that option
@@ -45,6 +50,7 @@
 //     --revive <step> ... --film <lead>,<tail> [--on yes]   no sheet's pictures: a clip of the rise at the game's own speed, into --out
 //     --revive <step> ... --near <L>               who stands within <L> of him by the rules on each picture, into revive.json
 //     --floor <step> [--place "dx,dy;dx,dy" --after 30]   no still: the field at <step>; with --place his picture alone on those pieces of it, plain and with the aura
+//     --floor ... --place ... --gallop          each piece once more with his item made to say the whole riding speed by the page's hand (gallop-<i>.png)
 //     --floor ... --gold "name=key:value,key:value;name=..."   THE GOLD AFTER A RISE ON A SHEET (BUILD-43, 5; level.ts, `gold`): beside each picture
 //                                               of the game's look, the same moment with each of those (gold-<name>-<i>.png). A key is a lever of
 //                                               rig.json's `look`, or `ring` (1: the ring by the page's hand in his own item) or `across` (the
@@ -100,7 +106,7 @@ const gilts = typeof a.gold !== 'string' ? [] : a.gold.split(';').map((one) => {
   return [name, how];
 });
 const capeLook = a.cape === 'bare' ? 'bare' : 'edged';
-const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : '', a.flashing === 'reduced' || a.flashing === 'off' ? `flashing=${a.flashing}` : ''].filter(Boolean).join('&');
+const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : '', a.flashing === 'reduced' || a.flashing === 'off' ? `flashing=${a.flashing}` : '', a.frost === undefined ? '' : `frost=${Number(a.frost)}`, a.flash === 'stored' ? 'flash=stored' : ''].filter(Boolean).join('&');
 const LEVEL = `/src/world/rider/dev/level.html${asked ? `?${asked}` : ''}`;
 
 const server = await createServer({
@@ -146,7 +152,7 @@ try {
       break;
     }
     if (a.states !== undefined) {
-      const dir = 'out/work/rider/states';
+      const dir = (a.frost === undefined ? 'out/work/rider/states' : `out/work/rider/states-frost${Number(a.frost)}`) + (a.flash === 'stored' ? '-stored' : '') + (typeof a.tag === 'string' ? `-${a.tag}` : '');
       mkdirSync(at(dir), { recursive: true });
       const haltStep = Number(a.states), after = Number(a.after ?? 100), limit = Number(a.limit ?? 6000);
       const shots = {};
@@ -365,7 +371,7 @@ try {
     if (a.death !== undefined) {
       // no still: the fall by the rules' own death (the pictures never committed)
       if (key !== only) { await context.close(); continue; }
-      const dir = `out/work/rider/fall${key === 'wide' ? '' : `-${key}`}`;
+      const dir = `out/work/rider/fall${key === 'wide' ? '' : `-${key}`}` + (a.flash === 'stored' ? '-stored' : '') + (a.death !== undefined && typeof a.tag === 'string' ? `-${a.tag}` : '');
       rmSync(at(dir), { recursive: true, force: true });
       mkdirSync(at(dir), { recursive: true });
       const from = Number(a.death);
@@ -448,6 +454,12 @@ try {
         for (const [i, [dx, dy]] of places.entries()) {
           await page.evaluate(([x, y]) => window.riderLevel.place(x, y), [dx, dy]);
           fact.plain.push(await shot(`plain-${i}`));
+          // --gallop: the same piece once more, his item made to say the whole riding speed by the page's hand (level.ts, `gallop`)
+          if (a.gallop) {
+            await page.evaluate(() => window.riderLevel.gallop(true));
+            (fact.gallop ??= []).push(await shot(`gallop-${i}`));
+            await page.evaluate(() => window.riderLevel.gallop(false));
+          }
         }
         await page.evaluate(() => window.riderLevel.place(null, 0));
         fact.rise = await page.evaluate(() => window.riderLevel.rise());

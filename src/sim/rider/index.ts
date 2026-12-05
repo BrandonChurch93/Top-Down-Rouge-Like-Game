@@ -4,7 +4,7 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, clippedAt, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
+import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, clippedAt, enemyById, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
 import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
@@ -118,7 +118,7 @@ export interface RingFit {
   /** Whether the outer ring fits at that zoom, side to side and top to bottom. */
   fitsX: boolean;
   fitsY: boolean;
-  /** The knight's room asked above a ring that fits (knightRoom): 0 where the data makes no such setting. */
+  /** The knight's room asked above a ring that fits (knightRoom): never under 0. */
   room: number;
   /** Whether the ring is held at the cap though its frame does not fit there (kit/addenda/019, rule 1; at ringFit). */
   held: boolean;
@@ -129,16 +129,12 @@ export interface RingFit {
  * mail of Dec 4, 2026, 12:44 AM MT, (iii): the setting rider_picture_reach_up_L is "how far the knight's
  * standing or riding picture reaches above his place. It is one number for every mount"). No number of it
  * is typed here.
- * STAND-IN (the lead's order of 12:44 AM MT: "The setting is read BY ITS NAME from the made data (the
- * data's agent makes rider_picture_reach_up_L when addendum 018 is on main ...); until then your branch may
- * ... carry it in the TEST alone, never typed in src/"): the name is not yet one of the data's names, so it
- * is cast to one here.
- * PICK (that order says not what the rules do while the data holds no such name): where the data's
- * settings hold none, the room is 0 and the lock stands as it was built, so that no fight of a ride throws
- * and no stored view moves before the setting is made. To undo, the day the data makes it: drop the cast
- * and `made`, and read the number plainly; a data set without the name then throws.
+ * It is read plainly, by its name, from the data (the lead's yes of Dec 4, 2026, 1:43 PM MT: "read the
+ * setting plainly in src/sim/rider/index.ts"): the made data holds it since the landing of addendum 018
+ * (src/data/settings.json). A data set that holds no such name throws here as it does for any other name;
+ * the stand-in that read such a data as "no room" is gone.
  */
-const REACH_UP = 'rider_picture_reach_up_L' as SettingName;
+const REACH_UP: SettingName = 'rider_picture_reach_up_L';
 
 /**
  * The knight's room above a ring that fits (BUILD-41A (i)): "The room is the new setting less the ring's
@@ -147,8 +143,6 @@ const REACH_UP = 'rider_picture_reach_up_L' as SettingName;
  * whole under the strip's lower side. Never under 0.
  */
 function knightRoom(data: Ctx['data']): number {
-  const made = (data.tables.settings as Record<string, unknown>)[REACH_UP] !== undefined;
-  if (!made) return 0;
   return Math.max(0, data.number(REACH_UP) - proseNumber('boss_arena_band_L') - data.number('rider_body_radius_L'));
 }
 
@@ -422,11 +416,12 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   if (keptX > 0) x += keptX * (Math.max(r.pos.x + keep - w / 2, Math.min(r.pos.x - keep + w / 2, x)) - x);
   if (keptY > 0) y += keptY * (Math.max(r.pos.y + keep - h / 2, Math.min(r.pos.y - keep + h / 2 - strip, y)) - y);
   // At a map edge the rectangle stops a little way past the wall (l.175), in a ring fight too. Up and down
-  // it is the HUD-clear rectangle that stops: the strip of this tick's zoom, one value always.
+  // it is the rectangle under the HUD that stops: under the lower of the strip's foot and the tray's (R96,
+  // hudFoot), at this tick's zoom, one value always. The stand and the keeping above read the strip alone.
   const ground = state.field.bounds;
   if (ground !== undefined) {
     x = heldAtEdge(ctx, x, w, ground.x0, ground.x1);
-    y = heldAtEdge(ctx, y, h, ground.y0, ground.y1, strip);
+    y = heldAtEdge(ctx, y, h, ground.y0, ground.y1, hudFoot(state) * zoom);
   }
   view.x = x;
   view.y = y;
@@ -460,6 +455,17 @@ function camera(state: State, ctx: Ctx, rides = true): void {
  * The hold is the last word on the rectangle in a ring fight too, over the keeping of l.176 ((f) of the
  * rule). A ring that lies inside the bounds and fits the HUD-clear rectangle is cut by this hold on no
  * side ((g); tests/sim/rider/camera-clear-hold.test.ts): no ring is placed with the strip in mind.
+ * R96 (the lead's ruling of Dec 4, 2026, 8:58 AM MT on the manager's BUILD-53 point 3: "at a wall no part
+ * of the painted knight lies under any piece of the top interface, the weapons' tray included"): where the
+ * window has a tray that hangs lower than its strip, `strip` is the tray's foot and not the strip's, across
+ * the whole width (the contract's hudFoot times the zoom): the wall's inner face stands the overscan under
+ * the tray, and the window stands higher at a top wall by the tray's hang. It is this hold's alone: the
+ * ring's fit, its zoom, its stand and the keeping of l.176 read the strip's foot as before, so the hold is
+ * only ever looser by it and no ring that fits is cut (tests/sim/rider/camera-tray.test.ts).
+ * PICK (the ruling names "the hold at a top wall" and not the middle line of the pick above; kit/REQUESTS.md
+ * R96): the rectangle that stands on the map's middle line where it is larger than the map and the overscan
+ * on both sides is the one under the same foot, the tray's where there is one. To undo: hand the strip's
+ * foot to the middle line alone.
  */
 function heldAtEdge(ctx: Ctx, at: number, span: number, lo: number | null, hi: number | null, strip = 0): number {
   const over = ctx.data.number('camera_wall_overscan_L');
@@ -1656,7 +1662,7 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       ?? (ctx.modules.field as { bounds?: (state: State, ctx: Ctx) => Bounds | null }).bounds?.(state, ctx) ?? null;
     if (ground !== null) {
       state.view.x = heldAtEdge(ctx, state.view.x, base.w, ground.x0, ground.x1);
-      state.view.y = heldAtEdge(ctx, state.view.y, base.h, ground.y0, ground.y1, base.hudTop);
+      state.view.y = heldAtEdge(ctx, state.view.y, base.h, ground.y0, ground.y1, hudFoot(state));
     }
   },
 
@@ -1733,6 +1739,17 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const flip = ctx.data.number('facing_flip_deadzone');
     if (tx > flip) r.facing = 1;
     else if (tx < -flip) r.facing = -1;
+    // R102 (the contract's Rider.faceTold, R101; SYS l.93, D4: "the mouse or right stick sets the facing for
+    // forward weapons only ... When the right stick is let go, facing follows the riding direction again"):
+    // where the player tells a side, that side is his facing, riding or standing, whichever way he rides;
+    // rider.facing stays the one facing every reader reads (the weapons, his picture, his way out of a body
+    // whose middle is his own). His place, his heading and his rear hoof point are the ride's alone. While a
+    // carry stands this step is not run and his facing stands as at the ask (carriedStep).
+    // PICK (SYS l.93 says "follows the riding direction again" and not what he faces where he rides no way
+    // sideways then): with the told side taken away he keeps the side he has until his sideways input next
+    // passes facing_flip_deadzone, as l.92 has it of a rider who stands. To undo: turn him to his heading's
+    // side on the tick the key goes.
+    if (r.faceTold !== undefined) r.facing = r.faceTold;
     afterStep(state, ctx, len > 0, wasRiding, faced);
     // The logical camera rectangle of the rules (BALANCE-feel.md l.398 to l.404) is the rectangle really
     // shown, in the field and at a ring: the field camera of l.172 to l.175 runs here (the manager's ruling
@@ -1858,11 +1875,19 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     else delete own.words;
   },
 
-  /** Step 11: regeneration, after the tick's damage and healing; never more than the missing health. */
+  /**
+   * Step 11: regeneration, after the tick's damage and healing; never more than the missing health.
+   * R110 (the manager's BUILD-57 point 2 (b), ruled in Brandon's place: "IN F3'S WAIT THE KNIGHT'S HEALTH
+   * DOES NOT MEND BY TIME, from the end of F3's strike until the tick he stands inside. Nothing else of his
+   * changes"): on a tick the contract's isRegenHeld is true (the fight carries the lords' presence
+   * `regenHeld`) what mends by time alone mends nothing. His maximum health is followed as ever, and a heal
+   * that is no time's (`heal`: a food, a relic's) is paid as before.
+   */
   regen(state, _ctx) {
     followMaxHp(state);
     const r = state.rider;
     if (r.hp <= 0 || r.hp >= r.maxHp) return;
+    if (isRegenHeld(state)) return;
     const perTick = state.build.derived.regenPerS * stepSeconds();
     if (perTick > 0) r.hp = Math.min(r.maxHp, r.hp + perTick);
   },

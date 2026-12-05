@@ -1,5 +1,654 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, LAND 5: THE SNOW STALKER'S SECOND TAKE OF THE LOOK, KEPT; THE THREE KEPT LOOKS ON ONE SHEET; NO KEY IS CUT (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 8:19 PM MT of Dec 4 (2,507 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 7:43 PM MT: "Q1 RULED YES, your pick: ONE second take of the Stalkers look, tail low and close, the coat a shade darker, before any key of his. Q2 RULED NO, your pick: no second take of the Draugr; his sheets are asked with the blade clear of the legs". And: "after the Stalkers second take you send me ONE sheet of the three looks again (the new Stalker in), then the keys in your order".
+
+### What stands (0e190a9a4f4883bca9b516edd4a1d422942e6c63, with the sheet and this report laid on it)
+
+- THE SNOW STALKER, take 2 of the look: ONE take, `gpt_image_2_6_flare` named in the call, 7:47 PM MT, transparent, 1:1 asked. The tool's file as it came: `assets-src/body-la5-giant-snow-stalker/original/t2_look.png`, 1536x1024, 2,270,457 B, sha256 00d1ee3ce21b93a9ee49d53818ed1e4457e15ad77ebd69fe7805314a5433e293; its outline 1402x987, no paint on a canvas edge (MEASURED). Passed in: the parent's crop of the approved EN18 sheet, the approved EN18 sheet whole, and the Giant Boar's crop of the approved EN3 sheet as the measure of a giant; no rejected picture. KEPT as the look, a working picture. Take 1 stays in `original/` as the first look the lead saw, `kept: false` with its why. Takes of the Stalker: 2 made, 1 kept. The Draugr 1 made, 1 kept; the Ram 1 made, 1 kept.
+- `takes.json`, `prepared.json`, `RECIPE.md`, `original/prompts.json` and `passed-in/` of the Stalker are written again by `make-prompts.py`; MEASURED: the words of take 1 and of take 2 in `original/prompts.json` are the words each was sent with (`lookAsked`). ASSETS.md: the row of take 1 reworded (take 1 of 2, not the look), one row for take 2 at the END of table Pictures.
+- THE WORDS OF THE SHEETS TO COME (no take made of them):
+  - Stalker: every sheet asks the tail low and close unless a pose says where the tail is, the coat dark slate, the eyes painted large and bright enough to be seen from far off.
+  - Draugr (the lead's Q2): every sheet asks the broadsword held CLEAR OF THE LEGS. MEASURED: the look's prompt is unchanged, the 12 sheet prompts changed. If his first sheet of keys still tangles blade and legs, I say so and the look is taken again before more keys.
+  - Ram (the lead's pick (d), the bands stay as the approved picture wears them): every sheet names the bands and the cuffs rust-brown iron, as in image 1, and asks a clear empty margin above the highest spine and below the lowest hoof (the look stands whole in its canvas by one pixel). MEASURED: the look's prompt is unchanged, the 13 sheet prompts changed.
+- `assets-src/body-la5-giant-frost-draugr/own-ground.py kept`: a second mode of the sheet's script. It lays the KEPT look of each on the two cuts of the approved LA5, and a third ground, open snow again, with the Stalker's take 1 beside take 2. The first sheet and its measures stay as committed.
+
+### The sheet (looked at by me, whole in three cuts at its own size)
+
+- `assets-src/body-la5-giant-frost-draugr/proof/Dusk Knight - Work In Progress - Land 5 giants, the kept looks with the Snow Stalker's second take, on the approved Frostpeak Pass, a reference ground, 100 percent and 200 - 1590x4260.jpg`, 1,826,336 B, sha256 0bd1298fadd2ceaae5f8fbd50f9840e70f07d1c931bcd515fc90fabe996ecba5, JPEG quality 92; its measures in `proof/kept-looks-measures.json`. Built on a clean tree (its TREE line names 0e190a9a, no uncommitted file). The script proves, before it writes, that in each cell the ground with the look differs from the ground alone.
+- A REFERENCE GROUND, not the game's floor: land 5's floors are not painted. Working pictures, not approved.
+- SEEN: the Stalker of take 2 is clearly the larger and heavier animal beside take 1 and stands with the Ram as a giant; it is a dark mass on the snow where take 1 was the snow's grey.
+- MY FAULTS OF TAKE 2 (on the sheet): (1) at 100 percent the darker coat swallows the drawing inside it: the mane, the back and the far legs are one dark shape, and the amber eyes are two pixels, hardly seen; the pale ruff and muzzle and the pale paws carry the head and the feet. (2) The tucked tail and the hind legs make one dark clump behind, which at 100 percent can read as a fifth leg. (3) It reaches forward in a long stalking stride, more than it stands on four flat paws as asked. (4) The tool gave 1536x1024 where 1:1 was asked.
+- THE PAINTER'S ROUGH MEASURE (contour against the ground under it, the tenth part from below; NOT the judge of the bodies' builder, and by the lead's word a warning only until land 5's floor is painted): with the dark edge on open snow the Draugr 3.21, the Stalker (take 2) 2.99, the Ram 3.29; on the dark paving 2.41, 2.05, 1.97; on open snow again take 1 3.15, take 2 3.18. The measure says no more of take 2 than of take 1; what take 2 gains is seen, not measured.
+
+### The Giant Sandstone Golem's flinch-1 (the lead's ask of 8:03 PM MT), MEASURED on the tool's file `original/t1_flinch.png`, in its own px
+
+- Height, outline top to bottom at alpha 128: the sheet's first pose (the copy of the kept look, the pose every key of the sheet is scaled by) 629 px; flinch-1 623 px; flinch-2 598 px. In the cut keys (the sheet's factor 0.6233): 392, 389 and 373 px.
+- His chest has NO cut block to measure in either: in the look the chest is behind the scarf and the arm; in flinch-1 the chest is painted as small rounded rubble, stones of about 20 px, where the look's nearest cut blocks (the upper arm) are about 100 px across and flinch-1's shoulder blocks about 65 px.
+- What can be measured across both, read by me on a 50 px grid (within about 8 px): the head across 133 px in the look, 115 px in flinch-1 (0.86); the shield's long side about 383 px against about 334 px (0.87); the planted foot across 230 px against 212 px (0.92). The eyes stand as far apart in both (about 35 px), the straps and rivets are as broad in both.
+- SO: he is not drawn smaller as a whole (his height is within a hundredth), and it is not the pose alone: he is drawn LEANER and of finer stones, his head, shield and foot smaller by about an eighth, his limbs longer. That is more than a twentieth. flinch-2 on the same sheet is the look's build.
+- MY PICK: ONE new take of the flinch sheet, asked with the head, the shield and the cut blocks as large as in image 1 and no rubble; taken only on the lead's yes (his word of 6:52 PM MT: no further take of land 4's three without one line to him first; this is that line). Until then flinch-1 stands as it is.
+
+### Checks, MEASURED on 0e190a9a4f4883bca9b516edd4a1d422942e6c63
+
+- `npm run -s marks`: PASS, 649 pictures read, 649 named by a row of ASSETS.md, 0 with no row.
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/world/bodies/big`: 18 files, 333 passed, 18 skipped.
+- `git diff --quiet origin/trial/t43 HEAD -- src/data/MANIFEST.json`: exit 0, the MANIFEST does not move.
+- THE WHOLE RUN of this rev: started alone after this report is pushed; its result comes in the next block. This rev changes no file of `src/` or `tests/`: three `make-prompts.py`, one sheet script, the files they write, ASSETS.md, one tool's file, the proof and this report.
+
+### NOT DONE
+
+- No key of land 5. No `part.json`. Nothing of land 5 in a pack or in the game.
+- Land 5's looks are not judged on the game's floor (not painted).
+- The Golem's flinch sheet is not taken again (waits for the lead's word).
+
+## Dec 4, 2026, THE WHOLE RUN OF cd471f3d0fa74cb16f22d054d9dda1536842c54c (land 5's first looks, built on origin/trial/t43), handed in for T44
+
+Start: 2:32 AM MT of Dec 3. Written at 8:16 PM MT of Dec 4 (2,504 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- MEASURED: `nice -n 10 npm test` on cd471f3d0fa74cb16f22d054d9dda1536842c54c, the tree clean, ALONE as a run (no other test, build or ride of mine beside it), 7:38:12 PM to 8:15:51 PM MT of Dec 4: exit 1. Test files 1,124: 1,121 passed, 3 failed. Tests 17,763: 17,659 passed, 5 failed, 6 expected fail, 78 skipped, 15 todo. Duration 2,251.60 s by vitest.
+- Beside it ran, of mine: reads of the tree, text edits and picture cuts under /tmp, ONE call of the picture tool (the Snow Stalker's second take, a remote call), and the scratch prepares and sheet builds of land 5 under /tmp (Python, seconds each). Nothing was written into the tree under test. What other builders ran on the same machine is UNKNOWN to me.
+- THE THREE RED FILES, all three on the lead's list of 7:34 PM MT ("EXPECTED RED on the bare cut until the join"), each read for its cause:
+  - `tests/ui/words-made.test.ts`, 3 of 3 failed, no time limit hit: each is `expected 'e4a6165a…' to be '51ca9190…'` at l.106, the data set the three stored rides of `replays/` carry against the data set of the cut. The lead's named cause. Nothing of Q3B is in it.
+  - `tests/world/sheets/held.test.ts` (1 of 3) and `tests/world/sheets/passed.test.ts` (1 of 3): the packer's check gives 149 lines where none is wanted. MEASURED by reading all 149: every line names `public/assets/common` against `assets-src/mount-destrier` (the frost frames) or `public/assets/la1` against `assets-src/floor-la1`, `assets-src/walls-la1` or `assets-src/props-la1` (the quiet paving, the wall feet): the packs of the cut are older than those sources, and the packs are Q1's to commit at the join. NO line names a `body-` folder. Nothing of Q3B is in it.
+- NOT red here, though the lead's list names them as expected red on the bare cut: the stored-rides test, the replay proofs and the picture-memory tests. Why they pass on this tree is UNKNOWN to me; I did not run them apart.
+- No other file is red.
+
+## Dec 4, 2026, LAND 5'S THREE GIANTS: THE FIRST LOOKS, ONE TAKE EACH, ON THE APPROVED FROSTPEAK PASS; NO KEY IS CUT (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 7:38 PM MT of Dec 4 (2,466 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 6:52 PM MT: "then land 5's three, first looks on the approved picture of their land, one take each, one sheet to me before any key is cut."
+
+### What stands (ca5f3a0cf659f50a7aea29f9a9e032010d419383, with the sheet and this report laid on it)
+
+- Three new folders, each with `make-prompts.py` (the plan in the card's own words), `prepared.json`, `RECIPE.md`, `passed-in/`, `original/t1_look.png` (the tool's file as it came), `original/prompts.json` and `takes.json`. NO `part.json`, NO `keys/`: nothing of land 5 is in a pack or in the game.
+- `assets-src/body-la5-giant-frost-draugr/` (`enemy_la5_giant_frost_draugr`, Swarmer, parent `EN18-1`; `game-plan/boss-cards/LA5-frostpeak-pass.md` l.170 to 182): the plan names 13 takes and 29 keys.
+- `assets-src/body-la5-giant-snow-stalker/` (`enemy_la5_giant_snow_stalker`, Pack Flanker, parent `EN18-2`; l.184 to 196): 14 takes and 35 keys.
+- `assets-src/body-la5-giant-glacial-ram/` (`enemy_la5_giant_glacial_ram`, Telegraphed Charger, parent `EN19-1`; l.198 to 210): 14 takes and 32 keys.
+- TAKES: ONE of each look, made 7:04 to 7:05 PM MT, each with `model: "gpt_image_2_6_flare"` named in the call, transparent, 1:1 asked, and passed the parent cut off its approved sheet, the approved sheet whole and the Giant Boar Raider cut off approved `EN3`. All three KEPT as working pictures. Take count: Frost Draugr 1 made, 1 kept; Snow Stalker 1, 1; Glacial Ram 1, 1. The tripwire of 12 is far.
+- MEASURED on the tool's files: Frost Draugr 1145x1374, outline 942x1284, sha256 `176344190575cd96c143bbc9ab5670cc39e9a1fc5ff7beb5d21845bc036f3f96`; Snow Stalker 1536x1024, outline 1436x904, sha256 `7f84702ca1f8be05be33e299803f4e1d5b753874c30c28412a197c96f8042235`; Glacial Ram 1536x1024, outline 1398x1022, sha256 `6aef4cb675be5b279b83ccad3e38f487de1caa11ff42f2a89985ab7f9c40772a`. No solid pixel on a canvas edge of any; each file's own `caBX` block names `gpt-image-2.6-flare`.
+- Three rows at the END of table Pictures of ASSETS.md.
+
+### The sheet
+
+- `assets-src/body-la5-giant-frost-draugr/proof/Dusk Knight - Work In Progress - Land 5 giants as first looks on the approved Frostpeak Pass, a reference ground, 100 percent and 200 - 1590x3098.jpg` (1,477,593 bytes, JPEG quality 92), by `assets-src/body-la5-giant-frost-draugr/own-ground.py`, with `own-ground-measures.json` beside it.
+- A REFERENCE GROUND, NOT THE GAME'S FLOOR: two cuts of the approved LA5 at its own pixels, open snow (800, 270) 570x220 with the three side by side, and the dark paving (520, 390) 260x220 laid three times with one look each. Land 5's floors are not painted.
+- Each look is brought by one resampling to the class Giant's drawn length, 1.85 L (`game-plan/BALANCE-feel.md` l.240), at the wide window's px a L of land 4's first sheet. Left as taken; right with the dark edge as `build.py` lays it on a key and NO pale line (the lead's ruling of 2:47 PM MT); below each ground every look both ways at 200 percent.
+- The script refuses a cell where the ground with the look and the ground alone do not differ. MEASURED: by more than 15 of 255, open snow 5,394, 5,147 and 6,580 px as taken and 5,708, 5,409 and 6,805 px with the edge; the dark paving 5,354, 5,040 and 6,545 and 5,685, 5,298 and 6,750 px. A label wider than its cell is refused too.
+- THE PAINTER'S ROUGH MEASURE (contour against the ground under it, the tenth part from below / the middle; NOT the bodies' builder's judge): open snow with the dark edge, Frost Draugr 3.21 / 6.04, Snow Stalker 3.08 / 5.57, Glacial Ram 3.29 / 5.92; the dark paving with the dark edge, 2.41 / 4.28, 2.21 / 3.82, 1.97 / 3.94.
+
+### SEEN by me on the sheet (its two halves looked at, at their own size)
+
+- All three are laid with no rim and no shadow and lie flat. How they read on the game's floor of land 5 is UNKNOWN.
+- Giant Frost Draugr: stands tall and reads well on the snow. FAULT: his broadsword lies across both shins, so blade and legs are one tangle at 100 percent, and the blade's pale face is near the snow's lightness; his eyes are hardly seen; on the dark paving his boots sink into the stones.
+- Giant Snow Stalker: nearest to the snow of the three, held by its dark line, charcoal back and pale ruff; the eyes read. FAULT, NOT AS ASKED: the tail streams out behind (asked low and close), so by its longer side the body draws smaller than the other two and reads least like a giant: the fault of the Jackal's first take over again.
+- Giant Glacial Ram: reads best and largest. The horn bands and cuffs came copper-brown, as the approved regular wears them, where the card says iron. It stands whole in the tool's canvas by one pixel at top and bottom: every sheet of it is asked with a wider margin.
+- On the dark paving all three lose their feet by my rough measure (under 2.5 at the tenth part even with the dark edge); on the open snow none does. The Giant Glacial Ram on the dark paving, 1.97, is under the gate of a giant with the dark edge alone (`kit/addenda/027-the-outlines-pale-line.md`, rule 6, read by me at 7:35 PM MT) BY THIS ROUGH MEASURE ON A REFERENCE GROUND: not the judge, not a floor of the game, no rim, no shadow.
+
+### PICKS (built on, unless the lead says no)
+
+- (a) THE GAIT. The LA5 card paints each giant's stride and names no pace by word (l.173 "heavy, lurching dead-march strides", l.187 "silent, spring-loaded flanking lope", l.201 "stiff-legged, heavy-shouldered mountain trot"). PICK: the gait of the giant's kind, from `game-plan/ENEMIES-behaviours.md`: Frost Draugr Walk (l.76), Snow Stalker Run (l.125), rest at Walk, Glacial Ram Walk (l.201). `prepared.json` says that it is a pick.
+- (b) THE OPENING: two keys from the card's one held pose (l.177, l.191, l.205), as on land 4.
+- (c) THE DEATH: three keys from the card's line (l.179, l.193, l.207); the Ram's tell of four keys is asked on two sheets.
+- (d) The Ram's copper bands stay as the approved regular wears them.
+
+### What changed in the code
+
+- `src/world/bodies/big/dev/prepare.py`: a body may name `gait.file` and `gait.pick` (a gait quoted from the plan's behaviours, said as a pick in the plan and the recipe) and `toDraw` (the card's own words that the giant's painting is to be drawn). Every other giant's `make-prompts.py` was run again: no `prepared.json` or `RECIPE.md` moved but land 4's three (below) and the Giant Gargoyle Hound's, which had not been prepared since the ruling of Dec 4 and now carries the status line in place of the withdrawn one (one line of each file). `tests/world/bodies/big/prepared.test.ts`: the new quotes are held against the plan's files like every other, and a gait quoted from another file than the card must be from `game-plan/ENEMIES-behaviours.md` and say that it is a pick.
+- MY FAULT, FOUND NOW AND MENDED: land 4's three RECIPE.md said `the card: "parent art is not a drawn giant"`. Those words stand on the LA2 and LA3 cards, not on LA4's. So did a PICK line of theirs (`this card's "to be drawn independently at boss size, not upscaled"`). Each now quotes its own card's line in both places (`game-plan/boss-cards/LA4-scorched-wastes.md` l.203, l.224, l.245: "Giant 2.5x painting to be drawn separately (never bitmap-scaled)"). RED FIRST: the test that a recipe types those two phrases only where its card holds them was seen red on land 4's old recipes ("body-la4-giant-jackal-raider: the recipe quotes the card: parent art is not a drawn giant"), then green. No picture, key or `part.json` of land 4 moved.
+- THE BASE: origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017, merged (never rebased) into the branch after 301d7eb1, no conflict (the lead's mail of 7:34 PM MT: "From now a hand-in is built on origin/trial/t43 and rides t44"). src/data/MANIFEST.json DOES NOT MOVE against origin/trial/t43.
+- MEASURED on ca5f3a0c: tsc 0; `npx vitest run tests/world/bodies/big`: 18 files, 333 passed, 18 skipped; `npm run -s marks`: PASS, 648 pictures read, 648 named by a row, 0 with no row.
+- THE WHOLE RUN: NOT RUN when this was written. It is started alone on the pushed head after this block; its result stands in the block laid on top of this one. The sheet goes to the lead before it ends, as a picture to be seen; the sha is handed in with the run's result.
+
+### NOT DONE
+
+- No sheet of keys of land 5: none before the lead's word. No second take of any look. Land 5's floor is not painted: the looks are not judged on it.
+- (c) of the mail of 1:52 PM stays where it is. Land 3's two faults stay owed with land 3. Land 4's looks are judged again on land 4's floor when it stands. The thaw's two words on `noteBody`: nothing before the scene's sha is named.
+
+### QUESTIONS, each with my pick
+
+- Q1. A second take of the Snow Stalker's look for the tail (low and close, the coat a shade darker)? MY PICK: YES, one take, before its keys; the Jackal showed that a tail streaming behind costs the body its size on every sheet cut from the look.
+- Q2. A second take of the Frost Draugr's look for the blade (darker, held clear of the legs)? MY PICK: NO; the sheets of keys can be asked with the blade clear of the legs, and the look reads.
+
+## Dec 4, 2026, A BIG BODY LOOKED AT WITH THE PALE LINE AT STRENGTH 0; MY DEV PAGE ENTERS THE PACKS THAT STAND (branches agent/world-giants and agent/world-giants-outline)
+
+Start: 2:32 AM MT of Dec 3. Written at 7:30 PM MT of Dec 4 (2,458 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 3:53 PM MT: "A big body at edge strength 0: look at one when the bodies' builder's union stands and say what you see."
+- NOT DONE of the block below: `still.mjs` of my folder ended on "The pack .../la2/pack.json did not load" since the packer passes la2 and la3 by.
+
+### A. The dev page's mend (d1c3d60e8d16a6dc909ef8dac19b2868a332955e red first, then 11b164a71499d345b4b8cbc4f397c0d2a7918f52)
+
+- RED FIRST: `tests/world/bodies/big/dev-packs.test.ts`, seen red on d1c3d60e (the module not written). Then `src/world/bodies/big/dev/packs.ts` (`packsToEnter`: the common pack, the bodies' packs that stand, the further ones asked for; the others named; the common pack or a pack asked for by name absent: refused by name) and `dev/standing.mjs` (the folders that hold a pack.json). dev.ts `load` takes the standing packs and `pick` refuses a body of an absent pack by name; still.mjs, hit.mjs, ring.mjs and state.mjs tell the page.
+- MEASURED on 11b164a7: tsc 0; `npx vitest run tests/world/bodies/big`: 17 files, 315 passed, 18 skipped (7 new tests). `still.mjs --fight 0 --moment tell:hook:0.5 --nth seen`: exit 0, "packs entered common, la1, la4", la2 and la3 said absent. NOT RUN since the mend: hit.mjs, ring.mjs, state.mjs (their one changed line passes `node --check` and tsc; the page's side is the same `load`).
+
+### B. The look (f291128bf0263952ee6574aa571f66ea2338d903)
+
+- The outline's branch brought onto the union: agent/world-giants-outline 2a4555f13a71485119c4bcadb4e79d0298e0c6d3 = the sheets' builder's c156742063380ab7ee84b6f8370c5727a41b0e44 (it holds the bodies' union on the cut, its packs and my 83ee3bdb) with agent/world-giants 11b164a7 merged, no conflict. MEASURED on it: tsc 0; tests/world/bodies/big 18 files, 333 passed, 18 skipped; `edge_ivory_strength` 0 in its data. Sent to the bodies' builder. NOT RUN by me: a whole run of it, the outline's judge.
+- Two stills of the game itself, the Giant Boar Raider in his Giant Hook's tell, each with the packs made of its own tree's assets-src/: on 11b164a7 from the committed replay la1-1-none-seed-0; on 2a4555f1 from that tree's own ride (`node bots/run.mjs --level LA1.1 --seeds 1 --rider none`, seed 0, "equal at 117 of 117 checkpoints and at the end": the union's data set is another and the committed replay is refused there by name).
+- MEASURED by `src/world/bodies/big/dev/edge-proof.py` (new; it refuses two stills that are not of the same step, tick, body, place and view): both at step 18656, tick 18396; 4,803 pixels differ, all inside the body's box (356 by 357 px; the knight stands inside it), 0 outside. One sheet under the Giant's `proof/` (1,311,443 bytes), one bullet on top of "In the level" of his RECIPE.md.
+- SEEN by me on the sheet and on two cuts of it at their own size: at strength 0 the pale band is gone from the Giant and from the knight and the dark edge stands whole round both. On land 1's grass and inside the red mark of his own tell he reads at once at 100 percent: the cleaver, the shield's rim and his head part from the ground by the dark edge and their own light. His dark legs and boots part from the ground less than before where the weapon's ring lies over them. He no longer looks cut out and laid on. UNKNOWN: the same on a dark ground; the bodies' builder's judge on him; the other twelve big bodies, of which no still at strength 0 was made.
+
+### C. The whole run (f291128b)
+
+- f291128b = 7f74f851 (the hand-in of 6:37 PM MT), then d1c3d60e, 11b164a7 and the sheet with its script. Against origin/trial/t42 425af596 it differs in files of my folders and in ASSETS.md (my rows) alone. src/data/MANIFEST.json DOES NOT MOVE.
+- MEASURED, THE WHOLE RUN of f291128b (`nice -n 10 npm test` in /tmp/wt, alone, 6:51:49 PM to 7:29:39 PM MT): exit 1; 1,092 files, 1,090 passed, 2 failed; 17,344 tests: 17,244 passed, 2 failed, 6 expected fail, 77 skipped, 15 todo; 2,262.38 s. The two reds are `tests/world/sheets/held.test.ts` and `tests/world/sheets/passed.test.ts`, one test each: the two of the missing la4 pack, the same two as on 66817c37 and 7f74f851, RULED by the lead at 6:52 PM MT "nothing on your side". No other red, no time-limit red.
+- Beside it ran, nothing of it written into the run's tree: reads, text edits under /tmp, light reads of git blobs, small cuts of pictures by Python under /tmp, three remote calls of `generate_image` (land 5's looks, the block above this one when it stands) and scratch builds of their sheet under /tmp.
+
+### NOT DONE
+
+- (c) of the mail of 1:52 PM stays where it is. Land 3's two faults stay owed with land 3. No pack of land 4 on agent/world-giants; the looks are judged again on land 4's floor when it stands. The thaw's two words on `noteBody`: nothing before the scene's sha is named.
+
+## Dec 4, 2026, LAND 4'S THREE GIANTS: EVERY KEY CUT, THE THREE IN CODE, THEIR EDGE FRAMES AT STRENGTH 0 ON THE OUTLINE'S BRANCH; THE QUAKE CLEAR IN THE IPAD AND THE UPRIGHT PHONE; THE UNION WITH THE JOINED HEAD OF trial/t42 (branches agent/world-giants and agent/world-giants-outline)
+
+Start: 2:32 AM MT of Dec 3. Written at 6:35 PM MT of Dec 4 (2,403 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. Every key of land 4 is a WORKING PICTURE: what Brandon has not seen is not approved.
+
+### Why
+
+- The lead's mail of 3:53 PM MT: "(1) YES: the Jackal's longer side stays his drawn length, and his keys are asked more upright, tail high and close. If after two takes he still reads as a raider beside the Boar, send the sheet and I rule on his height. (2) YES: the card (one impact pose for Giant Hook and Shield Shove, two for Cut-in). (3) GO: land 4's keys, in your order."
+- The lead's mail of 4:00 PM MT: "YES, the war paint a broad band of deep indigo. YOUR CHANGES IN THE ASKING: all taken"; "the Golem's round shield is the sand's own colour and is held on both grounds by its iron bands alone; keep the bands and a dark rim in every key. Go on to the keys."
+
+### A. The takes and the keys (711686d7cc28413a55e7593c6132415fef6a3ade)
+
+- TAKES, each body from its look to its last sheet, every call naming its model (gpt_image_2_6_flare), the approved pictures passed in, the tool's file kept as it came under `original/` with its sha256: Giant Sand Skitterer 15 made, 14 kept; Giant Jackal Raider 16 made, 15 kept; Giant Sandstone Golem 15 made, 14 kept. 46 made, 43 kept; 4 of the 46 are the looks of the block before, 42 are the sheets of this one. Kept means in use: all 46 files stand in the tree with a row. The three not in use: the Jackal's first look (take 1 of 2; his sheets are asked from take 2, as ruled), the Skitterer's `t1_hookrecovery.png` and the Golem's `t1_entry.png` (each made again once; their rows say NOT IN USE). A first call of the Jackal's pace sheet ended in a service error with no file: no take. 12 a piece is a tripwire, not a cap: each body is over it by its count of sheets, one take a sheet but for the two made again.
+- KEYS CUT, MEASURED by build.py: Skitterer 32 of 32 (525 px the width, 283.8 px a L); Jackal 38 of 38 (565 px the height, 305.4 px a L); Golem 33 of 33 (412 px across, 222.7 px a L). Canvas 1024 by 800, the foot at 512, 740; no key touches a canvas edge. Every key looked at by me on the three sheets of `proof/`: whole, facing right, on one ground line; the Golem's iron bands and dark rim in every key; the Jackal's war paint a broad band of deep indigo.
+- ROWS: 43 rows at the END of table Pictures of ASSETS.md (40 by rows.py, 3 by hand: the Jackal's second look and the two NOT IN USE). `npm run -s marks`: PASS, 637 pictures read, 637 named by a row, 0 with no row.
+- IN THE TOOLS OF MY FOLDER: prepare.py knows a look asked again and a look reworded by a named ruling; build.py reads the measured side's name from cut.json; `tests/world/bodies/big/prepared.test.ts` allows a reworded look only with its ruling named.
+
+### B. The three in code (c18a8570f060460ec870cf729984f099d6fe393f)
+
+- One line each, like land 3's: `GIANT_SKITTERER_PART` (giant.ts), `GIANT_JACKAL_PART` (flanker.ts), `GIANT_GOLEM_PART` (heavy.ts); index.ts names them in LINES and TOP_LINES; keys.json and tops.json hold 15 parts.
+- RED FIRST: `tests/world/bodies/big/land4.test.ts`, seen red before the wiring. MEASURED after: `npx tsc --noEmit` 0; `npx vitest run tests/world/bodies/big`: 16 files, 308 passed, 18 skipped.
+- TOPS, MEASURED by tops.mjs, nothing tightened: Skitterer top 1.768952 L (edge-cry-tell-3), side 0.997238 L; Jackal top 1.889292 L (edge-cutin-recovery-3), side 1.417788 L; Golem top 2.501092 L (edge-slam-tell-3), side 1.472816 L.
+
+### C. The pale line (agent/world-giants-outline 83ee3bdbb23c8e0d4110e0ad8db359fc5c1c62ad; NOT on agent/world-giants until the union lands)
+
+- 602f21e5, then c18a8570 by a merge. The three's 103 edge frames baked by build.py at `edge_ivory_strength` as the data holds it (0); no key, flash or part.json moves; tops.json made again for 15 parts.
+- MEASURED on it: tsc 0; `npx vitest run tests/world/bodies/big`: 17 files, 326 passed, 18 skipped (pale-line.test.ts asks the three with the others, unedited); marks PASS, 637 pictures. Sent to the bodies' builder at 4:26 PM MT. NOT RUN by me: a whole run of it, the outline's judge on the three.
+
+### D. The Quake's tell clear of the knight in the iPad and the upright phone (ebf6801a112df09d4651ccf070aa52812f6b5098)
+
+- The lead's word of 3:53 PM MT: "STILL OWED, yours: the Quake shown clear on the iPad and the upright phone".
+- Rides of my own on 1e9fe9ae (the union with trial/t42), LA1.1, rider none, seed 20261202, each begun in its window's own shape and played again equal: `nice -n 15 node src/world/bodies/big/dev/window-moments.mjs --seed 20261202 --windows ipad,phoneUpright --moments "Quake"`, 5:06 to 5:12 PM MT, exit 0: iPad 46,521 steps, upright phone 45,299.
+- MEASURED from the rules' state: the Quake Stomp's tell of a later loop, 85 percent through, at step 46039 in the iPad and at step 44145 in the upright phone, each time whole inside the view, under the top strip, THE KNIGHT NOT OVER HIM. One sheet under the Ogre's `proof/` (the two stills at their own size, 2 of 2 differ, 2,214,468 bytes) and one bullet on top of "In the level" of his RECIPE.md.
+- SEEN by me: the Ogre whole, the ram raised on his shoulder; the knight below and to his left in the iPad, to his right in the upright phone, touching him in neither; a blue-white ring of a weapon over his feet and a damage number above him (the game's effects).
+- NOT FOUND on the tree's other named seeds, the same call: 20261203 (the fight ends before a later loop's Quake), 3 (the knight dies before the fight), the committed replay's 0 (never whole inside with the knight not over him).
+
+### E. The hand-in and its whole runs
+
+- The hand-in (66817c37e81247c5d47f7aba349cfba1539cca44 and this report alone) = c18a8570, then main c6df503f by a merge (45cf613f, at 4:25 PM MT, before the lead's mail of 4:39 PM MT that no merge of main is needed; not a handed sha), then the cut of trial/t42 4948a5630b9fe8a3116990682119e64438316e43 by a merge (1e9fe9ae), then the Quake's sheet and recipe (ebf6801a), then origin/trial/t42 425af596e6babe54958e0d45224100337bb146eb by a merge (66817c37; it holds the joined head 5e31edd518ab8d16a68fa4fbc59fb46dfb8a02d8 of the lead's mail of 5:50 PM MT), then this report. No conflict in any merge. Against 425af596 it differs in files of my folders and in ASSETS.md (my rows) alone. src/data/MANIFEST.json DOES NOT MOVE (the same as trial/t42's).
+- MEASURED, THE WHOLE RUN of 66817c37 (`nice -n 10 npm test` in /tmp/wt, 5:54:24 to 6:32:05 PM MT): exit 1; 1,091 files, 1,089 passed, 2 failed; 17,337 tests: 17,237 passed, 2 failed, 6 expected fail, 77 skipped, 15 todo; 2,253.05 s. THE TWO RED FILES: `tests/world/sheets/held.test.ts` and `tests/world/sheets/passed.test.ts`, one test each. The cut's three others (ui_kit, ui_kit.side, paint-hold-ride) are green on the joined head.
+- MEASURED before it, the same call, each alone: 45cf613f (4:25:56 to 5:00:24 PM MT): exit 1; 1,048 files, 1,046 passed, 2 failed (`tests/world/sheets/held.test.ts`, `tests/world/sheets/passed.test.ts`); 16,704 tests: 16,604 passed, 2 failed, 6 expected fail, 77 skipped, 15 todo; 2,055.55 s. ebf6801a, on the bare cut (5:14:09 to 5:53:45 PM MT): exit 1; 1,091 files, 1,086 passed, 5 failed; 17,346 tests: 17,232 passed, 16 failed, 6 expected fail, 77 skipped, 15 todo; 2,368.96 s; the five are the lead's five of 5:50 PM MT (`tests/world/sheets/held.test.ts` and `passed.test.ts`, `tests/world/kit/ui_kit.test.ts` and `ui_kit.side.test.ts`, `tests/ui/paint-hold-ride.test.ts`).
+- held.test.ts AND passed.test.ts, EXPLAINED, a cause of MY parts beside the cut's own: MEASURED by `checkAll` of pipeline/art/pack.mjs on 45cf613f and again on 66817c37: 1 fault, "public/assets/la4/pack.json is not there; run npm run art". Land 4's three folders now hold a part.json with pack "la4" and no la4 pack stands; la2 and la3 were so until the sheets' builder's rows in "passed" of pipeline/art/held.json. That file and the packs are not mine: asked of the sheets' builder at 4:48 PM MT (three rows); nothing of it edited by me. No answer by mail. STATED by the sheets' builder's commit c156742063380ab7ee84b6f8370c5727a41b0e44 (agent/world-sheets-outline-la4): on the outline's union, "land 4's three giants as the pack la4, named on the game's list"; MEASURED by me on that sha by git alone: it holds public/assets/la4/pack.json and my 83ee3bdb. So the two are cured where the outline's union lands; on agent/world-giants alone they stay red until a la4 pack or three rows of "passed" stand. NOT RUN by me: the two tests on c1567420.
+- Beside the run of 45cf613f ran: reads, text edits, git fetch and push, one `checkAll` (niced, about 3 s). Beside the run of ebf6801a: reads and text edits. Beside the run of 66817c37: reads and a text edit of this report.
+
+### PICKS
+
+- (a) The Golem is measured across, fist to shield rim (412 px), the longer side of his look (1274 by 1233), by the rule of the Jackal's ruling (cut.json `side`): game-plan/BALANCE-feel.md l.240.
+- (b) The Jackal's lunge shows travel, then impact, in every lane, `pounceOf` of flanker.ts when a part has one impact pose: game-plan/boss-cards/LA4-scorched-wastes.md l.237.
+- (c) Land 4's three lines are named in LINES and TOP_LINES like land 3's, though no la4 pack stands: src/world/bodies/big/index.ts.
+- (d) The Jackal holds at his drawn length, no second take of the look: upright (pace and rest) he stands as tall as the Giant Boar Raider at the game's size and reads as a giant, leaner by kind; in his card's low poses (run, the Cut-in's tell, the lunge) he is lower. The sheet is in his `proof/`; its edges still carry the pale line (the outline's branch bakes strength 0). The lead rules from the sheet.
+
+### FAULTS I SEE AND NAME
+
+- Jackal `death-1`: one blade in sight, not two. Skitterer: `entry-2` and the hook's strike hold the antennae forward; the cry's strike holds the wing-cases shut. Golem: the shove's three tell poses differ little.
+
+### NOT DONE
+
+- No pack of land 4 (the packs are the sheets' builder's); the looks are judged again on land 4's floor when it stands, and the bodies' builder's judge speaks then.
+- A big body looked at with the edge at strength 0: TRIED at 6:33 PM MT and NOT DONE. MEASURED on 66817c37: `node src/world/bodies/big/dev/still.mjs --fight 0 --moment tell:hook:0.5 --nth seen` exit 1, "The pack .../pack/la2/pack.json did not load": my dev page enters the packs of every big body, and the packer passes la2 and la3 by. A mend of my dev page (it enters the packs that stand), red first, is next; then the look on the union. No still of a big body at strength 0 has been seen by me.
+- (c) of the mail of 1:52 PM stays where it is. Land 3's two faults stay owed with land 3. The thaw's two words on `noteBody`: nothing before the scene's sha is named.
+
+## Dec 4, 2026, LAND 4'S LOOKS ON THE ROUND'S BASE WITH ITS WHOLE RUN; THE OUTLINE'S BAKE OF THE BIG BODIES (branches agent/world-giants and agent/world-giants-outline)
+
+Start: 2:32 AM MT of Dec 3. Written at 3:46 PM MT of Dec 4 (2,234 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's landing mail of 2:39 PM MT and its mail of 2:56 PM MT: "A hand-in for it is ONE sha that holds 19c2c122 by a merge (so it holds main), with a whole run alone on that union and every red file named and explained."
+- The lead's mail of 2:47 PM MT, THE OUTLINE, RULED: "THE STANDING PALE LINE GOES FROM EVERY BODY AND FROM THE KNIGHT. The dark edge stays as it is"; point 2: the bakers "lay the pale band at that strength, read by name, nothing typed; the edge frames baked anew; no painting, no take"; point 5: "ONE union, ONE whole run of it (the bodies' builder), ONE sha".
+- The data agent's mail of 3:11 PM MT: the name `edge_ivory_strength`, a setting of src/data/settings.json, 0 now, on agent/data-views dcebc288bba254f146c276ced48d810cf0a725b4. The bodies' builder's mail of 3:27 PM MT: its bake 0674ed954f2eca05a33f2d65faad4e788ab952a8; "WANTED FROM YOU: your full sha ... cut over or merged with 0674ed95".
+
+### A. Land 4's looks and the Quake on the round's base (agent/world-giants)
+
+- 5000c2679efa4d72d5a8abea6f0e96a893202013 = a0c935a7 (the block below), then main a54155291fac91162d53f0ffaf8e611070722d58 by a merge (f830a58f), then trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 by a merge. Against trial/t41 it differs in my 36 files and in nothing else; src/data/MANIFEST.json DOES NOT MOVE.
+- MEASURED, THE WHOLE RUN of 5000c267 (`nice -n 10 npm test` in the main clone, 2:59:31 to 3:34:35 PM MT): EXIT 0; 1,047 files, 1,047 passed; 16,667 tests: 16,569 passed, 6 expected fail, 77 skipped, 15 todo; 2,093.99 s. NO RED FILE. Beside it ran, in another worktree: reads, text edits, git fetch and, from 3:30 PM, a commit, a merge, one small vitest file twice and the python bakes of block B (niced).
+- MEASURED before it: the whole run of a0c935a7 on its own (2:14:39 to 2:47 PM MT): exit 1; 991 files, 988 passed, 3 failed (`tests/bots/bar-view.test.ts`, `tests/world/sheets/held.test.ts`, `tests/world/bodies/big/top.test.ts`, the three of the run of 12:07 PM; all three green on the round's base). A run on a union with aff077ff was stopped at 2:58 PM when the base was named anew: no number of it.
+- `npx tsc --noEmit -p .` 0 and `npm run -s marks` PASS (594 pictures, 0 with no row) on 5000c267.
+- READ after the landing (by the lines that name giants, outline and ice, not whole): work/manager/BUILD-53 to BUILD-57 and kit/addenda/024 and 025. BUILD-58 and an addendum 026 are not in this tree. Where they part from what is built of mine: nothing found; BUILD-55 7 (e), "The Hound low beside the Boar STANDS: it is the plan's size", is the rule my pick of the looks' size follows.
+
+### B. The outline (agent/world-giants-outline 602f21e534c14d3f3cfc2ce6724efcdb55df5fd8; NOT on agent/world-giants until the union lands)
+
+- A branch of its own, MY PICK: the union "never rides in parts", so agent/world-giants stays free of the bodies' and the data's unlanded shas. It is 5000c267, then 293b91f5 (red first), then a merge of the bodies' 0674ed95 (asked by its builder), then the bake.
+- THE BAKERS: `src/world/bodies/big/dev/build.py` and five `derive.py` (giant-boar-raider, siege-breaker-ogre, ironclad-captain, houndmaster, battering-rammer) read `settings['edge_ivory_strength']['value']` of src/data/settings.json by name and multiply the ivory's share of a pixel by it; they stop by name if the data holds no such setting. Nothing else moves: the dark band, the contour, the gaps, the pinholes, the gold rims of the Captain and the Houndmaster.
+- RED FIRST: `tests/world/bodies/big/pale-line.test.ts` (15 tests): on 293b91f5 with the union merged and no frame baked, 13 failed, 2 passed.
+- MEASURED: with the setting at 1 in the working tree (not committed) the six bakers wrote all 501 edge frames of the 13 parts BYTE FOR BYTE as they lay (git status clean under assets-src). At 0: 501 frames change (la1: battering-rammer 27, giant-battering-rammer 35, giant-boar-raider 33, giant-gargoyle-hound 37, houndmaster 42, ironclad-captain 42, siege-breaker-ogre 53; la2: treant 37, thrall 37, wolf 42; la3: bog drowned 37, leech 42, troll 37), and no key, flash, rim or part.json. `src/world/bodies/big/tops.json` made again by tops.mjs: 12 sums of frames change, NO TOP AND NO SIDE MOVES.
+- MEASURED on 602f21e5: tsc 0; `npx vitest run tests/world/bodies tests/packs/rules.test.ts tests/data/pale-line-strength.test.ts tests/world/sheets`: 46 files, 43 passed, 3 failed (667 tests: 634 passed, 3 failed, 30 skipped). The three: `tests/world/bodies/outline-judge.test.ts` ("baked after the judge's run; run the judge again"; the bodies' builder's, to be run again by it on the union); `tests/world/sheets/held.test.ts` and `passed.test.ts` ("the source ... has changed since the pack; run npm run art", 449 lines of the bodies' frames and mine: the packs are the sheets' builder's, point 4 of the ruling).
+- NOT RUN by me: a whole run of the union (the bodies' builder's, point 5); the judge of point 3 on my frames at 0. STATED by the bodies' builder, with my pale line still baked: Giant Boar Raider 3.21 to 3.36, Siege-Breaker 3.17 to 3.29, Captain 2.71 to 2.90, Giant Hound 3.32 to 3.43, Giant Rammer 3.21 to 3.40. UNKNOWN: what they hold with the dark edge alone.
+- NOT SEEN: no still of a big body at strength 0 was made or looked at by me; the lead's two sheets are the bodies' builder's.
+
+### NOT DONE
+
+- No key of land 4 (the lead's word on the sheet is awaited). (c) of the mail of 1:52 PM stays where it is.
+- The thaw's two words on `noteBody` (the bodies' builder's mail of 3:10 PM MT): nothing of mine before the scene's sha is named.
+
+## Dec 4, 2026, LAND 4'S THREE GIANTS AS FIRST LOOKS, AND THE QUAKE'S TELL CLEAR OF THE KNIGHT (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 2:15 PM MT of Dec 4 (2,143 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. The three looks are WORKING PICTURES: what Brandon has not seen is not approved.
+
+### Why
+
+- The lead's mail of 1:52 PM MT: a5bbfdf61ddaf514562211ad363d707886054157 TAKEN for the round after; "(1) O392 CLOSES for the entry ... The Quake's tell clear of the knight on this tree stays owed in the row, by a ride of another seed." "YOUR NEXT, in this order: (a) the Quake's tell on a ride of another seed, when your disk allows. (b) Land 4's three giants as FIRST LOOKS on the terms of lands 2 and 3: one take each, drawn by the game at the game's size beside the Giant Boar Raider on land 1's floor, on one sheet, with your own list of faults; NO KEYS are cut before my word on that sheet."
+
+### What was made
+
+- (a) Three rides of my own on the tree a5bbfdf6, LA1.1, rider none, SEED 20261202, each begun in its window's own shape: `nice -n 15 node src/world/bodies/big/dev/window-moments.mjs --seed 20261202 --moments "Quake"`, 1:52 to 2:03 PM MT, exit 0. One sheet under the Ogre's `proof/` (sideways phone, steps 43622) and one bullet on top of "In the level" of his RECIPE.md. The older sideways sheet stays.
+- (b) Three folders `assets-src/body-la4-giant-sand-skitterer/`, `-jackal-raider/`, `-sandstone-golem/`: `make-prompts.py`, `prepared.json` (the plan of every sheet from the card `game-plan/boss-cards/LA4-scorched-wastes.md`), `passed-in/`, `original/t1_look.png` with `original/prompts.json`, `takes.json`, `RECIPE.md`. NO part.json (Q1's pack takes every folder with one), no key, no code of the bodies. Three rows at the END of table Pictures of ASSETS.md.
+- ONE TAKE EACH at 2:00 PM MT: `generate_image`, `model: gpt_image_2_6_flare`, passed in: the parent's crop of the approved sheet EN16, the whole approved EN16, the Giant Boar Raider's crop of EN3. All three KEPT as first looks.
+- The sheet `assets-src/body-la4-giant-sand-skitterer/proof/Dusk Knight - Work In Progress - Land 4 giants as first looks drawn by the game beside the Giant Boar Raider on land 1's floor, 100 percent and 200 - 1418x1222.jpg` by `first-looks.py` beside it, with `first-looks-measures.json`.
+- THE DEV PAGE, two files of `src/world/bodies/big/dev/` (my folder; nothing of the game's own path): `still.mjs` takes `--src <dir>` (the packer's source, default assets-src) and `--packs <names>` (further packs entered; it fails if one is not entered); `dev.ts` `load(base, more)` and `beside` draws a packed look that no code names by the door's own plain painter (`lookFor('enemy', look, 'giant')`), state word `look`. tools/ and pipeline/ unedited.
+
+### MEASURED
+
+- THE QUAKE: each ride "recorded and played again equal": iPad 44,852 steps, upright phone 44,684, sideways phone 44,026. The Quake Stomp's tell of a later loop in the SIDEWAYS PHONE at step 43622 (tick 42974, 85 percent through): whole inside, under the top strip, THE KNIGHT NOT OVER HIM. In the iPad (step 44128) and the upright phone (step 43774) the ride holds no step of that tell with him whole inside and the knight not over him: NOT SHOWN CLEAR THERE. 3 of 3 stills of the sheet differ. SEEN: the ram raised, the knight to his right; a blue-white ring of a weapon over his feet and a damage number above him (the game's effects).
+- THE LOOKS as the tool gave them: Skitterer 1536x1024, 1,936,505 B, sha256 e49d71000dbfa9b3c43ad4c9616ad658e52d37dc034cfe909cd53771ac421d69; Jackal 1536x1024, 2,359,022 B, sha256 4feab5f328dd599c6edd0a8f6ac52e6f55d3fc577d31bf73319a07cb6b4a006e; Golem 1254x1254, 2,621,076 B, sha256 9f99cef400bb966766dbd6baa136b9cd9d725bdbc34724c7e9815cd4786640a0. Each: 1 figure, 0 solid px on a canvas edge. 1:1 was asked of all three.
+- THE STILL: `nice -n 10 node src/world/bodies/big/dev/still.mjs --replay out/work/bots/LA1.1/none/seed-0.json --fight 0 --moment tell:hook:0.5 --nth seen --src out/work/giants/la4-looks/src --packs la4 --beside "<the three>:look" --out out/work/giants/land4`, exit 0: step 18700, tick 18440, 64.92 px a L; packs entered common, la1, la2, la3, la4; the pack la4 (under out/, not committed, not in the tree's packs) holds 3 frames on 1 sheet, each the tool's file as it came, made by pipeline/art/pack.mjs unedited.
+- THE SHEET: the still without them is land 2's (the same ride, step, tick and view); in the 3 cells the two stills differ by 3,352, 4,721 and 9,799 px; 0 px differ outside the cells. DRAWN SIZE read from the stills: Skitterer 1.85 L across and 1.02 L high; Jackal 1.86 across, 1.22 high; Golem 1.85 across, 1.79 high.
+- The plans (`prepared.json`, not made): Skitterer 14 sheets for 32 keys, Jackal 15 for 38, Golem 14 for 33.
+- `npx tsc --noEmit -p .`: exit 0. `npm run -s marks`: PASS, 585 pictures read, 0 with no row. `npx vitest run tests/world/bodies tests/packs/rules.test.ts`: 30 files, 29 passed, 1 failed (481 tests: 453 passed, 1 failed, 27 skipped): `tests/world/bodies/big/top.test.ts`, the Giant Battering Rammer against the head's pack, the red named with 15e2448636d699803af780151ec609294c93d104.
+- THE WHOLE RUN of this tree: begins alone after this commit; its numbers go in the mail.
+
+### FAULTS I NAME (the sheet carries them)
+
+1. ALL THREE stand with no rim and no shadow (one frame laid plain, not played by the bodies' code), so they lie flatter on the floor than the Boar: a fault of how a first look is drawn, not of the paint.
+2. GIANT JACKAL RAIDER: by his longer side (tail to blade tip) he stands about two thirds as tall as the Boar and reads as a raider, not as a giant; the two scimitars are thin and nearly lost on the grass; the card's cracked war paint on the snout is not painted on the take.
+3. GIANT SAND SKITTERER: low and flat; its shell is under half of its drawn length (SEEN, not measured) and the rest is legs and antennae, dark and thin, which the grass's dark patches swallow; the gold bands read; the card's notched plates and scarred mandibles cannot be told at this size.
+4. GIANT SANDSTONE GOLEM: reads best and largest; its teal eyes are hardly seen, the grooves on the shield's straps are not seen at 100 percent, the head is small.
+5. THE FLOOR IS GRASS, as ordered. Their read on their own land's ground is NOT SHOWN.
+6. The tool gave 1536x1024 for the Skitterer and the Jackal where 1:1 was asked.
+
+### PICKS
+
+- THE SIZE OF A LOOK: the LONGER SIDE of each look's own outline is the class Giant's drawn length, read by the script from `src/data/plan-tables/BALANCE-feel.json` (game-plan/BALANCE-feel.md l.240), as lands 1 to 3 measure an upright giant by its height and a long one by its length. The card (`game-plan/boss-cards/LA4-scorched-wastes.md` l.203) says "about ... across" of a smaller length; the table is the one the game reads.
+- THEIR PLACE on the floor and that they face as the Boar faces: the page's, not the rules'.
+- The looks are packed as they came, with no cut and no rim, so that the lead judges the paint and not my keys.
+
+### QUESTIONS, each with my pick
+
+1. The size of the Jackal: by his longer side (now) or by his height, which would make him about half again larger and far longer than the class's length? MY PICK: the longer side stays, and his keys are asked more upright with the tail carried high and close, so that the same length holds more of him. I build on it unless the lead says no.
+2. The strike keys: the card dresses the inherited Giant Hook and Giant Shield Shove on ONE impact pose and the Giant Cut-in on TWO, where the Giant Boar Raider's hook holds three. MY PICK: the card, as `prepared.json` plans them.
+3. Land 4's keys wait for the lead's word on the sheet, as ordered.
+
+### NOT DONE
+
+- No key of land 4, no part.json, no code of its bodies, no test of them.
+- The Quake's tell clear of the knight in the iPad and the upright phone: not in this ride.
+- (c) of the mail stays where it is: the Houndmaster's WAITING row, the regular Battering Rammer, the Captain's ring; the faults owed with land 3.
+
+## Dec 4, 2026, THE OGRE'S ENTRY AND THE THREE HITS IN THE IPAD AND THE TWO PHONES, MADE AGAIN (the map's row O392; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 1:46 PM MT of Dec 4 (2,114 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 1:09 PM MT: "YOUR ORDER OF WORK stays land 1 first: the Houndmaster's WAITING row when his pack lands, the regular Rammer with the column Heavy, the Captain's ring, O392." The first three wait on others (below); O392 is the one I can do.
+- Row O392 of `work/OWED.md`: "the stills made again on main 5a9039bf, which holds f00e5946, with a ride of each window's own shape"; my report of 6:46 AM MT: "the bodies' new tint under reduced changes the three hit sheets: owed, by script".
+
+### What was made
+
+- Three rides of my own recorded anew on the tree 757fc0305fa4ae6014d90a02cfc9603c5eb1a813 (it holds the trial's head 0592589fb65cbc9928d859da74709862bbc6639e), LA1.1, rider none, seed 0, each begun in its window's own shape: `nice -n 15 node src/world/bodies/big/dev/window-moments.mjs --hits`, 1:10 to 1:35 PM MT, exit 0. Rides and 49 stills stay under out/ (377 MB), not committed.
+- NEW, under the Ogre's part, no file of src/: `entry-measure.mjs` (his entry read from the rules in each ride, `proof/entry-measures.json`, two stills of the upright phone) and `entry-proof.py` (the sheet).
+- Sheets: the Ogre's entry in the upright phone (new); his later loop's three tells and his ice in the three windows (4, in the place of those of the rides of 6955172e); the hit under Flashing on, reduced and off of the Giant Boar Raider, the Ogre and the Captain (3, in the place of those of seed 20261202, which are out of the tree). One bullet in each of the three RECIPE.md.
+
+### MEASURED
+
+- Each ride "recorded and played again equal": iPad 41,788 steps, upright phone 41,481, sideways phone 42,172.
+- THE OGRE'S ENTRY IN THE UPRIGHT PHONE: at step 39852, the first at which the fight's body is the Ogre, he stands 5.35 L left of the view's middle in a view 12.23 L across; the widest frame of his part would pass the window's left side by 0.41 L; whole inside under the top strip from step 39870, 18 steps on. iPad and sideways phone: whole inside at the first step. The two stills differ in 2,744,134 px. SEEN: the figure drawn at the first step stands inside the window's side. HE ENTERS ON THE SCREEN. (My measure of rev c09cbbc2, of another ride: 0.04 L past the side, whole 7 ticks in.)
+- His later loop in the upright phone: the Breaker Charge's tell (step 40816), the Overhead Smash's (40998) and the ice (40181) whole inside, under the top strip, the knight not over him. THE QUAKE STOMP'S TELL (41185): whole inside, but the knight stands over him, in all three windows, at the one time each ride holds.
+- The hits: on, reduced and off differ inside the body's box in all nine (the least pair 6,474 px, the Captain in the iPad). SEEN: under `reduced` a grey wash with the body's shapes through it, where the sheets before showed the tint hard to tell.
+- `npm run -s marks`: PASS, 582 pictures read, 0 with no row. `npx vitest run tests/world/bodies tests/packs/rules.test.ts`: 30 files, 29 passed, 1 failed (481 tests: 453 passed, 1 failed, 27 skipped): `tests/world/bodies/big/top.test.ts`, the Giant Battering Rammer against the head's pack, the red named with 15e2448636d699803af780151ec609294c93d104. NO WHOLE RUN was made: no file under src/ or tests/ changed since that sha.
+
+### FAULTS I NAME
+
+- In the upright phone the Boar's hit (step 18530) and the Ogre's (step 39855, 3 steps after his entry) stand at the window's left side: their boxes are cut by it, and a panel of the game lies over the Boar's lower half. The ride holds one clear hit of each.
+- The Quake Stomp's tell shows the knight and the marks and little of the Ogre in this ride; its picture clear of the knight is still the one of seed 20261202, of an older tree.
+
+### STATED by the lead, logged here
+
+- 1:09 PM MT: 757fc0305fa4ae6014d90a02cfc9603c5eb1a813 TAKEN for the round after in the place of 15e24486; land 1's floor is enough for the look of la2 and la3; they are packed only after the packs' round has landed. FAULTS OWED WITH LAND 3, not for now: "the tell with the hook clear of the body's outline, and the Leech's fore-body reared so that it stands as tall as it lies long; one take each at the most, offered on a sheet first."
+- 1:14 PM MT: "THE HOUNDMASTER WAITS ONE ROUND" (the iPad's played peak with him 296.3 MB, without 282.5); "Your WAITING row stays until then".
+
+### NOT DONE
+
+- The Boar's and the Captain's other window sheets (Warcry Rally, Shield-Wall Rally, ice) were not made again: no key of theirs changed.
+- The Houndmaster's WAITING row; the regular Battering Rammer's line (the column Heavy is not on main); the ring on the Captain's line (the lead says when); the faults owed with land 3.
+
+## Dec 4, 2026, LAND 2'S AND LAND 3'S GIANTS DRAWN BY THE GAME (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 1:03 PM MT of Dec 4 (2,071 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 12:57 PM MT: "NEXT for you: land 2's game-drawn still"; "la2 goes on the game's list after its game-drawn still is seen by me; la3 after my look at your three key sheets ... and its own game-drawn still"; "you say in one line in which level and at what time of its clock the rules first place him".
+- The lead's mail of 12:48 PM MT: 15e2448636d699803af780151ec609294c93d104 "TAKEN for the round after".
+
+### What was made
+
+- `assets-src/body-la2-giant-briar-thrall/level-proof.py` and `assets-src/body-la3-giant-bog-drowned/level-proof.py`, each with its sheet and `level-measures.json` under `proof/`: the land's three giants, standing and in the tell of their first attack, drawn by their own painters through the scene's sink beside the Giant Boar Raider in the first fight of a ride of LA1.1. No file under src/ or tests/ changed since 15e2448636d699803af780151ec609294c93d104.
+
+### MEASURED
+
+- THE COMMITTED REPLAYS ARE REFUSED ON THIS HEAD (12:45 PM MT): "This replay was made on the data set 95cd29a3...; the data set here is 71663691.... It is refused and not played." (STATED by the lead at 11:58 AM MT: the capture's builder makes them anew.) So the stills play a ride of the bots made on this tree: `node bots/run.mjs --level LA1.1 --seeds 1 --rider none`, 1 of 1 rides reached an end, "equal at 121 of 121 checkpoints and at the end"; the file stays under out/.
+- The stills: wide window 1920x1080, step 18700, tick 18440, 64.92 px a L, packs made of assets-src/ (la2: 348 frames, 42,401,792 bytes of picture memory; la3: 348 frames, 40,501,248 bytes; la1 with every part of this tree: 1,506 frames, 126,422,160 bytes).
+- Land 2: in each of the six cells the still with them and the still without differ by more than 15 of 255 in 8,603, 7,851, 11,073, 10,084, 8,269 and 12,200 px; 0 px differ outside the cells. Land 3: 7,744, 6,866, 10,395, 9,892, 6,354 and 12,004 px; 0 px outside.
+- WHERE THE RULES FIRST PLACE THE HOUNDMASTER, read from the data and not ridden: he is E2 of LA1 (src/data/plan-tables/ENEMIES-behaviours.json, table L686); level 2's slot 1 is E2 (table L678); slot 1 of levels 1 and 2 falls at 90 s of the wave clock (src/data/views.json, eliteTimes, setting elite_times_s). So LA1.2, 1:30 of the wave clock. `node bots/run.mjs --level LA1.2` did not ride ("the cells table has no row for land 1, level 2, rider none"); bots/out/levels.md says LA1.2, seed 0: 5 of 5 elites met.
+- THE EYE on the two sheets: all six of each land stand whole on the floor with their rim, at the Boar's size. The Giant Bog Drowned's tell parts little from its stand at this size (the hook a little higher); the Giant Marsh Leech, lying, reads smaller than the upright giants at the same drawn length.
+
+### NOT DONE
+
+- The floor under them is land 1's: no level of land 2 or 3 is ridden by a ride I can play. Their place is the page's, not the rules'.
+- The Houndmaster's WAITING row stays until the pack of land 1 that holds him lands. The regular Battering Rammer's line waits for the column Heavy. The ring on the Captain's line, O392.
+
+## Dec 4, 2026, LAND 3'S SHEETS AND CODE, THE LINE THAT WAITS FOR ITS PACK, ON THE TRIAL'S HEAD (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 12:06 PM MT of Dec 4 (2,014 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 11:24 AM MT: after the Houndmaster's code, "then land 3's sheets; then land 2's game-drawn still."
+- The lead's mail of 11:58 AM MT: "The base of the next round is the trial's head: origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e ... Merge it into your branch now (merge, never rebase, never force), run tsc and your whole run alone on that union, and hand in ONE sha with the run's numbers by 2:15 PM."
+- The sheets' builder's mail of 11:54 AM MT, carrying the lead's order to it: "the Houndmaster and the Leech are NOT packed".
+
+### What was made
+
+- LAND 3'S SHEETS, 40 takes, all `gpt_image_2_6_flare`, 16:9, transparent ground, each passed the body's kept look and the approved sheet EN14; made 11:43 to 11:44 AM MT; all 40 kept as first takes. Giant Bog Drowned 12 sheets, 37 keys (480 px the height); Giant Marsh Leech 16 sheets, 42 keys (492 px the length); Giant Mire Troll 12 sheets, 37 keys (452 px the height). The tool's files stand under each `original/` with their sha256 (takes.json), 40 rows at the end of ASSETS.md's table Pictures, one sheet of every cut key beside the kept look under each `proof/`. WORKING PICTURES: Brandon has not seen them.
+- LAND 3'S CODE: `GIANT_DROWNED_PART` (giant.ts), `GIANT_LEECH_PART` (flanker.ts), `GIANT_TROLL_PART` (heavy.ts), three lines of `LINES` and of the tops, keys.json and tops.json for 12 parts, `tests/world/bodies/big/land3.test.ts`; the dev page knows land 2's and land 3's giants for `--beside`.
+- THE LINE THAT WAITS (`WAITING`, src/world/bodies/big/index.ts; `LINES` is every painter, `BODIES` what the game names): the door registers every line named for a pack that stands and a painter whose frames no pack holds lays nothing, so a body with a line and no frames in its standing pack would not be seen at play. The Houndmaster waits: the game names no line and asks no top of him, his stand-in shows as before. `tests/world/bodies/big/packed.test.ts` reads the packs on disk and fails where a named line's frames are not in its pack.
+- Merge of trial/t39 0592589fb65cbc9928d859da74709862bbc6639e: no conflict.
+
+### MEASURED
+
+- RED FIRST, land 3 (12:00 PM MT): `land3.test.ts` over the six files of e184288afd48fb8d1e2091b42cab68e104c0b93e it reads (index.ts, giant.ts, flanker.ts, heavy.ts, keys.json, tops.json): 9 tests failed, the first "expected 'enemy_la1_giant_boar_raider' to be 'enemy_la3_giant_bog_drowned'".
+- RED FIRST, the waiting line (12:04 PM MT): `packed.test.ts` with `WAITING` empty: 1 failed, "enemy_la1_houndmaster (namedElite): 168 frames of its part are not in pack la1, the first body-la1-houndmaster/move-1". On the head's public/assets/la1/pack.json: 0 frames of body-la1-houndmaster of 1,257.
+- On this tree: `npx tsc --noEmit -p .` no line; `keys.mjs --check` and `tops.mjs --check` pass (12 parts); `npm run -s marks` PASS, 582 pictures, 0 with no row; `npx vitest run tests/world/bodies/big`: 15 files, 14 passed, 1 failed; 270 tests passed, 1 failed, 18 skipped.
+- THE ONE RED OF MINE ON THE HEAD IS THE PACK'S: `top.test.ts`, Giant Battering Rammer, "holds every frame of the committed sheet, and the sheet reaches it": the head's pack of land 1 holds his keys of 0c0dfa1c7d0dfc1da6849c15524e41a74b84b43b; e7097604 (in 10043d1b5461943200a0a9e3b0dfcceb023aa792) took his one ram anew, 66 of his 105 frame lines changed, the names are the same. Nine frames of the old pack reach above the new numbers. It was skipped on main c4e49921 (that pack did not hold him). Not mended: green is the pack of land 1 made from this branch.
+- THE WHOLE RUN OF e184288afd48fb8d1e2091b42cab68e104c0b93e IS VOID: begun 11:41:50 AM MT, it ended with no last line at about 11:58 AM MT while the disk stood at 0 bytes free (a `git archive` of mine for a red-first asked the remote for blobs and filled it; two stale tmp packs deleted, 4.1 GB free after). No count of it is claimed.
+- The whole run of this tree: begins alone after this commit; its numbers go in the mail.
+
+### Faults named for a fresh eye (no retake made: what reads well stays)
+
+- Giant Mire Troll: flinch-1, flinch-2 and shove-recovery-2 show a pale round belly the look does not show (the shield swung aside); flinch-2 lifts the club more than a twitch; the shove-recovery sheet's last figure stands 6 px from the canvas's right edge.
+- Giant Bog Drowned: the last two keys of the cry's tell throw the head far back.
+- Giant Marsh Leech: pounce-tell-3 is a tight stacked spiral.
+
+### NOT DONE
+
+- No still of land 3 or of land 2 drawn by the game yet. No fresh eye has judged land 3's keys.
+- The Houndmaster's line waits for a pack of land 1 that holds his 168 frames; the lash's lane under the painted thrown collars stays unjudged at play.
+- The regular Battering Rammer has no code line: the head holds no column Heavy in `src/world/bodies/plan.ts` (STATED by the bodies' builder, 11:38 AM MT: agent/world-bodies 9bfc25a0b8563e7badf9988d5c33cc03637f40dd, not on the head). Packed without a line he is drawn by the pack's plain painter (src/world/sheets/pack.ts, `lookPainter`): the first key of his first set, still.
+- The ring on the Captain's line (waits for the lead's word), O392.
+
+## Dec 4, 2026, THE HOUNDMASTER'S CODE AND HIS STILL DRAWN BY THE GAME (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 11:40 AM MT of Dec 4 (1,988 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 11:24 AM MT: 10043d1b5461943200a0a9e3b0dfcceb023aa792 "TAKEN as working looks"; "ORDER OF WORK NOW, on your own branch: first the Houndmaster's code to a measured hand-in over this sha (red first, whole run alone; I merge it with the main the trial leaves, about 1:15 PM MT if green); then land 3's sheets; then land 2's game-drawn still."
+
+### What was made
+
+- `src/world/bodies/big/named.ts`: `namedEliteBody(part, prefixOf)`, the named elite's states (move, idle, arrival, tell, strike, recovery of each card, hit, death) that the Captain's file held alone; `captain.ts` now calls it and draws as before.
+- `src/world/bodies/big/houndmaster.ts`: `houndmasterBody`; the rules' form `summon` plays the clips `kennel-*`, the form `lash` the clips `lash-*`. `index.ts`: his line of `BODIES` (pack la1, form namedElite, `elitePainter`) and of `TOPS`. `keys.mjs`, `keys.json`, `tops.json`: his part (9 parts).
+- `tests/world/bodies/big/houndmaster.body.test.ts` (8 tests) and one line of `painter.test.ts`.
+- `src/world/bodies/big/dev/dev.ts`, `dev/still.mjs`: `--beside` takes a named elite held in a state of a card.
+- `assets-src/body-la1-houndmaster/level-proof.py` and its sheet under `proof/`: six Houndmasters drawn by the game beside the Ironclad Captain at one step of the committed replay la1-1-none-seed-0.
+
+### MEASURED
+
+- RED FIRST: `houndmaster.body.test.ts` on 10043d1b5461943200a0a9e3b0dfcceb023aa792 (11:25 AM MT): 1 file failed, "TypeError: houndmasterBody is not a function".
+- On 1aae5dc62b6a3c92869c1133b3fabb535be80e08: `npx tsc --noEmit -p .` no line; `npx vitest run tests/world/bodies/big`: 13 files passed, 217 tests passed, 15 skipped; `keys.mjs --check` and `tops.mjs --check` pass.
+- NO COMMITTED REPLAY HOLDS HIM: the three replays of `replays/` played in the rules alone hold the Captain, the Giant Boar and the Ogre and no body `enemy_la1_houndmaster`. So his still is the dev page's: his place beside the Captain is the page's, not the rules'; the painter, the pack, the sink, the floor and the size are the game's.
+- The still (wide window 1920x1080, step 6265, tick 6145, 80 px a L, packs made of assets-src/): in each of the six cells the still with him and the still without differ by more than 15 of 255 in 8,431, 10,954, 8,830, 9,140, 11,947 and 12,080 px; 1 px differs outside the cells (`proof/level-measures.json`).
+- THE EYE on the sheet: he stands whole on the floor at the Captain's size with the gold rim of an elite; three rings are seen in each of the six; where the Captain's cone and the crowd lie over him (stands, Kennel Call's tell) the collars are the part that stays plain.
+- The whole run of this tree: begins after this commit; its end goes in the mail.
+
+### NOT DONE
+
+- The regular Battering Rammer has no code line: main c4e49921194f085fe13acf34129f40f56903ac34 holds no column Heavy in `src/world/bodies/plan.ts` (STATED by the bodies' builder, 11:38 AM MT: handed in as agent/world-bodies 9bfc25a0b8563e7badf9988d5c33cc03637f40dd, "not on main until the lead takes it"). His part is ready for pack la1.
+- The Houndmaster is in no committed pack; the lash's lane under the painted thrown collars is unjudged at play (the rules place him in no ride).
+- Land 3's sheets, land 2's game-drawn still, the ring on the Captain's line (waits for the lead's word), O392.
+
+## Dec 4, 2026, THE HOUNDMASTER'S FIRST KEYS, THE GIANT MARSH LEECH'S LOOK AGAIN (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 10:56 AM MT of Dec 4 (1,944 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call: `gpt_image_2_6_flare`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 9:56 AM MT (BUILD-55): the Houndmaster of land 1 "as the cards say (the whistle on its cord, the fist at the waist), with the THREE COLLARS HUNG CLEAR OF HIS OUTLINE IN EVERY KEY, all three seen, asked by name"; "the Captain's set (move 6, idle 3, arrival 4, two moves of 4 / 4 / 3, hit 3, death 4); the lash's taut chain and the summoned hounds are not painted on his keys"; "go on to his sheets without my word and mail the look with the first sheet".
+- The lead's mail of 10:30 AM MT: "the Leech's cut rim: YES, one retake of its look before its sheets"; and every branch merges main c4e49921194f085fe13acf34129f40f56903ac34.
+- The sheets' builder's mail of 10:39 AM MT: `npm run marks` named 5 takes of mine with no row of `ASSETS.md`.
+
+### What was made
+
+- `assets-src/body-la1-houndmaster/`: 21 sheets taken of 11 pieces (11 a first take; 8 a second with the collars asked ahead of his front boot; a third and a fourth of the Kennel Call's strike), 11 in use; 42 keys cut by script with their outline pairs, flashes and elite rims; `part.json` (pack la1, form namedElite); `collars-measure.py`, the count of the rings' holes a key shows at the game's size; `proof.py`, two sheets of the keys at the game's size on land 1's painted floor beside EN3-2; `RECIPE.md` with every prompt whole.
+- `tests/world/bodies/big/houndmaster.test.ts`: 6 tests on the part's files and the plan's column Elite.
+- NO CODE draws him yet: no `houndmaster.ts`, no line of `TOPS`, not in `keys.mjs`. The keys ride nothing.
+- `assets-src/body-la3-giant-marsh-leech/`: `original/t2_look.png`, the one retake; `look-proof.py` and its sheet of take 1 and take 2 beside the regular. `src/world/bodies/big/dev/prepare.py` takes a later take of a look with more words (`lookAgain`).
+- `ASSETS.md`: 36 rows at the end of table Pictures (21 sheets of the Houndmaster, the Leech's take 2, and 14 earlier takes of mine that had no row: the 5 the sheets' builder named and 9 more in commits of mine that it had not joined). The rows of the takes no longer in use say so.
+- Merged: main c4e49921194f085fe13acf34129f40f56903ac34 (cad0b51fe8bb1b2d74afc5e8e33b2c579b3c0f89).
+
+### MEASURED
+
+- The Houndmaster: 42 keys of 42 cut from 11 sheets; `part.json` 168 frames. The 39 keys in which he stands each show 3 holes or more of the collars' rings at the game's size (`proof/collars-keys.json`); the death's four show 3, 6, 1 and 2 (he lies on them in the last two).
+- His height at the game's size (64.92 px a L in the wide still): the approved pose 88 px against the plan's 87.6; the keys 75 to 104 px wide and 76 to 126 px high where an arm or the collars are raised (`proof/keys-measures-body.json`, `-moves.json`).
+- The Leech's take 2: 1536x1024 where 1:1 was asked; 0 solid pixels on a canvas edge (take 1: 25).
+- `npx tsc --noEmit -p .`: no line. `npx vitest run tests/world/bodies/big`: 12 files, 209 passed, 15 skipped. `npm run marks`: PASS, 517 pictures read, 517 named by a row, 0 with no row, 0 faults.
+- The whole run of e709760407bf31e28f2975b611e9bcf1a6fee376 (`npm test`, 10:19:55 AM to 10:47:48 AM MT; on the main BEFORE c4e49921; beside it ran picture calls, python scripts, tsc, small vitest runs, `npm run marks` and git): exit 1; 886 files, 885 passed, 1 failed; 13,309 tests passed, 1 failed, 6 expected fail, 66 skipped, 12 todo; 1,664.08 s. The one: `tests/world/sheets/held.test.ts` (my parts are in no pack of this tree; the packs are the sheets' builder's).
+- No whole run of this tree yet: it begins after this commit and its end goes in the mail.
+
+### Takes
+
+- The Houndmaster 23 made (the look 2; the sheets 21: a piece 1 or 2, the Kennel Call's strike 4), 11 sheets in use. The Giant Marsh Leech's look 2. No piece is at the tripwire.
+
+### PICKS
+
+- PICK (`game-plan/ENEMIES-elites.md` l.64 to l.90; the lead's word "the lash's taut chain … not painted on his keys"): the lash's strike keys carry the collars thrown ahead on chains of the approved picture's length; the long taut chain is the game's.
+- PICK (the same card, Kennel Call S3 "pulls chains back to waist", against the lead's "a key in which they are lost is a fault"): the Kennel Call's third and fourth strike keys hold the fist out from the body; at the waist the collars were lost on him in takes 1 to 3.
+- PICK (`game-plan/BALANCE-feel.md` l.239, Drawn length, row Elite): one scale for all keys, set by the height of each sheet's first figure, the approved pose asked again. Stance and ground line by eye.
+
+### For a fresh eye (kinds of `kit/FAULTS.md`)
+
+- one move against the other: `kennel-strike-3` (the jerk, the collars flung level with the fist) is close in silhouette to the lash's cast, `lash-strike-1` and `-2`.
+- the hung whistle reads as a small bell; some first figures carry a whistle and a bell.
+- `lash-recovery-1`: the collars are three small rings low at the toe of his front boot, the smallest of the 39.
+- sharpness: the run's keys are scaled up 1.328 and are softer than the rest; the idle's are scaled 0.777.
+- size from key to key: 76 to 126 px high with an arm or the collars raised; whether the loops read as one body is not judged in motion yet.
+- the Leech: take 2's mouth is turned a little more to the viewer than the regular's.
+
+### NOT DONE
+
+- The Houndmaster's code, his line of `TOPS`, his ride and his film; the ring on the Captain's line; the regular Rammer's wiring; land 3's sheets (after the lead's eye on the looks); land 2's still drawn by the game; lands 4 to 8; row O392.
+
+## Dec 4, 2026, THE GIANT BATTERING RAMMER'S ONE RAM (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 10:19 AM MT of Dec 4 (1,907 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call: `gpt_image_2_6_flare`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The manager's one fault (BUILD-55, the lead's mail of 9:56 AM MT): "the ram in his hands is not one thing across the keys (a studded pale head in the two ram-tell keys, plain ends in the breaker's keys, squared timbers on his back in the approved painting). The outcome: one ram in every key, the approved painting's." Ordered: the keys mended so, with one sheet of every key that shows the ram at 300 percent beside the approved painting.
+
+### What was made
+
+- `src/world/bodies/big/dev/prepare.py`: a giant may name a `detail`, a box of its approved crop enlarged by script and passed in beside it; `tests/world/bodies/big/prepared.test.ts` holds its bytes and its size.
+- `assets-src/body-la1-giant-battering-rammer/`: `passed-in/EN3-5-ram-detail.png` (the painting's ram, a cut, no made picture); `make-prompts.py` holds the words every sheet with the ram off its back is told (`ONE_RAM`, `BARE_BACK`); 10 takes of the 8 pieces that show the ram off its back (opening, ram-tell, ram-strike, ram-recovery, breaker-tell, breaker-strike, breaker-recovery, death), 8 KEPT, 2 not; the 8 sheets they replace are booked NOT IN USE; the 35 keys, `edge/`, `flash/`, `part.json`, `marks.json` built again by `dev/build.py`; `ram-proof.py` and its sheet; the standing sheet of every key written again.
+- `src/world/bodies/big/tops.json`: read again by `tops.mjs` from the new keys.
+- `ASSETS.md`: 8 rows at the end of table Pictures; the 8 rows of the sheets no longer in use say so.
+
+### MEASURED
+
+- 35 keys of 35 cut from 12 kept sheets; 36 different pictures with the painting on the proof sheet.
+- `tops.json`, the Giant Rammer: the top 584 px to 604 px (the ram held over its helm in the breaker's first tell key stands higher than before; this is a reading of the new keys, not a tightening); the side 426 px to 310 px.
+- `npx tsc --noEmit`: no line. `npx vitest run tests/world/bodies/big`: 11 files, 203 passed, 15 skipped. `node tools/marks.mjs`: PASS. No whole run of this tree yet.
+- The whole run of 5389a9005ec2f653f1e84ab37eed92d9f39d90ff (`npm test`, begun 9:45 AM MT; beside it ran picture calls, python proof scripts, `node tools/marks.mjs`, git, tsc and small vitest runs): exit 1; 886 files, 884 passed, 2 failed; 13,308 tests passed, 2 failed; 1,634.54 s. The two: `tests/world/sheets/held.test.ts` (known, not this branch's) and `tests/ui/binders/resume_panel.test.ts`, one test over its limit of 5,000 ms; run again alone it passed, that test in 1,297 ms.
+
+### For a fresh eye (kinds of `kit/FAULTS.md`)
+
+- one key against the next: the ram's iron bands are two in some keys (the ram's tell, its strike, the breaker's strike) and three in others (the opening, the breaker's tell and recovery); the bundle is thicker in the breaker's tell than under the arm.
+- beside the approved painting: the knob of the harness's top bracket still stands behind the helm in keys where the ram is in the hands.
+- the death's last key: one end only of the ram shows from under the body.
+
+### Takes (12 a piece is a tripwire, not a cap)
+
+- The Giant Battering Rammer: 26 made, 12 in use (move 1, entry 1, rest 1, opening 2, flinch 1, ram-tell 2, ram-strike 4, ram-recovery 3, breaker-tell 3, breaker-strike 3, breaker-recovery 2, death 3).
+
+### NOT DONE
+
+- The mended keys in a pack (Q1's; the keys of 0c0dfa1c7d0dfc1da6849c15524e41a74b84b43b ride meanwhile); the Houndmaster's sheets; land 3's sheets; land 2's game-drawn still; `ring: true` on the Captain's line of TOPS; O392.
+
+## Dec 4, 2026, THE RAMMER'S IDLE AT THE WALK'S HEIGHT, THE HOUNDMASTER'S COLLARS, LAND 3'S THREE LOOKS (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 10:05 AM MT of Dec 4 (1,893 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call: `gpt_image_2_6_flare`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 9:56 AM MT (the manager's BUILD-55): ONE retake of the regular Rammer's idle and hit sheet asked at the walk's height; the walk stands as a tread; the Houndmaster as the cards say with THE THREE COLLARS HUNG CLEAR OF HIS OUTLINE IN EVERY KEY, one more take of the look to prove they read at 100 percent, and on to his sheets if they do by my own measure and eye; the Giant Rammer's ONE RAM (not begun in this block); land 3's looks fill the waits.
+
+### What was made
+
+- `assets-src/body-la1-battering-rammer/`: `original/t3_idlehit.png` (take 3 of the idle and hit, KEPT, in use); `keys.json` cuts `idle-1`, `idle-2`, `hit-1` to `hit-3` from it; keys, `edge/`, `flash/`, `marks.json`, `part.json` and the all-keys proof sheet written again by the folder's scripts. Take 2 (9:53 AM MT) was NOT kept: my own prompt had kept "boots wide apart" and it stood as low as take 1.
+- `tests/world/bodies/big/regular.test.ts`: the idle's keys stand within a tenth of the walk's tallest key.
+- `assets-src/body-la1-houndmaster/`: `original/t2_look.png` (take 2 of the look, KEPT, the working look), its proof sheet and measures; the recipe holds the measure of the collars.
+- `assets-src/body-la3-giant-bog-drowned/`, `-marsh-leech/`, `-mire-troll/`: `original/t1_look.png` each (take 1 of the look), `takes.json`, the look's crop under `passed-in/`, `prepared.json` and `RECIPE.md` written again by `make-prompts.py`; `body-la3-giant-bog-drowned/looks-proof.py` and its sheet of the three looks under their regulars.
+- `ASSETS.md`: 5 rows at the end of table Pictures (the Rammer's take 3, the Houndmaster's take 2, land 3's three looks); the row of the Rammer's take 1 says it is not in use.
+
+### MEASURED
+
+- The Rammer at the tool's size, by `keys/index.json`: the walk 479 to 487 px tall; the idle 489 and 501 (take 1: 401 and 426); the hit 482, 506, 485. At the game's size: the walk 71 to 72 px, the idle 73 and 74, the hit 71, 75, 72; the tallest key of all 75.
+- The Houndmaster's collars at the game's size, holes wholly ringed by paint: the approved EN3-2 three of 49, 43, 34 px; take 1's stance ONE of 20 px; take 2's stance three of 29, 24, 19 px and its stride three of 38, 29, 24 px.
+- Land 3's looks: 1254x1254, 1651x953, 1254x1254. FAULT: the Marsh Leech's mouth rim touches the right edge of its canvas (25 px over alpha 24).
+- `npx tsc --noEmit`: no line. `npx vitest run tests/world/bodies/big`: 11 files, 203 passed, 15 skipped. `node tools/marks.mjs`: PASS. No whole run of this tree yet.
+
+### Takes (12 a piece is a tripwire, not a cap)
+
+- The regular Battering Rammer: 12 made, 7 sheets in use (move 2, idle and hit 3, arrival 1, wind-up 1, strike 1, recovery 2, death 2). The Houndmaster: the look 2. Land 3's giants: the look 1 each.
+
+### NOT DONE
+
+- The Giant Rammer's one ram; the Houndmaster's sheets; land 3's sheets (not before the lead's eye on the looks); land 2's game-drawn still; the regular Rammer in a pack (the lead names it); `ring: true` on the Captain's line of TOPS; O392.
+
+## Dec 4, 2026, THE REGULAR BATTERING RAMMER IN KEYS, LAND 2'S GIANTS IN CODE, THE HOUNDMASTER'S LOOK (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 9:51 AM MT of Dec 4 (1,879 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call: `gpt_image_2_6_flare`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 9:04 AM MT: the regular Battering Rammer is mine from look to last sheet; land 1 before land 2; land 2's code second.
+- The lead's ruling of 9:21 AM MT: the first sheet holds as the working walk; the walk laid as a loop by script before it is cut; ONE retake if it reads as a hop or as one leg leading twice; ONE factor for all 27 keys from EN2-2's lunge length; the percent over the plan's length said in the RECIPE and on the sheet.
+- The lead's mail of 9:28 AM MT: the Houndmaster of land 1 is mine from the look to the last sheet; its look, one take, beside its approved figure, to the lead before any sheet.
+
+### What the revs hold (full shas, newest last)
+
+- a580848d4e844fb7dfa0f5ea5956dbc3584d33f6: land 2's three giants in code (`src/world/bodies/big/`: big.ts, giant.ts, flanker.ts, charger.ts, the new heavy.ts, index.ts, the keys' and tops' lists; `tests/world/bodies/big/land2.test.ts`).
+- accc81f1ab2da8e4af65ece3e62542d00c5359f0: the Rammer's six other sheets, `loop-proof.py` and the walk laid as a loop for take 1 and take 2.
+- 5389a9005ec2f653f1e84ab37eed92d9f39d90ff: the Rammer's 27 keys cut from seven sheets with outline pair and flash, `part.json`, `keys.json`, `cut-keys.py`, `derive.py`, `marks.json`, `proof.py`, the all-keys sheet, `tests/world/bodies/big/regular.test.ts`, 7 rows at the end of ASSETS.md's Pictures.
+- the commit of this report: `assets-src/body-la1-houndmaster/` (the look, one take, its proof, its RECIPE), one row at the end of ASSETS.md's Pictures, and this block. No file of src/ or tests/ differs from 5389a900.
+
+### MEASURED
+
+- 5389a900: `npx tsc --noEmit` clean; `npx vitest run tests/world/bodies/big` 11 files, 203 passed, 15 skipped (the skipped read the pack la2, which is not packed); `node tools/marks.mjs` PASS.
+- The whole `npm test` of 5389a900 began at 9:45 AM MT in the main clone; beside it ran one picture call, python scripts of the proofs, `node tools/marks.mjs` and git. NOT ENDED at this writing.
+- The whole `npm test` of e4740e92834c8d84d6e487a1683ca2ab65e148c3: exit 1; 883 of 884 files passed, 13,259 tests passed, 1 failed, 1,634.48 s. The one red: `tests/world/sheets/held.test.ts` (it waits on land 2's pack, the sheets' builder's). Beside it ran picture calls, python scripts, ffmpeg, git, tsc and vitest runs of tests/world/bodies/big.
+- The Rammer's walk as a loop, at the game's size, 6 keys at the clip's own rate: take 1 stands 66, 57, 72, 68, 58, 73 px (a HOP; keys 4 to 6 near copies of 1 to 3); take 2 stands 70, 71, 71, 70, 70, 70 px (a level tread). Take 2 is in use.
+- The Rammer's size: one factor a sheet; the walk stands 479 to 487 px where the plan's length is 468 px at the source scale, 3 to 4 percent over.
+- The Houndmaster's look at the game's size: the approved figure 88 px tall (the plan's 87.6), the take's three figures 88, 84, 85 px.
+
+### Takes made and kept
+
+- The regular Battering Rammer: 10 made, 7 sheets in use (move 2, idle and hit 1, arrival 1, wind-up 1, strike 1, recovery 2, death 2). Not kept: recovery take 1 (its last figure bolt upright; my prompt asked "the tallest figure"), death take 1 (its last two figures turned round). Walk take 1 stays as the first sheet shown; no key is cut from it.
+- The Houndmaster: 1 made, 1 kept as the working look.
+- 12 a piece is a tripwire, not a cap; no piece came near it.
+
+### PICKS
+
+- `assets-src/body-la1-battering-rammer/RECIPE.md`, PICKS (game-plan/BALANCE-feel.md l.238, l.244; game-plan/ENEMIES-behaviours.md, the clip table's column Heavy and the card Ram l.203 to l.212).
+- `assets-src/body-la1-houndmaster/RECIPE.md`, PICKS (game-plan/BALANCE-feel.md, the row Elite; game-plan/ENEMIES-elites.md l.64 to l.90).
+
+### What a fresh eye would fault
+
+- The Rammer: the legs' swap is not plainly painted in the walk; the idle and the hit stand 12 to 17 percent lower than the walk; the death's first key has the helmet tipped like a cap; the walk's and the idle's keys are scaled up by a quarter to a third from the tool's file.
+- The Houndmaster's look: with the fist lowered the three collars are lost at the game's size; figure 1 carries a second whistle at the chest; the hanging whistle reads as a bell.
+
+### NOT DONE
+
+- The Rammer: no shadow; not packed; the column Heavy is not in `src/world/bodies/plan.ts` at origin/agent/world-bodies e4cff2e341b5c5b6a91f69037bdf2663488edba2 (MEASURED: no file of src/ differs from 977a6dbb), so a pack before it would play him by the Regular counts; no top.json.
+- The Houndmaster: no sheet of keys before the lead's word.
+- Land 2's giants: no game-drawn still (the pack la2 is the sheets' builder's). Land 3's looks: not begun. O392 (the Ogre's entry on the upright phone): not begun.
+
+### QUESTIONS (each with my pick)
+
+1. The Rammer's idle and hit stand lower than his walk, so a walk that stops sinks. MY PICK: one retake of that sheet at the walk's height.
+2. The Rammer's legs' swap. MY PICK: the walk stands as a tread; no third take.
+3. The Houndmaster between his moves. MY PICK: the whistle on its cord and the chains at the waist as the cards say, with the three collars hung CLEAR of his outline in every key, all three seen.
+
+## Dec 4, 2026, GIANTS LAND 2 IN KEYS (the Giant Briar Thrall, the Giant Dire Wolf and the Giant Barkskin Treant cut whole; the whole run of land 1's rev; the answers to the lead's mail of 8:47 AM MT; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 9:04 AM MT of Dec 4 (1,832 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. The keys of this rev are e4740e92834c8d84d6e487a1683ca2ab65e148c3; this report is the commit after it and changes no other file. Every take named its model in the call: `gpt_image_2_6_flare`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's word of 7:36 AM MT: land 2's three looks kept as working looks; the first key of each giant shown at the game's size before its second sheet (mailed 8:40 AM MT on 21397f92e648b2518a2b2f57d42f9788f0842f7d).
+- The lead's mail of 8:47 AM MT (BUILD-53, BUILD-54): the first keys are one family with the Boar; the fringe asked after; the regular Battering Rammer asked of me; the stand-ins of land 1 listed; 12 takes a tripwire and no cap; the status line of Dec 3 withdrawn and the new one carried from now.
+
+### What this rev holds
+
+- `assets-src/body-la2-giant-briar-thrall/`, `-dire-wolf/`, `-barkskin-treant/`: the look and every sheet of keys as the tool gave them under `original/` with their sha256 in `takes.json`, the look's crop that was passed in under `passed-in/`, `cut.json`, the cut keys with their `edge/` and `flash/` frames, `part.json`, `marks.json`, `RECIPE.md`, and under `proof/` a sheet of every cut key beside the kept look.
+- NO CODE of land 2: no painter, no row of `keys.json` or `tops.json`, no test of the giants in the game. The game draws none of the three.
+- The dev page: `dev/prepare.py` (`cut_look()`; later takes of one sheet by `again`; the sentence of the pictures' standing is the ruling's), `dev/build.py` (a giant with no approved painting of its own is measured on its kept look and on the first kept sheet), `dev/keys-sheet.py`, `dev/keys-at-size.py` (new: first keys on a plain ground at a named scale), `dev/rows.py` (new: adds a row at the END of table Pictures of `ASSETS.md` for each kept sheet and changes no standing row).
+- `ASSETS.md`: 40 rows for land 2's kept sheets, each with the ruling's line; the three look rows stand as written before the ruling.
+- `tests/world/bodies/big/prepared.test.ts`: the look's crop; a kept look is no sheet of keys; the ruling's sentence in what is written from now, the withdrawn one allowed only where it was written before.
+
+### MEASURED
+
+- On e4740e92 (my worktree): tsc exit 0; `npx vitest run tests/world/bodies/big`: 9 files passed, 153 passed, 6 skipped (the committed-sheet checks of land 1's two new giants, which wait on Q1's pack); `node tools/marks.mjs`: PASS, 468 pictures read, 459 named by a row, 9 with none (takes not kept).
+- Keys: the Thrall 37 (13 takes made, 13 kept), the Wolf 42 (17 made, 17 kept), the Treant 37 (17 made, 13 kept: the slam's strike five times; take 1 painted the slab as two planks, takes 2 to 4 gave its last figure a second slab, take 5 kept at 8:47 AM MT). 116 keys. On every kept sheet: the figures asked, and no solid pixel on an edge of the canvas, so the Treant's shield is whole inside each.
+- THE FRINGE the lead saw at 300 percent on the first-keys sheet: it is not in the keys and not made by the sheet's script. The keys' clear pixels carry no colour and the resize bleeds none. It is the ivory line of each key's `edge/` frame (colour `edge_ivory_rgb` of `src/world/bodies/plan-lines.json`), which the game's painter lays over every key (`src/world/bodies/big/painter.ts` l.50 to 51). SEEN at high zoom on the game's own still of land 1's three giants: the Boar wears the same line; it reads stronger on the sheet's flat ground than on the painted floor.
+- THE WHOLE `npm test` on 0c0dfa1c7d0dfc1da6849c15524e41a74b84b43b (land 1's handed rev), main clone, started 8:29:30 AM MT, 1,761.56 s: exit 1; 880 of 884 files passed; 13,256 passed, 4 failed, 6 expected fail, 57 skipped, 12 todo. NOT ALONE: beside it ran land 2's takes, my python scripts, tsc and the quick list several times, two pushes. Three reds are time limits and each file is green alone in the main clone: `tests/sim/boss/m9.test.ts` (5,000 ms limit; the file 7,823 ms in the run, 4.15 s alone), `tests/sim/enemies/formation.share.test.ts` (36,000 ms limit; 58,338 ms in the run, 11.21 s alone), `tests/world/marks/lane-whole.test.ts` (5,000 ms limit; 10,868 ms in the run, 8.78 s alone). The fourth is RED ALONE and follows from my rev: `tests/world/sheets/held.test.ts`, 459 lines, every one a key or a frame of `body-la1-giant-gargoyle-hound` or `body-la1-giant-battering-rammer` that pack `la1` does not hold. Q1 alone commits the pack; it was handed the sha in my mail of about 9:03 AM MT. On e4740e92 the same test carries one line more: `public/assets/la2/pack.json is not there`.
+- A whole run on e4740e92 was started at 9:02 AM MT in the main clone; its line is in my next mail or the block above.
+
+### The regular Battering Rammer (asked 8:47 AM MT; answered, not begun)
+
+- NONE of its moves can be had from my giant's keys by script. The regular's approved painting is the second figure of EN2 (`game-plan/ENEMIES-rosters.md` l.90 to 96): a bare-fisted brute in a ram-plate helm. The giant (rosters l.38) bears a log and chains. A giant's key made small is the giant's painting.
+- The bodies' builder's format, read at origin agent/world-bodies 977a6dbb3d9523aab1e7bbe315b131df78482982 without a merge: 23 keys (move 4, idle 2, hit 2, arrival 3, windup 3, strike 3, recovery 3, death 3), each with its `edge-` and `flash-` frame. Seven sheets, seven takes at the least.
+- By the lead's own test it is not mine by default; it waits on the lead's word.
+
+### Stand-ins left in land 1, my side
+
+- Giant Boar Raider, Siege-Breaker Ogre, Ironclad Captain: keys, in pack `la1`, in main (MEASURED in main 5a9039bf's `public/assets/la1/pack.json`).
+- Giant Gargoyle Hound, Giant Battering Rammer: keys cut and coded on this branch, in no pack, so the scene's stand-in draws them until Q1 packs the two parts.
+- The five role bosses of `game-plan/boss-cards/LA1-borderland-keep.md`: in no order I hold; whose, UNKNOWN.
+
+### PICKS
+
+- As each folder's `RECIPE.md` under `## PICKS`: the size on `game-plan/BALANCE-feel.md` l.240 (the Wolf by its length, the Thrall and the Treant by their height); the scale of a giant's keys from its look's pose on the first kept sheet (`dev/build.py`); the Treant's counts on `game-plan/boss-cards/LA2-blackwood-weald.md` l.205 to 209.
+
+### NOT DONE
+
+- Land 2's code and a still of its giants drawn by the game.
+- Row O392 of `work/OWED.md` (the Ogre's entry on the upright phone): mine, not begun.
+- The layers the cards call "Painted apart"; the tops not tightened (the bar's place is not ruled); lands 3 and on (looks first, one take each, to the lead before any sheet).
+
 ## Dec 4, 2026, GIANTS LAND 1 WHOLE (the Giant Gargoyle Hound and the Giant Battering Rammer painted and built; the Captain's veteran ring by code; land 2's three looks; branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 8:29 AM MT of Dec 4 (1,797 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. The code of this rev is 8d94dc280df9e352552a23bd69847b182a24e349; this report is the commit after it and changes no other file. Every take named its model in the call: `gpt_image_2_6_flare`. Every picture here is a working picture: what Brandon has not seen is not approved. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
