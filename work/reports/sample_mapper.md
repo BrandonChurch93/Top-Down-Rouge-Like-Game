@@ -6,6 +6,59 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LANDRULES rev 25: the Hob Horse-Thief's hounds carry Fae Glamour (Dec 5, 2026, 1:38 AM MT; built and measured, not yet handed in)
+
+`src/data/MANIFEST.json` not moved by me. This entry stands on agent/land-rules-grace alone (the report's
+lineage); the rev is on agent/land-rules-hounds.
+
+THE ORDER (STATED). The lead, 12:32 AM MT: the Horse-Thief's hounds and the copy is my line in my file
+(`game-plan/boss-cards/LA7-gloaming-glade.md` l.199 against `carriesGlamour` refusing form 'helper'); the
+Queen's pair stays without a copy (`game-plan/ENEMIES-lords.md` l.558). The lead, 12:51 AM MT: "YOUR PICK
+YES: the Horse-Thief's hounds and the copy red first on a new branch from the main T45 lands on (I name it,
+about 2:30 to 3:00 AM MT), for the round after."
+
+THE SHAS (branch agent/land-rules-hounds, begun on the handed 16548ad2a646d59e5cbd0a26671cf13a73579d8f,
+which rides T45 and holds main f66c178ee9f7fc7c641195aee51167059aedc21a).
+- Red: 5f1bbd5841cd987dc3e714c74fd92ba23d16f2e0 (12:50 AM; the new test file, 7 of 15 red, tsc 0).
+- Mend: d90df17eee7ff503d544418198a738ed789f3508 (`src/sim/enemies/glamour.ts`; three expects of my own new
+  file set right after the red commit, said in the commit's message).
+- The real fight's test: 4f7022bcfc6a3c1cff536a67175817d1201261ac (tree
+  e5401295003db93699cf287fd754ddfda1be3845). MEASURED red against the red commit's glamour.ts ("expected []
+  to deeply equal [ 2, 3 ]"), green on the mend.
+- NOT YET HANDED IN: the main T45 lands on is not named as I write (origin/main is still f66c178e at
+  1:37 AM). When it is named I merge it in and hand in that one sha.
+
+WHAT IT HOLDS (two paths: `src/sim/enemies/glamour.ts`, `tests/sim/enemies/glamour.hounds.test.ts`).
+- `GLAMOUR_FIGHT_HOUNDS` names the fight's card and the hound's body by their names of the data.
+- A Gloam Hound born a helper of the enemies' module shows the regular's own copy while the Horse-Thief's
+  fight stands in `State.boss`: same mark, same offset, same step, same pop, same cap shared with every
+  other carrier, once per hound; it goes with the hound when the fight's helpers fade.
+- Nothing else moves: `carriesGlamour` is as it was (no expect of `glamour.test.ts` touched); a helper
+  outside that fight, a helper of another body, a helper in a lord's fight (the Queen's pair), a helper on
+  another land's level: no copy.
+- 16 tests, one clause each, the last in the real fight (the boss module and the enemies' together on the
+  land's own level).
+
+MEASURED.
+- Whole run ALONE (nothing beside it on my machine) on 4f7022bc, 12:54:32 AM to 1:37:06 AM MT: `npm test`
+  exit 0, 1,155 of 1,155 files, 18,542 tests (18,444 passed, 6 expected fail, 77 skipped, 15 todo, 0
+  failed; 2,514.08 s); `npm run build` exit 0. 2.4 G free before and after.
+- `npx tsc --noEmit`: 0 errors.
+- No stored ride (replays/, judged/) moved on main f66c178e: the whole run is green.
+- UNKNOWN until the merge: whether a ride new in T45 holds a Horse-Thief fight whose hounds now show
+  copies. If one is red after the merge I say so to the lead and do not mend it.
+
+PICKS (2, both in the two paths above).
+1. A Gloam Hound born a helper is the Horse-Thief's while the Horse-Thief's fight stands in `State.boss`
+   (the contract has no word on a helper for whose fight it was born; l.199 and l.271 GG7). To undo: read
+   such a word in `fightHound`.
+2. `FILE_LIMIT_MS`, 240,000 ms, the named limit of every test of the new file (the three rules of Dec 4,
+   1:22 AM: a test that rides the real loop).
+
+NOT DONE. "Its hounds' copies cannot be pinned" (l.196) is the boss side's (the Horse-Thief's own counter);
+a weapon's touch on the copy, as before. The seam's door and asking (rev 24) are the enemies builder's and
+the boss builder's, one round after T45.
+
 ## LANDRULES rev 24: R89, the four land-rule calls answered for the giants of LA7 and LA8 (Dec 5, 2026, 12:45 AM MT)
 
 `src/data/MANIFEST.json` not moved by me. This entry stands on agent/land-rules-grace alone (the report's
