@@ -1537,10 +1537,38 @@ function lowerCrest(state: State, ctx: Ctx, h: Hazard): void {
 }
 
 /**
+ * "at least one complete reachable route stays open through the full 2.00 s solid window" (ENEMIES-behaviours.md
+ * l.564; the lead's order of Dec 5, 2026, 5:45 AM MT: an elite's ridge "owes the same recheck" as the regulars'):
+ * the rider's way out (contract 3A5, RiderModule.wayOut), asked once at the tell's end with nothing more laid,
+ * after the overlap's recheck, and told once: 'begun' where the crest is raised, 'cancelled' where the ridge
+ * crumbles for it (RiderModule.tellWayOut: "Each start tells exactly one end, once").
+ * The ridge is asked of as it was warned, in its tell, on the tick its solid would begin: a reader of the way
+ * out takes a hazard of effect 'solid' in its tell as a solid from `liveAt` to `endAt`, and one that is live as
+ * nothing, the field's barrier standing for it (contract 3B). The module made the mark live before this hand's
+ * step and no barrier is raised yet, so its phase is put back for the asking and no longer, as the regulars'
+ * ridge asks (../ridges.ts, routeOpen).
+ * Nothing is asked and nothing told where no rider's module answers (a bed: the ridge rises as before the call
+ * was there, the contract's word for a hand that gets `undefined`) and where the field raises nothing (no crest
+ * can begin, so no start is told).
+ */
+function ridgeRouteOpen(state: State, ctx: Ctx, h: Hazard): boolean {
+  const rider = ctx.modules.rider;
+  if (rider.wayOut === undefined || ctx.modules.field.raise === undefined) return true;
+  const phase = h.phase;
+  h.phase = 'tell';
+  const open = rider.wayOut(state, ctx, []) !== null;
+  h.phase = phase;
+  rider.tellWayOut?.(state, open ? 'begun' : 'cancelled');
+  return open;
+}
+
+/**
  * The ridges of this hand, once a tick, before any body thinks.
- * The brackets whose tell is over: "At tell end recheck no rider or ground body overlaps ... If
+ * The brackets whose tell is over: "At tell end recheck no rider or ground body overlaps and at least one
+ * complete reachable route stays open through the full 2.00 s solid window. If
  * either fails, go straight to harmless crumble; do not delay or displace anything. Otherwise ... its exact
- * footprint is solid" (ENEMIES-behaviours.md l.564). The solid is the field's (CONTRACT 3, S1, `raise`): it
+ * footprint is solid" (ENEMIES-behaviours.md l.564). The overlap is rechecked first, then the route
+ * (`ridgeRouteOpen`), which is asked only of a ridge no body lies on. The solid is the field's (CONTRACT 3, S1, `raise`): it
  * stops the shots at its near edge ("Straight floor-level projectiles from either side ... terminate at the
  * near edge") and is taken off by the field at its `until`, the mark's `endAt`: the mark lies live under the
  * crest to that tick and the module's clock spends it there. A field that holds no `raise` raises nothing.
@@ -1570,6 +1598,7 @@ function packRidges(state: State, ctx: Ctx): void {
     const rider = state.rider.pos;
     const crest = solidGap(shape, rider.x, rider.y, ctx.data.number('rider_body_radius_L')) < 0
       || state.enemies.some((o) => !o.gone && (o.pose ?? 'ground') === 'ground' && solidGap(shape, o.pos.x, o.pos.y, o.radius) < 0)
+      || !ridgeRouteOpen(state, ctx, h)
       ? undefined
       : ctx.modules.field.raise?.(state, ctx, { shape, until: h.endAt, owner: 'enemies', ownerId: h.ownerId, stopsShots: true });
     if (crest === undefined) {
