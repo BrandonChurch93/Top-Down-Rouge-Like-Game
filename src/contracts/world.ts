@@ -57,7 +57,13 @@ export interface WorldFlags {
   readonly down: 256;
   /** A big hit, on a damage number. */
   readonly big: 512;
-  /** An elite going off at a boss's warning. */
+  /**
+   * An elite going off at a boss's warning. O1082 (the scene's builder's words of Dec 5, 2026, 6:06 AM MT,
+   * written as sent; lent by the lead, 6:15 AM MT): also on a body the rules took off the field through a
+   * gate (the beat `escape` of enemyBeat): the scene lists it on from where it stood, straight out, with
+   * `angle` the way it goes, `speed` its speed, and `t` the share of its way that is spent; the scene thins
+   * it by that share itself, a painter draws it whole.
+   */
   readonly leaving: 1024;
   /**
    * A named elite in veteran trim (kit/REQUESTS.md R46; game-plan/ENEMIES-elites.md l.24, "Starting on Level 6
@@ -129,7 +135,7 @@ export interface WorldItem {
    * food, horn, keg, phial. prop: standard, food. solid: its size class. ring, spark: the cause. burst: the
    * id of the data of the body that died (as enemy). ground: the code of the land the level lies in (`LA1`
    * to `LA8`), '' where no level stands behind it. health: the id of the data of the body it is the mark of
-   * (as enemy). rider, arena, chest, shot, trace, number: ''.
+   * (as enemy). rider, arena, arenaWall, chest, shot, trace, number: ''.
    * ring, the look `going` (kit/REQUESTS.md R36): the gold cue of an elite going off at a boss's warning, an
    * item of its own for as long as his body is listed with `leaving`, among the scene's own marks (over the
    * bodies, the knight, the shots and the weapons' shapes): `id` the elite's, `form` his form (elite,
@@ -140,7 +146,8 @@ export interface WorldItem {
   readonly look: string;
   /**
    * enemy: its form (regular, elite, namedElite, giant, boss, helper, event). burst: the form of the body
-   * that died. hazard and warning: the phase (tell, live). arena: warning, fight, dead. chest: its source
+   * that died. hazard and warning: the phase (tell, live). arena: warning, fight, dead; arenaWall: as the
+   * `arena` item of the same picture (see `gates`). chest: its source
    * (elite, boss, war). health: the form of the body it is the mark of. rider: a word of RiderItemForm, ''
    * on the knight's own item and `safetyRing` on the ring of his safety. Else '' or a damage class.
    */
@@ -303,6 +310,26 @@ export interface WorldItem {
    * shape capsule (`look`, `capsule.<class>`), `size2` and `angle` as above.
    * (A hazard's box is said by its two ends; a weapon's box, kind shape, by its middle and the middle of one
    * short side: see `shape`.)
+   * Two words more of the rules' list (src/sim/contract/types.ts, DANGER_MARK_KINDS; the lead's rulings of
+   * Dec 5, 2026, 4:45 and 5:11 AM MT; the scene's builder's words of 6:06 and 6:23 AM MT, written as sent):
+   * `patch`: a word the MAKER of a hazard writes (Hazard.mark.kind); the scene writes it on no hazard of its
+   * own choosing and reads no card to find one. The item is the printed disc's own and is drawn from the
+   * printed shape (Hazard.mark.shape, a circle; for a patch that is the shape that hurts unless its maker
+   * prints another): `x`, `y` its middle, `size` its radius; the kind `hazard` and the round danger look of
+   * the hazard's class where the hazard has no effect, the kind `warning` and the look `neutral` where it
+   * has one (a patch that slows); `form` the hazard's phase; `t` the share of the tell that is spent, 1 from
+   * the strike on; `liveAt`, `endAt` the rules' ticks; `cut`, `hole`, `maker` and `line` as on every mark.
+   * One item a hazard (and its line, where it is lined). A patch whose printed shape is no circle is listed
+   * as that shape is listed, with the word, and stands in no `cast` (below).
+   * `fuse` (the Great Barrel's Landing ring, ENEMIES-bosses.md l.409): ONE item a hazard, the ring's own,
+   * kind `hazard`: `x`, `y` the middle of the printed circle (where the barrel is set), `size` its radius,
+   * the look a round danger mark's of the hazard's class, `form` the hazard's phase, `mark` 'fuse', `liveAt`
+   * and `endAt` the rules' ticks, `cut` where the walls clip it, and `t` the share of the tell that is spent
+   * (0 at the tick the tell began, Hazard.tellAt, rising evenly to 1 at liveAt, 1 from the strike on). The
+   * scene places no fuse mark and counts none: the three on the rim are the painter's, the n-th of three
+   * burning down while `t` runs through its third (1/3 of the tell each: bombardier.barrel.tell_s over
+   * three), wherever on the rim the painter sets them. No second item; nothing of the barrel's own picture
+   * is in it.
    */
   readonly mark?: string | undefined;
   /**
@@ -458,6 +485,39 @@ export interface WorldItem {
    */
   readonly maker?: number | undefined;
   /**
+   * kinds hazard and warning (the lead's ruling of Dec 5, 2026, 4:45 AM MT; the scene's builder's words of
+   * 4:46 and 6:23 AM MT, written as sent): on a LIVE item with `mark` 'patch' whose hazard shares its
+   * Hazard.group with at least one other live patch: the printed discs {x, y, r} of every live patch of that
+   * group, in ascending hazard id; the SAME array on each of them and on the line of each, so a painter
+   * that keeps the array it last washed lays one wash for the cast; absent on a patch in its tell, on a
+   * patch alone in its group (or with no group), and on every other item. The array is the scene's own and
+   * may be used again by its next picture.
+   * The discs are the card's, not grown, the item's own among them; a disc out of the view is in the list.
+   * A painter reads the array and never keeps what is in it past its draw; the items of one cast are one
+   * wash mark at the view's gate.
+   */
+  readonly cast?: readonly { readonly x: number; readonly y: number; readonly r: number }[] | undefined;
+  /**
+   * kinds arena and arenaWall (the lead's ruling of Dec 5, 2026, 4:45 AM MT; the scene's builder's words of
+   * 4:46 and 6:06 AM MT; the floors' builder's line of 5:00 AM MT): the ring's gates as the rules hold them
+   * (BossFight.ring.gates, src/sim/contract/types.ts): each at the angle `dir` from the ring's centre,
+   * `open` true where it is unbarred; absent where the ring has none. The state's own array: read, never
+   * kept. The scene fills it with BossFight.ring.gates as the state holds it (no copy sorted or changed):
+   * on `arena` in the warning, locked and dead alike, and on `arenaWall` whenever that is listed; after the
+   * fight is dead and its ring is gone from the state, the array the scene last saw locked.
+   * THE KIND `arenaWall` (the lead's ruling of Dec 5, 2026, 4:59 AM MT, by the floors' builder's line; the
+   * one line of WorldKind is the scene's to write, lent by the lead at 6:15 AM MT): the ring's wall as a
+   * thing of its own layer, listed right after the item of the kind `arena`, only while the ring is locked
+   * or the fight is dead. It carries what the `arena` item of the same picture carries (its `id`, `x`, `y`,
+   * `size`, `form`, `t` and the bit `set`), and `gates`. `look` ''. The item of the kind `arena` is listed
+   * as before, in the warning too.
+   * PICK (game-plan/ENEMIES-bosses.md l.540 names the ring's gates and no item of a picture that carries
+   * them; the floors' builder's line asks them on the wall's item, the scene's first sentence had them on
+   * `arena`): one field, the same array on BOTH kinds, so a painter of either finds the gates. The
+   * scene's yes of 6:06 AM MT. To undo: leave it off one kind, the scene's fill alone.
+   */
+  readonly gates?: readonly { readonly dir: number; readonly open: boolean }[] | undefined;
+  /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
    * phases are further pictures inside an entry"). Absent: 1, the body's first picture. A regular: 2 on a
@@ -528,15 +588,29 @@ export interface WorldSink {
    * it); absent, the texture's own (`Texture.defaultAnchor`), and the middle where it has none.
    * `add`: true lays it added to what lies under it (a white flash, where a tint can only darken); absent
    * or false, laid over. A frame the register does not hold is not drawn.
+   * `cutFoot` (the lead's ruling of Dec 5, 2026, 9:15 AM MT, lent by name at 9:54 AM MT; the floors'
+   * builder's words of 9:59 AM MT, written as sent): the share of the whole frame's height that is NOT
+   * drawn, taken from the frame's own lower edge (its foot, in the frame's own space: before the mirror and
+   * before the turn, so a negative `sy` or a `rot` changes nothing of which rows go). What is left is drawn
+   * exactly where it lies when the frame is drawn whole: the anchor, `sx`, `sy`, the mirror, the turn, the
+   * tint and the alpha are the whole frame's; nothing is moved, scaled or stretched to fill the cut, and the
+   * cut's edge is a straight line across the frame. 0 or absent: the frame whole, as before this word. 1 or
+   * more: nothing is drawn. A painter says it; it reads no state by it.
+   * The sink holds it into 0 to 1. The sink of the draw reads it (the scene's, src/scenes/level/view.ts). A
+   * sink that measures or counts, or that hands a painter's call on, may leave it unread, and then the frame
+   * is drawn or counted WHOLE, as before: more is seen, never less, and a painter never takes that for a
+   * fault (a measuring sink's box may be larger than the paint, never smaller). To undo: the twelfth number
+   * off; every call that does not say it is as it was.
    */
-  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
+  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean, cutFoot?: number): void;
   /**
    * A frame's SHAPE in one colour, made at the draw (the scene's builder's ask of Dec 4, 2026, 6:50 PM MT,
    * built on its own sink for the flash of a struck body, the lead's order of 1:21 PM MT; the lead's ruling
    * of 6:52 PM MT: the scene's own name and form): the frame's own alpha in the colour `colour` (0xRRGGBB,
    * as `add` and `wash` name it) at the strength `alpha`, laid where and as `picture` lays the frame: the
    * same frame by its name in the register, the same place, size, mirror, turn and anchor, and `add` as
-   * there. The numbers are `picture`'s own in `picture`'s order; where `picture` takes a tint, this takes
+   * there. The numbers are `picture`'s own in `picture`'s order (its first eleven: `cutFoot` is not
+   * among them, a flash is laid whole); where `picture` takes a tint, this takes
    * the one colour every painted px of the frame is laid in, each at its own alpha times `alpha`. Nothing
    * of the frame's own colours is seen. No picture is made of it and none is kept. A frame the register
    * does not hold is not drawn.
