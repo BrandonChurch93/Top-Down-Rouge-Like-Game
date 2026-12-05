@@ -5,7 +5,8 @@ Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minute
 
 ## MARKS 22: the paint of a mark stops at a wall (`paintCut`), with its sheet (Dec 4, 2026, 6:40 to 7:35 PM MT)
 
-WHOLE RUN AND HAND-IN: see the lines "THE UNION" at the end of this entry.
+HANDED IN for T44: the sha of this report's commit, which differs from 04fca554d61552e755ed72675447d57d0d7001d8
+(the sha of the whole run) by this file alone. The lines "THE UNION" at the end of this entry hold the run.
 Nothing changes in the game until the scene fills `WorldItem.paintCut` (no item carries the word today): the
 painter with no word paints as before (MEASURED: the 24 files of tests/world/marks and standins.test.ts green).
 
@@ -70,6 +71,37 @@ painter with no word paints as before (MEASURED: the 24 files of tests/world/mar
   wallCut of today asked with the grown reach: a stand-in for what the scene will hand. (6) The cost in the
   game's frame. (7) ASK for the scene (one line for kit/REQUESTS.md, through the lead): hand few wedges, since
   each short wedge costs pieces (the 90-wedge stair: 1.37 ms a paint in node).
+- THE UNION. 9f27ee6ed: a merge of origin/main d45fe8dc6 (t42 landed; it holds the joined head 5e31edd5); the
+  two sheets were MADE AGAIN on it (its stored rides and common pack are new; the ride scanned again, the same
+  steps; every measured line the same). 553827ce2: a merge of origin/trial/t43 af162fd8 (the cut of round t43;
+  the lead's mail of 7:34 PM MT: "a hand-in is built on origin/trial/t43 and rides t44"). No conflict in either.
+  The sheets were NOT made a third time on the t43 union. Addendum 029 (2e2aa8ec, one commit over the cut) is
+  NOT in this sha.
+- THE FIRST WHOLE RUN, on 553827ce2, ALONE (nothing beside it on the machine), niced, 7:37 to 8:16 PM MT:
+  `npm test` exit 1: 1,127 files, 1,123 passed, 4 failed; 17,792 tests passed, 6 failed, 78 skipped, 15 todo,
+  6 expected fail; 2,297 s. `npm run build` exit 0. Three of the four red files are of the lead's list of the
+  bare cut (below). THE FOURTH WAS MINE: tests/world/floors/walls.test.ts, "no code of src/ names the wall's
+  painter but its own file and the solids' painter": the floors' guard takes any file of src/ that imports a
+  `./walls` for a reader of the floors' walls.ts, and my new src/world/marks/walls.ts was imported so by
+  paint.ts. CURED on my side: the file is named `wall-cut.ts` (04fca554d: the name, the import's path and the
+  comments that name the file; no other line of code).
+- THE WHOLE RUN OF THE HAND-IN, on 04fca554d, ALONE, niced, 8:18 to 8:57 PM MT, MEASURED: `npm test` exit 1
+  (plan-values --check and tsc --noEmit passed, vitest red): 1,127 files, 1,124 passed, 3 failed, 0 skipped
+  files named; 17,793 tests passed, 5 failed, 78 skipped, 15 todo, 6 expected fail; 2,263 s. `npm run build`
+  exit 0. THE THREE RED FILES, each of the lead's list of the bare cut (7:34 PM MT) and each for the cause named
+  there, read from the run's own words:
+  - tests/ui/words-made.test.ts (3 tests): the three rides of replays/ carry the old data set (e4a6165a4453
+    against the tree's 51ca9190b72e).
+  - tests/world/sheets/held.test.ts and passed.test.ts (1 test each): "the source
+    assets-src/mount-destrier/part.json has changed since the pack; run npm run art" and 148 lines like it: the
+    packs are not made anew on the cut.
+  THE DISK (the lead's mail of 8:57 PM MT): this run crossed 8:42 to 8:43:40 PM MT. It ended with the expected
+  reds alone, its log holds no "No space left" and no ENOSPC, and the build after it ended 0: it stands.
+  The lead's list names more (the stored-rides test, the replay proofs, the picture-memory tests): none of
+  those was red in this run. Why not: NOT LOOKED INTO.
+  Beside the run, before it, on 04fca554d: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/marks
+  tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`: 25 files, 967 passed, 0 failed.
+- Takes: 0 made, 0 kept (code). Start 2:32 AM MT, Dec 3; 2,485 working minutes at 8:58 PM MT, Dec 4.
 
 ## THE CURE'S ONE SHEET: the pale line less its maker, on the outline's bodies (Dec 4, 2026, 5:45 to 6:35 PM MT)
 
