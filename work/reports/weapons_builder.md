@@ -2,6 +2,56 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## R114 on the real loop: the Steel pulse's capsule ends where the body's owner puts it by the push (Dec 5, 2026)
+
+Written at 01:54 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED (MEASURED: `git diff --name-only origin/main HEAD` names five files of src/sim/weapons and tests/sim/weapons and this report). The order: the lead's mail of 12:41 AM MT, "NEXT: R114, the capsules end on the real loop".
+
+### The sha
+
+- CODE, MEASURED: e557b2ebcc46fdff0557b31a25d87bfa8501c451 = the hand-in 7f81d802 (taken for T45) + two commits. It holds main f66c178ee9f7fc7c641195aee51167059aedc21a by ancestry (no merge commit; `git fetch` at 01:54 MT: main unmoved). The commit that carries this report is the one over it and moves this file alone.
+  - 79bd458fd: RED FIRST. tests/sim/weapons/steel_pulse_loop.test.ts (new, 5 tests); mutation.ts exports the capsule's name (`pulsedName`), no rule moved.
+  - e557b2ebc: the mend. frame.ts `pushEnd`; mutation.ts `showPulsed` lists the capsule to that place; 7 tests of the clauses in tests/sim/weapons/mutation.test.ts (58 before, 65 now).
+
+### What was asked, and what the real loop showed
+
+- The capsule of R114 ends at "the body's place after its push". As built it ended at the body's place plus the push that stood on it; the body's owner clips that push in its next move (BALANCE-build.md l.112, "then clip displacement along the line away from the source against terrain or arena edges"; src/sim/enemies/clip.ts, STATED), and the weapons did not read the clip (the PICK of the section of Dec 4 said so).
+- THE RIDE: the real loop with every real module, the level the first on which a Burrower is met (LA2.5 by the data), seed the bed's first, the knight carrying the Steel line's weapon alone at the cap of the ranks, evolved (the line at stage 3), steered by the bed's rider, his health made whole on every step. Every pulse is let out by a real hit.
+- THE PROBE: each pushed body is watched for the one tick after the pulse; the place its owner writes while the push still waits on it is its place after the push. A twin ride without the probe lists the same capsules and ends in the same state hash (a test of the file).
+- MEASURED on the red commit 79bd458fd (`npx vitest run tests/sim/weapons/steel_pulse_loop.test.ts`): 1 red of 5. The ride: 37 pulses, 68 capsules, 68 bodies took the push in their next move; the owner moved 61 whole and stopped 7 short (4 of them not moved at all). On those 7 the capsule ended past the body's place, by 0.08 L to 0.75 L (two Burrowers, an elite Pack Flanker in its recovery, a Heavy Shieldbearer, two Skirmishers, a Splitter). On the 61 the end equalled the place exactly.
+- WHY THE 7 (MEASURED in a scratch that is not kept: the enemies' own clipShare over the field's solids, asked on the pulse's tick, gave the share the owner applied, on each of them): a solid of the field on the body's way. No fault of the enemies' code was found.
+
+### The mend
+
+- frame.ts `pushEnd(f, e)`: the body's place plus what the clip leaves of the push that stands on it: the least of what a solid on its way leaves and what the wall of a locked ring leaves. Read with the contract's tools (firstHit, solidsOf, fliersSolids, state.boss.ring); it moves nothing, the push is still the owner's to apply.
+- MEASURED on e557b2ebc: the file 5 of 5, "capsules whose end is not the body's place 0" of 68, to the last bit (the test asks equality, not nearness).
+- The clauses, 7 tests in mutation.test.ts, each with its teeth MEASURED by a rule turned off in a scratch of frame.ts and taken back (`cmp` equal): no solid stops: 3 red of 65 (a solid on the way; a body in a solid pushed into it; a body in the air at a wall); no ring: 1 red (the wall of a locked ring); a solid the body leaves still stops: 1 red; the air not read: 1 red (a body in the air at a pillar); an unlocked ring stops: 1 red.
+
+### PICKs (each marked in the code with the plan's file and line and how to undo)
+
+- PICK 1, frame.ts `pushEnd` (BALANCE-build.md l.112 names the clip; the contract has no door that tells its outcome, and it is frozen): the weapons read the clip as the enemies' clip.ts applies it, place for place, with its two picks (the body stops where its circle first meets a solid and does not slide, and a solid it touches and leaves does not stop it; a body outside a locked ring's wall may be pushed inward only). Kept equal to the owner's move by steel_pulse_loop.test.ts on the real loop. To undo: the unclipped place.
+- PICK 2, frame.ts `pushEnd` (the contract shows a body in the air by Enemy.pose and by no other word): a body whose pose is 'air' is stopped by the solids that stop a flier, every other body by all. TWO THINGS THE OWNER KNOWS AND THE WEAPONS DO NOT: a flier that has landed (its owner still clips it as a flier), and the escaping Plunderer at its gate. On those the capsule may end short of the body's place. Not met on the ride (NOT MEASURED).
+- PICK 3, mutation.ts `showPulsed` (the order's "A body the rule does not push gets none" names the rule, not the clip): a body the pulse pushed and the clip leaves nothing of keeps its capsule, to its own place. To undo: no capsule where the end is the body's place.
+
+### MEASURED: the whole run, alone
+
+- `npm test` then `npm run build` on e557b2ebc, nothing beside them on my machine from start to end: started 01:14:19 MT, tests ended 01:53:41, build ended 01:53:55.
+  - plan-values equal; tsc 0; vitest 1,153 files passed of 1,153; 18,387 tests passed, 6 expected fail, 78 skipped, 15 todo (18,486); 2,354.2 s; test exit 0. steel_pulse_loop.test.ts in it: 5 of 5, 177.5 s (its limit is its own 480,000 ms a test: the first test rides the level twice, whole).
+  - build exit 0.
+- Free space of the disk at the hand-in: 6.4G.
+- No ride (bots, play proof) was run.
+
+### What may move outside my folder
+
+- state.shapes is hashed while it holds a shape (STATED: src/sim/contract/hash.ts l.153). So the state's hash differs from before on a tick on which a pulse's capsule is clipped, and on no other tick; no rule reads the list, no event and no draw moved. A stored ride moves only if a hash of it was taken on such a tick. No test of the tree went red by it (MEASURED: the whole run above).
+- The effects' painter (src/world/effects/mutations.ts, not mine) reads the capsule as before; its far end now lies at the body's real place where a solid or a ring stops it (STATED, not looked at on a screen).
+
+### NOT DONE
+
+- The body's own step of the tick after the pulse is not in the capsule's end (by the order: the place after its push). On the ride the body's place at the end of that tick lay a median of 0.04 L from the end (MEASURED in the scratch, before the mend, over the bodies moved whole).
+- A locked ring and a flier were not met on the ride: the ring's wall and the air are kept by the made cases of mutation.test.ts alone.
+- A landed flier and the Plunderer at its gate: PICK 2 above.
+- `isBig` on a thing: the lead's open point, unchanged.
+
 ## The Holy flash's Smite shown on its body (a mend, red first); three picks marked where they stand; my word on the helper's findings 2, 3, 5, 6, 8 (Dec 5, 2026)
 
 Written at 00:40 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED (MEASURED: `git diff --name-only origin/main HEAD` names four files: src/sim/weapons/frame.ts, src/sim/weapons/mutation.ts, tests/sim/weapons/mutation.test.ts, tests/sim/weapons/push_share.test.ts).
