@@ -5,7 +5,7 @@
 // It writes nothing, draws no random number and tells no event; every number is the plan's, read by name.
 //
 // THE LINE, word by word, and where each word stands below:
-//  - "reachable space at the rider's actual speed after any crowd yield or Briar Snags slow": strideAt.
+//  - "reachable space at the rider's actual speed after any crowd yield or Briar Snags slow": paceAt.
 //  - "Add `ClearancePad` to the rider's body circle against solids and to the rider's hurt circle against
 //    damage": rides, stays.
 //  - "Do not rely on hit safety to approve a new warning": nothing here reads his safety or his grace.
@@ -18,7 +18,7 @@
 //  - "A standstill answer counts if it remains safe and has that same open space to move out": the first
 //    lines of wayOut.
 //  - "a slow patch ... counts as a solid for these widths ... riding through a patch stays legal and slowed":
-//    diskAt (the widths), strideAt (the slow); a patch stops no travel.
+//    diskAt (the widths), paceAt (the slow); a patch stops no travel.
 //  - a solid to be (a hazard of effect 'solid' in its tell, the Sand Ridges, l.561, l.562; not of the line):
 //    gather (solidToBe), diskAt (the widths), rides and stays (the swept travel, from the tick it stands).
 //  - a barrier alone (l.564, the Sand Ridge's strike, "at least one complete reachable route stays open
@@ -35,7 +35,7 @@
 //    Dec 4, 2026, 1:41 AM MT: the way out TESTS the hole, "an attack denied where the plan leaves a way is
 //    a fault"; not of the line): the strip is a way. Every place asked of a shape is asked by the
 //    contract's one rule (touchesHoled), as a touch (stays, rides: geometry.ts, shapeTouchesRider) and as
-//    a length (diskAt, diskCounts, strideAt: geometry.ts, shapeGap and shapeAway); the least ride out of a
+//    a length (diskAt, diskCounts, paceAt: geometry.ts, shapeGap and shapeAway); the least ride out of a
 //    shape is the lesser of the ride out of the whole and the ride into the hole (rideClear). Only what a
 //    shape IS is read with the hole filled (wholeOf): a circle about it, its thickest, its centre.
 import { clipCentre, clipCuts, clipWalls, firstHit, placeFree, pushOut, solidCircle, solidGap, solidsOf, stepSeconds, wholeOf } from '../contract/index';
@@ -356,35 +356,61 @@ function hurtsIn(s: Laid, a: Tick, b: Tick): boolean {
   return s.from <= b && s.to > a + 1;
 }
 
+/** How far he rides in one tick from a place, in L: `free` with no Heavy or Elite in his way, `held` riding into one. */
+interface Pace { free: number; held: number }
+
 /**
  * How far he rides in one tick from a place, in L: "the rider's actual speed after any crowd yield or Briar
  * Snags slow" (l.39). His mount's speed (state.build.derived.mountSpeed), times the share the bodies about
  * the place leave him (BALANCE-feel.md l.249, l.250; stand.ts, the one reading his own step takes), times
  * the least share of the slow patches his pivot is in at that tick (ENEMIES-behaviours.md l.542; words.ts).
+ * A Heavy or an Elite his circle overlaps slows him as it slows his own step (index.ts, throughBodies;
+ * BALANCE-feel.md l.250: "pushing directly against one slides the knight smoothly around its circular flank
+ * at `rider_heavy_block_mult`"): on a bearing that rides into it, and on no other; from its very centre
+ * no bearing rides into it. `flanks` is filled with the line from the place to each such body, x and y by
+ * turns, for the caller to hold each bearing against (ridesInto).
  * PICK (l.39 names the crowd's yield and gives no rule for where the crowd will be): the bodies are counted
- * where they stand at the asking, at each place the probe rides from; a Heavy or an Elite his circle
- * overlaps slows him whichever way he rides (his own step slows him only riding into it; the probe takes
- * the slower). To undo: count the bodies at his own place alone, in strideAt.
+ * where they stand at the asking, at each place the probe rides from. To undo: count the bodies at his own
+ * place alone, here.
+ * PICK (BALANCE-feel.md l.250 gives the slide's speed, not the probe's path through it): a bearing that
+ * rides into a Heavy or an Elite is ridden straight on at the slide's speed, not turned along the flank
+ * (his own step turns it). To undo: turn the stride along the tangent in the probe's loop, as throughBodies
+ * does.
  */
-function strideAt(ctx: Ctx, g: Ground, x: number, y: number, tick: Tick): number {
+function paceAt(ctx: Ctx, g: Ground, x: number, y: number, tick: Tick, flanks: number[], out: Pace): void {
   let small = 0;
-  let heavy = false;
+  flanks.length = 0;
   for (const b of g.bodies) {
     const dx = b.x - x;
     const dy = b.y - y;
     const reach = g.body + b.r;
     if (dx * dx + dy * dy > reach * reach) continue;
     if (b.small) small += 1;
-    else heavy = true;
+    else flanks.push(dx, dy);
   }
-  let share = small > 0 || heavy ? bodiesShare(ctx, small, heavy) : 1;
   let slow = 1;
   for (const p of g.patches) {
     if (p.share >= slow || p.from > tick || p.to <= tick) continue;
     if (!(shapeGap(p.shape, x, y) > HAIR)) slow = p.share;
   }
-  share *= slow;
-  return g.pace * share;
+  let free = small > 0 ? bodiesShare(ctx, small, false) : 1;
+  free *= slow;
+  out.free = g.pace * free;
+  if (flanks.length === 0) {
+    out.held = out.free;
+    return;
+  }
+  let held = bodiesShare(ctx, small, true);
+  held *= slow;
+  out.held = g.pace * held;
+}
+
+/** True where a bearing rides into one of the bodies of `flanks` (paceAt): toward it, as his own step reads it (index.ts, throughBodies: "riding away from it, or along it" is not slowed). */
+function ridesInto(way: Vec, flanks: readonly number[]): boolean {
+  for (let i = 0; i + 1 < flanks.length; i += 1 + 1) {
+    if (way.x * flanks[i]! + way.y * flanks[i + 1]! > 0) return true;
+  }
+  return false;
 }
 
 /** True where his body with its pad stands inside the map's walls and the ring's wall; with `keep`, a circle of his of that radius. */
@@ -617,7 +643,7 @@ function diskAt(g: Ground, px: number, py: number, tick: Tick): Vec | null {
  * delay the later attack, or cancel it before showing any mark or wind-up"), whatever a cap would allow.
  *
  * The free points. From his pivot, in steps of `route_probe_step_s`, each point is followed along each of
- * the `route_probe_directions` bearings and by stopping, at his actual speed there (strideAt). A travel is
+ * the `route_probe_directions` bearings and by stopping, at his actual speed there (paceAt). A travel is
  * free by `rides`; a stop by `stays`. A point that a shape comes to hurt is followed no more.
  * PICK (l.39, "Follow free points reachable from the rider across those steps", gives no rule for two
  * points that come to the same ground by two ways): the ground is read in squares one bare step of his
@@ -746,6 +772,8 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
   const ox = g.at.x;
   const oy = g.at.y;
   let front: number[] = [0];
+  const flanks: number[] = [];
+  const pace: Pace = { free: 0, held: 0 };
 
   for (let k = 0; ; k++) {
     const a = now + k * stepTicks;
@@ -756,10 +784,11 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
       if (!stands[i]) continue;
       const px = xs[i]!;
       const py = ys[i]!;
-      const stride = strideAt(ctx, g, px, py, a) * stepTicks;
-      if (!(stride > 0)) continue;
+      paceAt(ctx, g, px, py, a, flanks, pace);
       const mine = xs.length;
       for (const way of compass) {
+        const stride = (ridesInto(way, flanks) ? pace.held : pace.free) * stepTicks;
+        if (!(stride > 0)) continue;
         const qx = px + way.x * stride;
         const qy = py + way.y * stride;
         const ix = Math.floor((qx - ox) / cell + half) + middle;
