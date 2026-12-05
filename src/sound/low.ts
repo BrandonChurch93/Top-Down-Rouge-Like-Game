@@ -32,18 +32,30 @@ export const ELITE_FALL_CUES: readonly string[] = /* @__PURE__ */ (() => Object.
 /** The cues whose lines of an elite's fall a signal fits, each once, in the data's order. */
 export const eliteFallCuesFitting: (signal: Signal) => string[] = /* @__PURE__ */ readerOf(eliteFallLines, 'The lines of the falls of the elite forms');
 
+/** True of a signal that says its moment is an elite's: the fall of a body of that form. */
+const ofAnElite = (signal: Signal): boolean => signal.trigger === FALL_OF_A_FORM && signal.key === ELITE;
+
 /**
- * The cues the signals of one moment ask for at the rate, each once: those of an elite's move (the data's
- * lines), and, where the moment holds the fall of an elite, those of the data's lines of such a fall.
+ * The cues the signals of one moment ask for at the rate, each once, by two readers of lines: `moves`, the
+ * lines of an elite's move, asked of every signal; `falls`, the lines of an elite's fall, asked only where the
+ * moment is an elite's. `lowOf` hands it the data's lines; a test hands it lines of its own.
  */
-export function lowOf(signals: readonly Signal[]): string[] {
+export function lowWith(signals: readonly Signal[], moves: (signal: Signal) => string[], falls: (signal: Signal) => string[]): string[] {
   const low: string[] = [];
   const add = (cue: string): void => {
     if (!low.includes(cue)) low.push(cue);
   };
-  for (const signal of signals) for (const cue of eliteCuesFitting(signal)) add(cue);
-  if (signals.some((signal) => signal.trigger === FALL_OF_A_FORM && signal.key === ELITE)) {
-    for (const signal of signals) for (const cue of eliteFallCuesFitting(signal)) add(cue);
+  for (const signal of signals) for (const cue of moves(signal)) add(cue);
+  if (signals.some(ofAnElite)) {
+    for (const signal of signals) for (const cue of falls(signal)) add(cue);
   }
   return low;
+}
+
+/**
+ * The cues the signals of one moment ask for at the rate, each once: those of an elite's move (the data's
+ * lines), and, where the moment is an elite's, those of the data's lines of such a fall.
+ */
+export function lowOf(signals: readonly Signal[]): string[] {
+  return lowWith(signals, eliteCuesFitting, eliteFallCuesFitting);
 }

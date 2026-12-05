@@ -14,9 +14,11 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { eliteMoveDeathLines, eliteMoveSoundLines, soundCues, views } from '../../src/data/index';
 import type { EliteMoveCard } from '../../src/data/index';
-import type { EnemyForm, SimEvent } from '../../src/sim/index';
-import { CUE_IDS, ELITE_FALL_CUES, ELITE_RATE, KEY_JOIN, SoundCounter, SoundEngine, SoundSession, cuesOf, eliteFallCuesFitting, eliteFallLines, eliteLines, isLoop, movesOf, pairing } from '../../src/sound/index';
-import type { ContextLike, GainLike, Signal, SourceLike } from '../../src/sound/index';
+import { ENEMY_BEATS } from '../../src/sim/index';
+import type { EnemyBeat, EnemyForm, SimEvent } from '../../src/sim/index';
+import { CUE_IDS, ELITE_FALL_CUES, ELITE_RATE, KEY_JOIN, SoundCounter, SoundEngine, SoundSession, cuesOf, eliteCuesFitting, eliteFallCuesFitting, eliteFallLines, eliteLines, isLoop, lowOf, lowWith, movesOf, newMemory, pairing, signalsOf } from '../../src/sound/index';
+import type { ContextLike, GainLike, Pair, Signal, SourceLike, TriggerName } from '../../src/sound/index';
+import { readerOf } from '../../src/sound/match';
 import { ROOT } from './gen/pairing-gen';
 import { SOUND_TEST_LIMIT_MS } from './limits';
 import { start } from './ride';
@@ -71,6 +73,18 @@ const TICK = 0;
 const BODY_NO = 1;
 const comes = (body: string, form: EnemyForm): SimEvent => ({ type: 'enemySpawned', id: BODY_NO, body, form, pos: AT, tick: TICK }) as SimEvent;
 const falls = (body: string, form: EnemyForm): SimEvent => ({ type: 'enemyKilled', id: BODY_NO, body, form, weapon: null, credit: true, pos: AT, tick: TICK }) as SimEvent;
+const says = (body: string, beat: EnemyBeat): SimEvent => ({ type: 'enemyBeat', id: BODY_NO, body, beat }) as SimEvent;
+
+/** The two places the data may hang the sound of a fall on: the fall itself, or a beat the body says as it falls. */
+const FALL: TriggerName = 'enemyKilled.body';
+const BEAT: TriggerName = 'enemyBeat';
+/** The form whose moves are the elite cards', and every other form of the contract. */
+const ELITE: EnemyForm = 'elite';
+const OTHER_FORMS = (['regular', 'namedElite', 'giant', 'boss', 'helper', 'event', 'child', 'part'] satisfies EnemyForm[]);
+/** The body a line of a fall names: the first part of its key. */
+const bodyOf = (pair: Pair): string => pair.key.split(KEY_JOIN)[0]!;
+/** The event of the rules a line of a fall asks for, of a body of the test: its fall, or the beat its key names. */
+const askedBy = (pair: Pair, form: EnemyForm): SimEvent => (pair.trigger === BEAT ? says(bodyOf(pair), pair.key.split(KEY_JOIN)[1] as EnemyBeat) : falls(bodyOf(pair), form));
 
 describe('the elite form of a regular\'s move: the regular\'s sound at the plan\'s rate', () => {
   it('reads the rate from the data, and the data from the plan\'s line', () => {
@@ -172,24 +186,26 @@ describe('the elite form of a regular\'s move: the regular\'s sound at the plan\
     const named = CUE_IDS.filter((cue) => atFall.some((card) => String(soundCues[cue as keyof typeof soundCues]?.['name']).startsWith(`${card.regularAttack} `)));
     expect(named.length).toBeGreaterThan(0);
     expect([...ELITE_FALL_CUES]).toEqual(named);
-    const ELITE: EnemyForm = 'elite';
-    const others = (['regular', 'namedElite', 'giant', 'boss', 'helper', 'event', 'child', 'part'] satisfies EnemyForm[]);
     let fallen = 0;
     for (const cue of named) {
       for (const pair of pairing[cue]!) {
-        expect(pair.trigger, cue).toBe('enemyKilled.body');
+        // The data hangs the sound on the fall or on a beat the body says as it falls: the event is read from the line.
+        expect([FALL, BEAT], `${cue} ${pair.key}`).toContain(pair.trigger);
+        const body = bodyOf(pair);
         const counter = new SoundCounter(start);
-        counter.event(comes(pair.key, ELITE));
-        const moves = counter.eventMoves(falls(pair.key, ELITE));
+        counter.event(comes(body, ELITE));
+        const moves = counter.eventMoves(askedBy(pair, ELITE));
         expect(moves.fire, `${cue} ${pair.key}`).toContain(cue);
         expect(moves.low, `${cue} ${pair.key}`).toEqual([cue]);
-        expect(moves.fire.length, `${pair.key}: the body's own fall sounds beside it`).toBeGreaterThan(moves.low.length);
+        if (pair.trigger === FALL) expect(moves.fire.length, `${pair.key}: the body's own fall sounds beside it`).toBeGreaterThan(moves.low.length);
+        // A beat is said before the fall: the fall after it asks for nothing at the rate.
+        else expect(counter.eventMoves(falls(body, ELITE)).low, `${pair.key}: the fall after the beat`).toEqual([]);
         expect(counter.lowered(), pair.key).toEqual({ [cue]: 1 });
         fallen++;
-        for (const form of others) {
+        for (const form of OTHER_FORMS) {
           const plain = new SoundCounter(start);
-          plain.event(comes(pair.key, form));
-          const as = plain.eventMoves(falls(pair.key, form));
+          plain.event(comes(body, form));
+          const as = plain.eventMoves(askedBy(pair, form));
           expect(as.fire, `${cue} ${pair.key} ${form}`).toContain(cue);
           expect(as.low, `${cue} ${pair.key} ${form}`).toEqual([]);
           expect(plain.lowered()).toEqual({});
@@ -197,6 +213,71 @@ describe('the elite form of a regular\'s move: the regular\'s sound at the plan\
       }
     }
     expect(fallen).toBeGreaterThan(0);
+  });
+
+  it('a beat of a body carries the form the sound saw it come in; the beat of a body it never saw, and every other signal, carries none', () => {
+    const body = bodyOf(eliteFallLines[ELITE_FALL_CUES[0]!]![0]!);
+    expect(ENEMY_BEATS.length).toBeGreaterThan(0);
+    for (const form of [ELITE, ...OTHER_FORMS]) {
+      for (const beat of ENEMY_BEATS) {
+        const memory = newMemory(start);
+        for (const signal of signalsOf(comes(body, form), memory)) expect('form' in signal, `${signal.trigger}`).toBe(false);
+        const said = signalsOf(says(body, beat), memory);
+        const beats = said.filter((signal) => signal.trigger === BEAT);
+        expect(beats.map((signal) => signal.key), `${form} ${beat}`).toEqual([[body, beat].join(KEY_JOIN)]);
+        expect(beats[0]!.form, `${form} ${beat}`).toBe(form);
+        expect(said.filter((signal) => signal.trigger !== BEAT && 'form' in signal)).toEqual([]);
+        for (const signal of signalsOf(falls(body, form), memory)) expect('form' in signal, `${signal.trigger}`).toBe(false);
+        // The body is gone: a beat under its number is a body's the sound does not know.
+        for (const signal of signalsOf(says(body, beat), memory)) expect('form' in signal, `${beat} after the fall`).toBe(false);
+      }
+    }
+    const unseen = signalsOf(says(body, ENEMY_BEATS[0]!), newMemory(start));
+    expect(unseen.length).toBeGreaterThan(0);
+    for (const signal of unseen) expect('form' in signal).toBe(false);
+  });
+
+  it('where the data hangs a fall\'s sound on the body\'s split, an elite\'s split goes at the rate, and its fall, another body\'s split and another beat do not (the ruling of the split)', () => {
+    // The lead's mail of Dec 5, 2026, 7:03 AM MT: "E076 and E077 hang on enemyBeat body|split in the datas
+    // table". The rules say the split and then the fall, two events of one tick (src/sim/enemies/splitter.ts,
+    // `died`; src/sim/enemies/index.ts, `dies`): the split's moment holds no fall, so the form is read at the beat.
+    const SPLIT: EnemyBeat = 'split';
+    expect(ENEMY_BEATS).toContain(SPLIT);
+    /** The data's lines of the falls as that move leaves them, made here: each line on the split of its body. */
+    const moved: Record<string, Pair[]> = Object.fromEntries(Object.entries(eliteFallLines).map(([cue, pairs]) => [cue, pairs.map((pair): Pair => ({ trigger: BEAT, key: [bodyOf(pair), SPLIT].join(KEY_JOIN) }))]));
+    const fitting = readerOf(moved, 'The lines of the falls, moved to the split');
+    const low = (signals: readonly Signal[]) => lowWith(signals, eliteCuesFitting, fitting);
+    let split = 0;
+    for (const [cue, pairs] of Object.entries(moved)) {
+      for (const pair of pairs) {
+        const body = bodyOf(pair);
+        for (const form of [ELITE, ...OTHER_FORMS]) {
+          const memory = newMemory(start);
+          expect(low(signalsOf(comes(body, form), memory)), `${body} ${form} comes`).toEqual([]);
+          expect(low(signalsOf(says(body, SPLIT), memory)), `${cue} ${body} ${form} splits`).toEqual(form === ELITE ? [cue] : []);
+          expect(low(signalsOf(falls(body, form), memory)), `${cue} ${body} ${form} falls after its split`).toEqual([]);
+          split++;
+        }
+        for (const beat of ENEMY_BEATS.filter((one) => one !== SPLIT)) {
+          const memory = newMemory(start);
+          signalsOf(comes(body, ELITE), memory);
+          expect(low(signalsOf(says(body, beat), memory)), `${body} ${beat}`).toEqual([]);
+        }
+        // An elite the sound never saw come: its split is no elite's to the sound.
+        expect(low(signalsOf(says(body, SPLIT), newMemory(start))), `${body} unseen`).toEqual([]);
+      }
+    }
+    expect(split).toBeGreaterThan(0);
+    // The data's own lines, as they stand today, through the same door: lowOf is lowWith with them.
+    for (const pairs of Object.values(eliteFallLines)) {
+      for (const pair of pairs) {
+        const memory = newMemory(start);
+        signalsOf(comes(bodyOf(pair), ELITE), memory);
+        const signals = signalsOf(askedBy(pair, ELITE), memory);
+        expect(lowOf(signals)).toEqual(lowWith(signals, eliteCuesFitting, eliteFallCuesFitting));
+        expect(lowOf(signals).length, pair.key).toBeGreaterThan(0);
+      }
+    }
   });
 
   it('the engine starts a low cue\'s voice at the rate and every other voice at its own', () => {
