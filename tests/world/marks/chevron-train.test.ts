@@ -44,9 +44,14 @@ const w = widths(n, POINT_L, true, 0);
 const o = n.outsetL;
 const h = w.pale / 2;
 const CLEAR = w.dark + w.pale + w.surround + h;
-const TRAIN = (CHEVRON as { train?: string }).train ?? 'no word of the train is named';
-const STEP_OF = (CHEVRON as { stepOf?: number }).stepOf ?? NaN;
-const MOST = (CHEVRON as { trainMost?: number }).trainMost ?? NaN;
+// RESTATED with the second child (the two looks behind one lever, chevron-look.test.ts; Dec 5, 2026, 2:36 PM
+// MT): this file's law is the OPEN look's, so its items ask the open look by its name, whatever the lever
+// (CHEVRON.filled) says. Before, they carried the plain words, which wear the open look while the lever
+// stands at open: the same paint, part for part (held in chevron-look.test.ts).
+const TRAIN = `${CHEVRON.train}.${CHEVRON.asOpen}`;
+const TWO = `${CHEVRON.word}.${CHEVRON.asOpen}`;
+const STEP_OF: number = CHEVRON.stepOf;
+const MOST: number = CHEVRON.trainMost;
 
 // The first child's law (chevrons.test.ts), by the painter's named numbers.
 const armOf = (r: Rect): number => Math.min(CHEVRON.armL, r.w + o - Math.max(CHEVRON.clearL, CLEAR));
@@ -71,9 +76,9 @@ const pale = (parts: readonly Part[]): Part[] => parts.filter((p) => p.colour ==
 
 describe('the chevrons\' train on a crossing: the lead two, and the two again at every step behind them', () => {
   it('the train has a word of its own and a named step, a share of the painted breadth; and a named most', () => {
-    expect(typeof (CHEVRON as { train?: string }).train).toBe('string');
-    expect(TRAIN).not.toBe(CHEVRON.word);
-    expect(TRAIN.length).toBeGreaterThan(0);
+    expect(typeof CHEVRON.train).toBe('string');
+    expect(CHEVRON.train).not.toBe(CHEVRON.word);
+    expect(CHEVRON.train.length).toBeGreaterThan(0);
     expect(STEP_OF).toBeGreaterThanOrEqual(STEP_LEAST);
     expect(STEP_OF).toBeLessThanOrEqual(STEP_MOST);
     expect(Number.isInteger(MOST) && MOST >= 2).toBe(true);
@@ -83,7 +88,7 @@ describe('the chevrons\' train on a crossing: the lead two, and the two again at
     it(`${name}: the lead two are the lane's own two, part for part, at every share of the tell; and the tell wears no advancing fill`, () => {
       for (const t of SHARES) {
         const train = frontOf(r, t, TRAIN);
-        const two = frontOf(r, t, CHEVRON.word);
+        const two = frontOf(r, t, TWO);
         expect(two.length).toBeGreaterThan(0);
         for (const p of two) expect(train.some((q) => same(p, q)), `${name} t ${t}: a ${p.shape} of the lead two`).toBe(true);
         expect(train.filter((p) => p.colour === n.palette.core)).toEqual([]);
@@ -129,7 +134,7 @@ describe('the chevrons\' train on a crossing: the lead two, and the two again at
     });
 
     it(`${name}: the lane of the first word keeps its two (the Cut-in's "two chevrons"), at every share of the tell`, () => {
-      for (const t of SHARES) expect(pointsOf(r, frontOf(r, t, CHEVRON.word), n.palette.bright).length).toBe(CHEVRON.count);
+      for (const t of SHARES) expect(pointsOf(r, frontOf(r, t, TWO), n.palette.bright).length).toBe(CHEVRON.count);
     });
 
     it(`${name}: the strike is the whole footprint filled, the same with the train's word and without it`, () => {

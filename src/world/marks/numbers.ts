@@ -385,7 +385,37 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 // first frame, grows by one each time the lead has run a step, never shrinks, and at release covers the
 // lane from the far rim back to within a step of the attacker's end. To undo: take `train` out of
 // paint.ts, wayAOf.
-export const CHEVRON = { word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55, train: 'chevronTrain', stepOf: 0.7, trainMost: 64, hair: 1e-6 } as const;
+// THE TWO LOOKS BEHIND ONE LEVER (the lead's ruling of Dec 5, 2026, 12:43 PM MT: "settings l.136 itself
+// calls the fixtures chevrons a proposal, not yet a judged look, and the only chevrons Brandons eye has
+// passed are the FILLED ones of FX6-2 and FX6-4, more than half the lane broad. So the second sheet lays
+// BOTH beside one another ...: the thin open pair as built, and filled pale chevrons in the dark surround at
+// about half the painted breadth (a filled chevron is a pale line grown broad: l.137 holds, all of it
+// inside the two edge lines). My working pick is the FILLED ... Keep both behind the one lever until he has
+// seen it").
+//   `filled`: THE LEVER, Brandon's: what a lane of the plain words (`word`, `train`) wears. false: the
+//     fixture's thin open two, as built. true: the filled look. Nothing of the game carries the words yet.
+//   `fillBroadOf`: a filled chevron is so broad, from the outside of one arm's end to the outside of the
+//     other's, as a share of the painted breadth (the ruling's "about half").
+//   `fillLineOf`: a filled chevron's pale line is so broad, as a share of the chevron's breadth.
+//   `sweptOf`: the faint swept wash under the filled two is way B's fill at so much of its strength (the
+//     ruling: "the filled pair OVER a faint swept wash (way Bs fill at a named low strength, no pale head
+//     line), as a third column"). A sheet's column and no lever: it is asked by name alone.
+//   `asOpen`, `asFilled`, `asSwept`: the names by which a look is asked whatever the lever says, for the
+//     sheet that sets them side by side: `word` or `train`, a point, `asOpen` or `asFilled`; and after
+//     `asFilled` a point and `asSwept`.
+// PICK 62 (the filled chevron's shape; no line of the plan sizes it, and the approved pictures are read by
+// eye: STATED): the open chevron's own shape (the same lean of the arms, round at the point and at the
+// arms' ends) with its line grown to `fillLineOf` of a breadth of `fillBroadOf` of the painted breadth;
+// one chevron a unit; a lane's two stand the train's step apart, both whole inside the lines at the tell's
+// first frame. The approved chevrons' points are sharp and their backs notched: these are round, as every
+// line of the marks is (a fault for the sheet's list).
+// PICK 63 (`sweptOf`; no line of the plan names it): a strength at which the swept part is told from the
+// wash at a glance and is not taken for a Ram's band, tuned by eye on the sheet. STATED.
+export const CHEVRON = {
+  word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55,
+  train: 'chevronTrain', stepOf: 0.7, trainMost: 64, hair: 1e-6,
+  filled: false as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, sweptOf: 0.35, asOpen: 'open', asFilled: 'filled', asSwept: 'swept',
+} as const;
 
 // THE STRIPED LINGERING PATCH (FX8-4; game-plan/ENEMIES-behaviours.md l.55: "the separate pale rim arc drains;
 // the outline and stripes hold"; GAME-PLAN-settings.md l.136: the fixtures "are those of
