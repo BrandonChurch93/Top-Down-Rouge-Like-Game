@@ -215,14 +215,26 @@ function straight(sink: WorldSink, l: Line, x0: number, y0: number, x1: number, 
  * An end lifted off the floor. From (x, y) the line runs on along its own way (`tx`, `ty`, a unit) for
  * `high` widths while it climbs the screen by the same; under it, on the floor, its cast shadow (LR290 (2)
  * names "a cast shadow" among the things a harmless cue may be): the graphite alone, thin, at `shade` of the
- * outline's strength. Nothing where a danger mark lies about it.
+ * outline's strength. Nothing of it where a danger mark lies under a place of it (`step`: how far apart, in
+ * widths of the line, its places are asked where the box about it touches a mark).
  */
-function lifted(sink: WorldSink, l: Line, x: number, y: number, tx: number, ty: number, high: number, strength: number, shade: number): void {
+function lifted(sink: WorldSink, l: Line, x: number, y: number, tx: number, ty: number, high: number, strength: number, shade: number, step: number): void {
   const run = l.wide * high;
   // an end too short on the screen to hold bone between its graphite is not laid, and its shadow not without
   // it: one that has sunk nearly flat, and one whose way runs down the screen (its climb folds it onto itself)
-  if (!(Math.hypot(tx * run, ty * run - run) > l.dark * 2)) return;
-  if (marked(sink, x + (tx * run) / 2, y + (ty * run - run) / 2, run / 2 + l.wide / 2)) return;
+  const len = Math.hypot(tx * run, ty * run - run);
+  if (!(len > l.dark * 2)) return;
+  // B8: one box about the end first; where it touches a mark, the end's own places decide, a step apart: the
+  // line as it is drawn (lifted) across its breadth, and its shadow on the floor. One place under a mark and the end is not laid.
+  if (marked(sink, x + (tx * run) / 2, y + (ty * run - run) / 2, run / 2 + l.wide / 2)) {
+    const n = Math.max(1, Math.ceil(high / step));
+    const nx = -(ty * run - run) / len, ny = (tx * run) / len, hw = l.wide / 2;
+    for (let k = 0; k <= n; k++) {
+      const u = k / n;
+      const px = x + tx * run * u, py = y + (ty * run - run) * u;
+      if (placed(sink, px, py) || placed(sink, px + nx * hw, py + ny * hw) || placed(sink, px - nx * hw, py - ny * hw) || placed(sink, px, y + ty * run * u)) return;
+    }
+  }
   sink.add('box', x + (tx * run) / 2, y + (ty * run) / 2, run, l.dark, Math.atan2(ty, tx), NEUTRAL.outer, strength * shade);
   straight(sink, l, x, y, x + tx * run, y + ty * run - run, strength);
 }
@@ -263,8 +275,8 @@ export function rallyAura(look: AuraLook = AURA): WorldPainter {
         for (const [from, to] of runs) straight(sink, l, x0 + ux * part * from, y0 + uy * part * from, x0 + ux * part * to, y0 + uy * part * to, a);
         // two lifted ends that face each other across a corner leave a third of the way between them bare (LR290 (2): no closed outline)
         const lift = Math.min(high, (Math.hypot(cx1 - cx0, cy1 - cy0) * cut * 2) / (3 * l.wide));
-        if (runs.length && runs[0]![0] === 0) lifted(sink, l, x0, y0, -ux, -uy, lift, a, look.shade);
-        if (runs.length && runs[runs.length - 1]![1] === n) lifted(sink, l, x1, y1, ux, uy, lift, a, look.shade);
+        if (runs.length && runs[0]![0] === 0) lifted(sink, l, x0, y0, -ux, -uy, lift, a, look.shade, look.step);
+        if (runs.length && runs[runs.length - 1]![1] === n) lifted(sink, l, x1, y1, ux, uy, lift, a, look.shade, look.step);
       }
       return;
     }
@@ -294,8 +306,8 @@ export function rallyAura(look: AuraLook = AURA): WorldPainter {
       const a1 = a0 + span;
       // two lifted ends that face each other across a gap leave a third of it bare (LR290 (2): no closed outline)
       const lift = Math.min(high, (r * (each - span)) / (3 * l.wide));
-      if (runs.length && runs[0]![0] === 0) lifted(sink, l, it.x + Math.cos(a0) * r, it.y + Math.sin(a0) * r, Math.sin(a0), -Math.cos(a0), lift, a, look.shade);
-      if (runs.length && runs[runs.length - 1]![1] === n) lifted(sink, l, it.x + Math.cos(a1) * r, it.y + Math.sin(a1) * r, -Math.sin(a1), Math.cos(a1), lift, a, look.shade);
+      if (runs.length && runs[0]![0] === 0) lifted(sink, l, it.x + Math.cos(a0) * r, it.y + Math.sin(a0) * r, Math.sin(a0), -Math.cos(a0), lift, a, look.shade, look.step);
+      if (runs.length && runs[runs.length - 1]![1] === n) lifted(sink, l, it.x + Math.cos(a1) * r, it.y + Math.sin(a1) * r, -Math.sin(a1), Math.cos(a1), lift, a, look.shade, look.step);
     }
   };
 }
