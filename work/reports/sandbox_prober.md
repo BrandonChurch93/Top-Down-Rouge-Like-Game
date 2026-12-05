@@ -2,6 +2,331 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 11:26 AM MT: T48's second piece: the ledger's row of a land is its heaviest level, held by the played check through a change of level; the forecast's lord by the form boss
+
+Branch `agent/packs-t48`, handed in as c0b7a9754552e63930c5add1c4c746f199bc45c7 (this file is its child, alone) (holds main 1fe21cdc, T47, by the merge 1bd42b85; then, each a
+commit of its own after the merge: 64ac790b the slow flag, e8272a70 the row and the forecast, c0b7a975 the
+played check). Headless Chrome 159, software drawing (SwiftShader), 4 CPUs. Every run named here ALONE on
+the machine (beside each: its own log read, text written, mails, one push). Disk 8.1 GB free of 25.
+
+1. THE RULE (the lead, 8:40 AM: "a lands row in the ledgers peak is its HEAVIEST LEVEL by
+   pipeline/art/LEVELS.tsv, read by name; a land without the table stays whole; held by the played check";
+   9:17 AM: "the cap of 300 and the iPads tripwire of 290 are NOT moved, only what a lands row counts").
+   PICK, by those lines. New `src/app/doorways/level-table.mjs` reads the table by its header's names
+   (`levelsOf`, `heaviestLevels`: the most bytes, the first of equals); the played check's reading
+   (tests/doorways/level-held.mjs) hands the same objects on. In `sum()` a land the table names is counted by
+   that level; its `# sum` line stays its whole; a new line `# level <land> <level> <MB>` says what is
+   counted; the peak's and the played row's lines name the level. Two new faults: the table's `whole` of a
+   land is not the ledger's sum of it ("make it again"), or a level weighs more than its land.
+   Red first 9:53:44 AM: tests/doorways/level-row.test.ts (9 tests).
+2. WHAT MOVED IN THE LEDGER, MEASURED (pipeline/PICTURE-MEMORY.tsv; no picture's row moved):
+
+   | line | on main 1fe21cdc | on this sha |
+   |---|---|---|
+   | the peak, of 300 MB | 258.1 MB, with LA1 whole (113.1) | 230.2 MB, with LA1 by its heaviest level LA1.5 (85.2) |
+   | the iPad's played row, of the tripwire 290 MB | 223.9 MB | 195.9 MB |
+   | `# level` | none | LA1 LA1.5 85.2 of 113.1; LA4 LA4.4 10.6 of 24.8; LA5 LA5.1 9.2 of 23.4 MB |
+
+   The cap and the tripwire stand as they were. The headroom is the sheets' builder's three bodies': by his
+   count (STATED, his mail of 9:26 AM) with Vane, the Rammer and the Quarrelmaster packed the peak is 271.5
+   of 300 and the iPad's played row 236.2 of 290; by the row as it stood, 304.4 of 300.
+3. HELD BY THE PLAYED CHECK, MEASURED (`node tests/doorways/picture-memory-check.mjs --write`, alone 10:03:01
+   to 10:21:48 AM: tsc 0, build 0, exit 0 in 1,090 s, 103 PASS, 0 FAIL; ledger `--check` PASS; neither
+   ledger file moved by the writing). New in it (tests/doorways/level-change.mjs, the judging `changeFaults`
+   in tests/doorways/level-held.mjs):
+   - IN EVERY WINDOW the level the ledger counts (LA1.5) is ridden: of the land's 16 files it holds 13
+     textures, 85,191,824 bytes, the table's bytes to the byte, and no sheet more. Held in all / at its peak:
+     wide 186.2 / 186.7; ipad 186.3 / 192.1; upright 187.3 / 189.1; sideways 187.4 / 188.9 MB (the ledger's
+     peak on the card, less the kept files: 214.9).
+   - ON THE iPAD, ONE CHANGE OF LEVEL BY THE GAME'S OWN ROAD (the lead, 9:17 AM: "by the games own Victory and
+     next-level press (not the check door)"): judged/la1-1-none-seed-20261202-ipad.json is played to its
+     end (45,135 steps), Victory stands, the playing back is ended, `run.victory.next` is pressed, the Loadout
+     stands, `menu.loadout.ride_out` is pressed, LA1.2 is ridden. After each of 14 pictures and presses:
+
+     | where | held in all | the land's own sheets |
+     |---|---|---|
+     | the ride left (LA1.1) | 178.8 MB | 77.6 MB |
+     | Victory | 187.6 MB (the peak through the change, 187,598,772 bytes) | 77.6 MB |
+     | the Loadout after Next, first picture | 83.8 MB | 0.0 MB |
+     | the ride begun (LA1.2) | 172.2 MB | 72.8 MB |
+
+     The land is let go whole at the press and the next level's list is loaded at Ride out: the lists of two
+     levels are never held, so the row counts ONE level. With LA1.5 in the place of the heavier of the two
+     ridden the peak would be 195.2 MB of the tripwire 290.
+   - RETRY, the same test (the lead, 9:52 AM; it cost 51 s): `run.result.retry` on the same Victory, the
+     Loadout, Ride out, LA1.1 again: 77.6, 0.0, 77.6 MB of the land; 178.8 then 177.0 MB in all; nothing held twice.
+   - RED FIRST on a made loader that holds both lists (level-row.test.ts: a picture where the land weighs more
+     than the heavier level; a peak no picture shows; no picture read; a ride that holds nothing of its land).
+   - Each such ride has a time limit of its own, by name (`RIDE_MS`, 600,000 ms).
+   NOT RIDDEN: a lord's Victory (Continue, Mount won, the World Map): a second test after T48, by the lead's
+   word; Defeat's Retry; a change into another land.
+4. THE FORECAST'S LORD (the sheets' builder's ask of 9:26 AM): `KINDS.lord` reads `boss`
+   (src/app/doorways/picture-forecast.mjs), so a packed lord is found by his look and is MEASURED; red first
+   in tests/doorways/picture-forecast.test.ts ("expected 'lord' to be 'boss'"). It moves nothing while no
+   lord is packed (the ledger's forecast lines are equal).
+5. MY OWN TESTS MOVED WITH THE RULE, no assertion loosened: tests/doorways/level-held.test.ts (a row of the
+   table now holds its `whole` too) and tests/doorways/one-window.test.ts (the sums are the lands' wholes,
+   read from `whole` where a land is counted by a level).
+6. THE WHOLE RUN, MEASURED, alone: `nice -n 15 npm test` on c0b7a975, 10:21:59 to 11:26:05 AM (3,846 s), exit 0:
+   1,288 files, 1,288 passed, 0 failed; 21,199 tests: 21,087 passed, 0 failed, 90 skipped, 6 expected fail, 16
+   todo; tsc 0 (in it); build 0 (10:03 AM, the played check's own). BESIDE IT, said as the rule asks: text
+   written (this file's draft, in /tmp), four mails, one push (10:22), at 11:21 two fetches of a ref with three
+   text blobs each (agent/knight-t48, agent/world-sheets-t48-child) and one sum of a second (below, 7); no
+   test, no build, no browser.
+7. THE LORD ON THE REAL PACK, STATED (a sum of a second, /tmp/lordproof.mjs: the clause of
+   tests/doorways/picture-forecast.test.ts l.186 computed on public/assets/la1/pack.json of the sheets'
+   builder's child bd5e7705, which holds c0b7a975 and the knight's 8b939f41): the lord's form read as `lord`,
+   18 MEASURED of 19 enemy looks (red); as `boss`, 19 of 19, Castellan Vane MEASURED, 186 frames. On main's
+   pack 13 of 13 both ways. That child's ledger, as its builder wrote it: peak 280.6 of 300 with LA1 by
+   LA1.10 135.5 MB (whole 173.5), the iPad's played row 246.3 of 290.
+8. NOT RUN: `npm run seams`; the draw-cost check on main 1fe21cdc (owed; out of every seams list by the
+   lead's word); the played check on a tree with Vane (the sheets' builder's); the enemies' cure on main
+   1fe21cdc; a lord's Victory.
+
+### What stood before it this morning (each ALONE on the machine unless said)
+
+1. THE PLAYED CHECK ON THE LANDING'S HEAD e540cad4 (= the tree of main 1fe21cdc), MEASURED, `--write`, alone
+   8:50:39 to 9:06:49 AM: tsc 0, build 0, exit 0 in 936 s, 0 FAIL; the ledger `--check` PASS; the quick list
+   28 files, 176 passed; neither ledger file moved. Peak by window of 300: wide 177.6, ipad 183.0, upright
+   180.0, sideways 179.9 MB. Beside the land / held in all at the heavy ride's highest count: wide 105.4 /
+   183.0; ipad 110.7 / 188.4; upright 116.9 / 194.5; sideways 114.0 / 191.6 MB. The ledger then: peak 258.1
+   of 300 with LA1 whole 113.1; the iPad's played row 223.9 of 290.
+2. THE TITLE'S PAINTINGS, STATED (a probe of 9:07 AM, no test): each window asks ONE painting, its own
+   family's, and the rider; the Title holds ipad 23.8, wide 14.2, upright 16.0, sideways 15.8 MB (the join:
+   9.6, 4.3, 6.7, 6.5). Stills of the iPad and the upright phone show the painting and the rider, no ART OWED.
+3. THE ENEMIES BUILDER'S CURE OF THE PACK'S COST (agent/enemies-t48 61e75a83), STATED until a gate holds the
+   tool's figures; alone 9:10:53 to 9:45:40 AM; the join 11bc7acd beside the join with his two files
+   (src/sim/enemies/hand.ts, pack.ts) laid over it (his base holds main's stored ride, not the join's, so his
+   own tree builds no page that plays the join's densest step: nothing of his tree was mended); the iPad's
+   window, the steps 30,898 to 30,997, 164 to 172 bodies; the state's hash equal at the last step in all 12
+   runs (bit-equal).
+
+   | measure | the join | with the cure | apart |
+   |---|---|---|---|
+   | PLAIN: the step, mean | 3.90 ms | 3.47 ms | -10.9 in a hundred |
+   | PLAIN: the step at the 95th | 6.10 ms | 5.50 ms | |
+   | PLAIN: steps over the step's own time, of 300 | 0 | 1 | |
+   | PLAIN: the frame at the 95th (mean) | 497.70 (514.40) ms | 506.40 (503.93) ms | |
+   | SLOWED fourfold: the step, mean | 18.10 ms | 14.77 ms | -18.4 in a hundred |
+   | SLOWED: the step, median; 95th; worst | 16.70; 26.70; 64.20 ms | 13.75; 21.50; 41.40 ms | |
+   | SLOWED: steps over the step's own time, of 300 | 157 | 54 | |
+   | SLOWED: the frame at the 95th | 643.20 ms | 634.70 ms | |
+
+   Main 5c604899 (the entry below): plain 2.66 to 2.99 ms; slowed 12.85 ms, 32 of 300 over. So of what the
+   pack rule added under the slowing (18.10 - 12.85 = 5.25 ms) the cure takes back 3.33 ms, about three
+   fifths. NOT MEASURED: the cure on main 1fe21cdc after its builder's merge.
+4. THE SLOWED MEASURE IS A KEPT FLAG (the lead's word of 8:40 AM: "committed, no gate"): `node
+   tests/doorways/draw-cost-check.mjs --slow <rate>` slows the page's processor by the browser's own call and
+   prints the step by the body, the mean of the measures and the steps over the step's own time (read by name
+   from the settings); its record is out/work/draw-cost/draw-cost-slow-<rate>.json; a slowed measure is judged
+   by no rule. Red first: tests/doorways/draw-cost-slow.test.ts (9 tests). Commit 64ac790b.
+5. THE CHANGE OF LEVEL, first as a probe (STATED, 9:50 AM): Victory, Next, the Loadout, Ride out, on the
+   iPad: the land is let go at the press, before the next is loaded; never both lists. It is a test now (above).
+
+## Dec 5, 2026, 8:40 AM MT: the step, the picture and the frame of T47's join beside main (plain and slowed fourfold), and the loader at a change of level
+
+Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs (Intel Xeon, 2.90 GHz); every measure
+named here ALONE on the machine (beside each: its own log read, text written, mails). Disk 8.3 GB free of 25.
+
+1. WHY: the riders' builder MEASURED the plain loop of a ride 13 to 15 in a hundred slower on T47's rules (the
+   lead's mail of 7:40 AM); the cause, by the weapons builder's profile, is the new pack rule
+   (src/sim/enemies/pack.ts, `packStep` from `pursue`, once a pursuing body a step, walking its neighbours).
+   The lead asked what a player meets: the draw cost, the step and the picture, main and the join side by side.
+2. THE PLAIN MEASURE, MEASURED (`node tests/doorways/draw-cost-check.mjs`, own tsc 0 and build 0, the iPad's
+   window 2048x1536, 3 runs of 100 pictures, one a step, round the densest step of
+   judged/la1-1-none-seed-20261202-ipad.json; the state equal to Node's at the last step in all 12 runs).
+   The join's page: 11bc7acd (src and public equal to 0d29d5a0 by git; the rides recorded anew).
+
+   | tree, measure | bodies in the hundred | draw calls a frame | the frame at the 95th (3 runs; the middle) | by the body | the step, mean of each run | the step at the 95th | the step's worst | the picture, mean |
+   |---|---|---|---|---|---|---|---|---|
+   | main 5c604899, 6:50:17 to 7:01:42 AM | 153 to 156 (step 42,201) | 22.88 | 466.50, 483.80, 454.90; 466.50 ms | 3.02 ms | (not kept) | 4.1, 4.5, 4.1 ms | (not kept) | (not kept) |
+   | main 5c604899, 7:32:21 to 7:43:47 AM | the same | 22.88 | 449.90, 470.30, 443.40; 449.90 ms | 2.91 ms | 2.66, 2.99, 2.89 ms | 4.0, 4.0, 4.2 ms | 4.3, 14.7, 15.4 ms | 396.5, 400.5, 394.6 ms |
+   | join 11bc7acd, 7:44:20 to 7:56:59 AM | 164 to 172 (step 30,948) | 24.22 | 494.00, 484.70, 494.00; 494.00 ms | 2.94 ms | 3.68, 3.61, 3.90 ms | 5.3, 4.9, 6.1 ms | 9.4, 9.3, 8.0 ms | 428.3, 419.0, 425.9 ms |
+   | join 11bc7acd, 7:57:44 to 8:10:33 AM | the same | 24.22 | 492.80, 499.80, 495.10; 495.10 ms | 2.95 ms | 3.88, 3.96, 3.71 ms | 5.9, 6.1, 4.9 ms | 12.8, 12.8, 9.3 ms | 428.7, 432.3, 427.3 ms |
+
+   - "By the body" is the frame at the 95th over the middle of the bodies in the hundred (154.5 and 168): the
+     lead's reading of 8:13 AM, so that a fuller field and a dearer body are told apart.
+   - THE MEAN OF THE MEASURES A SIDE: main 458.20 ms (2.97 ms a body), the join 494.55 ms (2.94 ms a body):
+     +7.9 in a hundred by the frame, and no worse by the body. The four pairings: +5.9, +6.1, +9.8 and +10.05
+     in a hundred; the last (495.10 over 449.90) is over the rule's tenth by a twentieth of one in a hundred,
+     and the lead ruled at 8:13 AM that it is recorded as it was and holds no landing (addendum 028, rule 4,
+     is the lead's own and no gate).
+   - Main's two measures stand 3.7 in a hundred apart, the join's two 0.2: so the 7.1 in a hundred of main over
+     T45's main (the entry below) is the machine's in part.
+   - THE STEP is over a tenth: mean 2.85 ms on main (the three runs' mean) against 3.79 on the join (six
+     runs), +33 in a hundred; by the body about +24 (a sum of mine). It is 4 ms of a frame of 430 here, since
+     the picture is the software card's.
+   - THIS ROW IS A TRIPWIRE, NOT THE PLAN'S PASS LINE: game-plan/STORES.md l.207 to 209 (PROPOSAL, S4) holds a
+     real device to "95 of every 100 pictures within 16.7 ms" at the EVENT CAP of the window's row (l.196:
+     phone 220, iPad 300). The densest stored ride stands at about 170 bodies, far under the iPad's 300. For
+     the step alone the plan has no line (NONE FOUND; game-plan/BALANCE-feel.md l.412, LR86, clamps a frame's
+     time and the steps a picture).
+3. THE SLOWED MEASURE, STATED (a probe copy of the tool, not committed, held by no test: the ride is taken to
+   the hundred at the machine's pace, then the browser's own CPU throttle, Emulation.setCPUThrottlingRate 4,
+   stands for the 20 warming pictures and the hundred; the same rides and steps; 3 runs a tree; the state
+   equal to Node's in all 6). Join 8:10:45 to 8:24:40 AM; main 8:24:47 to 8:37:00 AM.
+
+   | tree | bodies | the step: mean (the runs) | median | 95th (the runs) | worst | steps over a sixtieth of a second, of 300 (the runs) |
+   |---|---|---|---|---|---|---|
+   | main 5c604899 | 153 to 156 | 12.85 ms (12.87, 12.34, 13.34) | 12.2 ms | 19.5 ms (19.8, 19.0, 19.2) | 27.6 ms | 32 (13, 10, 9) |
+   | join 11bc7acd | 164 to 172 | 17.84 ms (18.48, 17.85, 17.18) | 16.3 ms | 28.4 ms (29.9, 27.2, 25.4) | 52.6 ms | 128 (51, 38, 39) |
+
+   - The join over main: mean +39 in a hundred, 95th +46; by the body 83 against 106 millionths of a second.
+   - The throttle slowed the step 4.5 times on main and 4.7 on the join, not 4.0.
+   - What it does not say: which phone is a quarter of this machine is UNKNOWN; no real device is measured;
+     the picture is not read (the card is software here).
+   - The cure is ordered of the enemies' builder for the round after (the lead, 7:59 AM); its proof is this
+     measure again, plain and slowed, beside main's.
+   - OWED TO THE TOOL (the lead, 8:13 AM, "no rev of the tool now"): print the frame by the body and the mean
+     of the measures a side beside the plain figure; a switch for the throttle.
+4. THE LOADER AT A CHANGE OF LEVEL (the lead's three of 8:25 AM; a first answer mailed 8:40 AM).
+   - READ, STATED from the code of 11bc7acd: src/app/world.ts `begin` leaves the level before (the land's
+     pack released whole) and enters the new for its level; `ahead` asks the next level's lacking sheet files
+     by a plain fetch into the browser's cache, not decoded, no texture (src/world/sheets/load.ts
+     `fetchAhead`); src/world/index.ts `bring` lets the groups not wanted go before it asks for the lacking.
+   - MEASURED on a page, STATED until a test holds it (a probe with the played check's own count; level A
+     begun by `core.rideAt`, then level B over it; the game's own Victory and next-level press not ridden),
+     8:38:46 to 8:39:22 AM:
+
+   | window | A to B | held in A | held in B | the peak through the change | the land's files in A, in B |
+   |---|---|---|---|---|---|
+   | ipad | LA1.1 to LA1.2 | 177.0 MB | 172.2 MB | 177.0 MB | 10 files 77.6 MB, 11 files 72.8 MB |
+   | ipad | LA1.4 to LA1.5 | 184.5 MB | 187.1 MB | 187.1 MB | 13 files 85.2 MB, 13 files 85.2 MB |
+   | ipad | LA1.9 to LA1.10 | 164.2 MB | 184.6 MB | 184.6 MB | 11 files 64.8 MB, 13 files 85.2 MB |
+   | upright phone | LA1.1 to LA1.2 | 176.9 MB | 172.1 MB | 176.9 MB | the same |
+   | upright phone | LA1.4 to LA1.5 | 184.4 MB | 188.1 MB | 188.1 MB | the same |
+   | upright phone | LA1.9 to LA1.10 | 164.1 MB | 184.5 MB | 184.5 MB | the same |
+
+   - One level's list alone, never two: the peak is the heavier of the two levels'.
+   - THE HEAVIEST MOMENT, a sum (the played peak beside the land of 7:28 AM + the heaviest level of the table,
+     LA1.5 and LA1.10, 85,191,824 B; with the lord Castellan Vane + 34.07 MB on LA1.10, STATED by the sheets
+     builder): ipad 195.9 and 230.0 of the tripwire 290; upright phone 202.1 and 236.2; sideways phone 199.2
+     and 233.3; wide 190.6 and 224.7. The ledger's peak by the heaviest level: 230.2 and 264.3 of 300 (the
+     land whole: 258.1 and 292.2).
+   - MY PICK for the row's rule (the lead rules it): a land's row in the ledger's peak is its heaviest level
+     by pipeline/art/LEVELS.tsv; held by the played check, red first, with two new lines a window (the
+     table's heaviest level is ridden too; through a change of level the held bytes never pass the heavier
+     of the two).
+5. NOT RUN: a real device; a denser level than LA1.1's stored rides (none is stored); npm test and npm run
+   seams on any tree here.
+
+## Dec 5, 2026, 7:32 AM MT: the two ledger files of T47's join (one child of the merge of the two packs), what moved in them, and the Title's paintings on the built page
+
+Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs; the run named here ALONE on the machine.
+Disk 8.2 GB free of 25. A MB is 10^6 bytes.
+
+1. THE CHILD: agent/packs-t47-join a0b50b650ecd27473a794188c8d8ee4cd9935c8a, ONE child of trial/t47
+   0d29d5a060b57a5e1966562a19a15be218960359 (the union 967c5937 + the sheets' child 92c6506f + the kits' child
+   2e295732). In it: pipeline/PICTURE-MEMORY.page.json and pipeline/PICTURE-MEMORY.tsv alone, made by the
+   played check --write once and the ledger tool; no hand's edit.
+2. MEASURED 7:11:49 to 7:28:13 AM on 0d29d5a0: tsc 0, build 0; played check --write exit 0 in 943 s, 90 PASS
+   lines, 0 FAIL; ledger --check PASS (again on the commit); quick list 28 files, 176 tests, 0 failed.
+   - Peak 258.1 MB of 300: the base 71.1, the kept bytes of the let-go files 15.3, over 21.4, asked 35.4, the
+     page's own textures 1.9, LA1 whole 113.1. 274 pictures + 6 left out. The menus 54 pictures, 41.9 MB, of
+     the Title's paintings the iPad's alone (12.6 MB, the heaviest); 3 of another window in no sum, 23.8 MB.
+   - The iPad played 110.7 MB beside the land; with LA1 whole 223.9 of the tripwire of 290.
+
+   | window | beside the land | held in all at the most in the heavy ride (with the level's 77.6 MB) |
+   |---|---|---|
+   | wide 1920x1080 | 105.4 MB | 183.0 MB |
+   | ipad 2048x1536 | 110.7 MB | 188.4 MB |
+   | upright phone 1179x2556 | 116.9 MB | 194.5 MB |
+   | sideways phone 2556x1179 | 114.0 MB | 191.6 MB |
+
+   - The level, all four alike: LA1.1 loads 10 of 16 files, 77,626,512 B (the table's, to the byte); of the
+     other 6 (35.5 MB) 0 textures held in the run and in the next; 10 held, 0 after leaving, 10 again.
+3. WHAT MOVED, MEASURED from the two ledgers (0f33fe4e to a0b50b65; the lead's STATED 278.4 and 245.7 were the
+   sheets' child before the kits' pack):
+   - the base fell 21,842,752 B: 52 pictures of the kit are smaller in pixels (plate.row.webp 3,900,480 to
+     526,592 B; card.frame.evolved.webp 4,926,768 to 1,981,816; chest.front.open.png 3,979,152 to 1,407,868;
+     card.frame.dark.png 2,074,080 to 668,528; stepper.plate.webp 1,933,312 to 605,088 ...); no row is gone;
+   - LA1 rose 589,824 B (la1-1.webp 8,847,360 to 9,633,792: the ring's wall, by the sheets builder's word);
+   - the menus hold 5 rows more, 38,080,416 B (art.title.ipad 12,582,912; .computer 8,294,400;
+     .sideways_phone and .upright_phone 7,741,440 each; art.title.rider.png 1,720,224), of which the iPad's
+     painting and the rider are in the sums (14.3 MB).
+4. THE TITLE'S PAINTINGS ON THE BUILT PAGE (STATED: my own probe of dist/ of 0d29d5a0, 7:30 AM, held by no
+   test; a page opened with no query, 9 s on the Title, every request listed):
+   - the Title shows the placeholder's words "ART OWED: Title painting" and no painting at 2048x1536,
+     1920x1080 and 1179x2556;
+   - every window asks for ALL four paintings and the rider (196 files of assets/ui/kit by fetch at load),
+     not its own family's alone;
+   - MEASURED by the played check: the Title holds 9.6 MB of textures on the iPad (wide 4.3, upright phone
+     6.7, sideways phone 6.5), less than a painting, so no painting is a texture there.
+   - So the ledger's loaded sum reads 12.6 MB HIGH (one painting the page does not yet hold), never low; the
+     kept bytes count all four files (my pick of 5:00 AM), as the page fetches them. Were all four decoded
+     the peak would be 281.9 MB of 300. Mailed to the lead and the third screens' agent at 7:32 AM; nothing
+     cured by me.
+5. THE DRAW COST, A SECOND MEASURE: started 7:02:33 AM on main 5c604899 to tell the tree from the machine,
+   killed at 7:11 AM for the join and thrown away. The 7.1 in a hundred of the entry below stays UNKNOWN.
+6. A WORD OF THE LEAD TAKEN (6:52 AM): the level mend rode inside the merge commit e1cd3b22; next time a mend
+   is a commit of its own after the merge.
+7. NOT RUN: npm test, npm run seams and the draw cost on 0d29d5a0 or a0b50b65; a real device.
+
+## Dec 5, 2026, 7:02 AM MT: the played check judges the land by the level (the sheets' packs of T47), the window child on main 5c604899, and the draw cost of main 5c604899
+
+Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs; every run named here ALONE on the machine
+(beside each: its own log read, and this text written; nothing else). Disk 8.5 GB free of 25. A MB is 10^6 bytes.
+
+1. PACKS WINDOW ON MAIN (agent/packs-t47w a124ce1ed1753322378aecfd9740f2e95d37aefc = fbb2cb42 + main 5c604899 by a
+   merge; TAKEN for T47 at 6:31 AM in the place of fc9b85f0 and fbb2cb42).
+   - The merge moved nothing under src/app/doorways and tests/doorways (MEASURED: git diff fbb2cb42 of the two
+     folders is empty). Conflicts: the two ledger files alone, both made anew by the played check --write and
+     the ledger tool.
+   - MEASURED 6:13:22 to 6:29:33 AM: tsc 0, build 0; played check --write exit 0 in 954 s, 0 FAIL lines; ledger
+     --check PASS; quick list 27 files, 170 tests, 0 failed.
+   - Ledger: 259 pictures + 6 left out (1.5 MB); peak 272.0 MB of 300 (LA1 106.7 MB); iPad played 132.6 MB beside
+     the land, 239.3 of the tripwire of 290.
+   - A first try of 6:12:42 to 6:13:22 AM was killed and thrown away: the ledger's table was main's stale one
+     (the icons as rows); the tool is run before the check since.
+2. THE LEVEL (agent/packs-t47-level 0f33fe4e03a287aba62e287d97a671458354b8ef; measured tree 4b854e97, commit
+   e1cd3b22; the head's merge of the sheets' 7cc8ec13 moved no file).
+   - WHY: the sheets' packs of T47 (36921b45) cut land 1 into 16 sheets, a base of 3 and 13 groups of bodies,
+     and a level loads the base and its own groups (pipeline/art/LEVELS.tsv; pack.json `group` a sheet). The
+     played check held the land WHOLE by its files' sizes and said no by design (the sheets builder's word of
+     5:15 AM; the lead's yes to the mend at 6:08 AM).
+   - RED FIRST, MEASURED 6:30 to 6:32 AM: tests/doorways/level-held.test.ts red ("Cannot find module
+     './level-held.mjs'"); the unmended check on the merge, wide: FAIL "the land's sheets are released when the
+     run is left (... of the land's own 16 sizes 10 textures held in the run and 0 after, 77.0 MB ...)" and FAIL
+     "the next ride loads the land again and holds no second copy (10 textures ...)".
+   - THE MEND: tests/doorways/level-held.mjs (`levelsOf` reads the table by its header's names; `levelFiles`
+     gives the level's files, the rest, the groups and the table's bytes); tests/doorways/picture-memory-check.mjs
+     takes the land's files of a ride from it and adds two lines a window: the level's files weigh in the ledger
+     what the table says, and none of the land's other sheets is held in the run or in the next. In a tree
+     without the table or without groups a level loads its land whole and every line reads as before. No number
+     of the game is typed; no expect of another agent's test moved.
+   - MEASURED 6:33:00 to 6:48:46 AM: tsc 0, build 0; played check --write exit 0 in 932 s, 90 PASS lines, 0
+     FAIL; ledger --check PASS; quick list 28 files, 176 tests, 0 failed.
+   - All four windows alike: level LA1.1 loads 10 of 16 files, 77,036,688 B (the table's, to the byte), the base
+     and 7 groups; of the other 6 files (35.5 MB) 0 textures held in the run and in the next; 10 held in the run,
+     0 after leaving, 10 in the next ride, no second copy. Beside the land: wide 127.3, ipad 132.6, upright
+     phone 138.8, sideways phone 135.8 MB.
+   - Ledger: 269 pictures + 6 left out; peak 277.8 MB of 300, the land WHOLE (LA1 112.5 MB) until the lead
+     rules O1391's wording; iPad played 132.6 + 112.5 = 245.1 of the tripwire of 290. STATED, not measured: a
+     ride of LA1.1 holds 35.5 MB less than the whole land, and the heaviest level (LA1.5, LA1.10: 84,602,000 B by
+     the table) 27.9 MB less.
+   - KNOWN LIMITS: the check rides LA1.1 alone, so the other levels' rows of the table are held by the sheets'
+     own test (tests/world/sheets/groups.test.ts), not by a played ride; a body off a level's list is asked at
+     first sight and adds its group (STATED by the sheets builder: count 0 on the six judged LA1.1 rides), which
+     the check would show as a held texture of "the land's sheets that are not the level's" and say no.
+   - NOT RUN on 0f33fe4e: npm test, npm run seams, the draw cost, a real device.
+3. THE DRAW COST OF MAIN 5c6048991dc6201c6fff1fdd63265e876e0c529c (T46 landed; the packs moved: LA1 8 sheets).
+   - MEASURED 6:50:17 to 7:01:42 AM, ALONE (tsc 0, build 0 on the checked-out main first): `node
+     tests/doorways/draw-cost-check.mjs` PASS.
+
+   | main | ride, window | draw calls a frame | the frame at the 95th of 100 (3 runs, the middle) | bodies |
+   |---|---|---|---|---|
+   | 5c604899 (T46) | judged/la1-1-none-seed-20261202-ipad.json, steps 42,151 to 42,250, ipad 2048x1536 | 22.88 (median 24, 16 to 28; drawElements 2,288 over the 100) | 466.50 ms (466.50, 483.80, 454.90) | 153 to 156 |
+   | 739c642a (T45) | the same | 22.88 | 435.70 ms (434.60, 435.70, 436.50) | 156 |
+   | f66c178e (T44) | the same | 22.88 | 440.60 ms (440.60, 449.70, 426.00) | 153 to 156 |
+
+   - The draw calls are the same to the hundredth. The frame's time is 7.1 in a hundred slower than T45's main
+     (466.50 over 435.70), inside the rule's tenth (addendum 028, rule 4), and above every run of the two mains
+     before (426.00 to 449.70 ms). UNKNOWN whether that is the tree or the machine: it is one measure of three
+     runs on a software card; the step's own time at the 95th is 4.10 to 4.50 ms, so what moved is the
+     drawing. The state is equal to the rules played under Node at step 42,250 in each run. Nine stored rides
+     read; one is the iPad window's own.
+   - NOT RUN: the draw cost on 0f33fe4e (the T47 packs); it is run on T47's main when it lands.
+
 ## Dec 5, 2026, 6:07 AM MT: a picture of one window is counted with its window alone (the pack's word `window`; child of T47 fc9b85f0)
 
 Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs; the runs named here ALONE on the machine
