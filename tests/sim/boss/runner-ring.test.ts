@@ -312,6 +312,18 @@ interface Ride {
    */
   passOff: number | null;
   gateOpen: boolean;
+  /**
+   * THE OTHER GATE (the lead's ruling of Dec 4, 2026, 10:11 PM MT: "where the gate farthest from the knight
+   * lies beyond a wall of the map, or a solid stands on its place, THE OTHER GATE UNBARS"; owed with it: "the
+   * count of escapes by the nearer gate, and for those the ticks from the unbarring to the wall beside the
+   * same number for the far gate"): read on the tick a gate unbars. Was the gate it took the nearer one to
+   * the knight; and each gate's own place then, open or shut, by the test's own reading (gateIsOpen), the top
+   * first. Null where no gate unbarred.
+   */
+  nearer: boolean | null;
+  openAtUnbar: [boolean, boolean] | null;
+  /** The level and the seed, for the line of the one ride. */
+  name: string;
 }
 
 /** Is a gate's own place clear at a lock: of every solid prop about the ring, and inside the map's walls, by the Runner's body. */
@@ -447,7 +459,7 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
           state.field.bounds = { x0: walls.halfX === null ? null : -walls.halfX, x1: walls.halfX, y0: walls.halfY === null ? null : -walls.halfY, y1: walls.halfY };
           ownBounds += 1;
         }
-        const ride: Ride = { shape: lock.shape, end: 'none', gate: 0, gateTicks: 0, overProp: 0, deepest: 0, out: Infinity, in: Infinity, beyondWall: 0, beyondTicks: 0, beyondAt: '', passOff: null, gateOpen: false };
+        const ride: Ride = { shape: lock.shape, end: 'none', gate: 0, gateTicks: 0, overProp: 0, deepest: 0, out: Infinity, in: Infinity, beyondWall: 0, beyondTicks: 0, beyondAt: '', passOff: null, gateOpen: false, nearer: null, openAtUnbar: null, name: `${level.id}, seed ${seed}` };
         // The two gates at the lock (the props stay, LR71): open or shut, by the test's own reading.
         const lockProps = propsAbout(state, sim.ctx, modules.field, ring, R + R);
         const openAtLock = [gateIsOpen(lockProps, state.field.bounds, ring, -1, bodyR), gateIsOpen(lockProps, state.field.bounds, ring, 1, bodyR)];
@@ -467,6 +479,14 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
           if (own.gate !== null) {
             ride.gate = own.gate.y < ring.y ? -1 : 1;
             ride.gateTicks += 1;
+            if (ride.nearer === null) {
+              // The tick a gate unbars: which of the two is nearer the knight, and which places are open.
+              const knight = state.rider.pos;
+              const other = { x: ring.x, y: ring.y - ride.gate * R };
+              ride.nearer = Math.hypot(own.gate.x - knight.x, own.gate.y - knight.y) < Math.hypot(other.x - knight.x, other.y - knight.y);
+              const about = propsAbout(state, sim.ctx, modules.field, ring, R + R);
+              ride.openAtUnbar = [gateIsOpen(about, state.field.bounds, ring, -1, bodyR), gateIsOpen(about, state.field.bounds, ring, 1, bodyR)];
+            }
           }
           let gap = Infinity;
           for (const s of propsAbout(state, sim.ctx, modules.field, body.pos, R)) gap = Math.min(gap, solidGap(s.shape, body.pos.x, body.pos.y, body.radius));
@@ -497,6 +517,9 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
         // outside the gap as it passes the wall. The gap's width is the frame's word (ringGates).
         if (ride.end === 'away') expect(ride.passOff, `${level.id}, seed ${seed}: it got away and the frame said no place`).not.toBeNull();
         if (ride.end === 'away' && ride.gateOpen) expect(ride.passOff, `${level.id}, seed ${seed}: the gate was open at the lock and it passed the wall this far from the gate's own place`).toBeLessThanOrEqual(room + EDGE);
+        // THE OTHER GATE (the lead's ruling of 10:11 PM MT): where a gate's own place was open on the tick one
+        // unbarred, the gate that unbarred was such a one.
+        if (ride.openAtUnbar !== null && ride.openAtUnbar.some((o) => o)) expect(ride.openAtUnbar[ride.gate < 0 ? 0 : 1], `${level.id}, seed ${seed}: a gate's own place was open as one unbarred (the top ${ride.openAtUnbar[0] ? 'open' : 'shut'}, the bottom ${ride.openAtUnbar[1] ? 'open' : 'shut'}) and the ${ride.gate < 0 ? 'top' : 'bottom'} one unbarred`).toBe(true);
         byShape.set(ride.shape, [...(byShape.get(ride.shape) ?? []), ride]);
       }
     }
@@ -505,6 +528,21 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
       const outside = away.filter((r) => r.passOff! > room + EDGE);
       console.log(`RUNNER RING THE RIDES, THE DRAWN GAP (BUILD-57 1 (d); half the gap ${f2(halfGapL)} L, the frame's stand-in), ${shape}: ${away.length} rides through a gate; the gate it took was open at the lock at ${away.filter((r) => r.gateOpen).length} and shut at ${away.filter((r) => !r.gateOpen).length}`
         + `; a part of its body was outside the gap as it passed the wall at ${outside.length}, ${outside.filter((r) => r.gateOpen).length} of them where the gate was open (0 wanted), ${f2(Math.max(0, ...away.map((r) => r.passOff!)))} L from the gate's own place at the most`);
+      {
+        // THE OTHER GATE: the escapes by the nearer gate and by the far one, and the ticks from the unbarring to the wall of each.
+        const through = rides.filter((r) => r.end === 'away' && r.nearer !== null);
+        const ticksOf = (of: Ride[]): string => {
+          const t = of.map((r) => r.gateTicks).sort((x, y) => x - y);
+          return t.length === 0 ? 'none' : `${t[0]} ticks at the least, ${quantile(t, 1 / 2)} at the median, ${t[t.length - 1]} at the most`;
+        };
+        const near = through.filter((r) => r.nearer === true);
+        const farther = through.filter((r) => r.nearer === false);
+        const shutOf = (r: Ride): boolean => r.openAtUnbar !== null && !r.openAtUnbar[r.gate < 0 ? 1 : 0];
+        console.log(`RUNNER RING THE RIDES, THE OTHER GATE (the lead's ruling of Dec 4, 2026, 10:11 PM MT), ${shape}: ${through.length} escapes; by the nearer gate ${near.length} (the far gate's own place was shut as it unbarred at ${near.filter(shutOf).length} of them), from the unbarring to the wall ${ticksOf(near)}`
+          + `; by the far gate ${farther.length}, from the unbarring to the wall ${ticksOf(farther)}; the gate that unbarred had its own place shut at ${through.filter((r) => r.openAtUnbar !== null && !r.openAtUnbar[r.gate < 0 ? 0 : 1]).length}, ${through.filter((r) => r.openAtUnbar !== null && !r.openAtUnbar[r.gate < 0 ? 0 : 1] && r.openAtUnbar.some((o) => o)).length} of them with the other one open (0 wanted)`);
+        // Each ride by itself, for the reading of one tree beside another (the whole measure alone).
+        if (ALL) for (const r of rides) console.log(`RUNNER RING RIDE ${r.name}, ${shape}: ${r.end}; the ${r.gate < 0 ? 'top' : r.gate > 0 ? 'bottom' : 'no'} gate, ${r.nearer === null ? 'none unbarred' : r.nearer ? 'the nearer' : 'the far'}; the top ${r.openAtUnbar === null ? '-' : r.openAtUnbar[0] ? 'open' : 'shut'}, the bottom ${r.openAtUnbar === null ? '-' : r.openAtUnbar[1] ? 'open' : 'shut'}; ${r.gateTicks} ticks from the unbarring to the wall; through ${r.passOff === null ? '-' : f2(r.passOff)} L from the gate's own place`);
+      }
       const n = rides.length;
       const count = (is: (r: Ride) => boolean): number => rides.filter(is).length;
       const gateTicks = rides.filter((r) => r.gate !== 0).map((r) => r.gateTicks).sort((a, b) => a - b);
