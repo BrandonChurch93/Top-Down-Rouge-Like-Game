@@ -47,6 +47,7 @@
 //     --revive <step> ... --film <lead>,<tail> [--on yes]   no sheet's pictures: a clip of the rise at the game's own speed, into --out
 //     --revive <step> ... --near <L>               who stands within <L> of him by the rules on each picture, into revive.json
 //     --floor <step> [--place "dx,dy;dx,dy" --after 30]   no still: the field at <step>; with --place his picture alone on those pieces of it, plain and with the aura
+//     --floor ... --place ... --gallop          each piece once more with his item made to say the whole riding speed by the page's hand (gallop-<i>.png)
 //     --floor ... --gold "name=key:value,key:value;name=..."   THE GOLD AFTER A RISE ON A SHEET (BUILD-43, 5; level.ts, `gold`): beside each picture
 //                                               of the game's look, the same moment with each of those (gold-<name>-<i>.png). A key is a lever of
 //                                               rig.json's `look`, or `ring` (1: the ring by the page's hand in his own item) or `across` (the
@@ -450,6 +451,12 @@ try {
         for (const [i, [dx, dy]] of places.entries()) {
           await page.evaluate(([x, y]) => window.riderLevel.place(x, y), [dx, dy]);
           fact.plain.push(await shot(`plain-${i}`));
+          // --gallop: the same piece once more, his item made to say the whole riding speed by the page's hand (level.ts, `gallop`)
+          if (a.gallop) {
+            await page.evaluate(() => window.riderLevel.gallop(true));
+            (fact.gallop ??= []).push(await shot(`gallop-${i}`));
+            await page.evaluate(() => window.riderLevel.gallop(false));
+          }
         }
         await page.evaluate(() => window.riderLevel.place(null, 0));
         fact.rise = await page.evaluate(() => window.riderLevel.rise());
