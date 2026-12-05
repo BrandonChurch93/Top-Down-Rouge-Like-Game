@@ -1,5 +1,5 @@
 {
- "tree": "TREE: bac879935e23aa42b0956be6253addc71296a700, with 4 uncommitted file(s) of src/ or assets-src/",
+ "tree": "TREE: 66bdb49129c4cf057032424e619543d4796747af, with 23 uncommitted file(s) of src/ or assets-src/",
  "main": "main 5c604899",
  "every": 1,
  "stepHz": 60,
@@ -482,73 +482,73 @@
      "clip": "card",
      "tick": 56,
      "key": "strike-1",
-     "heightPx": 98,
-     "widthPx": 109,
-     "pixels": 6969
+     "heightPx": 87,
+     "widthPx": 114,
+     "pixels": 6451
     },
     {
      "clip": "card",
      "tick": 57,
      "key": "strike-1",
-     "heightPx": 97,
-     "widthPx": 109,
-     "pixels": 6899
+     "heightPx": 86,
+     "widthPx": 114,
+     "pixels": 6388
     },
     {
      "clip": "card",
      "tick": 58,
      "key": "strike-1",
-     "heightPx": 96,
-     "widthPx": 110,
-     "pixels": 6824
+     "heightPx": 85,
+     "widthPx": 114,
+     "pixels": 6304
     },
     {
      "clip": "card",
      "tick": 59,
      "key": "strike-2",
-     "heightPx": 94,
-     "widthPx": 97,
-     "pixels": 6126
+     "heightPx": 87,
+     "widthPx": 107,
+     "pixels": 6371
     },
     {
      "clip": "card",
      "tick": 60,
      "key": "strike-2",
-     "heightPx": 93,
-     "widthPx": 97,
-     "pixels": 6069
+     "heightPx": 87,
+     "widthPx": 107,
+     "pixels": 6327
     },
     {
      "clip": "card",
      "tick": 61,
      "key": "strike-3",
-     "heightPx": 96,
-     "widthPx": 104,
-     "pixels": 7017
+     "heightPx": 86,
+     "widthPx": 113,
+     "pixels": 7008
     },
     {
      "clip": "card",
      "tick": 62,
      "key": "strike-3",
-     "heightPx": 95,
-     "widthPx": 104,
-     "pixels": 6965
+     "heightPx": 86,
+     "widthPx": 112,
+     "pixels": 6953
     },
     {
      "clip": "card",
      "tick": 63,
      "key": "strike-4",
-     "heightPx": 92,
-     "widthPx": 109,
-     "pixels": 6440
+     "heightPx": 89,
+     "widthPx": 105,
+     "pixels": 6185
     },
     {
      "clip": "card",
      "tick": 64,
      "key": "strike-4",
-     "heightPx": 91,
-     "widthPx": 109,
-     "pixels": 6408
+     "heightPx": 89,
+     "widthPx": 105,
+     "pixels": 6164
     },
     {
      "clip": "card",
@@ -1293,73 +1293,73 @@
      "clip": "card",
      "tick": 56,
      "key": "strike-1",
-     "heightPx": 117,
-     "widthPx": 130,
-     "pixels": 9837
+     "heightPx": 103,
+     "widthPx": 136,
+     "pixels": 9112
     },
     {
      "clip": "card",
      "tick": 57,
      "key": "strike-1",
-     "heightPx": 116,
-     "widthPx": 130,
-     "pixels": 9710
+     "heightPx": 102,
+     "widthPx": 136,
+     "pixels": 9011
     },
     {
      "clip": "card",
      "tick": 58,
      "key": "strike-1",
-     "heightPx": 114,
-     "widthPx": 130,
-     "pixels": 9592
+     "heightPx": 101,
+     "widthPx": 136,
+     "pixels": 8912
     },
     {
      "clip": "card",
      "tick": 59,
      "key": "strike-2",
-     "heightPx": 112,
-     "widthPx": 115,
-     "pixels": 8629
+     "heightPx": 104,
+     "widthPx": 128,
+     "pixels": 8981
     },
     {
      "clip": "card",
      "tick": 60,
      "key": "strike-2",
-     "heightPx": 111,
-     "widthPx": 115,
-     "pixels": 8548
+     "heightPx": 103,
+     "widthPx": 128,
+     "pixels": 8903
     },
     {
      "clip": "card",
      "tick": 61,
      "key": "strike-3",
-     "heightPx": 114,
-     "widthPx": 125,
-     "pixels": 9877
+     "heightPx": 103,
+     "widthPx": 134,
+     "pixels": 9905
     },
     {
      "clip": "card",
      "tick": 62,
      "key": "strike-3",
-     "heightPx": 113,
-     "widthPx": 124,
-     "pixels": 9806
+     "heightPx": 102,
+     "widthPx": 134,
+     "pixels": 9828
     },
     {
      "clip": "card",
      "tick": 63,
      "key": "strike-4",
-     "heightPx": 109,
-     "widthPx": 129,
-     "pixels": 9066
+     "heightPx": 106,
+     "widthPx": 124,
+     "pixels": 8707
     },
     {
      "clip": "card",
      "tick": 64,
      "key": "strike-4",
-     "heightPx": 109,
-     "widthPx": 129,
-     "pixels": 9021
+     "heightPx": 106,
+     "widthPx": 124,
+     "pixels": 8680
     },
     {
      "clip": "card",
@@ -1630,6 +1630,6 @@
  },
  "sheet": {
   "name": "Dusk Knight - Brigand Crossbowman elite, its attack's keys, with the rim beside the approved EN11-2 on land 1's painted floor, wide and upright phone at 100 and 300 percent (main 5c604899) - 2830x4352.jpg",
-  "bytes": 2653246
+  "bytes": 2641325
  }
 }

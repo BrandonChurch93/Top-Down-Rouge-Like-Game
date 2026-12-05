@@ -114,22 +114,22 @@
     {
       "name": "strike-1",
       "file": "keys/strike-1.png",
-      "from": "original/e2_strike.png"
+      "from": "original/e3_strike.png"
     },
     {
       "name": "strike-2",
       "file": "keys/strike-2.png",
-      "from": "original/e2_strike.png"
+      "from": "original/e3_strike.png"
     },
     {
       "name": "strike-3",
       "file": "keys/strike-3.png",
-      "from": "original/e2_strike.png"
+      "from": "original/e3_strike.png"
     },
     {
       "name": "strike-4",
       "file": "keys/strike-4.png",
-      "from": "original/e2_strike.png"
+      "from": "original/e3_strike.png"
     },
     {
       "name": "recovery-1",
@@ -269,22 +269,22 @@
     {
       "name": "edge-strike-1",
       "file": "edge/strike-1.png",
-      "from": "original/e2_strike.png"
+      "from": "original/e3_strike.png"
     },
     {
       "name": "edge-strike-2",
       "file": "edge/strike-2.png",
-      "from": "original/e2_strike.png"
+      "from": "original/e3_strike.png"
     },
     {
       "name": "edge-strike-3",
       "file": "edge/strike-3.png",
-      "from": "original/e2_strike.png"
+      "from": "original/e3_strike.png"
     },
     {
       "name": "edge-strike-4",
       "file": "edge/strike-4.png",
-      "from": "original/e2_strike.png"
+      "from": "original/e3_strike.png"
     },
     {
       "name": "edge-recovery-1",

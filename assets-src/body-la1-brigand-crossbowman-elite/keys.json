@@ -1,5 +1,5 @@
 {
- "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of EN1-4; it sets the sheet's scale and is not a key. `anchor`: the column a key is set on: `weight`, the middle of its paint's weight (see cut-keys.py, point 4). `quarrel`: where the crimson quarrel lies on the bow (`on`), where the bow is empty (`off`), and the keys whose quarrel the take cut off at the sheet's edge and quarrel.py puts back from the approved figure (`putBack`). This elite's own sheets (e1_move.png, e2_arrival.png, e2_death.png, e2_idlehit.png, e2_strike.png, e2_windup.png; own.json) hold its own keys of arrival, death, hit, idle, move, strike, windup; every other key is its regular's.",
+ "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of EN1-4; it sets the sheet's scale and is not a key. `anchor`: the column a key is set on: `weight`, the middle of its paint's weight (see cut-keys.py, point 4). `quarrel`: where the crimson quarrel lies on the bow (`on`), where the bow is empty (`off`), and the keys whose quarrel the take cut off at the sheet's edge and quarrel.py puts back from the approved figure (`putBack`). This elite's own sheets (e1_move.png, e2_arrival.png, e2_death.png, e2_idlehit.png, e2_windup.png, e3_strike.png; own.json) hold its own keys of arrival, death, hit, idle, move, strike, windup; every other key is its regular's.",
  "reference": {
   "key": "EN1-4",
   "heightPx": 405
@@ -50,8 +50,9 @@
    "windup-3",
    "windup-4"
   ],
-  "e2_strike.png": [
+  "e3_strike.png": [
    "cal",
+   "unused",
    "strike-1",
    "strike-2",
    "strike-3",

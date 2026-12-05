@@ -8,6 +8,25 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 5, 2026, 8:12 AM MT, THE ELITE CROSSBOWMAN'S STRIKE, ITS SECOND TAKE (the 7th of the body): the shot starts in the wind-up's kneel. NOT A HAND-IN.
+
+WHY: fault 10 of his RECIPE (the pop at the snap), my Question 2 of the 7:55 AM mail with my pick, `I make it now unless you say no`. No word against it had come when the take was made at 7:58 AM MT.
+
+BEFORE THE TAKE, the check whether the pop was the pose or the scale (it could have been cured by code): MEASURED on the cut keys, the hood's widest run of teal in its first 45 rows: move 80 to 94 px, wind-up 85 to 92 (windup-4 not readable this way: the lifted arm's cloak joins the hood), strike 77 to 79 (strike-3 not readable: the flicked cloak joins the hood). The hoods are within a sixth of one another and the strike's is the SMALLER, so the kneeling keys were not drawn small against the strike's: the pop was the pose (strike 331 px of source above the feet against windup-4's 282), and a scale mend by code would not have cured it. STATED, not a test: one script run of mine, no test holds it.
+
+THE TAKE: `original/e3_strike.png`, model `gpt_image_2_6_flare` named in the call, 16:9, transparent, 2172x724, 1,147,969 B, sha256 `faf54b4d974215628b4a4498d44e7d7c4ae3a16e59818eb1283d81dafd2a5a83`. Passed in: the two pictures of the other six takes and, third, `passed-in/windup-4-cut.png` (his own kept key). EN11-2 was NOT passed in, against my 7:55 AM mail's word: the set is one lightness by the lead's 7:25 AM ruling. Six figures: the approved pose (the measure), `windup-4` asked as a copy (no key), four strike keys. Looked at whole at its full size on grey: no letter, no number, no brand, no crimson on the four strike figures. The first strike take stands in `original/not-kept/e2_strike.png`. Takes of the body: 7 made, 6 kept, 3 of 10 left.
+
+MEASURED after `make.py` (0), `npm run art` (0; la1 1,565 frames, 9 sheets, 127,126,672 B of picture memory; the pack is not committed) and `act-proof.py attack` (0):
+- source keys above the feet's line: strike 291, 303, 310, 322 (were 331, 328, 331, 330); windup-4 282; recovery-1 367.
+- the game's painter, with the rim: wide 76 px at tick 55, 87 px at tick 56 (was 98); upright phone 90 to 103 px (was 117). Strike 87, 87, 86, 89 wide; 103, 104, 103, 106 upright.
+- what is left of the step at the snap is the code's stretch on a strike's first tick (`src/world/bodies/clip.ts` l.234), not the paint: the painted keys step 282 to 291 of 405.
+- the measure of colour again (`tone-proof.py`): strike as cut luminance 79.3, chroma 20.5 (the first strike 84.7; 22.3); all 31 keys 82.2; 22.7; the setting toward EN11-2 would be L* to the power 0.7632, chroma times 1.4202. The clips run 78.8 to 86.1, the walk 80.8: one set still.
+- quick list (tests/world/bodies, tests/world/rider, tests/engine-math.test.ts, tests/no-clock.test.ts) after the pack: 70 files, 1,112 passed, 0 failed, 36 skipped. tsc --noEmit 0.
+
+NOT RUN: the whole npm test, the build, the played picture-memory check, the ledger on this pack, the outline judge, a level played with him. The iPad and the sideways phone are not drawn. The stand and fall sheets were not remade (no key of theirs changed).
+
+FAULTS a fresh eye would name on the new strike: the rear arm jumps from behind the hood (`windup-4`) to the stock (`strike-1`) in one tick (it reads as the loosing; no cure offered); `strike-3`'s cloak flares wide to the left (width 113 px against 107 at the wide window), as asked; the last strike key does not lift the knee as asked, so the rise of 11 px to `recovery-1` (89 to 100 wide) falls on the recovery's first tick.
+
 ## Dec 5, 2026, 7:53 AM MT, THE ELITE CROSSBOWMAN'S KEYS BESIDE EN11-2, THE MEASURE AND THE OFFER OF A SETTING AT THE CUT; the Rammer's hand-in of 7:21 AM written down. NOT A HAND-IN OF THE ELITE.
 
 Working minutes: 2,768 (start Dec 3, 12:53 AM MT). Working branch `agent/world-bodies-lines`; it holds main `5c6048991dc6201c6fff1fdd63265e876e0c529c` (T46's landing, merged as 6a400af5e).

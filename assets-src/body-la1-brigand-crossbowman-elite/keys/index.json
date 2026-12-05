@@ -398,71 +398,71 @@
    ]
   },
   "strike-1": {
-   "sheet": "original/e2_strike.png",
-   "sheetSha256": "0fb891002ebc77f857627ca16f563274f2951f22bc3b44716d887e687a8b24f1",
+   "sheet": "original/e3_strike.png",
+   "sheetSha256": "faf54b4d974215628b4a4498d44e7d7c4ae3a16e59818eb1283d81dafd2a5a83",
    "sheetBox": [
-    448,
-    197,
-    850,
-    571
+    733,
+    277,
+    1100,
+    564
    ],
-   "factor": 0.88621,
+   "factor": 1.01504,
    "box": [
-    231,
-    269,
-    356,
-    331
+    221,
+    309,
+    373,
+    291
    ]
   },
   "strike-2": {
-   "sheet": "original/e2_strike.png",
-   "sheetSha256": "0fb891002ebc77f857627ca16f563274f2951f22bc3b44716d887e687a8b24f1",
+   "sheet": "original/e3_strike.png",
+   "sheetSha256": "faf54b4d974215628b4a4498d44e7d7c4ae3a16e59818eb1283d81dafd2a5a83",
    "sheetBox": [
-    900,
-    203,
-    1238,
-    573
+    1106,
+    265,
+    1448,
+    564
    ],
-   "factor": 0.88621,
+   "factor": 1.01504,
    "box": [
-    247,
-    272,
-    300,
-    328
+    233,
+    297,
+    347,
+    303
    ]
   },
   "strike-3": {
-   "sheet": "original/e2_strike.png",
-   "sheetSha256": "0fb891002ebc77f857627ca16f563274f2951f22bc3b44716d887e687a8b24f1",
+   "sheet": "original/e3_strike.png",
+   "sheetSha256": "faf54b4d974215628b4a4498d44e7d7c4ae3a16e59818eb1283d81dafd2a5a83",
    "sheetBox": [
-    1318,
-    197,
-    1717,
-    571
+    1441,
+    259,
+    1820,
+    564
    ],
-   "factor": 0.88621,
+   "factor": 1.01504,
    "box": [
-    235,
-    269,
-    354,
-    331
+    211,
+    290,
+    385,
+    310
    ]
   },
   "strike-4": {
-   "sheet": "original/e2_strike.png",
-   "sheetSha256": "0fb891002ebc77f857627ca16f563274f2951f22bc3b44716d887e687a8b24f1",
+   "sheet": "original/e3_strike.png",
+   "sheetSha256": "faf54b4d974215628b4a4498d44e7d7c4ae3a16e59818eb1283d81dafd2a5a83",
    "sheetBox": [
-    1761,
-    201,
-    2160,
-    573
+    1834,
+    254,
+    2170,
+    571
    ],
-   "factor": 0.88621,
+   "factor": 1.01504,
    "box": [
-    233,
-    270,
-    354,
-    330
+    239,
+    278,
+    341,
+    322
    ]
   },
   "death-1": {
