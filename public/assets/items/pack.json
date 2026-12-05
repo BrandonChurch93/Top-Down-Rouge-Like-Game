@@ -5,7 +5,7 @@
  "note": "Single pictures a screen places by name, made by pipeline/art/items.mjs inside npm run art from assets-src/items/recipe.json; never by hand. Each is a plain crop of its original by the planning's own index; nothing is repainted. `sheets[]` is the list of the files, `frames{}` traces each to its original (tools/marks.mjs).",
  "maxPx": 432,
  "sources": {
-  "assets-src/items/recipe.json": "0efdc6efe6b93a831d80ecda31795d03b047727a30a0b33a952bc126edc7c5bf"
+  "assets-src/items/recipe.json": "abb5ba57fd410090404fd8e6b59f7aba6e7cc35c4a733b0dfa78b03ab50d5a0a"
  },
  "originals": {
   "assets-src/items/original/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png": "b5e2ad11e5749887240fd8dfc8b574053d3b8c3bc9796d5392cbca0575ebf168",
@@ -33,6 +33,8 @@
   "assets-src/items/original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png": "801dcb97d5352b816d714e5487f15cccd06991a3a3359845c436eaa3e25ae9fa",
   "assets-src/items/original/Rouge lite Game - Round 4 WE-FU3-3 - Clean - 1254x1254.png": "17307b04a2c77bf6462950f4d16ac897dd8efa50c35840935f101a281fa17dd3",
   "assets-src/items/original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png": "d3edd91204ef9ffc43ff4d520e6173e82d078717b6c80f535bf2e6c6545f5141",
+  "assets-src/items/original/Rouge lite Game - Round 3 PA3 - Clean - 1672x941.png": "767ebeaa14840f883407bc456991b1603853cac05dca41dd01ffd93443d8f2db",
+  "assets-src/items/original/Rouge lite Game - Round 3 PA4 - Clean - 1672x941.png": "acbd1e8f008d721a4fb043be96d360950f0cbb42148afe5e098349ee49ae4e59",
   "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png": "872faaa51d83d533905656b752b9327c7c859e60ea23e13f59f505592babe9b0",
   "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png": "44fb64aecbfb3318a617fbd670aa370de3b9fea1b0a78144121b5a5c3573f7f1",
   "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png": "6c29db7efee03456f893b1259ef95296fc25e432a6165d630a5f20d9c4013d49",
@@ -287,6 +289,22 @@
    "height": 432,
    "bytes": 24474,
    "sha256": "af56769d1c0a06a255dd4d27e8e6913cbe14925d0defbf3caf829879ff9ff89d",
+   "hold": "asked"
+  },
+  {
+   "file": "pickup_gold.webp",
+   "width": 432,
+   "height": 293,
+   "bytes": 47642,
+   "sha256": "467732451b31d732285dc64b19335f3b4b1f499c0da100848fcc06732ef3e659",
+   "hold": "asked"
+  },
+  {
+   "file": "pickup_heal.webp",
+   "width": 283,
+   "height": 375,
+   "bytes": 41798,
+   "sha256": "ebdb0d76fe0a52239ef38dcc4c884fd5d7e25026ca9e6b324893c91235a5da9d",
    "hold": "asked"
   },
   {
@@ -661,144 +679,156 @@
     "assets-src/items/original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png"
    ]
   },
-  "plague_mire/whole": {
+  "pickup_gold/whole": {
    "sheet": 31,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA3 - Clean - 1672x941.png"
+   ]
+  },
+  "pickup_heal/whole": {
+   "sheet": 32,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA4 - Clean - 1672x941.png"
+   ]
+  },
+  "plague_mire/whole": {
+   "sheet": 33,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png"
    ]
   },
   "pyre_nova/whole": {
-   "sheet": 32,
+   "sheet": 34,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png"
    ]
   },
   "relic_barding/whole": {
-   "sheet": 33,
+   "sheet": 35,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
    ]
   },
   "relic_fletching/whole": {
-   "sheet": 34,
+   "sheet": 36,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
    ]
   },
   "relic_gamblers_bones/whole": {
-   "sheet": 35,
+   "sheet": 37,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
    ]
   },
   "relic_gilded_spurs/whole": {
-   "sheet": 36,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
-   ]
-  },
-  "relic_grimoire/whole": {
-   "sheet": 37,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
-   ]
-  },
-  "relic_hourglass/whole": {
    "sheet": 38,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
    ]
   },
-  "relic_lodestone/whole": {
+  "relic_grimoire/whole": {
    "sheet": 39,
    "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
    ]
   },
-  "relic_quiver/whole": {
+  "relic_hourglass/whole": {
    "sheet": 40,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
    ]
   },
-  "relic_reliquary/whole": {
+  "relic_lodestone/whole": {
    "sheet": 41,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
    ]
   },
-  "relic_scholars_crown/whole": {
+  "relic_quiver/whole": {
    "sheet": 42,
    "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
    ]
   },
-  "relic_trolls_heart/whole": {
+  "relic_reliquary/whole": {
    "sheet": 43,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
    ]
   },
-  "relic_whetstone/whole": {
+  "relic_scholars_crown/whole": {
    "sheet": 44,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_trolls_heart/whole": {
+   "sheet": 45,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_whetstone/whole": {
+   "sheet": 46,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
    ]
   },
   "rime_glaive/whole": {
-   "sheet": 45,
+   "sheet": 47,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png"
    ]
   },
   "rune_stones/whole": {
-   "sheet": 46,
+   "sheet": 48,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png"
    ]
   },
   "saints_ray/whole": {
-   "sheet": 47,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png"
-   ]
-  },
-  "spiked_flail/whole": {
-   "sheet": 48,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png"
-   ]
-  },
-  "storm_falcons/whole": {
    "sheet": 49,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png"
    ]
   },
-  "stormward_snares/whole": {
+  "spiked_flail/whole": {
    "sheet": 50,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "storm_falcons/whole": {
+   "sheet": 51,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "stormward_snares/whole": {
+   "sheet": 52,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 4 WE-FU3-2 - Clean - 1254x1254.png"
    ]
   },
   "the_wild_hunt/whole": {
-   "sheet": 51,
+   "sheet": 53,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 4 WE-FU4-1 - Clean - 1254x1254.png"
    ]
   },
   "thunder_bell/whole": {
-   "sheet": 52,
+   "sheet": 54,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png"
    ]
   },
   "unbroken_charge/whole": {
-   "sheet": 53,
+   "sheet": 55,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 4 WE-FU3-1 - Clean - 1254x1254.png"
    ]
   }
  },
- "memoryBytes": 35410816
+ "memoryBytes": 36341620
 }
