@@ -58,13 +58,14 @@ The largest free trims, by the bytes a cut to the widest draw would give back:
 
 ## Drawn larger than cut
 
-The 50 files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's `from`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more. REASONED, nothing made: every one cut at its widest draw would load 60,057,036 B more than now; each of the 36 that a judged window draws larger, cut at its widest draw in a judged window, 34,825,172 B more.
+The 50 files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's `from`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more. REASONED, nothing made: every one cut at its widest draw would load 62,746,332 B more than now; each of the 36 that a judged window draws larger, cut at its widest draw in a judged window, 37,069,700 B more.
 
 | File | px | Drawn at, times its cut (window; layout) | In a judged window, times its cut (window) | The kept original | Its px | Holds the px of the widest draw |
 |---|---|---|---|---|---|---|
 | `kit/bar.groove.track.png` | 515 x 30 | 4.30 (3840 x 2160; codex_achievements/list_save_a_computer_t150) | 2.43 (2048 x 1536) | `original/redraw/bar.groove.track.track.png` | 515 x 30 | no |
 | `kit/bar.groove.track.well.png` | 515 x 30 | 4.30 (3840 x 2160; codex_achievements/list_save_a_computer_t150) | 2.43 (2048 x 1536) | `original/redraw/bar.groove.track.track.png` | 515 x 30 | no |
 | `kit/strip.parchment.png` | 771 x 93 | 3.07 (1290 x 2796; evolution/evolution_m4_upright_phone_t150) | 2.81 (1179 x 2556) | `original/redraw/strip.parchment.strip.png` | 771 x 93 | no |
+| `kit/pill.dark.plain.h160.png` | 847 x 160 | 2.95 (1290 x 2796; fusion/fusion_m4_upright_phone_t150) | 2.70 (1179 x 2556) | `original/redraw/pill.dark.plain_h160.png` | 847 x 160 | no |
 | `kit/icon.coin.png` | 58 x 42 | 2.90 (3840 x 2160; abandon_confirm/abandon_and_ride_computer_t150) | 2.18 (1179 x 2556) | `original/redraw/icon.coin_stack.png` | 58 x 42 | no |
 | `kit/plate.note.png` | 1066 x 150 | 2.88 (1290 x 2796; import_save/focus_cancel_upright_phone_t150) | 2.63 (1179 x 2556) | `original/redraw/plate.note.plate.png` | 1066 x 150 | no |
 | `kit/icon.hits_taken.png` | 33 x 36 | 2.81 (3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 2.04 (2556 x 1179) | `original/redraw/icon.stat.hits_taken.png` | 33 x 36 | no |
@@ -75,7 +76,6 @@ The 50 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/bar.boss.dread.floor.png` | 1909 x 38 | 2.00 (3840 x 2160; boss_bar/bar_dread_computer) | 1.26 (2048 x 1536) | `original/drafts/Rouge lite Game - Round 7 Kit Bar Boss Dread Floor Cut From The Track Floor - 1909x38.png` | 1909 x 38 | no |
 | `kit/pill.pale.png` | 206 x 54 | 2.00 (3840 x 2160; banish_confirm/banish_carried_computer_t150) | 1.67 (2556 x 1179) | `original/redraw/pill.pale.pill.png` | 206 x 54 | no |
 | `kit/pill.dark.png` | 302 x 90 | 1.96 (3840 x 2160; buy_confirm/focus_trap_computer) | 1.10 (2556 x 1179) | `original/redraw/pill.dark.pill.png` | 302 x 90 | no |
-| `kit/pill.dark.plain.h160.png` | 847 x 160 | 1.94 (1290 x 2796; fusion/fusion_m4_upright_phone_t125) | 1.77 (1179 x 2556) | `original/redraw/pill.dark.plain_h160.png` | 847 x 160 | no |
 | `kit/well.art.png` | 564 x 540 | 1.83 (3840 x 2160; codex_bestiary/land_filter_selected_computer_t125) | 1.65 (2556 x 1179) | `original/redraw/well.art.normal.png` | 564 x 540 | no |
 | `kit/bar.escape.track.well.png` | 698 x 44 | 1.73 (3840 x 2160; boss_bar/bar_runner_paused_computer) | 1.09 (2048 x 1536) | `original/redraw/bar.escape.track.track.png` | 698 x 44 | no |
 | `kit/card.frame.default.png` | 1075 x 374 | 1.71 (3840 x 2160; banish_confirm/banish_carried_computer) | 1.28 (2556 x 1179) | `original/redraw/card.frame.default.frame.png` | 1075 x 374 | no |
@@ -181,7 +181,7 @@ The 50 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/card.frame.dark.png` | 658 x 254 | 668,528 | 641 (0.973; 1290 x 2796; buy_confirm/focus_trap_upright_phone) | 586 | 17 |  | chest, teach_captions |  | buy_confirm |  |
 | `kit/plate.note.png` | 1066 x 150 | 639,600 | 3068 (2.878; 1290 x 2796; import_save/focus_cancel_upright_phone_t150) | 2804 | -2002 |  | chest |  | refund_confirm |  |
 | `kit/stepper.plate.webp` | 1146 x 132 | 605,088 | 1140 (0.995; 1290 x 2796; save_notices/controller_lost_menu_upright_phone) | 1042 | 6 |  | save_notices | settings |  |  |
-| `kit/pill.dark.plain.h160.png` | 847 x 160 | 542,080 | 1645 (1.941; 1290 x 2796; fusion/fusion_m4_upright_phone_t125) | 1503 | -798 |  | evolution, fusion |  |  |  |
+| `kit/pill.dark.plain.h160.png` | 847 x 160 | 542,080 | 2503 (2.954; 1290 x 2796; fusion/fusion_m4_upright_phone_t150) | 2287 | -1656 |  | evolution, fusion |  |  |  |
 | `kit/plate.row.webp` | 748 x 176 | 526,592 | 730 (0.976; 1290 x 2796; buy_confirm/single_purchase_upright_phone) | 668 | 18 |  | controller_lost, pause, save_notices | end_run_confirm, leave_prompt, remap_keys, restart_confirm, save_notices, settings | buy_confirm, defeat, refund_confirm, upgrades, victory |  |
 | `kit/pill.dark.riveted.png` | 821 x 156 | 512,304 | 976 (1.189; 2752 x 2064; buy_confirm/focus_trap_ipad) | 837 | -155 |  | chest, teach_captions |  | buy_confirm, defeat, victory |  |
 | `kit/tab.selected.png` | 608 x 172 | 418,304 | 608 (1.000; 2752 x 2064; buy_confirm/focus_trap_ipad) | 552 | 0 |  | controller_lost, pause, save_notices | end_run_confirm, leave_prompt, remap_keys, restart_confirm, save_notices, settings | buy_confirm |  |

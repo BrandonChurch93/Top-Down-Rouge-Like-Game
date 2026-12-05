@@ -1202,6 +1202,14 @@ export function build(root = ROOT, given = {}) {
     if (kind === 'frame') out.slice = row.slice;
     if (kind === 'plate') out.caps = row.caps;
     for (const k of CARRIED) if (row[k] !== undefined) out[k] = row[k];
+    // The kit's own caps (OWN_CAPS): the right cap as short as the left, the run what they leave; the record's said beside them.
+    if (kind === 'plate' && OWN_CAPS.includes(name)) {
+      const cap = Math.min(...row.caps);
+      out.caps_record = row.caps;
+      out.caps = [cap, cap];
+      out.caps_says = OWN_CAPS_SAYS;
+      if (typeof out.run === 'number') out.run += row.caps[0] + row.caps[1] - cap - cap;
+    }
     // A row whose picture is baked narrower says so, and by how much; its run is shorter by the same px.
     const n = narrow[row.original];
     if (n && row.turned !== true) {

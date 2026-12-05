@@ -3,6 +3,7 @@
 // that lists every place where a plate of the kit is drawn with no run left; red first").
 //
 //   node pipeline/art/ui_kit.no_run.mjs            the list, by part and screen
+//   node pipeline/art/ui_kit.no_run.mjs --where <part> <layout>   every place the layouts beginning so draw the part, as JSON
 //   node pipeline/art/ui_kit.no_run.mjs --json     the same as JSON on the standard output (read by the kit's test)
 //   node pipeline/art/ui_kit.no_run.mjs --check    exit 1 where a place is not one of KNOWN
 //
@@ -43,7 +44,7 @@ const screenOf = (layout) => layout.split('/')[0];
 /** Every place with no run, and those that are not known: { places, byPart: { part: { screens: { screen: count } } }, unknown: [place] }. */
 export async function noRunOf(root = ROOT) {
   const made = build(root);
-  const { noRun } = await drawsOf(root, made);
+  const { noRun, plates } = await drawsOf(root, made);
   const byPart = {};
   const unknown = [];
   for (const p of noRun) {
@@ -51,12 +52,18 @@ export async function noRunOf(root = ROOT) {
     screens[screenOf(p.layout)] = (screens[screenOf(p.layout)] ?? 0) + 1;
     if (!(KNOWN[p.part]?.screens ?? []).includes(screenOf(p.layout))) unknown.push(p);
   }
-  return { places: noRun, byPart, unknown, faults: made.faults };
+  return { places: noRun, byPart, unknown, faults: made.faults, plates };
 }
 
 async function main(argv) {
   const got = await noRunOf(ROOT);
-  if (argv.includes('--json')) { console.log(JSON.stringify(got)); return; }
+  // --where <part> <layout>: every place the layouts whose name begins so draw the part, with the run left (for a proof sheet).
+  if (argv.includes('--where')) {
+    const [part, layout] = argv.slice(argv.indexOf('--where') + 1);
+    console.log(JSON.stringify(got.plates.filter((p) => p.part === part && p.layout.startsWith(layout ?? ''))));
+    return;
+  }
+  if (argv.includes('--json')) { console.log(JSON.stringify({ ...got, plates: undefined })); return; }
   for (const [part, row] of Object.entries(got.byPart).sort(([a], [b]) => (a < b ? -1 : 1))) {
     console.log(`${part}: ${Object.entries(row.screens).sort(([a], [b]) => (a < b ? -1 : 1)).map(([s, n]) => `${s} ${n}`).join(', ')}${KNOWN[part] ? '' : '  NOT KNOWN'}`);
   }

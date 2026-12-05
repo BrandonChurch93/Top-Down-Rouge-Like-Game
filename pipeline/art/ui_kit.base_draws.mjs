@@ -100,6 +100,7 @@ function windowsOf(root, W) {
  * (of the surest kind of measure there is for it, HOW); `windows` holds the same for each window by its name,
  * `rect` is the box of the element that draws it there, in px of the window, where the page gives it a place, and
  * `places` every layout that gives it a place (its largest there), by the window's name and the layout's.
+ * `plates`: every place a composed page draws a plate not turned ({ part, window, kind, layout, rect, scale: a px of the picture drawn as so many of the window, run: the px of the picture left between its caps }).
  * `noRun`: every place a composed page draws a plate with no run left between its caps ({ part, file, window, kind, layout, rect: the element's box in px of the window }).
  */
 export async function drawsOf(root, made) {
@@ -118,6 +119,7 @@ export async function drawsOf(root, made) {
     const draws = new Map();
     // (Every place a composed page draws a plate with no run left: NONE above. A turned plate is not read: none is drawn so.)
     const noRun = [];
+    const plates = [];
     const sizes = JSON.parse(readFileSync(join(root, RULES), 'utf8')).shapes;
     let how = HOW[0];
     const keep = (file, scale, win, layout, shown, rect, words = false) => {
@@ -146,6 +148,7 @@ export async function drawsOf(root, made) {
       const l = K.lay(register, piece, rect);
       const box = place ?? undefined;
       if (l.kind === 'slices') keep(fileOf(l.address), l.scale, win, layout, undefined, box, words);
+      if (l.kind === 'slices' && how === HOW[0] && register.parts[l.part].kind === 'plate' && register.parts[l.part].turned !== true) plates.push({ part: l.part, window: win.name, kind: win.kind, layout, rect: [rect.x, rect.y, rect.width, rect.height], scale: l.scale, run: l.width - l.cut.left - l.cut.right });
       if (l.kind === 'slices' && how === HOW[0] && register.parts[l.part].kind === 'plate' && register.parts[l.part].turned !== true && !(l.width - l.cut.left - l.cut.right > NONE)) noRun.push({ part: l.part, file: fileOf(l.address), window: win.name, kind: win.kind, layout, rect: [rect.x, rect.y, rect.width, rect.height] });
       else if (l.kind === 'whole') { const row = register.parts[l.part]; const [w, h] = row.turned === true ? [row.size[1], row.size[0]] : row.size; keep(fileOf(l.address), Math.max(l.width / w, l.height / h), win, layout, undefined, box, words); }
       else if (l.kind === 'tiles') tiled(l.address, l.tiles, win, layout, box);
@@ -219,7 +222,7 @@ export async function drawsOf(root, made) {
         }
       }
     }
-    return { windows: windows.map((w) => ({ name: w.name, kind: w.kind, family: w.family, pxPerUnit: w.lay.pxPerUnit, width: w.spec.width, height: w.spec.height })), draws, noRun };
+    return { windows: windows.map((w) => ({ name: w.name, kind: w.kind, family: w.family, pxPerUnit: w.lay.pxPerUnit, width: w.spec.width, height: w.spec.height })), draws, noRun, plates };
   } finally {
     await server.close();
   }
