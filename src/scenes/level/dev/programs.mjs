@@ -8,9 +8,9 @@
 // game runs, by the names WebGL 2 itself gives them); the ride is loaded and its FIRST PICTURE drawn with no
 // step (as the app draws a land's first picture, src/app/game.ts, loop); then the ride is stepped tick by
 // tick and a picture drawn after each, to `seconds` of the ride.
-// What is read: the programs made before the first step, each by the name the engine writes into its source,
-// and its cost in ms (from the first word of its making to the card's answer that it is linked: read inside
-// the page by the page's own clock, which is a measure of the machine and reaches no rule and no pixel); and
+// What is read: the programs made before the first step, each by the name the engine writes into its source;
+// the length of the land's first picture and of every step with its picture, timed from this side (the page
+// reads no clock: tests/no-clock.test.ts), so a making's cost is its step's length over the middle one; and
 // every program made AFTER the first step, with the step at which it was made. The exit code is 0 only when
 // none was made after the first step. Facts to out/work/scene/programs/PROGRAMS[-windows].json.
 // No number of the game is typed here: the windows are config/showcase.json's, the steps a second the plan's.
