@@ -369,7 +369,23 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 // so the two are whole and inside the lines at every share of the tell and the point is at the far rim at
 // release. A lane too short or too thin to hold the two whole wears way B's band: never a tell without a
 // front. To undo: the fixture's share in paint.ts, laneChevrons.
-export const CHEVRON = { word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55 } as const;
+// THE TRAIN ON A CROSSING (the lead's ruling of Dec 5, 2026, 12:43 PM MT: "the train on a crossing (l.115
+// moving chevrons cover the crossing; FX6-4 shows one, two, three), red first").
+//   `train`: the item's `mark` that says a lane's tell wears the train. MINE UNTIL RULED, as `word` is: no
+//     builder writes it. The Cut-in keeps `word` and its two (l.131: "two chevrons slide down the line").
+//   `stepOf`: from one unit of the train to the next along the lane, as a share of the painted breadth.
+//   `trainMost`: a train is never more than so many units (a lane without end is never thrown for nor
+//     painted without end; a crossing as long as a wide window holds far fewer).
+//   `hair`: how near a whole step a length counts as one (a length in L; no size of the game).
+// PICK 61 (no line of the plan says how far the train's chevrons stand apart nor where they come from; the
+// approved FX6-4 at its three moments shows one, two, three, the newer nearer the attacker, about seven
+// tenths of the lane's painted breadth from point to point, read by eye: STATED): the lead unit runs as
+// PICK 59 says, and a unit stands again at every `stepOf` of the painted breadth behind it for as long as
+// it stands whole inside the two edge lines at the attacker's end. So the train is one unit at the tell's
+// first frame, grows by one each time the lead has run a step, never shrinks, and at release covers the
+// lane from the far rim back to within a step of the attacker's end. To undo: take `train` out of
+// paint.ts, wayAOf.
+export const CHEVRON = { word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55, train: 'chevronTrain', stepOf: 0.7, trainMost: 64, hair: 1e-6 } as const;
 
 // THE STRIPED LINGERING PATCH (FX8-4; game-plan/ENEMIES-behaviours.md l.55: "the separate pale rim arc drains;
 // the outline and stripes hold"; GAME-PLAN-settings.md l.136: the fixtures "are those of
