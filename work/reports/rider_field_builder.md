@@ -2,6 +2,56 @@
 
 Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 4:05 PM MT: B ZOOM 1, THE HAND-IN: the whole run on 031e0cc6 (the join with trial/t49-rides a3db6945: the rule, the barrier's words, the door's fact); this commit is report-only over the measured sha
+
+MEASURED in dk-run (the clone with the assets whole), detached at 031e0cc6304cf13cb5b1e1ded2713bc7dfb46b83, niced,
+ALONE (beside it: file reads, git, the lead's and the builders' mails; no test, tsc, build or node), 2:52:06 PM to
+4:03:20 PM MT, then the build to 4:03:39 PM:
+
+- `npm test`: plan-values equal; tsc --noEmit clean; vitest 1,407 files: 1,397 passed, 10 failed; tests: 22,875
+  passed, 35 failed, 8 expected fail, 103 skipped, 15 todo; 4,260.21 s. EXIT 1.
+- `npm run build`: EXIT 0; dist 135 MB; outside addresses that could be loaded: 0.
+- tests/sim/rider and tests/sim/field: 83 files, all green; in them the four level files of rule 7 (ipad 311 s,
+  phone-sideways 303 s, phone-upright 327 s, wide 297 s) and field-zoom-ridden (6 tests).
+- tests/world/kit/ui_kit.icon.test.ts: green (8 tests, 14 s).
+- Free disk after it: 2.6 GB of 25.
+- `node tools/replay.mjs replays/*.json judged/*.json`, 4:04 PM: 0 of 10; every one REFUSED (ReplayDataSetError:
+  made on d9acfedf, the tree's data set is 19436012). Red until the record, by the lead's word of 2:00 PM.
+
+THE 10 RED FILES, none of mine, each read in the run's own words:
+
+| file | failed | why |
+|---|---|---|
+| tests/sound/deaf.test.ts | 1 | the list is behind (three words a line names now): the sound builder's, by design on DV64 |
+| tests/sound/elite.test.ts | 1 | E076: 'enemyBeat' where 'enemyKilled.body' is expected: the same |
+| tests/sound/ends.test.ts | 1 | R017 ahead of the data's view: the same |
+| tests/sound/pairing.test.ts | 2 | B221, E076, E077 ahead of the file: the same |
+| tests/ui/ride-list.test.ts | 4 | the four stored rides are of data set d9acfedf, the tree is 19436012 |
+| tests/ui/words-made.test.ts | 4 | the same four stored rides, the same |
+| tests/capture/players-ride.test.ts | 19 | every stored and judged ride refused for the data set |
+| tests/ui/binders/results-line-row.test.ts | 1 | its stored ride (replays/, DV63's) played on DV64 comes to no Clear |
+| tests/bots/table-data.test.ts | 1 | bots/out/LA1.1.md names data set d9acfedf: made anew with the record |
+| tests/world/kit/ui_kit.portraits.test.ts | 1 | ENOENT references/approved/MANIFEST.sha256: MY CLONE'S sparse checkout (rule 1), not the tree |
+
+The last, MEASURED at 4:04 PM MT: with that one file written from HEAD (`git show HEAD:references/approved/MANIFEST.sha256`),
+`npx vitest run tests/world/kit/ui_kit.portraits.test.ts` is 6 of 6; the file was taken off again and the sparse
+checkout reapplied. The lead named three stored-ride files; five files here read a stored ride or the riders' table.
+
+THE RUN BEFORE IT, thrown away: begun alone at 2:37:15 PM on 1e1d4897, stopped by me at 2:49 PM for the door's
+fact (the entry under this one).
+
+FOR T50, STATED by the contract builder (its mail of 3:14 PM MT): its next child drops the guard, so a data that
+lacks field_zoom_start or the list is refused where the start is made. It meets my NAMELESS (field-zoom-bed.ts)
+and the LISTLESS of field-zoom-ridden.test.ts: mine to move over the main of T49, not before.
+
+OWED NEXT (the lead's mail of 2:32 PM MT): ONE table of the field's value at the start of every ring of every level
+of land 1, the four windows, the three start values under 1.00, in three columns of rule (A the numbers as they
+are; B field_zoom_full_share 0.40; C the numbers as they are and a ring's warning lifts the value to 1.00 for
+good), each by the rule's own sum and marked where a ride measured it. No code for B or C before the ruling.
+ALSO SAID at 2:38 PM MT, STATED by the rule's own sum, not ridden: LA1.10's first ring at 5:00 stands lower than
+the 3:30 ones (its level is 900 s long, so the floor is full at 9:00): 0.854 at a start of 0.67, 0.889 at 0.75,
+0.925 at 0.83.
+
 ## Dec 5, 2026, 2:51 PM MT: THE DOOR'S ONE FACT, fieldZoomRidden (the screens and app builder's mail of 2:45 PM MT on the lead's order of 2:35 PM); the whole run begun at 2:37 PM on 1e1d4897 was stopped for it at 2:49 PM and is thrown away
 
 - `src/sim/rider/field-zoom-ridden.ts`, `fieldZoomRidden(data: SimData): readonly number[]`: the rows of the
