@@ -2,9 +2,12 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## THREE FINDINGS AFTER THE HAND-IN afa2cbe4, NOTHING BUILT (Dec 4, 2026, 6:26 PM MT)
+## THREE FINDINGS AFTER THE HAND-IN afa2cbe4, NOTHING BUILT (Dec 4, 2026, written 6:23 PM MT by the machine's clock)
 
-Asked by the lead, 5:04 and 6:09 PM MT; mailed 6:19, 6:23 and 6:25 PM MT. All MEASURED on my machine, niced,
+Asked by the lead, 5:04 and 6:09 PM MT; mailed in three mails headed 6:19, 6:23 and 6:25 PM MT. THOSE HEADS ARE
+NOT CLOCK TIMES: all three were sent before 6:23:24 PM by the machine's clock (the second after 6:22:03 PM), each
+head typed ahead of the clock, as this entry's own first head was (6:26). The slip is the same one four times now:
+from here a time is pasted from `TZ=America/Boise date` run in the same step, never typed. All MEASURED on my machine, niced,
 nothing beside, headless Chromium with software GL (NO CARD), on the build of c950397a3 (the joined head of
 trial/t42 and my code); the probes are scratch (/tmp/zz-card-probe.mjs, /tmp/zz-levelup-probe.mjs), not in the
 tree. MY TWO CLOCK SLIPS, named by the lead's yes of 6:09 PM: the entry below was headed 5:22 PM and was written
