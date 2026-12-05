@@ -67,3 +67,71 @@ Painted in the style of image 1: painterly brush strokes, rich colour, crisp rea
 - The packer's file is kept as `part.waits.json`, not `part.json`: the packer reads `part.json` alone, and with it `tests/world/sheets/held.test.ts` is red against the committed packs (MEASURED: six faults, "the source assets-src/fx-quarrel/part.json is not in pack.json; run npm run art" and five like it) until the sheets builder packs the part. The packs of the game are the sheets builder's to commit, and nothing of the quarrel is in the game before the scene's seams for a shot land. With the file renamed: `held.test.ts` and `pack.test.ts`, 23 passed (MEASURED).
 - To make the sheets' pack (a trial pack outside the repository): copy the file to `part.json` in a side tree and run the packer there.
 - It is renamed to `part.json` in the rev that lays the quarrel in the game, with the sheets builder's count of land 1's room after it.
+
+## The stout round: takes 2 to 4 (Dec 5, 2026, 5:12 AM MT; the tripwire of 12: 4)
+
+By the lead's ruling of Dec 5, 2026, 5:11 AM MT on the sheet of the painted quarrel ("ONE MORE ROUND OF TAKES, three at most of your twelve, by 5:55 AM: a STOUT quarrel, as a crossbow's bolt is: the shaft about 0.05 L across, a broad four-sided iron head about 0.12 L across, two tall vanes about 0.12 L across at the tail, 0.50 L long at most ... the fit holds with NO ring at mid-shaft: measure it"). Three takes, made at once, each with `model: "gpt_image_2_6_flare"` named in the call, `aspect_ratio: "16:9"`, `background: "transparent"`. MEASURED on each file's own `caBX` block: `gpt-image-2.6-flare`. Passed in: approved FX6-1_m2 (whole) in all three; take 3 also `original/t1_quarrel.png` (this folder's own kept take, to be painted stouter). Nothing rejected was passed in. WORKING PICTURES: Brandon has not seen them. IN THE GAME: NO.
+
+| Take | File | sha256 | Bytes | Size | Breadth of its length: vanes / shaft / head (MEASURED, alpha over half) | Kept | Why |
+|---|---|---|---|---|---|---|---|
+| 2 | `original/t2_quarrel_stout.png` | `36ebe726e5caf2d556e553130101614bcfb322b4bbc14b0820dfaa1c04986c00` | 826,185 | 2061x763 RGBA | 0.2584 / 0.058 / 0.165 | NO | the vanes far broader than the head (a club more than a bolt), the shaft still slim |
+| 3 | `original/t3_quarrel_stout.png` | `ed1c003e3a27e7c8e3953da162d31656bf2dc392bf27947e237d39d9b8756d04` | 1,499,591 | 2048x768 RGBA | 0.2451 / 0.0691 / 0.1956 | YES, for the sheet | the stoutest of the round: thick shaft, a squat four-sided head with square shoulders, tall vanes |
+| 4 | `original/t4_quarrel_stout.png` | `620daa6950813fc33e58dbdc3a314bcd90f736356a38214de49cbfbb6b28cad3` | 712,352 | 2172x724 RGBA | 0.212 / 0.051 / 0.14 | NO | the slimmest of the round: its head no broader than take 1's |
+
+- The lead asked, of the length: shaft 0.10, head 0.24, vanes 0.24 (0.05, 0.12 and 0.12 L of 0.50 L). Take 1 stands at 0.166 / 0.044 / 0.142. No take reached the asked shaft or head; take 3 is nearest.
+- The danger colour (`research/round6/tools/danger_check.py`): take 2: 418,988 px of body, 0 in the window; take 3: 463,663 px, 0; take 4: 356,617 px, 0. PASS, all three.
+- `python3 assets-src/fx-quarrel/cut.py stout` cuts take 3 into `pieces/quarrel-stout.png` and `pieces/quarrel-stout-mask.png` (1956x506; the quarrel 1938 px long, that length standing for `shot_body_max_len_L`), writes `pieces/index-stout.json` and `part-stout.waits.json` (a part `fx-quarrel-stout` for the sheets' own trial pack; the packer does not read it in the repository).
+- The sheet and its measures: `stout_proof.py`, `proof/quarrel-stout-measured.json`, `proof/Dusk Knight - O1398 STOUT quarrel beside fitted and the code arrow, palest and darkest floor, four windows at 100 and a row at 300 percent - main 739c642a - 2800x1032.png`.
+- What a fresh eye would fault (kit/FAULTS.md): one thing reads as another (at 100 percent, in its two lines, the stout quarrel is a pink club, its tail broader than its head; no arrow); blurry where it should be sharp (head and vanes are a few pixels each; the facets and barbs are lost).
+
+### The prompts of the stout round, whole
+
+`t2_quarrel_stout.png`:
+
+```
+Image 1 is an approved painting from a hand-painted medieval fantasy top-down game; in it a crossbow bolt flies across grass. Use image 1 only for its painted style. Ignore its pink and crimson glow, its pink rim and its red streak completely: none of that is wanted. Do not copy the slim proportions of its bolt.
+
+Draw exactly one object, alone: a single STOUT crossbow bolt (a short, thick, heavy war quarrel with chunky, exaggerated game-piece proportions), lying perfectly level and pointing to the right, seen flat from directly above with no perspective and no tilt, centred, filling about three quarters of the picture's width, on a fully transparent background. The picture is a wide landscape. Nothing else is in it: no crossbow, no hand, no ground, no grass, no shadow, no glow, no trail, no motion streak, no sparks, no text, no letters, no numbers, no symbols, no frame.
+
+Its proportions matter most. The whole bolt is only about four times as long as it is broad at its widest. It must read as an arrow shape even when shrunk to the size of a fingernail:
+- THE SHAFT: a short, very thick, straight bar of dark seasoned wood, one tenth as thick as the whole bolt is long (as thick as a broom handle, never a thin stick), the same thickness along its whole length, with a few painted grain strokes and a soft highlight along its upper edge;
+- THE HEAD, at the right: a broad, heavy, four-sided head of forged grey iron, a squat pyramid seen from above as a wide triangle with four flat facets meeting at a raised middle ridge; at its rear its two square shoulders step out sharply from the shaft, so the head is almost two and a half times as broad as the shaft (about one quarter of the bolt's length across); it is about one quarter of the bolt's length long and ends in a sharp point; a bright worn edge and small dark hammer marks;
+- THE VANES, at the left: two tall, stiff vanes of tan-brown feather, one above and one below the shaft, mirror images of each other, each standing out from the shaft as far as the head's shoulders do, so the tail is exactly as broad as the head; each is a tall swept-back triangle with a straight rear edge and painted barbs, about one quarter of the bolt's length long; a short dark nock at the very end.
+The middle of the bolt, between vanes and head, shows the thick bare shaft. The bolt is symmetrical about its long axis.
+
+Painted in the style of image 1: painterly brush strokes, rich colour, crisp readable shapes, a thin dark brown-black painted outline round the whole object, lit softly and evenly from above. Its colours are dark wood brown, grey iron and tan feather only. No red, no crimson, no magenta, no pink and no purple anywhere, and no glow of any colour.
+```
+
+`t3_quarrel_stout.png`:
+
+```
+Image 1 is an approved painting from a hand-painted medieval fantasy top-down game; in it a crossbow bolt flies across grass. Use image 1 only for its painted style. Ignore its pink and crimson glow, its pink rim and its red streak completely: none of that is wanted. Do not copy the slim proportions of its bolt.
+
+Image 2 is a quarrel painted earlier for the same game. It is far too slim: its shaft is a needle. Paint it again as a STOUT crossbow bolt with the same painted look, the same colours and the same pose (perfectly level, pointing to the right, seen flat from directly above, centred), but with every part much thicker:
+- the wooden shaft two and a half times as thick as in image 2: one tenth as thick as the whole bolt is long, a thick straight bar of the same thickness along its whole length;
+- the iron head broader and blunter: a squat four-sided head, seen from above as a wide triangle with four flat facets and a raised middle ridge, its two square shoulders stepping out sharply from the shaft, about one quarter of the bolt's length across and one quarter of its length long, sharp at the point;
+- the two feather vanes taller: each standing out from the shaft as far as the head's shoulders, so the tail is as broad as the head, each a tall swept-back triangle about one quarter of the bolt's length long, with a short dark nock at the end.
+The whole bolt is only about four times as long as it is broad at its widest, fills about three quarters of the picture's width, and is symmetrical about its long axis. It must read as an arrow shape even when shrunk to the size of a fingernail.
+
+Exactly one object, alone, on a fully transparent background. The picture is a wide landscape. Nothing else is in it: no crossbow, no hand, no ground, no grass, no shadow, no glow, no trail, no motion streak, no sparks, no text, no letters, no numbers, no symbols, no frame.
+
+Painted in the style of image 1: painterly brush strokes, rich colour, crisp readable shapes, a thin dark brown-black painted outline round the whole object, lit softly and evenly from above. Its colours are dark wood brown, grey iron and tan feather only. No red, no crimson, no magenta, no pink and no purple anywhere, and no glow of any colour.
+```
+
+`t4_quarrel_stout.png`:
+
+```
+Image 1 is an approved painting from a hand-painted medieval fantasy top-down game; in it a crossbow bolt flies across grass. Use image 1 only for its painted style. Ignore its pink and crimson glow, its pink rim and its red streak completely: none of that is wanted. Do not copy the slim proportions of its bolt.
+
+Draw exactly one object, alone: a chunky crossbow quarrel as a bold game piece, lying perfectly level and pointing to the right, seen flat from directly above with no perspective and no tilt, centred, filling about three quarters of the picture's width, on a fully transparent background. The picture is a wide landscape. Nothing else is in it: no crossbow, no hand, no ground, no grass, no shadow, no glow, no trail, no motion streak, no sparks, no text, no letters, no numbers, no symbols, no frame.
+
+Think of the bold silhouette of an arrow on a road sign, made of wood, iron and feather: a thick bar with a broad arrowhead at one end and two tall fins at the other. Measured against the bolt's whole length taken as 100 parts:
+- the wooden shaft is 10 parts thick everywhere: a thick, straight, dark seasoned wood bar with painted grain and a soft highlight along its upper edge;
+- the forged grey iron head at the right is 24 parts across at its square rear shoulders and 26 parts long: a heavy four-sided bodkin, a squat pyramid whose four flat facets meet at a raised ridge, with a sharp point, a bright worn edge and dark hammer marks; the shoulders stand out 7 parts beyond the shaft on each side, with a clear step;
+- the two tan-brown feather vanes at the left, one above and one below the shaft, mirror images, each stand 7 parts out from the shaft, so the tail is 24 parts across like the head; each is 26 parts long, a tall swept-back triangle with a straight upright rear edge and painted barbs; a short dark nock ends the shaft;
+- between vanes and head about 45 parts of thick bare shaft show.
+The whole is about four times as long as it is broad and symmetrical about its long axis.
+
+Painted in the style of image 1: painterly brush strokes, rich colour, crisp readable shapes, a thin dark brown-black painted outline round the whole object, lit softly and evenly from above. Its colours are dark wood brown, grey iron and tan feather only. No red, no crimson, no magenta, no pink and no purple anywhere, and no glow of any colour.
+```
+

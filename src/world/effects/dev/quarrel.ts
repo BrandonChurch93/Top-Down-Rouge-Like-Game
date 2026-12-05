@@ -101,7 +101,15 @@ const WHITE = 0xffffff;
  * holds (the lead's ruling A: "the lines carry the fit where the shaft is thin"); `code`, the code's own arrow (the
  * sheet of 4:24 AM, the stand-in where no piece is cut).
  */
-export type QuarrelLook = 'hugged' | 'fitted' | 'code';
+export type QuarrelLook = 'hugged' | 'fitted' | 'code' | 'stout' | 'stoutfitted';
+/**
+ * THE STOUT QUARREL (the lead's ruling of Dec 5, 2026, 5:11 AM MT: "ONE MORE ROUND OF TAKES ... a STOUT quarrel, as a
+ * crossbow's bolt is ... So the two lines, which follow the piece's own outline, draw an arrow and not a pill, and the
+ * fit holds with NO ring at mid-shaft: measure it"). Look `stout`: the stout piece, hugged, no ring; `stoutfitted`: the
+ * same with the ring, for the measure's sake. A trial part of the sheets' own pack (`fx-quarrel-stout`), not of the game.
+ */
+export const STOUT = 'fx-quarrel-stout/quarrel', STOUT_MASK = 'fx-quarrel-stout/quarrel-mask';
+const isStout = (l: QuarrelLook): boolean => l === 'stout' || l === 'stoutfitted';
 
 function clamp01(v: number): number { return v < 0 ? 0 : v > 1 ? 1 : v; }
 /** Ease out and in, even at both ends: no jump of the height at the bow and none where the flight settles. */
@@ -163,7 +171,8 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
     // THE PAINTED QUARREL (the lead's ruling A of Dec 5, 2026, 4:27 AM MT: "the missile is PAINTED and the code lays two
     // lines and a tail round it"): the piece of assets-src/fx-quarrel where the book holds it and its outline; the
     // code's own arrow below stands in only where it does not.
-    const painted = look() !== 'code' && book ? book(PAINTED) : null, mask = painted && book ? book(MASK) : null;
+    const PIECE = isStout(look()) ? STOUT : PAINTED, PIECE_MASK = isStout(look()) ? STOUT_MASK : MASK;
+    const painted = look() !== 'code' && book ? book(PIECE) : null, mask = painted && book ? book(PIECE_MASK) : null;
     const wide = painted && mask ? painted.hL : r * Math.max(QUARREL.headWide, QUARREL.vaneWide);
     const parts: Part[] = [
       { shape: 'box', at: -headLen / 2, long: len - headLen, wide: r * QUARREL.shaftWide, colour: QUARREL.shaft },
@@ -196,7 +205,7 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
       const hug = (colour: number, grow: number): void => {
         for (let i = 0; i < QUARREL.maskCopies; i++) {
           const a = (i / QUARREL.maskCopies) * TURN;
-          sink.picture(MASK, at.x + Math.cos(a) * grow, at.y + Math.sin(a) * grow, mask.wL, mask.hL, f.way, colour, 1, mask.ax, mask.ay);
+          sink.picture(PIECE_MASK, at.x + Math.cos(a) * grow, at.y + Math.sin(a) * grow, mask.wL, mask.hL, f.way, colour, 1, mask.ax, mask.ay);
         }
       };
       // THE FIT (l.202 "every point of [the disk] lies within `shot_fit_tolerance_L` of a drawn pixel of the shot
@@ -208,12 +217,12 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
       // pixel is lost at each end). So the ring's outer edge stands one whole device pixel farther out than the rule's
       // least: the fit then holds on the drawn picture and not only in the sums.
       const ringOut = r - settingNumber('shot_fit_tolerance_L') + (px > 0 ? px : 0);
-      const ring = look() === 'fitted' && ringOut > bright + dark;
+      const ring = (look() === 'fitted' || look() === 'stoutfitted') && ringOut > bright + dark;
       if (ring) sink.add('annulus', at.x, at.y, ringOut, ringOut, 0, n.palette.rim, 1, (ringOut - dark) / ringOut);
       hug(n.palette.rim, bright + dark);
       if (ring) sink.add('annulus', at.x, at.y, ringOut - dark, ringOut - dark, 0, n.palette.bright, 1, (ringOut - dark - bright) / (ringOut - dark));
       hug(n.palette.bright, bright);
-      sink.picture(PAINTED, at.x, at.y, painted.wL, painted.hL, f.way, WHITE, 1, painted.ax, painted.ay);
+      sink.picture(PIECE, at.x, at.y, painted.wL, painted.hL, f.way, WHITE, 1, painted.ax, painted.ay);
       return;
     }
     for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.rim, 1, bright + dark, QUARREL.rimCopies);

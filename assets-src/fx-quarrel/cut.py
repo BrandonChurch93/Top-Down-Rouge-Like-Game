@@ -28,7 +28,13 @@ HALF = 127     # of 255: the outline, as the game's edge has it (the 50 percent 
 MARGIN = 8     # clear pixels round the paint
 
 
-def main():
+# THE STOUT TAKE (the lead's ruling of Dec 5, 2026, 5:11 AM MT: one more round, three takes at most, a STOUT quarrel):
+# `python3 assets-src/fx-quarrel/cut.py stout` cuts the take picked of that round into pieces/quarrel-stout.png and its
+# mask, and writes `part-stout.waits.json` (a part `fx-quarrel-stout` for the sheets' own trial pack; not the game's).
+STOUT_SHEET = 'original/t3_quarrel_stout.png'
+
+
+def main(SHEET=SHEET, stem='quarrel', part_name='fx-quarrel', part_file='part.waits.json', index_file='index.json'):
     path = os.path.join(HERE, SHEET)
     raw = open(path, 'rb').read()
     px = np.array(Image.open(path).convert('RGBA'))
@@ -41,10 +47,10 @@ def main():
     mask[:, :, :3] = 255
     mask[mask[:, :, 3] == 0] = 0
     os.makedirs(os.path.join(HERE, 'pieces'), exist_ok=True)
-    Image.fromarray(piece, 'RGBA').save(os.path.join(HERE, 'pieces', 'quarrel.png'))
-    Image.fromarray(mask, 'RGBA').save(os.path.join(HERE, 'pieces', 'quarrel-mask.png'))
+    Image.fromarray(piece, 'RGBA').save(os.path.join(HERE, 'pieces', stem + '.png'))
+    Image.fromarray(mask, 'RGBA').save(os.path.join(HERE, 'pieces', stem + '-mask.png'))
     # the proofs of the cut: where the piece holds paint it IS the tool's pixel
-    back = np.array(Image.open(os.path.join(HERE, 'pieces', 'quarrel.png')))
+    back = np.array(Image.open(os.path.join(HERE, 'pieces', stem + '.png')))
     keep = back[:, :, 3] > 0
     assert (back[keep] == px[y0:y1, x0:x1][keep]).all(), 'the piece is not the tool\'s pixels'
     solid = piece[:, :, 3] > HALF
@@ -60,22 +66,26 @@ def main():
         'lengthPx': length, 'breadthPx': breadth, 'breadthOfLength': {k: round(v / length, 4) for k, v in breadth.items()},
         'paintPx': int(solid.sum()), 'hazeClearedPx': int(((a > 0) & (a <= SEEN)).sum()),
     }
-    json.dump(index, open(os.path.join(HERE, 'pieces', 'index.json'), 'w'), indent=1)
+    json.dump(index, open(os.path.join(HERE, 'pieces', index_file), 'w'), indent=1)
     part = {
-        'part': 'fx-quarrel', 'pack': 'common',
+        'part': part_name, 'pack': 'common',
         'size': {'px': length, 'setting': 'shot_body_max_len_L'},
         'anchor': 'centre', 'alpha': 'clean',
         'frames': [
-            {'name': 'quarrel', 'file': 'pieces/quarrel.png', 'from': SHEET},
-            {'name': 'quarrel-mask', 'file': 'pieces/quarrel-mask.png', 'from': SHEET},
+            {'name': 'quarrel', 'file': f'pieces/{stem}.png', 'from': SHEET},
+            {'name': 'quarrel-mask', 'file': f'pieces/{stem}-mask.png', 'from': SHEET},
         ],
     }
     # THE PART WAITS: the packer reads `part.json` alone, and the game's packs are the sheets builder's to commit. Until the
     # scene's seams for a shot land and the sheets builder packs the part, the file is `part.waits.json` (the packer
     # does not read it, so the packs of the game stand as committed). Renamed to `part.json` in the rev that lays it.
-    json.dump(part, open(os.path.join(HERE, 'part.waits.json'), 'w'), indent=2)
+    json.dump(part, open(os.path.join(HERE, part_file), 'w'), indent=2)
     print(json.dumps(index))
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    if sys.argv[1:] == ['stout']:
+        main(STOUT_SHEET, 'quarrel-stout', 'fx-quarrel-stout', 'part-stout.waits.json', 'index-stout.json')
+    else:
+        main()

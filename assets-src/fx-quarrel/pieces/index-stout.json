@@ -1,0 +1,31 @@
+{
+ "sheet": "original/t3_quarrel_stout.png",
+ "sha256": "ed1c003e3a27e7c8e3953da162d31656bf2dc392bf27947e237d39d9b8756d04",
+ "sheetSize": [
+  2048,
+  768
+ ],
+ "box": [
+  60,
+  126,
+  2016,
+  632
+ ],
+ "pieceSize": [
+  1956,
+  506
+ ],
+ "lengthPx": 1938,
+ "breadthPx": {
+  "vanes": 475,
+  "shaft": 134,
+  "head": 379
+ },
+ "breadthOfLength": {
+  "vanes": 0.2451,
+  "shaft": 0.0691,
+  "head": 0.1956
+ },
+ "paintPx": 463663,
+ "hazeClearedPx": 14851
+}

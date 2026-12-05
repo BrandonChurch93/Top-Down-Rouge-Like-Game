@@ -1,0 +1,22 @@
+{
+  "part": "fx-quarrel-stout",
+  "pack": "common",
+  "size": {
+    "px": 1938,
+    "setting": "shot_body_max_len_L"
+  },
+  "anchor": "centre",
+  "alpha": "clean",
+  "frames": [
+    {
+      "name": "quarrel",
+      "file": "pieces/quarrel-stout.png",
+      "from": "original/t3_quarrel_stout.png"
+    },
+    {
+      "name": "quarrel-mask",
+      "file": "pieces/quarrel-stout-mask.png",
+      "from": "original/t3_quarrel_stout.png"
+    }
+  ]
+}
