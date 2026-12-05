@@ -957,7 +957,9 @@ try {
       const open = () => page.evaluate(async () => {
         await window.showcase.ready;
         const g = window.game;
+        // The Title is drawn between, so the map opens as it first opens: a place moved before is not kept (src/app/game.ts, refresh).
         g.openScreen('title');
+        await g.draw();
         g.openLive('world_map', 'realm_save_a');
         await g.draw();
         return { screen: g.screen(), all: g.controls().map((c) => ({ ...c })), touch: g.core.window().touch === true, size: [g.layout().widthPx, g.layout().heightPx] };
@@ -991,10 +993,12 @@ try {
       say(listed.screen.id === 'world_map' && land !== null, `${name}: taps: the World Map shows ${seen.length} lands in sight and a press of one picks it (the moment ${listed.screen.moment} becomes ${picked}): ${land?.id}`);
       if (land === null) { await context.close(); continue; }
       const mid = { x: land.x + land.width / 2, y: land.y + land.height / 2 };
+      /** The map opened anew: the land stands where it first stood (else the points below are not the land's). */
+      const anew = async () => { const o = await open(); const c = o.all.find((k) => k.id === land.id); if (c === undefined || c.x !== land.x || c.y !== land.y || !c.enabled) say(false, `${name}: taps: the map opened anew shows ${land.id} where it first stood: ${JSON.stringify(c)} for ${JSON.stringify(land)}`); return o; };
       const movedBy = (a, b) => Object.keys(a.lands).filter((id) => b.lands[id] !== undefined).map((id) => Math.abs(a.lands[id][0] - b.lands[id][0]) + Math.abs(a.lands[id][1] - b.lands[id][1])).reduce((m, v) => Math.max(m, v), 0);
       if (!scrolls) {
         // No list that scrolls: nothing changes, the finger picks at the press.
-        await open();
+        await anew();
         await pointer('pointerdown', mid);
         const held = await stands();
         await pointer('pointerup', mid);
@@ -1005,7 +1009,7 @@ try {
       }
 
       // A tap: nothing at the press, the land picked at the lift.
-      await open();
+      await anew();
       const t0 = await stands();
       await pointer('pointerdown', mid);
       const tHeld = await stands();
@@ -1015,7 +1019,7 @@ try {
         `${name}: taps: a finger set down on a land picks nothing at the press (the moment ${tHeld.moment}) and picks it at the lift (${tUp.moment}, asked ${picked})`);
 
       // A drag begun on the land: the list goes with the finger and nothing is picked, at the press, on the way or at the lift.
-      await open();
+      await anew();
       const d0 = await stands();
       const pull = Math.min(land.width, land.height);
       const WAY = 4;
@@ -1026,10 +1030,10 @@ try {
       await pointer('pointerup', { x: mid.x - pull, y: mid.y - pull });
       const dUp = await stands();
       say(dHeld.moment === d0.moment && dWay.moment === d0.moment && dUp.moment === d0.moment && dUp.id === 'world_map' && movedBy(d0, dWay) > 0 && movedBy(dWay, dUp) === 0,
-        `${name}: taps: a finger set down on a land and drawn ${Math.round(pull)} px up and to the left drags the list (the lands move by ${movedBy(d0, dWay)} px) and picks nothing (the moment at the press ${dHeld.moment}, on the way ${dWay.moment}, at the lift ${dUp.moment}; it opened at ${d0.moment})`);
+        `${name}: taps: a finger set down on a land and drawn ${Math.round(pull)} px up and to the left drags the list (the lands move by ${movedBy(d0, dWay)} px at most, each ${JSON.stringify(Object.fromEntries(Object.keys(d0.lands).filter((id) => dWay.lands[id] !== undefined).map((id) => [id.split('.').pop(), [d0.lands[id][0] - dWay.lands[id][0], d0.lands[id][1] - dWay.lands[id][1]]])))}) and picks nothing (the moment at the press ${dHeld.moment}, on the way ${dWay.moment}, at the lift ${dUp.moment}; it opened at ${d0.moment})`);
 
       // A finger that only trembles (one pixel of the canvas) has tapped: the list has not moved and the land is picked at the lift.
-      await open();
+      await anew();
       const w0 = await stands();
       await pointer('pointerdown', mid);
       await pointer('pointermove', { x: mid.x + 1, y: mid.y + 1 });
@@ -1040,7 +1044,7 @@ try {
         `${name}: taps: a finger that trembles by one pixel moves no list (${movedBy(w0, wHeld)} px), picks nothing while it is down (${wHeld.moment}) and picks the land at the lift (${wUp.moment})`);
 
       // A touch the browser takes away (pointercancel) picks nothing.
-      await open();
+      await anew();
       const c0 = await stands();
       await pointer('pointerdown', mid);
       await pointer('pointercancel', mid);
@@ -1048,14 +1052,14 @@ try {
       say(cUp.moment === c0.moment && cUp.id === 'world_map', `${name}: taps: a touch taken away by the browser (pointercancel) picks nothing: the moment ${cUp.moment}`);
 
       // With a mouse nothing changes: the land is picked at the press.
-      await open();
+      await anew();
       await pointer('pointerdown', mid, 'mouse');
       const mHeld = await stands();
       await pointer('pointerup', mid, 'mouse');
       say(mHeld.moment === picked, `${name}: taps: a mouse pressed on the same land picks it at the press: the moment ${mHeld.moment}`);
 
       // Outside the list nothing changes: a finger on a control of the screen's own acts at the press.
-      const again = await open();
+      const again = await anew();
       const outside = again.all.find((c) => c.enabled && !c.id.startsWith('menu.map.land.') && c.id !== 'menu.map.enter');
       let left = null;
       if (outside !== undefined) {
