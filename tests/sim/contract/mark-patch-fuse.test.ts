@@ -61,6 +61,19 @@ describe('`patch` and `fuse`: two words of a hazard\'s printed footprint that it
     }
   });
 
+  it('the word says the footprint, not how it lands: once or staying, with a group or alone, a patch is no stray', () => {
+    for (const once of [true, false]) {
+      for (const grouped of [true, false]) {
+        const { state } = makeFixture();
+        const h = lay(state, 'patch');
+        h.once = once;
+        if (!once) h.again = 'overlap';
+        if (grouped) h.group = h.id;
+        expect([once, grouped, isDangerMarkKind(h.mark!.kind), neutralMarkStrays(h)]).toEqual([once, grouped, true, false]);
+      }
+    }
+  });
+
   it('the word is state: the hash moves with it, and one word is not the other', () => {
     const hashes = ['none', ...NEW].map((word) => {
       const { state } = makeFixture();

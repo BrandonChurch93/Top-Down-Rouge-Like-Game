@@ -1009,9 +1009,10 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 
 - The scene's word is that the MAKER of a hazard writes them in `Hazard.mark.kind`, so they are words of the rules' list: both stand at the end of `DANGER_MARK_KINDS` (so in `HAZARD_MARK_KINDS`). `patch`: lingering ground printed as a disc; `fuse`: the Great Barrel's Landing ring (`game-plan/ENEMIES-bosses.md` l.409).
 - PICK (the plan names the looks and no list of them; R71 leaves a danger word on a hazard with an effect unruled): both in the danger list; a patch that slows carries `patch` beside its effect. Whether a hazard can hurt is asked of `Hazard.effect`, never of the word. To undo: a third list.
+- `patch` says the footprint and nothing of how it lands (the enemies' builder's word of 7:14 AM MT: the Lingering Bile and the Acid pool stay and land once, the Briar Snag slows and never lands): once or staying, with a group or its cast alone, all carry it.
 - Nobody writes either word in this cut. A mark is state: the rev of a maker that writes one moves the hash of the rides that hold such a hazard.
 - `tests/world/marks/footprints.test.ts` l.20 (the marks' painter's) is red at tsc on a tree that holds the two words without its two rows, as it was built to be: this rev stands on the marks' painter's sha that holds them.
-- Held by `tests/sim/contract/mark-patch-fuse.test.ts` (4 tests).
+- Held by `tests/sim/contract/mark-patch-fuse.test.ts` (5 tests).
 
 ### Words of `src/contracts/world.ts` for T48: `cast`, `gates`, the kind `arenaWall`, the marks `patch` and `fuse`, the flag `leaving` (Dec 5, 2026, 7:11 AM MT; lent by the lead by name, 4:45 and 6:15 AM MT; the scene's builder's words written as sent)
 

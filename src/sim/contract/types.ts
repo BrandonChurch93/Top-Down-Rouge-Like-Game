@@ -875,9 +875,11 @@ export type HazardShape = AnyShape | HoledShape;
  * 'patch' and 'fuse' (the lead's rulings of Dec 5, 2026, 4:45 and 5:11 AM MT; the scene's builder's
  * sentences of 6:06 and 6:23 AM MT, "a word the MAKER of a hazard writes (Hazard.mark.kind); the scene
  * writes it on no hazard of its own choosing and reads no card to find one"):
- *  - 'patch': lingering ground, a hazard that stays and lands again (Hazard.again), printed as a disc. The
- *    patches of one cast share Hazard.group, and the scene hands a painter the cast's discs together
- *    (src/contracts/world.ts, WorldItem.cast).
+ *  - 'patch': lingering ground, printed as a disc. The word says the footprint and nothing of how it
+ *    lands: a patch that lands once (`once` true: a pool, a bile), one that stays and lands again
+ *    (Hazard.again) and one that never lands (effect 'slow') all carry it. The patches of one cast share
+ *    Hazard.group, and the scene hands a painter the cast's discs together (src/contracts/world.ts,
+ *    WorldItem.cast); a patch that is its cast alone leaves `group` absent.
  *  - 'fuse': the Great Barrel's Landing ring (ENEMIES-bosses.md l.409), a round mark whose tell a painter
  *    shows as three fuses burning down.
  * Nobody writes either word in this cut: each is written by its hazard's maker, in the maker's own rev,
