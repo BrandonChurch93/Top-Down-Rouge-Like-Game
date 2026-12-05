@@ -60,6 +60,8 @@ export interface Pack {
   /** The widest body circle of a "regular 1x" (the Fodder's, the Light's, the Medium's): one weight. */
   light: number;
   cell: number;
+  /** The widest radius of the crowd: the cell is the distance two such bodies keep. */
+  widest: number;
   cx: number[];
   cy: number[];
   grid: Map<number, number[]>;
@@ -94,9 +96,13 @@ function addTo(pack: Pack, i: number): void {
 export function openPack(ctx: Ctx, all: Enemy[]): Pack {
   const factor = ctx.data.number('enemy_sep_factor');
   let cell = 0;
-  for (const e of all) cell = Math.max(cell, e.radius * 2 * factor);
+  let widest = 0;
+  for (const e of all) {
+    cell = Math.max(cell, e.radius * 2 * factor);
+    widest = Math.max(widest, e.radius);
+  }
   const light = oneWeight(ctx);
-  const pack: Pack = { bodies: all, factor, light, cell, cx: [], cy: [], grid: new Map(), now: -1, nx: [], ny: [], nk: [] };
+  const pack: Pack = { bodies: all, factor, light, cell, widest, cx: [], cy: [], grid: new Map(), now: -1, nx: [], ny: [], nk: [] };
   if (cell <= 0) return pack;
   for (let i = 0; i < all.length; i++) {
     pack.cx.push(cellOf(pack, all[i]!.pos.x));
@@ -160,7 +166,15 @@ export function packStep(pack: Pack, was: Vec, to: Vec, solids: readonly Solid[]
   // One body sets a stride back by no more than the stride's own length (it stood at the distance or
   // outside it): the bodies within two strides of a distance are all a turned stride of two strides can meet.
   const far = stride + stride;
-  const reach = pack.cell + far;
+  // How far a body can lie from the stride's end on one axis and still be read below: the distance this
+  // walker keeps to the widest body of the crowd, and the two strides (`near` of the widest; `near` of every
+  // other body is no more, the sum and the product being in the same order as the radii). A narrower
+  // walker so looks up fewer cells than one cell and two strides to each side (the lead's YES of Dec 5,
+  // 2026, 11:09 AM MT, "the second cure (the reach by the walker's own radius)"); the bodies read, their
+  // order and the stride laid are the same, bit for bit: a cell left out holds no body under its `near`.
+  // The rounding's width is added so that a body a rounding inside its `near` is in a cell looked up.
+  const most = (e.radius + pack.widest) * pack.factor + far;
+  const reach = most + ROUNDINGS * Number.EPSILON * (Math.abs(to.x) + Math.abs(to.y) + most);
   const x0 = cellOf(pack, to.x - reach);
   const x1 = cellOf(pack, to.x + reach);
   const y0 = cellOf(pack, to.y - reach);
