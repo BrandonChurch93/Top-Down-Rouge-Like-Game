@@ -3,9 +3,59 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
-## MARKS ICE 7 (in work; NOT a hand-in yet): whose body covers a mark, and the cure's line for a SHEET (Dec 4, 2026, 3:53 PM MT on)
+## MARKS ICE 7, THE HAND-IN: whose body covers a mark, and the cure's line for a SHEET (Dec 4, 2026, 3:53 PM MT on)
 
-### After the sheet (4:34 PM MT on)
+### The hand-in on the cut's head (5:46 PM MT)
+- THE UNION: 71c91e90a7741032a22c5a1b97c72a6460e65169, a merge of origin/trial/t42
+  4948a5630b9fe8a3116990682119e64438316e43 (the next round's cut; it holds main 46ced7fb and ICE 6 525e4ae0)
+  into agent/world-marks-dense afe99252, fetched first, at 4:57 PM MT. Against trial/t42 it differs in 24
+  files, all under src/world/marks/dev/, tests/world/marks/, assets-src/marks/proof/ and this report: NO
+  FILE OF THE GAME. src/data/MANIFEST.json, package.json and package-lock.json do not move. The sha handed
+  in is that union and this report alone over it.
+- ONE WHOLE RUN, ALONE (nothing beside it on this machine; niced), MEASURED on 71c91e90: begun 4:58:46 PM MT;
+  `npm test` ended 5:39:25 PM MT, EXIT 1: plan-values --check passed, tsc no line, vitest 1,092 files:
+  1,087 passed, 5 failed; 17,329 tests: 17,215 passed, 16 failed, 6 expected fail, 77 skipped, 15 todo;
+  2,427 s. `npm run build` EXIT 0 (5:39:41 PM MT): dist/ 3,655 files, 115,477,603 bytes.
+- THE FIVE RED FILES, each named; none reads a file of the marks, and none of the 24 files is read by one:
+  `tests/world/sheets/held.test.ts` (1 failed) and `tests/world/sheets/passed.test.ts` (1 failed): "the
+  source assets-src/fx-frost/... has changed since the pack; run npm run art", and the same of
+  assets-src/fx-pulse and assets-src/mount-destrier (69 lines each): the cut holds those parts' new
+  sources and the pack public/assets/common of before them (last made in 7f227947, on trial/t41).
+  `tests/world/kit/ui_kit.side.test.ts` (1 failed) and `tests/world/kit/ui_kit.test.ts` (1 failed): nine
+  pictures under public/assets/ui/kit/ are over the side (2,074 x 94 and the like) and "not what the
+  sources give now": the cut holds KIT 27's narrow sources (6132407b) and the kit's files of before them.
+  `tests/ui/paint-hold-ride.test.ts` (12 failed): every line names assets/ui/kit/floor.iron.webp, by the
+  kit's register of before KIT 27.
+  MEASURED, to hold the reason: on this tree `npm run art` (EXIT 0) and `npm run kit` (EXIT 0) at 5:42 PM
+  MT changed 13 tracked files under public/assets/ (common's sheet and pack.json, nine kit pictures, the
+  kit's register.json, ui/pack.json); then the five files alone, 5:43 to 5:44 PM MT: 5 files passed, 62
+  passed, 1 expected fail. Those 13 files were put back as the cut has them (`git checkout -- public/assets`)
+  and NOT committed: the packs are the sheets' builder's. So the five are red in the cut by its own
+  pictures, which wait for the round's packs. NOT MEASURED: the other 1,087 files on the packs made anew,
+  and the five files on trial/t42's own tree without my 24 files (said from the diff's file list).
+- Takes 0 made, 0 kept (a code part). Start 2:32 AM MT Dec 3; 2,293 working minutes at 5:46 PM MT Dec 4.
+
+### The cure, begun and NOT in this sha (for the round after the outline's union)
+- THE LEAD'S YES of 4:56 PM MT to my question of 4:54 PM (with the maker's id alone a painter cannot keep
+  "never across the mark's own maker": it is handed one item and the sink, and where the maker's pictures
+  lie only the view knows): one word more on the SINK, `laidBox?(id)`. The contract's names of 4:57 PM MT
+  (R123): on the item `line?: true` (the second listing alone) and `maker?: number`; on the sink
+  `laidBox?(id: number): LaidBox | null`, x0, y0, x1, y1 in L, "the box about every picture the view has
+  laid SO FAR in this picture for the enemy item with that id (the sink's pictures alone, not the coded
+  shadow); null where none was laid; absent = cannot say, and the marks' painter then lays NO line for an
+  item with a maker". What I lay: the pale edge cut by that box with the holed mark's own cut (hole.ts,
+  holedSink), nothing where the mark lies whole inside the box; no maker, the line whole; a maker and
+  null, the line whole.
+- RED FIRST, MEASURED 4:57 PM MT, the test alone and no code: `tests/world/marks/rim-maker.test.ts`, 12
+  tests, 6 failed, 6 passed ("a place inside the box, (1.504, -0.494): expected 1 to be +0"; "expected
+  [ annulus ] to deeply equal []"). The file is kept out of this sha (it is red until the code stands) and
+  is committed with its code in the rev after.
+- THE OUTLINE'S UNION is not in trial/t42 (the giants' report 13ea609a: "the outline's bake on its own
+  branch"), so the one sheet waits for it, as ruled.
+
+### Before the hand-in: the sheet and after (3:53 PM to 4:57 PM MT)
+
+#### After the sheet (4:34 PM MT on)
 - THE LEAD'S RULING of 4:34 PM MT, a working pick that goes to Brandon once and holds nothing: THE PALE
   LINE ALONE, the mark's own pale edge at its own width, drawn once more above the bodies, their status
   marks and their ice, under the health marks, the take rings and the knight; NEVER THE WHOLE RIM; NEVER
