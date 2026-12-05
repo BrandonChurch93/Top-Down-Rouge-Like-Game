@@ -453,9 +453,9 @@ function clamped(state: State, ctx: Ctx, clear: Clear, lock: Lock): number[] | n
 }
 
 /**
- * True for a shape that is long: a lane, a strip or a shot's line. Today the STAND-IN's capsule (./cards.ts
- * `lane`) or a shot's flight; the contract's box the day a lane is laid as one (BUILD-36; the lead's order of
- * Dec 3, 2026, 5:27 PM MT, point 2: a line that knows a lane by its kind takes a box).
+ * True for a shape that is long: a lane, a lash or a strip, the contract's box (./cards.ts `lane`; BUILD-36;
+ * row O785), or a shot's flight, a capsule (the lead's order of Dec 3, 2026, 5:27 PM MT, point 2: a line that
+ * knows a lane by its kind takes a box).
  */
 function long(s: AnyShape): boolean {
   return s.kind === 'capsule' || s.kind === 'box';
@@ -472,7 +472,7 @@ function shaped(state: State, m: Mark, lock: Lock): ReturnType<Mark['make']> {
   if (sweep.k === 'sweep' && sweep.clip === true && long(laid.shape)) {
     sweep.open = openTo(wallsOf(state, false), sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.len);
     laid.shape = lane(sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.open, sweep.r + sweep.r);
-    // The card's rectangle is printed as far as the lane is open, as the stand-in is told.
+    // The card's rectangle is printed as far as the lane is open, as it is told.
     if (laid.line) laid.line = { ...laid.line, len: sweep.open };
   }
   // A shot's line is drawn as far as its disk goes before it first meets a wall, and a strip's lane as far as
@@ -580,8 +580,8 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
     // (`printedOf` above): a live `once` capsule with no printed footprint is drawn as a missile.
     // BUILD-36, by the lead's order of Dec 3, 2026, 5:27 PM MT, point 1: a lane, a lash and a strip print their
     // card's rectangle as the contract's box (./cards.ts `rect`), as far as the lane is open on this tick; the
-    // shape that is told, asked its way out and hurts is the STAND-IN inside it (./cards.ts `lane`). A shot
-    // has no lane: it prints the ground its disk sweeps, the shape of its tell.
+    // shape that is told, asked its way out and hurts is that same box (./cards.ts `lane`; row O785: the
+    // stand-in has ended). A shot has no lane: it prints the ground its disk sweeps, the shape of its tell.
     ...(printed ? { mark: { kind: printed, shape: laid.line ? rect(laid.line) : { ...laid.shape }, from: tick } } : {}),
   });
   // CONTRACT 3, H2: the marks of one cast that share one hit carry one number, "a hazard id of the cast": the
@@ -607,14 +607,14 @@ function headAt(m: Extract<Motion, { k: 'sweep' }>, at: number, n: number): numb
 }
 
 /** The live shape of a mark that moves, on the `at`-th of its `n` live ticks. */
-function moved(state: State, m: Motion, at: number, n: number, e: Enemy | null, host: Host | null): Shape | null {
+function moved(state: State, m: Motion, at: number, n: number, e: Enemy | null, host: Host | null): AnyShape | null {
   if (m.k === 'body') {
     if (e === null || host === null) return null;
     // The leading box of a rush. PICK (l.111 names the box "leading" and its two sizes, not where it begins):
     // its back edge is at the body's centre and it reaches its depth ahead, swept from where it was on the tick
     // before. "Clipped inside lane" (l.111, l.442; for the four rushes that do not say it, the lead's pick of
-    // Dec 3, 2026, 6:22 AM MT): nothing past the lane's end and nothing behind its origin, the round ends set
-    // in as every lane of this folder (./cards.ts `lane`); and no further than the way is clear, so a solid
+    // Dec 3, 2026, 6:22 AM MT): nothing past the lane's end and nothing behind its origin, square at both as
+    // every lane of this folder (./cards.ts `lane`); and no further than the way is clear, so a solid
     // ahead ("halt that lunge without extra wall damage") shields what is past it.
     const was = (e.prev.x - m.ox) * m.ux + (e.prev.y - m.oy) * m.uy;
     const gone = (e.pos.x - m.ox) * m.ux + (e.pos.y - m.oy) * m.uy;
@@ -1079,13 +1079,13 @@ function inFull(state: State, ctx: Ctx, card: Card, act: Act, lock: Lock): boole
  * What a mark puts on the ground to be read, were it laid on this tick: the shape it is told with, and with it
  * the footprint it prints where it prints one of its own (`printedOf`; `lay` writes it as Hazard.mark.shape).
  * A rush, a lash and a strip print "their card's rectangle as the contract's box" (BUILD-36; the lead's order
- * of Dec 3, 2026, 5:27 PM MT, point 1), square at its ends, and the shape that is told and hurts is the
- * stand-in inside it, round at its ends (./cards.ts `lane`). The card's shape is the rectangle ("Charge lane",
- * "Fissure strip": ENEMIES-elites.md l.86, l.109, l.252), so "the full hurt shape" of ENEMIES-behaviours.md
- * l.37 is read by it: along the ground's axes the two fill one box; on a slant the rectangle's corners lie
- * past the stand-in's round ends, and a lane whose corner alone lies under the strip is not whole to be read
- * (the mapper's row O925: the second measure found one such start, a Glamour Spear-Vault). A shot prints the
- * ground its disk sweeps, which is the shape it is told with: one shape.
+ * of Dec 3, 2026, 5:27 PM MT, point 1), square at its ends, and the shape that is told and hurts is that
+ * same box (./cards.ts `lane`; row O785: the stand-in, round at its ends, has ended). The card's shape is the
+ * rectangle ("Charge lane", "Fissure strip": ENEMIES-elites.md l.86, l.109, l.252), so "the full hurt shape"
+ * of ENEMIES-behaviours.md l.37 is read by it: a lane whose corner alone lies under the strip is not whole to
+ * be read (the mapper's row O925: the second measure found one such start, a Glamour Spear-Vault). The two
+ * are handed on side by side all the same, so that a print that one day differs from its tell is read too.
+ * A shot prints the ground its disk sweeps, which is the shape it is told with: one shape.
  */
 function paintedOf(state: State, m: Mark, lock: Lock): HazardShape[] {
   const laid = shaped(state, m, lock);
