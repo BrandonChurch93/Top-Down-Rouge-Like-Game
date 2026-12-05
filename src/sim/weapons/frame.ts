@@ -334,8 +334,14 @@ export function nearest(list: Enemy[], from: Vec, reach: number, skip: readonly 
  * (ENEMIES-bosses.md l.176), and for a giant as a boss (l.601, "They run every boss rule of section 1"; the
  * lead's ruling of Dec 2, 2026, 8:19 PM MT).
  */
-function crowdCount(e: Enemy): number {
-  return hardBody(e) ? num('boss_crowd_count') : 1;
+function crowdCount(state: State, e: Enemy): number {
+  // The lead's ruling of Dec 5, 2026, 3:53 AM MT (O1229): "a thing is aimed at only by a weapon's plain rule".
+  // PICK (the ruling names the big-first weapons and the flash; BALANCE-weapons.md l.94, "Nearest and Densest
+  // treat them as ordinary bodies, except that a boss counts as `boss_crowd_count` 5 foes", names a boss): a
+  // boss's part that is a thing (the standard, the slab, the clapper) is no boss and counts as one foe centre,
+  // as the planted Chime-Staff did already; a part of the fight's one bar counts as its boss. To undo: drop
+  // `&& !thing(state, e)`.
+  return hardBody(e) && !thing(state, e) ? num('boss_crowd_count') : 1;
 }
 
 /**
@@ -362,7 +368,7 @@ export function densestSpot(f: Fire, radius: number, skipSpots: readonly Vec[] =
       let oldId = Infinity;
       for (const e of list) {
         if (dist(e.pos, spot) > radius) continue;
-        count += crowdCount(e);
+        count += crowdCount(f.state, e);
         if (e.spawnTick < old || (e.spawnTick === old && e.id < oldId)) {
           old = e.spawnTick;
           oldId = e.id;
@@ -498,10 +504,22 @@ export interface HitResult {
   crit: boolean;
 }
 
-/** The forms Smite acts on (BALANCE-build.md l.89 and its recipient table, l.98 to l.106). */
-export function isBig(e: Enemy): boolean {
-  // Contract 3 (B15, types.ts, EnemyForm): "A reader that sorts by form treats a part as the boss's".
-  return e.form === 'elite' || e.form === 'namedElite' || e.form === 'giant' || e.form === 'boss' || e.form === 'part';
+/**
+ * The big: an elite, a giant, a boss or a lord (BALANCE-build.md l.89 and its recipient table, l.98 to l.106;
+ * BALANCE-weapons.md l.73, `aim_strongest_rule`, "elites, giants, bosses and lords first"; l.94; l.289).
+ * The lead's ruling of Dec 5, 2026, 3:53 AM MT (O1229): "a part that is a THING is NOT big: the big-first
+ * weapons and the flash's order read bodies (the plan's bosses, Giants and elites); a thing is aimed at only
+ * by a weapon's plain rule where it may be hit at all." A part is big only as a body of the fight's one bar
+ * (`ofTheBar`: the Hammer Warden's second body), where it is its boss (contract 3, B15, types.ts, EnemyForm:
+ * "A reader that sorts by form treats a part as the boss's"); every other part is a thing (the planted
+ * Chime-Staff, the Warchief's standard, the Ember Wyrm's slab, the Bell Captain's clapper) and is read as an
+ * ordinary body by every reader of this: the Storm Falcons' aim and their falcons a round, the order of the
+ * Holy line's flash, the Longbow's bonus on the big, Smite (`smites`). `state` is where the fight's one bar
+ * is read: without it no part is of a bar, so a part is not big.
+ */
+export function isBig(e: Enemy, state?: State): boolean {
+  if (e.form === 'part') return ofTheBar(state, e);
+  return e.form === 'elite' || e.form === 'namedElite' || e.form === 'giant' || e.form === 'boss';
 }
 
 /**
@@ -519,12 +537,11 @@ export function isBig(e: Enemy): boolean {
  * one bar (the contract's B10, BossFight.enemyIds: the Hammer Warden's second body), where it is its boss;
  * every other part is a thing and takes none, whatever class word it carries and whoever owns it. Nothing is
  * written where a part is made. To undo: a word of the contract's on Enemy, read here alone.
- * Every other form is as it was (`isBig`). `isBig` stands for its other readers (the aim of the weapons that
- * take the big first, the shares of a hold): no order moves them.
+ * Every other form is as it was (`isBig`). Since the lead's ruling of Dec 5, 2026, 3:53 AM MT (O1229) the
+ * big are read so by every reader (`isBig`), and this is that one reading under Smite's own name.
  */
 export function smites(state: State | undefined, e: Enemy): boolean {
-  if (e.form === 'part') return ofTheBar(state, e);
-  return isBig(e);
+  return isBig(e, state);
 }
 
 /**
@@ -793,8 +810,9 @@ function alive(e: Enemy): boolean {
  * True for a giant or a boss: the hard bodies of the recipient table. A boss's part is the boss's (B15).
  * Contract 3A3 (src/sim/contract/types.ts, EnemyForm 'part': "A reader that sorts by form reads `owner`
  * beside it"; its pick: "an enemies' part is aimed at and hit like the elite that holds it"): a part whose
- * owner is 'enemies' (the Chime Caller's planted Chime-Staff) is no hard body; it is big, as an elite is
- * (isBig), and so takes a control, a push and a place in a crowd as an elite does.
+ * owner is 'enemies' (the Chime Caller's planted Chime-Staff) is no hard body. A part that is a thing,
+ * whoever owns it, takes no hold and no push at all (`thing`) and is not big (`isBig`, the lead's ruling of
+ * Dec 5, 2026, 3:53 AM MT): of the readers of this only the densest-group search meets one (`crowdCount`).
  */
 function hardBody(e: Enemy): boolean {
   return e.form === 'giant' || e.form === 'boss' || (e.form === 'part' && e.owner === 'boss');
@@ -975,8 +993,8 @@ function takeShock(state: State, e: Enemy): Charge | null {
 }
 
 /** The share of a control's length a body takes (boss_freeze_resistance for elites, giants and bosses). */
-function controlShare(e: Enemy): number {
-  return isBig(e) ? num('boss_freeze_resistance') : 1;
+function controlShare(state: State, e: Enemy): number {
+  return isBig(e, state) ? num('boss_freeze_resistance') : 1;
 }
 
 /**
@@ -1002,7 +1020,7 @@ export function freezeFrom(c: Clock, e: Enemy, freezeS: number, hardSlow: number
     slow(c, e, hardSlow, c.now + c.ctx.ticks(hardSlowS));
     return;
   }
-  const until = c.now + c.ctx.ticks(freezeS * controlShare(e));
+  const until = c.now + c.ctx.ticks(freezeS * controlShare(c.state, e));
   // A Freeze that stands longer is not cut short.
   if ((s.frozenUntil ?? 0) >= until) return;
   if (!((s.frozenUntil ?? 0) > c.now)) laid(c, e, 'freeze');
@@ -1033,7 +1051,7 @@ export function freeze(f: Clock, e: Enemy, control?: Control): void {
   const s = bag(e);
   if ((s.frozenUntil ?? 0) > f.now || (s.freezeImmuneUntil ?? 0) > f.now) return;
   const length = Math.min(num('status_freeze_s') * (control?.share ?? 1), control?.freezeMaxS ?? Number.POSITIVE_INFINITY);
-  const until = f.now + f.ctx.ticks(length * controlShare(e));
+  const until = f.now + f.ctx.ticks(length * controlShare(f.state, e));
   s.chill = [];
   delete s.chillShare;
   s.freezeImmuneUntil = until + f.ctx.ticks(num('status_freeze_immunity_s'));
@@ -1069,7 +1087,7 @@ export function addChill(f: Fire, e: Enemy, stacks = 1, control?: Control): void
   const per = num('status_chill_slow_per_stack');
   const share = control ? Math.min(per * control.share, control.slowMax ?? Number.POSITIVE_INFINITY) / per : 1;
   const immune = (s.freezeImmuneUntil ?? 0) > f.now;
-  const until = f.now + f.ctx.ticks(num('status_chill_s') * controlShare(e));
+  const until = f.now + f.ctx.ticks(num('status_chill_s') * controlShare(f.state, e));
   const toFreeze = num('status_chill_stacks_to_freeze');
   for (let i = 0; i < stacks; i++) {
     list.push(until);
@@ -1109,7 +1127,7 @@ export function root(f: Fire, e: Enemy, seconds: number): void {
     slow(f, e, num('hard_body_control_slow'), f.now + f.ctx.ticks(seconds * share));
     return;
   }
-  const until = f.now + f.ctx.ticks(seconds * (isBig(e) ? share : 1));
+  const until = f.now + f.ctx.ticks(seconds * (isBig(e, f.state) ? share : 1));
   const s = bag(e);
   if (!((s.rootUntil ?? 0) > f.now)) laid(f, e, 'root');
   s.rootUntil = Math.max(s.rootUntil ?? 0, until);
@@ -1134,7 +1152,7 @@ export function push(f: Fire, e: Enemy, from: Vec, distance: number): boolean {
   if (!alive(e) || hardBody(e) || thing(f.state, e) || distance === 0) return false;
   // The call is the contract's (EnemiesModule.pushShare; the lead's ruling of Dec 2, 2026, 8:01 PM MT).
   // Contract 2: the place the push comes from goes with it, for a card that splits the share by side.
-  const share = f.ctx.modules.enemies.pushShare?.(f.state, f.ctx, e, { x: from.x, y: from.y }) ?? (isBig(e) || e.hpClass === 'Heavy' ? num('elite_push_root_share') : 1);
+  const share = f.ctx.modules.enemies.pushShare?.(f.state, f.ctx, e, { x: from.x, y: from.y }) ?? (isBig(e, f.state) || e.hpClass === 'Heavy' ? num('elite_push_root_share') : 1);
   if (share <= 0) return false;
   const cap = num('control_push_cap_L');
   const d = Math.max(-cap, Math.min(cap, distance * share));
