@@ -2,6 +2,60 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 6:07 AM MT: a picture of one window is counted with its window alone (the pack's word `window`; child of T47 fc9b85f0)
+
+Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs; the runs named here ALONE on the machine
+(beside the played check: three ledger files read by git for the lead's question of 5:02 AM, about a second, and
+mails; beside the whole run: mails read, nothing else). Disk 8.6 GB free of 25. A MB is 10^6 bytes.
+
+1. THE FINDING (the third screens' agent, 4:13 AM, for kit/REQUESTS.md R132): the kit gives four Title paintings,
+   one a family of the window rule, each row with the word `window`; a window loads ONE. The ledger read
+   pack.json alone and would count all four in the menus (STATED by him: 23,777,280 B too many). The lead's yes
+   of 4:59 AM: "the ledger counts the rows without the window's word plus the heaviest family's, read from
+   pack.json sheets[], red first".
+2. RED FIRST, MEASURED 5:00 AM: tests/doorways/one-window.test.ts, 9 of 9 red before the reading ("expected
+   { group: 'menus', files: 5 } to deeply equal { group: 'menus', files: 2 }").
+3. THE READING (src/app/doorways/picture-memory.mjs + .d.mts; code sha 01649fea):
+   - `windowsOf` reads `window` from every pack's `sheets[]`: a family, or a list of families where windows
+     share a picture (as the screens' reader, src/ui/kit-register.ts `KitPart.window`). The families are read by
+     name from src/data/ui/rules.json `shapes` (`familiesOf`); none is typed.
+   - `sum`: each named family is weighed with the rows without the word and its own; the sums and the peak are
+     those of the ONE family whose window stands highest (PICK: by the peak with its rows; of equals the heavier
+     rows, then the first by name).
+   - Every picture keeps its row (the played check tells files from the page's own textures by the rows'
+     sizes); a row in no sum has a line `# another window's`, with a line that says why (WINDOW_WHY), and each
+     named window has a line `# window` with its files and MB, "counted: the heaviest" or "in no sum".
+   - PICK (mine): the KEPT bytes count every file, whatever its window: a window that changes its family keeps
+     what it fetched. STATED by the third screens' agent at 5:00 AM: one texture of a painting at any time (the
+     old family's is let go at the telling after a turn, held by tests/ui/paint-title.test.ts on
+     agent/screens-3-title dcd421b1, NOT RUN by me); a phone keeps two files, a computer's window pulled through
+     every family all four (1,107,834 B).
+   - A word that is no family, an empty list or no name is a fault of the ledger, and that picture is counted
+     in every window (the heavy side).
+4. NOTHING MOVES ON THIS TREE: no shipped pack carries the word; pipeline/PICTURE-MEMORY.tsv is byte-equal
+   (`--check` PASS: 262 pictures and 6 left out, peak 287.5 MB of 300; played: the iPad 254.8 MB of 290).
+   KIT 32 as pushed (agent/world-kit 04c5d3c6) holds neither the paintings nor the word under public/
+   (MEASURED by git ls-tree: public/assets/ui 204 files, as main; its script writes the word, pipeline/art/
+   ui_kit.mjs l.1393 to l.1396), so the reading is proved on made packs alone. UNKNOWN until the kit's public/
+   is in a tree: the real menus' sum. Reckoned from the kit's builder's and the third screens' agent's STATED
+   figures: the menus 65.6 MB less 23.8 = about 41.8 MB; the peak does not move by it (LA1 stands over the menus).
+5. MEASURED on 01649fea, alone, one after the other: tsc 0; build 0; the played check (no --write) 5:02:34 to
+   5:17:57 AM, exit 0 in 923 s, last line "picture-memory: PASS", 90 PASS lines, 0 other; the ledger --check
+   PASS; `nice -n 15 npm test` 5:17:57 to 6:06:03 AM, exit 0 in 2,886 s: 1,203 files passed of 1,203, 0 failed;
+   19,702 tests passed, 0 failed, 80 skipped, 6 expected fail, 15 todo (19,803). No red file. The quick list
+   before them: 27 files, 170 tests passed.
+6. THE LEAD'S QUESTION OF 5:02 AM (why 287.5 on T47 and 273.5 on T46's child), answered 5:05 AM from the three
+   ledgers' own lines: different packs. T45's main: 289.0. T47 on that main: less the six icons (1,478,208 B) =
+   287.5. T46's child c9269d2e: 289.0 less 15.5 MB of the sheets' repack (LA1 121.5 to 106.7 MB, 9 sheets to 8;
+   assets/common/common-0.webp 14,647,296 to 13,860,864 B; bar.groove.track and its well from the menus to the
+   base, +0.1) = 273.5. At the join about 272.0 (reckoned, STATED).
+7. NOT RUN, NOT DONE: `npm run seams`; the draw cost on this tree; the probe since its new warnings line; any
+   real device. AHEAD (the sheets' builder's heads-up of 5:15 AM, his agent/world-sheets-t47 36921b45, not handed
+   in): land 1 is 16 sheets and a level loads its own groups, so the played check's lines "the run holds the
+   land's whole bytes" will say no there by design; the check and the ledger by the level are not built.
+   A FAULT OF MINE, mended by mail: my question to the third screens' agent was headed 5:08 AM and sent about
+   4:59 AM (typed without reading the clock).
+
 ## Dec 5, 2026, 4:56 AM MT: T47, the over clause judged by each picture's own clock, and the browser's own pictures left out of the ledger (over main 739c642a)
 
 Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs; every run named here ALONE on the
