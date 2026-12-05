@@ -12,7 +12,7 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
-## T47'S JOIN: ONE CHILD ON trial/t47 967c5937 (the lead's mails of 6:39, 6:46, 6:52 and 7:03 AM MT, Dec 5; written 7:09 AM MT, clock read)
+## T47'S JOIN: ONE CHILD ON trial/t47 967c5937 (the lead's mails of 6:39, 6:46, 6:52 and 7:03 AM MT, Dec 5; written 7:08 AM MT, clock read)
 
 - THE CHILD: agent/world-sheets-t47-join 92c6506f5e575d3f2b7ec800f32458b661e99584, one commit on trial/t47 967c59379856ebc2b65d4579ca44dd50a3b15830; mailed 7:08 AM. Five files: public/assets/la1/la1-0.webp, la1-1.webp, pack.json; pipeline/art/held.json; pipeline/art/LEVELS.tsv. My sheets ride T47 inside the prober's ONE sha 0f33fe4e (my 7cc8ec13, its window child and the mend of the played check: the lead's 6:52 AM).
 - MEASURED: land 1 anew on the T47 lay with the ring's 22 pictures of WALLS 11 (99453ecd): 1,273 frames, 16 sheets, 21,929,862 bytes in files, 113,110,160 bytes of picture memory (589,824 more, all on the base, 31,001,744: to the byte what the scratch pack said at 6:44 AM). common 230 frames, la4 206, la5 192: as they stood. The heaviest level, LA1.5 and LA1.10: 85,191,824 bytes.
