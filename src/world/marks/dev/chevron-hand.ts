@@ -20,7 +20,6 @@ const LOOKS: Readonly<Record<string, string>> = {
   two: CHEVRON.word,
   'two.open': `${CHEVRON.word}.${CHEVRON.asOpen}`,
   'two.filled': `${CHEVRON.word}.${CHEVRON.asFilled}`,
-  'two.swept': `${CHEVRON.word}.${CHEVRON.asFilled}.${CHEVRON.asSwept}`,
   train: CHEVRON.train,
   'train.open': `${CHEVRON.train}.${CHEVRON.asOpen}`,
   'train.filled': `${CHEVRON.train}.${CHEVRON.asFilled}`,

@@ -28,6 +28,13 @@
 // The 5 green: the strike and the words that are none (today's painter's own), and the filled train's points
 // on the four lanes, where none was asked and none laid (no numbers). On the child: 31 passed and 1 failed, the
 // test's own fault, edited and marked where it stands ("the two looks differ"); then 32 passed.
+//
+// EDITED Dec 5, 2026, 3:19 PM MT, for the lead's ruling of 3:13 PM MT on the second sheet, his point (3): "THE
+// SWEPT WASH: NO, dropped, as you read D4 and D5 (two clocks in one lane); PICK 63 comes out with it". The
+// swept wash's own test (way B's fill part for part under the filled two) is TAKEN OUT and one stands in its
+// place, written before the painter was changed: no number and no name of the swept wash is left, and the
+// word that asked it is no word of way A (the lane wears way B's band, as with every word that is none).
+// THE RED (3:19 PM MT, on the painter of fd6cb17a): 6 failed, 26 passed of 32.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { paintNumbers, widths } from '../../../src/world/marks/index';
@@ -45,9 +52,6 @@ const BROAD_MOST = 0.6;
 /** A filled chevron's line is a broad line and yet leaves the chevron open behind its point: the test's own bounds of the named share. */
 const LINE_LEAST = 0.12;
 const LINE_MOST = 0.35;
-/** "A named low strength": the test's own bounds of the named share of way B's strength. */
-const SWEPT_LEAST = 0.1;
-const SWEPT_MOST = 0.5;
 const COARSE_L = 1 / 4;
 
 type Named = { train?: string; stepOf?: number; filled?: boolean; fillBroadOf?: number; fillLineOf?: number; sweptOf?: number; asOpen?: string; asFilled?: string; asSwept?: string };
@@ -59,11 +63,11 @@ const edges = o - w.dark - w.pale;
 const TRAIN = C.train ?? 'no word of the train';
 const OPEN = `.${C.asOpen ?? 'no name of the open look'}`;
 const FILLED = `.${C.asFilled ?? 'no name of the filled look'}`;
-const SWEPT = `${FILLED}.${C.asSwept ?? 'no name of the swept wash'}`;
+/** The word that asked the swept wash until the ruling of 3:13 PM MT: written here, no longer named by the painter. */
+const SWEPT = `${FILLED}.swept`;
 const BROAD_OF = C.fillBroadOf ?? NaN;
 const LINE_OF = C.fillLineOf ?? NaN;
 const STEP_OF = C.stepOf ?? NaN;
-const SWEPT_OF = C.sweptOf ?? NaN;
 
 // THE FILLED LOOK'S LAW, by the painter's named numbers.
 /** Half the painted breadth. */
@@ -92,7 +96,6 @@ function asked(r: Rect, t: number, train: boolean): number[] {
 }
 const pale = (parts: readonly Part[]): Part[] => parts.filter((p) => p.colour === n.palette.bright);
 const dark = (parts: readonly Part[]): Part[] => parts.filter((p) => p.colour === n.edge);
-const core = (parts: readonly Part[]): Part[] => parts.filter((p) => p.colour === n.palette.core);
 /** The farthest a list of parts reaches to either side of the lane's middle line. */
 function asideOf(r: Rect, parts: readonly Part[]): number {
   let most = 0;
@@ -104,15 +107,15 @@ function asideOf(r: Rect, parts: readonly Part[]): number {
 }
 
 describe('the chevrons\' two looks behind one lever', () => {
-  it('the lever and the looks\' numbers are named: the filled chevron about half the painted breadth, its line a share of it, the swept wash a low share of way B\'s strength', () => {
+  it('the lever and the looks\' numbers are named: the filled chevron about half the painted breadth, its line a share of it; nothing of the swept wash is left', () => {
     expect(typeof C.filled).toBe('boolean');
     expect(BROAD_OF).toBeGreaterThanOrEqual(BROAD_LEAST);
     expect(BROAD_OF).toBeLessThanOrEqual(BROAD_MOST);
     expect(LINE_OF).toBeGreaterThanOrEqual(LINE_LEAST);
     expect(LINE_OF).toBeLessThanOrEqual(LINE_MOST);
-    expect(SWEPT_OF).toBeGreaterThanOrEqual(SWEPT_LEAST);
-    expect(SWEPT_OF).toBeLessThanOrEqual(SWEPT_MOST);
-    expect(new Set([C.asOpen, C.asFilled, C.asSwept, undefined]).size).toBe(4);
+    expect(new Set([C.asOpen, C.asFilled, undefined]).size).toBe(3);
+    expect(C.sweptOf).toBeUndefined();
+    expect(C.asSwept).toBeUndefined();
   });
 
   for (const [name, r] of Object.entries(LANES)) {
@@ -190,24 +193,12 @@ describe('the chevrons\' two looks behind one lever', () => {
       });
     }
 
-    it(`${name}, THE FILLED TWO OVER A FAINT SWEPT WASH: way B's fill part for part at the named share of its strength, then the filled two as without it; no head line, no brightening`, () => {
+    it(`${name}, THE SWEPT WASH IS DROPPED: the word that asked it is no word of way A, and the lane wears way B's band part for part`, () => {
       for (const t of SHARES) {
-        const swept = frontOf(r, t, CHEVRON.word + SWEPT);
-        const filled = frontOf(r, t, CHEVRON.word + FILLED);
-        const band = core(frontOf(r, t, 'lane', CHEVRON.word + FILLED));
-        const under = swept.slice(0, swept.length - filled.length);
-        // The filled two close the front, as they are without the wash.
-        expect(swept.length - filled.length).toBeGreaterThanOrEqual(0);
-        expect(swept.slice(under.length).every((p, i) => same(p, filled[i]!))).toBe(true);
-        // What lies under them is way B's fill and nothing more.
-        expect(under.length).toBe(band.length);
-        under.forEach((p, i) => {
-          const b = band[i]!;
-          expect(p.colour).toBe(n.palette.core);
-          expect(p.alpha).toBeCloseTo(b.alpha * SWEPT_OF, 9);
-          expect(same({ ...p, alpha: b.alpha }, b)).toBe(true);
-        });
-        if (t > 0) expect(under.length).toBeGreaterThan(0);
+        const was = laid(rowOf(r, { t, mark: CHEVRON.word + SWEPT } as Partial<WorldItem>));
+        const band = laid(rowOf(r, { t, mark: 'lane' } as Partial<WorldItem>));
+        expect(was.length).toBe(band.length);
+        expect(was.every((p, i) => same(p, band[i]!))).toBe(true);
       }
     });
   }
@@ -251,7 +242,7 @@ describe('the chevrons\' two looks behind one lever', () => {
   it('the strike is the whole footprint filled with every word of the looks; a lane that cannot hold them wears way B\'s band; a word that is none of them is no way A', () => {
     const r = LANES.cutIn!;
     const live = laid(rowOf(r, { form: 'live', t: 1, mark: 'lane' } as Partial<WorldItem>));
-    for (const word of [CHEVRON.word + OPEN, CHEVRON.word + FILLED, CHEVRON.word + SWEPT, TRAIN + OPEN, TRAIN + FILLED]) {
+    for (const word of [CHEVRON.word + OPEN, CHEVRON.word + FILLED, TRAIN + OPEN, TRAIN + FILLED]) {
       const a = laid(rowOf(r, { form: 'live', t: 1, mark: word } as Partial<WorldItem>));
       expect(a.length).toBe(live.length);
       expect(a.every((p, i) => same(p, live[i]!))).toBe(true);
@@ -263,7 +254,7 @@ describe('the chevrons\' two looks behind one lever', () => {
       }
     }
     // A word the painter does not hold: the lane wears the band, as every lane without a word of way A.
-    for (const word of [`${CHEVRON.word}.`, `${CHEVRON.word}${FILLED}${FILLED}`, `${CHEVRON.word}${OPEN}.${C.asSwept}`, `${CHEVRON.word}.nothing`]) {
+    for (const word of [`${CHEVRON.word}.`, `${CHEVRON.word}${FILLED}${FILLED}`, `${CHEVRON.word}${OPEN}.swept`, CHEVRON.word + SWEPT, `${CHEVRON.word}.nothing`]) {
       const a = laid(rowOf(r, { t: 0.5, mark: word } as Partial<WorldItem>));
       const band = laid(rowOf(r, { t: 0.5, mark: 'lane' } as Partial<WorldItem>));
       expect(a.length).toBe(band.length);

@@ -1,4 +1,4 @@
-// THE LANE'S WAY A: TRAVELLING CHEVRONS (FX6-2, FX6-4; numbers.ts, CHEVRON, PICK 59, 61, 62 and 63; the
+// THE LANE'S WAY A: TRAVELLING CHEVRONS (FX6-2, FX6-4; numbers.ts, CHEVRON, PICK 59, 61 and 62; the
 // mapper's row O1630, "a danger lane has no sign of its way"; the lead's order of Dec 5, 2026, 11:58 AM MT:
 // "the lanes travelling chevrons as a SHEET FIRST (way A ...; no arrowhead, the plan has no line for
 // one)"; his ruling of 12:43 PM MT: "the train on a crossing (l.115 moving chevrons cover the crossing;
@@ -26,8 +26,8 @@
 //     painted breadth from the outside of one arm's end to the outside of the other's, its line a named share
 //     of that. One unit is one chevron; a lane wears two (l.131), the train's step apart.
 // The lane's wash and its two edges are the lane's own and are not laid here. No band is laid under the
-// chevrons (the footprint is fixed: they alone say how far the tell has run), but what the caller lays by
-// `before` (the sheet's faint swept wash).
+// chevrons (the footprint is fixed: they alone say how far the tell has run; the faint swept wash of the
+// second sheet is dropped, the lead's ruling of Dec 5, 2026, 3:13 PM MT).
 // THE TRAIN: the lead unit travels as a lane's does, and behind it a unit stands again at every step
 // (CHEVRON.stepOf of the painted breadth) for as long as it stands whole inside the two edge lines at the
 // attacker's end: more come in there as the tell runs, and at release they cover the lane.
@@ -47,11 +47,10 @@ export const THE_TWO: ChevronAsk = { train: false, filled: CHEVRON.filled };
 /**
  * Lay a lane's chevrons at the share `p` of its tell (0 at its first frame, 1 at release): every dark
  * part first, then every pale one. `outsetL`: how far the paint is grown beyond the card (the plan's
- * outset). `before`: called once, before the first part, when it is known that the chevrons are laid.
- * False, and nothing laid nor called, where the lane cannot hold them whole inside its two edge lines: the
+ * outset). False, and nothing laid, where the lane cannot hold them whole inside its two edge lines: the
  * caller lays way B's band then.
  */
-export function laneChevrons(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale: Lay, outsetL: number, w: Lines, ask: ChevronAsk = THE_TWO, before?: () => void): boolean {
+export function laneChevrons(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale: Lay, outsetL: number, w: Lines, ask: ChevronAsk = THE_TWO): boolean {
   if (!(card.r >= 0)) return false;
   const painted = card.r + outsetL;
   // Half the pale line's breadth: the rim's pale line, or the filled look's share of the chevron's breadth.
@@ -95,7 +94,6 @@ export function laneChevrons(card: Extract<Card, { kind: 'lane' }>, p: number, d
   // end (where the lead one stood at the tell's first frame), and never more than the named most.
   let units = own;
   if (ask.train && step > 0) units = Math.max(1, Math.min(CHEVRON.trainMost, 1 + Math.floor((point - from) / step + CHEVRON.hair)));
-  before?.();
   const ux = Math.cos(turn);
   const uy = Math.sin(turn);
   const at = (a: number, b: number): [number, number] => [card.x + ux * a - uy * b, card.y + uy * a + ux * b];

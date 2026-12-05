@@ -397,27 +397,21 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 //   `fillBroadOf`: a filled chevron is so broad, from the outside of one arm's end to the outside of the
 //     other's, as a share of the painted breadth (the ruling's "about half").
 //   `fillLineOf`: a filled chevron's pale line is so broad, as a share of the chevron's breadth.
-//   `sweptOf`: the faint swept wash under the filled two is way B's fill at so much of its strength (the
-//     ruling: "the filled pair OVER a faint swept wash (way Bs fill at a named low strength, no pale head
-//     line), as a third column"). A sheet's column and no lever: it is asked by name alone.
-//   `asOpen`, `asFilled`, `asSwept`: the names by which a look is asked whatever the lever says, for the
-//     sheet that sets them side by side: `word` or `train`, a point, `asOpen` or `asFilled`; and after
-//     `asFilled` a point and `asSwept`.
+//   `asOpen`, `asFilled`: the names by which a look is asked whatever the lever says, for the sheet that
+//     sets them side by side: `word` or `train`, a point, `asOpen` or `asFilled`.
 // PICK 62 (the filled chevron's shape; no line of the plan sizes it, and the approved pictures are read by
 // eye: STATED): the open chevron's own shape (the same lean of the arms, round at the point and at the
 // arms' ends) with its line grown to `fillLineOf` of a breadth of `fillBroadOf` of the painted breadth;
 // one chevron a unit; a lane's two stand the train's step apart, both whole inside the lines at the tell's
 // first frame. The approved chevrons' points are sharp and their backs notched: these are round, as every
 // line of the marks is (a fault for the sheet's list).
-// PICK 63 (`sweptOf`; no line of the plan names it): a strength at which the swept part is told from the
-// wash at a glance and is not taken for a Ram's band, tuned by eye on the sheet. STATED. Tuned once (Dec 5,
-// 2026, 2:43 PM MT, on the stills of land 1's floor): at 0.35 the swept part was not told from the wash but
-// on a second look; 0.5 is the most the test's bound for a LOW strength lets, and is told on a look, not at
-// a glance; the sheet sets 0.35, 0.5 and 0.8 beside one another for the lead's eye.
+// PICK 63 IS OUT (the lead's ruling of Dec 5, 2026, 3:13 PM MT on the second sheet: "THE SWEPT WASH: NO,
+// dropped, as you read D4 and D5 (two clocks in one lane); PICK 63 comes out with it"): no faint swept wash
+// lies under the chevrons, its number and its name are gone, and the word that asked it is no word of way A.
 export const CHEVRON = {
   word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55,
   train: 'chevronTrain', stepOf: 0.7, trainMost: 64, hair: 1e-6,
-  filled: false as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, sweptOf: 0.5, asOpen: 'open', asFilled: 'filled', asSwept: 'swept',
+  filled: false as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, asOpen: 'open', asFilled: 'filled',
 } as const;
 
 // THE STRIPED LINGERING PATCH (FX8-4; game-plan/ENEMIES-behaviours.md l.55: "the separate pale rim arc drains;

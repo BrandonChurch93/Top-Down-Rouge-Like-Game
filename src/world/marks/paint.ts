@@ -674,8 +674,8 @@ function patchOf(it: WorldItem, card: Card): card is Extract<Card, { kind: 'roun
   return it.mark === PATCH.word && it.form === 'live' && card.kind === 'round' && !(card.hole > 0);
 }
 
-/** How a lane's tell wears way A: the chevrons asked (chevrons.ts), and whether way B's fill is swept faintly under them. */
-interface WayA extends ChevronAsk { readonly swept: boolean }
+/** How a lane's tell wears way A: the chevrons asked (chevrons.ts). */
+type WayA = ChevronAsk;
 
 /**
  * The words of way A and how each asks the chevrons (numbers.ts, CHEVRON: mine until ruled; no builder
@@ -684,15 +684,11 @@ interface WayA extends ChevronAsk { readonly swept: boolean }
  */
 const WAYS_A: ReadonlyMap<string, WayA> = new Map<string, WayA>(
   ([[CHEVRON.word, false], [CHEVRON.train, true]] as const).flatMap(([word, train]): [string, WayA][] => [
-    [word, { train, filled: CHEVRON.filled, swept: false }],
-    [`${word}.${CHEVRON.asOpen}`, { train, filled: false, swept: false }],
-    [`${word}.${CHEVRON.asFilled}`, { train, filled: true, swept: false }],
-    [`${word}.${CHEVRON.asFilled}.${CHEVRON.asSwept}`, { train, filled: true, swept: true }],
+    [word, { train, filled: CHEVRON.filled }],
+    [`${word}.${CHEVRON.asOpen}`, { train, filled: false }],
+    [`${word}.${CHEVRON.asFilled}`, { train, filled: true }],
   ]),
 );
-
-/** A layer that lays nothing: the head's lines of a band of which the fill alone is asked. */
-const NOTHING: Lay = () => undefined;
 
 /**
  * How an item's tell wears way A's travelling chevrons, or null where it wears none: it is a lane, in its
@@ -725,9 +721,7 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   if (card.kind === 'lane') {
     // Way A (chevrons.ts): the footprint is fixed and chevrons travel it; where the lane cannot hold
     // them whole it wears way B's band, as every lane without a word of them does.
-    // The sheet's third column: way B's fill alone, faint, under them (no head line, no brightening).
-    const swept = wayA?.swept ? (): void => laneFront(card, p, false, layer(sink, n.palette.core, n.coreStrength * CHEVRON.sweptOf), NOTHING, NOTHING, w, under) : undefined;
-    if (wayA && !live && laneChevrons(card, p, dark, pale, n.outsetL, w, wayA, swept)) return;
+    if (wayA && !live && laneChevrons(card, p, dark, pale, n.outsetL, w, wayA)) return;
     laneFront(card, p, live, core, dark, pale, w, under);
     if (!live && n.glowMost > 0) laneGlow(card, p, sink, n, w, under);
     return;

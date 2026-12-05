@@ -99,7 +99,7 @@ export interface Asked {
   word?: boolean;
   /**
    * Of the lay `lane` alone: the look of the chevrons the page hands each lane in its tell (dev/chevron-hand.ts,
-   * chevronWordOf: `two`, `two.open`, `two.filled`, `two.swept`, `train`, `train.open`, `train.filled`). Left
+   * chevronWordOf: `two`, `two.open`, `two.filled`, `train`, `train.open`, `train.filled`). Left
    * out: the lane's two in the look the lever names. Not read with `word` false.
    */
   chevrons?: string;
