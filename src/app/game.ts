@@ -284,6 +284,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     void entered.finally(() => pending.delete(entered));
   };
 
+  /**
+   * The layout the stage and the scene were fitted to. In a ride the core holds a window's change through its
+   * rest (LR515 (h)) and lays it steps later (src/app/core.ts `setWindow`, `applyWindow`): the stage is fitted
+   * again where the layout that stands is another than the one fitted (`paint`). Found Dec 5, 2026, 3:13 AM MT
+   * (tests/app/page-check.mjs, the case `turn`: a phone turned inside a ride kept the old canvas).
+   */
+  let fittedFor: ReturnType<Core['layout']> | null = null;
   function fit(): void {
     const win = core.window();
     if (stage) stage.renderer.resize(win.width, win.height);
@@ -293,6 +300,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     canvas.style.height = `${win.height * k}px`;
     // The window's device pixels of one point go with the size: a floor the plan gives in points holds on every device (the scene's interface).
     const lay = core.layout();
+    fittedFor = lay;
     // The field's numbers take their two sizes by the window's family, which the app knows and the scene does not.
     // The fourth argument of the scene's contract (src/contracts/level-scene.ts): absent, the scene draws by its own two sizes.
     scene.resize(win.width, win.height, win.deviceScale, fieldNumbersPt(lay));
@@ -523,6 +531,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function paint(alpha: number): void {
     if (!stage) return;
     if (core.halted()) { paintPlate(); return; }
+    // The window the core laid after its rest (a turn inside a ride): the stage and the scene take its size before anything is drawn in it.
+    if (fittedFor !== null && fittedFor !== core.layout()) fit();
     refresh();
     const state = core.state();
     // The run was left: its land's pictures are freed (not those of a land asked for at a press: world.end).
