@@ -152,7 +152,9 @@ describe('Fae Glamour on the Hob Horse-Thief\'s hounds: who carries it', () => {
     const bed = bedAt();
     fight(bed, THIEF);
     const e = hound(bed);
-    const h = shown(bed, e);
+    stand(bed, [e], longEnough(bed));
+    const h = copyOf(bed.state, e)!;
+    expect(formed(bed.state, h)).toBe(true);
     expect(h.owner).toBe('enemies');
     expect(h.ownerId).toBe(e.id);
     expect(h.effect).toBe('none');
@@ -260,12 +262,14 @@ describe('Fae Glamour on the Hob Horse-Thief\'s hounds: the caps, the step and t
     fight(bed, THIEF);
     const e = hound(bed);
     const h = shown(bed, e);
-    const point = at(h);
     lure(bed, e);
     bed.step(1);
     expect(glamourStage(e)).toBe('step');
+    // The copy stands locked from the step's first tick (ENEMIES-behaviours.md l.595): its point is read then.
+    const point = at(h);
     bed.step(stepTicks(bed));
-    expect(gap(e.pos, point)).toBeLessThan(1e-9);
+    expect(e.pos.x).toBeCloseTo(point.x);
+    expect(e.pos.y).toBeCloseTo(point.y);
     expect(h.phase).toBe('spent');
     expect(glamourStage(e)).toBe('over');
   });
@@ -285,8 +289,12 @@ describe('Fae Glamour on the Hob Horse-Thief\'s hounds: the caps, the step and t
     const corner = { x: v.x - v.w / 2 + bed.data.number('rider_body_radius_L'), y: v.y - v.h / 2 + bed.data.number('rider_body_radius_L') };
     bed.state.rider.pos = { ...corner };
     bed.state.rider.prev = { ...corner };
-    stand(bed, [e], longEnough(bed));
-    expect(copies(bed, e)).toHaveLength(1);
+    // No second copy on any tick of a time long enough for one to begin and stand whole.
+    for (let i = 0; i < longEnough(bed); i++) {
+      stand(bed, [e], 1);
+      expect(copies(bed, e).filter((c) => c.id !== h.id)).toHaveLength(0);
+    }
+    expect(glamourStage(e)).toBe('over');
     expect(standing(bed)).toHaveLength(0);
   });
 
