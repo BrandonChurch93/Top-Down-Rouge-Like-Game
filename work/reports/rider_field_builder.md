@@ -1,6 +1,213 @@
 # Agent B, the rider and the field: reports, newest on top
 
-Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
+Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
+
+## Dec 5, 2026, 2:36 PM MT: THE FIELD'S ZOOM, step 1, and T49's barrier words: what the hand-in holds, on the join with trial/t49-rides a3db6945 (9f6fff6f); the whole run's figures come in the entry above this one when it has run
+
+The lead's orders of 1:35 PM, 2:00 PM, 2:11 PM and 2:23 PM MT. This entry holds what is longer than a mail: the
+table of the lead's point (3), the reading of the reds of point (4), the two facts of 2:00 PM, and what is not done.
+
+### What the branch holds over the 1:23 PM entry
+
+- `26777203`: tests/sim/field/lands-ride.test.ts: a pulled gem or coin flies and is not asked of a rock (the plan's
+  l.192, l.194; it reads `state.field.own.flyGems/flyCoins`). The test's check counted a flying gem at 0.75.
+- `93df7291`, `70e387ec`: the contract's doors (agent/contract-t49 5cf001b6): the rule reads the start as
+  `fieldZoomStart(state.meta.start, ctx.data)` and the crowd as `crowdInBase(state, state.view.x, state.view.y)`;
+  my own reading of the start is gone; makeState lays the view of tick 0. tests/sim/rider/field-zoom-start.test.ts,
+  red first 8 failed of 16 against my own reading, 16 of 16 after.
+- `3cd1bdab`: ADDENDUM 032, RULE 7: tests/sim/rider/field-zoom-level.ts and one file a judged window
+  (`field-zoom-level-{ipad,phone-sideways,phone-upright,wide}.test.ts`): the bed's rider, KEPT ALIVE by the
+  contract's switch of a test (RunStart.keptAlive), rides the level of each judged window (judged/*.json, the seed
+  all four have, 20261202) to its own end at every row of the data's list, the value given through the start's
+  line. Held for each: no throw; the ride ends by the level's clearing inside the cap; the field's value starts at
+  the value given, never falls, never leaves the way to 1.00; no tick shows closer than the field's value; it
+  comes to 1.00 inside the ride and from then the camera keeps no key of the rule. Red first against a rider that
+  reads no start value: 2 failed, 2 passed of 4 on the iPad (the two closer rows).
+- `646feb69`: T49, THE BARRIER'S WORDS ON THE REAL FIELD (the contract builder's mails of 11:13 and 11:28 AM MT):
+  field.raise writes Barrier.from and copies the ask's `what`; field.lower tells the barrier once by its owner's
+  word ('lowered' where none); step 15 tells each barrier it takes off at its `until` once as 'spent'. The events
+  are the contract's own making (barrierEnd). tests/sim/field/barrier-words.test.ts, red first 9 failed, 3 passed
+  of 12; 12 of 12 after. `lowerBarrier(state, id)` and `barriersStep(state, ctx)` of barriers.ts stay as they
+  were (the taking off and the step alone): tests of the scene's and the enemies' builders call them with a
+  context that holds the data alone or with none, and would throw on an emit. The field's own doors are
+  `lowerBarrierTold` and `barriersStepTold`. FOR THEIR OWNERS: a test that wires `lowerBarrier` or `barriersStep`
+  by hand in place of the field sees no barrierEnded until it wires the two new doors.
+- `47a8b580`, `9f6fff6f`: the rides' head of T49 merged by the lead's word (trial/t49-rides f9ef8c6b, then
+  a3db6945 = f9ef8c6b with 646feb69 picked onto it). MEASURED by git: the tree of 9f6fff6f is the tree of
+  47a8b580, b3e7284a6ac439650fe8847fc250e22f6ce42b22.
+
+### PICKS of this stretch
+
+- tests/sim/rider/field-zoom-level.ts, the header: the cap of steps of a level ridden kept alive is four of the
+  bed's caps (rule 7 of addendum 032 names no bound for "the ride ends"). Why: kept alive, a rider whose build
+  came out weak is slow in a ring, where the wave clock stands (the table below, the iPad at 0.83).
+
+### The lead's fact of 2:00 PM: does the rule move a ride at 1.00? NO. (a probe's figures)
+
+The probe (/tmp/o-box/zz-fact.test.ts, never committed) rides the ten stored starts (judged/*.json and
+replays/*.json: the level, the window, the purchases, the cap row, the seed) with the bed's EveryTickRider, not
+kept alive, the start value from the data (1.00), and writes every checkpoint (tick, why, hash), the state's hash
+every 60 steps, the end, the steps and the events by type. Ridden on f9ef8c6b alone (the tree checked out
+detached) and on 47a8b580 (f9ef8c6b joined with my head 646feb69).
+
+| start | marks | end | equal |
+|---|---|---|---|
+| judged 20261202 ipad | 844 | death at tick 45,564 | yes |
+| judged 20261202 phone-upright | 708 | death at tick 37,873 | yes |
+| judged 20261202 wide | 696 | death at tick 37,298 | yes |
+| judged 20261202 phone-sideways | 955 | death at tick 51,422 | yes |
+| judged 20261203 phone-upright | 508 | death at tick 27,530 | yes |
+| judged 20261203 wide | 1,280 | death at tick 69,495 | yes |
+| replays all-seed-0 | 1,067 | clear at tick 57,303 | yes |
+| replays none-seed-0 | 1,180 | death at tick 63,646 | yes |
+| replays none-seed-3-revive | 1,332 | no end in the bed's cap of 72,000 steps | yes |
+| replays none-seed-3 | 1,332 | no end in the bed's cap of 72,000 steps | yes |
+
+Why nothing moves: at 1.00 the rule writes no key into the camera's bag (no field value, no smoothed crowd); the
+tests of field-zoom.test.ts hold that, and the level test holds it from the tick the value comes to 1.00.
+
+### The barrier's words DO move a hash, while a barrier stands (a probe's figures)
+
+LA4.1 (the Sand Ridges), seed 20261202, the wide window, kept alive, 12,000 steps, f9ef8c6b against 47a8b580: two
+barriers raised on both, the first at tick 8,726. The hash is equal at tick 8,700 and first differs at 8,760; the
+first CHECKPOINT that differs is livePlay at tick 11,400. Of 221 marks 5 differ, each while a ridge stood (8,760,
+8,820, 11,340, 11,400 twice); once the ridge is gone the hash is equal again, and the last at 12,000 is equal.
+Events: barrierEnded 2 with the words, 0 without; no other type differs. The lead picked 646feb69 onto the rides'
+head (a3db6945, 2:21 PM MT) before the record.
+
+Land 1, the levels that raise a barrier, STATED from src/data/levels.json and the code that calls field.raise, not
+ridden: LA1.4 (the Skylord at 10:00), LA1.5 (7:00), LA1.7 (3:30), LA1.9 (7:00): the fallen block
+(src/sim/boss/skylord.ts, raiseBlock); LA1.10: Vane's pikes (src/sim/boss/lords/frame.ts). None by the data:
+LA1.1, LA1.2, LA1.3, LA1.6, LA1.8. Whether a named elite of land 1 can lay a ridge: no, STATED by
+the elites builder (the lead's mail of 2:26 PM MT): the ridge is the Obsidian Scarab-Guards alone, land 4 only.
+
+### THE TABLE of the lead's point (3): the field's value at the start of every ring fight, and when it first stood at 1.00
+
+A PROBE'S FIGURES (STATED until a test holds them; the level test holds the sixteen rows of seed 20261202 as
+"never falls, ends at 1.00", not the figures). Made in the whole-run clone on 70e387ec with DV63's src/data
+(agent/data-views 2f3e88cb: the seven numbers of addendum 031, the same numbers DV64 carries) and addendum 032's
+list laid over, uncommitted: NOT the data set of the hand-in (DV64 moved other rows, E076, E077, B221), so a ride's
+later minutes may differ on the hand-in sha; the value at the first ring is the clock's floor and the crowd's lead
+and does not ride on those rows. The rider is the bed's EveryTickRider, kept alive; the start of each stored ride
+(its level, window, purchases, cap row, seed); the cap 72,000 steps (the bed's). A stored ride's own INPUTS cannot
+be used: under another start they are another ride's steering, blind (tried: most die by tick 3,050 to 7,871 or
+stall on an open hand). Times are the ride's own clock (ticks at 60 a second); "wave" is the wave clock, which
+stands in a boss's warning and fight. At 1.00 the value is 1.00 throughout (four rows ridden, all 1.0000).
+
+| stored ride | start | first ring: value, at | second ring: value, at | first stood at 1.00 | end |
+|---|---|---|---|---|---|
+| judged 20261202 ipad | 0.67 | 0.9728, 5:00 | 1.0000, 12:03 | 8:03 (tick 29,029) | clear, tick 51,602 |
+| judged 20261202 ipad | 0.75 | 0.9827, 5:00 | 1.0000, 14:50 | 10:50 (tick 39,045) | clear, tick 62,649 |
+| judged 20261202 ipad | 0.83 | 0.9860, 5:00 | (see the note) | in the first ring's own end: see the note | clear, tick 116,970 with a longer cap |
+| judged 20261202 phone-sideways | 0.67 | 0.9728, 5:00 | 1.0000, 14:07 | 10:07 (tick 36,477) | clear, tick 65,939 |
+| judged 20261202 phone-sideways | 0.75 | 0.9794, 5:00 | 1.0000, 16:04 | 12:04 (tick 43,445) | clear, tick 71,478 |
+| judged 20261202 phone-sideways | 0.83 | 0.9860, 5:00 | 1.0000, 14:07 | 10:07 (tick 36,470) | clear, tick 61,474 |
+| judged 20261202 phone-upright | 0.67 | 0.9728, 5:00 | 1.0000, 10:59 | 6:59 (tick 25,171) | clear, tick 47,135 |
+| judged 20261202 phone-upright | 0.75 | 0.9794, 5:00 | 1.0000, 11:15 | 7:15 (tick 26,136) | clear, tick 48,491 |
+| judged 20261202 phone-upright | 0.83 | 1.0000, 5:00 | 1.0000, 11:41 | 3:28 (tick 12,488) | clear, tick 49,832 |
+| judged 20261202 wide | 0.67 | 0.9728, 5:00 | 1.0000, 12:05 | 8:05 (tick 29,154) | clear, tick 55,920 |
+| judged 20261202 wide | 0.75 | 0.9794, 5:00 | 1.0000, 12:15 | 8:15 (tick 29,715) | clear, tick 55,329 |
+| judged 20261202 wide | 0.83 | 0.9860, 5:00 | 1.0000, 14:45 | 10:45 (tick 38,750) | clear, tick 65,496 |
+| judged 20261203 phone-upright | 0.67 | 0.9728, 5:00 | 1.0000, 12:41 | 8:41 (tick 31,308) | none in 72,000 steps |
+| judged 20261203 phone-upright | 0.75 | 0.9794, 5:00 | 1.0000, 12:44 | 8:44 (tick 31,494) | none in 72,000 steps |
+| judged 20261203 phone-upright | 0.83 | 0.9860, 5:00 | 1.0000, 12:31 | 8:31 (tick 30,712) | none in 72,000 steps |
+| judged 20261203 wide | 0.67 | 0.9728, 5:00 | 1.0000, 12:18 | 8:18 (tick 29,934) | none in 72,000 steps |
+| judged 20261203 wide | 0.75 | 0.9794, 5:00 | 1.0000, 12:32 | 8:32 (tick 30,772) | none in 72,000 steps |
+| judged 20261203 wide | 0.83 | 0.9860, 5:00 | 1.0000, 12:50 | 8:50 (tick 31,825) | none in 72,000 steps |
+| replays all-seed-0 | 0.67 | 0.9728, 5:00 | 1.0000, 11:01 | 7:01 (tick 25,291) | clear, tick 52,449 |
+| replays all-seed-0 | 0.75 | 0.9794, 5:00 | 1.0000, 11:11 | 7:11 (tick 25,860) | clear, tick 51,749 |
+| replays all-seed-0 | 0.83 | 0.9860, 5:00 | 1.0000, 11:05 | 7:05 (tick 25,532) | clear, tick 47,923 |
+| replays none-seed-0 | 0.67 | 0.9728, 5:00 | 1.0000, 12:59 | 8:59 (tick 32,349) | clear, tick 69,216 |
+| replays none-seed-0 | 0.75 | 0.9794, 5:00 | not met in 72,000 steps | 15:59 (tick 57,597) | none in 72,000 steps |
+| replays none-seed-0 | 0.83 | 0.9860, 5:00 | 1.0000, 16:07 | 12:07 (tick 43,635) | none in 72,000 steps |
+| replays none-seed-3-revive | 0.67 | 0.9728, 5:00 | 1.0000, 12:56 | 8:56 (tick 32,172) | none in 72,000 steps |
+| replays none-seed-3-revive | 0.75 | 0.9794, 5:00 | 1.0000, 13:47 | 9:47 (tick 35,253) | clear, tick 65,590 |
+| replays none-seed-3-revive | 0.83 | 0.9860, 5:00 | 1.0000, 14:34 | 10:34 (tick 38,061) | none in 72,000 steps |
+| replays none-seed-3 | 0.67 | 0.9728, 5:00 | 1.0000, 12:56 | 8:56 (tick 32,172) | none in 72,000 steps |
+| replays none-seed-3 | 0.75 | 0.9794, 5:00 | 1.0000, 13:47 | 9:47 (tick 35,253) | clear, tick 65,590 |
+| replays none-seed-3 | 0.83 | 0.9860, 5:00 | 1.0000, 14:34 | 10:34 (tick 38,061) | none in 72,000 steps |
+
+WHAT THE TABLE SAYS. IN LA1.1 NO FIRST RING STARTS UNDER 0.90: the least value at the start of a first ring is
+0.9728 (a start of 0.67), on every ride, at 5:00. The first ring of LA1.1 comes at 5:00 on every ride (the wave
+clock's 5:00). The later levels of land 1 have their first ring at 3:30 (LA1.3 to LA1.9 by the data), where the
+clock's floor stands lower: THERE A FIRST RING DOES START UNDER 0.90 at the starts of 0.67 and 0.75; see the last
+section of this entry (ridden by a probe after this table, mailed at once at 2:31 PM MT).
+The value does not rise in a ring (the wave clock stands, and the crowd in a ring is small), so where the first
+ring starts under 1.00 it comes to 1.00 only after that ring: 2 to 11 minutes of the ride's clock after 5:00.
+THE NOTE on the iPad at 0.83: kept alive with a weak build, that rider took from 5:00 to about tick 87,000 to
+fell the first boss (the boss's health fell from 1,638 at tick 21,600 to 380 at tick 72,000); the value stood at
+0.9860 all that fight, and the level cleared at tick 116,970. That is the bed's rider, not a player; it is why
+the level test's cap of steps is its own.
+
+### The reds at a start of 0.75, each read (the lead's point (4)): the test laying a view of 1, or the rules
+
+A LOOP THAT NEVER ENDS, named first: tests/sim/rider/camera.test.ts l.649,
+`while (moving.state.view.zoom !== ZOOM_NONE)`: the test's own loop waits for the way back to come to 1.00; by
+rule 6 of addendum 031 as ruled the way back goes to the field's value, which is 0.75 there for the first 20 s
+and under 1.00 for minutes. It is THE TEST LAYING A VIEW OF 1. No loop of the rules fails to end.
+
+| file, line | what is red at 0.75 | which |
+|---|---|---|
+| rider/camera.test.ts l.649 | the loop above never ends | the test (a view of 1) |
+| rider/camera-clear-hold.test.ts l.155; camera-tray.test.ts l.175; camera-walls.test.ts l.202 | a window "wider or taller than the map" is built from the sides at 1.00; at 0.75 it is not | the test (a view of 1) |
+| rider/camera-clear-hold.test.ts l.283; camera-tray.test.ts l.270; camera-held.test.ts l.314 | `expect(zoom).toBe(ZOOM_NONE)` after a way back | the test (a view of 1) |
+| rider/camera-tray.test.ts l.152; camera-tray-windows.test.ts l.321, l.322 | the tray's hang in L is read from the base window; it scales with the zoom | the test (a view of 1) |
+| rider/camera-held.test.ts l.329 | 7e-10 against the test's 5e-10: the catch-up's rest after a longer way (0.75 to the cap) in the same wait | the test (its wait and bound are laid for 1) |
+| rider/camera-knight-clear.test.ts l.485 | 0.0405 L a tick against the test's bound 0.0354: the ease in from 0.75 is a longer way in the same time | the rule as ruled, against a bound sized for 1.00: a feel note, the lead's to weigh |
+| rider/camera-foot-ease.test.ts l.233 | LA1.3, a phone turned from upright to sideways while pressed on the top wall: on the step of the turn his paint's top is under the tray's foot by 0.081 L for 2 ticks at 0.75, 0.219 L for 4 ticks at 0.67, not at 0.83 or 1.00 | THE RULES, small: the catch-up is in transit and the hold not yet engaged. PICK: left as it is and said here; a cure belongs to step 2, with the value in the data |
+| field/ground.test.ts l.141, l.280, l.449, l.579; field/tactical.test.ts | bodies laid at fixed places of the screen at 1.00 are off the screen at 0.75, and their drops are laid at the edge | the test (a view of 1) |
+| field/lands-ride.test.ts | the check counted a flying gem as lying under a rock | the test; mended (26777203) |
+
+The cure of mine at step 2: the fixtures give `fieldZoomStart: ZOOM_NONE` through the start's line (the list is
+in the data now), so each test says the view it lays; the foot-ease turn is then held at each closer row.
+
+### Two answers owed since 12:46 PM
+
+- The filter's factor is made as the catch-up's is made: the CORE's exp (src/core/math.ts), not Math's.
+- The crowd's count is taken in the base rectangle about the centre the LAST tick showed (the contract's
+  crowdInBase about state.view.x, state.view.y, before this tick's camera step).
+
+### A first ring under 0.90: in the levels whose first ring comes at 3:30 (mailed 2:31 PM MT; a probe's figures)
+
+The bed's rider kept alive, seed 20261202, on the join 9f6fff6f with DV64, the value through the start's line, the
+judged start of the window with the level changed, ridden to the first tick a ring stands
+(/tmp/o-box/ring.md; the probe is not committed):
+
+| level, window | first ring at | start 0.67 | start 0.75 | start 0.83 |
+|---|---|---|---|---|
+| LA1.3 wide | 3:30 (tick 12,600) | 0.8640 | 0.8970 | 0.9299 |
+| LA1.7 wide | 3:30 | 0.8640 | 0.8970 | 0.9316 |
+| LA1.3 phone-upright | 3:30 | 0.8640 | 0.8970 | 0.9299 |
+| LA1.7 phone-upright | 3:30 | 0.9266 | 0.9541 | 0.9805 (the crowd led) |
+
+It is the clock's floor by the rule's own sum: at 3:30 the floor has come 0.588 of its way (hold 20 s, full at
+0.60 of 600 s; share 190 / 340 = 0.559, smooth step 0.588), so 0.67 gives 0.864 and 0.75 gives 0.897 wherever the
+crowd does not lead. The value does not rise in the ring. PICK, the lead's to rule, nothing built on it: step 1
+stays (the data holds 1.00); for step 2 either the start is 0.83 or field_zoom_full_share comes down (0.40 gives
+0.983 at 3:30 from a start of 0.67 by the same sum).
+
+### MEASURED before the whole run (the pre-check, not a whole run)
+
+On 9f6fff6f in my sparse clone (the made data of DV64 in it), niced, 2:25:49 PM to 2:36:26 PM MT:
+`npx vitest run tests/sim/rider tests/sim/field` and the 45 files of others that name a barrier
+(tests/sim/enemies, enemies/elites, boss, boss/lords, contract, integration, weapons): 127 files, 127 passed;
+2,876 tests passed, 6 expected fails (others' own, as written), 0 failed, 0 skipped; 634.87 s. In it the four
+level files of rule 7, 16 whole levels kept alive at 0.67, 0.75, 0.83 and 1.00 on the four judged windows, all
+green (ipad 333 s, phone-sideways 299 s, phone-upright 333 s, wide 299 s; the slowest ride 88 s against its
+limit of 900 s).
+
+### NOT DONE
+
+- STEP 2: the start value in the data (the lead rules it on a table of every ring of every level of land 1 in
+  three columns of rule, owed AFTER this hand-in by the lead's mail of 2:32 PM MT; no code for B or C before the
+  ruling).
+- My older tests that lay a view of 1 are not hardened with a `fieldZoomStart` of 1.00 in their fixtures (they
+  are green at the data's 1.00; they are the reds named below at a closer start).
+- The foot-ease turn at a closer start (below, camera-foot-ease l.233): the rules, small, not cured.
+- The levels of land 1 that raise a barrier are not ridden with and without the words (LA4.1 is; below).
+- The table's figures, the ten starts and the ring figures are a probe's: STATED until a test holds them. What a
+  test holds: at 1.00 the rule moves nothing (field-zoom-off, field-zoom-start), and a whole level at each of the
+  four values ends, never falls and ends at 1.00 (the four level files).
 
 ## Dec 5, 2026, 1:23 PM MT: THE FIELD'S ZOOM, step 1 under way on agent/rider-field-zoom (NOT a hand-in): the rule, read guarded and off without the names; over main c2535c66 (T48)
 
