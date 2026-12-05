@@ -566,6 +566,81 @@ try {
       await w.context.close();
     }
   }
+  // --banner 17394,20780 --sets rally:circle:mine:warm,march:octagon:mine:warm --shares 0.1,0.2,0.33,0.8 --at 2.2,-0.6 --mark circle,0.5,0.8,0.6 --pulse 2,5,9:
+  // THE BANNER'S AURA, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (dev.ts, bannerHere, pennantsHere; dev/banner.ts). At each tick, one ride a window:
+  // the picture with nothing laid (<...>-bare.png) and with the stand-in danger mark alone (<...>-mark.png); for each set (card:skin:painter:bone) and each share of
+  // the tell the stand-in outline under that mark (<...>-<card>-<skin>-<painter>-<bone>-s<share>.png); the pennant over the bodies the rule would link (<...>-pennant.png);
+  // and the pulse on those links so many ticks on, the ride ridden on (<...>-pulse-a<n>.png beside <...>-pulse-a<n>-bare.png). Every still at the END of its tick. <out>/ban-<window>.json says each.
+  if (typeof a.banner === 'string') {
+    const CARDS = { rally: 'Rally, War Banner', march: 'Marching Rally, elite War Banner' };
+    const ticks = a.banner.split(',').map(Number).sort((x, y) => x - y);
+    const sets = (typeof a.sets === 'string' ? a.sets : 'rally:circle:mine:warm').split(',').map((x) => { const [card, skin, as, bone] = x.split(':'); return { card, skin, as: as ?? 'mine', bone: bone ?? 'warm' }; });
+    const shares = (typeof a.shares === 'string' ? a.shares : '0.8').split(',').map(Number);
+    const [dx, dy] = (typeof a.at === 'string' ? a.at : '0,0').split(',').map(Number);
+    const mark = typeof a.mark === 'string' ? a.mark.split(',') : null;
+    const pulse = typeof a.pulse === 'string' ? a.pulse.split(',').map(Number).sort((x, y) => x - y) : [];
+    const by = 'the dev page: a stand-in of the Banner\'s outline and a stand-in danger mark in a copy of the state, the sheet\'s painters of dev/banner.ts; not of a ride, nothing of it in the game';
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const facts = [];
+      const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([at]) => window.effectsDev.rideToTick(at), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, replay: typeof a.replay === 'string' ? a.replay : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, share: 1, mode: by };
+        const knight = await w.page.evaluate(() => window.effectsDev.riderNow());
+        const seenMarks = await w.page.evaluate(() => window.effectsDev.marksSeen().map((m) => m.kind));
+        facts.push({ ...base, file: save(`ban-${name}-t${t}-bare.png`, await w.page.evaluate(() => { window.effectsDev.bannerShown(false); window.effectsDev.markShown(false); window.effectsDev.pennantsShown(false); return window.effectsDev.png(1); })), what: 'bare', knight, marksSeen: seenMarks });
+        let laidMark = null;
+        if (mark) {
+          laidMark = await w.page.evaluate(([k, x, y, s]) => window.effectsDev.markHere(k, x, y, s), [mark[0], Number(mark[1]), Number(mark[2]), Number(mark[3])]);
+          facts.push({ ...base, file: save(`ban-${name}-t${t}-mark.png`, await w.page.evaluate(() => window.effectsDev.png(1))), what: 'mark', mark: laidMark });
+        }
+        let links = null;
+        for (const set of sets) {
+          for (const sh of shares) {
+            const shot = await w.page.evaluate(([card, skin, x, y, s, as, bone]) => { const laid = window.effectsDev.bannerHere(card, skin, x, y, s, as, bone); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), listed: window.effectsDev.listed('warning'), unpainted: counts.unpainted }; }, [CARDS[set.card], set.skin, dx, dy, sh, set.as, set.bone]);
+            if (set.card === 'march' || links === null) links = shot.laid;
+            const file = save(`ban-${name}-t${t}-${set.card}-${set.skin}-${set.as}-${set.bone}-s${Math.round(sh * 100)}.png`, shot.url);
+            facts.push({ ...base, file, what: 'aura', set, laid: shot.laid, mark: laidMark, warningsListed: shot.listed });
+            console.log(`effects still: ${file}  r ${shot.laid.rPx} px about ${shot.laid.bearer.px},${shot.laid.bearer.py} (${shot.laid.bearer.body}), unfolded ${shot.laid.unfolded}, ${shot.laid.links.length} bodies the rule would link`);
+          }
+        }
+        if (links && (a.pennant === true || a.pennant === 'true' || pulse.length)) {
+          const ids = links.links.map((l) => l.id);
+          const shot = await w.page.evaluate(([list]) => { window.effectsDev.bannerShown(false); window.effectsDev.markShown(false); window.effectsDev.show(1); const over = window.effectsDev.pennantsHere(list, -1); return { over, url: window.effectsDev.png(1) }; }, [ids]);
+          facts.push({ ...base, file: save(`ban-${name}-t${t}-pennant.png`, shot.url), what: 'pennant', over: shot.over, card: links.card, pulseTicks: links.pulseTicks });
+          console.log(`effects still: ban-${name}-t${t}-pennant.png  over ${shot.over.length} bodies`);
+          for (const after of pulse) {
+            const on = await w.page.evaluate(([at]) => window.effectsDev.rideToTick(at), [t + after]);
+            if (on.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t + after} was not reached (${on.end})`); break; }
+            const two = await w.page.evaluate(([list, share]) => { window.effectsDev.pennantsShown(false); const bareUrl = window.effectsDev.png(1); const over = window.effectsDev.pennantsHere(list, share, 'cloth'); const url = window.effectsDev.png(1); window.effectsDev.pennantsHere(list, share, 'floor'); const floorUrl = window.effectsDev.png(1); window.effectsDev.pennantsHere(list, -1); return { bareUrl, over, url, floorUrl, plainUrl: window.effectsDev.png(1) }; }, [ids, after / links.pulseTicks]);
+            const b2 = { ...base, tick: on.tick, step: on.step };
+            facts.push({ ...b2, file: save(`ban-${name}-t${t}-pulse-a${after}-bare.png`, two.bareUrl), what: 'pulse bare', after });
+            facts.push({ ...b2, file: save(`ban-${name}-t${t}-pulse-a${after}-plain.png`, two.plainUrl), what: 'pennant, no pulse', after, over: two.over });
+            facts.push({ ...b2, file: save(`ban-${name}-t${t}-pulse-a${after}.png`, two.url), what: 'pulse', as: 'cloth', after, pulseShare: after / links.pulseTicks, pulseTicks: links.pulseTicks, over: two.over });
+            facts.push({ ...b2, file: save(`ban-${name}-t${t}-pulse-a${after}-floor.png`, two.floorUrl), what: 'pulse', as: 'floor', after, pulseShare: after / links.pulseTicks, pulseTicks: links.pulseTicks, over: two.over });
+            console.log(`effects still: ban-${name}-t${t}-pulse-a${after}.png  over ${two.over.length} bodies at tick ${on.tick}`);
+          }
+          await w.page.evaluate(() => window.effectsDev.pennantsShown(false));
+        }
+      }
+      writeFileSync(`${OUT}/ban-${name}.json`, JSON.stringify(facts, null, 1));
+      await w.context.close();
+    }
+  }
+  // --rallies 43500: rides to that tick and says the War Banner's outlines the ride laid (dev.ts, ralliesSeen): <out>/rallies-<window>.json
+  if (typeof a.rallies === 'string') {
+    for (const name of names) {
+      const w = await open(name);
+      const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [Number(a.rallies)]);
+      const seen = await w.page.evaluate(() => window.effectsDev.ralliesSeen());
+      writeFileSync(`${OUT}/rallies-${name}.json`, JSON.stringify({ window: name, seed, replay: typeof a.replay === 'string' ? a.replay : null, rodeTo: got.tick, end: got.end, ...seen }, null, 1));
+      console.log(`effects still: ${name}: rallies: rode to tick ${got.tick} (${got.end}); ${seen.rallies.length} outlines of the Banner, ${seen.rallies.filter((r) => r.inView).length} in view; the most linked bodies at once ${seen.most.n} at tick ${seen.most.tick}; the most bearers ${seen.most.bearersMost} at tick ${seen.most.bearersAt}`);
+      await w.context.close();
+    }
+  }
   // --four 6420: the four pictures of the measure at that tick (white and black floor, with the ground shapes and
   // without), the level as it is played, and the measure itself, by window: <out>/four-<window>-t<tick>-<which>.png
   if (typeof a.four === 'string') {
