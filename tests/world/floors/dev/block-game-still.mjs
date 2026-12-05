@@ -17,6 +17,8 @@
 //              (alpha 1), so the still of the fall's tick k shows the share (k + 1) of the fall, and at the
 //              fall's last tick the scene lists no falling block any more (model.ts: `now + a < lands`) while
 //              the rules have not yet raised the one that lies: in play alpha is under 1 and it is listed.
+//   --tell N   a still every N ticks of the Block Drop's tell (its mark stands, not yet live), and at its last tick;
+//              named b<mark>-tell-k, k the ticks before the mark is live; 0 or not given: none.
 // THE RIDE IS FOLLOWED TICK BY TICK: a still is made at every tick that is a moment of some block (so many ticks
 // after it was first seen, before its end, after a lane first ended at it, after it went), one still a tick
 // however many blocks call for it. A still is named <window>-t<tick>.png; which moments of which block it holds
@@ -45,6 +47,7 @@ const PAINTERS = Object.fromEntries(['src/world/floors/raised.ts', 'src/world/fl
 /** The Skylord's words of a block that falls (src/sim/boss/skylord.ts l.89 `drop`, l.95 `strike`; the scene's skylord-blocks.ts reads the same). */
 const DROP = { attack: 'drop', phase: 'strike', spent: 'spent' };
 const FALL = typeof a.fall === 'string' ? Number(a.fall) : 1;
+const TELL = typeof a.tell === 'string' ? Number(a.tell) : 0;
 /**
  * The sheet's own way, no number of the game: how far from the boss's body and at which angle round him the
  * knight rides, the most seconds of the rules' clock a ride may take, the ticks between two lines of the probe,
@@ -156,6 +159,12 @@ try {
       if (d && d.attack === DROP.attack && d.phase === DROP.phase && d.mark && d.mark.phase !== DROP.spent && f.tick >= d.mark.liveAt && f.tick < d.mark.endAt) {
         const k = f.tick - d.mark.liveAt;
         if (k % FALL === 0 || f.tick === d.mark.endAt - 1) states.push(`b${d.mark.id}-fall+${k} of ${d.mark.endAt - d.mark.liveAt}`);
+      }
+      // THE TELL BEFORE IT (--tell N): the Block Drop's mark stands and is not yet live: what the eye has before the block comes.
+      const w = TELL > 0 ? d ?? await drop() : null;
+      if (w && w.attack === DROP.attack && w.mark && f.tick < w.mark.liveAt) {
+        const k = w.mark.liveAt - f.tick;
+        if (k % TELL === 0 || k === 1) states.push(`b${w.mark.id}-tell-${k}`);
       }
       for (const g of s.gone) {
         const m = seen.get(g.id);
