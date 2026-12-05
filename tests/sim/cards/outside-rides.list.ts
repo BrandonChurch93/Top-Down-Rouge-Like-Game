@@ -97,8 +97,16 @@ export const ROWS: readonly Row[] = [
     reason: 'The test pack in the real level: a first ride\'s start with viewOf of the canvas\'s shape alone; its replays are played from their whole starts.',
   },
   {
+    file: 'tests/world/floors/dev/block.ts', owner: 'the floors\' builder (Q2)', sets: ['start'],
+    reason: 'The dev page of the fallen block, a working look for a sheet: a first ride\'s start with the level changed, viewOf of the canvas\'s shape and the composed strip\'s share, and the knight kept alive by the rules\' own test switch; no view of a bar\'s kind, no bar told. Its stills ride no committed replay.',
+  },
+  {
     file: 'tests/world/floors/dev/courtyard-ride.ts', owner: 'the floors\' builder (Q2)', sets: ['start'],
     reason: 'The rider of the Walled Courtyard\'s dev page and of its test: a first ride\'s start with the level changed and viewOf of a shape alone.',
+  },
+  {
+    file: 'tests/world/floors/dev/ring-wall.ts', owner: 'the floors\' builder (Q2)', sets: ['start'],
+    reason: 'The dev page of the ring\'s wall and its gates, a working look for a sheet: a first ride\'s start with the level changed, viewOf of the canvas\'s shape and the composed strip\'s share, and the knight kept alive by the rules\' own test switch so the ride reaches a boss\'s minute; no view of a bar\'s kind, no bar told. Its stills ride no committed replay.',
   },
   {
     file: 'tests/world/floors/dev/walls.ts', owner: 'the floors\' builder (Q2)', sets: ['start'],

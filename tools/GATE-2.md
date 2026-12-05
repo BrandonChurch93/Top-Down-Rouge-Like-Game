@@ -28,18 +28,84 @@ when the gate runs.
 A gate of this phase runs for hours, and a clone that holds no blob it did not check out (sparse, blobless)
 cannot count on the remote in its last one (Dec 5, 2026, 12:46 AM MT, the gate of d45fe8dc: every call was
 answered 407 in the fifth hour, and M7 and MARKS read FAIL by the clone alone). So everything the gate asks
-of the remote or of the host is asked before the build, and said in three notes that open
+of the remote or of the host is asked before the build, and said in notes that open
 `gate: (first minutes, <clock>)`. A note is no line: the lines are the plan's.
 
 | Note | What is done | Which line reads it |
 |---|---|---|
 | the copy of the plan's check of record | the blobs of the five named paths and of the plan's kept report are listed from the commit's trees; those the clone lacks are fetched by name in one call (`git fetch origin --stdin`); the copy is laid under `out/work/gate/m7/` | M7 lays the copy anew from what the clone holds and runs the check; it asks nothing of the remote. A fault of the first minutes is M7's fault, word for word |
 | what `npm run marks` reads from the commit | the blobs of the files of `ASSETS.md`, `assets-src/`, `references/working/`, `public/` and `src/` that are tracked and not checked out are fetched by name | MARKS (`npm run marks` reads them from the commit) |
+| what M3 reads from the plan's commit by name | the sources of the data that are of the plan's commit (`sources` of `src/data/MANIFEST.json`, which the build itself writes) and that this clone did not check out: their blobs at `plan.commit` are fetched by name | M3 (`npm run data`: `pipeline/lib/build.mjs` and `pipeline/tests/helpers.mjs` read them by `git show <plan.commit>:<file>`) |
+| what M2 reads from HEAD by name | the four files `pipeline/parts.mjs` names itself (`METHOD_FILE`, `KIT_PARTS_FILE`, `STAND_INS_FILE`, `SCENE_STAND_INS_FILE`), those not checked out | M2 (`npm run parts -- --check` reads them by `git show HEAD:<file>`) |
+| what LEVELS and HELD read from HEAD by name | the riders' committed tables (`bots/out/levels.md`, `bots/out/held.md`), where not checked out | LEVELS, HELD (the gate itself) |
 | the host's listing of the tree | `gh api` of the commit's tree, walked down where a listing is cut short; with `--no-remote`, or when every tracked file is checked out, it is not asked | M15 |
 
 No call of these fetches anything by the way (`GIT_NO_LAZY_FETCH=1`; `tools/lib/git-hold.mjs`, its tests
 `tests/tools/git-hold.test.ts`). `git archive` is not used: in such a clone it asks the remote for every blob
 of the tree (7,066 MB that night).
+
+### How the list is made, and how it is checked
+
+No path of the list is typed in the gate: each row takes its paths from the file its reader takes them from
+(`gitReadList` of `tools/lib/git-hold.mjs`), so a path a reader adds is on the list with the same commit.
+The case: the rehearsal of the gate on main `739c642a` (Dec 5, 2026, 4:05 AM MT) read M3 FAIL by the clone
+alone, because `pipeline/lib/build.mjs` reads `research/round7/compose/SCHEMA.md` by `git show` of the
+plan's commit and no row held that blob.
+
+And every gate checks its list. From the first minutes on, the gate's steps run with git's own trace on
+(`GIT_TRACE2_EVENT`, written to `out/work/gate/phase-2-git-trace.jsonl`). At its end the gate reads from the
+trace which objects `git show` and `git cat-file` were asked for by name, and says in one note,
+`gate: (git reads, <clock>)`, how many calls there were and, under the words `OFF THE LIST`, each blob read
+by name that no row held and that is not a file this clone checked out, with the call and the blob's name
+(the same is in `gitReads` of `out/work/gate/phase-2.json`). The note is no line and fails nothing: in a
+clone that fetches by the way such a read is green, and it is named there so that the list holds it before a
+clone that fetches nothing is red by it. What the trace does not see: a run held by a record (it was ridden
+elsewhere), a call made with an environment of its own, and a blob read by the way by another call of git
+(`git diff`, `git grep` and the like are counted by name in the note, not read).
+
+## A gate by records
+
+The whole gate rides for hours (4 h 52 min on `d45fe8dc`, Dec 4 to 5, 2026). Five of its runs may be made
+elsewhere, ALONE on a machine, on the same tree, and handed to the gate as a record; the gate then rides a
+probe of each and nothing more of it (the lead's ruling of Dec 5, 2026, 1:08 AM MT; `tools/lib/gate-record.mjs`,
+`tests/tools/gate-record.test.ts`).
+
+| Option | The run, word for word | Lines it stands for | The gate's own probe |
+|---|---|---|---|
+| `--tests-record` | `npm test -- --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-tests.json`, then each deep step the tree holds, one after the other: `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-deep.json`, `LORD_RIDE=all npx vitest run tests/sim/boss/lords/lord-ride-by-play.test.ts --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-deep-lords.json` | M1's tests, DEEP, M7 to M9, M11, M13, and the seams of M12 whose proof is a test of `npm test` | none (the gate still builds, and rides M2, M3, M5, M6 and the rest) |
+| `--replay-record` | `npm run replay`, then `node tools/determinism.mjs --replays-only` | M4, the seam of M12 that reads the line M4, and what JUDGED reads of it | the first committed ride played again, every result held against the record's |
+| `--levels-record` | `npm run levels -- --out out/work/bots/levels.md` | LEVELS, M10, and what M6 reads of it | the first level of each land in the record's first window, each ride held against the record's |
+| `--held-record` | `npm run levels -- --holds status --out out/work/bots/held.md` | HELD | the first weapon on the first level in the first window |
+| `--programs-record` | `node tests/ui/programs-page-check.mjs --window=all` | PROGRAMS | the same command with `--steps=1000` in the first window: the same exit code and last line |
+
+The one maker of a record is `node tools/gate-record.mjs <tests|replay|levels|held|programs> --maker <agent name>`.
+It refuses a tree with uncommitted changes, rides the run with the gate's own words (one table for both:
+`recordRuns` of `tools/gate.mjs`), and writes `out/work/gate/record-<kind>.json`, printing its sha256. For
+`tests` and `programs` it builds first, as the gate does. A red run still writes its record and exits 1.
+
+A record carries ten things: its commit, its tree, that the tree was clean, the folder of its maker's clone
+(a report of the tests names each file from it), the data set's hash
+(`dataSetHash` of `src/data/MANIFEST.json`), each command word for word, each command's exit code, each
+command's last line, the clock and node, and the run's own files (with what each command printed), each with
+its bytes and sha256.
+
+- A record is held BY ITS TREE, not its commit: another commit of the same tree stands.
+- A record of another tree, of another data set, of a dirty tree, by another command, with an exit other
+  than 0, or with a file that is not the one it was made with makes every line it stands for FAIL, never
+  NOT RUN, and the gate rides nothing in its place. The line says why first.
+- A probe that differs from its record makes the same lines FAIL, and names each difference.
+- A seam of M12 is held by the records its own proof read and no other: one proved by a command, a picture or
+  a file is the gate's own line. A record that does not stand, or whose probe differs, still fails every
+  seam.
+- A record not handed means the gate rides that run itself. M5 is always the gate's own.
+- Each held line says after its own words `HELD BY A RECORD (<kind>): made by <maker>, <hour>, sha256 <sum>`,
+  and the gate's last line counts the lines it rode or read itself and the lines it held by a record. PLAY,
+  which no gate rides, is counted with the held ones where `--play-record` was given.
+- A GATE BY RECORDS CLOSES NO PHASE until it has once been proved equal to a whole-length gate of the same
+  tree, line for line: `node tools/gate-record.mjs equal <the whole gate's phase-2.json> <the records gate's
+  phase-2.json>` (the same lines, the same PASS and FAIL, the same words but for the time a command took and
+  the hour; exit 0 when equal). Keep the whole gate's `out/work/gate/phase-2.json` under another name before
+  the second gate writes over it.
 
 ## What an owner does to turn a line green
 
@@ -50,6 +116,7 @@ another seam says so by mail; the reader is a few lines.
 | Line | Owner | What the gate runs or reads | What the owner brings |
 |---|---|---|---|
 | M1 | everyone | `npm run build`, then `npm test` with vitest's JSON report beside the usual print (`out/work/gate/phase-2-tests.json`) | green tests. The report is where M7, M8, M9, M11, M12 and M13 find their tests by name; the tests that did not run are named in the log |
+| DEEP | the sound's builder; the lords' builder (L1) | after `npm test`, each deep step whose file is in the tree, one after the other and never two at once, each with vitest's JSON report: `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts` (`out/work/gate/phase-2-deep.json`; the lead's order of Dec 5, 2026, 3:19 AM MT: `npm test` rides the first level of each land only, and the gate must still ride the levels beyond; about 19 minutes alone on four cores, the sound's builder's measure, STATED) and `LORD_RIDE=all npx vitest run tests/sim/boss/lords/lord-ride-by-play.test.ts` (`out/work/gate/phase-2-deep-lords.json`; the lead's order of 4:14 AM MT: the lords' whole rides by play; 696 s alone, the lords' builder's measure, STATED) | every step: exit code 0, a report, at least one test, no failed test. A test that did not run is counted and named and fails nothing. A step whose file is not in the tree is named with its owner and fails nothing, and the line then reads NOT BUILT, never PASS. FAIL beats NOT BUILT. Until the sound's rev that reads `SOUND_DEEP` is on main the variable changes nothing and the step rides what `npm test` rode |
 | M2 | the parts register (R1) | runs `npm run parts -- --check` (while `package.json` has no script: `node pipeline/parts.mjs --check`); reads `parts/PARTS.json` (`paths.parts`) and `out/work/parts/check.json` | the register as a list or `{ parts }`, each part with `id`, `kind`, `unit`, `state` and the field `hash` (a part that names a `file` carries its hash); the record `{ register: { total, byKind }, data: { total, byKind }, missing, extra, gone, badState }`. PASS: exit 0, the register counted here equals `data` in total and by kind, the lists `missing`, `extra` and `badState` empty, no part twice. A part is its kind and its id. A line with `gone: true` is kept by the register's rule 2 (nothing is removed), is counted apart and fails nothing; the record's list `gone` is as long as the lines so marked. The states are counted and shown and fail nothing: a part built by then is built, and passes (the manager, Dec 3, 2026, 1:16 AM MT, BUILD-19, D) |
 | M3 | the lead | as at Phase 0 and 1 | nothing new |
 | M4 | the capture (I), the riders (H1) for the replays | runs `npm run replay` (`--twice --all-rates`) and `npm run determinism`, as at Phase 1 | every committed replay made on the data set of `src/data/MANIFEST.json`; the three rates in the replay record |
@@ -62,7 +129,7 @@ another seam says so by mail; the reader is a few lines.
 | M11 | the saves and the export code (V1) | the tests of `npm test` with a title that begins `M11:` | tests so titled (no count line asked) |
 | M12.1 to M12.n | see `tools/store-seams.tsv` | one line a seam of `game-plan/STORES.md`, section 4, in the plan's order. A seam's proofs are the tests of `npm test` titled `M12.<n>:` and every row of its number in `tools/store-seams.tsv` that names a proof: a file that must exist, a command that must exit 0 (`hostcheck`, or the words `node <file> ...`, each run once on the fresh `dist/`), another line of the gate, or a picture (seam 14, the icon: a PNG of the size the plan's own line asks, `<n> px square`, with no alpha channel, every pixel opaque and sRGB named by the chunk `sRGB` or a profile so named). Each must hold. No proof reads `none`, NOT BUILT; so does a command whose file is not in the tree, and a picture that is not in the tree | a test titled `M12.<n>: ...`, or a mail to the tools agent with the proof's path or command for the ledger. A row whose `opens` no longer matches the plan's line fails its seam |
 | M13 | the store seams and the packs (K1), tools for the command | the names of the tests `game-plan/PACKS.md`, section 12, gives in its table. The one section 2 gives to the showcase build is looked for in `npm test`; every other in the record `out/work/packs/packs.json` of `npm run packs` (`tools/packs.mjs`) | tests under `tests/packs/` whose title holds the plan's name as a whole word (a renamed test keeps the plan's name beside its own). `npm run packs` spawns the owner's builder (`node src/packs/build/build.mjs --packs on --out out/work/packs/dist`) and runs `tests/packs/` with `DK_PACKS=on` and `DK_PACKS_DIST` set; in `npm test` the part of a test that reads the proof build skips itself |
-| M15 | everyone | as at Phase 0 and 1; the host's listing of the tree, which sizes the files this clone did not check out, is read in the gate's first minutes (see below) | nothing new |
+| M15 | everyone | as at Phase 0 and 1; the host's listing of the tree, which sizes the files this clone did not check out, is read in the gate's first minutes (see above). Where files are not checked out and the listing could not be read the line is FAIL, unless `--no-remote` was given, which the line then says (the lead's ruling of Dec 5, 2026, 2:05 AM MT) | nothing new |
 | LEVELS | the riders (H2) | runs `npm run levels -- --out out/work/bots/levels.md` (the riders' `bots/levels.mjs`; the table of the run goes to `out/work/`, never onto the committed one); reads `out/work/bots/levels.json` and the committed table `bots/out/levels.md` (`git show HEAD:`) | the record `{ commit, levels: [{ level, end, ownEnd, named, throws, error, others }], cues, cuesOutside, caps, rides }`, one line a level; the table with the columns `Level` and `The end`, one row a level, the cell beginning `the level's own`, `another end` or `not built`. PASS: the record of this commit; every level of `src/data/levels.json` in the record and in the committed table; each ridden to the level's own end, or ended another way and named (counted and named in the line, not red); the committed line of each level of the same kind as this run's. Red: a level missing, a ride that throws (`not built`), an end with no name, a committed table that is not this tree's. The riders' exit 1 for a named other end is not this line's red |
 | HELD | the riders (H) | runs `npm run levels -- --holds status --out out/work/bots/held.md` (the riders' `bots/levels.mjs` with the words of their second table, a rider who holds a weapon that lays a status; built where `bots/held.ts` stands; the table of the run goes to `out/work/`, never onto the committed one); reads `out/work/bots/held.json` | the record `{ commit, pass, ridesCount, weapons, levels, windows, notWell: [{ weapon, level, window, seed, why }], rides: [{ weapon, level, window, seed, end, noEnd, thrown, well }] }`. PASS: the record of this commit; every ride `well` (it held its weapon and reached the level's own end); a ride for every weapon, level and window of the record's own lists; the count the rides'. Red: no record, another commit, no ride, a ride not well (named with the record's `why`), a weapon and level with no ride, a record that does not say pass, the command's exit other than 0. NOT BUILT while the tree has no second table. The committed table `bots/out/held.md` (made by path by the capture) is said as there or not committed, and is not red either way (the tools agent's pick, marked in `readHeld`) |
 | WALK | the capture (I1) | reads `out/work/walk/walk.json`; never opens a browser itself | `node tools/walk.mjs` writing `{ dist: { files, bytes, sha256 }, stills: [{ screen, window, still }] }` (one still or more a screen and window; a still's path is the repo's or stands under the record's folder): every folder of `src/ui/layouts/` in every window of the config for whose family the folder holds a layout (a file that ends `_<family>.json` or `_<family>_t<pct>.json`, the family as the record's `windows` names it). A screen and window with no such layout is not owed only by its row in `tools/walk-not-owed.tsv` (screen, window, how long the row stands, its ground; the manager's BUILD-33A, 6 (d)): it is named in the line by how long it stands and counted apart. A pair with no layout and no row with a ground reads FAIL, named: the rule alone excuses nothing, and the manager is told when the list grows. A row whose pair holds a layout now is named as past and excuses nothing, on the built site (`dist` as `tools/lib/dist-sum.mjs` sums it). A record of another build reads NOT GREEN |
@@ -71,6 +138,7 @@ another seam says so by mail; the reader is a few lines.
 | JUDGED | the lead (the list), the builders of each unit (the views), the riders and the capture (the proofs) | `## Judged list` of `kit/PROGRESS.md`, and `units.<id>.views` and `units.<id>.builtInPhase` of `config/showcase.json` for every unit but `film`; for each view of a screen that is set, runs `node tools/views.mjs <unit> --only <view>` (the capture's) on the built page and reads `out/work/views/<unit>/views.json` | The lead's rule of Dec 4, 2026, 3:27 PM and 3:33 PM MT (Decision 266), for the gate of phase N. (a) WRITTEN: the section does not read `none` and a row begins with the name `unit.view` (in code marks or bare) of every view; a view not named is a fault, and so is a row's name that is no view of the config. (b) DUE: every view of a unit whose `builtInPhase` is N or less is set and proved (at N = 2 no unit is due). (c) SET EARLY IS HELD ALL THE SAME: a view that is set has its proof at every gate. A view of a ride is set by a whole `seed`, a `level` of the data, a `second` of zero or more and a `window` of the config; its proof is its replay (its own `replay`, else the committed replay of its seed and level) among the committed replays (`committedReplays` of `tools/lib/replay-run.mjs`: `replays/` and `judged/`) and passing M4. A view of a screen is set by no seed and a `window`, a `screen` and a `moment`; its proof is exit 0 of the views line, its record of this commit saying `pass` with the same screen and moment. A view that names a seed or a screen and lacks another word is set in part: a fault (the tools agent's pick). (d) NOT DUE YET: a view of a later phase that is not set is no fault; the line counts them by the phase that sets them and names the first of each, and the log holds every one with its `waitsOn`. The line prints: named of the views; views, set (of a ride, of a screen), with their proof; due at this gate, of them set, of them proved |
 | MARKS | the painter of the part a faulted file lies in; the packs' keeper (Q1) for a file that ships | runs `npm run marks` and reads its exit code, its last line and `out/work/marks/marks.json` | `tools/marks.mjs`: rules 1 to 4 of its head; a fault is named with its file |
 | FLOOR | the marks' painter (Q6) | while `src/world/marks/dev/screens.json` exists: runs `npm run mark-floor -- --check` and reads `out/work/mark-floor/check.json` | `tools/mark-floor.mjs`: the plan's contrast screen (`game-plan/GAME-PLAN-settings.md`, `Paint dimensions and checks`) on a pair of stills a land, `{ "screens": [ { "land", "marked", "bare", "palette"?, "edge"?, "made"? } ] }`. NOT BUILT: no list. NOT GREEN: a still is not there (the line names the words that make it). FAIL: a pair under the plan's numbers, a land twice, a pair that cannot be read. PASS: every pair of the list measured and passed, and every land the plan asks the screen on is in the list. While one is not, and nothing else is red, the line reads NOT BUILT for that land by name (the lead, Dec 3, 2026, 4:49 AM MT) |
+| PROGRAMS | the screens' third helper (the guard), with whoever makes a program inside a ride | while `tests/ui/programs-page-check.mjs` is in the tree: runs `node tests/ui/programs-page-check.mjs --window=all` on the built page (a browser; about 39 minutes) and reads its exit code and its last line alone | the guard ending `programs: PASS` with exit code 0. NOT BUILT: the file is not in the tree. FAIL: `programs: FAIL`, or an exit code and a last line that do not agree. Red closes no phase (the lead's mails of Dec 5, 2026, 1:36 and 1:43 AM MT) |
 
 ## Beside the gate
 
