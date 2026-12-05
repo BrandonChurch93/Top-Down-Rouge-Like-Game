@@ -4,8 +4,13 @@
 // (src/contracts/world.ts, WorldSink.shapeOf, ruled 6:52 PM MT): "the frame's own alpha in the colour ... laid where
 // and as `picture` lays the frame ... The numbers are `picture`'s own in `picture`'s order"; "Absent: this sink
 // cannot make it ..., and a painter then lays its stored frame by `picture`, as it did before the word."
-// This file holds the painter of the bodies to it: every flash frame it lays (the hit's white, the reduced hit's
+// This file holds the painter of the bodies to it: every flash it lays (the hit's white, the reduced hit's
 // tint, the ice's wash, the rim's lines round an elite), with the word and without it, call for call.
+// SINCE THE LEAD'S RULING OF Dec 4, 2026, 11:12 PM MT ("your 135 makeable frames leave part.json ...; the sink
+// without the word that then lays no flash is named by you to the contract builder as a line of the contract")
+// THE SECOND WAY IS GONE for the flash the draw can make: no pack holds its frame (flash-out.test.ts), so the
+// painter asks the sheets for no such frame, lays it by `shapeOf` by the plain frame's own numbers, and A SINK
+// WITHOUT THE WORD IS LAID NO SUCH FLASH. The layers of FLASH.stored are laid by `picture`, word or no word.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG } from '../../../src/world/index';
@@ -38,73 +43,92 @@ function sink(now: number, word: boolean, flashing?: string): { calls: Call[]; s
   return { calls, sink: s };
 }
 /**
- * A book that holds every frame: a body's, its outline's, its flash's, the ice's pieces. A flash frame has its
- * plain frame's shape (the rule, src/world/bodies/flash.ts); a head's layer lies elsewhere key by key, so that it
- * travels (regular.ts, headShift).
+ * A book that holds every frame a pack holds: a body's, its outline's, the stored layers' flash, the ice's pieces;
+ * and NO flash the draw can make (flash-out.test.ts: no pack holds one). It writes down what it was asked. A
+ * head's layer lies elsewhere key by key, so that it travels (regular.ts, headShift).
  */
+const asked: string[] = [];
 const book: FrameBook = (name) => {
+  asked.push(name);
   if (name.startsWith(`${GLASS.part}/`)) return { wL: 1, hL: 1, ax: 0.5, ay: 1 };
+  if (isFlash(name) && flashFrom(name) !== null) return null;
   const key = Number(name.slice(name.lastIndexOf('-') + 1)) || 0;
   return { wL: 1, hL: 2, ax: name.includes('/head-') || name.includes(`/${FLASH.prefix}head-`) ? 0.5 + key / 16 : 0.5, ay: 0.9 };
 };
-const isFlash = (frame: string): boolean => frame.slice(frame.indexOf('/') + 1).startsWith(FLASH.prefix);
+function isFlash(frame: string): boolean { return frame.slice(frame.indexOf('/') + 1).startsWith(FLASH.prefix); }
 /** The same body at the same moment, into a sink without the word and into one with it. */
-function both(body: ReturnType<typeof regularBody>, over: Partial<WorldItem>, now: number, flashing?: string): { stored: Call[]; made: Call[] } {
+function both(body: ReturnType<typeof regularBody>, over: Partial<WorldItem>, now: number, flashing?: string): { wordless: Call[]; made: Call[] } {
   const a = sink(now, false, flashing), b = sink(now, true, flashing);
   regularPainter(body, book)(item(over), a.sink);
   regularPainter(body, book)(item(over), b.sink);
-  return { stored: a.calls, made: b.calls };
+  return { wordless: a.calls, made: b.calls };
 }
-/** Holds a pair call for call; says how many flash frames were made at the draw and how many stayed stored with the word there. */
-function hold(stored: Call[], made: Call[]): { made: number; kept: number } {
+/** Where in `picture`'s numbers (after the frame's name: x, y, sx, sy, rot, tint, alpha, ax, ay) the size, the turn and the anchor stand. */
+const SHAPE_AT = [2, 3, 4, 7, 8] as const;
+/**
+ * Holds a pair: the sink without the word is laid what the sink with it is laid, call for call, but for the made
+ * shapes, of which it is laid none. Every made shape is a plain frame's (never a `flash-` name), with the size,
+ * the turn and the anchor of that frame as the body's own picture of it at this moment has them; every `flash-`
+ * frame laid by `picture` is a layer of FLASH.stored. Says how many were made and how many layers were laid stored.
+ */
+function hold(wordless: Call[], made: Call[]): { made: number; kept: number } {
+  expect(wordless.every((c) => c.by === 'picture')).toBe(true);
+  expect(made.filter((c) => c.by === 'picture')).toEqual(wordless);
   let n = 0, kept = 0;
-  expect(made).toHaveLength(stored.length);
-  for (let i = 0; i < stored.length; i++) {
-    const s = stored[i]!, m = made[i]!;
-    expect(s.by).toBe('picture');
-    const from = isFlash(s.frame) ? flashFrom(s.frame) : null;
-    if (from === null) {
-      // not a flash frame, or a flash the draw cannot make (FLASH.stored): laid by `picture`, the same call
-      expect(m).toEqual(s);
-      if (isFlash(s.frame)) kept++;
-    } else {
-      // the plain frame's shape, the same numbers in the same order, in the same place of the order
-      expect(m).toEqual({ by: 'shapeOf', frame: from, numbers: s.numbers });
+  for (const c of made) {
+    if (c.by === 'shapeOf') {
+      expect(isFlash(c.frame), c.frame).toBe(false);
+      const own = made.find((m) => m.by === 'picture' && m.frame === c.frame);
+      expect(own, `${c.frame} is laid as the body at this moment`).toBeDefined();
+      expect(SHAPE_AT.map((i) => c.numbers[i])).toEqual(SHAPE_AT.map((i) => own!.numbers[i]));
       n++;
+    } else if (isFlash(c.frame)) {
+      expect(flashFrom(c.frame), `${c.frame} is laid by picture`).toBeNull();
+      kept++;
     }
   }
   return { made: n, kept };
 }
 
-describe('THE FLASH MADE AT THE DRAW, the painter\'s side: sink.shapeOf where the sink has it, the stored frame where it has not', () => {
+describe('THE FLASH MADE AT THE DRAW, the painter\'s side: sink.shapeOf where the sink has it; no flash the draw can make where it has not', () => {
   const regular = regularBody(BOAR.id, BOAR.part), elite = regularBody(ELITE.id, ELITE.part, true);
 
-  it('a sink without the word is laid as before the word: every flash by `picture`, by its stored frame\'s name', () => {
-    const { stored } = both(regular, { flags: FLAG.flash }, 0);
-    expect(stored.filter((c) => isFlash(c.frame))).toHaveLength(1);
-    expect(stored.every((c) => c.by === 'picture')).toBe(true);
+  it('A SINK WITHOUT THE WORD IS LAID NO FLASH THE DRAW CAN MAKE: a hit regular is laid its shadow, its key and its outline, and nothing of the hit', () => {
+    const { wordless, made } = both(regular, { flags: FLAG.flash }, 0);
+    expect(wordless.some((c) => isFlash(c.frame))).toBe(false);
+    expect(wordless.every((c) => c.by === 'picture')).toBe(true);
+    // RED CONTROL: the sink with the word is laid the hit
+    expect(made.filter((c) => c.by === 'shapeOf')).toHaveLength(1);
   });
 
-  it('THE HIT\'S WHITE on a regular: the key\'s own frame by shapeOf, the numbers `picture` would have had, in the flash\'s place of the order; no `flash-` frame is asked of the sheets', () => {
+  it('the painter asks the sheets for NO flash frame the draw can make, with the word or without it', () => {
+    asked.length = 0;
     for (let now = 0; now < MOMENTS; now++) {
-      const { stored, made } = both(regular, { flags: FLAG.flash }, now);
-      expect(hold(stored, made)).toEqual({ made: 1, kept: 0 });
-      expect(made.some((c) => isFlash(c.frame))).toBe(false);
-      const flash = made.find((c) => c.by === 'shapeOf')!;
-      // the shape of the key the body stands in at this moment: the frame laid as its body
-      expect(made.some((c) => c.by === 'picture' && c.frame === flash.frame)).toBe(true);
+      both(regular, { flags: FLAG.flash | FLAG.stunned }, now);
+      both(elite, { form: 'elite', flags: FLAG.flash }, now);
+    }
+    expect(asked.length).toBeGreaterThan(0);
+    expect([...new Set(asked.filter((name) => isFlash(name) && flashFrom(name) !== null))]).toEqual([]);
+  });
+
+  it('THE HIT\'S WHITE on a regular: the key\'s own frame by shapeOf, by that frame\'s own size, turn and anchor, after the body and its outline', () => {
+    for (let now = 0; now < MOMENTS; now++) {
+      const { wordless, made } = both(regular, { flags: FLAG.flash }, now);
+      expect(hold(wordless, made)).toEqual({ made: 1, kept: 0 });
+      // the last thing laid, where the stored frame was laid before the ruling
+      expect(made[made.length - 1]!.by).toBe('shapeOf');
     }
   });
 
   it('THE REDUCED HIT\'S TINT (the player\'s `flashing`, reduced): the same shape by shapeOf in the tint\'s colour and opacity', () => {
-    const { stored, made } = both(regular, { flags: FLAG.flash }, 0, FLASHING_REDUCED);
-    expect(hold(stored, made)).toEqual({ made: 1, kept: 0 });
+    const { wordless, made } = both(regular, { flags: FLAG.flash }, 0, FLASHING_REDUCED);
+    expect(hold(wordless, made)).toEqual({ made: 1, kept: 0 });
   });
 
   it('THE ICE\'S WASH over a held body in the painted ice, alone and under a hit: by shapeOf', () => {
     for (const flags of [FLAG.stunned, FLAG.stunned | FLAG.flash]) {
-      const { stored, made } = both(regular, { flags }, 7);
-      const n = hold(stored, made);
+      const { wordless, made } = both(regular, { flags }, 7);
+      const n = hold(wordless, made);
       expect(n.kept).toBe(0);
       expect(n.made).toBe(flags === FLAG.stunned ? 1 : 2);
     }
@@ -113,34 +137,34 @@ describe('THE FLASH MADE AT THE DRAW, the painter\'s side: sink.shapeOf where th
   it('THE RIM\'S LINES round an elite whose head does not travel: every copy of the shape by shapeOf', () => {
     let whole = 0;
     for (let now = 0; now < MOMENTS; now++) {
-      const { stored, made } = both(elite, { form: 'elite', flags: FLAG.flash }, now);
-      const n = hold(stored, made);
+      const { wordless, made } = both(elite, { form: 'elite', flags: FLAG.flash }, now);
+      const n = hold(wordless, made);
       if (n.kept === 0) { whole++; expect(n.made).toBeGreaterThan(1); }
     }
     expect(whole).toBeGreaterThan(0);
   });
 
-  it('THE STORED LAYERS (FLASH.stored: an elite\'s head on its way and what stays) are laid by `picture` with the word there too: their plain frames hold their outline', () => {
+  it('THE STORED LAYERS (FLASH.stored: an elite\'s head on its way and what stays) are laid by `picture`, with the word and without it: their plain frames hold their outline', () => {
     let travelling = 0;
     for (let now = 0; now < MOMENTS; now++) {
-      const { stored, made } = both(elite, { form: 'elite', flags: FLAG.flash }, now);
-      const n = hold(stored, made);
+      const { wordless, made } = both(elite, { form: 'elite', flags: FLAG.flash }, now);
+      const n = hold(wordless, made);
       if (n.kept === 0) continue;
       travelling++;
-      // while the head travels every flash laid is a layer's: none is made
+      // while the head travels every flash laid is a layer's: none is made, and the two sinks are laid the same
       expect(n.made).toBe(0);
+      expect(made).toEqual(wordless);
       for (const c of made.filter((m) => isFlash(m.frame))) expect(FLASH.stored.some((layer) => c.frame.includes(`/${FLASH.prefix}${layer}`))).toBe(true);
-      expect(made.some((c) => c.by === 'shapeOf')).toBe(false);
     }
     expect(travelling).toBeGreaterThan(0);
   });
 
-  it('a dying body, a fading one, a mirrored one and a body with no hit: the two sinks are laid call for call, and where nothing flashes the word is never asked', () => {
+  it('a dying body, a fading one, a mirrored one and a body with no hit: the two sinks are held call for call, and where nothing flashes the word is never asked', () => {
     for (const over of [{ deadAt: 3 }, { flags: FLAG.untargetable | FLAG.flash }, { facing: -1 as const, flags: FLAG.flash }, {}] as Partial<WorldItem>[]) {
       for (const body of [regular, elite]) {
-        const { stored, made } = both(body, { ...over, form: body === elite ? 'elite' : 'regular' }, 12);
-        hold(stored, made);
-        if (!stored.some((c) => isFlash(c.frame))) expect(made.some((c) => c.by === 'shapeOf')).toBe(false);
+        const { wordless, made } = both(body, { ...over, form: body === elite ? 'elite' : 'regular' }, 12);
+        hold(wordless, made);
+        if (((over.flags ?? 0) & FLAG.flash) === 0 && body === regular) expect(made.some((c) => c.by === 'shapeOf')).toBe(false);
       }
     }
   });

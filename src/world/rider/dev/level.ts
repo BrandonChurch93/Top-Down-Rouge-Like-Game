@@ -85,12 +85,8 @@ if (flashingWord !== null && typeof tell === 'function') tell.call(scene, flashi
 // yet; asked for kit/REQUESTS.md): his item is made to say the frost rank in its `look`, as index.ts `frostRank` reads it.
 const frostAsked = Number(new URLSearchParams(window.location.search).get('frost'));
 const frostWord = Number.isInteger(frostAsked) && frostAsked > 0 ? `${FROST}${frostAsked}` : '';
-// `?flash=stored`: THE WHITE SHAPES AS THEIR STORED FRAMES though the scene's sink can make them at the draw (index.ts,
-// Proof `stored`): the two ways side by side on this page (the lead's order of Dec 4, 2026, 6:56 PM MT).
-const flashStored = new URLSearchParams(window.location.search).get('flash') === 'stored';
 const proof: Proof = {
   ...(flashingWord !== null && typeof tell !== 'function' ? { flashing: flashingWord } : {}),
-  ...(flashStored ? { stored: true } : {}),
   alter: (from, now) => {
     const out = altered(from, now);
     if (from.form !== SAFETY_RING) given = { item: out, now };
