@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## THE THREE OWED MEASURES; R123 AS IT STANDS; ROWS TAKEN (written Dec 4, 11:02 PM MT by my clock; two numbers mended at 11:04 PM)
+## THE THREE OWED MEASURES; R123 AS IT STANDS; ROWS TAKEN (written Dec 4, 11:02 PM MT by my clock; two ranges and one cause mended at 11:02 PM, the stamp itself read from the clock then)
 
 BRANCH agent/scene-r123 `e981ad194656c7ff5529f72682443957220ff9dc` (pushed; NOT a hand-in: R123's hand-in waits for
 the landed main of T44, as ordered). It holds R123 (18e09ea874740e6a3fd1cc4adc08215dbd44b011, switch OFF) and the two
