@@ -642,17 +642,33 @@ export function fuseCard(): { count: number; ticks: number } | null {
 // a whole round mark whose item says the word `word` in `mark` wears it: a round shade about the mark's
 // middle that grows to the ground the block will stand solid on. `card`: the kit card whose `Strike.across_L` is the block's breadth,
 // read by the name the role reads (src/sim/boss/skylord.ts, `drop.blockR`).
-// THE SHADE IS THE GAME'S CONTACT SHADOW (game-plan/BALANCE-feel.md l.216: "Contact shadow: neutral sRGB
-// `#101112` ... opacity up to 35%, feathering to zero over `0.052 L`"): its colour, its most strength and
-// its feather by the data's names (`contact_shadow_rgb`, `contact_shadow_alpha_pct`,
-// `contact_shadow_feather_L`), so that the block's shadow and a body's are one shadow.
+// THE SHADE IS OF THE GAME'S CONTACT SHADOW (game-plan/BALANCE-feel.md l.216: "Contact shadow: neutral sRGB
+// `#101112` ... opacity up to 35%, feathering to zero over `0.052 L`"): its colour and its feather at the
+// tell's end by the data's names (`contact_shadow_rgb`, `contact_shadow_feather_L`), and its strength that
+// shadow's (`contact_shadow_alpha_pct`) times `deeper`.
+// `deeper`: THE LEAD'S RULING of Dec 5, 2026, 8:55 AM MT on sheet 6, not a pick of mine: "YES TO THE OFFER,
+//   the deeper shade (1.8 times, 63 in 100 at its end in place of the contact shadows 35). As built the
+//   shade is a stain on the wash until the last frames; the approved FX6-6 blot is plainly darker, and the
+//   shade is the tells news (where a solid block will stand for 6 seconds), so it must be read at a quarter
+//   run. The plans 35 in 100 is a bodys contact shadow and no line gives the blocks; the figure is the
+//   leads ruling of today, lives in your numbers as the blocks own, and goes into the log under Decisions
+//   made by the Builder (BALANCE-feel.md is not edited)." A body's contact shadow is untouched.
 // PICK 49 (no line of the plan gives the shadow's first size, its first strength, or its shape):
 //   ROUND, not the flat ellipse of a body's contact shadow: the ground is not foreshortened (the Landing
 //     ring itself is a circle), and the shade at the tell's end is the ground the block stands solid on
 //     ("a solid obstacle 1 L across"), so it tells no lie about where the rider can not ride.
 //   `from`: the shadow's breadth at the tell's first frame, a share of the block's.
 //   `faintFrom`: the strength of its heart at the tell's first frame, a share of the contact shadow's.
-//   `steps`: the discs it is, one in another over the feather, each of one strength: its soft rim.
+//   `steps`: the discs it is at the tell's end, one in another over the feather, each of one strength: its
+//     soft rim.
+//   `softFrom` (the lead, the same ruling, (3), on my fault B7 "nothing says height": "YES if it costs no new
+//     pass: the shades rim soft at the lock and firmer at the tells last frames (a thing nearing the
+//     ground), your figures"): the feather at the tell's first frame, in the contact shadow's feathers; it
+//     narrows straight with the tell's share to that feather at the end, and is never more than the shade's
+//     own radius. The discs are as many more as the feather is wider, so that no step of the rim is coarser
+//     than at the end: 2 is the widest whole figure that leaves the first frame's shade a heart (its radius
+//     there is the block's times `from`, 0.15 L, the feather 0.104 L). No new pass and no new shape: the
+//     same discs in the same place among the mark's parts, four more of them at the lock.
 // PICK 50 (where the shade lies among the mark's parts; no line of the plan says): ON THE WASH AND UNDER
 //   EVERY LINE of the mark: after the wash, before the front, the fuse marks and both edges. So it is in
 //   the approved pictures of the airdrop ring (references/approved, FX6-6_m2, FX6-6_m3, FX6-7_m2: a dark
@@ -663,16 +679,23 @@ export function fuseCard(): { count: number; ticks: number } | null {
 //   marks, the dark and the pale edge lie over it whole (BUILD-56 "the mark itself is never dimmed" is held
 //   for every line; the wash's tint under the block is shaded, as approved: a question to the lead).
 // To undo: these words and the block of paint.ts that reads them.
-export const DROP = { word: 'block', card: 'S2', from: 0.3, faintFrom: 0.5, steps: 4 } as const;
+export const DROP = { word: 'block', card: 'S2', from: 0.3, faintFrom: 0.5, steps: 4, deeper: 1.8, softFrom: 2 } as const;
 /** What the data says of the falling block and its shade; null where it names none (never a throw). */
-export interface DropRead { readonly blockR: number; readonly colour: number; readonly full: number; readonly featherL: number }
+export interface DropRead {
+  readonly blockR: number;
+  readonly colour: number;
+  /** The shade's most strength: the contact shadow's times `DROP.deeper`, never more than 1. */
+  readonly full: number;
+  readonly featherL: number;
+}
 let dropRead: DropRead | null | undefined;
 export function dropCard(): DropRead | null {
   if (dropRead !== undefined) return dropRead;
   try {
     const blockR = kitNumber(DROP.card, 'Strike', 'across_L') / 2;
     const word = settingWord('contact_shadow_rgb');
-    const full = settingNumber('contact_shadow_alpha_pct') / 100;
+    const contact = settingNumber('contact_shadow_alpha_pct') / 100;
+    const full = contact > 0 ? Math.min(1, contact * DROP.deeper) : 0;
     const featherL = settingNumber('contact_shadow_feather_L');
     dropRead = blockR > 0 && /^#[0-9A-Fa-f]{6}$/.test(word) && full > 0 && full <= 1 && featherL >= 0
       ? { blockR, colour: parseInt(word.slice(1), 16), full, featherL }

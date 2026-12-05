@@ -3,6 +3,52 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE FALLING BLOCK'S SHADOW: THE DEEPER SHADE AND THE RIM THAT FIRMS; red first; rides T48 (Dec 5, 2026, 9:03 AM MT)
+
+The ruling (the lead, 8:55 AM MT, on sheet 6): "(1) YOUR B1: YES TO THE OFFER, the deeper shade (1.8 times, 63
+in 100 at its end in place of the contact shadows 35) ... the figure is the leads ruling of today, lives in
+your numbers as the blocks own ... (2) THE LAY: YES as built ... (3) YOUR B7: YES if it costs no new pass: the
+shades rim soft at the lock and firmer at the tells last frames ..., your figures, held by one test red first
+(the feather at the first frame wider than at the last). (4) ... ROUND STANDS until the blocks own picture is
+painted ... (5) YOUR B5 ... and YOUR B2 ...: both NAMED, neither yours. B3 and B6 left as they are."
+
+- RED FIRST: `tests/world/marks/block.test.ts` rewritten in part before the painter (what changed is said
+  in its header). MEASURED 8:58 AM MT: 5 failed, 9 passed of 14. After the build one stayed red (at the
+  share 0.9 a step of the rim was coarser than a step of the last frame's: the discs' count was rounded
+  down); cured in the painter, the test untouched: 14 of 14. NO EDIT OF THE TEST AFTER ITS RED but the
+  stamp in its header (I had written 9:00 AM before reading the clock; it read 8:58 AM).
+- (1) `numbers.ts` `DROP.deeper` 1.8: THE LEAD'S FIGURE, not a pick; `dropCard().full` is the contact
+  shadow's strength by name times it (0.63), never above 1. A body's contact shadow is untouched. FOR THE
+  LEAD'S LOG (Decisions made by the Builder): the ruling's words stand in numbers.ts over DROP.
+- (3) THE RIM, built, NO NEW PASS: `DROP.softFrom` 2 (MY FIGURE, a pick in numbers.ts with its why): the
+  feather at the lock is twice the contact shadow's (0.104 L on a shade 0.15 L in radius), narrowing
+  straight with the tell's share to the contact shadow's 0.052 L at the last frame and in the strike; never
+  more than the shade's own radius. The discs are as many more as the rim is wider (7 at the lock, 4 at
+  the end; 4 always before), the same shape in the same place among the mark's parts.
+- (2), (4), (5): nothing built. NAMED, NOT MINE: B5 (the block's picture), B2 (the scene's and the bodies'
+  lift). B3 and B6 stand.
+- THE STRIP (the ruling: "one strip of it in your report"): `assets-src/marks/proof/Dusk Knight - Marks
+  falling block shadow rim strip wide on main 5c604899 - 2200x912.png` (1,066,902 B), by
+  `node src/world/marks/dev/block-still.mjs --lands LA1 --windows wide` (21 stills, exit 0, ALONE, drawn in
+  software) then `dev/block-strip.py`; its lines in `block-strip-read.txt`. MEASURED BY THE TOOL BEFORE IT
+  WRITES: its 12 stills differ each from each, and the 12 cuts of the strip (132 pairs in all). THE TOOL'S
+  FIGURES OFF THE STILLS (STATED, no test holds them): the heart against the same pixels with no word 1.56:1
+  a quarter run (1.27 as it was), 1.71 half, 1.91 three quarters, 2.04 the last frames, 2.08 the strike
+  (1.48 as it was; the approved blot roughly 2.55); the rim 0.08 L broad a quarter run, 0.06 half, 0.05
+  at the last. At the lock the rider stands on it: not read. LOOKED AT: a soft smudge at a quarter run, a
+  firm disc at the end. What a fresh eye would still fault: B4 (a clean disc says shadow, hole or scorch),
+  and at 300 percent the last frames' disc has a faintly stepped rim (four discs over 4 px).
+- DEV, taken out with the ruling: `dev/block-under.ts` (the shade under the wash; the offer) and its asks in
+  `pack.ts`, `pack-state.ts`, `block-still.mjs`; `dev/block-sheet.py` (sheet 6's maker: it stands in the
+  tree of 81e0aac4). New: `dev/block-strip.py`.
+- MEASURED, each alone: `npx tsc --noEmit` exit 0 (9:01 AM MT); the quick list 43 files, 1,291 passed,
+  0 failed (9:02 AM MT). NOT RUN: the whole npm test, the build.
+- THE SCENE'S ANSWER on the two-patch join (9:02 AM MT by his clock; agent/scene-t48 0bede973, READ in his
+  mail, not run by me): `washMark()` answers one number for the items that carry the same `cast` array; my
+  shares stand. HIS ONE LIMIT, STATED by him: another mark's wash listed between two patches of one cast
+  lets a pixel all three cover take the cast twice; the model orders marks by `liveAt`, so patches that
+  go live in one tick follow each other.
+
 ## R115: THE RING'S BAND IS NOT DRAWN BETWEEN THE JAMBS OF AN UNBARRED GATE; red first; rides T48 (Dec 5, 2026, 8:57 AM MT)
 
 The rule (kit/REQUESTS.md R115, ruled yes Dec 4, 1:19 PM MT; the lead: "it reaches you as a list of gaps when

@@ -12,15 +12,13 @@
 //   bodies75             t75 with three bodies of the pack: two on the rim, one inside
 //   today00 ... today-live, stays-today50, stays-today95, hover-today95
 //                        the same moments with no word: the sheet reads the shadow as what differs
-//   under50 under95      t50 and t95 with the shadow laid UNDER the wash (dev/block-under.ts): a sheet's
-//                        alone, the other place it could lie (numbers.ts, DROP, PICK 50)
-//   deeper25 deeper50 deeper95 deeper-hover95
-//                        the shadow at the sheet's OFFER of a deeper strength (dev/block-under.ts): a
-//                        sheet's alone, after the approved pictures of the airdrop ring
+// The two things that were a sheet's alone (the shadow under the wash, the offer of a deeper one) are gone
+// with the lead's ruling of Dec 5, 2026, 8:55 AM MT on sheet 6: the deeper shade is the game's (numbers.ts,
+// DROP.deeper) and the lay stands on the wash; their page code stood last in 81e0aac4.
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The PNGs go to out/work/marks/block/ (git ignores it), with FACTS.json beside them: for each still the
 // window, the pixels to one L, the ring's middle and the rider's place on the screen and the share asked,
-// for the sheet (dev/block-sheet.py), which reads everything it says of the shadow from the stills.
+// for the strip (dev/block-strip.py), which reads what it says of the shadow from the stills.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
@@ -57,12 +55,6 @@ const SHOTS = [
   ['stays-today50', { marks: 'tell', pack: 'none', share: 0.5, stays: true, word: false }, 0.5],
   ['stays-today95', { marks: 'tell', pack: 'none', share: 0.95, stays: true, word: false }, 0.95],
   ['hover-today95', { marks: 'tell', pack: 'none', share: 0.95, aloft: true, word: false }, 0.95],
-  ['under50', { marks: 'tell', pack: 'none', share: 0.5, under: true }, 0.5],
-  ['under95', { marks: 'tell', pack: 'none', share: 0.95, under: true }, 0.95],
-  ['deeper25', { marks: 'tell', pack: 'none', share: 0.25, deeper: true }, 0.25],
-  ['deeper50', { marks: 'tell', pack: 'none', share: 0.5, deeper: true }, 0.5],
-  ['deeper95', { marks: 'tell', pack: 'none', share: 0.95, deeper: true }, 0.95],
-  ['deeper-hover95', { marks: 'tell', pack: 'none', share: 0.95, deeper: true, aloft: true }, 0.95],
 ];
 
 const server = await createServer({
@@ -100,15 +92,12 @@ try {
     if (!world.shared || !world.land) throw new Error(`the packs do not stand (shared ${world.shared}, la1 ${world.land}): ${world.faults.join(' | ')}`);
     for (const land of lands) {
       for (const [shot, ask, left] of SHOTS) {
-        const before = await page.evaluate(() => window.packDev.shadesTurned());
         const loaded = await page.evaluate((q) => window.packDev.load(q), { land, lay: 'block', ...ask });
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
         const file = `${OUT}/${land}-${name}-${shot}.png`;
         writeFileSync(at(file), bytes);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
-        const turned = (await page.evaluate(() => window.packDev.shadesTurned())) - before;
-        if ((turned > 0) !== (ask.under === true)) throw new Error(`${shot}: the page laid ${turned} shadows under the wash`);
-        facts.push({ file, land, window: name, width, height, shot, share: left, live: ask.marks === 'live', word: ask.word !== false, stays: ask.stays === true, aloft: ask.aloft === true, under: ask.under === true, deeper: ask.deeper === true, enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, middle: loaded.packs[0], rider: loaded.packs[1], bytes: bytes.length, sha256: sha });
+        facts.push({ file, land, window: name, width, height, shot, share: left, live: ask.marks === 'live', word: ask.word !== false, stays: ask.stays === true, aloft: ask.aloft === true, enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, middle: loaded.packs[0], rider: loaded.packs[1], bytes: bytes.length, sha256: sha });
         console.log(`block still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${loaded.hazards} hazards, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }

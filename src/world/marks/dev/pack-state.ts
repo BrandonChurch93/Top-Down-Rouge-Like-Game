@@ -159,10 +159,6 @@ export interface Asked {
    * the Roar today.
    */
   gust?: boolean;
-  /** Of the lay `block` alone, read by the page and not the state (dev/block-under.ts): the shadow is laid under the wash, a sheet's alone. */
-  under?: boolean;
-  /** Of the lay `block` alone, read by the page and not the state: the shadow at the sheet's offer of a deeper strength (dev/block-under.ts, OFFER). */
-  deeper?: boolean;
 }
 
 /**

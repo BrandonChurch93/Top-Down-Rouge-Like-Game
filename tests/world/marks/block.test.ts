@@ -7,6 +7,16 @@
 // block's shadow growing inside it").
 // Written BEFORE the painter (red first): `DROP` and the shadow did not stand when it was first run.
 //
+// REWRITTEN IN PART, BEFORE THE PAINTER AGAIN (red first), Dec 5, 2026, 8:58 AM MT, for the lead's ruling of
+// 8:55 AM MT on sheet 6: "(1) YOUR B1: YES TO THE OFFER, the deeper shade (1.8 times, 63 in 100 at its end in
+// place of the contact shadows 35) ... the figure is the leads ruling of today, lives in your numbers as the
+// blocks own ... (3) YOUR B7: YES if it costs no new pass: the shades rim soft at the lock and firmer at the
+// tells last frames (a thing nearing the ground), your figures, held by one test red first (the feather at
+// the first frame wider than at the last)." What changed: the strength's two tests and the strike's read
+// `STRENGTH` (the contact shadow's times `DROP.deeper`) where they read `FULL`; the test of the discs' count
+// reads the most steps; the test of the soft rim holds the last frame alone, and a new one the rim over the
+// whole tell. The colour and the last frame's feather stay the contact shadow's by name.
+//
 // The word that says a round mark's tell wears the falling block's shadow reaches the painter as the item's
 // `mark` (numbers.ts, DROP.word): no builder of the scene writes it yet, so every item here carries it by
 // hand. No picture is read. The ring's radius and the block's breadth are the kit card's by name, the
@@ -39,6 +49,13 @@ const BLOCK_R = kitNumber(DROP.card, 'Strike', 'across_L') / 2;
 const SHADE = parseInt(settingWord('contact_shadow_rgb').slice(1), 16);
 const FULL = settingNumber('contact_shadow_alpha_pct') / 100;
 const FEATHER = settingNumber('contact_shadow_feather_L');
+// The block's own strength at its end (the lead's ruling of Dec 5, 2026, 8:55 AM MT): the contact shadow's
+// times the figure named in the painter's numbers; and the ruling's two figures, typed here as its words.
+const STRENGTH = FULL * (DROP as { deeper?: number }).deeper!;
+const RULED = { times: 1.8, inHundred: 63 };
+// The soft rim's figures (the painter's, B7): the most discs, and the feather at the tell's first frame.
+const SOFT_FROM = (DROP as { softFrom?: number }).softFrom!;
+const STEPS_MOST = Math.round(DROP.steps * SOFT_FROM);
 
 const n = paintNumbers();
 
@@ -56,6 +73,11 @@ const shadeOf = (parts: readonly Part[]): Part[] => parts.filter((p) => p.colour
 const reach = (parts: readonly Part[]): number => shadeOf(parts).reduce((r, p) => Math.max(r, p.sx), 0);
 /** How dark its heart is: the strength of its discs laid one on another. */
 const heart = (parts: readonly Part[]): number => 1 - shadeOf(parts).reduce((clear, p) => clear * (1 - p.alpha), 1);
+/** How soft its rim is: from its outermost disc to its innermost, in L. */
+const feather = (parts: readonly Part[]): number => {
+  const radii = shadeOf(parts).map((p) => p.sx);
+  return radii.length > 0 ? Math.max(...radii) - Math.min(...radii) : 0;
+};
 
 describe('the tell of a round mark with the word of the falling block wears the block\'s shadow (card S2, l.442)', () => {
   it('the shadow falls on the mark\'s wash and under all else of it: the wash first, then the shadow, then the front and both edges; and less the shadow the mark is its own, part for part (no line of it is shaded)', () => {
@@ -84,10 +106,10 @@ describe('the tell of a round mark with the word of the falling block wears the 
     expect(shadeOf(paint(drop())).length).toBeGreaterThan(0);
   });
 
-  it('round discs alone about the ring\'s middle (the ground is not foreshortened: the ring itself is a circle), and no more of them than the steps named', () => {
+  it('round discs alone about the ring\'s middle (the ground is not foreshortened: the ring itself is a circle), and no more of them than the most steps named', () => {
     for (const t of SHARES) {
       const shade = shadeOf(paint(drop({ t })));
-      expect(shade.length).toBeLessThanOrEqual(DROP.steps);
+      expect(shade.length).toBeLessThanOrEqual(STEPS_MOST);
       for (const p of shade) {
         expect(p.shape).toBe('disc');
         expect(p.x).toBeCloseTo(AT.x, 9);
@@ -114,21 +136,50 @@ describe('the tell of a round mark with the word of the falling block wears the 
     expect(BLOCK_R).toBeLessThan(R);
   });
 
-  it('it darkens as the block nears: its heart from the share named of the contact shadow\'s strength to that strength whole, never above it (l.216 "opacity up to 35%")', () => {
+  it('the block\'s own strength is the lead\'s ruling: 1.8 times the contact shadow\'s, 63 in 100 at its end, by one name of the painter\'s numbers', () => {
+    expect((DROP as { deeper?: number }).deeper).toBe(RULED.times);
+    expect(Math.round(STRENGTH * 100)).toBe(RULED.inHundred);
+    expect(STRENGTH).toBeLessThan(1);
+  });
+
+  it('it darkens as the block nears: its heart from the share named of the block\'s own strength to that strength whole, never above it', () => {
     let last = 0;
     for (const t of SHARES) {
       const a = heart(paint(drop({ t })));
       expect(a, `at the share ${t}`).toBeGreaterThanOrEqual(last - NEAR);
-      expect(a, `at the share ${t}`).toBeLessThanOrEqual(FULL + NEAR);
+      expect(a, `at the share ${t}`).toBeLessThanOrEqual(STRENGTH + NEAR);
       last = a;
     }
-    expect(heart(paint(drop({ t: 0 })))).toBeCloseTo(FULL * DROP.faintFrom, 9);
-    expect(heart(paint(drop({ t: 1 })))).toBeCloseTo(FULL, 9);
+    expect(heart(paint(drop({ t: 0 })))).toBeCloseTo(STRENGTH * DROP.faintFrom, 9);
+    expect(heart(paint(drop({ t: 1 })))).toBeCloseTo(STRENGTH, 9);
     expect(DROP.faintFrom).toBeGreaterThan(0);
     expect(DROP.faintFrom).toBeLessThanOrEqual(1);
   });
 
-  it('its rim is soft: the discs step in from its edge over the contact shadow\'s feather by name, each of one strength', () => {
+  it('its rim is soft at the lock and firmer at the tell\'s last frames (a thing nearing the ground; the lead, 8:55 AM MT, (3)): the feather at the first frame wider than at the last, never wider at a later share, never more than the shade\'s own radius', () => {
+    expect(SOFT_FROM).toBeGreaterThan(1);
+    const first = feather(paint(drop({ t: 0 })));
+    const end = feather(paint(drop({ t: 1 })));
+    expect(first).toBeGreaterThan(end);
+    expect(first).toBeCloseTo(FEATHER * SOFT_FROM, 9);
+    expect(end).toBeCloseTo(FEATHER, 9);
+    let last = Infinity;
+    for (const t of SHARES) {
+      const parts = paint(drop({ t }));
+      const f = feather(parts);
+      expect(f, `at the share ${t}`).toBeLessThanOrEqual(last + NEAR);
+      expect(f, `at the share ${t}`).toBeLessThan(reach(parts));
+      last = f;
+      // No step of the rim is broader than a step of the last frame's, and every disc is of one strength:
+      // a wider feather is more discs, not coarser ones.
+      const shade = shadeOf(parts);
+      const radii = shade.map((p) => p.sx).sort((a, b) => b - a);
+      for (let i = 1; i < radii.length; i++) expect(radii[i - 1]! - radii[i]!, `at the share ${t}`).toBeLessThanOrEqual(FEATHER / (DROP.steps - 1) + NEAR);
+      for (const p of shade) expect(p.alpha, `at the share ${t}`).toBeCloseTo(shade[0]!.alpha, 9);
+    }
+  });
+
+  it('at the tell\'s last frame its rim is the contact shadow\'s: the discs step in from its edge over the contact shadow\'s feather by name, each of one strength', () => {
     const shade = shadeOf(paint(drop({ t: 1 })));
     expect(shade.length).toBe(DROP.steps);
     const radii = shade.map((p) => p.sx).sort((a, b) => b - a);
@@ -146,7 +197,7 @@ describe('the tell of a round mark with the word of the falling block wears the 
 });
 
 describe('the strike (l.444 "the block lands")', () => {
-  it('in the strike the shadow lies whole, as broad as the block and at the contact shadow\'s strength, on the wash and under the strike\'s lines; less the shadow the strike is its own, part for part', () => {
+  it('in the strike the shadow lies whole, as broad as the block, at the block\'s own strength and with the last frame\'s rim, on the wash and under the strike\'s lines; less the shadow the strike is its own, part for part', () => {
     const live = { form: 'live', t: 0 } as const;
     const parts = paint(drop(live));
     const plain = paint(drop({ ...live, mark: undefined }));
@@ -157,7 +208,8 @@ describe('the strike (l.444 "the block lands")', () => {
     expect(parts.length - first - k).toBeGreaterThan(0);
     expect(parts.filter((p) => p.colour !== SHADE)).toEqual(plain);
     expect(reach(parts)).toBeCloseTo(BLOCK_R, 9);
-    expect(heart(parts)).toBeCloseTo(FULL, 9);
+    expect(heart(parts)).toBeCloseTo(STRENGTH, 9);
+    expect(feather(parts)).toBeCloseTo(FEATHER, 9);
   });
 });
 

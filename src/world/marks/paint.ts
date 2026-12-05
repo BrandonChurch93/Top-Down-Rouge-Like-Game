@@ -393,17 +393,19 @@ function fusesOf(it: WorldItem, card: Card, sink: WorldSink): Fuses | null {
   return { count: of.count, left: left > 0 ? left : 0 };
 }
 
-/** The falling block's shadow at a moment: how broad (its radius), how dark its heart, how soft its rim, its colour. */
-export interface Shade { readonly r: number; readonly heart: number; readonly featherL: number; readonly colour: number }
+/** The falling block's shadow at a moment: how broad (its radius), how dark its heart, how soft its rim and in how many discs, its colour. */
+export interface Shade { readonly r: number; readonly heart: number; readonly featherL: number; readonly steps: number; readonly colour: number }
 
 /**
  * THE FALLING BLOCK'S SHADOW (card S2, game-plan/ENEMIES-bosses.md l.442: "the block's shadow grows inside
  * it as the fill closes"; numbers.ts, DROP, PICK 49 and 50): the shade a whole round mark wears whose item
  * says the word of the block; null for every other item, where the data names no block and where the mark
- * has no size. Over the tell it grows from a share of the block's footprint to the footprint and darkens
- * from a share of the contact shadow's strength to that strength, each straight with the tell's share `t`
- * (the same share the mark's front closes by: it reads no clock); in the strike it is whole. Never broader
- * than the mark. Never a throw.
+ * has no size. Over the tell it grows from a share of the block's footprint to the footprint, darkens from
+ * a share of the block's own strength to that strength (the lead's ruling, DROP.deeper), and its rim
+ * firms from a soft one to the contact shadow's feather (DROP.softFrom: a thing nearing the ground), each
+ * straight with the tell's share `t` (the same share the mark's front closes by: it reads no clock); in the
+ * strike it is whole and its rim the last frame's. Never broader than the mark, its rim never more than
+ * its own radius. Never a throw.
  */
 function shadeOf(it: WorldItem, card: Card): Shade | null {
   if (it.mark !== DROP.word || card.kind !== 'round' || card.hole > 0 || !(card.r > 0)) return null;
@@ -412,7 +414,10 @@ function shadeOf(it: WorldItem, card: Card): Shade | null {
   const p = it.form === 'live' ? 1 : it.t > 0 ? (it.t < 1 ? it.t : 1) : 0;
   const whole = of.blockR < card.r ? of.blockR : card.r;
   const r = whole * (DROP.from + (1 - DROP.from) * p);
-  return { r, heart: of.full * (DROP.faintFrom + (1 - DROP.faintFrom) * p), featherL: of.featherL < r / 2 ? of.featherL : r / 2, colour: of.colour };
+  const soft = DROP.softFrom + (1 - DROP.softFrom) * p;
+  const feather = of.featherL * soft;
+  // As many more discs as the rim is wider: no step of it coarser than at the tell's end.
+  return { r, heart: of.full * (DROP.faintFrom + (1 - DROP.faintFrom) * p), featherL: feather < r ? feather : r, steps: 1 + Math.ceil((DROP.steps - 1) * soft - 1e-9), colour: of.colour };
 }
 
 /**
@@ -421,11 +426,11 @@ function shadeOf(it: WorldItem, card: Card): Shade | null {
  * grows asks no new shape of the sink from frame to frame.
  */
 function blockShade(card: Card, shade: Shade, sink: WorldSink): void {
-  const steps = DROP.steps;
+  const steps = shade.steps;
   const each = 1 - Math.pow(1 - shade.heart, 1 / steps);
   for (let i = 0; i < steps; i++) {
     const ri = shade.r - (steps > 1 ? (shade.featherL * i) / (steps - 1) : 0);
-    sink.add('disc', card.x, card.y, ri, ri, 0, shade.colour, each);
+    if (ri > 0) sink.add('disc', card.x, card.y, ri, ri, 0, shade.colour, each);
   }
 }
 
