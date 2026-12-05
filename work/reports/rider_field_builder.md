@@ -2,6 +2,39 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 7:18 PM MT: the profile of the Bridge (levels 5 and 8) at the top wall: no waiting step; nothing built
+
+The lead's ruling of 7:14 PM MT: the Bridge's and the Open Field's pieces are kept "only if a profile of level 5
+or 8 shows them". The profile, MEASURED 7:14 to 7:18 PM MT on R125's code (6c4766f6's tree), each ride alone on
+the machine, one after the other, by a throwaway test that is not committed: the real loop with every call of
+every module timed (each module's own time, calls it makes of another taken off; the wrappers add a little to
+every call, so the times are for the shares and not for a step's true length). The ride: seed 0, the wide view
+(w 24, h 13.5, hudTop 2.59375, hudTray 3.4875), cap row computer, kept alive, steered straight up at step 0,
+prompts answered with the first card. A waiting step = one with 100 or more asks of field.freePlace.
+
+| level | steps | end | waiting steps | most asks a step | a waiting step | of it field.freePlace | any other step | of it the field, all told |
+|---|---|---|---|---|---|---|---|---|
+| LA1.5, Bridge | 49,259 | clear, tick 48,616 | 244 | 354 | 1.56 ms | 0.47 ms | 1.41 ms | 0.065 ms |
+| LA1.8, Bridge | 80,000 (cut there) | none by tick 79,780 | 0 | 24 | none | none | 0.30 ms | 0.046 ms |
+| LA1.3, Courtyard, after R125 | 48,876 | clear, tick 48,573 | 14,560 | 995 | 2.45 ms | 0.78 ms | 0.75 ms | 0.042 ms |
+
+- THE BRIDGE DOES NOT SHOW IT. A stampede that is due finds its place on a map that is endless along X: 244
+  steps of 49,259 on level 5 reach 100 asks (the mean of those 119 asks), none on level 8, and a step with them
+  costs 0.15 ms more than one without. The field's whole share of a common step on a Bridge is 0.05 to 0.07 ms.
+  So by the ruling nothing is built: the PICK at KEPT stands, the Bridge and the Open Field made from the place.
+- An ask of freePlace costs about 3.9 microseconds on the Bridge (0.47 ms over 119 asks) against about 1.2 on a
+  yard after R125 (0.78 ms over 643): dearer by the ask, and too rare to show.
+- THE YARD AFTER R125, where a waiting step's time now lies (the mean of 14,560 steps): the enemies 0.89 ms
+  (0.38 in any other step), field.freePlace 0.78 ms for 643 asks, the director's own 0.44 ms (0.15), the
+  weapons 0.18, the rider 0.08. The 643 asks are the director's (the lead named them to its owner, 7:14 PM).
+  Not built by me: a cheaper ask (it would give back at most part of the 0.78 ms, and the asks themselves go
+  when the director stops asking each step).
+- This ride of LA1.3 is not R125's measured ride: its start is not the first ride's (firstRun false), so its
+  end and hash differ from that entry's; the waiting steps are the same count.
+- UNKNOWN, not searched: why the kept-alive knight who stands at the top wall of LA1.8 has no end by tick
+  79,780 (LA1.5 clears at 48,616). A throwaway rider's ride, read by nobody; named in case it is a finding.
+PICKS: 0 new. Nothing committed but this entry; 6c4766f6 stands as handed in.
+
 ## Dec 4, 2026, 7:11 PM MT: R125, a yard's walls, gates and pillars are built once a level and kept
 
 Branch agent/rider-field-kept = B DROP 1 117a06c7 + the merge 1cd8b8f1 of origin/trial/t42 425af596 (which holds
