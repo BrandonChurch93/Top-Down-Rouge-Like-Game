@@ -398,11 +398,11 @@ describe('the Skylord of the lands (game-plan/sound/cues.tsv; l.227, cards S1 to
     const f = inLand(land, true);
     const word = momentNamed(f.body.body, EYES);
     const from = f.ctx.events.length;
-    skylordBlink(f.ctx, f.body);
+    skylordBlink(f.ctx, f.fight, f.body);
     expect(momentsSince(f, from)).toEqual([word]);
     const g = inLand(land, false);
     const at = g.ctx.events.length;
-    skylordBlink(g.ctx, g.body);
+    skylordBlink(g.ctx, g.fight, g.body);
     expect(momentsSince(g, at)).toEqual([]);
   });
   it.todo('the eye-spots on "Lost in the Dust key 3" (LA7-gloaming-glade.md l.141): the key\'s tick stands in the signature\'s file and the plan names no time of a key of that stand');

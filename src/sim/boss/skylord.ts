@@ -64,6 +64,24 @@ const DRUM_ROLL = 'B182';
 /** The Death's-Head Moth's eye-spots blink (LA7), the stronger form's. */
 const EYES = 'B319';
 
+/**
+ * The Death's-Head Moth's eye-spots blink (game-plan/sound/cues.tsv, moth_eyes_blink: "Dread form look, not
+ * S4: wherever the plain form flashes its eye-spots (Entry key 3, the held pose of the S2 tell, the S3
+ * tell, Lost in the Dust key 3)"): the stronger form's alone (nothing is said for the plain form), and said
+ * for no body the data does not key the cue to. The moment is named here, at ONE place of the folder: the role calls it on the tells' ticks
+ * and on the entry's key, and the land's signature (skylord-la7.ts, Lost in the Dust) calls it on its own
+ * key's tick, which stands in that file.
+ * PICK (LA7-gloaming-glade.md l.132, the Dust Ball's tell, "held, ball raised, eye-spots flashing", its
+ * last pose, names no tick the held pose begins on): the blink begins its own cue's length before the
+ * tell ends, so that it ends as the held pose does; on the tell's first tick where the tell is shorter.
+ * PICK (l.133, the Rookery Call's tell, "it raises the forewings straight up, hindwings open, eye-spots
+ * blazing", names no tick of that pose; the cue's row says "the S3 tell"): the tick that tell begins.
+ */
+export function skylordBlink(ctx: Ctx, fight: BossFight, body: Enemy): void {
+  // The two forms are one body of the data, so the form is asked of the bag (`strong`), not of the pairing.
+  if (skylordOwn(fight).strong) sayMoment(ctx, body, EYES);
+}
+
 export type SkylordAttack = 'drop' | 'swoop' | 'call' | 'cross';
 
 export type SkylordPhase =
@@ -1224,27 +1242,13 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     sayChain(ctx, body);
   }
 
-  /**
-   * The Death's-Head Moth's eye-spots blink (game-plan/sound/cues.tsv, moth_eyes_blink: "Dread form look, not
-   * S4: wherever the plain form flashes its eye-spots (Entry key 3, the held pose of the S2 tell, the S3
-   * tell, Lost in the Dust key 3)"): the stronger form's alone. Named here once; the entry's key is asked of
-   * `entry`, the signature's key of the signature's own file.
-   * PICK (LA7-gloaming-glade.md l.132, the Dust Ball's tell, "held, ball raised, eye-spots flashing", its
-   * last pose, names no tick the held pose begins on): the blink begins its own cue's length before the
-   * tell ends, so that it ends as the held pose does; on the tell's first tick where the tell is shorter.
-   * PICK (l.133, the Rookery Call's tell, "it raises the forewings straight up, hindwings open, eye-spots
-   * blazing", names no tick of that pose; the cue's row says "the S3 tell"): the tick that tell begins.
-   */
-  function blink(ctx: Ctx, body: Enemy): void {
-    sayMoment(ctx, body, EYES);
-  }
-
-  /** The eye-spots of the tells, on their ticks (`blink`, its picks). */
-  function eyes(state: State, ctx: Ctx, own: SkylordOwn, body: Enemy): void {
-    if (!own.strong || own.phase !== 'tell') return;
+  /** The eye-spots of the tells, on their ticks (`skylordBlink`, its picks). */
+  function eyes(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const own = skylordOwn(fight);
+    if (own.phase !== 'tell') return;
     const tick = state.clock.tick;
-    if (own.attack === 'call' && tick === own.from) blink(ctx, body);
-    if (own.attack === 'drop' && tick === Math.max(own.from, own.until - cueTicks(ctx, EYES))) blink(ctx, body);
+    if (own.attack === 'call' && tick === own.from) skylordBlink(ctx, fight, body);
+    if (own.attack === 'drop' && tick === Math.max(own.from, own.until - cueTicks(ctx, EYES))) skylordBlink(ctx, fight, body);
   }
 
   function flightNow(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
@@ -1517,7 +1521,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       const own = skylordOwn(fight);
       const tick = state.clock.tick;
       if (entryKeyBegins(ctx, ENTRY_SCREAM, tick, own.from)) sayMoment(ctx, body, ENTRY_SCREAM);
-      if (own.strong && entryKeyBegins(ctx, EYES, tick, own.from)) blink(ctx, body);
+      if (entryKeyBegins(ctx, EYES, tick, own.from)) skylordBlink(ctx, fight, body);
     },
 
     move(state, ctx, fight, body) {
@@ -1542,7 +1546,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         if (own.phase === 'beat') bt.step(state, ctx, fight, body);
         else if (own.phase !== 'toMiddle' && tick >= own.until) next(state, ctx, fight, body);
         blockFalls(state, ctx, own, body);
-        eyes(state, ctx, own, body);
+        eyes(state, ctx, fight, body);
         act(state, ctx, fight, body);
       });
     },

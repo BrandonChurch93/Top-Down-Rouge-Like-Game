@@ -38,7 +38,7 @@ import { addHazard, enemyById, leftOf, rightOf, wholeOf } from '../contract/inde
 import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, SolidShape, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn, sameShape } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
-import { sayMoment } from './beats';
+import { sayBeat, sayMoment } from './beats';
 import { addPart, angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, fallBegins, rideToward, sayFall, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
@@ -1183,7 +1183,19 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const stand = seamsFor(state)?.recovers?.(state, ctx, fight, body, attack) ?? null;
     if (stand) return bt.stand(state, ctx, fight, body, stand.openS, null, attack, true);
     // "Recovery: straight into the opening" (l.400), "Recovery: none for the barrel" (l.412).
-    if (ctx.ticks(seconds) <= 0) return after(state, ctx, fight, body);
+    if (ctx.ticks(seconds) <= 0) {
+      // The Powder Ring HAS a recovery, of no time of its own (l.400; game-plan/sound/cues.tsv, badger_cough:
+      // "recovery of Bo3 Powder Ring, first key (the cough, before the soot is shaken off and it sits)"), and
+      // this bag shows no 'recovery' phase of it for the frame's look to say (beats.ts, sayAct): the beat is
+      // said here, once, on the tick the strike ends, with the card's own class; it lays no hazard. Agreed
+      // with the boss builder, Dec 4, 2026, 11:59 PM MT. The Great Barrel has none (l.412) and says none.
+      // A recovery phase given to card Bo3 takes this call out (the look says it then).
+      if (attack === 'ring') {
+        const ring = kitFor(state, ctx).ring;
+        sayBeat(ctx, body, ring.name, ring.class, 'recovery', body.pos);
+      }
+      return after(state, ctx, fight, body);
+    }
     phase(state, ctx, own, 'recovery', seconds);
   }
 
