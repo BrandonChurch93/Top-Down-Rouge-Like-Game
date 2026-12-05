@@ -13,14 +13,22 @@
 // which moment of which screen names each picture, by the same walk as the kit's holds (`holdsOf`: a part, a
 // placeholder that stands for a part, a role's part, an icon, a frame's floor, a track's well).
 // A picture costs its width times its height times 4 bytes while it is loaded (the ledger's own rule).
+//
+// THE WIDEST DRAW (the lead's ask of Dec 5, 2026, 1:53 AM MT: "one more column in BASE-TABLE.md for every file,
+// the widest draw in px over the four windows, the stores' sizes of section 9 and a wide window of 3840 by
+// 2160, and beside it the px the file has over that; MEASURED from the layouts, the script's --check holding
+// it"): measured by the game's own composer in ui_kit.base_draws.mjs, which says how and in which windows.
 // Reads no clock and no random number.
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { LAYOUTS, OVER_A_RUN, RIDE_OVER, ROOT, SRC, STOOD_FOR, build, iconName, roledOf, sizeOf } from './ui_kit.mjs';
+import { HOW, KINDS, drawsOf } from './ui_kit.base_draws.mjs';
 
 const OUT_FILE = 'BASE-TABLE.md';
 const BYTES_A_PIXEL = 4;
 const MB = 1_000_000; // the ledger's MB
+/** Less than this of a px is no px more (a scale is a quotient of two sizes). */
+const HAIR = 1e-6;
 
 /**
  * WHEN A MOMENT OF A SCREEN STANDS IN A RIDE, earliest first. PICKS of this table, each with its place; the
@@ -73,6 +81,10 @@ const BUILT_FOR_ROLE = { slider: ['knob.round'], toggle: ['knob.round'], stepper
  * Evolution, the Fusion) open from an open chest (src/data/ui/screens_run.json: "Chest Evolve or Fuse choice").
  */
 const FROM_AN_OPEN_CHEST = ['evolve_fuse_choice', 'evolution', 'fusion'];
+/** Why a window is one the widest draw is measured in (ui_kit.base_draws.mjs KINDS). */
+const WINDOW_SAID = { [KINDS[0]]: 'one of the four judged windows (config/showcase.json)', [KINDS[1]]: "a capture for the stores, a real run (game-plan/STORES.md section 9)", [KINDS[2]]: "the film's wide window, the computer's doubled (the lead, Dec 5, 2026, 1:53 AM MT)" };
+/** How many of the largest free trims the short table shows; the table of every file holds them all. */
+const TRIMS_SHOWN = 20;
 
 /** When a moment of a screen stands in a ride; null, never. A moment of MOMENTS_WHEN is matched whole first. */
 function whenOf(screen, moment) {
@@ -85,7 +97,7 @@ function whenOf(screen, moment) {
   return null;
 }
 
-function table(root = ROOT) {
+async function table(root = ROOT) {
   const made = build(root);
   if (made.faults.length > 0) throw new Error(`the kit has faults: ${made.faults[0]}`);
   const parts = made.register.parts;
@@ -154,14 +166,24 @@ function table(root = ROOT) {
     const first = WHEN.find((x) => w4[x]) ?? 'none';
     rows.push({ file, w, h, loaded: w * h * BYTES_A_PIXEL, first, named: w4, rows: f?.rows ?? [], built: [...(f?.built ?? [])].sort(), awaited: [...(f?.awaited ?? [])].sort(), noRow: !f });
   }
+  // The widest draw of each file, and what the file would cost cut to it (a cut is never made larger here).
+  const { windows, draws } = await drawsOf(root, made);
+  for (const r of rows) {
+    const d = draws.get(r.file);
+    if (!d) continue;
+    const px = (scale) => Math.ceil(r.w * scale - HAIR);
+    r.draw = { ...d.all, px: px(d.all.scale), judged: d.judged === null ? null : px(d.judged.scale), shown: d.shown };
+    r.over = r.w - r.draw.px;
+    r.cut = r.over > 0 ? r.draw.px * Math.ceil(r.h * d.all.scale - HAIR) * BYTES_A_PIXEL : r.loaded;
+  }
   rows.sort((a, b) => (WHEN.concat('none').indexOf(a.first) - WHEN.concat('none').indexOf(b.first)) || (b.loaded - a.loaded) || (a.file < b.file ? -1 : 1));
-  return rows;
+  return { rows, windows };
 }
 
 const n = (x) => x.toLocaleString('en-US');
 const mb = (x) => (x / MB).toFixed(1);
 
-function text(rows) {
+function text(rows, windows) {
   const sum = (list) => list.reduce((s, r) => s + r.loaded, 0);
   const L = [];
   L.push("# The kit's pictures a ride holds from its first step");
@@ -179,22 +201,46 @@ function text(rows) {
   const chest = only(FROM_AN_OPEN_CHEST);
   L.push(`OF WHAT OPENS OUT OF PLAY, named by the chest's three alone (${FROM_AN_OPEN_CHEST.join(', ')}), which open only from a chest that already stands: ${chest.length} files, ${n(sum(chest))} B (${mb(sum(chest))} MB).`);
   L.push('');
+  L.push('## The widest draw');
+  L.push('');
+  L.push(`MEASURED by the game's own composer and its own rule of laying a picture (\`pipeline/art/ui_kit.base_draws.mjs\`), on every carried layout in every window of its family:`);
+  L.push('');
+  L.push('| Window | Why | Family | px a unit of the layout |');
+  L.push('|---|---|---|---:|');
+  for (const w of windows) L.push(`| ${w.name} | ${WINDOW_SAID[w.kind]} | ${w.family} | ${Number(w.pxPerUnit.toFixed(4))} |`);
+  L.push('');
+  L.push('The widest draw of a file is its own width times the largest scale it is drawn at (px of the screen for one px of the file). A whole picture: its drawn size over its own. A frame or a plate, whose middle is stretched by design: the scale of its corners and caps. A floor, laid at its own scale and cropped: that scale, and how much of the file is ever shown. `stand-in`: the page draws a stand-in still, and the picture is laid in the stand-in\'s box. `role`: the page draws no picture for the role yet, and the picture is laid by the record\'s rule. The px a file has over its widest draw is its width less that: under 0, the file is drawn larger than it is cut.');
+  L.push('');
+  const drawn = rows.filter((r) => r.draw);
+  const wider = drawn.filter((r) => r.over > 0);
+  const tighter = drawn.filter((r) => r.over < 0);
+  L.push(`CUT WIDER THAN ANY USE: ${wider.length} files, ${n(sum(wider))} B loaded (${mb(sum(wider))} MB). REASONED from the measure, nothing cut: each at its widest draw would load ${n(wider.reduce((s, r) => s + r.cut, 0))} B, ${n(sum(wider) - wider.reduce((s, r) => s + r.cut, 0))} B less (${mb(sum(wider) - wider.reduce((s, r) => s + r.cut, 0))} MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: ${drawn.filter((r) => r.over <= 0 && r.draw.judged !== null && r.draw.judged < r.w).length} files.`);
+  L.push('');
+  L.push(`DRAWN LARGER THAN CUT in some window: ${tighter.length} files; in a judged window: ${drawn.filter((r) => r.draw.judged !== null && r.draw.judged > r.w).length}. AT ITS OWN SIZE: ${drawn.filter((r) => r.over === 0).length}. NOT DRAWN by the page: ${rows.length - drawn.length}.`);
+  L.push('');
+  L.push('The largest free trims, by the bytes a cut to the widest draw would give back:');
+  L.push('');
+  L.push('| File | px | Widest draw | px over | Bytes loaded | At its widest draw | Given back |');
+  L.push('|---|---|---:|---:|---:|---:|---:|');
+  for (const r of [...wider].sort((a, b) => (b.loaded - b.cut) - (a.loaded - a.cut) || (a.file < b.file ? -1 : 1)).slice(0, TRIMS_SHOWN)) L.push(`| \`${r.file}\` | ${r.w} x ${r.h} | ${r.draw.px} | ${r.over} | ${n(r.loaded)} | ${n(r.cut)} | ${n(r.loaded - r.cut)} |`);
+  L.push('');
   L.push('## Every file');
   L.push('');
-  L.push('| File | px | Bytes loaded | Live | Opens out of play | From an open Pause | The ride\'s end | Why held, where no moment of a ride names it |');
-  L.push('|---|---|---:|---|---|---|---|---|');
+  L.push('| File | px | Bytes loaded | Widest draw, px wide (scale; window; layout) | In the four judged windows alone | px the file has over its widest draw | Live | Opens out of play | From an open Pause | The ride\'s end | Why held, where no moment of a ride names it |');
+  L.push('|---|---|---:|---|---:|---:|---|---|---|---|---|');
   for (const r of rows) {
     const cell = (when) => [...(r.named[when] ?? [])].sort().join(', ');
     const why = r.first !== 'none' ? '' : r.noRow ? 'no row of the register and no hold: an export of the app\'s icon, which the page does not draw' : [r.built.length ? `built into ${r.built.join(', ')}` : '', r.awaited.length ? `awaited by ${r.awaited.join(', ')}` : ''].filter(Boolean).join('; ') || 'UNKNOWN';
-    L.push(`| \`${r.file}\` | ${r.w} x ${r.h} | ${n(r.loaded)} | ${cell('live')} | ${cell('opens')} | ${cell('pause')} | ${cell('end')} | ${why} |`);
+    const widest = !r.draw ? 'not drawn by the page' : `${r.draw.px} (${r.draw.scale.toFixed(3)}; ${r.draw.window}; ${r.draw.layout}${r.draw.how === HOW[0] ? '' : `; ${r.draw.how}`}${r.draw.shown ? `; shown of the file at most ${Math.ceil(r.draw.shown[0] - HAIR)} x ${Math.ceil(r.draw.shown[1] - HAIR)} px` : ''})`;
+    L.push(`| \`${r.file}\` | ${r.w} x ${r.h} | ${n(r.loaded)} | ${widest} | ${r.draw?.judged ?? ''} | ${r.draw ? r.over : ''} | ${cell('live')} | ${cell('opens')} | ${cell('pause')} | ${cell('end')} | ${why} |`);
   }
   L.push('');
   return L.join('\n');
 }
 
 const check = process.argv.includes('--check');
-const rows = table();
-const out = text(rows);
+const { rows, windows } = await table();
+const out = text(rows, windows);
 const path = join(ROOT, SRC, OUT_FILE);
 if (check) {
   if (!existsSync(path) || readFileSync(path, 'utf8') !== out) { console.log(`base table: ${SRC}/${OUT_FILE} is not what the kit gives now`); process.exit(1); }
