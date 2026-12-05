@@ -29,7 +29,7 @@ import { landCodeOf } from './lands';
 import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
-import { BARRIER_FALLING, SkylordBlocks, fallingBlock } from './skylord-blocks';
+import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
 import { MountLook } from './mount-look';
 import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
@@ -2292,6 +2292,37 @@ export class SceneModel {
           const half = sh.kind === 'capsule' ? Math.hypot(sh.hx, sh.hy) : 0;
           if (seen(sh.x, sh.y, half + sh.r)) this.solidItem(b, undefined).form = BARRIER_FOOT_FORM;
         }
+      }
+    }
+
+    // THE BLOCK DROP'S SHADOW (the lead's row of Dec 5, 2026, 4:11 PM MT, the floors' sheet 37: "one item more
+    // for the drop, look barrier, form foot, state falling, listed from the tells first tick with the tick the
+    // tell began (the shadow grows on the ground under every body through the tell; the falling item over the
+    // bodies lays the block alone)"): among the feet, where the block will lie and as wide and as long, from
+    // the first tick the drop's mark is in the state to the tick before the block lands. `stateSince` the tick
+    // the tell began (Hazard.tellAt, H6; else the first tick the scene saw the mark, as a mark's own tell is
+    // counted below), `until` the tick it lands, `t` the share of that whole stretch that is spent, between
+    // two ticks too. Listed only where a painter of the foot's own answers, as a barrier's foot is.
+    // PICK (the row gives "the tick the tell began" and names no field; DrawItem has `stateSince`, "the tick
+    // the state began", and the falling block's item carries its fall's first tick there): `stateSince`. And
+    // `until` and `t` beside it, as the falling block's item carries them, so that a painter needs no clock
+    // of its own. To undo: these lines.
+    const drop = droppedBlock(state);
+    if (drop !== null && now + a < drop.block.lands) {
+      const shadowPainter = lookFor('solid', BARRIER, BARRIER_FOOT_FORM);
+      const d = drop.block;
+      if (shadowPainter !== null && shadowPainter !== lookFor('solid', BARRIER, '') && seen(d.x, d.y, Math.hypot(d.hx, d.hy) + d.r)) {
+        const began = drop.hazard.tellAt ?? this.hazardSeen.get(d.id) ?? now;
+        const it = this.item('solid', d.id, d.x, d.y, d.r);
+        it.look = BARRIER;
+        it.form = BARRIER_FOOT_FORM;
+        it.x2 = d.hx;
+        it.y2 = d.hy;
+        it.state = BARRIER_FALLING;
+        it.stateSince = began;
+        it.until = d.lands;
+        const span = d.lands - began;
+        it.t = span > 0 ? clamp01((now + a - began) / span) : 0;
       }
     }
 
