@@ -18,8 +18,9 @@
 // comes first): the spot with the gates has no more props that make a pocket than the spot without, and
 // where it has as many, no more shut gates; and a map's own edge in the list of solids moves no ring (the
 // walls' seam: the ring reads a map's wall by the bounds); and what the ruling on a gate left shut rests on:
-// on the Open Field a free spot is found at every place, and on a walled map a gate is left shut by a solid
-// that stands only where rule 5 has given way to the wall. The other counts are printed and not held.
+// on the Open Field a free spot is found at every place, and on the Walled Courtyard a gate is left shut by
+// the map's wall alone or, with a solid that stands, only where rule 5 has given way over a wall. The other
+// counts are printed and not held.
 //
 // THE HUNT'S PLACES (the lead's order of Dec 4, 2026, 8:00 PM MT: "Pin what is true: your sweep made again on
 // those places, and the pin worded as measured (the map's wall, or a prop at rule 5's own spot when rule 5
@@ -194,6 +195,19 @@ function overWall(ground: RingGround | null, c: Vec): number {
   return Math.max(0, past(ground.bounds.x0, ground.bounds.x1, c.x), past(ground.bounds.y0, ground.bounds.y1, c.y));
 }
 
+/**
+ * How far the knight is from the nearest spot where a ring lies whole inside the map's walls, the test's own
+ * reading of the bounds. Farther than the radius less boss_arena_slide_keep_inside_L, the walls leave no spot
+ * that keeps him that far inside (rule 5 gives the keep-inside up); farther than the radius less his body,
+ * none that is whole inside them (rule 5 gives way).
+ */
+function fromRoom(ground: RingGround | null, k: Vec): number {
+  if (ground === null) return 0;
+  const outer = R + ground.bandL;
+  const held = (lo: number | null, hi: number | null, at: number): number => Math.min(hi === null ? at : hi - outer, Math.max(lo === null ? at : lo + outer, at));
+  return Math.hypot(held(ground.bounds.x0, ground.bounds.x1, k.x) - k.x, held(ground.bounds.y0, ground.bounds.y1, k.y) - k.y);
+}
+
 const shapeWord = (shape: SolidShape): string =>
   shape.kind === 'circle'
     ? `a circle of ${shape.r.toFixed(3)} L at ${shape.x.toFixed(3)}, ${shape.y.toFixed(3)}`
@@ -215,12 +229,30 @@ interface Tally {
   pocketLeft: number;
   /**
    * Of the gates left shut and not by a map's wall alone (a solid that stands has a part in it): at a spot
-   * where rule 5 has given way (the ring's edge beyond a map's wall), and at a spot whole inside the walls.
+   * where rule 5 has given way (the ring's edge beyond a map's wall); at a spot whole inside the walls where
+   * rule 5 has given the keep-inside up (the knight too near a wall for any spot to keep it); and at a spot
+   * where rule 5 has given nothing up (rule 4's way alone: no free spot in the reach).
    */
   propGaveWay: number;
+  propNoKeep: number;
   propInside: number;
 }
-const noTally = (): Tally => ({ places: 0, shutBefore: 0, slid: 0, slides: [], none: 0, shutLeft: 0, byWall: 0, pocketLeft: 0, propGaveWay: 0, propInside: 0 });
+const noTally = (): Tally => ({ places: 0, shutBefore: 0, slid: 0, slides: [], none: 0, shutLeft: 0, byWall: 0, pocketLeft: 0, propGaveWay: 0, propNoKeep: 0, propInside: 0 });
+
+/** A gate left shut at `spot` for a knight at `knight` is written down by what left it shut. */
+function leftShut(t: Tally, gates: RingGates, ground: RingGround | null, knight: Vec, spot: Vec, left: number): 'the wall' | 'a solid' {
+  t.shutLeft += 1;
+  if (shut(gates, [], spot) >= left) {
+    t.byWall += 1;
+    return 'the wall';
+  }
+  if (overWall(ground, spot) > EDGE) t.propGaveWay += 1;
+  else if (fromRoom(ground, knight) > R - KEEP + EDGE) t.propNoKeep += 1;
+  else t.propInside += 1;
+  return 'a solid';
+}
+const leftWord = (t: Tally): string =>
+  `a gate is left shut at ${t.shutLeft}: by a map's wall alone at ${t.byWall}; with a solid that stands at ${t.propGaveWay + t.propNoKeep + t.propInside}: ${t.propGaveWay} where rule 5 has given way (the ring's edge beyond a wall), ${t.propNoKeep} at a spot whole inside the walls where it has given the keep-inside up, ${t.propInside} at one where it has given nothing up (rule 4's way)`;
 
 const f2 = (n: number): string => n.toFixed(2);
 const pct = (n: number, of: number): string => (of === 0 ? 'none' : `${((100 * n) / of).toFixed(1)}%`);
@@ -276,11 +308,7 @@ describe('BUILD-57 1 (d): the locks of a Runner\'s ring that find no spot with b
           }
           if (after[0] > 0 || after[1] > 0) {
             tally.none += 1;
-            if (after[1] > 0) tally.shutLeft += 1;
-            const wallAlone = after[1] > 0 && shut(gates, [], spot) >= after[1];
-            if (wallAlone) tally.byWall += 1;
-            else if (after[1] > 0 && overWall(ground, spot) > EDGE) tally.propGaveWay += 1;
-            else if (after[1] > 0) tally.propInside += 1;
+            if (after[1] > 0) leftShut(tally, gates, ground, knight, spot, after[1]);
             if (after[0] > 0) tally.pocketLeft += 1;
           }
         }
@@ -307,13 +335,8 @@ describe('BUILD-57 1 (d): the locks of a Runner\'s ring that find no spot with b
         const left = shut(huntGates, props, spot);
         if (left === 0) continue;
         t.none += 1;
-        t.shutLeft += 1;
+        if (leftShut(t, huntGates, groundOf(at), knight, spot, left) === 'the wall') continue;
         const over = overWall(groundOf(at), spot);
-        const wallAlone = shut(huntGates, [], spot) >= left;
-        if (wallAlone) t.byWall += 1;
-        else if (over > EDGE) t.propGaveWay += 1;
-        else t.propInside += 1;
-        if (wallAlone) continue;
         // One line a place where a solid that stands has a part in the shut gate: what the hunt read, and the solid.
         const alone = passes(huntGates, props, spot, 'no wall');
         const withWall = passes(huntGates, props, spot);
@@ -339,27 +362,37 @@ describe('BUILD-57 1 (d): the locks of a Runner\'s ring that find no spot with b
     for (const [shape, t] of hunt) {
       console.log(
         `RUNNER LOCK THE HUNT'S PLACES (the hunt's seeds ${(HUNT_SEEDS[shape] ?? []).join(', ')} on every Runner level of the shape, the knight's place of the lock's tick), ${shape}: ${t.places} locks`
-        + `; a gate is left shut at ${t.shutLeft}: by a map's wall alone at ${t.byWall}, with a solid that stands where rule 5 has given way at ${t.propGaveWay}, with one at a spot whole inside the walls at ${t.propInside}`,
+        + `; ${leftWord(t)}`,
       );
     }
     for (const [shape, t] of byShape) {
-      console.log(`RUNNER LOCK THE SWEEP, the gates left shut, ${shape}: ${t.shutLeft}: by a map's wall alone at ${t.byWall}, with a solid that stands where rule 5 has given way at ${t.propGaveWay}, with one at a spot whole inside the walls at ${t.propInside}`);
+      console.log(`RUNNER LOCK THE SWEEP, the gates left shut on the lattice, ${shape}: ${leftWord(t)}`);
     }
     expect(asked).toBeGreaterThan(0);
-    // What the ruling on a gate left shut rests on (the lead, Dec 4, 2026, 6:52 PM MT: "A gate left shut by a
-    // map's wall alone stands as rule 5 has it, the walls first; nothing built"). Held at every size of the
-    // sweep, with no count typed:
+    // What the rulings on a gate left shut rest on (the lead, Dec 4, 2026, 6:52 PM MT: "A gate left shut by a
+    // map's wall alone stands as rule 5 has it, the walls first; nothing built"; and 8:00 PM MT, of the hunt's
+    // places: "the same ruling holds there (No prop moves that spot, BUILD-57 1 (c)); those locks count as no
+    // such spot"). Held at every size of the sweep, with no count typed:
     // - the Open Field has no wall: a spot with both gates open and no pocket is found at every place;
-    // - on the Walled Courtyard a gate is left shut by the map's wall alone and by no solid that stands.
+    // - on the Walled Courtyard, at the lattice's places and the hunt's, a gate is left shut by the map's wall
+    //   alone, or with a solid that stands at rule 5's own spot where rule 5 has given way over a wall (the
+    //   ring's edge beyond it: there the frame reads neither prop nor gate), and nowhere else;
+    // - the hunt's places hold such a spot on the Walled Courtyard and on the Bridge, and each gate the hunt
+    //   found shut by a solid that stands is left shut at such a spot.
+    // NOT HELD, printed: on the Bridge the lattice has gates left shut with a solid that stands at spots whole
+    // inside the walls as well (rule 4's way: no spot in the reach is free).
     const open = byShape.get(OPEN_FIELD);
     const yard = byShape.get(WALLED_COURTYARD);
     expect(open?.places ?? 0, 'the data holds a Runner on an Open Field').toBeGreaterThan(0);
     expect(yard?.places ?? 0, 'the data holds a Runner on a Walled Courtyard').toBeGreaterThan(0);
     expect(open!.none, 'Open Field: places with no free spot').toBe(0);
     expect(yard!.shutLeft, 'Walled Courtyard: a gate is left shut somewhere, or the pin holds nothing').toBeGreaterThan(0);
-    // RED FIRST (the lead's order of Dec 4, 2026, 8:00 PM MT): the pin as it was worded, asked of the lattice and of the hunt's places.
-    const yardHunt = hunt.get(WALLED_COURTYARD);
-    expect(yardHunt?.places ?? 0, 'the hunt has a place on a Walled Courtyard').toBeGreaterThan(0);
-    expect(yard!.shutLeft - yard!.byWall + (yardHunt!.shutLeft - yardHunt!.byWall), 'Walled Courtyard, the lattice and the hunt\'s places: gates left shut by a solid that stands').toBe(0);
+    expect(yard!.propNoKeep + yard!.propInside, 'Walled Courtyard, the lattice: gates left shut with a solid that stands at a spot whole inside the walls').toBe(0);
+    for (const shape of [WALLED_COURTYARD, BRIDGE]) {
+      const found = hunt.get(shape);
+      expect(found?.places ?? 0, `the hunt has a place on a ${shape}`).toBeGreaterThan(0);
+      expect(found!.propGaveWay, `${shape}, the hunt's places: a gate left shut with a solid that stands where rule 5 has given way, or the pin holds nothing`).toBeGreaterThan(0);
+      expect(found!.propNoKeep + found!.propInside, `${shape}, the hunt's places: gates left shut with a solid that stands at a spot whole inside the walls`).toBe(0);
+    }
   }, SWEEP_MS);
 });
