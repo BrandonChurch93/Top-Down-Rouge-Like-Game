@@ -2,6 +2,56 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 8:50 PM MT: B RECEIPT 1, the field's receipt through a lord's break and his death (for T44)
+
+Branch `agent/rider-field-receipt`, cut from origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017 by
+fast-forward. The code's head is d6617fb2ba0e776e2a6aa1f9781b289dda8fc6b9; this report alone lies above it.
+Against the cut the tree moves two files and this report (MEASURED, `git diff --name-status af162fd8 d6617fb2`):
+M src/sim/field/index.ts, A tests/sim/field/receipt-stages.test.ts. src/data/MANIFEST.json not moved.
+
+THE ORDER (the lead, 8:04 PM MT; the lords builder's measure of 8:02 PM MT, agent/lords-stages ff0b0d50):
+src/sim/field/index.ts read the stage `fight` alone where it stores the fight a loss ended in (exact-rules
+G7, GAME-PLAN-exact-rules.md l.105), so with the lords' switch LORD_WRITES_BREAK_AND_DYING_STAGES on, the
+receipt's fight would be null in a lord's break and in his death. "l.635 reads a stage of break or dying
+as it reads fight."
+
+WHAT IT HOLDS
+- RED FIRST, 8698d7c3: tests/sim/field/receipt-stages.test.ts, 12 tests. A lord's fight is laid by hand in
+  each stage of the contract's BossStage (no switch flipped), the run is ended by each loss route of the
+  field (death, endRun, restart, leave) and the receipt is asked. MEASURED before the mend: 10 failed, 2
+  passed (the two green by nature: "Nothing is paid for this fight record", and a stage of the fight with
+  no ring or no body holds none).
+- THE MEND, d6617fb2: a named list `IN_THE_FIGHT` = fight, break, dying (the three the contract's README
+  names for the readers of a fight's stage) and the one line reads `IN_THE_FIGHT.includes(boss.stage)`.
+  Not the warning, not `dead`: held by the test "in no other stage". MEASURED after: 12 of 12; with
+  tests/sim/field/settle.test.ts 28 of 28; tsc 0.
+- NO PICK: G7's own words ("while inside a formed boss or lord ring") and the lead's order.
+- THE RIDER'S READERS OF THE STAGE (STATED, read: src/sim/rider/index.ts l.291, l.1179, l.1354, l.1513,
+  src/sim/rider/way-out.ts l.206) all read `!== 'dead'`: they hold a break and a death as the fight already.
+
+"IT MOVES NO STORED RIDE WHILE THE SWITCH IS OFF"
+- STATED (read on d6617fb2): only src/sim/boss/lords/seam.ts l.158 writes `break` or `dying`, behind the
+  switch, which is false (l.126); so no state of a ride holds them and the line reads as it read.
+- MEASURED on main's own tree (d45fe8dc, where the stored rides are of the tree's data set) with the mend
+  laid on it uncommitted, in the other clone, alone, 8:07 to 8:11 PM MT: tests/sim/integration/stored-rides
+  .test.ts, tests/sim/boss/warlord-stored-rides.test.ts, tests/sim/field/settle.test.ts: 3 files, 22
+  passed, 0 failed; tests/bots/replays.test.ts, tests/sim/director/walls-ride.test.ts, tests/sim/boss/
+  run-stop.test.ts: 3 files, 10 passed, 1 todo, 0 failed. The clone was put back clean.
+
+THE WHOLE RUN, ALONE (MEASURED): `npm test` then `npm run build` on d6617fb2 in the other clone, niced,
+8:11:52 PM to 8:49:40 PM MT (build to 8:49:59 PM). Beside it I read and wrote files and used git in the
+first clone only (the lead's word of 5:39 PM MT): no test, tsc, build or node.
+- plan values and tsc: passed (vitest ran). Test files 1,124: 1,121 passed, 3 failed. Tests 17,768: 17,663
+  passed, 5 failed, 6 expected fail, 79 skipped, 15 todo. Build: exit 0.
+- THE THREE RED FILES ARE OF THE LEAD'S LIST OF 7:34 PM MT (expected red on the bare cut until the join):
+  tests/ui/words-made.test.ts (3 tests), tests/world/sheets/held.test.ts (1), tests/world/sheets/passed
+  .test.ts (1). Nothing else is red.
+- OF THAT LIST, NOT RED HERE: the stored-rides test (2 tests, 1 passed and 1 skipped: no stored ride is of
+  the bare cut's data set), tests/bots/replays.test.ts (4 passed), warlord-stored-rides (4 passed), and no
+  picture-memory test failed.
+
+NOT DONE: the flip of the switch (the lords builder's, after this sha and the scenes are named to it).
+
 ## Dec 4, 2026, 7:18 PM MT: the profile of the Bridge (levels 5 and 8) at the top wall: no waiting step; nothing built
 
 The lead's ruling of 7:14 PM MT: the Bridge's and the Open Field's pieces are kept "only if a profile of level 5
