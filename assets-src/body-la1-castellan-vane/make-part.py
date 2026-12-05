@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 SPEC = json.load(open(os.path.join(HERE, 'keys.json')))
 INDEX = json.load(open(os.path.join(HERE, 'keys', 'index.json')))['keys']
-BODY_ID, FORM, CLASS = 'enemy_la1_castellan_vane', 'lord', 'Lord'
+BODY_ID, FORM, CLASS = 'enemy_la1_castellan_vane', 'boss', 'Lord'   # the form is the scene's word for a lord's item (src/contracts/world.ts, the forms of an enemy; src/scenes/level/bodies.ts)
 
 
 def drawn_length():
