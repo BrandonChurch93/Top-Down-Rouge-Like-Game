@@ -61,6 +61,7 @@ base	assets/items/unbroken_charge.webp	432	432	746496	0
 LA1	assets/la1/la1-0.webp	4096	3984	65273856	0
 LA1	assets/la1/la1-1.webp	4096	2924	47906816	0
 LA1	assets/la1/la1-2.webp	1094	1094	4787344	0
+LA4	assets/la4/la4-0.webp	4096	2076	34013184	0
 base	assets/ui/icon/apple-touch-icon.png	180	180	129600	0
 base	assets/ui/icon/favicon-16.png	16	16	1024	0
 base	assets/ui/icon/favicon-32.png	32	32	4096	0
@@ -265,7 +266,7 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA1	3 files	118.0 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
-# sum	LA4	0 files	0.0 MB
+# sum	LA4	1 files	34.0 MB
 # sum	LA5	0 files	0.0 MB
 # sum	LA6	0 files	0.0 MB
 # sum	LA7	0 files	0.0 MB
@@ -320,3 +321,50 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA1	FORECAST	level 9	the land's own pack and Powder-Badger, Battlement Gargoyle, Skull-Banner Warchief	as sheets 186.9 to 219.7 MB	with the flash made at the draw 132.9 to 153.3 MB
 # forecast	LA1	FORECAST	level 10	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Castellan Vane	as sheets 193.3 to 226.1 MB	with the flash made at the draw 137.2 to 157.6 MB
 # forecast	LA1	FORECAST	the heaviest level, 10, beside the 167.6 MB this ledger counts beside a land	361.0 to 393.7 MB of 300 MB	with the flash made at the draw 304.8 to 325.2 MB of 300 MB
+# forecast	LA4	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.826 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
+# forecast	LA4	MEASURED	ground		0 frames	0.0 MB
+# forecast	LA4	UNKNOWN	regular	Sand Skitterer	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	regular	Jackal Raider	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	regular	Sandstone Golem	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	regular	Sun-Cult Archer	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	regular	Cinder Scarab	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	regular	Dune Scorpion	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	regular	Sand Wraith	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	regular	Mirage Priest	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	regular	Desert Roc-Chick	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	regular	Dune Wyrmling	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	eliteForm	Sand Skitterer	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	eliteForm	Jackal Raider	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	eliteForm	Sandstone Golem	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	eliteForm	Sun-Cult Archer	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	eliteForm	Cinder Scarab	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	eliteForm	Dune Scorpion	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	eliteForm	Sand Wraith	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	eliteForm	Mirage Priest	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	eliteForm	Desert Roc-Chick	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	eliteForm	Dune Wyrmling	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	namedElite	Obsidian Scarab-Guard	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	namedElite	Sun-Priestess	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	MEASURED	giant	Giant Jackal Raider	114 frames	9.4 MB	body-la4-giant-jackal-raider
+# forecast	LA4	MEASURED	giant	Giant Sand Skitterer	96 frames	6.8 MB	body-la4-giant-sand-skitterer
+# forecast	LA4	MEASURED	giant	Giant Sandstone Golem	99 frames	12.0 MB	body-la4-giant-sandstone-golem
+# forecast	LA4	UNKNOWN	boss	Giant Dune Scorpion	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	boss	Gold-Thief on a Sand Strider	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	boss	Jackal Sun-Archer	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	boss	Cinder Dung-Roller	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	boss	Great Roc	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	boss	Sand-Khan of the Jackals	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	lord	Pharaoh of Dust	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	FORECAST	whole	the frames 28.1 MB, 28.1 MB of them MEASURED	as sheets 34.0 MB	UNKNOWN and in no sum: Sand Skitterer, Jackal Raider, Sandstone Golem, Sun-Cult Archer, Cinder Scarab, Dune Scorpion, Sand Wraith, Mirage Priest, Desert Roc-Chick, Dune Wyrmling, Sand Skitterer, Jackal Raider, Sandstone Golem, Sun-Cult Archer, Cinder Scarab, Dune Scorpion, Sand Wraith, Mirage Priest, Desert Roc-Chick, Dune Wyrmling, Obsidian Scarab-Guard, Sun-Priestess, Giant Dune Scorpion, Gold-Thief on a Sand Strider, Jackal Sun-Archer, Cinder Dung-Roller, Great Roc, Sand-Khan of the Jackals, Pharaoh of Dust
+# forecast	LA4	FORECAST	the land's own pack	the ground, the regulars, the elite forms and the named elites	as sheets 0.0 MB
+# forecast	LA4	FORECAST	level 1	the land's own pack and Giant Jackal Raider, Giant Dune Scorpion	as sheets 11.3 MB	with the flash made at the draw 7.6 MB	UNKNOWN and in no sum: Giant Dune Scorpion
+# forecast	LA4	FORECAST	level 2	the land's own pack and Gold-Thief on a Sand Strider, Giant Sand Skitterer	as sheets 8.2 MB	with the flash made at the draw 5.5 MB	UNKNOWN and in no sum: Gold-Thief on a Sand Strider
+# forecast	LA4	FORECAST	level 3	the land's own pack and Jackal Sun-Archer, Cinder Dung-Roller, Great Roc	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Jackal Sun-Archer, Cinder Dung-Roller, Great Roc
+# forecast	LA4	FORECAST	level 4	the land's own pack and Giant Sandstone Golem, Sand-Khan of the Jackals, Giant Dune Scorpion	as sheets 14.5 MB	with the flash made at the draw 9.7 MB	UNKNOWN and in no sum: Sand-Khan of the Jackals, Giant Dune Scorpion
+# forecast	LA4	FORECAST	level 5	the land's own pack and Gold-Thief on a Sand Strider, Jackal Sun-Archer, Great Roc	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Gold-Thief on a Sand Strider, Jackal Sun-Archer, Great Roc
+# forecast	LA4	FORECAST	level 6	the land's own pack and Cinder Dung-Roller, Sand-Khan of the Jackals, Giant Dune Scorpion	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Cinder Dung-Roller, Sand-Khan of the Jackals, Giant Dune Scorpion
+# forecast	LA4	FORECAST	level 7	the land's own pack and Great Roc, Gold-Thief on a Sand Strider, Jackal Sun-Archer	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Great Roc, Gold-Thief on a Sand Strider, Jackal Sun-Archer
+# forecast	LA4	FORECAST	level 8	the land's own pack and Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller
+# forecast	LA4	FORECAST	level 9	the land's own pack and Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals
+# forecast	LA4	FORECAST	level 10	the land's own pack and Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust
+# forecast	LA4	FORECAST	the heaviest level, 4, beside the 167.6 MB this ledger counts beside a land	182.1 MB of 300 MB	with the flash made at the draw 177.3 MB of 300 MB
