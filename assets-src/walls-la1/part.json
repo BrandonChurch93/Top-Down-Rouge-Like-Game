@@ -2389,7 +2389,7 @@
       "file": "block_whole.png",
       "anchor": [
         49.264,
-        59.374
+        39.669
       ],
       "from": "original/fallen_chunk_t1.png",
       "lies": "stands",
@@ -2414,7 +2414,7 @@
       "file": "block_cracked.png",
       "anchor": [
         49.264,
-        59.241
+        39.536
       ],
       "from": "original/fallen_chunk_t1.png",
       "lies": "stands",

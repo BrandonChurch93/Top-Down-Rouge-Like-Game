@@ -28,6 +28,7 @@ import { FALLEN_BLOCK, PIKE_ROW, RAISED, SOLID_SHADOW } from '../../../src/world
 import { PIKE_SINK_TICKS, paintRaised, paintRaisedFalling, paintRaisedFoot, registerRaised, unregisterRaised } from '../../../src/world/floors/raised';
 import { WALLS_PART } from '../../../src/world/floors/walls';
 import { drop, hold } from '../../../src/world/sheets/pack';
+import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { READ_MS } from './limits';
 import { partPack } from './walled';
 
@@ -297,6 +298,44 @@ describe('the fallen block of land 1: one chunk that fell, whole, cracked, then 
     expect(Math.abs(whole.hL - cracked.hL) * ppl).toBeLessThanOrEqual(1);
     expect(Math.abs(whole.ax * whole.wL - cracked.ax * cracked.wL) * ppl).toBeLessThanOrEqual(1);
     expect(Math.abs(whole.ay * whole.hL - cracked.ay * cracked.hL) * ppl).toBeLessThanOrEqual(1);
+  });
+
+  // THE THIRTY-SEVENTH SHEET, fault 7 and "THE PIVOT" (my pick, a lower pivot; the lead's mail of Dec 5, 2026, 3:31 PM
+  // MT: "build on your picks meanwhile, none is refused"): the block's picture reached 0.29 L under its place on a
+  // solid that reaches half a L, so a body from below was stopped short of anything seen. The shares here are the
+  // test's own; the look value is block.py's FOOT_UNDER.
+  it('stands on its solid\'s lower edge: the picture\'s foot lies in the lowest fifth of the round the rules hold, not past it, and the block still stands over its place', { timeout: READ_MS }, () => {
+    const cards = (JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'views.json'), 'utf8')) as { kitNumbers: { cards: Record<string, { numbers: Record<string, number> }> } }).kitNumbers.cards;
+    const r = cards.S2!.numbers['Strike.across_L']! / 2;
+    for (const name of [FALLEN_BLOCK.whole, FALLEN_BLOCK.cracked]) {
+      const f = size(name);
+      const under = (1 - f.ay) * f.hL, over = f.ay * f.hL;
+      expect(under, `${name}: its foot under the place`).toBeGreaterThanOrEqual(r * 0.8);
+      expect(under, `${name}: its foot under the place`).toBeLessThanOrEqual(r);
+      expect(over, `${name}: its top over the place`).toBeGreaterThanOrEqual(r * 0.6);
+    }
+  });
+
+  // THE SAME SHEET, fault 6 (my pick: the crack made to read at the game's size by script, block.py crack()): at 100
+  // percent the cracked block was not told from the whole one. Read on the two pictures themselves: the px of the
+  // cracked one that are darker than the whole one's by a third of the full range or more.
+  it('is told from the whole block at the pack\'s size: its crack is a dark line through two fifths of its rows or more', { timeout: READ_MS }, () => {
+    const dir = join(ROOT, 'assets-src', WALLS_PART);
+    const read = (name: string): { width: number; height: number; data: Uint8Array } => decodePng(readFileSync(join(dir, `${name}.png`))) as { width: number; height: number; data: Uint8Array };
+    const whole = read(FALLEN_BLOCK.whole), cracked = read(FALLEN_BLOCK.cracked);
+    expect(cracked.width).toBe(whole.width);
+    const rows = Math.min(whole.height, cracked.height);
+    const light = (p: { width: number; data: Uint8Array }, x: number, y: number): number => { const i = (y * p.width + x) * 4; return p.data[i + 3]! < 128 ? -1 : Math.max(p.data[i]!, p.data[i + 1]!, p.data[i + 2]!); };
+    let dark = 0;
+    for (let y = 0; y < rows; y++) {
+      let row = false;
+      for (let x = 0; x < whole.width && !row; x++) {
+        const a = light(whole, x, y), b = light(cracked, x, y);
+        row = a >= 0 && b >= 0 && a - b >= 255 / 3;
+      }
+      if (row) dark++;
+    }
+    expect(dark / rows).toBeGreaterThanOrEqual(2 / 5);
   });
 
   it('gone, lies flat with no shadow: shattered as chunks, then stones, then grit; spent or taken as stones, then grit; and fades at the end', { timeout: READ_MS }, () => {
