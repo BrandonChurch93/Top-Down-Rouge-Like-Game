@@ -2,7 +2,7 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
-## Dec 5, 2026, 2:46 AM MT: DV56, the guard of the reads by place (tests alone; no move of src/data)
+## Dec 5, 2026, 2:44 AM MT: DV56, the guard of the reads by place (tests alone; no move of src/data)
 
 DOES NOT MOVE src/data/MANIFEST.json: the data set stays d9acfedf692fdc7943ebdb3feb16e65465bc2bf49b893ec7f6247da15adc5c6a (MEASURED: `npm run data` 0 settings differ, 203 node tests pass; data:check 0). On top of T46's one data sha c688b97e, which holds main 739c642a; no merge added.
 
@@ -15,7 +15,7 @@ DOES NOT MOVE src/data/MANIFEST.json: the data set stays d9acfedf692fdc7943ebdb3
 - RED FIRST: 2:41:39 AM MT, tests/data/measure-places.test.ts 3 failed, 9 passed (the carried file not there); after `--write`: 12 passed.
 - MEASURED after it: tsc 0; the quick list (tests/tools, tests/data, engine-math, no-clock, line-break) 75 files passed, 632 tests passed, 1 skipped, 0 failed (2:43 AM MT).
 - NOT RUN: the whole npm test, the build, hostcheck on this rev (it touches no file of src/; its files are pipeline/measure-places.mjs, pipeline/MEASURE-PLACES.tsv, pipeline/README.md, tests/data/measure-places.test.ts and this report).
-- WHAT IT DOES NOT DO: it does not say that a read lands on the RIGHT number today (the lords' own tests against the plan's words do, as far as they reach); it says that nothing moved since the file was made, 2:42 AM MT, Dec 5, on data set d9acfedf.
+- WHAT IT DOES NOT DO: it does not say that a read lands on the RIGHT number today (the lords' own tests against the plan's words do, as far as they reach); it says that nothing moved since the file was made, 2:42 AM MT, Dec 5, on data set d9acfedf. (The time in this block's heading stood as 2:46 AM in commit 43a9e8f8, written before the clock was read; the clock said 2:44:35 AM at the push. Mended here.)
 
 ## Dec 5, 2026, 2:37 AM MT: T46's ONE DATA SHA, handed in: the whole run and what it stood on
 
