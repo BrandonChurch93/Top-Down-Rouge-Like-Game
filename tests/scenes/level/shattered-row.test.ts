@@ -13,6 +13,7 @@ import { barriersStep, lowerBarrier } from '../../../src/sim/field/barriers';
 import * as data from '../../../src/data/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { BARRIER_END, BARRIER_GONE_TICKS, BARRIER_SINK_TICKS } from '../../../src/scenes/level/gone-barriers';
+import { PIKE_SINK_TICKS } from '../../../src/world/floors/index';
 import { BARRIER, riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -87,6 +88,9 @@ describe('a raised row that was ended before its time sinks where it stood, amon
   it('the sinking is a named length of its own, no longer than the show of a barrier that is gone', () => {
     expect(BARRIER_SINK_TICKS).toBeGreaterThan(1);
     expect(BARRIER_SINK_TICKS).toBeLessThanOrEqual(BARRIER_GONE_TICKS);
+    // The floors' own word (src/world/floors/raised.ts, PIKE_SINK_TICKS: the rise's keys, last to first): the
+    // scene lists the row for exactly the ticks its painter sinks it in, and types none of its own.
+    expect(BARRIER_SINK_TICKS).toBe(PIKE_SINK_TICKS);
   }, TEST_MS);
 
   it('SHATTERED ROW: listed in the very place of the order it stood in while it blocked, with the tick it went, the word `shattered` and the share of the sinking; no ticks of a standing one, no foot; a round block that shattered with it lies flat (RED CONTROL)', () => {

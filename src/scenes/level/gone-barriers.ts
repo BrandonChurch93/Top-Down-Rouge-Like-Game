@@ -13,6 +13,7 @@
 // for. Everything here moves in ticks of the rules: the same run gives the same list at any picture rate.
 import { RIDER_PASSING } from '../../sim/contract/index';
 import type { Barrier, State } from '../../sim/contract/index';
+import { PIKE_SINK_TICKS } from '../../world/floors/index';
 import { CLEARED_SHOW_TICKS } from './standin-style';
 
 /**
@@ -27,11 +28,11 @@ export const BARRIER_GONE_TICKS = CLEARED_SHOW_TICKS;
  * How long a ROW that was ended before its time is listed sinking, in ticks of the rules (the lead's ruling
  * of Dec 5, 2026, 9:29 AM MT, (4); the floors' painter sinks the clumps "after an early end, from the tick
  * it went", src/world/floors/raised.ts).
- * PICK, A STAND-IN UNTIL THE FLOORS' OWN WORD IS ON MAIN (`PIKE_SINK_TICKS` of src/world/floors/index.ts,
- * agent/world-floors; main 1fe21cdc holds it not): the show of a barrier that is gone. The painter lays
- * nothing past its own sinking, so a longer listing shows nothing more. To undo: the floors' word here.
+ * The floors' own word (`PIKE_SINK_TICKS` of src/world/floors/index.ts, on main c2535c66: the rise's keys last
+ * to first, each for the part's ticks a key): the scene lists the row for exactly the ticks its painter
+ * sinks it in, and types none of its own.
  */
-export const BARRIER_SINK_TICKS: number = BARRIER_GONE_TICKS;
+export const BARRIER_SINK_TICKS: number = PIKE_SINK_TICKS;
 
 /** How a barrier went (DrawItem.state on its last listing). */
 export const BARRIER_END = { shattered: 'shattered', spent: 'spent' } as const;

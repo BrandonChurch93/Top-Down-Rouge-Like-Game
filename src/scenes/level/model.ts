@@ -16,7 +16,7 @@ import {
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import type { BlastBody, DeadBody } from './bodies';
-import { BLAST_RECOVER, BLAST_STRIKE, BodyMoments, POSE_ALOFT, blastOf, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
+import { BLAST_RECOVER, BLAST_STRIKE, BodyMoments, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { figureTopOver, laidBoxOf, topOver, turnedBoxOf } from './measure';
 import type { LaidBox } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
@@ -817,10 +817,8 @@ export class SceneModel {
     // A body that perished at its own live blast (Departure.blast, T48; O1608): kept for its card's strike
     // and recovery (bodies.ts, BlastBody), before the look below forgets the body. The record stays in the
     // state for two ticks; the keeper takes it once.
-    // STAND-IN (the word is the contract's of T48, 461e781b on agent/contract-t48, not on main 1fe21cdc):
-    // read through blastOf until that main is merged; then `d.blast` plainly.
     for (const d of state.departed) {
-      const blast = blastOf(d);
+      const blast = d.blast;
       if (blast) this.moments.blasted(d.enemyId, d.tick, d.pos.x, d.pos.y, blast.strikeUntil, blast.recoverUntil);
     }
     this.moments.tick(state);

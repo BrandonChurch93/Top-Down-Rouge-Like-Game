@@ -5,7 +5,7 @@
 // rules and is moved once a tick, so the same run gives the same pictures at any picture rate.
 import { planTable, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
-import type { Departure, Enemy, EnemyAct, EnemyPose, State } from '../../sim/contract/index';
+import type { Enemy, EnemyAct, EnemyPose, State } from '../../sim/contract/index';
 import { STATUS_FROZEN } from './kinds';
 import { RATIO } from './standin-style';
 
@@ -310,19 +310,6 @@ export interface BlastBody {
   card: string;
   aim: number;
   air: boolean;
-}
-
-/** The ticks of a blast's card on a leaving record (Departure.blast). */
-export interface BlastTicks { strikeUntil: number; recoverUntil: number }
-
-/**
- * The ticks of the blast a body perished at, where its record carries them.
- * STAND-IN: the word is the contract's of T48 (`Departure.blast`, 461e781b on agent/contract-t48), not on
- * main 1fe21cdc: read here by its name until that main is merged; then the model reads `d.blast` and this
- * goes.
- */
-export function blastOf(d: Departure): BlastTicks | undefined {
-  return (d as Departure & { blast?: BlastTicks }).blast;
 }
 
 /** The words of a living body's act that a body kept at its blast says (EnemyAct.state). */
