@@ -741,6 +741,7 @@ export type TextKey =
   | "run.pause.restart_title"
   | "run.pause.resume"
   | "run.pause.settings"
+  | "run.pause.stalled"
   | "run.pause.stat_area"
   | "run.pause.stat_armour"
   | "run.pause.stat_attack_rate"

@@ -5768,6 +5768,861 @@
       "Armillary Countess"
     ]
   },
+  "eliteMoveSounds": {
+    "cards": {
+      "Backlog Brood, elite Splitter on death": {
+        "attack": "Backlog Brood",
+        "behaviour": "Splitter",
+        "lines": 0,
+        "ownSound": false,
+        "regular": "Split, Splitter on death",
+        "regularAttack": "Split"
+      },
+      "Braced Shove, elite Heavy Shieldbearer": {
+        "attack": "Braced Shove",
+        "behaviour": "Heavy Shieldbearer",
+        "lines": 16,
+        "ownSound": false,
+        "regular": "Shield Shove, Heavy Shieldbearer",
+        "regularAttack": "Shield Shove"
+      },
+      "Crossing Pair, elite Pack Flanker": {
+        "attack": "Crossing Pair",
+        "behaviour": "Pack Flanker",
+        "lines": 15,
+        "ownSound": false,
+        "regular": "Cut-in, Pack Flanker",
+        "regularAttack": "Cut-in"
+      },
+      "Deep Fuse, elite Sapper": {
+        "attack": "Deep Fuse",
+        "behaviour": "Sapper",
+        "lines": 16,
+        "ownSound": false,
+        "regular": "Lit Fuse, Sapper",
+        "regularAttack": "Lit Fuse"
+      },
+      "Double Break, elite Burrower": {
+        "attack": "Double Break",
+        "behaviour": "Burrower",
+        "lines": 8,
+        "ownSound": false,
+        "regular": "Erupt, Burrower",
+        "regularAttack": "Erupt"
+      },
+      "Echo Dive, elite Flier": {
+        "attack": "Echo Dive",
+        "behaviour": "Flier",
+        "lines": 15,
+        "ownSound": false,
+        "regular": "Dive, Flier",
+        "regularAttack": "Dive"
+      },
+      "Elite Shell Snap, elite Splitter": {
+        "attack": "Elite Shell Snap",
+        "behaviour": "Splitter",
+        "lines": 14,
+        "ownSound": false,
+        "regular": "Shell Snap, Splitter",
+        "regularAttack": "Shell Snap"
+      },
+      "Fairy-ring Rank Raise, LA7 elite Summoner": {
+        "attack": "Fairy-ring Rank Raise",
+        "behaviour": "Summoner",
+        "lines": 1,
+        "ownSound": false,
+        "regular": "Fairy-ring Raise, LA7 Ring-Weaver",
+        "regularAttack": "Fairy-ring Raise"
+      },
+      "Fan Shot, elite Skirmisher": {
+        "attack": "Fan Shot",
+        "behaviour": "Skirmisher",
+        "lines": 14,
+        "ownSound": false,
+        "regular": "Single Bolt, Skirmisher",
+        "regularAttack": "Single Bolt"
+      },
+      "Marching Rally, elite War Banner": {
+        "attack": "Marching Rally",
+        "behaviour": "War Banner",
+        "lines": 16,
+        "ownSound": true,
+        "regular": "Rally, War Banner",
+        "regularAttack": "Rally"
+      },
+      "Raking Pair, elite Swarmer": {
+        "attack": "Raking Pair",
+        "behaviour": "Swarmer",
+        "lines": 16,
+        "ownSound": false,
+        "regular": "Hook, Swarmer",
+        "regularAttack": "Hook"
+      },
+      "Rank Raise, elite Summoner": {
+        "attack": "Rank Raise",
+        "behaviour": "Summoner",
+        "lines": 13,
+        "ownSound": false,
+        "regular": "Raise, Summoner",
+        "regularAttack": "Raise"
+      },
+      "Turnback Ram, elite Telegraphed Charger": {
+        "attack": "Turnback Ram",
+        "behaviour": "Telegraphed Charger",
+        "lines": 10,
+        "ownSound": true,
+        "regular": "Ram, Telegraphed Charger",
+        "regularAttack": "Ram"
+      }
+    },
+    "counts": {
+      "cards": 13,
+      "cardsWithLines": 12,
+      "cues": 52,
+      "giantCards": 4,
+      "lines": 154,
+      "ownSounds": 2
+    },
+    "cues": {
+      "E035": [
+        {
+          "key": "enemy_la1_boar_raider|Raking Pair|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la3_bog_drowned|Raking Pair|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la5_frost_draugr|Raking Pair|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_ash_thrall|Raking Pair|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la7_redcap_cutthroat|Raking Pair|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_marble_acolyte|Raking Pair|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E036": [
+        {
+          "key": "enemy_la2_briar_thrall|Raking Pair|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_sand_skitterer|Raking Pair|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E037": [
+        {
+          "key": "enemy_la1_boar_raider|Raking Pair|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la3_bog_drowned|Raking Pair|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la5_frost_draugr|Raking Pair|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_ash_thrall|Raking Pair|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la7_redcap_cutthroat|Raking Pair|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_marble_acolyte|Raking Pair|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E038": [
+        {
+          "key": "enemy_la2_briar_thrall|Raking Pair|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_sand_skitterer|Raking Pair|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E041": [
+        {
+          "key": "enemy_la1_gargoyle_hound|Crossing Pair|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la2_dire_wolf|Crossing Pair|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_jackal_raider|Crossing Pair|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la5_snow_stalker|Crossing Pair|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_hellhound|Crossing Pair|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la7_gloam_hound|Crossing Pair|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E042": [
+        {
+          "key": "enemy_la3_marsh_leech|Crossing Pair|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E043": [
+        {
+          "key": "enemy_la8_brazen_eye_wheel|Crossing Pair|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E044": [
+        {
+          "key": "enemy_la1_gargoyle_hound|Crossing Pair|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la2_dire_wolf|Crossing Pair|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la3_marsh_leech|Crossing Pair|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_jackal_raider|Crossing Pair|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la5_snow_stalker|Crossing Pair|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_hellhound|Crossing Pair|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_brazen_eye_wheel|Crossing Pair|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E045": [
+        {
+          "key": "enemy_la1_ogre_knight|Braced Shove|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la5_icebound_huskarl|Braced Shove|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_obsidian_knight|Braced Shove|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la7_blackthorn_knight|Braced Shove|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_marble_praetor|Braced Shove|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E046": [
+        {
+          "key": "enemy_la2_barkskin_treant|Braced Shove|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la3_mire_troll|Braced Shove|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E047": [
+        {
+          "key": "enemy_la4_sandstone_golem|Braced Shove|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E048": [
+        {
+          "key": "enemy_la1_ogre_knight|Braced Shove|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la5_icebound_huskarl|Braced Shove|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_obsidian_knight|Braced Shove|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la7_blackthorn_knight|Braced Shove|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_marble_praetor|Braced Shove|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E049": [
+        {
+          "key": "enemy_la2_barkskin_treant|Braced Shove|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la3_mire_troll|Braced Shove|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_sandstone_golem|Braced Shove|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E052": [
+        {
+          "key": "enemy_la1_battering_rammer|Turnback Ram|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_iron_juggernaut|Turnback Ram|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_dawn_lancer|Turnback Ram|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E053": [
+        {
+          "key": "enemy_la4_dune_scorpion|Turnback Ram|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la5_glacial_ram|Turnback Ram|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E054": [
+        {
+          "key": "enemy_la1_battering_rammer|Turnback Ram|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_dune_scorpion|Turnback Ram|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la5_glacial_ram|Turnback Ram|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_iron_juggernaut|Turnback Ram|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_dawn_lancer|Turnback Ram|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E055": [
+        {
+          "key": "enemy_la1_brigand_crossbowman|Fan Shot|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la2_thorn_archer|Fan Shot|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_sun_cult_archer|Fan Shot|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E056": [
+        {
+          "key": "enemy_la1_brigand_crossbowman|Fan Shot|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la2_thorn_archer|Fan Shot|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_sun_cult_archer|Fan Shot|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E057": [
+        {
+          "key": "enemy_la5_rime_javelineer|Fan Shot|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E058": [
+        {
+          "key": "enemy_la5_rime_javelineer|Fan Shot|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E059": [
+        {
+          "key": "enemy_la6_cinder_acolyte|Fan Shot|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E060": [
+        {
+          "key": "enemy_la6_cinder_acolyte|Fan Shot|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E061": [
+        {
+          "key": "enemy_la7_will_o_wisp|Fan Shot|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E062": [
+        {
+          "key": "enemy_la8_choir_cantor|Fan Shot|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E063": [
+        {
+          "key": "enemy_la7_will_o_wisp|Fan Shot|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_choir_cantor|Fan Shot|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E067": [
+        {
+          "key": "enemy_la1_siege_sapper|Deep Fuse|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_cinder_scarab|Deep Fuse|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_magma_imp|Deep Fuse|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_votive_censer|Deep Fuse|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E068": [
+        {
+          "key": "enemy_la2_spore_puff|Deep Fuse|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la3_bloat_corpse|Deep Fuse|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la7_cap_blight_toadstool|Deep Fuse|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E069": [
+        {
+          "key": "enemy_la5_shatter_wisp|Deep Fuse|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E070": [
+        {
+          "key": "enemy_la1_siege_sapper|Deep Fuse|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_cinder_scarab|Deep Fuse|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_magma_imp|Deep Fuse|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_votive_censer|Deep Fuse|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E071": [
+        {
+          "key": "enemy_la2_spore_puff|Deep Fuse|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la3_bloat_corpse|Deep Fuse|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la7_cap_blight_toadstool|Deep Fuse|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E072": [
+        {
+          "key": "enemy_la5_shatter_wisp|Deep Fuse|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E074": [
+        {
+          "key": "enemy_la2_bramble_pod|Elite Shell Snap|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la3_leech_broodmother|Elite Shell Snap|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_sand_wraith|Elite Shell Snap|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la5_frost_revenant|Elite Shell Snap|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_ember_husk|Elite Shell Snap|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la7_glamour_changeling|Elite Shell Snap|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_shattered_idol|Elite Shell Snap|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E075": [
+        {
+          "key": "enemy_la2_bramble_pod|Elite Shell Snap|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la3_leech_broodmother|Elite Shell Snap|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_sand_wraith|Elite Shell Snap|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la5_frost_revenant|Elite Shell Snap|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_ember_husk|Elite Shell Snap|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la7_glamour_changeling|Elite Shell Snap|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_shattered_idol|Elite Shell Snap|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E078": [
+        {
+          "key": "enemy_la2_coven_hexer|Rank Raise|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_mirage_priest|Rank Raise|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_dread_herald|Rank Raise|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_gate_prelate|Rank Raise|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E079": [
+        {
+          "key": "enemy_la2_coven_hexer|Rank Raise|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_mirage_priest|Rank Raise|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_dread_herald|Rank Raise|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_gate_prelate|Rank Raise|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E080": [
+        {
+          "key": "enemy_la2_coven_hexer|Rank Raise|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_mirage_priest|Rank Raise|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_dread_herald|Rank Raise|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la7_ring_weaver|Rank Raise|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_gate_prelate|Rank Raise|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E081": [
+        {
+          "key": "enemy_la7_ring_weaver|Fairy-ring Rank Raise|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E082": [
+        {
+          "key": "enemy_la1_warhorn_herald|Marching Rally|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E083": [
+        {
+          "key": "enemy_la3_swamp_hag|Marching Rally|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_banner_of_ruin|Marching Rally|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E084": [
+        {
+          "key": "enemy_la5_runecarver|Marching Rally|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_standard_of_dawn|Marching Rally|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E085": [
+        {
+          "key": "enemy_la7_gloom_piper|Marching Rally|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E086": [
+        {
+          "key": "enemy_la1_warhorn_herald|Marching Rally|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la3_swamp_hag|Marching Rally|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la5_runecarver|Marching Rally|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_banner_of_ruin|Marching Rally|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la7_gloom_piper|Marching Rally|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_standard_of_dawn|Marching Rally|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la1_ironclad_captain|Marching Rally|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la3_coven_mire_witch|Marching Rally|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_sun_priestess|Marching Rally|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_chime_caller|Marching Rally|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E088": [
+        {
+          "key": "enemy_la1_rookery_gargoyle|Echo Dive|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la2_night_owlkin|Echo Dive|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la3_plague_mosquito|Echo Dive|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_desert_roc_chick|Echo Dive|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la5_crag_wyvern|Echo Dive|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_ash_drake|Echo Dive|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la7_gorget_moth|Echo Dive|tell",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_winged_sentinel|Echo Dive|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E089": [
+        {
+          "key": "enemy_la1_rookery_gargoyle|Echo Dive|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la3_plague_mosquito|Echo Dive|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la4_desert_roc_chick|Echo Dive|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la5_crag_wyvern|Echo Dive|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la6_ash_drake|Echo Dive|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la7_gorget_moth|Echo Dive|strike",
+          "trigger": "attackBeat"
+        },
+        {
+          "key": "enemy_la8_winged_sentinel|Echo Dive|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E090": [
+        {
+          "key": "enemy_la2_root_creeper|Double Break|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E091": [
+        {
+          "key": "enemy_la3_mud_lurker|Double Break|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E100": [
+        {
+          "key": "enemy_la4_dune_wyrmling|Double Break|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E101": [
+        {
+          "key": "enemy_la5_ice_burrower|Double Break|tell",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E102": [
+        {
+          "key": "enemy_la2_root_creeper|Double Break|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E103": [
+        {
+          "key": "enemy_la3_mud_lurker|Double Break|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E104": [
+        {
+          "key": "enemy_la4_dune_wyrmling|Double Break|strike",
+          "trigger": "attackBeat"
+        }
+      ],
+      "E105": [
+        {
+          "key": "enemy_la5_ice_burrower|Double Break|strike",
+          "trigger": "attackBeat"
+        }
+      ]
+    },
+    "order": [
+      "Raking Pair, elite Swarmer",
+      "Crossing Pair, elite Pack Flanker",
+      "Braced Shove, elite Heavy Shieldbearer",
+      "Turnback Ram, elite Telegraphed Charger",
+      "Fan Shot, elite Skirmisher",
+      "Deep Fuse, elite Sapper",
+      "Elite Shell Snap, elite Splitter",
+      "Backlog Brood, elite Splitter on death",
+      "Rank Raise, elite Summoner",
+      "Fairy-ring Rank Raise, LA7 elite Summoner",
+      "Marching Rally, elite War Banner",
+      "Echo Dive, elite Flier",
+      "Double Break, elite Burrower"
+    ],
+    "rate": 0.89,
+    "trigger": "attackBeat"
+  },
   "eliteTimes": {
     "rows": [
       {

@@ -2,6 +2,232 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE HOLD CURE, THE PROGRAMS BEFORE A RIDE, THE ROUND RING: 412946b42 on main f66c178e (Dec 5, 2026; written Sat Dec  5 00:36:05 MST 2026 by the machine's clock)
+
+A CONFESSION FIRST. Two answer mails to the lead of Dec 4 were stamped "11:33 PM" and "11:37 PM"; the stamps were typed, not read, and the mails went at about 11:30 and 11:31 PM MT. My own rule (a time is pasted from the clock in the same step) was broken twice.
+
+WHAT THE HEAD HOLDS over the taken c57faaa7 (each red first, the red commit before its cure):
+- 7bd635d85 / 2dacc09ea: the painter draws the ring again where the page's word of the ring alone changed (the ring is a part of the painter's key).
+- b63dd38bd / f25574aaa: `ringLines(focus, width, round)`: the ring of a round control is round (the kit's 50%, compose.py l.1399). The page does not say `round` yet (the app's line): the seal's ring is still square on the page.
+- 0db21c473 / e194fb9fe: THE HOLD CURE (the lead's order of 11:27 PM MT). `RIDE_LEFT_FREES_SINGLES`. Where the word of `Kit.hold` turns to the menus' from a ride's time, `wanted` is emptied at once and every single picture the kit holds is let go, AFTER the menus' own pictures have come (the screen that is left keeps its pictures until the menus can be drawn; an `ask` made by the redraw of the left screen is refused).
+- 0bcb14b53 / d9a527bc5: (a) THE PROGRAMS BEFORE A RIDE (the ruling of 11:29 PM MT). `PROGRAMS_BEFORE_A_RIDE`, `warmPicture()`, `warm(renderer)`: at the first drawing of a renderer that draws a painter's root, one 16 px picture of each thing the painter draws by a program of its own (colour matrix, blur, mask by alpha, unbatched shape) is drawn off the screen, once a renderer.
+- 84a057a33: main f66c178e (T44) merged, no rebase, no force.
+- 412946b42: tests/ui/item-art.test.ts, ONE CLAUSE TURNED (mine): "kept through a ride and after it: never let go" is what the order ends; it now holds kept through a ride told with no list, let go once when the ride is left, back when a screen asks. A test alone.
+
+MEASURED, the whole `npm test` ALONE (nothing beside it on the machine, niced 15) on 84a057a33, Fri Dec 4 23:52:16 to Sat Dec 5 00:34:26 MST: 1,159 files, 1,157 passed, 2 failed; 18,577 tests: 18,466 passed, 13 failed, 6 expected fail, 77 skipped, 15 todo. THE TWO REDS: tests/ui/ride-list.test.ts, 12 clauses, red by its order until the app's ride list (85ed3430) is joined, as in every whole run of mine since it was written; tests/ui/item-art.test.ts, 1 clause, the one turned in 412946b42. After the turn, MEASURED: that file alone 16 of 16, tsc 0, build 0 (3,657 files, 119,135,963 bytes), hostcheck PASS. NOT MEASURED: a whole run on 412946b42 itself (it differs from the measured sha by that one test clause and this report). Free disk 1.7 GB of 25 (under the 3 GB line: no new tree was made). src/data/MANIFEST.json not moved by me.
+
+THE HOLD CURE, the bytes. MEASURED by main's pipeline/PICTURE-MEMORY.tsv (width x height x 4) with the app's `ridePictures` of origin/agent/screens-ride-list for a first ride: the ride's list is 42 single pictures, 26,452,864 bytes (25.2 MB), held after the run is left BEFORE the cure; 0 of them held AFTER it (plus what the menus' screens then ask for). All 54 item pictures are 33.8 MB. UNKNOWN: the order's "122.4 MB" (the sheets builder's count) is not a sum I can find in the ledger.
+PICKS of the cure: (1) the time OVER a ride lets none go (src/app/world.ts `holds`: "`run` after `over` with the same list ... the ride's pictures never went"; emptying at `over` would load the list again inside the ride and bare Defeat and Victory). So nothing changes when Pause opens or closes: NO visible reload there, STATED by the code, not measured on the page. (2) They go after the menus' pictures have come. NOT CURED: a ride begun from the time over a ride with no menus between (the next land from Victory) holds the old list until the new ride is told with its own.
+
+(a) MEASURED before and after, the built page of a scratch join (d9a527bc5 + the app's 85ed3430, on main aad6367d; the software card, the stored ride la1-1-all-seed-0, by the browser's clock). The first Level up's second picture, ms of script, before -> after: wide 846.5 -> 201.2; iPad 949.2 -> 128.6; upright phone 1,094.8 -> 147.3; sideways phone 186.6 -> 154.7. Programs made in it: 0 in all four. The gap after it: 850 -> 283, 950 -> 383, 1,100 -> 367, 383 -> 433 ms. No program is made after the Title in any window (the mask's, at the HUD's first picture, is gone too). A WALK of every moment of every screen in capture mode (wide 278 moments, upright phone 279): no program made after boot. WHAT IT ADDS to the Title: in the turn after the Title's first drawn picture, 63.8 ms wide, 71.1 iPad, 68.7 upright, 62.1 sideways (colour matrix, blur twice, mask, shape). What is left of the long picture: other script 80 to 140 ms, sending 18 to 46 ms, words 15 to 26 ms. NOT CURED: a lost GL context makes each program again at its first use.
+
+THE RING'S SHEET (main aad6367d, join f25574aa + 10da2adb; six controls in four windows, the stills proved to differ by the script): all 24 rings present; the ring's box is the control grown by 7 units (offset 3, gold 3, dark 1; radius 5). Where it laps: Land-not-loaded BACK to the panel's inner gold line 15 units wide, 7.0 to 7.5 iPad, 6.0 to 6.33 phones; Level up, upright, 6.0 to 6.33 at the sides and the next card's tags 2 units under; a settings row, upright, 1.3 units; a loadout slot 1 unit from RIDE OUT on the iPad and sideways. Ruled 11:12 PM MT: fault 4 (the octagon) to build; faults 1, 2, 3, 5 rows for Phase 3.
+
+THE STALL MEASURE of 11:28 PM MT stands as mailed; live, wide 1920x1080: two stall Pauses before the first hand (gaps 516.6 and 566.7 ms with 3 to 5 ms of script); a made stall of 700 ms at the hand opens Pause OVER the hand, the clock stands, Escape returns to the hand.
+
+NOT DONE: the row's word of its window (red written, the build drafted, unmeasured, not in this sha); the octagon ring (drafted, unmeasured, not in this sha); O1338; the stall measure on main f66c178e; after a lost GL context neither sheets, kit pictures nor programs are sent or made again; the app does not say `round`.
+
+## O1097: WHERE THE PAGE ENDS A LINE IN A NAME, MEASURED (Dec 4, 2026; written Fri Dec  4 22:45:59 MST 2026 by the machine's clock)
+
+The lead's ruling (9:10 PM MT, by the mapper's OWED 110): "a name may break over two lines at a word's end at
+the larger text size; never inside a word, never three lines. CLOSED IF the page does so."
+On this branch's head (main aad6367d in it). No source moved: one new tool, `tests/ui/breaks/name-lines.py`,
+which reads what `node tests/ui/breaks/page-lines.mjs` writes (every carried layout composed in a browser as the
+app composes it; for each word drawn, the lines the canvas makes with the painter's own style in its own room).
+
+MEASURED, 10:42:29 to 10:43:39 PM MT the page's lines (3,363 files, 59,795 words drawn), then the count:
+
+| Text size | files | words drawn | on two lines or more | a line's end inside a word | a name over a third line | a line's end after a hyphen | a name on two lines at a word's end |
+|---|---|---|---|---|---|---|---|
+| 100% | 1,117 | 20,916 | 1,113 | 0 | 0 | 3 | 163 words, 49 names |
+| 125% | 1,123 | 19,924 | 1,316 | 0 | 0 | 2 | 172 words, 41 names |
+| 150% | 1,123 | 18,955 | 1,431 | 0 | 0 | 2 | 141 words, 29 names |
+
+Names: 414 (406 of src/data: the catalogue's shown and evolved names, the relics, the lands; 8 more by an
+element's `name_id`), 383 of two words or more.
+
+- NO line ends inside a word and NO name stands over a third line, at any Text size, in any window.
+- SEVEN line ends fall AFTER A HYPHEN of a joined word, three strings:
+  "Fox Plunder- / Rider got away." (boss_bar bar_runner_got_away, upright phone, 125% and 150%);
+  "Dread Siege- / Breaker Ogre" (land_view level_locked, computer 150% and iPad 125%);
+  "Many- / coloured dye" (codex_achievements list_save_a, list_save_b, one_done, computer, 100%).
+  Each is told by the breaker as the record's tool tells it (a browser ends a line after a hyphen; the record
+  keeps a hyphened word of a name whole only where that costs no line and no overflow). MEASURED by the breaker's
+  own measure: in all seven, EVERY break at a blank alone leaves a line wider than the room ("Fox Plunder-Rider"
+  174.2 in 154; "Siege-Breaker Ogre" 410.4 in 408 and "Dread Siege-Breaker" 437.1; "Many-coloured" alone 187.9
+  in 166). So the other ways are a third line, a line over its room, or the word drawn smaller.
+- MY READING, the lead's to judge: a line's end after the hyphen of a joined word is at a word's end, not inside
+  a word. If it is ruled a fault, the cure is the painter's fit (the word drawn smaller in its room), not a
+  third line.
+- NOT MEASURED: the real phone and tablet (the count is the canvas of this machine's Chromium with the kit's
+  face); a name that reaches the page by the state alone and stands in no carried layout.
+
+## THE FOCUS RING'S DARK LINE AND THE RIDE'S KIT PICTURES ON THE CARD, b93abee0ec8e2eea24156c378eaf96a8cab7931f (Dec 4, 2026; written Fri Dec  4 22:40:44 MST 2026 by the machine's clock)
+
+Branch `agent/screens-3-ring`, on `agent/screens-3-card` 915ee0f0 (cure (b), taken). Holds main aad6367d by a
+merge (e72159e3 by b86985b6, then aad6367d by b93abee0: kit/ and work/lead/ notes alone, no source, so the whole
+run on 92465666e stands for b93abee0). MANIFEST unmoved. It missed T44's cut (said at 9:39 PM MT); it rides T45.
+
+### 1. The focus ring (the lead's row of 7:40 PM MT; ruled 9:32 PM MT: my pick stands)
+
+- RED 96a68970a: `ringLines` named in src/ui/paint.ts, nothing built; tests/ui/paint-ring.test.ts 6 of 9 red.
+- BUILT cfe6c8868: `ringLines(focus, width)` gives the two lines the painter strokes, the dark first and the gold
+  over it, in one drawing: the gold from the control's edge outward by the width given (the app's
+  src/app/focus-ring.ts gives rectangle and width in the window's units); the dark, the style's `dark`, of
+  width x dark_w / gold_w, round the gold's OUTER edge. No number typed: every one is read from
+  styles.focus_ring by name. The kit's own drawing is the word (research/round7/compose/compose.py l.1399 to 1408).
+- THE CORNER, red first a94ff0620 (1 of 10 red), built 87783e3ae: the gold's outer edge is round by the style's
+  radius + offset + gold_w, as the kit draws it (before: twice the width). One line of code, as the lead allowed.
+- THE SHEET (mailed 9:31 PM MT, not committed, 1.87 MB): 16 pairs before and after at 100 percent, Title, Settings,
+  Abandon and the Codex in the four windows, on the app's head 82a34625 as scratch; each pair PROVED different by
+  script, 729 to 7,834 pixels, all inside the ring's box. It was made BEFORE the corner's commit: the corner on
+  the sheet is the old one. NOT MEASURED after the corner on the page.
+
+### 2. The ride's kit pictures are sent to the card at the telling (the lead's ruling of 9:22 PM MT)
+
+- RED 5377ccbe1: `Kit.card?(send)` named in the kit's contract, nothing built; tests/ui/paint-sent.test.ts 10 of
+  17 red, and one expect of my own tests/ui/paint-card.test.ts turned and red (a picture of a ride's list is the
+  ride's: its copy on the card is NOT freed).
+- BUILT 92465666e (src/ui/paint.ts `kitOf`): at the telling of a ride, every picture the ride can show, the rows of
+  a ride and the single pictures of its list, is held on the card (the library's own let-go of it is switched off
+  for the ride and given back as it was at the next word) and sent through the page's call; a call given after
+  the telling is sent at once; a picture that cannot be sent goes up at its first drawing, as before. What a going
+  ride never draws is still freed from the card. A second test of my own turned in the same commit:
+  tests/ui/paint-late.test.ts "the card's copy freed at the telling is no fetch" now tells a ride with no list
+  (with a list nothing of it is freed any more).
+- THE LENT LINE of src/app/game.ts: line 704 on this head, in commit 92465666e, straight under my line of cure (b):
+  `kit.card?.((picture) => { stage?.renderer.texture.initSource(picture.source); });`
+- NOT in it: main's app tells a ride with NO list (the app builder's ride list is not on main), so on this head
+  alone only the rows of a ride are held and sent; the single pictures are freed as before.
+
+MEASURED on the page (my machine, niced, one at a time; the built page of a SCRATCH JOIN, not committed: this
+branch + the app builder's `agent/screens-ride-list` 82a34625, which tells the list; one conflict, the imports
+of src/app/world.ts, both kept; tsc 0). Stored ride la1-1-all-seed-0, its first 3,600 steps, a picture every 30
+steps, in capture mode on software GL: a frame here is the whole of `game.draw()`, not a player's frame.
+BEFORE is the same join with paint.ts of 5377ccbe1 and without the lent line.
+
+| the first Level up, step 420 | BEFORE wide | AFTER wide | BEFORE iPad | AFTER iPad |
+|---|---|---|---|---|
+| the frame | 560.3 ms | 564.2 ms | 911.6 ms | 856.4 ms |
+| sending pictures to the card inside it | 51.8 ms | 18.5 ms | 58.9 ms | 26.8 ms |
+| pictures of 1024 px or more on a side sent in it | 7 | 0 | 8 | 1 (1024 x 128, 0.9 ms) |
+| a HUD frame, the middle one of the run | 245.1 ms | 249.7 ms | 375.0 ms | 368.0 ms |
+| the wait for the land | 482.2 ms | 627.0 ms | 508.9 ms | 579.0 ms |
+| pictures of 200 px or more on both sides sent in that wait | 0 | 70 | 0 | 70 |
+| picture memory at the ride's first picture | 140.5 MB | 235.4 MB | 140.7 MB | 235.5 MB |
+| the peak of picture memory in the 3,600 steps | 176.3 MB | 240.7 MB | 183.9 MB | 248.6 MB |
+
+Run at: AFTER wide 9:40:16 to 9:40:57 PM, iPad to 9:41:54 PM; BEFORE wide 9:44:33 to 9:45:13 PM, iPad to 9:46:10
+PM MT. Two BEFORE runs made on a build that had failed (9:42 to 9:44 PM) were thrown away.
+
+What the table says, plainly:
+- The big kit pictures (1536 x 1024, 1439 x 917, 1530 x 969, 1390 x 240 and more) no longer go to the card in the
+  Level up frame: they go in the wait for the land. What is still sent in that frame is small (512 px and under,
+  the words' own canvases by their sizes: READ from the sizes, not proved).
+- THE FRAME ITSELF IS NOT SHORTER IN WIDE (560.3 to 564.2 ms) and 55 ms shorter on the iPad, one run each: the
+  sending was 52 to 59 ms of a frame that is 315 ms (wide) and 490 to 540 ms (iPad) longer than a HUD frame. What
+  the rest of it is spent on is UNKNOWN: NOT MEASURED. I do not call the Level up frame cured.
+- THE COST: about 95 MB more picture memory from the ride's first picture, and it no longer falls in the ride
+  (before, the library let go of what was undrawn for 60 s). The wait for the land is 70 to 145 ms longer.
+- The two long frames named before (1,211 ms at the HUD, step 3240, wide; 1,379 ms at Level up, iPad) were NOT
+  SEEN in these four runs (the longest HUD frame 304 to 511 ms; Level up as in the table), on other data (t43's
+  rides and packs made anew). NOT PROVED GONE.
+
+THE LAND'S PEAK AFTER, against 290 MB: `tests/doorways/picture-memory-check.mjs` on the same join, 9:47:16 to
+9:57:47 PM MT: PASS, every line. The peak wide 247.6, iPad 247.8, upright phone 247.7, sideways phone 247.7 MB;
+the most the page ever held 248.5, 253.9, 250.9, 250.7 MB, against the ledger's 290.1 MB (279.6 MB of textures).
+A ride held 90 s, drawn and not stepped: the held bytes never fell (247.6 to 247.8 MB), as built. For compare,
+the same check before this piece (8:28 PM MT, on f73df0e5 + cure (b), other data): 247.8, 238.0, 223.5, 223.4 MB.
+
+SEEN BESIDE IT, not mine: on this main the world's door names no `sheets` (src/world/index.ts has no such word;
+the sheets builder's lay is not on main), so cure (b) sends nothing, and the land's three sheets (4096 x 4060,
+4096 x 2980, 4096 x 1260) and the 1094 x 1094 go to the card inside the ride's FIRST picture: 190 to 233 ms of
+sending at step 0, before and after alike, wide and iPad.
+
+### 3. MEASURED, the whole
+
+- THE WHOLE `npm test` on 92465666e, ALONE (nothing beside it but the waits on its own end; three mails came and
+  were not worked), 9:58:07 to 10:38:38 PM MT: plan-values and tsc passed; 1,130 files, 1 failed, 1,129 passed;
+  tests 12 failed, 17,722 passed, 6 expected fail, 77 skipped, 15 todo. The one red file is
+  tests/ui/ride-list.test.ts, 12 of 15 (red by its order until the app tells the list; its three "is of this
+  tree's data and is played whole" are green since t43). Nothing else red.
+- On b93abee0 (the merge of main aad6367d, no source): tsc 0; build 0, 3,657 files, 119,267,457 B; hostcheck PASS;
+  tests/ui/paint-sent 17, paint-ring 10, paint-card 9, paint-late 16 green.
+- Before the whole run, on 92465666e: tests/ui of the painter and all of tests/app, 61 files, 791 passed.
+- Free space on my disk at the hand-in: 2.0 GB of 25 GB. No new clone, worktree or node_modules was made.
+
+PICKS: 0.
+
+NOT DONE:
+- After a lost GL context neither the sheets nor the kit's pictures are sent again.
+- The ring of a round control (the kit's 50 percent) is not round in the painter; the painter's key does not
+  redraw when the ring alone changes.
+- The phones: the Level up frame and the sending UNKNOWN (NOT MEASURED; the picture-memory check alone ran there).
+- The sheet of the ring after the corner; the measure of point 6 (waits on a sha of the app that tells the list).
+- The 95 MB: a narrower holding (say, only what a going ride shows without a pause) is NOT built; the lead's word
+  if 250 MB of 290 is too near.
+
+## CURE (B) OF THE 2048 PX PACKS: each sheet of a land on the card before its first step, 038090687941ba723ab4de6e671ad3553b458b78 (Dec 4, 2026; written Fri Dec  4 21:21:55 MST 2026 by the machine's clock)
+
+Asked by the sheets builder, 7:34 PM MT; ruled by the lead, 7:36 PM MT, on a loan no wider than: in
+src/app/world.ts the optional word `sheets?` on WorldDoor and the sending inside WorldBoot.begin; in
+src/app/game.ts the one new line after the stage is made; one new test file tests/app/world-card.test.ts.
+Branch `agent/screens-3-card`: 792e69ab (the late asks) + the cut of t43 (af162fd8, then 2e2aa8ec, by merges).
+It rides t44 as one piece with the sheets builder's 2048 lay. MANIFEST unmoved.
+
+- RED 545743b12: `WorldDoor.sheets?(level)`, the type `ToCard` and an empty `WorldBoot.card` named, nothing built;
+  tests/app/world-card.test.ts 7 of 12 red.
+- BUILT 83fb512e: `WorldBoot.card(send)` keeps the renderer's call (and sends at once where a land has answered
+  already); `begin` sends every sheet the door names for the level when the door has answered and before its own
+  promise settles, so the page's wait for the land holds the sending; a sheet that cannot be sent goes to the
+  card at its first drawing, as before; a door without `sheets` and a page without the call work as today. In
+  game.ts one line: `world.card((sheet) => { stage?.renderer.texture.initSource(sheet.source); })`.
+- 038090687 is 83fb512e and the cut's newest head (addendum 029, two files of kit/addenda): no code after 83fb512e.
+
+MEASURED (my machine, niced; tsc 0):
+- tests/app/world-card.test.ts 12 of 12 on 83fb512e; tests/app/world-ask 6 and world-boot 12 green beside it.
+- THE WHOLE `npm test` on 038090687, alone but for clock reads and one read of its own log, 8:40:38 to 9:20:49 PM
+  MT: plan-values and tsc passed; 1,126 files, 4 failed, 1,122 passed; tests 20 failed, 17,680 passed, 6 expected
+  fail, 78 skipped, 15 todo. The four red files are of the cut, none of this piece: tests/ui/ride-list.test.ts 15
+  (red by its order until the app tells the list, and on the bare cut for the stored rides' data set too),
+  tests/ui/words-made.test.ts 3, tests/world/sheets/held.test.ts 1, tests/world/sheets/passed.test.ts 1 (the three
+  on the lead's list of 7:34 PM MT). Nothing else red. The run crossed the minute the shared disk stood at 0 B
+  (8:42 to 8:43:40 PM MT, the lead's mail): no line of its log names the disk, and it ended on those reds alone.
+- Build 0, 9:21 PM MT: 3,655 files, 114,098,486 B; hostcheck PASS.
+
+MEASURED ON THE TWO HEADS JOINED, as scratch and never committed (a merge of agent/world-sheets-8 into a head of
+the cut conflicts in public/assets/la1, public/assets/common and pipeline/PICTURE-MEMORY.tsv, which are the
+sheets builder's to remake): the sheets builder's f73df0e5 with this piece's two files of src/app laid on it by
+hand, tsc 0, dist built from it, the tree put back after.
+- tests/doorways/picture-memory-check.mjs, 8:28:29 to 8:32:52 PM MT: PASS, every line. The played peak with the
+  menus shown and the land then loaded: wide 247.8 MB, iPad 238.0, upright phone 223.5, sideways phone 223.4 (the
+  sheets builder's four numbers to the tenth), under the line of 300 and the iPad's tripwire of 290.
+- The check names no step and no frame, so a scratch probe beside it does (the built page, the stored ride
+  la1-1-all-seed-0 whole, 39,096 steps to Victory, a picture every 30 steps, 1,305 pictures; every texImage2D,
+  texSubImage2D, bufferData and bufferSubData of WebGL 2 timed):
+  - WIDE, 8:33:14 to 8:39:44 PM MT: nine pictures of 1,024 px or more on both sides went to the card in the wait
+    for the land (518.4 ms from the ride's asking to the land's answer): 2048x1780 18.8 ms, 2048x2024 30.1,
+    2048x2048 30.3, 2048x2040 12.3, 2048x2028 31.0, 2048x2024 26.5, 2048x2016 25.0, 2048x1832 22.2, 1094x1094
+    12.6. In the first picture: none. After it: no sheet of the land at any step. Longest frame 1,211.3 ms at
+    step 3240 on the HUD (2 buffer calls, 0.1 ms; uploads 0.1 ms); mean frame 270.3 ms; peak 189.5 MB.
+  - IPAD, 8:17:33 to 8:27:04 PM MT: the same nine at step 0 and none after. That run counted the wait for the
+    land into its first picture (the probe's flaw, cured before the wide run); a short second run on the iPad,
+    8:27:56 PM MT, split them: nine in the wait (504 ms), none in the first picture (845 ms), none in the second.
+    Longest frame 1,378.7 ms at step 420 on Level up (4 buffer calls, 0 ms; uploads 56.5 ms); mean 408.8 ms; peak
+    194.5 MB.
+  - THE STALL the sheets builder measured (two calls of bufferSubData holding 43.6 s at one step): NOT SEEN. The
+    longest single buffer call of either ride is 0.2 ms. What this does not prove: a picture was drawn every 30
+    steps, not every step, and two windows of four were ridden; its cause stays UNKNOWN.
+- A FINDING, not a sheet of the land and not cured here: at the first Level up (step 420) pictures of the kit go
+  to the card in the frame that first draws them (wide: 1536x1024 12.7 ms, 1439x917 8.6, 1530x969 6.8 and four
+  smaller; iPad 56.5 ms of uploads in all). They are held by the loader and not fetched (no late ask), but the
+  library lays a held picture on the card at its first drawing. The same call cures it: the kit's held pictures
+  of a ride sent through `card` at the telling. It needs a word of the kit or of the app; asked of the lead.
+
+NOT DONE: after a lost drawing context the sheets are not sent again (the library lays each at its next drawing);
+the wrapper of R119 in world.ts (the app builder's) gives a door without `missing` no `sheets` (the real door
+has both); the phones' numbers are of this machine's windows, a phone itself UNKNOWN.
+
 ## THE LOADER'S COUNT OF LATE ASKS: Kit.late, 5968fed87dab53e85621b713d47188d639f239db (Dec 4, 2026; written Fri Dec  4 19:26:00 MST 2026 by the machine's clock)
 
 Ruled by the lead, 6:32 PM MT: "a number in your loader of the single pictures FETCHED between a ride's telling and

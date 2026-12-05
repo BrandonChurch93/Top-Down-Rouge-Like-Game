@@ -76,3 +76,22 @@ describe('an enemy\'s mirror', () => {
     expect(settingNumber(hold)).toBeGreaterThan(0);
   }, READS_MADE_DATA_MS);
 });
+
+describe('the names of the pictures of an enemy that no table of settings holds', () => {
+  // game-plan/ENEMIES-behaviours.md: the death set (the row Steel), the Crow Sweep's Strike, the animation
+  // set and the rule of a level's first tougher form. Each is the plan's own name, in code marks on its line.
+  const names = ['steel_blood_fade_s', 'crow_sweep_pose_rate_per_s', 'enemy_facing_tilt_deg', 'enemy_squash_height_share', 'tier_first_beat_s'] as SettingName[];
+  it('stand in the data under the plan\'s own names, each on the line that bears it', () => {
+    for (const name of names) {
+      holdsPlansName(name);
+      expect(settingNumber(name), name).toBeGreaterThan(0);
+    }
+  }, READS_MADE_DATA_MS);
+
+  it('says a time in seconds and a share in the hundredths the plan writes it in', () => {
+    for (const name of names.filter((n) => n.endsWith('_s') && !n.endsWith('_per_s'))) expect(settings[name].unitInValue, name).toBe('s');
+    // the plan writes the squash as "8% height": the number stands as the plan writes it, with its sign
+    const squash = names.find((n) => n.endsWith('_share'))!;
+    expect(prov[squash]!.words).toContain(`${settingNumber(squash)}${settings[squash].unitInValue}`);
+  }, READS_MADE_DATA_MS);
+});

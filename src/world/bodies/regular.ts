@@ -10,7 +10,7 @@ import type { BodyClips, Moment } from './clip';
 import { clipsOf, frameOf, poseAt } from './clip';
 import { mixRgb } from './colour';
 import { FLASH, flashFrom } from './flash';
-import { glassStands, iceVeil, layIce, noteBody } from './ice';
+import { glassStands, iceOverMark, iceVeil, layIce, noteBody } from './ice';
 import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
@@ -296,7 +296,9 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     noteBody(sink, item.id, bx, by, bw, bh, alpha, stunned, lines !== null || glassStands(frames));
     if (stunned) {
       if (within) {
-        const veil = iceVeil();
+        // the wash: at half in the painted ice (ice.ts, GLASS.wash, the lay BOTH), the code ice's veil round a rimmed body in the code ice
+        // over a danger mark, where the cluster gives way, at the whole strength (GLASS.washOnMark): the one answer a body a tick
+        const veil = iceVeil(frames, glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id));
         lay('flash-', item.x, item.y, veil.rgb, veil.alpha * alpha);
         layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back);
       } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);
