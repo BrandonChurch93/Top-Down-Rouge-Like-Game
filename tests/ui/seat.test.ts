@@ -369,6 +369,56 @@ describe('the seat: what the painter draws', () => {
     }
   });
 
+  // THE LINE UNDER THE WORD (UI5-1's RESUME: the socket and the rule stand left of both lines of the plate).
+  const UNDER = 'made under';
+  const lower = (rect: Rect, more: Partial<Item & { kind: 'text' }> = {}): Item => ({ ...(word(null, { rect, ...more }) as Item & { kind: 'text' }), text: UNDER });
+  const upper: Rect = { ...BOX, height: BOX.height / 2 };
+  const below: Rect = { ...BOX, y: BOX.y + BOX.height / 2, height: BOX.height / 2 };
+
+  it('a word with no icon on a seated plate (the line under the word) is fitted in the room after the rule and stays where its own room lays it while clear of the rule', () => {
+    const painter = shown(MADE, [plate(), word(beside(), { rect: upper }), lower(below)]);
+    const { from } = seated();
+    expect(labels(painter)).toEqual([PLATE, SEAT, ICON, RULE, TEXT, UNDER]);
+    expect(rooms).toEqual([{ ...upper, x: from, width: right(upper) - from }, { ...below, x: from, width: right(below) - from }]);
+    const text = kids(painter).find((kid) => kid.label === UNDER)!;
+    expect(text.x).toBe(Math.round(below.x + (below.width - SIZE.width) / 2));
+    expect(text.y).toBe(Math.round(below.y + (below.height - SIZE.height) / 2));
+    painter.destroy();
+  });
+
+  it('the line under the word that would stand on the socket or the rule lies after the rule, by every align, wherever it stands in the list', () => {
+    const narrow: Rect = { ...BOX, width: 240 };
+    const top: Rect = { ...narrow, height: narrow.height / 2 };
+    const low: Rect = { ...narrow, y: narrow.y + narrow.height / 2, height: narrow.height / 2 };
+    for (const align of ['left', 'center', 'right'] as const) for (const first of [true, false]) {
+      const pair = [word(beside(), { rect: top }), lower(low, { align })];
+      const painter = shown(MADE, [plate(PLATE, narrow), ...(first ? pair : pair.reverse())]);
+      const { from, rule } = seated(narrow);
+      const text = kids(painter).find((kid) => kid.label === UNDER)!;
+      expect(text.x, `${align} ${first}`).toBe(Math.round(wordFrom(low, from, SIZE.width, align)));
+      expect(text.x).toBeGreaterThan(right(rule));
+      expect(text.x + SIZE.width).toBeLessThanOrEqual(right(narrow));
+      painter.destroy();
+    }
+  });
+
+  it('(v) the line under a word that is not seated (no seat in the register, the picture not loaded, a seat the layout lays, an icon on the right) is laid as today', () => {
+    const laidBy: Item = { kind: 'rect', rect: seated().seat, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: 1, piece: piece(SEAT) };
+    const cases: [KitRegister, Item[], readonly string[]][] = [
+      [NO_SEAT, [plate(), word(beside(), { rect: upper }), lower(below)], []],
+      [MADE, [plate(), word(beside(), { rect: upper }), lower(below)], [addressOf(SEAT_FILE)]],
+      [MADE, [plate(), laidBy, word(beside(), { rect: upper }), lower(below)], []],
+      [MADE, [plate(), word(beside(ICON, 'right'), { rect: upper }), lower(below)], []],
+      [MADE, [plate(), lower(below)], []],
+    ];
+    for (const [register, items, missing] of cases) {
+      const painter = shown(register, items, missing);
+      expect(labels(painter)).not.toContain(RULE);
+      expect(rooms[rooms.length - 1]).toEqual(below);
+      painter.destroy();
+    }
+  });
+
   it('a word with no icon on a plate of the seat\'s has no socket and no rule', () => {
     const painter = shown(MADE, [plate(), word(null)]);
     expect(labels(painter)).toEqual([PLATE, TEXT]);
