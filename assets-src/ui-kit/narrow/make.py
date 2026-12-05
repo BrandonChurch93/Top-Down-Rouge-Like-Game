@@ -93,7 +93,12 @@ def ends_of(name, row):
     raise SystemExit(f'{name}: over the side, and neither a plate with two ends nor a frame: not narrowed by this script')
 
 
-def make():
+def make(encoded=True):
+    """The narrowed pictures and their index. `encoded` False (a check) makes the pixels and not the files' bytes:
+    a check holds the files on disk to the pixels made now, never to bytes an encoder gives (they may differ from
+    one build of the encoder to another), so the lossless encode at its slowest setting, which was nearly the whole
+    of a check's time (MEASURED Dec 5, 2026, alone: 52,629 ms and 51,950 ms a check with it, against the 60,000 ms
+    of the test that runs it; 61,509 ms in another agent's whole run), is not made there."""
     most = side()
     kit = json.load(open(os.path.join(SRC, 'kit.json'), encoding='utf8'))['rows']
     wells_path = os.path.join(SRC, WELLS)
@@ -130,15 +135,16 @@ def make():
         out.paste(rgba.crop((w - right, 0, w, h)), (most - right, 0))
         ext = os.path.splitext(original)[1].lower()
         file = f'{FOLDER}/{os.path.basename(original)}'
-        data = encode(out, ext)
-        # What is written is what was made: the file read back is the picture, pixel for pixel.
-        if not np.array_equal(pixels(data), np.asarray(out)):
+        data = encode(out, ext) if encoded else None
+        # What is written is what was made: the file read back is the picture, pixel for pixel. (A check reads the
+        # file on disk back against these pixels instead: main below.)
+        if encoded and not np.array_equal(pixels(data), np.asarray(out)):
             raise SystemExit(f'{file}: the file read back is not the picture made')
         a, b = np.asarray(rgba), np.asarray(out)
         if not (np.array_equal(a[:, :left], b[:, :left]) and np.array_equal(a[:, w - right:], b[:, most - right:])):
             raise SystemExit(f'{file}: an end is not the original\'s pixel for pixel')
         files[file] = (data, np.asarray(out))
-        row = {'file': file, 'sha256': sha256(data), 'size': [most, h], 'of': original, 'of_sha256': sha256(raw), 'from': [w, h], 'by': by,
+        row = {'file': file, 'sha256': sha256(data) if encoded else None, 'size': [most, h], 'of': original, 'of_sha256': sha256(raw), 'from': [w, h], 'by': by,
                'ends': [left, right], 'run': [run, run - by], 'rows': names}
         masks = {}
         for name in names:
@@ -156,9 +162,9 @@ def make():
                 raise SystemExit(f'{name}: the run of {well["file"]} is not one column all along: it cannot be cut')
             cut = Image.fromarray(np.concatenate([m[:, :w - right - by], m[:, w - right:]], axis=1), 'RGBA')
             mfile = f'{FOLDER}/{os.path.basename(well["file"])}'
-            mdata = encode(cut, '.png')
+            mdata = encode(cut, '.png') if encoded else None
             files[mfile] = (mdata, np.asarray(cut))
-            masks[name] = {'file': mfile, 'sha256': sha256(mdata), 'of': well['file'], 'of_sha256': well['sha256']}
+            masks[name] = {'file': mfile, 'sha256': sha256(mdata) if encoded else None, 'of': well['file'], 'of_sha256': well['sha256']}
         if masks:
             row['masks'] = masks
         rows[original] = row
@@ -167,7 +173,7 @@ def make():
 
 def main(argv):
     check = '--check' in argv
-    index, files = make()
+    index, files = make(encoded=not check)
     index_path = os.path.join(HERE, INDEX)
     if check:
         faults = []
