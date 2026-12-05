@@ -244,6 +244,15 @@ def main():
                      + ". The dark edge takes its own width from each side of a blade: derive.py lays it "
                      + f"{json.load(open(os.path.join(ROOT, 'src/world/bodies/plan-lines.json')))['values']['edge_dark_inside_L']['value'] * per_wide:.1f} px inside the paint in this window.")
     lines += [cl['how'], "THE SIZE, MEASURED: each drawn body read back from its 100 percent cell is as wide and as tall as the part's key says within 2 px. No two keys are one picture; no two cells of a strip are equal."]
+    # THE RULER'S FIGURES of this sheet's keys (ruler.json, written by ruler.py from the keys that lie in keys/ now, or it stops)
+    RU = load('ruler', os.path.join(HERE, 'ruler.py'))
+    rj = json.load(open(os.path.join(HERE, 'ruler.json')))
+    if RU.keys_sha(rj['keys']) != rj.get('ofKeys'): LS.stop('NOT PROVEN: ruler.json was not written from the keys that lie in keys/ now; run ruler.py')
+    ruled = [(c['say'].split(':')[0], rj['keys'].get(c.get('rider', c.get('key')))) for c in cells if not c.get('rider', c.get('key')).startswith('beside-')]
+    lines.append(f"HIS SIZE KEY BY KEY, MEASURED by the ruler (ruler.py: the hamper's wooden face in the first riding key, {rj['breadthPx']} px broad on the part's canvas, laid over each key at every size; "
+                 "the breadth is that times the size that agrees best). THE RULER IS COARSE: the tool draws the hamper afresh in every key, so a size has a play of several percent, and it rules only where its play is narrower than twice the 3 percent. "
+                 + '; '.join(f"{say}: " + (f"{k['breadthPx']:g} px, {k['verdict']}" if 'breadthPx' in k else k['verdict']) + (f", RESCALED AT THE CUT by {k['rescaledAtTheCut']:g}" if 'rescaledAtTheCut' in k else '') for say, k in ruled if k)
+                 + ". A key is rescaled only where two measures call it off on the same side (keys.json, `rescale`); the ruler's own sheet shows every key with the cut laid on it.")
     lines += auto + [tree, LS.STATUS]
     title = LS.wrap(probe, cl['title'], f_t, W - 2 * M)
     w_says = [l for l in LS.wrap(probe, 'WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md). ' + cl['says'], f_b, W - 2 * M)]

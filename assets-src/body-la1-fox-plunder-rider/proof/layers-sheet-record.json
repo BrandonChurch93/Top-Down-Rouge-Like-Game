@@ -248,59 +248,59 @@
   "rider-knife-tell-3": {
    "move-1": {
     "riderEdgeOverBoarPx": 0,
-    "pieces": 2,
-    "sharedPaintPx": 21160,
+    "pieces": 1,
+    "sharedPaintPx": 21849,
     "groundShutInBetweenPx": 0,
     "itsLargestPiecePx": 0
    },
    "move-2": {
     "riderEdgeOverBoarPx": 0,
-    "pieces": 2,
-    "sharedPaintPx": 20354,
-    "groundShutInBetweenPx": 0,
-    "itsLargestPiecePx": 0
+    "pieces": 1,
+    "sharedPaintPx": 21035,
+    "groundShutInBetweenPx": 3,
+    "itsLargestPiecePx": 2
    },
    "move-3": {
     "riderEdgeOverBoarPx": 0,
-    "pieces": 2,
-    "sharedPaintPx": 18047,
-    "groundShutInBetweenPx": 45,
-    "itsLargestPiecePx": 45
+    "pieces": 1,
+    "sharedPaintPx": 18820,
+    "groundShutInBetweenPx": 136,
+    "itsLargestPiecePx": 134
    },
    "move-4": {
     "riderEdgeOverBoarPx": 0,
-    "pieces": 2,
-    "sharedPaintPx": 19592,
-    "groundShutInBetweenPx": 0,
-    "itsLargestPiecePx": 0
+    "pieces": 1,
+    "sharedPaintPx": 20315,
+    "groundShutInBetweenPx": 47,
+    "itsLargestPiecePx": 47
    },
    "move-5": {
     "riderEdgeOverBoarPx": 0,
-    "pieces": 2,
-    "sharedPaintPx": 20727,
+    "pieces": 1,
+    "sharedPaintPx": 21397,
     "groundShutInBetweenPx": 0,
     "itsLargestPiecePx": 0
    },
    "move-6": {
     "riderEdgeOverBoarPx": 0,
-    "pieces": 2,
-    "sharedPaintPx": 24848,
-    "groundShutInBetweenPx": 0,
-    "itsLargestPiecePx": 0
+    "pieces": 1,
+    "sharedPaintPx": 25489,
+    "groundShutInBetweenPx": 4,
+    "itsLargestPiecePx": 3
    },
    "move-7": {
     "riderEdgeOverBoarPx": 0,
-    "pieces": 2,
-    "sharedPaintPx": 25130,
+    "pieces": 1,
+    "sharedPaintPx": 25771,
     "groundShutInBetweenPx": 0,
     "itsLargestPiecePx": 0
    },
    "move-8": {
     "riderEdgeOverBoarPx": 0,
-    "pieces": 2,
-    "sharedPaintPx": 24178,
-    "groundShutInBetweenPx": 0,
-    "itsLargestPiecePx": 0
+    "pieces": 1,
+    "sharedPaintPx": 24803,
+    "groundShutInBetweenPx": 2,
+    "itsLargestPiecePx": 1
    }
   }
  },
@@ -455,7 +455,7 @@
      "inKeyPx": [
       21.0,
       26.0,
-      21.0
+      20.5
      ]
     }
    ],
@@ -480,27 +480,27 @@
  "sheets": [
   {
    "file": "Dusk Knight - The Fox Plunder-Rider, eight boar keys under the riding clip tick by tick in the game's own motion on land 1's floor, wide window at 100 percent on main 739c642a - 2072x2216.jpg",
-   "bytes": 1955504
+   "bytes": 1956584
   },
   {
    "file": "Dusk Knight - The Fox Plunder-Rider, eight boar keys under the riding clip tick by tick in the game's own motion on land 1's floor, upright phone at 100 percent on main 739c642a - 2472x2396.jpg",
-   "bytes": 2338778
+   "bytes": 2339328
   },
   {
    "file": "Dusk Knight - The Fox Plunder-Rider, the seam over the four in-between boar keys, two rider keys at 300 percent of the wide window on land 1's floor on main 739c642a - 2576x1816.jpg",
-   "bytes": 1475124
+   "bytes": 1474172
   }
  ],
  "clips": [
   {
    "file": "out/work/bodies-q4/fox/Dusk Knight - The Fox Plunder-Rider at the run, eight boar keys under the riding clip, 3 s in the game's own motion on land 1's floor, wide window at 100 percent on main 739c642a - 1920x256.mp4",
-   "bytes": 623645,
+   "bytes": 625413,
    "frames": 180,
    "differentFrames": 180
   },
   {
    "file": "out/work/bodies-q4/fox/Dusk Knight - The Fox Plunder-Rider at the run, eight boar keys under the riding clip, 3 s in the game's own motion on land 1's floor, upright phone at 100 percent on main 739c642a - 1178x318.mp4",
-   "bytes": 647250,
+   "bytes": 639633,
    "frames": 180,
    "differentFrames": 180
   }

@@ -306,5 +306,30 @@
    "looseAtMostHow": "A key not named here may hold the run's three coins at most (over.coinsAtMost). The card asks a spray in these: headoff-3 `coins flying` (six asked), entry-1 `a spray of coins` (six asked), flinch-3 `a coin spurt` (five asked), death-2 `the fox tumbles off` (the fox and the chest are loose of the boar, five coins asked), death-3 `the chest bursts open` (ten coins asked, the two crowns, the goblet, the lid and the planks: sixteen pieces is the take's own count).",
    "inTheAirAs": "move-5"
   }
- }
+ },
+ "ruler": {
+  "key": "rider-ride-1",
+  "breadthPx": 123,
+  "breadthRead": "the hamper's wooden face in the first riding key, from its left edge to where the cloak covers it, marked by hand on the canvas at 300 percent (columns 425 to 548)",
+  "cuts": {
+   "face": [
+    428,
+    478,
+    546,
+    552
+   ],
+   "left": [
+    424,
+    470,
+    505,
+    556
+   ]
+  }
+ },
+ "rescale": {
+  "gore-tell-3": 0.928,
+  "rider-rest-2": 0.95,
+  "rider-knife-tell-1": 1.045
+ },
+ "rescaleSay": "THE RULER'S RESCALE (ruler.py; the lead's ruling of Dec 5, 2026, 5:45 AM MT: `a key more than 3 percent off the first riding key's is rescaled at the cut`). The ruler is coarse (ruler.py says how), so a key is rescaled only where TWO measures say it is off on the same side: gore-tell-3, a baked key: both cuts of the ruler (1.070 and 1.085 before the rescale), by one over their mean. rider-rest-2 and rider-knife-tell-1, rider's keys: the ruler's mean (1.062; 0.955) and the cut's own fit of the chest (keys/fit-<sheet>.json, `eachFactor`: the figure drawn at 1.043; 0.960 of its sheet's middle), by one over the mean of the two, to the half percent. A rider's key is rescaled about the middle of its lowest line, a baked key keeps its ground line and its middle column. Keys the ruler names and ONE measure alone calls off (rider-caltrop-recovery-2 and -3, rider-knife-tell-2, headoff-2) are NOT rescaled. The cut reads this; ruler.py --check stops if a key named here is still off."
 }

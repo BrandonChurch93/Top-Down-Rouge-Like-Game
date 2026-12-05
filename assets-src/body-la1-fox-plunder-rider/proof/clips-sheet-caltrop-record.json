@@ -5,7 +5,7 @@
   {
    "rider": "rider-caltrop-tell-1",
    "boar": "move-1",
-   "say": "Tell 1: reaches back to the sack"
+   "say": "Tell 1: twists back to the sack behind the seat"
   },
   {
    "rider": "rider-caltrop-tell-2",
@@ -41,27 +41,27 @@
  "seam": {
   "rider-caltrop-tell-1": {
    "riderEdgeOverBoarPx": 0,
-   "leastSharedPaintPx": 14706,
+   "leastSharedPaintPx": 19736,
    "loose": 1
   },
   "rider-caltrop-tell-2": {
    "riderEdgeOverBoarPx": 0,
-   "leastSharedPaintPx": 15484,
-   "loose": 0
+   "leastSharedPaintPx": 20738,
+   "loose": 1
   },
   "rider-caltrop-tell-3": {
    "riderEdgeOverBoarPx": 0,
-   "leastSharedPaintPx": 15763,
+   "leastSharedPaintPx": 18609,
    "loose": 1
   },
   "rider-caltrop-strike-1": {
    "riderEdgeOverBoarPx": 0,
-   "leastSharedPaintPx": 19341,
-   "loose": 4
+   "leastSharedPaintPx": 24793,
+   "loose": 8
   },
   "rider-caltrop-recovery-1": {
    "riderEdgeOverBoarPx": 0,
-   "leastSharedPaintPx": 17351,
+   "leastSharedPaintPx": 23546,
    "loose": 1
   },
   "rider-caltrop-recovery-2": {
@@ -114,7 +114,7 @@
    "drawn": [
     [
      141,
-     142
+     144
     ],
     [
      139,
@@ -122,7 +122,7 @@
     ],
     [
      145,
-     149
+     151
     ],
     [
      149,
@@ -178,15 +178,15 @@
    "drawn": [
     [
      170,
-     171
+     173
     ],
     [
      167,
-     170
+     171
     ],
     [
      175,
-     181
+     183
     ],
     [
      180,
@@ -208,8 +208,8 @@
   }
  },
  "sheet": {
-  "file": "Dusk Knight - The Fox Plunder-Rider, Caltrop Spill key by key, the rider's layer over the galloping boar on land 1's floor, wide and upright phone at 100 percent and wide at 300 on main 739c642a - 3962x1679.jpg",
-  "bytes": 1737939
+  "file": "Dusk Knight - The Fox Plunder-Rider, Caltrop Spill key by key, the rider's layer over the galloping boar on land 1's floor, wide and upright phone at 100 percent and wide at 300 on main 739c642a - 3962x1719.jpg",
+  "bytes": 1809162
  },
  "quality": 92
 }

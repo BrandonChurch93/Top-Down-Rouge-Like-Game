@@ -8,7 +8,7 @@
   },
   {
    "key": "open-2",
-   "say": "Opening pose, breath in: flanks out, the tail flicks"
+   "say": "Opening pose, breath in: flanks out (the tail does not flick)"
   },
   {
    "key": "flinch-1",
@@ -63,19 +63,19 @@
    "drawn": [
     [
      136,
-     142
+     140
     ],
     [
-     132,
-     142
+     135,
+     141
     ],
     [
      144,
-     143
+     142
     ],
     [
      133,
-     144
+     143
     ],
     [
      141,
@@ -119,15 +119,15 @@
    "drawn": [
     [
      164,
+     168
+    ],
+    [
+     163,
      170
     ],
     [
-     159,
-     171
-    ],
-    [
      174,
-     172
+     171
     ],
     [
      160,
@@ -135,14 +135,14 @@
     ],
     [
      169,
-     191
+     192
     ]
    ]
   }
  },
  "sheet": {
-  "file": "Dusk Knight - The Fox Plunder-Rider, the opening pose and the flinch, five baked keys on land 1's floor, wide and upright phone at 100 percent and wide at 300 on main 739c642a - 2846x1785.jpg",
-  "bytes": 1372345
+  "file": "Dusk Knight - The Fox Plunder-Rider, the opening pose and the flinch, five baked keys on land 1's floor, wide and upright phone at 100 percent and wide at 300 on main 739c642a - 2846x1825.jpg",
+  "bytes": 1426204
  },
  "quality": 92
 }

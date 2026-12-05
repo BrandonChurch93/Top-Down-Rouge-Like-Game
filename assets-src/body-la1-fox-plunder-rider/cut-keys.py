@@ -274,6 +274,12 @@ def baked(spec, index, write):
                               sheet's standing keys' lowest paint and the line under its yardstick.
     `write(name, picture, corner, sheet, box, factor, extra)` writes a key and its row of the index."""
     cv, bk, search = spec['canvas'], spec['layers']['baked'], spec['layers']['search']
+    rs = spec.get('rescale', {})
+    named = {n for sh in bk['sheets'] for n in sh['figures']} | {n for m in [spec['layers']['over']] + spec['layers']['over'].get('more', []) for n in m['figures'] if n.startswith('rider-')}
+    if set(rs) - named:
+        stop(f"keys.json `rescale` names {sorted(set(rs) - named)}: the cut rescales a rider's key or a baked key, no other")
+    if set(rs) & {n for sh in bk['sheets'] for n in sh.get('over', {})}:
+        stop('keys.json `rescale` names a key that is laid over another by a fit made at the sheet\'s factor')
     lo, hi, st = bk['factorOfPassedIn']
     sizes = [round(lo + i * st, 4) for i in range(int(round((hi - lo) / st)) + 1)]
     cache_path = os.path.join(HERE, 'keys', 'fit-baked.json')
@@ -312,7 +318,7 @@ def baked(spec, index, write):
             cache[sh['sheet']] = got
             json.dump(cache, open(cache_path, 'w'), indent=1)
         f = got['factor']
-        pics = {n: scaled(im, f) for n, (_, im, _) in zip(sh['figures'], figs)}
+        pics = {n: scaled(im, f * rs.get(n, 1)) for n, (_, im, _) in zip(sh['figures'], figs)}       # THE RULER'S RESCALE (keys.json, `rescale`; ruler.py): a key the ruler found more than 3 percent off the first riding key is cut at its sheet's factor times the factor named
         boxes = {n: box for n, (box, _, _) in zip(sh['figures'], figs)}
         air, over = sh.get('inTheAir', []), sh.get('over', {})
         standing = [n for n in sh['figures'][1:] if n not in air and n not in over and n != 'unused']
@@ -347,8 +353,8 @@ def baked(spec, index, write):
             low = oy + pics[n].height
             if low > cv['footY']:
                 oy -= low - cv['footY']                                   # never under the line
-            write(n, pics[n], (ox, oy), sh['sheet'], boxes[n], f,
-                  {'layer': 'whole', 'overLine': cv['footY'] - (oy + pics[n].height),
+            write(n, pics[n], (ox, oy), sh['sheet'], boxes[n], round(f * rs.get(n, 1), 4),
+                  {'layer': 'whole', 'overLine': cv['footY'] - (oy + pics[n].height), **({'rescaledByTheRuler': rs[n]} if n in rs else {}),
                    **({'laidOver': over[n]} if n in over else {}), **({'inTheAir': True} if n in air else {})})
         report[sh['sheet']] = {'factor': f, 'yardstickFactor': got['yardstickFactor'], 'yardstickCost': got['yardstickCost'],
                                'groundOfItsStandingKeys': round(ground, 1), 'groundUnderItsYardstick': round(y_low, 1),
@@ -432,6 +438,7 @@ def main():
 
     # OVER: the rider, where the approved body holds it over the boar, the boar's trunk at the middle of its bob.
     riders = takes[lay_['over']['sheet']]
+    rs_ = spec.get('rescale', {})
     names_r = lay_['over']['figures']
     rx, ry = fit['rider']['onApproved']
     wx, wy = fit['boar']['wholeOnApproved']
@@ -460,6 +467,14 @@ def main():
         pic[name] = scaled(im, f_)
         place[name] = (round(base[0] + ex), round(base[1] + ey))
         index[name] = {}
+        if name in rs_:
+            # THE RULER'S RESCALE of a rider key: about the middle of its lowest line (his seat on the boar), so that the
+            # seam with the boar stays where the chest's fit set it
+            was_ = pic[name]
+            pic[name] = scaled(im, f_ * rs_[name])
+            place[name] = (place[name][0] + round((was_.width - pic[name].width) / 2), place[name][1] + was_.height - pic[name].height)
+            index[name]['rescaledByTheRuler'] = rs_[name]
+            f_ = round(f_ * rs_[name], 4)
         riders_named.add(name)
         factor_of[name], sheet_of[name], boxes[name] = f_, sheet, box
 

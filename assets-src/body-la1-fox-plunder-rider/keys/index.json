@@ -131,6 +131,7 @@
    "layer": "over"
   },
   "rider-rest-2": {
+   "rescaledByTheRuler": 0.95,
    "dustTakenOut": 0,
    "loose": 2,
    "sheet": "original/t1_rider.png",
@@ -141,12 +142,12 @@
     1688,
     575
    ],
-   "factor": 0.85,
+   "factor": 0.8075,
    "box": [
-    393,
-    370,
-    337,
-    358
+    401,
+    388,
+    321,
+    340
    ],
    "layer": "over"
   },
@@ -251,6 +252,7 @@
    "layer": "over"
   },
   "rider-knife-tell-1": {
+   "rescaledByTheRuler": 1.045,
    "dustTakenOut": 0,
    "loose": 2,
    "sheet": "original/t1_knife.png",
@@ -261,12 +263,12 @@
     394,
     583
    ],
-   "factor": 0.816,
+   "factor": 0.8527,
    "box": [
-    402,
-    373,
-    308,
-    357
+    395,
+    357,
+    322,
+    373
    ],
    "layer": "over"
   },
@@ -683,15 +685,16 @@
     1701,
     598
    ],
-   "factor": 1.3818,
+   "factor": 1.2823,
    "box": [
-    353,
-    429,
-    521,
-    471
+    370,
+    463,
+    483,
+    437
    ],
    "layer": "whole",
-   "overLine": 0
+   "overLine": 0,
+   "rescaledByTheRuler": 0.928
   },
   "gore-strike-1": {
    "dustTakenOut": 0,

@@ -5,17 +5,17 @@
   {
    "rider": "rider-knife-tell-1",
    "boar": "move-1",
-   "say": "Tell 1: twists round in the saddle"
+   "say": "Tell 1: a hand to the knives at its belt, still looking ahead"
   },
   {
    "rider": "rider-knife-tell-2",
    "boar": "move-2",
-   "say": "Tell 2: the knife drawn and shown (PICK: ONE broad knife)"
+   "say": "Tell 2: the card's THREE knives drawn and fanned (the take of the lead's ruling, 5:45 AM)"
   },
   {
    "rider": "rider-knife-tell-3",
    "boar": "move-3",
-   "say": "Tell 3, HELD: the arm cocked (PICK: ONE broad knife)"
+   "say": "Tell 3, HELD: the arm cocked with the THREE knives"
   },
   {
    "rider": "rider-knife-strike-1",
@@ -38,31 +38,31 @@
    "say": "Recovery 3: leans into the run"
   },
   {
-   "rider": "beside-knife-tell-2",
+   "rider": "beside-one-tell-2",
    "boar": "move-2",
-   "say": "BESIDE, no key of the part: Tell 2 with the card's THREE knives fanned"
+   "say": "BESIDE, no key of the part: Tell 2 with ONE broad knife"
   },
   {
-   "rider": "beside-knife-tell-3",
+   "rider": "beside-one-tell-3",
    "boar": "move-3",
-   "say": "BESIDE, no key of the part: Tell 3 with the card's THREE knives"
+   "say": "BESIDE, no key of the part: Tell 3 with ONE broad knife"
   }
  ],
  "seam": {
   "rider-knife-tell-1": {
    "riderEdgeOverBoarPx": 0,
-   "leastSharedPaintPx": 16582,
+   "leastSharedPaintPx": 16681,
    "loose": 2
   },
   "rider-knife-tell-2": {
    "riderEdgeOverBoarPx": 0,
-   "leastSharedPaintPx": 19451,
-   "loose": 1
+   "leastSharedPaintPx": 19432,
+   "loose": 0
   },
   "rider-knife-tell-3": {
    "riderEdgeOverBoarPx": 0,
-   "leastSharedPaintPx": 18047,
-   "loose": 1
+   "leastSharedPaintPx": 18820,
+   "loose": 0
   },
   "rider-knife-strike-1": {
    "riderEdgeOverBoarPx": 0,
@@ -84,20 +84,63 @@
    "leastSharedPaintPx": 17397,
    "loose": 1
   },
-  "beside-knife-tell-2": {
+  "beside-one-tell-2": {
    "riderEdgeOverBoarPx": 0,
-   "leastSharedPaintPx": 17366,
+   "leastSharedPaintPx": 19451,
    "loose": 1
   },
-  "beside-knife-tell-3": {
+  "beside-one-tell-3": {
    "riderEdgeOverBoarPx": 0,
-   "leastSharedPaintPx": 16676,
-   "loose": 2
+   "leastSharedPaintPx": 18047,
+   "loose": 1
   }
  },
  "steel": {
+  "rider-knife-tell-2": {
+   "pieces": 3,
+   "tipsClearPx": 9.8,
+   "longPx": [
+    19.0,
+    14.9,
+    12.7
+   ],
+   "px": [
+    53,
+    41,
+    32
+   ],
+   "thickPx": [
+    3.5,
+    3.5,
+    3.5
+   ],
+   "narrowestGapPx": 7.8,
+   "steelPxInRegion": 126
+  },
   "rider-knife-tell-3": {
+   "pieces": 3,
+   "tipsClearPx": 8.5,
+   "longPx": [
+    22.8,
+    22.6,
+    19.2
+   ],
+   "px": [
+    55,
+    55,
+    48
+   ],
+   "thickPx": [
+    3.0,
+    3.5,
+    3.5
+   ],
+   "narrowestGapPx": 4.1,
+   "steelPxInRegion": 158
+  },
+  "beside-one-tell-3": {
    "pieces": 1,
+   "tipsClearPx": null,
    "longPx": [
     31.1
    ],
@@ -109,29 +152,6 @@
    ],
    "narrowestGapPx": null,
    "steelPxInRegion": 135
-  },
-  "beside-knife-tell-3": {
-   "pieces": 4,
-   "longPx": [
-    5.0,
-    6.4,
-    3.2,
-    5.1
-   ],
-   "px": [
-    4,
-    6,
-    3,
-    5
-   ],
-   "thickPx": [
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "narrowestGapPx": 5.0,
-   "steelPxInRegion": 19
   }
  },
  "windows": {
@@ -172,15 +192,15 @@
    "drawn": [
     [
      141,
-     143
+     147
     ],
     [
      139,
-     141
+     157
     ],
     [
      145,
-     178
+     177
     ],
     [
      149,
@@ -204,7 +224,7 @@
     ],
     [
      145,
-     169
+     178
     ]
    ]
   },
@@ -244,15 +264,15 @@
    "drawn": [
     [
      170,
-     172
+     177
     ],
     [
      167,
-     171
+     190
     ],
     [
      175,
-     215
+     214
     ],
     [
      180,
@@ -272,18 +292,18 @@
     ],
     [
      167,
-     170
+     171
     ],
     [
      175,
-     204
+     215
     ]
    ]
   }
  },
  "sheet": {
-  "file": "Dusk Knight - The Fox Plunder-Rider, Knife Flick key by key, the rider's layer over the galloping boar on land 1's floor, wide and upright phone at 100 percent and wide at 300 on main 739c642a - 5078x1675.jpg",
-  "bytes": 2187905
+  "file": "Dusk Knight - The Fox Plunder-Rider, Knife Flick key by key, the rider's layer over the galloping boar on land 1's floor, wide and upright phone at 100 percent and wide at 300 on main 739c642a - 5078x1735.jpg",
+  "bytes": 2288875
  },
  "quality": 92
 }
