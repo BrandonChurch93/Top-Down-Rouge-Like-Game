@@ -61,6 +61,10 @@ describe('a ride left lets its single pictures go', () => {
   /** The single pictures the kit gives now, of the three. */
   const given = (kit: Kit): string[] => SINGLES.filter((address) => kit.texture(address) !== undefined);
 
+  it('the switch has a name of its own and is on', () => {
+    expect(paint.RIDE_LEFT_FREES_SINGLES).toBe(true);
+  });
+
   it('the menus told after a ride: every picture of the ride\'s list is let go', async () => {
     const log: string[] = [];
     const { kit } = await kitOf(log);

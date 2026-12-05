@@ -89,9 +89,10 @@ export interface Kit {
    * in `faults`; it is not fetched again at every drawing of a screen that asks for it (the HUD is drawn many
    * times a second), but when the holding turns (`hold`: a ride begun or left), as a part's picture that failed
    * is. Absent on a kit that loads nothing of its own.
-   * A picture asked for is kept until the next ride is told with its list (`hold`): over a ride and in the
-   * menus it stays. One asked for in a ride that is not of the ride's list is loaded all the same (the screen
-   * is not left bare; the played check counts it), and goes at the next ride's telling.
+   * A picture asked for is kept until a ride is told with its list or a ride is left (`hold`,
+   * `RIDE_LEFT_FREES_SINGLES`): over a ride it stays, and in the menus what their screens asked for. One asked
+   * for in a ride that is not of the ride's list is loaded all the same (the screen is not left bare; the
+   * played check counts it), and goes when the ride is left or told again.
    * PICK (pipeline/art/PACK.md, The single pictures: "picture memory if all 54 are held at once ... this is the
    * worst case and the ledger's row (`pipeline/PICTURE-MEMORY.tsv`, group `base`) until the screens' hold is
    * measured"): a ride told with no list keeps every picture asked for, through the ride and after it, as the
@@ -143,6 +144,33 @@ export interface Kit {
 const RIDE: Hold = 'run';
 /** The word of the time over a ride: what a ride told with no list still holds (the pick at `Kit.hold`). */
 const OVER_RIDE: Hold = 'over';
+/** The word of the menus: everything outside a ride. */
+const MENUS: Hold = 'menus';
+
+/**
+ * A RIDE LEFT LETS ITS SINGLE PICTURES GO (the lead's order of Dec 4, 2026, 11:27 PM MT: "at menus a picture
+ * goes only if it is neither held nor in wanted; the ride's list sits in wanted and is narrowed only when the
+ * NEXT ride is told with a list, so after a run is left 122.4 MB of the ride's single pictures stay held ...
+ * THE CURE: at a word that is not a ride's the loader empties wanted first"; the 122.4 MB is the sheets
+ * builder's count, STATED there). On: where the word of `Kit.hold` turns to the menus' from a ride's time (a
+ * ride, or the time over one), every single picture asked for is asked for no more and the kit lets go each
+ * it holds: the ride's list and what a screen asked for beside it. A screen of the menus asks again for what
+ * it shows (`Kit.ask`) and has it of the bytes kept, with no network. Off: they stay until the next ride is
+ * told with its list, as before.
+ * PICK (src/app/world.ts `holds`, the app's own word: "`run` after `over` with the same list (a screen behind
+ * the pause is shut): the ride's pictures never went", so that telling is not waited for; the order's "a word
+ * that is not a ride's" would take the time over a ride in): the time OVER a ride lets none of them go. A
+ * screen behind a pause would otherwise cost the ride its whole list, loaded again inside the ride it goes
+ * back to, and Defeat and Victory would be drawn bare of the build they show. What the order names, the
+ * pictures held after a run is left, is the menus' time.
+ * PICK (the same order names no place in the call): they go when the menus' own pictures have come, the last
+ * thing before the call settles, so the screen that is left keeps its pictures until the menus can be drawn;
+ * the menus' pictures and the ride's are held together for that while, as they were through all the menus
+ * before this. What the painters ask for while they draw that screen again without them is not fetched back.
+ * NOT CURED HERE: a ride begun from the time over a ride with no menus between (the next land from Victory)
+ * still holds the old list until the new ride is told, which the app does after the land has answered.
+ */
+export const RIDE_LEFT_FREES_SINGLES = true;
 
 /**
  * THE SWITCH of the card's copy (the lead's ruling of Dec 4, 2026, 5:04 PM MT: "the freeing hangs on ONE named
@@ -361,6 +389,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A call that failed (a loader that threw) does not stop the calls after it.
     last = last.catch(() => undefined).then(async () => {
       const turned = word !== at;
+      // A RIDE LEFT (`RIDE_LEFT_FREES_SINGLES`): the word turns to the menus' from a ride's time.
+      const left = RIDE_LEFT_FREES_SINGLES && turned && word === MENUS && at !== null;
       at = word;
       if (turned) turns += 1;
       if (io === null) { if (turned) spillAll(); return; }
@@ -372,16 +402,24 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         for (const address of [...wanted.keys()]) if (!list.has(address)) wanted.delete(address);
         for (const address of list) if (!wanted.has(address)) wanted.set(address, load(io, address));
       }
-      const gone = [...textures.keys()].filter((address) => !held.has(address) && !wanted.has(address));
-      if (gone.length > 0) {
+      // A ride left asks for none of its single pictures any more: one still on its way is not held when it comes.
+      if (left) wanted.clear();
+      const letGo = async (): Promise<void> => {
+        const gone = [...textures.keys()].filter((address) => !held.has(address) && !wanted.has(address));
+        if (gone.length === 0) return;
         for (const address of gone) textures.delete(address);
         stamp += 1;
-        for (const redraw of [...watchers]) redraw();
+        // The screen that is left is drawn again without them; what that drawing asks for is not fetched back.
+        leaving = left;
+        try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; }
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
-      }
+      };
+      if (!left) await letGo();
       // The words of the time before go with its pictures, before the pictures of this time are made.
       if (turned) spillAll();
       await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address)).map((address) => load(io, address)));
+      // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn.
+      if (left) await letGo();
       // What the ride before held on the card is the library's to let go again, as it was (`Kit.card`).
       for (const [picture, was] of onCard) if (!picture.destroyed) picture.source.autoGarbageCollect = was;
       onCard.clear();
@@ -406,8 +444,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const wanted = new Map<string, Promise<void>>();
   // THE LATE ASKS (`Kit.late`): what a screen asked for inside a ride that the kit neither held nor had on its way.
   const late: string[] = [];
+  // True while the painters draw the screen a ride is left from, its single pictures gone (`hold`).
+  let leaving = false;
   const ask = (address: string): void => {
-    if (io === null || wanted.has(address)) return;
+    if (io === null || leaving || wanted.has(address)) return;
     if (at === RIDE) late.push(address);
     wanted.set(address, load(io, address));
   };
