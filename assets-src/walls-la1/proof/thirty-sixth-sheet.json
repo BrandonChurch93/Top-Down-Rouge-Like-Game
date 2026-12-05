@@ -1,0 +1,1035 @@
+{
+ "made": "python3 assets-src/walls-la1/proof36.py",
+ "tree": "473fa349680074e60331c99865f240d21456f76d",
+ "stills_tree": "473fa349680074e60331c99865f240d21456f76d",
+ "was": "8041524f70aa29bc4ace27d57273c4d66fe8bff5",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "stills_made": [
+  "node tests/world/floors/dev/block-still.mjs --windows wide,phoneUpright --floor-packed --src out/work/floors/block-was --block-out out/work/floors/assets-block-was --out out/work/floors/block-was-stills",
+  "node tests/world/floors/dev/block-still.mjs --windows wide,phoneUpright --floor-packed --src out/work/floors/block-now --block-out out/work/floors/assets-block-now --out out/work/floors/block-now-stills"
+ ],
+ "alpha": 1,
+ "seed": 20261202,
+ "level": 4,
+ "differs_over": 10,
+ "edge_px": 2.0,
+ "panel_L": {
+  "wide": [
+   1.3,
+   1.3,
+   1.1,
+   0.9
+  ],
+  "phoneUpright": [
+   0.95,
+   0.95,
+   1.0,
+   0.75
+  ]
+ },
+ "the_cut": {
+  "lip": {
+   "block_whole": {
+    "cutPx": 28100,
+    "looseStones": 3,
+    "clodsCut": 2,
+    "earthShareLeft": 0.2107
+   },
+   "block_cracked": {
+    "cutPx": 28227,
+    "looseStones": 3,
+    "clodsCut": 2,
+    "earthShareLeft": 0.2317
+   }
+  },
+  "heapCast": {
+   "share": 1.0,
+   "chunkLitRgb": [
+    193,
+    162,
+    150
+   ],
+   "heapsLitRgb": [
+    221,
+    194,
+    181
+   ],
+   "gain": [
+    0.8733,
+    0.8351,
+    0.8287
+   ],
+   "heapsLitRgbAfter": [
+    200,
+    171,
+    160
+   ]
+  },
+  "heapRubble": {
+   "share": 0.8,
+   "chunkStoneRgb": [
+    119,
+    102,
+    97
+   ],
+   "earthLightMid": 103.0,
+   "earthShare": {
+    "heap_chunks": 0.3851,
+    "heap_stones": 0.5697,
+    "heap_grit": 0.7373
+   },
+   "earthShareAfter": {
+    "heap_chunks": 0.1114,
+    "heap_stones": 0.1087,
+    "heap_grit": 0.074
+   }
+  }
+ },
+ "frames": {
+  "was": {
+   "block_whole": {
+    "px": [
+     99,
+     89
+    ],
+    "anchor": [
+     49.264,
+     59.374
+    ],
+    "sha256": "930c0e8d26615208aead394460ecbe6f1fa0b5b867841f4dc7dc86b3a595b5ec"
+   },
+   "block_cracked": {
+    "px": [
+     99,
+     89
+    ],
+    "anchor": [
+     49.264,
+     59.241
+    ],
+    "sha256": "7937c863f565e3d1bf4ec0868864fb6a035787b0e6ef716ef58286a45b8d5403"
+   },
+   "heap_chunks": {
+    "px": [
+     100,
+     46
+    ],
+    "anchor": [
+     49.904,
+     23.16
+    ],
+    "sha256": "8ce07155e8e7ffd55ca17cc82dda53f7cb6cb02577e0e6743e0db4d14f8ca18f"
+   },
+   "heap_stones": {
+    "px": [
+     101,
+     35
+    ],
+    "anchor": [
+     50.288,
+     17.274
+    ],
+    "sha256": "5b450131ccc402dac1a3100e7f6b12bba0028396cd01452b21a75042f29bab44"
+   },
+   "heap_grit": {
+    "px": [
+     94,
+     27
+    ],
+    "anchor": [
+     46.961,
+     13.692
+    ],
+    "sha256": "06ed7ffec383102b4a0c0bcdb35a3b1fbc7fd30fd5976573d556724d98487be7"
+   }
+  },
+  "now": {
+   "block_whole": {
+    "px": [
+     99,
+     88
+    ],
+    "anchor": [
+     49.264,
+     59.374
+    ],
+    "sha256": "2f723dc93c3fe4ab7e98742c3c56d0749ce5dd84ff8f4474271c76b020ce23e9"
+   },
+   "block_cracked": {
+    "px": [
+     99,
+     87
+    ],
+    "anchor": [
+     49.264,
+     59.241
+    ],
+    "sha256": "260bfb4e3b603f0515fe8beee06de6e903c56f7161446df20d43ac07ea2b9668"
+   },
+   "heap_chunks": {
+    "px": [
+     100,
+     46
+    ],
+    "anchor": [
+     49.904,
+     23.16
+    ],
+    "sha256": "49a8947152740541544e787d69d7a38a84d4abd93ae3d62c46436ed49381fead"
+   },
+   "heap_stones": {
+    "px": [
+     101,
+     35
+    ],
+    "anchor": [
+     50.288,
+     17.274
+    ],
+    "sha256": "f7d92480f2f1733f56a19e0fc45c39b14e876a433fbb2e24959fcea3fe97705f"
+   },
+   "heap_grit": {
+    "px": [
+     94,
+     27
+    ],
+    "anchor": [
+     46.961,
+     13.692
+    ],
+    "sha256": "caab0d03e16dfb787e92efca5602fbe444ed736bcb7ac8987f5e90e4d16f9c4a"
+   }
+  }
+ },
+ "windows": {
+  "wide": {
+   "px_per_L": 80.0,
+   "level": "LA1.4",
+   "tick": 120,
+   "the_floor_alone_is_equal": true,
+   "pieces": {
+    "block_whole": {
+     "px_that_differ_before_to_after": 3833,
+     "px_that_differ_by_more_than_10": 566,
+     "was": {
+      "place_px": [
+       1119.98,
+       595.2
+      ],
+      "frame_box_px": [
+       1079.98,
+       546.99,
+       1160.37,
+       619.25
+      ],
+      "drawn_box_px": [
+       1080,
+       547,
+       1160,
+       619
+      ],
+      "drawn_minus_frame_px": [
+       0.02,
+       0.01,
+       -0.37,
+       -0.25
+      ],
+      "drawn_L": [
+       1.0,
+       0.9
+      ],
+      "own_px": 3798,
+      "middle_rgb": [
+       113,
+       98,
+       74
+      ],
+      "shadow": {
+       "shown_px": 552,
+       "shown_L2": 0.0862,
+       "darker_mean_of_255": 12.65,
+       "darker_most_of_255": 39.04,
+       "shown_px_darker_by_8_or_more": 323,
+       "shown_px_under_the_pivot": 298,
+       "darker_mean_under_the_pivot": 12.4
+      }
+     },
+     "now": {
+      "place_px": [
+       1119.98,
+       595.2
+      ],
+      "frame_box_px": [
+       1079.98,
+       546.99,
+       1160.37,
+       618.44
+      ],
+      "drawn_box_px": [
+       1080,
+       547,
+       1160,
+       618
+      ],
+      "drawn_minus_frame_px": [
+       0.02,
+       0.01,
+       -0.37,
+       -0.44
+      ],
+      "drawn_L": [
+       1.0,
+       0.887
+      ],
+      "own_px": 3327,
+      "middle_rgb": [
+       118,
+       102,
+       79
+      ],
+      "shadow": {
+       "shown_px": 690,
+       "shown_L2": 0.1078,
+       "darker_mean_of_255": 12.28,
+       "darker_most_of_255": 39.04,
+       "shown_px_darker_by_8_or_more": 390,
+       "shown_px_under_the_pivot": 437,
+       "darker_mean_under_the_pivot": 11.97
+      }
+     }
+    },
+    "block_cracked": {
+     "px_that_differ_before_to_after": 4113,
+     "px_that_differ_by_more_than_10": 1576,
+     "was": {
+      "place_px": [
+       1119.98,
+       595.2
+      ],
+      "frame_box_px": [
+       1079.98,
+       547.1,
+       1160.37,
+       619.36
+      ],
+      "drawn_box_px": [
+       1079,
+       547,
+       1161,
+       619
+      ],
+      "drawn_minus_frame_px": [
+       -0.98,
+       -0.1,
+       0.63,
+       -0.36
+      ],
+      "drawn_L": [
+       1.025,
+       0.9
+      ],
+      "own_px": 4080,
+      "middle_rgb": [
+       113,
+       98,
+       70
+      ]
+     },
+     "now": {
+      "place_px": [
+       1119.98,
+       595.2
+      ],
+      "frame_box_px": [
+       1079.98,
+       547.1,
+       1160.37,
+       617.74
+      ],
+      "drawn_box_px": [
+       1079,
+       547,
+       1161,
+       618
+      ],
+      "drawn_minus_frame_px": [
+       -0.98,
+       -0.1,
+       0.63,
+       0.26
+      ],
+      "drawn_L": [
+       1.025,
+       0.887
+      ],
+      "own_px": 3650,
+      "middle_rgb": [
+       116,
+       101,
+       74
+      ]
+     }
+    },
+    "heap_chunks": {
+     "px_that_differ_before_to_after": 2087,
+     "px_that_differ_by_more_than_10": 951,
+     "was": {
+      "place_px": [
+       1119.98,
+       595.2
+      ],
+      "frame_box_px": [
+       1079.46,
+       576.4,
+       1160.66,
+       613.75
+      ],
+      "drawn_box_px": [
+       1079,
+       576,
+       1161,
+       614
+      ],
+      "drawn_minus_frame_px": [
+       -0.46,
+       -0.4,
+       0.34,
+       0.25
+      ],
+      "drawn_L": [
+       1.025,
+       0.475
+      ],
+      "own_px": 2115,
+      "middle_rgb": [
+       109,
+       87,
+       65
+      ],
+      "from_the_blocks_stone_of_255": 11,
+      "warmth_red_over_blue": 1.677
+     },
+     "now": {
+      "place_px": [
+       1119.98,
+       595.2
+      ],
+      "frame_box_px": [
+       1079.46,
+       576.4,
+       1160.66,
+       613.75
+      ],
+      "drawn_box_px": [
+       1079,
+       576,
+       1161,
+       614
+      ],
+      "drawn_minus_frame_px": [
+       -0.46,
+       -0.4,
+       0.34,
+       0.25
+      ],
+      "drawn_L": [
+       1.025,
+       0.475
+      ],
+      "own_px": 2106,
+      "middle_rgb": [
+       118,
+       99,
+       80
+      ],
+      "from_the_blocks_stone_of_255": 3,
+      "warmth_red_over_blue": 1.475
+     }
+    },
+    "heap_stones": {
+     "px_that_differ_before_to_after": 1529,
+     "px_that_differ_by_more_than_10": 832,
+     "was": {
+      "place_px": [
+       1119.98,
+       595.2
+      ],
+      "frame_box_px": [
+       1079.15,
+       581.17,
+       1161.16,
+       609.59
+      ],
+      "drawn_box_px": [
+       1079,
+       581,
+       1161,
+       610
+      ],
+      "drawn_minus_frame_px": [
+       -0.15,
+       -0.17,
+       -0.16,
+       0.41
+      ],
+      "drawn_L": [
+       1.025,
+       0.362
+      ],
+      "own_px": 1424,
+      "middle_rgb": [
+       107,
+       83,
+       62
+      ],
+      "from_the_blocks_stone_of_255": 15,
+      "warmth_red_over_blue": 1.726
+     },
+     "now": {
+      "place_px": [
+       1119.98,
+       595.2
+      ],
+      "frame_box_px": [
+       1079.15,
+       581.17,
+       1161.16,
+       609.59
+      ],
+      "drawn_box_px": [
+       1079,
+       581,
+       1161,
+       610
+      ],
+      "drawn_minus_frame_px": [
+       -0.15,
+       -0.17,
+       -0.16,
+       0.41
+      ],
+      "drawn_L": [
+       1.025,
+       0.362
+      ],
+      "own_px": 1410,
+      "middle_rgb": [
+       116,
+       97,
+       83
+      ],
+      "from_the_blocks_stone_of_255": 5,
+      "warmth_red_over_blue": 1.398
+     }
+    },
+    "heap_grit": {
+     "px_that_differ_before_to_after": 1195,
+     "px_that_differ_by_more_than_10": 822,
+     "was": {
+      "place_px": [
+       1119.98,
+       595.2
+      ],
+      "frame_box_px": [
+       1081.85,
+       584.08,
+       1158.18,
+       606.01
+      ],
+      "drawn_box_px": [
+       1082,
+       584,
+       1158,
+       606
+      ],
+      "drawn_minus_frame_px": [
+       0.15,
+       -0.08,
+       -0.18,
+       -0.01
+      ],
+      "drawn_L": [
+       0.95,
+       0.275
+      ],
+      "own_px": 1077,
+      "middle_rgb": [
+       110,
+       83,
+       62
+      ],
+      "from_the_blocks_stone_of_255": 15,
+      "warmth_red_over_blue": 1.774
+     },
+     "now": {
+      "place_px": [
+       1119.98,
+       595.2
+      ],
+      "frame_box_px": [
+       1081.85,
+       584.08,
+       1158.18,
+       606.01
+      ],
+      "drawn_box_px": [
+       1082,
+       584,
+       1158,
+       606
+      ],
+      "drawn_minus_frame_px": [
+       0.15,
+       -0.08,
+       -0.18,
+       -0.01
+      ],
+      "drawn_L": [
+       0.95,
+       0.275
+      ],
+      "own_px": 1074,
+      "middle_rgb": [
+       121,
+       103,
+       88
+      ],
+      "from_the_blocks_stone_of_255": 9,
+      "warmth_red_over_blue": 1.375
+     }
+    }
+   },
+   "row_px_that_differ": 12775,
+   "the_blocks_stone_warmth_red_over_blue": {
+    "was": 1.527,
+    "now": 1.494
+   }
+  },
+  "phoneUpright": {
+   "px_per_L": 96.442,
+   "level": "LA1.4",
+   "tick": 120,
+   "the_floor_alone_is_equal": true,
+   "pieces": {
+    "block_whole": {
+     "px_that_differ_before_to_after": 5485,
+     "px_that_differ_by_more_than_10": 803,
+     "was": {
+      "place_px": [
+       782.36,
+       1215.79
+      ],
+      "frame_box_px": [
+       734.14,
+       1157.67,
+       831.04,
+       1244.78
+      ],
+      "drawn_box_px": [
+       734,
+       1158,
+       831,
+       1245
+      ],
+      "drawn_minus_frame_px": [
+       -0.14,
+       0.33,
+       -0.04,
+       0.22
+      ],
+      "drawn_L": [
+       1.006,
+       0.902
+      ],
+      "own_px": 5499,
+      "middle_rgb": [
+       113,
+       97,
+       74
+      ],
+      "shadow": {
+       "shown_px": 799,
+       "shown_L2": 0.0859,
+       "darker_mean_of_255": 12.66,
+       "darker_most_of_255": 39.76,
+       "shown_px_darker_by_8_or_more": 465,
+       "shown_px_under_the_pivot": 469,
+       "darker_mean_under_the_pivot": 12.58
+      }
+     },
+     "now": {
+      "place_px": [
+       782.36,
+       1215.79
+      ],
+      "frame_box_px": [
+       734.14,
+       1157.67,
+       831.04,
+       1243.81
+      ],
+      "drawn_box_px": [
+       734,
+       1158,
+       831,
+       1244
+      ],
+      "drawn_minus_frame_px": [
+       -0.14,
+       0.33,
+       -0.04,
+       0.19
+      ],
+      "drawn_L": [
+       1.006,
+       0.892
+      ],
+      "own_px": 4837,
+      "middle_rgb": [
+       118,
+       102,
+       79
+      ],
+      "shadow": {
+       "shown_px": 997,
+       "shown_L2": 0.1072,
+       "darker_mean_of_255": 12.35,
+       "darker_most_of_255": 39.55,
+       "shown_px_darker_by_8_or_more": 564,
+       "shown_px_under_the_pivot": 667,
+       "darker_mean_under_the_pivot": 12.21
+      }
+     }
+    },
+    "block_cracked": {
+     "px_that_differ_before_to_after": 5928,
+     "px_that_differ_by_more_than_10": 2365,
+     "was": {
+      "place_px": [
+       782.36,
+       1215.79
+      ],
+      "frame_box_px": [
+       734.14,
+       1157.8,
+       831.04,
+       1244.92
+      ],
+      "drawn_box_px": [
+       734,
+       1158,
+       831,
+       1245
+      ],
+      "drawn_minus_frame_px": [
+       -0.14,
+       0.2,
+       -0.04,
+       0.08
+      ],
+      "drawn_L": [
+       1.006,
+       0.902
+      ],
+      "own_px": 5891,
+      "middle_rgb": [
+       113,
+       98,
+       70
+      ]
+     },
+     "now": {
+      "place_px": [
+       782.36,
+       1215.79
+      ],
+      "frame_box_px": [
+       734.14,
+       1157.8,
+       831.04,
+       1242.96
+      ],
+      "drawn_box_px": [
+       734,
+       1158,
+       831,
+       1243
+      ],
+      "drawn_minus_frame_px": [
+       -0.14,
+       0.2,
+       -0.04,
+       0.04
+      ],
+      "drawn_L": [
+       1.006,
+       0.881
+      ],
+      "own_px": 5292,
+      "middle_rgb": [
+       116,
+       101,
+       74
+      ]
+     }
+    },
+    "heap_chunks": {
+     "px_that_differ_before_to_after": 3045,
+     "px_that_differ_by_more_than_10": 1360,
+     "was": {
+      "place_px": [
+       782.36,
+       1215.79
+      ],
+      "frame_box_px": [
+       733.51,
+       1193.12,
+       831.4,
+       1238.14
+      ],
+      "drawn_box_px": [
+       733,
+       1193,
+       831,
+       1238
+      ],
+      "drawn_minus_frame_px": [
+       -0.51,
+       -0.12,
+       -0.4,
+       -0.14
+      ],
+      "drawn_L": [
+       1.016,
+       0.467
+      ],
+      "own_px": 3045,
+      "middle_rgb": [
+       108,
+       86,
+       66
+      ],
+      "from_the_blocks_stone_of_255": 11,
+      "warmth_red_over_blue": 1.636
+     },
+     "now": {
+      "place_px": [
+       782.36,
+       1215.79
+      ],
+      "frame_box_px": [
+       733.51,
+       1193.12,
+       831.4,
+       1238.14
+      ],
+      "drawn_box_px": [
+       733,
+       1193,
+       831,
+       1238
+      ],
+      "drawn_minus_frame_px": [
+       -0.51,
+       -0.12,
+       -0.4,
+       -0.14
+      ],
+      "drawn_L": [
+       1.016,
+       0.467
+      ],
+      "own_px": 3032,
+      "middle_rgb": [
+       116,
+       98,
+       81
+      ],
+      "from_the_blocks_stone_of_255": 4,
+      "warmth_red_over_blue": 1.432
+     }
+    },
+    "heap_stones": {
+     "px_that_differ_before_to_after": 2261,
+     "px_that_differ_by_more_than_10": 1221,
+     "was": {
+      "place_px": [
+       782.36,
+       1215.79
+      ],
+      "frame_box_px": [
+       733.14,
+       1198.88,
+       832.0,
+       1233.14
+      ],
+      "drawn_box_px": [
+       733,
+       1199,
+       832,
+       1233
+      ],
+      "drawn_minus_frame_px": [
+       -0.14,
+       0.12,
+       -0.0,
+       -0.14
+      ],
+      "drawn_L": [
+       1.027,
+       0.353
+      ],
+      "own_px": 2057,
+      "middle_rgb": [
+       107,
+       82,
+       62
+      ],
+      "from_the_blocks_stone_of_255": 15,
+      "warmth_red_over_blue": 1.726
+     },
+     "now": {
+      "place_px": [
+       782.36,
+       1215.79
+      ],
+      "frame_box_px": [
+       733.14,
+       1198.88,
+       832.0,
+       1233.14
+      ],
+      "drawn_box_px": [
+       733,
+       1199,
+       832,
+       1233
+      ],
+      "drawn_minus_frame_px": [
+       -0.14,
+       0.12,
+       -0.0,
+       -0.14
+      ],
+      "drawn_L": [
+       1.027,
+       0.353
+      ],
+      "own_px": 2044,
+      "middle_rgb": [
+       117,
+       98,
+       83
+      ],
+      "from_the_blocks_stone_of_255": 4,
+      "warmth_red_over_blue": 1.41
+     }
+    },
+    "heap_grit": {
+     "px_that_differ_before_to_after": 1699,
+     "px_that_differ_by_more_than_10": 1194,
+     "was": {
+      "place_px": [
+       782.36,
+       1215.79
+      ],
+      "frame_box_px": [
+       736.4,
+       1202.38,
+       828.4,
+       1228.81
+      ],
+      "drawn_box_px": [
+       736,
+       1202,
+       828,
+       1229
+      ],
+      "drawn_minus_frame_px": [
+       -0.4,
+       -0.38,
+       -0.4,
+       0.19
+      ],
+      "drawn_L": [
+       0.954,
+       0.28
+      ],
+      "own_px": 1558,
+      "middle_rgb": [
+       109,
+       83,
+       62
+      ],
+      "from_the_blocks_stone_of_255": 14,
+      "warmth_red_over_blue": 1.758
+     },
+     "now": {
+      "place_px": [
+       782.36,
+       1215.79
+      ],
+      "frame_box_px": [
+       736.4,
+       1202.38,
+       828.4,
+       1228.81
+      ],
+      "drawn_box_px": [
+       736,
+       1202,
+       828,
+       1229
+      ],
+      "drawn_minus_frame_px": [
+       -0.4,
+       -0.38,
+       -0.4,
+       0.19
+      ],
+      "drawn_L": [
+       0.954,
+       0.28
+      ],
+      "own_px": 1557,
+      "middle_rgb": [
+       120,
+       102,
+       88
+      ],
+      "from_the_blocks_stone_of_255": 9,
+      "warmth_red_over_blue": 1.364
+     }
+    }
+   },
+   "row_px_that_differ": 18592,
+   "the_blocks_stone_warmth_red_over_blue": {
+    "was": 1.527,
+    "now": 1.494
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The five pictures of the fallen block before and after the lip of earth cut and the heaps cast to its stone, main 1fe21cdc - thirty-sixth sheet, page 1 of 2 - 1762x5495.jpg",
+   "bytes": 2490489,
+   "quality": 92,
+   "size": [
+    1762,
+    5495
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The five pictures of the fallen block before and after the lip of earth cut and the heaps cast to its stone, main 1fe21cdc - thirty-sixth sheet, page 2 of 2 - 1562x4356.jpg",
+   "bytes": 1313338,
+   "quality": 92,
+   "size": [
+    1562,
+    4356
+   ]
+  }
+ ],
+ "fault": "1. DOES NOT DO ALL THE RULING ASKED: the lip is gone, but the solids' shared shadow shows only a little more than before (the figures under PROVED): most of it lies under the block's own picture, which hangs lower than the shadow reaches, and what shows is a soft dark smear at the left foot. At 100 percent the block is hardly tied to the ground; the lip gave it a ground and nothing as strong does now. 2. ONE THING READS AS ANOTHER: without the lip the tilted block may read as a slab balanced on its lower corner, or as hovering a little, not as a chunk sunk into the field. 3. VISIBLE EDGE: the block's foot is the edge the script cut, a ragged dark underside (the take never painted the masonry under its earth); a dark tag of two or three px is left at the right foot of both blocks. 4. FLAT MATERIAL: the heaps' bed is now grey crushed stone of one tone, flatter than the earth it was; the grit reads as a patch of gravel or ash; at 100 percent the stones and the grit are small. 5. The crack of the cracked block is dark and thin, hard to tell from the whole block at 100 percent (the plan says \"a bright crack\"; said on the thirty-fourth and thirty-fifth sheets, not changed here). 6. The three loose stones at the left foot lie alone on the grass now, with no shadow of their own. 7. NOT SHOWN HERE: the game laying the pictures (stand-ins laid by the dev page), the falling block, the gargoyle over them; the iPad and the sideways phone.",
+ "seen": "Looked at by the floors' builder: both pages whole, and the stills of the whole block at four times their size. BEFORE: each standing block sits in a brown lip of earth that covers its foot; the three heaps read as dark patches of dirt with a few stones on them. AFTER: the lip is gone from both blocks, the masonry and the three loose stones are as they were, the block stands at the same place and size; a soft shadow shows at its left foot. The heaps read as rubble of the block's own grey stone, the stones on them as before. In the row of five the after reads as one stone from the block to the grit; before, as stone, then dirt. WORKING pictures: none is approved."
+}
