@@ -540,6 +540,22 @@ export function gitReadsOf(m) {
   return { fault: null, calls: t.calls, reads: t.reads.length, byStdin: t.byStdin, others: t.others, heldInTheFirstMinutes: m.held.size, offTheList: off };
 }
 
+/**
+ * The words of the note of the gate's end on what its steps read from git (gitReadsOf).
+ * @param {ReturnType<typeof gitReadsOf>} r @param {string} trace the trace's path, as shown
+ */
+export function gitReadsWords(r, trace) {
+  if (r.fault) return `NOT READ: ${r.fault} (${trace})`;
+  const others = Object.entries(r.others).map(([k, n]) => `${k} ${n}`).join(', ');
+  const one = (o) => `${o.object} (git ${o.sub}${o.by ? ` by ${o.by}` : ''}, ${o.calls} ${o.calls === 1 ? 'call' : 'calls'}, blob ${o.sha}${o.missing ? ', NOT IN THIS CLONE' : ''})`;
+  return `the steps this gate rode itself called git ${r.calls} times; ${r.reads} asked git show or git cat-file for an object by name` +
+    `${r.byStdin ? `, ${r.byStdin} gave their objects by stdin` : ''}${others ? `; other calls that can read a blob by the way: ${others}` : ''}; ` +
+    (r.offTheList.length === 0 ? `no blob was read by name that the first minutes did not hold (${r.heldInTheFirstMinutes} blobs) or this clone did not check out`
+      : `OFF THE LIST, ${r.offTheList.length}: ${r.offTheList.slice(0, NAMED_AT_MOST).map(one).join('; ')}${r.offTheList.length > NAMED_AT_MOST ? '; ...' : ''}. ` +
+        'No row of the list of the first minutes holds them (tools/lib/git-hold.mjs, gitReadList): a clone that fetches nothing by the way is red at the step that reads them. ' +
+        `The whole list is in the log and in the record; the trace: ${trace}. Owner: the gate's builder (T1)`);
+}
+
 /** How many names a note of the gate's says before it says `...`: the whole list is in the log and the record. A count of words, none of the game's. */
 const NAMED_AT_MOST = 8;
 
@@ -1052,7 +1068,10 @@ const first = { m7: null, marks: null, listing: null, reads: /** @type {any[]} *
     // The rest of what a step reads from git by name (tools/lib/git-hold.mjs, gitReadList: how the list is
     // made): each row's files that this clone did not check out, held now. A file that is not in the commit
     // is said and is no fault here: the step that reads it says its own.
-    for (const { row, held } of await holdGitReads(at('.'), cfg)) {
+    // A fault of the listing itself is said and costs the gate nothing: the steps then read what the clone holds.
+    let listed = [];
+    try { listed = await holdGitReads(at('.'), cfg); } catch (e) { note(`what the steps read from git by name: NOT LISTED: ${String(e?.message ?? e).split('\n')[0]}`); }
+    for (const { row, held } of listed) {
       first.reads.push({ ...row, held });
       const names = held && held.entries.length ? ` (${held.entries.slice(0, NAMED_AT_MOST).map((e) => e.path).join(', ')}${held.entries.length > NAMED_AT_MOST ? ', ...' : ''})` : '';
       const notIn = held?.fault && / not in the commit$/.test(held.fault) ? held.fault : null;
@@ -1647,15 +1666,16 @@ let gitReads = null;
 if (two) {
   delete process.env.GIT_TRACE2_EVENT;
   delete process.env.GIT_TRACE2_EVENT_BRIEF;
-  const held = new Set([...(first.m7?.shas ?? []), ...(first.marks?.entries ?? []).map((e) => e.sha), ...first.reads.flatMap((r) => (r.held?.entries ?? []).map((e) => e.sha))]);
-  gitReads = gitReadsOf({ root: at('.'), trace: gitTrace, held });
-  const others = gitReads.fault ? '' : Object.entries(gitReads.others).map(([k, n]) => `${k} ${n}`).join(', ');
-  const text = gitReads.fault ? `NOT READ: ${gitReads.fault} (${`out/work/gate/phase-${phase}-git-trace.jsonl`})`
-    : `the steps this gate rode itself called git ${gitReads.calls} times; ${gitReads.reads} asked git show or git cat-file for an object by name` +
-      `${gitReads.byStdin ? `, ${gitReads.byStdin} gave their objects by stdin` : ''}${others ? `; other calls that can read a blob by the way: ${others}` : ''}; ` +
-      (gitReads.offTheList.length === 0 ? `no blob was read by name that the first minutes did not hold (${gitReads.heldInTheFirstMinutes} blobs) or this clone did not check out`
-        : `OFF THE LIST, ${gitReads.offTheList.length}: ${gitReads.offTheList.slice(0, NAMED_AT_MOST).map((o) => `${o.object} (git ${o.sub}${o.by ? ` by ${o.by}` : ''}, ${o.calls} ${o.calls === 1 ? 'call' : 'calls'}, blob ${o.sha}${o.missing ? ', NOT IN THIS CLONE' : ''})`).join('; ')}${gitReads.offTheList.length > NAMED_AT_MOST ? '; ...' : ''}. ` +
-          'No row of the list of the first minutes holds them (tools/lib/git-hold.mjs, gitReadList): a clone that fetches nothing by the way is red at the step that reads them. Owner: the gate\'s builder (T1)');
+  let text;
+  // A note may not cost the gate its lines: whatever goes wrong in reading the trace is said, and the gate ends.
+  try {
+    const held = new Set([...(first.m7?.shas ?? []), ...(first.marks?.entries ?? []).map((e) => e.sha), ...first.reads.flatMap((r) => (r.held?.entries ?? []).map((e) => e.sha))]);
+    gitReads = gitReadsOf({ root: at('.'), trace: gitTrace, held });
+    text = gitReadsWords(gitReads, `out/work/gate/phase-${phase}-git-trace.jsonl`);
+  } catch (e) {
+    gitReads = { fault: String(e?.message ?? e).split('\n')[0] };
+    text = `NOT READ: ${gitReads.fault}`;
+  }
   console.log(`gate: (git reads, ${mt()}) ${text}`);
   log.push(`===== git reads, ${mt()}: ${text}`, JSON.stringify(gitReads, null, 1));
 }

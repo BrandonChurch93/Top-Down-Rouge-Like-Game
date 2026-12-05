@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { gitReadList, offTheList, pathsNamedIn, tracedReads } from '../../tools/lib/git-hold.mjs';
-import { gitReadsOf, startLinesOf } from '../../tools/gate.mjs';
+import { gitReadsOf, gitReadsWords, startLinesOf } from '../../tools/gate.mjs';
 
 /** The time limit of every test of this file, in milliseconds: none reads a pack or rides the loop. */
 const FILE_LIMIT_MS = 60 * 1000;
@@ -190,5 +190,33 @@ describe('git\'s own trace of a real call, as the gate turns it on', () => {
       expect(gitReadsOf({ root: repo, trace, held: new Set([blob]) }).offTheList).toEqual([]);
       expect(gitReadsOf({ root: repo, trace: join(dir, 'no-such-trace'), held: new Set() }).fault).toContain('no trace');
     } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+});
+
+describe('the note of the gate\'s end on what its steps read from git', () => {
+  const read = { fault: null as string | null, calls: 100, reads: 78, byStdin: 3, others: { diff: 2, grep: 1 } as Record<string, number>, heldInTheFirstMinutes: 166, offTheList: [] as { object: string, sha: string, sub: string, calls: number, missing: boolean, by?: string }[] };
+  const TRACE = 'out/work/gate/phase-2-git-trace.jsonl';
+
+  it('says the counts, and that no blob was read by name off the list', () => {
+    const text = gitReadsWords(read, TRACE);
+    expect(text).toContain('called git 100 times');
+    expect(text).toContain('78 asked git show or git cat-file for an object by name');
+    expect(text).toContain('3 gave their objects by stdin');
+    expect(text).toContain('diff 2, grep 1');
+    expect(text).toContain('no blob was read by name that the first minutes did not hold (166 blobs)');
+    expect(text).not.toContain('OFF THE LIST');
+  });
+
+  it('names each read off the list with its call, its caller and its blob, and says a blob the clone lacks', () => {
+    const text = gitReadsWords({ ...read, offTheList: [
+      { object: 'HEAD:references/drafts/a.jpg', sha: 'abc', sub: 'show', calls: 2, missing: false, by: 'npm run data' },
+      { object: 'P:x.md', sha: 'def', sub: 'cat-file', calls: 1, missing: true },
+    ] }, TRACE);
+    expect(text).toContain('OFF THE LIST, 2: HEAD:references/drafts/a.jpg (git show by npm run data, 2 calls, blob abc); P:x.md (git cat-file, 1 call, blob def, NOT IN THIS CLONE)');
+    expect(text).toContain('gitReadList');
+  });
+
+  it('says so where there was no trace to read, and names the file', () => {
+    expect(gitReadsWords({ ...read, fault: 'git wrote no trace of its calls' }, TRACE)).toBe(`NOT READ: git wrote no trace of its calls (${TRACE})`);
   });
 });
