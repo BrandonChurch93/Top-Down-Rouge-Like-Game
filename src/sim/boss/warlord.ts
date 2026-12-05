@@ -10,20 +10,24 @@
 // card's field holds without a measure of its own is read by the data's view of the kit cards' numbers
 // (kitNumber).
 //
-// WAITS FOR THE DATA AGENT (asked Dec 3, 2026; the plan's words of the role, in no card, so no card's words
-// to read them off; no stand-in is typed):
-// - `warlord.keep_L` (l.477 "hangs back at Slow, keeping 5 L away"): until it is named the Warlord stands
-//   where it is between its attacks.
-// - `warlord.banner_radius_L` (l.477 "Guards inside 3 L of the planted banner") and `warlord.guard_keep_L`
-//   (l.485 "guards keep their distance (2 L)"): both are read, when named, into the kit for the frame.
+// NAMED BY THE DATA (asked Dec 3, 2026; the plan's words of the role, in no card; src/data/settings.json on
+// main 739c642a holds the three), each read `namedOrNull`, so a data set that names none leaves its part off:
+// - `warlord.keep_L` (l.477 "hangs back at Slow, keeping 5 L away"; named since DV16): in its rests the
+//   Warlord backs off at Slow to that far from the rider (`move`).
+// - `warlord.banner_radius_L` (l.477 "Guards inside 3 L of the planted banner"): read by `writeGuards`, below.
+// - `warlord.guard_keep_L` (l.485 "guards keep their distance (2 L)"): read into the kit; a guard's walk is
+//   the enemies' own, with no word of the contract for it (the last line of this head).
+// WAITS FOR THE DATA:
 // - The guards of each land (l.477 "Keep: two Ogre-Knights, two Boar Raiders, two Gargoyle Hounds"; l.495
 //   "later lands use their own guards"): see GUARDS below.
 //
-// WAITS FOR CONTRACT 3 (asked of the mapper Dec 3, 2026; its answers of 12:47 AM MT in brackets):
+// STANDS IN THE BAG ALONE (asked of the mapper Dec 3, 2026; its answers of 12:47 AM MT in brackets; CONTRACT 3
+// gave no field for either):
 // - A mark that is no danger (W1's entry marks, W2's gust): no hazard is laid for them; the marks and the
 //   gust's radius stand in this role's bag for the scene.
-// - The haste of a guard the gust passed (l.502) [the rally's link, speed only]: the guards hasted and the
-//   tick each haste ends stand in the bag (`hasted`); nothing moves faster yet.
+// - The haste of a guard the gust passed (l.502) [the rally's link, speed only; types.ts, E7 (a): "it has
+//   no field here"]: the guards hasted and the tick each haste ends stand in the bag (`hasted`); this role
+//   moves no guard, so nothing here makes one faster.
 // WRITTEN ON THE GUARDS since CONTRACT 3 (E7; `writeGuards`, last thing on every tick):
 // - `Enemy.takenMult` (l.477): a guard inside `warlord.banner_radius_L` of the planted, standing banner takes
 //   the damage less `warlord.banner_guard_share`; not in the Warlord's opening (l.483), not while a stagger
@@ -42,7 +46,7 @@
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { BossFight, Ctx, DamageClass, Enemy, HazardShape, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
@@ -141,8 +145,10 @@ export interface WarlordSeams extends BeatSeams {
    * run to them (kept for the picture in the bag's `trails`; no hazard, they never hurt, l.160), and how
    * long those run, `trailS`. A mark outside the ring wall is brought to it; a mark nearer the rider than
    * the card's length is left out, as of the kit's own (l.490, LA4 l.160). Null, or no seam: the kit's marks.
+   * A neutral shape is any shape of the contract (HazardShape: a box, a holed shape too), since it is kept
+   * for the picture alone and no reader of the sim tests it (the mapper's row O895).
    */
-  marksOf?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { marks: Vec[]; neutral: Shape[]; trailS: number } | null;
+  marksOf?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { marks: Vec[]; neutral: HazardShape[]; trailS: number } | null;
   /**
    * Asked whenever the role counts its guards against its cap: how many places of the cap the land's
    * signature keeps for helpers that are no body among the enemies (LA5-frostpeak-pass.md l.132 "Two Rime
@@ -216,12 +222,12 @@ export interface WarlordKit extends RoleKit {
   /** Its walk, in L a second (Slow, l.477), and its run (Run), for a land's signature that makes it run. */
   walkLs: number;
   runLs: number;
-  /** How far it keeps from the rider; null while the data does not name it. */
+  /** How far it keeps from the rider (`warlord.keep_L`); null on a data set that does not name it. */
   keepL: number | null;
-  /** How near the banner a guard takes less damage, and that share; the radius null while unnamed. */
+  /** How near the banner a guard takes less damage (`warlord.banner_radius_L`), and that share; the radius null on a data set that does not name it. */
   bannerL: number | null;
   bannerGuardShare: number;
-  /** How far the guards keep off in the Warlord's own tells; null while the data does not name it. */
+  /** How far the guards keep off in the Warlord's own tells (`warlord.guard_keep_L`); null on a data set that does not name it. */
   guardKeepL: number | null;
   helperCap: number;
   /** The guards' behaviours, and how many of each the cap leaves room for. */
@@ -383,7 +389,7 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
    * Call to Arms: the neutral trails the land's signature runs to the entry marks (WarlordSeams.marksOf),
    * from the lock to the tick they end. Null: none.
    */
-  trails: { shapes: Shape[]; from: Tick; until: Tick } | null;
+  trails: { shapes: HazardShape[]; from: Tick; until: Tick } | null;
   /** The guards whose banner glow a stagger took (Stagger.noGlow), while the stagger's stand lasts. */
   noGlow: number[];
   /** The guards a stagger paused, and the tick each pause ends (Stagger.hold). */
@@ -1188,7 +1194,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   /**
    * What a stagger takes from the guards (Stagger; LA4-scorched-wastes.md l.158 "collapses the opposite
    * flank's banner guard buff, pauses that opposite flank's guards ..., cancels the upcoming W2 haste if
-   * queued next"). It stands in the bag; nothing is written on a guard yet (the file's head, WAITS).
+   * queued next"). It stands in the bag; `writeGuards` reads the glow taken and the pause from there on the
+   * same tick, and the Roar reads `noHaste` when its gust blows.
    * PICK (LA4-scorched-wastes.md l.158 names no time the collapsed glow stays down): while the stagger's
    * stand lasts.
    */

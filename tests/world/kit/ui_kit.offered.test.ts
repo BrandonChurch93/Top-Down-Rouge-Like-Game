@@ -53,7 +53,13 @@ const NINE = 'until well.art is painted as a nine-slice';
 /** How many letters of a note a failure shows: the test's own, no number of the game. */
 const SHOWN = 72;
 
-const made = build(ROOT);
+/**
+ * THE PIECES AS CUT (KIT 32): this file holds each offered piece to its take, its shape and the numbers read on
+ * it, so it reads the kit before any trim. A piece no window draws as large as it is cut ships smaller, and
+ * tests/world/kit/ui_kit.trim.test.ts holds that: the made file to the file read here, and its row to the row
+ * read here but for its px (size, frame and cuts, in the made file's px).
+ */
+const made = build(ROOT, { trim: {} });
 const parts = (made.register as { parts: Record<string, Row>; lacking: { name: string }[] }).parts;
 const files = made.files as Map<string, Uint8Array>;
 const pictureOf = (name: string): Picture => decodePng(Buffer.from(files.get(parts[name]!.file)!), name) as Picture;

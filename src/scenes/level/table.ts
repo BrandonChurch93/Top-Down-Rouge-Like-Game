@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, FLASHING, ITEM_KINDS, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { BARRIER, FLAG, FLASHING, ITEM_KINDS, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
 import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -12,7 +12,7 @@ import { lookFor } from '../../world/index';
 import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
-import { gateWidthL } from './kinds';
+import { gateWidthL, shotLiftL, shotShadow } from './kinds';
 import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
 import type { GivePart, GiveWay } from './give-way';
 import { isWallFoot } from './wall-foot';
@@ -799,9 +799,25 @@ function arena(it: DrawItem, s: PartSink): void {
   if (locked) markLine(s, 'arena', it.x, it.y, r, COLOUR.arena, ALPHA.arena * t);
 }
 
+/** A shot's height and its shadow, read once (kinds.ts, shotLiftL and shotShadow). */
+let shotLift = -1;
+let shotShade: ReturnType<typeof shotShadow> | undefined;
+
+/**
+ * A shot in flight: its shadow on the ground point (the item's place: where it can hit), then the missile
+ * and its tail the flight height up the screen (game-plan/BALANCE-feel.md l.198 and l.200;
+ * game-plan/ENEMIES-behaviours.md l.246, "Shoot at height visually but use a small ground shadow").
+ * PICK (game-plan/BALANCE-feel.md l.205, "the shadow is drawn with the other contact shadows, over floor and
+ * ground marks", the missile "above every body"): a stand-in's shadow is laid with its missile, in the shot's
+ * own place of the order, and so over a body it passes; a shadow under the bodies is a second item of the
+ * list, the painted shot's.
+ */
 function shot(it: DrawItem, s: PartSink): void {
-  capsule(s, it.x2, it.y2, it.x, it.y, it.size * 0.5, COLOUR.shot, ALPHA.trace);
-  s.add('disc', it.x, it.y, it.size, it.size, 0, COLOUR.shot, 1);
+  if (shotShade === undefined) { shotLift = shotLiftL(); shotShade = shotShadow(); }
+  s.add('disc', it.x, it.y, it.size * shotShade.wShare, it.size * shotShade.hShare, 0, shotShade.colour, shotShade.alpha);
+  const y = it.y - shotLift;
+  capsule(s, it.x2, it.y2 - shotLift, it.x, y, it.size * 0.5, COLOUR.shot, ALPHA.trace);
+  s.add('disc', it.x, y, it.size, it.size, 0, COLOUR.shot, 1);
 }
 
 /**
@@ -1094,6 +1110,17 @@ const SOLID_ROW: Record<(typeof SOLID_CLASSES)[number], (it: DrawItem, s: PartSi
 const EDGE_SOLIDS: readonly SolidClass[] = [MAP_WALL, MAP_GATE];
 
 /**
+ * The classes of a solid the stand-in draws by the shape alone: a walled map's edge (EDGE_SOLIDS) and a
+ * raised solid (kinds.ts, BARRIER; the lead's order of Dec 5, 2026, 3:56 AM MT: "a plain working look that
+ * reads as a solid is enough for the first round").
+ * PICK (game-plan/ENEMIES-bosses.md l.444, ENEMIES-lords.md l.87 and ENEMIES-behaviours.md l.510 name a
+ * drum, a wall and a ridge and no picture of any; a Barrier holds a shape, an owner and no card): every
+ * barrier is drawn as a Long solid where it has a spine and as a Small one where it is round, whoever laid
+ * it. To undo: a painter named for ('solid', BARRIER), or a row of its own here.
+ */
+const SHAPED_SOLIDS: readonly SolidClass[] = [...EDGE_SOLIDS, BARRIER];
+
+/**
  * What tells a gate from the wall it stands in (the lead's order of Dec 4, 2026, 6:17 AM MT: "a GATE's
  * stand-in is told from the wall it stands in, so that the eye sees where a Plunderer leaves ... the plainest
  * form that reads at 100 percent in the four windows"; the manager's BUILD-49 35, 1): over the wall's own
@@ -1126,7 +1153,7 @@ function gateOpening(it: DrawItem, s: PartSink): void {
 }
 
 function solid(it: DrawItem, s: PartSink): void {
-  const row = EDGE_SOLIDS.includes(it.look as SolidClass) ? (it.x2 !== 0 || it.y2 !== 0 ? SOLID_ROW.long : SOLID_ROW.small) : SOLID_ROW[it.look as (typeof SOLID_CLASSES)[number]];
+  const row = SHAPED_SOLIDS.includes(it.look as SolidClass) ? (it.x2 !== 0 || it.y2 !== 0 ? SOLID_ROW.long : SOLID_ROW.small) : SOLID_ROW[it.look as (typeof SOLID_CLASSES)[number]];
   if (!row) throw new Error(`The scene has no row for the solid class "${it.look}" (id ${it.id})`);
   const r = it.size;
   if (it.clearedAt !== undefined) {

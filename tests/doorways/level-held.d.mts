@@ -1,0 +1,7 @@
+export interface LevelRow { bytes: number; names: string[] }
+export interface LandFile { file: string; bytes: number; [key: string]: unknown }
+export const LEVELS: string;
+export const GROUP_FIELD: string;
+export const COLUMNS: { readonly level: string; readonly bytes: string; readonly names: string };
+export function levelsOf(text: string): Map<string, LevelRow>;
+export function levelFiles<T extends LandFile>(ask: { land: T[]; level: string | null; levels: Map<string, LevelRow> | null | undefined; groupOf: (file: string) => string | null | undefined }): { files: T[]; rest: T[]; whole: boolean; groups: string[]; tableBytes: number | null };

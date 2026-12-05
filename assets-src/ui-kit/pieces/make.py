@@ -22,6 +22,15 @@ A CUT piece (`cut`, the Defeat art; the lead's order of Dec 3, 2026, 8:14 PM MT)
 box of the picture Brandon picked (`take`, its byte copy under original/picked/), pixel for pixel: no pixel
 is made, scaled or repainted. The boxes are those of cut B of the working sheet (proof_defeat_art.py,
 KNIGHT_AND_SWORD and KNIGHT with that script's 7 px above and below; READ on the picture, RECIPE of the sheet).
+A FIGURE CUT ALONE (`alone`, the Title's default rider; the lead's ruling of Dec 5, 2026, 12:51 AM MT, (6): "you
+hand the default figure's cut on clear as a row of its own (the approved KN1-1 ...), NOT APPROVED as a cut") is
+a `cut` of a sheet on clear with the paint of its neighbours, which reaches into its box, made clear: the
+record's own rule of a figure of a sheet (research/round7/compose/art/artlib.py l.33 to l.57, `piece`: the
+painted pixels, alpha over 8, joined by `join` px into figures; a figure that lies whole in the box is kept, and
+every pixel of no kept figure is made clear). No pixel is made, scaled or repainted, and NO ALPHA IS LIFTED: a
+pixel kept is the approved picture's pixel, a pixel not kept keeps its colour and gets the alpha 0. The box and
+the `join` are the record's row `knight` (research/round7/compose/art/art_index.json: `box` [38, 238, 792, 543],
+`join` 6), places on the picture in its own px, no number of the game.
 THE TWO CHESTS SEEN FROM THE FRONT (`chest`, KIT 24; the lead's words of Dec 4, 2026, 7:47 and 7:57 AM MT: "The
 alpha is lifted when it is cut as a piece, by script, and the cut says so"; "both cut on canvases of one width,
 the body at one scale, the open one taller by its lid"). Each take: (1) ITS ALPHA IS LIFTED: the tool leaves the
@@ -55,8 +64,8 @@ A piece is bound to its name in binds.json only after the lead has seen its take
 Needs Pillow; a piece with `line_of`, a chest and a part of the divider need numpy (`line_of` and `lid` scipy too). Reads
 no clock and no random number.
 """
-import io, os, sys
-from PIL import Image
+import io, json, os, sys
+from PIL import Image, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.dirname(HERE)
@@ -66,6 +75,15 @@ SRC = os.path.dirname(HERE)
 # icon.skip 75 x 62, icon.banish 72 x 72 (MEASURED, original/redraw/). The largest an arrow is drawn in the
 # four windows is far below it (19.5 px on the wide window, src/ui/layouts/hud/hud_guide_arrows_off_computer.json).
 ICON = 75
+# A PIECE REDUCED ONCE FROM A TAKE IS MADE AT THE HEIGHT OF ITS WIDEST DRAW (the lead's rulings of Dec 5, 2026,
+# 2:12 AM MT, "no picture under its widest draw", and 2:18 AM MT, (a): "the four icons (resume, restart, quit,
+# close) cut again from their 1254 px takes at their widest draw ...: free and exact"). The height is the
+# measure's, by the piece's name (assets-src/ui-kit/trim/asked.json `recut`, written by
+# pipeline/art/ui_kit.trim.mjs from the game's own composer in every window the game is shown or recorded in);
+# a piece the measure does not name keeps the kit's icon size. What a piece is of its take does not change: the
+# same box, the same share of a square, the same line beside the kit's; only how many px it is made at.
+RECUT = os.path.join(SRC, 'trim', 'asked.json')
+HIGH = {n: r['high'] for n, r in (json.load(open(RECUT, encoding='utf8')).get('recut', {}) if os.path.exists(RECUT) else {}).items()}
 # An alpha this high is whole: the tool's inside is 250 to 254.
 WHOLE = 250
 # A pixel fainter than this is not drawn: the drawn box is cut by it.
@@ -74,6 +92,8 @@ DRAWN = 8
 # The picture Brandon picked for Defeat (game-plan/LEAD-RULINGS.md l.101, LR75), the clean copy, byte for byte.
 PICKED = 'original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png'
 
+# The approved picture of the knight on his horse, KN1-1, the left figure of three on the sheet KN1, byte for byte.
+KN1 = 'original/picked/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png'
 PIECES = {
     # The layout draws the arrow pointing up in the marker of the top side and turns it for the other sides
     # (src/ui/edge-marker.ts l.95 on); the tool drew it pointing right: one quarter turn against the clock.
@@ -106,6 +126,9 @@ PIECES = {
     # picked picture in its own px, no number of the game. NOT APPROVED: a working picture.
     'art.defeat.knight.sword.png': {'take': PICKED, 'cut': (50, 418, 460, 612)},
     'art.defeat.knight.png': {'take': PICKED, 'cut': (50, 418, 460, 559)},
+    # The Title's default rider: the approved KN1-1 alone on clear (the record's row `knight`, its box as left,
+    # top, right, bottom; `alone` is the record's `join`). NOT APPROVED as a cut.
+    'art.title.rider.png': {'take': KN1, 'cut': (38, 238, 38 + 792, 238 + 543), 'alone': 6},
     # KIT 24. The chest seen from the front, closed and open: take 1 of each, KEPT AS WORKING LOOKS by the lead's
     # words of Dec 4, 2026, 7:47 and 7:57 AM MT, NOT APPROVED (the faults: binds.json and RECIPE.md). The two are
     # made together (`chests`): one width, the body at one scale.
@@ -305,11 +328,53 @@ def caps(im):
     return tip, end
 
 
+def alone(im, box, join):
+    """The picture with every pixel made clear that is of no figure lying whole in the box (artlib.py `piece`).
+    Painted is an alpha over DRAWN; the painted pixels grown by `join` steps up, down, left and right are the
+    figures' ground; a figure is what hangs together on that ground by those four ways. A figure with a painted
+    pixel outside the box is not kept: found by spreading, on the ground, from every painted pixel outside the
+    box until nothing more is reached. What is reached, and what is no ground at all, gets the alpha 0.
+    Only the box with a rim around it is read: a way over the ground from far outside into the box passes, in a
+    rim wider than twice `join`, within `join` px of a painted pixel that lies outside the box and in the rim,
+    and hangs together with it; so nothing farther away changes what is reached in the box."""
+    rim = 3 * join + 1
+    near = (max(0, box[0] - rim), max(0, box[1] - rim), min(im.width, box[2] + rim), min(im.height, box[3] + rim))
+    whole, im = im, im.crop(near)
+    box = (box[0] - near[0], box[1] - near[1], box[2] - near[0], box[3] - near[1])
+    a = im.getchannel('A')
+    painted = a.point(lambda v: 255 if v > DRAWN else 0)
+
+    def grown(mask):
+        # One step up, down, left and right; nothing comes in over an edge (a paste, not a wrapping offset).
+        out = mask.copy()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            moved = Image.new('L', mask.size, 0)
+            moved.paste(mask, (dx, dy))
+            out = ImageChops.lighter(out, moved)
+        return out
+
+    ground = painted
+    for _ in range(join): ground = grown(ground)
+    reached = painted.copy()
+    reached.paste(0, box)  # the painted pixels outside the box
+    while True:
+        more = ImageChops.darker(grown(reached), ground)
+        if ImageChops.difference(more, reached).getbbox() is None: break
+        reached = more
+    kept = ImageChops.darker(ground, ImageChops.invert(reached))
+    im.putalpha(ImageChops.darker(a, kept))
+    # Outside the rim nothing is judged, and nothing of it is in the cut: the picture is given back whole.
+    out = whole.copy()
+    out.paste(im, near[:2])
+    return out
+
+
 def make(spec):
     if spec.get('chest'): return png(CHESTS[spec['take']])
     if spec.get('divider'): return png(divider(spec))
     if spec.get('cut'):
         im = Image.open(os.path.join(SRC, spec['take']))
+        if spec.get('alone'): im = alone(im.convert('RGBA'), spec['cut'], spec['alone'])
         im = im.crop(spec['cut'])
         out = io.BytesIO()
         im.save(out, 'PNG', optimize=False, compress_level=9)
@@ -324,13 +389,14 @@ def make(spec):
     a = im.getchannel('A').point(lambda v: 255 if v >= WHOLE else v)
     im.putalpha(a)
     im = im.crop(a.point(lambda v: 255 if v > DRAWN else 0).getbbox())
-    k = ICON / (max(im.size) if spec.get('square') else im.height)
+    high = HIGH.get(spec['name'], ICON)
+    k = high / (max(im.size) if spec.get('square') else im.height)
     if spec.get('line_of'): k *= line(Image.open(os.path.join(SRC, spec['line_of']))) / line(im)
     size = (max(1, round(im.width * k)), max(1, round(im.height * k)))
     im = im.convert('RGBa').resize(size, Image.LANCZOS).convert('RGBA')
     if spec.get('square'):
-        clear = Image.new('RGBA', (ICON, ICON), (0, 0, 0, 0))
-        clear.paste(im, ((ICON - im.width) // 2, (ICON - im.height) // 2))
+        clear = Image.new('RGBA', (high, high), (0, 0, 0, 0))
+        clear.paste(im, ((high - im.width) // 2, (high - im.height) // 2))
         im = clear
     out = io.BytesIO()
     im.save(out, 'PNG', optimize=False, compress_level=9)
@@ -347,7 +413,7 @@ def main():
     for name, spec in PIECES.items():
         if spec.get('chest'): CHESTS[spec['take']] = made[name]
     for name, spec in PIECES.items():
-        data, size = make(spec)
+        data, size = make({**spec, 'name': name[:-len('.png')]})
         path = os.path.join(HERE, name)
         if check:
             if not os.path.exists(path) or open(path, 'rb').read() != data:
