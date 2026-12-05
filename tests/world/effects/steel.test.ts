@@ -9,7 +9,7 @@ import { KEEP } from '../../../src/world/floors/look';
 import { ANY, lookFor } from '../../../src/world/index';
 import { DEATH_AND_HIT_LINES, GUARD, PACK, STONE, deathFacts, dustKept, effects, installEffects, packedUpToL, paintedForL, setEffects, settingsAtStart } from '../../../src/world/effects/index';
 import { RING_LOOKS } from '../../../src/world/effects/rings';
-import { STATUS_KIND, STATUS_LOOKS } from '../../../src/world/effects/status';
+import { RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS } from '../../../src/world/effects/status';
 import { SWING_KIND } from '../../../src/world/effects/swing';
 import { RALLY_LOOK } from '../../../src/world/effects/banner';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
@@ -415,17 +415,20 @@ describe('installEffects', () => {
     const swing = `${PACK}|${SWING_KIND}|${ANY}|${ANY}`;
     // and after the swing the one line of the War Banner's outline (banner.test.ts), the last of all
     const outline = `${PACK}|warning|${RALLY_LOOK}|${ANY}`;
-    const tail = rings.length + marks.length + 1 + 1;
+    // and after it the one line of the pennant of a body the Rally stands on (pennant.test.ts), the last of all
+    const pennant = `${PACK}|${STATUS_KIND}|${RALLIED_LOOK}|${ANY}`;
+    const tail = rings.length + marks.length + 1 + 1 + 1;
     const weapons = lines.slice(DEATH_AND_HIT_LINES, -1 - tail);
     expect(weapons.length).toBeGreaterThan(0);
     expect(weapons.every((l) => l.startsWith(`${PACK}|shape|`) && l.endsWith(`|${ANY}`))).toBe(true);
     // and the scene's line from the knight to a hit, which stood for the weapons, is laid no more
     expect(lines.at(-1 - tail)).toBe(`${PACK}|trace|${ANY}|${ANY}`);
     // then the field's small lights, the marks of a body, the swing, and last the Banner's outline
-    expect(lines.slice(-tail, -marks.length - 2)).toEqual(rings);
-    expect(lines.slice(-marks.length - 2, -2)).toEqual(marks);
-    expect(lines.at(-2)).toBe(swing);
-    expect(lines.at(-1)).toBe(outline);
+    expect(lines.slice(-tail, -marks.length - 3)).toEqual(rings);
+    expect(lines.slice(-marks.length - 3, -3)).toEqual(marks);
+    expect(lines.at(-3)).toBe(swing);
+    expect(lines.at(-2)).toBe(outline);
+    expect(lines.at(-1)).toBe(pennant);
     expect(installEffects()).toBe(n);
     expect(installEffects()).toBe(n);
     // under Node no pack is entered: the scene keeps its stand-ins

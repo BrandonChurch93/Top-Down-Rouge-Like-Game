@@ -11,7 +11,7 @@ import { describe, expect, it, vi } from 'vitest';
 // whole run on two cores has made a file many times slower. No number of the game.
 const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, levels } from '../../../src/data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, levels } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
 import { leftOf, rightOf, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { AnyShape, Bounds, Enemy, Hazard, Shape, Solid, Vec } from '../../../src/sim/contract/index';
@@ -200,6 +200,8 @@ describe('the Bombardier\'s kit', () => {
     expect(k.barrel).toEqual({
       name: kitCard('Bo4').name, class: 'Heavy', radiusL: kitCardNumber('Bo4', 'Tell', 'radius_L'), tellS: n(f, 'bombardier.barrel.tell_s'),
       windupS: kitCardDurationS('Bo4', 'Wind-up'), strikeS: kitCardDurationS('Bo4', 'Strike'), recoveryS: 0,
+      // The counted fuse marks of the tell (l.409 "three fuse marks on its rim burn down one after another, 0.8 s each"), off the card's words.
+      marks: kitNumber('Bo4', 'Tell', 'count'), markS: kitCardNumber('Bo4', 'Tell', 'time_s'),
     });
   });
 });

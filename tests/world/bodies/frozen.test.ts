@@ -15,6 +15,7 @@ import { SHOWN_STATUSES } from '../../../src/sim/contract/types';
 import { proseNumber, settingWord } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { BODY_TEST_LIMIT_MS } from './limit';
+import { withWord } from './made';
 
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
@@ -27,12 +28,13 @@ function sink(now: number, more: Record<string, unknown> = {}): { pics: Pic[]; s
   const pics: Pic[] = [], shapes: Shape[] = [], order: string[] = [];
   return {
     pics, shapes, order,
-    sink: {
+    // the sink has the word `shapeOf`: a made flash is written down under its flash frame's name (./made.ts)
+    sink: withWord({
       now,
       add: (shape, x, y, sx, sy, rot, colour, alpha) => { shapes.push({ shape, x, y, sx, sy, rot, colour, alpha }); order.push(`shape ${shape}`); },
       picture: (frame, x, y, sx, sy, rot, tint, alpha, _ax, _ay, add) => { pics.push({ frame, x, y, sx, sy, rot, tint, alpha, add: add === true }); order.push(frame); },
       ...more,
-    } as WorldSink,
+    } as WorldSink),
   };
 }
 /**

@@ -6,7 +6,7 @@ import type * as SimModule from '../src/sim/index';
 import type { CapRowName, InputBody, LevelId, Modules, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../src/sim/contract/index';
 import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, FEEL_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readCardScore, readModelOutput, readModelSeeds, readPickupShare, readRecipes, readTopHudShare } from './plan';
 import { readTargetsMore } from './bands';
-import { barViewOf } from './bar-view';
+import { barViewOf, owedRule } from './bar-view';
 import type { BarKind, BarRule } from './bar-view';
 import type { LevelFacts, RiderName } from './plan';
 import { playRun } from './play';
@@ -207,6 +207,112 @@ export function tableDifference(made: string, committed: string): { line: number
   return null;
 }
 
+/** The data set's hash as a table's head names it (bots/table.ts: "data <hash>"): the word and a sha256 in hex. Not a number of the game: the length of a sha256's hex. */
+const DATA_HASH = /\bdata ([0-9a-f]{64})\b/;
+const DATA_HASHES = new RegExp(DATA_HASH.source, 'g');
+/** How much of a differing line is shown, and how much of it before the first character that differs (the print's own shape, no number of the game). */
+const SHOWN_CHARS = 200;
+const SHOWN_BEFORE = 40;
+
+/** A line at which two tables differ, commits apart. `dataAlone`: the two are equal but for the data set's hash. */
+export interface TableLine {
+  line: number;
+  made: string;
+  committed: string;
+  dataAlone: boolean;
+}
+
+/** What differs between a made table and the committed one, commits apart. */
+export interface TableDifferences {
+  /** Every line at which the two differ, in the table's order (counted as tableDifference counts). */
+  lines: TableLine[];
+  /** The data set's hash of each, where each names one and the two are not the same; else null. `line`: where the made table names it. */
+  data: { line: number; made: string; committed: string } | null;
+}
+
+/**
+ * EVERY line at which two tables differ, commits apart, with the data set's hash named apart (the lead's order
+ * of Dec 5, 2026, 1:06 AM MT, row O1376: "names EVERY differing line ... with the data hash of line 3 named
+ * apart, so that a red M5 says at once whether it is the data set alone"). The lines are compared as
+ * tableDifference compares them; a line is `dataAlone` when it is equal once the hash is left out of both.
+ */
+export function tableDifferences(made: string, committed: string): TableDifferences {
+  const a = elitesApart(made, committed) ? withoutElites(comparable(made)) : comparable(made);
+  const b = comparable(committed);
+  const lines: TableLine[] = [];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const [x, y] = [a[i], b[i]];
+    if (x === y) continue;
+    const dataAlone = x !== undefined && y !== undefined && x.replace(DATA_HASHES, 'data') === y.replace(DATA_HASHES, 'data');
+    lines.push({ line: i + 1, made: x ?? '(no line)', committed: y ?? '(no line)', dataAlone });
+  }
+  const named = (of: string[]) => {
+    const at = of.findIndex((line) => DATA_HASH.test(line));
+    return at < 0 ? null : { line: at + 1, hash: DATA_HASH.exec(of[at]!)![1]! };
+  };
+  const [mine, theirs] = [named(a), named(b)];
+  const data = mine && theirs && mine.hash !== theirs.hash ? { line: mine.line, made: mine.hash, committed: theirs.hash } : null;
+  return { lines, data };
+}
+
+/** Line numbers in words, a run of neighbours as one: "3, 193 to 195". */
+export function lineList(lines: readonly number[]): string {
+  const out: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    let j = i;
+    while (j + 1 < lines.length && lines[j + 1] === lines[j]! + 1) j++;
+    out.push(j === i ? `${lines[i]}` : `${lines[i]} to ${lines[j]}`);
+    i = j;
+  }
+  return out.join(', ');
+}
+
+/** The two texts of a differing line, each cut to the same span round the first character that differs. */
+export function shownPair(made: string, committed: string): { made: string; committed: string } {
+  let first = 0;
+  while (first < made.length && first < committed.length && made[first] === committed[first]) first++;
+  const from = Math.max(0, first - SHOWN_BEFORE);
+  const cut = (text: string) => `${from > 0 ? '...' : ''}${text.slice(from, from + SHOWN_CHARS)}${text.length > from + SHOWN_CHARS ? '...' : ''}`;
+  return { made: cut(made), committed: cut(committed) };
+}
+
+/** What --check says of the made table against the committed one. */
+export interface TableCheck {
+  pass: boolean;
+  /** The words for the command's last line (the gate reads that line alone, tools/gate.mjs, lastLineOf). */
+  said: string;
+  /** A line for every differing line, to print before the last line; empty when the tables are equal. */
+  detail: string[];
+}
+
+/**
+ * The made table against the committed one (`null`: there is none), commits apart. A red names in its last
+ * line how many lines differ and which, whether the data set is another and whether anything differs beside
+ * it, and the first differing line's two texts; `detail` holds the two texts of every differing line.
+ */
+export function tableCheck(made: string, committed: string | null, table: string): TableCheck {
+  if (committed === null) return { pass: false, said: `there is no committed table ${table} to compare with`, detail: [] };
+  const { lines, data } = tableDifferences(made, committed);
+  if (lines.length === 0) {
+    return { pass: true, said: `the table equals ${table}, commits apart${elitesApart(made, committed) ? ' and the section of the elites apart, which the committed table was made before' : ''}`, detail: [] };
+  }
+  const count = (n: number) => `${n} ${n === 1 ? 'line' : 'lines'}`;
+  const text = (l: TableLine) => {
+    const shown = shownPair(l.made, l.committed);
+    return `made "${shown.made}" against committed "${shown.committed}"`;
+  };
+  const beside = lines.filter((l) => !l.dataAlone);
+  const alone = lines.filter((l) => l.dataAlone);
+  const dataSaid = data
+    ? `the data set is another (line ${data.line}: made data ${data.made} against committed data ${data.committed})`
+    : 'the data set is the same or not named in both';
+  const detail = lines.map((l) => `bots: the table differs at line ${l.line}${l.dataAlone ? " (the data set's hash alone)" : ''}: ${text(l)}`);
+  const said = beside.length === 0
+    ? `the table differs from ${table} by the data set alone, commits apart: ${dataSaid}; ${count(alone.length)} (${lineList(alone.map((l) => l.line))}) differ by its hash and every other line is equal`
+    : `the table differs from ${table} at ${count(beside.length)} beside the data set's hash, commits apart: ${dataSaid}; the lines: ${lineList(beside.map((l) => l.line))}; the first, line ${beside[0]!.line}: ${text(beside[0]!)}`;
+  return { pass: false, said, detail };
+}
+
 /** PICK (the gate names out/work/bots/<level>/<rider>/seed-<n>.json and no place for the model's way): its rides lie in <rider>.model-way beside. */
 export function replayPath(level: LevelId, rider: RiderName, modelWay: boolean, seed: number): string {
   return `${REPLAY_FOLDER}/${level}/${rider}${modelWay ? '.model-way' : ''}/seed-${seed}.json`;
@@ -218,17 +324,18 @@ export function replayPath(level: LevelId, rider: RiderName, modelWay: boolean, 
  */
 /**
  * The top HUD strip as the app composes it (work/CAMERA.md, G and H): the share of the window's height, from the
- * pure function of src/ui/ the command's caller hands in, with a word on where it is from. Without it the plan's
- * share of the window's shape stands. `viewOf` is the window's whole view as the app hands it to the rules (the
- * app's windowView, the one call its start and its every input `view` are made by): the ground, the strip of a
- * kind of the boss's bar (no kind named: the plain bar's) and the HUD's parts over the field; without it a view
- * is the ground and the share alone. `bar` is the app's rule of which kind a run is told and when
- * (bots/bar-view.ts): with the two a ride holds the view the app tells, without them the view it began with.
+ * pure function of src/ui/ the command's caller hands in, with a word on where it is from. `viewOf` is the
+ * window's whole view as the app hands it to the rules (the app's windowView, the one call its start and its
+ * every input `view` are made by): the ground, the strip of a kind of the boss's bar (no kind named: the plain
+ * bar's) and the HUD's parts over the field. `bar` is the app's rule of which kind a run is told and when
+ * (bots/bar-view.ts). Both are owed (the lead's order of Dec 5, 2026, 1:24 AM MT): with the two a ride holds
+ * the view the app tells; a strip without them is refused (startWindow), where before the view fell without a
+ * word to the ground and the share alone.
  */
 export interface HudStrip {
   shareOf(windowName: string, size: { width: number; height: number }): number;
-  viewOf?(windowName: string, size: { width: number; height: number }, data: SimData, kind?: BarKind): ViewSize;
-  bar?: BarRule;
+  viewOf(windowName: string, size: { width: number; height: number }, data: SimData, kind?: BarKind): ViewSize;
+  bar: BarRule;
   from: string;
 }
 
@@ -236,12 +343,16 @@ export interface HudStrip {
  * PICK (the plan names no window and no cap row for the riders): the wide window of config/showcase.json with
  * its top HUD strip at the first Text size, on the cap row Computer.
  */
-export function startWindow(sim: Pick<SimApi, 'viewOf'>, io: Pick<CommandIo, 'read'>, data: SimData, strip?: HudStrip) {
+export function startWindow(_sim: unknown, io: Pick<CommandIo, 'read'>, data: SimData, strip: HudStrip) {
+  // `_sim` keeps the place it had (the contract's viewOf made the view that is refused now), so that a caller
+  // of before meets the words of owedRule and no other throw.
+  const rule = owedRule(strip, 'startWindow (bots/command.ts)');
   const wide = (JSON.parse(io.read(SHOWCASE_FILE)) as { windows: Record<string, { width: number; height: number }> }).windows[WINDOW_NAME]!;
+  /** The plan's share for the window's shape: printed beside the app's, and no view is made of it. */
   const hud = readTopHudShare(io.read(FEEL_FILE), wide.width / wide.height);
-  const share = strip ? strip.shareOf(WINDOW_NAME, wide) : hud.value;
-  /** The window's view under a kind of bar: the app's whole view where it is handed in, else the ground under the share. */
-  const viewOfKind = (kind?: BarKind): ViewSize => (strip?.viewOf ? strip.viewOf(WINDOW_NAME, wide, data, kind) : sim.viewOf(wide.width / wide.height, data, share));
+  const share = rule.shareOf(WINDOW_NAME, wide);
+  /** The window's view under a kind of bar: the app's whole view. */
+  const viewOfKind = (kind?: BarKind): ViewSize => rule.viewOf(WINDOW_NAME, wide, data, kind);
   return { view: viewOfKind(), share, hud, viewOfKind };
 }
 
@@ -257,7 +368,7 @@ export function unlockNote(unlock: readonly string[] | undefined): string {
   return `NO RIDE OF THE GATE: every start of this table holds in its pool (RunStart.poolUnlocks, the word --unlock) ${unlock.join(', ')}; a new save's first Ride holds none of them.`;
 }
 
-export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit = '', rules = '', strip?: HudStrip): CommandResult {
+export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit: string, rules: string, strip: HudStrip): CommandResult {
   if (!sim.createSim) throw new Error('src/sim/index.ts gives no createSim: the loop of the rules (src/sim/loop/) is not on this branch yet');
   const createSim = sim.createSim;
   const data = sim.buildData();
@@ -274,13 +385,12 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   const score = readCardScore(modelText).value;
   const modelSeeds = readModelSeeds(modelText).value;
   const recipes = readRecipes(io.read(SYSTEMS_FILE), io.read(BUILD_FILE), weaponIdsByName(data)).value;
-  // The window's view with its top HUD strip (work/CAMERA.md): the share of the height the app's own function
-  // measures on the composed HUD, or without it the plan's share for the window's shape; through the contract's
-  // viewOf, which gives hudTop = share x h.
+  // The window's view with its top HUD strip (work/CAMERA.md): the app's whole view of the window, and the share
+  // of the height the app's own function measures on the composed HUD. A strip without the app's view is refused.
   const { share, hud, viewOfKind } = startWindow(sim, io, data, strip);
   // The view the app tells (bots/bar-view.ts): the start holds the strip of the level's first bar, and each run
   // is told the next kind's as the app's step() tells it.
-  const barView = barViewOf(strip?.bar, data, args.level, viewOfKind);
+  const barView = barViewOf(strip.bar, data, args.level, viewOfKind);
   const view = barView.start;
   const seeds = args.seeds ?? modelSeeds.seeds;
   const aliveAtS = model.opening?.value.alive.map((a) => a.atS) ?? [];
@@ -318,7 +428,7 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
           const run: SimLike = createSim(structuredClone(start), seed, CAP_ROW, sim.buildModules(), { data, buildCommit });
           const mind = makeMind({ data, seed, score, recipes, modelWay, lord: level.lord });
           const tell = barView.teller();
-          record = playRun(run, mind, { data, aliveAtS, ...(tell ? { tell } : {}) });
+          record = playRun(run, mind, { data, aliveAtS, tell });
           records.push(record);
           played.set(`${startKey}|${seed}`, record);
           const hash = run.hash?.() ?? '';
@@ -351,7 +461,7 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   const stubs = sim.stubModules();
   const standIns = sim.MODULE_NAMES.filter((name) => real[name] === stubs[name]);
   const sameNote = same.length === 0 ? '' : ` The start of ${same.join(' and of ')} equals that of a rider played before it (on a new save the expected rider holds no rank, as the model's own cell reads): its rows are of the same runs, played once.`;
-  const viewNote = `The window: ${show(view.w)} by ${show(view.h)} L (the ${WINDOW_NAME} window of ${SHOWCASE_FILE}), its top HUD strip ${show(share * 100, '%')} of the height (${strip ? `${strip.from}; the plan's share is ${show(hud.value * 100, '%')}, ${hud.file} l.${hud.line}` : `the plan's share, ${hud.file} l.${hud.line}`}), so hudTop ${show(view.hudTop ?? 0)} L in the start.`;
+  const viewNote = `The window: ${show(view.w)} by ${show(view.h)} L (the ${WINDOW_NAME} window of ${SHOWCASE_FILE}), its top HUD strip ${show(share * 100, '%')} of the height (${strip.from}; the plan's share is ${show(hud.value * 100, '%')}, ${hud.file} l.${hud.line}), so hudTop ${show(view.hudTop ?? 0)} L in the start.`;
   const unlocked = unlockNote(args.unlock);
   const note = `${unlocked ? `${unlocked}\n\n` : ''}${RIDER_NOTE}\n\n${viewNote}\n\n${PENDING_NOTE}\n\n` + (standIns.length === 0
     ? `The rules under the riders: every module of src/sim/ is the real one.${rules ? ` ${rules}` : ''}${sameNote}`
