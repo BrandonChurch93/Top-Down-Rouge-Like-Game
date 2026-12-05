@@ -41,6 +41,10 @@ export interface Row {
 /** The files of the walk. */
 export const ROWS: readonly Row[] = [
   {
+    file: 'assets-src/body-la1-brigand-crossbowman/beside-ride.mjs', owner: 'the knight\'s painter (Q4)', sets: ['start'],
+    reason: 'A ride of the rules alone, the stick never touched, in which a Crossbowman and a Herald come to stand beside a Boar Raider, kept as a replay for the game\'s own page: a stored ride\'s start with its level changed, firstRun false, the app\'s own view of the window (src/world/rider/dev/ride-view.mjs) and, with --kept, keptAlive. A replay it writes is not a player\'s ride.',
+  },
+  {
     file: 'src/scenes/level/dev/demo-state.ts', owner: 'the scene\'s builder (F)', sets: ['bare', 'wave', 'boss', 'health'],
     reason: 'The demo states of the scene\'s dev page, stills and tests: a fixture with bodies, marks and things laid by the adders, the wave\'s clock, the boss\'s record and three healths written; "No module of the rules runs here" (its head).',
   },
@@ -90,7 +94,7 @@ export const ROWS: readonly Row[] = [
   },
   {
     file: 'src/world/rider/dev/wall-ride.mjs', owner: 'the knight\'s painter (Q4)', sets: ['start'],
-    reason: 'The ride to a rise at the top wall, kept as a replay: a stored ride\'s start with its level changed and the window\'s view from a window rule of two words (shareOf, familyOf): w, h and the top strip, no view of a bar\'s kind, no bar told. A replay it writes is not a player\'s ride.',
+    reason: 'The ride to a rise at the top wall, kept as a replay: a stored ride\'s start with its level changed and the app\'s own view of the window (src/world/rider/dev/ride-view.mjs: windowView under the bar\'s kind, the bar told as the app\'s step tells it). A replay it writes is not a player\'s ride.',
   },
   {
     file: 'src/world/sheets/dev/level.ts', owner: 'the sheets\' builder (Q1)', sets: ['start'],
