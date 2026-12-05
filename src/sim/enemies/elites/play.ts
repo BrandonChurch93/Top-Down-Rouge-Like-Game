@@ -53,7 +53,11 @@ export interface EliteBag {
   guard: GuardPose;
   /** What was left of each cooldown when the body left (ENEMIES-bosses.md l.71). */
   left: number[];
-  /** The bodies the last rally linked, the tick their links end, and the tick of its one refresh (-1: none waits). */
+  /**
+   * The bodies the last rally linked, the tick it first laid their links to, and the tick of its one refresh
+   * (-1: none waits). No rule reads `rallyUntil` since the refresh lays each link to its own end (`refresh`):
+   * it is the record of the end as it was first laid, kept so that the bag's shape stands.
+   */
   rallied: number[];
   rallyUntil: number;
   refreshAt: number;
@@ -945,15 +949,28 @@ function tendZone(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag): 
 /**
  * "At 1.50 s after S1, one harmless bone chime pulse refreshes the next-Graze boost on each living linked statue
  * that spent it (no new links, no stacking, per `Marching Rally`)" (l.554): the bodies this rally linked that
- * live and are linked still are linked again to the same tick, as the War Banner's hand refreshes its own.
+ * live and are linked still are linked again, each to the end its own link has, as the War Banner's hand
+ * refreshes its own.
  */
 function refresh(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag): void {
   if (bag.refreshAt < 0 || state.clock.tick < bag.refreshAt) return;
   bag.refreshAt = -1;
-  if (state.clock.tick >= bag.rallyUntil) return;
-  const live = bag.rallied.map((id) => enemyById(state, id)).filter((o): o is Enemy => o !== undefined && !o.gone && linked(state, o));
+  // Each link keeps its own end (LR80, LEAD-RULINGS.md l.106: "every clock of a body stands while THAT body is
+  // held"; the enemies' builder's finding of Dec 5, 2026, 6:28 AM MT): a link's end is a clock of the LINKED
+  // body, which the module moves when that body is held; the pulse is the caster's, which `hold` moves. So a
+  // pulse that comes after the end the caster first laid (`bag.rallyUntil`) is not dropped: it passes over
+  // whatever link lives still, and it lays "no new links" (l.554): each one again to the end it has. The end
+  // is the module's record of the link (`ai.rallyUntil`, what Host.link writes and `linked` of ../hand.ts
+  // reads); a body with none, or one that is over, is no living link of this rally. Links of one end go in
+  // one call, in the order of their ends.
+  const tick = state.clock.tick;
+  const endOf = (o: Enemy): number => {
+    const until = o.ai['rallyUntil'];
+    return typeof until === 'number' ? until : tick;
+  };
+  const live = bag.rallied.map((id) => enemyById(state, id)).filter((o): o is Enemy => o !== undefined && !o.gone && linked(state, o) && tick < endOf(o));
   if (live.length === 0) return;
-  host.link(e, live, bag.rallyUntil, false);
+  for (const until of [...new Set(live.map(endOf))].sort((a, b) => a - b)) host.link(e, live.filter((o) => endOf(o) === until), until, false);
   // The contract's Enemy.rallyRefreshedAt (R130; types.ts: "the tick on which a rally's refresh last passed over
   // this linked body ... Written by the body's owner alone ..., on the tick of the refresh"; the lead's order of
   // Dec 4, 2026, 11:03 PM MT; the enemies' builder's line of Dec 5, 1:25 AM MT): on EVERY living link of this
