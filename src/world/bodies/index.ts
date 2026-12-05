@@ -18,6 +18,7 @@ import { regularBody, regularPainter } from './regular';
  * body from its elite part: the regular's keys at the Elite's length, with the elite rim by code (P8).
  * The Ogre-Knight is a regular of the Heavy row (plan.ts, bodyOfPlan: `heavy`): the Heavy column's 27 keys.
  * The Brigand Crossbowman and the Warhorn Herald are 1x regulars from the knight's painter's parts.
+ * The regular Battering Rammer is a regular of the Heavy row from the giants' painter's part.
  */
 export const PAINTED: readonly { readonly id: string; readonly pack: string; readonly part: string; readonly forms: readonly string[]; readonly elite?: true }[] = [
   { id: 'enemy_la1_boar_raider', pack: 'la1', part: 'body-la1-boar-raider', forms: ['regular', 'event', 'helper'] },
@@ -40,6 +41,16 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   // is the scene's missile) and the Rally's ring and links (marks of the ground).
   { id: 'enemy_la1_brigand_crossbowman', pack: 'la1', part: 'body-la1-brigand-crossbowman', forms: ['regular'] },
   { id: 'enemy_la1_warhorn_herald', pack: 'la1', part: 'body-la1-warhorn-herald', forms: ['regular'] },
+  // THE REGULAR BATTERING RAMMER, after the lines that stood. The lead's order of Dec 5, 2026, 3:44 AM MT ("packed
+  // (81 frames) and still a disc"); settled with the giants' painter at 3:52 AM MT: painted by the giants' painter,
+  // in its folder (assets-src/body-la1-battering-rammer/), his line is this folder's. A regular of the Heavy row
+  // by his roster Size (plan.ts, bodyOfPlan: `heavy`; game-plan/ENEMIES-rosters.md, Land 1, 7. Battering Rammer,
+  // `Size: 1.4x`), as the Ogre-Knight: the Heavy column's 27 keys, his walk at the Walk rate, his one card
+  // `Ram, Telegraphed Charger`.
+  // PICK (ENEMIES-rosters.md, the same entry, `First met: Level 3`): the form `regular` alone, as the Ogre-Knight.
+  // NOT THIS PAINTER'S: the charge lane and its band (marks of the ground) and the dust at his feet
+  // (game-plan/ENEMIES-behaviours.md l.209: "Paint dust at the feet separately from the body").
+  { id: 'enemy_la1_battering_rammer', pack: 'la1', part: 'body-la1-battering-rammer', forms: ['regular'] },
 ];
 
 /** One line of the register as a body's folder hands it over: the painter is made once the frames can be asked. */
