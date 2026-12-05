@@ -6,6 +6,9 @@
 //
 // Nothing of bots/ or src/ is written here: the riders' policy, their starts and their one run are imported
 // as they are. No number of the game is typed: the view's area is the data's, the HUD strip the app's.
+import { isDeepStrictEqual } from 'node:util';
+import { comparePlay, differenceWords, isRefusal, replayFaults } from './replay-run.mjs';
+
 export const BOTS = 'bots/index.ts';
 const WINDOW_RULE = 'src/ui/window-rule.ts';
 const HUD_TOP = 'src/ui/hud-top.ts';
@@ -283,3 +286,117 @@ export const fileWord = (text) => String(text).replace(/([a-z0-9])([A-Z])/g, '$1
 
 /** The name of a judged replay's file: the level, the rider, the seed and the window it was recorded in. */
 export const replayName = (level, rider, seed, window) => `${fileWord(level)}-${fileWord(rider)}-seed-${seed}-${fileWord(window)}.json`;
+
+/** How many steps with a wrong view input the guard says one by one; the rest are counted (a number of this tool's own, no number of the game). */
+export const VIEW_FAULTS_SAID = 5;
+
+/** A value as a file would hold it: no key without a value, no class. */
+const asFiled = (value) => JSON.parse(JSON.stringify(value));
+
+/**
+ * THE GUARD OF A PLAYER'S RIDE (the lead's order of Dec 5, 2026, 1:30 AM MT). A ride is a player's when:
+ *   1. its start view equals the app's whole view (src/ui/hud-top.ts, windowView, by windowStart above) of a
+ *      window of the config under the level's first bar;
+ *   2. its cap row is that window's (PICK: game-plan/GAME-PLAN-logic-rulings.md, LR515 (i), as src/app/core.ts
+ *      reads it; the order names the view alone, and a start in a window with another window's cap row is a
+ *      thing no player's page hands the rules; one line to take out);
+ *   3. it holds no keptAlive (RunStart.keptAlive, a test's switch);
+ *   4. every view input is the one the app's rule (barOwedNow, then viewInputOf of the window's view of that
+ *      kind) gives on that step, and none the rule owes is missing;
+ *   5. the file plays again equal to its checkpoints and its end.
+ * A file the rules refuse (another data set, another format) is a fault by name and no throw. A ride that
+ * fails 1 to 3 is not played (`steps` 0). The rule of the bar is the app's own module unless a test hands a
+ * double (`ask.bar`: barMemoAtStart, barOwedNow, viewInputOf); no line of the rule is here.
+ * @param {object} replay a replay file as read
+ * @param {{ rules: { sim: object, data: object, load: (file: string) => Promise<object> }, cfg: object, bar?: object }} ask
+ * @returns {Promise<{ pass: boolean, window: string | null, faults: string[], steps: number, viewInputs: number, owed: number }>}
+ */
+export async function playersRide(replay, ask) {
+  const { rules, cfg } = ask;
+  const { sim, data } = rules;
+  const out = { pass: false, window: null, faults: [], steps: 0, viewInputs: 0, owed: 0 };
+  const done = () => {
+    out.pass = out.faults.length === 0;
+    return out;
+  };
+  try {
+    sim.refuseReplay(replay, data);
+  } catch (error) {
+    if (!isRefusal(error)) throw error;
+    out.faults.push(`refused (${error.name}): ${error.message}`);
+    return done();
+  }
+  const shape = replayFaults(replay);
+  if (shape.length) {
+    out.faults.push(`the file is not played: ${shape.join('; ')}`);
+    return done();
+  }
+  out.viewInputs = replay.inputs.filter((i) => i.type === 'view').length;
+  if (keptAlive(replay)) out.faults.push('keptAlive: the start keeps the knight alive (RunStart.keptAlive), a test\'s switch that no player\'s ride holds');
+
+  // 1. The window: the first of the config whose view under the level's first bar is the start's.
+  const fights = data.level(replay.start.level).fights;
+  const filed = asFiled(replay.start.view ?? {});
+  let found = null;
+  let near = null;
+  // A window of the config is an entry with a width and a height (the list holds a note beside them).
+  const windows = Object.entries(cfg.windows ?? {}).filter(([, size]) => size !== null && typeof size === 'object' && size.width > 0 && size.height > 0).map(([name]) => name);
+  for (const name of windows) {
+    const start = await windowStart(rules, cfg, name);
+    const bar = ask.bar ?? start.hudTop;
+    const first = bar.barMemoAtStart(fights).told;
+    const view = asFiled(start.viewOfKind(first));
+    const differs = [...new Set([...Object.keys(view), ...Object.keys(filed)])].sort().filter((k) => !isDeepStrictEqual(view[k], filed[k]));
+    if (differs.length === 0) {
+      found = { name, start, bar };
+      break;
+    }
+    if (near === null || differs.length < near.differs.length) near = { name, differs, first, view };
+  }
+  if (found === null) {
+    const said = near === null ? 'the config holds no window' : `the nearest is ${near.name} under the ${near.first} bar, which differs in ${near.differs.map((k) => `${k} (the window's ${JSON.stringify(near.view[k])}, the file's ${JSON.stringify(filed[k])})`).join(', ')}`;
+    out.faults.push(`the start view is no window's of the config under the level's first bar: ${said}`);
+    return done();
+  }
+  out.window = found.name;
+  // 2. The cap row.
+  if (replay.capRow !== found.start.capRow) out.faults.push(`the cap row "${replay.capRow}" is not the window's: ${found.name} has the cap row "${found.start.capRow}"`);
+  if (out.faults.length) return done();
+
+  // 4. One play, step by step: before each step the app's rule says whether a view is owed, as the app's step does.
+  const { bar } = found;
+  const memo = bar.barMemoAtStart(fights);
+  const byStep = new Map();
+  for (const input of replay.inputs) {
+    const { tick, ...body } = input;
+    const list = byStep.get(tick);
+    if (list) list.push(body);
+    else byStep.set(tick, [body]);
+  }
+  const run = sim.createSim(structuredClone(replay.start), replay.seed, replay.capRow, sim.buildModules(), { data, buildCommit: replay.buildCommit ?? '' });
+  let wrong = 0;
+  for (let step = 0; step < replay.steps; step++) {
+    const now = byStep.get(step) ?? [];
+    const kind = bar.barOwedNow(memo, run.state, data);
+    if (kind !== null) out.owed += 1;
+    const want = kind === null ? [] : [asFiled(bar.viewInputOf(found.start.viewOfKind(kind)))];
+    const got = asFiled(now.filter((i) => i.type === 'view'));
+    if (!isDeepStrictEqual(want, got)) {
+      wrong += 1;
+      if (wrong <= VIEW_FAULTS_SAID) {
+        if (got.length === 0) out.faults.push(`step ${step}: the bar's rule owes a view here (the ${kind} bar) and the file holds none: missing ${JSON.stringify(want[0])}`);
+        else if (want.length === 0) out.faults.push(`step ${step}: the file holds ${got.length} view input(s) and the bar's rule gives none on this step: ${JSON.stringify(got)}`);
+        else out.faults.push(`step ${step}: the view input is not the bar's: the rule gives ${JSON.stringify(want)} (the ${kind} bar), the file holds ${JSON.stringify(got)}`);
+      }
+    }
+    run.step(now);
+    out.steps += 1;
+  }
+  if (wrong > VIEW_FAULTS_SAID) out.faults.push(`${wrong - VIEW_FAULTS_SAID} more step(s) whose view input is not the bar's`);
+
+  // 5. The play against the file.
+  const end = run.state.run.end === null ? null : { ...run.state.run.end };
+  const check = comparePlay({ checkpoints: run.state.log.checkpoints.map((c) => ({ ...c })), end }, replay);
+  if (!check.equal) out.faults.push(`plays again otherwise than its checkpoints: ${check.matched} of ${check.checkpoints} checkpoints equal; ${differenceWords({ ...check, play: { end } })}`);
+  return done();
+}

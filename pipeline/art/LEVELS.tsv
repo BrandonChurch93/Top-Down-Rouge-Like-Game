@@ -1,0 +1,32 @@
+# What a level loads of its land's pack: the base and the groups of its bodies. Made by: node pipeline/art/dev/levels.mjs --write
+level	bytes	base	groups	whole	names
+LA1.1	77626512	31001744	46624768	113110160	body-la1-boar-raider body-la1-boar-raider-elite body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-giant-boar-raider body-la1-ironclad-captain body-la1-siege-breaker-ogre
+LA1.2	72826000	31001744	41824256	113110160	body-la1-boar-raider body-la1-boar-raider-elite body-la1-brigand-crossbowman body-la1-gargoyle-hound body-la1-giant-gargoyle-hound body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight
+LA1.3	83524752	31001744	52523008	113110160	body-la1-boar-raider body-la1-boar-raider-elite body-la1-brigand-crossbowman body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-siege-breaker-ogre
+LA1.4	85159056	31001744	54157312	113110160	body-la1-boar-raider body-la1-boar-raider-elite body-la1-brigand-crossbowman body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-giant-battering-rammer body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-warhorn-herald
+LA1.5	85191824	31001744	54190080	113110160	body-la1-boar-raider body-la1-boar-raider-elite body-la1-brigand-crossbowman body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-siege-breaker-ogre body-la1-warhorn-herald
+LA1.6	64842896	31001744	33841152	113110160	body-la1-boar-raider body-la1-brigand-crossbowman body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-warhorn-herald
+LA1.7	64842896	31001744	33841152	113110160	body-la1-boar-raider body-la1-brigand-crossbowman body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-warhorn-herald
+LA1.8	76475536	31001744	45473792	113110160	body-la1-boar-raider body-la1-brigand-crossbowman body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-siege-breaker-ogre body-la1-warhorn-herald
+LA1.9	64842896	31001744	33841152	113110160	body-la1-boar-raider body-la1-brigand-crossbowman body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-warhorn-herald
+LA1.10	85191824	31001744	54190080	113110160	body-la1-boar-raider body-la1-boar-raider-elite body-la1-brigand-crossbowman body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-siege-breaker-ogre body-la1-warhorn-herald
+LA4.1	8044544	0	8044544	24838144	body-la4-giant-jackal-raider
+LA4.2	6176768	0	6176768	24838144	body-la4-giant-sand-skitterer
+LA4.3	0	0	0	24838144	
+LA4.4	10616832	0	10616832	24838144	body-la4-giant-sandstone-golem
+LA4.5	0	0	0	24838144	
+LA4.6	0	0	0	24838144	
+LA4.7	0	0	0	24838144	
+LA4.8	0	0	0	24838144	
+LA4.9	0	0	0	24838144	
+LA4.10	0	0	0	24838144	
+LA5.1	9175040	0	9175040	23445504	body-la5-giant-frost-draugr
+LA5.2	6422528	0	6422528	23445504	body-la5-giant-snow-stalker
+LA5.3	0	0	0	23445504	
+LA5.4	7847936	0	7847936	23445504	body-la5-giant-glacial-ram
+LA5.5	0	0	0	23445504	
+LA5.6	0	0	0	23445504	
+LA5.7	0	0	0	23445504	
+LA5.8	0	0	0	23445504	
+LA5.9	0	0	0	23445504	
+LA5.10	0	0	0	23445504	
