@@ -451,7 +451,11 @@ export function start(bed: EliteBed, heading: string): number {
   return at;
 }
 
-/** Run the card under way to its end and until its last mark is gone. */
+/**
+ * Run the card under way to its end and until its last mark is gone. A planted zone's own hazard (the Solar
+ * Standard's circle, `own.form` 'zone') is no mark of the cast: it lies on for the zone's time after the card,
+ * and the ride does not wait for it.
+ */
 export function runOut(bed: EliteBed, at: number, each?: () => void): Seen {
   // The tell's first tick is the tick the card began on: `start` stepped it.
   const seen: Seen = { laid: [], stages: { [bed.keys().st]: 1 }, end: -1, stood: { ...bed.e.pos } };
@@ -471,7 +475,7 @@ export function runOut(bed: EliteBed, at: number, each?: () => void): Seen {
   const bag = bed.bag();
   // A bound of the test, not of the game: no card runs as long as the elite's two cooldowns together.
   const most = bed.cards.reduce((sum, c) => sum + c.cooldown, 0);
-  for (let i = 0; i < most && (seen.end < 0 || bed.hazards().length > 0 || bag.later.length > 0); i++) {
+  for (let i = 0; i < most && (seen.end < 0 || bed.hazards().some((h) => h.own['form'] !== 'zone') || bag.later.length > 0); i++) {
     bed.step(1, () => {
       note();
       if (seen.end < 0) {
@@ -605,7 +609,13 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   expect(bed.keys().st).toBe('move');
   expect(bed.keys().hz).toBe(-1);
   if (card.stays === 0) expect(bed.bag().cds[at]).toBe(seen.end + card.cooldown);
-  expect(bed.hazards().length).toBe(0);
+  // Nothing of the cast lies on. A planted zone's own circle does, for the zone's time and no longer: one
+  // hazard while the bag holds a zone, none without one, and it hurts nobody.
+  const lies = bed.hazards().filter((h) => h.phase !== 'spent');
+  const zones = lies.filter((h) => h.own['form'] === 'zone');
+  expect(lies.length - zones.length).toBe(0);
+  expect(zones.map((h) => h.id)).toEqual(bed.bag().zone ? [bed.bag().zone!.hz] : []);
+  for (const h of zones) expect([h.effect, h.raw, h.own['harm'], h.endAt]).toEqual(['none', 0, false, bed.bag().zone!.until]);
   if (card.acts.length === 1 && !card.chain) {
     expect(seen.stages['tell']).toBe(card.acts[0]!.tell);
     expect(seen.stages['strike']).toBe(card.acts[0]!.strike);

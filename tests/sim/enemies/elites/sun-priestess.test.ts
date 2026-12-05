@@ -3,8 +3,11 @@
 // numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
+import { neutralMarkStrays } from '../../../../src/sim/contract/index';
+import type { Hazard, NeutralMarkKind } from '../../../../src/sim/contract/index';
 import { half, makeEliteBed, prove, runOut, start } from './bed';
-import { ringPrintsAura } from './looks';
+import { ringPrintsAura, tellOf } from './looks';
+import type { Tell } from './looks';
 
 describe('Sun-Priestess (ENEMIES-elites.md l.262)', () => {
   it('Solar Standard: a neutral ring, then the link on the regulars it reaches', () => {
@@ -44,6 +47,113 @@ describe('Sun-Priestess (ENEMIES-elites.md l.262)', () => {
     // the zone it marked outlasts it by the card's own time.
     expect(zone!.until - ring.liveAt).toBe(t.bed.ctx.ticks(t.n('duration_s')));
     expect(zone!.until).toBeGreaterThan(ring.endAt);
+  });
+  // "S1: ... anchoring a fixed ground aura zone (radius 3.20 L) for `SolarStandardDuration` 5.00 s" (l.275);
+  // "S2: ... the bone-gold sun-ring settles on the floor under all danger marks" (l.275); "bone-gold floor ring
+  // overlay" (l.277); "the 3.20 L gold circle" (l.278). The lead's ruling of Dec 5, 2026, 7:54 AM MT: "a
+  // neutral aura hazard for the zones time, hurting nobody ... (1) a neutral aura must NOT take a free site
+  // from a ridge or count as a danger in any count that gates a rule". The ring of the tell stands through the
+  // Strike (above); from the tick it ends the zone itself lies on the ground as one hazard of its own, to the
+  // zone's last tick, so the scene has the circle to draw for as long as the zone links.
+  describe('Solar Standard: the planted zone lies on the ground as a neutral aura for its time (l.275, l.277, l.278)', () => {
+    const heading = 'Solar Standard, Sun-Priestess';
+    const AURA: NeutralMarkKind = 'aura';
+    /** The card's auras that lie on the ground: a hazard that is spent is off it (the module's pass takes it from the list). */
+    const auras = (t: Tell): Hazard[] => t.bed.hazards().filter((h) => h.phase !== 'spent' && h.card === heading && h.mark?.kind === AURA);
+    /** The card begun and ridden to the tick its ring ends: the first tick of the zone's own hazard. */
+    const plant = (takes = false): { t: Tell; ring: Hazard; until: number } => {
+      const t = tellOf(heading, takes);
+      const ring = t.circles('reach_L')[0]!;
+      // Through the tell and the Strike the ring alone is the card's aura.
+      for (let tick = t.tellAt; tick < ring.endAt - 1; tick++) {
+        expect(auras(t).map((h) => h.id)).toEqual([ring.id]);
+        t.bed.step();
+      }
+      t.bed.step();
+      expect(t.bed.state.clock.tick).toBe(ring.endAt);
+      const zone = t.bed.bag().zone;
+      expect(zone).not.toBeNull();
+      return { t, ring, until: zone!.until };
+    };
+
+    it('from the tick the ring ends to the zone\'s last tick one hazard of the card lies where the staff was planted: effect none, the word aura, the zone\'s own circle, and she walks on without it', () => {
+      const { t, ring, until } = plant();
+      const zone = t.bed.bag().zone!;
+      const circle = { kind: 'circle', x: zone.x, y: zone.y, r: zone.r };
+      const first = auras(t);
+      expect(first).toHaveLength(1);
+      const h = first[0]!;
+      expect(h.id).not.toBe(ring.id);
+      expect(h).toMatchObject({ owner: 'enemies', ownerId: t.bed.e.id, attack: ring.attack, card: heading, phase: 'live', effect: 'none', raw: 0, liveAt: ring.endAt, endAt: until, tellAt: ring.endAt });
+      expect(h.shape).toEqual(circle);
+      expect(h.mark).toEqual({ kind: AURA, shape: circle, from: ring.endAt });
+      expect(h.mark!.shape).not.toBe(h.shape);
+      expect(neutralMarkStrays(h)).toBe(false);
+      // It ends with her (l.275: the zone ends "immediately when Sun-Priestess dies"), so it is no hazard that
+      // stays after its body, and it takes no site of the land's rest (`own.stays` is the word that read asks).
+      expect(h.own['stays']).toBeUndefined();
+      expect(h.own['harm']).toBe(false);
+      // She walks off; the circle stays where the staff stands, one hazard, live, to the zone's last tick.
+      t.bed.e.pos = { x: t.bed.e.pos.x + t.n('reach_L') + t.n('reach_L'), y: t.bed.e.pos.y };
+      while (t.bed.state.clock.tick < until - 1) {
+        t.bed.step();
+        const now = auras(t);
+        expect(now.map((x) => x.id)).toEqual([h.id]);
+        expect(now[0]).toMatchObject({ phase: 'live', effect: 'none', endAt: until });
+        expect(now[0]!.shape).toEqual(circle);
+      }
+      t.bed.step();
+      expect(t.bed.state.clock.tick).toBe(until);
+      expect(auras(t)).toEqual([]);
+      expect(t.bed.bag().zone).toBeNull();
+    });
+
+    it('it hurts nobody: the rider stands in the zone for its whole time and no hit is told', () => {
+      const { t, until } = plant(true);
+      const zone = t.bed.bag().zone!;
+      const inside = { x: zone.x + half(zone.r), y: zone.y };
+      t.bed.rider(inside.x, inside.y);
+      while (t.bed.state.clock.tick < until) {
+        expect(t.bed.touched(inside)).toBe(false);
+        t.bed.step();
+      }
+      expect(t.bed.hits).toEqual([]);
+    });
+
+    it('it is gone on the tick she leaves, and a held Priestess\'s zone keeps its end (the staff\'s clock, not hers)', () => {
+      const left = plant();
+      expect(auras(left.t)).toHaveLength(1);
+      left.t.bed.leave();
+      expect(auras(left.t)).toEqual([]);
+      left.t.bed.step();
+      expect(auras(left.t)).toEqual([]);
+      const held = plant();
+      const wait = held.t.bed.ctx.ticks(held.t.n('strike_s'));
+      held.t.bed.e.stunUntil = held.t.bed.state.clock.tick + 1 + wait;
+      held.t.bed.step(wait);
+      expect(auras(held.t).map((h) => h.endAt)).toEqual([held.until]);
+      held.t.bed.step(held.until - held.t.bed.state.clock.tick);
+      expect(auras(held.t)).toEqual([]);
+    });
+
+    it('a Priestess held in her Strike keeps the ring for as long, and the zone\'s hazard follows it: on no tick two auras of the card, on every tick of the zone one', () => {
+      const t = tellOf(heading);
+      const ring = t.circles('reach_L')[0]!;
+      t.bed.step(ring.liveAt - t.tellAt);
+      const until = t.bed.bag().zone!.until;
+      const wait = t.bed.ctx.ticks(t.n('strike_s'));
+      t.bed.e.stunUntil = t.bed.state.clock.tick + 1 + wait;
+      const ids = new Set<number>();
+      while (t.bed.state.clock.tick < until) {
+        const now = auras(t);
+        expect(now, `tick ${t.bed.state.clock.tick}`).toHaveLength(1);
+        ids.add(now[0]!.id);
+        t.bed.step();
+      }
+      expect(auras(t)).toEqual([]);
+      expect([...ids][0]).toBe(ring.id);
+      expect(ids.size).toBe([ring, 'the zone'].length);
+    });
   });
   it('Sunburst Split-Orb: one shot, then a pair that splits sideways where it stops', () => {
     prove({

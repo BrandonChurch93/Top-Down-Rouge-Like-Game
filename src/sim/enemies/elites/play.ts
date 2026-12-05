@@ -78,8 +78,12 @@ export interface EliteBag {
 /** `of`: the hazard whose site it is, when the site's rest may end with that hazard (a ridge that crumbles). */
 interface Site { x: number; y: number; r: number; until: number; of?: number }
 
-/** `tether`: how far from the zone's place its caster may stand while it lasts, in L; null when the card names none. */
-interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean; tether: number | null; gaits: string[] | null; ownLand: boolean; names: string[] | null }
+/**
+ * `tether`: how far from the zone's place its caster may stand while it lasts, in L; null when the card names none.
+ * `card`: the card of the body that planted it, by its place among the body's cards. `hz`: the hazard that is
+ * the zone on the ground (`groundZone`), -1 while the ring of its tell still stands.
+ */
+interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean; tether: number | null; gaits: string[] | null; ownLand: boolean; names: string[] | null; card: number; hz: number }
 
 const names = new Map<DataId, { name: string; land: string } | null>();
 /** The shown name and the land of a body of the catalogue. */
@@ -864,7 +868,7 @@ function shatter(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, ca
   k.hz = -1;
   snap(state, ctx, e, bag);
   host.unlink(e);
-  forget(bag);
+  forget(state, bag);
   unplant(state, host, bag);
   ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'staffBroken' });
   bag.st = 'recover';
@@ -911,8 +915,48 @@ function strikeBegins(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBa
     // on the strike's first tick, for the card's duration.
     // "Sun-Priestess steps free within 2.50 L of the staff" (l.275), "inside her 2.50 L tether" (l.276): `tether_L`.
     const tether = eliteHas(card.heading, 'tether_L') ? eliteNumber(card.heading, 'tether_L') : null;
-    bag.zone = card.stays > 0 ? { x: e.pos.x, y: e.pos.y, r: card.rally.reach, until, targets: card.rally.targets, speedOnly: card.rally.speedOnly, tether, gaits: card.rally.who.gaits ? [...card.rally.who.gaits] : null, ownLand: card.rally.who.ownLand, names: card.rally.who.names ? [...card.rally.who.names] : null } : null;
+    bag.zone = card.stays > 0 ? { x: e.pos.x, y: e.pos.y, r: card.rally.reach, until, targets: card.rally.targets, speedOnly: card.rally.speedOnly, tether, gaits: card.rally.who.gaits ? [...card.rally.who.gaits] : null, ownLand: card.rally.who.ownLand, names: card.rally.who.names ? [...card.rally.who.names] : null, card: bag.card, hz: -1 } : null;
   }
+}
+
+/**
+ * The planted zone on the ground (ENEMIES-elites.md l.275: "anchoring a fixed ground aura zone (radius 3.20 L)
+ * for `SolarStandardDuration` 5.00 s", "the bone-gold sun-ring settles on the floor under all danger marks";
+ * l.277 "bone-gold floor ring overlay"; l.278 "the 3.20 L gold circle"; the lead's ruling of Dec 5, 2026,
+ * 7:54 AM MT: "a neutral aura hazard for the zones time, hurting nobody"). The ring of the tell stands through
+ * the Strike (`lay`); on the tick it is off the ground the zone itself is laid as one hazard of its own: the
+ * zone's circle where the staff stands, live to the zone's last tick, effect 'none', the contract's neutral
+ * word 'aura' (../../contract/types.ts, NEUTRAL_MARK_KINDS) with the circle as the shape that is drawn. So on
+ * no tick two rings of the card lie, and on every tick of the zone one does.
+ * It is no mark of a cast (`bag.hz` holds none of it): a freeze of the body does not hold it, as it does not
+ * hold the zone (`tendZone`). It ends with the zone, and so with its body (l.275: "immediately when
+ * Sun-Priestess dies"): it carries no `own.stays`, the module spends it with a body that leaves, and `unzone`
+ * spends it wherever this hand ends the zone. It gates nothing: `canHurt` reads marks that hurt, `siteFree`
+ * what stays, the ridge's own read skips what has the effect 'none' (`seedRidge`).
+ */
+function groundZone(state: State, ctx: Ctx, e: Enemy, z: Zone): void {
+  if (z.hz >= 0) return;
+  const card = cardsFor(state, ctx, e)[z.card];
+  if (!card) return;
+  if (state.hazards.some((h) => h.owner === 'enemies' && h.ownerId === e.id && h.phase !== 'spent' && h.own['elite'] === true && h.card === card.heading && h.mark?.kind === 'aura')) return;
+  const tick = state.clock.tick;
+  const h = addHazard(state, {
+    ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'live', shape: { kind: 'circle', x: z.x, y: z.y, r: z.r },
+    liveAt: tick, endAt: z.until, once: false, raw: 0, effect: 'none', tellAt: tick,
+    mark: { kind: 'aura', shape: { kind: 'circle', x: z.x, y: z.y, r: z.r }, from: tick },
+    own: { elite: true, form: 'zone', harm: false, g: 0, flock: 0, m: { k: 'stand' }, body: e.body },
+  });
+  z.hz = h.id;
+}
+
+/** The zone is over: its hazard is off the ground with it. */
+function unzone(state: State, bag: EliteBag): void {
+  const z = bag.zone;
+  if (z && z.hz >= 0) {
+    const h = hazardOf(state, z.hz);
+    if (h) h.phase = 'spent';
+  }
+  bag.zone = null;
 }
 
 /**
@@ -926,9 +970,10 @@ function tendZone(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag): 
   const z = bag.zone;
   if (!z) return;
   if (state.clock.tick >= z.until) {
-    bag.zone = null;
+    unzone(state, bag);
     return;
   }
+  groundZone(state, ctx, e, z);
   const held = bag.rallied.map((id) => enemyById(state, id)).filter((o): o is Enemy => o !== undefined && !o.gone && linked(state, o));
   // "Links break if a regular leaves 3.20 L" (l.275): the host lets go of the bodies that stand out of the zone,
   // those alone (Host.unlink with targets, ../frame.ts); a body that comes back in is a body that comes in.
@@ -999,10 +1044,10 @@ function snap(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, cut?: readonly En
 }
 
 /** The links this body laid are ended: none is left to refresh. */
-function forget(bag: EliteBag): void {
+function forget(state: State, bag: EliteBag): void {
   bag.rallied = [];
   bag.refreshAt = -1;
-  bag.zone = null;
+  unzone(state, bag);
 }
 
 /**
@@ -1348,7 +1393,11 @@ function seedRidge(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, 
   const tips: Vec[] = [{ x: mid.x - hx, y: mid.y - hy }, { x: mid.x + hx, y: mid.y + hy }];
   spine.push(tips[1]!);
   bag.sites = (bag.sites ?? []).filter((s) => tick < s.until);
-  const marks = state.hazards.filter((h) => h.phase !== 'spent');
+  // "Clear of current marks and solids" (ENEMIES-behaviours.md l.562): a mark that hurts nobody, slows nobody
+  // and blocks nothing (effect 'none': a rally's ring, a zone's circle, a summon's spot) is no mark of that
+  // line and takes no site from a ridge (the lead's ruling of Dec 5, 2026, 7:54 AM MT, its condition (1)),
+  // as the regulars' ridge reads it (../ridges.ts). One that slows or will stand solid refuses it still.
+  const marks = state.hazards.filter((h) => h.phase !== 'spent' && h.effect !== 'none');
   for (const p of spine) {
     if (!siteFree(state, ctx, bag, p, r)) return;
     if (marks.some((h) => shapeTouches(h.shape, p, r))) return;
@@ -1643,7 +1692,7 @@ function recover(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, ca
   if (card.snaps) {
     snap(state, ctx, e, bag);
     host.unlink(e);
-    forget(bag);
+    forget(state, bag);
   }
   bag.st = 'recover';
   bare(ctx, e, card.name, 'recovery');
@@ -2330,7 +2379,7 @@ export const elites: Hand = {
     bag.spots = [];
     // "Killing Chime Caller ... snaps all links immediately and cancels the 1.50 s refresh" (l.554); the zone
     // ends "immediately when Sun-Priestess dies" (l.275). The links themselves are the module's to end.
-    forget(bag);
+    forget(state, bag);
     bag.card = -1;
     bag.first = -1;
     bag.st = 'idle';
