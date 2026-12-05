@@ -30,6 +30,29 @@ const NEEDS = ['openScreen', 'screen', 'layout', 'controls', 'setTextSize', 'gam
 
 const list = (value) => (typeof value === 'string' ? value.split(',').map((s) => s.trim()).filter(Boolean) : null);
 
+/** The walk's words: the ones that take a value, and the ones that are said alone. `--text` may stand alone (the first size). */
+const WORDS = { window: 'value', screen: 'value', text: 'either', list: 'alone', out: 'value', gpu: 'alone' };
+const wordsList = () => Object.keys(WORDS).map((w) => `--${w}`).join(', ');
+
+/**
+ * The words of the command line, refused where the walk does not know them: a word that is not the walk's, a
+ * bare word with no `--` before it, a word that takes a value and has none, a word said alone that was given
+ * one. Why: a word the walk did not know was once nothing said, so `--help` walked every screen.
+ * @param {{ _?: string[], [word: string]: unknown }} a the words as tools/lib.mjs reads them (args)
+ */
+export function wordsAsked(a) {
+  const bare = a._ ?? [];
+  if (bare.length) throw new Error(`The walk takes no word without -- before it: "${bare.join('", "')}". Its words: ${wordsList()}.`);
+  for (const [word, value] of Object.entries(a)) {
+    if (word === '_') continue;
+    const kind = WORDS[word];
+    if (kind === undefined) throw new Error(`The walk has no word --${word}. Its words: ${wordsList()}.`);
+    if (kind === 'value' && typeof value !== 'string') throw new Error(`--${word} takes a value after it (see the head of tools/walk.mjs), and none was given.`);
+    if (kind === 'alone' && value !== true) throw new Error(`--${word} takes no value, and "${value}" was given.`);
+  }
+  return a;
+}
+
 /** The text sizes asked for: the first of the data when none is named, `all` for every one, or the ones named. */
 export function textAsked(word, names) {
   if (word === undefined || word === true) return [names.textPcts[0]];
@@ -108,7 +131,9 @@ async function walkWindow(browser, baseUrl, window, composed, names, textPcts, o
   return result;
 }
 
+/** The command. @param {{ _?: string[], [word: string]: unknown }} [a] the words of the command line (tools/lib.mjs, args) */
 export async function main(a = args()) {
+  wordsAsked(a);
   const names = layoutNames();
   const composed = composedScreens();
   const counts = composedCounts(composed);
