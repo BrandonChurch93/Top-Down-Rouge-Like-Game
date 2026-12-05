@@ -153,7 +153,13 @@ export function readPart(dir, root = ROOT) {
     for (const n of names) { if (seen.has(n)) say(`the frame name ${n} stands twice`); seen.add(n); }
     const from = f.from !== undefined ? fromOf(f.from, `the frame ${f.name}`) : partFrom;
     if (m.made !== 'code' && !from.length) say(`the frame ${f.name} names no "from": the tool's untouched file it was made from (e.g. "original/take.png"), on the frame or on the part; a part made by code says "made": "code"`);
-    frames.push({ from, name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0, repeat: f.repeat === true || f.repeat === 'x' || f.repeat === 'y' ? f.repeat : false });
+    // What stands and what lies flat (FrameStand of src/contracts/world.ts; the floors' builder's asking of Dec 4, 2026):
+    // a frame's `lies` and `top` are its painter's, baked on the frame as the packer trims it, and are carried
+    // untouched into the pack's frame record. One picture a frame: a sheet of cells says neither.
+    if (f.lies !== undefined && f.lies !== 'flat' && f.lies !== 'stands') say(`the frame ${f.name}: "lies" is "flat" or "stands"`);
+    if (f.top !== undefined && !(f.lies === 'stands' && Array.isArray(f.top) && f.top.length > 0 && f.top.every((n) => typeof n === 'number' && n >= 0 && n <= 1))) say(`the frame ${f.name}: "top" is a list of shares from 0 to 1, on a frame that says "lies": "stands"`);
+    if (f.sheet && (f.lies !== undefined || f.top !== undefined)) say(`the frame ${f.name}: a sheet of cells says no "lies" and no "top" (one picture a frame)`);
+    frames.push({ from, name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0, repeat: f.repeat === true || f.repeat === 'x' || f.repeat === 'y' ? f.repeat : false, lies: f.lies, top: f.top });
   }
   const looks = [];
   for (const l of Array.isArray(m.looks) ? m.looks : []) {
@@ -248,7 +254,7 @@ export function buildPart(part, target, root = ROOT) {
       const w = Math.max(1, Math.round(c.img.width * k)), h = Math.max(1, Math.round(c.img.height * k));
       const out = clearHidden(resize(c.img, w, h));
       if (f.opaque) for (let p = 3; p < out.data.length; p += 4) out.data[p] = 255;
-      frames.push({ from: f.from.map((o) => posix(relative(root, join(part.dir, o)))), key, img: out, alone: f.alone, lossy: f.lossy, repeat: f.repeat, wL: c.img.width / srcPxPerL, hL: c.img.height / srcPxPerL, ax: ax / c.img.width, ay: ay / c.img.height });
+      frames.push({ from: f.from.map((o) => posix(relative(root, join(part.dir, o)))), key, img: out, alone: f.alone, lossy: f.lossy, repeat: f.repeat, lies: f.lies, top: f.top, wL: c.img.width / srcPxPerL, hL: c.img.height / srcPxPerL, ax: ax / c.img.width, ay: ay / c.img.height });
     });
   }
   return { frames, sources, originals, warnings, pxPerL: want };
@@ -289,7 +295,7 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null }) {
       Object.assign(json.originals, built.originals);
       for (const f of built.frames) (f.alone ? alone : packed).push(f);
     }
-    const info = (f, sheet, x, y) => { json.frames[f.key] = { sheet, x, y, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay), ...(f.from.length ? { from: f.from } : {}) }; };
+    const info = (f, sheet, x, y) => { json.frames[f.key] = { sheet, x, y, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay), ...(f.from.length ? { from: f.from } : {}), ...(f.lies !== undefined ? { lies: f.lies } : {}), ...(f.top !== undefined ? { top: f.top } : {}) }; };
     const addSheet = (img, lossy = 0, repeat = false) => {
       const file = `${name}-${json.sheets.length}.${format}`;
       const bytes = lossy && format === 'webp' ? encodeWebpLossy(img, lossy) : encode(img);
