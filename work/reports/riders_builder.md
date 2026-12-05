@@ -3,6 +3,305 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-W: THE TABLE AT THE GATE MADE ANEW ON T45'S DATA SET (Dec 5, 2026, 1:24 AM MT)
+
+The lead's ruling of 12:51 AM MT: from T45 on the riders' table at the gate, bots/out/LA1.1.md, is made anew by
+the riders at every cut whose data set moves. This commit is one child of RIDERS-V 108ca783: the table and this
+entry. src/data/MANIFEST.json does not move.
+
+MEASURED, 12:52:32 to 1:23:18 AM MT on 108ca783 (data set 0f26f690), `node bots/run.mjs --level LA1.1 --seeds 20
+--out bots/out/LA1.1.md`: exit 0, "bots: PASS  60 of 60 rides reached an end without error; the table was not
+compared (no --check)", 1,842.8 s of wall time. NOT ALONE to 1:05:13 AM: the replay proof, tsc and two test files of
+RIDERS-V ran beside it (the lead's yes of 12:54 AM); the table reads no clock.
+
+MEASURED by a diff of the table against bots/gate/LA1.1-before-the-pack-mend.md (main f66c178e, data c3806d43),
+commits taken out: two lines differ of 285: line 3 (the data set) and line 193, the count of the event bossBeat
+(303, 303, 186 over all rides and 14, 14, 9 a ride; before 256, 256, 155 and 12, 12, 7.5). Every reading of the 33
+rows, every clear and every time stands: cleared none 19 of 20, expected 19 of 20, all 20 of 20.
+
+NOT DONE: `npm run bots -- --check` on this commit (it rides the 60 again); run after it and mailed.
+
+## RIDERS-V: THE THREE STORED RIDES MADE ANEW ON T45'S CUT (Dec 5, 2026, 12:52 AM MT)
+
+The lead's order of 12:46 AM MT: the stored rides of replays/ made anew as ONE child of origin/trial/t45
+8fe0793ccaab34a6c4725b3a6d5964637aa10810. This commit holds the three rides, replays/README.md and this entry.
+src/data/MANIFEST.json does not move (the tree's data set is 0f26f690aa414b238079a1200558ddea38d8d498f8df19a8e9507e328f521504).
+
+MEASURED, 12:47:34 to 12:51:06 AM MT, nothing beside it on my machine: `nice -n 10 node bots/run.mjs --record replays`,
+exit 0, "3 of 3 replays recorded into replays/", 209.4 s of wall time.
+
+| Ride | Steps | Checkpoints | End | Last hash | Against T44's file (build a3d67a98d) |
+|---|---|---|---|---|---|
+| la1-1-none-seed-0 | 42,154 | 117 | clear at tick 41,466 | 9d6fde40ab8e982a | inputs, start, steps and end STAND; every checkpoint's tick and cause stands; all 117 hashes move |
+| la1-1-none-seed-3 | 13,961 | 48 | death at tick 13,578 | f4d189466bac7f15 | inputs, start, steps and end STAND; every tick and cause stands; all 48 hashes move |
+| la1-1-all-seed-0 | 39,096 | 128 | clear at tick 38,165 | 7eb3d578450aa408 | inputs, start, steps and end STAND; every tick and cause stands; all 128 hashes move |
+
+MEASURED by a key-by-key compare of each file with T44's (a scratch script, not committed): the keys that move are
+dataHash, buildCommit and checkpoints (their hashes alone); banked gold, run level and kills at the end stand
+(1,133, 25, 3,313; 221, 15, 1,159; 1,442, 33, 5,795). So nothing this cut holds (the data set 0f26f690, ELITES 31,
+WEAPONS C, D NEXT 1, boss J 54, J2) moves a step of these three rides of LA1.1; the hashes move with the build
+and the data set the files name (the finding of RIDERS-T). Why each of those revs moves no step here is UNKNOWN
+(not read).
+
+NOT DONE in this commit, mailed after it: replay --twice --all-rates on this sha, tsc, the two test files.
+
+## ROWS O1172 AND O1156: LEVEL 5 AND LEVEL 1 OF LAND 6, SEEDS 0 TO 3, NO RIDE WITHOUT AN END (Dec 5, 2026, 12:39 AM MT)
+
+The lead's order (the queue's first): after the Runner's mend of the boss roles builder (5efc5370) is on main,
+ride level 5 of land 6 on seeds 0 to 3 and the level of the pair of role bosses of land 6 with the expected
+rider, and name each ride's end and steps; a ride with no end at the step guard goes to the boss roles
+builder with its record. The level of the pair is LA6.1 (the Twin Forge-Wardens are its boss; its other fight
+is a giant), read from the screens builder's report (the Twins on LA6.1) and from the ride's own record (giant
+1, boss 1). No code in this commit: the report alone.
+
+RESULT: 64 rides, 64 ends, 0 at the step guard (bots/play.ts, STEP_GUARD times the level's length), 0 throws.
+Nothing goes to the boss roles builder.
+
+1. THE EXPECTED RIDER (the order's rider; a mortal one). MEASURED on the trial head 3934a37d, whose tree
+6e0ac467 is main f66c178e's own: `node bots/levels.mjs --levels LA6.5,LA6.1 --rider expected --seeds 4`, the
+four judged windows, 4 commands side by side, 11:35:34 to 11:42:41 PM Dec 4 (424.5 s), nothing else beside.
+Exit 1 by the command's own rule (a level "reached its own end" only on a clear): 32 of 32 rides ended, 0
+threw, 0 without an end.
+- LA6.5: 16 of 16 rides end in death, at 9,699 to 22,097 calls of step() (2:38 to 4:05 of the wave clock); 10
+  met the first fight, 1 won it; none lived to the Runner's fight. So the expected rider does not reach the
+  place of row O1156 at all. Why he falls so soon on LA6.5 is UNKNOWN to me (not asked, not examined).
+- LA6.1: 6 clears (seed 0 in all four windows; seed 2 on the iPad and the phone held sideways), each with the
+  giant and the Twins both won; 10 deaths, 8 of them before any fight (seeds 1 and 3, 7,210 to 11,011 calls)
+  and 2 after the giant fell and before the Twins' ring (seed 2, wide and upright phone). Every ride that
+  met the Twins won their fight.
+
+| Level | Window | Seed | End | Calls of step() | World ticks at the end | Fights met | Fights won | Bosses escaped |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA6.5 | wide | 0 | death | 18,351 | 18,171 | 1 | 0 | 0 |
+| LA6.5 | wide | 1 | death | 11,472 | 11,372 | 0 | 0 | 0 |
+| LA6.5 | wide | 2 | death | 15,448 | 15,268 | 1 | 0 | 0 |
+| LA6.5 | wide | 3 | death | 11,006 | 10,846 | 0 | 0 | 0 |
+| LA6.5 | ipad | 0 | death | 16,590 | 16,430 | 1 | 0 | 0 |
+| LA6.5 | ipad | 1 | death | 12,264 | 12,064 | 0 | 0 | 0 |
+| LA6.5 | ipad | 2 | death | 14,418 | 14,238 | 1 | 0 | 0 |
+| LA6.5 | ipad | 3 | death | 9,703 | 9,543 | 0 | 0 | 0 |
+| LA6.5 | phoneUpright | 0 | death | 21,908 | 21,586 | 1 | 1 | 0 |
+| LA6.5 | phoneUpright | 1 | death | 9,975 | 9,795 | 0 | 0 | 0 |
+| LA6.5 | phoneUpright | 2 | death | 17,205 | 17,005 | 1 | 0 | 0 |
+| LA6.5 | phoneUpright | 3 | death | 9,699 | 9,499 | 0 | 0 | 0 |
+| LA6.5 | phoneSideways | 0 | death | 16,288 | 16,088 | 1 | 0 | 0 |
+| LA6.5 | phoneSideways | 1 | death | 13,391 | 13,191 | 1 | 0 | 0 |
+| LA6.5 | phoneSideways | 2 | death | 22,097 | 21,917 | 1 | 0 | 0 |
+| LA6.5 | phoneSideways | 3 | death | 13,130 | 12,910 | 1 | 0 | 0 |
+| LA6.1 | wide | 0 | clear | 42,415 | 41,931 | 2 | 2 | 0 |
+| LA6.1 | wide | 1 | death | 10,647 | 10,487 | 0 | 0 | 0 |
+| LA6.1 | wide | 2 | death | 35,723 | 35,238 | 1 | 1 | 0 |
+| LA6.1 | wide | 3 | death | 10,574 | 10,394 | 0 | 0 | 0 |
+| LA6.1 | ipad | 0 | clear | 42,717 | 42,172 | 2 | 2 | 0 |
+| LA6.1 | ipad | 1 | death | 10,442 | 10,262 | 0 | 0 | 0 |
+| LA6.1 | ipad | 2 | clear | 44,705 | 44,098 | 2 | 2 | 0 |
+| LA6.1 | ipad | 3 | death | 10,842 | 10,702 | 0 | 0 | 0 |
+| LA6.1 | phoneUpright | 0 | clear | 42,562 | 42,036 | 2 | 2 | 0 |
+| LA6.1 | phoneUpright | 1 | death | 9,803 | 9,643 | 0 | 0 | 0 |
+| LA6.1 | phoneUpright | 2 | death | 40,227 | 39,661 | 1 | 1 | 0 |
+| LA6.1 | phoneUpright | 3 | death | 11,011 | 10,851 | 0 | 0 | 0 |
+| LA6.1 | phoneSideways | 0 | clear | 42,786 | 42,342 | 2 | 2 | 0 |
+| LA6.1 | phoneSideways | 1 | death | 8,401 | 8,261 | 0 | 0 | 0 |
+| LA6.1 | phoneSideways | 2 | clear | 43,981 | 43,353 | 2 | 2 | 0 |
+| LA6.1 | phoneSideways | 3 | death | 7,210 | 7,090 | 0 | 0 | 0 |
+
+2. THE RIDER KEPT ALIVE (not ordered; added because the mortal rider never reaches the Runner, and it is the
+rider of the ride with no end of row O1156). MEASURED on RIDERS-U 6ae3090b (main f66c178e's src and bots, not a
+byte of them moved; the record names commit 6ae3090b, tree a32c98dd): `node bots/levels.mjs --levels
+LA6.5,LA6.1 --rider kept-alive --seeds 4`, 12:26:12 to 12:38:21 AM Dec 5, nothing else beside, exit 0:
+"levels: PASS  2 of 2 levels reached their own end in every ride; 0 of 32 rides threw".
+- LA6.5: 16 of 16 clear, 42,477 to 45,059 calls of step(). Three bosses met in every ride; the Runner (the
+  second) fell in 7 rides and escaped in 9 (one `bossEscaped` each), and the ride went on to its end either
+  way. Seed 3, the seed of row O1156, clears in all four windows with all three bosses won (42,715, 43,271,
+  42,765 and 42,865 calls).
+- LA6.1: 16 of 16 clear, 38,718 to 39,369 calls of step(); the giant and the Twins won in every ride.
+
+| Level | Window | Seed | End | Calls of step() | World ticks at the end | Fights met | Fights won | Bosses escaped |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA6.5 | wide | 0 | clear | 44,011 | 43,142 | 3 | 2 | 1 |
+| LA6.5 | wide | 1 | clear | 42,828 | 41,879 | 3 | 2 | 1 |
+| LA6.5 | wide | 2 | clear | 43,313 | 42,321 | 3 | 3 | 0 |
+| LA6.5 | wide | 3 | clear | 42,715 | 41,500 | 3 | 3 | 0 |
+| LA6.5 | ipad | 0 | clear | 44,651 | 43,782 | 3 | 2 | 1 |
+| LA6.5 | ipad | 1 | clear | 42,938 | 42,008 | 3 | 2 | 1 |
+| LA6.5 | ipad | 2 | clear | 42,477 | 41,382 | 3 | 3 | 0 |
+| LA6.5 | ipad | 3 | clear | 43,271 | 42,093 | 3 | 3 | 0 |
+| LA6.5 | phoneUpright | 0 | clear | 44,304 | 43,435 | 3 | 2 | 1 |
+| LA6.5 | phoneUpright | 1 | clear | 42,854 | 41,783 | 3 | 2 | 1 |
+| LA6.5 | phoneUpright | 2 | clear | 43,707 | 42,818 | 3 | 2 | 1 |
+| LA6.5 | phoneUpright | 3 | clear | 42,765 | 41,551 | 3 | 3 | 0 |
+| LA6.5 | phoneSideways | 0 | clear | 45,059 | 44,230 | 3 | 2 | 1 |
+| LA6.5 | phoneSideways | 1 | clear | 43,246 | 42,154 | 3 | 2 | 1 |
+| LA6.5 | phoneSideways | 2 | clear | 43,094 | 42,122 | 3 | 3 | 0 |
+| LA6.5 | phoneSideways | 3 | clear | 42,865 | 41,672 | 3 | 3 | 0 |
+| LA6.1 | wide | 0 | clear | 39,233 | 38,302 | 2 | 2 | 0 |
+| LA6.1 | wide | 1 | clear | 38,779 | 37,748 | 2 | 2 | 0 |
+| LA6.1 | wide | 2 | clear | 38,980 | 37,988 | 2 | 2 | 0 |
+| LA6.1 | wide | 3 | clear | 38,832 | 37,800 | 2 | 2 | 0 |
+| LA6.1 | ipad | 0 | clear | 39,113 | 38,163 | 2 | 2 | 0 |
+| LA6.1 | ipad | 1 | clear | 38,833 | 37,822 | 2 | 2 | 0 |
+| LA6.1 | ipad | 2 | clear | 38,718 | 37,746 | 2 | 2 | 0 |
+| LA6.1 | ipad | 3 | clear | 38,929 | 37,877 | 2 | 2 | 0 |
+| LA6.1 | phoneUpright | 0 | clear | 39,039 | 38,048 | 2 | 2 | 0 |
+| LA6.1 | phoneUpright | 1 | clear | 39,057 | 38,026 | 2 | 2 | 0 |
+| LA6.1 | phoneUpright | 2 | clear | 39,080 | 38,088 | 2 | 2 | 0 |
+| LA6.1 | phoneUpright | 3 | clear | 39,084 | 38,052 | 2 | 2 | 0 |
+| LA6.1 | phoneSideways | 0 | clear | 39,099 | 38,168 | 2 | 2 | 0 |
+| LA6.1 | phoneSideways | 1 | clear | 38,901 | 37,870 | 2 | 2 | 0 |
+| LA6.1 | phoneSideways | 2 | clear | 39,369 | 38,418 | 2 | 2 | 0 |
+| LA6.1 | phoneSideways | 3 | clear | 39,111 | 38,059 | 2 | 2 | 0 |
+
+WHAT IS NOT SHOWN: the knight no one steers of row O1172 (the screens builder's ride) was not ridden; by the
+lead's ruling a pair that keeps its whole health under him is no fault by itself. The scratch records are
+/tmp/t36/la6-t44.json and /tmp/t36/la6k-main.json (never committed). PICKS: 0. DISK: 4.6 GB free of 25.
+
+## THE 60 RIDES AT THE GATE ON THE LANDED MAIN f66c178e: THE BEFORE OF THE PACK MEND (Dec 5, 2026, 12:25 AM MT)
+
+The rev: one commit over main f66c178ee9f7fc7c641195aee51167059aedc21a (t44 landed; tree
+6e0ac467020305f654d2a834f50560eef898ca02). It holds bots/gate/LA1.1-before-the-pack-mend.md (the table as
+the command made it, not a byte changed) and this entry. No code, no ride of replays/; src/data/MANIFEST.json
+does not move. bots/out/LA1.1.md (the capture builder's by path) is not touched.
+
+MEASURED, ALONE on my machine (nothing beside it; a ride of land 6 I had begun was stopped before it and is
+thrown away), on a checkout of main f66c178e itself: `node bots/run.mjs --level LA1.1 --seeds 20 --out
+out/work/bots/LA1.1-main-f66c178e.md`, 11:52:05 PM Dec 4 to 12:23:23 AM Dec 5 (1,875.2 s, 31.25 s a ride),
+exit 0: "bots: PASS  60 of 60 rides reached an end without error". The record out/work/bots/LA1.1/run.json
+names commit f66c178e and tree 6e0ac467; data set c3806d43db8c1acad837e150093b2448d58c543cf01c38be113b73402ab7cc70.
+The rides: LA1.1, three riders (none, expected, all) by seeds 0 to 19, the wide window, cap row computer. The
+riders none and expected ride the same rides on LA1.1 (the same start) and are read against their own bands.
+
+THE THREE LINES (MEASURED; the times are the world's own ticks at the end over the data's 60 steps a second,
+so the stops for a hand of cards are not in them; read from the 60 replay files under out/work/bots/LA1.1/):
+- CLEARED: none 19 of 20, expected 19 of 20, all 20 of 20. Last table: 18, 18 and 20.
+- FELL: none and expected 1 of 20 (seed 3, at 3:46, before the first boss); all 0. Last table: 2 (seeds 3 and 16), 2, 0.
+- THE MEDIAN TIME OF A CLEAR: none and expected 11:08 (least 10:38, most 12:57); all 10:34 (least 10:23,
+  most 11:03). The level's clock is 10:00; the rest is the fights. The median calls of step() a run: 40,887,
+  40,887 and 39,057 (last table: 40,979, 40,979 and 39,015).
+
+THE LAST TABLE beside it is the one that stands on main at bots/out/LA1.1.md: made by this same command on the
+walls' trial (data 95cd29a3, build bc913752; on main by c4e49921, Dec 4, 5:29 PM). Between the two stand the
+rounds t42, t43 and t44, so what moved is the sum of them and is not laid at one door by this table.
+
+THE SHORT FORM (rows with a band; [band] figure READING (last figure, reading)):
+Clear rate, first attempt, level 1 of a land: none [85% or more] 95% MET (last 90% met); expected [90% or more] 95% MET (last 90% met); all [95% or more] 100% MET (last 100% met).
+Health lost per minute: none [25 to 40%] 7.9% NOT MET (last 11.0% not met); expected [15 to 30%] 7.9% NOT MET (last 11.0% at the edge); all [5 to 30%] 1.6% NOT MET (last 2.0% not met).
+Worst single minute: none [60 to 90%] 27.5% NOT MET (last 41.3% not met); expected [50 to 100%] 27.5% NOT MET (last 41.3% at the edge); all [under 90%] 11.4% MET (last 12.7% met).
+Minute of first evolution, 10 minute level: expected [median 4:00 to 7:00] 5.0 min MET (last 5.0 min met); all [median 4:00 to 6:00] 3.2 min NOT MET (last 3.2 min not met).
+Cards per 10 minute clear: expected [24 to 32] 25 MET (last 24.5 met); all [28 to 34] 31 MET (last 31 met).
+Chests per clear: expected [6] 6 MET (last 6 met); all [6] 6 MET (last 6 met).
+Boss kill time, middle boss: expected [30 to 70 s] 30.1 s MET (last 38.4 s met); all [20 to 60 s] 13.2 s NOT MET (last 13.1 s not met).
+Boss kill time, last boss of a level: expected [25 to 60 s] 23.2 s AT THE EDGE (last 25.0 s at the edge); all [15 to 45 s] 13.3 s AT THE EDGE (last 12.9 s at the edge).
+First level-up card: expected [8 to 17 s into a run] 9.0 s MET (last 9.0 s met); all [8 to 17 s into a run] 7.1 s AT THE EDGE (last 7.1 s at the edge).
+First chest of the first run: expected [about two minutes] 269.6 s NOT JUDGED (last 300 s not judged); all [about two minutes] 133.3 s NOT JUDGED (last 134.3 s not judged).
+Full 6 + 6 build at rank 5 inside one 10 minute level: expected [never] 0 of 20 runs MET (last 0 of 20 runs met); all [never] 0 of 20 runs MET (last 0 of 20 runs met).
+
+THE READINGS: of 33 rows of this level, met 13, not met 7, at the edge 3, no band for this rider 8, not judged
+(the plan gives no edge) 2. Last table: met 13, not met 5, at the edge 5, 8 and 2. TWO READINGS MOVED, both of
+the expected rider and both from at the edge to not met: health lost per minute (7.9%, band 15 to 30%; last
+11.0%) and the worst single minute (27.5%, band 50 to 100%; last 41.3%). Both say the same thing: on this main
+the first level hurts the rider less than its bands ask, and less than on the last table. No lever is pulled
+(the lead's word of Dec 3: no number of BALANCE.md moves on a table of one level).
+
+EVERY ROW, side by side (MEASURED by a scratch reader of the two files, /tmp/t36/cmp-table.mjs; 26 of 33
+figures moved, 2 readings moved):
+
+| Row | Rider | Band | This main | Reading | Last table | Reading | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Clear rate, first attempt, level 1 of a land (l.45) | none | 85% or more | 95% (20 seeds, 95% 76.4 to 99.1) | met | 90% (20 seeds, 95% 69.9 to 97.2) | met | figure moves |
+| Clear rate, first attempt, level 1 of a land (l.45) | expected | 90% or more | 95% (20 seeds, 95% 76.4 to 99.1) | met | 90% (20 seeds, 95% 69.9 to 97.2) | met | figure moves |
+| Clear rate, first attempt, level 1 of a land (l.45) | all | 95% or more | 100% (20 seeds, 95% 83.9 to 100) | met | 100% (20 seeds, 95% 83.9 to 100) | met | stands |
+| Health lost per minute (l.51) | none | 25 to 40% | 7.9% (20 seeds, 95% 6 to 11; least 3.1, most 26.5) | not met | 11.0% (20 seeds, 95% 8.2 to 19.2; least 5, most 35.8) | not met | figure moves |
+| Health lost per minute (l.51) | expected | 15 to 30% | 7.9% (20 seeds, 95% 6 to 11; least 3.1, most 26.5) | not met | 11.0% (20 seeds, 95% 8.2 to 19.2; least 5, most 35.8) | at the edge | READING MOVES |
+| Health lost per minute (l.51) | all | 5 to 30% | 1.6% (20 seeds, 95% 0.9 to 2.4; least 0, most 3.3) | not met | 2.0% (20 seeds, 95% 1.3 to 3.1; least 0.8, most 5.2) | not met | figure moves |
+| Worst single minute (l.52) | none | 60 to 90% | 27.5% (20 seeds, 95% 20 to 40; least 8, most 68.2) | not met | 41.3% (20 seeds, 95% 29.2 to 55.4; least 21, most 100) | not met | figure moves |
+| Worst single minute (l.52) | expected | 50 to 100% (lord levels may go over) | 27.5% (20 seeds, 95% 20 to 40; least 8, most 68.2) | not met | 41.3% (20 seeds, 95% 29.2 to 55.4; least 21, most 100) | at the edge | READING MOVES |
+| Worst single minute (l.52) | all | under 90% | 11.4% (20 seeds, 95% 4.1 to 16.3; least 0, most 22.9) | met | 12.7% (20 seeds, 95% 8.5 to 20; least 4.7, most 32.7) | met | figure moves |
+| Minute of first evolution, 10 minute level (l.53) | none | - | 5.0 min (20 seeds, 95% 4.5 to 5.0; least 3.4, most 7.3) | no band for this rider | 5.0 min (19 runs with an evolution of 20 seeds, 95% 4.5 to 5.0; least 3.5, most 7.1) | no band for this rider | figure moves |
+| Minute of first evolution, 10 minute level (l.53) | expected | median 4:00 to 7:00 (40 to 70% of the clock, from the balance plan) | 5.0 min (20 seeds, 95% 4.5 to 5.0; least 3.4, most 7.3) | met | 5.0 min (19 runs with an evolution of 20 seeds, 95% 4.5 to 5.0; least 3.5, most 7.1) | met | figure moves |
+| Minute of first evolution, 10 minute level (l.53) | all | median 4:00 to 6:00 | 3.2 min (20 seeds, 95% 2.3 to 3.3; least 2.0, most 5.0) | not met | 3.2 min (20 seeds, 95% 2.4 to 3.4; least 2.1, most 5.0) | not met | figure moves |
+| Cards per 10 minute clear (l.54) | none | - | 25 (19 clears of 20 seeds, 95% 23 to 27; least 19, most 29) | no band for this rider | 24.5 (18 clears of 20 seeds, 95% 22 to 27; least 20, most 29) | no band for this rider | figure moves |
+| Cards per 10 minute clear (l.54) | expected | 24 to 32 | 25 (19 clears of 20 seeds, 95% 23 to 27; least 19, most 29) | met | 24.5 (18 clears of 20 seeds, 95% 22 to 27; least 20, most 29) | met | figure moves |
+| Cards per 10 minute clear (l.54) | all | 28 to 34 | 31 (20 seeds, 95% 30 to 32; least 29, most 33) | met | 31 (20 seeds, 95% 30 to 32; least 29, most 33) | met | stands |
+| Chests per clear (l.55) | none | - | 6 (19 clears of 20 seeds, 95% 6 to 6; least 5, most 6) | no band for this rider | 6 (18 clears of 20 seeds, 95% 6 to 6; least 4, most 6) | no band for this rider | figure moves |
+| Chests per clear (l.55) | expected | 6 (two-boss level) or 7 (three-boss level) | 6 (19 clears of 20 seeds, 95% 6 to 6; least 5, most 6) | met | 6 (18 clears of 20 seeds, 95% 6 to 6; least 4, most 6) | met | figure moves |
+| Chests per clear (l.55) | all | 6 (two-boss level) or 7 (three-boss level) | 6 (20 seeds, 95% 6 to 6; least 6, most 6) | met | 6 (20 seeds, 95% 6 to 6; least 6, most 6) | met | stands |
+| Boss kill time, middle boss (l.56) | none | - | 30.1 s (19 runs that won it of 20 seeds, 95% 19.0 to 54.3; least 15.9, most 109.8) | no band for this rider | 38.4 s (18 runs that won it of 20 seeds, 95% 16.7 to 50.2; least 13.8, most 87.1) | no band for this rider | figure moves |
+| Boss kill time, middle boss (l.56) | expected | 30 to 70 s | 30.1 s (19 runs that won it of 20 seeds, 95% 19.0 to 54.3; least 15.9, most 109.8) | met | 38.4 s (18 runs that won it of 20 seeds, 95% 16.7 to 50.2; least 13.8, most 87.1) | met | figure moves |
+| Boss kill time, middle boss (l.56) | all | 20 to 60 s | 13.2 s (20 seeds, 95% 8.7 to 16.5; least 7.7, most 24.2) | not met | 13.1 s (20 seeds, 95% 9.3 to 16.8; least 7.3, most 20.1) | not met | figure moves |
+| Boss kill time, last boss of a level (l.57) | none | - | 23.2 s (19 runs that won it of 20 seeds, 95% 19.5 to 29.6; least 13.1, most 59.6) | no band for this rider | 25.0 s (18 runs that won it of 20 seeds, 95% 19.4 to 29.1; least 13.1, most 49.9) | no band for this rider | figure moves |
+| Boss kill time, last boss of a level (l.57) | expected | 25 to 60 s | 23.2 s (19 runs that won it of 20 seeds, 95% 19.5 to 29.6; least 13.1, most 59.6) | at the edge | 25.0 s (18 runs that won it of 20 seeds, 95% 19.4 to 29.1; least 13.1, most 49.9) | at the edge | figure moves |
+| Boss kill time, last boss of a level (l.57) | all | 15 to 45 s | 13.3 s (20 seeds, 95% 11.2 to 17.1; least 7.3, most 31.3) | at the edge | 12.9 s (20 seeds, 95% 10.5 to 17.4; least 8.2, most 30.4) | at the edge | figure moves |
+| First level-up card (l.59) | none | - | 9.0 s (20 seeds, 95% 7.5 to 11.5; least 7, most 14.8) | no band for this rider | 9.0 s (20 seeds, 95% 7.8 to 11.5; least 7, most 14.8) | no band for this rider | figure moves |
+| First level-up card (l.59) | expected | 8 to 17 s into a run (LR88) | 9.0 s (20 seeds, 95% 7.5 to 11.5; least 7, most 14.8) | met | 9.0 s (20 seeds, 95% 7.8 to 11.5; least 7, most 14.8) | met | figure moves |
+| First level-up card (l.59) | all | 8 to 17 s into a run (LR88) | 7.1 s (20 seeds, 95% 6.1 to 8.5; least 5.3, most 10.9) | at the edge | 7.1 s (20 seeds, 95% 6.1 to 8.5; least 5.3, most 10.9) | at the edge | stands |
+| First chest of the first run (l.60) | none | - | 269.6 s (20 seeds, 95% 234.6 to 300.6; least 155, most 302.5) | no band for this rider | 300 s (19 runs with a chest of 20 seeds, 95% 267.4 to 300.5; least 167.3, most 302.2) | no band for this rider | figure moves |
+| First chest of the first run (l.60) | expected | about two minutes (LR88); the first elite stays at 1:30 | 269.6 s (20 seeds, 95% 234.6 to 300.6; least 155, most 302.5) | not judged: the plan gives no edge | 300 s (19 runs with a chest of 20 seeds, 95% 267.4 to 300.5; least 167.3, most 302.2) | not judged: the plan gives no edge | figure moves |
+| First chest of the first run (l.60) | all | about two minutes (LR88); the first elite stays at 1:30 | 133.3 s (20 seeds, 95% 122.0 to 157.8; least 113.0, most 178.7) | not judged: the plan gives no edge | 134.3 s (20 seeds, 95% 123.3 to 161.6; least 111.5, most 215.0) | not judged: the plan gives no edge | figure moves |
+| Full 6 + 6 build at rank 5 inside one 10 minute level (l.61) | none | - | 0 of 20 runs | no band for this rider | 0 of 20 runs | no band for this rider | stands |
+| Full 6 + 6 build at rank 5 inside one 10 minute level (l.61) | expected | never | 0 of 20 runs | met | 0 of 20 runs | met | stands |
+| Full 6 + 6 build at rank 5 inside one 10 minute level (l.61) | all | never | 0 of 20 runs | met | 0 of 20 runs | met | stands |
+
+A THING OF THE TOOLS, STATED (read, not run): tools/review.mjs l.203 to 211 takes as "the riders' table" the
+newest text file under out/bots/ or bots/ that holds the table's header; with this second table under bots/
+it may read this one in place of bots/out/LA1.1.md. This one is the table of this main; the tools builder's to
+say if the review must read the other.
+
+NOT MEASURED on this rev: the whole npm test and the build (no code in it). PICKS: 0 new in code; the two of
+the hand-in (the file's place bots/gate/, the last table = bots/out/LA1.1.md) stand by the lead's word of
+11:50 PM. NOT DONE: (B) the rows O1172 and O1156 (next); the AFTER of this table, on the pack mend's sha.
+
+## AFTER RIDERS-T: ITS MEASURES, THE REPLAY PROOF OF T44, R126'S CUT CASE (Dec 4, 2026, 11:34 PM MT)
+
+No code and no ride in this commit: the report alone, over RIDERS-T 6b1cfa2bd04eb491f63fa8058dfbf5faa882860e.
+
+1. RIDERS-T ON ITS OWN SHA. MEASURED 10:38 to 10:52 PM, in turn, nothing else beside:
+`node tools/replay.mjs --twice --all-rates` of the three, exit 0, "replay: PASS  3 of 3 replays equal at every
+checkpoint and at the end, and at 30, 60, 120 pictures a second" (15 of 15 proof lines pass); end hashes
+28973691d328111d (none, seed 0), 68c1caa70a192771 (none, seed 3), a8440652b18c9966 (all, seed 0);
+`npx tsc --noEmit` exit 0; `npx vitest run tests/bots/replays.test.ts tests/ui/words-made.test.ts`: 2 of 2
+files, 7 passed, 0 failed, 0 skipped. NOT MEASURED on it: the whole npm test and the build (no code in it).
+STATED for the finding on the hashes: src/sim/contract/state.ts l.148 puts `buildCommit` into `state.meta`,
+and src/sim/loop/replay.ts l.47 hands the file's own to the sim; the lead logged it, nothing is built.
+
+2. THE REPLAY PROOF OF ROUND T44, by the lead's order of 11:00 PM. MEASURED, alone on my machine, on a
+detached checkout of the trial head 3934a37de4f9bb676abe3005090b7a4d88f2faf5 (tree
+6e0ac467020305f654d2a834f50560eef898ca02): `npm run -s replay`, 11:00:13 to 11:33:18 PM (33 min 5 s), exit 0,
+45 of 45 proof lines pass. Its last line: "replay: PASS  9 of 9 replays equal at every checkpoint and at the
+end, and at 30, 60, 120 pictures a second; record: out/work/replay/replay.json". Data set c3806d43.
+
+| ride | steps | checkpoints | end | end hash |
+|---|---|---|---|---|
+| replays/la1-1-all-seed-0.json | 39,096 | 128 | clear at tick 38,165 | a8440652b18c9966 |
+| replays/la1-1-none-seed-0.json | 42,154 | 117 | clear at tick 41,466 | 28973691d328111d |
+| replays/la1-1-none-seed-3.json | 13,961 | 48 | death at tick 13,578 | 68c1caa70a192771 |
+| judged/la1-1-none-seed-20261202-ipad.json | 46,521 | 121 | clear at tick 45,852 | 29c770a58fb48ee8 |
+| judged/la1-1-none-seed-20261202-phone-sideways.json | 47,043 | 121 | clear at tick 46,375 | 4c1a974ae1597a13 |
+| judged/la1-1-none-seed-20261202-phone-upright.json | 45,299 | 118 | clear at tick 44,650 | 8d3f1e0b5c22eff1 |
+| judged/la1-1-none-seed-20261202-wide.json | 44,355 | 125 | clear at tick 43,606 | a35b342849287236 |
+| judged/la1-1-none-seed-20261203-phone-upright.json | 39,063 | 125 | clear at tick 38,170 | 1143b84f7f1b7b3b |
+| judged/la1-1-none-seed-20261205-wide.json | 39,090 | 122 | clear at tick 38,198 | 05b0ff0b66f38adc |
+
+Steps, checkpoints and ends of all nine are those of t43's proof (the entry RIDERS-S below); every end hash moved.
+
+3. R126, THE EXACT CUT OF THE MARCH (the enemies' builder, bd88922ce, in the cut), on the cut case of R125:
+LA1.3 in the wide window, the ride cut one second after its first view input. MEASURED twice on the head
+a3d67a98, 10:52:06 to 10:52:37 PM, alone, by the scratch probe out/work/probe-np2.mjs (never committed; the
+times are the probe's own clock, not the rules').
+
+| tree | steps | waiting steps | asks of the field for a free place (on waiting steps) | a waiting step | another step | steps a second |
+|---|---|---|---|---|---|---|
+| t43's cut af162fd8 | 15,039 | 4,248 | 3,442,478 (3,440,067) | 1.88 ms | 0.59 ms | 1,046 |
+| t44's head a3d67a98, first | 15,039 | 4,248 | 142,284 (140,273) | 0.93 ms | 0.60 ms | 1,441 |
+| t44's head a3d67a98, second | 15,039 | 4,248 | 142,284 (140,273) | 0.90 ms | 0.61 ms | 1,450 |
+
+The probe's trace (tick, the rider's place, the count of enemies, hp, the kinds that wait) is equal to t43's on
+15,039 of 15,039 rows, and the stampede is told at ticks 11,264 and 14,527 on both: the cut is exact on this
+case. A correction of the entry of 8:29 PM: its "3,440,067 freePlace calls" is the count on the waiting steps;
+the whole ride's is 3,442,478.
+
+PICKS: 0 new. DISK: 4.6 GB free of 25. NOT DONE: the queue, in the lead's order: (1) O1172 and O1156, (2) O1060,
+(3) O95 (not now).
+
 ## RIDERS-T: THE THREE RIDES ANEW ON T44'S HEAD a3d67a98 (Dec 4, 2026, 10:38 PM MT)
 
 The rev: ONE child of the head of trial t44, a3d67a98d0ffb900ca3f5f7a03e3a21cde15fcfd (the lead's mail of

@@ -2767,6 +2767,26 @@
       "original": "original/section.strip.iron.webp",
       "sha256": "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713"
     },
+    "slider.track": {
+      "kind": "plate",
+      "size": [
+        262,
+        20
+      ],
+      "caps": [
+        23,
+        23
+      ],
+      "run": 216,
+      "status": "not judged",
+      "clear_from": [
+        7,
+        7
+      ],
+      "source": "references/kit/parts/redraw/slider.track.track.png",
+      "original": "original/redraw/slider.track.track.png",
+      "sha256": "b1925ec2d78d93f40ab997fcda237048e2da1dad0ff5e3dfe3662f65f7ed70cb"
+    },
     "slot": {
       "kind": "piece",
       "fixed": true,
@@ -2926,6 +2946,38 @@
       "source": "references/kit/parts/redraw/timer.flourish.flourish.png",
       "original": "original/redraw/timer.flourish.flourish.png",
       "sha256": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3"
+    },
+    "toggle.track": {
+      "states": {
+        "off": "toggle.track.off",
+        "on": "toggle.track.on"
+      },
+      "default_state": "off",
+      "placeholder": true
+    },
+    "toggle.track.off": {
+      "kind": "piece",
+      "size": [
+        273,
+        117
+      ],
+      "status": "not judged",
+      "fixed": true,
+      "source": "references/kit/parts/redraw/toggle.track.off.png",
+      "original": "original/redraw/toggle.track.off.png",
+      "sha256": "aa5df5d239b5f192157a624ca84ef84d3bbc26c47e272d6bc27e4868b3aaaec3"
+    },
+    "toggle.track.on": {
+      "kind": "piece",
+      "size": [
+        273,
+        117
+      ],
+      "status": "not judged",
+      "fixed": true,
+      "source": "references/kit/parts/redraw/toggle.track.on.png",
+      "original": "original/redraw/toggle.track.on.png",
+      "sha256": "70cbf40bcb0b194d03acf6713889194576d9e830d9a7a0e2c9b68888795514f6"
     },
     "tooltip": {
       "kind": "frame",

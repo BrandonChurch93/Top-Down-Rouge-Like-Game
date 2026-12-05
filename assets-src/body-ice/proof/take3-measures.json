@@ -1,0 +1,1027 @@
+{
+  "what": "take 3 of the ice, nothing cut, beside the two pieces of today (assets-src/body-ice/take3-proof.py)",
+  "tree": "TREE: aff04b667db09c9e9cf0ab77cc533e1375ff2f68, no uncommitted file of src/ or assets-src/",
+  "take": {
+    "file": "assets-src/body-ice/original/t3_ice.png",
+    "sha256": "6ec31e602942ebcc249ff9f5478faf10d7575fe2e0e96b374408c44444aa9ea4",
+    "boxes": [
+      [
+        155,
+        95,
+        325,
+        705
+      ],
+      [
+        726,
+        95,
+        340,
+        704
+      ],
+      [
+        1323,
+        167,
+        326,
+        632
+      ]
+    ]
+  },
+  "today": [
+    "cluster-1",
+    "cluster-2"
+  ],
+  "pairsThatDiffer": 48,
+  "rows": {
+    "wide/palest/five": {
+      "today": {
+        "clusters": {
+          "pixels": 4155,
+          "mean": 18.03147041416955,
+          "p95": 37.54210001028307
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-1",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 5,
+        "bodies": 5,
+        "widePx": [
+          38.9,
+          38.9,
+          38.9,
+          38.9,
+          38.9
+        ],
+        "highPx": [
+          64.1,
+          64.1,
+          64.1,
+          64.1,
+          60.2
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 3217,
+          "mean": 17.163768705651822,
+          "p95": 36.408076397253055
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          29.5,
+          31.0,
+          33.1,
+          29.5,
+          31.0
+        ],
+        "highPx": [
+          64.1,
+          64.1,
+          64.1,
+          64.1,
+          64.1
+        ]
+      }
+    },
+    "wide/palest/hound": {
+      "today": {
+        "clusters": {
+          "pixels": 4494,
+          "mean": 17.9329981761139,
+          "p95": 37.38026204042468
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 4,
+        "bodies": 5,
+        "widePx": [
+          38.9,
+          38.9,
+          50.6,
+          38.9,
+          38.9
+        ],
+        "highPx": [
+          64.1,
+          64.1,
+          46.4,
+          64.1,
+          60.2
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 2895,
+          "mean": 17.73973623089989,
+          "p95": 36.390655348724174
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          29.5,
+          31.0,
+          24.0,
+          29.5,
+          31.0
+        ],
+        "highPx": [
+          64.1,
+          64.1,
+          46.4,
+          64.1,
+          64.1
+        ]
+      }
+    },
+    "wide/darkest/five": {
+      "today": {
+        "clusters": {
+          "pixels": 4223,
+          "mean": 18.88376225178396,
+          "p95": 37.82209900370176
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-1",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 5,
+        "bodies": 5,
+        "widePx": [
+          38.9,
+          38.9,
+          38.9,
+          38.9,
+          38.9
+        ],
+        "highPx": [
+          64.1,
+          64.1,
+          64.1,
+          64.1,
+          60.2
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 3265,
+          "mean": 18.02158749918881,
+          "p95": 36.56877175121755
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          29.5,
+          31.0,
+          33.1,
+          29.5,
+          31.0
+        ],
+        "highPx": [
+          64.1,
+          64.1,
+          64.1,
+          64.1,
+          64.1
+        ]
+      }
+    },
+    "wide/darkest/hound": {
+      "today": {
+        "clusters": {
+          "pixels": 4524,
+          "mean": 19.11316244564595,
+          "p95": 37.66331932878318
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 4,
+        "bodies": 5,
+        "widePx": [
+          38.9,
+          38.9,
+          50.6,
+          38.9,
+          38.9
+        ],
+        "highPx": [
+          64.1,
+          64.1,
+          46.4,
+          64.1,
+          60.2
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 2913,
+          "mean": 18.50601636984331,
+          "p95": 36.66126202604289
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          29.5,
+          31.0,
+          24.0,
+          29.5,
+          31.0
+        ],
+        "highPx": [
+          64.1,
+          64.1,
+          46.4,
+          64.1,
+          64.1
+        ]
+      }
+    },
+    "ipad/palest/five": {
+      "today": {
+        "clusters": {
+          "pixels": 5895,
+          "mean": 20.160242025696018,
+          "p95": 38.17104231725964
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-1",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 5,
+        "bodies": 5,
+        "widePx": [
+          47.9,
+          47.9,
+          47.9,
+          47.9,
+          47.9
+        ],
+        "highPx": [
+          78.9,
+          78.9,
+          78.9,
+          78.9,
+          74.2
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 4487,
+          "mean": 19.264924074788944,
+          "p95": 36.24640837090317
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          36.4,
+          38.1,
+          40.7,
+          36.4,
+          38.1
+        ],
+        "highPx": [
+          78.9,
+          78.9,
+          78.9,
+          78.9,
+          78.9
+        ]
+      }
+    },
+    "ipad/palest/hound": {
+      "today": {
+        "clusters": {
+          "pixels": 6433,
+          "mean": 20.194915034903403,
+          "p95": 38.58132760699204
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 4,
+        "bodies": 5,
+        "widePx": [
+          47.9,
+          47.9,
+          62.4,
+          47.9,
+          47.9
+        ],
+        "highPx": [
+          78.9,
+          78.9,
+          57.2,
+          78.9,
+          74.2
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 4074,
+          "mean": 19.723680116195442,
+          "p95": 36.68391795529977
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          36.4,
+          38.1,
+          29.5,
+          36.4,
+          38.1
+        ],
+        "highPx": [
+          78.9,
+          78.9,
+          57.2,
+          78.9,
+          78.9
+        ]
+      }
+    },
+    "ipad/darkest/five": {
+      "today": {
+        "clusters": {
+          "pixels": 6006,
+          "mean": 20.259430001803825,
+          "p95": 37.765332961295236
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-1",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 5,
+        "bodies": 5,
+        "widePx": [
+          47.9,
+          47.9,
+          47.9,
+          47.9,
+          47.9
+        ],
+        "highPx": [
+          78.9,
+          78.9,
+          78.9,
+          78.9,
+          74.2
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 4585,
+          "mean": 19.52070038866223,
+          "p95": 36.451812813875605
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          36.4,
+          38.1,
+          40.7,
+          36.4,
+          38.1
+        ],
+        "highPx": [
+          78.9,
+          78.9,
+          78.9,
+          78.9,
+          78.9
+        ]
+      }
+    },
+    "ipad/darkest/hound": {
+      "today": {
+        "clusters": {
+          "pixels": 6506,
+          "mean": 20.36683489933887,
+          "p95": 37.89948738889406
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 4,
+        "bodies": 5,
+        "widePx": [
+          47.9,
+          47.9,
+          62.4,
+          47.9,
+          47.9
+        ],
+        "highPx": [
+          78.9,
+          78.9,
+          57.2,
+          78.9,
+          74.2
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 4104,
+          "mean": 20.0967780645266,
+          "p95": 36.86010014837302
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          36.4,
+          38.1,
+          29.5,
+          36.4,
+          38.1
+        ],
+        "highPx": [
+          78.9,
+          78.9,
+          57.2,
+          78.9,
+          78.9
+        ]
+      }
+    },
+    "phoneUpright/palest/five": {
+      "today": {
+        "clusters": {
+          "pixels": 5850,
+          "mean": 18.820297104873905,
+          "p95": 37.734022521357836
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-1",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 5,
+        "bodies": 5,
+        "widePx": [
+          46.9,
+          46.9,
+          46.9,
+          46.9,
+          46.9
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          77.3,
+          77.3,
+          72.6
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 4515,
+          "mean": 17.625078242283166,
+          "p95": 36.03402156040567
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          35.6,
+          37.3,
+          39.9,
+          35.6,
+          37.3
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          77.3,
+          77.3,
+          77.3
+        ]
+      }
+    },
+    "phoneUpright/palest/hound": {
+      "today": {
+        "clusters": {
+          "pixels": 6347,
+          "mean": 19.06243427661972,
+          "p95": 37.99296825683476
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 4,
+        "bodies": 5,
+        "widePx": [
+          46.9,
+          46.9,
+          61.0,
+          46.9,
+          46.9
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          56.0,
+          77.3,
+          72.6
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 4056,
+          "mean": 17.986933458165165,
+          "p95": 35.969868634277574
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          35.6,
+          37.3,
+          28.9,
+          35.6,
+          37.3
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          56.0,
+          77.3,
+          77.3
+        ]
+      }
+    },
+    "phoneUpright/darkest/five": {
+      "today": {
+        "clusters": {
+          "pixels": 5915,
+          "mean": 19.28644209351078,
+          "p95": 37.83255703170763
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-1",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 5,
+        "bodies": 5,
+        "widePx": [
+          46.9,
+          46.9,
+          46.9,
+          46.9,
+          46.9
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          77.3,
+          77.3,
+          72.6
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 4558,
+          "mean": 18.46673707648456,
+          "p95": 36.531189559180355
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          35.6,
+          37.3,
+          39.9,
+          35.6,
+          37.3
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          77.3,
+          77.3,
+          77.3
+        ]
+      }
+    },
+    "phoneUpright/darkest/hound": {
+      "today": {
+        "clusters": {
+          "pixels": 6389,
+          "mean": 19.47494067650871,
+          "p95": 37.69978284194792
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 4,
+        "bodies": 5,
+        "widePx": [
+          46.9,
+          46.9,
+          61.0,
+          46.9,
+          46.9
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          56.0,
+          77.3,
+          72.6
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 4086,
+          "mean": 18.924084274532053,
+          "p95": 36.58907461202257
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          35.6,
+          37.3,
+          28.9,
+          35.6,
+          37.3
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          56.0,
+          77.3,
+          77.3
+        ]
+      }
+    },
+    "phoneSideways/palest/five": {
+      "today": {
+        "clusters": {
+          "pixels": 5888,
+          "mean": 18.293118011199176,
+          "p95": 37.21203404703256
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-1",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 5,
+        "bodies": 5,
+        "widePx": [
+          46.9,
+          46.9,
+          46.9,
+          46.9,
+          46.9
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          77.3,
+          77.3,
+          72.6
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 4518,
+          "mean": 17.798533276365227,
+          "p95": 36.45610761284575
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          35.6,
+          37.3,
+          39.9,
+          35.6,
+          37.3
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          77.3,
+          77.3,
+          77.3
+        ]
+      }
+    },
+    "phoneSideways/palest/hound": {
+      "today": {
+        "clusters": {
+          "pixels": 6367,
+          "mean": 18.363873319184957,
+          "p95": 37.41088585506403
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 4,
+        "bodies": 5,
+        "widePx": [
+          46.9,
+          46.9,
+          61.0,
+          46.9,
+          46.9
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          56.0,
+          77.3,
+          72.6
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 4088,
+          "mean": 18.340951031743074,
+          "p95": 36.64643652987978
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          35.6,
+          37.3,
+          28.9,
+          35.6,
+          37.3
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          56.0,
+          77.3,
+          77.3
+        ]
+      }
+    },
+    "phoneSideways/darkest/five": {
+      "today": {
+        "clusters": {
+          "pixels": 5947,
+          "mean": 19.352689872361474,
+          "p95": 37.40746197882601
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-1",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 5,
+        "bodies": 5,
+        "widePx": [
+          46.9,
+          46.9,
+          46.9,
+          46.9,
+          46.9
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          77.3,
+          77.3,
+          72.6
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 4582,
+          "mean": 18.50957973250383,
+          "p95": 36.36006395711446
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          35.6,
+          37.3,
+          39.9,
+          35.6,
+          37.3
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          77.3,
+          77.3,
+          77.3
+        ]
+      }
+    },
+    "phoneSideways/darkest/hound": {
+      "today": {
+        "clusters": {
+          "pixels": 6413,
+          "mean": 19.59494444120141,
+          "p95": 37.668123809800456
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-2",
+          "cluster-1"
+        ],
+        "pressed": 4,
+        "bodies": 5,
+        "widePx": [
+          46.9,
+          46.9,
+          61.0,
+          46.9,
+          46.9
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          56.0,
+          77.3,
+          72.6
+        ]
+      },
+      "take": {
+        "clusters": {
+          "pixels": 4116,
+          "mean": 18.89308425162543,
+          "p95": 36.368525216778906
+        },
+        "pieces": [
+          "cluster-1",
+          "cluster-2",
+          "cluster-3",
+          "cluster-1",
+          "cluster-2"
+        ],
+        "pressed": 0,
+        "bodies": 5,
+        "widePx": [
+          35.6,
+          37.3,
+          28.9,
+          35.6,
+          37.3
+        ],
+        "highPx": [
+          77.3,
+          77.3,
+          56.0,
+          77.3,
+          77.3
+        ]
+      }
+    }
+  }
+}
