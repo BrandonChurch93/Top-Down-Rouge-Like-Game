@@ -20,6 +20,12 @@ SAID PLAINLY: the lead's correction of 8:24 AM asked that the take pass in the g
 - `kegs2_proof.py`, `proof/kegs2-measured.json` and the sheet `... kegs SHEET 2 ...` (three parts): a REAL fight of land 1, level 5, before and after, on these pieces (the dev draft `src/world/effects/dev/kegs.ts`, draft 2; a scratch pack of the page's, in no pack of the game).
 - `kegs_proof.py` and `proof/`: the sheet of 8:11 AM (drawn with KEPT pieces of other parts, before this take) and what was measured on its stills.
 
+- `kegs3_proof.py`, `kegs3_words.json`, `proof/kegs3-measured.json` and the sheet `... kegs SHEET 3, THE VIEW AND THE FUSE ...` (four parts): the lead's two doubts
+  of Dec 5, 8:51 AM MT on this take (the view: the four pieces read as standing kegs seen dead from the front, no lid; the fuse: his keg carries it on top),
+  answered on the dev page alone (`still.mjs --level 1.5 --kegsview <ticks>`; `dev.ts`, `kegsView`; `dev/kegs.ts`, `kegView`, `KEG3`): the standing keg on the
+  ground and in the air beside ONE key of the giants painter's Badger (agent/world-giants ad61b493, in a scratch pack alone) and land 1's crate and food barrel;
+  the lying keg turned by code to four headings. Nothing built, no take. The take was KEPT by the lead (8:51 AM), no second take now.
+
 ## Tool, model, pictures passed in
 
 - Tool: `generate_image` of the workspace. Model named in the call: `model: "gpt_image_2_6_flare"`. MEASURED on the file, read from its own PNG chunk `caBX` (23,588 bytes): the version string `gpt-image-2.6-flare`.

@@ -587,6 +587,53 @@ try {
       await w.context.close();
     }
   }
+  // THE KEGS' SHEET 3, THE VIEW AND THE FUSE (the lead's two doubts of Dec 5, 8:51 AM MT; dev.ts, kegsView; dev/kegs.ts, kegView): --kegsview 3000[,..]
+  // makes three stills of each tick: `bare` (this main), `view` (the sheet's things) and `alone` (each thing's own picture and nothing else of
+  // it: what a size and a place are measured on). --kegsat dx,dy moves them all (in L). Nothing of it in the game.
+  if (typeof a.kegsview === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const ticks = a.kegsview.split(',').map(Number).sort((x, y) => x - y);
+    const off = typeof a.kegsat === 'string' ? a.kegsat.split(',').map(Number) : [0, 0];
+    const by = 'the dev page: stand-in shots shown to the scene in a copy of the state, each laid as one thing of the sheet by the draft painter of dev/kegs.ts (dev.ts, kegsView); the Badger is ONE key of the giants painter\'s part of agent/world-giants ad61b493 laid as a picture (no body of the rules), the crate and the food barrel are the frames of land 1\'s pack laid as pictures (no prop of the rules); nothing of it in the game';
+    const B = 'body-la1-powder-badger', top = -2.2, air = 1.3, lidUp = Math.PI - (120.58 - 90) * Math.PI / 180;
+    const things = [
+      { tag: 'badger-lob', what: 'frame', frame: `${B}/lob-tell-3`, dx: -4.75, dy: top },
+      { tag: 'A-air', what: 'keg', frame: 'roll-3', dx: -3.7, dy: top, lift: air, turn: 0, fuse: 'top' },
+      { tag: 'crate', what: 'frame', frame: 'props-la1/crate', dx: -2.65, dy: top },
+      { tag: 'food-barrel', what: 'frame', frame: 'props-la1/food_barrel', dx: -1.4, dy: top },
+      { tag: 'A-ground', what: 'keg', frame: 'roll-3', dx: -0.5, dy: top, lift: 0, turn: 0, fuse: 'top' },
+      { tag: 'B-ground', what: 'keg', frame: 'roll-1', dx: 0.3, dy: top, lift: 0, turn: 0, fuse: 'bung' },
+      { tag: 'C-ground', what: 'keg', frame: 'tumble', dx: 1.15, dy: top, lift: 0, turn: lidUp, fuse: 'bung' },
+      { tag: 'A-air-turned', what: 'keg', frame: 'roll-3', dx: 2.3, dy: top, lift: air, turn: 0.6, fuse: 'top' },
+      { tag: 'B-air', what: 'keg', frame: 'roll-1', dx: 3.3, dy: top, lift: air, turn: 0, fuse: 'bung' },
+      { tag: 'draft2-air', what: 'keg', frame: 'tumble', dx: 4.3, dy: top, lift: air, turn: 0, fuse: 'bung' },
+      { tag: 'badger-roll', what: 'frame', frame: `${B}/roll-tell-2`, dx: -4.4, dy: 3.2 },
+      { tag: 'crate-2', what: 'frame', frame: 'props-la1/crate', dx: -2.6, dy: 3.2 },
+      ...['roll-3', 'roll-1', 'roll-2', 'tumble'].flatMap((frame, r) => [['right', 0], ['left', Math.PI], ['up', -Math.PI / 2], ['down', Math.PI / 2]].map(([h, way], c) => ({ tag: `lying-${frame}-${h}`, what: 'lying', frame, dx: 1.9 + 1.1 * c, dy: 0.5 + 1.0 * r, way }))),
+    ].map((t) => ({ ...t, dx: t.dx + off[0], dy: t.dy + off[1] }));
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
+        const shoot = async (what, opts) => {
+          const shot = await w.page.evaluate(([o]) => { const laid = window.effectsDev.kegsView(o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [opts]);
+          const file = save(`kegsview-${name}-t${t}-${what}.png`, shot.url);
+          facts.push({ ...base, file, what, laid: shot.laid, unpainted: shot.unpainted, knight: shot.knight });
+          console.log(`effects still: ${file}`);
+        };
+        await shoot('bare', null);
+        await shoot('view', { things });
+        await shoot('alone', { things, alone: true });
+        await w.page.evaluate(() => window.effectsDev.kegsView(null));
+      }
+      writeFileSync(`${OUT}/kegsview-${name}.json`, JSON.stringify(facts));
+      await w.context.close();
+    }
+  }
   // --banner 17394,20780 --sets rally:circle:mine:warm,march:octagon:mine:warm --shares 0.1,0.2,0.33,0.8 --at 2.2,-0.6 --mark circle,0.5,0.8,0.6 --pulse 2,5,9:
   // THE BANNER'S AURA, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (dev.ts, bannerHere, pennantsHere; dev/banner.ts). At each tick, one ride a window:
   // the picture with nothing laid (<...>-bare.png) and with the stand-in danger mark alone (<...>-mark.png); for each set (card:skin:painter:bone) and each share of

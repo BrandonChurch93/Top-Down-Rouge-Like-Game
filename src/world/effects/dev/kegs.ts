@@ -340,3 +340,82 @@ function kegBlast2(sink: WorldSink, book: FrameBook, b: KegBlast): boolean {
   }
   return true;
 }
+
+// SHEET 3, THE VIEW AND THE FUSE (the lead's two doubts of Dec 5, 8:51 AM MT on the kept take t1 of fx-keg; nothing
+// built, no take). One thing of the sheet each: a frame on its own anchor (the Powder-Badger's key, land 1's crate), a
+// keg that STANDS on its end on the ground or hangs in the air, and a keg that LIES and is turned by code to a heading.
+export type KegView =
+  | { what: 'frame'; frame: string; at: { x: number; y: number } }
+  /** `turn`: the picture turned about its middle; `lift`: its foot this far over its ground point; `fuse`: by code at its top, at its own bung, or none. */
+  | { what: 'keg'; frame: 'roll-1' | 'roll-2' | 'roll-3' | 'roll-4' | 'tumble'; at: { x: number; y: number }; lift: number; turn: number; fuse: 'top' | 'bung' | 'none' }
+  /** A keg that lies across its `way` (the Fuse Roll's lane), one frame held. */
+  | { what: 'lying'; frame: 'roll-1' | 'roll-2' | 'roll-3' | 'roll-4' | 'tumble'; at: { x: number; y: number }; way: number };
+
+/** Every line a PICK of sheet 3. */
+export const KEG3 = {
+  /** The fuse laid by code at the keg's top: a rope stub of this share of the keg's length, this wide, leant so far (radians); its flame at its end (KEG2.flame). */
+  stub: 0.16, stubWide: 0.05, stubLean: 0.35,
+  /** `tumble` is drawn leant: its long axis stands so far off the picture's upright (MEASURED on the piece: its alpha's main axis at 120.58 degrees). */
+  tumbleLean: (120.58 - 90) * (Math.PI / 180),
+  /** A standing keg's shadow: a disc of this share of its girth, so flat, at its foot. */
+  standShadow: 0.62, standFlat: 0.45,
+  /**
+   * THE CODE'S LIGHT at the fuse's end (the flame of draft 2 alone, the steel part's spark at KEG2.flame, is a few faint
+   * pixels at the game's size: MEASURED on this sheet's first stills): a small flame of two discs under the spark, the
+   * warm one this share of the keg's length across and so tall, the pale one inside it; the giants painter's own flame
+   * is of these two colours (read off his key lob-tell-3). Not the danger colour.
+   */
+  flameWide: 0.07, flameTall: 0.11, flameWarm: 0xf08a1c, flamePale: 0xffe9a0, flameInner: 0.5, flameSpark: 0.6,
+} as const;
+
+/** The code's light at a fuse's end: its two sizes turn about by the tick (KEG2.flameBeat); under `flashing` off the flame stands still and no spark is laid. */
+function lit(sink: WorldSink, book: FrameBook, x: number, y: number, lengthL: number): void {
+  const beat = sink.flashing === 'off' ? 1 : Math.floor((sink.now ?? 0) / KEG2.flameBeat) % 2;
+  const g = beat ? 1 : 0.8;
+  const w = lengthL * KEG3.flameWide * g, h = lengthL * KEG3.flameTall * g;
+  sink.add('disc', x, y - h * 0.5, w, h, 0, KEG3.flameWarm, 1);
+  sink.add('disc', x, y - h * 0.35, w * KEG3.flameInner, h * KEG3.flameInner, 0, KEG3.flamePale, 1);
+  const sp = book(`${STEEL}/spark-3`);
+  if (!sp || sink.flashing === 'off') return;
+  const sc = (lengthL * KEG3.flameSpark * g) / sp.wL;
+  sink.picture(`${STEEL}/spark-3`, x, y - h * 0.5, sp.wL * sc, sp.hL * sc, beat ? 0.6 : 0, WHITE, sink.flashing === 'reduced' ? KEG.flashReduced : 1, 0.5, 0.5, sink.flashing !== 'reduced');
+}
+
+/** The middle, the size and the turn a thing of sheet 3 is drawn at: what the sheet's script measures the still against. */
+export function kegViewAt(book: FrameBook, v: KegView): { name: string; x: number; y: number; wL: number; hL: number; rot: number; ax: number; ay: number } | null {
+  if (v.what === 'frame') { const f = book(v.frame); return f ? { name: v.frame, x: v.at.x, y: v.at.y, wL: f.wL, hL: f.hL, rot: 0, ax: f.ax, ay: f.ay } : null; }
+  const name = `${K}/${v.frame}`;
+  const f = book(name), size = kegSize(book);
+  if (!f || !size) return null;
+  if (v.what === 'keg') return { name, x: v.at.x, y: v.at.y - v.lift - size.lengthL / 2, wL: f.wL, hL: f.hL, rot: v.turn, ax: 0.5, ay: 0.5 };
+  // lying: the keg's long axis across its way; `tumble` is turned back by its own lean first
+  const rot = v.way - (v.frame === 'tumble' ? KEG3.tumbleLean : 0);
+  return { name, x: v.at.x, y: v.at.y - size.girthL * KEG2.rollLift, wL: f.wL, hL: f.hL, rot, ax: 0.5, ay: 0.5 };
+}
+
+/** `alone` (the sheet's measuring still): the thing's own picture and nothing else of it. */
+export function kegView(sink: WorldSink, book: FrameBook, v: KegView, shadowAlpha: number, alone: boolean): boolean {
+  const d = kegViewAt(book, v), size = kegSize(book);
+  if (!d) return false;
+  if (v.what === 'frame') { sink.picture(d.name, d.x, d.y, d.wL, d.hL, 0, WHITE, 1, d.ax, d.ay); return true; }
+  if (!size) return false;
+  const shadow = edgeAndShadow().shadowRgb;
+  if (!alone && v.what === 'keg') softDisc(sink, v.at.x, v.at.y, size.girthL * KEG3.standShadow * (v.lift > 0 ? mix(KEG.shadowFrom, 1, 0.5) : 1), size.girthL * KEG3.standShadow * KEG3.standFlat * (v.lift > 0 ? mix(KEG.shadowFrom, 1, 0.5) : 1), shadow, shadowAlpha * (v.lift > 0 ? mix(KEG.shadowAlphaFrom, KEG.shadowAlphaTo, 0.5) : KEG.shadowAlphaTo));
+  if (!alone && v.what === 'lying') softDiscTurned(sink, v.at.x, v.at.y, size.girthL * KEG2.rollShadowWide, size.lengthL * KEG2.rollShadowLong, v.way, shadow, shadowAlpha * KEG.shadowAlphaTo);
+  sink.picture(d.name, d.x, d.y, d.wL, d.hL, d.rot, WHITE, 1, d.ax, d.ay);
+  if (alone) return true;
+  const n = v.frame === 'tumble' ? -1 : Number(v.frame.slice(-1)) - 1;
+  const bung = n < 0 ? KEG2.emberTumble : KEG2.ember[n] ?? null;
+  const c = Math.cos(d.rot), s = Math.sin(d.rot);
+  const turned = (x: number, y: number): { x: number; y: number } => ({ x: d.x + x * c - y * s, y: d.y + x * s + y * c });
+  // the code's light over the picture's own bung (the fallback of the lead's word; every lying keg that shows a bung)
+  if (v.what === 'lying' || v.fuse === 'bung') { if (bung) { const e = turned(bung.x * size.lengthL, bung.y * size.lengthL); lit(sink, book, e.x, e.y, size.lengthL); } return true; }
+  if (v.fuse !== 'top') return true;
+  // the fuse by code: a dark rope stub at the keg's top (it turns with the keg), and its flame at the stub's end
+  const len = size.lengthL * KEG3.stub;
+  const ux = Math.sin(KEG3.stubLean), uy = -Math.cos(KEG3.stubLean);
+  const mid = turned((ux * len) / 2, -size.lengthL / 2 + (uy * len) / 2), end = turned(ux * len, -size.lengthL / 2 + uy * len);
+  sink.add('box', mid.x, mid.y, len, size.lengthL * KEG3.stubWide, Math.atan2(uy, ux) + d.rot, edgeAndShadow().darkRgb, 1);
+  lit(sink, book, end.x, end.y, size.lengthL);
+  return true;
+}
