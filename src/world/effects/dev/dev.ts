@@ -60,7 +60,7 @@ import { CHARGE_LOOK, CHARGE_WORDS, chargePainter } from './unbroken';
 import type { ChargeWords } from './unbroken';
 import { lanceTimes } from '../../../sim/weapons/knight_lance';
 import { drawnAt, quarrelPainter, sightGlint } from './quarrel';
-import type { QuarrelFacts } from './quarrel';
+import type { QuarrelFacts, QuarrelLook } from './quarrel';
 import { frameOf, poseAt, tellKeys } from '../../bodies/clip';
 import { codeMotionOfRegular, regularClipTable, stepHz } from '../../bodies/plan';
 
@@ -267,7 +267,7 @@ const TELL = 'tell';
 export interface QuarrelPoints { release: { forward: number; up: number }; sight: { forward: number; up: number } }
 interface QuarrelPose { id: number; state: string; share: number; way: number }
 interface Quarrelled {
-  tick: number; points: QuarrelPoints; shots: 'sheet' | 'none' | 'game'; bodies: boolean; glint: boolean;
+  tick: number; points: QuarrelPoints; shots: 'sheet' | 'none' | 'game'; bodies: boolean; glint: boolean; look: QuarrelLook;
   pose: QuarrelPose | null; flights: { id: number; way: number; travelled: number; free: boolean; from: { x: number; y: number } }[]; hazards: unknown[];
   body: WorldPainter | null; shot: WorldPainter | null;
   /** What the wrapped painters laid in the picture last shown, read back for the facts. */
@@ -1021,7 +1021,7 @@ const effectsDev = {
    * the rules lay at a release (src/sim/enemies/skirmisher.ts, release), flown `travelled` L along `way`
    * from his ground point. The state of the rules is not written. Answers who was posed and what was laid.
    */
-  quarrelsHere(points: QuarrelPoints | null, opts: { shots?: 'sheet' | 'none' | 'game'; bodies?: boolean; glint?: boolean; pose?: { state: string; share: number; way: number } | null; flights?: { way: number; travelled: number; at?: { dx: number; dy: number } }[] } = {}): { bowman: number | null; at: { x: number; y: number } | null; flights: number; stepL: number; settleL: number } {
+  quarrelsHere(points: QuarrelPoints | null, opts: { shots?: 'sheet' | 'none' | 'game'; look?: QuarrelLook; bodies?: boolean; glint?: boolean; pose?: { state: string; share: number; way: number } | null; flights?: { way: number; travelled: number; at?: { dx: number; dy: number } }[] } = {}): { bowman: number | null; at: { x: number; y: number } | null; flights: number; stepL: number; settleL: number } {
     const was = quarrelled as Quarrelled | null;
     if (was) {
       if (was.body) register('enemy', BOWMAN, BOWMAN_FORM, was.body);
@@ -1059,7 +1059,7 @@ const effectsDev = {
     const bowLine = PAINTED.find((b) => b.id === BOWMAN);
     const bowBody = bowLine ? regularBody(bowLine.id, bowLine.part) : null;
     const q: Quarrelled = {
-      tick: now, points, shots: opts.shots ?? 'sheet', bodies: opts.bodies !== false, glint: opts.glint !== false,
+      tick: now, points, shots: opts.shots ?? 'sheet', look: opts.look ?? 'fitted', bodies: opts.bodies !== false, glint: opts.glint !== false,
       pose: man && opts.pose ? { id: man.id, ...opts.pose } : null, flights, hazards, body, shot, seen: { bodies: [], shots: [] },
     };
     quarrelled = q;
@@ -1103,12 +1103,11 @@ const effectsDev = {
       const ox = typeof h.own['ox'] === 'number' ? (h.own['ox'] as number) : h.shape.x1 - dx * sp * flown, oy = typeof h.own['oy'] === 'number' ? (h.own['oy'] as number) : h.shape.y1 - dy * sp * flown;
       const travelled = (item.x - ox) * dx + (item.y - oy) * dy;
       const owner = q.seen.bodies.find((b) => b.id === h.ownerId);
-      const facing = owner ? owner.facing : dx < 0 ? -1 : 1;
       if (h.own['free'] === true) return { travelled, way: Math.atan2(dy, dx) };
       // the release point as drawn on the body of this picture (a stand-in: the game's would be the point drawn on the tick of the release)
-      return { travelled, way: Math.atan2(dy, dx), muzzle: owner ? { dx: owner.release.x - owner.x, up: owner.y - owner.release.y } : { dx: facing * q.points.release.forward, up: q.points.release.up } };
+      return { travelled, way: Math.atan2(dy, dx), muzzle: { forward: owner ? Math.abs(owner.release.x - owner.x) : q.points.release.forward, up: owner ? owner.y - owner.release.y : q.points.release.up } };
     };
-    const sheet = quarrelPainter(facts);
+    const sheet = quarrelPainter(facts, frameInfo, () => q.look);
     if (q.shots !== 'game') register('shot', ANY, ANY, (item, sink) => {
       const f = facts(item);
       if (f) q.seen.shots.push({ id: item.id, x: item.x, y: item.y, r: item.size, travelled: f.travelled, way: f.way, drawn: drawnAt(item.x, item.y, f) });

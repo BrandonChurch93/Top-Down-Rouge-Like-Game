@@ -38,6 +38,25 @@ const dry = (): EffectSettings => ({ blood: false, brightness: 1 });
 const HEARTS = new Set(['spark-1', 'spark-2', 'guard-1']);
 const others = (l: Laid[]): Laid[] => l.filter((p) => !HEARTS.has(p.piece));
 const hearts = (l: Laid[]): Laid[] => l.filter((p) => HEARTS.has(p.piece));
+/** What flies off the blow after the heart (steel.ts, debris): light under `on` and `reduced`, paint at or under the cap under `off`. */
+const DEBRIS = new Set(['embers', 'spark-3', 'guard-2']);
+const steady = (l: Laid[]): Laid[] => l.filter((p) => !HEARTS.has(p.piece) && !DEBRIS.has(p.piece));
+const debris = (l: Laid[]): Laid[] => l.filter((p) => DEBRIS.has(p.piece));
+/** The light a list adds: the strengths of its pieces laid added, summed. */
+const light = (l: Laid[]): number => l.filter((p) => p.add).reduce((sum, p) => sum + p.alpha, 0);
+/** Under `off` every piece of the debris lies where it lay under `on`, as paint, at or under the cap and never stronger. */
+function heldDebris(on: Laid[], off: Laid[]): number {
+  expect(debris(off).length).toBe(debris(on).length);
+  debris(off).forEach((d, i) => {
+    const was = debris(on)[i]!;
+    expect(was.add).toBe(true);
+    expect(d.add).toBe(false);
+    expect(d.alpha).toBeLessThanOrEqual(LOOK.reducedCap);
+    expect(d.alpha).toBeLessThanOrEqual(was.alpha);
+    expect({ ...d, alpha: 0, add: true }).toEqual({ ...was, alpha: 0 });
+  });
+  return debris(off).length;
+}
 const BODIES: Partial<WorldItem>[] = [{ id: LIT }, { id: 7, form: 'elite' }, { id: 7, form: 'giant' }, { id: LIT, look: 'enemy_la1_gargoyle_hound' }];
 
 describe('the death by Steel under the word of flashing (O234)', () => {
@@ -71,15 +90,32 @@ describe('the death by Steel under the word of flashing (O234)', () => {
     expect(seen).toBeGreaterThan(0);
   });
 
-  it('`off` lays no heart at all, and every other piece as with `on`', () => {
-    let dropped = 0;
+  it('`off` lays no heart at all, its embers as paint at or under the cap, and every other piece as with `on`; no piece adds light', () => {
+    let dropped = 0, held = 0;
     for (const death of deaths) for (const body of BODIES) for (const t of SHARES) {
       const on = laidBy(death, item({ ...body, t }), 'on'), off = laidBy(death, item({ ...body, t }), 'off');
       expect(hearts(off), `t ${t}`).toEqual([]);
-      expect(off).toEqual(others(on));
+      expect(steady(off)).toEqual(steady(on));
+      held += heldDebris(on, off);
+      expect(off.filter((p) => p.add)).toEqual([]);
       dropped += hearts(on).length;
     }
     expect(dropped).toBeGreaterThan(0);
+    expect(held).toBeGreaterThan(0);
+  });
+
+  it('the light added over a death\'s life falls from `on` to `reduced` to `off`, and `off` adds none (the lead, Dec 5, 4:33 AM MT)', () => {
+    for (const death of deaths) for (const body of BODIES) {
+      const sum = (word: string): number => SHARES.reduce((all, t) => all + light(laidBy(death, item({ ...body, t }), word)), 0);
+      const on = sum('on'), red = sum('reduced'), off = sum('off');
+      expect(off).toBe(0);
+      if (on > 0) { expect(on).toBeGreaterThan(red); expect(red).toBeGreaterThanOrEqual(off); }
+    }
+    // a lit regular's death: the three stand strictly in order
+    const lit = (word: string): number => SHARES.reduce((all, t) => all + light(laidBy(deaths[0]!, item({ id: LIT, t }), word)), 0);
+    expect(lit('on')).toBeGreaterThan(lit('reduced'));
+    expect(lit('reduced')).toBeGreaterThan(lit('off'));
+    expect(lit('off')).toBe(0);
   });
 
   it('the cap is the rot burst\'s own: the two parts of one death are held alike', () => {
@@ -93,6 +129,7 @@ describe('the death by Steel under the word of flashing (O234)', () => {
     const on = laidBy(death, item({ id: LIT, t: 0.1 }), 'on'), off = laidBy(death, item({ id: LIT, t: 0.1 }), 'off');
     expect(hearts(on).length).toBe(1);
     expect(hearts(off).length).toBe(0);
+    expect(off.filter((p) => p.add)).toEqual([]);
   });
 });
 
@@ -123,14 +160,24 @@ describe('the spark of a hit and of a guarded hit under the word of flashing (O2
     expect(seen).toBeGreaterThan(0);
   });
 
-  it('`off` lays no heart: the hit keeps its flying embers, the guarded hit its broken ring', () => {
+  it('`off` lays no heart: the hit keeps its flying embers, the guarded hit its broken ring, as paint at or under the cap; nothing adds light', () => {
     let kept = 0;
     for (const id of IDS) for (const t of SHARES) for (const paint of [hit, guard]) {
       const on = laidBy(paint, item({ kind: 'spark', id, t }), 'on'), off = laidBy(paint, item({ kind: 'spark', id, t }), 'off');
       expect(hearts(off)).toEqual([]);
-      expect(off).toEqual(others(on));
-      kept += off.length;
+      expect(steady(off)).toEqual(steady(on));
+      kept += heldDebris(on, off);
+      expect(off.filter((p) => p.add)).toEqual([]);
     }
     expect(kept).toBeGreaterThan(0);
+  });
+
+  it('the light added over the life of a hit and of a guarded hit: `on` over `reduced` over `off`, and `off` adds none', () => {
+    for (const id of IDS) for (const paint of [hit, guard]) {
+      const sum = (word: string): number => SHARES.reduce((all, t) => all + light(laidBy(paint, item({ kind: 'spark', id, t }), word)), 0);
+      expect(sum('on')).toBeGreaterThan(sum('reduced'));
+      expect(sum('reduced')).toBeGreaterThan(sum('off'));
+      expect(sum('off')).toBe(0);
+    }
   });
 });

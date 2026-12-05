@@ -32,6 +32,7 @@ import type { WorldItem, WorldPainter, WorldShape, WorldSink } from '../../../co
 import { settingNumber } from '../../../data/index';
 import { paintNumbers } from '../../marks/numbers';
 import { edgeAndShadow } from '../../bodies/plan';
+import type { FrameBook } from '../steel';
 
 const TURN = Math.PI * 2;
 
@@ -41,8 +42,14 @@ export interface QuarrelFacts {
   travelled: number;
   /** Its way on the ground, in radians (the item's own two places give none where they meet). */
   way: number;
-  /** Where the bow's front end lay at the release, from the shot's ground point there: `dx` L along the screen's x (the body only mirrors), `up` L over the ground. Absent: a shot of no weapon, born at the flight height. */
-  muzzle?: { dx: number; up: number };
+  /**
+   * The release point of the bow, from the shot's ground point at its release: `forward` L before the bowman
+   * and `up` L over the ground (the bodies' painter's key in L). Absent: a shot of no weapon, born at the
+   * flight height. THE LEAD'S RULING B of Dec 5, 2026, 4:27 AM MT: "laid from the release point turned about
+   * the bow's hub by the aim, 0 px of slide": the point is turned with the shot's way about the upright line
+   * over the bowman's ground point, so the quarrel is born `forward` along its OWN way and never beside it.
+   */
+  muzzle?: { forward: number; up: number };
 }
 
 // PICKS Q1 to Q7 of the sheet, each with the plan's line above:
@@ -62,6 +69,8 @@ export const QUARREL = {
   vane: 0x7a6748,
   /** Q3 (l.200 "Both lie outside the missile's own outline"): a line is the missile's own shapes laid once more, pushed out this many times evenly round a turn (a grown shape with round corners, whatever the shape). */
   rimCopies: 8,
+  /** Q3 for the painted piece: its white outline laid this many times round a turn for a line (a line of 2 to 6 px: sixteen leave no notch at a tip). */
+  maskCopies: 16,
   /** Q4 (l.201 "as wide as the missile at its start and a third of that at its end ... falling to nothing"): the tail in this many pieces, each narrower and fainter than the one before it. */
   tailPieces: 9,
   tailEndWide: 1 / 3,
@@ -83,6 +92,17 @@ export const GLINT = {
   edgeAlpha: 0.85,
 } as const;
 
+/** The frames of the part `fx-quarrel` (assets-src/fx-quarrel/part.json): the painted quarrel, pointing along +x, and its outline in white. */
+export const PAINTED = 'fx-quarrel/quarrel', MASK = 'fx-quarrel/quarrel-mask';
+const WHITE = 0xffffff;
+/**
+ * How the two lines stand round the painted quarrel, a word of the sheet: `hugged`, round its outline alone (the
+ * plan's plain words); `fitted`, round its outline and as a ring where the shaft is thin, so that the rule of the fit
+ * holds (the lead's ruling A: "the lines carry the fit where the shaft is thin"); `code`, the code's own arrow (the
+ * sheet of 4:24 AM, the stand-in where no piece is cut).
+ */
+export type QuarrelLook = 'hugged' | 'fitted' | 'code';
+
 function clamp01(v: number): number { return v < 0 ? 0 : v > 1 ? 1 : v; }
 /** Ease out and in, even at both ends: no jump of the height at the bow and none where the flight settles. */
 function ease(t: number): number { const c = clamp01(t); return c * c * (3 - 2 * c); }
@@ -102,23 +122,25 @@ function lay(sink: WorldSink, p: Part, mx: number, my: number, cos: number, sin:
 
 /**
  * Where the missile's middle is drawn for a shot whose ground point is (x, y): over it by the height, and
- * beside it by what is left of the bow's own place, both eased over the first `shot_settle_L` of the flight.
+ * before it along its own way by what is left of the bow's length, both eased over the first `shot_settle_L`
+ * of the flight.
  */
-export function drawnAt(x: number, y: number, facts: QuarrelFacts): { x: number; y: number; height: number; side: number } {
+export function drawnAt(x: number, y: number, facts: QuarrelFacts): { x: number; y: number; height: number; lead: number; side: number } {
   const flight = settingNumber('shot_flight_height_L');
   const settle = settingNumber('shot_settle_L');
   const e = settle > 0 ? ease(facts.travelled / settle) : 1;
   const m = facts.muzzle;
   const height = m ? m.up + (flight - m.up) * e : flight;
-  const side = m ? m.dx * (1 - e) : 0;
-  return { x: x + side, y: y - height, height, side };
+  // what is left of the bow's own length, along the shot's way: never across it (`side` is 0 and is said, for the sheet's measure)
+  const lead = m ? m.forward * (1 - e) : 0;
+  return { x: x + Math.cos(facts.way) * lead, y: y + Math.sin(facts.way) * lead - height, height, lead, side: 0 };
 }
 
 /**
  * The quarrel in flight over a shot's item (the kind `shot`: x, y the head's ground point, size the disk's
  * radius). `facts`: what the item does not say; null for an item: nothing is laid for it.
  */
-export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null): WorldPainter {
+export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, book?: FrameBook, look: () => QuarrelLook = () => 'fitted'): WorldPainter {
   return (item, sink): void => {
     const f = facts(item);
     const r = item.size;
@@ -138,7 +160,11 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null):
     const cos = Math.cos(f.way), sin = Math.sin(f.way);
     const len = settingNumber('shot_body_max_len_L') * QUARREL.len;
     const headLen = len * QUARREL.headLen, vaneLen = len * QUARREL.vaneLen;
-    const wide = r * Math.max(QUARREL.headWide, QUARREL.vaneWide);
+    // THE PAINTED QUARREL (the lead's ruling A of Dec 5, 2026, 4:27 AM MT: "the missile is PAINTED and the code lays two
+    // lines and a tail round it"): the piece of assets-src/fx-quarrel where the book holds it and its outline; the
+    // code's own arrow below stands in only where it does not.
+    const painted = look() !== 'code' && book ? book(PAINTED) : null, mask = painted && book ? book(MASK) : null;
+    const wide = painted && mask ? painted.hL : r * Math.max(QUARREL.headWide, QUARREL.vaneWide);
     const parts: Part[] = [
       { shape: 'box', at: -headLen / 2, long: len - headLen, wide: r * QUARREL.shaftWide, colour: QUARREL.shaft },
       { shape: 'tri', at: -len / 2 + vaneLen / 2, long: vaneLen, wide: r * QUARREL.vaneWide, colour: QUARREL.vane },
@@ -158,8 +184,34 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null):
     // the two lines, by a whole number of device pixels where the sink says one: the dark never under two
     const px = sink.pixelL && sink.pixelL > 0 ? sink.pixelL : 0;
     const whole = (l: number, least: number): number => (px > 0 ? Math.max(least, Math.round(l / px)) * px : l);
-    const bright = whole(settingNumber('shot_rim_bright_L'), 1);
+    // THE LEAD'S RULING C (the same mail): "the bright line one pixel wider on the iPad and the phones; it departs
+    // from shot_rim_bright_L by that pixel in three windows". As a rule with no figure typed: the bright line is never
+    // fewer whole pixels than the PLAIN dark rim (not the doubled one of `highlight_enemy_attacks`). MEASURED on the
+    // sheet of Dec 5: 2 and 2 px in the wide window (unmoved), 3 over 2 in the other three (there the bright becomes 3).
+    const plainDark = whole(settingNumber('shot_rim_dark_L'), 2);
+    const bright = px > 0 ? Math.max(whole(settingNumber('shot_rim_bright_L'), 1), plainDark) : settingNumber('shot_rim_bright_L');
     const dark = whole(settingNumber('shot_rim_dark_L') * (n.highlight ? 2 : 1), 2);
+    if (painted && mask) {
+      // the quarrel's own outline, tinted, pushed out evenly round a turn: a line that hugs the painted missile
+      const hug = (colour: number, grow: number): void => {
+        for (let i = 0; i < QUARREL.maskCopies; i++) {
+          const a = (i / QUARREL.maskCopies) * TURN;
+          sink.picture(MASK, at.x + Math.cos(a) * grow, at.y + Math.sin(a) * grow, mask.wL, mask.hL, f.way, colour, 1, mask.ax, mask.ay);
+        }
+      };
+      // THE FIT (l.202 "every point of [the disk] lies within `shot_fit_tolerance_L` of a drawn pixel of the shot
+      // (missile or lines)"): the painted quarrel is slim, so its hugging lines leave the disk's sides bare. Under the
+      // look `fitted` the same two lines also stand as a ring about the missile's middle, the least ring that carries
+      // the fit: its outer edge `shot_fit_tolerance_L` inside the disk's.
+      const ringOut = r - settingNumber('shot_fit_tolerance_L');
+      const ring = look() === 'fitted' && ringOut > bright + dark;
+      if (ring) sink.add('annulus', at.x, at.y, ringOut, ringOut, 0, n.palette.rim, 1, (ringOut - dark) / ringOut);
+      hug(n.palette.rim, bright + dark);
+      if (ring) sink.add('annulus', at.x, at.y, ringOut - dark, ringOut - dark, 0, n.palette.bright, 1, (ringOut - dark - bright) / (ringOut - dark));
+      hug(n.palette.bright, bright);
+      sink.picture(PAINTED, at.x, at.y, painted.wL, painted.hL, f.way, WHITE, 1, painted.ax, painted.ay);
+      return;
+    }
     for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.rim, 1, bright + dark, QUARREL.rimCopies);
     for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.bright, 1, bright, QUARREL.rimCopies);
     for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, p.colour, 1, 0, 0);

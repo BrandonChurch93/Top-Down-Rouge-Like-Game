@@ -781,7 +781,10 @@ try {
           const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
           if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
           const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by, points };
-          const shoot = async (what, opts) => {
+          // --quarrellook hugged|fitted|code: how the two lines stand round the painted quarrel (dev/quarrel.ts, QuarrelLook; default fitted)
+          const look = typeof a.quarrellook === 'string' ? a.quarrellook : 'fitted';
+          const shoot = async (what, given) => {
+            const opts = { look, ...given };
             const shot = await w.page.evaluate(([p, o]) => { const laid = window.effectsDev.quarrelsHere(p, o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), seen: window.effectsDev.quarrelsSeen(), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [points, opts]);
             const file = save(`quarrel-${name}-t${t}-${what}.png`, shot.url);
             facts.push({ ...base, file, what, opts, laid: shot.laid, seen: shot.seen, unpainted: shot.unpainted, knight: shot.knight });
@@ -817,6 +820,11 @@ try {
             await shoot(`s1-${what}`, { shots: 'sheet', glint: false, pose: { ...strike, way }, flights: lengths.slice(1).map((l) => ({ way, travelled: l })) });
             await shoot(`s1-${what}-first`, { shots: 'sheet', glint: false, pose: { ...strike, way }, flights: [{ way, travelled: lengths[0] }] });
             await shoot(`s1-${what}-game`, { shots: 'game', glint: false, pose: { ...strike, way }, flights: lengths.slice(1).map((l) => ({ way, travelled: l })) });
+          }
+          // the other looks of the lines, along the row alone: the sheet sets them beside the look of the stills above
+          for (const other of ['hugged', 'fitted', 'code'].filter((l) => l !== look)) {
+            await shoot(`s1-row-first-${other}`, { look: other, shots: 'sheet', glint: false, pose: { ...strike, way: row }, flights: [{ way: row, travelled: lengths[0] }] });
+            await shoot(`s1-row-${other}`, { look: other, shots: 'sheet', glint: false, pose: { ...strike, way: row }, flights: lengths.slice(1).map((l) => ({ way: row, travelled: l })) });
           }
           for (const sh of [0.5, 0.75, 0.85, 0.97]) {
             await shoot(`tell-s${Math.round(sh * 100)}-noglint`, { shots: 'none', glint: false, pose: { state: 'tell', share: sh, way: row } });

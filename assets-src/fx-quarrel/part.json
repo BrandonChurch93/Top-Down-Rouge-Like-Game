@@ -1,0 +1,22 @@
+{
+  "part": "fx-quarrel",
+  "pack": "common",
+  "size": {
+    "px": 1999,
+    "setting": "shot_body_max_len_L"
+  },
+  "anchor": "centre",
+  "alpha": "clean",
+  "frames": [
+    {
+      "name": "quarrel",
+      "file": "pieces/quarrel.png",
+      "from": "original/t1_quarrel.png"
+    },
+    {
+      "name": "quarrel-mask",
+      "file": "pieces/quarrel-mask.png",
+      "from": "original/t1_quarrel.png"
+    }
+  ]
+}

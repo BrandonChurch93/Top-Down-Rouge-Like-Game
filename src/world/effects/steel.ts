@@ -182,8 +182,8 @@ const FLASHING_REDUCED = 'reduced', FLASHING_OFF = 'off';
  *   no word, or `on`: light, as painted;
  *   `reduced`: paint and no light, at or under LOOK.reducedCap ("caps luminance pulses and drops bright strike flares");
  *   `off`: not laid ("removes all flashes").
- * PICK: what flies off the blow after the heart (the embers, the broken ring of a guarded hit) is no flash: it
- * rises as the heart goes and is laid under every word, so a hit and a guarded hit keep a sign with `off`.
+ * What flies off the blow after the heart (the embers, the broken ring of a guarded hit) is laid under every
+ * word, so a hit and a guarded hit keep a sign with `off`: see `debris` below for how.
  * Reduce Motion is not read here: the one who shows the scene hands `reduced` while it is active (l.96;
  * src/scenes/level/model.ts, setFlashing), and nothing of a death's pieces is on the plan's list of what
  * Reduce Motion changes (l.93 to l.106).
@@ -195,6 +195,24 @@ function heart(
   const word = sink.flashing;
   if (word === FLASHING_OFF) return;
   if (word === FLASHING_REDUCED) put(sink, book, piece, x, y, scale, mirror, rot, Math.min(alpha, LOOK.reducedCap), false);
+  else put(sink, book, piece, x, y, scale, mirror, rot, alpha, true);
+}
+
+/**
+ * WHAT FLIES OFF THE BLOW after the heart: a death's and a hit's embers, the far sparks of a death's flash, the
+ * broken ring of a guarded hit. THE LEAD'S RULING of Dec 5, 2026, 4:33 AM MT on the sheet of O234 ("under off
+ * the embers are held to the reduced cap (no light added, at or under half) ... a field of small bright points
+ * lit at once is a flash to the player who said off. They stay as debris, so a blow keeps its sign; the broken
+ * ring of a guarded hit stands"; the plan's line, GAME-PLAN-settings.md l.36: "`off` removes all flashes and
+ * uses steady outlines"):
+ *   no word, `on` or `reduced`: light, as painted;
+ *   `off`: paint and no light, at or under LOOK.reducedCap. No piece of this file adds light under `off`.
+ */
+function debris(
+  sink: WorldSink, book: FrameBook, piece: string, x: number, y: number, scale: number, mirror: boolean,
+  rot: number, alpha: number,
+): void {
+  if (sink.flashing === FLASHING_OFF) put(sink, book, piece, x, y, scale, mirror, rot, Math.min(alpha, LOOK.reducedCap), false);
   else put(sink, book, piece, x, y, scale, mirror, rot, alpha, true);
 }
 
@@ -218,7 +236,7 @@ export function hitSpark(book: FrameBook, settings: SettingsOf, unitL: number): 
     const [ux, uy] = wayOf(item);
     const far = unitL * LOOK.hitThrow * thrown(t);
     if (!kept(item.id, 7, set.dust)) return;
-    put(sink, book, 'embers', item.x + ux * far, y + uy * far, k * mix(LOOK.ringGrow, thrown(t)), shareOf(item.id, 3) < 0.5, rot, fadeAfter(t, LOOK.fadeFrom) * thrown(t) * bright, true);
+    debris(sink, book, 'embers', item.x + ux * far, y + uy * far, k * mix(LOOK.ringGrow, thrown(t)), shareOf(item.id, 3) < 0.5, rot, fadeAfter(t, LOOK.fadeFrom) * thrown(t) * bright);
   };
 }
 
@@ -232,7 +250,7 @@ export function guardSpark(book: FrameBook, settings: SettingsOf, unitL: number)
     const flip = shareOf(item.id, 1) < 0.5;
     const first = 1 - clamp01(t / LOOK.fadeFrom);
     heart(sink, book, 'guard-1', item.x, y, k, flip, 0, first * bright);
-    put(sink, book, 'guard-2', item.x, y, k, flip, 0, (1 - first) * fadeAfter(t, LOOK.fadeFrom) * bright, true);
+    debris(sink, book, 'guard-2', item.x, y, k, flip, 0, (1 - first) * fadeAfter(t, LOOK.fadeFrom) * bright);
   };
 }
 
@@ -307,7 +325,7 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
         put(sink, book, 'blood-2', px, py, grow, left, rot, (1 - whole) * fade, false);
       } else {
         put(sink, book, 'grit', px, py, grow, left, rot, fade, false);
-        put(sink, book, 'embers', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness, true);
+        debris(sink, book, 'embers', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness);
       }
     }
 
@@ -317,7 +335,7 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
     if (!lit) return;
     const flash = 1 - clamp01(t / LOOK.flashEnds);
     heart(sink, book, 'spark-1', item.x, sy, k * mix(LOOK.flashGrow, clamp01(t / LOOK.flashEnds)), left, lean, flash * LOOK.flashAlpha * brightness);
-    if ((blood || long) && kept(item.id, 7, set.dust)) put(sink, book, 'spark-3', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness, true);
+    if ((blood || long) && kept(item.id, 7, set.dust)) debris(sink, book, 'spark-3', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness);
   };
 }
 
