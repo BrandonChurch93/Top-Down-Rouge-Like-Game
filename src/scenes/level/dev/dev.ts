@@ -6,7 +6,7 @@ import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber, settingNumbers } from '../../../data/index';
 import { addHazard, solidCapsule, solidCircle } from '../../../sim/contract/index';
-import type { AnyShape, Hazard, Shape, WeaponShape } from '../../../sim/contract/index';
+import type { AnyShape, Hazard, InputBody, ReplayFile, Shape, WeaponShape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
 import { hudTopShareOf } from '../../../ui/hud-top';
 import { referenceWindow, textScales } from '../../../ui/window-rule';
@@ -677,6 +677,7 @@ function startRun(row: string, seed: number, hudTopShare = 0, keptAlive = false)
   // The top HUD strip's share of the window's height, for the camera at a ring (work/CAMERA.md); 0 is none.
   // `keptAlive`: the contract's switch of a test (RunStart.keptAlive: the knight's health never falls under 1),
   // for a ride that must last its level; a script that asks it says so.
+  replayInputs = null;
   run = createSim({ ...firstRideStart(), view: viewOf(width / height, undefined, hudTopShare), ...(keptAlive ? { keptAlive: true } : {}) }, seed, capRow(row), buildModules());
   scene.reset();
   shown = run.state;
@@ -898,6 +899,71 @@ function windNow(st: State): Record<string, number | string | boolean> {
   };
 }
 
+/** The inputs of the stored ride in hand by the tick the rules read them at (the run's gate tick); null where the dev rider rides. */
+let replayInputs: Map<number, InputBody[]> | null = null;
+
+/**
+ * Start a stored ride (a replay file of judged/ or replays/) on the real rules, with the file's own start, seed
+ * and row: the picture of a tick of a ride the count read (turn-strip.mjs). The page's window must be the ride's.
+ */
+function startReplay(file: ReplayFile): { view: { w: number; h: number }; steps: number } {
+  run = createSim(file.start, file.seed, file.capRow, buildModules());
+  replayInputs = new Map();
+  for (const input of file.inputs) {
+    const list = replayInputs.get(input.tick);
+    if (list) list.push(input as unknown as InputBody);
+    else replayInputs.set(input.tick, [input as unknown as InputBody]);
+  }
+  scene.reset();
+  shown = run.state;
+  return { view: { w: run.state.view.w, h: run.state.view.h }, steps: file.steps };
+}
+
+/** One step of the stored ride in hand with the file's inputs, the scene ticked with its events; nothing of the state is written. */
+function replayOne(sim: Sim): void {
+  if (!replayInputs) throw new Error('No stored ride is started: call sceneDev.startReplay first');
+  const report = sim.step(replayInputs.get(sim.state.run.gateTick) ?? []);
+  scene.tick(sim.state, report.events);
+}
+
+/**
+ * The stored ride on to the first step whose tick is `tick` or later (or its end), then the body `id` followed as
+ * `windNow` tells it. From the tick `drawFrom` on every step is DRAWN too (the scene's own draw, nothing sent to
+ * the canvas): what the view keeps from picture to picture (the kept box of a mark's maker, laid-box.ts) holds
+ * only what was drawn, so a strip of a mark begins its pictures before the mark stood. `drawn`: how many.
+ */
+function replayTo(tick: number, id: number, drawFrom: number = Infinity): Record<string, number | string | boolean> {
+  if (!run) throw new Error('replayTo: no stored ride is started');
+  let steps = 0;
+  let drawn = 0;
+  while (run.state.clock.tick < tick && run.state.run.end === null) {
+    replayOne(run);
+    steps++;
+    if (run.state.clock.tick >= drawFrom) { scene.draw(run.state, 0); drawn++; }
+  }
+  windId = id;
+  return { ...windNow(run.state), steps, drawn, ...turnFacts(run.state) };
+}
+
+/** One more step of the stored ride, then the followed body. */
+function replayStep(): Record<string, number | string | boolean> {
+  if (!run) throw new Error('replayStep: no stored ride is started');
+  replayOne(run);
+  return { ...windNow(run.state), ...turnFacts(run.state) };
+}
+
+/** What the rules hold of the followed body's aim and way at this tick (the state's words, not the picture's). */
+function turnFacts(st: State): Record<string, number | string | boolean> {
+  const e = st.enemies.find((o) => o.id === windId);
+  if (!e || e.gone) return {};
+  const px = Math.max(width / st.view.w, height / st.view.h);
+  // The box a painter is answered for this body in the last picture drawn (view.ts: the kept box of a mark's maker
+  // where the view keeps one, else the box of that picture alone), in px; 0 where the body laid nothing.
+  const kept = (scene as unknown as { grown?: { of(id: number): { x0: number; y0: number; x1: number; y1: number } | null } }).grown;
+  const box = kept?.of(e.id) ?? (scene as LevelView).laidBox(e.id);
+  return { boxW: box ? (box.x1 - box.x0) * px : 0, boxH: box ? (box.y1 - box.y0) * px : 0, body: e.body, form: e.form, radiusL: e.radius, pxPerL: px, card: e.act ? e.act.card : '', dirX: e.act ? e.act.dir.x : 0, dirY: e.act ? e.act.dir.y : 0, velX: e.vel.x, velY: e.vel.y, riderX: width / 2 + (st.rider.prev.x - st.view.x) * px, riderY: height / 2 + (st.rider.prev.y - st.view.y) * px };
+}
+
 /** The zoom the rules hold in the view, 1 where the view carries none. */
 function zoomOf(state: State): number {
   const zoom = (state.view as { zoom?: unknown }).zoom;
@@ -1031,6 +1097,14 @@ const sceneDev = {
   },
   load,
   startRun,
+  startReplay,
+  replayTo,
+  replayStep,
+  /** The pale line's switch of the page's view (view.ts, LevelView.markLine; kinds.ts, MARK_LINE_LISTED): the game's own stays as it is. */
+  markLine(on: boolean): boolean {
+    (scene as LevelView).markLine = on;
+    return (scene as LevelView).markLine;
+  },
   rideTo,
   rideSteps,
   /** The body whose wind-up `rideTo('windUp', ...)` waits for, by its data id; '' for any. */

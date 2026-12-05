@@ -6,7 +6,7 @@ the drawn cell (the cell against the bare floor), never from the key that was la
 
   python3 assets-src/<body>/keys-sheet.py      from the repo's root, after cut-keys.py (and quarrel.py where a body has one)
 
-Reads part.json.offer (the frames, the size, the anchor), keys.json (the canvas), look.json (the body's name and
+Reads part.json (the frames, the size, the anchor), keys.json (the canvas), look.json (the body's name and
 class), keys-sheet.json (the sheet's words) and the floor's stills of out/work/rider/floor-r23 (made by
 src/world/rider/dev/floor.mjs). Every size is read by name: the drawn length from the plan's table in src/data, the
 px a L from the still's place.json. Writes proof/<the sheet>.jpg (quality 92, lower only over 3,000,000 B, said) and
@@ -27,7 +27,7 @@ DIFFERS = 12       # a pixel of a drawn cell is the body's where it stands this 
 
 
 def main():
-    part = json.load(open(os.path.join(HERE, 'part.json.offer')))
+    part = json.load(open(os.path.join(HERE, 'part.json')))
     spec_ = json.load(open(os.path.join(HERE, 'keys.json')))
     look = json.load(open(os.path.join(HERE, 'look.json')))
     words = json.load(open(os.path.join(HERE, 'keys-sheet.json')))
@@ -35,7 +35,7 @@ def main():
     px_l = place['plain'][0]['pxPerL']
     L = LS.drawn_length(look['className'])
     if abs(L - part['size']['L']) > 1e-9:
-        LS.stop(f'part.json.offer says {part["size"]["L"]} L, the plan\'s table {L} L')
+        LS.stop(f'part.json says {part["size"]["L"]} L, the plan\'s table {L} L')
     f = L * px_l / part['size']['px']
     ax, ay = part['anchor']
     sets = part['looks'][0]['sets']

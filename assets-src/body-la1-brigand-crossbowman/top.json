@@ -1,0 +1,8 @@
+{
+ "part": "body-la1-brigand-crossbowman",
+ "topL": 0.7588,
+ "at": "body-la1-brigand-crossbowman/edge-move-1 move tick 3.75",
+ "posesL": 0.7588,
+ "framesL": 0.7502,
+ "made": "BODIES_WRITE=1 npx vitest run tests/world/bodies/top.test.ts, from public/assets/la1/pack.json (npm run art) and the painter's poses; never typed by hand"
+}
