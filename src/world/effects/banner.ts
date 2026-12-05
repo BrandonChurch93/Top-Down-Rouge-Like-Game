@@ -83,7 +83,17 @@ export const AURA = {
   strength: 0.7,
   /** B8 (RULED 3): the outline is asked of the sink in steps this many widths of the line long; a step that touches a danger mark as painted is not laid, with what a cut end would need: no lifted end, a plain graphite end. */
   step: 1 / 3,
+  /**
+   * B9 (the lead, Dec 5, 2026, 12:24 AM MT, on the pop at the tell's end: "a fade of two or three ticks inside
+   * the rules own hold"): the outline goes out over its last so many ticks, a step a tick, by the tick the
+   * scene names for the tell's end (`liveAt`; the rules hold the outline for its tell alone,
+   * src/sim/enemies/banner.ts). A count of ticks of the painter's own, as the ruling words it: no time of the plan.
+   */
+  fade: 3,
 } as const;
+
+/** A look of the outline: AURA's own names, each a number (the dev page hands one of its own for a sheet or a clip; the game hands none). */
+export type AuraLook = { readonly [K in keyof typeof AURA]: number };
 
 interface Line { readonly wide: number; readonly dark: number }
 
@@ -101,8 +111,8 @@ function marked(sink: WorldSink, x: number, y: number, half: number): boolean {
 }
 
 /** How far the unfolding has run at the share `t` of the tell: 0 to 1, slowing to its end. */
-export function unfolded(t: number, live: boolean): number {
-  const u = live ? 1 : Math.max(0, Math.min(1, t / AURA.unfold));
+export function unfolded(t: number, live: boolean, over: number = AURA.unfold): number {
+  const u = live ? 1 : Math.max(0, Math.min(1, t / over));
   return 1 - (1 - u) * (1 - u);
 }
 
@@ -140,60 +150,63 @@ function straight(sink: WorldSink, l: Line, x0: number, y0: number, x1: number, 
  * names "a cast shadow" among the things a harmless cue may be): the graphite alone, thin, at `shade` of the
  * outline's strength. Nothing where a danger mark lies about it.
  */
-function lifted(sink: WorldSink, l: Line, x: number, y: number, tx: number, ty: number, high: number): void {
+function lifted(sink: WorldSink, l: Line, x: number, y: number, tx: number, ty: number, high: number, strength: number, shade: number): void {
   const run = l.wide * high;
   // an end too short on the screen to hold bone between its graphite is not laid, and its shadow not without
   // it: one that has sunk nearly flat, and one whose way runs down the screen (its climb folds it onto itself)
   if (!(Math.hypot(tx * run, ty * run - run) > l.dark * 2)) return;
   if (marked(sink, x + (tx * run) / 2, y + (ty * run - run) / 2, run / 2 + l.wide / 2)) return;
-  sink.add('box', x + (tx * run) / 2, y + (ty * run) / 2, run, l.dark, Math.atan2(ty, tx), NEUTRAL.outer, AURA.strength * AURA.shade);
-  straight(sink, l, x, y, x + tx * run, y + ty * run - run, AURA.strength);
+  sink.add('box', x + (tx * run) / 2, y + (ty * run) / 2, run, l.dark, Math.atan2(ty, tx), NEUTRAL.outer, strength * shade);
+  straight(sink, l, x, y, x + tx * run, y + ty * run - run, strength);
 }
 
 /** The painter of the Banner's outline (the seam above). */
-export function rallyAura(): WorldPainter {
+export function rallyAura(look: AuraLook = AURA): WorldPainter {
   return (it: WorldItem, sink: WorldSink): void => {
     const l = lineOf(sink);
-    const run = unfolded(it.t, it.form === 'live');
+    const run = unfolded(it.t, it.form === 'live', look.unfold);
     // the middle of the line: its outer edge lies on the footprint's circle when the outline is whole
-    const r = it.size * (AURA.from + (1 - AURA.from) * run) - l.wide / 2;
+    const r = it.size * (look.from + (1 - look.from) * run) - l.wide / 2;
     if (!(r > l.wide)) return;
-    const high = AURA.raised * (1 - run);
-    const a = AURA.strength;
+    const high = look.raised * (1 - run);
+    // B9: the ticks left of the tell, where the scene names its end and the picture its tick; whole before the last `fade` of them
+    const left = it.liveAt !== undefined && sink.now !== undefined && it.form !== 'live' ? it.liveAt - sink.now : Infinity;
+    const a = look.strength * Math.max(0, Math.min(1, left / (look.fade + 1)));
+    if (!(a > 0)) return;
     if (it.shape === RALLY_OCTAGON) {
-      const each = TURN / AURA.sides;
-      const laid = run >= 1 ? AURA.sides : AURA.sides - 1;
+      const each = TURN / look.sides;
+      const laid = run >= 1 ? look.sides : look.sides - 1;
       for (let i = 0; i < laid; i++) {
         // the corners of this side on the circle; the first side lies under the bearer
         const a0 = HALF - each / 2 + each * i, a1 = a0 + each;
         const cx0 = it.x + Math.cos(a0) * r, cy0 = it.y + Math.sin(a0) * r, cx1 = it.x + Math.cos(a1) * r, cy1 = it.y + Math.sin(a1) * r;
-        const cut = (1 - AURA.sideOf) / 2;
+        const cut = (1 - look.sideOf) / 2;
         const x0 = cx0 + (cx1 - cx0) * cut, y0 = cy0 + (cy1 - cy0) * cut, x1 = cx1 - (cx1 - cx0) * cut, y1 = cy1 - (cy1 - cy0) * cut;
         const len = Math.hypot(x1 - x0, y1 - y0);
         if (!(len > 0)) continue;
         const ux = (x1 - x0) / len, uy = (y1 - y0) / len;
-        const n = Math.max(1, Math.ceil(len / (l.wide * AURA.step)));
+        const n = Math.max(1, Math.ceil(len / (l.wide * look.step)));
         const part = len / n;
         const shown = Array.from({ length: n }, (_, k) => !marked(sink, x0 + ux * part * (k + 0.5), y0 + uy * part * (k + 0.5), part / 2 + l.wide / 2));
         for (const [from, to] of runsOf(shown)) straight(sink, l, x0 + ux * part * from, y0 + uy * part * from, x0 + ux * part * (to + 1), y0 + uy * part * (to + 1), a);
         // two lifted ends that face each other across a corner leave a third of the way between them bare (LR290 (2): no closed outline)
         const lift = Math.min(high, (Math.hypot(cx1 - cx0, cy1 - cy0) * cut * 2) / (3 * l.wide));
-        if (shown[0]) lifted(sink, l, x0, y0, -ux, -uy, lift);
-        if (shown[n - 1]) lifted(sink, l, x1, y1, ux, uy, lift);
+        if (shown[0]) lifted(sink, l, x0, y0, -ux, -uy, lift, a, look.shade);
+        if (shown[n - 1]) lifted(sink, l, x1, y1, ux, uy, lift, a, look.shade);
       }
       return;
     }
-    const each = TURN / AURA.arcs;
-    const span = each * AURA.arcOf;
+    const each = TURN / look.arcs;
+    const span = each * look.arcOf;
     const rOut = r + l.wide / 2, rIn = r - l.wide / 2;
-    const n = Math.max(1, Math.ceil((span * r) / (l.wide * AURA.step)));
+    const n = Math.max(1, Math.ceil((span * r) / (l.wide * look.step)));
     const part = span / n;
     // what a step covers of the ground, from its middle: half its outer chord and half the line's width
     const reach = rOut * Math.sin(part / 2) + l.wide / 2;
     // an end's graphite, as an angle at the line's middle
     const cap = l.dark / r;
-    for (let i = 0; i < AURA.arcs; i++) {
-      const a0 = TURN * AURA.first + each * i + (each - span) / 2;
+    for (let i = 0; i < look.arcs; i++) {
+      const a0 = TURN * look.first + each * i + (each - span) / 2;
       const shown = Array.from({ length: n }, (_, k) => { const at = a0 + part * (k + 0.5); return !marked(sink, it.x + Math.cos(at) * r, it.y + Math.sin(at) * r, reach); });
       for (const [from, to] of runsOf(shown)) {
         const b0 = a0 + part * from, b1 = a0 + part * (to + 1);
@@ -208,8 +221,8 @@ export function rallyAura(): WorldPainter {
       const a1 = a0 + span;
       // two lifted ends that face each other across a gap leave a third of it bare (LR290 (2): no closed outline)
       const lift = Math.min(high, (r * (each - span)) / (3 * l.wide));
-      if (shown[0]) lifted(sink, l, it.x + Math.cos(a0) * r, it.y + Math.sin(a0) * r, Math.sin(a0), -Math.cos(a0), lift);
-      if (shown[n - 1]) lifted(sink, l, it.x + Math.cos(a1) * r, it.y + Math.sin(a1) * r, -Math.sin(a1), Math.cos(a1), lift);
+      if (shown[0]) lifted(sink, l, it.x + Math.cos(a0) * r, it.y + Math.sin(a0) * r, Math.sin(a0), -Math.cos(a0), lift, a, look.shade);
+      if (shown[n - 1]) lifted(sink, l, it.x + Math.cos(a1) * r, it.y + Math.sin(a1) * r, -Math.sin(a1), Math.cos(a1), lift, a, look.shade);
     }
   };
 }

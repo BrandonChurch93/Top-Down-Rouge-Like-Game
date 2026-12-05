@@ -189,7 +189,7 @@ describe('the end of the tell (the lead, Dec 5, 2026, 12:24 AM MT: "THE POP at t
     expect(AURA.fade).toBeGreaterThanOrEqual(2);
     expect(AURA.fade).toBeLessThanOrEqual(3);
     for (const left of [AURA.fade + 1, AURA.fade + 2, 40]) expect(strengths(left)).toEqual([AURA.strength]);
-    let before = AURA.strength;
+    let before: number = AURA.strength;
     for (let left = AURA.fade; left >= 1; left--) {
       const now = strengths(left);
       expect(now).toHaveLength(1);
