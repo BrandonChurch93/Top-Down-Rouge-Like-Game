@@ -1,5 +1,15 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 4, 2026, 10:32 PM MT: LANCE 1, THE WHOLE RUN ON e464baa4; THE LEAD'S WORD OF 10:11 PM
+
+- THE WHOLE RUN, MEASURED, in a thrown-away worktree `/tmp/wr` of e464baa4d704dc6d13ca590acf5229fee523e784 (sparse as the clone, a real node_modules by `npm ci`, gc off, niced), 9:50:08 to 10:31:13 PM MT, in this order: `npm ci` exit 0; `npm run art` exit 0; `npx tsc --noEmit` exit 0; `npm test` exit 0: 1,128 files, 1,128 passed, 0 failed, 0 skipped; tests 17,685 passed, 0 failed, 6 expected fail, 77 skipped, 15 todo (17,783); `npm run build` exit 0. After it `git status` of the worktree named nothing (the packs made by `npm run art` are main's own). `tests/world/rider/lance.test.ts` 11 passed in it; `tests/world/kit/ui_kit.icon.test.ts` did not time out.
+- BESIDE IT, SAID EXACTLY: no test, no tsc, no bake, no page and no pack ran beside it. In the clone (not the worktree) I read files, wrote text (the quarrel's code, test and scripts, not run), and made one `git checkout agent/bodies-q4` and one fast-forward of it to e464baa4, both with GIT_NO_LAZY_FETCH=1.
+- THE DISK: 9.1 GB free before the worktree, 6.0 GB with it (node_modules and the packs), 9.1 GB after it was removed.
+- e464baa4 holds main e72159e3 (T43 landed) by the merge 1bb20ce2 and BODIES 5's 94831aa7 by the merge 5870844f; 25 commits not on that main, each with the trailer once (counted by a loop over `git rev-list`).
+- THE LEAD'S WORD OF 10:11 PM, kept here: T44 WAS CUT at 10:03 PM, origin/trial/t44 4b7a59ab on main aad6367d, with the knight painter's 74fd665c (BODIES 5, which holds FLASH 1) in it; the landing is about midnight (STATED by the lead); what missed it rides T45, built on main or on the cut by a merge. LANCE 1 rides T45.
+- FOR THE MAPPER, on rows that name me: O1175 (the lance's point) is answered by LANCE 1 as far as the knight's painter goes (the point is named and read; where the thrust's paint begins is the effects painter's with the lead's word). O1241's `Q4's own still` (the Crossbowman's and the Herald's folders baked at the named strength) is BODIES 5 74fd665c, in T44's cut. O76 (the art of a turned figure) is ordered by the lead in Phase 4 and not yet: nothing is made for it. O366's left part (the lord's hit in the three other windows) and O907's (the proof pictures anew on a tree with DV32) are still mine and not done.
+- WORKING MINUTES OF LANCE 1: about 35 of writing beside BODIES 5's run (from 8:52 PM), 15 of building (9:35 to 9:50 PM), 41 of the whole run (the quarrel written beside it as text), 2 for this block. Takes: none.
+
 ## Dec 4, 2026, 9:49 PM MT: LANCE 1, THE LANCE'S POINT OF THE KNIGHT ON EVERY KEY HE RIDES AND ON BOTH SIDES (work/OWED.md O1175; the lead's word of 8:40 PM); THE LEAD'S WORD OF 9:45 PM
 
 Start: planned in text from 8:52 PM MT beside the whole run of BODIES 5 (nothing run); built from 9:35 PM MT. Written at 9:49 PM MT: 14 working minutes of building after about 35 of writing beside the run. Takes: none. No frame changed, no pack touched: land 1's room and the common pack are as they were.
