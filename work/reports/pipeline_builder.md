@@ -2,6 +2,20 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 12:43 PM MT: DV62's whole run alone on 987ac859: three files red, all three for the moved data set (the stored rides), none for a setting no code reads
+
+DOES NOT MOVE src/data/MANIFEST.json beyond 987ac859 (data set 3a86a9bfa036db4cae0d6ad772549cb62a38779bd7e3c96142d7737b113f6c9d; main's: d9acfedf). This commit is the report alone over 987ac85954c783e26cec2cfbd1dd22402088a597.
+
+- THE WHOLE RUN, ALONE (nothing beside it on my machine; no mail sent in it), on 987ac85954c783e26cec2cfbd1dd22402088a597, 11:33:13 AM to 12:34:27 PM MT (the clock read at both ends): data:check 0, plan-values 0, touch-wordings 0, tsc 0; npm test exit 1: 1,287 files, 1,284 passed, 3 FAILED; 21,047 tests passed, 24 failed, 6 expected fail, 92 skipped, 16 todo; 3,613.36 s; build 0; hostcheck 0 (PASS). No line of the run says ENOSPC or No space left (MEASURED, grep: 0). Free disk after it: 8.6 GB of 25.
+- THE THREE RED FILES, each for one cause: the nine stored rides (the six of judged/, the three of replays/) were made on main's data set d9acfedf and this tree's is 3a86a9bf.
+  1. tests/capture/players-ride.test.ts, 18 of 21: the nine rides "passes the guard, played whole" and nine tests of the guard that cut or bend a stored ride; the run's words: "refused (ReplayDataSetError): This replay was made on the data set d9acfedf...; the data set here is 3a86a9bf.... It is refused and not played." (three of them then stop on "There is no window "null" in the config", the refused ride having no window to name).
+  2. tests/ui/ride-list.test.ts, 3 of 15: the three rides of replays/, "is of this tree's data and is played whole": expected d9acfedf... to be 3a86a9bf....
+  3. tests/ui/words-made.test.ts, 3 of 3: the same three rides, the same line.
+- THE CAUSE, MEASURED: the same three files run alone on 92680062 (the parent, main's data set), 12:34:58 to 12:42:57 PM MT: 3 files passed, 39 tests passed, 0 failed.
+- (d) THE LEAD'S QUESTION, whether any check is red for a setting that no code reads yet: NONE (MEASURED on this run: no red test names either setting, and the 24 red tests all read a stored ride). No list that another agent's test holds equal grew. What is red is red for the moved data set, as at every move of it, and would be so for any setting laid. WHAT I DID: nothing in judged/, replays/, config/showcase.json or tools/ (not my folders). MY PICK: the rides are made anew on T49's union by their owners' commands (judged/README.md: `node tools/judged.mjs --set <unit>`; replays/ by its maker), once, after every data-moving sha of the round is in.
+- Also of the moved data set, not red: tests/sim/boss/warlord-stored-rides.test.ts prints "STORED RIDES 9, of them 9 made on another data set"; the skipped tests are 92 (80 on my last whole run, on 29dbbcab; UNKNOWN how many of the twelve are of the rides, not counted).
+- NOT DONE: the same as the block below.
+
 ## Dec 5, 2026, 11:32 AM MT: DV62, the second file of addendum 030 laid over the first: two settings, `chest_reduce_motion_fade_s` and `chest_flashes_most_per_s`
 
 MOVES src/data/MANIFEST.json: data set 3a86a9bfa036db4cae0d6ad772549cb62a38779bd7e3c96142d7737b113f6c9d (main's: d9acfedf692fdc7943ebdb3feb16e65465bc2bf49b893ec7f6247da15adc5c6a; the first laying's, 3a8f77ba: 562f12f9). Additive against main: 1,286 settings, 2 added, 0 changed, 0 gone, the order of the 1,284 kept (MEASURED key by key). For T49.
