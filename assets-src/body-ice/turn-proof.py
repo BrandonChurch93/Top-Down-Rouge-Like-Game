@@ -34,9 +34,8 @@ STEM = 'Dusk Knight - Ice of a Freeze over a danger mark, the tick on which the 
 # the sheet's own framing, no number of the game: the margin round the bodies that turn (px of the window), a body's
 # crop (px about its feet: to a side, upward, downward) and how many times it is enlarged
 MARGIN, SIDE, UP, DOWN, TIMES = 220, 70, 100, 40, 4
-# whose data set the stored rides are of (the head they were made on), named on the sheet: the join that stores
-# them anew on this round's data has not happened
-RIDES_OF = ('the trial of the round before, origin/trial/t42', '425af596')
+# where the stored rides were made anew (the join of the round's trial: its head, and the two heads the rides name)
+RIDES_OF = ("the join of the round's trial, origin/trial/t43", 'e19d8229', 'replays/ on af162fd8, judged/ on 24523517')
 
 
 def differ(a, b):
@@ -92,6 +91,9 @@ def main():
     at = most['at']
     # a ride that does not end as stored (the rules' code of the tree is not the code it was stored on), named on the sheet
     fell = [r for r in rides if not r['endsAsStored']]
+    # the rides' data set is the tree's own: the loop refuses a ride of another, and the measure lists it as refused
+    if M['anyData'] or M['refused'] or 'no uncommitted file' not in M['tree']:
+        sys.exit("STOPPED: the measure is not of the stored rides on a clean tree (another data set, a ride refused, or an uncommitted file)")
     if any(r['ride'] == most['ride'] for r in fell):
         sys.exit('STOPPED: the ride of the pair does not end as stored')
     short = '' if not fell else ' NOT AS STORED TO ITS END: ' + ', '.join(f"{os.path.basename(r['ride'])[:-5]} ({r['heldBodyTicks']} held body ticks in it)" for r in fell) + ": the rules' code of this round is not the code that ride was stored on; the ride of the pair ends as stored."
@@ -101,7 +103,7 @@ def main():
         f"THE FALLBACK BESIDE IT (a sink with inMark alone, 12 places a body: the game before the scene's markOver): the same bodies on the same ticks, {places:,} with the ice over a mark; pale by the box and not by places {box_only}, by places and not by the box {places_only}. THE FALLBACK'S KNOWN FAULT (the ice pale by a drawn missile alone, no mark under it): {missile} held body ticks on these rides; by the box a missile changes no look (the script stops on one).",
         "TOP ROW: left the tick before, right the tick of the turn, the same part of the wide window at 100 percent. BOTTOM ROW: each body that turned, before and after, enlarged without smoothing.",
         "BUILT: the lay BOTH and the switch over a mark (src/world/bodies/ice.ts), asked of the scene's own markOver (the scene builder's agent/scene-r124 9b1c7fc6, merged into the tree named below); the stills are the real level of land 1, the game's own painted floor and marks, this folder's painters, the scene's own sink, the ride as stored. NOT BUILT on this page: the knight and the weapons' effects are the scene's stand-ins (their painters are not this folder's).",
-        f"THE DATA SET: the stored rides are of the data set of {RIDES_OF[0]} ({RIDES_OF[1]}) and the loop refuses them on any other; for this measure and these stills alone src/data of {RIDES_OF[1]} lay over the tree, uncommitted ({M['dataSet'][:12]}). The code that draws and the rules' code are the tree's." + short,
+        f"THE DATA SET: the stored rides are of this tree's own data set ({M['dataSet'][:12]}), made anew on {RIDES_OF[0]} ({RIDES_OF[1]}; {RIDES_OF[2]}), which is merged into the tree named below: nothing is laid over the tree, and the loop plays each ride as stored. The code that draws and the rules' code are the tree's." + short,
         f"MEASURED: the two stills differ in {whole:,} px of the window, in {area:,} px of the part shown, and each body's pair differs (least {min(pairs[2:]):,} px).",
         LP.STATUS,
     ]
