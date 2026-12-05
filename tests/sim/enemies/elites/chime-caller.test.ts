@@ -6,6 +6,7 @@ import { settingNumber } from '../../../../src/data/index';
 import type { DataId, Enemy, EnemyHit, Hazard } from '../../../../src/sim/contract/index';
 import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { beatsOf, cued, half, makeEliteBed, momentsOf, NEVER, prove, runOut, start } from './bed';
+import { ringPrintsAura } from './looks';
 import type { EliteBed } from './bed';
 
 describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
@@ -37,6 +38,13 @@ describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
         expect(bed.links[0]!.until - seen.laid[0]!.liveAt).toBe(bed.cards.find((c) => c.heading === 'Harmonic Cadence, Chime Caller')!.rally!.ticks);
       },
     });
+  });
+  // "No red danger mark. Crisp geometric octagonal broken bone-gold aura, radius 3.40 L, unfolds from Chime
+  // Caller's shadow under all danger marks for 0.92 s" (l.552). The lead's ruling of Dec 5, 2026, 5:55 AM MT:
+  // "with the two auras (LA3 Drowned Toll, LA8 Harmonic Cadence)" (R71: 'aura', "a broken neutral aura about
+  // a body"). The octagon is the painter's, by the card; the shape that is drawn by is the ring's own.
+  it('Harmonic Cadence: the ring of its tell prints the contract\'s neutral mark `aura`, the ring as it lies, from the tell\'s first tick to its last (l.552; R71)', () => {
+    ringPrintsAura('Harmonic Cadence, Chime Caller');
   });
   it('Harmonic Cadence refreshes its links once, on the bodies it linked that live, to the same end; a Caller that left refreshes none (l.554)', () => {
     const heading = 'Harmonic Cadence, Chime Caller';

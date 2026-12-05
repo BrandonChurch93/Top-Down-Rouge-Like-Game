@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, prove, runOut, start } from './bed';
+import { ringPrintsAura } from './looks';
 
 describe('Sun-Priestess (ENEMIES-elites.md l.262)', () => {
   it('Solar Standard: a neutral ring, then the link on the regulars it reaches', () => {
@@ -24,6 +25,23 @@ describe('Sun-Priestess (ENEMIES-elites.md l.262)', () => {
         expect(bed.bag().cds[at]).toBe(bed.links[0]!.until + bed.ctx.ticks(n('cooldown_s')));
       },
     });
+  });
+  // "No red danger mark. Broken warm bone-gold sunburst ring, radius 3.20 L, unfolds radially around her
+  // planted staff point for 0.90 s" (l.273); "anchoring a fixed ground aura zone (radius 3.20 L)" (l.275);
+  // "the 3.20 L gold circle" (l.278). The lead's ruling of Dec 5, 2026, 5:56 AM MT: "YES, your pick, both
+  // 'aura' ... The Solar Standard's ring lies about her planted staff point and stays when she walks on, so
+  // its mark's shape is the zone's own and not her body's: hold that in its test."
+  it('Solar Standard: the ring of its tell prints the contract\'s neutral mark `aura`, and the shape it is drawn by is the zone\'s own: where the staff is planted at the strike, at the zone\'s reach (l.273, l.275, l.278; R71)', () => {
+    const { t, ring } = ringPrintsAura('Solar Standard, Sun-Priestess');
+    // The tell's last tick is ridden; the next is the strike's first, where the staff is planted.
+    const drawn = { ...ring.mark!.shape };
+    expect(t.bed.bag().zone).toBeNull();
+    t.bed.step();
+    expect(t.bed.state.clock.tick).toBe(ring.liveAt);
+    const zone = t.bed.bag().zone;
+    expect(zone).not.toBeNull();
+    expect(drawn).toEqual({ kind: 'circle', x: zone!.x, y: zone!.y, r: zone!.r });
+    expect(zone!.r).toBe(t.n('reach_L'));
   });
   it('Sunburst Split-Orb: one shot, then a pair that splits sideways where it stops', () => {
     prove({
