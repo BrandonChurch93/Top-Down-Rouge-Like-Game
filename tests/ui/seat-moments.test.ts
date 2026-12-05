@@ -246,7 +246,7 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
         const icon = drawn[at + 1];
         if (icon === undefined || icon.label === RULE || isA(icon, pixi.Text)) faults.push(`${who}: no icon drawn after the socket`);
         else if (isA(icon, pixi.Sprite) && !within({ x: icon.x, y: icon.y, width: icon.width, height: icon.height }, laid.seat, WHOLE_PX)) faults.push(`${who}: the icon is not inside the socket`);
-        if (icon !== undefined && item.icon !== undefined) sizes.set(`${held.file.shape}, ${item.icon.piece.part} on ${plate.piece?.part ?? ''} ${on.height.toFixed(1)} px high`, `socket ${laid.seat.width.toFixed(1)} px, icon ${Math.max(icon.width, icon.height).toFixed(1)} px in it, ${item.icon.h.toFixed(1)} px as laid today`);
+        if (icon !== undefined && item.icon !== undefined) sizes.set(`${held.file.shape}, ${item.icon.piece.part} on ${(plate.kind !== 'text' ? plate.piece?.part : undefined) ?? ''} ${on.height.toFixed(1)} px high`, `socket ${laid.seat.width.toFixed(1)} px, icon ${Math.max(icon.width, icon.height).toFixed(1)} px in it, ${item.icon.h.toFixed(1)} px as laid today`);
         const text = drawn.find((node, i) => i > at && node.label === `word:${item.text}`);
         if (text === undefined) { faults.push(`${who}: no word drawn after the socket`); continue; }
         const box: Rect = { x: text.x, y: text.y, width: text.width, height: text.height };
