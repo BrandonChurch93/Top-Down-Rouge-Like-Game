@@ -4,6 +4,7 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
+import { fieldZoomStart, fieldZoomStep } from './field-zoom';
 import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
 import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
@@ -102,6 +103,9 @@ interface CameraOwn {
   up?: number;
   /** The foot the hold at a top wall stands under (heldFoot); kept only on a map that has bounds. */
   foot?: HeldFoot;
+  /** The field's zoom while it is under 1.00, and the crowd's smoothed count (field-zoom.ts, FieldZoomKept). */
+  field?: number;
+  crowd?: number;
 }
 
 /**
@@ -298,7 +302,18 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   const base = view.base;
   const fight = state.boss;
   const ring = fight !== null && fight.stage !== 'dead' && state.run.phase === 'live' && state.clock.held !== 'cleared' ? fight.ring : null;
-  let zoomTo = ZOOM_NONE;
+  // THE FIELD'S ZOOM (kit/addenda/031; field-zoom.ts): outside a ring the zoom goes to the field's value,
+  // which is read anew on every tick. `wasField` is the value the last tick left: an end of the ease that
+  // stood on it then (zoomTo outside a ring; zoomFrom at a level's start and on the way into a ring) is an
+  // end "at the field", and it goes on with the value, so that a drift of the field starts no ease anew and
+  // an ease from the field or to it ends on the value of its last tick, to the bit. The way back from a ring
+  // (the lead's ruling of Dec 5, 2026, 12:45 PM MT) so goes to the field's value, not to 1.00. Where the
+  // field's value is 1.00 (always, under a start of 1.00) all of this is the camera of before the rule.
+  const wasField = cam.field ?? ZOOM_NONE;
+  const fieldZoom = fieldZoomStep(state, ctx, cam);
+  if (cam.zoomFrom === wasField) cam.zoomFrom = fieldZoom;
+  if (ring === null && cam.zoomTo === wasField) cam.zoomTo = fieldZoom;
+  let zoomTo = fieldZoom;
   let onXTo = 0;
   let onYTo = 0;
   /** The ring's fit where the ring fits whole: the lock frames the box (BUILD-41A (i)). */
@@ -350,7 +365,9 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   const share = t * t * (3 - (t + t));
   // At the end of the ease each is its target to the bit. Reduce motion: on the way back what stands is
   // held to the tick the ease would end, and steps there.
-  const zoom = t >= 1 ? cam.zoomTo : still ? cam.zoom : cam.zoomFrom + (cam.zoomTo - cam.zoomFrom) * share;
+  // An ease whose two ends are one zoom (the field's value at both: a level's start) is at it on every tick,
+  // with Reduce motion too: the field's drift is no ease and is not held (the lead's ruling, as above).
+  const zoom = t >= 1 || cam.zoomFrom === cam.zoomTo ? cam.zoomTo : still ? cam.zoom : cam.zoomFrom + (cam.zoomTo - cam.zoomFrom) * share;
   const onX = t >= 1 ? cam.onXTo : still ? cam.onX : cam.onXFrom + (cam.onXTo - cam.onXFrom) * share;
   const onY = t >= 1 ? cam.onYTo : still ? cam.onY : cam.onYFrom + (cam.onYTo - cam.onYFrom) * share;
   const w = base.w * zoom;
@@ -399,11 +416,14 @@ function camera(state: State, ctx: Ctx, rides = true): void {
 
   // The field camera: his rest place, the lead ahead of him, the catch-up.
   const rest = restOffset(ctx, base, w, h);
-  const leadS = !rides || still ? 0 : ctx.data.number('camera_lead_s');
+  // The lead and its cap are multiplied by the FIELD's value, so that their share of the window in the
+  // field stays; not by this tick's zoom, so that a ring's picture is the one of before the rule (the
+  // lead's ruling of Dec 5, 2026, 12:45 PM MT).
+  const leadS = !rides || still ? 0 : ctx.data.number('camera_lead_s') * fieldZoom;
   let leadX = r.vel.x * leadS;
   let leadY = r.vel.y * leadS;
   const lead = Math.sqrt(leadX * leadX + leadY * leadY);
-  const leadMost = ctx.data.number('camera_lead_max_L');
+  const leadMost = ctx.data.number('camera_lead_max_L') * fieldZoom;
   if (lead > leadMost) {
     leadX *= leadMost / lead;
     leadY *= leadMost / lead;
@@ -1714,10 +1734,24 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const own: RiderOwn = { speedUnits: 0, dirX: 1, dirY: 0, riseTick: -1, graceUntil: 0, kinds: { contact: zero(), tell: zero(), boss: zero(), lord: zero() },
       cam: { fx: 0, fy: 0, zoom: ZOOM_NONE, onX: 0, onY: 0, zoomFrom: ZOOM_NONE, zoomTo: ZOOM_NONE, onXFrom: 0, onXTo: 0, onYFrom: 0, onYTo: 0, easeAt: 0, ax: 0, ay: 0 },
     };
+    // THE FIELD'S ZOOM (kit/addenda/031; field-zoom.ts): the level starts at the field's start value, and
+    // the rectangle shown is the window's sides times it from the state's first tick, before any step: no
+    // reader of the first tick (the spawning, the far removal) sees a rectangle of 1.00. A start of 1.00
+    // keeps no key and writes the view the contract made.
+    const startZoom = fieldZoomStart(ctx.data);
+    if (startZoom < ZOOM_NONE) {
+      own.cam.field = startZoom;
+      own.cam.zoom = startZoom;
+      own.cam.zoomFrom = startZoom;
+      own.cam.zoomTo = startZoom;
+      state.view.zoom = startZoom;
+      state.view.w = state.view.base.w * startZoom;
+      state.view.h = state.view.base.h * startZoom;
+    }
     r.own = own as unknown as State['rider']['own'];
     // The run starts with the knight at his rest place in the window (BALANCE-feel.md l.172).
     const base = state.view.base;
-    const rest = restOffset(ctx, base, base.w, base.h);
+    const rest = restOffset(ctx, base, state.view.w, state.view.h);
     own.cam.fx = r.pos.x + rest.x;
     own.cam.fy = r.pos.y + rest.y;
     state.view.x = own.cam.fx;
@@ -1728,8 +1762,8 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const ground = state.field.bounds
       ?? (ctx.modules.field as { bounds?: (state: State, ctx: Ctx) => Bounds | null }).bounds?.(state, ctx) ?? null;
     if (ground !== null) {
-      state.view.x = heldAtEdge(ctx, state.view.x, base.w, ground.x0, ground.x1);
-      state.view.y = heldAtEdge(ctx, state.view.y, base.h, ground.y0, ground.y1, hudFoot(state));
+      state.view.x = heldAtEdge(ctx, state.view.x, state.view.w, ground.x0, ground.x1);
+      state.view.y = heldAtEdge(ctx, state.view.y, state.view.h, ground.y0, ground.y1, hudFoot(state) * state.view.zoom);
     }
   },
 
