@@ -2,6 +2,87 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 34, the summons' circles print 'spot', the four other rings print 'aura', an aura's locked ring stands through its card's Strike (Dec 5, 2026, 7:52 AM MT), branch agent/elites, code rev 36121b72f936f51ceb2a068139657007e5bd176a
+
+FOR T48. Nothing of this rides T47: ELITES 33 for T47 is cd94dd0c455b12ee68e3ac052511bf068bd9bbbe on agent/elites-t47
+(6326f77e merged with main 5c604899; tsc 0, ironclad-captain and chime-caller 2 files 17 passed; no whole run on it).
+
+THE ORDERS (the lead, Dec 5, 2026): 5:55 AM "The summons' circles carry the contract's 'spot' ... with the two auras
+(LA3 Drowned Toll, LA8 Harmonic Cadence), as ONE rev of their own, red first"; 5:56 AM "The two rings: YES, your pick,
+both 'aura' ... one test each. The Solar Standard's ring lies about her planted staff point and stays when she walks on,
+so its mark's shape is the zone's own and not her body's: hold that in its test"; 6:15 AM "for a cast of the kind aura the
+rules hand the mark a live length of the cards Strike ... so the locked ring stands through the strike ... Red first. If
+a card gives an aura no Strike, say which and your pick."
+
+THE CHAIN, on ELITES 33 (6326f77e):
+- 0b0b2b0d281b2b6f16b6c5ca78da302920aa9656: the tests alone. MEASURED: 10 failed, 31 passed in nine files.
+- 414d637c6e93030d13238cfe05ad7a7ce76e988c: the rule (spots and the four auras).
+- 8f1acfcd3957ad082b9796a4d76306e78f4f480f: merge of main 5c6048991dc6201c6fff1fdd63265e876e0c529c (T46 landed).
+- f867e110875795e7e1995fb93e9be3aa92207076: the aura through its Strike, the tests alone. MEASURED: 5 failed, 25 passed
+  in five files.
+- 36121b72f936f51ceb2a068139657007e5bd176a: the rule. THE CODE REV of whole run 43.
+
+WHAT CHANGED (src/sim/enemies/elites/, two files):
+- play.ts: the circles a summon prints (six cards: Kennel Call, Briar Ring Call, Drowned Toll, Drift Summon, Cinder
+  Muster, Fairy Ring Snare) are laid with the neutral word 'spot'. `lay`: a mark that hurts ends at least one tick after
+  it turns live, as before; a mark with no class ends after exactly its own live length.
+- cards.ts: `rallyCard` hands 'aura' for Pack Snarl, Solar Standard and Harmonic Cadence beside the Captain's; the
+  Drowned Toll's ring names 'aura'. The five rings' live length is their card's Strike (strike_s, read by name).
+- NO AURA'S CARD LACKS A STRIKE: all five read strike_s of their own card.
+
+WHAT THE SCENE READS TO TELL THE AURAS APART: `Hazard.card` (the card's heading) beside `mark.kind` 'aura'. All five
+rings carry the same word; nothing else of the hazard differs by card but its shape. A summon's spot carries `card` too.
+
+THE TESTS (tests/sim/enemies/elites/): a new helper looks.ts (tellOf, printsNeutral, holdsToTellsEnd, summonPrintsSpots,
+ringPrintsAura); one case each in houndmaster, elder-briar-witch, coven-mire-witch (two), blizzard-caller,
+brimstone-warlock, armillary-countess, chime-caller, alpha-dire-wolf, sun-priestess, ironclad-captain. ringPrintsAura
+rides a bed that takes hits with the rider inside the ring through the Strike: no hit is told, and the ring is gone the
+tick after the Strike. The Solar Standard's case holds the mark's shape equal to the zone's own place and size, and the
+zone outlasting the ring.
+- TWO OF MY OWN TESTS CHANGED, both named in their commits: lanes.test.ts held "no footprint" for every hazard; it now
+  holds it for marks that hurt, and for a neutral one nothing or a neutral word. bed.ts `prove` held "a neutral mark
+  never turns live"; an aura alone may now be live.
+
+MEASURED on 36121b72:
+- The ten cards' files: 45 passed. The quick list (tests/sim/enemies and five more files): 143 files, 3,758 passed,
+  1 skipped (6:26 to 6:29 AM MT). tsc 0.
+- WHOLE RUN 43, alone, niced, 6:42 to 7:50 AM MT (the suite 4,047 s): 1,231 files, 1,229 passed, 2 failed; 20,459 tests,
+  20,355 passed, 2 failed, 6 expected fail, 79 skipped, 17 todo. Build exit 0. Free disk after it: 9.6 G.
+- THE TWO RED, both readers of a stored ride, as the lead's mail of 6:08 AM names them:
+  tests/sim/director/walls-ride.test.ts ("the stored ride replays/la1-1-none-seed-3.json ... plays equal at every
+  checkpoint") and tests/sim/integration/stored-rides.test.ts ("the shortest stored ride ... meets every checkpoint").
+  No other red. Neither was run again alone: they are not time-limit reds.
+- THE NINE STORED RIDES on 36121b72 (node tools/replay.mjs replays/*.json judged/*.json, 6:35 to 6:42 AM MT; the record
+  read again at 7:51 AM): 0 of 9 equal at every checkpoint; 9 of 9 end with the recorded end hash and the recorded end.
+  The three bot rides first differ at checkpoints 24 of 128, 22 of 117 and 21 of 48.
+- THE SAME ASKED OF T47'S RULES: the three bot rides recorded anew in scratch on cd94dd0c's two files and played on
+  36121b72 first differ at the same three checkpoints (24 of 128, 22 of 117, 21 of 48) and end with their recorded end
+  hash and end. The scratch was restored; nothing of it is committed. So this rev moves every stored ride that meets a
+  Rally, and none of them at its end.
+
+NOT RUN: the judged six cannot be recorded anew by me (their inputs are a player's); a browser; the scene's reader of
+the marks; the count by card on this rev.
+
+FINDING, with my pick, not built: THE SOLAR STANDARD'S ZONE HAS NO HAZARD AFTER THE STRIKE. The ring's hazard lasts the
+tell and the Strike; the zone of SolarStandardDuration lives in the elite's bag alone. The plan asks for "the 3.20 L gold
+circle" and a "bone-gold floor ring overlay" (ENEMIES-elites.md l.277, l.278) for the zone's time, and the scene has
+nothing on the ground to draw them by. PICK: a neutral hazard with the mark 'aura' for the zone's time, as a rev of its
+own, red first, on the lead's word. Its risks: the Sand Ridges' read of a free site, and every count of hazards.
+
+READ, not built: D's finding of 6:28 AM (`hold` in play.ts does not shift EliteBag.rallyUntil; LR80). PICK: the cure
+rides the ridge's sha as commits of its own, red first: the refresh lays each live link to that link's own end.
+
+PATCH AND FUSE (the lead's word of 7:12 AM; my line of 7:51 AM to the lead and the contract's builder): patch is the
+Troll Bile Pools (play.ts l.1234-1237), the Briar Snags and the Hex-Cross Root Glyph (one maker, l.1469-1472); fuse NONE.
+The elite's Sand Ridge (l.1326-1331) writes no mark and fits the neutral 'bracket'. No word is written before the
+contract's sha stands.
+
+A PROBE'S FIGURES (STATED until a test holds them), 3:11 to 3:40 AM MT on abca9f98 (code rev 85e245a6), 32 rides: 661
+starts, 586 on a tell's first tick, 75 later (69 recover, 2 strike, 3 none, 1 tell), 0 hidden. By window: wide 170,
+phoneSideways 123, ipad 168, phoneUpright 200. T44 (f66c178e) had 703, 621, 82, 0: the rides differ, not traced.
+
+PICKS: 81, unchanged (play.ts 56, cards.ts 24, reads.ts 1). MANIFEST not moved.
+
 ## ELITES 33, the Shield-Wall Rally's ring prints the contract's neutral mark 'aura' (Dec 5, 2026, 5:52 AM MT), branch agent/elites, code rev badd43f10df898b03878bb4c76dee96e5f2a84b0
 
 THE ORDER (the lead, Dec 5, 2026, 4:20 AM MT): "the Rally's footprint names its mark 'aura' through the contract's
