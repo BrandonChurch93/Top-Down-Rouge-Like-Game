@@ -3,6 +3,114 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## THE LINE'S SWITCH ON, AS ONE SHA OF ITS OWN (FOR T48), AND THE JOIN OF T47 (written Dec 5, 7:38 AM MT by my clock)
+
+### 1. THE HAND-IN: agent/scene-line-on `d0170d96cb859796944ac4ac2c5b04adccdb1146`
+
+- ONE commit on the scene's T47 sha as merged with the landed main of T46: its parent is
+  d6fa73911105a85d4107a59d09ca07a991868e33 (= 009e34b5 merged with main
+  5c6048991dc6201c6fff1fdd63265e876e0c529c). origin/main read 5c604899 at 7:36 AM (`git ls-remote`): T47 HAS
+  NOT LANDED, so this sha holds the main of T46; I merge T47's main when it lands (never rebase, never force)
+  and say what was run on the merge. It rides T48 (the lead's word of 6:08 AM: "for T47 if in by 6:55 AM, else
+  T48"; it was not in by 6:55).
+- What it holds, three files (MEASURED: `git show --stat HEAD`): src/scenes/level/kinds.ts
+  (`MARK_LINE_LISTED` true, its comment rewritten: the PICK "OFF in this rev" is gone);
+  tests/scenes/level/mark-line-on.test.ts (new, 3 tests); src/scenes/level/dev/dev.ts (the dev door
+  `loadLined(row)`, for the stills alone). src/data/MANIFEST.json is NOT moved. Nothing outside
+  src/scenes/level/ and tests/scenes/level/ is written.
+- RED FIRST, MEASURED: mark-line-on.test.ts on the tree with the word still false: 3 failed of 3; with the
+  word true: 3 passed of 3.
+- MEASURED, the quick list before the whole run (6:22:59 to 6:27:46 AM, out/work/scene/line-on/quick.json):
+  153 files, 1,950 tests passed, 0 failed, 0 skipped.
+- MEASURED, the whole run, ALONE: `nice -n 15 npm test` then `nice -n 15 npm run build` on d0170d96
+  (out/work/scene/line-on/whole.log), START 6:28:03 AM, TEST EXIT 0 at 7:30:18 AM, BUILD EXIT 0 at 7:30:34 AM:
+  1,241 files passed of 1,241; 20,408 tests passed, 0 FAILED, 80 skipped, 6 expected fail, 17 todo (20,511);
+  the plan-values check and tsc --noEmit 0 (the first two parts of `npm test`); the build 0. Duration
+  3,723.60 s. tests/world/kit/ui_kit.icon.test.ts did not red (4,661 ms).
+- WHY IT RAN 62 MINUTES AND NOT 49: the last file standing was tests/sound/deaf.test.ts (the sound's, not
+  mine), one worker alone for about 19 minutes (7:11 to 7:30 AM). On this main it rides, while it is imported,
+  the first level AND the three levels the plan's review samples of each of the eight lands, both ways (commit
+  c252d94e2, "the deaf rides go beyond a land's first level"); on the T47 run it rode the first levels alone.
+  STATED from the file and the two logs; nothing of it failed. A whole run on this main is about an hour.
+- LIGHT WORK BESIDE THE RUN, said plainly; the run is green and I hold that none of this takes from it, but
+  it is the lead's to judge: reading files with rg and sed; mails (6:29, 6:45, and reading four); four
+  `git fetch --filter=blob:none` (agent/enemies-pack, agent/world-floors, agent/world-effects, trial/t47,
+  agent/riders-t47-rides) and one fetch of 540 named blobs (the paths that differ between this sha and the
+  riders' 07d68872, about 200 MB into .git), all with GIT_NO_LAZY_FETCH=1 where a tree was read; `git
+  ls-remote`; one new sparse worktree /tmp/t48-wt (3 MB) in which drafts for T48 were WRITTEN AS TEXT and
+  nothing was run; ps, df, wc on the log. No vitest, no tsc, no vite, no browser, no checkout in the run's
+  tree until BUILD EXIT stood in the log.
+- Free space of the disk: 3,380 MB free of 25,189 MB (`df -m /`, 7:36 AM); 3,677 MB at 6:30 AM. No new
+  clone or node_modules.
+- PICKS: 141 under src/scenes/level and tests/scenes/level (`node tools/picks.mjs`, then
+  `git checkout -- work/PICKS.md`); 142 on 009e34b5. GONE (1): "OFF in this rev" (kinds.ts). COME: none.
+
+### 2. THE STILLS, AND WHAT I SAW
+
+Made on d0170d96 (main 5c604899 in the name), by out/work/scene/line-on/still.mjs: the scene's dev page
+(src/scenes/level/dev/index.html) with the machine's own Chromium through tools/browser.mjs; the demo state
+with TWO MARKS LAID BY HAND at the knight (the door `loadLined`), the real painters and the LA1.1 pack; each
+picture taken by the page's own `png` door, switch off and switch on, the state the same. NOT a ride, NOT
+`window.game.draw()`. The cost of the second listing on a real card is UNKNOWN: no measure of it is in the
+tree.
+
+- `sheet-line-main5c604899-four-windows-off-on.png` (sheet.py): the four windows of Phase 1, off | ON.
+- `sheet-line-main5c604899-four-windows-where-it-shows-x3.png` (zoom.py): for each window the four places
+  where the two pictures differ most, x3, off | ON. MEASURED BY THE SCRIPT, which asserts that each window's
+  pair differs and that EACH crop pair differs before it writes the sheet: pixels that differ, wide 831,
+  ipad 1,367, phoneUpright 1,115, phoneSideways 1,195.
+- The marks were read back from the DRAWN picture: two large rings of pale red with a dark and a pink edge
+  stand in every still, each with an inner ring.
+
+What I see, faults included:
+1. With the switch OFF the mark's edge passes UNDER every body: a boar raider, a hound, a body white with
+   the hit flash, the grey disc of a stand-in, each hides the edge where it stands on it.
+2. With the switch ON a thin PALE PINK line, one or two pixels wide, is drawn along the mark's edge OVER
+   those same bodies (raiders, hounds, the white hit-flash bodies, a frozen blue body, the stand-in's grey
+   disc and its white ring, the swing arcs, the Captain's feet and the lower rim of his shield). The dark
+   band of the edge stays under the body: the line alone crosses it. It is easy to see on a dark body and
+   on the grey disc, hard to see on a white hit-flash body.
+3. The knight and the numbers and health marks stand OVER the line in every window: no line crosses him.
+4. FAULT, with my pick: the line is ALSO drawn over STANDING SOLIDS. In phoneUpright it crosses the corner
+   of a ruin's stone block and the foot of a stone pillar, so the mark reads as painted up the stone. That
+   is my own earlier PICK (the line is listed after the last body, and a raised solid is listed among the
+   bodies by its foot). My pick: left as it is in this sha (the switch alone, as ordered); for T48 I offer
+   the cure "no line where a raised solid stands" as its own red-first thing, if the lead says yes.
+5. FAULT of the stills, not of the game: the demo state's bodies are a crowd laid by hand around two marks
+   larger than any attack of land 1; a real ride shows fewer bodies on an edge. And my first try, the demo
+   state as it stands, gave the SAME picture off and ON in phoneUpright (no body stood on an edge): hence
+   the door that lays the marks at the knight.
+6. I saw no picture in which the line is drawn where the mark's own edge is not, and none with the mark's
+   fill drawn twice.
+
+### 3. THE JOIN OF T47 (the lead's mails of 6:28, 6:31, 7:03, 7:32 AM)
+
+- The red the enemies' builder met (tests/scenes/level/marks-under-rider, 1 case, on D PACK 2): the file
+  pins no figure; it plays every file of replays/ through the scene and asks, of each ride, (a) that some
+  step lists a mark and (b) that no mark stands after the knight. The red was (a) for
+  replays/la1-1-none-seed-3.json on the old ride. My pick (a asked of the rides together) was ruled YES at
+  6:31 AM and is NOT NEEDED now: see below. The edit stays unbuilt.
+- MEASURED on the riders' sha 07d68872ace85333e7f0d0b49a28faff03db6b1f (one child of trial/t47 967c5937,
+  the three rides recorded anew), alone, after the flip's run had ended:
+  `npx vitest run tests/scenes/level/marks-under-rider.test.ts`: 1 file, 6 passed, 0 failed, 136 s. Steps
+  with a mark listed: la1-1-all-seed-0 2,419 of 39,019; la1-1-none-seed-0 6,543 of 41,837;
+  la1-1-none-seed-3 1,293 of 13,375.
+  `npx vitest run tests/scenes/level` (7:33:27 to 7:35:52 AM, out/work/scene/join/level.json): 98 files
+  passed of 98, 610 tests passed, 0 failed, 0 skipped; `npx tsc --noEmit -p .` exit 0, run beside it.
+- NO PIN MOVED, NO CHILD MADE. NOT RUN by me on 07d68872: any test outside tests/scenes/level, the build,
+  a whole run.
+
+### 4. ANSWERS GIVEN, AND WHAT STANDS OPEN
+
+- To the effects' painter (6:45 AM): the spark's `form` and `size2` are as he picked, built in commit
+  6e2029ec0 of the T47 hand-in (tests/scenes/level/spark-body.test.ts), not on main 5c604899. The shot's
+  `angle`, `from`, `flown` are DRAFTED for T48 and not run.
+- To the lead (5:59 AM): the Rally's ring; ruled at 6:15 AM, "no cure of yours".
+- NOT DONE, all for T48 on T47's landed main: O1082 (the gate's leaving; agent/scene-t48 d3e24aed, not
+  handed in); the word `patch` and the cast's discs; `arenaWall` and `gates`; the Gargoyle block's end; the
+  shot's three facts; the standard's health item; the entry marks of Call to Arms and Rookery Call (the
+  lead's orders of 7:30 and 7:36 AM: red first, turned in, one drawn radius inward); the mapper's O1452.
+
 ## THE SCENE'S ONE SHA FOR T47: THE RAISED SOLID DRAWN, R88, R131, THE CHARGE'S SEAMS, THE AIM, THE SHOT AT ITS HEIGHT (written Dec 5, 5:44 AM MT by my clock)
 
 ### 1. THE HAND-IN: agent/scene-t47 `009e34b51496aaaee462f00b7224c4dba73d0afe`
