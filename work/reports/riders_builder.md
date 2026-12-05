@@ -3,6 +3,58 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-Z: THE TABLE AT THE GATE MADE ANEW ON T46'S DATA SET (Dec 5, 2026, 4:09 AM MT)
+
+The table ruling (row O1370) and the lead's word of 3:39 AM MT: bots/out/LA1.1.md made anew on the data set d9acfedf
+as ONE child of RIDERS-Y f86741c7. This commit holds the table and this entry. src/data/MANIFEST.json does not move.
+
+MEASURED, 3:37:30 to 4:08:54 AM MT on f86741c7, nothing beside it on my machine: `node bots/run.mjs --level LA1.1
+--seeds 20 --out bots/out/LA1.1.md`: exit 0, "bots: PASS  60 of 60 rides reached an end without error; the table
+was not compared (no --check)", 1,882.0 s of wall time.
+
+MEASURED by my own compare of the table against the one of the union's head (data 0f26f690), commits taken out: two
+lines differ of 286: line 3 (the data set's hash) and line 11 (the words "The tree holds main 739c642a", before
+f66c178e). Every reading of every row, every clear and every time stands.
+
+THE THREE LINES (MEASURED from the 60 replay files of out/work/bots/LA1.1/, each of data d9acfedf, build f86741c74):
+- cleared: none 19 of 20, expected 19 of 20, all 20 of 20;
+- fell: none and expected on seed 3, death at tick 13,578;
+- the median time of a clear (end tick over the step rate): none and expected 11:08 (10:38 to 12:57), all 10:34
+  (10:23 to 11:03).
+
+NOT DONE at this commit: `npm run bots -- --check` on it with the 320 level rides (run after the mail; its last line
+follows). OWED IN T47: one vitest that holds the table's data-set line to the tree's, red first.
+
+## RIDERS-Y: THE THREE STORED RIDES MADE ANEW ON T46'S UNION (Dec 5, 2026, 3:36 AM MT)
+
+The lead's order of 3:24 AM MT: the stored rides of replays/ made anew as ONE child of origin/trial/t46
+7df387d3a573f131ad1c649fbabc48c720e5b5c9 (tree 564597d4). This commit holds the three rides, replays/README.md and
+this entry. src/data/MANIFEST.json does not move (the tree's data set is
+d9acfedf692fdc7943ebdb3feb16e65465bc2bf49b893ec7f6247da15adc5c6a).
+
+MEASURED, 3:24:46 to 3:28:19 AM MT, nothing beside it on my machine: `nice -n 10 node bots/run.mjs --record replays`,
+exit 0, "3 of 3 replays recorded into replays/", 210.0 s of wall time; each run played again from its file by the
+command itself (checkReplay) with no failure.
+
+MEASURED, 3:28:25 to 3:36:30 AM MT, nothing beside it: `nice -n 10 node tools/replay.mjs --twice --all-rates --json
+/tmp/t36/rp46.json` on the three files by name: exit 0, 15 of 15 proof lines pass, "replay: PASS  3 of 3 replays
+equal at every checkpoint and at the end, and at 30, 60, 120 pictures a second".
+
+NO RIDE ENDS ANOTHER WAY (MEASURED against the files of the union's head): each of the three holds the same inputs
+to the letter, the same count of steps and checkpoints and the same end; every checkpoint's hash moves (0 of 117,
+48 and 128 are equal), as the lead's mail says it must (the data set, and the camera's ease in the state).
+- la1-1-none-seed-0: clear at tick 41,466, 42,154 steps, 117 checkpoints; end hash 287e6cda9a4be482 (was 9d6fde40ab8e982a).
+- la1-1-none-seed-3: death at tick 13,578, 13,961 steps, 48 checkpoints; end hash 38207e8d6a972975 (was f4d189466bac7f15).
+- la1-1-all-seed-0: clear at tick 38,165, 39,096 steps, 128 checkpoints; end hash e5114d937fdd7b30 (was 7eb3d578450aa408).
+
+NOT MEASURED: the six judged rides of judged/ (the capture's, made anew by its builder; on this child they are of
+the old data set), so 45 of 45 is the join's to measure; `npm test`, `npm run build` (no code moves).
+
+STATED (by grep of tests/, tools/ and bots/, not run): no vitest file holds the data-set line of bots/out/LA1.1.md
+to the tree's data set. tests/bots/check.test.ts reads the committed table as its sample and finds its hash in it;
+tests/sim/cards/tools.real.test.ts names the table in a comment. The gate's M5 (`npm run bots -- --check`) alone
+compares them. So the join is not red by a test for the old table.
+
 ## RIDERS-X: THE CHECK NAMES EVERY LINE; THE APP'S VIEW AND BAR ARE OWED (Dec 5, 2026, 2:47 AM MT)
 
 The lead's two orders of 1:06 AM and 1:24 AM MT, as ONE rev for T46, made on main 739c642a (T45 landed; no merge
