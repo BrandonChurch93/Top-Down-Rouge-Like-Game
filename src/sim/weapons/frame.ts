@@ -651,7 +651,7 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: f.id, crit, ...guardFacts(f.state, options) };
   if (smote) {
     sent.smite = true;
-    if (!smitten.includes(e.id)) smitten.push(e.id);
+    noteSmite(e);
   }
   if (options.plain) {
     const rotted = rotOn(f.state, e) > 0;
@@ -830,6 +830,14 @@ function laid(f: Layer, e: Enemy, status: LaidStatus): void {
 
 /** The bodies a hit took the Smite bonus on in this call of fire: Smite is a flag of the hit (BLD l.89), shown on its tick. */
 let smitten: number[] = [];
+
+/**
+ * A hit of this call of fire took the Smite bonus on the body: it shows `smite` on this tick (showStatuses).
+ * For a hit that is not the frame's own `hit`: the Holy line's flash (mutation.ts, strike).
+ */
+export function noteSmite(e: Enemy): void {
+  if (!smitten.includes(e.id)) smitten.push(e.id);
+}
 
 /**
  * Bleed: `stacks` entries, each with its own timer. At the full count the stack earliest to expire is
