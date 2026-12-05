@@ -1,5 +1,52 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 12:19 AM MT, Dec 5: HAND-IN, O511: TAKE OVER IN A SECOND BROWSER (Firefox 159.0), measured; no fault of the save found; WebKit NOT COVERED
+
+HAND-IN: agent/signs-b b83ad571941b897cb57bcd20ef1b263287aa0da2 (the measured sha; this report is the commit after it and moves no other file). It holds main f66c178ee9f7fc7c641195aee51167059aedc21a (the landed t44) by a merge. Over that main, ONE path and this report: tests/app/save/page-check.mjs. No file of src moved. src/data/MANIFEST.json NOT moved.
+
+### What was done
+
+- The second browser: playwright-core's own Firefox 159.0 (its build 1572), put into the machine's cache by hand (`npx playwright-core install firefox`, 113.5 MiB). Nothing of it is in the tree; the check downloads nothing.
+- tests/app/save/page-check.mjs: `SAVE_CHECK_BROWSER=firefox` (or `=webkit`) names the engine that drives the check. With no word it is Chromium through tools/browser.mjs, as before, line for line.
+- NO RED REV, said plainly: no fault of the save was found in Firefox, so no rev of src exists. The red is the three controls below, run in Firefox.
+
+### MEASURED on b83ad571, alone on this machine, 11:57:05 PM to 12:18:13 AM MT
+
+- tsc --noEmit: exit 0.
+- The check in Chromium 159.0.8154.6 (11:57:12 PM to 12:03:45 AM): ALL PASS, 39 of 39 lines, 500 takings in 9a, 0 LATE.
+- The check in Firefox 159.0 (12:03:45 to 12:09:55 AM): ALL PASS, 39 of 39 lines; 120 takings in 9a, 0 LATE; 52 takings in 9b, 0 LATE. Take over from a tab that never replies waited 4.01 s (Chromium 4.02 s; two counts of take_over_reply_s 2 s), took the claim, wrote a new token; the old tab, awake, wrote nothing and read "elsewhere".
+- Controls in Firefox (each one line of src/app/save/claim.ts changed, the file restored after), each RED:
+  C1 the claim is not taken from a silent tab (no `steal`): the Take over waited 6.02 s, line FAIL.
+  C2 the guard at the write answers yes without asking the browser: "the guard at the write" FAIL.
+  C3 (the check's own new branch) the silence shorter than the taking: 12 takings said and made again, then the line FAIL, as written.
+  One control did NOT bite and is named: `holds` stripped of its comparison of the two holders alone stayed green (28 lines, to the run's limit): by the time the browser has answered the page twice, the page has been told of the taking. The comparison is not proved needed by this check in Firefox.
+- tests/app/save, tests/core, tests/page, tests/sim/boss/skylord-la6-ride.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts: 14 of 14 files, 322 tests passed, 0 failed, 23.15 s, exit 0 (12:14:56 AM start).
+- NO WHOLE RUN: no file of src moved. NOT RUN: npm run build, hostcheck (the check builds its own small page).
+- Disk: 2.6 GB free of 25 GB. No new tree was made. Freed before the browser came: the npm cache and the node_modules of four old clones of Phase 0 (verify, verify-lead, final-clone, verify-approved; each clean and on origin/agent/scaffold).
+
+### All the Firefox runs of the night (17 that passed section 8; the file moved between them)
+
+- Sections 1 to 8 (the save across page loads, two tabs, Take over, J20, the silent tab, the guard, the hiding): 26 of 26 lines PASS in each of 17 runs, 0 FAIL in any.
+- 9a: 0 LATE of 2,565 takings (3 runs of 500, 8 of 120, 6 of 21).
+- 9b: 0 LATE of 52 takings in each of the 14 runs that reached its end.
+
+### What Firefox does differently (MEASURED), and what the check now says for it
+
+1. RULE 4'S WINDOW DOES NOT OPEN. A tab that falls silent with a wallet change under way, silent through the whole taking: in Chromium its change is answered true and lost whole in 16 of 26 takings (turns 5 to 12; addendum 021, rule 4, as known). In Firefox, 0 of 26, in every run: each change is refused when the tab runs again. Nothing is lost that way there. The old line asked for at least one such taking (Chromium's ground) and was red in Firefox for that alone; for another engine with none the check now says "NOTHING IS LOST THIS WAY" and holds that all were refused. For Chromium the line is unchanged.
+2. THE BROWSER'S MAIN PROCESS GROWS THROUGH 9a: 1,930 MB at 120 takings, falling back after; the save's pages stand at 106 to 162 MB each (sampled every 5 s by process). At 500 takings the system's out-of-memory killer ended Firefox at 6,923 MB (10:34:45 PM MT), in 9b; a run before it fell on a page that did not load in 30 s. Why it grows is UNKNOWN (pages opened and closed by the count; not the save's page, by its processes). PICK: another engine makes 120 takings where none is asked (`OTHER_ENGINE_TAKINGS`); `--takings=500` asks the whole. Chromium's default stays 500.
+3. ONE TAKING IN 26 MAY OUTLAST THE SILENCE. In 2 of 5 runs at that state of the file, one taking of the silence through, among the first after 9a, took longer than the old tab's 5 s of silence, so no silence through was measured in it; in the one caught with its row the guard held all the same (answered false, the taker's wallet, the launch offered it). Why the taker was slow is UNKNOWN. PICK: in another engine such a taking is said in a MEASURE line with its time and made again, three times at the most; then it stands and the line is red. In Chromium nothing is made again. In the four runs on the final file it did not happen (0 made again); control C3 runs the branch.
+4. No protocol minimises a window: the page is put away instead (the check's own second way, as it was).
+
+### NOT COVERED, said plainly
+
+- WebKit (Safari's engine). playwright's WebKit 27.2 (build 2388) is in the cache and does not start: the machine lacks 12 libraries (libgtk-4-1, libgstreamer-gl1.0-0, libsoup-3.0-0 and nine more). Installing them by apt would bring 42 packages and UPGRADE 8 of the machine's graphics stack (Mesa, libdrm, libgbm, LLVM), the stack the pictures of the proofs are drawn on. PICK: not installed. Next: the libraries unpacked into a folder of their own beside the browser (no change of the system), tried once; if it does not start so, it stays NOT COVERED on this machine.
+- A phone's frozen tab; a Firefox or Safari a person uses (this is playwright's patched Firefox, headless); the other page checks (hidden-page-check, frozen-tab-check: Chromium's own protocol; old-build-check, context-page-check: not run in Firefox).
+
+### Beside it
+
+- The lead's sweep of 10:32 PM MT (a standing white or pale line round a body): no hit in my files (src/app/save, src/core/context.ts, index.html, tests/page, my signature files: sim alone, no drawing).
+- J2's row of 11:52 PM MT (B319 at Lost in the Dust key 3, skylord-la7.ts): taken as mine; J2 asked for the export of `blink`; my pick for the tick is in my mail to J2 (the four keys share `deathshead.lost_open_s` evenly). NOT BUILT yet.
+
 ## 9:55 PM MT, Dec 4: HAND-IN, O860: A WEAPON OF THE KNIGHT'S REACHES THE HOT SLAB IN THE GAME AS PLAYED (a test alone; the slab's code already stands on main)
 
 HAND-IN: agent/signs-b 8a92da38cd80c7f07b7fc180779a214b7dd6ead7 (the measured sha; this report is the commit after it and moves no other file). It holds main e72159e37b65f10ae78241cfa8d759b338da1fe3 by the merge 289d579a. Over 289d579a (TAKEN for T44): ONE new file, tests/sim/boss/skylord-la6-ride.test.ts. No file of src moved. src/data/MANIFEST.json NOT moved.
