@@ -433,6 +433,31 @@
     "stand": 3,
     "lie": 1
    }
+  },
+  "body-la1-fox-plunder-rider": {
+   "pack": "la1",
+   "look": "enemy_la1_fox_plunder_rider",
+   "form": "boss",
+   "clips": {
+    "rider-rest": 2,
+    "rider-caltrop-tell": 3,
+    "rider-caltrop-strike": 1,
+    "rider-caltrop-recovery": 3,
+    "rider-knife-tell": 3,
+    "rider-knife-strike": 1,
+    "rider-knife-recovery": 3,
+    "rider-ride": 2,
+    "move": 8,
+    "gore-tell": 3,
+    "gore-strike": 2,
+    "gore-recovery": 3,
+    "headoff": 4,
+    "flinch": 3,
+    "open": 2,
+    "entry": 4,
+    "escape": 3,
+    "death": 4
+   }
   }
  }
 }

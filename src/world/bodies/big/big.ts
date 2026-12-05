@@ -79,7 +79,7 @@ export interface BigClips {
    * breath out, each through its half of the code's breath. Absent or one: the one key `open-1`, breathing by code.
    */
   readonly openKeys?: number | undefined;
-  /** The painted keys of the death: each stands `times.deathKey`; the last then fades to the fall's end. */
+  /** The painted keys of the death: each stands `times.deathKey`, or its even share of the fall where that is shorter; the last fades to the fall's end (deathShares). */
   readonly deathKeys: number;
   readonly attacks: readonly BigAttack[];
   /**
@@ -203,6 +203,13 @@ export interface BigPose {
   /** The lean in radians, toward the facing above 0 and away from it under 0. Within the plan's limit. */
   readonly tilt: number;
   readonly alpha: number;
+  /**
+   * A second key laid over the first, where a body is painted in two layers that share one canvas and one anchor
+   * (the Fox Plunder-Rider: the rider over the galloping boar, ./fox.ts): `frame`, its name within the part; `dy`,
+   * how far it is moved from the first key's feet, in L of the picture's own space, above 0 down the screen. It
+   * takes the first key's squash, lean, strength and hit (./painter.ts). Absent: one key.
+   */
+  readonly over?: { readonly frame: string; readonly dy: number } | undefined;
 }
 
 // ---- the shares of the plan's two limits that the code motion uses ----
@@ -285,7 +292,7 @@ function recoilAt(clips: BigClips, at: BigMoment, now: number): number {
 }
 
 /** A pose of a clip the fight's script or a card plays, with a hit's recoil added by code, inside the limits. */
-function recoiled(clips: BigClips, pose: BigPose, at: BigMoment, now: number): BigPose {
+export function recoiled(clips: BigClips, pose: BigPose, at: BigMoment, now: number): BigPose {
   const back = recoilAt(clips, at, now);
   if (back <= 0) return pose;
   const m = clips.motion;
@@ -365,6 +372,23 @@ export function deathTicks(clips: BigClips): number {
   return clips.times.deathHitstop + clips.times.deathFall;
 }
 
+/**
+ * The ticks each death key stands, and the tick of the fall its last key begins to fade.
+ * The plan (ENEMIES-bosses.md, Death under LR108): "after the 0.12 s hitstop the four keys take 0.25 s each of the
+ * 1.0 s fall and fade". A body of fewer keys than the fall holds key times: each stands its key time and the last
+ * then fades through what is left of the fall. A body whose keys fill the fall (the Fox Plunder-Rider's four) or
+ * overrun it (the six of land 4's giants): PICK (the lead's ruling of Dec 5, 2026: "last key fades over its own
+ * share inside the fall"; no line of the plan times six keys): the keys share the fall evenly where a key time
+ * each would overrun it, and the last fades through its own share. Before this the last of four stood whole to
+ * the fall's last tick and was gone on the next, and the fifth and sixth of six were never shown
+ * (tests/world/bodies/big/death-fade.test.ts, red first).
+ */
+export function deathShares(clips: BigClips): readonly [number, number] {
+  const times = clips.times, n = Math.max(clips.deathKeys, 1);
+  const stand = Math.min(times.deathKey, times.deathFall / n);
+  return [stand, n * stand < times.deathFall ? n * stand : (n - 1) * stand];
+}
+
 /** The pose of a big body at the moment `now` (ticks of the rules, with the share between two ticks). */
 export function bigPoseAt(clips: BigClips, at: BigMoment, now: number): BigPose {
   if (at.deadAt === undefined) return alive(clips, at, now);
@@ -372,10 +396,10 @@ export function bigPoseAt(clips: BigClips, at: BigMoment, now: number): BigPose 
   // the hitstop, "a tiny freeze" (ENEMIES-bosses.md l.223): the picture of the tick it died, held without motion.
   // PICK (the line names the freeze and not its picture): the pose the body had on that tick.
   if (t < times.deathHitstop) return { ...alive(clips, { ...at, deadAt: undefined }, at.deadAt), clip: 'hitstop', t };
-  const u = t - times.deathHitstop, last = clips.deathKeys * times.deathKey;
+  const u = t - times.deathHitstop, [stand, fadeFrom] = deathShares(clips);
   // PICK (the card's last death key is "a short spray, fading": an effect and no pose): once the painted keys
   // are through, the last of them lies and fades to nothing by the end of the fall (l.231).
-  const key = Math.min(Math.floor(u / times.deathKey), clips.deathKeys - 1);
-  const alpha = u < last ? 1 : u >= times.deathFall ? 0 : 1 - easeInOut((u - last) / (times.deathFall - last));
+  const key = Math.min(Math.floor(u / stand), clips.deathKeys - 1);
+  const alpha = u < fadeFrom ? 1 : u >= times.deathFall ? 0 : 1 - easeInOut((u - fadeFrom) / (times.deathFall - fadeFrom));
   return { frame: `death-${key + 1}`, clip: 'death', key, t, squash: 0, tilt: 0, alpha };
 }
