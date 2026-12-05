@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Enemy, State, Vec } from '../../../src/sim/contract/index';
 import { EVENT_KINDS } from '../../../src/sim/director/index';
-import { hostOf } from '../../../src/sim/enemies/index';
+import { enemies, hostOf } from '../../../src/sim/enemies/index';
 import { RIDE_LIMIT_MS, makeBed, mine } from './driver';
 import type { Bed } from './driver';
 
@@ -97,4 +97,42 @@ describe('the room a cast has promised its births (BUILD-53, 10 b)', () => {
       expect(mine(bed.state).length).toBe(bed.state.meta.capRow.event);
     });
   }
+});
+
+// R97 (src/sim/contract/modules.ts, EnemiesModule.promisedBirths: "The director reads this word and no bag of
+// a body's `ai`"; "absent is 0"). The enemies' module of these two beds is the real one but for that one
+// word, which the test speaks: so what the director holds is seen to follow the word alone.
+describe('R97: the director holds the room the contract\'s word counts, and reads no bag of a body', () => {
+  it('the waves\' arrivals stop short of the cap by the count the word says, with no promise in any bag, and fill it when the word says none', { timeout: RIDE_LIMIT_MS }, () => {
+    let word = 0;
+    const bed = makeBed({ modules: { enemies: { ...enemies, promisedBirths: () => word } } });
+    bed.steps(second(bed));
+    noEvents(bed);
+    const held = 1 + 1;
+    bed.state.meta.capRow = { ...bed.state.meta.capRow, ordinary: mine(bed.state).length + held + 1 + 1 };
+    const cap = bed.state.meta.capRow.ordinary;
+    word = held;
+    const level = bed.sim.data.level(bed.state.meta.start.level);
+    const while_ = second(bed) * Math.ceil(level.lengthS / (1 + 1 + 1 + 1));
+    bed.steps(while_);
+    expect(mine(bed.state).length).toBe(cap - held);
+    word = 0;
+    bed.steps(while_);
+    expect(mine(bed.state).length).toBe(cap);
+  });
+
+  it('a promise that lies in a caster\'s bag holds no room of the director\'s where the word counts none', { timeout: RIDE_LIMIT_MS }, () => {
+    const bed = makeBed({ modules: { enemies: { ...enemies, promisedBirths: () => 0 } } });
+    bed.steps(second(bed));
+    noEvents(bed);
+    const caster = mine(bed.state)[0]!;
+    const sites = beside(caster);
+    bed.state.meta.capRow = { ...bed.state.meta.capRow, ordinary: mine(bed.state).length + sites.length };
+    const cap = bed.state.meta.capRow.ordinary;
+    // The enemies' own promise, written where that module keeps it: no word of the contract's says it here.
+    expect(hostOf(bed.state, bed.sim.ctx).promise!(caster, caster.body, sites)).toEqual(sites);
+    const level = bed.sim.data.level(bed.state.meta.start.level);
+    bed.steps(second(bed) * Math.ceil(level.lengthS / (1 + 1 + 1 + 1)));
+    expect(mine(bed.state).length).toBe(cap);
+  });
 });

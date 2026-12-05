@@ -9,6 +9,8 @@ import { sharedStatus } from '../../../../src/sim/contract/index';
 import type { DataId, Enemy, Hazard } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { siteFree } from '../../../../src/sim/enemies/landrule';
+import { freeze, root, showStatuses, tickStatuses } from '../../../../src/sim/weapons/frame';
+import { weapons } from '../../../../src/sim/weapons/index';
 import { warningBudget } from '../../../../src/sim/enemies/plan';
 import { bodiesOf, hazardsOf, makeBed } from '../driver';
 import type { Bed } from '../driver';
@@ -310,6 +312,67 @@ describe('the named elites in the real module', () => {
         if (staff.targetable) expect(marks()).toBe(laid);
       }
       expect(ticks).toBeGreaterThan(card.acts[0]!.tell / 2);
+    });
+
+    // The lead's ruling of Dec 4, 2026, 12:57 PM MT (BUILD-57, 4 (c) and (d)): "On a part of an enemy that is
+    // an object and no body of its own (the planted Chime-Staff first ...) NO push, NO root and NO Freeze is
+    // laid, and so no mark of one is ever drawn on it: what is shown is true. The staff's tell runs on and it
+    // pulses at its time unless it is broken." The laying is the weapons' (src/sim/weapons/frame.ts: `root`,
+    // `freeze`; the weapons' module's `freeze`, the Phial's); here the staff of the real module under each.
+    describe('no root and no Freeze is laid on it, and it is never told held', () => {
+      type Lay = (bed: Bed, on: Enemy) => void;
+      const SOURCE = 'test.weapon' as DataId;
+      /** The Snares' root (frame.ts `root`), by a fire of this tick. */
+      const rootBy: Lay = (bed, on) => {
+        const slot = { item: SOURCE, rank: settingNumber('rank_cap'), form: 'base' as const, since: bed.state.clock.tick, own: {} };
+        root({ state: bed.state, ctx: bed.ctx, slot, own: slot.own, id: SOURCE, key: '', now: bed.state.clock.tick, d: bed.state.build.derived, prefix: 'w', evolved: false }, on, settingNumber('snare_root_s'));
+      };
+      /** A weapon's Freeze (frame.ts `freeze`). */
+      const freezeBy: Lay = (bed, on) => freeze({ now: bed.state.clock.tick, ctx: bed.ctx, state: bed.state, id: SOURCE }, on);
+      /** The Phial's Freeze, by the weapons' module's own word (the contract's `weapons.freeze`). */
+      const phialBy: Lay = (bed, on) => weapons.freeze!(bed.state, bed.ctx, on.id, settingNumber('status_freeze_s'), settingNumber('hard_body_control_slow'), settingNumber('status_freeze_s'), SOURCE);
+      const KEYS = ['rootUntil', 'frozenUntil', 'freezeImmuneUntil', 'slow'];
+      const HELD = ['root', 'frozen', 'slow'];
+      /** The staff's ride from its planting to its recall, a control laid on it on its first tick (or none): the tick of the pulse and what was seen of the staff. */
+      const ride = (lay?: Lay) => {
+        const { bed, e, staff } = planted();
+        const from = bed.state.clock.tick;
+        const stun = staff.stunUntil;
+        // The same word on a body beside it is taken: the control of the control.
+        const other = bodiesOf(bed).find((b) => b.form === 'regular')!;
+        const by = bed.put(other.body, 'regular', { x: staff.pos.x, y: staff.pos.y + staff.hurtRadius });
+        expect(staff.targetable).toBe(true);
+        if (lay) {
+          lay(bed, by);
+          expect(KEYS.some((k) => by.status[k] !== undefined), 'the word is one a body takes').toBe(true);
+          lay(bed, staff);
+        }
+        const kept = KEYS.filter((k) => staff.status[k] !== undefined);
+        const told: string[] = [];
+        let pulse = -1;
+        let slowed = false;
+        let guard = card.acts[0]!.tell + card.acts[0]!.strike + card.recovery;
+        while (!staff.gone && guard-- > 0) {
+          bed.step();
+          // The weapons' two readings of a tick (src/sim/weapons/index.ts, fire): the statuses' clocks, then what is shown.
+          tickStatuses(bed.state, bed.ctx);
+          showStatuses(bed.state, bed.ctx);
+          for (const name of staff.shown ?? []) if (HELD.includes(name) && !told.includes(name)) told.push(name);
+          if (staff.slowMult < 1) slowed = true;
+          if (pulse < 0 && hazardsOf(bed, e).some((h) => h.attack === card.name && h.phase === 'live')) pulse = bed.state.clock.tick - from;
+        }
+        const laid = [...bed.events, ...bed.ctx.takeEvents()].filter((x) => x.type === 'statusLaid' && x.id === staff.id).map((x) => (x.type === 'statusLaid' ? x.status : ''));
+        return { kept, told, laid, slowed, stunned: staff.stunUntil > stun, pulse, gone: staff.gone };
+      };
+      const plain = ride();
+
+      it('with nothing laid the staff pulses and is recalled, told nothing', () => {
+        expect(plain).toEqual({ kept: [], told: [], laid: [], slowed: false, stunned: false, pulse: card.acts[0]!.tell, gone: true });
+      });
+
+      it.each([['a root (the Snares\')', rootBy], ['a weapon\'s Freeze', freezeBy], ['the Phial\'s Freeze', phialBy]] as const)('%s on the planted staff is never taken: nothing kept in its bag, no stun, nothing told or shown, the pulse at its time', (_name, lay) => {
+        expect(ride(lay)).toEqual(plain);
+      });
     });
 
     it('unbroken, it is recalled when the chime is over: no part of the Caller\'s stands in the recovery', () => {

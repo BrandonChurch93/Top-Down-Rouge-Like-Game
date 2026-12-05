@@ -140,7 +140,7 @@ function bursts(f: Fire, threads: Thread[], marks: Mark[]): Mark[] {
       // Its Rot time ran out before it died: cursed no more.
     } else if (e === undefined) {
       // It left the list with no record of the tick before: nothing to burst from.
-    } else if (stepped(e) && !e.gone) {
+    } else if (stepped(e, f.state) && !e.gone) {
       // A cursed boss bursts once for each whole boss_kill_proc_every_share of its full health it has lost
       // since the last look (the one count of frame.ts, bossSteps).
       const steps = bossSteps(e);

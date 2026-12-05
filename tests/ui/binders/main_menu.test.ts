@@ -16,7 +16,7 @@ import { OPENS } from '../../../src/ui/binders/g2/deeds';
 import { BANNERS } from '../../../src/ui/binders/g2/trouble';
 import { GROUNDS, OFFERS, SAYS, TROUBLES, press as pressNotice } from '../../../src/ui/binders/save_notices';
 import { hasWords, nameOf } from '../../../src/ui/words';
-import { FAMILIES, TEXT_SIZES, boundOf, carried, laid, look, plain, pressable, unanswered, G2_READS_FILES_MS } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, boundOf, carried, composedOf, laid, laps, look, plain, pressable, unanswered, G2_READS_FILES_MS } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -93,6 +93,28 @@ describe('the binder of the Main menu', () => {
   });
   it('each earned door has its lock line in the words', () => {
     for (const door of EARNED) { expect(hasWords(doorKey(door)), door).toBe(true); expect(hasWords(lockKey(door)), door).toBe(true); }
+  });
+});
+
+describe('the lock notice of the Main menu (work/OWED.md O469; the lead\'s ruling of Dec 4, 2026, 3:27 PM MT)', () => {
+  it('at no Text size, in no family and under no banner, does the notice lie over a control or over words: what it laps is art', () => {
+    const tipped = [...carried(SCREEN), ...laid(SCREEN)].filter((f) => EARNED.some((d) => holds(f.file.elements, lockKey(d))));
+    // Each door's tip in every family and Text size, as the planning composed it.
+    for (const door of EARNED) for (const family of FAMILIES) for (const size of TEXT_SIZES) expect(tipped.some((f) => f.family === family && f.size === size && holds(f.file.elements, lockKey(door))), `${door} ${family} ${size}`).toBe(true);
+    for (const of of tipped) {
+      const out = shown(of.file.elements, viewOn(of.file.elements));
+      const notice = out.filter((el) => el.hidden !== true && EARNED.some((d) => holds([el], lockKey(d))));
+      expect(notice, of.name).toHaveLength([out].length);
+      const ground = composedOf(of.file, notice).items.map((item) => item.rect);
+      const rest = composedOf(of.file, out.filter((el) => !notice.includes(el)));
+      for (const control of rest.controls) expect(ground.some((g) => laps(g, control.drawn)), `${of.name} ${control.id}`).toBe(false);
+      for (const item of rest.items) if (item.kind === 'text') expect(ground.some((g) => laps(g, item.rect)), `${of.name} ${item.text}`).toBe(false);
+      // RED CONTROL: the same notice laid at its door's own place does lie over a control and over the door's word.
+      const door = out.find((el) => EARNED.some((d) => el.text_key === doorKey(d) && holds(notice, lockKey(d))))!;
+      const moved = composedOf(of.file, notice.map((el) => ({ ...el, box: door.box }))).items.map((item) => item.rect);
+      expect(rest.controls.some((control) => moved.some((g) => laps(g, control.drawn))), of.name).toBe(true);
+      expect(rest.items.some((item) => item.kind === 'text' && moved.some((g) => laps(g, item.rect))), of.name).toBe(true);
+    }
   });
 });
 

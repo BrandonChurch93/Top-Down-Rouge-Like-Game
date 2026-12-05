@@ -204,7 +204,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a second level of the land that rides to its end beside LA1.1, which the sample holds"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of a second level of the land, beside LA1.1, which the sample holds; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still2": {
           "window": "wide",
@@ -212,7 +212,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land beyond the sample's"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that fights a boss of the land beyond the sample's; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still3": {
           "window": "ipad",
@@ -220,7 +220,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "L1 (the lords): the land's lord with its phases"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets the land's lord in a later phase, and a rule that finds that phase, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still4": {
           "window": "phoneUpright",
@@ -228,7 +228,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets a named elite of the land, and a rule that finds the elite with its chest dropping, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "clip": {
           "window": null,
@@ -238,7 +238,7 @@
           "second": null,
           "lengthSeconds": null,
           "replay": null,
-          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of one of the land's middle levels; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         }
       }
     },
@@ -254,7 +254,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a level of the land that rides to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of a level of the land; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still2": {
           "window": "wide",
@@ -262,7 +262,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land that fights to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that fights a boss of the land; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still3": {
           "window": "ipad",
@@ -270,7 +270,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "L1 (the lords): the land's lord with its phases"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets the land's lord in a later phase, and a rule that finds that phase, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still4": {
           "window": "phoneUpright",
@@ -278,7 +278,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets a named elite of the land, and a rule that finds the elite with its chest dropping, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "clip": {
           "window": null,
@@ -288,7 +288,7 @@
           "second": null,
           "lengthSeconds": null,
           "replay": null,
-          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of one of the land's middle levels; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         }
       }
     },
@@ -304,7 +304,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a level of the land that rides to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of a level of the land; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still2": {
           "window": "wide",
@@ -312,7 +312,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land that fights to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that fights a boss of the land; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still3": {
           "window": "ipad",
@@ -320,7 +320,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "L1 (the lords): the land's lord with its phases"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets the land's lord in a later phase, and a rule that finds that phase, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still4": {
           "window": "phoneUpright",
@@ -328,7 +328,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets a named elite of the land, and a rule that finds the elite with its chest dropping, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "clip": {
           "window": null,
@@ -338,7 +338,7 @@
           "second": null,
           "lengthSeconds": null,
           "replay": null,
-          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of one of the land's middle levels; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         }
       }
     },
@@ -354,7 +354,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a level of the land that rides to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of a level of the land; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still2": {
           "window": "wide",
@@ -362,7 +362,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land that fights to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that fights a boss of the land; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still3": {
           "window": "ipad",
@@ -370,7 +370,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "L1 (the lords): the land's lord with its phases"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets the land's lord in a later phase, and a rule that finds that phase, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still4": {
           "window": "phoneUpright",
@@ -378,7 +378,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets a named elite of the land, and a rule that finds the elite with its chest dropping, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "clip": {
           "window": null,
@@ -388,7 +388,7 @@
           "second": null,
           "lengthSeconds": null,
           "replay": null,
-          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of one of the land's middle levels; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         }
       }
     },
@@ -404,7 +404,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a level of the land that rides to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of a level of the land; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still2": {
           "window": "wide",
@@ -412,7 +412,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land that fights to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that fights a boss of the land; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still3": {
           "window": "ipad",
@@ -420,7 +420,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "L2 (the lords): the land's lord with its phases"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets the land's lord in a later phase, and a rule that finds that phase, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still4": {
           "window": "phoneUpright",
@@ -428,7 +428,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets a named elite of the land, and a rule that finds the elite with its chest dropping, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "clip": {
           "window": null,
@@ -438,7 +438,7 @@
           "second": null,
           "lengthSeconds": null,
           "replay": null,
-          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of one of the land's middle levels; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         }
       }
     },
@@ -454,7 +454,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a level of the land that rides to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of a level of the land; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still2": {
           "window": "wide",
@@ -462,7 +462,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land that fights to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that fights a boss of the land; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still3": {
           "window": "ipad",
@@ -470,7 +470,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "L2 (the lords): the land's lord with its phases"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets the land's lord in a later phase, and a rule that finds that phase, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still4": {
           "window": "phoneUpright",
@@ -478,7 +478,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets a named elite of the land, and a rule that finds the elite with its chest dropping, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "clip": {
           "window": null,
@@ -488,7 +488,7 @@
           "second": null,
           "lengthSeconds": null,
           "replay": null,
-          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of one of the land's middle levels; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         }
       }
     },
@@ -504,7 +504,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a level of the land that rides to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of a level of the land; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still2": {
           "window": "wide",
@@ -512,7 +512,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land that fights to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that fights a boss of the land; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still3": {
           "window": "ipad",
@@ -520,7 +520,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "L2 (the lords): the land's lord with its phases"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets the land's lord in a later phase, and a rule that finds that phase, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still4": {
           "window": "phoneUpright",
@@ -528,7 +528,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets a named elite of the land, and a rule that finds the elite with its chest dropping, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "clip": {
           "window": null,
@@ -538,7 +538,7 @@
           "second": null,
           "lengthSeconds": null,
           "replay": null,
-          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of one of the land's middle levels; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         }
       }
     },
@@ -554,7 +554,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a level of the land that rides to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of a level of the land; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still2": {
           "window": "wide",
@@ -562,7 +562,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land that fights to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that fights a boss of the land; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still3": {
           "window": "ipad",
@@ -570,7 +570,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "L2 (the lords): the land's lord with its phases"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets the land's lord in a later phase, and a rule that finds that phase, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "still4": {
           "window": "phoneUpright",
@@ -578,7 +578,7 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets a named elite of the land, and a rule that finds the elite with its chest dropping, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         },
         "clip": {
           "window": null,
@@ -588,7 +588,7 @@
           "second": null,
           "lengthSeconds": null,
           "replay": null,
-          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of one of the land's middle levels; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
         }
       }
     },
