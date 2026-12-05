@@ -6,10 +6,26 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
-## LANDRULES rev 25: the Hob Horse-Thief's hounds carry Fae Glamour (Dec 5, 2026, 1:38 AM MT; built and measured, not yet handed in)
+## LANDRULES rev 25: the Hob Horse-Thief's hounds carry Fae Glamour (Dec 5, 2026; built 1:38 AM MT, HANDED IN 3:08 AM MT for T46)
 
 `src/data/MANIFEST.json` not moved by me. This entry stands on agent/land-rules-grace alone (the report's
 lineage); the rev is on agent/land-rules-hounds.
+
+HANDED IN (3:08 AM MT): 5eecc884c98d9b820f7651af01dfa6dafa07b21f (tree
+9382fd09ae88ecad1422bf592d185fddb1335c02) on agent/land-rules-hounds, a merge of 4f7022bc and the main T45
+landed on, 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf (named by the lead 2:20 AM; merged and pushed 2:20 AM).
+It differs from that main by my two paths alone (MEASURED by name).
+- MEASURED whole run ALONE on 5eecc884 (nothing beside it), 2:20:50 to 3:07:37 AM MT: `npm test` exit 0,
+  1,201 of 1,201 files, 19,794 tests (19,693 passed, 0 failed, 6 expected fail, 80 skipped, 15 todo;
+  2,769.19 s); tsc 0; `npm run build` exit 0. 2.2 G free before and after. Log /tmp/whole27.log.
+- THE UNKNOWN BELOW, READ BEFORE THE MERGE on the lead's order (1:43 AM): on origin/trial/t45 b36c46b9 the
+  stored rides (replays/, judged/) are of la1-1 alone, none of LA7 (by name); and the trial's src, tests,
+  replays and judged laid in my working tree under my two files, nothing merged or committed, ran green:
+  tests/sim/boss, enemies, integration, contract, director, tests/bots, tests/tools/gate and gate2,
+  1:46:09 to 2:06:20 AM MT, exit 0, 478 of 478 files, 9,224 tests (9,165 passed, 44 skipped, 15 todo).
+- NOT RUN by me on 5eecc884: the whole gate; the replay check at 30, 60 and 120 pictures a second; the
+  page checks that stand outside `npm test`.
+- The lead, 2:24 AM MT (STATED): "in my hand with its whole run's counts by 3:14 AM it rides T46, else T47".
 
 THE ORDER (STATED). The lead, 12:32 AM MT: the Horse-Thief's hounds and the copy is my line in my file
 (`game-plan/boss-cards/LA7-gloaming-glade.md` l.199 against `carriesGlamour` refusing form 'helper'); the
