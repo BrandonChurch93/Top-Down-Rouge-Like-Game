@@ -3,6 +3,149 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 35b, RULE 6'S LOCK ON OTHER RIDES OF LANDS 3 TO 8 (O1289) AND THE FIELD'S CLEARING (O958): tests alone, no line of src, branch agent/lords-rides (cut from main e72159e37b65f10ae78241cfa8d759b338da1fe3), Dec 4, 2026, 10:01 PM MT
+
+THE ORDER (the lead, 9:30 PM MT): "MEANWHILE, from the mapper's list, as tests alone, no line of src unless a
+fault shows ...: (1) row O1289: rule 6's lock ridden on other rides of lands 3 to 8
+(tests/sim/boss/lords/over-loop.test.ts): LORD 35 found 0 locks there; ride more seeds and riders until each
+land shows a lock, or say after how many rides none came; (2) row O958, one line: do a lord's marks outlive the
+clearing of the field at a boss warning (src/sim/enemies/index.ts, fieldClears)."
+
+WHAT IT HOLDS (two files of tests, this file):
+- tests/sim/boss/lords/over-loop.test.ts, 9 tests more (18): the other riders (RIDERS, 33 of them) ridden in
+  their order on every land where LORD 35's rider comes to no lock over the body, until a ride shows one; rule
+  6 held at every such lock of that ride, clause for clause as LORD 35 holds it. LORD 35's own 9 tests stand
+  with the same numbers (MEASURED: the same four locks, the same ticks).
+- tests/sim/enemies/shatter-shards-arena.test.ts, new, 4 tests: Shatter Shards' rays at the field's clearing
+  in the game's boss module, a middle fight and the lord's fight of land 5 (O958).
+
+O1289, MEASURED (over-loop.test.ts alone, 18 of 18 green, 55 s; each ride 9,000 ticks from the lord's lock):
+- land 4: a lock on ride 2 of 33 (the thumb 'late', a gate every 2,500): 3 locks, D4, ticks 3000, 3744, 4488,
+  phase 2, 0.37 L deep, outside a grace; clear in 4 ticks (counted 6), on the counted place on tick 23 of a
+  tell of 59, 30 ticks of strike; 0 hits.
+- land 7: a lock on ride 13 of 33 ('at' to tick 2000, then 'seek'): 1 lock, G6, tick 2835, phase 2, 0.47 L
+  deep, in the grace of a hit; clear in 7 ticks (counted 7), on the counted place on tick 28 of a tell of 92,
+  75 ticks of strike; 0 hits.
+- land 8: a lock on ride 1 of 33 ('seek'): 1 lock, R6 First Light, tick 7634, phase 3, 0.22 L deep, outside a
+  grace; clear in 2 ticks (counted 4), on the counted place on tick 44 of a tell of 113, 162 ticks of strike;
+  0 hits, with the PICK below. WITHOUT it (the rider stands on the counted place to the strike's end): 1
+  riderHit, on tick 262 of the way, in the strike, "First Light, from the lord, clear of the body" (MEASURED,
+  red, 1 of 18, before the pick was written).
+- lands 3, 5, 6: NO lock in 33 rides of 33. The nearest a ride came: a tell began 118 (land 3), 74 (land 5),
+  78 (land 6) ticks after a hit on the knight.
+- A probe (not kept, deleted) rode more: 648 rides a land on lands 3, 5, 6 (the changes of thumb every 500
+  ticks, gates every 2,500, 1,000 and 4,000), no lock on any. Three of its four first thumbs were one thumb
+  under three names, so no more than 324 of the 648 differ (STATED, counted by hand, not measured). Nearest
+  there: land 3 a tell 81 ticks after a hit; land 5, 73; land 6, 3 (A4, tick 7217: hit 3 ticks before the
+  tell, and not over the body when it began).
+- Seeds: by my notes of a probe earlier this evening (not kept, not run again for this report), 4 seeds on
+  each land gave the same count of hits and of locks with LORD 35's rider; whether the rides are equal tick
+  for tick: UNKNOWN, not compared. The kept rides differ by rider alone.
+WHY NONE ON 3, 5, 6 WITH THESE RIDERS (MEASURED by the probes): outside the grace of a hit the knight is never
+over the body for more than 21 ticks running (the shove puts him out); in a grace he rides in. So a lock
+over the body wants a hit near the body shortly before a tell begins, and these riders seek a hit whenever a
+mark is live, not by the time of the next tell.
+
+THE THUMBS (the tests' own; no thumb reads a tell): 'at' the lord's middle (LORD 35's); 'seek' at the nearest
+live mark of the lord's near his body outside a grace, else at his middle; 'late' as 'seek' but at his middle
+while his step is a tell or a strike; 'wall' as 'seek' with the place under his rim on the wall's side taken
+for his middle.
+
+A FINDING ON THE TEST, NOT ON A CARD: R6 First Light is a card of two beats (ENEMIES-lords.md l.719, "The
+later pair is a preview ... so it does not close floor on the first beat ... The first gaps, the floor under
+that preview, are the way out of the first beat"; l.722, "The 2.00 s handover is fully harmless"). The frame's
+check leaves a preview out, so the counted place may lie on the floor the later pair fills, and LORD 35's
+rider, who stands on it to the strike's end, is hit by the later pair. The plan answers the later beat by the
+handover; the fixture holds that answer already (archon-cards.test.ts l.1083, "the rider who steps into a
+first gap and crosses back over a spent edge in the handover ... are not hurt"). No line of archon.ts asked.
+
+PICKS (2, both in tests/sim/boss/lords/over-loop.test.ts, its head):
+1. (rule 6, "reaches the counted place before the strike, and is not hit", names no end of the ride; l.722
+   gives the later beat its own warning): at a lock whose card shows a preview the rule's own ride ends on the
+   tick the preview's fill starts; from there the rider answers the later beat (he stands while his clear disk
+   lies off every filled mark of the lord's, else rides at the nearest place whose disk does), and his hits
+   there are counted apart and held at none as well. To undo: beatTwoAt stays -1.
+2. (the order names "seeds and riders"): the rides differ by their rider alone. To undo: a seed in RIDERS.
+
+O958, THE ONE LINE: no. MEASURED: (a) a lord's own marks never meet a middle boss's clearing: in the data's
+levels table the lord's fight is the last fight of level 10 in 8 lands of 8 (a probe, not kept), and at his
+death every hazard is gone (kept: lord-suite.ts l.158, vane-fight.test.ts l.190); in his own warning his frame
+spends every hazard that is no wall (frame.ts, clearField). (b) Of my two land rules: Shatter Shards' rays,
+which stay when their source goes, do NOT outlive the clearing: spent on its tick, in their tell and in
+flight, at a middle fight (LA5.1) and at the lord's (LA5.10), and none stands again to the fight (the new
+file, 4 of 4). A Sand Ridge DOES, as built and as its PICK says: a wall hurts nobody, it stands through the
+rest of the warning and is dropped on the tick the ring locks (kept: sand-ridges-arena.test.ts l.267, both
+fights; green in the quick list below). UNKNOWN: an elite carrier's cast laid after the clearing (the
+elites withdraw through the director, a stub in these fixtures; D2's half of the row).
+TEETH (local, put back by copy; git status clean of src after): frame.ts's clearing made to leave a ray: the
+lord's 2 of 4 red; the boss's index (J's, never committed) made to leave one: the middle fight's 2 of 4 red.
+
+MEASURED ON THIS TREE: tsc --noEmit exit 0; the quick list (tests/sim/boss/lords, hit-from, tests/sim/enemies,
+tests/sim/contract, gate_dots, engine-math, no-clock) 9:56:51 PM to 10:00:27 PM MT: 249 files passed of 249,
+4,722 tests passed, 0 failed, 1 skipped. NO WHOLE RUN: no line of src is touched since main's own whole run
+(e72159e3; STATED by the lead, 9:30 PM: 1,125 of 1,125 files). Free disk: 9.5 GB of 25 GB.
+
+THEN main aad6367d97d430eb96b43568613295a3f8cc0951 merged (the commit 9be65112; MEASURED by git diff --stat:
+8 files of kit/ and work/lead/, none of src or tests): tsc --noEmit exit 0; the quick list again with the 59
+test files outside it that read kit/REQUESTS.md, kit/PROGRESS.md or kit/CLOCK.json, 10:02:02 PM to 10:06:11
+PM MT: 307 files passed of 307, 5,645 tests passed, 0 failed, 1 expected fail, 1 skipped.
+
+NOT DONE: a rider who times his hit to the next tell (lands 3, 5, 6); whether lands 3, 5, 6 can come to such
+a lock at all stays UNKNOWN. src/data/MANIFEST.json not moved.
+
+## Notes, O1182'S OPEN HALF: THE LORDS' SWITCH FOR THE STAGES 'break' AND 'dying', MEASURED WITH IT ON; no code, no rev (branch agent/lords-stages, cut from origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017 for this file alone), Dec 4, 2026, 8:02 PM MT
+
+THE ROW (the mapper's OWED rev 107, O1182, asked of L1): "Does the lords' switch for the two stages of a fight
+go on, and in which rev?" The switch is src/sim/boss/lords/seam.ts, LORD_WRITES_BREAK_AND_DYING_STAGES, off.
+The contract's README ("The readers of a fight's stage"): "the switch turns when the seven stand".
+
+THE ANSWER, MY PICK: NOT YET, and not by the lords alone. With it on, no test of any other owner goes red,
+but two readers outside my folder do not hold the two words: the field's receipt (MEASURED, a fault it would
+make) and the scene's ring (READ, not run). It goes on in the round in which those lines hold 'break' and
+'dying' with 'fight'; the flip with my own 20 tests turned round is then one small rev of mine (LORD 36).
+
+MEASURED, the switch turned on by hand on LORD 35's tree (14462d4d's tree; never committed, put back by git
+checkout), tsc exit 0, then the whole `npx vitest run`, niced, alone, 7:22:19 PM to 8:00:28 PM MT:
+10 of 1,093 files red, 20 tests failed, 17,310 passed, 6 expected fail, 77 skipped, 15 todo. Every red file is
+of tests/sim/boss/lords, and every red test is one that holds the word 'fight' itself through a break or a
+death:
+- contract3.test.ts, 4 tests ("the stage stays 'fight' through a break and the death while the switch is
+  off"; its first line holds the switch itself false);
+- vane-fight, warden-fight, baron-fight, pharaoh-fight, queen-fight, sovereign-fight, monarch-fight,
+  archon-fight .test.ts, 1 test each ("locks victory at zero in the last phase, plays his death ..."; "expected
+  'dying' to be 'fight'", lord-suite.ts l.178, vane-fight.test.ts l.196);
+- tick-state9.test.ts, 8 tests (its loop of the death rides while the stage is 'fight': 0 ticks asked).
+GREEN with it on (the same run): tests/ui/bar-kinds.test.ts (14 tests), tests/sim/field/settle.test.ts (16),
+tests/sim/integration/stored-rides.test.ts (2: no stored ride moved), tests/sim/boss/warlord-stored-rides
+.test.ts, the enemies' ridge tests and the elites' ridge-crest.test.ts, every file of tests/scenes.
+
+THE SEVEN READERS OF THE README, AS THEY STAND (the lines read on trial/t43 af162fd8 as well: the same):
+- G's five (the bar's body, the ring's flag, the bar's place, the warning mark, the marker of a fight): STAND.
+  READ: src/ui/bind.ts, STANDING_STAGES = 'fight', 'break', 'dying', and `bossStands`; src/ui/flow.ts `lordIn`
+  reads the stage or the pose. MEASURED: bar-kinds.test.ts green with the switch on.
+- B's one, src/sim/field/index.ts l.635 (`boss.stage === 'fight'`, the fight a loss ended in, for Defeat and
+  the receipt): DOES NOT STAND. MEASURED by a probe (not committed), lands 1 and 5, the real loop, the field's
+  own `endRun(state, ctx, 'endRun')` in a break and in the death: with the switch off the receipt holds the
+  fight (card, the lord's health, his whole health) in all three of fight, break, death; with it on the
+  receipt's fight is null in the break and in the death (6 of 6 cases as said). An End the run in a lord's
+  break would lose the fight on the Defeat's receipt.
+- F's one, src/scenes/level/model.ts l.643 (`fight.stage === 'fight'`: where the ring was last drawn locked,
+  kept for the band's fade): reads 'fight' alone. READ, not run: in a break and a death the place is not
+  taken anew.
+- AN EIGHTH LINE, not in the README's list, F's: model.ts l.1671, `it.form = fight.stage`, the arena item's
+  form; src/scenes/level/table.ts l.1387 has ARENA_STAGES = 'warning', 'fight', 'dead'. READ, not run: with
+  the switch on the ring's item would say the form 'break' or 'dying', which that table does not name. No
+  test of tests/scenes went red with it on, so no test rides a lord's break through that line.
+READERS THAT ALREADY HOLD 'dying' AND NEVER SEE IT OF A LORD TODAY (READ): src/sim/enemies/ridges.ts l.288
+(mine, `atBoundary`) and src/sim/enemies/elites/play.ts l.1154 (D2's copy of it): "a fight that is over
+('dying', 'dead')". With the switch off a lord's death shows the stage 'fight' and the clock held 'fight'
+(MEASURED by the probe), so for a lord the boundary falls at 'dead', the death's seconds later than the
+comment says. With it on it falls at the death's start. Their tests are green either way (MEASURED).
+The boss's own files (src/sim/boss/index.ts, `stage === 'fight'` at nine lines) are J's role fights: no lord's
+fight is theirs. UNKNOWN: whether any of them is reached with a lord's fight; no test went red.
+
+NOT DONE: nothing built. tests/app/page-check.mjs (G's ride on the built page) was not run with the switch on.
+
 ## Rev 35, RULE 6 OF ADDENDUM 008 IN THE REAL LOOP AT THE LOCKS WITH THE KNIGHT OVER A LORD'S BODY, branch agent/lords-over (this section is the commit above 14462d4d138bb1552da4fa0597a5d681b0dd4ff6), Dec 4, 2026, 7:18 PM MT
 
 THE ORDER (the lead, 6:32 PM MT): "as LORD 35, its own sha on a head that holds the joined head: rule 6 of
