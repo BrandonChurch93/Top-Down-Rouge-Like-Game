@@ -1686,7 +1686,7 @@ function packRidges(state: State, ctx: Ctx): void {
       || state.enemies.some((o) => !o.gone && (o.pose ?? 'ground') === 'ground' && solidGap(shape, o.pos.x, o.pos.y, o.radius) < 0)
       || !ridgeRouteOpen(state, ctx, h)
       ? undefined
-      : ctx.modules.field.raise?.(state, ctx, { shape, until: h.endAt, owner: 'enemies', ownerId: h.ownerId, stopsShots: true });
+      : ctx.modules.field.raise?.(state, ctx, { shape, until: h.endAt, owner: 'enemies', ownerId: h.ownerId, stopsShots: true, what: 'ridge' });
     if (crest === undefined) {
       // The harmless crumble: over on the tick it would have stood from, and its site's rest with it.
       h.phase = 'spent';
