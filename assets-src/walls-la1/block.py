@@ -16,14 +16,18 @@ own (`blockdev`). That call writes no file of assets-src/ and none of public/ass
 FROM TWO TAKES (the tool's files, bytes untouched). THE BLOCK, by the lead's word of Dec 5, 2026, 5:15 AM MT on the
 twenty-ninth sheet ("ONE CHUNK THAT FELL ... The cracked piece is the SAME chunk with the crack"; "the corner-gone
 piece left out"): original/fallen_chunk_t1.png (take 11), its left chunk whole and its right chunk cracked, each
-one joined part of the take's paint (the masonry with its lip of thrown earth) with the loose clods at its foot
-(the smaller parts that lie in its box, widened). THE HEAPS, by the lead's ruling of 9:02 AM MT ("ONE TAKE for the
+one joined part of the take's paint with the loose stones at its foot (the smaller parts that lie in its box,
+widened). ITS LIP OF THROWN EARTH IS CUT BY SCRIPT (the lead's ruling of Dec 5, 2026, 12:17 PM MT on the
+thirty-fifth sheet: "Q1 YES (the pictures own lip of earth cut from the two standing frames by script, so the
+solids shared shadow shows"): lip() below, and the clods of earth beside it go with it; what stands is the masonry
+and its loose stones, and the body, the scale and the pivot are read on the masonry alone. THE HEAPS, by the lead's ruling of 9:02 AM MT ("ONE TAKE for the
 three heaps ...: this chunk's own stone (its grey, its green moss), no piece larger than two of its bricks"):
 original/fallen_heaps_t1.png (take 12): one row of four pictures told apart by the clear columns between them, the
 first the chunk again (painted there to set the take's scale; it is not cut), then the heap of broken pieces, the
 scatter of single stones and the grit. The heaps are scaled AS THAT TAKE'S OWN CHUNK IS: its body brought to the
 rules' width by the same measure as take 11's chunks, so a brick of a heap is as large as the take painted it
-beside a brick of its chunk. The alpha is cleaned and the piece scaled down by its alpha's weight, as ring.py does
+beside a brick of its chunk. THE HEAPS' EARTH IS CAST TO THE CHUNK'S STONE (the same
+ruling: "Q2 YES (the heaps cast raised toward the blocks stone, same frames"): rubble() below. The alpha is cleaned and the piece scaled down by its alpha's weight, as ring.py does
 it, to the px a L of the walls' own part (part.json, `size`).
 
 HOW LARGE: the rules' own. The block's body (its masonry in the rows BODY_ROWS of its height, without the loose
@@ -65,6 +69,28 @@ STONE_SAT, STONE_LIGHT = 0.26, 110   # stone(): a px this little saturated and t
 HEAP_CAST = 1.0
 LIT_SHARE = 0.2
 CAST_NONE_SAT = 0.40
+# PICK (look values of a WORKING picture; the lead's ruling of Dec 5, 2026, 12:17 PM MT, Q1): THE LIP OF EARTH, told by
+# its colour and its place. A px is earth where its hue is at most EARTH[0] degrees and its saturation at least
+# EARTH[1]; a patch of earth (opened LIP_OPEN px, so a warm fleck of a stone is none) is of the lip where it holds
+# LIP_LEAST px or more, begins under LIP_ROWS of the block's height (a warm stone of the top is no lip) and lies
+# within LIP_EDGE px of the block's outline; it grows LIP_GROW px over the looser brown beside it (LOOSE: hue, saturation)
+# and LIP_RIM px over its own dark outline (lighter than LIP_DARK of 255 it is not). The cut edge is rounded: within
+# LIP_NEAR px of the cut, what a square of LIP_SMOOTH px a side and a half cannot enter goes too (tags and slivers).
+# A loose part at the foot is a clod, not a stone, where less than STONE_PART of its px are neither earth nor dark.
+EARTH = (36, 0.33)
+LOOSE = (45, 0.22)
+LIP_OPEN, LIP_LEAST, LIP_ROWS, LIP_EDGE = 2, 300, 0.5, 3
+LIP_GROW, LIP_RIM, LIP_DARK = 8, 2, 75
+LIP_SMOOTH, LIP_NEAR = 4, 14
+STONE_PART = 0.5
+# PICK (look values of a WORKING picture; the same ruling, Q2): THE HEAPS' EARTH IS CAST TO THE CHUNK'S STONE. The
+# stones' cast above was whole already (HEAP_CAST 1.0) and the heaps still read as a patch of dirt, for most of
+# their px are the brown earth the take laid under the stones (measured by this script, the facts' `earthShare`).
+# Each earth px of a heap (HEAP_EARTH: hue at most, saturation at least) goes HEAP_RUBBLE of the way to the middle
+# colour of the chunk's stone, keeping its own light and dark (its light over the middle light of the heaps' earth):
+# the brown bed becomes the block's own crushed stone. 0 not at all, 1 wholly.
+HEAP_EARTH = (40, 0.28)
+HEAP_RUBBLE = 0.8
 CLEAR = 8                   # px of take 12: clear columns this many or more part two of its pictures
 # What each chunk of take 11 is, from the left (the names the page and the sheet call them by).
 BLOCKS = ('block_whole', 'block_cracked')
@@ -87,12 +113,55 @@ def parts(take):
     return a, lab, found
 
 
-def body_of(lab, b):
-    """The body: the block's own part, in the rows BODY_ROWS of its height; its first and last column there."""
-    body = lab[b[1]:b[3], b[0]:b[2]] == b[5]
-    h = b[3] - b[1]
+def tones(a):
+    """Hue (degrees), saturation (0 to 1) and light (0 to 255) of each px."""
+    r, g, b = (a[..., i].astype(float) for i in range(3))
+    hi, lo = np.maximum(np.maximum(r, g), b), np.minimum(np.minimum(r, g), b)
+    d = np.maximum(hi - lo, 1e-6)
+    hue = np.where(hi == r, ((g - b) / d) % 6, np.where(hi == g, (b - r) / d + 2, (r - g) / d + 4)) * 60
+    return hue, (hi - lo) / np.maximum(hi, 1), hi
+
+
+def masonry(a, lab, b):
+    """The block's own part WITHOUT ITS LIP OF EARTH (the PICK above): a mask of the take, and how many px were cut."""
+    hue, sat, light = tones(a)
+    own = lab == b[5]
+    core, _ = ndimage.label(ndimage.binary_opening(own & (hue <= EARTH[0]) & (sat >= EARTH[1]), iterations=LIP_OPEN))
+    edge = ndimage.binary_dilation(~(a[..., 3] >= JOINED), iterations=LIP_EDGE)
+    under = b[1] + LIP_ROWS * (b[3] - b[1])
+    lip = np.isin(core, [i + 1 for i, sl in enumerate(ndimage.find_objects(core))
+                         if sl[0].start >= under and (core[sl] == i + 1).sum() >= LIP_LEAST and (edge[sl] & (core[sl] == i + 1)).any()])
+    for reach, where in ((LIP_GROW, own & (hue <= LOOSE[0]) & (sat >= LOOSE[1])), (LIP_RIM, own & (light < LIP_DARK))):
+        for _ in range(reach): lip |= ndimage.binary_dilation(lip) & where
+    left = own & ~lip
+    entered = ndimage.binary_opening(left, structure=np.ones((3, 3), bool), iterations=LIP_SMOOTH)
+    lip |= left & ndimage.binary_dilation(lip, iterations=LIP_NEAR) & ~entered
+    # What is left: its largest joined part is the masonry; a smaller one is a stone the lip held (kept as a loose
+    # stone, where it is LEAST px or more and stone) or a crumb of the lip (cut).
+    parts_left, n = ndimage.label(own & ~lip)
+    sizes = ndimage.sum(own & ~lip, parts_left, range(1, n + 1))
+    body = parts_left == int(np.argmax(sizes)) + 1
+    freed = np.zeros_like(body)
+    for i in range(n):
+        if sizes[i] >= LEAST and not body[parts_left == i + 1].any() and is_stone(a, parts_left == i + 1): freed |= parts_left == i + 1
+    return body, freed, int(own.sum() - body.sum() - freed.sum())
+
+
+def is_stone(a, part):
+    """Whether a loose part is a stone and not a clod of earth: STONE_PART of its px or more neither earth nor dark."""
+    hue, sat, light = tones(a[part])
+    return float((~((hue <= EARTH[0]) & (sat >= EARTH[1])) & (light >= LIP_DARK)).mean()) >= STONE_PART
+
+
+def body_of(body):
+    """The body: the block's masonry (a mask of the take), in the rows BODY_ROWS of its height; its box, its first
+    and last column there (of the box)."""
+    rows, columns = np.flatnonzero(body.any(axis=1)), np.flatnonzero(body.any(axis=0))
+    box = (int(columns[0]), int(rows[0]), int(columns[-1]) + 1, int(rows[-1]) + 1)
+    body = body[box[1]:box[3], box[0]:box[2]]
+    h = box[3] - box[1]
     cols = np.flatnonzero(body[int(h * BODY_ROWS[0]):int(h * BODY_ROWS[1])].any(axis=0))
-    return body, h, cols, cols[-1] - cols[0] + 1
+    return body, h, cols, cols[-1] - cols[0] + 1, box
 
 
 def stone(piece):
@@ -122,30 +191,56 @@ def cast(piece, gain):
     return np.clip(np.round(out), 0, 255).astype(np.uint8)
 
 
+def rubble(piece, was, to, mid):
+    """`piece` with the earth of `was` (the same piece as painted) brought HEAP_RUBBLE of the way to the stone `to`,
+    each px by its own light over `mid`, the middle light of the heaps' earth."""
+    hue, sat, light = tones(was)
+    earth = (was[..., 3] > 0) & (hue <= HEAP_EARTH[0]) & (sat >= HEAP_EARTH[1])
+    out = piece.astype(float)
+    out[earth, :3] = (1 - HEAP_RUBBLE) * out[earth, :3] + HEAP_RUBBLE * to[None, :] * (light[earth] / mid)[:, None]
+    return np.clip(np.round(out), 0, 255).astype(np.uint8)
+
+
+def earth_share(piece):
+    hue, sat, _ = tones(piece)
+    whole = piece[..., 3] == 255
+    return round(float(((hue <= HEAP_EARTH[0]) & (sat >= HEAP_EARTH[1]))[whole].mean()), 4)
+
+
 def cut(px_per_l, across, write, said):
     """The five pieces, each handed to `write(name, piece, k, anchor, more, take)`: name as the dev page calls it."""
     a, lab, upper = parts(TAKE)
     blocks = sorted((b for b in upper if b[4] >= BIG), key=lambda b: b[0])
     assert len(blocks) == len(BLOCKS), f'the take holds {len(blocks)} chunks, not {len(BLOCKS)}'
+    said['lip'] = {}
     for name, b in zip(BLOCKS, blocks):
-        own = lab == b[5]
-        x0, y0, x1, y1 = b[:4]
-        # The loose stones at its foot: the smaller parts whose middle lies in its box, widened.
+        own, freed, lip_px = masonry(a, lab, b)
+        body, h, cols, wide, m = body_of(own)
+        own |= freed
+        rows, columns = np.flatnonzero(own.any(axis=1)), np.flatnonzero(own.any(axis=0))
+        x0, y0, x1, y1 = int(columns[0]), int(rows[0]), int(columns[-1]) + 1, int(rows[-1]) + 1
+        # The loose stones at its foot: the smaller parts whose middle lies in its box (the take's, with the lip),
+        # widened, and that are stone; a clod of earth goes with the lip.
+        stones, clods = 0, 0
         for q in upper:
             cx, cy = (q[0] + q[2]) / 2, (q[1] + q[3]) / 2
             if q[4] < BIG and b[0] - REACH <= cx < b[2] + REACH and b[1] <= cy < b[3] + REACH:
-                own |= lab == q[5]; x0, y0, x1, y1 = min(x0, q[0]), min(y0, q[1]), max(x1, q[2]), max(y1, q[3])
+                if not is_stone(a, lab == q[5]): clods += 1; lip_px += q[4]; continue
+                stones += 1; own |= lab == q[5]; x0, y0, x1, y1 = min(x0, q[0]), min(y0, q[1]), max(x1, q[2]), max(y1, q[3])
         piece = a[y0:y1, x0:x1].copy()
         piece[~own[y0:y1, x0:x1]] = 0
-        body, h, cols, wide = body_of(lab, b)
         k = across * px_per_l / wide
         # Its lowest row: the lowest row in which the body is at least half its width wide (under it, loose stones).
         widths = body.sum(axis=1)
         low = int(np.flatnonzero(widths >= wide / 2)[-1]) + 1
-        ax = b[0] + (cols[0] + cols[-1] + 1) / 2 - x0
-        ay = b[1] + low - FOOT_FLAT * (wide / 2) - y0
-        write(name, piece, k, (ax, ay), {'bodyPx': int(wide), 'bodyL': across, 'bodyRows': [int(h * BODY_ROWS[0]) + b[1] - y0, int(h * BODY_ROWS[1]) + b[1] - y0], 'lowRow': b[1] + low - y0, **stone(piece)}, TAKE)
-        if name == BLOCKS[0]: chunk_lit = lit([piece])
+        ax = m[0] + (cols[0] + cols[-1] + 1) / 2 - x0
+        ay = m[1] + low - FOOT_FLAT * (wide / 2) - y0
+        said['lip'][name] = {'cutPx': int(lip_px), 'looseStones': stones + ndimage.label(freed)[1], 'clodsCut': clods, 'earthShareLeft': earth_share(piece)}
+        write(name, piece, k, (ax, ay), {'bodyPx': int(wide), 'bodyL': across, 'bodyRows': [int(h * BODY_ROWS[0]) + m[1] - y0, int(h * BODY_ROWS[1]) + m[1] - y0], 'lowRow': m[1] + low - y0, **stone(piece)}, TAKE)
+        if name == BLOCKS[0]:
+            chunk_lit = lit([piece])
+            sat = tones(piece)[1]
+            chunk_stone = np.median(piece[(piece[..., 3] == 255) & (sat <= STONE_SAT)][:, :3].astype(float), axis=0)
     # The heaps: take 12's row of four pictures, told apart by the clear columns between them; the first is the
     # chunk again and sets the scale (its body to the rules' width, as above), the three after it are the heaps.
     a, lab, found = parts(HEAP_TAKE)
@@ -155,7 +250,7 @@ def cut(px_per_l, across, write, said):
     assert len(runs) == 1 + len(HEAPS), f'the heaps\' take holds {len(runs)} pictures, not {1 + len(HEAPS)}'
     chunk = max((q for q in found if runs[0][0] <= q[0] and q[2] <= runs[0][1]), key=lambda q: q[4])
     assert chunk[4] >= BIG, 'the heaps\' take holds no chunk at its left'
-    wide = body_of(lab, chunk)[3]
+    wide = body_of(masonry(a, lab, chunk)[0])[3]
     kh = across * px_per_l / wide
     said['heapScale'] = round(float(kh), 5)
     said['heapChunkBodyPx'] = int(wide)
@@ -172,9 +267,13 @@ def cut(px_per_l, across, write, said):
     gain = 1 + HEAP_CAST * (chunk_lit / heap_lit - 1)
     said['heapCast'] = {'share': HEAP_CAST, 'chunkLitRgb': [int(round(v)) for v in chunk_lit], 'heapsLitRgb': [int(round(v)) for v in heap_lit], 'gain': [round(float(v), 4) for v in gain],
                         'heapsLitRgbAfter': [int(round(v)) for v in lit([cast(h[0], gain) for h in heaps])]}
-    for name, (piece, n) in zip(HEAPS, heaps):
-        was = stone(piece)['stoneRgb']
-        piece = cast(piece, gain)
+    earth = np.concatenate([tones(h[0])[2][(h[0][..., 3] > 0) & (tones(h[0])[0] <= HEAP_EARTH[0]) & (tones(h[0])[1] >= HEAP_EARTH[1])] for h in heaps])
+    mid = float(np.median(earth))
+    said['heapRubble'] = {'share': HEAP_RUBBLE, 'chunkStoneRgb': [int(round(v)) for v in chunk_stone], 'earthLightMid': round(mid, 1), 'earthShare': {}, 'earthShareAfter': {}}
+    for name, (painted, n) in zip(HEAPS, heaps):
+        was = stone(painted)['stoneRgb']
+        piece = rubble(cast(painted, gain), painted, chunk_stone, mid)
+        said['heapRubble']['earthShare'][name], said['heapRubble']['earthShareAfter'][name] = earth_share(painted), earth_share(piece)
         write(name, piece, kh, (piece.shape[1] / 2, piece.shape[0] / 2), {'stones': n, 'stoneRgbAsPainted': was, **stone(piece)}, HEAP_TAKE)
 
 

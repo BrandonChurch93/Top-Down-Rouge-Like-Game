@@ -4160,11 +4160,11 @@
       "block_whole": {
         "px": [
           99,
-          89
+          88
         ],
         "L": [
           1.0048,
-          0.9033
+          0.8931
         ],
         "scale": 0.15615,
         "stoneRgb": [
@@ -4172,16 +4172,16 @@
           119,
           114
         ],
-        "stoneShare": 0.2606
+        "stoneShare": 0.295
       },
       "block_cracked": {
         "px": [
           99,
-          89
+          87
         ],
         "L": [
           1.0048,
-          0.9033
+          0.883
         ],
         "scale": 0.1559,
         "stoneRgb": [
@@ -4189,7 +4189,7 @@
           118,
           113
         ],
-        "stoneShare": 0.2524
+        "stoneShare": 0.2862
       },
       "block_heap_chunks": {
         "px": [
@@ -4202,11 +4202,11 @@
         ],
         "scale": 0.25592,
         "stoneRgb": [
-          161,
-          130,
+          159,
+          131,
           123
         ],
-        "stoneShare": 0.1308
+        "stoneShare": 0.3414
       },
       "block_heap_stones": {
         "px": [
@@ -4219,11 +4219,11 @@
         ],
         "scale": 0.25592,
         "stoneRgb": [
-          165,
-          134,
-          126
+          136,
+          113,
+          105
         ],
-        "stoneShare": 0.0934
+        "stoneShare": 0.4216
       },
       "block_heap_grit": {
         "px": [
@@ -4236,16 +4236,30 @@
         ],
         "scale": 0.25592,
         "stoneRgb": [
-          165,
-          137,
-          128
+          133,
+          111,
+          103
         ],
-        "stoneShare": 0.0573
+        "stoneShare": 0.5438
       }
     },
     "sha256": {
       "original/fallen_chunk_t1.png": "8e1e5d409191ddca9de0145a9d215a3e4117984eebb2eec50d55f46fc6d38035",
       "original/fallen_heaps_t1.png": "a5bc876ef098b22519992ac3fec6a72303545f203d763bd393fb8b173133a3c0"
+    },
+    "lip": {
+      "block_whole": {
+        "cutPx": 28100,
+        "looseStones": 3,
+        "clodsCut": 2,
+        "earthShareLeft": 0.2107
+      },
+      "block_cracked": {
+        "cutPx": 28227,
+        "looseStones": 3,
+        "clodsCut": 2,
+        "earthShareLeft": 0.2317
+      }
     },
     "heapScale": 0.25592,
     "heapChunkBodyPx": 385,
@@ -4272,7 +4286,26 @@
         160
       ]
     },
-    "memory_B": 113180
+    "heapRubble": {
+      "share": 0.8,
+      "chunkStoneRgb": [
+        119,
+        102,
+        97
+      ],
+      "earthLightMid": 103.0,
+      "earthShare": {
+        "heap_chunks": 0.3851,
+        "heap_stones": 0.5697,
+        "heap_grit": 0.7373
+      },
+      "earthShareAfter": {
+        "heap_chunks": 0.1114,
+        "heap_stones": 0.1087,
+        "heap_grit": 0.074
+      }
+    },
+    "memory_B": 111992
   },
   "feet": {
     "run_top_0": {
@@ -4496,7 +4529,7 @@
     "how": "px of a piece with an alpha of `from` to 254 before, and after",
     "px": {
       "block_cracked.png": [
-        362,
+        344,
         0
       ],
       "block_heap_chunks.png": [
@@ -4512,7 +4545,7 @@
         0
       ],
       "block_whole.png": [
-        376,
+        342,
         0
       ],
       "corner_ll.png": [
@@ -4806,18 +4839,18 @@
     }
   },
   "made": {
-    "block_cracked.png": "7937c863f565e3d1bf4ec0868864fb6a035787b0e6ef716ef58286a45b8d5403",
-    "block_heap_chunks.png": "8ce07155e8e7ffd55ca17cc82dda53f7cb6cb02577e0e6743e0db4d14f8ca18f",
-    "block_heap_grit.png": "06ed7ffec383102b4a0c0bcdb35a3b1fbc7fd30fd5976573d556724d98487be7",
-    "block_heap_stones.png": "5b450131ccc402dac1a3100e7f6b12bba0028396cd01452b21a75042f29bab44",
-    "block_whole.png": "930c0e8d26615208aead394460ecbe6f1fa0b5b867841f4dc7dc86b3a595b5ec",
+    "block_cracked.png": "260bfb4e3b603f0515fe8beee06de6e903c56f7161446df20d43ac07ea2b9668",
+    "block_heap_chunks.png": "49a8947152740541544e787d69d7a38a84d4abd93ae3d62c46436ed49381fead",
+    "block_heap_grit.png": "caab0d03e16dfb787e92efca5602fbe444ed736bcb7ac8987f5e90e4d16f9c4a",
+    "block_heap_stones.png": "f7d92480f2f1733f56a19e0fc45c39b14e876a433fbb2e24959fcea3fe97705f",
+    "block_whole.png": "2f723dc93c3fe4ab7e98742c3c56d0749ce5dd84ff8f4474271c76b020ce23e9",
     "corner_ll.png": "e6a497afa5c7995c451a66a0dc1404ae7fbb0961b844479610fa522b3b35322b",
     "corner_lr.png": "81f471b380991e8d9fc022e474010d77d21f1047013a7b2203815b855c912296",
     "corner_ul.png": "9cddabc6129a178bbcb1c4f35136bcc0a3d2170b5e73584a212f801211a0a62e",
     "corner_ul_foot.png": "d1df6be323637847d2aebc850b04db6faadbebfa89747ad19831dde3525a75cc",
     "corner_ur.png": "d8cb8ec1ef71608d52684482b689af4b6f277fc5356ee9993ac9fcf168539843",
     "corner_ur_foot.png": "146968cf27a6bdb75a12c350eeceee38cd9c2c4314d1a84b4ac1d77ab289f3b0",
-    "part.json": "ba000c2618cc9a5afef6b5250190bd319c4972f3fbde8d806aabb843be051568",
+    "part.json": "fa2b956f63b5b861c8a239e97746f008d5d6f22fc7f0c8eb1ee727d251b415ab",
     "rail_low.png": "23fb9c4a5aee111daded23c68207d775a8934739ecf946c9db818bef55e17791",
     "rail_low_0.png": "f95d9182d2a5c9c6a34540834411a4ea70cc96d08ce110c5a1818b648f6f8874",
     "rail_low_1.png": "0ecdb47929076ad6641a9a2c0e4a0723f4c11ef9937a10dbf41f40a87a716ef4",
