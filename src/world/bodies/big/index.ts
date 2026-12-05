@@ -17,6 +17,7 @@ import { deathTicks } from './big';
 import { CAPTAIN_PART, captainBody } from './captain';
 import { GIANT_RAMMER_PART, GIANT_RAM_PART, chargerGiantBody } from './charger';
 import type { EliteBody } from './elite';
+import { BADGER_PART, badgerBody } from './badger';
 import { elitePainter } from './elite';
 import { GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_STALKER_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
 import { GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, giantBody } from './giant';
@@ -30,7 +31,7 @@ import { bigPainter } from './painter';
 import { codeMotionOfBig, partKeys } from './plan';
 import type { PartName } from './plan';
 import { QUARRELMASTER_PART, quarrelmasterBody } from './quarrelmaster';
-import { partTopL } from './top';
+import { partTopL, partWholeTopL } from './top';
 
 let giant: BigBody | null = null;
 /** The giant's body, made at the first asking: the data is read then and not when the file is loaded. */
@@ -93,6 +94,12 @@ function quarrelmasterOnce(): LayeredBody {
   return quarrelmaster;
 }
 
+let badger: BigBody | null = null;
+function badgerOnce(): BigBody {
+  badger ??= badgerBody(BADGER_PART);
+  return badger;
+}
+
 const GIANT = partKeys(GIANT_BOAR_PART);
 const OGRE = partKeys(OGRE_PART);
 const CAPTAIN = partKeys(CAPTAIN_PART);
@@ -112,6 +119,7 @@ const DRAUGR = partKeys(GIANT_DRAUGR_PART);
 const STALKER = partKeys(GIANT_STALKER_PART);
 const RAM = partKeys(GIANT_RAM_PART);
 const QUARRELMASTER = partKeys(QUARRELMASTER_PART);
+const BADGER = partKeys(BADGER_PART);
 
 /** Every big body that has a painter, whether a pack of the game holds its frames or not. The dev page draws from this list. */
 export const LINES: readonly BodyLine[] = [
@@ -134,6 +142,7 @@ export const LINES: readonly BodyLine[] = [
   { pack: STALKER.pack, look: STALKER.look, form: STALKER.form, painter: (frames: FrameBook) => bigPainter(stalkerOnce(), frames) },
   { pack: RAM.pack, look: RAM.look, form: RAM.form, painter: (frames: FrameBook) => bigPainter(ramOnce(), frames) },
   { pack: QUARRELMASTER.pack, look: QUARRELMASTER.look, form: QUARRELMASTER.form, painter: (frames: FrameBook) => layeredPainter(quarrelmasterOnce(), frames) },
+  { pack: BADGER.pack, look: BADGER.look, form: BADGER.form, painter: (frames: FrameBook) => bigPainter(badgerOnce(), frames) },
 ];
 
 /** A line that waits: a body whose painter stands and whose frames the pack on disk does not hold. */
@@ -152,6 +161,7 @@ export interface WaitingLine { readonly look: string; readonly form: string; rea
  */
 export const WAITING: readonly WaitingLine[] = [
   { look: QUARRELMASTER.look, form: QUARRELMASTER.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
+  { look: BADGER.look, form: BADGER.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
 ];
 const waits = (look: string, form: string): boolean => WAITING.some((w) => w.look === look && w.form === form);
 
@@ -188,6 +198,8 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
     part: QUARRELMASTER_PART, keys: QUARRELMASTER, radiusL: () => quarrelmasterOnce().radiusL, deathTicks: () => deathTicks(quarrelmasterOnce().clips),
     topL: () => layeredTopL(quarrelmasterOnce().layers, partTopL(QUARRELMASTER_PART), codeMotionOfBig().squashShare),
   },
+  // he shows a key outside its own clip (./badger.ts, SHOWN): every key with both limits whole
+  { part: BADGER_PART, keys: BADGER, radiusL: () => badgerOnce().radiusL, deathTicks: () => deathTicks(badgerOnce().clips), topL: () => partWholeTopL(BADGER_PART) },
 ];
 const topOf = (line: (typeof TOP_LINES)[number]): number => (line.topL ? line.topL() : partTopL(line.part));
 
@@ -258,6 +270,7 @@ export { ogreBody, OGRE_PART } from './ogre';
 export { captainBody, CAPTAIN_PART } from './captain';
 export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
 export { quarrelmasterBody, QUARRELMASTER_PART } from './quarrelmaster';
+export { badgerBody, BADGER_PART } from './badger';
 export { layeredPainter, layeredPoseAt, layeredTopL, aimOf, aimMarginRad, bowAt, mouthOf, shoulderOf, layersOf } from './layered';
 export type { LayeredBody, LayeredPart, Layers, Laid, BowLay, BowLayer } from './layered';
 export { namedEliteBody } from './named';

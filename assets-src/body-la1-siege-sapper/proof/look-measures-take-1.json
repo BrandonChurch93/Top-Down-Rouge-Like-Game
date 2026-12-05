@@ -1,0 +1,211 @@
+{
+ "takes": [
+  "original/t1_move.png"
+ ],
+ "tree": "TREE: cdf0a7398ca4f93b562e10bb9df51bffb3157b7b, with 1 uncommitted file(s) of src/ or assets-src/",
+ "drawnL": 0.7,
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "zoom": 1,
+   "planPx": 56.0,
+   "approvedPx": 56,
+   "cellPx": 84,
+   "cutsSearched": 3863,
+   "floor": {
+    "palest": {
+     "atPx": [
+      1806,
+      861
+     ],
+     "luminance": 0.2815548385611534
+    },
+    "darkest": {
+     "atPx": [
+      0,
+      903
+     ],
+     "luminance": 0.1855910437056094
+    }
+   },
+   "still": "out/work/bodies/floor-painted-wide.png",
+   "stillSha256": "a398f5116050f742e9867dd7da288c67b0dcad584e55372715db87412b0ab505",
+   "takePx": {
+    "original/t1_move.png": [
+     [
+      48,
+      56
+     ],
+     [
+      48,
+      55
+     ],
+     [
+      43,
+      56
+     ],
+     [
+      49,
+      56
+     ],
+     [
+      44,
+      54
+     ]
+    ]
+   }
+  },
+  "ipad": {
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "planPx": 69.0,
+   "approvedPx": 69,
+   "cellPx": 103,
+   "cutsSearched": 3820,
+   "floor": {
+    "palest": {
+     "atPx": [
+      1846,
+      416
+     ],
+     "luminance": 0.28027196277436245
+    },
+    "darkest": {
+     "atPx": [
+      312,
+      78
+     ],
+     "luminance": 0.18456837979698426
+    }
+   },
+   "still": "out/work/bodies/floor-painted-ipad.png",
+   "stillSha256": "1a49b99217d168db85cb78b0e6db57ed13a15962918ee3276447088be4393022",
+   "takePx": {
+    "original/t1_move.png": [
+     [
+      59,
+      69
+     ],
+     [
+      60,
+      68
+     ],
+     [
+      53,
+      69
+     ],
+     [
+      61,
+      69
+     ],
+     [
+      54,
+      67
+     ]
+    ]
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "planPx": 67.5,
+   "approvedPx": 68,
+   "cellPx": 101,
+   "cutsSearched": 3976,
+   "floor": {
+    "palest": {
+     "atPx": [
+      300,
+      2425
+     ],
+     "luminance": 0.28908460163939037
+    },
+    "darkest": {
+     "atPx": [
+      875,
+      2350
+     ],
+     "luminance": 0.17719639343949053
+    }
+   },
+   "still": "out/work/bodies/floor-painted-phoneUpright.png",
+   "stillSha256": "ea19fbedcc4bc124de6e06cea1fa3f87a8d3abc87d17abe68a4df1fa62086019",
+   "takePx": {
+    "original/t1_move.png": [
+     [
+      58,
+      68
+     ],
+     [
+      58,
+      66
+     ],
+     [
+      52,
+      68
+     ],
+     [
+      59,
+      68
+     ],
+     [
+      53,
+      66
+     ]
+    ]
+   }
+  },
+  "phoneSideways": {
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "planPx": 67.5,
+   "approvedPx": 68,
+   "cellPx": 101,
+   "cutsSearched": 3976,
+   "floor": {
+    "palest": {
+     "atPx": [
+      2300,
+      975
+     ],
+     "luminance": 0.28244814981504046
+    },
+    "darkest": {
+     "atPx": [
+      125,
+      1025
+     ],
+     "luminance": 0.18421114416898168
+    }
+   },
+   "still": "out/work/bodies/floor-painted-phoneSideways.png",
+   "stillSha256": "a9a32e95f042b8dbcd32d0095a66bb8cef9d08c1f081eeb5fc1905839f2552f8",
+   "takePx": {
+    "original/t1_move.png": [
+     [
+      58,
+      68
+     ],
+     [
+      58,
+      66
+     ],
+     [
+      52,
+      68
+     ],
+     [
+      59,
+      68
+     ],
+     [
+      53,
+      66
+     ]
+    ]
+   }
+  }
+ },
+ "sheet": "Dusk Knight - Siege Sapper look, take 1, at the game size on land 1's painted floor beside EN1-5, four windows at 100 percent and wide at 300 (main 5c604899) - 1582x1839.jpg",
+ "bytes": 783994
+}

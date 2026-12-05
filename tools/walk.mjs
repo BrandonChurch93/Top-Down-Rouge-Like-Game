@@ -23,12 +23,26 @@ import { args, at, mt, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
 import { call, keepStill, openGamePage, windowsAsked } from './lib/game-page.mjs';
 import { distSum } from './lib/dist-sum.mjs';
+import { knownWords } from './lib/replay-run.mjs';
 import { againstPlan, composedCounts, composedScreens, layoutNames, planScreens, stillName, walkSteps, LAYOUTS, NOT_IN_PLAN } from './lib/walk-list.mjs';
 
 export const OUT = 'out/work/walk';
 const NEEDS = ['openScreen', 'screen', 'layout', 'controls', 'setTextSize', 'gamePng'];
 
 const list = (value) => (typeof value === 'string' ? value.split(',').map((s) => s.trim()).filter(Boolean) : null);
+
+/** The walk's words: the ones that take a value, and the ones that are said alone. `--text` may stand alone (the first size). */
+export const WORDS = { window: 'value', screen: 'value', text: 'either', list: 'alone', out: 'value', gpu: 'alone' };
+
+/**
+ * The words of the command line, refused where the walk does not know them (tools/lib/replay-run.mjs,
+ * knownWords): a word that is not the walk's, a bare word with no `--` before it, a word that takes a value
+ * and has none, a word said alone that was given one.
+ * @param {{ _?: string[], [word: string]: unknown }} a the words as tools/lib.mjs reads them (args)
+ */
+export function wordsAsked(a) {
+  return knownWords(a, WORDS, { tool: 'The walk', head: 'tools/walk.mjs' });
+}
 
 /** The text sizes asked for: the first of the data when none is named, `all` for every one, or the ones named. */
 export function textAsked(word, names) {
@@ -108,7 +122,9 @@ async function walkWindow(browser, baseUrl, window, composed, names, textPcts, o
   return result;
 }
 
+/** The command. @param {{ _?: string[], [word: string]: unknown }} [a] the words of the command line (tools/lib.mjs, args) */
 export async function main(a = args()) {
+  wordsAsked(a);
   const names = layoutNames();
   const composed = composedScreens();
   const counts = composedCounts(composed);

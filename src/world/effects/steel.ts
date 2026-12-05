@@ -58,6 +58,28 @@ export const LOOK = {
   guardScale: 1.1,
   /** A hit's spark stands this far above the hit's place, in painted body radii: on the chest, not at the feet. */
   hitLift: 1.1,
+  /**
+   * ON A BIG BODY (the lead's ruling of Dec 5, 2026, 2:58 AM MT on the giants' painter's finding, "a pale blue
+   * dome round the giant's feet with a spark at its middle": "on a body of a big form (giant, lord, a lord's
+   * part) a guarded hit lays THE GLINT ALONE, no ring, at the body's mid height on the side the blow came from,
+   * its size kept; the hit's spark is lifted the same way"). The scene's item says the struck body's form and,
+   * as `size2`, its radius (the scene's T47; before it both are empty and nothing here answers).
+   * PICK B1 (the item says the radius alone, no height): the mid height is `bigMid` of the body's radius above
+   * its ground point (a big body is painted about two of its radii tall: the Ogre's top.json over his radius).
+   * PICK B2 ("on the side the blow came from"): `bigSide` of the radius back along the blow's way from the
+   * body's ground point, so the spark stands on his flank towards the knight and inside his outline. A hit
+   * no blow of the knight's made is given the way 0 by the scene (src/scenes/level/kinds.ts, NO_BLOW_ANGLE)
+   * and so stands as a blow from his left; a way that is no number stands on his middle line.
+   */
+  bigMid: 1,
+  bigSide: 0.6,
+  /**
+   * PICK B4 (seen on the still of Dec 5, 2026, upright phone, a blow from below him: the glint sat between his
+   * knees): the side step counts in full across the picture and by this share up and down it, since he stands UP
+   * from his ground point and a blow from the near side meets his front, not his feet. So the spark stays on his
+   * trunk: between (bigMid - bigSide * bigSideUp) and (bigMid + bigSide * bigSideUp) of his radius above the ground.
+   */
+  bigSideUp: 0.5,
   /** The second, smaller spray to the other side (FX4-3_m1: two and three arcs a body). */
   secondSpray: 0.7,
   /** The heart of a death's flash is gone by this share of the death (FX4-2_m1 has it, _m2 has none). */
@@ -79,6 +101,14 @@ export const LOOK = {
    *  The spray, the grit, the splinters and the dust are on every death. An elite's and a big body's blow is
    *  always lit. */
   flashShare: 0.5,
+  /**
+   * Under `flashing` reduced (game-plan/GAME-PLAN-settings.md l.36: "caps luminance pulses and drops bright
+   * strike flares"; l.96: with Reduce Motion active the word is `reduced` unless the player chose `off`): the
+   * heart of a death's flash, of a hit's spark and of a guarded hit's glint is laid as paint, with no light,
+   * at or under this opacity. The rot burst's own cap (mutations.ts, ROT_BURST.reducedCap): the two parts of
+   * one death are held alike (tests/world/effects/steel-flashing.test.ts keeps the two numbers together).
+   */
+  reducedCap: 0.5,
   hitGrow: [0.75, 1.15],
   ringGrow: [0.7, 1.25],
   /** A death's embers: thin streaks that fly far and are seen through (FX4-2_m1 and _m2: they reach a body's height beyond the body). */
@@ -142,12 +172,32 @@ function wayOf(item: WorldItem): readonly [number, number] {
   const a = item.angle;
   return Number.isFinite(a) ? [Math.cos(a), Math.sin(a)] : [0, 0];
 }
+/**
+ * Where the spark of a hit stands: over the hit's place by `hitLift` of a painted body's radius (the chest of
+ * a regular); on a big body (LOOK.bigMid, bigSide; `big`) at its mid height on the side the blow came from.
+ */
+export function sparkAt(item: WorldItem, unitL: number): { x: number; y: number; big: boolean } {
+  const r = item.size2;
+  if (!BIG_FORMS.has(item.form) || !(r > 0)) return { x: item.x, y: item.y - unitL * LOOK.hitLift, big: false };
+  const [ux, uy] = wayOf(item);
+  return { x: item.x - ux * r * LOOK.bigSide, y: item.y - uy * r * LOOK.bigSide * LOOK.bigSideUp - r * LOOK.bigMid, big: true };
+}
 /** A blow this near to straight up or down the screen names no side: the body's id says it. */
 const NO_SIDE = 1e-6;
 /** The forms whose body is an elite's (src/sim/contract/types.ts l.457). */
 const ELITES: ReadonlySet<string> = new Set(['elite', 'namedElite']);
-/** The forms whose body plays a long death of its own and has its spray at the end of it (bigDeathSpray). */
-const BIG_FORMS: ReadonlySet<string> = new Set(['giant', 'boss', 'part']);
+/**
+ * The forms of a big body (src/scenes/level/kinds.ts, FORMS_OF_KIND: a giant; a boss or lord; a part of one):
+ * its body plays a long death of its own and has its spray at the end of it (bigDeathSpray), and a hit's spark
+ * stands at its mid height (sparkAt).
+ */
+export const BIG_FORMS: ReadonlySet<string> = new Set(['giant', 'boss', 'part']);
+/**
+ * The clean glint: the star of `guard-1` without its small arcs and shards (assets-src/fx-steel/clean_glint.py;
+ * the lead's ruling of Dec 5, 2026, 7:43 AM MT: "The clean glint as a new cut of the kept take, no take: YES").
+ * A guarded hit on a big body lays it alone.
+ */
+export const GLINT = 'glint';
 /** 1 until `from`, then down to 0 at `to`. */
 const fadeBetween = (t: number, from: number, to: number): number => (t <= from ? 1 : clamp01((to - t) / (to - from)));
 /** 1 until `from`, then down to 0 at 1. */
@@ -164,6 +214,50 @@ function put(
   sink.picture(name, x, y, (mirror ? -f.wL : f.wL) * scale, f.hL * scale, rot, WHITE, alpha > 1 ? 1 : alpha, f.ax, f.ay, glow);
 }
 
+/** The words of the player's `flashing` (game-plan/GAME-PLAN-settings.md l.36), as `WorldSink.flashing` hands them. Words of a setting, not numbers. */
+const FLASHING_REDUCED = 'reduced', FLASHING_OFF = 'off';
+
+/**
+ * THE HEART of a flash: the one bright burst of a death, of a hit or of a guarded hit, by the word of the
+ * player's `flashing` on the sink (O234; game-plan/GAME-PLAN-settings.md l.36 and l.96; GAME-PLAN-systems.md
+ * l.608: "with flashing Off no cue is a bright flash"):
+ *   no word, or `on`: light, as painted;
+ *   `reduced`: paint and no light, at or under LOOK.reducedCap ("caps luminance pulses and drops bright strike flares");
+ *   `off`: not laid ("removes all flashes").
+ * What flies off the blow after the heart (the embers, the broken ring of a guarded hit) is laid under every
+ * word, so a hit and a guarded hit keep a sign with `off`: see `debris` below for how.
+ * Reduce Motion is not read here: the one who shows the scene hands `reduced` while it is active (l.96;
+ * src/scenes/level/model.ts, setFlashing), and nothing of a death's pieces is on the plan's list of what
+ * Reduce Motion changes (l.93 to l.106).
+ */
+function heart(
+  sink: WorldSink, book: FrameBook, piece: string, x: number, y: number, scale: number, mirror: boolean,
+  rot: number, alpha: number,
+): void {
+  const word = sink.flashing;
+  if (word === FLASHING_OFF) return;
+  if (word === FLASHING_REDUCED) put(sink, book, piece, x, y, scale, mirror, rot, Math.min(alpha, LOOK.reducedCap), false);
+  else put(sink, book, piece, x, y, scale, mirror, rot, alpha, true);
+}
+
+/**
+ * WHAT FLIES OFF THE BLOW after the heart: a death's and a hit's embers, the far sparks of a death's flash, the
+ * broken ring of a guarded hit. THE LEAD'S RULING of Dec 5, 2026, 4:33 AM MT on the sheet of O234 ("under off
+ * the embers are held to the reduced cap (no light added, at or under half) ... a field of small bright points
+ * lit at once is a flash to the player who said off. They stay as debris, so a blow keeps its sign; the broken
+ * ring of a guarded hit stands"; the plan's line, GAME-PLAN-settings.md l.36: "`off` removes all flashes and
+ * uses steady outlines"):
+ *   no word, `on` or `reduced`: light, as painted;
+ *   `off`: paint and no light, at or under LOOK.reducedCap. No piece of this file adds light under `off`.
+ */
+function debris(
+  sink: WorldSink, book: FrameBook, piece: string, x: number, y: number, scale: number, mirror: boolean,
+  rot: number, alpha: number,
+): void {
+  if (sink.flashing === FLASHING_OFF) put(sink, book, piece, x, y, scale, mirror, rot, Math.min(alpha, LOOK.reducedCap), false);
+  else put(sink, book, piece, x, y, scale, mirror, rot, alpha, true);
+}
+
 /**
  * The spark of a weapon's hit: the heart and its streaks, then the embers it leaves. `unitL` is the radius the
  * pieces were painted for (the pack's part). The scene gives a spark the size of a loose thing, the same for
@@ -176,15 +270,15 @@ export function hitSpark(book: FrameBook, settings: SettingsOf, unitL: number): 
     const set = settings(sink);
     const bright = set.brightness;
     const k = LOOK.hitScale;
-    const y = item.y - unitL * LOOK.hitLift;
+    const { x, y } = sparkAt(item, unitL);
     const rot = shareOf(item.id, 1) * TURN;
     const piece = shareOf(item.id, 2) < 0.5 ? 'spark-1' : 'spark-2';
-    put(sink, book, piece, item.x, y, k * mix(LOOK.hitGrow, thrown(t)), false, rot, (1 - t * t) * bright, true);
+    heart(sink, book, piece, x, y, k * mix(LOOK.hitGrow, thrown(t)), false, rot, (1 - t * t) * bright);
     // the embers fly on the way the blow went (R15: `angle`, the scene's reading of the blow)
     const [ux, uy] = wayOf(item);
     const far = unitL * LOOK.hitThrow * thrown(t);
     if (!kept(item.id, 7, set.dust)) return;
-    put(sink, book, 'embers', item.x + ux * far, y + uy * far, k * mix(LOOK.ringGrow, thrown(t)), shareOf(item.id, 3) < 0.5, rot, fadeAfter(t, LOOK.fadeFrom) * thrown(t) * bright, true);
+    debris(sink, book, 'embers', x + ux * far, y + uy * far, k * mix(LOOK.ringGrow, thrown(t)), shareOf(item.id, 3) < 0.5, rot, fadeAfter(t, LOOK.fadeFrom) * thrown(t) * bright);
   };
 }
 
@@ -194,11 +288,21 @@ export function guardSpark(book: FrameBook, settings: SettingsOf, unitL: number)
     const t = clamp01(item.t);
     const bright = settings(sink).brightness;
     const k = LOOK.guardScale * mix(LOOK.guardGrow, thrown(t));
-    const y = item.y - unitL * LOOK.hitLift;
+    const { x, y, big } = sparkAt(item, unitL);
     const flip = shareOf(item.id, 1) < 0.5;
-    const first = 1 - clamp01(t / LOOK.fadeFrom);
-    put(sink, book, 'guard-1', item.x, y, k, flip, 0, first * bright, true);
-    put(sink, book, 'guard-2', item.x, y, k, flip, 0, (1 - first) * fadeAfter(t, LOOK.fadeFrom) * bright, true);
+    // PICK B3 (seen on the still of a giant's tell, Dec 5, 2026: a third of its life in, the glint alone was all but
+    // gone): on a big body no ring takes the glint's place, so the glint fades over the spark's WHOLE life; on a
+    // regular it is out at `fadeFrom`, where the ring is at its strongest.
+    const first = big ? 1 - t : 1 - clamp01(t / LOOK.fadeFrom);
+    // the star alone on a big body (GLINT); a pack cut before it holds none: the regular's piece then, never nothing
+    const piece = big && book(`${PART}/${GLINT}`) ? GLINT : 'guard-1';
+    // PICK B5 (O234's ruling, "a blow keeps its sign; the broken ring of a guarded hit stands"): a big body has no
+    // ring, so under `off` its glint is that sign: paint, no light, at or under the reduced cap (debris)
+    if (big && sink.flashing === FLASHING_OFF) debris(sink, book, piece, x, y, k, flip, 0, first * bright);
+    else heart(sink, book, piece, x, y, k, flip, 0, first * bright);
+    // the broken ring lies round a regular's body; round a big body's feet it read as a dome: the glint alone (LOOK.bigMid)
+    if (big) return;
+    debris(sink, book, 'guard-2', x, y, k, flip, 0, (1 - first) * fadeAfter(t, LOOK.fadeFrom) * bright);
   };
 }
 
@@ -273,7 +377,7 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
         put(sink, book, 'blood-2', px, py, grow, left, rot, (1 - whole) * fade, false);
       } else {
         put(sink, book, 'grit', px, py, grow, left, rot, fade, false);
-        put(sink, book, 'embers', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness, true);
+        debris(sink, book, 'embers', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness);
       }
     }
 
@@ -282,8 +386,8 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
     //    its embers stand in the spray's place the flash's own embers are not laid over them.
     if (!lit) return;
     const flash = 1 - clamp01(t / LOOK.flashEnds);
-    put(sink, book, 'spark-1', item.x, sy, k * mix(LOOK.flashGrow, clamp01(t / LOOK.flashEnds)), left, lean, flash * LOOK.flashAlpha * brightness, true);
-    if ((blood || long) && kept(item.id, 7, set.dust)) put(sink, book, 'spark-3', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness, true);
+    heart(sink, book, 'spark-1', item.x, sy, k * mix(LOOK.flashGrow, clamp01(t / LOOK.flashEnds)), left, lean, flash * LOOK.flashAlpha * brightness);
+    if ((blood || long) && kept(item.id, 7, set.dust)) debris(sink, book, 'spark-3', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness);
   };
 }
 

@@ -58,6 +58,7 @@ import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
 import { TouchStick, stickZoneTop } from './inputs/touch';
 import { touchStickRadiusPt } from './open';
+import { TapWatch } from './inputs/tap';
 import { createLevelScene } from './scene';
 import { watchPageHidden } from './save/index';
 import type { Saved, Saves } from './save/index';
@@ -239,6 +240,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let scrollOf = '';
   /** A list being moved by a pointer: by the list itself (a finger, a mouse on its rows) or, `bar`, by its scroll bar under a mouse. */
   let drag: { pointer: number; name: string; x: number; y: number; bar: boolean } | null = null;
+  /** A finger's press on a control inside a list that scrolls, held until it lifts or drags (src/app/inputs/tap.ts). */
+  const taps = new TapWatch();
   let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
   /**
    * The mouse, as last heard of on this page: where its pointer is (the canvas's own pixels; null until a mouse
@@ -734,6 +737,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const r = canvas.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
   };
+  /** The screen that stands, as one word: a press held back acts only on the screen it was made on. */
+  const screenKey = (): string => { const on = core.screen(); return `${on.id}/${on.moment}`; };
   function controlAt(p: { x: number; y: number }): Composed['controls'][number] | null {
     refresh();
     const list = controlsNow();
@@ -763,7 +768,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const bar = list !== null && e.pointerType === 'mouse' && onBar(list, p);
     const hit = bar ? null : controlAt(p);
     // Where along the control the press landed, none to all: a slider is set there ("tap its groove", GAME-PLAN-settings.md l.297).
-    if (hit !== null) { focus.press(core.screen(), hit.id); core.act(hit.id, hit.drawn.width > 0 ? (p.x - hit.drawn.x) / hit.drawn.width : undefined); e.preventDefault(); return; }
+    const along = hit !== null && hit.drawn.width > 0 ? (p.x - hit.drawn.x) / hit.drawn.width : undefined;
+    // A finger on a control inside a list that scrolls does not act at the press: it may be the start of a drag
+    // of the list (the lead's ruling of Dec 5, 2026, 4:14 AM MT; src/app/inputs/tap.ts). The press waits for
+    // the lift; the list is the finger's once it leaves its landing. With a mouse, and on a control of no list or
+    // of a list that is whole in its window, the press acts here as it did.
+    const within = hit === null || byMouse || hit.list === undefined ? undefined : composed?.scrolls.find((sc) => sc.name === hit.list);
+    if (hit !== null && within !== undefined && keptUnder(within).over > 0) {
+      taps.begin({ pointer: e.pointerId, id: hit.id, screen: screenKey(), x: p.x, y: p.y, along });
+      // The window dragged is the one under the finger, as where the finger lands beside the control.
+      drag = { pointer: e.pointerId, name: (list ?? within).name, x: p.x, y: p.y, bar: false };
+      e.preventDefault();
+      return;
+    }
+    if (hit !== null) { focus.press(core.screen(), hit.id); core.act(hit.id, along); e.preventDefault(); return; }
     if (list !== null) {
       if (bar && list.thumb !== undefined && (p.y < list.thumb.y || p.y >= list.thumb.y + list.thumb.height)) scrollTo(list, barTo(list, p.y));
       drag = { pointer: e.pointerId, name: list.name, x: p.x, y: p.y, bar };
@@ -782,6 +800,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; }
     if (drag !== null && drag.pointer === e.pointerId) {
       const p = toCanvas(e);
+      // A finger still inside the stick's dead zone of its landing on a control has not begun to drag: nothing moves.
+      if (taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy))) return;
       const list = composed?.scrolls.find((sc) => sc.name === drag!.name);
       // A window that pans sideways follows the pointer sideways (it carries no bar: research/round7/compose/SCHEMA.md l.156).
       if (list !== undefined) scrollBy(list, drag.bar ? barDrag(list, p.y - drag.y) : list.axis === 'x' ? drag.x - p.x : drag.y - p.y);
@@ -805,7 +825,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   };
   const onPointerUp = (e: PointerEvent): void => {
     if (e.pointerType === 'mouse' && (e.type === 'pointercancel' || e.button === MOUSE_LEFT)) mouse.held = false;
-    if (drag !== null && drag.pointer === e.pointerId) { drag = null; return; }
+    if (drag !== null && drag.pointer === e.pointerId) {
+      drag = null;
+      // The finger lifted where it landed: a tap. The control under the landing acts now, if it is still the one
+      // pressed on the screen that stood then; a touch the browser took away (pointercancel) picks nothing.
+      const tap = e.type === 'pointerup' ? taps.lift(e.pointerId) : null;
+      taps.drop();
+      if (tap !== null && core.pressed() && tap.screen === screenKey()) {
+        const hit = controlAt(tap);
+        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); core.act(hit.id, tap.along); }
+      }
+      return;
+    }
     if (stick.pointer !== e.pointerId) return;
     stick.end();
     core.steer(0, 0);
@@ -815,6 +846,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     keys.clear();
     if (stick.pointer !== null) stick.end();
     drag = null;
+    taps.drop();
     mouse.held = false;
     core.steer(0, 0);
   };
