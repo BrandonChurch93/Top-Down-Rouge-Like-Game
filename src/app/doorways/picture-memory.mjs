@@ -307,6 +307,11 @@ export function groupOf(path, codes, hold = null) {
  * the field, by the picture's path from that folder. A row without the field is not in the map.
  */
 export function holdsOf(dir, read = (p) => readFileSync(p)) {
+  return fieldOf(dir, read, HOLD_FIELD);
+}
+
+/** A field of the packs' rows, by picture: every pack.json under a folder, each row of its `sheets[]` that carries it. */
+function fieldOf(dir, read, field) {
   const found = new Map();
   const walk = (d) => {
     for (const name of readdirSync(d).sort()) {
@@ -315,14 +320,55 @@ export function holdsOf(dir, read = (p) => readFileSync(p)) {
       else if (name === PACK_FILE) {
         const pack = JSON.parse(Buffer.from(read(path)).toString('utf8'));
         for (const row of Array.isArray(pack?.sheets) ? pack.sheets : []) {
-          if (row === null || typeof row !== 'object' || typeof row.file !== 'string' || row[HOLD_FIELD] === undefined) continue;
-          found.set(relative(dir, join(d, row.file)).split(sep).join('/'), row[HOLD_FIELD]);
+          if (row === null || typeof row !== 'object' || typeof row.file !== 'string' || row[field] === undefined) continue;
+          found.set(relative(dir, join(d, row.file)).split(sep).join('/'), row[field]);
         }
       }
     }
   };
   if (existsSync(dir)) walk(dir);
   return found;
+}
+
+// A PICTURE OF ONE WINDOW IS COUNTED WITH ITS WINDOW ALONE (the third screens' agent's finding of Dec 5, 2026,
+// 4:13 AM MT, for kit/REQUESTS.md R132; the lead's yes of 4:59 AM MT: "the ledger counts the rows without the
+// window's word plus the heaviest family's, read from pack.json sheets[]"). A row of a pack's `sheets[]` may
+// carry `window` (the kit's WINDOW_KEY; the screens' reader, src/ui/kit-register.ts `KitPart.window`): a family
+// of the window rule (src/data/ui/rules.json `shapes`), or a list of them where windows share a picture. A
+// window fetches and decodes the rows of its own family alone, and lets the old family's go when it is turned
+// (STATED by the third screens' agent, 5:00 AM MT: one texture of a painting at any time, held by
+// tests/ui/paint-title.test.ts on his branch), so no window holds two families' pictures together. THE RULE: of
+// the pictures that carry the word, the sums and the peak count those of ONE family, the one whose window
+// stands highest (the peak with its rows; of equals the heavier rows, then the first by name). Every picture
+// keeps its row; the rows in no sum are named in lines of their own. PICK (the lead's yes of 4:59 AM MT covers
+// the loaded bytes; this is mine): the KEPT bytes count every file, whatever its window: a window that changes
+// its family (a phone turned, a computer's window pulled narrow) keeps what it fetched, so the sure worst is
+// all of them. A word that is no family is a fault, and its picture is counted in every window (the heavy side).
+export const WINDOW_FIELD = 'window';
+export const RULES = 'src/data/ui/rules.json';
+export const OTHER_WINDOW = 'another window\'s';
+export const WINDOW_WHY = `a window loads the pictures of its own family alone (a pack's \`${WINDOW_FIELD}\`), so of the pictures that carry the word the sums and the peak count those of the window that stands highest; these rows are another window's and are in no sum; their files' kept bytes are counted (a window that changes its family keeps what it fetched)`;
+
+/** The families of the window rule, as the data names them. */
+export function familiesOf() {
+  return Object.keys(JSON.parse(readFileSync(join(ROOT, RULES), 'utf8')).shapes);
+}
+
+/**
+ * The word of its window each picture's pack names: every pack.json under a folder, each row of its `sheets[]`
+ * that carries the field, by the picture's path from that folder, as the pack says it (a family, or a list).
+ */
+export function windowsOf(dir, read = (p) => readFileSync(p)) {
+  return fieldOf(dir, read, WINDOW_FIELD);
+}
+
+/** The families a row's word names; null where the row carries none or the word is no family and no list of families. */
+function wordOf(row, families) {
+  const word = row[WINDOW_FIELD];
+  if (word === undefined || word === null) return null;
+  const list = typeof word === 'string' ? [word] : word;
+  if (!Array.isArray(list) || list.length === 0 || !list.every((f) => typeof f === 'string' && (families === null || families.includes(f)))) return null;
+  return list;
 }
 
 // THE BROWSER'S OWN PICTURES ARE LEFT OUT (the lead's ruling of Dec 5, 2026, 1:53 AM MT: the six exports of
@@ -375,14 +421,14 @@ export function browsersOwn({ root = ROOT, page = existsSync(join(root, PAGE)) ?
 }
 
 /** The ledger's rows and sums of the pictures under a folder. */
-export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p), holds = holdsOf(dir, read), forecasts = resolve(dir) === join(ROOT, SHIPS) ? forecastsOf(ROOT, codes) : [], page = resolve(dir) === join(ROOT, SHIPS) ? readPageRow() : null, played = resolve(dir) === join(ROOT, SHIPS) ? readPlayedRow() : null, own = resolve(dir) === join(ROOT, SHIPS) ? browsersOwn() : [] } = {}) {
+export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p), holds = holdsOf(dir, read), windows = windowsOf(dir, read), families = familiesOf(), forecasts = resolve(dir) === join(ROOT, SHIPS) ? forecastsOf(ROOT, codes) : [], page = resolve(dir) === join(ROOT, SHIPS) ? readPageRow() : null, played = resolve(dir) === join(ROOT, SHIPS) ? readPlayedRow() : null, own = resolve(dir) === join(ROOT, SHIPS) ? browsersOwn() : [] } = {}) {
   const all = pictureFiles(dir).map((file) => {
     const packed = new Uint8Array(read(join(dir, file)));
     const size = pictureSize(packed);
     const hold = holds.get(file) ?? null;
     const group = groupOf(file, codes, hold);
     // What the kit keeps of a picture of the menus, or of one marked over or asked, while it is released: the file itself, byte for byte.
-    return { group, file, width: size?.width ?? null, height: size?.height ?? null, bytes: size ? size.width * size.height * BYTES_A_PIXEL : null, hold, kept: KEPT.includes(group) ? packed.length : 0 };
+    return { group, file, width: size?.width ?? null, height: size?.height ?? null, bytes: size ? size.width * size.height * BYTES_A_PIXEL : null, hold, kept: KEPT.includes(group) ? packed.length : 0, ...(windows.has(file) ? { [WINDOW_FIELD]: windows.get(file) } : {}) };
   });
   // The browser's own pictures that no pack holds are left out of every count (the rule above).
   const byOf = (r) => (r.hold === null ? own.find((o) => o.file === r.file)?.by : undefined);
@@ -391,29 +437,40 @@ export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = la
   // The forecast of each land whole (src/app/doorways/picture-forecast.mjs) rides with the measure and judges
   // nothing: it is no part of a sum, of the peak or of a fault. Only the shipped folder itself has one.
   // The played row rides with the measure too and moves no sum: playedJudged judges it of its own.
-  return { ...sum(rows, plan, codes, page), leftOut, forecasts, played };
+  return { ...sum(rows, plan, codes, page, families), leftOut, forecasts, played };
 }
 
 /** The sums and the faults of a list of rows (kept apart from the files, so a test can hand it rows). */
-export function sum(rows, plan = planLine(), codes = landCodes(), page = null) {
-  const groups = [BASE, OVER, ASKED, MENUS, ...codes].map((group) => {
-    const mine = rows.filter((r) => r.group === group);
-    return { group, files: mine.length, bytes: mine.reduce((n, r) => n + (r.bytes ?? 0), 0) };
-  });
-  const of = (group) => groups.find((g) => g.group === group);
-  const base = of(BASE).bytes;
-  // The pictures marked over and asked can stand beside the menus and beside a land: counted whole with either.
-  const beside = { [OVER]: of(OVER).bytes, [ASKED]: of(ASKED).bytes };
-  // The menus and a land are never held together: the heavier of the menus and of each land stands beside the
-  // base, each weighed with what the page itself makes in its state (the menus shown; a ride).
+export function sum(rows, plan = planLine(), codes = landCodes(), page = null, families = familiesOf()) {
   const [shown, ride] = PAGE_STATES.map((state) => page?.[state]?.bytes ?? 0);
   const made = (g) => (g.group === MENUS ? shown : ride);
-  const heaviest = [MENUS, ...codes].map(of).reduce((a, b) => (b.bytes + made(b) > a.bytes + made(a) ? b : a));
-  const pageBytes = made(heaviest);
-  // The kept bytes (the menus' files, and the files marked over and asked) are held beside whichever of them stands.
+  // The kept bytes (the menus' files, and the files marked over and asked) are held beside whichever of them
+  // stands; every file's, whatever its window (a window that changes its family keeps what it fetched).
   const keptBytes = rows.reduce((n, r) => n + (KEPT.includes(r.group) ? r.kept ?? 0 : 0), 0);
   const keptOf = (group) => rows.reduce((n, r) => n + (r.group === group ? r.kept ?? 0 : 0), 0);
-  const peakBytes = base + beside[OVER] + beside[ASKED] + keptBytes + heaviest.bytes + pageBytes;
+  /** The sums and the peak of the rows one window can hold. */
+  const reckon = (counted) => {
+    const groups = [BASE, OVER, ASKED, MENUS, ...codes].map((group) => {
+      const mine = counted.filter((r) => r.group === group);
+      return { group, files: mine.length, bytes: mine.reduce((n, r) => n + (r.bytes ?? 0), 0) };
+    });
+    const of = (group) => groups.find((g) => g.group === group);
+    // The pictures marked over and asked can stand beside the menus and beside a land: counted whole with either.
+    const beside = { [OVER]: of(OVER).bytes, [ASKED]: of(ASKED).bytes };
+    // The menus and a land are never held together: the heavier of the menus and of each land stands beside the
+    // base, each weighed with what the page itself makes in its state (the menus shown; a ride).
+    const heaviest = [MENUS, ...codes].map(of).reduce((a, b) => (b.bytes + made(b) > a.bytes + made(a) ? b : a));
+    const pageBytes = made(heaviest);
+    return { groups, beside, heaviest, pageBytes, peakBytes: of(BASE).bytes + beside[OVER] + beside[ASKED] + keptBytes + heaviest.bytes + pageBytes };
+  };
+  // The pictures of one window alone (the rule above): each family named is weighed with the rows without the
+  // word and its own, and the one that stands highest is counted (of equals the heavier rows, then the first by name).
+  const named = [...new Set(rows.flatMap((r) => wordOf(r, families) ?? []))].sort();
+  const ownOf = (family) => rows.filter((r) => wordOf(r, families)?.includes(family));
+  const tried = named.map((family) => ({ window: family, files: ownOf(family).length, bytes: ownOf(family).reduce((n, r) => n + (r.bytes ?? 0), 0), ...reckon(rows.filter((r) => wordOf(r, families)?.includes(family) ?? true)) }));
+  const best = tried.length === 0 ? { window: null, ...reckon(rows) } : tried.reduce((a, b) => (b.peakBytes > a.peakBytes || (b.peakBytes === a.peakBytes && b.bytes > a.bytes) ? b : a));
+  const { groups, beside, heaviest, pageBytes, peakBytes } = best;
+  const windows = tried.length === 0 ? null : { counted: best.window, of: tried.map((t) => ({ window: t.window, files: t.files, bytes: t.bytes, peakBytes: t.peakBytes })) };
   const words = (peakWith) => besideWords(keptBytes, peakWith, { beside, keptOnlyMenus: keptOf(MENUS) === keptBytes, pageBytes });
   const faults = [];
   for (const r of rows) {
@@ -426,12 +483,15 @@ export function sum(rows, plan = planLine(), codes = landCodes(), page = null) {
     else if ((r.group === OVER || r.group === ASKED) && hold !== r.group) faults.push(`${r.file}: counted with the pictures marked ${r.group} and its pack's ${HOLD_FIELD} does not say so: the hold is read from the pack's field alone`);
   }
   for (const r of rows) {
+    if (r[WINDOW_FIELD] !== undefined && r[WINDOW_FIELD] !== null && wordOf(r, families) === null) faults.push(`${r.file}: its pack's ${WINDOW_FIELD} is ${JSON.stringify(r[WINDOW_FIELD])}; the word is a family of the window rule or a list of them (${(families ?? []).join(', ')}): the picture is counted in every window`);
+  }
+  for (const r of rows) {
     if (r.bytes === null) faults.push(`${r.file}: its header names no size this ledger can read`);
     else if (Math.max(r.width, r.height) > plan.sideMax) faults.push(`${r.file}: ${r.width} by ${r.height} px, wider than the ${plan.sideMax} px a side of ${PLAN} l.${plan.line}`);
   }
   if (peakBytes >= plan.dangerBytes) faults.push(`the peak, ${mb(peakBytes)} MB (${words(heaviest.files > 0 ? heaviest.group : null)}), stands at or over the danger line of ${plan.dangerMb} MB (${PLAN} l.${plan.line})`);
   const peakWith = heaviest.files > 0 ? heaviest.group : null;
-  return { plan, rows, groups, keptBytes, page, pageBytes, peakBytes, peakWith, peakLand: peakWith === MENUS ? null : peakWith, peakWords: words(peakWith), faults };
+  return { plan, rows, groups, keptBytes, page, pageBytes, peakBytes, peakWith, peakLand: peakWith === MENUS ? null : peakWith, peakWords: words(peakWith), windows, faults };
 }
 
 export const mb = (bytes) => (bytes / BYTES_A_MB).toFixed(1);
@@ -459,6 +519,8 @@ function besideWords(keptBytes, peakWith, { beside = {}, keptOnlyMenus = true, p
   return `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
 }
 
+/** The rows that carry the word of a window and are not the counted window's: in no sum. */
+const otherWindows = (m) => (m.windows ? m.rows.filter((r) => { const of = wordOf(r, m.windows.of.map((w) => w.window)); return of !== null && !of.includes(m.windows.counted); }) : []);
 const keptRows = (m, group) => m.rows.filter((r) => r.group === group && (r.kept ?? 0) > 0);
 const keptSum = (m, group) => keptRows(m, group).reduce((n, r) => n + r.kept, 0);
 
@@ -491,6 +553,7 @@ export function ledgerText(m) {
     ['group', 'file', 'width_px', 'height_px', 'bytes_loaded', 'bytes_kept'].join('\t'),
     ...m.rows.map((r) => [r.group, r.file, r.width ?? 'UNKNOWN', r.height ?? 'UNKNOWN', r.bytes ?? 'UNKNOWN', r.kept ?? 0].join('\t')),
     ...(m.leftOut?.length ? [...m.leftOut.map((r) => `# ${LEFT_OUT}\t${r.file}\t${r.width ?? 'UNKNOWN'}\t${r.height ?? 'UNKNOWN'}\t${r.bytes ?? 'UNKNOWN'}\t${r.by}`), `# ${LEFT_OUT}\t${m.leftOut.length} files\t${mb(m.leftOut.reduce((n, r) => n + (r.bytes ?? 0), 0))} MB\t${LEFT_OUT_WHY}`] : []),
+    ...(m.windows ? [...otherWindows(m).map((r) => `# ${OTHER_WINDOW}\t${r.file}\t${r.width ?? 'UNKNOWN'}\t${r.height ?? 'UNKNOWN'}\t${r.bytes ?? 'UNKNOWN'}\t${[r[WINDOW_FIELD]].flat().join(', ')}`), `# ${OTHER_WINDOW}\t${otherWindows(m).length} files\t${mb(otherWindows(m).reduce((n, r) => n + (r.bytes ?? 0), 0))} MB\t${WINDOW_WHY}`, ...m.windows.of.map((w) => `# ${WINDOW_FIELD}\t${w.window}\t${w.files} files\t${mb(w.bytes)} MB\t${w.window === m.windows.counted ? 'counted: the heaviest' : 'in no sum'}`)] : []),
     ...m.groups.map((g) => `# sum\t${g.group}\t${g.files} files\t${mb(g.bytes)} MB`),
     `# kept\tthe files of the ${MENUS}, as fetched\t${keptRows(m, MENUS).length} files\t${mb(keptSum(m, MENUS))} MB`,
     ...[OVER, ASKED].filter((word) => keptRows(m, word).length > 0).map((word) => `# kept\tthe files marked ${word}, as fetched\t${keptRows(m, word).length} files\t${mb(keptSum(m, word))} MB`),
@@ -643,7 +706,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const kept = (m.keptBytes > 0 ? `, the kept bytes of the ${keptRows(m, OVER).length + keptRows(m, ASKED).length > 0 ? 'let-go' : `${MENUS}'`} files ${mb(m.keptBytes)} MB` : '') + [OVER, ASKED].filter((word) => of(word).bytes > 0).map((word) => `, the pictures marked ${word} ${mb(of(word).bytes)} MB`).join('');
   const own = m.pageBytes > 0 ? `, the page's own textures ${mb(m.pageBytes)} MB` : '';
   const beside = m.peakWith === null ? `the base alone${kept}${own}` : `the base ${mb(of(BASE).bytes)} MB${kept}${own} and ${m.peakWith === MENUS ? 'the menus' : m.peakWith} ${mb(of(m.peakWith).bytes)} MB`;
-  console.log(`picture-ledger: ${m.rows.length} pictures under ${SHIPS}/${m.leftOut.length ? ` and ${m.leftOut.length} left out (the browser's own, ${mb(m.leftOut.reduce((n, r) => n + (r.bytes ?? 0), 0))} MB)` : ''}; peak ${mb(m.peakBytes)} MB of ${m.plan.dangerMb} MB (${beside}; the menus ${of(MENUS).files} pictures, ${mb(of(MENUS).bytes)} MB); sheet side at most ${m.plan.sideMax} px (${PLAN} l.${m.plan.line})`);
+  console.log(`picture-ledger: ${m.rows.length} pictures under ${SHIPS}/${m.leftOut.length ? ` and ${m.leftOut.length} left out (the browser's own, ${mb(m.leftOut.reduce((n, r) => n + (r.bytes ?? 0), 0))} MB)` : ''}; peak ${mb(m.peakBytes)} MB of ${m.plan.dangerMb} MB (${beside}; the menus ${of(MENUS).files} pictures, ${mb(of(MENUS).bytes)} MB${m.windows ? `, of the pictures of one window alone those of ${m.windows.counted}, the heaviest; ${otherWindows(m).length} of another window in no sum, ${mb(otherWindows(m).reduce((n, r) => n + (r.bytes ?? 0), 0))} MB` : ''}); sheet side at most ${m.plan.sideMax} px (${PLAN} l.${m.plan.line})`);
   { const j = playedJudged(m); if (j.bytes !== null) console.log(`picture-ledger: played: ${j.window} held ${mb(j.of[PLAYED_STATE])} MB beside its land at ${j.of.at}; with the heaviest land (${j.land?.group ?? 'none'}, ${mb(j.land?.bytes ?? 0)} MB) ${mb(j.bytes)} MB of the tripwire of ${TRIPWIRE.mb} MB`); }
   console.log(`picture-ledger: ${faults.length === 0 ? 'PASS' : 'FAIL'}`);
   process.exit(faults.length === 0 ? 0 : 1);
