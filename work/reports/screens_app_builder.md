@@ -1,4 +1,4 @@
-## THE HELD CHILD: A HELD CARD WEARS `Held` IN THE PLACE OF `New` (the lead's ruling of Dec 5, 12:46 PM MT; game-plan/GAME-PLAN-text.md l.145), over agent/screens-t49 64aff6bb. Written 1:17 PM MT, Dec 5 (clock read).
+## THE HELD CHILD: A HELD CARD WEARS `Held` IN THE PLACE OF `New` (the lead's ruling of Dec 5, 12:46 PM MT; game-plan/GAME-PLAN-text.md l.145), over agent/screens-t49 64aff6bb. Written 1:14 PM MT, Dec 5 (clock read).
 
 src/data/MANIFEST.json DOES NOT MOVE. No layout, kit part or style moves (the one src file is src/ui/binders/level_up.ts): no sha owed to the sheets' painter.
 
