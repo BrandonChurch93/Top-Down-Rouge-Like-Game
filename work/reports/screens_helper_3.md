@@ -2,6 +2,31 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE RIMS ON T47'S MAIN, WITH THE TURN'S BARE MOMENT (agent/screens-3-rims, the code 65dd22a44, the hand-in is the commit of this entry; written Sat Dec  5 11:06:46 MST 2026 by the machine's clock)
+
+The lead's rulings of Dec 5, 2026: 8:58 AM MT ("T47s main, the merge, the turns cure, ONE whole run alone, the hand-in") and 9:54 AM MT ("the rims 78c68ade on this main, ONE sha, your whole run alone"). Main 1fe21cdc (T47) is held by the merge dd15c5d27.
+
+WHAT THE SHA HOLDS, in order:
+1. THE RIMS' SWAP 78c68ade (O1446; mine: src/ui/paint.ts, src/ui/kit-register.ts, tests/ui/paint-rims.test.ts): on the six tracks whose row gives `rim`, `well_under` and `under`, the fill is drawn under the track's rim inside the grown shape; the row's `well_mask` is not read.
+2. THE KIT'S DROPPING CHILD 9f1d3910 (the kit builder's, held by a fast-forward: his KIT 36 f57c7189 and KIT 37, `MASK_BESIDE_RIM = false`): the six rows with a rim say no `well_mask` and their six files leave the pack. Nothing of pipeline/art, assets-src or public/assets is mine.
+3. THE MERGE of main 1fe21cdc (dd15c5d27). ONE conflict, src/ui/kit-register.ts, `addressesOf` and the `stays` of `heldIn`: main's window family (`inWindow(row, family)`) and the rims' `filesOf(row)`, both kept.
+4. THE TURN'S BARE MOMENT (the lead's yes of 8:01 AM MT, a row of its own, red first: 9dce46b51 red, 2 failed 34 passed; 65dd22a44 the cure). src/ui/paint.ts `hold`: the menus told at the menus, or first (a window that turned to another family), lets the pictures of the family left go AFTER the new family's have come, as a ride left already does. tests/ui/paint-window.test.ts: two clauses with a loader that answers when the test lets it (the old cut is given until the new has come; it goes when the new has come). G2 told at 10:01 AM MT (paint.ts was in its pen for O1280).
+
+MEASURED on 65dd22a44, the pack `npm run kit` makes on it in the tree (215 files, 25,976,151 B; not committed by me: the pack is the kit builder's to commit):
+- the whole `npm test`, ALONE (nothing beside it on my machine), niced: 1,290 files: 1,287 passed, 3 failed; 21,231 tests: 21,116 passed, 3 failed, 90 skipped, 6 expected fail, 16 todo; Sat Dec  5 10:02:26 to 11:06:01 MST (vitest 3,805.92 s). The three reds are the ledger's, below; nothing else red, no time-limit red. The disk's two minutes at 0 bytes (10:08 to 10:10 AM, the lead's mail of 10:14) left no ENOSPC line in the log.
+- tsc 0; build 0 (3,690 files, 120,506,215 B).
+- before the run: tests/ui paint-window, paint-hold, paint-over, paint-late, paint-title, paint-warm, paint-hold-ride 7 files 141 passed.
+
+THE LEDGER'S REDS, THREE, NOT TWO (not mine: pipeline/PICTURE-MEMORY.tsv, the committed ledger, is not made again against the pack `npm run kit` makes on this sha):
+- tests/doorways/picture-memory.test.ts, M12.8 "the ledger file is current";
+- tests/doorways/picture-forecast.test.ts, "the ledger holds the forecast of every land that has a pack";
+- tests/doorways/one-window.test.ts, THE TREE (came with T47's main; l.213: `expected 274 to be 281`, the rows of the ledger's file against the pack's).
+ON THE LANDED MAIN THEY DO NOT STAND: MEASURED at 11:06 AM MT on 1fe21cdc checked out whole, where `npm run kit` leaves the tree as committed (git status empty): the three files, 33 passed (at 10:01 AM MT the two files of then, 24 passed). They come with the kit's new pack (KIT 34 to 37 and the rims' dropped masks), and go when the ledger is made again on the kit's child (`node src/app/doorways/picture-memory.mjs`, the test's own word); the ledger and the pack are not mine to commit.
+
+STATED (probes of mine, no test holds the px): on the dropping child's pack 44 of 44 bar stills were px for px the swap's stills (9:20 AM MT, before the merge; not taken again on this sha).
+
+NOT DONE: no still on this sha; the live turn's stills (out/work/title-live-turn.mjs) not taken again after the cure; scroll.track showed no still difference (STATED); art, glow and wash fills on a rimmed track UNKNOWN; the look and the time on a real card UNKNOWN (SwiftShader only).
+
 ## THE TITLE'S PAINTING SHOWN: ONE CHILD ON trial/t47 0d29d5a0 (G3 TITLE ART)
 
 The lead's order of Dec 5, 2026, 7:34 AM MT, said again at 7:40 AM. Written Sat Dec  5 07:59:53 MST 2026 (the machine's clock).

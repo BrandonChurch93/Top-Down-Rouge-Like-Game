@@ -54,6 +54,27 @@ export function taughtBodies(data: SimData, level: LevelData): WaveBody[] {
 }
 
 /**
+ * The role of a body of a level's land, by the roster (its Behaviour); null for a body that land's roster
+ * does not hold.
+ */
+export function roleOfBody(data: SimData, level: LevelData, id: DataId): string | null {
+  const land = data.tables.rosters.find((l) => l.code === level.landCode);
+  for (const group of Object.values(data.tables.catalogue)) {
+    const item = group.items[id];
+    if (!item || item['Land']?.raw !== level.landCode) continue;
+    return land?.bodies.find((b) => b.name === item['Shown name']?.raw)?.fields['Behaviour']?.raw ?? null;
+  }
+  return null;
+}
+
+/** The first body of a role in a level's land, in roster order, taught or not; null where the roster holds none. */
+export function landBodyOfRole(data: SimData, level: LevelData, role: string): DataId | null {
+  const land = data.tables.rosters.find((l) => l.code === level.landCode);
+  const body = land?.bodies.find((b) => b.fields['Behaviour']?.raw === role);
+  return body ? idOf(data, level.landCode, body.name) : null;
+}
+
+/**
  * The gold runner of a level, or null (kit/addenda/004, rule 4; ENEMIES-rosters.md): it is the land's Plunderer,
  * and it runs from the level on which the roster first meets it. A land whose roster holds none has none.
  */
