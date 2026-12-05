@@ -87,7 +87,7 @@ def cue_of(name, im):
     if not entry or entry.get(CUE_SWITCH) is not True:
         return None
     if not _cue:
-        spec = importlib.util.spec_from_file_location('look_sheet', os.path.join(HERE, 'look-sheet.py'))
+        spec = importlib.util.spec_from_file_location('look_sheet', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'look-sheet.py'))   # this file's own folder: HERE is another part's where that part's make.py runs this file
         ls = importlib.util.module_from_spec(spec); spec.loader.exec_module(ls)
         _cue['tool'] = ls.danger_tool()
         _cue['boxes'] = json.load(open(os.path.join(HERE, entry['boxes'])))['keys']

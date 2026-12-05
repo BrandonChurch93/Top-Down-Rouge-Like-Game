@@ -14,7 +14,8 @@ approved figure by code, no picture drawn again for this fault alone`):
   1. a key named in keys.json, quarrel.putBack (its quarrel's head was cut off by the sheet's edge): the stub of
      the head is cleared from where its crimson begins, and the approved figure's head (its crimson, its dark
      edge) is laid there, the column where the approved head's barbs begin on the column where the stub's begin,
-     the quarrel's line on the quarrel's line;
+     the quarrel's line on the quarrel's line; where the key holds no stub at all (the edge cut the quarrel
+     off before its head) the head is laid where the key's paint ends, on the middle row of its last columns;
   2. a key that carries the danger colour OUTSIDE the box over the tool's line: those pixels are moved out of the
      window by the tool's own `recolour` (its clause b: lightness kept), the box left alone.
 It stops with 1 where a key fails the test after that. keys/quarrel.json holds every measure, before and after.
@@ -52,7 +53,7 @@ def main():
     tool = LS.danger_tool()
     spec_ = json.load(open(os.path.join(HERE, 'keys.json')))
     q = spec_['quarrel']
-    approved = LS.trim(Image.open(os.path.join(HERE, 'passed-in', 'EN1-4-cut.png')).convert('RGBA'))
+    approved = LS.trim(Image.open(os.path.join(HERE, 'passed-in', spec_['reference']['key'] + '-cut.png')).convert('RGBA'))   # the approved figure keys.json names: EN1-4 here, EN7-4 in the tougher form's folder (its make.py runs this file)
     base = LS.danger_of(tool, approved, True)
     am, ax, ay = crimson(tool, approved)
     ys, xs = np.where(am)
@@ -66,14 +67,24 @@ def main():
         before = LS.danger_of(tool, im, on)
         did = []
         if name in q['putBack']:
-            m, x0, y0 = crimson(tool, im)
-            ys, xs = np.where(m)
+            stub = crimson(tool, im)
             px = np.array(im)
-            top = min(int(ys.min()) - EDGE, y0 - head_line)
-            px[max(0, top):max(int(ys.max()) + 1 + EDGE, y0 - head_line + head.height), x0 - EDGE:] = 0     # the stub and its dark edge
+            if stub is None:
+                # no stub: the take cut the quarrel off before its head. The head begins where the key's paint ends,
+                # on the middle row of its last columns (the shaft's end); nothing is cleared. No key of the regular
+                # comes here (each of its three has a stub); the tougher form's arrival-3 does.
+                ys, xs = np.where(px[..., 3] > 127)
+                x0 = int(xs.max()) + 1
+                y0 = int(round(ys[xs > x0 - 1 - BASE].mean()))
+                did.append('the head put back from the approved figure at the shaft\'s end (no stub of it on the key)')
+            else:
+                m, x0, y0 = stub
+                ys, xs = np.where(m)
+                top = min(int(ys.min()) - EDGE, y0 - head_line)
+                px[max(0, top):max(int(ys.max()) + 1 + EDGE, y0 - head_line + head.height), x0 - EDGE:] = 0     # the stub and its dark edge
+                did.append('the head put back from the approved figure')
             im = Image.fromarray(px, 'RGBA')
             im.alpha_composite(head, (x0 - EDGE, y0 - head_line))
-            did.append('the head put back from the approved figure')
         mid = LS.danger_of(tool, im, on)
         if mid['share'] > tool.MAX_PCT:
             a = tool.recolour(np.asarray(im).astype(float), [mid['box']] if mid['box'] else [])

@@ -1,0 +1,20 @@
+{
+ "title": "Dusk Knight: the Brigand Crossbowman, the tougher form beside the plain form at the game's size, on the palest and the darkest place of land 1's floor (the mapper's row O1431)",
+ "file": "Brigand Crossbowman tougher form beside the plain form on the palest and the darkest floor",
+ "says": "WHAT IT IS: the tougher form of level 6 and on (approved EN7-4), painted by the body's own recipe: every sheet of the plain form redrawn figure for figure by the tool, cut by the plain form's own script to the same keys at the same size. No larger body.",
+ "faults": "does not match the approved picture (the plan's first gate, measured key against the regular's key, is short on 9 of the 23 keys by 0.2 to 5.0 points: arrival-2, death-2, hit-1, recovery-1, recovery-2, strike-2, windup-1, windup-2, windup-3, where he crouches or kneels and the unchanged crossbow fills more of him; no key of his walk or his stand is short; the tougher keys are as dark and carry as much bone-white as the approved EN7-4, the regular's keys are darker than the approved EN1-4); flat or plastic material (in black the quiver, the belt and the gloves sink into the cloak: at the game's size he is one dark shape with a pale fringe); one thing reads as another (the pale bands at the knees and the boot cuffs can read as stripes of their own rather than as trim). OF THIS SHEET, not of the game: the first pair of the palest place stands on a low wall of the floor; the two places differ by 3.2 of 100 in lightness, land 1's floor being one mid tone on this still.",
+ "keys": [
+  "move-1",
+  "idle-1",
+  "hit-1",
+  "arrival-2",
+  "windup-2",
+  "strike-2",
+  "recovery-2",
+  "death-2"
+ ],
+ "floor": {
+  "still": "out/work/bodies-q4/fox/floor-wide",
+  "facts": "out/work/bodies-q4/banner/herald-wide.facts.json"
+ }
+}

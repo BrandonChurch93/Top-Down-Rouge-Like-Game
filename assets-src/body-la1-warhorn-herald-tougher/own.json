@@ -1,0 +1,25 @@
+{
+ "note": "What make.py reads. `approved`: the tougher form's approved figure, cut off its approved sheet by make-prompts.py (passed-in/). `sheets`: the regular's sheet, and the sheet of the tool here that redraws it figure for figure. `putBack`: the keys whose quarrel the regular's quarrel.py puts back from the approved figure (a PICK of the painter, key by key, on what the take cut off). `heightWithin`: a key's paint is as tall as the regular's key within this share (a PICK of the painter: the ruling says the same size and names no measure). `floor`: the land's approved floor picture, the plan's second gate. `shortOfThePairGate`: the keys make.py measured under the plan's first gate (gates.json holds each key's measure), written here by name so that the list cannot grow unseen: make.py still stops with 1 on them, and tests/world/rider/bodies-tougher.test.ts holds the list to gates.json. `readBy`: the sets a player reads him by, standing and walking, of which no key may be short (a PICK of the painter; the plan measures one figure of the form and names no pose).",
+ "approved": {
+  "key": "EN8-1",
+  "cut": "passed-in/EN8-1-cut.png",
+  "sheet": "references/approved/Dusk Knight - Approved - EN8 - Stronger tier of Borderland Keep regulars 6 to 10 - 1672x941.png"
+ },
+ "sheets": {
+  "t2_move.png": "t2_move.png",
+  "t1_idlehit.png": "t1_idlehit.png",
+  "t1_arrival.png": "t1_arrival.png",
+  "t1_windup.png": "t1_windup.png",
+  "t1_strike.png": "t1_strike.png",
+  "t1_recovery.png": "t1_recovery.png",
+  "t1_death.png": "t1_death.png"
+ },
+ "putBack": [],
+ "heightWithin": 0.05,
+ "floor": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+ "shortOfThePairGate": [],
+ "readBy": [
+  "move",
+  "idle"
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "window": "wide",
+ "pxPerL": 80.0,
+ "still": "herald-wide-s59-wide.png",
+ "step": 59,
+ "seed": 0,
+ "level": "LA1.4",
+ "patchPx": [
+  678,
+  256
+ ],
+ "factor": 0.13827,
+ "floorMeanL": 53.5,
+ "places": {
+  "palest": {
+   "at": [
+    176,
+    539
+   ],
+   "meanL": 55.3,
+   "figures": [
+    {
+     "key": "move-1",
+     "plainPx": 56,
+     "tougherPx": 56,
+     "pxThatDiffer": 1631
+    },
+    {
+     "key": "idle-1",
+     "plainPx": 56,
+     "tougherPx": 57,
+     "pxThatDiffer": 1543
+    },
+    {
+     "key": "hit-1",
+     "plainPx": 59,
+     "tougherPx": 60,
+     "pxThatDiffer": 1618
+    },
+    {
+     "key": "arrival-2",
+     "plainPx": 53,
+     "tougherPx": 54,
+     "pxThatDiffer": 1485
+    },
+    {
+     "key": "windup-2",
+     "plainPx": 40,
+     "tougherPx": 41,
+     "pxThatDiffer": 1285
+    },
+    {
+     "key": "strike-2",
+     "plainPx": 45,
+     "tougherPx": 46,
+     "pxThatDiffer": 1390
+    },
+    {
+     "key": "recovery-2",
+     "plainPx": 55,
+     "tougherPx": 56,
+     "pxThatDiffer": 1413
+    },
+    {
+     "key": "death-2",
+     "plainPx": 42,
+     "tougherPx": 41,
+     "pxThatDiffer": 1294
+    }
+   ]
+  },
+  "darkest": {
+   "at": [
+    908,
+    707
+   ],
+   "meanL": 52.1,
+   "figures": [
+    {
+     "key": "move-1",
+     "plainPx": 56,
+     "tougherPx": 56,
+     "pxThatDiffer": 1518
+    },
+    {
+     "key": "idle-1",
+     "plainPx": 56,
+     "tougherPx": 57,
+     "pxThatDiffer": 1537
+    },
+    {
+     "key": "hit-1",
+     "plainPx": 59,
+     "tougherPx": 60,
+     "pxThatDiffer": 1641
+    },
+    {
+     "key": "arrival-2",
+     "plainPx": 53,
+     "tougherPx": 54,
+     "pxThatDiffer": 1438
+    },
+    {
+     "key": "windup-2",
+     "plainPx": 40,
+     "tougherPx": 41,
+     "pxThatDiffer": 1286
+    },
+    {
+     "key": "strike-2",
+     "plainPx": 45,
+     "tougherPx": 46,
+     "pxThatDiffer": 1382
+    },
+    {
+     "key": "recovery-2",
+     "plainPx": 55,
+     "tougherPx": 56,
+     "pxThatDiffer": 1411
+    },
+    {
+     "key": "death-2",
+     "plainPx": 42,
+     "tougherPx": 41,
+     "pxThatDiffer": 1241
+    }
+   ]
+  }
+ },
+ "keys": [
+  "move-1",
+  "idle-1",
+  "hit-1",
+  "arrival-2",
+  "windup-2",
+  "strike-2",
+  "recovery-2",
+  "death-2"
+ ],
+ "file": "Dusk Knight - Brigand Crossbowman tougher form beside the plain form on the palest and the darkest floor - 2082x2640.jpg",
+ "bytes": 1550744
+}
