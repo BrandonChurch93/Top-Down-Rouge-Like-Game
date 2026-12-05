@@ -3,6 +3,35 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 44, THE LORD'S MARKER WHOLE IN THE HUD-SAFE RECTANGLE, ON A MADE SCENE. Tests alone. Branch agent/lords-marker-made, ONE commit on the screens' app builder's cure 11f202f2 (which holds T47's join 11bc7acd)
+
+Written 8:14 AM MT, Dec 5 (clock read). THE ORDER (the lead, Dec 5, 7:58 and 8:01 AM MT): "your MADE test of the lord at tick
+81196s place and at the corners, in your folder: YES ... as ONE commit whose parent is HIS sha, green on it".
+
+- THE RED THAT ASKED FOR IT (MEASURED, T47's join 11bc7acd, 7:40:56 to 7:53:51 AM MT, LORD_RIDE=all alone): 2 failed,
+  61 passed, 14 skipped, 773 s. The upright phone's whole ride: at ticks 81196, 81197, 81198 (fight, phase III)
+  the marker "boss edge marker, top" hung over the HUD-safe rectangle's right side by 1.22, 5.90 and 10.57 px
+  (window 1179 x 2556 px, marker 96 px square, the rectangle's right 1130.78 px; the marker's right 1132.00,
+  1136.68, 1141.35). The four rides all ended clear: wide 119746 steps, ipad 87119, phoneUpright 88251,
+  phoneSideways 81143 (on main 5c604899: 79369, 85209, 88636, 122833). Clause (1) and clause (3) stood.
+- THE CAUSE (READ and MEASURED by a dump of the upright ride alone, 190 s, the same three ticks): src/ui/edge-marker.ts
+  place() centred the marker's box on the pinned point along the border; pinOnBorder held the point in the
+  rectangle and nothing held the box. No commit between main 5c604899 and the join touched the file: latent on
+  main, shown by the moved ride. The writer, the screens' app builder, cured it in 11f202f2.
+- THE NEW FILE tests/sim/boss/lords/lord-marker-in-rectangle.test.ts: in each of the four windows the lord is
+  called as the game calls him and stepped to his lock; then his feet are laid by hand on a grid of 49 by 49
+  places across the rectangle and one picture box beyond each side, and the marker asked for as the page asks.
+  Held, a clause a test: the scene stands; R118 on the grid; the marker's outer side on its border; EVERY SIDE
+  of the marker in the rectangle; and on the upright phone THE PLACE OF TICK 81196 as the dump wrote it
+  (RECORDED, typed once).
+- RED FIRST (MEASURED, the file on the join 11bc7acd): 5 failed, 12 passed; over the rectangle at 92 of 511
+  marker places (wide, by 28 px), 100 of 466 (ipad, 40 px), 146 of 597 (phoneUpright, 48 px), 112 of 556
+  (phoneSideways, 48 px); the recorded place "right by 1.22 px", the ride's own figure.
+- GREEN ON THE CURE (MEASURED, the file on 11f202f2): 17 passed, 0 failed, 2.7 s; over the rectangle at 0 places in
+  all four windows; tsc --noEmit exit 0.
+- NOT RUN on this commit when written: LORD_RIDE=all (ridden next, on 11f202f2 itself), the lords' folder whole,
+  the whole npm test, the build.
+
 ## LORD 43, LORD 42 WITH THE LANDED MAIN (T46) BY A MERGE. No file of mine moved. Branch agent/lords-ride
 
 Written 6:22 AM MT, Dec 5 (clock read). THE ORDER (the lead, Dec 5, 6:08 AM MT): "EVERY BUILDER merges this main into its
