@@ -76,6 +76,71 @@ signature's own key (SIGNS B's Lost in the Dust key 3); it says the moment for t
 types the cue at one place of the folder. `Role.entry?(state, ctx, fight, body)` (`role.ts`): a tick of the
 entry, optional, called by the frame (the boss builder's one line) on every tick of the entry.
 
+## THE ROLLING KEG'S TWO FACTS; inLiveMark skips a harmless hazard; the checkpoint reading; the replay on T47's head (Dec 5, 2026, 9:36 AM MT)
+
+Branch agent/boss-2, children of 2162ff7a (the hand-in taken for T47). NOT YET joined to the landed main of
+T47 and NOT YET whole-run: this section is rewritten in the hand-in's commit with what was then run.
+
+**A CORRECTION of the section below.** The quick list on 7425e608 was still running when that section was
+written. It ended green at 7:01:25 AM MT: MEASURED 318 files, 6,470 passed, 0 failed, 11 skipped, 12 todo of
+6,493.
+
+**THE REPLAY ON T47's HEAD (the lead's ask of 8:36 and 8:47 AM MT).** MEASURED: `nice -n 15 npm run replay`
+on e540cad43e974fe3707873db992d507f640df081 (tree 95ec2ed75f66872c2250c07b6f375c576c431ebf), alone,
+8:48:03 to 9:26:52 AM MT: PASS 9 of 9, exit 0.
+
+**THE CHECKPOINT READING (asked before the build, the lead's word of 8:49 AM MT). By reading, STATED.**
+- A checkpoint DOES read fight.own. `hashState` (src/sim/contract/hash.ts l.158 to l.167) walks every key of
+  the state but the ones left out; src/sim/contract/README.md l.137: "covers the whole state but `log`".
+  `state.boss` is the fight (src/sim/contract/types.ts l.1671, `boss: BossFight | null`), and `own` is in it.
+  Checkpoints are made by `ctx.checkpoint`: src/sim/loop/sim.ts l.397 ('livePlay', by the clock) and l.128,
+  l.213 to l.325 (end, pause, background, before a chest or a hand); src/sim/boss/index.ts l.3691
+  ('bossWarning'), l.3311 and l.3331 ('bossDeath'), l.3186 ('runnerExit').
+- So: with `heading`, `fx`, `fy` in the bag from the fight's first tick, EVERY checkpoint taken inside a
+  Bombardier's fight hashes otherwise than one recorded before this rev, whether a keg rolls or not.
+- The recorded rides of the repo (`git ls-tree -r origin/main`, replays/ and judged/): replays/
+  la1-1-all-seed-0, la1-1-none-seed-0, la1-1-none-seed-3; judged/ la1-1-none-seed-20261202 (ipad,
+  phone-sideways, phone-upright, wide), la1-1-none-seed-20261203-phone-upright, la1-1-none-seed-20261205-wide.
+  All nine are LA1.1: its fights are a Giant and the Breaker (ENEMIES-bosses.md l.910 to l.921 and
+  src/data/levels.json; the Bombardier's first is L3). NONE meets a Fuse Roll or a Bombardier.
+- The riders' table (bots/out/levels.md, bots/out/LA1.1.md): `rg -ci hash` on both is 0. It holds ends,
+  ticks and counts and no state hash; no rule reads the three fields, so no count of it moves.
+- No test types a state hash of a Bombardier's ride (`rg` for a quoted hex of 16 or more in tests/: none in
+  tests/sim). One test holds the whole KIT's roll by toEqual (tests/sim/boss/bombardier.test.ts l.192,
+  `k.roll`, the kit and not the bag): it does not move. MEASURED: tests/sim/boss/bombardier*, 13 files, 297
+  passed, 0 failed.
+- UNKNOWN until the whole run: a test outside tests/sim/boss that holds a Bombardier's state whole.
+
+**THE ROLLING KEG'S TWO FACTS (the lead's ruling of 8:49 AM MT on the scene builder's ask).**
+- src/sim/boss/bombardier.ts, the bag `fight.own.bombardier.roll` gains `heading`, `fx`, `fy` (its words at
+  l.363 to l.376). `heading`: the lane's way, an angle, written ONCE at the lock (`startRoll`); it is the
+  lane's and not `aim`, the body's facing, where a signature throws from another place. `fx`, `fy`: the point
+  of the keg's FRONT edge (ENEMIES-bosses.md l.155): the lane's start while the keg waits, then written on
+  each live tick in `clocks` from the same sum that places the band that hurts; the lane's end on the last
+  live tick. Once the keg is spent or cleared (`id` -1) the three stand as last written.
+- No rule reads them, no rule moved, no number typed. ONE PICK (l.155): the point is the front, the painter
+  sets his picture's middle back by his own drawn radius.
+- RED FIRST: 09f587dc, tests/sim/boss/bombardier-roll-place.test.ts, MEASURED 7 failed of 7. MEND: 6fde56c8,
+  MEASURED 7 passed of 7. The seven: the lock and the tell; each live tick against the front rim of the
+  hazard that hurts; a lane the ring wall cuts short; a signature's throwing place; a waiting keg cleared by a
+  stagger; a rolling keg that rolls on through a stagger (l.160); a keg a Rise again spends (LR34).
+- NOT a case: a keg stopped by a prop. A prop stops no keg (bombardier.ts l.31 to l.32; LR71, role.ts
+  toFirstWall): the lane ends at the first wall and at no prop. A stun clears only a waiting keg.
+- TOLD: the scene builder, the three names, 9:34 AM MT, at 6fde56c8.
+
+**inLiveMark SKIPS A HAZARD WHOSE EFFECT IS none (the lead's ruling of 9:09 AM MT; LA8-dawnreach-terrace.md
+l.173; src/sim/contract/types.ts l.1002 to l.1003).**
+- WHAT I CHANGED IN A FILE THAT WAS SIGNS B's (taken for this one child on the lead's word of 9:29 AM MT;
+  his YES of 9:31 AM MT; he takes the file back as it now stands): src/sim/boss/warlord-la8.ts, the function
+  `inLiveMark`, now at l.225 to l.235: its one line of rule gains `h.effect !== 'none'` (l.234) and its comment says
+  why. Nothing else of that file moved. A slow patch and a solid's ground go on holding the side.
+- RED FIRST: a67d0041, tests/sim/boss/warlord-la8-live-mark.test.ts (mine, new), MEASURED 2
+  failed and 6 passed of 8: the harmless ring held the side at a call and at a chime. MEND: cfbca15d,
+  MEASURED tests/sim/boss/warlord-la8*: 3 files, 138 passed, 0 failed.
+- It rides T48 only together with ELITES 34 (5da759ce) and the enemies' clearAt (fbc8af8b): neither is in
+  this branch; alone it changes no fight of today (no maker lays a live hazard of effect none in that fight
+  before ELITES 34: STATED by the lead's and the boss builder's reading, UNKNOWN by a run of mine).
+
 ## THE HART'S WALL IS A SOLID; O1407's stale words; the fallen block's two facts; main 5c604899 joined, for T47 (Dec 5, 2026, 6:53 AM MT)
 
 Shas, oldest first, all on `agent/boss-2` over 68eb324e (TAKEN for T47 at 4:14 AM MT):
