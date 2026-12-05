@@ -1,5 +1,56 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 9:55 PM MT, Dec 4: HAND-IN, O860: A WEAPON OF THE KNIGHT'S REACHES THE HOT SLAB IN THE GAME AS PLAYED (a test alone; the slab's code already stands on main)
+
+HAND-IN: agent/signs-b 8a92da38cd80c7f07b7fc180779a214b7dd6ead7 (the measured sha; this report is the commit after it and moves no other file). It holds main e72159e37b65f10ae78241cfa8d759b338da1fe3 by the merge 289d579a. Over 289d579a (TAKEN for T44): ONE new file, tests/sim/boss/skylord-la6-ride.test.ts. No file of src moved. src/data/MANIFEST.json NOT moved.
+
+### What O860 asked, and what stood
+
+- The mapper's row: "the hot slab reads the role's landed target; not built in a line I read". MEASURED: it IS built and is on main since b2451e1960ee0bfa6021aa253f094c497a8a4165 (mine, about 12:17 AM MT Dec 4; an ancestor of e72159e3): src/sim/boss/skylord-la6.ts l.119 to l.139, `landed` answers `{ target: { radiusL: block.r } }`; the role lays the part (BLOCK_PART, src/sim/boss/skylord.ts l.1140, J2's). The data names all six numbers (`ember_wyrm.slab_break_hits`, `slab_shard_width_L`, `slab_shard_length_L`, `shard_tell_s`, `slab_vent_range_L`, `slab_vent_open_s`). The fixture tests stand in tests/sim/boss/skylord-la6.test.ts l.358 to l.420.
+- What stood NOT RUN: a weapon of the knight reaching the slab in a game that is played (the fixture tells its hits by the test's own hand). That is what this rev measures.
+- NO RED REV EXISTS FOR IT, said plainly: the new test was green at its first whole form (16 of 16, 9:46:50 PM MT); no fault of the game was found, so there was nothing to mend. Its red is the six controls below.
+
+### The test: tests/sim/boss/skylord-la6-ride.test.ts (16 tests; time limit named, REAL_RIDE_MS 240,000)
+
+The real loop with every real module (createSim, buildModules); the level is the data's first whose fight is the Skylord's in land 6, in each form (fightOf); seeds BED_SEEDS. The rider `AtTheSlab` does what the card's "Can do" says (game-plan/boss-cards/LA6-ashen-citadel.md l.107, l.108): he rides in along the slab's diagonal to a corner and his weapons strike as the game has them strike. Per form and seed, four tests:
+- a weapon reaches the slab: at least three slabs broken, each at exactly `ember_wyrm.slab_break_hits` hits and at none before; the cue of the break (B590) once on that tick; its target gone; the block off the floor; no stray cue; a lying slab never holds the count.
+- the smoke: where the cue of the updraft (B261) is said, the slab broke on that tick, the Wyrm within `ember_wyrm.slab_vent_range_L`, open for `ember_wyrm.slab_vent_open_s`; no stray cue.
+- "Step cleanly between the four cardinal Slab Shard Bolt lines, then rush up": he stands on a corner and no Slab Shard hits him there.
+- the other rider (the bed's own, who seeks no slab) breaks fewer in as many ticks.
+No number of the game is typed: every count and length is read by its name.
+
+### Measured (tree = 8a92da38, alone on this machine, nothing beside)
+
+- tsc --noEmit: exit 0 (9:49:21 PM MT start).
+- Focused run (tests/sim/boss whole, tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts): 223 of 223 files passed; 4,143 tests passed, 10 skipped, 10 todo, 0 failed; 298.31 s; exit 0 (9:49:34 to 9:54:37 PM MT).
+- NO WHOLE RUN: no file of src moved since the whole run my last src rev stands on. NOT RUN: npm run build (nothing the site carries moved).
+- The six controls (each a one-line change of src/sim/boss/skylord-la6.ts, the file restored after; 9:47:02 to 9:49:01 PM MT), MEASURED:
+  S1 `landed` answers no target: 16 of 16 red.
+  S2 one hit more is needed: 7 red.
+  S3 the break is not said: 4 red.
+  S5 the smoke opens for another named time: 4 red.
+  S6 one hit fewer breaks it: 4 red.
+  S4 the smoke reaches at any range: 16 of 16 GREEN, so THIS TEST DOES NOT HOLD THE RANGE: in these four rides every slab broken under a hovering Wyrm lay within the range. The range is held by the fixture (skylord-la6.test.ts l.259 to l.271, one step beyond the range gives no smoke). The ride's line that reads the range stays as a statement, not as a guard.
+- A long measure, once, by a hook since removed (4 rides of 36,000 ticks; src as main e72159e3): 141 slabs lay as targets, 140 broke, 0 broke at another count than the named one; 25 smokes; Slab Shard hits on the knight 4 in 144,000 ticks, each on his way across a line as it fired, 0 on a corner (4,621 ticks stood on a corner). Status ticks (bleed, mutation steel) reach the target between swings and are counted as no hit (BUILD-57 point 4): three swings of the greatsword break it.
+- Disk: 2.5 GB free of 25 GB (below the 3 GB asked after a new tree: no new tree was made).
+
+### NOT measured
+
+- Any weapon but the start's greatsword and what a first ride holds; a human's hands on the stick; a film.
+- DV46 moves the data set in T44: the rides' counts may move with it. The asserts read names, not counts, and the two that count ("at least three", "fewer than the seeker") have room; NOT run on DV46's data.
+
+### Not mine: one line for its owner
+
+The sound's two owed lines `B261 bossBeat enemy_la6_ember_wyrm|B261` and `...|B590` (tests/sound/owed.json; rows O821, O223) want an acted ride in tests/sound/acts.ts: owner S1 (/root/core_math_builder). The slab has a body now and what such a ride needs is exported: `hotSlabOwn`, `HOT_SLAB_KEY`, `SLAB_SHARD` (skylord-la6.ts); `BLOCK_PART`, `skylordOwn` (skylord.ts); `partName` (role.ts). I add and move no sender, so SOUND_OWED_WRITE was not run.
+
+### favicon.ico: shipped, unnamed, and NOT at a root (the lead's ruling (3) of 9:45 PM MT, with one correction)
+
+`favicon.ico` stays shipped and stays unnamed, by the lead's ruling: the plan lists it (game-plan/SCREENS-menus.md l.441, a proposal of the plan) and the page's three icon lines name the PNGs. This is no fault. ONE CORRECTION to the sentence as ruled, MEASURED on the built site: the file stands at `assets/ui/icon/favicon.ico` and nowhere else (`find dist -name 'favicon*'`: favicon-16.png, favicon-32.png, favicon.ico, all three in dist/assets/ui/icon/); there is NONE at the site's root. A browser that asks a host's root for `/favicon.ico` would therefore NOT find it, where the game stands at a root or not. It asks so only of a page that names no icon (STATED, the browsers' rule; not measured), and this page names two. PICK: nothing built; a copy at public/favicon.ico is one file if the lead wants the root answered.
+
+### Tip b08b3115 (the report of O882)
+
+It moves the report alone and need not be listed by itself: it rides under this hand-in.
+
 ## 9:32 PM MT, Dec 4: HAND-IN, order O882: THE APP'S ICON IS ON ITS ROAD (the page names the kit's pictures; a web manifest of icons alone)
 
 HAND-IN: agent/signs-b 289d579ad1ef684d3f2f30ac24add476a02cd601 (the measured sha; this report is the commit after it and moves no other file). It holds main e72159e37b65f10ae78241cfa8d759b338da1fe3 (the landed t43) by a merge. Over that main, 3 paths and this report: index.html, public/manifest.webmanifest (new), tests/page/icon.test.ts (new). src/data/MANIFEST.json NOT moved. No picture of the kit repainted or moved: the eight files of public/assets/ui/icon/ are byte for byte the kit's (the test holds each against assets-src/ui-kit/icon/icon.json by sha256).
