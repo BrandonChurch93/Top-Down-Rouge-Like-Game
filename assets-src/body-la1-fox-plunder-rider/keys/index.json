@@ -5,50 +5,18 @@
   "footX": 600,
   "footY": 900
  },
+ "riderSheetsUnevenByTheChestFit": {
+  "t1_rider.png": 0.1042,
+  "t1_caltrop.png": 0.0652,
+  "t1_knife.png": 0.0625,
+  "t1_recover.png": 0.0204,
+  "t1_oneknife.png": 0.0208,
+  "t1_ride.png": 0.0196
+ },
  "keys": {
-  "rider-ride-1": {
-   "coins": 2,
-   "dustTakenOut": 0,
-   "sheet": "original/t1_rider.png",
-   "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
-   "sheetBox": [
-    15,
-    151,
-    410,
-    556
-   ],
-   "factor": 0.85,
-   "box": [
-    398,
-    369,
-    336,
-    344
-   ],
-   "layer": "over"
-  },
-  "rider-ride-2": {
-   "coins": 2,
-   "dustTakenOut": 0,
-   "sheet": "original/t1_rider.png",
-   "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
-   "sheetBox": [
-    456,
-    151,
-    851,
-    567
-   ],
-   "factor": 0.85,
-   "box": [
-    390,
-    376,
-    336,
-    354
-   ],
-   "layer": "over"
-  },
   "rider-rest-1": {
-   "coins": 2,
    "dustTakenOut": 0,
+   "loose": 2,
    "sheet": "original/t1_rider.png",
    "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
    "sheetBox": [
@@ -67,8 +35,8 @@
    "layer": "over"
   },
   "rider-rest-2": {
-   "coins": 2,
    "dustTakenOut": 0,
+   "loose": 2,
    "sheet": "original/t1_rider.png",
    "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
    "sheetBox": [
@@ -86,23 +54,323 @@
    ],
    "layer": "over"
   },
-  "rider-knife-tell-3": {
-   "coins": 2,
+  "rider-caltrop-tell-1": {
    "dustTakenOut": 0,
-   "sheet": "original/t1_rider.png",
-   "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
+   "loose": 1,
+   "sheet": "original/t1_caltrop.png",
+   "sheetSha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472",
    "sheetBox": [
-    1728,
-    132,
-    2150,
-    575
+    10,
+    149,
+    416,
+    594
    ],
-   "factor": 0.85,
+   "factor": 0.782,
    "box": [
-    401,
-    353,
-    359,
-    377
+    402,
+    376,
+    317,
+    348
+   ],
+   "layer": "over"
+  },
+  "rider-caltrop-tell-2": {
+   "dustTakenOut": 0,
+   "loose": 0,
+   "sheet": "original/t1_caltrop.png",
+   "sheetSha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472",
+   "sheetBox": [
+    457,
+    150,
+    850,
+    596
+   ],
+   "factor": 0.782,
+   "box": [
+    399,
+    377,
+    307,
+    349
+   ],
+   "layer": "over"
+  },
+  "rider-caltrop-tell-3": {
+   "dustTakenOut": 0,
+   "loose": 1,
+   "sheet": "original/t1_caltrop.png",
+   "sheetSha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472",
+   "sheetBox": [
+    894,
+    151,
+    1272,
+    596
+   ],
+   "factor": 0.782,
+   "box": [
+    397,
+    377,
+    296,
+    348
+   ],
+   "layer": "over"
+  },
+  "rider-caltrop-strike-1": {
+   "dustTakenOut": 0,
+   "loose": 4,
+   "sheet": "original/t1_caltrop.png",
+   "sheetSha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472",
+   "sheetBox": [
+    1311,
+    152,
+    1724,
+    595
+   ],
+   "factor": 0.782,
+   "box": [
+    398,
+    377,
+    323,
+    346
+   ],
+   "layer": "over"
+  },
+  "rider-caltrop-recovery-1": {
+   "dustTakenOut": 0,
+   "loose": 1,
+   "sheet": "original/t1_caltrop.png",
+   "sheetSha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472",
+   "sheetBox": [
+    1766,
+    150,
+    2132,
+    596
+   ],
+   "factor": 0.782,
+   "box": [
+    405,
+    378,
+    286,
+    349
+   ],
+   "layer": "over"
+  },
+  "rider-knife-tell-1": {
+   "dustTakenOut": 0,
+   "loose": 2,
+   "sheet": "original/t1_knife.png",
+   "sheetSha256": "f2072622155fe37ffaffe5509766ba66c9e6be1af08f77ac28276a3f55a1d017",
+   "sheetBox": [
+    16,
+    145,
+    394,
+    583
+   ],
+   "factor": 0.816,
+   "box": [
+    402,
+    373,
+    308,
+    357
+   ],
+   "layer": "over"
+  },
+  "rider-knife-strike-1": {
+   "dustTakenOut": 0,
+   "loose": 2,
+   "sheet": "original/t1_knife.png",
+   "sheetSha256": "f2072622155fe37ffaffe5509766ba66c9e6be1af08f77ac28276a3f55a1d017",
+   "sheetBox": [
+    1335,
+    147,
+    1714,
+    589
+   ],
+   "factor": 0.816,
+   "box": [
+    397,
+    375,
+    309,
+    361
+   ],
+   "layer": "over"
+  },
+  "rider-knife-recovery-1": {
+   "dustTakenOut": 0,
+   "loose": 2,
+   "sheet": "original/t1_knife.png",
+   "sheetSha256": "f2072622155fe37ffaffe5509766ba66c9e6be1af08f77ac28276a3f55a1d017",
+   "sheetBox": [
+    1780,
+    144,
+    2143,
+    580
+   ],
+   "factor": 0.816,
+   "box": [
+    398,
+    375,
+    296,
+    356
+   ],
+   "layer": "over"
+  },
+  "rider-caltrop-recovery-2": {
+   "dustTakenOut": 0,
+   "loose": 1,
+   "sheet": "original/t1_recover.png",
+   "sheetSha256": "441bada2604efc6a6e3af0816e51e80dbe0da96dc820ee1bee7b0171ffe56d10",
+   "sheetBox": [
+    13,
+    168,
+    390,
+    585
+   ],
+   "factor": 0.833,
+   "box": [
+    396,
+    373,
+    314,
+    347
+   ],
+   "layer": "over"
+  },
+  "rider-caltrop-recovery-3": {
+   "dustTakenOut": 2,
+   "loose": 2,
+   "sheet": "original/t1_recover.png",
+   "sheetSha256": "441bada2604efc6a6e3af0816e51e80dbe0da96dc820ee1bee7b0171ffe56d10",
+   "sheetBox": [
+    446,
+    162,
+    878,
+    587
+   ],
+   "factor": 0.833,
+   "box": [
+    384,
+    380,
+    360,
+    354
+   ],
+   "layer": "over"
+  },
+  "rider-knife-recovery-2": {
+   "dustTakenOut": 1,
+   "loose": 2,
+   "sheet": "original/t1_recover.png",
+   "sheetSha256": "441bada2604efc6a6e3af0816e51e80dbe0da96dc820ee1bee7b0171ffe56d10",
+   "sheetBox": [
+    888,
+    168,
+    1263,
+    590
+   ],
+   "factor": 0.833,
+   "box": [
+    390,
+    374,
+    312,
+    352
+   ],
+   "layer": "over"
+  },
+  "rider-knife-recovery-3": {
+   "dustTakenOut": 1,
+   "loose": 1,
+   "sheet": "original/t1_recover.png",
+   "sheetSha256": "441bada2604efc6a6e3af0816e51e80dbe0da96dc820ee1bee7b0171ffe56d10",
+   "sheetBox": [
+    1303,
+    168,
+    1691,
+    588
+   ],
+   "factor": 0.833,
+   "box": [
+    392,
+    377,
+    323,
+    350
+   ],
+   "layer": "over"
+  },
+  "rider-knife-tell-2": {
+   "dustTakenOut": 0,
+   "loose": 1,
+   "sheet": "original/t1_oneknife.png",
+   "sheetSha256": "2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372",
+   "sheetBox": [
+    461,
+    135,
+    848,
+    589
+   ],
+   "factor": 0.816,
+   "box": [
+    394,
+    374,
+    316,
+    370
+   ],
+   "layer": "over"
+  },
+  "rider-knife-tell-3": {
+   "dustTakenOut": 0,
+   "loose": 1,
+   "sheet": "original/t1_oneknife.png",
+   "sheetSha256": "2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372",
+   "sheetBox": [
+    909,
+    21,
+    1312,
+    588
+   ],
+   "factor": 0.816,
+   "box": [
+    398,
+    276,
+    329,
+    463
+   ],
+   "layer": "over"
+  },
+  "rider-ride-1": {
+   "dustTakenOut": 0,
+   "loose": 1,
+   "sheet": "original/t1_ride.png",
+   "sheetSha256": "e1ee09187db95de493d2bc45b8a7178bee39762bb7aaa102d0271b9597ad3ad0",
+   "sheetBox": [
+    895,
+    145,
+    1265,
+    572
+   ],
+   "factor": 0.867,
+   "box": [
+    392,
+    375,
+    321,
+    370
+   ],
+   "layer": "over"
+  },
+  "rider-ride-2": {
+   "dustTakenOut": 0,
+   "loose": 1,
+   "sheet": "original/t1_ride.png",
+   "sheetSha256": "e1ee09187db95de493d2bc45b8a7178bee39762bb7aaa102d0271b9597ad3ad0",
+   "sheetBox": [
+    1315,
+    145,
+    1696,
+    571
+   ],
+   "factor": 0.867,
+   "box": [
+    395,
+    376,
+    330,
+    369
    ],
    "layer": "over"
   },
@@ -265,6 +533,88 @@
    ],
    "layer": "under",
    "overLine": 0
+  }
+ },
+ "beside": {
+  "beside-ride-low": {
+   "dustTakenOut": 0,
+   "loose": 2,
+   "sheet": "original/t1_rider.png",
+   "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
+   "sheetBox": [
+    15,
+    151,
+    410,
+    556
+   ],
+   "factor": 0.85,
+   "box": [
+    398,
+    369,
+    336,
+    344
+   ],
+   "layer": "over"
+  },
+  "beside-ride-high": {
+   "dustTakenOut": 0,
+   "loose": 2,
+   "sheet": "original/t1_rider.png",
+   "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
+   "sheetBox": [
+    456,
+    151,
+    851,
+    567
+   ],
+   "factor": 0.85,
+   "box": [
+    390,
+    376,
+    336,
+    354
+   ],
+   "layer": "over"
+  },
+  "beside-knife-tell-2": {
+   "dustTakenOut": 0,
+   "loose": 1,
+   "sheet": "original/t1_knife.png",
+   "sheetSha256": "f2072622155fe37ffaffe5509766ba66c9e6be1af08f77ac28276a3f55a1d017",
+   "sheetBox": [
+    459,
+    144,
+    836,
+    583
+   ],
+   "factor": 0.816,
+   "box": [
+    395,
+    377,
+    308,
+    358
+   ],
+   "layer": "over"
+  },
+  "beside-knife-tell-3": {
+   "dustTakenOut": 0,
+   "loose": 2,
+   "sheet": "original/t1_knife.png",
+   "sheetSha256": "f2072622155fe37ffaffe5509766ba66c9e6be1af08f77ac28276a3f55a1d017",
+   "sheetBox": [
+    902,
+    62,
+    1273,
+    584
+   ],
+   "factor": 0.816,
+   "box": [
+    398,
+    307,
+    303,
+    426
+   ],
+   "layer": "over"
   }
  }
 }

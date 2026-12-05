@@ -189,6 +189,101 @@ The legs are as thick, as shaggy and as long as the legs of image 1, with the sa
 
 Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Wide clear empty space between the figures; nothing is cut off by the picture's edge.""" + "\n\n" + NOTHING + "\n\n" + COLOUR)
 
+# THE RIDER'S LAYER FOR THE TWO TELLS HE MAKES AT THE RUN (the lead's ruling of Dec 5, 2026, 4:27 AM MT: the held tells
+# of Caltrop Spill and Knife Flick are rider-layer keys; of 4:54 AM: the knives `bright steel with the dark edge and
+# room between them`). Each is an EDIT of the kept rider sheet, passed in alone (original/t1_rider.png), so that the
+# fox, the chest and the size hold. The card: game-plan/boss-cards/LA1-borderland-keep.md l.169, l.170.
+RIDER_HEAD = ("""Image 1 is a sprite sheet of five figures in one row on a transparent background: one same red fox in a teal hooded cloak and gold-trimmed armour, sitting astride with no mount under it, and directly behind it its open iron-bound wooden treasure chest heaped with gold coins, two crowns, a goblet and gems; the fox's bushy orange tail with its white tip streams out to the left under the chest, and two small gold coins hang in the air behind the chest.
+
+Redraw this same sheet with exactly five figures in one row, each where a figure of image 1 stands and exactly as large. In every figure these stay exactly as image 1 paints them: the fox's head, white muzzle, ears and hood, the teal cloak with its gold flecks, the golden shoulder plate and armour, the brown gloves, the bent near leg with the knee forward and the boot hanging down, the chest with its same heap, the tail, the two coins behind the chest, the dark outline, the colours and the brushwork. The bottoms of the five chests stay on one horizontal line. There is no boar, no saddle and no rein anywhere; under the fox's seat and the chest's bottom there is nothing but the fox's hanging boot""")
+RIDER_TAIL = ("""Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Wide clear empty space between the figures and a wide empty margin at the left and right edges: nothing is cut off by the picture's edge, and no figure touches another.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no motion lines, no speed streaks, no glow, no sparkle stars, no blood, no text, no letters, no numbers, no labels, no frames, no borders.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glows are amber, orange or gold.""")
+
+WHOLE['t1_caltrop.png'] = (RIDER_HEAD + """ and, in this sheet, ONE NEW THING: a small sack.
+
+THE SACK, the same in every figure that has it: one small bulging sack of pale tan burlap tied at its neck with a dark cord, as big as the fox's head, hanging by its cord from the front near corner of the chest, close behind the fox's hip, its belly hanging down below the chest's bottom beside the fox's thigh. It is plain to see against the chest and the cloak.
+
+ONLY THE FOX'S HEAD, SHOULDERS AND TWO ARMS CHANGE from figure to figure, and what its hands hold. The five figures are five moments of one act, left to right: the fox slits the sack to spill caltrops behind it.
+
+1. Reaching back to the sack: the fox turns its head down and back toward the sack and reaches its rear arm back and down, the gloved hand closing on the sack's neck. Its forward hand stays low in front, closed as if on reins (no rein is drawn).
+2. Drawing the knife: the rear hand grips the sack's neck; the forward hand has come across the fox's body and draws a short knife with a HOOKED, curved blade of bright polished steel from a dark sheath at its belt, the blade half out of the sheath. The fox looks at the sack.
+3. The knife held at the sack, a held pose: the rear hand holds the sack out a little from the chest by its neck; the other hand holds the hooked knife with its bright curved blade laid against the sack's belly, the hooked tip at the burlap, not yet cutting. The fox looks back over its rear shoulder to the left with a sly grin and narrowed eyes, ears pricked. The blade is bright silver-white with a hard white highlight and a dark outline, plain to see against the tan sack.
+4. The slit: the knife has ripped downward and is held low, just under the sack; the sack's belly gapes open in one long dark slit and a short thick spill of small grey iron caltrops (little four-spiked iron stars with pale glints, eight to ten of them) pours out of the slit and falls down and back to the left, in the air under the sack. The spill is short: its lowest caltrop is no lower than the sole of the fox's hanging boot. The fox bares its teeth in a grin, looking back to the left.
+5. Sheathing the knife: the sack hangs empty, flat and limp from its cord, its slit open, no caltrop left; the fox faces forward again to the right and pushes the hooked knife back into the sheath at its belt with its forward hand, the blade half in; the rear hand comes forward, low.
+
+"""
++ RIDER_TAIL)
+
+WHOLE['t1_knife.png'] = (RIDER_HEAD + """.
+
+ONLY THE FOX'S HEAD, SHOULDERS, CHEST AND TWO ARMS CHANGE from figure to figure, and what its hands hold. The five figures are five moments of one act, left to right: the fox twists round in its seat and throws three knives backward, to the left, over its treasure chest.
+
+THE KNIVES, the same wherever they are drawn: three throwing knives with broad leaf-shaped blades of BRIGHT POLISHED STEEL, pale silver-white with a hard white highlight down each blade and a clean dark outline round each blade, each blade as long as the fox's forearm, with a short dark grip. They are spread WIDE APART like the three ribs of an open fan, with a clear empty gap as wide as a blade between one blade and the next, so that each of the three blades is seen whole and apart, against empty background and not against the chest or the cloak. They are knives, hard and shining; they must not look like feathers, leaves or claws.
+
+1. Twisting round: the fox has turned its shoulders and its head back to the left and looks back over the chest with narrowed eyes; its rear hand has gone to its belt at the hip and grips three knife grips there, the blades still down in a dark sheath; the forward hand stays low in front, closed as if on reins (no rein is drawn).
+2. The knives fanned: the fox, twisted round to the left, holds its rear hand up in front of its own shoulder at the height of its muzzle with the three knives fanned between its gloved fingers, the three bright blades pointing up and spread wide; it looks at its target to the left, teeth bared.
+3. Arm cocked, a held pose: the fox's chest and face are turned back to the left; the throwing arm is raised and bent, cocked back with the hand high above and behind its head (to the right of and above the head, over empty background), the three knives fanned in that hand, the three bright blades pointing up and to the right, spread wide with empty background between them; the other hand low in front as if on reins. Eyes narrowed on the target to the left, teeth bared.
+4. The throw: the throwing arm has whipped over and is flung out straight to the left above the chest, the gloved hand open with the fingers spread, EMPTY: the knives have left it and are not drawn anywhere in this figure. The fox's shoulders follow the throw, its muzzle pointing left, mouth open in a snarl.
+5. Turning forward: the fox's shoulders and head are half-way back round to the right, the head looking forward to the right, the throwing arm coming down across its body toward its front, the hand empty; the other hand low in front.
+
+"""
++ RIDER_TAIL)
+
+WHOLE['t1_recover.png'] = (RIDER_HEAD + """.
+
+ONLY THE FOX'S HEAD, SHOULDERS AND TWO ARMS CHANGE from figure to figure, and in figure 5 the cloak's hem and the tail's tip. The fox faces forward, to the right, in all five; it holds nothing in its hands; there is no sack and no knife.
+
+1. Looking ahead: the fox sits upright and looks straight ahead to the right with its ears pricked forward, both hands low in front of it, closed as if on reins (no rein is drawn).
+2. Urging on: the fox leans far forward and low, its forward arm thrown out ahead and pointing forward to the right, its rear hand raised behind it, open, about to slap down; its mouth open in a yip, ears forward.
+3. Grabbing the reins: the fox leans forward and reaches both arms down and forward, both gloved hands just closing into fists low in front of its knee as if catching reins (no rein is drawn); it looks down at its hands.
+4. Leaning into the run: the fox is crouched low and far forward over where the boar's neck would be, its head down and thrust forward, ears laid flat back along the hood, elbows tucked in, both fists low in front.
+5. The riding pose half-way between figure 1 and figure 2 of image 1, for a loop with them: the fox exactly as in figure 1 of image 1, leaning forward and looking ahead, both hands low in front; the cloak's hem and the tail's tip are lifted exactly half as far as figure 2 of image 1 lifts them, and the heap in the chest sits half-way between the two.
+
+"""
++ RIDER_TAIL)
+
+
+# ONE KNIFE BESIDE THE THREE (the lead, Dec 5, 2026, 4:54 AM MT: `if they do not, show the arm with one knife beside
+# it and say which reads`). At 100 percent of the wide window the three thin blades of t1_knife.png stand a pixel or
+# two wide and the dark edge takes most of that, so they read as a dark spiked fan. An EDIT of the kept sheet
+# t1_knife.png, passed in alone: the same five figures, one broad blade where the three thin ones were.
+WHOLE['t1_oneknife.png'] = ("""Image 1 is a sprite sheet of five figures in one row on a transparent background: one same red fox in a teal hooded cloak and gold-trimmed armour, sitting astride with no mount under it, its open iron-bound treasure chest heaped with gold directly behind it, its bushy tail streaming to the left under the chest and small gold coins in the air behind the chest. The five figures are five moments of one act: the fox twists round and throws knives backward. In figure 2 it holds three thin knives fanned in front of its chest; in figure 3 its arm is cocked high with three thin knives fanned in its raised hand.
+
+Redraw this same sheet with exactly five figures in one row. Each figure stays exactly where it is in image 1 and exactly as large, and everything in it stays exactly as image 1 paints it: the fox's head and where it looks, the hood, the cloak, the armour, both arms and where each hand is, the bent leg and the boot, the chest and its heap, the tail, the coins, the dark outline, the colours and the brushwork. Figures 1, 4 and 5 are redrawn with no change at all.
+
+THE ONLY CHANGE, in figures 2 and 3: where the hand holds three thin knives, it now holds ONE BIG THROWING KNIFE instead, and no other knife. The one knife: a single broad, heavy, leaf-shaped dagger blade of BRIGHT POLISHED STEEL, pale silver-white all over with a hard white highlight down its middle and a clean dark outline round it, with a short dark grip in the fox's gloved fist and a small gold cross-guard. The blade is as long as the fox's whole head from chin to ear tip and as wide at its widest as the fox's muzzle: a big, plain, unmistakable knife, far broader than the thin knives of image 1.
+In figure 2 the fox holds the one knife upright in front of its shoulder, the broad blade pointing straight up, standing clear above the fox's glove against the empty background beside its head, not against the chest.
+In figure 3 the one knife is in the raised, cocked hand high above the head: the broad blade points up and to the right, the whole blade against empty background, well clear of the fox's ears and of the goblet on the chest.
+It is one knife, hard and shining; it must not look like a feather, a leaf, a claw or a sword.
+
+""" + RIDER_TAIL)
+
+# THE RIDING CLIP FROM ONE SHEET (the lead, Dec 5, 2026, 5:11 AM MT: `one in-between rider key, one take`). The
+# in-between asked as the fifth figure of t1_recover.png came with the hood up and the head 14 px (wide window) from
+# the two riding keys' heads: more of a pop than the flap it was to mend, so it is no key. This take asks the WHOLE
+# riding clip in one sheet, five steps of one swing, so that the steps are drawn by one hand in one go. An EDIT of the
+# kept rider sheet t1_rider.png, passed in alone.
+WHOLE['t1_ride.png'] = ("""Image 1 is a sprite sheet of five figures in one row on a transparent background: one same red fox in a teal cloak and gold-trimmed armour, its hood down behind its head and both ears showing, sitting astride with no mount under it, and directly behind it its open iron-bound wooden treasure chest heaped with gold coins, two crowns, a goblet and gems; the fox's bushy orange tail with its white tip streams out to the left under the chest, and two small gold coins hang in the air behind the chest. Figure 1 of image 1 is the fox riding with the cloak's hem and the tail hanging LOW. Figure 2 of image 1 is the same fox riding with the cloak's hem and the tail swung UP a little.
+
+Draw a new sheet with exactly five figures in one row, evenly spaced, all five exactly as large as figure 1 of image 1. ALL FIVE FIGURES ARE THE SAME RIDING FOX IN THE SAME POSE, the pose of figure 1 of image 1, as if traced from it five times: the same head looking forward to the right, the hood down, both ears up, the same white muzzle and narrowed eyes, the same shoulders, the same golden shoulder plate, the same two arms with both gloved fists held low in front as if on reins (no rein is drawn), the same bent near leg with the knee forward and the boot hanging down, the same chest with exactly the same heap, crowns and goblet on it. None of that moves or changes at all from figure to figure: no head turn, no arm movement, no lean.
+
+THE ONLY THING THAT DIFFERS between the five figures is how far three soft things have swung, in five small even steps of one smooth swing, as a cloak and a tail swing on a galloping rider:
+- the lower hem of the teal cloak behind the fox's hip,
+- the bushy tail and its white tip,
+- the two small gold coins in the air behind the chest.
+Figure 1: all three at their LOWEST, exactly as figure 1 of image 1 paints them.
+Figure 5: all three at their HIGHEST, exactly as figure 2 of image 1 paints them: the hem lifted, the tail lifted, the coins a little higher.
+Figure 2: one quarter of the way from figure 1 to figure 5. Figure 3: exactly half-way. Figure 4: three quarters of the way.
+The swing is small: from figure 1 to figure 5 the tail's tip rises by about the width of the fox's fist, and each step between neighbours is a quarter of that.
+
+There is no boar, no saddle and no rein anywhere; under the fox's seat and the chest's bottom there is nothing but the fox's hanging boot. The bottoms of the five chests stay on one horizontal line.
+
+""" + RIDER_TAIL)
+
+
 def main():
     path = os.path.join(HERE, 'original', 'prompts.json')
     have = json.load(open(path)) if os.path.exists(path) else {}

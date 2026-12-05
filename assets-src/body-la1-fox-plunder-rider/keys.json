@@ -45,13 +45,77 @@
    "sheet": "t1_rider.png",
    "clipPrefix": "rider",
    "figures": [
-    "rider-ride-1",
-    "rider-ride-2",
+    "beside-ride-low",
+    "beside-ride-high",
     "rider-rest-1",
     "rider-rest-2",
-    "rider-knife-tell-3"
+    "unused"
    ],
-   "coinsAtMost": 3
+   "coinsAtMost": 3,
+   "factorOfRider": [
+    0.86,
+    1.06,
+    0.02
+   ],
+   "more": [
+    {
+     "sheet": "t1_caltrop.png",
+     "figures": [
+      "rider-caltrop-tell-1",
+      "rider-caltrop-tell-2",
+      "rider-caltrop-tell-3",
+      "rider-caltrop-strike-1",
+      "rider-caltrop-recovery-1"
+     ]
+    },
+    {
+     "sheet": "t1_knife.png",
+     "figures": [
+      "rider-knife-tell-1",
+      "beside-knife-tell-2",
+      "beside-knife-tell-3",
+      "rider-knife-strike-1",
+      "rider-knife-recovery-1"
+     ]
+    },
+    {
+     "sheet": "t1_recover.png",
+     "figures": [
+      "rider-caltrop-recovery-2",
+      "rider-caltrop-recovery-3",
+      "rider-knife-recovery-2",
+      "rider-knife-recovery-3",
+      "unused"
+     ]
+    },
+    {
+     "sheet": "t1_oneknife.png",
+     "figures": [
+      "unused",
+      "rider-knife-tell-2",
+      "rider-knife-tell-3",
+      "unused",
+      "unused"
+     ]
+    },
+    {
+     "sheet": "t1_ride.png",
+     "figures": [
+      "unused",
+      "unused",
+      "rider-ride-1",
+      "rider-ride-2",
+      "unused"
+     ]
+    }
+   ],
+   "looseBeside": {
+    "rider-caltrop-strike-1": 10
+   },
+   "ridePlay": [
+    1,
+    2
+   ]
   },
   "wholeGallop": {
    "sheet": "t4_move.png",

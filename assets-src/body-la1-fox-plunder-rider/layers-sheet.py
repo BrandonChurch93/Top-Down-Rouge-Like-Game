@@ -87,7 +87,8 @@ def main():
     boar = part['looks'][0]['sets'][layers['under']]
     n = len(boar)                                                      # the part's own count; the table's row Move names table_n, and look.json's keysPick says by whose leave they part
     shown = ly['seamRiders']
-    ride = part['looks'][0]['sets'][ly['ride']]                         # the riding clip of the rider's layer
+    ride_set = part['looks'][0]['sets'][ly['ride']]                     # the riding clip of the rider's layer
+    ride = [ride_set[k - 1] for k in layers['ridePlay']]                # as it is played: layers.json's order through one turn
     riders = list(dict.fromkeys(ride + shown))
     if n % len(ride): LS.stop(f'{len(ride)} riding keys do not share {n} boar keys evenly')
     on_line = [b for b in boar if index[b]['overLine'] == 0]            # the keys whose lowest hoof stands on the line
@@ -114,7 +115,7 @@ def main():
     # THE SEAM, measured on the part's canvas
     seam = {}
     for r in riders:
-        if index[r]['coins'] > spec['layers']['over']['coinsAtMost']: LS.stop(f"{r}: {index[r]['coins']} loose pieces")
+        if index[r]['loose'] > spec['layers']['over']['coinsAtMost']: LS.stop(f"{r}: {index[r]['loose']} loose pieces")
         seam[r] = {}
         for b in boar:
             dx, dy = offset(b)
@@ -129,7 +130,7 @@ def main():
             rp, bp = rk > LS.ALPHA_MIN, bk > LS.ALPHA_MIN
             union = rp | bp
             _, pieces = ndimage.label(union)
-            if pieces != index[r]['coins'] + 1: LS.stop(f"{r} over {b}: {pieces} pieces of paint, not one body and his {index[r]['coins']} loose pieces: the rider does not touch the boar")
+            if pieces != index[r]['loose'] + 1: LS.stop(f"{r} over {b}: {pieces} pieces of paint, not one body and his {index[r]['loose']} loose pieces: the rider does not touch the boar")
             hole = lambda m: ndimage.binary_fill_holes(m) & ~m
             between = hole(union) & ~hole(rp) & ~hole(bp)          # ground shut in between the two layers
             lab, k = ndimage.label(between)
@@ -254,13 +255,25 @@ def main():
     v_run = ground[ly['gait']]
     st = np.where((np.asarray(pic('keys', ly['stretched']))[..., 3] > LS.ALPHA_MIN).any(0))[0]
     stride_L = (st.max() + 1 - st.min()) / px_L                         # the stretched key from nose to hind hoof
+
+    def flap(pa, pb):
+        def body(p):
+            m = np.asarray(Image.open(os.path.join(HERE, p + '.png')).convert('RGBA'))[..., 3] > LS.ALPHA_MIN
+            lab, k = ndimage.label(m)
+            m = lab == 1 + int(np.argmax(ndimage.sum(m, lab, range(1, k + 1))))
+            return m & ~ndimage.binary_erosion(m)
+        oa, ob = body(pa), body(pb)
+        x, y = ndimage.distance_transform_edt(~ob)[oa], ndimage.distance_transform_edt(~oa)[ob]
+        return [max(x.max(), y.max()) * to_w, max(np.percentile(x, 95), np.percentile(y, 95)) * to_w, (x.mean() + y.mean()) / 2 * to_w]
+    flaps = [(f"the riding clip's keys {j + 1} and {i + 1}", flap('keys/' + ride_set[i], 'keys/' + ride_set[j])) for i in range(len(ride_set)) for j in range(i)][::-1]
+    flaps += [(q['say'], flap(q['a'], q['b'])) for q in ly.get('flapBeside', [])]
     need_b = ground[ly['burstGait']] * per0 / hoof_px
     need = v_run * per0 / hoof_px                                        # keys a second that would hold the slide under one hoof's width
     lines = [
         f"THE STRIPS: {ticks} ticks of the rules ({hz} a second) from tick 0, a cell a tick, left to right and down, at 100 percent, THE BODY MOVING OVER THE FLOOR as the game moves it "
         f"(a row of {PER_ROW} cells holds ONE piece of floor, so within a row the slide is seen; the next row's floor lies where he has come to) "
         f"at {ly['gait']} ({v_run:.2f} L a second by the data's names, {w0['stepPx']:.2f} px a tick in the wide window). UNDER: the boar's {n} keys at {per_s} a second ({ly['gaitPick']}; {ly['keysPick'].format(table=table_n)}): "
-        f"a turn of the loop is {cycle_s * hz:.1f} ticks and covers {v_run * cycle_s:.2f} L. OVER: the riding clip of {len(ride)} rider keys, a key for every {n // len(ride)} boar keys (PICK: it turns once a turn of the boar's loop). "
+        f"a turn of the loop is {cycle_s * hz:.1f} ticks and covers {v_run * cycle_s:.2f} L. OVER: the riding clip of {len(ride_set)} rider keys played {', '.join(str(k) for k in layers['ridePlay'])}, a key for every {n // len(ride)} boar keys (PICK: it turns once a turn of the boar's loop). "
         f"Under each cell: t the tick, b the boar's key, r the rider's key.",
         f"THE SLIDE OF A PLANTED HOOF, MEASURED on the drawn cells (the middle of the lowest two rows of the drawn body): {slide_txt}. By the data: a key stands {hz / per_s:.2f} ticks, in which the game "
         f"moves him {v_run / per_s:.2f} L ({v_run / per_s * per0:.0f} px wide) at {ly['gait']} and {ground[ly['burstGait']] / burst_s:.2f} L at {ly['burstGait']}. A hoof is {hoof_px:.1f} px wide at the wide window's size "
@@ -276,7 +289,9 @@ def main():
         "across his middle); rider and boar are ONE piece of paint and his loose coins; the two share " + ', '.join(
             f"{min(s_['sharedPaintPx'] for s_ in seam[r].values()) * to_w ** 2:.0f} to {max(s_['sharedPaintPx'] for s_ in seam[r].values()) * to_w ** 2:.0f} px ({ly['says_riders'][r].split(',')[0]})" for r in riders)
         + f" of paint at the wide window's size; the largest piece of floor shut in between the two is {max(s_['itsLargestPiecePx'] for q in seam.values() for s_ in q.values()) * to_w ** 2:.0f} px there "
-        f"({ly['shutIn']}). THE COINS: " + ', '.join(f"{index[r]['coins']} ({ly['says_riders'][r].split(',')[0]})" for r in riders) + ", each in the air behind the chest inside the rider's own key.",
+        f"({ly['shutIn']}). THE COINS: " + ', '.join(f"{index[r]['loose']} ({ly['says_riders'][r].split(',')[0]})" for r in riders) + ", each in the air behind the chest inside the rider's own key.",
+        "THE FLAP, MEASURED on the outlines of the body in two keys (the largest piece of paint of each; every outline point's way to the other key's outline, both ways, at the wide window's size): "
+        + '; '.join(f"{say}: {v[0]:.1f} px at the most, 95 of a hundred points within {v[1]:.1f} px, {v[2]:.1f} px on the average" for say, v in flaps) + '.',
         "HOW IT IS LAID: the boar's key, the boar's edge, the rider's key, the rider's edge, the rider set by the boar key's saddle mark (layers.json); the keys are cut keys of this part (cut-keys.py), the edges derive.py's; "
         "in no pack. No shadow, no squash, no lean. The keys change by a cut, as the game changes them.",
     ] + auto + [tree, LS.STATUS]
@@ -312,7 +327,7 @@ def main():
             for i, tk in enumerate(range(r0, min(ticks, r0 + PER_ROW))):
                 x = M + i * (cw + PAD)
                 sheet.paste(cells[tk], (x, y))
-                d.text((x + 2, y + ch + 2), f"t{tk}  b{key_at(tk) + 1} {kn_[boar[key_at(tk)]]}  r{ride.index(rider_at(tk)) + 1}", font=f_s, fill=(210, 210, 210))
+                d.text((x + 2, y + ch + 2), f"t{tk}  b{key_at(tk) + 1} {kn_[boar[key_at(tk)]]}  r{ride_set.index(rider_at(tk)) + 1}", font=f_s, fill=(210, 210, 210))
             y += ch + 22 + PAD
         y += 20
         for l in w_lines: d.text((M, y), l, font=f_s, fill=(210, 210, 210)); y += 20
@@ -385,7 +400,7 @@ def main():
         film_rec.append({'file': os.path.join(ly['filmOut'], name), 'bytes': os.path.getsize(path), 'frames': total, 'differentFrames': len(seen)})
         print(name, os.path.getsize(path))
 
-    json.dump({'main': main_sha, 'tree': tree, 'stepHz': hz, 'gait': ly['gait'], 'posesPerS': per_s, 'groundLs': ground, 'ride': ride, 'shown': shown,
+    json.dump({'main': main_sha, 'tree': tree, 'stepHz': hz, 'gait': ly['gait'], 'posesPerS': per_s, 'groundLs': ground, 'ride': ride, 'shown': shown, 'flapPxWide': {say: [round(float(x), 2) for x in v] for say, v in flaps},
                'boarKeys': boar, 'onTheLine': on_line, 'hoofWidthWidePx': round(hoof_px, 2), 'keysASecondForOneHoofWidth': round(need, 1), 'layers': layers, 'seam': seam, 'windows': rec,
                'sheets': [{'file': nme, 'bytes': sz} for nme, sz in made], 'clips': film_rec, 'quality': LS.QUALITY},
               open(os.path.join(out, 'layers-sheet-record.json'), 'w'), indent=1)

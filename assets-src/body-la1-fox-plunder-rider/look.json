@@ -157,14 +157,14 @@
   },
   "says_riders": {
    "rider-ride-1": "The first riding key",
-   "rider-ride-2": "The second riding key, the hem and the tail lifted",
-   "rider-knife-tell-3": "The arm cocked with three knives, the held key of Knife Flick's tell"
+   "rider-ride-2": "The second riding key",
+   "rider-knife-tell-3": "The arm cocked with one broad knife, the held key of Knife Flick's tell"
   },
   "title": "THE FOX PLUNDER-RIDER, EIGHT KEYS OF THE BOAR UNDER THE RIDING CLIP: tick by tick at the game's rate, size and motion on land 1's floor, {window} at 100 percent",
   "what": "The Fox Plunder-Rider, eight boar keys under the riding clip tick by tick in the game's own motion on land 1's floor, {window} at 100 percent",
   "seamTitle": "THE FOX PLUNDER-RIDER, THE SEAM OVER THE FOUR IN-BETWEEN KEYS: two rider keys over the boar's four new keys at 300 percent of the wide window on land 1's floor",
   "seamWhat": "The Fox Plunder-Rider, the seam over the four in-between boar keys, two rider keys at 300 percent of the wide window on land 1's floor",
-  "says": "(1) Motion that stutters or floats, THE SLIDE: it is still there by measure, and no smaller under a key than with four keys, because a key stands as long as it did (the rate is the same): a planted hoof slides about one and a half of its own widths under each key (the measure is under the strips). What the eight keys change is the step between poses: no leg jumps half a stride any more. Read from frames a tick apart (I read stills, not motion: STATED): the hind push is where it shows, one key long, the hoof carried forward under it; the fore touch runs three keys and the keys take half of it back. (2) Floats: the gathered key and the hind reach hang 9 px over the line with no shadow under them (the shadow is the code's and is not laid here). (3) The trunk rises and falls on one smooth path now, the rider a quarter of it, so the saddle moves about 6 px under his boot through a turn. (4) Flicker or pop: the riding clip has two keys and changes twice a turn; the hem, the tail and the load move up to 6 px in one cut there (wide window), which is more than the pixel or two of give a key the lead asked; it reads as a flap twice a stride, not as cloth that flows. (5) Does not match the approved picture: two coins, not three; the reins lie on the boar's neck, not in his fist; both his boots show on the near side.",
+  "says": "(1) Motion that stutters or floats, THE SLIDE: it is still there by measure, and no smaller under a key than with four keys, because a key stands as long as it did (the rate is the same): a planted hoof slides about one and a half of its own widths under each key (the measure is under the strips). What the eight keys change is the step between poses: no leg jumps half a stride any more. Read from frames a tick apart (I read stills, not motion: STATED): the hind push is where it shows, one key long, the hoof carried forward under it; the fore touch runs three keys and the keys take half of it back. (2) Floats: the gathered key and the hind reach hang 9 px over the line with no shadow under them (the shadow is the code's and is not laid here). (3) The trunk rises and falls on one smooth path now, the rider a quarter of it, so the saddle moves about 6 px under his boot through a turn. (4) Flicker or pop, THE FLAP: the riding clip is still two keys, but two of ONE new sheet (the whole clip asked in one take as five steps of one swing; the two of its figures that lie nearest each other are kept): his outline moves about half as far in the cut as with the two keys before (the measure of both is under the strips), twice a turn. A true in-between did not come: the one asked first came with the hood up and its head well off the two riding keys' heads; the five steps of the second take lie as far from each other by the tool's own redrawing as the swing they were asked to show. (5) Does not match the approved picture: two coins, not three; the reins lie on the boar's neck, not in his fist; both his boots show on the near side.",
   "seamSays": "(1) Visible seam or edge: none found by eye or by measure at the four in-between keys: no floor between him and the boar, and no dark line of the rider's edge across his middle (his boot and hem keep the dark of their own painting). (2) Parts pass through each other: he rides a quarter of the trunk's rise and fall, so the saddle and its girth move under his boot through a turn; look at the strap behind his knee from key 2 to key 6. (3) Blurry where it should be sharp: the rider's grain is finer than the boar's (he is brought down to 0.85 of his take, the boar up to 1.27). (4) One thing reads as another: the three knives stand like a fan of feathers over the hoard at this size; the tell's own sheet gives them bright steel and room between by the lead's word of 4:54 AM. (5) Does not match the approved picture: his two boots show on the near side.",
   "shutIn": "the air under his forearm, over the boar's mane",
   "ride": "rider-ride",
@@ -194,6 +194,127 @@
     "startL": 0.9
    }
   },
-  "keysPick": "the table's row Move names {table} keys; eight by the lead's leave of Dec 5, 2026, 4:54 AM MT"
+  "keysPick": "the table's row Move names {table} keys; eight by the lead's leave of Dec 5, 2026, 4:54 AM MT",
+  "flapBeside": [
+   {
+    "say": "the two riding keys of the sheets before (beside/, no keys of the part now)",
+    "a": "beside/beside-ride-low",
+    "b": "beside/beside-ride-high"
+   }
+  ]
+ },
+ "clips": {
+  "caltrop": {
+   "title": "THE FOX PLUNDER-RIDER, CALTROP SPILL key by key (R1): the rider's layer over the galloping boar on land 1's floor, wide window and upright phone at 100 percent, wide at 300",
+   "what": "The Fox Plunder-Rider, Caltrop Spill key by key, the rider's layer over the galloping boar on land 1's floor, wide and upright phone at 100 percent and wide at 300",
+   "how": "HOW IT IS LAID: the boar's key, the boar's edge, the rider's key, the rider's edge, the rider set by the boar key's saddle mark (layers.json); the keys are cut keys of this part (cut-keys.py), the edges derive.py's; in no pack. The boar gallops on under the clip, so each rider key is shown over a boar key of the loop in turn. No shadow, no squash, no lean. THE CONTACT SHADOW, STATED from the code read in my tree, not run: the big bodies' painter lays the shared shadow at the feet of every big body by its look's share (src/world/bodies/big/painter.ts l.43 to l.46), and the Ogre, a boss, wears `bossShadowShare()` (ogre.ts l.99, plan.ts l.215); the Fox's own laying code is not written yet (the giants' painter, 4:53 AM), so that HE wears it is UNKNOWN until it stands.",
+   "cells": [
+    {
+     "rider": "rider-caltrop-tell-1",
+     "boar": "move-1",
+     "say": "Tell 1: reaches back to the sack"
+    },
+    {
+     "rider": "rider-caltrop-tell-2",
+     "boar": "move-2",
+     "say": "Tell 2: draws its hooked knife"
+    },
+    {
+     "rider": "rider-caltrop-tell-3",
+     "boar": "move-3",
+     "say": "Tell 3, HELD as the rings fill: the knife at the sack"
+    },
+    {
+     "rider": "rider-caltrop-strike-1",
+     "boar": "move-4",
+     "say": "Strike: the sack slit, the caltrops pouring"
+    },
+    {
+     "rider": "rider-caltrop-recovery-1",
+     "boar": "move-5",
+     "say": "Recovery 1: sheathes the knife"
+    },
+    {
+     "rider": "rider-caltrop-recovery-2",
+     "boar": "move-6",
+     "say": "Recovery 2: looks ahead"
+    },
+    {
+     "rider": "rider-caltrop-recovery-3",
+     "boar": "move-7",
+     "say": "Recovery 3: urges the boar on"
+    }
+   ],
+   "says": "(1) One thing reads as another: at 100 percent the sack is a pale knob at his knee and the hooked knife a pale tick beside it; the act reads as `he bends to something at his saddle`, not as a sack slit to spill. The spill itself (the strike's key: small dark iron stars under the sack) lies over the boar's shoulder and is not seen at 100 percent; what a player sees of the strike is the sack gone dark and flat. (2) Does not match the card: the card's sack hangs on the boar's flank and he reaches BACK to it. Here it hangs from the chest (it is of the rider's layer, so it cannot hang on the boar), and from the held key on he has it in front of his knee: the caltrops fall ahead of the saddle, not behind him. ONE take would ask the sack behind the chest over the tail and the spill against the floor: QUESTION under the mail, my pick is to go on and take it after the other clips. (3) Flicker or pop: the sack is there in this clip's first five keys alone: it comes with tell 1 and is gone after recovery 1; his hood is up in some keys and down in others; the coins behind the chest are 0 to 2 from key to key. (4) Flicker or pop, HIS SIZE: each sheet is cut at ONE factor, found by laying its figures over the first rider key by the chest; that measure is coarse (cut-keys.py's head says how coarse), so between keys of two sheets he may differ by about 3 percent, 3 px across him in the wide window. (5) Does not match the approved picture, as at the run: two coins at the most, no reins in his fist, both boots on the near side."
+  },
+  "knife": {
+   "title": "THE FOX PLUNDER-RIDER, KNIFE FLICK key by key (R2): the rider's layer over the galloping boar on land 1's floor, wide window and upright phone at 100 percent, wide at 300",
+   "what": "The Fox Plunder-Rider, Knife Flick key by key, the rider's layer over the galloping boar on land 1's floor, wide and upright phone at 100 percent and wide at 300",
+   "how": "HOW IT IS LAID: the boar's key, the boar's edge, the rider's key, the rider's edge, the rider set by the boar key's saddle mark (layers.json); the keys are cut keys of this part (cut-keys.py), the edges derive.py's; in no pack. The boar gallops on under the clip, so each rider key is shown over a boar key of the loop in turn. No shadow, no squash, no lean. THE CONTACT SHADOW, STATED from the code read in my tree, not run: the big bodies' painter lays the shared shadow at the feet of every big body by its look's share (src/world/bodies/big/painter.ts l.43 to l.46), and the Ogre, a boss, wears `bossShadowShare()` (ogre.ts l.99, plan.ts l.215); the Fox's own laying code is not written yet (the giants' painter, 4:53 AM), so that HE wears it is UNKNOWN until it stands.",
+   "cells": [
+    {
+     "rider": "rider-knife-tell-1",
+     "boar": "move-1",
+     "say": "Tell 1: twists round in the saddle"
+    },
+    {
+     "rider": "rider-knife-tell-2",
+     "boar": "move-2",
+     "say": "Tell 2: the knife drawn and shown (PICK: ONE broad knife)"
+    },
+    {
+     "rider": "rider-knife-tell-3",
+     "boar": "move-3",
+     "say": "Tell 3, HELD: the arm cocked (PICK: ONE broad knife)"
+    },
+    {
+     "rider": "rider-knife-strike-1",
+     "boar": "move-4",
+     "say": "Strike: the throw, the hand empty (the knives are the game's bolts)"
+    },
+    {
+     "rider": "rider-knife-recovery-1",
+     "boar": "move-5",
+     "say": "Recovery 1: turns forward"
+    },
+    {
+     "rider": "rider-knife-recovery-2",
+     "boar": "move-6",
+     "say": "Recovery 2: grabs the reins"
+    },
+    {
+     "rider": "rider-knife-recovery-3",
+     "boar": "move-7",
+     "say": "Recovery 3: leans into the run"
+    },
+    {
+     "rider": "beside-knife-tell-2",
+     "boar": "move-2",
+     "say": "BESIDE, no key of the part: Tell 2 with the card's THREE knives fanned"
+    },
+    {
+     "rider": "beside-knife-tell-3",
+     "boar": "move-3",
+     "say": "BESIDE, no key of the part: Tell 3 with the card's THREE knives"
+    }
+   ],
+   "steel": [
+    {
+     "key": "rider-knife-tell-3",
+     "overCanvasRow": 395,
+     "leastPx": 2
+    },
+    {
+     "key": "beside-knife-tell-3",
+     "overCanvasRow": 395,
+     "leastPx": 2
+    }
+   ],
+   "says": "(1) THE KNIVES, the lead's question of 4:54 AM: the card's three knives as the tool drew them (the two cells at the right) are each one pixel of steel between two dark edges at 100 percent of the wide window: they read as a dark spiked fan or a claw, not as knives. ONE broad knife reads as a blade at once (the measure of both is under the cells). PICK: the part's tell 2 and tell 3 hold the one broad knife; the three-knife keys lie beside, and two names in keys.json put them back. What the pick costs, one thing reads as another the other way: one big blade is shown and three knives fly, and the blade is as long as his head and chest together, nearer a short sword than a throwing knife. (2) Does not match the card: the card has him twisted round to throw behind him; in tell 2 and tell 3 his head and chest face forward, only the arm goes up and back. (3) The strike's key shows the arm flung back over the chest with the hand EMPTY: the knives in flight are the game's own (PICK). (4) Flicker or pop: his hood is up in the last recovery key and down in the others; the coins behind the chest are 1 or 2 from key to key. (5) Flicker or pop, HIS SIZE: each sheet is cut at ONE factor, found by laying its figures over the first rider key by the chest; that measure is coarse (cut-keys.py's head says how coarse), so between keys of two sheets he may differ by about 3 percent, 3 px across him in the wide window. (6) Does not match the approved picture, as at the run: two coins at the most, no reins in his fist, both boots on the near side.",
+   "steelSay": {
+    "rider-knife-tell-3": "one broad knife, the part's key",
+    "beside-knife-tell-3": "three thin knives"
+   }
+  }
  }
 }

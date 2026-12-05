@@ -74,5 +74,9 @@
   ]
  },
  "riderFollows": 0.25,
- "how": "Canvas px of keys.json's canvas, measured by cut-keys.py. `seat`: the middle of the paint that the rider's first key and the boar's first key share, the boar's trunk at the middle of its rise and fall; every rider key is cut with its chest laid over the first key's, so the point is one for all of them. `saddle`: where the seat rides over each boar key, the seat moved by `riderFollows` of that key's trunk's rise and fall (the lead, Dec 5, 2026, 4:27 AM MT: `let the rider's layer ride a smooth saddle path of a pixel or two`). `back`: the trunk's whole rise and fall at each key, for the reader; the boar's trunk lies on one column in every key, so the points differ down only. The boar's planted keys stand with their own lowest hoof on the anchor's line."
+ "ridePlay": [
+  1,
+  2
+ ],
+ "how": "Canvas px of keys.json's canvas, measured by cut-keys.py. `seat`: the middle of the paint that the rider's first key and the boar's first key share, the boar's trunk at the middle of its rise and fall; every rider key is cut with its chest laid over the first key's, so the point is one for all of them. `saddle`: where the seat rides over each boar key, the seat moved by `riderFollows` of that key's trunk's rise and fall (the lead, Dec 5, 2026, 4:27 AM MT: `let the rider's layer ride a smooth saddle path of a pixel or two`). `back`: the trunk's whole rise and fall at each key, for the reader; the boar's trunk lies on one column in every key, so the points differ down only. The boar's planted keys stand with their own lowest hoof on the anchor's line. `ridePlay`: the order the riding clip's keys are played in through one turn of the boar's loop, each as long as the next."
 }

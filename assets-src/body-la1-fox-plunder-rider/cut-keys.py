@@ -35,6 +35,13 @@ WHAT IS MEASURED, AND HOW (written to keys/fit.json; made again only when a shee
                        heads, the right share of the lower half, laid over each other).
   rider key to rider key  each rider figure laid over figure 1 where the chest (the left share) differs least, so the
                        chest and the seat do not jump from key to key.
+  a further rider sheet (keys.json, `over.more`): each figure laid over the rider's first key by the chest at the
+                       factors asked (`factorOfRider`, shares of the rider's factor); the sheet's ONE factor is
+                       the middle one. THE MEASURE IS COARSE: by it the kept rider sheet's own five figures lie up
+                       to a tenth from their middle (the tool redraws each figure, tilted a degree or two and
+                       with other arms over the chest), so it cannot say 3 percent; the cut stops when a further
+                       sheet is more uneven by this measure than the kept sheet is, and writes each sheet's
+                       unevenness into keys/index.json. Kept in keys/fit-<sheet>.json.
   the seat, the saddle  `seat`: the middle of the paint the rider's first key and the boar's first key share, with the
                        boar's trunk at the middle of its rise and fall: ONE canvas point for every rider key.
                        `saddle`: where that point rides over each boar key: the seat moved down by `riderFollows`
@@ -211,6 +218,34 @@ def measure(spec, takes):
     return out
 
 
+def measure_more(spec, takes, more, fr):
+    """A further sheet of the rider's layer (keys.json, `over.more`): each of its figures laid over the rider's first
+    key by the chest at the factors asked; the sheet's ONE factor is the middle one of them. Kept in
+    keys/fit-<sheet>.json with the sheets' sha256."""
+    lay_ = spec['layers']; s = lay_['search']
+    path = os.path.join(HERE, 'keys', 'fit-' + more['sheet'].replace('.png', '.json'))
+    asked = {'files': {n: sha(os.path.join(HERE, 'original', n)) for n in (lay_['over']['sheet'], more['sheet'])}, 'search': s,
+             'factorOfRider': lay_['over']['factorOfRider'], 'riderFactor': fr}
+    if os.path.exists(path):
+        held = json.load(open(path))
+        if held.get('asked') == asked:
+            return held
+    r1 = scaled(takes[lay_['over']['sheet']][0][1], fr)
+    lo, hi, st = lay_['over']['factorOfRider']
+    sizes = [fr * (lo + st * i) for i in range(int(round((hi - lo) / st)) + 1)]
+    each = [lay_sized(r1, im, tuple(s['chestRegion']), sizes, s['reach'], s['step']) for box, im, _ in takes[more['sheet']]]
+    f2 = sorted(e[1] for e in each)[len(each) // 2]
+    out = {'asked': asked, 'factor': f2, 'eachFactor': [e[1] for e in each], 'chest': {}}
+    if more['sheet'] == lay_['over']['sheet']:                           # the kept sheet by its own measure: how uneven the measure finds it
+        json.dump(out, open(path, 'w'), indent=1)
+        return out
+    for i, (box, im, _) in enumerate(takes[more['sheet']]):
+        c, ex, ey = lay(r1, scaled(im, f2), tuple(s['chestRegion']), (0, 0), s['reach'], s['step'])
+        out['chest'][str(i)] = [ex, ey, c]
+    json.dump(out, open(path, 'w'), indent=1)
+    return out
+
+
 def main():
     spec = json.load(open(os.path.join(HERE, 'keys.json')))
     cv = spec['canvas']
@@ -218,10 +253,14 @@ def main():
     os.makedirs(os.path.join(HERE, 'keys'), exist_ok=True)
     takes = {}
     btw = lay_['under'].get('between')
-    for sheet in (lay_['under']['sheet'], lay_['over']['sheet'], lay_['wholeGallop']['sheet']) + ((btw['sheet'],) if btw else ()):
+    more = lay_['over'].get('more', [])
+    for sheet in (lay_['under']['sheet'], lay_['over']['sheet'], lay_['wholeGallop']['sheet']) + ((btw['sheet'],) if btw else ()) + tuple(m['sheet'] for m in more):
         takes[sheet] = figures(Image.open(os.path.join(HERE, 'original', sheet)).convert('RGBA'))
     if btw and len(takes[btw['sheet']]) != len(btw['figures']):
         stop(f"{btw['sheet']} holds {len(takes[btw['sheet']])} figures, keys.json names {len(btw['figures'])}")
+    for m in more:
+        if len(takes[m['sheet']]) != len(m['figures']):
+            stop(f"{m['sheet']} holds {len(takes[m['sheet']])} figures, keys.json names {len(m['figures'])}")
     for part in ('under', 'over', 'wholeGallop'):
         if len(takes[lay_[part]['sheet']]) != len(lay_[part]['figures']):
             stop(f"{lay_[part]['sheet']} holds {len(takes[lay_[part]['sheet']])} figures, keys.json names {len(lay_[part]['figures'])}")
@@ -288,21 +327,38 @@ def main():
     hx, hy = fit['boar']['aloneOnWhole']
     rel = (rx - wx - hx, ry - wy - hy)                                   # the rider's first key's corner from boar key 1's corner, trunk frame
     base = (x1 + rel[0], cv['footY'] + rel[1] + mean_bob)
-    for i, (name, (box, im, loose)) in enumerate(zip(names_r, riders)):
+    rider_rows = [(name, box, im, loose, fit['chest'][str(i)], fr, lay_['over']['sheet']) for i, (name, (box, im, loose)) in enumerate(zip(names_r, riders))]
+    # THE JUDGE OF A FURTHER RIDER SHEET'S EVENNESS: the chest's fit finds the KEPT rider sheet's own figures (cut with one
+    # factor since FOX 3) this far from their middle; a further sheet may be no more uneven by the same measure.
+    kept = measure_more(spec, takes, {'sheet': lay_['over']['sheet']}, fr)
+    uneven = max(abs(e / kept['factor'] - 1) for e in kept['eachFactor'])
+    spread = {lay_['over']['sheet']: round(uneven, 4)}
+    for m in more:
+        fm = measure_more(spec, takes, m, fr)
+        spread[m['sheet']] = round(max(abs(e / fm['factor'] - 1) for e in fm['eachFactor']), 4)
+        if spread[m['sheet']] > uneven:
+            stop(f"{m['sheet']}: its riders lie {spread[m['sheet']]:.3f} from their middle size, the kept rider sheet's {uneven:.3f}: their factors {fm['eachFactor']}")
+        rider_rows += [(name, box, im, loose, fm['chest'][str(i)], fm['factor'], m['sheet']) for i, (name, (box, im, loose)) in enumerate(zip(m['figures'], takes[m['sheet']]))]
+    spill = lay_['over'].get('looseBeside', {})                          # a key whose own act throws loose things beside the coins (the caltrops)
+    riders_named = set()
+    for name, box, im, loose, (ex, ey, _), f_, sheet in rider_rows:
         if name == 'unused':
             continue
-        if loose > lay_['over']['coinsAtMost']:
-            stop(f"{name}: {loose} loose pieces (coins), keys.json allows {lay_['over']['coinsAtMost']}")
-        pic[name] = scaled(im, fr)
-        ex, ey, _ = fit['chest'][str(i)]
+        if name in pic:
+            stop(f'{name} is named on two sheets')
+        pic[name] = scaled(im, f_)
         place[name] = (round(base[0] + ex), round(base[1] + ey))
-        index[name] = {'coins': loose}
+        index[name] = {}
+        riders_named.add(name)
+        factor_of[name], sheet_of[name], boxes[name] = f_, sheet, box
 
-    sheet_of.update({n: lay_['over']['sheet'] for n in names_r if n != 'unused'})
-    boxes.update({n: b for n, (b, _, _) in zip(names_r, riders)})
-    canv = {}
+    canv, beside = {}, {}                                                # `beside-<name>`: a figure cut as a key is, written to beside/ and no key of the part: a choice shown beside a key on a sheet
+    for old in os.listdir(os.path.join(HERE, 'beside')) if os.path.isdir(os.path.join(HERE, 'beside')) else []:
+        os.remove(os.path.join(HERE, 'beside', old))
     for n, (ox, oy) in place.items():
         im = pic[n]
+        idx, sub = (beside, 'beside') if n.startswith('beside-') else (index, 'keys')
+        if n in index and idx is beside: beside[n] = index.pop(n)
         if ox < 0 or oy < 0 or ox + im.width > cv['width'] or oy + im.height > cv['height']:
             stop(f'{n}: does not fit the canvas ({ox},{oy},{im.width},{im.height})')
         c = Image.new('RGBA', (cv['width'], cv['height']), (0, 0, 0, 0))
@@ -314,16 +370,27 @@ def main():
         if small:
             px[np.isin(lab, small)] = 0
             c = Image.fromarray(px, 'RGBA')
-        index.setdefault(n, {})['dustTakenOut'] = len(small)
-        c.save(os.path.join(HERE, 'keys', n + '.png'), optimize=True)
+        idx.setdefault(n, {})['dustTakenOut'] = len(small)
+        if n in riders_named:
+            # the loose pieces are counted on the WRITTEN key (the pieces of paint less the body), not on the take:
+            # the take's count joins a coin that hangs near the chest to the body
+            loose = k - len(small) - 1
+            if loose > lay_['over']['coinsAtMost'] + spill.get(n, 0):
+                stop(f"{n}: {loose} loose pieces, keys.json allows {lay_['over']['coinsAtMost']} coins and {spill.get(n, 0)} beside them")
+            idx[n]['loose'] = loose
+        os.makedirs(os.path.join(HERE, sub), exist_ok=True)
+        c.save(os.path.join(HERE, sub, n + '.png'), optimize=True)
         canv[n] = np.asarray(c)[..., 3] > ALPHA_MIN
         path = os.path.join(HERE, 'original', sheet_of[n])
-        index.setdefault(n, {}).update({'sheet': 'original/' + sheet_of[n], 'sheetSha256': sha(path), 'sheetBox': list(boxes[n]),
-                                        'factor': factor_of[n] if n in keys_b else fr, 'box': [ox, oy, im.width, im.height],
+        idx.setdefault(n, {}).update({'sheet': 'original/' + sheet_of[n], 'sheetSha256': sha(path), 'sheetBox': list(boxes[n]),
+                                        'factor': factor_of[n], 'box': [ox, oy, im.width, im.height],
                                         'layer': 'under' if n in keys_b else 'over'})
         if n in keys_b:
             index[n]['overLine'] = cv['footY'] - (oy + im.height)        # how far its lowest paint hangs over the anchor's line
-    json.dump({'canvas': cv, 'keys': index}, open(os.path.join(HERE, 'keys', 'index.json'), 'w'), indent=1)
+    for old in os.listdir(os.path.join(HERE, 'keys')):                   # a key of an earlier cut that keys.json names no more
+        if old.endswith('.png') and old[:-4] not in index:
+            os.remove(os.path.join(HERE, 'keys', old))
+    json.dump({'canvas': cv, 'riderSheetsUnevenByTheChestFit': spread, 'keys': index, 'beside': beside}, open(os.path.join(HERE, 'keys', 'index.json'), 'w'), indent=1)
 
     # layers.json: the seat and where it rides
     r_first = next(n for n in names_r if n != 'unused')
@@ -339,14 +406,18 @@ def main():
     layers = {
         'over': lay_['over']['clipPrefix'], 'under': lay_['under']['clip'], 'seat': seat, 'saddle': saddle,
         'back': back, 'riderFollows': follows,
+        'ridePlay': lay_['over']['ridePlay'],
         'how': ("Canvas px of keys.json's canvas, measured by cut-keys.py. `seat`: the middle of the paint that the rider's first key and the boar's first key share, "
                 "the boar's trunk at the middle of its rise and fall; every rider key is cut with its chest laid over the first key's, so the point is one for all of them. "
                 "`saddle`: where the seat rides over each boar key, the seat moved by `riderFollows` of that key's trunk's rise and fall (the lead, Dec 5, 2026, 4:27 AM MT: "
                 "`let the rider's layer ride a smooth saddle path of a pixel or two`). `back`: the trunk's whole rise and fall at each key, for the reader; the boar's "
                 "trunk lies on one column in every key, so the points differ down only. The boar's planted keys stand with their own lowest hoof on the anchor's line."),
     }
+    layers['how'] += (" `ridePlay`: the order the riding clip's keys are played in through one turn of the boar's loop, each as long as the next.")
+    for k in layers['ridePlay']:
+        if f"{lay_['over']['clipPrefix']}-ride-{k}" not in pic: stop(f'ridePlay names key {k}, which the riding clip does not hold')
     json.dump(layers, open(os.path.join(HERE, 'layers.json'), 'w'), indent=1)
-    print(len(place), 'keys written; boar factor', fb, 'rider factor', fr, '; trunk bob (canvas px)', {n: round(bob[n] - mean_bob, 1) for n in keys_b},
+    print(len(index), 'keys written;', len(beside), 'beside; boar factor', fb, 'rider factor', fr, '; trunk bob (canvas px)', {n: round(bob[n] - mean_bob, 1) for n in keys_b},
           '; seat', seat, '; lowest paint over the line', {n: cv['footY'] - (place[n][1] + height[n]) for n in keys_b}, '; on the line', planted)
 
 

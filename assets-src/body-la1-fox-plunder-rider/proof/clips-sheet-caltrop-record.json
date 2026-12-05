@@ -1,0 +1,215 @@
+{
+ "main": "739c642a",
+ "tree": "The tree of the floor's stills: main 739c642a with the bodies' and the knight's branches of this night merged over it (822105f3).",
+ "cells": [
+  {
+   "rider": "rider-caltrop-tell-1",
+   "boar": "move-1",
+   "say": "Tell 1: reaches back to the sack"
+  },
+  {
+   "rider": "rider-caltrop-tell-2",
+   "boar": "move-2",
+   "say": "Tell 2: draws its hooked knife"
+  },
+  {
+   "rider": "rider-caltrop-tell-3",
+   "boar": "move-3",
+   "say": "Tell 3, HELD as the rings fill: the knife at the sack"
+  },
+  {
+   "rider": "rider-caltrop-strike-1",
+   "boar": "move-4",
+   "say": "Strike: the sack slit, the caltrops pouring"
+  },
+  {
+   "rider": "rider-caltrop-recovery-1",
+   "boar": "move-5",
+   "say": "Recovery 1: sheathes the knife"
+  },
+  {
+   "rider": "rider-caltrop-recovery-2",
+   "boar": "move-6",
+   "say": "Recovery 2: looks ahead"
+  },
+  {
+   "rider": "rider-caltrop-recovery-3",
+   "boar": "move-7",
+   "say": "Recovery 3: urges the boar on"
+  }
+ ],
+ "seam": {
+  "rider-caltrop-tell-1": {
+   "riderEdgeOverBoarPx": 0,
+   "leastSharedPaintPx": 14706,
+   "loose": 1
+  },
+  "rider-caltrop-tell-2": {
+   "riderEdgeOverBoarPx": 0,
+   "leastSharedPaintPx": 15484,
+   "loose": 0
+  },
+  "rider-caltrop-tell-3": {
+   "riderEdgeOverBoarPx": 0,
+   "leastSharedPaintPx": 15763,
+   "loose": 1
+  },
+  "rider-caltrop-strike-1": {
+   "riderEdgeOverBoarPx": 0,
+   "leastSharedPaintPx": 19341,
+   "loose": 4
+  },
+  "rider-caltrop-recovery-1": {
+   "riderEdgeOverBoarPx": 0,
+   "leastSharedPaintPx": 17351,
+   "loose": 1
+  },
+  "rider-caltrop-recovery-2": {
+   "riderEdgeOverBoarPx": 0,
+   "leastSharedPaintPx": 15974,
+   "loose": 1
+  },
+  "rider-caltrop-recovery-3": {
+   "riderEdgeOverBoarPx": 0,
+   "leastSharedPaintPx": 16536,
+   "loose": 2
+  }
+ },
+ "steel": null,
+ "windows": {
+  "wide": {
+   "pxPerL": 80.0,
+   "step": 59,
+   "seed": 0,
+   "level": "LA1.4",
+   "capRow": "computer",
+   "handedView": {
+    "w": 24,
+    "h": 13.5,
+    "hudTop": 2.59375,
+    "hudOver": [
+     {
+      "part": "weapons",
+      "x": 0.25,
+      "y": 1.4375,
+      "w": 5.775,
+      "h": 1.0625
+     },
+     {
+      "part": "relics",
+      "x": 0.25,
+      "y": 2.5875000000000004,
+      "w": 5.775,
+      "h": 0.9
+     }
+    ],
+    "hudTray": 3.4875000000000003
+   },
+   "replaySha256": "cef60ff79573a65920ccca364caa5409a4e378f9d19af4181a5aed3f048e07ec",
+   "secondRideEqual": true,
+   "cell": [
+    184,
+    220
+   ],
+   "drawn": [
+    [
+     141,
+     142
+    ],
+    [
+     139,
+     141
+    ],
+    [
+     145,
+     149
+    ],
+    [
+     149,
+     144
+    ],
+    [
+     153,
+     148
+    ],
+    [
+     152,
+     153
+    ],
+    [
+     136,
+     151
+    ]
+   ]
+  },
+  "phoneUpright": {
+   "pxPerL": 96.442,
+   "step": 59,
+   "seed": 0,
+   "level": "LA1.4",
+   "capRow": "phone",
+   "handedView": {
+    "w": 12.22500324030027,
+    "h": 26.503060459887607,
+    "hudTop": 5.956967227779902,
+    "hudOver": [
+     {
+      "part": "weapons",
+      "x": 0.49771005558474385,
+      "y": 3.515077267567253,
+      "w": 4.790459285003159,
+      "h": 0.9020994757473481
+     },
+     {
+      "part": "relics",
+      "x": 0.49771005558474385,
+      "y": 4.479390500262694,
+      "w": 4.790459285003159,
+      "h": 0.7465650833771157
+     }
+    ]
+   },
+   "replaySha256": "ba8f3816c157d54b2db9e260e97e5fc9523541b5651ac360ea923175397427a5",
+   "secondRideEqual": true,
+   "cell": [
+    222,
+    265
+   ],
+   "drawn": [
+    [
+     170,
+     171
+    ],
+    [
+     167,
+     170
+    ],
+    [
+     175,
+     181
+    ],
+    [
+     180,
+     174
+    ],
+    [
+     185,
+     179
+    ],
+    [
+     183,
+     185
+    ],
+    [
+     164,
+     182
+    ]
+   ]
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The Fox Plunder-Rider, Caltrop Spill key by key, the rider's layer over the galloping boar on land 1's floor, wide and upright phone at 100 percent and wide at 300 on main 739c642a - 3962x1679.jpg",
+  "bytes": 1737939
+ },
+ "quality": 92
+}

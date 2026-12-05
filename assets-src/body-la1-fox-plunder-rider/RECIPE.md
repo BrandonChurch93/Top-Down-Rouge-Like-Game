@@ -4,7 +4,7 @@ Kept by knight_painter (Q4), by the lead's ruling of Dec 5, 2026, 3:44 AM MT (O1
 
 Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
-STATE (Dec 5, 2026, 5:10 AM MT): THE EIGHT BOAR KEYS UNDER THE RIDING CLIP, IN MOTION, for the lead's eye (FOX 4). Thirteen keys are cut (the boar's eight gallop keys under; five keys of the rider's layer over: the riding clip of two, the rest's two, the held key of Knife Flick's tell), each layer's edge and flash are made, `layers.json` stands. NOT YET: the tells, the baked clips, `part.json` in a commit (the pack takes every folder that holds one, so it stays out until the whole part stands; `make-part.py` writes it), nothing in a pack, no code of the game. 9 takes made, 5 kept.
+STATE (Dec 5, 2026, 5:41 AM MT): THE TWO TELLS OF THE RIDER'S LAYER, KEY BY KEY, for the lead's eye (FOX 5): Caltrop Spill and Knife Flick, each tell 1 to 3, strike, recovery 1 to 3, over the galloping boar; the riding clip of two keys from one new sheet. 26 keys are cut (the boar's eight gallop keys under; 18 keys of the rider's layer over: the riding clip's two, the rest's two, Caltrop Spill's seven, Knife Flick's seven), each with its edge and its flash; four more pictures lie in `beside/` (cut as keys are, no keys of the part: the three-knife tell keys and the two riding keys of the sheets before); `layers.json` stands. NOT YET: the baked clips (Wheel and Gore, Head Off, the opening pose, flinch, entry, escape, death), `part.json` in a commit (the pack takes every folder that holds one, so it stays out until the whole part stands; `make-part.py` writes it), nothing in a pack, no code of the game. 14 takes made, 10 kept.
 
 ## What is here
 
@@ -30,7 +30,8 @@ STATE (Dec 5, 2026, 5:10 AM MT): THE EIGHT BOAR KEYS UNDER THE RIDING CLIP, IN M
 - Tool: `generate_image` of the workspace, `model: "gpt_image_2_6_flare"` named in every call, `background: "transparent"`, `aspect_ratio: "16:9"` asked. MEASURED on each file's own PNG chunk `caBX`: `gpt-image-2.6-flare`. Not the tool's default choice, not `seedream_5`.
 - Passed in, in this order: (1) `passed-in/EN5-3-fox-plunder-rider-crop.png`; (2) the approved sheet `references/approved/Dusk Knight - Approved - EN5 - Borderland Keep bosses B - 1672x941.png`; for t2 and t3 alone (3) `passed-in/t1-move-stretched-crop.png`.
 - For the two layers: `t1_boar.png` was passed `original/t4_move.png` alone; `t1_rider.png` the crop, the approved sheet and `original/t1_rest.png`; `t2_boar.png` was passed `passed-in/t1-boar-ground-line.png` alone; `t1_between.png` was passed `passed-in/t1-boar-four.png` alone (the kept `t1_boar.png` with its fifth figure blanked).
-- Date: Dec 5, 2026, 4:01 AM to 4:54 AM MT.
+- For the rider's tells and the riding clip: `t1_caltrop.png`, `t1_knife.png`, `t1_recover.png` and `t1_ride.png` were each passed `original/t1_rider.png` alone; `t1_oneknife.png` was passed `original/t1_knife.png` alone.
+- Date: Dec 5, 2026, 4:01 AM to 5:35 AM MT.
 
 ## The takes
 
@@ -45,6 +46,11 @@ STATE (Dec 5, 2026, 5:10 AM MT): THE EIGHT BOAR KEYS UNDER THE RIDING CLIP, IN M
 | `t1_rider.png` | `6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d` | 2172x724 | Dec 5, 2026, 4:31 AM | crop, EN5, `original/t1_rest.png` | KEPT, THE RIDER'S LAYER: the fox with the chest and no boar, five figures: riding (`rider-rest-1`), riding with the hem lifted (not used yet), the glance back (`rider-rest-2`), the hand on the chest (`rider-rest-3`), the arm cocked with three knives (`rider-knife-tell-3`). Two coins a figure |
 | `t2_boar.png` | `e507302fa36c60b9f51adafa197378a440207924c069e70958edc4076a0e42b4` | 2172x724 | Dec 5, 2026, 4:34 AM | `passed-in/t1-boar-ground-line.png` (t1_boar with a red ground line drawn under it) | THROWN AWAY: asked to lengthen the hind push's hind legs down to the line; the hooves still hung 38 px of the take over it and the whole sheet moved up 10 px |
 | `t1_between.png` | `427c2378b3b29acbb2cdb7e1bef29ad5c031b6fb9591053807d8a99fad7e91f4` | 2172x724 | Dec 5, 2026, 4:54 AM | `passed-in/t1-boar-four.png` (t1_boar, its fifth figure blanked) | KEPT, THE BOAR'S FOUR IN-BETWEEN KEYS: hind reach, hind leaving, fore touch, fore leaving; the body, the saddle and the size held (the four came about a tenth larger and spread anew over the sheet; the cut's fit takes that up). |
+| `t1_caltrop.png` | `c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472` | 2172x724 | Dec 5, 2026, 5:12 AM | `original/t1_rider.png` alone | KEPT, CALTROP SPILL: reaching back to the sack, drawing the hooked knife, the knife at the sack (held), the slit with the caltrops falling, sheathing: `rider-caltrop-tell-1` to `-3`, `rider-caltrop-strike-1`, `rider-caltrop-recovery-1`. FAULT named on its sheet: the sack hangs from the chest and comes in front of the knee, the spill falls over the boar's shoulder. |
+| `t1_knife.png` | `f2072622155fe37ffaffe5509766ba66c9e6be1af08f77ac28276a3f55a1d017` | 2172x724 | Dec 5, 2026, 5:12 AM | `original/t1_rider.png` alone | KEPT: twisting round (`rider-knife-tell-1`), the throw with the hand empty (`rider-knife-strike-1`), turning forward (`rider-knife-recovery-1`). Its figures 2 and 3, the card's three knives fanned and the arm cocked with three, are cut to `beside/` and are no keys: at 100 percent of the wide window each blade is one pixel of steel between two dark edges. |
+| `t1_recover.png` | `441bada2604efc6a6e3af0816e51e80dbe0da96dc820ee1bee7b0171ffe56d10` | 2172x724 | Dec 5, 2026, 5:12 AM | `original/t1_rider.png` alone | KEPT: looking ahead, urging the boar on (`rider-caltrop-recovery-2`, `-3`), grabbing the reins, leaning into the run (`rider-knife-recovery-2`, `-3`). Its fifth figure, asked as the riding clip's in-between, is NO KEY: it came with the hood up and its outline 14 px (wide window) from the riding keys'. |
+| `t1_oneknife.png` | `2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372` | 2172x724 | Dec 5, 2026, 5:29 AM | `original/t1_knife.png` alone | KEPT, ONE BROAD KNIFE (the lead, 4:54 AM: `show the arm with one knife beside it and say which reads`): `rider-knife-tell-2` (the knife shown) and `rider-knife-tell-3` (the arm cocked, held). PICK: these are the part's keys, for the blade reads at 100 percent; the three-knife keys lie beside. |
+| `t1_ride.png` | `e1ee09187db95de493d2bc45b8a7178bee39762bb7aaa102d0271b9597ad3ad0` | 2172x724 | Dec 5, 2026, 5:34 AM | `original/t1_rider.png` alone | KEPT, THE RIDING CLIP: the whole clip asked in one take as five steps of one swing; its figures 3 and 4 are `rider-ride-1`, `rider-ride-2` (the two that lie nearest each other by their outlines); figures 1, 2 and 5 are no keys. |
 
 ## What failed, and what held
 
@@ -55,6 +61,8 @@ STATE (Dec 5, 2026, 5:10 AM MT): THE EIGHT BOAR KEYS UNDER THE RIDING CLIP, IN M
 - NOT HELD (t2_boar): legs made longer to reach a ground line, by words or by a red guide line drawn into the picture passed in. So the hind push is planted by moving the whole key down, and the trunk sinks with it.
 - HELD (t1_between): the in-between legs asked figure by figure as `ONE MOMENT LATER in the gallop, halfway to the pose of the next figure of image 1`, `ONLY THE BOAR'S FOUR LEGS CHANGE`. NOT HELD there: each figure's place and size on the sheet (four figures were spread anew over the width, a tenth larger).
 - NOT HELD in any take: `exactly two or three coins` (four or five came); figure 1 as an exact copy of the approved pose in the gallop's sheet (t4 gave a gathered key instead).
+- HELD (t1_caltrop, t1_knife, t1_recover, t1_oneknife, t1_ride): a kept sheet passed in ALONE and asked again with `these stay exactly as image 1 paints them` and `ONLY ... CHANGE`: the fox, the chest and the look hold. NOT HELD by any of them: the size to the pixel (a sheet comes 2 to 8 percent larger or smaller than the sheet passed in, and its own figures a few percent apart), the hood (up in some figures, down in others), the count of coins, a figure `exactly as` another (five figures asked as one traced pose with only the hem, the tail and the coins swinging lie 3.5 to 10 px apart by their outlines at the wide window's size).
+- HELD (t1_oneknife): ONE broad blade `as long as the fox's whole head ... as wide as the fox's muzzle` came broad and bright. NOT HELD (t1_knife): three knives `with broad leaf-shaped blades`: they came thin.
 
 ## The gallop as a loop (FOX 2, Dec 5, 2026, 4:25 AM MT; the lead's order of 4:17 AM)
 
@@ -81,6 +89,18 @@ STATE (Dec 5, 2026, 5:10 AM MT): THE EIGHT BOAR KEYS UNDER THE RIDING CLIP, IN M
 - THE SLIDE and THE RATE, MEASURED by `layers-sheet.py` on the drawn cells: see the sheet's lines and `proof/layers-sheet-record.json`. A row of eight cells holds one piece of floor, so the slide is seen within a row.
 - THE CLIPS: 180 frames at the rules' 60 a second, a band of the game's own still at 100 percent with the body moving over it by the ground a tick, the keys by `keyAt`'s rule; made by ffmpeg from the same cells' code; under `out/work/bodies-q4/fox/`; not committed (no film is).
 - THE DEPARTURES from the approved picture, taken as departures by the lead at 4:54 AM, nothing owed: two coins, not three; the reins lie on the boar's neck, not in his fist; both his boots show on the near side.
+
+## The rider's tells and the riding clip again (FOX 5, Dec 5, 2026, 5:41 AM MT; the lead's rulings of 5:11 AM)
+
+- THE RULING: `the three tells with knives that read as knives at 100 percent`; `one in-between rider key, one take, with the tells' rider sheet`; `say in the tells' sheet whether the scene lays his contact shadow once the part is in a pack`. Caltrop Spill and Knife Flick are keys of the rider's layer over the galloping boar (4:27 AM); Wheel and Gore is baked and comes with the baked clips.
+- THE KEYS, by the card's rows (`game-plan/boss-cards/LA1-borderland-keep.md` l.169, l.170): `rider-caltrop-tell-1` to `-3`, `rider-caltrop-strike-1`, `rider-caltrop-recovery-1` to `-3`; `rider-knife-tell-1` to `-3`, `rider-knife-strike-1`, `rider-knife-recovery-1` to `-3`. Each set's frames are named in order from 1 (the giants' painter, 4:53 AM).
+- HOW A FURTHER RIDER SHEET IS CUT (`keys.json`, `layers.over.more`; `cut-keys.py`): each figure is laid over the rider's first figure by the chest (the left share), at factors round the rider's; the sheet's ONE factor is the middle one. THE MEASURE IS COARSE, and I say so because I changed its guard in this rev: the first guard (every figure within 3 percent of the sheet's middle) stopped on t1_caltrop; by the same measure the KEPT rider sheet's own five figures lie up to a tenth from their middle, so the measure cannot say 3 percent. The guard now: a further sheet may be no more uneven by this measure than the kept sheet is; each sheet's unevenness is written to `keys/index.json`. Other measures I tried by hand (the lower half laid over, matched features, the figures' heights) put a sheet's figures within about 3 to 4 percent of each other: STATED, no test holds it. The fault it leaves is named on the sheets: his size may differ by about 3 percent between keys of two sheets.
+- THE LOOSE PIECES are counted on the WRITTEN key now (the pieces of paint less the body), not on the take, where a coin near the chest was joined to the body; `keys.json`'s `looseBeside` allows the strike of Caltrop Spill its caltrops beside the coins.
+- THE KNIVES (PICK, mine; two names in `keys.json` turn it back): the part's `rider-knife-tell-2` and `-3` hold ONE broad knife. MEASURED by `clips-sheet.py` on the drawn cell of the wide window at 100 percent: the one broad knife 134 px of bright steel in one piece 31.1 px long and 6.2 px thick; the card's three knives 18 px of bright steel in four pieces each 1 px thick. The strike's key shows the hand empty: the knives in flight are the game's.
+- THE RIDING CLIP (PICK, mine): two keys still, figures 3 and 4 of ONE sheet asked as the whole clip (`t1_ride.png`). MEASURED by `layers-sheet.py` on the two keys' outlines at the wide window's size: 3.5 px at the most, 95 of a hundred points within 2.7 px, 1.0 px on the average; the two keys of FOX 4 by the same measure 7.6, 4.7 and 2.1 (FOX 4 said 5.8: that was one way of the measure only, from the first key's outline to the second's; both ways it is 7.6). A true in-between did not come from the tool in two tries. `layers.json` names the order the clip is played in (`ridePlay`).
+- `beside/`: a figure named `beside-<name>` in `keys.json` is cut as a key is and written there with its edge (`edge-<name>.png`); it is no key and no frame of the part; a sheet shows it beside a key.
+- THE CONTACT SHADOW, STATED from the code read in my tree (not run): the big bodies' painter lays the shared shadow at the feet of every big body by its look's share (`src/world/bodies/big/painter.ts` l.43 to l.46), and the Ogre wears `bossShadowShare()` (`ogre.ts` l.99, `plan.ts` l.215). The Fox's own laying code is not written yet, so that he wears it is UNKNOWN until it stands.
+- `clips-sheet.py <sheet> <main> "<the tree's words>"` with `look.json`'s `clips`: a sheet a clip, its keys at 100 percent of the wide window and of the upright phone and at 300 percent of the wide window, on land 1's floor from the game's own page; what it proves before it writes stands in its head; `proof/clips-sheet-<sheet>-record.json` holds every measure.
 
 ## The prompts, whole
 
@@ -252,4 +272,118 @@ Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the
 Fully transparent background. No ground, no floor, no cast shadow, no dust, no dirt clods, no motion lines, no speed streaks, no glow, no sparkle stars, no breath cloud, no blood, no text, no letters, no numbers, no labels, no frames, no borders.
 
 COLOUR RULE: no magenta, pink, rose or crimson anywhere on the figure but the boar's own snout; warm glows are amber, orange or gold.
+```
+
+### `original/t1_caltrop.png`
+
+```
+Image 1 is a sprite sheet of five figures in one row on a transparent background: one same red fox in a teal hooded cloak and gold-trimmed armour, sitting astride with no mount under it, and directly behind it its open iron-bound wooden treasure chest heaped with gold coins, two crowns, a goblet and gems; the fox's bushy orange tail with its white tip streams out to the left under the chest, and two small gold coins hang in the air behind the chest.
+
+Redraw this same sheet with exactly five figures in one row, each where a figure of image 1 stands and exactly as large. In every figure these stay exactly as image 1 paints them: the fox's head, white muzzle, ears and hood, the teal cloak with its gold flecks, the golden shoulder plate and armour, the brown gloves, the bent near leg with the knee forward and the boot hanging down, the chest with its same heap, the tail, the two coins behind the chest, the dark outline, the colours and the brushwork. The bottoms of the five chests stay on one horizontal line. There is no boar, no saddle and no rein anywhere; under the fox's seat and the chest's bottom there is nothing but the fox's hanging boot and, in this sheet, ONE NEW THING: a small sack.
+
+THE SACK, the same in every figure that has it: one small bulging sack of pale tan burlap tied at its neck with a dark cord, as big as the fox's head, hanging by its cord from the front near corner of the chest, close behind the fox's hip, its belly hanging down below the chest's bottom beside the fox's thigh. It is plain to see against the chest and the cloak.
+
+ONLY THE FOX'S HEAD, SHOULDERS AND TWO ARMS CHANGE from figure to figure, and what its hands hold. The five figures are five moments of one act, left to right: the fox slits the sack to spill caltrops behind it.
+
+1. Reaching back to the sack: the fox turns its head down and back toward the sack and reaches its rear arm back and down, the gloved hand closing on the sack's neck. Its forward hand stays low in front, closed as if on reins (no rein is drawn).
+2. Drawing the knife: the rear hand grips the sack's neck; the forward hand has come across the fox's body and draws a short knife with a HOOKED, curved blade of bright polished steel from a dark sheath at its belt, the blade half out of the sheath. The fox looks at the sack.
+3. The knife held at the sack, a held pose: the rear hand holds the sack out a little from the chest by its neck; the other hand holds the hooked knife with its bright curved blade laid against the sack's belly, the hooked tip at the burlap, not yet cutting. The fox looks back over its rear shoulder to the left with a sly grin and narrowed eyes, ears pricked. The blade is bright silver-white with a hard white highlight and a dark outline, plain to see against the tan sack.
+4. The slit: the knife has ripped downward and is held low, just under the sack; the sack's belly gapes open in one long dark slit and a short thick spill of small grey iron caltrops (little four-spiked iron stars with pale glints, eight to ten of them) pours out of the slit and falls down and back to the left, in the air under the sack. The spill is short: its lowest caltrop is no lower than the sole of the fox's hanging boot. The fox bares its teeth in a grin, looking back to the left.
+5. Sheathing the knife: the sack hangs empty, flat and limp from its cord, its slit open, no caltrop left; the fox faces forward again to the right and pushes the hooked knife back into the sheath at its belt with its forward hand, the blade half in; the rear hand comes forward, low.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Wide clear empty space between the figures and a wide empty margin at the left and right edges: nothing is cut off by the picture's edge, and no figure touches another.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no motion lines, no speed streaks, no glow, no sparkle stars, no blood, no text, no letters, no numbers, no labels, no frames, no borders.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glows are amber, orange or gold.
+```
+
+### `original/t1_knife.png`
+
+```
+Image 1 is a sprite sheet of five figures in one row on a transparent background: one same red fox in a teal hooded cloak and gold-trimmed armour, sitting astride with no mount under it, and directly behind it its open iron-bound wooden treasure chest heaped with gold coins, two crowns, a goblet and gems; the fox's bushy orange tail with its white tip streams out to the left under the chest, and two small gold coins hang in the air behind the chest.
+
+Redraw this same sheet with exactly five figures in one row, each where a figure of image 1 stands and exactly as large. In every figure these stay exactly as image 1 paints them: the fox's head, white muzzle, ears and hood, the teal cloak with its gold flecks, the golden shoulder plate and armour, the brown gloves, the bent near leg with the knee forward and the boot hanging down, the chest with its same heap, the tail, the two coins behind the chest, the dark outline, the colours and the brushwork. The bottoms of the five chests stay on one horizontal line. There is no boar, no saddle and no rein anywhere; under the fox's seat and the chest's bottom there is nothing but the fox's hanging boot.
+
+ONLY THE FOX'S HEAD, SHOULDERS, CHEST AND TWO ARMS CHANGE from figure to figure, and what its hands hold. The five figures are five moments of one act, left to right: the fox twists round in its seat and throws three knives backward, to the left, over its treasure chest.
+
+THE KNIVES, the same wherever they are drawn: three throwing knives with broad leaf-shaped blades of BRIGHT POLISHED STEEL, pale silver-white with a hard white highlight down each blade and a clean dark outline round each blade, each blade as long as the fox's forearm, with a short dark grip. They are spread WIDE APART like the three ribs of an open fan, with a clear empty gap as wide as a blade between one blade and the next, so that each of the three blades is seen whole and apart, against empty background and not against the chest or the cloak. They are knives, hard and shining; they must not look like feathers, leaves or claws.
+
+1. Twisting round: the fox has turned its shoulders and its head back to the left and looks back over the chest with narrowed eyes; its rear hand has gone to its belt at the hip and grips three knife grips there, the blades still down in a dark sheath; the forward hand stays low in front, closed as if on reins (no rein is drawn).
+2. The knives fanned: the fox, twisted round to the left, holds its rear hand up in front of its own shoulder at the height of its muzzle with the three knives fanned between its gloved fingers, the three bright blades pointing up and spread wide; it looks at its target to the left, teeth bared.
+3. Arm cocked, a held pose: the fox's chest and face are turned back to the left; the throwing arm is raised and bent, cocked back with the hand high above and behind its head (to the right of and above the head, over empty background), the three knives fanned in that hand, the three bright blades pointing up and to the right, spread wide with empty background between them; the other hand low in front as if on reins. Eyes narrowed on the target to the left, teeth bared.
+4. The throw: the throwing arm has whipped over and is flung out straight to the left above the chest, the gloved hand open with the fingers spread, EMPTY: the knives have left it and are not drawn anywhere in this figure. The fox's shoulders follow the throw, its muzzle pointing left, mouth open in a snarl.
+5. Turning forward: the fox's shoulders and head are half-way back round to the right, the head looking forward to the right, the throwing arm coming down across its body toward its front, the hand empty; the other hand low in front.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Wide clear empty space between the figures and a wide empty margin at the left and right edges: nothing is cut off by the picture's edge, and no figure touches another.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no motion lines, no speed streaks, no glow, no sparkle stars, no blood, no text, no letters, no numbers, no labels, no frames, no borders.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glows are amber, orange or gold.
+```
+
+### `original/t1_recover.png`
+
+```
+Image 1 is a sprite sheet of five figures in one row on a transparent background: one same red fox in a teal hooded cloak and gold-trimmed armour, sitting astride with no mount under it, and directly behind it its open iron-bound wooden treasure chest heaped with gold coins, two crowns, a goblet and gems; the fox's bushy orange tail with its white tip streams out to the left under the chest, and two small gold coins hang in the air behind the chest.
+
+Redraw this same sheet with exactly five figures in one row, each where a figure of image 1 stands and exactly as large. In every figure these stay exactly as image 1 paints them: the fox's head, white muzzle, ears and hood, the teal cloak with its gold flecks, the golden shoulder plate and armour, the brown gloves, the bent near leg with the knee forward and the boot hanging down, the chest with its same heap, the tail, the two coins behind the chest, the dark outline, the colours and the brushwork. The bottoms of the five chests stay on one horizontal line. There is no boar, no saddle and no rein anywhere; under the fox's seat and the chest's bottom there is nothing but the fox's hanging boot.
+
+ONLY THE FOX'S HEAD, SHOULDERS AND TWO ARMS CHANGE from figure to figure, and in figure 5 the cloak's hem and the tail's tip. The fox faces forward, to the right, in all five; it holds nothing in its hands; there is no sack and no knife.
+
+1. Looking ahead: the fox sits upright and looks straight ahead to the right with its ears pricked forward, both hands low in front of it, closed as if on reins (no rein is drawn).
+2. Urging on: the fox leans far forward and low, its forward arm thrown out ahead and pointing forward to the right, its rear hand raised behind it, open, about to slap down; its mouth open in a yip, ears forward.
+3. Grabbing the reins: the fox leans forward and reaches both arms down and forward, both gloved hands just closing into fists low in front of its knee as if catching reins (no rein is drawn); it looks down at its hands.
+4. Leaning into the run: the fox is crouched low and far forward over where the boar's neck would be, its head down and thrust forward, ears laid flat back along the hood, elbows tucked in, both fists low in front.
+5. The riding pose half-way between figure 1 and figure 2 of image 1, for a loop with them: the fox exactly as in figure 1 of image 1, leaning forward and looking ahead, both hands low in front; the cloak's hem and the tail's tip are lifted exactly half as far as figure 2 of image 1 lifts them, and the heap in the chest sits half-way between the two.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Wide clear empty space between the figures and a wide empty margin at the left and right edges: nothing is cut off by the picture's edge, and no figure touches another.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no motion lines, no speed streaks, no glow, no sparkle stars, no blood, no text, no letters, no numbers, no labels, no frames, no borders.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glows are amber, orange or gold.
+```
+
+### `original/t1_oneknife.png`
+
+```
+Image 1 is a sprite sheet of five figures in one row on a transparent background: one same red fox in a teal hooded cloak and gold-trimmed armour, sitting astride with no mount under it, its open iron-bound treasure chest heaped with gold directly behind it, its bushy tail streaming to the left under the chest and small gold coins in the air behind the chest. The five figures are five moments of one act: the fox twists round and throws knives backward. In figure 2 it holds three thin knives fanned in front of its chest; in figure 3 its arm is cocked high with three thin knives fanned in its raised hand.
+
+Redraw this same sheet with exactly five figures in one row. Each figure stays exactly where it is in image 1 and exactly as large, and everything in it stays exactly as image 1 paints it: the fox's head and where it looks, the hood, the cloak, the armour, both arms and where each hand is, the bent leg and the boot, the chest and its heap, the tail, the coins, the dark outline, the colours and the brushwork. Figures 1, 4 and 5 are redrawn with no change at all.
+
+THE ONLY CHANGE, in figures 2 and 3: where the hand holds three thin knives, it now holds ONE BIG THROWING KNIFE instead, and no other knife. The one knife: a single broad, heavy, leaf-shaped dagger blade of BRIGHT POLISHED STEEL, pale silver-white all over with a hard white highlight down its middle and a clean dark outline round it, with a short dark grip in the fox's gloved fist and a small gold cross-guard. The blade is as long as the fox's whole head from chin to ear tip and as wide at its widest as the fox's muzzle: a big, plain, unmistakable knife, far broader than the thin knives of image 1.
+In figure 2 the fox holds the one knife upright in front of its shoulder, the broad blade pointing straight up, standing clear above the fox's glove against the empty background beside its head, not against the chest.
+In figure 3 the one knife is in the raised, cocked hand high above the head: the broad blade points up and to the right, the whole blade against empty background, well clear of the fox's ears and of the goblet on the chest.
+It is one knife, hard and shining; it must not look like a feather, a leaf, a claw or a sword.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Wide clear empty space between the figures and a wide empty margin at the left and right edges: nothing is cut off by the picture's edge, and no figure touches another.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no motion lines, no speed streaks, no glow, no sparkle stars, no blood, no text, no letters, no numbers, no labels, no frames, no borders.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glows are amber, orange or gold.
+```
+
+### `original/t1_ride.png`
+
+```
+Image 1 is a sprite sheet of five figures in one row on a transparent background: one same red fox in a teal cloak and gold-trimmed armour, its hood down behind its head and both ears showing, sitting astride with no mount under it, and directly behind it its open iron-bound wooden treasure chest heaped with gold coins, two crowns, a goblet and gems; the fox's bushy orange tail with its white tip streams out to the left under the chest, and two small gold coins hang in the air behind the chest. Figure 1 of image 1 is the fox riding with the cloak's hem and the tail hanging LOW. Figure 2 of image 1 is the same fox riding with the cloak's hem and the tail swung UP a little.
+
+Draw a new sheet with exactly five figures in one row, evenly spaced, all five exactly as large as figure 1 of image 1. ALL FIVE FIGURES ARE THE SAME RIDING FOX IN THE SAME POSE, the pose of figure 1 of image 1, as if traced from it five times: the same head looking forward to the right, the hood down, both ears up, the same white muzzle and narrowed eyes, the same shoulders, the same golden shoulder plate, the same two arms with both gloved fists held low in front as if on reins (no rein is drawn), the same bent near leg with the knee forward and the boot hanging down, the same chest with exactly the same heap, crowns and goblet on it. None of that moves or changes at all from figure to figure: no head turn, no arm movement, no lean.
+
+THE ONLY THING THAT DIFFERS between the five figures is how far three soft things have swung, in five small even steps of one smooth swing, as a cloak and a tail swing on a galloping rider:
+- the lower hem of the teal cloak behind the fox's hip,
+- the bushy tail and its white tip,
+- the two small gold coins in the air behind the chest.
+Figure 1: all three at their LOWEST, exactly as figure 1 of image 1 paints them.
+Figure 5: all three at their HIGHEST, exactly as figure 2 of image 1 paints them: the hem lifted, the tail lifted, the coins a little higher.
+Figure 2: one quarter of the way from figure 1 to figure 5. Figure 3: exactly half-way. Figure 4: three quarters of the way.
+The swing is small: from figure 1 to figure 5 the tail's tip rises by about the width of the fox's fist, and each step between neighbours is a quarter of that.
+
+There is no boar, no saddle and no rein anywhere; under the fox's seat and the chest's bottom there is nothing but the fox's hanging boot. The bottoms of the five chests stay on one horizontal line.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Wide clear empty space between the figures and a wide empty margin at the left and right edges: nothing is cut off by the picture's edge, and no figure touches another.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no motion lines, no speed streaks, no glow, no sparkle stars, no blood, no text, no letters, no numbers, no labels, no frames, no borders.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glows are amber, orange or gold.
 ```

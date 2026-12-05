@@ -84,8 +84,13 @@ def main():
         dx, dy = round(sx - layers['seat'][0]), round(sy - layers['seat'][1])   # the rider is drawn this far from its own canvas
         m = np.roll(m, (-dy, -dx), axis=(0, 1))                                  # so the boar lies here in the rider's canvas
         under_any = m if under_any is None else (under_any | m)
-    for name in names:
-        im = np.array(Image.open(os.path.join(HERE, 'keys', name + '.png')).convert('RGBA'))
+    bdir = os.path.join(HERE, 'beside')                                 # a choice shown beside a key on a sheet (cut-keys.py): its edge by the same rule, no key of the part
+    for old in [f for f in os.listdir(bdir) if f.startswith('edge-')] if os.path.isdir(bdir) else []:
+        os.remove(os.path.join(bdir, old))
+    besides = sorted(n[:-4] for n in os.listdir(bdir) if n.endswith('.png')) if os.path.isdir(bdir) else []
+    for name in names + besides:
+        is_b = name in besides
+        im = np.array(Image.open(os.path.join(HERE, 'beside' if is_b else 'keys', name + '.png')).convert('RGBA'))
         a = im[..., 3].astype(float)
         m = a >= level
         # the signed distance to the contour in pixels: above 0 inside the paint
@@ -97,16 +102,23 @@ def main():
         out[..., :3] = np.round((dark * cd[..., None] + pale * ci[..., None]) / w).astype(np.uint8)
         out[..., 3] = np.round(total * 255).astype(np.uint8)
         out[out[..., 3] == 0] = 0
-        if name in over:
+        if name in over or is_b:
             out[under_any] = 0
         if out[0].any() or out[-1].any() or out[:, 0].any() or out[:, -1].any():
             raise SystemExit(f'{name}: the edge touches the canvas; the canvas of keys.json is too small')
+        if is_b:
+            Image.fromarray(out, 'RGBA').save(os.path.join(bdir, 'edge-' + name + '.png'), optimize=True)
+            continue
         Image.fromarray(out, 'RGBA').save(os.path.join(HERE, 'edge', name + '.png'), optimize=True)
         fl = np.zeros_like(im)
         fl[..., :3] = 255
         fl[..., 3] = im[..., 3]
         fl[fl[..., 3] == 0] = 0
         Image.fromarray(fl, 'RGBA').save(os.path.join(HERE, 'flash', name + '.png'), optimize=True)
+    for sub in ('edge', 'flash'):                                       # the edge and the flash of a key that is no more
+        for old in os.listdir(os.path.join(HERE, sub)):
+            if old.endswith('.png') and old[:-4] not in names:
+                os.remove(os.path.join(HERE, sub, old))
     trail(names)
     print(f'{len(names)} keys: edge/ and flash/ written ({outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory at {PX_PER_L:.1f} px a L, the pale line at strength {pale_share})')
 
