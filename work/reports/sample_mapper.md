@@ -6,7 +6,7 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
-## LANDRULES rev 27, handed in FOR T48: a held carrier and its outline (Dec 5, 2026, 8:37 AM MT)
+## LANDRULES rev 27, handed in FOR T48: a held carrier and its outline (Dec 5, 2026, 8:36 AM MT)
 
 `src/data/MANIFEST.json` not moved by me. Branch agent/land-rules-forming
 a652f79d533f3303b90895c9c6794e0b7e0acecc = rev 26 (eff87435) + two commits, the trailer once on each: red
