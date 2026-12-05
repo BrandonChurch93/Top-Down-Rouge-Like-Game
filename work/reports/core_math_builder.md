@@ -1,5 +1,78 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 35, on main c2535c66 (T48 landed), for T49: the split's two cues, B221 and R017's ends move with the data's DV64, over the riders' child 35ad3c59 (Dec 5, 2026; written 4:11 PM MT)
+
+The order. The lead, 1:19 PM MT: "the three data lines ride the next round by your one child over the datas
+sha; SOUND 35 with R017 ending at app.goldCount end OR app.chestShow skip: YES; B221 as you read it." The
+lead, 2:30 PM MT: "ONE child that turns tests/sound green on DV64s data (the third end app.chestShow cut is in
+it), based on the rides head and handed in over it with its whole run." The lead, 3:51 PM and 4:01 PM MT: "ONE
+sha over the riders child 35ad3c594cdc8426ab7ce3409e14b966de6d5f93 ... with the merge, the five quick tools,
+tsc and the whole of tests/sound alone; no whole run of the suite, said in the hand-in."
+
+Commits over the section below (6401f195): 867e37cf (merge of main c2535c66), 0fbe34a0 (RED:
+tests/sound/moved.test.ts), 553191f0 (merge of the data's DV64 26e5bcf2), 0dc6e2b7 (GREEN), 057fc9b4 (merge of
+the rides head a3db6945), 1342a198 (deaf.json by its tool on that tree), 9059d06b (merge of the riders' child
+35ad3c59), and this report. All merges, no rebase, no force. src/data/MANIFEST.json moves only by the data's
+DV64, not by me. Files of src that move by me: src/sound/ends.json (R017, made by its tool). Of the tests:
+tests/sound/moved.test.ts (new), tests/sound/gen/pairing-gen.ts, tests/sound/gen/ends-gen.ts,
+tests/sound/deaf.json (made by its tool).
+
+WHAT IT HOLDS:
+- E076 and E077 ("Split on a fall", the family's row and the elite's onDeath view): the maker lays them on
+  `enemyBeat <body>|split`, as the data's view does now, and no more on the fall. The young of a split carry
+  the body's name, so a line on the fall sounded at each of theirs too.
+- B221 (the Ettin's three ice chunks): the maker lays it on `attackBeat enemy_la5_avalanche_ettin|Two-Head
+  Quarrel|strike`, the name under which the rules lay a chunk's ring (src/sim/boss/breaker-la5.ts), and no
+  more on the strike of Quake Stomp ("not the landing of the stomp itself", cues.tsv l.533).
+- R017 ("Gold counts up", a loop): it ends at `app.goldCount end` (R018 sounds), at `app.chestShow skip`
+  (R004 sounds) and at `app.chestShow cut` (no cue; a count cut with no Skip, Reduce Motion in mid count).
+  src/sound/ends.json and the data's view of the ends hold the three lines in that order.
+- tests/sound/moved.test.ts (7 tests): each of the three moves, on the maker and on what the engine is asked.
+- tests/sound/deaf.json, 20 words to 18: `enemyBeat 2 split`, `attackBeat 2 Two-Head Quarrel` and
+  `hazardEnded.owner 2 Two-Head Quarrel` leave; ONE COMES, `attackBeat 2 Cut Loose`. It is the signature of
+  the Draugr Sled-Robber, the Runner of land 5 (src/sim/boss/runner-la5.ts, the boss builder's; its tell is
+  said since 727547d6, "Cut Loose's tell said on the tick the beat is laid"). The plan gives that card no cue
+  on an attack's beat: B239 sounds at a moment of the boss ("the slash that ends the 0.9 s release ring") and
+  B240 at the drop into the Opening pose (cues.tsv l.551, l.552). So the list holds the word, as it holds Buck
+  the Downdraft, and no line is made up for it.
+- The pairing has no cue ahead of the data's view (src/sound/pairing-ahead.json is `{}`).
+
+MEASURED (this machine, niced, one at a time; nothing beside a run but reads of files):
+- RED on 0fbe34a0, 1:29 PM: tsc 0; tests/sound/moved.test.ts 5 failed, 2 passed of 7.
+- On 553191f0 + the makers (the tree of 0dc6e2b7 but deaf.json), 1:52 to 1:56 PM: tsc 0; the tools of the
+  pairing (9 passed, 1,356 cues, 0 ahead), the ends (11 passed after the write), the callers (3 passed), owed
+  (4 passed), the arms (5 passed): no list but ends.json moved; moved + elite + pairing + ends + count +
+  callers 6 files, 57 passed, 0 failed, 92.12 s. The tool of deaf.json there, ALL rides: 6 passed, 3,712.07 s
+  (1:56:45 to 2:58:39 PM), 20 words to 17.
+- On 057fc9b4 (with the rides head a3db6945), 3:00 PM: tsc 0; pairing 9 passed, ends 11 passed, callers 3
+  passed. THE TOOL OF deaf.json, the file removed first so that a word can come: 6 passed, 3,538.33 s (3:00:45
+  to 3:59:45 PM); 88 rides (16 of the first levels, 48 deep of levels 4, 7 and 10, 24 of a knight kept alive);
+  18 words, 2 cards. THE DEEP AND THE KEPT RIDES WERE RIDDEN ON 057fc9b4, not on this sha: the riders' child
+  over it moves no file of src or tests (nine paths: replays/, bots/out/LA1.1.md, his report; read by git
+  status at the merge, and the lead's check by git of 3:22 PM).
+- On 9059d06b (this sha but the report), 4:00 to 4:10 PM: tsc 0; the five quick tools (pairing 9, ends 11,
+  callers 3, owed 4, arms 5 passed), no list moved; THE WHOLE OF tests/sound with tests/engine-math.test.ts and
+  tests/no-clock.test.ts, alone: 20 files, 169 passed, 0 failed, 419.74 s (4:03:18 to 4:10:19 PM); npm run
+  build exit 0.
+- Free disk: 7.5 GB before the merges, 7.5 GB after the last run.
+
+NOT RUN: NO WHOLE RUN OF THE SUITE on this sha (the lead, 4:01 PM: "no whole run of the suite, said in the
+hand-in"; the trial's whole run stands for it). The last whole run of the sounds is SOUND 34's, on c4f02a79.
+The deep and kept rides not on this sha but on 057fc9b4, as said. No ride was read for whether E076, E077 or
+B221 SOUND on a level now: the tool's rides say only that their words are no longer deaf.
+
+PICKS: 1 new, 38 stand. tests/sound/gen/ends-gen.ts, at `app.goldCount`: the moment `cut` of app.chestShow,
+which starts no cue, ends R017 where a count is cut with no Skip (game-plan/SOUND.md l.1535 names no moment for
+it; the data's view holds the same line). To undo: the third line, there and in the data's view.
+
+NOT DONE: (1) a loop's end is a hard stop (src/sound/loops.ts); the plan's "fade out in about 80 ms and are
+not cut" (SOUND.md l.167, l.1543) is held by nothing: SOUND 36, for T50, by the lead's YES of 2:30 PM, the
+ramp's length a setting read by name. (2) The voice budget of SOUND.md 5.4 (l.164 to l.170) is held by nothing
+in src/sound/engine.ts: SOUND 36 too, every number from the data by name; the nine rows are asked of the
+data's builder (3:01 PM). (3) No list holds whether a line that only ends a loop (`app.chestShow cut`) has a
+caller in src/app: owed-calls.json holds the pairing's lines only. (4) O361 (B247, B668 wait on the scene);
+O362 beyond the sampled levels; the gate's own step for SOUND_DEEP.
+
 ## SOUND 34, on main 1fe21cdc (T47 landed), for T49: the rate of an elite's move is read at a body's beat too, so E076 and E077 can hang on the split (Dec 5, 2026; written 1:02 PM MT)
 
 The order. The lead, 7:03 AM MT: "YES to your pick, T48: E076 and E077 hang on enemyBeat body|split in the
