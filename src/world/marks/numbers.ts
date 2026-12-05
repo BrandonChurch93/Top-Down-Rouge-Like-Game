@@ -399,19 +399,36 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 //   `fillLineOf`: a filled chevron's pale line is so broad, as a share of the chevron's breadth.
 //   `asOpen`, `asFilled`: the names by which a look is asked whatever the lever says, for the sheet that
 //     sets them side by side: `word` or `train`, a point, `asOpen` or `asFilled`.
-// PICK 62 (the filled chevron's shape; no line of the plan sizes it, and the approved pictures are read by
-// eye: STATED): the open chevron's own shape (the same lean of the arms, round at the point and at the
-// arms' ends) with its line grown to `fillLineOf` of a breadth of `fillBroadOf` of the painted breadth;
-// one chevron a unit; a lane's two stand the train's step apart, both whole inside the lines at the tell's
-// first frame. The approved chevrons' points are sharp and their backs notched: these are round, as every
-// line of the marks is (a fault for the sheet's list).
+//   `fillOf`: what a filled chevron's lighter edge holds in is `Bright interior motion` at so much strength.
+// PICK 62 (the filled chevron's size; no line of the plan sizes it, and the approved pictures are read by
+// eye: STATED): the chevron is `fillBroadOf` of the painted breadth broad from the outside of one arm's end
+// to the outside of the other's, an arm `fillLineOf` of that breadth across itself, the arms the fixture's
+// lean; one chevron a unit; a lane's two stand the train's step apart, both whole inside the lines at the
+// tell's first frame.
+// PICK 64 (THE SHARP SHAPE; the lead's ruling of Dec 5, 2026, 3:13 PM MT on the second sheet, point (4):
+// "sharp and notched as the approved FX6-2 and FX6-4 show (a pointed tip, a notched tail, the arms ends cut,
+// the lighter edge inside the fill), red first. The dark surround STAYS: settings l.137 is the plans word
+// ...; the plan rules, the surround at the weight it has today"; no line of the plan draws a filled
+// chevron, and the approved ones are read by eye: STATED):
+//   the arms meet in a point and are notched behind it; an arm's end is cut ALONG THE LANE (the approved
+//     FX6-4's are; so a chevron's outside is a straight line beside the lane's edge);
+//   the lighter edge is a line of the rim's own pale line's breadth inside the outline, all round, in
+//     `Bright interior motion` at full strength (settings l.137: "Every pale line is Bright interior motion
+//     at full strength"; l.136: "every line weight" is the mark's);
+//   what it holds in is the same colour at `fillOf`, laid once: the lane shows through it, as it does
+//     through the approved chevrons' bodies (0.55: tuned by eye on the third sheet's stills);
+//   the dark surround lies outside the outline, all round, with sharp corners, the front's surround's own
+//     breadth: so its point stands that breadth over the lean's sine ahead of the pale point, and it is
+//     that point which touches the far rim's lines at release (PICK 59 of the sharp shape).
+// The round filled chevron of the second sheet (one broad pale line, round at the point and at the ends) is
+// no longer built.
 // PICK 63 IS OUT (the lead's ruling of Dec 5, 2026, 3:13 PM MT on the second sheet: "THE SWEPT WASH: NO,
 // dropped, as you read D4 and D5 (two clocks in one lane); PICK 63 comes out with it"): no faint swept wash
 // lies under the chevrons, its number and its name are gone, and the word that asked it is no word of way A.
 export const CHEVRON = {
   word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55,
   train: 'chevronTrain', stepOf: 0.7, trainMost: 64, hair: 1e-6,
-  filled: false as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, asOpen: 'open', asFilled: 'filled',
+  filled: false as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, fillOf: 0.55, asOpen: 'open', asFilled: 'filled',
 } as const;
 
 // THE STRIPED LINGERING PATCH (FX8-4; game-plan/ENEMIES-behaviours.md l.55: "the separate pale rim arc drains;

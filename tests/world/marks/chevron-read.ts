@@ -4,7 +4,7 @@
 // writing of the same and is not edited for this file.
 import type { WorldItem } from '../../../src/contracts/world';
 import { hazard } from '../../../src/world/marks/paint';
-import { item, outline, recorder, type Part } from './raster';
+import { item, outline, reader, recorder, type Part } from './raster';
 
 /** The test's own: the length of a point in L, and how near two lengths are one. */
 export const POINT_L = 1 / 80;
@@ -98,4 +98,33 @@ export function pointsOf(r: Rect, parts: readonly Part[], colour: number): numbe
     if (Math.abs(q.b) < EPS) out.push(q.a);
   }
   return out.sort((a, b) => b - a);
+}
+
+/** The corners of a straight-sided part (a box's four, a triangle's three), as it is laid. */
+export function cornersOf(p: Part): { x: number; y: number }[] {
+  const c = Math.cos(p.rot);
+  const s = Math.sin(p.rot);
+  const uv: [number, number][] = p.shape === 'box' ? [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]]
+    : p.shape === 'tri' ? [[0.5, 0], [-0.5, 0.5], [-0.5, -0.5]]
+      : (() => { throw new Error(`the test reads no corners of "${p.shape}"`); })();
+  return uv.map(([u, v]) => ({ x: p.x + u * p.sx * c - v * p.sy * s, y: p.y + u * p.sx * s + v * p.sy * c }));
+}
+
+/**
+ * Where a list of parts ends on a lane's middle line, walked from its attacker's end to its far end in
+ * steps of `step`: the far end of every stretch of the line that the parts cover, the farthest first, each
+ * to within a step. A sharp chevron's point is such an end (it has no round part to be told by). `aside`:
+ * the walk goes so far beside the middle line (a sharp chevron's two arms meet ON it, and a place on the
+ * join of two parts is in one, in both or in none by the last bit of a number).
+ */
+export function endsOnLine(r: Rect, parts: readonly Part[], reach: number, step: number, aside = 0): number[] {
+  const read = reader(parts);
+  const out: number[] = [];
+  let on = false;
+  for (let a = -r.half - reach; a <= r.half + reach + step; a += step) {
+    const here = read(...at(r, a, aside)) > 0;
+    if (on && !here) out.push(a - step);
+    on = here;
+  }
+  return out.sort((x, y) => y - x);
 }

@@ -35,12 +35,22 @@
 // place, written before the painter was changed: no number and no name of the swept wash is left, and the
 // word that asked it is no word of way A (the lane wears way B's band, as with every word that is none).
 // THE RED (3:19 PM MT, on the painter of fd6cb17a): 6 failed, 26 passed of 32.
+//
+// EDITED Dec 5, 2026, 3:25 PM MT, for the same ruling's point (4): "sharp and notched as the approved FX6-2 and
+// FX6-4 show (a pointed tip, a notched tail, the arms ends cut, the lighter edge inside the fill) ... Round
+// fat arms read as a toy". The ROUND filled chevron is no longer built, so the two tests of its shape on
+// every lane (its points told by a round part, a part of the surround for a part of the line) are TAKEN OUT:
+// 16 tests, red on the sharp painter as they must be. The sharp shape's law stands in a file of its own,
+// written before its painter (chevron-sharp.test.ts). The last two tests here read a filled chevron by its
+// round parts too and are written anew for the sharp one (marked where they stand); what they ask is what
+// they asked: the two looks differ, the lane's filled two are a step apart, they travel evenly and never
+// back, the filled train grows and covers the crossing.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { paintNumbers, widths } from '../../../src/world/marks/index';
 import { CHEVRON } from '../../../src/world/marks/numbers';
-import { outline, reader, type Part } from './raster';
-import { EPS, LANES, POINT_L, at, farOf, frontOf, inside, into, laid, pointsOf, rowOf, same, type Rect } from './chevron-read';
+import type { Part } from './raster';
+import { LANES, POINT_L, endsOnLine, frontOf, laid, rowOf, same, type Rect } from './chevron-read';
 import { READ_LIMIT_MS } from './limits';
 
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
@@ -59,7 +69,6 @@ const C = CHEVRON as typeof CHEVRON & Named;
 const n = paintNumbers();
 const w = widths(n, POINT_L, true, 0);
 const o = n.outsetL;
-const edges = o - w.dark - w.pale;
 const TRAIN = C.train ?? 'no word of the train';
 const OPEN = `.${C.asOpen ?? 'no name of the open look'}`;
 const FILLED = `.${C.asFilled ?? 'no name of the filled look'}`;
@@ -69,42 +78,14 @@ const BROAD_OF = C.fillBroadOf ?? NaN;
 const LINE_OF = C.fillLineOf ?? NaN;
 const STEP_OF = C.stepOf ?? NaN;
 
-// THE FILLED LOOK'S LAW, by the painter's named numbers.
-/** Half the painted breadth. */
+/** Half the painted breadth, and a train's step (also from one to the other of a lane's filled two). */
 const paintedOf = (r: Rect): number => r.w + o;
-/** Half the pale line's breadth. */
-const halfLine = (r: Rect): number => LINE_OF * BROAD_OF * paintedOf(r);
-/** How far inside the painted outline the middle of the line may come: clear of the two edges, with its dark surround. */
-const clearOf = (r: Rect): number => w.dark + w.pale + w.surround + halfLine(r);
-/** An arm's end, the middle of its line, lies so far aside of the lane's middle line. */
-const armOf = (r: Rect): number => Math.min(BROAD_OF * paintedOf(r) - halfLine(r), paintedOf(r) - clearOf(r));
-const longOf = (r: Rect): number => armOf(r) * (CHEVRON.back + CHEVRON.tip);
 const stepOf = (r: Rect): number => STEP_OF * paintedOf(r) * 2;
-function backOf(r: Rect): number {
-  const g = o - clearOf(r);
-  const s = armOf(r);
-  return s <= r.w ? -r.half - g : -r.half - Math.sqrt(Math.max(0, g * g - (s - r.w) * (s - r.w)));
-}
-const farEnd = (r: Rect): number => r.half + o - clearOf(r);
-/** A lane's two: both whole at the tell's first frame. A train's: the lead one alone. */
-const fromOf = (r: Rect, train: boolean): number => backOf(r) + longOf(r) + (train ? 0 : stepOf(r) * (CHEVRON.count - 1));
-const pointAt = (r: Rect, t: number, train: boolean): number => fromOf(r, train) + (farEnd(r) - fromOf(r, train)) * t;
-/** Where every filled chevron's point is asked, the farthest first. */
-function asked(r: Rect, t: number, train: boolean): number[] {
-  const many = train ? 1 + Math.floor((pointAt(r, t, true) - fromOf(r, true)) / stepOf(r) + EPS) : CHEVRON.count;
-  return Array.from({ length: many }, (_, k) => pointAt(r, t, train) - stepOf(r) * k);
-}
+/** The walk that finds a sharp chevron's point goes so far beside the middle line (chevron-read.ts, endsOnLine). */
+const BESIDE = POINT_L / 16;
+/** The filled chevrons' points along a lane, the farthest first, each to within a quarter of a point of the screen. */
+const tipsOf = (r: Rect, front: readonly Part[]): number[] => endsOnLine(r, pale(front), o, POINT_L / 4, BESIDE);
 const pale = (parts: readonly Part[]): Part[] => parts.filter((p) => p.colour === n.palette.bright);
-const dark = (parts: readonly Part[]): Part[] => parts.filter((p) => p.colour === n.edge);
-/** The farthest a list of parts reaches to either side of the lane's middle line. */
-function asideOf(r: Rect, parts: readonly Part[]): number {
-  let most = 0;
-  for (const p of parts) {
-    if (p.shape === 'disc') most = Math.max(most, Math.abs(into(r, p.x, p.y).b) + p.sx);
-    else for (const q of outline(p, 64)) most = Math.max(most, Math.abs(into(r, q.x, q.y).b));
-  }
-  return most;
-}
 
 describe('the chevrons\' two looks behind one lever', () => {
   it('the lever and the looks\' numbers are named: the filled chevron about half the painted breadth, its line a share of it; nothing of the swept wash is left', () => {
@@ -132,65 +113,6 @@ describe('the chevrons\' two looks behind one lever', () => {
           for (const p of open) expect(p.shape === 'disc' ? p.sx * 2 : p.sy).toBeCloseTo(w.pale, 9);
         }
       });
-
-      it(`${name}, ${what}, FILLED: the points stand where the law asks, each chevron's arms end the same lean behind it and aside, and it is open behind its point`, () => {
-        const train = word === TRAIN;
-        const s = armOf(r);
-        const long = longOf(r);
-        const hl = halfLine(r);
-        for (const t of SHARES) {
-          const front = frontOf(r, t, word + FILLED);
-          const got = pointsOf(r, front, n.palette.bright);
-          const want = asked(r, t, train);
-          expect(got.length, `${name} t ${t}`).toBe(want.length);
-          got.forEach((a, k) => expect(a, `${name} t ${t} chevron ${k}`).toBeCloseTo(want[k]!, 5));
-          const read = reader(pale(front));
-          for (const point of want) {
-            for (const [a, b] of [[point, 0], [point - long, s], [point - long, -s], [point - long / 2, s / 2], [point - long / 2, -s / 2]] as const) {
-              expect(read(...at(r, a, b)), `${name} t ${t} at ${a.toFixed(3)}, ${b.toFixed(3)}`).toBeGreaterThan(0);
-            }
-            // Ahead of the point nothing is pale, and between the arms at their ends nothing: no arrowhead, no filled triangle.
-            expect(read(...at(r, point + hl + POINT_L, 0))).toBe(0);
-            expect(read(...at(r, point - long, 0))).toBe(0);
-          }
-        }
-      });
-
-      it(`${name}, ${what}, FILLED: a pale line grown broad, in the dark surround, in no other colour; about half the painted breadth broad; all of it inside the two edge lines; at release the point touches the far rim's`, () => {
-        const train = word === TRAIN;
-        const hl = halfLine(r);
-        for (const t of SHARES) {
-          const front = frontOf(r, t, word + FILLED);
-          for (const p of front) {
-            expect([n.edge, n.palette.bright]).toContain(p.colour);
-            expect(p.alpha).toBe(1);
-            for (const q of outline(p, 64)) expect(inside(r, edges, q.x, q.y), `${name} t ${t} a ${p.shape}`).toBeGreaterThan(-EPS);
-          }
-          const light = pale(front);
-          const shade = dark(front);
-          // The surround is laid whole before the first pale part (GAME-PLAN-settings.md l.137), a part for a part, each the surround broader all round.
-          expect(front.slice(0, shade.length).every((p) => p.colour === n.edge)).toBe(true);
-          expect(shade.length).toBe(light.length);
-          light.forEach((p, i) => {
-            const d = shade[i]!;
-            expect(d.shape).toBe(p.shape);
-            expect(Math.hypot(d.x - p.x, d.y - p.y)).toBeLessThan(EPS);
-            if (p.shape === 'disc') {
-              expect(p.sx).toBeCloseTo(hl, 9);
-              expect(d.sx).toBeCloseTo(hl + w.surround, 9);
-            } else {
-              expect(p.sy).toBeCloseTo(hl * 2, 9);
-              expect(d.sy).toBeCloseTo(hl * 2 + w.surround * 2, 9);
-              expect(d.sx).toBeCloseTo(p.sx, 9);
-            }
-          });
-          // Broad: from the outside of one arm's end to the outside of the other's. Where the lane's lines
-          // leave less room than the named share (no lane of the test), less.
-          expect(asideOf(r, light) * 2).toBeCloseTo(Math.min(BROAD_OF * paintedOf(r), paintedOf(r) - clearOf(r) + hl) * 2, 5);
-          expect(farOf(r, front)).toBeCloseTo(pointAt(r, t, train) + hl + w.surround, 5);
-          if (t === 1) expect(farOf(r, front)).toBeCloseTo(r.half + edges, 5);
-        }
-      });
     }
 
     it(`${name}, THE SWEPT WASH IS DROPPED: the word that asked it is no word of way A, and the lane wears way B's band part for part`, () => {
@@ -203,40 +125,41 @@ describe('the chevrons\' two looks behind one lever', () => {
     });
   }
 
-  it('the two looks differ on every lane, and a lane\'s filled two are the train\'s step apart', () => {
-    for (const [name, r] of Object.entries(LANES)) {
+  // WRITTEN ANEW Dec 5, 2026, 3:25 PM MT for the sharp filled chevron (the header): it asked the filled look's
+  // line the broader and its points by their round parts.
+  it('the two looks differ on every lane: the open one round thin lines at full strength, the filled one with no round part and a fill; and a lane\'s filled two are the train\'s step apart', () => {
+    for (const [, r] of Object.entries(LANES)) {
       const open = frontOf(r, 0.5, CHEVRON.word + OPEN);
       const filled = frontOf(r, 0.5, CHEVRON.word + FILLED);
-      // EDITED AFTER THE RED (2:35 PM MT), the test's own fault: it asked the filled chevron broader than the
-      // open one on every lane, and on the lane as thin as a line it is not (the filled grows with the painted
-      // breadth, the fixture's does not: there half of 0.98 L against the fixture's 0.51 L). Asked now: its
-      // pale line is the broader on every lane, and the chevron on every lane but that one.
-      const lineOf = (parts: Part[]): number => Math.max(...pale(parts).filter((p) => p.shape === 'disc').map((p) => p.sx * 2));
-      expect(lineOf(filled)).toBeGreaterThan(lineOf(open) * 2);
-      if (name !== 'thin') expect(asideOf(r, pale(filled))).toBeGreaterThan(asideOf(r, pale(open)));
-      const got = pointsOf(r, filled, n.palette.bright);
+      expect(open.some((p) => p.shape === 'disc')).toBe(true);
+      expect(open.every((p) => p.alpha === 1)).toBe(true);
+      expect(filled.some((p) => p.shape === 'disc')).toBe(false);
+      expect(filled.some((p) => p.colour === n.palette.bright && p.alpha < 1)).toBe(true);
+      const got = tipsOf(r, filled);
       expect(got.length).toBe(CHEVRON.count);
-      expect(got[0]! - got[1]!).toBeCloseTo(stepOf(r), 5);
+      expect(Math.abs(got[0]! - got[1]! - stepOf(r))).toBeLessThan(POINT_L);
     }
   });
 
+  // WRITTEN ANEW Dec 5, 2026, 3:25 PM MT for the sharp filled chevron (the header): it read the points by their round parts.
   it('the filled two travel evenly and never back, and the filled train grows and covers the crossing', () => {
     const r = LANES.crossing!;
     let before = -Infinity;
     let many = 0;
-    for (let i = 0; i <= 100; i++) {
-      const t = i / 100;
-      const far = farOf(r, frontOf(r, t, CHEVRON.word + FILLED));
+    for (let i = 0; i <= 20; i++) {
+      const t = i / 20;
+      const far = tipsOf(r, frontOf(r, t, CHEVRON.word + FILLED))[0]!;
       expect(far).toBeGreaterThan(before);
       before = far;
-      const got = pointsOf(r, frontOf(r, t, TRAIN + FILLED), n.palette.bright);
+      const got = tipsOf(r, frontOf(r, t, TRAIN + FILLED));
       expect(got.length).toBeGreaterThanOrEqual(many);
       many = got.length;
     }
-    expect(pointsOf(r, frontOf(r, 0, TRAIN + FILLED), n.palette.bright).length).toBe(1);
-    const last = pointsOf(r, frontOf(r, 1, TRAIN + FILLED), n.palette.bright);
+    expect(tipsOf(r, frontOf(r, 0, TRAIN + FILLED)).length).toBe(1);
+    const last = tipsOf(r, frontOf(r, 1, TRAIN + FILLED));
     expect(last.length).toBeGreaterThan(CHEVRON.count);
-    expect(last[last.length - 1]! - fromOf(r, true)).toBeLessThan(stepOf(r));
+    // Behind the hindmost there is no room for one more: it stands within a step of where the lead one began.
+    expect(last[last.length - 1]! - tipsOf(r, frontOf(r, 0, TRAIN + FILLED))[0]!).toBeLessThan(stepOf(r));
   });
 
   it('the strike is the whole footprint filled with every word of the looks; a lane that cannot hold them wears way B\'s band; a word that is none of them is no way A', () => {

@@ -721,7 +721,7 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   if (card.kind === 'lane') {
     // Way A (chevrons.ts): the footprint is fixed and chevrons travel it; where the lane cannot hold
     // them whole it wears way B's band, as every lane without a word of them does.
-    if (wayA && !live && laneChevrons(card, p, dark, pale, n.outsetL, w, wayA)) return;
+    if (wayA && !live && laneChevrons(card, p, dark, pale, n.outsetL, w, wayA, layer(sink, n.palette.bright, CHEVRON.fillOf))) return;
     laneFront(card, p, live, core, dark, pale, w, under);
     if (!live && n.glowMost > 0) laneGlow(card, p, sink, n, w, under);
     return;

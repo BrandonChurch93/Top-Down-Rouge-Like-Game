@@ -16,15 +16,21 @@
 // pale line is Bright interior motion at full strength, with the dark surround ... All of it lies inside
 // the two edge lines. The order of painting is wash, fill, surround, pale lines, dark edge, pale edge").
 //
-// THE TWO LOOKS, one shape: two straight arms that meet at a point on the lane's middle line, the point
-// ahead along the lane's way; a pale line in its dark surround, round at the point and at the arms' ends
-// (the fixture's line is laid with a round joint, research/round6/tools/mark_paint.py l.233:
-// joint="curve"). No fill between the arms and no arrowhead.
-//   OPEN: the fixture's two (mark_paint.py l.253 to l.255, l.284, l.285): a line as broad as the rim's pale
-//     line, the arms the fixture's own size, the second a set gap behind the first. One unit is the two.
-//   FILLED: the same line grown broad (the approved FX6-2 and FX6-4): the chevron a named share of the
-//     painted breadth from the outside of one arm's end to the outside of the other's, its line a named share
-//     of that. One unit is one chevron; a lane wears two (l.131), the train's step apart.
+// THE TWO LOOKS:
+//   OPEN: the fixture's two (research/round6/tools/mark_paint.py l.253 to l.255, l.284, l.285): two straight
+//     arms that meet at a point on the lane's middle line, the point ahead along the lane's way; a pale line
+//     as broad as the rim's pale line in its dark surround, round at the point and at the arms' ends (the
+//     fixture's line is laid with a round joint, l.233: joint="curve"), the second a set gap behind the
+//     first. One unit is the two. No fill between the arms and no arrowhead.
+//   FILLED, SHARP AND NOTCHED (the approved FX6-2 and FX6-4; the lead's ruling of Dec 5, 2026, 3:13 PM MT:
+//     "a pointed tip, a notched tail, the arms ends cut, the lighter edge inside the fill ... The dark
+//     surround STAYS ... at the weight it has today. Round fat arms read as a toy beside the painted
+//     bodies"; numbers.ts, PICK 62 as it stands now, and PICK 64): two straight arms of the fixture's lean
+//     that meet in a point, notched behind it, their ends cut along the lane; the chevron a named share of
+//     the painted breadth broad, an arm a named share of that across itself. Inside its outline, all round,
+//     a pale line of the rim's own breadth at full strength; what that holds in is the pale colour at a
+//     named strength, laid once; outside the outline, all round, the dark surround with sharp corners. No
+//     part is round. One unit is one chevron; a lane wears two (l.131).
 // The lane's wash and its two edges are the lane's own and are not laid here. No band is laid under the
 // chevrons (the footprint is fixed: they alone say how far the tell has run; the faint swept wash of the
 // second sheet is dropped, the lead's ruling of Dec 5, 2026, 3:13 PM MT).
@@ -32,6 +38,7 @@
 // (CHEVRON.stepOf of the painted breadth) for as long as it stands whole inside the two edge lines at the
 // attacker's end: more come in there as the tell runs, and at release they cover the lane.
 // It reads no clock: where they stand is the tell's share alone. It never throws.
+import { right } from './hole';
 import { CHEVRON } from './numbers';
 import { laneFrame, type Card, type Lay } from './shapes';
 
@@ -50,20 +57,24 @@ export const THE_TWO: ChevronAsk = { train: false, filled: CHEVRON.filled };
  * outset). False, and nothing laid, where the lane cannot hold them whole inside its two edge lines: the
  * caller lays way B's band then.
  */
-export function laneChevrons(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale: Lay, outsetL: number, w: Lines, ask: ChevronAsk = THE_TWO): boolean {
+export function laneChevrons(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale: Lay, outsetL: number, w: Lines, ask: ChevronAsk = THE_TWO, fill: Lay = pale): boolean {
   if (!(card.r >= 0)) return false;
+  return ask.filled ? sharp(card, p, dark, pale, fill, outsetL, w, ask) : open(card, p, dark, pale, outsetL, w, ask);
+}
+
+/** The fixture's thin open chevrons: a lane's two, or a train of twos. */
+function open(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale: Lay, outsetL: number, w: Lines, ask: ChevronAsk): boolean {
   const painted = card.r + outsetL;
-  // Half the pale line's breadth: the rim's pale line, or the filled look's share of the chevron's breadth.
-  const half = ask.filled ? CHEVRON.fillLineOf * CHEVRON.fillBroadOf * painted : w.pale / 2;
+  // Half the pale line's breadth: the rim's pale line.
+  const half = w.pale / 2;
   // The middle of a chevron's line comes no nearer the painted outline than keeps its surround clear of the
   // pale edge.
   const clear = w.dark + w.pale + w.surround + half;
   const room = outsetL - clear;
-  // An arm's end lies so far aside of the middle line. Open: the fixture's arm, and no nearer the card's
-  // edge than the fixture keeps it. Filled: the chevron's outside at the named share of the painted breadth.
-  const arm = ask.filled ? Math.min(CHEVRON.fillBroadOf * painted - half, painted - clear) : Math.min(CHEVRON.armL, painted - Math.max(CHEVRON.clearL, clear));
-  // The open two are held in the outset's own room; a broad line may stand inside the card's own ends.
-  if (!(arm > 0) || !(ask.filled || room > 0)) return false;
+  // An arm's end lies so far aside of the middle line: the fixture's arm, and no nearer the card's edge
+  // than the fixture keeps it. The two are held in the outset's own room.
+  const arm = Math.min(CHEVRON.armL, painted - Math.max(CHEVRON.clearL, clear));
+  if (!(arm > 0) || !(room > 0)) return false;
   const { len, turn, reach } = laneFrame(card);
   const long = arm * (CHEVRON.back + CHEVRON.tip);
   // Along the lane from the card's first end: the least place of an arm's end, so far aside of the middle
@@ -80,19 +91,17 @@ export function laneChevrons(card: Extract<Card, { kind: 'lane' }>, p: number, d
     back = -Math.sqrt(Math.max(0, big * big - arm * arm));
     far = len + big;
   }
-  // From one unit to the next of a train, and from one to the other of a lane's filled two.
+  // From one unit to the next of a train.
   const step = CHEVRON.stepOf * painted * 2;
-  // A unit: how many chevrons, and how far the last one's point stands behind the first's.
-  const each = ask.filled ? 1 : CHEVRON.count;
+  // A unit: the two, and how far the second's point stands behind the first's.
+  const each = CHEVRON.count;
   const tail = CHEVRON.gapL * (each - 1);
-  // A lane's own: so many units, all whole inside the lines at the tell's first frame.
-  const own = ask.train || !ask.filled ? 1 : CHEVRON.count;
-  const from = back + long + tail + step * (own - 1);
+  const from = back + long + tail;
   if (!(far >= from) || !Number.isFinite(from) || !Number.isFinite(far) || !Number.isFinite(step)) return false;
   const point = from + (far - from) * (p > 0 ? (p < 1 ? p : 1) : 0);
   // A train: a unit again at every step behind the lead one, each whole inside the lines at the attacker's
   // end (where the lead one stood at the tell's first frame), and never more than the named most.
-  let units = own;
+  let units = 1;
   if (ask.train && step > 0) units = Math.max(1, Math.min(CHEVRON.trainMost, 1 + Math.floor((point - from) / step + CHEVRON.hair)));
   const ux = Math.cos(turn);
   const uy = Math.sin(turn);
@@ -117,5 +126,146 @@ export function laneChevrons(card: Extract<Card, { kind: 'lane' }>, p: number, d
   };
   lay(dark, half * 2 + w.surround * 2);
   lay(pale, half * 2);
+  return true;
+}
+
+/** The fixture's lean: an arm's end lies `back + tip` arms behind the point for one arm aside of the middle line. */
+const LEAN = Math.atan2(1, CHEVRON.back + CHEVRON.tip);
+const SIN = Math.sin(LEAN);
+const TAN = Math.tan(LEAN);
+
+/** A place of a lane's own frame on the ground: `a` along the lane from the card's first end, `b` across it. */
+type Place = (a: number, b: number) => [number, number];
+
+/**
+ * A slanted bar: the four-sided shape between the two lines across the lane at `b0` and `b1` whose side on
+ * the first runs from `a0` to `a0 + t` along the lane and whose side on the second from `a1` to `a1 + t`.
+ * Laid as one box and two triangles with a right corner (each two with two equal sides, hole.ts), which do
+ * not lie over one another.
+ */
+function bar(lay: Lay, at: Place, turn: number, a0: number, b0: number, a1: number, b1: number, t: number): void {
+  const da = a1 - a0;
+  const db = b1 - b0;
+  if (!(t > 0) || db === 0) return;
+  const tri = (f: readonly [number, number], q: readonly [number, number], r: readonly [number, number]): void => {
+    const [fx, fy] = at(f[0], f[1]);
+    const [qx, qy] = at(q[0], q[1]);
+    const [rx, ry] = at(r[0], r[1]);
+    right(lay, fx, fy, qx, qy, rx, ry, 0);
+  };
+  if (t >= Math.abs(da)) {
+    // Broad along the lane: a box with its sides along and across the lane, a triangle before it and one after.
+    const lo = Math.max(a0, a1);
+    const hi = Math.min(a0, a1) + t;
+    if (hi > lo) {
+      const [mx, my] = at((lo + hi) / 2, (b0 + b1) / 2);
+      lay('box', mx, my, hi - lo, Math.abs(db), turn);
+    }
+    if (da === 0) return;
+    // The side that lies behind at its far line, and the one that lies ahead at its near line.
+    const [bn, bf] = da < 0 ? [b0, b1] : [b1, b0];
+    tri([lo, bf], [lo, bn], [Math.min(a0, a1), bf]);
+    tri([hi, bn], [hi, bf], [Math.max(a0, a1) + t, bn]);
+    return;
+  }
+  // Long along its slant: a box along the slant between the feet of two corners on the far slanted sides.
+  const run = Math.hypot(da, db);
+  const ux = da / run;
+  const uy = db / run;
+  const k = (t * da) / run;
+  // The corners: P0 and P1 on the first line, P3 and P2 on the second.
+  const p0: [number, number] = [a0, b0];
+  const p1: [number, number] = [a0 + t, b0];
+  const p2: [number, number] = [a1 + t, b1];
+  const p3: [number, number] = [a1, b1];
+  const across = (t * Math.abs(db)) / run;
+  const along = run - Math.abs(k);
+  // The box's middle is the middle of the two corners that are not cut off.
+  const [ca, cb] = k >= 0 ? [(p1[0] + p3[0]) / 2, (p1[1] + p3[1]) / 2] : [(p0[0] + p2[0]) / 2, (p0[1] + p2[1]) / 2];
+  if (along > 0 && across > 0) {
+    const [mx, my] = at(ca, cb);
+    lay('box', mx, my, along, across, turn + Math.atan2(uy, ux));
+  }
+  if (k >= 0) {
+    tri([p0[0] + ux * k, p0[1] + uy * k], p0, p1);
+    tri([p2[0] - ux * k, p2[1] - uy * k], p2, p3);
+  } else {
+    tri([p1[0] - ux * k, p1[1] - uy * k], p0, p1);
+    tri([p3[0] + ux * k, p3[1] + uy * k], p2, p3);
+  }
+}
+
+/** A whole chevron with its point at `x`: half its breadth `half`, an arm `thick` along the lane. Its two arms meet on the middle line and do not lie over one another. */
+function whole(lay: Lay, at: Place, turn: number, x: number, half: number, thick: number): void {
+  if (!(half > 0) || !(thick > 0)) return;
+  for (const side of [-1, 1]) bar(lay, at, turn, x - thick, 0, x - thick - half / TAN, side * half, thick);
+}
+
+/**
+ * A line of the breadth `line` inside the outline of the chevron with its point at `x`, all round, its
+ * corners sharp: along the front of each arm, along its back and along its cut end. The pieces lie over one
+ * another at the corners: for paint at full strength only. A chevron too small to hold the line is laid whole.
+ */
+function ring(lay: Lay, at: Place, turn: number, x: number, half: number, thick: number, line: number): void {
+  const slant = line / SIN;
+  if (!(half - line > 0) || !(thick - slant * 2 > 0)) {
+    whole(lay, at, turn, x, half, thick);
+    return;
+  }
+  const long = half / TAN;
+  for (const side of [-1, 1]) {
+    bar(lay, at, turn, x - slant, 0, x - slant - long, side * half, slant);
+    bar(lay, at, turn, x - thick, 0, x - thick - long, side * half, slant);
+    bar(lay, at, turn, x - long - thick + line / TAN, side * (half - line), x - long - thick, side * half, thick);
+  }
+}
+
+/**
+ * The filled chevrons, sharp and notched (the header; numbers.ts, CHEVRON): a lane's two or a train. Every
+ * fill first, then every surround, then every pale line (GAME-PLAN-settings.md l.137).
+ */
+function sharp(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale: Lay, fill: Lay, outsetL: number, w: Lines, ask: ChevronAsk): boolean {
+  const painted = card.r + outsetL;
+  // How far the inside of the two edge lines lies beyond the card.
+  const g = outsetL - w.dark - w.pale;
+  const s = w.surround;
+  // Half the chevron's breadth: the named share of the painted breadth, and with its surround inside the lines.
+  const half = Math.min(CHEVRON.fillBroadOf * painted, card.r + g - s);
+  if (!(half > 0) || !(g >= 0)) return false;
+  // An arm along the lane; the surround's point ahead of the pale one; the chevron with its surround.
+  const thick = (CHEVRON.fillLineOf * half * 2) / SIN;
+  const nose = s / SIN;
+  const grown = half + s;
+  const { len, turn, reach } = laneFrame(card);
+  // The farthest place inside the lines at so far aside of the middle line, along the lane from the card's
+  // first end: a square-ended lane is its rectangle grown as a true offset (its corners round); a
+  // round-ended one its capsule. The least place is as far before the first end.
+  const farAt = (b: number): number => {
+    if (!card.square) return len + Math.sqrt(Math.max(0, (card.r + g) * (card.r + g) - b * b));
+    const over = b - card.r;
+    return len + reach + (over > 0 ? Math.sqrt(Math.max(0, g * g - over * over)) : g);
+  };
+  // Where the pale point may stand: its surround's point and the surround's two corners behind it inside the
+  // far lines; the surround's two hindmost corners inside the lines at the attacker's end.
+  const far = Math.min(farAt(0), farAt(grown) + grown / TAN) - nose;
+  const back = len - farAt(grown) + grown / TAN + thick + nose;
+  // From one unit to the next of a train, and from one to the other of a lane's two.
+  const step = CHEVRON.stepOf * painted * 2;
+  // A lane's own: so many, all whole inside the lines at the tell's first frame.
+  const own = ask.train ? 1 : CHEVRON.count;
+  const from = back + step * (own - 1);
+  if (!(far >= from) || !Number.isFinite(from) || !Number.isFinite(far) || !Number.isFinite(step)) return false;
+  const point = from + (far - from) * (p > 0 ? (p < 1 ? p : 1) : 0);
+  // A train: one again at every step behind the lead one, each whole inside the lines at the attacker's
+  // end (where the lead one stood at the tell's first frame), and never more than the named most.
+  let units = own;
+  if (ask.train && step > 0) units = Math.max(1, Math.min(CHEVRON.trainMost, 1 + Math.floor((point - from) / step + CHEVRON.hair)));
+  const ux = Math.cos(turn);
+  const uy = Math.sin(turn);
+  const at: Place = (a, b) => [card.x + ux * a - uy * b, card.y + uy * a + ux * b];
+  const edge = w.pale;
+  for (let j = 0; j < units; j++) whole(fill, at, turn, point - step * j - edge / SIN, half - edge, thick - (edge / SIN) * 2);
+  for (let j = 0; j < units; j++) ring(dark, at, turn, point - step * j + nose, grown, thick + nose * 2, s);
+  for (let j = 0; j < units; j++) ring(pale, at, turn, point - step * j, half, thick, edge);
   return true;
 }
