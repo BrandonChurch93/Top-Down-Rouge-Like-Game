@@ -25,19 +25,19 @@
     },
     "button.disabled.run970": {
       "file": "kit/button.disabled.run970.webp",
-      "sha256": "27f36dfd3fa27bf1849641a31bdbfe3f84d73949e445dd8b97af8ce5c336a0e5",
+      "sha256": "7b342860c06f4ff454d6fa141b81b8f19bd3ec17038b1d24860519783a8a82c3",
       "size": [
-        2048,
-        214
+        1724,
+        180
       ],
       "caps": [
-        178,
-        178
+        150,
+        150
       ],
-      "row": 107,
-      "pixels": 1692,
+      "row": 90,
+      "pixels": 1424,
       "least": 7.233872690597963,
-      "middle": 7.817176887243883,
+      "middle": 7.8325504512738515,
       "most": 8.200574218668699
     }
   },

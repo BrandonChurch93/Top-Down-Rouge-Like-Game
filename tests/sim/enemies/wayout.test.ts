@@ -11,6 +11,7 @@ import { cos, sin } from '../../../src/core/math';
 import { enemyCards, proseNumber, settingNumber } from '../../../src/data/index';
 import { wholeOf } from '../../../src/sim/contract/index';
 import type { AnyShape, Enemy, EnemyForm, Hazard, HazardShape, State, Vec } from '../../../src/sim/contract/index';
+import { gaitSpeed } from '../../../src/sim/enemies/bodies';
 import { HANDS } from '../../../src/sim/enemies/hands';
 import { hasRoom, mayBegin } from '../../../src/sim/enemies/hand';
 import { bodyDef, bodyId, enemies, hostOf, startGapS, wayHeld } from '../../../src/sim/enemies/index';
@@ -146,7 +147,12 @@ describe('Keep a way out: a card of the module\'s own', () => {
         if (e.ai['way'] !== undefined && (e.pos.x !== e.prev.x || e.pos.y !== e.prev.y)) walked.set(e.id, walked.get(e.id)! + 1);
       }
     };
+    // The rider walks off at half the Boar's own stride, so that a held body has a way to go: where he stands
+    // still the two come to rest at the crowd's distance and neither slides on the spot (./pack.test.ts).
+    const stride = gaitSpeed(bed.data, bodyDef(bed.data, near.body, 'regular').gait) / bed.data.stepHz;
     for (let i = graceTicks(bed) + bed.ctx.ticks(proseNumber('lesson_beat_s')); i > 0 && asked.get(far.id)!.length <= rounds; i--) {
+      bed.state.rider.prev = { ...bed.state.rider.pos };
+      bed.state.rider.pos = { x: bed.state.rider.pos.x - stride / 2, y: bed.state.rider.pos.y };
       bed.step();
       watch();
     }
