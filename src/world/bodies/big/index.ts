@@ -213,5 +213,5 @@ export { bigPainter } from './painter';
 export type { BigBody } from './painter';
 export { bigPoseAt, bigMomentOf, deathTicks, attackOf } from './big';
 export type { BigMoment, BigPose, BigClips, BigAttack, BigOwnClip, BigPace } from './big';
-export { drawnTopL, partReach, partTopL } from './top';
-export type { PartReach } from './top';
+export { drawnTopL, keyMotion, keyTopL, partReach, partTopL } from './top';
+export type { KeyMotion, PartReach } from './top';
