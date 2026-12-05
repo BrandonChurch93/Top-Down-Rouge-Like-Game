@@ -24,6 +24,8 @@ import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FORMS_WITH_HEALTH, ELITE_FORMS, F
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LIFE_S, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
+import { laidBoxOf } from '../measure';
+import type { LaidBox } from '../measure';
 import { rowOf } from '../table';
 import { PHASE_1_BODIES, capScene, demoScene, devMarkTicks, placeBody } from './demo-state';
 import { rideUntil } from './ride';
@@ -1541,6 +1543,62 @@ function viewAt(factor: number): { pxPerL: number; x: number; y: number; tick: n
     shown: live.filter((e) => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).length, near,
   };
 }
+/**
+ * THE NUMBERS' STACK ON A RIDE (number-stack-still.mjs; the lead's ruling of Dec 5, 2026, 2:55 PM MT). Before
+ * a ride begins: the window told to the scene as the app tells it (the reference shape's pixels in a point and
+ * its two sizes of a number in the field), the word of the player's Damage numbers, and whether the numbers
+ * are stacked: `unstacked` is the page's RED CONTROL (model.ts, numbersUnstacked: every number at its own
+ * place, the picture before the ruling).
+ */
+function numbersOf(word: string, unstacked: boolean): { pxPerPt: number; bigPt: number; plainPt: number } {
+  const win = referenceWindow('the dev page', { width, height });
+  const pts = fieldNumbersPt(layoutWindow(win));
+  scene.resize(width, height, win.deviceScale, pts);
+  (scene as LevelView).setDamageNumbers(word);
+  (scene as unknown as { model: { numbersUnstacked: boolean } }).model.numbersUnstacked = unstacked;
+  return { pxPerPt: win.deviceScale, bigPt: pts.big, plainPt: pts.plain };
+}
+
+/**
+ * What the numbers are at the tick in hand, read from the list the scene gives at the tick's end and from
+ * what is LAID for each number (measure.ts, laidBoxOf): how many bodies and numbers stand in the view, how
+ * many pairs of numbers in the view meet, how many the stack's cap let go since the ride's start, the strip's
+ * lower edge in pixels, and each number's box in pixels of the canvas.
+ */
+function numbersNow(): { tick: number; clockS: number; overlay: string; live: number; inView: number; numbers: number; numbersInView: number; meeting: number; letGo: number; edgePx: number; boxes: number[][] } {
+  const st = need();
+  const v = st.view;
+  const model = (scene as unknown as { model: { numbersLetGo: number; list(state: State, alpha: number): readonly DrawItem[] } }).model;
+  const win = referenceWindow('the dev page', { width, height });
+  const pts = fieldNumbersPt(layoutWindow(win));
+  const px = Math.max(width / v.w, height / v.h);
+  const point = win.deviceScale / px;
+  const boxes: number[][] = [];
+  let numbers = 0;
+  const into: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  for (const it of model.list(st, 1)) {
+    if (it.kind !== 'number') continue;
+    numbers++;
+    const b = laidBoxOf(it, point, pts, into);
+    if (!b) continue;
+    const box = [width / 2 + (it.x + b.x0 - v.x) * px, height / 2 + (it.y + b.y0 - v.y) * px, width / 2 + (it.x + b.x1 - v.x) * px, height / 2 + (it.y + b.y1 - v.y) * px];
+    // In the view: any of it stands on the canvas.
+    if (box[2]! > 0 && box[0]! < width && box[3]! > 0 && box[1]! < height) boxes.push(box);
+  }
+  let meeting = 0;
+  for (let i = 0; i < boxes.length; i++) for (let k = i + 1; k < boxes.length; k++) {
+    const p = boxes[i]!;
+    const q = boxes[k]!;
+    if (p[0]! < q[2]! && q[0]! < p[2]! && p[1]! < q[3]! && q[1]! < p[3]!) meeting++;
+  }
+  const live = st.enemies.filter((e) => !e.gone);
+  return {
+    tick: st.clock.tick, clockS: st.clock.tick / settingNumber('sim_step_hz'), overlay: st.run.overlay ? st.run.overlay.kind : 'none', live: live.length,
+    inView: live.filter((e) => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).length,
+    numbers, numbersInView: boxes.length, meeting, letGo: model.numbersLetGo, edgePx: v.base.hudTop * v.zoom * px, boxes,
+  };
+}
+
 /** How many of the nearest regulars viewAt names: the page's own, no number of the game. */
 const NEAR_KEPT = 8;
 
@@ -1600,6 +1658,8 @@ const sceneDev = {
   loadUnderKnight,
   loadBreath,
   loadNumbers,
+  numbersOf,
+  numbersNow,
   viewAt,
   viewBack,
   loadWallFoot,
