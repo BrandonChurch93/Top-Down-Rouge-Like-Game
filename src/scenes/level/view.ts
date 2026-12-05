@@ -436,6 +436,15 @@ export class LevelView implements LevelScene {
     this.model.setGuideArrows(on);
   }
 
+  /**
+   * The player's Screen shake, as the setting writes it (model.ts, setScreenShake;
+   * game-plan/GAME-PLAN-settings.md l.35); null takes it back to the setting's start. Handed by the one who
+   * shows the scene, as Reduce motion is. Not in the contract of the scene yet (asked of the contract's builder).
+   */
+  setScreenShake(pct: number | null): void {
+    this.model.setScreenShake(pct);
+  }
+
   /** The shake of the last picture: its most move in L, and what it moved and rolled the picture by. */
   shake(): { x: number; y: number; roll: number; amplitudeL: number } {
     return { ...this.model.shake };

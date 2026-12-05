@@ -1682,6 +1682,8 @@ const HALF_TURN_DEG = 180;
 export interface ShakeNumbers {
   /** The player's slider, as a share from 0 to 1 (`screen_shake_pct`). */
   share: number;
+  /** The slider's whole, as the setting writes it (its start, the top of its range: model.ts, setScreenShake). */
+  wholePct: number;
   /** The slider's share under Reduce motion (game-plan/BALANCE-feel.md l.178, `reduce_motion_screen_shake_pct`). */
   reduceShare: number;
   /** The ceiling at 100%: the most the picture moves, in L, and rolls, in radians. */
@@ -1705,6 +1707,7 @@ export interface ShakeNumbers {
 export function shakeNumbers(): ShakeNumbers {
   return {
     share: settingNumber('screen_shake_pct') / PERCENT,
+    wholePct: settingNumber('screen_shake_pct'),
     reduceShare: proseNumber('reduce_motion_screen_shake_pct') / PERCENT,
     maxL: settingNumber('camera_shake_max_L'),
     maxRad: (settingNumber('camera_shake_max_deg') * Math.PI) / HALF_TURN_DEG,

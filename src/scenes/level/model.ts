@@ -420,6 +420,8 @@ export class SceneModel {
    */
   private readonly shakeBy = shakeNumbers();
   private readonly shakeKeeps = 1 - 1 / ticksOf(this.shakeBy.decayS);
+  /** The player's Screen shake as a share from 0 to 1 (setScreenShake); the setting's start until it is handed. */
+  private shakeShare = this.shakeBy.share;
   private traumaNow = 0;
   private traumaBefore = 0;
 
@@ -845,6 +847,25 @@ export class SceneModel {
     if (word === null) { this.numbers = damageNumbersWord(); return; }
     if (!DAMAGE_NUMBERS_WORDS.includes(word)) throw new Error(`The damage_numbers is one of ${DAMAGE_NUMBERS_WORDS.join(', ')}, got "${word}"`);
     this.numbers = word;
+  }
+
+  /**
+   * The player's Screen shake (game-plan/GAME-PLAN-settings.md l.35: `screen_shake_pct`, "Linearly scales
+   * camera shake caps in `BALANCE-feel.md`; forced to 0 under Reduce Motion"), as the one who shows the scene
+   * hands it and as the setting writes it: from nothing to the setting's whole. It scales the move and the
+   * roll of every picture from the next one on; under Reduce motion the plan's own share stands whatever is
+   * handed (setReduceMotion). Null, or never called: the setting's start. It is the player's and stands
+   * through reset(). A value under nothing, over the whole, or no number throws. Before this door the scene
+   * read the setting's start alone and the slider changed nothing on the field (found Dec 5, 2026, 3:14 PM
+   * MT). A need of the contract (src/contracts/level-scene.ts) and of the screens' app, as setDamageNumbers.
+   * PICK (l.35 gives the range "0 to 100" in prose and the data carries the start alone): the whole is the
+   * setting's start, which is the range's top. To undo: the top of this check.
+   */
+  setScreenShake(pct: number | null): void {
+    const whole = this.shakeBy.wholePct;
+    if (pct === null) { this.shakeShare = this.shakeBy.share; return; }
+    if (!(pct >= 0 && pct <= whole)) throw new Error(`The screen_shake_pct is from 0 to ${whole}, got ${pct}`);
+    this.shakeShare = (pct / whole) * this.shakeBy.share;
   }
 
   /** After each tick of the rules, with the events of that tick. */
@@ -2188,7 +2209,7 @@ export class SceneModel {
     // and the jolts no roll of their own): the roll takes the same share of its ceiling as the move does. The
     // way it points is a noise of the tick, between two ticks as every body is.
     const shake = this.shake;
-    const trauma = lerp(this.traumaBefore, this.traumaNow, a) * (this.reduceMotion ? this.shakeBy.reduceShare : this.shakeBy.share);
+    const trauma = lerp(this.traumaBefore, this.traumaNow, a) * (this.reduceMotion ? this.shakeBy.reduceShare : this.shakeShare);
     // The amounts are in L. Under 1.00 (the field's zoom, kit/addenda/031, rule 8; the lead's YES of Dec 5,
     // 2026, 1:01 PM MT) they are multiplied by the zoom, so that the shake keeps its share of the window in a
     // closer view; at 1.00 and over (a ring) by 1, so that a ring shakes as before the rule and under the plan's
