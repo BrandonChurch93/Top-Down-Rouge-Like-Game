@@ -12,6 +12,85 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## T47, Dec 5, 2026: a level loads its own bodies (agent/world-sheets-t47)
+
+Written 6:45 AM MT, Dec 5 (clock read). HANDED IN at 6:38 AM as 7cc8ec136beadbd139dbc4d5d8d60fb65caf94dc: main 5c6048991dc6201c6fff1fdd63265e876e0c529c (T46 landed) merged in; main's tree is the tree of the child 958ffeb09d6b4f09bee8ae7524d18659d20110e7 this branch stood on by the lead's word of 4:49 AM, so the merge's tree is 36921b45's own (40624bda) and nothing moved. Commits: 40baa5cf (the tests, red: SAID PLAINLY, written after the code and committed before it) and 36921b45 (the code and the packs).
+
+### What was built
+
+| Piece | Where | Held by |
+| --- | --- | --- |
+| A body a group: a part all of whose looks are bodies of the field is laid on sheets of its own, after the base; ONE pack.json a land with `groups` and a sheet's `group` | pipeline/art/pack.mjs (`groupOf`, `buildAll`) | tests/world/sheets/groups.test.ts, lay.test.ts |
+| What a level shows: the roster's regulars by First met, the elite slots, the fights, the lord; a need is a look, a form and a picture | src/world/sheets/levels.ts (`needsOf`, `groupsOf`, `levelAfter`) | groups.test.ts, against eliteSlotBodies of the rules, every land and level |
+| A regular's tougher form (the lead, 4:20 AM): the form `regular` in the picture 2 from the setting `tier2_from_level`; a part of its own whose look says `"picture": 2`; where none is painted the plain one loads | levels.ts (`pictured`), pack.mjs, pack.ts (`PackLook.picture`) | groups.test.ts, "a regular's tougher form" |
+| The load: `enter(level)` loads the base and the level's groups; the land's code alone loads the land whole | src/world/sheets/load.ts (`loadPack(..., pick)`, `add`, `drop`, `has`, `failed`), src/world/index.ts (`enter`, `bring`) | groups.test.ts |
+| The same level again asks for no file and makes no texture | index.ts (`bring`) | groups.test.ts |
+| A group that does not come: the stand-in, `faults()` names it, asked again after `ASK_AGAIN_AFTER` sightings and twice as many each time after | index.ts (`sight`, `ask`) | groups.test.ts |
+| A body the list did not name: asked at its first sight, counted in `askedLate()` | index.ts (`sight`) | groups.test.ts |
+| The level ahead: `door.ahead(level)` asks the net for the files of the groups the next level adds, decodes none | index.ts, load.ts (`fetchAhead`) | groups.test.ts; the caller is the third screens' helper's 2c505173 (tests/app/world-ahead.test.ts) |
+| What each level loads, as a table | pipeline/art/LEVELS.tsv, pipeline/art/dev/levels.mjs | groups.test.ts holds the file current |
+
+### MEASURED on 36921b45
+
+- Packs: la1 1,251 frames, 16 sheets (3 of the base, 13 groups), 21,749,142 bytes in files, 112,520,336 bytes whole (one lay on e4d63802: 8 sheets, 22,146,232 bytes in files, 106,728,592 bytes; the groups cost 5,791,744 bytes of the land whole and save 397,090 bytes of files). la4 206 frames, 3 sheets, 24,838,144 bytes; la5 192 frames, 3 sheets, 23,445,504 bytes; common 230 frames, 1 sheet, 13,860,864 bytes, untouched.
+- By level, land 1 (pipeline/art/LEVELS.tsv; bytes of picture memory, sheets, bytes of sheet files): LA1.1 77,036,688, 10, 16,152,220; LA1.5 84,602,000, 13, 17,183,270; the others by memory alone: LA1.2 72,236,176; LA1.3 82,934,928; LA1.4 84,569,232; LA1.5 84,602,000; LA1.6, 7, 9 64,253,072; LA1.8 75,885,712; LA1.10 84,602,000. THE HEAVIEST LEVEL: LA1.5 and LA1.10, 84.6 MB of the land's 112.5 MB.
+- THE FIRST LOAD's bytes of the land: LA1.1 asks for 16,152,220 bytes of sheets (10 files) and pack.json's 581,890, where the land whole was 22,146,232 bytes of sheets on e4d63802; the common pack's 3,771,167 bytes (sheet and pack.json) are as they were.
+- The ledger (node src/app/doorways/picture-memory.mjs): 279.3 of 300 MB, PASS, the land still counted WHOLE (112.5 MB); played, the iPad: 132.6 MB beside its land, 245.1 MB of the tripwire's 290 with the land whole. STATED by sum: with the heaviest level in the land's place 251.4 MB and 217.2 MB.
+- Late askings on the stored rides (pipeline/art/dev/late.mjs, a probe under Node, on 2f341534's tree with these sources, the rides' own data set): the six judged rides of LA1.1: 10 bodies by look and form lived, all painted, in 7 groups; the level's list loads the same 7; ASKED LATE 0 on each. STATED until a test holds it.
+
+### The whole run, MEASURED, and a fault of my own tree
+
+- `nice -n 15 npm test` on 36921b45, ALONE, 5:31 to 6:33 AM MT (two idle leftover probes of mine were killed about 20 s after it began): 1,232 files, 1,222 passed, 10 FAILED; 20,316 tests passed, 21 failed, 6 expected fail, 79 skipped, 17 todo; 3,656 s.
+- The 10 files (tests/world/rider/bodies-quarrel-edge, outline, flash-shape, contrast, frost; tests/world/bodies/outline-judge, timeline, ice-mark-proof, ice-turn-proof; tests/world/floors/reading): every failure is ENOENT on a file of assets-src/*/proof/, which my sparse checkout leaves out. I had written those files out on the earlier base and NOT on this branch: the fault is my tree's, not the sha's. After writing the 908 files out of HEAD the 10 files alone: 10 of 10, 81 passed. The whole run was NOT made a second time.
+- tsc 0; `npm run build` exit 0, dist 3,678 files, 122,163,546 bytes. Before the run: `art --check` whole, `ui_kit --check` whole (204 files; before KIT 31 and 32), marks PASS.
+- THE DISK: df said 134 MB free after the build; I had not read it before the build (my fault, against the rule of 1 GB). With my scratch and dist deleted: 385 MB free at 6:37 AM. No build and no whole run of mine until the lead says.
+
+### By level, beside what a ride holds (STATED by sum; the played check was NOT run by me)
+
+pipeline/art/LEVELS.tsv's bytes of the level and the played record's `beside` (pipeline/PICTURE-MEMORY.page.json: wide 127,262,192; iPad 132,588,016; upright 138,796,516; sideways 135,814,628), in MB of 10^6 bytes:
+
+| Level | The level | wide | iPad | upright | sideways |
+| --- | --- | --- | --- | --- | --- |
+| LA1.1 | 77.0 | 204.3 | 209.6 | 215.8 | 212.9 |
+| LA1.2 | 72.2 | 199.5 | 204.8 | 211.0 | 208.1 |
+| LA1.3 | 82.9 | 210.2 | 215.5 | 221.7 | 218.7 |
+| LA1.4 | 84.6 | 211.8 | 217.2 | 223.4 | 220.4 |
+| LA1.5 and LA1.10, THE HEAVIEST | 84.6 | 211.9 | 217.2 | 223.4 | 220.4 |
+| LA1.6, LA1.7, LA1.9 | 64.3 | 191.5 | 196.8 | 203.0 | 200.1 |
+| LA1.8 | 75.9 | 203.1 | 208.5 | 214.7 | 211.7 |
+| the land whole (as the ledger counts today) | 112.5 | 239.8 | 245.1 | 251.3 | 248.3 |
+
+### What a body painted later adds (STATED; NOT MEASURED: no disk and no time for a scratch pack)
+
+A body's group is added to each level whose list names it and to no other. From the like groups of this pack: a regular weighs 0.7 to 3.3 MB (Boar Raider 700,416; Gargoyle Hound 753,664; Crossbowman 1,146,880; Herald 1,667,072; Ogre-Knight 3,309,568), an elite or a giant 6.0 to 11.6 MB. So the regular Rammer (81 frames; 54 after the giants' part.json) about 1.5 to 3.5 MB, the elite Ogre-Knight (171 frames) about 9 to 12 MB; both on the heaviest level about 100 MB, the iPad about 233 MB of 290. The bodies' builder's own figure (6:13 AM, on 739c642a, one lay): land 1 with the Rammer 1,406 frames, 121,080,976 bytes.
+
+### Why a level must load its own bodies (the lead's order of 5:35 AM, for the mapper's row of Phase 4)
+
+Land 1 whole with every body painted would say 355 to 364 MB of 300 MB as one pack: STATED by me in point 8 of my mail of 5:33 AM, as the lead quotes it. HOW EACH FIGURE WAS REACHED is written in that mail and is NOT copied here: this report's writer no longer holds the mail's text and will not write the sum from memory. Until it is made again from a pack, the mapper cites the mail. What stands MEASURED beside it: today's ledger 279.3 MB with land 1 whole at 112.5 MB, 166.8 MB beside the land; so the two figures put the land whole at about 188 to 197 MB.
+
+### Measure (b), mailed 5:33 AM; RULED by the lead at 5:35 AM: a body a group stands; the third clean take is not asked; a device's figure is UNKNOWN
+
+The draw at each stored ride's heaviest crowd tick; today's one lay (8 sheets) against a body a group (16); 100 pictures a take, three takes a lay, the lays in turn; a scratch root built from 2f341534; a software card.
+
+| Window | Draw calls, mean / least / most (both lays, every take) | ms, the middle, today | ms, the middle, a body a group | The means apart |
+| --- | --- | --- | --- | --- |
+| wide | 37.9 / 12 / 140 | 266.8, 264.9, 266.7 | 267.5, 271.9, 265.3 | +2.1 |
+| iPad | 23.1 / 16 / 30 | 394.5, (438.4 beside a job), 395.8 | 395.3, 386.4, 389.9 | -4.6 |
+| upright | 24.5 / 20 / 31 | 381.0, 384.4, 379.7 | (699.1 beside a job), 382.5, 388.1 | +3.6 |
+| sideways | 25.3 / 16 / 42 | 424.1, 423.9, 420.0 | 427.6, 427.2, 425.8 | +4.2 |
+
+The 95th of the 100, the same order: wide 367.9, 361.7, 370.7 against 357.7, 365.0, 353.6; iPad 426.2, (533.3), 435.0 against 437.3, 430.3, 424.0; upright 416.8, 414.0, 409.2 against (917.8), 412.6, 425.3; sideways 455.5, 473.9, 464.6 against 470.5, 482.4, 473.7. Two takes ran beside my own jobs in their measured part and are set aside; their third clean take is NOT RUN. The call: a body a group was built; sideways is over today's own spread by a hair (4.2 against 4.1 ms, 1.0%), the calls are the same in every take.
+
+### NOT DONE, and known gaps
+
+- The app leaves a level before it enters the next (WorldBoot.begin), so between two levels of one land the base is decoded again; `bring` keeps what both show where the app enters without leaving. The third screens' helper's to take.
+- A sheet asked late goes to the card in the picture that first draws it.
+- A painter's line has no picture in its name: when the first tougher form is painted, its line needs it (PACK.md, The groups).
+- The ledger counts a land whole; the played check (tests/doorways/picture-memory-check.mjs) judges the land whole and will say no on this rev by design. Mailed to the prober at 5:15 AM with pipeline/art/LEVELS.tsv as the place to read. NOT RUN on this rev: the played check, the seven tell sheets.
+- Whether the fetch ahead is served from the browser's store at the later load is the host's cache headers': STATED, not measured on a host.
+- THE RAMMER's row is still in pipeline/art/held.json (`passed`): the bodies' edadee405c1024c990cc8ea11ffcfaa15d4a5150 is red on this sha. The giants' Q3B 606c737d0f31285a30805725ac0f8b21883a206e (the Brigand Quarrelmaster, 110 sources) is in no pack: my pick mailed at 6:38 AM, a `passed` row written at the join's repack, packed in T48.
+- The effects' quarrel (assets-src/fx-quarrel, b6cbe796, not handed): MEASURED in scratch at 5:09 AM with its two frames: the common pack 232 frames, one sheet 2048x1692, 13,860,864 bytes, 0 more.
+
 ## T46'S PACKS: ONE SHA ON T45'S LANDED MAIN, BOTH FLASH-OUTS, THE HOUNDMASTER, THE CROSSBOWMAN AND THE HERALD IN (the lead's mails of 2:05, 2:12, 2:20, 2:27, 2:34 and 2:54 AM MT, Dec 5)
 
 THE HAND-IN: agent/world-sheets-t46 2f3415340dbb59c5f83f68efdcdc60e3a60aa855, mailed 3:12 AM MT.
