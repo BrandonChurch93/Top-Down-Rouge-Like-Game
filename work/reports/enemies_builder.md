@@ -1,5 +1,65 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 5, 2026, 4:52 PM MT. D T49, the second cure on the rides' head: the ONE sha 8bce0685 (agent/enemies-t49)
+
+THE SHA handed in at 4:40 PM MT: 8bce0685a2a7aa8156440817e7fc422bf6ef9b0f. This report is a later child of it
+and no part of the hand-in. How it is built, all by merges, never a rebase:
+- 11980d7d (the cure f51f633c on main c2535c66, with its report; handed in 2:44 PM MT, TAKEN, and replaced by
+  this one on the lead's YES of 2:45 PM MT);
+- 09f2fa3c = 11980d7d merged with the rides' head of T49 a3db6945. Two files resolved by me:
+  src/sim/enemies/pack.ts (the ridge's `light` and the cure's `widest` both kept in the Pack and in openPack)
+  and this report (both sections kept, newest on top);
+- 8bce0685 = 09f2fa3c merged with the riders' child 35ad3c59 (the stored rides and the table anew; no code).
+Against a3db6945 my tree differs in three files: src/sim/enemies/pack.ts, tests/sim/enemies/pack-reach.test.ts
+and this report (git diff --stat). src/data/MANIFEST.json moves only as a3db6945 moves it.
+
+MEASURED, each alone (nothing beside it on this machine):
+- tsc --noEmit exit 0 on 09f2fa3c's tree (before its commit); pack-reach and pack-reads, 2 files, 4 of 4.
+  tsc was NOT run on 8bce0685 (the riders' child adds no code).
+- Whole run on 09f2fa3c, 2:45:38 to 3:42:48 PM MT: EXIT 1. 1,399 files: 1,390 passed, 9 FAILED; 22,770 tests:
+  22,610 passed, 34 failed, 103 skipped, 8 expected fail, 15 todo. Build exit 0. Disk 5.6 GB free.
+  The nine red files, none in src/sim or tests/sim:
+  (a) tests/bots/table-data: "bots/out/LA1.1.md is of another data set than src/data";
+  (b) tests/sound/deaf, elite, ends, pairing (5 tests): the sound's lists behind the data of the rides' head
+      (Two-Head Quarrel, split; E076; R017; B221, E076, E077);
+  (c) the stored rides: tests/capture/players-ride (19), tests/ui/ride-list (4), tests/ui/words-made (4),
+      tests/ui/binders/results-line-row (1).
+  (a) and (b) MEASURED red the same on a3db6945 itself (checked out and back, 3:43:46 to 3:49:41 PM MT: 5
+  files, the same 6 tests). The lead ruled at 3:51 PM MT: no second whole run.
+- Replay on 8bce0685 WITHOUT the six of judged/ laid, 3:49:57 to 3:58:54 PM MT: EXIT 1, 4 of 10: the four of
+  replays/ (the riders' child) equal at every checkpoint and at the end, twice, at 30, 60, 120 pictures a
+  second (clears at 38,434 and 41,076; deaths at 12,737 and 13,059, the ticks the lead named); the six of
+  judged/ REFUSED before a step (ReplayDataSetError: made on another data set).
+- The five files on 8bce0685 WITHOUT the six laid, 3:59:19 to 4:04:20 PM MT: results-line-row 2 of 2;
+  table-data 2 of 2; words-made 4 of 4; ride-list 20 of 20; players-ride 22 tests, 16 passed, 6 failed (the
+  six of judged/, refused).
+- On the lead's order of 4:00 PM MT the eight paths of the capture builder's child fbbe7f49 (config/showcase.json,
+  judged/README.md, the six rides) were laid into my tree UNCOMMITTED: replay, 4:04:41 to 4:39:29 PM MT: EXIT
+  0, 10 of 10 equal (the six of judged/ clear at 43,570; 45,441; 45,436; 46,201; 37,869; 38,435);
+  players-ride, 4:39:29 to 4:46:40 PM MT: 22 of 22. The eight paths were taken out again at 4:46 PM MT (git
+  status clean); nothing of them is in a commit of mine.
+
+WHAT THIS SAYS: the cure moves no ride. Every stored ride made WITHOUT the cure (the riders' four on
+a3db6945, the capture builder's six) plays equal WITH it.
+
+SLIPS, mine:
+- the whole run on cea2e8d2 went red in one file by my own sparse clone (references/ left out); the file is in
+  the checkout now (references/approved/MANIFEST.sha256).
+- a figure left uncorrected: I offered a replay of the four rides on 35ad3c59 "in about 9 minutes"; the lead
+  took the 9 minutes for the replay with the six laid, and I did not say that ten rides are longer: it took
+  34 minutes 48 seconds, and players-ride 7 minutes 11.
+- the hand-in went at 4:40 PM MT with players-ride (six laid) still running and named so; its count went at
+  4:47 PM MT.
+
+PICKS: 176 in 24 files; none added.
+
+THE CUT: the lead mailed at 4:48 PM MT that 8bce0685 is in the cut of T49 (made 4:44 PM MT, 27 pieces, no
+conflict).
+
+NOT DONE / NOT RUN: a whole run on 8bce0685 (ruled out by the lead); a count or a time on the built cure (the
+savings of the section below stay STATED); Hazard.mouth and Hazard.flown on my shots (waits for the
+contract's one handed sha).
+
 ## Dec 5, 2026, 2:44 PM MT. D T49, the second cure of the pack's cost (agent/enemies-t49): the reach by the walker's own radius
 
 Branch agent/enemies-t49, over the child handed in at 1:06 PM MT (ddfc4247, TAKEN for T49). THE SHA of the
