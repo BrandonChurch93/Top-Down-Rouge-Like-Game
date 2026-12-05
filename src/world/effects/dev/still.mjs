@@ -970,9 +970,11 @@ try {
           await w.page.evaluate(() => window.effectsDev.slowHere([]));
           const guarded = a.sparkhit !== 'plain';
           const laid = await w.page.evaluate(([id, g]) => window.effectsDev.sparkHere(id, g), [body.id, guarded]);
-          for (const [what, as] of [['spark-bare', 'none'], ['spark-before', 'main'], ['spark-after', 'big']]) {
+          // spark-scene: the item as this tree's scene made it, untouched, and what it said of the struck body (from T47: its form and its radius)
+          for (const [what, as] of [['spark-bare', 'none'], ['spark-before', 'main'], ['spark-after', 'big'], ['spark-scene', 'scene']]) {
             await w.page.evaluate(([x]) => window.effectsDev.sparkAs(x), [as]);
             await shoot(what, { spark: laid, guarded });
+            if (as === 'scene') facts[facts.length - 1].sceneSaid = await w.page.evaluate(() => window.effectsDev.sparkSeen());
           }
           await w.page.evaluate(() => window.effectsDev.sparkHere(0, false));
         }

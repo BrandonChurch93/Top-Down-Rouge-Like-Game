@@ -405,8 +405,9 @@ const isBig = (form: string): boolean => BIG_FORMS.has(form);
  * of T47 stamps them (scene_builder, Dec 5, 2026, 6:45 AM MT: `form` the struck body's form word, `size2` its radius),
  * `sparkAs('none')` not at all (the bare still of the same tick more).
  */
-let sparkOn: { id: number; x: number; y: number; form: string; r: number; as: 'none' | 'main' | 'big' } | null = null;
+let sparkOn: { id: number; x: number; y: number; form: string; r: number; as: 'none' | 'main' | 'big' | 'scene' } | null = null;
 let sparkWrapped = false;
+let sparkSeen: { form: string; size2: number } | null = null;
 /** The bodies shown to the scene as striking (`strikeHere`), for a still alone; null in a ride. */
 let striking: { ids: number[]; share: number; ticks: number } | null = null;
 /** The body whose regular's painter the page wrapped (`swings`), and that painter as the bodies' painter named it. */
@@ -1494,6 +1495,8 @@ const effectsDev = {
         const s = sparkOn;
         if (!s || Math.hypot(item.x - s.x, item.y - s.y) > s.r / 100) { before(item, sink); return; }
         if (s.as === 'none') return;
+        // `scene`: the item as THIS tree's scene made it, untouched (from T47 it stamps the struck body's form and radius itself)
+        if (s.as === 'scene') { sparkSeen = { form: item.form, size2: item.size2 }; before(item, sink); return; }
         before(s.as === 'big' ? { ...item, form: s.form, size2: s.r } : { ...item, form: '', size2: 0 }, sink);
       });
     }
@@ -1504,7 +1507,9 @@ const effectsDev = {
     return { id, form: e.form, px: Math.round((width / 2 + (e.pos.x - v.x) * k) * 10) / 10, py: Math.round((height / 2 + (e.pos.y - v.y) * k) * 10) / 10, rPx: Math.round(e.radius * k * 10) / 10, lifeTicks: life, ago };
   },
   /** The stand-in spark of `sparkHere` shown as on a big body (`big`: the item says the body's form and radius), as main 5c604899 shows it (`main`) or not at all (`none`). */
-  sparkAs(as: 'none' | 'main' | 'big'): string { if (sparkOn) sparkOn.as = as; return sparkOn ? sparkOn.as : ''; },
+  sparkAs(as: 'none' | 'main' | 'big' | 'scene'): string { if (sparkOn) sparkOn.as = as; return sparkOn ? sparkOn.as : ''; },
+  /** What the scene's own item of the stand-in spark said of the struck body in the picture last shown under `sparkAs('scene')`: read after `show`. */
+  sparkSeen(): { form: string; size2: number } | null { return sparkSeen; },
   /** The living regular Crossbowmen of the window at this tick, nearest the knight first, with the act each is in, and how many of their shots fly: for finding a still's tick. Reads only. */
   bowmenNow(): { tick: number; men: { id: number; state: string; card: string; dL: number }[]; shots: number } {
     const st = need().state;
