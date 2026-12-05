@@ -1,0 +1,1342 @@
+{
+ "made": "python3 assets-src/walls-la1/proof38.py",
+ "tree": "de95df19a218e1a5c1f06e91db62e2cf884ed3ab",
+ "was": "083da43987379b09ad99c62f5922f2bcec60cfdd",
+ "painter": {
+  "file": "src/world/floors/ring-wall.ts",
+  "before_sha256": "a79aaea34faa87d0d6c59ce7c8711356ace7d034f5daded0afd86c266fd6ddf9",
+  "after_sha256": "3891801240fd126ba8b1eaed7cbc53e3e95ecdf4a06a7dd15d6976a111ede487"
+ },
+ "arc_of_the_radius": 0.28,
+ "foot_level_px": 2.5,
+ "sharp_share": 0.6,
+ "rings": {
+  "boss": {
+   "wide": {
+    "level": "LA1.3",
+    "px_per_L": 64.918,
+    "ring_as_the_rules_hold_it": {
+     "x": 0,
+     "y": 0,
+     "r": 6,
+     "warningUntil": 12780,
+     "riseTicks": 30
+    },
+    "stills": {
+     "3": {
+      "share_of_the_rise": 0.1,
+      "tick": 12783,
+      "px_that_differ_before_to_after": 17570,
+      "wall_px": {
+       "before": 16863,
+       "after": 15249
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 0.83,
+         "wall_tall_px_mean": 31.0,
+         "wall_px": 6749
+        },
+        "now": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.041,
+         "wall_tall_px_mean": 28.19,
+         "wall_px": 6095
+        }
+       }
+      }
+     },
+     "6": {
+      "share_of_the_rise": 0.2,
+      "tick": 12786,
+      "px_that_differ_before_to_after": 31946,
+      "wall_px": {
+       "before": 31470,
+       "after": 29225
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.087,
+         "wall_tall_px_mean": 45.11,
+         "wall_px": 9798
+        },
+        "now": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.193,
+         "wall_tall_px_mean": 41.67,
+         "wall_px": 9054
+        }
+       }
+      }
+     },
+     "9": {
+      "share_of_the_rise": 0.3,
+      "tick": 12789,
+      "px_that_differ_before_to_after": 45107,
+      "wall_px": {
+       "before": 45388,
+       "after": 42984
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.225,
+         "wall_tall_px_mean": 52.71,
+         "wall_px": 11448
+        },
+        "now": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.22,
+         "wall_tall_px_mean": 49.05,
+         "wall_px": 10656
+        }
+       }
+      }
+     },
+     "12": {
+      "share_of_the_rise": 0.4,
+      "tick": 12792,
+      "px_that_differ_before_to_after": 37123,
+      "wall_px": {
+       "before": 53419,
+       "after": 50775
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 54.29,
+         "wall_px": 11787
+        },
+        "now": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 50.55,
+         "wall_px": 10991
+        }
+       }
+      }
+     },
+     "15": {
+      "share_of_the_rise": 0.5,
+      "tick": 12795,
+      "px_that_differ_before_to_after": 25009,
+      "wall_px": {
+       "before": 59736,
+       "after": 56635
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 54.29,
+         "wall_px": 11787
+        },
+        "now": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 50.55,
+         "wall_px": 10991
+        }
+       }
+      }
+     },
+     "18": {
+      "share_of_the_rise": 0.6,
+      "tick": 12798,
+      "px_that_differ_before_to_after": 29034,
+      "wall_px": {
+       "before": 69465,
+       "after": 65921
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 54.29,
+         "wall_px": 11787
+        },
+        "now": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 50.55,
+         "wall_px": 10991
+        }
+       }
+      }
+     },
+     "21": {
+      "share_of_the_rise": 0.7,
+      "tick": 12801,
+      "px_that_differ_before_to_after": 34602,
+      "wall_px": {
+       "before": 78362,
+       "after": 74802
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 54.29,
+         "wall_px": 11787
+        },
+        "now": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 50.55,
+         "wall_px": 10991
+        }
+       }
+      }
+     },
+     "24": {
+      "share_of_the_rise": 0.8,
+      "tick": 12804,
+      "px_that_differ_before_to_after": 37354,
+      "wall_px": {
+       "before": 86647,
+       "after": 83267
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 54.29,
+         "wall_px": 11787
+        },
+        "now": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 50.55,
+         "wall_px": 10991
+        }
+       }
+      }
+     },
+     "27": {
+      "share_of_the_rise": 0.9,
+      "tick": 12807,
+      "px_that_differ_before_to_after": 30726,
+      "wall_px": {
+       "before": 90733,
+       "after": 87220
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 54.29,
+         "wall_px": 11787
+        },
+        "now": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 50.55,
+         "wall_px": 10991
+        }
+       }
+      }
+     },
+     "30": {
+      "share_of_the_rise": 1,
+      "tick": 12810,
+      "px_that_differ_before_to_after": 11340,
+      "wall_px": {
+       "before": 91237,
+       "after": 87578
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 54.29,
+         "wall_px": 11787
+        },
+        "now": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 50.55,
+         "wall_px": 10991
+        }
+       }
+      }
+     },
+     "60": {
+      "share_of_the_rise": 1,
+      "tick": 12840,
+      "px_that_differ_before_to_after": 11354,
+      "wall_px": {
+       "before": 91256,
+       "after": 87593
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 54.29,
+         "wall_px": 11787
+        },
+        "now": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 50.55,
+         "wall_px": 10991
+        }
+       }
+      }
+     },
+     "120": {
+      "share_of_the_rise": 1,
+      "tick": 12900,
+      "px_that_differ_before_to_after": 11345,
+      "wall_px": {
+       "before": 91251,
+       "after": 87588
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 54.29,
+         "wall_px": 11787
+        },
+        "now": {
+         "columns": 219,
+         "tips_rise_and_fall_px_a_column": 1.239,
+         "wall_tall_px_mean": 50.55,
+         "wall_px": 10991
+        }
+       }
+      }
+     }
+    },
+    "the_feet_standing": {
+     "upper_arc": {
+      "was": {
+       "columns": 219,
+       "circle_px": [
+        957.9,
+        623.2,
+        356.2
+       ],
+       "radius_L": 5.487,
+       "off_rms_px": 2.07,
+       "off_95_of_100_px": 3.9,
+       "off_most_px": 4.68
+      },
+      "now": {
+       "columns": 219,
+       "circle_px": [
+        959.5,
+        650.3,
+        386.6
+       ],
+       "radius_L": 5.955,
+       "off_rms_px": 0.33,
+       "off_95_of_100_px": 0.61,
+       "off_most_px": 0.88
+      }
+     }
+    },
+    "the_rise": {
+     "upper_arc": {
+      "stills_part_up": [
+       3
+      ]
+     }
+    }
+   },
+   "phoneUpright": {
+    "level": "LA1.3",
+    "px_per_L": 96.442,
+    "ring_as_the_rules_hold_it": {
+     "x": 0,
+     "y": 0,
+     "r": 6,
+     "warningUntil": 12780,
+     "riseTicks": 30
+    },
+    "stills": {
+     "3": {
+      "share_of_the_rise": 0.1,
+      "tick": 12783,
+      "px_that_differ_before_to_after": 38182,
+      "wall_px": {
+       "before": 36654,
+       "after": 33372
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 0.938,
+         "wall_tall_px_mean": 46.08,
+         "wall_px": 14808
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.427,
+         "wall_tall_px_mean": 41.92,
+         "wall_px": 13389
+        }
+       }
+      }
+     },
+     "6": {
+      "share_of_the_rise": 0.2,
+      "tick": 12786,
+      "px_that_differ_before_to_after": 70585,
+      "wall_px": {
+       "before": 69643,
+       "after": 65016
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.245,
+         "wall_tall_px_mean": 66.96,
+         "wall_px": 21509
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.446,
+         "wall_tall_px_mean": 61.94,
+         "wall_px": 19880
+        }
+       }
+      }
+     },
+     "9": {
+      "share_of_the_rise": 0.3,
+      "tick": 12789,
+      "px_that_differ_before_to_after": 94774,
+      "wall_px": {
+       "before": 95828,
+       "after": 91035
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.362,
+         "wall_tall_px_mean": 78.36,
+         "wall_px": 25151
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.467,
+         "wall_tall_px_mean": 73.02,
+         "wall_px": 23442
+        }
+       }
+      }
+     },
+     "12": {
+      "share_of_the_rise": 0.4,
+      "tick": 12792,
+      "px_that_differ_before_to_after": 69887,
+      "wall_px": {
+       "before": 107886,
+       "after": 102514
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 80.78,
+         "wall_px": 25928
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 75.27,
+         "wall_px": 24189
+        }
+       }
+      }
+     },
+     "15": {
+      "share_of_the_rise": 0.5,
+      "tick": 12795,
+      "px_that_differ_before_to_after": 46540,
+      "wall_px": {
+       "before": 120734,
+       "after": 114477
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 80.78,
+         "wall_px": 25928
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 75.27,
+         "wall_px": 24189
+        }
+       }
+      }
+     },
+     "18": {
+      "share_of_the_rise": 0.6,
+      "tick": 12798,
+      "px_that_differ_before_to_after": 60132,
+      "wall_px": {
+       "before": 150774,
+       "after": 141436
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 80.78,
+         "wall_px": 25928
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 75.27,
+         "wall_px": 24189
+        }
+       }
+      },
+      "lower_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 0.526,
+         "wall_tall_px_mean": 17.85,
+         "wall_px": 5758
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.149,
+         "wall_tall_px_mean": 14.46,
+         "wall_px": 4547
+        }
+       }
+      }
+     },
+     "21": {
+      "share_of_the_rise": 0.7,
+      "tick": 12801,
+      "px_that_differ_before_to_after": 87319,
+      "wall_px": {
+       "before": 180442,
+       "after": 170840
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 80.78,
+         "wall_px": 25928
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 75.27,
+         "wall_px": 24189
+        }
+       }
+      },
+      "lower_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 0.988,
+         "wall_tall_px_mean": 47.54,
+         "wall_px": 15313
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.313,
+         "wall_tall_px_mean": 43.13,
+         "wall_px": 13806
+        }
+       }
+      }
+     },
+     "24": {
+      "share_of_the_rise": 0.8,
+      "tick": 12804,
+      "px_that_differ_before_to_after": 99545,
+      "wall_px": {
+       "before": 201137,
+       "after": 191543
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 80.78,
+         "wall_px": 25928
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 75.27,
+         "wall_px": 24189
+        }
+       }
+      },
+      "lower_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.35,
+         "wall_tall_px_mean": 67.49,
+         "wall_px": 21728
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.458,
+         "wall_tall_px_mean": 62.3,
+         "wall_px": 20018
+        }
+       }
+      }
+     },
+     "27": {
+      "share_of_the_rise": 0.9,
+      "tick": 12807,
+      "px_that_differ_before_to_after": 84673,
+      "wall_px": {
+       "before": 210181,
+       "after": 200206
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 80.78,
+         "wall_px": 25928
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 75.27,
+         "wall_px": 24189
+        }
+       }
+      },
+      "lower_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.384,
+         "wall_tall_px_mean": 78.43,
+         "wall_px": 25195
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.418,
+         "wall_tall_px_mean": 72.56,
+         "wall_px": 23340
+        }
+       }
+      }
+     },
+     "30": {
+      "share_of_the_rise": 1,
+      "tick": 12810,
+      "px_that_differ_before_to_after": 26469,
+      "wall_px": {
+       "before": 211327,
+       "after": 201122
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 80.78,
+         "wall_px": 25928
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 75.27,
+         "wall_px": 24189
+        }
+       }
+      },
+      "lower_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.461,
+         "wall_tall_px_mean": 80.21,
+         "wall_px": 25794
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.461,
+         "wall_tall_px_mean": 74.5,
+         "wall_px": 23966
+        }
+       }
+      }
+     },
+     "60": {
+      "share_of_the_rise": 1,
+      "tick": 12840,
+      "px_that_differ_before_to_after": 26488,
+      "wall_px": {
+       "before": 211255,
+       "after": 201058
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 80.78,
+         "wall_px": 25928
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 75.27,
+         "wall_px": 24189
+        }
+       }
+      },
+      "lower_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.461,
+         "wall_tall_px_mean": 80.21,
+         "wall_px": 25794
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.461,
+         "wall_tall_px_mean": 74.5,
+         "wall_px": 23966
+        }
+       }
+      }
+     },
+     "120": {
+      "share_of_the_rise": 1,
+      "tick": 12900,
+      "px_that_differ_before_to_after": 26461,
+      "wall_px": {
+       "before": 211335,
+       "after": 201137
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 80.78,
+         "wall_px": 25928
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.477,
+         "wall_tall_px_mean": 75.27,
+         "wall_px": 24189
+        }
+       }
+      },
+      "lower_arc": {
+       "tips": {
+        "was": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.461,
+         "wall_tall_px_mean": 80.21,
+         "wall_px": 25794
+        },
+        "now": {
+         "columns": 324,
+         "tips_rise_and_fall_px_a_column": 1.461,
+         "wall_tall_px_mean": 74.5,
+         "wall_px": 23966
+        }
+       }
+      }
+     }
+    },
+    "the_feet_standing": {
+     "upper_arc": {
+      "was": {
+       "columns": 324,
+       "circle_px": [
+        587.3,
+        1146.9,
+        535.7
+       ],
+       "radius_L": 5.555,
+       "off_rms_px": 2.8,
+       "off_95_of_100_px": 5.47,
+       "off_most_px": 6.25
+      },
+      "now": {
+       "columns": 324,
+       "circle_px": [
+        589.0,
+        1185.0,
+        578.7
+       ],
+       "radius_L": 6.0,
+       "off_rms_px": 0.45,
+       "off_95_of_100_px": 0.83,
+       "off_most_px": 1.24
+      }
+     },
+     "lower_arc": {
+      "was": {
+       "columns": 324,
+       "circle_px": [
+        586.2,
+        1346.9,
+        533.8
+       ],
+       "radius_L": 5.535,
+       "off_rms_px": 2.4,
+       "off_95_of_100_px": 4.72,
+       "off_most_px": 5.34
+      },
+      "now": {
+       "columns": 324,
+       "circle_px": [
+        589.0,
+        1251.6,
+        622.2
+       ],
+       "radius_L": 6.451,
+       "off_rms_px": 0.44,
+       "off_95_of_100_px": 0.82,
+       "off_most_px": 1.14
+      }
+     }
+    },
+    "the_rise": {
+     "upper_arc": {
+      "stills_part_up": [
+       3
+      ]
+     },
+     "lower_arc": {
+      "stills_part_up": [
+       18,
+       21
+      ]
+     }
+    }
+   }
+  },
+  "runner": {
+   "phoneUpright": {
+    "level": "LA1.6",
+    "px_per_L": 96.442,
+    "ring_as_the_rules_hold_it": {
+     "x": 0,
+     "y": 0,
+     "r": 9,
+     "warningUntil": 12780,
+     "riseTicks": 30
+    },
+    "stills": {
+     "3": {
+      "share_of_the_rise": 0.1,
+      "tick": 12783,
+      "px_that_differ_before_to_after": 50165,
+      "wall_px": {
+       "before": 48645,
+       "after": 43850
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.047,
+         "wall_tall_px_mean": 45.75,
+         "wall_px": 22018
+        },
+        "now": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.421,
+         "wall_tall_px_mean": 41.38,
+         "wall_px": 19802
+        }
+       }
+      }
+     },
+     "6": {
+      "share_of_the_rise": 0.2,
+      "tick": 12786,
+      "px_that_differ_before_to_after": 76049,
+      "wall_px": {
+       "before": 75701,
+       "after": 70432
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.305,
+         "wall_tall_px_mean": 66.44,
+         "wall_px": 31977
+        },
+        "now": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.577,
+         "wall_tall_px_mean": 61.37,
+         "wall_px": 29487
+        }
+       }
+      }
+     },
+     "9": {
+      "share_of_the_rise": 0.3,
+      "tick": 12789,
+      "px_that_differ_before_to_after": 90826,
+      "wall_px": {
+       "before": 93534,
+       "after": 87738
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.449,
+         "wall_tall_px_mean": 77.85,
+         "wall_px": 37429
+        },
+        "now": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.524,
+         "wall_tall_px_mean": 72.37,
+         "wall_px": 34807
+        }
+       }
+      }
+     },
+     "12": {
+      "share_of_the_rise": 0.4,
+      "tick": 12792,
+      "px_that_differ_before_to_after": 39548,
+      "wall_px": {
+       "before": 97782,
+       "after": 91619
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.614,
+         "wall_tall_px_mean": 80.11,
+         "wall_px": 38500
+        },
+        "now": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.614,
+         "wall_tall_px_mean": 74.5,
+         "wall_px": 35850
+        }
+       }
+      }
+     },
+     "15": {
+      "share_of_the_rise": 0.5,
+      "tick": 12795,
+      "px_that_differ_before_to_after": 14285,
+      "wall_px": {
+       "before": 97866,
+       "after": 91681
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.614,
+         "wall_tall_px_mean": 80.11,
+         "wall_px": 38500
+        },
+        "now": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.614,
+         "wall_tall_px_mean": 74.5,
+         "wall_px": 35850
+        }
+       }
+      }
+     },
+     "18": {
+      "share_of_the_rise": 0.6,
+      "tick": 12798,
+      "px_that_differ_before_to_after": 44839,
+      "wall_px": {
+       "before": 127013,
+       "after": 116877
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.614,
+         "wall_tall_px_mean": 80.11,
+         "wall_px": 38500
+        },
+        "now": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.614,
+         "wall_tall_px_mean": 74.5,
+         "wall_px": 35850
+        }
+       }
+      },
+      "lower_arc": {
+       "tips": {
+        "was": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 0.577,
+         "wall_tall_px_mean": 18.19,
+         "wall_px": 8767
+        },
+        "now": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.142,
+         "wall_tall_px_mean": 14.75,
+         "wall_px": 6965
+        }
+       }
+      }
+     },
+     "21": {
+      "share_of_the_rise": 0.7,
+      "tick": 12801,
+      "px_that_differ_before_to_after": 76162,
+      "wall_px": {
+       "before": 159609,
+       "after": 148690
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.614,
+         "wall_tall_px_mean": 80.11,
+         "wall_px": 38500
+        },
+        "now": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.614,
+         "wall_tall_px_mean": 74.5,
+         "wall_px": 35850
+        }
+       }
+      },
+      "lower_arc": {
+       "tips": {
+        "was": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 0.951,
+         "wall_tall_px_mean": 47.57,
+         "wall_px": 22945
+        },
+        "now": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.394,
+         "wall_tall_px_mean": 43.12,
+         "wall_px": 20696
+        }
+       }
+      }
+     },
+     "24": {
+      "share_of_the_rise": 0.8,
+      "tick": 12804,
+      "px_that_differ_before_to_after": 97483,
+      "wall_px": {
+       "before": 182317,
+       "after": 170928
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.614,
+         "wall_tall_px_mean": 80.11,
+         "wall_px": 38500
+        },
+        "now": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.614,
+         "wall_tall_px_mean": 74.5,
+         "wall_px": 35850
+        }
+       }
+      },
+      "lower_arc": {
+       "tips": {
+        "was": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.357,
+         "wall_tall_px_mean": 67.56,
+         "wall_px": 32601
+        },
+        "now": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.472,
+         "wall_tall_px_mean": 62.45,
+         "wall_px": 30109
+        }
+       }
+      }
+     },
+     "27": {
+      "share_of_the_rise": 0.9,
+      "tick": 12807,
+      "px_that_differ_before_to_after": 97050,
+      "wall_px": {
+       "before": 192475,
+       "after": 181030
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.614,
+         "wall_tall_px_mean": 80.11,
+         "wall_px": 38500
+        },
+        "now": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.614,
+         "wall_tall_px_mean": 74.5,
+         "wall_px": 35850
+        }
+       }
+      },
+      "lower_arc": {
+       "tips": {
+        "was": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.419,
+         "wall_tall_px_mean": 78.25,
+         "wall_px": 37693
+        },
+        "now": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.503,
+         "wall_tall_px_mean": 72.74,
+         "wall_px": 35078
+        }
+       }
+      }
+     },
+     "30": {
+      "share_of_the_rise": 1,
+      "tick": 12810,
+      "px_that_differ_before_to_after": 26933,
+      "wall_px": {
+       "before": 193949,
+       "after": 182323
+      },
+      "gates_in_the_rules": 0,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.614,
+         "wall_tall_px_mean": 80.11,
+         "wall_px": 38500
+        },
+        "now": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.614,
+         "wall_tall_px_mean": 74.5,
+         "wall_px": 35850
+        }
+       }
+      },
+      "lower_arc": {
+       "tips": {
+        "was": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.54,
+         "wall_tall_px_mean": 80.17,
+         "wall_px": 38604
+        },
+        "now": {
+         "columns": 486,
+         "tips_rise_and_fall_px_a_column": 1.54,
+         "wall_tall_px_mean": 74.65,
+         "wall_px": 35991
+        }
+       }
+      }
+     },
+     "60": {
+      "share_of_the_rise": 1,
+      "tick": 12840,
+      "px_that_differ_before_to_after": 18769,
+      "wall_px": {
+       "before": 191310,
+       "after": 183739
+      },
+      "gates_in_the_rules": 2,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 479,
+         "tips_rise_and_fall_px_a_column": 1.405,
+         "wall_tall_px_mean": 85.77,
+         "wall_px": 37885
+        },
+        "now": {
+         "columns": 479,
+         "tips_rise_and_fall_px_a_column": 1.372,
+         "wall_tall_px_mean": 84.44,
+         "wall_px": 37263
+        }
+       }
+      },
+      "lower_arc": {
+       "tips": {
+        "was": {
+         "columns": 467,
+         "tips_rise_and_fall_px_a_column": 1.248,
+         "wall_tall_px_mean": 85.64,
+         "wall_px": 36580
+        },
+        "now": {
+         "columns": 467,
+         "tips_rise_and_fall_px_a_column": 1.237,
+         "wall_tall_px_mean": 84.38,
+         "wall_px": 35994
+        }
+       }
+      }
+     },
+     "120": {
+      "share_of_the_rise": 1,
+      "tick": 12900,
+      "px_that_differ_before_to_after": 18769,
+      "wall_px": {
+       "before": 191310,
+       "after": 183739
+      },
+      "gates_in_the_rules": 2,
+      "upper_arc": {
+       "tips": {
+        "was": {
+         "columns": 479,
+         "tips_rise_and_fall_px_a_column": 1.405,
+         "wall_tall_px_mean": 85.77,
+         "wall_px": 37885
+        },
+        "now": {
+         "columns": 479,
+         "tips_rise_and_fall_px_a_column": 1.372,
+         "wall_tall_px_mean": 84.44,
+         "wall_px": 37263
+        }
+       }
+      },
+      "lower_arc": {
+       "tips": {
+        "was": {
+         "columns": 467,
+         "tips_rise_and_fall_px_a_column": 1.248,
+         "wall_tall_px_mean": 85.64,
+         "wall_px": 36580
+        },
+        "now": {
+         "columns": 467,
+         "tips_rise_and_fall_px_a_column": 1.237,
+         "wall_tall_px_mean": 84.38,
+         "wall_px": 35994
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The ring's wall laid by the game, its level foot and its rise by the cut foot, before and after, main 1fe21cdc with T48 - thirty-eighth sheet, page 1 of 2 - 1938x6052.jpg",
+   "bytes": 2868608,
+   "quality": 92,
+   "size": [
+    1938,
+    6052
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The ring's wall laid by the game, its level foot and its rise by the cut foot, before and after, main 1fe21cdc with T48 - thirty-eighth sheet, page 2 of 2 - 2428x4227.jpg",
+   "bytes": 2730997,
+   "quality": 92,
+   "size": [
+    2428,
+    4227
+   ]
+  }
+ ],
+ "fault": "1 (visible seam or edge) AFTER, the feet of the near side (the lower arc) end on one hard straight line across the grass: the rounded log ends of the takes are cut away, and at 300 percent the picket reads as a strip trimmed with shears, not as logs driven into earth; only the thin shade softens it. At 100 percent it reads as a level, clean foot. 2 (visible seam or edge) while a banner unrolls its lower edge is a straight cut across the cloth (page 1, +9): for a few ticks the torn hem is not there. 3 (flicker or pop) THE RUNNER'S RING, not the painter's: the wall rises closed where the gates will stand and the two gates stand in it whole at one tick after the rise (page 2, last rows); the gates never rise. 4 (one thing reads as another) at the ring's sides the stakes stand one before the other and only their tips show, a zip of arrowheads, before and after alike: the cut foot changes nothing an eye sees there. 5 (parts pass through each other) at the far side the band's grey lies over the stakes' feet, at the near side the stakes' tips lie over the band's inner line: before and after alike, the scene's order of the band and the wall. 6 the rise is short (thirty ticks): the squash before and the clean rise after are told apart on these stills at 300 percent; at the game's speed I have not judged it (no film made). 7 NOT SHOWN: the wall breaking at the boss's death; the iPad and the sideways phone; a Runner's ring in the wide window (the wide window cuts its top and bottom). ",
+ "seen": "BEFORE, the standing picket's lower line is ragged against the band (each stake stands lower by what it is sunk); AFTER the feet stand on one line and the tips stay uneven, in both windows, at the far side and at the near. BEFORE, at the rise's first ticks each stake is its whole picture pressed flat (its bands crowded, its point blunt); AFTER a stake's head comes up out of the ground at its own size with its point sharp, and more of it follows. A banner BEFORE hangs pressed short; AFTER it hangs at its place and is shown from its spar down. The gates of a Runner's ring are laid lower by what is hidden and cut likewise in the code and in its test (STATED of the game: the rules give the gates only after the rise, so no still can show it). The stills are of two rings, each of its own ride (a Boss of LA1.3, the Runner of LA1.6); the knight, the boss and the pickups are the game's own and equal in the three rides of a ring. "
+}
