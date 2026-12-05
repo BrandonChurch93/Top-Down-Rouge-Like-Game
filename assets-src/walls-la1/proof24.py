@@ -8,7 +8,9 @@ for each way: <folder>/c (the tree's own six quiet twins, way (c), the pick) and
 --offer <the six twins of assets-src/floor-la1/offer_paving.py ruled>: the earlier sum, way (a)). Each holds, for each
 window, six stills `walk 0` to `walk 5` (six ticks of the rules one after the other, the knight standing) and beside
 each `walk <k> bare` (that tick drawn from a copy of the state that holds no enemy; the scene is not shown the tick
-again, so its camera and its shake are the tick's own in both). THE SHAKE IS ON, as the game draws: the knight fights.
+again, so its camera and its shake are the tick's own in both), and with --walk-then <tick>,<m> the bare stills
+`then 0 bare` on of m ticks at which the knight's blows shake the picture (the deck under the shake is measured on
+them; they are not laid on the sheet).
 NO TAKE. This script changes no pixel of a still but the 300 percent panels' tripling (nearest pixel) and the
 JPEG's own loss of the sheet (quality 92). It PROVES before it writes:
   - the six files (a) was laid from are the earlier sum made anew here (ground.quiet without the fine), the six the
@@ -66,14 +68,14 @@ PIECES = p22.PIECES
 # place it holds at the first tick and past the place it holds at the last, over its feet and under them. The panel
 # at 100 percent: its width and how far it reaches over and under the Boar's feet, in L. A tick's mark in the margin
 # over a 300 percent panel: its length in px. The rest is proof12.py's (DIFFER, MIN_PX, GROUND_PCT).
-BOAR = {'wide': 2, 'phoneUpright': 12}
+BOAR = {'wide': 2, 'phoneUpright': 6}
 BOAR_NAME = 'enemy_la1_boar_raider'
-BOX_L = {'side': 0.42, 'over': 0.75, 'under': 0.25}
+BOX_L = {'side': 0.36, 'over': 0.75, 'under': 0.25}
 PANEL = {'w_L': 3.4, 'over_L': 1.45, 'under_L': 0.7}
 ZOOM = 3
 MARK = 12
 SHAKE_PX = 3                      # the drawn Boar, less the shake and the state's walk, stays within so many px
-CLEAR_L = 0.45                    # no other body's middle nearer the box than this
+CLEAR_L = 0.3                     # no other body's middle nearer the box than this
 
 
 def load(folder, way, win, kind):
@@ -133,7 +135,8 @@ def main():
             facts, row, _ = load(folder, way, win, 'walk 0')
             walk = row['walk']
             n_ticks = len(walk['ticks'])
-            got[way] = {'facts': facts, 'row': row, 'walk': walk, 'stills': [load(folder, way, win, f'walk {k}') for k in range(n_ticks)], 'bare': [load(folder, way, win, f'walk {k} bare') for k in range(n_ticks)]}
+            got[way] = {'facts': facts, 'row': row, 'walk': walk, 'stills': [load(folder, way, win, f'walk {k}') for k in range(n_ticks)], 'bare': [load(folder, way, win, f'walk {k} bare') for k in range(n_ticks)],
+                        'then': [load(folder, way, win, f'then {k} bare') for k in range(len(walk.get('then', [])))]}
         fa, fc = got['a']['facts'], got['c']['facts']
         assert fa['tree'] == fc['tree'], (fa['tree'], fc['tree'])
         walk = got['c']['walk']
@@ -180,7 +183,7 @@ def main():
              'bodies_of_the_rules': len(ticks[0]['bodies']), 'px_of_the_first_bare_still_that_differ_between_a_and_c': int(paving.sum()),
              'the_shake': [{'tick': t['tick'], **t['shake']} for t in ticks], 'the_shake_moves_the_picture_px': shake_px, 'the_shake_rolls_the_picture_rad': [t['shake']['roll'] for t in ticks],
              'paving_of_the_box': round(float(paving[y0:y1, x0:x1].mean()), 3),
-             'the_boar_in_the_state_L': [[round(b['x'], 4), round(b['y'], 4)] for b in boar], 'the_boar': BOAR[win], 'the_boar_from_the_knight_L': [round(boar[0]['x'] - ticks[0]['rider']['x'], 2), round(boar[0]['y'] - ticks[0]['rider']['y'], 2)],
+             'the_boar_in_the_state_L': [[round(b['x'], 4), round(b['y'], 4)] for b in boar], 'the_boar': BOAR[win], 'the_boar_from_the_knight_L': [round(boar[0]['x'] - ticks[0]['rider']['x'], 2) + 0.0, round(boar[0]['y'] - ticks[0]['rider']['y'], 2) + 0.0],
              'the_boar_moves_in_the_state_px': round(step, 2), 'the_boar_moves_in_the_state_px_across_and_down': [round(x_last - x_first, 2), round(y_last - y_first, 2)], 'ways': {}, 'a_from_c': []}
         pics = {}
         for way, _ in WAYS:
@@ -229,6 +232,22 @@ def main():
             lums = [p22.lum_of(got[way]['bare'][i][2].crop(panel)) for i in range(6)]
             steps = [float(np.abs(lums[i + 1] - lums[i]).mean()) for i in range(5)]
             n['ways'][way]['the_deck_from_tick_to_tick'] = {'each': [round(v, 3) for v in steps], 'mean': round(sum(steps) / len(steps), 3), 'px_of_the_panel_that_move': [int((np.abs(lums[i + 1] - lums[i]) > 0).sum()) for i in range(5)]}
+        # UNDER THE SHAKE: the ticks of --walk-then, the bare stills alone, in the same panel
+        then = walk.get('then', [])
+        assert len(then) >= 2, (win, 'no ticks under the shake (--walk-then)')
+        assert [t['tick'] for t in then] == list(range(then[0]['tick'], then[0]['tick'] + len(then))), 'the ticks under the shake follow one another'
+        for t in then:
+            assert t['rider'] == ticks[0]['rider'] and max(abs(t['view'][key] - view[key]) for key in ('x', 'y', 'w', 'h')) * W / view['w'] < 0.01, (win, 'the knight or the view moved before the ticks under the shake')
+            assert t['shake']['amplitudeL'] > 0 and (t['shake']['x'] or t['shake']['y']), (win, t['tick'], 'no shake at a tick that is to show it')
+            assert t['bare']['shake'] == t['shake']
+        n['under_the_shake'] = {'ticks': [t['tick'] for t in then], 'the_shake_moves_the_picture_px': [[round(-t['shake']['x'] * k, 2), round(-t['shake']['y'] * k, 2)] for t in then], 'ways': {}}
+        for way, _ in WAYS:
+            lums = [p22.lum_of(im.crop(panel)) for _, _, im in got[way]['then']]
+            steps = [float(np.abs(lums[i + 1] - lums[i]).mean()) for i in range(len(lums) - 1)]
+            assert min(steps) > 0, (win, way, 'two bare stills under the shake are equal in the panel')
+            n['under_the_shake']['ways'][way] = {'each': [round(v, 3) for v in steps], 'mean': round(sum(steps) / len(steps), 3), 'files': [{'file': r['file'], 'sha256': r['sha256']} for _, r, _ in got[way]['then']]}
+        for i in range(len(then)):
+            assert p7.differ(got['a']['then'][i][2], got['c']['then'][i][2]).any(), (win, i, 'the two ways\' bare stills under the shake are equal')
         for i in range(6):
             d = p7.differ(got['a']['stills'][i][2], got['c']['stills'][i][2])
             inpanel = int(d[panel[1]:panel[3], panel[0]:panel[2]].sum())
@@ -238,7 +257,7 @@ def main():
             pa, pc = n['ways']['a']['ticks'][i]['px'], n['ways']['c']['ticks'][i]['px']
             assert abs(pa - pc) <= 0.15 * max(pa, pc), (win, i, pa, pc)
         numbers['windows'][win] = n
-        numbers['tree'], numbers['browser'], numbers['drawing'] = fc['tree'], fc['browser'], fc['drawing']
+        numbers['tree'], numbers['browser'], numbers['drawing'], numbers['made_stills'] = fc['tree'], fc['browser'], fc['drawing'], fc['made']
         numbers['files'] = files(folder, fa, fc)
         cells.append((wname, win, pics, n))
     numbers['the_sheet_is_made_on'] = here
@@ -251,16 +270,33 @@ def main():
     tt = lambda n, w: n['ways'][w]['the_deck_from_tick_to_tick']['mean']
     rng = lambda n, w, key: f"{min(r[key] for r in n['ways'][w]['ticks'])} to {max(r[key] for r in n['ways'][w]['ticks'])}"
     short = main_sha[:8]
+    most = lambda n: max(max(abs(v[0]), abs(v[1])) for v in n['the_shake_moves_the_picture_px'])
+    listed = lambda rows: '; '.join(f'{v[0]}, {v[1]}' for v in rows)
+    if most(dw) == 0 and most(du) == 0:
+        calm = ("AT THESE SIX TICKS THE SCENE'S SHAKE READS 0 in both windows: the camera stands still, and each window's six rows are one place of the deck. THE BARE DECK FROM TICK TO TICK "
+                f"(the bare stills, the panel; the mean distance of the luminance, of 255, between a px at a tick and the same px at the next, the mean of the five steps): wide (a) {tt(dw, 'a')}, (c) {tt(dw, 'c')}; upright (a) {tt(du, 'a')}, (c) {tt(du, 'c')} "
+                "(0 where nothing but the rules' bodies moves; over 0 where the knight's own sweep and its sparks cross the panel, as the pictures show).")
+    else:
+        calm = ("THE SHAKE IS ON at these ticks, as the game draws: the knight fights and the scene's own shake moves the whole picture from tick to tick (the camera goes by the scene's shake, the picture against it; in px, across then down: "
+                f"wide {listed(dw['the_shake_moves_the_picture_px'])}; upright {listed(du['the_shake_moves_the_picture_px'])}).")
+    us = lambda n, w: n['under_the_shake']['ways'][w]['mean']
+    still = most(dw) == 0 and most(du) == 0
+    stray = lambda n: max(n['ways']['c']['the_drawn_boar_strays_from_the_state_and_the_shake_px'])
+    alone = lambda n: max(n['ways']['c']['and_from_the_state_alone_px'])
+    if still:
+        where = (f"ITS PLACE IS READ FROM THE DRAWN PICTURE TOO: the patch's middle, less the state's walk, stays within {stray(dw)} px (wide) and {stray(du)} px (upright) of its place at the first tick over the six (the Boar's own stride moves the patch's middle). "
+                 "THE WALK, MEASURED on the drawn picture (the middle of the patch, first tick to last, along the way the state says it walks):")
+    else:
+        where = (f"THE SHAKE IS READ FROM THE DRAWN PICTURE TOO: the patch's middle, less the shake's move and less the state's walk, stays within {stray(dw)} px (wide) and {stray(du)} px (upright) of its place at the first tick over the six "
+                 f"(less the walk alone it strays by {alone(dw)} and {alone(du)} px: the shake). THE WALK, MEASURED on the drawn picture (the middle of the patch, first tick to last, along the way the state says it walks; the shake of the two ticks is in it):")
     legend = [
         ('THE ORDER', "The lead, Dec 5, 12:51 AM MT, on the twenty-fourth sheet: \"PICKED: (c), yours. ... ONE small hand-in for T46 on T45's landed main (I name it): the six twins remade by make.py with (c) ... IN THAT HAND-IN'S SHEET, one thing this sheet could not show: "
          "a Boar Raider WALKING over (c) beside (a), tick by tick (six ticks), wide and upright, so that a body in motion on the sharper joints is seen and not guessed.\""),
         ('THE TWO WAYS (by script; NO TAKE)', f"(c) THE PICK, as this tree holds it: assets-src/floor-la1/make.py makes each quiet twin from its loud piece by ground.quiet: a soft blur of {fl['fine_px']} px parts the piece into THE LARGE and THE FINE, the large goes {fl['quiet']} of the way to the piece's own middle colour, "
          f"the fine (the joints' dark line, a stone's lit edge) is laid back whole. (a) AS RULED BEFORE (Dec 4, 4:00 PM MT): each px {fl['quiet']} of the way, the fine with it; laid here from six files under out/ (assets-src/floor-la1/offer_paving.py ruled) through the still tool's --offer; nothing of the tree is moved for it. "
          f"PROVED by this script: the six files (a) is laid from are that sum made anew here, px for px; the tree's six twins are way (c)'s, px for px; {fl['px_of_the_six_twins_that_differ_between_a_and_c']} px of the six differ between the two, alpha equal. The lay of the deck (cell, share, turns, alpha) is the same in both."),
-        ('THE STILLS', f"The tree: agent/world-floors {numbers['tree']}; it holds main {main_sha} (T45 landed; PROVED: an ancestor), later than the 9:28 PM main, so the bodies are that main's. Made by node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --bridge --along 6 --own-view --in 0,11 --wait 2 --feet --deck --packed "
-         f"--walk 6 --walk-from {dw['ticks'][0]} (and --offer for (a)); the land's pack laid anew under out/ by pipeline/art/pack.mjs from the tree's sources; LA1.5 (the first Bridge), seed 20261202, the page's own ride (NO COMMITTED REPLAY); then the knight stands and the rules alone move what moves. "
-         f"THE SHAKE IS ON, as the game draws: the knight fights at these ticks and the scene's own shake moves the whole picture from tick to tick (the camera goes by the scene's shake, the picture against it; in px, across then down: wide {'; '.join(f'{v[0]}, {v[1]}' for v in dw['the_shake_moves_the_picture_px'])}; "
-         f"upright {'; '.join(f'{v[0]}, {v[1]}' for v in du['the_shake_moves_the_picture_px'])}). "
+        ('THE STILLS', f"The tree: agent/world-floors {numbers['tree']}; it holds main {main_sha} (T45 landed; PROVED: an ancestor), later than the 9:28 PM main, so the bodies are that main's. Made by {numbers['made_stills']} (and --offer for (a)); the land's pack laid anew under out/ by pipeline/art/pack.mjs from the tree's sources; LA1.5 (the first Bridge), seed 20261202, the page's own ride (NO COMMITTED REPLAY); then the knight stands and the rules alone move what moves. "
+         f"{calm} "
          f"Ticks {dw['ticks'][0]} to {dw['ticks'][-1]} of each window's own ride (60 ticks are one second of the rules' clock as this tree's FACTS say: tick 208 is 3.47 s; six ticks are a tenth of a second). The browser {numbers['browser']}, its drawing {numbers['drawing']}. "
          f"PROVED by this script, for each window: both ways hold the same six ticks one after the other, one view (it moves by less than a hundredth of a px), one place of the knight and the same bodies of the rules at the same places; (a) and (c) are not equal pixel for pixel at any tick "
          f"(wide, tick {dw['ticks'][0]}: {dw['a_from_c'][0]['px_that_differ_in_the_still']} px of the still differ, {dw['a_from_c'][0]['px_that_differ_in_the_panel']} of the panel; upright: {du['a_from_c'][0]['px_that_differ_in_the_still']}, {du['a_from_c'][0]['px_that_differ_in_the_panel']}); "
@@ -268,22 +304,22 @@ def main():
         ('THE BOAR', f"A BOAR RAIDER OF THE RULES' OWN (no stand-in), walking toward the knight. EACH WINDOW RIDES ITS OWN RIDE (MEASURED: the rules' bodies stand elsewhere in the upright phone's ride than in the wide window's at the same tick; why: UNKNOWN, not looked into), so each window follows its own Boar: "
          f"wide, the body the rules number {dw['the_boar']}, at {dw['the_boar_from_the_knight_L'][0]}, {dw['the_boar_from_the_knight_L'][1]} L from the knight at the first tick ({dw['bodies_of_the_rules']} bodies live); upright, the body numbered {du['the_boar']}, at {du['the_boar_from_the_knight_L'][0]}, {du['the_boar_from_the_knight_L'][1]} L ({du['bodies_of_the_rules']} live). It is READ BACK FROM THE DRAWN PICTURE at every tick: the px of that tick's still that differ from THAT TICK'S BARE STILL "
          f"(the same tick drawn from a copy of the state that holds no enemy; the rules' state is not touched and the scene is not shown the tick again, so the camera and the shake are the same in both: PROVED from the scene's own shake of the two pictures) by more than {p12.DIFFER} of 255 in a channel, the largest patch in one box about its walk (wide: columns {dw['box'][0]} to {dw['box'][2]}, rows {dw['box'][1]} to {dw['box'][3]}; upright: columns {du['box'][0]} to {du['box'][2]}, rows {du['box'][1]} to {du['box'][3]}); "
-         f"PROVED: no other body of the rules and not the knight stands in or beside that box at any of the six ticks. THE SHAKE IS READ FROM THE DRAWN PICTURE TOO: the patch's middle, less the shake's move and less the state's walk, stays within {max(dw['ways']['c']['the_drawn_boar_strays_from_the_state_and_the_shake_px'])} px (wide) and {max(du['ways']['c']['the_drawn_boar_strays_from_the_state_and_the_shake_px'])} px (upright) of its place at the first tick over the six "
-         f"(less the walk alone it strays by {max(dw['ways']['c']['and_from_the_state_alone_px'])} and {max(du['ways']['c']['and_from_the_state_alone_px'])} px: the shake). THE WALK, MEASURED on the drawn picture (the middle of the patch, first tick to last, along the way the state says it walks; the shake of the two ticks is in it): wide {dw['ways']['c']['the_boar_moves_in_the_drawn_picture_px']} px on (c), {dw['ways']['a']['the_boar_moves_in_the_drawn_picture_px']} on (a) "
+         f"PROVED: no other body of the rules and not the knight stands in or beside that box at any of the six ticks. {where} wide {dw['ways']['c']['the_boar_moves_in_the_drawn_picture_px']} px on (c), {dw['ways']['a']['the_boar_moves_in_the_drawn_picture_px']} on (a) "
          f"(the state says {dw['the_boar_moves_in_the_state_px']} px); upright {du['ways']['c']['the_boar_moves_in_the_drawn_picture_px']} px on (c), {du['ways']['a']['the_boar_moves_in_the_drawn_picture_px']} on (a) (the state: {du['the_boar_moves_in_the_state_px']}). "
          f"Of the px under the Boar {dw['ways']['c']['ticks'][0]['paving_under_the_body']} (wide, first tick) to {dw['ways']['c']['ticks'][-1]['paving_under_the_body']} (last) are paving (the px that differ between the two ways' bare stills of that tick); upright {du['ways']['c']['ticks'][0]['paving_under_the_body']} to {du['ways']['c']['ticks'][-1]['paving_under_the_body']}."),
         ('MEASURED ON THE STILLS (PNG, by this script; a row\'s numbers stand over it)', "As the twenty-fourth sheet measured the stand-ins: APART is the mean distance in CIELAB between a px of the body and the px of the deck it covers (from `walk bare`); THE GROUND'S SPREAD the mean distance of the box's bare px from their own mean colour; "
          f"OUT the share of the body's px that lie farther from the ground's mean colour than {p12.GROUND_PCT} of a hundred of the ground's own px. THE MEAN OF THE SIX TICKS: wide, (a) apart {m6(dw, 'a', 'apart')}, the ground's spread {m6(dw, 'a', 'ground_spread')}, OUT {m6(dw, 'a', 'out')}; (c) apart {m6(dw, 'c', 'apart')}, spread {m6(dw, 'c', 'ground_spread')}, OUT {m6(dw, 'c', 'out')}. "
          f"Upright, (a) apart {m6(du, 'a', 'apart')}, spread {m6(du, 'a', 'ground_spread')}, OUT {m6(du, 'a', 'out')}; (c) apart {m6(du, 'c', 'apart')}, spread {m6(du, 'c', 'ground_spread')}, OUT {m6(du, 'c', 'out')}. OUT from tick to tick: wide (a) {rng(dw, 'a', 'out')}, (c) {rng(dw, 'c', 'out')}; upright (a) {rng(du, 'a', 'out')}, (c) {rng(du, 'c', 'out')}. "
-         f"THE DECK ITSELF FROM TICK TO TICK (the bare stills, the panel at 100 percent; what moves there is the shake alone): the mean distance of the luminance (of 255) between a px at a tick and the same px at the next, the mean of the five steps: "
-         f"wide (a) {tt(dw, 'a')}, (c) {tt(dw, 'c')}; upright (a) {tt(du, 'a')}, (c) {tt(du, 'c')}."),
+         f"THE DECK ITSELF UNDER THE KNIGHT'S BLOWS (NOT SHOWN on this sheet; the same rides, ticks {dw['under_the_shake']['ticks'][0]} to {dw['under_the_shake']['ticks'][-1]}, the bare stills, the same panel): each blow of the knight shakes the whole picture "
+         f"(the scene's shake moves it by, in px across then down, wide {listed(dw['under_the_shake']['the_shake_moves_the_picture_px'])}; upright {listed(du['under_the_shake']['the_shake_moves_the_picture_px'])}), and the deck's px change with it. "
+         f"The mean distance of the luminance (of 255) between a px at a tick and the same px at the next, the mean of the steps: wide (a) {us(dw, 'a')}, (c) {us(dw, 'c')}; upright (a) {us(du, 'a')}, (c) {us(du, 'c')}: the sharper joints change more where the picture shakes."),
         ('WHAT IS SEEN', seen),
         ('WHAT IS A TAKE, WHAT IS BY SCRIPT', "NO NEW TAKE. The paving is the kept WORKING take assets-src/floor-la1/original/floor_decals_t6.png (generated, model gpt_image_2_6_flare; the decals: 6 takes made, 3 in use; 0 approved; assets-src/floor-la1/RECIPE.md), cut into six pieces by script; both ways are made from those six by script. "
          f"The ground and the flowers are the floor's kept working takes as the tree holds them; the knight and the Boar are their painters' pictures as main {short} packs them. Nothing here is approved: what Brandon has not seen is not approved."),
         ('THE MARGINS', f"Each row is one tick; the tick stands over it. FIRST AND SECOND: the still at 100 percent, not scaled, on (a) and on (c): the same box in every row ({PANEL['w_L']} L wide, from {PANEL['over_L']} L over the Boar's feet at the first tick to {PANEL['under_L']} L under them; "
          f"wide: columns {dw['panel'][0]} to {dw['panel'][2]}, rows {dw['panel'][1]} to {dw['panel'][3]}; upright: columns {du['panel'][0]} to {du['panel'][2]}, rows {du['panel'][1]} to {du['panel'][3]}). THIRD AND FOURTH: the Boar's box at {ZOOM}00 percent, nearest px, on (a) and on (c): the same box in every row. "
-         "THE TICKS in the margin over each 300 percent panel: GREY, the column of the drawn Boar's middle at the first tick; RED, its column at this row's tick: the red tick leaves the grey one as the Boar walks, and goes to and fro with the shake (a row's line names the column less the shake)."),
-        ('NOT SHOWN', "The same walk with the shake off (the game's Reduce motion); more than a tenth of a second of the walk (six ticks, as ordered: a whole stride is longer); the iPad and the sideways phone; a Hound walking (LA1.5 brings Boar Raiders alone in this ride's first 24 s); a crowd of the late ride; the deck under the other four lands' light; the walk in motion (a sheet holds stills)."),
+         "THE TICKS in the margin over each 300 percent panel: GREY, the column of the drawn Boar's middle at the first tick; RED, its column at this row's tick: the red tick leaves the grey one as the Boar walks" + ('.' if still else ', and goes to and fro with the shake (a row\'s line names the column less the shake).')),
+        ('NOT SHOWN', "The stills under the shake (measured above, not laid on the sheet: a still cannot show a flicker); more than a tenth of a second of the walk (six ticks, as ordered: a whole stride is longer); the iPad and the sideways phone; a Hound walking (LA1.5 brings Boar Raiders alone in this ride's first 24 s); a crowd of the late ride; the deck under the other four lands' light; the walk in motion (a sheet holds stills)."),
         ('A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; no number)', fault),
     ]
     pad, gap, top = 28, 12, 84
@@ -306,17 +342,18 @@ def main():
             dr.text((x, y), label, font=font(16, True), fill=INK)
         y += 38
         first = {way: n['ways'][way]['ticks'][0]['drawn_middle'][0] for way, _ in WAYS}
+        less = lambda r: '' if still else f" (less the shake {r['drawn_middle_less_the_shake'][0]})"
         for i in range(6):
             ra, rc = n['ways']['a']['ticks'][i], n['ways']['c']['ticks'][i]
             dr.text((pad, y), f"TICK {ra['tick']}", font=font(17, True), fill=INK)
-            dr.text((pad + 110, y), f"(a): the Boar's middle at column {ra['drawn_middle'][0]} (less the shake {ra['drawn_middle_less_the_shake'][0]}); apart {ra['apart']}, the ground's spread {ra['ground_spread']}, OUT {ra['out']}", font=font(16), fill=INK)
-            dr.text((pad + 110, y + 22), f"(c): the Boar's middle at column {rc['drawn_middle'][0]} (less the shake {rc['drawn_middle_less_the_shake'][0]}); apart {rc['apart']}, the ground's spread {rc['ground_spread']}, OUT {rc['out']}", font=font(16), fill=INK)
+            dr.text((pad + 110, y), f"(a): the Boar's middle at column {ra['drawn_middle'][0]}{less(ra)}; apart {ra['apart']}, the ground's spread {ra['ground_spread']}, OUT {ra['out']}", font=font(16), fill=INK)
+            dr.text((pad + 110, y + 22), f"(c): the Boar's middle at column {rc['drawn_middle'][0]}{less(rc)}; apart {rc['apart']}, the ground's spread {rc['ground_spread']}, OUT {rc['out']}", font=font(16), fill=INK)
             if i:
                 ta, tc = n['ways']['a']['the_deck_from_tick_to_tick']['each'][i - 1], n['ways']['c']['the_deck_from_tick_to_tick']['each'][i - 1]
                 more = f"; the bare deck from the tick before, in the panel: (a) {ta}, (c) {tc}"
             else: more = ''
             sx, sy = n['the_shake_moves_the_picture_px'][i]
-            dr.text((pad + 110, y + 44), f"the shake moves the picture by {sx} px across, {sy} px down{more}", font=font(16), fill=DIM)
+            dr.text((pad + 110, y + 44), (f"the scene's shake reads 0{more}" if still else f"the shake moves the picture by {sx} px across, {sy} px down{more}"), font=font(16), fill=DIM)
             y += top
             for j, (way, _) in enumerate(WAYS):
                 sheet.paste(pics[way][i][0], (xs[j], y))

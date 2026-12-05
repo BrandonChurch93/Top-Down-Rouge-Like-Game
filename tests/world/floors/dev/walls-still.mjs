@@ -22,6 +22,8 @@
 //                    stands, the rules alone move what moves), and beside each `...-walk-<k>-bare`, that tick without the
 //                    rules' bodies (the scene's camera and shake are the tick's own in both);
 //                    --walk-from <tick>: the first of them is that tick's (the knight stands on until then)
+//                    --walk-then <tick>,<m>: after the walk the knight stands on until that tick and m ticks more are
+//                    kept the same way, `...-then-<k>` and `...-then-<k>-bare`
 //   --probe <s>      no still: after the ride and the wait the knight stands for so many seconds more and the rules' bodies
 //                    inside the view are printed every sixth tick (to find the tick at which a body walks over a place)
 //   --things         one more still, `...-with-things`: stand-in gems (--tiers, in rows --rows L from the view's middle) and
@@ -195,8 +197,9 @@ try {
     if (typeof a.probe === 'string') {
       for (let i = 0; i < Number(a.probe) * 10; i++) {
         const now = await page.evaluate(() => window.wallsDev.ticks(6));
+        const shook = await page.evaluate(() => window.wallsDev.shakeNow());
         const seenNow = now.bodies.filter((q) => Math.abs(q.x - now.view.x) < now.view.w / 2 && Math.abs(q.y - now.view.y) < now.view.h / 2);
-        console.log(`walls still: probe: ${name}: tick ${now.tick}, view ${now.view.x.toFixed(2)}, ${now.view.y.toFixed(2)}, knight ${now.rider.x.toFixed(2)}, ${now.rider.y.toFixed(2)}, bodies ${now.bodies.length}, in view:${seenNow.map((q) => ` ${q.id} ${q.body.replace('enemy_la1_', '')} (${(q.x - now.view.x).toFixed(2)}, ${(q.y - now.view.y).toFixed(2)})`).join('')}`);
+        console.log(`walls still: probe: ${name}: tick ${now.tick}, view ${now.view.x.toFixed(2)}, ${now.view.y.toFixed(2)}, knight ${now.rider.x.toFixed(2)}, ${now.rider.y.toFixed(2)}, bodies ${now.bodies.length}, the shake's most ${shook.amplitudeL.toFixed(4)} L, in view:${seenNow.map((q) => ` ${q.id} ${q.body.replace('enemy_la1_', '')} (${(q.x - now.view.x).toFixed(2)}, ${(q.y - now.view.y).toFixed(2)})`).join('')}`);
       }
       await context.close();
       continue;
@@ -278,19 +281,33 @@ try {
       // --walk-from <tick>: the knight stands on until the rules' clock holds that tick, and the first still is its
       const from = typeof a['walk-from'] === 'string' ? Number(a['walk-from']) : got.tick;
       if (!Number.isInteger(from) || from < got.tick) throw new Error(`--walk-from names a tick at or after this one (${got.tick})`);
-      for (let k = 0; k < n; k++) {
-        const now = await page.evaluate(([t]) => window.wallsDev.ticks(t), [k === 0 ? from - got.tick : 1]);
-        if (now.tick !== from + k) throw new Error(`--walk: the rules' clock holds tick ${now.tick}, not ${from + k} (the run is over?)`);
-        const kind = `walk ${k}`;
-        shots.push([kind, await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
-        const shake = await page.evaluate(() => window.wallsDev.shake());
-        // the same tick WITHOUT the rules' bodies: the scene is drawn a copy of the state that holds no enemy and
-        // is not shown the tick again, so its camera and its shake are this tick's in both pictures
-        const held = await page.evaluate(() => window.wallsDev.bare(true));
-        shots.push([`${kind} bare`, await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
-        const shakeBare = await page.evaluate(() => window.wallsDev.shake());
-        await page.evaluate(() => window.wallsDev.bare(false));
-        walk.ticks.push({ kind, ...now, shake, bare: { kind: `${kind} bare`, bodiesOfTheRulesLeftOut: held, shake: shakeBare } });
+      // n ticks one after the other from the tick `first` on, the rules' clock holding `at` now: each tick's still
+      // and its bare still, under the kinds `<word> <k>` and `<word> <k> bare`
+      const stills = async (word, first, count, at) => {
+        const rows = [];
+        for (let k = 0; k < count; k++) {
+          const now = await page.evaluate(([t]) => window.wallsDev.ticks(t), [k === 0 ? first - at : 1]);
+          if (now.tick !== first + k) throw new Error(`--walk: the rules' clock holds tick ${now.tick}, not ${first + k} (the run is over, or a choice holds the clock?)`);
+          const kind = `${word} ${k}`;
+          shots.push([kind, await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
+          const shake = await page.evaluate(() => window.wallsDev.shake());
+          // the same tick WITHOUT the rules' bodies: the scene is drawn a copy of the state that holds no enemy and
+          // is not shown the tick again, so its camera and its shake are this tick's in both pictures
+          const held = await page.evaluate(() => window.wallsDev.bare(true));
+          shots.push([`${kind} bare`, await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
+          const shakeBare = await page.evaluate(() => window.wallsDev.shake());
+          await page.evaluate(() => window.wallsDev.bare(false));
+          rows.push({ kind, ...now, shake, bare: { kind: `${kind} bare`, bodiesOfTheRulesLeftOut: held, shake: shakeBare } });
+        }
+        return rows;
+      };
+      walk.ticks = await stills('walk', from, n, got.tick);
+      // --walk-then <tick>,<m>: after the walk the knight stands on until that tick, and m ticks more are kept the
+      // same way under `then <k>` and `then <k> bare` (a sheet's second reading at another moment of the same ride)
+      if (typeof a['walk-then'] === 'string') {
+        const [t2, m] = a['walk-then'].split(',').map(Number);
+        if (!Number.isInteger(t2) || !Number.isInteger(m) || m < 2 || t2 < from + n) throw new Error('--walk-then names a tick after the walk and how many ticks, two or more: <tick>,<m>');
+        walk.then = await stills('then', t2, m, from + n - 1);
       }
     }
     let walls = null;
@@ -318,7 +335,7 @@ try {
     await context.close();
   }
   const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/walls-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed}${right ? ' --corner right' : ''}${gate ? ' --gate' : ''}${lower ? ' --lower' : ''}${side ? ' --side' : ''}${bridge ? ` --bridge --along ${along}` : ''}${deck ? ' --deck' : ''}${a['own-view'] ? ' --own-view' : ''}${wait ? ` --wait ${wait}` : ''}${thingsAsked ? ' --things' : ''}${typeof a.bodies === 'string' ? ` --bodies ${a.bodies}${typeof a['bodies-at'] === 'string' ? ` --bodies-at ${a['bodies-at']}` : ''}` : ''}${feet ? ' --feet' : ''}${earth !== null ? ` --earth ${earth}` : ''}${quiet ? ' --quiet' : ''}${offer !== null ? ` --offer ${offer}` : ''}${packed ? ' --packed' : ''}${fieldAsked ? ' --field' : ''}`, field: fieldAsked, feet, earth, quiet, offer, earthPatches, tree, browser: version, drawing, stills: facts }, null, 2));
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/walls-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed}${right ? ' --corner right' : ''}${gate ? ' --gate' : ''}${lower ? ' --lower' : ''}${side ? ' --side' : ''}${bridge ? ` --bridge --along ${along}` : ''}${deck ? ' --deck' : ''}${a['own-view'] ? ' --own-view' : ''}${wait ? ` --wait ${wait}` : ''}${thingsAsked ? ' --things' : ''}${typeof a.bodies === 'string' ? ` --bodies ${a.bodies}${typeof a['bodies-at'] === 'string' ? ` --bodies-at ${a['bodies-at']}` : ''}` : ''}${feet ? ' --feet' : ''}${earth !== null ? ` --earth ${earth}` : ''}${quiet ? ' --quiet' : ''}${offer !== null ? ` --offer ${offer}` : ''}${packed ? ' --packed' : ''}${fieldAsked ? ' --field' : ''}${typeof a.walk === 'string' ? ` --walk ${a.walk}${typeof a['walk-from'] === 'string' ? ` --walk-from ${a['walk-from']}` : ''}${typeof a['walk-then'] === 'string' ? ` --walk-then ${a['walk-then']}` : ''}` : ''}`, field: fieldAsked, feet, earth, quiet, offer, earthPatches, tree, browser: version, drawing, stills: facts }, null, 2));
   console.log(`walls still: ${version}, ${drawing}; the tree ${tree}`);
 } catch (e) {
   failed = true;
