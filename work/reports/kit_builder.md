@@ -5,7 +5,7 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
-## The base's table: the 55 drawn larger than cut, as a list (2:12 to 2:19 AM MT, Dec 5, 2026)
+## The base's table: the 55 drawn larger than cut, as a list (2:12 to 2:17 AM MT, Dec 5, 2026)
 
 - THE ASK: the lead, 2:12 AM MT, (2): "THE 55 DRAWN LARGER THAN CUT (41 already in a judged window): NO build yet. Mail me the list by the share it is drawn over its cut (largest first), the window, and whether the kept original holds the px to cut it at its widest draw; with your pick."
 - THE LIST: BASE-TABLE.md, section "Drawn larger than cut", made by the same script and held by its `--check`: every file with the share over its cut in the widest window (and the layout), the share in a judged window, the kept original (the register's `from`) with its px, and whether it holds the px of the widest draw.
