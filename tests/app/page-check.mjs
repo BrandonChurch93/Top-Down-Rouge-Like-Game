@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net | only=taps | only=owed]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -33,7 +33,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' || only === 'owed' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -2502,6 +2502,53 @@ try {
       say(p.faults.length === 0, `${name}: net: page faults: ${p.faults.length}${p.faults.length ? ` ${p.faults.join(' | ').slice(0, 300)}` : ''}`);
       await p.context.close();
 
+    }
+  }
+
+  // THE LIST OF STAND-INS SAYS WHAT THE PAGE SHOWS (the lead's order of Dec 5, 2026, 8:19 AM MT): on the built
+  // page the rows of owed pictures are of the screen that stands and of no other, each with an id of its own,
+  // they change with the screen, and the general row of the kit no longer says the words of the time before the
+  // kit was cut. Which places owe is read off the page and said in a NOTE: none is named here, so a place that
+  // gets its picture leaves the list and this case stays as it is (the rows themselves are measured against the
+  // carried files in tests/app/stand-in-rows.test.ts).
+  if (only === null || only === 'owed') {
+    const PICTURE = 'ui.picture/';
+    const KIT = 'ui.kit';
+    const OLD = /[Ee]very part of the kit|every picture is a plain plate/;
+    for (const [name] of windows) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      await page.goto(`${site.url}?mode=capture&scene=game&window=${name}`);
+      const read = await page.evaluate(async ([PICTURE, KIT]) => {
+        await window.showcase.ready;
+        const g = window.game;
+        const out = [];
+        const firstOf = new Map();
+        for (const m of g.moments()) { const [id, moment] = m.split('/'); if (!firstOf.has(id)) firstOf.set(id, moment); }
+        for (const [id, moment] of firstOf) {
+          g.openScreen(id, moment);
+          await g.draw();
+          const TRIES = 240;
+          for (let n = 0; n < TRIES && g.laid() === null; n++) await g.draw();
+          const rows = g.standIns().screens;
+          out.push({ id, moment, at: g.screen().id, laid: g.laid() !== null, pictures: rows.filter((r) => r.id.startsWith(PICTURE)).map((r) => r.id), kit: rows.filter((r) => r.id === KIT).map((r) => r.what), words: rows.map((r) => r.what) });
+        }
+        return out;
+      }, [PICTURE, KIT]).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      if (read.fault !== undefined) { say(false, `${name}: owed: ${read.fault}`); await context.close(); continue; }
+      const laid = read.filter((r) => r.laid);
+      const strays = laid.filter((r) => r.pictures.some((id) => !id.startsWith(`${PICTURE}${r.at}/`)));
+      const twice = laid.filter((r) => new Set(r.pictures).size !== r.pictures.length);
+      const old = laid.filter((r) => r.words.some((w) => OLD.test(w)));
+      const kits = laid.filter((r) => r.kit.length > 1);
+      const owing = laid.filter((r) => r.pictures.length > 0);
+      say(laid.length > 0 && strays.length === 0 && twice.length === 0, `${name}: owed: on ${laid.length} screens of ${read.length} laid, every row of an owed picture is of the screen that stands and has an id of its own${strays.length ? `; rows of another screen on ${strays.map((r) => r.id).join(', ')}` : ''}${twice.length ? `; an id twice on ${twice.map((r) => r.id).join(', ')}` : ''}`);
+      say(old.length === 0 && kits.length === 0, `${name}: owed: no row says the words of the time before the kit was cut, and the general row of the kit stands once at most${old.length ? `; the old words on ${old.map((r) => r.id).join(', ')}` : ''}`);
+      console.log(`page-check: NOTE  ${name}: owed: ${owing.length} screens owe pictures: ${owing.map((r) => `${r.id} ${r.pictures.length}`).join(', ')}; the general row of the kit stands on ${laid.filter((r) => r.kit.length === 1).length} of ${laid.length}`);
+      say(faults.length === 0, `${name}: owed: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+      await context.close();
     }
   }
 } finally {

@@ -8,11 +8,13 @@
 // window.game.standIns().screens (src/app/game.ts), which tests/app/page-check.mjs reads on the built page.
 import '../ui/fit/limit-files';
 import { describe, expect, it } from 'vitest';
-import { KIT_ROW, kitRow, partsOf, PICTURE_ROW, pictureRows } from '../../src/app/stand-in-rows';
+import showcase from '../../config/showcase.json';
+import { KIT_ROW, kitRow, nameOfPiece, partsOf, PICTURE_ROW, pictureRows } from '../../src/app/stand-in-rows';
 import { compose } from '../../src/ui/compose';
 import type { Composed } from '../../src/ui/compose';
 import { itemOf } from '../../src/ui/item-art';
-import { COMMITTED } from '../../src/ui/kit-register';
+import { COMMITTED, rowOf } from '../../src/ui/kit-register';
+import type { Piece } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { nameOf, words } from '../../src/ui/words';
 import { READS_FILES_MS } from '../ui/fit/patience';
@@ -21,8 +23,9 @@ import { makeCore, WINDOW_NAMES } from './helpers';
 
 const FAMILY = /_(computer|ipad|sideways_phone|upright_phone)(_t\d+)?\.json$/;
 const cut = (part: string): boolean => COMMITTED.parts[part] !== undefined;
+const has = (piece: Piece): boolean => rowOf(COMMITTED, piece) !== null;
 /** A carried file composed as the page composes a menu's screen (no ride under it), in the window of its family. */
-const lays = new Map(WINDOW_NAMES.map((name) => { const lay = makeCore(name).layout(); return [lay.family as string, lay] as const; }));
+const lays = new Map(WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object').map((name) => { const lay = makeCore(name).layout(); return [lay.family as string, lay] as const; }));
 function composedOf(file: LayoutFile, with_: (part: string) => boolean = cut): Composed {
   const lay = lays.get(file.shape)!;
   return compose(file, lay, { overScene: false, words, nameOf, deviceScale: 1, cut: with_ });
@@ -73,7 +76,7 @@ describe('the page\'s list of stand-ins: one row a place for every picture that 
     ['land_view', /^backdrop /, 'the Land view\'s lane'],
     ['loadout', /^preview rider, mount and weapon/, 'the Loadout\'s plinth'],
     ['loadout', / picture$/, 'the Loadout\'s tiles'],
-  ] as const)('%s holds a row for %s (%s)', (screen, name) => {
+  ] as [string, RegExp, string][])('%s holds a row for %s (%s)', (screen, name) => {
     const hit = layoutsOf(screen).filter((held) => FAMILY.test(held.name)).flatMap((held) => pictureRows({ id: screen, moment: held.name.replace(FAMILY, '') }, composedOf(held.file)).filter((row) => name.test(placeOf(row))));
     expect(hit.length).toBeGreaterThan(0);
   }, READS_FILES_MS);
@@ -102,40 +105,43 @@ describe('the page\'s list of stand-ins: one row a place for every picture that 
 
   it('no screen composed: no row', () => {
     expect(pictureRows({ id: 'title', moment: null }, null)).toEqual([]);
-    expect(kitRow(null, cut)).toBeNull();
+    expect(kitRow(null, has)).toBeNull();
   }, READS_FILES_MS);
 });
 
 describe('the page\'s list of stand-ins: the general row of the kit says what the screen shows', () => {
-  it('the row names the parts of the composed screen the kit\'s register does not hold, each once, and no other; a screen whose every part is cut has no such row', () => {
+  it('the row names the parts of the composed screen the kit has no picture for (rowOf, the painter\'s rule), each once, and no other; a screen whose every part has its picture has no such row', () => {
     let withRow = 0, without = 0;
+    const all = new Set<string>();
     for (const screen of screenFolders()) {
       for (const held of layoutsOf(screen)) {
         if (!FAMILY.test(held.name)) continue;
         const made = composedOf(held.file);
         const parts = partsOf(made);
-        expect(new Set(parts).size, held.name).toBe(parts.length);
-        const uncut = parts.filter((p) => !cut(p));
-        const row = kitRow(made, cut);
+        expect(new Set(parts.map(nameOfPiece)).size, held.name).toBe(parts.length);
+        const uncut = parts.filter((p) => !has(p)).map(nameOfPiece);
+        for (const p of uncut) all.add(p);
+        const row = kitRow(made, has);
         if (uncut.length === 0) { expect(row, `${screen}/${held.name}`).toBeNull(); without += 1; continue; }
         withRow += 1;
         expect(row!.id).toBe(KIT_ROW);
-        for (const p of uncut) expect(row!.what.includes(p), `${screen}/${held.name}: ${p}`).toBe(true);
-        for (const p of parts.filter(cut)) expect(new RegExp(`(^|[ ,:])${p.replace(/[.]/g, '\\.')}([,.]|$)`).test(row!.what), `${screen}/${held.name}: ${p} is cut and is not named`).toBe(false);
+        const named = row!.what.slice(row!.what.lastIndexOf(': ') + 2, -1).split(', ');
+        expect(sorted(named), `${screen}/${held.name}`).toEqual(sorted(uncut));
         // The words of the time before the kit was cut are gone.
         expect(/[Ee]very part of the kit|every picture is a plain plate/.test(row!.what)).toBe(false);
       }
     }
-    console.log(`stand-in rows: the general row of the kit stands on ${withRow} carried files and on ${without} it does not (every part cut)`);
+    console.log(`stand-in rows: the parts the kit has no picture for, over every carried file: ${[...all].sort().join(', ')}`);
+    console.log(`stand-in rows: the general row of the kit stands on ${withRow} carried files and on ${without} it does not (every part has its picture)`);
     expect(withRow + without).toBeGreaterThan(0);
   }, READS_FILES_MS);
 
-  it('with a kit that has cut every part there is no row; with a kit that has cut none the row names every part', () => {
+  it('with a kit that has every part there is no row; with a kit that has none the row names every part', () => {
     const held = layoutsOf('title').find((h) => FAMILY.test(h.name))!;
     expect(kitRow(composedOf(held.file, () => true), () => true)).toBeNull();
     const none = composedOf(held.file, () => false);
     const row = kitRow(none, () => false)!;
     expect(partsOf(none).length).toBeGreaterThan(0);
-    for (const p of partsOf(none)) expect(row.what.includes(p), p).toBe(true);
+    for (const p of partsOf(none)) expect(row.what.includes(nameOfPiece(p)), p.part).toBe(true);
   }, READS_FILES_MS);
 });

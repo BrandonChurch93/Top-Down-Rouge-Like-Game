@@ -157,7 +157,15 @@ export interface Scroll {
   lead?: string;
 }
 
-export interface Composed { items: Item[]; controls: Control[]; scrolls: Scroll[] }
+/**
+ * A picture the screen owes: an element in sight that names a picture, no part of the kit and no item's own file
+ * (src/ui/item-art.ts). `plate`: a plain plate is drawn in its place (a picture inside a panel); else nothing is
+ * drawn there (a picture at a file's top level). The page's list of stand-ins is made from these
+ * (src/app/stand-in-rows.ts): a place that gets a part or an item's file is not told, so it leaves the list.
+ */
+export interface Owed { name: string; picture: string; rect: Rect; plate: boolean }
+
+export interface Composed { items: Item[]; controls: Control[]; scrolls: Scroll[]; owed?: Owed[] }
 
 export interface ComposeOptions {
   /** A run is on: the layout's own picture of the field (a stand-in of the composing) is left out; the scene is under it. */
@@ -821,6 +829,7 @@ function crosses(part: Rect, box: Rect): boolean {
 
 export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
   const items: Item[] = [];
+  const owed: Owed[] = [];
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
   const scrolls: Scroll[] = [];
@@ -949,6 +958,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           fill = { ...FACE.dark, alpha: 0 };
         }
       }
+      // Told, not drawn: what the branch above left a plate or left out (the lead's order of Dec 5, 2026, 8:19 AM MT).
+      if (el.picture !== undefined && part === undefined && art === null) owed.push({ name: el.name, picture: el.picture, rect, plate: !top });
       const edges = el.fill !== undefined && el.part === undefined ? edgeBands(el.fill, rect, scale) : null;
       // A plain box whose fill is one radial gradient is drawn as that gradient (the FALLEN prompt's red edge and
       // the dim behind a panel over the field). PICK (the lead's ruling, Dec 3, 2026, 11:38 PM MT: "post_revive's
@@ -1231,5 +1242,5 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), unseen: f.cut,
     ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
   }));
-  return { items, controls, scrolls };
+  return { items, controls, scrolls, owed };
 }

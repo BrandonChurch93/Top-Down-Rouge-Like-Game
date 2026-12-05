@@ -28,7 +28,7 @@ import { ringAt } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
 import { committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import { iconWidth } from '../ui/beside';
-import { wellOf } from '../ui/kit-register';
+import { rowOf, wellOf } from '../ui/kit-register';
 import type { Piece } from '../ui/kit-register';
 import { nameOf, words } from '../ui/words';
 import { referenceWindow } from '../ui/window-rule';
@@ -36,6 +36,7 @@ import type { Rect } from '../ui/window-rule';
 import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
 import { createCore, SETTINGS } from './core';
+import { kitRow, pictureRows } from './stand-in-rows';
 import { formsOf } from './forms';
 import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
@@ -393,6 +394,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const late = widthsOwed();
     if (late !== null && !pending.has(late)) { pending.add(late); void late.finally(() => { pending.delete(late); composedKey = ''; }); }
   }
+
+  /** The screen as it is composed now (null while its layout has not come): what the list of stand-ins is read off. */
+  const shownNow = (): Composed | null => { refresh(); return composed; };
 
   /** Compose the screen that stands, when its layout is loaded; ask for the layout when it is not. */
   function refresh(): void {
@@ -1026,7 +1030,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         ...failedPacks(world.report()),
         ...kit.faults().map((address) => ({ id: 'ui.kit.file', what: `A file of the kit did not load, and what it paints is drawn as its stand-in: ${address}`, endsWhen: 'The file loads from the built site.' })),
         { id: 'ui.marks', what: `The two marks of a PlayStation controller's caps (${CODE_MARKS.cross} and ${CODE_MARKS.ring}) are in no face of the plan: each is drawn by code in its cap, a ring and a cross of squares (src/ui/compose.ts, CODE_MARKS).`, endsWhen: 'The kit\'s cut caps bear the marks.' },
-        { id: 'ui.kit', what: 'Every part of the kit is a face drawn by code in a colour of the data; every picture is a plain plate; every icon but Pause is a ring.', endsWhen: 'The kit\'s cut pieces and the pictures are in the build.' },
+        // Read off the screen as it is composed now (src/app/stand-in-rows.ts; the lead's order of Dec 5, 2026,
+        // 8:19 AM MT): the parts the kit has no picture for, and one row a place for every picture owed. A
+        // screen whose every part and picture is in the build has none of these rows.
+        ...((): SceneStandIn[] => { const row = kitRow(shownNow(), (piece) => rowOf(kit.register, piece) !== null); return row === null ? [] : [row]; })(),
+        ...pictureRows(core.screen(), shownNow()),
       ],
     }),
     seedNextRun(seed) { core.seedNextRun(seed); },
