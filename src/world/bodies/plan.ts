@@ -26,6 +26,17 @@ export const LINES_IN_DATA = [
   'veteran_ring_phone_width_px', 'ice_rgb',
 ] as const satisfies readonly (LineName & SettingName)[];
 /**
+ * The lines the data does NOT name yet, read from the plan's prose (plan-lines.mjs says each one's file and line):
+ * the times and shares of a lord's keys (game-plan/ENEMIES-lords.md l.38, l.43, l.45), added Dec 5, 2026 for
+ * Castellan Vane's painter (lord.ts) and asked of the data's painter under these names. On the day the data names
+ * one, `lineNumber` reads it there with no edit here, and tests/world/bodies/painter.test.ts goes red until the
+ * name is moved to the list above.
+ */
+export const LINES_OF_PROSE = [
+  'lord_gate_key_every_s', 'lord_death_key_every_s', 'lord_recovery_key_2_pct', 'lord_recovery_key_3_pct',
+  'lord_open_key_2_pct', 'lord_open_guard_pct',
+] as const satisfies readonly LineName[];
+/**
  * Whether src/data holds a line under its own name (O173): then the code reads it there, with no edit of this
  * file on the day the data names another (the rim's, the ring's and the ice's lines are asked of the data's
  * painter under these names); tests/world/bodies/plan-names.test.ts holds the two to one value.
@@ -217,13 +228,12 @@ export interface CodeMotion {
 let codeMotion: CodeMotion | null = null;
 export function codeMotionOfRegular(): CodeMotion {
   if (codeMotion) return codeMotion;
-  const t = table('ENEMIES-animation', ['Class', 'Painted on its own layer', 'Driven by code']);
-  const words = cell(t, 'Regular', 'Driven by code');
-  const [squashPct] = numbers(words, /`enemy_squash_height_share` (\d+)%/, 'enemy_squash_height_share');
-  const [tiltDeg] = numbers(words, /`enemy_facing_tilt_deg` (\d+) degrees/, 'enemy_facing_tilt_deg');
+  // the two limits are settings of the data since T45 (main 739c642a; the pipeline builder's word of Dec 5, 2026, 1:32 AM
+  // MT): read by name, where they were read out of the words of the plan's table (ENEMIES-animation, Regular, Driven by
+  // code). The squash is said in per cent (the setting's `unitInValue`).
   codeMotion = {
-    squashShare: squashPct! / PER_CENT,
-    tiltRad: (tiltDeg! * Math.PI) / HALF_TURN_DEG,
+    squashShare: settingNumber('enemy_squash_height_share') / PER_CENT,
+    tiltRad: (settingNumber('enemy_facing_tilt_deg') * Math.PI) / HALF_TURN_DEG,
     flashTicks: ticksOf(proseNumber('HitFlash_s')),
     tellLastKeyShare: lineNumber('tell_last_key_share'),
     tellKeysMin: lineNumber('tell_keys_min'),
@@ -454,9 +464,17 @@ export function cardTicks(card: string): CardTicks {
 
 /** A card's cooldown in seconds, from where its times are read (`cardTicks`): the dev page spaces its attacks by it. */
 export function cardCooldownS(card: string): number {
-  const v = Object.hasOwn(views.enemyAttacks.cards, card) ? enemyAttackNumber(card as EnemyAttackCard, 'cooldown_s') : attackCardsOf(BEHAVIOURS).find((x) => x.card === card)?.cooldown_s;
+  const v = cardCooldownOrNoneS(card);
   if (v === undefined) throw new Error(`The card "${card}" gives no cooldown in seconds`);
   return v;
+}
+
+/**
+ * A card's cooldown in seconds, or undefined where its card gives none: a card played once in a life (the Lit
+ * Fuse, game-plan/ENEMIES-behaviours.md l.280: "Once per life") has no time after which it comes again.
+ */
+export function cardCooldownOrNoneS(card: string): number | undefined {
+  return Object.hasOwn(views.enemyAttacks.cards, card) ? enemyAttackNumber(card as EnemyAttackCard, 'cooldown_s') : attackCardsOf(BEHAVIOURS).find((x) => x.card === card)?.cooldown_s;
 }
 
 /** The step rate of the rules, ticks a second. */

@@ -139,9 +139,13 @@ export function crackedStepPlates(): BreakerSignature {
             // "nothing of a lane hurts beyond its card's rectangle" (the ruling BUILD-36, point one;
             // GAME-PLAN-settings.md l.133): the crack hurts by the lane's told shape, which lies in the
             // rectangle (lane.ts, laneTold, a STAND-IN), and carries the rectangle as its mark for the paint.
+            // The mark's word is patch (src/sim/contract/types.ts, DANGER_MARK_KINDS: "lingering ground ...
+            // The word says the footprint and nothing of how it lands"; the lead's ruling of Dec 5, 2026,
+            // 9:09 AM MT, on l.28): the crack is ground that goes on hurting after the run, no lane of a run.
+            // It is its cast alone, so it has no group; its printed shape is the rectangle, as before.
             shape: laneTold(lane),
             liveAt: tick, endAt: hotUntil, once: false, raw: now.raw('Graze'), own: {},
-            mark: { kind: 'lane', shape: laneBox(lane), from: tick },
+            mark: { kind: 'patch', shape: laneBox(lane), from: tick },
           }).id;
           own.cracks.push({ ...lane, id: own.next, hotUntil, cooledAt: hotUntil + coolT, hazard, flash: false });
           // "starts when Magma Rush (B1) has run its lane: the lane hisses hot for 2.0 s, then cools for 2.0 s

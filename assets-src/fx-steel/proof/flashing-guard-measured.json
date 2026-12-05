@@ -1,0 +1,120 @@
+{
+ "wide": {
+  "tick": 14598,
+  "width": 1920,
+  "height": 1080,
+  "main": "739c642a",
+  "guardedHit": {
+   "tick": 14595,
+   "px": 810,
+   "py": 625,
+   "ticksOld": 3
+  },
+  "box": [
+   680,
+   530,
+   940,
+   720
+  ],
+  "inBox": {
+   "guarded hits": 1,
+   "hits": 1,
+   "deaths": 0
+  },
+  "unlikePx": {
+   "on|reduced": 1491,
+   "on|off": 1883,
+   "reduced|off": 1827
+  },
+  "beforeOff|on": 0,
+  "beforeOff|off": 1883,
+  "added": {
+   "on": {
+    "sum": 88887,
+    "brightest": 225,
+    "px": 1890
+   },
+   "reduced": {
+    "sum": 46441,
+    "brightest": 130,
+    "px": 1628
+   },
+   "off": {
+    "sum": 0,
+    "brightest": 0,
+    "px": 0
+   }
+  },
+  "addedBeforeOff": {
+   "sum": 88887,
+   "brightest": 225,
+   "px": 1890
+  },
+  "brightest": {
+   "on": 255,
+   "reduced": 255,
+   "off": 255,
+   "beforeOff": 255
+  }
+ },
+ "phoneUpright": {
+  "tick": 15258,
+  "width": 1179,
+  "height": 2556,
+  "main": "739c642a",
+  "guardedHit": {
+   "tick": 15255,
+   "px": 402,
+   "py": 1318,
+   "ticksOld": 3
+  },
+  "box": [
+   272,
+   1223,
+   532,
+   1413
+  ],
+  "inBox": {
+   "guarded hits": 1,
+   "hits": 14,
+   "deaths": 11
+  },
+  "unlikePx": {
+   "on|reduced": 16839,
+   "on|off": 19265,
+   "reduced|off": 19012
+  },
+  "beforeOff|on": 2348,
+  "beforeOff|off": 18868,
+  "added": {
+   "on": {
+    "sum": 881923,
+    "brightest": 244,
+    "px": 19321
+   },
+   "reduced": {
+    "sum": 375004,
+    "brightest": 157,
+    "px": 15260
+   },
+   "off": {
+    "sum": 0,
+    "brightest": 0,
+    "px": 0
+   }
+  },
+  "addedBeforeOff": {
+   "sum": 780052,
+   "brightest": 226,
+   "px": 18922
+  },
+  "brightest": {
+   "on": 255,
+   "reduced": 255,
+   "off": 255,
+   "beforeOff": 255
+  }
+ },
+ "sheet": "assets-src/fx-steel/proof/Dusk Knight - O234 guarded hit in view under flashing on reduced off the upright phone beside the wide - wide tick 14598 and up tick 15258 - main 739c642a - 3220x1566.png",
+ "bytes": 633417
+}
