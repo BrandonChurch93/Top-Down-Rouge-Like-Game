@@ -23,8 +23,13 @@
 // PICKS of mine, each a reading where the plan's data names no rule:
 // - A named elite stays in the land's own pack (the ruling's list names neither side for it; it comes by the
 //   level's clock as the elite forms do).
-// - A regular's elite form is listed for every regular (the bodies' builder's report of Dec 4, 2026: "The
-//   elite forms follow each regular"; game-plan/ENEMIES-animation.md l.32, "As its regular").
+// - (MENDED Dec 4, 2026, the lead's ruling of 4:23 PM MT: "the plan names an elite form for four regulars, not
+//   ten ... mend the forecast to the plan's table". This list held an elite form of every regular, a pick of
+//   mine that the plan's table does not bear.) A regular has an elite form where the plan's elite slots name it
+//   and nowhere else: game-plan/ENEMIES-behaviours.md, "Boss boundaries and elite cadence", the slots' letters
+//   by level and the bodies of the letters by land, read from the carried plan-tables as the director reads
+//   them (src/sim/director/plan.ts, eliteSlotBodies). The letters that begin with E are the named elites. The
+//   same ruling: the forms "stay in the land's own pack, the six unnamed stand in no pack, no form by level".
 // - A regular's class in the table of drawn lengths (game-plan/BALANCE-feel.md, read from the carried
 //   plan-tables) is its health class; where its size tier names one class alone and that class is drawn
 //   longer, the longer stands (a forecast errs to the heavier).
@@ -55,8 +60,31 @@ export function lookOf(code, name) {
   return `enemy_${code.toLowerCase()}_${name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')}`;
 }
 
+/**
+ * The regulars of a land that the plan's elite slots name, in the slots' order, each once: the two tables of
+ * game-plan/ENEMIES-behaviours.md ("Boss boundaries and elite cadence"), the letters of the slots by level and
+ * the bodies of the letters by land. The letters that begin with E are the named elites and are left out.
+ */
+export function eliteFormNames(code, slots) {
+  const tables = slots?.tables ?? [];
+  const letters = tables.find((t) => t.header[0] === 'Level' && t.header.some((h) => h.startsWith('Slot ')));
+  const bodies = tables.find((t) => t.header[0] === 'Land' && t.header.some((h) => h.startsWith('E1')));
+  const land = bodies?.rows.find((r) => r[0] === code);
+  if (!letters || !bodies || !land) throw new Error(`The carried plan tables hold no elite slots for ${code}.`);
+  const names = [];
+  for (const row of letters.rows) {
+    for (const letter of row.slice(1)) {
+      if (letter.startsWith('E')) continue;
+      const name = land[bodies.header.findIndex((h) => h.split(',')[0].trim() === letter)];
+      if (!name) throw new Error(`The carried plan tables hold no body for the elite slot letter ${letter} of ${code}.`);
+      if (!names.includes(name)) names.push(name);
+    }
+  }
+  return names;
+}
+
 /** The plan's list of a land: its bodies (name, kind, drawn length, look) and its levels' big bodies. */
-export function planOfLand(code, { rosters, levels, table }) {
+export function planOfLand(code, { rosters, levels, table, slots }) {
   const rows = table.tables.find((t) => t.header.includes(COLUMNS.drawn));
   if (!rows) throw new Error(`The carried plan tables hold no table with the column "${COLUMNS.drawn}".`);
   const at = (column) => rows.header.indexOf(column);
@@ -71,14 +99,16 @@ export function planOfLand(code, { rosters, levels, table }) {
   if (!roster || !land) throw new Error(`The carried data holds no land ${code}.`);
   const body = (name, kind, lengthL) => ({ name, kind, lengthL, look: lookOf(code, name) });
   const bodies = [], forms = [];
+  const formed = eliteFormNames(code, slots);
   for (const b of roster.bodies) {
     const health = b.fields?.Stats?.classes?.health?.class;
     if (health === CLASS.namedElite) { bodies.push(body(b.name, 'namedElite', drawn(CLASS.namedElite))); continue; }
     const ofTier = classes.filter((c) => c.tier === b.fields?.Size?.times);
     const lengthL = Math.max(drawn(health), ofTier.length === 1 ? ofTier[0].drawn : 0);
     bodies.push(body(b.name, 'regular', lengthL));
-    forms.push(body(b.name, 'eliteForm', drawn(CLASS.eliteForm)));
+    if (formed.includes(b.name)) forms.push(body(b.name, 'eliteForm', drawn(CLASS.eliteForm)));
   }
+  for (const name of formed) if (!forms.some((f) => f.name === name)) throw new Error(`The plan's elite slots of ${code} name "${name}", and its roster holds no regular of that name.`);
   const regulars = bodies.filter((b) => b.kind === 'regular'), named = bodies.filter((b) => b.kind === 'namedElite');
   const big = new Map();
   const byLevel = land.levels.map((l) => {
@@ -203,7 +233,7 @@ export function forecastLines(f, { besideBytes, dangerMb }) {
 /** The forecast of every land that has a pack under the shipped folder. */
 export function forecastsOf(root = ROOT, codes = landCodes()) {
   const json = (...path) => JSON.parse(readFileSync(join(root, ...path), 'utf8'));
-  const data = { rosters: json('src', 'data', 'rosters.json'), levels: json('src', 'data', 'levels.json'), table: json('src', 'data', 'plan-tables', 'BALANCE-feel.json') };
+  const data = { rosters: json('src', 'data', 'rosters.json'), levels: json('src', 'data', 'levels.json'), table: json('src', 'data', 'plan-tables', 'BALANCE-feel.json'), slots: json('src', 'data', 'plan-tables', 'ENEMIES-behaviours.json') };
   const out = [];
   for (const code of codes) {
     const file = join(root, SHIPS, 'assets', code.toLowerCase(), PACK_FILE);

@@ -1,5 +1,51 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 27, on the next round's cut trial/t42: every line of the 42 arms is asked for on a ride; the weapons' owed list is 0 of 165 (Dec 4, 2026; written 5:42 PM MT)
+
+SOUND 26 (8475ff6c) was taken by the lead's mail of 4:15 PM MT and is in the cut origin/trial/t42 4948a563. Its
+one order: the 13 silent lines to the weapons' builder, the weapons' helper and the mapper (mailed 4:16 PM), "and
+where a ride cannot reach it your test gets a ride that does". Both answered (4:19 PM and 4:29 PM MT), STATED
+from the code by them: no sender is missing; each line needs a hit taken, a wound, or a body in the weapon's
+lane, and the bed's EveryTickRider turns from every body (tests/sim/integration/bed.ts l.753).
+
+Commits over SOUND 26: 87438fd6 (the test with the second rider, red: the list behind), 7f82a767 (the rides
+and the list lowered by the tool), 9f08eafb (merge of origin/trial/t42 4948a563, by the lead's mail of 4:56 PM
+MT). Over 4948a563 the tree differs in three files, all mine, and this report: tests/sound/arms.ts,
+tests/sound/arms.test.ts, tests/sound/owed-arms.json. No file of src/ moves. src/data/MANIFEST.json does not move.
+
+- tests/sound/arms.ts: `AtRider`, a rider who rides at the nearest body at full tilt; under an overlay and on
+  an empty field he is the bed's rider. `armRide(arm, seconds, way)`.
+- tests/sound/arms.test.ts: RIDES, in order, the next only for an arm the rides before left a line silent:
+  the bed's rider for 60 s; the rider at the bodies for 60 s; the rider at the bodies for the level's length or
+  till he falls. MEASURED on the union: 7 arms are ridden again at the bodies, 1 of them (unbroken_charge) for
+  the level's length too; 7 of those rides end before their time (he falls).
+- MEASURED red first on 87438fd6 (npx vitest run tests/sound/arms.test.ts: 1 failed, 6 passed): 12 of the 13
+  listed lines "asked for now". The thirteenth, W026 unbroken_charge|block: MEASURED by a throwaway probe (not
+  in the repo), the rider at the bodies takes his first hit at tick 3,965, after the 60 s, the first block at
+  tick 4,143, and falls at tick 5,941; so the third ride.
+- tests/sound/owed-arms.json, by SOUND_ARMS_WRITE=1: from 13 lines to 0. MEASURED: 0 lines of 165 in 42 arms.
+- Tried and dropped, not in the tree: a rider who holds one steer, and one who rides at the farthest body;
+  neither reached the Charge's block in 60 s.
+- PICKS: none new; 34 stand.
+
+MEASURED:
+- Whole run ALONE on 9f08eafb (the union with the cut's bare head 4948a563), nothing beside it, niced,
+  5:01:28 PM to 5:41:37 PM MT: npm test exit 1: 1,090 files, 1,085 passed, 5 failed; 17,194 tests passed, 16
+  failed, 6 expected fail, 78 skipped, 15 todo (2,379.74 s). npm run build exit 0 (3,655 files, 115,477,603
+  bytes in dist). npx tsc --noEmit exit 0. Log /tmp/s27-t42head.log.
+- The five red files, none mine, none reads src/sound or tests/sound (MEASURED: rg finds no such import in the
+  five), all of pictures and packs that are not yet the round's on the bare head (the lead's mail of 4:56 PM):
+  tests/world/sheets/held.test.ts (1) and tests/world/sheets/passed.test.ts (1): "the source
+  assets-src/fx-frost/part.json has changed since the pack; run npm run art", 69 lines each;
+  tests/world/kit/ui_kit.test.ts (1): 11 files of public/assets/ui/kit "not what the sources give now";
+  tests/world/kit/ui_kit.side.test.ts (1): 9 pictures over the side, "bar.boss.track.png: 2074 x 94";
+  tests/ui/paint-hold-ride.test.ts (12): screens ask "assets/ui/kit/floor.iron.webp (floor.iron)".
+  UNKNOWN whether the last three are red on 4948a563 without my three files: I did not run the bare head.
+- Before it, on the same tree: tsc 0; the quick list 16 files, 134 passed, 0 failed.
+- THROWN AWAY: a whole run on 7f82a767 (the union with trial/t41), begun 4:31:42 PM, killed by me at 4:58:46 PM
+  MT when the cut was mailed (a hand-in builds on trial/t42); nothing is claimed from it.
+- NOT MEASURED: no sound was played (ElevenLabs 0); the game was not played.
+
 ## SOUND 26, on the round's head trial/t41: an evolved weapon is heard by its evolved id; the weapons' owed list (M10) (Dec 4, 2026; written 4:14 PM MT)
 
 Taken by the lead's mail of 3:20 PM MT ("take your next work yourself"); my line back at 3:21 PM: M10 for the weapons.

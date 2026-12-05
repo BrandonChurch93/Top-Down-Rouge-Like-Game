@@ -1,0 +1,347 @@
+// R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): NO RIDE BEGINS ON STAND-INS OF A PACK THAT EXISTS.
+// "(a) At the press that starts a level, every pack that level draws from (the common pack and the land's)
+// must stand. A pack that does not stand is asked once more by the door, with no word. If it still does not
+// stand the level does not start and nothing of a ride is written. (b) Then your plate of the kit's own parts
+// stands over the screen before, with the working words THE LAND DID NOT LOAD / The game could not load this
+// land's pictures. / TRY AGAIN, and Back to the Title by the back input. TRY AGAIN asks the door again, as
+// often as pressed."
+// The second ruling (6:16 PM MT): "1. THE PLATE BECOMES A VIEW OF ITS OWN ... BACK leads where it leads today,
+// to the screen the press came from. ... 4. THE RULE BEHIND THE SECOND SENTENCE, yours to prove: a refusal loses
+// nothing. At every door from which the view can open, by your own list of them, the stored save and a saved
+// run are the same after the refusal as before the press, byte for byte, and after BACK the screen stands as
+// it stood. One test a door. ... 5. FOCUS: when the view opens, TRY AGAIN holds the focus".
+// Here: the core's side. The page asks the door (src/app/world.ts, tests/app/world-ask.test.ts) and answers
+// the core; a core no page asks for (Node, a tool) rides at once, as before.
+// No number of the game is typed here.
+import '../ui/fit/limit-loop';
+import { describe, expect, it } from 'vitest';
+import { BACK, createCore } from '../../src/app/core';
+import type { Core } from '../../src/app/core';
+import { Focus } from '../../src/app/inputs/intents';
+import { GAME_QUERY, parseGameAsk } from '../../src/app/mode';
+import type { Mode } from '../../src/app/mode';
+import { createSaves, memoryDoor } from '../../src/app/save/index';
+import type { Saves } from '../../src/app/save/index';
+import { firstRideStart, stepHz } from '../../src/sim/index';
+import { emptyKept } from '../../src/ui/binders/g2/account';
+import { RIDE_OUT } from '../../src/ui/binders/loadout';
+import { LAND_REFUSED, TRY_AGAIN } from '../../src/ui/land-refused';
+import showcase from '../../config/showcase.json';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
+import { composed, makeCore, SEED, WINDOW_NAMES, windowOf } from './helpers';
+
+const RIDE = 'menu.title.ride';
+/** A core whose page asks the door: the levels asked for are kept, and the test answers. */
+function gated(core: Core = makeCore()): { core: Core; asked: string[] } {
+  const asked: string[] = [];
+  core.onLandAsk = (level) => { asked.push(level); };
+  return { core, asked };
+}
+const FIRST = (core: Core): string => firstRideStart(core.data).level;
+
+describe('R119: the press that starts a level waits for the land', () => {
+  it('a core no page asks for rides at once, as before', () => {
+    const core = makeCore();
+    expect(core.act(RIDE)).toBe('screen');
+    expect(core.state()).not.toBeNull();
+    expect(core.asking()).toBe(false);
+  }, RIDES_LOOP_MS);
+
+  it('the press asks the page for the level and starts nothing: no run, no count, no press taken while it is asked', () => {
+    const { core, asked } = gated();
+    const before = core.screen();
+    const runs = core.store.runsStarted();
+    expect(core.act(RIDE)).toBe('screen');
+    expect(asked).toEqual([FIRST(core)]);
+    expect(core.asking()).toBe(true);
+    expect(core.state()).toBeNull();
+    expect(core.store.runsStarted()).toBe(runs);
+    // The screen before stays, and nothing of it takes a press: no second asking, no way back, no step.
+    expect(core.screen()).toEqual(before);
+    expect(core.act(RIDE)).toBe('none');
+    expect(core.act(BACK)).toBe('none');
+    expect(asked).toHaveLength(1);
+    expect(core.frame(1 / stepHz())).toBe(0);
+  }, RIDES_LOOP_MS);
+
+  it('the land stands: the ride begins as the press alone began it, the same seed and start', () => {
+    const { core, asked } = gated();
+    core.act(RIDE);
+    core.landAnswer(true);
+    expect(core.asking()).toBe(false);
+    expect(core.refused()).toBeNull();
+    const plain = makeCore();
+    plain.act(RIDE);
+    expect(core.state()!.meta).toEqual(plain.state()!.meta);
+    expect(core.screen()).toEqual(plain.screen());
+    expect(asked).toHaveLength(1);
+  }, RIDES_LOOP_MS);
+
+  it('the land does not stand: the plate, no run, no tick; TRY AGAIN asks again as often as pressed', () => {
+    const { core, asked } = gated();
+    const runs = core.store.runsStarted();
+    core.act(RIDE);
+    core.landAnswer(false);
+    expect(core.asking()).toBe(false);
+    expect(core.refused()).toBe(FIRST(core));
+    expect(core.screen().id).toBe(LAND_REFUSED);
+    expect(core.state()).toBeNull();
+    expect(core.frame(1 / stepHz())).toBe(0);
+    expect(core.step()).toBe(false);
+    expect(core.store.runsStarted()).toBe(runs);
+    expect(core.store.hasSave()).toBe(false);
+    // A control of the screen before is no control of the plate.
+    expect(core.act(RIDE)).toBe('none');
+    for (const n of [2, 3]) {
+      expect(core.act(TRY_AGAIN)).toBe('screen');
+      expect(asked).toHaveLength(n);
+      expect(asked[n - 1]).toBe(FIRST(core));
+      // While it is asked the plate stays and takes no press.
+      expect(core.screen().id).toBe(LAND_REFUSED);
+      expect(core.act(TRY_AGAIN)).toBe('none');
+      expect(core.act(BACK)).toBe('none');
+      core.landAnswer(false);
+      expect(core.screen().id).toBe(LAND_REFUSED);
+    }
+    expect(core.state()).toBeNull();
+    expect(core.store.runsStarted()).toBe(runs);
+  }, RIDES_LOOP_MS);
+
+  it('TRY AGAIN and the land stands: the ride that was pressed begins', () => {
+    const { core } = gated();
+    core.act(RIDE);
+    core.landAnswer(false);
+    core.act(TRY_AGAIN);
+    core.landAnswer(true);
+    expect(core.refused()).toBeNull();
+    const plain = makeCore();
+    plain.act(RIDE);
+    expect(core.state()!.meta).toEqual(plain.state()!.meta);
+    expect(core.screen()).toEqual(plain.screen());
+  }, RIDES_LOOP_MS);
+
+  it('the back input on the plate: the Title, as a fresh launch shows it, and a Ride pressed there is asked anew', () => {
+    const { core, asked } = gated();
+    const title = core.screen();
+    core.act(RIDE);
+    core.landAnswer(false);
+    expect(core.act(BACK)).toBe('screen');
+    expect(core.refused()).toBeNull();
+    expect(core.screen()).toEqual(title);
+    expect(composed(core).controls.some((c) => c.id === RIDE && c.enabled)).toBe(true);
+    expect(core.act(RIDE)).toBe('screen');
+    expect(asked).toHaveLength(2);
+  }, RIDES_LOOP_MS);
+
+  it('an answer no one asked for is nothing', () => {
+    const { core } = gated();
+    core.landAnswer(true);
+    expect(core.state()).toBeNull();
+    core.landAnswer(false);
+    expect(core.refused()).toBeNull();
+    expect(core.screen().id).toBe('title');
+  }, RIDES_LOOP_MS);
+
+  it('a tool\'s door is no press: rideAt rides at once on a page that asks', () => {
+    const { core, asked } = gated();
+    core.rideAt(FIRST(core));
+    expect(core.state()).not.toBeNull();
+    expect(asked).toEqual([]);
+  }, RIDES_LOOP_MS);
+});
+
+describe('R119: nothing of a ride is written', () => {
+  /** A page on a store: the save opened, and the app's core over it. */
+  async function page(): Promise<{ saves: Saves; core: Core; map: Map<string, string> }> {
+    const map = new Map<string, string>();
+    const saves = createSaves({ door: memoryDoor(map) });
+    await saves.open();
+    return { saves, map, core: createCore({ window: windowOf('wide'), seed: SEED, saves }) };
+  }
+
+  it('asked and refused, the save holds no ride and counts none; the store is as a page that never pressed left it', async () => {
+    const { saves, core, map } = await page();
+    const untouched = await page();
+    await untouched.saves.retry();
+    core.onLandAsk = () => {};
+    core.act(RIDE);
+    expect(saves.rides()).toBe(emptyKept().rides);
+    expect(saves.hasRun()).toBe(false);
+    core.landAnswer(false);
+    core.act(TRY_AGAIN);
+    core.landAnswer(false);
+    core.act(BACK);
+    await saves.retry();
+    expect(saves.rides()).toBe(emptyKept().rides);
+    expect(saves.hasRun()).toBe(false);
+    expect([...map.entries()]).toEqual([...untouched.map.entries()]);
+  }, RIDES_LOOP_MS);
+
+  it('answered well, the ride is the profile\'s: counted and kept, as a press alone keeps it', async () => {
+    const { saves, core } = await page();
+    core.onLandAsk = () => {};
+    core.act(RIDE);
+    core.landAnswer(true);
+    expect(saves.rides()).toBe(emptyKept().rides + 1);
+    expect(saves.hasRun()).toBe(true);
+  }, RIDES_LOOP_MS);
+});
+
+/** The reference windows (the table's `note` is a line of words, not a window). */
+const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
+/** The road from the Title to the Loadout of the level the map opens on. */
+const TO_LOADOUT = ['menu.title.main_menu', 'level_select', 'menu.map.enter', 'menu.land.start'];
+/** Pause's own prompts to the end of a run (Leave, End the run, its confirm). */
+const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
+/** What stands on the screen: where the core is, what it shows of the account, and every control with whether it takes a press. */
+const stood = (core: Core): string => JSON.stringify({ screen: core.screen(), view: core.view() ?? null, controls: composed(core).controls.map((c) => [c.id, c.enabled]) });
+
+describe('R119, the second ruling, 4: a refusal loses nothing; one test a door', () => {
+  /** A page on a store: the save opened, and the app's core over it; the page asks the door and the test answers. */
+  async function page(map: Map<string, string>, window = 'wide'): Promise<{ saves: Saves; core: Core; map: Map<string, string>; asked: string[] }> {
+    const saves = createSaves({ door: memoryDoor(map) });
+    await saves.open();
+    return { saves, map, ...gated(createCore({ window: windowOf(window), seed: SEED, saves })) };
+  }
+  /** Every byte the store holds, when all that was asked of it is written. */
+  async function bytes(saves: Saves, map: Map<string, string>): Promise<string> {
+    await saves.retry();
+    return JSON.stringify([...map.entries()]);
+  }
+  /**
+   * The press, the refusal, TRY AGAIN refused, and BACK: at each the store's bytes and the saved run are the
+   * ones before the press, and after BACK the screen stands as it stood.
+   */
+  async function refusedAt(at: { saves: Saves; core: Core; map: Map<string, string>; asked: string[] }, press: string): Promise<void> {
+    const { saves, core, map, asked } = at;
+    const before = { bytes: await bytes(saves, map), run: JSON.stringify(saves.run()), has: saves.hasRun(), rides: saves.rides(), runs: core.store.runsStarted(), stood: stood(core) };
+    const same = async (when: string): Promise<void> => {
+      expect(await bytes(saves, map), `${when}: the store's bytes`).toBe(before.bytes);
+      expect(JSON.stringify(saves.run()), `${when}: the saved run`).toBe(before.run);
+      expect(saves.hasRun(), when).toBe(before.has);
+      expect(saves.rides(), when).toBe(before.rides);
+      expect(core.store.runsStarted(), when).toBe(before.runs);
+    };
+    expect(core.act(press)).toBe('screen');
+    expect(asked).toHaveLength(1);
+    await same('asked');
+    core.landAnswer(false);
+    expect(core.screen().id).toBe(LAND_REFUSED);
+    await same('refused');
+    expect(core.act(TRY_AGAIN)).toBe('screen');
+    core.landAnswer(false);
+    expect(core.screen().id).toBe(LAND_REFUSED);
+    await same('refused again');
+    expect(core.act(BACK)).toBe('screen');
+    expect(core.refused()).toBeNull();
+    await same('after BACK');
+    expect(stood(core)).toBe(before.stood);
+    // And a page opened on the same bytes finds what a page that never pressed finds.
+    const again = await createSaves({ door: memoryDoor(new Map(map)) }).open();
+    const never = await createSaves({ door: memoryDoor(new Map(JSON.parse(before.bytes) as [string, string][])) }).open();
+    expect(JSON.stringify(again)).toBe(JSON.stringify(never));
+  }
+
+  it('the Title\'s RIDE, a profile with nothing saved', async () => {
+    const at = await page(new Map());
+    expect(at.core.screen().id).toBe('title');
+    await refusedAt(at, RIDE);
+    expect(at.saves.hasRun()).toBe(false);
+  }, RIDES_LOOP_MS);
+
+  it('the Loadout\'s RIDE OUT, a profile with a ride saved: the saved ride stays, and the Loadout with its way back', async () => {
+    // A ride begun on a page that asks no door, and left mid-ride: the store holds it.
+    const first = await page(new Map());
+    first.core.onLandAsk = null;
+    first.core.act(RIDE);
+    first.core.step();
+    await first.saves.retry();
+    const at = await page(new Map(first.map));
+    expect(at.saves.run().kind).toBe('ready');
+    for (const id of TO_LOADOUT) expect(at.core.act(id), id).toBe('screen');
+    expect(at.core.screen().id).toBe('loadout');
+    await refusedAt(at, RIDE_OUT);
+    expect(at.saves.run().kind).toBe('ready');
+    // The way back of the Loadout is the one it had: the Land view.
+    expect(at.core.act(BACK)).toBe('screen');
+    expect(at.core.screen().id).toBe('land_view');
+  }, RIDES_LOOP_MS);
+
+  it('the Loadout\'s RIDE OUT after Retry on a ride that ended on this page: its receipt stays, and the Loadout', async () => {
+    const at = await page(new Map());
+    at.core.onLandAsk = null;
+    at.core.act(RIDE);
+    at.core.step();
+    for (const id of END) { at.core.act(id); at.core.step(); }
+    expect(at.core.act('run.result.retry')).toBe('screen');
+    expect(at.core.screen().id).toBe('loadout');
+    const receipts = JSON.stringify(at.saves.account().receipts);
+    at.core.onLandAsk = (level) => { at.asked.push(level); };
+    await refusedAt(at, RIDE_OUT);
+    expect(JSON.stringify(at.saves.account().receipts)).toBe(receipts);
+    expect(at.core.act(BACK)).toBe('screen');
+    expect(at.core.screen().id).toBe('land_view');
+  }, RIDES_LOOP_MS);
+
+  it.each(WINDOWS)('%s: Retry\'s own ride (a window whose family holds no Loadout) is a door no window opens: Retry opens the Loadout and asks for no land', (name) => {
+    const { core, asked } = gated(makeCore(name));
+    core.onLandAsk = null;
+    core.act(RIDE);
+    core.step();
+    for (const id of END) { core.act(id); core.step(); }
+    core.onLandAsk = (level) => { asked.push(level); };
+    expect(core.act('run.result.retry')).toBe('screen');
+    expect(core.screen().id).toBe('loadout');
+    expect(asked).toEqual([]);
+    expect(core.asking()).toBe(false);
+  }, RIDES_LOOP_MS);
+});
+
+describe('R119, the second ruling, 5: when the view opens, TRY AGAIN holds the focus', () => {
+  it.each(WINDOWS)('%s: from the Title, and still after TRY AGAIN is refused; BACK is the other stop', (name) => {
+    const { core } = gated(makeCore(name));
+    const focus = new Focus();
+    expect(focus.on(core.screen(), composed(core).controls)).not.toBeNull();
+    core.act(RIDE);
+    core.landAnswer(false);
+    expect(focus.on(core.screen(), composed(core).controls)).toBe(TRY_AGAIN);
+    core.act(TRY_AGAIN);
+    core.landAnswer(false);
+    expect(focus.on(core.screen(), composed(core).controls)).toBe(TRY_AGAIN);
+    // Two stops and no third: a step from TRY AGAIN is BACK, and a step from BACK is TRY AGAIN.
+    expect(focus.move(core.screen(), composed(core).controls, 1)).toBe(true);
+    expect(focus.on(core.screen(), composed(core).controls)).toBe(BACK);
+    expect(focus.move(core.screen(), composed(core).controls, 1)).toBe(true);
+    expect(focus.on(core.screen(), composed(core).controls)).toBe(TRY_AGAIN);
+  }, RIDES_LOOP_MS);
+
+  it('from the Loadout, with the focus on RIDE OUT before the press', () => {
+    const { core } = gated(makeCore());
+    core.openScreen('title', 'returning_main');
+    for (const id of TO_LOADOUT) expect(core.act(id), id).toBe('screen');
+    const focus = new Focus();
+    focus.on(core.screen(), composed(core).controls);
+    for (let n = 0; focus.on(core.screen(), composed(core).controls) !== RIDE_OUT && n < composed(core).controls.length; n += 1) focus.move(core.screen(), composed(core).controls, 1);
+    expect(focus.on(core.screen(), composed(core).controls)).toBe(RIDE_OUT);
+    core.act(RIDE_OUT);
+    core.landAnswer(false);
+    expect(focus.on(core.screen(), composed(core).controls)).toBe(TRY_AGAIN);
+  }, RIDES_LOOP_MS);
+});
+
+describe('R119 (d): a page that rides on stand-ins on purpose says so by one named switch', () => {
+  const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
+  const game = `${GAME_QUERY.word}=${GAME_QUERY.value}`;
+
+  it('off where the address does not name it: the shipped page, and every mode', () => {
+    for (const mode of MODES) expect(parseGameAsk(`?${game}`, mode).standIns, mode).toBeUndefined();
+    expect(parseGameAsk('', 'live').standIns).toBeUndefined();
+  });
+
+  it('on by its one word and its one value, and by no other value', () => {
+    for (const mode of MODES) {
+      expect(parseGameAsk(`?${game}&${GAME_QUERY.standIns}=${GAME_QUERY.ride}`, mode).standIns, mode).toBe(true);
+      expect(parseGameAsk(`?${game}&${GAME_QUERY.standIns}=yes`, mode).standIns, mode).toBeUndefined();
+    }
+  });
+});

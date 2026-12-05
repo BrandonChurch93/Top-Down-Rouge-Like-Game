@@ -4,9 +4,9 @@
 // drawn stills. It reads no clock and types no number of the game.
 import { levels, settingNumber } from '../../../data/index';
 import { addEnemy, addHazard, makeFixture, parseLevelId, viewOf } from '../../../sim/contract/index';
-import type { DamageClass, Enemy, Shape, State } from '../../../sim/contract/index';
+import type { DamageClass, Enemy, EnemyForm, Shape, State } from '../../../sim/contract/index';
 import { landCodeOf } from '../../../scenes/level/lands';
-import { PACK, denseCone, densePlaces, packLane, packPlaces, packRing } from './pack-places';
+import { PACK, barPlaces, denseCone, densePlaces, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
 import type { CapName } from './pack-places';
 
 /**
@@ -14,10 +14,10 @@ import type { CapName } from './pack-places';
  * class), laid as the scene's own dev state lays a body. Its sizes and its health are the data's, by name.
  * (The scene's dev folder is reached by no file outside it: tests/scenes/level/standins.test.ts.)
  */
-export function placeHound(state: State, x: number, y: number): Enemy {
+export function placeHound(state: State, x: number, y: number, form: EnemyForm = 'regular'): Enemy {
   const hp = settingNumber('hp_light');
   return addEnemy(state, {
-    body: 'enemy_la1_gargoyle_hound', role: 'Pack Flanker', hpClass: 'Light', form: 'regular', owner: 'enemies',
+    body: 'enemy_la1_gargoyle_hound', role: 'Pack Flanker', hpClass: 'Light', form, owner: 'enemies',
     pos: { x, y }, prev: { x, y }, vel: { x: 0, y: 0 },
     radius: settingNumber('enemy_light_body_radius_L'), hurtRadius: settingNumber('enemy_light_hurt_radius_L'),
     hp, maxHp: hp, spawnTick: 0, onScreenTick: 0, targetable: true, contact: true, contactClass: 'Graze',
@@ -49,9 +49,12 @@ export interface Asked {
   marks: 'none' | 'tell' | 'live';
   /**
    * What is laid: the two packs of twelve with a ring and a lane (the default), or the densest pack the
-   * cap allows over the land's smallest mark (BUILD-57, 7 (a); pack-places.ts), with the cap's name.
+   * cap allows over the land's smallest mark (BUILD-57, 7 (a); pack-places.ts), with the cap's name, or
+   * the ring and the lane with a thin pack on each, its bodies on the mark's line (the cure's sheet), or
+   * the ring alone with an elite body under its line, whose health mark the line runs through, and plain
+   * bodies along the line behind that mark (the still of the line under a health mark: pack-places.ts).
    */
-  lay?: 'pair' | 'dense';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar';
   cap?: CapName;
 }
 
@@ -88,14 +91,27 @@ export function packState(asked: Asked, aspect: number): PackState {
       if (!asked.cap) throw new Error('The densest pack is asked with the name of its cap (cap_phone, cap_ipad or cap_computer)');
       for (const p of densePlaces(c.x, c.y, settingNumber(asked.cap))) hold(placeBoar(state, p.x, p.y));
     }
+  } else if (asked.lay === 'bar') {
+    const c = at[0]!;
+    lay({ kind: 'ring', ...packRing(c.x, c.y) }, 'Heavy', 'pack ring');
+    if (asked.pack !== 'none') {
+      const places = barPlaces(c.x, c.y);
+      for (const p of places.behind) hold(placeHound(state, p.x, p.y));
+      hold(placeHound(state, places.elite.x, places.elite.y, 'elite'));
+    }
   } else {
     lay({ kind: 'ring', ...packRing(at[0]!.x, at[0]!.y) }, 'Heavy', 'pack ring');
     lay({ kind: 'capsule', ...packLane(at[1]!.x, at[1]!.y) }, 'Hit', 'pack lane');
     if (asked.pack !== 'none') {
-      for (const c of at) {
-        for (const p of packPlaces(c.x, c.y)) hold(placeHound(state, p.x, p.y));
+      if (asked.lay === 'thin') {
+        for (const p of thinPlaces('ring', at[0]!.x, at[0]!.y)) hold(placeHound(state, p.x, p.y));
+        for (const p of thinPlaces('lane', at[1]!.x, at[1]!.y)) hold(placeHound(state, p.x, p.y));
+      } else {
+        for (const c of at) {
+          for (const p of packPlaces(c.x, c.y)) hold(placeHound(state, p.x, p.y));
+        }
       }
     }
   }
-  return { state, tick, at: dense ? at.slice(0, 1) : at };
+  return { state, tick, at: dense || asked.lay === 'bar' ? at.slice(0, 1) : at };
 }
