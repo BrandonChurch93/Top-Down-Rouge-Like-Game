@@ -68,8 +68,9 @@ It takes D PACK 1's place for T47.
    another body's very place is not taken, the body keeps the place it had (pack.ts l.174). As built: green
    at once; shown red with the line made to answer another place, and it reaches the line (a throw there).
 
-MEASURED, the whole run, ALONE (nothing beside it on this machine; I wrote this report's draft in /tmp and
-read the run's own output file, no more), `nice -n 15 npm test` on eaff782c, 5:13:39 to 6:25:24 AM MT
+MEASURED, the whole run, ALONE (no test, tsc, build or page beside it on this machine; beside it I read
+files with rg and sed, the run's own output among them, ran one `git ls-files`, and wrote this report's
+draft in /tmp), `nice -n 15 npm test` on eaff782c, 5:13:39 to 6:25:24 AM MT
 (4,296 s): 1,235 files: 1,226 passed, 9 failed; 20,469 tests: 20,354 passed, 12 failed, 6 expected fail, 80
 skipped, 17 todo. `npm run build` after it: exit 0 (6:25:48 AM MT). tsc 0 on eaff782c and on fb17ae59. Disk
 free after it: 7.1 GB.
