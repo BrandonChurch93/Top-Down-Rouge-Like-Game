@@ -348,8 +348,13 @@ function showPulsed(m: M): void {
   for (const e of bodies) {
     const asked = pushed(f, e);
     if (!asked) continue;
-    show(f, `pushed@${m.now}#${e.id}`, { kind: 'capsule', x0: at.x, y0: at.y, x1: e.pos.x + asked.x, y1: e.pos.y + asked.y, r: e.radius }, { from: m.now, until: m.now });
+    show(f, pulsedName(m.now, e.id), { kind: 'capsule', x0: at.x, y0: at.y, x1: e.pos.x + asked.x, y1: e.pos.y + asked.y, r: e.radius }, { from: m.now, until: m.now });
   }
+}
+
+/** The name, within the Steel line, of the capsule of the body `id` the pulse of the tick `tick` pushed (frame.ts, show). */
+export function pulsedName(tick: number, id: number): string {
+  return `pushed@${tick}#${id}`;
 }
 
 interface Piece { [key: string]: Json; x0: number; y0: number; x1: number; y1: number; half: number; until: number; hp: number; burn: number }
