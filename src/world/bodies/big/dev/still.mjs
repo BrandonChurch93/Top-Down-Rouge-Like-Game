@@ -25,6 +25,12 @@
 //   --probe 20                      only says the fight's phases, tick by tick, for that many seconds from the warning
 //   --clip 5 --lead 1               also the frames of that many seconds at the wide window, from `lead` seconds
 //                                      before the moment's phase began, the rules telling the body (<out>/clip/)
+//   --clip-box 640x460:320:330      the clip's frames are written cut to a box of that size round the body (its feet
+//                                      that many px from the box's left and top), cut in the page from the game's
+//                                      own pixels: a clip of whole frames of the wide window is 5 MB a frame, and
+//                                      two of 240 frames filled the disk on Dec 5, 2026
+//   --interface off                 the clip's frames are the field alone, the interface over it not drawn (the
+//                                      game's own call: src/capture/game-interface.ts, gamePng, `interface`)
 //   --elite enemy_la1_ironclad_captain   in place of a fight: the named elite of that id, from the step the
 //                                      first one stands in the level; the moment is its state of the rules, its
 //                                      card's name and the share (`--moment tell:Heavy Cleave:0.9`; `move::0` the
@@ -106,6 +112,11 @@ let seenSaid = null;
 const [M_PHASE, M_ATTACK, M_SHARE] = (typeof a.moment === 'string' ? a.moment : 'tell:hook:0.5').split(':');
 const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
 const leadS = typeof a.lead === 'string' ? Number(a.lead) : 1;
+/** `--clip-box 640x460:320:330`: the clip's frames are written cut to a box of that many px, the body's feet that far from its left and its top. */
+// --interface off: the clip's frames are drawn without the interface over the field (the game's own call, gamePng)
+const clipFace = a.interface !== 'off';
+const clipBox = typeof a['clip-box'] === 'string' ? (([size, left, above]) => { const [w, h] = size.split('x').map(Number); return { w, h, left: Number(left), above: Number(above) }; })(a['clip-box'].split(':')) : null;
+if (clipBox && !(clipBox.w > 0 && clipBox.h > 0 && clipBox.left >= 0 && clipBox.above >= 0)) { console.error(`big still: --clip-box takes WxH:left:above in px, not "${a['clip-box']}"`); process.exit(1); }
 const probeS = typeof a.probe === 'string' ? Number(a.probe) : 0;
 const ELITE = typeof a.elite === 'string' ? a.elite : '';
 /** `--beside`: the bodies drawn beside the fight's body, with where and in which state. */
@@ -290,16 +301,39 @@ try {
       // steps in which the rules stood still (a panel open): a clip of an attack should hold none
       let stood = 0, lastTick = -2;
       const track = [];
+      const boxes = [];
       for (let i = 0; i < clipS * 60; i++) {
-        const shot = await page.evaluate(async ([says]) => { window.showcase.advance(1); const f = window.bigDev[says](); return { url: await window.showcase.gamePng({ alpha: 1 }), now: f ? `${f.phase} ${f.attack}` : 'no fight', tick: f ? f.tick : -1, at: f && f.body ? { body: { x: f.body.x, y: f.body.y }, view: { x: f.view.x, y: f.view.y } } : null }; }, [SAYS]);
+        const shot = await page.evaluate(async ([says, box, px, w, h, face]) => {
+          window.showcase.advance(1);
+          const f = window.bigDev[says]();
+          let url = await window.showcase.gamePng({ alpha: 1, interface: face });
+          const at = f && f.body ? { body: { x: f.body.x, y: f.body.y }, view: { x: f.view.x, y: f.view.y } } : null;
+          let cut = null;
+          if (box) {
+            // the frame cut to a box round the body's place, in the page: the game's own pixels, none changed (--clip-box)
+            const cx = w / 2 + (at ? (at.body.x - at.view.x) * px : 0), cy = h / 2 + (at ? (at.body.y - at.view.y) * px : 0);
+            const x0 = Math.max(0, Math.min(w - box.w, Math.round(cx - box.left))), y0 = Math.max(0, Math.min(h - box.h, Math.round(cy - box.above)));
+            const im = new Image();
+            im.src = url;
+            await im.decode();
+            const c = document.createElement('canvas');
+            c.width = box.w;
+            c.height = box.h;
+            c.getContext('2d').drawImage(im, -x0, -y0);
+            url = c.toDataURL('image/png');
+            cut = [x0, y0, Math.round((cx - x0) * 100) / 100, Math.round((cy - y0) * 100) / 100];
+          }
+          return { url, now: f ? `${f.phase} ${f.attack}` : 'no fight', tick: f ? f.tick : -1, at, cut };
+        }, [SAYS, clipBox, pxPerL, width, height, clipFace]);
         // where the body stands in each frame (the window follows the knight): the proof's strip is cut about it
         track.push(shot.at);
+        if (shot.cut) boxes.push(shot.cut);
         writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(shot.url));
         if (said[said.length - 1]?.now !== shot.now) said.push({ frame: i, now: shot.now });
         if (shot.tick === lastTick) stood++;
         lastTick = shot.tick;
       }
-      facts.push({ clip: dir, window: name, width, height, frames: clipS * 60, perSecond: 60, fromStep: from, painter: 'rules', phases: said, stepsTheRulesStood: stood, track });
+      facts.push({ clip: dir, window: name, width, height, frames: clipS * 60, perSecond: 60, fromStep: from, painter: 'rules', interface: clipFace, phases: said, stepsTheRulesStood: stood, track, ...(clipBox ? { box: clipBox, boxes } : {}) });
       console.log(`big still: ${dir}: ${clipS * 60} frames, one a step, from step ${from}, the rules stood still in ${stood} of them: ${said.map((s) => `${s.frame} ${s.now}`).join('; ')}`);
     }
     if (errors.length) { failed = true; console.error(`big still: errors of the page at ${name}: ${errors.join(' | ')}`); }

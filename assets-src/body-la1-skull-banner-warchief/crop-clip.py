@@ -33,6 +33,18 @@ def main():
     clip = clip_of(facts)
     track = clip['track']
     first = next(t for t in track if t)     # before the body stands in the world the box waits where it will stand
+    if 'boxes' in clip:
+        # still.mjs --clip-box cut the frames itself: they are moved as they are, with the boxes it wrote
+        shutil.rmtree(os.path.join(root, name), ignore_errors=True)
+        os.makedirs(os.path.join(root, name))
+        shutil.move(os.path.join(root, 'clip'), os.path.join(root, name, 'clip'))
+        json.dump(clip['boxes'], open(os.path.join(root, name, 'boxes.json'), 'w'))
+        shutil.copy(os.path.join(root, 'FACTS-fight0.json'), os.path.join(root, name))
+        for s in os.listdir(root):
+            if s.startswith('fight0-') and s.endswith('.png'):
+                shutil.copy(os.path.join(root, s), os.path.join(root, name))
+        print(f'{name}: {len(clip["boxes"])} frames, cut round the body by the page')
+        return
     os.makedirs(os.path.join(root, name, 'clip'), exist_ok=True)
     px = next(s['pxPerL'] for s in facts['stills'] if 'pxPerL' in s)
     boxes = []
