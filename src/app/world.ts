@@ -5,6 +5,7 @@
 //
 // The shape is the one the owner of src/world/index.ts mailed (Q1, Dec 3, 2026): `install(base?)` gives a door
 // with `ready`, `enter(level)`, `leave(level)` and `faults()`; enter never rejects; twice is one load.
+import type { Texture } from 'pixi.js';
 import { asksOver } from '../ui/kit-register';
 import type { Hold, KitRegister } from '../ui/kit-register';
 import * as world from '../world/index';
@@ -22,7 +23,19 @@ export interface WorldDoor {
    * there is none (its pictures are owed: the plan's stand-ins). Absent on a door that names none.
    */
   missing?(level: string): readonly string[];
+  /**
+   * The sheets of a level that stand, the shared pack's first (src/world/index.ts, the sheets builder's word of
+   * Dec 4, 2026, 7:34 PM MT: "for the one who holds the renderer to send to the card after `enter(level)` and
+   * before the land's first step, so that no sheet goes there in mid play"). The door sends nothing itself.
+   * Absent on a door that names none (the door before that word): nothing is sent then, as before.
+   */
+  sheets?(level: string): readonly Texture[];
 }
+/**
+ * The renderer's own call that lays a picture on the card now (PixiJS 8: `renderer.texture.initSource` of the
+ * picture's source), given by the page that holds the renderer (`WorldBoot.card`).
+ */
+export type ToCard = (sheet: Texture) => void;
 export type Install = (base?: string) => WorldDoor;
 
 /** No painted world: every answer is false, nothing is loaded and the scene draws its stand-ins. */
@@ -119,9 +132,34 @@ export class WorldBoot {
   private entered = false;
   /** The askings of a press that have not answered yet (R119): while one runs the land is not let go. */
   private asks = 0;
+  /** The renderer's call that lays a sheet on the card (`card`); none in Node and in a test. */
+  private toCard: ToCard | null = null;
 
   /** Boot: the one install, once. */
   constructor(install: Install = installOfWorld()) { this.door = install(); }
+
+  /**
+   * EACH SHEET OF A PACK IS SENT TO THE CARD BEFORE THE LAND'S FIRST STEP (the lead's ruling of Dec 4, 2026,
+   * 4:56 PM MT, cure (b) of the 2048 px packs, as the sheets builder names it, 7:34 PM MT: a land lies on
+   * several sheets and the library lays a sheet on the card only in the frame that first draws it, which is a
+   * wait in mid play; NO WAIT INSIDE A RIDE, the lead's order of 12:57 PM MT). The page gives the renderer's
+   * call here once, when its stage is made. From then `begin` sends every sheet the door names for the level
+   * (`WorldDoor.sheets`) when the door has answered and before its own promise settles: the page waits for
+   * that promise before the scene shows and before the rules step, so the wait holds the sending. Nothing is
+   * sent on a door without the word, and nothing where no call was given (Node, a test).
+   */
+  card(send: ToCard): void {
+    this.toCard = send;
+    // A land that answered before the page had its renderer is sent now.
+    if (this.entered && this.level !== null) this.send(this.level);
+  }
+  /** Every sheet the door names for the level, in the door's order; a sheet that cannot be sent goes to the card at its first drawing, as before. */
+  private send(level: string): void {
+    if (this.toCard === null) return;
+    for (const sheet of this.door.sheets?.(level) ?? []) {
+      try { this.toCard(sheet); } catch { /* the library lays it in the frame that first draws it */ }
+    }
+  }
 
   /**
    * A level begins. The same level again (Retry, Restart) keeps its pictures; another level leaves the one
@@ -137,6 +175,8 @@ export class WorldBoot {
       if (this.waiting !== mine) return false;
       this.stands = painted;
       this.entered = true;
+      // What stands is sent to the card before this answers (`card`): the shared pack's sheets too where the land's do not stand.
+      this.send(level);
       return painted;
     });
     this.entered = false;

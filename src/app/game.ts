@@ -723,6 +723,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const ready = (async (): Promise<void> => {
     const win = core.window();
     stage = await createStage(canvas, win.width, win.height);
+    world.card((sheet) => { stage?.renderer.texture.initSource(sheet.source); }); // each sheet of a land on the card before its first step (src/app/world.ts `card`)
     // A lost drawing context (exact-rules l.195, I6: "handled the same way: it is noticed, the game pauses, the
     // pictures load again and the run goes on from the pause"): the held input goes, the ride is paused and
     // saved as for a page out of sight, and nothing steps until a press after the context is back
