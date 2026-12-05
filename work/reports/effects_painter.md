@@ -29,7 +29,7 @@ Start 2:32 AM MT, Dec 3; 3204 working minutes at this writing. Takes: 31 made, a
 - `assets-src/fx-steel/proof/Dusk Knight - the guards spark on a giant with the CLEAN glint BEFORE and AFTER at 100 and 300 percent, wide and upright phone - main 5c604899 - 2104x2492.jpg` (1,494,951 B; `glint_proof.py`, `glint-big-measured.json`; pack made of this tree's assets-src by pipeline/art/pack.mjs, which holds `fx-steel/glint`). The form and radius are laid by the dev page (T47 is not on this main): a stand-in, read back from the drawn picture. MEASURED: before, after and bare unlike pixel for pixel in 4 tells; AFTER 434 to 439 px (wide), 640 to 654 px (upright) of paint (before 925 to 1,346 with the ring); the middle of the paint 1.0 to 1.8 px off the place wanted (0 wanted: the star's own box is 5 px off its anchor in the 1024 px cell, and a faded star's box is read to the pixel).
 - FAULTS a fresh eye would name: the heel ring over his boots (parts pass through each other); small at 100 percent on the wide window; the clean glint keeps a nub on its upper right ray; under `off` the glint as paint was not put on a still (a test holds it, no picture).
 
-### 5. MEASURED (7:52 AM, before the stills)
+### 5. MEASURED (before 7:51 AM, the clock read right after the run; before the stills)
 
 `npx vitest run tests/world/effects/ tests/engine-math.test.ts tests/no-clock.test.ts`: 24 files, 399 passed, 0 failed, 1 expected fail, 0 skipped. `npx tsc --noEmit` exit 0. `node tools/marks.mjs` PASS (720 pictures). No build, no whole run: WORK, no hand-in.
 
