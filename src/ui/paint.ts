@@ -114,6 +114,29 @@ export interface Kit {
    * (`CARD_FREED_AT_RIDE`: that is no fetch and the kit does not see it). Absent on a kit that loads nothing.
    */
   late?(): readonly string[];
+  /**
+   * THE RIDE'S PICTURES ARE SENT TO THE CARD AT ITS TELLING (the lead's ruling of Dec 4, 2026, 9:22 PM MT: "A
+   * picture that goes to the card inside a ride is a wait inside a ride; the ride's held kit pictures are sent
+   * through card at the telling"). The page gives the renderer's call here once, when its stage is made. From
+   * then a ride's telling (`hold` with the word of a ride) sends every picture the ride can show before it
+   * settles: the pictures of the rows of a ride, and, where the ride is told with its list, the single
+   * pictures of the list. MEASURED before it (the built page, the stored ride la1-1-all-seed-0, software GL):
+   * at the first Level up seven pictures of the kit went to the card in that frame, 33 ms of it in the wide
+   * window and 56.5 ms on the iPad; no fetch and no late ask, the library lays a held picture on the card in
+   * the frame that first draws it.
+   * WHAT IS SENT STAYS ON THE CARD WHILE THE RIDE IS HELD: READ in pixi.js 8.23.0 (GCSystem, `gcMaxUnusedTime`
+   * a minute, `gcFrequency` half of one): the library unloads from the card a picture not drawn for a minute
+   * whose source says `autoGarbageCollect`, and lays it again in the frame that next draws it, which would be
+   * the same wait a minute into a ride. So each picture sent has that word off from the telling until the
+   * word after it (`over`, `menus`, a ride told again), where it is given back as it was.
+   * The single pictures of a ride's list are therefore no longer freed from the card at the telling
+   * (`CARD_FREED_AT_RIDE`): what is freed is what the ride cannot show, the rows of over and, in a ride told
+   * with no list, every single picture. NOT SENT: a picture of over; a single picture of a ride told with no
+   * list; one asked for after the telling (`late`). A call that throws stops neither the pictures after it
+   * nor the telling: the library lays that picture at its first drawing, as before. Absent on a kit that
+   * loads nothing; a kit given no call sends nothing and holds as before.
+   */
+  card?(send: (picture: Texture) => void): void;
 }
 
 /** The word of a ride: the time its list of single pictures is told with. */
@@ -369,7 +392,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     wanted.set(address, load(io, address));
   };
   const asked = (): Promise<void> => Promise.all([...wanted.values()]).then(() => undefined);
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late };
+  // RED: named, nothing built.
+  const card = (send: (picture: Texture) => void): void => { void send; };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card };
 }
 
 /**
