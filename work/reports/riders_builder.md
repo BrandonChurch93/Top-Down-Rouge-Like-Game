@@ -3,6 +3,40 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AA: THE THREE STORED RIDES ANEW ON T47'S UNION (Dec 5, 2026, 7:18 AM MT)
+
+The lead's mail of 7:03 AM MT: the three rides of replays/ recorded anew on the union's rules as ONE child of
+trial/t47 967c59379856ebc2b65d4579ca44dd50a3b15830 (tree dde6ec03, read back by me). This commit holds replays/
+(the three files and README.md, as the recorder wrote them) and this entry. src/data/MANIFEST.json does not move:
+the recorder reads the data set d9acfedf692fdc7943ebdb3feb16e65465bc2bf49b893ec7f6247da15adc5c6a, the same as before.
+
+MEASURED, alone, 7:04:08 to 7:08:10 AM MT: `nice -n 10 node bots/run.mjs --record replays`: exit 0, "3 of 3 replays
+recorded into replays/", 237.2 s of wall time.
+MEASURED, alone, 7:08:17 to 7:17:37 AM MT: `nice -n 10 node tools/replay.mjs --twice --all-rates --json
+/tmp/t47/rp.json la1-1-none-seed-0.json la1-1-none-seed-3.json la1-1-all-seed-0.json`: exit 0, 15 of 15 proofs
+pass (each ride: its checkpoints, twice, and 30, 60, 120 pictures a second), "replay: PASS  3 of 3 replays equal at
+every checkpoint and at the end, and at 30, 60, 120 pictures a second".
+
+Every ride ENDS as it did (clear, death, clear); every tick and end hash moved, which is the round (the rules
+move, the data set does not). MEASURED from the files, before (T46's union 7df387d3) and now:
+
+| ride | end | tick before | tick now | steps now | checkpoints now | kills before | kills now | end hash now |
+|---|---|---|---|---|---|---|---|---|
+| la1-1-none-seed-0 | clear | 41466 | 41088 | 41837 | 119 | 3313 | 3578 | 4073096d86cb3946 |
+| la1-1-none-seed-3 | death | 13578 | 13012 | 13375 | 45 | 1159 | 1049 | 240a9393c92ddd9b |
+| la1-1-all-seed-0 | clear | 38165 | 38089 | 39019 | 129 | 5795 | 5800 | 7fac0c095cc39782 |
+
+Earlier this morning, on main 5c604899 (tree d93120f2), MEASURED alone 6:30:20 to 7:02:08 AM MT: `node bots/run.mjs
+--level LA1.1 --seeds 20 --check`: exit 0, 1,904.6 s, "bots: PASS  60 of 60 rides reached an end without error; the
+table equals bots/out/LA1.1.md, commits apart": the Camp Looter's hold() moved no ride of level 1.
+
+NOT DONE at this commit: the table of the 60 on the union (the next child); the 320 level rides on any tree: the
+320's half of --check on RIDERS-Z 54fe22df was STOPPED by the lead's word at 6:30:02 AM MT after 110 minutes with
+no share ended, so its M10 line on the join is NOT MEASURED and its true length is UNKNOWN (more than 110 minutes).
+The whole npm test and the build were not run on this commit (it touches no src).
+STATED: two tests of mine read bots/out/LA1.1.md, as a text of the layout alone (tests/bots/check.test.ts,
+tests/bots/elites.test.ts); neither holds its figures or its data set. The gate's M5 alone holds them.
+
 ## RIDERS-Z: THE TABLE AT THE GATE MADE ANEW ON T46'S DATA SET (Dec 5, 2026, 4:09 AM MT)
 
 The table ruling (row O1370) and the lead's word of 3:39 AM MT: bots/out/LA1.1.md made anew on the data set d9acfedf
