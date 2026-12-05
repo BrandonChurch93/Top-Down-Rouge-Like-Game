@@ -34,12 +34,16 @@
 // wall. With half the drawn gap `halfGapL` (the frame's word, ringGates: a stand-in until its painter names
 // the width) a part of its body is outside the gap where that is more than halfGapL less its body.
 // And at a lock with a gate left shut: does A SPOT EXIST, a spot of the test's own grid over the slide's reach
-// with no pocket and both gates open.
+// with no pocket and both gates open. And at each such lock (the lead's ask of Dec 4, 2026, 8:22 PM MT): ONE
+// GATE IS OPEN (both shut is a fault), and THE KNIGHT'S OWN BODY COMES TO AN OPEN GATE'S PLACE from where he
+// stands (a fault where it comes to none), by the test's own search; the whole hunt names each such lock where
+// the ring lies whole inside the map's walls.
 //
 // WHAT IS HELD (l.11: "0 wanted wherever a spot exists"):
 // - every ride is through within THE BOUND and lies over no prop and through no wall on any tick;
 // - to a gate that is open, no part of the Runner is outside the gap as it passes the wall;
-// - at a lock where a spot exists, no part of the Runner is outside the gap as it passes the wall.
+// - at a lock where a spot exists, no part of the Runner is outside the gap as it passes the wall;
+// - at a lock with a gate left shut one gate is open, and the knight's own body comes to an open gate's place.
 // Where the lock left a gate shut and the grid finds no spot either (rule 4's way stands, l.10), the rides
 // are counted and printed.
 // A START IN A ROOM: THE TEST'S HAND may put the Runner into a room of the ring no way leads out of (a long
@@ -56,11 +60,11 @@ import { describe, expect, it } from 'vitest';
 import { TAU } from '../../../src/core/math';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { LevelId, State, Vec } from '../../../src/sim/index';
-import { PROP_CLASSES, solidCapsule, solidCircle, solidGap } from '../../../src/sim/contract/index';
+import { solidCapsule, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { Bounds, Solid, SolidShape } from '../../../src/sim/contract/index';
 import { levels, proseNumber } from '../../../src/data/index';
 import { longSize } from '../../../src/sim/field/solids';
-import { mapShape, wallsOf } from '../../../src/sim/field/maps';
+import { WALLED_COURTYARD, mapShape, wallsOf } from '../../../src/sim/field/maps';
 import { ringGates, ringSpot } from '../../../src/sim/boss/index';
 import type { RingGround } from '../../../src/sim/boss/index';
 import { footingOf, freeSpot, noRound } from '../../../src/sim/boss/role';
@@ -108,6 +112,13 @@ const FOUND: readonly (readonly [string, number, number])[] = [
   ['LA4.2', -16, 46],
   ['LA4.2', 0, 22],
 ];
+/**
+ * A PLACE THE RIDERS' BUILDER FOUND (its mails of Dec 4, 2026, 8:03 PM and 8:29 PM MT; seed 88, every level of
+ * the Walled Courtyard): the knight by the map's wall, the ring over that wall at the reach of his body, and
+ * the yard's own pillar on the bottom gate's place. The lattice does not hold it: every level of that map
+ * rides it by name, from every start of the whole hunt, and says what it finds there.
+ */
+const TOLD: readonly (readonly [number, number])[] = [[17.263, -0.763]];
 /** No measures of the game: the rounding two bodies that touch may differ by, and what counts as no slide. */
 const TOUCH = 1e-9;
 const EDGE = 1e-6;
@@ -142,8 +153,13 @@ function wallGap(b: Bounds | null, r: number, at: Vec): number {
   );
 }
 
+/**
+ * A solid the lock stands the ring clear of and a body rides round: every one that is not the map's own wall
+ * or gate (src/sim/boss/index.ts, ringSpot's own word; the map's walls are read from its bounds here). The
+ * yard's pillars are among them.
+ */
 function isProp(s: Solid): boolean {
-  return (PROP_CLASSES as readonly string[]).includes(s.class);
+  return s.class !== 'wall' && s.class !== 'gate';
 }
 
 /** Is this a place a body of radius `r` can stand on: clear of every prop and inside the map's walls. */
@@ -163,15 +179,21 @@ function ends(shape: SolidShape): { x: number; y: number; r: number }[] {
 
 /** The props that make a pocket at the wall of a ring round `c` (addendum 007, rule 2's two cases), counted by the test. */
 function pocketsAt(props: readonly Solid[], c: Vec): number {
-  let count = 0;
-  for (const s of props) {
-    if (solidGap(s.shape, c.x, c.y) >= R - EDGE) continue;
+  return pocketProps(props, c).length;
+}
+
+/** Those props themselves. */
+function pocketProps(props: readonly Solid[], c: Vec): Solid[] {
+  return props.filter((s) => {
+    if (solidGap(s.shape, c.x, c.y) >= R - EDGE) return false;
     let reach = 0;
     for (const e of ends(s.shape)) reach = Math.max(reach, far(e, c) + e.r);
-    if (reach > R - CLEAR + EDGE) count += 1;
-  }
-  return count;
+    return reach > R - CLEAR + EDGE;
+  });
 }
+
+/** A solid, named: its class, its number on the field and its middle. */
+const propName = (s: Solid): string => `a ${s.class} solid (id ${s.id}) with its middle at (${f3(s.shape.x)}, ${f3(s.shape.y)})`;
 
 /** THE BOUND in ticks: the ring's whole wall once at Run (runner-gate-prop.test.ts). */
 const bound = (f: F) => f.ctx.ticks((TAU * R) / f.kit.runLs);
@@ -255,6 +277,13 @@ interface Tally {
   roomLocks: number;
   spotLocks: number;
   pocketLocks: number;
+  /** Of the locks with a gate left shut: those where the ring lies whole inside the map's walls at the outer edge of its band (every one on a map with no wall), and those where the knight's own body comes to an open gate's place from where he stands at the lock. */
+  insideLocks: number;
+  knightOut: number;
+  /** The locks with a gate left shut and the ring whole inside the map's walls, each named. */
+  named: string[];
+  /** The last lock hunted, said so if a gate was left shut at it; null if none was. */
+  last: string | null;
   rides: number;
   openRides: number;
   shutRides: number;
@@ -273,10 +302,11 @@ interface Tally {
   faults: string[];
 }
 
-const tally = (): Tally => ({ locks: 0, slid: 0, shutLocks: 0, bothLocks: 0, roomLocks: 0, spotLocks: 0, pocketLocks: 0, rides: 0, openRides: 0, shutRides: 0, outsideOpen: 0, outsideShut: 0, outsideSpot: 0, roomStarts: 0, farthestRoom: 0, stands: 0, over: 0, farthestOpen: 0, farthestShut: 0, longest: 0, faults: [] });
+const tally = (): Tally => ({ locks: 0, slid: 0, shutLocks: 0, bothLocks: 0, roomLocks: 0, spotLocks: 0, pocketLocks: 0, insideLocks: 0, knightOut: 0, named: [], last: null, rides: 0, openRides: 0, shutRides: 0, outsideOpen: 0, outsideShut: 0, outsideSpot: 0, roomStarts: 0, farthestRoom: 0, stands: 0, over: 0, farthestOpen: 0, farthestShut: 0, longest: 0, faults: [] });
 
 function lineOf(what: string, name: string, t: Tally, halfGapL: number): string {
   return `RUNNER GAP HUNT ${what}, ${name}: ${t.locks} locks, the ring slides at ${t.slid}; a gate is left shut at ${t.shutLocks} (both gates at ${t.bothLocks} of them; at ${t.roomLocks} of them by a room no way leads into; the test's grid finds a free spot in reach at ${t.spotLocks} of them), a pocket is left at ${t.pocketLocks}`
+    + `; of the ${t.shutLocks} with a gate shut the ring lies whole inside the map's walls at ${t.insideLocks}, and the knight's own body comes to an open gate's place from where he stands at ${t.knightOut} (all wanted)`
     + `; ${t.rides} rides for a gate, ${t.openRides} to an open gate and ${t.shutRides} to a shut one; not through within the bound: ${t.stands}; over a prop or through a wall on a tick: ${t.over}`
     + `; with half the drawn gap ${f3(halfGapL)} L, a part of the Runner is outside the gap as it passes the wall in ${t.outsideOpen} of the ${t.openRides} rides to an open gate (0 wanted), ${f3(t.farthestOpen)} L from the gate's own place at the most`
     + `, and in ${t.outsideShut} of the ${t.shutRides} to a shut one, ${f3(t.farthestShut)} L at the most, ${t.outsideSpot} of them where a spot exists (0 wanted)`
@@ -286,9 +316,10 @@ function lineOf(what: string, name: string, t: Tally, halfGapL: number): string 
 /**
  * Can a body that stands on `from` come to `to`, by search (the test's own way, not the role's): a grid of the
  * ring's ground, its free places joined to `from`'s by free neighbours; true where one of them lies within a
- * step of `to`. A way narrower than the grid is not found by it.
+ * step of `to`. A way narrower than the grid is not found by it. `spread` takes the grid's places a step or
+ * more farther round `from` as its own too (a body that stands at the very reach of the ring's wall).
  */
-function comesTo(props: readonly Solid[], bounds: Bounds | null, ring: Vec, bodyR: number, from: Vec, to: Vec): boolean {
+function comesTo(props: readonly Solid[], bounds: Bounds | null, ring: Vec, bodyR: number, from: Vec, to: Vec, spread = 0): boolean {
   const step = bodyR / 8;
   const side = Math.ceil((R + R) / step) + 1;
   const place = (i: number, k: number): Vec => ({ x: ring.x - R + i * step, y: ring.y - R + k * step });
@@ -305,10 +336,12 @@ function comesTo(props: readonly Solid[], bounds: Bounds | null, ring: Vec, body
   const queue: number[] = [];
   const i0 = Math.floor((from.x - (ring.x - R)) / step);
   const k0 = Math.floor((from.y - (ring.y - R)) / step);
-  for (const [i, k] of [[i0, k0], [i0 + 1, k0], [i0, k0 + 1], [i0 + 1, k0 + 1]] as [number, number][]) {
-    if (isFree(i, k)) {
-      state[i * side + k] = 2;
-      queue.push(i * side + k);
+  for (let i = i0 - spread; i <= i0 + 1 + spread; i += 1) {
+    for (let k = k0 - spread; k <= k0 + 1 + spread; k += 1) {
+      if (isFree(i, k)) {
+        state[i * side + k] = 2;
+        queue.push(i * side + k);
+      }
     }
   }
   while (queue.length > 0) {
@@ -404,6 +437,32 @@ function hunt(t: Tally, strong: boolean, land: number, knight: Vec, spot: Vec, s
   if (open.every((o) => !o)) t.bothLocks += 1;
   if (shutIn.some((o) => o)) t.roomLocks += 1;
   if (found !== null) t.spotLocks += 1;
+  if (open.some((o) => !o)) {
+    // A GATE LEFT SHUT (the lead's ask of Dec 4, 2026, 8:22 PM MT): is one gate open, and does the knight's own
+    // body come to its place from where he stands at the lock, by the test's own search; and the lock named
+    // where the ring lies whole inside the map's walls.
+    const inside = bounds === null || wallGap(bounds, R + BAND, spot) >= -EDGE;
+    if (inside) t.insideLocks += 1;
+    const reached = GATES.filter((gate, k) => open[k]! && comesTo(props, bounds, spot, RIDER_R, knight, gatePlace(spot, gate, RIDER_R), 1));
+    if (reached.length > 0) t.knightOut += 1;
+    if (open.every((o) => !o)) t.faults.push(`${where}: both gates are left shut, no gate is open`);
+    else if (reached.length === 0) t.faults.push(`${where}: a gate is left shut and the knight's own body comes to no open gate's place from where he stands`);
+    {
+      const gatesSaid = GATES.map((gate, k) => {
+        if (open[k]) return `the ${nameOf(gate)} gate open${reached.includes(gate) ? ' and the knight\'s body comes to its place' : ''}`;
+        const place = gatePlace(spot, gate, bodyR);
+        const on = props.filter((s) => solidGap(s.shape, place.x, place.y, bodyR) < -TOUCH).map(propName);
+        if (wallGap(bounds, bodyR, place) < -TOUCH) on.push('the map\'s wall');
+        return `the ${nameOf(gate)} gate shut${shutIn[k] ? ' by a room no way leads into' : ''}${on.length > 0 ? `, on its place ${on.join(' and ')}` : ''}`;
+      });
+      const pockets = pocketProps(props, spot).map((s) => `${propName(s)}, its edge ${f3(solidGap(s.shape, knight.x, knight.y) - RIDER_R)} L from the knight's`);
+      const line = `${where}, slid ${f3(far(spot, knight))} L, the knight's edge ${f3(R - far(spot, knight) - RIDER_R)} L inside the ring's wall: ${gatesSaid.join('; ')}; ${pockets.length === 0 ? 'no pocket' : `a pocket by ${pockets.join(' and by ')}`}`;
+      if (inside) t.named.push(line);
+      t.last = line;
+    }
+  } else {
+    t.last = null;
+  }
   let outsideHere = 0;
   for (const ride of rode) {
     const outside = ride.off > room + EDGE;
@@ -613,12 +672,21 @@ describe('THE HUNT WITH THE DRAWN GAP (BUILD-57, point 1 (d)): the ring where th
         }
         // THE PLACES THE WHOLE HUNT FOUND: the whole hunt's lattice holds them; the share rides them by name, from every start of the whole hunt.
         if (!ALL) for (const [level, x, y] of FOUND) if (level === id) at(x, y, true);
+        if (mapShape(state) === WALLED_COURTYARD) {
+          for (const [x, y] of TOLD) {
+            t.last = null;
+            at(x, y, true);
+            console.log(`RUNNER GAP HUNT AT THE PLACE THE RIDERS' BUILDER FOUND: ${t.last ?? `${id}, the knight at (${x}, ${y}): no lock with a gate left shut`}`);
+          }
+        }
       }
     }
     const faults: string[] = [];
     let rides = 0;
     for (const [shape, t] of byShape) {
       console.log(lineOf('ON THE LEVELS\' OWN FIELDS (a lattice of places, seed 1 a level)', shape, t, halfGapL));
+      // The locks with a gate shut and the ring whole inside the map's walls, named for the pin of the lock (the whole hunt says each).
+      if (ALL) for (const line of t.named) console.log(`RUNNER GAP HUNT A GATE SHUT INSIDE THE WALLS, ${shape}: ${line}`);
       faults.push(...t.faults);
       rides += t.rides;
     }
