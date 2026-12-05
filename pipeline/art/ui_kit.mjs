@@ -220,6 +220,33 @@ export const AWAITED = {
   'icon.lesson.mouse': 'research/round7/compose/layouts/teach_captions/teach_ride_mouse_point_computer.json',
   'icon.lesson.mouse_hold': 'research/round7/compose/layouts/teach_captions/teach_ride_mouse_hold_computer.json',
 };
+/** The plates whose icon the layouts' notes say has no seat, and the icons they say it of (READ on the carried layouts' notes). */
+const SEATED = ['button.iron', 'button.second2', 'button.gold', 'button.disabled'];
+const SEAT_ICONS = ['icon.crossed_swords', 'icon.castle'];
+/**
+ * THE WORDS THE PAINTER LAYS A SEAT BY (KIT 38; the lead's word of Dec 5, 2026, 8:58 AM MT: the seat is laid by the
+ * painter, no layout moves, "every number of the seat ... as WORDS of the row button.seat, so that he reads them
+ * by name and types none"). A bind's `seat` (assets-src/ui-kit/binds.json, with its `seat_why`): each length a
+ * share of the plate's drawn height, `icon` a share of the seat's own width, `rule_fill` a paint as the layouts
+ * write one. The script adds `on`, the plates a seat stands on (SEATED), and holds the words to their kinds and
+ * to their order along the plate: the seat inside the plate from its tip, the rule after the seat.
+ */
+export const SEAT_SHARES = ['across', 'in', 'icon', 'rule_in', 'rule_tall', 'rule_thick', 'gap'];
+export const SEAT_PAINT = 'rule_fill';
+export const SEAT_ON = 'on';
+export function seatOf(name, seat) {
+  const fault = (why) => new Error(`${BINDS}: ${name}: its seat ${why}`);
+  if (seat === null || typeof seat !== 'object' || Array.isArray(seat)) throw fault('is no row of words');
+  const known = [...SEAT_SHARES, SEAT_PAINT];
+  for (const word of Object.keys(seat)) if (!known.includes(word)) throw fault(`says ${word}, no word of a seat (${known.join(', ')})`);
+  for (const word of SEAT_SHARES) if (!(typeof seat[word] === 'number' && seat[word] > 0 && Number.isFinite(seat[word]))) throw fault(`gives no ${word} that is a share over nothing`);
+  if (!(typeof seat[SEAT_PAINT] === 'string' && seat[SEAT_PAINT].length > 0)) throw fault(`gives no ${SEAT_PAINT}`);
+  // Along the plate from its left tip: the seat whole inside the plate, the rule clear of the seat; the icon inside the seat; the rule no taller than the plate.
+  if (!(seat.in - seat.across / 2 > 0)) throw fault('reaches left of the plate\'s tip');
+  if (!(seat.rule_in - seat.rule_thick / 2 > seat.in + seat.across / 2)) throw fault('has its rule on the seat, not after it');
+  if (!(seat.icon < 1 && seat.across < 1 && seat.rule_tall < 1)) throw fault('is larger than what holds it (the icon in the seat; the seat and the rule in the plate\'s height)');
+  return { [SEAT_ON]: [...SEATED], ...seat };
+}
 /**
  * Names offered ahead of the layouts that will name them, where the planning record holds no row of the name
  * and no layout of it (KIT 24; the lead's rulings of Dec 4, 2026, 7:47 and 7:57 AM MT, on the looks he saw): a
@@ -235,7 +262,9 @@ export const AWAITED = {
  * the picture's field as nine slices, where the layouts draw a tile by code (the chest's and the lessons', and
  * the low, the wide and the tall tile of the menus); `well.art.field.chosen` and `well.art.field.locked`: its two states, each the
  * kit's own tile of that state cut and drawn as the field is, where the layouts draw a gold line by code or lay
- * the padlock on a tile whose rim is drawn by code. A stand-in is known by how its note begins.
+ * the padlock on a tile whose rim is drawn by code. `button.seat` (KIT 36): the round seat of a button's icon at
+ * the plate's left end, where the layouts set icon and word as one centred group; the rule after it is the
+ * layout's, drawn by code as its other gold lines. A stand-in is known by how its note begins.
  */
 export const OFFERED = {
   'chest.front.closed': ['STAND-IN: standin_chest_front_closed'],
@@ -245,6 +274,10 @@ export const OFFERED = {
   'well.art.field': ['STAND-IN: well.art.', ...['low', 'wide', 'tall'].map((shape) => `STAND-IN: the rim and the ground of a ${shape} tile are drawn by code in the colours of well.art`)],
   'well.art.field.chosen': ['STAND-IN: a gold line drawn by code over the iron rim, with the tool\'s glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code'],
   'well.art.field.locked': ['STAND-IN for `well.art.locked` on a tile whose rim is drawn by code'],
+  // KIT 36 (the lead's word of Dec 5, 2026, 8:26 AM MT: "the seat a kit picture, the rule drawn by the layout as
+  // its other gold lines are"): the round seat of a button's icon, where the layouts set the icon and the word as
+  // one centred group and say so.
+  'button.seat': SEATED.flatMap((plate) => SEAT_ICONS.map((icon) => `STAND-IN on \`${plate}\`: the icon \`${icon}\` has no seat at the plate's left end with a rule after it`)),
 };
 /**
  * THE KIT'S OWN CAPS OVER THE RECORD'S (the lead's yes of Dec 5, 2026, 5:12 AM MT: "THE PILLS: YES, equal caps
@@ -434,8 +467,24 @@ export const RIM_FILES = [
 ];
 /** Every picture a row of the register holds: its own, the shape of its well, and the two of its rim. */
 export const picturesOf = (row) => [row.file, row.well_mask, ...RIM_FILES.map(([word]) => row[word])];
+/**
+ * Whether the shape of today (`well_mask`, the track's own size) ships BESIDE a rim. True while the painter's side
+ * reads `well_mask` (src/ui/kit-register.ts, `addressesOf`, `wellShape`): a bar is drawn as it was. False once the
+ * painter's swap is on main: a row with a rim then says no `well_mask` and its file is not shipped (the lead's
+ * ruling of Dec 5, 2026, 7:48 AM MT, "then file and todays well_mask of the six leave in one child", and its
+ * condition of 8:07 AM MT: the swap and the dropping ride one round). A row without a rim keeps its `well_mask`.
+ */
+export const MASK_BESIDE_RIM = false;
 /** A row without the words of its rim: what it is in a build given other pictures than the kit ships, which holds no rims. */
 export const withoutRim = (row) => Object.fromEntries(Object.entries(row).filter(([word]) => word !== 'under' && !RIM_FILES.some(([w]) => w === word)));
+/** Whether a row of the register has a rim: both of its pictures and `under`. */
+export const rimmed = (row) => typeof row.under === 'number' && RIM_FILES.every(([word]) => typeof row[word] === 'string');
+/**
+ * The row a build WITHOUT rims gives (no trim, or none painted again: a rim is made of the track as shipped), as the
+ * shipped row `row` must hold it but for its rim's words: the same, and without the shape of today where the shipped
+ * row has a rim and that shape ships no more beside it (MASK_BESIDE_RIM).
+ */
+export const asRimmed = (before, row, beside = MASK_BESIDE_RIM) => (rimmed(row) && !beside ? Object.fromEntries(Object.entries(before).filter(([word]) => word !== 'well_mask')) : before);
 /**
  * The bands of the frames (KIT 13; the lead's order of Dec 3, 2026, 3:35 PM MT, and its ruling of 3:44 PM MT, on
  * the third screens agent's question: "THE BAND IS AS DRAWN ... band_pt is a list of four numbers in pt in the
@@ -496,6 +545,15 @@ export const TRIM = 'trim/trim.json';
  * health mark, pipeline/art/ui_kit.field.py) does not move.
  */
 export const REDRAWN = 'redrawn/redrawn.json';
+/**
+ * The word of a bind that stands in the place of a picture of the record (binds.json; KIT 36, the square tick
+ * badge: the lead's ruling of Dec 5, 2026, 8:26 AM MT, "YES, cut it and lay it"). The layouts ask `badge` in its
+ * state `iron` in a square box and nowhere else (MEASURED, tests/world/kit/ui_kit.badge.test.ts), so the square
+ * plate stands as that state's row and no layout is touched.
+ */
+export const IN_PLACE = 'in_place_of_the_record';
+/** What the bound row keeps of the record's row it stands in the place of. */
+const RECORD_ROW_KEEPS = ['kind', 'status', 'caps', 'size', 'source', 'original', 'sha256'];
 /** What a redrawn row says of itself, after its numbers. */
 const REDRAWN_SAYS = 'painted again from a kept take at the largest size a judged window draws it at, the same design, its cut lines where the record\'s lay; the record\'s file is untouched under original/; this file is a working picture, generated by a machine, NOT APPROVED';
 /** The status of a redrawn row: a working picture Brandon has not seen (a picture bound from a take says the same word). */
@@ -532,7 +590,7 @@ export function overSide(files, side = SIDE_MOST) {
  * cut of 145 px holds that draw with no enlarging. Easy to undo: one line of this table and `--take`.
  */
 export const LARGER_CUT = { 'plate.level': 'plate.level.h145' };
-const CARRIED = [WINDOW_KEY, 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
+const CARRIED = [WINDOW_KEY, 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row', 'seat'];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 // `stretch` (release 6 of the record, research/round7/compose/SCHEMA.md l.634: one picture resampled whole to its
 // box, once, never cut, mirrored or tiled; one row holds it, bar.boss.dread.floor): PICK (KIT 23): the register's
@@ -914,13 +972,21 @@ export function take(root = ROOT, rev = 'origin/main') {
   const dir0 = join(root, SRC);
   const binds = bindsAll.rows ?? {};
   for (const [bound, b] of Object.entries(binds)) {
-    if (!asks.has(bound)) throw new Error(`${BINDS}: ${bound} is a name no screen of the order asks`);
+    // A bind stands for a name the screens ask. Or, where it says so (IN_PLACE), in the place of a row of the
+    // record that the screens ask as a state of a part (`badge.iron`, KIT 36): the record's row and its file
+    // stay in the kit, untouched under original/, and the bound row says what the record's row held (`record_row`).
+    const inPlace = b[IN_PLACE] === true;
+    if (inPlace ? !want.has(bound) || asks.has(bound) || !rows[bound]?.original : !asks.has(bound)) throw new Error(inPlace ? `${BINDS}: ${bound} says ${IN_PLACE}, and is no picture of the record that the screens ask as a state of a part` : `${BINDS}: ${bound} is a name no screen of the order asks`);
+    if (!inPlace && rows[bound]?.original !== undefined) throw new Error(`${BINDS}: ${bound} is a picture of the record (${rows[bound].original}); a bind that stands in its place says ${IN_PLACE}`);
     // A bind is a piece where it says no kind; a plate or a frame carries what the painter lays it by (BOUND_KINDS).
     const boundKind = b.kind ?? 'piece';
     if (!Object.hasOwn(BOUND_KINDS, boundKind)) throw new Error(`${BINDS}: ${bound} is of the kind ${JSON.stringify(b.kind)}, none a bind gives`);
     const row = { kind: boundKind, status: b.status, bound: b.why };
+    if (inPlace) row.record_row = Object.fromEntries(RECORD_ROW_KEEPS.filter((k) => rows[bound][k] !== undefined).map((k) => [k, rows[bound][k]]));
     for (const key of BOUND_KINDS[boundKind]) { if (b[key] === undefined) throw new Error(`${BINDS}: ${bound} is a ${boundKind} with no ${key}`); row[key] = b[key]; }
     if (boundKind === 'frame' && b.middle !== undefined) row.middle = b.middle;
+    // The words the painter lays a seat by (`seatOf`): its numbers as the bind writes them, the plates as the script names them.
+    if (b.seat !== undefined) row.seat = seatOf(bound, b.seat);
     // The word of its window (WINDOW_KEY): one family of the window rule; the row is fetched and decoded in that family alone.
     if (b[WINDOW_KEY] !== undefined) {
       if (!familiesOf(root).includes(b[WINDOW_KEY])) throw new Error(`${BINDS}: ${bound} says the window ${JSON.stringify(b[WINDOW_KEY])}, no family of the window rule (${familiesOf(root).join(', ')})`);
@@ -1356,6 +1422,8 @@ export function build(root = ROOT, given = {}) {
       const rim = rimOf(name, pic.file, mask.file);
       if (rim) for (const [word] of RIM_FILES) out[word] = rim[word];
       if (rim) out.under = rim.under;
+      // Once the painter's side has swapped (MASK_BESIDE_RIM), the shape of today leaves a row that has a rim.
+      if (rim && !(given.maskBeside ?? MASK_BESIDE_RIM)) { delete out.well_mask; files.delete(mask.file); wellFiles.delete(mask.file); }
     }
     // A row whose picture is made smaller (TRIM) gives every px of its picture in the made file's px, and says
     // what it was. (The numbers in pt, `slice_pt` and `band_pt`, are of the drawing and do not move.)

@@ -109,23 +109,35 @@
     },
     "badge.iron": {
       "kind": "plate",
-      "size": [
-        583,
-        72
-      ],
+      "status": "not approved",
+      "bound": "KIT 36. The square tick badge, empty: a WORKING PICTURE, NOT APPROVED (the lead's words of Dec 5, 2026, 8:26 AM MT: \"todays tick stands on the long badge squeezed into a square with its two studs behind the tick, a plain fault; take 1 of the square badge is clean and of the kits make (dark iron, a gold edge), its edge thinner and flatter than the long badges ... YES, cut it and lay it, with the child on the landed main: it cures a fault a player sees today. It stays a working picture, NOT APPROVED ... a regular eight-sided plate is the ready answer if his eye asks for it (one take, not now)\"). The carried layouts lay `badge` in its state `iron` in a square box with `icon.tick` over it and nowhere else (246 nodes of abandon_confirm, buy_confirm, loadout, outfitter and stable, each with the note `STAND-IN: `badge` (iron face) drawn square with `icon.tick` stands in for a tick badge; the kit has none. OWED by the kit: a square tick badge without rivets`); the record's badge.iron is a long plate of 583 x 72 px whose caps alone are wider than a square box, so it had no run there and its two studs stood behind the tick. MY PICK (Q8, said to the lead with the rev): the square plate stands IN THE PLACE of the record's row of that state, so that it is laid at once and no layout is touched; the record's row and its file stay in the kit, untouched (`record_row`, original/redraw/badge.iron.png), and the state `gold`, drawn long, is as it was. Easy to undo: this row of binds.json and `--take`. Take 1 (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, written before the call) is an iron face in a bevelled gold rim, its four corners cut at a slant, with no rivet and nothing on its face. The piece is made from the take by pieces/make.py: ITS ALPHA IS LIFTED BY THE SCRIPT (every pixel as near whole as the tool leaves an inside is made whole) and it is cut to its drawn box, 1151 x 1061 px, reduced nowhere there. A PLATE: its caps are read on the piece by pieces/make.py (`plate_caps`: the columns at each end before the rim's inner edge lies flat, 215 and 215 px: the slanted corners and the upright rim), its run the flat face between a straight rim and a straight rim. The take is a little wider than tall, so in a square box the run alone is laid narrower than it is cut (631 px where it is cut 721 px wide, 0.875 of its width): a flat face and two straight lines, nothing with a shape. The faults I see: it is not a regular eight-sided plate (its slanted corners are shorter than its sides), and its rim is thinner and flatter than the long badge's.",
+      "record_row": {
+        "kind": "plate",
+        "status": "not judged",
+        "caps": [
+          50,
+          50
+        ],
+        "size": [
+          583,
+          72
+        ],
+        "source": "references/kit/parts/redraw/badge.iron.png",
+        "original": "original/redraw/badge.iron.png",
+        "sha256": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a"
+      },
       "caps": [
-        50,
-        50
+        215,
+        215
       ],
-      "run": 483,
-      "status": "not judged",
-      "clear_from": [
-        32,
-        31
+      "original": "pieces/badge.iron.png",
+      "take": "original/takes/badge_tick_t1.png",
+      "take_sha256": "d03b5ec42270abca44dd03a64f247c2e74ed4bcc7a14287edc8032c801fba498",
+      "size": [
+        1151,
+        1061
       ],
-      "source": "references/kit/parts/redraw/badge.iron.png",
-      "original": "original/redraw/badge.iron.png",
-      "sha256": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a"
+      "sha256": "f2fd546ef0727b1b446512405639e02aa2a2eb7a47ded69f813bacf48797c0c7"
     },
     "banner.danger": {
       "kind": "plate",
@@ -3324,6 +3336,35 @@
         543
       ],
       "sha256": "c6fe9cb50f76f97c0f456b05d0346c60a04e3ee358cd28317205f75a3d305f70"
+    },
+    "button.seat": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 36. The round seat of a button's icon: a WORKING PICTURE, NOT APPROVED, OFFERED ahead of the layouts (the lead's words of Dec 5, 2026, 8:26 AM MT: \"the seat is UI5-1s seat; the rule of the take is a spindle, thicker and taller than UI5-1s hair line ... YES your pick: the seat a kit picture, the rule drawn by the layout as its other gold lines are, hair-thin as UI5-1 has it; no second take\"). The approved Main Menu (UI5-1) seats each button's icon in a round socket at the plate's left end with a thin gold rule after it; the carried layouts of abandon_confirm, main_menu, resume_panel and save_notices set the icon and the word as one centred group and say so (`STAND-IN on `button.iron`: the icon ... has no seat at the plate's left end with a rule after it, as painted`), and the kit held no seat. Take 1 (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, written before the call) holds the seat and, right of a clear gap, a rule; the rule is NOT taken. The piece is made from the take by pieces/make.py: the take's first figure from the left (all that lies left of its widest clear gap), ITS ALPHA LIFTED BY THE SCRIPT, cut to its drawn box, reduced once to the height the trim's plan gives it (pipeline/art/ui_kit.trim.mjs `recut`: until a layout lays it, the height of the tallest box that holds its stand-in, a button's whole box; from then on its own widest draw). It is a round socket: a dark grey-brown disc in a ring of pale steel with a dark line outside it, empty; the layout lays the icon over it. No layout names it yet: its row says who waits for it (`awaited_by`).",
+      "seat": {
+        "on": [
+          "button.iron",
+          "button.second2",
+          "button.gold",
+          "button.disabled"
+        ],
+        "across": 0.47,
+        "in": 0.65,
+        "icon": 0.58,
+        "rule_in": 1.08,
+        "rule_tall": 0.59,
+        "rule_thick": 0.024,
+        "rule_fill": "linear-gradient(#0000,#b58a2e,#0000)",
+        "gap": 0.17
+      },
+      "original": "pieces/button.seat.png",
+      "take": "original/takes/icon_seat_t1.png",
+      "take_sha256": "38b5b5ba005212bb5f34f23be323e0d4c950da10f5171157596075dfba7adc02",
+      "size": [
+        241,
+        236
+      ],
+      "sha256": "5c94d3e4fa06e9afa8177aeeca5f0e39ad5a1e7a37baa08c9f61cdfb69f17dc3"
     },
     "icon.arrow": {
       "kind": "glyph",
