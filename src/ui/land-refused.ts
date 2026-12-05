@@ -18,7 +18,8 @@
 // 2. A BUTTON FOR THE WAY BACK: a finger has no back input on this view, so the panel's second button says
 //    BACK (the words' table's own `menu.common.back`) and is the back input.
 // 4. THE THIRD BUTTON of the form is not laid (the view has two actions); the panel is shorter by its row and
-//    stays about its own middle, where the form's panel stands: its crest, head and rule are not moved in it.
+//    stays about its own middle, where the form's panel stands: its crest, head and rule are not moved in it
+//    (the rule is made as wide as the head's words, about its own middle: `ruleUnderHead`).
 // 3. THE HEAD'S WIDTH: `LAND NOT LOADED` on one line at the form's size is wider than the form's head box in
 //    every window (measured: tests/ui/land-refused.test.ts; the box was cut for `SAVE NOT LOADED`). The head
 //    keeps its size and its one line and takes the width it lacks into the panel's padding, about its own
@@ -116,6 +117,31 @@ function headOnOneLine(head: LayoutElement, panel: LayoutElement, form: LayoutFi
 }
 
 /**
+ * The rule under the head (the lead's ruling of Dec 4, 2026, 6:56 PM MT, (1): "the rule under the head at least
+ * as wide as the head's words where the kit's piece stretches"). The form's rule is two lines, each a box with
+ * a fill, and between them a diamond, a cut of the kit: the lines stretch and the diamond does not. Where the
+ * rule is narrower than the head's words it takes what lacks, up to the next unit, half on each side, about
+ * its own middle and never past the head's box: each line is longer by that half, from the rule's end to as
+ * far from the diamond as the form lays it; the diamond stays as cut, in the middle. A form that lays no rule
+ * under its head (the sideways phone at one Text size) has none here. Where the table of widths has not come
+ * the rule stands as composed (the page lays the screen again when it has).
+ */
+function ruleUnderHead(rule: LayoutElement | undefined, head: LayoutElement, form: LayoutFile): void {
+  const wide = wordWidth(head, form);
+  if (rule === undefined || rule.box === undefined || rule.children === undefined || head.box === undefined || wide === null || wide <= rule.box[W]!) return;
+  const side = Math.min(Math.ceil(wide - rule.box[W]!) / HALF, Math.max(0, rule.box[X]! - head.box[X]!), Math.max(0, head.box[X]! + head.box[W]! - (rule.box[X]! + rule.box[W]!)));
+  const middle = rule.box[W]! / HALF;
+  for (const piece of rule.children) {
+    if (piece.box === undefined) continue;
+    const [x, y, w, h] = piece.box as [number, number, number, number];
+    // A line left of the middle keeps its start and is longer; one right of it starts later and is longer; the diamond is moved with the middle.
+    if (piece.fill === undefined) piece.box = [x + side, y, w, h];
+    else piece.box = x + w / HALF < middle ? [x, y, w + side, h] : [x + side, y, w + side, h];
+  }
+  rule.box = [rule.box[X]! - side, rule.box[Y]!, rule.box[W]! + side + side, rule.box[H]!];
+}
+
+/**
  * The view's elements, and nothing else is laid with them: the form's own floor, the panel with its head, the
  * notice and the two buttons. `form` is the carried file of `PLATE_FORM` for the window's family and Text
  * size; it is not changed.
@@ -131,6 +157,8 @@ export function plateElements(form: LayoutFile): LayoutElement[] {
   const head = panel.children!.find(worded)!;
   says(head, PLATE_WORDS.head);
   headOnOneLine(head, panel, form);
+  // What the form lays in its panel after the head, of pieces of its own: the rule.
+  ruleUnderHead(panel.children!.slice(panel.children!.indexOf(head) + 1).find((el) => el.children !== undefined), head, form);
   again.text_key = PLATE_WORDS.again;
   again.control = TRY_AGAIN;
   back.text_key = PLATE_WORDS.back;

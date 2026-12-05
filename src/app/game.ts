@@ -451,6 +451,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const shown = state !== null && !world.entering();
     scene.root.visible = shown;
     if (shown) scene.draw(state, alpha);
+    // The screen that stands is told to the keys' focus whichever device leads (the way back from the view of a land that did not load).
+    focus.sees(core.screen());
     const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), controlsNow());
     let on = id === null ? undefined : composed!.controls.find((c) => c.id === id && c.enabled);
     // The keys' and the pad's focus on a control its list does not show whole: the list is moved to it, once as
@@ -617,7 +619,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const bar = list !== null && e.pointerType === 'mouse' && onBar(list, p);
     const hit = bar ? null : controlAt(p);
     // Where along the control the press landed, none to all: a slider is set there ("tap its groove", GAME-PLAN-settings.md l.297).
-    if (hit !== null) { core.act(hit.id, hit.drawn.width > 0 ? (p.x - hit.drawn.x) / hit.drawn.width : undefined); e.preventDefault(); return; }
+    if (hit !== null) { focus.press(core.screen(), hit.id); core.act(hit.id, hit.drawn.width > 0 ? (p.x - hit.drawn.x) / hit.drawn.width : undefined); e.preventDefault(); return; }
     if (list !== null) {
       if (bar && list.thumb !== undefined && (p.y < list.thumb.y || p.y >= list.thumb.y + list.thumb.height)) scrollTo(list, barTo(list, p.y));
       drag = { pointer: e.pointerId, name: list.name, x: p.x, y: p.y, bar };
