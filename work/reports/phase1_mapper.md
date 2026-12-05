@@ -1,5 +1,27 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 113, HANDED IN: THE LANDING REV OF T44, on main f66c178e; T45's list and the lead's mails of 11:23 and 11:50 PM MT laid (Dec 5, 2026, 12:13 AM MT)
+
+- `src/data/MANIFEST.json`: NOT moved by a commit of mine. The landing moved it on main with three files more of `src/data/`; my merge of main brought the four (MEASURED by `git diff --name-only 6f217b65 ebc39d98 -- src/data`), and my branch holds main's but for `work/OWED.md` (MEASURED by `git diff --name-only origin/main HEAD`).
+- `agent/phase2-map` 114f0a5f23e07bfb00436bb651ad9bb633345bb7 (OWED rev 113, written Dec 5, 2026, 12:07 AM MT, pushed 12:12 AM MT) over the merge ebc39d98938d89640608bcf93f4e144045e25602 of main f66c178e into rev 112 6f217b65 (a merge, no rebase, no force; rev 112 stands under it unchanged). Main at the push: f66c178ee9f7fc7c641195aee51167059aedc21a (MEASURED by `git ls-remote origin main`).
+- `agent/parts`: the merge d475abc01541c30de28e833bf150374271e18783 of main f66c178e, and this block. On the merge, niced, alone on my machine, 11:52:49 to 11:53:50 PM MT, Dec 4 (MEASURED): `tsc --noEmit` exit 0; `tests/tools/parts.test.ts` 1 file, 17 passed, 0 failed; `npm run parts` exit 0, `parts/PARTS.json` not changed (`git status` clean).
+- NO WHOLE RUN, no build (the lead's word: no whole run for a rev of the list alone). Disk: 2.2 GB free (MEASURED by `df`, 12:02 AM MT, Dec 5); no new tree was made.
+- FETCHES: two whole, at 11:48 PM MT (main still aad6367d) and 11:51 PM MT, Dec 4 (main f66c178e); the second is read. 29 heads of other owners moved since 11:00 PM MT, eight of them new branches. 15 reports of other owners moved.
+- THE LANDING (MEASURED by `git rev-parse`): main f66c178e, parents aad6367d and 3934a37d, its tree the trial head's. It moves 426 files over aad6367d, four of them under `src/data/` (MEASURED by `git diff --name-only`). The whole test, the nine rides and the other steps are the contract's builder's, the riders' builder's, the lead's and the builders' (STATED by the lead's mail of 11:50 PM MT); none is mine.
+- COUNTS (MEASURED by the script that writes the file): rev 113 holds 722 open rows of 1,359 ids; rev 112 held 723 of 1,347. 13 closed (O1307, T44's own row; O217, O860, O863, O950, O1061, O1153, O1188, O1196, O1278, O1293, O1304, O1312 at the landing), 12 new (O1348 to O1359), 22 under another wait, 9 of them under nothing; 43 older rows changed.
+- BY WAIT (MEASURED, the same script): nothing 252, the lead 184, another owner 159, not owed 56, Brandon 53, CONTRACT 4 8, UNKNOWN 6, the data 4, CONTRACT 3 0.
+- LAID from the lead's mail of 11:50 PM MT (STATED by the lead; saved word for word in my scratch): the landing; T45's list, twenty shas of other owners and OWED 112, each MEASURED to be a commit I hold and on no main; what is awaited; the cut at 12:50 AM MT, Dec 5. New rows with their owners: O1351 (Q6, the Archon's slabs), O1352 (Q6 after Q2, the aura), O1353 (G2, the slider), O1354 (the data, then S1: the elite form's sound), O1355 (Q1, a level that loads its own bodies), O1356 (the lead, the whole page check in a landing's proofs), O1357 (G, the way to press land 4).
+- LAID from the lead's mail of 11:23 PM MT: rev 112 taken; O1337 measured by the lead on main and on the cut, G's for T45; O1348 and O1349 (Q2); O1350 (Q3B, the flash by the made way).
+- LAID from owners' mails (STATED by each): Q6 11:35 PM (O1313, O1351); S1 11:37 PM (O217, O362, O1354) and 11:57 PM (O694; SOUND 30 fde4f47d, not fetched); J2 11:50 PM (O1358, not owed) and 11:52 PM (O1359, two lines of the plan that differ); L2 11:59 PM (O376, O1332; LANDRULES rev 24 16548ad2, not fetched).
+- PICKS (plan line: the lead's order of the list, "A line you cannot place is UNKNOWN, never guessed", and its mail of 12:48 PM MT, "you build on your pick unless I say no"), all in `work/OWED.md`:
+  - The lead's rule G2, written of t43, is read as standing at T44's landing: twelve rows close for what their rev holds.
+  - O1293 closes on R116 alone; what else F names not done stands under F's own rows.
+  - The one change that takes the flash frames out is laid as the bodies' builder's sha (O1297, O1345).
+  - `agent/boss-2` fe1d565e, on no list I hold, is laid on the lead (O1220).
+  - O1359, the plan's two lines, is laid on the lead: no builder edits the plan.
+- TWO FAULTS OF MINE: my push after that of 11:18 PM MT was at 12:01 AM MT, 43 minutes later and not within 30; one sentence of section 1 on `src/data/` stood three times in rev 112 (MEASURED by a search of the file), laid again at each rev by my script, false in nothing: mended in this rev.
+- NOT DONE: of the 15 reports, every line not done that no row of this rev names (read, not laid: owed in rev 114); seven shas of T45's list on their own rows (named in O1323); Update 28 of `kit/PROGRESS.md` is not on main f66c178e at the fetch (MEASURED) and is not laid; SOUND 30 and LANDRULES rev 24 not fetched; nothing run on main; the lead's and the owners' measures not made again.
+
 ## OWED rev 112, PUSHED, not handed in by a mail of its own (a plain rev between two landings, my pick): the cut of T44 moved again, the lead's mail of 11:03 PM MT laid (Dec 4, 2026, 11:18 PM MT)
 
 - `src/data/MANIFEST.json`: NOT moved by a commit of mine. My branch holds main's (MEASURED by `git diff --name-only origin/main HEAD`: `work/OWED.md` alone).
