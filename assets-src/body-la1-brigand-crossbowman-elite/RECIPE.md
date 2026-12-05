@@ -4,7 +4,7 @@ Kept by bodies_builder (Q3). Every claim below is MEASURED on the files of this 
 
 Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI), named in each call. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
-STATE (Dec 5, 2026, 6:18 AM MT): ALL EIGHT CLIPS, 31 WORKING KEYS, NOT APPROVED: every clip his own but the recovery (the regular's three keys). His row of `src/world/bodies/index.ts`, his `top.json`, his line of `tests/world/bodies/keys.test.ts` and the elite's line of `tests/world/bodies/two-lines.test.ts` came red first (19bc2668). HIS HEAD LAYER IS OWED (the lead's ruling of 7:25 AM MT, below, which takes back the `no head layer` of 6:15 AM MT). He is in no pack of main: the pack is the sheets' builder's to commit.
+STATE (Dec 5, 2026, 7:52 AM MT): ALL EIGHT CLIPS, 31 WORKING KEYS, NOT APPROVED: every clip his own but the recovery (the regular's three keys). His row of `src/world/bodies/index.ts`, his `top.json`, his line of `tests/world/bodies/keys.test.ts` and the elite's line of `tests/world/bodies/two-lines.test.ts` came red first (19bc2668). HIS HEAD LAYER IS OWED (the lead's ruling of 7:25 AM MT, below, which takes back the `no head layer` of 6:15 AM MT). He is in no pack of main: the pack is the sheets' builder's to commit.
 
 The regular is the knight's painter's body (`assets-src/body-la1-brigand-crossbowman/`): read here, never written. The elite is mine by the lead's word of Dec 5, 2026, 3:46 AM MT.
 
@@ -42,6 +42,46 @@ Each take was looked at whole at its full size. None holds a title word, a brand
 - MEASURED, each key's height above the feet in px of the source (405 is 1.35 L): idle 399, 394, 404; hit 404, 487, 394; arrival 378, 372, 375, 403; wind-up 347, 301, 276, 282; strike 331, 328, 331, 330; recovery 367, 399, 405; death 408, 294, 219, 142.
 - `act-proof.py <a sheet of act-sheets.json> <the approved sheet EN11>`: his other clips played by the game's painter beside EN11-2 (the same file as the elite Ogre-Knight's; what differs a body is `act-sheets.json`).
 - `walk-proof.py <the approved sheet EN11>`: the first sheet. It reads the shown name, the base picture and the rim form from `src/data/catalogue.json` by the body's id, takes the floor's two places, a row and a stack from the Ogre-Knight's proof scripts (the regular's folder holds none of that name), and stops without a sheet as the Ogre-Knight elite's does.
+
+## The sheets of his own keys beside EN11-2, and the measure (Dec 5, 2026, 7:52 AM MT; main 5c604899)
+
+FOUR SHEETS in `proof/`, each looked at at its full size before it was kept:
+
+- `Dusk Knight - Brigand Crossbowman elite, its attack's keys, with the rim beside the approved EN11-2 on land 1's painted floor, wide and upright phone at 100 and 300 percent (main 5c604899) - 2830x4352.jpg` (2,653,246 B)
+- `Dusk Knight - Brigand Crossbowman elite, its own hit of 3 keys and death of 4, with the rim beside the approved EN11-2 on land 1's painted floor, wide and upright phone at 100 and 300 percent (main 5c604899) - 2065x4174.jpg` (2,500,941 B)
+- `Dusk Knight - Brigand Crossbowman elite, its own idle of 3 keys and arrival of 4, with the rim beside the approved EN11-2 on land 1's painted floor, wide and upright phone at 100 and 300 percent (main 5c604899) - 1890x4156.jpg` (2,066,874 B)
+- `Dusk Knight - The elite Brigand Crossbowman as cut and toned toward EN11-2 (main 5c604899) - 3174x3468.jpg` (2,529,324 B)
+
+The three of `act-proof.py` (attack, stand, fall) are the game's own painter's stills through the bodies' dev page with the rim by code, his body drawn whole (the head layer owed); their figures are in `proof/attack-measures.json`, `stand-measures.json`, `fall-measures.json`. The fourth is `tone-proof.py`'s: laid by that script from `keys/` and `edge/`, without the rim; its figures are in `proof/tone-measures.json`.
+
+THE MEASURE (the lead's word of 7:25 AM MT: `EN11-2's crop measured the same way`), MEASURED by `tone-proof.py`: the paint inside the figure, off its dark and gold lines (the shape drawn in by 0.02 of its height, then every pixel of luminance over 40), off the quarrel's crimson. Red, green, blue; luminance of 255; CIE L*; chroma C* (the colour's strength):
+
+| what | measure |
+|---|---|
+| EN11-2, approved | 126, 100, 65; luminance 103.4; L* 44.3; chroma 32.2 |
+| EN1-4, the regular's approved cut | 109, 89, 67; luminance 92.3; L* 39.2; chroma 23.2 |
+| all his 31 keys as cut | 98, 80, 57; luminance 82.9; L* 35.5; chroma 22.9 |
+| all his 31 keys toned, on the same pixels | 123, 99, 64; luminance 102.1; L* 44.3; chroma 31.8 |
+| arrival, as cut | 99, 79, 58; luminance 82.8; L* 35.4; chroma 22.8 |
+| death, as cut | 98, 83, 59; luminance 84.5; L* 36.2; chroma 22.6 |
+| hit, as cut | 93, 76, 56; luminance 78.8; L* 33.7; chroma 20.6 |
+| idle, as cut | 97, 77, 57; luminance 80.7; L* 34.4; chroma 21.4 |
+| move, as cut | 96, 79, 51; luminance 80.8; L* 35.0; chroma 26.1 |
+| recovery, as cut | 100, 82, 59; luminance 84.9; L* 36.2; chroma 22.2 |
+| strike, as cut | 100, 82, 59; luminance 84.7; L* 36.1; chroma 22.3 |
+| windup, as cut | 102, 83, 60; luminance 86.1; L* 36.6; chroma 22.1 |
+
+READ: as cut he is 20 in 100 darker than EN11-2 by luminance and his colour is 29 in 100 weaker. The clips' luminance runs 78.8 (hit) to 86.1 (wind-up) off the lines, the walk 80.8: every clip within a tenth of the walk, so the set is one by the lead's rule. THE WALK'S COLOUR IS STRONGER than the five later sheets' (chroma 26.1 against 20.6 to 22.8): take 1 was the more saturated.
+
+THE SETTING TOWARD EN11-2 AT THE CUT (an offer; NO key of this folder is changed): L* to the power 0.7698 (black and white stay), the chroma times 1.4047, the hue not turned; both numbers are found by the script from the two measures, not typed. The quarrel's crimson and its dark edge stay as cut (MEASURED: the same bytes on every key). THE CUTTER CAN: it is one step of `make.py` after the cut and before `derive.py`. What it would change beside the look: the recovery's three keys are the regular's byte for byte today (`tests/world/bodies/keys.test.ts`), so either they are toned too and that test holds them to the regular's keys THROUGH the setting, or they stay and the recovery stands darker than the rest.
+
+FAULTS a fresh eye would name on these sheets (kinds of kit/FAULTS.md), beside the nine above:
+
+10. THE POP AT THE SNAP: he kneels lowest in `windup-4` and is nearly upright in `strike-1`. MEASURED on the attack's stills, height above the feet's line with the rim: wide 76 px at tick 55, 98 px at tick 56; upright phone 90 to 117 px. A crossbowman who looses from a kneel does not stand up in one tick. Cure: one take of the strike's four keys starting in `windup-4`'s kneel, the recoil lifting him key by key toward `recovery-1` (100 px at the wide window).
+11. `hit-2` THROWS THE CROSSBOW OVER HIS HEAD: 129 px at the wide window against the Elite's 108.0 (his `top.json` stands at 1.6334 L by this one key's edge frame), so his number and health bar ride higher than the body for the whole fight because of 4 ticks of one clip.
+12. THE HIT'S FIRST KEY IS NOT SEEN on the fall sheet: at the hit's first tick the game lays the white flash over it (as it should); the cell shows the flash.
+13. THE STRIKE'S KEYS CARRY NO QUARREL (right: it is loosed) AND NO MUZZLE MARK: the plan's `W4 muzzle branches into three` (game-plan/ENEMIES-behaviours.md l.256) is not painted on the body. PICK, marked: the branch is left to the marks' three Bolt lines (l.259) and the body's keys show one quarrel loaded and then none (the crimson ruling: the quarrel is the only crimson on him).
+14. `windup-4`'s left hand reads pale and open against the dark sleeve at 300 percent, and the lath's lower limb is hidden behind the knee.
 
 ## The first sheet (5:59 AM MT)
 

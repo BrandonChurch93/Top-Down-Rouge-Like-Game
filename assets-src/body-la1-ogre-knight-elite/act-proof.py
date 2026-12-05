@@ -46,6 +46,9 @@ WHERE = rimform.WHERE[_n]
 # what a sheet shows (act-sheets.json of this folder, the sheet's own layout and no number of the game): the clips
 # asked of the page, the sets of part.json they play in order, the keys enlarged, a still every so many ticks
 ACT = json.load(open(os.path.join(HERE, 'act-sheets.json')))
+# whether the part holds its head as a layer of its own (part.json's frames), said on the sheet as it is
+HEAD = ('its head on its own layer' if any('/head-' in f['name'] for f in json.load(open(os.path.join(HERE, 'part.json')))['frames'])
+        else 'drawn whole: its head layer is owed and not yet cut (HEAD_OWED of tests/world/bodies/keys.test.ts)')
 SHEETS = ACT['sheets']
 
 
@@ -165,7 +168,7 @@ def main():
     hz = json.load(open(os.path.join(ROOT, 'src/data/settings.json')))['sim_step_hz']['value']
     own = json.load(open(os.path.join(HERE, 'own.json')))['sheets']
     lines = [
-        f'EVERY CELL BUT THE FIRST OF A ROW IS DRAWN BY THE GAME\'S OWN PAINTER (src/world/bodies/regular.ts) from the packed keys, the elite alone with its gold rim and its head on its own layer, through the bodies\' dev page (src/world/bodies/dev: no level, no knight, no effect, no HUD): the first still of each key as the painter plays the clip by the tick ({hz} ticks a second; a still every {EVERY} ticks; t is the tick of the clip). ' + ' '.join(said_by_page[-2:-1]),
+        f'EVERY CELL BUT THE FIRST OF A ROW IS DRAWN BY THE GAME\'S OWN PAINTER (src/world/bodies/regular.ts) from the packed keys, the elite alone with its gold rim and {HEAD}, through the bodies\' dev page (src/world/bodies/dev: no level, no knight, no effect, no HUD): the first still of each key as the painter plays the clip by the tick ({hz} ticks a second; a still every {EVERY} ticks; t is the tick of the clip). ' + ' '.join(said_by_page[-2:-1]),
         f'THE FIRST CELL of a row at 100 percent is the approved {APPROVED} (the {WHERE} figure of the approved picture {OF_SHEET}, the {BODY}\'s rim form; a cut, NOT a take, NOT built), scaled so that its painted height with its rim is the Elite\'s length. THE WHITE TICK at a cell\'s left edge is the sheet\'s own, not the game\'s: the Elite\'s length above the feet\'s line.',
         'THE FLOOR IS BUILT: land 1\'s painted floor as the game\'s own window draws it at the run\'s first tick (seed 20261202), cut at the palest and the darkest place of each window\'s still. The contact shadow is the game\'s.',
         'MEASURED: ' + '. '.join(said) + '.',
@@ -175,7 +178,8 @@ def main():
     ]
     folder = os.path.join(HERE, 'proof')
     os.makedirs(folder, exist_ok=True)
-    stem = f'Dusk Knight - {BODY} elite, {sheet_of["what"]}, with the rim beside the approved {APPROVED} on land 1\'s painted floor'
+    # the file's name holds the sheet's short word where it has one (`file`): a name of over 255 bytes cannot be written
+    stem = f'Dusk Knight - {BODY} elite, {sheet_of.get("file", sheet_of["what"])}, with the rim beside the approved {APPROVED} on land 1\'s painted floor'
     for f in os.listdir(folder):
         if f.startswith(stem):
             os.remove(os.path.join(folder, f))

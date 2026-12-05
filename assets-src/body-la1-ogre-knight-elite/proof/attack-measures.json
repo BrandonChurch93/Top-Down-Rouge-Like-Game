@@ -1,6 +1,6 @@
 {
- "tree": "TREE: 381901fec6c2f7a2a971071445aa6b3226f89750, with 2 uncommitted file(s) of src/ or assets-src/",
- "main": "main 739c642a",
+ "tree": "TREE: bac879935e23aa42b0956be6253addc71296a700, with 4 uncommitted file(s) of src/ or assets-src/",
+ "main": "main 5c604899",
  "every": 1,
  "stepHz": 60,
  "browser": "159.0.8154.6",
@@ -10,7 +10,7 @@
    "zoom": 1,
    "planPx": 108.0,
    "approvedPx": 108,
-   "footPx": 130.68,
+   "footPx": 130.69600000000003,
    "floor": {
     "palest": {
      "atPx": [
@@ -18,7 +18,7 @@
       832
      ],
      "sidePx": 209,
-     "luminance": 0.25237292675218687
+     "luminance": 0.2523728149196373
     },
     "darkest": {
      "atPx": [
@@ -26,7 +26,7 @@
       676
      ],
      "sidePx": 209,
-     "luminance": 0.19794259146980547
+     "luminance": 0.19794261729221233
     }
    },
    "stills": [
@@ -44,7 +44,7 @@
      "key": "windup-1",
      "heightPx": 106,
      "widthPx": 110,
-     "pixels": 9005
+     "pixels": 9006
     },
     {
      "clip": "card",
@@ -60,7 +60,7 @@
      "key": "windup-1",
      "heightPx": 106,
      "widthPx": 110,
-     "pixels": 8982
+     "pixels": 8983
     },
     {
      "clip": "card",
@@ -68,7 +68,7 @@
      "key": "windup-1",
      "heightPx": 106,
      "widthPx": 110,
-     "pixels": 8970
+     "pixels": 8973
     },
     {
      "clip": "card",
@@ -84,7 +84,7 @@
      "key": "windup-1",
      "heightPx": 106,
      "widthPx": 109,
-     "pixels": 8929
+     "pixels": 8934
     },
     {
      "clip": "card",
@@ -92,7 +92,7 @@
      "key": "windup-1",
      "heightPx": 106,
      "widthPx": 110,
-     "pixels": 8921
+     "pixels": 8924
     },
     {
      "clip": "card",
@@ -100,7 +100,7 @@
      "key": "windup-1",
      "heightPx": 106,
      "widthPx": 110,
-     "pixels": 8909
+     "pixels": 8915
     },
     {
      "clip": "card",
@@ -108,7 +108,7 @@
      "key": "windup-1",
      "heightPx": 106,
      "widthPx": 110,
-     "pixels": 8909
+     "pixels": 8910
     },
     {
      "clip": "card",
@@ -116,15 +116,15 @@
      "key": "recovery-3",
      "heightPx": 108,
      "widthPx": 108,
-     "pixels": 8889
+     "pixels": 8885
     },
     {
      "clip": "card",
      "tick": 100,
      "key": "recovery-3",
-     "heightPx": 109,
+     "heightPx": 108,
      "widthPx": 108,
-     "pixels": 8897
+     "pixels": 8893
     },
     {
      "clip": "card",
@@ -132,7 +132,7 @@
      "key": "recovery-3",
      "heightPx": 109,
      "widthPx": 108,
-     "pixels": 8915
+     "pixels": 8913
     },
     {
      "clip": "card",
@@ -140,7 +140,7 @@
      "key": "recovery-3",
      "heightPx": 109,
      "widthPx": 108,
-     "pixels": 8931
+     "pixels": 8928
     },
     {
      "clip": "card",
@@ -148,7 +148,7 @@
      "key": "recovery-3",
      "heightPx": 109,
      "widthPx": 108,
-     "pixels": 8950
+     "pixels": 8951
     },
     {
      "clip": "card",
@@ -156,7 +156,7 @@
      "key": "recovery-3",
      "heightPx": 109,
      "widthPx": 108,
-     "pixels": 8993
+     "pixels": 8994
     },
     {
      "clip": "card",
@@ -172,7 +172,7 @@
      "key": "recovery-3",
      "heightPx": 110,
      "widthPx": 108,
-     "pixels": 9054
+     "pixels": 9052
     },
     {
      "clip": "card",
@@ -188,7 +188,7 @@
      "key": "recovery-3",
      "heightPx": 111,
      "widthPx": 108,
-     "pixels": 9117
+     "pixels": 9120
     },
     {
      "clip": "card",
@@ -196,7 +196,7 @@
      "key": "windup-1",
      "heightPx": 107,
      "widthPx": 111,
-     "pixels": 8898
+     "pixels": 8901
     },
     {
      "clip": "card",
@@ -204,7 +204,7 @@
      "key": "recovery-3",
      "heightPx": 111,
      "widthPx": 108,
-     "pixels": 9145
+     "pixels": 9146
     },
     {
      "clip": "card",
@@ -220,7 +220,7 @@
      "key": "recovery-3",
      "heightPx": 112,
      "widthPx": 108,
-     "pixels": 9218
+     "pixels": 9221
     },
     {
      "clip": "card",
@@ -228,7 +228,7 @@
      "key": "recovery-3",
      "heightPx": 112,
      "widthPx": 108,
-     "pixels": 9242
+     "pixels": 9237
     },
     {
      "clip": "card",
@@ -244,7 +244,7 @@
      "key": "windup-1",
      "heightPx": 107,
      "widthPx": 111,
-     "pixels": 8887
+     "pixels": 8891
     },
     {
      "clip": "card",
@@ -252,7 +252,7 @@
      "key": "windup-1",
      "heightPx": 107,
      "widthPx": 111,
-     "pixels": 8887
+     "pixels": 8889
     },
     {
      "clip": "card",
@@ -260,7 +260,7 @@
      "key": "windup-1",
      "heightPx": 107,
      "widthPx": 111,
-     "pixels": 8888
+     "pixels": 8887
     },
     {
      "clip": "card",
@@ -268,7 +268,7 @@
      "key": "windup-1",
      "heightPx": 107,
      "widthPx": 111,
-     "pixels": 8882
+     "pixels": 8885
     },
     {
      "clip": "card",
@@ -276,7 +276,7 @@
      "key": "windup-2",
      "heightPx": 111,
      "widthPx": 106,
-     "pixels": 8814
+     "pixels": 8819
     },
     {
      "clip": "card",
@@ -284,7 +284,7 @@
      "key": "windup-2",
      "heightPx": 111,
      "widthPx": 106,
-     "pixels": 8818
+     "pixels": 8819
     },
     {
      "clip": "card",
@@ -300,7 +300,7 @@
      "key": "windup-2",
      "heightPx": 110,
      "widthPx": 106,
-     "pixels": 8800
+     "pixels": 8801
     },
     {
      "clip": "card",
@@ -308,7 +308,7 @@
      "key": "windup-2",
      "heightPx": 110,
      "widthPx": 106,
-     "pixels": 8787
+     "pixels": 8788
     },
     {
      "clip": "card",
@@ -332,7 +332,7 @@
      "key": "windup-2",
      "heightPx": 109,
      "widthPx": 106,
-     "pixels": 8728
+     "pixels": 8732
     },
     {
      "clip": "card",
@@ -340,7 +340,7 @@
      "key": "windup-2",
      "heightPx": 108,
      "widthPx": 106,
-     "pixels": 8703
+     "pixels": 8699
     },
     {
      "clip": "card",
@@ -348,7 +348,7 @@
      "key": "windup-2",
      "heightPx": 108,
      "widthPx": 107,
-     "pixels": 8679
+     "pixels": 8680
     },
     {
      "clip": "card",
@@ -356,7 +356,7 @@
      "key": "windup-2",
      "heightPx": 107,
      "widthPx": 107,
-     "pixels": 8666
+     "pixels": 8669
     },
     {
      "clip": "card",
@@ -364,7 +364,7 @@
      "key": "windup-2",
      "heightPx": 107,
      "widthPx": 107,
-     "pixels": 8650
+     "pixels": 8648
     },
     {
      "clip": "card",
@@ -380,7 +380,7 @@
      "key": "windup-2",
      "heightPx": 107,
      "widthPx": 106,
-     "pixels": 8610
+     "pixels": 8611
     },
     {
      "clip": "card",
@@ -388,7 +388,7 @@
      "key": "windup-2",
      "heightPx": 107,
      "widthPx": 107,
-     "pixels": 8608
+     "pixels": 8612
     },
     {
      "clip": "card",
@@ -396,7 +396,7 @@
      "key": "windup-2",
      "heightPx": 107,
      "widthPx": 107,
-     "pixels": 8602
+     "pixels": 8605
     },
     {
      "clip": "card",
@@ -404,7 +404,7 @@
      "key": "windup-3",
      "heightPx": 107,
      "widthPx": 116,
-     "pixels": 9211
+     "pixels": 9210
     },
     {
      "clip": "card",
@@ -412,7 +412,7 @@
      "key": "windup-3",
      "heightPx": 107,
      "widthPx": 116,
-     "pixels": 9190
+     "pixels": 9189
     },
     {
      "clip": "card",
@@ -420,7 +420,7 @@
      "key": "windup-3",
      "heightPx": 107,
      "widthPx": 116,
-     "pixels": 9176
+     "pixels": 9177
     },
     {
      "clip": "card",
@@ -428,7 +428,7 @@
      "key": "windup-3",
      "heightPx": 106,
      "widthPx": 116,
-     "pixels": 9162
+     "pixels": 9164
     },
     {
      "clip": "card",
@@ -436,7 +436,7 @@
      "key": "windup-3",
      "heightPx": 106,
      "widthPx": 115,
-     "pixels": 9135
+     "pixels": 9143
     },
     {
      "clip": "card",
@@ -444,7 +444,7 @@
      "key": "windup-3",
      "heightPx": 106,
      "widthPx": 115,
-     "pixels": 9123
+     "pixels": 9121
     },
     {
      "clip": "card",
@@ -452,7 +452,7 @@
      "key": "windup-3",
      "heightPx": 105,
      "widthPx": 115,
-     "pixels": 9112
+     "pixels": 9110
     },
     {
      "clip": "card",
@@ -460,7 +460,7 @@
      "key": "windup-3",
      "heightPx": 105,
      "widthPx": 115,
-     "pixels": 9098
+     "pixels": 9097
     },
     {
      "clip": "card",
@@ -468,7 +468,7 @@
      "key": "windup-3",
      "heightPx": 105,
      "widthPx": 115,
-     "pixels": 9083
+     "pixels": 9081
     },
     {
      "clip": "card",
@@ -476,7 +476,7 @@
      "key": "windup-3",
      "heightPx": 105,
      "widthPx": 115,
-     "pixels": 9074
+     "pixels": 9073
     },
     {
      "clip": "card",
@@ -484,7 +484,7 @@
      "key": "windup-3",
      "heightPx": 105,
      "widthPx": 116,
-     "pixels": 9071
+     "pixels": 9068
     },
     {
      "clip": "card",
@@ -492,7 +492,7 @@
      "key": "windup-3",
      "heightPx": 105,
      "widthPx": 116,
-     "pixels": 9064
+     "pixels": 9062
     },
     {
      "clip": "card",
@@ -500,7 +500,7 @@
      "key": "windup-3",
      "heightPx": 104,
      "widthPx": 116,
-     "pixels": 9050
+     "pixels": 9048
     },
     {
      "clip": "card",
@@ -516,7 +516,7 @@
      "key": "windup-3",
      "heightPx": 104,
      "widthPx": 115,
-     "pixels": 9037
+     "pixels": 9039
     },
     {
      "clip": "card",
@@ -524,7 +524,7 @@
      "key": "windup-3",
      "heightPx": 104,
      "widthPx": 115,
-     "pixels": 9032
+     "pixels": 9030
     },
     {
      "clip": "card",
@@ -540,7 +540,7 @@
      "key": "windup-4",
      "heightPx": 95,
      "widthPx": 122,
-     "pixels": 8608
+     "pixels": 8607
     },
     {
      "clip": "card",
@@ -548,7 +548,7 @@
      "key": "windup-4",
      "heightPx": 95,
      "widthPx": 122,
-     "pixels": 8633
+     "pixels": 8635
     },
     {
      "clip": "card",
@@ -556,7 +556,7 @@
      "key": "windup-4",
      "heightPx": 97,
      "widthPx": 122,
-     "pixels": 8761
+     "pixels": 8764
     },
     {
      "clip": "card",
@@ -564,7 +564,7 @@
      "key": "windup-4",
      "heightPx": 97,
      "widthPx": 122,
-     "pixels": 8797
+     "pixels": 8803
     },
     {
      "clip": "card",
@@ -579,8 +579,8 @@
      "tick": 54,
      "key": "windup-4",
      "heightPx": 95,
-     "widthPx": 121,
-     "pixels": 8568
+     "widthPx": 122,
+     "pixels": 8574
     },
     {
      "clip": "card",
@@ -596,7 +596,7 @@
      "key": "windup-4",
      "heightPx": 97,
      "widthPx": 122,
-     "pixels": 8781
+     "pixels": 8783
     },
     {
      "clip": "card",
@@ -604,7 +604,7 @@
      "key": "windup-4",
      "heightPx": 97,
      "widthPx": 122,
-     "pixels": 8828
+     "pixels": 8835
     },
     {
      "clip": "card",
@@ -620,7 +620,7 @@
      "key": "windup-4",
      "heightPx": 94,
      "widthPx": 121,
-     "pixels": 8533
+     "pixels": 8536
     },
     {
      "clip": "card",
@@ -628,7 +628,7 @@
      "key": "strike-1",
      "heightPx": 116,
      "widthPx": 123,
-     "pixels": 10579
+     "pixels": 10577
     },
     {
      "clip": "card",
@@ -644,7 +644,7 @@
      "key": "strike-1",
      "heightPx": 113,
      "widthPx": 122,
-     "pixels": 10393
+     "pixels": 10398
     },
     {
      "clip": "card",
@@ -652,7 +652,7 @@
      "key": "strike-2",
      "heightPx": 105,
      "widthPx": 145,
-     "pixels": 11041
+     "pixels": 11044
     },
     {
      "clip": "card",
@@ -660,7 +660,7 @@
      "key": "strike-2",
      "heightPx": 104,
      "widthPx": 145,
-     "pixels": 10939
+     "pixels": 10944
     },
     {
      "clip": "card",
@@ -668,7 +668,7 @@
      "key": "strike-3",
      "heightPx": 96,
      "widthPx": 150,
-     "pixels": 10256
+     "pixels": 10253
     },
     {
      "clip": "card",
@@ -676,7 +676,7 @@
      "key": "strike-3",
      "heightPx": 95,
      "widthPx": 150,
-     "pixels": 10189
+     "pixels": 10187
     },
     {
      "clip": "card",
@@ -684,7 +684,7 @@
      "key": "strike-4",
      "heightPx": 86,
      "widthPx": 137,
-     "pixels": 8828
+     "pixels": 8827
     },
     {
      "clip": "card",
@@ -716,7 +716,7 @@
      "key": "recovery-1",
      "heightPx": 109,
      "widthPx": 127,
-     "pixels": 10104
+     "pixels": 10100
     },
     {
      "clip": "card",
@@ -724,7 +724,7 @@
      "key": "recovery-1",
      "heightPx": 109,
      "widthPx": 127,
-     "pixels": 10063
+     "pixels": 10064
     },
     {
      "clip": "card",
@@ -732,15 +732,15 @@
      "key": "recovery-1",
      "heightPx": 109,
      "widthPx": 127,
-     "pixels": 10054
+     "pixels": 10057
     },
     {
      "clip": "card",
      "tick": 74,
      "key": "recovery-1",
-     "heightPx": 109,
+     "heightPx": 108,
      "widthPx": 128,
-     "pixels": 10029
+     "pixels": 10030
     },
     {
      "clip": "card",
@@ -748,7 +748,7 @@
      "key": "recovery-1",
      "heightPx": 108,
      "widthPx": 128,
-     "pixels": 10005
+     "pixels": 10003
     },
     {
      "clip": "card",
@@ -756,7 +756,7 @@
      "key": "recovery-1",
      "heightPx": 108,
      "widthPx": 128,
-     "pixels": 9986
+     "pixels": 9987
     },
     {
      "clip": "card",
@@ -764,7 +764,7 @@
      "key": "recovery-1",
      "heightPx": 108,
      "widthPx": 128,
-     "pixels": 9976
+     "pixels": 9977
     },
     {
      "clip": "card",
@@ -778,9 +778,9 @@
      "clip": "card",
      "tick": 79,
      "key": "recovery-1",
-     "heightPx": 108,
+     "heightPx": 107,
      "widthPx": 128,
-     "pixels": 9959
+     "pixels": 9957
     },
     {
      "clip": "card",
@@ -796,7 +796,7 @@
      "key": "recovery-1",
      "heightPx": 107,
      "widthPx": 128,
-     "pixels": 9906
+     "pixels": 9909
     },
     {
      "clip": "card",
@@ -804,7 +804,7 @@
      "key": "recovery-1",
      "heightPx": 107,
      "widthPx": 128,
-     "pixels": 9897
+     "pixels": 9896
     },
     {
      "clip": "card",
@@ -820,7 +820,7 @@
      "key": "recovery-2",
      "heightPx": 95,
      "widthPx": 124,
-     "pixels": 9059
+     "pixels": 9061
     },
     {
      "clip": "card",
@@ -828,7 +828,7 @@
      "key": "recovery-2",
      "heightPx": 95,
      "widthPx": 124,
-     "pixels": 9046
+     "pixels": 9044
     },
     {
      "clip": "card",
@@ -836,7 +836,7 @@
      "key": "recovery-2",
      "heightPx": 95,
      "widthPx": 124,
-     "pixels": 9031
+     "pixels": 9028
     },
     {
      "clip": "card",
@@ -852,7 +852,7 @@
      "key": "recovery-2",
      "heightPx": 95,
      "widthPx": 124,
-     "pixels": 9025
+     "pixels": 9026
     },
     {
      "clip": "card",
@@ -860,7 +860,7 @@
      "key": "recovery-2",
      "heightPx": 95,
      "widthPx": 123,
-     "pixels": 9010
+     "pixels": 9012
     },
     {
      "clip": "card",
@@ -874,7 +874,7 @@
      "clip": "card",
      "tick": 91,
      "key": "recovery-2",
-     "heightPx": 96,
+     "heightPx": 95,
      "widthPx": 123,
      "pixels": 9014
     },
@@ -892,7 +892,7 @@
      "key": "recovery-2",
      "heightPx": 96,
      "widthPx": 123,
-     "pixels": 9029
+     "pixels": 9023
     },
     {
      "clip": "card",
@@ -900,7 +900,7 @@
      "key": "recovery-2",
      "heightPx": 97,
      "widthPx": 123,
-     "pixels": 9038
+     "pixels": 9037
     },
     {
      "clip": "card",
@@ -922,9 +922,9 @@
      "clip": "card",
      "tick": 97,
      "key": "recovery-2",
-     "heightPx": 99,
+     "heightPx": 98,
      "widthPx": 123,
-     "pixels": 9074
+     "pixels": 9070
     },
     {
      "clip": "card",
@@ -932,7 +932,7 @@
      "key": "recovery-2",
      "heightPx": 99,
      "widthPx": 123,
-     "pixels": 9075
+     "pixels": 9077
     }
    ]
   },
@@ -941,7 +941,7 @@
    "zoom": 1,
    "planPx": 130.2,
    "approvedPx": 130,
-   "footPx": 157.53750425612947,
+   "footPx": 157.55679259457528,
    "floor": {
     "palest": {
      "atPx": [
@@ -949,7 +949,7 @@
       2268
      ],
      "sidePx": 251,
-     "luminance": 0.2580831021053804
+     "luminance": 0.2580830518760673
     },
     "darkest": {
      "atPx": [
@@ -957,7 +957,7 @@
       2268
      ],
      "sidePx": 251,
-     "luminance": 0.19842665272380486
+     "luminance": 0.19842679573989178
     }
    },
    "stills": [
@@ -967,15 +967,15 @@
      "key": "windup-1",
      "heightPx": 127,
      "widthPx": 131,
-     "pixels": 12771
+     "pixels": 12773
     },
     {
      "clip": "card",
      "tick": 1,
      "key": "windup-1",
-     "heightPx": 128,
+     "heightPx": 127,
      "widthPx": 131,
-     "pixels": 12781
+     "pixels": 12778
     },
     {
      "clip": "card",
@@ -983,7 +983,7 @@
      "key": "windup-1",
      "heightPx": 127,
      "widthPx": 131,
-     "pixels": 12749
+     "pixels": 12754
     },
     {
      "clip": "card",
@@ -991,7 +991,7 @@
      "key": "windup-1",
      "heightPx": 127,
      "widthPx": 131,
-     "pixels": 12734
+     "pixels": 12735
     },
     {
      "clip": "card",
@@ -999,7 +999,7 @@
      "key": "windup-1",
      "heightPx": 127,
      "widthPx": 131,
-     "pixels": 12731
+     "pixels": 12730
     },
     {
      "clip": "card",
@@ -1007,7 +1007,7 @@
      "key": "windup-1",
      "heightPx": 127,
      "widthPx": 131,
-     "pixels": 12710
+     "pixels": 12709
     },
     {
      "clip": "card",
@@ -1015,7 +1015,7 @@
      "key": "windup-1",
      "heightPx": 127,
      "widthPx": 131,
-     "pixels": 12693
+     "pixels": 12690
     },
     {
      "clip": "card",
@@ -1023,7 +1023,7 @@
      "key": "windup-1",
      "heightPx": 127,
      "widthPx": 132,
-     "pixels": 12666
+     "pixels": 12669
     },
     {
      "clip": "card",
@@ -1031,7 +1031,7 @@
      "key": "windup-1",
      "heightPx": 128,
      "widthPx": 132,
-     "pixels": 12655
+     "pixels": 12658
     },
     {
      "clip": "card",
@@ -1039,7 +1039,7 @@
      "key": "windup-1",
      "heightPx": 128,
      "widthPx": 131,
-     "pixels": 12643
+     "pixels": 12642
     },
     {
      "clip": "card",
@@ -1047,7 +1047,7 @@
      "key": "recovery-3",
      "heightPx": 130,
      "widthPx": 130,
-     "pixels": 12588
+     "pixels": 12590
     },
     {
      "clip": "card",
@@ -1055,7 +1055,7 @@
      "key": "recovery-3",
      "heightPx": 130,
      "widthPx": 129,
-     "pixels": 12619
+     "pixels": 12615
     },
     {
      "clip": "card",
@@ -1071,7 +1071,7 @@
      "key": "recovery-3",
      "heightPx": 131,
      "widthPx": 129,
-     "pixels": 12677
+     "pixels": 12678
     },
     {
      "clip": "card",
@@ -1079,7 +1079,7 @@
      "key": "recovery-3",
      "heightPx": 131,
      "widthPx": 129,
-     "pixels": 12707
+     "pixels": 12709
     },
     {
      "clip": "card",
@@ -1095,7 +1095,7 @@
      "key": "recovery-3",
      "heightPx": 132,
      "widthPx": 129,
-     "pixels": 12798
+     "pixels": 12797
     },
     {
      "clip": "card",
@@ -1103,7 +1103,7 @@
      "key": "recovery-3",
      "heightPx": 132,
      "widthPx": 129,
-     "pixels": 12844
+     "pixels": 12842
     },
     {
      "clip": "card",
@@ -1111,7 +1111,7 @@
      "key": "recovery-3",
      "heightPx": 132,
      "widthPx": 129,
-     "pixels": 12892
+     "pixels": 12887
     },
     {
      "clip": "card",
@@ -1119,7 +1119,7 @@
      "key": "recovery-3",
      "heightPx": 133,
      "widthPx": 129,
-     "pixels": 12944
+     "pixels": 12943
     },
     {
      "clip": "card",
@@ -1127,7 +1127,7 @@
      "key": "windup-1",
      "heightPx": 128,
      "widthPx": 132,
-     "pixels": 12636
+     "pixels": 12633
     },
     {
      "clip": "card",
@@ -1135,7 +1135,7 @@
      "key": "recovery-3",
      "heightPx": 133,
      "widthPx": 129,
-     "pixels": 12984
+     "pixels": 12987
     },
     {
      "clip": "card",
@@ -1143,7 +1143,7 @@
      "key": "recovery-3",
      "heightPx": 134,
      "widthPx": 129,
-     "pixels": 13026
+     "pixels": 13038
     },
     {
      "clip": "card",
@@ -1151,7 +1151,7 @@
      "key": "recovery-3",
      "heightPx": 134,
      "widthPx": 129,
-     "pixels": 13080
+     "pixels": 13082
     },
     {
      "clip": "card",
@@ -1159,7 +1159,7 @@
      "key": "recovery-3",
      "heightPx": 134,
      "widthPx": 129,
-     "pixels": 13111
+     "pixels": 13113
     },
     {
      "clip": "card",
@@ -1175,7 +1175,7 @@
      "key": "windup-1",
      "heightPx": 128,
      "widthPx": 132,
-     "pixels": 12616
+     "pixels": 12618
     },
     {
      "clip": "card",
@@ -1183,7 +1183,7 @@
      "key": "windup-1",
      "heightPx": 128,
      "widthPx": 132,
-     "pixels": 12612
+     "pixels": 12609
     },
     {
      "clip": "card",
@@ -1199,7 +1199,7 @@
      "key": "windup-1",
      "heightPx": 128,
      "widthPx": 133,
-     "pixels": 12606
+     "pixels": 12602
     },
     {
      "clip": "card",
@@ -1223,7 +1223,7 @@
      "key": "windup-2",
      "heightPx": 133,
      "widthPx": 127,
-     "pixels": 12486
+     "pixels": 12482
     },
     {
      "clip": "card",
@@ -1231,7 +1231,7 @@
      "key": "windup-2",
      "heightPx": 132,
      "widthPx": 127,
-     "pixels": 12475
+     "pixels": 12477
     },
     {
      "clip": "card",
@@ -1239,7 +1239,7 @@
      "key": "windup-2",
      "heightPx": 132,
      "widthPx": 127,
-     "pixels": 12458
+     "pixels": 12452
     },
     {
      "clip": "card",
@@ -1247,7 +1247,7 @@
      "key": "windup-2",
      "heightPx": 132,
      "widthPx": 127,
-     "pixels": 12446
+     "pixels": 12448
     },
     {
      "clip": "card",
@@ -1255,7 +1255,7 @@
      "key": "windup-2",
      "heightPx": 131,
      "widthPx": 127,
-     "pixels": 12417
+     "pixels": 12414
     },
     {
      "clip": "card",
@@ -1263,7 +1263,7 @@
      "key": "windup-2",
      "heightPx": 130,
      "widthPx": 127,
-     "pixels": 12388
+     "pixels": 12391
     },
     {
      "clip": "card",
@@ -1287,7 +1287,7 @@
      "key": "windup-2",
      "heightPx": 129,
      "widthPx": 128,
-     "pixels": 12280
+     "pixels": 12279
     },
     {
      "clip": "card",
@@ -1295,7 +1295,7 @@
      "key": "windup-2",
      "heightPx": 129,
      "widthPx": 128,
-     "pixels": 12252
+     "pixels": 12254
     },
     {
      "clip": "card",
@@ -1303,7 +1303,7 @@
      "key": "windup-2",
      "heightPx": 129,
      "widthPx": 127,
-     "pixels": 12236
+     "pixels": 12235
     },
     {
      "clip": "card",
@@ -1311,7 +1311,7 @@
      "key": "windup-2",
      "heightPx": 129,
      "widthPx": 127,
-     "pixels": 12223
+     "pixels": 12227
     },
     {
      "clip": "card",
@@ -1327,7 +1327,7 @@
      "key": "windup-2",
      "heightPx": 128,
      "widthPx": 127,
-     "pixels": 12184
+     "pixels": 12188
     },
     {
      "clip": "card",
@@ -1335,7 +1335,7 @@
      "key": "windup-3",
      "heightPx": 129,
      "widthPx": 138,
-     "pixels": 13033
+     "pixels": 13034
     },
     {
      "clip": "card",
@@ -1343,7 +1343,7 @@
      "key": "windup-3",
      "heightPx": 128,
      "widthPx": 139,
-     "pixels": 13002
+     "pixels": 12999
     },
     {
      "clip": "card",
@@ -1351,7 +1351,7 @@
      "key": "windup-3",
      "heightPx": 128,
      "widthPx": 139,
-     "pixels": 12991
+     "pixels": 12989
     },
     {
      "clip": "card",
@@ -1359,7 +1359,7 @@
      "key": "windup-3",
      "heightPx": 128,
      "widthPx": 138,
-     "pixels": 12963
+     "pixels": 12967
     },
     {
      "clip": "card",
@@ -1367,7 +1367,7 @@
      "key": "windup-3",
      "heightPx": 127,
      "widthPx": 138,
-     "pixels": 12943
+     "pixels": 12947
     },
     {
      "clip": "card",
@@ -1375,7 +1375,7 @@
      "key": "windup-3",
      "heightPx": 127,
      "widthPx": 138,
-     "pixels": 12924
+     "pixels": 12919
     },
     {
      "clip": "card",
@@ -1383,7 +1383,7 @@
      "key": "windup-3",
      "heightPx": 127,
      "widthPx": 138,
-     "pixels": 12908
+     "pixels": 12906
     },
     {
      "clip": "card",
@@ -1391,7 +1391,7 @@
      "key": "windup-3",
      "heightPx": 126,
      "widthPx": 138,
-     "pixels": 12877
+     "pixels": 12880
     },
     {
      "clip": "card",
@@ -1399,7 +1399,7 @@
      "key": "windup-3",
      "heightPx": 126,
      "widthPx": 138,
-     "pixels": 12867
+     "pixels": 12870
     },
     {
      "clip": "card",
@@ -1407,7 +1407,7 @@
      "key": "windup-3",
      "heightPx": 126,
      "widthPx": 138,
-     "pixels": 12863
+     "pixels": 12855
     },
     {
      "clip": "card",
@@ -1415,7 +1415,7 @@
      "key": "windup-3",
      "heightPx": 126,
      "widthPx": 138,
-     "pixels": 12846
+     "pixels": 12845
     },
     {
      "clip": "card",
@@ -1423,7 +1423,7 @@
      "key": "windup-3",
      "heightPx": 125,
      "widthPx": 137,
-     "pixels": 12822
+     "pixels": 12812
     },
     {
      "clip": "card",
@@ -1431,7 +1431,7 @@
      "key": "windup-3",
      "heightPx": 125,
      "widthPx": 137,
-     "pixels": 12808
+     "pixels": 12809
     },
     {
      "clip": "card",
@@ -1439,7 +1439,7 @@
      "key": "windup-3",
      "heightPx": 125,
      "widthPx": 137,
-     "pixels": 12798
+     "pixels": 12800
     },
     {
      "clip": "card",
@@ -1447,7 +1447,7 @@
      "key": "windup-3",
      "heightPx": 125,
      "widthPx": 137,
-     "pixels": 12796
+     "pixels": 12799
     },
     {
      "clip": "card",
@@ -1455,7 +1455,7 @@
      "key": "windup-3",
      "heightPx": 125,
      "widthPx": 137,
-     "pixels": 12794
+     "pixels": 12797
     },
     {
      "clip": "card",
@@ -1463,7 +1463,7 @@
      "key": "windup-4",
      "heightPx": 115,
      "widthPx": 145,
-     "pixels": 12325
+     "pixels": 12327
     },
     {
      "clip": "card",
@@ -1471,7 +1471,7 @@
      "key": "windup-4",
      "heightPx": 114,
      "widthPx": 145,
-     "pixels": 12205
+     "pixels": 12202
     },
     {
      "clip": "card",
@@ -1487,7 +1487,7 @@
      "key": "windup-4",
      "heightPx": 116,
      "widthPx": 145,
-     "pixels": 12415
+     "pixels": 12412
     },
     {
      "clip": "card",
@@ -1495,7 +1495,7 @@
      "key": "windup-4",
      "heightPx": 117,
      "widthPx": 145,
-     "pixels": 12474
+     "pixels": 12471
     },
     {
      "clip": "card",
@@ -1503,7 +1503,7 @@
      "key": "windup-4",
      "heightPx": 115,
      "widthPx": 145,
-     "pixels": 12325
+     "pixels": 12327
     },
     {
      "clip": "card",
@@ -1519,7 +1519,7 @@
      "key": "windup-4",
      "heightPx": 114,
      "widthPx": 145,
-     "pixels": 12220
+     "pixels": 12213
     },
     {
      "clip": "card",
@@ -1535,7 +1535,7 @@
      "key": "windup-4",
      "heightPx": 117,
      "widthPx": 145,
-     "pixels": 12530
+     "pixels": 12522
     },
     {
      "clip": "card",
@@ -1543,7 +1543,7 @@
      "key": "windup-4",
      "heightPx": 115,
      "widthPx": 145,
-     "pixels": 12325
+     "pixels": 12327
     },
     {
      "clip": "card",
@@ -1551,7 +1551,7 @@
      "key": "windup-4",
      "heightPx": 113,
      "widthPx": 145,
-     "pixels": 12120
+     "pixels": 12113
     },
     {
      "clip": "card",
@@ -1559,7 +1559,7 @@
      "key": "strike-1",
      "heightPx": 139,
      "widthPx": 147,
-     "pixels": 15043
+     "pixels": 15046
     },
     {
      "clip": "card",
@@ -1567,7 +1567,7 @@
      "key": "strike-1",
      "heightPx": 137,
      "widthPx": 147,
-     "pixels": 14913
+     "pixels": 14918
     },
     {
      "clip": "card",
@@ -1575,7 +1575,7 @@
      "key": "strike-1",
      "heightPx": 135,
      "widthPx": 146,
-     "pixels": 14775
+     "pixels": 14777
     },
     {
      "clip": "card",
@@ -1591,7 +1591,7 @@
      "key": "strike-2",
      "heightPx": 125,
      "widthPx": 174,
-     "pixels": 15462
+     "pixels": 15459
     },
     {
      "clip": "card",
@@ -1599,7 +1599,7 @@
      "key": "strike-3",
      "heightPx": 115,
      "widthPx": 180,
-     "pixels": 14500
+     "pixels": 14494
     },
     {
      "clip": "card",
@@ -1607,7 +1607,7 @@
      "key": "strike-3",
      "heightPx": 114,
      "widthPx": 180,
-     "pixels": 14382
+     "pixels": 14378
     },
     {
      "clip": "card",
@@ -1623,7 +1623,7 @@
      "key": "strike-4",
      "heightPx": 102,
      "widthPx": 165,
-     "pixels": 12460
+     "pixels": 12455
     },
     {
      "clip": "card",
@@ -1639,7 +1639,7 @@
      "key": "recovery-1",
      "heightPx": 132,
      "widthPx": 153,
-     "pixels": 14283
+     "pixels": 14291
     },
     {
      "clip": "card",
@@ -1647,15 +1647,15 @@
      "key": "recovery-1",
      "heightPx": 131,
      "widthPx": 153,
-     "pixels": 14253
+     "pixels": 14255
     },
     {
      "clip": "card",
      "tick": 72,
      "key": "recovery-1",
      "heightPx": 131,
-     "widthPx": 152,
-     "pixels": 14211
+     "widthPx": 153,
+     "pixels": 14218
     },
     {
      "clip": "card",
@@ -1671,7 +1671,7 @@
      "key": "recovery-1",
      "heightPx": 130,
      "widthPx": 152,
-     "pixels": 14141
+     "pixels": 14145
     },
     {
      "clip": "card",
@@ -1679,7 +1679,7 @@
      "key": "recovery-1",
      "heightPx": 130,
      "widthPx": 152,
-     "pixels": 14123
+     "pixels": 14126
     },
     {
      "clip": "card",
@@ -1687,7 +1687,7 @@
      "key": "recovery-1",
      "heightPx": 130,
      "widthPx": 152,
-     "pixels": 14083
+     "pixels": 14086
     },
     {
      "clip": "card",
@@ -1695,7 +1695,7 @@
      "key": "recovery-1",
      "heightPx": 129,
      "widthPx": 152,
-     "pixels": 14068
+     "pixels": 14071
     },
     {
      "clip": "card",
@@ -1703,7 +1703,7 @@
      "key": "recovery-1",
      "heightPx": 129,
      "widthPx": 152,
-     "pixels": 14044
+     "pixels": 14046
     },
     {
      "clip": "card",
@@ -1711,7 +1711,7 @@
      "key": "recovery-1",
      "heightPx": 129,
      "widthPx": 152,
-     "pixels": 14028
+     "pixels": 14024
     },
     {
      "clip": "card",
@@ -1719,7 +1719,7 @@
      "key": "recovery-1",
      "heightPx": 129,
      "widthPx": 152,
-     "pixels": 14016
+     "pixels": 14021
     },
     {
      "clip": "card",
@@ -1727,7 +1727,7 @@
      "key": "recovery-1",
      "heightPx": 129,
      "widthPx": 153,
-     "pixels": 13982
+     "pixels": 13985
     },
     {
      "clip": "card",
@@ -1735,7 +1735,7 @@
      "key": "recovery-1",
      "heightPx": 129,
      "widthPx": 153,
-     "pixels": 13973
+     "pixels": 13968
     },
     {
      "clip": "card",
@@ -1751,7 +1751,7 @@
      "key": "recovery-2",
      "heightPx": 114,
      "widthPx": 148,
-     "pixels": 12868
+     "pixels": 12865
     },
     {
      "clip": "card",
@@ -1759,7 +1759,7 @@
      "key": "recovery-2",
      "heightPx": 114,
      "widthPx": 148,
-     "pixels": 12844
+     "pixels": 12850
     },
     {
      "clip": "card",
@@ -1767,7 +1767,7 @@
      "key": "recovery-2",
      "heightPx": 114,
      "widthPx": 148,
-     "pixels": 12836
+     "pixels": 12840
     },
     {
      "clip": "card",
@@ -1775,7 +1775,7 @@
      "key": "recovery-2",
      "heightPx": 114,
      "widthPx": 148,
-     "pixels": 12826
+     "pixels": 12824
     },
     {
      "clip": "card",
@@ -1783,7 +1783,7 @@
      "key": "recovery-2",
      "heightPx": 114,
      "widthPx": 148,
-     "pixels": 12809
+     "pixels": 12806
     },
     {
      "clip": "card",
@@ -1791,7 +1791,7 @@
      "key": "recovery-2",
      "heightPx": 114,
      "widthPx": 148,
-     "pixels": 12808
+     "pixels": 12814
     },
     {
      "clip": "card",
@@ -1807,7 +1807,7 @@
      "key": "recovery-2",
      "heightPx": 115,
      "widthPx": 147,
-     "pixels": 12803
+     "pixels": 12799
     },
     {
      "clip": "card",
@@ -1823,7 +1823,7 @@
      "key": "recovery-2",
      "heightPx": 116,
      "widthPx": 147,
-     "pixels": 12815
+     "pixels": 12818
     },
     {
      "clip": "card",
@@ -1831,7 +1831,7 @@
      "key": "recovery-2",
      "heightPx": 116,
      "widthPx": 147,
-     "pixels": 12831
+     "pixels": 12834
     },
     {
      "clip": "card",
@@ -1839,7 +1839,7 @@
      "key": "recovery-2",
      "heightPx": 117,
      "widthPx": 147,
-     "pixels": 12844
+     "pixels": 12847
     },
     {
      "clip": "card",
@@ -1847,7 +1847,7 @@
      "key": "recovery-2",
      "heightPx": 118,
      "widthPx": 147,
-     "pixels": 12864
+     "pixels": 12866
     },
     {
      "clip": "card",
@@ -1855,7 +1855,7 @@
      "key": "recovery-2",
      "heightPx": 118,
      "widthPx": 148,
-     "pixels": 12880
+     "pixels": 12881
     },
     {
      "clip": "card",
@@ -1863,13 +1863,13 @@
      "key": "recovery-2",
      "heightPx": 119,
      "widthPx": 148,
-     "pixels": 12901
+     "pixels": 12906
     }
    ]
   }
  },
  "sheet": {
-  "name": "Dusk Knight - Ogre-Knight elite, its own wind-up and strike of 4 keys each, then its regular's recovery, with the rim beside the approved EN11-1 on land 1's painted floor, wide and upright phone at 100 and 300 percent (main 739c642a) - 3130x4258.jpg",
-  "bytes": 2878016
+  "name": "Dusk Knight - Ogre-Knight elite, its own wind-up and strike of 4 keys each, then its regular's recovery, with the rim beside the approved EN11-1 on land 1's painted floor, wide and upright phone at 100 and 300 percent (main 5c604899) - 3130x4258.jpg",
+  "bytes": 2895023
  }
 }

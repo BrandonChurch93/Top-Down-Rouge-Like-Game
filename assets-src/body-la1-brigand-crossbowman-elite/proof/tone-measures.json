@@ -1,0 +1,316 @@
+{
+ "approved": {
+  "name": "EN11-2",
+  "pixels": 51852,
+  "rgb": [
+   125.7,
+   99.5,
+   65.0
+  ],
+  "luminance": 103.4,
+  "L": 44.3,
+  "chroma": 32.2
+ },
+ "regularApproved": {
+  "pixels": 34065,
+  "rgb": [
+   109.0,
+   88.6,
+   67.0
+  ],
+  "luminance": 92.3,
+  "L": 39.2,
+  "chroma": 23.2
+ },
+ "allCut": {
+  "luminance": 82.9,
+  "L": 35.5,
+  "chroma": 22.9,
+  "rgb": [
+   98.0,
+   80.2,
+   56.9
+  ]
+ },
+ "allToned": {
+  "luminance": 102.1,
+  "L": 44.3,
+  "chroma": 31.8,
+  "rgb": [
+   122.9,
+   98.8,
+   64.4
+  ]
+ },
+ "byClip": {
+  "arrival": {
+   "cut": {
+    "luminance": 82.8,
+    "L": 35.4,
+    "chroma": 22.8,
+    "rgb": [
+     99.1,
+     79.4,
+     57.8
+    ]
+   },
+   "toned": {
+    "luminance": 102.1,
+    "L": 44.2,
+    "chroma": 31.6,
+    "rgb": [
+     124.8,
+     97.6,
+     65.9
+    ]
+   }
+  },
+  "death": {
+   "cut": {
+    "luminance": 84.5,
+    "L": 36.2,
+    "chroma": 22.6,
+    "rgb": [
+     97.8,
+     82.7,
+     59.0
+    ]
+   },
+   "toned": {
+    "luminance": 103.9,
+    "L": 45.0,
+    "chroma": 31.5,
+    "rgb": [
+     122.2,
+     101.9,
+     66.7
+    ]
+   }
+  },
+  "hit": {
+   "cut": {
+    "luminance": 78.8,
+    "L": 33.7,
+    "chroma": 20.6,
+    "rgb": [
+     93.1,
+     76.0,
+     56.1
+    ]
+   },
+   "toned": {
+    "luminance": 98.6,
+    "L": 42.6,
+    "chroma": 28.8,
+    "rgb": [
+     118.7,
+     94.9,
+     65.2
+    ]
+   }
+  },
+  "idle": {
+   "cut": {
+    "luminance": 80.7,
+    "L": 34.4,
+    "chroma": 21.4,
+    "rgb": [
+     96.6,
+     77.3,
+     56.6
+    ]
+   },
+   "toned": {
+    "luminance": 100.5,
+    "L": 43.3,
+    "chroma": 29.9,
+    "rgb": [
+     122.7,
+     95.9,
+     65.0
+    ]
+   }
+  },
+  "move": {
+   "cut": {
+    "luminance": 80.8,
+    "L": 35.0,
+    "chroma": 26.1,
+    "rgb": [
+     95.7,
+     78.9,
+     51.3
+    ]
+   },
+   "toned": {
+    "luminance": 99.3,
+    "L": 43.8,
+    "chroma": 36.0,
+    "rgb": [
+     119.0,
+     97.5,
+     56.8
+    ]
+   }
+  },
+  "recovery": {
+   "cut": {
+    "luminance": 84.9,
+    "L": 36.2,
+    "chroma": 22.2,
+    "rgb": [
+     100.1,
+     82.1,
+     59.4
+    ]
+   },
+   "toned": {
+    "luminance": 104.1,
+    "L": 44.9,
+    "chroma": 30.8,
+    "rgb": [
+     125.2,
+     100.7,
+     67.1
+    ]
+   }
+  },
+  "strike": {
+   "cut": {
+    "luminance": 84.7,
+    "L": 36.1,
+    "chroma": 22.3,
+    "rgb": [
+     99.9,
+     81.9,
+     59.2
+    ]
+   },
+   "toned": {
+    "luminance": 104.1,
+    "L": 44.9,
+    "chroma": 30.9,
+    "rgb": [
+     125.3,
+     100.5,
+     66.8
+    ]
+   }
+  },
+  "windup": {
+   "cut": {
+    "luminance": 86.1,
+    "L": 36.6,
+    "chroma": 22.1,
+    "rgb": [
+     101.8,
+     83.1,
+     59.9
+    ]
+   },
+   "toned": {
+    "luminance": 105.4,
+    "L": 45.3,
+    "chroma": 30.7,
+    "rgb": [
+     127.3,
+     101.7,
+     67.2
+    ]
+   }
+  }
+ },
+ "gamma": 0.7698,
+ "chromaGain": 1.4047,
+ "crimsonKept": true,
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "approvedPx": [
+    121,
+    108
+   ],
+   "keys": {
+    "move-1": [
+     126,
+     107
+    ],
+    "idle-1": [
+     99,
+     108
+    ],
+    "arrival-4": [
+     105,
+     109
+    ],
+    "windup-4": [
+     106,
+     77
+    ],
+    "strike-1": [
+     97,
+     90
+    ],
+    "recovery-1": [
+     91,
+     100
+    ],
+    "hit-2": [
+     80,
+     132
+    ],
+    "death-2": [
+     113,
+     80
+    ]
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "approvedPx": [
+    146,
+    130
+   ],
+   "keys": {
+    "move-1": [
+     151,
+     129
+    ],
+    "idle-1": [
+     119,
+     131
+    ],
+    "arrival-4": [
+     127,
+     131
+    ],
+    "windup-4": [
+     128,
+     93
+    ],
+    "strike-1": [
+     116,
+     108
+    ],
+    "recovery-1": [
+     110,
+     121
+    ],
+    "hit-2": [
+     96,
+     159
+    ],
+    "death-2": [
+     137,
+     96
+    ]
+   }
+  }
+ },
+ "measure": {
+  "alphaOver": 200,
+  "drawnInShare": 0.02,
+  "lineLuminance": 40,
+  "crimsonEdgePx": 3
+ }
+}

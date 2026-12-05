@@ -16,7 +16,8 @@
     "strike-1"
    ],
    "every": 1,
-   "what": "its own wind-up and strike of 4 keys each, then its regular's recovery"
+   "what": "its own wind-up and strike of 4 keys each, then its regular's recovery",
+   "file": "its attack's keys"
   },
   "stand": {
    "clips": [
