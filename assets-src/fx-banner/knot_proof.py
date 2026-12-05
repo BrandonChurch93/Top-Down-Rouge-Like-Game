@@ -14,7 +14,7 @@ THE SCRIPT PROVES, on the drawn stills against the same tick with no pennant, be
   - under the cure every linked body still wears a pennant: paint is found in the box over its own top line;
   - the cure lays less pale paint than the game's pennant does (the pixels a pennant changed that stand paler
     than PALE of 255 in the still), and the numbers of both are said.
-One PNG into proof/ and the numbers into proof/knot-measured.json. Nothing is repainted.
+One PNG into proof/ and the numbers into proof/knot-<cure>-measured.json. Nothing is repainted.
 """
 import json, os, sys
 import numpy as np
@@ -63,10 +63,11 @@ def main():
     cure = sys.argv[1]
     args = [a for a in sys.argv[2:] if not a.startswith('--') and ':' in a]
     main_sha = sys.argv[sys.argv.index('--main') + 1] if '--main' in sys.argv else 'UNKNOWN'
+    stills = sys.argv[sys.argv.index('--stills') + 1] if '--stills' in sys.argv else 'knot'   # the stills' folders, out/work/<this>_<window>
     out, rows, words = {}, [], None
     for arg in args:
         window, tick = arg.split(':')[0], int(arg.split(':')[1])
-        folder = os.path.join(ROOT, 'out', 'work', f'knot_{window}')
+        folder = os.path.join(ROOT, 'out', 'work', f'{stills}_{window}')
         facts = json.load(open(os.path.join(folder, f'ban-{window}.json')))
         fact = next(f for f in facts if f.get('cure') == cure and f['tick'] == tick)
         over, words = fact['over'], fact['words']
@@ -119,7 +120,7 @@ def main():
     sheet.save(path, optimize=True)
     size = os.path.getsize(path)
     assert size <= 3_000_000, size
-    json.dump({'cure': cure, 'words': words, 'windows': out}, open(os.path.join(HERE, 'proof', 'knot-measured.json'), 'w'), indent=1)
+    json.dump({'cure': cure, 'words': words, 'windows': out}, open(os.path.join(HERE, 'proof', f'knot-{cure}-measured.json'), 'w'), indent=1)
     print(os.path.relpath(path, ROOT), size)
 
 

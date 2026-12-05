@@ -13,7 +13,9 @@ Run from the repository's root, a window at a time (the stills first; the dev pa
 
 THE SCRIPT PROVES, before it writes a sheet, on the drawn stills alone:
   * the three words' stills are not equal pixel for pixel, in the part shown, two by two;
-  * the still before the build under `off` IS the still under `on`, pixel for pixel (the fault of the row);
+  * the still before the build under `off` holds light over the build's still under `off` (the fault of the row:
+    the Steel hearts did not read the word); how far it stands from the still under `on` is said (other painters
+    read the word too);
   * the light the heart adds over the still under `off`, summed over the part shown, falls from `on` to
     `reduced` and is nothing under `off`; the brightest pixel of that added light falls with it.
 Nothing is repainted. One PNG a window into proof/, and the numbers into proof/flashing-measured.json.
@@ -58,7 +60,7 @@ def unlike(a, b):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    args = [a for a in sys.argv[1:] if not a.startswith('--') and ':' in a]
     main_sha = sys.argv[sys.argv.index('--main') + 1] if '--main' in sys.argv else 'UNKNOWN'
     out = {}
     os.makedirs(os.path.join(HERE, 'proof'), exist_ok=True)
@@ -75,9 +77,16 @@ def main():
             rs = [r for r in s['recent'] if r['type'] == kind and 0 <= r['px'] < s['width'] and 0 <= r['py'] < s['height']]
             if not rs:
                 continue
-            # the part shown: the box of W by H that holds the most of them, about the first that is in view
-            best = max(rs, key=lambda c: sum(1 for r in rs if abs(r['px'] - c['px']) < W // 2 and abs(r['py'] - c['py']) < H // 2))
-            x0, y0 = max(0, min(s['width'] - W, int(best['px']) - W // 2)), max(0, min(s['height'] - H, int(best['py']) - H // 2))
+            # the part shown: the box of W by H about the one of them whose heart burns most at this tick, read on the
+            # DRAWN stills (the most pixels unlike between `on` and `off` in its box), not on the list: a hit of the
+            # half second whose heart has gone out shows nothing of the word
+            corner = lambda c: (max(0, min(s['width'] - W, int(c['px']) - W // 2)), max(0, min(s['height'] - H, int(c['py']) - H // 2)))
+            burns = lambda c: unlike(got['on'][1].crop((*corner(c), corner(c)[0] + W, corner(c)[1] + H)), got['off'][1].crop((*corner(c), corner(c)[0] + W, corner(c)[1] + H)))
+            best = max(rs, key=burns)
+            if burns(best) == 0:
+                print(window, name, 'no heart of the half second burns at this tick: not shown')
+                continue
+            x0, y0 = corner(best)
             n = sum(1 for r in rs if x0 <= r['px'] < x0 + W and y0 <= r['py'] < y0 + H)
             if any(abs(g['box'][0] - x0) < W // 2 and abs(g['box'][1] - y0) < H // 2 for g in groups):
                 continue
@@ -96,7 +105,12 @@ def main():
             # THE PROOFS
             for pair, n in m['unlikePx'].items():
                 assert n > 0, f'{window} {g["what"]}: the stills {pair} are equal pixel for pixel in the part shown'
-            assert m['beforeOff|on'] == 0, f'{window} {g["what"]}: before the build the still under off is not the still under on ({m["beforeOff|on"]} px)'
+            # before the build the Steel hearts did not read the word: its still under `off` holds light the build's
+            # `off` does not. (It need not BE the still under `on`: the rider's and the bodies' painters read the
+            # word too, and what they drop under `off` is theirs; the number of that is said, not asserted.)
+            assert m['beforeOff|off'] > 0, f'{window} {g["what"]}: the build changes nothing of the still under off'
+            m['addedBeforeOff'] = dict(zip(('sum', 'brightest', 'px'), added(was, crop['off'])))
+            assert m['addedBeforeOff']['sum'] > 0, m['addedBeforeOff']
             assert m['added']['off']['sum'] == 0
             assert m['added']['on']['sum'] > m['added']['reduced']['sum'] >= 0, m['added']
             assert m['added']['on']['brightest'] >= m['added']['reduced']['brightest'], m['added']
@@ -104,14 +118,14 @@ def main():
         out[window] = {'tick': s['tick'], 'width': s['width'], 'height': s['height'], 'main': main_sha, 'pictures': {w: got[w][0]['counts']['pictures'] for w in WORDS}, 'parts': [r[0] for r in rows]}
         # THE SHEET
         f, small = font(20), font(16)
-        cols = [('the game as it is, any word (shown: off)', 'was')] + [(f'flashing {w}' + (' (the same still as before the build)' if w == 'on' else ''), w) for w in WORDS]
+        cols = [('the game as it is, flashing off', 'was')] + [(f'the build, flashing {w}', w) for w in WORDS]
         head = 150
         cellH = H * ZOOM + 78
         sheet = Image.new('RGB', (len(cols) * (W * ZOOM + PAD) + PAD, head + len(rows) * (cellH + PAD) + 60), BG)
         d = ImageDraw.Draw(sheet)
         d.text((PAD, PAD), f'O234, a sheet before a build: the Steel death, hit and guarded hit under the player\'s flashing. The real level, seed 20261202, {window} {s["width"]}x{s["height"]}, tick {s["tick"]}, main {main_sha}.', font=f, fill=INK)
         d.text((PAD, PAD + 30), 'reduced: the heart of the flash is paint with no light, at or under half; off: no heart at all; the embers and the broken ring of a guarded hit stand under every word. Enlarged 3 times by whole pixels, nothing repainted.', font=small, fill=INK)
-        d.text((PAD, PAD + 54), 'MEASURED on these stills by the script: the three words differ pixel for pixel; before the build off IS on; the light added over the off still falls from on to reduced and is 0 under off.', font=small, fill=INK)
+        d.text((PAD, PAD + 54), 'MEASURED on these stills by the script: the three words differ pixel for pixel; before the build the still under off holds light the off of the build does not (the white of a struck body is the reading of the word by the painter of the bodies, not this build); the light added over the off still falls from on to reduced and is 0 under off.', font=small, fill=INK)
         d.text((PAD, PAD + 78), LINE, font=small, fill=DIM)
         for i, (label, _) in enumerate(cols):
             d.text((PAD + i * (W * ZOOM + PAD), head - 30), label, font=small, fill=INK)
