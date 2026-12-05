@@ -2185,6 +2185,204 @@
         0.0
       ],
       "from": "original/bridge_look_t1.png"
+    },
+    {
+      "name": "ring_stake_0",
+      "file": "ring_stake_0.png",
+      "anchor": [
+        6.928,
+        80.328
+      ],
+      "from": "original/ring_stakes_t1.png"
+    },
+    {
+      "name": "ring_stake_1",
+      "file": "ring_stake_1.png",
+      "anchor": [
+        7.129,
+        77.919
+      ],
+      "from": "original/ring_stakes_t1.png"
+    },
+    {
+      "name": "ring_stake_2",
+      "file": "ring_stake_2.png",
+      "anchor": [
+        6.928,
+        76.312
+      ],
+      "from": "original/ring_stakes_t1.png"
+    },
+    {
+      "name": "ring_stake_3",
+      "file": "ring_stake_3.png",
+      "anchor": [
+        6.828,
+        84.546
+      ],
+      "from": "original/ring_stakes_t1.png"
+    },
+    {
+      "name": "ring_stake_4",
+      "file": "ring_stake_4.png",
+      "anchor": [
+        6.426,
+        77.718
+      ],
+      "from": "original/ring_stakes_t1.png"
+    },
+    {
+      "name": "ring_stake_5",
+      "file": "ring_stake_5.png",
+      "anchor": [
+        6.828,
+        81.533
+      ],
+      "from": "original/ring_stakes_t1.png"
+    },
+    {
+      "name": "ring_stake_6",
+      "file": "ring_stake_6.png",
+      "anchor": [
+        7.129,
+        79.123
+      ],
+      "from": "original/ring_stakes_t1.png"
+    },
+    {
+      "name": "ring_stake_7",
+      "file": "ring_stake_7.png",
+      "anchor": [
+        6.928,
+        78.521
+      ],
+      "from": "original/ring_stakes_t1.png"
+    },
+    {
+      "name": "ring_stake_8",
+      "file": "ring_stake_8.png",
+      "anchor": [
+        7.23,
+        80.931
+      ],
+      "from": "original/ring_stakes_t1.png"
+    },
+    {
+      "name": "ring_stake_9",
+      "file": "ring_stake_9.png",
+      "anchor": [
+        6.828,
+        78.521
+      ],
+      "from": "original/ring_stakes_t1.png"
+    },
+    {
+      "name": "ring_stake_10",
+      "file": "ring_stake_10.png",
+      "anchor": [
+        7.029,
+        79.324
+      ],
+      "from": "original/ring_stakes_t1.png"
+    },
+    {
+      "name": "ring_stake_11",
+      "file": "ring_stake_11.png",
+      "anchor": [
+        6.728,
+        78.521
+      ],
+      "from": "original/ring_stakes_t1.png"
+    },
+    {
+      "name": "ring_blue_0",
+      "file": "ring_blue_0.png",
+      "anchor": [
+        49.317,
+        0.0
+      ],
+      "from": "original/ring_banners_t1.png"
+    },
+    {
+      "name": "ring_blue_1",
+      "file": "ring_blue_1.png",
+      "anchor": [
+        49.103,
+        0.0
+      ],
+      "from": "original/ring_banners_t1.png"
+    },
+    {
+      "name": "ring_blue_2",
+      "file": "ring_blue_2.png",
+      "anchor": [
+        49.21,
+        0.0
+      ],
+      "from": "original/ring_banners_t1.png"
+    },
+    {
+      "name": "ring_blue_3",
+      "file": "ring_blue_3.png",
+      "anchor": [
+        49.317,
+        0.0
+      ],
+      "from": "original/ring_banners_t1.png"
+    },
+    {
+      "name": "ring_broken_lying",
+      "file": "ring_broken_lying.png",
+      "anchor": [
+        23.998,
+        21.488
+      ],
+      "from": "original/ring_stakes_t1.png"
+    },
+    {
+      "name": "ring_broken_stump",
+      "file": "ring_broken_stump.png",
+      "anchor": [
+        7.631,
+        37.754
+      ],
+      "from": "original/ring_stakes_t1.png"
+    },
+    {
+      "name": "ring_broken_loose",
+      "file": "ring_broken_loose.png",
+      "anchor": [
+        20.986,
+        21.488
+      ],
+      "from": "original/ring_stakes_t1.png"
+    },
+    {
+      "name": "ring_gate_barred",
+      "file": "ring_gate_barred.png",
+      "anchor": [
+        172.541,
+        118.009
+      ],
+      "from": "original/ring_gate_t1.png"
+    },
+    {
+      "name": "ring_gate_open_left",
+      "file": "ring_gate_open_left.png",
+      "anchor": [
+        90.647,
+        127.871
+      ],
+      "from": "original/ring_gate_t1.png"
+    },
+    {
+      "name": "ring_gate_open_right",
+      "file": "ring_gate_open_right.png",
+      "anchor": [
+        7.388,
+        127.871
+      ],
+      "from": "original/ring_gate_t1.png"
     }
   ],
   "stand": {
