@@ -72,8 +72,13 @@ const ONLY_WINDOW = process.argv.includes('--only-window');
 // `--out <folder>`: the stills go under that folder of the tree instead (a proof that sets two trees' stills side by side).
 const OUT_AT = process.argv.indexOf('--out');
 const OUT_ASKED = OUT_AT < 0 ? null : process.argv[OUT_AT + 1];
-const FLAGS = ['--wordless', '--whole', '--without', '--as', '--line-of', '--trial', '--window', '--only-window', '--out'];
-const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1) && !(AS !== null && i === AS_AT - 1) && !(LINE_OF !== null && i === LINE_OF_AT - 1) && !(TRIAL !== null && i === TRIAL_AT - 1) && !(WINDOW !== null && i === WINDOW_AT - 1) && !(OUT_ASKED !== null && i === OUT_AT - 1));
+// `--text <pct>[,<pct>...]`: the same moments at those Text sizes too (the setting text_size_pct: 125, 150), each from
+// the files its folder holds for that size (`_t125`); the still's name ends `_t125`. A proof that needs a picture where
+// a larger Text size draws it largest asks it (proof_enlarged.py).
+const TEXT_AT = process.argv.indexOf('--text');
+const TEXT = TEXT_AT < 0 ? [] : process.argv[TEXT_AT + 1].split(',').map((pct) => `t${Number(pct)}`);
+const FLAGS = ['--wordless', '--whole', '--without', '--as', '--line-of', '--trial', '--window', '--only-window', '--out', '--text'];
+const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1) && !(AS !== null && i === AS_AT - 1) && !(LINE_OF !== null && i === LINE_OF_AT - 1) && !(TRIAL !== null && i === TRIAL_AT - 1) && !(WINDOW !== null && i === WINDOW_AT - 1) && !(OUT_ASKED !== null && i === OUT_AT - 1) && !(TEXT_AT >= 0 && i === TEXT_AT - 1));
 const only = new Map();
 for (const a of asked) { const [screen, moment] = a.split('/'); if (moment !== undefined) only.set(screen, [...(only.get(screen) ?? []), moment]); }
 const screens = asked.length > 0 ? [...new Set(asked.map((a) => a.split('/')[0]))] : SCREENS;
@@ -243,7 +248,7 @@ try {
     const family = (await p.page.evaluate(() => window.showcase.layout())).family;
     // The Text sizes: the size the page opens at (no suffix), then each size the folders hold files for
     // (`_t125`: the setting text_size_pct of 125), read from the files' own names.
-    const sizes = [''];
+    const sizes = ['', ...TEXT];
     for (const size of sizes) {
       if (size !== '') await p.page.evaluate((pct) => window.showcase.setTextSize(pct), Number(size.slice(1)));
       const tail = size === '' ? '' : `_${size}`;

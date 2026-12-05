@@ -54,6 +54,8 @@ const STORES_IPAD = /The iPad's are captured sideways, at (\d+) by (\d+) px/;
 const FILM_TIMES = 2;
 /** The four judged windows are of this kind; the others are named by where they come from. */
 export const KINDS = ['judged', 'stores', 'film'];
+/** The word of a place that is a line of words with the icon beside it (the line's box, not the icon's). */
+export const WORDS = 'words';
 
 /** The windows the game is shown or recorded in, each as the window rule lays it. */
 function windowsOf(root, W) {
@@ -105,11 +107,12 @@ export async function drawsOf(root, made) {
     const draws = new Map();
     const sizes = JSON.parse(readFileSync(join(root, RULES), 'utf8')).shapes;
     let how = HOW[0];
-    const keep = (file, scale, win, layout, shown, rect) => {
+    const keep = (file, scale, win, layout, shown, rect, words = false) => {
       if (!(scale > 0)) return;
       const d = draws.get(file) ?? { judged: null, all: null, windows: {} };
       // (`rect`: the box of the element that draws it, in px of the window, where the page gives it one: a proof finds the picture on a still by it.)
-      const at = { scale, window: win.name, layout, how, ...(rect ? { rect: [rect.x, rect.y, rect.width, rect.height] } : {}) };
+      // (`in: 'words'`: an icon beside a line of words: the box is the line's, the icon stands somewhere in it.)
+      const at = { scale, window: win.name, layout, how, ...(rect ? { rect: [rect.x, rect.y, rect.width, rect.height] } : {}), ...(rect && words ? { in: WORDS } : {}) };
       const more = (was) => was === null || HOW.indexOf(how) < HOW.indexOf(was.how) || (how === was.how && scale > was.scale);
       if (win.kind === KINDS[0] && more(d.judged)) d.judged = at;
       if (more(d.all)) d.all = at;
@@ -125,11 +128,12 @@ export async function drawsOf(root, made) {
       const t = tiles[0];
       keep(fileOf(address), t.rect.width / t.source.width, win, layout, [Math.max(...tiles.map((x) => x.source.x + x.source.width)), Math.max(...tiles.map((x) => x.source.y + x.source.height))], rect);
     };
-    const laid = (piece, rect, win, layout, placed = true) => {
+    // (`place`: the box a proof finds the picture by; null where the page gives it none; `words`: the box is a line of words' and the icon stands in it.)
+    const laid = (piece, rect, win, layout, place = rect, words = false) => {
       const l = K.lay(register, piece, rect);
-      const box = placed ? rect : undefined;
-      if (l.kind === 'slices') keep(fileOf(l.address), l.scale, win, layout, undefined, box);
-      else if (l.kind === 'whole') { const row = register.parts[l.part]; const [w, h] = row.turned === true ? [row.size[1], row.size[0]] : row.size; keep(fileOf(l.address), Math.max(l.width / w, l.height / h), win, layout, undefined, box); }
+      const box = place ?? undefined;
+      if (l.kind === 'slices') keep(fileOf(l.address), l.scale, win, layout, undefined, box, words);
+      else if (l.kind === 'whole') { const row = register.parts[l.part]; const [w, h] = row.turned === true ? [row.size[1], row.size[0]] : row.size; keep(fileOf(l.address), Math.max(l.width / w, l.height / h), win, layout, undefined, box, words); }
       else if (l.kind === 'tiles') tiled(l.address, l.tiles, win, layout, box);
       const floor = K.floorOf(register, piece, rect);
       if (floor !== null && floor.address !== null) tiled(floor.address, floor.tiles, win, layout, box);
@@ -145,7 +149,7 @@ export async function drawsOf(root, made) {
           const page = C.compose(file, win.lay, options);
           for (const item of page.items) {
             if (item.kind === 'text') {
-              if (item.icon !== undefined) laid(item.icon.piece, { x: 0, y: 0, width: B.iconWidth(register, item.icon.piece, item.icon.h), height: item.icon.h }, win, layout, false);
+              if (item.icon !== undefined) laid(item.icon.piece, { x: 0, y: 0, width: B.iconWidth(register, item.icon.piece, item.icon.h), height: item.icon.h }, win, layout, item.rect, true);
               continue;
             }
             if (item.piece !== undefined) laid(item.piece, item.rect, win, layout);
@@ -157,7 +161,7 @@ export async function drawsOf(root, made) {
           const box = (w, h) => ({ x: 0, y: 0, width: w * k, height: h * k });
           const walk = (e) => {
             how = HOW[1];
-            if (typeof e.note === 'string' && Array.isArray(e.box)) for (const [name, notes] of offered) if (register.parts[name] !== undefined && notes.some((n) => e.note.startsWith(n))) laid({ part: name, pt }, box(e.box[2], e.box[3]), win, layout, false);
+            if (typeof e.note === 'string' && Array.isArray(e.box)) for (const [name, notes] of offered) if (register.parts[name] !== undefined && notes.some((n) => e.note.startsWith(n))) laid({ part: name, pt }, box(e.box[2], e.box[3]), win, layout, null);
             // A part the record's composer draws for the element's role (ROLED) and its knob.
             how = HOW[2];
             const roled = Array.isArray(e.box) ? roledOf(e) : null;
@@ -165,9 +169,9 @@ export async function drawsOf(root, made) {
               const of = sizes[win.family].sizes[e.role];
               for (const state of roled.states) {
                 const name = state === undefined ? roled.part : register.parts[roled.part]?.states?.[state] ?? roled.part;
-                if (register.parts[name] !== undefined) laid({ part: name, pt }, box(e.box[2], of.groove ?? e.box[3]), win, layout, false);
+                if (register.parts[name] !== undefined) laid({ part: name, pt }, box(e.box[2], of.groove ?? e.box[3]), win, layout, null);
               }
-              if (of.knob !== undefined && register.parts[KNOB] !== undefined) laid({ part: KNOB, pt }, box(of.knob, of.knob), win, layout, false);
+              if (of.knob !== undefined && register.parts[KNOB] !== undefined) laid({ part: KNOB, pt }, box(of.knob, of.knob), win, layout, null);
             }
             for (const c of e.children ?? []) walk(c);
           };

@@ -67,7 +67,7 @@ def flat(elements, ox=0.0, oy=0.0, out=None):
     return out
 
 
-def hidden(layout, rect, unit):
+def hidden(layout, rect, unit, first=False):
     """What a layout draws OVER a picture's box after it, where that hides or dims the picture: the name of the first
     element drawn later that is a dim, or a part of the kit or a plain fill lying over the middle of the box. None
     where nothing is: the picture shows as the page draws it. (The proof of a picture is a still where it shows.)"""
@@ -76,13 +76,15 @@ def hidden(layout, rect, unit):
     want = [v / unit for v in rect]
     at = None
     for i, (e, b) in enumerate(els):
-        if all(abs(b[k] - want[k]) <= NEAR for k in range(len(b))): at = i
+        # (`first`: the first element of that box, for a ground whose dim has the ground's own box)
+        if all(abs(b[k] - want[k]) <= NEAR for k in range(len(b))) and not (first and at is not None): at = i
     if at is None: return 'no element of the layout lies where the measure says'
     mx, my = want[0] + want[2] / 2, want[1] + want[3] / 2
     for e, b in els[at + 1:]:
         over = b[0] <= mx <= b[0] + b[2] and b[1] <= my <= b[1] + b[3]
         if e.get('dim') and over: return e.get('name', 'a dim')
-        if over and (e.get('part') or e.get('fill')) and b[2] * b[3] > want[2] * want[3]: return e.get('name', 'a part')
+        # (`first`: a plain fill of the ground's own size hides it too; a bar's fill on its track does not)
+        if over and (e.get('part') or e.get('fill')) and (b[2] * b[3] > want[2] * want[3] or (first and e.get('fill') and not e.get('part') and b[2] * b[3] == want[2] * want[3])): return e.get('name', 'a part')
     return None
 
 
