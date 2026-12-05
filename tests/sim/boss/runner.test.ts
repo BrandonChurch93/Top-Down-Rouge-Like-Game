@@ -1555,3 +1555,112 @@ describe('the Runner\'s time out of reach, land by land (LR63)', () => {
     expect(f.kit.unreachableMaxS).toBe(f.data.number(name));
   });
 });
+
+describe('the pose word of three stretches of a Runner (LoopOwn.pose; the giants painter\'s line of Dec 5, 2026, 11:41 AM MT for kit/REQUESTS.md)', () => {
+  /** The seconds a shy's opening lasts in these tests: a stand-in of the test, no number of the game. */
+  const SHY_S = 1;
+  /** The pose the role's bag says now, or null where it says none (the phase is the pose then). */
+  const pose = (f: F): string | null => ('pose' in own(f) ? (own(f) as { pose?: string }).pose ?? null : null);
+
+  it('the rest that follows a Caltrop Spill is `spilled`: no word in the tell, the word through the whole rest, no word after it', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    behindIt(f, kitCardNumber('R1', 'When', 'within_L') / 2);
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'caltrop' });
+    expect(pose(f)).toBeNull();
+    untilPhase(f, 'rest');
+    expect(own(f).step).toBe(placeOf(f, 'caltrop'));
+    let rested = 0;
+    while (own(f).phase === 'rest') {
+      expect(pose(f)).toBe('spilled');
+      park(f);
+      tick(f);
+      rested += 1;
+      expect(rested).toBeLessThanOrEqual(restTicks(f) + 1);
+    }
+    expect(rested).toBeGreaterThan(1);
+    expect(pose(f)).toBeNull();
+    // The bag stays JSON: no key of the word is left behind.
+    expect('pose' in own(f)).toBe(false);
+  });
+
+  it('the opening that follows a Wheel and Gore is `gored`: no word in its tell and its charge, the word through the whole opening, no word after it', () => {
+    const f = fixture();
+    reach(f, 'gore');
+    stage(f, middle(f), at(middle(f), 2, kitCardNumber('R3', 'When', 'within_L') / 2));
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'gore' });
+    expect(pose(f)).toBeNull();
+    untilPhase(f, 'strike');
+    expect(pose(f)).toBeNull();
+    untilPhase(f, 'opening');
+    expect(f.fight.open).toBe(true);
+    let stood = 0;
+    while (own(f).phase === 'opening') {
+      expect(pose(f)).toBe('gored');
+      tick(f);
+      stood += 1;
+      expect(stood).toBeLessThanOrEqual(f.ctx.ticks(n(f, 'runner.opening_s')) + 1);
+    }
+    expect(stood).toBeGreaterThan(1);
+    expect(pose(f)).toBeNull();
+  });
+
+  it('the opening that follows a Knife Flick played in the Wheel and Gore\'s place says no word: it is the phase\'s own', () => {
+    const f = fixture();
+    reach(f, 'gore');
+    f.answer = (marks) => (marks.length === 1 ? false : undefined);
+    stage(f, middle(f), at(middle(f), 2, kitCardNumber('R3', 'When', 'within_L') / 2));
+    tick(f);
+    expect(own(f).attack).toBe('flick');
+    untilPhase(f, 'opening');
+    expect(pose(f)).toBeNull();
+  });
+
+  it('a rest that follows a Knife Flick says no word', () => {
+    const f = fixture();
+    reach(f, 'flick');
+    behindIt(f, kitCardNumber('R2', 'When', 'within_L') / 2);
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'flick' });
+    untilPhase(f, 'rest');
+    expect(pose(f)).toBeNull();
+  });
+
+  it('the opening of a shy is `shied`, through the whole of it, and no word after it; a shy in a `spilled` rest takes the word over', () => {
+    let shies = false;
+    const f = signed({ shies: () => (shies ? { openS: SHY_S, coins: 0 } : null) });
+    reach(f, 'caltrop');
+    behindIt(f, kitCardNumber('R1', 'When', 'within_L') / 2);
+    tick(f);
+    untilPhase(f, 'rest');
+    expect(pose(f)).toBe('spilled');
+    shies = true;
+    tick(f);
+    shies = false;
+    expect(own(f)).toMatchObject({ phase: 'opening', shied: true });
+    let stood = 0;
+    while (own(f).phase === 'opening') {
+      expect(pose(f)).toBe('shied');
+      tick(f);
+      stood += 1;
+      expect(stood).toBeLessThanOrEqual(f.ctx.ticks(SHY_S) + 1);
+    }
+    expect(stood).toBeGreaterThan(1);
+    expect(pose(f)).toBeNull();
+  });
+
+  it('a Runner that rides for its gate out of a `spilled` rest says the word no longer', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    behindIt(f, kitCardNumber('R1', 'When', 'within_L') / 2);
+    tick(f);
+    untilPhase(f, 'rest');
+    expect(pose(f)).toBe('spilled');
+    own(f).leaving = true;
+    tick(f);
+    expect(own(f).phase).toBe('gate');
+    expect(pose(f)).toBeNull();
+  });
+});
