@@ -2051,6 +2051,16 @@ export class SceneModel {
         it.stateSince = act.since;
         it.until = act.until;
         it.card = act.card;
+        // The aim of its act, in `angle` (asked by the giants' painter on Dec 5, 2026, 4:14 AM MT, on the
+        // lead's word to it of 4:02 AM MT, "the scene hands a boss's aim": the Quarrelmaster's crossbow is a
+        // layer its painter turns at his shoulder). The rules' own way, Enemy.act.dir, and nothing of a
+        // fight's bag: for a boss of a role the fight's frame writes it on every tick from its bag's aim
+        // (src/sim/boss/index.ts, `body.act`), so it stands at rest as in a tell.
+        // PICK (src/contracts/world.ts l.109 to l.115 give an enemy's item no meaning of `angle`, and no line
+        // of the plan names a field for an aim): radians as atan2(y, x) on the state's ground, 0 to the right
+        // and a quarter turn down the screen, as every other item's `angle`; not mirrored by `facing`; a way
+        // of no length, and a body with no act, say 0 as before. The line of the contract is the lead's to lay.
+        if (act.dir.x !== 0 || act.dir.y !== 0) it.angle = Math.atan2(act.dir.y, act.dir.x);
         // The wind-up a stand-in shows by code (kinds.ts, windShare): a regular's and an elite's own act.
         if (WIND_UP_FORMS.includes(e.form)) {
           it.wind = windShare(act.state, act.since, act.until, now + a);
