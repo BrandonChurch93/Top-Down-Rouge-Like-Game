@@ -18,6 +18,11 @@
 //                    the scene will under the floors' ask, so the game's painter lays the Bridge's deck (look.ts,
 //                    DECK); the files ...-deck-...; without it the same ride shows the field's floor
 //   --wait <s>       after the ride the knight stands for so many seconds of the rules' clock (what falls lies where it fell)
+//   --walk <n>       n stills of the place at n ticks one after the other, `...-walk-0` to `...-walk-<n-1>` (the knight
+//                    stands, the rules alone move what moves), and `...-walk-bare`, the last tick without the rules' bodies;
+//                    --walk-from <tick>: the first of them is that tick's (the knight stands on until then)
+//   --probe <s>      no still: after the ride and the wait the knight stands for so many seconds more and the rules' bodies
+//                    inside the view are printed every sixth tick (to find the tick at which a body walks over a place)
 //   --things         one more still, `...-with-things`: stand-in gems (--tiers, in rows --rows L from the view's middle) and
 //                    pickups (--kinds) laid into a copy of the state the scene is shown, drawn by the game's painters
 //   --no-walls       the stand-ins and the door alone (before a working picture exists)
@@ -186,6 +191,15 @@ try {
     if (got.end !== 'reached') { failed = true; console.error(`walls still: ${name}: the rider did not reach his place (${got.end})`); }
     const stood = wait > 0 ? await page.evaluate(([w]) => window.wallsDev.stand(w), [wait]) : null;
     if (stood !== null) { got.tick = stood.tick; got.clockS = stood.clockS; got.enemies = stood.enemies; }
+    if (typeof a.probe === 'string') {
+      for (let i = 0; i < Number(a.probe) * 10; i++) {
+        const now = await page.evaluate(() => window.wallsDev.ticks(6));
+        const seenNow = now.bodies.filter((q) => Math.abs(q.x - now.view.x) < now.view.w / 2 && Math.abs(q.y - now.view.y) < now.view.h / 2);
+        console.log(`walls still: probe: ${name}: tick ${now.tick}, view ${now.view.x.toFixed(2)}, ${now.view.y.toFixed(2)}, knight ${now.rider.x.toFixed(2)}, ${now.rider.y.toFixed(2)}, bodies ${now.bodies.length}, in view:${seenNow.map((q) => ` ${q.id} ${q.body.replace('enemy_la1_', '')} (${(q.x - now.view.x).toFixed(2)}, ${(q.y - now.view.y).toFixed(2)})`).join('')}`);
+      }
+      await context.close();
+      continue;
+    }
     const held = a['own-view'] ? null : await page.evaluate(([r, g]) => window.wallsDev.hold(true, r, g), [right && !gate, gate]);
     const view = await page.evaluate(() => window.wallsDev.viewNow());
     const shots = [];
@@ -252,6 +266,29 @@ try {
       await page.evaluate(() => window.wallsDev.bodies(false));
       standIns = { laid, count, rules };
     }
+    // --walk <n>: n stills of this place at n ticks one after the other (the first is this tick's), the knight
+    // standing, the rules alone moving what moves; then one still of the last tick WITHOUT the rules' bodies (a copy
+    // of the state that holds no enemy), against which a sheet reads a walking body back from the drawn picture.
+    let walk = null;
+    if (typeof a.walk === 'string') {
+      const n = Number(a.walk);
+      if (!Number.isInteger(n) || n < 2) throw new Error('--walk names how many ticks, two or more');
+      walk = { ticks: [], bare: null };
+      // --walk-from <tick>: the knight stands on until the rules' clock holds that tick, and the first still is its
+      const from = typeof a['walk-from'] === 'string' ? Number(a['walk-from']) : got.tick;
+      if (!Number.isInteger(from) || from < got.tick) throw new Error(`--walk-from names a tick at or after this one (${got.tick})`);
+      for (let k = 0; k < n; k++) {
+        const now = await page.evaluate(([t]) => window.wallsDev.ticks(t), [k === 0 ? from - got.tick : 1]);
+        if (now.tick !== from + k) throw new Error(`--walk: the rules' clock holds tick ${now.tick}, not ${from + k} (the run is over?)`);
+        const kind = `walk ${k}`;
+        shots.push([kind, await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
+        walk.ticks.push({ kind, ...now });
+      }
+      const held = await page.evaluate(() => window.wallsDev.bare(true));
+      shots.push(['walk bare', await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
+      await page.evaluate(() => window.wallsDev.bare(false));
+      walk.bare = { kind: 'walk bare', tick: walk.ticks[n - 1].tick, bodiesOfTheRulesLeftOut: held };
+    }
     let walls = null;
     if (withWalls) {
       walls = await page.evaluate(([b, p]) => window.wallsDev.walls(b, p), [`/${WALLS_OUT}/`, wallsPack]);
@@ -267,7 +304,7 @@ try {
       const bytes = pngBytes(shot.url);
       const file = `${OUT}/walls-${name}-${where}${kind.replace(/ /g, '-')}.png`;
       writeFileSync(at(file), bytes);
-      facts.push({ file, window: name, width, height, seed, level: started.level, bounds: started.bounds, deck, things, standInBodies: standIns, gates, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view, held, alpha: ALPHA, corner: bridge ? `the Bridge's ${lower ? 'lower' : 'upper'} wall, ${along} L along` : side ? `the ${right ? 'right' : 'left'} wall's middle` : gate ? `the ${lower ? 'lower' : 'upper'} wall's middle` : `${lower ? 'lower' : 'upper'} ${right ? 'right' : 'left'}`, walls: shot.counts.walls, carried: shot.counts.carried, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standIns, standInIds: shot.counts.standInIds, sha256: createHash('sha256').update(bytes).digest('hex') });
+      facts.push({ file, window: name, width, height, seed, level: started.level, bounds: started.bounds, deck, things, standInBodies: standIns, walk, gates, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view, held, alpha: ALPHA, corner: bridge ? `the Bridge's ${lower ? 'lower' : 'upper'} wall, ${along} L along` : side ? `the ${right ? 'right' : 'left'} wall's middle` : gate ? `the ${lower ? 'lower' : 'upper'} wall's middle` : `${lower ? 'lower' : 'upper'} ${right ? 'right' : 'left'}`, walls: shot.counts.walls, carried: shot.counts.carried, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standIns, standInIds: shot.counts.standInIds, sha256: createHash('sha256').update(bytes).digest('hex') });
       console.log(`walls still: ${file}  ${width}x${height}  ${started.level}, seed ${seed}, tick ${got.tick} (${Number(got.clockS).toFixed(2)} s), rider at ${got.x.toFixed(2)}, ${got.y.toFixed(2)}, bodies ${got.enemies}; ${kind}: parts ${shot.counts.parts}, pictures ${shot.counts.pictures}, stand-ins ${shot.counts.standIns}`);
     }
     console.log(`walls still: ${name}: laid by the page (STATED until read from the still): ${JSON.stringify(held)}`);

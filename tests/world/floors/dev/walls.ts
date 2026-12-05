@@ -423,6 +423,34 @@ const wallsDev = {
     return bodies.length;
   },
   /**
+   * `n` ticks of the rules more, the knight standing as in `stand` (no steer; an open reward answered as on the
+   * ride): for stills of one place tick by tick (the lead's order of Dec 5, 2026, 12:51 AM MT: "a Boar Raider
+   * WALKING ... tick by tick (six ticks)"). Gives the tick, the view and the rules' own bodies after them. The
+   * rules alone move what moves.
+   */
+  ticks(n: number): { tick: number; view: { x: number; y: number; w: number; h: number }; rider: { x: number; y: number }; bodies: { id: number; x: number; y: number; body: string; radius: number }[] } {
+    const sim = need();
+    for (let i = 0; i < n && sim.state.run.end === null; i++) {
+      const report = sim.step(overlayInputs(sim.state) ?? [{ type: 'steer', x: 0, y: 0 }]);
+      scene.tick(sim.state, report.events);
+    }
+    shown = null;
+    const st = sim.state;
+    return { tick: st.clock.tick, view: { x: st.view.x, y: st.view.y, w: st.view.w, h: st.view.h }, rider: { x: st.rider.pos.x, y: st.rider.pos.y }, bodies: st.enemies.filter((e) => !e.gone).map((e) => ({ id: e.id, x: e.pos.x, y: e.pos.y, body: String(e.body), radius: e.radius })) };
+  },
+  /**
+   * THE GROUND WITHOUT THE RULES' BODIES, for a sheet that must read a walking body back from the DRAWN picture
+   * (the still with it against the still without): the scene is shown a COPY of the state that holds no enemy.
+   * The rules' state is not touched. `false` gives the run's own state back. Gives how many the rules hold.
+   */
+  bare(on: boolean): number {
+    const st = need().state;
+    if (!on) { shown = null; scene.tick(st, []); return st.enemies.length; }
+    shown = { ...st, enemies: [] } as State;
+    scene.tick(shown, []);
+    return st.enemies.length;
+  },
+  /**
    * STAND-IN MARKS OF THIS PAGE, for a sheet that must show a mark lapping a wall: the scene is shown a COPY of
    * the state that holds these hazards beside the run's own (the rules' state is not touched; a stand-in hurts
    * nobody: no rule ever reads the copy). Each is a tell of the class `cls`, whole (no clip at the walls), drawn

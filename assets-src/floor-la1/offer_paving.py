@@ -7,8 +7,8 @@ stay), (d) the loud paving of d45fe8dc as the measure").
 NOTHING OF THE GAME IS CUT and no take is made: it writes six files, paving_a_quiet.png to paving_f_quiet.png, each
 made from the kept loud piece of that letter, with offer.json, into the folder it is given. The still's script lays
 assets-src/ under out/ by links with those six in place and packs it with the game's own packer (--offer).
-  ruled    each px drawn toward the piece's own middle colour by make.py's QUIET (ground.quiet): it must make the kept
-           twins px for px, and says so;
+  ruled    each px drawn toward the piece's own middle colour by make.py's QUIET (ground.quiet with no fine step):
+           the ruling of Dec 4, 4:00 PM MT, the kept twins until the lead's pick of Dec 5, 12:51 AM MT;
   quarter  the same sum by QUARTER;
   loud     by nothing: the loud piece's own px under the twin's name (the paving of d45fe8dc);
   fine     MY OFFER: the piece is parted in two by a soft blur of FINE_PX (laid over the px that hold any paint,
@@ -16,7 +16,8 @@ assets-src/ under out/ by links with those six in place and packs it with the ga
            neighbour's, the patch's shade) is drawn toward the piece's own middle colour by make.py's QUIET, as ruled;
            THE FINE (the piece less its blur: a joint's dark line, a face's lit edge, the grain) is laid back WHOLE.
            The middle colour is the piece's own, as the ruling's is, and not the ground's: the hue stays, and `ruled`
-           and `fine` differ in the fine step alone.
+           and `fine` differ in the fine step alone. SINCE THE LEAD'S PICK of Dec 5, 12:51 AM MT ((c)) this is
+           make.py's own sum (ground.quiet with QUIET_FINE_PX): it must make the kept twins px for px, and says so;
 Alpha is not touched in any of the four. The PICKS stand in PICK below and nowhere else; none is a number of the game.
 It writes, for each piece, the step (the mean distance of the luminance between neighbouring px of the body) and
 the spread (the luminance's 5th to its 95th of a hundred) of the twin and of the loud piece."""
@@ -24,34 +25,19 @@ import hashlib, json, os, sys
 sys.dont_write_bytecode = True
 import numpy as np
 from PIL import Image
-from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from ground import quiet  # noqa: E402 (the ruling's own sum, as make.py runs it)
-from make import QUIET, QUIET_BODY, QUIET_SUFFIX  # noqa: E402
+from make import QUIET, QUIET_BODY, QUIET_FINE_PX, QUIET_SUFFIX  # noqa: E402
 
 # 'quarter': the lead's order names it ("a quarter of the way"). 'fine_px': the blur that parts the large from the
 # fine, in px of the piece's file (by eye, on the six pieces at three times their size: at one px the joints go pale
 # with the faces; at two and over the faces keep nearly all their light; a blur of this width keeps the joints' line
 # and tones the faces). 'fine_large': how far the large is drawn to the middle colour: the ruled share.
-PICK = {'quarter': 0.25, 'fine_px': 1.5, 'fine_large': QUIET}
+PICK = {'quarter': 0.25, 'fine_px': QUIET_FINE_PX, 'fine_large': QUIET}
 LUM = np.array([0.299, 0.587, 0.114])
 WAYS = ('ruled', 'quarter', 'fine', 'loud')
-
-
-def fine(rgba, share, blur_px, body_alpha):
-    a = np.asarray(rgba).astype(np.float64)
-    body = a[..., 3] >= body_alpha
-    mid = np.median(a[..., :3][body], axis=0)
-    w = (a[..., 3] > 0).astype(np.float64)
-    den = np.maximum(ndimage.gaussian_filter(w, blur_px), 1e-6)
-    low = np.stack([ndimage.gaussian_filter(a[..., c] * w, blur_px) / den for c in range(3)], axis=-1)
-    b = a.copy()
-    b[..., :3] = mid + (low - mid) * (1.0 - share) + (a[..., :3] - low)
-    q = np.clip(np.rint(b), 0, 255).astype(np.uint8)
-    assert (q[..., 3] == np.asarray(rgba)[..., 3]).all(), 'the alpha moved'
-    return q
 
 
 def read(q, body):
@@ -80,10 +66,10 @@ def main():
         la = np.asarray(loud)
         if way == 'ruled': q = quiet(loud, QUIET, QUIET_BODY)[0]
         elif way == 'quarter': q = quiet(loud, PICK['quarter'], QUIET_BODY)[0]
-        elif way == 'fine': q = fine(loud, PICK['fine_large'], PICK['fine_px'], QUIET_BODY)
+        elif way == 'fine': q = quiet(loud, PICK['fine_large'], QUIET_BODY, PICK['fine_px'])[0]
         else: q = la.copy()
         assert q.shape == kept.shape and (q[..., 3] == kept[..., 3]).all(), (name, 'the size or the alpha is not the kept twin\'s')
-        if way == 'ruled': assert (q == kept).all(), (name, 'ruled does not make the kept twin')
+        if way == 'fine': assert (q == kept).all(), (name, 'fine does not make the kept twin')
         if way == 'loud': assert (q == la).all()
         Image.fromarray(q, 'RGBA').save(os.path.join(folder, twins[name + QUIET_SUFFIX]))
         body = la[..., 3] >= QUIET_BODY

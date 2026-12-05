@@ -23,6 +23,9 @@ gate is a rail with a point for each bar, and what tells it as a gate must be th
 THE LESSER OFFER `shade`: the side gate as it is kept, with the ONE SOFT SHADE of `way` in the ladder's place and
 nothing else: no far end's side, the sill whole (the ruling's (b) alone, as the upper and the lower gate have it).
 `now`: the side gates as they are kept, through the same door: it must make the kept files, and says so.
+SINCE THE LEAD'S RULING of Dec 5, 2026, 1:06 AM MT ("THE LESSER OFFER IS CUT (one soft shade in the ladder's place,
+nothing else); the far end's side is NOT cut") the lesser offer IS the kept side gate: make.py's side_gate_shade
+lays it, `shade` must make the kept files as `now` does, and `way` (the far end's side, not cut) stays an offer.
 THE PICKS of this offer stand in PICK below and nowhere else; none is a number of the game."""
 import hashlib, io, json, os, sys
 sys.dont_write_bytecode = True
@@ -133,7 +136,7 @@ def main():
         if n == 'make.json': continue
         differ[n] = hashlib.sha256(data).hexdigest()
         open(os.path.join(folder, n), 'wb').write(data)
-    if name == 'now': assert not differ, sorted(differ)
+    if name in ('now', 'shade'): assert not differ, sorted(differ)        # `shade` is the kept gate since Dec 5, 1:06 AM MT
     kept_part = json.load(open(os.path.join(HERE, 'part.json')))
     made_part = json.loads(out['part.json'])
     kf, mf = {f['name']: f for f in kept_part['frames']}, {f['name']: f for f in made_part['frames']}
