@@ -39,11 +39,101 @@ export interface Row {
 }
 
 /** The files of the walk. */
-export const ROWS: readonly Row[] = [];
+export const ROWS: readonly Row[] = [
+  {
+    file: 'src/scenes/level/dev/demo-state.ts', owner: 'the scene\'s builder (F)', sets: ['bare', 'wave', 'boss', 'health'],
+    reason: 'The demo states of the scene\'s dev page, stills and tests: a fixture with bodies, marks and things laid by the adders, the wave\'s clock, the boss\'s record and three healths written; "No module of the rules runs here" (its head).',
+  },
+  {
+    file: 'src/scenes/level/dev/dev.ts', owner: 'the scene\'s builder (F)', sets: ['start', 'health', 'place'],
+    reason: 'The scene\'s dev page: a first ride\'s start with the page\'s own view (viewOf of the canvas\'s shape and one top share: no strip of a bar, no tray); elites of the demo state placed by hand. The health the reader sees is the page\'s own memory of one (hurtOf), not the state\'s: the reader cannot tell them apart.',
+  },
+  {
+    file: 'src/scenes/level/dev/lands.ts', owner: 'the scene\'s builder (F)', sets: ['boss'],
+    reason: 'The dev page of the lands\' floors: the demo state emptied to the rider alone, its boss\'s record set to none.',
+  },
+  {
+    file: 'src/world/bodies/dev/dev.ts', owner: 'the bodies\' painter (Q3)', sets: ['start'],
+    reason: 'The dev page of the painted bodies: a first ride\'s start with viewOf of the canvas\'s shape alone (no top strip), kept alive where asked; ridden by inputs.',
+  },
+  {
+    file: 'src/world/effects/dev/dev.ts', owner: 'the effects\' painter (Q7)', sets: ['start'],
+    reason: 'The dev page of the effects: a first ride\'s start, or a replay\'s start with its view changed to the page\'s own field unless the page is asked for the ride as recorded.',
+  },
+  {
+    file: 'src/world/marks/dev/cut-state.ts', owner: 'the marks\' painter (Q6)', sets: ['bare', 'place'],
+    reason: 'The states of the sheet of the paint cut at walls (MARKS 22): a fixture with the view held at a wall and the rider placed in it.',
+  },
+  {
+    file: 'src/world/marks/dev/cut.ts', owner: 'the marks\' painter (Q6)', sets: ['wave'],
+    reason: 'The dev page of the cut: it draws a state at a tick it names, and writes the tick, the wave\'s clock and the gate\'s tick for the scene\'s model.',
+  },
+  {
+    file: 'src/world/marks/dev/pack-state.ts', owner: 'the marks\' painter (Q6)', sets: ['bare'],
+    reason: 'The state of the dev page of a pack under ice: two packs and two marks beside the rider, from the rules\' own fixture.',
+  },
+  {
+    file: 'src/world/marks/dev/pack.ts', owner: 'the marks\' painter (Q6)', sets: ['wave'],
+    reason: 'The dev page of a pack: it draws pack-state.ts\'s state at a tick it names, and writes the tick, the wave\'s clock and the gate\'s tick.',
+  },
+  {
+    file: 'src/world/marks/dev/ride.mjs', owner: 'the marks\' painter (Q6)', sets: ['start'],
+    reason: 'A ride of one level kept as a replay: the test rider\'s start with the window\'s view from a window rule of two words (shareOf, familyOf), so the view is w, h and the top strip, with no view of a bar\'s kind and no bar told. A replay it writes is not a player\'s ride.',
+  },
+  {
+    file: 'src/world/marks/dev/rides-cover.mjs', owner: 'the marks\' painter (Q6)', sets: ['wave'],
+    reason: 'The measure of how much of a mark the bodies cover: its stored rides are played from their whole starts; its --dense state is pack-state.ts\'s, with the tick and the wave\'s clock written for the scene\'s model.',
+  },
+  {
+    file: 'src/world/rider/dev/level.ts', owner: 'the knight\'s painter (Q4)', sets: ['start', 'fights', 'wave'],
+    reason: 'The painted rider in the real level: a replay\'s start, with the page\'s own view where the window has another shape (its PICK); lordStart changes the level, keeps the knight alive, and writes the fights done and the wave\'s clock to one tick before the lord.',
+  },
+  {
+    file: 'src/world/rider/dev/wall-ride.mjs', owner: 'the knight\'s painter (Q4)', sets: ['start'],
+    reason: 'The ride to a rise at the top wall, kept as a replay: a stored ride\'s start with its level changed and the window\'s view from a window rule of two words (shareOf, familyOf): w, h and the top strip, no view of a bar\'s kind, no bar told. A replay it writes is not a player\'s ride.',
+  },
+  {
+    file: 'src/world/sheets/dev/level.ts', owner: 'the sheets\' builder (Q1)', sets: ['start'],
+    reason: 'The test pack in the real level: a first ride\'s start with viewOf of the canvas\'s shape alone; its replays are played from their whole starts.',
+  },
+  {
+    file: 'tests/world/floors/dev/courtyard-ride.ts', owner: 'the floors\' builder (Q2)', sets: ['start'],
+    reason: 'The rider of the Walled Courtyard\'s dev page and of its test: a first ride\'s start with the level changed and viewOf of a shape alone.',
+  },
+  {
+    file: 'tests/world/floors/dev/walls.ts', owner: 'the floors\' builder (Q2)', sets: ['start'],
+    reason: 'The dev page of the map walls: a first ride\'s start with the level changed and viewOf of the canvas\'s shape and the composed strip\'s share; no view of a bar\'s kind, no bar told.',
+  },
+  {
+    file: 'tools/playproof.mjs', owner: 'the capture\'s builder (I)', sets: ['start'],
+    reason: 'handRider alone: a first ride\'s start as the rules give it, ridden by a hand-made rider that plays only with --fake or --hand-rider (its PICK). The proof\'s own rides are made through windowStart and recordRide.',
+  },
+];
 
 /**
  * The test beds outside the walk that the ruling names (row 4 and the beds of row 15 of the survey): they
  * "stay as they are and stand in the list with their reason". The walk does not go through tests/ beyond its
  * dev and measure folders: a test bed may set a state by hand.
  */
-export const BEDS: readonly Row[] = [];
+export const BEDS: readonly Row[] = [
+  {
+    file: 'tests/ui/binders/boss_helpers.ts', owner: 'the screens\' builder (G), by its folder', sets: ['boss'],
+    reason: 'Row 4 of the survey. warn() puts a boss\'s record in the state "as the boss module would hold it", with no fight done: the bed of the tests of the two boss binders.',
+  },
+  {
+    file: 'tests/sim/boss/lords/ride-suite.ts', owner: 'the lords\' builder (L1)', sets: ['start', 'fights', 'wave', 'health', 'place'],
+    reason: 'A bed of row 15. Level 10 of a land ridden to its end on the real loop: the fights before the lord written done and the wave\'s clock set one tick before him; the knight\'s health and place written where a test asks.',
+  },
+  {
+    file: 'tests/sim/boss/lords/union-ride.ts', owner: 'the lords\' builder (L1)', sets: ['start', 'fights', 'wave', 'health'],
+    reason: 'A bed of row 15. The ground of the lords\' union tests: a lord\'s fight in the real loop, begun one tick before him, the knight\'s health held.',
+  },
+  {
+    file: 'tests/sim/boss/warlord-ride.ts', owner: 'the roles\' builder (J2)', sets: ['start', 'fights', 'wave', 'health'],
+    reason: 'A bed of row 15. A ridden fight of the Skull-Banner Warchief in the real loop: begun at its fight where asked, the knight\'s health held outside the fight where asked.',
+  },
+  {
+    file: 'tests/sim/director/driver.ts', owner: 'the enemies\' builder (D)', sets: ['start', 'fights'],
+    reason: 'A bed of row 15. The bed of the director\'s tests: the loop with the two real modules of the part and a stub for every other; a fight written done where a test asks.',
+  },
+];
