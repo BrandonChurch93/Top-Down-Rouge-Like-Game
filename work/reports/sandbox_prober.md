@@ -2,6 +2,62 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 12:16 AM MT: on the main T44 leaves (f66c178e): the first ride by touch to the first Level up; the cost of the drawing (O1252), the row after the kit pack moved
+
+This commit holds this report and no code; it stands over 7cef0f0f, which is the sha handed in for T45.
+Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs; each run alone on the machine; disk
+9.3 GB free of 25. UNKNOWN in every line below: the times on a real iPad, phone or graphics card.
+
+1. THE FIRST RIDE (the lead's ask of 11:50 PM, for Brandon's play notes). MEASURED on dist built from
+   f66c178e, by the tools' doors (launch, serveDist of tools/browser.mjs; framesScript, framePauses,
+   windowSpecs, SEAM of tools/playproof.mjs; openRules of tools/lib/replay-run.mjs; the stall length read
+   by name, frameStallPauseS()). The plain address, touch and a mobile page, a real tap on Ride at the
+   Title, the stick held in the low zone and turned a new way every 2 s, each Pause the ride lays on itself
+   Resumed by a tap, to the first Level up. The script is not committed (a measure, /tmp/firstride.mjs).
+
+   | shape, canvas | Pauses by itself | to the Level up | gaps: median, p95, longest | at the Level up |
+   |---|---|---|---|---|
+   | iPad 1024x768 at scale 1 | 0 | 23.0 s, step 1,200 (a second run: 19.3 s, step 1,008) | 100, 183, 500 ms | 383 ms |
+   | upright phone 393x852 at scale 1 | 0 | 34.4 s, step 2,024 | 50, 83, 433 ms | 183 ms |
+   | iPad 2048x1536 (scale 2), the device's own | 14, each after a frame over the stall length | not reached in 242 s (740 steps) | 600, 950, 1,417 ms | none |
+   | upright phone 1179x2556 (scale 3), its own | 3, the same cause | not reached (see 2) | 683, 1,067, 1,483 ms | none |
+
+   Tap on Ride to the ride's first picture: 688 ms (iPad), 509 ms (phone). Page faults 0 in all four.
+   The longest gap on the smaller canvas is both times the ride's FIRST frame (step 0: 500 ms of a median
+   100; 433 of 50), then 350 ms at step 1 on the iPad: STATED, the one place of the first ride where a real
+   card could come near the stall length. On the device's own canvas the software card's median frame is
+   itself over the stall length, so every Pause there is the card's and no finding (the lead's rule of
+   11:32 PM); the first comes at 2.7 to 2.8 s on both shapes.
+   The tool's own leg, `node tools/playproof.mjs --frames --pairs ipad-touch,phoneUpright-touch`, exit 0:
+   it rode only phoneUpright-touch, at 1179x2556 and scale 1, which the page does not lay as the phone;
+   3 stall Pauses in 20.1 s, no Level up. Given to the tool's owner by the lead.
+
+2. THE THUMB (ruled by the lead at 12:04 AM, the second pick; a row for the round after T45, not mine).
+   MEASURED on the upright phone 393x852: the Pause lays Resume at x 35 to 183, y 670 to 726; Settings at
+   x 191 to 358, y 670 to 726; Restart and Leave under them (y 734 to 786). The steering thumb rests at
+   (196, 682). A Pause that opens by itself under a held thumb: the lift presses nothing; the thumb's next
+   tap at its place opens Settings (the ride on the phone's own canvas ended there). Restart and Leave ask
+   first (src/app/core.ts l.1041 to 1042), so no ride is lost by it. The ruling: a Pause the player did
+   not ask for takes no press for a short deaf moment after it opens; the layout stays.
+
+3. THE COST OF THE DRAWING (kit/addenda/028, rule 4; row O1252; the lead's Q2 ruling of 11:33 PM: run on a
+   landed main whenever a pack or the scenes listing moved; T44 made the kit pack anew). MEASURED on
+   f66c178e, 12:04:33 to 12:15:25 AM MT, alone, `node tests/doorways/draw-cost-check.mjs`, exit 0 (the
+   check's three files laid beside main's tree from 7cef0f0f for the run and taken away after; dist built
+   by the check from main's tree):
+
+   | main | ride, window | draw calls a frame | the frame at the 95th of 100 (3 runs, the middle) | bodies |
+   |---|---|---|---|---|
+   | f66c178e (T44) | judged/la1-1-none-seed-20261202-ipad.json, steps 42,151 to 42,250, ipad 2048x1536 | 22.88 (median 24, 16 to 28; drawElements 2,288 over the 100) | 440.60 ms (440.60, 449.70, 426.00) | 153 to 156 |
+   | c413a0df (11:33 PM, before T44) | the same | 22.88 | 427.3 ms | 156 |
+
+   The draw calls are the same to the hundredth; the frame's time is 3.1 in a hundred slower, inside the
+   rule's tenth and inside one machine's spread between runs (426 to 450 ms). State equal to the rules
+   played under Node at step 42,250 in each run. Nine stored rides were read; one is the iPad window's own.
+
+NOT DONE: the ledger and the played lines on T45's cut (ONE sha only if a byte differs), when the lead
+names the cut; the draw-cost row again on the main T45 leaves (the 2048 lay moves the packs).
+
 ## Dec 4, 2026, 11:33 PM MT: the ONE sha for T45: the played row and the heavy ride, on the main of t43; the cost of the drawing before the packs ride (O1252), today's row
 
 Code rev c413a0df (agent/packs): df56ef8e (the played row) merged with main e72159e3 (the main t43 leaves) as
