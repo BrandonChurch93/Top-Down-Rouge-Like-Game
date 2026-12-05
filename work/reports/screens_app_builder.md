@@ -1,3 +1,49 @@
+## THE CHEST'S EDGE MARKER SHOWS A CHEST AND IS TURNED TO ITS SIDE (O1622; the lead's orders of Dec 5, 11:50 AM and 12:04 PM MT, a fault of the first ten minutes), ONE child over the marker-foot child be04b5f0: branch agent/screens-chest-marker
+
+src/data/MANIFEST.json DOES NOT MOVE (MEASURED: `git diff --stat be04b5f0 HEAD -- src/data/MANIFEST.json src/ui/layouts src/data/ui assets-src/ui-kit`: nothing). No layout, kit part or style moves: nothing for the sheets' painter. Written 12:29 PM MT, Dec 5 (clock read).
+
+THE TWO FAULTS (SEEN by the second eye on main 1fe21cdc; MEASURED red here):
+1. AN EMPTY PLATE. The composed file (research/round7/compose/layouts/hud/hud_chest_arrow_upright_phone.json l.984) names the chest's picture `art/cache/chest_ordinary.webp`, a file of the composing's own cache: it is not in the site and names no item, so the composer laid its stand-in; and `guideMarkers` set the composer's `off`, which halved the plate's strength. A pane of glass with nothing in it.
+2. NEVER TURNED. src/ui/edge-marker.ts `place` gives the plate its side's turn (`rotate`), and src/ui/compose.ts turned only an icon that stands alone (R118): the plate at the left border pointed INTO the window, and on the top and bottom it lay unturned (small, in an upright box).
+
+RED FIRST: 13ec5315198c71af80e9b11032cc516c7a3be52e, tests/ui/chest-marker.test.ts. MEASURED on be04b5f0's src: 17 of 18 red. It lays one chest beyond each of the four sides in each of the four windows of config/showcase.json on a ride begun by the game's own door, and asks: the plate whole at the composed strength; the chest's piece inside it, whole, in its own colours; the plate in the styles' `dimmed` state and that state leaving less light than a threat's chevron keeps; nothing of the marker drawn as an empty plate; THE PLATE'S POINT LIES OFF THE SIDE IT IS PINNED ON (the tip of the turned picture is beyond the box's middle toward that side); the turned picture fills the element's box.
+
+THE CURE: 1a7fe98f108dfa4bc98ac6b2e4ec929ebbd3880d.
+- src/ui/edge-marker.ts: `CHEST_MARK`, `CHEST_PIECE`; `guideMarkers(..., cued, cut?)`: the chest's marker is no longer `off`; its plate child takes compose's `DIMMED_STATE`; its "chest mark" child becomes the kit's piece where the kit has cut it (the picture and its fit taken off). The elite's marker is as it was.
+- src/ui/compose.ts: `DIMMED_STATE`; `TURNING_PARTS`; a turning part is told its element's turn (the painter's `turned()` draws any item with a turn about its box's middle) and, where the turn is a quarter, is given the element's box turned back, so the picture keeps its shape and fills the box once turned.
+- src/app/game.ts: one argument, the page's own question of the register (`cut`).
+- tests/ui/guide-markers.test.ts: the chest's marker is dimmed by its plate's state, the elite's by `off`.
+
+PICKS (3, each marked in the code with the plan's file and line; LINES FOR work/PICKS.md, which is the lead's):
+1. src/ui/edge-marker.ts `CHEST_PIECE = 'chest.front.closed'`: the kit's painted chest seen from the front, closed (KIT 24, "a working look, not approved"). `icon.single.chest` is the Upgrades' single with its arrow and says another thing. To undo: one name.
+2. src/ui/edge-marker.ts, "dimmer than threat chevrons" (BALANCE-feel.md l.128 names no measure): the styles' own `dimmed` state ON THE PLATE ALONE; the chest keeps its own colours. The first cut dimmed both and the chest did not read as a chest at the game's size (SEEN, the still of 12:14 PM). To undo: one line.
+3. src/ui/compose.ts `TURNING_PARTS = ['marker.chest']`: the one part the fault names. `tooltip.pointer` (39 elements) and `path.dash` carry a `rotate` in the committed files and stay unturned (the lead, 12:04 PM: a row of their own, sent to the mapper).
+
+THE ELITE'S MARKER (asked, one line; READ, src/ui/edge-marker.ts and compose.ts l.1061): it needs no turn of its own. Its backing is a square by code and its arrow is an icon that stands alone, which R118 already turns to the side it is pinned on; the "check mark" of c10 is that arrow pointing down on the bottom border. Its faded look is the composer's `off` and the kit's picture is owed (O1629, the kit's).
+
+MEASURED (on 1a7fe98f1's tree; no whole run: it is owed after T48 lands, on its main):
+- `npx tsc --noEmit`: 0 lines.
+- The narrow list (tests/ui boss-marker-box, chest-marker, compose-*, composed-paths, cued-bodies, edge-marker-inside, edge-marker, guide-markers, icon-turn, marker-foot, paint-turned, withdraw-cue; tests/app/elite-cue): 27 files, 226 passed, 0 failed, 53.11 s.
+- `npm run build`: exit 0. `npm run hostcheck -- --no-build`: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- NOT MEASURED: the whole npm test, the quick list, the page check.
+
+A's SHEET (attached to the mail, not committed: /tmp/sheets/chest-marker-sheet-main-1fe21cdc.png, 2464x1266, made by /tmp/sheets/stills.mjs and /tmp/sheets/sheet-a.py). The plate on the left, right, top and bottom borders and at the bottom right corner, every crop 200x200 at the still's own points, before (a build of be04b5f0) beside after (a build of 1a7fe98f1's tree), wide and upright phone, beside the composed picture's marker. STAGED: five chests are laid into the page's state beyond the sides of the view at that step of the ride; every still is `window.showcase.gamePng()`. PROVEN BY THE SCRIPT: 20 pairs of crops, each differs, the least by 4,814 and the most by 13,835 of 40,000 points.
+THE FLOOR, said plainly: land 1's floor is nearly one tone. MEASURED (40 samples a ride, one every 900 steps, the mean light of the band along the borders, of 255): wide 122.47 to 127.06, upright phone 121.33 to 127.38, and that small range counts the enemies standing there. The sheet's "palest" is step 9,900 (wide, 127.06) and 11,700 (phone, 127.38); its "darkest" is the darkest sample with no warning standing: step 32,400 (wide, 122.76) and 33,300 (phone, 122.43).
+SEEN on the sheet: every plate points off its side; the corner's plate is pinned on the bottom border on the phone and on the right border on wide (the pin of l.405, as before); the plate's gold frame is darker than the composed picture's (the dimmed state), the chest reads.
+SEEN beside it (step 27,000 of the wide ride, a stampede's warning): the lane's entry chevrons at the top and bottom lie where a chest's plate would pin, and the danger mark is drawn over the gold one, as `inDrawOrder` words it.
+
+B's SHEET, THE ATTACK-ENTRY CHEVRONS (O1371; nothing built, the lead rules on the sheet): /tmp/sheets/entry-chevrons-sheet-main-1fe21cdc.png, 2430x1352, made by /tmp/sheets/stills.mjs and /tmp/sheets/sheet-b.py. A ring's warning as the game draws it, two of the ride's three warnings, wide (steps 14,625 and 28,170) and upright phone (36,180 and 14,670), three chevrons each, every crop 220x220 at the still's own points; beside the composed picture's marker (boss_warning/warning_giant, computer and upright phone; no composed file holds an entry chevron of its own); and two ways:
+- WAY 1: the kit's `icon.guide_arrow` alone, no box, in the styles' danger colour (#ff9d8c, read from styles.json by the script), on a dark edge, at the box's size, pointing as the chevron points now.
+- WAY 2: the kit's `icon.chevrons` (the double chevron) the same.
+THE WAYS ARE MOCKS: the script lays the kit's own piece, coloured, on the same step drawn with no chevron. PROVEN BY THE SCRIPT: 24 crops of a way, each differs from the game as it is, the least by 3,213 of 48,400 points.
+THE PULSE, my pick (BALANCE-feel.md l.127 says "pulsing danger-coloured" and names no rate): the chevron's strength rises and falls at most once a second, the settings' own cap for a warning's pulse (GAME-PLAN-settings.md l.96, "up to 1/s"; views.json `flash_vignette_pulse_max_per_s`), counted in the page's steps. Flashing `reduced` (which Reduce Motion sets, l.36) and Flashing `off`: no pulse, the chevron steady at full strength with its dark edge ("steady outline highlights", l.96).
+WHAT A BUILD WOULD NEED, said before the ruling: the painter inks only the register's rows with `ink: true`, and neither piece is one; so the danger colour is either a row of the kit's (the kit's builder) or a tint in src/ui/paint.ts (helper 3's). The kit's guide arrow is 39 px: at the box's size on the phone (99 px) it is drawn larger than it was cut.
+SEEN on the sheet: over the ring's own ground mark (the upright phone, the left border) the danger colour meets its like, and the dark edge is what carries the chevron there.
+
+ROWS SENT TO THE MAPPER (with this hand-in): the sideways phone's pairs of markers after a move at the lesson plate's right end (left as it is); `tooltip.pointer` and `path.dash` carry a turn and are not turned; the iPad's row strip is 202 px deep while the clock ends higher, so the top chevron seems to hang.
+
+NOT DONE: the whole run (after T48 lands, on its main). The second child's hand-in (d5bdb7ba, its report and sheet) is the next mail.
+
 ## A MARKER STANDS ON NO PART AT THE WINDOW'S FOOT (the lead's order of Dec 5, 10:43 AM MT, a fault of the first ten minutes), ONE child over the element child 14d5dfc0: branch agent/screens-marker-foot
 
 src/data/MANIFEST.json DOES NOT MOVE (MEASURED: `git diff --stat 14d5dfc0 HEAD -- src/data/MANIFEST.json src/ui/layouts src/data/ui assets-src/ui-kit`: nothing). No layout, kit part or style moves: nothing for the sheets' painter.

@@ -318,6 +318,16 @@ function stopsOf(colours: readonly string[], spread: boolean): Radial['stops'] |
 
 /** A half turn in degrees, as a layout writes an angle: the page's unit, not a number of the game. */
 const HALF_TURN = 180;
+/**
+ * THE PARTS THAT ARE TURNED BY THEIR ELEMENT'S `rotate` (the lead's mail of Dec 5, 2026, 11:56 AM MT, the second
+ * eye's stills of the iPad's first road: the chest's plate at the left border pointed INTO the window and the
+ * one on the bottom border lay unturned in its upright box; src/ui/edge-marker.ts `place` gives the plate its
+ * side's turn, and no part was ever turned here).
+ * PICK (research/round7/compose/SCHEMA.md gives `rotate` to any element; R118's pick below turned an icon that
+ * stands alone and nothing else): the one part the fault names. `tooltip.pointer` and `path.dash` carry a turn
+ * in the committed files too and stay as they were, a row of their own. To undo: empty the list.
+ */
+export const TURNING_PARTS: readonly string[] = ['marker.chest'];
 const SWEEP = /^linear-gradient\(\s*(?:(-?[\d.]+)deg\s*,)?(.*)\)$/;
 const PLAIN = /^(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})$/;
 
@@ -527,6 +537,8 @@ const OFF_STATES = ['disabled', 'dimmed'];
 export const DIM_STATES: readonly string[] = [...OFF_STATES, 'locked'];
 /** The state a control a binder turned off asks of the kit (the lead's mail of Dec 3, 2026, 8:46 AM MT, Q8). */
 export const DEAD_STATE = OFF_STATES[0]!;
+/** The state of a thing shown dimmer than its neighbours and whole (src/data/ui/styles.json `states`, `dimmed`: its filter takes the part, no strength is taken off it). */
+export const DIMMED_STATE = OFF_STATES[1]!;
 /**
  * The kit's plates that are painted in the dead state already (research/round7/compose/SCHEMA.md l.555,
  * `painted_as`): the state's grey is not laid on them a second time, so they are drawn whole, not dim.
@@ -984,6 +996,12 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           fill = { ...FACE.dark, alpha: 0 };
         }
       }
+      // A turning part (TURNING_PARTS) is told its turn, as an icon is, and the painter draws it turned about its
+      // box's middle; where the turn lays it on its side (a quarter, three quarters) the box it is given is the
+      // element's own turned back, so the picture keeps its shape and fills the element's box once turned.
+      const turnBy = part !== undefined && TURNING_PARTS.includes(part) && el.rotate !== undefined && el.rotate % (HALF_TURN + HALF_TURN) !== 0 ? el.rotate : null;
+      const onSide = turnBy !== null && turnBy % HALF_TURN !== 0 && (turnBy + turnBy) % HALF_TURN === 0;
+      const laidIn: Rect = onSide ? { x: rect.x + (rect.width - rect.height) / 2, y: rect.y + (rect.height - rect.width) / 2, width: rect.height, height: rect.width } : rect;
       const edges = el.fill !== undefined && el.part === undefined ? edgeBands(el.fill, rect, scale) : null;
       // A plain box whose fill is one radial gradient is drawn as that gradient (the FALLEN prompt's red edge and
       // the dim behind a panel over the field). PICK (the lead's ruling, Dec 3, 2026, 11:38 PM MT: "post_revive's
@@ -1000,7 +1018,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       if (edges !== null) {
         for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
       } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
-        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(glow !== null ? { glow } : {}), ...(wash !== null ? { wash } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
+        items.push({ kind: shape, rect: laidIn, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: dimmed ? a / 2 : a, ...(turnBy !== null ? { turn: turnBy } : {}), ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(glow !== null ? { glow } : {}), ...(wash !== null ? { wash } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }
       // A stepper's two arrows, each in its end cell (STEPPER_PLATE's note). The icon's own box is told to the
