@@ -5,6 +5,7 @@
 // so that a sheet can say of every pixel what the mark alone changes (marks against none), under no body,
 // under the free pack and under the held one. `--lands all` takes every land of the data (to find the
 // palest and the darkest floor as drawn). `--floors` writes only the bare floor of each land.
+// `--lay dense` asks the page for its other layout, into out/work/marks/pack-dense/ (dev/dense-sheet.py reads it).
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The PNGs go to out/work/marks/pack/ (git ignores it), with FACTS.json beside them.
 import { createHash } from 'node:crypto';
@@ -18,7 +19,17 @@ const a = args();
 const cfg = config();
 const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide'];
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`pack still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
-const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/pack';
+// `--lay dense`: the densest pack the cap allows over the land's smallest mark (BUILD-57, 7 (a)); the cap is
+// the window's, by the name of its setting (a phone's, an iPad's or a computer's window, by the window's name).
+// `--lay bar`: the ring alone with an elite body under its line and plain bodies along it (pack-places.ts, BAR):
+// the still where the line crosses a health mark.
+const LAY = a.lay === 'dense' ? 'dense' : a.lay === 'thin' ? 'thin' : a.lay === 'bar' ? 'bar' : 'pair';
+// `--lines pale,whole` (the cure's sheet: dev/rim-over.ts): after the stills as built, the same moments with
+// each danger mark's rim laid again over the bodies, as <land>-<window>-<marks>-<pack>-rim-<line>.png. Only
+// the stills with both marks and bodies are made so: the line is the mark's, and it lies over bodies.
+const LINES = typeof a.lines === 'string' ? a.lines.split(',') : [];
+const capOf = (name) => (/phone/i.test(name) ? 'cap_phone' : /ipad|tablet/i.test(name) ? 'cap_ipad' : 'cap_computer');
+const OUT = typeof a.out === 'string' ? a.out : LAY === 'dense' ? 'out/work/marks/pack-dense' : LAY === 'thin' ? 'out/work/marks/pack-thin' : LAY === 'bar' ? 'out/work/marks/pack-bar' : 'out/work/marks/pack';
 const PAGE = '/src/world/marks/dev/pack.html';
 
 const server = await createServer({
@@ -56,15 +67,20 @@ try {
     if (!world.shared || !world.land) throw new Error(`the packs do not stand (shared ${world.shared}, la1 ${world.land}): ${world.faults.join(' | ')}`);
     const lands = a.lands === 'all' ? await page.evaluate(() => window.packDev.lands()) : typeof a.lands === 'string' ? a.lands.split(',') : ['LA1'];
     const shots = a.floors ? [['none', 'none']] : [['tell', 'none'], ['tell', 'free'], ['tell', 'held'], ['live', 'none'], ['live', 'free'], ['live', 'held'], ['none', 'none'], ['none', 'free'], ['none', 'held']];
+    const lined = a.floors ? [] : LINES.flatMap((line) => shots.filter(([marks, pack]) => marks !== 'none' && pack !== 'none').map(([marks, pack]) => [marks, pack, line]));
     for (const land of lands) {
-      for (const [marks, pack] of shots) {
-        const loaded = await page.evaluate((q) => window.packDev.load(q), { land, pack, marks });
+      for (const [marks, pack, line] of [...shots, ...lined]) {
+        const before = await page.evaluate(() => window.packDev.rimsLaid());
+        const loaded = await page.evaluate(([q, l]) => window.packDev.load(q, l), [{ land, pack, marks, lay: LAY, cap: capOf(name) }, line ?? null]);
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
-        const file = `${OUT}/${land}-${name}-${marks}-${pack}.${STILL_KIND}`;
+        const rims = await page.evaluate(() => window.packDev.rimsLaid()) - before;
+        // A still that asks the line holds one rim a mark, and a still as built holds none: said, not trusted.
+        if (rims !== (line ? loaded.hazards : 0)) { failed = true; console.error(`pack still: ${land} ${name} ${marks} ${pack} ${line ?? 'as built'}: ${rims} rims were laid over the bodies for ${loaded.hazards} marks`); }
+        const file = `${OUT}/${land}-${name}-${marks}-${pack}${line ? `-rim-${line}` : ''}.${STILL_KIND}`;
         writeFileSync(at(file), bytes);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
-        facts.push({ file, land, window: name, width, height, marks, pack, enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, packs: loaded.packs, bytes: bytes.length, sha256: sha });
-        console.log(`pack still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${loaded.hazards} hazards, ${bytes.length} bytes, sha256 ${sha}`);
+        facts.push({ file, land, window: name, width, height, marks, pack, line: line ?? null, rims, lay: LAY, cap: capOf(name), enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, packs: loaded.packs, bytes: bytes.length, sha256: sha });
+        console.log(`pack still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${loaded.hazards} hazards, ${rims} rims over the bodies, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }
     if (outside.length) { failed = true; console.error(`pack still: ${outside.length} requests to another site were refused: ${outside.slice(0, 3).join(', ')}`); }

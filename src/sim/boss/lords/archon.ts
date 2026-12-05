@@ -10,10 +10,10 @@
 // "No ninth land") and calls no helpers (l.658 "Helpers: None").
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
 // data, by its name or by its place in the plan's words (THE SEAM OF THE DATA: the data names few of them).
-import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
+import type { BoxShape, Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
-import { TURN, along, bearing, dist, gateAngle, head, lane, rad, toWall, unitOf, wrap } from './geometry';
+import { TURN, along, bearing, dist, gateAngle, head, lane, laneBox, rad, toWall, unitOf, wrap } from './geometry';
 import { QUARTER, base, firstLegal, say, tellSeconds } from './late';
 import { PLACE, countWord, measure, named, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
@@ -253,16 +253,20 @@ function marbleSentence(code: string, heading: string): LordCard {
     return along(ring, bearing(ring, p), Math.max(0, most));
   };
   /**
-   * The four slabs of a layout. PICK (the contract has no rectangle; asked for CONTRACT 3 as `box`, H1): a
-   * slab is the circle that stands inside its square, so that the mark reaches no farther than the card
-   * says and only the square's corners are rounded off (geometry.ts, lane, takes the same way).
+   * The four slabs of a layout, each the whole square the card states (l.697 "four adjacent 2.25 L square
+   * slabs"), as the contract's box (CONTRACT 3, H1; a hazard's shape is any shape of the contract): from the
+   * board's middle it runs a side along the line between it and the slab before it, and lies a side wide
+   * on the side of the slab after it. Its four corners are the board's middle, the ends of its two edges on
+   * the layout's lines and an outer corner of the board (`middle` keeps those inside the wall). The stand-in
+   * it had while the contract held no rectangle, the circle inside the square, left the board's middle and
+   * every slab's corners harmless (O526).
    */
-  const board = (c: CardCtx, turn: number): Shape[] => {
+  const board = (c: CardCtx, turn: number): BoxShape[] => {
     const at = middle(c, turn);
-    const shapes: Shape[] = [];
+    const shapes: BoxShape[] = [];
     for (let i = 0; i < slabs; i++) {
-      const q = along(at, cornerAt(turn, i) + TURN / (slabs + slabs), Math.sqrt((side * side) / 2));
-      shapes.push({ kind: 'circle', x: q.x, y: q.y, r: side / 2 });
+      const edge = cornerAt(turn, i);
+      shapes.push(laneBox(along(at, edge + TURN / slabs, side / 2), edge, side, side));
     }
     return shapes;
   };

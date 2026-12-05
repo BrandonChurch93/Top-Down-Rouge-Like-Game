@@ -220,6 +220,16 @@ export interface WarlordKit extends RoleKit {
 
 const cache = new WeakMap<SimData, Map<number, WarlordKit>>();
 
+/**
+ * A share of the data held as a share: no less than nothing and no more than the whole; no number is held
+ * as nothing. A share the plan holds reads as it is, bit for bit. The lead's order of Dec 4, 2026, 2:02 PM
+ * MT ("where the code would still ... pass a body's full health on a value the data lets through, the code
+ * holds it").
+ */
+function heldShare(share: number): number {
+  return share > 0 ? Math.min(1, share) : 0;
+}
+
 /** The Warlord's kit in a land (the rest between attacks is the land's: boss_rest_by_land_s). */
 export function warlordKit(data: SimData, land: number): WarlordKit {
   let byLand = cache.get(data);
@@ -1028,7 +1038,17 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   function tend(state: State, ctx: Ctx, fight: BossFight, body: Enemy, place: boolean): void {
     const own = warlordOwn(fight);
     const seams = seamsFor(state);
-    const spec = seams?.standard?.(state, ctx, fight, body) ?? null;
+    const asked = seams?.standard?.(state, ctx, fight, body) ?? null;
+    /**
+     * HELD, whatever the data says of the bar (the lead's order of Dec 4, 2026, 2:02 PM MT: at a
+     * `warchief.standard_topple_share` of nothing or under the standard entered with no health and never
+     * toppled): no body of no health enters the field.
+     * PICK (LA1 l.148 "a target with its own small bar", l.149 "when the standard has taken ... of the
+     * boss's health in damage" name a bar that holds health; none is named for a bar of nothing, of less
+     * or of no number): such a standard is no target and has no body, as in a land with no standard; the
+     * banner is planted and the loop goes on as the kit has them.
+     */
+    const spec = asked !== null && asked.full > 0 ? asked : null;
     let part = own.standard < 0 ? undefined : enemyById(state, own.standard);
     if (!spec) {
       if (part) fadePart(state, ctx, part);
@@ -1165,7 +1185,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * when none of them stands. `takenMult` (l.477 "Guards inside 3 L of the planted banner glow at the rim and
    * take less damage"; l.483 "The guards' glow fades while it leans"): what is left of a hit when the share
    * `warlord.banner_guard_share` is taken off it; taken off the guard when it does not glow. With `off`
-   * (the Warlord died) both are taken off.
+   * (the Warlord died) both are taken off. The share is held as a share (heldShare): what is left of a hit
+   * is never under nothing and never over the whole, whatever the data says.
    */
   function writeGuards(state: State, ctx: Ctx, fight: BossFight, off: boolean): void {
     const kit = kitFor(state, ctx);
@@ -1182,7 +1203,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       }
       if (hold > tick) e.holdAttackUntil = hold;
       else if (e.holdAttackUntil !== undefined) delete e.holdAttackUntil;
-      if (glows && !own.noGlow.includes(g.id) && dist(e.pos, own.banner) <= kit.bannerL!) e.takenMult = 1 - kit.bannerGuardShare;
+      if (glows && !own.noGlow.includes(g.id) && dist(e.pos, own.banner) <= kit.bannerL!) e.takenMult = 1 - heldShare(kit.bannerGuardShare);
       else if (e.takenMult !== undefined) delete e.takenMult;
     }
   }
@@ -1448,6 +1469,11 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       hangClapper(state, ctx, fight, body);
       sendGuards(state, own);
       writeGuards(state, ctx, fight, false);
+    },
+
+    /** The body is shut while a beat holds it under (Role.shut, role.ts; beat.ts): no tick of a status pays. */
+    shut(_state, _ctx, fight) {
+      return bt.shut(fight);
     },
 
     /**

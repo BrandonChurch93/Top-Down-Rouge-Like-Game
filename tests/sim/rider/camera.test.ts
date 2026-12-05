@@ -25,7 +25,7 @@ const PER_CENT = 100;
 
 /**
  * A window. `zoom` is the zoom its ring asks with no knight's room: the plan's table for the plan's windows
- * (its "Zoom applied", worked before addendum 018), the rule's own over a data set without the setting for a
+ * (its "Zoom applied", worked before addendum 018), the rule's own over a data set that asks no room for a
  * composed one. The fight's zoom is `fightZoom(w)`, below: the same where the made data makes no room.
  */
 interface Window { name: string; aspect: number; share: number; zoom: number; fits: boolean }

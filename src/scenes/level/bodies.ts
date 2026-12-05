@@ -5,7 +5,7 @@
 // rules and is moved once a tick, so the same run gives the same pictures at any picture rate.
 import { pickNumber, planTable, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
-import type { Enemy, State } from '../../sim/contract/index';
+import type { Enemy, EnemyPose, State } from '../../sim/contract/index';
 import { STATUS_FROZEN } from './kinds';
 import { RATIO } from './standin-style';
 
@@ -210,7 +210,12 @@ interface Memo {
   frozen: boolean;
   /** The first tick of the hold in ice that stands, as the scene saw it; undefined while it is not held. */
   frozenSince: number | undefined;
+  /** Whether its owner said it aloft (Enemy.pose, 'air') at the tick it was last seen alive. */
+  air: boolean;
 }
+
+/** The pose of a body aloft (src/sim/contract/types.ts, EnemyPose: "a Flier, a boss aloft"; its owner writes it each tick). */
+export const POSE_ALOFT: EnemyPose = 'air';
 
 /** A body that died, as the scene lists it for a painter. */
 export interface DeadBody {
@@ -232,6 +237,12 @@ export interface DeadBody {
    * body once a tick, after the tick's events, and a body that died is no longer looked at.
    */
   frozen: boolean;
+  /**
+   * Whether it died aloft (src/sim/contract/types.ts, EnemyPose 'air', at the last tick the scene saw it
+   * alive): a flier is drawn over every solid (game-plan/GAME-PLAN-systems.md l.451, "fliers pass over"),
+   * and "A BODY DOES NOT CHANGE ITS SIDE OF A SOLID WHEN IT DIES" (BUILD-57, point 9 (e)).
+   */
+  air: boolean;
 }
 
 export class BodyMoments {
@@ -250,7 +261,7 @@ export class BodyMoments {
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false, frozenSince: undefined };
+      m = { seen: tick, facing: 0, turnedAt: tick, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false, frozenSince: undefined, air: false };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
@@ -275,6 +286,7 @@ export class BodyMoments {
       since: known ? known.since : body!.onScreenTick >= 0 ? body!.onScreenTick : undefined,
       hitAt: m ? m.hitAt : undefined,
       frozen: m !== undefined && m.frozen,
+      air: m !== undefined && m.air,
     };
     this.dead.push(dead);
     return dead;
@@ -288,7 +300,7 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false, frozenSince: undefined };
+        m = { seen: now, facing: 0, turnedAt: now, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false, frozenSince: undefined, air: false };
         this.memo.set(e.id, m);
       }
       m.seen = now;
@@ -297,6 +309,7 @@ export class BodyMoments {
       m.form = e.form;
       m.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       m.frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
+      m.air = e.pose === POSE_ALOFT;
       // A hold begins on the first tick the rules show it and ends on the first tick they do not: a hold
       // laid anew after a thaw has its own first tick.
       if (!m.frozen) m.frozenSince = undefined;

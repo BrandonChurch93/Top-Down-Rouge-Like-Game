@@ -4,7 +4,7 @@
 // stand-in, and every body not named here stays a stand-in and still flags itself.
 import * as world from '../index';
 import type { WorldKind, WorldPainter } from '../../contracts/world';
-import { FROZEN_ITEM, frozenMarkOf } from './ice';
+import { FROZEN_ITEM, THAWED_ITEM, frozenMarkOf, thawMarkOf } from './ice';
 import type { FrameBook } from './regular';
 import { regularBody, regularPainter } from './regular';
 
@@ -115,6 +115,10 @@ export function installBodies(register: Sheets = world as Sheets): number {
   // l.17); a scene that lists no such item never asks for it.
   for (const pack of new Set(bodyLines().map((line) => line.pack))) {
     paint(pack, FROZEN_ITEM.kind, FROZEN_ITEM.look, FROZEN_ITEM.form, frozenMarkOf(frameInfo));
+    named++;
+    // The thaw (BUILD-56 point 1; ice.ts, thawMarkOf): the scene's item `thawed`, asked of the lead on Dec 4,
+    // 2026; a scene that lists no such item never asks for it, and the ice goes at once as before.
+    paint(pack, THAWED_ITEM.kind, THAWED_ITEM.look, THAWED_ITEM.form, thawMarkOf(frameInfo));
     named++;
   }
   return named;

@@ -24,8 +24,19 @@ FRAMES_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'frames.json')
 SOLIDS_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'solids.json')
 sys.path.insert(0, HERE)
 from solids import WAITING, build_solids  # noqa: E402 (the three solid props: solids.py beside this file)
-from ground import quilt, wear, cast, stone  # noqa: E402 (the base that repeats by itself; the worn paths; the colour moves)
+from ground import quilt, wear, cast, stone, quiet  # noqa: E402 (the base that repeats by itself; the worn paths; the colour moves)
+from stand import stands, STAND  # noqa: E402 (the top of what stands, by column: stand.py beside this file)
 
+# THE DECK'S QUIET TWINS (the lead's ruling of Dec 4, 2026, 4:00 PM MT, on the sixteenth sheet: "MEND 2 ALONE,
+# at the share shown (each px of the six paving pieces half the way to its piece's own middle colour, alpha
+# untouched, the same laying). ... The share goes into the floor's make.py"). Each paving piece gets a twin
+# `<piece>_quiet` made from the made piece by ground.py's quiet: the Bridge's deck is laid from the twins
+# (src/world/floors/look.ts, DECK), the field from the pieces as they are (PICK, mailed Dec 4, 2026, 4:06 PM
+# MT: the field's own paving stays px for px). QUIET is the ruled share; QUIET_BODY, of 255, the alpha at and
+# over which a px is of the piece's body, from which its middle colour is read (PICK, as the sheet's trial).
+QUIET = 0.5
+QUIET_BODY = 200
+QUIET_SUFFIX = '_quiet'
 # PICK: a paving slab's side is 0.27 L, LA1's painted scale
 # (references/drafts/round-6/extra/ground/pair/NOTE.md, line 8: "a paving slab is 40 px wide (0.27 L)").
 SLAB_L = 0.27
@@ -217,6 +228,7 @@ def build():
     # its grass moved toward LA1's and the base's and each slab given a side face (ground.py, stone); the cut
     # leaves room under the group for its lowest slabs' faces.
     im, groups = groups_of(orig('floor_decals_t6.png'), 6, 3)
+    quiets = {}
     slab6_px_per_l = SLAB_PX_SHEET_6 / SLAB_L
     SLAB_FACE_PX = int(math.ceil(SLAB_LOOK.get('face_l', 0.0) * slab6_px_per_l))
     grass_mean = np.asarray(base).reshape(-1, 3).mean(0)
@@ -224,6 +236,10 @@ def build():
         own = Image.fromarray(stone(np.asarray(own), SLAB_LOOK, grass_mean, slab6_px_per_l), 'RGBA')
         out = cut(own, box, px_per_l / slab6_px_per_l, pad=6 + SLAB_FACE_PX); came[name] = 'original/floor_decals_t6.png'
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
+        # its quiet twin, for the Bridge's deck (QUIET, over the head of this file)
+        twin, read = quiet(out, QUIET, QUIET_BODY)
+        quiets[name + QUIET_SUFFIX] = {'of': name, **read}; came[name + QUIET_SUFFIX] = came[name]
+        files[name + QUIET_SUFFIX + '.png'] = png_bytes(Image.fromarray(twin, 'RGBA')); sizes[name + QUIET_SUFFIX] = [out.width, out.height]
     # The wear: five broad worn paths, each a box of the seventh take of the worn earth (one even field of
     # worn ground) at its own pixels, with an alpha written by ground.py and its colour by one gain a channel.
     tex = np.asarray(Image.open(orig('floor_earth_t7.png')).convert('RGB'))
@@ -239,11 +255,14 @@ def build():
     solid_files, solid_frames, solid_rows, solid_originals = build_solids(px_per_l, png_bytes)
     files.update(solid_files); frames.extend(solid_frames); originals.update(solid_originals)
     for f, row in zip(solid_frames, solid_rows): sizes[f['name']] = row['px']; came[f['name']] = f['from']
+    # THE TOP OF WHAT STANDS, BY COLUMN (stand.py): every solid's picture stands; nothing is said of the ground's.
+    for f in solid_frames: f.update(stands(np.asarray(Image.open(io.BytesIO(files[f['file']])).convert('RGBA'))[..., 3], clean=True))
     part = {
         'part': 'floor-la1', 'pack': 'la1',
         'size': {'px': base.width, 'L': round(tile_l, 6),
                  'pick': 'the base tile is laid at the sharpest window\'s pixels a L (the windows of config/showcase.json through view_area_L2, view_min_aspect and view_max_aspect of src/data/settings.json; the sum of pipeline/art/pack.mjs, sharpest), so it is never drawn larger than painted (LR330 point 1); made by assets-src/floor-la1/make.py'},
         'anchor': 'centre',
+        'stand': STAND,
         'frames': frames,
     }
     meta = {
@@ -252,6 +271,8 @@ def build():
         'frames': {n: {'px': sizes[n], 'wL': round(sizes[n][0] / px_per_l, 6), 'hL': round(sizes[n][1] / px_per_l, 6), **trace(n)} for n in sorted(sizes)},
         'files': {n: sha(files[n]) for n in sorted(files)},
         'originals': originals,
+        # the deck's quiet twins: the share, the alpha of a piece's body, and what was read of each
+        'quiet': {'share': QUIET, 'suffix': QUIET_SUFFIX, 'body_alpha': QUIET_BODY, 'pieces': quiets},
         'source_px_per_L': {'flowers': round(flowers_px_per_l, 3), 'stones of sheet 2': round(slab2_px_per_l, 3), 'paving of sheet 6': round(slab6_px_per_l, 3), 'wear (the worn ground at its own pixels)': round(px_per_l, 3)},
         # The base's two joins, for the test that reads the step across them (tests/world/floors/floor_pixels.py).
         'base_join': {'overlap_px': BASE_OVERLAP_PX, 'cols': join_cols, 'rows': join_rows},
