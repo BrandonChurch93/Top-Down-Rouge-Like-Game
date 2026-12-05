@@ -128,9 +128,17 @@ export function oneWeight(ctx: Ctx): number {
 /** A body's weight in the crowd (the header's PICK): its body circle, the regulars' circles (up to `light`) all one. */
 export const weightOf = (light: number, radius: number): number => (radius > light ? radius : light);
 
-/** True for a body the crowd does not hold: one that left the field, or a Burrower under the soil (index.ts, separate). */
+/**
+ * True for a body the crowd does not hold: one that left the field, or a Burrower under the soil (index.ts, separate).
+ * The Burrower's own word is asked first (the lead's order of Dec 5, 2026, 7:52 AM MT, on the pack's cost:
+ * "ask underground first ... MOVING NO RULE"): the list of hands (handOf, every hand's `plays` in turn) is
+ * searched only for a body the Burrower's hand says it plays, so a walker and the bodies its stride reads
+ * cost no search. The answer is the one it was for every body: the hand of a body is the Burrower's only
+ * where the Burrower's `plays` says so, and `underground` is read of the same bodies as before (it opens the
+ * Burrower's own bag on a body, which is state).
+ */
 function outOfCrowd(e: Enemy): boolean {
-  return e.gone || (handOf(e) === burrower && underground(e));
+  return e.gone || (burrower.plays(e) && handOf(e) === burrower && underground(e));
 }
 
 /**
