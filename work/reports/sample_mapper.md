@@ -44,6 +44,17 @@ THE 4:12 PM ASKS (the lead, STATED):
   the lead); O375 on the data's names; O525 on the ball's painted keys; O580 on the contract, then the
   weapons; O373, O504 and O608 are not owed.
 
+THE ANSWERS (9:36 PM and 9:45 PM MT, STATED by their mails):
+- The scene's builder: a box with no `Hazard.mark` is listed as a hazard with the look `capsule.<class>`,
+  tell then live, "its rectangle is said whole ... square ends"; "it paints its own outline today and I want
+  no key on the hazard". Not run by it on the Archon's slabs; how a square-ended lane looks painted is the
+  marks' painter's (no still). The class must be one of the scene's rows: MEASURED (read on main e72159e3)
+  the slab is laid by the frame's `lay` with the card's own class (`class: card.cls`), and `hazardLook`
+  holds a row for every shape with every damage class, so it does not throw. No row for the lords' builder.
+- The lead: the O958 reading is TAKEN; the copy's missing word STANDS as is; a lord's warning stays
+  UNKNOWN in the map; R89's calls are built on its order when the door stands; "Until then nothing is owed
+  by you: stay idle and spend no hours."
+
 QUESTION sent with my pick: R89's four land-rule calls for LA7 and LA8 are built on the lead's order, when
 the enemies' door stands, not before.
 
