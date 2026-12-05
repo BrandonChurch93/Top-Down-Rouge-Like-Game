@@ -7,7 +7,7 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
+import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
@@ -31,7 +31,7 @@ import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, fallingBlock } from './skylord-blocks';
 import { MountLook } from './mount-look';
-import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, HIT_BY_ENEMY, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, HIT_BY_ENEMY, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
@@ -277,6 +277,18 @@ function underMarks(h: Hazard): number {
 }
 
 export class SceneModel {
+  /**
+   * The most the field's zoom moves in one tick (kinds.ts, fieldDriftPerTick; kit/addenda/031, rule 8): a change
+   * of the rules' zoom no larger than this is a drift and no cut. 0: no such rule, and the cut's detector is
+   * the one of before it.
+   */
+  private readonly driftPerTick: number;
+
+  /** `driftPerTick`: the data's own unless a test hands another (the rule tried before the data names it). */
+  constructor(driftPerTick: number = fieldDriftPerTick()) {
+    this.driftPerTick = driftPerTick;
+  }
+
   /** The camera of the last list. */
   readonly camera: Camera = { x: 0, y: 0, w: 0, h: 0 };
   /** The shake of the last list: apart from the camera, which stays the rules' view. */
@@ -744,8 +756,15 @@ export class SceneModel {
     // PICK (game-plan/GAME-PLAN-settings.md l.101, "Replaces zoom swoop with a 0.20 s opacity cross-fade (or
     // single step cut)", says not what the scene takes for a cut): a change of the rules' zoom after a tick it stood at, under the scene's own
     // Reduce motion; so a zoom that eases makes one cross-fade at its first tick, never one a tick.
+    // THE FIELD'S DRIFT IS NO STEP (kit/addenda/031, rule 8; the lead's YES of Dec 5, 2026, 1:01 PM MT): a
+    // change no larger than the drift's most in one tick (driftPerTick) is not a step, so the zoom counts as
+    // standing through a drift. Without this a drifting field broke the detector twice: every start of a drift
+    // laid a cross-fade over a change no eye can see, and a ring's step that came while the field drifted got
+    // none at all (the zoom had not stood the tick before). Where the data names no drift this adds 0.
+    // PICK (game-plan/BALANCE-feel.md l.178, "replaces zoom swoops with a gentle opacity cross-fade or step cut",
+    // names a swoop and no drift of the field): a cut is a step larger than the drift's most in one tick.
     const from = this.viewBefore;
-    const stepped = from !== null && Math.abs(v.zoom - from.zoom) > CUT.sameZoom;
+    const stepped = from !== null && Math.abs(v.zoom - from.zoom) > CUT.sameZoom + this.driftPerTick;
     if (this.reduceMotion && stepped && this.zoomStood && from !== null) {
       this.cutAt = now;
       this.cutFrom.x = from.x;
@@ -1837,7 +1856,13 @@ export class SceneModel {
     // way it points is a noise of the tick, between two ticks as every body is.
     const shake = this.shake;
     const trauma = lerp(this.traumaBefore, this.traumaNow, a) * (this.reduceMotion ? this.shakeBy.reduceShare : this.shakeBy.share);
-    shake.amplitudeL = trauma * this.shakeBy.maxL;
+    // The amounts are in L. Under 1.00 (the field's zoom, kit/addenda/031, rule 8; the lead's YES of Dec 5,
+    // 2026, 1:01 PM MT) they are multiplied by the zoom, so that the shake keeps its share of the window in a
+    // closer view; at 1.00 and over (a ring) by 1, so that a ring shakes as before the rule and under the plan's
+    // ceiling in L (game-plan/BALANCE-feel.md l.177). The roll is an angle and is left.
+    // PICK (game-plan/BALANCE-feel.md l.177 gives the ceiling in L and no word of a zoom under 1.00): times the
+    // smaller of 1 and the zoom.
+    shake.amplitudeL = trauma * this.shakeBy.maxL * Math.min(ZOOM_NONE, state.view.zoom);
     shake.x = shake.amplitudeL * lerp(noise(now - 1, SHAKE.streamX), noise(now, SHAKE.streamX), a);
     shake.y = shake.amplitudeL * lerp(noise(now - 1, SHAKE.streamY), noise(now, SHAKE.streamY), a);
     shake.roll = trauma * this.shakeBy.maxRad * lerp(noise(now - 1, SHAKE.streamRoll), noise(now, SHAKE.streamRoll), a);
