@@ -47,6 +47,7 @@ ABOVE_L, BESIDE_L = 1.0, 1.2           # his plume: the topmost piece of red no 
 CORNER_CUT_L = (3.0, 3.4, 3.2, 2.6)    # the corner's cut: L left of his plume, L right of it, L above its top, L below it
 OPEN_CUT_L = 4.3                       # the open's cut: this many L each way from his ground point
 CLEAR_L = 4.0                          # the plan's clear ground under the prompt (game-plan/SCREENS-run.md l.1129), said in the sheet's words only
+PLUME_BY_L = 0.25                      # his plume's top is found within this of where the rules' place and GROUND_L put it
 SAME_L = 0.01                          # two stand-offs are one where they differ by less than this
 ON_HIM_L = 0.5                         # a body of the rules this near his place stands on him
 WHOLE_BY, HALF = 12, 0.5               # `in his own colours`: see the head
@@ -87,6 +88,17 @@ def lum(px):
     return px.astype(float).sum(axis=2) / 3
 
 
+def ride_sha(name):
+    import hashlib
+    return hashlib.sha256(open(os.path.join(OUT, name + '.json'), 'rb').read()).hexdigest()
+
+
+def place_px(stand, size):
+    """his ground point on a still, from the rules' own numbers of that step (wall-ride.mjs, `stand`): the rectangle shown is the window"""
+    v, r = stand['view'], stand['rider']
+    return (r['x'] - (v['x'] - v['w'] / 2)) / v['w'] * size[0], (r['y'] - (v['y'] - v['h'] / 2)) / v['h'] * size[1]
+
+
 def corner(name, size):
     facts = json.load(open(os.path.join(OUT, name + '.facts.json')))
     b, at = facts.get('bounds'), facts['riseAt']
@@ -94,24 +106,48 @@ def corner(name, size):
     off_x, off_y = at['x'] - b['x0'], at['y'] - b['y0']
     if not (0 < off_x < 1 and 0 < off_y < 1 and abs(off_x - off_y) < SAME_L):
         ws.stop(f'{name}: he rose at ({at["x"]}, {at["y"]}), {off_x:.3f} L from the left wall and {off_y:.3f} L from the top wall: no corner holds him')
+    # WHAT THE RULES WERE HANDED: the app's view, with the foot of what hangs over the field where the window has a tray (R96). A ride
+    # handed the ground and the strip alone is no player's ride (my false fault of Dec 5, 1:02 AM MT): it is stopped here.
+    handed = facts['view']
+    if 'hudOver' not in handed: ws.stop(f'{name}: the ride handed the rules a view with no part over the field ({sorted(handed)}): not the app\'s view')
     (on_i, rec), (off_i, _), (pon_i, prec), (poff_i, _) = (still(f'{k}-{name}{o}') for k in ('view', 'prompt') for o in ('', '-off'))
     for im in (on_i, off_i, pon_i, poff_i):
         if im.size != size: ws.stop(f'{name}: a still is {im.size}, the window is {size}')
+    for r in (rec, prec):
+        if r['replaySha256'] != ride_sha(name): ws.stop(f'{name}: a still is of another ride than the facts')
     w, h = size
     L = w / facts['view']['w']
+    near = facts['afterRise']
     out = dict(window=name, size=list(size), pxPerL=round(L, 3), at=at, bounds=b, standOffL=[round(off_x, 3), round(off_y, 3)],
+               handed=dict(w=handed['w'], h=handed['h'], hudTop=handed.get('hudTop'), hudTray=handed.get('hudTray'), hudOverParts=len(handed['hudOver'])),
                onHim=[dict(body=e['body'], form=e['form'], hp=round(e['hp']), maxHp=round(e['maxHp']), awayL=round(float(np.hypot(e['dx'], e['dy'])), 2))
-                      for e in facts['nearAtEnd'] if np.hypot(e['dx'], e['dy']) <= ON_HIM_L])
+                      for e in facts['nearAtEnd'] if np.hypot(e['dx'], e['dy']) <= ON_HIM_L],
+               riseTick=facts['riseTick'],
+               nearestAtPrompt=dict(tick=facts['atPrompt']['tick'], **{k: (round(v, 3) if k == 'awayL' else {a: round(b, 3) for a, b in v.items()} if k == 'at' else v) for k, v in facts['atPrompt']['nearest'].items()}),
+               nearestAfterRise=[dict(tick=n['tick'], ticksAfterRise=n['tick'] - facts['riseTick'], **{k: (round(v, 3) if k == 'awayL' else {a: round(b, 3) for a, b in v.items()} if k == 'at' else v) for k, v in n['nearest'].items()})
+                                 for n in (near[0], near[len(near) // 2], near[-1])],
+               leastNearestAfterRiseL=round(min(n['nearest']['awayL'] for n in near), 3), mostNearestAfterRiseL=round(max(n['nearest']['awayL'] for n in near), 3))
     cuts = []
-    for key, a_i, z_i, r in (('risen', on_i, off_i, rec), ('prompt', pon_i, poff_i, prec)):
+    for key, a_i, z_i, r, stand in (('risen', on_i, off_i, rec, facts['atEnd']), ('prompt', pon_i, poff_i, prec, facts['atPrompt'])):
+        if stand['step'] != r['step']: ws.stop(f'{name}, {key}: the still is of step {r["step"]}, the facts of step {stand["step"]}')
         a, z = np.asarray(a_i), np.asarray(z_i)
         d = (a != z).any(axis=2)
         if not d.any(): ws.stop(f'{name}, {key}: the still with the interface equals the still without, pixel for pixel')
-        cx, top, _ = find_him(z, L, (0, 0, w // 2, int(h * 0.6)), f'{name}, {key}')
-        box = box_of(cx, top, L, w, h)
+        # his place by the rules, on the still's own pixels; his plume is looked for only in his own box over it (a body's bar is red too)
+        gx, gy = place_px(stand, size)
+        top0 = gy - GROUND_L * L
+        box = box_of(gx, top0, L, w, h)
+        cx, top, mask = find_him(z, L, (box[0], box[1], box[2], int(gy)), f'{name}, {key}')
+        if abs(top - top0) > PLUME_BY_L * L: ws.stop(f'{name}, {key}: his plume\'s top is found at row {top}, the rules put it near row {top0:.0f}')
         inside = d[box[1]:box[3], box[0]:box[2]]
-        m = dict(step=r['step'], tick=r['run']['tick'], stillSha256=r['sha256'], replaySha256=r['replaySha256'], plume=[cx, top], hisBox=box,
-                 boxPx=int(inside.size), differsInHisBoxPx=int(inside.sum()),
+        foot = stand['hudFootL'] * L                    # the foot of what hangs over the field, in the still's rows, by the rules
+        red_off, red_on = z[mask].astype(float).mean(axis=0), a[mask].astype(float).mean(axis=0)
+        m = dict(step=r['step'], tick=r['run']['tick'], stillSha256=r['sha256'], replaySha256=r['replaySha256'], groundPoint=[round(gx, 1), round(gy, 1)],
+                 plume=[cx, top], hisBox=box, boxPx=int(inside.size), differsInHisBoxPx=int(inside.sum()),
+                 hudFootRow=round(foot, 1), groundUnderHudFootL=round((gy - foot) / L, 3), plumeTopUnderHudFootPx=round(top - foot, 1),
+                 plumePx=int(mask.sum()), plumePxChanged=int(d[mask].sum()),
+                 plumeRed=[[round(float(v), 1) for v in red_off], [round(float(v), 1) for v in red_on]],
+                 lumOnPlume=[round(float(lum(z)[mask].mean()), 1), round(float(lum(a)[mask].mean()), 1)],
                  lumInHisBox=[round(float(lum(z)[box[1]:box[3], box[0]:box[2]].mean()), 1), round(float(lum(a)[box[1]:box[3], box[0]:box[2]].mean()), 1)])
         out[key] = m
         cut = (max(0, int(cx - CORNER_CUT_L[0] * L)), max(0, int(top - CORNER_CUT_L[2] * L)), min(w, int(cx + CORNER_CUT_L[1] * L)), min(h, int(top + CORNER_CUT_L[3] * L)))
@@ -121,13 +157,14 @@ def corner(name, size):
             out['risenStepsAfterTheRise'] = r['step'] - facts['riseStep']
             hud = d
     # the interface over him, read on the risen pair (under the prompt the whole picture differs): the lowest row the interface draws in
-    # his plume's columns above his box's lower side, against his plume's top; the same interface stands under the prompt
+    # the columns of his box above his ground, against his plume's top; the same interface stands under the prompt. His box holds his
+    # paint over his ground (from BOX_L[1] L over his plume's top, BOX_L[0] L either side): no pixel of the interface in it is none on his paint.
     for key in ('risen', 'prompt'):
         cx, top = out[key]['plume']
         box = out[key]['hisBox']
-        rows = np.where(hud[:box[3], max(0, int(cx - NECK_L * L)):int(cx + NECK_L * L)].any(axis=1))[0]
+        rows = np.where(hud[:box[3], box[0]:box[2]].any(axis=1))[0]
         under = int(rows.max()) if len(rows) else -1
-        out[key]['interfaceLowestRowInHisPlumesColumns'] = under
+        out[key]['interfaceLowestRowInHisBoxsColumns'] = under
         out[key]['interfaceUnderHisPlumesTopPx'] = under - top + 1          # above 0: it hangs that far over him; else he is clear by that much
         out[key]['interfacePxInHisBox'] = int(hud[box[1]:box[3], box[0]:box[2]].sum())
     return out, cuts, on_i
@@ -213,13 +250,17 @@ def main(mode, short, tree):
             m, cuts, on = corner(name, size)
             m['whole'] = whole(on, words, size, 'The knight risen in the upper left corner of a walled map, the interface on,', short)
             r, p = m['risen'], m['prompt']
-            say = lambda v: f'hangs {v} px under his plume\'s top' if v > 0 else f'ends {1 - v} px above his plume\'s top'
-            texts = [f'{words.upper()} {size[0]}x{size[1]}, 100 percent. By the rules he stands {m["standOffL"][0]} L from the left wall and {m["standOffL"][1]} L from the top wall.',
-                     f'LEFT, RISEN, step {r["step"]}, {m["risenStepsAfterTheRise"]} steps after the rise. MEASURED on the still: the interface draws {r["interfacePxInHisBox"]:,} of the {r["boxPx"]:,} px of his box; in his plume\'s columns it {say(r["interfaceUnderHisPlumesTopPx"])}.',
-                     f'RIGHT, UNDER THE REVIVE PROMPT, step {p["step"]}. MEASURED: the same interface {say(p["interfaceUnderHisPlumesTopPx"])}; {p["differsInHisBoxPx"]:,} of the {p["boxPx"]:,} px of his box differ from the still without the interface; his box\'s mean light is {p["lumInHisBox"][1]} of 255 where it is {p["lumInHisBox"][0]} without.']
-            if m['onHim']:
-                e = m['onHim'][0]
-                texts.append(f'STATED by the ride\'s facts: after the rise a body of the rules stands {e["awayL"]} L from his place ({e["body"]}, {e["form"]}, {e["hp"]} of {e["maxHp"]} health).')
+            hd = m['handed']
+            tray = f"the tray's foot {hd['hudTray']:.3f} L" if hd['hudTray'] is not None else 'no tray lower than the strip'
+            texts = [f'{words.upper()} {size[0]}x{size[1]}, 100 percent. THE RULES WERE HANDED the app\'s view (windowView): the strip {hd["hudTop"]:.3f} L, {tray}, {hd["hudOverParts"]} parts over the field. '
+                     f'By the rules he stands {m["standOffL"][0]} L from the left wall and {m["standOffL"][1]} L from the top wall, his ground {r["groundUnderHudFootL"]} L under the foot of what hangs over the field.',
+                     f'LEFT, RISEN, step {r["step"]}, {m["risenStepsAfterTheRise"]} steps after the rise. MEASURED on the still: the interface draws {r["interfacePxInHisBox"]:,} of the {r["boxPx"]:,} px of his box '
+                     f'(the box holds his paint over his ground); its lowest row in the box\'s columns ends {-r["interfaceUnderHisPlumesTopPx"]} px above his plume\'s top.',
+                     f'RIGHT, UNDER THE REVIVE PROMPT, step {p["step"]}. MEASURED: the interface draws {p["interfacePxInHisBox"]:,} px in his box. ON HIS OWN PAINT (the {p["plumePx"]} px of his plume): {p["plumePxChanged"]} differ from the still without the interface; '
+                     f'their red is {p["plumeRed"][1]} where it is {p["plumeRed"][0]} without, their mean light {p["lumOnPlume"][1]} of 255 where it is {p["lumOnPlume"][0]}.',
+                     f'THE NEAREST BODY OF THE RULES, by the ride\'s facts (its state\'s word beside it): at the prompt (tick {m["nearestAtPrompt"]["tick"]}) {m["nearestAtPrompt"]["body"]} ({m["nearestAtPrompt"]["form"]}, {m["nearestAtPrompt"]["st"]}) {m["nearestAtPrompt"]["awayL"]} L from his place; '
+                     + '; '.join(f'{n["ticksAfterRise"]} ticks after the rise (tick {n["tick"]}) {n["body"]} ({n["form"]}, {n["st"]}) {n["awayL"]} L' for n in m['nearestAfterRise'])
+                     + f'. Through those ticks the nearest stands between {m["leastNearestAfterRiseL"]} and {m["mostNearestAfterRiseL"]} L from him.']
         else:
             m, cuts, on = prompt(name, size)
             m['whole'] = whole(on, words, size, 'The knight whole under the Revive prompt in the open, the game\'s own page,', short)

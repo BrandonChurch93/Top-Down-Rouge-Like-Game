@@ -12,7 +12,6 @@ import * as bar from '../../../bots/bar-view';
 import * as sim from '../../../src/sim/index';
 import * as hudTop from '../../../src/ui/hud-top';
 import * as rule from '../../../src/ui/window-rule';
-// @ts-expect-error a dev tool of the proof, plain JavaScript with no types of its own
 import { rideViewOf } from '../../../src/world/rider/dev/ride-view.mjs';
 
 const ROOT = path.resolve(__dirname, '../../..');

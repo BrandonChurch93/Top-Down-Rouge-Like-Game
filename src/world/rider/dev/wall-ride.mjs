@@ -65,6 +65,22 @@ try {
   const state = made.state;
   let played = 0, stood = 0, wallStep = ways.length ? null : 0, promptStep = null, riseStep = null, last = { x: NaN, y: NaN, tick: -1 };
   const facts = { level: a.level, window: windowName, from, seed: file.seed, capRow: window.capRow, view, steer: ways, holds: [], hz: stepHz(), startAt: { x: state.rider.pos.x, y: state.rider.pos.y } };
+  // WHERE HE AND THE VIEW STAND NOW, by the rules alone (a still's script lays his place on the still's own pixels from it and
+  // needs no guess of his colours): his place, the rectangle shown (its middle, its sides, the zoom), the foot of what hangs from
+  // the window's top over the field at that zoom (R96, hudFoot), and the nearest body of the rules.
+  const nearest = () => {
+    let best = null;
+    for (const e of state.enemies) {
+      if (e.gone || e.hp <= 0) continue;   // a body that is gone or dead stands nowhere
+      const away = Math.hypot(e.pos.x - state.rider.pos.x, e.pos.y - state.rider.pos.y);
+      // its place, and the word of its own state (`st`) by which the rules' push reads whether it is planted
+      if (best === null || away < best.awayL) best = { body: e.body, form: e.form, awayL: away, at: { x: e.pos.x, y: e.pos.y }, st: e.ai?.st ?? null };
+    }
+    return best;
+  };
+  const stand = () => ({ step: played, tick: state.clock.tick, rider: { x: state.rider.pos.x, y: state.rider.pos.y },
+    view: { x: state.view.x, y: state.view.y, w: state.view.w, h: state.view.h, zoom: state.view.zoom }, hudFootL: sim.hudFoot(state) * state.view.zoom, nearest: nearest() });
+  facts.afterRise = [];   // the nearest body on every step from the rise on (the lead's ask of Dec 5, 1:10 AM MT, (c))
   while (played < limit && state.run.end === null && (riseStep === null || state.clock.tick < facts.riseTick + after)) {
     const overlay = state.run.overlay;
     const due = overlay !== null && state.run.gateTick >= overlay.inputFrom;
@@ -73,7 +89,7 @@ try {
     if (played === 0 && UP !== null) given.push(UP);
     if (due && overlay.kind === 'hand') given.push({ type: 'pick', position: 0 });
     else if (due && overlay.kind === 'chest') given.push({ type: 'prompt', prompt: 'chestCollect' });
-    else if (due && overlay.kind === 'revive') { given.push({ type: 'prompt', prompt: 'revive', rise: true }); promptStep = played; }
+    else if (due && overlay.kind === 'revive') { given.push({ type: 'prompt', prompt: 'revive', rise: true }); promptStep = played; facts.atPrompt = stand(); }
     // the wall holds him: one place through a whole second of the world's ticks; the stick is let go on the next step
     if (wallStep === null && state.clock.tick !== last.tick) {
       stood = state.rider.pos.x === last.x && state.rider.pos.y === last.y ? stood + 1 : 0;
@@ -87,6 +103,7 @@ try {
     }
     const report = made.step(given);
     played += 1;
+    if (riseStep !== null) facts.afterRise.push({ step: played, tick: state.clock.tick, nearest: nearest() });
     if (report.events.some((e) => e.type === 'revived')) { riseStep = played; facts.riseStep = played; facts.riseTick = state.clock.tick; facts.riseAt = { x: state.rider.pos.x, y: state.rider.pos.y }; facts.safetyUntil = state.rider.safetyUntil; }
   }
   if (!ways.length) facts.wall = { step: 0, tick: 0, x: facts.startAt.x, y: facts.startAt.y };
@@ -97,6 +114,7 @@ try {
   const NEAR = 3;
   facts.nearAtEnd = state.enemies.filter((e) => Math.hypot(e.pos.x - state.rider.pos.x, e.pos.y - state.rider.pos.y) <= NEAR)
     .map((e) => ({ body: e.body, form: e.form, hp: e.hp, maxHp: e.maxHp, dx: e.pos.x - state.rider.pos.x, dy: e.pos.y - state.rider.pos.y }));
+  facts.atEnd = stand();
   facts.bounds = state.field.bounds ?? null;   // the rules' own walls, for a still that must prove which walls hold him
   facts.steps = played; facts.endTick = state.clock.tick; facts.promptStep = promptStep; facts.end = state.run.end;
   fs.mkdirSync(path.dirname(at(a.out)), { recursive: true });
