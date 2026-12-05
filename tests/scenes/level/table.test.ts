@@ -64,8 +64,9 @@ describe('the draw table of a level\'s scene', () => {
     const ids = new Set(STAND_INS.map((s) => s.id));
     const used = new Set<string>();
     for (const kind of ITEM_KINDS) {
-      // The swing has no stand-in (swing.test.ts): every other row names one.
-      expect(rowOf(kind).standIns.length > 0, kind).toBe(kind !== 'swing');
+      // The swing has no stand-in (swing.test.ts), nor the ring's wall as a kind of its own (arena-wall.test.ts:
+      // the stand-in's wall is the row arena's line): every other row names one.
+      expect(rowOf(kind).standIns.length > 0, kind).toBe(kind !== 'swing' && kind !== 'arenaWall');
       for (const id of rowOf(kind).standIns) {
         expect(ids.has(id), `the row ${kind} names the stand-in ${id}`).toBe(true);
         used.add(id);
@@ -83,8 +84,9 @@ describe('the draw table of a level\'s scene', () => {
         for (const it of copy(model.list(dev.state, alpha))) {
           // A mark at the very end of its life has faded to nothing; all else draws.
           if (it.t >= 1 && ['trace', 'spark', 'burst', 'ring', 'number'].includes(it.kind)) continue;
-          // The swing and a revive's item over the knight have no stand-in (swing.test.ts, revive-floor.test.ts).
-          if (it.kind === 'swing' || (it.kind === 'ring' && it.look === RING_REVIVE)) {
+          // The swing, the ring's wall as a kind of its own and a revive's item over the knight have no stand-in
+          // (swing.test.ts, arena-wall.test.ts, revive-floor.test.ts).
+          if (it.kind === 'swing' || it.kind === 'arenaWall' || (it.kind === 'ring' && it.look === RING_REVIVE)) {
             expect(partsOf(it), `${it.kind} ${it.look}`).toEqual([]);
             continue;
           }

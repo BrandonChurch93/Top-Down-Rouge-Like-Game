@@ -1,0 +1,96 @@
+trail sheet: LA1 wide: differ: floor and today: 17798 of 2073600 px differ
+trail sheet: LA1 wide: differ: floor and open: 21904 of 2073600 px differ
+trail sheet: LA1 wide: differ: floor and later: 21829 of 2073600 px differ
+trail sheet: LA1 wide: differ: floor and later-today: 17774 of 2073600 px differ
+trail sheet: LA1 wide: differ: floor and wall: 21073 of 2073600 px differ
+trail sheet: LA1 wide: differ: floor and wall-today: 17777 of 2073600 px differ
+trail sheet: LA1 wide: differ: floor and on: 2067991 of 2073600 px differ
+trail sheet: LA1 wide: differ: floor and on-today: 2067885 of 2073600 px differ
+trail sheet: LA1 wide: differ: today and open: 4848 of 2073600 px differ
+trail sheet: LA1 wide: differ: today and later: 36462 of 2073600 px differ
+trail sheet: LA1 wide: differ: today and later-today: 32407 of 2073600 px differ
+trail sheet: LA1 wide: differ: today and wall: 38871 of 2073600 px differ
+trail sheet: LA1 wide: differ: today and wall-today: 35575 of 2073600 px differ
+trail sheet: LA1 wide: differ: today and on: 2067993 of 2073600 px differ
+trail sheet: LA1 wide: differ: today and on-today: 2067887 of 2073600 px differ
+trail sheet: LA1 wide: differ: open and later: 33722 of 2073600 px differ
+trail sheet: LA1 wide: differ: open and later-today: 35157 of 2073600 px differ
+trail sheet: LA1 wide: differ: open and wall: 40230 of 2073600 px differ
+trail sheet: LA1 wide: differ: open and wall-today: 37038 of 2073600 px differ
+trail sheet: LA1 wide: differ: open and on: 2067993 of 2073600 px differ
+trail sheet: LA1 wide: differ: open and on-today: 2067887 of 2073600 px differ
+trail sheet: LA1 wide: differ: later and later-today: 4793 of 2073600 px differ
+trail sheet: LA1 wide: differ: later and wall: 34069 of 2073600 px differ
+trail sheet: LA1 wide: differ: later and wall-today: 33483 of 2073600 px differ
+trail sheet: LA1 wide: differ: later and on: 2067991 of 2073600 px differ
+trail sheet: LA1 wide: differ: later and on-today: 2067885 of 2073600 px differ
+trail sheet: LA1 wide: differ: later-today and wall: 35367 of 2073600 px differ
+trail sheet: LA1 wide: differ: later-today and wall-today: 32071 of 2073600 px differ
+trail sheet: LA1 wide: differ: later-today and on: 2067991 of 2073600 px differ
+trail sheet: LA1 wide: differ: later-today and on-today: 2067885 of 2073600 px differ
+trail sheet: LA1 wide: differ: wall and wall-today: 3771 of 2073600 px differ
+trail sheet: LA1 wide: differ: wall and on: 2067991 of 2073600 px differ
+trail sheet: LA1 wide: differ: wall and on-today: 2067885 of 2073600 px differ
+trail sheet: LA1 wide: differ: wall-today and on: 2067991 of 2073600 px differ
+trail sheet: LA1 wide: differ: wall-today and on-today: 2067885 of 2073600 px differ
+trail sheet: LA1 wide: differ: on and on-today: 4036 of 2073600 px differ
+trail sheet: LA1 wide: READ the path (FACTS.json): 90 places, 0.0533 L apart, 4.75 L from the first to the last; 80.00 px to one L
+trail sheet: LA1 wide: READ the dust of "open" (against "today"): 4829 px in 13 pieces of 6 px or more, 9 of them of 60 px or more (puffs), the broadest 0.57 L across; its farthest pixel 0.21 L from a place of the path; 0.73 of the path's places under dust, the longest bare stretch 0.32 L; the puffs against their own floor 1.33:1 the least, 1.45:1 the middle one, 1.63:1 the most; 9 of 9 paler than their floor
+trail sheet: LA1 wide: READ the dust of "later" (against "later-today"): 4748 px in 14 pieces of 6 px or more, 9 of them of 60 px or more (puffs), the broadest 0.53 L across; its farthest pixel 0.21 L from a place of the path; 0.70 of the path's places under dust, the longest bare stretch 0.37 L; the puffs against their own floor 1.18:1 the least, 1.36:1 the middle one, 1.63:1 the most; 9 of 9 paler than their floor
+trail sheet: LA1 wide: READ the dust of "wall" (against "wall-today"): 3599 px in 12 pieces of 6 px or more, 7 of them of 60 px or more (puffs), the broadest 0.71 L across; its farthest pixel 0.21 L from a place of the path; 0.58 of the path's places under dust, the longest bare stretch 0.75 L; the puffs against their own floor 1.20:1 the least, 1.35:1 the middle one, 1.48:1 the most; 7 of 7 paler than their floor
+trail sheet: LA1 wide: READ the dust of "on" (against "on-today"): 3678 px in 15 pieces of 6 px or more, 9 of them of 60 px or more (puffs), the broadest 0.55 L across; its farthest pixel 0.21 L from a place of the path; 0.54 of the path's places under dust, the longest bare stretch 0.85 L; the puffs against their own floor 1.20:1 the least, 1.43:1 the middle one, 1.63:1 the most; 9 of 9 paler than their floor
+trail sheet: LA1 wide: READ the stand-in's body in "today": 16671 px, 1.77 L by 2.25 L; its lowest middle lies -0.02 L, +0.28 L from the place the page says the Runner stands on
+trail sheet: LA1 wide: READ the stand-in's body in "later-today": 16662 px, 1.76 L by 2.26 L; its lowest middle lies -0.03 L, +0.29 L from the place the page says the Runner stands on
+trail sheet: LA1 wide: READ the stand-in's body in "wall-today": 16595 px, 1.73 L by 2.26 L; its lowest middle lies -0.00 L, +0.29 L from the place the page says the Runner stands on
+trail sheet: LA1 wide: READ the ride: the body's picture moved +1.06 L, +0.01 L from "today" to "later-today"; the page says the Runner's place moved +1.07 L, +0.00 L
+trail sheet: LA1 wide: READ the trail's near end: the nearest dust lies 0.07 L from the Runner's place; dust within 2 px of the body's picture: yes
+trail sheet: LA1 wide: READ the dust lies still: about 33 places from the trail's middle to seven eighths of it (9266 px, no nearer the bodies' pictures than 3 px), "open" and "later" differ in 0 px; 2699 px of that are dust
+trail sheet: LA1 wide: wrote assets-src/marks/proof/Dusk Knight - Marks Fox dust trail wide on main 739c642a - 2524x2006.png, 2524 x 2006, 1660537 B
+trail sheet: LA1 phoneUpright: differ: floor and today: 25751 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: floor and open: 32843 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: floor and later: 32681 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: floor and later-today: 25789 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: floor and wall: 32176 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: floor and wall-today: 25730 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: floor and on: 3005216 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: floor and on-today: 3005006 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: today and open: 7392 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: today and later: 47282 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: today and later-today: 40390 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: today and wall: 57323 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: today and wall-today: 50877 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: today and on: 3005218 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: today and on-today: 3005008 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: open and later: 42068 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: open and later-today: 45731 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: open and wall: 55969 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: open and wall-today: 54574 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: open and on: 3005219 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: open and on-today: 3005009 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: later and later-today: 7074 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: later and wall: 47176 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: later and wall-today: 48555 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: later and on: 3005219 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: later and on-today: 3005009 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: later-today and wall: 50891 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: later-today and wall-today: 44445 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: later-today and on: 3005218 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: later-today and on-today: 3005008 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: wall and wall-today: 7543 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: wall and on: 3005217 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: wall and on-today: 3005007 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: wall-today and on: 3005217 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: wall-today and on-today: 3005007 of 3013524 px differ
+trail sheet: LA1 phoneUpright: differ: on and on-today: 7051 of 3013524 px differ
+trail sheet: LA1 phoneUpright: READ the path (FACTS.json): 90 places, 0.0533 L apart, 4.75 L from the first to the last; 96.44 px to one L
+trail sheet: LA1 phoneUpright: READ the dust of "open" (against "today"): 7310 px in 12 pieces of 6 px or more, 9 of them of 60 px or more (puffs), the broadest 0.81 L across; its farthest pixel 0.20 L from a place of the path; 0.74 of the path's places under dust, the longest bare stretch 0.37 L; the puffs against their own floor 1.25:1 the least, 1.60:1 the middle one, 1.97:1 the most; 9 of 9 paler than their floor
+trail sheet: LA1 phoneUpright: READ the dust of "later" (against "later-today"): 7030 px in 18 pieces of 6 px or more, 11 of them of 60 px or more (puffs), the broadest 0.81 L across; its farthest pixel 0.20 L from a place of the path; 0.71 of the path's places under dust, the longest bare stretch 0.27 L; the puffs against their own floor 1.21:1 the least, 1.45:1 the middle one, 1.87:1 the most; 11 of 11 paler than their floor
+trail sheet: LA1 phoneUpright: READ the dust of "wall" (against "wall-today"): 7496 px in 11 pieces of 6 px or more, 8 of them of 60 px or more (puffs), the broadest 0.74 L across; its farthest pixel 0.20 L from a place of the path; 0.73 of the path's places under dust, the longest bare stretch 0.27 L; the puffs against their own floor 1.31:1 the least, 1.52:1 the middle one, 1.87:1 the most; 8 of 8 paler than their floor
+trail sheet: LA1 phoneUpright: READ the dust of "on" (against "on-today"): 6528 px in 15 pieces of 6 px or more, 11 of them of 60 px or more (puffs), the broadest 0.61 L across; its farthest pixel 0.20 L from a place of the path; 0.68 of the path's places under dust, the longest bare stretch 0.37 L; the puffs against their own floor 1.25:1 the least, 1.53:1 the middle one, 1.96:1 the most; 11 of 11 paler than their floor
+trail sheet: LA1 phoneUpright: READ the stand-in's body in "today": 24071 px, 1.74 L by 2.24 L; its lowest middle lies -0.02 L, +0.27 L from the place the page says the Runner stands on
+trail sheet: LA1 phoneUpright: READ the stand-in's body in "later-today": 24117 px, 1.75 L by 2.25 L; its lowest middle lies +0.01 L, +0.27 L from the place the page says the Runner stands on
+trail sheet: LA1 phoneUpright: READ the stand-in's body in "wall-today": 24137 px, 1.75 L by 2.25 L; its lowest middle lies -0.02 L, +0.27 L from the place the page says the Runner stands on
+trail sheet: LA1 phoneUpright: READ the ride: the body's picture moved +0.03 L, +1.07 L from "today" to "later-today"; the page says the Runner's place moved +0.00 L, +1.07 L
+trail sheet: LA1 phoneUpright: READ the trail's near end: the nearest dust lies 0.02 L from the Runner's place; dust within 2 px of the body's picture: yes
+trail sheet: LA1 phoneUpright: READ the dust lies still: about 33 places from the trail's middle to seven eighths of it (13830 px, no nearer the bodies' pictures than 3 px), "open" and "later" differ in 0 px; 3975 px of that are dust
+trail sheet: LA1 phoneUpright: wrote assets-src/marks/proof/Dusk Knight - Marks Fox dust trail phone upright on main 739c642a - 3580x2006.png, 3580 x 2006, 2183333 B

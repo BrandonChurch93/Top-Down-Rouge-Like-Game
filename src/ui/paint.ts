@@ -411,6 +411,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       const turned = word !== at;
       // A RIDE LEFT (`RIDE_LEFT_FREES_SINGLES`): the word turns to the menus' from a ride's time.
       const left = RIDE_LEFT_FREES_SINGLES && turned && word === MENUS && at !== null;
+      // THE MENUS TOLD AT THE MENUS, or first (a window that turned to another family): what the family left
+      // held stays until the new family's has come, so the screen that stands is never drawn without its painting.
+      const stays = left || (word === MENUS && (at === null || at === MENUS));
       at = word;
       if (turned) turns += 1;
       if (io === null) { if (turned) spillAll(); return; }
@@ -435,12 +438,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; }
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
       };
-      if (!left) await letGo();
+      if (!stays) await letGo();
       // The words of the time before go with its pictures, before the pictures of this time are made.
       if (turned) spillAll();
       await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address)).map((address) => load(io, address)));
-      // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn.
-      if (left) await letGo();
+      // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn. A turn at the menus: the same of the family left.
+      if (stays) await letGo();
       // What the ride before held on the card is the library's to let go again, as it was (`Kit.card`).
       for (const [picture, was] of onCard) if (!picture.destroyed) picture.source.autoGarbageCollect = was;
       onCard.clear();
@@ -1115,7 +1118,8 @@ export class ScreenPainter {
 
   /**
    * The items in their order: the shapes that follow one another share one Graphics; a word or a painted part
-   * stands between, and so does an item that carries a `clip`, alone in its holder (`Cut`). The items that follow
+   * stands between, and so does an item that carries a `clip`, alone in its holder (`Cut`), and one that carries
+   * a `turn`, alone in its (`turned`; K2 of O1280). The items that follow
    * one another with one window's `fade` are laid so in that window's holder (`Faded`), under its one mask.
    */
   private lay(items: readonly Item[]): void {
@@ -1139,7 +1143,7 @@ export class ScreenPainter {
       if (shape !== null && rim !== null) shape.alpha = item.alpha;
       const inWell = shape !== null ? [new Shaped(shape, rim !== null ? [...made, rim.over()] : made)] : made;
       const flipped = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, inWell)] : inWell;
-      const drawn = item.kind !== 'text' && item.turn !== undefined ? [turned(item.rect, item.turn, flipped)] : flipped;
+      const drawn = item.turn !== undefined ? [turned(item.about ?? { x: item.rect.x + item.rect.width / 2, y: item.rect.y + item.rect.height / 2 }, item.turn, flipped)] : flipped;
       if (item.clip !== undefined) into.addChild(new Cut(item.clip, drawn));
       else for (const one of drawn) into.addChild(one);
     };
@@ -1161,7 +1165,8 @@ export class ScreenPainter {
       // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
       const stroked = item.kind === 'rect' ? this.stroked(item, items[i + 1]) : null;
       if (stroked !== null) { add(item, [stroked.drawn]); if (stroked.ring) i += 1; continue; }
-      if (item.clip !== undefined) {
+      // A plain shape that is cut or turned is drawn alone: a Graphics shared with its neighbours takes neither.
+      if (item.clip !== undefined || item.turn !== undefined) {
         const own = new Graphics();
         shape(own, item);
         add(item, [own]);
@@ -1719,15 +1724,17 @@ function mirrored(rect: Rect, flip: 'h' | 'v', drawn: readonly Container[]): Con
 }
 
 /**
- * The pictures of an item turned about the middle of its box, by degrees clockwise on the screen (compose.ts
- * `turn`, a layout's `rotate`); an item mirrored too is mirrored first and the mirrored holder turned.
+ * The pictures of an item turned about a point, by degrees clockwise on the screen (compose.ts `turn`, a
+ * layout's `rotate`): the point the item names (`about`: the middle of the turned element that holds it), else
+ * the middle of its own box; a word is turned as any other item. An item mirrored too is mirrored first and
+ * the mirrored holder turned.
  */
-function turned(rect: Rect, degrees: number, drawn: readonly Container[]): Container {
+function turned(about: { x: number; y: number }, degrees: number, drawn: readonly Container[]): Container {
   const holder = new Container();
   holder.label = `turn:${degrees}`;
   for (const one of drawn) holder.addChild(one);
-  holder.pivot.set(rect.x + rect.width / 2, rect.y + rect.height / 2);
-  holder.position.set(rect.x + rect.width / 2, rect.y + rect.height / 2);
+  holder.pivot.set(about.x, about.y);
+  holder.position.set(about.x, about.y);
   holder.angle = degrees;
   return holder;
 }
@@ -1745,7 +1752,31 @@ function standIn(box: Item & { kind: 'rect' }, icon: Beside): Graphics {
   return g;
 }
 
+/**
+ * A line of the layouts (compose.ts `Line`; K3 of O1280): one stroke from its first point to its second, as
+ * thick as told, with the ends told; a dashed one is its dashes from the first point on, each as long as told
+ * with the gap told between, the last no further than the second point (the record's `stroke-dasharray`:
+ * research/round7/compose/compose.py l.1259 on). No box is drawn.
+ */
+function stroke(g: Graphics, item: Item & { kind: 'rect' | 'ellipse' | 'ring' }, line: NonNullable<(Item & { kind: 'rect' })['line']>): void {
+  if (item.stroke === null || item.strokeW <= 0) return;
+  const { from, to } = line;
+  const length = Math.hypot(to.x - from.x, to.y - from.y);
+  const [on, off] = line.dash ?? [];
+  if (on === undefined || on <= 0 || length <= 0) g.moveTo(from.x, from.y).lineTo(to.x, to.y);
+  else {
+    const step = on + Math.max(0, off ?? on);
+    const way = { x: (to.x - from.x) / length, y: (to.y - from.y) / length };
+    for (let i = 0; i < Math.ceil(length / step); i += 1) {
+      const [a, b] = [i * step, Math.min(length, i * step + on)];
+      g.moveTo(from.x + way.x * a, from.y + way.y * a).lineTo(from.x + way.x * b, from.y + way.y * b);
+    }
+  }
+  g.stroke({ color: item.stroke.color, alpha: item.stroke.alpha * item.alpha, width: item.strokeW, cap: line.cap });
+}
+
 function shape(g: Graphics, item: Item & { kind: 'rect' | 'ellipse' | 'ring' }): void {
+  if (item.line !== undefined) { stroke(g, item, item.line); return; }
   const r = item.rect;
   if (r.width <= 0 || r.height <= 0) return;
   if (item.kind === 'rect') {

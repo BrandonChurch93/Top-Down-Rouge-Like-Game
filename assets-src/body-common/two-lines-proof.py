@@ -48,10 +48,16 @@ def module(name, file):
 
 
 P = module('painted_proof', '../body-ice/painted-proof.py')
-OUT = os.path.join(ROOT, 'out', 'work', 'bodies', 'twolines')
+# --ride <folder under out/work/bodies>: another ride's stills (the regular Battering Rammer's: `--ride rammer`)
+RIDE = sys.argv[sys.argv.index('--ride') + 1] if '--ride' in sys.argv else 'twolines'
+OUT = os.path.join(ROOT, 'out', 'work', 'bodies', RIDE)
 FLOORS = os.path.join(ROOT, 'out', 'work', 'bodies', 'ice-floors-la1', 'floors.json')
 PROOF = os.path.join(HERE, 'proof')
-STEM = 'Dusk Knight - The Brigand Crossbowman and the Warhorn Herald painted in the real level'
+STEMS = {
+    'twolines': ('Dusk Knight - The Brigand Crossbowman and the Warhorn Herald painted in the real level', 'two-lines-measures.json', 'the Brigand Crossbowman and the Warhorn Herald'),
+    'rammer': ('Dusk Knight - The regular Battering Rammer painted in the real level', 'rammer-measures.json', 'the regular Battering Rammer'),
+}
+STEM, MEASURES, WHO = STEMS[RIDE]
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 ZOOM = 3
 # the sheet's own, no number of the game: the place shown in L (wide, high), how far down it the body's feet stand,
@@ -69,7 +75,24 @@ WORDS = {'walk': 'BEFORE ITS TELL', 'tell': "THE TELL's last tick", 'strike': "T
 APPROVED = {
     'body-la1-brigand-crossbowman': ('passed-in/EN1-4-cut.png', 'EN1-4'),
     'body-la1-warhorn-herald': ('passed-in/EN2-1-cut.png', 'EN2-1'),
+    'body-la1-battering-rammer': ('passed-in/EN2-2-crop-alpha.png', 'EN2-2'),
 }
+# A body's kin set beside it (the lead's word of Dec 5, 2026, 3:51 AM MT: "beside the giant Rammer"): the kin's part, the
+# key of it laid, what the cell calls it. Laid by this script at the kin's own length, never by the game.
+KIN = {
+    'body-la1-battering-rammer': ('body-la1-giant-battering-rammer', 'keys/move-1.png', "THE GIANT BATTERING RAMMER's walk key move-1"),
+}
+# What a sheet says of its body beyond the measures: the tree it was made on, where that is not a main alone.
+NOTES = {
+    'body-la1-battering-rammer': ["THE TREE: his line of src/world/bodies/index.ts (PAINTED) on this builder's branch, and his frames packed on a LOCAL tree whose pipeline/art/held.json lets him go (the lead's word of Dec 5, 2026, 3:51 AM MT; the row is the sheets' builder's to take off): on main he is held back and a stand-in. His part is the giants' painter's (assets-src/body-la1-battering-rammer/), read here, nothing of it changed."],
+}
+# What of a body's card is not the bodies' painter's, where it is not the two's own line.
+NOT_HIS = {
+    'body-la1-battering-rammer': "The charge lane, its band and the dust at his feet are not this painter's (ENEMIES-behaviours.md l.209); the stand-ins round him are bodies with no line yet.",
+}
+# the kin's cell in L (wide, high) and how far down it its feet stand: the sheet's own, no number of the game
+KIN_L = (2.0, 2.3)
+KIN_FEET = 0.92
 
 
 def still(s):
@@ -182,6 +205,23 @@ def main():
             cell = ground.crop((gx, gy, gx + w, gy + h))
             cell.paste(fig, (round(w / 2 - fig.width / 2), round(h * FEET - fig.height)), fig)
             plan_px = L * k
+            kin_cell, kin_said = None, ''
+            if body['part'] in KIN:
+                kin_part, kin_file, kin_name = KIN[body['part']]
+                kp = json.load(open(os.path.join(ROOT, 'assets-src', kin_part, 'part.json')))
+                kim = Image.open(os.path.join(ROOT, 'assets-src', kin_part, kin_file)).convert('RGBA')
+                bb = kim.getbbox()
+                kg = kp['size']['L'] * k / kp['size']['px']
+                # the kin's key is laid by its own anchor: the feet of the canvas at KIN_FEET of the cell
+                kfig = kim.resize((max(1, round(kim.width * kg)), max(1, round(kim.height * kg))), Image.LANCZOS)
+                kw, kh = round(KIN_L[0] * k), round(KIN_L[1] * k)
+                kx, ky = (ground.width - kw) // 2, (ground.height - kh) // 2
+                if kx < 0 or ky < 0:
+                    sys.exit(f"STOPPED, no sheet written: {what}: the floor's cut {ground.width}x{ground.height} is smaller than the kin's cell {kw}x{kh}")
+                kin_cell = ground.crop((kx, ky, kx + kw, ky + kh))
+                kin_cell.paste(kfig, (round(kw / 2 - kp['anchor'][0] * kg), round(kh * KIN_FEET - kp['anchor'][1] * kg)), kfig)
+                kin_tall = (kp['anchor'][1] - bb[1]) * kg
+                kin_said = f"{kin_name} at its plan's {kp['size']['L']:g} L ({kp['size']['L'] * k:.1f} px; the key stands {kin_tall:.1f} px over its feet)"
             m = {
                 'width': on['width'], 'height': on['height'], 'level': on['level'], 'card': on['card'], 'bodyId': on['id'], 'pxPerL': k, 'basePxPerL': on['handed']['basePxPerL'], 'zoom': on['handed']['zoom'],
                 'planL': L, 'planPx': plan_px, 'approvedLaidPx': [fig.width, fig.height], 'keyTopOverFeetPx': cut_px, 'keyTopOverFeetL': cut_px / k, 'readBackTopOverFeetPx': top_px, 'readBackTopOverFeetL': top_px / k,
@@ -189,15 +229,21 @@ def main():
                 'moments': {mo: {'tick': stills[(mo, 'on')]['tick'], 'key': stills[(mo, 'on')]['handed']['key'], 'state': stills[(mo, 'on')]['handed'].get('state', 'move'), 'sha256': stills[(mo, 'on')]['sha256']} for mo, _ in MOMENTS},
                 'standIn': {'tick': bare['tick'], 'sha256': bare['sha256'], 'standInsFlagged': bare['standIns']},
             }
+            if kin_cell is not None:
+                m['kin'] = {'part': KIN[body['part']][0], 'key': KIN[body['part']][1], 'planL': kp['size']['L'], 'planPx': kp['size']['L'] * k, 'keyTopOverFeetPx': kin_tall}
             measures[body['part']][name] = m
             said.append(f"MEASURED {what} {on['width']}x{on['height']} (level {on['level']}, \"{on['card']}\", {k:.2f} px a L): the plan's {L:g} L is {plan_px:.1f} px; the laid key {on['handed']['key'].split('/')[-1]} stands {cut_px:.1f} px over its feet as cut ({cut_px / k:.2f} L), read back from the still {top_px:.0f} px; "
                         f"the approved {key} laid at the same factor is {fig.width}x{fig.height} px; painter ON and OFF differ in {two} px of the place shown; keys laid: " + ', '.join(f"{mo} {stills[(mo, 'on')]['handed']['key'].split('/')[-1]}" for mo, _ in MOMENTS))
             cells = [P.captioned(cell, f"100 percent. APPROVED {key} at the game's factor on land 1's painted floor, its palest place. LAID BY THIS SCRIPT, not by the game"),
                      P.captioned(ims[('tell', 'off')].crop(box), "100 percent. PAINTER OFF: the scene's stand-in, what main showed before the lines. The tell's last tick")]
             cells += [P.captioned(crops[mo], f"100 percent. PAINTED, AS BUILT. {WORDS[mo]} (tick {stills[(mo, 'on')]['tick']}): key {stills[(mo, 'on')]['handed']['key'].split('/')[-1]}") for mo, _ in MOMENTS]
+            if kin_cell is not None:
+                cells += [P.captioned(kin_cell, f"100 percent. HIS KIN: {kin_said}. LAID BY THIS SCRIPT, not by the game")]
             # the nearer cells are cut from the still itself, so a body near the window's edge is still in them
             cells += [P.captioned(P.big(near(cell), ZOOM), f'{ZOOM * 100} percent. APPROVED {key}, laid by this script')]
             cells += [P.captioned(P.big(ims[(mo, 'on')].crop(place(stills[(mo, 'on')], NEAR_L, NEAR_FEET)), ZOOM), f"{ZOOM * 100} percent. PAINTED, AS BUILT. {WORDS[mo]}") for mo, _ in MOMENTS]
+            if kin_cell is not None:
+                cells += [P.captioned(P.big(kin_cell, ZOOM), f"{ZOOM * 100} percent. HIS KIN, laid by this script")]
             row = P.beside(cells)
             head = P.label(f"{S.WINDOWS.get(name, name).upper()} {on['width']}x{on['height']}, {S.scale([on])}; level {on['level']}, the rules' own card \"{on['card']}\" of body {on['id']}; the place shown is {PLACE_L[0]:g} x {PLACE_L[1]:g} L round the body. "
                            f"THE SIZE: the plan's drawn length {L:g} L is {plan_px:.1f} px here; the tell's key as cut stands {cut_px:.1f} px over its feet; READ BACK from the still (where painter ON and OFF differ over the feet, a neighbour in the band read with it): {top_px:.0f} px. "
@@ -205,19 +251,21 @@ def main():
             rows.append(P.under([head, row]))
         sheet = P.under(rows, gap=2 * P.PAD)
         first = next(s for s in ride['stills'] if s['body'] == body['part'])
+        kin_col = f"; his kin, {KIN[body['part']][2]}, laid by this script at its own length ({KIN_L[0]:g} x {KIN_L[1]:g} L)" if body['part'] in KIN else ''
         lines = [
-            f"ROWS: the four windows. COLUMNS: the approved key; the scene's stand-in (painter off); the painted body walking, at its tell's last tick, its strike's first tick, its recovery's middle tick, at 100 percent ({PLACE_L[0]:g} x {PLACE_L[1]:g} L); then the approved key and the same four moments at {ZOOM * 100} percent ({NEAR_L[0]:g} x {NEAR_L[1]:g} L).",
+            f"ROWS: the windows of the ride ({', '.join(S.WINDOWS.get(n, n) for n in ride['windows'])}). COLUMNS: the approved key; the scene's stand-in (painter off); the painted body walking, at its tell's last tick, its strike's first tick, its recovery's middle tick, at 100 percent ({PLACE_L[0]:g} x {PLACE_L[1]:g} L){kin_col}; then the approved key and the same four moments at {ZOOM * 100} percent ({NEAR_L[0]:g} x {NEAR_L[1]:g} L){kin_col}.",
             f"THE FLOOR: land 1's painted floor and marks as the game draws them in level {first['level']}; seed {ride['seed']}, the first ride's starter, the page's rider '{ride['rider']}' kept alive; the rules themselves play the card. {main_of}.",
-            "BUILT: every cell named PAINTED is a cut of the bodies' dev page drawing the level by the game's own painter of this tree (the knight and his weapons are the scene's stand-ins on that page). NOT BUILT: the cell APPROVED (laid by this script on the floor's palest place). The shot in flight and the Rally's ring are not this painter's.",
+            "BUILT: every cell named PAINTED is a cut of the bodies' dev page drawing the level by the game's own painter of this tree (the knight and his weapons are the scene's stand-ins on that page). NOT BUILT: the cell APPROVED (laid by this script on the floor's palest place). " + NOT_HIS.get(body['part'], "The shot in flight and the Rally's ring are not this painter's."),
             f"MEASURED by this script, which stops where the stills are not what it says. Drawn by {ride['browser']}, {ride['drawing']}. THE HUD'S NOTE: the approved HUD picture draws its boar 0.66 x 0.76 L (BALANCE-feel.md l.237) in a view 2.73 times larger (l.74); the plan's size holds.",
+            *NOTES.get(body['part'], []),
             STATUS,
         ]
         out = S.legend(sheet, f"{body['name'][0].upper() + body['name'][1:]} painted in the real level, beside the stand-in and the approved key. {main_of}.", lines)
         target = os.path.join(PROOF, f"{STEM}, {body['name'][4:]} ({main_of}) - {out.width}x{out.height}.jpg")
         size = S.write(out, target)
         files.append((target, out.width, out.height, size))
-    json.dump({'what': 'the Brigand Crossbowman and the Warhorn Herald painted in the real level (assets-src/body-common/two-lines-proof.py)', 'tree': S.tree(), 'main': main_of, 'seed': ride['seed'], 'rider': ride['rider'], 'browser': ride['browser'], 'drawing': ride['drawing'], 'bodies': measures},
-              open(os.path.join(PROOF, 'two-lines-measures.json'), 'w'), indent=2)
+    json.dump({'what': f'{WHO} painted in the real level (assets-src/body-common/two-lines-proof.py)', 'tree': S.tree(), 'main': main_of, 'seed': ride['seed'], 'rider': ride['rider'], 'browser': ride['browser'], 'drawing': ride['drawing'], 'bodies': measures},
+              open(os.path.join(PROOF, MEASURES), 'w'), indent=2)
     for line in said:
         print(line)
     for file, w, h, size in files:

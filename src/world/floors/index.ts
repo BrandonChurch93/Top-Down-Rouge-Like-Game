@@ -5,6 +5,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingWord } from '../../data/settings';
 import { ANY, paint, register, unregister } from '../index';
 import { PACK, TILE_L, UNDER, deckOf, floor, type Deck } from './layout';
+import { paintRaisedSolids } from './raised';
 import { paintRingWalls } from './ring-wall';
 import { paintSolids } from './solids';
 import { paintThings } from './things';
@@ -55,7 +56,12 @@ export function paintFloors(): void {
   paintSolids();
   // the wall of a boss's ring (ring-wall.ts): its stakes, banners and gates, for the wall's own kind
   paintRingWalls();
+  // the raised solids (raised.ts): Castellan Vane's pike row and the Battlement Gargoyle's fallen block
+  paintRaisedSolids();
 }
+
+/** The ticks a pike row's sinking lasts (raised.ts): the scene keeps a row that ended early for as long. */
+export { PIKE_SINK_TICKS } from './raised';
 
 /** Name it outright, with no pack (a test, a dev page that brings its own textures). */
 export function registerFloors(): void {

@@ -54,6 +54,13 @@ function burning(f: BossFixture): Hazard[] {
   return f.state.hazards.filter((h) => h.attack === SIGN.name && h.phase === 'live');
 }
 
+/** The rectangle a crack's mark prints, by its two ends and its half width, as the helpers' laneOf reads a lane's. */
+function printedLane(h: Hazard): { x0: number; y0: number; x1: number; y1: number; r: number } {
+  const s = h.mark?.kind === 'patch' ? h.mark.shape : undefined;
+  if (s === undefined || s.kind !== 'box') throw new Error('the hazard carries no patch as a box');
+  return { x0: s.x - s.hx, y0: s.y - s.hy, x1: s.x + s.hx, y1: s.y + s.hy, r: s.w };
+}
+
 /** From the Behemoth's middle to the middle of the Smash's ring (card B2). */
 function reach(f: BossFixture): number {
   return f.data.number('enemy_boss_hurt_radius_L') + planNumber('breaker.smash.offset_L');
@@ -148,9 +155,13 @@ describe('Cracked Step Plates: the crack (LA6-ashen-citadel.md l.28)', () => {
     expect(h.class).toBe('Graze');
     expect(h.phase).toBe('live');
     expect(h.once).toBe(false);
-    // The crack carries the Charge's rectangle as its own mark, and hurts nowhere beyond it (lanes.test.ts).
-    expect(h.mark?.kind).toBe('lane');
-    expect(laneOf(h)).toEqual(lane);
+    // The crack is lingering ground that hurts (l.28): its mark says patch, the maker's word of the contract's
+    // DANGER_MARK_KINDS (the lead's ruling of Dec 5, 2026, 9:09 AM MT), and prints the Charge's rectangle, a
+    // box as before, beyond which it hurts nowhere (lanes.test.ts). It is its cast alone: it has no group.
+    // The Charge's own mark, which told the lane, says lane (runCharge reads the lane off it, helpers' laneOf).
+    expect(h.mark?.kind).toBe('patch');
+    expect(printedLane(h)).toEqual(lane);
+    expect(h.group).toBeUndefined();
     expect(h.mark?.from).toBe(f.state.clock.tick);
     expect(h.shape.kind).toBe('capsule');
     expect(inside(h.shape, { x: (lane.x0 + lane.x1) / 2, y: (lane.y0 + lane.y1) / 2 })).toBe(true);
