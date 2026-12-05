@@ -210,7 +210,6 @@ base	assets/ui/kit/node.badge.webp	251	255	256020	0
 menus	assets/ui/kit/node.cleared.webp	352	353	497024	133364
 menus	assets/ui/kit/node.current.png	176	183	128832	43510
 menus	assets/ui/kit/node.locked.webp	352	352	495616	138440
-menus	assets/ui/kit/node.open.webp	350	352	492800	143940
 base	assets/ui/kit/panel.crest.png	407	113	183964	0
 base	assets/ui/kit/panel.frame.webp	1439	917	5278252	0
 menus	assets/ui/kit/panel.gold.png	1283	861	4418652	1625889
@@ -270,7 +269,7 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	base	109 files	94.8 MB
 # sum	over	34 files	21.4 MB
 # sum	asked	54 files	35.4 MB
-# sum	menus	55 files	28.2 MB
+# sum	menus	54 files	27.7 MB
 # sum	LA1	9 files	121.5 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
@@ -279,11 +278,11 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA6	0 files	0.0 MB
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
-# kept	the files of the menus, as fetched	55 files	7.5 MB
+# kept	the files of the menus, as fetched	54 files	7.4 MB
 # kept	the files marked over, as fetched	34 files	3.0 MB
 # kept	the files marked asked, as fetched	54 files	3.4 MB
 # page	the textures the page makes itself, as the played check measured them (pipeline/PICTURE-MEMORY.page.json)	with the menus shown 28.2 MB (ipad)	in a ride 1.9 MB (ipad)
-# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1	288.9 MB	of 300 MB
+# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1	288.7 MB	of 300 MB
 # forecast	LA1	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.797 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA1	MEASURED	ground	floor-la1, props-la1, walls-la1	103 frames	25.0 MB
 # forecast	LA1	MEASURED	regular	Boar Raider	69 frames	0.6 MB	body-la1-boar-raider
@@ -324,7 +323,7 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA1	FORECAST	level 8	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Brigand Quarrelmaster	as sheets 148.1 to 161.5 MB	with the flash made at the draw 109.8 to 118.4 MB
 # forecast	LA1	FORECAST	level 9	the land's own pack and Powder-Badger, Battlement Gargoyle, Skull-Banner Warchief	as sheets 148.1 to 161.5 MB	with the flash made at the draw 109.8 to 118.4 MB
 # forecast	LA1	FORECAST	level 10	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Castellan Vane	as sheets 154.7 to 168.0 MB	with the flash made at the draw 114.2 to 122.7 MB
-# forecast	LA1	FORECAST	the heaviest level, 10, beside the 167.3 MB this ledger counts beside a land	322.1 to 335.4 MB of 300 MB	with the flash made at the draw 281.5 to 290.1 MB of 300 MB
+# forecast	LA1	FORECAST	the heaviest level, 10, beside the 167.2 MB this ledger counts beside a land	321.9 to 335.2 MB of 300 MB	with the flash made at the draw 281.4 to 289.9 MB of 300 MB
 # forecast	LA4	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.788 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA4	MEASURED	ground		0 frames	0.0 MB
 # forecast	LA4	UNKNOWN	regular	Sand Skitterer	no frames known	in no sum	the pack holds no body of its kind
@@ -365,4 +364,4 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA4	FORECAST	level 8	the land's own pack and Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller
 # forecast	LA4	FORECAST	level 9	the land's own pack and Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals
 # forecast	LA4	FORECAST	level 10	the land's own pack and Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust
-# forecast	LA4	FORECAST	the heaviest level, 4, beside the 167.3 MB this ledger counts beside a land	182.6 MB of 300 MB	with the flash made at the draw 177.5 MB of 300 MB
+# forecast	LA4	FORECAST	the heaviest level, 4, beside the 167.2 MB this ledger counts beside a land	182.4 MB of 300 MB	with the flash made at the draw 177.4 MB of 300 MB
