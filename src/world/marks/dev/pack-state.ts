@@ -90,6 +90,20 @@ export function packState(asked: Asked, aspect: number): PackState {
     if (asked.pack !== 'none') {
       if (!asked.cap) throw new Error('The densest pack is asked with the name of its cap (cap_phone, cap_ipad or cap_computer)');
       for (const p of densePlaces(c.x, c.y, settingNumber(asked.cap))) hold(placeBoar(state, p.x, p.y));
+      // THE MARK'S MAKER, for the cure's line (the lead's ruling of Dec 4, 2026, 4:34 PM MT: "NEVER ACROSS THE
+      // MARK'S OWN MAKER"). PICK (the sheet's own; the ruling names no maker for a dev pack): the body whose
+      // middle lies nearest the cone's point, where the one that cuts it would stand (a cone leaves its
+      // maker: ENEMIES-behaviours.md l.95, the Raking Pair). The rules' word for it is Hazard.ownerId; no
+      // picture as built reads it for a cone (src/scenes/level/model.ts reads the owner for a lane alone).
+      const cone = state.hazards[state.hazards.length - 1];
+      if (cone && cone.shape.kind === 'sector') {
+        const point = cone.shape;
+        let near: Enemy | null = null;
+        for (const e of state.enemies) {
+          if (near === null || Math.hypot(e.pos.x - point.x, e.pos.y - point.y) < Math.hypot(near.pos.x - point.x, near.pos.y - point.y)) near = e;
+        }
+        if (near) cone.ownerId = near.id;
+      }
     }
   } else if (asked.lay === 'bar') {
     const c = at[0]!;
