@@ -1330,6 +1330,8 @@ function standStill(state: State, ctx: Ctx, e: Enemy): void {
   // A land rule's step that the hold caught stands with the body (Fae Glamour, l.597, "Freeze pauses a
   // regular or elite's step at its current pose and progress"): its place is kept through the hold.
   if (ai.ruleStep === tick - 1) ai.ruleStep = tick;
+  // The far removal's delay (cleanUp, BALANCE-feel.md l.400) is a clock of the body: it stands with it (LR80).
+  if (ai.far >= 0) ai.far += 1;
   const h = hazardOf(state, ai);
   if (h && h.phase !== 'spent') {
     h.liveAt += 1;
