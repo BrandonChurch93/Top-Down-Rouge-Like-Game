@@ -3,6 +3,75 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE LANE'S TRAVELLING CHEVRONS, WAY A: the child (PICK 59) and its four sheets; sheets and not a hand-in (Dec 5, 2026, 12:38 PM MT)
+
+The mapper's row O1630 (11:44 AM MT: "a danger lane has no sign of its way"); my answer to the lead, 11:46 AM
+MT: the chevrons YES (game-plan/ENEMIES-behaviours.md l.48, l.131, l.115), the arrowhead NO (no line of the
+plan). The lead, 11:58 AM MT: "go on now with the lanes travelling chevrons as a SHEET FIRST (way A ...; no
+arrowhead, the plan has no line for one), wide and upright phone, on a Charge lane and a Stampede lane, at the
+game size and 300 percent, with your own list of faults."
+
+- THE CHILD (077ab306): `src/world/marks/chevrons.ts`, `numbers.ts` CHEVRON, `paint.ts` (a lane in its tell
+  that carries the word `chevrons` wears the two and no band; one that cannot hold them wears way B's band;
+  the strike is the whole fill). The kit's fixture as it stands (references/prompts/mark_paint.py l.253 to
+  l.285): two open chevrons, never scaled. PICK 59 (numbers.ts): the lead chevron's point runs evenly with
+  the tell from where the two first stand whole inside the edge lines at the attacker's end to where its
+  surround touches the far rim's edge lines at release; the word of it is MINE UNTIL RULED. RED FIRST,
+  MEASURED: 22 failed of 22 (11:58 AM MT), 15 failed with the numbers alone, 22 passed on the child (12:01 PM
+  MT); five edits of the test after its red are said in it.
+- THE DEV LAY (no file of the game reads it): `dev/lane-lay.ts` (the two lanes as the rules lay them: an
+  elite Pack Flanker's Cut-in, as src/sim/enemies/index.ts strikeHazard; the Crow Sweep's crossing, as
+  src/sim/enemies/crow.ts lockSweep; every size and time by the data's names), the lay `lane` in
+  `dev/pack-state.ts` (the rider stays where the fixture put him: the row of that file in the cards'
+  builder's list stands as it was), `dev/chevron-hand.ts` (the page's painter hands each lane in its tell
+  with the word), `dev/chevron-still.mjs` (stills; `--clip` films, none committed), `dev/chevron-sheet.py`
+  (refuses a sheet where two stills are one), `dev/chevron-faults-charge.txt`, `-stampede.txt`.
+- THE SHEETS (assets-src/marks/proof/, main 1fe21cdc in their names): `Dusk Knight - Marks lane chevrons
+  Charge lane sheet wide on main 1fe21cdc - 2308x1404.png` (1,349,002 B), `... Charge lane sheet upright
+  phone ... - 2164x1576.png` (1,543,027 B), `... Stampede lane sheet wide ... - 1968x1667.png` (2,159,355 B),
+  `... Stampede lane sheet upright phone ... - 2164x2377.png` (2,387,097 B); the tool's lines in
+  `chevron-sheet-read.txt`. Each: the lane at 100% at the shares of its tell, the same tick as the game
+  draws it today (way B's band), with the bodies, the strike's first tick, the chevrons at 300%, cuts of
+  the approved FX6-2 or FX6-4 (way A, moments 1 to 3), the plan's words, the tool's reading, my faults.
+- MEASURED: the stills set side by side differ, each from each (differ.py: 55 pairs a Charge sheet, 15 a
+  Stampede sheet). tsc exit 0 (12:27 PM MT, alone); the quick list 48 files, 1,394 passed, 0 failed (12:36
+  PM MT, alone; one red before it, mine: the lay first moved the rider in pack-state.ts, which its row in
+  tests/sim/cards/outside-rides.list.ts does not say: the lay was mended, not the row). NOT RUN: the whole
+  npm test, the build.
+- STATED (the tool's figures, read from the drawn stills): the Charge lane is 1.46 L broad on the picture,
+  the Stampede lane 2.34 L; the two chevrons together are 0.61 L long and 0.57 L broad (45 px on the wide
+  window, 55 on the phone): 39 in 100 of the Charge lane's breadth, 24 in 100 of the Stampede lane's. The
+  point's place along the Charge lane at 0, 25, 50, 75, 90, 100 in 100 of the tell: 0.25, 0.67, 1.09, 1.47,
+  1.74, 1.87 L (3.0 px a tick on the wide window, 3.6 on the phone; 43 ticks). The Stampede lane: 27.1 px a
+  tick on the wide window, 34.4 on the phone (90 ticks), the pair 49 px (59) long; NO chevron in the window
+  at the tell's first tick and at its last. The strike's first tick with the word and without is one
+  picture. Bodies cover the pair: the maker 645 of its 957 px at the tell's first tick (wide), a body on the
+  middle line 523 of 955 at the half.
+- WHAT A FRESH EYE WOULD FAULT. Charge (C1 to C6): C1 does not match FX6-2 (filled chevrons more than half
+  the lane broad, 1 then 2 then 4; the fixture's are two open thin ones); C2 hidden under the maker at the
+  start and under any body they pass; C3 thin (about 2 px of pale line); C4 with no band the lane says
+  when only by two small chevrons; C5 a lane with no band may read as a tell not begun; C6 no flicker met
+  on nine frames in a row. Stampede (T1 to T6): T1 THE ONE THAT COUNTS: two chevrons are a speck in a lane
+  that crosses the window, against l.115 "moving chevrons cover the crossing"; T2 does not match FX6-4; T3
+  the pair leaps more than half its own length a tick (27 px against 49): a flicker more than travel (my
+  eye on six frames in a row, not at speed); T4 off the screen at the first and the last tick: the arrival
+  "at release" is never seen; T5 hidden by bodies; T6 empty beside way B's band.
+- QUESTIONS, with my picks. (1) THE CROSSING: a TRAIN: behind the lead pair a pair at every named step back
+  to the lane's first end, all travelling with it, on a crossing alone (l.115 "cover the crossing"; FX6-4's
+  1, 2, 3); a Cut-in keeps the plan's two (l.131). MY PICK: YES, red first, a second Stampede sheet; it
+  cures T1 and T4 and eases T3 (the pattern flows; the lead still goes 27 px a tick). (2) FILLED, broader
+  chevrons as the approved pictures show, in the place of the fixture's open line: MY PICK: NO until
+  Brandon's eye asks (settings l.137: "Every pale line"); CHEVRON.armL is the one lever of their size.
+  (3) THE WORD: which lane is way A must come from the rules or the scene (the plan's table l.48; the data's
+  cards name a way for lords alone): one line for kit/REQUESTS.md once the look is ruled.
+- NOT BUILT: the reduced-motion step (settings l.103; way B has none either). NOT WIRED: nothing; the game
+  draws every lane with way B's band. NOT SHOWN: sound; the screen's edge marker; the crows (stand-ins);
+  the other lands' floors; a giant's, a boss's, a lord's lane; a lane cut short at a wall.
+- THE CLIPS (out/work/marks/chevron/, not committed: no film is): the whole tell at the rules' 60 pictures
+  a second and the strike's first tick held, with the bodies standing still: Charge and Stampede, wide and
+  upright phone, and the Stampede as the game draws it today.
+- Takes: 0 made, 0 kept (a code part). Start 2:32 AM MT, Dec 3, 2026; 3,309 working minutes at 12:39 PM MT, Dec 5 (the clock read at this writing). Disk: 3.4 GB free after two old trees of stills were deleted (2.6 GB before).
+
 ## THE SETTLE'S SHEET: the strike's last tick and the eleven after it; a sheet and not a hand-in (Dec 5, 2026, 11:50 AM MT; this stamp was first written a minute ahead of the clock and is mended)
 
 The lead, 11:29 AM MT: "One thing in the childs sheet: the last strike tick and the eleven after it, a picture

@@ -30,6 +30,9 @@ import { castOver, stripesOffered } from './patch-cast';
 import { trailOver, trailsHanded } from './trail-hand';
 import { entriesHanded, entryOver } from './entry-hand';
 import { gustOver, gustsHanded } from './gust-hand';
+import { chevronsHanded, chevronsOver } from './chevron-hand';
+import { laneCardOf } from './lane-lay';
+import type { LaneWhich } from './lane-lay';
 import { gustSettleReachL } from '../gust';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -68,6 +71,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   entryOver(asked.lay === 'entry' && asked.how ? state : null, asked.how ?? 'plain');
   // The Roar's gust by hand (dev/gust-hand.ts): asked of the lay `gust` alone, with `gust`.
   gustOver(asked.lay === 'gust' && asked.gust === true ? state : null);
+  // The lane's chevrons by hand (dev/chevron-hand.ts): asked of the lay `lane` alone, and not with `word` false.
+  chevronsOver(asked.lay === 'lane' && asked.word !== false);
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;
@@ -130,6 +135,8 @@ const packDev = {
   entriesHanded,
   /** How many gusts the page handed the painter since it began (dev/gust-hand.ts). */
   gustsHanded,
+  /** How many lanes the page handed the painter with the chevrons' word since it began (dev/chevron-hand.ts). */
+  chevronsHanded,
   /** The Rallying Roar's times by the data's names, for the clip of its gust: the rules' ticks in a second, and how many its tell and its strike last (dev/gust-lay.ts lays them so). */
   roarTicks(): { hz: number; tell: number; strike: number; settle: number } {
     const hz = settingNumber('sim_step_hz');
@@ -138,6 +145,12 @@ const packDev = {
     const to = kitCardNumber('W2', 'Tell', 'to_L');
     const settle = Math.ceil(((gustSettleReachL() ?? to) - to) / ((to - kitCardNumber('W2', 'Tell', 'from_L')) / strike) - 1e-9);
     return { hz, tell: Math.max(1, Math.round(kitCardNumber('W2', 'Tell', 'time_s') * hz)), strike, settle };
+  },
+  /** Of the lay `lane` (dev/lane-lay.ts): the rules' ticks in a second, and how many a lane's tell and its strike last. */
+  laneTicks(which: LaneWhich): { hz: number; tell: number; strike: number } {
+    const hz = settingNumber('sim_step_hz');
+    const card = laneCardOf(which);
+    return { hz, tell: Math.max(1, Math.round(card.tellS * hz)), strike: Math.max(1, Math.round(card.strikeS * hz)) };
   },
   /** How many second items of a danger mark (R123) reached the page while a view was set. */
   linesSeen,

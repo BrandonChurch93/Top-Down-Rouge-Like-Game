@@ -16,6 +16,8 @@ import { blockCard, layBlock } from './block-lay';
 import { callCard, layCall } from './entry-lay';
 import type { EntryHow } from './entry-hand';
 import { layRoar } from './gust-lay';
+import { laneCardOf, layLane } from './lane-lay';
+import type { LaneWhich } from './lane-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -85,7 +87,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -162,7 +164,29 @@ export interface Asked {
   gust?: boolean;
   past?: number;
   carry?: number;
+  /**
+   * Of the lay `lane` alone (dev/lane-lay.ts: one of land 1's two lanes that the plan gives way A, an elite
+   * Pack Flanker's Cut-in or the Crow Sweep's crossing, with nothing else of danger; `marks` 'tell' at the
+   * `share` of its tell run, or 'live': its strike's first tick; `pack` other than 'none': a Cut-in's maker
+   * at its first end and a body of the pack on its middle line, or bodies of the pack in the crossing).
+   * `word`, read by the page and not the state (dev/chevron-hand.ts): false, the lane is handed to the
+   * painter as the game hands it today (way B's band); else with the word of the chevrons.
+   */
+  lane?: LaneWhich;
 }
+
+/**
+ * The lay `lane`, the page's own and no number of the game: the way of the lane's length in a wide and in an
+ * upright window, in turns from 3 o'clock clockwise on the screen; where a Cut-in's middle lies, in the
+ * window's shorter side from its middle; how far along it a body of the pack stands on its middle line; how
+ * far beside its far end the rider stands, in its painted half width; and, of a crossing, where bodies
+ * stand in it, each a share of the window's longer side along it from the window's middle and a share of
+ * its half width aside.
+ */
+const LANE = {
+  wayWide: 0.04, wayTall: 0.21, middle: { x: -0.08, y: -0.06 }, on: 0.62, riderAside: 3.6,
+  crossing: [[-0.3, 0.3], [-0.05, -0.5], [0.12, 0.1], [0.33, -0.2]],
+} as const;
 
 /**
  * The lay `entry`, the page's own and no number of the game: where the rider stands, in the ring's radius from
@@ -352,6 +376,37 @@ export function packState(asked: Asked, aspect: number): PackState {
     // The ring's middle, the rider's place, the banner's foot, a point of the ring wall, then every guard: the
     // sheet reads the picture there.
     return { state, tick, at: [{ x: 0, y: 0 }, rider, stand, { x: r, y: 0 }, ...guards] };
+  } else if (asked.lay === 'lane') {
+    const which = asked.lane ?? 'charge';
+    const card = laneCardOf(which);
+    const wide = v.w >= v.h;
+    const way = (wide ? LANE.wayWide : LANE.wayTall) * Math.PI * 2;
+    const u = { x: Math.cos(way), y: Math.sin(way) };
+    const short = Math.min(v.w, v.h);
+    const live = asked.marks === 'live';
+    // A Cut-in runs its card's length from its maker's feet; a crossing from beyond one edge of the window to beyond the other.
+    const long = which === 'charge' ? card.reachL : Math.hypot(v.w, v.h) + card.wideL * 2;
+    // The rider stays where the fixture put him, and the lane is laid by him: a Cut-in's far end beside him
+    // (it locks toward him and he rides sideways out), a crossing's middle beside him.
+    const painted = card.wideL / 2 + settingNumber('mark_paint_outset_L');
+    const rider = { x: state.rider.pos.x, y: state.rider.pos.y };
+    const near = { x: rider.x + u.y * painted * LANE.riderAside, y: rider.y - u.x * painted * LANE.riderAside };
+    const mid = which === 'charge' ? { x: near.x - u.x * long / 2, y: near.y - u.y * long / 2 } : near;
+    const from = { x: mid.x - u.x * long / 2, y: mid.y - u.y * long / 2 };
+    // The window: the lane's middle at the lay's own place in it.
+    state.view.x = mid.x - LANE.middle.x * short;
+    state.view.y = mid.y - LANE.middle.y * short;
+    const maker = which === 'charge' && asked.pack !== 'none' ? placeHound(state, from.x, from.y, 'elite') : null;
+    if (maker) hold(maker);
+    if (asked.marks !== 'none') layLane(state, { which, from, way, long, tick, live, share: asked.share ?? 0, maker: maker ? maker.id : -1 });
+    const bodies: { x: number; y: number }[] = [];
+    if (asked.pack !== 'none') {
+      if (which === 'charge') bodies.push({ x: from.x + u.x * long * LANE.on, y: from.y + u.y * long * LANE.on });
+      else for (const [along, aside] of LANE.crossing) bodies.push({ x: mid.x + u.x * along * Math.max(v.w, v.h) - u.y * aside * card.wideL / 2, y: mid.y + u.y * along * Math.max(v.w, v.h) + u.x * aside * card.wideL / 2 });
+      bodies.forEach((b, k) => hold(which === 'charge' || k % 2 === 0 ? placeHound(state, b.x, b.y) : placeBoar(state, b.x, b.y)));
+    }
+    // The lane's middle, its first end, the rider's place, then every body on it: the sheet reads the picture there.
+    return { state, tick, at: [mid, from, rider, ...bodies] };
   } else if (asked.lay === 'trail') {
     const laid = layTrail(state, v.w >= v.h, asked.ridden ?? 0, asked.on === true, asked.nobody !== true);
     // The Runner's place, then every place of its trail, nearest first: the sheet reads the picture there.

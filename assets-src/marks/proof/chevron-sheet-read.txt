@@ -1,0 +1,52 @@
+chevron sheet: LA1 wide charge: the lane on the picture: 21572 px, 1.46 L broad across, from -0.48 to 1.96 L along from its first end
+chevron sheet: LA1 wide charge: tell 0: the chevrons: 957 px, their point 0.25 L along from the lane's first end, 0.62 L long together, 0.56 L broad (39 in 100 of the lane's breadth)
+chevron sheet: LA1 wide charge: tell 25: the chevrons: 953 px, their point 0.67 L along from the lane's first end, 0.61 L long together, 0.57 L broad (39 in 100 of the lane's breadth)
+chevron sheet: LA1 wide charge: tell 50: the chevrons: 955 px, their point 1.09 L along from the lane's first end, 0.61 L long together, 0.57 L broad (39 in 100 of the lane's breadth)
+chevron sheet: LA1 wide charge: tell 75: the chevrons: 956 px, their point 1.47 L along from the lane's first end, 0.61 L long together, 0.57 L broad (39 in 100 of the lane's breadth)
+chevron sheet: LA1 wide charge: tell 90: the chevrons: 956 px, their point 1.74 L along from the lane's first end, 0.61 L long together, 0.57 L broad (39 in 100 of the lane's breadth)
+chevron sheet: LA1 wide charge: tell 100: the chevrons: 953 px, their point 1.87 L along from the lane's first end, 0.61 L long together, 0.57 L broad (39 in 100 of the lane's breadth)
+chevron sheet: LA1 wide charge: the tell is 43 ticks of the rules: the point goes 3.0 px a tick (from tell 0 to tell 100); the two chevrons together are 49 px long
+chevron sheet: LA1 wide charge: the strike's first tick asked with the word and without: one picture, pixel for pixel
+chevron sheet: LA1 wide charge: the bodies, read from the picture (px within 0.6 L of each place that differ from the still without them): 1645; the maker at the first end: 3701
+chevron sheet: LA1 wide charge: the chevrons' pixels a body covers: tell 0: 645 of 957, tell 25: 227 of 953, tell 50: 523 of 955, tell 75: 274 of 956, tell 90: 24 of 956, tell 100: 0 of 953
+chevron sheet: LA1 wide charge: wrote the sheet chevron-charge-wide.png, 2308 x 1404, 1349002 B
+(the pairs proved unlike: 55)
+chevron sheet: LA1 phoneUpright charge: the lane on the picture: 31347 px, 1.46 L broad across, from -0.48 to 1.96 L along from its first end
+chevron sheet: LA1 phoneUpright charge: tell 0: the chevrons: 1392 px, their point 0.25 L along from the lane's first end, 0.62 L long together, 0.56 L broad (39 in 100 of the lane's breadth)
+chevron sheet: LA1 phoneUpright charge: tell 25: the chevrons: 1390 px, their point 0.67 L along from the lane's first end, 0.62 L long together, 0.57 L broad (39 in 100 of the lane's breadth)
+chevron sheet: LA1 phoneUpright charge: tell 50: the chevrons: 1388 px, their point 1.09 L along from the lane's first end, 0.61 L long together, 0.57 L broad (39 in 100 of the lane's breadth)
+chevron sheet: LA1 phoneUpright charge: tell 75: the chevrons: 1389 px, their point 1.47 L along from the lane's first end, 0.62 L long together, 0.57 L broad (39 in 100 of the lane's breadth)
+chevron sheet: LA1 phoneUpright charge: tell 90: the chevrons: 1393 px, their point 1.74 L along from the lane's first end, 0.61 L long together, 0.57 L broad (39 in 100 of the lane's breadth)
+chevron sheet: LA1 phoneUpright charge: tell 100: the chevrons: 1389 px, their point 1.87 L along from the lane's first end, 0.61 L long together, 0.57 L broad (39 in 100 of the lane's breadth)
+chevron sheet: LA1 phoneUpright charge: the tell is 43 ticks of the rules: the point goes 3.6 px a tick (from tell 0 to tell 100); the two chevrons together are 59 px long
+chevron sheet: LA1 phoneUpright charge: the strike's first tick asked with the word and without: one picture, pixel for pixel
+chevron sheet: LA1 phoneUpright charge: the bodies, read from the picture (px within 0.6 L of each place that differ from the still without them): 2287; the maker at the first end: 5514
+chevron sheet: LA1 phoneUpright charge: the chevrons' pixels a body covers: tell 0: 1096 of 1392, tell 25: 272 of 1390, tell 50: 1016 of 1388, tell 75: 240 of 1389, tell 90: 0 of 1393, tell 100: 0 of 1389
+chevron sheet: LA1 phoneUpright charge: wrote the sheet chevron-charge-phone.png, 2164 x 1576, 1543027 B
+(the pairs proved unlike: 55)
+chevron sheet: LA1 wide stampede: the lane on the picture: 371099 px, 2.34 L broad across, from 3.59 to 28.96 L along from its first end
+chevron sheet: LA1 wide stampede: tell 0: no chevron in the window
+chevron sheet: LA1 wide stampede: tell 25: the chevrons: 957 px, their point 8.19 L along from the lane's first end, 0.62 L long together, 0.56 L broad (24 in 100 of the lane's breadth)
+chevron sheet: LA1 wide stampede: tell 50: the chevrons: 959 px, their point 15.64 L along from the lane's first end, 0.61 L long together, 0.57 L broad (24 in 100 of the lane's breadth)
+chevron sheet: LA1 wide stampede: tell 75: the chevrons: 953 px, their point 23.42 L along from the lane's first end, 0.61 L long together, 0.56 L broad (24 in 100 of the lane's breadth)
+chevron sheet: LA1 wide stampede: tell 90: the chevrons: 958 px, their point 27.82 L along from the lane's first end, 0.61 L long together, 0.57 L broad (24 in 100 of the lane's breadth)
+chevron sheet: LA1 wide stampede: tell 100: no chevron in the window
+chevron sheet: LA1 wide stampede: the tell is 90 ticks of the rules: the point goes 27.1 px a tick (from tell 25 to tell 90); the two chevrons together are 49 px long
+chevron sheet: LA1 wide stampede: the strike's first tick asked with the word and without: one picture, pixel for pixel
+chevron sheet: LA1 wide stampede: the bodies, read from the picture (px within 0.6 L of each place that differ from the still without them): 1741, 1419, 1756, 1463
+chevron sheet: LA1 wide stampede: the chevrons' pixels a body covers: tell 25: 686 of 957, tell 50: 0 of 959, tell 75: 244 of 953, tell 90: 0 of 958
+chevron sheet: LA1 wide stampede: wrote the sheet chevron-stampede-wide.png, 1968 x 1667, 2159355 B
+(the pairs proved unlike: 15)
+chevron sheet: LA1 phoneUpright stampede: the lane on the picture: 595548 px, 2.34 L broad across, from 2.77 to 30.72 L along from its first end
+chevron sheet: LA1 phoneUpright stampede: tell 0: no chevron in the window
+chevron sheet: LA1 phoneUpright stampede: tell 25: the chevrons: 1387 px, their point 8.62 L along from the lane's first end, 0.61 L long together, 0.57 L broad (24 in 100 of the lane's breadth)
+chevron sheet: LA1 phoneUpright stampede: tell 50: the chevrons: 1391 px, their point 16.47 L along from the lane's first end, 0.61 L long together, 0.57 L broad (24 in 100 of the lane's breadth)
+chevron sheet: LA1 phoneUpright stampede: tell 75: the chevrons: 1395 px, their point 24.68 L along from the lane's first end, 0.61 L long together, 0.57 L broad (24 in 100 of the lane's breadth)
+chevron sheet: LA1 phoneUpright stampede: tell 90: the chevrons: 1390 px, their point 29.32 L along from the lane's first end, 0.61 L long together, 0.57 L broad (24 in 100 of the lane's breadth)
+chevron sheet: LA1 phoneUpright stampede: tell 100: no chevron in the window
+chevron sheet: LA1 phoneUpright stampede: the tell is 90 ticks of the rules: the point goes 34.4 px a tick (from tell 25 to tell 90); the two chevrons together are 59 px long
+chevron sheet: LA1 phoneUpright stampede: the strike's first tick asked with the word and without: one picture, pixel for pixel
+chevron sheet: LA1 phoneUpright stampede: the bodies, read from the picture (px within 0.6 L of each place that differ from the still without them): 2532, 2080, 2550, 2126
+chevron sheet: LA1 phoneUpright stampede: the chevrons' pixels a body covers: tell 25: 138 of 1387, tell 50: 0 of 1391, tell 75: 428 of 1395, tell 90: 0 of 1390
+chevron sheet: LA1 phoneUpright stampede: wrote the sheet chevron-stampede-phone.png, 2164 x 2377, 2387097 B
+(the pairs proved unlike: 15)
