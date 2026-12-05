@@ -7,11 +7,13 @@
 // plain line while the word is given"; the main menu is reached from a fresh save's Title, MAIN MENU beside RIDE.
 // No number of the game is typed here: the lands are the data's, the loaded ones the list `npm run art` wrote.
 import '../ui/fit/limit-loop';
+import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { BACK, createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { Focus } from '../../src/app/inputs/intents';
-import { REVIEW_LINE, REVIEW_LINE_STAND_IN, REVIEW_MAIN, REVIEW_NAME, reviewDoor } from '../../src/app/review-door';
+import * as doorFile from '../../src/app/review-door';
+import { REVIEW_LINE, REVIEW_MAIN, REVIEW_NAME, reviewDoor } from '../../src/app/review-door';
 import { ROADS } from '../../src/app/roads';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { Saves } from '../../src/app/save/index';
@@ -212,7 +214,7 @@ const hits = (a: Box, b: Box): boolean => a[X] < b[X] + b[W] && b[X] < a[X] + a[
 const FLOATS = rules.floating_parts as readonly string[];
 const floats = (el: LayoutElement): boolean => (el.part !== undefined && FLOATS.includes(el.part)) || (el.children ?? []).some(floats);
 const shapes = rules.shapes as unknown as Record<string, { gap_min: number; label_min: number }>;
-const said = hasWords(REVIEW_LINE) ? words(REVIEW_LINE) : REVIEW_LINE_STAND_IN;
+const said = words(REVIEW_LINE);
 /** Every box of a file that holds words or takes a press, in the file's own units, with the name that leads to it; but the two the door laid. */
 function worded(file: LayoutFile): { who: string; box: Box }[] {
   const out: { who: string; box: Box }[] = [];
@@ -363,6 +365,15 @@ function doorAt(code: string) {
   laid.roads[LAND]!.view(emptyKept(), { land: code }, WHERE);
   return laid;
 }
+
+describe('the review door: its line is the table\'s (row O1407: a name the data holds is read, and no copy of its words stands beside it)', () => {
+  it('the table holds the line\'s key, and the door\'s file holds no words of its own for it: no stand-in is exported, and the table\'s words are not typed in the file', () => {
+    expect(hasWords(REVIEW_LINE)).toBe(true);
+    expect(Object.keys(doorFile).filter((name) => /STAND_IN/.test(name))).toEqual([]);
+    const source = readFileSync(new URL('../../src/app/review-door.ts', import.meta.url), 'utf8');
+    expect(source.includes(words(REVIEW_LINE))).toBe(false);
+  }, READS_FILES_MS);
+});
 
 describe('the review door: Level Select of a loaded land says it in the same line', () => {
   it('in every file of the Land view, of every loaded land, the line stands inside the design box, fits its box, and lies on nothing of the lane, the seals, the header, the panel or a control', () => {
