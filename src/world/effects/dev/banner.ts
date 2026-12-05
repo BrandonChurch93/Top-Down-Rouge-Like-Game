@@ -166,7 +166,7 @@ export const PENNANT = {
   /** B8 (l.428 "one harmless bone pulse ... on each live link"): in the pulse the cloth stands this much longer at its start and the bone goes this far toward white. */
   swell: 0.45, white: 0.7,
   /** B9, the pulse over the body (the pick): `motes` small bone lozenges rise from the cloth's top, each `mote` of the mark's size, parted by `apart` of it, climbing `rise` of it over the pulse and going out at its end. */
-  motes: 3, mote: 0.22, apart: 0.34, rise: 0.9,
+  motes: 3, mote: 0.28, apart: 0.34, rise: 0.9,
   /** B9, the pulse on the floor (the other reading, l.430 "on the shared aura layer"): separated bone pieces about the linked body's feet: how many, the share of the turn each takes, and their radius in the body's from the pulse's start to its end. */
   ringArcs: 4, ringOf: 0.5, ringFrom: 1.1, ringTo: 2.2,
 } as const;
@@ -190,8 +190,8 @@ export function pennant(it: WorldItem, sink: WorldSink, sizeL: number, beatTicks
   const back = -it.facing;
   const fx = it.x + back * it.size * PENNANT.behind, fy = it.y - it.size * PENNANT.above;
   const top = fy - sizeL * PENNANT.staff;
-  // the staff: the graphite alone, a dark edge and a half wide
-  sink.add('box', fx, (fy + top) / 2, l.dark * 1.5, fy - top, 0, NEUTRAL.outer, 1);
+  // the staff: the graphite alone, one dark edge wide
+  sink.add('box', fx, (fy + top) / 2, l.dark, fy - top, 0, NEUTRAL.outer, 1);
   const long = sizeL * PENNANT.cloth * (1 + PENNANT.swell * lit);
   const high = long * PENNANT.high;
   const turn = Math.sin(((sink.now ?? 0) / Math.max(1, beatTicks * PENNANT.beats) + it.id * APART) * TURN) * PENNANT.swing * TURN;
@@ -214,7 +214,7 @@ export function pennant(it: WorldItem, sink: WorldSink, sizeL: number, beatTicks
     for (let i = 0; i < PENNANT.motes; i++) {
       const x = fx + (i - (PENNANT.motes - 1) / 2) * sizeL * PENNANT.apart;
       const y = top - m - sizeL * PENNANT.rise * pulse * (1 - 0.25 * Math.abs(i - (PENNANT.motes - 1) / 2));
-      sink.add('diamond', x, y, m + l.dark * 2, m + l.dark * 2, 0, NEUTRAL.outer, lit);
+      sink.add('diamond', x, y, m + l.dark, m + l.dark, 0, NEUTRAL.outer, lit);
       sink.add('diamond', x, y, m, m, 0, colour, lit);
     }
     return;
