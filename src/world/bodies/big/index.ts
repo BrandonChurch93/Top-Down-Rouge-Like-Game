@@ -3,7 +3,7 @@
 // land 2's three giants: the Giant Briar Thrall, the Giant Dire Wolf and the Giant Barkskin Treant; land 1's
 // second named elite, the Houndmaster; and land 3's three giants: the Giant Bog Drowned, the Giant Marsh Leech and
 // the Giant Mire Troll; and land 4's three giants: the Giant Sand Skitterer, the Giant Jackal Raider and the Giant
-// Sandstone Golem.
+// Sandstone Golem; and land 5's three giants: the Giant Frost Draugr, the Giant Snow Stalker and the Giant Glacial Ram.
 // Two doors, one list:
 //   BODIES        the lines /root/bodies_builder's `installBodies()` names after its own (src/world/bodies/index.ts);
 //   installBig()  the pack's install line (/root/sheets_builder's): names the same lines, safe to call twice,
@@ -13,11 +13,11 @@ import { frameInfo, paint } from '../../index';
 import type { BodyLine } from '../index';
 import type { FrameBook } from '../regular';
 import { CAPTAIN_PART, captainBody } from './captain';
-import { GIANT_RAMMER_PART, chargerGiantBody } from './charger';
+import { GIANT_RAMMER_PART, GIANT_RAM_PART, chargerGiantBody } from './charger';
 import type { EliteBody } from './elite';
 import { elitePainter } from './elite';
-import { GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
-import { GIANT_BOAR_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, giantBody } from './giant';
+import { GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_STALKER_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
+import { GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, giantBody } from './giant';
 import { GIANT_GOLEM_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
 import { HOUNDMASTER_PART, houndmasterBody } from './houndmaster';
 import { OGRE_PART, ogreBody } from './ogre';
@@ -72,6 +72,9 @@ const trollOnce = once(() => heavyGiantBody(GIANT_TROLL_PART));
 const skittererOnce = once(() => giantBody(GIANT_SKITTERER_PART));
 const jackalOnce = once(() => flankerGiantBody(GIANT_JACKAL_PART));
 const golemOnce = once(() => heavyGiantBody(GIANT_GOLEM_PART));
+const draugrOnce = once(() => giantBody(GIANT_DRAUGR_PART));
+const stalkerOnce = once(() => flankerGiantBody(GIANT_STALKER_PART));
+const ramOnce = once(() => chargerGiantBody(GIANT_RAM_PART));
 
 let houndmaster: EliteBody | null = null;
 function houndmasterOnce(): EliteBody {
@@ -94,6 +97,9 @@ const TROLL = partKeys(GIANT_TROLL_PART);
 const SKITTERER = partKeys(GIANT_SKITTERER_PART);
 const JACKAL = partKeys(GIANT_JACKAL_PART);
 const GOLEM = partKeys(GIANT_GOLEM_PART);
+const DRAUGR = partKeys(GIANT_DRAUGR_PART);
+const STALKER = partKeys(GIANT_STALKER_PART);
+const RAM = partKeys(GIANT_RAM_PART);
 
 /** Every big body that has a painter, whether a pack of the game holds its frames or not. The dev page draws from this list. */
 export const LINES: readonly BodyLine[] = [
@@ -112,6 +118,9 @@ export const LINES: readonly BodyLine[] = [
   { pack: SKITTERER.pack, look: SKITTERER.look, form: SKITTERER.form, painter: (frames: FrameBook) => bigPainter(skittererOnce(), frames) },
   { pack: JACKAL.pack, look: JACKAL.look, form: JACKAL.form, painter: (frames: FrameBook) => bigPainter(jackalOnce(), frames) },
   { pack: GOLEM.pack, look: GOLEM.look, form: GOLEM.form, painter: (frames: FrameBook) => bigPainter(golemOnce(), frames) },
+  { pack: DRAUGR.pack, look: DRAUGR.look, form: DRAUGR.form, painter: (frames: FrameBook) => bigPainter(draugrOnce(), frames) },
+  { pack: STALKER.pack, look: STALKER.look, form: STALKER.form, painter: (frames: FrameBook) => bigPainter(stalkerOnce(), frames) },
+  { pack: RAM.pack, look: RAM.look, form: RAM.form, painter: (frames: FrameBook) => bigPainter(ramOnce(), frames) },
 ];
 
 /** A line that waits: a body whose painter stands and whose frames the pack on disk does not hold. */
@@ -155,6 +164,9 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
   { part: GIANT_SKITTERER_PART, keys: SKITTERER, radiusL: () => skittererOnce().radiusL },
   { part: GIANT_JACKAL_PART, keys: JACKAL, radiusL: () => jackalOnce().radiusL },
   { part: GIANT_GOLEM_PART, keys: GOLEM, radiusL: () => golemOnce().radiusL },
+  { part: GIANT_DRAUGR_PART, keys: DRAUGR, radiusL: () => draugrOnce().radiusL },
+  { part: GIANT_STALKER_PART, keys: STALKER, radiusL: () => stalkerOnce().radiusL },
+  { part: GIANT_RAM_PART, keys: RAM, radiusL: () => ramOnce().radiusL },
 ];
 
 /**
@@ -186,20 +198,20 @@ export function installBig(): number {
   return BODIES.length;
 }
 
-export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART } from './giant';
+export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_DRAUGR_PART } from './giant';
 export { ogreBody, OGRE_PART } from './ogre';
 export { captainBody, CAPTAIN_PART } from './captain';
 export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
 export { namedEliteBody } from './named';
 export type { CardPrefix } from './named';
-export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_JACKAL_PART } from './flanker';
+export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_JACKAL_PART, GIANT_STALKER_PART } from './flanker';
 export { heavyGiantBody, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_GOLEM_PART } from './heavy';
-export { chargerGiantBody, GIANT_RAMMER_PART } from './charger';
+export { chargerGiantBody, GIANT_RAMMER_PART, GIANT_RAM_PART } from './charger';
 export { elitePainter, elitePoseAt, eliteMomentOf, eliteAttackOf, eliteRingOf, eliteRingSteps } from './elite';
 export type { EliteBody, EliteClips, EliteAttack, EliteMoment, ElitePose } from './elite';
 export { bigPainter } from './painter';
 export type { BigBody } from './painter';
 export { bigPoseAt, bigMomentOf, deathTicks, attackOf } from './big';
 export type { BigMoment, BigPose, BigClips, BigAttack, BigOwnClip, BigPace } from './big';
-export { drawnTopL, partReach, partTopL } from './top';
-export type { PartReach } from './top';
+export { drawnTopL, keyMotion, keyTopL, partReach, partTopL } from './top';
+export type { KeyMotion, PartReach } from './top';

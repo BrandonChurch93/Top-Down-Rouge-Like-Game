@@ -4,9 +4,11 @@
 // in a binder.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { dataTable, dataTableHas, dataTableIds, dataTableNumber, settingNumber } from '../../../src/data/index';
+import { dataTable, dataTableHas, dataTableIds, dataTableNumber, settingNumber, unlockOf, views } from '../../../src/data/index';
+import { STARTERS } from '../../../src/ui/binders/loadout';
+import { MOUNTS as MOUNT_IDS, landOfMount } from '../../../src/ui/binders/mount_won';
 import { LINES, MOUNTS } from '../../../src/ui/binders/stable';
-import { ITEMS, TABS, deedTarget, kindOf } from '../../../src/ui/binders/store';
+import { ITEMS, LOCK_KINDS, TABS, deedTarget, kindOf } from '../../../src/ui/binders/store';
 import { KINDS, SINGLES } from '../../../src/ui/binders/upgrades';
 import { G2_READS_FILES_MS } from './g2-kit';
 
@@ -77,6 +79,31 @@ describe('the binders of G2 on the data\'s own tables (O78)', () => {
     expect(base).toBeDefined();
     for (const kind of KINDS) expect(kind.base, kind.id).toBe(dataTableNumber('upgrades', kind.id as Parameters<typeof dataTableNumber<'upgrades'>>[1], base!));
     expect(SINGLES).toEqual(dataTableIds('upgradeSingles'));
+  });
+
+  it('what opens a thing is the data\'s own value (unlockOf): the kind of a row\'s lock, its land, its achievement; a mount\'s land; the starters', () => {
+    // Every kind the data tells has one kind of lock, and no lock has a kind the data does not tell.
+    expect(Object.keys(LOCK_KINDS)).toEqual(views.unlocks.kinds);
+    expect(new Set(Object.values(LOCK_KINDS)).size).toBe(views.unlocks.kinds.length);
+    for (const item of ITEMS) {
+      const opens = unlockOf(item.id), { lock } = item;
+      expect(lock.kind, item.id).toBe(LOCK_KINDS[opens.kind]);
+      expect(lock.kind === 'lord' ? lock.land.code : null, item.id).toBe(lock.kind === 'lord' ? opens.land : null);
+      expect(lock.kind === 'deed' ? lock.deed : null, item.id).toBe(opens.achievement);
+    }
+    for (const mount of MOUNTS) expect(mount.land?.code ?? null, mount.id).toBe(unlockOf(mount.id).land);
+    for (const mount of MOUNT_IDS) expect(landOfMount(mount), mount).toBe(unlockOf(mount).land);
+    expect(STARTERS).toEqual(dataTableIds('store').filter((id) => unlockOf(id).starter));
+    expect(STARTERS.length).toBeGreaterThan(NONE);
+    expect(MOUNT_IDS).toEqual(dataTableIds('mounts'));
+  });
+
+  it('none of the four that ask what opens a thing reads the cell of words for it: each asks unlockOf, and none holds the cell\'s header or a form of the cell\'s word of a starter', () => {
+    for (const binder of ['store', 'stable', 'loadout', 'mount_won']) {
+      const text = source(binder);
+      expect([binder, /\bunlockOf\(/.test(text)]).toEqual([binder, true]);
+      expect([binder, text.includes(views.unlocks.cell), text.includes(`${views.unlocks.starterWord}\\b`)]).toEqual([binder, false, false]);
+    }
   });
 
   it('none of the three reads a table of the plan or the catalogue by its words: each reads the data\'s tables', () => {

@@ -95,7 +95,7 @@ describe('SCENE 18: what a painter of the marks and of the bodies is handed', ()
     const between = tell(state, span * 2, x);
     model.tick(state, dev.events);
     const ids = new Set([soon, late, live, soonToo, between].map((h) => h.id));
-    const drawn = model.list(state, 0).filter((it) => (it.kind === 'hazard' || it.kind === 'warning') && ids.has(it.id));
+    const drawn = model.list(state, 0).filter((it) => (it.kind === 'hazard' || it.kind === 'warning') && it.line !== true && ids.has(it.id));
     // The last laid is on top: the list runs from the latest strike to the soonest.
     expect(drawn.map((it) => it.id)).toEqual([late.id, between.id, soon.id, soonToo.id, live.id]);
     const liveAts = drawn.map((it) => it.liveAt!);

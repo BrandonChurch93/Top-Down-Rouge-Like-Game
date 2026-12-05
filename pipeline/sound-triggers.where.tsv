@@ -65,13 +65,8 @@ trigger		pickupCollected.size	rules:pickupCollected	large
 trigger		eliteArrived.veteran	rules:eliteArrived	
 trigger		bossWarning.dread	rules:bossWarning	
 trigger		bossBeat	rules:bossBeat	body|moment
-trigger		runnerBeat	contract3	beat
-trigger		runnerEscaped	contract3	card
-trigger		lordWarning	contract3	card
-trigger		lordRingLocked	contract3	card
 trigger		lordPhase	rules:lordPhase	card|phase
 trigger		lordKilled	rules:lordKilled	card
-trigger		bossBeatEnded	contract3	body|moment
 trigger		weaponFired.last	rules:weaponFired	weapon
 trigger		ringFell	rules:ringFell	
 trigger		bossEscaped	rules:bossEscaped	card

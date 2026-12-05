@@ -17,6 +17,7 @@ export const PARTS = [
   'body-la1-houndmaster',
   'body-la3-giant-bog-drowned', 'body-la3-giant-marsh-leech', 'body-la3-giant-mire-troll',
   'body-la4-giant-sand-skitterer', 'body-la4-giant-jackal-raider', 'body-la4-giant-sandstone-golem',
+  'body-la5-giant-frost-draugr', 'body-la5-giant-snow-stalker', 'body-la5-giant-glacial-ram',
 ];
 
 export function read(root = ROOT) {
