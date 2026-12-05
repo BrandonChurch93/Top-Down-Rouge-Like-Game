@@ -5757,6 +5757,83 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "field_zoom_crowd_hi": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 15,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_crowd_lo": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 14,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_crowd_smooth_s": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 16,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_full_share": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 13,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_hold_s": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_rate_per_s": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 17,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_start": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
   "first_chest_rank_count": {
     "columns": {
       "What it changes": "The first chest opened in the player's first run ever gives this many items instead of its roll (the exact rules' D2); later runs and later chests roll as usual."
