@@ -1,5 +1,27 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 54 OVER THE LANDED MAIN f66c178e (T44), a merge and no code (Dec 4, 2026, 11:59 PM MT)
+
+ebed393f8506b0f1d41f809b1f5ba308ca4cd38e = d85666ab merged with main f66c178e (no conflict). MEASURED, `git
+diff --stat origin/main HEAD`: nine files, all mine or by leave: src/sim/boss/beats.ts, src/sim/boss/index.ts,
+five test files of tests/sim/boss, tests/sound/owed.json (9 lines removed, none added), this report.
+src/data/MANIFEST.json not moved against main (`git diff --quiet`, exit 0).
+MEASURED on ebed393f, alone, niced, 11:50:53 to 11:58:06 PM MST (/tmp/g80.log): `node tools/plan-values.mjs
+--check` exit 0; `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/boss tests/sound`: 229 files passed, 0
+failed; 3,987 tests passed, 0 failed, 0 expected fail, 10 skipped, 10 todo; 419.82 s. NOT RUN on ebed393f:
+the whole npm test, the build, the flag's lattice (run on T44's union a3d67a98, below; main's tree is the
+trial's later head 3934a37d, STATED by the lead, not compared by me).
+
+ASKED OF ME AND NOT BUILT:
+- J2 (11:52 PM): one call in index.ts runLoop, `role.entry?.(state, ctx, fight, boss)`, on every tick of a
+  role's entry (agreed by the lead at 11:50 PM, STATED by J2). Role is J2's (role.ts) and has no such word on
+  main: I build the call, red first, on J2's rev once its sha is named. Not for T45.
+- The sample mapper (11:59 PM): what its rules expect of a giant's asking of the R89 seam (agent/
+  land-rules-giants 16548ad2). The lead's word of 10:49 PM stands: "build nothing of it" until the owner is
+  named. READ, not built (STATED): the three moments fit the frame's loop as it stands: `tries` is where an
+  inherited Cut-in or Ram is ready (landRuleStart), `startTell` takes the aim and lays the tell on the same
+  tick (landRuleAim), and the carry is a question at the head of a giant's tick between cards.
+
 ## THE FLAG'S WHOLE LATTICE ON T44'S UNION, on the lead's word of 10:50 PM MT (Dec 4, 2026): GREEN, no code moved
 
 ON origin/trial/t44 a3d67a98d0ffb900ca3f5f7a03e3a21cde15fcfd (checked out detached in my one tree; no file
