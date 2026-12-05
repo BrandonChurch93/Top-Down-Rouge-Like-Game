@@ -1,8 +1,8 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
-## Dec 4, 2026, 6:40 PM MT: FROST 5, THE HAND-IN ON THE JOINED HEAD OF trial/t42, ONE WHOLE RUN ALONE (the lead's mails of 5:43 and 5:50 PM)
+## Dec 4, 2026, 6:39 PM MT: FROST 5, THE HAND-IN ON THE JOINED HEAD OF trial/t42, ONE WHOLE RUN ALONE (the lead's mails of 5:43 and 5:50 PM)
 
-Start: 5:52 PM MT (the merge). Written at 6:40 PM MT; about 48 working minutes, 40 of them the whole run. Takes: none since FROST 5 (the frost's takes: 6 made in all, 3 cut: 2, 5, 6). No frame changed.
+Start: 5:52 PM MT (the merge). Written at 6:39 PM MT by the machine's clock; about 47 working minutes, 40 of them the whole run. Takes: none since FROST 5 (the frost's takes: 6 made in all, 3 cut: 2, 5, 6). No frame changed.
 
 - WHAT WAS RUN ON: `51282c13a8f8354ca05496b10d0019ebfc83125b` = FROST 5 388f9887 + the sheet of the other states 65128264 + the merge of the joined head `5e31edd518ab8d16a68fa4fbc59fb46dfb8a02d8` (79cd1264, automatic, no conflict) + this file's time set right. MEASURED after the merge: `build-rig.py` leaves every file as it lay.
 - THE WHOLE RUN, MEASURED, ALONE (nothing beside it on this machine but my polls of it): a thrown-away worktree `/tmp/wr`, detached at 51282c13, its own real `node_modules` by `npm ci` (exit 0, 5:55:02 to 5:55:16 PM), niced, gc off. `npm run art` exit 0 (to 5:57:21 PM). `npx tsc --noEmit` exit 0. `npm test` 5:57:28 to 6:34:50 PM, exit 1: 1,092 files: 1,089 passed, 3 failed, 0 skipped; tests 17,209 passed, 3 failed, 6 expected fail, 78 skipped, 15 todo (17,311); 2,234.61 s. `npm run build` exit 0 (6:35:03 PM). After `npm run art` the worktree shows `public/assets/common/common-0.webp` and `public/assets/common/pack.json` changed (Q1's to commit, not committed by me).
