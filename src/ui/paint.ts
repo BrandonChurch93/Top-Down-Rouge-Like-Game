@@ -69,6 +69,8 @@ export interface Kit {
    * Victory and the screens behind a pause bare. Such a ride lets go what it let go before the word (the rows
    * of hold "menus") and the single pictures stay as they are; the list (an empty one is a list) is the app's
    * yes to the whole of it.
+   * A ride told, with a list or with none, frees the card's copy of every picture it still holds that no row
+   * of a ride reads (`CARD_FREED_AT_RIDE`); a single picture asked for after the telling is not touched.
    */
   hold?(word: Hold, asked?: readonly string[]): Promise<void>;
   /** How many times the holding has turned: a word told that was not the word before. A painter lets its idle words go by it. */
@@ -104,6 +106,19 @@ export interface Kit {
 const RIDE: Hold = 'run';
 /** The word of the time over a ride: what a ride told with no list still holds (the pick at `Kit.hold`). */
 const OVER_RIDE: Hold = 'over';
+
+/**
+ * THE SWITCH of the card's copy (the lead's ruling of Dec 4, 2026, 5:04 PM MT: "the freeing hangs on ONE named
+ * word (a switch, on by default), so that a real phone's finding at Defeat's or Victory's first frame can be
+ * answered in one line"). On: when a ride is told (`Kit.hold` with the word of a ride), the card's copy of
+ * every picture held that no row of a ride reads (the rows of hold "over" still held, and every single picture)
+ * is freed by the library's own call (`TextureSource.unload`); the kit keeps the picture and the library lays
+ * it on the card again in the frame that first draws it. No picture of a ride's row is touched (the same
+ * ruling: "NOT the rows of run"). Off: nothing is freed from the card by the loader, as before.
+ * NAMED FAULT (the same ruling): the frame in which the pictures of over are laid again was measured on
+ * software GL alone (no cost seen over the spread of the frames; 3 pictures, 0.5 MB); a phone's time UNKNOWN.
+ */
+export const CARD_FREED_AT_RIDE = true;
 
 /** A colour's channel at its whole (the white a tint leaves a picture as it is). */
 const WHITE_LEVEL = 0xff;
@@ -254,7 +269,7 @@ const SHADOW_STEPS = 12;
  * The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a
  * register with nothing, and nothing outside a browser unless `io` is given.
  */
-export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null): Kit {
+export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE): Kit {
   const textures = new Map<string, Texture>();
   let face = STAND_IN_FACE;
   let stamp = 0;
@@ -321,6 +336,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // The words of the time before go with its pictures, before the pictures of this time are made.
       if (turned) spillAll();
       await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address)).map((address) => load(io, address)));
+      // The card's copy of what a going ride never draws (`CARD_FREED_AT_RIDE`): the picture stays the kit's.
+      if (frees && word === RIDE) {
+        const rides = new Set(heldIn(register, RIDE));
+        for (const [address, texture] of textures) if (!rides.has(address) && !texture.destroyed) texture.source.unload();
+      }
     });
     return last;
   };

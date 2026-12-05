@@ -7,5 +7,131 @@
   "model": "gpt_image_2_6_flare",
   "kept": true,
   "why": "KEPT as the first look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; heavier gold plates behind the head. The inside of the mouth is dark red, as the regular's is. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:00 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: three keys of the scuttle that differ in the legs' reach, the shell at one height; legs and antennae as thick and dark as the look's. MEASURED: the tool gave 2138x735 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:02 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: low and thrust forward with the mandibles open; the scramble with the front tilted up; the halt, level and braced. In the scramble the antennae stand up and forward, not back over the shell: taken, the pose reads. MEASURED: the tool gave 2079x756 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:00 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the low braced stance and the same risen a little on straighter legs with the antennae wider. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:02 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: belly flat with the antennae's tips on the ground; then the wing-cases parted with a dark gap and the mandibles slack. Reads as spent and open. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:02 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the front knocked up with the two front legs curled in and the head thrown up; then down and braced on all six. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_hooktell",
+  "piece": "hook-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:02 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: planted wide; the mandibles spread like open tongs with the antennae laid back; the held coil with the shell tilted up. Each a different silhouette. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_hookstrike",
+  "piece": "hook-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:02 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the head shot forward and the mandibles shut to one point at the very front. The antennae are forward, not back as asked: taken for an impact pose of a tenth of a second. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_hookrecovery",
+  "piece": "hook-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:02 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT after all: the tip of the last figure's antenna is cut by the right edge of the tool's canvas (13 solid px on that edge, MEASURED by book.py); take 2 asks the same with a margin. AS BOOKED: KEPT: the head too far forward and down with the mandibles on the ground; lifting; level in the walking stance. None reads as a wind-up. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; 13 solid pixels on a canvas edge."
+ },
+ {
+  "file": "t1_crytell",
+  "piece": "cry-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:02 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: reared tall on the hind legs with the segmented belly in sight; the front legs struck on its own wing-cases; held with the head up, the mandibles open and the wing-cases parted. Much taller than any other key: the call's tell reads at once. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_crystrike",
+  "piece": "cry-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:02 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: come down hard, the front legs stamped far out in front, the mandibles wide, the antennae flung. The wing-cases are shut, not parted as asked: taken. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cryrecovery",
+  "piece": "cry-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:02 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the front legs loose and bent; the shell whole; the head lowered into the walking stance. MEASURED: the tool gave 2155x730 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_deatha",
+  "piece": "death-a",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:02 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: struck rigid on stiff straight legs; the middle ridge split by a dark crack; the antennae fallen flat with the legs giving way. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_deathb",
+  "piece": "death-b",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:02 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: on its side with the pale underside toward the viewer and the legs curled; the shell fallen flat; a lower scatter of shell plates. MEASURED: the tool gave 2172x724 where 16:9 was asked; 6 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_hookrecovery",
+  "piece": "hook-recovery",
+  "take": 2,
+  "at": "Dec 4, 2026, 4:04 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: all four figures whole with a margin; the head too far forward and down; lifting; level in the walking stance. None reads as a wind-up. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
  }
 ]

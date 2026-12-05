@@ -1,5 +1,5 @@
 // pipeline/LAWFUL.tsv: the values a setting may not take, by a ruling. One line a setting: its name, the rule
-// ("above <n>", "at least <n>", "under <n>" or "at most <n>"), why, who ruled it and the date. The build, and so
+// ("above <n>", "at least <n>", "under <n>", "at most <n>" or, for a count, "a whole number at least <n>"), why, who ruled it and the date. The build, and so
 // "npm run data" and "npm run data:check", stops by name when a setting of a line holds a value its rule
 // refuses, whether the plan gives that value or a line of pipeline/OVERRIDES.tsv lays it. A line also stops the
 // build when its setting is gone from the data or holds no number. Every number of a list is held to the rule.
@@ -17,8 +17,16 @@ export const LAWFUL_RULES = {
   'at least': (v, n) => v >= n,
   under: (v, n) => v < n,
   'at most': (v, n) => v <= n,
+  // a count (a loop's bound): no part of a thing is counted
+  'a whole number at least': (v, n) => Number.isInteger(v) && v >= n,
 };
 const RULE = new RegExp(`^(${Object.keys(LAWFUL_RULES).join('|')}) (-?\\d+(?:\\.\\d+)?)$`);
+
+/** A rule's words in parts ({ word, bound }), or null when they are no rule. */
+export function readRule(rule) {
+  const m = RULE.exec(rule);
+  return m ? { word: m[1], bound: Number(m[2]) } : null;
+}
 
 export function readLawful(text, fileName = 'pipeline/LAWFUL.tsv') {
   const { header, rows } = parseTsv(text);

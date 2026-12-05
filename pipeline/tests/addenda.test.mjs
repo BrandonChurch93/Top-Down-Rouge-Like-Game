@@ -63,3 +63,14 @@ test('addenda: the reader stops by name when a file, a heading or a line no long
   stops(read, whereText + rows[0].join('\t') + '\n', /has a row already/);
   stops(read, whereText.replace(/^[^\n]*/, 'file\theading'), /the header must be/);
 });
+
+// An addendum that says in its own words that the data reads its line "by a row of" the where file has that row
+// (addendum 028 is the first that says so; the lead's pen from 027 on). No name of a file is typed here.
+test('addenda: an addendum whose own words send its line to a row of the where file has that row, and its setting is in the data', () => {
+  const said = fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.md') && read(`${dir}/${f}`).includes('by a row of `' + wherePath + '`'));
+  assert.ok(said.length > 0, 'an addendum that names the where file');
+  for (const f of said) {
+    assert.ok(rows.some((r) => r[0] === f), `${f}: its words send its setting to a row of ${wherePath}, and the file holds no row for it`);
+    assert.ok(names.some((n) => prov[n].file === `${dir}/${f}`), `${f}: no setting of the data is read from it`);
+  }
+});

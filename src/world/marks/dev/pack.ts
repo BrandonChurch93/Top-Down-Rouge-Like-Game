@@ -20,6 +20,8 @@ import { install } from '../../index';
 import { packState } from './pack-state';
 import type { Asked } from './pack-state';
 import type { CapName } from './pack-places';
+import { rimOver, rimsLaid } from './rim-over';
+import type { RimLine } from './rim';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -36,7 +38,12 @@ const door = install('/assets/');
 const shared = await door.ready;
 const land = await door.enter('LA1');
 
-function load(asked: Asked): { land: string; enemies: number; hazards: number; pxPerL: number; packs: { x: number; y: number }[] } {
+/**
+ * `line`: the cure's sheet alone (dev/rim-over.ts): each danger mark's rim laid again over the bodies, the
+ * pale edge alone or the rim whole; null or absent, the picture as the game draws it.
+ */
+function load(asked: Asked, line: RimLine | null = null): { land: string; enemies: number; hazards: number; pxPerL: number; packs: { x: number; y: number }[] } {
+  rimOver(line);
   const { state, tick, at } = packState(asked, width / height);
   const v = state.view;
   scene.reset();
@@ -58,6 +65,8 @@ const packDev = {
   width, height, shared, land,
   faults: (): readonly string[] => door.faults(),
   lands: (): string[] => levels.map((l) => l.code!),
+  /** How many rims the cure's line laid over the bodies since the page began. */
+  rimsLaid,
   load,
   /** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */
   png(): string {
@@ -74,12 +83,13 @@ declare global {
 }
 window.packDev = packDev;
 
-// Opened by hand: ?land=LA5&pack=held&marks=tell (and &lay=dense&cap=cap_computer for the densest pack)
+// Opened by hand: ?land=LA5&pack=held&marks=tell (and &lay=dense&cap=cap_computer for the densest pack;
+// &lay=thin for the thin pack; &line=pale or &line=whole for the cure's line)
 const q = new URLSearchParams(window.location.search);
 if (q.has('land')) {
   load({
     land: q.get('land')!, pack: (q.get('pack') ?? 'free') as Asked['pack'], marks: (q.get('marks') ?? 'tell') as Asked['marks'],
     lay: (q.get('lay') ?? 'pair') as NonNullable<Asked['lay']>, ...(q.has('cap') ? { cap: q.get('cap') as CapName } : {}),
-  });
+  }, q.has('line') ? q.get('line') as RimLine : null);
   packDev.png();
 }
