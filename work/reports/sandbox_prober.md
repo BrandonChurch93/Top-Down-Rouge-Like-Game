@@ -2,6 +2,96 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 2:00 AM MT: T45, the packs' row on the union and the trace of the +26 MB of the played line (join 19f0ea6e)
+
+This commit holds this report and no code; it stands over 3c5d1f74, the sha handed in for T45's join.
+Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs; each run alone on the machine; disk
+9.2 GB free of 25. A MB is 10^6 bytes. UNKNOWN in every line: the figures of a real iPad, phone or card.
+
+1. THE PACKS' ROW on the union 646f04a8, MEASURED alone 12:59:15 to 1:14:02 AM: tsc 0, build 0, the played
+   check --write PASS 4 of 4, the ledger PASS (268 pictures, 289.0 MB of 300: base 95.1, kept 13.7, over
+   21.4, asked 35.4, page 1.9, LA1 121.5), --check PASS, the quick list 24 files 145 passed. The packs: 4
+   packs, 15 sheets, 2,220 frames, none over 2048 (common 1 sheet 2048x1788, 14,647,296 B; la1 9 sheets,
+   121,506,960 B; la4 3, 35,397,632 B; la5 2, 33,382,400 B). Played beside the land: wide 127,945,984 B,
+   iPad 133,271,808 B (254.8 MB with the land, of the tripwire 290), upright phone 139,480,308 B, sideways
+   136,498,420 B. Handed in as 3c5d1f74 and taken into the join 19f0ea6e.
+
+2. WHICH ROUND BROUGHT THE +26 MB. MEASURED with the same tool on main f66c178e (T44), 1:16:55 to 1:31:17
+   AM: the played lines are the old ones to the tenth (iPad 107.5 MB, wide 103.5, upright 111.9, sideways
+   108.8). T44 brought none of it; T45 all of it.
+
+3. IS IT THE LIST AND NOTHING ELSE: NO. MEASURED on the join 19f0ea6e, 1:32:55 to 1:47:27 AM, the same four
+   windows on a site built with src/app/ride-list.ts answering an empty list (a vite plugin of the measure,
+   no rev, no src line changed; the check read the site by a flag of a copy of the tool, not committed).
+
+   | window | T44 main | join, list emptied | join, with the list | of the list | not of the list |
+   |---|---|---|---|---|---|
+   | wide | 103.5 | 109.4 (109,410,904 B) | 127.9 | 18.5 | 5.9 |
+   | iPad | 107.5 | 114.8 (114,823,704 B) | 133.3 | 18.4 | 7.3 |
+   | upright phone | 111.9 | 115.2 (115,249,676 B) | 139.5 | 24.2 | 3.3 |
+   | phone sideways | 108.8 | 112.7 (112,659,020 B) | 136.5 | 23.8 | 3.9 |
+
+   The old line does not come back: 3.3 to 7.3 MB stay. The list weighs 25.9 MB at a ride's first count
+   (iPad ride from the Title 243.4 MB with it, 217.5 MB without: asked 42 textures 26.5 MB against 1
+   texture 0.6 MB) and 18.4 to 24.2 MB at the window's highest count, because on T44 the highest count was a
+   menu after a ride (Settings from Pause) that had asked a part of them already.
+   THE SECOND EFFECT (the 3.3 to 7.3 MB): every row of a ride of the base (104 textures, 92.4 MB) is sent
+   to the card at the ride's telling and kept through the ride (src/ui/paint.ts, Kit.card, commit
+   92465666e; CARD_FREED_AT_RIDE), where T44 held 80.4 MB of base in a ride entered after the menus and
+   24.4 MB once the library had freed what stood undrawn for a minute; less the common sheet, smaller by
+   6.0 MB. The heaviest rows now on the card at LA1.1's first step: card.frame.evolved.webp 4.93 MB,
+   chest.front.open.png 3.98, chest.front.closed.png 3.01, button.disabled.run970 with section.strip.iron
+   3.51, slot.hud.final 0.77. A settled ride on the iPad held 146.3 MB on T44 and holds 243.4 MB on T45:
+   that is the price of "NO WAIT INSIDE A RIDE", MEASURED, and the played line (a highest count) shows only
+   a part of it.
+   A ride of land 1 holds NO sheet of land 4 or land 5 (by the sizes of the textures held, in all four
+   windows); when the ride is left, 0 of the list's pictures stay.
+
+4. THE 42 BY NAME (a new save, the starter greatsword, LA1.1, no unlock, no loan; the rules' own list from
+   src/app/ride-list.ts, code of commit 88dc2fc57): 42 pictures, 26,452,864 B (25.2 MiB), all fetched after
+   the tap on Ride, exactly the list, 0 late asks. Bytes are the decoded picture on the card.
+
+   | door | count | bytes | the pictures (bytes) |
+   |---|---|---|---|
+   | the pool: a hand's card, then the HUD's slot, Pause, Results | 22 | 12,490,152 | weapons greatsword 552,960 (the starter), blight_curse 611,712, censer 539,856, fireball 481,312, frost_horn 635,904, iron_bulwark 530,496, knight_lance 552,960, longbow 393,984, spiked_flail 585,792, thunder_bell 485,644; relics barding 672,256, fletching 657,432, gamblers_bones 604,128, gilded_spurs 547,776, grimoire 682,560, hourglass 420,420, lodestone 637,032, quiver 739,584, reliquary 321,408, scholars_crown 535,680, trolls_heart 670,536, whetstone 630,720 |
+   | a weapon NOT of the pool, shown small beside a relic's line on that relic's card | 8 | 5,004,760 | cinder_hatchets 722,304 and storm_falcons 739,584 (quiver), iron_snares 664,956 and plague_mire 623,808 (reliquary), pyre_nova 522,680 (hourglass), rime_glaive 680,832 (lodestone), rune_stones 442,260 (fletching), saints_ray 608,336 (scholars_crown) |
+   | a weapon's evolved form: a chest's reveal, then the slot | 10 | 7,464,960 | 746,496 each: aegis_of_the_last_keep, bow_of_the_long_winter, crimson_oath, doom_bell, hellfire_barrage, horn_of_the_long_winter, morning_star_of_ruin, pestilence, sunderlance, thurible_of_judgement |
+   | a fusion: a chest's reveal, then the slot | 2 | 1,492,992 | 746,496 each: comet_flail (spiked_flail and fireball), unbroken_charge (knight_lance and iron_bulwark) |
+
+5. WHAT A RIDE OF LAND 1 DRAWS, AND WHEN. MEASURED on the site with the list emptied, iPad 1024x768 at
+   scale 1, by touch, 98 s to Defeat (step 4,946), each ask of a single picture read by name:
+   SURE in the first minute: ONE, greatsword, at 0.6 s (step 32, the HUD's slot).
+   BEHIND A DOOR, a Level up's hand (the ride stands): 6 pictures at 14.4 s (step 752), 4 at 31.3 s, 2 at
+   72.6 s, 4 at 88.8 s: each time a dealt weapon and the relic beside its line. All 16 are of the pool.
+   A relic's own card was not dealt in that ride; when one is, it shows the weapons it evolves, and that
+   is the one door of the 8 pictures that are not of the pool: possible at the first hand, sure never.
+   BEHIND A DOOR, a chest's reveal: the 10 evolved forms and the 2 fusions. The rule
+   (src/sim/weapons/recipes.ts): a weapon at the rank cap with its relic carried, or both parents at the
+   cap, and then a chest. MEASURED by playing the 7 stored rides of LA1.1 under Node: the first evolution
+   comes at 3.5, 5.5, 8.4, 8.4, 8.6, 9.1 and 10.4 minutes (the earliest step 12,728), a ride ends with 1
+   to 4 evolved weapons, and NO ride holds a fusion. A ride has 6 weapon slots, so of the 12 it can show
+   6 at most.
+   NEVER in that land by this save: none of the 42 is ruled out by the data (each has a door); 8 or more
+   of the 12 forms are never shown in any one ride.
+
+6. THE COST AT THE DOOR is the scene's builder's measure (the lead's word of 1:30 AM: 1,115.7 ms wide and
+   1,780.5 ms on the upright phone at the first hand on main); not measured twice here. Tap on Ride to the
+   ride's first picture, one run each, iPad at scale 1: 840 ms with the list, 889 ms with it emptied (688 ms
+   on T44): the list does not make the tap longer; the 150 to 200 ms over T44 are there without it.
+
+7. MY PICK FOR THE TRIM: the pool's 22 and the 8 partners stay (a first hand can deal them, 17.5 MB); the
+   10 evolved forms and 2 fusions (8,957,952 B) leave the list and are decoded at the chest's reveal, where
+   the ride stands already, never before minute 3.5 in a stored ride, 6 at most in a ride. The iPad's ride
+   then holds 234.4 MB of 243.4 (STATED, a sum). The 8 partners are drawn small and held at full size
+   (5.0 MB): a small copy is the sheets' builder's to weigh, not asked for here.
+
+8. THE FORECAST OF LA1 LEVEL 10 (288.0 to 301.3 MB of the tripwire 290) is a FORECAST: a model from the
+   bodies of the kind in the pack. To make it a measure: the level's bodies (Skull-Banner Warchief,
+   Siege-Breaker Ogre, the lord Castellan Vane) painted and packed as a pack of their own that loads with
+   the level, then the played check's heavy ride ridden on LA1.10 on the iPad and judged against 290. A row
+   for the mapper. STATED, sums on the forecast: with my trim 279.0 to 292.3; with no list at all 262.1 to
+   275.4; the second effect of 3 is the larger lever (the rows of a ride kept on the card, 92.4 MB).
+
 ## Dec 5, 2026, 12:16 AM MT: on the main T44 leaves (f66c178e): the first ride by touch to the first Level up; the cost of the drawing (O1252), the row after the kit pack moved
 
 This commit holds this report and no code; it stands over 7cef0f0f, which is the sha handed in for T45.
