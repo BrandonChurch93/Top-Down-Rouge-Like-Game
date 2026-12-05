@@ -36,6 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BLOCK = 'original/t4_block.png'
 SCALE_KEY = 'move-1'   # the reference's own pose: its foot's width is the span the block's top is read under
 ALPHA_MIN = 24         # paint is above this alpha (cut-keys.py)
+MARK_REACH = 12        # px: a mark of keys.json must lie this near to paint of its key, or the run fails
 # the keys that carry the block are named in keys.json (`carried`: a key's whole name, or a set's name and '-')
 
 
@@ -89,13 +90,20 @@ def main():
     top_edge = np.where(ba.any(0), ba.argmax(0), -1)   # the first painted row of each column
 
     keys = {}
-    carried = tuple(os.environ.get('GRIP_TRY', '').split(',')) if os.environ.get('GRIP_TRY') else tuple(json.load(open(os.path.join(HERE, 'keys.json')))['carried'])
+    spec = json.load(open(os.path.join(HERE, 'keys.json')))
+    carried = tuple(spec['carried'])
     for name in index['keys']:
         if not name.startswith(carried):
             continue
         alpha = np.array(Image.open(os.path.join(HERE, 'keys', name + '.png')).convert('RGBA'))[:, :, 3]
         mid, low, wide, top = foot_of(alpha)
         keys[name] = {'atPx': [round(mid, 1), low], 'footWidthPx': wide, 'footTopRow': top}
+        mark = spec.get('gripAt', {}).get(name)
+        if mark is not None:
+            # a mark: the lowest paint of this key is not a hind foot (keys.json, `gripAt`)
+            if not alpha[max(0, mark[1] - MARK_REACH):mark[1] + MARK_REACH, max(0, mark[0] - MARK_REACH):mark[0] + MARK_REACH].max() > ALPHA_MIN:
+                sys.exit(f'{name}: the mark {mark} lies on no paint of the key')
+            keys[name] = {'atPx': [mark[0], mark[1]], 'marked': True}
     if SCALE_KEY not in keys:
         sys.exit(f'{SCALE_KEY} is no key of keys/index.json: the scale key of the block\'s grip point')
     span = keys[SCALE_KEY]['footWidthPx']
@@ -112,18 +120,33 @@ def main():
                   'gripPx': [round(gx, 1), gy], 'gripShareOfWidth': round(share, 4), 'footSpanPx': span, 'topEdgeUnderFootRows': [int(under[under >= 0].min()), gy]},
         'keys': keys,
     }
+    # ON THE GROUND the block stands behind his hind feet: its picture's foot on the key's ground row (the lowest
+    # row of the key's paint) lifted by HALF THE DEPTH OF ITS OWN TOP FACE (the grip point's row: the block is drawn
+    # from the same height as the body, so its base is as deep as its top), its middle on the marked column.
+    stood = {}
+    for name, col in spec.get('stoodBy', {}).items():
+        if name not in index['keys']:
+            sys.exit(f'{name} of keys.json `stoodBy` is no key')
+        alpha = np.array(Image.open(os.path.join(HERE, 'keys', name + '.png')).convert('RGBA'))[:, :, 3]
+        low = int(np.where((alpha > ALPHA_MIN).any(1))[0][-1]) + 1
+        stood[name] = {'footPx': [col, low - gy // 2], 'marked': True}
+    out['stood'] = stood
+    out['note'] += ' `stood`: on the ground the block stands BEHIND the body (laid under it) with the middle of its lowest row on `footPx`.'
     json.dump(out, open(os.path.join(HERE, 'grip.json'), 'w'), indent=1)
     print(f"the block {block.width}x{block.height} (height of width {block.height / block.width:.4f}; the approved {approved['blockHeightOfBlockWidth']}), its grip point {gx:.1f}, {gy} (share {share:.4f}; the top edge under the foot's {span} px: rows {int(under[under >= 0].min())} to {gy})")
     for k, v in keys.items():
-        print(f"{k}: grip {v['atPx']}, the foot {v['footWidthPx']} px wide from row {v['footTopRow']}")
+        print(f"{k}: grip {v['atPx']}" + (' (a mark)' if v.get('marked') else f", the foot {v['footWidthPx']} px wide from row {v['footTopRow']}"))
     if '--sheet' in sys.argv:
         gap, ground = 24, (118, 118, 118)
         cv = index['canvas']
         cells = []
-        for k, v in keys.items():
+        for k in index['keys']:
             key = Image.open(os.path.join(HERE, 'keys', k + '.png')).convert('RGBA')
             cell = Image.new('RGBA', (cv['width'], cv['height'] + block.height), ground + (255,))
-            cell.alpha_composite(block, (round(v['atPx'][0] - gx), round(v['atPx'][1] - gy)))
+            if k in keys:
+                cell.alpha_composite(block, (round(keys[k]['atPx'][0] - gx), round(keys[k]['atPx'][1] - gy)))
+            elif k in stood:
+                cell.alpha_composite(block, (round(stood[k]['footPx'][0] - block.width / 2), stood[k]['footPx'][1] - block.height))
             cell.alpha_composite(key)
             ys, xs = np.where(np.array(cell.convert('RGB')).reshape(cell.height, cell.width, 3).astype(int).sum(2) != sum(ground))
             cells.append(cell.crop((int(xs.min()) - gap, int(ys.min()) - gap, int(xs.max()) + gap, int(ys.max()) + gap)))

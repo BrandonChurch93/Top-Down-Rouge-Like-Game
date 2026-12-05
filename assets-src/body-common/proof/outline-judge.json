@@ -1,5 +1,5 @@
 {
- "tree": "TREE: b63d3f51fa6932e8b387cc2857ef323e0c527f0a, no uncommitted file of src/ or assets-src/",
+ "tree": "TREE: 4403bc6aee798889fb04d1866c62390ead61f14a, with 24 uncommitted file(s) of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "seed": 20261202,
@@ -4417,6 +4417,368 @@
     }
    }
   },
+  "body-la1-camp-looter.regular": {
+   "part": "body-la1-camp-looter",
+   "edges": "cce8d71f3ee08543610292046c337a9b395ad3d03d80005f7a4f279bcedd839f",
+   "frames": [
+    "body-la1-camp-looter/move-1"
+   ],
+   "check": 0.0,
+   "windows": {
+    "wide": {
+     "pxPerL": 80,
+     "contourPx": 235,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 2.5302136990780784,
+      "best": 3.4162339407880786,
+      "patches": [
+       3.0392446456816375,
+       3.4162339407880786,
+       2.8542738169567543,
+       2.864350440610871,
+       2.5302136990780784,
+       3.1151067947633315,
+       2.9180727710523335,
+       3.2008643490651068,
+       2.968702975834404
+      ]
+     },
+     "darkest": {
+      "worst": 2.792021392878553,
+      "best": 3.3379655062693048,
+      "patches": [
+       2.8148148127494284,
+       2.9131997325429166,
+       3.3379655062693048,
+       2.872325664632361,
+       2.868915817192237,
+       2.792021392878553,
+       3.1208855670457907,
+       3.1493882510057256,
+       3.0563443144770273
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 2.709124309324186,
+       "darkest": 2.6560272128246427
+      },
+      "larger": {
+       "palest": 2.7341275701999326,
+       "darkest": 2.363672400363146
+      }
+     },
+     "whole": {
+      "worst": 2.099976603185125,
+      "atPx": [
+       1520,
+       960
+      ],
+      "boxPx": [
+       76,
+       85
+      ],
+      "footPx": [
+       38,
+       66
+      ],
+      "radiusL": 0.24,
+      "places": 1085,
+      "under": 0,
+      "best": 4.221096521999673,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
+      "underAt": []
+     }
+    },
+    "ipad": {
+     "pxPerL": 98.53444594169613,
+     "contourPx": 290,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 2.446275909010447,
+      "best": 3.572704465218569,
+      "patches": [
+       3.0579878925631556,
+       2.886855386801644,
+       2.936928553934702,
+       3.074778437835257,
+       3.572704465218569,
+       2.700099194454668,
+       2.858967735122593,
+       2.446275909010447,
+       2.815065735880206
+      ]
+     },
+     "darkest": {
+      "worst": 2.810049209766287,
+      "best": 3.4208364520508217,
+      "patches": [
+       3.1365519207227144,
+       2.810049209766287,
+       2.8652272494001725,
+       2.8535137993357607,
+       2.9076381813775583,
+       3.230348422402582,
+       3.4208364520508217,
+       2.9990674953159036,
+       2.9810563285739144
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 2.656221674868381,
+       "darkest": 2.582275514559848
+      },
+      "larger": {
+       "palest": 2.6566133797796225,
+       "darkest": 2.146836422129032
+      }
+     },
+     "whole": {
+      "worst": 2.1012805147001896,
+      "atPx": [
+       1666,
+       1176
+      ],
+      "boxPx": [
+       93,
+       104
+      ],
+      "footPx": [
+       46,
+       81
+      ],
+      "radiusL": 0.24,
+      "places": 1100,
+      "under": 0,
+      "best": 4.321505917310793,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
+      "underAt": []
+     }
+    },
+    "phoneUpright": {
+     "pxPerL": 96.44169222903548,
+     "contourPx": 281,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 2.3523993248685313,
+      "best": 3.692403259442413,
+      "patches": [
+       2.696397274722464,
+       3.335668729778123,
+       3.4819557578888354,
+       2.3523993248685313,
+       3.4371021834151616,
+       2.7310978277780458,
+       2.7380561503011083,
+       3.692403259442413,
+       2.516682424832317
+      ]
+     },
+     "darkest": {
+      "worst": 2.43690472949925,
+      "best": 3.62809377244838,
+      "patches": [
+       3.117974620456031,
+       2.43690472949925,
+       3.1730554080670332,
+       2.9891538304295406,
+       2.45181018698446,
+       3.1721832488036203,
+       3.62809377244838,
+       3.5971766570577426,
+       3.462808411694139
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 2.5099164471451867,
+       "darkest": 2.420737127908873
+      },
+      "larger": {
+       "palest": 2.7315344958856884,
+       "darkest": 2.721208681946529
+      }
+     },
+     "whole": {
+      "worst": 2.058381400911324,
+      "atPx": [
+       1008,
+       1536
+      ],
+      "boxPx": [
+       91,
+       102
+      ],
+      "footPx": [
+       45,
+       79
+      ],
+      "radiusL": 0.24,
+      "places": 1087,
+      "under": 0,
+      "best": 4.190195899997905,
+      "forbidden": 9,
+      "forbiddenUnder": 1,
+      "forbiddenWorst": 1.707384359023905,
+      "underAt": [],
+      "forbiddenUnderAt": [
+       {
+        "atPx": [
+         864,
+         2304
+        ],
+        "p10": 1.707384359023905,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -0.7332548850154627
+        }
+       }
+      ]
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 21,
+      "worst": 2.223984085443733,
+      "atPx": [
+       817,
+       2371
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.09332835462448576
+      },
+      "under": 0,
+      "underAt": []
+     }
+    },
+    "phoneSideways": {
+     "pxPerL": 96.44169222903547,
+     "contourPx": 281,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 2.4191343978072153,
+      "best": 3.2829600637669376,
+      "patches": [
+       2.4191343978072153,
+       3.2413781391903096,
+       2.908615631484451,
+       2.648195869679084,
+       2.8254662930154075,
+       3.128859845080835,
+       3.2829600637669376,
+       3.065291013952046,
+       3.176823582274448
+      ]
+     },
+     "darkest": {
+      "worst": 2.4023224206038694,
+      "best": 3.3411972596804715,
+      "patches": [
+       3.1412955160297824,
+       2.994203527714818,
+       3.026103521920304,
+       2.4023224206038694,
+       2.590705315958774,
+       3.2104107289574477,
+       3.1045675399893775,
+       2.963740822360446,
+       3.3411972596804715
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 2.7824170517493205,
+       "darkest": 2.6514331073297552
+      },
+      "larger": {
+       "palest": 2.400764681122698,
+       "darkest": 2.5990751989885545
+      }
+     },
+     "whole": {
+      "worst": 2.1602850880255398,
+      "atPx": [
+       1632,
+       1008
+      ],
+      "boxPx": [
+       91,
+       102
+      ],
+      "footPx": [
+       45,
+       79
+      ],
+      "radiusL": 0.24,
+      "places": 1087,
+      "under": 0,
+      "best": 4.031756610065275,
+      "forbidden": 9,
+      "forbiddenUnder": 1,
+      "forbiddenWorst": 1.85991000505549,
+      "underAt": [],
+      "forbiddenUnderAt": [
+       {
+        "atPx": [
+         0,
+         720
+        ],
+        "p10": 1.85991000505549,
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": -0.540015571829096
+        }
+       }
+      ]
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 25,
+      "worst": 2.2143780333435306,
+      "atPx": [
+       2431,
+       600
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.12877936799690515
+      },
+      "under": 0,
+      "underAt": []
+     }
+    }
+   }
+  },
   "enemy_la1_giant_boar_raider.giant": {
    "part": "body-la1-giant-boar-raider",
    "edges": "8cf19ad425bb202f4f3394566e6f3bec001ed571185ccb72be79ee2492b22ed9",
@@ -7886,7 +8248,7 @@
  "sameMadeRim": 6,
  "checkWorstAt": "body-la1-boar-raider-elite.elite, wide, the darkest place",
  "checkWorst": 4.0,
- "numbers": 144,
+ "numbers": 152,
  "underLine": [
   "body-la1-boar-raider.regular, wide, palest",
   "body-la1-boar-raider.regular, wide, darkest",
@@ -7983,6 +8345,14 @@
   "body-la1-rookery-gargoyle.regular, phoneUpright, palest",
   "body-la1-rookery-gargoyle.regular, phoneUpright, darkest",
   "body-la1-rookery-gargoyle.regular, phoneSideways, palest",
+  "body-la1-camp-looter.regular, wide, palest",
+  "body-la1-camp-looter.regular, wide, darkest",
+  "body-la1-camp-looter.regular, ipad, palest",
+  "body-la1-camp-looter.regular, ipad, darkest",
+  "body-la1-camp-looter.regular, phoneUpright, palest",
+  "body-la1-camp-looter.regular, phoneUpright, darkest",
+  "body-la1-camp-looter.regular, phoneSideways, palest",
+  "body-la1-camp-looter.regular, phoneSideways, darkest",
   "enemy_la1_giant_boar_raider.giant, wide, palest",
   "enemy_la1_giant_boar_raider.giant, wide, darkest",
   "enemy_la1_giant_boar_raider.giant, ipad, palest",
@@ -8048,25 +8418,25 @@
    0
   ]
  },
- "sweeps": 72,
- "besides": 288,
+ "sweeps": 76,
+ "besides": 304,
  "underGateWhole": [
   "body-la1-boar-raider.regular, wide",
   "body-la1-warhorn-herald.regular, phoneUpright",
   "body-la1-warhorn-herald.regular, phoneSideways"
  ],
- "forbidden": 345,
- "forbiddenUnder": 25,
- "touches": 814,
+ "forbidden": 363,
+ "forbiddenUnder": 27,
+ "touches": 860,
  "underGateTouching": [
   "body-la1-siege-sapper.regular, phoneUpright"
  ],
  "touchStepL": 0.25,
  "lowestBeside": {
-  "worst": 2.2169002268603357,
-  "body": "enemy_la1_siege_breaker_ogre.boss",
-  "window": "phoneSideways",
-  "cut": "smaller",
+  "worst": 2.146836422129032,
+  "body": "body-la1-camp-looter.regular",
+  "window": "ipad",
+  "cut": "larger",
   "floor": "darkest"
  }
 }

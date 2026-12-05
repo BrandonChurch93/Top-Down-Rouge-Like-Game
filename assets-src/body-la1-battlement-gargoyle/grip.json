@@ -1,6 +1,6 @@
 {
  "made_by": "grip.py",
- "note": "The painter lays block/block.png UNDER the body with `block.gripPx` on the key's `atPx` (px of the keys' canvas, at the keys' own scale). Every figure is read off the pictures by grip.py; none is typed.",
+ "note": "The painter lays block/block.png UNDER the body with `block.gripPx` on the key's `atPx` (px of the keys' canvas, at the keys' own scale). Every figure is read off the pictures by grip.py; none is typed. `stood`: on the ground the block stands BEHIND the body (laid under it) with the middle of its lowest row on `footPx`.",
  "block": {
   "file": "block/block.png",
   "from": "original/t4_block.png",
@@ -102,6 +102,13 @@
    "footWidthPx": 569,
    "footTopRow": 410
   },
+  "flinch-2": {
+   "atPx": [
+    965,
+    792
+   ],
+   "marked": true
+  },
   "flinch-3": {
    "atPx": [
     782.2,
@@ -110,6 +117,48 @@
    "footWidthPx": 556,
    "footTopRow": 369
   },
+  "death-1": {
+   "atPx": [
+    700,
+    960
+   ],
+   "marked": true
+  },
+  "swoop-tell-1": {
+   "atPx": [
+    775,
+    925
+   ],
+   "marked": true
+  },
+  "swoop-tell-2": {
+   "atPx": [
+    640,
+    860
+   ],
+   "marked": true
+  },
+  "swoop-strike-1": {
+   "atPx": [
+    1000,
+    790
+   ],
+   "marked": true
+  },
+  "swoop-strike-2": {
+   "atPx": [
+    905,
+    1000
+   ],
+   "marked": true
+  },
+  "call-recovery-3": {
+   "atPx": [
+    632,
+    872
+   ],
+   "marked": true
+  },
   "drop-tell-1": {
    "atPx": [
     783.0,
@@ -117,6 +166,92 @@
    ],
    "footWidthPx": 515,
    "footTopRow": 342
+  },
+  "drop-recovery-2": {
+   "atPx": [
+    868,
+    855
+   ],
+   "marked": true
+  }
+ },
+ "stood": {
+  "perch-1": {
+   "footPx": [
+    600,
+    970
+   ],
+   "marked": true
+  },
+  "perch-2": {
+   "footPx": [
+    660,
+    970
+   ],
+   "marked": true
+  },
+  "perch-3": {
+   "footPx": [
+    700,
+    970
+   ],
+   "marked": true
+  },
+  "call-tell-1": {
+   "footPx": [
+    825,
+    970
+   ],
+   "marked": true
+  },
+  "call-tell-2": {
+   "footPx": [
+    835,
+    970
+   ],
+   "marked": true
+  },
+  "call-tell-3": {
+   "footPx": [
+    815,
+    970
+   ],
+   "marked": true
+  },
+  "call-strike-1": {
+   "footPx": [
+    660,
+    970
+   ],
+   "marked": true
+  },
+  "call-recovery-1": {
+   "footPx": [
+    640,
+    970
+   ],
+   "marked": true
+  },
+  "call-recovery-2": {
+   "footPx": [
+    700,
+    970
+   ],
+   "marked": true
+  },
+  "open-1": {
+   "footPx": [
+    620,
+    969
+   ],
+   "marked": true
+  },
+  "open-2": {
+   "footPx": [
+    600,
+    970
+   ],
+   "marked": true
   }
  }
 }

@@ -888,7 +888,7 @@ let app: Application | null = null;
 const row = new Container();
 
 /** One moment of the strip: a tick of the Hook from its tell's start, or a named moment of another clip. */
-type StripMoment = ({ hook: number } | { walk: number } | { idle: number } | { arrival: number } | { hit: number } | { death: number }) & {
+type StripMoment = ({ hook: number } | { walk: number } | { burst: number } | { idle: number } | { arrival: number } | { hit: number } | { death: number }) & {
   /** The body is frozen at this moment (the item carries `stunned`); the word of the player's `flashing` handed with it. */
   frozen?: boolean; flashing?: string;
 };
@@ -931,6 +931,8 @@ function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Mom
   const base = 1000 * b.cycle;
   if ('hook' in m) { const a = attackAt(hook, m.hook); return { at: a.state === 'move' ? {} : { state: a.state, until: base + m.hook + a.left, card: hook.card }, now: base + m.hook, flash: false }; }
   if ('walk' in m) return { at: {}, now: m.walk, flash: false };
+  // a body that bursts (the Camp Looter's Sprint): the same walk at the burst gait's own speed of the plan
+  if ('burst' in m) return { at: { speed: body.clips.burst ? body.clips.burst.speedL : 0 }, now: m.burst, flash: false };
   if ('idle' in m) return { at: { speed: 0 }, now: m.idle, flash: false };
   if ('arrival' in m) return { at: { since: base }, now: base + m.arrival, flash: false };
   if ('hit' in m) return { at: { hitAt: base }, now: base + m.hit, flash: m.hit < body.clips.motion.flashTicks };
@@ -1651,7 +1653,7 @@ const bodiesDev = {
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
-    clips: { move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks, deathStarts: [...body.clips.death.starts], moveStarts: [...body.clips.move.starts], idleStarts: [...body.clips.idle.starts], arrivalStarts: [...body.clips.arrival.starts], hitStarts: [...body.clips.hit.starts] },
+    clips: { burst: body.clips.burst ? body.clips.burst.clip.ticks : 0, move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks, deathStarts: [...body.clips.death.starts], moveStarts: [...body.clips.move.starts], idleStarts: [...body.clips.idle.starts], arrivalStarts: [...body.clips.arrival.starts], hitStarts: [...body.clips.hit.starts] },
   })),
   /** The body radius of a Light body in L, by its name in the data (a pack of the marks' painter stands by it: src/world/marks/dev/pack-places.ts, packRadius). */
   /** The big bodies of the giants' painter, by look and form (../big/index.ts). */

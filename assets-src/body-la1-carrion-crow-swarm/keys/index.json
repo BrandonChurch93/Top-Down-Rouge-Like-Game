@@ -1,0 +1,66 @@
+{
+ "canvas": {
+  "width": 640,
+  "height": 640
+ },
+ "sheets": {
+  "t2_one.png": {
+   "sha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34",
+   "lengthPx": 480,
+   "leftOut": []
+  }
+ },
+ "keys": {
+  "strike-1": {
+   "sheet": "original/t2_one.png",
+   "sheetSha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34",
+   "sheetBox": [
+    625,
+    75,
+    1069,
+    636
+   ],
+   "factor": 1.08108,
+   "box": [
+    80,
+    26,
+    480,
+    606
+   ]
+  },
+  "strike-2": {
+   "sheet": "original/t2_one.png",
+   "sheetSha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34",
+   "sheetBox": [
+    1127,
+    275,
+    1575,
+    461
+   ],
+   "factor": 1.07143,
+   "box": [
+    80,
+    237,
+    480,
+    199
+   ]
+  },
+  "strike-3": {
+   "sheet": "original/t2_one.png",
+   "sheetSha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34",
+   "sheetBox": [
+    1670,
+    227,
+    2048,
+    500
+   ],
+   "factor": 1.26984,
+   "box": [
+    80,
+    159,
+    480,
+    347
+   ]
+  }
+ }
+}

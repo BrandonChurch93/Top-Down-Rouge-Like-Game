@@ -1,5 +1,5 @@
 {
- "note": "Which key stands where on each sheet the picture tool returned (left to right), and how each is set on the keys' one canvas. 'cal' is the pose asked as an unchanged copy of the reference without the block (original/t2_ref.png, itself the pose of EN5-1); it sets the sheet's scale and is no key; `calAt` names the scale figure of a sheet whose scale figure is a key too (the hover's first state is the reference's own pose). reference.lengthPx: the width of EN5-1 on the approved sheet, wing tip to beak, measured by cut-keys.py on passed-in/EN5-1-crop-alpha.png (the cut fails if it parts from it). The canvas and its foot point are the keys' own layout. NO KEY HOLDS THE BLOCK: it is one picture laid by the painter (grip.py, grip.json). `calBy` names a sheet whose scale figure is measured by its horn and not by its width (its wing was painted drawn in); `keyBy` a key painted larger than its sheet, brought to its sheet's scale by its horn (cut-keys.py `horn`). `carried`: the keys the block is laid under by grip.py's own finder (a key's whole name, or a set's name and '-'); the keys whose lowest paint is the tail and not a hind foot wait for a mark.",
+ "note": "Which key stands where on each sheet the picture tool returned (left to right), and how each is set on the keys' one canvas. 'cal' is the pose asked as an unchanged copy of the reference without the block (original/t2_ref.png, itself the pose of EN5-1); it sets the sheet's scale and is no key; `calAt` names the scale figure of a sheet whose scale figure is a key too (the hover's first state is the reference's own pose). reference.lengthPx: the width of EN5-1 on the approved sheet, wing tip to beak, measured by cut-keys.py on passed-in/EN5-1-crop-alpha.png (the cut fails if it parts from it). The canvas and its foot point are the keys' own layout. NO KEY HOLDS THE BLOCK: it is one picture laid by the painter (grip.py, grip.json). `calBy` names a sheet whose scale figure is measured by its horn and not by its width (its wing was painted drawn in); `keyBy` a key painted larger than its sheet, brought to its sheet's scale by its horn (cut-keys.py `horn`). `carried`: the keys the block is laid under in the claws (a key's whole name, or a set's name and '-'): every flying key from the tear to the release (the lead's working pick of Dec 5, 2026, 2:32 PM MT). Its grip point is found by grip.py (the claw tips of the hind foot that hangs lowest), but where the lowest paint is the tail's barb or the feet are not the lowest paint: there `gripAt` is A MARK, the point between the hind talons' tips read by eye off the key at 100 percent on a 50 px grid of the keys' canvas (a mark of a picture, as a head's pivot is; no size of the game). `stoodBy`: the keys on the ground, where the block stands on the ground behind his hind feet: the canvas column between his hind feet, a mark read the same way.",
  "reference": {
   "key": "EN5-1",
   "lengthPx": 632,
@@ -134,8 +134,55 @@
   "move-",
   "rest-",
   "entry-",
-  "flinch-1",
-  "flinch-3",
-  "drop-tell-1"
- ]
+  "flinch-",
+  "death-1",
+  "swoop-",
+  "call-recovery-3",
+  "drop-tell-1",
+  "drop-recovery-2"
+ ],
+ "gripAt": {
+  "flinch-2": [
+   965,
+   792
+  ],
+  "swoop-tell-1": [
+   775,
+   925
+  ],
+  "swoop-tell-2": [
+   640,
+   860
+  ],
+  "swoop-strike-1": [
+   1000,
+   790
+  ],
+  "swoop-strike-2": [905, 1000],
+  "drop-recovery-2": [
+   868,
+   855
+  ],
+  "call-recovery-3": [
+   632,
+   872
+  ],
+  "death-1": [
+   700,
+   960
+  ]
+ },
+ "stoodBy": {
+  "perch-1": 600,
+  "perch-2": 660,
+  "perch-3": 700,
+  "call-tell-1": 825,
+  "call-tell-2": 835,
+  "call-tell-3": 815,
+  "call-strike-1": 660,
+  "call-recovery-1": 640,
+  "call-recovery-2": 700,
+  "open-1": 620,
+  "open-2": 600
+ }
 }
