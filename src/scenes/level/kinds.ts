@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 import type { GivePart, GiveWay } from './give-way';
@@ -563,6 +563,16 @@ export type StatusLook = (typeof STATUS_MARKS)[number]['look'] | typeof STATUS_F
 export const STATUS_LOOKS: readonly StatusLook[] = /* @__PURE__ */ (() => [...STATUS_MARKS.map((m) => m.look), STATUS_FROZEN])();
 
 /**
+ * The look of the status item of a body the War Banner's rally stands on (kit/REQUESTS.md R131, ruled by the
+ * lead on Dec 4, 2026, 9:58 PM MT: "The scene lists an item of kind `status`, look `rallied`, for a living
+ * body whose `rallyUntil` is past now: last of its marks, `until` its `rallyUntil`, `stateSince` the
+ * refresh's tick ... listed only when `FX 34` stands"; game-plan/ENEMIES-behaviours.md l.417, "a small ragged
+ * pennant above it"). The word is the effects' painter's (src/world/effects/status.ts, RALLIED_LOOK). It is
+ * no look of STATUS_LOOKS: the scene has no stand-in for it and lists it only where a painter answers it.
+ */
+export const STATUS_RALLIED = 'rallied';
+
+/**
  * The swing of a regular's close strike (kit/REQUESTS.md R72; game-plan/ENEMIES-behaviours.md l.84, "One thin
  * crescent at the edge follows the swing"; the seam agreed with the effects' painter on Dec 3, 2026, 12:22
  * PM MT; the line of WorldKind lent by the lead's mail of 1:52 PM MT): one item of the kind `swing` for each
@@ -751,6 +761,36 @@ export function veteranFromLevel(): number {
 /** The kinds of geometry of a weapon's shape (src/sim/contract/types.ts, AnyShape), and its phases (WeaponShape.phase). */
 export const WEAPON_SHAPES = ['circle', 'capsule', 'sector', 'ring', 'box'] as const satisfies readonly AnyShape['kind'][];
 export const WEAPON_SHAPE_PHASES = ['tell', 'armed', 'live'] as const satisfies readonly WeaponShape['phase'][];
+
+/**
+ * The shield of the Unbroken Charge (game-plan/BALANCE-weapons.md l.1100, "while couched the shield also
+ * blocks one enemy hit"; the lead's order of Dec 5, 2026, 2:05 AM MT; the effects' painter's words of 2:08 AM
+ * MT, the mapper's row O961): items of the kind `shape`, the fusion's look, the shape `sector`, at the
+ * knight, told apart by `state`.
+ * - CHARGE_BLOCK, the scene's own: one item from the tick of the rules' beat `block` of the fusion
+ *   (src/sim/contract/events.ts, weaponFired) for the ticks a spark lives, following the knight: x, y his
+ *   shown place, `angle` his facing in radians, `t` the share of that life gone (0 on the block's tick), and
+ *   as every shape `value` the slot, `form` the slot's form, `stateSince` the block's tick. No size and no
+ *   arc: the painter's own.
+ *   PICK (the painter's words: "for as many ticks as my spark of a guarded hit lives (my own number, by
+ *   name)"; no plan line gives the flash a length): the life of the scene's own spark (standin-style.ts,
+ *   LIFE_S.spark), the ticks the item of a guarded hit's spark is listed, so the two end on one picture.
+ *   To undo: the life handed at model.ts, shapes.
+ * - CHARGE_ARMED, the rules': a shape of the rules' list in the phase `armed` ("'armed' while it waits",
+ *   src/sim/weapons/frame.ts) is listed as every shape is, but for two things: it is not listed on a
+ *   picture where the block's item is ("While `block` is listed `armed` is not"), and it is not kept on
+ *   after it left the rules' list ("ends on the first [tick] that is not"). The rules lay no such shape yet:
+ *   what says the block would take the next hit lies in the weapon's own bag, which the scene does not
+ *   read. A need of the weapons' rules, asked of the lead on Dec 5, 2026.
+ */
+export const CHARGE_LOOK = 'unbroken_charge';
+export const CHARGE_SHIELD_SHAPE = 'sector' satisfies AnyShape['kind'];
+export const CHARGE_ARMED = 'armed' satisfies WeaponShape['phase'];
+export const CHARGE_BLOCK = 'block' satisfies WeaponBeat;
+/** True for the item of the Charge's shield, in either state. */
+export function isChargeShield(it: { look: string; shape?: string | undefined }): boolean {
+  return it.look === CHARGE_LOOK && it.shape === CHARGE_SHIELD_SHAPE;
+}
 
 /**
  * How long the scene lists a weapon's shape on after it left the rules' list, in seconds of the rules' clock.

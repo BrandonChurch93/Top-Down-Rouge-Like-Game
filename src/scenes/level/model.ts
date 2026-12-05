@@ -10,7 +10,7 @@ import { hashUnit } from '../../core/rng';
 import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
-  ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
+  ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight,
   STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
@@ -342,8 +342,15 @@ export class SceneModel {
    * life runs on by the gate's ticks (stoodFor) and the kept shape's does not.
    */
   private keptAfter(it: DrawItem): number {
+    // The Charge's shield is not kept on (kinds.ts, CHARGE_ARMED): it ends on the first tick the rules list it no more.
+    if (isChargeShield(it)) return 0;
     return isLineFlash(it) ? this.life.burst - 1 : this.shapeKept;
   }
+  /**
+   * The Unbroken Charge's block (kinds.ts, CHARGE_BLOCK): the tick of the rules' last beat `block` of the
+   * fusion, by the marks' own count (stoodBefore), or -1; the rules' own tick of it, its slot and the slot's form.
+   */
+  private chargeBlock = { born: -1, tick: -1, slot: 0, form: '' };
   /** The hazards seen live: one that turns live is new to it. */
   private readonly hazardLive = new Set<number>();
 
@@ -508,6 +515,7 @@ export class SceneModel {
     this.worldTickSeen = -1;
     this.gateAtWorldTick = 0;
     this.stoodBefore = 0;
+    this.chargeBlock.born = -1;
     this.riderHitAt = -1;
     this.riderHitAngle = 0;
     this.riderHitSafeUntil = -1;
@@ -1003,6 +1011,17 @@ export class SceneModel {
         // two names moves with them and types no number. To undo: drop the last argument.
         this.ring('chest', e.tick + this.stoodBefore, e.pos.x, e.pos.y, this.loose * RATIO.chest, false, this.life.burst + this.life.ring);
         break;
+      case 'weaponFired': {
+        // The shield's flash of the Unbroken Charge (kinds.ts, CHARGE_BLOCK): from the tick of the fusion's
+        // beat `block`. No other beat and no other weapon's block is read.
+        if (e.weapon !== CHARGE_LOOK || e.beat !== CHARGE_BLOCK) break;
+        const b = this.chargeBlock;
+        b.born = e.tick + this.stoodBefore;
+        b.tick = e.tick;
+        b.slot = e.slot;
+        b.form = e.form;
+        break;
+      }
       default:
         break;
     }
@@ -2054,6 +2073,17 @@ export class SceneModel {
         st.stateSince = this.moments.frozenSinceOf(e.id);
         st.until = e.stunUntil;
       }
+      // The pennant of a body the War Banner's rally stands on (kinds.ts, STATUS_RALLIED; kit/REQUESTS.md
+      // R131): last of his marks, while the rules' own tick `rallyUntil` is past now, and only where a
+      // painter answers the look (the scene has no stand-in for it).
+      if (e.rallyUntil !== undefined && e.rallyUntil > now && lookFor('status', STATUS_RALLIED, '')) {
+        const st = this.item('status', e.id, x, y, e.radius);
+        st.look = STATUS_RALLIED;
+        st.facing = facing;
+        st.flags = flags;
+        st.until = e.rallyUntil;
+        st.stateSince = e.rallyRefreshedAt;
+      }
       // The swing of his close strike (kinds.ts, SWING_FORMS; kit/REQUESTS.md R72): an item of its own, for
       // the ticks his own act is in the strike, after his marks.
       if (act && act.state === SWING_STATE && SWING_FORMS.includes(e.form)) {
@@ -2331,8 +2361,14 @@ export class SceneModel {
    * kept on for the scene's short time. Every shape is of one layer and no other, so it is listed once.
    */
   private shapes(state: State, now: number, a: number, rx: number, ry: number, layer: ShapeLayer): void {
+    // The flash of the Charge's block (kinds.ts, CHARGE_BLOCK), by the marks' own count as a spark is: it
+    // plays out where the world stands. While it is listed the waiting shield (`armed`) is not.
+    const block = this.chargeBlock;
+    const blockAge = block.born >= 0 ? now + this.stoodBefore + this.stoodFor(state) - block.born : -1;
+    const blocking = blockAge >= 0 && blockAge < this.life.spark;
     for (const sh of state.shapes ?? NO_SHAPES) {
       if (shapeLayer(sh.weapon, sh.shape.kind) !== layer) continue;
+      if (blocking && sh.phase === CHARGE_ARMED && sh.weapon === CHARGE_LOOK && sh.shape.kind === CHARGE_SHIELD_SHAPE) continue;
       const seen = this.shapesSeen.get(sh.id);
       const kept = seen !== undefined && seen.tick === now;
       const it = this.item('shape', sh.id, 0, 0, 0);
@@ -2368,6 +2404,20 @@ export class SceneModel {
       it.keptUntil = seen.tick + this.keptAfter(from);
       // A kept circle too (R48): where the knight is shown now, not where he was when it left the list.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
+    }
+    if (blocking && shapeLayer(CHARGE_LOOK, CHARGE_SHIELD_SHAPE) === layer) {
+      // An id no shape of the rules bears (theirs count up from 1): under 0, one for each slot.
+      const it = this.item('shape', -1 - block.slot, rx, ry, 0);
+      it.x2 = rx; it.y2 = ry;
+      it.look = CHARGE_LOOK;
+      it.form = block.form;
+      it.value = block.slot;
+      it.shape = CHARGE_SHIELD_SHAPE;
+      it.state = CHARGE_BLOCK;
+      it.stateSince = block.tick;
+      it.angle = state.rider.facing > 0 ? 0 : Math.PI;
+      it.facing = 1;
+      it.t = clamp01((blockAge + a) / this.life.spark);
     }
   }
 

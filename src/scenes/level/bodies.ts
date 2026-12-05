@@ -185,23 +185,28 @@ export function deadBodyListedS(): number {
 export const FIGHT_FORMS: readonly Enemy['form'][] = ['giant', 'boss'];
 
 /**
- * The seconds a dead body of a fight stays on the scene's list (kit/REQUESTS.md R20; the lead's mail of
+ * The ticks a dead body of a fight stays on the scene's list (kit/REQUESTS.md R20; the lead's mail of
  * Dec 3, 2026, 3:45 AM MT): a dead giant or boss stays for its hitstop and its fall
- * (game-plan/ENEMIES-bosses.md l.223, l.231), where the regular's time cut its death short.
- * PICK (the data names no hitstop and no fall of a boss's death yet: R21 asks the names boss_death_hitstop_s,
- * boss_death_key_s and boss_death_fall_s of the data, and the item's form tells no lord from a boss): a dead
- * body of a fight is listed for the lord's death, `lord_death_s` (game-plan/ENEMIES-lords.md l.892), the
- * longest death the plan gives such a body, over a boss's hitstop and fall of l.223. A painter draws nothing
- * once its own death is spent (src/contracts/world.ts, WorldItem.deadAt), so the longer listing shows
- * nothing more. Never shorter than a regular's. To undo: the sum of R21's two names for a giant and a boss.
+ * (game-plan/ENEMIES-bosses.md l.223, "0.12 s of hitstop ... then the body falls and fades in 1.0 s"; l.231,
+ * "the four keys take 0.25 s each of the 1.0 s fall"), where the regular's time cut its death short. The
+ * data names the times (kit/REQUESTS.md R21: `boss_death_hitstop_s`, `boss_death_fall_s`, and the key's
+ * `boss_death_key_s`, which divides the fall and adds nothing to it), and the big bodies' painter counts its
+ * death by the same two, each in whole ticks (src/world/bodies/big/plan.ts): so are they summed here.
+ * Never shorter than a regular's.
+ * PICK (the item's form tells no lord from a boss: a lord's body has the form `boss`, and the contract gives
+ * the scene no other word for it at a death): a dead body of the form `boss` is listed for the lord's death,
+ * `lord_death_s` (game-plan/ENEMIES-lords.md l.892), where that is the longer. A painter draws nothing once
+ * its own death is spent (src/contracts/world.ts, WorldItem.deadAt), so the longer listing of a boss that
+ * is no lord shows nothing more. To undo: the two names alone for every form.
  */
-export function deadFightBodyListedS(): number {
-  return Math.max(settingNumber('lord_death_s'), deadBodyListedS());
+export function deadFightBodyListedTicks(form: Enemy['form']): number {
+  const own = Math.max(ticksOf(settingNumber('boss_death_hitstop_s')) + ticksOf(settingNumber('boss_death_fall_s')), ticksOf(deadBodyListedS()));
+  return form === 'boss' ? Math.max(own, ticksOf(settingNumber('lord_death_s'))) : own;
 }
 
 /** The ticks a dead body of the form `form` stays on the scene's list. */
 export function deadBodyListedTicks(form: Enemy['form']): number {
-  return ticksOf(FIGHT_FORMS.includes(form) ? deadFightBodyListedS() : deadBodyListedS());
+  return FIGHT_FORMS.includes(form) ? deadFightBodyListedTicks(form) : ticksOf(deadBodyListedS());
 }
 
 /**
