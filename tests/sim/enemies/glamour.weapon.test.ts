@@ -276,6 +276,89 @@ describe('Fae Glamour, a weapon\'s touch: whose shape', () => {
   });
 });
 
+/**
+ * A door of the weapons' for the bed, as the weapons fill it (src/sim/contract/modules.ts,
+ * WeaponsModule.shapeHits): the test's own answer, and every asking kept.
+ */
+function door(bed: Bed, says: (sh: WeaponShape) => boolean): { asked: { state: unknown; shape: WeaponShape }[] } {
+  const asked: { state: unknown; shape: WeaponShape }[] = [];
+  // The bed's weapons are the contract's one stub, shared by every bed: the door is laid on a copy of this bed's own.
+  bed.ctx.modules.weapons = {
+    ...bed.ctx.modules.weapons,
+    shapeHits: (state, shape) => {
+      asked.push({ state, shape });
+      return says(shape);
+    },
+  };
+  return { asked };
+}
+
+describe('Fae Glamour, a weapon\'s touch: the weapons say which shape hits (the contract\'s shapeHits; the lead\'s ruling of Dec 5, 2026, 4:39 AM MT)', () => {
+  it('a live shape of a carried weapon that the weapons call no box pops nothing (l.597, "a swept rider weapon hitbox")', () => {
+    const { bed, e, h } = whole();
+    wrote(bed, onCopy(e, h));
+    door(bed, () => false);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBeUndefined();
+    expect(h.phase).not.toBe('spent');
+  });
+
+  it('the weapons are asked of the state and of the very shape that stands in the list', () => {
+    const { bed, e, h } = whole();
+    const [one] = wrote(bed, onCopy(e, h));
+    const { asked } = door(bed, () => true);
+    stand(bed, e, 1);
+    expect(asked.length).toBeGreaterThan(0);
+    expect(asked[0]!.state).toBe(bed.state);
+    expect(asked[0]!.shape).toBe(one);
+    expect(h.own['out']).toBe('pop');
+  });
+
+  it('a line of no width that the weapons call a box pops the copy: the rule keeps no guess of its own of a thread', () => {
+    const { bed, e, h } = whole();
+    const line = KINDS.capsule(e, h, FAR);
+    if (line.kind !== 'capsule') throw new Error('the bed laid no capsule');
+    wrote(bed, { ...line, r: 0 });
+    door(bed, () => true);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBe('pop');
+  });
+
+  it('a shot in flight of any weapon of the data that the weapons call a box pops the copy: the rule keeps no list of its own of flights', () => {
+    for (const id of Object.keys(weaponRows)) {
+      const { bed, e, h } = whole();
+      const [one] = wrote(bed, onCopy(e, h), 'live', true);
+      one!.weapon = id;
+      door(bed, () => true);
+      stand(bed, e, 1);
+      expect(h.own['out'], id).toBe('pop');
+    }
+  });
+
+  it('a shape of a mutation line of the mount pops nothing though the weapons call it a box: the plan\'s word is the rider\'s weapon (l.597; l.594, "a rider or weapon touch pops it")', () => {
+    const { bed, e, h } = whole();
+    const [one] = wrote(bed, onCopy(e, h));
+    one!.slot = LINE_SLOT;
+    one!.weapon = `mutation_${Object.keys(bed.state.build.mutation)[0] ?? 'line'}`;
+    door(bed, () => true);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBeUndefined();
+    expect(h.phase).not.toBe('spent');
+  });
+
+  it('with no door filled (the bed\'s own weapons) a live shape pops the copy and one in its tell does not (src/sim/contract/shapes.ts, the PICK of an absent door)', () => {
+    const live = whole();
+    expect(live.bed.ctx.modules.weapons.shapeHits).toBeUndefined();
+    wrote(live.bed, onCopy(live.e, live.h));
+    stand(live.bed, live.e, 1);
+    expect(live.h.own['out']).toBe('pop');
+    const told = whole();
+    wrote(told.bed, onCopy(told.e, told.h), 'tell');
+    stand(told.bed, told.e, 1);
+    expect(told.h.own['out']).toBeUndefined();
+  });
+});
+
 describe('Fae Glamour, a weapon\'s touch: a flight that hits nothing', () => {
   it('each weapon the rule names for its flight is a weapon of the data', () => {
     expect(GLAMOUR_FLIGHT_NO_HIT.length).toBeGreaterThan(0);
