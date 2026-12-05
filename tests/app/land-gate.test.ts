@@ -5,6 +5,11 @@
 // stands over the screen before, with the working words THE LAND DID NOT LOAD / The game could not load this
 // land's pictures. / TRY AGAIN, and Back to the Title by the back input. TRY AGAIN asks the door again, as
 // often as pressed."
+// The second ruling (6:16 PM MT): "1. THE PLATE BECOMES A VIEW OF ITS OWN ... BACK leads where it leads today,
+// to the screen the press came from. ... 4. THE RULE BEHIND THE SECOND SENTENCE, yours to prove: a refusal loses
+// nothing. At every door from which the view can open, by your own list of them, the stored save and a saved
+// run are the same after the refusal as before the press, byte for byte, and after BACK the screen stands as
+// it stood. One test a door. ... 5. FOCUS: when the view opens, TRY AGAIN holds the focus".
 // Here: the core's side. The page asks the door (src/app/world.ts, tests/app/world-ask.test.ts) and answers
 // the core; a core no page asks for (Node, a tool) rides at once, as before.
 // No number of the game is typed here.
@@ -12,15 +17,18 @@ import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { BACK, createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
+import { Focus } from '../../src/app/inputs/intents';
 import { GAME_QUERY, parseGameAsk } from '../../src/app/mode';
 import type { Mode } from '../../src/app/mode';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { Saves } from '../../src/app/save/index';
 import { firstRideStart, stepHz } from '../../src/sim/index';
 import { emptyKept } from '../../src/ui/binders/g2/account';
+import { RIDE_OUT } from '../../src/ui/binders/loadout';
 import { LAND_REFUSED, TRY_AGAIN } from '../../src/ui/land-refused';
+import showcase from '../../config/showcase.json';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
-import { composed, makeCore, SEED, windowOf } from './helpers';
+import { composed, makeCore, SEED, WINDOW_NAMES, windowOf } from './helpers';
 
 const RIDE = 'menu.title.ride';
 /** A core whose page asks the door: the levels asked for are kept, and the test answers. */
@@ -176,6 +184,147 @@ describe('R119: nothing of a ride is written', () => {
     core.landAnswer(true);
     expect(saves.rides()).toBe(emptyKept().rides + 1);
     expect(saves.hasRun()).toBe(true);
+  }, RIDES_LOOP_MS);
+});
+
+/** The reference windows (the table's `note` is a line of words, not a window). */
+const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
+/** The road from the Title to the Loadout of the level the map opens on. */
+const TO_LOADOUT = ['menu.title.main_menu', 'level_select', 'menu.map.enter', 'menu.land.start'];
+/** Pause's own prompts to the end of a run (Leave, End the run, its confirm). */
+const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
+/** What stands on the screen: where the core is, what it shows of the account, and every control with whether it takes a press. */
+const stood = (core: Core): string => JSON.stringify({ screen: core.screen(), view: core.view() ?? null, controls: composed(core).controls.map((c) => [c.id, c.enabled]) });
+
+describe('R119, the second ruling, 4: a refusal loses nothing; one test a door', () => {
+  /** A page on a store: the save opened, and the app's core over it; the page asks the door and the test answers. */
+  async function page(map: Map<string, string>, window = 'wide'): Promise<{ saves: Saves; core: Core; map: Map<string, string>; asked: string[] }> {
+    const saves = createSaves({ door: memoryDoor(map) });
+    await saves.open();
+    return { saves, map, ...gated(createCore({ window: windowOf(window), seed: SEED, saves })) };
+  }
+  /** Every byte the store holds, when all that was asked of it is written. */
+  async function bytes(saves: Saves, map: Map<string, string>): Promise<string> {
+    await saves.retry();
+    return JSON.stringify([...map.entries()]);
+  }
+  /**
+   * The press, the refusal, TRY AGAIN refused, and BACK: at each the store's bytes and the saved run are the
+   * ones before the press, and after BACK the screen stands as it stood.
+   */
+  async function refusedAt(at: { saves: Saves; core: Core; map: Map<string, string>; asked: string[] }, press: string): Promise<void> {
+    const { saves, core, map, asked } = at;
+    const before = { bytes: await bytes(saves, map), run: JSON.stringify(saves.run()), has: saves.hasRun(), rides: saves.rides(), runs: core.store.runsStarted(), stood: stood(core) };
+    const same = async (when: string): Promise<void> => {
+      expect(await bytes(saves, map), `${when}: the store's bytes`).toBe(before.bytes);
+      expect(JSON.stringify(saves.run()), `${when}: the saved run`).toBe(before.run);
+      expect(saves.hasRun(), when).toBe(before.has);
+      expect(saves.rides(), when).toBe(before.rides);
+      expect(core.store.runsStarted(), when).toBe(before.runs);
+    };
+    expect(core.act(press)).toBe('screen');
+    expect(asked).toHaveLength(1);
+    await same('asked');
+    core.landAnswer(false);
+    expect(core.screen().id).toBe(LAND_REFUSED);
+    await same('refused');
+    expect(core.act(TRY_AGAIN)).toBe('screen');
+    core.landAnswer(false);
+    expect(core.screen().id).toBe(LAND_REFUSED);
+    await same('refused again');
+    expect(core.act(BACK)).toBe('screen');
+    expect(core.refused()).toBeNull();
+    await same('after BACK');
+    expect(stood(core)).toBe(before.stood);
+    // And a page opened on the same bytes finds what a page that never pressed finds.
+    const again = await createSaves({ door: memoryDoor(new Map(map)) }).open();
+    const never = await createSaves({ door: memoryDoor(new Map(JSON.parse(before.bytes) as [string, string][])) }).open();
+    expect(JSON.stringify(again)).toBe(JSON.stringify(never));
+  }
+
+  it('the Title\'s RIDE, a profile with nothing saved', async () => {
+    const at = await page(new Map());
+    expect(at.core.screen().id).toBe('title');
+    await refusedAt(at, RIDE);
+    expect(at.saves.hasRun()).toBe(false);
+  }, RIDES_LOOP_MS);
+
+  it('the Loadout\'s RIDE OUT, a profile with a ride saved: the saved ride stays, and the Loadout with its way back', async () => {
+    // A ride begun on a page that asks no door, and left mid-ride: the store holds it.
+    const first = await page(new Map());
+    first.core.onLandAsk = null;
+    first.core.act(RIDE);
+    first.core.step();
+    await first.saves.retry();
+    const at = await page(new Map(first.map));
+    expect(at.saves.run().kind).toBe('ready');
+    for (const id of TO_LOADOUT) expect(at.core.act(id), id).toBe('screen');
+    expect(at.core.screen().id).toBe('loadout');
+    await refusedAt(at, RIDE_OUT);
+    expect(at.saves.run().kind).toBe('ready');
+    // The way back of the Loadout is the one it had: the Land view.
+    expect(at.core.act(BACK)).toBe('screen');
+    expect(at.core.screen().id).toBe('land_view');
+  }, RIDES_LOOP_MS);
+
+  it('the Loadout\'s RIDE OUT after Retry on a ride that ended on this page: its receipt stays, and the Loadout', async () => {
+    const at = await page(new Map());
+    at.core.onLandAsk = null;
+    at.core.act(RIDE);
+    at.core.step();
+    for (const id of END) { at.core.act(id); at.core.step(); }
+    expect(at.core.act('run.result.retry')).toBe('screen');
+    expect(at.core.screen().id).toBe('loadout');
+    const receipts = JSON.stringify(at.saves.account().receipts);
+    at.core.onLandAsk = (level) => { at.asked.push(level); };
+    await refusedAt(at, RIDE_OUT);
+    expect(JSON.stringify(at.saves.account().receipts)).toBe(receipts);
+    expect(at.core.act(BACK)).toBe('screen');
+    expect(at.core.screen().id).toBe('land_view');
+  }, RIDES_LOOP_MS);
+
+  it.each(WINDOWS)('%s: Retry\'s own ride (a window whose family holds no Loadout) is a door no window opens: Retry opens the Loadout and asks for no land', (name) => {
+    const { core, asked } = gated(makeCore(name));
+    core.onLandAsk = null;
+    core.act(RIDE);
+    core.step();
+    for (const id of END) { core.act(id); core.step(); }
+    core.onLandAsk = (level) => { asked.push(level); };
+    expect(core.act('run.result.retry')).toBe('screen');
+    expect(core.screen().id).toBe('loadout');
+    expect(asked).toEqual([]);
+    expect(core.asking()).toBe(false);
+  }, RIDES_LOOP_MS);
+});
+
+describe('R119, the second ruling, 5: when the view opens, TRY AGAIN holds the focus', () => {
+  it.each(WINDOWS)('%s: from the Title, and still after TRY AGAIN is refused; BACK is the other stop', (name) => {
+    const { core } = gated(makeCore(name));
+    const focus = new Focus();
+    expect(focus.on(core.screen(), composed(core).controls)).not.toBeNull();
+    core.act(RIDE);
+    core.landAnswer(false);
+    expect(focus.on(core.screen(), composed(core).controls)).toBe(TRY_AGAIN);
+    core.act(TRY_AGAIN);
+    core.landAnswer(false);
+    expect(focus.on(core.screen(), composed(core).controls)).toBe(TRY_AGAIN);
+    // Two stops and no third: a step from TRY AGAIN is BACK, and a step from BACK is TRY AGAIN.
+    expect(focus.move(core.screen(), composed(core).controls, 1)).toBe(true);
+    expect(focus.on(core.screen(), composed(core).controls)).toBe(BACK);
+    expect(focus.move(core.screen(), composed(core).controls, 1)).toBe(true);
+    expect(focus.on(core.screen(), composed(core).controls)).toBe(TRY_AGAIN);
+  }, RIDES_LOOP_MS);
+
+  it('from the Loadout, with the focus on RIDE OUT before the press', () => {
+    const { core } = gated(makeCore());
+    for (const id of TO_LOADOUT) expect(core.act(id), id).toBe('screen');
+    const focus = new Focus();
+    focus.on(core.screen(), composed(core).controls);
+    for (let n = 0; focus.on(core.screen(), composed(core).controls) !== RIDE_OUT && n < composed(core).controls.length; n += 1) focus.move(core.screen(), composed(core).controls, 1);
+    expect(focus.on(core.screen(), composed(core).controls)).toBe(RIDE_OUT);
+    core.act(RIDE_OUT);
+    core.landAnswer(false);
+    expect(focus.on(core.screen(), composed(core).controls)).toBe(TRY_AGAIN);
   }, RIDES_LOOP_MS);
 });
 
