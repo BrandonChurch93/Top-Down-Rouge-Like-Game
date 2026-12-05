@@ -8,6 +8,7 @@ import type { AnyShape, DamageClass, Enemy, EnemyForm, HazardShape, State } from
 import { landCodeOf } from '../../../scenes/level/lands';
 import { PACK, barPlaces, denseCone, densePlaces, holedPlaces, holedStrip, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
 import type { CapName } from './pack-places';
+import { slabBoard, slabCard } from './slabs';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -54,9 +55,12 @@ export interface Asked {
    * the ring alone with an elite body under its line, whose health mark the line runs through, and plain
    * bodies along the line behind that mark (the still of the line under a health mark: pack-places.ts),
    * or the ring alone with a strip cut out of it (the rules' own shape with a hole), the thin pack on its
-   * outer line and a body on each long side of the strip (addendum 029 rule 7's sheet: pack-places.ts).
+   * outer line and a body on each long side of the strip (addendum 029 rule 7's sheet: pack-places.ts),
+   * or the Dawn Archon's slabs of the Marble Sentence and no body: two boards of four, the gate-aligned
+   * and the diagonal, as the rules lay them (dev/slabs.ts; the mapper's row O1313). Asked `live`, they
+   * stand at the strike's first tick: the first pair live, the second still told (ENEMIES-lords.md l.700).
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs';
   cap?: CapName;
 }
 
@@ -117,6 +121,24 @@ export function packState(asked: Asked, aspect: number): PackState {
       const places = barPlaces(c.x, c.y);
       for (const p of places.behind) hold(placeHound(state, p.x, p.y));
       hold(placeHound(state, places.elite.x, places.elite.y, 'elite'));
+    }
+  } else if (asked.lay === 'slabs') {
+    // A lord's hazards as his frame lays them (src/sim/boss/lords/frame.ts, lay: owner 'boss', the card's
+    // name and class, once, `own.card`; archon.ts: `own.part`), but for the lord himself: none stands here
+    // (ownerId -1), and no strength is written (the page hurts nobody). All four are told to one tick
+    // (archon.ts, tell: every slab is laid to `strikeAt`); at the strike's first tick the first pair is live.
+    if (asked.marks !== 'none') {
+      const card = slabCard();
+      const live = asked.marks === 'live';
+      const liveAt = live ? tick : tick * 2;
+      at.forEach((c, k) => {
+        for (const slab of slabBoard(card, c, k > 0)) {
+          addHazard(state, {
+            ownerId: -1, owner: 'boss', attack: card.name, class: card.cls, phase: live && slab.part === 'first' ? 'live' : 'tell',
+            shape: slab.shape, liveAt, endAt: liveAt + Math.round(card.strikeS * tick), once: true, own: { card: card.code, part: slab.part },
+          });
+        }
+      });
     }
   } else if (asked.lay === 'holed') {
     const c = at[0]!;

@@ -1,3 +1,19 @@
+The sheet `Dusk Knight - Marks 24 Archon slabs as listed and painted dev lay LA8 wide main aad6367d - 1175x1408.png` (66,025 B) and `slab-sheet-measured.json`: made Dec 4, 2026, 10:51 to 10:55 PM MT,
+for the mapper's row O1313 (its mail of 10:33 PM MT), by src/world/marks/dev/pack-still.mjs --lay slabs --lands LA8 --windows wide and src/world/marks/dev/slab-sheet.py, on my tree over main aad6367d (no union with another's branch).
+A DEV LAY, not a ride of the Archon: the slabs are the rules' own boxes by the rules' own tools and the card's words (dev/slabs.ts mirrors archon.ts, marbleSentence; tests/world/marks/slabs.test.ts, 6 tests, holds it against the card), with no lord beside them (ownerId -1). The floor is the scene's own for LA8 on this page.
+MEASURED by the tool on the DRAWN stills (the tell, the strike's first tick and the bare floor proved to differ, each from each):
+  slab sheet: the three stills differ, each from each: tell against live in 492636 px; tell against none in 376824 px; live against none in 491514 px
+  slab sheet: the gate-aligned board: drawn over 435 x 436 px in the tell, 188382 px changed from the bare floor; the strike differs from the tell in 182571 px of that box; STATED by arithmetic: two sides of the card are 360 px (2.25 L a side, 80 px to the L by the page), so the board is drawn 75 px wider: the paint's outset twice, 0.938 L, and as wide the band where two neighbours' paints lie over each other
+  slab sheet: the diagonal board: drawn over 585 x 584 px in the tell, 188442 px changed from the bare floor; the strike differs from the tell in 202677 px of that box
+  slab sheet: the strike's still differs from the bare floor in 491514 of 2073600 px
+(The data's name for that outset is mark_paint_outset_L; the strike's still differs far beyond the marks because the scene shakes its picture at a strike.)
+No number for the picture (rule 6). What a fresh eye would fault, by the kinds of kit/FAULTS.md:
+  one thing reads as another: four adjacent squares read as a pinwheel of four bars about a dark disc, not as a checkerboard: each slab's paint is its square grown by the outset, so two neighbours' paints lie over each other in a band twice the outset wide, and those bands are the darkest of the picture; the squares' true seams are drawn nowhere.
+  one thing reads as another: in the tell the two beats look alike (the rules hand the painter no beat: the slab has no mark of its own, and `own.part` is not listed), so nothing says which pair rises first; the plan's own look (ENEMIES-lords.md l.698: "FX6-5 fills each toward its corners: one bar for the first opposite pair, two slotted bars for the second") is not painted.
+  parts pass through each other: the four rims cross each other and each runs through its neighbours' fill; at the strike the told pair's dark rim lies over the live pair's paint.
+  visible seam or edge: the tell's front is a hard line through each slab, each a quarter turn from the next.
+UNKNOWN: the look on a painted floor of land 8, and beside the Archon's own body.
+
 The sheet `Dusk Knight - Marks 24 aura warm bone LA1.1 main e72159e3 with DV49 7de59484 - 1469x1686.png` (1,733,562 B) and `aura-band-measured.json`: made Dec 4, 2026, 10:47 to 10:49 PM MT,
 by src/world/marks/dev/aura-band.py on a LOCAL union, never pushed and since deleted: my 1d8973e3 (over main aad6367d, one commit of words over the 9:28 PM main e72159e3) with the pipeline builder's DV49 7de59484 (NOT handed in), which holds the pick neutral_aura_inner_rgb = #CABA9C.
 The ride: an own ride of LA1.1, seed 0, wide (ride.mjs; the stored judged ride is refused on DV49's data set), the Captain's Shield-Wall Rally at steps 5745, 6198, 6671; stills by still.mjs --bare and --word aura --t 1, interface off, 1920 x 1080.
