@@ -177,6 +177,7 @@ export type SettingName =
   | "chariot.spill.pouches"
   | "chariot.tilt_open_s"
   | "chariot.unreachable_max_s"
+  | "chest_flashes_most_per_s"
   | "chest_gold"
   | "chest_odds"
   | "chest_overflow_gold"

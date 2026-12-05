@@ -1062,6 +1062,12 @@
     "raw": "0",
     "value": 0
   },
+  "chest_flashes_most_per_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
   "chest_gold": {
     "kind": "list",
     "of": "number",
