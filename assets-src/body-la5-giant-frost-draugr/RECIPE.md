@@ -2,13 +2,13 @@
 
 Kept by giants_painter (Q3B). Written by `make-prompts.py` of this folder through `src/world/bodies/big/dev/prepare.py`; edit those, not this file. Every claim below is MEASURED on the files of this folder and on the plan's lines it cites, unless it says otherwise.
 
-**STATE: IN TAKES. 1 of the 13 planned takes made (look); 1 kept as working pictures, none approved: what Brandon has not seen is not approved. No key is cut and no `part.json` stands, so the game draws the scene's stand-in for this body.** Its takes are allowed since the partner's ruling of Dec 4, 2026, 7:16 AM MT (the manager's BUILD-52; the lead's mail of 7:23 AM MT), by the kit's own gates: each take names its model, the tool's file is kept untouched under `original/` with its sha256, each kept picture is a row of `ASSETS.md`, and a piece with no kept picture after 12 takes stops. The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+**STATE: IN TAKES. 3 of the 13 planned takes made (look, rest); 1 kept as working pictures, none approved: what Brandon has not seen is not approved. No key is cut and no `part.json` stands, so the game draws the scene's stand-in for this body.** Its takes are allowed since the partner's ruling of Dec 4, 2026, 7:16 AM MT (the manager's BUILD-52; the lead's mail of 7:23 AM MT), by the kit's own gates: each take names its model, the tool's file is kept untouched under `original/` with its sha256, each kept picture is a row of `ASSETS.md`, and a piece with no kept picture after 12 takes stops. The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
 ## What is here
 
 - `passed-in/EN18-1-frost-draugr-cut.png` (449x367, 183,861 bytes, sha256 `2072cfec601064e060334cf279d01b1583c3424a951483d15b44bfc19811d8fb`): the regular Frost Draugr (EN18-1, the top left figure) cut off the approved sheet `references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png` (git blob 0969dc466fc56d7bd0e4b8d24a32567c18db4c04) by the sheet's own alpha: the one island of paint above alpha 24 that holds the point (304, 257), its box (17, 93, 466, 460), 58,720 px of paint. No colour is changed.
 - `passed-in/EN18-1-frost-draugr-crop.png` (497x415, 153,637 bytes, sha256 `683c383988d513218560fd8a6d854c529eccd1b7b99b0d0fa0b55ac5c8a06d68`): the same cut laid on white with a margin of 24 px, the first picture passed in on the take of the look.
-- `make-prompts.py`: what is this giant's own (who it is, what each key shows, the card's line each piece stands on). `original/prompts.json`: every prompt whole, by the file its take will make (13 prompts). `prepared.json`: the plan of the takes, the card's lines quoted, the gait and the opening pose.
+- `make-prompts.py`: what is this giant's own (who it is, what each key shows, the card's line each piece stands on). `original/prompts.json`: every prompt whole, by the file its take will make (15 prompts). `prepared.json`: the plan of the takes, the card's lines quoted, the gait and the opening pose.
 - Checked by `tests/world/bodies/big/prepared.test.ts`: every quote stands on the line it is cited from, the cuts are the bytes named here, each sheet's prompt asks for exactly the figures its keys need, each take names its model, and the only pictures of the folder are the two cuts, the takes booked below (each the bytes of its sha256) and what lies under `proof/`.
 
 ## The takes made
@@ -17,7 +17,9 @@ From `takes.json` of this folder (the painter's book) and the files it names, ME
 
 | File | Piece, take | When | Model | Asked, got | Bytes | sha256 | Passed in | Kept | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| `original/t1_look.png` | look, take 1 | Dec 4, 2026, 7:05 PM MT | `gpt_image_2_6_flare` | 1:1, 1145x1374 | 1,652,091 | `176344190575cd96c143bbc9ab5670cc39e9a1fc5ff7beb5d21845bc036f3f96` | `passed-in/EN18-1-frost-draugr-crop.png`; `references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png`; `assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png`; the prompt `t1_look` of `original/prompts.json`, whole below | KEPT, a working picture | KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown tall, standing in the guard the card names, taller than it is wide as asked; the broadsword broad, dark with rust and notched. MEASURED: the tool gave 1145x1374 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge. |
+| `original/t1_look.png` | look, take 1 | Dec 4, 2026, 7:05 PM MT | `gpt_image_2_6_flare` | 1:1, 1145x1374 | 1,652,091 | `176344190575cd96c143bbc9ab5670cc39e9a1fc5ff7beb5d21845bc036f3f96` | `passed-in/EN18-1-frost-draugr-crop.png`; `references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png`; `assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png`; the prompt `t1_look` of `original/prompts.json`, whole below | NOT KEPT | NOT KEPT as the look from Dec 4, 2026, 8:26 PM MT: it holds the blade slanting down and forward across both shins (my words asked it so; my own fault 1 on the sheet of 7:38 PM MT), and the first sheet of his keys copied it, blade across the legs in every pose. By the lead's ruling of 7:43 PM MT the look is taken again before more keys. It stays in original/ as the first look the lead saw. As booked when it was taken: KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown tall, standing in the guard the card names, taller than it is wide as asked; the broadsword broad, dark with rust and notched. MEASURED: the tool gave 1145x1374 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge. |
+| `original/t1_rest.png` | rest, take 1 | Dec 4, 2026, 8:20 PM MT | `gpt_image_2_6_flare` | 16:9, 1774x887 | 1,648,945 | `92af93df98397fefba90e3de661ee2002d1be8cb93d05037e4f5e0ac839448ab` | `passed-in/look-giant-frost-draugr-crop.png`; `references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png`; the prompt `t1_rest` of `original/prompts.json`, whole below | NOT KEPT | NOT KEPT: the first sheet of his keys, and it still tangles blade and legs. In the reference pose (the look of take 1) the blade lies across both shins; in rest one it crosses the front knee and boot; in rest two its point stands in front of the front boot, though every pose after the reference was asked with the blade clear of the legs. A sheet copies its look: by the lead's ruling of 7:43 PM MT the look is taken again before more keys. Passed in with it: the crop of take 1 of the look. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge. |
+| `original/t2_look.png` | look, take 2 | Dec 4, 2026, 8:26 PM MT | `gpt_image_2_6_flare` | 1:1, 1254x1254 | 1,530,735 | `295e04ad23c10d007a5a94cb9a71da7ebc190291bc09200207551a907e4ddf73` | `passed-in/EN18-1-frost-draugr-crop.png`; `references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png`; `assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png`; the prompt `t2_look` of `original/prompts.json`, whole below | KEPT, a working picture | KEPT as the look, a working picture for the lead's eye before any more of his keys: the same frozen corpse warrior, the broadsword held low in the sword hand with the blade down and back BEHIND the body; both legs are seen whole from the hip to the boot and the blade crosses no part of either. SEEN: he leans further forward and stands wider than in take 1, so the figure is nearly as wide as tall (1186 by 1194 px); the skin is more mottled, brown with pale ice, where take 1 was a more even slate blue. MEASURED: the tool gave 1254x1254 where 1:1 was asked; 1 figure stands apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge. |
 
 ## The card
 
@@ -35,7 +37,7 @@ From `takes.json` of this folder (the painter's book) and the files it names, ME
 - The idea, on the Keep's body: `game-plan/ENEMIES-bosses.md` l.618, "leans on its cleaver, snout down, sides heaving, shield dragging".
 - On this body, by its card: `game-plan/boss-cards/LA5-frostpeak-pass.md` l.177, "Opening pose (held, and what breathes): Knees bent heavy with the broadsword tip wedged in the snow, left hand gripping the rusted knee-guard, helm sagging low and cyan eyes flickering dim; chest heaves and frost vapour rises". Keys: opening-1, opening-2.
 
-## The takes, in their order (1 made)
+## The takes, in their order (3 made)
 
 | Take | Piece | Figures | Keys asked | The card |
 |---|---|---|---|---|
@@ -62,7 +64,7 @@ Counts the card gives by a number, and the keys that answer them: hook-tell 3 (l
 - Tool: `generate_image` of the workspace, `background: "transparent"`; `aspect_ratio: "1:1"` on the look, `"16:9"` on the sheets.
 - Model: `model: "gpt_image_2_6_flare"` named in every call (the model of all the takes of the Keep's giant). Never the tool's default choice, never `seedream_5`.
 - The look is passed, in this order: (1) `body-la5-giant-frost-draugr/passed-in/EN18-1-frost-draugr-crop.png`; (2) the approved sheet `references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png`, whole; (3) `assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png`, the approved giant of EN3 cut off its sheet, as the one approved picture of a giant of a regular.
-- The look goes to Brandon before a sheet is asked for (a picture he must see). Each sheet is then passed (1) the kept look cut by its alpha and laid on white, `body-la5-giant-frost-draugr/passed-in/look-giant-frost-draugr-crop.png` (990x1332, sha256 `d3709abfd8fcaeebfd4482b8ede12d47617acfd51580f6d5911e739773ed35a6`, cut of `original/t1_look.png`; paint on the tool's canvas edges, in px: left 0, right 0, top 0, bottom 0); (2) the approved sheet. No rejected direction is passed, and no other working picture.
+- The look goes to Brandon before a sheet is asked for (a picture he must see). Each sheet is then passed (1) the kept look cut by its alpha and laid on white, `body-la5-giant-frost-draugr/passed-in/look-giant-frost-draugr-crop.png` (1235x1243, sha256 `4108ab894edd5166d5eee1c3d8dd90268ef390b6b0724be5a403a54a9f5af07b`, cut of `original/t2_look.png`; paint on the tool's canvas edges, in px: left 0, right 0, top 0, bottom 0); (2) the approved sheet. No rejected direction is passed, and no other working picture.
 
 ## PICKS
 
@@ -85,7 +87,7 @@ Counts the card gives by a number, and the keys that answer them: hook-tell 3 (l
 
 ## NOT DONE
 
-- The 12 sheets not yet taken; the keys; `part.json`; the look's approval by Brandon. Nothing of this body is in a pack.
+- The 11 sheets not yet taken; the keys; `part.json`; the look's approval by Brandon. Nothing of this body is in a pack.
 - The layers the card names as painted apart (above).
 
 ## The prompts, whole
@@ -274,3 +276,15 @@ These three are its death; the snow, the ice splinters and the dust are not pain
 4. Death three, the last of it: the same body lying face down, lower and smaller, cracked through into a few large pieces that still lie together in its shape, the broadsword fallen flat on the ground line beside it.
 
 In every figure: it holds one broadsword, always in the same hand, unless the pose says the sword has left the hand; it has no shield and no second weapon; the nasal helm stays on its head; it has two arms, two legs and no rider. Only the two eyes glow, pale cyan; nothing else on it glows unless the pose says so. No snow, no ice on the ground, no frost mist and no breath are painted. Its skin is dark slate blue and its hides dark brown, both much darker than snow; the ice on it is a thin pale crust and never covers it. Its colours are dark slate blue, dark brown, rust-brown iron and pale ice; there is no magenta and no crimson anywhere on it and no blood. No marks, no signs and no letters on anything.
+
+### `t2_look.png`
+
+The prompt of `t1_look.png` above, whole, and after it this last paragraph (whole in `original/prompts.json`):
+
+Mind this above all, since the last try got it wrong: the last try held the broadsword slanting down and forward across the front of its own legs, so that the blade covered a knee, the shins and a boot. In this figure the blade hangs down and back BEHIND the body, beside and behind the rear leg, and crosses no part of either leg: between the blade and the rear boot there is clear empty background. The figure is still clearly TALLER than it is wide, and the broadsword is as huge, broad, dark and notched as before.
+
+### `t2_rest.png`
+
+The prompt of `t1_rest.png` above, whole, and after it this last paragraph (whole in `original/prompts.json`):
+
+Mind this above all, since the last try got it wrong: the last try copied a reference pose whose blade lay across its own legs, and in both rests the blade crossed a knee, a shin or a boot. Image 1 now holds the broadsword down and back BEHIND the body, free of the legs. In rest one the broadsword hangs exactly as in image 1, low beside the knee of the rear leg, its blade pointing down and back behind the rear boot and not in front; in rest two only its point dips to touch the ground line behind the rear heel. In both rests the blade crosses no part of either leg and both legs are seen whole.

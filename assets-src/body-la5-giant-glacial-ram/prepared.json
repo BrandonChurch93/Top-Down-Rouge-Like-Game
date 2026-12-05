@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "IN TAKES: 15 made, of breaker-recovery, breaker-strike, breaker-tell-a, breaker-tell-b, death, entry, flinch, look, move, opening, ram-recovery, ram-strike, ram-tell, rest; no key is cut and no part.json stands",
  "id": "enemy_la5_giant_glacial_ram",
  "name": "Giant Glacial Ram",
  "land": 5,
@@ -560,6 +560,14 @@
    "background": "transparent"
   }
  ],
+ "again": [
+  {
+   "file": "t2_ramrecovery",
+   "piece": "ram-recovery",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: in the last try the shaking head was turned toward the camera and one horn was drawn uncoiled, a long thick club hanging off a small head. In every pose here the head is seen from the side as in image 1, the same size as in image 1, and both horns keep exactly the tight coil, the size and the bands of image 1. The shake of recovery two is small: the head is tipped a little, nose down and to the near side, and nothing more."
+  }
+ ],
  "made": [
   {
    "file": "t1_look",
@@ -584,6 +592,328 @@
    "sha256": "6aef4cb675be5b279b83ccad3e38f487de1caa11ff42f2a89985ab7f9c40772a",
    "kept": true,
    "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown massive, the double-coiled banded horns with their icicles, the ice spines and the four cuffs on it, in the broad stance of the regular. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge, and the figure stands whole by a hair: its highest ice spine ends 1 px under the top edge and its lowest hoof 1 px over the bottom edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2155,
+   "h": 730,
+   "bytes": 1369414,
+   "sha256": "e5079147edd86a42698b9f167dae62e777e2f936c68a8c717245818c6526d044",
+   "kept": true,
+   "why": "KEPT: three keys of the stiff-legged trot, the legs changing under one heavy body, the head and the horns carried level. The bands and the cuffs are the rust-brown of the look. MEASURED: the tool gave 2155x730 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:29 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2068,
+   "h": 760,
+   "bytes": 1528005,
+   "sha256": "5510b0ec747c0de20a3f9115c7ed275bd2d725b6d433dbe0984594e23c3047f1",
+   "kept": true,
+   "why": "KEPT: the card's three poses: reared with the head high and a forehoof raised; the head lowered; stood square. SEEN: the reference pose and the reared pose share columns of the canvas and stand apart as islands of paint. MEASURED: the tool gave 2068x760 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:29 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2117,
+   "h": 743,
+   "bytes": 1652239,
+   "sha256": "1bf16a254ed9eaf7974dcbac385cb5e71e9070050aaff8a3c9dbcb1d00d83e08",
+   "kept": true,
+   "why": "KEPT: the broad four-hoofed stance twice, the second with the near forehoof set a little forward and the head a little lower. MEASURED: the tool gave 2117x743 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:29 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1625509,
+   "sha256": "31d8cfaadd41db43627864bc0d3a105c0c849ace7199b31b64e88326dc46bcab",
+   "kept": true,
+   "why": "KEPT: the winded pose twice, the head hung low to the ground with the horns' tips near the ground line; the second with the head a little raised and the jaws open. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:29 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2141205,
+   "sha256": "be44f4064139828251a1f7ae1558794f2b42c60869162397c36094b1f538b220",
+   "kept": true,
+   "why": "KEPT: flinch one reared back with the head thrown up and the jaws open; flinch two back down on four hooves. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_ramtell",
+   "piece": "ram-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:31 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_ramtell",
+   "w": 2024,
+   "h": 777,
+   "bytes": 1213990,
+   "sha256": "10166e698ea16096dd9e5ca5e312e6461c32db5cd01b6bd58963e812690acb22",
+   "kept": true,
+   "why": "KEPT: the three poses of the wind-up, the head and the horns going lower in each, the last crouched with the brow near the ground line. SEEN: the first two tell poses are close to one another. MEASURED: the tool gave 2024x777 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_ramstrike",
+   "piece": "ram-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:31 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_ramstrike",
+   "w": 1991,
+   "h": 790,
+   "bytes": 1442378,
+   "sha256": "6eb53fa656fdad376b20998722a3e123b5c75db59294f97b2ce9817241b5b8bd",
+   "kept": true,
+   "why": "KEPT: the travel pose, a stretched gallop with the head down and the horns leading; the hit, reared with the head thrown up. MEASURED: the tool gave 1991x790 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_ramrecovery",
+   "piece": "ram-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:31 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_ramrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1350815,
+   "sha256": "f2e1596ded928c0d20a37272de64bede6c5045155427babc6ca5738205362fb3",
+   "kept": false,
+   "why": "NOT KEPT: in recovery two, the shake, the head is turned toward the camera and drawn small, and one horn is drawn uncoiled, a long thick club hanging off the head: the horn changes its shape. My own words asked the head \"turned and tilted hard to one side\". Recovery one and three read. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_breakertella",
+   "piece": "breaker-tell-a",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:31 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_breakertella",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1642152,
+   "sha256": "3ac5a6f323038ecb4bc5a7d11ce365c6a5f14b78e73cef2a9515164aa10d25b5",
+   "kept": true,
+   "why": "KEPT: the first two poses of Wall Breaker's wind-up: the head lowered with a forehoof pawing; drawn back onto the haunches. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_breakertellb",
+   "piece": "breaker-tell-b",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:31 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_breakertellb",
+   "w": 2046,
+   "h": 768,
+   "bytes": 1464428,
+   "sha256": "11b22cbd7ca4f25d21ef7a2d1501490d2bffc6590226f1fc8b9d9c4b9610dad5",
+   "kept": true,
+   "why": "KEPT: the last two poses of the wind-up, the spine crystals brighter and taller, the body set low and forward on spread forelegs. MEASURED: the tool gave 2046x768 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_breakerstrike",
+   "piece": "breaker-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:31 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_breakerstrike",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2011518,
+   "sha256": "dde54a27cbb6e01e63cc157b8e4a1f1dbaf43aae8104a882576792b1f8c89f6d",
+   "kept": true,
+   "why": "KEPT: the travel pose, the full gallop with the head down; the impact, the brow driven down and the hind legs kicked up off the ground. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_breakerrecovery",
+   "piece": "breaker-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:31 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_breakerrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1307449,
+   "sha256": "510510f8f4c453d80f33e0987a719c304c803c9531832b8dc6b38832ad3ce12f",
+   "kept": true,
+   "why": "KEPT: three poses of the recovery: the head hung dazed, the brow on the ground line, the head lifted again. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:31 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1173768,
+   "sha256": "00717be14dfc5c5396933418597096358df7b6a9cf75f17945727b71d66054d8",
+   "kept": true,
+   "why": "KEPT: the stagger with the knees giving; fallen on its side with the legs out; the low remains, flatter and smaller. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_ramrecovery",
+   "piece": "ram-recovery",
+   "take": 2,
+   "at": "Dec 4, 2026, 8:35 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t2_ramrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1504882,
+   "sha256": "354b46b710d7a2d2c1b822fece0ff8ff57fa7f527c16c25305c5379ea93bfac1",
+   "kept": true,
+   "why": "KEPT: recovery one braced with the head snapped upright and high; recovery two, the shake, the head tipped nose-down in side view with both horns in their tight coil, the near horn rolled higher; recovery three the rest stance. Bands and cuffs the rust-brown of the look. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
   }
  ],
  "keys": [

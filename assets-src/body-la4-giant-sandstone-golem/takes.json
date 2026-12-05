@@ -133,5 +133,14 @@
   "model": "gpt_image_2_6_flare",
   "kept": true,
   "why": "KEPT: the background clear; low behind the shield pushed ahead; the stamp with the near foot raised high; the bare fist clenched before the chest at full height. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_flinch",
+  "piece": "flinch",
+  "take": 2,
+  "at": "Dec 4, 2026, 8:26 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT IN USE, the lead's word awaited: the ONE new take the lead ruled on Dec 4, 2026, 8:22 PM MT (head, shield and cut blocks as large as the look, no rubble on the chest). It is built of large cut blocks and carries no rubble. MEASURED on my 50 px grid against the kept look before any cut, at the same height (604 and 605 px against 629): the head across about 110 px against 122 (0.90), the shield's long side about 340 against 376 (0.90), the planted foot about 212 against 238 (0.89): it FAILS the twentieth by about a tenth. By the ruling the lead is mailed before a second take; flinch-1 and flinch-2 stay cut from take 1 until the lead's word. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
  }
 ]

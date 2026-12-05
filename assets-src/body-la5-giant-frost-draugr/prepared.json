@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "IN TAKES: 3 made, of look, rest; no key is cut and no part.json stands",
  "id": "enemy_la5_giant_frost_draugr",
  "name": "Giant Frost Draugr",
  "land": 5,
@@ -51,18 +51,18 @@
  "drawn": false,
  "look": {
   "file": "passed-in/look-giant-frost-draugr-crop.png",
-  "of": "original/t1_look.png",
-  "ofSha256": "176344190575cd96c143bbc9ab5670cc39e9a1fc5ff7beb5d21845bc036f3f96",
+  "of": "original/t2_look.png",
+  "ofSha256": "295e04ad23c10d007a5a94cb9a71da7ebc190291bc09200207551a907e4ddf73",
   "box": [
-   153,
-   12,
-   1095,
-   1296
+   44,
+   14,
+   1231,
+   1209
   ],
-  "w": 990,
-  "h": 1332,
-  "bytes": 1335711,
-  "sha256": "d3709abfd8fcaeebfd4482b8ede12d47617acfd51580f6d5911e739773ed35a6",
+  "w": 1235,
+  "h": 1243,
+  "bytes": 1240604,
+  "sha256": "4108ab894edd5166d5eee1c3d8dd90268ef390b6b0724be5a403a54a9f5af07b",
   "margin": 24,
   "paintOnEdge": {
    "left": 0,
@@ -530,6 +530,21 @@
    "background": "transparent"
   }
  ],
+ "again": [
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the last try held the broadsword slanting down and forward across the front of its own legs, so that the blade covered a knee, the shins and a boot. In this figure the blade hangs down and back BEHIND the body, beside and behind the rear leg, and crosses no part of either leg: between the blade and the rear boot there is clear empty background. The figure is still clearly TALLER than it is wide, and the broadsword is as huge, broad, dark and notched as before.",
+   "reworded": "the lead's ruling of Dec 4, 2026, 7:43 PM MT: his sheets are asked with the blade clear of the legs; IF the first sheet of his keys still tangles blade and legs, the look is taken again before more keys. The first sheet (t1_rest, 8:20 PM MT) still tangled them; a sheet copies its look, so the look is asked with the blade where every sheet wants it"
+  },
+  {
+   "file": "t2_rest",
+   "piece": "rest",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the last try copied a reference pose whose blade lay across its own legs, and in both rests the blade crossed a knee, a shin or a boot. Image 1 now holds the broadsword down and back BEHIND the body, free of the legs. In rest one the broadsword hangs exactly as in image 1, low beside the knee of the rear leg, its blade pointing down and back behind the rear boot and not in front; in rest two only its point dips to touch the ground line behind the rear heel. In both rests the blade crosses no part of either leg and both legs are seen whole."
+  }
+ ],
  "made": [
   {
    "file": "t1_look",
@@ -552,8 +567,55 @@
    "h": 1374,
    "bytes": 1652091,
    "sha256": "176344190575cd96c143bbc9ab5670cc39e9a1fc5ff7beb5d21845bc036f3f96",
+   "kept": false,
+   "why": "NOT KEPT as the look from Dec 4, 2026, 8:26 PM MT: it holds the blade slanting down and forward across both shins (my words asked it so; my own fault 1 on the sheet of 7:38 PM MT), and the first sheet of his keys copied it, blade across the legs in every pose. By the lead's ruling of 7:43 PM MT the look is taken again before more keys. It stays in original/ as the first look the lead saw. As booked when it was taken: KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown tall, standing in the guard the card names, taller than it is wide as asked; the broadsword broad, dark with rust and notched. MEASURED: the tool gave 1145x1374 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1648945,
+   "sha256": "92af93df98397fefba90e3de661ee2002d1be8cb93d05037e4f5e0ac839448ab",
+   "kept": false,
+   "why": "NOT KEPT: the first sheet of his keys, and it still tangles blade and legs. In the reference pose (the look of take 1) the blade lies across both shins; in rest one it crosses the front knee and boot; in rest two its point stands in front of the front boot, though every pose after the reference was asked with the blade clear of the legs. A sheet copies its look: by the lead's ruling of 7:43 PM MT the look is taken again before more keys. Passed in with it: the crop of take 1 of the look. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "at": "Dec 4, 2026, 8:26 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN18-1-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t2_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 1530735,
+   "sha256": "295e04ad23c10d007a5a94cb9a71da7ebc190291bc09200207551a907e4ddf73",
    "kept": true,
-   "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown tall, standing in the guard the card names, taller than it is wide as asked; the broadsword broad, dark with rust and notched. MEASURED: the tool gave 1145x1374 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
+   "why": "KEPT as the look, a working picture for the lead's eye before any more of his keys: the same frozen corpse warrior, the broadsword held low in the sword hand with the blade down and back BEHIND the body; both legs are seen whole from the hip to the boot and the blade crosses no part of either. SEEN: he leans further forward and stands wider than in take 1, so the figure is nearly as wide as tall (1186 by 1194 px); the skin is more mottled, brown with pale ice, where take 1 was a more even slate blue. MEASURED: the tool gave 1254x1254 where 1:1 was asked; 1 figure stands apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
   }
  ],
  "keys": [

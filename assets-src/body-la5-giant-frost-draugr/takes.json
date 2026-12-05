@@ -5,7 +5,25 @@
   "take": 1,
   "at": "Dec 4, 2026, 7:05 PM MT",
   "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT as the look from Dec 4, 2026, 8:26 PM MT: it holds the blade slanting down and forward across both shins (my words asked it so; my own fault 1 on the sheet of 7:38 PM MT), and the first sheet of his keys copied it, blade across the legs in every pose. By the lead's ruling of 7:43 PM MT the look is taken again before more keys. It stays in original/ as the first look the lead saw. As booked when it was taken: KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown tall, standing in the guard the card names, taller than it is wide as asked; the broadsword broad, dark with rust and notched. MEASURED: the tool gave 1145x1374 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT: the first sheet of his keys, and it still tangles blade and legs. In the reference pose (the look of take 1) the blade lies across both shins; in rest one it crosses the front knee and boot; in rest two its point stands in front of the front boot, though every pose after the reference was asked with the blade clear of the legs. A sheet copies its look: by the lead's ruling of 7:43 PM MT the look is taken again before more keys. Passed in with it: the crop of take 1 of the look. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_look",
+  "piece": "look",
+  "take": 2,
+  "at": "Dec 4, 2026, 8:26 PM MT",
+  "model": "gpt_image_2_6_flare",
   "kept": true,
-  "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown tall, standing in the guard the card names, taller than it is wide as asked; the broadsword broad, dark with rust and notched. MEASURED: the tool gave 1145x1374 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
+  "why": "KEPT as the look, a working picture for the lead's eye before any more of his keys: the same frozen corpse warrior, the broadsword held low in the sword hand with the blade down and back BEHIND the body; both legs are seen whole from the hip to the boot and the blade crosses no part of either. SEEN: he leans further forward and stands wider than in take 1, so the figure is nearly as wide as tall (1186 by 1194 px); the skin is more mottled, brown with pale ice, where take 1 was a more even slate blue. MEASURED: the tool gave 1254x1254 where 1:1 was asked; 1 figure stands apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
  }
 ]

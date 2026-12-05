@@ -35,6 +35,32 @@ BODY = {
     'counts': [(180, 'Tell poses (3)', 'hook-tell'), (180, 'Strike pose (1)', 'hook-strike'), (180, 'Recovery poses (3, 0.50 s)', 'hook-recovery'),
                (181, 'Tell poses (3)', 'cry-tell'), (181, 'Strike pose (1)', 'cry-strike'), (181, 'Recovery poses (3, 0.6 s)', 'cry-recovery')],
     'maxFigures': 4,
+    # Take 1 of the look held the blade slanting down and forward across its own legs (my words asked it so), and the
+    # first sheet of his keys (t1_rest) still tangled blade and legs though every pose was asked clear of them: a sheet
+    # copies its look. So the look is taken again with the blade down and back behind the rear heel, free of the legs.
+    'lookAsked': {1: {
+        'look': ("It is the same frozen corpse warrior grown huge and towering: gaunt and long-armed but broad in the shoulders, "
+                 "with frozen skin of a deep, dark slate blue, a skull-like face with bared teeth and two glowing pale-cyan eyes "
+                 "under a dented, rusted iron nasal helm crusted with ice, ragged dark brown winter hides and iron-studded "
+                 "leather straps over the chest and the hips, a rusted iron knee-guard on each knee, and heavy fur-topped boots. "
+                 "New on the giant: a thin crust of pale ice along the tops of the shoulders and over the knuckles, and its iron "
+                 "broadsword is huge, long and broad, dark with rust, notched along its edge and crusted with ice near the hilt. "
+                 "Unlike image 1 it stands tall, in a guard stance with the shoulders rolled a little forward and the knees only "
+                 "a little bent, so that the figure is clearly taller than it is wide. It grips the broadsword low in its sword "
+                 "hand, close to the body, the blade slanting down and forward past the knee with its point just above the "
+                 "ground in front of the leading boot, not stretched out behind it; the bare clawed free hand is raised forward "
+                 "at chest height, the fingers spread."),
+    }},
+    'lookReworded': {2: "the lead's ruling of Dec 4, 2026, 7:43 PM MT: his sheets are asked with the blade clear of the legs; IF "
+                        "the first sheet of his keys still tangles blade and legs, the look is taken again before more keys. "
+                        "The first sheet (t1_rest, 8:20 PM MT) still tangled them; a sheet copies its look, so the look is "
+                        "asked with the blade where every sheet wants it"},
+    'lookAgain': {2: "Mind this above all, since the last try got it wrong: the last try held the broadsword slanting down and "
+                     "forward across the front of its own legs, so that the blade covered a knee, the shins and a boot. In "
+                     "this figure the blade hangs down and back BEHIND the body, beside and behind the rear leg, and crosses "
+                     "no part of either leg: between the blade and the rear boot there is clear empty background. The figure "
+                     "is still clearly TALLER than it is wide, and the broadsword is as huge, broad, dark and notched as "
+                     "before."},
     'words': {
         'who': ("a towering frostbitten corpse warrior, gaunt and long-armed but broad in the shoulders, with frozen skin of a "
                 "deep, dark slate blue, a skull-like face with two glowing pale-cyan eyes under a dented, rusted iron nasal helm "
@@ -51,9 +77,11 @@ BODY = {
                  "broadsword is huge, long and broad, dark with rust, notched along its edge and crusted with ice near the hilt. "
                  "Unlike image 1 it stands tall, in a guard stance with the shoulders rolled a little forward and the knees only "
                  "a little bent, so that the figure is clearly taller than it is wide. It grips the broadsword low in its sword "
-                 "hand, close to the body, the blade slanting down and forward past the knee with its point just above the "
-                 "ground in front of the leading boot, not stretched out behind it; the bare clawed free hand is raised forward "
-                 "at chest height, the fingers spread."),
+                 "hand, the hand hanging beside the hip of the rear leg; the blade points steeply down and a little BACK, "
+                 "behind the body, with its point just above the ground a short way behind the heel of the rear boot. The "
+                 "whole blade stands free against the empty background behind the figure: it does not pass in front of or "
+                 "behind either leg, it touches no knee, no shin and no boot, and both legs are seen whole from the hip to "
+                 "the boot. The bare clawed free hand is raised forward at chest height, the fingers spread."),
         'gear': ("In every figure: it holds one broadsword, always in the same hand, unless the pose says the sword has left the "
                  "hand; it has no shield and no second weapon; the nasal helm stays on its head; it has two arms, two legs and "
                  "no rider. Only the two eyes glow, pale cyan; nothing else on it glows unless the pose says so. No snow, no ice "
@@ -96,6 +124,12 @@ BODY = {
                        "with its point just above the ground line in front, the clawed free hand raised at chest height."),
             ('rest-2', "Rest two, the chest heaves: the same stance with the chest swelled and the shoulders risen a "
                        "little, the head a little back, and the point of the broadsword dipped onto the ground line.")),
+          again={2: "Mind this above all, since the last try got it wrong: the last try copied a reference pose whose blade "
+                    "lay across its own legs, and in both rests the blade crossed a knee, a shin or a boot. Image 1 now "
+                    "holds the broadsword down and back BEHIND the body, free of the legs. In rest one the broadsword hangs "
+                    "exactly as in image 1, low beside the knee of the rear leg, its blade pointing down and back behind "
+                    "the rear boot and not in front; in rest two only its point dips to touch the ground line behind the "
+                    "rear heel. In both rests the blade crosses no part of either leg and both legs are seen whole."},
           pick='two keys, the card\'s two poses; the frost breath and the sway of the hide strips between them are small motion by code and the effects.'),
         P('opening', 'the opening pose, winded', [(177, OPENING)],
           B("These two are the same winded, spent pose, breathing in and breathing out; it is open and does not guard "

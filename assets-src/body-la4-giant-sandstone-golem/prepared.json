@@ -1,5 +1,5 @@
 {
- "state": "BUILT: 15 takes made, 33 keys cut of 33 by src/world/bodies/big/dev/build.py; part.json stands",
+ "state": "BUILT: 16 takes made, 33 keys cut of 33 by src/world/bodies/big/dev/build.py; part.json stands",
  "id": "enemy_la4_giant_sandstone_golem",
  "name": "Giant Sandstone Golem",
  "land": 4,
@@ -629,6 +629,12 @@
    "piece": "entry",
    "take": 2,
    "adds": "Mind this above all, since the last try got it wrong: the last try laid a pale haze over the whole picture and a soft shadow round every figure. The background is fully transparent and empty: nothing at all is painted outside the four figures, no haze, no mist, no soft shadow, no ground."
+  },
+  {
+   "file": "t2_flinch",
+   "piece": "flinch",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: in the last try the rocked-back figure was drawn leaner than image 1 and built of small rounded rubble, with a smaller head, a smaller shield and smaller feet. In every pose of this sheet it is the same massive body as image 1, built of the same few LARGE square-cut sandstone blocks: its head is as broad as in image 1, its domed shield as long and as broad as in image 1, its feet as broad as in image 1, and its limbs as thick and as short as in image 1. There is no rubble and there are no small round stones anywhere on it; its chest is of large cut blocks behind the indigo cloth. Only the pose changes, never the build."
   }
  ],
  "built": {
@@ -1051,6 +1057,29 @@
    "sha256": "0ea6ba55688e9810069277451c280cc2048273505f56182f4cdadc7560976a6d",
    "kept": true,
    "why": "KEPT: the background clear; low behind the shield pushed ahead; the stamp with the near foot raised high; the bare fist clenched before the chest at full height. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_flinch",
+   "piece": "flinch",
+   "take": 2,
+   "at": "Dec 4, 2026, 8:26 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sandstone-golem-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t2_flinch",
+   "w": 2172,
+   "h": 724,
+   "bytes": 2332267,
+   "sha256": "18a52418b5bef3fb4b5b29cacfecb8cce500e7ff22c7ea13c1368050bcc60d7b",
+   "kept": false,
+   "why": "NOT IN USE, the lead's word awaited: the ONE new take the lead ruled on Dec 4, 2026, 8:22 PM MT (head, shield and cut blocks as large as the look, no rubble on the chest). It is built of large cut blocks and carries no rubble. MEASURED on my 50 px grid against the kept look before any cut, at the same height (604 and 605 px against 629): the head across about 110 px against 122 (0.90), the shield's long side about 340 against 376 (0.90), the planted foot about 212 against 238 (0.89): it FAILS the twentieth by about a tenth. By the ruling the lead is mailed before a second take; flinch-1 and flinch-2 stay cut from take 1 until the lead's word. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
   }
  ],
  "keys": [
