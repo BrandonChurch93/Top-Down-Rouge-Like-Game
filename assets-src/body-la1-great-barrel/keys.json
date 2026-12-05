@@ -1,0 +1,22 @@
+{
+ "note": "Which key stands where on the sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the stronger Powder-Badger of EN9 (EN9-3); it sets the sheet's scale and is not a key. fuse-3, fuse-2 and fuse-1 are the great barrel set on the ground with three, two and one of its fuses burning (game-plan/ENEMIES-bosses.md, card Bo4). Every key is whole: the fuses and their flames are baked in.",
+ "reference": {
+  "key": "EN9-3 stronger Powder-Badger",
+  "heightPx": 580,
+  "how": "PICK: the approved sheets EN4 and EN9 are one size and draw the Badger at one scale, so EN9-3 keeps the factor the Powder-Badger's part keeps for EN4-3 (assets-src/body-la1-powder-badger/keys.json, reference.heightPx 512 for a paint 675 px tall): its paint, 764 px tall, stands 580 px tall."
+ },
+ "canvas": {
+  "width": 600,
+  "height": 700,
+  "footX": 300,
+  "footY": 640
+ },
+ "sheets": {
+  "t1_barrel.png": [
+   "cal",
+   "fuse-3",
+   "fuse-2",
+   "fuse-1"
+  ]
+ }
+}

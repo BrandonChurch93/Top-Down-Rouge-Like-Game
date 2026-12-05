@@ -1,0 +1,44 @@
+{
+ "made_by": [
+  "cut-keys.py",
+  "derive.py"
+ ],
+ "files": {
+  "assets-src/body-la1-great-barrel/keys/fuse-1.png": {
+   "original": "assets-src/body-la1-great-barrel/original/t1_barrel.png",
+   "sha256": "242351212301d062791e93f5e74678755690a5ba3c46219a1c0e5cd40a4c7834"
+  },
+  "assets-src/body-la1-great-barrel/edge/fuse-1.png": {
+   "original": "assets-src/body-la1-great-barrel/original/t1_barrel.png",
+   "sha256": "242351212301d062791e93f5e74678755690a5ba3c46219a1c0e5cd40a4c7834"
+  },
+  "assets-src/body-la1-great-barrel/flash/fuse-1.png": {
+   "original": "assets-src/body-la1-great-barrel/original/t1_barrel.png",
+   "sha256": "242351212301d062791e93f5e74678755690a5ba3c46219a1c0e5cd40a4c7834"
+  },
+  "assets-src/body-la1-great-barrel/keys/fuse-2.png": {
+   "original": "assets-src/body-la1-great-barrel/original/t1_barrel.png",
+   "sha256": "242351212301d062791e93f5e74678755690a5ba3c46219a1c0e5cd40a4c7834"
+  },
+  "assets-src/body-la1-great-barrel/edge/fuse-2.png": {
+   "original": "assets-src/body-la1-great-barrel/original/t1_barrel.png",
+   "sha256": "242351212301d062791e93f5e74678755690a5ba3c46219a1c0e5cd40a4c7834"
+  },
+  "assets-src/body-la1-great-barrel/flash/fuse-2.png": {
+   "original": "assets-src/body-la1-great-barrel/original/t1_barrel.png",
+   "sha256": "242351212301d062791e93f5e74678755690a5ba3c46219a1c0e5cd40a4c7834"
+  },
+  "assets-src/body-la1-great-barrel/keys/fuse-3.png": {
+   "original": "assets-src/body-la1-great-barrel/original/t1_barrel.png",
+   "sha256": "242351212301d062791e93f5e74678755690a5ba3c46219a1c0e5cd40a4c7834"
+  },
+  "assets-src/body-la1-great-barrel/edge/fuse-3.png": {
+   "original": "assets-src/body-la1-great-barrel/original/t1_barrel.png",
+   "sha256": "242351212301d062791e93f5e74678755690a5ba3c46219a1c0e5cd40a4c7834"
+  },
+  "assets-src/body-la1-great-barrel/flash/fuse-3.png": {
+   "original": "assets-src/body-la1-great-barrel/original/t1_barrel.png",
+   "sha256": "242351212301d062791e93f5e74678755690a5ba3c46219a1c0e5cd40a4c7834"
+  }
+ }
+}
