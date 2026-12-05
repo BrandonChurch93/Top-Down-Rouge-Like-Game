@@ -176,7 +176,13 @@ export const HEAVY_CLASS = 'Heavy';
  * A clip table as a painter plays it: a regular's, an elite's or a heavy body's. The Heavy column writes a
  * pose rate for two gaits only, so a rate may be absent; `clipsOf` (clip.ts) refuses a body whose gait has none.
  */
-export interface ClipTable extends Omit<RegularClips, 'movePoseRate'> { movePoseRate: Partial<Record<Gait, number>> }
+export interface ClipTable extends Omit<RegularClips, 'movePoseRate'> {
+  movePoseRate: Partial<Record<Gait, number>>;
+  /** The idle is played on the move's keys at the idle's rate (the Flier: `Reuse the 6 wingbeats at 8 frames/s`). Absent: the idle has its own keys. */
+  idleReusesMove?: boolean;
+  /** The strike's first key is held for the card's own time, the rest parted evenly after it (the Flier: `with Dive S1 held until landing`). Absent: an even strike. */
+  firstStrikeKeyHeld?: boolean;
+}
 
 /**
  * The clip table of a heavy regular (game-plan/ENEMIES-behaviours.md l.622 to l.629, the column `Heavy (1.4x
@@ -207,6 +213,42 @@ export function heavyClipTable(): ClipTable {
     hitKeys: hitKeys!, hitS: hitS!, deathKeys: deathKeys!, deathS: deathS!,
   };
   return heavyClips;
+}
+
+/** The clip table's column of a body that flies, and the behaviour's own name in the rosters (ENEMIES-behaviours.md l.434, l.622). */
+export const FLIER_CLASS = 'Flier';
+
+/**
+ * The clip table of a Flier (game-plan/ENEMIES-behaviours.md l.622 to l.629, the column `Flier`), read from the
+ * table whole: `6 frames, 12 frames/s` of the wingbeats, `Reuse the 6 wingbeats at 8 frames/s` of the idle, `3
+ * over arrival_grace_s`, `3 / 3 / 3, with Dive S1 held until landing` of wind-up, strike and recovery, `2 over
+ * 0.12 s` of the hit and `3 over 0.36 s` of the death.
+ * PICK (l.623: the cell writes one rate and names no gait, where the Regular's, the Heavy's and the Elite's name
+ * theirs): the wings beat at that one rate at every gait.
+ * The column for an elite Flier (l.620, `an elite Flier uses the elite frame counts and the flier poses`) is not
+ * read here: no elite Flier is painted yet.
+ */
+let flierClips: ClipTable | null = null;
+export function flierClipTable(): ClipTable {
+  if (flierClips) return flierClips;
+  const t = table('ENEMIES-behaviours', ['Clip', 'Regular', 'Elite', 'Flier']);
+  const of = (row: string) => cell(t, row, FLIER_CLASS);
+  const [moveKeys, rate] = numbers(of('Move'), /^(\d+) frames, (\d+) frames\/s\./, 'the wingbeats of a Flier and their rate');
+  const [idleKeys, idlePoseRate] = numbers(of('Idle'), /^Reuse the (\d+) wingbeats at (\d+) frames\/s/, 'the wingbeats a Flier idles on and their rate');
+  if (idleKeys !== moveKeys) throw new Error(`The plan's clip table has a Flier idle on ${idleKeys} wingbeats and fly on ${moveKeys}`);
+  const [arrivalKeys] = numbers(of('Arrival'), /^(\d+) over `arrival_grace_s`/, 'the count of arrival keys of a Flier');
+  const [tellKeys, strikeKeys, recoveryKeys] = numbers(of('Wind-up'), /^(\d+) \/ (\d+) \/ (\d+), with Dive S1 held until landing/, 'the keys of wind-up, strike and recovery of a Flier');
+  const [hitKeys, hitS] = numbers(of('Hit'), /^(\d+) over ([\d.]+) s/, 'the hit keys of a Flier and their time');
+  const [deathKeys, deathS] = numbers(of('Death'), /^(\d+) over ([\d.]+) s/, 'the death keys of a Flier and their time');
+  flierClips = {
+    moveKeys: moveKeys!,
+    movePoseRate: { Slow: rate!, Walk: rate!, Run: rate!, Sprint: rate! },
+    idleKeys: idleKeys!, idlePoseRate: idlePoseRate!, idleReusesMove: true,
+    arrivalKeys: arrivalKeys!, arrivalS: settingNumber('arrival_grace_s'),
+    tellKeys: tellKeys!, strikeKeys: strikeKeys!, recoveryKeys: recoveryKeys!, firstStrikeKeyHeld: true,
+    hitKeys: hitKeys!, hitS: hitS!, deathKeys: deathKeys!, deathS: deathS!,
+  };
+  return flierClips;
 }
 
 /** What code drives on a regular (ENEMIES-animation.md, section 3, the row Regular; sections 4 and 5; BALANCE-feel.md). */
@@ -393,6 +435,8 @@ export interface BodyOfPlan {
   size: string;
   /** Its Size is the Heavy row's size tier: it plays the Heavy column of the clip table. */
   heavy: boolean;
+  /** Its behaviour is the Flier: it plays the Flier column of the clip table. */
+  flier: boolean;
   /**
    * Its row of the size table (BALANCE-feel.md l.233 to l.242) as a regular: `a regular's row is chosen by its
    * roster Size, not by its health class: a Size: 1.4x regular uses the Heavy row whatever its health class;
@@ -428,7 +472,7 @@ export function bodyOfPlan(id: string, elite = false): BodyOfPlan {
     const all = attackCardsOf(BEHAVIOURS).map((c) => c.card);
     const own = all.filter((h) => h.endsWith(`, ${role}`) && !h.endsWith(`, elite ${role}`));
     const cards = elite ? [...all.filter((h) => h.endsWith(`, elite ${role}`)), ...own] : own;
-    return { id, name: body.name, role, className, gait, cards, size, heavy, drawnClass: heavy ? HEAVY_CLASS : className };
+    return { id, name: body.name, role, className, gait, cards, size, heavy, flier: role === FLIER_CLASS, drawnClass: heavy ? HEAVY_CLASS : className };
   }
   throw new Error(`The data holds no roster body with a role, a class and a gait for the id "${id}"`);
 }

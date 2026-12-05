@@ -13,6 +13,7 @@
 import type { BodyOfPlan, CardTicks, ClipTable, CodeMotion } from './plan';
 import { cardTicks, codeMotionOfRegular, regularClipTable, stepHz } from './plan';
 import { ticksOf } from '../../sim/contract/ticks';
+import { enemyCardNumber } from '../../data/index';
 
 export type ClipName = 'move' | 'idle' | 'arrival' | 'windup' | 'strike' | 'recovery' | 'hit' | 'death';
 
@@ -44,6 +45,8 @@ export interface BodyClips {
   readonly layered: boolean;
   /** A body of the Heavy column, whose moves "use planted weight" (ENEMIES-behaviours.md l.622): its walk takes no bob by code. */
   readonly planted: boolean;
+  /** A Flier (ENEMIES-behaviours.md l.434): its poses say how high over its ground point it is drawn (`Pose.lift`). */
+  readonly aloft: boolean;
 }
 
 /** The keys a painter has for a body: how many pictures stand for each clip. */
@@ -77,6 +80,23 @@ export function tellKeys(tellS: number, tellTicks: number, cardKeys: number, m: 
   return { name: 'windup', starts, ticks: tellTicks, loop: false };
 }
 
+/** The card's field and name of the time its strike's first key is held (the data's measures of a card, src/data/enemy-card-measures.json). */
+const HELD_FIRST = { field: 'Frames to draw', name: 'for_s' } as const;
+
+/**
+ * A strike whose first key is held for the card's own time and whose other keys part what is left evenly
+ * (game-plan/ENEMIES-behaviours.md l.445, the Dive: `Hold S1 for 0.18 s, then divide remaining 0.10 s across S2
+ * onward`). The hold is read by its name from the card's measures and counted in whole ticks as the rules count
+ * a time (ticksOf): the second key stands on the tick the feet touch. A card that names no such hold, or one as
+ * long as its strike, throws: no hold is made up.
+ */
+function heldFirst(card: string, keys: number, ticks: number): Clip {
+  const hold = ticksOf(enemyCardNumber(card, HELD_FIRST.field, HELD_FIRST.name));
+  if (!(hold > 0 && hold < ticks) || keys < 2) throw new Error(`The card ${card} gives no hold of its strike's first key inside the strike (${hold} of ${ticks} ticks, ${keys} keys)`);
+  const each = (ticks - hold) / (keys - 1);
+  return { name: 'strike', starts: [0, ...Array.from({ length: keys - 1 }, (_, k) => hold + each * k)], ticks, loop: false };
+}
+
 /** The clips of a regular body, timed by the plan's clip table and by the cards of its role. */
 export function clipsOf(body: BodyOfPlan, table: ClipTable = regularClipTable(), m: CodeMotion = codeMotionOfRegular(), rimGoesDark = false, layered = false): BodyClips {
   const hz = stepHz();
@@ -88,7 +108,7 @@ export function clipsOf(body: BodyOfPlan, table: ClipTable = regularClipTable(),
     attacks.set(card, {
       card, times,
       windup: tellKeys(times.tellS, times.tell, table.tellKeys, m),
-      strike: even('strike', table.strikeKeys, times.strike),
+      strike: table.firstStrikeKeyHeld === true ? heldFirst(card, table.strikeKeys, times.strike) : even('strike', table.strikeKeys, times.strike),
       recovery: even('recovery', table.recoveryKeys, times.recovery),
     });
   }
@@ -96,7 +116,8 @@ export function clipsOf(body: BodyOfPlan, table: ClipTable = regularClipTable(),
     id: body.id,
     // a pose a second by the body's gait; not rounded to whole ticks, so the rate is the plan's at any step rate
     move: even('move', table.moveKeys, (table.moveKeys * hz) / poseRate, true),
-    idle: even('idle', table.idleKeys, (table.idleKeys * hz) / table.idlePoseRate, true),
+    // a Flier idles on its wingbeats: the clip names the move's keys, at the idle's rate (ENEMIES-behaviours.md l.624)
+    idle: even(table.idleReusesMove === true ? 'move' : 'idle', table.idleKeys, (table.idleKeys * hz) / table.idlePoseRate, true),
     arrival: even('arrival', table.arrivalKeys, ticksOf(table.arrivalS)),
     hit: even('hit', table.hitKeys, ticksOf(table.hitS)),
     death: even('death', table.deathKeys, ticksOf(table.deathS)),
@@ -105,6 +126,7 @@ export function clipsOf(body: BodyOfPlan, table: ClipTable = regularClipTable(),
     rimGoesDark,
     layered,
     planted: body.heavy,
+    aloft: body.flier,
   };
 }
 
@@ -164,6 +186,11 @@ export interface Pose {
    */
   readonly toward?: string;
   readonly travel?: number;
+  /**
+   * Of a Flier: how high over its ground point (where its shadow lies) the body is drawn, as a share of its
+   * drawn length: 1 in flight, 0 with its feet on the ground. Absent: a body of the ground.
+   */
+  readonly lift?: number;
 }
 
 // ---- easings of the plan (ENEMIES-animation.md l.49): CSS cubic-bezier through (x1, y1), (x2, y2) ----
@@ -325,8 +352,53 @@ function travelOf(clips: BodyClips, at: Moment, pose: Pose): { toward?: string; 
 
 /** The pose of a body at the moment `now` (ticks of the rules, with the share between two ticks). */
 export function poseAt(clips: BodyClips, at: Moment, now: number): Pose {
-  const pose = keyPose(clips, at, now);
+  const key = keyPose(clips, at, now);
+  const pose = clips.aloft ? flightOf(clips, at, key) : key;
   return clips.layered ? { ...pose, ...travelOf(clips, at, pose) } : pose;
+}
+
+/**
+ * THE HEIGHT OF A FLIER over its ground point, where its shadow lies (game-plan/ENEMIES-behaviours.md l.436,
+ * `Its shadow clings to the floor, always present`; l.443, `Wing art stays separate from the ground shadow`).
+ * PICK (the plan gives a Flier no height; the lead's yes of Dec 5, 2026, 8:27 AM MT: "its own drawn length read
+ * by name, down over S1's first 0.18 s, up at R3, down over the death; no new number"): the pose says the height
+ * as a share of the body's drawn length (`lift`), and the painter lays the body that far over the shadow:
+ *   in flight (the wingbeats, moving or idle; the arrival; a hit, l.628 `flight does not suddenly touch
+ *   ground`; the whole tell, l.442 `W3 ... stays above striking height`): 1;
+ *   the strike: down evenly over the hold of its first key, 0 from the tick the feet touch (l.443, l.445);
+ *   the recovery: 0 through every key but the last, up `ease-out` over the last (l.444, `R3 kicks away into
+ *   the original orbit`; the plan's own easing of a kick, ENEMIES-animation.md l.49);
+ *   the death: down evenly to the last key, 0 from it on (l.629, `wings close on the drop, body settles at its
+ *   own ground point`).
+ * PICK (ENEMIES-animation.md l.71, `The amplitude stays under the squash limit`): the breath and the bob of a
+ * body of the ground squash it about its feet; a body in the air has no ground to be squashed against, so the
+ * same share of the same limit lifts and sinks it once a turn of its wings, and its height is left whole.
+ * NOT KNOWN TO THE PAINTER: whether a Flier died on the ground (the scene knows, src/scenes/level/bodies.ts,
+ * DeadBody.air; the contract's item does not say it): every death falls from the flight's height.
+ */
+function flightOf(clips: BodyClips, at: Moment, pose: Pose): Pose {
+  switch (pose.clip) {
+    case 'death': {
+      const last = clips.death.starts[clips.death.starts.length - 1]!;
+      return { ...pose, lift: last > 0 ? Math.max(1 - pose.t / last, 0) : 0 };
+    }
+    case 'strike': {
+      const down = attackOf(clips, at.card)!.strike.starts[1] ?? 0;
+      return { ...pose, lift: down > 0 ? Math.max(1 - pose.t / down, 0) : 0 };
+    }
+    case 'recovery': {
+      const c = attackOf(clips, at.card)!.recovery, up = c.starts[c.starts.length - 1]!;
+      return { ...pose, lift: pose.t <= up ? 0 : easeOut((pose.t - up) / (c.ticks - up)) };
+    }
+    case 'move':
+    case 'idle': {
+      if (at.held === true) return { ...pose, lift: 1 };
+      const turn = loopOf(clips, at).ticks;
+      return { ...pose, squash: 0, lift: 1 + clips.motion.squashShare * BREATH_SHARE * Math.sin((TURN * pose.t) / turn) };
+    }
+    default:
+      return { ...pose, lift: 1 };
+  }
 }
 
 /** The key and the code motion of a pose, before any layer's travel. */
@@ -356,7 +428,8 @@ function keyPose(clips: BodyClips, at: Moment, now: number): Pose {
   // in ice it stands in the first key of its idle, the key in which it stands, with no breath, no lean and no
   // recoil from a hit (the hit's flash still shows). An attack it was in stands still by its own clock above
   // (LR80: a stun moves `until` on).
-  if (at.held === true) return { clip: 'idle', key: 0, t: 0, squash: 0, tilt: 0, alpha: 1 };
+  // (a Flier's idle is played on its wingbeats, so the clip's own name is the frame's: clipsOf)
+  if (at.held === true) return { clip: clips.idle.name, key: 0, t: 0, squash: 0, tilt: 0, alpha: 1 };
   if (at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.hit.ticks) {
     const c = clips.hit, t = now - at.hitAt, back = 1 - easeOut(t / c.ticks);
     return { clip: 'hit', key: keyAt(c, t), t, squash: -sq * back, tilt: -tilt * back, alpha: 1 };
@@ -368,7 +441,7 @@ function keyPose(clips: BodyClips, at: Moment, now: number): Pose {
   }
   if (at.speed !== undefined && at.speed <= 0) {
     const c = clips.idle, t = phased(now, at.id, c.ticks);
-    return { clip: 'idle', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 };
+    return { clip: c.name, key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 };
   }
   // the walk: each body out of step with its neighbours by its id, two bobs to a stride of two steps
   const c = clips.move, t = phased(now, at.id, c.ticks);
