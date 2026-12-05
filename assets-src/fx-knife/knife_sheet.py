@@ -33,6 +33,7 @@ from kegs_built_sheet import Sheet, W, PAD, BG, INK, DIM, facts_of, still, crop,
 from leg_sheet import SHARES, leg_of, pieces_px, view_box, marked
 
 TILE_W = 470   # of the sheet's own layout: four tiles side by side
+LUM = np.array([0.2126, 0.7152, 0.0722])
 PIECES = (('quarrel', 'THE QUARREL (stands in today)'), ('knife', 'THE KNIFE (take 1)'))
 
 
@@ -44,17 +45,52 @@ def on_ground(path, height, ground=(96, 88, 70)):
     return bg.convert('RGB')
 
 
+def floors_end(sheet, proof, wins, main_sha):
+    """The head and the file of the sheet of `--floors`: the same leg on other floors."""
+    W_ = proof['windows']
+    worst = max(max(abs(r['offAlongPx']), abs(r['offAcrossPx'])) for Pw in W_.values() for p, _ in PIECES for r in Pw['straight'][p]['shares'])
+    said = []
+    for key, Pw in W_.items():
+        o = Pw['offTheFloor']
+        mean = lambda p, f: sum(o[p][sh][f] for sh in SHARES) / len(SHARES)
+        said.append(f'{key}: the picture under the pieces (the floor, and the lane where they lie over it) {mean("knife", "floorLumMiddle"):.0f} of 255; the knife stands off it by {mean("knife", "lumOffMean"):.0f} in the mean (middle {mean("knife", "lumOffMiddle"):.0f}), the quarrel by {mean("quarrel", "lumOffMean"):.0f} (middle {mean("quarrel", "lumOffMiddle"):.0f}); pixels within ten of it: the knife {sum(o["knife"][sh]["pxUnderTen"] for sh in SHARES)} of {sum(o["knife"][sh]["px"] for sh in SHARES)}, the quarrel {sum(o["quarrel"][sh]["pxUnderTen"] for sh in SHARES)} of {sum(o["quarrel"][sh]["px"] for sh in SHARES)}')
+    head_lines = [
+        f'DUSK KNIGHT: THE RUNNER\'S THROWN KNIFE (TAKE 1) BESIDE THE QUARREL ON THE LEG, ON TWO OTHER FLOORS. A SHEET BEFORE IT IS WIRED: THE KNIFE IS IN NO PACK OF THE GAME. main {main_sha}. A working picture: Brandon has not seen it.',
+        sp.LINE,
+        'WHAT IT IS: the fault I named UNKNOWN on the knife\'s first sheet (FX 42): a bright steel blade with a pale streak on a pale floor. The same leg, the same script, the same trial pack, on the floors of two more levels (named in each band); the Fox\'s lanes are stand-ins of the dev page told as the rules lay them; the Runner does not stand on these levels in the game: the floors are borrowed for their light alone.',
+        f'MEASURED on the drawn stills by this script (assets-src/fx-knife/knife_sheet.py --floors; figures in proof/knife-floors-measured.json): every still with a piece unlike the lanes alone; the knife\'s still unlike the quarrel\'s at every share; the four shares of each unlike one another; the lanes alone the same picture in both runs; the pieces\' own pixels about the place the page said at worst {worst:.1f} px (0 wanted). HOW FAR EACH PIECE STANDS FROM THE FLOOR UNDER IT (its own pixels on the look that lays the pieces alone, against the same pixels with no piece, luminance of 255, the mean of the four shares): ' + '; '.join(said) + '.',
+        'WHAT A FRESH EYE WOULD FAULT and MY PICK: written under the figures in the report (work/reports/effects_painter.md, FX 44) after the sheet was looked at; the sheet itself says only what was measured.',
+    ]
+    f, small = sp.font(22), sp.font(15)
+    probe = ImageDraw.Draw(Image.new('RGB', (W, 10)))
+    hh = PAD
+    for i, t in enumerate(head_lines):
+        hh = sp.wrapped(probe, (PAD, hh), t, f if i == 0 else small, INK, W - 2 * PAD, 26 if i == 0 else 19) + 6
+    head = Image.new('RGB', (W, hh + 6), BG); d = ImageDraw.Draw(head); y = PAD
+    for i, t in enumerate(head_lines):
+        y = sp.wrapped(d, (PAD, y), t, f if i == 0 else small, INK if i < 2 else DIM, W - 2 * PAD, 26 if i == 0 else 19) + 6
+    im, ends = sheet.image(head)
+    json.dump(proof, open(os.path.join(HERE, 'proof', 'knife-floors-measured.json'), 'w'), indent=1)
+    names = write_sheet(im, os.path.join(HERE, 'proof'), f'Dusk Knight - TAKE the Runners thrown knife beside the quarrel on the leg on two other floors, four shares, 100 and 300 percent, wide and upright phone, how far each stands off the floor measured - main {main_sha}', ends)
+    for s_ in said:
+        print(s_)
+    print(names)
+
+
 def main():
     main_sha = sys.argv[sys.argv.index('--main') + 1]
-    wins = [a.split(':') for a in sys.argv[1:] if a.count(':') == 2]
+    # a fourth word names the floor (`--floors`: the same leg on other floors; the straight flight alone, no band of the takes)
+    floors = '--floors' in sys.argv
+    wins = [(a.split(':') + [''])[:4] for a in sys.argv[1:] if a.count(':') >= 2]
     sheet, proof = Sheet(), {'main': main_sha, 'windows': {}}
-    for window, fq, fk in wins:
-        P = proof['windows'][window] = {}
-        name = sp.NAMES[window]
+    for window, fq, fk, floor in wins:
+        key = window + (' ' + floor if floor else '')
+        P = proof['windows'][key] = {'window': window}
+        name = sp.NAMES[window] + (', ' + floor.upper() if floor else '')
         F = {'quarrel': facts_of(fq, 'strays', window), 'knife': facts_of(fk, 'strays', window)}
         k = F['quarrel'][0]['pxPerL']; P['pxPerL'] = k
         assert F['knife'][0]['pxPerL'] == k
-        for word in ('straight', 'turned'):
+        for word in (('straight',) if floors else ('straight', 'turned')):
             S, PC, LN = {}, {}, {}
             for sh in SHARES:
                 lanes = {p: still(folder, F[p], f'leg-{word}-s{sh}-lanes')[1] for p, folder in (('quarrel', fq), ('knife', fk))}
@@ -68,6 +104,17 @@ def main():
                         PC[(p, sh)] = still(folder, F[p], f'leg-{word}-s{sh}-pieces')
                         assert (PC[(p, sh)][1] != LN[sh]).any() and (PC[(p, sh)][1] != S[(p, sh)][1]).any(), (window, sh, p, 'the piece alone is not drawn or is the look both')
                 assert (S[('quarrel', sh)][1] != S[('knife', sh)][1]).any(), (window, word, sh, 'the knife is the quarrel')
+                if floors and word == 'straight':
+                    # HOW FAR EACH PIECE STANDS FROM THE FLOOR UNDER IT: the pieces' own pixels (the look that lays them alone)
+                    # against the same pixels of the lanes alone, in luminance (0 to 255); and the floor's own middle luminance there
+                    for p in ('quarrel', 'knife'):
+                        f, a = PC[(p, sh)]; l = leg_of(f)
+                        mx = sum(kn['middlePx'][0] for kn in l['knives']) / len(l['knives']); my = sum(kn['middlePx'][1] for kn in l['knives']) / len(l['knives'])
+                        got = pieces_px(a, LN[sh], mx, my, l['piecePx'][0] + 30, l['count'])
+                        xs, ys = (got[0] - 0.5).astype(int), (got[1] - 0.5).astype(int)
+                        la = a[ys, xs].astype(float) @ LUM; lb = LN[sh][ys, xs].astype(float) @ LUM
+                        P.setdefault('offTheFloor', {}).setdefault(p, {})[sh] = {'px': int(len(xs)), 'floorLumMiddle': round(float(np.median(lb)), 1), 'lumOffMean': round(float(np.abs(la - lb).mean()), 1), 'lumOffMiddle': round(float(np.median(np.abs(la - lb))), 1),
+                                                                                    'pxUnderTen': int((np.abs(la - lb) < 10).sum())}
                 assert leg_of(S[('knife', sh)][0])['piece'] == 'fx-knife/knife' and leg_of(S[('quarrel', sh)][0])['piece'] == 'fx-quarrel/quarrel', 'the page did not lay the piece asked'
             for p, _ in PIECES:
                 for i, a in enumerate(SHARES):
@@ -125,7 +172,12 @@ def main():
                     l = leg_of(S[(p, sh)][0])
                     mx = sum(kn['middlePx'][0] for kn in l['knives']) / 3; my = sum(kn['groundPx'][1] + kn['middlePx'][1] for kn in l['knives']) / 6
                     zt.append((crop(S[(p, sh)][1], mx - math.cos(l['knives'][0]['way']) * 30, my - math.sin(l['knives'][0]['way']) * 30, TILE_W // z, 120, z), f'{label}, share {sh}, {z * 100} percent'))
+            if floors:
+                o = P['offTheFloor']
+                zt = [(im, cap + f'. On the picture under it (the floor, and the lane where it lies over it; middle luminance {o[p][sh]["floorLumMiddle"]:.0f} of 255) the piece\'s own pixels stand off it by {o[p][sh]["lumOffMean"]:.0f} in the mean, {o[p][sh]["lumOffMiddle"]:.0f} in the middle; {o[p][sh]["pxUnderTen"]} of {o[p][sh]["px"]} px by less than ten.') for (im, cap), (p, sh) in zip(zt, [(p, sh) for p, _ in PIECES for sh in SHARES])]
             sheet.band(f'{name}: THE SAME AT {z * 100} PERCENT' + ('' if word == 'straight' else f', {how}'), 'The quarrel above, the knife below; the stills of the band above, cut about the pieces.' if word == 'straight' else 'The quarrel above, the knife below, look "both"; PROVED unlike as above; the place measured after the streak\'s pixels behind the pieces are left out.', zt, per=4)
+    if floors:
+        return floors_end(sheet, proof, wins, main_sha)
     # THE TAKES at their own shape, on a flat ground of the script's (the tool's files read, never written)
     takes = [(on_ground(os.path.join(HERE, 'original', 't1_knife_leaf.png'), 150), 'TAKE 1, KEPT (my pick): a ring pommel of worn brass, a grip bound in the Fox\'s teal, a stub of a brass guard, a broad leaf blade of bright steel. The tool\'s file scaled by this script onto a flat ground of the script\'s own.'),
              (on_ground(os.path.join(HERE, 'original', 't2_knife_kite.png'), 150), 'TAKE 2, NOT KEPT: one piece of blued iron, a leather thong, bright ground edges. At the size it is drawn its dark flat reads as an arrowhead or a spear\'s head.'),
@@ -139,7 +191,7 @@ def main():
         f'DUSK KNIGHT: THE RUNNER\'S THROWN KNIFE, A TAKE, BESIDE THE QUARREL ON THE LEG (KNIFE FLICK, KIT CARD R2). A SHEET BEFORE IT IS WIRED: THE KNIFE IS IN NO PACK OF THE GAME. main {main_sha}. A working picture: Brandon has not seen it.',
         sp.LINE,
         'WHAT IT IS: the lead\'s leave of Dec 5, 3:14 PM MT ("up to THREE takes of a thrown knife and keep one, a sheet to me before it is wired (the knife beside the quarrel on the leg, wide and upright, 100 and 300 percent)"). TWO takes were made, the third not spent; take 1 is my pick. The knife lies in a TRIAL pack of a side tree (assets-src/fx-knife/part.waits.json copied to part.json there); it takes the whole of the setting shot_body_max_len_L as the quarrel does (PICK K1, game-plan/BALANCE-feel.md l.202: "a painted missile is at most `shot_body_max_len_L` long"). The leg is the build of FX 41 as it stands (the look "both": the piece, its shadow, its pale streak; no line of a shot about it); the game lays the quarrel until the knife is ruled and packed.',
-        f'MEASURED on the drawn stills by this script (assets-src/fx-knife/knife_sheet.py; figures in proof/knife-measured.json), {", ".join(w for w, _, _ in wins)}: every still with a piece unlike the lanes alone; the knife\'s still unlike the quarrel\'s at every share, straight and turned; the four shares of each unlike one another; the lanes alone the same picture in both runs. THE PLACE: the pieces\' own pixels about the place the page said, at worst {worst:.1f} px (0 wanted); on the release tick their middle off the root at the flight\'s height at worst {worst_root:.1f} px (0 wanted). THE SIZE on the release tick (the three on one point): {sizes}.',
+        f'MEASURED on the drawn stills by this script (assets-src/fx-knife/knife_sheet.py; figures in proof/knife-measured.json), {", ".join(w for w, _, _, _ in wins)}: every still with a piece unlike the lanes alone; the knife\'s still unlike the quarrel\'s at every share, straight and turned; the four shares of each unlike one another; the lanes alone the same picture in both runs. THE PLACE: the pieces\' own pixels about the place the page said, at worst {worst:.1f} px (0 wanted); on the release tick their middle off the root at the flight\'s height at worst {worst_root:.1f} px (0 wanted). THE SIZE on the release tick (the three on one point): {sizes}.',
         'WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md, no number given: (1) ONE THING READS AS ANOTHER: at 100 percent the knife is a pale spindle with a dark butt: a blade, but the ring, the binding and the guard are not seen as such; three of them close on one another read as one pale bundle near the hand and on the root. (2) DOES NOT MATCH THE APPROVED PICTURE: approved EN5-3 shows the Fox with no knife at all: the knife\'s shape is mine (his teal and his brass alone are of the picture). (3) BLURRY WHERE IT SHOULD BE SHARP: the ridge, the nicks and the cord of the take are lost at the size drawn. (4) LIGHT THAT DOES NOT AGREE: the blade\'s highlight is painted along one edge and turns with the piece (lit from below when it flies to the left). (5) THE PICTURE HIDES THE PLAY: UNKNOWN on a pale floor: these stills stand on one floor (level 1.5\'s); a bright steel blade with a pale streak on the palest floor is not shown here, and the quarrel\'s brown would stand out there where steel may not. (6) MOTION THAT STUTTERS OR FLOATS: unchanged from the leg\'s sheet: a knife thrown hard would spin; these fly point first, as the plan\'s painted missile does.',
         'MY PICK: TAKE 1, wired as the leg\'s piece in place of the quarrel (the leg only: the Fox\'s shots IN the lanes stay the scene\'s and the plan\'s painted missile with its two lines). NOT DONE and what it waits on: the lead\'s yes; ONE frame more for the common pack (the sheets builder\'s count after it is asked before any hand-in; the pack is his to commit); then part.waits.json becomes part.json and LEG_PIECE names fx-knife/knife, with the quarrel kept as the piece where a pack holds no knife. No third take is asked.',
     ]

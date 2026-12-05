@@ -1,5 +1,28 @@
 # effects_painter: report (newest on top)
 
+## FX 44, A SHEET BEFORE A BUILD: THE KNIFE BESIDE THE QUARREL ON A PALE AND ON A DARK FLOOR, HOW FAR EACH STANDS OFF THE FLOOR MEASURED (written 4:00 PM MT, Dec 5, 2026)
+
+Start 2:32 AM MT, Dec 3; 3688 working minutes at this writing. Takes: 35 made, all `gpt_image_2_6_flare`; none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WHY: on the knife's first sheet (FX 42) I named one fault UNKNOWN: a bright steel blade with a pale streak on a pale floor. My pick was to show it with the wiring's rev; nothing else of mine could move (main is c2535c66 still, the lead's rulings on FX 40 and FX 42 are open), so it is shown now. NO file the game loads moved: `assets-src/fx-knife/knife_sheet.py` took a word `--floors` (the same script, the straight flight alone, a fourth word naming the floor, the measure below) and wrote a NEW sheet under a new name; the first sheet's file is untouched.
+
+THE SHEET (`assets-src/fx-knife/proof/Dusk Knight - TAKE the Runners thrown knife beside the quarrel on the leg on two other floors, four shares, 100 and 300 percent, wide and upright phone, how far each stands off the floor measured - main c2535c66 - 2000x9381.jpg`, 2,976,566 B; figures in `proof/knife-floors-measured.json`). The stills: `still.mjs --strays 450 --strayspart leg --level 5.1` and `--level 2.1`, each once as it stands and once with `--legpiece fx-knife/knife`, wide and upright phone, the same trial pack. The floors are borrowed for their light alone: the Runner does not stand on these levels in the game, and which floor of the game is the palest is NOT measured here (5.1 and 2.1 are the two the quarrel's sheets of O1398 used as pale and dark).
+
+PROVED by the script before it wrote: every still with a piece unlike the lanes alone; the knife's still unlike the quarrel's at every share; the four shares of each unlike one another; the lanes alone the same picture in both runs; the pieces' own pixels about the place the page said at worst 0.5 px (0 wanted). MEASURED on the drawn stills, how far each piece's own pixels (the look that lays the pieces alone) stand from the same pixels with no piece, in luminance of 255, the mean of the four shares:
+
+| window, floor | the picture under the pieces | the knife off it, mean (middle) | the quarrel off it, mean (middle) | px within ten of it: knife | quarrel |
+|---|---|---|---|---|---|
+| wide, level 5.1 (pale) | 157 | 59 (56) | 50 (51) | 312 of 2387 | 500 of 2033 |
+| wide, level 2.1 (dark) | 75 | 40 (33) | 22 (14) | 475 of 2260 | 769 of 1828 |
+| upright phone, level 5.1 | 157 | 61 (58) | 56 (58) | 461 of 3471 | 647 of 2880 |
+| upright phone, level 2.1 | 75 | 39 (32) | 22 (14) | 655 of 3253 | 1181 of 2664 |
+
+("The picture under the pieces" is the floor, and the lane's fill where a piece lies over it on the last shares.) So on both floors and in both windows the knife stands off the floor no less than the quarrel does, and on the dark floor nearly twice as far in the mean. The fault I named UNKNOWN is answered for these two floors: the knife is NOT lost on the pale one.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds, no number; LOOKED AT by me at 100 and 300 percent): (1) TOO FAINT TO READ: on the pale floor the leg's pale streak is nearly the floor's own light and is hardly seen behind either piece (the streak is the leg's, FX 41, not the take's); the knife is held there by its dark outline and its teal grip, not by its blade. (2) ONE THING READS AS ANOTHER: on the dark floor the quarrel is a faint brown dash with a pale streak (its middle pixel stands 14 off the floor) and reads as the streak alone; the knife reads as three bright blades. (3) unchanged from FX 42: the ring, the binding and the guard are not seen as such at 100 percent; no spin.
+
+MY PICK: unchanged: take 1, wired as the leg's piece. One thing more for the wiring's rev, MY PICK, the lead's to rule: the streak on a pale floor (a darker or a warmer streak where the floor is pale is a look of the leg, not of the take; I would leave it: the pieces carry the leg, and the lanes' own tell is what the player dodges).
+
 ## FX 43, A SHEET FOR THE LOOK LIST: THE KEGS' REDUCED FLASH ON THE iPAD AND THE SIDEWAYS PHONE AT 100 PERCENT, MEASURED; AND THE SHEETS BUILDER'S COUNT FOR THE KNIFE (written 3:56 PM MT, Dec 5, 2026)
 
 Start 2:32 AM MT, Dec 3; 3684 working minutes at this writing. Takes: 35 made, all `gpt_image_2_6_flare`; none new since FX 42. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
