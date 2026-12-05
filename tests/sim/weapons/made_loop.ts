@@ -68,6 +68,25 @@ export function made(level: LevelId, weapon: { id: DataId; rank: number; form: F
   return { sim, modules, slot, put: [] };
 }
 
+/** The knight takes up a weapon on this tick and carries it alone from here on (its slot's `since` is this tick). */
+export function carry(m: Made, weapon: { id: DataId; rank: number; form: Form }): Slot {
+  const { state, ctx } = m.sim;
+  const slot: Slot = { item: weapon.id, rank: weapon.rank, form: weapon.form, since: state.clock.tick, own: {} };
+  state.build.weapons = [slot];
+  m.modules.weapons.rebuild(state, ctx);
+  m.slot = slot;
+  return slot;
+}
+
+/** The first body of a land's roster whose Behaviour is `role`, with the level its row says it is first met on. */
+export function ofLand(land: number, role: string): Met {
+  const row = rosters.find((l) => l.number === land)?.bodies.find((b) => b.fields['Behaviour']?.raw === role);
+  const met = row?.fields['First met']?.level;
+  if (row === undefined || met === undefined) throw new Error(`the roster of land ${land} holds no ${role} with a level it is first met on`);
+  const code = `LA${land}`;
+  return { land, code, name: row.name, body: bodyId(data, code, row.name), level: `${code}.${met}` as LevelId };
+}
+
 /** A body of the level's land at a place, by the enemies' own spawn. */
 export function put(m: Made, body: DataId, pos: Vec): Enemy {
   const e = m.modules.enemies.spawn(m.sim.state, m.sim.ctx, { body, form: 'regular', pos: { x: pos.x, y: pos.y }, hpMult: WHOLE, hp: null, slot: NO_SLOT });
