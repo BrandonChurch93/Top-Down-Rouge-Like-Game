@@ -43,7 +43,7 @@ interface Again { file: string; piece: string; take: number; adds: string; rewor
 /** What build.py cut of the kept takes. */
 interface Built { keys: number; keyNames: string[]; sheets: string[]; clips: Record<string, number>; reference: { file: string; measure: string; px: number }; anchor: string }
 interface Plan {
-  made?: Made[]; drawn?: boolean; drawnBy?: Quote; again?: Again[]; built?: Built;
+  made?: Made[]; drawn?: boolean; drawnBy?: Quote; toDraw?: Quote; again?: Again[]; built?: Built;
   /** A close view of one thing on the approved painting, a box of the crop enlarged by script: a cut, no made picture. */
   detail?: Cut & { of: string; box: [number, number, number, number]; times: number; what: string };
   /** The kept look cut by its alpha and laid on white: what every sheet of keys is passed. */
@@ -51,7 +51,7 @@ interface Plan {
   state: string; id: string; name: string; land: number; landName: string; giantOf: string;
   card: { file: string; from: number; to: number; head: Quote };
   parent: { key: string; name: string; where: string; sheet: string; blob: string; seed: [number, number]; box: [number, number, number, number]; paintPx: number; margin: number; cut: Cut; crop: Cut };
-  gait: { card: string; rest: string; from: Quote; rule: string };
+  gait: { card: string; rest: string; from: Quote; rule: string; pick?: string };
   opening: { keys: string[]; from: Quote; idea: Quote; owed: Quote };
   apart: Quote; size: Quote;
   counts: { clip: string; keys: string[]; from: Quote }[];
@@ -79,7 +79,7 @@ function lineOf(q: Quote): string {
   return fileLines.get(q.file)![q.line - 1] ?? '';
 }
 function quotesOf(plan: Plan): Quote[] {
-  return [plan.card.head, ...(plan.drawnBy ? [plan.drawnBy] : []), plan.gait.from, plan.opening.from, plan.opening.idea, plan.opening.owed, plan.apart, plan.size,
+  return [plan.card.head, ...(plan.drawnBy ? [plan.drawnBy] : []), ...(plan.toDraw ? [plan.toDraw] : []), plan.gait.from, plan.opening.from, plan.opening.idea, plan.opening.owed, plan.apart, plan.size,
     ...plan.counts.map((c) => c.from), ...plan.takes.flatMap((t) => t.card ?? [])];
 }
 function countIn(quote: string): number {
@@ -234,6 +234,17 @@ describe('the giants prepared up to the take', () => {
         expect([look.piece, look.figures, look.keys, look.aspect_ratio]).toEqual(['look', 1, [], '1:1']);
         expect(look.passedIn.slice(0, 2)).toEqual([plan.parent.crop.file, plan.parent.sheet]);
         expect(existsSync(join(ROOT, look.passedIn[2]!)), look.passedIn[2]).toBe(true);
+        // the recipe says in the card's words that the giant is to be drawn: by the card's own quoted line (`toDraw`),
+        // or, with none, by the two phrases the recipe then types, which must stand on that very card
+        const card = readFileSync(join(ROOT, plan.card.file), 'utf8');
+        const recipe = readFileSync(join(SRC, folder, 'RECIPE.md'), 'utf8');
+        if (plan.toDraw) {
+          expect(plan.toDraw.file, folder).toBe(plan.card.file);
+          expect(recipe, folder).toContain(`"${plan.toDraw.quote}" (l.${plan.toDraw.line})`);
+        }
+        for (const typed of ['parent art is not a drawn giant', 'to be drawn independently at boss size, not upscaled']) {
+          if (recipe.includes(typed)) expect(card, `${folder}: the recipe quotes the card: ${typed}`).toContain(typed);
+        }
         expect(prompts[look.file]).toContain('Draw one single figure');
         // every sheet is passed the kept look, cut by its alpha and laid on white, once a look is kept; until then its place is named
         const keptLook = (plan.made ?? []).find((m) => m.piece === 'look' && m.kept);
@@ -301,6 +312,11 @@ describe('the giants prepared up to the take', () => {
       expect(GAITS, folder).toContain(g.card);
       // the lands' cards name the gait by its word (`Run`); the Keep's by the verb (`runs at the rider`, `Walks heavily`)
       expect(g.from.quote.toLowerCase(), `${folder}: the card names the gait`).toContain(g.card.toLowerCase());
+      // a card that names no gait by its word (land 5's) takes its kind's from the plan's behaviours, and says that it is a pick
+      if (g.from.file !== plan.card.file) {
+        expect(g.from.file, folder).toBe('game-plan/ENEMIES-behaviours.md');
+        expect(g.pick, `${folder}: a gait from another file than the card is a pick`).toContain(plan.card.file);
+      } else expect(g.pick, folder).toBeUndefined();
       // in a rest a giant stands or walks at Walk and never faster than its card's gait
       expect(g.rest, folder).toBe(GAITS[Math.min(GAITS.indexOf('Walk'), GAITS.indexOf(g.card))]);
       const paced = plan.takes.filter((t) => t.gait !== undefined);

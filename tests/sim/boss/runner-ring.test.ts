@@ -302,6 +302,28 @@ interface Ride {
   /** The ticks its edge was beyond one, and where the fight stood on the first of them. */
   beyondTicks: number;
   beyondAt: string;
+  /**
+   * THE DRAWN GAP (the manager's BUILD-57, point 1 (d), work/manager/BUILD-57.md l.11: "the rides in which any
+   * part of the Runner is outside the gap as it passes the wall (0 wanted wherever a spot exists)"): how far
+   * from its gate's own place it stood as it passed the wall (the frame's event `bossEscaped`, its `pos`);
+   * null where it did not get away. And whether the gate it took was open at the lock, read by the test's
+   * own way: the gate's place (its point on the wall drawn in by the body) is clear of every solid prop and
+   * inside the map's walls by the body.
+   */
+  passOff: number | null;
+  gateOpen: boolean;
+}
+
+/** Is a gate's own place clear at a lock: of every solid prop about the ring, and inside the map's walls, by the Runner's body. */
+function gateIsOpen(props: readonly Solid[], bounds: Bounds | undefined, ring: Vec, sign: number, bodyR: number): boolean {
+  const at = { x: ring.x, y: ring.y + sign * (R - bodyR) };
+  for (const s of props) if (solidGap(s.shape, at.x, at.y, bodyR) < -EDGE) return false;
+  if (bounds === undefined) return true;
+  if (bounds.x0 !== null && at.x - bodyR < bounds.x0 - EDGE) return false;
+  if (bounds.x1 !== null && at.x + bodyR > bounds.x1 + EDGE) return false;
+  if (bounds.y0 !== null && at.y - bodyR < bounds.y0 - EDGE) return false;
+  if (bounds.y1 !== null && at.y + bodyR > bounds.y1 + EDGE) return false;
+  return true;
 }
 
 const quantile = (sorted: number[], q: number): number => (sorted.length === 0 ? 0 : sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]!);
@@ -400,6 +422,10 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
   it(`${RIDES} fights a level ridden to their end by a rider who never catches the Runner: the fight ends, by its gate or by its death`, () => {
     const byShape = new Map<string, Ride[]>();
     const bodyR = runnerR();
+    // Half the drawn gap, as the lock reads it (the frame's ringGates; a stand-in until its painter names the
+    // width), and the room it leaves a body's middle to either side of the gate's own place.
+    const halfGapL = ringGates(simAt(RUNNER_LEVELS[0]!, 1).sim.state, bodyR).halfGapL;
+    const room = halfGapL - bodyR;
     /** The fights whose walls the measure wrote into the state itself. */
     let ownBounds = 0;
     for (const level of RUNNER_LEVELS) {
@@ -421,12 +447,18 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
           state.field.bounds = { x0: walls.halfX === null ? null : -walls.halfX, x1: walls.halfX, y0: walls.halfY === null ? null : -walls.halfY, y1: walls.halfY };
           ownBounds += 1;
         }
-        const ride: Ride = { shape: lock.shape, end: 'none', gate: 0, gateTicks: 0, overProp: 0, deepest: 0, out: Infinity, in: Infinity, beyondWall: 0, beyondTicks: 0, beyondAt: '' };
+        const ride: Ride = { shape: lock.shape, end: 'none', gate: 0, gateTicks: 0, overProp: 0, deepest: 0, out: Infinity, in: Infinity, beyondWall: 0, beyondTicks: 0, beyondAt: '', passOff: null, gateOpen: false };
+        // The two gates at the lock (the props stay, LR71): open or shut, by the test's own reading.
+        const lockProps = propsAbout(state, sim.ctx, modules.field, ring, R + R);
+        const openAtLock = [gateIsOpen(lockProps, state.field.bounds, ring, -1, bodyR), gateIsOpen(lockProps, state.field.bounds, ring, 1, bodyR)];
         // Twice the escape time and the level's length are the ride's cap: a fight that outlives it has not ended.
         const cap = 2 * sim.ctx.ticks(data.number('runner.escape_s')) + sim.ctx.ticks(data.level(level.id).lengthS);
+        let left: Vec | null = null;
         for (let i = 0; i < cap && state.boss !== null && state.run.end === null; i += 1) {
           state.rider.hp = state.rider.maxHp;
-          sim.step(kiter.inputs(state));
+          const said = sim.step(kiter.inputs(state)).events;
+          // Where it passed the wall: the frame's own word of the place its body left the ring at.
+          for (const e of said) if (e.type === 'bossEscaped') left = { x: e.pos.x, y: e.pos.y };
           const fight = state.boss;
           if (fight === null) break;
           const body = state.enemies.find((e) => e.id === fight.enemyId && !e.gone);
@@ -453,16 +485,26 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
         if (ride.gate !== 0) {
           ride.out = lock.gateOut[ride.gate < 0 ? 0 : 1];
           ride.in = lock.gateIn[ride.gate < 0 ? 0 : 1];
+          ride.gateOpen = openAtLock[ride.gate < 0 ? 0 : 1]!;
+          if (left !== null) ride.passOff = Math.hypot(left.x - ring.x, left.y - (ring.y + ride.gate * (R - bodyR)));
         }
         expect(ride.end, `${level.id}, seed ${seed}`).not.toBe('none');
         // The props stop its body (GAME-PLAN-systems.md l.449): it lies over none on any tick of its fight.
         expect(ride.overProp, `${level.id}, seed ${seed}: ticks over a solid prop, ${ride.deepest} L deep at the most`).toBe(0);
         // The walls of a map hold it (contract 3, S3): its edge is through none on any tick of its fight.
         expect(ride.beyondWall, `${level.id}, seed ${seed}: beyond a map's wall, first at ${ride.beyondAt}`).toBeLessThanOrEqual(EDGE);
+        // THE DRAWN GAP (BUILD-57 1 (d)): where the gate it took was open at the lock, no part of its body is
+        // outside the gap as it passes the wall. The gap's width is the frame's word (ringGates).
+        if (ride.end === 'away') expect(ride.passOff, `${level.id}, seed ${seed}: it got away and the frame said no place`).not.toBeNull();
+        if (ride.end === 'away' && ride.gateOpen) expect(ride.passOff, `${level.id}, seed ${seed}: the gate was open at the lock and it passed the wall this far from the gate's own place`).toBeLessThanOrEqual(room + EDGE);
         byShape.set(ride.shape, [...(byShape.get(ride.shape) ?? []), ride]);
       }
     }
     for (const [shape, rides] of byShape) {
+      const away = rides.filter((r) => r.passOff !== null);
+      const outside = away.filter((r) => r.passOff! > room + EDGE);
+      console.log(`RUNNER RING THE RIDES, THE DRAWN GAP (BUILD-57 1 (d); half the gap ${f2(halfGapL)} L, the frame's stand-in), ${shape}: ${away.length} rides through a gate; the gate it took was open at the lock at ${away.filter((r) => r.gateOpen).length} and shut at ${away.filter((r) => !r.gateOpen).length}`
+        + `; a part of its body was outside the gap as it passed the wall at ${outside.length}, ${outside.filter((r) => r.gateOpen).length} of them where the gate was open (0 wanted), ${f2(Math.max(0, ...away.map((r) => r.passOff!)))} L from the gate's own place at the most`);
       const n = rides.length;
       const count = (is: (r: Ride) => boolean): number => rides.filter(is).length;
       const gateTicks = rides.filter((r) => r.gate !== 0).map((r) => r.gateTicks).sort((a, b) => a - b);

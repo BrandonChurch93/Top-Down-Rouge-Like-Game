@@ -1,0 +1,178 @@
+{
+  "part": "body-la1-warhorn-herald",
+  "pack": "la1",
+  "size": {
+    "px": 362,
+    "L": 0.78,
+    "pick": "game-plan/BALANCE-feel.md l.237: Medium, drawn length 0.78 L, and no setting holds it (game-plan/ENEMIES-rosters.md l.83 names the Warhorn Herald Medium); 362 px is THE SOLDIER of EN2-1 on the approved sheet, helm to boots, to which cut-keys.py scales every key (the lead's ruling of Dec 4, 2026, 9:32 and 9:56 AM MT: the factor is from the soldier, the size stands); the banner and the raised horn stand over that length."
+  },
+  "anchor": [
+    448,
+    720
+  ],
+  "frames": [
+    {
+      "name": "move-1",
+      "file": "keys/move-1.png",
+      "from": "original/t2_move.png"
+    },
+    {
+      "name": "move-2",
+      "file": "keys/move-2.png",
+      "from": "original/t2_move.png"
+    },
+    {
+      "name": "move-3",
+      "file": "keys/move-3.png",
+      "from": "original/t2_move.png"
+    },
+    {
+      "name": "move-4",
+      "file": "keys/move-4.png",
+      "from": "original/t2_move.png"
+    },
+    {
+      "name": "idle-1",
+      "file": "keys/idle-1.png",
+      "from": "original/t1_idlehit.png"
+    },
+    {
+      "name": "idle-2",
+      "file": "keys/idle-2.png",
+      "from": "original/t1_idlehit.png"
+    },
+    {
+      "name": "hit-1",
+      "file": "keys/hit-1.png",
+      "from": "original/t1_idlehit.png"
+    },
+    {
+      "name": "hit-2",
+      "file": "keys/hit-2.png",
+      "from": "original/t1_idlehit.png"
+    },
+    {
+      "name": "arrival-1",
+      "file": "keys/arrival-1.png",
+      "from": "original/t1_arrival.png"
+    },
+    {
+      "name": "arrival-2",
+      "file": "keys/arrival-2.png",
+      "from": "original/t1_arrival.png"
+    },
+    {
+      "name": "arrival-3",
+      "file": "keys/arrival-3.png",
+      "from": "original/t1_arrival.png"
+    },
+    {
+      "name": "windup-1",
+      "file": "keys/windup-1.png",
+      "from": "original/t1_windup.png"
+    },
+    {
+      "name": "windup-2",
+      "file": "keys/windup-2.png",
+      "from": "original/t1_windup.png"
+    },
+    {
+      "name": "windup-3",
+      "file": "keys/windup-3.png",
+      "from": "original/t1_windup.png"
+    },
+    {
+      "name": "strike-1",
+      "file": "keys/strike-1.png",
+      "from": "original/t1_strike.png"
+    },
+    {
+      "name": "strike-2",
+      "file": "keys/strike-2.png",
+      "from": "original/t1_strike.png"
+    },
+    {
+      "name": "strike-3",
+      "file": "keys/strike-3.png",
+      "from": "original/t1_strike.png"
+    },
+    {
+      "name": "recovery-1",
+      "file": "keys/recovery-1.png",
+      "from": "original/t1_recovery.png"
+    },
+    {
+      "name": "recovery-2",
+      "file": "keys/recovery-2.png",
+      "from": "original/t1_recovery.png"
+    },
+    {
+      "name": "recovery-3",
+      "file": "keys/recovery-3.png",
+      "from": "original/t1_recovery.png"
+    },
+    {
+      "name": "death-1",
+      "file": "keys/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-2",
+      "file": "keys/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-3",
+      "file": "keys/death-3.png",
+      "from": "original/t1_death.png"
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la1_warhorn_herald",
+      "form": "regular",
+      "sets": {
+        "move": [
+          "move-1",
+          "move-2",
+          "move-3",
+          "move-4"
+        ],
+        "idle": [
+          "idle-1",
+          "idle-2"
+        ],
+        "hit": [
+          "hit-1",
+          "hit-2"
+        ],
+        "arrival": [
+          "arrival-1",
+          "arrival-2",
+          "arrival-3"
+        ],
+        "windup": [
+          "windup-1",
+          "windup-2",
+          "windup-3"
+        ],
+        "strike": [
+          "strike-1",
+          "strike-2",
+          "strike-3"
+        ],
+        "recovery": [
+          "recovery-1",
+          "recovery-2",
+          "recovery-3"
+        ],
+        "death": [
+          "death-1",
+          "death-2",
+          "death-3"
+        ]
+      }
+    }
+  ]
+}

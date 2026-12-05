@@ -1,0 +1,68 @@
+{
+  "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of EN2-1; its SOLDIER (helm to boots) sets the sheet's scale and it is not a key. `calHelmBand`: the share of the first pose's box, left to right, that holds the helm and nothing over it. `anchor`: the column a key is set on, a word a sheet: `weight`, the middle of its paint's weight, or `stance`, the middle of its stance (see cut-keys.py, point 4).",
+  "reference": {
+    "key": "EN2-1",
+    "soldierPx": 362
+  },
+  "canvas": {
+    "width": 896,
+    "height": 768,
+    "footX": 448,
+    "footY": 720
+  },
+  "calHelmBand": {
+    "default": [
+      0.4,
+      0.55
+    ]
+  },
+  "anchor": {
+    "default": "weight"
+  },
+  "sheets": {
+    "t2_move.png": [
+      "cal",
+      "move-1",
+      "move-2",
+      "move-3",
+      "move-4"
+    ],
+    "t1_idlehit.png": [
+      "cal",
+      "idle-1",
+      "idle-2",
+      "hit-1",
+      "hit-2"
+    ],
+    "t1_arrival.png": [
+      "cal",
+      "arrival-1",
+      "arrival-2",
+      "arrival-3"
+    ],
+    "t1_windup.png": [
+      "cal",
+      "windup-1",
+      "windup-2",
+      "windup-3"
+    ],
+    "t1_strike.png": [
+      "cal",
+      "strike-1",
+      "strike-2",
+      "strike-3"
+    ],
+    "t1_recovery.png": [
+      "cal",
+      "recovery-1",
+      "recovery-2",
+      "recovery-3"
+    ],
+    "t1_death.png": [
+      "cal",
+      "death-1",
+      "death-2",
+      "death-3"
+    ]
+  }
+}

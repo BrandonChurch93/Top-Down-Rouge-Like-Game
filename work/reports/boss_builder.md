@@ -1,5 +1,182 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 52: three measures in my test files alone: the pin of the rulings on a gate left shut, made again on the hunt's places and worded as measured; O1153 (the way-out check for a fight whose body is gone); O1061's rest (a Runner's gems on a level's real field in a played escape); ONE FINDING, the field's (Dec 4, 2026, 8:30 PM MT)
+
+agent/boss-39. THE HEAD OF THE CODE IS 5a6dc3ce04be6f0bdf2b37495a7747c36859dbac; this report alone lies above
+it. THE WHOLE RUN ALONE IS OF ed2e5990d46f6077a5c2e33fb782d5767356e91a; above it lie two commits of ONE TEST
+FILE, tests/sim/boss/runner-lock-sweep.test.ts (f6458749 red first, 5a6dc3ce the pin worded as measured), by
+the lead's order of 8:00 PM MT, which came while that run was under way ("No whole run asked for this
+alone; it rides J 52's"): they are measured by that file at both sizes, by the boss folder and by tsc, and
+by no whole run. ed2e5990 is BUILT ON THE CUT, as the lead's mail of 7:34 PM MT has it: a merge with the trailer of
+origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017 (which holds main d45fe8dc and J 51 2f0247b3) above
+my 419f14e5. AGAINST THE CUT THE TREE MOVES THREE TEST FILES OF MINE AND THIS REPORT, nothing else (MEASURED:
+`git diff --name-only af162fd8 5a6dc3ce`: tests/sim/boss/escape-gems-ride.test.ts, field-walls.test.ts,
+runner-lock-sweep.test.ts). NO FILE OF src/ MOVED BY ME. No rule moves; nothing goes to A.
+src/data/MANIFEST.json not moved by me (it is the cut's own, MEASURED by git diff --quiet against the cut).
+A whole run begun at 7:21 PM on 419f14e5 (t42's head) was STOPPED UNFINISHED by me at 7:35 PM on that mail,
+with no failed file shown in what it had printed; it measures nothing. Every figure below was run anew on
+ed2e5990 after the merge and is the same as on 419f14e5.
+
+A CORRECTION OF MY OWN (mailed 6:56 PM MT): my line of 6:54 PM named O435 as next; O435 is built (J ADDENDUM
+010, mended by addendum 011) and waits on the lead's word. And of the lead's 6:52 PM line, taken by him at
+6:56 PM: the kept sweep printed its counts and pinned none of them; 344fabcf pins what the ruling rests on.
+
+What it holds, a thing a line:
+
+- THE PIN, FIRST FORM (344fabcf, tests/sim/boss/runner-lock-sweep.test.ts): on the Open Field a free spot is
+  found at every place of the sweep (NO SPOT 0); on the Walled Courtyard a gate is left shut at some place,
+  and at every such place by the map's wall alone. MEASURED on the cut: `RUNNER_LOCK=all` 1 passed, 43.56 s,
+  its three lines of counts the same as J 51's. TRUE OF THE LATTICE OF SEED 1 AND NOT A LAW: see the next.
+- THE PIN MADE AGAIN ON THE HUNT'S PLACES AND WORDED AS MEASURED (f6458749 red, 5a6dc3ce): below.
+- O1153 (6b9fb06e, tests/sim/boss/field-walls.test.ts, 2 tests): WHAT I FOUND FIRST: the frame plays no
+  tick of a fight whose body is gone (`play` returns before the loop), so no fight of the game reaches the
+  way-out check with its body gone; the arm is reached through the frame's hand to a role alone
+  (FRAME.wayOut). Test 1 holds that: the same Breaker's fight in a Courtyard's corner, with its body it
+  tells on a check that found a way; with its body gone from the lock, in twice those ticks, nothing is
+  laid and no check is run. Test 2 reaches the arm: FRAME.wayOut asked for that fight with its body gone,
+  the knight's edge on the map's wall and no mark near: with the field's walls the place counted lies
+  2.575 L inside them (half of way_out_clear_L is 0.580); with no wall in the list it is his own place,
+  0.360 L inside. THE MUTANT of J 44 (that arm reads no map wall): RED on test 2 alone (1 failed, 10 passed).
+- O1061's REST (419f14e5, tests/sim/boss/escape-gems-ride.test.ts, new, 6 tests): below.
+
+THE HUNT'S PLACES (the lead's order of 8:00 PM MT; the riders' builder's mail of 8:03 PM MT: five places,
+16 fights, where a gate of a Runner's ring is shut by a solid that is not the map's wall).
+- HOW THE SWEEP READS THEM: by the hunt's own hand, the roles' builder's of runner-ring.test.ts (the rider
+  put on the field by the seed, ridden to the lock by the bed's `far`), copied mark for mark; the hunt's
+  seeds (88 on the Courtyard; 26, 30, 34, 36 on the Bridge) on EVERY Runner level of the shape, 8 and 28
+  locks; at the knight's place of the lock's tick the sweep's own reading (ringSpot with the gates), and
+  that spot is the locked ring's own at all 36. Counted apart from the lattice, whose lines are unmoved.
+- THE SWEEP AND THE HUNT DIFFER ON NO PLACE. MEASURED (`npx vitest run
+  tests/sim/boss/runner-lock-sweep.test.ts`, lines RUNNER LOCK THE HUNT'S PLACE): all 16 fights, the same
+  knight, ring, gate and distance to the third place: the Courtyard's 8 (the bottom gate, by 0.018 L, the
+  ring's edge 0.023 L beyond the wall); the Bridge's 8 (the bottom gate, by 0.169; 0.126, 0.494, 1.536;
+  0.975, 0.218; 1.574, 0.728 L; the ring's edge 0.031 to 0.057 L beyond the wall). The other 20 Bridge
+  locks of those seeds leave no gate shut.
+- WHICH SOLID (the hunt's UNKNOWN): on the Courtyard, on all 8 levels, ONE SOLID OF CLASS `pillar`, a
+  circle of 0.550 L at 7.500, 7.500: a thing of the map, not a strewn prop, as the riders' builder
+  guessed (its own reading of 8:29 PM MT says the same: the yard's pillar, id 2). On the Bridge strewn
+  props: class `medium` (a circle of 1.000 L, at y 6.500) at 5 fights, `small` (0.550 L, at y 6.950) at 2,
+  `long` (a bar of 0.500 L from y 6.046 to y 7.000) at 1; the riders' builder's line names the same eight.
+- WHY THERE: at all 16 the knight is farther from every spot whole inside the walls than the radius less
+  his body, so ringSpot returns at its first return (src/sim/boss/index.ts l.392, "None of those inside
+  the walls either: the least that holds him"), before a prop or a gate is read. STATED from the code;
+  MEASURED by the slide (8.640 L at all 16) and the ring's edge beyond the wall.
+- RED FIRST (f6458749): the first form's pin asked of the lattice and the hunt's places: 1 failed,
+  "expected 8 to be +0" (the Courtyard's 8).
+- THE PIN AS IT STANDS (5a6dc3ce), no count typed: Open Field, a free spot at every place; Walled
+  Courtyard, at the lattice's places a gate is left shut somewhere and never with a solid that stands at
+  a spot whole inside the walls; the hunt's places, on the Courtyard and on the Bridge: a gate left shut
+  with a solid that stands is there, each at a spot where rule 5 has given way (the ring's edge beyond a
+  wall), none at a spot whole inside the walls.
+- MEASURED (`RUNNER_LOCK=all`, 8:23:58 to 8:24:46 PM, 1 passed, 46.61 s; the suite's size 1 passed, 3.05 s):
+  the gates left shut, by what left them shut. Walled Courtyard, lattice: 1,688, all by the map's wall
+  alone; the hunt's: 8, all with the pillar where rule 5 has given way. Bridge, the hunt's: 8, all with a
+  prop where rule 5 has given way. BRIDGE, LATTICE (seed 1; the places are the measure's, not a player's):
+  155, none by the wall alone: 110 where rule 5 has given way, 27 at a spot whole inside the walls where
+  rule 5 has given the keep-inside up, 18 at one where it has given nothing up (rule 4's way: no spot in
+  the reach is free; the PICK of l.374). PRINTED AND NOT HELD. STATED from the riders' builder's mail: its
+  2,400 fights hold none of the last two kinds; the lattice finds 45 at seed 1.
+- MUTANTS on the sweep alone (6 of J 51's and one new, python3 /tmp/mut54.py, 8:23 PM): 4 RED (rule 5's
+  first return left out; gates ignored; the early return on no pocket alone; shut gates not ranked); the 2
+  green on the sweep (no edge of a shut gate among the candidates; a map's own edge read as a solid at a
+  gate) are RED on tests/sim/boss/runner-lock.test.ts (2 of 2, run today). NO MUTANT made for the arm
+  "there is one at the hunt's places": it holds a fact of today's law and turns red the day rule 5's own
+  spot reads a gate.
+
+O1061's REST, MEASURED: THE GEMS ON A LEVEL'S REAL FIELD IN A PLAYED ESCAPE
+(`ESCAPE_RIDE=all nice -n 15 npx vitest run tests/sim/boss/escape-gems-ride.test.ts`, on ed2e5990, 7:36:24
+to 7:39:04 PM, 5 passed, 1 expected fail, 158.43 s, /tmp/j52_cut_all.log; before the merge, on 419f14e5,
+254.73 s beside another's run, the same counts. The suite's size is one level a map shape, one seed, far.) The real loop with every real module, from one tick before the
+fight's mark on the wave clock; the bed's riders (far, straight, the kiter), seeds 1 to 3, on each of the 24
+levels that hold a Runner: 216 rides; and each level and seed once more with the knight set with his edge
+on the map's far walls one tick before the warning and standing through it (the measure's place, not a
+player's), then `far`: 72 rides. A tap on the real field's `place` (every call goes through untouched)
+reads what the boss's module asks as the fight ends. No rider's place is a player's.
+
+- 288 of 288 rides end in an escape (none killed, none unended).
+- HELD in every one: `runner.escape_gem_count` gems asked, each the same share of
+  runner.escape_payout_levels level-ups as they stood on that tick; each where a gem may lie by the real
+  field's freePlace as it stood then; each inside the map's walls by the test's own reading of the bounds;
+  the k-th on the line from the k-th place of the circle (the first at the top, clockwise as seen) to the
+  ring's middle, past neither end; after the tick the whole worth is on the ground or taken up.
+- WHERE THEY LIE, by map shape, ridden (216): Open Field 81 rides, 36 gems moved in on 27 of them, the
+  farthest 0.552 L; Bridge 63 rides, 63 moved in on 45, the farthest 0.576 L; Walled Courtyard 72 rides,
+  none moved in (no ring of a ridden escape crossed a wall). At the wall (72): Walled Courtyard 24 rides,
+  240 places of the circle past a map's wall, 312 gems moved in, the farthest 2.531 L; Bridge 21 rides,
+  no place past the rail (the lock keeps the circle inside it), 78 moved in, the farthest 2.116 L; Open
+  Field 27 rides, 18 moved in.
+- No gem stood on the field before any escape (0 of 288), so no share ever joined a standing gem (the
+  field's law of the crowded ground, gem_merge_over, is not reached by an escape on these rides).
+- THE FIRST PLACE where one may (rule 10): on the Open Field, 108 rides, HELD: 0 gems lie past a place of
+  their way where a gem may lie (1,217 places before the moved gems walked at 1/64 L). ON A FIELD WITH A
+  MAP'S WALL IT IS NOT SO: THE FINDING below.
+- MUTANTS (python3 /tmp/mut53.py, 10 changes of src/sim/boss/index.ts, each against this file,
+  /tmp/j52_mutants.log, 7:19:43 to 7:20:46 PM): 9 RED (a gem stays on the circle; no walk after the field's
+  call; laid the other way round; one gem short; every gem at the middle; each gem the whole worth; the
+  first not at the top; the walk strides twice as far; the field's place taken at the walk's first step).
+  GREEN: "a place the call gives past the middle is taken": no real field of a ride gives one; it is held
+  RED by the fixture's test (MEASURED on ed2e5990, 7:36 PM: the same mutant against
+  tests/sim/boss/escape-gems.test.ts, 1 failed, 10 passed: "a place the call gives past the ring's middle
+  is not taken: the gem lies at the middle"). So each of the ten is red in a kept file.
+
+THE FINDING (the field's, not this folder's): ON A FIELD WITH A MAP'S WALL A GEM NEAR THE WALL LIES FARTHER
+IN THAN THE FIRST PLACE WHERE ONE MAY. MEASURED on the 180 escapes of the Walled Courtyard and the Bridge:
+267 gems lie past a place of their own way where the real field's freePlace lets a gem lie, by at most
+0.671 L (Courtyard, at the wall: 168 gems on 24 of 24 rides; Bridge: 36 on 36 of 63 ridden rides, by 0.180
+L, and 63 on 21 of 21 at the wall, by 0.580 L; Courtyard ridden: 0). THE SEAT, STATED from the two files and
+MEASURED by the control: the frame asks the field's freePlaceAlong first (the lead's ruling on O1061). The
+contract says of it (src/sim/contract/modules.ts l.435) "NO wall, a map's or a ring's: its caller holds the
+place to those". The real field's own (src/sim/field/solids.ts l.692, on the cut) reads every solid of solidsNear, and
+since the walls' seam a map's wall and its gates stand in that list, so it keeps a gem the knight's way
+(half of way_out_clear_L) from a wall's face; the field's freePlace (l.617) filters the map's edge out and
+lets a thing lie "against a wall's face with no clear". THE CONTROL: the same 180 rides on a field with no
+freePlaceAlong (the frame's own walk by freePlace): 0 gems past such a place. HOW IT IS HELD: the law as
+`it.fails`, "WANTED BY RULE 10, NOT SO TODAY" (the pattern of tests/sim/rider/prev-at-rest.test.ts); the
+day the field's call reads no wall that test turns red and is made a plain one. NOTHING MENDED ON MY SIDE:
+the call is the field's, and a guard of mine would copy the field's own clear. What the player sees of it:
+a gem up to 0.671 L nearer the ring's middle than rule 10 puts it, on a walled field, beside a wall.
+
+TWO READINGS, measured beside it:
+- "Nothing flies at the escape. From then on each is a gem as any other" (rule 10): the field's own step
+  follows the boss's in the tick, so on the very tick of the escape a gem laid within the rider's draw is
+  drawn toward him, and one at his body is taken up. MEASURED: of the 216 ridden escapes a gem is drawn
+  in that tick on 148 and one share (1 of 24) is taken up in it on 59 (207 of 216); at the wall 50 and 22
+  (72 of 72). The riders of the bed keep from the Runner and so end near the wall; a player may not.
+  Held by the test as built (a gem moved within the tick lies nearer the rider than it was asked).
+- The real field's freePlace is not the same to the last bits from one asking to the next at a solid's
+  edge: 4.4e-16 L at the most (LA3.7). The test holds a gem's place to 1e-6 L of the field's word, as
+  the frame takes such a place (gemPlace, `off <= EDGE`).
+
+MEASURED, THE WHOLE RUN ALONE, on ed2e5990 (7:40:03 to 8:18:36 PM MT, nothing else of mine running,
+/tmp/g69.log): `nice -n 15 npm test`: 1,124 files, 1,121 passed, 3 FAILED; 17,658 tests passed, 5 failed,
+7 expected fail, 79 skipped, 15 todo; 2,282.45 s. THE 3 RED FILES ARE OF THE LEAD'S LIST OF 7:34 PM, EXPECTED
+RED ON THE BARE CUT: tests/ui/words-made.test.ts (3 tests), tests/world/sheets/passed.test.ts (1),
+tests/world/sheets/held.test.ts (1). Nothing else is red. Of that list, GREEN on this run (for the lead's
+record): tests/sim/integration/stored-rides.test.ts (2 tests, 1 skipped), tests/doorways/picture-memory.test.ts,
+tests/capture/replay.test.ts, tests/sim/loop/replay.test.ts, tests/bots/replays.test.ts. `npx tsc --noEmit`: 0.
+`npm run build`: 0. ABOVE IT, on 5a6dc3ce (8:25:09 to 8:29:46 PM MT, /tmp/g70.log):
+`nice -n 15 npx vitest run tests/sim/boss`: 210 files, 210 passed; 3,828 tests passed, 0 failed, 1 expected
+fail, 10 skipped, 10 todo; 268.53 s. `npx tsc --noEmit`: 0. NOT RUN on 5a6dc3ce: the whole `npm test` and the
+build (one test file moved; the lead's word of 8:00 PM MT). The flag's whole lattice: NOT RUN, no file of
+src/sim/boss or of a role moves.
+
+PICKS: none new. `node tools/picks.mjs --check` on 5a6dc3ce: exit 1, "work/PICKS.md is not what a fresh
+writing gives (1952 picks in 406 files)"; the file is the lead's to write, not mine.
+
+NOT DONE: O702 (the middle bosses' moments after J 40's four); O747 (the plain-kit count, next time it
+moves); the scene's drawing of the gems and the real rider's pickup past the escape's own tick (the scene's
+and the field's); the flag's whole lattice (no file of src/sim/boss or of a role moves by this rev);
+`node tools/replay.mjs` (no file of src/
+moves). Waiting on others, not mine to move: O376, O604, O779, O842, O954, O955, O435, O436, O438, O475,
+O1062, O1067, O1117.
+
+QUESTIONS, each with my pick:
+1. The field's freePlaceAlong reads a map's wall and its gates, against the contract's word for it. MY PICK:
+   the field's builder leaves the map's edge out of it, as freePlace does (one filter); nothing on my side;
+   I make the it.fails a plain test on the head that holds the mend.
+2. A gem drawn, or one share taken up, on the very tick of the escape. MY PICK: stands as built; "from then
+   on" begins with the tick the gems are laid, and the order of the modules in a tick is not mine.
+
 ## J 51: THE LOCK of a Runner's ring and its two gates (BUILD-57 1 (c)), its sweep by field shape (1 (d)); the text on Rot, Shock, Chill and Smite on a boss's parts (Dec 4, 2026, 6:36 PM MT)
 
 agent/boss-39. THE MEASURED CODE IS d960d846eda5454608274d30a25bd00f00c8ef7b; this report alone lies above

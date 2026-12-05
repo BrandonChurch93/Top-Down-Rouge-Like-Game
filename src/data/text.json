@@ -2470,6 +2470,8 @@
     "menu.land.level": "LEVEL {level}",
     "menu.land.level_lock": "Win the level before",
     "menu.land.longest": "Longest survived {clock}",
+    "menu.land.refused_back_loadout": "BACK TO LOADOUT",
+    "menu.land.refused_back_title": "BACK TO TITLE",
     "menu.land.refused_head": "LAND NOT LOADED",
     "menu.land.refused_notice": "This land could not be loaded. Nothing is lost.",
     "menu.land.start": "START",

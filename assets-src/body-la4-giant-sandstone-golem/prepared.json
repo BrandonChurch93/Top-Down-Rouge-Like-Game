@@ -107,6 +107,11 @@
   "line": 247,
   "quote": "Painted apart: Bolted domed sandstone shield arm"
  },
+ "toDraw": {
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "line": 245,
+  "quote": "Giant 2.5x painting to be drawn separately (never bitmap-scaled)"
+ },
  "size": {
   "file": "game-plan/BALANCE-feel.md",
   "line": 240,
