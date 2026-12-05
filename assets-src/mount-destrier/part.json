@@ -600,6 +600,186 @@
         70.49
       ],
       "from": "original/t1_rings.png"
+    },
+    {
+      "name": "frost-1-horse-gallop-1",
+      "file": "frost/1-horse-gallop-1.png",
+      "anchor": [
+        -129.46,
+        206.39
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "flash-frost-1-horse-gallop-1",
+      "file": "frost/flash-1-horse-gallop-1.png",
+      "anchor": [
+        -129.46,
+        206.39
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "frost-1-horse-gallop-2",
+      "file": "frost/1-horse-gallop-2.png",
+      "anchor": [
+        -127.6,
+        210.0
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "flash-frost-1-horse-gallop-2",
+      "file": "frost/flash-1-horse-gallop-2.png",
+      "anchor": [
+        -127.6,
+        210.0
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "frost-1-horse-gallop-3",
+      "file": "frost/1-horse-gallop-3.png",
+      "anchor": [
+        -135.01,
+        177.0
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "flash-frost-1-horse-gallop-3",
+      "file": "frost/flash-1-horse-gallop-3.png",
+      "anchor": [
+        -135.01,
+        177.0
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "frost-1-horse-gallop-4",
+      "file": "frost/1-horse-gallop-4.png",
+      "anchor": [
+        -129.44,
+        201.0
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "flash-frost-1-horse-gallop-4",
+      "file": "frost/flash-1-horse-gallop-4.png",
+      "anchor": [
+        -129.44,
+        201.0
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "frost-1-horse-gallop-5",
+      "file": "frost/1-horse-gallop-5.png",
+      "anchor": [
+        -132.48,
+        224.0
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "flash-frost-1-horse-gallop-5",
+      "file": "frost/flash-1-horse-gallop-5.png",
+      "anchor": [
+        -132.48,
+        224.0
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "frost-1-horse-gallop-6",
+      "file": "frost/1-horse-gallop-6.png",
+      "anchor": [
+        -127.34,
+        228.25
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "flash-frost-1-horse-gallop-6",
+      "file": "frost/flash-1-horse-gallop-6.png",
+      "anchor": [
+        -127.34,
+        228.25
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "frost-1-horse-halt-1",
+      "file": "frost/1-horse-halt-1.png",
+      "anchor": [
+        -114.69,
+        258.0
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "flash-frost-1-horse-halt-1",
+      "file": "frost/flash-1-horse-halt-1.png",
+      "anchor": [
+        -114.69,
+        258.0
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "frost-1-horse-halt-2",
+      "file": "frost/1-horse-halt-2.png",
+      "anchor": [
+        -119.99,
+        224.0
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "flash-frost-1-horse-halt-2",
+      "file": "frost/flash-1-horse-halt-2.png",
+      "anchor": [
+        -119.99,
+        224.0
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "frost-1-horse-rear-1",
+      "file": "frost/1-horse-rear-1.png",
+      "anchor": [
+        -21.56,
+        397.0
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "flash-frost-1-horse-rear-1",
+      "file": "frost/flash-1-horse-rear-1.png",
+      "anchor": [
+        -21.56,
+        397.0
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "frost-1-horse-rear-2",
+      "file": "frost/1-horse-rear-2.png",
+      "anchor": [
+        32.14,
+        506.0
+      ],
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "flash-frost-1-horse-rear-2",
+      "file": "frost/flash-1-horse-rear-2.png",
+      "anchor": [
+        32.14,
+        506.0
+      ],
+      "from": "original/t2_frost.png"
     }
   ]
 }

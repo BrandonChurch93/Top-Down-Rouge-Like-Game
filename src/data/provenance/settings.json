@@ -11531,6 +11531,17 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "shipped_picture_side_max_px": {
+    "file": "kit/addenda/028-the-largest-side-of-a-shipped-picture.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 5
+    }
+  },
   "shot_body_max_len_L": {
     "columns": {
       "Differs by shape?": "No",

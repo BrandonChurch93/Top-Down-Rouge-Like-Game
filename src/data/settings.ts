@@ -789,6 +789,7 @@ export type SettingName =
   | "seraph.dive_step_deg"
   | "seraph.guard_range_L"
   | "seraph.reach_open_s"
+  | "shipped_picture_side_max_px"
   | "shot_body_max_len_L"
   | "shot_clear_radius_L"
   | "shot_fit_tolerance_L"
