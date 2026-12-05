@@ -68,11 +68,11 @@ const X = 0, Y = 1, W = 2, H = 3;
 const HALF = 2;
 /** LEAD-RULINGS.md l.640, LR481 (1): "the frame's band plus a quarter of `S.pad_s`" (src/ui/own-words.ts `reachHead`). */
 const QUARTER = 1 / 4;
-const worded = (el: LayoutElement): boolean => el.text !== undefined || el.text_key !== undefined;
-const isButton = (el: LayoutElement): boolean => el.role !== undefined && el.part !== undefined && worded(el);
-const moved = (el: LayoutElement, by: number): void => { if (el.box !== undefined) el.box = el.box.map((n, i) => (i === Y ? n + by : n)); };
+export const worded = (el: LayoutElement): boolean => el.text !== undefined || el.text_key !== undefined;
+export const isButton = (el: LayoutElement): boolean => el.role !== undefined && el.part !== undefined && worded(el);
+export const moved = (el: LayoutElement, by: number): void => { if (el.box !== undefined) el.box = el.box.map((n, i) => (i === Y ? n + by : n)); };
 const says = (el: LayoutElement, text: string): void => { delete el.text_key; delete el.vars; el.text = text; };
-const keyed = (el: LayoutElement, key: string): void => { delete el.text; delete el.vars; el.text_key = key; };
+export const keyed = (el: LayoutElement, key: string): void => { delete el.text; delete el.vars; el.text_key = key; };
 
 /** dk/measure.py _SENT, as the record's breaker reads it (src/ui/line-break.ts `SENT`): a sentence's end before a blank. */
 const AFTER_SENTENCE = /(?<=[.?!]["\u201d\u2019)]?) /;
@@ -91,14 +91,18 @@ const AFTER_SENTENCE = /(?<=[.?!]["\u201d\u2019)]?) /;
  * box's width (src/ui/own-words.ts `needOf`): one where the width holds the sentence. Where the table of
  * widths has not come the sentences share the box evenly (the page lays the screen again when it has).
  * Easiest to undo: `keyed(notice, PLATE_WORDS.notice)` in the place of this function's rows.
+ * `key`: the notice's words, where another plate of the same form lays its own (src/ui/fault-plate.ts).
  */
-function noticeRows(notice: LayoutElement, form: LayoutFile): LayoutElement[] {
+export function noticeRows(notice: LayoutElement, form: LayoutFile, key: string = PLATE_WORDS.notice): LayoutElement[] {
   const [x, y, w, h] = notice.box as [number, number, number, number];
-  const rows = words(PLATE_WORDS.notice).split(AFTER_SENTENCE).map((sentence, i) => {
+  const pieces = words(key).split(AFTER_SENTENCE);
+  const rows = pieces.map((sentence, i) => {
     const el = structuredClone(notice);
-    says(el, sentence);
+    // A notice of one sentence is the key's words whole: it is laid by its key, and no word of it is a piece.
+    if (pieces.length > 1) says(el, sentence);
+    else keyed(el, key);
     el.name = `${notice.name}, sentence ${i + 1}`;
-    return { el, need: needOf(el, form) };
+    return { el, need: needOf(el, form, sentence) };
   });
   const known = rows.every((row) => row.need !== null);
   const heights = rows.map((row) => (known ? row.need!.height : h / rows.length));
@@ -117,7 +121,7 @@ function noticeRows(notice: LayoutElement, form: LayoutFile): LayoutElement[] {
  * band plus a quarter of `S.pad_s`, never under `S.pad_s`) and the word stands clear of the frame's corners.
  * Where the table of widths has not come the head stands as composed (the page lays the screen again when it has).
  */
-function headOnOneLine(head: LayoutElement, panel: LayoutElement, form: LayoutFile): void {
+export function headOnOneLine(head: LayoutElement, panel: LayoutElement, form: LayoutFile): void {
   const wide = wordWidth(head, form);
   const frame = frameOf(panel);
   if (wide === null || frame === null || head.box === undefined || panel.box === undefined || !over(wide, head.box[W]!)) return;
@@ -143,7 +147,7 @@ function headOnOneLine(head: LayoutElement, panel: LayoutElement, form: LayoutFi
  * under its head (the sideways phone at one Text size) has none here. Where the table of widths has not come
  * the rule stands as composed (the page lays the screen again when it has).
  */
-function ruleUnderHead(rule: LayoutElement | undefined, head: LayoutElement, form: LayoutFile): void {
+export function ruleUnderHead(rule: LayoutElement | undefined, head: LayoutElement, form: LayoutFile): void {
   const wide = wordWidth(head, form);
   if (rule === undefined || rule.box === undefined || rule.children === undefined || head.box === undefined || wide === null || wide <= rule.box[W]!) return;
   const side = Math.min(Math.ceil(wide - rule.box[W]!) / HALF, Math.max(0, rule.box[X]! - head.box[X]!), Math.max(0, head.box[X]! + head.box[W]! - (rule.box[X]! + rule.box[W]!)));

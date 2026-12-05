@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -32,7 +32,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -1705,6 +1705,114 @@ try {
     say(hand.screen === 'level_up' && during === 0 && Array.isArray(hand.late) && hand.late.length === 0 && faults.length === 0,
       `${name}: list: from the ride's first step to its first hand drawn (${hand.steps} steps) the page asks the site for no item's picture and the loader counts no late ask: ${JSON.stringify({ screen: hand.screen, cards: hand.cards, asked: during, late: hand.late, held: hand.held, faults, fault: hand.fault })}`);
     await context.close();
+  }
+
+  // O1168: WHAT A PLAYER SEES WHEN THE LOOP THROWS IN A RIDE (the manager's BUILD-55, point 2; the lead's order
+  // of Dec 4, 2026, 9:11 PM MT: "Red first, with a throw made by a test door, in the four windows"). The page by
+  // the clock, in each of the four windows. THE TEST DOOR is the core's own `onStep`: set to a function that
+  // throws, the next step of the ride throws in the frame's callback. Read: the loop stops (no step after it);
+  // the plate is the screen, with its one control; nothing is written from the throw on, through the page put
+  // away and a focus lost; the fault's words are in the console, once, and are no fault of the page; and the
+  // one action, by each input the game takes, loads the page again: a Title with no ride and nothing halted.
+  if (only === null || only === 'fault') {
+    const DOOR = 'page-check: the throw of the test door';
+    const PLATE = 'ride_stopped';
+    const ACTION = 'fault.back_title';
+    /** The controller's buttons (src/app/inputs/gamepad.ts PAD): A, B and Menu. */
+    const PAD = { 'controller A': 0, 'controller B': 1, 'controller Menu': 9 };
+    const INPUTS = ['Enter', 'Escape', 'a click', 'a tap', ...Object.keys(PAD)];
+    /** How far the ride is ridden before the door is opened, and how long the plate is watched: a check's patience, no number of the game. */
+    const RIDDEN_TICKS = 90;
+    const WATCH_MS = 700;
+    for (const [name, size] of windows) {
+      for (const input of INPUTS) {
+        const tag = `${name}: fault, ${input}`;
+        const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1, hasTouch: input === 'a tap' });
+        const page = await context.newPage();
+        const faults = [];
+        page.on('pageerror', (e) => faults.push(String(e.message)));
+        const told = [];
+        page.on('console', (m) => { if (m.type() === 'error') told.push(m.text()); });
+        await page.addInitScript(() => { window.__pad = null; navigator.getGamepads = () => (window.__pad ? [window.__pad] : []); });
+        const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+        const until = (fn, ms, arg = null) => page.waitForFunction(fn, arg, { timeout: ms }).then(() => true, () => false);
+        const middle = (id) => run((id) => {
+          const c = document.getElementById('stage');
+          const r = c.getBoundingClientRect();
+          const k = window.game.controls().find((b) => b.id === id && b.enabled && !b.unseen);
+          return k ? { x: r.left + ((k.x + k.width / 2) / c.width) * r.width, y: r.top + ((k.y + k.height / 2) / c.height) * r.height } : null;
+        }, id);
+        const read = () => run(() => {
+          const g = window.game;
+          return { screen: g.screen(), controls: g.controls().map((c) => [c.id, c.enabled]), tick: g.state()?.clock.tick ?? null, door: window.__door ?? null, halted: g.core.halted(), sounds: JSON.stringify(g.core.soundCounts()), store: JSON.stringify(Object.entries(localStorage).sort()) };
+        });
+        await page.goto(`${site.url}?mode=live`);
+        // The page by the clock, laid for the reference window by its name (the page's own window is the check's).
+        const laid = await run(async (name) => { await window.showcase.ready; window.game.setWindow(name); return window.game.layout(); }, name);
+        await until(() => window.game.controls().some((c) => c.id === 'menu.title.ride' && c.enabled), 30000);
+        const ride = await middle('menu.title.ride');
+        if (ride !== null && !ride.fault) await page.mouse.click(ride.x, ride.y);
+        // By the keys the ride is steered by a key first: the last device is the keys, and the plate's one
+        // action is told in focus (a pointer has no ring: src/app/game.ts `focus`).
+        const keys = input === 'Enter' || input === 'Escape';
+        if (keys) { await until(() => window.game.state() !== null, 30000); await page.keyboard.press('KeyD'); }
+        // The ride is ridden RIDDEN_TICKS, or to the Pause the game itself takes at a stalled frame (src/app/core.ts
+        // `frame`: "A stalled frame is a focus lost"; a large window drawn without a graphics card stalls): a paused
+        // ride is a ride, and its loop steps on. THE DOOR IS OPENED IN THE SAME TASK that reads the ride, so that
+        // nothing steps between the reading and the door; the page is marked, so that a page loaded again is known
+        // from this one; the door counts its own calls.
+        const riding = await until(([ticks, words]) => {
+          const g = window.game;
+          const s = g.state();
+          if (s === null || s.run.end !== null || (s.clock.tick < ticks && s.run.pause === null) || s.clock.tick === 0) return false;
+          window.__before = { screen: g.screen(), tick: s.clock.tick, paused: s.run.pause !== null };
+          window.__thrown = true;
+          window.__door = 0;
+          g.core.onStep = () => { window.__door += 1; throw new Error(words); };
+          return true;
+        }, 90000, [RIDDEN_TICKS, DOOR]);
+        const before = await run(() => window.__before ?? { screen: window.game.screen(), tick: null, paused: null });
+        const halted = await until(() => window.game.core.halted() === true, 30000);
+        const at = await read();
+        // The page put away, a focus lost, the page hidden: each a road that paused and wrote before.
+        await run(() => { window.dispatchEvent(new Event('pagehide')); window.dispatchEvent(new Event('blur')); document.dispatchEvent(new Event('visibilitychange')); });
+        await page.waitForTimeout(WATCH_MS);
+        const later = await read();
+        const focus = await run(() => window.game.focus());
+        if (stills && input === INPUTS[0]) await still(page, `fault--${name}--plate`);
+        const drawn = await read();
+        const doorTold = told.filter((line) => line.includes(DOOR)).length;
+        say(laid.widthPx === size.width && laid.heightPx === size.height && riding && halted && at.screen?.id === PLATE && JSON.stringify(at.controls) === JSON.stringify([[ACTION, true]]) && at.tick !== null && at.tick >= before.tick
+          && later.tick === at.tick && drawn.tick === at.tick && at.door === 1 && later.door === 1 && drawn.door === 1 && focus === (keys ? ACTION : input === 'a click' || input === 'a tap' ? null : focus) && later.store === at.store && drawn.store === at.store && later.sounds === at.sounds && later.screen?.id === PLATE
+          && faults.length === 0 && doorTold === 1,
+          `${tag}: the throw of the test door in a ride is caught: the plate is the screen with its one control${keys ? ', in focus' : ''}, the loop steps no more: the door is called once and the tick stands (${WATCH_MS} ms watched, the page put away and a focus lost in them), the store and the sounds' counts stand as at the throw, the fault's words are told in the console once and are no fault of the page: ${JSON.stringify({ family: laid.family, window: [laid.widthPx, laid.heightPx], riding, halted, before, at: { screen: at.screen, controls: at.controls, tick: at.tick, door: at.door }, later: { tick: later.tick, door: later.door, store: later.store === at.store, sounds: later.sounds === at.sounds }, drawn: drawn.tick, focus, faults, doorTold, told: told.length, fault: at.fault ?? later.fault })}`);
+        // The one action, by this input.
+        let pressed = true;
+        if (input === 'Enter' || input === 'Escape') await page.keyboard.press(input);
+        else if (input === 'a click' || input === 'a tap') {
+          const on = await middle(ACTION);
+          pressed = on !== null && !on.fault;
+          if (pressed && input === 'a click') await page.mouse.click(on.x, on.y);
+          if (pressed && input === 'a tap') await page.touchscreen.tap(on.x, on.y);
+        } else {
+          // A controller attached at rest, then its button pressed: a press is a button down that was up.
+          await run(() => { window.__pad = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false })) }; });
+          await page.waitForTimeout(WATCH_MS);
+          const stays = await run(() => window.__thrown === true && window.game.core.halted());
+          pressed = stays === true;
+          await run((button) => { window.__pad = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: i === button })) }; }, PAD[input]);
+        }
+        const launched = await until(() => window.__thrown === undefined && window.game !== undefined && window.showcase !== undefined, 60000);
+        const fresh = launched ? await run(async () => {
+          await window.showcase.ready;
+          const g = window.game;
+          return { screen: g.screen(), ride: g.state() !== null, halted: g.core.halted(), offers: g.controls().filter((c) => c.enabled).map((c) => c.id) };
+        }) : { fault: 'the page was not loaded again' };
+        say(pressed && launched && fresh.screen?.id === 'title' && fresh.ride === false && fresh.halted === false && faults.length === 0,
+          `${tag}: the one action by ${input} loads the page again: a Title of a launch, no ride on hand, nothing halted: ${JSON.stringify({ pressed, launched, fresh, faults })}`);
+        await context.close();
+      }
+    }
   }
 } finally {
   await browser.close();

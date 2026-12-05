@@ -54,6 +54,7 @@ import { settlementOf } from './settle';
 import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
 import type { Banner } from '../ui/binders/g2/trouble';
+import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
 import { LAND_REFUSED, PLATE_MOMENT, TRY_AGAIN } from '../ui/land-refused';
 import { createStore } from './store';
 import type { MotionWord, Store } from './store';
@@ -254,12 +255,22 @@ export interface Core {
   /** The page's answer to `onLandAsk`: the land stands and the ride pressed begins, or it does not and the plate stands. */
   landAnswer(stands: boolean): void;
   /**
-   * The page's loop has thrown in a ride (src/app/ride-fault.ts; the manager's BUILD-55, point 2). RED: not built.
+   * The page's loop has thrown in a ride (src/app/ride-fault.ts; the manager's BUILD-55, point 2, l.14 to l.17 of
+   * work/manager/BUILD-55.md; the lead's order of Dec 4, 2026, 9:11 PM MT). From this call on, for good:
+   * nothing steps (a frame, a step, the page out of sight, a lost context, a focus lost, a Take over asked);
+   * the save is told (`saves.halt()`: every door of it that writes answers that it did not), so "from the throw
+   * on the page writes no record of the ride and none of the account"; the screen is the plate
+   * (src/ui/fault-plate.ts) and takes one action alone, by its control and by the way back: `onRelaunch`.
+   * The ride's state stays to be read (the picture under the plate is the ride's, stilled). With no ride on
+   * hand, or the ride ended, nothing is halted: the throw was not in a ride.
    */
   halt(): void;
   /** True from `halt` on. */
   halted(): boolean;
-  /** Called where the plate's one action is taken: the page launches anew. */
+  /**
+   * Called where the plate's one action is taken. The page launches anew there (src/app/game.ts): "that Title is
+   * a fresh launch's: nothing of the thrown page's state is carried into it". The core opens no screen itself.
+   */
   onRelaunch: (() => void) | null;
   /** Called with the account's export code where a banner's Export code is pressed: the page hands it to the player. */
   onExport: ((code: string) => void) | null;
@@ -388,6 +399,8 @@ export function createCore(options: CoreOptions): Core {
   let leaving: { why: string | null } | null = null;
   /** What `away` gave last, until the rules step again by any other road. */
   let wentAway: { state: State; why: string } | null = null;
+  /** The page's loop threw in a ride (`halt`): for good, until the page launches anew. */
+  let halted = false;
   /** The drawing context is gone; and no step by the clock until a press after it is back (l.195, I6; `contextLost`). */
   let gone = false;
   let waits = false;
@@ -1255,6 +1268,8 @@ export function createCore(options: CoreOptions): Core {
   }
 
   function step(): boolean {
+    // The loop threw in a ride: the rules take no more steps on this page.
+    if (halted) return false;
     if (sim === null) return false;
     const state = sim.state;
     // The run has ended: the results stand and the rules take no more steps. The death moment is counted by the
@@ -1371,6 +1386,8 @@ export function createCore(options: CoreOptions): Core {
   }
 
   function away(): { state: State; why: string } | null {
+    // A halted page pauses nothing and has nothing to keep: the thrown state is never given to the save (BUILD-55, 2 (a)).
+    if (halted) return null;
     if (sim === null || sim.state.run.end !== null || playback) return null;
     if (wentAway !== null) return wentAway;
     // "always clear stale input" (l.195, I6): the loop moves no stick at this input (the contract's pick); the page does.
@@ -1393,6 +1410,7 @@ export function createCore(options: CoreOptions): Core {
    * his switch is off"). Undone by handing the loop the player's value as an option.
    */
   function focusLost(): void {
+    if (halted) return;
     if (sim === null || sim.state.run.end !== null || playback) return;
     if (String(store.setting(PAUSE_ON_FOCUS_LOSS)) !== flagWords()[0]) return;
     held.push({ type: 'focusLost' });
@@ -1430,6 +1448,8 @@ export function createCore(options: CoreOptions): Core {
    * save keeps their last checkpoint.
    */
   saves?.onClaim(async (event) => {
+    // A halted page steps nothing and gives no checkpoint; the save lets the profile go by itself (saves.halt).
+    if (halted) return;
     if (sim === null || !ours || sim.state.run.end !== null) return;
     if (sim.state.run.pause === null && !playback) { held.push({ type: 'pause' }); step(); }
     if (event === ASKED && sim !== null) await saves.checkpoint(sim.saved(), PAUSED);
@@ -1462,11 +1482,22 @@ export function createCore(options: CoreOptions): Core {
       go();
     },
     onExport: null,
-    halt() { /* RED: not built */ },
-    halted: () => false,
+    halt() {
+      if (sim === null || sim.state.run.end !== null || halted) return;
+      halted = true;
+      saves?.halt();
+      // What was held for the next step goes: no step is taken to hand it to.
+      held = [];
+      queued.length = 0;
+      relay = null;
+      steering = { x: 0, y: 0 };
+      facing = undefined;
+    },
+    halted: () => halted,
     onRelaunch: null,
     // The view of a land that did not load is a screen of its own, and stays while the door is asked again.
-    screen: () => (wanted !== null && plate ? at(LAND_REFUSED, PLATE_MOMENT) : beneath()),
+    // The plate of a loop that threw in a ride stands in the place of every screen, until the page launches anew.
+    screen: () => (halted ? at(RIDE_STOPPED, FAULT_MOMENT) : wanted !== null && plate ? at(LAND_REFUSED, PLATE_MOMENT) : beneath()),
     fixed: () => fixed !== null,
     openScreen(id, moment) {
       wanted = null; landAsked = false; plate = false;
@@ -1500,6 +1531,8 @@ export function createCore(options: CoreOptions): Core {
     layout: () => lay,
     capRow: () => (sim !== null && last !== null ? last.capRow : capRowOfWindow()),
     setWindow(spec) {
+      // Under the plate of a loop that threw no step comes to end a rest: the window is laid at once, and the rules are told nothing.
+      if (halted) { win = spec; lay = layoutWindow(win); return; }
       if (sim === null || sim.state.run.end !== null) { applyWindow(spec); return; }
       // LR515 (h): the run freezes at once; after the rest the window is laid again. A change during the rest starts the rest again.
       if (relay === null) held.push({ type: 'freeze' });
@@ -1508,7 +1541,7 @@ export function createCore(options: CoreOptions): Core {
     setTextSize(pct) {
       store.setTextSizePct(pct);
       // The strip's height follows the Text size: a run that stands is told, as at a change of the window.
-      if (sim !== null && sim.state.run.end === null) held.push(viewInput());
+      if (sim !== null && sim.state.run.end === null && !halted) held.push(viewInput());
     },
     options: () => optionsNow(),
     setReduceMotion(word) { store.setReduceMotionWord(word); calmFlashing(); },
@@ -1524,7 +1557,7 @@ export function createCore(options: CoreOptions): Core {
       // A ride played back shows no lesson: its moments were reached when it was ridden (l.889, "the first time").
       if (on) { delete ui.lesson; lessonBefore = null; }
     },
-    press(body) { if (sim !== null) held.push(body); },
+    press(body) { if (sim !== null && !halted) held.push(body); },
     away,
     contextLost() {
       gone = true;
@@ -1544,6 +1577,12 @@ export function createCore(options: CoreOptions): Core {
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
     act(control, along) {
+      // The plate of a loop that threw: its one action, by its own control and by the way back, and nothing under it.
+      if (halted) {
+        if (control !== FAULT_BACK && control !== BACK) return 'none';
+        core.onRelaunch?.();
+        return 'screen';
+      }
       if (fixed !== null) return 'none';
       // The land is asked for: nothing takes a press. The plate stands: its two actions, and nothing under it.
       if (landAsked) return 'none';
@@ -1561,12 +1600,12 @@ export function createCore(options: CoreOptions): Core {
     },
     setRideDevice(device) { deviceTold = device; },
     setControllerLost(lost) {
-      if (sim === null || sim.state.run.end !== null || playback) return;
+      if (sim === null || sim.state.run.end !== null || playback || halted) return;
       ui.controllerLost = lost;
     },
     step,
     frame(frameS) {
-      if (sim === null) return 0;
+      if (sim === null || halted) return 0;
       // A lost drawing context: nothing steps by the clock until a press after it is back, and nothing is carried over.
       if (waits) { carry = 0; return 0; }
       const f = frame(carry, frameS, rules);

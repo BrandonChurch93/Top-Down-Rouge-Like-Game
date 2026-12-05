@@ -11,8 +11,22 @@ export interface FaultDoors {
   halt(): void;
 }
 
-/** RED: not built. */
-export function underCatch(_doors: FaultDoors, run: () => void): boolean {
-  run();
-  return true;
+/**
+ * Run a frame's callback under the catch. True: it ran, and the loop is asked again. False: it threw in a ride;
+ * the fault's own words were told (first: a halt that throws leaves them told), the page was halted, and the
+ * loop is not asked again ("the loop stops for good").
+ * PICK (work/manager/BUILD-55.md l.14 to l.17 rules the throw "in a ride"; (e) there only asks what a throw
+ * outside a ride shows, and rules nothing): a throw with no ride on hand is thrown on, as before this file.
+ * The plate's words ("stopped this ride") would not be true there. Undone by one line here.
+ */
+export function underCatch(doors: FaultDoors, run: () => void): boolean {
+  try {
+    run();
+    return true;
+  } catch (fault) {
+    if (!doors.riding()) throw fault;
+    doors.tell(fault);
+    doors.halt();
+    return false;
+  }
 }
