@@ -11,8 +11,9 @@
 //   node src/world/bodies/dev/flash-still.mjs --seed <seed> [--from 30] [--within 600] [--starter longbow] [--rider meet]
 //        [--windows wide,ipad,phoneUpright,phoneSideways] [--out out/work/bodies/flash]
 // The tick is found in a first ride: from second `from` the rules are ridden, for at most `within` seconds, to
-// their first tick with a held elite well inside the view, and every tick of the two seconds after it is drawn
-// and counted. Then the run is started anew and ridden to the tick found: the rules are seeded, so it is the same.
+// their first tick with a held elite well inside the view (where a window's ride holds none in that time: with
+// any held body, and the still's record says so, `heldFirst.asked`), and every tick of the two seconds after it
+// is drawn and counted. Then the run is started anew and ridden to the tick found: the rules are seeded, so it is the same.
 // Writes <out>/flash-<window>-<made|stored|none>.png and <out>/FLASH.json. assets-src/body-common/flash-proof.py
 // measures the three against each other and lays the sheet.
 import { spawnSync } from 'node:child_process';
@@ -78,13 +79,19 @@ try {
     // the first ride: the tick with the most kinds of flash, and of those the most flashes
     const best = await page.evaluate(([s, r, f, w, st, rd, into, after]) => {
       const dev = window.bodiesDev;
-      dev.ride(rd);
-      dev.startRun(r, s, true, st);
-      const first = dev.rideTo(f);
-      dev.paint('on', { flash: 'made' });
-      const hz = first.tick / first.clockS;
-      // the rules' own first tick with a held elite well inside the view (dev.ts, rideToFrozen), else with any held body
-      const held = dev.rideToFrozen(w, into, undefined, 'elite');
+      // the rules' own first tick with a held elite well inside the view (dev.ts, rideToFrozen); where the ride
+      // holds none within the time, the run is started anew and ridden to its first tick with any held body
+      let hz = 0, held = null, asked = 'elite';
+      for (const want of ['elite', undefined]) {
+        dev.ride(rd);
+        dev.startRun(r, s, true, st);
+        const first = dev.rideTo(f);
+        dev.paint('on', { flash: 'made' });
+        hz = first.tick / first.clockS;
+        held = dev.rideToFrozen(w, into, undefined, want);
+        asked = want ?? 'any';
+        if (held !== null) break;
+      }
       if (held === null) return { hz, held: null, found: null };
       let found = null;
       for (let tick = held.tick; tick < held.tick + after * hz; tick++) {
@@ -95,9 +102,10 @@ try {
         const kinds = (n.white > 0 ? 1 : 0) + (n.wash > 0 ? 1 : 0) + (n.other > 0 ? 1 : 0), all = n.white + n.wash + n.other;
         if (found === null || kinds > found.kinds || (kinds === found.kinds && n.made > found.made)) found = { tick: there.tick, clockS: there.clockS, kinds, all, made: n.made };
       }
-      return { hz, held: { tick: held.tick, part: held.part, id: held.id }, found };
+      return { hz, held: { tick: held.tick, part: held.part, id: held.id, form: held.form, asked }, found };
     }, [seed, row, from, within, starter, rider, INTO, AFTER]);
-    if (!best.found || best.found.made === 0) { failed = true; console.error(`bodies flash: ${name}: ${best.held === null ? 'the rules held no elite well inside the view' : 'no flash was laid'} within ${within} s of second ${from}`); await context.close(); continue; }
+    if (!best.found || best.found.made === 0) { failed = true; console.error(`bodies flash: ${name}: ${best.held === null ? 'the rules held no body well inside the view' : 'no flash was laid'} within ${within} s of second ${from}`); await context.close(); continue; }
+    if (best.held.asked !== 'elite') console.log(`bodies flash: ${name}: the ride held no elite well inside the view within ${within} s of second ${from}; the tick is sought after its first held body (${best.held.part}, ${best.held.form})`);
     // the second ride, to that tick: the three pictures of it
     await page.evaluate(([s, r, sec, st, rd]) => { window.bodiesDev.ride(rd); window.bodiesDev.startRun(r, s, true, st); window.bodiesDev.rideTo(sec); }, [seed, row, best.found.tick / best.hz, starter, rider]);
     for (const way of WAYS) {
