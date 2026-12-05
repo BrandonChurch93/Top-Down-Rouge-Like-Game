@@ -2,6 +2,128 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 9:41 PM MT: B ALONG 1, freePlaceAlong leaves the map's edge to its caller, as freePlace does (for T44)
+
+Branch `agent/rider-field-along`, behind B RECEIPT 1 (b7d7a234) and holding main e72159e3 (t43 landed) by a
+merge. The code's head is 21deb27d89db0b319cb547b3beda481bb220a676; above it lie the merge of main 6e017e6a,
+whose tree is 21deb27d's own (MEASURED: `git diff 21deb27d 6e017e6a`, 0 lines: main's tree is the joined
+trial head's, e19d8229, which 21deb27d already held by the merge cb82d41f), and this report. Against main
+e72159e3 the tree moves four files and this report: M src/sim/field/index.ts, A tests/sim/field/
+receipt-stages.test.ts (both B RECEIPT 1's), M src/sim/field/solids.ts, A tests/sim/field/along-walls.test.ts.
+src/data/MANIFEST.json not moved.
+
+THE ORDER (the lead, 8:31 PM MT, on the boss builder's finding, J 52 89a247f6): the contract says of
+freePlaceAlong that it reads "NO wall, a map's or a ring's: its caller holds the place to those"
+(src/sim/contract/modules.ts); freePlace leaves the map's edge out of its pad (ofMapEdge) and freePlaceAlong
+did not. "RULED: the fields mend, yours: freePlaceAlong leaves the maps edge to its caller as freePlace does."
+
+WHAT IT HOLDS
+- RED FIRST, 5d65ff61: tests/sim/field/along-walls.test.ts, 17 tests, on every walled level of land 1 (3,
+  6, 9 the Courtyard; 5, 8 the Bridge), for a gem's, a breakable's, the knight's and an elite's radius, at
+  every wall and across the gates, along the eight ways of the compass: (1) a place in the pad of a wall or
+  a gate, where a thing may lie by freePlace, comes back as it is; (2) a place in the wall itself comes
+  back as it is (the wall is the caller's); (3) the module's call says the same; and once, (4) a
+  Courtyard's pillar is no edge of the map and is still read. MEASURED before the mend: 15 failed, 2 passed
+  (the first: "radius 0 at -17.42, -18 along 1, 0: given -0.65, -18", every ask of (1) moved: 30,464 on a
+  Courtyard, 20,480 on a Bridge).
+- THE MEND, 21deb27d: src/sim/field/solids.ts, freePlaceAlong: one filter, `.filter((s) => !ofMapEdge(s))`
+  on the solids it reads, the same word freePlace has. MEASURED after: 17 of 17; tsc 0.
+- TEETH (MEASURED 9:40 PM MT, three local breaks of that one line, each put back by git checkout, the file
+  green again after: 17 of 17): gates still read: 12 failed; walls still read: 15 failed; the pillars left
+  out with the edge: 1 failed (the pillar's test).
+- NO PICK: the contract's words and the lead's ruling.
+
+THE BOSS BUILDER'S OWN TEST, WITH THE MEND (MEASURED 8:53 to 8:56 PM MT, alone): tests/sim/boss/
+escape-gems-ride.test.ts of J 52 (89a247f6), read from its branch into a throwaway copy that was deleted
+after and never committed, with ESCAPE_RIDE=all: 5 passed, 1 failed, 154 s; the one failed is its
+`it.fails` ("WANTED BY RULE 10, NOT SO TODAY: on a field with a map's wall every gem lies at the first place
+of its way where one may": "Expect test to fail"), which is the law now holding on its 180 walled escapes.
+So on the join of this sha with J 52 that one test is RED until the boss builder turns its it.fails plain
+(the lead's word: "its it.fails turns plain on that day"). The sha is mailed to it.
+
+DOES A STORED RIDE MOVE: NO, 9 of 9 (MEASURED 8:57 to 9:00 PM MT on 21deb27d, alone: `node tools/replay.mjs
+replays/*.json judged/*.json`: "replay: PASS 9 of 9 replays equal at every checkpoint and at the end"). STATED
+why: all nine are rides of land 1, level 1, an Open Field, which lays no wall and no gate.
+
+THE CALLERS OF freePlaceAlong, each in a line (STATED, read on 21deb27d; three, no other in src/):
+- the field's own breakables (src/sim/field/index.ts, placeProp): asks it only where the level has no walls
+  (`open === null`, an Open Field); on a walled map it asks freePlace. It never met a wall: did not lean.
+- the enemies' promised child past a ring's wall (src/sim/enemies/index.ts l.1839): brought inside the ring,
+  then along the way to the ring's middle. It did not lean on the wall for being inside the map (its own
+  freePlace call just above holds the place to the walls, and the place asked lies between that place and
+  the ring's middle); what moves: a child whose place inside the ring lay in the pad of a map's wall went
+  on by up to the pad and now is born there, its edge at the wall's face at the nearest, as freePlace lays
+  every other birth. No test of the enemies went red in the whole run. UNKNOWN: whether any ride reaches it.
+- the boss's gems of a Runner that got away (src/sim/boss/index.ts, gemPlace): the finding; it holds the
+  place to the walls by its own walk of freePlace after the call. It did not lean; it was held back by it.
+The breakables' other places and every birth go by freePlace, which is not touched: the enemies builder's
+law of it (a place past a bound is never given back unmoved) stands as it stood.
+
+A WORD OF THE CONTRACT THAT NOW SAYS OTHERWISE (the contract builder's to mend, not mine): src/sim/contract/
+types.ts l.1191 to l.1192 and README.md l.747 say a map's wall is read "by solidsOf, field.solidsNear,
+freePlace and freePlaceAlong as any solid". By modules.ts and the ruling neither freePlace (its pad) nor
+freePlaceAlong reads it: freePlace holds the thing inside the walls by the bounds, with no clear.
+
+THE WHOLE RUN, ALONE (MEASURED): `npm test` then `npm run build` on 21deb27d (the tree of 6e017e6a) in the
+other clone, niced, 9:01:33 PM to 9:39:56 PM MT (build to 9:40:10 PM). Beside it: reading and writing files
+and git in the first clone only, each git call with GIT_NO_LAZY_FETCH=1; no test, tsc, build or node.
+- plan values and tsc: passed. Test files 1,127 of 1,127 passed, 0 failed. Tests 17,791: 17,692 passed, 0
+  failed, 6 expected fail, 78 skipped, 15 todo. Build: exit 0.
+- Free disk at the hand-in: 5.5 GB of 25 (df, 9:40 PM MT). No new clone, worktree or node_modules.
+
+NOT DONE: the it.fails of J 52 turned plain (the boss builder's); the contract's two lines (the contract
+builder's). Nothing of the rings' walls is touched: freePlaceAlong never read a ring's wall.
+
+## Dec 4, 2026, 8:50 PM MT: B RECEIPT 1, the field's receipt through a lord's break and his death (for T44)
+
+Branch `agent/rider-field-receipt`, cut from origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017 by
+fast-forward. The code's head is d6617fb2ba0e776e2a6aa1f9781b289dda8fc6b9; this report alone lies above it.
+Against the cut the tree moves two files and this report (MEASURED, `git diff --name-status af162fd8 d6617fb2`):
+M src/sim/field/index.ts, A tests/sim/field/receipt-stages.test.ts. src/data/MANIFEST.json not moved.
+
+THE ORDER (the lead, 8:04 PM MT; the lords builder's measure of 8:02 PM MT, agent/lords-stages ff0b0d50):
+src/sim/field/index.ts read the stage `fight` alone where it stores the fight a loss ended in (exact-rules
+G7, GAME-PLAN-exact-rules.md l.105), so with the lords' switch LORD_WRITES_BREAK_AND_DYING_STAGES on, the
+receipt's fight would be null in a lord's break and in his death. "l.635 reads a stage of break or dying
+as it reads fight."
+
+WHAT IT HOLDS
+- RED FIRST, 8698d7c3: tests/sim/field/receipt-stages.test.ts, 12 tests. A lord's fight is laid by hand in
+  each stage of the contract's BossStage (no switch flipped), the run is ended by each loss route of the
+  field (death, endRun, restart, leave) and the receipt is asked. MEASURED before the mend: 10 failed, 2
+  passed (the two green by nature: "Nothing is paid for this fight record", and a stage of the fight with
+  no ring or no body holds none).
+- THE MEND, d6617fb2: a named list `IN_THE_FIGHT` = fight, break, dying (the three the contract's README
+  names for the readers of a fight's stage) and the one line reads `IN_THE_FIGHT.includes(boss.stage)`.
+  Not the warning, not `dead`: held by the test "in no other stage". MEASURED after: 12 of 12; with
+  tests/sim/field/settle.test.ts 28 of 28; tsc 0.
+- NO PICK: G7's own words ("while inside a formed boss or lord ring") and the lead's order.
+- THE RIDER'S READERS OF THE STAGE (STATED, read: src/sim/rider/index.ts l.291, l.1179, l.1354, l.1513,
+  src/sim/rider/way-out.ts l.206) all read `!== 'dead'`: they hold a break and a death as the fight already.
+
+"IT MOVES NO STORED RIDE WHILE THE SWITCH IS OFF"
+- STATED (read on d6617fb2): only src/sim/boss/lords/seam.ts l.158 writes `break` or `dying`, behind the
+  switch, which is false (l.126); so no state of a ride holds them and the line reads as it read.
+- MEASURED on main's own tree (d45fe8dc, where the stored rides are of the tree's data set) with the mend
+  laid on it uncommitted, in the other clone, alone, 8:07 to 8:11 PM MT: tests/sim/integration/stored-rides
+  .test.ts, tests/sim/boss/warlord-stored-rides.test.ts, tests/sim/field/settle.test.ts: 3 files, 22
+  passed, 0 failed; tests/bots/replays.test.ts, tests/sim/director/walls-ride.test.ts, tests/sim/boss/
+  run-stop.test.ts: 3 files, 10 passed, 1 todo, 0 failed. The clone was put back clean.
+
+THE WHOLE RUN, ALONE (MEASURED): `npm test` then `npm run build` on d6617fb2 in the other clone, niced,
+8:11:52 PM to 8:49:40 PM MT (build to 8:49:59 PM). Beside it I read and wrote files and used git in the
+first clone only (the lead's word of 5:39 PM MT): no test, tsc, build or node.
+- plan values and tsc: passed (vitest ran). Test files 1,124: 1,121 passed, 3 failed. Tests 17,768: 17,663
+  passed, 5 failed, 6 expected fail, 79 skipped, 15 todo. Build: exit 0.
+- THE THREE RED FILES ARE OF THE LEAD'S LIST OF 7:34 PM MT (expected red on the bare cut until the join):
+  tests/ui/words-made.test.ts (3 tests), tests/world/sheets/held.test.ts (1), tests/world/sheets/passed
+  .test.ts (1). Nothing else is red.
+- OF THAT LIST, NOT RED HERE: the stored-rides test (2 tests, 1 passed and 1 skipped: no stored ride is of
+  the bare cut's data set), tests/bots/replays.test.ts (4 passed), warlord-stored-rides (4 passed), and no
+  picture-memory test failed.
+
+NOT DONE: the flip of the switch (the lords builder's, after this sha and the scenes are named to it).
+
 ## Dec 4, 2026, 7:18 PM MT: the profile of the Bridge (levels 5 and 8) at the top wall: no waiting step; nothing built
 
 The lead's ruling of 7:14 PM MT: the Bridge's and the Open Field's pieces are kept "only if a profile of level 5
