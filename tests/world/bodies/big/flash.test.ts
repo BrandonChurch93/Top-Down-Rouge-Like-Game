@@ -35,8 +35,10 @@ interface Part { frames: { name: string; file: string }[]; looks: { sets: Record
 const partOf = (part: string): Part => JSON.parse(readFileSync(join(ROOT, 'assets-src', part, 'part.json'), 'utf8')) as Part;
 /** The keys of a part: the frames its one look names, clip by clip. */
 const keysOf = (part: Part): string[] => Object.values(part.looks[0]!.sets).flat();
-/** The folder of a part that holds each key's shape in white, and the folder of its keys. */
-const SHAPES = 'flash', PLAIN = 'keys';
+/** The folder of a part that holds each key's shape in white. */
+const SHAPES = 'flash';
+/** The file of a key, as the part names it: a key of a body painted in layers may stand in a folder of its own. */
+const fileOf = (part: Part, key: string): string => part.frames.find((f) => f.name === key)!.file;
 const CHANNELS = 4, FULL = 0xff;
 
 /** How many bytes of a stored shape are not the rule's: white, as clear as the key's own pixel, a clear pixel nothing. */
@@ -63,10 +65,10 @@ describe('1. the rule, to every file: a big body\'s stored shape is its key\'s o
   let files = 0;
   for (const name of PARTS) {
     it(`${name}: every key has its shape beside it, of the key's size, and no byte of it is off the rule`, () => {
-      const keys = keysOf(partOf(name));
+      const part = partOf(name), keys = keysOf(part);
       expect(keys.length).toBeGreaterThan(0);
       for (const key of keys) {
-        const plain = readPng(join(ROOT, 'assets-src', name, PLAIN, `${key}.png`)), shape = readPng(join(ROOT, 'assets-src', name, SHAPES, `${key}.png`));
+        const plain = readPng(join(ROOT, 'assets-src', name, fileOf(part, key))), shape = readPng(join(ROOT, 'assets-src', name, SHAPES, `${key}.png`));
         expect([shape.width, shape.height], key).toEqual([plain.width, plain.height]);
         expect(`${key}: ${off(plain.rgba, shape.rgba)} bytes off`).toBe(`${key}: 0 bytes off`);
         files++;

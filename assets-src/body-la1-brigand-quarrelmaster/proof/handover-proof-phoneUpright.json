@@ -1,0 +1,135 @@
+{
+ "window": "phoneUpright",
+ "pxPerL": 96.4417,
+ "drawnL": 1.85,
+ "planPx": 178.4,
+ "cellPx": [
+  285,
+  339
+ ],
+ "rows": [
+  {
+   "layer": "bow",
+   "aimsDeg": [
+    -30,
+    -45,
+    -60,
+    -75,
+    -90
+   ],
+   "hoodOver": false
+  },
+  {
+   "layer": "bowUp",
+   "aimsDeg": [
+    -30,
+    -45,
+    -60,
+    -75,
+    -90
+   ],
+   "hoodOver": true
+  },
+  {
+   "layer": "bow",
+   "aimsDeg": [
+    30,
+    45,
+    60,
+    75,
+    90
+   ],
+   "hoodOver": false
+  },
+  {
+   "layer": "bowDown",
+   "aimsDeg": [
+    30,
+    45,
+    60,
+    75,
+    90
+   ],
+   "hoodOver": false
+  }
+ ],
+ "paintedLineDeg": {
+  "bow": -6.94,
+  "bowUp": -35.28,
+  "bowDown": 37.69
+ },
+ "turnedByDeg": {
+  "bow at -30": -23.1,
+  "bow at -45": -38.1,
+  "bow at -60": -53.1,
+  "bow at -75": -68.1,
+  "bow at -90": -83.1,
+  "bowUp at -30": 5.3,
+  "bowUp at -45": -9.7,
+  "bowUp at -60": -24.7,
+  "bowUp at -75": -39.7,
+  "bowUp at -90": -54.7,
+  "bow at 30": 36.9,
+  "bow at 45": 51.9,
+  "bow at 60": 66.9,
+  "bow at 75": 81.9,
+  "bow at 90": 96.9,
+  "bowDown at 30": -7.7,
+  "bowDown at 45": 7.3,
+  "bowDown at 60": 22.3,
+  "bowDown at 75": 37.3,
+  "bowDown at 90": 52.3
+ },
+ "lineWideL": 0.25,
+ "pivotOnCanvas": [
+  630.8,
+  485.5
+ ],
+ "still": {
+  "file": "out/work/giants/hm/la1-2/stills/la1-2-none-seed-0-phone-upright-s5727-phoneUpright.png",
+  "sha256": "330105ee1480f48398d6fdb5be39d65500ba56fb213f15a0a4ff2ba8c2d1e8af",
+  "said": "the upright phone as the game drew it on level LA1.2, my ride out/work/giants/hm/la1-2/la1-2-none-seed-0-phone-upright.json at tick 5627; the upright phone's view was no wider in a fight in my rides of LA1.1 and LA4.1"
+ },
+ "floor": {
+  "palest": {
+   "atPx": [
+    595,
+    1934
+   ],
+   "luminance": 0.24947777462347312
+  },
+  "darkest": {
+   "atPx": [
+    0,
+    914
+   ],
+   "luminance": 0.2076768700864566
+  }
+ },
+ "cutsSearched": 69,
+ "layers": {
+  "body": {
+   "sheet": "original/t1_body.png",
+   "sha256": "2162a54cb4bfa2b3c65a45e58408b90332c4fc40b6b7838714929073aa5676ea"
+  },
+  "bow": {
+   "sheet": "original/t1_arms.png",
+   "sha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3"
+  },
+  "bowUp": {
+   "sheet": "original/t1_aim_up.png",
+   "sha256": "0350cc8c633930991f0bee6a474b384835c8ce34d3d32480c537732df41cc501"
+  },
+  "bowDown": {
+   "sheet": "original/t1_aim_down.png",
+   "sha256": "aa70d35748777954823981bcbe53d06f2ec8fd2b8a590fc863662c3cdd20b135"
+  }
+ },
+ "tree": "TREE: d4eb31e2b3aa27ff9489af1d4606a8544f8f6ea3, no uncommitted file of src/ or assets-src/",
+ "sheets": [
+  {
+   "sheet": "Dusk Knight - Work In Progress - Brigand Quarrelmaster second sheet, upright phone, the level bow and the painted aims turned 30 to 90 up and down at 100 percent on land 1's painted floor - 1485x3396.jpg",
+   "bytes": 2027794
+  }
+ ]
+}

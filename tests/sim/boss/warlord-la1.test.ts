@@ -153,7 +153,7 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
     }
   });
 
-  it('the standard carries the contract\'s form of a part (CONTRACT 3, B15); the weapons\' reader of the aim reads it as it reads its boss, and their reader of Smite reads it as a thing: no Smite (the lead\'s ruling of Dec 4, 2026, 4:28 PM MT)', () => {
+  it('the standard carries the contract\'s form of a part (CONTRACT 3, B15); the weapons\' reader of the big reads it as a thing and not as its boss: not big (the lead\'s ruling of Dec 5, 2026, 3:53 AM MT, O1229), and their reader of Smite reads it as a thing: no Smite (the lead\'s ruling of Dec 4, 2026, 4:28 PM MT)', () => {
     for (const strong of [false, true]) {
       const f = chief(strong);
       untilPhase(f, 'tell', 'call');
@@ -162,10 +162,14 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
       expect(PART_FORM).toBe('part');
       expect(part.form).toBe('part');
       expect(events(f, 'enemySpawned')).toMatchObject([{ type: 'enemySpawned', id: part.id, form: 'part' }]);
-      // "A reader that sorts by form treats a part as the boss's: aimed at and hit like the boss". The
-      // weapons' reader a test can call says of it what it says of the Warchief (src/sim/weapons/frame.ts):
-      // big (the aim of the weapons that take the big first). A body of the boss's with the form of an
-      // event is not.
+      // "A reader that sorts by form treats a part as the boss's: aimed at and hit like the boss". NOT BIG.
+      // RULED by the lead, Dec 5, 2026, 3:53 AM MT (O1229): "a part that is a THING is NOT big: the big-first
+      // weapons and the flash's order read bodies (the plan's bosses, Giants and elites); a thing is aimed at
+      // only by a weapon's plain rule where it may be hit at all." The weapons' reader a test can call
+      // (src/sim/weapons/frame.ts, `isBig`) says big of the Warchief and not of the standard, with the state
+      // and without; the expect on the standard was `true` until the weapons' mend of that ruling and is moved
+      // with the rule by the weapons' builder on this file's owner's yes (J2, 4:01 AM MT). A body of the
+      // boss's with the form of an event is not big either.
       // NO SMITE on it. RULED by the lead, Dec 4, 2026, 4:28 PM MT, for every part that is a thing
       // (BALANCE-build.md l.89 "Elites, giants, bosses and lords all qualify. An ordinary helper does not
       // inherit its caller's class"): "a part says for itself whether it takes Smite, and the default is
@@ -180,7 +184,8 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
       expect(isBig(f.body)).toBe(true);
       expect(stepped(f.body)).toBe(true);
       expect(stepped(f.body, f.state)).toBe(true);
-      expect(isBig(part)).toBe(true);
+      expect(isBig(part)).toBe(false);
+      expect(isBig(part, f.state)).toBe(false);
       expect(stepped(part)).toBe(false);
       expect(stepped(part, f.state)).toBe(false);
       expect(smites(f.state, f.body)).toBe(true);

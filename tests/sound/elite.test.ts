@@ -12,10 +12,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { eliteMoveSoundLines, soundCues, views } from '../../src/data/index';
+import { eliteMoveDeathLines, eliteMoveSoundLines, soundCues, views } from '../../src/data/index';
 import type { EliteMoveCard } from '../../src/data/index';
 import type { EnemyForm, SimEvent } from '../../src/sim/index';
-import { CUE_IDS, ELITE_FALL_CUES, ELITE_RATE, KEY_JOIN, SoundCounter, SoundEngine, SoundSession, cuesOf, eliteLines, isLoop, movesOf, pairing } from '../../src/sound/index';
+import { CUE_IDS, ELITE_FALL_CUES, ELITE_RATE, KEY_JOIN, SoundCounter, SoundEngine, SoundSession, cuesOf, eliteFallCuesFitting, eliteFallLines, eliteLines, isLoop, movesOf, pairing } from '../../src/sound/index';
 import type { ContextLike, GainLike, Signal, SourceLike } from '../../src/sound/index';
 import { ROOT } from './gen/pairing-gen';
 import { SOUND_TEST_LIMIT_MS } from './limits';
@@ -135,10 +135,38 @@ describe('the elite form of a regular\'s move: the regular\'s sound at the plan\
     }
   });
 
+  it('reads what goes low at an elite\'s fall from the data\'s row of the cards played at a death, line by line', () => {
+    const onDeath = view.onDeath;
+    expect(onDeath.order.length).toBe(view.counts.onDeathCards);
+    expect(onDeath.order.length).toBeGreaterThan(0);
+    /** The data's rows, flat: a cue, and a line that starts it at the rate where the body that fell is an elite. */
+    const rows = onDeath.order.flatMap((card) => Object.entries(onDeath.cards[card]!.cues).flatMap(([cue, lines]) => lines.map((line) => ({ card, cue, ...line }))));
+    expect(rows.length).toBeGreaterThan(0);
+    const cues = [...new Set(rows.map((row) => row.cue))];
+    expect(Object.keys(eliteFallLines)).toEqual(cues);
+    expect([...ELITE_FALL_CUES]).toEqual(cues);
+    for (const cue of cues) {
+      expect(eliteFallLines[cue], cue).toEqual(eliteMoveDeathLines(cue));
+      expect(CUE_IDS, cue).toContain(cue);
+      expect(isLoop(cue), cue).toBe(false);
+    }
+    for (const row of rows) {
+      // A row is the regular's own line: the pairing fires the cue at the same signal, at its own rate.
+      expect(pairing[row.cue]!.some((pair) => pair.trigger === row.trigger && pair.key === row.key), `${row.cue} ${row.key}`).toBe(true);
+      expect(eliteFallCuesFitting({ trigger: row.trigger, key: row.key }), `${row.cue} ${row.key}`).toContain(row.cue);
+    }
+    // No second reading stands beside the data's row: the file that says what goes low derives nothing from the
+    // cards with no line (the PICK of SOUND 31, undone here).
+    const low = readFileSync(join(ROOT, 'src/sound/low.ts'), 'utf8');
+    expect(low).toContain('views.eliteMoveSounds.onDeath');
+    expect(low).not.toContain('PICK');
+  });
+
   it('the fall of an elite whose regular sounds at its fall: that sound at the rate, the body\'s own fall as it is (the ruling)', () => {
     /** The cards whose regular's move sounds at no beat of an attack: the data lays no line for them. */
     const atFall = cards.filter((card) => card.lines === 0);
     expect(atFall.map((card) => card.card)).toEqual((['Backlog Brood, elite Splitter on death'] satisfies EliteMoveCard[]));
+    expect(view.onDeath.order, 'the data\'s row of the cards played at a death names the same cards').toEqual(atFall.map((card) => card.card));
     // The second reading of which cues those are: the cues of the list named by the regular's attack (the
     // pairing's maker reads them so: tests/sound/gen/pairing-gen.ts, "Split on a fall").
     const named = CUE_IDS.filter((cue) => atFall.some((card) => String(soundCues[cue as keyof typeof soundCues]?.['name']).startsWith(`${card.regularAttack} `)));

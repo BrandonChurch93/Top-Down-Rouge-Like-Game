@@ -30,6 +30,14 @@ export interface WorldDoor {
    * Absent on a door that names none (the door before that word): nothing is sent then, as before.
    */
   sheets?(level: string): readonly Texture[];
+  /**
+   * The level that follows the one BEING PLAYED is fetched ahead (the sheets builder's word of Dec 5, 2026,
+   * 3:57 AM MT: "the door itself names what follows it (the same land's next level; nothing after a land's
+   * last) and asks the net for the sheet files of that level's groups that do not stand: a plain fetch into
+   * the browser's own cache, NOT decoded, no texture made, nothing for the card. It returns nothing, never
+   * throws, never rejects, writes no fault"). Absent on a door that fetches nothing ahead.
+   */
+  ahead?(level: string): void;
 }
 /**
  * The renderer's own call that lays a picture on the card now (PixiJS 8: `renderer.texture.initSource` of the
@@ -127,6 +135,11 @@ export class WorldBoot {
   private coming: Promise<void> | null = null;
   /** The ride's list as it was last told, and its coming while a ride that begins waits for it. */
   private listed: string | null = null;
+  /**
+   * The family of the window the page last said (src/ui/paint.ts `WindowTeller`: the kit reads the family at its
+   * first use and at every telling); null until the page first says one.
+   */
+  private family: string | null = null;
   private listing: Promise<void> | null = null;
   /** The land asked for has answered. */
   private entered = false;
@@ -162,6 +175,23 @@ export class WorldBoot {
   }
 
   /**
+   * THE LEVEL AFTER THE ONE PLAYED IS FETCHED AHEAD (the lead's order of Dec 5, 2026, 3:51 AM MT, for the
+   * level that loads its own bodies): the door's `ahead` is called ONCE a level that begins, when its land has
+   * answered and its sheets went to the card. Nothing waits for it: the word returns nothing, and what it
+   * fetches is decoded and sent to the card at that next level's own `enter` and `sheets`, not here (NO WAIT
+   * INSIDE A RIDE). Nothing on a door without the word. A word that throws all the same stops nothing.
+   * PICK (the order names the call and the settled word names "ONCE a level"; neither names a level that does
+   * not start): a level a pack of which exists and does not stand (`missing`, R119) asks nothing ahead, since
+   * the press asks its land twice and the level is not played. Easiest to undo: the one `refused` line.
+   */
+  private ahead(level: string): void {
+    if (this.door.ahead === undefined) return;
+    const refused = (this.door.missing?.(level).length ?? 0) > 0;
+    if (refused) return;
+    try { this.door.ahead(level); } catch { /* the level's own `enter` asks for what did not come */ }
+  }
+
+  /**
    * A level begins. The same level again (Retry, Restart) keeps its pictures; another level leaves the one
    * before first. The promise answers when the scene may be shown: true painted, false on stand-ins.
    */
@@ -177,6 +207,7 @@ export class WorldBoot {
       this.entered = true;
       // What stands is sent to the card before this answers (`card`): the shared pack's sheets too where the land's do not stand.
       this.send(level);
+      this.ahead(level);
       return painted;
     });
     this.entered = false;
@@ -277,10 +308,21 @@ export class WorldBoot {
    * its slot's picture and no hand waits. Easiest to undo: `listing` out of `entering`.
    * `run` after `over` with the same list (a screen behind the pause is shut): the ride's pictures never went,
    * nothing is waited for. `run` with no list is the telling of a kit that speaks none: as before, not waited.
+   * THE WINDOW'S FAMILY (`family`; kit/REQUESTS.md R132, the helper's word of Dec 5, 2026, 4:13 AM MT: "tell
+   * `hold('menus')` again when the window's family changes (a turn)"): a row of the kit may be one family's alone
+   * (the Title's painting), and the kit reads the family at each telling. The page says the family with every
+   * asking; where it is another than the last and the menus stand, the menus are told AGAIN and waited for as
+   * at their first telling (the kit lets the old family's painting go and takes the new). The first family said
+   * is the one the kit loaded in: nothing is told. Inside a ride and at the time over one a change tells
+   * nothing: no row of those times is a family's alone, and the menus told after it read the family then.
+   * A caller that says no family is as before.
    */
-  holds(kit: TakesHold, word: Hold, asked?: readonly string[]): Promise<void> | null {
+  holds(kit: TakesHold, word: Hold, asked?: readonly string[], family: string | null = null): Promise<void> | null {
     const list = word !== 'run' || asked === undefined ? null : asked.join('\n');
-    if (word === this.held && (word !== 'run' || list === this.listed)) return null;
+    // A TURN AT THE MENUS (`family`, above): the window's family is another than the one last said.
+    const turned = family !== null && this.family !== null && family !== this.family;
+    if (family !== null) this.family = family;
+    if (word === this.held && (word !== 'run' || list === this.listed) && !(turned && word === 'menus')) return null;
     const from = this.held;
     const fresh = list !== this.listed;
     this.held = word;

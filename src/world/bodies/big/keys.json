@@ -358,6 +358,23 @@
     "death": 3,
     "ram-recovery": 3
    }
+  },
+  "body-la1-brigand-quarrelmaster": {
+   "pack": "la1",
+   "look": "enemy_la1_brigand_quarrelmaster",
+   "form": "boss",
+   "clips": {
+    "move": 4,
+    "rest": 3,
+    "flinch": 1,
+    "entry": 3,
+    "death": 3,
+    "open": 2,
+    "brace": 1,
+    "bow": 4,
+    "bowdown": 1,
+    "hood": 1
+   }
   }
  }
 }
