@@ -37,6 +37,8 @@ import { bodyTopL } from '../../world/bodies/top';
 import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarLift, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
+/** The kind of the rules' overlay that is the Revive prompt (src/sim/contract/types.ts, ReviveOverlay; exact-rules G1). */
+const OVERLAY_REVIVE: NonNullable<State['run']['overlay']>['kind'] = 'revive';
 /**
  * The marks of an event that carry the bit `reduceMotion` while the option is on: the ones a painter moves.
  * The two rings the model lays itself (the going's cue and the coming's) carry it too, where they are laid:
@@ -81,8 +83,9 @@ interface Effect {
   owner: number;
   overLook: string;
   overForm: EnemyForm | '';
+  /** A number: as above. A spark: the radius of the body it struck, as of the hit's step (0 where the hit had no body). */
   overR: number;
-  /** A burst: the form of the body that died. Else ''. */
+  /** A burst: the form of the body that died. A spark: the form of the body it struck ('' where the hit had no body). Else ''. */
   form: string;
   /** A spark and a burst: the direction of the blow, in radians. Else 0. */
   angle: number;
@@ -891,7 +894,19 @@ export class SceneModel {
         if (!byEnemy) this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
         // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below); of a blast no
         // way from the knight (kinds.ts, NO_BLOW_ANGLE).
-        this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false).angle = byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
+        const spark = this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+        spark.angle = byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
+        // The spark names the body it struck: its form in `form` and its radius in `size2`, as of this step,
+        // stamped here and never read from the body again (the lead's ruling of Dec 5, 2026, 2:58 AM MT: "the
+        // struck body's FORM and its RADIUS ... as of the event's step, stamped when the item is made, not the
+        // body's id (a spark can outlive its body by a step)"; on a giant the painter lays the glint at the
+        // body's mid height and not a ring about its feet). Its place and its size stay the hit's place and a
+        // loose thing's size. A hit on a body the state no longer holds: no form, no radius, as it was.
+        const struck = enemyById(state, e.id);
+        if (struck) {
+          spark.form = struck.form;
+          spark.overR = struck.radius;
+        }
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
         if (!byEnemy) this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
@@ -2084,7 +2099,13 @@ export class SceneModel {
     // PICK (no line of the plan orders a body's health mark among the bodies; game-plan/BALANCE-feel.md l.19
     // on makes the knight the first thing read): the marks lie under the knight, so that none hides him.
     // None over a body whose health the large bar at the top shows (kinds.ts, barAtTopShows: BUILD-37, 5).
+    // None at all while the Revive prompt is up (the lead's ruling of Dec 5, 2026, 2:15 AM MT: "NO ENEMY'S
+    // BAR WHILE THE REVIVE PROMPT IS UP ... a Rammer's bar 0.18 L from him reads as his; the bars come back
+    // on the step the prompt closes"): the prompt is the rules' overlay of the kind `revive`, read on every
+    // picture, nothing kept.
+    const barsHidden = state.run.overlay !== null && state.run.overlay.kind === OVERLAY_REVIVE;
     for (const e of bodies) {
+      if (barsHidden) break;
       if (!FORMS_WITH_HEALTH.includes(e.form) || barAtTopShows(state, e.id)) continue;
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
@@ -2611,7 +2632,8 @@ export class SceneModel {
     // The player's word on motion, on the marks a painter moves (the effects' painter's ask of Dec 3, 2026,
     // 2:43 PM MT: "set the bit on every `ring` item while the option is on (also `spark` and `burst`)").
     it.flags = this.reduceMotion && STILLED.includes(fx.kind) ? fx.flags | FLAG.reduceMotion : fx.flags;
-    it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : 0;
+    // A number: how far it starts over its body. A spark: the radius of the body it struck (onEvent, enemyHit).
+    it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : fx.kind === 'spark' ? fx.overR : 0;
     it.form = fx.form;
     it.angle = fx.angle;
     if (fx.line !== undefined) it.state = fx.line;
