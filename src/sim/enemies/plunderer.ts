@@ -440,8 +440,19 @@ export const plunderer: Hand = {
     return 'busy';
   },
 
-  hold(): void {
-    // One hazard, the module's to shift (ai.hz); the escape's clock is the level's and runs on.
+  hold(state: State, _ctx: Ctx, e: Enemy): void {
+    // One hazard, the module's to shift (ai.hz). The burst and the rest after it are clocks of the body
+    // (BALANCE-build.md l.94, LR80, "its body and all its clocks stop ... At the thaw the body, clocks and
+    // marks resume from the same point"): what is left of each at the freeze is left at the thaw. One that
+    // is over is not moved, so a freeze gives no step of a Sprint and takes none of a rest.
+    // PICK (ENEMIES-behaviours.md l.488, "Start `gold_runner_escape_s` on first visible entry ... Do not escape
+    // before that clock expires", says nothing of a freeze; BALANCE-build.md l.94 says "all its clocks"): the
+    // escape's clock (seenAt) runs on through a freeze, as built since the hand was made. The lead's to
+    // rule. To undo: shift seenAt here by a tick while it is set.
+    const play = playOf(e);
+    const tick = state.clock.tick;
+    if (tick < play.burstUntil) play.burstUntil += 1;
+    if (tick < play.restUntil) play.restUntil += 1;
   },
 
   leave(state: State, _ctx: Ctx, e: Enemy): void {

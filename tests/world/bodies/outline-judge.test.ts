@@ -21,6 +21,10 @@ const FILE = join(ROOT, 'assets-src/body-common/proof/outline-judge.json');
 const MINE: [string, string][] = [
   ['body-la1-boar-raider', 'regular'], ['body-la1-gargoyle-hound', 'regular'],
   ['body-la1-boar-raider-elite', 'elite'], ['body-la1-gargoyle-hound-elite', 'elite'], ['body-la1-ogre-knight', 'regular'],
+  // the knight's painter's two parts, whose lines of the register are this folder's (index.ts, PAINTED): judged
+  // before they are packed (rule 7 of kit/addenda/027-the-outlines-pale-line.md), and held as the five are, so
+  // a bake of theirs after the judge's run is red here until the judge has run again
+  ['body-la1-brigand-crossbowman', 'regular'], ['body-la1-warhorn-herald', 'regular'],
 ];
 interface Place { worst: number; best: number; patches: number[] }
 interface Judge {

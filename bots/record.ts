@@ -54,7 +54,7 @@ export function readReplayLines(readme: string): ReplayLine[] {
  * not reach an end without error, a replay that does not play equal from its file, or a run that now ends
  * another way than its line said (the words of what it proves may no longer hold: another seed is chosen by hand).
  */
-export function recordCommand(folder: string, sim: SimApi, io: CommandIo, buildCommit = '', rules = '', strip?: HudStrip): CommandResult {
+export function recordCommand(folder: string, sim: SimApi, io: CommandIo, buildCommit: string, rules: string, strip: HudStrip): CommandResult {
   if (!sim.createSim) throw new Error('src/sim/index.ts gives no createSim: the loop of the rules (src/sim/loop/) is not on this branch yet');
   const readmeFile = `${folder}/README.md`;
   const readme = io.read(readmeFile);
@@ -70,12 +70,12 @@ export function recordCommand(folder: string, sim: SimApi, io: CommandIo, buildC
   wanted.forEach((want, i) => {
     try {
       // The view the app tells (bots/bar-view.ts): the strip of the level's first bar at the start, the next kind's as the app's step() tells it.
-      const barView = barViewOf(strip?.bar, data, want.level, viewOfKind);
+      const barView = barViewOf(strip.bar, data, want.level, viewOfKind);
       const tell = barView.teller();
       const start = riderStart(want.rider, { level: want.level, view: barView.start, modelWay: false, data });
       const run: SimLike = sim.createSim!(structuredClone(start), want.seed, capRow, sim.buildModules(), { data, buildCommit });
       const mind = makeMind({ data, seed: want.seed, score, recipes, modelWay: false, lord: levelFactsOf(want.level, data).lord });
-      const replay = playRun(run, mind, { data, aliveAtS: [], ...(tell ? { tell } : {}) }).replay;
+      const replay = playRun(run, mind, { data, aliveAtS: [], tell }).replay;
       const text = `${JSON.stringify(replay)}\n`;
       const end = replay.end;
       if (end === null) throw new Error('the run reached no end');
