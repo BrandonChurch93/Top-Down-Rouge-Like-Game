@@ -245,7 +245,9 @@ export async function traceMeasures(rules) {
  * the weapons he holds, each as `item:rank:form`, joined by commas, the mount's mutation as `element:stage`
  * joined by commas with the elements at the last stage apart (`mutationFinal`; none without `measures`), the
  * pickups that lie in the view (field.pickups) and the enemies in the view whose body shows a status
- * (Enemy.shown, the weapons' own list of what the scene draws).
+ * (Enemy.shown, the weapons' own list of what the scene draws), and the barriers that stand (barriersOf):
+ * `barriers` each as `id:what` joined by commas (empty: none stands), `barriersInView` how many of them
+ * touch the view.
  * @param {object} state
  * @param {number} step
  * @param {{ finalStage?: number }} [measures] traceMeasures()
@@ -270,6 +272,7 @@ export function factsOf(state, step, measures = {}) {
   const boss = state.boss;
   const mountSpeed = state.build.derived.mountSpeed;
   const stages = Object.entries(state.build.mutation ?? {});
+  const standing = barriersOf(state);
   return {
     step, inView, overlay: overlay === null ? null : overlay.kind, stage: overlay !== null && typeof overlay.stage === 'string' ? overlay.stage : null,
     paused: state.run.pause !== null, boss: boss === null ? null : { fight: boss.fight, last: boss.last, stage: boss.stage }, bossMarks, ended: state.run.end !== null,
@@ -278,7 +281,108 @@ export function factsOf(state, step, measures = {}) {
     mutation: stages.map(([element, stage]) => `${element}:${stage}`).join(','),
     mutationFinal: measures.finalStage > 0 ? stages.filter(([, stage]) => stage >= measures.finalStage).map(([element]) => element).join(',') : '',
     pickupsInView, statusInView,
+    barriers: standing.map((b) => `${b.id}:${b.what ?? ''}`).join(','), barriersInView: standing.filter((b) => b.inView).length,
   };
+}
+
+/** How far a solid's shape reaches from its centre along x and along y (src/sim/contract/types.ts, SolidShape: a capsule's spine runs (hx, hy) each way, thickened by r). */
+const reachOf = (shape) => (shape.kind === 'capsule' ? { x: Math.abs(shape.hx) + shape.r, y: Math.abs(shape.hy) + shape.r } : { x: shape.r, y: shape.r });
+
+/**
+ * THE FACT THAT A BARRIER STANDS (the lead's word of Dec 5, 2026, 3:01 PM MT, on the mapper's row O1671):
+ * the barriers of a state, as the field alone holds them (state.field.barriers, src/sim/contract/types.ts,
+ * Barrier), in the field's order. Each with its id, what it is (`what`, the maker's word: null where the
+ * maker said none), who laid it, the world tick of its raise (`from`, written by the field since T49: null
+ * on a barrier of a field that writes none, and no tick is made up), the tick it stands until, its middle
+ * and whether its shape touches the view. No number is typed: the view is the state's, the shape the field's.
+ * @param {object} state
+ */
+export function barriersOf(state) {
+  const { view } = state;
+  return (state.field?.barriers ?? []).map((b) => {
+    const reach = reachOf(b.shape);
+    return {
+      id: b.id, what: typeof b.what === 'string' ? b.what : null, owner: b.owner,
+      from: Number.isInteger(b.from) ? b.from : null, until: b.until, x: b.shape.x, y: b.shape.y,
+      inView: Math.abs(b.shape.x - view.x) <= view.w / 2 + reach.x && Math.abs(b.shape.y - view.y) <= view.h / 2 + reach.y,
+    };
+  });
+}
+
+/**
+ * The raises of a ride, kept step by step: `note(state, step)` after each step, `raises` the list in the
+ * order they were raised. A raise is one barrier from the first step it stands after to the first step it
+ * stands after no more:
+ *   `step`       the first step after which it stands (the picture of that step holds it: `--clock step`);
+ *   `tick`       the world tick the field wrote at the raise (null where the field writes none);
+ *   `inViewStep` the first step after which it stands inside the view (null: never while it stood);
+ *   `endStep`    the first step after which it stands no more (null: it stood at the ride's last step).
+ * The steps are counted here from the play; nothing of them is typed.
+ */
+export function raiseBook() {
+  const open = new Map();
+  const raises = [];
+  return {
+    raises,
+    note(state, step) {
+      const now = barriersOf(state);
+      const ids = new Set(now.map((b) => b.id));
+      for (const [id, raise] of open) {
+        if (ids.has(id)) continue;
+        raise.endStep = step;
+        open.delete(id);
+      }
+      for (const b of now) {
+        let raise = open.get(b.id);
+        if (raise === undefined) {
+          raise = { id: b.id, what: b.what, owner: b.owner, step, tick: b.from, until: b.until, x: b.x, y: b.y, inViewStep: null, endStep: null };
+          open.set(b.id, raise);
+          raises.push(raise);
+        }
+        if (raise.inViewStep === null && b.inView) raise.inViewStep = step;
+      }
+    },
+  };
+}
+
+/**
+ * The raises of a replay: the file played once from its start (the rules refuse a file of another data set
+ * or format by name), every step noted in a book. Gives the raises, the hash of the last state and the end.
+ * @param {{ sim: object, data: object }} rules
+ * @param {object} replay
+ */
+export function raisesOf(rules, replay) {
+  const { sim, data } = rules;
+  sim.refuseReplay(replay, data);
+  const inputs = new Map();
+  for (const input of replay.inputs) {
+    const { tick, ...body } = input;
+    if (inputs.has(tick)) inputs.get(tick).push(body);
+    else inputs.set(tick, [body]);
+  }
+  const run = sim.createSim(structuredClone(replay.start), replay.seed, replay.capRow, sim.buildModules(), { data, buildCommit: replay.buildCommit ?? '' });
+  const book = raiseBook();
+  book.note(run.state, 0);
+  for (let step = 0; step < replay.steps; step++) {
+    run.step(inputs.get(step) ?? []);
+    book.note(run.state, step + 1);
+  }
+  return { raises: book.raises, hash: run.hash(), end: run.state.run.end === null ? null : { ...run.state.run.end }, state: run.state };
+}
+
+/**
+ * One raise in words, for a list of moments: where it stands on the steps' clock, what it is, whose, the
+ * world tick of the raise, whether a picture of that step shows it and how long it stood.
+ * @param {object} raise a raise of raiseBook()
+ * @param {number} stepHz the data's step rate
+ */
+export function raiseWords(raise, stepHz) {
+  const second = (step) => (step / stepHz).toFixed(2);
+  const seen = raise.inViewStep === null ? 'never in the view while it stood'
+    : raise.inViewStep === raise.step ? 'in the view at the raise'
+      : `out of the view at the raise, first in it at second ${second(raise.inViewStep)} (step ${raise.inViewStep})`;
+  const stood = raise.endStep === null ? 'stands at the ride\'s last step' : `stood to second ${second(raise.endStep)} (step ${raise.endStep})`;
+  return `second ${second(raise.step)} (step ${raise.step}): a barrier stands, ${raise.what === null ? 'its maker says not what' : `the ${raise.what}`} of ${raise.owner} (id ${raise.id}), raised at world tick ${raise.tick === null ? 'not written by this field' : raise.tick}, until tick ${raise.until}; ${seen}; ${stood}`;
 }
 
 /** `phoneUpright` as `phone-upright`, `LA1.1` as `la1-1`: the words of a file's name, lower case with hyphens. */
