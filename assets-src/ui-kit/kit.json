@@ -3348,6 +3348,10 @@
           "button.gold",
           "button.disabled"
         ],
+        "icons": [
+          "icon.castle",
+          "icon.crossed_swords"
+        ],
         "across": 0.47,
         "in": 0.65,
         "icon": 0.58,

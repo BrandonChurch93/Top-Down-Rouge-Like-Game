@@ -11,16 +11,16 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { LAYOUTS, ROOT, SEAT_ON, SEAT_PAINT, SEAT_SHARES, SRC, build, seatOf } from '../../../pipeline/art/ui_kit.mjs';
+import { LAYOUTS, OFFERED, ROOT, SEAT_FOR, SEAT_ON, SEAT_PAINT, SEAT_SHARES, SRC, build, seatOf } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the built kit or a carried file: a named limit of its own in ms, not the runner's
  * (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried file or
  * decodes pictures; none stands on vitest's own 5,000"). */
 const READS_MS = 60_000;
 
-type Seat = Record<string, unknown> & { on: string[] };
+type Seat = Record<string, unknown> & { on: string[]; icons: string[] };
 type Row = { file: string; kind: string; size: [number, number]; status?: string; awaited_by?: string[]; asked_by?: string[]; seat?: Seat; caps?: [number, number] };
-type Element = { fill?: unknown; children?: Element[] };
+type Element = { fill?: unknown; note?: string; children?: Element[] };
 
 const ROW = 'button.seat';
 const STATUS = 'not approved';
@@ -47,7 +47,7 @@ describe('the words the painter lays the seat of a button\'s icon by', { timeout
     expect(seat, `${ROW}: its seat`).toBeDefined();
     expect(bind.seat, 'the bind\'s seat').toBeDefined();
     expect(Object.keys(bind.seat!).sort()).toEqual([...(SEAT_SHARES as string[]), SEAT_PAINT as string].sort());
-    expect(Object.keys(seat).sort()).toEqual([...(SEAT_SHARES as string[]), SEAT_PAINT as string, SEAT_ON as string].sort());
+    expect(Object.keys(seat).sort()).toEqual([...(SEAT_SHARES as string[]), SEAT_PAINT as string, SEAT_ON as string, SEAT_FOR as string].sort());
     for (const word of Object.keys(bind.seat!)) expect(seat[word], word).toEqual(bind.seat![word]);
     expect(typeof bind.seat_why).toBe('string');
     for (const word of Object.keys(bind.seat!)) expect(bind.seat_why!, `the why names \`${word}\``).toContain(`\`${word}\``);
@@ -63,6 +63,33 @@ describe('the words the painter lays the seat of a button\'s icon by', { timeout
       expect(parts[name]!.kind, name).toBe('plate');
       expect(Array.isArray(parts[name]!.caps), name).toBe(true);
     }
+  });
+
+  it('names in `on` and `icons` the plates and the icons of the layouts\' notes, no more and no fewer: every note the seat is offered for is one of a plate and an icon of them, and each of them stands in a note', () => {
+    const seat = parts[ROW]!.seat!;
+    const begins = (OFFERED as Record<string, string[]>)[ROW]!;
+    const NOTE = /^STAND-IN on `([^`]+)`: the icon `([^`]+)`/;
+    const plates = new Set<string>();
+    const icons = new Set<string>();
+    let notes = 0;
+    const walk = (e: Element): void => {
+      if (typeof e.note === 'string' && begins.some((b) => e.note!.startsWith(b))) {
+        const m = NOTE.exec(e.note)!;
+        expect(m, e.note).not.toBeNull();
+        plates.add(m[1]!); icons.add(m[2]!); notes += 1;
+      }
+      for (const c of e.children ?? []) walk(c);
+    };
+    const root = join(ROOT, LAYOUTS as string);
+    for (const d of readdirSync(root, { withFileTypes: true }).filter((x) => x.isDirectory())) {
+      for (const f of readdirSync(join(root, d.name)).filter((n) => n.endsWith('.json') && n !== 'MANIFEST.json')) {
+        for (const e of (JSON.parse(readFileSync(join(root, d.name, f), 'utf8')) as { elements?: Element[] }).elements ?? []) walk(e);
+      }
+    }
+    expect(notes).toBeGreaterThan(0);
+    expect([...seat.on].sort()).toEqual([...plates].sort());
+    expect(seat.icons).toEqual([...icons].sort());
+    for (const icon of seat.icons) expect(parts[icon], icon).toBeDefined();
   });
 
   it('gives shares over nothing, in their order along the plate: the seat inside the plate from its tip, the icon inside the seat, the rule after the seat and no taller than the plate, thinner than it is tall', () => {

@@ -5,6 +5,13 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 38b, ONE WORD MORE ON THE SEAT: `icons` (written 9:34 AM MT, Dec 5, 2026); HOLDS MAIN 5c604899 (T46); NOT A HAND-IN
+
+- THE ASK (the third screens helper, 9:30 AM MT, on 4e9bc58e): "`on` alone seats far too much. The same four plates carry an icon with a word and NO note on 1,200 more buttons ... With `icons`, plate in `on` AND icon in `icons` is the notes' set exactly". His figures (1,200; 438 buttons in 219 files) are his, STATED here.
+- WHAT MOVED: `pipeline/art/ui_kit.mjs` `seatOf` gives `icons` beside `on` (`SEAT_FOR`; the script's `SEAT_ICONS`, sorted): ["icon.castle", "icon.crossed_swords"]. Not written in the bind, as `on` is not.
+- HELD, one test more in `tests/world/kit/ui_kit.seat.test.ts` (7 tests now): over every carried layout, the notes the seat is offered for name exactly the plates of `on` and the icons of `icons`, no more and no fewer; each icon is a part of the kit.
+- MEASURED on this tree, 9:32 to 9:34 AM MT, niced, nothing beside: `/tmp/rim/checks.sh` whole, 17 of 17 (tsc 0 in it); the kit's tests with the painter's three readers and the two of every quick list: 26 files passed; 285 tests, 284 passed, 1 expected fail (56.09 s). The pack: 215 files, 25,976,843 B. NOT RUN: the whole `npm test`, the build, the marks, the quick list of 73 files.
+
 ## KIT 38, THE SEAT'S WORDS ON THE ROW `button.seat` (written 9:25 AM MT, Dec 5, 2026); HOLDS MAIN 5c604899 (T46); NOT A HAND-IN: the whole `npm test`, the build and the marks are NOT RUN on it
 
 FIRST: no test of `npm test` holds the base's table (the standing line above); `ui_kit.base_table.mjs --check` and `ui_kit.trim.mjs --check` are in my list and were run on this tree. A child of 9f1d3910 (KIT 37), pushed so that the painter's side (the third screens helper) can build on it red first; its sha is mailed to him, not to the lead.
