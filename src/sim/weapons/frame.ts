@@ -1178,6 +1178,9 @@ export function pushed(f: Pick<Fire, 'now'>, e: Enemy): Vec | undefined {
   return asked && asked.tick === f.now ? { x: asked.x, y: asked.y } : undefined;
 }
 
+/** The plan's word of the behaviour whose bodies fly and land (ENEMIES-behaviours.md l.434; Enemy.role). */
+const FLIER_ROLE = 'Flier';
+
 /**
  * The place a body's owner puts it by the push that stands on it on this tick, or none: the body's place
  * plus what the clip leaves of the push (BALANCE-build.md l.112, "then clip displacement along the line away
@@ -1192,14 +1195,19 @@ export function pushed(f: Pick<Fire, 'now'>, e: Enemy): Vec | undefined {
  * own, while the fight is not dead, and a body outside the wall may be pushed inward only). To undo: the
  * unclipped place, `e.pos` plus `pushed`.
  * PICK (the contract shows a body in the air by Enemy.pose and no other word that a body flies): a body
- * whose pose is 'air' is stopped by the solids that stop a flier; every other body by all of them. Two
- * things the owner knows and this does not: a flier that has landed (its owner still clips it as a flier),
- * and the escaping Plunderer at its gate. To undo: a word of the contract for either.
+ * whose pose is 'air' is stopped by the solids that stop a flier, and so is a body of the plan's role Flier
+ * that has landed (Enemy.role; ENEMIES-behaviours.md l.434): its owner clips it as a flier on the ground
+ * too, by the body's kind and not its pose (src/sim/enemies/index.ts, solidsFor), MEASURED on the real loop
+ * (tests/sim/weapons/steel_pulse_landed.test.ts: its owner carried a landed Flier over a barrier by the
+ * whole push, where this stopped the capsule). Every other body is stopped by all of them. One thing the
+ * owner knows and this does not: the escaping Plunderer at its gate (his clock is his owner's). To undo:
+ * drop the role, or a word of the contract for either.
  */
 export function pushEnd(f: Pick<Fire, 'now' | 'state'>, e: Enemy): Vec | undefined {
   const asked = pushed(f, e);
   if (!asked) return undefined;
-  const share = Math.min(ringLeaves(f.state, e, asked), solidsLeave(e.pose === 'air' ? fliersSolids(solidsOf(f.state)) : solidsOf(f.state), e, asked));
+  const flies = e.pose === 'air' || e.role === FLIER_ROLE;
+  const share = Math.min(ringLeaves(f.state, e, asked), solidsLeave(flies ? fliersSolids(solidsOf(f.state)) : solidsOf(f.state), e, asked));
   return { x: e.pos.x + asked.x * share, y: e.pos.y + asked.y * share };
 }
 
