@@ -271,6 +271,10 @@ export interface FieldNumberSize { role: string; growsWithTextSize: boolean; siz
 export type RosterChildBody =${union([...views.rosterChildren.order])};
 /** The child of a roster body: the land's number, the child's name as the body's line writes it, how many, and the words read (twistWords: the Land twist's, where it says so too). */
 export interface RosterChild { land: number; body: RosterChildBody; child: string; count: number; words: string; twistWords: string | null }
+/** A roster body that raises bodies by the card Raise (views.rosterRaises). */
+export type RosterRaiseBody =${union([...views.rosterRaises.order])};
+/** What a land's Summoner raises in one cast: the swarm body of its own land (raised), how many (count; named when it is the count the card gives where the roster names it) and the words of its own roster line. */
+export interface RosterRaise { land: number; body: RosterRaiseBody; raised: string; count: number; named: boolean; words: string }
 /** A land rule of the plan's table of caps and frequency, by the name its row gives it. */
 export type LandRuleTargetName =${union([...views.landRuleTargets.order])};
 /** A span of the plan, as written: a share in percent (65 is 65%), a count a minute; of, the words of what is counted (null where the cell gives the span alone). */
@@ -359,6 +363,7 @@ export interface Views {
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
   rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
+  rosterRaises: { order: RosterRaiseBody[]; bodies: Record<RosterRaiseBody, RosterRaise> };
   /** The two lists the line rule of the composed screens holds: the little words a line does not end on, and the text keys whose words start each sentence on a line. */
   lineBreakRules: { little: string[]; sentenceKeys: TextKey[] };
   /** The minute pattern inside a level (game-plan/ENEMIES-behaviours.md): rows, the table cell by cell as written; runs, the rows of each column as its reader walks them (see minuteRows). */
@@ -709,6 +714,10 @@ export function fieldNumberSize(face: FieldNumberFace, family: FieldNumberFamily
 /** The child a body of the rosters leaves when it dies, as the body's own lines name it; null where its lines name none. */
 export function rosterChild(body: string): RosterChild | null {
   return (views.rosterChildren.bodies as Record<string, RosterChild | undefined>)[body] ?? null;
+}
+/** What a roster Summoner raises in one cast, by the body's name as the rosters write it: the swarm body of its land and how many, as its own roster line names them; null for a body that raises none by the card Raise. */
+export function rosterRaise(body: string): RosterRaise | null {
+  return (views.rosterRaises.bodies as Record<string, RosterRaise | undefined>)[body] ?? null;
 }
 /** What the plan's table of the land rules gives beside a rule's cap: its shares and its visible starts a minute; throws on a name the table does not hold. */
 export function landRuleTarget(rule: LandRuleTargetName): LandRuleTarget {

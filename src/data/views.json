@@ -11948,6 +11948,57 @@
       "Shattered Idol"
     ]
   },
+  "rosterRaises": {
+    "bodies": {
+      "Coven Hexer": {
+        "body": "Coven Hexer",
+        "count": 2,
+        "land": 2,
+        "named": false,
+        "raised": "Briar Thrall",
+        "words": "two fresh Briar Thralls"
+      },
+      "Dread Herald": {
+        "body": "Dread Herald",
+        "count": 3,
+        "land": 6,
+        "named": true,
+        "raised": "Ash Thrall",
+        "words": "three Ash Thralls"
+      },
+      "Gate Prelate": {
+        "body": "Gate Prelate",
+        "count": 3,
+        "land": 8,
+        "named": true,
+        "raised": "Marble Acolyte",
+        "words": "three Marble Acolytes"
+      },
+      "Mirage Priest": {
+        "body": "Mirage Priest",
+        "count": 3,
+        "land": 4,
+        "named": true,
+        "raised": "Sand Skitterer",
+        "words": "three Sand Skitterers"
+      },
+      "Ring-Weaver": {
+        "body": "Ring-Weaver",
+        "count": 2,
+        "land": 7,
+        "named": false,
+        "raised": "Redcap Cutthroat",
+        "words": "two Redcap Cutthroats"
+      }
+    },
+    "order": [
+      "Coven Hexer",
+      "Mirage Priest",
+      "Dread Herald",
+      "Ring-Weaver",
+      "Gate Prelate"
+    ]
+  },
   "runnerLands": {
     "byLand": {
       "LA1": {

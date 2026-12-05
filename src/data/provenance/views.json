@@ -16263,6 +16263,34 @@
     "how": "each body by its own line \"Attack on this body\": \"<n> <words> children\", the count and the name the words write in capitals; where its \"Land twist\" says \"splits into <n> ... children\" the count and the name are held against it (twistLine); a line of the rosters that says \"children\" and is not read so stops the build; the line of each body stands under bodies",
     "line": 197
   },
+  "rosterRaises": {
+    "bodies": {
+      "Coven Hexer": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 205
+      },
+      "Dread Herald": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 661
+      },
+      "Gate Prelate": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 889
+      },
+      "Mirage Priest": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 437
+      },
+      "Ring-Weaver": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 767
+      }
+    },
+    "file": "game-plan/ENEMIES-rosters.md",
+    "how": "each roster body whose behaviour is \"Summoner\" alone, by its own line \"Attack on this body\": a number word, small words, then the name of the one body of its land whose behaviour is \"Swarmer\", with or without a final s; the count is one of the two of views.summonerRaiseCount (named: it is the one the card gives where the roster names it); the words looked for are the rows of pipeline/roster-raises.where.tsv; the line of each body stands under bodies",
+    "line": 205,
+    "where": "pipeline/roster-raises.where.tsv"
+  },
   "runnerLands": {
     "byLand": {
       "LA1": {
