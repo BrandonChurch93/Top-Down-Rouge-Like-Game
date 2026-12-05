@@ -1,4 +1,7 @@
-// node tests/doorways/picture-memory-check.mjs
+// node tests/doorways/picture-memory-check.mjs            the check
+// node tests/doorways/picture-memory-check.mjs --write    the same, and writes what the page makes itself into
+//                                                         pipeline/PICTURE-MEMORY.page.json (then make the
+//                                                         ledger again: node src/app/doorways/picture-memory.mjs)
 // The measured half of game-plan/STORES.md section 4, the eighth line ("Sprite sheets are ... px a side at
 // most, loaded per land and released. A written ledger of picture memory, with a danger line at about ... MB.
 // ... Proved by: the ledger file, and the peak shown on the measurement's results screen."). The written half
@@ -12,6 +15,9 @@
 // "Loaded per land and released": the run is then left and ridden again, and the proof holds when the bytes of
 // the ledger's group of the level's land are loaded with the run, given back when the run is left (the count of
 // textures given back is the group's files at least) and loaded again by the next ride with no second copy held.
+// Given back and loaded again are judged by the land's own files (tests/doorways/land-held.mjs): the textures
+// the page holds in the sizes that are the land's sheets' and no other picture's, all of them in the run, none
+// when it is left, as many as the files in the next ride, and their bytes the group's to the byte.
 // The menus' hold (the lead's ruling of Dec 3, 2026, 12:03 PM MT: a picture whose pack marks it `hold: "menus"`
 // is released when a land is loaded and loaded again when the menus stand): the same proof by the page's own
 // count, on a second page of each window. The count keeps the sizes of the textures held, and the pictures of
@@ -23,13 +29,37 @@
 // none is held and that showing is made again after a rest until it holds them: each wait a condition under a
 // far limit of the clock (PATIENCE_MS), never a count of rests. While no pack marks a picture so, the check says it in a NOTE line
 // and proves nothing of the menus.
+// What a ride holds that it never draws (row O619; the lead's ruling of Dec 4, 2026, 12:37 PM MT: "What is let
+// go is what is never drawn while a ride goes"), on that second page, by the same count: the page never holds
+// more than the ledger's peak says (the kept bytes left out: they are no textures), on either page of a window.
+// TWO NUMBERS A WINDOW (the lead's mail of Dec 4, 2026, 4:38 PM MT: "your measure names both numbers a window,
+// the peak at the ride's start and the held after 60 s"; found by the third screens' agent: "the canvas library
+// frees the card's copy of a picture 60 s after its last draw"). What a ride holds at its start is the kit's
+// own letting go; what it holds later is the library's too, which frees the card's copy of whatever it has not
+// drawn for its idle time, looked for at its own interval. Both times are the library's defaults, read from it
+// by name here (GCSystem.defaultOptions: gcMaxUnusedTime, gcFrequency; the game sets neither). So the ride
+// stands (no step more) and is drawn for the idle time and one interval more, and the line names what is held
+// at the first count and the least it holds in that time, with the moment of the first fall. The second number
+// is THE LOWEST HELD, REACHED ONCE (the lead's mail of 5:04 PM MT; found by the third screens' agent and not
+// proved: "a picture the library freed once and that was drawn again is not freed again, so the held of a long
+// ride climbs after the first minute"): it is no promise of a long ride, and the peak judges. The line judges
+// that neither stands at the danger line and that the lowest is no more than the first; it proves no letting
+// go of the kit.
+// The ledger's row of those textures (the same ruling: they "belong under the 300 MB line, as a row of the
+// ledger measured by the played check"): of each window, the most bytes the page holds beyond the files'
+// pictures while the menus stand (the screens shown, before the ride and after it) and in the ride begun after
+// them. With --write they are written into the record the ledger reads; without it, a window that makes more
+// than the record says is red: the ledger's row is then too low and the record is to be written again.
 //
 // Last line: `picture-memory: PASS` or `picture-memory: FAIL`; exit code 0 only on PASS. The measures are kept
 // in out/work/picture-memory/peak.json.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { BASE, LEDGER, MENUS, TALLY_SCRIPT, mb, pictureFiles, planLine } from '../../src/app/doorways/picture-memory.mjs';
+import { BASE, LEDGER, MENUS, PAGE_RECORD, TALLY_SCRIPT, mb, measure, pageRecordText, pictureFiles, planLine, readPageRow } from '../../src/app/doorways/picture-memory.mjs';
+import { heldOfFiles } from './land-held.mjs';
+import { madeByThePage, overTheRow } from './page-made.mjs';
 
 ensureBuilt();
 const plan = planLine();
@@ -42,6 +72,9 @@ const windows = Object.entries(cfg.windows).filter(([, w]) => typeof w === 'obje
 // A second of the run for each stop; the rate is the plan's, read by its name.
 const STEPS = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8'))[cfg.simulation?.simStepSetting ?? 'sim_step_hz'].value;
 const measures = [];
+// What the page makes itself, a window a row: the bytes while the menus stand and in the ride after them.
+const made = [];
+const WRITE = process.argv.includes('--write');
 // The check's own patience (no number of the game). The kit releases and loads in its own time (src/ui/paint.ts,
 // `Kit.hold`: a promise, and the page gives no word of its end), so each wait of this check is a condition,
 // the very count its line asks, asked again after a rest until it holds. No count of rests ends a wait. A
@@ -51,6 +84,10 @@ const measures = [];
 // spends the patience of every wait after it (the check is red already, and is not made to wait again).
 const PATIENCE_MS = 900000;
 const REST_MS = 250;
+// The canvas library's own two times (see the head of this file): read from it by name, typed nowhere.
+const LIBRARY = (await import(pathToFileURL(at('node_modules', 'pixi.js', 'lib', 'rendering', 'renderers', 'shared', 'GCSystem.mjs')).href)).GCSystem.defaultOptions;
+const IDLE = { idleMs: LIBRARY.gcMaxUnusedTime, everyMs: LIBRARY.gcFrequency };
+if (!(IDLE.idleMs > 0) || !(IDLE.everyMs > 0)) throw new Error(`The canvas library names no idle time and interval of its freeing: ${JSON.stringify(LIBRARY)}`);
 let patienceLeft = PATIENCE_MS;
 
 try {
@@ -67,6 +104,9 @@ try {
   else say(menusOwn.length > 0, `the ledger holds ${menus.length} pictures of the ${MENUS}, ${mb(menus.reduce((n, r) => n + r.bytes, 0))} MB; ${menusOwn.length} of their sizes are no other picture's, and by these the page's count tells them`);
   const shipped = pictureFiles(at('dist'));
   const lacking = shipped.filter((f) => !ledger.includes(f));
+  // The ledger's own peak, as it reckons it; on the graphics card it holds less the kept bytes (files, no textures).
+  const written = measure();
+  const cardPeak = written.peakBytes - written.keptBytes;
   say(lacking.length === 0, `the build ships ${shipped.length} picture files, each with its row in ${LEDGER}${lacking.length ? ': lacking ' + lacking.slice(0, 5).join(', ') : ''}`);
 
   for (const [name, win] of windows) {
@@ -112,9 +152,15 @@ try {
     const landBytes = land.reduce((n, r) => n + r.bytes, 0);
     const of = `the ledger's group ${land[0]?.group ?? 'none'} of level ${m.level}: ${land.length} files, ${mb(landBytes)} MB`;
     say(land.length > 0 && m.run.liveBytes - m.title.liveBytes >= landBytes, `${name}: the land's sheets are loaded with the run (${mb(m.title.liveBytes)} MB held on the Title, ${mb(m.run.liveBytes)} MB in the run; ${of})`);
-    const freed = m.run.liveBytes - m.left.liveBytes;
-    say(land.length > 0 && m.left.runStands === false && freed >= landBytes && m.left.released - m.run.released >= land.length, `${name}: the land's sheets are released when the run is left (${m.left.released - m.run.released} textures given back, ${mb(freed)} MB${freed === landBytes ? ', the group to the byte' : ''}; ${mb(m.left.liveBytes)} MB held after)`);
-    say(land.length > 0 && m.again.runStands === true && m.again.liveBytes - m.left.liveBytes >= landBytes && m.again.liveBytes <= m.run.liveBytes && m.again.peakBytes < plan.dangerBytes, `${name}: the next ride loads the land again and holds no second copy (${mb(m.again.liveBytes)} MB held, ${mb(m.run.liveBytes)} MB in the first ride; the peak of the whole ${mb(m.again.peakBytes)} MB)`);
+    // The land is judged by ITS OWN FILES (tests/doorways/land-held.mjs): the textures held in the sizes that are
+    // the land's sheets' and no other picture's, each at its file's bytes. The page's whole held bytes do not
+    // tell it: the page makes textures of its own (the words) and lets them go in its own time (the third
+    // screens' agent's loader, Dec 4, 2026: the screen shown after the ride makes its lettering anew).
+    const [inRun, whenLeft, inNext] = [m.run, m.left, m.again].map((snap) => heldOfFiles(snap, land, rows));
+    const whole = land.length > 0 && inRun.told === land.length;
+    const freed = inRun.bytes - whenLeft.bytes;
+    say(whole && m.left.runStands === false && inRun.textures === land.length && whenLeft.textures === 0 && freed === landBytes && m.left.released - m.run.released >= land.length, `${name}: the land's sheets are released when the run is left (${m.left.released - m.run.released} textures given back; of the land's own ${inRun.told} sizes ${inRun.textures} textures held in the run and ${whenLeft.textures} after, ${mb(freed)} MB${freed === landBytes ? ', the group to the byte' : ''}; ${mb(m.left.liveBytes)} MB held after, of files and of the page's own)`);
+    say(whole && m.again.runStands === true && inNext.textures === land.length && inNext.bytes === landBytes && m.again.liveBytes <= m.run.liveBytes && m.again.peakBytes < plan.dangerBytes, `${name}: the next ride loads the land again and holds no second copy (${inNext.textures} textures of the land's own sizes, ${mb(inNext.bytes)} MB; ${mb(m.again.liveBytes)} MB held in all, ${mb(m.run.liveBytes)} MB in the first ride; the peak of the whole ${mb(m.again.peakBytes)} MB)`);
     // The menus' hold, by the page's own count, on a page of its own (the lines above stay as they were). The
     // page shows only what a screen asks, so the menus are made to stand: every moment that has a layout
     // (window.game.moments(), no list typed here) is shown, all of them in the first window and the first
@@ -125,7 +171,7 @@ try {
       const faults2 = [];
       second.on('pageerror', (e) => faults2.push(String(e.message)));
       await second.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
-      const w = await second.evaluate(async ({ steps, all, own, patienceMs, restMs }) => {
+      const w = await second.evaluate(async ({ steps, all, own, patienceMs, restMs, settleMs }) => {
         try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
         const g = window.game;
         const snap = () => ({ ...window.__pictureMemory, held: { ...window.__pictureMemory.held } });
@@ -182,6 +228,18 @@ try {
           const atOnce = snap();
           let run = atOnce;
           const releasedWait = await until(async () => { await g.draw(); run = snap(); return count(run.held); });
+          // The two numbers of a window: the ride stands and is drawn for the library's idle time and one of its
+          // intervals more; the least that is held at any count of that time, and when the held bytes first fell.
+          const settleFrom = performance.now();
+          let settled = run, fellMs = null;
+          while (performance.now() - settleFrom < settleMs) {
+            await new Promise((done) => setTimeout(done, restMs));
+            await g.draw();
+            const now = snap();
+            if (now.liveBytes < settled.liveBytes) settled = now;
+            if (fellMs === null && now.liveBytes < run.liveBytes) fellMs = Math.round(performance.now() - settleFrom);
+          }
+          const settledMs = Math.round(performance.now() - settleFrom);
           g.openScreen('title', 'first_ride');
           await g.draw(); await g.draw();
           // The kit loads the menus' pictures again in its own time once the ride is left (a part asked
@@ -189,9 +247,9 @@ try {
           // showing's pictures stand.
           let shownAgain = 0, again = snap();
           const againWait = await until(async () => { shownAgain = await show(false); again = snap(); return Math.max(0, count(first.held) - count(again.held)); });
-          return { shown, first, stand, atOnce, run, releasedWait, shownAgain, again, againWait };
+          return { shown, first, stand, atOnce, run, releasedWait, settled, settledMs, fellMs, shownAgain, again, againWait };
         } catch (e) { return { fault: String(e.message ?? e) }; }
-      }, { steps: STEPS, all: name === windows[0][0], own: menusOwn, patienceMs: patienceLeft, restMs: REST_MS });
+      }, { steps: STEPS, all: name === windows[0][0], own: menusOwn, patienceMs: patienceLeft, restMs: REST_MS, settleMs: IDLE.idleMs + IDLE.everyMs });
       if (w.fault || faults2.length) say(false, `${name}: the menus shown: ${w.fault ?? faults2.join(' | ').slice(0, 300)}`);
       else {
         measures[measures.length - 1].menus = w;
@@ -200,10 +258,35 @@ try {
         say(ofMenus(w.run.held) === 0, `${name}: the menus' pictures are released when the land is loaded (${ofMenus(w.run.held)} textures of the menus' own sizes held in the run; ${mb(w.run.liveBytes)} MB held in the run; ${ofMenus(w.atOnce.held)} held at the first count, the ride drawn ${w.releasedWait.asked} time${w.releasedWait.asked === 1 ? '' : 's'} more in ${w.releasedWait.ms} ms${given(w.releasedWait)})`);
         say(w.run.peakBytes < plan.dangerBytes, `${name}: the peak with the menus shown and the land then loaded is ${mb(w.run.peakBytes)} MB, under the danger line of ${plan.dangerMb} MB`);
         say(ofMenus(w.first.held) > 0 && ofMenus(w.again.held) >= ofMenus(w.first.held), `${name}: the menus' pictures are loaded again when the menus stand again (${w.shownAgain} moments shown after the run, ${w.againWait.asked} time${w.againWait.asked === 1 ? '' : 's'} in ${w.againWait.ms} ms${given(w.againWait)}; ${ofMenus(w.again.held)} textures of the menus' own sizes held, ${ofMenus(w.first.held)} by the same showing before the run)`);
+        // The ledger tells the truth on the played page: neither page of this window ever held more.
+        const played = Math.max(m.again.peakBytes, w.again.peakBytes);
+        say(played <= cardPeak, `${name}: the page never holds more than the ledger's peak says (${mb(played)} MB at the most, with the menus shown and the land then loaded; the ledger's peak ${mb(written.peakBytes)} MB, of which ${mb(written.keptBytes)} MB kept bytes are no textures: ${mb(cardPeak)} MB)`);
+        // The two numbers of a window: held at the ride's start (the kit's letting go alone) and after the library's idle time.
+        say(w.atOnce.liveBytes < plan.dangerBytes && w.settled.liveBytes <= w.atOnce.liveBytes, `${name}: a ride begun after the screens were shown holds ${mb(w.atOnce.liveBytes)} MB at its start (the page's peak until then ${mb(w.atOnce.peakBytes)} MB) and ${mb(w.settled.liveBytes)} MB at the lowest, reached once, in ${w.settledMs} ms more of the ride drawn and not stepped, each under the danger line of ${plan.dangerMb} MB (the canvas library frees the card's copy of what it has not drawn for ${IDLE.idleMs} ms, looked for every ${IDLE.everyMs} ms, both read from it by name; the held bytes ${w.fellMs === null ? 'never fell' : `first fell after ${w.fellMs} ms`})`);
+        const fromTitle = madeByThePage(m.run, rows);
+        // The ledger's row: the most the page makes itself while the menus stand, and in the ride after them.
+        const most = (...snaps) => Math.max(...snaps.map((snap) => madeByThePage(snap, rows).bytes));
+        made.push({ window: name, shown: most(w.first, w.stand, w.again), ride: most(w.atOnce, w.run, w.settled), fromTitle });
         if (!w.releasedWait.met || !w.againWait.met) patienceLeft = 0;
       }
     }
     await context.close();
+  }
+  // The ledger's row of the page's own textures: written, or held to the page.
+  if (menusOwn.length > 0) {
+    const all = made.length === windows.length;
+    if (WRITE) {
+      if (all) writeFileSync(at(PAGE_RECORD), pageRecordText(Object.fromEntries(made.map((m) => [m.window, { shown: m.shown, ride: m.ride }]))));
+      say(all, `${PAGE_RECORD} is written from the ${made.length} of ${windows.length} windows measured (${made.map((m) => `${m.window}: ${mb(m.shown)} MB with the menus shown, ${mb(m.ride)} MB in a ride`).join('; ')})${all ? '; make the ledger again (node src/app/doorways/picture-memory.mjs)' : ': not written, a window was not measured'}`);
+    } else {
+      const record = readPageRow();
+      for (const m of made) {
+        const over = overTheRow([m], record);
+        const says = record?.windows?.[m.window];
+        say(over.length === 0, `${m.window}: the page makes no more of its own textures than the ledger's row says (${mb(m.shown)} MB with the menus shown, ${mb(m.ride)} MB in a ride begun after them, ${m.ride - m.fromTitle.bytes} bytes more than in a ride from the Title, ${mb(m.fromTitle.bytes)} MB in ${m.fromTitle.textures} textures; ${says ? `${PAGE_RECORD}: ${mb(says.shown)} and ${mb(says.ride)} MB` : `${PAGE_RECORD} holds no row of this window: write it with --write`})`);
+      }
+      say(all, `the page's own textures were measured in ${made.length} of the ${windows.length} windows`);
+    }
   }
   mkdirSync(at('out', 'work', 'picture-memory'), { recursive: true });
   writeFileSync(at('out', 'work', 'picture-memory', 'peak.json'), JSON.stringify({ plan, measures }, null, 2) + '\n');

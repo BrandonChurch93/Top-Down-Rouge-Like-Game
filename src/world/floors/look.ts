@@ -60,6 +60,10 @@ export interface DecalKind {
    * 40 tiles a side).
    */
   readonly tries?: number;
+  /** The height of a cell, in L, where its cells are no squares (`cellL` is then their width). */
+  readonly cellHL?: number;
+  /** True: every other row of its cells lies half a cell on along x, as the courses of a paved way do. */
+  readonly bond?: boolean;
 }
 
 /**
@@ -72,6 +76,9 @@ export interface DecalKind {
  * at 0.7 the floor reads 0.299 to 0.329 earth, 0.127 to 0.145 dense, its dense earth (173, 135, 64).
  */
 const WEAR_ALPHA = 0.7;
+
+/** The paving of the field (its picks: the comment over DECALS). */
+const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], cellL: 2.8, share: 0.77, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2 };
 
 /**
  * From the ground up: the wear (broad worn paths, turned any way, so that they cross and join), then the
@@ -93,10 +100,41 @@ const WEAR_ALPHA = 0.7;
  */
 export const DECALS: readonly DecalKind[] = [
   { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4, share: 0.9, turns: 'any', alpha: WEAR_ALPHA, roam: true },
-  { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], cellL: 2.8, share: 0.77, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2 },
+  PAVING,
   { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1 },
   { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1 },
 ];
+
+/**
+ * THE BRIDGE'S DECK (the lead's word of Dec 4, 2026, 10:00 AM MT, (b): "the kept floor with its paving laid denser
+ * on the Bridge's levels by script, no take"; the plan's Bridge is a way between two parapets, BALANCE-feel.md
+ * l.306). On a ground that is open along x and walled above and below, a kind named here lies by this row in
+ * every cell whose middle lies between the two walls, and its field's row lies there no more; a kind not
+ * named lies as on the field. No new take enters the pack: until Dec 4, 2026, 4:00 PM MT the frames were the
+ * field's own; since the lead's ruling of that hour on the sixteenth sheet ("MEND 2 ALONE, at the share shown
+ * (each px of the six paving pieces half the way to its piece's own middle colour, alpha untouched, the same
+ * laying)") the deck's paving is laid from the QUIET TWINS of the field's six pieces, made by script from the
+ * same take (assets-src/floor-la1/make.py, QUIET), piece for piece in the field's order; the field's own six
+ * stay as they are (PICK, mailed 4:06 PM MT).
+ * PICK, B (the lead's ruling of Dec 4, 2026, 11:07 AM MT, after the eleventh sheet: "B, AS YOU PICKED, as the
+ * working look (A reads as islands of paving in a field; B reads as a worn paved way, nearer a deck)"; Brandon's
+ * eye at the play review is the pass): the paving in COURSES along the way, as a paved way is laid: a cell
+ * narrower than the widest group (2.46 L) and half as high as the highest (1.16 L), every other course half
+ * a cell on, each group on the middle of its own course, no thin stretches, each group over its patch of
+ * wear; `share` of the cells hold one. A group so lies over the course before it: the courses are laid from
+ * the upper wall down, so a group covers only what lies farther up the picture (layout.ts, lay), and its own
+ * patch of wear dims the slabs it lies on, as earth over old stone.
+ * (A, until the ruling: a cell as large as the largest group, 2.6 by 1.25 L, 0.86 of the cells: no group on
+ * another; slab tops MEASURED 14.4 percent of the deck in the wide window where B holds 28.6.)
+ * NAMED AS IT IS (the same ruling, (b) and (c)): slabs of a course are cut by the slabs of the next; six
+ * groups recur, each mirrored in about half of its cells by the script (layout.ts, lay: `sx`) and none
+ * turned, because the pictures' slabs carry their side faces on their two lower edges.
+ */
+/** What a paving piece's quiet twin adds to its name (assets-src/floor-la1/make.py, QUIET_SUFFIX; frames.json, quiet.suffix). */
+export const QUIET_TWIN = '_quiet';
+export const DECK: Readonly<Record<string, DecalKind>> = {
+  paving: { name: PAVING.name, frames: PAVING.frames.map((f) => `${f}${QUIET_TWIN}`), cellL: 2.2, cellHL: 0.55, share: 0.94, turns: PAVING.turns, alpha: PAVING.alpha, under: ['wear_e'], underShare: 1, underAlpha: WEAR_ALPHA, bond: true },
+};
 
 /**
  * The share of the decals kept at each word of `graphics_quality` (GAME-PLAN-settings.md, line 41: it "scales
@@ -163,7 +201,9 @@ export const SOLID_SHADOW = { wide: 1.15 } as const;
  *  - `tuft`: the small things at a wall's foot (the kept floor's own stones and flowers, pack la1): one cell
  *    of `cellL` along the wall holds one at most, `share` of the cells do, and it lies at most `outL` into
  *    the field from the foot line, past `inShare` of its own depth. By eye beside the approved LA1, where loose blocks and flowers lie at the
- *    feet of its ruins.
+ *    feet of its ruins. `inShare` is a half since Dec 4, 2026 (from 0.3): its middle half its depth in, so all of
+ *    it lies on the ground's side of the face line. The small things are the foot's now, laid under the marks
+ *    (walls.ts, MAP_WALL_FOOT), and the wall, laid over the marks, would cut what of one lay past the line.
  *  - `seamSalt`: the salt of the tufts' hash, so that they are not the floor's own cells.
  *  - `beyond`: the dusk laid over the floor past a wall: one box of `colour` at `alpha` (darker and cooler
  *    than the field: the ground out there is not the field), and over it `steps` more of `stepAlpha`, the
@@ -175,12 +215,60 @@ export const SOLID_SHADOW = { wide: 1.15 } as const;
  *    the kept floor's own solids (pack la1; a frame named twice is laid twice as often). One cell of `cellL`
  *    along the wall holds one at most, `share` of the cells do; its foot lies `gapL` to `gapL + reachL` past
  *    the wall's own picture. By eye beside the approved LA1, whose ruins stand in loose groups.
+ *  - `gate`: a gate of the rules that no run of the wall paints (walls.ts, gatePainter): a dark opening and pale
+ *    bars across it, `bars` of them, each `barShare` of its step wide. By eye: iron in shade, as the painted
+ *    gates' bars; never drawn where a run holds its gate.
+ *  - `river`: the water past a Bridge's rail (walls.ts, 1r): the colour of the one box laid under the river's
+ *    tile, so that no line of the floor shows where two tiles meet between two pixels. It is the tile's own
+ *    mean colour as assets-src/walls-la1/make.json reads it back (`rail.river.mean_rgb`; a test holds the two
+ *    together), which is the look's own water (the lead's "a river in shade past it", Dec 4, 2026, 10:00 AM MT).
  */
 export const WALL_LOOK = {
-  tuft: { cellL: 1.6, share: 0.55, outL: 0.22, inShare: 0.3, frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'flowers_violet', 'flowers_yellow'] },
+  tuft: { cellL: 1.6, share: 0.55, outL: 0.22, inShare: 0.5, frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'flowers_violet', 'flowers_yellow'] },
   seamSalt: 0x77a11,
   /** A wall of the field that is no edge of a walled map and has no picture of the land: a flat of the stone's own grey, so that what stops a body is never unseen. */
   plain: { colour: 0x6e6c70, edge: 0x3c3a40, edgeShare: 0.18 },
   beyond: { colour: 0x081426, alpha: 0.4, fromL: 0.9, stepL: 0.3, steps: 6, stepAlpha: 0.13 },
+  river: { colour: 0x1c3132 },
+  gate: { opening: 0x17130f, bar: 0x8f8a80, bars: 5, barShare: 0.36 },
   past: { cellL: 2.3, share: 0.5, gapL: 0.1, reachL: 2.0, frames: ['solid_pillar_a', 'solid_small_stone', 'solid_pillar_c', 'solid_medium_rubble', 'solid_small_stump', 'solid_pillar_b', 'solid_small_stone', 'solid_small_pillar', 'solid_medium_rubble', 'solid_pillar_c'] },
+} as const;
+
+/**
+ * A RING'S GATES (the lead's mail of Dec 4, 2026, 12:17 PM MT, with work/manager/BUILD-57.md, 1: "the floors'
+ * builder paints a ring's gates"; game-plan/ENEMIES-bosses.md l.540: "two gates on opposite sides, at the top
+ * and the bottom of the ring (LR277), drawn as barred gaps in the wall"; l.542: "The gate farthest from the
+ * knight unbars"; l.1212 lists them as still to be drawn). A WORKING look, on a sheet first, not in the game.
+ *
+ * The ring's wall is the marks' painter's band (the plan's `boss_arena_band_L`, in the plan's two neutral cue
+ * colours); a gate is laid over it in the same two colours, read by name, so that it belongs to the wall in
+ * every land and is never the colour of a hurt. Flat on the ground as the band is: it hides no body.
+ *
+ *  - `widthL`: PICK, ONE NAME: `runner_ring_gate_width_L` = 2.7 L, the clear way between the two posts,
+ *    measured straight across at the wall's inner face. The plan gives a ring's gate no width (BUILD-57, 1 (b);
+ *    game-plan/BALANCE-feel.md l.307 is the walls' gate). Why 2.7: a Boss is drawn 1.85 L long
+ *    (BALANCE-feel.md l.241) and bodies are drawn sideways whichever way they ride, so the Runner's picture
+ *    fills 1.85 L of the gap as it passes; the boss's builder's sweep puts it up to 0.42 L to the side of the
+ *    gate's point where a medium solid stands by (BUILD-57, 1 (c)): 1.85 + 2 x 0.42 = 2.69. A test holds the
+ *    width over the plan's drawn length and hurt circle of a Boss, read from the data. It stands HERE until the
+ *    data holds the name (asked of the lead in one line); the rules' lock needs the same number.
+ *  - `post`: a post at each end of the gap: `alongL` wide along the wall, reaching `overL` past the band on
+ *    both sides; dark with a pale core (`coreShare` of its sides) and a pale rim `rimL` wide. By eye: the
+ *    heaviest thing of the gate, so the gap's two ends are told on any floor (the dark holds on a pale floor,
+ *    the rim on a dark one, where the first look's posts sank into the ground).
+ *  - `sill`: the ground of the gap, laid over the band from post to post, `overL` past the band on both sides:
+ *    barred, the dark (a shut way); unbarred, `open` (PICK, by eye: a worn pale threshold, paler than the band
+ *    and duller than the pale cue) at `openAlpha`.
+ *  - `bars`: barred, `count` pale bars across the wall, each `share` of its step wide, and one pale rail along
+ *    the wall, `railL` thick. By eye: iron seen from above, as the map wall's gate reads (WALL_LOOK.gate).
+ *  - `leaf`: unbarred, the two leaves swung outward from the posts, each `share` of half the gap long, `turn`
+ *    radians from the wall, `thickL` thick with a pale core of `coreShare`. They lie outside the ring alone.
+ */
+export const RING_GATE = {
+  widthName: 'runner_ring_gate_width_L',
+  widthL: 2.7,
+  post: { alongL: 0.36, overL: 0.14, rimL: 0.035, coreShare: 0.5 },
+  sill: { overL: 0.06, open: 0xa9a394, openAlpha: 0.9 },
+  bars: { count: 7, share: 0.3, railL: 0.07 },
+  leaf: { share: 0.86, turn: 1.25, thickL: 0.18, coreShare: 0.4 },
 } as const;

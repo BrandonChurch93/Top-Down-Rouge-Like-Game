@@ -1,5 +1,179 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 9:32 PM MT, Dec 4: HAND-IN, order O882: THE APP'S ICON IS ON ITS ROAD (the page names the kit's pictures; a web manifest of icons alone)
+
+HAND-IN: agent/signs-b 289d579ad1ef684d3f2f30ac24add476a02cd601 (the measured sha; this report is the commit after it and moves no other file). It holds main e72159e37b65f10ae78241cfa8d759b338da1fe3 (the landed t43) by a merge. Over that main, 3 paths and this report: index.html, public/manifest.webmanifest (new), tests/page/icon.test.ts (new). src/data/MANIFEST.json NOT moved. No picture of the kit repainted or moved: the eight files of public/assets/ui/icon/ are byte for byte the kit's (the test holds each against assets-src/ui-kit/icon/icon.json by sha256).
+
+### What was built
+
+- index.html l.8 to l.14: the empty icon (`href="data:,"`) is gone; in its place, three lines the plan asks and one for the manifest: `rel="icon" sizes="32x32" href="./assets/ui/icon/favicon-32.png"`, `rel="icon" sizes="16x16" href="./assets/ui/icon/favicon-16.png"`, `rel="apple-touch-icon" sizes="180x180" href="./assets/ui/icon/apple-touch-icon.png"`, `rel="manifest" href="./manifest.webmanifest"`. No `type` attribute (the plan names none). MEASURED: the build keeps each `./assets/...` path as typed (a path that starts at the root is rewritten by the build; I typed the form it writes).
+- public/manifest.webmanifest: `icons` alone, four entries in the plan's order (maskable 512, maskable 192, any 512, any 192), each with `src`, `sizes`, `purpose` and no more. Written by the test's own tool (`PAGE_ICON_WRITE=1 npx vitest run tests/page`), never by hand: sizes and purposes are read from the plan's section, file names from the kit's record.
+- tests/page/icon.test.ts (10 tests, a new folder of mine; time limits named: 60,000 ms for a read, 240,000 ms for the one that bundles): reads what is asked from game-plan/SCREENS-menus.md `### UI9-4: chosen app icon` and which file is which from assets-src/ui-kit/icon/icon.json; bundles the site once into out/work/page-icon/<pid> (removed after) and holds: the source page has exactly the plan's icon lines and no empty icon; every path relative; each file is the kit's picture of the size its line and name say, byte for byte; the built page keeps the lines; the files stand in the built site at their sizes (PNG header read); hostcheck's own readers (loadedPaths, checkSite) find no fault on the built site; the manifest in the built site equals the carried one; the carried one equals what the plan and the record derive; keys `icons` only; entry keys `src`, `sizes`, `purpose`; each purpose and size once; none combined as `any maskable`.
+
+### PICK: a web manifest, yes, of `icons` and nothing more (the order's point 2)
+
+The lines built to, quoted:
+- game-plan/SCREENS-menus.md l.441: "Web app manifest (`manifest.webmanifest`) and browser tabs: separate `purpose` `maskable` (`512x512` and `192x192` opaque `sRGB` PNG, zero transparent pixels, centered 40 percent radius safe circle) and `purpose` `any` (`512x512` and `192x192` `sRGB` PNG) entries, never combined on one entry as `any maskable` ... plus `32x32` and `16x16` PNG favicons and `favicon.ico`".
+- game-plan/SCREENS-menus.md l.438: "plus `180x180` `apple-touch-icon.png` for Safari home-screen bookmarks (PROPOSAL)".
+- game-plan/LEAD-RULINGS.md l.216 (LR159): "separate `purpose` `maskable` and `purpose` `any` web app manifest PNG entries at `512x512` and `192x192` (never combined as `any maskable`, and opaque with zero transparent pixels); `180x180` `apple-touch-icon.png`; and `32x32` and `16x16` PNG favicons plus `favicon.ico`. `SCREENS-menus.md` (`### UI9-4: chosen app icon`) owns this export list".
+- game-plan/STORES.md is SILENT on a web manifest. Its one icon line is l.181 (section 4, seam 14, M12.14): "The icon exists at 1024 px square with no transparency. ... Proved by: the file."
+
+Why yes: the plan names the file (`manifest.webmanifest`) and its entries; an entry of a manifest that does not exist is no entry. WHERE THE PLAN IS SILENT, the field is LEFT OUT: name, short_name, start_url, display, theme_color, background_color, orientation, scope, id, and `type` on an entry. A browser will therefore not offer an install from this manifest (STATED from the browsers' own rule that an install asks a name and a start address; NOT measured); it serves as the list of home-screen pictures and no more. TO UNDO, if the plan is read as silent: the manifest line of index.html, public/manifest.webmanifest, the last describe block of the test and its one built-manifest test.
+
+`favicon.ico` ships at assets/ui/icon/favicon.ico (the kit's) but the page does NOT name it: the order names the 32 and 16 pixel cuts, and a browser asks `/favicon.ico` at a site's root only when the page names no icon. Say the word and it is one line more.
+
+### Measured, all on 289d579ad, alone on this machine (nothing beside), 9:29:31 to 9:31:53 PM MT
+
+- RED first, MEASURED: f9410be38 (the test alone, the page still with the empty icon): 10 of 10 tests failed, 9:17 PM MT. Green on the next rev (fa2d127d6) and on the hand-in.
+- tsc --noEmit: exit 0 (9:29:31 PM start).
+- My folders and the quick list (tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts, and beside them tests/app/store-seams.test.ts, tests/scenes/level/standins.test.ts, tests/tools, tests/doorways): 42 of 42 files passed, 747 tests passed, 1 skipped, 0 failed, 55.02 s, exit 0 (9:29:40 PM start).
+- npm run build: exit 0 (9:30:40 PM start): dist/ holds 3,658 files, 119,267,429 bytes; paths in dist/index.html that are not relative: 0; outside addresses: 0.
+- npm run hostcheck -- --no-build: exit 0: "hostcheck: paths the site loads: 3722 checked, 0 not relative or not in the site"; "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- THE GATE'S READER OF M12.14 (the order's point 3), by the reader's own code alone (ledgerPictures and pictureOf of tools/gate.mjs; readM12, seamsLedger, storeSeams of tools/lib/gate2.mjs), its line: "M12.14 PASS: seam 14 (game-plan/STORES.md l.181: "The icon exists at 1024 px square with no transparency"): proof the picture assets-src/ui-kit/icon/store/app-icon-1024.png: 1024 by 1024 px (the plan's line asks 1024 px square), no alpha channel and no clear colour, 0 pixels that are not opaque, colour space sRGB (the chunk sRGB) ...; the plan asks: the file." SAID PLAINLY: the reader's four words are PASS, FAIL, NOT BUILT and NOT DUE (tools/lib/gate2.mjs l.6); it reads PASS, which is its word for built, and it read PASS on main before my rev too: seam 14 is proved by the 1024 px file, which the kit made, not by the routing. The whole gate was NOT RUN.
+- A real browser (Chromium 159.0.8154.6, headless, dist/ served on this machine): each of the three lines answers 200 and decodes at its named size (32, 16, 180); the manifest answers 200 with keys `icons`; its four pictures answer 200 and decode at 512, 192, 512, 192; answers that are not 200: 0; console errors and warnings: 0; 361 answers.
+- npm run marks: exit 0, "marks: PASS  645 pictures read of this tree (645 named by a row of ASSETS.md, 0 with no row)". The picture ledger (--check): "picture-ledger: PASS".
+- CONTROLS, MEASURED on fa2d127d6 (same three paths, the base one main earlier), 9:18:40 to 9:20:32 PM MT, each a fault put in, the test run, the fault put back; each RED: I1 a path from the root (3 failed); I2 the 32 line names the 16 file (2); I3 a file the kit never made (3, the host check among them); I4 the empty icon kept beside (1); I5 the home-screen line gone (6); I6 the manifest gains a name (2); I7 "any maskable" on one entry (3); I8 an entry gains a type (2); I9 no manifest line (2); I10 a manifest picture gone from public/ (1); I11 the home-screen file replaced by the 32 px bytes (2). NOT run again on the hand-in sha (the three paths are byte-equal there).
+
+### NOT measured, and what stands open
+
+- NOT MEASURED: an iPhone's home screen; any installed browser's own reading of the manifest (headless Chromium did not fetch the manifest by itself; I fetched it); whether a browser offers an install (STATED above: it should not).
+- The whole npm test was NOT RUN: no file outside my folders moved (index.html is the scaffold's; public/manifest.webmanifest and tests/page/ are new and mine), as the order allows.
+- The stored rides: STATED not moved (no path of src/, bots/, replays/, judged/ touched), not measured.
+- Opaqueness and the safe circle of the pictures are held by the kit's own tests, not by mine; mine holds sizes and bytes.
+- kit/PROGRESS.md l.598 (Decision 15: the empty icon, "When the game has an icon of its own it takes this line's place") is now overtaken; kit/ is not mine to edit.
+- Other pages of the tree that keep an empty icon (working pages, not the game's page) were not touched.
+- Disk after the build: 2.5 GB free.
+
+## 3:49 PM MT, Dec 4: HAND-IN for the round after: DELETE SAVE BROUGHT A DELETED PROFILE BACK after a taking whose removals failed; found by running what stood NOT RUN, mended red first
+
+HAND-IN: agent/signs-b 3e5dd274e7fad6e368d6922a40432b94cca83d52 (the measured sha; this report is the commit after it and moves no file of src/ or tests/). It holds origin/trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 by a merge (so main a5415529). Over that head, 3 paths: src/app/save/saves.ts, tests/app/save/delete.test.ts (new), tests/app/save/page-check.mjs. The trailer once on each of my 7 commits over the head.
+
+### What it is
+
+The open line of my mails since 10:03 AM: "NOT RUN: a holder-before's name that a taking failed to remove; Delete does not look for it". DECISION (mine; what, why, where): run it, because GAME-PLAN-settings.md l.70 says Delete "clears local profile, active run and receipts" and a save that comes back after a Delete is the one thing a Delete must not do. It was a fault.
+
+- THE FAULT, MEASURED (RED rev f4d5e8dd, tests/app/save/delete.test.ts, 3 of 4 failed): a page holds the claim with a wallet and a ride; a second page takes over while the store answers no removal (the taking swallows that, by its own comment: "A removal that fails leaves a name no page reads; the next taking removes it"); the second page's Delete save answers saved; the NEXT LAUNCH says local "loaded" with the wallet of the holder before. Cause, STATED from saves.ts: Delete cleared this page's own name and the plain name only; a launch whose holder's name holds no account looks for the account under the name of a holder before (addendum 021, rule 7, `accountBefore`), and found the one the taking could not remove. A page that reads beside the deleter showed that wallet too, and its Take over brought it.
+- HOW LIKELY, STATED and not measured in a browser: it needs a removal that fails while writes go through, in a page that lives on (a page cut in mid-taking is healed by the next taking, MEASURED by the older test (e)). A browser's storage does not fail a removal on asking; I know no way to make Chromium do it. So the fault is real in the code and rare in play.
+- THE MEND, 031283c7, src/app/save/saves.ts: the taking's step 4 is now a function, `sweep` (the names of the holders before this page and of them only: a lesser count, or the old build's name of a ride; never this page's own names, never the plain name of the account), and `deleteAll` calls it. PICK in the code (settings l.70 with addendum 021 rule 7): the sweep comes FIRST, while the wiped account still stands under this page's name, so that a removal that fails at the Delete itself leaves "not saved" and a launch that finds the wiped account, not the one before it. The taking does what it did (the same filter, the same order).
+- THE FIVE TESTS (each with the named limit of 240,000 ms): the launch after Delete is a first launch; Delete leaves no name of an account or a ride under whatever holder, the device's settings stay; a page that reads beside the deleter shows a first launch and its Take over brings a new profile; a removal that fails at the Delete itself (not saved, the next launch wallet 0, and that launch removes the name left); on a store that cannot list its keys the launch after Delete is a first launch.
+- SAID PLAINLY: the last of these was GREEN on the red rev (a store that cannot list its keys never finds a name of a holder before), and the fourth was added with the mend, not in the red rev. Both have a control below that makes them red. No expect of an older test was moved.
+- CONTROLS, MEASURED on the mend's files before the merge with 19c2c122, 2:46:15 to 2:49:22 PM MT, tsc 0 under each, tests/app/save run whole under each, each put back: D1 Delete does not sweep: 4 failed (delete.test.ts); D2 the sweep after the own name and the plain name are cleared: 1 failed (the fourth test); D3 the sweep leaves the rides: 2 of delete.test.ts and at least 9 of hiding.test.ts and tabs.test.ts; D4 the sweep leaves the accounts: 4 of delete.test.ts and at least 9 others; D5 the taking gives the sweep no known keys: 2 failed (the fifth test and rule 5's own in hiding.test.ts); D6 the sweep takes this page's own count too: 2 failed (hiding.test.ts).
+- IN A REAL BROWSER: page-check line 11 (90c7d594, 3e5dd274): the check reads the records the first tab kept under its name, lets a second tab take over (MEASURED: the names go), writes those very records back under the first tab's name, as a removal that failed leaves them, then Delete save in the second tab and a launch. THE LIMIT, STATED: the case is laid by the check; the browser was not made to fail a removal. RED CONTROL, MEASURED with D1 in the tree, 2:58:25 to 3:05:06 PM MT: exit 1, 1 FAILED, line 11: 4 names left, the launch says local "loaded"; put back.
+
+### What was measured on 3e5dd274, each alone on the machine
+
+- WHOLE RUN: 3:05:36 to 3:41:29 PM MT, exit 0, 1,048 of 1,048 test files, 16,573 tests passed, 6 expected fail, 78 skipped, 15 todo, 0 failed, 2,141.23 s (log /tmp/whole-V.log, not committed). No red file.
+- tsc exit 0 (on b5c823ba, the commit before; 3e5dd274 changes one line of words in page-check.mjs, which tsc does not read). Quick list on the mend before the merge: 12 of 12 files, 296 passed; NOT run again alone after the merge: the whole run holds every file of it.
+- THE OLDER-BUILD CHECK, Chromium: 3:41:43 to 3:41:59 PM MT, exit 0, ALL PASS, 16 judged PASS, 0 FAIL, 6 SEEN.
+- THE PAGE CHECK, Chromium: 3:42:05 to 3:48:54 PM MT, exit 0, ALL PASS, 39 judged lines, 0 FAIL; 9a 0 LATE of 500, 9b 0 LATE of 52; line 11: 4 records laid, 0 names left after Delete, the launch says local "new", wallet 0.
+- A STORED RIDE: STATED not moved (no path of src/sim, src/data, bots/, replays/ or judged/ differs from the head). NOT MEASURED by a replay.
+
+### NOT DONE, NOT RUN
+
+- Main moved to c6df503f while the run went (6 files of kit/ and work/: addenda 026 and 028, BUILD-57B, BUILD-58). NOT merged: the lead's mail of 2:56 PM asks for 19c2c122 by a merge.
+- A one-writer page (a browser with no locks or no channel) does not sweep at Delete: it holds no token, and its launch never looks under a holder's name. STATED from the code, no test of it.
+- Delete save pressed in an OLDER build's page: nothing built (the manager, BUILD-55).
+- halt()'s comments still name BUILD-55 point 2 and not addendum 024, which says the same; not changed.
+- The boss roles' builder's mail of 3:46 PM (the roles write Enemy.pose): MEASURED by search, no test of mine and no card of mine reads Enemy.pose; nothing to do.
+- Other browsers than Chromium: NOT COVERED (O511).
+
+## 1:24 PM MT, Dec 4: THE ONE SHA for the next trial: dbc364e5, the A7 cure and halt() on the trial's head 0592589f AND main 204ce03a; whole run: one red file, the head's own
+
+HAND-IN: agent/signs-b dbc364e5981629f55625f32f600f016a519eb646 (the measured sha; this report is the commit after it and moves no file of src/ or tests/). It is 79bb0625 (the section below: the rev merged with origin/trial/t39 0592589f) with its report, merged with main 204ce03a791ecdf6fc3830205048a1d4bcc484a0, which moved while the first run went (the manager's BUILD-53 to 57, addenda 024 and 025, update 25). It takes 79bb0625's place, so that the handed sha holds no older main. Merge, no rebase, no force; no conflict (kit/REQUESTS.md merged by git itself; I edited no file of kit/); the trailer once on each of my 12 commits over the head and main.
+
+- WHY A SECOND WHOLE RUN: main 204ce03a adds 28 files, all under kit/ and work/ (MEASURED: 0 paths outside them differ between 79bb0625 and dbc364e5); but tests read kit/ (tests/data/addenda-settings.test.ts and others), so the union was run whole and not taken on trust.
+- WHOLE RUN, MEASURED on dbc364e5, ALONE on the machine (nothing beside it): 12:50:03 to 1:23:05 PM MT, exit 1, 986 test files: 985 passed, 1 FAILED; 14,690 tests passed, 5 FAILED, 6 expected fail, 57 skipped, 13 todo; 1,972.50 s (log /tmp/whole-U.log, not committed). The same counts as on 79bb0625.
+- THE ONE RED FILE: tests/bots/bar-view.test.ts, the same 5 of 17 by name as on 79bb0625 and as on the head 0592589f alone without a commit of mine (the control of the section below). The riders' file, named by the lead at 11:58 AM; not touched, not mended.
+- MEASURED on dbc364e5, alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 passed.
+- THE TWO BROWSER CHECKS were run on 79bb0625 (the section below: 16 judged PASS, 6 SEEN; ALL PASS, 38 judged lines) and NOT again on dbc364e5: its src/ and tests/ are 79bb0625's letter for letter.
+- WHAT DIFFERS FROM THE HEAD outside kit/ and work/, MEASURED (6 paths): src/app/save/saves.ts; tests/app/save/halt.test.ts (new), hiding.test.ts, old-build-check.mjs, page-check.mjs, page/entry.ts.
+- A STORED RIDE: STATED not moved; NOT MEASURED by a replay.
+- ADDENDUM 024 (on main since 12:16 PM MT), READ: its rule 1 is the line halt() was built to ("From the throw on, that page changes no record of the ride and none of the account"). The code's comments name the manager's BUILD-55 point 2, not the addendum; not changed in this rev (a handed sha holds no unmeasured change). Its UNKNOWN "What the page must still do after a throw to let go of its claim" was answered in my mail of 10:03 AM: it says its count and lets go, no step and no checkpoint; built in halt and tested (Take over from a halted page).
+- origin/trial/t40 exists (fe8a4e1b); no mail names it to me, so it is NOT merged.
+
+## 12:49 PM MT, Dec 4: HAND-IN for the next trial, on the larger trial's head 0592589f: the A7 cure and halt(); ONE RED FILE in the whole run, the head's own
+
+HAND-IN: agent/signs-b 79bb0625425898f0fd52fb75e20a762be5feb582 (the measured sha; this report is the commit after it and moves no file of src/ or tests/). It is 59ab3797 (the A7 cure and halt() on main c4e49921, whole run green there, the section below) merged with origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e, as the lead's mail of 11:58 AM asks. Merge, no rebase, no force; no conflict; the trailer once. It takes 4414d8c7's place.
+
+- WHOLE RUN, MEASURED on 79bb0625, ALONE on the machine (nothing beside it): 11:59:27 AM to 12:33:27 PM MT, exit 1, 986 test files: 985 passed, 1 FAILED; 14,690 tests passed, 5 FAILED, 6 expected fail, 57 skipped, 13 todo; 2,029.81 s (log /tmp/whole-T.log, not committed).
+- THE ONE RED FILE: tests/bots/bar-view.test.ts, 5 of 17 failed (the level told is a lord's; wide, ipad, phoneUpright, phoneSideways: the app tells the rules the same views). It is the riders' file and the red the lead's mail of 11:58 AM names on the head; I touched nothing of it.
+- CONTROL, MEASURED: the same file alone on the head 0592589f itself, with no commit of mine (detached, the same node_modules), 12:33:54 to 12:41:04 PM MT: exit 1, the SAME 5 of 17 failed, by name, 12 passed. So the red is the head's, not this rev's. Every other file of the whole run: green.
+- MEASURED on 79bb0625, alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 passed.
+- IN A REAL BROWSER (Chromium), MEASURED on 79bb0625, each alone: the older-build check 12:41:33 to 12:41:49 PM MT, exit 0, ALL PASS, 16 judged PASS, 0 FAIL, 6 SEEN; the page check 12:41:54 to 12:48:42 PM MT, exit 0, ALL PASS, 38 judged lines, 0 FAIL, 9a 0 LATE of 500, 9b 0 LATE of 52, section 10 (halt) three lines PASS.
+- WHAT DIFFERS FROM THE HEAD, MEASURED (7 paths): src/app/save/saves.ts; tests/app/save/halt.test.ts (new), hiding.test.ts, old-build-check.mjs, page-check.mjs, page/entry.ts; this report.
+- A STORED RIDE: STATED not moved (no path of src/sim, src/data, bots/ or replays/ differs from the head). NOT MEASURED by a replay. No test of mine reads replays/ or judged/.
+- NOT RUN on this union: halt's 12 controls (red on main c4e49921's union at 10:35 AM, the section below), the A7 cure's three controls and the red revs (the old main); other browsers than Chromium.
+- NOT DONE BY THIS REV, as before: no page of the game calls halt until the screens' half lands on a union with it.
+
+## 11:12 AM MT, Dec 4: HAND-IN for the round after the larger trial: the A7 cure and halt() on main c4e49921, WHOLE RUN green
+
+HAND-IN: agent/signs-b 4414d8c7efbc6aa025c68f62eb802cdc516ae8ea (the measured tree; this report is the commit after it and moves no file of src/ or tests/). It is cd604b83 (the A7 cure 5ac5aebf, the older-build check's line E 51924cc1, halt() cd604b83, each red first) merged with the larger trial's final b5f7fa64, so with main c4e49921194f085fe13acf34129f40f56903ac34, and the report commit of the section below. What each rev is and how it was made red first is in the section below (points 3 and 5).
+
+- WHOLE RUN, MEASURED on 4414d8c7, ALONE on the machine (nothing beside it; no other test, build or browser of mine): 10:38:24 to 11:04:56 AM MT, exit 0, 887 of 887 test files, 13,292 tests passed, 6 expected fail, 52 skipped, 13 todo, 0 failed, 1,584.04 s (log /tmp/whole-S.log, not committed).
+- Beside the lead's own whole run of this main (886 files; 13,259 passed, 6 expected fail, 51 skipped, 13 todo): one file more (tests/app/save/halt.test.ts), 33 tests more passed, ONE MORE SKIPPED. Which test is the one more skipped is UNKNOWN (not looked for); MEASURED by search: no test of tests/app/save or tests/core holds a skip. The 52 stood in each of my whole runs on the old main too.
+- MEASURED on 4414d8c7's tree (as 31279be5, the same src/ and tests/), alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 passed; the 12 controls of halt red (10:35:35 to 10:37:58 AM MT; the counts are in the section below).
+- THE OLDER-BUILD CHECK, a real browser, MEASURED on 4414d8c7, alone, 11:05:17 to 11:05:31 AM MT: exit 0, ALL PASS, 16 judged PASS, 0 FAIL, 6 SEEN. The older page is main 5a9039bf's save, the build before addendum 021, as before.
+- THE PAGE CHECK, a real browser, MEASURED on 4414d8c7, alone, 11:05:36 to 11:12:12 AM MT: exit 0, ALL PASS, 38 judged lines, 0 FAIL; 9a 0 LATE of 500 takings, 9b 0 LATE of 52; section 10 (halt): the halted page put away wrote nothing and the launch is offered the last good checkpoint; Take over from a halted page 0.01 s.
+- A STORED RIDE: STATED not moved (no path of src/sim, src/data, bots/ or replays/ differs from main c4e49921; the paths that differ are src/app/save/claim.ts and saves.ts, 10 files of tests/app/save, tests/core/context.test.ts and this report). NOT MEASURED by a replay.
+- NOT RUN on this union: the three controls of the A7 cure and the red revs themselves (measured this morning on their own files, the old main). hidden-page-check NOT RUN. Other browsers than Chromium NOT COVERED (O511).
+- WHAT IT DOES NOT DO, said plainly: no file of src/app/core.ts, game.ts or main.ts is touched, so no page of the game calls halt until the screens' half (the catch, the call, the plate, no step in `away()` and in the `asked` listener) lands on a union with this sha. Until then the fault of the 8:58 AM section stands on the play copy.
+
+## 10:35 AM MT, Dec 4: THE FINAL FOR THE LARGER TRIAL (b5f7fa64); and, for the round after it, the A7 cure and halt() (BUILD-55), each red first
+
+### 1. The larger trial's final (the lead's mail of 10:30 AM, point 4)
+
+FINAL FULL SHA: b5f7fa647b18b561a496043ab2dc8f16ac8cbfdc = a3a4e906 (d769ecfe, three report commits, and 60fc2602's one new file tests/app/save/old-build-check.mjs) merged with main c4e49921194f085fe13acf34129f40f56903ac34. Merge, no rebase, no force; the trailer once. It is an ancestor of the branch's tip; it is taken by its sha, not by the tip.
+
+- MEASURED on b5f7fa64, alone on the machine: tsc exit 0; quick list exit 0, 10 of 10 files, 282 tests passed, 0 failed (10:32:46 to 10:33:08 AM MT). No conflict in the merge.
+- MEASURED: 12 paths differ from main: src/app/save/claim.ts, saves.ts; tests/app/save/account.test.ts, export-code.test.ts, hiding.test.ts, old-build-check.mjs, page-check.mjs, saves.test.ts, tabs.test.ts, web.ts; tests/core/context.test.ts; this report. 30 of 30 commits of c4e49921..b5f7fa64 hold the trailer once.
+- A STORED RIDE: STATED not moved (no path of src/sim, src/data, bots/ or replays/ differs from main). NOT MEASURED by a replay.
+- WHOLE RUN on b5f7fa64: NONE (not asked). The whole run owed to the 8:58 AM section, MEASURED on a3a4e906 on the OLD main 5a9039bf, alone: 8:59:42 to 9:26:59 AM MT, exit 0, 881 of 881 files, 13,234 tests passed, 6 expected fail, 52 skipped, 12 todo, 0 failed, 1,627.06 s.
+- THROWN AWAY, said plainly: a whole run of cd604b83 on the old main, begun 10:19:04 AM, killed by me at 10:32:19 AM to merge the landed main. It counts for nothing.
+
+### 2. What sits above the final, NOT in the larger trial (ruled 9:01 and 9:56 AM: after it)
+
+History above a3a4e906: 2e2ec63e (RED, A7) → 5ac5aebf (A7 cure) → 51924cc1 (older-build check, line E) → 8a0f101f (RED, halt) → 03810b88 (RED, a sixth test) → cd604b83 (halt built) → 31279be5 (cd604b83 merged with b5f7fa64, so with main c4e49921) → this report.
+
+- MEASURED on 31279be5, alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 tests passed. WHOLE RUN on the union with this main: in the section above this one (green, on 4414d8c7).
+
+### 3. The A7 cure (ruled YES by the lead, 9:01 AM): a new page that reads beside an older page holding the claim
+
+The fault (8:58 AM section, A7): the new page showed a first-launch face (no ride, wallet 0) while the store held an account, because a reader read the account under the holder's name and an older build's holder writes none there.
+
+- RED FIRST, 2e2ec63e: three tests in tests/app/save/hiding.test.ts (describe "addendum 021, rule 7"): the reader beside an older holder shows the wallet and the ride and writes nothing; the same with a taking cut short; what it showed is what Take over brings. MEASURED: 3 failed.
+- THE CURE, 5ac5aebf, src/app/save/saves.ts: `accountShown(holder)`: where the holder's name holds no account (and the holder is not this page and not the plain name) the reader shows `accountBefore(holder, takingCount(holder))`, the very choice a taking would make; nothing is written. `takingCount` is the one sum the taking itself (`seize`) now uses, so the two cannot part. PICK in the code: addendum 021 rule 1 with the lead's ruling of 9:01 AM.
+- AN EXPECT OF MY OWN NEW TEST SET RIGHT, said plainly: in the red rev the first test's last expect read that the door's changed keys were none; it was never reached there (the test failed above it). The reader writes the store's probe key as every launch does, so in 5ac5aebf the expect is "no key but the probe's". No expect of an older test was moved.
+- CONTROLS, MEASURED, each put back after: C1 (the old reading back) 3 red; C2 (the first name with a token taken instead of the taking's choice) 1 red; C3 (the count taken as 0) 3 red. These three and the red revs' counts (3; 5; 6) were measured this morning on their own files; no log of them is kept and they are NOT run again on the union.
+- MEASURED on 5ac5aebf: tsc 0; quick list 10 of 10 files, 285 passed; WHOLE RUN alone on the OLD main: 9:33:43 to 10:01:09 AM MT, exit 0, 881 of 881 files, 13,237 passed, 6 expected fail, 52 skipped, 12 todo, 1,637.92 s. The older-build check: 15 judged PASS (A7 now judged), 0 FAIL, 6 SEEN.
+
+### 4. BUILD-55, the three lines asked of me (mailed 10:03 AM; the lead: read, they go to the manager as written)
+
+1. What a page whose loop has thrown must still do to let go of its claim: asked by another page it says its count and releases, with NO step of the rules and NO checkpoint. STATED from src/app/core.ts l.1209 to 1213: today the `asked` listener steps and checkpoints, a second door of the same fault besides the leaving (l.1151 to 1163).
+2. The test in words, for when Resume is on its road (its file is the screens'): throw in a ride; launch; Resume; throw again; launch; Abandon from the Title's offer; the ride is gone, the account stands, nothing holds the player.
+3. After the new build's own Delete no record under an older build's name is left that a later launch would bring over: MEASURED, line E of the older-build check (51924cc1): after Delete no account name and no ride name stands; a new launch, an older launch and a new launch again are all first launch, wallet 0. NOT RUN and said so: a name of a holder-before that a taking FAILED to remove; Delete does not look for it.
+
+### 5. halt() (BUILD-55 point 2: "From the throw on, that page changes no record of the ride and none of the account")
+
+THE SPLIT, agreed with the screens' agent (its mail of 10:04 AM): `saves.halt()` and its tests are mine; the catch in the loop, the call of halt in it, the plate, and that `away()` and the `asked` listener step nothing after the fault are the screens'. It builds its half on a union with my sha.
+
+- RED FIRST: 8a0f101f (halt a stub that does nothing, tests/app/save/halt.test.ts with five tests) MEASURED 5 failed; 03810b88 (a sixth test, Take over from a halted page) MEASURED 6 failed.
+- THE BUILD, cd604b83, src/app/save/saves.ts: `halt(): void` in `Saves`; one flag; `refuses()` (reads only, or halted) guards every door that hands the store something: changeAccount, setSetting (the account's and the device's), beginRun, checkpoint, leave, discardRun, settle, confirmImport, deleteAll, reset, retry. The answers are the ones a page that reads only gives (saved false). Asked by another page, a halted page says its count and lets go; the listener's checkpoint is refused, so the taker is offered the last good checkpoint.
+- PICK 1 (in the code, l.687): BUILD-55 names "the throw" and no write that was on its way at it; a write handed to the store BEFORE the call is finished, nothing handed after it is begun. Why: a write half given leaves a record no build may read.
+- PICK 2: the device's settings are refused too, though the manager's line names the ride and the account. Why: the lead's line of 9:56 AM, "NOTHING IS WRITTEN AFTER THE FAULT".
+- A LINE TAKEN OUT because no test stood on it: a first draft made the hand-over skip its last commit when halted. Nothing handed after the call can be pending, so the line did nothing a test could see; it is gone and `handOver` is as it was.
+- THE SIX TESTS (each with a named limit of 240,000 ms): the ride's doors; the account's doors; the device's setting; a halted page that leaves and the next launch is offered the last good checkpoint; a write handed before the call is finished; Take over from a halted page (no wait, the last good checkpoint).
+- CONTROLS, MEASURED AGAIN on 31279be5's files (the union with main c4e49921), 10:35:35 to 10:37:58 AM MT, tsc 0 under each: 12 of 12 red, each put back after (git status clean but for this report): K1 halt does nothing, 6 failed of 6; K2 to K12 each one door set back to "reads only" alone: changeAccount 1 failed, setSetting 1, beginRun 1, checkpoint 3, leave 2, discardRun 1, settle 1, confirmImport 1, deleteAll 1, reset 1, retry 1. The same 12 were red on cd604b83's files before its commit.
+- THE PAGE CHECK, a real browser (tests/app/save/page-check.mjs, new section 10, three judged lines; tests/app/save/page/entry.ts gives the page `halt`): MEASURED on cd604b83's files, alone, 10:11:17 to 10:18:07 AM MT: exit 0, ALL PASS, 38 judged lines; 9a 0 LATE of 500, 9b 0 LATE of 52. Section 10: without halt the page put away writes the thrown state (the difference is seen); a halted page put away writes nothing and the launch is offered the last good checkpoint; Take over from a halted page in 0.01 s.
+- MEASURED on cd604b83: tsc 0; quick list 11 of 11 files, 291 passed. The older-build check on 51924cc1's files: 16 judged PASS, 0 FAIL, 6 SEEN.
+- ONE THING THE SCREENS' AGENT MEASURED (9:58 AM, its words): after a throw on a MENU a press still reached the app and beginRun wrote a ride's record. halt covers beginRun (K4).
+
+### 6. NOT BUILT, NOT RUN
+
+- Nothing of src/app/core.ts, game.ts or main.ts is touched: until the screens' half lands, NO page of the game calls halt, and the fault of the 8:58 AM section (the leaving writes the thrown state over the last good checkpoint) STANDS on the play copy.
+- (C) Delete save pressed in an older build's page: nothing built (the manager, BUILD-55).
+- NOT RUN: a holder-before's name that a taking failed to remove, against Delete; the older-build check and the page check on the union with main c4e49921 (they run after the whole run, alone); other browsers than Chromium (O511).
+- The time-limit of tests/world/kit/ui_kit.icon.test.ts is KNOWN (the lead) and not chased.
+
 ## 8:58 AM MT, Dec 4: BUILD-53 POINT 12, the older build's page beside the new one, RUN in a real browser; and 7 (f), the loop that throws in a ride
 
 Rev: agent/signs-b 60fc26022e1d8784b9f0c6a6972894802c8b0d4e (one new file, `tests/app/save/old-build-check.mjs`; no file of src/ moved; this report is the commit after it). The trial's sha d769ecfe stands as taken: its src/ and tests/ are this rev's but for the new file.
@@ -9,7 +183,7 @@ Rev: agent/signs-b 60fc26022e1d8784b9f0c6a6972894802c8b0d4e (one new file, `test
 `node tests/app/save/old-build-check.mjs [--old=<commit>]`, about 1 minute. Two pages of one origin on the browser's own storage, locks and channel, in tabs of one profile: the NEW page (tests/app/save/page/ on this tree's src/app/save) and the OLDER page (the same page of main 5a9039bf on that commit's own src/app/save, the build before addendum 021; MEASURED: `git diff 1cc3c75c 5a9039bf -- src/app/save` is empty). The older commit's files are written by `git show` into out/work/old-build/ (never committed). A PASS or FAIL line is judged; a SEEN line is what a page showed, written down and not judged. The command refuses an `--old` whose saves.ts holds addendum 021.
 
 - MEASURED on 60fc2602, Chromium 159.0.8154.6, alone on the machine: exit 0, ALL PASS, 14 judged lines PASS, 0 FAIL, 7 SEEN. Twice before on the same files uncommitted over 103d1066: the same.
-- MEASURED on 60fc2602: tsc 0; quick list alone 10 of 10 files, 282 passed. WHOLE RUN on it: see the last line of this section.
+- MEASURED on 60fc2602: tsc 0; quick list alone 10 of 10 files, 282 passed. WHOLE RUN on it: none; the whole run of a3a4e906 (this file with the report over it) is in point 1 of the section above.
 - RED CONTROL, MEASURED: with rule 7's record at the plain name left out (`move()` of saves.ts made to return at once), the check ends with 5 FAILED (A2, A6, A8, B1, D): the older page then writes a wallet of its own and a ride over the new build's, and the new page's ride is lost. saves.ts was put back (git status clean but for the new file).
 - THE LIMIT, STATED: of the older commit only the save and the check's page are taken; the rules and the data both pages ride on are this tree's. It is not the older build's whole game page. One browser (Chromium); O511 (other browsers) stays NOT COVERED.
 

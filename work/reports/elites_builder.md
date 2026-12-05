@@ -2,6 +2,529 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 29 b, the measure of marks that leave the window after their tell began (Dec 4, 2026, 9:44 PM MT), branch agent/elites, the script 043a2d01f911b61dfc9a5fa568f19bb9dd808041 over ELITES 29 a2e29efa03afbd31b85a8191d8c420b5bcd6c646 (no file of src changed; nothing built)
+
+THE ORDER (the lead, Dec 4, 2026, 8:57 PM MT, point 4 of his ruling on ELITES 29): "A mark that leaves the window
+after its tell began: nothing built. MEASURE it now, your hands being free, in the 32 rides: the count of strikes
+that land while a part of the mark stands under the top strip or a HUD part, and of those the ones that hurt the
+knight, by card and by window. I rule on the count."
+
+THE COUNT, MEASURED (32 rides made anew on the tree of a2e29efa, which holds the cut trial/t43 af162fd8; LA1 to LA8,
+.4 in wide and phoneSideways, .6 in phoneUpright and ipad, seed 20261202, the test rider kept alive; 32 of 32 end
+clear; rides 8:59 to 9:29 PM MT, the measure 9:29 to 9:43 PM MT, nothing else of mine beside them but trials of
+the script itself on finished rides):
+- 1,176 marks of the second hand that hurt were laid; 1,140 went live (36 left the list in their tell; why
+  is not read here).
+- Hidden on the step their tell began: 0 of 1,176 (the gate of ELITES 29 holds).
+- Landed (the step the mark went live) with a part of the painted mark under the top strip or a part of the HUD:
+  133 of 1,140 (strip 121, a part of the HUD 24, both 12). Of those 133, hurt the knight: 0.
+- Landed with a part outside the rectangle shown (not in the order's words, kept beside them): 98. With any of
+  the three: 228 of 1,140. Of those 228, hurt the knight: 0.
+- How much was unseen as it landed, of the 228: a quarter or more of the painted footprint 98, a half or more 47;
+  7 of the 228 are hidden by the box round them alone, their own ground clear.
+- Hidden on some step of their live time (the first or a later one): 367 of 1,140. A hit that landed while its
+  mark was hidden by any of the three, on the step of the hit: 0. The knight's own hurt circle hidden on the step
+  of a hit: 0.
+- The knight took 888 hits in the 32 rides; 22 of them were by a mark of the second hand, given to 25 marks (15
+  by the knight's own reading of a touch, 10 to the marks the hit spent). No hit that names an attack of this
+  hand was left without a mark.
+- By cast (a card's one use, its marks together): 534 casts went live; 144 had a mark that landed hidden (88
+  under the strip or a part of the HUD); 22 hurt the knight; 2 had both (an Acid Stampede in phoneSideways, a
+  Resonant Chime-Staff in ipad), and in both the mark that hurt him was whole in the window.
+
+BY CARD and BY WINDOW, MEASURED ("landed hidden" = outside, strip or HUD part; "unseen" = the share of the painted
+footprint; "hurt him" = marks a hit of the knight was given to):
+
+| card | marks | went live | landed hidden | outside | strip | HUD part | strip or part | 1/4 or more unseen | 1/2 or more unseen | hidden while live | hurt him | strip or part, and hurt | hidden, and hurt |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Acid Stampede, Bile-Belly Troll | 58 | 58 | 9 | 3 | 6 | 0 | 6 | 5 | 3 | 21 | 2 | 0 | 0 |
+| Armillary Ring-Volley, Armillary Countess | 180 | 180 | 48 | 17 | 25 | 11 | 31 | 17 | 6 | 71 | 4 | 0 | 0 |
+| Belly Belch, Bile-Belly Troll | 14 | 14 | 4 | 1 | 2 | 1 | 3 | 3 | 1 | 8 | 1 | 0 | 0 |
+| Cardinal Bastion March, Judicator of the Gate | 40 | 40 | 9 | 2 | 7 | 0 | 7 | 3 | 0 | 17 | 1 | 0 | 0 |
+| Chain-Collar Lash, Houndmaster | 32 | 29 | 4 | 0 | 4 | 1 | 4 | 2 | 0 | 6 | 2 | 0 | 0 |
+| Chain-Snare Orbit, Huntsman of the Glade | 11 | 11 | 5 | 4 | 1 | 0 | 1 | 3 | 2 | 5 | 3 | 0 | 0 |
+| Crossed Hex-Wands, Elder Briar Witch | 62 | 60 | 15 | 9 | 5 | 2 | 7 | 4 | 2 | 30 | 1 | 0 | 0 |
+| Crystal Hail Fan, Blizzard Caller | 88 | 82 | 24 | 22 | 2 | 0 | 2 | 18 | 9 | 34 | 0 | 0 | 0 |
+| Fairy Ring Snare, Armillary Countess | 56 | 56 | 7 | 4 | 3 | 2 | 3 | 3 | 3 | 10 | 1 | 0 | 0 |
+| Frost-Wake Drag, Frost Giant Jarl | 14 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
+| Glacial Cleave, Frost Giant Jarl | 114 | 112 | 22 | 6 | 15 | 1 | 16 | 7 | 5 | 39 | 2 | 0 | 0 |
+| Glamour Spear-Vault, Huntsman of the Glade | 30 | 29 | 7 | 2 | 5 | 0 | 5 | 1 | 1 | 11 | 0 | 0 | 0 |
+| Heavy Cleave, Ironclad Captain | 19 | 19 | 3 | 1 | 2 | 0 | 2 | 0 | 0 | 3 | 2 | 0 | 0 |
+| Horn-Toss Fissure, Obsidian Scarab-Guard | 13 | 13 | 1 | 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 0 |
+| Judgement Halberd-Cross, Judicator of the Gate | 108 | 104 | 24 | 7 | 17 | 1 | 18 | 16 | 10 | 27 | 0 | 0 | 0 |
+| Mire Grasp, Coven Mire-Witch | 32 | 32 | 5 | 0 | 5 | 3 | 5 | 1 | 1 | 6 | 0 | 0 | 0 |
+| Obsidian Lance-Charge, Obsidian Scarab-Guard | 31 | 30 | 7 | 3 | 4 | 0 | 4 | 1 | 0 | 12 | 0 | 0 | 0 |
+| Resonant Chime-Staff, Chime Caller | 49 | 37 | 10 | 6 | 4 | 2 | 5 | 7 | 2 | 11 | 1 | 0 | 0 |
+| Sunburst Split-Orb, Sun-Priestess | 92 | 91 | 8 | 6 | 2 | 0 | 2 | 2 | 1 | 13 | 0 | 0 | 0 |
+| Tri-Orb Barrage, Brimstone Warlock | 44 | 44 | 4 | 2 | 2 | 0 | 2 | 0 | 0 | 23 | 0 | 0 | 0 |
+| Triple Briar Lunge, Alpha Dire Wolf | 26 | 24 | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 2 | 0 | 0 | 0 |
+| Twin-Blade Rush, Dread Champion | 28 | 28 | 8 | 2 | 6 | 0 | 6 | 4 | 1 | 11 | 0 | 0 | 0 |
+| X-Cleave Finish, Dread Champion | 35 | 35 | 3 | 1 | 2 | 0 | 2 | 0 | 0 | 5 | 4 | 0 | 0 |
+| ALL | 1176 | 1140 | 228 | 98 | 121 | 24 | 133 | 98 | 47 | 367 | 25 | 0 | 0 |
+
+| window | marks | went live | landed hidden | outside | strip | HUD part | strip or part | 1/4 or more unseen | 1/2 or more unseen | hidden while live | hurt him | strip or part, and hurt | hidden, and hurt |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ipad | 339 | 327 | 32 | 3 | 22 | 12 | 29 | 12 | 8 | 59 | 8 | 0 | 0 |
+| phoneSideways | 214 | 208 | 73 | 16 | 56 | 7 | 60 | 33 | 16 | 100 | 6 | 0 | 0 |
+| phoneUpright | 356 | 346 | 76 | 67 | 9 | 4 | 9 | 36 | 20 | 122 | 3 | 0 | 0 |
+| wide | 267 | 259 | 47 | 12 | 34 | 1 | 35 | 17 | 3 | 86 | 8 | 0 | 0 |
+| ALL | 1176 | 1140 | 228 | 98 | 121 | 24 | 133 | 98 | 47 | 367 | 25 | 0 | 0 |
+
+HOW IT IS READ (tests/sim/enemies/elites/measure/marks-window.mjs, a script, no test, nothing written but its
+--out file): the ride is played again by tools/lib/replay-run.mjs; every hazard with own.elite and own.harm is
+followed from the step it first stands. On each step the window is read as ./cards-window.mjs reads it: the
+rectangle shown (State.view), the strip (base.hudTop times the zoom under the view's top), the parts of the HUD
+over the field (the contract's hudOverGround). A mark is hidden by a kind when the box round it as painted (grown
+by mark_paint_outset_L) crosses that line: the shape it hurts with on that step, a hole filled, and the footprint
+it prints (Hazard.mark.shape). The share unseen is read on a grid over the painted footprint's own ground, a hole
+left out. A hit is the event riderHit that names the mark's body and attack on a step the mark could hurt; it is
+given to the marks whose shape touches the knight by his own reading (src/sim/rider/geometry.ts
+shapeTouchesRider), else to the marks the hit spent on that step (a lash's head and a shot leave with their hit
+and show their last shape no more), else to all of that body and attack that were live (0 times here).
+
+WHAT THIS DOES NOT SAY:
+- One seed, one rider: the test rider that is kept alive and steers by its own rule. No person rode. It took 22
+  hits of this hand in 32 rides, so "0 of 133 hurt" stands on few hits: 133 marks that landed part hidden found
+  no knight under them, which a person who rides toward the top of the window may not repeat. UNKNOWN for a person.
+- A hit the knight's safety turned away sends no riderHit and is not counted (UNKNOWN how many).
+- "Landed" is the step the mark went live. A moving mark (a lash's head, a shot, a rush) goes on after it; what hid
+  it later in its live time is in "hidden while live", not in "landed hidden".
+- For a part of the HUD the box may say hidden where the shape's own corner is clear (7 marks of 228): the count
+  is never less than the truth.
+- 17 marks went live and left within one step; what hid them is read on that step or the one before.
+- The riders' tables by window are not read here; nothing of the game was tuned, no number typed.
+
+THE STARTS, taken again on the same tree (the count by card of ELITES 29, which was on ELITES 28's base): 703
+starts, 621 on a tell's first tick and 82 later, 0 hidden, every card's count equal to stage 3's (MEASURED,
+cards-window.mjs over the same 32 rides). The lead's order stands: the count is owed again on T44's joined tree.
+
+THE RULINGS of 8:57 PM MT on ELITES 29, kept here: (1) a later tell the window hides is dropped and the card goes
+on, the pick stands; (2) O1100, the nine cards that say no shape at their place (4 rallies, 5 summons) and the
+Banner's Call are NOT bound by game-plan/ENEMIES-behaviours.md l.37; a later act of theirs that lays a shape that
+hurts is bound at that later tell, as built; (3) the stick binds no tell; (4) this measure, he rules on the count;
+(5) the cost is taken as it stands, goes to Brandon in plain words, and is judged again at the tuning.
+
+## ELITES 29, O925: every tell of the second hand that hurts begins whole in the window (Dec 4, 2026, 8:52 PM MT), branch agent/elites, code rev 76fd4314fe346e010dfa28bdcf9fff31d981c10d
+
+THE ROW (the mapper's O925; the manager's BUILD-44, point 3, read as the lead's since the seat ended): the cards
+of the second hand against "A tell starts only when the full hurt shape is readable along the rider's reachable
+escape route. ... Attack attempts blocked by walls, obscured by UI, or denied room do not enter wind-up"
+(game-plan/ENEMIES-behaviours.md l.37): "ALL CARDS AND THE CROWD'S: ... all in the end, staged, red first, the
+count by card", "then the rest card by card, each with its count". The Heavy Cleave was bound first (O879 b,
+ELITES 20). This rev binds every tell of the hand that lays a shape that hurts: the first of a card, each later
+act's, each mark that begins a tell of its own while its card is under way, a Troll's pool and spill, the finish
+a rush chains into, and the ring a felled veteran Champion leaves.
+
+WHAT IS HELD NOW (src/sim/enemies/elites/play.ts `shown`; ./cards.ts `whole`):
+- A tell begins only while every shape of it that hurts, as it is painted (the card's shape grown by
+  `mark_paint_outset_L`, BALANCE-feel.md l.189), lies whole inside the rectangle shown (State.view), below the
+  top strip's lower edge (base.hudTop times the zoom) and under no part of the HUD that lies over the field (the
+  contract's `hudOverGround`, R82).
+- A rush, a lash and a strip are read by the rectangle they print (Hazard.mark.shape, BUILD-36), not by the
+  round-ended stand-in inside it alone (`paintedOf`).
+- A first tell that is hidden does not begin: no mark, no wind-up, no place of the land's count taken, and the
+  card is asked again on a later tick (as the Heavy Cleave since ELITES 20).
+- A later tell that is hidden is not laid and nothing of it waits; the card goes on to its end.
+
+THE CHAIN over ELITES 28 0843845ece3b9dc805eda6d19c1d72042dd70faf (which is in trial/t43), red first each stage:
+- 5716d400a99362423e1e71253e7bee4da46f03a5, 51648139221e957cb7a91c5f44a1e6ea0c41559f RED, stage 1:
+  tests/sim/enemies/elites/cards-window.test.ts, every card that lays a shape that hurts on the tick it begins
+  (./bed PLAYS), each with the window's four sides, the paint alone cut, the top strip and a part of the HUD,
+  cut and control. MEASURED 155 failed, 7 passed of 162.
+- 34224d342a5c3850543353e2ce3b3063b1b727d3 code, stage 1: cards.ts `whole` is true for every card with a mark
+  that hurts (it was the Heavy Cleave's alone, a PICK then; that PICK is gone); play.ts `inFull` also keeps clear
+  of the parts of `hudOverGround`. MEASURED 162 of 162.
+- adeb623e6c652f68159be50e28bb416ba72735cc the measure, tests/sim/enemies/elites/measure/cards-window.mjs (a
+  script, no test): it replays kept rides and reads each hazard of the hand on the tick it appears against the
+  window, the strip and the parts. Mended here: a start is `first` only on the tick a TELL of its body's act
+  begins (before, a pool or a splinter laid as a strike ended was counted a first tell: MY FAULT IN THE MEASURE,
+  found by two dig rides; the totals were right, the split first/later was not, and no count of that split is
+  given below); each hidden mark says its form and whether its shape or its printed footprint alone hid it.
+- 217496cb3b9f7ffd92cad729d108c407b915849e RED, stage 2: the same file gains the tells that begin later in a
+  card, found by playing every card of PLAYS in the bed to its end, plain and with the veteran's trim (27 such
+  tells), and Ashen Finality (6 cases). MEASURED 66 failed, 265 passed of 331: the ten unbound late tells, six
+  cases each (Acid Stampede's pools plain and veteran, Belly Belch's veteran spill, Fairy Ring Snare's veteran
+  inward ring, Glacial Cleave's splinters plain and veteran, Sunburst's split plain and veteran, Tri-Orb's
+  veteran Cinder Burst, Twin-Blade's chain into the X-Cleave), and the six of the death ring. The 102 cases of
+  later ACTS passed already (stage 1 asks `inFull` of each act).
+- 5a3e4e322037f5f97e4f89b0faf9359b06c33410 code, stage 2 (play.ts): `shown` taken out of `inFull`;
+  `hiddenLate` in `tend` (the marks of one cast due on one tick with a tell of their own: all or none);
+  `layPools` skips a spot whose painted ring is not shown and asks the next; the chain asks `inFull` of the
+  finish at the choice and again on the tick it locks; `died` skips a ring not shown, before it asks the frame
+  anything. MEASURED 331 of 331. Two older files changed in their SETUP alone, no expectation: module.test.ts
+  and finality-clear.test.ts set their veterans "far" past the bed's window, where a ring is now rightly not
+  laid; they stand in a column inside the window now (six cases were red before that, named in the commit).
+- 88dca0b7587e9783868b9747aa02e3ede9f7aa2c RED, stage 3: the cards that print a rectangle, played on a slant (the
+  rider an eighth of a turn round the body), the window laid between the stand-in's paint and the rectangle's.
+  MEASURED 42 failed, 332 passed of 374 (seven cards, six cases each: Chain-Collar Lash, Triple Briar Lunge,
+  Acid Stampede, Obsidian Lance-Charge, Horn-Toss Fissure, Twin-Blade Rush, Glamour Spear-Vault).
+- 9ed2f1376c50492631d5fe7af591c99f57e12aa8 code, stage 3 (play.ts): `paintedOf`, asked by `inFull` and
+  `hiddenLate`. MEASURED 374 of 374; the quick list (tests/sim/enemies and five files beside) 136 files passed,
+  3,626 tests passed, 1 skipped; tsc 0.
+- 76fd4314fe346e010dfa28bdcf9fff31d981c10d the merge of origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017 (0 conflicts); src/data is
+  the cut's, byte for byte (`git diff --quiet HEAD origin/trial/t43 -- src/data`): I move no MANIFEST.
+
+MEASURED, THE WHOLE RUN 37, on 76fd4314fe346e010dfa28bdcf9fff31d981c10d (this rev's code on origin/trial/t43
+af162fd8), alone on my machine (nothing beside it, the tree untouched), niced, 8:12:48 to 8:51:59 PM MT:
+- npm test: exit 1. Files 1,124: 1,121 passed, 3 failed. Tests 18,130: 18,026 passed, 5 failed, 6 expected
+  fail, 78 skipped, 15 todo. Duration 2,324 s. tsc 0 (`npx tsc --noEmit` on this tree before the run, and npm test's own step).
+- The three red files, each one the lead named EXPECTED RED on the bare cut (7:34 PM MT), each for the cause
+  he named: tests/ui/words-made.test.ts (3: the three rides of replays/ carry the old data set: the hash read
+  is not the hash stored), tests/world/sheets/held.test.ts (1) and tests/world/sheets/passed.test.ts (1) (the
+  common pack is not made anew: "mount-destrier/frost-... is named by the manifest and is not in the pack").
+  Nothing else was red. The stored-rides test, the replay proofs and the picture-memory tests, which the lead
+  also named, were NOT red in this run (I did not look into why).
+- npm run build: exit 0.
+- No file of mine is among the red. tests/sim/enemies/elites: no red.
+
+THE COUNT BY CARD, MEASURED. 32 rides each stage, the same 32: LA1 to LA8, level .4 in the windows wide and
+phoneSideways, level .6 in phoneUpright and ipad; seed 20261202; the test rider kept alive (cleave-rides.mjs);
+all 32 end `clear` in every stage. A START is one card of one body on one tick laying marks that hurt; HIDDEN is
+a start with a mark whose paint (or printed footprint) lay outside the window, under the top strip or under a
+part of the HUD on that tick. Stages: PRE = 51648139 (ELITES 28's code and the red test); S1 = 34224d34;
+S2 = 5a3e4e32; S3 = 9ed2f137. All four on the base of ELITES 28 (the bare t42 cut), before the merge of t43; NOT
+MEASURED on the merged tree. Rides differ from stage to stage from the first refused tell on (a card that waits
+moves everything after it), so a card's starts may rise as well as fall.
+
+  card                       starts PRE  S1  S2  S3    hidden PRE  S1  S2  S3
+  Acid Stampede                      46  46  43  43            4   4   0   0
+  Armillary Ring-Volley              28  31  42  45            1   0   0   0
+  Belly Belch                        14  14  13  13            1   1   0   0
+  Cardinal Bastion March             28  40  40  40            0   0   0   0
+  Chain-Collar Lash                  32  32  32  32            0   0   0   0
+  Chain-Snare Orbit                  15  15  12  11            7   0   0   0
+  Crossed Hex-Wands                  31  31  31  31            2   0   0   0
+  Crystal Hail Fan                   61  31  30  30           34   0   0   0
+  Fairy Ring Snare                   49  44  58  56            9   2   0   0
+  Frost-Wake Drag                    12  14  14  14            0   0   0   0
+  Glacial Cleave                     63  47  44  44           19  10   0   0
+  Glamour Spear-Vault                29  32  32  30            3   1   1   0
+  Heavy Cleave                       19  19  19  19            0   0   0   0
+  Horn-Toss Fissure                  14  14  13  13            0   0   0   0
+  Judgement Halberd-Cross            19  27  27  27            7   0   0   0
+  Mire Grasp                         12  12  12  12            0   0   0   0
+  Obsidian Lance-Charge              30  30  31  31            0   0   0   0
+  Resonant Chime-Staff               52  49  49  49           14   0   0   0
+  Sunburst Split-Orb                 55  55  47  47           12  10   0   0
+  Tri-Orb Barrage                    53  44  44  44            4   0   0   0
+  Triple Briar Lunge                 26  26  26  26            0   0   0   0
+  Twin-Blade Rush                    29  28  28  28            0   0   0   0
+  X-Cleave Finish                    23  19  18  18            1   1   0   0
+  ALL                               740 700 705 703          118  29   1   0
+
+  hidden by cause (a start may have more than one): outside the window 56, 16, 0, 0; under the top strip
+  67, 13, 1, 0; under a part of the HUD 7, 2, 0, 0.
+  by window, starts PRE S1 S2 S3 and hidden: phoneSideways 164 142 137 135, hidden 34 10 1 0; wide 176 180 175
+  175, hidden 24 6 0 0; ipad 180 163 178 178, hidden 23 2 0 0; phoneUpright 220 215 215 215, hidden 37 11 0 0.
+  S3 by how the start began (the mended measure): 621 on the first tick of a tell of the body's act; 82 later in
+  a card: Acid Stampede's pools 21, Belly Belch's spill 4, Fairy Ring Snare's later marks 20, Glacial Cleave's
+  splinters 16, Sunburst's splits 17, Tri-Orb 3, X-Cleave (the death ring or the chain) 1. Marks hidden by their
+  printed footprint alone: S2 1, S3 0.
+  What was left after S1 (29), by cause, from the dig and the mended measure: pools 5 (Stampede 4, Belch's
+  spill 1), splinters 10, Sunburst's splits 10, the Countess's veteran ring 2, the X-Cleave 1, the Spear-Vault 1.
+  What was left after S2 (1): the Spear-Vault of LA7.4 in phoneSideways, tick 11034: its stand-in whole in
+  sight and one corner of its printed lane under the top strip. Stage 3 is its mend.
+
+WHAT THIS COSTS, said plainly: nothing here is tuned to a ride and no number is typed. Bound, the hand begins
+fewer cards and lays fewer late marks on small windows, because a shape that does not fit is not begun: the
+Crystal Hail Fan (five lines of the card's whole reach) began 61 times before and 30 after; Glacial Cleave 63
+and 44 (its splinters with it); the Sunburst 55 and 47 and the Acid Stampede 46 and 43 (their splits and
+pools with them: in S3 17 split casts and 21 pool lays; how many of the starts before were splits and pools was
+not measured, the measure's split being wrong then). Whether a card that
+seldom fits a phone held sideways is right is the plan's to say (the card's reach against the window's size);
+I report the count and bind no card looser.
+
+PICKS (`rg -c PICK`, lines that say the word): play.ts 54, cards.ts 25, reads.ts 1 = 80. On ELITES 28's sha
+the same command reads 48, 26, 1 = 75: the "72 (play.ts 45 ...)" written in ELITES 25 to 28 was carried from an
+older count and not counted again; my fault, corrected here. Five are new, all in play.ts, each marked in place
+with its plan line and its undo; one is gone (cards.ts, the Heavy Cleave bound alone); one more line says the
+word without being one ("`inFull` above says each line and its PICKS"):
+- `shown`, the parts (l.37 gives "obscured" no measure): the box round the painted shape against each
+  rectangle of the HUD; a box that only touches one is clear. The box is never less than the shape, so a card
+  may wait though nothing of it is hidden.
+- `hiddenLate` (l.37 says what does not begin and not what becomes of the rest; l.286 "the orb fades
+  harmlessly", l.309 "finishes cleanly without splinters"): a later tell the window hides is as one its own
+  check refused: none of its marks, the card goes on, nothing waits. The marks of one cast due on one tick are
+  one tell: all or none.
+- `layPools` (l.177 "skipped by cap or site checks"): a spot whose painted ring is not shown whole is a spot
+  skipped, and the next spot of the order is asked.
+- the chain's end (l.376 names the pivot into the finish or "otherwise 0.68 s standalone Recovery"): a finish
+  refused on the tick it locks ends the rush in its standalone Recovery, counted from the strike's end.
+- `died` (l.390 "skipped cleanly on arena clear, withdrawal or blocked exit", "a visible ... Dread Champion"):
+  a ring whose paint is not shown whole is skipped as cleanly; it is read whole, not as the walls cut it.
+
+NOT DONE:
+- The nine cards that say no shape at their start (Shield-Wall Rally, Kennel Call, Pack Snarl, Briar Ring
+  Call, Drowned Toll, Solar Standard, Drift Summon, Cinder Muster, Harmonic Cadence): not bound; they wait on
+  the lead (row O1100). What they lay later that hurts (a called body's own card) is that body's hand.
+- Marks that do not hurt (a Sand Ridge's and a patch's warning, `harm: false`) are not bound: l.37 says "hurt
+  shape".
+- The stick: the rules hold no place of it (LR338), so no rule asks it; the contract lacks it (as ELITES 20).
+- A mark that MOVES after its tell began (a shot in flight, a ring that follows) is asked where it is told, on
+  the tick its tell begins; what the window does afterwards as the rider rides on is not asked again. NOT
+  MEASURED: how often a mark leaves the window during its tell.
+- The counts are of 32 rides of one seed with a test rider that cannot die; no ride of a person. The counts
+  were not taken again on the merged tree.
+- The crowd's cards ("AND THE CROWD'S") are not in this hand; this rev binds the second hand alone.
+
+## ELITES 28, the planted Chime-Staff's four cases of BUILD-57 4 (e), its own class word, and no body to the mount (Dec 4, 2026, 5:42 PM MT), branch agent/elites, code rev f126b93d57a3b807908d2f18ce24d88ddcbdcb44
+
+THE RULINGS (the lead):
+- 4:00 PM MT, BUILD-57 4 (e), on my text of 3:56 PM: "1. ROT on the planted staff: stands as built. 2. SHOCK:
+  stands as built. 3. CHILL: none laid, as built. 4. SMITE: NO Smite on the staff. The hit lands plain: no
+  bonus, no flag on the hit, nothing shown (l.89: An ordinary helper does not inherit its caller's class; the
+  staff is of the Light health class)." Widened at 4:28 PM MT to every part that is a thing, "by one word of
+  the weapons' builder's with the default no".
+- 4:08 PM MT, on my fault and question of 4:06 PM: "the rider's reader standOf answers none for a part (form
+  part), as it does for a boss's parts; the staff keeps its own class word Light for its health and for what
+  the weapons ask of it; no slowing and no slide by it."
+The laying is the weapons' builder's and the rider's builder's; mine is the staff's class word and the keeper.
+
+THE FAULT, FOUND BY MEASURING (mine, since the staff was built): the planted staff carried its HOLDER's class
+word. `plant` (src/sim/enemies/elites/play.ts) asks the module for a part of the Caller's own body, and the
+module gives a body its row's class, so the staff said `Elite`; the rider's reader (src/sim/rider/stand.ts
+standOf) read that word as `heavy`, the stand of BALANCE-feel.md l.250 (a Heavy or an Elite slows the mount and
+slides it by). The plan: "a destructible non-solid prop ... never blocks riding" (ENEMIES-elites.md l.540), "of
+the Light health class" (l.540 to l.541). My own comment in cards.ts said the staff "blocks nothing"; that was
+never measured against the mount.
+THE PROBE (a test file of the real enemies module in tests/sim/enemies/elites/, never committed: the Caller
+put by `makeBed().put`, stepped until its part stands, then `standOf(state, part)` and the staff's fields
+read), MEASURED on 6f44759c at about 4:05 PM MT:
+  {"hpClass":"Elite","callerClass":"Elite","stand":"heavy","radius":0.24,"contact":false}
+and on a96fcbb4 (the word Light written): stand `small`, the stand of l.249 (it yields, and counts toward the
+small crowd's slowing): still a body to the mount. On the hand-in, with the rider's mend: `none`.
+NOT MEASURED: how far the staff ever slowed a rider in a ride (no ride of mine was read for it). No stored ride
+meets a planted staff: every file of replays/ and judged/ is a ride of LA1.1 (their names, read 5:41 PM MT on f126b93d: no file of the two folders is of another level), and
+the Chime Caller is LA8's second named elite (ENEMIES-elites.md l.529), so no stored hash moves by the word.
+
+THE FOUR CASES AS THEY STOOD BEFORE THE RULING (the same kind of probe, MEASURED on 6f44759c at 3:55 PM MT; a
+share is the damage dealt over the hit's basis times its crit):
+- Rot: a hit on the staff under Rot pays 1.08 times.
+- Shock: the next hit on the staff under Shock pays 1.12 times and the one after 1.00 (spent).
+- Chill: none laid (the weapons' 8de7f819, in ELITES 27).
+- Smite: a hit flagged Smite paid 1.12 times.
+
+THE CHAIN over ELITES 27 6f44759c535c885e84d42d9d6846364e8b23e411:
+- 95222464dd0a6c894e8a8f9fcd551b15df65c9fb RED: tests/sim/enemies/elites/module.test.ts, the describe "Rot and
+  Shock stand on it and pay, no Chill is laid on it, and a Smite hit lands on it plain" (five cases: nothing
+  laid shows nothing; Rot stands, is shown and pays its share; Shock stands, pays once and is spent; no Chill
+  is laid by the weapons' own word, the same word taken by a regular beside it; a hit marked with Smite deals
+  the plain hit's share, carries no flag and shows nothing), and `expect(staff.hpClass).toBe('Light')` in the
+  staff's first case. MEASURED: 2 failed, 45 passed of 47 (the word; the Smite case, 1.12 for 1).
+- a96fcbb4a767b50a7dc5e43e719fac0b62d28869: the hand's one change. ./cards.ts `Prop.cls`, the staff's own class
+  word, `Light`, beside its health (`hp_light`); ./play.ts `plant` writes it on the part on the tick it is
+  planted. The plan's word (l.540 to l.541), no pick. MEASURED: 46 passed, 1 failed of 47 (the Smite case).
+- 66ce5b5bd9539c1985e62324f7ef1eea7cce1ec6 RED: the case "to the rider's mount it is no body: it never blocks
+  riding, and the Caller that holds it stands as an elite does" (the rider's own `standOf`: the Caller `heavy`,
+  the staff `none`). MEASURED: 46 passed, 2 failed of 48 ("expected 'small' to be 'none'"; "expected 1.12 to be
+  close to 1"); the quick list 134 files, 133 passed, 1 failed; 3,236 passed, 2 failed, 1 skipped; tsc 0.
+- 3eb2d0dde372d34dc8b37f0ce1d0f575de956ef5: the merge of the weapons' rev origin/agent/weapons
+  f0653b33694962499992f92c16f4dd0b6725ba0a (its builder's mail of 4:31 PM MT: `smites(state, e)` gives a part
+  Smite only as a body of the fight's one bar; it does not read the staff's word. It also holds the Burrower on
+  the real loop and its R114, by its builder's mail of 4:18 PM MT). STATED by its builder: its own whole run
+  began 4:31 PM MT.
+- 923e9ed136b107d257c871e4b17f1b193f98c953: the merge of the rider's rev dba69c813d53b6d81a7cbf70bfd1e607264d1ab4
+  (origin/agent/rider-field-part; its builder's mail of 4:37 PM MT: standOf answers none for the form part
+  before any other reading; tests/sim/rider/stand-part.test.ts; it also holds its rooms' camera tests of
+  f322eb73). STATED by its builder: no whole run on its side.
+- 8d174da4bd4790a19fad1a172e91d4c3eec0ac99: the merge of main 46ced7fb20182847e2fc03eef0da7a3f3988d2f2 (the
+  round t41 landed, 4:39 PM MT).
+- f126b93d57a3b807908d2f18ce24d88ddcbdcb44: the merge of the next round's head origin/trial/t42
+  4948a5630b9fe8a3116990682119e64438316e43 (the lead's mail of 4:56 PM MT: "a hand-in from now on builds on
+  origin/trial/t42 by a merge"; t42 holds ELITES 27 6f44759c and main 46ced7fb, and neither f0653b33 nor the
+  rider's parts). f126b93d differs from 4948a563 by eleven files and by nothing else: mine three
+  (src/sim/enemies/elites/cards.ts, play.ts, tests/sim/enemies/elites/module.test.ts), the rider's two
+  (src/sim/rider/stand.ts, tests/sim/rider/stand-part.test.ts), the weapons' six (src/sim/weapons/frame.ts,
+  mutation.ts, tests/sim/weapons/contract3.test.ts, mutation.test.ts, part_smite.test.ts, part_thing.test.ts).
+  src/data/MANIFEST.json is not moved: the same as t42's.
+THIS REV CARRIES THE WEAPONS' AND THE RIDER'S REVS AND STANDS ONLY WHERE BOTH STAND: without f0653b33 the
+Smite case is red, without dba69c81 the mount's case is red.
+
+MEASURED:
+- 8d174da4, 4:40 to 4:42 PM MT: tsc 0; module.test.ts with the rider's stand-part.test.ts and the weapons'
+  part_smite.test.ts, 3 files, 72 passed of 72; the quick list 134 of 134 files, 3,238 passed, 0 failed, 1
+  skipped.
+- f126b93d, 4:57 PM MT: tsc 0; the same three files, 72 passed of 72.
+- THE WHOLE RUN 36 on f126b93d, niced, the tree untouched: `npm test` from 4:57:33 PM to 5:39:08 PM MT (vitest's
+  own 2,487.79 s), exit 1; `npm run build` after it to 5:39:23 PM MT, exit 0. ALONE: nothing ran beside it on
+  this machine but reads of files (rg, sed), and one sum of the measure's JSON files under /tmp of about a
+  second at 4:58 PM MT; no ride, no test, no build.
+  Test files 1,092: 1,087 passed, 5 failed. Tests 17,346: 17,232 passed, 16 failed, 6 expected fail, 77
+  skipped, 15 todo.
+  THE FIVE RED FILES, each a red of the bare head and none of the eleven files of this rev:
+  - tests/world/sheets/held.test.ts (1 test) and tests/world/sheets/passed.test.ts (1 test): named by the
+    lead's mail of 4:56 PM MT ("the stored rides and the packs on that head are NOT yet the round's: a red of
+    stored-rides, held.test.ts or passed.test.ts on the bare head is named and not counted").
+  - tests/ui/paint-hold-ride.test.ts (12 tests: the four windows, three cases each, "asks no picture the ride
+    has let go"), tests/world/kit/ui_kit.side.test.ts (1 test, "no PNG or WebP under public/assets/ui/ is over
+    the side") and tests/world/kit/ui_kit.test.ts (1 test, "holds what lies in public/assets/ui/ ... to the
+    sources as they are now"): pictures and their record, no rule of the game.
+  THE CONTROL, MEASURED at 5:40 PM MT: the same five files alone on the bare head origin/trial/t42 4948a563
+  (checked out detached in this clone, then agent/elites again): 16 failed, 46 passed, 1 expected fail of 63,
+  the same sixteen tests by name. WHY they are red on the head I did not measure: they are not mine to read.
+  tests/sim/integration/stored-rides.test.ts was green in this run.
+
+PICKS: 72 in the hand, none new (play.ts 45, cards.ts 26, reads.ts 1). The staff's word is the plan's.
+
+ASKED BY THE LEAD (4:08 PM MT, "you name me any [part] that does [say it blocks riding]"): none in this hand.
+The staff is the hand's one part (./play.ts `plant`, the one call with form `part`). The Scarab-Guard's Sand
+Ridge is no part: it is a solid of the land's rule raised for its time (./play.ts `packRidges`), and it is
+meant to stand in the way (ENEMIES-elites.md l.246).
+
+NOT DONE:
+- The mapper's row O925 (the other 31 cards against "the full hurt shape is readable", staged, each with its
+  count): begun apart, not in this rev. A measure of every card's starts against the window, the strip and the
+  HUD's parts over the field is written (cards-window.mjs, not committed here) and its rides before the mend
+  are under way; the nine cards that say no shape at their start wait on the lead (O1100).
+
+## ELITES 27, the staff's keeper widened: no root and no Freeze is laid on the planted Chime-Staff (Dec 4, 2026, 3:37 PM MT), branch agent/elites, code rev 70db6f90abc7474a1baa342785ccf2b5c12ce7e5
+
+THE RULING (the lead, Dec 4, 2026, 12:57 PM MT, on BUILD-57 4 (c) and (d)): "On a part of an enemy that is an
+object and no body of its own (the planted Chime-Staff first ...) NO push, NO root and NO Freeze is laid, and
+so no mark of one is ever drawn on it: what is shown is true. The staff's tell runs on and it pulses at its
+time unless it is broken." The laying is the weapons' builder's; mine is the keeper, red first.
+
+THE CHAIN over ELITES 26 3bcc9d4350333359093143a3e7108c5df28bf3fc (which is in trial/t41):
+- d51fcf49516dc918691b2ca1cf6048c9f4f78d74 RED: tests/sim/enemies/elites/module.test.ts, the describe "no root
+  and no Freeze is laid on it, and it is never told held": the real enemies module, the Caller's staff
+  planted, and on it the weapons' own words as they stand (src/sim/weapons/frame.ts `root`, `freeze`; the
+  weapons' module's `freeze`, the Phial's), then `tickStatuses` and `showStatuses` each tick. Asked of the
+  staff: none of rootUntil, frozenUntil, freezeImmuneUntil, slow in its bag; stunUntil not raised; slowMult
+  never under the whole; none of root, frozen, slow shown; no statusLaid for it; the pulse on the tell's last
+  tick, as with nothing laid. Its controls: the plain ride (nothing laid) and the same word taken by a regular
+  beside the staff. MEASURED on d51fcf49 (1:17 PM): 3 failed, 39 passed of 42 (the root: rootUntil kept,
+  slowMult 0, root and slow shown, statusLaid; each Freeze: frozenUntil and freezeImmuneUntil kept, stunUntil
+  raised, frozen shown, statusLaid).
+- a3681bb36666817e3295649b2af9a0c152a006fe: the merge of main a54155291fac91162d53f0ffaf8e611070722d58.
+- a62da1dab64ec0dc8b6541f809da3dd7147876f4: the merge of the weapons' rev origin/agent/weapons
+  8de7f8192ca703b025298ac110127d48c98a79c7 (its builder's mail of 2:02 PM MT: handed in, src as 03ef9b59; on a
+  part that is not the boss's it lays no root, no Freeze, no slow in their place, no Chill, and no push).
+  THIS REV CARRIES THE WEAPONS' REV AND STANDS ONLY WHERE 8de7f819 STANDS: without it the keeper is red.
+  PICK (the lead's word of 12:57 PM: "handed in when the weapons' mend is on your base"; the mend is on no
+  main and in no trial yet, taken for the round after): I carry it by a merge and name it, as ELITES 26
+  carried D's. To undo: hand in after the weapons' rev lands; the test commit alone is d51fcf49.
+- 70db6f90abc7474a1baa342785ccf2b5c12ce7e5: the merge of this round's head origin/trial/t41
+  19c2c122991fa47588853dd9fd7093ef282a8f51 (the lead's mail of 2:56 PM MT: a hand-in for the round after holds
+  19c2c122 by a merge, so it holds main). 70db6f90 differs from 19c2c122 by the weapons' seven files and my
+  one test file, and by nothing else.
+No file of the hand (src/sim/enemies/elites/) changed: a test alone, and three merges.
+
+MEASURED:
+- a62da1da, 2:40:48 PM: tsc 0; module.test.ts 42 of 42.
+- earlier, on a scratch never pushed (d51fcf49 merged with the weapons' 03ef9b59), 1:28 to 1:29 PM: tsc 0;
+  module.test.ts 42 of 42; the quick list 133 of 133 files, 3,216 passed, 0 failed, 1 skipped.
+- 70db6f90, 2:59 to 3:00 PM: tsc 0; module.test.ts 42 of 42.
+- 70db6f90, THE WHOLE RUN 35, alone and niced, 3:00:13 to 3:37 PM: npm test exit 1: 1,049 files,
+  1,048 passed, 1 failed; 16,615 passed, 1 failed, 6 expected fail, 77 skipped, 15 todo (2,188.74 s); npm run
+  build exit 0.
+  THE ONE RED FILE, not mine and not mended by me: tests/sim/boss/warlord-la1.test.ts, 1 test, l.172,
+  `expect(stepped(part)).toBe(true)` ("the standard carries the contract's form of a part ..."). It is red by
+  the weapons' rev I carry (frame.ts `stepped` takes the state now and no longer counts a part by its form
+  alone, the lead's order of 1:01 PM MT as the weapons' report tells it). STATED by the weapons' report
+  (work/reports/weapons_builder.md on 8de7f819): its own whole run read the same one test red, and the test's
+  owner, the roles' builder, said yes at 1:07 PM MT to move that line over the weapons' sha. Every other
+  file green, tests/bots/bar-view.test.ts among them.
+  BESIDE IT: no test, tsc or build; one `git diff --stat` of src/data (a read, 3:01 PM), this block's draft
+  under /tmp, two reads of the log's tail.
+  Logs: /tmp/el/whole35.log, /tmp/el/build35.log (my machine).
+- THROWN AWAY, both times named: the whole run 34, begun 2:41:59 PM on a local union with the list's head
+  aff077ff (never pushed), ended by me unfinished at 2:59 PM when the lead's mail of 2:56 PM named 19c2c122 as
+  the head to hold. No count of it is used.
+
+src/data/MANIFEST.json: not moved by me. 70db6f90 holds the data of the trial's head 19c2c122 and no other
+(git diff 19c2c122..70db6f90 -- src/data is empty; a62da1da's was main's).
+STORED RIDES: STATED, not measured by a replay: a test alone moves none; what the weapons' rev moves is its
+builder's to say.
+PICKS 72 in the hand (play.ts 45, cards.ts 26, reads.ts 1), none new there; one PICK of this hand-in, above
+(carrying the weapons' rev).
+NOT DONE: nothing of Rot, Shock, Chill and Smite on the staff (BUILD-57 4 (e): not ruled; the weapons' builder
+lays no Chill on it by its own pick, and no test of mine reads one).
+
+## ELITES 26, on the trial's head with D's frame: Host.clear, the Huntsman's walk, the summon at the cap, a keeper of the staff (Dec 4, 2026, 1:15 PM MT), branch agent/elites, code rev e03968fa4ddce5c39043b7df8ebfdd7acb4714b5
+
+THE BASE (the lead's mail of 11:58 AM MT: the next round's base is origin/trial/t39
+0592589fb65cbc9928d859da74709862bbc6639e): ELITES 25 4c0967e2 is in that head. Over it, in order:
+- 16cad3c6fe3a3efce349345e897d1b33ebbe2597: the merge of origin/trial/t39 0592589f.
+- ab7f2a1b2c839e7e05187240f898c0fbbfe4e09d RED, c54d693e963d863fb31e4ba6a5e2d8ff34ecc37e code: Host.clear.
+- d2cbec92a973f2dad1d9ddf11d235b4455a7a844: the Huntsman's walk, a test alone.
+- 22167f01831cb5acf50906c67a66db6a2989934e: the merge of D's rev origin/agent/enemies-summon
+  4fb4ba10b52f89c603e20487be2b67c076c68dbb (D's mail of 12:37 PM MT gave the full sha; it holds 0592589f by a
+  merge; Host.births and Host.promise, with D's SOURCE/GRID, WALLS, UNDER, HURT, GRID 2, the Wisp's wait and
+  the Flier's last step). THIS REV CARRIES D'S: it stands only where 4fb4ba10 stands.
+- 1f56c575ffdf28f9098b83538a76819040ee6c1f RED, b3f9e1df751bb8696cc7645578d388a99f6744dd RED,
+  b15dd9dcade612d87aad601b7171eac1403a4189 code: the summon at the cap (the block "A SUMMON AT THE CAP" below
+  says the case and the six cards; these are its three commits, picked onto this union).
+- e03968fa4ddce5c39043b7df8ebfdd7acb4714b5: the staff's keeper, a test alone.
+
+WHAT IT HOLDS:
+- Host.clear (the frame's word on the trial's head: the HUD's guard asked of a start by a body that holds its
+  place). RED ab7f2a1b: tests/sim/enemies/elites/places.test.ts, "a start by a body that still holds its
+  place asks the HUD's guard (Host.clear)": the Frost Giant Jarl, Glacial Cleave played out with a mark still
+  hurting, then Frost-Wake Drag ready under a guard that says no; 1 failed of 16 ("expected 1 to be -1": the
+  card began). Code c54d693e: play.ts `takePlace`, the held branch asks `host.clear` (when the frame has it)
+  beside `hasRoom`; 16 of 16.
+- The Huntsman's walk (the land rules' builder's ask of 6:36 AM MT; ENEMIES-behaviours.md l.595): d2cbec92,
+  tests/sim/enemies/elites/glamour-pair.test.ts, in the real module: on a straight walk at a rider who stands,
+  the Spear-Vault ready all the way, he steps and the Spear-Vault begins from where the copy stood. A test
+  alone, green at once; MEASURED red (1 failed, "tick 80: expected +0 to be -1") with the hand's line
+  `if (said === 'wait') break;` taken out, then put back.
+- The summon at the cap (the manager's BUILD-53, 10; BUILD-55, 6 f): cards.ts `births` (the sites clear of the
+  rider, then `look.bear`, then the first min(batch, LiveAdds less the live) of them), `Look.bear`; play.ts
+  asks `host.births` for the look, promises by `host.promise` at the tell with the circles on its answer, and
+  gives the promise back after the births. tests/sim/enemies/elites/summon-cap.test.ts, 24 tests, each under
+  the file's 240,000 ms. THE SIX CARDS: Kennel Call, Houndmaster (l.72); Briar Ring Call, Elder Briar Witch
+  (l.149); Drowned Toll, Coven Mire-Witch (l.204; cast for its rally alone when no birth has room); Drift
+  Summon, Blizzard Caller (l.347); Cinder Muster, Brimstone Warlock (l.413); Fairy Ring Snare, Armillary
+  Countess (l.461; skipped whole with no room).
+- The planted staff (the manager's BUILD-57, 4 (d)): e03968fa, tests/sim/enemies/elites/module.test.ts, "no
+  push moves it": the module gives the staff no share, a push about it leaves none waiting on it, one written
+  on it as a weapon writes it is never taken, the staff and its arc stand as planted; its control, the same
+  push is left on a regular beside it. A KEEPER OF WHAT STOOD AS BUILT: no red was to be had, and I did not
+  break D's index.ts to make one.
+
+THE STAFF TODAY (asked one line each; MEASURED 12:39 PM MT by a probe not committed, on b15dd9dc: the real
+enemies module, the weapons' own push, root and freeze of src/sim/weapons/frame.ts, each ride against one
+with nothing laid; mailed to the lead at about 12:42 PM):
+- PUSH: nothing. index.ts `shareOf` gives form 'part' no share; a part never thinks, so a push written on it
+  is never taken (it waits in its bag, unread). Staff, arc and the pulse's tick (84 after the plant) as without.
+- ROOT: laid (rootUntil for the elites' half of its time, statusLaid 'root', slowMult 0) and it does nothing:
+  the tell runs on, the pulse on the same tick.
+- FREEZE: laid (frozenUntil for the elites' share, stunUntil, the immunity, statusLaid 'freeze', its Chill
+  spent) and it does nothing to the card: the hand reads the holder's stun, so the staff pulses on the same
+  tick while it is told Frozen. The Caller is touched by neither.
+- MY PICK, not built: neither a root nor a Freeze is laid on an enemies' part (BUILD-57 4 (c), "what is shown
+  is true"); that line is the weapons' builder's.
+
+MEASURED, each on the sha named, alone on my machine unless said:
+- c54d693e, 12:01:53 to 12:02:56 PM: tsc 0; the quick list 126 of 126 files, 1,939 passed, 0 failed, 1 skipped.
+- d2cbec92, the whole run 32, niced, 12:05:00 to 12:37 PM: npm test exit 1: 985 files, 984 passed, 1 failed
+  (the riders' tests/bots/bar-view.test.ts, 5 of 17, the trial's known red, the lead's mail of 12:31 PM;
+  not mine); 14,685 passed, 5 failed, 6 expected fail, 56 skipped, 13 todo (1,937.20 s); build exit 0.
+  BESIDE IT, said as the rule asks: I read source with rg, sed and git show, and ran one `git fetch` at
+  12:23 PM; no test, tsc or build. This run is of a sha that is not the hand-in; the hand-in's own is 33.
+- the summon's red on this union (22167f01 + the two red commits, the hand of b3f9e1df): 16 failed, 8 passed
+  of 24; with the code (b15dd9dc): 24 of 24; tsc 0 (12:38 PM).
+- e03968fa, 12:40:22 to 12:41:35 PM: tsc 0; the quick list 133 of 133 files, 3,212 passed, 0 failed, 1 skipped.
+- e03968fa, THE WHOLE RUN 33, niced, 12:41:47 PM to 1:14 PM: npm test exit 1: 993 files, 992 passed, 1 failed
+  (the riders' tests/bots/bar-view.test.ts, 5 of 17, the trial's known red, not mine; every other file
+  green); 15,962 passed, 5 failed, 6 expected fail, 56 skipped, 13 todo (1,953.02 s); npm run build exit 0.
+  BESIDE IT: no test, tsc, build or git command; I wrote this block's draft under /tmp, sent one mail (the
+  staff's lines) and read two.
+  Logs: /tmp/el/whole33.log, /tmp/el/build33.log (my machine).
+
+STORED RIDES: STATED, not measured by a replay: no elite stands in a stored ride, so my commits move none.
+What D's rev moves is D's to say (its report, work/reports/enemies_builder.md on 4fb4ba10).
+
+PICKS 72 (play.ts 45, cards.ts 26, reads.ts 1): none new.
+NOT DONE: the staff's keeper widened by a root and a Freeze (the lead's ruling of 12:57 PM MT: none is laid on
+an enemy's part that is an object; the laying is the weapons' builder's; mine is the test, red first on a
+scratch, handed in when the weapons' mend is on my base). The mended trial head is not merged
+(the lead's mail of 12:31 PM: the base stays 0592589f).
+A SLIP OF MINE, today's second of its kind: my mail of the staff's lines says "12:43 PM MT (clock read)"; no
+read stood behind that minute: the clock read 12:41:47 PM before the mail and 12:42:42 PM after it.
+A SLIP OF MINE, said as promised: my two mails of this morning stamped 7:53 AM MT were stamped without a read
+of the clock; read after, it stood at 7:51:27 AM.
+
 ## ELITES 25, an elite's shot, mark and sight at a gate, as at the wall (O1084) (Dec 4, 2026, 11:03 AM MT), branch agent/elites, code rev 91ba3533f6ebf7482b651bf138fefceef6b6a6cd
 
 Over ELITES 24 FINAL 979be36bbed0b1bf95c285875df0b59f682a7034 (= ELITES 24 5ac13a93, a report commit, and the

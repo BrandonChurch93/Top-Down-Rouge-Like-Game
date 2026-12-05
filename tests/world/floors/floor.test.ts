@@ -12,8 +12,9 @@ import { settingNumber, settingWord } from '../../../src/data/settings';
 import { lookFor } from '../../../src/world/index';
 import meta from '../../../src/world/floors/frames.json';
 import { LANDS, paintFloors, paintGround, registerFloors, unregisterFloors } from '../../../src/world/floors/index';
-import { LAYERS, PACK, PART, TILE_L, UNDER, decals, floor, keepShare, tiles, type FloorPart } from '../../../src/world/floors/layout';
-import { DECALS, KEEP } from '../../../src/world/floors/look';
+import { LAYERS, PACK, PART, TILE_L, UNDER, decals, deckOf, floor, keepShare, tiles, type FloorPart } from '../../../src/world/floors/layout';
+import { DECALS, DECK, KEEP, QUIET_TWIN } from '../../../src/world/floors/look';
+import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { READ_MS, SUMS_MS } from './limits';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
@@ -334,6 +335,175 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
         }
       }
     }
+  });
+});
+
+describe('a Bridge\'s deck: the paving laid denser between the two walls, by script, from the field\'s own take', () => {
+  // The lead's word of Dec 4, 2026, 10:00 AM MT, (b): "the kept floor with its paving laid denser on the Bridge's
+  // levels by script, no take ... and that no new picture enters the pack for it". Since the ruling of 4:00 PM MT
+  // on the sixteenth sheet ("MEND 2 ALONE, at the share shown (each px of the six paving pieces half the way to
+  // its piece's own middle colour, alpha untouched, the same laying). ... The share goes into the floor's make.py")
+  // the deck is laid from the QUIET TWINS of the field's six pieces, made by make.py from the same take: no take
+  // enters, six pieces by script do, and the field's own six stay as they are (PICK, mailed 4:06 PM MT).
+  // The Bridge's own walls, by name from the data (BALANCE-feel.md l.306); the stretch along it is the test's alone.
+  const half = settingNumber('bridge_width_L') / 2;
+  const deck = { y0: -half, y1: half };
+  const LONG = 40 * TILE_L;
+  const paving = DECALS.find((k) => k.name === 'paving')!;
+  const isPaving = (d: FloorPart): boolean => paving.frames.includes(d.frame.slice(PART.length + 1)) || DECK['paving']!.frames.includes(d.frame.slice(PART.length + 1));
+  const size = (d: FloorPart): { w: number; h: number } => { const f = (meta.frames as Record<string, { wL: number; hL: number }>)[d.frame.slice(PART.length + 1)]!; return { w: f.wL, h: f.hL }; };
+  const onDeck = decals(0, 0, LONG, 4 * half, 1, [], deck);
+  const onField = decals(0, 0, LONG, 4 * half, 1);
+  const boxesShare = (all: FloorPart[]): number => all.filter((d) => isPaving(d) && Math.abs(d.x) <= LONG / 2 && d.y >= deck.y0 && d.y <= deck.y1).reduce((sum, d) => sum + size(d).w * size(d).h, 0) / (LONG * 2 * half);
+
+  it('is told from the legal ground alone: open along x and walled above and below; no other ground has one', { timeout: SUMS_MS }, () => {
+    expect(deckOf({ x0: null, y0: -half, x1: null, y1: half })).toEqual(deck);
+    expect(deckOf({ x0: -half, y0: -half, x1: half, y1: half })).toBeUndefined();
+    expect(deckOf({ x0: -half, y0: null, x1: half, y1: null })).toBeUndefined();
+    expect(deckOf(null)).toBeUndefined();
+    expect(deckOf(undefined)).toBeUndefined();
+  });
+
+  it('holds more than four times the field\'s paving between the walls, and its groups\' boxes sum to more than the deck', { timeout: SUMS_MS }, () => {
+    // B, the lead's ruling of Dec 4, 2026, 11:07 AM MT ("B, AS YOU PICKED, as the working look ... a worn paved way, nearer a deck").
+    expect(boxesShare(onDeck)).toBeGreaterThan(4 * boxesShare(onField));
+    expect(boxesShare(onDeck)).toBeGreaterThan(1);
+  });
+
+  it('lays its courses from the upper wall down, each group with its middle on its own course and in its own cell, and none across a wall\'s line from outside', { timeout: SUMS_MS }, () => {
+    // Until the ruling for B this test held that no group lies on another (A: a cell as large as the largest
+    // group). B's courses are half a group high, so a group lies on the course before it BY THE LOOK: what is
+    // held instead is the order (a group covers only groups of the same course or of one farther up the
+    // picture, never one nearer: no stone is cut from below) and the cell (two groups of one course lie a
+    // cell apart on the middle, so no two lie on one place).
+    const kind = DECK['paving']!;
+    const high = kind.cellHL ?? kind.cellL;
+    const groups = onDeck.filter(isPaving);
+    const mine = groups.filter((d) => d.y >= deck.y0 && d.y <= deck.y1);
+    expect(mine.length).toBeGreaterThan(0);
+    let before = -Infinity;
+    const cells = new Set<string>();
+    for (const d of mine) {
+      expect(d.y, key(d)).toBeGreaterThanOrEqual(before);
+      before = d.y;
+      const iy = Math.floor(d.y / high);
+      const ix = Math.floor((d.x - (kind.bond && (iy & 1) !== 0 ? kind.cellL / 2 : 0)) / kind.cellL);
+      expect(cells.has(`${ix},${iy}`), key(d)).toBe(false);
+      cells.add(`${ix},${iy}`);
+    }
+    // a group of the field's row keeps wholly off the deck; a group of the deck's row has its middle on it
+    for (const a of groups) {
+      const sa = size(a);
+      if (a.y < deck.y0 || a.y > deck.y1) expect(a.y + sa.h / 2 <= deck.y0 || a.y - sa.h / 2 >= deck.y1, key(a)).toBe(true);
+    }
+  });
+
+  it('mirrors about half of its groups and turns none (a slab\'s side faces lie on its two lower edges)', { timeout: SUMS_MS }, () => {
+    const mine = onDeck.filter((d) => isPaving(d) && d.y >= deck.y0 && d.y <= deck.y1);
+    const mirrored = mine.filter((d) => d.sx < 0).length / mine.length;
+    expect(mirrored).toBeGreaterThan(0.4);
+    expect(mirrored).toBeLessThan(0.6);
+    expect(mine.every((d) => d.rot === 0)).toBe(true);
+  });
+
+  it('brings no new take: every frame on the deck is a frame of the field\'s kinds or the quiet twin of one of its paving pieces, and a kind with no row of its own lies as on the field', { timeout: SUMS_MS }, () => {
+    const known = new Set(DECALS.flatMap((k) => [...k.frames, ...(k.under ?? [])]));
+    for (const f of paving.frames) known.add(`${f}${QUIET_TWIN}`);
+    for (const kind of Object.values(DECK)) for (const f of [...kind.frames, ...(kind.under ?? [])]) expect(known.has(f), f).toBe(true);
+    expect(Object.keys(DECK).every((name) => DECALS.some((k) => k.name === name))).toBe(true);
+    // the other kinds (the wear but for the paving's own patches, the stones, the flowers): the same on both
+    const other = (all: FloorPart[]): string[] => {
+      const groups = new Set(all.filter(isPaving).map((d) => `${d.x},${d.y}`));
+      return all.filter((d) => !isPaving(d) && !groups.has(`${d.x},${d.y}`)).map(key).sort();
+    };
+    expect(other(onDeck)).toEqual(other(onField));
+  });
+
+  it('lays its paving from the quiet twins alone, piece for piece in the field\'s order, and the field lays none of them', { timeout: SUMS_MS }, () => {
+    // The ruling of Dec 4, 2026, 4:00 PM MT: "the same laying".
+    expect(DECK['paving']!.frames).toEqual(paving.frames.map((f) => `${f}${QUIET_TWIN}`));
+    const twin = (d: FloorPart): boolean => d.frame.endsWith(QUIET_TWIN);
+    const between = onDeck.filter((d) => isPaving(d) && d.y >= deck.y0 && d.y <= deck.y1);
+    expect(between.length).toBeGreaterThan(0);
+    expect(between.every(twin)).toBe(true);
+    expect(onDeck.filter((d) => isPaving(d) && (d.y < deck.y0 || d.y > deck.y1)).some(twin)).toBe(false);
+    expect(onField.some(twin)).toBe(false);
+  });
+
+  it('leaves the field\'s own six paving pieces as they were at 9afb20b0, byte for byte, so the mend can never reach them unseen', { timeout: READ_MS }, () => {
+    // The lead's mail of Dec 4, 2026, 4:08 PM MT: "The field's six pieces stay px for px ... One thing to hold: a
+    // test that the six field pieces' bytes are the ones of 9afb20b0, so the mend can never reach them unseen."
+    // The sha256 of each file as that rev holds it (git show 9afb20b048f4f1142b63452fef45085e91e57fce:<file>).
+    const AT_9AFB20B0: Record<string, string> = {
+      paving_a: '0225391f77398e9d1f39bae7a52a68ad8abc308ced519eb30bc0493df397861d',
+      paving_b: '92a0fcac4db7eaec1c3d602b384e4e7a0fa66439d008d01e1bb9118b822a92aa',
+      paving_c: 'c9eeb70d443bd6f5c46f3516047e7c9177c1b2d1e8fe3e74d05ed0fcecb80987',
+      paving_d: 'f8a7af12bd6055503fbb811b145e0503dd866a1f04982a62406922dd00369f2d',
+      paving_e: 'f10da6f787de01e759d20706b91f0c7855bec12b3b2e3173dc2fbbced39fc5ba',
+      paving_f: 'cebfffb7fbac8c3841cd7aa63a5609d835a9af1ad00c1f38129855a20f4a2488',
+    };
+    expect([...new Set(paving.frames)].sort()).toEqual(Object.keys(AT_9AFB20B0));
+    for (const [name, hash] of Object.entries(AT_9AFB20B0)) expect(sha(join(SRC, `${name}.png`)), name).toBe(hash);
+    // and the field is laid from them, never from a twin
+    expect(paving.frames.some((f) => f.endsWith(QUIET_TWIN))).toBe(false);
+  });
+
+  it('a quiet twin is its piece, each px half the way to the piece\'s own middle colour, alpha untouched: read back from the two files', { timeout: READ_MS }, () => {
+    // make.py writes what it did (frames.json, "quiet"); this reads the two pictures themselves, px for px.
+    const quiet = (meta as unknown as { quiet: { share: number; suffix: string; body_alpha: number; pieces: Record<string, { of: string; middle: number[]; spreadBefore: number; spreadAfter: number }> } }).quiet;
+    expect(quiet.suffix).toBe(QUIET_TWIN);
+    expect(quiet.share).toBeGreaterThan(0);
+    expect(quiet.share).toBeLessThan(1);
+    expect(Object.keys(quiet.pieces).sort()).toEqual([...new Set(paving.frames)].map((f) => `${f}${QUIET_TWIN}`).sort());
+    // numpy's rint: a half goes to the even whole
+    const rint = (v: number): number => { const f = Math.floor(v); return v - f === 0.5 ? (f % 2 === 0 ? f : f + 1) : Math.round(v); };
+    for (const [name, row] of Object.entries(quiet.pieces)) {
+      expect(`${row.of}${QUIET_TWIN}`).toBe(name);
+      const a = decodePng(readFileSync(join(SRC, `${row.of}.png`))) as { width: number; height: number; data: Uint8Array };
+      const b = decodePng(readFileSync(join(SRC, `${name}.png`))) as { width: number; height: number; data: Uint8Array };
+      expect([b.width, b.height], name).toEqual([a.width, a.height]);
+      const frames = meta.frames as Record<string, { wL: number; hL: number }>;
+      expect([frames[name]!.wL, frames[name]!.hL], name).toEqual([frames[row.of]!.wL, frames[row.of]!.hL]);
+      let wrong = 0, moved = 0;
+      for (let p = 0; p < a.data.length; p += 4) {
+        if (b.data[p + 3] !== a.data[p + 3]) wrong++;
+        for (let c = 0; c < 3; c++) {
+          const want = Math.min(255, Math.max(0, rint(a.data[p + c]! + (row.middle[c]! - a.data[p + c]!) * quiet.share)));
+          if (b.data[p + c] !== want) wrong++;
+          if (b.data[p + c] !== a.data[p + c]) moved++;
+        }
+      }
+      expect(wrong, name).toBe(0);
+      expect(moved, name).toBeGreaterThan(0);
+      // quieter by the measure the sixteenth sheet used: the spread of the luminance of its body, 5th to 95th of a hundred
+      expect(row.spreadAfter, name).toBeLessThan(row.spreadBefore);
+    }
+  });
+
+  it('is the same for the same ground whatever the view over it, and is thinned only by taking decals away', { timeout: SUMS_MS }, () => {
+    const v = views[0]!;
+    const seen = new Set(onDeck.map(key));
+    for (const p of [{ cx: 3.3, cy: -half + 2 }, { cx: -17.9, cy: half - 1 }, { cx: 40.2, cy: 0 }]) {
+      for (const d of decals(p.cx, p.cy, v.widthL, v.heightL, 1, [], deck)) expect(seen.has(key(d)), key(d)).toBe(true);
+    }
+    const medium = decals(0, 0, LONG, 4 * half, keepShare('medium'), [], deck).map(key);
+    const low = decals(0, 0, LONG, 4 * half, keepShare('low'), [], deck).map(key);
+    for (const k of medium) expect(seen.has(k)).toBe(true);
+    const med = new Set(medium);
+    for (const k of low) expect(med.has(k)).toBe(true);
+    expect(low.length).toBeLessThan(medium.length);
+    expect(medium.length).toBeLessThan(onDeck.length);
+  });
+
+  it('is laid by the painter of the ground for an item that carries a Bridge\'s legal ground, and for no other', { timeout: SUMS_MS }, () => {
+    const v = views[0]!;
+    const plain = ground(4, -half + 2, v.widthL, v.heightL);
+    const bridge = { ...plain, bounds: { x0: null, y0: -half, x1: null, y1: half } } as WorldItem;
+    const yard = { ...plain, bounds: { x0: -half, y0: -half, x1: half, y1: half } } as WorldItem;
+    const lay = (item: WorldItem): unknown[][] => { const { sink, pictures } = sinkOf('high'); paintGround(item, sink); return pictures; };
+    expect(lay(bridge).map((p) => p[0])).toEqual(floor(4, -half + 2, v.widthL, v.heightL, 'high', deck).map((p) => p.frame));
+    expect(lay(yard)).toEqual(lay(plain));
+    expect(lay(bridge).length).toBeGreaterThan(lay(plain).length);
   });
 });
 

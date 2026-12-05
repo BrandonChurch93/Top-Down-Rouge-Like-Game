@@ -31,6 +31,27 @@ export const SHADOW_FRAME = 'body-common/shadow';
  * ring of the safety after a rise and nothing else.
  */
 export const SAFETY_RING = 'safetyRing';
+/**
+ * THE FROST ON THE DESTRIER'S NOSE (MU6; the lead's ruling of Dec 4, 2026, 1:01 PM MT). The word of the mount's
+ * frost line; its frames are `<MOUNT>/frost-<rank>-horse-<key>` with their white shapes `flash-frost-...`
+ * (assets-src/mount-destrier/frostcut.py), one a key of the horse.
+ */
+export const FROST = 'frost';
+/**
+ * The frost rank the rider's item tells, 0 where it tells none. PICK (the scene tells the mount's mutation
+ * stage in no field of the item today, src/sim/contract/types.ts `Build.mutation`; asked of the lead for
+ * kit/REQUESTS.md): the item's `look` holds a word a line of the mount's mutation, `<line><stage>`, with
+ * spaces between; '' with none. A proof page sets it by `Proof.alter`.
+ */
+export function frostRank(item: WorldItem): number {
+  if (item.look === '') return 0;
+  for (const word of item.look.split(' ')) {
+    if (!word.startsWith(FROST)) continue;
+    const rank = Number(word.slice(FROST.length));
+    if (Number.isInteger(rank) && rank > 0) return rank;
+  }
+  return 0;
+}
 /** The ring's segment and the rising fleck of that safety (assets-src/rider/build-rig.py, `aura_pieces`). */
 export const SEGMENT_FRAME = `${MOUNT}/aura-segment`;
 export const FLECK_FRAME = `${MOUNT}/aura-fleck`;
@@ -44,8 +65,11 @@ export const FLECK_FRAME = `${MOUNT}/aura-fleck`;
  */
 export const ABOUT_HIM_FRAMES: readonly string[] = [SHADOW_FRAME, SEGMENT_FRAME, FLECK_FRAME];
 
-/** Where the layers join on one key of the horse; `rise` (L) and `lean` (radians) are the knight's on that key. */
-interface Join { seat: number[]; withers: number[]; poll: number[]; dock: number[]; maneRot: number; rise: number; lean: number }
+/**
+ * Where the layers join on one key of the horse; `rise` (L) and `lean` (radians) are the knight's on that key.
+ * `muzzle`: the front of the horse's nose on that key, measured on the key's picture (build-rig.py, `muzzle_of`).
+ */
+interface Join { seat: number[]; withers: number[]; poll: number[]; dock: number[]; muzzle: number[]; maneRot: number; rise: number; lean: number }
 const RIG = rigJson as unknown as {
   gallop: string[]; halt: string[]; states: Record<string, Join>;
   mane: string[]; tail: string[]; cape: string[]; capeHang: string[]; collar: number[];
@@ -419,6 +443,52 @@ export function fallAt(item: WorldItem, sinceEnd: number | undefined, deathTicks
   };
 }
 
+/**
+ * The muzzle's point of the mount on one key of the horse (a name of rig.json's `gallop`, `halt` or `rear`), for
+ * a rider looking right: [L toward the muzzle, L down the screen] from the rider's place on the ground. Null for
+ * a name that is no key of the horse. For a rider looking left the first is times -1.
+ */
+export function muzzleOf(key: string): readonly number[] | null {
+  return RIG.states[key]?.muzzle ?? null;
+}
+
+/** The muzzle's point of the mount as it is drawn on a tick; see `muzzleAt`. */
+export interface Muzzle {
+  /** Where the front of the horse's nose is laid, in the world's L (y down the screen, over his place on the ground). */
+  x: number;
+  y: number;
+  /** The side the muzzle looks to: 1 to the right, -1 to the left. */
+  side: 1 | -1;
+  /** The key of the horse that is laid. */
+  key: string;
+}
+
+/**
+ * Where the mount's muzzle is drawn on a tick (BUILD-56, point 4: the frost breath is the mount's and leaves the
+ * muzzle; the lead's word of Dec 4, 2026, 11:18 AM MT). `item` is the rider's own item, `now` the sink's tick,
+ * `sinceEnd` the sink's own in the death moment: the same three the rider's painter reads, and the point is on
+ * the horse it lays with them. It reads the item and changes nothing, keeps no memory and reads no clock.
+ *  - At a gallop and at a halt: the point of the key laid on that tick. It moves from key to key (the head drops
+ *    as he stretches, nods at a halt), so a thing that leaves the muzzle asks on every tick.
+ *  - ON THE TICK HIS FACING CHANGES he is laid mirrored, whole (the data's `facing_flip_s` is 0, BUILD-38), and
+ *    the point stands on his other side at the same height on that one tick: a jump of twice its reach ahead.
+ *    What has already left the muzzle is the asker's and stays where it is in the world; this answers only where
+ *    the muzzle is now. (For a flip of any ticks the point follows the squashed width, as the horse does.)
+ *  - A hit throws his picture and the point with it (`rider_hit_recoil_L`); his place on the ground stays.
+ *  - IN THE DEATH MOMENT (`state` 'down'): the point of the key the horse is laid on, the rearing keys while he
+ *    rears, high over his place and little ahead of it, then the standing key's. The rules fire nothing then.
+ *  - Null for the item of the safety's ring (`form` SAFETY_RING), which lays no horse.
+ * The rules root the breath's sector at his place on the ground and aim it by his facing alone
+ * (src/sim/weapons/mutation.ts, `frost`); this point is where its paint may begin, and is no part of the hit.
+ */
+export function muzzleAt(item: WorldItem, now: number, sinceEnd?: number, p: RiderPlan = riderPlan()): Muzzle | null {
+  if (item.form === SAFETY_RING) return null;
+  const pose = poseAt(item, now, p, undefined, sinceEnd);
+  const at = muzzleOf(pose.state);
+  if (!at) return null;
+  return { x: item.x + pose.dx + at[0]! * pose.width, y: item.y + pose.dy + at[1]!, side: pose.width < 0 ? -1 : 1, key: pose.state };
+}
+
 export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(), m: RiderMoment = momentOf(item), sinceEnd?: number): RiderPose {
   const down = (item.flags & world.FLAG.down) !== 0;
   const fall = fallAt(item, sinceEnd, p.deathTicks);
@@ -572,6 +642,12 @@ export interface Proof {
   ring?: boolean;
   /** A plan that is not the data's: the tests' own, and a proof page's where the data holds no width of the aura yet. */
   plan?: RiderPlan;
+  /**
+   * The white shapes laid as their stored `flash-` frames though the sink has `shapeOf`: a proof page's word, for
+   * the two ways side by side on one page (the lead's order of Dec 4, 2026, 6:56 PM MT: `Both ways stand this
+   * round`, the measure of the built page). The game gives none.
+   */
+  stored?: boolean;
 }
 
 /** A colour moved a share of the way from white to `to`, channel by channel: the gold of the ring and of a fleck, whose pieces are painted pale. */
@@ -693,22 +769,45 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const cos = Math.cos(join.lean), sin = Math.sin(join.lean);
     const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];
     const here = [0, 0];
+    // THE FROST: the frame of the highest rank that is cut at or under the item's, for the key the horse is laid
+    // on; '' where the item names none or none is cut. Laid as a layer of its own straight over the horse's (its
+    // key, its edge and the horse's light after a rise), under the mane: it holds the union's one edge already
+    // and wears none of its own. PICK: the gold light of a rise is not laid on the frost, which has no `rim-` frame.
+    let frost = '';
+    for (let rank = frostRank(item); rank > 0 && frost === ''; rank--) {
+      const name = `${FROST}-${rank}-horse-${pose.state}`;
+      if (frames(`${MOUNT}/${name}`)) frost = name;
+    }
     // every layer's own shape (its `flash-` frame, the key in white) laid RING_LAYS times round its place, `far`
     // outside it, in one colour: the stuff of the aura and of the hurt's outline, on his own picture and under it
+    // THE WHITE SHAPE OF A LAYER, MADE AT THE DRAW WHERE THE SINK CAN (the lead's order of Dec 4, 2026, 6:56 PM MT:
+    // `lay sink.shapeOf where the sink has it and your stored flash frame where it has not ... Your 10 frost-horse
+    // flash frames stay stored. Both ways stand this round`; src/contracts/world.ts, `WorldSink.shapeOf`). The
+    // `flash-` frame of a WHOLE key is that key's own alpha in white, of the key's size and anchor (MEASURED by
+    // build-rig.py, assets-src/rider/proof/flash-shape.json), so a sink that has the word is given the key's own
+    // name and the same numbers; a sink without it, or one that names it undefined, is given the stored frame as
+    // before. `whole` false: a layer whose white shape is not its own alpha (the frost's: the horse-with-frost's
+    // shape less the horse's own), always the stored frame.
+    const shape = (part: string, key: string, x: number, y: number, rot: number, tint: number, share: number, add: boolean | undefined, whole: boolean): void => {
+      const made = whole && !proof.stored && sink.shapeOf ? frames(`${part}/${key}`) : null;
+      if (made && sink.shapeOf) { sink.shapeOf(`${part}/${key}`, x, y, made.wL * w, made.hL, rot * side, tint, share, made.ax, made.ay, add); return; }
+      const name = `${part}/flash-${key}`;
+      const f = frames(name);
+      if (f) sink.picture(name, x, y, f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add);
+    };
     const ring = (far: number, tint: number, share: number, add = false): void => {
-      const lay = (name: string, at: readonly number[], rot: number): void => {
-        const f = frames(name);
-        if (!f) return;
+      const lay = (part: string, key: string, at: readonly number[], rot: number, whole = true): void => {
         for (let i = 0; i < RING_LAYS; i++) {
           const a = (i / RING_LAYS) * TURN;
-          sink.picture(name, x0 + at[0]! * w + Math.cos(a) * far, y0 + at[1]! + Math.sin(a) * far, f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add);
+          shape(part, key, x0 + at[0]! * w + Math.cos(a) * far, y0 + at[1]! + Math.sin(a) * far, rot, tint, share, add, whole);
         }
       };
-      lay(`${MOUNT}/flash-${pose.tail}`, join.dock, pose.tailRot);
-      lay(`${MOUNT}/flash-horse-${pose.state}`, here, 0);
-      lay(`${MOUNT}/flash-${pose.mane}`, join.poll, join.maneRot);
-      lay(`${KNIGHT}/flash-${pose.cape}`, collar, pose.capeRot);
-      lay(`${KNIGHT}/flash-knight`, seat, join.lean);
+      lay(MOUNT, pose.tail, join.dock, pose.tailRot);
+      lay(MOUNT, `horse-${pose.state}`, here, 0);
+      if (frost !== '') lay(MOUNT, frost, here, 0, false);
+      lay(MOUNT, pose.mane, join.poll, join.maneRot);
+      lay(KNIGHT, pose.cape, collar, pose.capeRot);
+      lay(KNIGHT, 'knight', seat, join.lean);
     };
     if (hurt && pose.hurt > 0) {
       // the hurt's outline: first in the dark line's colour as far out as the dark line ends, then in the pale
@@ -722,15 +821,16 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // what is laid over a layer: the hit's white shape at its share
     const over = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
       if (lit > 0) {
-        one(`${part}/flash-${key}`, at, rot, lit);
+        shape(part, key, x0 + at[0]! * w, y0 + at[1]!, rot, WHITE, lit, undefined, key !== frost);
         if (edged && line === 'edge' && hurt && pose.hurt > 0) one(`${part}/edge-${key}`, at, rot);
       }
     };
     const rig: [string, string, readonly number[], number, boolean][] = [
       [MOUNT, pose.tail, join.dock, pose.tailRot, true],
       [MOUNT, `horse-${pose.state}`, here, 0, true],
-      [MOUNT, pose.mane, join.poll, join.maneRot, true],
     ];
+    if (frost !== '') rig.push([MOUNT, frost, here, 0, false]);
+    rig.push([MOUNT, pose.mane, join.poll, join.maneRot, true]);
     if (pose.fall) {
       // the death moment: the knight out of the saddle, with his cape and his lance in the key
       rig.push([KNIGHT, pose.fall.key, pose.fall.at, pose.fall.rot, true]);

@@ -958,6 +958,87 @@ describe('the Runner\'s gold (l.544, l.545)', () => {
   });
 });
 
+describe('the Runner\'s gold on a share the plan does not hold (the lead\'s order of Dec 4, 2026, 2:02 PM MT)', () => {
+  /**
+   * The most turns the spill's count may take in one hit before the test calls it endless: a limit of the
+   * test, far above the turns of any spill the cap leaves room for. No number of the game.
+   */
+  const TURNS = 100_000;
+  /** The fixture's data with the test's own share under the spill's name: the condition the test sets. */
+  function shared(f: F, value: number): void {
+    const real = f.ctx.data;
+    (f.ctx as { data: typeof real }).data = { ...real, number: (asked) => (asked === 'runner.spill_every_share' ? value : real.number(asked)) };
+  }
+  /** The bag's count of spills behind a counter of its writes: the test's own bound on a loop that would not end. */
+  function counted(f: F): { turns: number } {
+    const seen = { turns: 0 };
+    const bag = own(f) as unknown as Record<string, unknown>;
+    let spills = own(f).spills;
+    Object.defineProperty(bag, 'spills', {
+      enumerable: true, configurable: true,
+      get: () => spills,
+      set: (v: number) => {
+        seen.turns += 1;
+        if (seen.turns > TURNS) throw new Error(`the spill's count took more than ${TURNS} turns in one hit`);
+        spills = v;
+      },
+    });
+    return seen;
+  }
+
+  it.each([['0', 0], ['1e-9', 1e-9], ['no number (NaN)', Number.NaN]])('a share of %s: the count of one hit ends by its own bound, the gold stays in runner.trail_gold_cap, and the bag can be saved', (_name, share) => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    shared(f, share);
+    const seen = counted(f);
+    // One hit that takes all but a part of its health.
+    f.body.hp = HEALTH / TURNS;
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
+    const placed = f.calls.placed as { gold: number }[];
+    const cap = n(f, 'runner.trail_gold_cap');
+    const one = n(f, 'fox.spill.pouches') * n(f, 'pouch') + n(f, 'fox.spill.coins') * n(f, 'coin');
+    expect(one).toBeGreaterThan(0);
+    expect(placed.reduce((sum, t) => sum + t.gold, 0)).toBeLessThanOrEqual(cap);
+    expect(own(f).spilt).toBeLessThanOrEqual(cap);
+    // A share that names a whole count of parts pays every spill the cap has room for and no more turns
+    // than that and one; a share that names none (0, no number) spills nothing.
+    if (Number.isFinite(Math.round(1 / share))) {
+      expect(placed).toHaveLength(Math.floor(cap / one) * (n(f, 'fox.spill.pouches') + n(f, 'fox.spill.coins')));
+      expect(seen.turns).toBeLessThanOrEqual(Math.floor(cap / one) + 1);
+    } else {
+      expect(placed).toHaveLength(0);
+      expect(seen.turns).toBe(0);
+    }
+    expect(Number.isFinite(own(f).spills)).toBe(true);
+    expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+    // A second hit on the same health takes no turn that pays.
+    const before = placed.length;
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
+    expect(placed).toHaveLength(before);
+  });
+
+  it('at the plan\'s own share nothing moves: a hit past the cap counts its parts as it did, one by one or at once', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    const one = n(f, 'fox.spill.pouches') * n(f, 'pouch') + n(f, 'fox.spill.coins') * n(f, 'coin');
+    const parts = Math.round(1 / n(f, 'runner.spill_every_share'));
+    own(f).spilt = n(f, 'runner.trail_gold_cap') - one + n(f, 'coin');
+    for (let k = 1; k <= parts; k++) {
+      f.body.hp = HEALTH - (HEALTH * k * n(f, 'runner.spill_every_share'));
+      f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
+      expect(own(f).spills).toBe(k);
+    }
+    expect(f.calls.placed).toHaveLength(0);
+    const g = fixture();
+    reach(g, 'caltrop');
+    own(g).spilt = n(g, 'runner.trail_gold_cap') - one + n(g, 'coin');
+    g.body.hp = HEALTH / TURNS;
+    g.role.hit!(g.state, g.ctx, g.fight, g.body, 0);
+    expect(own(g).spills).toBe(parts - 1);
+    expect(g.calls.placed).toHaveLength(0);
+  });
+});
+
 describe('the Runner\'s loop (l.550, l.552)', () => {
   it('plays Caltrop Spill, rest, Knife Flick, rest, Wheel and Gore, opening with the rider at its heels', () => {
     const f = fixture();

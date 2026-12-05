@@ -15,8 +15,8 @@
 //
 // No number of the game is typed here.
 import { addHazard, enemyById } from '../contract/index';
-import type { AnyShape, BossFight, Ctx, DamageClass, DangerMarkKind, Enemy, State, Tick, Vec } from '../contract/index';
-import { dist, flownPart, footingOf, freeSpot, holdInRing, leadingBand, lingering, rideToward, setOpen, stepToward, tellSeconds } from './role';
+import type { AnyShape, BossFight, Ctx, DamageClass, DangerMarkKind, Enemy, EnemyHit, State, Tick, Vec } from '../contract/index';
+import { dist, flownPart, footingOf, freeSpot, holdInRing, isTick, leadingBand, lingering, rideToward, setOpen, stepToward, tellSeconds } from './role';
 import type { Frame, LoopOwn, Round } from './role';
 
 /** One mark of a beat. A mark of no class is neutral: no hazard, it never hurts; it is kept for the picture. */
@@ -308,10 +308,10 @@ export type Interlude = {
   /** True while a beat holds the body on the ground (Beat.ground), and through the stand it ends in. */
   ground: boolean;
   /**
-   * While the body is under (Beat.under): where it comes up, and whether its touch hurt before it went
-   * under. Null: it is above.
+   * While the body is under (Beat.under): where it comes up, whether its touch hurt before it went under,
+   * and what its body said of where it was (Enemy.pose) where it said a thing. Null: it is above.
    */
-  under: { x: number; y: number; contact: boolean } | null;
+  under: { x: number; y: number; contact: boolean; pose?: NonNullable<Enemy['pose']> } | null;
 };
 
 /** The part of a role's bag the beats keep. */
@@ -452,6 +452,9 @@ export function beats(host: BeatHost) {
     if (!body || body.gone) return;
     body.targetable = true;
     body.contact = under.contact;
+    // It says again what it said before it went under (a body that said nothing says nothing).
+    if (under.pose === undefined) delete body.pose;
+    else body.pose = under.pose;
   }
 
   /** A beat begins: its marks lock. */
@@ -460,10 +463,14 @@ export function beats(host: BeatHost) {
     // A beat that takes the place of one under way, in its tell under the ground: the body is up first.
     if (own.inter) surface(state, fight, own.inter);
     const body = beat.under ? enemyById(state, fight.enemyId) : undefined;
-    const under = beat.under && body ? { x: beat.under.toward.x + 0, y: beat.under.toward.y + 0, contact: body.contact } : null;
+    const under: Interlude['under'] = beat.under && body ? { x: beat.under.toward.x + 0, y: beat.under.toward.y + 0, contact: body.contact } : null;
     if (under && body) {
+      if (body.pose !== undefined) under.pose = body.pose;
       body.targetable = false;
       body.contact = false;
+      // Under the ground its body says so (CONTRACT 3, E3, `Enemy.pose` 'under', written by the body's
+      // owner; the lead's order of Dec 4, 2026, 2:01 PM MT), from this tick to the tick it comes up.
+      body.pose = 'under';
     }
     // A beat that takes the place of one that held the body on the ground holds it there.
     const ground = beat.ground === true || own.inter?.ground === true;
@@ -712,6 +719,16 @@ export function beats(host: BeatHost) {
     stand,
     cut: host.cut,
 
+    /**
+     * True while a beat holds the body under (Beat.under; LA4-scorched-wastes.md l.187 "invulnerable while
+     * submerged"): what a role answers to Role.shut. It reads the bag and writes nothing; with no bag yet
+     * (before the fight's begin) it is false.
+     */
+    shut(fight: BossFight): boolean {
+      const own = host.bag(fight) as (LoopOwn & BeatsOwn) | undefined;
+      return own?.inter?.under != null;
+    },
+
     /** First thing on a tick: the signature's own clock, and the ground's. */
     pre(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
       host.seams(state)?.tick?.(state, ctx, fight, body);
@@ -755,7 +772,7 @@ export function beats(host: BeatHost) {
       if (it.part === 'come') {
         const round = host.round?.(fight);
         const stride = host.stride(state, ctx, fight, body);
-        if (it.to && !(round ? rideToward(footingOf(state), fight.ring, body, it.to, stride, round) : stepToward(body, it.to, stride))) return;
+        if (it.to && !(round ? rideToward(footingOf(state), fight.ring, body, it.to, stride, round, true) : stepToward(body, it.to, stride))) return;
         settle(state, ctx, fight, body, it);
         return;
       }
@@ -817,9 +834,17 @@ export function beats(host: BeatHost) {
     },
 
     /** A hit on the role's own body that left it alive. */
-    hit(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number): void {
+    hit(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number, hit?: EnemyHit): void {
       const seam = host.seams(state)?.hit;
       if (!seam) return;
+      /**
+       * PICK (BUILD-57 point 4, "Where a card counts hits, or asks for a hit made from a place, a status
+       * tick is none", is headed THE PARTS and names no body): a tick of a status on the boss's own body
+       * is told to no signature's `hit` either. Every signature that answers one reads where the rider
+       * stands as it lands, and a tick lands wherever he is. The health it took is the signature's by its
+       * `beat`, asked at every joint.
+       */
+      if (isTick(hit)) return;
       const own = host.bag(fight);
       const answer = seam(state, ctx, fight, body, dealt, nowOf(own));
       if (!answer) return;

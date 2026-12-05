@@ -3,7 +3,7 @@ import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../
 import { ZOOM_NONE, addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { DamageClass, SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, HAZARD_SHAPES, ITEM_KINDS, RINGS_OF_A_TAKE, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers, isKnight } from '../../../src/scenes/level/kinds';
+import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, FLASHING, HAZARD_SHAPES, ITEM_KINDS, RINGS_OF_A_TAKE, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem, HitFacts, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
@@ -12,9 +12,9 @@ import { PHASE_1_WINDOWS, aspectOf, copy, madeRun, recorder } from './run';
 
 const ALPHAS = [0, 0.25, 0.5, 1];
 
-/** The order of the kinds in a picture: a body's status marks lie right after it, among the bodies (R62); the scene's own marks may lie among each other, the numbers are last. */
+/** The order of the kinds in a picture: a body's status marks lie right after it, among the bodies (R62), and a solid that stands lies among them by its anchor (R93; solid-anchor.test.ts); the scene's own marks may lie among each other, the numbers are last. */
 const LAYER: Record<ItemKind, number> = {
-  ground: 0, solid: 1, prop: 1, arena: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, status: 8, swing: 8, health: 9, rider: 10, shot: 11, shape: 12,
+  ground: 0, solid: 8, prop: 1, arena: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, status: 8, swing: 8, health: 9, rider: 10, shot: 11, shape: 12,
   trace: 13, spark: 13, burst: 13, ring: 13, number: 14,
 };
 
@@ -530,11 +530,13 @@ describe('the model of a level\'s scene', () => {
     // The plan's own cells (game-plan/GAME-PLAN-settings.md l.96 and l.97), read here apart from the scene.
     const cells = planTable('GAME-PLAN-settings').tables.flatMap((t) => t.rows.flat());
     const lengthS = Number(/(\d+(?:\.\d+)?) s `HitFlash`/.exec(cells.find((c) => c.includes('s `HitFlash` and recoil'))!)![1]);
-    const mostPerS = Number(/\(up to (\d+(?:\.\d+)?)\/s\)/.exec(cells.find((c) => c.includes('hit pulse'))!)![1]);
+    // With no word of `flashing` handed the scene shows the setting's start, `on`: the plan's most flashes
+    // a second (l.353; the manager's BUILD-55; flash-cap.test.ts reads the three words).
+    const mostPerS = Number(/>(\d+) flashes\/s/.exec(cells.find((c) => c.includes('flashes/s'))!)![1]);
     expect(hitFlashS()).toBe(lengthS);
-    expect(hitFlashMostPerS()).toBe(mostPerS);
+    expect(hitFlashMostPerS(FLASHING.on)).toBe(mostPerS);
     const flash = ticksOf(lengthS);
-    const every = ticksOf(1 / mostPerS);
+    const every = Math.ceil(ticksOf(1) / mostPerS);
     expect(flash).toBeGreaterThan(0);
     expect(every).toBeGreaterThan(flash);
 

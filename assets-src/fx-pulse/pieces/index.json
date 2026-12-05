@@ -1,0 +1,132 @@
+{
+  "take": "original/t2_pulse.png",
+  "sha256": "244b999d66f0fbd9250a976b1704465b74115874ab3129f013a325bebd685e06",
+  "shares": {
+    "steel": 0.5,
+    "haze": 8,
+    "piece": 0.8,
+    "wedgeDeg": 27.0,
+    "endDeg": 10.0,
+    "taperDeg": 16.0
+  },
+  "crescents": 4,
+  "firstMiddleDeg": 47.0,
+  "keptOfThePaint": 0.7328,
+  "canvas": 884,
+  "anchor": [
+    442,
+    442
+  ],
+  "radiusPx": 439.9,
+  "radiusSetting": "mutation_steel_ironclad",
+  "radiusAt": 1,
+  "radiusL": 1.75,
+  "pieces": {
+    "crescent-1": {
+      "file": "pieces/crescent-1.png",
+      "anchor": [
+        442,
+        442
+      ],
+      "box": [
+        523,
+        544,
+        818,
+        819
+      ],
+      "painted": 39723,
+      "farthestPx": 436.61,
+      "nearestPx": 283.6,
+      "sha256": "3406839c4d8865634c8ebf2a8c3a3275f30a81d1fe79c56d905b317d947128ef"
+    },
+    "crescent-2": {
+      "file": "pieces/crescent-2.png",
+      "anchor": [
+        442,
+        442
+      ],
+      "box": [
+        53,
+        518,
+        342,
+        816
+      ],
+      "painted": 44641,
+      "farthestPx": 439.8,
+      "nearestPx": 265.01,
+      "sha256": "7a3d43e29bb7f344ecdba00b9ac173a394a34dc708c18b0eb3728154acac7d5b"
+    },
+    "crescent-3": {
+      "file": "pieces/crescent-3.png",
+      "anchor": [
+        442,
+        442
+      ],
+      "box": [
+        67,
+        64,
+        361,
+        341
+      ],
+      "painted": 36039,
+      "farthestPx": 434.84,
+      "nearestPx": 288.96,
+      "sha256": "e95c2626f8413125445e9996595de232cff2d3c2410f4127f0723321038cec4a"
+    },
+    "crescent-4": {
+      "file": "pieces/crescent-4.png",
+      "anchor": [
+        442,
+        442
+      ],
+      "box": [
+        541,
+        71,
+        824,
+        366
+      ],
+      "painted": 38676,
+      "farthestPx": 427.18,
+      "nearestPx": 282.44,
+      "sha256": "7c3f8efd03b009262808c598c39661500c71e3d187989f45529a18ad748155f2"
+    },
+    "streak": {
+      "file": "pieces/streak.png",
+      "anchor": [
+        460,
+        48.0
+      ],
+      "px": [
+        460,
+        96
+      ],
+      "painted": 27927,
+      "lightRightOverLeft": 5.75,
+      "sha256": "e609b4ca2cf61b166235ee370b78e4c816bcd0ccd02fa3c8a52b386ff4bc53e5"
+    }
+  },
+  "wedgesDeg": [
+    [
+      77.0,
+      30.0
+    ],
+    [
+      167.5,
+      29.25
+    ],
+    [
+      256.75,
+      29.75
+    ],
+    [
+      347.5,
+      29.25
+    ]
+  ],
+  "leastWedgeDeg": 29.25,
+  "nearestPaintOfRadius": 0.6024,
+  "blueOverRed": {
+    "take": 44.39,
+    "pieces": 22.21
+  }
+}

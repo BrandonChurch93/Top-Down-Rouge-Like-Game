@@ -9,8 +9,9 @@ import { FLAG } from '../index';
 import type { BodyClips, Moment } from './clip';
 import { clipsOf, frameOf, poseAt } from './clip';
 import { mixRgb } from './colour';
-import { iceVeil, layIce, noteBody } from './ice';
-import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
+import { FLASH, flashFrom } from './flash';
+import { glassStands, iceVeil, layIce, noteBody } from './ice';
+import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
 export interface FrameFacts { readonly wL: number; readonly hL: number; readonly ax: number; readonly ay: number }
@@ -62,8 +63,10 @@ export function regularBody(id: string, part: string, elite = false, veteran = f
   // PICK (game-plan/ENEMIES-animation.md l.32, an Elite is painted `As its regular, plus head or crest`; the
   // lead's word of Dec 3, 2026, 4:32 AM MT): the elite's head is its own layer, cut from each key by code
   // (assets-src/<part>/crest.py), and travels between keys by the tick (clip.ts, travelOf).
-  const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true) : clipsOf(body, regularClipTable());
-  return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.className), elite, veteran: elite && veteran };
+  // A regular of the Heavy row's Size plays the Heavy column of the clip table and is drawn at the Heavy
+  // row's length, whatever its health class (game-plan/BALANCE-feel.md l.244, LR200; plan.ts, bodyOfPlan).
+  const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true) : clipsOf(body, body.heavy ? heavyClipTable() : regularClipTable());
+  return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.drawnClass), elite, veteran: elite && veteran };
 }
 
 /** A colour between two (colour.ts): named here too, where its first readers found it. */
@@ -161,6 +164,18 @@ export function eliteLines(): { readonly rim: readonly Line[]; readonly ring: re
  */
 export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0, veteran = veteranBit()): WorldPainter {
   const look = edgeAndShadow();
+  // Which plain frame a flash frame of this body is the shape of, where the draw can make it and the book holds
+  // that frame (flash.ts, flashFrom; null: it stays stored): asked once a frame's name, kept for the painter.
+  const made = new Map<string, string | null>();
+  const madeOf = (flash: string): string | null => {
+    let from = made.get(flash);
+    if (from === undefined) {
+      from = flashFrom(flash);
+      if (from !== null && !frames(from)) from = null;
+      made.set(flash, from);
+    }
+    return from;
+  };
   // PICK (game-plan/BALANCE-feel.md l.222 gives one shadow, 0.75 L wide, for every enemy; l.235 gives the
   // Fodder a drawn length under it): the shadow is no wider than the body's drawn length, and keeps the plan's shape.
   const shadowShare = Math.min(1, body.drawnL / look.shadowWL);
@@ -200,9 +215,18 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     const shift = alpha >= 1 ? headShift(body.part, key, pose.toward, pose.travel, frames, headCapL) : null;
     // One picture of the key, moved by (sx, sy) L of the picture's own space: it moves by its anchor, so the
     // facing's mirror, the squash and the lean take a moved head with the body.
+    // THE FLASH MADE AT THE DRAW (flash.ts; the contract's WorldSink.shapeOf): a flash frame is its plain frame's
+    // shape in one colour, so where the sink has the word and the draw can make it (madeOf: not a layer of
+    // FLASH.stored), the plain frame's shape is asked by the flash frame's own numbers, in its place of the
+    // order; where the sink has not the word, the stored frame as before it. No look changes.
     const one = (name: string, x: number, y: number, rgb: number, a: number, sx = 0, sy = 0): void => {
-      const p = frames(`${body.part}/${name}`);
-      if (p) sink.picture(`${body.part}/${name}`, x, y, p.wL * scale * item.facing, p.hL * scale * (1 + pose.squash), rot, rgb, a, p.ax - sx / p.wL, p.ay - sy / p.hL);
+      const frame = `${body.part}/${name}`;
+      const p = frames(frame);
+      if (!p) return;
+      const w = p.wL * scale * item.facing, h = p.hL * scale * (1 + pose.squash), ax = p.ax - sx / p.wL, ay = p.ay - sy / p.hL;
+      const from = sink.shapeOf !== undefined && name.startsWith(FLASH.prefix) ? madeOf(frame) : null;
+      if (from !== null) sink.shapeOf!(from, x, y, w, h, rot, rgb, a, ax, ay);
+      else sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay);
     };
     // One layer of the key (`kind` empty, `edge-` or `flash-`): the whole key's, or, while the head travels,
     // what stays and the head moved by its shift.
@@ -215,8 +239,12 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // see-through half under the rim and the body, the veil and its other half over them, below.
     const [mx, my] = middleOf(f);
     const bx = item.x + mx * scale * item.facing, by = item.y + my * scale, bw = f.wL * scale, bh = f.hL * scale;
-    const within = frozen && lines !== null;
-    if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under');
+    // Under the painted ice (ice.ts, GLASS: the pieces in this painter's book) every held body stands in it:
+    // the cluster behind it, the wash over its own shape, the panes and the row before it.
+    const within = frozen && (lines !== null || glassStands(frames));
+    // the side its back is on: the first pane stands there, away from the face
+    const back = item.facing < 0 ? 1 : -1;
+    if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under', frames, back);
     // PICK (game-plan/ENEMIES-elites.md l.20, `a thin steady gold line round the body`): the rim stands while
     // the body is whole; a body that fades (the end of its death, an elite that cannot be struck) wears none,
     // since a line laid under a body shows through it once the body is clear.
@@ -260,14 +288,17 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
         if (since === undefined || (sink.now ?? 0) - since < tint.ticks) lay('flash-', item.x, item.y, tint.rgb, tint.alpha * alpha);
       }
     }
-    // The ice block over a frozen body, over all of it (ice.ts): round the box of the key it stands in. A
-    // stunned body tells its box, so that the scene's `frozen` item after it finds the body it is of.
-    if ((item.flags & FLAG.stunned) !== 0) {
-      noteBody(sink, item.id, bx, by, bw, bh, alpha);
+    // The ice block over a frozen body, over all of it (ice.ts): round the box of the key it stands in.
+    // Every body tells its box, so that the scene's item after it (`frozen`; `thawed`, whose ice falls round
+    // the box the body stood in: ice.ts, thawMarkOf) finds the body it is of.
+    const stunned = (item.flags & FLAG.stunned) !== 0;
+    // and whether it stands a held body IN its ice (the half under it laid above): the thaw's plain fade reads it
+    noteBody(sink, item.id, bx, by, bw, bh, alpha, stunned, lines !== null || glassStands(frames));
+    if (stunned) {
       if (within) {
         const veil = iceVeil();
         lay('flash-', item.x, item.y, veil.rgb, veil.alpha * alpha);
-        layIce(sink, bx, by, bw, bh, item.id, alpha, 'over');
+        layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back);
       } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);
     }
   };

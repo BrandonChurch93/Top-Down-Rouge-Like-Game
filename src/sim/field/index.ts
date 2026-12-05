@@ -6,7 +6,7 @@
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data. Another module is reached only through ctx.modules.
 import { PICKUP_KINDS, enemyById, stepSeconds, takeId } from '../contract/index';
-import type { Bounds, Coin, Ctx, EndRoute, Enemy, FieldModule, Gem, GroundThing, JsonObject, PickupKind, RunPhase, State, Vec } from '../contract/index';
+import type { BossStage, Bounds, Coin, Ctx, EndRoute, Enemy, FieldModule, Gem, GroundThing, JsonObject, PickupKind, RunPhase, State, Vec } from '../contract/index';
 import { cos, hypot, sin } from '../../core/math';
 import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
 import type { SettingName } from '../../data/index';
@@ -115,6 +115,18 @@ interface FieldOwn {
 function ownOf(state: State): FieldOwn {
   return state.field.own as unknown as FieldOwn;
 }
+
+/**
+ * The stages in which a loss is a loss inside the fight (exact-rules G7, GAME-PLAN-exact-rules.md l.105: "On a
+ * terminal loss while inside a formed boss or lord ring, store the fight identity, remaining health and
+ * maximum health"): the fight itself, a lord's phase break and his death, which stand inside his ring
+ * (ENEMIES-lords.md l.38, l.43; the contract's BossStage). The three the contract's README names for the
+ * readers of a fight's stage; the lead's order of Dec 4, 2026, 8:04 PM MT, his and not a pick: the receipt
+ * "reads a stage of break or dying as it reads fight". Not the warning before the ring locks, not `dead`.
+ * The lords write the two stages behind their own switch (src/sim/boss/lords/seam.ts), off today: until it
+ * turns no state holds them and this reads as it read.
+ */
+const IN_THE_FIGHT: readonly BossStage[] = ['fight', 'break', 'dying'];
 
 /** The results receipt of a run that has ended; null before. For the screens and the riders. */
 export function receiptOf(state: State): Receipt | null {
@@ -632,7 +644,7 @@ function settleRun(state: State, ctx: Ctx, route: EndRoute, phase: RunPhase): vo
   // Exact-rules G7: the fight a loss ended in, for Defeat and the terminal receipt.
   let fight: Receipt['fight'] = null;
   const boss = state.boss;
-  if (route !== 'clear' && boss !== null && boss.stage === 'fight' && boss.ring !== null) {
+  if (route !== 'clear' && boss !== null && IN_THE_FIGHT.includes(boss.stage) && boss.ring !== null) {
     const body = enemyById(state, boss.enemyId);
     if (body) fight = { fight: boss.fight, card: boss.card, hp: Math.max(0, body.hp), maxHp: body.maxHp };
   }
@@ -928,7 +940,11 @@ export const field: BuiltField = {
       delete own.carriers[String(from.id)];
       if (credit) placePickup(state, ctx, from.pos, pickupKind(tactic), 0, true);
     }
-    if (from.form === 'helper' || from.form === 'giant' || from.form === 'boss') return;
+    // A part (EnemyForm 'part': a boss's or an elite's) leaves nothing, whoever hands it and whatever its class
+    // word: the lead's word of Dec 4, 2026, 4:38 PM MT, his and not a pick ("a part lays no gem whoever hands
+    // it (the rule must not hang on a caller's manners)"; ENEMIES-elites.md l.540, the planted staff: "`Light`
+    // health class ... zero XP/gold/chest on break"; types.ts, EnemyForm 'part': "pays no reward").
+    if (from.form === 'helper' || from.form === 'giant' || from.form === 'boss' || from.form === 'part') return;
     // Exact-rules F2, ruling O14: at a field clearing only a body on screen leaves its gem and its carried
     // coin; one off screen is removed without loot. A body is on screen when its circle reaches the rectangle.
     if (!credit && !inView(state, from.pos, from.radius)) return;

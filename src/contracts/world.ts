@@ -36,6 +36,13 @@ export type WorldKind =
 export interface WorldFlags {
   /** A body hit a moment ago. */
   readonly flash: 1;
+  /**
+   * A body held: by a stun, or by a Freeze. On a DEAD body's item (kit/REQUESTS.md R105, the bodies'
+   * builder's ask; the lead's mails of Dec 4, 2026, 9:28 AM, 11:07 AM and 1:09 PM MT): kept where the body
+   * showed 'frozen' (src/sim/contract/types.ts, Enemy.shown) at the last tick the scene saw it alive, so
+   * that its painter plays the death in ice; a body that died free, one whose Freeze ended before its last
+   * living tick, and one a plain stun held carry no such bit when dead.
+   */
   readonly stunned: 2;
   readonly slowed: 4;
   readonly untargetable: 8;
@@ -213,7 +220,7 @@ export interface WorldItem {
    * tick of the body's `act` state and the tick it ends; `card`: the code of the card it plays, '' where it
    * plays none. Each is absent where the rules do not write it, on a dead body and on one going off, and
    * on every other kind but shape (below), which says its own phase and ticks by `state`, `stateSince`
-   * and `until`, and the rider (kit/REQUESTS.md R75): `state` 'risen' while the safety of a rise runs
+   * and `until`, status (R104, the last paragraph here), and the rider (kit/REQUESTS.md R75): `state` 'risen' while the safety of a rise runs
    * (rider.reviveSafetyUntil is not 0), with `until` that tick and `stateSince` the tick of the rise where
    * the scene saw it; `state` 'down' from the end of a run by death, with `stateSince` the tick of that
    * end and no `until`; no `state` at any other time, and never a `card`. Whether a tell is the card's
@@ -222,6 +229,14 @@ export interface WorldItem {
    * 2026, 6:22 AM MT, agreed with the scene): `state` is the id of the mutation line whose circle the rules
    * laid about the fallen body on the tick of its death (today 'mutation_blight', the Blightborn spread,
    * src/sim/weapons/mutation.ts l.560); absent on every other burst.
+   * On a status (kit/REQUESTS.md R104, the scene's ask of Dec 4, 2026, 11:10 AM MT for the thaw, its
+   * sentence of 11:56 AM MT; the lead's lending of 11:51 AM MT): on the look `frozen` ALONE (the ice of a
+   * hold) `stateSince` is the first tick the scene saw 'frozen' in the body's Enemy.shown in this hold
+   * (where the scene saw the hold begin; else the first tick it saw) and `until` is the body's
+   * Enemy.stunUntil, the tick the hold ends: the ticks left are `until` - `sink.now`, the hold's whole
+   * length `until` - `stateSince`. On the look `thaw` (listed from the first tick 'frozen' is gone from
+   * `shown` on a body still listed): `stateSince` that tick and no `until`. No `state` and no `card` on
+   * any status item; `stateSince` and `until` are absent on every other look of status.
    */
   readonly state?: string | undefined;
   readonly stateSince?: number | undefined;
@@ -347,6 +362,96 @@ export interface WorldItem {
     readonly size: number; readonly size2: number; readonly angle: number;
   } | undefined;
   /**
+   * kinds hazard and warning (kit/REQUESTS.md R95, the marks' painter's ask; the lead's order of Dec 4, 2026,
+   * 8:53 AM MT and its yes of 11:51 AM MT to the shape picked with that painter; game-plan/BALANCE-feel.md
+   * l.189: a mark is painted as "the card's shape grown outward by `mark_paint_outset_L` on every side, as a
+   * true offset (round corners) ... Clipping at walls is done after growing"): what cuts the mark's PAINT,
+   * said of the GROWN shape, so that a painter stops the paint where a wall stands and knows no wall of the
+   * state. `cut` (above) says what the walls leave of the rules' own shape, for the scene's stand-in; this
+   * word says where the paint of the grown shape ends, and a painter that reads it reads `cut` no more.
+   * Absent: nothing cuts the paint (no part below is given), and on every other kind. A part that is absent
+   * cuts nothing; a painter that does not read the word paints the grown mark whole: more than hurts, never
+   * less.
+   * THE CIRCLE ABOUT THE GROWN MARK, by which the scene chooses what to list (its ask of 11:56 AM MT, the
+   * exact reach of a grown capsule, box or sector to a solid being geometry no rule owns): the circle about
+   * the item's `x`, `y` whose radius is the grown mark's farthest reach from there. What cuts the paint is
+   * never left out; what lies clear of that circle is never listed; between the two the scene may list a
+   * ring or a box that cuts nothing, and the rule below takes nothing by it.
+   * `ring`: the ring wall's inner FACE as the rules hold it (src/sim/contract/types.ts, BossRing: its centre
+   * `x`, `y` and its radius `r`), while a ring wall stands locked and that circle passes the face: the paint
+   * lies inside the face. Absent where the whole of that circle lies inside the face.
+   * `boxes`: the solids that cut a mark (src/sim/contract/clip.ts, clipWalls: a map's wall, and a gate as
+   * the wall; never a pillar, a prop or a barrier): every one that reaches the grown mark, and none that
+   * lies clear of that circle, each the solid's own box said with ALL of `hole`'s fields and by `hole`'s
+   * habit: a capsule of the rules (types.ts, SolidShape: `x`, `y`, `hx`, `hy`, `r`) has `x`, `y` and `x2`,
+   * `y2` its spine's two ends, `size` = `r`, `size2` = half the spine and `r` (the box from flat end to flat
+   * end, which holds the round ends' corners too) and `angle` the spine's way; a round one has both ends at
+   * its middle, `size` = `size2` = `r` and `angle` 0. What is cut is the wall's TRUE body, not the flat
+   * rectangle: the capsule of the spine `x`, `y` to `x2`, `y2` and the radius `size`, the round ends
+   * included, as the rules hold a wall (src/sim/contract/solids.ts, solidCapsule; the marks' painter's
+   * saying of 12:01 PM MT: the corners beyond a wall's round ends are floor where a hazard still hurts);
+   * `size2` and `angle` say the box that holds it, for a reader that wants one, and cut nothing by
+   * themselves. The paint lies in no such body. They stand on a mark of any shape, with the hazard's clip
+   * or without.
+   * `wedges`: only where the hazard carries the walls' clip and its shape has a centre to be shadowed from
+   * (clip.ts, clipCentre: a circle, a ring, a sector; never a capsule or a box, which carry boxes alone):
+   * the walls' SHADOW alone, about the item's own `x`, `y`: each a wedge from the way `from` to the way `to`
+   * whose `r` is that way's reach to the first wall, 0 <= `r` <= `size` + `mark_paint_outset_L`; the grown
+   * shape says the rest. They go ONCE ROUND for every shape with a centre, a sector of any `arc` too (the
+   * grown sector is no sector about `x`, `y`: it holds a strip beside each side and a round about its
+   * origin, so it reaches every way from there; here they part from `cut`, which runs across a narrow
+   * sector's own wedge alone): the first `from` in [0, 2 pi), each `to` greater than its `from` and the
+   * `from` of the next, the same number, the last `to` the first `from` and a whole turn. A wedge whose `r`
+   * is that whole length is cut by no wall, and where the grown rim lies in it the rim's line belongs
+   * there; one with less ends at a wall and carries no rim line; no side of a wedge carries a line. An
+   * empty list: nothing of the mark is painted (its middle stands in a wall).
+   * The rule: a place is painted if it lies in the grown mark, inside `ring` where one is given, in a wedge
+   * (no farther from `x`, `y` than that wedge's `r`) where wedges are given, in no box's body (its capsule),
+   * and not in `hole` (its flat rectangle).
+   * Each part takes away; none adds ground.
+   * Frame: the item's own, L on the state's ground, y down the screen; ways in radians as atan2(y, x) of
+   * src/core/math.ts measures them. The object and its lists are the scene's own, used again at the next
+   * picture: read them, do not keep them.
+   */
+  readonly paintCut?: {
+    readonly ring?: { readonly x: number; readonly y: number; readonly r: number } | undefined;
+    readonly boxes?: readonly {
+      readonly x: number; readonly y: number; readonly x2: number; readonly y2: number;
+      readonly size: number; readonly size2: number; readonly angle: number;
+    }[] | undefined;
+    readonly wedges?: readonly { readonly from: number; readonly to: number; readonly r: number }[] | undefined;
+  } | undefined;
+  /**
+   * kind hazard: THE LINE (R123; the lead's rulings of Dec 4, 2026, 4:36 and 4:57 PM MT and its order of
+   * 4:56 PM MT: "the item is listed a second time by the scene, after the last body's things and before the
+   * first health mark, to be painted as the pale edge alone"; the pale edge is the plan's, game-plan/
+   * GAME-PLAN-settings.md l.137, the last of the order of painting). On that SECOND item, and on it alone,
+   * `line` is true: a painter paints of it the mark's pale edge and nothing else of the mark. The second
+   * item is the first with this word: every field of the mark stands on it as on the first, the same
+   * numbers of the same picture (its places and sizes, `look`, `form`, `t`, `liveAt`, `endAt`, `mark`,
+   * `cut`, `hole`, `paintCut`, `maker`), so a painter keeps no memory of the first to paint the second.
+   * Absent: on a hazard's first listing, which is painted as it always was, and on every other kind; there
+   * is no false. Which hazards are listed a second time, and in which pictures, is the scene's to say by
+   * the ruling. A painter of the kind hazard reads the word from the rev that lists a second item: one that
+   * does not would paint the whole mark again, over the bodies. Where the edge is laid and where it is left
+   * out is the marks' painter's (see `maker`, and `laidBox` of the sink).
+   * PICK (GAME-PLAN-settings.md l.137 names the pale edge and no way to say it of an item; the order: "Flag
+   * or field: your pick"): a field of the item and not a bit of `WorldFlags`. A bit's value lives twice, in
+   * the scene and in `FLAG` of src/world/index.ts, and would ask a second file; this field stands alone. To
+   * undo: take the field out and give `WorldFlags` a bit.
+   */
+  readonly line?: true | undefined;
+  /**
+   * kind hazard (R123, as `line`: "the maker's id, optional (a boss's mark or a field's has none)"): the id
+   * of the body that laid the mark, the `id` of its own item of the kind enemy: the rules' `Hazard.ownerId`
+   * (src/sim/contract/types.ts) where `Hazard.owner` is 'enemies' and a body made it. On both listings of
+   * the hazard, the same number. Absent: on a boss's mark and on one of the field (no body of the row enemy
+   * made it), and on every other kind; a reader never takes an absent maker for the id 0. It is the id the
+   * sink's `laidBox` is asked with. The body may be gone from the picture while its mark still stands: the
+   * id is given all the same, and `laidBox` then answers null.
+   */
+  readonly maker?: number | undefined;
+  /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
    * phases are further pictures inside an entry"). Absent: 1, the body's first picture. A regular: 2 on a
@@ -371,16 +476,21 @@ export interface WorldItem {
    */
   readonly lordRing?: { readonly x: number; readonly y: number; readonly r: number } | undefined;
   /**
-   * kind solid with the look `wall` (the scene's MAP_WALL) alone, on a wall the scene lays from the state's
+   * kind solid with the look `wall` (the scene's MAP_WALL), on a wall the scene lays from the state's
    * bounds (kit/REQUESTS.md R80, the floors' painter's request; the lead's working ruling of Dec 4, 2026,
    * 2:56 AM MT): the legal ground's four edges in L on the state's ground, the lesser edges `x0`, `y0` and
    * the greater `x1`, `y1`, null where the way is open: the state's own `field.bounds`
    * (src/sim/contract/types.ts, Bounds; game-plan/ENEMIES-bosses.md l.78), the inner faces of the walls. A
    * painter is not handed the state's field, and a wall across x runs past each corner by the deeper of the
    * two depths (src/scenes/level/model.ts, mapWalls), so the wall's own ends are not the ground's corners:
-   * the corners are read here. Absent: on every other item, and on a wall of a state that has no bounds. The
-   * object is the state's own, the same on every wall of a picture: read it, do not keep it, write nothing
-   * of it.
+   * the corners are read here. Absent: on every other item but the two of R106 below, and on a wall of a
+   * state that has no bounds. The object is the state's own, the same on every wall of a picture: read it,
+   * do not keep it, write nothing of it.
+   * R106 (kit/REQUESTS.md, the floors' painter's two asks; the lead's mails of Dec 4, 2026, 11:07 AM and
+   * 1:09 PM MT): the ground's item and a gate's (kind solid with the look `gate`, the scene's MAP_GATE)
+   * carry it too, as a wall's does: the same object, edge for edge, an open way as null, so that the
+   * floor's painter reads the corners with no wall in the picture and a gate's painter tells its wall from
+   * the edge it stands on. Absent on both in a state that has no bounds.
    */
   readonly bounds?: { readonly x0: number | null; readonly y0: number | null; readonly x1: number | null; readonly y1: number | null } | undefined;
 }
@@ -414,6 +524,21 @@ export interface WorldSink {
    * or false, laid over. A frame the register does not hold is not drawn.
    */
   picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
+  /**
+   * A frame's SHAPE in one colour, made at the draw (the scene's builder's ask of Dec 4, 2026, 6:50 PM MT,
+   * built on its own sink for the flash of a struck body, the lead's order of 1:21 PM MT; the lead's ruling
+   * of 6:52 PM MT: the scene's own name and form): the frame's own alpha in the colour `colour` (0xRRGGBB,
+   * as `add` and `wash` name it) at the strength `alpha`, laid where and as `picture` lays the frame: the
+   * same frame by its name in the register, the same place, size, mirror, turn and anchor, and `add` as
+   * there. The numbers are `picture`'s own in `picture`'s order; where `picture` takes a tint, this takes
+   * the one colour every painted px of the frame is laid in, each at its own alpha times `alpha`. Nothing
+   * of the frame's own colours is seen. No picture is made of it and none is kept. A frame the register
+   * does not hold is not drawn.
+   * Absent: this sink cannot make it (a sink that measures; a sink that cuts a picture), and a painter then
+   * lays its stored frame by `picture`, as it did before the word. A painter asks `sink.shapeOf` before it
+   * calls it and never takes its absence for a fault.
+   */
+  shapeOf?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
   /**
    * A part of the wash of a mark that hurts the rider (kit/REQUESTS.md R28; game-plan/GAME-PLAN-settings.md,
    * "Marks that overlap"): the numbers of `add`, laid in the same place of the order, and counted. All the
@@ -495,6 +620,53 @@ export interface WorldSink {
    * lays as outside every mark.
    */
   inMark?(x: number, y: number): boolean;
+  /**
+   * Whether a box of the ground touches an enemy danger mark of this picture AS PAINTED (the lead's order
+   * of Dec 4, 2026, 3:33 PM MT on its ruling of 3:14 PM MT; the mapper's row O1258; asked by the bodies'
+   * builder for the ice's allowance, built on the sink's side by the scene's builder). The box is given in
+   * L on the ground by its lesser corner (`x0`, `y0`) and its greater (`x1`, `y1`), as `bounds` names its
+   * edges; the caller keeps x0 <= x1 and y0 <= y1.
+   * A mark as painted is R87's shape: the card's shape grown outward by `mark_paint_outset_L` on every
+   * side (game-plan/BALANCE-feel.md l.189), of every item of the kind hazard of this picture, from its
+   * tell on until it is gone. NOT a drawn missile and NOT a warning: here it parts from `inMark`, which
+   * asks a place and counts a missile's clear radius.
+   * PICK (BALANCE-feel.md l.189, "Clipping at walls is done after growing"; the order names the grown shape
+   * and not its cuts): the answer is never false where paint of a mark lies in the box, and may be true
+   * where the grown shape is cut away (`hole`, `paintCut`): a sink may answer by the grown shape whole. To
+   * undo: say the cuts are taken off, and the sink's builder takes them off.
+   * It reads only: it lays nothing and counts nothing, and may be asked any number of times in a picture,
+   * before or after the marks are laid. Absent: the one who lays cannot say; the caller reads that as
+   * "cannot say", never as a no, and falls back to its own way.
+   */
+  markOver?(x0: number, y0: number, x1: number, y1: number): boolean;
+  /**
+   * The box on the ground about every picture laid SO FAR in this picture for one body (R123; the lead's
+   * rulings of Dec 4, 2026, 4:36 and 4:57 PM MT and its order of 4:56 PM MT, after the habit of `inMark`;
+   * built on the view's side by the scene's builder, asked by the marks' painter for a hazard's `line`).
+   * `id` is the `id` of an item of the kind enemy, the number a hazard's item gives as its `maker`. The
+   * answer holds the sink's PICTURES alone (what `picture` laid for that body's item), not the coded
+   * shadow nor any other shape of `add`, and only what was laid before the asking: a body's painter that
+   * has not yet laid, or lays more after, is not in it. As the scene lists a hazard's second item after
+   * the last body's things, the box is whole by then.
+   * null: no picture was laid for a body with that id in this picture (it is gone, off the view, drawn by
+   * the stand-in's shapes alone, or no body has that id). Absent: the one who lays cannot say, and the
+   * marks' painter then lays NO line for an item with a `maker`; an item without one never asks.
+   * It reads only: it lays nothing and counts nothing, and may be asked any number of times in a picture.
+   * The box is the sink's own, used again at the next asking: read it, do not keep it.
+   */
+  laidBox?(id: number): LaidBox | null;
+}
+
+/**
+ * A box on the ground in L, y down the screen, by its lesser corner (`x0`, `y0`) and its greater (`x1`,
+ * `y1`), as `markOver` takes one and `bounds` names its edges: x0 <= x1 and y0 <= y1. The answer of
+ * `WorldSink.laidBox`.
+ */
+export interface LaidBox {
+  readonly x0: number;
+  readonly y0: number;
+  readonly x1: number;
+  readonly y1: number;
 }
 
 /**
@@ -520,6 +692,44 @@ export interface WorldPainter {
  * stand-in). The scene asks with the item's own `kind`, `look` and `form`.
  */
 export type LookFor = (kind: WorldKind, look: string, form: string) => WorldPainter | null;
+
+/**
+ * What a pack says of one frame that the scene must know to let a standing thing give way (the lead's
+ * order of Dec 4, 2026, 3:53 PM MT, on the scene's sheet 45c; the mapper's row O1259; the scene's form of
+ * 3:55 PM MT; the floors' builder's yes of 3:59 PM MT and its change of 4:04 PM MT, which the lead holds).
+ * The two words are keys of the frame's own record: baked by a make script into the part's part.json,
+ * carried untouched by the packer into the pack's frame record, and read by the frame's name wherever a
+ * pack is held, in node as in the browser (the standing reader `frameInfo` of src/world/sheets/pack.ts). A
+ * record that holds no `lies` says nothing of its frame: it is read as nothing, never as flat, and the
+ * scene's own marked pick stays (the last picture a solid's painter lays is the solid).
+ * Shares of the frame alone: no length in L is here. The frame is the frame AS PACKED (the record's `w` by
+ * `h`, the box `wL`, `hL`, `ax`, `ay` speak of), in its own upright, before any turn or mirror of the laying.
+ */
+export interface FrameStand {
+  /**
+   * 'flat': a picture painted on the ground (a shadow, a footing). 'stands': one that stands up from the
+   * ground. No third word.
+   */
+  readonly lies: 'flat' | 'stands';
+  /**
+   * The top of what stands, by column: K numbers for K equal strips across the frame's width, left to
+   * right; K is the list's length, and a reader reads it there. Each number is where the paint that HIDES
+   * begins in that strip, counted down from the frame's top row as a share of the frame's height: 0 = it
+   * begins at the top row; 1 = the strip holds none. Where the columns of one strip differ the strip's
+   * number is never above the LOWEST of their tops (never less than the greatest of their shares), so that
+   * what is called standing is never more than what is painted: by the floors' builder's rule of 4:24 PM
+   * MT it is the top of the longest run of rows that hide in EVERY column of the strip, 1 where no row
+   * does. A standing picture is taken as whole from that top down to its foot in every strip; its foot
+   * is the solid's own ground shape, and nothing of the foot is here.
+   * What hides (the alpha it begins at), what a column's top is where its paint is broken (the top of its
+   * longest run of hiding px, by the floors' builder's rule of 4:04 PM MT), K and the rounding are the
+   * baker's, said in its make script and held by its own test against the packed sheet's px.
+   * On a 'stands' frame alone; absent on a 'flat' one. Absent on a standing frame: the pack gives no top,
+   * and the reader keeps its own way (the frame's box). The list is the pack's own: read it, write nothing
+   * of it.
+   */
+  readonly top?: readonly number[];
+}
 
 /** What src/world/index.ts gives the scene. */
 export interface WorldRegister {

@@ -43,17 +43,24 @@ export function hurts(h: Hazard): boolean {
  * current movement speed. No effect outside, no lingering slow, no stacking"; "acts when the rider's
  * ground pivot is inside the painted shape"). The least share of the live patches his centre is in; one
  * where he is in none. Nothing is kept: the tick he is out of it he rides at his own speed.
- * PICK (src/sim/contract/types.ts l.771, "the speed share of an `effect: 'slow'` patch, above 0 and at most
- * 1", does not say what a patch with no share, or one outside those bounds, does): it slows nothing. A
- * share of zero or less would pin him, which no card of the plan does (ENEMIES-lords.md l.34: "No hit
- * changes the knight's ground position or steering"). To undo: the one `if` below.
+ * A patch whose share is no share is a FAULT OF THE DATA and is caught here, its one home (the manager's
+ * BUILD-55 point 6 (g); the lead's order of Dec 4, 2026, 10:00 AM MT): the contract's range is "above 0 and
+ * at most 1" (src/sim/contract/types.ts, Hazard.share), and a live slow patch whose share is absent, 0 or
+ * less, above 1 or no number throws, naming the hazard's card (its attack where it has none), whether his
+ * centre is in it or not. It never passes as a patch that slows nothing, and it never pins him (a share of
+ * zero would: ENEMIES-lords.md l.34, "No hit changes the knight's ground position or steering"). Every
+ * share the rules lay today is a setting inside the range (tests/sim/rider/words.test.ts, B SLOW 1), so
+ * no ride meets the throw. A patch in its tell or spent is not read.
  */
 export function slowShare(hazards: readonly Hazard[], centre: Vec): number {
   let least = 1;
   for (const h of hazards) {
     if (h.effect !== 'slow' || h.phase !== 'live') continue;
     const share = h.share;
-    if (share === undefined || !(share > 0) || !(share < least)) continue;
+    if (share === undefined || !(share > 0) || !(share <= 1)) {
+      throw new Error(`The slow patch ${h.id} of "${h.card ?? h.attack}" says the share ${share}: a slow patch's share lies above 0 and at most 1 (src/sim/contract/types.ts, Hazard.share)`);
+    }
+    if (!(share < least)) continue;
     if (shapeTouchesRider(h.shape, centre, centre, 0)) least = share;
   }
   return least;

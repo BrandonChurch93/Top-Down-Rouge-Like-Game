@@ -15,11 +15,13 @@ import { CODE_MARKS, barDrag, barTo, compose, onBar } from '../ui/compose';
 import { LIVE_SCREENS } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
+import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import { barKindOf, barMomentsOf, hudRowShare } from '../ui/hud-top';
 import type { BarKind } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
+import { PLATE_FORM, plateView } from '../ui/land-refused';
 import { widthsOwed } from '../ui/own-words';
 import { committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import { iconWidth } from '../ui/beside';
@@ -42,6 +44,10 @@ import { wireDoorways } from './doors';
 import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
+import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
+import type { Side } from './inputs/face';
+import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, mouseSteer } from './inputs/mouse';
+import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
 import { TouchStick, stickZoneTop } from './inputs/touch';
 import { touchStickRadiusPt } from './open';
@@ -89,6 +95,11 @@ export interface AppGame extends Game {
    * level's list and the carried moments of the kind. A kind no level holds is absent.
    */
   barKindFights(): Partial<Record<BarKind, { level: string; fight: number; moments: readonly string[] }>>;
+  /**
+   * For a check that rides to a land's rule (src/ui/binders/land_rules.ts): each land that has a rule to tell,
+   * with its first level, the notice's moment, the key it is kept by once shown out, and the ticks of its stay.
+   */
+  ruleLands(): { land: number; level: string; moment: string; key: string; stay: number }[];
   /** Press a control of the screen showing by its id, as a tap inside its box does. */
   pressControl(id: string): boolean;
 }
@@ -131,8 +142,10 @@ export const createGame: CreateGame = (options): AppGame => createAppGame(option
  * The game with the save of the page behind it, where one is given: opened by the caller before this call
  * (src/app/main.ts; game-plan/GAME-PLAN-exact-rules.md l.141, I1). Without one the account and the settings
  * are held in memory, as `createGame` makes it for the capture's page and the tests.
+ * `dev.standIns`: the page rides on stand-ins on purpose (src/app/mode.ts `GameAsk.standIns`, R119 (d)); a
+ * press that starts a level then waits for no land.
  */
-export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves): AppGame {
+export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean } = {}): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
   let followsPage = options.window === undefined;
@@ -193,6 +206,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   /** A list being moved by a pointer: by the list itself (a finger, a mouse on its rows) or, `bar`, by its scroll bar under a mouse. */
   let drag: { pointer: number; name: string; x: number; y: number; bar: boolean } | null = null;
   let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
+  /**
+   * The mouse, as last heard of on this page: where its pointer is (the canvas's own pixels; null until a mouse
+   * has moved or pressed here) and whether its left button is held on the field (pressed on no control and no
+   * list of the interface: such a press never steers, the lead's ruling of Dec 4, 2026, 9:56 AM MT, A 2).
+   */
+  const mouse: { at: { x: number; y: number } | null; held: boolean; out: boolean } = { at: null, held: false, out: false };
+  /** The controller's right stick after its dead zone at the last read (null: no controller), and the facing side told last (R101). */
+  let padAim: { x: number; y: number } | null = null;
+  let faceWas: Side | undefined;
   let padSteered = false;
   /** A controller is attached, as last read; a key of a keyboard has been pressed on this page. */
   let padThere = false;
@@ -216,6 +238,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     calmTold = on;
   };
   core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); };
+  // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
+  // level's packs; the ride begins when they stand, and the plate of src/ui/land-refused.ts stands where they
+  // do not. Not asked on a page that rides on stand-ins on purpose (the one dev switch).
+  const asksLand = (level: string): void => {
+    const asked = world.ask(level).then((stands) => core.landAnswer(stands));
+    pending.add(asked);
+    void asked.finally(() => pending.delete(asked));
+  };
+  if (dev.standIns !== true) core.onLandAsk = asksLand;
   core.onRun = () => {
     scene.reset(); calmTold = null; tellCalm();
     // The land of the level that begins: asked for now, waited for before the scene shows (paint) and, by the clock, before the rules step (loop).
@@ -256,14 +287,22 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
       if (world.holding()) { stale = true; return; }
     }
+    // The land of a level pressed is asked for (R119): the picture that stands stays and nothing of it can be
+    // pressed, the look this page has for a screen that has not come (the PICK above).
+    if (core.asking()) { stale = true; return; }
+    // The view of a land that did not load is a screen of its own (R119, the second ruling of Dec 4, 2026,
+    // 6:16 PM MT: "the form's own floor, nothing of the screen before drawn under it, no dim layer"): it is laid
+    // from the kit's recovery panel alone (src/ui/land-refused.ts), and no layout is carried under its own name.
+    const plated = core.refused() !== null;
     const screen = core.screen();
     const lay = core.layout();
     const pct = core.store.textSizePct();
     const moment = screen.moment ?? screen.id;
-    if (!hasLayout(screen.id, moment, lay.family, pct)) throw new Error(`The screen "${screen.id}/${moment}" has no layout for ${lay.family} at ${pct}%.`);
-    const file = loadedLayout(screen.id, moment, lay.family, pct);
+    const source = plated ? PLATE_FORM : { id: screen.id, moment };
+    if (!hasLayout(source.id, source.moment, lay.family, pct)) throw new Error(`The screen "${source.id}/${source.moment}" has no layout for ${lay.family} at ${pct}%.`);
+    const file = loadedLayout(source.id, source.moment, lay.family, pct);
     if (file === null) {
-      const load = loadLayout(screen.id, moment, lay.family, pct);
+      const load = loadLayout(source.id, source.moment, lay.family, pct);
       pending.add(load);
       void load.finally(() => pending.delete(load));
       // The picture of the screen before stays until the new one is laid; its controls do not: nothing of it can be pressed.
@@ -295,7 +334,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       if (held === null) owed = true;
       return held;
     };
-    let laid = bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
+    let laid = plated ? plateView(whole) : bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
     if (owed) { stale = true; return; }
     // A binder that measures its own words asked for the widths' table before it had come (src/ui/own-words.ts,
     // G3's seam): the screen is not laid until it has, as with a sibling's file, and is laid again then.
@@ -335,7 +374,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };
     }
     const stands = `${screen.id}/${moment}`;
-    if (stands !== scrollOf) {
+    // The view of a land that did not load holds no list and moves none: after its BACK the screen the press
+    // came from stands as it stood, each list where it was.
+    if (!plated && stands !== scrollOf) {
       // A list begins at its top on every screen moment. A place that moves by its file's own word (the World Map
       // of the phones) stays where it stands through the moments of its screen: a land picked changes the moment,
       // and "A tap on a land in view does not move the map; the map moves only to bring a focused or newly opened
@@ -347,10 +388,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       drag = null;
     }
     // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
-    const key = JSON.stringify([screen, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
+    const key = JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
     if (key === composedKey) return;
     composedKey = key;
-    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
     // The composer asked the record's line ends of a word before the widths' table had come (src/ui/line-break.ts):
     // the words stand wrapped as before, and the screen is composed again when the table has come. draw() waits for it.
     const late = widthsOwed();
@@ -384,7 +425,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     if (!stage) return;
     refresh();
     const state = core.state();
-    // The run was left: its land's pictures are freed.
+    // The run was left: its land's pictures are freed (not those of a land asked for at a press: world.end).
     if (state === null) world.end();
     tellQuality();
     tellFlashing();
@@ -427,11 +468,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // A controller attached, or gone (the Settings' Controls group is chosen by it: GAME-PLAN-settings.md l.55).
     if ((found !== undefined) !== padThere) { padThere = found !== undefined; core.setAttached({ controller: padThere }); }
     if (!found) {
+      padAim = null;
       if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') core.steer(0, 0); }
       return;
     }
     const riding = ground() === 'ride';
     const read = pad.read(found, riding, core.screen().id === 'pause' || core.screen().id === SETTINGS);
+    padAim = read.aim;
     if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
@@ -451,10 +494,56 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     core.steer(s.x, s.y);
   }
 
-  function stepOnce(): void {
+  /** Whether the mouse steers by the player's setting, and whether its left button must be held for it (GAME-PLAN-settings.md l.49, l.50). */
+  const mouseSteers = (): boolean => String(core.store.setting(MOUSE_MODE)) === MOUSE_STEER;
+  const mouseHolds = (): boolean => String(core.store.setting(MOUSE_HOLD)) === flagWords()[0];
+  /**
+   * The mouse that steers (game-plan/BALANCE-feel.md l.282): with Mouse control set to Steer the knight rides
+   * toward the pointer, by the pointer's place on the ground at this step and his own (rider.pos); with Hold
+   * click to steer, only while the left button is held on the field. It goes in as the input `steer`, as a
+   * stick's (src/app/inputs/mouse.ts). The mouse is the device from a press of it until a key or a controller
+   * steers (game-plan/SCREENS-run.md l.889: "pressing a movement key turns it to the caps and a mouse press
+   * turns it back"); a finger on the stick is the touch's.
+   */
+  function steerFromMouse(): void {
+    if (lastDevice !== 'pointer' || stick.pointer !== null || mouse.at === null || !mouseSteers()) return;
+    const hold = mouseHolds();
+    // The ride's lesson draws the mouse's own icon, by the way it steers (the device told: src/app/core.ts, deviceNow).
+    core.setRideDevice(hold ? 'mouse_hold' : 'mouse_point');
+    const state = core.state();
+    const riding = state !== null && ground() === 'ride' && (!hold || mouse.held);
+    const s = riding ? mouseSteer(groundOf(mouse.at, canvas, state.view), state.rider.pos, mouseRamp(core.data)) : { x: 0, y: 0 };
+    core.steer(s.x, s.y);
+  }
+
+  /**
+   * The facing side of one step (R101, the input `face`; GAME-PLAN-systems.md l.93, D4): the pointer's side of
+   * the knight on the ground while Mouse control is Face, the right stick's lean while Right-stick facing is
+   * on (src/app/inputs/face.ts); none while neither is on, the stick is let go or the pointer is out of the
+   * window, which takes the told side away. Off the ride (a hand, a chest, Pause) nothing new is told: the
+   * rules step no world there, and the side is made anew at the ride's next step.
+   */
+  function tellFace(): void {
+    const state = core.state();
+    if (state === null || ground() !== 'ride') return;
+    const mouseOn = String(core.store.setting(FACE_MODE)) === MOUSE_FACE;
+    const stickOn = String(core.store.setting(STICK_FACE)) === flagWords()[0];
+    const pointer = mouseOn && mouse.at !== null && !mouse.out ? groundOf(mouse.at, canvas, state.view) : null;
+    faceWas = faceTold({ stickOn, aim: padAim, mouseOn, pointer, mount: state.rider.pos, was: faceWas });
+    core.face(faceWas);
+  }
+
+  /** The devices' steering of one step, in one order for both drives. */
+  function steerAll(): void {
     pollPad();
     steerFromKeys();
     steerFromTouch();
+    steerFromMouse();
+    tellFace();
+  }
+
+  function stepOnce(): void {
+    steerAll();
     core.step();
   }
 
@@ -495,10 +584,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     if (!core.pressed()) return;
     lastDevice = 'pointer';
     // PICK (game-plan/SCREENS-run.md l.889, "pressing a movement key turns it to the caps and a mouse press turns
-    // it back", said of the mouse that steers; the mouse does not steer here yet): a pointer pressed in a window
-    // of touch is the touch; in a window with none it is a mouse that steers nothing, and the device stays.
+    // it back", said of the mouse that steers): a pointer pressed in a window of touch is the touch; in a window
+    // with none it is a mouse, which is the ride's device only while Mouse control is Steer (steerFromMouse tells
+    // it at the next step); with Mouse control off it steers nothing, and the device stays.
     if (core.window().touch) core.setRideDevice('touch');
     const p = toCanvas(e);
+    const byMouse = e.pointerType === 'mouse';
+    if (byMouse) { mouse.at = p; mouse.out = false; }
+    // A press of the mouse that steers is the ride's device from the press on (the press of Ride itself, on the route by the mouse alone).
+    if (byMouse && mouseSteers()) core.setRideDevice(mouseHolds() ? 'mouse_hold' : 'mouse_point');
     const list = scrollUnder(p);
     // With a mouse the bar itself is dragged, whatever control reaches under it; on touch it shows the place only
     // and the list is dragged (LEAD-RULINGS.md l.391, LR304).
@@ -513,12 +607,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       return;
     }
     const win = core.window();
+    // A press of the mouse's left button on the field (no control and no list was under it, above) is held to steer.
+    if (byMouse && e.button === MOUSE_LEFT) mouse.held = true;
     if (e.pointerType !== 'mouse' && ground() === 'ride' && stick.pointer === null && p.y >= stickZoneTop(win.height)) {
       stick.begin(e.pointerId, p.x, p.y, { x: win.width / 2, y: (stickZoneTop(win.height) + win.height) / 2 });
       core.steer(0, 0);
     }
   };
   const onPointerMove = (e: PointerEvent): void => {
+    if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; }
     if (drag !== null && drag.pointer === e.pointerId) {
       const p = toCanvas(e);
       const list = composed?.scrolls.find((sc) => sc.name === drag!.name);
@@ -533,6 +630,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     stick.move(p.x, p.y);
     steerFromTouch();
   };
+  /** The mouse's pointer left the window: it tells no facing side until it is back (R101: "the pointer gone"). */
+  const onPointerLeave = (e: PointerEvent): void => { if (e.pointerType === 'mouse') mouse.out = true; };
   const onWheel = (e: WheelEvent): void => {
     const list = scrollUnder(toCanvas(e));
     if (list === null) return;
@@ -541,6 +640,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     e.preventDefault();
   };
   const onPointerUp = (e: PointerEvent): void => {
+    if (e.pointerType === 'mouse' && (e.type === 'pointercancel' || e.button === MOUSE_LEFT)) mouse.held = false;
     if (drag !== null && drag.pointer === e.pointerId) { drag = null; return; }
     if (stick.pointer !== e.pointerId) return;
     stick.end();
@@ -551,6 +651,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     keys.clear();
     if (stick.pointer !== null) stick.end();
     drag = null;
+    mouse.held = false;
     core.steer(0, 0);
   };
   /**
@@ -588,7 +689,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // does nothing at all, and the clock never hears of it; the fixed step is handed the longer frame after it.
     if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !core.holding(), {
       // The controller is read once per step; the accumulator says how many steps this picture runs.
-      step: (frameS) => { pollPad(); steerFromKeys(); steerFromTouch(); return core.frame(frameS); },
+      step: (frameS) => { steerAll(); return core.frame(frameS); },
       idle: pollPad,
       paint,
       wait: () => { if (stage) finish(stage); },
@@ -623,6 +724,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerUp);
+    document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onHide);
     // The page out of sight pauses and saves in the task of its hiding (the stores' watch: the document's
     // `visibilitychange` and the window's `pagehide`; core.away steps once, told twice it steps once).
@@ -702,6 +804,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     laid: () => (composed === null ? null : scrollOf),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
+    ruleLands() {
+      return core.data.tables.levels.filter((land) => hasRule(land.number)).map((land) => ({
+        land: land.number, level: levelId({ land: land.number, level: land.levels[0]!.level }), moment: ruleMoment(land.number), key: ruleKey(land.number), stay: ruleStayTicks(),
+      }));
+    },
     barKindFights() {
       const out: Partial<Record<BarKind, { level: string; fight: number; moments: readonly string[] }>> = {};
       for (const land of core.data.tables.levels) for (const row of land.levels) {
@@ -713,7 +820,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       }
       return out;
     },
-    pressControl(id) { refresh(); return core.pressed() && core.act(id) !== 'none'; },
+    // PICK (R119 says "the press that starts a level"; src/app/core.ts, the picks there): a tool's press is a
+    // tool's door, as `startRun` is. It waits for no land, so the ride stands when the call returns, as every
+    // check that presses and reads at once has it; the plate's own two controls are pressed as a player's.
+    pressControl(id) {
+      refresh();
+      if (!core.pressed()) return false;
+      const ask = core.onLandAsk;
+      if (core.refused() === null) core.onLandAsk = null;
+      try { return core.act(id) !== 'none'; } finally { core.onLandAsk = ask; }
+    },
     focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },
     destroy() {
       dead = true;
@@ -726,6 +842,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
+      document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onHide);
       stopWatch?.();
       stopDoors?.();

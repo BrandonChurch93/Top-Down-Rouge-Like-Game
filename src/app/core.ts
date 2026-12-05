@@ -11,12 +11,13 @@ import type { CapRowName, InputBody, InputEvent, PlayerOptions, ReplayFile, RunS
 import { redrawDim } from '../ui/binders/chest';
 import { madeChange, momentOf as evolutionMoment } from '../ui/binders/evolution';
 import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '../ui/binders/fusion';
+import { ruleKey, screens as ruleScreens, stayOver as ruleStayOver } from '../ui/binders/land_rules';
 import { lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
 import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
 import { hasLayout, layoutMoments } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
-import { gotAwayOf } from '../ui/run-moments';
+import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
 import { barMemoAtStart, barOwedNow, viewInputOf, windowView } from '../ui/hud-top';
 import type { BarKind, BarMemo } from '../ui/hud-top';
@@ -53,6 +54,7 @@ import { settlementOf } from './settle';
 import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
 import type { Banner } from '../ui/binders/g2/trouble';
+import { LAND_REFUSED, PLATE_MOMENT, TRY_AGAIN } from '../ui/land-refused';
 import { createStore } from './store';
 import type { MotionWord, Store } from './store';
 import type { Modules } from '../sim/contract/index';
@@ -173,6 +175,11 @@ export interface Core {
   focusLost(): void;
   /** The steering of the devices, on the grid of the contract; sent when it changes. */
   steer(x: number, y: number): void;
+  /**
+   * The facing side the devices tell (R101, the input `face`: 1 right, -1 left; none takes it away); sent when
+   * it changes. Which side is the page's (src/app/inputs/face.ts).
+   */
+  face(side?: 1 | -1): void;
   /** Press a control of the screen showing, by its id (src/ui/controls.ts names them). */
   /**
    * `along`: where along a slider the press landed, from its left end to its right, none to all (a pointer's
@@ -232,6 +239,20 @@ export interface Core {
   onStep: ((state: State, events: readonly SimEvent[]) => void) | null;
   /** Called when a run starts: the scene is reset. */
   onRun: (() => void) | null;
+  /**
+   * Called at the press that starts a level, with the level, where the page asks the door for its land before
+   * the ride (R119, the lead's ruling of Dec 4, 2026, 2:58 PM MT: "every pack that level draws from ... must
+   * stand"). The page answers by `landAnswer`. Null: no page asks, and the press rides at once (Node, a tool).
+   */
+  onLandAsk: ((level: string) => void) | null;
+  /** True from that press until the page has answered: the screen before (or the plate) stays and takes no press. */
+  asking(): boolean;
+  /** The level whose land did not load while the plate of it stands (src/ui/land-refused.ts); null else. */
+  refused(): string | null;
+  /** The screen the press came from, where the view's BACK leads: `screen()` as it is with no view of a land that did not load. */
+  under(): ScreenNow;
+  /** The page's answer to `onLandAsk`: the land stands and the ride pressed begins, or it does not and the plate stands. */
+  landAnswer(stands: boolean): void;
   /** Called with the account's export code where a banner's Export code is pressed: the page hands it to the player. */
   onExport: ((code: string) => void) | null;
 }
@@ -270,6 +291,8 @@ const GROUP = 'group_', FROM_PAUSE = '_from_pause';
 /** The screen of the lessons (src/ui/binders/teach_captions.ts) and the setting of the marks' palette (game-plan/GAME-PLAN-settings.md; SCREENS-run.md l.900). */
 const LESSONS = lessonScreens[0];
 const MARK_PALETTE = 'danger_mark_palette';
+/** The screen of the land's rule, told once (src/ui/binders/land_rules.ts). */
+const RULE_NOTICE = ruleScreens[0];
 /** The Save group, and the end of the moment composed for it after an Export (`save_export_done`). */
 const SETTINGS_SAVE = 'group_save', EXPORT_DONE = '_export_done';
 /** The ends of the names of a group's forms: for the keys, for touch, for touch with a controller's rows and REMAP KEYS. */
@@ -345,6 +368,9 @@ export function createCore(options: CoreOptions): Core {
   let lessonBefore: LessonNow | null = null;
   let steering = { x: 0, y: 0 };
   let steerSent = { x: 0, y: 0 };
+  /** The facing side told by the devices and the one the ride was last sent (R101); none: no side. */
+  let facing: 1 | -1 | undefined;
+  let faceSent: 1 | -1 | undefined;
   let carry = 0;
   let oneSeed: number | null = null;
   let relay: { spec: WindowSpec; stepsLeft: number } | null = null;
@@ -370,8 +396,8 @@ export function createCore(options: CoreOptions): Core {
   /**
    * The device the ride's lesson draws. PICK (game-plan/SCREENS-run.md l.889, "the icon of the device last
    * used", before any device has steered on this page): the touch in a window of touch, the keys in a window
-   * with none (LR515 (d): no touch means the primary pointer is fine). The mouse's two icons wait for the
-   * mouse's steering (`mouse_control_mode`, off by the data and not built: src/app/game.ts).
+   * with none (LR515 (d): no touch means the primary pointer is fine). The mouse's two icons are told by the
+   * page while the mouse steers (`mouse_control_mode`, off by the data: src/app/game.ts, steerFromMouse).
    */
   const deviceNow = (): RideDevice => deviceTold ?? (win.touch ? 'touch' : 'keys');
   /**
@@ -415,6 +441,33 @@ export function createCore(options: CoreOptions): Core {
       ui.lessonsSeen = lessonsSeen();
     }
     lessonBefore = lessonShown(state) ?? (due === null || over.length > 0 ? null : lessonBefore);
+  }
+
+  /** Whether the notice of the land's rule has stood on this run: the flow answered its screen after a step. */
+  let ruleStood = false;
+  /**
+   * After a step: the land's rule, told once (game-plan/SCREENS-run.md, Screen 19, l.1026: "Shown once on the
+   * player's first meeting with that land's rule"). The meeting is the contract's event `landRuleMet`, gone after
+   * its step: its tick is kept for the notice (RunFacts.landRuleMetAt). A notice that stood and whose stay has
+   * run out was shown out, and its key goes where the lessons shown out go (keepLessons).
+   * PICK (l.1026 says once and names no place in the save, and nothing of a notice the run ended under or that
+   * another screen covered for its whole stay): the key is kept with the lessons' keys (the account's flags of
+   * the First Ride; src/ui/binders/land_rules.ts reads it there, ruleKey), and a notice never drawn, or cut
+   * short by the ride's end, is not marked and is told at the next ride's meeting, as a lesson is (lessonStep).
+   * A ride played back keeps no tick: its notice was told when it was ridden (setPlayback). To undo: this
+   * function and its one call.
+   */
+  function ruleStep(state: State, events: readonly SimEvent[]): void {
+    if (playback) return;
+    const met = ruleMetAt(events, state.meta.level.land, ui.landRuleMetAt ?? null);
+    ui.landRuleMetAt = met;
+    if (met === null) return;
+    if (runScreen(state, ui).id === RULE_NOTICE) ruleStood = true;
+    else if (ruleStood && state.run.end === null && ruleStayOver(state.clock.tick, met)) {
+      ruleStood = false;
+      keepLessons([ruleKey(state.meta.level.land)]);
+      ui.lessonsSeen = lessonsSeen();
+    }
   }
 
   /** LR515 (i) and the cap rows of the data: no touch, computer; else by the family the window got. */
@@ -491,16 +544,20 @@ export function createCore(options: CoreOptions): Core {
   }
   function begin(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string): void {
     endPacksRun();
+    // A ride begun stands: no land is waited for any more and no plate stands (a tool's door may begin one over either).
+    wanted = null; landAsked = false; plate = false;
     sim = createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     ours = false;
     last = { start: structuredClone(start), capRow };
     ui = runUi();
+    ruleStood = false;
     lessonBefore = lessonShown(sim.state);
     fixed = null;
     aside = false;
     held = [];
     queued = [];
     steerSent = { x: 0, y: 0 };
+    faceSent = undefined;
     carry = 0;
     relay = null;
     skipOwed = false;
@@ -509,6 +566,50 @@ export function createCore(options: CoreOptions): Core {
     store.countRun();
     sounds.runBegins(start);
     core.onRun?.();
+  }
+
+  // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): NO RIDE BEGINS ON STAND-INS OF A PACK THAT EXISTS.
+  // "(a) At the press that starts a level, every pack that level draws from (the common pack and the land's)
+  // must stand ... If it still does not stand the level does not start and nothing of a ride is written. (b)
+  // Then your plate of the kit's own parts stands over the screen before ... TRY AGAIN asks the door again, as
+  // often as pressed." The page asks the door (`onLandAsk`, src/app/world.ts `ask`) and answers (`landAnswer`).
+  // The second ruling (6:16 PM MT): the plate is a view of its own, a screen (src/ui/land-refused.ts), and its
+  // BACK leads to the screen the press came from, which stands as it stood.
+  // PICKS (the ruling says "the press that starts a level"):
+  // 1. A tool's door is no press: `rideAt`, `startRun` and a ride played back begin at once, as before (a
+  //    proof, a check and a record are made by them, and they name their own start).
+  // 2. Pause's Restart is not asked: the same level begins again, and its land stood for the ride it leaves.
+  /** The ride a press began and the land it waits for; null where none waits and no plate stands. */
+  let wanted: { level: string; go: () => void } | null = null;
+  let landAsked = false;
+  /** The plate stands: the door answered no, and until the land stands or the player goes back. */
+  let plate = false;
+  function atPress(level: string, go: () => void): void {
+    const ask = core.onLandAsk;
+    if (ask === null) { go(); return; }
+    wanted = { level, go };
+    landAsked = true;
+    ask(level);
+  }
+  /**
+   * The view's two actions: the door asked again, and the way back. No control of another screen is one of its own.
+   * BACK (the second ruling of Dec 4, 2026, 6:16 PM MT: "BACK leads ... to the screen the press came from ...
+   * after BACK the screen stands as it stood"): the view goes, and nothing of the screen the press came from
+   * was touched while it stood: its place, its view, its way back, a ride that ended under it.
+   */
+  function actOnPlate(control: string): Taken {
+    if (wanted === null) return 'none';
+    if (control === TRY_AGAIN) {
+      const ask = core.onLandAsk;
+      if (ask === null) { const go = wanted.go; wanted = null; plate = false; go(); return 'screen'; }
+      landAsked = true;
+      ask(wanted.level);
+      return 'screen';
+    }
+    if (control !== BACK) return 'none';
+    wanted = null;
+    plate = false;
+    return 'screen';
   }
 
   /** A run started from a screen: the seed is the page's, moved on by the count of runs (src/core/rng.ts), or the one given once. */
@@ -798,7 +899,12 @@ export function createCore(options: CoreOptions): Core {
       case 'deed': {
         // Ruling O2: on the first launch the Title's Ride goes straight into the level.
         // A page that reads only starts no ride (exact-rules l.129, H6).
-        if (step.deed.type === DEED.ride) { if (readsOnly()) return 'none'; ride(id === 'title', step.deed); return 'screen'; }
+        if (step.deed.type === DEED.ride) {
+          if (readsOnly()) return 'none';
+          const deed = step.deed, first = id === 'title';
+          atPress(String(deed.level), () => ride(first, deed));
+          return 'screen';
+        }
         if (!done(step.deed)) return 'none';
         if (step.then === 'back') return back();
         if (step.then === 'stay') {
@@ -878,7 +984,7 @@ export function createCore(options: CoreOptions): Core {
       // only starts no ride (l.129, H6). Where this window's family holds no Loadout, today's road: the ride at once.
       if (control === 'run.result.retry') {
         if (readsOnly()) return 'none';
-        if (land === null || !toLoadout(land, level)) { store.setHasSave(true); ride(false); }
+        if (land === null || !toLoadout(land, level)) atPress(firstRideStart(data).level, () => { store.setHasSave(true); ride(false); });
         return 'screen';
       }
       // "Ordinary Victory Next opens the next level's Loadout" (l.89, F6).
@@ -1067,7 +1173,7 @@ export function createCore(options: CoreOptions): Core {
   const GROOVE_ENDS = [0, 1] as const;
   /** Core.shut. Nothing is changed by the asking: a reducer's answer is a step, and no step is taken here. */
   function shut(control: string): boolean {
-    if (fixed !== null || (sim !== null && !aside)) return false;
+    if (fixed !== null || wanted !== null || (sim !== null && !aside)) return false;
     if (menu.id === SETTINGS) {
       if (control === SETTINGS_EXPORT) return saves === null || readsOnly();
       if (!readsOnly()) return false;
@@ -1163,10 +1269,15 @@ export function createCore(options: CoreOptions): Core {
     }
     queued = later;
     // A replay plays its own inputs and no other: what the page gathered is dropped.
-    if (playback) { held = []; steering = { ...steerSent }; }
+    if (playback) { held = []; steering = { ...steerSent }; facing = faceSent; }
     if ((steering.x !== steerSent.x || steering.y !== steerSent.y) && state.run.end === null) {
       bodies.push({ type: 'steer', x: steering.x, y: steering.y });
       steerSent = { ...steering };
+    }
+    // R101: the told facing side, logged when it changes as the steer is; with no side it is taken away.
+    if (facing !== faceSent && state.run.end === null) {
+      bodies.push(facing === undefined ? { type: 'face' } : { type: 'face', side: facing });
+      faceSent = facing;
     }
     // The bar ahead is of another kind than the one told: its number is sent when no fight is on hand and the
     // camera's way back from the last one is over, so the view moves in no fight: the rule is src/ui/hud-top.ts's
@@ -1217,6 +1328,7 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) ui.gotAway = gotAwayOf(report.events, state, ui.gotAway);
     if (sim !== null) revealLoan(state);
     if (sim !== null) lessonStep(state);
+    if (sim !== null) ruleStep(state, report.events);
     cues.note(state, report.events);
     core.onStep?.(state, report.events);
     return true;
@@ -1255,6 +1367,7 @@ export function createCore(options: CoreOptions): Core {
     if (wentAway !== null) return wentAway;
     // "always clear stale input" (l.195, I6): the loop moves no stick at this input (the contract's pick); the page does.
     steering = { x: 0, y: 0 };
+    facing = undefined;
     held.push({ type: BACKGROUND });
     const kept: { why: string | null } = { why: null };
     leaving = kept;
@@ -1314,20 +1427,38 @@ export function createCore(options: CoreOptions): Core {
     if (event === ASKED && sim !== null) await saves.checkpoint(sim.saved(), PAUSED);
   });
 
+  /** The screen that stands, the plate of a land that did not load aside. */
+  function beneath(): ScreenNow {
+    if (fixed !== null) return { ...fixed };
+    if (sim !== null && !aside) return runScreen(sim.state, ui);
+    sync();
+    return menu.id === 'title' ? at('title', titleMoment()) : { ...menu };
+  }
+
   const core: Core = {
     data,
     store,
     onStep: null,
     onRun: null,
-    onExport: null,
-    screen() {
-      if (fixed !== null) return { ...fixed };
-      if (sim !== null && !aside) return runScreen(sim.state, ui);
-      sync();
-      return menu.id === 'title' ? at('title', titleMoment()) : { ...menu };
+    onLandAsk: null,
+    asking: () => landAsked,
+    refused: () => (wanted !== null && plate ? wanted.level : null),
+    under: () => beneath(),
+    landAnswer(stands) {
+      if (!landAsked || wanted === null) return;
+      landAsked = false;
+      if (!stands) { plate = true; return; }
+      const go = wanted.go;
+      wanted = null;
+      plate = false;
+      go();
     },
+    onExport: null,
+    // The view of a land that did not load is a screen of its own, and stays while the door is asked again.
+    screen: () => (wanted !== null && plate ? at(LAND_REFUSED, PLATE_MOMENT) : beneath()),
     fixed: () => fixed !== null,
     openScreen(id, moment) {
+      wanted = null; landAsked = false; plate = false;
       // The two routes of the gate open here: the Title of a first launch and the Title of a save.
       if (id === 'title' && (moment === undefined || moment === 'first_ride' || moment === 'returning_main')) {
         if (moment !== undefined) store.setHasSave(moment === 'returning_main');
@@ -1345,6 +1476,7 @@ export function createCore(options: CoreOptions): Core {
       fixed = at(id, moment ?? id);
     },
     openLive(id, moment) {
+      wanted = null; landAsked = false; plate = false;
       if (sim !== null) { sim = null; ui = freshRunUi(); endPacksRun(); }
       aside = false;
       toMain();
@@ -1397,10 +1529,14 @@ export function createCore(options: CoreOptions): Core {
     holding: () => waits,
     focusLost,
     steer(x, y) { steering = { x, y }; },
+    face(side) { facing = side; },
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
     act(control, along) {
       if (fixed !== null) return 'none';
+      // The land is asked for: nothing takes a press. The plate stands: its two actions, and nothing under it.
+      if (landAsked) return 'none';
+      if (wanted !== null) return actOnPlate(control);
       if (playback && sim !== null) return 'none';
       return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along);
     },

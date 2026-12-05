@@ -72,6 +72,20 @@ export function heldOf(root = ROOT) {
   return rows;
 }
 
+/**
+ * The parts passed by whole (pipeline/art/held.json, "passed"; absent: none). A row is `{ "part", "why" }`: the
+ * folder keeps its part.json as its painter wrote it (its own scripts and tests read it), and the pack takes
+ * nothing from it until the row leaves this file. The check names each in a note with the word that passes it by.
+ */
+export function passedOf(root = ROOT) {
+  const file = join(root, 'pipeline/art/held.json');
+  if (!existsSync(file)) return [];
+  const rows = JSON.parse(readFileSync(file, 'utf8')).passed ?? [];
+  if (!Array.isArray(rows)) throw new Error('pipeline/art/held.json: "passed" must be a list of { part, why }');
+  for (const r of rows) if (typeof r.part !== 'string' || !r.part || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row of "passed" needs "part" (a folder of assets-src) and "why"');
+  return rows;
+}
+
 export function readPart(dir, root = ROOT) {
   const faults = [];
   const folder = posix(relative(root, dir));
@@ -139,7 +153,13 @@ export function readPart(dir, root = ROOT) {
     for (const n of names) { if (seen.has(n)) say(`the frame name ${n} stands twice`); seen.add(n); }
     const from = f.from !== undefined ? fromOf(f.from, `the frame ${f.name}`) : partFrom;
     if (m.made !== 'code' && !from.length) say(`the frame ${f.name} names no "from": the tool's untouched file it was made from (e.g. "original/take.png"), on the frame or on the part; a part made by code says "made": "code"`);
-    frames.push({ from, name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0, repeat: f.repeat === true || f.repeat === 'x' || f.repeat === 'y' ? f.repeat : false });
+    // What stands and what lies flat (FrameStand of src/contracts/world.ts; the floors' builder's asking of Dec 4, 2026):
+    // a frame's `lies` and `top` are its painter's, baked on the frame as the packer trims it, and are carried
+    // untouched into the pack's frame record. One picture a frame: a sheet of cells says neither.
+    if (f.lies !== undefined && f.lies !== 'flat' && f.lies !== 'stands') say(`the frame ${f.name}: "lies" is "flat" or "stands"`);
+    if (f.top !== undefined && !(f.lies === 'stands' && Array.isArray(f.top) && f.top.length > 0 && f.top.every((n) => typeof n === 'number' && n >= 0 && n <= 1))) say(`the frame ${f.name}: "top" is a list of shares from 0 to 1, on a frame that says "lies": "stands"`);
+    if (f.sheet && (f.lies !== undefined || f.top !== undefined)) say(`the frame ${f.name}: a sheet of cells says no "lies" and no "top" (one picture a frame)`);
+    frames.push({ from, name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0, repeat: f.repeat === true || f.repeat === 'x' || f.repeat === 'y' ? f.repeat : false, lies: f.lies, top: f.top });
   }
   const looks = [];
   for (const l of Array.isArray(m.looks) ? m.looks : []) {
@@ -234,18 +254,24 @@ export function buildPart(part, target, root = ROOT) {
       const w = Math.max(1, Math.round(c.img.width * k)), h = Math.max(1, Math.round(c.img.height * k));
       const out = clearHidden(resize(c.img, w, h));
       if (f.opaque) for (let p = 3; p < out.data.length; p += 4) out.data[p] = 255;
-      frames.push({ from: f.from.map((o) => posix(relative(root, join(part.dir, o)))), key, img: out, alone: f.alone, lossy: f.lossy, repeat: f.repeat, wL: c.img.width / srcPxPerL, hL: c.img.height / srcPxPerL, ax: ax / c.img.width, ay: ay / c.img.height });
+      frames.push({ from: f.from.map((o) => posix(relative(root, join(part.dir, o)))), key, img: out, alone: f.alone, lossy: f.lossy, repeat: f.repeat, lies: f.lies, top: f.top, wL: c.img.width / srcPxPerL, hL: c.img.height / srcPxPerL, ax: ax / c.img.width, ay: ay / c.img.height });
     });
   }
   return { frames, sources, originals, warnings, pxPerL: want };
 }
 
-/** Every pack of a source folder: `{ packs: Map(pack -> { files: Map(name -> bytes), json }), faults, warnings }`. */
-export function buildAll({ src, format = 'webp', root = ROOT }) {
+/**
+ * Every pack of a source folder: `{ packs: Map(pack -> { files: Map(name -> bytes), json }), faults, warnings }`.
+ * @param {{ src: string, format?: string, root?: string, passed?: { part: string, why: string }[] | null }} o
+ */
+export function buildAll({ src, format = 'webp', root = ROOT, passed = null }) {
   const faults = [], warnings = [];
   const target = sharpest(root);
   const parts = [];
-  const dirs = existsSync(src) ? readdirSync(src).sort().map((n) => join(src, n)).filter((d) => statSync(d).isDirectory() && existsSync(join(d, 'part.json'))) : [];
+  // the parts passed by whole are left out by their folder's name (`passed`: a list given in the place of the file's, for a test)
+  let by = [];
+  try { by = (passed ?? passedOf(root)).map((r) => r.part); } catch (e) { faults.push(e.message); }
+  const dirs = existsSync(src) ? readdirSync(src).sort().filter((n) => !by.includes(n)).map((n) => join(src, n)).filter((d) => statSync(d).isDirectory() && existsSync(join(d, 'part.json'))) : [];
   for (const d of dirs) {
     const r = readPart(d, root);
     faults.push(...r.faults);
@@ -269,7 +295,7 @@ export function buildAll({ src, format = 'webp', root = ROOT }) {
       Object.assign(json.originals, built.originals);
       for (const f of built.frames) (f.alone ? alone : packed).push(f);
     }
-    const info = (f, sheet, x, y) => { json.frames[f.key] = { sheet, x, y, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay), ...(f.from.length ? { from: f.from } : {}) }; };
+    const info = (f, sheet, x, y) => { json.frames[f.key] = { sheet, x, y, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay), ...(f.from.length ? { from: f.from } : {}), ...(f.lies !== undefined ? { lies: f.lies } : {}), ...(f.top !== undefined ? { top: f.top } : {}) }; };
     const addSheet = (img, lossy = 0, repeat = false) => {
       const file = `${name}-${json.sheets.length}.${format}`;
       const bytes = lossy && format === 'webp' ? encodeWebpLossy(img, lossy) : encode(img);
@@ -362,9 +388,19 @@ function dimensions(bytes, file) {
 export function checkAll({ src, out, root = ROOT, list = null }) {
   const faults = [], notes = [];
   const maxBytes = JSON.parse(readFileSync(join(root, 'config/showcase.json'), 'utf8')).repo.maxFileMb * 1024 * 1024;
+  let passed = [];
+  try { passed = passedOf(root); } catch (e) { faults.push(e.message); }
+  // a row that names no folder is stale (asked of the game's own folder alone: a scratch folder holds other parts)
+  if (posix(relative(root, src)) === 'assets-src') for (const r of passed) if (!existsSync(join(src, r.part))) faults.push(`pipeline/art/held.json passes by assets-src/${r.part}, which is no folder: the row is stale`);
   const dirs = existsSync(src) ? readdirSync(src).sort().map((n) => join(src, n)).filter((d) => statSync(d).isDirectory()) : [];
   const parts = [];
   for (const d of dirs) {
+    const by = passed.find((r) => join(src, r.part) === d);
+    if (by) {
+      if (!existsSync(join(d, 'part.json'))) faults.push(`pipeline/art/held.json passes by ${posix(relative(root, d))}, which holds no part.json: the row is stale`);
+      else notes.push(`${posix(relative(root, d))}: passed by whole (pipeline/art/held.json), so the pack takes nothing from it: ${by.why}`);
+      continue;
+    }
     if (!existsSync(join(d, 'part.json'))) { notes.push(`${posix(relative(root, d))}: the folder holds no part.json, so the pack takes nothing from it`); continue; }
     const r = readPart(d, root);
     faults.push(...r.faults);

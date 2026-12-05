@@ -57,16 +57,20 @@ const swept = a.swept !== undefined;
 const word = typeof a.word === 'string' ? a.word : null;
 /** What --word asks of install-word.ts: the words of the command line, written on the page before that file. */
 const wordAsk = word === null ? {} : Object.fromEntries(['word', 'size', 'box', 'turn', 'as', 't', 'shift'].filter((k) => typeof a[k] === 'string').map((k) => [k, String(a[k])]));
+/** --rim pale|whole: the cure's sheet alone (dev/install-rim.ts): each danger mark's rim laid again over the bodies. */
+const rimLine = typeof a.rim === 'string' ? a.rim : null;
+/** --rim-show nomaker|box|bare: beside --rim (dev/install-rim.ts): the line as if nobody made the mark, the maker's box, the picture bare of the maker. */
+const rimShow = rimLine !== null && typeof a['rim-show'] === 'string' ? a['rim-show'] : null;
 const hole = typeof a.hole === 'string' ? a.hole : null;
 /** What --hole asks of install-hole.ts, written on the page before that file. */
 const holeAsk = hole === null ? {} : { look: hole, ...Object.fromEntries(['ring', 'gap', 'bearing', 'strip', 'way', 't'].filter((k) => typeof a[k] === 'string').map((k) => [k, String(a[k])])), ...(a.whole !== undefined ? { whole: 'yes' } : {}) };
 const DEV = '/src/world/marks/dev';
 /** The module put before the app's, or none. */
-const put = standIns ? `${DEV}/install-standins.ts` : bare ? `${DEV}/install-bare.ts` : planLook ? `${DEV}/install-plan.ts` : crimson ? `${DEV}/install-crimson.ts` : swept ? `${DEV}/install-swept.ts` : hole !== null ? `${DEV}/install-hole.ts` : word !== null ? `${DEV}/install-word.ts` : null;
+const put = standIns ? `${DEV}/install-standins.ts` : bare ? `${DEV}/install-bare.ts` : planLook ? `${DEV}/install-plan.ts` : crimson ? `${DEV}/install-crimson.ts` : swept ? `${DEV}/install-swept.ts` : rimLine !== null ? `${DEV}/install-rim.ts` : hole !== null ? `${DEV}/install-hole.ts` : word !== null ? `${DEV}/install-word.ts` : null;
 /** The packs are held back where the ground is to be the stand-in: no word, and --stand-ins. */
-const held = !(painted || bare || planLook || crimson || swept || word !== null || hole !== null);
+const held = !(painted || bare || planLook || crimson || swept || word !== null || hole !== null || rimLine !== null);
 const PACKS = JSON.parse(readFileSync(at('src/world/sheets/packs.json'), 'utf8')).packs;
-const look = standIns ? '-standins' : bare ? '-bare' : planLook ? '-planlook' : crimson ? '-crimson' : swept ? '-swept' : hole !== null ? `-hole-${a.whole !== undefined ? 'whole' : 'cut'}${typeof a.t === 'string' ? `-t-${a.t}` : ''}` : word !== null ? `-${Object.entries(wordAsk).map(([k, v]) => `${k}-${v}`).join('-')}` : painted ? '-painted' : '';
+const look = standIns ? '-standins' : bare ? '-bare' : planLook ? '-planlook' : crimson ? '-crimson' : swept ? '-swept' : rimLine !== null ? `-rim-${rimLine}${rimShow === null ? '' : `-${rimShow}`}` : hole !== null ? `-hole-${a.whole !== undefined ? 'whole' : 'cut'}${typeof a.t === 'string' ? `-t-${a.t}` : ''}` : word !== null ? `-${Object.entries(wordAsk).map(([k, v]) => `${k}-${v}`).join('-')}` : painted ? '-painted' : '';
 
 const rules = await openRules();
 let code = 1;
@@ -99,7 +103,7 @@ try {
       transformIndexHtml: {
         order: 'pre',
         handler: (html) => (put === null ? html : html.replace('<script type="module" src="/src/app/main.ts">',
-          `${word === null ? '' : `<script>window.marksWord = ${JSON.stringify(wordAsk)};</script>\n    `}${hole === null ? '' : `<script>window.marksHole = ${JSON.stringify(holeAsk)};</script>\n    `}<script type="module" src="${put}"></script>\n    <script type="module" src="/src/app/main.ts">`)),
+          `${word === null ? '' : `<script>window.marksWord = ${JSON.stringify(wordAsk)};</script>\n    `}${hole === null ? '' : `<script>window.marksHole = ${JSON.stringify(holeAsk)};</script>\n    `}${rimLine === null ? '' : `<script>window.marksRim = ${JSON.stringify(rimLine)};${rimShow === null ? '' : ` window.marksRimShow = ${JSON.stringify(rimShow)};`}</script>\n    `}<script type="module" src="${put}"></script>\n    <script type="module" src="/src/app/main.ts">`)),
       },
     }],
   });

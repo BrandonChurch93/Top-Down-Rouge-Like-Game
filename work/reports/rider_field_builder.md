@@ -2,6 +2,430 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 9:41 PM MT: B ALONG 1, freePlaceAlong leaves the map's edge to its caller, as freePlace does (for T44)
+
+Branch `agent/rider-field-along`, behind B RECEIPT 1 (b7d7a234) and holding main e72159e3 (t43 landed) by a
+merge. The code's head is 21deb27d89db0b319cb547b3beda481bb220a676; above it lie the merge of main 6e017e6a,
+whose tree is 21deb27d's own (MEASURED: `git diff 21deb27d 6e017e6a`, 0 lines: main's tree is the joined
+trial head's, e19d8229, which 21deb27d already held by the merge cb82d41f), and this report. Against main
+e72159e3 the tree moves four files and this report: M src/sim/field/index.ts, A tests/sim/field/
+receipt-stages.test.ts (both B RECEIPT 1's), M src/sim/field/solids.ts, A tests/sim/field/along-walls.test.ts.
+src/data/MANIFEST.json not moved.
+
+THE ORDER (the lead, 8:31 PM MT, on the boss builder's finding, J 52 89a247f6): the contract says of
+freePlaceAlong that it reads "NO wall, a map's or a ring's: its caller holds the place to those"
+(src/sim/contract/modules.ts); freePlace leaves the map's edge out of its pad (ofMapEdge) and freePlaceAlong
+did not. "RULED: the fields mend, yours: freePlaceAlong leaves the maps edge to its caller as freePlace does."
+
+WHAT IT HOLDS
+- RED FIRST, 5d65ff61: tests/sim/field/along-walls.test.ts, 17 tests, on every walled level of land 1 (3,
+  6, 9 the Courtyard; 5, 8 the Bridge), for a gem's, a breakable's, the knight's and an elite's radius, at
+  every wall and across the gates, along the eight ways of the compass: (1) a place in the pad of a wall or
+  a gate, where a thing may lie by freePlace, comes back as it is; (2) a place in the wall itself comes
+  back as it is (the wall is the caller's); (3) the module's call says the same; and once, (4) a
+  Courtyard's pillar is no edge of the map and is still read. MEASURED before the mend: 15 failed, 2 passed
+  (the first: "radius 0 at -17.42, -18 along 1, 0: given -0.65, -18", every ask of (1) moved: 30,464 on a
+  Courtyard, 20,480 on a Bridge).
+- THE MEND, 21deb27d: src/sim/field/solids.ts, freePlaceAlong: one filter, `.filter((s) => !ofMapEdge(s))`
+  on the solids it reads, the same word freePlace has. MEASURED after: 17 of 17; tsc 0.
+- TEETH (MEASURED 9:40 PM MT, three local breaks of that one line, each put back by git checkout, the file
+  green again after: 17 of 17): gates still read: 12 failed; walls still read: 15 failed; the pillars left
+  out with the edge: 1 failed (the pillar's test).
+- NO PICK: the contract's words and the lead's ruling.
+
+THE BOSS BUILDER'S OWN TEST, WITH THE MEND (MEASURED 8:53 to 8:56 PM MT, alone): tests/sim/boss/
+escape-gems-ride.test.ts of J 52 (89a247f6), read from its branch into a throwaway copy that was deleted
+after and never committed, with ESCAPE_RIDE=all: 5 passed, 1 failed, 154 s; the one failed is its
+`it.fails` ("WANTED BY RULE 10, NOT SO TODAY: on a field with a map's wall every gem lies at the first place
+of its way where one may": "Expect test to fail"), which is the law now holding on its 180 walled escapes.
+So on the join of this sha with J 52 that one test is RED until the boss builder turns its it.fails plain
+(the lead's word: "its it.fails turns plain on that day"). The sha is mailed to it.
+
+DOES A STORED RIDE MOVE: NO, 9 of 9 (MEASURED 8:57 to 9:00 PM MT on 21deb27d, alone: `node tools/replay.mjs
+replays/*.json judged/*.json`: "replay: PASS 9 of 9 replays equal at every checkpoint and at the end"). STATED
+why: all nine are rides of land 1, level 1, an Open Field, which lays no wall and no gate.
+
+THE CALLERS OF freePlaceAlong, each in a line (STATED, read on 21deb27d; three, no other in src/):
+- the field's own breakables (src/sim/field/index.ts, placeProp): asks it only where the level has no walls
+  (`open === null`, an Open Field); on a walled map it asks freePlace. It never met a wall: did not lean.
+- the enemies' promised child past a ring's wall (src/sim/enemies/index.ts l.1839): brought inside the ring,
+  then along the way to the ring's middle. It did not lean on the wall for being inside the map (its own
+  freePlace call just above holds the place to the walls, and the place asked lies between that place and
+  the ring's middle); what moves: a child whose place inside the ring lay in the pad of a map's wall went
+  on by up to the pad and now is born there, its edge at the wall's face at the nearest, as freePlace lays
+  every other birth. No test of the enemies went red in the whole run. UNKNOWN: whether any ride reaches it.
+- the boss's gems of a Runner that got away (src/sim/boss/index.ts, gemPlace): the finding; it holds the
+  place to the walls by its own walk of freePlace after the call. It did not lean; it was held back by it.
+The breakables' other places and every birth go by freePlace, which is not touched: the enemies builder's
+law of it (a place past a bound is never given back unmoved) stands as it stood.
+
+A WORD OF THE CONTRACT THAT NOW SAYS OTHERWISE (the contract builder's to mend, not mine): src/sim/contract/
+types.ts l.1191 to l.1192 and README.md l.747 say a map's wall is read "by solidsOf, field.solidsNear,
+freePlace and freePlaceAlong as any solid". By modules.ts and the ruling neither freePlace (its pad) nor
+freePlaceAlong reads it: freePlace holds the thing inside the walls by the bounds, with no clear.
+
+THE WHOLE RUN, ALONE (MEASURED): `npm test` then `npm run build` on 21deb27d (the tree of 6e017e6a) in the
+other clone, niced, 9:01:33 PM to 9:39:56 PM MT (build to 9:40:10 PM). Beside it: reading and writing files
+and git in the first clone only, each git call with GIT_NO_LAZY_FETCH=1; no test, tsc, build or node.
+- plan values and tsc: passed. Test files 1,127 of 1,127 passed, 0 failed. Tests 17,791: 17,692 passed, 0
+  failed, 6 expected fail, 78 skipped, 15 todo. Build: exit 0.
+- Free disk at the hand-in: 5.5 GB of 25 (df, 9:40 PM MT). No new clone, worktree or node_modules.
+
+NOT DONE: the it.fails of J 52 turned plain (the boss builder's); the contract's two lines (the contract
+builder's). Nothing of the rings' walls is touched: freePlaceAlong never read a ring's wall.
+
+## Dec 4, 2026, 8:50 PM MT: B RECEIPT 1, the field's receipt through a lord's break and his death (for T44)
+
+Branch `agent/rider-field-receipt`, cut from origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017 by
+fast-forward. The code's head is d6617fb2ba0e776e2a6aa1f9781b289dda8fc6b9; this report alone lies above it.
+Against the cut the tree moves two files and this report (MEASURED, `git diff --name-status af162fd8 d6617fb2`):
+M src/sim/field/index.ts, A tests/sim/field/receipt-stages.test.ts. src/data/MANIFEST.json not moved.
+
+THE ORDER (the lead, 8:04 PM MT; the lords builder's measure of 8:02 PM MT, agent/lords-stages ff0b0d50):
+src/sim/field/index.ts read the stage `fight` alone where it stores the fight a loss ended in (exact-rules
+G7, GAME-PLAN-exact-rules.md l.105), so with the lords' switch LORD_WRITES_BREAK_AND_DYING_STAGES on, the
+receipt's fight would be null in a lord's break and in his death. "l.635 reads a stage of break or dying
+as it reads fight."
+
+WHAT IT HOLDS
+- RED FIRST, 8698d7c3: tests/sim/field/receipt-stages.test.ts, 12 tests. A lord's fight is laid by hand in
+  each stage of the contract's BossStage (no switch flipped), the run is ended by each loss route of the
+  field (death, endRun, restart, leave) and the receipt is asked. MEASURED before the mend: 10 failed, 2
+  passed (the two green by nature: "Nothing is paid for this fight record", and a stage of the fight with
+  no ring or no body holds none).
+- THE MEND, d6617fb2: a named list `IN_THE_FIGHT` = fight, break, dying (the three the contract's README
+  names for the readers of a fight's stage) and the one line reads `IN_THE_FIGHT.includes(boss.stage)`.
+  Not the warning, not `dead`: held by the test "in no other stage". MEASURED after: 12 of 12; with
+  tests/sim/field/settle.test.ts 28 of 28; tsc 0.
+- NO PICK: G7's own words ("while inside a formed boss or lord ring") and the lead's order.
+- THE RIDER'S READERS OF THE STAGE (STATED, read: src/sim/rider/index.ts l.291, l.1179, l.1354, l.1513,
+  src/sim/rider/way-out.ts l.206) all read `!== 'dead'`: they hold a break and a death as the fight already.
+
+"IT MOVES NO STORED RIDE WHILE THE SWITCH IS OFF"
+- STATED (read on d6617fb2): only src/sim/boss/lords/seam.ts l.158 writes `break` or `dying`, behind the
+  switch, which is false (l.126); so no state of a ride holds them and the line reads as it read.
+- MEASURED on main's own tree (d45fe8dc, where the stored rides are of the tree's data set) with the mend
+  laid on it uncommitted, in the other clone, alone, 8:07 to 8:11 PM MT: tests/sim/integration/stored-rides
+  .test.ts, tests/sim/boss/warlord-stored-rides.test.ts, tests/sim/field/settle.test.ts: 3 files, 22
+  passed, 0 failed; tests/bots/replays.test.ts, tests/sim/director/walls-ride.test.ts, tests/sim/boss/
+  run-stop.test.ts: 3 files, 10 passed, 1 todo, 0 failed. The clone was put back clean.
+
+THE WHOLE RUN, ALONE (MEASURED): `npm test` then `npm run build` on d6617fb2 in the other clone, niced,
+8:11:52 PM to 8:49:40 PM MT (build to 8:49:59 PM). Beside it I read and wrote files and used git in the
+first clone only (the lead's word of 5:39 PM MT): no test, tsc, build or node.
+- plan values and tsc: passed (vitest ran). Test files 1,124: 1,121 passed, 3 failed. Tests 17,768: 17,663
+  passed, 5 failed, 6 expected fail, 79 skipped, 15 todo. Build: exit 0.
+- THE THREE RED FILES ARE OF THE LEAD'S LIST OF 7:34 PM MT (expected red on the bare cut until the join):
+  tests/ui/words-made.test.ts (3 tests), tests/world/sheets/held.test.ts (1), tests/world/sheets/passed
+  .test.ts (1). Nothing else is red.
+- OF THAT LIST, NOT RED HERE: the stored-rides test (2 tests, 1 passed and 1 skipped: no stored ride is of
+  the bare cut's data set), tests/bots/replays.test.ts (4 passed), warlord-stored-rides (4 passed), and no
+  picture-memory test failed.
+
+NOT DONE: the flip of the switch (the lords builder's, after this sha and the scenes are named to it).
+
+## Dec 4, 2026, 7:18 PM MT: the profile of the Bridge (levels 5 and 8) at the top wall: no waiting step; nothing built
+
+The lead's ruling of 7:14 PM MT: the Bridge's and the Open Field's pieces are kept "only if a profile of level 5
+or 8 shows them". The profile, MEASURED 7:14 to 7:18 PM MT on R125's code (6c4766f6's tree), each ride alone on
+the machine, one after the other, by a throwaway test that is not committed: the real loop with every call of
+every module timed (each module's own time, calls it makes of another taken off; the wrappers add a little to
+every call, so the times are for the shares and not for a step's true length). The ride: seed 0, the wide view
+(w 24, h 13.5, hudTop 2.59375, hudTray 3.4875), cap row computer, kept alive, steered straight up at step 0,
+prompts answered with the first card. A waiting step = one with 100 or more asks of field.freePlace.
+
+| level | steps | end | waiting steps | most asks a step | a waiting step | of it field.freePlace | any other step | of it the field, all told |
+|---|---|---|---|---|---|---|---|---|
+| LA1.5, Bridge | 49,259 | clear, tick 48,616 | 244 | 354 | 1.56 ms | 0.47 ms | 1.41 ms | 0.065 ms |
+| LA1.8, Bridge | 80,000 (cut there) | none by tick 79,780 | 0 | 24 | none | none | 0.30 ms | 0.046 ms |
+| LA1.3, Courtyard, after R125 | 48,876 | clear, tick 48,573 | 14,560 | 995 | 2.45 ms | 0.78 ms | 0.75 ms | 0.042 ms |
+
+- THE BRIDGE DOES NOT SHOW IT. A stampede that is due finds its place on a map that is endless along X: 244
+  steps of 49,259 on level 5 reach 100 asks (the mean of those 119 asks), none on level 8, and a step with them
+  costs 0.15 ms more than one without. The field's whole share of a common step on a Bridge is 0.05 to 0.07 ms.
+  So by the ruling nothing is built: the PICK at KEPT stands, the Bridge and the Open Field made from the place.
+- An ask of freePlace costs about 3.9 microseconds on the Bridge (0.47 ms over 119 asks) against about 1.2 on a
+  yard after R125 (0.78 ms over 643): dearer by the ask, and too rare to show.
+- THE YARD AFTER R125, where a waiting step's time now lies (the mean of 14,560 steps): the enemies 0.89 ms
+  (0.38 in any other step), field.freePlace 0.78 ms for 643 asks, the director's own 0.44 ms (0.15), the
+  weapons 0.18, the rider 0.08. The 643 asks are the director's (the lead named them to its owner, 7:14 PM).
+  Not built by me: a cheaper ask (it would give back at most part of the 0.78 ms, and the asks themselves go
+  when the director stops asking each step).
+- This ride of LA1.3 is not R125's measured ride: its start is not the first ride's (firstRun false), so its
+  end and hash differ from that entry's; the waiting steps are the same count.
+- UNKNOWN, not searched: why the kept-alive knight who stands at the top wall of LA1.8 has no end by tick
+  79,780 (LA1.5 clears at 48,616). A throwaway rider's ride, read by nobody; named in case it is a finding.
+PICKS: 0 new. Nothing committed but this entry; 6c4766f6 stands as handed in.
+
+## Dec 4, 2026, 7:11 PM MT: R125, a yard's walls, gates and pillars are built once a level and kept
+
+Branch agent/rider-field-kept = B DROP 1 117a06c7 + the merge 1cd8b8f1 of origin/trial/t42 425af596 (which holds
+the joined head 5e31edd5 and three files of record over it; no conflict, trailer) + four commits, all in
+src/sim/field/solids.ts and tests/sim/field/solids-kept.test.ts. src/data/MANIFEST.json: not moved.
+
+- 354e2dab, RED FIRST: the builders' counter (`BUILDS`, for a test alone) and `forgetSolids` (keeping nothing
+  yet), and the test file. MEASURED before the mend: 8 red of 23 (a ride of level 3 on the real loop built the
+  pillars and the walls 1,788 times, level 6 1,784, level 9 1,818; the grid of asks 16,400 times).
+- 9c34532f, RED FIRST: the ride answers its prompts (first card, first choice), is kept alive, and is held to the
+  top wall (his y is his radius off the wall's face) and past his way to it. MEASURED: still 8 red of 23.
+- eb4e4bd9, RED FIRST: the order a build lays a yard's solids in (pillars 0 to count-1, then walls and gates by
+  id; the list near the view in the same order). MEASURED: green on the old build, 8 red of 24.
+- 62231037, THE MEND. The Courtyard's branch of wallsOfMap is its own builder, `courtyardEdges` (every wall and
+  gate, whole, in id order). `keptOf(state, ctx)` keeps its list and the pillars' in a WeakMap beside the state,
+  never in it (no hash, save or replay holds it; a state taken up from a save builds its own at its first ask).
+  solidsOfCells and wallsOfMap, and so solidsNear, solidsWindow, freePlace, freePlaceAlong and clearSolids, take
+  the kept lists; each solid is handed out as a copy (its shape too), key for key as built, and the kept ones are
+  frozen. Built at field.init (solidsWindow). MEASURED: 24 of 24 green; tsc 0.
+
+THE TESTS, by the row's numbers:
+1. Built once a level: at the make of the level's field, and not again over a ride on the real loop to the top
+   wall and along it (levels 3, 6, 9; the asks of the three readers counted and more than the steps); each level
+   and the same level made twice builds its own once; a Bridge or Open Field level builds none.
+2. Kept against fresh, on all ten levels of land 1, two seeds: solidsNear (1,089 places x 5 reaches), freePlace
+   and freePlaceAlong (x 5 radii, a mark's to a lord's), and the list near the view, equal and byte for byte in
+   JSON. The fresh build is the same level asked after forgetSolids before every ask.
+   STATED LIMIT: that is the same builders run anew, so it holds the keeping (nothing stale, nothing written
+   through), not the new builder against the old code. What holds old against new: the order test, the field's
+   own tests as they were, the stored rides, and the measured ride's equal hash (below).
+3. The stored rides: no test of mine; tests/sim/integration/stored-rides.test.ts as it is, green (below).
+4. Inside a level: a ring's clearing over a whole yard clears nothing and builds nothing; on an Open Field and a
+   Bridge it is laid on at once as before; a barrier raised and lowered is given and gone with nothing built;
+   asked with another data (walls twice as deep) the list is made anew once, the answers are that data's, and
+   back on the first data once more.
+TEETH (local edits of solids.ts, restored, never committed; MEASURED, 1 red each): the kept edges reversed (the
+order test); never made anew on another data (the data test); handed out uncopied (the reader's-own test).
+
+WHICH SOLIDS CHANGE INSIDE A LEVEL (STATED, read): none of a yard's walls, gates or pillars. A lord's ring clears
+props alone, and a yard has none (clearSolids leaves pillars); the marks of what was cleared are the state's
+(state.field.own.cleared) and are laid on at each ask, as before. A breakable is no solid. A gate's solid is the
+same barred or open (who may pass reads passableBy). A barrier is the state's and is read from it at each ask.
+So the kept list is made anew at one change alone: another data than it was built from. With a test.
+
+PICK, 1 (src/sim/field/solids.ts, at KEPT): the Bridge's stretches, gates and props and the Open Field's props
+are made from the place asked, as before: R125 names "the map's walls and a Courtyard's pillars", the Bridge is
+"endless along X" (BALANCE-feel.md l.306) and has no whole list. To undo: keep them piece by piece in the same
+record. NOT MINE AND NOT TOUCHED: src/data/views.ts (courtyardPillars), src/data being the lead's; it is now
+read once a level.
+
+MEASURED, THE WAITING STEP (a throwaway test, never committed; vitest, alone on the machine, the two runs one
+after the other, between 6:21 and 6:27 PM MT). The ride: LA1.3, seed 0, the wide view (w 24, h 13.5, hudTop 2.59375,
+hudTray 3.4875), cap row computer, the first ride's start kept alive, steered straight up at step 0, prompts
+answered with the first card, to the level's end. Both runs: 48,789 steps, clear at tick 48,486, 5,122 kills,
+state hash 1738e1861bb52ee9, the knight at y -17.64. A waiting step = one with 100 or more asks of
+field.freePlace: 14,560 of them, the first at step 7,380, median 640 asks, most 1,008.
+| | a waiting step, mean (median) | any other step, mean (median) | the ride | builders run in the ride |
+|---|---|---|---|---|
+| before (9c34532f) | 5.54 ms (5.37) | 0.78 ms (0.56) | 107.3 s | 9,564,643 each |
+| after (62231037's code) | 2.20 ms (2.06) | 0.73 ms (0.52) | 57.0 s | 0 |
+What is left of a waiting step is the asks themselves (640 a step, the director's; not mine) at about 2.3
+microseconds each with the director's own laying. The riders' builder's cut case was not asked for.
+
+MEASURED before the whole run, on 62231037: tsc 0; tests/sim/field, tests/sim/integration/stored-rides.test.ts and
+tests/sim/director/walls-ride.test.ts: 25 of 25 files, 316 passed, 0 failed (255.78 s).
+MEASURED, THE WHOLE RUN ALONE on 62231037 in the second clone (nice -n 15), 6:33:51 PM to 7:10:56 PM MT; beside it
+I wrote this entry and used git, and ran no test, no tsc, no build and no node:
+- `npm test`: plan-values and tsc 0; vitest 1,093 of 1,093 files passed; tests 17,236 passed, 0 failed, 6
+  expected fail, 78 skipped, 15 todo (17,335); 2,214.34 s. The stored rides' proofs green in it.
+- `npm run build`: exit 0 (7:11:09 PM MT).
+NOT DONE: the Bridge's and the Open Field's solids are not kept (the PICK above; offered as a next row if the
+profile shows them). The asks themselves (the director asking every step) are not mine.
+
+## Dec 4, 2026, 6:20 PM MT: B DROP 1, the whole run alone on the cut's head (trial/t42 4948a563)
+
+Branch agent/rider-field-drop = ef048047 + the merge b4ebced2 of origin/trial/t42 4948a563 (no conflict; the
+merge commit carries the trailer). It holds the trays' rev f78f7d8c (in the cut), B PART 1 dba69c81 (a part is no
+body to the mount), b0f45399 (red first, 3 red of 4) and 5942ce9c (field.drop handed a part lays nothing).
+src/data/MANIFEST.json: not moved by me (git diff 4948a563 b4ebced2 names only my paths and the report).
+
+MEASURED, the whole run ALONE on b4ebced2 in the second clone (nice -n 15), 5:39:08 PM to 6:19:53 PM MT; beside it
+I read and edited R125's files in the other clone and used git, and ran no test, no tsc, no build and no node:
+- `npm test`: plan-values and tsc 0; vitest 1,092 files: 1,087 passed, 5 failed; tests 17,205 passed, 16 failed,
+  6 expected fail, 78 skipped, 15 todo (17,320); 2,433.94 s.
+- THE 5 RED FILES, 16 tests, are the five the lead named at 5:50 PM as the bare cut's own pictures, cured by the
+  join 5e31edd5 and not counted: tests/world/sheets/held.test.ts (1), tests/world/sheets/passed.test.ts (1),
+  tests/world/kit/ui_kit.test.ts (1), tests/world/kit/ui_kit.side.test.ts (1), tests/ui/paint-hold-ride.test.ts
+  (12). No other file red; none of mine.
+- `npm run build`: exit 0 (6:20:11 PM MT).
+PICKS: 0 new. NOT DONE: no run on the joined head 5e31edd5 (not owed, the lead's mail of 5:50 PM).
+
+## Dec 4, 2026, 4:43 PM MT: B DROP 1 (field.drop handed a part lays nothing) and the two stills (iPad, sideways phone)
+
+Branch agent/rider-field-drop = the trays' rev f78f7d8c + the merge 7f16ce73 of B PART 1 (6bb906c7: dba69c81 and
+its report entry; the report's two top entries kept both, newest on top) + b0f45399 + 5942ce9c.
+
+- b0f45399, RED FIRST: tests/sim/field/drop-part.test.ts, 4 tests. MEASURED before the mend: 3 red of 4 (a Light
+  part laid a gem; an Elite part laid a gem; a part said to carry gold laid a coin). The control (a body with
+  those words at that place leaves its gem, an elite its gem and pouch) green before and after.
+- 5942ce9c, THE MEND: src/sim/field/index.ts, field.drop: form 'part' returns with 'helper', 'giant', 'boss' (after
+  the reservations are lifted, as for those). The lead's word of 4:38 PM quoted in the comment, his and not a pick.
+- MEASURED on 5942ce9c: tsc 0; quick list (rider, field, contract, loop) 110 of 110 files, 1,728 passed, 0
+  failed, 4 expected fail (ended 4:42 PM; beside it a build for the stills ran in the second clone).
+- NOT DONE: the whole run (owed on the next cut's head, origin/trial/t42, once pushed: the lead's mail of 4:39 PM).
+
+THE STILLS (side branch agent/rider-field-still dbc26bfd, tests/sim/rider/still/, never to land):
+- tray-on-s600-ipad.jpg (2048 x 1536): LA1.3, seed 0, steered straight up, step 600, the iPad's own view by the
+  app's windowView under the bar (w 20.78, h 15.59 L, hudTop 3.207, hudTray 4.019), cap row ipad.
+- tray-on-s540-phoneSideways.jpg (2556 x 1179): the same ride in the sideways phone's own view (w 26.50, h 12.23
+  L, hudTop 2.940, hudTray 3.702), cap row phone, step 540 (at step 555 a level-up opens in this window).
+- Made by `npm run view` in the second clone on 127fea87 from replays written by a throwaway test (not committed).
+- SEEN (by eye, not counted): in both, the knight stands at the north gate, whole, under the foot of the two rows
+  of slots; above the wall the outside ground is painted to the window's top (ruins, flagstones), no void; the
+  tray lies over the outside ground and ends just above the wall's top, not over the knight. The painted iron gate shows.
+
+## Dec 4, 2026, 4:37 PM MT: B PART 1, a part is no body to the mount (the lead's order of 4:08 PM)
+
+Branch agent/rider-field-part, over f322eb73 (not over the trays' rev: the order names f322eb73).
+
+- 289f806c, RED FIRST: tests/sim/rider/stand-part.test.ts, 7 tests. MEASURED before the mend: 5 red of 7
+  (`expected 'small' to be 'none'`; a Light part slowed him to speed times rider_small_crowd_mult; an Elite part
+  slid him at rider_heavy_block_mult, no part of his speed toward it). The two green before the mend are the
+  bodies with those words (unchanged) and the control.
+- dba69c81, THE MEND: src/sim/rider/stand.ts, standOf: `if (form === 'part') return 'none'` before every other
+  reading; the ruling is quoted in the comment as the lead's, not a pick. One line of code.
+- The cases: a part with the word Light and one with Elite, both none; every class word standOf reads, for a part
+  of the enemies and of the boss, none; a body with those words unchanged (Light small, Elite heavy, by word or by
+  form, a child Light small); riding: no slowing (Light), no slide (Elite), and for every word his step whole on
+  every tick until he is through the part; the control: the same circle at the same place with the form of a
+  body slows him (Light) and is slid round (Elite).
+- standOf's readers, all mended by the one line: src/sim/rider/index.ts l.622 (the bodies about his step), l.712
+  and l.818 (the solid inside and the shove, 'solid' only), l.1165 (the mount's bump); way-out.ts l.225, l.275,
+  l.317.
+
+OTHER LINES OF MINE THAT READ A PART'S CLASS WORD (STATED, read):
+1. src/sim/field/index.ts l.553, the keg: a part takes its owner's pair (the enemies' the elite's, the boss's the
+   boss's), but one whose word is Lord takes the lord's. Light and Elite read the same there: the staff's own
+   word moves nothing.
+2. src/sim/field/index.ts l.936, field.drop: the gem's name is `xp_<word>` for a body that is no elite by form.
+   Handed a part with the word Light it would lay an xp_light gem (with Elite an xp_elite gem: that setting
+   stands). STATED: the enemies never hand it a part (src/sim/enemies/index.ts paysNothing, and `!isPart(e)` at the
+   clearing). Not changed. My pick if asked: a part returns at the top of drop, red first.
+3. src/sim/rider/index.ts l.596, kindOf: a hit whose maker's word is Lord is a lord's. A part with Light or Elite
+   reads as before (a tell of the enemies).
+Not reading it: the camera and the trays (no body read), the shove (standOf alone), land() l.1320 (form 'boss').
+
+MEASURED: tsc 0; quick list (tests/sim/rider, field, contract, loop) on dba69c81: 108 of 108 files, 1,646 passed,
+0 failed, 4 expected fail (ended 4:36 PM). On a local union of dba69c81 with origin/agent/elites 66ce5b5b (second
+clone, never pushed; merge clean): tsc 0; the elites' case "to the rider's mount it is no body: it never blocks
+riding ..." green; in that file 1 other red, "a hit marked with Smite lands on it plain ..." (not the mount's;
+the elites' and the weapons' matter). No whole run (the order: it rides the elites' hand-in with its whole run).
+src/data/MANIFEST.json not moved. PICKS: none new.
+## Dec 4, 2026, 4:33 PM MT: B TRAY 2, the showcase windows' own trays in the rider's tests (over the screens' rev)
+
+Branch agent/rider-field-trays. Holds f322eb73 (B ROOM 2 and 3; holds trial/t41 19c2c122, so main a5415529), the merge
+a9b03e4e of agent/screens-face 22728558 (as the lead's 3:53 PM mail orders), and 127fea87.
+
+- NEW tests/sim/rider/camera-tray-windows.test.ts, 78 tests: each showcase window's own view, made by the app's own
+  `windowView` (src/ui/hud-top.ts) over `layoutWindow` (src/ui/window-rule.ts), sent as the start's view; the camera
+  holds at the top wall by the tray's foot where a tray is sent and by the strip's foot where none is (the upright
+  phone); the hang read from the view, never typed; the manager's count of the windows that carry a tray.
+- They passed at once: the rule (R96, hudFoot) stood before the screens sent a tray. STATED: so no red-first here.
+  TEETH, MEASURED 3:56 PM: with `hudFoot(state)` replaced by the strip's foot in src/sim/rider/index.ts, locally and
+  restored, 50 of the 78 red.
+- src/data/MANIFEST.json not moved. No source of the rider or the field moved in this rev.
+
+MEASURED, a whole run ALONE in a second clone on 127fea87 (beside it only clock reads and mail read), 3:56:29 PM to
+4:32:44 PM MT: `npm test` exit 0: 1,050 of 1,050 files; 16,670 passed, 0 failed, 6 expected fail, 78 skipped, 14 todo;
+tsc inside it 0; `npm run build` exit 0 (ended 4:33:01 PM).
+
+PICKS: none new. NOT DONE: the stills of the iPad and the sideways phone at the top wall (they follow on the side
+branch agent/rider-field-still, never to land); the stand order of 4:08 PM (next, its own sha over f322eb73).
+
+## Dec 4, 2026, 3:33 PM MT: B ROOM 2 + B ROOM 3 for the round after: the setting read plainly; the whole run alone on the union with trial/t41 19c2c122
+
+Branch `agent/rider-field-next` = ecf9228b (in this round's trial) + 6c6d6fd9 (B ROOM 2, the test) + a merge of main a5415529 + B ROOM 3 (two commits) + a merge of the trial's head trial/t41 19c2c122 (the lead's mail of 2:56 PM MT: "ONE sha that holds 19c2c122 by a merge") + this report. MEASURED: `git diff --stat origin/trial/t41 4f39e025` names six files, all mine (src/sim/rider/index.ts, four files of tests/sim/rider/, this report).
+
+**B ROOM 3 (the lead's yes of 1:43 PM MT to my offer): the rider reads rider_picture_reach_up_L plainly.**
+- Red first, 0b3b2c41: the tests' commit (tests/sim/rider/camera-knight-clear.test.ts, tests/sim/rider/knight-room.ts), MEASURED 2 red of 78 in that file: (1) the room is read from the data's number of the name alone (a data whose settings' table has no row of it and whose number of it is the made one asks the made room); (2) a data that has no number of the name does not pass for a data with no room: the lock's fit throws.
+- The mend, 652ee1d4 (src/sim/rider/index.ts): `knightRoom` is the data's number of the name less the band less his body, never under 0; the cast of the name and the look into the settings' table are gone, and with them the PICK "no such name, no room" (one PICK fewer; none new).
+- The tests' data of "no room" (BARE, tests/sim/rider/knight-room.ts) had been the made data less the setting's row; it is now a data whose number of the name is rider_body_radius_L (his picture no higher than his body, so the room is none, exactly). Every expect that read it stands as it was, number for number; three test names and two comments lose the word STAND-IN or "without the setting". No expect was weakened.
+- STATED: no stored ride moves: the made data held the number before, and the room read is the same number as before.
+
+MEASURED:
+- Quick list on 652ee1d4, 2:46 PM MT: tsc 0; `npx vitest run tests/sim/rider tests/sim/field tests/sim/contract tests/sim/loop`: 106 of 106 files, 1,637 passed, 4 expected fail, 0 failed.
+- THROWN: a whole run on the local union of 652ee1d4 with trial/t41's earlier head aff077ff, 2:47:13 PM to 2:56:25 PM MT, stopped by me when the lead's mail of 2:56 PM named the head 19c2c122; nothing of it is counted.
+- THE WHOLE RUN on 4f39e025421e82f5fb98ebde67cca74f67be59c4 (it holds 19c2c122 and main a5415529 by merges: it is the union itself) in the clone dk-run, niced, ALONE (beside it only two reads of the clock and of the log's last line by me, at 3:18 and 3:30 PM), `npm test` 2:57:08 PM to 3:32:39 PM MT, 2,119 s of vitest: plan-values held, tsc 0; 1,047 of 1,047 files passed, 0 failed; 16,669 tests: 16,571 passed, 0 failed, 6 expected fail, 78 skipped, 14 todo. `npm run build` after it, alone: EXIT 0. NO RED FILE.
+- The handed sha is 4f39e025 + this report: no code over the measured sha.
+- src/data/MANIFEST.json: not moved by me.
+
+NOT DONE: the showcase windows' own trays in the tests and the stills of the iPad and the sideways phone at a top wall: MEASURED 2:41 PM (git grep of hudTray over src/ less src/sim on trial/t41 aff077ff and on main a5415529: no line), the screens' rev that sends hudTray is in neither; STATED for 19c2c122 (the lead's mail: its three later hand-ins touch no path of src/).
+
+## Dec 4, 2026, 1:40 PM MT: the lead's two asks of 1:33 PM: the still's side branch and the gate's stand-in; B ROOM 2 (BUILD-42 (a)'s todo made a real test)
+
+The lead took ecf9228b for the round after (mail of 1:33 PM MT), said YES to both PICKS of it and ruled R102's look (nothing owed by me).
+
+**(a) The still and the lozenge.** Side branch `agent/rider-field-still`, 0568533d6c98357e2c48e4b1a137f71572ca9f16 = ecf9228b + two pictures alone under tests/sim/rider/still/ (never to land; not on this branch): tray-on-s600-wide.jpg (473 KB) and gate-g1-north-200pct.png (202 KB, nearest pixel).
+- WHERE: LA1.3 (Walled Courtyard), the gate G1 North, its middle at the state's (0, -18): the map's x = 0, the middle of the top wall.
+- WHAT (STATED, read; sizes MEASURED on the still's pixels): the scene's stand-in of a gate (src/scenes/level/table.ts l.1035 `gateOpening`, called at l.1074; the scene's PICK on the lead's order of Dec 4, 6:17 AM MT). Under it is the field's one solid of class gate (src/sim/field/solids.ts, wallsOfMap and edgeOf: a capsule in the wall's line, the opening and the wall's own depth past it on each side): 400 px by 120 px on the still. The scene draws it as a Long stand-in solid (pale stone, dark rim, a line on its spine) and over it the opening, 160 px of dark (escape_gate_width_L) with five pale bars. No painter is asked for the class gate (table.ts l.1008 to l.1013), so it shows at every gate of every walled map. No rule reads it. Not mine to move.
+
+**(b) B ROOM 2.** Branch `agent/rider-field-next` = ecf9228b + 6c6d6fd926a87238d49b10c102c1b735cf811670 (tests alone: tests/sim/rider/camera-knight-clear.test.ts, tests/sim/rider/knight-room.ts) + this report. One history: the next rev of mine stands on it.
+- The it.todo is gone; in its place one test: the made data holds rider_picture_reach_up_L, and its number is the one kit/addenda/018 writes on its own line under "The setting" (read from the addendum's text in the test, typed nowhere).
+- The tests' helper no longer carries the number (the STAND-IN `CARRIED_UP` and `madeHolds` are gone): UP is settingNumber of the name, ROOMY is the made data. BARE (the data without the name) stays, since the rules' PICK of "no such name, no room" still stands in src/sim/rider/index.ts (knightRoom); not touched ("a test alone").
+- Not red first: the made data held the number before the test was written, so it passed at once; nothing of the rules moved.
+- MEASURED 1:39 PM MT on that tree: `npx tsc --noEmit -p .` 0; `npx vitest run tests/sim/rider tests/sim/field`: 61 of 61 files, 1,210 passed, 4 expected fail, 0 failed, 0 todo. No whole run (none owed by the lead's word before the next hand-in). Not handed in: it rides with my next rev.
+- NOT DONE, and offered: the cast and the "made" switch in src/sim/rider/index.ts (l.141 to l.152) could now read the number plainly (that PICK's own undo); it would be a rev of the rules, with a whole run.
+
+FROM THE LORDS' BUILDER (STATED by it, mails of 1:35 and 1:38 PM MT, not run by me): LORD 32 63c7516b holds the lords' half of R110; on its own local union with ecf9228b a probe in the real loop finds no mending on 600 of 600 ticks of F3's wait, and with my one line taken out 600 of 600 mend. F3 is the entry card of phase II of the Winter Sovereign, the lord of land 5 (LA5.10).
+
+## Dec 4, 2026, 1:30 PM MT: B TRAY 1 (R96), B FACE 1 (R102), B WAIT 1 (R110) on agent/rider-field-tray; the whole run alone; the still of the tray at a top wall
+
+Branch `agent/rider-field-tray` = B SLOW 1 78f660d7 (on the trial's head 0592589f) + a merge of the contract's round 1a85d219 + R96 + R102 + a merge of the contract's 20c8e6c2 + R110 + a merge of the contract's hand-in 1b83ee76 (20c8e6c2 and work/INTEGRATION.md alone: MEASURED by `git diff --stat 20c8e6c2 1b83ee76`, one file, no code). The base is the lead's yes of 12:45 PM and 12:49 PM MT. Each rev is two commits, the tests first and red, then the mend, in my folders alone.
+
+**B TRAY 1 (R96): the hold at a top wall reads the tray's foot.** 3b7886f9 (tests/sim/rider/camera-tray.test.ts, MEASURED 19 red of 47 before the mend), 61903acd (src/sim/rider/index.ts; tests/sim/rider/camera-knight-clear.test.ts).
+- The camera's hold at a top wall (`heldAtEdge`'s `strip`, in the tick and at a run's start) reads the contract's `hudFoot(state)` times the zoom: the tray's foot where the window has a tray lower than its strip, else the strip's. Nothing else reads it: the ring's fit, its zoom, its stand, the keeping of l.176 and 019's hold read base.hudTop as before, so the hold is only ever looser and no ring that fits is cut.
+- Tests, clause by clause, in the plan's four windows on both walled maps, with a tray one overscan under the strip (no window's own: the screens send each window's and none stands in src/ on this base): (a) the wall's inner face stands the overscan under the tray's foot, never farther on any tick, at a run's start too, and the window stands higher than without a tray by the hang and no other way; (b) at the bottom wall and side to side the view is the view with no tray, tick by tick; (c) in a fight the foot is read at the fight's zoom and moves by no jump; (d) the ring's fit is the same with a tray and with none, and a ring that fits is whole in the strip's clear rectangle; (e) on no tick of a ride at a top wall is any part of the painted knight above the tray's foot (his reach from the painter and the pack).
+- camera-knight-clear's count (1) reads the lower of the two feet through hudFoot (its four windows have no tray: no number of it moves); count (2) reads the strip's.
+- PICK, 1 new (src/sim/rider/index.ts, heldAtEdge): the ruling names the hold at a top wall; the rectangle that stands on the map's middle line where it is larger than the map and the overscan on both sides is the one under the same foot. To undo: hand the strip's foot to the middle line alone.
+
+**THE STILL** (the ruling's condition: what the window shows above the top wall's face when it stands 71.5 px higher). LOOKED AT by me, two stills made by `npm run view` (the game's own page, the build of 4f70acc4, drawn in software), wide 1920 by 1080, LA1.3 (Walled Courtyard), seed 0, the knight ridden straight up into the top wall, step 600; the replays made by a throwaway script (not committed) whose start view carries hudTop as the riders give it (2.59375 L) and, in the second, hudTray = hudTop + 71.5 px (0.89375 L; the screens' measure, STATED). Not committed (4.8 MB each, over the 3 MB of a proof); sha256 13ad8eee0f03 (no tray), 18f809bbc4f1 (tray); they lie in my clone's out/work/ for whoever asks.
+- MEASURED from the states: the view's centre stands at y -15.34375 with no tray and -16.2375 with it: 0.89375 L = 71.5 px higher, x the same. The wall's inner face stands 399 px under the window's top (the tray's foot 279 px + the overscan 120 px); with no tray 327.5 px.
+- SEEN with the tray: above the wall's face the window shows the wall's own picture (the parapet, about 95 px tall), and above it, to the window's top edge, the painted ground outside the wall: the same grass darkened, flagstones, three ruined pillars and a heap of rubble. NO EMPTY VOID anywhere, across the whole width. The tray (two rows of six slots, top left) ends just above the parapet's crown: the wall's picture is no longer under the tray. The knight at the wall stands whole under the tray's foot (his plume's top about 40 px under it).
+- SEEN with no tray: the same picture 71.5 px lower in the window; the tray's lower row lies over the parapet, and the knight's helmet and plume are level with that row (he rides in the window's middle there; at the wall's left end he would be under the slots, which is BUILD-53 point 3's fault).
+- Also seen in both, not mine: a pale lozenge with black and white bars at the wall where he stands, which reads as a stand-in picture of the wall's gate.
+
+**B FACE 1 (R102): his facing is the told side.** 296b44b5 (tests/sim/rider/face-told.test.ts, MEASURED 8 red of 10), 7cb3262a (src/sim/rider/index.ts, step 5).
+- Where `state.rider.faceTold` stands, rider.facing is that side at the end of step 5, riding or standing; riderTurned is sent once on the flip; nothing else of him changes (his place, speed, heading, rear hoof point and the view are the ride's, held tick by tick against the same ride with none told). With none told: as before.
+- PICK, 1 new (src/sim/rider/index.ts, step 5; GAME-PLAN-systems.md l.93): with the told side taken away he follows the riding direction again at once where he rides sideways past facing_flip_deadzone, and keeps the side he has where he does not (l.92's rule of a rider who stands). To undo: turn him to his heading's side on the tick the key goes.
+- While a carry stands step 5 is the carry's and his facing stands as at the ask (the carry's own ruling); the told side is his at the first whole step after it (tested).
+- WHAT A PLAYER SEES WHEN THE TOLD SIDE AND THE RIDING DIRECTION PART (the lead's ask of 12:45 PM; STATED, read in src/world/rider/index.ts l.466 to l.479, not run in a page): the knight's one picture, the side gallop, is mirrored to the TOLD side with the painter's own turn, so he rides left drawn facing right: horse and knight move backwards across the ground, the legs galloping forward. The Fire trail's rear hoof point stays behind his HEADING (addendum 013), so the trail leaves from under the horse's head. The forward weapons strike the told side. For the lead and the knight's painter to rule.
+
+**B WAIT 1 (R110): in F3's wait his health does not mend by time.** c7910095 (tests/sim/rider/regen-held.test.ts, MEASURED 3 red of 7), 4f70acc4 (src/sim/rider/index.ts, `regen`).
+- `rider.regen` returns before the mending on a tick the contract's `isRegenHeld(state)` is true. His maximum health is followed as ever; `rider.heal` is paid as before; in the wait regen writes nothing else and tells nothing. A fight with no key and no fight mend as before, tick by tick equal. No PICK.
+- Read by me on this base: src/sim/rider/index.ts `regen` (the lines the weapons' builder named, l.1861 to l.1867 on 0592589f): perTick = derived.regenPerS times the step; the weapons own the rate alone.
+- BUILD-57 2 (c), my half (STATED): nothing else of his in the rider's module grows by time alone; the field's food and prop schedules ride the wave clock and stand while it is held (src/sim/field/index.ts l.466 to l.467).
+
+MEASURED:
+- Quick list on 4f70acc4, 12:52 PM: `npx tsc --noEmit -p .` 0; `npx vitest run tests/sim/rider tests/sim/field tests/sim/contract tests/sim/loop`: 106 of 106 files, 1,634 passed, 4 expected fail, 1 todo, 0 failed.
+- THE WHOLE RUN on 4f70acc41b40d635ea77efb30bb33f0bb9f017f4 in the clone dk-run, niced, ALONE (nothing beside it on the machine: no read, no grep, no probe), `npm test` 12:53:43 PM to 1:26:54 PM MT, 1,982 s of vitest: plan-values held, tsc 0; 996 files: 995 passed, 1 failed; 14,881 tests: 14,799 passed, 5 failed, 6 expected fail, 58 skipped, 13 todo. THE ONE RED FILE: tests/bots/bar-view.test.ts (5 of 17), the riders' known one (the lead's mail of 12:31 PM); not mine, not touched. tests/world/kit/ui_kit.icon.test.ts did not red. `npm run build` after it, alone: EXIT 0.
+- The handed sha is 4f70acc4 + the merge of the contract's work/INTEGRATION.md + this report: no code over the measured sha.
+- src/data/MANIFEST.json: not moved by me.
+
+STATED: no stored ride moves by these three: none carries a tray, a told side or a lord's wait (hudFoot is hudTop, faceTold and regenHeld are absent, and each path is then the old one).
+
+A CORRECTION to the entry below: it says work/manager/BUILD-57.md was not read; I read it whole at 12:37 PM, right after that entry was pushed (by git show of origin/main 204ce03a, not merged), and said so in the hand-in mail of B SLOW 1.
+
+NOT DONE: the showcase windows' own trays in camera-knight-clear (they wait for the screens' rev that sends hudTray; until then camera-tray.test.ts rides a tray of the plan's lengths); the still was made in the wide window alone (the iPad's 80 px and the sideways phone's 73.5 px not looked at); BUILD-42 (a)'s it.todo; origin/main's BUILD-53 to 57 are not merged (my base stays the trial's head by the lead's word).
+
+## Dec 4, 2026, 12:37 PM MT: B SLOW 1 on the trial's head (origin/trial/t39 0592589f): slowShare throws on a slow patch with no true share; the whole run alone; BUILD-57's one line
+
+Branch `agent/rider-field-slow` = agent/rider-field-flip fc3a8b63, fast-forwarded to origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e (the lead's mail of 11:58 AM orders this one trial's head as the base), plus two commits of mine and this report.
+
+WHAT IT HOLDS (the lead's order of 10:00 AM, point 1; my folders alone):
+- 13009ba5, red first: tests/sim/rider/words.test.ts. A live slow patch whose share is absent, 0 or less, above 1 or no number throws and names the hazard's card (its attack where it has no card), over him or far from him, and through `rider.move` too; the ends of the range (the least number above 0, and 1) do not throw; a tell, a spent patch and a hazard that is no slow are not read. MEASURED before the mend: 3 red. The old clause "a patch with no share, or one outside (0, 1], slows nothing" is replaced by the throw (it was my own test of my own pick; "share 1 slows nothing" stays).
+- One test more, as ordered: every share the rules lay today lies in (0, 1]. It reads the makers' source (src/sim but the rider and the contract, comment lines left out), finds each `effect: 'slow'`, takes the setting's name the share is read from, and reads the number from the data: no copy of a number. BriarSpeedShare must be among the names. The makers today (STATED, read): src/sim/enemies/landrule.ts l.285 and src/sim/enemies/elites/play.ts l.1351 (the share of elites/cards.ts l.578).
+- b79c2e91, the mend: src/sim/rider/words.ts `slowShare` throws as above; the PICK comment at l.46 is gone (one pick fewer, none new). No row for addHazard: one home, as ruled.
+
+MEASURED:
+- The quick list on the mend before the commit, 12:02 PM: `npx tsc --noEmit -p .` 0; `npx vitest run tests/sim/rider tests/sim/field` and the five neighbours that lay a slow hazard (tests/sim/boss/clear-marks, tests/sim/contract/hazard-effect, tests/sim/enemies/briar-snags, tests/sim/enemies/elites/patches, tests/scenes/level/neutral-hazard): 63 of 63 files, 1,202 passed, 4 expected fail, 1 todo, 0 failed.
+- THE WHOLE RUN on b79c2e91 in the clone dk-run, niced, ALONE (nothing beside it on the machine but two readings of the clock; no read, no grep, no probe): `npm test` 12:02:52 PM to 12:36:15 PM MT, 1,993 s of vitest. plan-values held, tsc 0, vitest: 985 files, 984 passed, 1 failed; 14,768 tests: 14,687 passed, 5 failed, 6 expected fail, 57 skipped, 13 todo. THE ONE RED FILE is tests/bots/bar-view.test.ts (5 of 17): the red the lead named at 12:31 PM, the riders' own, mended in eeb09f67 which I am told not to merge. Not mine, not touched. tests/world/kit/ui_kit.icon.test.ts did not red.
+- `npm run build` after it, alone: EXIT 0 (dist/ 3,649 files, 107.54 MiB; 3 replays).
+- src/data/MANIFEST.json: not moved by me (the trial's head moves it, DV38).
+
+STATED: the nine stored rides are not moved by this rev: no ride lays a slow patch with no true share (the test above reads every maker), so the throw is never met, and where the share is true the code path is as before.
+
+BUILD-57, F3'S WAIT (the lead's 12:17 PM, my line at 12:23 PM, the lead's YES at 12:24 PM): the knight's health by time is mine. Read myself after the run, on 0592589f: src/sim/rider/index.ts l.1861 to l.1867, `regen`, step 11: `perTick = state.build.derived.regenPerS * stepSeconds()`, added up to maxHp while he lives and is hurt. The weapons own the rate alone (src/sim/weapons/stats.ts l.62; src/sim/contract/state.ts l.131 gives the bare knight's). The switch will be read in rider.regen, red first, a rev of mine, once row R110 of kit/REQUESTS.md has its key (the contract names it, the lords write it and take it away, absent = none). rider.heal is not time and stays. NOT BUILT: the word does not exist yet.
+
+NOT DONE: R96 (the tray's foot at a top wall, `hudFoot(state)`), R102 (facing = faceTold), BUILD-42 (a)'s it.todo, R110's switch in regen. work/manager/BUILD-57.md is not read: it did not stand on the trial's head when I branched.
+
 ## Dec 4, 2026, 10:32 AM MT: the gates landed (main c4e49921): merged into agent/rider-field-flip, tsc and the quick list alone; the final sha for the larger trial
 
 The lead's landing mail of 10:30 AM: main = c4e49921194f085fe13acf34129f40f56903ac34. Merged into agent/rider-field-flip with no conflict (merge commit 48dd0e1f, with the trailer); the merge moves no file of src/sim/rider, src/sim/field, tests/sim/rider or tests/sim/field, and not src/data/MANIFEST.json (the gates' rev of the field was in this branch already).

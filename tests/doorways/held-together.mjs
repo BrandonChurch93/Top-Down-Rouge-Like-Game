@@ -13,6 +13,15 @@ export function ownSizes(rows, mine) {
 }
 
 /**
+ * Whether a group of the ledger is a land's: one named by a land's code (src/data/levels.json, read by the
+ * ledger's `landCodes`). The groups of the words `over` and `asked` are neither the base nor the menus and are
+ * no land's: their pictures can stand with the menus.
+ */
+export function ofLands(codes) {
+  return (group) => codes.includes(group);
+}
+
+/**
  * The frames that hold pictures of the menus' own sizes and of a land's own sizes at once. A frame without a
  * count of either is a throw: a frame that was not counted is not a frame that held none.
  */

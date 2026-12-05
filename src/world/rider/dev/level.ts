@@ -19,7 +19,7 @@ import { levelId } from '../../../sim/contract/data';
 import { stepHz } from '../../../sim/contract/ticks';
 import { FLAG, install, lookFor, packOf } from '../../index';
 import type { WorldDoor } from '../../index';
-import { CAPE, FLASH_LINE, installRider, riderPlan } from '../index';
+import { CAPE, FLASH_LINE, FROST, installRider, riderPlan } from '../index';
 import type { Look, Proof } from '../index';
 import { settingNumber } from '../../../data/index';
 
@@ -69,7 +69,7 @@ scene.setReduceMotion(reduceScene);
  * the game's world stands still in the death moment.
  * ?flashing=reduced|off: the setting, on a tree whose scene raises `flash` under every value (Proof).
  */
-const moment = { rise: null as number | null, fall: null as number | null, at: null as { x: number; y: number } | null, follow: null as number | null };
+const moment = { rise: null as number | null, fall: null as number | null, at: null as { x: number; y: number } | null, follow: null as number | null, gallop: false };
 const flashingAsked = new URLSearchParams(window.location.search).get('flashing');
 // Where the scene of the tree takes the word itself (src/contracts/level-scene.ts, setFlashing), it is told, as
 // the app tells it, and the knight's flags are the scene's own; where it does not, the painter is shown the
@@ -78,8 +78,16 @@ const flashingWord = flashingAsked === 'reduced' || flashingAsked === 'off' ? fl
 const tell = (scene as { setFlashing?: (word: string | null) => void }).setFlashing;
 const flashingBy = flashingWord === null ? 'none asked' : typeof tell === 'function' ? "the scene's setFlashing" : "the page's hand";
 if (flashingWord !== null && typeof tell === 'function') tell.call(scene, flashingWord);
+// `?frost=<rank>`: THE FROST BY THE PAGE'S HAND (the scene tells the mount's mutation in no field of the rider's item
+// yet; asked for kit/REQUESTS.md): his item is made to say the frost rank in its `look`, as index.ts `frostRank` reads it.
+const frostAsked = Number(new URLSearchParams(window.location.search).get('frost'));
+const frostWord = Number.isInteger(frostAsked) && frostAsked > 0 ? `${FROST}${frostAsked}` : '';
+// `?flash=stored`: THE WHITE SHAPES AS THEIR STORED FRAMES though the scene's sink can make them at the draw (index.ts,
+// Proof `stored`): the two ways side by side on this page (the lead's order of Dec 4, 2026, 6:56 PM MT).
+const flashStored = new URLSearchParams(window.location.search).get('flash') === 'stored';
 const proof: Proof = {
   ...(flashingWord !== null && typeof tell !== 'function' ? { flashing: flashingWord } : {}),
+  ...(flashStored ? { stored: true } : {}),
   alter: (given, now) => {
     // `place`: his picture alone is laid at another place of the field (the rules' rider stays where he is)
     let item = moment.at === null ? given : { ...given, x: moment.at.x, y: moment.at.y };
@@ -91,6 +99,10 @@ const proof: Proof = {
       // never none: at no speed the painter lays the standing horse, and the offer is of the loose parts alone
       item = { ...item, speed: item.speed * Math.max(1 - left * left, 1 / 1024) };
     }
+    if (frostWord !== '') item = { ...item, look: frostWord };
+    // `gallop`: A SHEET'S POSE BY THE PAGE'S HAND: his item made to say the whole riding speed, so the painter lays the
+    // gallop of this tick where the rules have him stand. The rules are not touched.
+    if (moment.gallop) item = { ...item, speed: riderPlan().rideSpeed };
     if (moment.fall !== null) return { ...item, state: 'down', stateSince: now, flags: item.flags | FLAG.down };
     const until = moment.rise === null ? 0 : moment.rise + settingNumber('revive_safety_s') * stepHz();
     return moment.rise !== null && now >= moment.rise && now < until ? { ...item, state: 'risen', stateSince: moment.rise, until } : item;
@@ -340,6 +352,10 @@ const riderLevel = {
     const r = need().state.rider.pos;
     moment.at = dx === null ? null : { x: r.x + dx, y: r.y + dy };
     return moment.at;
+  },
+  /** A sheet's pose by the page's hand: his item says the whole riding speed (the gallop of this tick), or again what the rules say. */
+  gallop(on: boolean): void {
+    moment.gallop = on;
   },
   /** The offer's sheet of a turn whose cape and tail follow for `ticks` ticks (null: none); see `moment.follow` above. */
   follow(ticks: number | null): void {

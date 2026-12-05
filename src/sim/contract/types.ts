@@ -67,6 +67,17 @@ export interface ViewSize {
    * A window with no such part leaves the key off (the start is hashed as it is handed, state.meta.start).
    */
   hudOver?: HudRect[];
+  /**
+   * R96 (kit/REQUESTS.md; the lead's order of Dec 4, 2026, 8:58 AM MT; the name is the screens' pick): the
+   * foot of the HUD's tray (the rows of slots that hang under the top strip), in L at 1.00x, measured from
+   * the window's top as `hudTop` is. It is given only where the tray hangs lower than the strip's foot, so
+   * only where it is greater than `hudTop`; a window with no tray, or one whose tray ends at or above the
+   * strip's foot, leaves the key off (absent is the one way to say none: never 0), and the start is hashed as
+   * it is handed (state.meta.start). A reader asks hudFoot of state.ts. It is a second saying of what
+   * `hudOver` holds for the parts of the tray (the lowest foot of them, the screens' measure of Dec 4, 9:52
+   * AM MT): the screens reckon both from one layout, and a reader of the foot reads this one alone.
+   */
+  hudTray?: number;
 }
 
 /**
@@ -344,6 +355,18 @@ export interface Rider {
   vel: Vec;
   /** 1 facing right, -1 facing left. A run starts facing right. */
   facing: 1 | -1;
+  /**
+   * R101 (kit/REQUESTS.md; game-plan/GAME-PLAN-systems.md l.93, D4: "on a computer or controller, the mouse
+   * or right stick sets the facing for forward weapons only ... When the right stick is let go, facing
+   * follows the riding direction again"; GAME-PLAN-settings.md l.49 `mouse_control_mode` = `face`, l.51
+   * `right_stick_facing`): the facing side the player's last input `face` told, 1 right and -1 left as
+   * `facing`; the key is absent where none is told (a run that never tells holds none, and is hashed as
+   * before the word). Written by the loop alone, at once, under a closed gate too (setFaceTold of state.ts).
+   * R102, the rider's: its step 5 sets `facing` to this side where it stands, and to the riding direction
+   * as before where it is absent. `facing` stays the one facing every reader reads: no reader but the
+   * rider's step reads this key.
+   */
+  faceTold?: 1 | -1;
   /** The steering of the last `steer` input, on the grid of STEER_GRID. */
   steer: Vec;
   hp: number;
@@ -697,8 +720,13 @@ export interface PushAsk {
  * Revision 1: the keys of Enemy.status that more than one module reads. All else in the bag is the weapons'.
  * A slow stays in Enemy.slowMult and a freeze or a stun in Enemy.stunUntil, as before.
  * Contract 3, words (E12; ENEMIES-behaviours.md l.462): while a body is untargetable the timers of a status
- * that stands on it run on, a tick of it deals nothing (enemies.damage turns it away), and a push or a root
- * asked of it is dropped.
+ * that stands on it run on, and a push or a root asked of it is dropped.
+ * OVERTURNED for the tick (the manager's BUILD-55, point 5, work/manager/BUILD-55.md l.39; BUILD-57, point
+ * 3, BUILD-57.md l.20): E12 said "a tick of it deals nothing (enemies.damage turns it away)". A tick of a
+ * Bleed or a Burn pays as it comes due on a body wherever the plan does not call that body invulnerable,
+ * unhittable or gone; what misses a body that is not to be hit is a blow. Where the tick is lost (BUILD-57
+ * 3 (b)) the status's time runs on, as E12 had it. enemies.damage (modules.ts) says who answers for which
+ * body.
  */
 export interface SharedStatus {
   /**
@@ -1161,8 +1189,11 @@ export interface FieldGate {
  * the field on a walled map (ENEMIES-behaviours.md l.25, "Walled Courtyard and Bridge have solid boundary
  * walls"), and it stops more than a prop does: SOLID_STOPS of solids.ts. What the field owes of a wall:
  *  - one or more for each edge of state.field.bounds that is not null, in state.field.solids and by
- *    solidsOf, field.solidsNear, freePlace and freePlaceAlong as any solid; none for an open way (the Bridge
- *    along its length) and none on an Open Field, whose states hash as before;
+ *    solidsOf and field.solidsNear as any solid; none for an open way (the Bridge along its length) and
+ *    none on an Open Field, whose states hash as before. The two placers do NOT read it as any solid (the
+ *    words of modules.ts, FieldModule, and the lead's order of Dec 4, 2026, 9:45 PM MT): freePlace does
+ *    not read a map's wall for its pad, and freePlaceAlong reads "NO wall, a map's or a ring's: its caller
+ *    holds the place to those", a map's gate with its walls;
  *  - its shape is a capsule whose flat inner face lies exactly ON the bound's line, never inside it (the
  *    boss's ring search holds on that alone), with its spine to the edge's ends or past them, so that the
  *    edge is covered whole (the flat face runs as far as the spine; a round end lies behind the line); the
@@ -1387,6 +1418,22 @@ export interface BossFight {
    */
   clearAt?: Tick;
   /**
+   * R110 (kit/REQUESTS.md; the lead's orders of Dec 4, 2026, 12:24 and 12:30 PM MT on the manager's BUILD-57,
+   * point 2 (b), work/manager/BUILD-57.md l.16, ruled in Brandon's place: "IN F3'S WAIT THE KNIGHT'S HEALTH
+   * DOES NOT MEND BY TIME, from the end of F3's strike until the tick he stands inside. Nothing else of his changes"; game-plan/ENEMIES-lords.md l.411,
+   * the Winter Sovereign's F3, "No following tell until the rider stands inside"): while the key stands,
+   * the knight's health does not mend by time. A PRESENCE and no more: no id and no count (one lord stands
+   * in a fight, and F3's wait is one at a time). Absent = none; it is never said `false`.
+   * WRITTEN by the lords alone: at the end of F3's strike while the knight is outside the new rim; taken
+   * away on the tick he stands inside, at a Rise again, and at every end of the fight (a fight that ends
+   * takes the key with it: state.boss is null).
+   * READ by the rider in rider.regen (step 11) through isRegenHeld(state) of state.ts: what mends by time
+   * alone (stats.regenPerS) mends nothing on a tick the key stands. Nothing else of the knight changes: a
+   * heal that is no time's (a pickup's, a card's) is paid as before, and no clock of his is held by it.
+   * A ride with no lord holds no key, so no hash of such a ride moves.
+   */
+  regenHeld?: true;
+  /**
    * B7 (ENEMIES-bosses.md l.233, "The six boss roles"): the fight's role, an open word its owner gives
    * ('giant', 'breaker', a lord fills 'lord'), so that a reader tells a lord's entrance from a land's ring
    * wall with no lookup by a shown name. The events bossWarning and ringLocked carry it. Absent = not told.
@@ -1577,8 +1624,10 @@ export interface State {
    * are never stale. A reader that wants the window and not the zoom (a weapon's radial cap) reads `base`.
    * R82: `base.hudOver` is the HUD's parts over the field at 1.00x (HudRect), the key absent where there is
    * none; a reader asks hudOverGround of state.ts.
+   * R96: `base.hudTray` is the foot of the HUD's tray at 1.00x (ViewSize.hudTray), the key absent where no
+   * tray hangs lower than the strip's foot; a reader asks hudFoot of state.ts.
    */
-  view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number; hudOver?: HudRect[] } };
+  view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number; hudOver?: HudRect[]; hudTray?: number } };
   /**
    * The player's options as the player gave them: from RunStart.options, then from each input `options`.
    * It holds a key only for what was given; no module reads it bare: `optionOn(state, data, name)` of

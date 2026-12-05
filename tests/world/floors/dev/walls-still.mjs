@@ -11,6 +11,15 @@
 //   --side           a side wall's middle, where its gate stands (BALANCE-feel.md l.307): the rider's goal `--in`'s
 //                    x inside the left wall (with --corner right: the right wall) at half the ground's height;
 //                    with --own-view alone; the files ...-side-... and ...-right-side-...
+//   --bridge         the first land's first Bridge in the Courtyard's place (the plan's table of the map shapes):
+//                    the rider goes `--along` L along the way (default 0) and to `--in`'s y inside the upper wall
+//                    (with --lower: the lower wall); with --own-view alone; the files ...-bridge-...
+//   --deck           with --bridge: the page hands the ground's item the legal ground (the state's own bounds), as
+//                    the scene will under the floors' ask, so the game's painter lays the Bridge's deck (look.ts,
+//                    DECK); the files ...-deck-...; without it the same ride shows the field's floor
+//   --wait <s>       after the ride the knight stands for so many seconds of the rules' clock (what falls lies where it fell)
+//   --things         one more still, `...-with-things`: stand-in gems (--tiers, in rows --rows L from the view's middle) and
+//                    pickups (--kinds) laid into a copy of the state the scene is shown, drawn by the game's painters
 //   --no-walls       the stand-ins and the door alone (before a working picture exists)
 //   --corner right   the upper right corner (else the upper left); its stills are named ...-right-...
 //   --gate           the upper wall's middle, where the Courtyard's gate stands (game-plan/BALANCE-feel.md
@@ -27,7 +36,7 @@
 // through the door (the floor and the pillars painted, the walls the scene's stand-in); with the working walls.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
@@ -53,7 +62,34 @@ const lower = Boolean(a.lower);
 if (lower && !a['own-view']) { console.error('walls still: --lower is ridden with --own-view (the page lays its camera at an upper corner alone)'); process.exit(1); }
 const side = Boolean(a.side);
 if (side && (!a['own-view'] || gate || lower)) { console.error('walls still: --side is ridden with --own-view, without --gate and --lower'); process.exit(1); }
-const where = (lower ? 'lower-' : '') + (gate ? 'gate-' : right ? 'right-' : '') + (side ? 'side-' : '');
+const bridge = Boolean(a.bridge);
+const along = typeof a.along === 'string' ? Number(a.along) : 0;
+if (bridge && (!a['own-view'] || gate || side || right)) { console.error('walls still: --bridge is ridden with --own-view, without --gate, --side and --corner'); process.exit(1); }
+const deck = Boolean(a.deck);
+const wait = typeof a.wait === 'string' ? Number(a.wait) : 0;
+const thingsAsked = Boolean(a.things);
+// THE SIXTEENTH SHEET'S THREE (stand-ins of the dev page and of this script; nothing of the game is changed):
+//   --feet           the walls' feet under everything listed after the ground (R116 on a tree that holds R99 alone);
+//   --earth <share>  the deck's worn earth under its paving multiplied by this grey (a share of white, 0 to 1);
+//   --quiet          the deck's paving from assets-src/floor-la1/quiet.py (the joints and the faces quieter);
+//   --packed         the packs under out/ are those an earlier run of this script made on this tree: none is made
+//                    anew (so that two runs may stand side by side; a first run without it comes before).
+const packed = Boolean(a.packed);
+//   --field          the ground's item is handed to the game's painter WITHOUT its bounds: the field's floor on a
+//                    Bridge, as it was laid before R106 (since R106 the scene hands the bounds itself: the deck shows).
+const fieldAsked = Boolean(a.field);
+if (fieldAsked && Boolean(a.deck)) { console.error('walls still: --field is ridden without --deck'); process.exit(1); }
+const feet = Boolean(a.feet);
+const earth = typeof a.earth === 'string' ? Number(a.earth) : null;
+const quiet = Boolean(a.quiet);
+if ((earth !== null || quiet) && !Boolean(a.deck)) { console.error('walls still: --earth and --quiet are ridden with --deck'); process.exit(1); }
+if (earth !== null && !(earth >= 0 && earth <= 1)) { console.error('walls still: --earth is a share of white, 0 to 1'); process.exit(1); }
+const QUIET_SRC = 'out/work/floors/quiet-src';
+const QUIET_PIECES = 'out/work/floors/quiet-pieces';
+const QUIET_OUT = 'out/work/floors/assets-quiet';
+const FLOOR_PART = 'floor-la1';
+if (deck && !bridge) { console.error('walls still: --deck is ridden with --bridge'); process.exit(1); }
+const where = (bridge ? 'bridge-' : '') + (deck ? 'deck-' : '') + (lower ? 'lower-' : '') + (gate ? 'gate-' : right ? 'right-' : '') + (side ? 'side-' : '');
 /** Where between the tick before and this tick a picture is drawn: at this tick, whole. A share, no number of the game. */
 const ALPHA = 1;
 const withWalls = !a['no-walls'] && existsSync(at(`${WALLS_PART}/part.dev.json`));
@@ -65,7 +101,23 @@ function pack(extra) {
   process.stdout.write(r.stdout.split('\n').slice(-2).join('\n'));
   if (r.status !== 0) { process.stderr.write(r.stdout + r.stderr); process.exit(1); }
 }
-pack(['--out', PACK_OUT]);
+if (!packed) pack(['--out', PACK_OUT]);
+if (quiet && !packed) {
+  // The quiet paving: assets-src/ as it is but for the six pieces quiet.py writes, laid under out/ by links and packed
+  // by the game's own packer into a folder of out/. The same frames under the same names: the game is not changed.
+  const made = spawnSync('python3', [at(`assets-src/${FLOOR_PART}/quiet.py`), at(QUIET_PIECES)], { cwd: ROOT, encoding: 'utf8' });
+  process.stdout.write(made.stdout);
+  if (made.status !== 0) { process.stderr.write(made.stderr); process.exit(1); }
+  rmSync(at(QUIET_SRC), { recursive: true, force: true });
+  mkdirSync(at(`${QUIET_SRC}/${FLOOR_PART}`), { recursive: true });
+  for (const n of readdirSync(at('assets-src'))) if (n !== FLOOR_PART) symlinkSync(at(`assets-src/${n}`), at(`${QUIET_SRC}/${n}`));
+  const mended = new Set(readdirSync(at(QUIET_PIECES)).filter((n) => n.endsWith('.png')));
+  for (const n of readdirSync(at(`assets-src/${FLOOR_PART}`))) symlinkSync(mended.has(n) ? at(`${QUIET_PIECES}/${n}`) : at(`assets-src/${FLOOR_PART}/${n}`), at(`${QUIET_SRC}/${FLOOR_PART}/${n}`));
+  pack(['--src', QUIET_SRC, '--out', QUIET_OUT]);
+}
+const SHOWN_PACK = quiet ? QUIET_OUT : PACK_OUT;
+/** By window: the patches of worn earth the page darkened at the first picture (--earth), read from the page after it was drawn. */
+const earthPatches = {};
 let wallsPack = null;
 if (withWalls) {
   // The working manifest is a part.json in everything but its name: copied under out/ with the files it names.
@@ -108,20 +160,61 @@ try {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.wallsDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the walls page did not start: ${errors.join(' | ') || 'no error was given'}`); });
-    const started = await page.evaluate(([s]) => window.wallsDev.startRun('computer', s), [seed]);
-    const got = await page.evaluate(([x, y, n, sec, r, lo]) => window.wallsDev.rideToCorner(x, y, n, sec, r, lo), [gate ? (started.bounds.x1 - started.bounds.x0) / 2 : inside[0], side ? (started.bounds.y1 - started.bounds.y0) / 2 : inside[1], near, seconds, right && !gate, lower]);
+    const started = await page.evaluate(([s, br]) => window.wallsDev.startRun('computer', s, br), [seed, bridge]);
+    const got = bridge ? await page.evaluate(([x, y, n, sec, lo]) => window.wallsDev.rideAlong(x, y, n, sec, lo), [along, inside[1], near, seconds, lower]) : await page.evaluate(([x, y, n, sec, r, lo]) => window.wallsDev.rideToCorner(x, y, n, sec, r, lo), [gate ? (started.bounds.x1 - started.bounds.x0) / 2 : inside[0], side ? (started.bounds.y1 - started.bounds.y0) / 2 : inside[1], near, seconds, right && !gate, lower]);
     if (got.end !== 'reached') { failed = true; console.error(`walls still: ${name}: the rider did not reach his place (${got.end})`); }
+    const stood = wait > 0 ? await page.evaluate(([w]) => window.wallsDev.stand(w), [wait]) : null;
+    if (stood !== null) { got.tick = stood.tick; got.clockS = stood.clockS; got.enemies = stood.enemies; }
     const held = a['own-view'] ? null : await page.evaluate(([r, g]) => window.wallsDev.hold(true, r, g), [right && !gate, gate]);
+    const view = await page.evaluate(() => window.wallsDev.viewNow());
     const shots = [];
     shots.push(['stand-ins', await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
     errors.length = 0;
-    const door = await page.evaluate(([b]) => window.wallsDev.world(b), [`/${PACK_OUT}/`]);
+    const door = await page.evaluate(([b]) => window.wallsDev.world(b), [`/${SHOWN_PACK}/`]);
     if (!door.ready || !door.stood || !door.ground || door.wall !== inGame || door.faults.length) { failed = true; console.error(`walls still: ${name}: the door: ${JSON.stringify(door)}`); }
+    if (deck) {
+      const laid = await page.evaluate(() => window.wallsDev.deck());
+      if (!laid.ground) { failed = true; console.error(`walls still: ${name}: no painter of the ground stands for the deck`); }
+    }
+    if (fieldAsked) {
+      const laid = await page.evaluate(() => window.wallsDev.deck(false));
+      if (!laid.ground) { failed = true; console.error(`walls still: ${name}: no painter of the ground stands for the field's floor`); }
+    }
+    if (feet) await page.evaluate(() => window.wallsDev.wallOrder('under'));
+    if (earth !== null) {
+      const grey = Math.round(earth * 255);
+      await page.evaluate(([c]) => window.wallsDev.deckEarth(c), [(grey << 16) | (grey << 8) | grey]);
+    }
     shots.push([inGame ? 'in the game' : 'through the door', await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
+    if (earth !== null) {
+      earthPatches[name] = await page.evaluate(() => window.wallsDev.earthNow());
+      if (!(earthPatches[name] > 0)) { failed = true; console.error(`walls still: ${name}: --earth darkened no patch of the deck's worn earth`); }
+    }
     if (inGame) {
       // R80: every wall the game's painter was handed carried the legal ground, or the scene's fill is not on this tree.
       const last = shots[shots.length - 1][1].counts;
-      if (!(last.walls > 0) || last.carried !== last.walls) { failed = true; console.error(`walls still: ${name}: of ${last.walls} walls handed to the game's painter ${last.carried} carried the legal ground (R80)`); }
+      // A view that reaches no line of the ground is owed no wall: that is said, and is no fault.
+      const b = started.bounds;
+      const reach = (lo, hi, c, half) => (typeof lo === 'number' && c - half < lo) || (typeof hi === 'number' && c + half > hi);
+      const owed = reach(b.x0, b.x1, view.x, view.w / 2) || reach(b.y0, b.y1, view.y, view.h / 2);
+      if (!owed && !(last.walls > 0)) console.log(`walls still: ${name}: this view reaches no line of the ground, so no wall is handed to the game's painter (no fault)`);
+      else if (!(last.walls > 0) || last.carried !== last.walls) { failed = true; console.error(`walls still: ${name}: of ${last.walls} walls handed to the game's painter ${last.carried} carried the legal ground (R80)`); }
+    }
+    // --things: stand-in gems (every tier named, in rows) and pickups laid into a COPY of the state the scene is
+    // shown, at places told from the view; the still with them beside the still without is how a sheet reads them back.
+    let things = null;
+    if (thingsAsked) {
+      const now = await page.evaluate(() => window.wallsDev.thingsNow());
+      const tiers = String(a.tiers ?? '0,1,2').split(',').map(Number);
+      const kinds = String(a.kinds ?? 'food,horn,keg,phial').split(',');
+      const rows = String(a.rows ?? '-3.6,-2.2,2.4,3.8').split(',').map(Number);
+      const step = Math.min(1.5, (view.w - 2) / (tiers.length * 2));
+      const gems = rows.flatMap((dy, r) => tiers.flatMap((tier, i) => [-1, 1].map((side) => ({ x: view.x + side * (1.2 + (i + (r % 2) * 0.5) * step), y: view.y + dy, tier }))));
+      const pickups = kinds.map((kind, i) => ({ x: view.x + (i - (kinds.length - 1) / 2) * 2 * step, y: view.y + (rows[rows.length - 1] ?? 0) + 1.4, kind }));
+      const count = await page.evaluate(([l]) => window.wallsDev.things(l), [{ gems, pickups }]);
+      shots.push(['with things', await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
+      await page.evaluate(() => window.wallsDev.things(false));
+      things = { laid: { gems, pickups, count }, rules: now };
     }
     let walls = null;
     if (withWalls) {
@@ -132,11 +225,13 @@ try {
       const last = shots[shots.length - 1][1].counts;
       if (!(last.walls > 0) || last.carried !== last.walls) { failed = true; console.error(`walls still: ${name}: of ${last.walls} walls handed to the painter ${last.carried} carried the legal ground (R80: the scene's fill is not on this tree?)`); }
     }
+    const gates = await page.evaluate(() => window.wallsDev.gatesListed());
+    console.log(`walls still: ${name}: gates of the rules in the scene's list at this picture: ${gates.length}${gates.map((g) => ` (${g.x.toFixed(2)}, ${g.y.toFixed(2)})`).join('')}`);
     for (const [kind, shot] of shots) {
       const bytes = pngBytes(shot.url);
       const file = `${OUT}/walls-${name}-${where}${kind.replace(/ /g, '-')}.png`;
       writeFileSync(at(file), bytes);
-      facts.push({ file, window: name, width, height, seed, level: started.level, bounds: started.bounds, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, held, alpha: ALPHA, corner: side ? `the ${right ? 'right' : 'left'} wall's middle` : gate ? `the ${lower ? 'lower' : 'upper'} wall's middle` : `${lower ? 'lower' : 'upper'} ${right ? 'right' : 'left'}`, walls: shot.counts.walls, carried: shot.counts.carried, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standIns, standInIds: shot.counts.standInIds, sha256: createHash('sha256').update(bytes).digest('hex') });
+      facts.push({ file, window: name, width, height, seed, level: started.level, bounds: started.bounds, deck, things, gates, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view, held, alpha: ALPHA, corner: bridge ? `the Bridge's ${lower ? 'lower' : 'upper'} wall, ${along} L along` : side ? `the ${right ? 'right' : 'left'} wall's middle` : gate ? `the ${lower ? 'lower' : 'upper'} wall's middle` : `${lower ? 'lower' : 'upper'} ${right ? 'right' : 'left'}`, walls: shot.counts.walls, carried: shot.counts.carried, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standIns, standInIds: shot.counts.standInIds, sha256: createHash('sha256').update(bytes).digest('hex') });
       console.log(`walls still: ${file}  ${width}x${height}  ${started.level}, seed ${seed}, tick ${got.tick} (${Number(got.clockS).toFixed(2)} s), rider at ${got.x.toFixed(2)}, ${got.y.toFixed(2)}, bodies ${got.enemies}; ${kind}: parts ${shot.counts.parts}, pictures ${shot.counts.pictures}, stand-ins ${shot.counts.standIns}`);
     }
     console.log(`walls still: ${name}: laid by the page (STATED until read from the still): ${JSON.stringify(held)}`);
@@ -146,7 +241,7 @@ try {
     await context.close();
   }
   const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/walls-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed}${right ? ' --corner right' : ''}${gate ? ' --gate' : ''}${lower ? ' --lower' : ''}${side ? ' --side' : ''}${a['own-view'] ? ' --own-view' : ''}`, tree, browser: version, drawing, stills: facts }, null, 2));
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/walls-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed}${right ? ' --corner right' : ''}${gate ? ' --gate' : ''}${lower ? ' --lower' : ''}${side ? ' --side' : ''}${bridge ? ` --bridge --along ${along}` : ''}${deck ? ' --deck' : ''}${a['own-view'] ? ' --own-view' : ''}${wait ? ` --wait ${wait}` : ''}${thingsAsked ? ' --things' : ''}${feet ? ' --feet' : ''}${earth !== null ? ` --earth ${earth}` : ''}${quiet ? ' --quiet' : ''}${packed ? ' --packed' : ''}${fieldAsked ? ' --field' : ''}`, field: fieldAsked, feet, earth, quiet, earthPatches, tree, browser: version, drawing, stills: facts }, null, 2));
   console.log(`walls still: ${version}, ${drawing}; the tree ${tree}`);
 } catch (e) {
   failed = true;

@@ -69,7 +69,17 @@ export type SimEventBody =
   | { type: 'enemySpawned'; id: number; body: DataId; form: EnemyForm; pos: Vec }
   /**
    * Revision 1 says who sends it: enemies.damage for a body the enemies own, boss.damage for a body the
-   * boss owns; one for each hit that lands (none for a hit on a gone or untargetable body); the weapons never.
+   * boss owns; one for each hit that lands (none for a hit on a gone body, none for a blow on a body that is
+   * not to be hit); the weapons never.
+   * The manager's BUILD-55, point 5 (work/manager/BUILD-55.md l.39), and BUILD-57, point 3 (BUILD-57.md
+   * l.20): a tick of a status (EnemyHit.kind 'status') is no blow. Where it pays on a body that is not to
+   * be hit (enemies.damage, modules.ts, says where) it has landed, and it is told as every hit that lands.
+   * H13, who sends it by which door (the lead's yes of Dec 4, 2026, 10:30 AM MT): the module that owns the
+   * struck body sends it, once for each hit that lands, by whichever door the hit came in. For a body of the
+   * enemies' that is enemies.damage for a hit asked of the module, and the enemies' own door for a strike of
+   * one body on another that asks nothing of `damage` (the Sapper's blast, the Dead Fuse: Host.hurt of
+   * src/sim/enemies; held by tests/sim/enemies/hurt-hit.test.ts). What such a death pays is not the event's
+   * to say: no kill is told by it and no credit given.
    * Contract 2: `smite` is true when Smite acted on this hit (EnemyHit.smite as the weapons gave it), so the
    * scene can give it a number of its own (GAME-PLAN-settings.md l.38); absent when it did not.
    * `guarded` is true for a hit a frontal guard halved (hitGuarded, hits.ts): the scene shows a shield spark
@@ -81,8 +91,17 @@ export type SimEventBody =
    * only where `source` is absent and `weapon` is no null.
    * (W4) `shockSpent` is true when this hit spent a Shock that stood on the body; absent else.
    * Contract 3A2: it is copied from the request's EnemyHit.shockSpent by whoever lands the hit, as `smite` is.
+   * R113 (kit/REQUESTS.md; the lead's order of Dec 4, 2026, 1:09 PM MT; the scene's line of 1:09 PM MT):
+   * `from` is the place a FOE'S blow came from, on a hit that says `source: 'enemy'` alone: the middle of the
+   * blast or of the body that dealt it on the tick of the hit, in L on the state's ground, as `pos` is. It is
+   * the request's own word (EnemyHit.from, modules.ts), copied by whoever lands the hit into a place of the
+   * event's own (never the request's object), and filled by a sender that lands a foe's hit with no request
+   * (the body that hurt another: its own place). Absent when the hit has no place of its own to come from,
+   * and on every hit whose source is not an enemy, whatever its request holds: there the blow's way is from
+   * the knight, as before, so no event of the knight's hits moves. The scene makes the spark's way from it
+   * (atan2 of `pos` less `from`).
    */
-  | { type: 'enemyHit'; id: number; weapon: DataId | null; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true }
+  | { type: 'enemyHit'; id: number; weapon: DataId | null; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true; from?: Vec }
   /**
    * `credit` (revision 1, the lead's ruling): true for every kill the rider earned, by a weapon or an effect
    * of his, a boss and a boss-owned body included; false only for a removal he did not earn: the field
