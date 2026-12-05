@@ -7,7 +7,7 @@
 // part no two bodies, so a pack's bodies stand where their moves leave them): the twelve stand in three rows
 // of four, every other row set half a place aside, their middles so many of the body's own radius apart
 // that floor is seen between two free bodies. To undo: any other layout; the measure is made on the stills.
-import { settingNumber } from '../../../data/index';
+import { enemyAttackNumber, settingNumber } from '../../../data/index';
 
 export const PACK = {
   /** The lead's count. */
@@ -59,4 +59,66 @@ export function packLane(cx: number, cy: number, r: number = packRadius()): { x0
   const hx = ((PACK.across - 1) / 2 + PACK.past) * dx;
   const hy = ((rows - 1) / 2 + PACK.past) * dy;
   return { x0: cx - hx, y0: cy + hy, x1: cx + hx, y1: cy - hy, r: PACK.lane * dx };
+}
+
+// THE DENSEST PACK AND THE SMALLEST MARK (the manager's BUILD-57, 7 (a), work/manager/BUILD-57.md l.43: "No
+// mark is hidden whole by held bodies: the smallest mark of the land under the densest pack the cap allows
+// is on the sheet").
+//
+// The densest pack: the land's smallest body, the Fodder (la1's Boar Raider, work/PHASE-1-MAP.md, 1.3), as
+// near to one another as the rules leave two bodies: "soft repulsion keeps enemy centres at least
+// `enemy_sep_factor = 0.90` times `(body_rA + body_rB)` apart" (game-plan/BALANCE-feel.md l.248). No floor
+// is packed closer than rows of that way set half a place aside (each body touched by six), so that is the
+// layout, and as many bodies as the window's cap (`cap_phone`, `cap_ipad`, `cap_computer`, by name).
+//
+// The smallest mark of la1: the Cone of the elite Boar Raider's Raking Pair, the Hook's own ("Each cut is a
+// stationary 0.75 L, 55-degree Cone", game-plan/ENEMIES-behaviours.md l.95; a regular's Hook lays no mark,
+// l.81), its reach and its angle read from the data by name. The other marks of the land are larger by the
+// plan's words: the Crossing Pair's lane "1.50 L long by 0.52 L wide" (l.133, l.142), and the cards of the
+// captain, the giant and the Ogre are an elite's, a giant's and a boss's (UNKNOWN by measure: none of
+// those is compared by a test; their sizes were read by eye in the plan).
+//
+// PICKS of the sheet: the cone points up the screen, and it lies with the middle of its reach on the
+// pack's middle (so bodies stand all about it); no body stands at its point (the pair's packs have no
+// owner either). To undo: any other way or place; the measure is made on the stills.
+
+/** The card whose Cone is the smallest mark of la1. */
+export const SMALLEST = 'Raking Pair, elite Swarmer' as const;
+
+/** The caps of bodies by window, by the names of their settings (game-plan/BALANCE.md, the cap's row). */
+export type CapName = 'cap_phone' | 'cap_ipad' | 'cap_computer';
+
+/** The body radius of the densest pack's body (a Boar Raider is a Fodder body: src/data, by its name). */
+export function denseRadius(): number {
+  return settingNumber('enemy_fodder_body_radius_L');
+}
+
+/** The least way between two middles the separation leaves (BALANCE-feel.md l.248). */
+export function denseApart(r: number = denseRadius()): number {
+  return settingNumber('enemy_sep_factor') * (r + r);
+}
+
+/** The `count` places of the densest pack about (cx, cy): the nearest of the packed rows, nearest first. */
+export function densePlaces(cx: number, cy: number, count: number, apart: number = denseApart()): { x: number; y: number }[] {
+  // The height of a triangle of three touching bodies, in ways: geometry, no number of the game.
+  const rowWay = Math.sqrt(3) / 2;
+  const reach = Math.ceil(Math.sqrt(count)) + 1;
+  const all: { x: number; y: number; d: number; j: number; i: number }[] = [];
+  for (let j = -reach; j <= reach; j++) {
+    for (let i = -reach; i <= reach; i++) {
+      const x = (i + (j % 2 === 0 ? 0 : 1 / 2)) * apart;
+      const y = j * rowWay * apart;
+      all.push({ x, y, d: x * x + y * y, j, i });
+    }
+  }
+  all.sort((a, b) => a.d - b.d || a.j - b.j || a.i - b.i);
+  return all.slice(0, count).map((p) => ({ x: cx + p.x, y: cy + p.y }));
+}
+
+/** The smallest mark about (cx, cy): the card's Cone, pointing up the screen, the middle of its reach there. */
+export function denseCone(cx: number, cy: number): { x: number; y: number; rInner: number; rOuter: number; dir: number; halfAngle: number } {
+  const reach = enemyAttackNumber(SMALLEST, 'reach_L');
+  // Degrees to radians: a unit of angle, no number of the game.
+  const halfAngle = (enemyAttackNumber(SMALLEST, 'cone_deg') * Math.PI) / 180 / 2;
+  return { x: cx, y: cy + reach / 2, rInner: 0, rOuter: reach, dir: -Math.PI / 2, halfAngle };
 }

@@ -1,0 +1,234 @@
+{
+ "note": "Marks for the frost LOOK (assets-src/mount-destrier/frost-look.py). Told by eye on a grid (the take at 100 percent, the keys at 600 percent): STATED, not measured. Nothing here is read by the game. originXL and originYL: where on a floor patch (3.2 by 2.4 L, contrast-pass.py) the rider may stand so that the whole rig stays on it; spotL: the side of the square of floor about the nostril whose lightness picks the palest and the darkest spot.",
+ "holeReachPx": 45,
+ "holeDarkBelow": 70,
+ "keys": {
+  "halt-1": {
+   "eye": [
+    298.2,
+    64.0
+   ],
+   "nostril": [
+    327.3,
+    102.8
+   ]
+  },
+  "gallop-1": {
+   "eye": [
+    311.5,
+    58.5
+   ],
+   "nostril": [
+    336.8,
+    96.3
+   ]
+  }
+ },
+ "mu6": {
+  "file": "references/approved/Dusk Knight - Approved - MU6-1 - Mutation on the horse Frost step 1 - 1449x1085.png",
+  "pxPerL": 558,
+  "nostril": [
+   1008,
+   597
+  ],
+  "eye": [
+   962,
+   525
+  ],
+  "frostBox": [
+   973,
+   533,
+   1039,
+   640
+  ],
+  "headBox": [
+   820,
+   420,
+   1120,
+   720
+  ]
+ },
+ "differBy": 6,
+ "patchL": [
+  2.8,
+  2.25
+ ],
+ "headL": 1.0,
+ "times": 3,
+ "takes": {
+  "take 1": {
+   "file": "original/t1_frost.png",
+   "eye": [
+    658,
+    365
+   ],
+   "holeNear": [
+    840,
+    635
+   ],
+   "pieceFromX": 1100
+  },
+  "take 2": {
+   "file": "original/t2_frost.png",
+   "eye": [
+    690,
+    372
+   ],
+   "holeNear": [
+    875,
+    620
+   ],
+   "pieceFromX": 1100,
+   "chinMask": {
+    "belowY": 300,
+    "openPx": 32,
+    "rimPx": 5,
+    "note": "the icicles off the chin are not in MU6-1 (the lead, 1:01 PM MT): below row belowY of the frost alone, what an opening by a disc of openPx radius does not keep is taken off; the new border takes the colour of the piece's own blue line, rimPx wide. Told by eye on a grid at 300 percent."
+   }
+  }
+ },
+ "offer": "take 2",
+ "beside": "take 1",
+ "behindL": 1.3,
+ "overL": 1.9,
+ "spotL": 0.4,
+ "originXL": [
+  1.3,
+  1.75
+ ],
+ "originYL": [
+  1.75,
+  2.3
+ ],
+ "headBackL": 0.12,
+ "showBox": [
+  380,
+  120,
+  1672,
+  860
+ ],
+ "leftPx": 1040,
+ "plainRgb": [
+  72,
+  100,
+  60
+ ],
+ "cut": {
+  "note": "THE FROST CUT (assets-src/mount-destrier/frostcut.py, called by assets-src/rider/build-rig.py; the lead's ruling of Dec 4, 2026, 1:01 PM MT). ranks: the take a rank is cut from. seeds: where the eye's pupil and the nostril of a horse key are looked for, in the key's own px, told by eye on a grid at 500 percent (STATED); the build then MEASURES each as the middle of the dark paint (darker than keyDarkBelow of 255) within keyReachPx of the seed. padPx: the room about a key in which the frost is laid before its frame is cut. holeWithinPx: how far from the key's nostril the middle of the frost frame's hole may lie, in key px (PICK: under half a pixel of the wide window, where the key is laid at about a quarter of its size). seamLevels: by how many of 255 levels a pixel of the frame laid over the key and its edge may differ from the horse and frost under their one edge (PICK: the rounding of two 8 bit layers). answers: how many alphas between the two exact answers of a pixel are tried (frostcut.py). seamShareOfAWidePixel: a frame laid over a layer cannot hold a half-covered pixel of the union's edge exactly where the horse's own edge is half-covered too; such pixels of a key may together be this share of ONE pixel of the wide window (PICK; tests/world/rider/frost.test.ts reckons the count from the key's px a L and the window's). proofReachL: frost-proof.py stops if a pixel of a still with the frost differs from the still without it further than this from the rider's place on the ground (the head of the rearing horse reaches about 1.5 L up; a sheet's guard, STATED). Nothing here is read by the game.",
+  "ranks": {
+   "1": {
+    "take": "take 2"
+   }
+  },
+  "seeds": {
+   "gallop-1": {
+    "eye": [
+     309,
+     57
+    ],
+    "nostril": [
+     335,
+     96
+    ]
+   },
+   "gallop-2": {
+    "eye": [
+     305,
+     55
+    ],
+    "nostril": [
+     330,
+     94
+    ]
+   },
+   "gallop-3": {
+    "eye": [
+     394,
+     53
+    ],
+    "nostril": [
+     420,
+     90
+    ]
+   },
+   "gallop-4": {
+    "eye": [
+     365,
+     57
+    ],
+    "nostril": [
+     392,
+     96
+    ]
+   },
+   "gallop-5": {
+    "eye": [
+     332,
+     52
+    ],
+    "nostril": [
+     362,
+     91
+    ]
+   },
+   "gallop-6": {
+    "eye": [
+     304,
+     53
+    ],
+    "nostril": [
+     333,
+     91
+    ]
+   },
+   "halt-1": {
+    "eye": [
+     298,
+     64
+    ],
+    "nostril": [
+     327,
+     103
+    ]
+   },
+   "halt-2": {
+    "eye": [
+     309,
+     61
+    ],
+    "nostril": [
+     329,
+     101
+    ]
+   },
+   "rear-1": {
+    "eye": [
+     232,
+     36
+    ],
+    "nostril": [
+     281,
+     54
+    ]
+   },
+   "rear-2": {
+    "eye": [
+     140,
+     25
+    ],
+    "nostril": [
+     188,
+     22
+    ]
+   }
+  },
+  "keyReachPx": 6,
+  "keyDarkBelow": 60,
+  "padPx": 48,
+  "holeWithinPx": 1.5,
+  "seamLevels": 3,
+  "answers": 33,
+  "seamShareOfAWidePixel": 0.25,
+  "proofReachL": 1.6
+ }
+}

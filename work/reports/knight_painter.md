@@ -1,5 +1,107 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 4, 2026, 3:46 PM MT: FROST 3, THE FROST CUT, RANK 1 (MU6-1) ON THE TEN HORSE KEYS UNDER ONE EDGE (the lead's ruling of 1:01 PM: `Q1 take 2, yes. Q2 one edge round horse and frost, yes: the rig's white rim is never broken by a layer. Q3 yes: MU6-1's size stays ... THE CUT (the ten horse keys, the one edge, then ranks 2 and 3 once rank 1 is seen in the game) is for a round after the next landing, red first where a test can hold it (the frost's middle at the nostril's place on every key; one rim)`; the landing mail of 2:39 PM, point 5)
+
+Start: 2:42 PM MT. Built and pushed at 3:04 PM MT; the whole run 3:05 to 3:43 PM MT; written at 3:46 PM MT. About 64 working minutes, 38 of them the whole run. Takes: none (frost takes stay 2; take 2 is the one cut).
+
+THE SHA: `agent/world-rider-24` 32c0616d601cfadcbc01b0837aa902fb7d1078ff = 125b00365 (the cut) merged with trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 (so it holds main a54155291). `src/data/MANIFEST.json` DOES NOT MOVE against 19c2c122: `git diff 19c2c122 32c0616d` names only my folders, the frost's row of `ASSETS.md` and this file. This block is a commit of this file alone over that sha.
+
+### What it holds
+- `assets-src/mount-destrier/frostcut.py` (new) and the hooks in `assets-src/rider/build-rig.py`: per horse key the frost alone of take 2 (the chin's icicles off by the mask of FROST 2) is turned and scaled so that its open hole lies on the key's nostril, and the frame is cut as what must lie over the key and its own edge so that the two together show the horse and the frost under ONE `edge_of` of their union. Where the union's edge is thinner than the horse's own (the narrow gaps between spikes) the horse's edge is kept.
+- 20 new frames in `assets-src/mount-destrier/part.json`: `frost-1-horse-<key>` and its white shape `flash-frost-1-horse-<key>` for the ten keys (gallop 1 to 6, halt 1 and 2, rear 1 and 2); `frost/index.json` (each frame's take, its sha256, its box); `proof/frost-cut.json` (the measures and one sha256 over the horse keys, their edges and the frost frames). The horse keys, their edges and `rig.json` are byte for byte as they were.
+- `assets-src/mount-destrier/frost-marks.json`, `cut`: the rank's take, the seeds of eye and nostril per key, the reaches. No number of the game.
+- `src/world/rider/index.ts`: `FROST`, `frostRank(item)` (the word `frost<rank>` among the words of `item.look`), the frost frame laid after the horse (the highest cut rank at or under the item's), its white shape in the hurt's ring. PICK: no gold light (`rim-`) on the frost.
+- `tests/world/rider/frost.test.ts` (new, 10 tests; SEEN RED before the painter's code: 7 failed, 3 passed), `tests/world/rider/keys.test.ts` (the frost frames' take read from `frost/index.json`).
+- Dev only: `src/world/rider/dev/proof.mjs --frost <rank>`, `level.ts` `?frost=`; `assets-src/mount-destrier/frost-proof.py` with `frost-game-sheet.json`; `RECIPE.md`, the section `THE FROST CUT, rank 1 (MU6-1)`.
+- The look files of FROST 1, FROST 2 and OUTLINE 1 ride in this sha.
+
+### MEASURED
+- THE WHOLE RUN, in a thrown-away worktree of 32c0616d with its own real `node_modules` (`npm ci`), niced, gc off, after `npm run art` (exit 0; it left `public/assets/common/common-0.webp` and `pack.json` changed in the worktree: the run stood on the packs with the frost frames; they are Q1's to commit): `npx tsc --noEmit` exit 0; `npm test`: 1,048 files, 1,048 passed, 0 failed; 16,579 tests passed, 6 expected fail, 77 skipped, 15 todo (16,677); 2,095.19 s by vitest (3:07:42 to 3:42:47 PM MT); `npm run build` exit 0. No red file. ALONE BUT FOR THIS: while it ran, in the clone, one `git fetch` and one `git merge` of the data's dcebc288, reads of files and edits of text; no python, no node, no vitest, no build beside it.
+- THE CUT (`proof/frost-cut.json`): the frost's hole lies 0.026 to 0.324 key px from the nostril's middle on all ten keys (the test's bound is the marks' `holeWithinPx`); frames 49 to 62 px wide and 57 to 66 px tall; pixels that differ by more than 3 of 255 from the horse and frost under one edge: 0 on eight keys, 1 on gallop 6 (worst 13.35 levels), 3 on rear 2 (worst 8.79); nothing changed outside the frame on any key.
+- THE SHEET (`assets-src/mount-destrier/proof/Dusk Knight - The Destrier, frost rank 1 in the game, cut frames, the rank said by the proof page - 1874x1663.jpg`, 1,087,348 B, JPEG quality 92; made by `frost-proof.py`, which stops with NOT PROVEN unless each still with the frost differs from its still without): pixels that differ by more than 6 of 255, and their box, on the stills themselves: wide (80 px a L): halt 95 px in 11 by 15; gallop 104 px in 11 by 14; hit 128 px in 19 by 22; down 32 px in 9 by 13. Upright phone (96.44 px a L): halt 138 px in 14 by 18; gallop 206 px in 21 by 23; hit 182 px in 21 by 28; down 56 px in 12 by 16.
+- Before the merge of t41: `npx vitest run tests/engine-math.test.ts tests/no-clock.test.ts tests/world/rider tests/tools/marks.test.ts`: 15 files, 199 passed; `node tools/marks.mjs` PASS.
+
+### THE RANK IS SAID BY THE PROOF PAGE ALONE
+No frost shows in the game: nothing writes the mount's mutation into the rider's item. THE ONE LINE FOR kit/REQUESTS.md: the rider's item says the mount's mutation line and stage in `look` as one word `<line><stage>` (`frost1`; nothing with none), from `state.build.mutation`.
+
+### PICKS
+- The frost's HOLE is held at the nostril, not the frost's box's middle (FROST 2, measured: the box's middle moved when the chin was shortened). `tests/world/rider/frost.test.ts`; the ruling's words are `the frost's middle at the nostril's place`.
+- No gold light on the frost after a rise (`src/world/rider/index.ts`, the frost layer): the ice is not his armour.
+- A higher rank than the cut ones shows the highest cut rank at or under it (rank 2 or 3 shows rank 1 until they are cut).
+
+### WHAT A FRESH EYE WOULD FAULT
+- ONE THING READS AS ANOTHER: at the game's size the pale blue cap can read as a white muzzle of the horse, not as ice.
+- DOES NOT MATCH THE APPROVED PICTURE: the fine spikes of MU6-1 are under a pixel at the game's size; the rim takes what is left of them.
+
+### NOT DONE
+- Ranks 2 and 3 (the ruling: once rank 1 is seen in the game). The contrast pass is measured without the frost. The frost was not looked at facing left nor under the aura.
+- READ on main a5415529: BUILD-53 to BUILD-57 and addenda 024 and 025; no difference from the lead's mails found. 026, BUILD-57B and BUILD-58 are not on main.
+
+## Dec 4, 2026, 2:38 PM MT: OUTLINE 1, THE OUTLINE THREE WAYS, A LOOK FOR BRANDON (the lead's mail of 2:25 PM on Brandon's words of 2:20 PM: `I wonder if the characters would look better with a black outline instead of a white one? ... The white outline kind of feels like it's lowering the sharpness or the quality of the actual characters.`)
+
+Start: 2:25 PM MT. Written at 2:38 PM MT; about 13 working minutes. Takes: none. A DEV LEVER ALONE: nothing under src/ or tests/, no key, no edge frame, no part.json, no rig changed; the game is as in column 1.
+
+- `assets-src/rider/outline-look.py` (new), `assets-src/rider/outline-sheet.json` (the fresh eye's words), `assets-src/rider/RECIPE.md` (the section `The outline three ways`), `assets-src/rider/proof/outline-measure.json`, `assets-src/rider/proof/outline-look.json`.
+- THE SHEET: `assets-src/rider/proof/Dusk Knight - The outline three ways, the knight on the palest and the darkest floor of land 1, a LOOK, nothing built - 4191x4066.jpg` (2,976,238 B, JPEG quality 84: at 92 it was over 3,000,000 B). Three columns, heads agreed word for word with the bodies' builder (its mail of 2:27 PM): 1 AS BUILT, 2 THE DARK EDGE ALONE, 3 THE DARK EDGE WITH THE PALE LINE AT A THIRD. Rows: the palest place (`wear a`) and the darkest (`grass 1`) of the build's LA1 floor, the gallop and the halt, wide at 100 and 300 percent and the upright phone at 100 percent; one row of the hit (tick 3 after the hit, the first after the white shape, at 300 percent on both floors).
+- HOW MADE, said on the sheet: the rig's own layers laid by `rigdraw.py` in the game's order on the build's floor with the contact shadow; the edge frames taken apart into dark ink and pale ink in a thrown-away folder. No stills of the running game. The hit's row is drawn by the script after the lines of `src/world/rider/index.ts` (the script stops if they no longer read so).
+- MEASURED, the plan's measure (`game-plan/BALANCE-feel.md` l.217, the procedure of `contrast-pass.py` unchanged, the rig 91 px tall, the worst pose's 10th percentile; reported, no gate): column 1: 4.24 to 1 on the palest floor, 3.83 on the darkest, 9 of 9 floors at the line of 3.0, the least 3.80. Column 2: 3.65 and 3.33, 9 of 9, the least 3.15. Column 3 by the procedure as it stands: 3.61 and 3.26, 9 of 9, the least 3.06 (a line at a third is under the procedure's half pixel of ink and is not counted); if the faint line is let count as ink: 3.67 and 3.30, 9 of 9, the least 3.12. The measure was run twice (before and after the script's last change): the two files are equal.
+- So on the run floors of LA1 as painted now the dark edge alone holds the plan's line on all nine patches. LR323's 4 of 62 was on other floors (the lead's mail); the other lands' floors are UNKNOWN, not measured here.
+- MEASURED, the painting covered at the wide window's size (80 px a L): the gallop's painting is 5,952 px; column 1 covers 1,638 px (27.5 percent: 879 the dark edge's inner half, 759 the pale line); column 2 879 px (14.8 percent); column 3 the same pixels as column 1, the pale ones at a third (as much as 1,132 px, 19.0 percent). The halt: 5,535 px; 1,557 px (28.1 percent); 860 px (15.5 percent); as much as 1,092 px (19.7 percent).
+- MEASURED on the stills themselves (the script stops with NOT PROVEN otherwise): in each of the 10 cells the three stills are not equal pixel for pixel, any two of them (column 1 against column 2: 2,700 to 3,360 pixels differ); the pale line of column 3 reads back from the drawn stills as 0.31 of column 1's (a third less the rounding to whole levels). On the 3 ticks of the white shape itself the columns come close (27 pixels differ by 32 of 255 or more between columns 1 and 2 on the darkest place, against 1,407 on the tick shown).
+- WHAT OF THE RIDER'S CODE READS THE PALE LINE: in `src/world/rider/index.ts` only the hurt's plan: l.181 `peakL` and l.182 `rimL` by `edge_ivory_L`, l.183 `pale` by `edge_ivory_rgb`, drawn at l.768 and l.769. The standing pale line is drawn by no code: it lies in the 25 `edge-` frames cut by `assets-src/rider/build-rig.py`, `edge_of` (l.129 to l.137). IF THE STANDING PALE LINE GOES: no line of `index.ts` changes and the hurt outline stays as it is (the plan's two names stay); `edge_of` lays no pale band, the 25 edge frames are cut anew and repacked by Q1, `proof/contrast.json` is measured anew (tests/world/rider/contrast.test.ts holds it at the plan's line; by this look it would hold).
+- WHAT A FRESH EYE WOULD FAULT (the sheet says it): column 1: the painted edge gone all round (blurry where it should be sharp), the lance's red shaft a white stick and the horse's legs white loops (one thing reads as another; does not match the approved picture), a sticker's rim (visible seam or edge). Column 2: sharper at both sizes; the horse's dark parts stand a little less apart from the darkest grass. Column 3: neither; the faint line greys the first pixels. THE PAINTER'S PICK: column 2. In the hit's row the hurt outline reads better in column 2: the only pale line on him.
+- RAN (on the files as committed): `python3 assets-src/rider/outline-look.py measure` twice, `python3 assets-src/rider/outline-look.py`; `node tools/marks.mjs` PASS; the quick list (below). NOT RUN: tsc, build, whole run (no code of the game touched; the disk is short until the landing mail).
+
+## Dec 4, 2026, 1:05 PM MT: FROST 2, THE ICICLES OFF THE CHIN TAKEN OFF BY A MASK (the lead's mail of 1:01 PM: `RULED: Q1 take 2, yes. Q2 one edge round horse and frost, yes: the rig's white rim is never broken by a layer. Q3 yes: MU6-1's size stays ... ONE THING BEFORE THE CUT ... the three icicles off the chin are not in the approved MU6-1 and come off by the script's mask, no new take; the cleaner, whiter ice stays unless the mask shows at 300 percent, then say so`)
+
+Start: 1:01 PM MT. Written at 1:05 PM MT; about 4 working minutes. Takes: none (frost takes stay 2).
+
+- `assets-src/mount-destrier/frost-look.py`, marks `frost-marks.json` (`chinMask` of take 2): below row 300 of the frost alone, what an opening by a disc of 32 px does not keep and hangs down is taken off; the new border takes the colour of the piece's own blue line. The tool's file is untouched; the masked piece is written to a thrown-away folder only. NOTHING CUT.
+- MEASURED on the piece before and after (the script stops with NOT PROVEN if the mask takes nothing off): 4,129 pixels taken off, the lowest paint from row 428 to row 366 of the piece, 738 pixels of border coloured.
+- MEASURED on the stills, anew: each of the 12 stills with the frost is not equal pixel for pixel to its still without; the offer's box is now 10 to 12 px by 13 to 17 px (0.12 by 0.16 to 0.18 L; MU6-1 0.12 by 0.19 L, STATED by eye); paint 1.0 to 1.5 times as light as the palest spot, 1.9 to 2.5 times the darkest.
+- THE BOX'S MIDDLE now lies up to 1.8 px from the nostril's place (it was 1.1): the chin is shorter, so the box's middle moved up; the frost's hole still lies on the nostril. FOR THE CUT'S TEST: hold the frost's hole at the nostril's place on every key, not the box's middle.
+- DOES THE MASK SHOW AT 300 PERCENT: looked for in all eight cells and the four of take 1 beside it: NOT SEEN. At the take's own size (the pair on the sheet's left) the chin's border is smoother than the crystals beside it and two pale streaks of the icicles' roots stay inside.
+- THE SHEET: `assets-src/mount-destrier/proof/Dusk Knight - The Destrier, frost rank 1 LOOK on the gallop and the halt beside the approved MU6-1 - 4730x4355.jpg` (2,948,258 B, JPEG quality 84: at 92 it was over 3,000,000 B); the sheet of FROST 1 is replaced by it.
+- RULED and written down for the cut (a round after the next landing, red first): take 2; ONE EDGE round horse and frost; MU6-1's size, nothing enlarged; the ten horse keys, then ranks 2 and 3 once rank 1 is seen in the game; no take before the landing mail.
+- NOT DONE: the cut; a small red-brown fleck low on the lips of take 2 stays (under a pixel at the game's size).
+
+## Dec 4, 2026, 12:53 PM MT: FROST 1, A LOOK SHEET OF MU6-1'S FROST ON THE DESTRIER'S NOSE (the lead's mail of 11:18 AM, answer (3): `Start with a LOOK SHEET only ... rank 1 (MU6-1) on the gallop and the halt at the game's size on land 1's palest and darkest floor, wide and upright phone, at 100 and 300 percent, beside the approved MU6-1; your own list of faults on it; takes under your tripwire and counted. Nothing cut before I have looked`)
+
+Start: 12:38 PM MT (after MUZZLE 2 was mailed). Written at 12:53 PM MT; about 15 working minutes. Takes: 2, both `gpt_image_2_6_flare` named in the call (12:39 and 12:45 PM MT); none kept as a key; the tripwire of 12 with none kept is not touched.
+
+### What it holds (branch `agent/world-rider-24`, after the handed 9884938c; NO CODE OF THE GAME: nothing under `src/`, `tests/`, no key, no `part.json`, no rig)
+- `assets-src/mount-destrier/original/t1_frost.png`, `t2_frost.png`: the tool's files as they came (sha256 in `RECIPE.md`, The frost look, and in the row of `ASSETS.md`); `prompts/t1_frost.txt`, `t2_frost.txt` whole, written before each call; `passed-in/MU6-1-head.png` (first) and `passed-in/halt-1-head.png`.
+- `assets-src/mount-destrier/frost-look.py` (marks `frost-marks.json`, words `frost-sheet.json`): lays the frost alone of a take over `horse-<key>` and its edge by `assets-src/rider/rigdraw.py`, on the build's LA1 floor with the contact shadow of `contrast-pass.py`, at the px a L of `assets-src/rider/proof/level.json` (wide 80, upright phone 96.44). Stops with NOT PROVEN unless every still with the frost differs from its still without. Writes `proof/frost-look.json` and the sheet.
+- THE SHEET: `assets-src/mount-destrier/proof/Dusk Knight - The Destrier, frost rank 1 LOOK on the gallop and the halt beside the approved MU6-1 - 4730x3784.jpg` (2,791,173 B, JPEG quality 84: at 92 it was over 3,000,000 B).
+
+### MEASURED (by the script, on the stills themselves; `proof/frost-look.json`)
+- Each of the 12 stills with the frost is not equal pixel for pixel to its still without (8 of the offer, 4 of take 1 beside it).
+- The offer (take 2) at the game's size: the pixels that differ lie in a box of 10 to 12 px by 15 to 19 px (0.12 by 0.18 to 0.20 L), 95 to 145 pixels; the box's middle within 1.1 px of the nostril's place read from the key. MU6-1's frost: 0.12 by 0.19 L (STATED: marks by eye).
+- THE PALEST AND THE DARKEST FLOOR: of the nine patches of `contrast-pass.py`, the spot of 0.4 L under the nose that is lightest (on `paving a`) and darkest (on `grass 2`) with the whole rig still on the patch (MEASURED: no paint on any patch's rim). The frost's paint is 1.0 to 1.3 times as light as the palest spot and 1.8 to 2.3 times as light as the darkest (linear luminance, middle values); take 1's is 0.7 to 0.8 times the palest.
+- The lighter half of the frost's box at the upright phone's size: 171, 182, 192 on the offer, 151, 162, 166 on MU6-1 brought to that size on the darkest spot (red, green, blue of 255).
+- In my clone, 12:54 PM MT, on the files as committed: `node tools/marks.mjs` PASS (451 pictures, 446 named by a row, 5 with no row: the giants' painter's, none mine; 0 faults); `npx vitest run tests/engine-math.test.ts tests/no-clock.test.ts tests/world/rider tests/tools/marks.test.ts`: 14 files, 189 passed, 0 failed. No whole run: no code of the game is touched; the handed sha stays 9884938c.
+
+### STATED
+- The eye and the nostril of gallop-1, halt-1 and of the two takes, and MU6-1's frost box, are told by eye on a grid (`frost-marks.json`).
+- How it is laid: scaled by the head (eye to nostril of the key over eye to nostril-hole of the take: 6.4 to 6.8 take px a key px), the take's hole on the key's nostril, turned by the angle between the two (2.7 and -0.3 degrees), over the horse and its edge, under the mane, the cape and the knight.
+
+### What a fresh eye would fault (the offer; by the kinds of `kit/FAULTS.md`; no number given)
+1. ONE THING READS AS ANOTHER: at 100 percent a pale blue dot; crystals and icicles are a pixel or less and gone. Alone it reads as a pale nose or a steel cap, not as cold. MU6-1 at the same size is no clearer without its cloud of breath (the effects' painter's).
+2. DOES NOT MATCH THE APPROVED PICTURE: MU6-1's frost is rougher, with dark flecks and the brown showing through, short crystals all round; the offer is cleaner and whiter, a thin blue line for ink, three icicles off the chin that MU6-1 has not. The size matches.
+3. VISIBLE SEAM OR EDGE: the layer lies over the horse's edge, so the rig's white rim is broken at the nose; on the palest paving the frost is hardly lighter than the stone.
+4. FLAT OR PLASTIC MATERIAL: two flat tones and a dark dot at 300 percent; nothing glints.
+5. FLICKER OR POP (a still cannot show it): one picture moved and turned with each key's nose; marks by eye on two keys only.
+6. EMPTY OR UNFINISHED AREA: only gallop-1 and halt-1; ranks 2 and 3 not begun.
+
+### NOT DONE
+- Nothing cut (as ordered). The other eight keys of the horse; an edge round horse and frost as one shape; the horns, the beard, the crown (MU6-2, MU6-3); a named rank in the rig and a test.
+- THE DISK (the lead's mail of 12:48 PM): my thrown-away worktree `/tmp/wr` (2.4 GB) is removed; 5.5 GB free after it at 12:49 PM MT (MEASURED by `df`). No further takes until the landing mail.
+
+### QUESTIONS (each with my pick)
+1. Which take: my pick take 2 (the offer).
+2. If cut: the frost under one edge with the horse (a second edge key a rank a key), or over the edge as shown? My pick: one edge round both, so the rim stays whole on pale floor.
+3. Rank 1 alone is a dot at the game's size. My pick: cut it small as it is (it matches MU6-1's size) and let the breath carry the read; no enlarging past the approved picture without your word.
+
 ## Dec 4, 2026, 12:39 PM MT: MUZZLE 2, THE MUZZLE'S POINT NAMED IN THE RIG WITH A READER (the lead's mail of 11:18 AM, answer (2): `a named muzzle per key in src/world/rider/rig.json with a reader, red first ... hand it in for the round after the trial: full sha, whole run alone, and the line that no stored ride moves`; his mail of 11:58 AM: `Merge it [origin/trial/t39 0592589f] into your branch now ... run tsc and your whole run alone on that union, and hand in ONE sha`)
 
 Start: 11:18 AM MT (the lead's mail). Written at 12:39 PM MT; about 22 working minutes and two whole runs I waited on (26 and 36 minutes). Takes: none.

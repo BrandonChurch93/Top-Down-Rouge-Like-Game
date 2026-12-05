@@ -9,9 +9,8 @@ import { capScene, demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { STAND_IN_FLAG_COLOUR } from '../../../src/scenes/level/standin-style';
 import { STAND_INS } from '../../../src/scenes/level/standins';
-import { rowOf } from '../../../src/scenes/level/table';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
-import { PHASE_1_WINDOWS, aspectOf, copy, madeRun, recorder, windowPx } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, layRow, madeRun, recorder, windowPx } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
 type IndexModule = typeof import('../../../src/scenes/level/index');
@@ -33,7 +32,7 @@ function expectedParts(dev: ReturnType<typeof demoScene>, alpha: number, ticked:
   const model = new SceneModel();
   ticked(model);
   const rec = recorder();
-  for (const it of copy(model.list(dev.state, alpha))) rowOf(it.kind).parts(it, rec.sink);
+  for (const it of copy(model.list(dev.state, alpha))) layRow(it, rec.sink);
   return rec.parts.filter((p) => p.sx !== 0 && p.sy !== 0 && p.alpha > 0);
 }
 

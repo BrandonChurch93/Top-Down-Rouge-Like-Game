@@ -9,6 +9,7 @@ import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import type { DevScene } from '../../../src/scenes/level/dev/demo-state';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
+import { rowOf } from '../../../src/scenes/level/table';
 import type { PictureSink, ShapeName } from '../../../src/scenes/level/table';
 
 /** The three windows of Phase 1 (work/PHASE-1-MAP.md), by their names in config/showcase.json. */
@@ -48,6 +49,11 @@ export function recorder(): { sink: PictureSink; parts: Part[]; pictures: Pic[];
       picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => { pictures.push({ frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add }); order.push('picture'); },
     },
   };
+}
+
+/** The stand-in of a thing as the scene lays it: its row's parts. A stand-in of a solid is its foot alone and never gives way. */
+export function layRow(it: DrawItem, sink: PictureSink): void {
+  rowOf(it.kind).parts(it, sink);
 }
 
 /** A copy of a list of the model: the model uses its items again at the next call. */
