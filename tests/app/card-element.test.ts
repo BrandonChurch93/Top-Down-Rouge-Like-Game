@@ -10,9 +10,11 @@
 // must show the word there as well. A relic's card and a Supplies card show none, and keep no room for one:
 // the head's lines stand as the file's own card without a pill holds them (the pill under the name on the
 // iPad and the computer, the head centred where the file centres it; beside the name on the phones, the name
-// as wide as the pill leaves it). No item, word, size or place is typed here.
+// as wide as the pill leaves it). Where the pill stands under the name, the name's box holds the lines the
+// card's own name takes in it (the widths' own table, src/ui/own-words.ts `needOf`), so the pill never lies on a
+// name's second line (SEEN on the iPad's first hand: `Holy` on `Lance`). No item, word, size or place is typed here.
 import '../ui/fit/limit-loop';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { relics, weapons } from '../../src/data/index';
 import { fallbackCard } from '../../src/sim/cards/hand';
 import type { HandCard, State } from '../../src/sim/contract/index';
@@ -20,6 +22,7 @@ import { factsOf } from '../../src/sim/weapons/recipes';
 import { bound } from '../../src/ui/bound';
 import type { RunUi } from '../../src/ui/flow';
 import type { LayoutElement } from '../../src/ui/layouts';
+import { needOf, widths } from '../../src/ui/own-words';
 import { FAMILIES, textScales } from '../../src/ui/window-rule';
 import { hasWords, words } from '../../src/ui/words';
 import { layoutFile, makeCore, toHand } from './helpers';
@@ -80,6 +83,14 @@ describe('a weapon\'s card shows the element the rules hold for it; a relic\'s c
   const weaponIds = Object.keys(weapons);
   const cardOf = (kind: 'weapon' | 'relic', item: string): HandCard => ({ ...base, kind, item, rank: first, isNew: true, held: false });
   const relic = cardOf('relic', relics.order[0]!);
+  // The table of the faces' widths: the lines a name takes are measured, not guessed.
+  beforeAll(() => widths());
+  /** The name's own lines stand in its box, where the head is the one with the pill under the name. */
+  const nameHolds = (name: LayoutElement, file: Parameters<typeof needOf>[1], where: string): string[] => {
+    const need = needOf(name, file);
+    if (need === null) return [`${where}: the name's lines are not told (no widths of "${name.style}")`];
+    return need.height > name.box![HEIGHT]! + HAIR ? [`${where}: the name takes ${need.lines} lines, ${need.height} high, in a box ${name.box![HEIGHT]} high`] : [];
+  };
 
   it('the rules hold an element for every weapon of the data, and the text a word for each', () => {
     expect(weaponIds.length).toBeGreaterThan(0);
@@ -126,6 +137,7 @@ describe('a weapon\'s card shows the element the rules hold for it; a relic\'s c
             // The head stands where the file's own card stands in that place: centred as it was (under the name), or the pill at the end of the name's line (beside it).
             const sample = headOf(samples[place]!);
             if (stackedAt(place)) {
+              found.push(...nameHolds(head.name!, file, where));
               const [was, is] = [blockOf(sample), blockOf(head)];
               if (Math.abs(was.from + was.to - is.from - is.to) > 2 * HAIR) found.push(`${where}: the head's middle moved from ${(was.from + was.to) / 2} to ${(is.from + is.to) / 2}`);
             } else if (Math.abs(right(pill) - right(sample.pill ?? sample.name!)) > HAIR) found.push(`${where}: the pill ends at ${right(pill)}, the line at ${right(sample.pill ?? sample.name!)}`);
@@ -142,10 +154,12 @@ describe('a weapon\'s card shows the element the rules hold for it; a relic\'s c
           // No room is kept for the pill: the lines stand as a card of the file without one holds them.
           const sample = headOf(samples[place]!);
           if (stackedAt(place)) {
+            found.push(...nameHolds(head.name!, file, where));
             const [was, is] = [blockOf(sample), blockOf(head)];
             if (Math.abs(was.from + was.to - is.from - is.to) > 2 * HAIR) found.push(`${where}: the head's middle moved from ${(was.from + was.to) / 2} to ${(is.from + is.to) / 2}`);
-            const like = plain.filter((h) => h.name!.align === head.name!.align).find((h) => Math.abs(h.name!.box![HEIGHT]! - head.name!.box![HEIGHT]!) <= HAIR);
-            if (like !== undefined) { const [a, b] = [blockOf(like), blockOf(head)]; if (Math.abs((a.to - a.from) - (b.to - b.from)) > HAIR) found.push(`${where}: the head is ${b.to - b.from} high, the file's card without a pill ${a.to - a.from}`); }
+            // As high as the file's card without a pill is, the name's own height apart.
+            const like = plain.find((h) => h.name!.align === head.name!.align);
+            if (like !== undefined) { const [a, b] = [blockOf(like), blockOf(head)]; if (Math.abs((a.to - a.from - like.name!.box![HEIGHT]!) - (b.to - b.from - head.name!.box![HEIGHT]!)) > HAIR) found.push(`${where}: under its name the head is ${b.to - b.from - head.name!.box![HEIGHT]!} high, the file's card without a pill ${a.to - a.from - like.name!.box![HEIGHT]!}`); }
           } else if (Math.abs(right(head.name!) - right(sample.pill ?? sample.name!)) > HAIR) found.push(`${where}: the name ends at ${right(head.name!)}, the line at ${right(sample.pill ?? sample.name!)}`);
         });
         none(samples.map(() => relic), 'relic');
