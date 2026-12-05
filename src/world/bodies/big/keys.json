@@ -288,7 +288,6 @@
     "move": 4,
     "rest": 2,
     "open": 2,
-    "flinch": 2,
     "shove-tell": 3,
     "shove-strike": 1,
     "shove-recovery": 3,
@@ -296,7 +295,8 @@
     "slam-strike": 1,
     "slam-recovery": 3,
     "death": 6,
-    "entry": 3
+    "entry": 3,
+    "flinch": 2
    }
   },
   "body-la5-giant-frost-draugr": {

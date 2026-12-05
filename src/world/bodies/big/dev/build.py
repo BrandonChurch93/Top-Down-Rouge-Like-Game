@@ -28,11 +28,16 @@ What it reads:
                     ground    {key: row} the ground line's row on the sheet, where a pose stands above or lies
                               below the lowest paint (a leap)
                     leaveOut  {sheet: [[x0, y0, x1, y1]]} boxes of stray marks of the tool, no part of a figure
+                    scale     {key: factor} a key's own factor on top of its sheet's, where a kept sheet paints
+                              one pose at another size than its first and the size is MEASURED on the cut keys
+                              (the lead's ruling of Dec 4, 2026, 10:32 PM MT, on the Giant Sandstone Golem's
+                              flinch: "with a factor a key as you measured"); a key not named keeps the sheet's
 What it does, and nothing else:
   1. splits a sheet into its poses at the columns that hold no paint, or by the islands of paint where two poses
      share a column (a small island joins the body nearest to it), so nothing is cut by eye;
   2. scales the whole sheet by one factor, so that its first pose (asked as an unchanged copy of the approved
-     painting) is as long as that painting on its approved sheet: one scale a sheet, the same body in every key;
+     painting) is as long as that painting on its approved sheet: one scale a sheet, the same body in every key
+     (a key named under `scale` of cut.json is scaled by its own factor on top, about its own ground and anchor);
   3. sets each key on one canvas with its ground on one line and its anchor on one column;
   4. writes keys/<name>.png, keys/index.json, part.json, edge/<name>.png, flash/<name>.png and marks.json.
 The clip the plan calls `opening` is named `open` in the part, the name the painter asks (src/world/bodies/big).
@@ -177,6 +182,9 @@ def cut(folder, plan, spec):
                 name = name[4:]
             if name in ('', 'unused'):
                 continue
+            # the key's own factor on top of the sheet's, where cut.json names one; the sheet's stays in `factor`
+            own = spec.get('scale', {}).get(name, 1)
+            sheet_factor, factor = factor, factor * own
             w, h = max(1, round(part.width * factor)), max(1, round(part.height * factor))
             part = part.resize((w, h), Image.LANCZOS)
             pa = np.array(part)[:, :, 3]
@@ -210,8 +218,10 @@ def cut(folder, plan, spec):
             if name in index:
                 raise SystemExit(f'{name}: cut twice ({index[name]["sheet"]} and {sheet})')
             index[name] = {'sheet': f'original/{sheet}.png', 'sheetSha256': sha, 'sheetBox': [x0, y0, x1, y1],
-                           'factor': round(factor, 5), 'box': [ox, oy, w, h], 'stance': round(float(stance), 1)}
+                           'factor': round(sheet_factor, 5), **({'own': own} if own != 1 else {}),
+                           'box': [ox, oy, w, h], 'stance': round(float(stance), 1)}
             order.append(name)
+            factor = sheet_factor
     for stale in sorted(os.listdir(os.path.join(folder, 'keys'))):
         if stale.endswith('.png') and stale[:-4] not in index:
             os.remove(os.path.join(folder, 'keys', stale))

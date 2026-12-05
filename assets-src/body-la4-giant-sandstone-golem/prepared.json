@@ -677,7 +677,6 @@
   "sheets": [
    "original/t1_deatha.png",
    "original/t1_deathb.png",
-   "original/t1_flinch.png",
    "original/t1_move.png",
    "original/t1_opening.png",
    "original/t1_rest.png",
@@ -687,13 +686,13 @@
    "original/t1_slamrecovery.png",
    "original/t1_slamstrike.png",
    "original/t1_slamtell.png",
-   "original/t2_entry.png"
+   "original/t2_entry.png",
+   "original/t2_flinch.png"
   ],
   "clips": {
    "move": 4,
    "rest": 2,
    "open": 2,
-   "flinch": 2,
    "shove-tell": 3,
    "shove-strike": 1,
    "shove-recovery": 3,
@@ -701,7 +700,8 @@
    "slam-strike": 1,
    "slam-recovery": 3,
    "death": 6,
-   "entry": 3
+   "entry": 3,
+   "flinch": 2
   },
   "reference": {
    "file": "passed-in/look-giant-sandstone-golem-crop.png",
@@ -709,7 +709,11 @@
    "px": 412,
    "pxFrom": "original/t1_move.png"
   },
-  "anchor": "feet"
+  "anchor": "feet",
+  "own": {
+   "flinch-1": 1.1,
+   "flinch-2": 0.98
+  }
  },
  "made": [
   {
@@ -848,8 +852,8 @@
    "h": 724,
    "bytes": 2288531,
    "sha256": "e0f0b0012ac42d54a64b38fa8936543d87ea868be3b807966741c24cd59ba878",
-   "kept": true,
-   "why": "KEPT: rocked back with the front foot lifted, the hand thrown open and the shield arm swung away; then both feet stamped down and the shield back at its front. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+   "kept": false,
+   "why": "NOT IN USE since the lead's ruling of Dec 4, 2026, 10:32 PM MT, which keeps take 2 in its place: no key is cut from it. It was the piece's kept take until then: rocked back with the front foot lifted, the hand thrown open and the shield arm swung away; then both feet stamped down and the shield back at its front. Its rocked-back figure is drawn leaner than the look and of small rounded rubble (MEASURED on the tool's file against the look, on a 50 px grid: the head 0.86, the shield's long side 0.87, the planted foot 0.92). MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
   },
   {
    "file": "t1_shovetell",
@@ -1078,8 +1082,8 @@
    "h": 724,
    "bytes": 2332267,
    "sha256": "18a52418b5bef3fb4b5b29cacfecb8cce500e7ff22c7ea13c1368050bcc60d7b",
-   "kept": false,
-   "why": "NOT IN USE, back with the lead by the condition of the ruling of Dec 4, 2026, 8:57 PM MT: the ONE new take the lead ruled at 8:22 PM MT (large cut blocks, no rubble on the chest). Cut in a trial and MEASURED AFTER the cut on the cut keys (proof/flinch-take-2-measures.json, the marks drawn on the proof sheet; about 2 px a mark). The sheet's two poses are not painted at one size. By the sheet's one factor flinch-1 stands at head 70.9 px, the shield's long side 204.5, the planted foot 137.9 against the rests' 76.0 and 76.0, 237.4 and 228.3, 151.0 and 143.0 (0.93, 0.88, 0.94 of their mean), while flinch-2 stands at 77.5, 225.4, 157.0 (1.02, 0.97, 1.07): no one factor brings both within a twentieth. With flinch-1 alone enlarged by 1.10 it stands at 78.0, 225.0, 151.7 (1.03, 0.97, 1.03 of the mean). Outside a twentieth even so: flinch-2's planted foot against rest-2 and against the mean (1.10, 1.07), flinch-1's foot against rest-2 (1.06), both shields against rest-1 by a hair (0.948, 0.949); the two rests are themselves 4 percent apart in the shield and 5.6 in the foot. flinch-1 and flinch-2 stay cut from take 1 until the lead's word; no third take. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+   "kept": true,
+   "why": "KEPT by the lead's ruling of Dec 4, 2026, 10:32 PM MT (\"the Golem flinch take 2: YES, with a factor a key as you measured (flinch-1 by 1.10, flinch-2 by 0.98, so the foot falls within a twentieth)\"): the ONE new take the lead ruled at 8:22 PM MT (large cut blocks, no rubble on the chest). The sheet's two poses are not painted at one size, so each key is cut by its own factor on top of the sheet's (cut.json, scale: flinch-1 by 1.1, flinch-2 by 0.98). MEASURED AFTER the cut on the cut keys (proof/flinch-take-2-measures.json, the marks drawn on the proof sheet; about 2 px a mark; flinch-2's marks are the trial's carried through its own factor and seen to sit on the same places) against the rests' head 76.0 and 76.0 px, the shield's long side 237.4 and 228.3, the planted foot 151.0 and 143.0: flinch-1 78.0, 225.0, 151.7 (1.026, 0.966, 1.032 of their mean); flinch-2 75.9, 220.9, 153.8 (0.999, 0.949, 1.046 of their mean: the shield a thousandth under the twentieth, inside the marks' 2 px). Outside a twentieth of one rest alone: flinch-2's foot against rest-2 (1.076) and its shield against rest-1 (0.930), flinch-1's foot against rest-2 (1.061) and its shield against rest-1 (0.948); the two rests are themselves 4 percent apart in the shield and 5.6 in the foot. By the sheet's one factor the two stood at 70.9, 204.5, 137.9 and 77.5, 225.4, 157.0. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
   }
  ],
  "keys": [

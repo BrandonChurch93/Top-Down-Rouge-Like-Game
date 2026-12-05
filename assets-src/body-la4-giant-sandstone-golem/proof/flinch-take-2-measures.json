@@ -42,22 +42,22 @@
   },
   "flinch-2": {
    "head": [
-    490,
-    395,
-    567.5,
-    395
+    489.7,
+    402.3,
+    565.6,
+    402.3
    ],
    "shield": [
-    636.5,
-    414,
-    669.5,
-    637
+    633.2,
+    421.0,
+    665.6,
+    639.5
    ],
    "foot": [
-    544,
-    712,
-    701,
-    712
+    542.6,
+    713.0,
+    696.4,
+    713.0
    ]
   },
   "rest-2": {
@@ -93,9 +93,9 @@
    "foot": 151.7
   },
   "flinch-2": {
-   "head": 77.5,
-   "shield": 225.4,
-   "foot": 157.0
+   "head": 75.9,
+   "shield": 220.9,
+   "foot": 153.8
   },
   "rest-2": {
    "head": 76.0,
@@ -126,52 +126,24 @@
   },
   "flinch-2": {
    "head": {
-    "px": 77.5,
-    "ofRest1": 1.02,
-    "ofRest2": 1.02,
-    "ofTheirMean": 1.02
+    "px": 75.9,
+    "ofRest1": 0.999,
+    "ofRest2": 0.999,
+    "ofTheirMean": 0.999
    },
    "shield": {
-    "px": 225.4,
-    "ofRest1": 0.949,
-    "ofRest2": 0.987,
-    "ofTheirMean": 0.968
+    "px": 220.9,
+    "ofRest1": 0.93,
+    "ofRest2": 0.968,
+    "ofTheirMean": 0.949
    },
    "foot": {
-    "px": 157.0,
-    "ofRest1": 1.04,
-    "ofRest2": 1.098,
-    "ofTheirMean": 1.068
+    "px": 153.8,
+    "ofRest1": 1.019,
+    "ofRest2": 1.076,
+    "ofTheirMean": 1.046
    }
   }
  },
- "grid": "50 px lines; the marks read on a 10 px grid at 4 and 6 times",
- "cut": {
-  "tool": "a trial copy of dev/build.py with one more factor a key; NOT in the tree",
-  "sheetFactor": 0.63482,
-  "flinch-1": 1.1,
-  "flinch-2": 1.0,
-  "pxAL": 222.7,
-  "trialKeys": "proof/flinch-take-2-trial/ (flinch-1, flinch-2 and their edge frames as the trial cut them; keys/ holds take 1)"
- },
- "flinch1ByTheSheetsOneFactor": {
-  "head": {
-   "px": 70.9,
-   "ofTheirMean": 0.933
-  },
-  "shield": {
-   "px": 204.5,
-   "ofTheirMean": 0.878
-  },
-  "foot": {
-   "px": 137.9,
-   "ofTheirMean": 0.938
-  }
- },
- "theRestsApart": {
-  "head": 1.0,
-  "shield": 1.04,
-  "foot": 1.056
- },
- "readingError": "about 2 px a mark"
+ "grid": "50 px lines; the marks read on a 10 px grid at 4 and 6 times"
 }
