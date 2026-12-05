@@ -13,7 +13,8 @@
 //   --level LA1.2                               another level than the committed replay's (a level the data names): the
 //                                               rides are recorded on it; a body whose fight the level does not hold
 //                                               has no moment there and the tool says NONE (the Hound and the Rammer
-//                                               giants stand in other levels of their land than the committed replay's)
+//                                               giants and the Houndmaster stand in other levels of their land than the
+//                                               committed replay's)
 // One tool rules what a window shows (the lead's ruling of Dec 3, 2026, 5:21 PM MT), so nothing of the page of
 // this folder is used here: (1) a ride a window is RECORDED on this tree, begun in that window's own shape, by the
 // capture agent's own library, unedited (tools/lib/judged-ride.mjs: windowStart, recordRide; the level and the seed
@@ -75,6 +76,7 @@ const BODIES = {
   captain: { part: 'body-la1-ironclad-captain', elite: true, said: 'Ironclad Captain' },
   hound: { part: 'body-la1-giant-gargoyle-hound', elite: false, said: 'Giant Gargoyle Hound' },
   rammer: { part: 'body-la1-giant-battering-rammer', elite: false, said: 'Giant Battering Rammer' },
+  houndmaster: { part: 'body-la1-houndmaster', elite: true, said: 'Houndmaster' },
 };
 for (const b of Object.values(BODIES)) { b.look = KEYS[b.part].look; b.top = TOPS[b.part]; b.L = JSON.parse(readFileSync(at(`assets-src/${b.part}/part.json`), 'utf8')).size.L; }
 /**
@@ -102,11 +104,15 @@ const MOMENTS = [
   { words: 'Captain Shield-Wall Rally tell', body: 'captain', card: 'Shield-Wall Rally' },
   { words: 'Captain Shield-Wall Rally strike', body: 'captain', card: 'Shield-Wall Rally', hand: 'strike', key: TOP_KEY.captain },
   { words: 'Captain frozen', body: 'captain', frozen: true },
+  { words: 'Houndmaster Kennel Call tell', body: 'houndmaster', card: 'Kennel Call' },
+  { words: 'Houndmaster Chain-Collar Lash tell', body: 'houndmaster', card: 'Chain-Collar Lash', key: TOP_KEY.houndmaster },
+  { words: 'Houndmaster frozen', body: 'houndmaster', frozen: true },
   { words: 'Boar hit', body: 'giant', hit: true },
   { words: 'Ogre hit', body: 'ogre', hit: true },
   { words: 'Captain hit', body: 'captain', hit: true },
   { words: 'Hound hit', body: 'hound', hit: true },
   { words: 'Rammer hit', body: 'rammer', hit: true },
+  { words: 'Houndmaster hit', body: 'houndmaster', hit: true },
 ].filter((m) => (a.hits !== undefined || !m.hit) && (typeof a.moments !== 'string' || a.moments.split(',').some((w) => m.words.includes(w.trim()))));
 if (MOMENTS.length === 0) { console.error(`window moments: no moment holds one of "${a.moments}"${a.hits === undefined ? ' (the hits are made with --hits)' : ''}`); process.exit(1); }
 /** The words of the player's `flashing` a hit is drawn under, the setting's start first (tools/view.mjs draws under it where no word is given). */
@@ -149,7 +155,10 @@ try {
   const { sim, data } = rules;
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
   const captain = (await rules.load('src/world/bodies/big/captain.ts')).captainBody();
-  const cardName = (i) => captain.clips.attacks[i]?.names[0] ?? '';
+  const houndmaster = (await rules.load('src/world/bodies/big/houndmaster.ts')).houndmasterBody();
+  /** The name of an elite's card by its place among his cards: each elite's own (the Captain's, the Houndmaster's). */
+  const ELITES = { captain, houndmaster };
+  const cardName = (body, i) => ELITES[body]?.clips.attacks[i]?.names[0] ?? '';
   const kinds = await rules.load('src/scenes/level/kinds.ts');
   const flashTicks = sim.ticksOf(kinds.hitFlashS());
   /** The ticks a hit must stand clear of the one before it for the scene to begin a flash at it: the flash's length and the rest between two. */
@@ -225,7 +234,7 @@ try {
           let tell = null;
           if (body.elite) {
             const bag = e.ai?.elite;
-            if (bag && bag.st === (m.hand ?? 'tell') && cardName(bag.card) === m.card) tell = { until: bag.until, said: `${m.hand ?? 'tell'} of ${m.card} (card ${bag.card})` };
+            if (bag && bag.st === (m.hand ?? 'tell') && cardName(m.body, bag.card) === m.card) tell = { until: bag.until, said: `${m.hand ?? 'tell'} of ${m.card} (card ${bag.card})` };
           } else if (own && st.boss.stage === 'fight') {
             loops[m.body] = Math.max(loops[m.body] ?? 0, own.loop ?? 0);
             if (own.phase === 'tell' && own.attack === m.attack && m.loop(own.loop ?? 0)) tell = { until: own.until, said: `tell of ${m.attack}, loop ${own.loop} step ${own.step}${own.rose ? ', risen' : ''}` };
