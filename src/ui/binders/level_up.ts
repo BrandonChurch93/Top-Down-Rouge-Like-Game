@@ -1,6 +1,7 @@
 // The binder of the Level up hand and of its Banish prompt. See src/ui/bind.ts for a binder's shape.
-import { settingNumber, weapons } from '../../data/index';
+import { settingNumber } from '../../data/index';
 import { SKIP_FLOOR_XP } from '../../sim/cards/index';
+import { factsOf } from '../../sim/weapons/recipes';
 import type { HandCard, State } from '../../sim/contract/index';
 import { bindHud, byKey, each, kids, setPips, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
@@ -26,7 +27,7 @@ function cardParts(card: LayoutElement): Record<string, LayoutElement | undefine
     else if (/ kind$/.test(el.name)) out['kind'] = el;
     else if (/ art$/.test(el.name) && el.picture !== undefined) out['art'] = el;
     else if (/ rank words$/.test(el.name)) out['rankWords'] = el;
-    else if (/ rank$/.test(el.name)) pips = kids(el);
+    else if (/ rank$/.test(el.name)) { out['rank'] = el; pips = kids(el); }
     else if (/^badge /.test(el.name)) badges.push(el);
     else if (/ (stat \d+|description)$/.test(el.name)) body.push(el);
     else if (/ foot \d+ picture \d+$/.test(el.name)) pictures.push(el);
@@ -65,7 +66,10 @@ const HAIR = 1 / 100;
  * their lowest line and their lower edge and between a body's end and the foot rule under it, the step from one
  * foot picture to the next, and the width of a tag by its words.
  */
-interface CardForm { statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number }
+/** The head of a card of the file as the file holds it: its name's box and how the name is set, its element's pill where it has one, its rank words' box. */
+interface HeadSample { name: Box; align: string | undefined; pill: LayoutElement | undefined; rankWords: Box | undefined }
+
+interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number }
 
 /** The foot rule lies under the body (the upright forms), not beside it (the sideways phone's row). */
 function footsUnderBody(p: ReturnType<typeof cardParts>): boolean {
@@ -74,7 +78,17 @@ function footsUnderBody(p: ReturnType<typeof cardParts>): boolean {
   return body !== undefined && rule !== undefined && rule[X] + rule[WIDTH] > body[X] && rule[X] <= body[X] + body[WIDTH];
 }
 
-function formOf(cards: LayoutElement[], file: BindContext['file']): CardForm {
+function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutElement[] = cards): CardForm {
+  // The heads and the pills' widths, from every card of the file (`all`), copied before a card is bound.
+  const heads: HeadSample[] = [];
+  const pillWidths: Record<string, number> = {};
+  for (const card of all) {
+    const p = cardParts(card);
+    const name = boxOf(p['name']);
+    const pill = p['kind'];
+    if (name !== undefined) heads.push({ name: [...name], align: p['name']!.align, pill: pill === undefined ? undefined : structuredClone(pill), rankWords: p['rankWords']?.box === undefined ? undefined : [...p['rankWords'].box] as Box });
+    if (pill?.text_key !== undefined && pill.box !== undefined) pillWidths[pill.text_key] ??= pill.box[WIDTH]!;
+  }
   const parts = cards.flatMap((el) => kids(el));
   let pad = Infinity;
   let ruleGap = Infinity;
@@ -96,6 +110,7 @@ function formOf(cards: LayoutElement[], file: BindContext['file']): CardForm {
     for (const tag of p.badges) if (tag.text_key !== undefined && tag.box !== undefined) tagWidths[tag.text_key] ??= tag.box[WIDTH]!;
   }
   return {
+    heads, pillWidths,
     statHeight: parts.find((k) => / stat \d+$/.test(k.name))?.box?.[HEIGHT], descLines: parts.find((k) => / description$/.test(k.name))?.lines, footLine,
     pad: Number.isFinite(pad) ? Math.max(0, pad) : 0, ruleGap: Number.isFinite(ruleGap) ? Math.max(0, ruleGap) : 0, picStep, tagWidths,
     drawn: (el, size) => sizeAt(el, file, size),
@@ -204,6 +219,116 @@ function bindTags(card: LayoutElement, places: LayoutElement[], keys: string[], 
   card.children = [...kids(card).filter((k) => !places.includes(k)), ...made];
 }
 
+/** The head of an element's key (game-plan/GAME-PLAN-text.md l.761 to l.770, `card.element.steel` and its five fellows). */
+const ELEMENT_KEY = 'card.element.';
+
+/**
+ * How wide the pill of an element's word is: as the file draws that word where a card of it does; else as the
+ * file's pill of the word nearest in length, a letter's share wider or narrower by each letter of difference
+ * (the stand-in face's share, as the foot's words are told; not a value of the game).
+ */
+function pillWidth(key: string, pattern: LayoutElement, form: CardForm): number {
+  const known = form.pillWidths[key];
+  if (known !== undefined) return known;
+  const letters = words(key).length;
+  const [near] = Object.entries(form.pillWidths).sort((a, b) => Math.abs(words(a[0]).length - letters) - Math.abs(words(b[0]).length - letters) || a[0].localeCompare(b[0]));
+  if (near === undefined) return pattern.box?.[WIDTH] ?? 0;
+  return near[1] + (letters - words(near[0]).length) * form.drawn(pattern, pattern.size ?? 0) * GLYPH_SHARE;
+}
+
+/**
+ * The element's pill of a card's head (the lead's order of Dec 5, 2026, 9:24 AM MT: a weapon's card shows the
+ * element the rules hold for it, a relic's shows none; research/round7/compose/look/level_up/RULES.md l.87,
+ * "its picture, name, kind pill, rank words, pips and badges", l.107, "the element (`Steel`, `Holy`) on
+ * `pill.pale`"). `key` is the word's key, or null for a card with no element.
+ *
+ * A card stands in any place, so the head is laid by what the card is, not by what the place's sample was. The
+ * composed files hold two heads, and the form of each is read from the file's own cards (`form.heads`):
+ * UNDER THE NAME (the iPad, the computer): name, pill, rank words, pips, one under the other, the whole head
+ * centred where the file centres it. A pill that comes takes the room the file's card with a pill gives it
+ * (over it and under it) and one that goes leaves the room the file's card without one keeps between its name
+ * and its rank words; the name goes up or down by half of the change and the lines under it the other way, so
+ * the head's middle stays.
+ * BESIDE THE NAME (the two phones): the pill at the end of the name's line; the name is as wide as the pill
+ * and the gap before it leave. A pill that goes gives the name its width back.
+ * Where the place's sample is of the card's own kind only the word and the pill's width change.
+ */
+function layElement(card: LayoutElement, p: ReturnType<typeof cardParts>, key: string | null, form: CardForm): void {
+  const name = p['name'];
+  const nameBox = boxOf(name);
+  const own = p['kind'];
+  const ownBox = boxOf(own);
+  const endOfName = nameBox === undefined ? 0 : nameBox[Y] + nameBox[HEIGHT];
+  // The file's card of a kind that is of this card's form: its name set as this one's (a file holds rows and an
+  // open choice's pane side by side on the iPad at 150%: the rows from the left, the pane's centred), and of
+  // those the one whose name is as high as this one's (as many lines), else the first.
+  const like = (heads: HeadSample[]): HeadSample | undefined => {
+    const set = heads.filter((h) => h.align === name?.align);
+    const of = set.length > 0 ? set : heads;
+    return of.find((h) => nameBox !== undefined && Math.abs(h.name[HEIGHT] - nameBox[HEIGHT]) <= HAIR) ?? of[0];
+  };
+  // The lines under the name move by `down`, the name by as much the other way.
+  const spread = (down: number): void => {
+    if (name !== undefined && nameBox !== undefined) name.box = [nameBox[X], nameBox[Y] - down, nameBox[WIDTH], nameBox[HEIGHT]];
+    for (const line of [p['rankWords'], p['rank']]) if (line?.box !== undefined) line.box = line.box.map((v, i) => (i === Y ? v + down : v));
+  };
+  const beside = (pill: Box, of: Box): boolean => pill[Y] < of[Y] + of[HEIGHT] - HAIR;
+
+  if (key === null) {
+    if (own === undefined) return;
+    own.hidden = true;
+    if (name === undefined || nameBox === undefined || ownBox === undefined) return;
+    if (beside(ownBox, nameBox)) { name.box = [nameBox[X], nameBox[Y], ownBox[X] + ownBox[WIDTH] - nameBox[X], nameBox[HEIGHT]]; return; }
+    const rankWords = boxOf(p['rankWords']);
+    if (rankWords === undefined) return;
+    const plain = like(form.heads.filter((h) => h.pill === undefined && h.rankWords !== undefined));
+    const kept = plain === undefined ? ownBox[Y] - endOfName : plain.rankWords![Y] - (plain.name[Y] + plain.name[HEIGHT]);
+    spread(-(rankWords[Y] - endOfName - kept) / 2);
+    return;
+  }
+
+  if (own !== undefined && ownBox !== undefined) {
+    own.text_key = key;
+    delete own.text;
+    delete own.vars;
+    const width = pillWidth(key, own, form);
+    if (nameBox !== undefined && name !== undefined && beside(ownBox, nameBox)) {
+      const gap = ownBox[X] - (nameBox[X] + nameBox[WIDTH]);
+      const x = ownBox[X] + ownBox[WIDTH] - width;
+      own.box = [x, ownBox[Y], width, ownBox[HEIGHT]];
+      name.box = [nameBox[X], nameBox[Y], x - gap - nameBox[X], nameBox[HEIGHT]];
+    } else own.box = [ownBox[X] + (ownBox[WIDTH] - width) / 2, ownBox[Y], width, ownBox[HEIGHT]];
+    return;
+  }
+  const from = like(form.heads.filter((h) => h.pill?.box !== undefined));
+  if (from === undefined || name === undefined || nameBox === undefined) return;
+  const pill = structuredClone(from.pill!);
+  const sample = pill.box as Box;
+  pill.name = `${card.name.replace(/^card /, '')} kind`;
+  pill.text_key = key;
+  delete pill.text;
+  delete pill.vars;
+  delete pill.hidden;
+  const width = pillWidth(key, pill, form);
+  if (beside(sample, from.name)) {
+    const gap = sample[X] - (from.name[X] + from.name[WIDTH]);
+    const x = nameBox[X] + nameBox[WIDTH] - width;
+    pill.box = [x, nameBox[Y] + sample[Y] - from.name[Y], width, sample[HEIGHT]];
+    name.box = [nameBox[X], nameBox[Y], x - gap - nameBox[X], nameBox[HEIGHT]];
+  } else {
+    const over = sample[Y] - (from.name[Y] + from.name[HEIGHT]);
+    const below = from.rankWords === undefined ? over : from.rankWords[Y] - (sample[Y] + sample[HEIGHT]);
+    const rankWords = boxOf(p['rankWords']);
+    const now = rankWords === undefined ? 0 : rankWords[Y] - endOfName;
+    const down = (over + sample[HEIGHT] + below - now) / 2;
+    spread(down);
+    // The pill's middle stands from the name's middle as the file's card with a pill has it.
+    const middle = nameBox[X] + nameBox[WIDTH] / 2 + (sample[X] + sample[WIDTH] / 2) - (from.name[X] + from.name[WIDTH] / 2);
+    pill.box = [middle - width / 2, endOfName - down + over, width, sample[HEIGHT]];
+  }
+  card.children = [...kids(card), pill];
+}
+
 function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm, found = false): void {
   const p = cardParts(card);
   card.name = `card ${c.item ?? c.kind}`;
@@ -244,8 +369,10 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   // is named by that pattern, so a place whose sample is an item never shows that item on a Heal or a Gold card.
   if (p['art']) showItem(p['art'], fallback ? `${FALLBACK_ART}${c.kind}` : c.item ?? '');
   if (p['name']) setText(p['name'], fallback ? words(`run.card.fallback_${c.kind}_name`) : nameOf(c.item ?? ''));
-  const element = c.kind === 'weapon' && c.item !== null ? (weapons[c.item] as unknown as { element?: string } | undefined)?.element : undefined;
-  if (p['kind']) { if (element !== undefined) p['kind'].text_key = `card.element.${element.toLowerCase()}`; else p['kind'].hidden = true; }
+  // The element: the one the rules read (src/sim/weapons/recipes.ts `factsOf`, the weapon table of the systems
+  // file), so the card and the rules cannot differ; the word by its key (game-plan/GAME-PLAN-text.md l.761).
+  const element = c.kind === 'weapon' && c.item !== null ? factsOf(c.item)?.element : undefined;
+  layElement(card, p, element === undefined ? null : `${ELEMENT_KEY}${element.toLowerCase()}`, form);
   if (p['rankWords']) {
     if (fallback) p['rankWords'].hidden = true;
     else if (c.isNew) { p['rankWords'].text_key = 'run.card.rank_new'; delete p['rankWords'].vars; }
@@ -327,7 +454,7 @@ function bindBanish(elements: LayoutElement[], { state, file }: BindContext & { 
   const name = c.item === null ? '' : nameOf(c.item);
   for (const key of ['run.card.banish_title', 'run.card.banish_carried', 'run.card.banish_new']) setVars(elements, key, { item: name, name, weapon: name });
   const card = [...each(elements)].find(isCard);
-  if (card) bindCard(card, c, state.meta.level.land, formOf([card], file), isLoan(state, c));
+  if (card) bindCard(card, c, state.meta.level.land, formOf([card], file, [...each(elements)].filter(isCard)), isLoan(state, c));
 }
 export const bind: Binder = (elements, ctx) => {
   const { state } = ctx;

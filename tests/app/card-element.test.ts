@@ -105,7 +105,9 @@ describe('a weapon\'s card shows the element the rules hold for it; a relic\'s c
         // The file itself shows both heads, so the form of each is the file's own.
         expect(withPill.length, `${moment}: a card with a pill`).toBeGreaterThan(0);
         expect(plain.length, `${moment}: a card with none`).toBeGreaterThan(0);
-        const stacked = under(withPill[0]!);
+        // The form of a place: its own card's where that holds a pill, else the form of the file's card with a pill
+        // whose name is set as the place's (a file of the iPad at 150% holds rows and an open choice's pane).
+        const stackedAt = (place: number): boolean => { const own = headOf(samples[place]!); return under(own.pill !== undefined ? own : withPill.find((h) => h.name!.align === own.name?.align) ?? withPill[0]!); };
         const hand = (cards: HandCard[]): LayoutElement[] => { setHand(state, cards); return cardsOf(bound('level_up', file, state, ui, true).elements); };
 
         for (const id of weaponIds) {
@@ -123,7 +125,7 @@ describe('a weapon\'s card shows the element the rules hold for it; a relic\'s c
             for (const line of [head.name, head.rankWords, head.rank]) if (line !== undefined && crosses(pill, line)) found.push(`${where}: the pill lies on "${line.name}"`);
             // The head stands where the file's own card stands in that place: centred as it was (under the name), or the pill at the end of the name's line (beside it).
             const sample = headOf(samples[place]!);
-            if (stacked) {
+            if (stackedAt(place)) {
               const [was, is] = [blockOf(sample), blockOf(head)];
               if (Math.abs(was.from + was.to - is.from - is.to) > 2 * HAIR) found.push(`${where}: the head's middle moved from ${(was.from + was.to) / 2} to ${(is.from + is.to) / 2}`);
             } else if (Math.abs(right(pill) - right(sample.pill ?? sample.name!)) > HAIR) found.push(`${where}: the pill ends at ${right(pill)}, the line at ${right(sample.pill ?? sample.name!)}`);
@@ -139,10 +141,10 @@ describe('a weapon\'s card shows the element the rules hold for it; a relic\'s c
           if (what !== 'relic') return;
           // No room is kept for the pill: the lines stand as a card of the file without one holds them.
           const sample = headOf(samples[place]!);
-          if (stacked) {
+          if (stackedAt(place)) {
             const [was, is] = [blockOf(sample), blockOf(head)];
             if (Math.abs(was.from + was.to - is.from - is.to) > 2 * HAIR) found.push(`${where}: the head's middle moved from ${(was.from + was.to) / 2} to ${(is.from + is.to) / 2}`);
-            const like = plain.find((h) => Math.abs(h.name!.box![HEIGHT]! - head.name!.box![HEIGHT]!) <= HAIR);
+            const like = plain.filter((h) => h.name!.align === head.name!.align).find((h) => Math.abs(h.name!.box![HEIGHT]! - head.name!.box![HEIGHT]!) <= HAIR);
             if (like !== undefined) { const [a, b] = [blockOf(like), blockOf(head)]; if (Math.abs((a.to - a.from) - (b.to - b.from)) > HAIR) found.push(`${where}: the head is ${b.to - b.from} high, the file's card without a pill ${a.to - a.from}`); }
           } else if (Math.abs(right(head.name!) - right(sample.pill ?? sample.name!)) > HAIR) found.push(`${where}: the name ends at ${right(head.name!)}, the line at ${right(sample.pill ?? sample.name!)}`);
         });
