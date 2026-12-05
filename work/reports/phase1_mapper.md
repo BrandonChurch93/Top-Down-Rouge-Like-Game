@@ -1,6 +1,6 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
-## OWED rev 129, HANDED IN (10:22 AM MT, Dec 5, 2026): the landing rev of T47 on main 1fe21cdc, with the rows of this morning
+## OWED rev 129, HANDED IN (10:21 AM MT, Dec 5, 2026): the landing rev of T47 on main 1fe21cdc, with the rows of this morning
 
 - `src/data/MANIFEST.json`: NOT MOVED by me. The landing of T47 moves no file of `src/data/` over 5c604899 (MEASURED by `git diff --name-only 5c604899 1fe21cdc -- src/data`, empty).
 - MAIN 1fe21cdc332245c9fd7e1812825e96689e230025 is held by both my branches: `agent/phase2-map` was moved forward to main itself at 9:57 AM MT (no merge commit: rev 128 79d644da stood under that main by the trial's union); `agent/parts` holds it by the merge c58353bcb15136d7cf197f4e1f51abf986045fee.
