@@ -27,6 +27,13 @@ import { FlatPicture } from './flat-picture';
 import { GrownBoxes, LaidBoxes } from './laid-box';
 import type { LaidBox } from '../../contracts/world';
 
+/** The name of the scene's one picture that no pixel shows (LevelView, `warm`; R134): the scene's child, after the field and before the frame. */
+export const WARM_PICTURE = 'warm';
+/** The name of the scene's one pixel under a filter of the ground cap's class, shown before a ride's first step alone (LevelView, `warmCap`; R134). */
+export const WARM_CAP = 'warm cap';
+/** How far that picture lies clear of the canvas's first corner, in pixels of the canvas. A measure of the card, no number of the game. */
+const WARM_CLEAR_PX = 1;
+
 /**
  * The label of the one layer of the ground looks (kit/REQUESTS.md R70; kinds.ts, GROUND_SHAPE_LOOKS,
  * groundAlphaMax): a child of a picture's box that holds every part of the knight's weapons' shapes that lie
@@ -226,11 +233,56 @@ export class LevelView implements LevelScene {
   private painting = false;
   private readonly onPainter = (on: boolean): void => { this.painting = on; };
 
+  /**
+   * NO WAIT INSIDE A RIDE (R134, the lead's order of Dec 5, 2026, 12:51 AM MT: "that program is made before
+   * the ride's first step (at the land's load: your choice of one flat picture drawn off the screen or the
+   * program made outright)"; its mail of 12:59 AM MT: the warm-up draws "one flat picture through the SAME
+   * path the game's sink uses (same program, same blend, same batch kind as shapeOf lays)").
+   * THE FAULT (MEASURED by the third helper on the built page of main f66c178e): the card makes the batch
+   * program of a shape in one colour (flat-picture.ts) when a batcher first draws by it, which was the first
+   * flat picture of a ride, a hit's flash: one picture of the ride stood 617 to 717 ms for it.
+   * THE WAY, of the two the order names: ONE FLAT PICTURE DRAWN OFF THE SCREEN. It is a picture of the
+   * scene's own kind with the word (FlatPicture, flat), drawn by the scene's own pipe into the batch the
+   * field's pictures lie in, as `shapeOf` lays one (laid over, whole strength), of the engine's own one
+   * white pixel (no texture of the scene's), a pixel clear of the canvas's first corner: on no pixel of it.
+   * It stands in every picture of the scene, so the batcher draws by the program with the word from the
+   * scene's first picture on: the land's first picture, which the app draws with no step and waits for
+   * (src/app/game.ts, loop; src/app/frame-clock.ts, onePicture), so the program is made before the ride's
+   * clock begins; and the pictures laid again after a lost drawing context are drawn by it at once, too.
+   * It is no part of the field: it is the scene's own child after the field and the picture before a cut,
+   * before the frame, and in no list of the model.
+   */
+  private readonly warm = new FlatPicture(Texture.WHITE);
+  /**
+   * THE SAME for the program of the ground looks' cap (groundOf, `cap`; the engine's AlphaFilter), which the
+   * card made at the first ground look of a ride (MEASURED on the built page of cc2187bb, the upright phone,
+   * the stored ride la1-1-all-seed-0: at step 699; dev/programs.mjs). One pixel of the engine's own white
+   * under a filter of the cap's class and the cap's own settings at strength none: the filter is run, by the
+   * cap's program, and what it lays is nothing (a filter whose picture lies outside the canvas is not run
+   * at all, so this one lies on the canvas's first pixel and changes it by nothing). It stands in the
+   * pictures drawn before a ride's first step alone (reset shows it, tick hides it): a filter is a pass of
+   * its own in every picture it stands in, so it is not left standing as the flat picture is.
+   * NOT CURED BY IT (a row of the report): after a lost drawing context inside a ride the cap's program is
+   * made again at the next ground look.
+   */
+  private readonly warmCap = new Container();
+
   constructor() {
     this.root.addChild(this.world.box);
     this.root.addChild(this.ghost.box);
-    this.root.addChild(this.frame);
     this.ghost.box.visible = false;
+    this.warm.label = WARM_PICTURE;
+    this.warm.flat = true;
+    // Its last corner a pixel short of the canvas's first: the whole of it lies outside.
+    this.warm.anchor.set(1, 1);
+    this.warm.position.set(-WARM_CLEAR_PX, -WARM_CLEAR_PX);
+    this.root.addChild(this.warm);
+    this.warmCap.label = WARM_CAP;
+    this.warmCap.addChild(new FlatPicture(Texture.WHITE));
+    this.warmCap.filters = [new AlphaFilter({ alpha: 0, resolution: 'inherit', antialias: 'inherit' })];
+    this.root.addChild(this.warmCap);
+    // The frame of a diagnostic view stays the scene's last child, over all.
+    this.root.addChild(this.frame);
   }
 
   /**
@@ -348,6 +400,8 @@ export class LevelView implements LevelScene {
   }
 
   tick(state: State, events: readonly SimEvent[]): void {
+    // A ride's first step is taken: the cap's program was made by the pictures before it (warmCap).
+    this.warmCap.visible = false;
     this.model.tick(state, events);
   }
 
@@ -955,6 +1009,7 @@ export class LevelView implements LevelScene {
 
   reset(): void {
     this.model.reset();
+    this.warmCap.visible = true;
     this.endGate = -1;
     delete this.sink.sinceEnd;
     this.hide(this.world, 0);
