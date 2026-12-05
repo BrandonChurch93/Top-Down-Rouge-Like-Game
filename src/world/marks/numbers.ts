@@ -1080,6 +1080,21 @@ export const COMING = { clearInLines: 1 } as const;
 // 0.32 L outside the wall, 4 px wide: two thirds of the dark edge): the ticks of the ring's band.
 export const ARENA_TICKS = { stepDegWarning: 20, stepDeg: 12, fromL: 0.1, toL: 0.32, widthInDarks: 2 / 3 } as const;
 
+// THE CHEVRONS' REDUCED-MOTION STEP (game-plan/GAME-PLAN-settings.md l.103: "a steady positional step at 0%,
+// 50% and 90% of the authored tell can replace smooth travel, with the endpoint reached at the same release
+// event"; the lead's ruling of Dec 5, 2026, 4:02 PM MT: "the lead point stands at tell 0, 50 and 90 of 100,
+// no slide, no strength change"). The three steps are the data's (`reduce_motion_mark_step1_pct`, `2`, `3`),
+// read once. A row says Reduce Motion by the contract's bit (src/contracts/world.ts, WorldFlags.reduceMotion).
+export const REDUCE_MOTION_BIT = 4096;
+let chevronSteps: readonly number[] | undefined;
+/** The share of the tell at which a lane's chevrons stand with Reduce Motion on: the last of the data's steps the tell has reached. */
+export function chevronStep(p: number): number {
+  chevronSteps ??= [proseNumber('reduce_motion_mark_step1_pct'), proseNumber('reduce_motion_mark_step2_pct'), proseNumber('reduce_motion_mark_step3_pct')].map((v) => v / 100).sort((a, b) => a - b);
+  let at = chevronSteps[0]!;
+  for (const step of chevronSteps) if (p >= step) at = step;
+  return at;
+}
+
 // THE BOLT'S TRACK (game-plan/GAME-PLAN-settings.md l.150 to l.159, "The Bolt's track"; the picture Brandon
 // chose, "the warning line of a shot": "It shows the whole path at once. The bright part runs out from the
 // shooter; when it reaches the far end, the shot flies. Chosen: the bright part has a thin dark edge"; the

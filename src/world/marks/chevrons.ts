@@ -40,7 +40,7 @@
 // attacker's end: more come in there as the tell runs, and at release they cover the lane.
 // It reads no clock: where they stand is the tell's share alone. It never throws.
 import { right } from './hole';
-import { CHEVRON } from './numbers';
+import { CHEVRON, chevronStep } from './numbers';
 import { laneFrame, type Card, type Lay } from './shapes';
 
 /** The widths of a mark's paint that the chevrons read, in L (paint.ts, Widths). */
@@ -50,9 +50,11 @@ interface Lines { readonly dark: number; readonly pale: number; readonly surroun
  * How a lane's chevrons are asked. `train`: a crossing's train, else a lane's two. `filled`: the broad look,
  * else the fixture's thin two. `groups`, of a filled train alone (the third sheet's ways, numbers.ts, PICK
  * 66): `threes`, groups of the named count with a gap as long as a group; `lead`, the lead group alone;
- * absent, a chevron at every step.
+ * absent, a chevron at every step. `stepped`: Reduce Motion is on (GAME-PLAN-settings.md l.103): the chevrons
+ * stand where they stand at the last of the data's steps the tell has reached (numbers.ts, chevronStep), so
+ * none slides and a train's count steps with its lead point.
  */
-export interface ChevronAsk { readonly train: boolean; readonly filled: boolean; readonly groups?: 'threes' | 'lead' }
+export interface ChevronAsk { readonly train: boolean; readonly filled: boolean; readonly groups?: 'threes' | 'lead'; readonly stepped?: boolean }
 
 /** A lane's two, in the look the lever names (numbers.ts, CHEVRON.filled). */
 export const THE_TWO: ChevronAsk = { train: false, filled: CHEVRON.filled };
@@ -65,7 +67,8 @@ export const THE_TWO: ChevronAsk = { train: false, filled: CHEVRON.filled };
  */
 export function laneChevrons(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale: Lay, outsetL: number, w: Lines, ask: ChevronAsk = THE_TWO, fill: Lay = pale): boolean {
   if (!(card.r >= 0)) return false;
-  return ask.filled ? sharp(card, p, dark, pale, fill, outsetL, w, ask) : open(card, p, dark, pale, outsetL, w, ask);
+  const at = ask.stepped ? chevronStep(p) : p;
+  return ask.filled ? sharp(card, at, dark, pale, fill, outsetL, w, ask) : open(card, at, dark, pale, outsetL, w, ask);
 }
 
 /** The fixture's thin open chevrons: a lane's two, or a train of twos. */

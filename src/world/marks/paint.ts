@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, SOLID, SPARK, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
@@ -709,6 +709,9 @@ const WAYS_A: ReadonlyMap<string, WayA> = new Map<string, WayA>(
   ]),
 );
 
+/** The same words with Reduce Motion on: each asks its chevrons stepped (chevrons.ts, ChevronAsk.stepped). */
+const WAYS_A_STEPPED: ReadonlyMap<string, WayA> = new Map<string, WayA>([...WAYS_A].map(([word, ask]): [string, WayA] => [word, { ...ask, stepped: true }]));
+
 /**
  * How an item's tell wears way A's travelling chevrons, or null where it wears none: it is a lane, in its
  * tell, and carries a word of them (CHEVRON.word: a lane's two; CHEVRON.train: a crossing's train). The
@@ -716,7 +719,8 @@ const WAYS_A: ReadonlyMap<string, WayA> = new Map<string, WayA>(
  */
 function wayAOf(it: WorldItem, card: Card): WayA | null {
   if (it.form === 'live' || card.kind !== 'lane' || it.mark === undefined) return null;
-  return WAYS_A.get(it.mark) ?? null;
+  // Reduce Motion (the row's bit; GAME-PLAN-settings.md l.103): the same chevrons, standing at the data's steps.
+  return ((it.flags & REDUCE_MOTION_BIT) !== 0 ? WAYS_A_STEPPED : WAYS_A).get(it.mark) ?? null;
 }
 
 /**
