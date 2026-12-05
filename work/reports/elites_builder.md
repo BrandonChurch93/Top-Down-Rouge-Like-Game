@@ -2,6 +2,27 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 38, the word ridge in the ask, a child for T49 (Dec 5, 2026, 2:14 PM MT), branch agent/elites-ridge-what (also agent/elites), code rev 776bfe264cc6988bd717f07477d5063fe7e127e4
+
+Over 61772215 (ELITES 37 9003a4bd with main c2535c66 merged): be47be6d the merge of the contract's T49 words
+(agent/contract-t49 35cd2309, which the rides head holds), 855b8ebe red, 776bfe26 rule.
+- 855b8ebe red, tests/sim/enemies/elites/ridge-crest.test.ts alone: 2 failed, 45 passed (the ask's what undefined).
+- 776bfe26 rule: the Scarab-Guard's Sand Ridge says `what: 'ridge'` in its field.raise ask (play.ts, packRidges).
+  The file alone: 47 passed. The ask is no state; the field copies the word onto the barrier in its own rev
+  (646feb69, STATED by the lead) and Barrier.what is state there. Nothing of mine reads it.
+MEASURED on 776bfe26, 2:10 to 2:13 PM MT: tsc 0; the quick list 214 files, 4,279 passed, 1 skipped, 0 failed
+(161.84 s). NOT RUN: whole npm test, build, anything on a head that holds the field's 646feb69.
+
+WHICH LEVELS RAISE MY RIDGE (the lead's (a) of 2:11 PM), READ from the data, not run: the elite's Sand Ridge is the
+Obsidian Scarab-Guard's alone (his two cards), and src/data/rosters.json names him in the roster of LA4 alone (land
+4, body 47, "Named Elite 1"): the levels of LA4 on which he arrives. The regulars' Sand Ridge (enemies/ridges.ts,
+the enemies' builder's) is LA4's land rule too. The stored rides on the rides head f9ef8c6b are ten files, four in
+replays/ and six in judged/, every one la1-1: none rides LA4. So my word moves no stored ride: the lead's (c).
+bots/out/levels.md holds rows of LA4.1 to LA4.10; the rows I read hold counts and "the same end", no hash; whether
+a test holds a hash of an LA4 ride is UNKNOWN.
+
+PICKS: 82, unchanged.
+
 ## ON THE RIDES HEAD trial/t49-rides f9ef8c6b9f0766d6d649ce8a1c496adca9d84201, a measure, not a hand-in (Dec 5, 2026, 2:09 PM MT)
 
 The lead's word of 2:00 PM MT: the head stands and holds ELITES 37 9003a4bd; mine is my folder's tests on it, alone,
