@@ -47,7 +47,7 @@ import { attackAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
-import { bodyOfPlan, cardCooldownS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
+import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
 import { FLASH, flashFrom, flashOf } from '../flash';
@@ -112,8 +112,12 @@ function pageBody(b: (typeof PAINTED)[number]) {
   const veteran = b.elite === true ? regularPainter(regularBody(b.id, b.part, true, true), frameInfo) : null;
   // the body's own first card: a regular's Hook or Cut-in, an elite's own (its role's elite card stands first)
   const hook = body.clips.attacks.values().next().value!;
-  /** The attack from its tell to the end of its cooldown, in ticks: the card's own times (src/data). */
-  const cycle = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(cardCooldownS(hook.times.card));
+  /**
+   * The attack from its tell to the end of its cooldown, in ticks: the card's own times (src/data). A card with
+   * no cooldown (played once in a life: the Lit Fuse) comes again on this page as soon as it has ended; the
+   * page's own, so that its strips show the card, not the rules' (whose body is gone at the blast).
+   */
+  const cycle = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(cardCooldownOrNoneS(hook.times.card) ?? 0);
   /** The moment the page says a body is in, where the rules do not say yet: an attack every cycle, each body apart by its id. */
   const hookMoment = (id: number, now: number): Partial<Moment> => {
     const t = (((now + id * APART * cycle) % cycle) + cycle) % cycle;

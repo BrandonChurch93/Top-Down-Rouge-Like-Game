@@ -453,9 +453,17 @@ export function cardTicks(card: string): CardTicks {
 
 /** A card's cooldown in seconds, from where its times are read (`cardTicks`): the dev page spaces its attacks by it. */
 export function cardCooldownS(card: string): number {
-  const v = Object.hasOwn(views.enemyAttacks.cards, card) ? enemyAttackNumber(card as EnemyAttackCard, 'cooldown_s') : attackCardsOf(BEHAVIOURS).find((x) => x.card === card)?.cooldown_s;
+  const v = cardCooldownOrNoneS(card);
   if (v === undefined) throw new Error(`The card "${card}" gives no cooldown in seconds`);
   return v;
+}
+
+/**
+ * A card's cooldown in seconds, or undefined where its card gives none: a card played once in a life (the Lit
+ * Fuse, game-plan/ENEMIES-behaviours.md l.280: "Once per life") has no time after which it comes again.
+ */
+export function cardCooldownOrNoneS(card: string): number | undefined {
+  return Object.hasOwn(views.enemyAttacks.cards, card) ? enemyAttackNumber(card as EnemyAttackCard, 'cooldown_s') : attackCardsOf(BEHAVIOURS).find((x) => x.card === card)?.cooldown_s;
 }
 
 /** The step rate of the rules, ticks a second. */

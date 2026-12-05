@@ -57,6 +57,7 @@
 //                          no shadow (for the measure of the body's own height above its feet) and on each floor of
 //                          <folder>/floors.json (play-<window>-<clip>-<nn>-<ground>.png, PLAY.json)
 //   --every 3              with --play: a still every that many ticks (3 where none is given)
+//   --tell                 with --play: the card's stills stop at the release (a part with no key of the strike)
 //   --cell 2.4             with --play: the least width of a still in L (a strike that reaches past the page's cell)
 //   --clips walk,idle      with --play: only those of its clips (walk, card, death, hit, arrival, idle); all where none
 //                          is given. For a part whose other clips are not cut yet (an elite's first sheet of the walk)
@@ -182,7 +183,9 @@ try {
       const snap = [b.hook.tell - 2, b.hook.tell - 1, b.hook.tell, b.hook.tell + 1];
       const CLIPS = {
         walk: [...steps(b.clips.move), b.clips.move].map((t) => ({ walk: t })),
-        card: [...new Set([...steps(card), ...snap])].sort((x, y) => x - y).map((t) => ({ hook: t })),
+        // --tell: the card's stills stop at the release (a body whose part holds no key of the strike: the Siege
+        // Sapper, whose body is gone at the blast; tests/world/bodies/keys.test.ts, BLAST_OWED)
+        card: [...new Set(a.tell === true ? [...steps(b.hook.tell), b.hook.tell - 2, b.hook.tell - 1] : [...steps(card), ...snap])].sort((x, y) => x - y).map((t) => ({ hook: t })),
         death: [...steps(b.clips.death), b.clips.death - 1].map((t) => ({ death: t })),
         hit: steps(b.clips.hit).map((t) => ({ hit: t })),
         arrival: steps(b.clips.arrival).map((t) => ({ arrival: t })),

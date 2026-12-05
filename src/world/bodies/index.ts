@@ -66,6 +66,15 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   // NOT THIS PAINTER'S: the charge lane and its band (marks of the ground) and the dust at his feet
   // (game-plan/ENEMIES-behaviours.md l.209: "Paint dust at the feet separately from the body").
   { id: 'enemy_la1_battering_rammer', pack: 'la1', part: 'body-la1-battering-rammer', forms: ['regular', 'event', 'helper'] },
+  // THE SIEGE SAPPER, after the lines that stood. The lead's order of Dec 5, 2026, 3:44 AM MT and his yes to the
+  // look of 8:24 AM MT. A 1x regular of Light health at a Run (game-plan/ENEMIES-rosters.md, Land 1, 5. Siege
+  // Sapper), on the regular's column of the clip table, with the one card of his role `Lit Fuse, Sapper`
+  // (game-plan/ENEMIES-behaviours.md l.278 to l.287): his part holds the wind-up's three keys and, until the
+  // scene's item of the blast stands, no key of the strike or the recovery, where the painter lays nothing
+  // (regular.ts: a name the book does not hold is not drawn; the rules take his body off at the blast).
+  // In the three forms, as the Ogre-Knight.
+  // NOT THIS PAINTER'S: the blast's circle on the ground (a mark of the ground).
+  { id: 'enemy_la1_siege_sapper', pack: 'la1', part: 'body-la1-siege-sapper', forms: ['regular', 'event', 'helper'] },
 ];
 
 /** One line of the register as a body's folder hands it over: the painter is made once the frames can be asked. */

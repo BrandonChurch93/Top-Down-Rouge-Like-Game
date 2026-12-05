@@ -12,6 +12,15 @@ import { BODY_TEST_LIMIT_MS } from './limit';
 
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
+/**
+ * THE BLAST'S KEYS ARE OWED: the Sapper's strike and recovery are his blast, drawn where `no body [is] left to hit
+ * or push` (game-plan/ENEMIES-behaviours.md l.284 to l.286: 3 / 3 / 3), and the rules take his body off the field
+ * on the strike's first tick, so no item stands to draw them on. The lead's word of Dec 5, 2026, 8:24 AM MT: his,
+ * in his part, 3 and 3, `Not painted before the item exists`. A part named here holds NO strike and NO recovery;
+ * the day they are painted the name comes off and the plan's count holds it as every other body.
+ */
+const BLAST_OWED: readonly string[] = ['body-la1-siege-sapper'];
+
 /** Moments looked at in one tick of the rules: a count of this test's looking, not a number of the game. */
 const STEPS = 4;
 
@@ -21,6 +30,9 @@ const BODIES = [
   { name: 'Gargoyle Hound', part: 'body-la1-gargoyle-hound', look: 'enemy_la1_gargoyle_hound', className: 'Light', side: 'lengthPx', form: 'regular', of: '', own: [], heavy: false },
   // a Size: 1.4x regular: the Heavy row of the size table (BALANCE-feel.md l.244), the Heavy column of the clip table
   { name: 'Ogre-Knight', part: 'body-la1-ogre-knight', look: 'enemy_la1_ogre_knight', className: 'Heavy', side: 'heightPx', form: 'regular', of: '', own: [], heavy: true },
+  // the Siege Sapper: a Size: 1x regular of Light health (the row Light, BALANCE-feel.md l.236, l.244), upright.
+  // His strike and recovery are the Lit Fuse's blast (BLAST_OWED, below).
+  { name: 'Siege Sapper', part: 'body-la1-siege-sapper', look: 'enemy_la1_siege_sapper', className: 'Light', side: 'heightPx', form: 'regular', of: '', own: [], heavy: false },
   // the elite of each: the regular's keys at the Elite's length and the elite's own keys (assets-src/<part>/make.py,
   // own.json). `own`: the clips the elite's own sheets hold. An elite's keys are its own in every clip but the
   // recovery, whose count is the regular's (4 / 4 / 3); the elite of a Heavy (`heavy`; ENEMIES-behaviours.md l.620:
@@ -212,7 +224,14 @@ describe(`the ${B.name}'s keys`, () => {
     // the clips of an elite's own sheets are the ones named for it above, and no other
     if (B.of !== '') expect([...ownClips].sort()).toEqual([...B.own]);
     const attack = (clip: string): number[] => clipRow('Wind-up / Strike / Recovery', column(clip)).split(',')[0]!.split('/').map((n) => Number.parseInt(n.trim(), 10));
-    expect([set.windup!.length, set.strike!.length, set.recovery!.length]).toEqual([attack('windup')[0], attack('strike')[1], attack('recovery')[2]]);
+    if (BLAST_OWED.includes(B.part)) {
+      // the wind-up by the plan's count; no key of the blast yet, in the sets or in the folder
+      expect(set.windup).toHaveLength(attack('windup')[0]!);
+      expect([set.strike, set.recovery]).toEqual([undefined, undefined]);
+      expect(Object.keys(index.keys).filter((k) => /^(strike|recovery)-/.test(k))).toEqual([]);
+    } else {
+      expect([set.windup!.length, set.strike!.length, set.recovery!.length]).toEqual([attack('windup')[0], attack('strike')[1], attack('recovery')[2]]);
+    }
     for (const names of Object.values(set)) for (const n of names) expect(index.keys[n], n).toBeDefined();
   });
 
@@ -288,6 +307,12 @@ describe(`the ${B.name}'s keys`, () => {
   });
 });
 }
+
+describe('the list of parts whose blast is owed (BLAST_OWED)', () => {
+  it('names bodies of this file alone, each a regular', () => {
+    for (const part of BLAST_OWED) expect(BODIES.filter((b) => b.part === part && b.of === '').map((b) => b.part), part).toEqual([part]);
+  });
+});
 
 describe('the list of toned elites (TONED)', () => {
   it('names only parts of this file\'s bodies, each an elite', () => {
