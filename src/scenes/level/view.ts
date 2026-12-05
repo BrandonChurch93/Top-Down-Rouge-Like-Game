@@ -135,8 +135,12 @@ export const dimFacts = { runs: 0, relaid: 0, stencilParts: 0, turns: 0 };
 /** No list: between two pictures nothing is being laid. */
 const NO_ITEMS: readonly DrawItem[] = [];
 
-/** The most shapes made for their numbers kept at once; past it all are made anew. A size of the pool, no number of the game. */
-const DYNAMIC_SHAPES_KEPT = 96;
+/**
+ * The most shapes made for their numbers kept before the view lets some go; past it the shapes the last
+ * picture did not ask for are let go, and the ones it asked for stand (the mapper's O1546). A size of the
+ * pool, no number of the game.
+ */
+export const DYNAMIC_SHAPES_KEPT = 96;
 const WHITE = 0xffffff;
 
 /**
@@ -238,6 +242,8 @@ export class LevelView implements LevelScene {
   private readonly model = new SceneModel();
   private readonly shapes: Record<StaticShape, GraphicsContext> = makeStaticShapes();
   private readonly dynamic = new Map<string, GraphicsContext>();
+  /** The made shapes the last picture asked for, by their key: the ones that stand when the others are let go. */
+  private readonly asked = new Set<string>();
   private width = 0;
   private height = 0;
   /** The gate's tick at which this view first drew an ended run whose log holds no checkpoint of the end; -1: none. */
@@ -296,15 +302,20 @@ export class LevelView implements LevelScene {
   private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; shapeOf: NonNullable<PictureSink['shapeOf']>; part: NonNullable<PictureSink['part']>; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean; markOver: (x0: number, y0: number, x1: number, y1: number) => boolean; laidBox: NonNullable<PictureSink['laidBox']> } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
-    // The twelfth number, `cutFoot` (cutFootOf below): the contract's word on agent/contract-t48, read here
-    // before it is on main; a call with eleven numbers is as it was.
+    // The twelfth number, `cutFoot` (cutFootOf below; src/contracts/world.ts, WorldSink.picture): a call with
+    // eleven numbers is as it was.
     picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add = false, cutFoot?: number) => {
       if (cutFoot !== undefined && cutFoot > 0) this.cutFootOf(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
       else this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, false);
     },
     // A frame's shape in one colour, made at the draw (table.ts, PictureSink.shapeOf; flat-picture.ts).
     shapeOf: (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add, true),
-    part: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1) => this.piece(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1),
+    // A piece of a picture that is cut at its foot (table.ts, layCut hands the picture's `cutFoot` on): of the
+    // box only what lies over the cut.
+    part: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot) => {
+      if (cutFoot !== undefined && cutFoot > 0) this.cutFootOf(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot, x0, y0, x1, y1);
+      else this.piece(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1);
+    },
     // Of the list that is being laid (kit/REQUESTS.md R50; in-mark.ts).
     inMark: (x, y) => inMark(this.laying, x, y, this.shotClear),
     markOver: (x0, y0, x1, y1) => markOver(this.marksLaying(), x0, y0, x1, y1, this.markOutset),
@@ -561,8 +572,10 @@ export class LevelView implements LevelScene {
 
   draw(state: State, alpha: number): void {
     if (this.width === 0) throw new Error('The scene was asked for a picture before resize() gave it the canvas');
-    // The shapes made for their numbers are dropped only while no picture before a cut holds them.
-    if (this.dynamic.size > DYNAMIC_SHAPES_KEPT && this.ghostOf < 0) this.dropDynamicShapes();
+    // The shapes made for their numbers are let go only while no picture before a cut holds them, and only
+    // the ones the last picture did not ask for.
+    if (this.dynamic.size > DYNAMIC_SHAPES_KEPT && this.ghostOf < 0) this.dropUnaskedShapes();
+    this.asked.clear();
     // The moment of this picture for a painter: the tick and the share between two ticks, and no clock.
     // A world that stands is drawn at the end of its last tick, `now` with its bodies (model.ts, shareOf; the
     // lead's ruling of Dec 4, 2026, 12:44 AM MT).
@@ -1232,19 +1245,24 @@ export class LevelView implements LevelScene {
    * lies when the frame is drawn whole ... 1 or more: nothing is drawn." Laid as a piece (`piece`): the
    * frame's rows from its top down to the cut, every column, so nothing is moved, scaled or stretched.
    * A frame that lies turned in its sheet is laid whole, as a piece of it is ("more is seen, never less").
-   * A wrapper of the scene that hands a painter's call on (table.ts: a solid that gives way, a dimmed
-   * thing) does not say the number yet, and the frame is then whole: the contract's own leave, until the
-   * word is on main.
+   * A wrapper of the scene that hands a painter's call on (table.ts: a solid that gives way, a thing that
+   * thins) hands the number on with it; a solid that gives way with each of its pieces, whose box (x0, y0) to
+   * (x1, y1), of the picture's own frame, is then held to the rows that stay. No box: the whole frame.
    */
-  private cutFootOf(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, cutFoot: number): void {
+  private cutFootOf(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, cutFoot: number, x0 = -Infinity, y0 = -Infinity, x1 = Infinity, y1 = Infinity): void {
     if (cutFoot >= 1 || sx === 0 || sy === 0) return;
     const texture = frameOf(name);
     if (!texture || !(texture.height > 0)) return;
     const h = texture.orig.height;
     const py = (ay ?? texture.defaultAnchor?.y ?? 0.5) * h;
     const ky = sy / h;
-    // The rows that stay, on the picture's own ground: from the frame's top to the cut (a mirrored picture runs the other way; `piece` holds the box to the frame).
-    this.piece(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, -Infinity, y - py * ky, Infinity, y + (h * (1 - cutFoot) - py) * ky);
+    // The rows that stay, on the picture's own ground: from the frame's top to the cut (a mirrored picture runs the other way).
+    const top = y - py * ky;
+    const cut = y + (h * (1 - cutFoot) - py) * ky;
+    const from = Math.max(Math.min(top, cut), Math.min(y0, y1));
+    const to = Math.min(Math.max(top, cut), Math.max(y0, y1));
+    if (!(to > from)) return;
+    this.piece(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, from, x1, to);
   }
 
   /**
@@ -1328,14 +1346,25 @@ export class LevelView implements LevelScene {
       ctx = makeDynamicShape(shape, p0, p1);
       this.dynamic.set(key, ctx);
     }
+    this.asked.add(key);
     return ctx;
   }
 
-  /** Every part lets go of a shape made for its numbers, and those shapes are destroyed. */
-  private dropDynamicShapes(): void {
-    for (const own of [this.world, this.ghost]) for (const layer of own.ground ? [own, own.ground] : [own]) for (const g of layer.parts) if (g.context !== this.shapes.disc) g.context = this.shapes.disc;
-    for (const ctx of this.dynamic.values()) ctx.destroy();
-    this.dynamic.clear();
+  /**
+   * The made shapes the last picture did not ask for are destroyed, and every part that still wears one (a
+   * part of the pool that picture did not show) lets go of it. A shape asked for in every picture is made
+   * once and stands (the mapper's O1546: before, all were let go at once and the standing ones made anew).
+   */
+  private dropUnaskedShapes(): void {
+    const gone = new Set<GraphicsContext>();
+    for (const [key, ctx] of this.dynamic) {
+      if (this.asked.has(key)) continue;
+      gone.add(ctx);
+      this.dynamic.delete(key);
+    }
+    if (gone.size === 0) return;
+    for (const own of [this.world, this.ghost]) for (const layer of own.ground ? [own, own.ground] : [own]) for (const g of layer.parts) if (gone.has(g.context)) g.context = this.shapes.disc;
+    for (const ctx of gone) ctx.destroy();
   }
 
   setDiagnostic(name: SceneDiagnostic): void {
