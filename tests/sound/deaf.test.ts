@@ -33,6 +33,14 @@
 // tests/sound/pairing.test.ts reads them) whose name no line of `attackBeat` names. tests/sound/deaf.json
 // lists them under `cards`, by the card's heading. The same two rules hold the list.
 //
+// THE CONTRACT'S BEATS. A ride reaches a beat only by its luck (the Splitter's `split` was sent on no ride of
+// main and came with a pack that moved the rides: the lead's mail of Dec 5, 2026, 6:28 AM MT). So the same is
+// asked of the contract, with no ride: a beat of its closed lists of a body's moments and of an attack's beats
+// (src/sim/contract/events.ts, ENEMY_BEATS and ATTACK_BEATS) that no line names anywhere is a strange word as a
+// ride's is, at the trigger and the part of the key the sound puts it in (src/sound/triggers.ts, `beat`). It
+// stands under `words` beside the rides' words, and the same two rules hold it. A weapon's beats are held both
+// ways in tests/sound/pairing.test.ts.
+//
 // The lists are made with
 //   SOUND_DEAF_WRITE=1 npx vitest run tests/sound/deaf.test.ts
 // which only lowers them: a line that would be added is told and nothing is written. (A new word or card that
@@ -44,7 +52,8 @@
 //    when it is carried). They are counted and printed, by trigger. Which of them a ride sends turns on the
 //    ride's luck (which body lived to which beat), so a list of them would go red at any change of a ride that
 //    is no fault of the sound;
-//  - a listed word that no ride sends today: the list may hold more than one day's rides say. The tool drops it;
+//  - a listed word that no ride sends today and that is no beat of the contract: the list may hold more than one
+//    day's rides say. The tool drops it;
 //  - a word that is sent only on a level these rides do not ride, later in a level than the rider lives, or
 //    only by a rider these two are not;
 //  - a signal that fits a line of the wrong cue: that side is the owed lists'.
@@ -52,10 +61,10 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { attackCards, kitCards, levels, views } from '../../src/data/index';
-import { buildModules, createSim, levelId, ticksOf } from '../../src/sim/index';
+import { ATTACK_BEATS, ENEMY_BEATS, buildModules, createSim, levelId, ticksOf } from '../../src/sim/index';
 import type { LevelId, RunStart } from '../../src/sim/index';
-import { KEY_JOIN, TRIGGER_NAMES, eliteLines, ends, newMemory, pairing, signalsOf, signalsOfStart } from '../../src/sound/index';
-import type { Pair, Signal } from '../../src/sound/index';
+import { KEY_JOIN, TRIGGERS, TRIGGER_NAMES, eliteLines, ends, newMemory, pairing, signalsOf, signalsOfStart } from '../../src/sound/index';
+import type { Pair, Signal, TriggerName } from '../../src/sound/index';
 import { readerOf } from '../../src/sound/match';
 import { BED_SEEDS, EveryTickRider, data, start } from '../sim/integration/bed';
 import { AtRider } from './arms';
@@ -65,7 +74,7 @@ import { SOUND_TEST_LIMIT_MS } from './limits';
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 const DEAF_FILE = join(import.meta.dirname, 'deaf.json');
-const NOTE = 'What the rules say and the sound has no name for, when this list was made. `words`: a trigger, the part of its key and the word there, of a signal that no line of the pairing or of the ends fitted on the rides of tests/sound/deaf.test.ts (the first level of each land and the levels the plan\'s review samples), where no line names that word at any trigger. `cards`: the attack cards of the data whose name no line of attackBeat names. Made by SOUND_DEAF_WRITE=1 npx vitest run tests/sound/deaf.test.ts, never by hand; both lists may only fall.';
+const NOTE = 'What the rules say and the sound has no name for, when this list was made. `words`: a trigger, the part of its key and the word there, of a signal that no line of the pairing or of the ends fitted on the rides of tests/sound/deaf.test.ts (the first level of each land and the levels the plan\'s review samples), where no line names that word at any trigger; and the beats of the contract\'s closed lists (ENEMY_BEATS, ATTACK_BEATS) that no line names, ridden or not. `cards`: the attack cards of the data whose name no line of attackBeat names. Made by SOUND_DEAF_WRITE=1 npx vitest run tests/sound/deaf.test.ts, never by hand; both lists may only fall.';
 
 type Lines = Readonly<Record<string, readonly Pair[]>>;
 
@@ -163,6 +172,27 @@ function hearing(table: Lines, signals: readonly Signal[]): { deaf: Signal[]; st
 
 const heard = hearing(TABLE, sentKinds);
 
+/** The closed lists of the contract whose words the sound puts in a key, each with its trigger (src/sim/contract/events.ts). */
+const CONTRACT_BEATS: readonly { trigger: TriggerName; beats: readonly string[] }[] = [
+  { trigger: 'attackBeat', beats: ATTACK_BEATS },
+  { trigger: 'enemyBeat', beats: ENEMY_BEATS },
+];
+/** The part of a trigger's key that holds the beat, by the sound's own word for it (src/sound/triggers.ts). */
+const BEAT = 'beat';
+const beatPart = (trigger: TriggerName): number => TRIGGERS[trigger].key.split(KEY_JOIN).indexOf(BEAT);
+/** The beats of the contract's lists that a table names nowhere, as lines of the list: found with no ride. */
+function unnamedBeats(table: Lines): string[] {
+  const named = new Set<string>(Object.values(table).flatMap((pairs) => pairs.flatMap((pair) => pair.key.split(KEY_JOIN))));
+  return CONTRACT_BEATS.flatMap(({ trigger, beats }) => beats.filter((beat) => !named.has(beat)).map((beat) => lineOf(trigger, beatPart(trigger), beat)));
+}
+/** The lines of the list in its order: the triggers' order, then the line's own. */
+function inOrder(lines: readonly string[]): string[] {
+  const order = (line: string) => TRIGGER_NAMES.indexOf(line.split(' ')[0] as TriggerName);
+  return [...new Set(lines)].sort((a, b) => order(a) - order(b) || (a < b ? -1 : a > b ? 1 : 0));
+}
+/** The strange words of today: those of the rides and the contract's beats no line names. */
+const strangeNow: string[] = inOrder([...heard.strange, ...unnamedBeats(TABLE)]);
+
 /** The name a card's beat carries: a kit card's name, else the heading up to its first comma without a lord's code (tests/sound/pairing.test.ts). */
 const nameOfCard = (heading: string): string => (kitCards as Record<string, { name: string }>)[heading]?.name ?? heading.split(',')[0]!.replace(/^[A-Z]+\d+\. /, '').trim();
 const beatNames = new Set<string>([...Object.values(pairing), ...Object.values(eliteLines)].flatMap((pairs) => pairs.filter((pair) => pair.trigger === 'attackBeat').map((pair) => pair.key.split(KEY_JOIN)[1]!)));
@@ -206,10 +236,42 @@ describe('the first level of every land, and under the switch the levels the pla
   });
 });
 
+describe('the beats of the contract\'s closed lists, held with no ride', () => {
+  it('each list has beats, each trigger keeps its beat in a part of its key, and the sound names some beat of each', () => {
+    const named = new Set<string>(Object.values(TABLE).flatMap((pairs) => pairs.flatMap((pair) => pair.key.split(KEY_JOIN))));
+    for (const { trigger, beats } of CONTRACT_BEATS) {
+      expect(beats.length, trigger).toBeGreaterThan(0);
+      expect(new Set(beats).size, trigger).toBe(beats.length);
+      expect(beatPart(trigger), `${trigger}: no part "${BEAT}" in its key (src/sound/triggers.ts)`).toBeGreaterThanOrEqual(0);
+      expect(beats.filter((beat) => named.has(beat)).length, `${trigger}: no beat of the contract is named by a line`).toBeGreaterThan(0);
+      // No line names a beat the contract cannot send.
+      const strange = Object.values(TABLE).flatMap((pairs) => pairs.filter((pair) => pair.trigger === trigger).map((pair) => pair.key.split(KEY_JOIN)[beatPart(trigger)]!)).filter((beat) => !beats.includes(beat));
+      expect([...new Set(strange)], `${trigger}: beats of a line that are none of the contract's`).toEqual([]);
+    }
+    console.log(`sound deaf, the contract's beats: ${CONTRACT_BEATS.map(({ trigger, beats }) => `${trigger} ${beats.length} (${beats.filter((beat) => !named.has(beat)).join(', ') || 'none'} named by no line)`).join('; ')}`);
+  });
+
+  it('red control: with the lines that name one beat of each list struck out, that beat is found with no ride, and no other', () => {
+    const before = unnamedBeats(TABLE);
+    const named = new Set<string>(Object.values(TABLE).flatMap((pairs) => pairs.flatMap((pair) => pair.key.split(KEY_JOIN))));
+    for (const { trigger, beats } of CONTRACT_BEATS) {
+      const beat = beats.find((word) => named.has(word))!;
+      const added = unnamedBeats(without(TABLE, beat)).filter((line) => !before.includes(line));
+      expect(added, `"${beat}" struck out of every line`).toEqual([lineOf(trigger, beatPart(trigger), beat)]);
+    }
+  });
+
+  it('a beat of the contract that no line names stands among the strange words though no ride sends it', () => {
+    for (const line of unnamedBeats(TABLE)) expect(strangeNow).toContain(line);
+    for (const line of heard.strange) expect(strangeNow).toContain(line);
+    expect(strangeNow.length).toBe(new Set([...heard.strange, ...unnamedBeats(TABLE)]).size);
+  });
+});
+
 describe('what the rules say and the sound has no name for, as two lists that only fall', () => {
   if (process.env.SOUND_DEAF_WRITE) {
     it('writes tests/sound/deaf.json anew, and only lower', () => {
-      const out: Lists = { words: heard.strange, cards: unnamedCards };
+      const out: Lists = { words: strangeNow, cards: unnamedCards };
       if (existsSync(DEAF_FILE)) {
         const old = readLists();
         const added = [...out.words.filter((line) => !old.words.includes(line)).map((line) => `word: ${line}`), ...out.cards.filter((card) => !old.cards.includes(card)).map((card) => `card: ${card}`)];
@@ -223,8 +285,8 @@ describe('what the rules say and the sound has no name for, as two lists that on
 
   it('no word outside the list is strange: no sender says a thing the sound has no name for', () => {
     const listed = readLists().words;
-    const faults = heard.strange.filter((line) => !listed.includes(line));
-    expect(faults, `words of a signal no line fits, which no line of the pairing or of the ends names anywhere, and which tests/sound/deaf.json does not hold (trigger, part of the key, word):\n${faults.join('\n')}\n`).toEqual([]);
+    const faults = strangeNow.filter((line) => !listed.includes(line));
+    expect(faults, `words of a signal no line fits, or beats of the contract's lists, which no line of the pairing or of the ends names anywhere, and which tests/sound/deaf.json does not hold (trigger, part of the key, word):\n${faults.join('\n')}\n`).toEqual([]);
   });
 
   it('no listed word is named by a line: the list is lowered in the rev that brings the line', () => {
@@ -259,7 +321,7 @@ describe('what the rules say and the sound has no name for, as two lists that on
     const by: Record<string, number> = {};
     for (const signal of heard.deaf) by[signal.trigger] = (by[signal.trigger] ?? 0) + 1;
     console.log(`sound deaf: ${sentKinds.length} kinds of signal on ${rides.length} rides of ${FIRST_LEVELS.length} first levels and ${RIDDEN.length - FIRST_LEVELS.length} levels beyond them (${DEEP ? 'the deep rides ridden' : `the deep rides not ridden: ${DEEP_SWITCH}=1 rides them`}); ${sentKinds.length - heard.deaf.length} heard, ${heard.deaf.length} deaf; `
-      + `${strangeKinds.length} of the deaf carry a word no line names (${heard.strange.length} words on the rides, ${lists.words.length} listed: ${[...new Set(lists.words.map(wordOf))].join(', ') || 'none'}); `
+      + `${strangeKinds.length} of the deaf carry a word no line names (${heard.strange.length} words on the rides, ${unnamedBeats(TABLE).length} beats of the contract no line names, ${lists.words.length} listed: ${[...new Set(lists.words.map(wordOf))].join(', ') || 'none'}); `
       + `the other ${heard.deaf.length - strangeKinds.length} are of words the sound names elsewhere and are not listed. Deaf kinds by trigger: ${Object.entries(by).map(([trigger, n]) => `${trigger} ${n}`).join(', ')}. `
       + `Cards: ${lists.cards.length} of ${allCards.length} attack cards of the data are named by no line of attackBeat (${lists.cards.map(nameOfCard).join(', ') || 'none'}).`);
     expect(heard.deaf.length).toBeGreaterThan(0);
