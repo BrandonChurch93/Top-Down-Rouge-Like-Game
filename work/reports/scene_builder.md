@@ -3,6 +3,146 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## O893, O1217, THE ENEMY'S TURN: BUILT, PUSHED, NOT HANDED IN (written Dec 4, 11:32 PM MT by my clock)
+
+Three branches stand stacked and pushed; NONE is a hand-in (the hand-in is one sha on the landed main of T44, when
+the lead names it, with its one whole run):
+- agent/scene-r123 `e981ad194656c7ff5529f72682443957220ff9dc`: R123 (switch OFF) and the two dev tools.
+- agent/scene-o893 `ed9c38a1e23e9e62f92f99c0099ca97284c7a169`: that, O893, O1217.
+- agent/scene-turn `44cc860e77ee528514bf57aeaa9ad9504396cddb`: that, a merge of agent/data-views
+  `7de594844b24e747e9a81953d5308d7002e5cecf` (the lead's word of 11:03 PM, point 2; IT MOVES src/data/MANIFEST.json,
+  the data's move and not mine), the turn, and the dev page's replay door.
+MEASURED on 44cc860e's tree: `npx tsc --noEmit` exit 0; the quick list (`npx vitest run tests/scenes/level
+tests/no-clock.test.ts tests/world/floors tests/sim/contract/world-shape-of.test.ts tests/world/sheets`), 11:28:21 to
+11:30:07 PM: 107 files, 738 passed, 0 failed, 0 skipped. NO WHOLE RUN on any of the three: NOT DONE until the main is named.
+PICKS of the scene and its tests: 133 MEASURED (`node tools/picks.mjs`, then `rg -c` of the scene's rows; work/PICKS.md
+put back by `git checkout`).
+
+### 1. O893: a figure never lands under the top interface
+
+- THE CURE (src/scenes/level/model.ts, `setScreen` and the private `keepUnder`; measure.ts, `figureTopOver`; view.ts's
+  resize tells the model the screen in points and the field numbers): a damage figure whose laid top would stand
+  over the strip's lower edge (the `hudTop` the scene already reads) is laid lower, by exactly what it stood over,
+  for its whole life. Nothing of the rules is read anew. PICK, two readings, both in `keepUnder`'s comment: the
+  figure is moved down and not hidden; the edge is the strip's own lower edge and not each HUD piece's box.
+- RED FIRST, MEASURED: tests/scenes/level/figure-under.test.ts (20 tests: the stand-in and the committed pack's
+  painter, each window; limit 60,000 ms of its own): 10 of 20 failed before the cure
+  (out/work/scene/o893/red1.json), 20 of 20 pass with it (green1.json).
+- THE COUNT ASKED, MEASURED on the four landed judged rides of seed 20261202 (`HUDFIG_TAG=before|after npx vitest
+  run --config out/work/scene/o893/vitest.config.ts`; before 10:58:40 to 11:04:33 PM on e981ad19's tree, after
+  11:05:31 to 11:11:05 PM on 0933ba3f's tree; out/work/scene/o893/before|after/HUDFIG-<window>.json). A figure is
+  counted once, at any step of its life:
+
+| window | figures | laid top over the strip's edge, before | after | touched by any HUD piece, before | after | middle under a piece, before | after |
+|---|---|---|---|---|---|---|---|
+| wide | 1,829 | 231 | 0 | 31 | 2 | 21 | 2 |
+| ipad | 877 | 91 | 0 | 7 | 3 | 6 | 3 |
+| phoneUpright | 781 (782 after) | 13 | 0 | 4 | 2 | 3 | 1 |
+| phoneSideways | 1,482 | 473 | 0 | 198 | 7 | 153 | 6 |
+
+- WHAT IS LEFT, plainly: 14 figures over the four rides still touch a HUD piece. They are pieces that lie UNDER the
+  strip's lower edge (the boss warning's banner and words, the relic slots on the wide windows): the rule ordered is
+  the strip's edge and it is kept; those pieces are the second reading of the PICK. Not cured, not hidden.
+
+### 2. O1217: a body under the ground wears no ice
+
+- THE CURE (model.ts: the ice of a held body is listed only where the body's pose is not the one under the ground,
+  `POSE_UNDER` of bodies.ts). RED FIRST, MEASURED: tests/scenes/level/ice-under.test.ts, 2 of 4 failed before
+  (out/work/scene/o893/o1217-red1.json); with the three neighbours (ice-of-a-body, status, dead-frozen) 4 files, 17 passed.
+
+### 3. THE ENEMY'S TURN (the lead, 10:49 PM point 2 and 11:03 PM point 2; O1330)
+
+- WHAT IS BUILT (src/scenes/level/bodies.ts): for an ENEMY `facingDeadShare()` reads `enemy_mirror_deadzone_share`
+  (0.10; it read `facing_flip_deadzone`, 0.15, which the mount keeps) and `enemyTurnHoldS()` reads
+  `enemy_mirror_hold_s` (0.12 s; it read the pick `enemy_turn_hold_s`, 0.10 s). The side is held from the first step
+  of a wind-up to the last of the strike (`TURN_LOCKED_STATES`): the wind-up's first step is the last the ordinary
+  rule runs. PICK (ENEMIES-behaviours.md l.618 names the lock and not the step it falls on; the lead's YES of
+  11:03 PM). A strike seen with no wind-up before it is locked from its first step. The Dec 3 PICK of the enemy's
+  turn is gone. NOBODY OF THE SCENE READS `enemy_turn_hold_s` ANY MORE: it is free the day this lands (the pipeline
+  builder is told with the hand-in).
+- RED FIRST, MEASURED: tests/scenes/level/enemy-mirror.test.ts, 8 tests, 6 of 8 failed before the cure
+  (out/work/scene/turn/red1.json); seam-bodies.test.ts and flip-none.test.ts mended to the plan's names; the three
+  files 23 passed.
+- THE COUNT OF TURNS, MEASURED (`npx vitest run --config out/work/scene/turn/vitest.config.ts`, 11:13:57 to
+  11:20:40 PM, on 117ed04d; 10 of 10 tests passed; the run's exit was 1 for a SECOND scratch file in the same folder,
+  a draft whose import path was wrong, since deleted: named so nobody reads the exit as the count's). Each of the
+  nine stored rides is played once by the real rules in node (its end tick is the file's own in all nine); at every
+  tick the SAME state is read by the memo as it was (a copy of bodies.ts at ed9c38a1) and as it is. A turn is a
+  living body whose drawn side changed from one tick to the next. Facts: out/work/scene/turn/TURNS.json.
+
+| ride | turns before | now | in view before | now | inside a wind-up or strike, before | now | wind-ups | begun against the aim |
+|---|---|---|---|---|---|---|---|---|
+| judged/la1-1-none-seed-20261202-ipad | 4,706 | 4,984 | 4,402 | 4,614 | 21 | 0 | 659 | 3 |
+| judged/la1-1-none-seed-20261202-phone-sideways | 4,571 | 4,832 | 4,185 | 4,390 | 19 | 0 | 711 | 3 |
+| judged/la1-1-none-seed-20261202-phone-upright | 4,389 | 4,803 | 4,326 | 4,726 | 23 | 0 | 587 | 1 |
+| judged/la1-1-none-seed-20261202-wide | 4,160 | 4,399 | 3,971 | 4,163 | 18 | 0 | 667 | 0 |
+| judged/la1-1-none-seed-20261203-phone-upright | 1,985 | 2,234 | 1,971 | 2,201 | 8 | 0 | 335 | 3 |
+| judged/la1-1-none-seed-20261205-wide | 1,374 | 1,593 | 1,260 | 1,443 | 9 | 0 | 292 | 3 |
+| replays/la1-1-all-seed-0 | 2,084 | 2,365 | 1,727 | 1,913 | 3 | 0 | 209 | 1 |
+| replays/la1-1-none-seed-0 | 3,182 | 3,458 | 2,949 | 3,163 | 11 | 0 | 578 | 2 |
+| replays/la1-1-none-seed-3 | 470 | 518 | 452 | 489 | 0 | 0 | 236 | 2 |
+| ALL NINE | 26,921 | 29,186 | 25,243 | 27,102 | 112 | 0 | 4,274 | 18 |
+
+- WHAT IT SAYS, plainly, faults included: THE ENEMIES TURN MORE OFTEN NOW, NOT LESS: 2,265 more turns over the nine
+  rides (8.4 %). The lock takes away the 112 turns inside a wind-up or strike; the plan's narrower dead zone (0.10
+  for 0.15) adds more than the longer hold (0.12 s for 0.10 s) and the lock take off. By body, before to now: Boar
+  Raider 17,984 to 19,494; Gargoyle Hound 8,279 to 9,038; Ironclad Captain 284 to 294; Giant Boar Raider 267 to
+  269; Siege Breaker Ogre 107 to 91. Which of the two numbers adds how much is NOT MEASURED (one run, both changed).
+- WIND-UPS BEGUN AGAINST THE LOCKED AIM, MEASURED: 18 of 4,274 (0.42 %), all 18 in view: the body's side at the
+  wind-up's first step is not the side its aim (`act.dir`) leans to, with the aim outside the dead zone; it then
+  holds that side through the wind-up and the strike. The ordinary rule reads the way the body is told, moves or
+  stands to the knight, never the aim, and waits out the hold: that is where the 18 come from (STATED, read from
+  the code; not measured apart). The worst of each ride by how far the aim leans sideways: eight are Gargoyle Hounds
+  on the card "Cut-in, Pack Flanker" (leans 0.11 to 0.83), one is the Giant below; the 20261202 wide ride has none.
+- THE STILL OF THE WORST, MEASURED (`node src/scenes/level/dev/turn-strip.mjs --still --ride
+  judged/la1-1-none-seed-20261203-phone-upright.json --window phoneUpright --id 1654 --tick 18640 --name
+  worst-wind-up --main aad6367d`, exit 0; made on a tree whose main is aad6367d, the 9:55 PM main):
+  - out/work/scene/turn/worst-wind-up-phoneUpright-400-main-aad6367d.png, 1,369,126 B, sha256
+    263106e2d5f720b2dc573670cc4ecb5e730f1fd8446454b9fcb6c0a7b5172539 (the body cut out at 400 percent);
+    ...-100-main-aad6367d.png, 7,136,527 B, sha256 f33879d23f25a344e3f7bd3536ec807ad2ce3d139f7ee8124eef06374aded254
+    (the whole upright phone).
+  - WHAT I SEE in the cut: a Giant Boar Raider 43 steps into its 66-step wind-up (card G1), blade raised, standing
+    in its own red danger circle inside a wider pink ring. ITS SNOUT AND SHIELD POINT RIGHT; its aim leans 0.93 to
+    the LEFT and the knight stands 454 px to its left (the page's own numbers, in the FACTS file). It winds up with
+    its back to the man it strikes at: that is the fault the count names, and it stays so to the strike's last
+    step. Also in the cut: a fireball over a piece of wall at the left, a hit spark at the Giant's feet, a gold
+    figure "1124" cut by the top edge. The mark is a circle about the body, so the blow lands the same either way;
+    the picture is what is wrong.
+- THE STRIP OF A BOAR RAIDER THROUGH A CHARGE, MEASURED (`node src/scenes/level/dev/turn-strip.mjs --ride
+  judged/la1-1-none-seed-20261202-wide.json --window wide --id 27 --tick 892 --cells 84 --columns 12 --room 4 --name
+  boar-charge --main aad6367d`, exit 0): out/work/scene/turn/boar-charge-wide-main-aad6367d.png, 3072 x 2002,
+  4,871,753 B, sha256 ebc67e6f8d8c14d4c54b9fafdf46fca07edec454e346c2e07eafdcab7ab3dcb8; every cell's facts in
+  out/work/scene/turn/boar-charge-FACTS.json. One cell a step at 200 percent, 12 a row, steps 892 to 975: 2 walking,
+  42 of the wind-up (yellow bar), 6 of the strike (red), 20 of the recovery (blue), 14 walking (grey stub).
+  - WHAT I SEE: in the first two cells the knight's horse covers the upper left of the cell and the Raider walks
+    out from behind it. Through all 42 cells of the wind-up it stands with its shield to the LEFT and its axe raised
+    behind it to the right, the side never changing (its aim is (-1.00, 0.06): left). In the 6 red cells it swings
+    and a white arc stands to its LEFT. Through the 20 blue cells it stands, still turned left. In the first grey
+    cell (step 962, it walks off at (+1.94, -1.41)) the shield is on the RIGHT: it turned on the first step after
+    the recovery. No turn inside the wind-up or the strike.
+  - FAULTS OF THE STRIP, plainly: it is ONE strip of the new rule and no before-and-after pair, because on this ride
+    the old rule did not turn inside any Boar Raider charge either (MEASURED by a scratch scan, out/work/scene/turn/
+    scan/: 22 whole charges of regular Boar Raiders on the 20261202 wide ride, a turn inside 0 of them before and 0
+    now); the 112 turns the lock removes were not hunted down body by body. The Raider's "charge" in the data is a
+    42-step wind-up, a 6-step strike and a 20-step recovery in which the rules write no velocity: the body does not
+    run in it. A second Raider walks into the lower edge of the last cells. No type is on the picture.
+- THE DEV PAGE'S REPLAY DOOR (dev.ts: `startReplay`, `replayTo`, `replayStep`; turn-strip.mjs): a stored ride is
+  played on the page by the real rules with the file's own inputs, the packs entered; the script refuses a window
+  that is not the ride's shape. It writes nothing into the state. No test of its own (a dev tool, not in dist/).
+
+### NOT DONE
+
+- No whole run and no build on these three branches. The hand-in on the landed main of T44.
+- The box's ends (O1347), O1194's three picks, R129, R112, R115, R120, R122.
+- The split of the 2,265 more turns between the dead zone and the hold.
+
+### QUESTION, with my pick
+
+- The 18 wind-ups begun against the aim: on a wind-up's FIRST step, shall the side be taken from the aim (`act.dir`)
+  where it leans past the dead share, the hold not waited for, and locked from there? It would make the 18 nought and
+  is one branch in bodies.ts. MY PICK: YES. NOT BUILT: your word of 11:03 PM rules the first step to the ordinary
+  rule, so I hold to that until you say.
+
 ## THE THREE OWED MEASURES; R123 AS IT STANDS; ROWS TAKEN (written Dec 4, 11:02 PM MT by my clock; two ranges and one cause mended at 11:02 PM, the stamp itself read from the clock then)
 
 BRANCH agent/scene-r123 `e981ad194656c7ff5529f72682443957220ff9dc` (pushed; NOT a hand-in: R123's hand-in waits for
