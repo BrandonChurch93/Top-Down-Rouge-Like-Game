@@ -29,6 +29,8 @@ const BODIES = [
   { name: 'elite Boar Raider', part: 'body-la1-boar-raider-elite', look: 'enemy_la1_boar_raider', className: 'Elite', side: 'heightPx', form: 'elite', of: 'body-la1-boar-raider', own: ['arrival', 'death', 'hit', 'idle', 'move', 'strike', 'windup'], heavy: false },
   { name: 'elite Gargoyle Hound', part: 'body-la1-gargoyle-hound-elite', look: 'enemy_la1_gargoyle_hound', className: 'Elite', side: 'lengthPx', form: 'elite', of: 'body-la1-gargoyle-hound', own: ['arrival', 'death', 'hit', 'idle', 'move', 'strike', 'windup'], heavy: false },
   { name: 'elite Ogre-Knight', part: 'body-la1-ogre-knight-elite', look: 'enemy_la1_ogre_knight', className: 'Elite', side: 'heightPx', form: 'elite', of: 'body-la1-ogre-knight', own: ['arrival', 'idle', 'strike', 'windup'], heavy: true },
+  // the elite of the Brigand Crossbowman (the regular is the knight's painter's body and is held by tests/world/bodies/two-lines.test.ts)
+  { name: 'elite Brigand Crossbowman', part: 'body-la1-brigand-crossbowman-elite', look: 'enemy_la1_brigand_crossbowman', className: 'Elite', side: 'heightPx', form: 'elite', of: 'body-la1-brigand-crossbowman', own: ['arrival', 'death', 'hit', 'idle', 'move', 'strike', 'windup'], heavy: false },
 ] as const;
 
 interface Part {
