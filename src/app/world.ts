@@ -117,6 +117,8 @@ export class WorldBoot {
   private entered = false;
   /** The askings of a press that have not answered yet (R119): while one runs the land is not let go. */
   private asks = 0;
+  /** The renderer's call that lays a sheet on the card (`card`); none in Node and in a test. */
+  private toCard: ToCard | null = null;
 
   /** Boot: the one install, once. */
   constructor(install: Install = installOfWorld()) { this.door = install(); }
@@ -131,7 +133,18 @@ export class WorldBoot {
    * that promise before the scene shows and before the rules step, so the wait holds the sending. Nothing is
    * sent on a door without the word, and nothing where no call was given (Node, a test).
    */
-  card(_send: ToCard): void { /* named, not built: tests/app/world-card.test.ts is red first */ }
+  card(send: ToCard): void {
+    this.toCard = send;
+    // A land that answered before the page had its renderer is sent now.
+    if (this.entered && this.level !== null) this.send(this.level);
+  }
+  /** Every sheet the door names for the level, in the door's order; a sheet that cannot be sent goes to the card at its first drawing, as before. */
+  private send(level: string): void {
+    if (this.toCard === null) return;
+    for (const sheet of this.door.sheets?.(level) ?? []) {
+      try { this.toCard(sheet); } catch { /* the library lays it in the frame that first draws it */ }
+    }
+  }
 
   /**
    * A level begins. The same level again (Retry, Restart) keeps its pictures; another level leaves the one
@@ -147,6 +160,8 @@ export class WorldBoot {
       if (this.waiting !== mine) return false;
       this.stands = painted;
       this.entered = true;
+      // What stands is sent to the card before this answers (`card`): the shared pack's sheets too where the land's do not stand.
+      this.send(level);
       return painted;
     });
     this.entered = false;
