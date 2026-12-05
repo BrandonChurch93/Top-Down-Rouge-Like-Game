@@ -1423,6 +1423,11 @@ export class ScreenPainter {
     };
   }
 
+  /** True where the register's seat is for an icon: one of the seat's own `icons`, at the left of its word. */
+  private seatFor(icon: Beside): boolean {
+    return icon.side === 'left' && seatOf(this.kit.register)?.seat.icons.includes(icon.piece.part) === true;
+  }
+
   /**
    * The seat a word stands by: the register's seat laid on the word's plate (the last thing drawn before the
    * word whose box holds the word's middle, where that is a plate of the seat's), or null: no seat in the
@@ -1448,13 +1453,13 @@ export class ScreenPainter {
    * The line under a seated word (UI5-1's RESUME: the socket and the rule stand left of both lines of a plate):
    * a word with no icon whose plate carries a word the painter seats, wherever the two stand in the list. It is
    * fitted in the room after the rule and stays where its own room lays it while that is clear of the rule.
-   * Null, and the word is laid as before: its plate has no seat, no word of the plate carries an icon at its
-   * left, the socket's picture is not loaded, or the rule's paint cannot be read (what `seated` draws nothing for).
+   * Null, and the word is laid as before: its plate has no seat, no word of the plate carries an icon of the
+   * seat's at its left, the socket's picture is not loaded, or the rule's paint cannot be read (what `seated` draws nothing for).
    */
   private underSeat(item: Item & { kind: 'text' }, items: readonly Item[], at: number): Text | null {
     const on = this.seatUnder(item, items, at);
     if (on === null) return null;
-    const seats = (one: Item, i: number): boolean => one.kind === 'text' && one.icon?.side === 'left' && this.seatUnder(one, items, i)?.plate === on.plate;
+    const seats = (one: Item, i: number): boolean => one.kind === 'text' && one.icon !== undefined && this.seatFor(one.icon) && this.seatUnder(one, items, i)?.plate === on.plate;
     if (!items.some(seats)) return null;
     const fill = on.of.seat.rule_fill;
     if (washOf(fill, on.laid.rule, { width: on.laid.rule.width, height: on.laid.rule.height }, false) === null && parsePaint(fill) === null) return null;
@@ -1479,13 +1484,14 @@ export class ScreenPainter {
    * the socket at the plate's left end, the icon in it, the rule after it, the word after the rule, in that
    * order, the socket and the rule at the icon's strength. `at`: the word's place among `items`; its plate is
    * the last thing drawn before it whose box holds the word's middle, where that is a plate of the seat's. Null, and the two are drawn
-   * as one group (`beside`): the register holds no seat; the icon is not at the left of its word; the word
+   * as one group (`beside`): the register holds no seat; the icon is not one of the seat's `icons`, or not at
+   * the left of its word (the kit is then not asked for the socket: no menu's picture inside a ride); the word
    * stands on no such plate; the layout itself lays a seat in that plate (so nothing is drawn twice the day the
    * planning lays it); the socket's picture is not loaded (the kit is asked for it); the rule's paint cannot be
    * read.
    */
   private seated(item: Item & { kind: 'text' }, icon: Beside, items: readonly Item[], at: number): Container[] | null {
-    const on = icon.side === 'left' ? this.seatUnder(item, items, at) : null;
+    const on = this.seatFor(icon) ? this.seatUnder(item, items, at) : null;
     if (on === null) return null;
     const { of, laid } = on;
     const fade = washOf(of.seat.rule_fill, laid.rule, { width: laid.rule.width, height: laid.rule.height }, false);
