@@ -126,6 +126,23 @@ describe('the forecast of a land whole in the ledger of picture memory', () => {
     expect(lines.some((l) => l.includes('beside') && l.includes('of 300 MB'))).toBe(true);
   }, OWN_MS);
 
+  // RULED (the lead's mail of Dec 4, 2026, 8:33 PM MT): the played check "writes what stands BESIDE THE LAND
+  // at its highest count into the ledger as a measured row ... judged against 290 MB on the iPad". The forecast
+  // says where the heaviest level would stand beside that measured number; it judges nothing, as every line of it.
+  it('with the played row, one line more: the heaviest level beside what the played ride held beside its land, of the tripwire; without the row, the lines as they were', () => {
+    const bare = forecastLines(f, { besideBytes: 1000, dangerMb: 300 });
+    const held = 2_000_000;
+    const lines = forecastLines(f, { besideBytes: 1000, dangerMb: 300, played: { bytes: held, window: 'slate', tripwireMb: 290 } });
+    expect(lines.slice(0, bare.length)).toEqual(bare);
+    expect(lines.length).toBe(bare.length + 1);
+    const last = lines.at(-1)!;
+    const tenths = (bytes: number) => (bytes / 1_000_000).toFixed(1);
+    expect(last.startsWith(`# forecast\t${f.code}\t${FORECAST}\t`), last).toBe(true);
+    expect(last).toContain(`the heaviest level, ${f.heaviest.level}, beside the ${tenths(held)} MB the played ride held beside its land (slate)`);
+    expect(last).toContain(`${tenths(f.heaviest.sheets.high + held)} MB of the tripwire of 290 MB\twith the flash made at the draw `);
+    expect(last.endsWith(`${tenths(f.heaviest.noFlash.high + held)} MB of the tripwire of 290 MB`), last).toBe(true);
+  }, OWN_MS);
+
   it('the plan\'s list of a land is read from the carried data: every body of its roster, an elite form of the regulars the plan\'s elite slots name and of no other, every giant and boss its levels name, and its lord', () => {
     const rosters = json('src/data/rosters.json'), levels = json('src/data/levels.json'), table = json('src/data/plan-tables/BALANCE-feel.json'), slots = json('src/data/plan-tables/ENEMIES-behaviours.json');
     const code = rosters.lands[0].code as string;

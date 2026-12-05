@@ -18,13 +18,13 @@ const ROLE = 'Plunderer';
 const KICK = 'Back Kick, Plunderer';
 
 // The role's own measures (`burstWithin_L`, `plunderer_burst_s`, `plunderer_burst_rest_s`: ENEMIES-behaviours.md
-// l.488) stand in the plan's prose alone and the data names none of them: the body runs with no burst until
-// it does (burstOf below asks for each by its name).
+// l.488) are asked of the data, each by its name (burstOf below): where the data names all three the body
+// bursts, and where it names none of them it runs with no burst.
 
-/** The hand's bag on a body: the tick it was first seen, its burst's two clocks, and its one kick. */
-interface Play extends JsonObject { seenAt: number; burstUntil: number; restUntil: number; kicked: boolean }
+/** The hand's bag on a body: the tick it was first seen, its burst's two clocks, and its one kick. (Read by the tests' bed, which lays a spent burst before a kick.) */
+export interface Play extends JsonObject { seenAt: number; burstUntil: number; restUntil: number; kicked: boolean }
 
-function playOf(e: Enemy): Play {
+export function playOf(e: Enemy): Play {
   return bagOf<Play>(e, 'plunderer', () => ({ seenAt: -1, burstUntil: 0, restUntil: 0, kicked: false }));
 }
 

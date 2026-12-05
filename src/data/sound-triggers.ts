@@ -33,7 +33,6 @@ export type SoundTriggerName =
   | "attackBeat"
   | "auraEnded"
   | "bossBeat"
-  | "bossBeatEnded"
   | "bossEscaped"
   | "bossKilled"
   | "bossKilled.land"
@@ -78,8 +77,6 @@ export type SoundTriggerName =
   | "levelGoesOn.land"
   | "lordKilled"
   | "lordPhase"
-  | "lordRingLocked"
-  | "lordWarning"
   | "mutationStage"
   | "pickupCollected"
   | "pickupCollected.size"
@@ -101,8 +98,6 @@ export type SoundTriggerName =
   | "runBegins.land"
   | "runEnded"
   | "runEnded.mount"
-  | "runnerBeat"
-  | "runnerEscaped"
   | "scene.propInView"
   | "scene.propOutOfView"
   | "statusLaid"
@@ -114,7 +109,6 @@ export type SoundTriggerName =
 /** Who tells the trigger: the rules' events of today, the asks of CONTRACT 3, the app, the scene. */
 export type SoundTriggerSource =
   | "app"
-  | "contract3"
   | "rules"
   | "scene";
 export interface SoundTrigger { name: SoundTriggerName; source: SoundTriggerSource; event?: string; key: string }

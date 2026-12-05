@@ -1,0 +1,133 @@
+// The heavy ride of the played check of picture memory (tests/doorways/picture-memory-check.mjs), and its
+// judging. RULED (the lead's mail of Dec 4, 2026, 8:33 PM MT): "the played check rides the heavy moments (a
+// level up, a chest, Pause and Settings, Defeat) in each of the four windows and writes what stands BESIDE THE
+// LAND at its highest count into the ledger as a measured row, as the row of the page is, judged against 290 MB
+// on the iPad; the sum stays the ceiling and nothing is taken out of it by hand."
+// tests/doorways/heavy-ride.test.ts holds the judging on made counts.
+import { heldOfFiles } from './land-held.mjs';
+
+/** The moments the ruling names, each by the id of its screen: the ride must have stood on every one. */
+export const HEAVY = ['level_up', 'chest', 'pause', 'settings', 'defeat'];
+/** The word of a count taken while the ride goes (the HUD and the screens of live play). */
+export const RIDING = 'ride';
+
+/**
+ * The doors of the ride, by the ids the app gives them: the screens of a chest, of Pause and of Defeat (the
+ * end of the road), Pause's control (a screen of live play offers it under the screen's own id), the control
+ * of Pause that opens the Settings over the paused ride, how the controls of the Settings' rail begin, the
+ * way back, and the presses from Pause to the end of the ride, each with the screen it is pressed on (the
+ * road of tests/doorways/stand-in-check.mjs). tests/doorways/heavy-ride.test.ts holds the Settings' three to
+ * the app's own file.
+ */
+export const DOORS = Object.freeze({
+  chest: 'chest',
+  pause: 'pause',
+  defeat: 'defeat',
+  settings: 'run.pause.settings',
+  tab: 'menu.settings.group_',
+  back: 'back',
+  road: [['pause', 'run.pause.leave'], ['leave_prompt', 'run.pause.leave_end_btn'], ['end_run_confirm', 'run.pause.leave_end_btn']],
+});
+
+/**
+ * The ride itself, run IN THE PAGE (handed to `page.evaluate`; it reads nothing of this file). It rides the
+ * level with the knight kept alive (the app's own door for a check, `core.rideAt`), stepped a second of the
+ * run at a time and drawn and counted at its first frame and after every `stop` seconds of live play. A hand
+ * that opens (a level up, a chest, whatever the rules deal) is drawn and counted as it stands and answered by
+ * its first open control, until a chest has been opened and closed and the ride goes again. Then Pause, the
+ * Settings over the paused ride with each group of their rail, back, and the road of Pause to the end of the
+ * ride: Defeat. Every screen it stands on is drawn and counted. No wait stands in it (the lead's rule of Dec
+ * 4, 2026, 12:37 PM MT: "NO WAIT INSIDE A RIDE"): the ride is stepped, never waited for.
+ * `live` are the screens of live play, `level` the level to ride, `steps` the steps of a second, `far` how
+ * many times the app's own limit of a hand (`handLimitSteps`) the ride is stepped at most before it is given
+ * up for want of a chest, `from` a moment of the page's clock (the showing before the ride began): `ms` is
+ * the time from it to the ride's last count. The other words are DOORS.
+ */
+export async function heavyRide({ steps, live, level, far, stop, from, chest, pause, defeat, settings, tab, back, road }) {
+  const g = window.game;
+  const counts = [];
+  let stepped = 0;
+  const count = async () => {
+    await g.draw();
+    const sc = g.screen();
+    counts.push({ screen: sc.id, at: `${sc.id}/${sc.moment}`, step: stepped, liveBytes: window.__pictureMemory.liveBytes, held: { ...window.__pictureMemory.held } });
+    return sc.id;
+  };
+  const told = (more = {}) => ({ counts, stepped, ms: Math.round(performance.now() - from), ...more });
+  try {
+    g.openScreen('title', 'first_ride');
+    await g.draw();
+    g.core.rideAt(level, true);
+    if (g.state() === null) return told({ fault: `No ride of ${level} began.` });
+    await count();
+    const limit = g.handLimitSteps() * far;
+    let opened = false, seconds = 0;
+    while (stepped < limit) {
+      const id = g.screen().id;
+      if (live.includes(id)) {
+        if (opened) break;
+        g.advance(steps);
+        stepped += steps;
+        seconds += 1;
+        if (seconds % stop === 0 && live.includes(g.screen().id)) await count();
+      } else {
+        // A hand: counted as it stands, then answered by its first open control (Pause is none of a hand's).
+        await count();
+        if (id === chest) opened = true;
+        const answer = g.controls().find((c) => c.enabled && c.id !== pause);
+        if (answer) g.pressControl(answer.id);
+        g.advance(steps);
+        stepped += steps;
+      }
+    }
+    if (!opened || !live.includes(g.screen().id)) return told({ fault: `No chest was opened and closed in ${stepped} steps of the ride (on ${g.screen().id}).` });
+    await count();
+    // Pause, and the Settings over the paused ride: each group of their rail, then back to Pause.
+    g.pressControl(pause);
+    g.advance(1);
+    stepped += 1;
+    if (await count() !== pause) return told({ fault: `Pause did not open (on ${g.screen().id}).` });
+    g.pressControl(settings);
+    await count();
+    const tabs = g.controls().filter((c) => c.enabled && c.id.startsWith(tab)).map((c) => c.id);
+    for (const id of tabs) { g.pressControl(id); await count(); }
+    g.pressControl(back);
+    if (await count() !== pause) return told({ fault: `The Settings over the paused ride did not go back to Pause (on ${g.screen().id}).`, tabs });
+    // The road of Pause to the end of the ride.
+    for (const [on, control] of road) {
+      if (g.screen().id !== on) return told({ fault: `The road to the end of the ride stands on ${g.screen().id}, not on ${on}.`, tabs });
+      g.pressControl(control);
+      g.advance(1);
+      stepped += 1;
+      await count();
+    }
+    for (let i = 0; i < far && g.screen().id !== defeat; i++) { g.advance(steps); stepped += steps; await count(); }
+    return told({ tabs, end: g.screen().id });
+  } catch (e) { return told({ fault: String(e.message ?? e) }); }
+}
+
+/**
+ * What stood beside the land at each count, and the highest: a count's bytes held less the bytes of the land's
+ * own sheets held at that count (tests/doorways/land-held.mjs: the textures in the sizes that are the land's
+ * sheets' and no other picture's). `counts` are the ride's (`screen`, `at`, `liveBytes`, `held`), `land` the
+ * ledger's rows of the land ridden, `rows` all of the ledger's rows, `live` the screens of live play.
+ * `highest` is the first of equals; `kinds` holds of each kind of moment (a screen's id, or RIDING for the
+ * screens of live play) its highest count; `lacking` the moments of HEAVY the ride never stood on.
+ * A ride that made no count is a throw: what was not ridden is not measured.
+ */
+export function besideTheLand(counts, land, rows, live) {
+  if (!Array.isArray(counts) || counts.length === 0) throw new Error('The heavy ride made no count: nothing stands measured beside the land.');
+  let highest = null;
+  const kinds = {};
+  for (const c of counts) {
+    if (!Number.isFinite(c.liveBytes)) throw new Error(`The count at ${c.at} holds no number of bytes held (\`liveBytes\`).`);
+    const ofLand = heldOfFiles(c, land, rows).bytes;
+    const beside = c.liveBytes - ofLand;
+    if (beside < 0) throw new Error(`The count at ${c.at} holds fewer bytes (${c.liveBytes}) than the land's sheets it holds would weigh (${ofLand}): the count is broken.`);
+    const one = { at: c.at, step: c.step ?? null, beside, land: ofLand, held: c.liveBytes };
+    const kind = live.includes(c.screen) ? RIDING : c.screen;
+    if (kinds[kind] === undefined || beside > kinds[kind].beside) kinds[kind] = one;
+    if (highest === null || beside > highest.beside) highest = one;
+  }
+  return { highest, kinds, lacking: HEAVY.filter((id) => kinds[id] === undefined) };
+}

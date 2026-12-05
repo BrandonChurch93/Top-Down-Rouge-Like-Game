@@ -1,0 +1,179 @@
+// The War Banner's outline (game-plan/ENEMIES-behaviours.md l.415: "No danger mark. A broken, warm bone
+// outline, circle by default or octagon for a formation skin, unfolds from the bearer's feet with raised
+// corners; it is under all hazard fills"), as the lead ruled it on Dec 4, 2026, 9:58 PM MT: the circle in
+// six separated pieces on every land but the Geometric Formation's; lifted ends while it unfolds and flat
+// once whole; nothing of it shown where a danger mark lies; its strength the painter's one share.
+// Every part the painter asks of the sink is read back here: no picture of a pack, shapes of the scene alone.
+import { describe, expect, it } from 'vitest';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { settingWord } from '../../../src/data/index';
+import { PACK, installEffects } from '../../../src/world/effects/index';
+import { AURA, BONE, RALLY_LOOK, RALLY_OCTAGON, rallyAura, unfolded } from '../../../src/world/effects/banner';
+
+type Part = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number; p0: number; p1: number };
+type Asks = { markOver?: (x0: number, y0: number, x1: number, y1: number) => boolean; inMark?: (x: number, y: number) => boolean };
+
+/** A length of a line of the cue, in L: a sink with no point and no pixel hands the data's own. */
+function run(item: Partial<WorldItem>, asks: Asks = {}): Part[] {
+  const parts: Part[] = [];
+  const sink = {
+    ...asks,
+    add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0 = 0, p1 = 0) => { parts.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); },
+    picture: () => { throw new Error('the outline lays no picture of a pack'); },
+  };
+  rallyAura()({ id: 7, kind: 'warning', look: RALLY_LOOK, form: 'tell', x: 10, y: -4, size: REACH, t: 1, shape: 'circle', ...item } as unknown as WorldItem, sink as unknown as WorldSink);
+  return parts;
+}
+
+/** A reach of the test's own, in L: no number of the game (the painter takes the item's size, whatever it is). */
+const REACH = 2.5;
+const TURN = Math.PI * 2;
+const GRAPHITE = parseInt(settingWord('neutral_cue_outer_rgb').replace('#', ''), 16);
+/** How far a part's place lies from the bearer's feet. */
+const away = (p: Part, cx = 10, cy = -4): number => Math.hypot(p.x - cx, p.y - cy);
+const arcs = (parts: Part[]): Part[] => parts.filter((p) => p.shape === 'sector');
+const bones = (parts: Part[]): Part[] => parts.filter((p) => p.colour === BONE);
+
+describe('the Banner\'s outline, whole', () => {
+  it('is named by installEffects for the kind warning and the look of the Banner alone, in every form', () => {
+    const named: string[] = [];
+    installEffects({ paint: (pack, kind, look, form) => { if (kind === 'warning') named.push([pack, look, form].join('|')); }, frameInfo: () => null, ANY: '*' });
+    expect(named).toEqual([`${PACK}|${RALLY_LOOK}|*`]);
+  });
+  it('is the circle in six separated pieces of warm bone, each with the cue\'s graphite on every side, and nothing else', () => {
+    const parts = run({ t: 1 });
+    expect(parts.length).toBeGreaterThan(0);
+    expect(new Set(parts.map((p) => p.colour))).toEqual(new Set([BONE, GRAPHITE]));
+    expect(new Set(parts.map((p) => p.shape))).toEqual(new Set(['sector']));
+    const bone = bones(parts);
+    expect(bone).toHaveLength(AURA.arcs);
+    // six pieces, each the same share of its sixth of the turn, their middles a sixth of a turn apart
+    const mids = bone.map((p) => ((p.rot % TURN) + TURN) % TURN).sort((a, b) => a - b);
+    for (let i = 1; i < mids.length; i++) expect(mids[i]! - mids[i - 1]!).toBeCloseTo(TURN / AURA.arcs, 9);
+    for (const p of bone) expect(p.p0 * 2).toBeLessThan((TURN / AURA.arcs) * AURA.arcOf);
+    // bare floor between two pieces: the graphite's whole spans leave the rest of the turn empty
+    const spans = arcs(parts).filter((p) => p.colour === GRAPHITE).map((p) => [p.rot - p.p0, p.rot + p.p0] as const);
+    const covered = (a: number): boolean => spans.some(([from, to]) => { const d = ((a - from) % TURN + TURN) % TURN; return d <= to - from + 1e-9; });
+    let bare = 0;
+    const N = 3600;
+    for (let i = 0; i < N; i++) if (!covered((i / N) * TURN)) bare += 1;
+    expect(bare / N).toBeCloseTo(1 - AURA.arcOf, 2);
+  });
+  it('lies on the footprint: every part is about the bearer\'s feet, none past the reach, none at the middle', () => {
+    for (const p of run({ t: 1 })) {
+      expect(away(p)).toBeCloseTo(0, 9);
+      expect(p.sx).toBeLessThanOrEqual(REACH + 1e-9);
+      expect(p.sx).toBe(p.sy);
+      expect(p.p1).toBeGreaterThan(0.8);
+    }
+    expect(Math.max(...run({ t: 1 }).map((p) => p.sx))).toBeCloseTo(REACH, 9);
+  });
+  it('lays no part over another, so that its one strength is the strength of every pixel of it', () => {
+    const parts = run({ t: 1 });
+    for (const p of parts) expect(p.alpha).toBe(AURA.strength);
+    expect(AURA.strength).toBeGreaterThan(0);
+    expect(AURA.strength).toBeLessThanOrEqual(1);
+    // a bone piece lies wholly inside its graphite: between the two edge bands by radius, between the two end caps by angle
+    for (const b of bones(parts)) {
+      const mine = arcs(parts).filter((p) => p.colour === GRAPHITE && Math.abs(p.rot - b.rot) < TURN / AURA.arcs / 2 + 1e-9);
+      const outerBand = mine.find((p) => p.sx > b.sx + 1e-12 && Math.abs(p.p0 - b.p0) > 1e-12);
+      expect(outerBand).toBeDefined();
+      expect(outerBand!.sx * outerBand!.p1).toBeCloseTo(b.sx, 9);
+      const innerBand = mine.find((p) => p.sx < b.sx - 1e-12 && Math.abs(p.sx - b.sx * b.p1) < 1e-9);
+      expect(innerBand).toBeDefined();
+      const caps = mine.filter((p) => Math.abs(p.sx - b.sx) < 1e-9 && p !== b);
+      expect(caps).toHaveLength(2);
+      for (const c of caps) expect(Math.abs(c.rot - b.rot)).toBeCloseTo(b.p0 + c.p0, 9);
+    }
+  });
+  it('is flat once whole: no lifted end and no shadow of one (the lead, Dec 4, 2026, 9:58 PM MT, ruling 4)', () => {
+    for (const t of [AURA.unfold, 0.75, 1]) expect(run({ t }).filter((p) => p.shape !== 'sector')).toHaveLength(0);
+    expect(run({ t: 0.1, form: 'live' }).filter((p) => p.shape !== 'sector')).toHaveLength(0);
+  });
+  it('is the same picture for the same item: it reads no clock and keeps nothing', () => {
+    expect(run({ t: 0.3 })).toEqual(run({ t: 0.3 }));
+    expect(run({ t: 1 })).toEqual(run({ t: 1, form: 'live' }));
+  });
+});
+
+describe('the unfolding', () => {
+  it('runs out from about the bearer\'s own circle to the reach over the first share of the tell, slowing, and never back', () => {
+    expect(unfolded(0, false)).toBe(0);
+    expect(unfolded(AURA.unfold, false)).toBe(1);
+    expect(unfolded(1, false)).toBe(1);
+    expect(unfolded(0, true)).toBe(1);
+    let last = -1;
+    for (let i = 0; i <= 100; i++) {
+      const far = Math.max(...run({ t: (i / 100) * AURA.unfold }).filter((p) => p.shape === 'sector').map((p) => p.sx));
+      expect(far).toBeGreaterThanOrEqual(last);
+      last = far;
+    }
+    expect(Math.max(...run({ t: 0 }).filter((p) => p.shape === 'sector').map((p) => p.sx))).toBeCloseTo(REACH * AURA.from, 9);
+  });
+  it('lifts the ends of its pieces while it unfolds, each with its thin shadow on the floor, and never closes a gap', () => {
+    const lifted = (t: number): Part[] => run({ t }).filter((p) => p.shape === 'box');
+    const early = lifted(AURA.unfold * 0.2), late = lifted(AURA.unfold * 0.4);
+    expect(early.length).toBeGreaterThan(0);
+    expect(late.length).toBeLessThanOrEqual(early.length);
+    expect(late.length).toBeGreaterThan(0);
+    // a shadow never lies without its end: where the end has sunk too short to hold bone, neither is laid
+    for (let i = 0; i <= 50; i++) { const ps = lifted((i / 50) * AURA.unfold); expect(ps.filter((p) => p.colour === BONE).length).toBe(ps.filter((p) => p.alpha < AURA.strength).length); }
+    // the shadows: the graphite at SHADE of the outline's strength, one an end
+    const shades = (ps: Part[]): Part[] => ps.filter((p) => p.alpha < AURA.strength);
+    expect(shades(early).length).toBeGreaterThanOrEqual(AURA.arcs);
+    expect(shades(early).length).toBeLessThanOrEqual(AURA.arcs * 2);
+    for (const s of shades(early)) { expect(s.colour).toBe(GRAPHITE); expect(s.alpha).toBeCloseTo(AURA.strength * AURA.shade, 9); }
+    // two lifted ends that face each other across a gap leave a third of it bare: none is longer than a third of the gap at its radius
+    for (let i = 1; i < 50; i++) {
+      const ps = run({ t: (i / 50) * AURA.unfold });
+      const b = bones(ps).find((p) => p.shape === 'sector')!;
+      const mid = (b.sx + b.sx * b.p1) / 2;
+      for (const s of shades(ps.filter((p) => p.shape === 'box'))) expect(s.sx).toBeLessThanOrEqual((mid * (TURN / AURA.arcs) * (1 - AURA.arcOf)) / 3 + 1e-9);
+    }
+  });
+});
+
+describe('under a danger mark', () => {
+  it('shows nothing of itself where a mark lies as painted, by the sink\'s own answer, and all of itself elsewhere', () => {
+    const whole = run({ t: 1 });
+    // a mark over everything right of the bearer
+    const cut = run({ t: 1 }, { markOver: (_x0, _y0, x1) => x1 > 10 });
+    expect(cut.length).toBeGreaterThan(0);
+    const reach = (p: Part): [number, number] => [p.rot - p.p0, p.rot + p.p0];
+    for (const p of cut) {
+      // no point of a laid arc lies right of the bearer
+      for (const a of [...reach(p), p.rot]) expect(10 + Math.cos(a) * p.sx).toBeLessThanOrEqual(10 + 1e-6);
+    }
+    // the left half is whole: as much bone as the whole outline has there
+    const boneLeft = (ps: Part[]): number => bones(ps).reduce((sum, p) => { let n = 0; for (let i = 0; i < 400; i++) { const a = p.rot - p.p0 + (2 * p.p0 * (i + 0.5)) / 400; if (Math.cos(a) < -0.2) n += (2 * p.p0) / 400; } return sum + n; }, 0);
+    expect(boneLeft(cut)).toBeCloseTo(boneLeft(whole), 2);
+    expect(run({ t: 1 }, { markOver: () => true })).toHaveLength(0);
+    expect(run({ t: 1 }, { markOver: () => false })).toEqual(whole);
+  });
+  it('asks the place where the sink cannot say of a box, and lays itself whole where it can say nothing', () => {
+    const cut = run({ t: 1 }, { inMark: (x) => x > 10 });
+    for (const p of bones(cut)) expect(10 + Math.cos(p.rot) * p.sx).toBeLessThanOrEqual(10 + 1e-6);
+    expect(cut.length).toBeGreaterThan(0);
+    expect(cut.length).toBeLessThan(run({ t: 1 }).length + AURA.arcs * 6);
+    expect(run({ t: 1 }, {})).toEqual(run({ t: 1 }));
+  });
+  it('cuts a lifted end away with the piece it ends', () => {
+    expect(run({ t: AURA.unfold * 0.3 }, { markOver: () => true })).toHaveLength(0);
+  });
+});
+
+describe('the formation skin', () => {
+  it('is the octagon with its corners open: seven straight sides while it unfolds, the eighth when it is whole', () => {
+    const sides = (t: number): Part[] => run({ t, shape: RALLY_OCTAGON }).filter((p) => p.colour === BONE && p.alpha === AURA.strength && p.shape === 'box' && p.sx > p.sy * 4);
+    expect(run({ t: 1, shape: RALLY_OCTAGON }).filter((p) => p.shape === 'sector')).toHaveLength(0);
+    expect(sides(1)).toHaveLength(AURA.sides);
+    expect(sides(AURA.unfold * 0.5).length).toBe(AURA.sides - 1);
+    // a side's ends stop short of the corner on the footprint's circle: the corner is bare
+    for (const s of sides(1)) {
+      const ex = s.x + Math.cos(s.rot) * s.sx / 2, ey = s.y + Math.sin(s.rot) * s.sx / 2;
+      expect(Math.hypot(ex - 10, ey + 4)).toBeLessThan(REACH - 1e-3);
+      const corner = REACH * Math.sin(Math.PI / AURA.sides);
+      expect(s.sx / 2).toBeLessThan(corner * AURA.sideOf + 1e-9);
+    }
+  });
+});

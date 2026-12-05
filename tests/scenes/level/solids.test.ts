@@ -74,7 +74,7 @@ describe('the solid props of a level\'s scene', () => {
         const first = list.findIndex((it) => it.kind === 'solid');
         const lastSolid = list.length - 1 - [...list].reverse().findIndex((it) => it.kind === 'solid');
         for (const kind of ['warning', 'hazard'] as const) {
-          const last = list.length - 1 - [...list].reverse().findIndex((it) => it.kind === kind);
+          const last = list.length - 1 - [...list].reverse().findIndex((it) => it.kind === kind && it.line !== true);
           expect(last, kind).toBeLessThan(list.length);
           expect(last, kind).toBeLessThan(first);
         }
