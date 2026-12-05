@@ -17,6 +17,10 @@
 //              (alpha 1), so the still of the fall's tick k shows the share (k + 1) of the fall, and at the
 //              fall's last tick the scene lists no falling block any more (model.ts: `now + a < lands`) while
 //              the rules have not yet raised the one that lies: in play alpha is under 1 and it is listed.
+//   --level N  the level of the first land the run starts at (default: the first with a plain Skylord's fight);
+//              the ride goes on through the level's earlier fights until a Skylord's block lies
+//   --raise    the first block alone, from the tick the rules raised it to the last tick of --after (O1671: a
+//              still of each level that raises a barrier, at the tick of the raise)
 //   --tell N   a still every N ticks of the Block Drop's tell (its mark stands, not yet live), and at its last tick;
 //              named b<mark>-tell-k, k the ticks before the mark is live; 0 or not given: none.
 // THE RIDE IS FOLLOWED TICK BY TICK: a still is made at every tick that is a moment of some block (so many ticks
@@ -96,7 +100,7 @@ try {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.blockDev), null, { timeout: 90000 }).catch(() => { throw new Error(`the page did not start: ${errors.join(' | ') || 'no error was given'}`); });
-    const level = await page.evaluate(() => window.blockDev.skylordLevel());
+    const level = typeof a.level === 'string' ? Number(a.level) : await page.evaluate(() => window.blockDev.skylordLevel());
     const started = await page.evaluate(([s, n]) => window.blockDev.startRun('computer', s, n), [seed, level]);
     const door = await page.evaluate(([b]) => window.blockDev.world(b, '', true), [`/${PACK_OUT}/`]);
     if (!door.stood) throw new Error(`the pack did not stand: ${JSON.stringify(door)}`);
@@ -174,6 +178,7 @@ try {
       }
       if (states.length) await still(`t${f.tick}`, states);
       if ([...seen.values()].filter((m) => m.goneAt !== undefined && f.tick - m.goneAt >= lastGone).length >= WAY.ends) break;
+      if (a.raise && [...seen.values()].some((m) => f.tick - m.since >= Math.max(...WAY.after))) break;
       const r = await ride('ticks', 1);
       if (r.end !== 'ticks') break;
     }
