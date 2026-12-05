@@ -2,6 +2,59 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## isBig after the ruling (O1229), and R114 further on the real loop, on T46's joined head (Dec 5, 2026)
+
+Written at 06:48 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME (MEASURED: `git diff --name-only origin/main 8d85fa18` names four files of src/sim/weapons, four of tests/sim/weapons, tests/sim/boss/warlord-la1.test.ts and this report; no other path). The orders: the lead's mails of 3:53 AM (isBig ruled; "also yours when you pass it: R114 on the real loop"), 3:59 AM (O580), 4:24 AM and 4:30 AM (the red of T46's join), 4:39 AM MT ("the isBig rev on the round's new head when I mail it").
+
+### The sha
+
+- THE SHA, MEASURED: the merge commit 8d85fa18cfd82fcc669a7def915b36c70c6019cf (parents f5d29d99850cb61f3e9f4c84bfd2f82f2f9c0c01 and main 5c6048991dc6201c6fff1fdd63265e876e0c529c, T46 landed). f5d29d99 is itself the merge of mine, 7e5f46f96ff161a0273b34c0ff7a191f7299939f, with 130256077b006790456778c0d7035a30b09d9dc3, the trial's head (the join 7e959ab6 with the enemies' builder's cure of the Plunderer 029efd63e and the helper's rev d f3a2399ae). Two merges, no rebase, no force; each message carries the trailer once. No conflict in either. The commit that carries this section is the one over 8d85fa18 and moves this file alone.
+- WHY TWO MERGES: the head was not yet named to me when the run had to start (05:43), so I merged origin/trial/t46 as it stood on a head of my own, not pushed, and ran on it; the lead's mail of 6:08 AM named main 5c604899, whose second parent is that same trial head and whose tree is its tree. Nothing was pushed before the main was named.
+- Mine over that head, in order: 32630d46c (red first, isBig), 2ca535da7 (isBig, the mend), 6041e5d32 (R114, the second ride; tests alone), d5afa5326 (red first, a landed Flier), 7e5f46f96 (the mend of it).
+- tsc --noEmit: exit 0, MEASURED on the merge.
+
+### isBig (the ruling of 3:53 AM: "a part that is a THING is NOT big")
+
+- RED FIRST, MEASURED on 32630d46c: tests/sim/weapons/part_aim.test.ts (new, 21 tests), 11 red of 21.
+- THE MEND, 2ca535da7: frame.ts `isBig(e, state?)`: a part is big only when it is of the fight's bar (`ofTheBar`); `smites` follows; `crowdCount` (below, a PICK). The callers that had the state now pass it: mutation.ts l.556, longbow.ts l.94 and the helper's storm_falcons.ts l.71 and l.76 (the helper was told and has read them: its mail of 4:43 AM).
+- AN EXPECT OF ANOTHER OWNER MOVED, WITH ITS YES: tests/sim/boss/warlord-la1.test.ts l.183 and its words (title, the comment l.165 to l.168): `expect(isBig(part)).toBe(false)` and `expect(isBig(part, f.state)).toBe(false)`. The boss roles' builder's bounded yes, 4:01 AM MT; the lead's YES, 4:14 AM MT. No other line of that file.
+- O580 (3:59 AM): the picks stand; tests/sim/weapons/contract3.test.ts l.3 reworded, no expect moved.
+- STORED RIDES MOVED BY THE WHOLE REV (isBig and the R114 mend together): 0 of 9, MEASURED ALONE on 130256077 (`node tools/replay.mjs --json`, the 3 of replays/ and the 6 of judged/): the head alone 05:35:58 to 05:42:20 MT, 9 of 9 equal at every checkpoint and at the end; the head with 7e5f46f96 merged 05:29:37 to 05:35:49 MT, 9 of 9 equal, the nine end hashes the same on both. (The first count, on 7e959ab6 with the isBig commits alone, 04:34 to 04:47 MT: 9 of 9 on both.)
+
+### The red of T46's join (made_7e_grid.test.ts, 2 of 624), read and measured: not mine
+
+- STATED at 4:27 AM, then MEASURED on a scratch tree at 7e959ab6, the grid's file alone: with frame.ts and mutation.ts turned back to main 739c642a's, 04:27:57 to 04:31:00 MT, still 2 red of 624; with the join whole and `plunderer_burst_s` and `plunderer_burst_rest_s` taken out of settings.json, 04:31:09 to 04:34:08 MT, 625 of 625. So e557b2eb is cleared and the piece is the data's DV55 waking the Looter's burst, whose clocks a Freeze's hold did not shift (plunderer.ts). The cure was the enemies' builder's (029efd63e); it is in the head I merged. The scratch's edits were not kept.
+
+### R114 further (named not done in the last hand-in)
+
+- A SECOND RIDE, 6041e5d32 (tests alone): steel_pulse_loop.test.ts rides also the last level of the same land (LA2.10 by the data), 3 tests more (8 now). MEASURED on the merge among the six files below: LA2.5: pulses 29, capsules 25, 25 bodies took the push (24 whole, 1 stopped short), capsules whose end is not the body's place 0; LA2.10: pulses 50, capsules 47, 47 took the push (46 whole), in a locked ring 24, of them stopped at its wall 1, in the air 1, capsules whose end is not the body's place 0.
+  - WHAT IS THIN: the wall of a locked ring and a body in the air are each met by ONE body on that ride; the second level has no twin ride without the probe.
+- A LANDED FLIER, a made case on the real loop (tests/sim/weapons/steel_pulse_landed.test.ts, new, 3 tests, its limit its own 240,000 ms): the Flier of LA1.4 lands by its own card on the rider; a barrier is raised a hair past it; a made Graze lets the pulse out. RED FIRST, MEASURED on d5afa5326: 1 red of 3 (the capsule ended at the barrier; the owner moved the Flier the whole push). THE MEND, 7e5f46f96: frame.ts `pushEnd` reads a body as flying by its pose 'air' OR its role Flier (ENEMIES-behaviours.md l.434), as its owner does (src/sim/enemies/index.ts solidsFor reads def.flies, STATED). MEASURED on the merge: 3 of 3, the capsule ends 0 L from the place its owner put it.
+- MEASURED on the scratch merge of 130256077 and 7e5f46f96, the six files alone (steel_pulse_landed, part_aim, warlord-la1, mutation, contract3, steel_pulse_loop), 05:23:29 to 05:29:24 MT: 6 files of 6, 383 passed, exit 0.
+
+### PICKs (each marked in the code with the plan's file and line and how to undo)
+
+- frame.ts `crowdCount`: a boss's THING counts as one foe in the search for the densest place (the ruling says a thing is not big; it does not name the crowd count). To undo: drop `&& !thing(state, e)`.
+- The Longbow's bonus and the Storm Falcons' pick of the big follow the ruling by the same `isBig(e, state)`; no number moved.
+- frame.ts `pushEnd`, rewritten: a landed Flier is clipped as a flier (now MEASURED, above). STILL UNKNOWN: the escaping Plunderer at its gate; his clock is in his owner's bag and the contract has no word for it. On him the capsule may end short of his place. To undo the Flier's part: drop the role from `flies`.
+
+### MEASURED: the whole run, alone
+
+- `npm test` then `npm run build` on f5d29d99850cb61f3e9f4c84bfd2f82f2f9c0c01 (my 7e5f46f96 merged with the trial's head 130256077), whose TREE 648e9a64fe6edab645b82ebf4ad24d40d5e23a6d is the tree of the handed merge 8d85fa18 (MEASURED: `git rev-parse` of both trees; main 5c604899 has the tree of the trial's head's child, so the second merge moved no file). Started 05:43:08 MT, tests ended 06:47:37, build ended 06:47:57.
+  - plan-values equal; tsc 0; vitest 1,233 files passed of 1,233; 20,370 tests passed, 6 expected fail, 80 skipped, 17 todo (20,473); 3,858.2 s; test exit 0. In it: steel_pulse_loop.test.ts 8 of 8 (351.5 s), part_aim.test.ts 21 of 21, steel_pulse_landed.test.ts 3 of 3, made_7e_grid.test.ts 641 of 641, warlord-la1.test.ts green. The last file to end was tests/sound/deaf.test.ts (not mine; it rode alone for some 18 minutes at the end, green).
+  - build exit 0.
+- ALONE, AND WHAT STOOD BESIDE IT, said whole: no test, no tsc, no build, no ride and no git fetch ran beside it. What I did run while it went: the clock, `ps`, greps of the run's own log, one `git ls-files` (GIT_NO_LAZY_FETCH=1) and a read of tests/sound/deaf.test.ts at 06:33 to 06:41 to learn which file was still riding, and the writing of this section's draft in /tmp. No time limit went red.
+- Free space of the disk at the hand-in: 5.1G (`df -h`, MEASURED).
+- The nine stored rides are in the whole run's tree as they stood; T47 records them anew by design (the lead's mail of 6:08 AM).
+
+### NOT DONE, NOT RUN
+
+- The hit-box reader through the contract's door (ruled at 4:39 AM for the round after T47): not built, by the order.
+- The escaping Plunderer at its gate in `pushEnd`: not measured, not mended (needs a word of the contract).
+- A landed Flier or a Plunderer met on a plain real ride: not met on scratch rides of LA1.4, LA1.6, LA1.10 and LA2.6 (STATED: the scratch was not kept); the landed Flier is held by the made case alone.
+- The body's own step of the next tick is not in the capsule's end (the PICK taken with the lead's yes).
+- No bots ride and no play proof was run. Nothing was looked at on a screen.
+
 ## The merge of the main of T45 (739c642a) into agent/weapons (Dec 5, 2026)
 
 Written at 02:30 MT (24-hour clock, read at the writing). The order: the lead's mail of 2:20 AM MT, "merge this main and say whether a file of yours moved".
