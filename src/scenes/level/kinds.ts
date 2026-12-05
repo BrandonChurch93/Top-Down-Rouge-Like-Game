@@ -1369,7 +1369,15 @@ export function riderRadius(): number {
  */
 export const MOUNT_HALF_LENGTH_L = 1 / 2;
 
-/** Which hits get a damage number: the setting damage_numbers (GAME-PLAN-settings.md l.38), `off`, `big_hits` or `all`. */
+/**
+ * The three words of the setting damage_numbers (game-plan/GAME-PLAN-settings.md l.38: "`off` hides hit
+ * numbers; `big_hits` shows crits, Smite hits, evolved hits and boss hits only; `all` shows every hit"), and
+ * the three as a list: a word handed to the scene is one of them (model.ts, setDamageNumbers).
+ */
+export const DAMAGE_NUMBERS = { off: 'off', bigHits: 'big_hits', all: 'all' } as const;
+export const DAMAGE_NUMBERS_WORDS: readonly string[] = [DAMAGE_NUMBERS.off, DAMAGE_NUMBERS.bigHits, DAMAGE_NUMBERS.all];
+
+/** Which hits get a damage number where the player's word was never handed: the start of the setting damage_numbers (GAME-PLAN-settings.md l.38), `off`, `big_hits` or `all`. */
 export function damageNumbersWord(): string {
   return settingWord('damage_numbers');
 }
@@ -1398,9 +1406,9 @@ export const ENEMY_HIT_NUMBERED: boolean = false;
  * (isBigHit), `byEnemy` whether no weapon of the rider dealt it (HIT_BY_ENEMY).
  */
 export function hitNumbered(word: string, big: boolean, byEnemy: boolean): boolean {
-  if (word !== 'all' && word !== 'off' && word !== 'big_hits') throw new Error(`The scene has no rule for damage_numbers "${word}"`);
+  if (!DAMAGE_NUMBERS_WORDS.includes(word)) throw new Error(`The scene has no rule for damage_numbers "${word}"`);
   if (byEnemy && !ENEMY_HIT_NUMBERED) return false;
-  return word === 'all' || (word === 'big_hits' && big);
+  return word === DAMAGE_NUMBERS.all || (word === DAMAGE_NUMBERS.bigHits && big);
 }
 
 /**

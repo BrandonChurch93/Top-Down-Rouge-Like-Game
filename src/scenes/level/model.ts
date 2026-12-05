@@ -31,7 +31,7 @@ import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, fallingBlock } from './skylord-blocks';
 import { MountLook } from './mount-look';
-import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, HIT_BY_ENEMY, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, HIT_BY_ENEMY, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
@@ -540,7 +540,8 @@ export class SceneModel {
     ring: ticksOf(LIFE_S.ring),
     number: ticksOf(LIFE_S.number),
   };
-  private readonly numbers = damageNumbersWord();
+  /** The word of the player's Damage numbers (setDamageNumbers); the setting's start until it is handed. */
+  private numbers = damageNumbersWord();
   private readonly loose = pickupSize();
   private readonly riderR = riderRadius();
   /** The knight's place as this picture draws it (list): a raised barrier's item says his footprint by it (solidItem). */
@@ -782,6 +783,21 @@ export class SceneModel {
     if (word === null) { this.flashing = FLASHING.on; return; }
     if (!FLASHING_WORDS.includes(word)) throw new Error(`The flashing is one of ${FLASHING_WORDS.join(', ')}, got "${word}"`);
     this.flashing = word;
+  }
+
+  /**
+   * The word of the player's Damage numbers (game-plan/GAME-PLAN-settings.md l.38: `off`, `big_hits`,
+   * `all`), as the one who shows the scene hands it: which hits get a number from the next tick on (kinds.ts,
+   * hitNumbered); a number in flight stays. Null, or never called: the setting's start. A word that is none
+   * of the three throws. It is the player's word and stands through reset(). Before this door the scene
+   * read the setting's start alone and the player's choice changed nothing on the field (found Dec 5, 2026,
+   * 3:10 PM MT). A need of the contract (src/contracts/level-scene.ts has no such line yet) and of the
+   * screens' app, which holds the stored setting: until it calls, the start stands, as before.
+   */
+  setDamageNumbers(word: string | null): void {
+    if (word === null) { this.numbers = damageNumbersWord(); return; }
+    if (!DAMAGE_NUMBERS_WORDS.includes(word)) throw new Error(`The damage_numbers is one of ${DAMAGE_NUMBERS_WORDS.join(', ')}, got "${word}"`);
+    this.numbers = word;
   }
 
   /** After each tick of the rules, with the events of that tick. */

@@ -511,6 +511,15 @@ export class LevelView implements LevelScene {
     else this.sink.flashing = word;
   }
 
+  /**
+   * The word of the player's Damage numbers (model.ts, setDamageNumbers; game-plan/GAME-PLAN-settings.md
+   * l.38): which hits get a number; null takes it back to the setting's start. A word that is none of the
+   * setting's three throws. Handed by the one who shows the scene, as the flashing is.
+   */
+  setDamageNumbers(word: string | null): void {
+    this.model.setDamageNumbers(word);
+  }
+
   tick(state: State, events: readonly SimEvent[]): void {
     // A ride's first step is taken: the cap's program was made by the pictures before it (warmCap).
     this.warmCap.visible = false;
