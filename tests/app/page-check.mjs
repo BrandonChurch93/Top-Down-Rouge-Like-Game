@@ -2286,6 +2286,35 @@ try {
         }, [other, CHUNK * 8]);
         say(reachedAgain === true && took.family === other && took.ticks?.[1] > took.ticks?.[0] && took.laid !== null,
           `${name}: net: (2) with the net back the files come at the clock's next asking, the ride takes the family ${other} and goes on: ${JSON.stringify(took)}`);
+      } else {
+        // THE TEXT SIZE CHANGED INSIDE THE RIDE WITH THE NET CUT (src/app/forms.ts, PICK 2): the size's layouts
+        // are asked for and do not come; the ride's screens stay laid at the size they have, take their
+        // presses, and the ride goes on. Before the cure the Settings stood with nothing to press.
+        // The Text sizes are the layouts' own (src/data/ui/rules.json `text_scales`), as whole hundredths.
+        const PCT = 100;
+        const sizes = JSON.parse(readFileSync(at('src/data/ui/rules.json'), 'utf8')).text_scales.map((scale) => Math.round(scale * PCT));
+        const sized = await p.run(async (sizes) => {
+          const g = window.game;
+          const was = g.core.store.textSizePct();
+          const size = sizes.find((pct) => pct !== was) ?? null;
+          if (size === null) return { fault: 'no other Text size' };
+          g.core.press({ type: 'pause' }); g.advance(1); await g.draw();
+          const opened = g.pressControl('run.pause.settings'); await g.draw();
+          g.setTextSize(size);
+          for (let n = 0; n < 3; n++) await g.draw();
+          const settings = { screen: g.screen().id, laid: g.laid(), controls: g.controls().filter((c) => c.enabled).length };
+          const back = g.pressControl('back'); await g.draw();
+          const resumed = g.pressControl('run.pause.resume');
+          const from = g.state().clock.tick;
+          g.advance(30); await g.draw();
+          return { was, size, opened, settings, back, resumed, ticks: [from, g.state().clock.tick], screen: g.screen().id, laid: g.laid(), controls: g.controls().length };
+        }, sizes);
+        const sizeFile = new RegExp(`_t${sized.size}-[^/]*\\.js$`);
+        const askedOfSize = inRide(p).filter((a) => sizeFile.test(a.url));
+        say(sized.fault === undefined && sized.opened === true && sized.settings.screen === 'settings' && sized.settings.laid?.startsWith('settings/') === true && sized.settings.controls > 0
+          && sized.back === true && sized.resumed === true && sized.ticks[1] > sized.ticks[0] && sized.laid?.startsWith(`${sized.screen}/`) === true
+          && askedOfSize.length > 0 && inRide(p).length === askedOfSize.length,
+          `${name}: net: the Text size changed to ${sized.size} in the Settings over Pause with the net cut: ${askedOfSize.length} files of that size are asked for and none other, the Settings stay laid with something to press, the way back and Resume take their presses and the ride goes on: ${JSON.stringify(sized)}`);
       }
       say(p.faults.length === 0, `${name}: net: page faults: ${p.faults.length}${p.faults.length ? ` ${p.faults.join(' | ').slice(0, 300)}` : ''}`);
       await p.context.close();
