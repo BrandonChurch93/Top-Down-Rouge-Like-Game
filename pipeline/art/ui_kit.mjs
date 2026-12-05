@@ -220,6 +220,37 @@ export const AWAITED = {
   'icon.lesson.mouse': 'research/round7/compose/layouts/teach_captions/teach_ride_mouse_point_computer.json',
   'icon.lesson.mouse_hold': 'research/round7/compose/layouts/teach_captions/teach_ride_mouse_hold_computer.json',
 };
+/** The plates whose icon the layouts' notes say has no seat, and the icons they say it of (READ on the carried layouts' notes). */
+const SEATED = ['button.iron', 'button.second2', 'button.gold', 'button.disabled'];
+const SEAT_ICONS = ['icon.crossed_swords', 'icon.castle'];
+/**
+ * THE WORDS THE PAINTER LAYS A SEAT BY (KIT 38; the lead's word of Dec 5, 2026, 8:58 AM MT: the seat is laid by the
+ * painter, no layout moves, "every number of the seat ... as WORDS of the row button.seat, so that he reads them
+ * by name and types none"). A bind's `seat` (assets-src/ui-kit/binds.json, with its `seat_why`): each length a
+ * share of the plate's drawn height, `icon` a share of the seat's own width, `rule_fill` a paint as the layouts
+ * write one. The script adds `on`, the plates a seat stands on (SEATED), and `icons`, the icons a seat is for
+ * (SEAT_ICONS; the third screens helper's ask of Dec 5, 2026, 9:30 AM MT: the same plates carry an icon and a word
+ * with NO note on 1,200 more buttons, and a seat there is astray: a plate of `on` AND an icon of `icons` is the
+ * notes' set), and holds the words to their kinds and to their order along the plate: the seat inside the plate
+ * from its tip, the rule after the seat.
+ */
+export const SEAT_SHARES = ['across', 'in', 'icon', 'rule_in', 'rule_tall', 'rule_thick', 'gap'];
+export const SEAT_PAINT = 'rule_fill';
+export const SEAT_ON = 'on';
+export const SEAT_FOR = 'icons';
+export function seatOf(name, seat) {
+  const fault = (why) => new Error(`${BINDS}: ${name}: its seat ${why}`);
+  if (seat === null || typeof seat !== 'object' || Array.isArray(seat)) throw fault('is no row of words');
+  const known = [...SEAT_SHARES, SEAT_PAINT];
+  for (const word of Object.keys(seat)) if (!known.includes(word)) throw fault(`says ${word}, no word of a seat (${known.join(', ')})`);
+  for (const word of SEAT_SHARES) if (!(typeof seat[word] === 'number' && seat[word] > 0 && Number.isFinite(seat[word]))) throw fault(`gives no ${word} that is a share over nothing`);
+  if (!(typeof seat[SEAT_PAINT] === 'string' && seat[SEAT_PAINT].length > 0)) throw fault(`gives no ${SEAT_PAINT}`);
+  // Along the plate from its left tip: the seat whole inside the plate, the rule clear of the seat; the icon inside the seat; the rule no taller than the plate.
+  if (!(seat.in - seat.across / 2 > 0)) throw fault('reaches left of the plate\'s tip');
+  if (!(seat.rule_in - seat.rule_thick / 2 > seat.in + seat.across / 2)) throw fault('has its rule on the seat, not after it');
+  if (!(seat.icon < 1 && seat.across < 1 && seat.rule_tall < 1)) throw fault('is larger than what holds it (the icon in the seat; the seat and the rule in the plate\'s height)');
+  return { [SEAT_ON]: [...SEATED], [SEAT_FOR]: [...SEAT_ICONS].sort(), ...seat };
+}
 /**
  * Names offered ahead of the layouts that will name them, where the planning record holds no row of the name
  * and no layout of it (KIT 24; the lead's rulings of Dec 4, 2026, 7:47 and 7:57 AM MT, on the looks he saw): a
@@ -235,7 +266,9 @@ export const AWAITED = {
  * the picture's field as nine slices, where the layouts draw a tile by code (the chest's and the lessons', and
  * the low, the wide and the tall tile of the menus); `well.art.field.chosen` and `well.art.field.locked`: its two states, each the
  * kit's own tile of that state cut and drawn as the field is, where the layouts draw a gold line by code or lay
- * the padlock on a tile whose rim is drawn by code. A stand-in is known by how its note begins.
+ * the padlock on a tile whose rim is drawn by code. `button.seat` (KIT 36): the round seat of a button's icon at
+ * the plate's left end, where the layouts set icon and word as one centred group; the rule after it is the
+ * layout's, drawn by code as its other gold lines. A stand-in is known by how its note begins.
  */
 export const OFFERED = {
   'chest.front.closed': ['STAND-IN: standin_chest_front_closed'],
@@ -245,7 +278,50 @@ export const OFFERED = {
   'well.art.field': ['STAND-IN: well.art.', ...['low', 'wide', 'tall'].map((shape) => `STAND-IN: the rim and the ground of a ${shape} tile are drawn by code in the colours of well.art`)],
   'well.art.field.chosen': ['STAND-IN: a gold line drawn by code over the iron rim, with the tool\'s glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code'],
   'well.art.field.locked': ['STAND-IN for `well.art.locked` on a tile whose rim is drawn by code'],
+  // KIT 36 (the lead's word of Dec 5, 2026, 8:26 AM MT: "the seat a kit picture, the rule drawn by the layout as
+  // its other gold lines are"): the round seat of a button's icon, where the layouts set the icon and the word as
+  // one centred group and say so.
+  'button.seat': SEATED.flatMap((plate) => SEAT_ICONS.map((icon) => `STAND-IN on \`${plate}\`: the icon \`${icon}\` has no seat at the plate's left end with a rule after it`)),
 };
+/**
+ * THE PICTURES OF THE RIDER'S AND THE MOUNTS' PLACES BEFORE A RIDE (O1502; the lead's ruling of Dec 5, 2026, 9:19
+ * AM MT: "on the Loadout ... the riders tile and the nine mounts tiles hold no picture, in the Stable the mounts
+ * well is an empty purple square ... Cuts of approved pictures as working pictures, no take without my word ...
+ * the binding the apps builders"). The carried layouts lay in these places a picture of the planning's cache that
+ * the game does not hold (`art/cache/<id>.webp`, or its larger copies `_1280`, `_2560`): the BODY whole, to
+ * contain, and in the Loadout's tiles the same body to cover with a `crop` (the head). No layout names a part
+ * there, so these are offered ahead of the layouts as OFFERED's are, and known not by a note but by the picture:
+ * `picture.<id>` stands where an element lays the body whole (no `crop`) and is named as the screens' builder
+ * binds it (his mail of Dec 5, 2026, 9:25 AM MT: "picture.knight (the Loadout's plinth, whole ...); picture.
+ * mount_<stem> ... (the Stable's well and tiles, Mount won, whole)": READ on the layouts, the well is the element
+ * `mount art ...`, a tile `tile ...`; the ride's own figure, `rider on the Destrier`, is none of them);
+ * `portrait.<id>` where an element lays it with a `crop`. The ids are the planning's (research/round7/compose/
+ * art/art_index.json; the layouts' `mount_ninth` is the White Hart). THE RIDER'S BODY has no row here: it is
+ * the kit's `art.title.rider`, the approved KN1-1 alone on clear, which the Loadout's plinth can lay as it is.
+ * THE BODY IS OFFERED FOR THE STABLE ALONE (`on`), not for Mount won, MY PICK: the ruling is of the places a
+ * player meets before his first ride; Mount won is a screen over the ride, so a body offered there would be
+ * held through the ride (the hold `over`) where the screens' builder asked the hold of the menus; and its well
+ * draws a body at 2.3 to 2.5 times its cut on the judged windows (MEASURED by ui_kit.base_draws.mjs with the
+ * place offered: 2.304 to 2.509 on the sideways phone for the seven of a sheet of six), which no cut of a small
+ * figure gives. It stays the stand-in there until a painting of the mount is made.
+ * Each is bound in binds.json, NOT APPROVED; made by assets-src/ui-kit/portraits/make.py.
+ */
+export const PICTURED = /^art\/cache\/([a-z_]+?)(?:_1280|_2560)?\.webp$/;
+const RIDER = 'knight';
+const MOUNTS = ['destrier', 'giant_boar', 'war_wolf', 'aurochs', 'sabre_cat', 'war_bear', 'wingless_drake', 'ninth', 'gryphon'].map((stem) => `mount_${stem}`);
+const STALL = ['mount art ', 'tile '];
+const STABLE = ['stable'];
+export const PLACED = Object.fromEntries([
+  ...MOUNTS.map((id) => [`picture.${id}`, { picture: id, named: STALL, on: STABLE }]),
+  ...[RIDER, ...MOUNTS].map((id) => [`portrait.${id}`, { picture: id, crop: true }]),
+]);
+/** Whether an element of a layout of a screen is the place of a PLACED name (its mark). */
+export function placedAt(e, mark, screen) {
+  if (typeof e.picture !== 'string' || PICTURED.exec(e.picture)?.[1] !== mark.picture) return false;
+  if (mark.on !== undefined && !mark.on.includes(screen)) return false;
+  if (mark.crop === true) return Array.isArray(e.crop);
+  return e.crop === undefined && typeof e.name === 'string' && mark.named.some((n) => e.name.startsWith(n));
+}
 /**
  * THE KIT'S OWN CAPS OVER THE RECORD'S (the lead's yes of Dec 5, 2026, 5:12 AM MT: "THE PILLS: YES, equal caps
  * (44 and 44, 98 and 98), the kit's word over the record's, said in the register, WITH the test that lists every
@@ -407,6 +483,52 @@ const MADE = 'made/part.json';
 export const WELLS = 'wells/wells.json';
 export const WELL_FILE = (name) => `kit/${name}.well.png`;
 /**
+ * The rims (row O1446 of the list of what is owed; the lead's rulings of Dec 5, 2026, 7:36 AM MT, "make the rim
+ * picture in the same child", and of 7:48 AM MT, "bar.boss.dread stays as it is; no tile for the floor"). A fill
+ * laid over its track and shown inside the shape of the well leaves a dark row along its edge: where the well
+ * meets the rim a px of the screen holds a part of each, and under the part the fill does not cover lies the
+ * track's dark floor. With the fill grown beneath a rim laid over it nothing dark is left. For every track with a `well_mask`
+ * that has room for it, two pictures made by assets-src/ui-kit/rims/make.py of the track and the shape AS THIS
+ * BUILD SHIPS THEM, and three words on the row:
+ *   `rim`         kit/<name>.rim.png: the track with its well cut clear, the track's size; laid as the track is,
+ *                 in the track's place, OVER the fill and in the fill's own holder, so that it shows only
+ *                 inside the shape, and no farther along the run than the fill lies. The track stays under.
+ *   `well_under`  kit/<name>.well.under.png: where the two may show, white and whole, the well grown beneath
+ *                 the rim; the track's two ends px for px and a short run of one column between them, so it is
+ *                 laid in the track's own slices as `well_mask` is (never whole on the track's box).
+ *   `under`       how far the painter grows a fill's box toward the well's walls, in the track's px.
+ * What was measured before this was picked stands in the script's head and in the kit's test of the rims.
+ * Nothing of the screens reads the words yet (src/ui/kit-register.ts, `addressesOf`, loads `file` and
+ * `well_mask`): a bar is drawn as it was until the painter's side swaps; then `well_mask` leaves these rows.
+ * A track with neither says nothing; the index says why.
+ */
+export const RIMS = 'rims/rims.json';
+/** The two pictures of a rim: the word of the register's row, the word of the index's row, the file. */
+export const RIM_FILES = [
+  ['rim', 'rim', (name) => `kit/${name}.rim.png`],
+  ['well_under', 'shape', (name) => `kit/${name}.well.under.png`],
+];
+/** Every picture a row of the register holds: its own, the shape of its well, and the two of its rim. */
+export const picturesOf = (row) => [row.file, row.well_mask, ...RIM_FILES.map(([word]) => row[word])];
+/**
+ * Whether the shape of today (`well_mask`, the track's own size) ships BESIDE a rim. True while the painter's side
+ * reads `well_mask` (src/ui/kit-register.ts, `addressesOf`, `wellShape`): a bar is drawn as it was. False once the
+ * painter's swap is on main: a row with a rim then says no `well_mask` and its file is not shipped (the lead's
+ * ruling of Dec 5, 2026, 7:48 AM MT, "then file and todays well_mask of the six leave in one child", and its
+ * condition of 8:07 AM MT: the swap and the dropping ride one round). A row without a rim keeps its `well_mask`.
+ */
+export const MASK_BESIDE_RIM = false;
+/** A row without the words of its rim: what it is in a build given other pictures than the kit ships, which holds no rims. */
+export const withoutRim = (row) => Object.fromEntries(Object.entries(row).filter(([word]) => word !== 'under' && !RIM_FILES.some(([w]) => w === word)));
+/** Whether a row of the register has a rim: both of its pictures and `under`. */
+export const rimmed = (row) => typeof row.under === 'number' && RIM_FILES.every(([word]) => typeof row[word] === 'string');
+/**
+ * The row a build WITHOUT rims gives (no trim, or none painted again: a rim is made of the track as shipped), as the
+ * shipped row `row` must hold it but for its rim's words: the same, and without the shape of today where the shipped
+ * row has a rim and that shape ships no more beside it (MASK_BESIDE_RIM).
+ */
+export const asRimmed = (before, row, beside = MASK_BESIDE_RIM) => (rimmed(row) && !beside ? Object.fromEntries(Object.entries(before).filter(([word]) => word !== 'well_mask')) : before);
+/**
  * The bands of the frames (KIT 13; the lead's order of Dec 3, 2026, 3:35 PM MT, and its ruling of 3:44 PM MT, on
  * the third screens agent's question: "THE BAND IS AS DRAWN ... band_pt is a list of four numbers in pt in the
  * order left, top, right, bottom"). How far a frame's painted band reaches in from its edge, read on the frame's
@@ -453,6 +575,32 @@ const NARROWED_SAYS = 'the run alone squeezed, the two ends pixel for pixel, the
  * files stay in the original's px.
  */
 export const TRIM = 'trim/trim.json';
+/**
+ * THE PICTURES PAINTED AGAIN LARGER (the lead's ruling of Dec 5, 2026, 5:03 AM MT, (a): "redraw the five met at
+ * the page's own Text size (icon.castle, icon.crossed_swords, icon.coin, bar.groove.track with its well mask,
+ * bar.escape.track), each at its widest judged draw and no wider. The same design: silhouette, colours, light
+ * from the same side; a player must not tell the new from the old but by its sharpness"). The plan is
+ * pipeline/art/ui_kit.trim.mjs's (trim/asked.json `redrawn`); the pictures are made of their kept takes by
+ * assets-src/ui-kit/redrawn/make.py, whose index this is. The build ships the made file in the place of the
+ * record's, with the mask of its well read on the made file; the row gives the made file's size and its cuts in
+ * the made file's px, names the take it is traced to and says `redrawn`, with what the record's row held.
+ * kit.json keeps the record's row and original/ the record's file: what is built of them elsewhere (the field's
+ * health mark, pipeline/art/ui_kit.field.py) does not move.
+ */
+export const REDRAWN = 'redrawn/redrawn.json';
+/**
+ * The word of a bind that stands in the place of a picture of the record (binds.json; KIT 36, the square tick
+ * badge: the lead's ruling of Dec 5, 2026, 8:26 AM MT, "YES, cut it and lay it"). The layouts ask `badge` in its
+ * state `iron` in a square box and nowhere else (MEASURED, tests/world/kit/ui_kit.badge.test.ts), so the square
+ * plate stands as that state's row and no layout is touched.
+ */
+export const IN_PLACE = 'in_place_of_the_record';
+/** What the bound row keeps of the record's row it stands in the place of. */
+const RECORD_ROW_KEEPS = ['kind', 'status', 'caps', 'size', 'source', 'original', 'sha256'];
+/** What a redrawn row says of itself, after its numbers. */
+const REDRAWN_SAYS = 'painted again from a kept take at the largest size a judged window draws it at, the same design, its cut lines where the record\'s lay; the record\'s file is untouched under original/; this file is a working picture, generated by a machine, NOT APPROVED';
+/** The status of a redrawn row: a working picture Brandon has not seen (a picture bound from a take says the same word). */
+export const REDRAWN_STATUS = 'not approved';
 /** What a trimmed row says of itself, after its numbers. */
 const TRIMMED_SAYS = 'made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original';
 /** The numbers of a row that are px of its picture: of a trimmed row each is given in the made file's px, and what it was stands under `trimmed.before`. */
@@ -485,7 +633,7 @@ export function overSide(files, side = SIDE_MOST) {
  * cut of 145 px holds that draw with no enlarging. Easy to undo: one line of this table and `--take`.
  */
 export const LARGER_CUT = { 'plate.level': 'plate.level.h145' };
-const CARRIED = [WINDOW_KEY, 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
+const CARRIED = [WINDOW_KEY, 'head', 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row'];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 // `stretch` (release 6 of the record, research/round7/compose/SCHEMA.md l.634: one picture resampled whole to its
 // box, once, never cut, mirrored or tiled; one row holds it, bar.boss.dread.floor): PICK (KIT 23): the register's
@@ -653,8 +801,10 @@ export function asksOf(root = ROOT) {
   /** An element that asks a part by its role alone (ROLED): the role's part, in every state named for it. */
   const roled = (e, screen) => { const r = roledOf(e); if (r) for (const state of r.states) add(r.part, 'part', state, screen); };
   /** The screens whose layouts hold the stand-in of an offered name (OFFERED): read from the notes. */
-  const waits = new Map(Object.keys(OFFERED).map((name) => [name, []]));
+  const waits = new Map([...Object.keys(OFFERED), ...Object.keys(PLACED)].map((name) => [name, []]));
   const standIn = (e, screen) => {
+    // (PLACED: known by the picture the element lays, not by a note.)
+    for (const [name, mark] of Object.entries(PLACED)) if (placedAt(e, mark, screen) && !waits.get(name).includes(screen)) waits.get(name).push(screen);
     if (typeof e.note !== 'string') return;
     for (const [name, notes] of Object.entries(OFFERED)) if (notes.some((n) => e.note.startsWith(n)) && !waits.get(name).includes(screen)) waits.get(name).push(screen);
   };
@@ -682,7 +832,7 @@ export function asksOf(root = ROOT) {
   // is a ring until the kit's icons are cut"), and the ring stood on every screen outside the order.
   // And the names taken ahead of their carried layouts (AWAITED): a carried layout of any screen that names one as a part asks it.
   // And the names offered ahead of them (OFFERED): the same, and the stand-ins they are offered for are read on every screen.
-  const ahead = new Set([...AHEAD, ...Object.keys(AWAITED), ...Object.keys(OFFERED)]);
+  const ahead = new Set([...AHEAD, ...Object.keys(AWAITED), ...Object.keys(OFFERED), ...Object.keys(PLACED)]);
   const held = new Set(asks.keys());
   const elsewhere = (name, state, screen) => {
     const a = asks.get(name);
@@ -728,9 +878,9 @@ export function asksOf(root = ROOT) {
   }
   // The names offered ahead of the layouts that will name them (OFFERED): awaited by the screens whose layouts
   // hold the stand-in, until a carried layout names the part.
-  for (const name of Object.keys(OFFERED)) {
+  for (const name of [...Object.keys(OFFERED), ...Object.keys(PLACED)]) {
     const a = asks.get(name) ?? { name, what: 'part', states: [], screens: [] };
-    if (a.screens.length === 0 && waits.get(name).length === 0) throw new Error(`OFFERED names ${name}, whose stand-in no carried layout holds and which none names`);
+    if (a.screens.length === 0 && waits.get(name).length === 0) throw new Error(`OFFERED or PLACED names ${name}, whose stand-in no carried layout holds and which none names`);
     a.awaited = waits.get(name).sort();
     asks.set(name, a);
   }
@@ -867,13 +1017,26 @@ export function take(root = ROOT, rev = 'origin/main') {
   const dir0 = join(root, SRC);
   const binds = bindsAll.rows ?? {};
   for (const [bound, b] of Object.entries(binds)) {
-    if (!asks.has(bound)) throw new Error(`${BINDS}: ${bound} is a name no screen of the order asks`);
+    // A bind stands for a name the screens ask. Or, where it says so (IN_PLACE), in the place of a row of the
+    // record that the screens ask as a state of a part (`badge.iron`, KIT 36): the record's row and its file
+    // stay in the kit, untouched under original/, and the bound row says what the record's row held (`record_row`).
+    const inPlace = b[IN_PLACE] === true;
+    if (inPlace ? !want.has(bound) || asks.has(bound) || !rows[bound]?.original : !asks.has(bound)) throw new Error(inPlace ? `${BINDS}: ${bound} says ${IN_PLACE}, and is no picture of the record that the screens ask as a state of a part` : `${BINDS}: ${bound} is a name no screen of the order asks`);
+    if (!inPlace && rows[bound]?.original !== undefined) throw new Error(`${BINDS}: ${bound} is a picture of the record (${rows[bound].original}); a bind that stands in its place says ${IN_PLACE}`);
     // A bind is a piece where it says no kind; a plate or a frame carries what the painter lays it by (BOUND_KINDS).
     const boundKind = b.kind ?? 'piece';
     if (!Object.hasOwn(BOUND_KINDS, boundKind)) throw new Error(`${BINDS}: ${bound} is of the kind ${JSON.stringify(b.kind)}, none a bind gives`);
     const row = { kind: boundKind, status: b.status, bound: b.why };
+    if (inPlace) row.record_row = Object.fromEntries(RECORD_ROW_KEEPS.filter((k) => rows[bound][k] !== undefined).map((k) => [k, rows[bound][k]]));
     for (const key of BOUND_KINDS[boundKind]) { if (b[key] === undefined) throw new Error(`${BINDS}: ${bound} is a ${boundKind} with no ${key}`); row[key] = b[key]; }
     if (boundKind === 'frame' && b.middle !== undefined) row.middle = b.middle;
+    // The words the painter lays a seat by (`seatOf`): its numbers as the bind writes them, the plates as the script names them.
+    if (b.seat !== undefined) row.seat = seatOf(bound, b.seat);
+    // The head of a portrait (`head`): its box [x, y, w, h] in px of the piece, as assets-src/ui-kit/portraits/portraits.json reads it on the layouts' crops.
+    if (b.head !== undefined) {
+      if (!Array.isArray(b.head) || b.head.length !== ['x', 'y', 'w', 'h'].length || !b.head.every((n) => Number.isInteger(n) && n >= 0)) throw new Error(`${BINDS}: ${bound} says a head that is no box of whole px`);
+      row.head = b.head;
+    }
     // The word of its window (WINDOW_KEY): one family of the window rule; the row is fetched and decoded in that family alone.
     if (b[WINDOW_KEY] !== undefined) {
       if (!familiesOf(root).includes(b[WINDOW_KEY])) throw new Error(`${BINDS}: ${bound} says the window ${JSON.stringify(b[WINDOW_KEY])}, no family of the window rule (${familiesOf(root).join(', ')})`);
@@ -991,7 +1154,7 @@ export function holdsOf(root, parts) {
           // size (src/ui/kit-register.ts l.659, `floorOf`). The floor is held as its frame is (the third
           // screens agent's fault of Dec 4, 2026, 3:10 PM MT: floor.iron was let go, and Level up draws it).
           const floor = name === stood && row.kind === 'frame' && row.fixed !== true && e.floor !== false ? parts[typeof e.floor === 'string' ? e.floor : row.floor] : undefined;
-          for (const file of [row.file, row.well_mask, floor?.file]) {
+          for (const file of [...picturesOf(row), floor?.file]) {
             if (!file) continue;
             const list = askedBy.get(file) ?? [];
             if (!list.includes(screen)) list.push(screen);
@@ -1009,13 +1172,13 @@ export function holdsOf(root, parts) {
     for (const screen of row.awaited_by ?? []) {
       if (!runScreens.has(screen) && !menuScreens.has(screen)) { faults.push(`${name} is awaited by ${screen}, a screen of neither half of the data`); continue; }
       // (And the mask of its well, where it is a track: the two are laid together.)
-      for (const file of [row.file, row.well_mask]) if (file && (runScreens.has(screen) || (over.has(screen) && over.get(screen) === null))) (standing(screen) === 'ride' ? inRun : overLand).add(file);
+      for (const file of picturesOf(row)) if (file && (runScreens.has(screen) || (over.has(screen) && over.get(screen) === null))) (standing(screen) === 'ride' ? inRun : overLand).add(file);
     }
   }
   const holds = new Map();
   for (const row of Object.values(parts)) {
     const built = (row.built_into ?? []).length > 0;
-    for (const file of [row.file, row.well_mask]) {
+    for (const file of picturesOf(row)) {
       if (!file) continue;
       // The stronger word wins a file, in the order of HOLDS.
       const word = built || inRun.has(file) ? HOLDS[0] : overLand.has(file) ? HOLDS[1] : HOLDS[2];
@@ -1072,8 +1235,67 @@ export function build(root = ROOT, given = {}) {
   const sources = new Map();
   /** The file a row's picture ships as (the first name of the rows the record gives one original). */
   const shipsAs = (name) => { const row = kit.rows[name]; return `kit/${ownerOf.get(row.original) ?? name}${row.original.slice(row.original.lastIndexOf('.')).toLowerCase()}`; };
-  /** The size of a row's picture as its file lies in the game: the trimmed file's, else as before any trim. */
-  const sizeOut = (name) => trim[shipsAs(name)]?.size ?? sizeIn(name);
+  // The pictures painted again larger (REDRAWN), by the file they ship as. `given.redrawn` is a test's and the measure's.
+  const redrawn = given.redrawn ?? (existsSync(join(root, SRC, REDRAWN)) ? readJson(join(root, SRC, REDRAWN)).rows ?? {} : {});
+  /** The size of a row's picture as its file lies in the game: the trimmed or the redrawn file's, else as before any trim. */
+  const sizeOut = (name) => trim[shipsAs(name)]?.size ?? redrawn[shipsAs(name)]?.size ?? sizeIn(name);
+  // The rims (RIMS), by their track. `given.rims` is the rims' own script's and a test's: the build with other rows, or none.
+  // A build that is given other pictures than the kit ships (`narrow`, `trim`, `redrawn`: a measure's, a test's) is one
+  // with no rims: a rim is made of the track as the kit ships it, and of no other.
+  const asShipped = given.narrow === undefined && given.trim === undefined && given.redrawn === undefined;
+  const ownRims = given.rims === undefined && asShipped;
+  const rimsIndex = ownRims && existsSync(join(root, SRC, RIMS)) ? readJson(join(root, SRC, RIMS)) : {};
+  const rims = given.rims ?? rimsIndex.rows ?? {};
+  const rimless = rimsIndex.none ?? {};
+  /** The shipped pictures of the rims: path to the track's name, the word and the picture's size. */
+  const rimFiles = new Map();
+  /** The two pictures of a track's rim, shipped beside it and held to the track and the shape they were made of; null where the track has none. */
+  const rimOf = (name, file, mask) => {
+    const r = rims[name];
+    const again = `run ${SRC}/rims/make.py`;
+    if (!r) {
+      if (ownRims && typeof rimless[name] !== 'string') faults.push(`${name}: a track with the shape of a well, and ${SRC}/${RIMS} holds neither its rim nor why it has none (${again})`);
+      return null;
+    }
+    if (r.of !== file || r.of_sha256 !== sha256(files.get(file)) || r.mask !== mask || r.mask_sha256 !== sha256(files.get(mask))) { faults.push(`${name}: its rim was made of another picture or another shape than the kit ships now (${SRC}/${RIMS}: ${again})`); return null; }
+    if (!(Number.isInteger(r.under) && r.under > 0)) { faults.push(`${name}: ${SRC}/${RIMS} gives no room under its rim (${again})`); return null; }
+    const [w, h] = sizeOf(files.get(file), file);
+    const out = { under: r.under };
+    for (const [word, key, pathOf] of RIM_FILES) {
+      const from = `${SRC}/${r[key]?.file}`;
+      if (!r[key] || !existsSync(join(root, from))) { faults.push(`${name}: the picture ${from} is not there (${again})`); return null; }
+      const bytes = readFileSync(join(root, from));
+      if (sha256(bytes) !== r[key].sha256) faults.push(`${name}: ${from} is not the file ${SRC}/${RIMS} holds (sha256)`);
+      const size = sizeOf(bytes, from);
+      // The rim is the track's size; the shape is narrower along the run and as tall as the track across it.
+      const fits = key === 'shape' ? (r.turned === true ? size[0] === w && size[1] <= h : size[1] === h && size[0] <= w) : size[0] === w && size[1] === h;
+      if (!fits) faults.push(`${name}: ${from} is ${size.join(' x ')}, its track ${w} x ${h}`);
+      const path = pathOf(name);
+      files.set(path, bytes);
+      rimFiles.set(path, { track: name, word, size });
+      out[word] = path;
+    }
+    return out;
+  };
+  /** The redrawn bytes of a shipped file, held to its index, to the record's file it stands for and to its take; null where the file is not redrawn. */
+  const redrawnOf = (out, from, bytes) => {
+    const r = redrawn[out];
+    if (!r) return null;
+    const again = `run pipeline/art/ui_kit.trim.mjs and ${SRC}/redrawn/make.py`;
+    const made = `${SRC}/${r.file}`;
+    const was = sizeOf(bytes, from);
+    if (trim[out]) faults.push(`${out}: both ${SRC}/${TRIM} and ${SRC}/${REDRAWN} hold it: a picture is trimmed or painted again, not both`);
+    if (r.of !== from || r.of_sha256 !== sha256(bytes) || r.from?.[0] !== was[0] || r.from?.[1] !== was[1]) { faults.push(`${out}: ${made} was painted for another picture than ${from} as it stands (${SRC}/${REDRAWN}: ${again})`); return null; }
+    if (!existsSync(join(root, made))) { faults.push(`${out}: its redrawn picture ${made} is not there (${again})`); return null; }
+    const takePath = join(root, SRC, r.take);
+    if (!existsSync(takePath)) faults.push(`${out}: its take ${SRC}/${r.take} is not there`);
+    else if (sha256(readFileSync(takePath)) !== r.take_sha256) faults.push(`${out}: ${SRC}/${r.take} is not the file ${SRC}/${REDRAWN} holds (sha256)`);
+    const got = readFileSync(join(root, made));
+    if (sha256(got) !== r.sha256) faults.push(`${out}: ${made} is not the file ${SRC}/${REDRAWN} holds (sha256)`);
+    const size = sizeOf(got, made);
+    if (size[0] !== r.size?.[0] || size[1] !== r.size?.[1] || size[0] < was[0] || size[1] < was[1]) faults.push(`${out}: ${made} is ${size.join(' x ')}, and ${SRC}/${REDRAWN} says ${r.size?.join(' x ')} for a picture of ${was.join(' x ')}`);
+    return got;
+  };
   /** The trimmed bytes of a shipped file, held to its index and to the bytes it was made of; null where the file is not trimmed. */
   const trimmedOf = (out, from, bytes) => {
     const t = trim[out];
@@ -1110,7 +1332,8 @@ export function build(root = ROOT, given = {}) {
   /** The first name, by the alphabet, of the rows the record gives one original (rows made from a take have their own). */
   const ownerOf = new Map();
   // (A name offered ahead of its layouts, OFFERED, after every other: an offered row never renames a file the kit ships.)
-  const recordFirst = (a, b) => (Number(Object.hasOwn(OFFERED, a)) - Number(Object.hasOwn(OFFERED, b))) || (a < b ? -1 : a > b ? 1 : 0);
+  const offeredAhead = (name) => Number(Object.hasOwn(OFFERED, name) || Object.hasOwn(PLACED, name));
+  const recordFirst = (a, b) => (offeredAhead(a) - offeredAhead(b)) || (a < b ? -1 : a > b ? 1 : 0);
   for (const name of Object.keys(kit.rows).sort(recordFirst)) { const r = kit.rows[name]; if (typeof r.original === 'string' && !r.take && !ownerOf.has(r.original)) ownerOf.set(r.original, name); }
   /** The shipped masks: path to the track's name. */
   const wellFiles = new Map();
@@ -1120,6 +1343,22 @@ export function build(root = ROOT, given = {}) {
     const w = wells[name];
     const row = kit.rows[name];
     if (!w) return null;
+    // A track painted again larger lays the mask read on its made picture (assets-src/ui-kit/redrawn/make.py), by the same measure.
+    const r = redrawn[shipsAs(name)];
+    if (r) {
+      const out = WELL_FILE(name);
+      const m = r.mask;
+      const from = `${SRC}/${m?.file}`;
+      if (!m || !existsSync(join(root, from))) { faults.push(`${name}: its track is painted again, and the mask of its well is not read on the made picture (run ${SRC}/redrawn/make.py)`); return null; }
+      const bytes = readFileSync(join(root, from));
+      if (sha256(bytes) !== m.sha256) faults.push(`${name}: ${from} is not the file ${SRC}/${REDRAWN} holds (sha256)`);
+      const size = sizeOf(bytes, from);
+      if (size[0] !== r.size[0] || size[1] !== r.size[1]) faults.push(`${name}: ${from} is ${size.join(' x ')}, its redrawn track ${r.size.join(' x ')}`);
+      if (narrow[row.original] || row.turned === true) faults.push(`${name}: ${SRC}/${REDRAWN} holds a track that is narrowed or turned: not painted again by the kit`);
+      files.set(out, bytes);
+      wellFiles.set(out, name);
+      return { file: out, well: m.well, record: m.well, redrawn: true };
+    }
     const from = `${SRC}/${w.file}`;
     const out = WELL_FILE(name);
     if (!existsSync(join(root, from))) { faults.push(`${name}: the picture of its well ${from} is not there (run ${SRC}/wells/make.py)`); return null; }
@@ -1172,7 +1411,10 @@ export function build(root = ROOT, given = {}) {
       const narrowed = narrowOf(name);
       // A picture made smaller (TRIM) ships in the place of the file it was made of: the original, or the narrowed file.
       if (trim[out] && row.turned === true) faults.push(`${name}: ${SRC}/${TRIM} trims a picture the record marks turned: not trimmed by the kit`);
-      files.set(out, trimmedOf(out, narrowed?.from ?? from, narrowed?.bytes ?? bytes) ?? narrowed?.bytes ?? bytes);
+      const trimmed = trimmedOf(out, narrowed?.from ?? from, narrowed?.bytes ?? bytes);
+      // A picture painted again larger (REDRAWN) ships in the place of the record's file.
+      if (redrawn[out] && (row.turned === true || narrowed || row.take)) faults.push(`${name}: ${SRC}/${REDRAWN} holds a picture that is turned, narrowed or itself made of a take: not painted again by the kit`);
+      files.set(out, redrawnOf(out, from, bytes) ?? trimmed ?? narrowed?.bytes ?? bytes);
       if (row.take) {
         // A piece made from a kept take: the original is the tool's file as it came, not the piece.
         const takePath = join(root, SRC, row.take);
@@ -1181,7 +1423,10 @@ export function build(root = ROOT, given = {}) {
         originals[`${SRC}/${row.take}`] = row.take_sha256;
       } else originals[from] = row.sha256;
     }
-    return { file: out, from: row.take ? `${SRC}/${row.take}` : from, ...(owner !== name ? { owner } : {}) };
+    // (A redrawn picture is traced to its take, the tool's file as it came; the record's file stays held beside it.)
+    const again = redrawn[out];
+    if (again && !row.take) originals[`${SRC}/${again.take}`] = again.take_sha256;
+    return { file: out, from: row.take ? `${SRC}/${row.take}` : again ? `${SRC}/${again.take}` : from, ...(owner !== name ? { owner } : {}) };
   };
 
   /** The register's row of a row of the record that has a picture; null (with the reason) where it cannot be laid. */
@@ -1202,6 +1447,11 @@ export function build(root = ROOT, given = {}) {
     if (kind === 'frame') out.slice = row.slice;
     if (kind === 'plate') out.caps = row.caps;
     for (const k of CARRIED) if (row[k] !== undefined) out[k] = row[k];
+    // `seat` is ONE kind in the register, the painter's (a bind's, its words by `seatOf`). The record's own
+    // `seat` of a plate (four numbers of its drawing: button.gold, button.iron, button.warn) is no word of the
+    // register: carried beside the painter's it read as an ill-made seat and the painter's reader dropped the row
+    // (the painter's side, Dec 5, 2026, 9:42 AM MT: every iron and gold plate drawn flat on his branch).
+    if (typeof row.bound === 'string' && row.seat !== undefined) out.seat = row.seat;
     // The kit's own caps (OWN_CAPS): the right cap as short as the left, the run what they leave; the record's said beside them.
     if (kind === 'plate' && OWN_CAPS.includes(name)) {
       const cap = Math.min(...row.caps);
@@ -1224,6 +1474,12 @@ export function build(root = ROOT, given = {}) {
       out.well = mask.well;
       if (JSON.stringify(mask.well) !== JSON.stringify(mask.record)) out.well_record = mask.record;
       out.well_mask = mask.file;
+      // The rim and the narrow shape (RIMS) ride beside the two; nothing of the screens reads them yet.
+      const rim = rimOf(name, pic.file, mask.file);
+      if (rim) for (const [word] of RIM_FILES) out[word] = rim[word];
+      if (rim) out.under = rim.under;
+      // Once the painter's side has swapped (MASK_BESIDE_RIM), the shape of today leaves a row that has a rim.
+      if (rim && !(given.maskBeside ?? MASK_BESIDE_RIM)) { delete out.well_mask; files.delete(mask.file); wellFiles.delete(mask.file); }
     }
     // A row whose picture is made smaller (TRIM) gives every px of its picture in the made file's px, and says
     // what it was. (The numbers in pt, `slice_pt` and `band_pt`, are of the drawing and do not move.)
@@ -1240,6 +1496,28 @@ export function build(root = ROOT, given = {}) {
           out[k] = mine[k];
         }
         out.trimmed = { from: t.from, of: t.of, scale: t.scale, widest: t.widest, before, says: `made of ${t.from.join(' x ')} px at ${t.size.join(' x ')}: ${TRIMMED_SAYS}` };
+      }
+    }
+    // A row whose picture is painted again larger (REDRAWN): every px of its picture in the made file's px, the
+    // take it is traced to, and what the record's row held.
+    const again = redrawn[pic.file];
+    if (again && row.turned !== true) {
+      const mine = again.rows?.[name];
+      if (!mine) faults.push(`${name}: its picture is painted again, and ${SRC}/${REDRAWN} holds no numbers of this row (run pipeline/art/ui_kit.trim.mjs and ${SRC}/redrawn/make.py)`);
+      else {
+        const before = {};
+        for (const k of TRIM_PX) {
+          if (out[k] === undefined || typeof out[k] === 'string') continue;
+          // (The well is the mask's own, read on the made picture: set above; the record's stands under `before`.)
+          if (k === 'well' && mask?.redrawn) { before[k] = row.well; continue; }
+          if (mine[k] === undefined) { faults.push(`${name}: its picture is painted again, and ${SRC}/${REDRAWN} holds no ${k} of this row (run pipeline/art/ui_kit.trim.mjs and ${SRC}/redrawn/make.py)`); continue; }
+          before[k] = out[k];
+          out[k] = mine[k];
+        }
+        before.status = out.status;
+        out.status = REDRAWN_STATUS;
+        out.take = again.take;
+        out.redrawn = { from: again.from, of: again.of, of_sha256: again.of_sha256, scale: again.scale, widest: again.widest, before, says: `painted for ${again.from.join(' x ')} px at ${again.size.join(' x ')}: ${REDRAWN_SAYS}` };
       }
     }
     // A row whose file the record holds outside the kit's parts (references/kit/parts/): a draft's or a proof's
@@ -1344,9 +1622,9 @@ export function build(root = ROOT, given = {}) {
     if (asks.get(name).screens.length === 0) row.awaited_by = asks.get(name).awaited;
   }
   // A name offered ahead of its layouts (OFFERED) says who waits for it the same way: the screens that hold its stand-in.
-  for (const name of Object.keys(OFFERED)) {
+  for (const name of [...Object.keys(OFFERED), ...Object.keys(PLACED)]) {
     const row = parts[name];
-    if (!row) { faults.push(`${name}: offered ahead of its layouts (OFFERED), and the kit holds no row of it (bind it in ${SRC}/${BINDS} and run --take)`); continue; }
+    if (!row) { faults.push(`${name}: offered ahead of its layouts (OFFERED, PLACED), and the kit holds no row of it (bind it in ${SRC}/${BINDS} and run --take)`); continue; }
     if (asks.get(name).screens.length === 0) row.awaited_by = asks.get(name).awaited;
   }
   // A row that shares its picture with a row the register does not hold says no `copy_of` (nothing to point at).
@@ -1411,6 +1689,13 @@ export function build(root = ROOT, given = {}) {
   const sheets = [];
   const frames = {};
   const packOriginals = { ...originals };
+  /** What a picture painted again larger (REDRAWN) is made of: its take, the tool's file as it came; and the record's
+   * picture too where its colours were set to the record's (`tone`: the rule is read on the record's pixels). Null for any other. */
+  const againFrom = (file, name) => {
+    const again = redrawn[file];
+    if (!again || kit.rows[name]?.take) return null;
+    return [`${SRC}/${again.take}`, ...(again.tone ? [again.of] : [])];
+  };
   for (const [path, bytes] of [...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     const at = sheets.length;
     // A picture of one window's family says so on its row of the pack too (WINDOW_KEY): the picture ledger reads the
@@ -1436,13 +1721,17 @@ export function build(root = ROOT, given = {}) {
     }
     // The picture of a well: made by assets-src/ui-kit/wells/make.py from its track's picture, which is its original.
     const track = wellFiles.get(path);
-    if (track) { const [w, h] = sizeOut(track); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [`${SRC}/${kit.rows[track].original}`] }; continue; }
+    // (The mask of a track painted again larger, REDRAWN, is read on the made picture: traced as that picture is.)
+    if (track) { const [w, h] = sizeOut(track); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(`kit/${track}${path.slice(path.lastIndexOf('.'))}`, track) ?? [`${SRC}/${kit.rows[track].original}`] }; continue; }
+    // A picture of a rim: made by assets-src/ui-kit/rims/make.py from its track's picture and the shape of its well: traced as the track is.
+    const rim = rimFiles.get(path);
+    if (rim) { const [w, h] = rim.size; frames[`${path.slice('kit/'.length, path.lastIndexOf('.'))}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(shipsAs(rim.track), rim.track) ?? [`${SRC}/${kit.rows[rim.track].original}`] }; continue; }
     // An export of the app's icon: made by assets-src/ui-kit/icon/make.py from the take and the picked original.
     const cut = iconFiles.get(path);
     if (cut) { frames[`${path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'))}${path.endsWith('.ico') ? '.ico' : ''}/whole`] = { sheet: at, ...(path.endsWith('.ico') ? {} : { x: 0, y: 0, w: cut.size[0], h: cut.size[1] }), from: cut.from }; continue; }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));
     const [w, h] = sizeOut(name);
-    frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
+    frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(path, name) ?? [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
   }
   const pack = {
     packer: PACKER,

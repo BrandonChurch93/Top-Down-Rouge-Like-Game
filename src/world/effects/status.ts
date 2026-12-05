@@ -17,6 +17,7 @@
 // no memory. It reads the state's facts off the item and changes nothing.
 import type { WorldFlags, WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import type { FrameBook, FrameFacts } from './steel';
+import { BIG_FORMS } from './steel';
 import { settingWord } from '../../data/index';
 import { NEUTRAL, paintNumbers } from '../marks/numbers';
 import { widths } from '../marks/paint';
@@ -48,7 +49,16 @@ export const STATUS = {
    * laid once as paint and once as light, and one slow turn in `beatsATurn` of
    * the mark's beat, against the clock: a thing that drags.
    */
-  slowed: { line: 1.3, tint: 0x99e6ff, body: 0.7, glow: 0.6, beatsATurn: 6 },
+  /**
+   * `heels` (THE LEAD'S RULING of Dec 5, 2026, 7:43 AM MT, O1445, on the sheet of 7:40 AM: "YES, YOUR OFFER, built
+   * for big forms (0.42 of the built size, at the heels, with the light), regular foes as built"): on a giant, a
+   * boss or a part of one the same ring with its light at this share of the built size about his ground point:
+   * round his full girth it read as a bubble or a second ring of his own. The plan's own mark of Chill is another
+   * thing (game-plan/GAME-PLAN-systems.md l.175 "a snowflake with stack pips", l.181 "Icons sit in a short row above
+   * the foe and under a boss's bar"; its size game-plan/BALANCE-feel.md l.161, 0.40 L and never under 14 pt): no
+   * line of the plan sizes this ring by the body.
+   */
+  slowed: { line: 1.3, tint: 0x99e6ff, body: 0.7, glow: 0.6, beatsATurn: 6, heels: 0.42 },
   /**
    * The mark of a stunned body: `count` small stars that go round over its head, once a beat. The whole
    * mark is an overhead status mark and has that mark's size (index.ts reads it by name). `orbit`: the
@@ -77,6 +87,18 @@ export interface StatusFacts {
   readonly waveRadiusL: number;
   /** The share a body the rider cannot hit now is drawn at (`edge_contour_alpha_pct` as a share: the bodies' painter fades the body by it, src/world/bodies/regular.ts l.140). */
   readonly untargetableShare: number;
+  /** The least radius of a big body in L (index.ts: the lesser of `enemy_giant_body_radius_L` and `enemy_boss_body_radius_L`). */
+  readonly bigRadiusL: number;
+}
+
+/**
+ * Whether a slowed body is a big form (the ring at its heels). By the item's form word where the scene says one
+ * (asked for kit/REQUESTS.md, Dec 5, 2026: "the status item says the body's form word, as the spark does since
+ * T47"); until then the item's form is '' and the radius alone decides (the lead, 7:43 AM MT: "until it stands you
+ * decide by the radius alone").
+ */
+export function slowedBig(item: WorldItem, facts: StatusFacts): boolean {
+  return item.form !== '' ? BIG_FORMS.has(item.form) : facts.bigRadiusL > 0 && item.size >= facts.bigRadiusL;
 }
 
 /** A body's own share of a turn, from its id: two bodies side by side do not move as one. */
@@ -104,7 +126,7 @@ export function iconSizeL(sink: Pick<WorldSink, 'pointL'>, facts: StatusFacts): 
 function slowed(item: WorldItem, sink: WorldSink, f: FrameFacts, facts: StatusFacts): void {
   const p = STATUS.slowed;
   if (!(facts.waveRadiusL > 0)) return;
-  const k = (item.size * p.line) / facts.waveRadiusL;
+  const k = ((item.size * p.line) / facts.waveRadiusL) * (slowedBig(item, facts) ? p.heels : 1);
   const rot = -(beats(sink, facts) / p.beatsATurn + own(item)) * TURN;
   const a = faint(item, facts);
   sink.picture(STATUS_PIECES.slowed, item.x, item.y, f.wL * k, f.hL * k, rot, p.tint, a * p.body, f.ax, f.ay, false);
@@ -186,22 +208,32 @@ export const RALLIED_LOOK = 'rallied';
 // PICKS of the pennant, every one a share (of the overhead mark's size, of the body's radius, of a turn, of
 // a colour's way to another): no length, speed or time of the game stands here.
 export const PENNANT = {
-  /** l.417 "a small ragged pennant above it"; the size is an overhead status mark's (BALANCE-feel.md l.161): the cloth's length, of that size; its height at the staff, of its length; the staff, of that size. */
-  cloth: 0.8, high: 0.6, staff: 0.9,
+  /**
+   * l.417 "a small ragged pennant above it"; the size is an overhead status mark's (BALANCE-feel.md l.161): the cloth's length, of that size; its height at the staff, of its length; the staff, of that size.
+   * THE FLAG (the mapper's row O1416, pennants in a knot reading as white clutter; the lead's ruling of Dec 5, 2026, 4:33 AM MT on the sheet
+   * `assets-src/fx-banner/proof/Dusk Knight - Pennants in a knot the game and one cure flag nothing built - 2 windows - main 739c642a - 2240x2010.png`:
+   * "YES, TAKE IT ... no smaller than this in any window"): the cloth, the staff and the lozenges at three quarters of what they were
+   * (0.8, 0.9 and 0.42 before), and the staff in the cue's graphite. To undo: those three and staffLight 0.5.
+   */
+  cloth: 0.6, high: 0.6, staff: 0.675,
   /** The staff's foot over the body's place, in its radius (a painted body's head stands higher than its circle: STATUS.stunned.above), and behind its middle the way it looks. */
   above: 1.5, behind: 0.35,
   /** "ragged": the cloth is two tongues, the upper the whole length and `upper` of the height, the lower `lowerLong` of the length, hung `lowerAt` of the height down. */
   upper: 0.7, lowerLong: 0.62, lowerAt: 0.38,
   /** The cloth swings by this much of a turn, once in so many of the marks' beats. */
   swing: 0.035, beats: 1,
-  /** RULED 5 "a lighter staff": the staff's colour, this far from the cue's graphite to the plan's bone-white; its width, of the cue's dark edge. */
-  staffLight: 0.5, staffWide: 0.8,
+  /**
+   * The staff's colour, this far from the cue's graphite to the plan's bone-white; its width, of the cue's dark edge. RULED 5 asked "a lighter
+   * staff" and it stood at 0.5; THE FLAG (above; the lead: "The staff in the cue's graphite read by name: YES, that one, not the bodies' edge
+   * colour") sets it to none of the way: the graphite itself, NEUTRAL.outer (game-plan/GAME-PLAN-settings.md l.120), so a knot's staffs add no pale paint.
+   */
+  staffLight: 0, staffWide: 0.8,
   /** RULED 5 "a paler cloth": the cloth's colour, this far from the outline's warm bone to the plan's bone-white; the graphite round it, of the cue's dark edge (the sheet's cloth carried 0.8 and read as a letter). */
   clothPale: 0.6, clothEdge: 0.5,
   /** RULED 6 (l.428 "one harmless bone pulse"): in the pulse the cloth stands this much longer at its start and its colour goes this far toward white. */
   swell: 0.45, white: 0.7,
-  /** RULED 6 "over the cloth with larger lozenges": `motes` bone lozenges rise from the staff's top, each `mote` of the mark's size (the sheet's carried 0.28), parted by `apart` of it, climbing `rise` of it over the pulse and going out at its end; the outer ones climb `lag` less. */
-  motes: 3, mote: 0.42, apart: 0.5, rise: 0.9, lag: 0.25,
+  /** RULED 6 "over the cloth with larger lozenges": `motes` bone lozenges rise from the staff's top, each `mote` of the mark's size (the sheet's carried 0.28), parted by `apart` of it, climbing `rise` of it over the pulse and going out at its end; the outer ones climb `lag` less. THE FLAG: three quarters of the 0.42 it was. */
+  motes: 3, mote: 0.315, apart: 0.5, rise: 0.9, lag: 0.25,
 } as const;
 
 /** The numbers of the data the pennant needs beside the marks', read by name in index.ts. */

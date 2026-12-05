@@ -27,7 +27,7 @@ import { relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
 import { call, keepStill, openGamePage, sha256, windowsAsked } from './lib/game-page.mjs';
-import { isRefusal, openRules, readReplay } from './lib/replay-run.mjs';
+import { isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
 import {
   CLIP, CONFIG, clipPictures, configWindows, isCommitted, replayFitsWindow, replayMoments, replayOfView, secondOfStep, stepOfSecond,
   unitViews, viewFile, viewLacks, viewsOf,
@@ -275,9 +275,17 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
   return done;
 }
 
+/** The command's words: the ones that take a value, and the ones that are said alone. */
+export const WORDS = { moments: 'value', only: 'value', views: 'value', out: 'value', fps: 'value', 'keep-frames': 'alone', gpu: 'alone' };
+/** The words that go with `--moments`: it alone, and no unit. */
+const MOMENTS_WORDS = { moments: WORDS.moments };
+
+/** The command. @param {{ _?: string[], [word: string]: unknown }} [a] the words of the command line (tools/lib.mjs, args) */
 export async function main(a = args()) {
+  // Before anything is read or built: a word that is not the command's is refused (tools/lib/replay-run.mjs, knownWords).
+  knownWords(a, WORDS, { tool: 'node tools/views.mjs', bare: 1, head: 'tools/views.mjs' });
   if (a.moments !== undefined) {
-    if (typeof a.moments !== 'string') throw new Error('--moments takes a replay file.');
+    knownWords(a, MOMENTS_WORDS, { tool: 'node tools/views.mjs --moments <replay>', head: 'tools/views.mjs' });
     return moments(a.moments);
   }
   const unit = a._[0];
