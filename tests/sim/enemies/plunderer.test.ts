@@ -5,9 +5,9 @@ import { describe, expect, it } from 'vitest';
 import type { Enemy } from '../../../src/sim/contract/index';
 import { radians } from '../../../src/sim/enemies/bodies';
 import { keysOf } from '../../../src/sim/enemies/hand';
-import { burstOf, fleeWay, gaitAt, plunderer } from '../../../src/sim/enemies/plunderer';
+import { burstOf, fleeWay, gaitAt, playOf, plunderer } from '../../../src/sim/enemies/plunderer';
 import { classOf, has, marked, num } from '../../../src/sim/enemies/reads';
-import { makeHandBed } from './handbed';
+import { makeHandBed, spendBurst } from './handbed';
 import type { HandBed } from './handbed';
 
 const KICK = 'Back Kick, Plunderer';
@@ -19,6 +19,17 @@ function bedWith(back: number, form: 'regular' | 'elite' = 'regular'): { bed: Ha
   const bed = makeHandBed([plunderer]);
   bed.rider({ x: 0 - back, y: 0 });
   return { bed, e: bed.put(LAND, BODY, form, { x: 0, y: 0 }) };
+}
+
+/**
+ * The same, its burst spent and its rest under way: the body of the Back Kick's tests, since the kick comes
+ * only of a body whose "movement is not already in a Sprint burst" (l.492) and a fresh one with the rider
+ * that near bursts first (l.488). The same body where the data names no burst.
+ */
+function kickBed(back: number, form: 'regular' | 'elite' = 'regular'): { bed: HandBed; e: Enemy } {
+  const made = bedWith(back, form);
+  spendBurst(made.bed, made.e);
+  return made;
 }
 
 const far = (): number => num(KICK, 'range_L') + num(KICK, 'reach_L');
@@ -148,7 +159,9 @@ describe('the Plunderer', () => {
     bed.step(0);
     void plunderer.plays(e);
     // A burst under way (the bag's clock): the body sprints and starts no warning though the rider trails in range.
-    e.ai['plunderer'] = { seenAt: 0, burstUntil: state.clock.tick + ctx.ticks(num(KICK, 'tell_s')) + 1, restUntil: state.clock.tick + ctx.ticks(num(KICK, 'tell_s')) + 1, kicked: false };
+    // Its rest after it is a stand-in of this test, the card's own rest of the tougher tier: longer than the test.
+    const burstUntil = state.clock.tick + ctx.ticks(num(KICK, 'tell_s')) + 1;
+    e.ai['plunderer'] = { seenAt: 0, burstUntil, restUntil: burstUntil + ctx.ticks(num(KICK, 'tougher_burstRest_s')), kicked: false };
     const sprint = bed.host.stride(e, 'Sprint');
     expect(sprint).toBeGreaterThan(runStep(bed, e));
     let x = e.pos.x;
@@ -162,11 +175,53 @@ describe('the Plunderer', () => {
     bed.step();
     expect(keysOf(e).st).toBe('tell');
   });
+
+  it('bursts before it kicks where the data names a burst, kicks in its rest and bursts again when the rest is over; kicks at once where it names none', () => {
+    const { bed, e } = bedWith(num(KICK, 'range_L') / 2);
+    const { state, ctx } = bed;
+    const trail = (): void => bed.rider({ x: e.pos.x - num(KICK, 'range_L') / 2, y: 0 });
+    const burst = burstOf(state, ctx);
+    const first = state.clock.tick + 1;
+    if (burst) {
+      // A fresh body, the rider trailing inside the kick's range, so inside the burst's: the burst comes
+      // first (l.488), a Sprint's stride a tick for its whole time, and no warning in it (l.492).
+      expect(num(KICK, 'range_L')).toBeLessThanOrEqual(burst.within_L);
+      const sprint = bed.host.stride(e, 'Sprint');
+      let x = e.pos.x;
+      bed.step(ctx.ticks(burst.burst_s), () => {
+        expect(keysOf(e).st).toBe('move');
+        expect(e.pos.x - x).toBeCloseTo(sprint);
+        x = e.pos.x;
+        trail();
+      });
+      expect(playOf(e).restUntil).toBe(first + ctx.ticks(burst.burst_s) + ctx.ticks(burst.rest_s));
+    }
+    // The first tick of a Run with the rider trailing in range: the warning.
+    bed.step();
+    expect(keysOf(e).st).toBe('tell');
+    if (!burst) return;
+    // The kick falls inside the rest; after it the body only runs, however near the rider, until the rest
+    // is over ("Run for at least `plunderer_burst_rest_s` before bursting again"; l.497, no free Sprint).
+    bed.step(ctx.ticks(num(KICK, 'tell_s')) + ctx.ticks(num(KICK, 'strike_s')) + ctx.ticks(num(KICK, 'recovery_s')));
+    expect(keysOf(e).st).toBe('move');
+    expect(state.clock.tick).toBeLessThan(playOf(e).restUntil);
+    const run = runStep(bed, e);
+    let x = e.pos.x;
+    trail();
+    bed.step(playOf(e).restUntil - 1 - state.clock.tick, () => {
+      expect(e.pos.x - x).toBeCloseTo(run);
+      x = e.pos.x;
+      trail();
+    });
+    bed.step();
+    expect(e.pos.x - x).toBeCloseTo(bed.host.stride(e, 'Sprint'));
+    expect(keysOf(e).st).toBe('move');
+  });
 });
 
 describe('Back Kick, Plunderer', () => {
   it('warns by its wind-up alone, with no ground mark, then sweeps the cone behind it once and runs on', () => {
-    const { bed, e } = bedWith(num(KICK, 'range_L') / 2);
+    const { bed, e } = kickBed(num(KICK, 'range_L') / 2);
     const { state, ctx } = bed;
     const k = keysOf(e);
     bed.step();
@@ -213,7 +268,7 @@ describe('Back Kick, Plunderer', () => {
   });
 
   it('kicks once in a life', () => {
-    const { bed, e } = bedWith(num(KICK, 'range_L') / 2);
+    const { bed, e } = kickBed(num(KICK, 'range_L') / 2);
     const { ctx } = bed;
     bed.step(1 + ctx.ticks(num(KICK, 'tell_s')) + ctx.ticks(num(KICK, 'strike_s')) + ctx.ticks(num(KICK, 'recovery_s')));
     expect(keysOf(e).st).toBe('move');
@@ -235,12 +290,13 @@ describe('Back Kick, Plunderer', () => {
     const beside = makeHandBed([plunderer]);
     const e = beside.put(LAND, BODY, 'regular', { x: beside.state.view.w / 2, y: 0 });
     beside.rider({ x: e.pos.x - num(KICK, 'range_L') / 2, y: e.radius / 2 });
+    spendBurst(beside, e);
     beside.step();
     expect(keysOf(e).st).toBe('move');
     expect(e.pos.x).toBe(beside.state.view.w / 2);
     expect(e.pos.y).toBeLessThan(0);
 
-    const refused = bedWith(num(KICK, 'range_L') / 2);
+    const refused = kickBed(num(KICK, 'range_L') / 2);
     refused.bed.allow.start = false;
     refused.bed.step();
     expect(keysOf(refused.e).st).toBe('move');
@@ -251,7 +307,7 @@ describe('Back Kick, Plunderer', () => {
   });
 
   it('lays its cone from the tell\'s first tick when an elite kicks, live at the tell\'s end', () => {
-    const { bed, e } = bedWith(num(KICK, 'range_L') / 2, 'elite');
+    const { bed, e } = kickBed(num(KICK, 'range_L') / 2, 'elite');
     const { state, ctx } = bed;
     bed.step();
     const cones = bed.hazardsOf(e);
@@ -271,7 +327,7 @@ describe('Back Kick, Plunderer', () => {
   });
 
   it('takes its cone with it when it leaves', () => {
-    const { bed, e } = bedWith(num(KICK, 'range_L') / 2, 'elite');
+    const { bed, e } = kickBed(num(KICK, 'range_L') / 2, 'elite');
     bed.step();
     expect(bed.hazardsOf(e).length).toBe(1);
     bed.kill(e);

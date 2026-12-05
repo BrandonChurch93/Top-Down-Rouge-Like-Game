@@ -1132,6 +1132,13 @@
     "unitInValue": "s",
     "value": 2.2
   },
+  "column_release_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.00 L",
+    "unitInValue": "L",
+    "value": 2
+  },
   "cone_arc_surround_L": {
     "kind": "number",
     "parsed": true,
@@ -1303,6 +1310,12 @@
     "raw": "1.50 x",
     "unitInValue": "x",
     "value": 1.5
+  },
+  "crow_sweep_pose_rate_per_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "11",
+    "value": 11
   },
   "crowd_eff": {
     "cell": "0.70, 0.80, 0.55",
@@ -1768,6 +1781,12 @@
     "unit": "L",
     "value": 0.5
   },
+  "enemy_facing_tilt_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "8",
+    "value": 8
+  },
   "enemy_fodder_body_radius_L": {
     "kind": "number",
     "parsed": true,
@@ -1852,6 +1871,19 @@
     "unit": "L",
     "value": 0.3
   },
+  "enemy_mirror_deadzone_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.10",
+    "value": 0.1
+  },
+  "enemy_mirror_hold_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.12 s",
+    "unitInValue": "s",
+    "value": 0.12
+  },
   "enemy_sep_factor": {
     "kind": "number",
     "parsed": true,
@@ -1865,6 +1897,13 @@
     "raw": "3.0",
     "unit": "L/s",
     "value": 3
+  },
+  "enemy_squash_height_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "8%",
+    "unitInValue": "%",
+    "value": 8
   },
   "escape_gate_width_L": {
     "kind": "number",
@@ -6254,6 +6293,13 @@
     "raw": "0.12",
     "value": 0.12
   },
+  "steel_blood_fade_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50 s",
+    "unitInValue": "s",
+    "value": 0.5
+  },
   "steer_analog_curve": {
     "kind": "number",
     "parsed": true,
@@ -6449,6 +6495,13 @@
     "parsed": true,
     "raw": "1.5",
     "value": 1.5
+  },
+  "tier_first_beat_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "18 s",
+    "unitInValue": "s",
+    "value": 18
   },
   "titan.drum_across_L": {
     "kind": "number",

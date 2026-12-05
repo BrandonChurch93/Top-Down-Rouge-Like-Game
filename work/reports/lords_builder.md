@@ -3,6 +3,112 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 36, THE FLIP: the switch LORD_WRITES_BREAK_AND_DYING_STAGES on; and the timed rider (O1289's end). Branch agent/lords-flip (holds main f66c178e, the landing of T44, by a merge)
+
+THE ORDER (the lead, 8:04 PM MT, and 10:14 PM MT once both readers' shas were named: the rider field's
+8b81c94a, the scene's 78a66a82): "THE FLIP is LORD 36, yours, one small rev on the cut that holds both: the
+switch on, your 20 tests turned round, red first by the measure you made. In it, MEASURED and not read:
+tests/app/page-check.mjs with the switch on (the ride of the built page), and one ride of a lord through a
+break and a death on the built page looked at by you in the wide window and the upright phone, for the ring,
+the bar and the arena item. Name what you see."
+
+WHAT IT HOLDS:
+- src/sim/boss/lords/seam.ts: the switch is `true`; its words say so and name the three readers and their
+  tests. No other line of src. src/data/MANIFEST.json is not moved.
+- tests/sim/boss/lords: the 20 tests turned round, in 4 files of mine: contract3.test.ts (4: the stage says
+  'break' through a break and 'dying' through the death, from the hit's own tick, and 'fight' between them;
+  the switch is on), lord-suite.ts (7 lords' death) and vane-fight.test.ts (1: the stage is 'dying' from the
+  killing hit to the last tick before 'dead'), tick-state9.test.ts (8: the death is ridden while the stage
+  says 'dying').
+- tests/sim/boss/lords/over-loop.test.ts: the one timed rider (below), from agent/lords-rides2 9cca74b3.
+
+RED FIRST, MEASURED (the switch on, the tests as they stood; `npx vitest run tests/sim/boss/lords`,
+10:15:56 to 10:17:46 PM MT): 10 files red of 70, 20 tests red of 1,136: contract3 4, tick-state9 8, the eight
+`*-fight` files 1 each. It is the count I measured for O1182. After the turn: the quick list with the three
+readers' tests, tests/sim/field/settle.test.ts and tests/sim/integration/stored-rides.test.ts: 255 files,
+5,143 passed, 2 skipped, 0 failed (10:19:04 to 10:22:53 PM MT); tsc 0.
+
+THE BUILT PAGE, MEASURED (npm run build exit 0, then node tests/app/page-check.mjs):
+- the whole check on the flip over the cut 203ea24e (2d4ebb6c): 484 PASS, 1 FAIL, 10:28:19 to 10:46:00 PM
+  MT. THE ONE FAIL IS NOT THE FLIP'S: "devices: the page hidden, the held key steers no more". Run alone
+  (`only=devices`) it is red with the switch on (7 PASS, 1 FAIL) and red the same with the switch put back
+  off by hand and the page built again (7 PASS, 1 FAIL; the hand's change undone). UNKNOWN whether it is red
+  on main: I measured it on this cut alone. It reads no stage of a fight.
+- `only=fights` (a fight of each kind of the bar in the four windows) on that tree: 140 PASS, 0 FAIL
+  (10:23:29 to 10:28:12 PM MT); and again on the handed tree (the cut a3d67a98 merged, 38ed6a67): 140 PASS,
+  0 FAIL (10:52:38 to 10:56:56 PM MT). The lord's lines, the same in the four windows: his bar from the first
+  step he stands, `Guarded` through his break (120 steps) and nothing else, then his bar with phase 2.
+
+THE RIDE I LOOKED AT (a file of /tmp, not in the repo: the page-check's own ride of the kind `captioned`,
+LA1.10, Castellan Vane, begun by rideAt with the rules' test switch keptAlive, the fight called early by
+state.due.bossWarning as the page-check calls it; AND ONE THING MORE SET BY HAND: the knight is steered at
+the lord by `steer` inputs, since a knight no one steers brought him to his first gate and no further in
+1,000,000 steps, MEASURED). On the handed tree, wide (1920 by 1080) and the upright phone (1179 by 2556),
+the same ticks in both, 0 page faults:
+- tick 1 warning; 181 the lock, stage 'fight'; 64689 stage 'break' (phase 2), 64809 'fight'; 130095 'break'
+  (phase 3), 130215 'fight'; 195237 stage 'dying'; 195417 stage 'dead', the clock held 'cleared'; 195489 the
+  Victory screen. Through both breaks and the death the clock stays held 'fight'.
+WHAT I SEE in the stills (10 sent to the lead; the lord draws as his stand-in, a dark cloud with a purple
+rim: he has no painted body on this tree):
+- THE RING: in the fight, in both breaks and through the whole death the ring stands drawn at its place, the
+  same band, unmoved between the stills of the break and of the death. On the first tick of 'dead' it still
+  stands whole; 29 ticks later it is a pale band a little wider; 59 ticks later it is gone. On the upright
+  phone the ring is wider than the window and is cut left and right, in the fight as in the break.
+- THE BAR: in the fight, the name plate, a red bar with its two notches and `Phase 1 of 3`. In the break:
+  the bar pale at the gate's health (two thirds, then one third), the caption `Guarded` beside
+  `Phase 2 of 3` (`Phase 3 of 3`), on the tick the stage turns and to the tick it turns back. In the death:
+  from the killing hit's tick the bar empty with its notches and the caption `Level clear` under it, the
+  phase's caption gone; it stands so through 'dead' to the Victory screen. No tick of the ride shows the HUD
+  without the bar or another screen moment (the ride's list of moments holds the bar's alone between the
+  lock and Victory).
+- THE ARENA ITEM: the arena is drawn in the fight's form through the break and the death (the ring above;
+  nothing of the warning's form comes back, nothing of the dead form before 'dead'). The lord himself goes
+  dim in the break and in the death and is gone on the first tick of 'dead', with a gold burst where he
+  stood; on that tick the knight's level, the coins and the kills move.
+- NOT LOOKED AT: the ipad and the sideways phone (the page-check rides them: PASS); lands 2 to 8.
+
+THE TIMED RIDER, O1289'S END (the lead, 10:11 PM MT: "ONE timed rider (his hit timed to the next tell) on
+lands 3, 5 and 6, tests alone, T45; if no lock shows, O1289 closes for Phase 2 with the count of rides and
+the word UNKNOWN whether such a lock can be reached there, and no further riders"). In over-loop.test.ts the
+riders are 34: the last is 'timed' (outside the grace of a hit he keeps off every warned and live mark of the
+lord and his helpers by the rim; in the last ticks of a step that is no tell, strike, break or warning he
+rides into a live mark, so that the grace of that hit holds through the next tell). MEASURED (the file alone,
+18 of 18, 67 s, 10:13:58 to 10:15:07 PM MT, on 9cca74b3; tsc 0):
+- land 5: a lock on ride 34 of 34: 3 locks, F2, phase 3, ticks 5315, 6115, 8545, about 1.03 to 1.07 L deep,
+  in the grace of a hit; clear in 12, 14, 14 ticks (counted 16); on the counted place on tick 16, 18, 22 of a
+  tell of 58, 48 ticks of strike; 0 hits.
+- land 6: a lock on ride 34 of 34: 4 locks, A4, phase 3, ticks 5349, 6283, 7217, 8151, about 1.02 to 1.05 L
+  deep, in a grace; clear in 15 ticks (counted 16, 18, 16, 18); on the counted place on tick 23, 18, 23, 18
+  of a tell of 57, 44 ticks of strike; 0 hits.
+- land 3: NO LOCK IN 34 RIDES OF 34. The timed rider takes no hit there (no mark of that lord's is live in
+  the window before a tell; a probe's least gap from a live mark to a tell: 75 ticks). UNKNOWN whether rule
+  6's lock can be reached on land 3. By the ruling O1289 closes there; no further riders.
+
+THE WHOLE RUN, MEASURED, ALONE (niced, nothing beside it on my machine; I polled and did nothing else; free
+disk 8.6 GB of 25 GB before and after):
+- on 07d95417 (the flip with the trial head 3934a37d merged; its tree d17772ce), 11:45:10 PM to 12:25:26 AM
+  MT, exit 0: 1,152 of 1,152 files passed; 18,472 tests: 18,374 passed, 0 failed, 6 expected fail, 77
+  skipped, 15 todo (2,407.53 s). Then main f66c178e merged (12742236): THE TREE DID NOT MOVE (d17772ce before
+  and after, MEASURED by rev-parse), so that run is the run of the handed tree; the commit after it holds
+  this file alone. tsc 0, npm run build exit 0 on that tree.
+- a whole run before it, thrown away as a measure of the flip and kept as a measure of the cut: on 442ab025
+  (the flip on the cut a3d67a98), 10:59:38 to 11:39:30 PM MT, exit 1: 1 file red of 1,152
+  (tests/ui/words-made.test.ts, 3 tests: the stored rides of replays/ were of another data set than that
+  cut's, `expect(c.fileData).toBe(c.coreData)`), 18,370 passed. The cut's own, mended by the cut's next head
+  (3934a37d: the three rides made anew); on the merged tree words-made and stored-rides alone: 5 of 5.
+- ON WHICH TREE EACH MEASURE OF THE PAGE STANDS: the whole page-check on 2d4ebb6c (the flip on the cut
+  203ea24e); `only=fights` and the ride I looked at on 38ed6a67 (the cut a3d67a98 merged). Between those and
+  the handed tree no file of src moved; what moved: public/assets/ui (the kit's pack),
+  pipeline/PICTURE-MEMORY.tsv, tools/playproof.mjs, tests/capture/playproof-ride.test.ts,
+  config/showcase.json, judged/, replays/ and reports (MEASURED by diff --stat). The page-check was NOT run
+  again on the handed tree.
+
+PICKS: 0 new.
+
+NOT DONE: nothing of the readers' own words that still say "off" (src/ui/flow.ts l.111,
+src/scenes/level/kinds.ts l.732, tests/ui/bar-kinds.test.ts l.224: theirs; said to them); the FAIL of
+`only=devices` above is not mine to mend.
+
 ## LORD 35b, RULE 6'S LOCK ON OTHER RIDES OF LANDS 3 TO 8 (O1289) AND THE FIELD'S CLEARING (O958): tests alone, no line of src, branch agent/lords-rides (cut from main e72159e37b65f10ae78241cfa8d759b338da1fe3), Dec 4, 2026, 10:01 PM MT
 
 THE ORDER (the lead, 9:30 PM MT): "MEANWHILE, from the mapper's list, as tests alone, no line of src unless a

@@ -3,6 +3,7 @@
 // The bindings are game-plan/GAME-PLAN-settings.md l.276 to l.295 (the default map; key_bindings = defaults).
 import { LIVE_SCREENS } from '../../ui/flow';
 import type { ScreenNow } from '../../ui/flow';
+import { LAND_REFUSED } from '../../ui/land-refused';
 import { settingControl } from '../../ui/binders/settings';
 import { STEPPER_ENDS } from '../../ui/compose';
 import { settingRows } from '../../ui/settings-rows';
@@ -49,6 +50,13 @@ export function oneEach<C extends { id: string; enabled: boolean; unseen?: boole
 export class Focus {
   private id: string | null = null;
   private screen = '';
+  // The lead's ruling of Dec 4, 2026, 6:56 PM MT, (2): "after BACK the keys' focus returns to the control that
+  // was pressed". On both doors of today that control is its screen's first stop, where the focus falls
+  // anyway; the rule is kept by itself, for a press that is not one.
+  /** The last press on a control, and the screen it stood on. */
+  private pressed: { screen: string; id: string } | null = null;
+  /** While the view of a land that did not load stands: the press that led to it. */
+  private back: { screen: string; id: string } | null = null;
   /**
    * What on() would answer now, and nothing stored: the control a Confirm would land on. For a reader that must
    * not move the focus (Game.focus(), the proof's reading): on() is called at a picture and at a press only.
@@ -61,6 +69,9 @@ export class Focus {
     // takes a press; a new moment of the same screen keeps the control if it still takes a press, else the
     // first. The capture's follower keeps the same rule (src/capture; tests/capture/playproof.test.ts asks this
     // Focus which rule it keeps).
+    // After the view of a land that did not load: the control that was pressed, where its screen stands again.
+    const back = this.back;
+    if (back !== null && screen.id === back.screen && live.some((c) => c.id === back.id)) return back.id;
     const kept = screen.id === this.screen && this.id !== null && live.some((c) => c.id === this.id);
     // PICK (game-plan/SCREENS-menus.md l.578, "`MAIN MENU` on the Title and `LEVEL SELECT` on Main lead and hold the
     // focus"; no line names where the focus first lands on the other screens): on a new screen the focus lands on
@@ -69,9 +80,29 @@ export class Focus {
   }
   /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
   on(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
-    this.id = this.peek(screen, controls);
+    const id = this.peek(screen, controls);
+    this.sees(screen);
+    this.id = id;
     this.screen = screen.id;
     return this.id;
+  }
+  /**
+   * A press on a control of the screen showing, by any device: the last one is kept, for the way back from the
+   * view of a land that did not load. A press on that view is not the press that led to it.
+   */
+  press(screen: ScreenNow, id: string): void {
+    if (screen.id !== LAND_REFUSED) this.pressed = { screen: screen.id, id };
+  }
+  /**
+   * The screen that stands, told at every picture whichever device leads (the keys' own readings tell it too).
+   * The view of a land that did not load keeps the press that led to it; the first screen after the view, if
+   * it is the screen of that press, has its focus on the control pressed; and nothing of it is kept after.
+   */
+  sees(screen: ScreenNow): void {
+    if (screen.id === LAND_REFUSED) { this.back = this.pressed; return; }
+    if (this.back === null) return;
+    if (screen.id === this.back.screen) { this.id = this.back.id; this.screen = screen.id; }
+    this.back = null;
   }
   move(screen: ScreenNow, controls: readonly ControlLike[], step: 1 | -1): boolean {
     // One stop for a control, however many places it is pressed at: a step by the id's place in the list would
@@ -99,7 +130,9 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
   switch (intent.kind) {
     case 'confirm': {
       const id = focus.on(screen, controls);
-      return id === null ? 'none' : core.act(id);
+      if (id === null) return 'none';
+      focus.press(screen, id);
+      return core.act(id);
     }
     case 'focus': {
       // GAME-PLAN-settings.md l.297: "`Left`/`Right` adjust sliders in single-press steps"; the D-pad's too.
