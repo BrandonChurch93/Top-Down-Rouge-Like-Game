@@ -56,7 +56,7 @@ import { pictureFacts } from './lib/png.mjs';
 import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS, firstLaunchInput, routesOf, windowSpecs } from './playproof.mjs';
 import {
   CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, keysIn, levelsOfData, packTests, printedBy, readGroundMarks, readHeld, readJudged, readLands, screenViews,
-  readLevels, readM10, readM12, readM13, readM2, readM6, readMarkFloor, readMarks, readPrograms, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2, walkList,
+  readDeep, readLevels, readM10, readM12, readM13, readM2, readM6, readMarkFloor, readMarks, readPrograms, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2, walkList,
   testsOf, testsOfMeasure, withMore,
 } from './lib/gate2.mjs';
 
@@ -107,6 +107,11 @@ export const PHASE2 = {
   // window. PICK (the lead's mail of Dec 5, 2026, 1:36 AM MT: "`--steps=1000` 14 s"; no file names a probe):
   // the count of steps is the one the mail names, a number of the command's and none of the game's.
   programs: { tool: 'tests/ui/programs-page-check.mjs', words: ['node', 'tests/ui/programs-page-check.mjs', '--window=all'], command: 'node tests/ui/programs-page-check.mjs --window=all', probe: ['node', 'tests/ui/programs-page-check.mjs', '--steps=1000'] },
+  // The sound's deep rides (the lead's order of Dec 5, 2026, 3:19 AM MT: "the gate's rides run
+  // `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts` as a step of their own ... npm test riding the
+  // first level of each land only ... the gate must still ride them"). Ridden after `npm test`, with a report
+  // of every test by name, and held by the record of the tests where one is handed.
+  deep: { file: 'tests/sound/deaf.test.ts', env: { SOUND_DEEP: '1' }, words: ['npx', 'vitest', 'run', 'tests/sound/deaf.test.ts'], command: 'SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts', report: 'out/work/gate/phase-2-deep.json' },
   markFloor: { words: ['npm', 'run', 'mark-floor', '--', '--check'], command: 'npm run mark-floor -- --check', record: 'out/work/mark-floor/check.json', list: 'src/world/marks/dev/screens.json' },
   /** The measures proved by tests of npm test alone: what each proves, who owns it, whether its evidence is a count. */
   tests: [
@@ -184,11 +189,15 @@ function rideCommand(R, words, m) {
  * gate and for the maker of a record (tools/gate-record.mjs), so that a record's command is the gate's word
  * for word. Null where the tree has no such run yet.
  * @param {string} kind @param {{ scripts: Record<string, string> | null, exists: (path: string) => boolean }} m
- * @returns {{ argv: string[], shown: string, files: string[] }[] | null}
+ * @returns {{ argv: string[], shown: string, files: string[], env?: Record<string, string> }[] | null}
  */
 export function recordRuns(kind, m) {
   if (kind === 'tests') {
-    return [{ argv: ['npm', 'test', '--', '--reporter=default', '--reporter=json', `--outputFile.json=${PHASE2.testReport}`], shown: 'npm test, with a report of every test by name', files: [PHASE2.testReport] }];
+    const report = (path) => ['--reporter=default', '--reporter=json', `--outputFile.json=${path}`];
+    const whole = { argv: ['npm', 'test', '--', ...report(PHASE2.testReport)], shown: 'npm test, with a report of every test by name', files: [PHASE2.testReport] };
+    const D = PHASE2.deep;
+    // The sound's deep rides are a step of their own after the whole run, where the tree holds their file.
+    return m.exists(D.file) ? [whole, { argv: [...D.words, ...report(D.report)], env: D.env, shown: `${D.command}, with a report of every test by name`, files: [D.report] }] : [whole];
   }
   if (kind === 'replay') {
     const c = commandFor(m.scripts ?? undefined, 'replay', RULED.replay);
@@ -204,6 +213,13 @@ export function recordRuns(kind, m) {
   if (kind === 'programs') return m.exists(PHASE2.programs.tool) ? [{ argv: PHASE2.programs.words, shown: PHASE2.programs.command, files: [] }] : null;
   return null;
 }
+
+/**
+ * A run's words as a record carries them and the gate holds them: what the run is run with (a variable set
+ * for it alone) and its command, so that a record made without the variable is a record by another command.
+ * @param {{ argv: string[], env?: Record<string, string> }} run
+ */
+export const wordsOf = (run) => `${Object.entries(run.env ?? {}).map(([k, v]) => `${k}=${v} `).join('')}${run.argv.join(' ')}`;
 
 /** The name, in a record, of what a command printed (both streams, colours removed). @param {number} i */
 export const printFile = (i) => `print/${i}.txt`;
@@ -843,7 +859,7 @@ export function readPlay(m) {
 
 /** What each phase's gate checks here and what it leaves to kit/PROGRESS.md. */
 export const PHASE_WORDS = {
-  2: { checks: 'the machine checks (M1 to M13, M15), the blockout proof (LEVELS, HELD, WALK, PLAY, LANDS), the judged list (JUDGED), the marks of the pictures (MARKS), the danger marks against their floors (FLOOR) and the programs made inside a ride (PROGRAMS)', rest: 'the other lines of the Phase 2 gate (the blockout at the deployed address, or the logged question to Brandon) are read in kit/PROGRESS.md, not here' },
+  2: { checks: 'the machine checks (M1 to M13, M15), the blockout proof (LEVELS, HELD, WALK, PLAY, LANDS), the judged list (JUDGED), the marks of the pictures (MARKS), the deep rides of the sound (DEEP), the danger marks against their floors (FLOOR) and the programs made inside a ride (PROGRAMS)', rest: 'the other lines of the Phase 2 gate (the blockout at the deployed address, or the logged question to Brandon) are read in kit/PROGRESS.md, not here' },
   0: { checks: 'the machine checks (M1, M3, M6, M15)', rest: 'the other lines of the Phase 0 gate (the push, the records, the delivery test, the PSNR, the address) are read in kit/PROGRESS.md, not here' },
   1: { checks: 'the machine checks (M1, M3, M4, M5, M6, M15) and the play proof (PLAY)', rest: 'the other lines of the Phase 1 gate (the first playable run at the live address or the logged question, Play review 1 delivered) are read in kit/PROGRESS.md, not here' },
 };
@@ -913,7 +929,7 @@ for (const kind of RECORD_KINDS) {
   else if (!runs) handed[kind] = { ...none, held: { kind, path: String(flag), maker: '', made: '', sha256: '' }, faults: [`this tree has no run of the kind "${kind}" for a record to stand for`] };
   else {
     const text = existsSync(at(String(flag))) ? readFileSync(at(String(flag)), 'utf8') : null;
-    handed[kind] = { ...readHanded({ kind, path: String(flag), text, tree: git('rev-parse', 'HEAD^{tree}').stdout.trim(), dataHash: dataHashOf(at('.'), cfg.paths.data), commands: runs.map((r) => r.argv.join(' ')), files: recordNeeds(kind, runs) }), probe: null };
+    handed[kind] = { ...readHanded({ kind, path: String(flag), text, tree: git('rev-parse', 'HEAD^{tree}').stdout.trim(), dataHash: dataHashOf(at('.'), cfg.paths.data), commands: runs.map(wordsOf), files: recordNeeds(kind, runs) }), probe: null };
   }
   const h = handed[kind];
   const note = `(records, ${mt()}) --${kind}-record ${flag === true ? '' : flag}: ${h.faults.length ? `DOES NOT STAND: ${h.faults.join('; ')}. The lines it was handed for read FAIL, and the gate rides nothing in its place` : `stands for this tree. ${heldWords(h.held)}`}`;
@@ -945,9 +961,9 @@ const first = { m7: null, marks: null, listing: null };
 }
 
 // ---- M1: the game builds and every test passes.
-function runWords(shown, argv) {
+function runWords(shown, argv, env = {}) {
   const t0 = process.hrtime.bigint();
-  const r = spawnSync(argv[0], argv.slice(1), { cwd: at('.'), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' } });
+  const r = spawnSync(argv[0], argv.slice(1), { cwd: at('.'), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0', ...env } });
   const seconds = Number(process.hrtime.bigint() - t0) / 1e9;
   log.push(`===== ${shown}: exit code ${r.status}, ${seconds.toFixed(2)} s, ${mt()}`, r.stdout ?? '', r.stderr ?? '');
   return { code: r.status, seconds, out: ((r.stdout ?? '') + (r.stderr ?? '')).replace(/\u001b\[[0-9;]*m/g, ''), stdout: (r.stdout ?? '').replace(/\u001b\[[0-9;]*m/g, ''), stderr: (r.stderr ?? '').replace(/\u001b\[[0-9;]*m/g, '') };
@@ -962,7 +978,7 @@ const run = (script) => runWords(`npm run ${script}`, ['npm', 'run', script]);
 function rideOrHold(kind, runs) {
   for (const f of runs.flatMap((r) => r.files)) rmSync(at(f), { force: true });
   const h = handed[kind];
-  if (!h) return runs.map((r) => { const ran = runWords(r.shown, r.argv); return { ...ran, lastLine: lastLineOf(ran.stdout, ran.stderr) }; });
+  if (!h) return runs.map((r) => { const ran = runWords(r.shown, r.argv, r.env); return { ...ran, lastLine: lastLineOf(ran.stdout, ran.stderr) }; });
   if (h.faults.length) {
     log.push(`===== ${runs.map((r) => r.shown).join('; ')}: NOT RIDDEN, ${mt()}: the record handed for it does not stand`);
     return runs.map(() => ({ code: null, seconds: 0, out: '', stdout: '', stderr: '', lastLine: '' }));
@@ -1021,7 +1037,9 @@ let freshNote = '';
   // In phase 2 the same `npm test` also writes vitest's JSON report, from which the measures proved by tests
   // are read by name (M7 to M13). The default reporter still prints what it prints.
   // Where a record of the tests was handed (--tests-record) and stands, its report and its print are read here.
-  const test = two ? rideOrHold('tests', runsOf('tests'))[0] : run('test');
+  const testRuns = two ? runsOf('tests') : null;
+  const rode = testRuns ? rideOrHold('tests', testRuns) : null;
+  const test = rode ? rode[0] : run('test');
   if (two) {
     const report = readRecord(PHASE2.testReport);
     // A report held by a record names its files from the maker's folder, which the record carries.
@@ -1051,6 +1069,16 @@ let freshNote = '';
     `${count ? `, ${count[1]} tests passed` : ''}${failedTests ? `, ${failedTests[1]} failed` : ''}); at commit ${head}` +
     `${dirty ? `, with ${dirty} uncommitted paths in the working tree (not a clean clone)` : ', working tree clean'}; ` +
     `${configFault ? `the config is not valid: ${configFault}` : approvedNote}; log out/work/gate/phase-${phase}.log`);
+  // The sound's deep rides, the step after `npm test`: a line of its own, said as soon as it is known.
+  if (two) {
+    const D = PHASE2.deep;
+    const deep = rode.length > 1 ? rode[1] : null;
+    const report = deep ? readRecord(D.report) : null;
+    const held = handed.tests && handed.tests.faults.length === 0 ? handed.tests.record : null;
+    const tests = report && !report.fault ? testsOf(report, typeof held?.root === 'string' ? held.root : at('.')) : [];
+    const read = readDeep({ built: deep !== null, file: D.file, command: D.command, code: deep?.code ?? null, seconds: deep?.seconds ?? null, report: D.report, tests, fault: !deep ? null : report?.fault ?? (report ? null : 'no report was written') });
+    say('DEEP', read.state, read.text);
+  }
 }
 
 // ---- M2 (phase 2): every thing the data names is a part of the register; the register's count equals the data's.

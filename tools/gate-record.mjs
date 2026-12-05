@@ -26,7 +26,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { args, at, config, mt } from './lib.mjs';
-import { dataHashOf, lastLineOf, printFile, recordNeeds, recordRuns, RECORDS_OF_THE_BUILT_PAGE } from './gate.mjs';
+import { dataHashOf, lastLineOf, printFile, recordNeeds, recordRuns, RECORDS_OF_THE_BUILT_PAGE, wordsOf } from './gate.mjs';
 import { equalGates, makeRecord, RECORD_KINDS } from './lib/gate-record.mjs';
 
 /** Where a record is written when no --out names another place. @param {string} kind */
@@ -76,14 +76,14 @@ function main() {
     for (const f of run.files) rmSync(at(f), { force: true });
     const began = mt();
     const t0 = process.hrtime.bigint();
-    const r = spawnSync(run.argv[0], run.argv.slice(1), { cwd: at('.'), encoding: 'utf8', maxBuffer: 1024 * 1024 * 1024, env });
+    const r = spawnSync(run.argv[0], run.argv.slice(1), { cwd: at('.'), encoding: 'utf8', maxBuffer: 1024 * 1024 * 1024, env: { ...env, ...(run.env ?? {}) } });
     const seconds = Number(process.hrtime.bigint() - t0) / 1e9;
     const stdout = plain(r.stdout);
     const stderr = plain(r.stderr);
-    commands.push({ words: run.argv.join(' '), code: r.status, lastLine: lastLineOf(stdout, stderr), seconds: Math.round(seconds * 10) / 10, began, ended: mt() });
+    commands.push({ words: wordsOf(run), code: r.status, lastLine: lastLineOf(stdout, stderr), seconds: Math.round(seconds * 10) / 10, began, ended: mt() });
     files.push({ path: printFile(i), bytes: Buffer.from(stdout + stderr, 'utf8') });
     for (const f of run.files) if (existsSync(at(f))) files.push({ path: f, bytes: readFileSync(at(f)) });
-    say(`${run.argv.join(' ')}: exit code ${r.status}, ${seconds.toFixed(1)} s`);
+    say(`${wordsOf(run)}: exit code ${r.status}, ${seconds.toFixed(1)} s`);
   });
   // The tree must be as clean at the end as at the start: a run that moved a tracked file is no record of this tree.
   const after = git('status', '--porcelain').split('\n').filter(Boolean);

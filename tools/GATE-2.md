@@ -50,7 +50,7 @@ probe of each and nothing more of it (the lead's ruling of Dec 5, 2026, 1:08 AM 
 
 | Option | The run, word for word | Lines it stands for | The gate's own probe |
 |---|---|---|---|
-| `--tests-record` | `npm test -- --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-tests.json` | M1's tests, M7 to M13 | none (the gate still builds, and rides M2, M3, M5, M6 and the rest) |
+| `--tests-record` | `npm test -- --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-tests.json`, then `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-deep.json` | M1's tests, DEEP, M7 to M13 | none (the gate still builds, and rides M2, M3, M5, M6 and the rest) |
 | `--replay-record` | `npm run replay`, then `node tools/determinism.mjs --replays-only` | M4, and what M12 and JUDGED read of it | the first committed ride played again, every result held against the record's |
 | `--levels-record` | `npm run levels -- --out out/work/bots/levels.md` | LEVELS, and what M6 and M10 read of it | the first level of each land in the record's first window, each ride held against the record's |
 | `--held-record` | `npm run levels -- --holds status --out out/work/bots/held.md` | HELD | the first weapon on the first level in the first window |
@@ -61,7 +61,8 @@ It refuses a tree with uncommitted changes, rides the run with the gate's own wo
 `recordRuns` of `tools/gate.mjs`), and writes `out/work/gate/record-<kind>.json`, printing its sha256. For
 `tests` and `programs` it builds first, as the gate does. A red run still writes its record and exits 1.
 
-A record carries nine things: its commit, its tree, that the tree was clean, the data set's hash
+A record carries ten things: its commit, its tree, that the tree was clean, the folder of its maker's clone
+(a report of the tests names each file from it), the data set's hash
 (`dataSetHash` of `src/data/MANIFEST.json`), each command word for word, each command's exit code, each
 command's last line, the clock and node, and the run's own files (with what each command printed), each with
 its bytes and sha256.
@@ -90,6 +91,7 @@ another seam says so by mail; the reader is a few lines.
 | Line | Owner | What the gate runs or reads | What the owner brings |
 |---|---|---|---|
 | M1 | everyone | `npm run build`, then `npm test` with vitest's JSON report beside the usual print (`out/work/gate/phase-2-tests.json`) | green tests. The report is where M7, M8, M9, M11, M12 and M13 find their tests by name; the tests that did not run are named in the log |
+| DEEP | the sound's builder | while `tests/sound/deaf.test.ts` is in the tree: after `npm test`, runs `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts` with vitest's JSON report (`out/work/gate/phase-2-deep.json`), a step of its own (the lead's order of Dec 5, 2026, 3:19 AM MT: `npm test` rides the first level of each land only, and the gate must still ride the levels beyond; about 19 minutes alone on four cores, the sound's builder's measure, STATED) | exit code 0, a report, at least one test, no failed test. A test that did not run is counted and named and fails nothing. NOT BUILT: the file is not in the tree. Until the sound's rev that reads `SOUND_DEEP` is on main the variable changes nothing and the step rides what `npm test` rode |
 | M2 | the parts register (R1) | runs `npm run parts -- --check` (while `package.json` has no script: `node pipeline/parts.mjs --check`); reads `parts/PARTS.json` (`paths.parts`) and `out/work/parts/check.json` | the register as a list or `{ parts }`, each part with `id`, `kind`, `unit`, `state` and the field `hash` (a part that names a `file` carries its hash); the record `{ register: { total, byKind }, data: { total, byKind }, missing, extra, gone, badState }`. PASS: exit 0, the register counted here equals `data` in total and by kind, the lists `missing`, `extra` and `badState` empty, no part twice. A part is its kind and its id. A line with `gone: true` is kept by the register's rule 2 (nothing is removed), is counted apart and fails nothing; the record's list `gone` is as long as the lines so marked. The states are counted and shown and fail nothing: a part built by then is built, and passes (the manager, Dec 3, 2026, 1:16 AM MT, BUILD-19, D) |
 | M3 | the lead | as at Phase 0 and 1 | nothing new |
 | M4 | the capture (I), the riders (H1) for the replays | runs `npm run replay` (`--twice --all-rates`) and `npm run determinism`, as at Phase 1 | every committed replay made on the data set of `src/data/MANIFEST.json`; the three rates in the replay record |

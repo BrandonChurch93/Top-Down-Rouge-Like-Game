@@ -1068,6 +1068,31 @@ export function readMarks(m) {
 }
 
 /**
+ * The sound's deep rides: `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts`, a step of the gate's own
+ * after `npm test` (the lead's order of Dec 5, 2026, 3:19 AM MT: with the sound's rev `npm test` rides the
+ * first level of each land only, and "the gate must still ride them").
+ * PICK (the same order, which names the step and no line, and no file of the plan names either): it is a line
+ * of its own, DEEP, read by the step's exit code and by the report of its tests by name; it reads NOT BUILT
+ * where the test's file is not in the tree; it fails on an exit code other than 0, on a failed test, on no
+ * report and on a report with no test; a test that did not run is counted and named and fails nothing (the
+ * order does not say that none may be skipped).
+ * @param {{ built: boolean, file: string, command: string, code: number | null, seconds?: number | null, report: string, tests: { titles: string[], status: string }[], fault?: string | null }} m
+ */
+export function readDeep(m) {
+  if (!m.built) return { state: 'NOT BUILT', text: `not built: there is no ${m.file} in this tree (the sound's rides of the first level of each land and, with SOUND_DEEP=1, of the levels beyond). Owner: the sound's builder` };
+  const name = (t) => t.titles.join(' > ');
+  const passed = m.tests.filter((t) => t.status === 'passed');
+  const failed = m.tests.filter((t) => t.status === 'failed');
+  const notRun = m.tests.filter((t) => t.status !== 'passed' && t.status !== 'failed');
+  const named = (list) => (list.length ? ` (${list.map(name).join('; ')})` : '');
+  const said = `${m.command} exit code ${m.code ?? 'none'}${typeof m.seconds === 'number' ? ` (${m.seconds.toFixed(1)} s)` : ''}; ` +
+    (m.fault ? `its report ${m.report}: ${m.fault}` : `${m.tests.length} test${m.tests.length === 1 ? '' : 's'} in ${m.report}: ${passed.length} passed, ${failed.length} failed${named(failed)}, ${notRun.length} not run${named(notRun)}`);
+  const why = m.code !== 0 ? 'the step did not end with exit code 0' : m.fault ? 'the step left no report of its tests' : failed.length ? 'a test of the step failed' : m.tests.length === 0 ? 'the report names no test' : null;
+  if (why) return { state: 'FAIL', text: `${why}: ${said}. Run: ${m.command}` };
+  return { state: 'PASS', text: `the sound's deep rides, a step of their own: ${said}` };
+}
+
+/**
  * No program is made inside a ride: the third screens helper's guard, on the built page in a browser, in
  * every judged window (tests/ui/programs-page-check.mjs; the lead's mails of Dec 5, 2026, 1:36 and 1:43 AM
  * MT: "the closing gate carries it as one line ... red closes no phase").

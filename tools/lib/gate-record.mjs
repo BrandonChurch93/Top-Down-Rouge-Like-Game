@@ -40,7 +40,7 @@ export const RECORD_KINDS = ['tests', 'replay', 'levels', 'held', 'programs'];
  * cues of the ride of the levels; M12: its tests, and whether M4 passed).
  */
 export const RECORD_LINES = {
-  tests: ['M1', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12', 'M13'],
+  tests: ['M1', 'DEEP', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12', 'M13'],
   replay: ['M4', 'M12', 'JUDGED'],
   levels: ['M6', 'M10', 'LEVELS'],
   held: ['HELD'],

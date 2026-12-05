@@ -190,10 +190,15 @@ describe('the runs a record stands for, as the gate rides them', () => {
   const all = { scripts, exists: (_: string) => true };
   /** The runs of a kind, which this test knows to be there. */
   const runs = (kind: string, m = all) => { const r = gate.recordRuns(kind, m); if (!r) throw new Error(`no run of the kind ${kind}`); return r; };
-  const words = (kind: string, m = all) => runs(kind, m).map((r: { argv: string[] }) => r.argv.join(' '));
+  const words = (kind: string, m = all) => runs(kind, m).map((r: { argv: string[], env?: Record<string, string> }) => gate.wordsOf(r));
 
   it('gives the gate\'s own words for each kind, and the files each run writes', () => {
-    expect(words('tests')).toEqual([`npm test -- --reporter=default --reporter=json --outputFile.json=${gate.PHASE2.testReport}`]);
+    const D = gate.PHASE2.deep;
+    expect(words('tests')).toEqual([
+      `npm test -- --reporter=default --reporter=json --outputFile.json=${gate.PHASE2.testReport}`,
+      `${D.command} --reporter=default --reporter=json --outputFile.json=${D.report}`,
+    ]);
+    expect(runs('tests').map((r: { files: string[] }) => r.files)).toEqual([[gate.PHASE2.testReport], [D.report]]);
     expect(words('replay')).toEqual(['npm run replay', 'node tools/determinism.mjs --replays-only']);
     expect(words('levels')).toEqual([`npm run levels -- --out ${gate.PHASE2.ride.out}`]);
     expect(words('held')).toEqual([`npm run levels -- --holds status --out ${gate.PHASE2.held.out}`]);
@@ -202,6 +207,24 @@ describe('the runs a record stands for, as the gate rides them', () => {
     expect(runs('levels')[0].files).toEqual([gate.PHASE2.ride.record, gate.PHASE2.ride.out]);
     expect(runs('held')[0].files).toEqual([gate.PHASE2.held.record, gate.PHASE2.held.out]);
     expect(runs('programs')[0].files).toEqual([]);
+  });
+
+  it('rides the sound\'s deep rides as a step of their own, with the lead\'s words and the variable set', () => {
+    const D = gate.PHASE2.deep;
+    // The lead's order of Dec 5, 2026, 3:19 AM MT, word for word.
+    expect(D.command).toBe('SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts');
+    const [whole, deep] = runs('tests');
+    expect(whole.env).toBeUndefined();
+    expect(deep.env).toEqual({ SOUND_DEEP: '1' });
+    expect(deep.argv.slice(0, 4)).toEqual(['npx', 'vitest', 'run', D.file]);
+    expect(deep.shown).toContain(D.command);
+    // The words of a run say what it was run with: a record made without the variable is by another command.
+    expect(gate.wordsOf(deep).startsWith('SOUND_DEEP=1 npx vitest run ')).toBe(true);
+    expect(gate.wordsOf({ argv: ['npm', 'test'] })).toBe('npm test');
+    // A tree without the file has the whole run alone.
+    expect(words('tests', { scripts, exists: (p: string) => p !== D.file })).toHaveLength(1);
+    expect(kindsOf('DEEP')).toEqual(['tests']);
+    expect(gate.PHASE_WORDS[2].checks).toContain('(DEEP)');
   });
 
   it('runs the ruled words where package.json has no script, as the gate does', () => {
@@ -219,7 +242,7 @@ describe('the runs a record stands for, as the gate rides them', () => {
   });
 
   it('names the files of a record the gate cannot do without: each run\'s record, and the print where a line is read from it', () => {
-    expect(gate.recordNeeds('tests', runs('tests'))).toEqual([gate.PHASE2.testReport, 'print/0.txt']);
+    expect(gate.recordNeeds('tests', runs('tests'))).toEqual([gate.PHASE2.testReport, gate.PHASE2.deep.report, 'print/0.txt']);
     expect(gate.recordNeeds('replay', runs('replay'))).toEqual([gate.PHASE2.replay.record, gate.PHASE2.replay.twice]);
     expect(gate.recordNeeds('levels', runs('levels'))).toEqual([gate.PHASE2.ride.record]);
     expect(gate.recordNeeds('programs', runs('programs'))).toEqual(['print/0.txt']);
@@ -308,6 +331,44 @@ describe('PROGRAMS: no program made inside a ride, by exit code and last line', 
 
   it('is named among the lines the gate checks in phase 2', () => {
     expect(gate.PHASE_WORDS[2].checks).toContain('(PROGRAMS)');
+  });
+});
+
+describe('DEEP: the sound\'s deep rides, by exit code and the report of its tests', () => {
+  const D = gate.PHASE2.deep;
+  const test = (status: string, title = 'a ride') => ({ file: D.file, titles: ['the deaf', title], status });
+  const ask = (over: Record<string, unknown>) => g2.readDeep({ built: true, file: D.file, command: D.command, code: 0, seconds: 1140.2, report: D.report, tests: [test('passed'), test('passed', 'another')], fault: null, ...over });
+
+  it('reads NOT BUILT where the test\'s file is not in the tree', () => {
+    const r = ask({ built: false, code: null, tests: [] });
+    expect(r.state).toBe('NOT BUILT');
+    expect(r.text).toContain(D.file);
+  });
+
+  it('passes on exit code 0 with every test of the report passed, and says the command, the time and the counts', () => {
+    const r = ask({});
+    expect(r.state).toBe('PASS');
+    expect(r.text).toContain(`${D.command} exit code 0 (1140.2 s)`);
+    expect(r.text).toContain(`2 tests in ${D.report}: 2 passed, 0 failed, 0 not run`);
+  });
+
+  it('fails on an exit code other than 0, on a failed test by name, on no report, on a report with no test', () => {
+    expect(ask({ code: 1 }).state).toBe('FAIL');
+    const red = ask({ code: 1, tests: [test('passed'), test('failed', 'the words')] });
+    expect(red.state).toBe('FAIL');
+    expect(red.text).toContain('the deaf > the words');
+    expect(red.text).toContain(`Run: ${D.command}`);
+    expect(ask({ code: 0, tests: [test('failed')] }).state).toBe('FAIL');
+    expect(ask({ tests: [], fault: 'no report was written' }).text).toContain('no report was written');
+    expect(ask({ tests: [], fault: 'no report was written' }).state).toBe('FAIL');
+    expect(ask({ tests: [] }).state).toBe('FAIL');
+    expect(ask({ code: null }).state).toBe('FAIL');
+  });
+
+  it('counts a test that did not run and names it, and does not fail by it', () => {
+    const r = ask({ tests: [test('passed'), test('skipped', 'the tenth level')] });
+    expect(r.state).toBe('PASS');
+    expect(r.text).toContain('1 passed, 0 failed, 1 not run (the deaf > the tenth level)');
   });
 });
 
