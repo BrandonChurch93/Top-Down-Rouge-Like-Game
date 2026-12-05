@@ -70,7 +70,8 @@ describe("a ride of the painted rider's page is handed the app's view", () => {
     const source = read('src/world/rider/dev/level.ts');
     expect(source).toContain("from './page-view'");
     expect(source).not.toMatch(/\bviewOf\(/);
-    expect(source).toMatch(/tell\?\.\(sim\.state\)/);
+    expect(source).toMatch(/telling\?\.\(sim\.state\)/);
+    expect(source.match(/\.step\(/g)).toHaveLength(1);   // the one place that steps the rules is the one that tells
     expect(source).toMatch(/i\.type !== 'view'/);
   });
 });
