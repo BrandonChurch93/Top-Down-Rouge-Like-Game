@@ -212,10 +212,13 @@ describe('the view lays a listed look twice about the dim\'s bit where the pictu
     paint(LISTED, listed());
     const clear = shotClearL();
     expect(clear).toBe(settingNumber('shot_clear_radius_L'));
+    const at = { x: 0, y: 0 };
     const { dev, scene } = bed((state, x, y) => {
       // A shot: a live capsule spent by its first hit (model.ts lists it as a missile).
       mark(state, { shape: { kind: 'capsule', x0: x - clear, y0: y, x1: x, y1: y, r: clear / 4 }, once: true, own: { vx: clear, vy: 0 } });
       shape(state, 1, LISTED, x, y);
+      at.x = x;
+      at.y = y;
     });
     const box = boxOf(scene);
     expect(turnsOf(box)).toEqual(['write', 'written', 'out', 'in', 'off', 'clear']);
@@ -224,6 +227,11 @@ describe('the view lays a listed look twice about the dim\'s bit where the pictu
     expect(bit[0]!.scale.x).toBe(clear);
     expect(bit[0]!.scale.y).toBe(clear);
     expect(bit[0]!.alpha).toBe(1);
+    // About the DRAWN missile: its flight height up the screen from its ground point (kinds.ts, shotLiftL).
+    // The shot flies level along the knight's own line, from a radius to his left to his place.
+    expect(bit[0]!.y).toBe(at.y - settingNumber('shot_flight_height_L'));
+    expect(bit[0]!.x).toBeGreaterThanOrEqual(at.x - clear);
+    expect(bit[0]!.x).toBeLessThanOrEqual(at.x);
     void dev;
   }, TEST_MS);
 

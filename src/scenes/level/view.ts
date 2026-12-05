@@ -19,7 +19,7 @@ import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
 import { frame as worldFrame, lookFor } from '../../world/index';
-import { endGateTick, groundAlphaMax, groundShownAt, isGroundShape, listedInMarkShare, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
+import { endGateTick, shotLiftL, groundAlphaMax, groundShownAt, isGroundShape, listedInMarkShare, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
 import { WashGate, WASH_TURN } from './wash';
 import { DIM_MODES, DIM_TURN, turnDim } from './dim';
@@ -247,6 +247,8 @@ export class LevelView implements LevelScene {
   /** The list a painter is called with a part of, for `sink.inMark`; none between two pictures. */
   private laying: readonly DrawItem[] = NO_ITEMS;
   private readonly shotClear = shotClearL();
+  /** How far up the screen a missile is drawn from its ground point: the round about it is about the drawn missile (kinds.ts, shotLiftL). */
+  private readonly shotLift = shotLiftL();
   private readonly markOutset = markOutsetL();
   /** The danger marks of the list being laid, for `sink.markOver`: gathered at a picture's first ask, once a picture. */
   private readonly marksOfLaying: DrawItem[] = [];
@@ -1007,7 +1009,7 @@ export class LevelView implements LevelScene {
       for (const it of this.dimMarks) {
         // A mark's second item (kinds.ts, DrawItem.line) is the mark the first already said (in-mark.ts, inMark).
         if (it.kind === 'hazard') { if (it.line !== true) layItem(it, sink); }
-        else if (it.kind === 'shot') this.part('discBig', it.x, it.y, clear, clear, 0, WHITE, 1, 0, 0, 0);
+        else if (it.kind === 'shot') this.part('discBig', it.x, it.y - this.shotLift, clear, clear, 0, WHITE, 1, 0, 0, 0);
       }
       this.stencilling = false;
       this.bodyLaying = body;

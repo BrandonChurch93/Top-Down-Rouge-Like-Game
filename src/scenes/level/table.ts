@@ -12,7 +12,7 @@ import { lookFor } from '../../world/index';
 import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
-import { gateWidthL } from './kinds';
+import { gateWidthL, shotLiftL, shotShadow } from './kinds';
 import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
 import type { GivePart, GiveWay } from './give-way';
 import { isWallFoot } from './wall-foot';
@@ -799,9 +799,25 @@ function arena(it: DrawItem, s: PartSink): void {
   if (locked) markLine(s, 'arena', it.x, it.y, r, COLOUR.arena, ALPHA.arena * t);
 }
 
+/** A shot's height and its shadow, read once (kinds.ts, shotLiftL and shotShadow). */
+let shotLift = -1;
+let shotShade: ReturnType<typeof shotShadow> | undefined;
+
+/**
+ * A shot in flight: its shadow on the ground point (the item's place: where it can hit), then the missile
+ * and its tail the flight height up the screen (game-plan/BALANCE-feel.md l.198 and l.200;
+ * game-plan/ENEMIES-behaviours.md l.246, "Shoot at height visually but use a small ground shadow").
+ * PICK (game-plan/BALANCE-feel.md l.205, "the shadow is drawn with the other contact shadows, over floor and
+ * ground marks", the missile "above every body"): a stand-in's shadow is laid with its missile, in the shot's
+ * own place of the order, and so over a body it passes; a shadow under the bodies is a second item of the
+ * list, the painted shot's.
+ */
 function shot(it: DrawItem, s: PartSink): void {
-  capsule(s, it.x2, it.y2, it.x, it.y, it.size * 0.5, COLOUR.shot, ALPHA.trace);
-  s.add('disc', it.x, it.y, it.size, it.size, 0, COLOUR.shot, 1);
+  if (shotShade === undefined) { shotLift = shotLiftL(); shotShade = shotShadow(); }
+  s.add('disc', it.x, it.y, it.size * shotShade.wShare, it.size * shotShade.hShare, 0, shotShade.colour, shotShade.alpha);
+  const y = it.y - shotLift;
+  capsule(s, it.x2, it.y2 - shotLift, it.x, y, it.size * 0.5, COLOUR.shot, ALPHA.trace);
+  s.add('disc', it.x, y, it.size, it.size, 0, COLOUR.shot, 1);
 }
 
 /**

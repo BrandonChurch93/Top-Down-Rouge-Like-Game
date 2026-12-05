@@ -890,10 +890,13 @@ export const WARNING_SOLID = 'solid';
  * has them.
  * PICK (the ruling above names no look for a slow hazard before its maker writes one, and forbids a danger
  * look): until then a slow hazard is listed under `neutral` too. To undo: isPlainNeutral below.
- * A NEED of the contract (kit/REQUESTS.md R71, the lead's): the plan gives some of these marks a look of
- * their own ("a neutral broken spark at the death point", game-plan/ENEMIES-behaviours.md l.302; the
- * bone-gold aura, game-plan/ENEMIES-elites.md l.568); a hazard does not name its mark, and the scene reads
- * neither the attack's name nor the bag for it, so `neutral` is one look for all of them.
+ * The plan gives some of these marks a look of their own ("a neutral broken spark at the death point",
+ * game-plan/ENEMIES-behaviours.md l.302; the bone-gold aura, game-plan/ENEMIES-elites.md l.568). A hazard
+ * names its mark since kit/REQUESTS.md R71 (src/sim/contract/types.ts, Hazard.mark and NEUTRAL_MARK_KINDS),
+ * and the scene hands the printed word on in the item's `mark` (model.ts, hazard: `it.mark = printed.kind`);
+ * it reads neither the attack's name nor the bag. Where a maker writes no word yet (the lead's mail of Dec 5,
+ * 2026, 4:22 AM MT: the `aura` is the elites' builder's to write, the `spark` the enemies' builder's),
+ * `neutral` is one look for all of them, as before.
  */
 export const WARNING_NEUTRAL = 'neutral';
 
@@ -1010,6 +1013,33 @@ export function gemLook(tier: number): string {
 export function gemEdgeColour(fallback: number): number {
   const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('gem_edge_rgb'));
   return m ? parseInt(m[1]!, 16) : fallback;
+}
+
+/**
+ * How far a shot in flight is drawn above its ground point, in L (game-plan/BALANCE-feel.md l.198: "Shots in
+ * flight are drawn lifted above their ground shadow by `shot_flight_height_L` ... The shadow marks the ground
+ * point"). The item of a shot says the ground point (the rules' place): the lift is the drawing's, up the
+ * screen, and the round the listed weapons give way in is about the drawn missile (the same file, l.206).
+ * PICK (game-plan/BALANCE-feel.md l.204, "the shot appears at the painted muzzle of the S1 key ... and its
+ * height eases to the flight height within its first `shot_settle_L` of travel": no painter names a muzzle
+ * yet, and a hazard says no place it was loosed from): a shot is at the flight height from its first picture
+ * to its last, with no easing. To undo: this function's readers take a height by the travel.
+ */
+export function shotLiftL(): number {
+  return settingNumber('shot_flight_height_L');
+}
+
+/**
+ * The shadow of a shot in flight, on its ground point (game-plan/BALANCE-feel.md l.200: "on the centre of the
+ * collision disk, as wide as the disk and half as tall (`shot_shadow_w_share`, `shot_shadow_h_share`) ...
+ * Colour the plan's contact-shadow colour ... strength `shot_shadow_alpha`"): its width and height as shares
+ * of the disk's, its colour as a number and its strength. The soft edge (`shot_shadow_feather_L`) is the
+ * painted shot's: a stand-in's shadow has a hard edge.
+ */
+export function shotShadow(): { wShare: number; hShare: number; colour: number; alpha: number } {
+  const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('contact_shadow_rgb'));
+  if (!m) throw new Error(`The scene reads no colour from contact_shadow_rgb: "${settingWord('contact_shadow_rgb')}"`);
+  return { wShare: settingNumber('shot_shadow_w_share'), hShare: settingNumber('shot_shadow_h_share'), colour: parseInt(m[1]!, 16), alpha: settingNumber('shot_shadow_alpha') };
 }
 
 /** The looks of gold on the ground. */
