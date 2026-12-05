@@ -1,6 +1,98 @@
 # J, the bosses (boss_builder): reports, newest on top
 
-## J 53, NOT HANDED IN YET (the whole run waits on the named main): the two counts of the lead's order of 8:31 PM MT (O747, O702), one sender of mine (B429, a PICK) through one call of beats.ts, the sound's owed list lowered by its tool on the lead's leave (Dec 4, 2026, 9:12 PM MT)
+## J 54, HANDED IN FOR T45 (Dec 4, 2026, 10:41 PM MT): the whole run alone, the rider who only rides away INSIDE THE GIANT'S RING on the real loop (O1318), one line on the Giant Gloam Hound (O1301)
+
+agent/boss-39. THE CODE AND ITS WHOLE RUN: 0426f4eab8705f747f58e2883209542762965a62. Above it: c55cb50f, the
+merge of main aad6367d (MEASURED, `git diff --stat 0426f4ea c55cb50f -- src tests tools package.json
+package-lock.json vite.config.ts tsconfig.json config`: nothing; it brings kit/CLOCK.json, kit/PROGRESS.md,
+kit/REQUESTS.md and five files of work/lead/, words alone); then one new test file,
+tests/sim/boss/giant-heavy-level.test.ts (a READING, below); then this report. src/data/MANIFEST.json not
+moved (MEASURED: `git diff --quiet e72159e3 HEAD -- src/data/MANIFEST.json`, exit 0).
+
+WHAT J 54 HOLDS is the section that follows J 53's below ("J 54, THE CODE AS WRITTEN AT 9:12 PM MT"): the counts
+of O747 and O702, B429 sent through `sayChain` of beats.ts, tests/sound/owed.json lowered by the sound's tool
+(MEASURED again against main e72159e3: `git diff --numstat e72159e3 HEAD -- tests/sound/owed.json`: 0 added,
+9 removed). Since then: the merge of main e72159e3 (02111a90), the merge of J 53 523ba0f5 (0426f4ea; it
+brings B ALONG 1's two files of src/sim/field/, the field's, and my test's it.fails turned plain).
+
+THE WHOLE RUN, ALONE, niced, of 0426f4ea (started 9:58:39 PM MST, ended 10:37:39 PM MST by the run's own two
+`date` lines; /tmp/g76.log; nothing else ran in the tree beside it):
+- MEASURED `npm test`: exit 0. Test Files 1129 passed (1129). Tests 17704 passed, 6 expected fail, 78
+  skipped, 15 todo (17803). 0 failed. Duration 2311.47 s.
+- MEASURED `npx tsc --noEmit`: exit 0. MEASURED `npm run build`: exit 0.
+- MEASURED `node tools/picks.mjs --check`: exit 1, "work/PICKS.md is not what a fresh writing gives (1953
+  picks in 406 files)": the one new PICK of mine (B429's tick, src/sim/boss/index.ts l.2790); work/PICKS.md
+  is not mine to write.
+- MEASURED free disk (`df -h /`, before and after the run): 7.8G of 25G.
+A whole run of 02111a90 was started at 9:30 PM and STOPPED UNFINISHED by me at 9:49 PM on the lead's order
+of 9:45 PM (/tmp/g74.log): it measures nothing.
+ABOVE THE WHOLE RUN (the new test file and the words of main), MEASURED on the tree with both: `npx tsc
+--noEmit` exit 0; `npx vitest run tests/sim/boss/giant-heavy-level.test.ts`: 1 file, 1 passed, 0 failed,
+5.68 s (/tmp/g78.log). No whole run of the head itself: STATED, not hidden.
+
+O1318, THE RIDER WHO ONLY RIDES AWAY, INSIDE THE GIANT'S RING AS A LEVEL LAYS IT (the lead, 10:00 PM MT).
+tests/sim/boss/giant-heavy-level.test.ts, new, a READING: no count is typed, the lines are printed; held is
+only that each fight is reached, that the giant plays its loop and that no loop's last place is counted
+twice. THE REAL LOOP with every real module (createSim, buildModules), seed 1, each level of the data that
+holds a giant made of the Heavy, from one tick before the fight's mark: the level's own field, the ring
+where the frame lays it, the knight ridden by the rider module at his own speed and held by the ring's wall.
+The steer is giant-heavy.test.ts's `kites`, mark for mark; the count is read off bossOwn tick by tick.
+LAND 1 HAS NO GIANT HEAVY (the data: LA1.4's giant is made of the Charger): the four levels that have one
+are read instead. MEASURED (300 s each, the span of addendum 011's rule 6 and addendum 005's rule 7; none ended sooner: see below):
+
+| level, body | loops | Shoves | Slams | places passed | hits on the knight | far slot open, ticks | nearest in the slot, L | median in the slot, L |
+|---|---|---|---|---|---|---|---|---|
+| LA2.4 Giant Barkskin Treant | 28 | 15 | 15 | 14 | 1 | 2352 | 4.114 | 4.542 |
+| LA3.4 Giant Mire Troll | 29 | 16 | 15 | 14 | 1 | 2352 | 4.120 | 4.563 |
+| LA4.4 Giant Sandstone Golem | 29 | 15 | 14 | 15 | 0 | 2520 | 4.165 | 4.594 |
+| LA7.4 Giant Blackthorn Knight | 29 | 15 | 15 | 15 | 0 | 2520 | 4.175 | 4.656 |
+
+In all four: the ring 6.000 L, the Slam's When within 4 L (both read from the run, not typed); 0 Shoves in
+the Slam's place, 0 rests there; 0 ticks of the far slot with the When held and nothing started.
+BESIDE IT, the fixture's reading (giant-heavy.test.ts, "READING G4 kiter 300 s", MEASURED earlier today and
+in the whole run): 28 loops, 15 Shoves, 14 Slams, 15 places passed, 0 hits.
+WHAT IT SAYS: THE RING DOES NOT HOLD HIM NEAR ENOUGH. A rider who circles the ring's wall keeps the giant,
+at its Slow gait, just outside the Slam's When for the whole of the far slot (4.11 to 4.18 L at the nearest
+against 4 L), and every second loop passes the Slam's place, in the level as in the fixture. The far slot
+matters in the game as played against this rider; the lever is the lead's and Brandon's, nothing is built.
+WHAT IT DOES NOT SAY: (1) "the fight's own length": no level's fight ended inside 300 s, because the knight
+here is the first ride's with no level taken, kept alive by the test; his weapons took 0.5 to 2.4 hundredths
+of the giant's health in 300 s (health left 0.988, 0.976, 0.994, 0.995 of the whole). A played knight of
+that minute is stronger and his fight shorter: how long is UNKNOWN, not measured. (2) One seed (1), one
+steer; a rider who also turns in to strike is not this reading.
+
+O1301, THE GIANT GLOAM HOUND AND THE START OF THE LAND'S RULE, ONE LINE, READ NOT BUILT (STATED; `git grep`,
+nothing run): NO. The body, its Giant Cut-in and its Pounce Chain are played by the frame
+(src/sim/boss/index.ts: a giant of the Pack Flanker takes 'cutin' and 'pounce'), and no line of
+src/sim/boss/ calls the contract's seam for it (R89: landRuleAim, landRuleStart, landRuleCarry,
+landRuleEnded of EnemiesModule, src/sim/contract/modules.ts); nor does any module under src/sim answer the
+seam: outside the contract's folder the four words stand only in tests/sim/contract/land-rule-seam.test.ts.
+(`Host.ruleStart` is the enemies' own frame's word and cannot be asked by a boss's body; the seam is its
+way.) To build it is two halves: the enemies' answer and the frame's four calls; no round is named.
+
+PICKS: 1 (src/sim/boss/index.ts l.2790, B429's tick: said where a lunge or a charge begins its strike).
+NOT DONE: O1300 (the cut at one made angle; waits for the Quake as a holed shape; no round named). The
+flag's whole lattice (only on the lead's word). The 4 giants' bossBeat lines (B247, B613, B347, B611: they
+wait, the lead 8:58 PM). The 46 lines of a role, the Ember Wyrm's call of `sayChain` among them, are J2's. O1301's
+build (above). No whole run of the head above 0426f4ea.
+
+## J 53, TAKEN FOR T44 (handed in Dec 4, 2026, 9:57 PM MT; the lead took it at 10:00 PM MT)
+
+agent/boss-40 = 523ba0f5e6886d417090509205e52f959f4b7f91: the merge (49d5e0d6) of J 52 89a247f6 with the
+field's B ALONG 1 8b81c94a, and one commit: the `it.fails` of tests/sim/boss/escape-gems-ride.test.ts turned
+plain, nothing else. NO whole run of my own (the lead's order of 9:45 PM).
+- MEASURED `ESCAPE_RIDE=all npx vitest run tests/sim/boss/escape-gems-ride.test.ts`: 6 passed, 160.34 s; 180
+  escapes, 0 gems early (/tmp/j53_escape.log).
+- MEASURED `npx vitest run tests/sim/boss`: 210 files, 3,829 passed, 0 failed, 0 expected fail, 10 skipped,
+  10 todo; `npx tsc --noEmit` exit 0 (/tmp/g75.log).
+- O679, the tests that hold the condition: tests/sim/boss/breaker-la8.test.ts (the ring of light; a body, a
+  helper; the pillar; the Titan; the knight neither stops nor breaks it).
+- O435, the two measures of rule 6 of addendum 011: with the mend alone (Dec 3, f86b0e45) 29 loops, 30
+  Shoves, 29 Slams, 0 places passed; since the giants' gait (J 43, O1071) MEASURED Dec 4 by
+  giant-heavy.test.ts: 28 loops, 15 Shoves, 14 Slams, 15 passed, 0 hits; the far slot 168 ticks, 2.8 s.
+  RULED by the lead at 10:00 PM MT: the row stays closed, nothing is built on it.
+
+## J 54, THE CODE AS WRITTEN AT 9:12 PM MT (then headed "J 53, NOT HANDED IN YET"; the lead named it J 54 at 10:00 PM MT): the two counts of the lead's order of 8:31 PM MT (O747, O702), one sender of mine (B429, a PICK) through one call of beats.ts, the sound's owed list lowered by its tool on the lead's leave
 
 agent/boss-39. THE HEAD OF THE CODE IS 71188d90f0669486f7e2b17cd1603b840380db39; this report alone lies above
 it. Built on the cut af162fd8 (through ed2e5990, J 52). NO WHOLE RUN YET: the lead's order is "one sha over
