@@ -1,0 +1,2598 @@
+{
+  "note": "Written by `node pipeline/art/ui_kit.trim.mjs`; never by hand. The plan of the trim: every picture of the base that no window draws as large as it is cut (`rows`, by the file it ships as), with the file it is made of (`of`), its size (`from`), the largest scale it is drawn at and where (`scale`, `widest`), its cut lines and where each comes to lie (`x`, `y`: px of the file, px of the made file), the made size, and the numbers of each row that draws it in the made file's px. `recut`: the pieces made again from their takes, each with the height of its widest draw. Read by assets-src/ui-kit/trim/make.py and assets-src/ui-kit/pieces/make.py.",
+  "windows": [
+    "1920 x 1080",
+    "2048 x 1536",
+    "1179 x 2556",
+    "2556 x 1179",
+    "1290 x 2796",
+    "2752 x 2064",
+    "3840 x 2160"
+  ],
+  "recut": {
+    "icon.close": {
+      "high": 86,
+      "scale": 1.1466666666666667,
+      "widest": {
+        "window": "2752 x 2064",
+        "layout": "banish_confirm/banish_carried_ipad",
+        "how": "composed"
+      }
+    },
+    "icon.guide_arrow": {
+      "high": 39,
+      "scale": 0.52,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "boss_warning/warning_boss_computer",
+        "how": "composed"
+      }
+    },
+    "icon.quit": {
+      "high": 92,
+      "scale": 1.2183333333333333,
+      "widest": {
+        "window": "2752 x 2064",
+        "layout": "controller_lost/ctrl_lost_over_overlay_ipad",
+        "how": "composed"
+      }
+    },
+    "icon.restart": {
+      "high": 92,
+      "scale": 1.2183333333333333,
+      "widest": {
+        "window": "2752 x 2064",
+        "layout": "controller_lost/ctrl_lost_over_overlay_ipad",
+        "how": "composed"
+      }
+    },
+    "icon.resume": {
+      "high": 108,
+      "scale": 1.4333333333333333,
+      "widest": {
+        "window": "2752 x 2064",
+        "layout": "controller_lost/ctrl_lost_over_overlay_ipad",
+        "how": "composed"
+      }
+    }
+  },
+  "rows": {
+    "kit/bar.boss.notch.webp": {
+      "of": "assets-src/ui-kit/original/bar.boss.notch.notch.webp",
+      "of_sha256": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",
+      "from": [
+        192,
+        1054
+      ],
+      "scale": 0.09867172675521822,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "boss_bar/bar_level_clear_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          192,
+          19
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          1054,
+          104
+        ]
+      ],
+      "size": [
+        19,
+        104
+      ],
+      "rows": {
+        "bar.boss.notch": {}
+      }
+    },
+    "kit/bar.boss.track.png": {
+      "of": "assets-src/ui-kit/narrow/bar.boss.track.track.png",
+      "of_sha256": "2fadeb86570a9e98b9993e32ebeb455796af83e9c80eba0c3c6de51293222072",
+      "from": [
+        2048,
+        94
+      ],
+      "scale": 0.8085106382978723,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "boss_bar/bar_giant_computer",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          79,
+          64
+        ],
+        [
+          1969,
+          1593
+        ],
+        [
+          2048,
+          1657
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          94,
+          76
+        ]
+      ],
+      "size": [
+        1657,
+        76
+      ],
+      "rows": {
+        "bar.boss.track": {
+          "caps": [
+            64,
+            64
+          ],
+          "well": [
+            33,
+            13,
+            34,
+            14
+          ],
+          "well_record": [
+            33,
+            12,
+            34,
+            14
+          ],
+          "clear_from": [
+            38,
+            38
+          ],
+          "run": 1529
+        }
+      }
+    },
+    "kit/bar.boss.track.well.png": {
+      "of": "assets-src/ui-kit/narrow/bar.boss.track.well.png",
+      "of_sha256": "9dfeac8c130f22cc2a18928f243bcdd99c176d809809f5c34a3b7c0d22359719",
+      "from": [
+        2048,
+        94
+      ],
+      "scale": 0.8085106382978723,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "boss_bar/bar_giant_computer",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          79,
+          64
+        ],
+        [
+          1969,
+          1593
+        ],
+        [
+          2048,
+          1657
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          94,
+          76
+        ]
+      ],
+      "size": [
+        1657,
+        76
+      ],
+      "follows": "kit/bar.boss.track.png",
+      "track": "bar.boss.track",
+      "mask": true
+    },
+    "kit/bar.boss.twin.png": {
+      "of": "assets-src/ui-kit/original/redraw/bar.boss.twin.pin.png",
+      "of_sha256": "beab44c4619b9c280be50f23ecbc4fdae37950224a04d93e77c57f7f5f44a0e4",
+      "from": [
+        22,
+        108
+      ],
+      "scale": 0.9074074074074074,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "boss_bar/bar_twin_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          22,
+          20
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          108,
+          98
+        ]
+      ],
+      "size": [
+        20,
+        98
+      ],
+      "rows": {
+        "bar.boss.twin": {}
+      }
+    },
+    "kit/bar.health.track.png": {
+      "of": "assets-src/ui-kit/original/redraw/bar.health.track.track.png",
+      "of_sha256": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
+      "from": [
+        943,
+        130
+      ],
+      "scale": 0.8,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "banish_confirm/banish_carried_computer",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          83,
+          67
+        ],
+        [
+          860,
+          689
+        ],
+        [
+          943,
+          756
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          130,
+          104
+        ]
+      ],
+      "size": [
+        756,
+        104
+      ],
+      "rows": {
+        "bar.health.track": {
+          "caps": [
+            67,
+            67
+          ],
+          "well": [
+            21,
+            14,
+            22,
+            15
+          ],
+          "clear_from": [
+            29,
+            45
+          ],
+          "run": 622
+        }
+      }
+    },
+    "kit/bar.health.track.well.png": {
+      "of": "assets-src/ui-kit/wells/bar.health.track.well.png",
+      "of_sha256": "7ffaf1b8a703ae8ba8ba62cb64b120eda290039cab69febf2888da676238b5a6",
+      "from": [
+        943,
+        130
+      ],
+      "scale": 0.8,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "banish_confirm/banish_carried_computer",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          83,
+          67
+        ],
+        [
+          860,
+          689
+        ],
+        [
+          943,
+          756
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          130,
+          104
+        ]
+      ],
+      "size": [
+        756,
+        104
+      ],
+      "follows": "kit/bar.health.track.png",
+      "track": "bar.health.track",
+      "mask": true
+    },
+    "kit/button.disabled.run970.webp": {
+      "of": "assets-src/ui-kit/narrow/button.disabled.run970_t2.webp",
+      "of_sha256": "27f36dfd3fa27bf1849641a31bdbfe3f84d73949e445dd8b97af8ce5c336a0e5",
+      "from": [
+        2048,
+        214
+      ],
+      "scale": 0.8411214953271028,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "save_notices/other_tab_computer",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          178,
+          150
+        ],
+        [
+          1870,
+          1574
+        ],
+        [
+          2048,
+          1724
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          214,
+          180
+        ]
+      ],
+      "size": [
+        1724,
+        180
+      ],
+      "rows": {
+        "button.disabled.run970": {
+          "caps": [
+            150,
+            150
+          ],
+          "clear_from": [
+            24,
+            24
+          ],
+          "run": 1424
+        }
+      }
+    },
+    "kit/button.iconbox.png": {
+      "of": "assets-src/ui-kit/original/redraw/button.iconbox.box.png",
+      "of_sha256": "4902cb4c7f3ae1fa899d07768bbedaa90a32e310181290f8928273a9dfd808f6",
+      "from": [
+        192,
+        192
+      ],
+      "scale": 0.9117896522476675,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "abandon_confirm/abandon_and_ride_upright_phone",
+        "how": "composed"
+      },
+      "by": "the top slice of a frame",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          36,
+          33
+        ],
+        [
+          156,
+          143
+        ],
+        [
+          192,
+          176
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          36,
+          33
+        ],
+        [
+          156,
+          143
+        ],
+        [
+          192,
+          176
+        ]
+      ],
+      "size": [
+        176,
+        176
+      ],
+      "rows": {
+        "button.iconbox": {
+          "slice": {
+            "left": 33,
+            "top": 33,
+            "right": 33,
+            "bottom": 33
+          },
+          "run": [
+            110,
+            110
+          ]
+        }
+      }
+    },
+    "kit/button.small.gold.png": {
+      "of": "assets-src/ui-kit/original/redraw/button.small.gold.normal.png",
+      "of_sha256": "ba0c3849094d76dc6973c161c7766429f338e52f95edfdbd247cfce6d5f55fd3",
+      "from": [
+        1278,
+        192
+      ],
+      "scale": 0.8958333333333334,
+      "widest": {
+        "window": "2752 x 2064",
+        "layout": "banish_confirm/banish_carried_ipad",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          110,
+          99
+        ],
+        [
+          1168,
+          1047
+        ],
+        [
+          1278,
+          1146
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          192,
+          172
+        ]
+      ],
+      "size": [
+        1146,
+        172
+      ],
+      "rows": {
+        "button.small.gold": {
+          "caps": [
+            99,
+            99
+          ],
+          "clear_from": [
+            13,
+            12
+          ],
+          "run": 948
+        }
+      }
+    },
+    "kit/cap.bumper.webp": {
+      "of": "assets-src/ui-kit/original/cap.bumper.cap.webp",
+      "of_sha256": "5968f801a6dea6cf2780caa1af1e49aad4610b6c6ed735310f135e3b5a66976b",
+      "from": [
+        436,
+        206
+      ],
+      "scale": 0.3761467889908257,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "controller_lost/ctrl_lost_over_overlay_computer_t150",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          436,
+          164
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          206,
+          78
+        ]
+      ],
+      "size": [
+        164,
+        78
+      ],
+      "rows": {
+        "cap.bumper": {}
+      }
+    },
+    "kit/cap.round.webp": {
+      "of": "assets-src/ui-kit/original/cap.round.cap.webp",
+      "of_sha256": "0f5f5b9a14d9021436a3c4c7a8903830ac44eac00e91791707b17a1a5a3ade1f",
+      "from": [
+        297,
+        304
+      ],
+      "scale": 0.3355263157894737,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "controller_lost/ctrl_lost_over_overlay_computer_t150",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          297,
+          100
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          304,
+          102
+        ]
+      ],
+      "size": [
+        100,
+        102
+      ],
+      "rows": {
+        "cap.round": {}
+      }
+    },
+    "kit/card.frame.dark.png": {
+      "of": "assets-src/ui-kit/original/redraw/card.frame.dark.frame.png",
+      "of_sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
+      "from": [
+        1160,
+        447
+      ],
+      "scale": 0.5514503816793892,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "buy_confirm/focus_trap_upright_phone",
+        "how": "composed"
+      },
+      "by": "the top slice of a frame",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          17
+        ],
+        [
+          1129,
+          640
+        ],
+        [
+          1160,
+          658
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          17
+        ],
+        [
+          417,
+          237
+        ],
+        [
+          447,
+          254
+        ]
+      ],
+      "size": [
+        658,
+        254
+      ],
+      "rows": {
+        "card.frame.dark": {
+          "slice": {
+            "left": 17,
+            "top": 17,
+            "right": 18,
+            "bottom": 17
+          },
+          "band_px": [
+            9,
+            8,
+            9,
+            7
+          ],
+          "run": [
+            623,
+            220
+          ]
+        }
+      }
+    },
+    "kit/card.frame.evolved.webp": {
+      "of": "assets-src/ui-kit/original/redraw/card.frame.evolved.frame_t5.webp",
+      "of_sha256": "12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06",
+      "from": [
+        2046,
+        602
+      ],
+      "scale": 0.6336437099795877,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "evolution/evolution_m3_upright_phone",
+        "how": "composed"
+      },
+      "by": "the top slice of a frame",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          273,
+          173
+        ],
+        [
+          1773,
+          1124
+        ],
+        [
+          2046,
+          1297
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          273,
+          173
+        ],
+        [
+          329,
+          209
+        ],
+        [
+          602,
+          382
+        ]
+      ],
+      "size": [
+        1297,
+        382
+      ],
+      "rows": {
+        "card.frame.evolved": {
+          "slice": {
+            "left": 173,
+            "top": 173,
+            "right": 173,
+            "bottom": 173
+          },
+          "band_px": [
+            47,
+            51,
+            47,
+            51
+          ],
+          "run": [
+            951,
+            36
+          ]
+        }
+      }
+    },
+    "kit/card.frame.gold.png": {
+      "of": "assets-src/ui-kit/original/redraw/card.frame.gold.frame.png",
+      "of_sha256": "f16b41cfe2e845dd564148a0aa14234409b1fbf64ff48b5aae2b39c8f27949bd",
+      "from": [
+        1191,
+        531
+      ],
+      "scale": 0.7774206508638006,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "evolve_fuse_choice/choice_one_evolution_upright_phone",
+        "how": "composed"
+      },
+      "by": "the top slice of a frame",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          39,
+          31
+        ],
+        [
+          1152,
+          910
+        ],
+        [
+          1191,
+          941
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          38,
+          30
+        ],
+        [
+          494,
+          390
+        ],
+        [
+          531,
+          420
+        ]
+      ],
+      "size": [
+        941,
+        420
+      ],
+      "rows": {
+        "card.frame.gold": {
+          "slice": {
+            "left": 31,
+            "top": 30,
+            "right": 31,
+            "bottom": 30
+          },
+          "band_px": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "run": [
+            879,
+            361
+          ]
+        }
+      }
+    },
+    "kit/chest.front.closed.png": {
+      "of": "assets-src/ui-kit/pieces/chest.front.closed.png",
+      "of_sha256": "6a16eb326dd440972d8cdc574bb9730f7ce1711c7051707403eefeb063ab8153",
+      "from": [
+        1098,
+        685
+      ],
+      "scale": 0.7832422586520947,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "chest/chest_lands_computer",
+        "how": "stand-in"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          1098,
+          860
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          685,
+          537
+        ]
+      ],
+      "size": [
+        860,
+        537
+      ],
+      "rows": {
+        "chest.front.closed": {}
+      }
+    },
+    "kit/chest.front.open.png": {
+      "of": "assets-src/ui-kit/pieces/chest.front.open.png",
+      "of_sha256": "c3ec68cc6718c31ce5652df15ae3ef0bd5fb4e8ac2beaf9751834651fa90fe09",
+      "from": [
+        1098,
+        906
+      ],
+      "scale": 0.5938189845474614,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "chest/chest_summary_one_computer",
+        "how": "stand-in"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          1098,
+          653
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          906,
+          539
+        ]
+      ],
+      "size": [
+        653,
+        539
+      ],
+      "rows": {
+        "chest.front.open": {}
+      }
+    },
+    "kit/divider.arm.png": {
+      "of": "assets-src/ui-kit/pieces/divider.arm.png",
+      "of_sha256": "8d7a41657d7a3c9efc1c706b0a08cad3447654ac2e6f7486d25cb5e9cd17306f",
+      "from": [
+        961,
+        155
+      ],
+      "scale": 0.38118689977837966,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "chest/chest_overflow_upright_phone",
+        "how": "stand-in"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          944,
+          367
+        ],
+        [
+          961,
+          374
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          155,
+          60
+        ]
+      ],
+      "size": [
+        374,
+        60
+      ],
+      "rows": {
+        "divider.arm": {
+          "caps": [
+            3,
+            7
+          ]
+        }
+      }
+    },
+    "kit/divider.star.png": {
+      "of": "assets-src/ui-kit/pieces/divider.star.png",
+      "of_sha256": "a3cbeb07739fe6cb731aa671f3ea418f21b33f9fd77d2631c74316ed028c6c30",
+      "from": [
+        143,
+        155
+      ],
+      "scale": 0.38118689977837966,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "chest/chest_overflow_upright_phone",
+        "how": "stand-in"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          143,
+          56
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          155,
+          60
+        ]
+      ],
+      "size": [
+        56,
+        60
+      ],
+      "rows": {
+        "divider.star": {}
+      }
+    },
+    "kit/divider.webp": {
+      "of": "assets-src/ui-kit/original/divider.divider.webp",
+      "of_sha256": "9c21d89212fdee35ae88d3c92a051e202618f6e0c5522dbd42780eb8d28eeb79",
+      "from": [
+        1393,
+        211
+      ],
+      "scale": 0.2800188126334069,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "buy_confirm/single_purchase_upright_phone",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          1393,
+          391
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          211,
+          60
+        ]
+      ],
+      "size": [
+        391,
+        60
+      ],
+      "rows": {
+        "divider": {}
+      }
+    },
+    "kit/frame.ready.webp": {
+      "of": "assets-src/ui-kit/original/frame.ready.frame.webp",
+      "of_sha256": "6d82c544d684dfb72e51acc8adc5164027d90320751de618b70f06d775276a86",
+      "from": [
+        352,
+        346
+      ],
+      "scale": 0.47727272727272735,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "boss_bar/bar_level_clear_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          352,
+          168
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          346,
+          166
+        ]
+      ],
+      "size": [
+        168,
+        166
+      ],
+      "rows": {
+        "frame.ready": {}
+      }
+    },
+    "kit/icon.back.png": {
+      "of": "assets-src/ui-kit/original/redraw/icon.back.png",
+      "of_sha256": "8da679dc798d951eb8ed644e8fb574a4fd302a03cb4031f1f037b6586e1a6974",
+      "from": [
+        107,
+        72
+      ],
+      "scale": 0.7362488406934435,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "abandon_confirm/abandon_and_ride_upright_phone",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          107,
+          79
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          72,
+          54
+        ]
+      ],
+      "size": [
+        79,
+        54
+      ],
+      "rows": {
+        "icon.back": {}
+      }
+    },
+    "kit/icon.controller_lost.png": {
+      "of": "assets-src/ui-kit/original/redraw/icon.controller_lost.png",
+      "of_sha256": "8743182fc33acc3ff620821cbe6b9b293e65f59ab67110e194fa232ad5b2a40f",
+      "from": [
+        253,
+        165
+      ],
+      "scale": 0.5189632803306882,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "controller_lost/ctrl_lost_live_upright_phone",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          253,
+          132
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          165,
+          87
+        ]
+      ],
+      "size": [
+        132,
+        87
+      ],
+      "rows": {
+        "icon.controller_lost": {}
+      }
+    },
+    "kit/icon.gear.png": {
+      "of": "assets-src/ui-kit/original/redraw/icon.gear.png",
+      "of_sha256": "773b394dc59034e0a2d040a33d54517b89e46fbc419b1e0840787d0725cf307a",
+      "from": [
+        106,
+        108
+      ],
+      "scale": 0.8460648148148148,
+      "widest": {
+        "window": "2752 x 2064",
+        "layout": "controller_lost/ctrl_lost_over_overlay_ipad",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          106,
+          91
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          108,
+          92
+        ]
+      ],
+      "size": [
+        91,
+        92
+      ],
+      "rows": {
+        "icon.gear": {}
+      }
+    },
+    "kit/icon.lesson.mouse.png": {
+      "of": "assets-src/ui-kit/original/redraw/icon.lesson.mouse.unlit.png",
+      "of_sha256": "ef7e402a66f07d347063fc9bd73bafaa890fd556eca751e78a524f81c88e2a55",
+      "from": [
+        78,
+        114
+      ],
+      "scale": 0.8947368421052632,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "teach_captions/teach_ride_mouse_point_computer_t150",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          78,
+          70
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          114,
+          102
+        ]
+      ],
+      "size": [
+        70,
+        102
+      ],
+      "rows": {
+        "icon.lesson.mouse": {}
+      }
+    },
+    "kit/icon.lesson.mouse_hold.png": {
+      "of": "assets-src/ui-kit/original/redraw/icon.lesson.mouse.lit.png",
+      "of_sha256": "f8005884fd9a6f9f0f6bc5874713602f7ab8b6078f1a1fd310f94a7a89091482",
+      "from": [
+        78,
+        114
+      ],
+      "scale": 0.8947368421052632,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "teach_captions/teach_ride_mouse_hold_computer_t150",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          78,
+          70
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          114,
+          102
+        ]
+      ],
+      "size": [
+        70,
+        102
+      ],
+      "rows": {
+        "icon.lesson.mouse_hold": {}
+      }
+    },
+    "kit/icon.step_left.png": {
+      "of": "assets-src/ui-kit/original/redraw/icon.stepper.png",
+      "of_sha256": "dc9746cae2da9108f39dc41cbdbc46bdbf2f915f32af9d1450b14e3dbbf2c2a7",
+      "from": [
+        55,
+        72
+      ],
+      "scale": 0.9117896522476675,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "save_notices/controller_lost_menu_upright_phone",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          55,
+          51
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          72,
+          66
+        ]
+      ],
+      "size": [
+        51,
+        66
+      ],
+      "rows": {
+        "icon.step_left": {}
+      }
+    },
+    "kit/icon.step_right.png": {
+      "of": "assets-src/ui-kit/pieces/icon.step_right.png",
+      "of_sha256": "d94c2df4dd40be73dad0261cecbc5fdb858a1695e25b38617985d445701d3774",
+      "from": [
+        55,
+        72
+      ],
+      "scale": 0.9117896522476675,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "save_notices/controller_lost_menu_upright_phone",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          55,
+          51
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          72,
+          66
+        ]
+      ],
+      "size": [
+        51,
+        66
+      ],
+      "rows": {
+        "icon.step_right": {}
+      }
+    },
+    "kit/key.square.webp": {
+      "of": "assets-src/ui-kit/original/key.square.cap.webp",
+      "of_sha256": "8f02b006a1b98cc822093e62f2a92f97f9e4c3ca49387c8fb09b9eb86fbeb1c6",
+      "from": [
+        304,
+        298
+      ],
+      "scale": 0.3355263157894737,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "abandon_confirm/abandon_and_ride_computer_t150",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          304,
+          102
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          298,
+          100
+        ]
+      ],
+      "size": [
+        102,
+        100
+      ],
+      "rows": {
+        "key.square": {}
+      }
+    },
+    "kit/key.wide.webp": {
+      "of": "assets-src/ui-kit/original/key.wide.cap.webp",
+      "of_sha256": "1c8633e2071ea71b0e77283c257e726381bb4d2a970e76261e82a47db77995cf",
+      "from": [
+        924,
+        211
+      ],
+      "scale": 0.4834123222748815,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "abandon_confirm/abandon_and_ride_computer_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          66,
+          32
+        ],
+        [
+          858,
+          415
+        ],
+        [
+          924,
+          447
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          211,
+          102
+        ]
+      ],
+      "size": [
+        447,
+        102
+      ],
+      "rows": {
+        "key.wide": {
+          "caps": [
+            32,
+            32
+          ],
+          "clear_from": [
+            10,
+            10
+          ],
+          "run": 383
+        }
+      }
+    },
+    "kit/knob.round.png": {
+      "of": "assets-src/ui-kit/original/redraw/knob.round.knob.png",
+      "of_sha256": "262794c424271aa4a0d549268e95a9bb69149095db8ad79af4aa478a473c6659",
+      "from": [
+        111,
+        111
+      ],
+      "scale": 0.8280035760951789,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "save_notices/cannot_save_banner_upright_phone",
+        "how": "role"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          111,
+          92
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          111,
+          92
+        ]
+      ],
+      "size": [
+        92,
+        92
+      ],
+      "rows": {
+        "knob.round": {}
+      }
+    },
+    "kit/node.badge.webp": {
+      "of": "assets-src/ui-kit/original/node.badge.badge.webp",
+      "of_sha256": "8e50a8774c3e5c3a1c5b92cbb52035a47376eae18b46adff8af70c5178c4e534",
+      "from": [
+        251,
+        255
+      ],
+      "scale": 0.4,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "banish_confirm/banish_carried_computer_t150",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          251,
+          101
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          255,
+          102
+        ]
+      ],
+      "size": [
+        101,
+        102
+      ],
+      "rows": {
+        "node.badge": {}
+      }
+    },
+    "kit/panel.crest.png": {
+      "of": "assets-src/ui-kit/original/redraw/panel.crest.crest.png",
+      "of_sha256": "8f532167ea96668020b720b875d5fa0576f7b8e395af03f5327d2bdfc4e07e0e",
+      "from": [
+        407,
+        113
+      ],
+      "scale": 0.8584070796460178,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "abandon_confirm/abandon_and_ride_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          407,
+          350
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          113,
+          98
+        ]
+      ],
+      "size": [
+        350,
+        98
+      ],
+      "rows": {
+        "panel.crest": {}
+      }
+    },
+    "kit/panel.frame.webp": {
+      "of": "assets-src/ui-kit/original/panel.frame.frame.webp",
+      "of_sha256": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
+      "from": [
+        1439,
+        917
+      ],
+      "scale": 0.9519083969465647,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "abandon_confirm/abandon_and_ride_upright_phone",
+        "how": "composed"
+      },
+      "by": "the top slice of a frame",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          124,
+          120
+        ],
+        [
+          1315,
+          1264
+        ],
+        [
+          1439,
+          1384
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          96
+        ],
+        [
+          821,
+          789
+        ],
+        [
+          917,
+          882
+        ]
+      ],
+      "size": [
+        1384,
+        882
+      ],
+      "rows": {
+        "panel.frame": {
+          "slice": {
+            "left": 120,
+            "top": 96,
+            "right": 120,
+            "bottom": 93
+          },
+          "band_px": [
+            46,
+            46,
+            47,
+            46
+          ],
+          "run": [
+            1144,
+            693
+          ]
+        }
+      }
+    },
+    "kit/pips.diamond.empty.png": {
+      "of": "assets-src/ui-kit/original/redraw/pips.diamond.empty.png",
+      "of_sha256": "789b46a550160ded95fa0438853987d33d83a545386b5c2748ae4ca1b4e556a0",
+      "from": [
+        60,
+        63
+      ],
+      "scale": 0.9523809523809523,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "banish_confirm/banish_carried_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          58
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          63,
+          60
+        ]
+      ],
+      "size": [
+        58,
+        60
+      ],
+      "rows": {
+        "pips.diamond.empty": {}
+      }
+    },
+    "kit/pips.diamond.filled.png": {
+      "of": "assets-src/ui-kit/original/redraw/pips.diamond.filled.png",
+      "of_sha256": "49d38173f33a2a25ab54a4ba272c9dc30d3f9d4fb8899a725487ff7440152037",
+      "from": [
+        60,
+        63
+      ],
+      "scale": 0.9523809523809523,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "banish_confirm/banish_carried_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          58
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          63,
+          60
+        ]
+      ],
+      "size": [
+        58,
+        60
+      ],
+      "rows": {
+        "pips": {},
+        "pips.diamond.filled": {}
+      }
+    },
+    "kit/pips.star.filled.png": {
+      "of": "assets-src/ui-kit/original/pips.star_filled.png",
+      "of_sha256": "229ca9db55756bebbe6888c19e03ecd61c9071064fe8ba10fade31b20986f068",
+      "from": [
+        256,
+        241
+      ],
+      "scale": 0.2109375,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "boss_bar/bar_level_clear_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          256,
+          54
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          241,
+          51
+        ]
+      ],
+      "size": [
+        54,
+        51
+      ],
+      "rows": {
+        "pips.star.filled": {}
+      }
+    },
+    "kit/plate.boss_name.png": {
+      "of": "assets-src/ui-kit/original/redraw/plate.boss_name.png",
+      "of_sha256": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8",
+      "from": [
+        1809,
+        159
+      ],
+      "scale": 0.9186710835853856,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "boss_bar/bar_dread_upright_phone",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          75,
+          70
+        ],
+        [
+          1734,
+          1604
+        ],
+        [
+          1809,
+          1674
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          159,
+          147
+        ]
+      ],
+      "size": [
+        1674,
+        147
+      ],
+      "rows": {
+        "plate.boss_name": {
+          "caps": [
+            70,
+            70
+          ],
+          "clear_from": [
+            69,
+            69
+          ],
+          "run": 1534
+        }
+      }
+    },
+    "kit/plate.row.webp": {
+      "of": "assets-src/ui-kit/original/redraw/plate.row.normal_t3.webp",
+      "of_sha256": "bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef",
+      "from": [
+        2040,
+        478
+      ],
+      "scale": 0.35749376464363986,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "buy_confirm/single_purchase_upright_phone",
+        "how": "composed"
+      },
+      "by": "the top slice of a frame",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          111,
+          41
+        ],
+        [
+          1929,
+          707
+        ],
+        [
+          2040,
+          748
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          101,
+          37
+        ],
+        [
+          377,
+          139
+        ],
+        [
+          478,
+          176
+        ]
+      ],
+      "size": [
+        748,
+        176
+      ],
+      "rows": {
+        "plate.row": {
+          "slice": {
+            "left": 41,
+            "top": 37,
+            "right": 41,
+            "bottom": 37
+          },
+          "run": [
+            666,
+            102
+          ]
+        }
+      }
+    },
+    "kit/seal.png": {
+      "of": "assets-src/ui-kit/original/redraw/seal.seal.png",
+      "of_sha256": "e104eaf3af32ca1ada4fa873618d84f3f7f435a80da5fe7958fe20e70d98fffc",
+      "from": [
+        240,
+        240
+      ],
+      "scale": 0.9333333333333333,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "abandon_confirm/abandon_and_ride_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          240,
+          224
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          240,
+          224
+        ]
+      ],
+      "size": [
+        224,
+        224
+      ],
+      "rows": {
+        "seal": {}
+      }
+    },
+    "kit/seal.star.pale.png": {
+      "of": "assets-src/ui-kit/original/redraw/seal.star.pale.png",
+      "of_sha256": "a2cd3336a4e3365d1bf1e1a7dffad58b2693962c128822ee9257ec0728f8011b",
+      "from": [
+        115,
+        120
+      ],
+      "scale": 0.6,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "boss_bar/bar_dread_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          115,
+          69
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          120,
+          72
+        ]
+      ],
+      "size": [
+        69,
+        72
+      ],
+      "rows": {
+        "seal.star.pale": {}
+      }
+    },
+    "kit/seal.star.wax.png": {
+      "of": "assets-src/ui-kit/original/redraw/seal.star_wax.png",
+      "of_sha256": "fe9ab9ea781783324f447c68a725ec2b898c121ed1cbbe2dfe0b505ec7a84b6b",
+      "from": [
+        115,
+        120
+      ],
+      "scale": 0.9304347826086956,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "abandon_confirm/abandon_and_ride_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          115,
+          108
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          120,
+          112
+        ]
+      ],
+      "size": [
+        108,
+        112
+      ],
+      "rows": {
+        "seal.star.wax": {}
+      }
+    },
+    "kit/section.strip.iron.webp": {
+      "of": "assets-src/ui-kit/narrow/section.strip.iron.webp",
+      "of_sha256": "57392dd8613192eed4a74ed2ef994bcb92a4fc5de9b3d6d386c463c98a62575b",
+      "from": [
+        2048,
+        214
+      ],
+      "scale": 0.7429906542056075,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "chest/chest_overflow_computer_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          165,
+          123
+        ],
+        [
+          1883,
+          1400
+        ],
+        [
+          2048,
+          1523
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          214,
+          159
+        ]
+      ],
+      "size": [
+        1523,
+        159
+      ],
+      "rows": {
+        "section.strip": {
+          "caps": [
+            123,
+            123
+          ],
+          "clear_from": [
+            81,
+            80
+          ],
+          "run": 1277
+        },
+        "section.strip.iron": {
+          "caps": [
+            123,
+            123
+          ],
+          "clear_from": [
+            81,
+            80
+          ],
+          "run": 1277
+        }
+      }
+    },
+    "kit/slot.hud.final.png": {
+      "of": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png",
+      "of_sha256": "c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75",
+      "from": [
+        440,
+        440
+      ],
+      "scale": 0.32727272727272727,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "fusion/fusion_m4_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          440,
+          144
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          440,
+          144
+        ]
+      ],
+      "size": [
+        144,
+        144
+      ],
+      "rows": {
+        "slot.hud.final": {}
+      }
+    },
+    "kit/slot.hud.png": {
+      "of": "assets-src/ui-kit/original/redraw/slot.hud.slot.png",
+      "of_sha256": "afc7ab2bc94275b2480d9fa9d144bcf3fda686cf61cd96ff0f4a7d5ef886db76",
+      "from": [
+        220,
+        220
+      ],
+      "scale": 0.6545454545454545,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "banish_confirm/banish_carried_computer_t125",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          220,
+          144
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          220,
+          144
+        ]
+      ],
+      "size": [
+        144,
+        144
+      ],
+      "rows": {
+        "slot.hud": {}
+      }
+    },
+    "kit/slot.webp": {
+      "of": "assets-src/ui-kit/original/slot.slot.webp",
+      "of_sha256": "761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d",
+      "from": [
+        414,
+        414
+      ],
+      "scale": 0.5483091787439613,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "abandon_confirm/abandon_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          414,
+          227
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          414,
+          227
+        ]
+      ],
+      "size": [
+        227,
+        227
+      ],
+      "rows": {
+        "slot": {}
+      }
+    },
+    "kit/stepper.plate.webp": {
+      "of": "assets-src/ui-kit/narrow/stepper.plate.plate.webp",
+      "of_sha256": "7587faf1aeed6c8356774585ef2ddd2a6b6f88cecfcb1cb205fe110e54059da9",
+      "from": [
+        2048,
+        236
+      ],
+      "scale": 0.5563462284901022,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "save_notices/controller_lost_menu_upright_phone",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          57,
+          32
+        ],
+        [
+          1991,
+          1114
+        ],
+        [
+          2048,
+          1146
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          236,
+          132
+        ]
+      ],
+      "size": [
+        1146,
+        132
+      ],
+      "rows": {
+        "stepper.plate": {
+          "caps": [
+            32,
+            32
+          ],
+          "clear_from": [
+            13,
+            12
+          ],
+          "run": 1082
+        }
+      }
+    },
+    "kit/tab.selected.png": {
+      "of": "assets-src/ui-kit/original/redraw/tab.selected.png",
+      "of_sha256": "0c61bd142bcf059dc37ac3168003cf3f1b4cf75f4fd0d29b925079ce38027419",
+      "from": [
+        677,
+        192
+      ],
+      "scale": 0.8958333333333334,
+      "widest": {
+        "window": "2752 x 2064",
+        "layout": "buy_confirm/focus_trap_ipad",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          54
+        ],
+        [
+          613,
+          550
+        ],
+        [
+          677,
+          608
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          192,
+          172
+        ]
+      ],
+      "size": [
+        608,
+        172
+      ],
+      "rows": {
+        "tab.selected": {
+          "caps": [
+            54,
+            58
+          ],
+          "clear_from": [
+            54,
+            58
+          ],
+          "run": 496
+        }
+      }
+    },
+    "kit/tab.unselected.png": {
+      "of": "assets-src/ui-kit/original/redraw/tab.unselected.png",
+      "of_sha256": "bc15d1a9b2cc93f8e2b81b25fffa9d375313e16effdb52fc21f46b7d1ab5532a",
+      "from": [
+        671,
+        192
+      ],
+      "scale": 0.8958333333333334,
+      "widest": {
+        "window": "2752 x 2064",
+        "layout": "buy_confirm/focus_trap_ipad",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          64,
+          58
+        ],
+        [
+          607,
+          545
+        ],
+        [
+          671,
+          603
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          192,
+          172
+        ]
+      ],
+      "size": [
+        603,
+        172
+      ],
+      "rows": {
+        "tab": {
+          "caps": [
+            58,
+            58
+          ],
+          "clear_from": [
+            57,
+            54
+          ],
+          "run": 487
+        },
+        "tab.unselected": {
+          "caps": [
+            58,
+            58
+          ],
+          "clear_from": [
+            57,
+            54
+          ],
+          "run": 487
+        }
+      }
+    },
+    "kit/toggle.track.off.png": {
+      "of": "assets-src/ui-kit/original/redraw/toggle.track.off.png",
+      "of_sha256": "aa5df5d239b5f192157a624ca84ef84d3bbc26c47e272d6bc27e4868b3aaaec3",
+      "from": [
+        273,
+        117
+      ],
+      "scale": 0.8977621191361648,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "save_notices/cannot_save_banner_upright_phone",
+        "how": "role"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          273,
+          246
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          117,
+          106
+        ]
+      ],
+      "size": [
+        246,
+        106
+      ],
+      "rows": {
+        "toggle.track": {},
+        "toggle.track.off": {}
+      }
+    },
+    "kit/toggle.track.on.png": {
+      "of": "assets-src/ui-kit/original/redraw/toggle.track.on.png",
+      "of_sha256": "70cbf40bcb0b194d03acf6713889194576d9e830d9a7a0e2c9b68888795514f6",
+      "from": [
+        273,
+        117
+      ],
+      "scale": 0.8977621191361648,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "save_notices/cannot_save_banner_upright_phone",
+        "how": "role"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          273,
+          246
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          117,
+          106
+        ]
+      ],
+      "size": [
+        246,
+        106
+      ],
+      "rows": {
+        "toggle.track.on": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+// THE TRIM (the lead's ruling of Dec 5, 2026, 2:12 AM MT): "TRIM THE 51 TO THEIR WIDEST DRAW, for T47, ONE sha on
+// T46's landed main: no picture under its widest draw of the table (round up so every slice of binds.json stays a
+// whole px), the slices scaled with it, --check of the table before and after"; and of 2:18 AM MT, (a): "the four
+// icons (resume, restart, quit, close) cut again from their 1254 px takes at their widest draw, in the trims' rev:
+// free and exact".
+//
+// No size is typed here: what is asked is read from the plan pipeline/art/ui_kit.trim.mjs writes from the game's
+// own composer (assets-src/ui-kit/trim/asked.json), what is made from the index assets-src/ui-kit/trim/make.py
+// writes, and both are held to the kit as it is built. THE MEASURE ITSELF (that no trimmed picture is drawn larger
+// than cut in any window) needs the game's composer through vite and is no test of `npm test`: it is the plan's
+// own `--check` (`node pipeline/art/ui_kit.trim.mjs --check`), run by the kit's builder before every hand-in, as
+// the base's table is (the lead, Dec 5, 2026, 2:12 AM MT: "YES while --check is in your list before every hand-in").
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { decodePng } from '../../../pipeline/art/lib/png.mjs';
+import { ROOT, SRC, build, sizeOf } from '../../../pipeline/art/ui_kit.mjs';
+
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). */
+const READS_MS = 60_000;
+const ASKED = 'trim/asked.json';
+const INDEX = 'trim/trim.json';
+/** Less than this of a px is no px more (the plan's own hair). */
+const HAIR = 1e-6;
+/** The eight the lead names as the largest of the trim (its mail of 2:12 AM MT), by the file each ships as. */
+const NAMED = ['plate.row', 'card.frame.evolved', 'chest.front.open', 'card.frame.dark', 'stepper.plate', 'chest.front.closed', 'divider', 'card.frame.gold'];
+/** The four icons the lead names to be cut again from their takes (its mail of 2:18 AM MT, (a)). */
+const ICONS = ['icon.resume', 'icon.restart', 'icon.quit', 'icon.close'];
+
+type Sides = { left: number; top: number; right: number; bottom: number };
+type Numbers = { slice?: Sides; caps?: [number, number]; well?: number[] };
+type Line = [number, number];
+type Asked = { of: string; of_sha256: string; from: [number, number]; scale: number; x: Line[]; y: Line[]; size: [number, number]; rows?: Record<string, Numbers>; follows?: string; track?: string; mask?: boolean };
+type Made = Asked & { file: string; sha256: string; well?: number[] };
+type Part = { file: string; kind: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; slice?: Sides; slice_pt?: number; caps?: [number, number]; well?: number[]; well_mask?: string; from?: string; status?: string; trimmed?: { from: [number, number]; of: string; scale: number; before: Numbers; says: string }; narrowed?: unknown; hold?: string };
+type Img = { width: number; height: number; data: Uint8Array };
+
+const read = <T>(path: string): T | null => (existsSync(join(ROOT, SRC, path)) ? (JSON.parse(readFileSync(join(ROOT, SRC, path), 'utf8')) as T) : null);
+const asked = read<{ rows: Record<string, Asked>; recut: Record<string, { high: number; scale: number }> }>(ASKED);
+const index = read<{ rows: Record<string, Made> }>(INDEX);
+const made = build(ROOT) as { register: { parts: Record<string, Part> }; files: Map<string, Uint8Array>; faults: string[] };
+const bare = build(ROOT, { trim: {} }) as { register: { parts: Record<string, Part> }; files: Map<string, Uint8Array>; faults: string[] };
+const parts = made.register.parts;
+const whole = (v: number): number => Math.max(1, Math.ceil(v - HAIR));
+
+describe('the pictures cut wider than any window draws them', { timeout: READS_MS }, () => {
+  it('have a plan, written from the measure, that names the eight largest and the icons cut again', () => {
+    expect(asked, `${SRC}/${ASKED} (run pipeline/art/ui_kit.trim.mjs)`).not.toBeNull();
+    const files = Object.keys(asked!.rows);
+    expect(files.length).toBeGreaterThan(0);
+    for (const name of NAMED) expect(files.some((f) => f.slice('kit/'.length, f.lastIndexOf('.')) === name), `${name} is one of the plan's`).toBe(true);
+    for (const name of ICONS) expect(asked!.recut[name]?.high, `${name} is cut again at a height of the measure`).toBeGreaterThan(0);
+  });
+
+  it('the kit builds with no fault, with its trims and without', () => {
+    expect(made.faults).toEqual([]);
+    expect(bare.faults).toEqual([]);
+  });
+
+  it('every picture of the plan ships at the size the plan asks, made of the file the kit shipped before', () => {
+    expect(index, `${SRC}/${INDEX} (run ${SRC}/trim/make.py)`).not.toBeNull();
+    for (const [file, a] of Object.entries(asked!.rows)) {
+      const m = index!.rows[file];
+      expect(m, `${file} is made`).toBeDefined();
+      const ships = made.files.get(file);
+      expect(ships, `${file} ships`).toBeDefined();
+      expect(sizeOf(ships!, file), `${file} as it ships`).toEqual(a.size);
+      expect(Buffer.from(ships!).equals(readFileSync(join(ROOT, SRC, m!.file))), `${file} is the made file, byte for byte`).toBe(true);
+      // What it was made of is what the kit ships with no trim: the original, or its narrowed file.
+      const was = bare.files.get(file)!;
+      expect(sizeOf(was, file), `${file} before`).toEqual(a.from);
+      expect(Buffer.from(was).equals(readFileSync(join(ROOT, a.of))), `${file} was made of ${a.of}`).toBe(true);
+    }
+    expect(Object.keys(index!.rows).sort()).toEqual(Object.keys(asked!.rows).sort());
+  });
+
+  it('no stretch of a picture between two of its cuts holds fewer px than its widest draw, every cut on a whole px, and none grows', () => {
+    for (const [file, a] of Object.entries(asked!.rows)) {
+      expect(a.scale, `${file}: drawn smaller than cut`).toBeLessThan(1);
+      for (const lines of [a.x, a.y]) {
+        expect(lines[0]).toEqual([0, 0]);
+        for (let i = 1; i < lines.length; i += 1) {
+          const [was, now] = [lines[i]![0] - lines[i - 1]![0], lines[i]![1] - lines[i - 1]![1]];
+          expect(Number.isInteger(lines[i]![1]) && now >= 1, `${file}: a cut on a whole px`).toBe(true);
+          expect(now, `${file}: a stretch of ${was} px drawn at ${a.scale} holds its draw`).toBeGreaterThanOrEqual(whole(was * a.scale));
+          expect(now, `${file}: a stretch of ${was} px does not grow`).toBeLessThanOrEqual(was);
+        }
+      }
+      expect([a.x[a.x.length - 1]![0], a.y[a.y.length - 1]![0]]).toEqual(a.from);
+      expect([a.x[a.x.length - 1]![1], a.y[a.y.length - 1]![1]]).toEqual(a.size);
+      expect(a.size[0] * a.size[1], `${file} is smaller`).toBeLessThan(a.from[0] * a.from[1]);
+    }
+  });
+
+  it('every row of a trimmed picture gives its size and its cuts in the made file\'s px, each cut where the plan lays it, and says what it was', () => {
+    let rows = 0;
+    for (const [name, row] of Object.entries(parts)) {
+      const a = asked!.rows[row.file];
+      const before = bare.register.parts[name]!;
+      if (!a) { expect(row.trimmed, `${name} is not trimmed`).toBeUndefined(); expect(row.size).toEqual(before.size); continue; }
+      rows += 1;
+      const [w, h] = a.size;
+      expect(row.size, name).toEqual(a.size);
+      expect(row.frame, name).toEqual({ x: 0, y: 0, w, h });
+      expect(row.trimmed?.from, name).toEqual(a.from);
+      expect(row.trimmed?.of, name).toBe(a.of);
+      expect(row.trimmed?.says ?? '', name).toContain('not byte for byte its original');
+      // The original it is traced to does not move, nor its status, nor a number in pt.
+      expect(row.from, name).toBe(before.from);
+      expect(row.status, name).toBe(before.status);
+      expect(row.slice_pt, name).toBe(before.slice_pt);
+      const at = (lines: Line[], v: number): number => lines.find(([was]) => was === v)![1];
+      if (before.slice) {
+        const s = before.slice;
+        expect(row.slice, `${name}: its slices`).toEqual({ left: at(a.x, s.left), top: at(a.y, s.top), right: w - at(a.x, a.from[0] - s.right), bottom: h - at(a.y, a.from[1] - s.bottom) });
+        expect(row.trimmed?.before.slice, name).toEqual(s);
+        for (const v of Object.values(row.slice!)) expect(Number.isInteger(v) && v >= 1, `${name}: a slice of a whole px`).toBe(true);
+      }
+      if (before.caps) {
+        const c = before.caps;
+        expect(row.caps, `${name}: its caps`).toEqual([at(a.x, c[0]), w - at(a.x, a.from[0] - c[1])]);
+        expect(row.trimmed?.before.caps, name).toEqual(c);
+      }
+      if (before.well) {
+        expect(row.trimmed?.before.well, name).toEqual(before.well);
+        expect(row.well!.every((v) => Number.isInteger(v) && v >= 0), `${name}: its well in whole px`).toBe(true);
+        expect(row.well![0]! + row.well![2]! < w && row.well![1]! + row.well![3]! < h, `${name}: its well inside its picture`).toBe(true);
+      }
+    }
+    expect(rows).toBeGreaterThan(0);
+  });
+
+  it('a trimmed track\'s well\'s mask is trimmed with it, white and whole or clear, and its bounds are the row\'s well', () => {
+    let masks = 0;
+    for (const [file, a] of Object.entries(asked!.rows)) {
+      if (a.mask !== true) continue;
+      masks += 1;
+      const track = asked!.rows[a.follows!]!;
+      expect([a.x, a.y, a.size], `${file}: by its track's lines`).toEqual([track.x, track.y, track.size]);
+      const row = parts[a.track!]!;
+      expect(row.well_mask).toBe(file);
+      const p = decodePng(Buffer.from(made.files.get(file)!), file) as Img;
+      expect([p.width, p.height]).toEqual(row.size);
+      let [x0, y0, x1, y1] = [p.width, p.height, -1, -1];
+      for (let y = 0; y < p.height; y += 1) for (let x = 0; x < p.width; x += 1) {
+        const i = (y * p.width + x) * 4;
+        const px = [p.data[i], p.data[i + 1], p.data[i + 2], p.data[i + 3]].join(',');
+        if (px !== '255,255,255,255' && px !== '0,0,0,0') throw new Error(`${file}: the pixel ${x},${y} is ${px}, neither white and whole nor clear`);
+        if (px !== '0,0,0,0') { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+      }
+      expect(row.well, `${a.track}: its well is its mask's bounds`).toEqual([x0, y0, p.width - 1 - x1, p.height - 1 - y1]);
+    }
+    expect(masks).toBeGreaterThan(0);
+  });
+
+  it('the icons cut again from their takes ship at the height of their widest draw, never under the kit\'s own', () => {
+    for (const [name, r] of Object.entries(asked!.recut)) {
+      const row = parts[name]!;
+      expect(row, name).toBeDefined();
+      expect(row.size[1], `${name}: its height`).toBe(r.high);
+      expect(row.trimmed, `${name} is made from its take, not trimmed`).toBeUndefined();
+      expect(asked!.rows[row.file], `${name} is not in the plan of the trims`).toBeUndefined();
+    }
+  });
+
+  // THIS TEST'S TIME: a limit of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT). The script's check makes the
+  // pixels and encodes nothing (as narrow/make.py's since KIT 30); the measure is written beside the limit below.
+  const TRIM_CHECK_MS = READS_MS;
+  const pillow = spawnSync('python3', ['-c', 'import PIL, numpy'], { encoding: 'utf8' }).status === 0;
+  it.skipIf(!pillow)('the kit\'s own script finds every trimmed file whole, pixel for pixel, where python3 with Pillow answers', () => {
+    const ran = spawnSync('python3', [join(ROOT, SRC, 'trim/make.py'), '--check'], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
+    expect(ran.status, `${ran.stdout}${ran.stderr}`).toBe(0);
+    expect(ran.stdout).toContain('whole');
+  }, TRIM_CHECK_MS);
+});
