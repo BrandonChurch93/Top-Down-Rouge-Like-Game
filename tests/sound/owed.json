@@ -1,12 +1,6 @@
 {
   "note": "The lines of the pairing (cue, trigger, key) of each middle boss that no ride of tests/sound/owed.test.ts asked for when this list was made: no ride asked for it (its sender is not there yet, or no ride reaches its act yet). The list only falls: a line is removed in the rev that brings its sender or its ride. Made with SOUND_OWED_WRITE=1.",
   "bosses": {
-    "LA1 Siege-Breaker Ogre": [
-      "B429 bossBeat enemy_la1_siege_breaker_ogre|B429"
-    ],
-    "LA1 Giant Gargoyle Hound": [
-      "B429 bossBeat enemy_la1_giant_gargoyle_hound|B429"
-    ],
     "LA1 Fox Plunder-Rider": [
       "B428 bossBeat enemy_la1_fox_plunder_rider|B428"
     ],
@@ -68,9 +62,6 @@
     ],
     "LA5 Giant Glacial Ram": [
       "B247 bossBeat enemy_la5_giant_glacial_ram|B247"
-    ],
-    "LA6 Giant Iron Juggernaut": [
-      "B429 bossBeat enemy_la6_giant_iron_juggernaut|B429"
     ],
     "LA6 Ember Wyrm": [
       "B261 bossBeat enemy_la6_ember_wyrm|B261",
