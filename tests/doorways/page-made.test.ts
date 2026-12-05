@@ -56,4 +56,23 @@ describe('the bytes of picture memory the page makes itself', () => {
     expect(overTheRow([{ window: 'a', shown: 1, ride: 1 }], null).length).toBe(2);
     expect(() => overTheRow([{ window: 'a', shown: Number.NaN, ride: 1 }], row)).toThrow('shown');
   }, OWN_MS);
+
+  // RULED (the lead's mail of Dec 4, 2026, 7:14 PM MT, QUESTION 2): "the row's line judges in tenths of a MB,
+  // and prints the bytes beside. Why: the row is in the ledger so that the peak counts what the page makes; a
+  // machine's lettering moving it by bytes is no fault and must not turn a round red."
+  it('judged by a grain, a window is over the row only by a whole grain or more; both numbers of bytes are told', () => {
+    const grain = 100;
+    const row = { windows: { a: { shown: 1000, ride: 400 }, b: { shown: 700, ride: 700 } } };
+    // Under the grain, by a byte and by all but a byte: no fault.
+    expect(overTheRow([{ window: 'a', shown: 1001, ride: 499 }, { window: 'b', shown: 0, ride: 700 }], row, grain)).toEqual([]);
+    // By the grain itself, and by more: told, with the bytes measured and the bytes of the row.
+    expect(overTheRow([{ window: 'a', shown: 1100, ride: 400 }, { window: 'b', shown: 799, ride: 950 }], row, grain)).toEqual([
+      { window: 'a', state: 'shown', measured: 1100, row: 1000 },
+      { window: 'b', state: 'ride', measured: 950, row: 700 },
+    ]);
+    // A window the row does not name is told whatever the grain: what was never measured is not under it.
+    expect(overTheRow([{ window: 'c', shown: 0, ride: 0 }], row, grain).length).toBe(2);
+    // A grain that is no whole number of bytes of one or more is a throw, never a judging by nothing.
+    for (const bad of [0, -1, 0.5, Number.NaN]) expect(() => overTheRow([{ window: 'a', shown: 1, ride: 1 }], row, bad)).toThrow('grain');
+  }, OWN_MS);
 });

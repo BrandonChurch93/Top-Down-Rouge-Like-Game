@@ -57,15 +57,26 @@ export const STATES = ['shown', 'ride'];
  * counts (`window`, and the bytes of each state), `row` the record the ledger reads (`windows`, by name, the
  * bytes of each state). A window the row does not name, and every window where there is no row, is told with
  * a row of null: what was never measured into the ledger is not under it.
+ * `grain` is the bytes the judging counts by, a byte where none is given: a state is over its row when it
+ * makes a whole grain more, or more. RULED (the lead's mail of Dec 4, 2026, 7:14 PM MT, QUESTION 2): "the
+ * row's line judges in tenths of a MB, and prints the bytes beside. Why: the row is in the ledger so that the
+ * peak counts what the page makes; a machine's lettering moving it by bytes is no fault and must not turn a
+ * round red."
+ * PICK (that ruling): "judges in tenths" is read as the distance, a whole tenth or more over the row (the
+ * ruling's own "red by a tenth or more"), not as the two numbers rounded and compared: rounded, a single byte
+ * across a rounding edge would still turn the line red, which is the fault the ruling takes away. And only
+ * more is a fault: a row that says more than is made counts too much into the peak, never too little; the
+ * played check prints it beside.
  */
-export function overTheRow(measured, row) {
+export function overTheRow(measured, row, grain = 1) {
+  if (!Number.isInteger(grain) || grain < 1) throw new Error(`The grain of the judging is no whole number of bytes of one or more: ${grain}`);
   const over = [];
   for (const m of measured) {
     for (const state of STATES) {
       if (!Number.isFinite(m[state])) throw new Error(`The count of window ${m.window} names no bytes of \`${state}\`.`);
       const says = row?.windows?.[m.window]?.[state];
       if (!Number.isFinite(says)) over.push({ window: m.window, state, measured: m[state], row: null });
-      else if (m[state] > says) over.push({ window: m.window, state, measured: m[state], row: says });
+      else if (m[state] - says >= grain) over.push({ window: m.window, state, measured: m[state], row: says });
     }
   }
   return over;

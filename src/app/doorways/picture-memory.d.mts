@@ -31,4 +31,5 @@ export function holdsOf(dir: string, read?: (path: string) => Uint8Array): Map<s
 export function measure(ask?: { dir?: string; plan?: PlanLine; codes?: string[]; read?: (path: string) => Uint8Array; holds?: Map<string, string>; forecasts?: import('./picture-forecast.mjs').LandForecast[]; page?: PageRow | null }): PictureMeasure;
 export function sum(rows: PictureRow[], plan?: PlanLine, codes?: string[], page?: PageRow | null): PictureMeasure;
 export function mb(bytes: number): string;
+export const PAGE_GRAIN_BYTES: number;
 export function ledgerText(m: PictureMeasure): string;

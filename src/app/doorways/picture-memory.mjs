@@ -301,6 +301,15 @@ export function sum(rows, plan = planLine(), codes = landCodes(), page = null) {
 export const mb = (bytes) => (bytes / BYTES_A_MB).toFixed(1);
 
 /**
+ * The grain the page's row is judged by in the played check: the last digit the ledger prints, a tenth of its
+ * MB. RULED (the lead's mail of Dec 4, 2026, 7:14 PM MT, QUESTION 2): "the row's line judges in tenths of a
+ * MB, and prints the bytes beside. Why: the row is in the ledger so that the peak counts what the page makes;
+ * a machine's lettering moving it by bytes is no fault and must not turn a round red."
+ */
+const TENTHS_A_MB = 10; // a unit, no number of the game: the tenths of the decimal megabyte
+export const PAGE_GRAIN_BYTES = BYTES_A_MB / TENTHS_A_MB;
+
+/**
  * What stands at the peak, in words: the base, the pictures marked over and asked where there are any, the
  * kept bytes where there are any, the page's own textures where there are any, and the heaviest group.
  */

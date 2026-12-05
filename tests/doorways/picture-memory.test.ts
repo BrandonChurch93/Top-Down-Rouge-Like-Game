@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ASKED, BASE, CHANNELS, HOLDS, HOLD_FIELD, KEPT, LEDGER, MENUS, OVER, PACK_FILE, PAGE_RECORD, PAGE_STATES, RUN, SHIPS, groupOf, holdsOf, landCodes, ledgerText, measure, pageRow, pictureSize, planLine, sum } from '../../src/app/doorways/picture-memory.mjs';
+import { ASKED, BASE, CHANNELS, HOLDS, HOLD_FIELD, KEPT, LEDGER, MENUS, OVER, PACK_FILE, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, RUN, SHIPS, groupOf, holdsOf, landCodes, ledgerText, mb, measure, pageRow, pictureSize, planLine, sum } from '../../src/app/doorways/picture-memory.mjs';
 
 const root = resolve(__dirname, '..', '..');
 const plan = planLine();
@@ -252,6 +252,14 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     // A tree made for a test reads no record of the real tree.
     const dir = shipped({ 'ui/kit/bar.png': [4, 4] }, {});
     try { expect(measure({ dir, plan, codes }).page).toBeNull(); } finally { rmSync(dir, { recursive: true, force: true }); }
+  }, READ_MS);
+
+  // RULED (the lead's mail of Dec 4, 2026, 7:14 PM MT, QUESTION 2): "the row's line judges in tenths of a MB".
+  it('the grain the page\'s row is judged by is the last digit the ledger prints: a tenth of its MB, a whole number of bytes', () => {
+    expect(Number.isInteger(PAGE_GRAIN_BYTES)).toBe(true);
+    expect(mb(0)).toBe('0.0');
+    expect(mb(PAGE_GRAIN_BYTES)).toBe('0.1');
+    expect(mb(PAGE_GRAIN_BYTES * 10)).toBe('1.0');
   }, READ_MS);
 
   it('M12.8, the red control: a picture marked menus and counted beside a land goes red, and so does every hold that is no hold', () => {

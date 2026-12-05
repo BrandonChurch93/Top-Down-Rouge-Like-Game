@@ -57,7 +57,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { BASE, LEDGER, MENUS, PAGE_RECORD, TALLY_SCRIPT, mb, measure, pageRecordText, pictureFiles, planLine, readPageRow } from '../../src/app/doorways/picture-memory.mjs';
+import { BASE, LEDGER, MENUS, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, TALLY_SCRIPT, mb, measure, pageRecordText, pictureFiles, planLine, readPageRow } from '../../src/app/doorways/picture-memory.mjs';
 import { heldOfFiles } from './land-held.mjs';
 import { madeByThePage, overTheRow } from './page-made.mjs';
 
@@ -281,9 +281,14 @@ try {
     } else {
       const record = readPageRow();
       for (const m of made) {
-        const over = overTheRow([m], record);
+        // RULED (the lead's mail of Dec 4, 2026, 7:14 PM MT, QUESTION 2): "the row's line judges in tenths of
+        // a MB, and prints the bytes beside." The mend of a red line is --write and the ledger made again,
+        // never a hand's edit (the same ruling).
+        const over = overTheRow([m], record, PAGE_GRAIN_BYTES);
         const says = record?.windows?.[m.window];
-        say(over.length === 0, `${m.window}: the page makes no more of its own textures than the ledger's row says (${mb(m.shown)} MB with the menus shown, ${mb(m.ride)} MB in a ride begun after them, ${m.ride - m.fromTitle.bytes} bytes more than in a ride from the Title, ${mb(m.fromTitle.bytes)} MB in ${m.fromTitle.textures} textures; ${says ? `${PAGE_RECORD}: ${mb(says.shown)} and ${mb(says.ride)} MB` : `${PAGE_RECORD} holds no row of this window: write it with --write`})`);
+        const beside = (state) => `${m[state]} bytes measured${says ? `, ${says[state]} in the row, ${m[state] - says[state]} apart` : ''}`;
+        const less = says ? PAGE_STATES.filter((state) => says[state] - m[state] >= PAGE_GRAIN_BYTES) : [];
+        say(over.length === 0, `${m.window}: the page makes no tenth of a MB more of its own textures than the ledger's row says (${mb(m.shown)} MB with the menus shown, ${beside('shown')}; ${mb(m.ride)} MB in a ride begun after them, ${beside('ride')}; ${m.ride - m.fromTitle.bytes} bytes more than in a ride from the Title, ${mb(m.fromTitle.bytes)} MB in ${m.fromTitle.textures} textures; ${says ? `${PAGE_RECORD}: ${mb(says.shown)} and ${mb(says.ride)} MB; judged by ${PAGE_GRAIN_BYTES} bytes, a tenth of the ledger's MB${over.length > 0 ? `; over in ${over.map((o) => o.state).join(' and ')}: measure anew with --write and make the ledger again` : ''}${less.length > 0 ? `; the row says a tenth or more too much in ${less.join(' and ')}, no fault: --write would lower it` : ''}` : `${PAGE_RECORD} holds no row of this window: write it with --write`})`);
       }
       say(all, `the page's own textures were measured in ${made.length} of the ${windows.length} windows`);
     }
