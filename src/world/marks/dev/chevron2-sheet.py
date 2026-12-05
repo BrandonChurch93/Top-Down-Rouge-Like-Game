@@ -7,14 +7,17 @@ fill at a named low strength, no pale head line), as a third column").
 
     python3 src/world/marks/dev/chevron2-sheet.py --dir <stills> --land <LA1> --window <wide|phoneUpright>
         --lane <charge|stampede> --approved <m1.png,m2.png,m3.png> --title <words> --faults <file> --out <out.png>
-        [--shares 0,25,50,75,100]
+        [--shares 0,25,50,75,100] [--strength 0.5 --strengths 0.35:<folder>,0.8:<folder>]
 
 `<stills>` holds chevron-still.mjs's files of `--looks` and FACTS.json. `<file>` is the painter's own list of
 faults, a line each.
 
 THE CHARGE LANE: a row for each share of the tell, a column for each look (open, filled, filled over the swept
 wash) and one for the lane as the game draws it today, all at the page's own size (100%); the looks with the
-bodies; each look at 300% (nearest neighbour); cuts of the approved FX6-2.
+bodies; each look at 300% (nearest neighbour); with `--strengths` one row of the swept wash at the half-run tell
+at other strengths beside the sheet's own (`--strength`) and today's lane: each `<folder>` holds the same stills
+of the swept look made with CHEVRON.sweptOf set to that number BY HAND (a probe: nothing of it is committed);
+cuts of the approved FX6-2.
 THE STAMPEDE LANE: the whole window made smaller at each share of the tell, the open train beside the filled;
 cuts at 100% of both, of today's band and of both with the bodies; each at 300%; cuts of the approved FX6-4.
 
@@ -24,8 +27,10 @@ figures (STATED):
     MEASURED, and the tool writes no sheet where two are one;
   - THE LANE: where the half-run still of the filled look differs from the floor: its pixels in the window and
     how broad it is across;
-  - THE CHEVRONS of a look at a share: where its still differs STRONGLY from that look's stills of the other
-    shares (the swept look's are read on the filled look's stills: the same parts, held by the painter's test):
+  - THE CHEVRONS of a look at a share: where its still differs STRONGLY from the bare lane, which is read pixel
+    for pixel as the middle one of the open look's stills and today's first (the tool writes no sheet where a
+    pixel wears a chevron on half of them or more; the swept look's are read on the filled look's stills: the
+    same parts, held by the painter's test):
     their pixels and the share of the lane's they are, how many pieces they are, how broad the broadest is;
   - a tick's way of the lead point, against the step from one unit to the next;
   - THE BODIES: how many of the chevrons' pixels a body covers;
@@ -59,9 +64,9 @@ PANEL_MOST = 4600
 # A crossing's cut at 100%, in L along the lane and across it; the margin about a short lane, in L.
 CUT_L = (4.6, 3.0)
 MARGIN_L = 0.3
-# The whole window of a crossing: at a third in a wide window, at a quarter in an upright one.
-WHOLE_WIDE = 1 / 3
-WHOLE_TALL = 1 / 4
+# The whole window of a crossing, made smaller (so small that the sheet stays a clear margin under MOST_BYTES).
+WHOLE_WIDE = 0.27
+WHOLE_TALL = 0.21
 # The spot at 300%, in L, and how many times its size.
 SPOT_L = {"charge": 1.9, "stampede": 2.4}
 BIG = 3
@@ -158,14 +163,21 @@ def main(argv):
     seen_from, seen_to = float(along[lane_mask].min()), float(along[lane_mask].max())
     note(f"the lane on the picture: {lane_px} px, {broad:.2f} L broad across, from {seen_from:.2f} to {seen_to:.2f} L along from its first end")
 
-    # The chevrons of a look at a share: where its still differs strongly from all its other shares' but one at the most.
+    # The lane with no chevron on it: pixel for pixel the middle one of the open look's stills and today's first
+    # (the thin open chevrons lie on any one pixel in fewer than half of them: held below).
+    stack = np.stack([pic["open"][n] for n in every] + [today[every[0]]])
+    bare = np.median(stack, axis=0).astype(np.uint8)
+    on = sum(apart(p, bare, STRONG).astype(np.int8) for p in stack)
+    if int(on.max()) * 2 >= len(stack):
+        raise SystemExit(f"{who}: REFUSED: a pixel wears a chevron on {int(on.max())} of the {len(stack)} stills the bare lane is read from")
+    del stack
+    # The chevrons of a look at a share: where its still differs strongly from the bare lane.
     chev = {}
     for look in looks:
         src = "filled" if look == "swept" else look
         chev[look] = {}
         for n in every:
-            votes = sum(apart(pic[src][n], pic[src][m], STRONG).astype(np.int8) for m in every if m != n)
-            m = votes >= len(every) - 2
+            m = apart(pic[src][n], bare, STRONG)
             px = int(m.sum())
             if px == 0:
                 chev[look][n] = None
@@ -210,13 +222,26 @@ def main(argv):
     def off(a, b):
         d = np.abs(a.astype(np.int16) - b.astype(np.int16)).max(axis=-1)
         m = d >= NEAR
-        return (int(m.sum()), float(d[m].mean()) if m.any() else 0.0)
+        return (int(m.sum()), float(d[m].mean()) if m.any() else 0.0, float(along[m].max()) if m.any() else float("nan"))
 
     swept = {n: off(pic["swept"][n], pic["filled"][n]) for n in every} if "swept" in looks else {}
     band = {n: off(today[n], floor) for n in every}
     wash = off(pic["filled"][half], floor)
+    # The wash at other strengths (`--strengths 0.35:<folder>,0.8:<folder>`: the same stills made with the named
+    # number set by hand, for the one row that sets the strengths side by side; `--strength`: the sheet's own).
+    own = arg(argv, "--strength")
+    others = []
+    for item in [x for x in (arg(argv, "--strengths") or "").split(",") if x]:
+        k, d = item.split(":", 1)
+        f = os.path.join(d, f"{land}-{window}-{lane}-swept-{half:02d}.png")
+        if not os.path.exists(f):
+            raise SystemExit(f"{who}: there is no still {f}")
+        others.append((k, np.array(Image.open(f).convert("RGB"))))
     if swept:
-        note("the swept wash against the filled look without it: " + "; ".join(f"tell {n}: {swept[n][0]} px, {swept[n][1]:.0f} levels on the mean" for n in every))
+        note("the swept wash against the filled look without it: " + "; ".join(f"tell {n}: {swept[n][0]} px, {swept[n][1]:.0f} levels on the mean, its front {swept[n][2]:.2f} L along (the lead chevron's point {chev['filled'][n]['point']:.2f} L)" for n in every))
+        for k, p in others:
+            o = off(p, pic["filled"][half])
+            note(f"the swept wash at {k} of way B's strength (the number set by hand) against the filled look without it, tell {half}: {o[0]} px, {o[1]:.0f} levels on the mean")
     note(f"the lane's own paint against the floor at the tell {half} (the filled look: wash, edges, chevrons): {wash[0]} px, {wash[1]:.0f} levels on the mean; today's band: {band[half][0]} px, {band[half][1]:.0f} levels on the mean")
 
     # What is shown.
@@ -260,8 +285,14 @@ def main(argv):
             pen.rectangle([x0 * WHOLE, y0 * WHOLE, x1 * WHOLE, y1 * WHOLE], outline=BOX, width=1)
         return im
 
-    named = [(f"{look}, tell {n}", pic[look][n]) for look in looks for n in shares] + [(f"today, tell {n}", today[n]) for n in shares]
-    named += [(f"bodies, {look}, tell {n}", bod[look][n]) for look in looks for n in with_bodies] + [(f"bodies, today, tell {half}", bod_today)]
+    # At the tell's first tick the swept wash is a sliver at the lane's first end and the maker stands on it:
+    # the swept look with the bodies is shown at the half-run tell alone.
+    # A crossing's first end lies beyond the window: a share at which no chevron is in the window is not shown
+    # (the looks are one picture there), and the measure above says which.
+    listed = shares if short else [n for n in shares if chev["filled"][n]]
+    named = [(f"{look}, tell {n}", pic[look][n]) for look in looks for n in listed] + [(f"today, tell {n}", today[n]) for n in listed]
+    named += [(f"bodies, {look}, tell {n}", bod[look][n]) for look in looks for n in with_bodies if not (look == "swept" and n == with_bodies[0])] + [(f"bodies, today, tell {half}", bod_today)]
+    named += [(f"the wash at {k}, tell {half}", p) for k, p in others]
     lines = refuse_equal(named, who)
     for line in lines:
         print(line)
@@ -271,8 +302,12 @@ def main(argv):
     if short:
         for n in shares:
             rows.append([(cut(pic[look][n], tight), f"100%: {NAME[lane][look]}, tell {n} in 100 run") for look in looks] + [(cut(today[n], tight), f"100%: TODAY (way B's band), tell {n}")])
-        rows.append([(cut(bod[look][n], loose), f"100%: {NAME[lane][look]} WITH THE BODIES, tell {n}" + (": the maker stands on them" if n == with_bodies[0] else "")) for n in with_bodies for look in looks][:6])
+        rows.append([(cut(bod[look][n], loose), f"100%: {NAME[lane][look]} WITH THE BODIES, tell {n}" + (": the maker stands on them" if n == with_bodies[0] else "")) for n in with_bodies for look in looks if not (look == "swept" and n == with_bodies[0])])
         rows.append([(spot(pic[look][half], look, half), f"{BIG * 100}%: {NAME[lane][look]}, tell {half}") for look in looks] + [(spot(today[half], "today", half), f"{BIG * 100}%: TODAY, tell {half}, the same spot")])
+        if others and "swept" in looks:
+            at = sorted([(float(k), k, p, True) for k, p in others] + ([(float(own), own, pic["swept"][half], False)] if own else []))
+            rows.append([(cut(p, tight), f"100%: THE WASH AT {k} of way B's strength, tell {half}" + (" (the number set by hand)" if by_hand else " (as named: this sheet's)")) for _, k, p, by_hand in at]
+                        + [(cut(today[half], tight), f"100%: TODAY, tell {half}")])
     else:
         shown = [n for n in shares if chev["filled"][n]]
         cuts = sorted(set([min(shown, key=lambda n: abs(n - 50)), shown[-1]]))
@@ -341,12 +376,14 @@ def main(argv):
     say("READ FROM THESE STILLS (dev/chevron2-sheet.py; a tool's figures, STATED)", bold, 0)
     say(f"The stills set side by side differ, each from each ({len(lines)} pairs: differ.py, MEASURED). "
         f"THE LANE on the picture is {broad:.2f} L broad ({broad * ppl:.0f} px at {ppl:.1f} px to one L), {lane_px} px of it in the window. "
-        "THE CHEVRONS of a look are where its still differs strongly from its stills of the other shares; a piece is paint that hangs together (a chevron in its surround). "
+        "THE CHEVRONS of a look are where its still differs strongly from the bare lane (pixel for pixel the middle one of the open look's stills and today's first); a piece is paint that hangs together (a chevron in its surround). "
         + " ".join(f"{NAME[lane][look]}: {figures(look)}; the broadest piece at the tell {half}: {chev[look][half]['widest']:.2f} L, {chev[look][half]['widest'] * ppl:.0f} px, {chev[look][half]['widest'] / broad * 100:.0f} in 100 of the lane's breadth." for look in looks if look != "swept" and chev[look][half])
+        + " THE LEAD POINT, in L along the lane from its first end: " + " ".join(f"{look}: " + ", ".join(f"tell {n}: {chev[look][n]['point']:.2f}" for n in shares if chev[look][n]) + "." for look in looks if look != "swept")
         + " " + " ".join(f"A TICK'S WAY, {look}: the lead point goes {step[look]:.1f} px a tick." for look in step)
         + (f" The tell is {run} ticks." if run else "")
         + " OF THE CHEVRONS' PIXELS A BODY COVERS: " + " ".join(f"{look}: " + ", ".join(f"tell {n}: {a} of {b}" for n, (a, b) in hidden[look].items()) + "." for look in hidden)
-        + (" THE SWEPT WASH, against the filled look without it: " + "; ".join(f"tell {n}: {swept[n][0]} px, {swept[n][1]:.0f} levels of 255 on the mean" for n in shares) + "." if swept else "")
+        + (" THE SWEPT WASH, against the filled look without it: " + "; ".join(f"tell {n}: {swept[n][0]} px, {swept[n][1]:.0f} levels of 255 on the mean, its front {swept[n][2]:.2f} L along" for n in shares) + "."
+           + "".join(f" At {k} of way B's strength (the number set by hand), tell {half}: {off(p, pic['filled'][half])[1]:.0f} levels." for k, p in others) if swept else "")
         + f" TODAY'S BAND against the bare floor at the tell {half}: {band[half][0]} px, {band[half][1]:.0f} levels on the mean; the filled look's whole paint there: {wash[0]} px, {wash[1]:.0f} levels.", small, 6)
     faults = arg(argv, "--faults")
     if faults:

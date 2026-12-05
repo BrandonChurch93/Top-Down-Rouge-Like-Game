@@ -410,11 +410,14 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 // first frame. The approved chevrons' points are sharp and their backs notched: these are round, as every
 // line of the marks is (a fault for the sheet's list).
 // PICK 63 (`sweptOf`; no line of the plan names it): a strength at which the swept part is told from the
-// wash at a glance and is not taken for a Ram's band, tuned by eye on the sheet. STATED.
+// wash at a glance and is not taken for a Ram's band, tuned by eye on the sheet. STATED. Tuned once (Dec 5,
+// 2026, 2:43 PM MT, on the stills of land 1's floor): at 0.35 the swept part was not told from the wash but
+// on a second look; 0.5 is the most the test's bound for a LOW strength lets, and is told on a look, not at
+// a glance; the sheet sets 0.35, 0.5 and 0.8 beside one another for the lead's eye.
 export const CHEVRON = {
   word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55,
   train: 'chevronTrain', stepOf: 0.7, trainMost: 64, hair: 1e-6,
-  filled: false as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, sweptOf: 0.35, asOpen: 'open', asFilled: 'filled', asSwept: 'swept',
+  filled: false as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, sweptOf: 0.5, asOpen: 'open', asFilled: 'filled', asSwept: 'swept',
 } as const;
 
 // THE STRIPED LINGERING PATCH (FX8-4; game-plan/ENEMIES-behaviours.md l.55: "the separate pale rim arc drains;

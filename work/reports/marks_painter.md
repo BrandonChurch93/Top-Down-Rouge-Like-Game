@@ -3,6 +3,79 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE LANE'S CHEVRONS, THE SECOND SHEET: the train, the two looks behind one lever, the swept wash (Dec 5, 2026, 3:08 PM MT)
+
+The lead, 12:43 PM MT: "QUESTION 1 YES: the train on a crossing ..., red first, the second Stampede sheet.
+QUESTION 2 ...: the second sheet lays BOTH beside one another at the game size, on the Charge lane and in the
+train: the thin open pair as built, and filled pale chevrons in the dark surround at about half the painted
+breadth ... My working pick is the FILLED ... Keep both behind the one lever until he has seen it. Also on that
+sheet ...: the Charge lane with the filled pair OVER a faint swept wash (way Bs fill at a named low strength, no
+pale head line), as a third column". A SHEET TO THE LEAD FIRST: NOT a hand-in. NOTHING IS WIRED.
+
+WHAT IS BUILT, each red first, each a rev (branch agent/world-marks-dense, over the handed 91b35be2):
+- e447c828 THE TRAIN (PICK 61, numbers.ts CHEVRON.train, stepOf, trainMost, hair): the lead unit runs as PICK 59
+  says, and a unit stands again at every stepOf of the painted breadth behind it while it stands whole inside
+  the lines at the attacker's end. RED on 91b35be2's painter, 2:33 PM MT: 7 failed, 18 passed of 25 (the 18
+  partly vacuous: said in the test's note); on the child 25 passed. tests/world/marks/chevron-train.test.ts,
+  chevron-read.ts (shared helpers).
+- 92511eb2 THE TWO LOOKS BEHIND ONE LEVER (PICK 62: CHEVRON.filled, fillBroadOf, fillLineOf) AND THE SWEPT WASH
+  (PICK 63: CHEVRON.sweptOf). RED on e447c828's painter, 2:35 PM MT: 27 failed, 5 passed of 32; on the child 31
+  passed, 1 failed: the test's own fault (it asked the filled chevron broader than the open one on a lane as
+  thin as a line), EDITED AFTER THE RED and marked; then 32 passed. chevron-train.test.ts and chevrons.test.ts
+  RESTATED to ask the open look by name (marked in each). With the lever set to filled BY HAND the three files
+  pass too (79 of 79, 2:36 PM MT); it is set back: THE LEVER STANDS AT OPEN.
+- 42b4bc2e the dev page hands a look by its name (dev/chevron-hand.ts, pack.ts, pack-state.ts), the stills'
+  `--looks` (dev/chevron-still.mjs) and the sheet's tool (dev/chevron2-sheet.py).
+- this commit: CHEVRON.sweptOf 0.35 to 0.5, TUNED BY EYE on the stills (at 0.35 I did not find the swept part at
+  100%); the tool reads the chevrons against the bare lane (its first way, a still against that look's other
+  shares, miscounted the filled two, which overlap from share to share: found on the first figures, mended
+  before any sheet was kept); the row of three strengths; the faults lists; the four sheets.
+
+MEASURED: the three chevron files 79 passed at sweptOf 0.5 (2:44 PM MT); tsc 0 and the quick list (tests/world/marks,
+standins, walls, outside-rides) 51 files, 1,463 passed, alone, 3:07 PM MT. NOT RUN on these revs: the whole
+`npm test`, `npm run build` (a sheet, not a hand-in). MEASURED by the sheet's tool: 496 pairs of stills a
+Charge sheet and 66 a Stampede sheet differ, each from each. Every other figure below is the tool's: STATED.
+
+THE FIGURES (wide window; the upright phone in brackets):
+- A CHARGE LANE (an elite Pack Flanker's Cut-in, 43 ticks). OPEN two: 957 px, 4.4 in 100 of the lane's, 39 in
+  100 of its breadth; lead point 0.25 to 1.87 L along; 3.0 (3.7) px a tick. FILLED two: 2,974 px, 13.8 in 100,
+  54 in 100 of the breadth; lead point 1.21 to 1.87 L: 0.66 L of travel, 1.2 (1.5) px a tick. A body covers at
+  the tell 0 and 50: open 645 of 957 and 523 of 955 (1,096 of 1,392; 1,016 of 1,388); filled 1,886 of 2,974 and
+  751 of 2,976 (3,181 of 4,325; 347 of 4,322). THE SWEPT WASH against the filled look without it: 12 (11)
+  levels of 255 on the mean at 0.5; 8 at 0.35; 19 (18) at 0.8; its front at the half 0.80 L along, the lead
+  chevron's point 1.55 L.
+- A STAMPEDE LANE (the Crow Sweep's crossing, 90 ticks). OPEN train at 25, 50, 100: 6, 16, 33 pieces, 0.8, 1.9,
+  3.9 in 100 of the lane's pixels, 24 in 100 of its breadth; 27.1 (34.4) px a tick. FILLED train: 3, 8, 17
+  chevrons, 2.7, 6.7, 13.9 in 100, 52 in 100 of the breadth; 26.9 (34.2) px a tick. At the tell 0 no chevron of
+  either look is in the window.
+
+WHAT A FRESH EYE WOULD FAULT (the lists on the sheets: dev/chevron2-faults-charge.txt D1 to D7,
+chevron2-faults-stampede.txt U1 to U8). The gravest by my eye:
+- D2: on the short Cut-in the filled two hardly travel (0.66 L in the tell): a weak clock alone.
+- D4, D5: the swept wash at a LOW strength is not found at a glance; where it is found (0.8) it begins to read
+  as way B's band; and its front runs between the two chevrons: two clocks in one lane.
+- D1, U1: round-pointed flat pale lines in a dark surround; the approved chevrons are sharp, notched, lighter
+  at the edge, with no dark surround.
+- U2: the filled train at release is 17 pale arrows right across the window, the brightest thing on the field.
+- U3: the open train stays thin: read as marks at 100%, nearly lost in the whole window.
+
+THE CLIPS (six, NOT committed; frames looked at, NOT SEEN AT SPEED): wide Charge filled and swept, wide Stampede
+open and filled, upright phone Charge filled and Stampede filled.
+
+PICKS for the lead to list (I do not edit work/PICKS.md): 61 the train's step and where its units come in
+(numbers.ts CHEVRON.stepOf; ENEMIES-behaviours.md l.115, the approved FX6-4); 62 the filled chevron's shape and
+the lever (CHEVRON.filled, fillBroadOf, fillLineOf; the ruling's "about half the painted breadth", settings
+l.137); 63 the swept wash's strength (CHEVRON.sweptOf 0.5; no line of the plan names it).
+
+QUESTIONS, each with my pick: (1) the lever: the lead's working pick is FILLED; mine too for a crossing (the
+train), and on a short lane only with D2 cured. (2) D2's cure: on a lane too short for the step the two stand
+as near as their surrounds let (my pick), or one alone. (3) the swept wash: my pick NO (D4, D5): the filled
+two alone, or way B stays on short lanes.
+
+NOT DONE: the reduced-motion step (settings l.103); the line for kit/REQUESTS.md (after the look is ruled);
+the Bolt's track (next, red first, a sheet first). Disk: 3.4 GB free at 3:00 PM MT (old stills and probes of
+mine deleted at 2:41 PM MT to stay over 3 GB). Takes: 0 made, 0 kept. Working minutes: 3,457 at 3:07 PM MT.
+
 ## THE GUST'S SETTLE: THE HAND-IN's whole run on the union with main c2535c66 (T48 landed) (Dec 5, 2026, 2:32 PM MT)
 
 The lead, 1:19 PM MT: "T48 LANDED at 1:14 PM MT: main = c2535c667522c30a533a7c697ab913909764f26d ... MERGE
