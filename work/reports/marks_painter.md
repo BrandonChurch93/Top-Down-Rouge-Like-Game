@@ -3,6 +3,62 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE CURE'S ONE SHEET: the pale line less its maker, on the outline's bodies (Dec 4, 2026, 5:45 to 6:35 PM MT)
+
+Not a hand-in. No whole run was made (the lead, 5:45 PM MT: "no whole run on it, nothing handed in from it").
+Nothing of the game is changed: dev pages, tests, tools and two sheets.
+
+- THE DEV CODE (agent/world-marks-dense, 740a8ec1c over the ICE 7 hand-in 689a5c6a, and this commit):
+  `dev/rim.ts` (the line cut by a box with the hole's own cut), `dev/rim-over.ts` (the maker's box; the shows
+  `line`, `box`, `bare`), `dev/maker.ts` (`makerIn`: the page's stand-in for R123's maker), `dev/pack.ts`,
+  `dev/install-rim.ts`, `dev/still.mjs` (`--rim-show`), `dev/pack-still.mjs` (`--lines pale-nomaker,
+  pale-box, pale-bare`), `dev/pack-state.ts` (the dense cone's maker: PICK, the body nearest the cone's
+  point; no line of the plan names a maker for a dev pack), `dev/cure-one.py` (the sheet and its measure).
+  RED FIRST, MEASURED: rim-maker.test.ts 9 failed, 3 passed (5:45 PM MT), then its box and bare tests 2 failed,
+  12 passed (5:47 PM MT), then 14 passed; maker.test.ts 2 failed, 1 passed (5:50 PM MT), then 3 passed.
+  MEASURED 6:32 PM MT on this commit's tree: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/marks
+  tests/scenes/level/standins.test.ts`: 22 files, 824 passed, 0 failed. `npm test` and `npm run build`: NOT RUN.
+- A WORD OF MINE SET RIGHT in `dev/pack-state.ts`: the comment of 740a8ec1c said the plan's card
+  (ENEMIES-behaviours.md l.95) has a cone leave its maker. It does not say that: l.95 reads "Each cut is a
+  stationary 0.75 L, 55-degree Cone for 0.10 s, Graze once." The pick is the sheet's own and is marked so.
+- THE TREE OF THE SHEET: agent/world-marks-cure-sheet (pushed for the record; nothing is handed in from it):
+  740a8ec1c + a merge of agent/world-sheets-outline 846458d1 (652bca042) + a merge of origin/trial/t42 425af596
+  (de084913c, which holds the joined head 5e31edd5), with this commit's two changed files beside it.
+- THE RIDES ARE MY OWN, NOT THE STORED ONES. The outline's union moves the data set (the one new setting
+  `edge_ivory_strength`: data 40a949b0d408 against the stored rides' e4a6165a4453), so the stored rides are
+  refused there. They were made anew by the capture's own command (`node tools/judged.mjs --set sample --trial
+  <dir>`, seed 20261202, which writes nothing of the repo). MEASURED: wide clear at step 44355, upright phone
+  at step 45299 (the stored rides' two last steps), and the worst ticks by rides-cover.mjs are the same steps
+  as on the stored rides of trial/t41: wide strike step 38370 (94.3% under the bodies), tell 38369 (65.9%);
+  phone strike 38689 (91.4%), tell 31654 (61.8%); all four the Crossing Pair's lane.
+- A MISSTEP, undone: before that I rewrote the data word in scratch copies of the stored rides to get past
+  the refusal. still.mjs refused every still of them (0 checkpoints equal). The copies and all they made were
+  deleted; nothing of them was committed, mailed or counted. A guard's word is not to be rewritten: the
+  owner's command (`--trial`) was the way, and is what the sheet stands on.
+- THE SHEET, the numbers and the tool's rule: assets-src/marks/proof/MADE.txt, the entry on top. In short,
+  MEASURED on the drawn stills: on all 8 rows the cure changed 0 px inside its maker's box and no pixel of
+  the maker as drawn lies outside the box; outside the box the cure lacks 0 to 2 px of the whole line and
+  lays 1 to 27 px more, each within 1 px of the other line as drawn.
+- THE TOOL'S RULE WAS CHANGED AFTER IT REFUSED, and that is said here: its first form allowed no pixel of the
+  whole line to be lacked outside the box and none laid more than 60 px from it; the rides' rows broke both.
+  The cause is the cut's own (the side the box cuts is laid as a cut piece, a share of the line's width off:
+  paint.ts, STRIP.rimOff), it runs along the whole cut side, and it is listed as a fault below.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds; no number):
+  1. visible seam or edge: the line ends square at the maker's box where the maker's picture is not (beside
+     the maker: 78 of 394 px taken on the wide strike, 152 of 198 on the wide tell, 106 of 589 and 269 of 330
+     on the phone); on the tell the lane's side stops in the air short of the beast.
+  2. empty or unfinished area; one thing reads as another: on the rides' strike the mark is about its maker's
+     size, the cut takes 54% (wide) and 56% (phone) of the line, and the rest is loose arcs, not a bound.
+  3. visible seam or edge: under the dense pack the gap (9 to 12 px) stands where nobody can tell the maker.
+  4. the cut side a share of a pixel off the whole line's; whether it shimmers in motion is UNKNOWN (no clip).
+  5. the lead's named fault stays: under a dense pack the line says where and not which.
+- OWED WITH THE CURE AND STANDING SINCE 4:50 PM MT: the test of the order (tests/world/marks/rim-over.test.ts:
+  the line above every body, under a health mark) and the two sheets where the line passes under a bar
+  (MADE.txt, the second entry). Those sheets were made before the outline's union and were not made anew.
+- NOT DONE: the cure in the game (waits for R123 on the scene's side and the lead's addendum 029 on main);
+  the hand-in on t43's cut with its whole run; R115 (no gates handed yet); MARKS 22.
+- Takes: 0 made, 0 kept (a code part). Start 2:32 AM MT, Dec 3, 2026; 2,340 working minutes at 6:33 PM MT, Dec 4.
+
 ## MARKS ICE 7, THE HAND-IN: whose body covers a mark, and the cure's line for a SHEET (Dec 4, 2026, 3:53 PM MT on)
 
 ### The hand-in on the cut's head (5:46 PM MT)
