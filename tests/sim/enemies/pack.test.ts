@@ -14,6 +14,7 @@ import { settingNumber } from '../../../src/data/index';
 import { solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { DataId, Enemy, Solid, Vec } from '../../../src/sim/contract/index';
 import { bodyDef, bodyId, gaitSpeed } from '../../../src/sim/enemies/bodies';
+import { openPack, packStep } from '../../../src/sim/enemies/pack';
 import { RIDE_LIMIT_MS, makeBed } from './driver';
 import type { Bed } from './driver';
 
@@ -166,5 +167,23 @@ describe('the pack: a pursuing crowd keeps the separation\'s room', () => {
       last = now;
     });
     expect(parted).toBe(true);
+  });
+
+  it('a stride that would end on another body\'s very place is not taken: the body keeps the place it had, with no direction made up (the lead\'s ruling of Dec 5, 2026, 4:54 AM MT)', { timeout: RIDE_LIMIT_MS }, () => {
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    // A pair that already stands under the distance, a radius apart: the stride of the second is the whole way to the first.
+    expect(R).toBeLessThan(WANT);
+    const first = bed.put(SWARMER, 'regular', { x: rider.x + 3 * (R + R), y: rider.y });
+    const second = bed.put(SWARMER, 'regular', { x: first.pos.x + R, y: rider.y });
+    const stride = (): Vec => {
+      const pack = openPack(bed.ctx, [first, second]);
+      pack.now = 1;
+      return packStep(pack, { ...second.pos }, { ...first.pos }, [], { ...rider }, { x: -1, y: 0 });
+    };
+    const held = stride();
+    expect(held).toEqual({ x: second.pos.x, y: second.pos.y });
+    // The same again: nothing of chance in it.
+    expect(stride()).toEqual(held);
   });
 });
