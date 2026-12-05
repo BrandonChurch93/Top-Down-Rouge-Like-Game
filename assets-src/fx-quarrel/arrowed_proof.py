@@ -53,7 +53,7 @@ def flights_of(still, bare, shots, px, srgb):
 
 def fills():
     """The code arrow's own three paints, read from dev/quarrel.ts (shaft, head, vane)."""
-    src = open(os.path.join(ROOT, 'src', 'world', 'effects', 'dev', 'quarrel.ts')).read()
+    src = open(os.path.join(ROOT, 'src', 'world', 'effects', 'shots.ts')).read()
     out = []
     for k in ('shaft', 'head', 'vane'):
         v = int(re.search(r'\n  %s: 0x([0-9a-f]{6}),' % k, src).group(1), 16)

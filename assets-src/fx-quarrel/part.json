@@ -12,11 +12,6 @@
       "name": "quarrel",
       "file": "pieces/quarrel.png",
       "from": "original/t1_quarrel.png"
-    },
-    {
-      "name": "quarrel-mask",
-      "file": "pieces/quarrel-mask.png",
-      "from": "original/t1_quarrel.png"
     }
   ]
 }

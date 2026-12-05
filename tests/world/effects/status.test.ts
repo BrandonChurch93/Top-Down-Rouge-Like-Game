@@ -61,8 +61,8 @@ describe('the marks and the data', () => {
     const lines: string[] = [];
     const n = installEffects({ paint: (pack, kind, look, form) => { lines.push([pack, kind, look, form].join('|')); }, frameInfo: book, ANY: '*' });
     expect(n).toBe(lines.length);
-    // the three lines after them are a regular's swing (swing.test.ts), the War Banner's outline (banner.test.ts) and the pennant (pennant.test.ts)
-    expect(lines.slice(-STATUS_LOOKS.length - 3, -3)).toEqual(STATUS_LOOKS.map((l) => `${PACK}|${STATUS_KIND}|${l}|*`));
+    // the four lines after them are a regular's swing (swing.test.ts), the War Banner's outline (banner.test.ts), the pennant (pennant.test.ts) and an enemy's shot (shots.test.ts)
+    expect(lines.slice(-STATUS_LOOKS.length - 4, -4)).toEqual(STATUS_LOOKS.map((l) => `${PACK}|${STATUS_KIND}|${l}|*`));
     expect([...STATUS_LOOKS]).toEqual(['slowed', 'stunned', 'gold']);
   });
   it('the painter of index.ts is the mark with the data\'s facts', () => {

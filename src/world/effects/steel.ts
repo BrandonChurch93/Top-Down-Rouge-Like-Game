@@ -58,6 +58,21 @@ export const LOOK = {
   guardScale: 1.1,
   /** A hit's spark stands this far above the hit's place, in painted body radii: on the chest, not at the feet. */
   hitLift: 1.1,
+  /**
+   * ON A BIG BODY (the lead's ruling of Dec 5, 2026, 2:58 AM MT on the giants' painter's finding, "a pale blue
+   * dome round the giant's feet with a spark at its middle": "on a body of a big form (giant, lord, a lord's
+   * part) a guarded hit lays THE GLINT ALONE, no ring, at the body's mid height on the side the blow came from,
+   * its size kept; the hit's spark is lifted the same way"). The scene's item says the struck body's form and,
+   * as `size2`, its radius (the scene's T47; before it both are empty and nothing here answers).
+   * PICK B1 (the item says the radius alone, no height): the mid height is `bigMid` of the body's radius above
+   * its ground point (a big body is painted about two of its radii tall: the Ogre's top.json over his radius).
+   * PICK B2 ("on the side the blow came from"): `bigSide` of the radius back along the blow's way from the
+   * body's ground point, so the spark stands on his flank towards the knight and inside his outline. A hit
+   * no blow of the knight's made is given the way 0 by the scene (src/scenes/level/kinds.ts, NO_BLOW_ANGLE)
+   * and so stands as a blow from his left; a way that is no number stands on his middle line.
+   */
+  bigMid: 1,
+  bigSide: 0.6,
   /** The second, smaller spray to the other side (FX4-3_m1: two and three arcs a body). */
   secondSpray: 0.7,
   /** The heart of a death's flash is gone by this share of the death (FX4-2_m1 has it, _m2 has none). */
@@ -150,12 +165,26 @@ function wayOf(item: WorldItem): readonly [number, number] {
   const a = item.angle;
   return Number.isFinite(a) ? [Math.cos(a), Math.sin(a)] : [0, 0];
 }
+/**
+ * Where the spark of a hit stands: over the hit's place by `hitLift` of a painted body's radius (the chest of
+ * a regular); on a big body (LOOK.bigMid, bigSide; `big`) at its mid height on the side the blow came from.
+ */
+export function sparkAt(item: WorldItem, unitL: number): { x: number; y: number; big: boolean } {
+  const r = item.size2;
+  if (!BIG_FORMS.has(item.form) || !(r > 0)) return { x: item.x, y: item.y - unitL * LOOK.hitLift, big: false };
+  const [ux, uy] = wayOf(item);
+  return { x: item.x - ux * r * LOOK.bigSide, y: item.y - uy * r * LOOK.bigSide - r * LOOK.bigMid, big: true };
+}
 /** A blow this near to straight up or down the screen names no side: the body's id says it. */
 const NO_SIDE = 1e-6;
 /** The forms whose body is an elite's (src/sim/contract/types.ts l.457). */
 const ELITES: ReadonlySet<string> = new Set(['elite', 'namedElite']);
-/** The forms whose body plays a long death of its own and has its spray at the end of it (bigDeathSpray). */
-const BIG_FORMS: ReadonlySet<string> = new Set(['giant', 'boss', 'part']);
+/**
+ * The forms of a big body (src/scenes/level/kinds.ts, FORMS_OF_KIND: a giant; a boss or lord; a part of one):
+ * its body plays a long death of its own and has its spray at the end of it (bigDeathSpray), and a hit's spark
+ * stands at its mid height (sparkAt).
+ */
+export const BIG_FORMS: ReadonlySet<string> = new Set(['giant', 'boss', 'part']);
 /** 1 until `from`, then down to 0 at `to`. */
 const fadeBetween = (t: number, from: number, to: number): number => (t <= from ? 1 : clamp01((to - t) / (to - from)));
 /** 1 until `from`, then down to 0 at 1. */
@@ -228,15 +257,15 @@ export function hitSpark(book: FrameBook, settings: SettingsOf, unitL: number): 
     const set = settings(sink);
     const bright = set.brightness;
     const k = LOOK.hitScale;
-    const y = item.y - unitL * LOOK.hitLift;
+    const { x, y } = sparkAt(item, unitL);
     const rot = shareOf(item.id, 1) * TURN;
     const piece = shareOf(item.id, 2) < 0.5 ? 'spark-1' : 'spark-2';
-    heart(sink, book, piece, item.x, y, k * mix(LOOK.hitGrow, thrown(t)), false, rot, (1 - t * t) * bright);
+    heart(sink, book, piece, x, y, k * mix(LOOK.hitGrow, thrown(t)), false, rot, (1 - t * t) * bright);
     // the embers fly on the way the blow went (R15: `angle`, the scene's reading of the blow)
     const [ux, uy] = wayOf(item);
     const far = unitL * LOOK.hitThrow * thrown(t);
     if (!kept(item.id, 7, set.dust)) return;
-    debris(sink, book, 'embers', item.x + ux * far, y + uy * far, k * mix(LOOK.ringGrow, thrown(t)), shareOf(item.id, 3) < 0.5, rot, fadeAfter(t, LOOK.fadeFrom) * thrown(t) * bright);
+    debris(sink, book, 'embers', x + ux * far, y + uy * far, k * mix(LOOK.ringGrow, thrown(t)), shareOf(item.id, 3) < 0.5, rot, fadeAfter(t, LOOK.fadeFrom) * thrown(t) * bright);
   };
 }
 
@@ -246,11 +275,13 @@ export function guardSpark(book: FrameBook, settings: SettingsOf, unitL: number)
     const t = clamp01(item.t);
     const bright = settings(sink).brightness;
     const k = LOOK.guardScale * mix(LOOK.guardGrow, thrown(t));
-    const y = item.y - unitL * LOOK.hitLift;
+    const { x, y, big } = sparkAt(item, unitL);
     const flip = shareOf(item.id, 1) < 0.5;
     const first = 1 - clamp01(t / LOOK.fadeFrom);
-    heart(sink, book, 'guard-1', item.x, y, k, flip, 0, first * bright);
-    debris(sink, book, 'guard-2', item.x, y, k, flip, 0, (1 - first) * fadeAfter(t, LOOK.fadeFrom) * bright);
+    heart(sink, book, 'guard-1', x, y, k, flip, 0, first * bright);
+    // the broken ring lies round a regular's body; round a big body's feet it read as a dome: the glint alone (LOOK.bigMid)
+    if (big) return;
+    debris(sink, book, 'guard-2', x, y, k, flip, 0, (1 - first) * fadeAfter(t, LOOK.fadeFrom) * bright);
   };
 }
 

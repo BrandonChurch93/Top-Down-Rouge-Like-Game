@@ -143,3 +143,11 @@ Painted in the style of image 1: painterly brush strokes, rich colour, crisp rea
 
 "YES, a sheet first ...: the painted quarrel laid INSIDE the code arrow's own two lines, the grey fill giving way to the paint, the lines keeping the arrow's corners. No take." Look `arrowed` of `src/world/effects/dev/quarrel.ts` (the kept slim piece of take 1 at its true size over the arrow's own dark paint; `arrowedwide`: the piece's breadth grown to the arrow's, measured, not shown). `arrowed_proof.py` makes the sheet and `proof/quarrel-arrowed-measured.json`. No new take, no new piece, no byte of any pack.
 
+## In the game: arrowed (the lead, Dec 5, 2026, 6:15 AM MT)
+
+"YES, build arrowed. Why: it reads as an arrow where fitted reads as a pill; it keeps the paint inside the two lines and free of danger colour; the fit and the gauge pass in the four windows ... Built in your own part with what the scene hands a shot today." No take. Written Dec 5, 2026, 6:43 AM MT.
+
+- The painter stands in `src/world/effects/shots.ts` (it stood as `src/world/effects/dev/quarrel.ts`, which now hands its names on); `shotPainter` is named by `src/world/effects/index.ts` for the kind `shot`.
+- `part.json` (it waited as `part.waits.json`) holds ONE frame, `quarrel` (`pieces/quarrel.png`, cut from take 1 by `cut.py`). `pieces/quarrel-mask.png` stays in the folder and is in no pack: the outline that hugged the piece (looks `hugged`, `fitted`) is not the game's.
+- The sheets' builder's count with that one frame (its mail of Dec 5, 2026, 6:42 AM MT, MEASURED by its packer on its tree of main 5c604899): the common pack 231 frames (230 before), one sheet 2048x1692, 13,860,864 bytes of picture memory, 0 bytes more; the sheet's file 3,736 bytes more; the ledger 279.3 MB of 300, unmoved; land 1's pack untouched.
+- `sheet_proof.py` and `arrowed_proof.py` read the arrow's length and paints from `src/world/effects/shots.ts` now (one path each; no sheet was made again).

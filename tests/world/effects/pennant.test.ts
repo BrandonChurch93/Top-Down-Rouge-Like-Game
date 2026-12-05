@@ -40,11 +40,11 @@ const cloths = (parts: Part[]): Part[] => parts.filter((p) => p.shape === 'tri')
 const motes = (parts: Part[]): Part[] => parts.filter((p) => p.shape === 'diamond');
 
 describe('the pennant and the data', () => {
-  it('is named by installEffects for the kind status and its own look, in every form, the last line of all', () => {
+  it('is named by installEffects for the kind status and its own look, in every form, the last line but the shot\'s', () => {
     const lines: string[] = [];
     const n = installEffects({ paint: (pack, kind, look, form) => { lines.push([pack, kind, look, form].join('|')); }, frameInfo: () => null, ANY: '*' });
     expect(n).toBe(lines.length);
-    expect(lines.at(-1)).toBe(`${PACK}|${STATUS_KIND}|${RALLIED_LOOK}|*`);
+    expect(lines.at(-2)).toBe(`${PACK}|${STATUS_KIND}|${RALLIED_LOOK}|*`);
     expect(lines.filter((l) => l.includes(`|${RALLIED_LOOK}|`))).toHaveLength(1);
   });
   it('reads its size and the pulse\'s time by name: an overhead status mark\'s size and the elite Banner\'s card', () => {

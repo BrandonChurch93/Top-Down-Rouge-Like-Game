@@ -82,7 +82,7 @@ def ratio(a, b):
 
 
 # the quarrel's length as a share of the plan's most (the sheet's pick Q1), read off the painter's own file
-QUARREL_LEN = float(re.search(r'^\s*len:\s*([0-9.]+),', open(os.path.join(ROOT, 'src', 'world', 'effects', 'dev', 'quarrel.ts')).read(), re.M).group(1))
+QUARREL_LEN = float(re.search(r'^\s*len:\s*([0-9.]+),', open(os.path.join(ROOT, 'src', 'world', 'effects', 'shots.ts')).read(), re.M).group(1))
 
 
 def gauge(still, bare, contour, near=None):
