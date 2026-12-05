@@ -1,0 +1,124 @@
+{
+  "what": "the flash made at the draw, the painter's side: one tick three ways (assets-src/body-common/flash-proof.py)",
+  "tree": "TREE: 22ce9a367ccbce4d7cbe822931625b3c509974e3, no uncommitted file of src/ or assets-src/",
+  "seed": 20261202,
+  "starter": "longbow",
+  "rider": "meet",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "close": 1,
+  "windows": {
+    "wide": {
+      "width": 1920,
+      "height": 1080,
+      "tick": 33203,
+      "clockS": 553.3833333333333,
+      "bodiesHanded": 94,
+      "flashes": 37,
+      "madeAtTheDraw": 37,
+      "storedLayersInMade": 0,
+      "kinds": {
+        "white": 8,
+        "wash": 5,
+        "other": 24
+      },
+      "pixelsMadeOffNone": 8296,
+      "pixelsStoredOffNone": 8296,
+      "pixelsMadeOffStored": 18,
+      "pixelsMadeOffStoredOverClose": 0,
+      "largestOffOf255": 1,
+      "pxPerL": 80,
+      "basePxPerL": 80,
+      "zoom": 1,
+      "sha256": {
+        "made": "725ef216133f913ea62c7c5f707ad9dd5391889ace445f21b03dd9164bb361b2",
+        "stored": "5a80698f24d8ae93ae65e78b8b1ff3d50648374bff7cb10662420b10b888f0c4",
+        "none": "f1157d4e494da44ee089aa7293166e0089f1dafb467ddc8a1198db95c3e5ab54"
+      }
+    },
+    "ipad": {
+      "width": 2048,
+      "height": 1536,
+      "tick": 11544,
+      "clockS": 192.4,
+      "bodiesHanded": 35,
+      "flashes": 29,
+      "madeAtTheDraw": 29,
+      "storedLayersInMade": 0,
+      "kinds": {
+        "white": 4,
+        "wash": 1,
+        "other": 24
+      },
+      "pixelsMadeOffNone": 8496,
+      "pixelsStoredOffNone": 8496,
+      "pixelsMadeOffStored": 9,
+      "pixelsMadeOffStoredOverClose": 0,
+      "largestOffOf255": 1,
+      "pxPerL": 98.53444594169613,
+      "basePxPerL": 98.53444594169613,
+      "zoom": 1,
+      "sha256": {
+        "made": "24013afab53ff07d11d456e7021d5829a53aec6fb34483fb21a1b515082b70f7",
+        "stored": "b2baa72f1f69667cd0bc9d3bcd1951d38636e4a3c9ecdb4963c51dcc315f2eac",
+        "none": "9fec5e6806fffbf47ff7491bd3c05980bd161173a726d2e2d00211c5c015926b"
+      }
+    },
+    "phoneUpright": {
+      "width": 1179,
+      "height": 2556,
+      "tick": 33256,
+      "clockS": 554.2666666666667,
+      "bodiesHanded": 97,
+      "flashes": 43,
+      "madeAtTheDraw": 43,
+      "storedLayersInMade": 0,
+      "kinds": {
+        "white": 17,
+        "wash": 2,
+        "other": 24
+      },
+      "pixelsMadeOffNone": 28837,
+      "pixelsStoredOffNone": 28837,
+      "pixelsMadeOffStored": 98,
+      "pixelsMadeOffStoredOverClose": 0,
+      "largestOffOf255": 1,
+      "pxPerL": 96.44169222903548,
+      "basePxPerL": 96.44169222903548,
+      "zoom": 1,
+      "sha256": {
+        "made": "ecdcb30992cce2a57d219f862008cd23d8a221f2e934d72607c84894e244d3e4",
+        "stored": "1118dd0d4cb6d79ef629dd32844115214629127f5eb65cf11d9c999082c9fc8a",
+        "none": "7aa329e33a2815d759869dfa00b8bde2c2de73afbf1cc38e4a31134fb3b42ee1"
+      }
+    },
+    "phoneSideways": {
+      "width": 2556,
+      "height": 1179,
+      "tick": 33193,
+      "clockS": 553.2166666666667,
+      "bodiesHanded": 104,
+      "flashes": 54,
+      "madeAtTheDraw": 2,
+      "storedLayersInMade": 52,
+      "kinds": {
+        "white": 4,
+        "wash": 2,
+        "other": 48
+      },
+      "pixelsMadeOffNone": 9819,
+      "pixelsStoredOffNone": 9818,
+      "pixelsMadeOffStored": 15,
+      "pixelsMadeOffStoredOverClose": 0,
+      "largestOffOf255": 1,
+      "pxPerL": 96.44169222903547,
+      "basePxPerL": 96.44169222903547,
+      "zoom": 1,
+      "sha256": {
+        "made": "1a12060647d6925722e69260c2a63c19f47a40214454d2acbb4cceb18d8d7a4c",
+        "stored": "39ff0dbd212be4cd7a9e60d6afcb96575e42fd09117553a69c97a502f339f98e",
+        "none": "92fe448a99533abba73fc90f13cf875e95cf24bbe86652c214a6882d9a25d3f2"
+      }
+    }
+  }
+}

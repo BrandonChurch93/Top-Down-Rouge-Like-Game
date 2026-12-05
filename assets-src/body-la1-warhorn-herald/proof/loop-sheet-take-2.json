@@ -1,0 +1,67 @@
+{
+ "take": "original/t2_move.png",
+ "takeSha256": "c7c05dfc730acf652460c34b45c6947848e29f6dc011fe219c48b398053b949e",
+ "stepHz": 60,
+ "gait": "Slow",
+ "keys": 4,
+ "posesPerS": 6,
+ "ticksAKey": [
+  10,
+  10,
+  10,
+  10
+ ],
+ "loopTicks": 40,
+ "factor": 0.14085778781038377,
+ "pxPerL": 80,
+ "heightsPx": [
+  74,
+  75,
+  74,
+  75
+ ],
+ "widthsPx": [
+  63,
+  50,
+  53,
+  55
+ ],
+ "soldierPx": [
+  63,
+  63,
+  63,
+  64
+ ],
+ "anchor": "weight",
+ "headFromColumnPx": {
+  "stance": [
+   -12.464882943143813,
+   -11.529739776951672,
+   -12.684587813620071,
+   -7.76241134751773
+  ],
+  "weight": [
+   -6.665161648490088,
+   -7.591797574108295,
+   -8.244202021534248,
+   -7.044791398917045
+  ]
+ },
+ "mate": {
+  "body": "Boar Raider",
+  "rev": "067b3dac1851e296e473389541e1adfe6750e69b",
+  "gait": "Walk",
+  "keys": 4,
+  "posesPerS": 8
+ },
+ "sheet": "Dusk Knight - The Warhorn Herald, the walk of take 2 as a loop tick by tick at the game's size on land 1's floor beside the Boar Raider - 3410x2260.jpg",
+ "bytes": 2641711,
+ "quality": 92,
+ "film": {
+  "name": "Dusk Knight - The Warhorn Herald, the walk of take 2 as a loop, 3 s at the game's size and at 300 percent beside the Boar Raider - 842x340.mp4",
+  "bytes": 475039,
+  "frames": 180,
+  "differentPictures": 16,
+  "committed": false
+ }
+}
