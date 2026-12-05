@@ -440,15 +440,19 @@ const wallsDev = {
   },
   /**
    * THE GROUND WITHOUT THE RULES' BODIES, for a sheet that must read a walking body back from the DRAWN picture
-   * (the still with it against the still without): the scene is shown a COPY of the state that holds no enemy.
-   * The rules' state is not touched. `false` gives the run's own state back. Gives how many the rules hold.
+   * (the still with it against the still without): the scene is DRAWN a COPY of the state that holds no enemy.
+   * The rules' state is not touched, and the scene is not shown the tick again: what the scene holds of this
+   * tick (its camera, its shake, what it remembers of the ticks before) is the same in the two pictures, so they
+   * differ in the bodies alone. `false` gives the run's own state back. Gives how many the rules hold.
    */
   bare(on: boolean): number {
     const st = need().state;
-    if (!on) { shown = null; scene.tick(st, []); return st.enemies.length; }
-    shown = { ...st, enemies: [] } as State;
-    scene.tick(shown, []);
+    shown = on ? ({ ...st, enemies: [] } as State) : null;
     return st.enemies.length;
+  },
+  /** The shake of the last picture drawn (the scene's own: src/scenes/level/view.ts, shake): its move in L, its roll, its most move in L. */
+  shake(): { x: number; y: number; roll: number; amplitudeL: number } {
+    return (scene as LevelView).shake();
   },
   /**
    * STAND-IN MARKS OF THIS PAGE, for a sheet that must show a mark lapping a wall: the scene is shown a COPY of

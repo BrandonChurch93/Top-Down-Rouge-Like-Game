@@ -19,7 +19,8 @@
 //                    DECK); the files ...-deck-...; without it the same ride shows the field's floor
 //   --wait <s>       after the ride the knight stands for so many seconds of the rules' clock (what falls lies where it fell)
 //   --walk <n>       n stills of the place at n ticks one after the other, `...-walk-0` to `...-walk-<n-1>` (the knight
-//                    stands, the rules alone move what moves), and `...-walk-bare`, the last tick without the rules' bodies;
+//                    stands, the rules alone move what moves), and beside each `...-walk-<k>-bare`, that tick without the
+//                    rules' bodies (the scene's camera and shake are the tick's own in both);
 //                    --walk-from <tick>: the first of them is that tick's (the knight stands on until then)
 //   --probe <s>      no still: after the ride and the wait the knight stands for so many seconds more and the rules' bodies
 //                    inside the view are printed every sixth tick (to find the tick at which a body walks over a place)
@@ -267,13 +268,13 @@ try {
       standIns = { laid, count, rules };
     }
     // --walk <n>: n stills of this place at n ticks one after the other (the first is this tick's), the knight
-    // standing, the rules alone moving what moves; then one still of the last tick WITHOUT the rules' bodies (a copy
-    // of the state that holds no enemy), against which a sheet reads a walking body back from the drawn picture.
+    // standing, the rules alone moving what moves; beside each one still of that tick WITHOUT the rules' bodies (a
+    // copy of the state that holds no enemy), against which a sheet reads a walking body back from the drawn picture.
     let walk = null;
     if (typeof a.walk === 'string') {
       const n = Number(a.walk);
       if (!Number.isInteger(n) || n < 2) throw new Error('--walk names how many ticks, two or more');
-      walk = { ticks: [], bare: null };
+      walk = { ticks: [] };
       // --walk-from <tick>: the knight stands on until the rules' clock holds that tick, and the first still is its
       const from = typeof a['walk-from'] === 'string' ? Number(a['walk-from']) : got.tick;
       if (!Number.isInteger(from) || from < got.tick) throw new Error(`--walk-from names a tick at or after this one (${got.tick})`);
@@ -282,12 +283,15 @@ try {
         if (now.tick !== from + k) throw new Error(`--walk: the rules' clock holds tick ${now.tick}, not ${from + k} (the run is over?)`);
         const kind = `walk ${k}`;
         shots.push([kind, await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
-        walk.ticks.push({ kind, ...now });
+        const shake = await page.evaluate(() => window.wallsDev.shake());
+        // the same tick WITHOUT the rules' bodies: the scene is drawn a copy of the state that holds no enemy and
+        // is not shown the tick again, so its camera and its shake are this tick's in both pictures
+        const held = await page.evaluate(() => window.wallsDev.bare(true));
+        shots.push([`${kind} bare`, await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
+        const shakeBare = await page.evaluate(() => window.wallsDev.shake());
+        await page.evaluate(() => window.wallsDev.bare(false));
+        walk.ticks.push({ kind, ...now, shake, bare: { kind: `${kind} bare`, bodiesOfTheRulesLeftOut: held, shake: shakeBare } });
       }
-      const held = await page.evaluate(() => window.wallsDev.bare(true));
-      shots.push(['walk bare', await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
-      await page.evaluate(() => window.wallsDev.bare(false));
-      walk.bare = { kind: 'walk bare', tick: walk.ticks[n - 1].tick, bodiesOfTheRulesLeftOut: held };
     }
     let walls = null;
     if (withWalls) {
