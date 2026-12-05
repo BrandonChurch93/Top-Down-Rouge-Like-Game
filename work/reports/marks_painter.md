@@ -3,6 +3,109 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## LAND 1, the Rallying Roar's gust: red first, on a dev lay, a sheet for each window; NOTHING WIRED (Dec 5, 2026, 7:50 AM MT)
+
+The order (the lead, 3:56 AM MT, point 3, last in the player's order: "the Roar's gust (level 6)"; said
+again 7:30 AM MT: "NEXT as you pick: the Roars gust, red first, a sheet"). Built on 7c3548c3 (which holds
+main 5c604899, T46). One commit, this one.
+
+**THE PLAN'S WORDS** (read in this tree): game-plan/ENEMIES-bosses.md l.500 (card W2, Tell) and l.502
+(Strike); game-plan/LEAD-RULINGS.md l.415, LR328 (2), (7), (8); game-plan/boss-cards/LA1-borderland-keep.md
+l.143. No approved picture shows it (the card: "To be drawn"). They stand word for word on the sheets.
+
+**WHAT IS BUILT.** `gust(it, sink)` of the new `src/world/marks/gust.ts`; `GUST` and `gustCard()` of
+numbers.ts (PICK 52); `warning()` of paint.ts hands the look `gust` to it; trail.ts's `grain` is exported
+(the floor's own chance by place, no clock). All of it code, no picture.
+THE WORD AS BUILT (no builder hands it yet): a row `warning` of look `gust`; `x`, `y` the banner's foot;
+`x2`, `y2`, `size2` the ring's middle and wall. THE STRIKE (`form` live): `size` is how far the gust's front
+is from the banner (the role's own figure: src/sim/boss/warlord.ts, `gust`). THE TELL: `t` the share of the
+tell run, `size` the radius of the body that stands on the foot (nought: a banner alone).
+THE STRIKE: the floor about the banner holds places of litter (rows, a seed each by its place). A place is
+lifted on the tick the rules' front reaches it: a puff (two to four lobes of stepped dust discs, a paler
+heart each) or, one place in `strawEvery`, a straw (a box that turns). It stands just inside the front, is
+carried out slower than the front (`drift`), so it falls back through the card's depth and is gone at the
+back; it comes over `rise` of its life and thins over `fall`. A place that would lie nearer than `apartL`
+to litter already in the air is bare. Every part lies whole between the rules' front and the card's depth
+behind it. Nothing is laid before the card's start, past its reach, or beyond the ring wall.
+THE TELL: `footFlecks` flecks and `footStraws` straws going round small ways between the body's rim and
+`footL` beyond it. No ring line, no band edge, no fill, no glow, no danger colour: three tones, the trail's
+two dust tones (PICK 48) and a straw tone.
+The painter never throws; an item with a number that is none lays nothing.
+
+**PICK 52** (numbers.ts, `GUST`; no line of the plan gives a size, a spacing or a tone of the litter): all
+of `GUST` but its `look`, `card` and the two dust tones. The straw tone: the lightest tenth of land 1's
+floor inside the ring (196, 153, 87; a tool's reading of the dev still LA1-wide-arms-nobody.png of main
+5c604899: STATED) a third of the way to the neutral cue's off-white. LAND 1's litter alone.
+
+**RED FIRST, and every edit of a test after its red.** `tests/world/marks/gust.test.ts`, 15 tests written
+before the paint, on a stub: 11 failed, 4 passed (the file was born 7:24:54 AM MT by the disk; the run
+right after it). EDITS AFTER THE RED, all said (they stand at the head of the test file too):
+(1) "the same disc a little later" is found by its size nearest its bearing (within 0.05 rad), not at one
+bearing to 1e-9: a lobe stands beside its puff's middle.
+(2) two tests ADDED with the painter: SEPARATED (no two things nearer than `apartL`) and "never a long bare
+stretch" (`bareMostL`). `underLeast` went down from 0.12 to 0.08 while the puffs were small, and is BACK AT
+0.12 with the final numbers: the bound of the first red stands as written.
+(3) one test ADDED red first of its own (about 7:31 AM MT by my note, not read back from a file: 1 failed,
+17 passed of 18): with a body on the foot (`size` = the data's `enemy_boss_body_radius_L`) the tell's
+litter lies outside the body and within `footL` beyond it. Before it the tell lay under the Warlord.
+(4) a `box` is read as the sink lays it: as long and as thick as its two sizes. The test first took them
+for halves and the painter agreed with it; the first stills showed the straws at half size. Both mended.
+(5) "a thing in so much of the round" asks by a name of its own (`thingEveryL`), not half the places'
+spacing: the places now lie far closer than things can, so the old wording asked what `apartL` forbids.
+THE NUMBERS WERE TUNED ON STILLS, after green: the first stills showed about 2,500 px of litter in two
+million (specks). Second numbers: puffs 0.26 to 0.36 L, places close, `drift` 0.9, stronger alphas.
+MEASURED now: `npx vitest run tests/world/marks/gust.test.ts`: 1 file, 18 passed, 0 failed, 0 skipped
+(7:45 AM MT). `npx tsc --noEmit`, alone: exit 0. The quick list (tests/world/marks, the scene's stand-ins
+test, the floors' walls test), alone: 40 files, 1,257 passed, 0 failed, 0 skipped (55 s; ended 7:49 AM MT).
+NOT RUN on this rev: the whole `npm test`, `npm run build` (no hand-in: a sheet to the lead first; the
+whole run rides the ONE hand-in for T48 on the main T47 lands on). A red a whole run would find is not
+known to me.
+
+**THE DEV LAY** (src/world/marks/dev/: gust-lay.ts, gust-hand.ts, gust-still.mjs, gust-sheet.py,
+gust-faults.txt; pack-state.ts and pack.ts gained the lay `gust`). No builder of the scene lists the gust
+and the role keeps the banner's place and the front's distance in its own bag, which the scene does not
+read: the page hands the painter one item after the arena. THE WARLORD IS A STAND-IN (land 1's giant boar
+raider with a boss's radii, standing still); THE GUARDS ARE STAND-INS; NO BANNER is drawn (the pack holds
+none). The stand-in is read back from the drawn picture (1.77 L by 2.26 L wide). The banner stands off the
+ring's middle, as the Warlord would.
+44 stills (22 shots, two windows) by `node src/world/marks/dev/gust-still.mjs --lands LA1 --windows
+wide,phoneUpright`, alone, exit 0, written 7:41:37 to 7:42:08 AM MT by the disk, after gust.ts's last edit
+(7:41:07); numbers.ts was edited after them in its comments and in `underLeast`, a test's bound that no
+painter and no dev file reads. Chromium 159.0.8154.6 headless, drawn in software. Not committed (out/).
+
+**READ FROM THE STILLS** (gust-sheet.py: a tool's figures, STATED; whole in
+assets-src/marks/proof/gust-sheet-read.txt). The stills set side by side differ, each from each: 105 pairs
+of 15 in each window (differ.py, `refuse_equal`): MEASURED by the tool that makes the sheet.
+Wide, the strike at 15, 35, 55, 75, 95, 100 hundredths of its way: the front as drawn 0.88, 2.08, 3.27,
+4.47, 5.66, 5.95 L from the banner; 0.30 to 0.33 L deep as drawn (the card: 0.4 L); 7, 23, 37, 55, 40, 36
+things; the broadest 0.36 L; 1,278 to 8,893 px of litter of 2,073,600; 0 px beyond the ring wall in every
+still; the litter (181, 160, 114) on a floor (147, 129, 49) at 55: contrast 1.47 to 1.58 to 1; of the
+round 0.26, 0.41, 0.42, 0.44, 0.24, 0.23 holds litter (the last two: the wall cuts the round, the banner
+stands off the middle); the longest bare stretch 1.7, 0.6, 1.4, 0.9 L while the round is whole.
+The guards at 55: 6,890 px of litter with them and without: in this still no guard stands on a puff.
+The tell at 20, 50, 80 hundredths: 237, 453, 407 px in 5, 9, 7 things (12 are laid: the rest lie under the
+stand-in's picture), 0.61 to 0.93 L from the foot. A banner alone: 456 px, out to 0.31 L.
+The upright phone: the same things, 1,855 to 12,932 px.
+
+**WHAT A FRESH EYE WOULD FAULT** (kinds of kit/FAULTS.md; whole on the sheets, G1 to G10). No number.
+G1 hard to see: specks with the ring whole in the window; only motion makes a front of them. G2 a puff
+reads as a pebble or cotton. G3 puffs of one size at one distance can read as a dotted ring. G4 flat:
+stepped hard-edged discs at 300%. G5 the tell is small and half under the body. G6 grey-white more than a
+road's tan; the straw reads as a blade of grass. G7 a body on a puff hides it (no case in these stills).
+G8 whether it pops at the game's speed no still says. G9 bare stretches; the gust dies at the near wall
+long before the far one. G10 a question: 0 to 6 L from the banner, or to the ring wall.
+NOT SHOWN: motion, sound, the real Warlord, banner and guards, the guards' gold rim (the bodies'
+builder's), a prop or hazard in its way, a gate, the seven other lands' litters, the Herald's horn.
+
+**PROOFS** (assets-src/marks/proof/): `Dusk Knight - Marks Roar gust wide on main 5c604899 - 2812x2210.png`
+(1,929,137 B), `Dusk Knight - Marks Roar gust phone upright on main 5c604899 - 3094x2969.png`
+(2,484,679 B), `gust-sheet-read.txt`. Takes: 0 made, 0 kept.
+
+**QUESTIONS, each with my pick.** (a) the word as built, handed by the scene from the role's bag in T48 or
+later: yes. (b) nothing laid beyond the ring wall, the card's 6 L from the banner else: yes. (c) how pale
+and how many: as shown until it is seen in motion. (d) the seven other lands' litters: not built; after
+land 1's stands. (e) the tell's litter outside the body's rim: yes.
+
 ## LAND 1, the entry marks of Call to Arms and Rookery Call: red first, on a dev lay, a sheet for each window; NOTHING WIRED (Dec 5, 2026, 7:19 AM MT)
 
 The order (the lead, 3:56 AM MT, point 3): "the entry marks of Call to Arms and Rookery Call", next in the

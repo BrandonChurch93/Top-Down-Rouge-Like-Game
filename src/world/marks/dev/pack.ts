@@ -29,6 +29,7 @@ import type { LineShow } from './line-game';
 import { castOver, stripesOffered } from './patch-cast';
 import { trailOver, trailsHanded } from './trail-hand';
 import { entriesHanded, entryOver } from './entry-hand';
+import { gustOver, gustsHanded } from './gust-hand';
 import { shadeDeeper, shadeUnder, shadesTurned } from './block-under';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -69,6 +70,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   trailOver(asked.lay === 'trail' && asked.word !== false ? state : null);
   // The entry marks of a boss's call by hand (dev/entry-hand.ts): asked of the lay `entry` alone, with `how`.
   entryOver(asked.lay === 'entry' && asked.how ? state : null, asked.how ?? 'plain');
+  // The Roar's gust by hand (dev/gust-hand.ts): asked of the lay `gust` alone, with `gust`.
+  gustOver(asked.lay === 'gust' && asked.gust === true ? state : null);
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;
@@ -129,6 +132,8 @@ const packDev = {
   trailsHanded,
   /** How many entry marks the page handed the painter since it began (dev/entry-hand.ts). */
   entriesHanded,
+  /** How many gusts the page handed the painter since it began (dev/gust-hand.ts). */
+  gustsHanded,
   /** How many marks the page laid with the block's shadow under the wash since it began (dev/block-under.ts). */
   shadesTurned,
   /** How many second items of a danger mark (R123) reached the page while a view was set. */

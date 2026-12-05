@@ -503,6 +503,86 @@ export const TRAIL = {
   dust: 0xb99f80, light: mixRgb(0xcdb290, NEUTRAL.inner, 1 / 2), shade: mixRgb(0x9f876d, 0x000000, 1 / 2),
 } as const;
 
+// THE RALLYING ROAR'S GUST (card W2, game-plan/ENEMIES-bosses.md l.500: "nothing is drawn on the floor but
+// litter stirring at the banner's foot ... On release a neutral gust spreads from the banner, 0 to 6 L:
+// separated puffs of the land's own litter, thin and pale, with no ring line, no band edge, no fill, no glow
+// and no danger colour"; l.502 "the gust grows from the banner to the ring wall; its front of separated
+// puffs is 0.4 L deep and has no line and no edge"; LEAD-RULINGS.md l.415, LR328 (2) "things in motion
+// (puffs, flecks), never a line or band that travels", (8) "LA1 road dust and straw", "which the painter may
+// choose within the land's palette"; the LA1 card l.143). All of it is code (gust.ts).
+//   `look`: the look of the row `warning` that is the gust: `x`, `y` the banner's foot; in the strike
+//     (`form` 'live') `size` how far the gust's front is from the banner (the role's own word:
+//     src/sim/boss/warlord.ts, `gust`), in the tell `t` the share of the tell run; `x2`, `y2`, `size2` the
+//     ring's middle and its wall where the scene hands them (nothing is laid beyond the wall). The scene
+//     lists none yet: every picture of it is a dev lay's until its builder says yes.
+//   `card`: the kit's card whose Tell (`from_L`, `to_L`) and Strike (`deep_L`) are read by name (gustCard).
+// PICK 52 (no line of the plan gives a size, a spacing or a tone of the litter):
+//   `rowL`, `alongL`: THE PLACES of the floor's litter about the banner: a row in so much of the way out, a
+//     place in so much of a row's round. `asideOf`: how far a place may lie off its turn along the row, a
+//     share of `alongL`. `fewest`: the fewest places of a row. The places lie far closer than the litter
+//     can: `apartL`: SEPARATED: a place whose litter would lie nearer than this to litter lifted before it,
+//     while both are in the air, is bare. So the front wears as much litter as can lie apart, and which
+//     places are bare is the floor's own, the same at every tick.
+//   `puffL`: a puff's breadth, least and most: under the front's depth, so that a puff lies WHOLE in the
+//     front (a test holds it) and has room to fall back through it.
+//   `drift`: THINGS IN MOTION: a puff is lifted as the front reaches its place and is carried out with it,
+//     slower than the front by this share of the front's own way, so it falls back through the front's
+//     depth and is gone at its back; the next litter is lifted ahead. No puff rides the front all the way:
+//     nothing of one shape travels over the floor (LR328 (7)).
+//   `rise`, `fall`: a thing's strength over its life: it comes over the first share of it and thins over
+//     the last, so the front has no edge ahead and none behind (l.502 "no line and no edge").
+//   `lobes` (fewest, most), `lobeOfPuff`, `steps`, `stepIn`, `stepAlpha`, `lightOfLobe`, `lightAlpha`: a
+//     puff's discs, as the trail's (PICK 47), a step fewer and no shade under it: thin and pale (l.500).
+//     A lobe is never less than half its puff across (so the lobes of one puff touch and it is one thing).
+//   `strawEvery`, `strawL`, `strawThinL`, `strawAlpha`, `strawTurns`: one place in so many holds a straw
+//     and no puff; a straw's length, its thickness and strength, and how many turns it tumbles in its life.
+//   `footL`, `footFlecks`, `footStraws`, `footTurns`, `fleckL`, `fleckAlpha`: THE TELL: so many flecks of
+//     dust and so many straws stirring within so much of the banner's foot, each going round its own small
+//     way so many turns in the tell; a fleck's breadth and strength.
+//     `footOff`: about a banner that stands alone, the nearest a thing's way lies to the pole, a share of
+//     the foot's reach. With a body on the foot (the item's `size`) the litter lies between the body's rim
+//     and `footL` beyond it.
+//   `faint`: a part weaker than this is not laid.
+//   A TEST'S BOUNDS: `underLeast`, `underMost`: the share of the front's round under litter at its fullest
+//     depth: enough to read as a gust, never so much that it is a band. `thingEveryL`: a thing in so much
+//     of the round at the least. `bareMostL`: the longest stretch of the round with no litter at any depth.
+//     `partsMost`: the most parts a gust may be.
+//   THE FIRST NUMBERS were smaller and fewer (puffs 0.14 to 0.26 L, a place in 1.1 L): the first stills
+//     (Dec 5, 2026) showed some 2,500 px of litter in two million, specks a fresh eye does not see. These
+//     are the second: broader puffs, the places close, the bare ones left to `apartL`.
+//   The tones: `dust` and `light` are the trail's (PICK 48: the game's own dust, so that the gust, the trail
+//     and the dust of a blow are one dust). `straw`: the lightest tenth of land 1's floor inside the ring
+//     (196, 153, 87, MEASURED Dec 5, 2026 on the dev still out/work/marks/entry/LA1-wide-arms-nobody.png of
+//     main 5c604899, a tool's reading) a third of the way to the neutral cue's off-white: within the land's
+//     palette (LR328 (8)) and paler than the floor it lies on. LAND 1's litter alone: the seven other
+//     lands' (dead leaves, marsh mist, sand, powder snow, ash, petals, stone dust) are not built.
+export const GUST = {
+  look: 'gust', card: 'W2',
+  rowL: 0.08, alongL: 0.25, asideOf: 0.2, fewest: 3, apartL: 0.08,
+  puffL: [0.26, 0.36], drift: 0.9, rise: 0.15, fall: 0.3,
+  lobes: [2, 4], lobeOfPuff: [0.55, 0.75], steps: 2, stepIn: 0.6, stepAlpha: 0.42, lightOfLobe: 0.8, lightAlpha: 0.35,
+  strawEvery: 4, strawL: 0.22, strawThinL: 0.035, strawAlpha: 0.9, strawTurns: 0.75,
+  footL: 0.35, footOff: 0.35, footFlecks: 8, footStraws: 4, footTurns: 1.5, fleckL: 0.11, fleckAlpha: 0.7,
+  faint: 0.03, underLeast: 0.12, underMost: 0.6, bareMostL: 2.25, thingEveryL: 0.7, partsMost: 900,
+  dust: TRAIL.dust, light: TRAIL.light, straw: mixRgb(0xc49957, NEUTRAL.inner, 1 / 3),
+} as const;
+
+/** What the kit says of the gust: where it starts, how far it goes and how deep its front is; null where it names none (never a throw). */
+export interface GustRead { readonly fromL: number; readonly toL: number; readonly deepL: number }
+let gustRead: GustRead | null | undefined;
+export function gustCard(): GustRead | null {
+  if (gustRead !== undefined) return gustRead;
+  try {
+    const fromL = kitCardNumber(GUST.card, 'Tell', 'from_L');
+    const toL = kitCardNumber(GUST.card, 'Tell', 'to_L');
+    const deepL = kitCardNumber(GUST.card, 'Strike', 'deep_L');
+    gustRead = fromL >= 0 && toL > fromL && deepL > 0 ? { fromL, toL, deepL } : null;
+  } catch {
+    gustRead = null;
+  }
+  return gustRead;
+}
+
 let fuseRead: { count: number; ticks: number } | null | undefined;
 /**
  * The card's fuse marks: how many, and the ticks each burns (the role's own rounding of the card's seconds,

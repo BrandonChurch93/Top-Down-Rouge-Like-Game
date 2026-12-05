@@ -15,6 +15,7 @@ import { layTrail } from './trail-lay';
 import { blockCard, layBlock } from './block-lay';
 import { callCard, layCall } from './entry-lay';
 import type { EntryHow } from './entry-hand';
+import { layRoar } from './gust-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -84,7 +85,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -149,6 +150,15 @@ export interface Asked {
   riderAt?: { x: number; y: number };
   near?: boolean;
   how?: EntryHow;
+  /**
+   * Of the lay `gust` alone (dev/gust-lay.ts: the Warlord's Rallying Roar in its locked ring, a stand-in for
+   * its body on the banner's foot; `marks` 'tell' at the `share` of its tell run, or 'live' with the gust's
+   * front at the `share` of its way; `pack` other than 'none': bodies of the pack in the gust's way, the
+   * guards; `nobody`: no stand-in; `near`: the window on the rider). `gust`, read by the page and not the
+   * state (dev/gust-hand.ts): the gust is handed to the painter; left out: the picture as the game draws
+   * the Roar today.
+   */
+  gust?: boolean;
   /** Of the lay `block` alone, read by the page and not the state (dev/block-under.ts): the shadow is laid under the wash, a sheet's alone. */
   under?: boolean;
   /** Of the lay `block` alone, read by the page and not the state: the shadow at the sheet's offer of a deeper strength (dev/block-under.ts, OFFER). */
@@ -160,6 +170,17 @@ export interface Asked {
  * its middle (off the line to any mark, and clear of every mark by more than the card's length).
  */
 const ENTRY = { rider: { x: 0.3, y: 0.42 } } as const;
+
+/**
+ * The lay `gust`, the page's own and no number of the game: where the Warlord stands with its banner and
+ * where the rider stands, in the ring's radius from its middle (the banner off the middle, so that the gust
+ * meets the wall on one side first); the guards, each a bearing in turns about the banner and how far from
+ * it, a share of the gust's reach.
+ */
+const ROAR = {
+  stand: { x: -0.22, y: -0.12 }, rider: { x: 0.5, y: 0.42 },
+  guards: [[0.02, 0.3], [0.2, 0.5], [0.36, 0.22], [0.55, 0.42], [0.72, 0.34], [0.88, 0.62]],
+} as const;
 
 /** What `packState` builds: the state, the tick of the still, and the middle of each pack on the ground. */
 export interface PackState { state: State; tick: number; at: { x: number; y: number }[] }
@@ -310,6 +331,28 @@ export function packState(asked: Asked, aspect: number): PackState {
     state.view.y = look.y;
     // The ring's middle, the rider's place, then every mark: the sheet reads the picture there.
     return { state, tick, at: [{ x: 0, y: 0 }, rider, ...laid.marks] };
+  } else if (asked.lay === 'gust') {
+    const r = settingNumber('boss_arena_radius_L');
+    const rider = { x: ROAR.rider.x * r, y: ROAR.rider.y * r };
+    const stand = { x: ROAR.stand.x * r, y: ROAR.stand.y * r };
+    const laid = layRoar(state, { middle: { x: 0, y: 0 }, stand, rider, tick, live: asked.marks === 'live', share: asked.share ?? 0, body: asked.nobody !== true });
+    const guards: { x: number; y: number }[] = [];
+    if (asked.pack !== 'none') {
+      // The guards (bodies of the pack, laid by hand: the land's own guards are the roles'), inside the ring.
+      ROAR.guards.forEach(([turn, share], k) => {
+        const a = turn * Math.PI * 2;
+        const g = { x: stand.x + Math.cos(a) * share * laid.reach, y: stand.y + Math.sin(a) * share * laid.reach };
+        if (Math.hypot(g.x, g.y) >= r) return;
+        guards.push(g);
+        hold(k % 2 === 0 ? placeHound(state, g.x, g.y) : placeBoar(state, g.x, g.y));
+      });
+    }
+    const look = asked.near ? rider : { x: 0, y: 0 };
+    state.view.x = look.x;
+    state.view.y = look.y;
+    // The ring's middle, the rider's place, the banner's foot, a point of the ring wall, then every guard: the
+    // sheet reads the picture there.
+    return { state, tick, at: [{ x: 0, y: 0 }, rider, stand, { x: r, y: 0 }, ...guards] };
   } else if (asked.lay === 'trail') {
     const laid = layTrail(state, v.w >= v.h, asked.ridden ?? 0, asked.on === true, asked.nobody !== true);
     // The Runner's place, then every place of its trail, nearest first: the sheet reads the picture there.

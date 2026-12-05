@@ -25,7 +25,7 @@ const GRAIN = 4096;
 interface Place { readonly x: number; readonly y: number }
 
 /** A number from 0 up to 1 of a place's own, the same wherever and whenever it is asked; `salt` makes another of the same place. */
-function grain(p: Place, salt: number): number {
+export function grain(p: Place, salt: number): number {
   let a = Math.imul(Math.round(p.x * GRAIN) | 0, 0x9e3779b1) ^ Math.imul(Math.round(p.y * GRAIN) | 0, 0x85ebca6b) ^ Math.imul(salt + 1, 0xc2b2ae35);
   a ^= a >>> 15;
   a = Math.imul(a, 0x2c1b3c6d);
