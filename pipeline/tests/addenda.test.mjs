@@ -29,8 +29,11 @@ test('addenda: every line of a list under the heading of a row is a setting of t
       const [, name, number, unit] = m;
       assert.equal(settings[name].kind, 'number', name);
       assert.equal(settings[name].value, Number(number), name);
-      assert.equal(settings[name].raw, unit ? `${number} ${unit}` : number, name);
-      assert.equal(settings[name].unitInValue, unit, name);
+      // a unit in round brackets is the form of the plan's own cards (`name` = 0.50 (s)): the number with that unit, as the plan's settings hold one
+      const card = /^\(([^()]+)\)$/.exec(unit ?? '');
+      assert.equal(settings[name].raw, card ? number : unit ? `${number} ${unit}` : number, name);
+      assert.equal(settings[name].unitInValue, card ? undefined : unit, name);
+      assert.equal(settings[name].unit, card ? card[1] : undefined, name);
       assert.deepEqual({ file: prov[name].file, line: prov[name].line, source: prov[name].source, heading: prov[name].heading }, { file: `${dir}/${file}`, line: i + 1, source: 'addendum', heading }, name);
       assert.ok(Object.hasOwn(manifest.sources, prov[name].file), `${prov[name].file} is a source of the manifest`);
     }
@@ -62,6 +65,22 @@ test('addenda: the reader stops by name when a file, a heading or a line no long
   stops(read, whereText.replace(heading, heading.replace(/^#+ /, '')), /is no heading/);
   stops(read, whereText + rows[0].join('\t') + '\n', /has a row already/);
   stops(read, whereText.replace(/^[^\n]*/, 'file\theading'), /the header must be/);
+});
+
+// The form of the plan's own cards, `name` = 0.50 (s): addendum 022 writes its setting so ("written in the form of
+// the plan's own cards"). The reader gives the number with the unit of the brackets, in the shape of a setting of
+// the plan that has a unit; what stands before the brackets must be one bare number.
+test('addenda: a value with its unit in round brackets is the number with that unit, as a setting of the plan holds one', () => {
+  const where = { path: 'where.tsv', text: 'addendum_file\theading\twhy\nzz.md\t## The setting\ta test\n' };
+  const made = (valueText) => readAddendaSettings((p) => (p === 'zz/zz.md' ? `# A test\n\n## The setting\n\n- \`zz_test_share\` = ${valueText}\n` : null), 'zz', {}, where);
+  const withUnit = Object.entries(settings).find(([n, s]) => prov[n].source !== 'addendum' && s.kind === 'number' && s.unit !== undefined && s.unitInValue === undefined && /^\d+\.\d+$/.test(s.raw));
+  assert.ok(withUnit, 'a setting of the plan that is a number with a unit');
+  const [, plan] = withUnit;
+  assert.deepEqual(made(`${plan.raw} (${plan.unit})`).values.zz_test_share, plan);
+  const stops = (valueText) => assert.throws(() => made(valueText), (e) => e instanceof AddendumSettingError && /does not read as a value/.test(e.message), valueText);
+  stops(`as the painter measures (${plan.unit})`);
+  stops(`${plan.raw} px (${plan.unit})`);
+  stops(`${plan.raw} ()`);
 });
 
 // An addendum that says in its own words that the data reads its line "by a row of" the where file has that row

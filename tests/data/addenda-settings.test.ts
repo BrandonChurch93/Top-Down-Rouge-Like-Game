@@ -32,7 +32,10 @@ describe('the settings of the kit\'s addenda', () => {
         lines++;
         expect(laid, name).toContain(name);
         expect(settingNumber(name as SettingName), name).toBe(Number(number));
-        expect(settings[name as SettingName].unitInValue, name).toBe(unit);
+        // a unit in round brackets is the form of the plan's own cards: the number with that unit
+        const card = /^\(([^()]+)\)$/.exec(unit ?? '');
+        expect(settings[name as SettingName].unitInValue, name).toBe(card ? undefined : unit);
+        expect((settings[name as SettingName] as { unit?: string }).unit, name).toBe(card ? card[1] : undefined);
         expect(prov[name!]!.line, name).toBe(i + 1);
       }
     }

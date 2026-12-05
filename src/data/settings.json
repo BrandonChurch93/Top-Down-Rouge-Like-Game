@@ -997,6 +997,13 @@
     "raw": "owned weapon rank 3, new weapon 2 (first two hands 3), recipe relic 2, other relic 1",
     "value": null
   },
+  "censer_smoke_alpha_max_outside_mark": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.55",
+    "unit": "share",
+    "value": 0.55
+  },
   "chainbearer.haul_tell_s": {
     "kind": "number",
     "parsed": true,

@@ -167,6 +167,7 @@ export type SettingName =
   | "cap_toughness_convert"
   | "card_input_delay_s"
   | "card_weights"
+  | "censer_smoke_alpha_max_outside_mark"
   | "chainbearer.haul_tell_s"
   | "chainbearer.snag_open_s"
   | "chariot.glint_s"
