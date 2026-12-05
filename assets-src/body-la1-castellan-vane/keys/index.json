@@ -149,6 +149,16 @@
    "boxBroad": 1.1865,
    "row": "passed-in/p3-four.json"
   },
+  "t5_p3rest.png": {
+   "size": 1.025,
+   "agrees": 0.83,
+   "boxTall": 1.0162,
+   "boxBroad": 1.0478,
+   "row": "passed-in/p3-rest-3.json",
+   "sizeOf": "p3-rest-1",
+   "yardstickSize": 0.995,
+   "yardstickAgrees": 0.751
+  },
   "t1_p3hooktell.png": {
    "size": 1.085,
    "agrees": 0.532,
@@ -200,12 +210,22 @@
    "boxBroad": 1.0183,
    "row": "passed-in/p3-four.json"
   },
-  "t1_p3thrustmid.png": {
-   "size": 1.01,
-   "agrees": 0.746,
-   "boxTall": 1.0123,
-   "boxBroad": 1.0245,
-   "row": "passed-in/p3-four.json"
+  "t1_p3tellhead.png": {
+   "size": 1.045,
+   "agrees": 0.715,
+   "boxTall": 1.0602,
+   "boxBroad": 1.0414,
+   "row": "passed-in/p3-thrust-tell.json",
+   "sizeOfEach": {
+    "p3-v2-tell-1": {
+     "size": 1.05,
+     "agrees": 0.763
+    },
+    "p3-v2-tell-2": {
+     "size": 1.04,
+     "agrees": 0.648
+    }
+   }
   },
   "t1_p3thrust.png": {
    "size": 0.995,
@@ -213,6 +233,16 @@
    "boxTall": 1.0153,
    "boxBroad": 1.0122,
    "row": "passed-in/p3-four.json"
+  },
+  "t3_p3recopenhead.png": {
+   "size": 1.025,
+   "agrees": 0.796,
+   "boxTall": 1.0185,
+   "boxBroad": 1.0414,
+   "row": "passed-in/p3-thrust-recopen-3.json",
+   "sizeOf": "p3-v2-recopen-1",
+   "yardstickSize": 1.025,
+   "yardstickAgrees": 0.658
   },
   "t2_gates.png": {
    "size": 1.025,
@@ -1271,22 +1301,22 @@
    "stance": 188.5
   },
   "p3-rest-1": {
-   "sheet": "original/t2_p3flinch.png",
-   "sheetSha256": "a96ca9ccd8c453c1057bb2ab0147e152195829c63e2e08581c3caaa62ed50801",
+   "sheet": "original/t5_p3rest.png",
+   "sheetSha256": "9456b2a8b73ad804e5d4f081470210201cef116d34e82189d1a7ce5e059a9d25",
    "sheetBox": [
-    1733,
-    119,
-    2127,
+    1132,
+    124,
+    1521,
     671
    ],
-   "factor": 1.11476,
+   "factor": 1.10865,
    "box": [
-    838,
-    485,
-    439,
-    615
+    837,
+    494,
+    431,
+    606
    ],
-   "stance": 161.5
+   "stance": 163.0
   },
   "p3-v5-tell-1": {
    "sheet": "original/t1_p3hooktell.png",
@@ -1623,24 +1653,6 @@
    ],
    "stance": 138.5
   },
-  "p3-v2-tell-1": {
-   "sheet": "original/t1_p3thrusttell.png",
-   "sheetSha256": "a59df3e3c0c94fbc126d5a90a214144fab41fa50bb1f5185f264d9865047a19c",
-   "sheetBox": [
-    620,
-    242,
-    933,
-    660
-   ],
-   "factor": 1.25754,
-   "box": [
-    868,
-    574,
-    394,
-    526
-   ],
-   "stance": 132.5
-  },
   "p3-v2-tell-3": {
    "sheet": "original/t1_p3thrusttell.png",
    "sheetSha256": "a59df3e3c0c94fbc126d5a90a214144fab41fa50bb1f5185f264d9865047a19c",
@@ -1677,23 +1689,41 @@
    ],
    "stance": 175.0
   },
-  "p3-v2-tell-2": {
-   "sheet": "original/t1_p3thrustmid.png",
-   "sheetSha256": "59e7c3591417d7741bf0842d937e927e8b8dad4273d5e97a9f53233d9f0ac16e",
+  "p3-v2-tell-1": {
+   "sheet": "original/t1_p3tellhead.png",
+   "sheetSha256": "8909257003dc96a0d50846b9b79ef415e06305d5279f98ff8a1b703043d90439",
    "sheetBox": [
-    1085,
-    233,
-    1503,
-    656
+    564,
+    160,
+    917,
+    645
    ],
-   "factor": 1.26376,
+   "factor": 1.08225,
    "box": [
-    784,
-    565,
-    528,
-    535
+    864,
+    575,
+    382,
+    525
    ],
-   "stance": 216.5
+   "stance": 135.5
+  },
+  "p3-v2-tell-2": {
+   "sheet": "original/t1_p3tellhead.png",
+   "sheetSha256": "8909257003dc96a0d50846b9b79ef415e06305d5279f98ff8a1b703043d90439",
+   "sheetBox": [
+    1051,
+    173,
+    1523,
+    644
+   ],
+   "factor": 1.09266,
+   "box": [
+    780,
+    585,
+    516,
+    515
+   ],
+   "stance": 220.0
   },
   "p3-v2-strike-2": {
    "sheet": "original/t1_p3thrust.png",
@@ -1732,22 +1762,22 @@
    "stance": 154.0
   },
   "p3-v2-recopen-1": {
-   "sheet": "original/t1_p3thrust.png",
-   "sheetSha256": "f5c0ee2fb1e41cb25fba01f30c74b01ca5cd1e480b7fc936277e544ffb27b537",
+   "sheet": "original/t3_p3recopenhead.png",
+   "sheetSha256": "42ffa1af48354bcdad4a44a7fc2540603757ce66555f50f40d417fe493030bd9",
    "sheetBox": [
-    1778,
-    180,
-    2100,
-    632
+    665,
+    170,
+    1039,
+    675
    ],
-   "factor": 1.28282,
+   "factor": 1.10865,
    "box": [
-    840,
-    520,
-    413,
-    580
+    838,
+    540,
+    415,
+    560
    ],
-   "stance": 160.0
+   "stance": 162.5
   },
   "gate1-3": {
    "sheet": "original/t2_gates.png",
