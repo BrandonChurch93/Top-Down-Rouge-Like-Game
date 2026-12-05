@@ -2,6 +2,37 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## A red of mine on T47's join, cured in the test: the second ride of R114 takes another land (Dec 5, 2026)
+
+Written at 08:41 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. The order: the lead's mail of 7:55 AM MT. The orders: the lead's mails of 7:55 AM, 8:11 AM (the cure ruled YES) and 8:26 AM MT (the limit ruled YES). ONE commit, 5e234620268dce755ecac6aa78cd31c4432005a7, its one parent the join 11bc7acd50621b4051ab46a0148687c158743d02, pushed as branch agent/weapons-t47-cure (MEASURED: `git ls-remote`); it moves tests/sim/weapons/steel_pulse_loop.test.ts alone (MEASURED: `git show --name-only`); no line of src. This section lives on agent/weapons, in a commit that moves this file alone.
+
+- THE RED (MEASURED by the tools' builder in its whole run on 11bc7acd, told by the lead): steel_pulse_loop.test.ts, 1 red of 8, "the ride has what is asked: a body its owner stopped at the wall of the locked ring, and a body in the air"; the file's line: LA2.10, seed 20261202: pulses 45; capsules 25; took the push 25 (whole 25); in a locked ring 21, stopped at its wall 0; in the air 0; capsules whose end is not the body's place 0.
+- IT IS THE RIDE THAT MOVED, NOT A RULE. MEASURED on 11bc7acd at 07:55 MT: tests/sim/weapons/mutation.test.ts and steel_pulse_landed.test.ts, 68 of 68; the made clauses of the rule are mutation.test.ts l.429 (the wall of a locked ring stops it short), l.440 (a ring that is not locked stops nothing), l.448 and l.457 (a body in the air). And every ride below ends every capsule at the body's place. What went was the bed's two witnesses: each stood on ONE body of that seed's ride on the rules before (named thin in my hand-in for T47), and the round's rules (the pack, the elites) move every ride.
+- THE SEARCH, MEASURED on 11bc7acd: eleven rides of mine, and the red's own line beside them as told (STATED) (a scratch copy of the file's own ride, one ride a process, three and four at a time, so no time of them counts; the scratch is not kept). Each line: level, seed: capsules; in a locked ring; stopped at its wall; in the air. Every ride: 0 capsules whose end is not the body's place, no throw.
+  - LA2.10, 20261202: 25; 21; 0; 0 (the red's own line).
+  - LA2.10, 20261203: 41; 34; 0; 0.
+  - LA2.10, 20261204: 35; 12; 0; 0.
+  - LA2.10, 20261205: 93; 10; 0; 1.
+  - LA1.10, 20261202: 41; 12; 0; 0.
+  - LA3.10, 20261202: 68; 7; 0; 2.
+  - LA3.10, 20261203: 0 capsules (56 pulses pushed no body).
+  - LA4.10, 20261202: 56; 0; 0; 0.
+  - LA5.10, 20261202: 172; 1; 0; 2.
+  - LA6.10, 20261202: 101; 0; 0; 2.
+  - LA7.10, 20261202: 315; 16; 1 (a helper Light Pack Flanker); 6 (six Light Fliers). THE ONE THAT SHOWS BOTH.
+  - LA8.10, 20261202: 132; 6; 0; 0.
+- THE CURE, TEST ONLY: `RING_LAND`, a named PICK of the bed (the land whose last level the second ride takes: 7, found by the search above; where the test rides, as the seed is, no number of a rule). `theLastLevel()` reads that land's last level from the data. The asking is word for word as it was: both witnesses are demanded of the real loop's ride, and every capsule's end is asked to the last bit. To undo: the land of the first ride.
+- MEASURED, the file alone on the commit's tree, nothing beside it:
+  - (a) with `GIT_NO_LAZY_FETCH=1` exported: `npx vitest run tests/sim/weapons/steel_pulse_loop.test.ts`, 8 of 8, 08:25:17 to 08:32:51 MT, 452.3 s.
+  - (b) without it: the same command, 8 of 8, 08:32:51 to 08:40:30 MT, 457.1 s.
+  - Both print the same two lines. LA2.5, seed 20261202: pulses 31; capsules 76; took the push 76 (whole 73, stopped short 3, not moved at all 0); gone before their move 0; ends off the body's place 0. LA7.10, seed 20261202: pulses 72; capsules 315; took the push 315 (whole 312); in a locked ring 16, stopped at its wall 1; in the air 6; ends off the body's place 0.
+  - `npx tsc --noEmit` on the tree: 0 (08:40 MT, alone).
+  - THROWN AWAY: one run before these, 8 of 8 in 457.3 s, on the words before the limit moved; its clock times were not kept. It is no proof of the commit.
+- THE LIMIT, a limit of the test and no asking of the game: `FILE_MS` 480,000 -> 900,000 ms, in the same commit, the reason in the file. MEASURED: the LA7.10 ride's test takes 258.9 s and 261.2 s where the file as a whole takes 452 to 457 s, so 480,000 left under 30 s to spare.
+- WHAT IS THIN, said again: the wall's witness stands on ONE body of one ride (1 body in 12 rides on these rules); a later round that moves this ride may take it away, and then the test goes red though no rule failed. RULED by the lead at 8:11 AM MT, for T48, early, as a child of the landed main: the knight steered by the test's hand to a pulse's reach inside the locked ring's wall, on the real loop (no rule stubbed, the real ring, the real births; only the input is the test's), so the witness does not hang on one body of one seed. NOT BUILT yet.
+- WHY NOT SEEN BEFORE THE JOIN: this file was in no quick list of mine ridden on the union; I rode it on main's rules and on the trial head of T46.
+- NOT RUN: the whole `npm test` on 5e234620; the weapons folder on it; `npm run build`; no other file of the tree.
+
 ## A finding run down for the lead: one ride of the riders' table, main against the join of T47 (Dec 5, 2026)
 
 Written at 07:51 MT (24-hour clock, read at the writing). The order: the lead's mails of 7:40 AM and 7:48 AM MT. Nothing was cured and nothing was written in either tree. No file of mine moved; src/data/MANIFEST.json NOT moved by me.
