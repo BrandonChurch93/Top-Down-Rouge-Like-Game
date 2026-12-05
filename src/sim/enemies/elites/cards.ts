@@ -669,7 +669,9 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       heading: h, line, form: 'rally', forms, waits, stays: zone ? ticks(seconds) : 0,
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
-        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, ...(look ? { neutral: look } : {}), make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
+        // An aura's locked ring stands through the card's Strike (the lead's ruling of Dec 5, 2026, 6:15 AM MT):
+        // its live time is the Strike's; a ring with no word ends with its tell.
+        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: look === 'aura' ? ticks(n('strike_s')) : 0, ...(look ? { neutral: look } : {}), make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
       rally: { who, reach: n('reach_L'), targets, ticks: ticks(seconds), speedOnly, refresh: refreshKey ? ticks(n(refreshKey)) : 0, pushCap },
       when: (look) => (look.regulars(n('range_L'), who).length > 0 && (other < 0 || look.cool(other)) ? look.lock() : null),
@@ -927,7 +929,8 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
         // The ring about her raft is the contract's neutral 'aura' (R71): "plus one broken bone-green aura circle
         // (3.00 L radius) for 1.20 s" (l.207); the lead's ruling of Dec 5, 2026, 5:55 AM MT, "with the two auras
         // (LA3 Drowned Toll, LA8 Harmonic Cadence)". Her children's circles are the summon's (../play, 'spot').
-        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, neutral: 'aura', make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
+        // It stands locked through the card's Strike (the lead's ruling of 6:15 AM MT): its live time is the Strike's.
+        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: ticks(n('strike_s')), neutral: 'aura', make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
       summon,
       rally: { who: WALKERS, reach: n('reach_L'), targets: n('targets'), ticks: ticks(n('duration_s')), speedOnly: false, refresh: 0, pushCap: null },

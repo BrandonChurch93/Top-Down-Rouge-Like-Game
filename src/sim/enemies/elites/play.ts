@@ -560,7 +560,11 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
   // that ends on the tick its tell does, so it is drawn as a tell and never hurts (as the module's Bolt line).
   // PICK (the cards give a strike's time and, for most, no shorter time of harm): a mark with no time of its
   // own hurts for the whole strike; a `once` hazard lands one hit in it.
-  const endAt = m.cls ? liveAt + Math.max(1, m.live) : liveAt;
+  // The lead's ruling of Dec 5, 2026, 6:15 AM MT ("for a cast of the kind aura the rules hand the mark a live
+  // length of the cards Strike ..., so the locked ring stands through the strike"): a neutral mark whose card
+  // gives it a live time (./cards.ts: an aura's, its card's Strike) lies live for it and still never hurts
+  // (its effect is 'none'); one with none ends with its tell, as before.
+  const endAt = m.cls ? liveAt + Math.max(1, m.live) : liveAt + m.live;
   const h = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: m.cls ?? 'Graze', phase: 'tell', shape: laid.shape,
     liveAt, endAt, once: true, raw: m.cls ? host.raw(m.cls) : 0,
