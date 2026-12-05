@@ -2,6 +2,55 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 4:08 PM MT: T50 begun: the forecast holds a regular's tougher form; seams on the child; F6 answered
+
+NOT A HAND-IN. afab6d071e94a8997d05bc60f316aa3594650444 (branch agent/packs-t50, pushed) is a child of the T49
+hand-in's report commit 4d011571 and holds main c2535c66 (T48), not the main T49 will land. Its whole run is
+owed after T49 lands and that main is merged.
+
+THE ORDER (the lead, 3:31 PM): the tougher cure is T50, written against the knight's painter's b4f8abcc, whose
+two tougher parts say the regular's form in the tougher tier's picture. THE WORD, agreed with the knight's
+painter (my mail 3:37 PM, his yes 3:39 PM): a kind of its own, found by the look, the form `regular` and a
+`picture` further than the plain row's.
+
+WHAT IT HOLDS:
+- src/app/doorways/picture-forecast.mjs: the kind `tougherForm` of the plan's list, one for every regular whose
+  row of the roster holds a line that begins with the roster's word of the tougher tier (`TOUGHER_LINE`;
+  game-plan/GAME-PLAN-systems.md l.453), drawn as long as its regular; a named elite's line gives none. In a
+  pack the plain row of a look and form is the one without the word `picture`, or with the least; the tougher
+  form is the first row of a picture further than it. Where no pack holds one it is forecast from the regulars.
+- PICK (pipeline/art/PACK.md l.150; the lead's yes of 3:27 PM): the tougher forms stand in the land's own pack
+  beside the plain forms. A level shows one of the two, so the land's sum errs to the heavier.
+- tests/doorways/picture-forecast.test.ts: two clauses, RED FIRST (2 failed of 13 before the code, 13 of 13
+  after): on made packs (forecast from the regulars; MEASURED by its own part with the tougher row laid before
+  the plain one; a list without the kind leaves the part unlisted; a lone row with a picture is the plain
+  form), and the plan's list read from the carried roster, with its red control (no line, no tougher form).
+- pipeline/PICTURE-MEMORY.tsv made again by the tool: forecast lines alone move; no row that judges, no sum,
+  no peak. `--check` PASS.
+
+MEASURED on afab6d07: the quick list 32 files, 205 tests, 0 failed (3:39 PM); tsc 0; `npm run build` exit 0;
+the ledger's `--check` PASS; `npm run seams`, niced, 3:40:50 to 4:05:47 PM: 7 commands, 7 passed, 0 failed,
+1,496.5 s. Beside the seams: text read, two mails, no run and nothing written in the tree. Free disk 7.0 GB.
+NOT RUN: the whole run; the played check; the draw cost; the forecast on a pack MADE from b4f8abcc's parts
+(the trial's to judge).
+
+THE FORECAST WITH TEN TOUGHER FORMS (lines of the ledger, FORECAST, they judge nothing), LA1 on main's pack,
+where none is painted: the land's own pack 103.3 to 112.5 MB as sheets (before: 95.8 to 97.5); the heaviest
+level, 10, 159.1 to 168.6 MB (before: 151.6 to 153.5); beside the 113.3 MB the played iPad ride held, 272.4 to
+281.8 MB of the tripwire of 290 (before: 264.9 to 266.8). It errs high: a level shows the plain form or the
+tougher one, and the forecast counts both.
+STATED (a probe of mine in /tmp, no test holds it): on the pack of trial/t49-dry d9953bac with its two tougher
+rows rewritten to the form `regular` and the picture levels.ts names, 22 looks of kind enemy, 22 MEASURED, none
+unlisted; the two tougher parts hold 46 frames each as their regulars do (Crossbowman 765,240 B beside 774,928;
+Herald 1,146,076 B beside 1,171,724), their drawn lengths equal their regulars'; the land's own pack 108.7 to
+111.7 MB, level 10 164.5 to 167.8 MB.
+
+F6 (the lead's order of 4:01 PM): mailed the apps builder at 4:06 PM with a copy line to the lead. READ from
+tests/doorways/level-change.mjs and the check: the lord's Continue was pressed on a new page of a new context
+(`?mode=capture&window=ipad&scene=game`), LA1.10, after a ride played back (loadReplay, toTick to its end,
+setPlayback(false)), four pictures and no step of the game after Victory. Whether that page holds a save is
+UNKNOWN. The check does not measure the mount's reveal.
+
 ## Dec 5, 2026, 3:35 PM MT: T49: a lord's Victory in the played check; the forecast's test and a boss's part of its own; the whole run on 55c830f3
 
 THE SHA: 55c830f390fee7a03c8887b480b12c1fcfa0a882 (branch agent/packs-t49), a child of main c2535c66. It holds
