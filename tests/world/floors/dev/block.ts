@@ -325,6 +325,30 @@ const blockDev = {
     shown = null;
     return { end, ran };
   },
+  /**
+   * THE KNIGHT RIDDEN AT A PLACE OF THE FIELD, by inputs alone (the sheet of the block that holds him; my pick on
+   * the thirty-seventh sheet, "THE PIVOT"): for `n` ticks at most he steers straight at (x, y); it ends sooner when
+   * he is within `nearL` of it (`near`) or the run is over. Ridden at a solid's own place he is held by it: the
+   * rules stop him, the page sets nothing. `nearL` is the rider's way, no number of the game.
+   */
+  rideAt(x: number, y: number, n: number, nearL: number): { end: string; ran: number; rider: { x: number; y: number } } {
+    const sim = need();
+    let end = 'ticks';
+    let ran = 0;
+    while (ran < n) {
+      const st = sim.state;
+      if (st.run.end !== null) { end = 'runOver'; break; }
+      const gx = x - st.rider.pos.x, gy = y - st.rider.pos.y;
+      const left = Math.hypot(gx, gy);
+      if (left <= nearL) { end = 'near'; break; }
+      const steer: InputBody[] = [{ type: 'steer', x: Math.round((gx / left) * STEER_GRID) + 0, y: Math.round((gy / left) * STEER_GRID) + 0 }];
+      const made = sim.step(overlayInputs(st) ?? steer);
+      scene.tick(sim.state, made.events);
+      ran++;
+    }
+    shown = null;
+    return { end, ran, rider: { x: sim.state.rider.pos.x, y: sim.state.rider.pos.y } };
+  },
   solidsAll(): { class: string; x: number; y: number; reach: number }[] {
     return (need().state.field.solids ?? []).map((s) => ({ class: s.class, x: s.shape.x, y: s.shape.y, reach: s.shape.r + (s.shape.kind === 'capsule' ? Math.hypot(s.shape.hx, s.shape.hy) : 0) }));
   },

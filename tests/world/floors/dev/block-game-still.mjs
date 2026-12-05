@@ -21,6 +21,10 @@
 //              the ride goes on through the level's earlier fights until a Skylord's block lies
 //   --raise    the first block alone, from the tick the rules raised it to the last tick of --after (O1671: a
 //              still of each level that raises a barrier, at the tick of the raise)
+//   --held     the knight ridden at the first block that lies, from below and then from above (he is held by the
+//              rules' solid): a still of each, named <window>-held-below.png and <window>-held-above.png, and of
+//              the block cracked where a lane ended at it meanwhile; FACTS says his place and the block's
+//   --pack dir the pack the page enters (default out/work/floors/assets; with --packed it is kept as it stands)
 //   --tell N   a still every N ticks of the Block Drop's tell (its mark stands, not yet live), and at its last tick;
 //              named b<mark>-tell-k, k the ticks before the mark is live; 0 or not given: none.
 // THE RIDE IS FOLLOWED TICK BY TICK: a still is made at every tick that is a moment of some block (so many ticks
@@ -43,7 +47,7 @@ const a = args();
 const cfg = config();
 const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide', 'phoneUpright'];
 const seed = typeof a.seed === 'string' ? Number(a.seed) : cfg.seed ?? 1;
-const PACK_OUT = 'out/work/floors/assets';
+const PACK_OUT = typeof a.pack === 'string' ? a.pack : 'out/work/floors/assets';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/block-game';
 const PAGE = '/tests/world/floors/dev/block.html';
 /** The painters' files as this tree's working files hold them (FACTS says which the ride served). */
@@ -137,13 +141,29 @@ try {
     let f = await fight();
     console.log(`block game still: the ride ended (${rode.end}): ${line(f, await sky())}`);
     if (f.barriers.length === 0) throw new Error(`no block fell: ${JSON.stringify(rode)}`);
+    if (a.held) {
+      // THE KNIGHT HELD BY THE BLOCK (--held): he rides to a place under the block, then straight at the block's own
+      // place until the rules' solid has held him for HELD.push ticks; then round it to a place over it, and at it again.
+      const HELD = { offL: 1.6, nearL: 0.1, legTicks: 90, push: 40 };
+      const b = (await sky()).blocks[0];
+      const at = (x, y, n, near) => page.evaluate(([px, py, k, nr]) => window.blockDev.rideAt(px, py, k, nr), [x, y, n, near]);
+      for (const [word, way] of [['below', [[0, 1]]], ['above', [[1, 1], [1, -1], [0, -1]]]]) {
+        for (const [dx, dy] of way) await at(b.x + dx * HELD.offL, b.y + dy * HELD.offL, HELD.legTicks, HELD.nearL);
+        const pushed = await at(b.x, b.y, HELD.push, 0);
+        const lies = (await sky())?.blocks.find((q) => q.id === b.id);
+        if (!lies) throw new Error(`the block ${b.id} went before the knight was held from ${word}`);
+        await still(`held-${word}`, [`b${b.id}-held-${word}`]);
+        facts.at(-1).held = { from: word, block: { x: b.x, y: b.y, r: b.r }, rider: pushed.rider, lanedAt: lies.lanedAt };
+        console.log(`block game still: held from ${word}: the knight at ${pushed.rider.x.toFixed(3)}, ${pushed.rider.y.toFixed(3)}; the block at ${b.x.toFixed(3)}, ${b.y.toFixed(3)} (r ${b.r}); laned ${lies.lanedAt}`);
+      }
+    }
     // THE BLOCKS, tick by tick: every block the Skylord's bag holds is followed from the tick it was first seen to
     // WAY.gone's last tick after its end; a tick that is one of a block's wanted moments is drawn ONCE, and the
     // still says every moment it is (two blocks may lie at once). A line whenever the bag changes.
     const seen = new Map();
     const lastGone = Math.max(...WAY.gone);
     let said = '';
-    for (;;) {
+    for (; !a.held;) {
       f = await fight();
       const s = await sky();
       if (!s) break;
