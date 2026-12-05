@@ -52,7 +52,7 @@ function playing(): { core: Core; ride: Stored } {
   const ride = stored();
   const core = makeCore(WINDOW_NAMES[0]!, ride.seed);
   core.startRun(structuredClone(ride.start) as Parameters<Core['startRun']>[0], ride.seed, ride.capRow as Parameters<Core['startRun']>[2], '');
-  core.queueInputs(ride.inputs.filter((i) => i.type !== 'view') as Parameters<Core['queueInputs']>[0]);
+  core.queueInputs(ride.inputs.filter((i) => i.type !== 'view') as unknown as Parameters<Core['queueInputs']>[0]);
   return { core, ride };
 }
 
@@ -94,9 +94,19 @@ function linesOnThePage(core: Core, at: string): { lines: number; taken: number 
     const rows = [...each(laid.elements)].filter(isRow);
     for (const i of mine) rows[i]!.children = kids(rows[i]!).filter((k) => k.picture === undefined);
     const how = { overScene: true, words, nameOf: shownName, deviceScale: core.window().deviceScale, shut: core.shut };
-    const page = composed(core).items;
-    expect(page, `${at} ${window}`).toEqual(compose(laid, lay, how).items);
-    const said = page.flatMap((item) => (item.kind === 'text' ? [item.text] : []));
+    // Where the results stand in a list that scrolls (the phones), the page is read at each stand of each list:
+    // its top, then a window of the list further each time, to its end.
+    const stands: Record<string, number>[] = [{}];
+    for (const list of composed(core).scrolls) {
+      const window = list.axis === undefined ? list.rect.height : list.rect.width;
+      for (let moved = Math.min(window, list.over); moved > 0 && window > 0; moved = moved < list.over ? Math.min(moved + window, list.over) : 0) stands.push({ [list.name]: moved });
+    }
+    const said: string[] = [];
+    for (const scroll of stands) {
+      const page = composed(core, scroll).items;
+      expect(page, `${at} ${window} ${JSON.stringify(scroll)}`).toEqual(compose(laid, lay, { ...how, scroll }).items);
+      said.push(...page.flatMap((item) => (item.kind === 'text' ? [item.text] : [])));
+    }
     for (const i of mine) {
       expect(said, `${at} ${window}: ${dealt[i]![0]}`).toContain(shownName(dealt[i]![0]));
       expect(said, `${at} ${window}: ${dealt[i]![0]}`).toContain(count(dealt[i]![1]));
@@ -132,8 +142,15 @@ describe('the results: the row of a thing with no picture of its own (K5)', () =
     expect(lines.length).toBeGreaterThan(0);
     expect(ITEM_IDS.has(weapon)).toBe(true);
     for (const line of lines) expect(ITEM_IDS.has(mutationId(line)), line).toBe(false);
+    // The six words the rows read as: each line's own element word, no two alike and none the shown name of an item.
+    const read = lines.map((line) => shownName(mutationId(line)));
+    expect(read).toEqual(lines.map((line) => words(`card.element.${line}`)));
+    expect(new Set(read).size).toBe(lines.length);
+    const items = new Set([...ITEM_IDS].map((id) => shownName(id)));
+    for (const word of read) expect(items.has(word), word).toBe(false);
     let files = 0;
     let lineRows = 0;
+    let told = 0;
     for (const screen of screens) for (const { file, name } of layoutsOf(screen)) {
       const places = [...each(file.elements)].filter(isRow);
       // A file whose rows hold no picture at all has nothing to show here.
@@ -159,20 +176,27 @@ describe('the results: the row of a thing with no picture of its own (K5)', () =
         lineRows += 1;
         const line = lines[i - 1]!;
         expect(nameIn(row)?.text, at).toBe(words(`card.element.${line}`));
+        // The damage per second is not told of a thing the build holds in no slot: its place shows nothing.
+        const perSecond = kids(row).filter((k) => k.text_key !== undefined);
+        expect(perSecond.every((k) => k.hidden === true), at).toBe(true);
+        expect(perSecond.length, at).toBe(kids(was).filter((k) => k.text_key !== undefined).length);
         // No picture of the row shows, and nothing but a picture is hidden for it.
         expect(picturesIn(row).map((k) => k.picture), at).toEqual([]);
         expect(kids(row).filter((k) => k.picture === undefined && k.text_key === undefined).map(placed), at).toEqual(kids(was).filter((k) => k.picture === undefined && k.text_key === undefined).map(placed));
       });
       // The page: composing the bound file lays what it lays with the lines' pictures taken out of it (no plate
-      // in a picture's place), and the weapon's own picture is told once.
+      // in a picture's place). The weapon's own picture is told where its row stands in sight (a list that
+      // scrolls keeps a row under its box out of what is laid).
       const without = structuredClone(elements);
       [...each(without)].filter(isRow).slice(1, ids.length).forEach((row) => { row.children = kids(row).filter((k) => k.picture === undefined); });
       const laid = composedOf(file, elements).items;
       expect(laid, name).toEqual(composedOf(file, without).items);
-      expect(laid.filter((item) => item.kind !== 'text' && item.art?.address === itemAddress(weapon)).length, name).toBe(picturesIn(places[0]!).length);
+      told += laid.filter((item) => item.kind !== 'text' && item.art?.address === itemAddress(weapon)).length;
     }
     expect(files).toBeGreaterThan(0);
     expect(lineRows).toBeGreaterThan(0);
+    expect(told).toBeGreaterThan(0);
+    console.log(`results-line-row: the lines read as ${read.join(', ')}; ${items.size} shown names of items, none of them a line's word`);
     console.log(`results-line-row: ${files} files of the results whose damage rows hold a picture, ${lineRows} rows of a mutation line bound`);
   });
 
