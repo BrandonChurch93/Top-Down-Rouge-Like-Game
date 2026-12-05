@@ -6,6 +6,7 @@
 // (index.ts, setAct) could say the beat, so the hand says it itself.
 // The module is the real one (./driver.ts). No number of the game is typed: the card's measures by name.
 import { describe, expect, it } from 'vitest';
+import { attackCard } from '../../../src/data/index';
 import type { Enemy, Hazard, SimEvent } from '../../../src/sim/contract/index';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { bodyId, enemies } from '../../../src/sim/enemies/index';
@@ -49,7 +50,9 @@ describe('a Sapper\'s live blast says its strike', () => {
       pos: { x: middle.x, y: middle.y },
     }]);
     // No recovery beat (the ruling), through the strike's ticks and the recovery's.
-    bed.step(bed.ctx.ticks(num(headingOf(form), 'strike_s')) + bed.ctx.ticks(num(headingOf(form), 'recovery_s')));
+    const recovery = attackCard('behaviours', headingOf(form)).recovery_s;
+    expect(recovery).toBeGreaterThan(0);
+    bed.step(bed.ctx.ticks(num(headingOf(form), 'strike_s')) + bed.ctx.ticks(recovery!));
     expect(beatsOf(bed, e).map((v) => v.beat)).toEqual(['tell', 'strike']);
   });
 
