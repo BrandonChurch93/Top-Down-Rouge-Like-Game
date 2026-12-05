@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## THE THREE OWED MEASURES; R123 AS IT STANDS; ROWS TAKEN (written Dec 4, 11:03 PM MT by my clock)
+## THE THREE OWED MEASURES; R123 AS IT STANDS; ROWS TAKEN (written Dec 4, 11:02 PM MT by my clock; two numbers mended at 11:04 PM)
 
 BRANCH agent/scene-r123 `e981ad194656c7ff5529f72682443957220ff9dc` (pushed; NOT a hand-in: R123's hand-in waits for
 the landed main of T44, as ordered). It holds R123 (18e09ea874740e6a3fd1cc4adc08215dbd44b011, switch OFF) and the two
@@ -63,11 +63,12 @@ dev tools of the measures below. MANIFEST not moved by me. tsc 0 MEASURED on e98
   laid by hand at the knight as the rules lay them; 1, 2, 3 and 5 ticks on. No ride of the rules. Software drawing.
 - MEASURED, draw calls of a picture with neither shape / both listed over the knight (before R124) / as listed
   now: 51 / 51 / 51 in every one of the 16 cases (four windows, four ages). Parts laid: before = now in all 16
-  (wide 3,977 to 3,981; ipad 2,940 to 2,944; phones 2,401 to 2,412), 3 to 7 over the picture with neither.
+  (wide 3,867 to 3,981; ipad 2,868 to 2,944; phones 2,355 to 2,412), 3 to 7 over the picture with neither.
 - THE TWO STATES ARE TWO PICTURES, MEASURED by the script (it fails where they are one): pixels that differ,
   before against now, at 2, 3, 5 ticks on: wide 1,299 / 1,487 / 1,424; ipad 1,974 / 2,245 / 2,185; phoneUpright
   1,893 / 2,161 / 2,077; phoneSideways 1,892 / 2,153 / 2,090. At 1 tick on they differ in 0 pixels in all four
-  windows: the pulse's first tick paints nothing that the knight covers. I looked at no still of these.
+  windows. Why: UNKNOWN, not chased (my guess, not measured: at its first tick the two shapes lie wholly clear
+  of the knight's picture, so the pass they are in changes no pixel). I looked at no still of these.
 - R124 moved the pass and cost no draw call.
 
 ### R123 as it stands (18e09ea8, in e981ad19; the hand-in follows on the main the lead names)
