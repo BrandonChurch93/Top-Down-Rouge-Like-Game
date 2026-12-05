@@ -4,7 +4,7 @@
 // the contract's stub takes, so that the bodies of a case are the ones the test puts and no crowd comes.
 // The rider is the real one and is handed no input: he stands where the run starts him. The knight carries
 // one weapon, the one asked for, or none. What the test's hand does besides, and nothing else:
-//   - the rider's health is made whole before every step and so is the health of the body followed (a case
+//   - the rider's health is made whole before every step and so is the health of each body put (a case
 //     asks what a control does, not who lives);
 //   - where a case needs a snare under a body, the snare is one of the weapon's own drop (iron_snares.ts,
 //     drop) carried to the place by the test and armed at once; what springs it, its snap, its bites, its
@@ -53,8 +53,8 @@ export interface Made {
   modules: Modules;
   /** The slot of the weapon the knight carries; null when he carries none. */
   slot: Slot | null;
-  /** The body followed: its health is made whole before every step. Null until `put` has put one. */
-  e: Enemy | null;
+  /** The bodies the test has put, in order: the health of each is made whole before every step. */
+  put: Enemy[];
 }
 
 /** The loop on a level: every real module but the director; the knight carries `weapon` alone, or nothing. */
@@ -65,21 +65,21 @@ export function made(level: LevelId, weapon: { id: DataId; rank: number; form: F
   const slot: Slot | null = weapon === null ? null : { item: weapon.id, rank: weapon.rank, form: weapon.form, since: state.clock.tick, own: {} };
   state.build.weapons = slot === null ? [] : [slot];
   modules.weapons.rebuild(state, ctx);
-  return { sim, modules, slot, e: null };
+  return { sim, modules, slot, put: [] };
 }
 
-/** A body of the level's land at a place, by the enemies' own spawn; the first put is the body followed. */
+/** A body of the level's land at a place, by the enemies' own spawn. */
 export function put(m: Made, body: DataId, pos: Vec): Enemy {
   const e = m.modules.enemies.spawn(m.sim.state, m.sim.ctx, { body, form: 'regular', pos: { x: pos.x, y: pos.y }, hpMult: WHOLE, hp: null, slot: NO_SLOT });
-  m.e ??= e;
+  m.put.push(e);
   return e;
 }
 
-/** One step of the loop with no input; the health of the rider and of the body followed made whole before it. */
+/** One step of the loop with no input; the health of the rider and of every body put made whole before it. */
 export function step(m: Made): SimEvent[] {
   const { state } = m.sim;
   state.rider.hp = state.rider.maxHp;
-  if (m.e !== null && !m.e.gone) m.e.hp = m.e.maxHp;
+  for (const e of m.put) if (!e.gone) e.hp = e.maxHp;
   return m.sim.step().events;
 }
 
