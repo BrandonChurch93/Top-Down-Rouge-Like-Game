@@ -24,7 +24,7 @@ import type { DrawItem } from './kinds';
 import { WashGate, WASH_TURN } from './wash';
 import { hazardsOf, inMark, markOutsetL, markOver, shotClearL } from './in-mark';
 import { FlatPicture } from './flat-picture';
-import { LaidBoxes } from './laid-box';
+import { GrownBoxes, LaidBoxes } from './laid-box';
 import type { LaidBox } from '../../contracts/world';
 
 /**
@@ -187,6 +187,12 @@ export class LevelView implements LevelScene {
   private readonly laidWorld = new LaidBoxes();
   private readonly laidGhost = new LaidBoxes();
   private laid = this.laidWorld;
+  /**
+   * The boxes of the makers of standing marks, grown from picture to picture of the tick's own layer (laid-box.ts,
+   * GrownBoxes; the lead's ruling of Dec 4, 2026, 11:03 PM MT, point 1). The picture before a cut apart is laid
+   * once from one state (fade): it answers of itself alone.
+   */
+  private readonly grown = new GrownBoxes();
   /** Whether the item being laid is a body (the kind `enemy`), and its id: its pictures are noted (noteLaid). */
   private bodyLaying = false;
   private bodyId = 0;
@@ -201,7 +207,7 @@ export class LevelView implements LevelScene {
     inMark: (x, y) => inMark(this.laying, x, y, this.shotClear),
     markOver: (x0, y0, x1, y1) => markOver(this.marksLaying(), x0, y0, x1, y1, this.markOutset),
     // Of the pictures laid so far in the picture that is being laid (kit/REQUESTS.md R123; laid-box.ts).
-    laidBox: (id) => this.laid.of(id),
+    laidBox: (id) => this.boxOf(id),
     pointL: 0,
     pixelL: 0,
     widthPx: 0,
@@ -376,6 +382,21 @@ export class LevelView implements LevelScene {
   }
 
   /**
+   * What `sink.laidBox` answers a painter (src/contracts/world.ts, WorldSink.laidBox): the box about every
+   * picture laid so far in this picture for the body; and for the MAKER of a mark that stands in this picture,
+   * once it has laid in it, the box about every picture laid for it since its mark first stood, at the body's
+   * place of this picture (laid-box.ts, GrownBoxes; the lead's ruling of Dec 4, 2026, 11:03 PM MT, point 1).
+   * A maker that has laid nothing in this picture has null, as every body has.
+   * PICK (the ruling names `laidBox` of the mark's painter; the view's own door above is read for a body's
+   * picture "as it was drawn", the lead's ruling of 6:56 PM MT on the giant's box): the view's own door keeps
+   * the box of the last picture alone, of a maker too. To undo: answer `this.grown.of(id)` first there as here.
+   */
+  private boxOf(id: number): LaidBox | null {
+    if (this.laid !== this.laidWorld) return this.laid.of(id);
+    return this.grown.of(id) ?? this.laid.of(id);
+  }
+
+  /**
    * The ids of the elites whose coming cue the pictures of the last tick() list (model.ts, cuedBodies): the
    * app lays no edge marker of its own on a body named here (the manager's BUILD-37, point 3).
    */
@@ -502,16 +523,26 @@ export class LevelView implements LevelScene {
     this.marksGathered = false;
     this.laid = layer === this.ghost ? this.laidGhost : this.laidWorld;
     this.laid.reset();
+    const grown = layer === this.ghost ? null : this.grown;
+    if (grown) grown.begin();
     for (let i = 0; i < list.length; i++) {
       this.item = i;
       const it = list[i]!;
       this.bodyLaying = it.kind === 'enemy';
       this.bodyId = it.id;
+      // A mark with a maker stands in this picture: its maker's box is kept from picture to picture (GrownBoxes).
+      if (grown && it.kind === 'hazard' && it.maker !== undefined) grown.stands(it.maker);
       // The ground looks are laid in their one layer (R70), everything else in the picture's own.
       if (isGroundLook(it)) this.into = this.groundOf(layer);
       else this.into = layer;
       layItem(it, this.sink, this.onPainter);
+      // A maker's item has laid: its kept box grows by the pictures of this picture, about the body's place.
+      if (grown && this.bodyLaying && grown.has(it.id)) {
+        const box = this.laid.of(it.id);
+        if (box) grown.grow(it.id, it.x, it.y, box);
+      }
     }
+    if (grown) grown.end();
     this.into = layer;
     this.laying = NO_ITEMS;
     this.marksGathered = false;
@@ -930,6 +961,8 @@ export class LevelView implements LevelScene {
     this.world.shown = 0;
     this.world.pictures = 0;
     if (this.ghostOf >= 0) this.dropGhost();
+    // A level's end: the makers' kept boxes are forgotten (laid-box.ts, GrownBoxes).
+    this.grown.clear();
   }
 
   /** How many parts the last picture laid, and how many the pool holds: for the measure of the dev page. */
