@@ -1,7 +1,7 @@
 """TWO OFFERS FOR THE UPPER GATE, FOR A SHEET ALONE (the lead's mail of Dec 4, 2026, 8:58 PM MT: "The two faults you
 name that R116 does not cure: the upper gate's piers that no longer read as piers on t43, and the gate that reads as
 a grille set flat against the wall on both trees; one offer each on a sheet, nothing cut before my word").
-  python3 assets-src/walls-la1/offer_gate.py <piers|way|both|now> <a folder under out/>
+  python3 assets-src/walls-la1/offer_gate.py <piers|way|both|now|cut> <a folder under out/>
 NOTHING OF THE GAME IS CUT: make.py makes the kept pieces as before (`make.py --check`); this script hangs another
 gate on the same run through make.OFFER and writes ONLY the upper run's files that differ from the kept ones, with
 offer.json, into the folder it is given. No take: every px is the kept take's own (original/wall_run_top_t1.png) or
@@ -21,7 +21,10 @@ before it; each pier shows the side that faces the way (the left one in deep sha
 face, the light of LA1 from the upper left), its foot running back to the iron's; the left pier and the bars throw their shade on the
 threshold.
 
-`both`: the two together. `now`: the kept gate through the same door (it must make the kept files, and says so).
+`both`: the two together. `now`: the gate as it was kept until the cut (the grille on the sill's course).
+`cut`: THE WAY AS IT IS CUT since the lead's ruling of Dec 4, 2026, 9:45 PM MT (offer 2 after its one pass, way2
+below: make.upper_way) through the same door: it must make the kept files, and says so. The lower gate is cut by
+make.py alone (way_through) and has no offer here.
 THE PICKS of these offers stand in PICK below and nowhere else; none is a number of the game."""
 import hashlib, json, os, sys
 sys.dont_write_bytecode = True
@@ -173,6 +176,16 @@ def way(base, c, stack=None):
     return out_iron, bars, {'threshold_rows_src_px': [int(far), int(hgt)], 'deep_src_px': int(deep), 'iron_columns_src_px': [int(gi['x_l']), int(gi['x_r'])], 'bar_shades': len(runs)}
 
 
+def way2(base, c):
+    """THE ONE PASS on the offer `way` (the lead's mail of Dec 4, 2026, 9:45 PM MT: "(a) the threshold reads as a top
+    that is walked on, with no courses showing through it; lay it as the lower wall's walk is laid since the sixth
+    sheet's mend; (b) the bars' shades become one soft shade falling from the iron toward the viewer, not stripes;
+    (c) its two ends are the piers' sides, not straight uprights"), by make.upper_way: the function make.py cuts
+    the upper gate with."""
+    out, bars = make.upper_way(base, c['passes'], c['gate'], c['row0'], c['ledge_top'], c['line_rgb'])
+    return out, {k: v for k, v in bars.items() if k != 'way'}, bars['way']
+
+
 def offer(name, dump=None):
     def run(c):
         said = {'offer': name}
@@ -188,6 +201,9 @@ def offer(name, dump=None):
         if name in ('way', 'both'):
             out, bars, facts = way(made, c)
             said['way'] = facts
+        elif name == 'cut':
+            out, bars, facts = way2(made, c)
+            said['cut'] = facts
         else:
             out, bars = make.gate_bars(made, c['gate'])
         # THE COUNT OF THE SEVENTEENTH SHEET, read back on this run (make.py, joint_facts): dark upright columns on the
@@ -206,7 +222,7 @@ FACTS = {}
 
 def main():
     name, folder = sys.argv[1], sys.argv[2]
-    assert name in ('piers', 'way', 'both', 'now'), name
+    assert name in ('piers', 'way', 'both', 'now', 'cut'), name
     folder = os.path.abspath(folder)
     assert os.sep + 'out' + os.sep in folder + os.sep and not folder.startswith(HERE), 'an offer is written under out/ alone'
     os.makedirs(folder, exist_ok=True)
@@ -221,7 +237,7 @@ def main():
         if n == 'make.json': continue
         differ[n] = hashlib.sha256(data).hexdigest()
         open(os.path.join(folder, n), 'wb').write(data)
-    if name == 'now': assert not differ, sorted(differ)
+    if name == 'cut': assert not differ, sorted(differ)
     part_moves = 'part.json' in differ
     kept_part = json.load(open(os.path.join(HERE, 'part.json')))
     made_part = json.loads(out['part.json'])
