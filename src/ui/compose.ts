@@ -111,9 +111,15 @@ export interface Highlit { words: readonly string[]; color: Paint }
  * not the middle of the item's own box: the middle of the turned element's box (a card of the chest's fan turns
  * its picture and its name about the card's middle). The painter turns the item so; `rect` and `clip` stay
  * upright, as every check of the composing reads them.
+ * `line` on a plain box: the item is a line (K3 of O1280; research/round7/compose/SCHEMA.md l.76, `points`),
+ * stroked from `from` to `to` in device px, `strokeW` thick in `stroke`, its ends `butt` or `round`, dashed by
+ * `dash` (`[on, off]`, device px) where the file says so. `rect` is the record's box of it (compose.py l.1253
+ * to l.1258): what a window cuts and what a turn reads.
  */
+export interface Line { from: { x: number; y: number }; to: { x: number; y: number }; cap: 'butt' | 'round'; dash?: readonly number[] }
+
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade }
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; line?: Line }
   | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
@@ -762,6 +768,7 @@ function carry(item: Item, dx: number, dy: number): void {
   if (item.clip !== undefined) item.clip = moved(item.clip);
   if (item.about !== undefined) item.about = moved(item.about);
   if (item.kind === 'text') return;
+  if (item.line !== undefined) item.line = { ...item.line, from: moved(item.line.from), to: moved(item.line.to) };
   if (item.well !== undefined) item.well = { ...item.well, rect: moved(item.well.rect) };
   if (item.glow !== undefined) item.glow = { ...item.glow, centre: moved(item.glow.centre) };
   if (item.wash !== undefined) item.wash = { ...item.wash, layers: item.wash.layers.map((layer) => 'centre' in layer ? { ...layer, centre: moved(layer.centre) } : { ...layer, from: moved(layer.from), to: moved(layer.to) }) };
@@ -785,6 +792,29 @@ function tellTurn(items: Item[], from: number, degrees: number, about: { x: numb
     item.turn = degrees;
     if (!onIt) item.about = { ...about };
   }
+}
+
+/** The ends' form of a line that names none (SCHEMA.md l.76: "`cap` is `butt` or `round`"; the record's default). */
+const FLAT_END = 'butt';
+const ROUND_END = 'round';
+/**
+ * A line as its file tells it (K3 of O1280; SCHEMA.md l.76: "`points`: for `line`: `[x1, y1, x2, y2]`; no
+ * `box`. `stroke_w` is its thickness, `dash` (`[on, off]`) makes it dashed, `cap` is `butt` or `round`"), and
+ * the record's box of it, in the file's units (research/round7/compose/compose.py l.1253 to l.1258): the two
+ * points' box with half the thickness round them, but along a level or an upright line with flat ends, which
+ * is as long as its points say. Null where the element is no line or names no two points.
+ * The three fields are read here by their names: src/ui/layouts.ts (G's) does not name them yet.
+ */
+function lineOf(el: LayoutElement): { box: [number, number, number, number]; from: [number, number]; to: [number, number]; cap: 'butt' | 'round'; dash: readonly number[] | null } | null {
+  if (el.shape !== 'line') return null;
+  const told = el as LayoutElement & { points?: readonly number[]; dash?: readonly number[]; cap?: string };
+  const [x1, y1, x2, y2] = told.points ?? [];
+  if (x1 === undefined || y1 === undefined || x2 === undefined || y2 === undefined) return null;
+  const round = told.cap === ROUND_END;
+  const half = (el.stroke_w ?? 1) / 2;
+  const padX = round || y1 !== y2 || x1 === x2 ? half : 0;
+  const padY = round || x1 !== x2 || y1 === y2 ? half : 0;
+  return { box: [Math.min(x1, x2) - padX, Math.min(y1, y2) - padY, Math.abs(x2 - x1) + 2 * padX, Math.abs(y2 - y1) + 2 * padY], from: [x1, y1], to: [x2, y2], cap: round ? ROUND_END : FLAT_END, dash: told.dash !== undefined && told.dash.length > 0 ? told.dash : null };
 }
 
 function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): void {
@@ -894,7 +924,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; label: string | null; grey: boolean; piece: Piece | null; words: boolean } = { ink: null, label: null, grey: false, piece: null, words: false }): void {
     if (el.hidden === true) return;
     const first = items.length;
-    const [bx, by, bw, bh] = (el.box ?? [0, 0, 0, 0]) as [number, number, number, number];
+    // A line has no box of its own: it is placed by the record's box of its two points (lineOf).
+    const drawnLine = lineOf(el);
+    const [bx, by, bw, bh] = (drawnLine?.box ?? el.box ?? [0, 0, 0, 0]) as [number, number, number, number];
     const box = { x: bx, y: by, width: bw, height: bh };
     let rect: Rect;
     let scale = k;
@@ -1012,7 +1044,10 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       if (edges !== null) {
         for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
       } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
-        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(glow !== null ? { glow } : {}), ...(wash !== null ? { wash } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
+        // A line is its stroke alone, from its first point to its second where its box stands (lineOf).
+        const here = (at: [number, number]): { x: number; y: number } => ({ x: rect.x + (at[0] - bx) * scale, y: rect.y + (at[1] - by) * scale });
+        const line: Line | null = drawnLine === null ? null : { from: here(drawnLine.from), to: here(drawnLine.to), cap: drawnLine.cap, ...(drawnLine.dash !== null ? { dash: drawnLine.dash.map((d) => d * scale) } : {}) };
+        items.push({ kind: shape, rect, fill: shape === 'ring' || line !== null ? null : fill, stroke: shape === 'ring' || line !== null ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, ...(line !== null ? { line } : {}), alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(glow !== null ? { glow } : {}), ...(wash !== null ? { wash } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }
       // A stepper's two arrows, each in its end cell (STEPPER_PLATE's note). The icon's own box is told to the

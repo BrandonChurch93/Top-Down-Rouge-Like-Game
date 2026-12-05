@@ -1698,7 +1698,31 @@ function standIn(box: Item & { kind: 'rect' }, icon: Beside): Graphics {
   return g;
 }
 
+/**
+ * A line of the layouts (compose.ts `Line`; K3 of O1280): one stroke from its first point to its second, as
+ * thick as told, with the ends told; a dashed one is its dashes from the first point on, each as long as told
+ * with the gap told between, the last no further than the second point (the record's `stroke-dasharray`:
+ * research/round7/compose/compose.py l.1259 on). No box is drawn.
+ */
+function stroke(g: Graphics, item: Item & { kind: 'rect' | 'ellipse' | 'ring' }, line: NonNullable<(Item & { kind: 'rect' })['line']>): void {
+  if (item.stroke === null || item.strokeW <= 0) return;
+  const { from, to } = line;
+  const length = Math.hypot(to.x - from.x, to.y - from.y);
+  const [on, off] = line.dash ?? [];
+  if (on === undefined || on <= 0 || length <= 0) g.moveTo(from.x, from.y).lineTo(to.x, to.y);
+  else {
+    const step = on + Math.max(0, off ?? on);
+    const way = { x: (to.x - from.x) / length, y: (to.y - from.y) / length };
+    for (let i = 0; i < Math.ceil(length / step); i += 1) {
+      const [a, b] = [i * step, Math.min(length, i * step + on)];
+      g.moveTo(from.x + way.x * a, from.y + way.y * a).lineTo(from.x + way.x * b, from.y + way.y * b);
+    }
+  }
+  g.stroke({ color: item.stroke.color, alpha: item.stroke.alpha * item.alpha, width: item.strokeW, cap: line.cap });
+}
+
 function shape(g: Graphics, item: Item & { kind: 'rect' | 'ellipse' | 'ring' }): void {
+  if (item.line !== undefined) { stroke(g, item, item.line); return; }
   const r = item.rect;
   if (r.width <= 0 || r.height <= 0) return;
   if (item.kind === 'rect') {
