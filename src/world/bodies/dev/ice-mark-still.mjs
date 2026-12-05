@@ -6,7 +6,8 @@
 //                    --lay dense) and out/work/marks/pack (a ring and a lane: pack-still.mjs), each with its FACTS.json
 // THE MARK AS PAINTED is read from the marks' own stills with no body: every pixel the floor with the mark holds apart from the
 // same floor with no mark by the marks' judge's own least (ice_tests.py, NEAR). The page's sink answers of those pixels (dev.ts,
-// IceMarks): THE PAGE'S STAND-IN for the scene's answer, which is asked for (kit/REQUESTS.md) and NOT BUILT.
+// IceMarks): THE PAGE'S STAND-IN for the scene's answer (the scene's own markOver, the scene builder's agent/scene-r124 9b1c7fc6, answers of the marks' shapes on
+// the list being laid: these stills hold no such list).
 // Writes, under out/work/bodies/icemark/:
 //   <lay>/<marks>/<land>-<window>-<under>-held.cut.png   THE EIGHT CASES (two floors, two windows, tell and strike): the cap's pack
 //        of held Boar Raiders over the land's smallest mark, cut about it, laid on the marks' picture with the mark (<under> the

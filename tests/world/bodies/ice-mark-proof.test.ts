@@ -24,7 +24,7 @@ const M = JSON.parse(readFileSync(resolve('assets-src/body-ice/proof/mark-measur
 const PINNED = 10;
 /** The eight: two floors, two windows, tell and strike. */
 const EIGHT = 8;
-/** The game's picture, the sink answering by a box (the scene's `markOver`, asked for) and by places (the contract's `inMark`: what the game has today). */
+/** The game's picture, the sink answering by a box (`markOver`: the game's way since the scene has the word) and by places (the contract's `inMark` alone: the fallback). */
 const GAME = ['box', 'places'] as const;
 
 describe('THE ICE\'S ALLOWANCE, MEASURED (the lead, Dec 4, 2026, 3:14 PM MT; assets-src/body-ice/proof/mark-measures.json)', () => {
