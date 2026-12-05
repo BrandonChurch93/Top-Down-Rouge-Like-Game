@@ -1,5 +1,75 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 30, on main f66c178e (T44 landed): row O694, the 59 silent lines of the middle bosses placed owner by owner; three acted rides, and the owed list falls to 56 (Dec 4, 2026; written 11:55 PM MT)
+
+The lead's order of 11:37 PM MT: "NEXT: O694 as you have it, each silent line mailed to its owner."
+
+Commits over SOUND 29 (47b5ee5a): df1c988e (red: the three acted rides), a05e1a82 (the made list), d3774375
+(merge of main f66c178e, T44 landed: its tree is the trial head's, which SOUND 29 held; no file moves by it),
+and this report. Over main two files of tests move beside SOUND 29's: tests/sound/acts.ts and
+tests/sound/owed.json. No file of src. src/data/MANIFEST.json does not move.
+
+WHAT IT HOLDS:
+- Three acted rides (tests/sound/acts.ts, 21 acts now), each held by its owner's exported state and each with
+  its idle twin:
+  - B172, the Jackal Sun-Archer (LA4, both forms): the knight keeps by him, half `sunarcher.flank_range_L`
+    from his middle, at his own pace; as the third shot is sighted on a mirror (mirrorOwn().sight) he rides
+    to the place straight behind him from the mirror's face; held by mirrorOwn().broken. MEASURED on a
+    scratch test (deleted): asked for at tick 319 in both forms; the idle ride asks for nothing.
+  - B261 with B590, the Ember Wyrm (LA6, both forms): a cracked slab lies with its target while the Wyrm is
+    in the air, no dive under way, within `ember_wyrm.slab_vent_range_L` of it; the knight at the slab's edge
+    strikes its target until hotSlabOwn() holds the slab no more; held by that and by skylordOwn().air ===
+    'ground' (the smoke dropped it). MEASURED: both asked for at tick 321 in both forms; idle, neither.
+- tests/sound/owed.json, by the sound's own tool: 59 lines to 56 (B172, B261, B590 out, nothing in).
+
+THE 59 LINES, PLACED (each cue's words are the data's `plays_when`; MEASURED by rg over src/sim and by a
+scratch ride of all 72 bodies, three riders, the kill and the acted rides: every bossBeat that is sent is heard,
+so a silent line is a sender missing or a ride of mine missing, never a key that misses):
+- 3 were sent and no ride of mine reached them: B172 (E's file), B261 and B590 (V1's file). Done above.
+- 8 are J's, each placed by J's own report (work/reports/boss_builder.md), no mail owed: B429 of the
+  Siege-Breaker Ogre, the Giant Gargoyle Hound and the Giant Iron Juggernaut and B247 of the Giant Glacial Ram
+  ("the scene's steps"); B613 of the Giant Blackthorn Knight ("an UNKNOWN row: the manager's": the cue's own
+  words say no attack swings the glaive); B114 `Briar Snags|tell`, B347 and B611 (a giant's land rule: row O376,
+  a seam of the contract).
+- 48 are J2's (42 lines of bodies, 6 keyed to every body). Mailed to J2 at 11:42 PM MT, line by line with the
+  cue's words. J2's answer of 11:50 PM MT (STATED by J2; not read or run by me):
+  - SENT on agent/boss-2 fe1d565e (handed to the lead 11:48 PM, not on main; owed.json lowered there by the
+    tool, "57 -> 31 lines"): lastSeconds, sprint, coins, gate, B010; B428 (the Runner's five lands, the
+    Marksman's three); B196; B437 (three Bombardiers, the Seraph); B669; B043, B045, B543, B544, B642, B391.
+  - SENT there and no ride of mine reaches it: B051 and B052 (the Warchief's standard struck). The ride is mine:
+    the next rev, on the tree that holds the sender.
+  - NOT SENT YET, J2's next rev: B132, B136, B150, B153, B559, B148, B201, B660, B182, B233, B320, B321, B324,
+    B368, B429 of the Wyrm, B319 (the tells), B179 and B319's entry key (they wait on a call of the frame,
+    asked of J).
+  - B668 (each swing of the censer): J2 takes my pick, it is the scene's (no sender of the rules; with row O361).
+  - B031, B306 (attackBeat `Powder Ring|recovery`): no sender; J2 looks at it with its next rev.
+  - J2 sends the cue's own id for a land's own sound beside the role's name: no move of the data.
+
+ONE FILE, TWO HANDS: tests/sound/owed.json is lowered here and on J2's fe1d565e, each by the tool. MEASURED by a
+trial merge (aborted, nothing kept): one conflict, the block "LA4 Jackal Sun-Archer" (J2 takes B428 out of it,
+I take B172 out). The cure: that block goes whole; or the tool once on the joined tree.
+
+MEASURED on the tree of this sha's code (a05e1a82's files over the trial head's tree, which is main's):
+- `nice -n 15 npx tsc --noEmit`: exit 0 (11:46 PM MT, and again on d3774375, 11:55 PM MT).
+- `nice -n 15 npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`, 11:46:30 to
+  11:53:30 PM MT: 17 of 17 files, 142 passed, 0 failed (411.36 s).
+- Red first: on df1c988e tests/sound/owed.test.ts 1 failed, 5 passed ("the owed list is behind" by the three).
+- NOT RUN: the whole npm test and npm run build. No file of src moves since SOUND 29's whole run (c69bd74a,
+  10:47 to 11:31 PM MT); main's tree is the trial head's that SOUND 29 held.
+- Free disk: 9.7 GB.
+
+PICKS: none new; 34 stand.
+
+NOT DONE: the ride that strikes the Warchief's standard (B051, B052); the rate of SOUND.md l.157 (waits on the
+data's row); O362 beyond a land's first level.
+
+QUESTIONS, each with my pick:
+1. B429 x3, B247 (J) and B668 (J2) are sounds of a step or a swing of the picture, which the rules do not know.
+   MY PICK: they stay in owed.json until the scene sends a word for a body's step, and are counted with row
+   O361, not against a boss's owner.
+2. B613 (the Blackthorn Knight's glaive swing: the cue's own words are "UNKNOWN: no attack on the card swings
+   the glaive"). MY PICK: it stays listed and is the manager's to word; nobody builds a sender.
+
 ## SOUND 29, on the cut trial/t44: what the rules say and the sound has no name for, held by two made lists that only fall; row O362, the open half (Dec 4, 2026; written 11:37 PM MT)
 
 SOUND 28 (0dc8b0c6) was taken for T44 by the lead's mail of 10:14 PM MT: "Go on with the next rows of your own
