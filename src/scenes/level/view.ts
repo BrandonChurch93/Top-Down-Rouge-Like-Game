@@ -135,8 +135,12 @@ export const dimFacts = { runs: 0, relaid: 0, stencilParts: 0, turns: 0 };
 /** No list: between two pictures nothing is being laid. */
 const NO_ITEMS: readonly DrawItem[] = [];
 
-/** The most shapes made for their numbers kept at once; past it all are made anew. A size of the pool, no number of the game. */
-const DYNAMIC_SHAPES_KEPT = 96;
+/**
+ * The most shapes made for their numbers kept before the view lets some go; past it the shapes the last
+ * picture did not ask for are let go, and the ones it asked for stand (the mapper's O1546). A size of the
+ * pool, no number of the game.
+ */
+export const DYNAMIC_SHAPES_KEPT = 96;
 const WHITE = 0xffffff;
 
 /**
@@ -238,6 +242,8 @@ export class LevelView implements LevelScene {
   private readonly model = new SceneModel();
   private readonly shapes: Record<StaticShape, GraphicsContext> = makeStaticShapes();
   private readonly dynamic = new Map<string, GraphicsContext>();
+  /** The made shapes the last picture asked for, by their key: the ones that stand when the others are let go. */
+  private readonly asked = new Set<string>();
   private width = 0;
   private height = 0;
   /** The gate's tick at which this view first drew an ended run whose log holds no checkpoint of the end; -1: none. */
@@ -561,8 +567,10 @@ export class LevelView implements LevelScene {
 
   draw(state: State, alpha: number): void {
     if (this.width === 0) throw new Error('The scene was asked for a picture before resize() gave it the canvas');
-    // The shapes made for their numbers are dropped only while no picture before a cut holds them.
-    if (this.dynamic.size > DYNAMIC_SHAPES_KEPT && this.ghostOf < 0) this.dropDynamicShapes();
+    // The shapes made for their numbers are let go only while no picture before a cut holds them, and only
+    // the ones the last picture did not ask for.
+    if (this.dynamic.size > DYNAMIC_SHAPES_KEPT && this.ghostOf < 0) this.dropUnaskedShapes();
+    this.asked.clear();
     // The moment of this picture for a painter: the tick and the share between two ticks, and no clock.
     // A world that stands is drawn at the end of its last tick, `now` with its bodies (model.ts, shareOf; the
     // lead's ruling of Dec 4, 2026, 12:44 AM MT).
@@ -1328,14 +1336,25 @@ export class LevelView implements LevelScene {
       ctx = makeDynamicShape(shape, p0, p1);
       this.dynamic.set(key, ctx);
     }
+    this.asked.add(key);
     return ctx;
   }
 
-  /** Every part lets go of a shape made for its numbers, and those shapes are destroyed. */
-  private dropDynamicShapes(): void {
-    for (const own of [this.world, this.ghost]) for (const layer of own.ground ? [own, own.ground] : [own]) for (const g of layer.parts) if (g.context !== this.shapes.disc) g.context = this.shapes.disc;
-    for (const ctx of this.dynamic.values()) ctx.destroy();
-    this.dynamic.clear();
+  /**
+   * The made shapes the last picture did not ask for are destroyed, and every part that still wears one (a
+   * part of the pool that picture did not show) lets go of it. A shape asked for in every picture is made
+   * once and stands (the mapper's O1546: before, all were let go at once and the standing ones made anew).
+   */
+  private dropUnaskedShapes(): void {
+    const gone = new Set<GraphicsContext>();
+    for (const [key, ctx] of this.dynamic) {
+      if (this.asked.has(key)) continue;
+      gone.add(ctx);
+      this.dynamic.delete(key);
+    }
+    if (gone.size === 0) return;
+    for (const own of [this.world, this.ghost]) for (const layer of own.ground ? [own, own.ground] : [own]) for (const g of layer.parts) if (gone.has(g.context)) g.context = this.shapes.disc;
+    for (const ctx of gone) ctx.destroy();
   }
 
   setDiagnostic(name: SceneDiagnostic): void {
