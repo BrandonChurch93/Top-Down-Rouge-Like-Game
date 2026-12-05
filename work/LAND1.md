@@ -1,5 +1,7 @@
 # Land 1: what a player still meets as a stand-in or unpainted
 
+Third cut, Dec 5, 2026, 4:41 AM MT. It lays the lead's mail to me of 4:39 AM MT, Dec 5, and reads no file anew: the second cut, 19479b8a38bdcd0e6e1b784e103fea667b148633 of this branch, is taken for T47 (STATED); its two questions are ruled, each as my pick, and stand in the rows they name (section 2a) and under the last heading; the finding of section 1a (no file of `src/world/` reads an item's `picture`) is ONE row of `work/OWED.md`, O1438, the bodies' builder's by git (the reader of a regular's item is `src/world/bodies/regular.ts`, whose commits on the trial are the bodies' builder's by their subjects, MEASURED by `git log` on 7df387d3). The lead's mail says T46's main is held by a red and the round is cut again: the trial of this table, 7df387d3, is therefore not the round's last tree, and what T46 brings is read again in the cut after its landing.
+
 Second cut, Dec 5, 2026, 4:25 AM MT. The first cut is c240f876 of this branch (Dec 5, 2026, 3:55 AM MT), read whole by the lead (its mail to me of 3:56 AM MT, STATED). No fetch was made for this cut; the trial was read at the same sha, 7df387d3, for three things alone (named below). What the second cut adds: the lead's four rulings on the first cut's questions, laid in the rows they name; the tougher tier as ruled at 4:20 AM MT, ten rows (section 1a; it, the gates of a walled map and the layouts are the parts of this cut read from the trial, at 7df387d3; the lead's mail of 4:20 AM MT says `origin/trial/t46` now reads 98fa2d80, which I did not fetch); the marks' painter's table of the cards' own props and marks (section 2a, STATED from its report, which I read whole at its top section and measured nothing of); the gates of a walled map (section 3) and the phones' and the iPad's layouts (section 5a), both read; the rows of `work/OWED.md` rev 124 that hold each painter's share. Asked by the lead (its mail to me of 3:44 AM MT, Dec 5, row O1215 of `work/OWED.md`): every thing a player of land 1's levels meets that is a stand-in or unpainted on `trial/t46` 7df387d3a573f131ad1c649fbabc48c720e5b5c9 (tree 564597d4037682c13fe1215db358b5f1173af0ed, MEASURED by `git rev-parse` at the fetch of 3:46 AM MT, Dec 5), one row each. Sound is not in this table (the lead's word).
 
 How it was read, and what each word means:
@@ -77,19 +79,19 @@ STATED, every row: the marks' painter's report, `work/reports/marks_painter.md` 
 | Thing (the card's) | Drawn on trial/t46, by the marks' painter | Whose | Row of work/OWED.md |
 |---|---|---|---|
 | The Ogre's shuffle dust, a puff a step | NOTHING | effects_painter (ruled: the dust, the puffs); the scene's to list | O1398 |
-| The Quarrelmaster's crank-spin glint on the gear | NOTHING | the marks' painter's pick: the body's painter, else the effects'; the lead's ruling names the glints the effects' painter's | O1398 |
+| The Quarrelmaster's crank-spin glint on the gear | NOTHING | effects_painter: a glint is the effects' painter's (ruled, the lead, its mail to me of 4:39 AM MT, Dec 5, STATED) | O1398 |
 | The Badger's kegs in the air and the rolling keg | NOTHING | effects_painter (ruled: every thing in flight); the shadow marks_painter's by its own word | O1398 |
 | The Great Barrel's three fuse marks; the barrel's body and its states | the ring is drawn as the generic mark of its shape; the fuse marks and the barrel: NOTHING | marks_painter, once the scene says which card a mark is of (its ask 2) | O1428 |
-| The Badger's hoof-dust puffs, the hunting ears, the sputtering fuse | NOTHING | the puffs: effects_painter (ruled); the ears and the fuse: the body's painter, by the marks' painter's pick | O1398, O1422 |
+| The Badger's hoof-dust puffs, the hunting ears, the sputtering fuse | NOTHING | the puffs: effects_painter (ruled); the ears and the fuse: the body's painter (ruled, the lead, its mail to me of 4:39 AM MT, Dec 5, STATED: a thing a card draws on a body is the body's painter's) | O1398, O1422 |
 | The Fox's faint dust trail of Head Off | NOTHING: "THE SIGNATURE CANNOT BE READ BY THE PLAYER" | marks_painter to paint, the scene's to list (its ask 4) | O1428 |
 | The Gargoyle's falling block in the air | NOTHING | the marks' painter's pick: effects_painter; its shadow marks_painter's | O1398 |
-| The Gargoyle's fallen block, a raised barrier that stops the knight | NOTHING: A FAULT ("the scene lists `state.field.solids` alone") | the scene's to list (ordered by the lead, red first, T47 if it can); floors_builder's to paint, by the marks' painter's word | O1427 |
+| The Gargoyle's fallen block, a raised barrier that stops the knight | NOTHING: A FAULT ("the scene lists `state.field.solids` alone") | the scene's to list (ordered by the lead, red first, T47 if it can); floors_builder's to paint (ruled, the lead, its mail to me of 4:39 AM MT, Dec 5, STATED) | O1427 |
 | The bright crack on the block's face | NOTHING | the marks' painter's pick: effects_painter (ruled: the glints) | O1398 |
 | The entry marks of the Gargoyle's Rookery Call and of the Warchief's Call to Arms | NOTHING: the role's bag has no reader | marks_painter to paint (its look `entry` stands), the scene's to list (its ask 3) | O1428 |
 | The Rallying Roar's neutral gust | NOTHING | marks_painter to paint, the scene's to list (its ask 5) | O1428 |
-| The pale gold rim glow on the Warchief's guards | NOTHING: "THE SIGNATURE'S REASON CANNOT BE SEEN" | the marks' painter's pick: the bodies' painter's, a rim on a body | O1176 |
+| The pale gold rim glow on the Warchief's guards | NOTHING: "THE SIGNATURE'S REASON CANNOT BE SEEN" | the body's painter: a rim on a body (ruled, the lead, its mail to me of 4:39 AM MT, Dec 5, STATED) | O1176 |
 | The Warchief's standard: its body and its target bar | the body: STAND-IN (a silhouette); the bar: NOTHING | the body: its painter; the bar: marks_painter, once the scene lists it (its ask 6) | O1422, O1428 |
-| Castellan Vane's standing pike rows, raised barriers | NOTHING: "THE SAME FAULT AS F" | the scene's to list; floors_builder's or marks_painter's to paint | O1427 |
+| Castellan Vane's standing pike rows, raised barriers | NOTHING: "THE SAME FAULT AS F" | the scene's to list; floors_builder's to paint (ruled, the lead, its mail to me of 4:39 AM MT, Dec 5, STATED) | O1427 |
 | Bolts in flight (the Quarrelmaster) and knives in flight (the Fox) | STAND-IN: the scene's bright head and tail | effects_painter (ruled) | O1398 |
 | The Gargoyle's ground shadow, sliding and shrinking | STAND-IN: the stand-in body's own shadow | the body's painter | O1176 |
 | The striped caltrop patch (the Quarrelmaster's Fall Back, the Fox's rings) | drawn as the generic live circle: no stripes, no caltrops | marks_painter (its ask 2) | O1428 |
@@ -209,7 +211,13 @@ Each ruled as my pick (the lead, its mail to me of 3:56 AM MT, Dec 5, STATED):
 3. "(3) YES: the map's paintings (the realm painting with its road, the fog layer, the lord flags and the pole, the crown's ground) are the kit's builder's, after the trims and the Title's paintings, a look in ONE take to me first; a lord's props are the knight's painter's, with Castellan Vane."
 4. "(4) YES: the tougher tier is a row of land 1's sample, one row a painted body, after the bodies."
 
-## Questions of this cut, each with my pick
+## The second cut's two questions, as ruled
 
-1. A thing the card draws on a body (the Badger's hunting ears, the rim glow on the Warchief's guards, the crank-spin glint on the gear): the marks' painter picks the body's painter; the ruling gives the glints to the effects' painter. My pick: what sits on the body is its body's painter's (the ears, the rim glow); a glint is the effects' painter's.
-2. Who paints a raised barrier (the fallen block, the pike rows) once the scene lists it? The marks' painter names the floors' builder. My pick: floors_builder, with the ring's wall.
+Each ruled as my pick (the lead, its mail to me of 4:39 AM MT, Dec 5, STATED):
+
+1. "(1) YES: a thing a card draws ON a body is the body's painter's, a glint the effects' painter's." So the Badger's hunting ears and the rim glow on the Warchief's guards are their bodies' painters'; the crank-spin glint on the gear is the effects' painter's.
+2. "(2) YES: a raised barrier, once the scene lists it, is the floors' builder's." The fallen block and the pike rows: the scene lists them first (row O1427 of `work/OWED.md`), then the floors' builder paints them (row O1439).
+
+## Questions of this cut
+
+None.
