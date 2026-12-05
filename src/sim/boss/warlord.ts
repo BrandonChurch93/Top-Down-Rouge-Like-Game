@@ -42,7 +42,7 @@
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { BossFight, Ctx, DamageClass, Enemy, HazardShape, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
@@ -141,8 +141,10 @@ export interface WarlordSeams extends BeatSeams {
    * run to them (kept for the picture in the bag's `trails`; no hazard, they never hurt, l.160), and how
    * long those run, `trailS`. A mark outside the ring wall is brought to it; a mark nearer the rider than
    * the card's length is left out, as of the kit's own (l.490, LA4 l.160). Null, or no seam: the kit's marks.
+   * A neutral shape is any shape of the contract (HazardShape: a box, a holed shape too), since it is kept
+   * for the picture alone and no reader of the sim tests it (the mapper's row O895).
    */
-  marksOf?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { marks: Vec[]; neutral: Shape[]; trailS: number } | null;
+  marksOf?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { marks: Vec[]; neutral: HazardShape[]; trailS: number } | null;
   /**
    * Asked whenever the role counts its guards against its cap: how many places of the cap the land's
    * signature keeps for helpers that are no body among the enemies (LA5-frostpeak-pass.md l.132 "Two Rime
@@ -383,7 +385,7 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
    * Call to Arms: the neutral trails the land's signature runs to the entry marks (WarlordSeams.marksOf),
    * from the lock to the tick they end. Null: none.
    */
-  trails: { shapes: Shape[]; from: Tick; until: Tick } | null;
+  trails: { shapes: HazardShape[]; from: Tick; until: Tick } | null;
   /** The guards whose banner glow a stagger took (Stagger.noGlow), while the stagger's stand lasts. */
   noGlow: number[];
   /** The guards a stagger paused, and the tick each pause ends (Stagger.hold). */
