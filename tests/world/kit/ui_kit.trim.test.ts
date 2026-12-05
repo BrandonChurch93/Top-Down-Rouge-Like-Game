@@ -16,6 +16,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LARGER_CUT, ROOT, SRC, TRIM_PX, build, sizeOf } from '../../../pipeline/art/ui_kit.mjs';
+import { MEASURED_AS_CUT } from '../../../pipeline/art/ui_kit.trim.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -150,6 +151,27 @@ describe('the pictures cut wider than any window draws them', { timeout: READS_M
     }
     expect(rows).toBeGreaterThan(0);
   });
+
+  it('a picture a test of the screens measures in px of its cut is left as it is, and the plan says why: the page\'s frame', () => {
+    // tests/ui/binders/codex_bestiary.test.ts holds the band of panel.frame as tests/ui/binders/codex_band.json
+    // measured it, "in px of the picture" as cut (1439 by 917), against the row's top slice: a trim of the frame
+    // (to 0.952 of its sides, 395,500 B loaded) turned that test red (MEASURED, Dec 5, 2026, 4:12 AM MT).
+    expect(Object.keys(MEASURED_AS_CUT)).toEqual(['kit/panel.frame.webp']);
+    const asked = JSON.parse(readFileSync(join(ROOT, SRC, ASKED), 'utf8')) as { rows: Record<string, unknown>; left: { file: string; why: string }[] };
+    const index = JSON.parse(readFileSync(join(ROOT, SRC, INDEX), 'utf8')) as { rows: Record<string, unknown> };
+    for (const [file, why] of Object.entries(MEASURED_AS_CUT as Record<string, string>)) {
+      expect(asked.rows[file], file).toBeUndefined();
+      expect(index.rows[file], file).toBeUndefined();
+      expect(asked.left.find((l) => l.file === file)?.why, file).toBe(why);
+      const rows = Object.entries(parts).filter(([, row]) => row.file === file);
+      expect(rows.length, file).toBeGreaterThan(0);
+      for (const [name, row] of rows) {
+        expect(row.trimmed, name).toBeUndefined();
+        expect(sizeOf(made.files.get(file)!, file), name).toEqual(row.size);
+        expect(row.size, name).toEqual(bare.register.parts[name]!.size);
+      }
+    }
+  }, READS_MS);
 
   it('no track with a well\'s mask is trimmed, nor its mask: the plan leaves both and says why', () => {
     let tracks = 0;
