@@ -13,6 +13,8 @@ import { layPatches, patchCard, patchRow } from './patch-lay';
 import { barrelCard, layBarrel } from './barrel-lay';
 import { layTrail } from './trail-lay';
 import { blockCard, layBlock } from './block-lay';
+import { callCard, layCall } from './entry-lay';
+import type { EntryHow } from './entry-hand';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -82,7 +84,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -133,11 +135,31 @@ export interface Asked {
   share?: number;
   stays?: boolean;
   aloft?: boolean;
+  /**
+   * Of the lay `entry` alone (dev/entry-lay.ts: a boss's call in its locked ring, a stand-in for its body and
+   * the call's entry marks in its role's bag; `marks` 'tell' at the `share` of its tell run, or 'live': its
+   * strike's first tick; `pack` other than 'none': a body of the pack on each mark, the helpers as they
+   * step in): which call, and where the rider stands, in the ring's radius from its middle (left out: the
+   * lay's own place). The window looks at the ring's middle, or (`near`) at the rider.
+   * `word` false: the role's bag keeps no mark at all (the sheet's proof of what the game draws of them today).
+   * `how`, read by the page and not the state (dev/entry-hand.ts): how the marks are handed to the painter;
+   * left out: none is handed, the picture as the game draws the call today.
+   */
+  call?: 'arms' | 'rookery';
+  riderAt?: { x: number; y: number };
+  near?: boolean;
+  how?: EntryHow;
   /** Of the lay `block` alone, read by the page and not the state (dev/block-under.ts): the shadow is laid under the wash, a sheet's alone. */
   under?: boolean;
   /** Of the lay `block` alone, read by the page and not the state: the shadow at the sheet's offer of a deeper strength (dev/block-under.ts, OFFER). */
   deeper?: boolean;
 }
+
+/**
+ * The lay `entry`, the page's own and no number of the game: where the rider stands, in the ring's radius from
+ * its middle (off the line to any mark, and clear of every mark by more than the card's length).
+ */
+const ENTRY = { rider: { x: 0.3, y: 0.42 } } as const;
 
 /** What `packState` builds: the state, the tick of the still, and the middle of each pack on the ground. */
 export interface PackState { state: State; tick: number; at: { x: number; y: number }[] }
@@ -273,6 +295,21 @@ export function packState(asked: Asked, aspect: number): PackState {
     }
     // The ring's middle, then the rider's place: the sheet reads the picture there.
     return { state, tick, at: [spot, laid.rider] };
+  } else if (asked.lay === 'entry') {
+    const card = callCard(asked.call ?? 'arms');
+    const r = settingNumber('boss_arena_radius_L');
+    const off = asked.riderAt ?? ENTRY.rider;
+    const rider = { x: off.x * r, y: off.y * r };
+    const laid = layCall(state, card, { middle: { x: 0, y: 0 }, rider, tick, live: asked.marks === 'live', share: asked.share ?? 0, body: asked.nobody !== true, kept: asked.word !== false });
+    if (asked.pack !== 'none') {
+      // A helper on each mark, as it steps in (bodies of the pack, laid by hand: the land's own guards and Fliers are the roles').
+      laid.marks.forEach((m, k) => hold(k % 2 === 0 ? placeHound(state, m.x, m.y) : placeBoar(state, m.x, m.y)));
+    }
+    const look = asked.near ? rider : { x: 0, y: 0 };
+    state.view.x = look.x;
+    state.view.y = look.y;
+    // The ring's middle, the rider's place, then every mark: the sheet reads the picture there.
+    return { state, tick, at: [{ x: 0, y: 0 }, rider, ...laid.marks] };
   } else if (asked.lay === 'trail') {
     const laid = layTrail(state, v.w >= v.h, asked.ridden ?? 0, asked.on === true, asked.nobody !== true);
     // The Runner's place, then every place of its trail, nearest first: the sheet reads the picture there.

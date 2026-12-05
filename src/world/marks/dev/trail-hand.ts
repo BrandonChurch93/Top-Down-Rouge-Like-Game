@@ -11,8 +11,9 @@
 // over the floor and the arena's band and under everything else. Every other item goes as it came.
 import type { WorldItem, WorldPainter } from '../../../contracts/world';
 import type { State } from '../../../sim/contract/index';
-import { ANY, lookFor, register } from '../../index';
+import { lookFor } from '../../index';
 import { TRAIL } from '../numbers';
+import { overOwnArena } from './own-arena';
 import { trailOf } from './trail-lay';
 
 let state: State | null = null;
@@ -20,7 +21,8 @@ let own: WorldPainter | null = null;
 let handed = 0;
 
 const over: WorldPainter = (it, sink) => {
-  own!(it, sink);
+  if (own === null) return;
+  own(it, sink);
   if (state === null || !state.boss) return;
   const fight = state.boss;
   const body = state.enemies.find((e) => e.id === fight.enemyId);
@@ -34,10 +36,10 @@ const over: WorldPainter = (it, sink) => {
 /** From now on hand the trail of `state` after its arena (`null`: the game as built, no trail). To be called once the door was. */
 export function trailOver(to: State | null): void {
   state = to;
-  const stands = lookFor('arena', ANY, ANY);
-  if (stands === null || stands === over) return;
-  own = stands;
-  register('arena', ANY, ANY, over);
+  // One view stands on the arena's line at a time (dev/own-arena.ts): put only where a trail is asked.
+  if (to === null) return;
+  const stands = overOwnArena(over);
+  if (stands !== null) own = stands;
 }
 
 /** How many trails the page handed since it began. */

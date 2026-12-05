@@ -573,6 +573,33 @@ export function dropCard(): DropRead | null {
 // three widths of the dark edge (6 px there); a cue's arcs start 8 degrees on.
 export const CUE = { arcs: 3, arcDeg: 70, firstDeg: 8, widthInDarks: 3 } as const;
 
+// PICK 51 (research/round6/tools/mark_paint.py l.375 and l.376, fixture FX9-4: "Cut an arrival notch into the
+// outer lip of one arc, not a fourth arc", `s.poly([s.radius(.36, 37), s.radius(.265, 44), s.radius(.36,
+// 51)], ink=0)` on the arcs of l.373 and l.374, 18 px wide at 96.4 px to the L from 8 degrees on;
+// game-plan/LEAD-RULINGS.md l.219, LR162: "The spawn mark has three separated arcs and a hollow lip notch";
+// l.415, LR328 (10): the dashed entry mark and the neutral spawn mark "name one mark ... drawn as LR162
+// words it"; GAME-PLAN-settings.md l.186 "a hollow arrival notch"): THE NOTCH OF THE ENTRY MARK, as shares
+// of the mark's own line, so that a mark of any size wears the same notch.
+//   `arc`: the arc that wears it, counted from the first (the fixture's: the first).
+//   `mouth`: its breadth at the lip, a share of the arc's turn (14 of 70 degrees).
+//   `deep`: how far its tip lies under the lip, a share of the line's width (0.36 L less 0.265 L of a line
+//     18 px wide at 96.4 px to the L; the fixture's polygon starts 0.01 L outside the lip, which cuts nothing).
+//   It stands at the arc's MIDDLE (the fixture's stands a degree beside it: 44 of 8 to 78).
+//   `steps`: the stairs its two sides are laid in (boxes alone: no new shape is asked of the scene), an odd
+//     count so that one stands under the tip; the painter's own, no line gives it.
+//   `least`: the thinnest the pale line is laid under the notch, a share of the dark edge's width; thinner,
+//     it is left out (under the tip): the painter's own, no line gives it.
+// The graphite edge runs round it (LR162, "Use neutral paired edges on floor segments"; the fixture makes
+// its edges from the cut shape, so its pale line dips under the notch and parts at the tip): the pale line
+// keeps the dark edge's width from the notch's sides, thinner the deeper the notch, and is gone under the tip.
+//   `inGame`: whether the game's own entry marks wear it. FALSE until the lead's yes (his ruling of Dec 5,
+//     2026, 3:56 AM MT, point 3: "TO ME FIRST, each: I look before one is wired into the game"): the entry
+//     mark is in the game since MARKS 6, so a notch built straight into it would be wired unseen. Until then
+//     the notch is asked by hand (paint.ts, entryNotched: the test and the sheet's dev page).
+// To undo it: the branch of the arc `NOTCH.arc` in paint.ts (entryMark) and this line; the three whole arcs
+// come back.
+export const NOTCH = { arc: 0, mouth: 14 / 70, deep: (0.36 - 0.265 - 0.01) / (18 / 96.4), steps: 7, least: 1 / 4, inGame: false } as const;
+
 // PICK 17 (research/round6/tools/mark_paint.py l.358 to l.364, fixture FX9-3, "Sand Ridges open corner
 // bracket", the plate's footprint of l.90 and l.505: each corner piece runs along the long side from 0.43 to
 // the corner at 0.75 and is 0.138 thick against a half thickness of 0.225; game-plan/LEAD-RULINGS.md l.219,

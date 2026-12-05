@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, NEUTRAL, PATCH, SOLID, SPARK, SPOT, STRIP, TRAIL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, NEUTRAL, NOTCH, PATCH, SOLID, SPARK, SPOT, STRIP, TRAIL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { healthHalfWideL } from './field';
 import { allOf, boxHole, cutSink, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
@@ -1039,7 +1039,7 @@ export function warning(it: WorldItem, sink: WorldSink): void {
     if (!walls) return;
     const into = all.length > 0 ? cutSink(sink, allOf(all), tol, lapOf(sink), lapOf(sink) * STRIP.lapMost) : sink;
     if (!card) {
-      entryMark(it, into);
+      entryMark(it, into, entry && NOTCH.inGame);
       return;
     }
     const form = formOf(it, card);
@@ -1048,6 +1048,20 @@ export function warning(it: WorldItem, sink: WorldSink): void {
     return;
   }
   dangerOf(it, sink);
+}
+
+/**
+ * The entry mark with the arrival notch asked by hand (`notched`), cut by the walls as `warning` cuts it: for
+ * the test and the dev page of its sheet, until `NOTCH.inGame` says the game wears it (the lead looks first).
+ * Nothing of the game calls it.
+ */
+export function entryNotched(it: WorldItem, sink: WorldSink, notched: boolean): void {
+  if (it.line) return;
+  const n = numbersFor(sink);
+  const tol = widths(n, sink.pointL, false, sink.pixelL).pale * STRIP.rimOff;
+  const { walls, all } = cutsOf(it, true, n, tol);
+  if (!walls) return;
+  entryMark(it, all.length > 0 ? cutSink(sink, allOf(all), tol, lapOf(sink), lapOf(sink) * STRIP.lapMost) : sink, notched);
 }
 
 /** A line of a neutral cue: its graphite outer, and its inner (off-white, or a solid's tan) one dark edge short of every side. */
@@ -1215,7 +1229,7 @@ function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: n
  * A neutral cue on a circle (GAME-PLAN-settings.md l.119 and l.120): arcs that never close, each with a
  * graphite outer and an off-white inner; no wash, no front, no countdown. It is not grown (l.138).
  */
-function entryMark(it: WorldItem, sink: WorldSink): void {
+function entryMark(it: WorldItem, sink: WorldSink, notched: boolean): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, false, sink.pixelL);
   const wide = w.dark * CUE.widthInDarks;
@@ -1225,10 +1239,38 @@ function entryMark(it: WorldItem, sink: WorldSink): void {
   const half = (CUE.arcDeg * RAD) / 2;
   // The inner line stops short of the arc's two ends by the outer's width.
   const short = w.dark / r;
+  // The mark is turned in place by the item's angle (ENEMIES-lords.md l.119: "The arcs turn slowly in
+  // place"); an angle that is no number is nought, the fixture's bearings, and the scene hands nought today.
+  const turned = Number.isFinite(it.angle) ? it.angle : 0;
+  const thin = wide - w.dark * 2;
   for (let i = 0; i < CUE.arcs; i++) {
-    const mid = CUE.firstDeg * RAD + (TURN * i) / CUE.arcs + half;
-    arcLine(outer, it.x, it.y, r, mid - half, mid + half, wide);
-    arcLine(inner, it.x, it.y, r, mid - half + short, mid + half - short, wide - w.dark * 2);
+    const mid = turned + CUE.firstDeg * RAD + (TURN * i) / CUE.arcs + half;
+    if (!notched || i !== NOTCH.arc) {
+      arcLine(outer, it.x, it.y, r, mid - half, mid + half, wide);
+      arcLine(inner, it.x, it.y, r, mid - half + short, mid + half - short, thin);
+      continue;
+    }
+    // The arrival notch (numbers.ts, NOTCH): a V cut into this arc's OUTER lip at its middle, "not a fourth
+    // arc": the arc's inner lip runs whole under it. The graphite is laid whole to the mouth's two sides and
+    // across the mouth in stairs, each as much lower than the lip as the V is deep at its middle. The pale
+    // line keeps the dark edge's width from every side (LR162, "neutral paired edges"): whole to the mouth,
+    // then under each stair as thin as the stair leaves it, and gone under the tip, where less than
+    // `NOTCH.least` of the dark edge's width would be left of it.
+    const mouth = half * NOTCH.mouth;
+    arcLine(outer, it.x, it.y, r, mid - half, mid - mouth, wide);
+    arcLine(outer, it.x, it.y, r, mid + mouth, mid + half, wide);
+    const stair = (mouth * 2) / NOTCH.steps;
+    const leftAt = (j: number): number => wide - wide * NOTCH.deep * (1 - Math.abs(stair * (j + 1 / 2) - mouth) / mouth);
+    for (let j = 0; j < NOTCH.steps; j++) {
+      const left = leftAt(j);
+      arcLine(outer, it.x, it.y, it.size + left / 2, mid - mouth + stair * j, mid - mouth + stair * (j + 1), left);
+    }
+    arcLine(inner, it.x, it.y, r, mid - half + short, mid - mouth, thin);
+    arcLine(inner, it.x, it.y, r, mid + mouth, mid + half - short, thin);
+    for (let j = 0; j < NOTCH.steps; j++) {
+      const pale = leftAt(j) - w.dark * 2;
+      if (pale >= w.dark * NOTCH.least) arcLine(inner, it.x, it.y, it.size + w.dark + pale / 2, mid - mouth + stair * j, mid - mouth + stair * (j + 1), pale);
+    }
   }
 }
 
