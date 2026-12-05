@@ -1,6 +1,6 @@
 # Reports of tools (/root/tools_builder), newest on top
 
-## THE TWELVE PAIRS: THE TEST'S TURN, WITH MAIN 739c642a, IN PLACE OF 88a461c1 FOR T46 (Dec 5, 2026, 2:21 to 2:27 AM MT)
+## THE TWELVE PAIRS: THE TEST'S TURN, WITH MAIN 739c642a, IN PLACE OF 88a461c1 FOR T46 (Dec 5, 2026, 2:21 to 2:26 AM MT)
 
 - WHY: the capture's twelve pairs (the sideways phone in the proof by play, the lead's ruling of Dec 4, 9:53 PM
   MT) are handed in for T46; `tests/tools/gate.test.ts` l.330 said `expect(expected.length).toBe(9)` and was red
