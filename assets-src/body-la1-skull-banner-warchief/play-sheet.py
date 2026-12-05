@@ -107,7 +107,7 @@ def clip(root, name, main, small, large, what):
     body = stacked(parts)
     lines = [f'{what}. ABOVE at 100 percent, the frames {small[0]} to {small[-1]} of the clip (60 a second, from step {c["fromStep"]} of the ride); BELOW at 300 percent, each pixel three times. '
              'Under each: the frame and what the rules said he was doing.',
-             'WHOLE KEYS: the scimitar arm and the cloak are in each key. HIS STANDARD is a part of its own, laid by the game where the rules plant it; the guards, the entry marks, the cone and every effect are the game\'s own of today, not this body\'s.',
+             'WHOLE KEYS: the scimitar arm and the cloak are in each key. HIS STANDARD is a part of its own, laid by the game beside the place the rules plant it on (its pole on the rim of its own target circle, on the side it faces); the guards, the entry marks, the cone and every effect are the game\'s own of today, not this body\'s.',
              *ride_words(f, main)]
     out = S.legend(body, f'Dusk Knight - WORK IN PROGRESS - Skull-Banner Warchief at play: {what}', lines)
     title = f'Dusk Knight - Work In Progress - Skull-Banner Warchief at play, {name}, {WINDOW}, the frames of the game at 100 percent and 300 - {out.width}x{out.height}.jpg'

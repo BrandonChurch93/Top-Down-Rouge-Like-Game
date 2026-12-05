@@ -14,7 +14,7 @@
 //   - it STANDS, wherever the rules put it, and its banner ripples through the three planted keys;
 //   - its pole is drawn BESIDE the rules' place and not on it (`standardPainter`): the rules plant it on the very
 //     spot the Warchief stands on and hold it at his place through the Roar, so a pole drawn on that spot stands
-//     through his middle and its banner hides his head (MEASURED Dec 5, 2026, the first clips of his fight);
+//     through his middle and its banner hides his head (SEEN Dec 5, 2026, on the clips of his fight);
 //   - the toppled key (`lie-1` of the part) is painted and in the part, and no state of the game shows it today;
 //   - it is drawn WHOLE while it is no target (the flag `untargetable`): the big bodies' painter fades such a
 //     body to the contour's strength (./painter.ts), and the standard is no target for most of a fight (held
