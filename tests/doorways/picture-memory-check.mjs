@@ -86,13 +86,15 @@
 //
 // Last line: `picture-memory: PASS` or `picture-memory: FAIL`; exit code 0 only on PASS. The measures are kept
 // in out/work/picture-memory/peak.json.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { BASE, CHANNELS, CLOCK_DOOR, HOLD_FIELD, LEDGER, LEFT_OUT, MENUS, OVER, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, PLAYED, PLAYED_STATE, SHIPS, TALLY_SCRIPT, TRIPWIRE, browsersOwn, holdsOf, mb, measure, pageRecordText, pictureFiles, planLine, readPageRow, readPlayedRow } from '../../src/app/doorways/picture-memory.mjs';
+import { BASE, CHANNELS, CLOCK_DOOR, PACK_FILE, HOLD_FIELD, LEDGER, LEFT_OUT, MENUS, OVER, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, PLAYED, PLAYED_STATE, SHIPS, TALLY_SCRIPT, TRIPWIRE, browsersOwn, holdsOf, mb, measure, pageRecordText, pictureFiles, planLine, readPageRow, readPlayedRow } from '../../src/app/doorways/picture-memory.mjs';
 import { DOORS, HEAVY, besideTheLand, heavyRide } from './heavy-ride.mjs';
 import { heldOfFiles } from './land-held.mjs';
+import { GROUP_FIELD, LEVELS, levelFiles, levelsOf } from './level-held.mjs';
 import { liveScreens } from './live-screens.mjs';
 import { SEEN_SHARE, clockScript, givenBack, overLetGo, shortShowing, youngUnder } from './over-let-go.mjs';
 import { madeByThePage, overTheRow } from './page-made.mjs';
@@ -148,6 +150,15 @@ let patienceLeft = PATIENCE_MS;
 const STOP_SECONDS = 10;
 const FAR_HANDS = 2;
 const LIVE = liveScreens();
+// What a level loads of its land's pack (tests/doorways/level-held.mjs): the tree's table, where it holds one,
+// and the group a sheet's row of its pack names (a sheet without the word is the base).
+const LEVELS_TABLE = existsSync(at(LEVELS)) ? levelsOf(readFileSync(at(LEVELS), 'utf8')) : null;
+const packsRead = new Map();
+const sheetGroup = (file) => {
+  const pack = join(dirname(file), PACK_FILE);
+  if (!packsRead.has(pack)) packsRead.set(pack, existsSync(at('public', pack)) ? JSON.parse(readFileSync(at('public', pack), 'utf8')) : {});
+  return (packsRead.get(pack).sheets ?? []).find((s) => join(dirname(file), s.file) === file)?.[GROUP_FIELD] ?? null;
+};
 // What the heavy ride held beside its land, a window a row.
 const heavy = [];
 
@@ -229,9 +240,23 @@ try {
     say(m.run.largestSide <= plan.sideMax, `${name}: the widest texture is ${m.run.largestSide} px a side, of ${plan.sideMax} px at most`);
     // Loaded per land and released: the ledger's group of the level's land (its code opens the level's id) is
     // loaded with the run, given back when the run is left, and loaded again, never twice, by the next ride.
-    const land = rows.filter((r) => r.group !== BASE && m.level !== null && m.level.toLowerCase().startsWith(r.group.toLowerCase()));
+    const landWhole = rows.filter((r) => r.group !== BASE && m.level !== null && m.level.toLowerCase().startsWith(r.group.toLowerCase()));
+    // BY THE LEVEL (tests/doorways/level-held.mjs; the lead's yes of Dec 5, 2026, 6:08 AM MT): where the land's
+    // pack names groups and the tree holds the table of what a level loads, the land's files of this ride are
+    // the base and the groups the table names for its level, and the land's other sheets are held by no run.
+    // In a tree without them a level loads its land whole and every line reads as it did.
+    let loads;
+    try { loads = levelFiles({ land: landWhole, level: m.level, levels: LEVELS_TABLE, groupOf: sheetGroup }); } catch (e) { say(false, `${name}: ${String(e.message ?? e)}`); await context.close(); continue; }
+    const land = loads.files;
     const landBytes = land.reduce((n, r) => n + r.bytes, 0);
-    const of = `the ledger's group ${land[0]?.group ?? 'none'} of level ${m.level}: ${land.length} files, ${mb(landBytes)} MB`;
+    const of = loads.whole
+      ? `the ledger's group ${land[0]?.group ?? 'none'} of level ${m.level}: ${land.length} files, ${mb(landBytes)} MB`
+      : `of the ledger's group ${landWhole[0]?.group ?? 'none'} what level ${m.level} loads, the base and its ${loads.groups.length} groups (${LEVELS}): ${land.length} of ${landWhole.length} files, ${mb(landBytes)} MB of ${mb(landWhole.reduce((n, r) => n + r.bytes, 0))}`;
+    if (!loads.whole) {
+      say(loads.tableBytes === landBytes, `${name}: the files level ${m.level} loads weigh in the ledger what ${LEVELS} says (${landBytes} bytes; the table says ${loads.tableBytes})`);
+      const others = [m.run, m.again].map((snap) => heldOfFiles(snap, loads.rest, rows));
+      say(others.every((o) => o.told === loads.rest.length && o.textures === 0), `${name}: of the land's sheets that are not the level's (${loads.rest.length} files, ${mb(loads.rest.reduce((n, r) => n + r.bytes, 0))} MB) none is held in the run or in the next (${others[0].textures} and ${others[1].textures} textures held of their own ${others[0].told} sizes)`);
+    }
     say(land.length > 0 && m.run.liveBytes - m.title.liveBytes >= landBytes, `${name}: the land's sheets are loaded with the run (${mb(m.title.liveBytes)} MB held on the Title, ${mb(m.run.liveBytes)} MB in the run; ${of})`);
     // The land is judged by ITS OWN FILES (tests/doorways/land-held.mjs): the textures held in the sizes that are
     // the land's sheets' and no other picture's, each at its file's bytes. The page's whole held bytes do not
