@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
-## Dec 5, 2026, 4:08 PM MT: T50 begun: the forecast holds a regular's tougher form; seams on the child; F6 answered
+## Dec 5, 2026, 4:07 PM MT: T50 begun: the forecast holds a regular's tougher form; seams on the child; F6 answered
 
 NOT A HAND-IN. afab6d071e94a8997d05bc60f316aa3594650444 (branch agent/packs-t50, pushed) is a child of the T49
 hand-in's report commit 4d011571 and holds main c2535c66 (T48), not the main T49 will land. Its whole run is
