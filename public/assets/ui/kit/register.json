@@ -1552,12 +1552,15 @@
           "icon.crossed_swords"
         ],
         "across": 0.47,
+        "across_least": 0.076,
         "in": 0.65,
         "icon": 0.58,
         "rule_in": 1.08,
         "rule_tall": 0.59,
         "rule_thick": 0.024,
         "rule_fill": "linear-gradient(#0000,#b58a2e,#0000)",
+        "rule_edge": "linear-gradient(#0000,#261d14,#0000)",
+        "rule_edge_thick": 0.054,
         "gap": 0.17
       },
       "from": "assets-src/ui-kit/original/takes/icon_seat_t1.png",
@@ -4855,29 +4858,29 @@
     "panel.frame": {
       "file": "kit/panel.frame.webp",
       "size": [
-        1439,
-        917
+        1384,
+        882
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1439,
-        "h": 917
+        "w": 1384,
+        "h": 882
       },
       "kind": "frame",
       "slice": {
-        "left": 124,
-        "top": 100,
-        "right": 124,
-        "bottom": 96
+        "left": 120,
+        "top": 96,
+        "right": 120,
+        "bottom": 93
       },
       "slice_pt": 29,
       "floor": "floor.iron",
       "floor_inset_pt": 10.5,
       "inner_shadow_pt": 31.5,
       "run": [
-        1191,
-        721
+        1144,
+        693
       ],
       "status": "fault",
       "band_pt": [
@@ -4887,12 +4890,44 @@
         13.63
       ],
       "band_px": [
-        48,
-        48,
-        49,
-        47
+        46,
+        46,
+        47,
+        46
       ],
       "band_from": "picture",
+      "trimmed": {
+        "from": [
+          1439,
+          917
+        ],
+        "of": "assets-src/ui-kit/original/panel.frame.frame.webp",
+        "scale": 0.9519083969465647,
+        "widest": {
+          "window": "1290 x 2796",
+          "layout": "abandon_confirm/abandon_and_ride_upright_phone",
+          "how": "composed"
+        },
+        "before": {
+          "slice": {
+            "left": 124,
+            "top": 100,
+            "right": 124,
+            "bottom": 96
+          },
+          "band_px": [
+            48,
+            48,
+            49,
+            47
+          ],
+          "run": [
+            1191,
+            721
+          ]
+        },
+        "says": "made of 1439 x 917 px at 1384 x 882: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/panel.frame.frame.webp",
       "asked_by": [
         "level_up",

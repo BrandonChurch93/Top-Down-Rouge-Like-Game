@@ -3,7 +3,7 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face's licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "69e336d3e2badcd5cb1fce27999519bac3e309e386e35bc4d19f318baa8d04d5",
-    "assets-src/ui-kit/kit.json": "557a26aed85e8b735efc6496fe4466c52a67556c4bbcda6088f033bab0b75029"
+    "assets-src/ui-kit/kit.json": "47e0b107c38b785ac287e9ed15fdc3487936acba84940a36a05ec82f9614a927"
   },
   "originals": {
     "assets-src/ui-kit/fonts/Vollkorn-OFL.txt": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
@@ -1139,8 +1139,8 @@
     },
     {
       "file": "kit/panel.frame.webp",
-      "bytes": 296134,
-      "sha256": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
+      "bytes": 293986,
+      "sha256": "91821834795410a394ae7a585a4690f917fbd474d8ad0eb4c4dbba47a47ddebb",
       "hold": "run"
     },
     {
@@ -1433,8 +1433,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 263344,
-      "sha256": "78859b7d680f706ae8a89934f77386cff5afa4a44ef202a49a4fa791815a3d85"
+      "bytes": 264436,
+      "sha256": "1b44f5ec3dd16cb1c54b1dc089d48160709b149859a082a91690c884df9598de"
     },
     {
       "file": "kit/ring.medallion.png",
@@ -3162,8 +3162,8 @@
       "sheet": 155,
       "x": 0,
       "y": 0,
-      "w": 1439,
-      "h": 917,
+      "w": 1384,
+      "h": 882,
       "from": [
         "assets-src/ui-kit/original/panel.frame.frame.webp"
       ]
