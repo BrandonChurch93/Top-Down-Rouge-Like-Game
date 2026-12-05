@@ -171,7 +171,6 @@
     "assets-src/ui-kit/original/redraw/seal.star_wax.png": "fe9ab9ea781783324f447c68a725ec2b898c121ed1cbbe2dfe0b505ec7a84b6b",
     "assets-src/ui-kit/original/redraw/section.pill.pill.png": "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6",
     "assets-src/ui-kit/original/redraw/section.strip.gold.strip.png": "4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207",
-    "assets-src/ui-kit/original/redraw/slider.track.track.png": "b1925ec2d78d93f40ab997fcda237048e2da1dad0ff5e3dfe3662f65f7ed70cb",
     "assets-src/ui-kit/original/redraw/slot.hud.slot.png": "afc7ab2bc94275b2480d9fa9d144bcf3fda686cf61cd96ff0f4a7d5ef886db76",
     "assets-src/ui-kit/original/redraw/strip.parchment.strip.png": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
     "assets-src/ui-kit/original/redraw/tab.selected.png": "0c61bd142bcf059dc37ac3168003cf3f1b4cf75f4fd0d29b925079ce38027419",
@@ -661,9 +660,11 @@
       "well_mask": "kit/bar.groove.track.well.png",
       "from": "assets-src/ui-kit/original/redraw/bar.groove.track.track.png",
       "asked_by": [
-        "codex_achievements"
+        "codex_achievements",
+        "save_notices",
+        "settings"
       ],
-      "hold": "menus"
+      "hold": "run"
     },
     "bar.health.track": {
       "file": "kit/bar.health.track.png",
@@ -5200,36 +5201,6 @@
         "says": "narrowed by 30 px of 2078 to 2048: the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/section.strip.iron.webp",
-      "hold": "run"
-    },
-    "slider.track": {
-      "file": "kit/slider.track.png",
-      "size": [
-        262,
-        20
-      ],
-      "frame": {
-        "x": 0,
-        "y": 0,
-        "w": 262,
-        "h": 20
-      },
-      "kind": "plate",
-      "caps": [
-        23,
-        23
-      ],
-      "run": 216,
-      "clear_from": [
-        7,
-        7
-      ],
-      "status": "not judged",
-      "from": "assets-src/ui-kit/original/redraw/slider.track.track.png",
-      "asked_by": [
-        "save_notices",
-        "settings"
-      ],
       "hold": "run"
     },
     "slot": {

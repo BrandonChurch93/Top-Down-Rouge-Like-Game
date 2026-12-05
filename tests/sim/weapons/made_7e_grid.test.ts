@@ -25,16 +25,35 @@
 // while the weapon is carried through the stretch and the ride stays the twin's. The call weapons.freeze asks
 // no target and lands there (./made_7c_freeze_under_ground.test.ts).
 // THE LANDS: land 1's behaviours first, then of each later land the behaviours no land before it has (the
-// Splitter, the Summoner and the Burrower of land 2), each ridden once. A STRETCH NO WEAPON WAS BROUGHT TO is
-// no cell and is named, with why, in the grid's second line (a body that keeps its range stands outside a
-// weapon that is laid round the knight; a body on the very point a push comes from is pushed no way).
+// Splitter, the Summoner and the Burrower of land 2), each ridden once.
+// THE OTHER BEDS (rev b, Dec 5, 2026, the lead's order of Dec 4, 11:55 PM MT: "the 129 stretches not reached,
+// the cheapest first"): a stretch no weapon was brought to on the grid's own bed is tried on the others (BEDS:
+// the body put nearer to the standing rider; then the rider riding straight at the place the body was put, or
+// straight away from it, by one steering input), each with its own twin; and a weapon is taken up before a
+// stretch begins where the body leaves its reach inside it. A cell names the bed it was found on.
+// THE LATER RIDES (rev c, Dec 5, 2026): a body that casts from its range (the Summoner) or flies to a place of
+// its own (the Crow flock) is met by a rider who sets out when the arrival's grace ends (arrival_grace_s, the
+// step the stretches are read from) and not on the first step, and then by one who sets out two, three and
+// four graces in: the last beds tried.
+// A SECOND BODY and EVERY TICK (rev d, Dec 5, 2026), the last two tries, for a stretch no bed above reached:
+//   - a bed of two (PAIR): the land's first body of the roster put as far behind the standing rider as the
+//     body is before him. A lobbed ball is aimed where a target stands when it is cast (fireball.ts, the
+//     densest spot) and lands a windup and a lob later; a body that is a target for less long than that
+//     (the Burrower's tell) is reached by a ball cast at the other body while it was none;
+//   - every tick: on each bed in its order the weapon is taken up on every tick of a window round the
+//     stretch's first step, not on the three places and the doubled leads alone (the Crow flock's recovery
+//     is reached by a ball taken up on two ticks of one bed); the first few such stretches only (SCANS).
+// A PUSH ON ITS OWN POINT: a body that stands on the very point its push comes from is pushed no way (a PICK,
+// ruled as built: see the clause). Where a weapon's push finds the body there on every bed that reaches the
+// stretch, that is the cell, and it reads that none is laid; a bed on which a push is laid is taken first.
+// A STRETCH NO WEAPON WAS BROUGHT TO on any bed is no cell and is named, with why, in the grid's second line.
 // THE HARD SLOW of a giant is no behaviour of a roster: ./made_7e_hard_slow.test.ts.
 // Every number here is the data's, the state's or one the test itself hands in and reads back.
 import { describe, expect, it } from 'vitest';
 import { catalogue, rosters, settingNumber, settings } from '../../../src/data/index';
 import { hypot } from '../../../src/core/math';
-import { hashState, levelId, sharedStatus } from '../../../src/sim/contract/index';
-import type { AnyShape, DataId, Enemy, SimEvent, Vec } from '../../../src/sim/contract/index';
+import { STEER_GRID, firstHit, fliersSolids, hashState, levelId, sharedStatus, solidsOf } from '../../../src/sim/contract/index';
+import type { AnyShape, DataId, Enemy, InputBody, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { bodyDef, bodyId } from '../../../src/sim/enemies/index';
 import { PICKUP } from '../../../src/sim/field/index';
 import { inCircle } from '../../../src/sim/weapons/frame';
@@ -66,6 +85,44 @@ const NONE = 0;
 const TWICE = 2;
 /** A step of the loop. */
 const A_TICK = 1;
+/**
+ * A BED OF A RIDE, the test's own and no number of the game: the share of the view's width the body is put
+ * before the rider (`near`: 4 is a quarter), and what the rider does (`way`): he stands, he rides straight at
+ * the place the body was put from the first step on, or he rides straight away from it (one steering input at
+ * full tilt, as the page logs it), on the first step or `late` arrival graces after it (arrival_grace_s: one
+ * grace in is the step from which a twin's stretches are read).
+ */
+interface Bed { near: number; way: number; late?: number; /** True for the bed of two: a second body behind the rider. */ second?: true }
+const STANDS = 0;
+const AT_IT = 1;
+const AWAY = -1;
+/** The grid's own bed, the enemies' grid's: a quarter of the view before a standing rider. */
+const HOME: Bed = { near: QUARTER, way: STANDS };
+/**
+ * THE OTHER BEDS: where no weapon was brought to a stretch on the grid's own bed (a weapon laid round the
+ * knight does not reach a body that keeps its range, nor one that flies off), the same behaviour is ridden
+ * again, each bed with a twin of its own, and the stretch of the same state there is tried, in this order: the
+ * body put an eighth, a sixteenth and a thirty-second of the view before the standing rider; then the rider
+ * riding at it, then away from it, from each of the four places; then the same rides begun when the arrival's
+ * grace ends; last, from the grid's own place, the rides begun two, three and four graces in. A cell names the
+ * bed it was found on.
+ */
+/** How many arrival graces in a later ride sets out, after the one that sets out at the grace's end: the test's own. */
+const LATER: number[] = [TWICE, TWICE + A_TICK, TWICE * TWICE];
+const NEARS: number[] = [QUARTER, QUARTER * TWICE, QUARTER * TWICE * TWICE, QUARTER * TWICE * TWICE * TWICE];
+const BEDS: Bed[] = [
+  HOME, ...NEARS.slice(A_TICK).map((near) => ({ near, way: STANDS })),
+  ...[AT_IT, AWAY].flatMap((way) => NEARS.map((near) => ({ near, way }))),
+  ...[AT_IT, AWAY].flatMap((way) => NEARS.map((near): Bed => ({ near, way, late: A_TICK }))),
+  ...LATER.flatMap((late) => [AT_IT, AWAY].map((way): Bed => ({ near: QUARTER, way, late }))),
+];
+/**
+ * THE BED OF TWO, tried when none of the beds above reached a stretch: the grid's own bed, and the first body
+ * of the land's roster put as far behind the standing rider as the body is before him. The test's own; its
+ * twin holds the second body too, and the second body's health is made whole before every step as the first's.
+ */
+const PAIR: Bed = { near: QUARTER, way: STANDS, second: true };
+const bedName = (b: Bed): string => b.second ? 'a second body behind the rider' : `${b.near === QUARTER ? '' : `the body put 1/${b.near} of the view before the rider`}${b.near !== QUARTER && b.way !== STANDS ? ', ' : ''}${b.way === AT_IT ? 'the rider riding at it' : b.way === AWAY ? 'the rider riding away from it' : ''}${b.late === undefined ? '' : b.late === A_TICK ? ' from the grace\'s end' : ` from ${b.late} graces in`}`;
 
 /** The behaviour whose warning and band are its flock's, not a body's (the Crow Sweep): a name of the data. */
 const FLOCK = 'Swarmer (event)';
@@ -124,8 +181,8 @@ interface Lay {
   down: boolean;
   /** The length of the control in ticks (root, Freeze), its stacks (slow) or the distance asked in L (push, pull; null: not read). */
   size(m: Made, e: Enemy, from: Vec | null): number | null;
-  /** Where a push comes from, a pull goes to; null when the grid does not read the way. */
-  from(m: Made): Vec | null;
+  /** Where a push of the body comes from, a pull goes to; null when the grid does not read the way. */
+  from(m: Made, e: Enemy): Vec | null;
 }
 
 interface Ride {
@@ -147,6 +204,12 @@ interface Ride {
   /** Its longest step of the ride while it walks, in L. */
   stride: number;
   hashed: boolean;
+  /**
+   * The share of the push that waits on the body when the control lands which the field's solids leave of it:
+   * where the body's circle first meets one on the push's line (the contract's firstHit over the solids that
+   * stop it; a body that flies is stopped by a map's walls alone), 1 where the way is clear.
+   */
+  clear: number;
 }
 
 const far = (a: Vec, b: Vec): number => hypot(a.x - b.x, a.y - b.y);
@@ -169,18 +232,28 @@ function layDown(m: Made): void {
  * A ride of one body before a standing rider. `lay` is armed before step `at` (a carried weapon is taken up
  * there); `end`, when given, is the step after which the weapon is laid down whatever has landed.
  */
-function ride(b: Behaviour, lay: Lay | null, at: number, end: number | null, steps: number | null): Ride {
+function ride(b: Behaviour, lay: Lay | null, at: number, end: number | null, steps: number | null, bed: Bed = HOME): Ride {
   const m = made(levelId({ land: b.land, level: FIRST }), null);
   const { state, ctx } = m.sim;
   const rider = state.rider.pos;
   // The body's health is its own times the rider's full health (the spawn's own scale): a case asks what a control
   // does, not who lives, and no tick of a weapon's row fells such a body; it is made whole before every step besides.
-  const e = put(m, b.body, { x: rider.x + (state.rider.facing * state.view.w) / QUARTER, y: rider.y }, state.rider.maxHp);
+  const e = put(m, b.body, { x: rider.x + (state.rider.facing * state.view.w) / bed.near, y: rider.y }, state.rider.maxHp);
+  if (bed.second) {
+    // The bed of two: the first body of the land's roster, as far behind the rider.
+    const roster = m.sim.data.tables.rosters.find((r) => r.number === b.land)!;
+    put(m, bodyId(m.sim.data, roster.code, roster.bodies[NONE]!.name), { x: rider.x - (state.rider.facing * state.view.w) / bed.near, y: rider.y }, state.rider.maxHp);
+  }
+  // The rider's one input, where he rides: straight along the line the body was put on, at full tilt.
+  const steer: InputBody[] = bed.way === STANDS ? [] : [{ type: 'steer', x: state.rider.facing * bed.way * STEER_GRID, y: NONE }];
   const out: Ride = {
     rider: { x: rider.x, y: rider.y }, facing: state.rider.facing, radius: e.radius, role: e.role, hpClass: e.hpClass,
-    graceN: ctx.ticks(settingNumber('arrival_grace_s')), frames: [], at: -1, iced: -1, size: null, from: null, threw: null, stride: NONE, hashed: true,
+    graceN: ctx.ticks(settingNumber('arrival_grace_s')), frames: [], at: -1, iced: -1, size: null, from: null, threw: null, stride: NONE, hashed: true, clear: A_TICK,
   };
+  const flies = bodyDef(m.sim.data, b.body, 'regular').flies;
   const most = steps ?? ctx.ticks(RIDE_S);
+  /** The step on which a rider who rides sets out. */
+  const sets = (bed.late ?? NONE) * out.graceN;
   let was: Vec = { x: e.pos.x, y: e.pos.y };
   let over = false;
   try {
@@ -193,7 +266,7 @@ function ride(b: Behaviour, lay: Lay | null, at: number, end: number | null, ste
         waved: ((m.slot?.own['waveIds'] ?? []) as number[]).includes(e.id),
         burned: ((m.slot?.own['rings'] ?? []) as unknown as { fire: boolean; hit: number[] }[]).some((r) => r.fire && r.hit.includes(e.id)),
       };
-      const events = step(m);
+      const events = step(m, i === sets ? steer : []);
       const act = e.act?.state ?? 'move';
       const moved = e.pos.x !== was.x || e.pos.y !== was.y;
       const states: StateName[] = [];
@@ -226,8 +299,9 @@ function ride(b: Behaviour, lay: Lay | null, at: number, end: number | null, ste
       if (out.iced < 0 && f.frozen > before.frozen) out.iced = i;
       if (lay !== null && out.at < 0 && i >= at && !over && !e.gone && lay.landed(m, e, before, events, f)) {
         out.at = i;
-        out.from = lay.from(m);
+        out.from = lay.from(m, e);
         out.size = lay.size(m, e, out.from);
+        if (f.push !== null) out.clear = firstHit(flies ? fliersSolids(solidsOf(state)) : solidsOf(state), e.pos.x, e.pos.y, e.pos.x + f.push.x, e.pos.y + f.push.y, e.radius)?.t ?? A_TICK;
         hashState(state);
         if (lay.down) layDown(m);
       }
@@ -254,14 +328,26 @@ const firstRow = (id: string): CheckRow => checkRows(id)[0]!;
 const evolvedRow = (id: string): CheckRow => checkRows(id).find((r) => r.form === 'evolved')!;
 const flag = (name: string, row: CheckRow): boolean => (rowSetting(name, row) as unknown) === true;
 
-/** A push of a carried weapon that asks it of every body it hits, in the lines of the hit: a hit told is a push asked. */
-function pushOf(id: string, row: CheckRow, asked: number, centred: boolean, hitOf: (m: Made, e: Enemy, was: Before, events: SimEvent[]) => boolean = (_m, e, _w, events) => weaponHit(events, e, id)): Lay {
+/** True when the body stands on the very point its push comes from: there is no line away from it. */
+const onPoint = (pos: Vec, from: Vec | null): boolean => from !== null && far(pos, from) === NONE;
+
+/** The centre of the Fireball's blast that took the body (fireball.ts, burst: "the push from the blast's centre"). */
+const blastOf = (m: Made, e: Enemy): Vec | null => {
+  const b = ((m.slot?.own['blasts'] ?? []) as unknown as { x: number; y: number; taken: number[] }[]).filter((x) => x.taken.includes(e.id)).at(-1);
+  return b === undefined ? null : { x: b.x, y: b.y };
+};
+
+/**
+ * A push of a carried weapon that asks it of every body it hits, in the lines of the hit: a hit told is a push
+ * asked. It has landed when a push waits on the body, or the hit came and the enemies' share is 0, or the hit
+ * came and the body stands on the push's own point (the cell reads that none is laid).
+ */
+function pushOf(id: string, row: CheckRow, asked: number, source: (m: Made, e: Enemy) => Vec | null, hitOf: (m: Made, e: Enemy, was: Before, events: SimEvent[]) => boolean = (_m, e, _w, events) => weaponHit(events, e, id)): Lay {
   return {
     control: 'push', by: id, exact: false, aims: true, down: true, arm: takeUp(id, row),
-    // A body that stands on the very point a push comes from is pushed no way (frame.ts, push): no landing.
-    landed: (m, e, was, events, f) => hitOf(m, e, was, events) && (f.push !== null || f.share === NONE),
+    landed: (m, e, was, events, f) => hitOf(m, e, was, events) && (f.push !== null || f.share === NONE || onPoint(f.pos, source(m, e))),
     size: () => asked,
-    from: (m) => (centred ? riderOf(m) : null),
+    from: source,
   };
 }
 
@@ -307,11 +393,11 @@ const LAYS: Lay[] = [
   // The Maw's jaw a trigger radius beside the body: the body's hurt circle touches it and springs it, and the pull is sideways.
   snareOf('pull', 'the Maw', maw, settingNumber('w_snares_trigger_radius_L'), (m, _e, _was, _ev, f) => snaresOf(m).some((s) => s.sprungAt === f.tick),
     (m, e, from) => Math.min(settingNumber('w_snares_pull_L_evolved') / m.sim.ctx.ticks(planWord('w_snares_pull_s_evolved')), from === null ? NONE : far(e.pos, from))),
-  pushOf('fireball', fireball, rowSetting('w_fireball_push_L', fireball), false),
-  pushOf('pyre_nova', pyre, rowSetting('w_pyre_push_L', pyre), true),
-  pushOf('iron_bulwark', bulwark, rowSetting('w_bulwark_push_L', bulwark), true),
+  pushOf('fireball', fireball, rowSetting('w_fireball_push_L', fireball), blastOf),
+  pushOf('pyre_nova', pyre, rowSetting('w_pyre_push_L', pyre), riderOf),
+  pushOf('iron_bulwark', bulwark, rowSetting('w_bulwark_push_L', bulwark), riderOf),
   // The Unbroken Charge: the push is its wave's, not its thrust's (unbroken_charge.ts, waveIds).
-  pushOf('unbroken_charge', fusionRow('unbroken_charge'), settingNumber('f_unbroken_wave_push_L'), true, (m, e, was) => !was.waved && ((m.slot?.own['waveIds'] ?? []) as number[]).includes(e.id)),
+  pushOf('unbroken_charge', fusionRow('unbroken_charge'), settingNumber('f_unbroken_wave_push_L'), riderOf, (m, e, was) => !was.waved && ((m.slot?.own['waveIds'] ?? []) as number[]).includes(e.id)),
   {
     // The Steel line's pulse (mutation.ts, steel, stage 3: "on a hit that takes the rider's health"). The knight
     // takes up the Maw a tick before, its drops held: the mount's Steel line stands at its last stage by the
@@ -332,15 +418,16 @@ const LAYS: Lay[] = [
     },
     landed: (m, e, _was, _ev, f) => {
       const pulse = m.sim.state.shapes.find((s) => s.weapon === mutationId('steel') && s.from === f.tick && s.shape.kind === 'circle');
-      // In the pulse's circle: a push waits on it, or it is a target of a share of 0 (nothing is laid: the cell reads that).
-      return pulse !== undefined && pulse.shape.kind === 'circle' && inCircle(e, pulse.shape.x, pulse.shape.y, pulse.shape.r) && (f.push !== null || (f.share === NONE && f.target));
+      // In the pulse's circle: a push waits on it, or it is a target of a share of 0 or one that stands on the
+      // pulse's own point (nothing is laid: the cell reads that).
+      return pulse !== undefined && pulse.shape.kind === 'circle' && inCircle(e, pulse.shape.x, pulse.shape.y, pulse.shape.r) && (f.push !== null || (f.target && (f.share === NONE || onPoint(f.pos, riderOf(m)))));
     },
     size: () => null,
     from: riderOf,
   },
   {
     // The Maelstrom's push is its fire ring's, which comes on the Freeze its own ice ring laid (frostfire_maelstrom.ts).
-    ...pushOf('frostfire_maelstrom', fusionRow('frostfire_maelstrom'), settingNumber('f_frostfire_push_L'), true,
+    ...pushOf('frostfire_maelstrom', fusionRow('frostfire_maelstrom'), settingNumber('f_frostfire_push_L'), riderOf,
       (m, e, was) => !was.burned && ((m.slot?.own['rings'] ?? []) as unknown as { fire: boolean; hit: number[] }[]).some((r) => r.fire && r.hit.includes(e.id))),
     iced: true,
   },
@@ -377,7 +464,26 @@ function behaviours(land: number): Behaviour[] {
   return out;
 }
 
-interface Stretch { b: Behaviour; twin: Ride; state: StateName; first: number; last: number }
+/** A state's first stretch of a twin, on a bed. */
+interface Stretch { b: Behaviour; twin: Ride; state: StateName; first: number; last: number; bed: Bed }
+
+/** The first stretch of each state an untouched ride of the behaviour shows on a bed. */
+function stretchesOf(b: Behaviour, bed: Bed): Stretch[] {
+  const twin = ride(b, null, -1, null, null, bed);
+  const out: Stretch[] = [];
+  for (const state of STATES) {
+    // As the enemies' grid: a stretch is looked for from the arrival grace's end; not to be hit and above the
+    // soil is the cell of 'untargetable' where a ride shows it, under the soil a cell of its own.
+    const bare = (f: Frame): boolean => f.states.includes('untargetable') && !f.states.includes('under ground');
+    const shows = state === 'untargetable' && twin.frames.some((f, i) => i >= twin.graceN && bare(f)) ? bare : (f: Frame): boolean => f.states.includes(state);
+    const first = twin.frames.findIndex((f, i) => i >= twin.graceN && shows(f));
+    if (first < 0) continue;
+    let last = first;
+    while (last + 1 < twin.frames.length && shows(twin.frames[last + 1]!)) last += 1;
+    out.push({ b, twin, state, first, last, bed });
+  }
+  return out;
+}
 
 const STRETCHES: Stretch[] = [];
 /** The behaviours whose twin shows no state of the list after its grace (none is expected). */
@@ -385,20 +491,23 @@ const BARE: string[] = [];
 for (const land of LANDS) {
   for (const b of behaviours(land)) {
     if (STRETCHES.some((s) => s.b.role === b.role) || BARE.includes(b.role)) continue;
-    const twin = ride(b, null, -1, null, null);
-    for (const state of STATES) {
-      // As the enemies' grid: a stretch is looked for from the arrival grace's end; not to be hit and above the
-      // soil is the cell of 'untargetable' where a ride shows it, under the soil a cell of its own.
-      const bare = (f: Frame): boolean => f.states.includes('untargetable') && !f.states.includes('under ground');
-      const shows = state === 'untargetable' && twin.frames.some((f, i) => i >= twin.graceN && bare(f)) ? bare : (f: Frame): boolean => f.states.includes(state);
-      const first = twin.frames.findIndex((f, i) => i >= twin.graceN && shows(f));
-      if (first < 0) continue;
-      let last = first;
-      while (last + 1 < twin.frames.length && shows(twin.frames[last + 1]!)) last += 1;
-      STRETCHES.push({ b, twin, state, first, last });
-    }
-    if (!STRETCHES.some((s) => s.b.role === b.role)) BARE.push(b.role);
+    const found = stretchesOf(b, HOME);
+    STRETCHES.push(...found);
+    if (found.length === NONE) BARE.push(b.role);
   }
+}
+
+/** The stretches of a behaviour on another bed, ridden once when first asked for. */
+const OTHER_STRETCHES = new Map<string, Stretch[]>();
+function onBed(s: Stretch, bed: Bed): Stretch | undefined {
+  if (bed === HOME) return s;
+  const key = `${s.b.role}|${bed.near}|${bed.way}|${bed.late ?? NONE}|${bed.second ?? false}`;
+  let all = OTHER_STRETCHES.get(key);
+  if (all === undefined) {
+    all = stretchesOf(s.b, bed);
+    OTHER_STRETCHES.set(key, all);
+  }
+  return all.find((o) => o.state === s.state);
 }
 
 interface Cell { s: Stretch; lay: Lay; got: Ride; /** True for a stretch in which the body is no target and the lay asks one: nothing is to land. */ none: boolean }
@@ -413,52 +522,151 @@ const asTwin = (t: Ride, g: Ride, upTo: number): boolean => {
 };
 
 /** Why a try of `find` made no cell, in the grid's line of the stretches not reached. */
-const WHY = { never: 'no control of it lands on the body', outside: 'its control lands outside the stretch', other: 'the ride is not the twin\'s when its control lands' } as const;
+const WHY = {
+  never: 'no control of it lands on the body', outside: 'its control lands outside the stretch', other: 'the ride is not the twin\'s when its control lands',
+  own: 'the body stands on the push\'s own point', patience: 'not tried on every tick: the test\'s patience was spent on the stretches before it',
+} as const;
 
 /**
  * The ride in which the lay's control lands inside the stretch, the ride the twin's until then; when the test
  * finds none, why its tries failed.
  */
-function find(s: Stretch, lay: Lay): Ride | string {
-  const mid = Math.floor((s.first + s.last) / 2);
+/** How a ride of a lay is read against a stretch: the step its control landed, and whether that makes a cell. */
+function reading(s: Stretch, lay: Lay, ownToo: boolean) {
   const landedAt = (r: Ride): number => (lay.iced ? (r.at < 0 ? -1 : r.iced) : r.at);
-  const good = (r: Ride): boolean => r.threw !== null || (landedAt(r) >= s.first && landedAt(r) <= s.last && asTwin(s.twin, r, landedAt(r)));
+  // A push that finds the body on its own point lays none: such a ride makes a cell only where no other does (`ownToo`).
+  const own = (r: Ride): boolean => lay.control === 'push' && r.at >= 0 && r.frames[r.at]!.share > NONE && onPoint(r.frames[r.at]!.pos, r.from);
+  const inside = (r: Ride): boolean => landedAt(r) >= s.first && landedAt(r) <= s.last && asTwin(s.twin, r, landedAt(r));
+  const good = (r: Ride): boolean => r.threw !== null || (inside(r) && (ownToo || !own(r)));
+  return { landedAt, inside, good };
+}
+
+/**
+ * How many of the stretches left unreached are tried on every tick: the test's own patience. A fault of src
+ * that leaves many unreached is told by their count in the grid's second line, not by an hour of rides.
+ */
+const SCANS = TRIES;
+let scans = NONE;
+
+/**
+ * EVERY TICK, the last try: the weapon taken up on each tick of a window round the stretch's first step, in
+ * order; the first ride in which its control lands inside the stretch on a push that is laid, the ride the
+ * twin's until then. The window is the stretch's own length before its first step and after it, and no more
+ * than two arrival graces each way; a ride is read for `TRIES` graces after the weapon is taken up. All of
+ * it the test's own patience, no number of the game.
+ */
+function everyTick(s: Stretch, lay: Lay): Ride | null {
+  const { good } = reading(s, lay, false);
+  const span = Math.min(s.last - s.first + A_TICK, TWICE * s.twin.graceN);
+  for (let at = Math.max(NONE, s.first - span); at <= Math.min(s.last, s.first + span); at++) {
+    // A short ride first: to the stretch's end, or as long as the patience after the weapon is taken up.
+    if (!good(ride(s.b, lay, at, null, Math.min(s.last, at + TRIES * s.twin.graceN) + A_TICK, s.bed))) continue;
+    const whole = ride(s.b, lay, at, null, null, s.bed);
+    if (good(whole)) return whole;
+  }
+  return null;
+}
+
+function find(s: Stretch, lay: Lay, ownToo: boolean): Ride | string {
+  const mid = Math.floor((s.first + s.last) / 2);
+  const { landedAt, inside, good } = reading(s, lay, ownToo);
   const tried: number[] = [];
   const why = new Set<string>();
-  const note = (r: Ride): void => void why.add(landedAt(r) < 0 ? WHY.never : landedAt(r) < s.first || landedAt(r) > s.last ? WHY.outside : WHY.other);
-  for (const place of [mid, s.first, s.last]) {
-    let lead = NONE;
+  const note = (r: Ride): void => void why.add(landedAt(r) < 0 ? WHY.never : landedAt(r) < s.first || landedAt(r) > s.last ? WHY.outside : inside(r) ? WHY.own : WHY.other);
+  /** The tries of one place: the weapon taken up `lead` ticks before it, then as long before it as it took to land. */
+  const tries = (place: number, first: number, learn: boolean): Ride | null => {
+    let lead = first;
     for (let n = 0; n < TRIES; n++) {
       const at = Math.max(NONE, place - lead);
       if (tried.includes(at)) break;
       tried.push(at);
       // A short ride first: to the stretch's end and as long again, to learn how long the weapon takes to land.
-      const short = ride(s.b, lay, at, null, s.last + (s.last - s.first) + s.twin.graceN + A_TICK);
+      const short = ride(s.b, lay, at, null, s.last + (s.last - s.first) + s.twin.graceN + A_TICK, s.bed);
+      let landed = landedAt(short);
       if (good(short)) {
-        const whole = ride(s.b, lay, at, null, null);
+        const whole = ride(s.b, lay, at, null, null, s.bed);
         if (good(whole)) return whole;
         note(whole);
       } else note(short);
-      if (lay.exact || landedAt(short) < 0) break;
-      lead = landedAt(short) - at;
+      if (lay.exact) break;
+      // Nothing landed in the short ride: the whole ride tells how long the weapon takes from this tick.
+      if (landed < 0 && learn) landed = landedAt(ride(s.b, lay, at, null, null, s.bed));
+      if (landed < 0) break;
+      lead = landed - at;
     }
+    return null;
+  };
+  for (const place of [mid, s.first, s.last]) {
+    const got = tries(place, NONE, place === mid);
+    if (got !== null) return got;
+  }
+  // A body that leaves the weapon's reach inside the stretch (it walks off, it goes under): the weapon is taken
+  // up before the stretch begins, a tick, two, four and so on before it.
+  for (let back = A_TICK; !lay.exact && back <= s.first; back *= TWICE) {
+    const got = tries(s.first, back, false);
+    if (got !== null) return got;
   }
   return [...why].join(', ');
 }
 
 const CELLS: Cell[] = [];
-/** The stretches a lay makes no cell of: its control was not brought to land there on this bed. */
+/** The stretches a lay makes no cell of: its control was not brought to land there on any bed. */
 const UNREACHED: string[] = [];
+/** True for a stretch in which the body is no target from end to end. */
+const hiddenIn = (s: Stretch): boolean => s.twin.frames.slice(s.first, s.last + A_TICK).every((f) => !f.target);
 for (const s of STRETCHES) {
-  const hidden = s.twin.frames.slice(s.first, s.last + A_TICK).every((f) => !f.target);
+  const hidden = hiddenIn(s);
   for (const lay of LAYS) {
     if (hidden && lay.aims) {
       CELLS.push({ s, lay, got: ride(s.b, lay, lay.exact ? Math.floor((s.first + s.last) / 2) : s.first, s.last, null), none: true });
       continue;
     }
-    const got = find(s, lay);
-    if (typeof got === 'string') UNREACHED.push(`${lay.control} by ${lay.by}${lay.iced ? ' on its own Freeze' : ''}: ${s.b.role}, '${s.state}' (${got})`);
-    else CELLS.push({ s, lay, got, none: false });
+    let cell: Cell | null = null;
+    const whys: string[] = [];
+    /** The beds on which a push found the body on its own point and nothing else was found. */
+    const owns: Stretch[] = [];
+    // The grid's own bed first, then the others, where it brought no weapon to the stretch.
+    for (const bed of BEDS) {
+      const on = onBed(s, bed);
+      if (on === undefined || (on !== s && hiddenIn(on))) continue;
+      const got = find(on, lay, false);
+      if (typeof got !== 'string') {
+        cell = { s: on, lay, got, none: false };
+        break;
+      }
+      if (got.includes(WHY.own)) owns.push(on);
+      for (const w of got.split(', ')) if (!whys.includes(w)) whys.push(w);
+    }
+    // No push was laid on any bed, and on one the body stood on the push's own point: that is the cell.
+    for (const on of owns) {
+      if (cell !== null) break;
+      const got = find(on, lay, true);
+      if (typeof got !== 'string') cell = { s: on, lay, got, none: false };
+    }
+    // The bed of two: a second body for a lobbed ball to be cast at.
+    if (cell === null) {
+      const on = onBed(s, PAIR);
+      const got = on === undefined || hiddenIn(on) ? null : find(on, lay, false);
+      if (on !== undefined && got !== null && typeof got !== 'string') cell = { s: on, lay, got, none: false };
+    }
+    // Every tick, on each bed in its order (a lay that is laid on the tick the test arms it has no tick to
+    // find), for the first `SCANS` stretches that come this far.
+    if (cell === null && !lay.exact) {
+      if (scans >= SCANS) whys.push(WHY.patience);
+      else {
+        scans += A_TICK;
+        for (const bed of BEDS) {
+          const on = onBed(s, bed);
+          if (on === undefined || (on !== s && hiddenIn(on))) continue;
+          const got = everyTick(on, lay);
+          if (got === null) continue;
+          cell = { s: on, lay, got, none: false };
+          break;
+        }
+      }
+    }
+    if (cell === null) UNREACHED.push(`${lay.control} by ${lay.by}${lay.iced ? ' on its own Freeze' : ''}: ${s.b.role}, '${s.state}' (${whys.join(', ')})`);
+    else CELLS.push(cell);
   }
 }
 
@@ -490,17 +698,25 @@ function faults(cell: Cell): string[] {
     if (share === NONE) {
       if (p !== null) out.push(`a share of 0, and a push of ${hypot(p.x, p.y).toFixed(4)} L waits`);
       if (g[at]!.frozen > g[at + A_TICK]!.tick && !same(g[at + A_TICK]!.pos, g[at]!.pos)) out.push('a share of 0, frozen, and it moves the step after');
+    } else if (onPoint(g[at]!.pos, got.from)) {
+      // The PICK of the push's own point (below): none is laid, and the frozen body keeps its place.
+      if (p !== null) out.push(`on the push's own point, and a push of ${hypot(p.x, p.y).toFixed(4)} L waits`);
+      if (g[at]!.frozen > g[at + A_TICK]!.tick && !same(g[at + A_TICK]!.pos, g[at]!.pos)) out.push('on the push\'s own point, frozen, and it moves the step after');
     } else if (p === null) out.push(`a share of ${share}, and no push waits`);
     else {
       const len = hypot(p.x, p.y);
       if (Math.abs(len - Math.min(cap, got.size! * share)) > ROUND) out.push(`the push is ${len.toFixed(4)} L; the row's ${got.size} L by the share ${share} is ${Math.min(cap, got.size! * share).toFixed(4)} L`);
       const away = { x: g[at]!.pos.x - got.from!.x, y: g[at]!.pos.y - got.from!.y };
       if (Math.abs((away.x * p.x + away.y * p.y) / (hypot(away.x, away.y) * len) - A_TICK) > ROUND) out.push('the push does not go away from its source');
-      // Frozen, the body makes no step of its own: the step after it is the push off its place.
+      // Frozen, the body makes no step of its own: the step after it is the push off its place, as far as the
+      // field's solids leave it (as below).
       const moved = { x: g[at + A_TICK]!.pos.x - g[at]!.pos.x, y: g[at + A_TICK]!.pos.y - g[at]!.pos.y };
-      if (g[at]!.frozen > g[at + A_TICK]!.tick && !same(moved, p)) out.push(`frozen, it is moved (${moved.x.toFixed(4)}, ${moved.y.toFixed(4)}) L, the push is (${p.x.toFixed(4)}, ${p.y.toFixed(4)}) L`);
+      if (g[at]!.frozen > g[at + A_TICK]!.tick && !same(moved, { x: p.x * got.clear, y: p.y * got.clear })) out.push(`frozen, it is moved (${moved.x.toFixed(4)}, ${moved.y.toFixed(4)}) L, the push is (${p.x.toFixed(4)}, ${p.y.toFixed(4)}) L`);
     }
-    if (!g.some((x, i) => i > at + A_TICK && (!same(x.pos, g[at + A_TICK]!.pos) || x.act !== g[at + A_TICK]!.act || x.gone))) out.push('the body never acts again after the control');
+    // The body acts again after the control, where the twin acts at all from there (a body that has walked onto
+    // the standing knight's very point stands there, in the twin's ride too).
+    const acts = (f: readonly Frame[]): boolean => f.some((x, i) => i > at + A_TICK && (!same(x.pos, f[at + A_TICK]!.pos) || x.act !== f[at + A_TICK]!.act || x.gone));
+    if (acts(t) && !acts(g)) out.push('the body never acts again after the control');
     return out;
   }
   const at = got.at;
@@ -558,6 +774,15 @@ function faults(cell: Cell): string[] {
       // "A pose written as planted has zero movement" (l.112): nothing is laid and the body goes the twin's way.
       if (p !== null) out.push(`a share of 0, and a push of ${hypot(p.x, p.y).toFixed(4)} L waits`);
       if (lay.control === 'push' && !same(g[at + A_TICK]!.pos, t[at + A_TICK]!.pos)) out.push(`a share of 0, and it is ${far(g[at + A_TICK]!.pos, t[at + A_TICK]!.pos).toFixed(4)} L off the twin the step after`);
+    } else if (lay.control === 'push' && onPoint(g[at]!.pos, got.from)) {
+      // PICK (game-plan/BALANCE-build.md l.112, "clip displacement along the line away from the source", names
+      // no way for a body that stands on the source's very point; my finding 8 of Dec 4, 2026, ruled AS BUILT by
+      // the lead, 11:55 PM MT, and by the weapons' builder, 12:40 AM MT Dec 5, who marks it in frame.ts, push):
+      // there is no such line, so no push is laid and the body goes the twin's way. A Flier that has dived on
+      // the standing knight, a Burrower come up under him, a lone standing body under the Fireball's blast, which
+      // is aimed at it. To undo: drop this branch; such a cell then asks the push of the row.
+      if (p !== null) out.push(`on the push's own point, and a push of ${hypot(p.x, p.y).toFixed(4)} L waits`);
+      if (!same(g[at + A_TICK]!.pos, t[at + A_TICK]!.pos)) out.push(`on the push's own point, and it is ${far(g[at + A_TICK]!.pos, t[at + A_TICK]!.pos).toFixed(4)} L off the twin the step after`);
     } else if (p === null) out.push(`a share of ${share}, and no push waits`);
     else {
       const len = hypot(p.x, p.y);
@@ -573,7 +798,10 @@ function faults(cell: Cell): string[] {
       // The body's next move takes it: it is the push off the twin.
       const moved = { x: g[at + A_TICK]!.pos.x - t[at + A_TICK]!.pos.x, y: g[at + A_TICK]!.pos.y - t[at + A_TICK]!.pos.y };
       // What the body's own step of that tick may add: twice its longest step of the twin's ride (the enemies' grid's bound).
-      if (far(moved, p) > twin.stride * TWICE + ROUND) out.push(`it is moved (${moved.x.toFixed(4)}, ${moved.y.toFixed(4)}) L off the twin, the push is (${p.x.toFixed(4)}, ${p.y.toFixed(4)}) L`);
+      const own = twin.stride * TWICE + ROUND;
+      // "then clip displacement along the line away from the source against terrain or arena edges" (l.112): the
+      // body stops where its circle first meets a solid of the field on the push's line (Ride.clear).
+      if (far(moved, { x: p.x * got.clear, y: p.y * got.clear }) > own) out.push(`${got.clear < A_TICK ? `stopped by a solid at ${got.clear.toFixed(4)} of its push, ` : ''}it is moved (${moved.x.toFixed(4)}, ${moved.y.toFixed(4)}) L off the twin, the push is (${p.x.toFixed(4)}, ${p.y.toFixed(4)}) L`);
       if (g[at + A_TICK]!.push !== null && lay.control === 'push') out.push('the push still waits the step after');
     }
     // A push moves no clock.
@@ -630,6 +858,11 @@ function faults(cell: Cell): string[] {
         out.push(`after the thaw its clocks are not where they stopped: ${k} steps on its act is '${a.act}', the twin's '${b.act}'`);
         break;
       }
+      // WHERE THE RIDER RIDES (a bed's way), he has ridden on while the body stood frozen: a walk it takes up
+      // after the thaw is by a rider who is elsewhere than the twin's was. There the reading ends where both
+      // walk and their places part: its clocks until then are the twin's, and it stood where it was frozen. The
+      // test's own limit, on the riding beds alone: before a rider who stands the walk is read to the ride's end.
+      if (s.bed.way !== STANDS && a.act === 'move' && b.act === 'move' && !same(a.pos, b.pos)) break;
       if (!same(a.pos, b.pos)) {
         out.push(`after the thaw it does not resume from the same point: ${k} steps on it is ${far(a.pos, b.pos).toFixed(4)} L off the twin`);
         break;
@@ -683,17 +916,23 @@ function faults(cell: Cell): string[] {
   return out;
 }
 
+/** True for a cell whose push found the body on the push's own point. */
+const ownPoint = (c: Cell): boolean => !c.none && c.lay.control === 'push' && c.got.threw === null && c.got.at >= 0 && c.got.frames[c.got.at]!.share > NONE && onPoint(c.got.frames[c.got.at]!.pos, c.got.from);
+
 describe('BUILD-53 point 7 (e): the grid of the controls, each laid by a weapon\'s own word on the real loop, land 1\'s behaviours first', () => {
   it('holds a cell for every control in every state a behaviour shows before a standing rider, and names the stretches no weapon was brought to', () => {
     const roles = [...new Set(STRETCHES.map((s) => s.b.role))];
-    console.log(`WEAPONS' GRID: ${CELLS.length} cells: ${LAYS.length} lays by ${STRETCHES.length} states of ${roles.length} behaviours, less ${UNREACHED.length} not reached. ${roles.map((r) => `${r}: ${STRETCHES.filter((s) => s.b.role === r).map((s) => `${s.state} ${s.first}-${s.last}`).join(', ')}`).join('; ')}`);
+    console.log(`WEAPONS' GRID: ${CELLS.length} cells: ${LAYS.length} lays by ${STRETCHES.length} states of ${roles.length} behaviours, less ${UNREACHED.length} not reached; ${CELLS.filter((c) => c.s.bed !== HOME).length} of the cells on another bed than the grid's own (${[...BEDS.slice(A_TICK), PAIR].map((b) => `${bedName(b)}: ${CELLS.filter((c) => c.s.bed === b).length}`).join('; ')}); ${CELLS.filter(ownPoint).length} of the pushes on the push's own point. ${roles.map((r) => `${r}: ${STRETCHES.filter((s) => s.b.role === r).map((s) => `${s.state} ${s.first}-${s.last}`).join(', ')}`).join('; ')}`);
     console.log(`WEAPONS' GRID, NOT REACHED (${UNREACHED.length}): ${UNREACHED.join('; ')}`);
     expect(CELLS.length + UNREACHED.length).toBe(LAYS.length * STRETCHES.length);
+    // None is left unreached (rev d): a control a weapon no longer lays is red here by the names of its
+    // stretches, and not a shorter grid that passes. A stretch that is truly beyond every bed is a finding.
+    expect(UNREACHED, 'the stretches no weapon was brought to').toEqual([]);
     // Each control is laid by a weapon in each state the land's twins show.
     for (const control of CONTROLS) for (const state of new Set(STRETCHES.map((s) => s.state))) expect(CELLS.some((c) => c.lay.control === control && c.s.state === state), `${control} in '${state}'`).toBe(true);
   }, LOOP_MS);
 
-  it.each(CELLS.map((c) => [`${c.s.b.code} ${c.s.b.role} (${c.s.b.name}): ${c.lay.control} by ${c.lay.by}${c.lay.iced ? ' on its own Freeze' : ''} in the state '${c.s.state}'${c.none ? ', where it is no target' : ` (step ${c.lay.iced ? c.got.iced : c.got.at})`}`, c] as const))('%s', (_name, c) => {
+  it.each(CELLS.map((c) => [`${c.s.b.code} ${c.s.b.role} (${c.s.b.name}): ${c.lay.control} by ${c.lay.by}${c.lay.iced ? ' on its own Freeze' : ''} in the state '${c.s.state}'${c.none ? ', where it is no target' : ` (step ${c.lay.iced ? c.got.iced : c.got.at}${c.s.bed === HOME ? '' : `, ${bedName(c.s.bed)}`}${ownPoint(c) ? ', on the push\'s own point' : ''})`}`, c] as const))('%s', (_name, c) => {
     const got = faults(c);
     if (got.length > 0) console.log(`RED ${_name}: ${got.join(' | ')}`);
     expect(got).toEqual([]);

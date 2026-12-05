@@ -7,7 +7,7 @@
 // registered no Sprite is ever made and the level draws as it did before the seam.
 //
 // STAND-IN: every part here wears stand-in art (table.ts, standins.ts).
-import { AlphaFilter, Container, Graphics, Rectangle, RenderContainer, State as DrawState, STENCIL_MODES, Texture } from 'pixi.js';
+import { AlphaFilter, Container, DOMAdapter, Graphics, Rectangle, RenderContainer, State as DrawState, STENCIL_MODES, Texture } from 'pixi.js';
 import type { GraphicsContext, Renderer, WebGLRenderer } from 'pixi.js';
 import type { LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
 import type { CapRowName, SimEvent, State } from '../../sim/contract/index';
@@ -24,8 +24,29 @@ import type { DrawItem } from './kinds';
 import { WashGate, WASH_TURN } from './wash';
 import { hazardsOf, inMark, markOutsetL, markOver, shotClearL } from './in-mark';
 import { FlatPicture } from './flat-picture';
-import { LaidBoxes } from './laid-box';
+import { GrownBoxes, LaidBoxes } from './laid-box';
 import type { LaidBox } from '../../contracts/world';
+
+/** The name of the scene's one picture that no pixel shows (LevelView, `warm`; R134): the scene's child, after the field and before the frame. */
+export const WARM_PICTURE = 'warm';
+/** The name of the scene's one pixel under a filter of the ground cap's class, shown before a ride's first step alone (LevelView, `warmCap`; R134). */
+export const WARM_CAP = 'warm cap';
+/** How far that picture lies clear of the canvas's first corner, in pixels of the canvas. A measure of the card, no number of the game. */
+const WARM_CLEAR_PX = 1;
+
+/**
+ * Whether the engine can be given a canvas here (its adapter's own door, which a filter's program is made
+ * through): true on every page; false in a test's node with no page, where the door throws. Nothing but
+ * that door's own failure is caught: a filter that cannot be made on a page still fails aloud.
+ */
+function canMakeACanvas(): boolean {
+  try {
+    DOMAdapter.get().createCanvas(WARM_CLEAR_PX, WARM_CLEAR_PX);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * The label of the one layer of the ground looks (kit/REQUESTS.md R70; kinds.ts, GROUND_SHAPE_LOOKS,
@@ -187,6 +208,12 @@ export class LevelView implements LevelScene {
   private readonly laidWorld = new LaidBoxes();
   private readonly laidGhost = new LaidBoxes();
   private laid = this.laidWorld;
+  /**
+   * The boxes of the makers of standing marks, grown from picture to picture of the tick's own layer (laid-box.ts,
+   * GrownBoxes; the lead's ruling of Dec 4, 2026, 11:03 PM MT, point 1). The picture before a cut apart is laid
+   * once from one state (fade): it answers of itself alone.
+   */
+  private readonly grown = new GrownBoxes();
   /** Whether the item being laid is a body (the kind `enemy`), and its id: its pictures are noted (noteLaid). */
   private bodyLaying = false;
   private bodyId = 0;
@@ -201,7 +228,7 @@ export class LevelView implements LevelScene {
     inMark: (x, y) => inMark(this.laying, x, y, this.shotClear),
     markOver: (x0, y0, x1, y1) => markOver(this.marksLaying(), x0, y0, x1, y1, this.markOutset),
     // Of the pictures laid so far in the picture that is being laid (kit/REQUESTS.md R123; laid-box.ts).
-    laidBox: (id) => this.laid.of(id),
+    laidBox: (id) => this.boxOf(id),
     pointL: 0,
     pixelL: 0,
     widthPx: 0,
@@ -220,11 +247,59 @@ export class LevelView implements LevelScene {
   private painting = false;
   private readonly onPainter = (on: boolean): void => { this.painting = on; };
 
+  /**
+   * NO WAIT INSIDE A RIDE (R134, the lead's order of Dec 5, 2026, 12:51 AM MT: "that program is made before
+   * the ride's first step (at the land's load: your choice of one flat picture drawn off the screen or the
+   * program made outright)"; its mail of 12:59 AM MT: the warm-up draws "one flat picture through the SAME
+   * path the game's sink uses (same program, same blend, same batch kind as shapeOf lays)").
+   * THE FAULT (MEASURED by the third helper on the built page of main f66c178e): the card makes the batch
+   * program of a shape in one colour (flat-picture.ts) when a batcher first draws by it, which was the first
+   * flat picture of a ride, a hit's flash: one picture of the ride stood 617 to 717 ms for it.
+   * THE WAY, of the two the order names: ONE FLAT PICTURE DRAWN OFF THE SCREEN. It is a picture of the
+   * scene's own kind with the word (FlatPicture, flat), drawn by the scene's own pipe into the batch the
+   * field's pictures lie in, as `shapeOf` lays one (laid over, whole strength), of the engine's own one
+   * white pixel (no texture of the scene's), a pixel clear of the canvas's first corner: on no pixel of it.
+   * It stands in every picture of the scene, so the batcher draws by the program with the word from the
+   * scene's first picture on: the land's first picture, which the app draws with no step and waits for
+   * (src/app/game.ts, loop; src/app/frame-clock.ts, onePicture), so the program is made before the ride's
+   * clock begins; and the pictures laid again after a lost drawing context are drawn by it at once, too.
+   * It is no part of the field: it is the scene's own child after the field and the picture before a cut,
+   * before the frame, and in no list of the model.
+   */
+  private readonly warm = new FlatPicture(Texture.WHITE);
+  /**
+   * THE SAME for the program of the ground looks' cap (groundOf, `cap`; the engine's AlphaFilter), which the
+   * card made at the first ground look of a ride (MEASURED on the built page of cc2187bb, the upright phone,
+   * the stored ride la1-1-all-seed-0: at step 699; dev/programs.mjs). One pixel of the engine's own white
+   * under a filter of the cap's class and the cap's own settings at strength none: the filter is run, by the
+   * cap's program, and what it lays is nothing (a filter whose picture lies outside the canvas is not run
+   * at all, so this one lies on the canvas's first pixel and changes it by nothing). It stands in the
+   * pictures drawn before a ride's first step alone (reset shows it, tick hides it): a filter is a pass of
+   * its own in every picture it stands in, so it is not left standing as the flat picture is.
+   * NOT CURED BY IT (a row of the report): after a lost drawing context inside a ride the cap's program is
+   * made again at the next ground look.
+   */
+  private readonly warmCap = new Container();
+
   constructor() {
     this.root.addChild(this.world.box);
     this.root.addChild(this.ghost.box);
-    this.root.addChild(this.frame);
     this.ghost.box.visible = false;
+    this.warm.label = WARM_PICTURE;
+    this.warm.flat = true;
+    // Its last corner a pixel short of the canvas's first: the whole of it lies outside.
+    this.warm.anchor.set(1, 1);
+    this.warm.position.set(-WARM_CLEAR_PX, -WARM_CLEAR_PX);
+    this.root.addChild(this.warm);
+    this.warmCap.label = WARM_CAP;
+    this.warmCap.addChild(new FlatPicture(Texture.WHITE));
+    // Where no canvas can be made (a test's node with no page: the engine makes a filter's program by asking
+    // a canvas of its adapter) nothing is ever drawn and there is nothing to warm: the box stands empty of
+    // a filter there, as the cap of the ground looks is made at a ground look alone.
+    if (canMakeACanvas()) this.warmCap.filters = [new AlphaFilter({ alpha: 0, resolution: 'inherit', antialias: 'inherit' })];
+    this.root.addChild(this.warmCap);
+    // The frame of a diagnostic view stays the scene's last child, over all.
+    this.root.addChild(this.frame);
   }
 
   /**
@@ -248,6 +323,8 @@ export class LevelView implements LevelScene {
     this.pxPerPt = pxPerPt;
     this.width = widthPx;
     this.height = heightPx;
+    // The model keeps a damage figure under the top interface by the same window (model.ts, setScreen; O893).
+    this.model.setScreen(widthPx / pxPerPt, heightPx / pxPerPt, fieldNumbersPt);
     this.drawFrame();
   }
 
@@ -340,6 +417,8 @@ export class LevelView implements LevelScene {
   }
 
   tick(state: State, events: readonly SimEvent[]): void {
+    // A ride's first step is taken: the cap's program was made by the pictures before it (warmCap).
+    this.warmCap.visible = false;
     this.model.tick(state, events);
   }
 
@@ -371,6 +450,21 @@ export class LevelView implements LevelScene {
    */
   laidBox(id: number): LaidBox | null {
     return this.laidWorld.of(id);
+  }
+
+  /**
+   * What `sink.laidBox` answers a painter (src/contracts/world.ts, WorldSink.laidBox): the box about every
+   * picture laid so far in this picture for the body; and for the MAKER of a mark that stands in this picture,
+   * once it has laid in it, the box about every picture laid for it since its mark first stood, at the body's
+   * place of this picture (laid-box.ts, GrownBoxes; the lead's ruling of Dec 4, 2026, 11:03 PM MT, point 1).
+   * A maker that has laid nothing in this picture has null, as every body has.
+   * PICK (the ruling names `laidBox` of the mark's painter; the view's own door above is read for a body's
+   * picture "as it was drawn", the lead's ruling of 6:56 PM MT on the giant's box): the view's own door keeps
+   * the box of the last picture alone, of a maker too. To undo: answer `this.grown.of(id)` first there as here.
+   */
+  private boxOf(id: number): LaidBox | null {
+    if (this.laid !== this.laidWorld) return this.laid.of(id);
+    return this.grown.of(id) ?? this.laid.of(id);
   }
 
   /**
@@ -500,16 +594,26 @@ export class LevelView implements LevelScene {
     this.marksGathered = false;
     this.laid = layer === this.ghost ? this.laidGhost : this.laidWorld;
     this.laid.reset();
+    const grown = layer === this.ghost ? null : this.grown;
+    if (grown) grown.begin();
     for (let i = 0; i < list.length; i++) {
       this.item = i;
       const it = list[i]!;
       this.bodyLaying = it.kind === 'enemy';
       this.bodyId = it.id;
+      // A mark with a maker stands in this picture: its maker's box is kept from picture to picture (GrownBoxes).
+      if (grown && it.kind === 'hazard' && it.maker !== undefined) grown.stands(it.maker);
       // The ground looks are laid in their one layer (R70), everything else in the picture's own.
       if (isGroundLook(it)) this.into = this.groundOf(layer);
       else this.into = layer;
       layItem(it, this.sink, this.onPainter);
+      // A maker's item has laid: its kept box grows by the pictures of this picture, about the body's place.
+      if (grown && this.bodyLaying && grown.has(it.id)) {
+        const box = this.laid.of(it.id);
+        if (box) grown.grow(it.id, it.x, it.y, box);
+      }
     }
+    if (grown) grown.end();
     this.into = layer;
     this.laying = NO_ITEMS;
     this.marksGathered = false;
@@ -922,12 +1026,15 @@ export class LevelView implements LevelScene {
 
   reset(): void {
     this.model.reset();
+    this.warmCap.visible = true;
     this.endGate = -1;
     delete this.sink.sinceEnd;
     this.hide(this.world, 0);
     this.world.shown = 0;
     this.world.pictures = 0;
     if (this.ghostOf >= 0) this.dropGhost();
+    // A level's end: the makers' kept boxes are forgotten (laid-box.ts, GrownBoxes).
+    this.grown.clear();
   }
 
   /** How many parts the last picture laid, and how many the pool holds: for the measure of the dev page. */

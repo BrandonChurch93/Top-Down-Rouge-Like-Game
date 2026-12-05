@@ -16,8 +16,8 @@ import {
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import type { DeadBody } from './bodies';
-import { BodyMoments, POSE_ALOFT, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
-import { topOver, turnedBoxOf } from './measure';
+import { BodyMoments, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
+import { figureTopOver, topOver, turnedBoxOf } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
 import type { BodyCircle } from './footprint';
@@ -389,6 +389,10 @@ export class SceneModel {
   private reduceMotion = false;
   /** The player's Guide arrows (setGuideArrows). */
   private guideArrows = true;
+  /** The window in points of the screen and the app's two sizes of a figure (setScreen); 0 and null: no screen told. */
+  private screenWidePt = 0;
+  private screenTallPt = 0;
+  private figuresPt: { big: number; plain: number } | null = null;
   private cutAt = -1;
   private readonly cutFrom: Camera = { x: 0, y: 0, w: 0, h: 0 };
   private zoomStood = true;
@@ -554,6 +558,43 @@ export class SceneModel {
    */
   setGuideArrows(on: boolean): void {
     this.guideArrows = on;
+  }
+
+  /**
+   * The window the pictures are drawn into, in points of the screen, and the two sizes of a figure in the
+   * field as the app handed them (view.ts, resize): what a damage figure is sized by, so that the model can
+   * keep the whole of it under the top interface (keepUnder). Never called: a list drawn for no screen, a
+   * figure sized as its painter sizes one for no screen. It is the window's word and stands through reset().
+   */
+  setScreen(widthPt: number, heightPt: number, figuresPt?: { big: number; plain: number }): void {
+    if (!(widthPt > 0) || !(heightPt > 0)) throw new Error(`The scene's window has a size above 0 points, got ${widthPt} by ${heightPt}`);
+    this.screenWidePt = widthPt;
+    this.screenTallPt = heightPt;
+    this.figuresPt = figuresPt ? { big: figuresPt.big, plain: figuresPt.plain } : null;
+  }
+
+  /**
+   * A damage figure is kept under the top interface's lower edge (the lead's order of Dec 4, 2026, 9:17 PM
+   * MT, on the mapper's row O893: "a figure's place is kept under the top interface's lower edge by the
+   * hudTop you already read"): where the highest part of the figure as laid would stand over the edge, the
+   * item's place is moved down by what it lacks, at every picture of its rise, and never sideways. The edge
+   * is the one the coming cue is held by (list(), `top`): the view of this picture less the strip the rules
+   * hold (State.view.base.hudTop times the zoom that stands), without the shake.
+   * PICK (game-plan/BALANCE-feel.md l.153 to l.161 give a figure its floors and no place on the screen; the
+   * order names the edge and no more), two readings, each the one easiest to undo:
+   *  - a blow that landed OVER THE VIEW'S TOP, outside the picture, keeps its figure there: it is not drawn
+   *    down into the view, where it would stand over nobody. A blow inside the view, behind the strip or
+   *    under it, has its figure kept. To undo: the first line below.
+   *  - with no strip (hudTop 0) the edge is the view's own top. To undo: return where the strip is 0.
+   */
+  private keepUnder(state: State, it: DrawItem, cam: Camera): void {
+    const viewTop = cam.y - cam.h / 2;
+    if (it.y < viewTop) return;
+    const edge = viewTop + state.view.base.hudTop * state.view.zoom;
+    // One point of the screen in L at this picture, as the view sums it (view.ts, lay: the larger scale holds).
+    const pointL = this.screenWidePt > 0 ? 1 / Math.max(this.screenWidePt / cam.w, this.screenTallPt / cam.h) : 0;
+    const over = figureTopOver(it, pointL, this.figuresPt);
+    if (it.y - over < edge) it.y = edge + over;
   }
 
   /**
@@ -1983,7 +2024,11 @@ export class SceneModel {
         st.facing = facing;
         st.flags = flags;
       }
-      if (frozen) {
+      // No ice for a body under ground (the mapper's row O1217, ruled by the lead on Dec 4, 2026, 10:49 PM
+      // MT: "no frozen item in the pose under ground"; the manager's BUILD-53 point 7 (c): "no ice is drawn
+      // where no body shows"). The stun's own mark stays away as on any body the rules show as frozen, so
+      // nothing of the hold is listed until the body comes up; then the ice says the hold's first tick.
+      if (frozen && e.pose !== POSE_UNDER) {
         const st = this.item('status', e.id, x, y, e.radius);
         st.look = STATUS_FROZEN;
         st.facing = facing;
@@ -2250,7 +2295,11 @@ export class SceneModel {
 
     // The scene's own marks, in the order they began; the numbers last, on top of all.
     for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || burstShown(fx.look, fx.form))) this.effect(fx, flashNow, a, rx, ry);
-    for (const fx of this.effects) if (fx.kind === 'number') this.effect(fx, flashNow, a, rx, ry);
+    for (const fx of this.effects) {
+      if (fx.kind !== 'number') continue;
+      const it = this.effect(fx, flashNow, a, rx, ry);
+      if (it) this.keepUnder(state, it, cam);
+    }
 
     return this.out;
   }
@@ -2550,8 +2599,8 @@ export class SceneModel {
   }
 
   /** One mark of the scene's own, at `now` of the marks' count (Effect); none once its life is spent. */
-  private effect(fx: Effect, now: number, alpha: number, rx: number, ry: number): void {
-    if (now - fx.born >= fx.life) return;
+  private effect(fx: Effect, now: number, alpha: number, rx: number, ry: number): DrawItem | null {
+    if (now - fx.born >= fx.life) return null;
     const t = clamp01((now - fx.born + alpha) / fx.life);
     const it = this.item(fx.kind, fx.id, fx.follow ? rx : fx.x, fx.follow ? ry : fx.y, fx.size);
     it.x2 = fx.x2;
@@ -2566,6 +2615,7 @@ export class SceneModel {
     it.form = fx.form;
     it.angle = fx.angle;
     if (fx.line !== undefined) it.state = fx.line;
+    return it;
   }
 }
 
