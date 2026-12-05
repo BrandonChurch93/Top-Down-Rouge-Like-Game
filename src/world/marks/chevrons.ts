@@ -46,8 +46,13 @@ import { laneFrame, type Card, type Lay } from './shapes';
 /** The widths of a mark's paint that the chevrons read, in L (paint.ts, Widths). */
 interface Lines { readonly dark: number; readonly pale: number; readonly surround: number }
 
-/** How a lane's chevrons are asked. `train`: a crossing's train, else a lane's two. `filled`: the broad look, else the fixture's thin two. */
-export interface ChevronAsk { readonly train: boolean; readonly filled: boolean }
+/**
+ * How a lane's chevrons are asked. `train`: a crossing's train, else a lane's two. `filled`: the broad look,
+ * else the fixture's thin two. `groups`, of a filled train alone (the third sheet's ways, numbers.ts, PICK
+ * 66): `threes`, groups of the named count with a gap as long as a group; `lead`, the lead group alone;
+ * absent, a chevron at every step.
+ */
+export interface ChevronAsk { readonly train: boolean; readonly filled: boolean; readonly groups?: 'threes' | 'lead' }
 
 /** A lane's two, in the look the lever names (numbers.ts, CHEVRON.filled). */
 export const THE_TWO: ChevronAsk = { train: false, filled: CHEVRON.filled };
@@ -260,16 +265,29 @@ function sharp(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale
   const from = back + gap * (own - 1);
   if (!(far >= from) || !Number.isFinite(from) || !Number.isFinite(far) || !Number.isFinite(step)) return false;
   const point = from + (far - from) * (p > 0 ? (p < 1 ? p : 1) : 0);
-  // A train: one again at every step behind the lead one, each whole inside the lines at the attacker's
-  // end (where the lead one stood at the tell's first frame), and never more than the named most.
-  let units = own;
-  if (ask.train && step > 0) units = Math.max(1, Math.min(CHEVRON.trainMost, 1 + Math.floor((point - from) / step + CHEVRON.hair)));
+  // How far behind the lead one's point each chevron's stands. A lane's two: the gap. A train: one again at
+  // every step behind the lead one, each whole inside the lines at the attacker's end (where the lead one
+  // stood at the tell's first frame), and never more than the named most; in groups, so many a step apart
+  // and then a gap as long as the group (from its lead point to its hindmost arm ends); or the lead group alone.
+  const behind: number[] = [];
+  if (!ask.train) for (let j = 0; j < own; j++) behind.push(gap * j);
+  else if (!(step > 0)) behind.push(0);
+  else {
+    const room = point - from + CHEVRON.hair * step;
+    const put = (off: number): boolean => off <= room && behind.length < CHEVRON.trainMost && behind.push(off) > 0;
+    if (ask.groups === undefined) for (let j = 0; put(step * j); j++);
+    else {
+      const period = ((CHEVRON.groupOf - 1) * step + half / TAN + thick) * 2;
+      const groups = ask.groups === 'lead' ? 1 : CHEVRON.trainMost;
+      for (let m = 0, more = true; more && m < groups; m++) for (let k = 0; more && k < CHEVRON.groupOf; k++) more = put(period * m + step * k);
+    }
+  }
   const ux = Math.cos(turn);
   const uy = Math.sin(turn);
   const at: Place = (a, b) => [card.x + ux * a - uy * b, card.y + uy * a + ux * b];
   const edge = w.pale;
-  for (let j = 0; j < units; j++) whole(fill, at, turn, point - gap * j - edge / SIN, half - edge, thick - (edge / SIN) * 2);
-  for (let j = 0; j < units; j++) ring(dark, at, turn, point - gap * j + nose, grown, thick + nose * 2, s);
-  for (let j = 0; j < units; j++) ring(pale, at, turn, point - gap * j, half, thick, edge);
+  for (const off of behind) whole(fill, at, turn, point - off - edge / SIN, half - edge, thick - (edge / SIN) * 2);
+  for (const off of behind) ring(dark, at, turn, point - off + nose, grown, thick + nose * 2, s);
+  for (const off of behind) ring(pale, at, turn, point - off, half, thick, edge);
   return true;
 }

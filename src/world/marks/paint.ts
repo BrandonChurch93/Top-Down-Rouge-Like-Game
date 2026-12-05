@@ -687,6 +687,8 @@ const WAYS_A: ReadonlyMap<string, WayA> = new Map<string, WayA>(
     [word, { train, filled: CHEVRON.filled }],
     [`${word}.${CHEVRON.asOpen}`, { train, filled: false }],
     [`${word}.${CHEVRON.asFilled}`, { train, filled: true }],
+    // The third sheet's ways of a filled train (numbers.ts, PICK 66): by name alone.
+    ...(train ? [[`${word}.${CHEVRON.asFilled}.${CHEVRON.asThrees}`, { train, filled: true, groups: 'threes' }], [`${word}.${CHEVRON.asFilled}.${CHEVRON.asLead}`, { train, filled: true, groups: 'lead' }]] as [string, WayA][] : []),
   ]),
 );
 

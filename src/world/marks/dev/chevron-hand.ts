@@ -23,6 +23,8 @@ const LOOKS: Readonly<Record<string, string>> = {
   train: CHEVRON.train,
   'train.open': `${CHEVRON.train}.${CHEVRON.asOpen}`,
   'train.filled': `${CHEVRON.train}.${CHEVRON.asFilled}`,
+  'train.threes': `${CHEVRON.train}.${CHEVRON.asFilled}.${CHEVRON.asThrees}`,
+  'train.lead': `${CHEVRON.train}.${CHEVRON.asFilled}.${CHEVRON.asLead}`,
 };
 
 /** The painter's word of a look the page is asked by name; a name it does not hold is a fault of the asker. */

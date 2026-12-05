@@ -432,6 +432,20 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 // along the lane and the surround twice over the lean's sine. On a lane as broad as an elite's Cut-in
 // (0.52 L, game-plan/ENEMIES-behaviours.md l.132) the full step holds from a length of about 2.05 L (a
 // reckoning from the numbers above: STATED until a sheet reads it); the Cut-in is 1.50 L.
+// THE CROSSING'S TRAIN IN THREE WAYS, FOR THE THIRD SHEET (the second sheet's fault U2; the lead's ruling of
+// Dec 5, 2026, 3:13 PM MT: "17 pale arrows across the whole window is the brightest thing on the field and
+// the approved shows one, two, three and no more. THE THIRD SHEET lays on the crossing, in the sharp shape
+// ...: (a) the whole train as built, (b) the train in groups of three with a gap as long as a group, (c) the
+// lead three alone, which grow one, two, three at the entry and travel to the far rim ... My lean is (b) or
+// (c); no pick until seen").
+//   `groupOf`: so many chevrons to a group.
+//   `asThrees`, `asLead`: the names by which (b) and (c) are asked of the filled train, after `asFilled` and
+//     a point; (a) is the filled train with no name after it. Names for the sheet: no word of the game.
+// PICK 66 (what "a gap as long as a group" measures; the ruling's own words, read by me): a group is as long
+// as from its lead point to its hindmost chevron's arm ends, and the next group's lead point stands twice
+// that behind this group's: the bare lane between two groups is as long as a group. In every way a chevron
+// stands only where it is whole inside the lines at the attacker's end, so (b) and (c) grow there one by
+// one as (a) does.
 // PICK 63 IS OUT (the lead's ruling of Dec 5, 2026, 3:13 PM MT on the second sheet: "THE SWEPT WASH: NO,
 // dropped, as you read D4 and D5 (two clocks in one lane); PICK 63 comes out with it"): no faint swept wash
 // lies under the chevrons, its number and its name are gone, and the word that asked it is no word of way A.
@@ -439,6 +453,7 @@ export const CHEVRON = {
   word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55,
   train: 'chevronTrain', stepOf: 0.7, trainMost: 64, hair: 1e-6,
   filled: false as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, fillOf: 0.55, runOf: 1, asOpen: 'open', asFilled: 'filled',
+  groupOf: 3, asThrees: 'threes', asLead: 'lead',
 } as const;
 
 // THE STRIPED LINGERING PATCH (FX8-4; game-plan/ENEMIES-behaviours.md l.55: "the separate pale rim arc drains;
