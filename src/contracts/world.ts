@@ -111,6 +111,12 @@ export interface WorldItem {
    * square lane (see `mark`). spark and burst: `angle` is the direction of
    * the blow, the way it went from the one who dealt it to the place it landed (0 to the right, a quarter
    * turn down the screen), so that what flies off flies on that way.
+   * enemy: the aim of the body's act (src/sim/contract/types.ts, EnemyAct.dir), in radians as
+   * atan2(dir.y, dir.x) on the state's ground: 0 to the right of the screen, a quarter turn down it, in
+   * (-pi, pi]; not mirrored by `facing`. It stands in every state of an act: for a boss of a role the
+   * fight's frame writes the way on every tick from its bag's aim, so at rest and walking it is the last
+   * aim. 0 where the body has no act or its way has no length: an aim straight to the right and no aim
+   * read the same.
    */
   readonly angle: number;
   readonly arc: number;
