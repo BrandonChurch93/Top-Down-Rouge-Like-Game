@@ -22,7 +22,16 @@ import type { BossFight, Hazard, Json, State } from '../../sim/contract/index';
 import { BARRIER_END } from './gone-barriers';
 import type { BarrierEnd } from './gone-barriers';
 
-/** DrawItem.state of the block of a Block Drop while it falls: from the strike's first tick to the tick it lands. */
+/**
+ * DrawItem.state, and DrawItem.form, of the block of a Block Drop while it falls: from the strike's first
+ * tick to the tick it lands. The word stands in both: `state` by the lead's ruling, and `form` so that the
+ * item is laid by a painter of its own and by nothing else, as a raised solid's foot is (wall-foot.ts,
+ * BARRIER_FOOT_FORM; kit/REQUESTS.md R116's habit).
+ * PICK (the ruling says "state falling" and names no form): the form too, since a painter named for every
+ * form of the look (the floors', src/world/floors/raised.ts) would draw a falling block as one that stands,
+ * whole with its shadow, until it reads the word. With no painter of the form the list holds no falling
+ * block and nothing of the picture moves. To undo: the form '' and the one test of the painter in model.ts.
+ */
 export const BARRIER_FALLING = 'falling';
 
 /** What the Skylord's bag says while the block of its Block Drop falls (skylord.ts, SkylordOwn: `attack`, `phase`). */

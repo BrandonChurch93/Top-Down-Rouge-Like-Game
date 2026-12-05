@@ -37,15 +37,20 @@ const raised = (list: readonly DrawItem[]): Laned[] => list.filter((o) => o.kind
 const falling = (list: readonly DrawItem[]): Laned[] => raised(list).filter((o) => o.state === BARRIER_FALLING);
 
 let painted = false;
+let fallPainted = false;
 afterEach(() => {
   if (painted) unregister('solid', BARRIER, ANY);
+  if (fallPainted) unregister('solid', BARRIER, BARRIER_FALLING);
   painted = false;
+  fallPainted = false;
 });
 
 describe('the Skylord\'s block, read from its bag by name (fight.own.skylord: hazard, blocks, gone)', () => {
-  it('ridden on real modules: the block of a Block Drop is listed as a solid of the look barrier, state falling, over every body, from the strike\'s first tick to the tick before it lands, where and as wide as the block then lies; a block that lies and one that went carry the bag\'s lanedAt, and one that went the bag\'s end', () => {
+  it('ridden on real modules: the block of a Block Drop is listed as a solid of the look barrier, state and form falling, where a painter of that form answers and nowhere else, over every body, from the strike\'s first tick to the tick before it lands, where and as wide as the block then lies; a block that lies and one that went carry the bag\'s lanedAt, and one that went the bag\'s end', () => {
     register('solid', BARRIER, ANY, () => {});
     painted = true;
+    register('solid', BARRIER, BARRIER_FALLING, () => {});
+    fallPainted = true;
     const where = fightOf('Skylord', false);
     const row = data.level(where.level);
     const seed = BED_SEEDS[0];
@@ -101,7 +106,13 @@ describe('the Skylord\'s block, read from its bag by name (fight.own.skylord: ha
           expect(f.stateSince, what).toBe(hazard.liveAt);
           expect(f.until, what).toBe(hazard.endAt);
           expect(f.brokenAt, what).toBeUndefined();
-          expect(f.form, what).toBe('');
+          expect(f.form, what).toBe(BARRIER_FALLING);
+          // CONTROL: with the look's painter of every form alone, the same picture holds no falling block.
+          if (alpha === ALPHAS[0] && seen.falling === 0) {
+            unregister('solid', BARRIER, BARRIER_FALLING);
+            expect(falling(copy(model.list(state, alpha))).length, `${what}: no painter of the form, no falling block`).toBe(0);
+            register('solid', BARRIER, BARRIER_FALLING, () => {});
+          }
           expect(f.t, what).toBeGreaterThanOrEqual(before < 0 ? 0 : before);
           expect(f.t, what).toBeLessThan(1);
           before = f.t;

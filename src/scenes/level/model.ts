@@ -2479,15 +2479,19 @@ export class SceneModel {
     // 2026, 9:29 AM MT, (5): "solid item, look barrier, state falling, over the bodies until it lands"): a
     // solid of the look `barrier` where it will lie, as wide and as long as it will lie, with the word
     // `falling`, the tick its fall began (`stateSince`), the tick it lands (`until`) and the share of the
-    // fall that is spent (`t`). For a painter alone, as a barrier's end is: the stand-in has no fall of a
-    // block, its warning is the landing ring.
+    // fall that is spent (`t`). For a painter alone, and for one of its own: the item's form is the word
+    // too, and it is listed only where a painter answers for (solid, barrier, falling) that is not the
+    // look's own (skylord-blocks.ts, BARRIER_FALLING: a painter of every form would draw it standing). The
+    // stand-in has no fall of a block: its warning is the landing ring.
     // PICK (the ruling says "over the bodies" and names no place among what else lies over them): over the
     // shots, as a thing that comes down from above every one of them, and under the knight's weapons'
     // shapes and the scene's own marks, so that none hides where a weapon hits. To undo: move this block.
     const falls = fallingBlock(state);
-    if (falls !== null && now + a < falls.lands && seen(falls.x, falls.y, Math.hypot(falls.hx, falls.hy) + falls.r) && lookFor('solid', BARRIER, '')) {
+    const fallPainter = falls === null ? null : lookFor('solid', BARRIER, BARRIER_FALLING);
+    if (falls !== null && fallPainter !== null && fallPainter !== lookFor('solid', BARRIER, '') && now + a < falls.lands && seen(falls.x, falls.y, Math.hypot(falls.hx, falls.hy) + falls.r)) {
       const it = this.item('solid', falls.id, falls.x, falls.y, falls.r);
       it.look = BARRIER;
+      it.form = BARRIER_FALLING;
       it.x2 = falls.hx;
       it.y2 = falls.hy;
       it.state = BARRIER_FALLING;
