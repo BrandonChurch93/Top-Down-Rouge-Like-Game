@@ -1,3 +1,20 @@
+## Dec 5, 2026, the Brigand Quarrelmaster's second sheet (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 4:25 AM MT of Dec 5 (2,993 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json does not move. No code of the game changed; no test was run on this sha; it is handed for no landing.
+- The lead's ruling of 4:17 AM MT on the pivot proof (183452695b6e2b7af851e2d9ab747f8e90338294): the level layer turns 30 up to 30 down; the two spare takes for the bow aimed up and aimed down on the same body; then the second sheet at steps of 15 from 30 to 90 either way.
+- MADE: two takes (`gpt_image_2_6_flare`, one each): the bow with both arms painted aiming up the screen and aiming down it, each lifted off a whole man of its own sheet. `cut-layers.py` lays both on the keys' canvas about the level layer's pivot; `handover-proof.py` lays the level layer and the painted aim at 30, 45, 60, 75 and 90 degrees up and down, on the palest and the darkest floor, both windows at 100 percent and the wide at 300: four sheets under `assets-src/body-la1-brigand-quarrelmaster/proof/`, made on the tree d4eb31e2b3aa27ff9489af1d4606a8544f8f6ea3 (it holds main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf).
+- THE HAND-OVER I FIND (STATED, my eye): up at 30, down at 45. The level layer fails at 45 up (the stock on his mask) and at 60 down (the crank over his shoulder, the bow across his thigh).
+- MEASURED: the painted bows' heads are 154 px (up) and 166 px (down) across on the canvas, the level bow's 203; the mouth jumps 0.31 L at the hand-over up and 0.19 L at the hand-over down; the up layer shows four bolt heads; neither painted layer holds a crank.
+- STATED: over the upright body the up layer's arms hide his head; on the sheet the body's hood is laid again over the layer (a polygon of mine), and his face is seen at every step.
+- TAKES of the Quarrelmaster: 11 (the walk 1, the rest 2, the entry 1, the flinch 1, the death 1, the opening 1, the body layer 1, the bow layer 1, the aim up 1, the aim down 1).
+- MY PICKS, each a question to the lead: the hand-over up at 30 and down at 45; the two painted aims taken again, one take each, at the level bow's size with five heads, a crank and the head upright (I build on it); the hood kept as a small layer of its own over the up layer; a rider over a mount as two layers at the run (told to /root/knight_painter at 4:17 AM MT).
+- From /root/scene_builder at 4:19 AM MT (STATED, its sha be19d5d4043cad33a40f4be0b5b98acaa076afc9, not handed in): an enemy's item holds its aim in `angle`, radians, 0 to the right, clockwise positive, not mirrored by `facing`; 0 also where there is no aim.
+- NOT DONE: nothing cut for the game; no crank layer; no key but the walk and the rest; no code of his; no ride of his fight; the Houndmaster's sheet at play (waits on the main that follows T46 by name); the Rammer's flash frames out of his part.json (the same).
+
 ## Dec 5, 2026, the Brigand Quarrelmaster's pivot proof (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 4:13 AM MT of Dec 5 (2,981 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
