@@ -1079,3 +1079,43 @@ export const COMING = { clearInLines: 1 } as const;
 // PICK (mark_paint.py, fixture FX9-1: inward ticks "range(0, 360, 12 if stage > 0 else 20)" from 0.10 L to
 // 0.32 L outside the wall, 4 px wide: two thirds of the dark edge): the ticks of the ring's band.
 export const ARENA_TICKS = { stepDegWarning: 20, stepDeg: 12, fromL: 0.1, toL: 0.32, widthInDarks: 2 / 3 } as const;
+
+// THE BOLT'S TRACK (game-plan/GAME-PLAN-settings.md l.150 to l.159, "The Bolt's track"; the picture Brandon
+// chose, "the warning line of a shot": "It shows the whole path at once. The bright part runs out from the
+// shooter; when it reaches the far end, the shot flies. Chosen: the bright part has a thin dark edge"; the
+// lead's word of Dec 5, 2026, 1:19 PM MT: "the Bolts track red first, a sheet to me first"). track.ts.
+// The surround's width is the data's `bolt_lit_surround_L`, read by its name where it is laid.
+// PICK 67 (mine until ruled; a sheet to the lead first, NOTHING IS WIRED):
+//   `word`: the footprint's word the rules say of a Bolt line (src/sim/contract/types.ts, DANGER_MARK_KINDS).
+//   `asTrack`, `inGame`: THE LEVER. While `inGame` is false a Bolt line by its plain word wears today's band
+//     (way B's, as every lane), and the track is asked by its name alone, `word.asTrack` (the sheet's page
+//     hands it by hand; no builder writes it). Set true, every Bolt line's tell wears the track.
+//   `ghost`, `ghostOf`: the faint stretch's strength, l.155: "`bolt_track_ghost_strength`, a start value for
+//     each land: 0.50 on LA1, LA2, LA3, LA4, LA6, LA7 and LA8, and 0.65 on LA5". THE DATA DOES NOT HOLD THE
+//     NAME (src/data/settings.json has `bolt_lit_surround_L` and no `bolt_track_ghost_strength`): the plan's
+//     two numbers stand here once, by the plan's line, until the data names them (one line for
+//     kit/REQUESTS.md). No item and no sink names the land to a mark's painter today (see LAND_DUST above):
+//     the painter asks with no land and lays `ghost`; LA5's 0.65 is held and laid nowhere yet.
+//   The lit stretch at the tell's first frame: none (the chosen picture: "The first moment, before any part
+//     is bright"); from then on it is the capsule from the shooter's end to the tell's share of the track's
+//     length, so its first sight is a disk of the track's width at the shooter's end (l.154: "lit at full
+//     strength from the shooter to the travelling tip"; no line says how the first disk comes in).
+export const TRACK = {
+  word: 'boltLine',
+  asTrack: 'track',
+  inGame: false,
+  ghost: 0.5,
+  ghostOf: { LA5: 0.65 } as Readonly<Record<string, number>>,
+} as const;
+
+let trackSurround: number | undefined;
+/** How far the dark surround lies beside the lit stretch, in L: the data's `bolt_lit_surround_L` (l.156), read once. */
+export function trackSurroundL(): number {
+  return (trackSurround ??= settingNumber('bolt_lit_surround_L'));
+}
+
+/** The faint stretch's strength on a land (`LA1` to `LA8`): its own where the plan names one, else `TRACK.ghost`. Never a throw. */
+export function trackGhost(land?: string): number {
+  const own = typeof land === 'string' && Object.prototype.hasOwnProperty.call(TRACK.ghostOf, land) ? TRACK.ghostOf[land] : undefined;
+  return typeof own === 'number' && own > 0 && own <= 1 ? own : TRACK.ghost;
+}
