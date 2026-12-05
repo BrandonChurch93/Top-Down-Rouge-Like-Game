@@ -2166,6 +2166,30 @@ try {
           && plainRide.carries === false && reviewRide.carries === false
           && zoomRide.start === zoomRows[0] && zoomRide.zoom >= zoomRows[0] && zoomRide.zoom < zoomRows[zoomRows.length - 1] && zoomRide.level === plainRide.level && zoomed.faults.length === 0,
           `${name}: review: the fresh Title shows the ${zoomRows.length} rows of the field's view, each taking a press; with none chosen the ride's start carries none (the plain page's too); the closest row pressed, the Title stays and RIDE's start carries ${zoomRows[0]}, the field standing closer than the window: ${JSON.stringify({ chose, ride: zoomRide, faults: zoomed.faults }).slice(0, 500)}`);
+        // RESTART FROM PAUSE (the door's pick 5 (c); the lead's word of Dec 5, 2026, 3:54 PM MT: "play it in your
+        // whole page check"): the ride above is ridden on, paused and restarted by its own controls; the ride that
+        // begins is a new one from its first tick, and its start carries the row the door still says.
+        const again = await zoomed.run(async () => {
+          const g = window.game;
+          const SOME = 60;
+          g.advance(SOME);
+          await g.draw();
+          const before = g.state() === null ? null : { tick: g.state().clock.tick, seed: g.state().meta.seed ?? null };
+          const walk = [];
+          for (const id of ['pause', 'run.pause.restart', 'run.pause.restart_btn']) {
+            const took = g.pressControl(id);
+            g.advance(1);
+            await g.draw();
+            walk.push({ id, took, screen: g.screen().id });
+          }
+          const TRIES = 600;
+          for (let n = 0; n < TRIES && (g.state() === null || g.state().run.end !== null); n++) await g.draw();
+          const state = g.state();
+          return { before, walk, after: state === null ? null : { tick: state.clock.tick, seed: state.meta.seed ?? null, start: state.meta.start.fieldZoomStart ?? null, zoom: state.view.zoom, level: String(state.meta.start.level), ended: state.run.end !== null } };
+        });
+        say(again.before !== null && again.after !== null && (again.walk ?? []).every((w) => w.took === true) && again.after.ended === false
+          && again.after.tick < again.before.tick && again.after.level === zoomRide.level && again.after.start === zoomRows[0] && again.after.zoom >= zoomRows[0] && again.after.zoom < zoomRows[zoomRows.length - 1] && zoomed.faults.length === 0,
+          `${name}: review: Restart from Pause (Pause, Restart, its confirm, each taking its press) begins the level anew from its first ticks, and that start carries the row the door says (${zoomRows[0]}): ${JSON.stringify({ ...again, faults: zoomed.faults }).slice(0, 600)}`);
         await zoomed.context.close();
 
         // The walk of Level Select: every land of the World Map, by its plaque; ENTER where it takes a press.
