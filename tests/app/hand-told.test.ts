@@ -143,8 +143,9 @@ describe('a card of the hand tells what the rules\' door tells of its pick', () 
               seen.cards += 1;
               const tags = kidsOf(card).filter((k) => isTag(k) && shown(k)).sort((a, b) => a.box![X]! - b.box![X]!);
               const keys = tags.map((k) => k.text_key);
-              // What the card would bear: what it is, New, Mutation, Evolve Ready, Held.
-              const all = 1 + [c.isNew && !fallback, told.mount !== null, told.ready, c.held].filter(Boolean).length;
+              // What the card would bear: what it is, New (never on a held card: game-plan/GAME-PLAN-text.md l.145), Mutation, Evolve Ready, Held.
+              const fresh = c.isNew && !fallback && !c.held;
+              const all = 1 + [fresh, told.mount !== null, told.ready, c.held].filter(Boolean).length;
               if (MOST !== undefined && all > MOST) seen.full += 1;
               if (MOST === undefined || keys.length > MOST) found.push(`${where}: ${keys.length} tags (${keys.join(', ')})`);
               if (new Set(keys).size !== keys.length) found.push(`${where}: a tag twice (${keys.join(', ')})`);
@@ -153,7 +154,7 @@ describe('a card of the hand tells what the rules\' door tells of its pick', () 
               if (keys.includes(READY) !== told.ready) found.push(`${where}: Evolve Ready ${keys.includes(READY) ? 'shown' : 'not shown'}, the door says ${told.ready}`);
               if (c.held && !keys.includes(HELD)) found.push(`${where}: a held card without Held (${keys.join(', ')})`);
               // Mutation stands where the door tells a stage, unless the card is full without New.
-              const room = MOST === undefined || all - (c.isNew && !fallback ? 1 : 0) <= MOST;
+              const room = MOST === undefined || all - (fresh ? 1 : 0) <= MOST;
               if (told.mount === null ? keys.includes(MUTATION) : room && !keys.includes(MUTATION)) found.push(`${where}: Mutation ${keys.includes(MUTATION) ? 'shown' : 'not shown'}, the door says ${JSON.stringify(told.mount)}`);
               const tag = tags.find((k) => k.text_key === MUTATION);
               if (tag !== undefined && sampleTag?.icon !== undefined) { seen.horseshoe += 1; if (tag.icon !== sampleTag.icon) found.push(`${where}: the Mutation tag bears ${tag.icon}, the file's ${sampleTag.icon}`); }
@@ -195,7 +196,9 @@ describe('a card of the hand tells what the rules\' door tells of its pick', () 
       expect(seen.horseshoe).toBeGreaterThan(0);
       expect(seen.ready).toBeGreaterThan(0);
       expect(seen.neither).toBeGreaterThan(0);
-      expect(seen.full).toBeGreaterThan(0);
+      // Since `Held` stands in the place of `New` (game-plan/GAME-PLAN-text.md l.145) no card of these builds would
+      // bear more than the count (the door tells no stage and Evolve Ready of one pick here): the yield is asked of
+      // the binder's `tagsOf` itself in tests/app/held-tag.test.ts. `seen.full` counts what is met and requires none.
       expect(found.slice(0, 12)).toEqual([]);
       expect(found.length).toBe(0);
     });

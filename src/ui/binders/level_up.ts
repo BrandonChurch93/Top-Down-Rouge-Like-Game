@@ -279,14 +279,20 @@ export const MOST_TAGS = 3;
 /**
  * The tags of a card, never more than `MOST_TAGS`: what it is, `New` (or `Found`), `Mutation`, `Evolve Ready`,
  * `Held`, in the order the composed rows hold them (`Weapon`, `Mutation`; `Weapon`, `Evolve Ready`, `Held`).
- * PICK (research/round7/compose/look/level_up/RULES.md l.160, the proposal the plan has not ruled; l.60, "`Held`
- * stands in the place of `New`"): where a card would bear more, `New` yields first (the rank words under the
- * name say it: `New`), then `Mutation` (the mount's line at the card's foot says it). What the card is, `Evolve
- * Ready` and `Held` are said nowhere else on the card and never yield.
+ * On a held card `Held` stands in the place of `New`, always (game-plan/GAME-PLAN-text.md l.145, the row of
+ * `run.card.badge_held`; the lead's ruling of Dec 5, 2026, 12:46 PM MT): a held card never wears `New`, whatever
+ * room it has; the rank words under its name still read `New`.
+ * PICK (game-plan/GAME-PLAN-text.md l.145 names `run.card.badge_new` alone; l.142, `Found`, says nothing of a
+ * held card): the loan's `Found` is not `New` and stays beside `Held` where the card has room.
+ * PICK (research/round7/compose/look/level_up/RULES.md l.160, the proposal the plan has not ruled): where a card
+ * would bear more, `New` (or `Found`) yields first (the rank words under the name say it: `New`), then `Mutation`
+ * (the mount's line at the card's foot says it). What the card is, `Evolve Ready` and `Held` are said nowhere
+ * else on the card and never yield.
  */
 export function tagsOf(kind: string, fresh: string | null, told: CardTold, held: boolean): string[] {
-  const keys = [kind, ...(fresh === null ? [] : [fresh]), ...(told.mount === null ? [] : [MUTATION_TAG]), ...(told.ready ? [READY_TAG] : []), ...(held ? ['run.card.badge_held'] : [])];
-  for (const yields of [fresh, MUTATION_TAG]) if (keys.length > MOST_TAGS && yields !== null && keys.includes(yields)) keys.splice(keys.indexOf(yields), 1);
+  const worn = held && fresh === NEW_TAG ? null : fresh;
+  const keys = [kind, ...(worn === null ? [] : [worn]), ...(told.mount === null ? [] : [MUTATION_TAG]), ...(told.ready ? [READY_TAG] : []), ...(held ? ['run.card.badge_held'] : [])];
+  for (const yields of [worn, MUTATION_TAG]) if (keys.length > MOST_TAGS && yields !== null && keys.includes(yields)) keys.splice(keys.indexOf(yields), 1);
   return keys;
 }
 
@@ -498,7 +504,7 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
     else { p['rankWords'].text_key = 'run.card.rank_change'; p['rankWords'].vars = { from: c.rank - 1, to: c.rank }; }
   }
   if (fallback) for (const pip of p.pips) pip.hidden = true; else setPips(p.pips, c.rank);
-  // The tags: what the card is, then `New` and `Held` where they hold; no tag of the sample's stays on a card it does not tell of.
+  // The tags: what the card is, then `New` or, on a held card, `Held` in its place; no tag of the sample's stays on a card it does not tell of.
   // The loan of a found weapon reads `Found` where a new item reads `New` (game-plan/SCREENS-run.md l.408, "with a
   // `Found` badge"; exact-rules l.69, E2; SEEN: the Round 6 picture UI58-1_m3, `Weapon` then `Found` on the light
   // plate of `New`, and no `New` in the row).

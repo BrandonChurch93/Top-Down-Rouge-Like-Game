@@ -14,7 +14,7 @@ import { itemCard } from '../../src/sim/cards/hand';
 import { cardTold } from '../../src/sim/cards/told';
 import type { HandCard, Slot, State } from '../../src/sim/contract/index';
 import { factsOf } from '../../src/sim/weapons/recipes';
-import { MOST_TAGS } from '../../src/ui/binders/level_up';
+import { FOUND, MOST_TAGS, tagsOf } from '../../src/ui/binders/level_up';
 import { bound } from '../../src/ui/bound';
 import type { RunUi } from '../../src/ui/flow';
 import type { LayoutElement } from '../../src/ui/layouts';
@@ -159,4 +159,40 @@ describe('the card kept by Hold from the last hand', () => {
       expect(seen.cards).toBeGreaterThanOrEqual(scenes.length);
     });
   }
+});
+
+describe('the tags the binder gives, asked of it with what the door could tell', () => {
+  const core = makeCore();
+  toHand(core);
+  const state = core.state()!;
+  const own = state.build.weapons.map((w) => w.item);
+  // A stage as the door says one: the first new weapon's whose pick shows a stage of the mount.
+  const mount = Object.keys(weapons).filter((id) => !own.includes(id)).map((id) => cardTold(state, itemCard(state, id, false, false)).mount).find((m) => m !== null);
+  const KIND = 'run.card.badge_weapon';
+
+  it('the door tells a stage of some new weapon', () => { expect(mount).toBeDefined(); });
+
+  it('a held card never wears New, whatever else it tells; Held never yields', () => {
+    for (const told of [{ mount: null, ready: false }, { mount: mount!, ready: false }, { mount: null, ready: true }, { mount: mount!, ready: true }]) {
+      const keys = tagsOf(KIND, NEW, told, true);
+      expect(keys).not.toContain(NEW);
+      expect(keys[0]).toBe(KIND);
+      expect(keys[keys.length - 1]).toBe(HELD);
+      expect(keys.length).toBeLessThanOrEqual(MOST_TAGS);
+      expect(keys.includes(READY)).toBe(told.ready);
+    }
+    // Where Mutation, Evolve Ready and Held would stand together, Mutation yields (the mount's line says it).
+    expect(tagsOf(KIND, NEW, { mount: mount!, ready: true }, true)).toEqual([KIND, READY, HELD]);
+  });
+
+  it('a card not held wears New where it has room, and New yields first where it has none', () => {
+    expect(tagsOf(KIND, NEW, { mount: null, ready: false }, false)).toEqual([KIND, NEW]);
+    expect(tagsOf(KIND, NEW, { mount: mount!, ready: true }, false)).toEqual([KIND, MUTATION, READY]);
+  });
+
+  // PICK (src/ui/binders/level_up.ts `tagsOf`): the plan's row names `New` alone; the loan's `Found` stays beside `Held`.
+  it('the found weapon\'s loan keeps Found beside Held where it has room', () => {
+    expect(tagsOf(KIND, FOUND, { mount: null, ready: false }, true)).toEqual([KIND, FOUND, HELD]);
+    expect(tagsOf(KIND, FOUND, { mount: null, ready: true }, true)).toEqual([KIND, READY, HELD]);
+  });
 });
