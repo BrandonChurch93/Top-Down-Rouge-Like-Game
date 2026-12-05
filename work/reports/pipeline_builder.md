@@ -2,6 +2,36 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, about 1:45 AM MT: THE ONE DATA SHA FOR T46: DV53, DV54 and DV55 (the Plunderer's three rows), over T45's join
+
+MOVES src/data/MANIFEST.json: data set d9acfedf692fdc7943ebdb3feb16e65465bc2bf49b893ec7f6247da15adc5c6a (T45's join holds my 9bd68100's 0f26f690...). Settings 1,284 (1,282 before); strings 808. This block was written BEFORE the whole run of the hand-in, so that the handed-in sha holds it; the whole run's counts are in the hand-in mail and in the block above this one when there is one.
+
+HOW IT WAS BUILT: over the head of origin/trial/t45, b36c46b9 (it holds the join 19f0ea6e the lead named at 1:31 AM MT, my 9bd68100 and the enemies' bbe89568), merged locally BEFORE the landing so that the whole run could start early; nothing of it was pushed before the lead named the landed main. No new file of kit/addenda in the merge: 029 is the newest, as before (MEASURED by the list of the folder). No file of src/data moved by the merge (MEASURED by diff).
+
+### DV55: the Plunderer's burst, three names (the lead's ruling of Dec 4, 10:49 PM MT: the enemies' tests first, then my rows, one cut; the enemies' sha bbe89568)
+- `plunderer_burst_s` 0.70 s and `plunderer_burst_rest_s` 2.80 s: rows of pipeline/settings.prose.tsv, the plan's own names in code marks (game-plan/ENEMIES-behaviours.md l.488).
+- `burstWithin_L` on the card Back Kick, Plunderer of views.behaviourAttacks: a row of pipeline/behaviour-numbers.where.tsv, read by the plan's words "Once within <n> L of the rider, can Sprint" in the behaviour's opening words.
+- With the three names the enemies' hand (src/sim/enemies/plunderer.ts, in bbe89568) turns the burst ON; without them it ran with no burst.
+- Red first 1:39:14 AM MT on this tree (tests/data/role-names.test.ts 2 failed, 5 passed); after `npm run data`: 7 passed; 203 node tests pass; 0 settings differ; data:check 0, plan-values 0, touch-wordings 0, tsc 0 (MEASURED 1:40 AM MT).
+- The same data set, d9acfedf, as the pre-measure of 12:50:57 to 1:29:55 AM MT (the block below): the data is the same byte for byte; the tree under it is T45's join now.
+
+### A FAULT FOUND IN T45's JOIN AND MAILED AT ONCE (1:39 AM MT): ASSETS.md holds 7 rows twice
+- MEASURED on origin/trial/t45 b36c46b9: `node pipeline/assets-rows.mjs` says "639 table rows; 7 stand more than once, 7 lines too many" (lines 368=578, 385=579, 425=580, 426=581, 427=582, 428=583, 359=584). `.gitattributes` joins ASSETS.md by union, so a row two branches both carry stands twice after every join. tests/data/assets-rows.test.ts is red there (1 failed, 2 passed).
+- The cure is one command on the join: `node pipeline/assets-rows.mjs --write`. ASSETS.md is the lead's since the one lent rev; I did not touch it. MY PICK: the join's script runs the command after its merges.
+
+### DV53 and DV54 are in this sha as they stand in the block below (c1976a59, ff77e164).
+
+### Mailed to the owners (low), each MEASURED by reading the code and the data
+- The enemies' builder: four stand-ins the data answers (the land rules' shared measures: views.landRuleTargets.lowLevels.cap, .levels.from, proseNumber('LandRule.SiteRest'), landRuleAttackNumber(Briar Snags, 'diameter_L'); the Glamour's four measures in views.landRuleAttacks; rosterRaise(body); rosterChild(body).count).
+- The roles' builder: src/sim/boss/runner.ts CART_COINS holds land 1 alone; views.runnerStrongerSpill names the setting for every land. Today lands 4 to 8 spill no extra coins on the stronger form's thump.
+- The scene's builder: `boss_death_hitstop_s`, `boss_death_key_s`, `boss_death_fall_s` stand (the PICK at src/scenes/level/bodies.ts l.162 can be undone). The bodies' builder: `enemy_facing_tilt_deg`, `enemy_squash_height_share`, `crow_sweep_pose_rate_per_s` stand.
+- The mapper: one new row by the lead's order of 1:31 AM MT, on the enemies' builder: a signal of the rules for Backlog Brood's second cue (game-plan/ENEMIES-behaviours.md l.351, l.352; the moment is src/sim/enemies/splitter.ts, tick(), the SEED branch). "quieter" has no row in game-plan/SOUND.md: UNKNOWN to Brandon's sound test. O40 is built (views.behaviourAttacks); O137 and O1269 are built.
+
+### A read of the text, MEASURED by a scratch script (not committed)
+- 808 strings: none holds a code mark, a doubled space, a space at an edge, an unclosed brace, a long dash, a stray planning word (PROPOSAL, STATED, LR and a number) or a space before a stop. 1,223 text keys named in the code outside src/data: every whole key stands in text.json (what the scan flagged were prefixes joined at run time, each with its keys present, and the control name `menu.store.buy.confirm`, which is no text key).
+
+NOT DONE: the lords' measures read by place (O397, O375; about 184 calls of `measure(card, field, unit, nth)`; they read the data's own cards, no number is typed; MY PICK, said to the lead: leave them until the lords' builders ask for names card by card, a move re-points 184 calls late); `regular_move_pose_rate_per_s` (the bodies read it through the plan's table by a pattern that stops by name: src/world/bodies/plan.ts l.111; no view asked); addendum 022's row (ruled NO until the one trial with R87 and R88); the newer-addendum reading; the Brood's second cue (waits on the enemies' signal); older rows as in the blocks below.
+
 ## Dec 5, 2026, about 1:35 AM MT: DV53 and DV54 (on top of the one sha for T45, 9bd68100), and a pre-measure of the Plunderer's three rows
 
 MOVES src/data/MANIFEST.json (two steps, both pushed before this block): c1976a59 (DV53) to data set 383371bbcd78c3096cb5b315dba0987f953bf2b6dff3d523d2d93dde7825e716, ff77e164 (DV54) to data set e41af46fb4ae37d055d0781037dc6a5fbf50465b3ca437128beb9f39f561bb01. 9bd68100 (handed in for T45, data set 0f26f690...) is not touched. NEITHER IS A HAND-IN YET: the one sha of the round after T45 comes after T45's main is named, with one whole run alone.

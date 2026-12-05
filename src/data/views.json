@@ -385,6 +385,7 @@
         "file": "game-plan/ENEMIES-behaviours.md",
         "heading": "Back Kick, Plunderer",
         "numbers": {
+          "burstWithin_L": 1.2,
           "cone_deg": 60,
           "range_L": 0.7,
           "reach_L": 0.75,
@@ -815,6 +816,7 @@
       "boxLength_L",
       "boxWidth_L",
       "broodCap",
+      "burstWithin_L",
       "cap",
       "capInLessons",
       "capLater",

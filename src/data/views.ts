@@ -444,6 +444,7 @@ export type BehaviourAttackMeasure =
   | "boxLength_L"
   | "boxWidth_L"
   | "broodCap"
+  | "burstWithin_L"
   | "cap"
   | "capInLessons"
   | "capLater"
