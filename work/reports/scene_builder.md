@@ -3,6 +3,105 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## R123 HANDED IN ON THE LANDED MAIN OF T44; THE BOX'S ENDS AS THEY STAND (written Dec 5, 12:34 AM MT by my clock)
+
+### 1. THE HAND-IN: agent/scene-r123 `cc2187bbb34772f4f38f485d561007faaf482958`
+
+- A merge (with the trailer; no rebase, no force) of e981ad194656c7ff5529f72682443957220ff9dc and the landed main
+  of T44 f66c178ee9f7fc7c641195aee51167059aedc21a. src/data/MANIFEST.json is NOT moved (MEASURED: `git diff --stat
+  f66c178e HEAD -- src/data/MANIFEST.json` is empty).
+- HOLDS: R123's scene side as the section "R123 as it stands" below tells it (the second listing of a danger mark
+  as its pale line with `line` and `maker`, after the solids lower than every body and before the health marks;
+  the sink's `laidBox`; the stand-in's line), the switch `MARK_LINE_LISTED` OFF (addendum 029 rule 12: the game
+  lists no line; the flip is one word, on a tree that holds the marks' reader of `line`, `maker` and `laidBox`,
+  which this main does not hold: STATED, `rg "function lineOf|laidBox" src/world/marks/paint.ts` finds nothing on
+  it), and the dev tools of the three owed measures. New public words of the view: `LevelView.laidBox(id)` and
+  `LevelView.markLine` (told to the screens' builder and the contract's at this hand-in).
+- MEASURED, the quick list before the whole run (`npx vitest run tests/scenes/level tests/no-clock.test.ts
+  tests/world/floors tests/sim/contract/world-shape-of.test.ts tests/world/sheets tests/world/marks`, 11:52:10 to
+  11:54:21 PM): 127 files, 1,646 tests passed, 0 failed, 0 skipped. `npx tsc --noEmit` exit 0.
+- MEASURED, THE WHOLE RUN, ALONE and niced (`nice -n 15 npm test`, then `nice -n 15 npm run build`; log
+  out/work/scene/r123/whole.log; beside it on this machine: reading files, three long polls of the log, and the
+  writing of this text; no other test, browser or build; the box's measure had been stopped before it):
+  `npm test` 11:54:28 PM to 12:32:51 AM, exit 0: 1,153 files passed, 0 failed; 18,483 tests: 18,384 passed,
+  0 failed, 6 expected fail, 78 skipped, 15 todo (2,293.12 s); plan-values OK and tsc 0 within it;
+  tests/world/kit/ui_kit.icon.test.ts green. `npm run build` exit 0 at 12:33:07 AM: dist 3,657 files,
+  119,136,813 B. Free disk after it: 7.3 GB of 25 (`df -h /`).
+- PICKS of the scene and its tests on this tree: 133 MEASURED (`node tools/picks.mjs`, `rg -c` of the scene's
+  rows, work/PICKS.md put back by `git checkout`).
+- NOT DONE: rule 10's batches and frame time with the line listed; a still of the line drawn on a landed tree
+  (no landed tree holds a reader of `line`).
+- NOT IN IT, stacked on it and pushed, for the round after T45's cut: O893 and O1217 (agent/scene-o893), the
+  enemy's turn (agent/scene-turn, which merges agent/data-views 7de59484 and so moves the data set), the box's
+  ends (agent/scene-box 1c096f14d028b2701241f1c52514fa6160f58c30): one sha on this main with its own whole run.
+
+### 2. THE BOX'S ENDS (the lead, 11:03 PM point 1; O1347): BUILT on agent/scene-box, NOT handed in
+
+- THE CURE (src/scenes/level/laid-box.ts, `GrownBoxes`; view.ts): for a body that an item of the kind hazard
+  listed in the picture names as its `maker`, the sink's `laidBox` answers the box about every picture laid for
+  that body since a mark of it first stood, each taken about the body's place of its own picture and set about
+  its place of this one, grown and never shrunk; forgotten in the first picture that lists no mark of the body
+  and at a level's end (`reset`). null as before where the maker laid nothing in this picture. Every other body:
+  this picture's box alone. No object is made at a picture but the row of a maker newly seen.
+- PICKS, two: one box a BODY and not one a mark (laid-box.ts; the ruling says "its mark"; a second mark of the
+  same body laid while the first stands is cut by the box grown since the first; to undo, key the store by the
+  mark's id); the view's own door `LevelView.laidBox(id)` keeps the box of the last picture alone (view.ts
+  `boxOf`; the grown box is the world sink's answer; to undo, answer the grown one there too).
+- RED FIRST, MEASURED: tests/scenes/level/laid-box-grown.test.ts (its own limit 60,000 ms): 1 of 1 failed without
+  the cure ("a narrower picture leaves the box as wide as it grew"), passes with it; with mark-line.test.ts and
+  tests/sim/contract/world-laid-box: 3 files, 15 passed, 0 failed.
+- THE CONTRACT'S SENTENCE: sent to the contract builder at 11:45 PM; STATED by its mail of 11:54 PM: laid as worded
+  in src/contracts/world.ts on agent/contract-world-sentences 302f47416287964843bf2f854619fc6ba631b7ec, handed to
+  the lead, to be merged only in a round that holds this rev.
+- MEASURE 1, the nine stored rides, PART DONE (three rides; the measure was stopped at 11:51 PM to leave the
+  whole run alone; the other six follow). Each ride is played in node by the real rules with the scene's view
+  ticked and DRAWN at every tick, the game's painters standing on the committed packs (their frames' boxes and
+  anchors read from public/assets/*/pack.json; no pixels: a box is its frames' numbers). Scratch, not committed:
+  `npx vitest run --config out/work/scene/box/vitest.config.ts` on scene-box 5f49e9ae, begun 11:42:16 PM. A mark
+  is counted where its maker has a kept box; "grew": its kept box past the box at the mark's first picture.
+
+| ride (seed 20261202) | window | marks with a maker and a box | whose box grew | the most it grew, px | by | pictures drawn |
+|---|---|---|---|---|---|---|
+| judged ...-ipad | ipad | 15 | 15 | 53.9 | Ironclad Captain, Heavy Cleave | 45,852 |
+| judged ...-phone-sideways | phoneSideways | 27 | 27 | 52.7 | Ironclad Captain, Heavy Cleave | 46,375 |
+| judged ...-phone-upright | phoneUpright | 20 | 20 | 52.7 | Ironclad Captain, Heavy Cleave | 44,650 |
+
+  Every counted mark's box grew (a body's picture changes from pose to pose through a tell). The kept box stood
+  over the picture's own box by 75.7, 74.1 and 74.1 px at the most.
+- MEASURE 3, the box is of the picture alone, MEASURED in the same run on those three rides: each ride played with
+  the view drawn at every tick and played again with no view at all ends on the same hash (eb0f5834bbfd7d32,
+  55e1da0a27d8ab1a, 573d5dda1611a958) with every checkpoint the same (121, 121, 118). The hashes are not the
+  files' own: the stored rides were made on another data set (the files' `dataHash`), as the lead's mail of
+  11:50 PM says they are made anew on T45's join; the end's route, tick, gold, level and kills equal the files'.
+- MEASURE 2, the strip of MARKS 23's worst tell, MEASURED: ride judged/la1-1-none-seed-20261202-phone-upright.json,
+  ticks 31260 to 31271 (the file's steps 31643 to 31654), the Crossing Pair's lane (hazard 371, its tell from tick
+  31221), maker the elite Gargoyle Hound (body 1208); upright phone, 12 steps, at 200 percent; every tick drawn
+  from 31220 on (41 pictures before the first cell). Made by `node src/scenes/level/dev/turn-strip.mjs --ride ...
+  --window phoneUpright --id 1208 --tick 31260 --draw-from 31220 --cells 12 --columns 6 --room 4 --times 2 --line
+  --out out/work/scene/box/strip --name tell-after|tell-before --main aad6367d` on a NEVER-PUSHED union in my
+  working tree: scene-box 1c096f14 with the marks' painter of agent/world-marks-dense 1d8973e3 laid over
+  src/world/marks (hole.ts, index.ts, numbers.ts, paint.ts, wall-cut.ts) and the line listed by the page's own
+  switch; BEFORE is the same with view.ts and laid-box.ts of agent/scene-turn 44cc860e. tsc 0 on both; the tree
+  was put back clean after (`git status --short` empty). The main under both is aad6367d (the names say so).
+  - THE SHEET (before above, after below, each cell cut to the maker and the line's ends about it):
+    out/work/scene/box/strip/box-ends-worst-tell-before-above-after-below-phoneUpright-200-main-aad6367d.png,
+    4440 by 592, 1,882,984 B, sha256 7066838d4287f34aa49539adfa00dab1567b8c7e094bab1d713f4f77cdd520ce. MADE BY A
+    SCRIPT THAT PROVES THE STILLS DIFFER (out/work/scene/box/pair.py, scratch; it refuses the sheet where a cell is
+    the same): MEASURED 12 of 12 cells differ, 3,252 px in all (164 to 444 a cell; facts PAIR.json).
+  - THE BOX, step by step, px (width by height): BEFORE 155.3x84.4, 155.3x84.4, 155.3x84.5, 162.9x86.5, 162.8x86.0,
+    162.9x86.4, 163.0x87.3, 163.0x87.4, 162.9x86.4, 162.8x85.7, 162.9x86.3, 163.0x87.5 (it widens AND narrows,
+    rises AND falls: 8 of the 11 changes are a shrinking in width or height). AFTER 158.3x99.4, 158.3x99.4,
+    158.3x99.5, 164.3x100.4, then 164.3 to 164.4 by 100.4 to the end: it grows at tick 31263 by 6.0 px and never
+    shrinks.
+  - WHAT I SEE, faults included: a grey hound with a gold edge mid-leap over a crowd of Boar Raiders, a hit
+    spark on it in every cell, wholly white in the first cell (a hit flash); the lane's pale pink line runs round
+    the lane's end under it and stops at the two sides of the hound. In the lower row the gap is taller (the line's
+    left end starts lower, the right end stops higher) and stands still from cell to cell; in the upper row the
+    ends move by a pixel or two between cells. To the eye at 200 percent the two rows are NEARLY THE SAME: the
+    flicker cured here is 1 to 3 px of the box's height and 0.2 px of its width a step, but for the one step of
+    7.6 px. The line lies OVER the Boar Raiders (the pale line is over every body but the maker, by the rule).
+    The crowd moves under it, so the line's own change from cell to cell is not counted apart.
+
 ## O893, O1217, THE ENEMY'S TURN: BUILT, PUSHED, NOT HANDED IN (written Dec 4, 11:32 PM MT by my clock)
 
 Three branches stand stacked and pushed; NONE is a hand-in (the hand-in is one sha on the landed main of T44, when
