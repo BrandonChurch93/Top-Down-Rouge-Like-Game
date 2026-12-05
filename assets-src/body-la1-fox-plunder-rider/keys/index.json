@@ -7,10 +7,11 @@
  },
  "riderSheetsUnevenByTheChestFit": {
   "t1_rider.png": 0.1042,
-  "t1_caltrop.png": 0.0652,
+  "t1_sack.png": 0.06,
   "t1_knife.png": 0.0625,
   "t1_recover.png": 0.0204,
   "t1_oneknife.png": 0.0208,
+  "t1_threeknives.png": 0.0208,
   "t1_ride.png": 0.0196
  },
  "bakedSheets": {
@@ -24,7 +25,8 @@
     "gore-tell-1": 604,
     "gore-tell-2": 603,
     "gore-tell-3": 598
-   }
+   },
+   "passedIn": "passed-in/whole-five.png"
   },
   "t1_gorehit.png": {
    "factor": 1.3818,
@@ -37,7 +39,8 @@
     "gore-recovery-1": 623,
     "gore-recovery-2": 629,
     "gore-recovery-3": 621
-   }
+   },
+   "passedIn": "passed-in/whole-five.png"
   },
   "t1_shy.png": {
    "factor": 1.3677,
@@ -49,17 +52,26 @@
     "headoff-1": 631,
     "headoff-3": 640,
     "headoff-4": 639
-   }
+   },
+   "passedIn": "passed-in/whole-five.png"
   },
   "t1_open.png": {
    "factor": 1.3677,
    "yardstickFactor": 0.97,
    "yardstickCost": 18.369,
-   "groundOfItsStandingKeys": 611.0,
+   "groundOfItsStandingKeys": 634.7,
    "groundUnderItsYardstick": 634.7,
-   "standingKeysLowestPaint": {
-    "open-1": 611
-   }
+   "standingKeysLowestPaint": {},
+   "passedIn": "passed-in/whole-five.png"
+  },
+  "t1_breath.png": {
+   "factor": 1.3267,
+   "yardstickFactor": 0.97,
+   "yardstickCost": 13.416,
+   "groundOfItsStandingKeys": 607.0,
+   "groundUnderItsYardstick": 607.0,
+   "standingKeysLowestPaint": {},
+   "passedIn": "passed-in/open-five.png"
   },
   "t1_enter.png": {
    "factor": 1.41,
@@ -71,7 +83,8 @@
     "entry-2": 603,
     "entry-3": 606,
     "entry-4": 603
-   }
+   },
+   "passedIn": "passed-in/whole-five.png"
   },
   "t1_flee.png": {
    "factor": 1.3818,
@@ -79,7 +92,8 @@
    "yardstickCost": 16.481,
    "groundOfItsStandingKeys": 633.4,
    "groundUnderItsYardstick": 633.4,
-   "standingKeysLowestPaint": {}
+   "standingKeysLowestPaint": {},
+   "passedIn": "passed-in/whole-five.png"
   },
   "t1_fall.png": {
    "factor": 1.3818,
@@ -91,7 +105,8 @@
     "death-1": 592,
     "death-2": 592,
     "death-3": 620
-   }
+   },
+   "passedIn": "passed-in/whole-five.png"
   }
  },
  "keys": {
@@ -138,100 +153,100 @@
   "rider-caltrop-tell-1": {
    "dustTakenOut": 0,
    "loose": 1,
-   "sheet": "original/t1_caltrop.png",
-   "sheetSha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472",
+   "sheet": "original/t1_sack.png",
+   "sheetSha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286",
    "sheetBox": [
-    10,
-    149,
-    416,
-    594
+    11,
+    145,
+    401,
+    582
    ],
-   "factor": 0.782,
+   "factor": 0.85,
    "box": [
-    402,
-    376,
-    317,
-    348
+    396,
+    370,
+    332,
+    371
    ],
    "layer": "over"
   },
   "rider-caltrop-tell-2": {
    "dustTakenOut": 0,
-   "loose": 0,
-   "sheet": "original/t1_caltrop.png",
-   "sheetSha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472",
+   "loose": 1,
+   "sheet": "original/t1_sack.png",
+   "sheetSha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286",
    "sheetBox": [
     457,
-    150,
-    850,
-    596
+    145,
+    822,
+    581
    ],
-   "factor": 0.782,
+   "factor": 0.85,
    "box": [
-    399,
-    377,
-    307,
-    349
+    393,
+    376,
+    310,
+    371
    ],
    "layer": "over"
   },
   "rider-caltrop-tell-3": {
    "dustTakenOut": 0,
    "loose": 1,
-   "sheet": "original/t1_caltrop.png",
-   "sheetSha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472",
+   "sheet": "original/t1_sack.png",
+   "sheetSha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286",
    "sheetBox": [
-    894,
-    151,
-    1272,
-    596
+    876,
+    148,
+    1225,
+    582
    ],
-   "factor": 0.782,
+   "factor": 0.85,
    "box": [
-    397,
-    377,
-    296,
-    348
+    383,
+    371,
+    297,
+    369
    ],
    "layer": "over"
   },
   "rider-caltrop-strike-1": {
    "dustTakenOut": 0,
-   "loose": 4,
-   "sheet": "original/t1_caltrop.png",
-   "sheetSha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472",
+   "loose": 8,
+   "sheet": "original/t1_sack.png",
+   "sheetSha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286",
    "sheetBox": [
-    1311,
-    152,
-    1724,
-    595
+    1303,
+    149,
+    1669,
+    582
    ],
-   "factor": 0.782,
+   "factor": 0.85,
    "box": [
-    398,
+    386,
     377,
-    323,
-    346
+    311,
+    368
    ],
    "layer": "over"
   },
   "rider-caltrop-recovery-1": {
    "dustTakenOut": 0,
    "loose": 1,
-   "sheet": "original/t1_caltrop.png",
-   "sheetSha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472",
+   "sheet": "original/t1_sack.png",
+   "sheetSha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286",
    "sheetBox": [
-    1766,
-    150,
-    2132,
-    596
+    1739,
+    145,
+    2103,
+    582
    ],
-   "factor": 0.782,
+   "factor": 0.85,
    "box": [
-    405,
-    378,
-    286,
-    349
+    396,
+    379,
+    309,
+    371
    ],
    "layer": "over"
   },
@@ -377,40 +392,40 @@
   },
   "rider-knife-tell-2": {
    "dustTakenOut": 0,
-   "loose": 1,
-   "sheet": "original/t1_oneknife.png",
-   "sheetSha256": "2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372",
+   "loose": 0,
+   "sheet": "original/t1_threeknives.png",
+   "sheetSha256": "193c23ecdf1c1a9f3fa641b00caacb90efb4f0c91d03219db060657e81f3096d",
    "sheetBox": [
-    461,
-    135,
-    848,
+    465,
+    68,
+    847,
     589
    ],
    "factor": 0.816,
    "box": [
-    394,
-    374,
-    316,
-    370
+    396,
+    318,
+    312,
+    425
    ],
    "layer": "over"
   },
   "rider-knife-tell-3": {
    "dustTakenOut": 0,
-   "loose": 1,
-   "sheet": "original/t1_oneknife.png",
-   "sheetSha256": "2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372",
+   "loose": 0,
+   "sheet": "original/t1_threeknives.png",
+   "sheetSha256": "193c23ecdf1c1a9f3fa641b00caacb90efb4f0c91d03219db060657e81f3096d",
    "sheetBox": [
-    909,
-    21,
+    923,
+    20,
     1312,
-    588
+    587
    ],
    "factor": 0.816,
    "box": [
-    398,
-    276,
-    329,
+    399,
+    278,
+    317,
     463
    ],
    "layer": "over"
@@ -869,49 +884,6 @@
    "layer": "whole",
    "overLine": 0
   },
-  "open-1": {
-   "dustTakenOut": 0,
-   "loose": 1,
-   "sheet": "original/t1_open.png",
-   "sheetSha256": "14b46ec34e8fbaae78462db107d1700124ba6852fce6dd98978bb07b4a49bc30",
-   "sheetBox": [
-    488,
-    251,
-    833,
-    611
-   ],
-   "factor": 1.3677,
-   "box": [
-    372,
-    408,
-    472,
-    492
-   ],
-   "layer": "whole",
-   "overLine": 0
-  },
-  "open-2": {
-   "dustTakenOut": 0,
-   "loose": 0,
-   "sheet": "original/t1_open.png",
-   "sheetSha256": "14b46ec34e8fbaae78462db107d1700124ba6852fce6dd98978bb07b4a49bc30",
-   "sheetBox": [
-    917,
-    251,
-    1252,
-    611
-   ],
-   "factor": 1.3677,
-   "box": [
-    361,
-    408,
-    458,
-    492
-   ],
-   "layer": "whole",
-   "overLine": 0,
-   "laidOver": "open-1"
-  },
   "flinch-1": {
    "dustTakenOut": 0,
    "loose": 0,
@@ -955,6 +927,49 @@
    "layer": "whole",
    "overLine": 30,
    "laidOver": "yardstick"
+  },
+  "open-2": {
+   "dustTakenOut": 0,
+   "loose": 0,
+   "sheet": "original/t1_breath.png",
+   "sheetSha256": "781c4100498357ef7b9915dc984c6e0fe06feb91f6dec1a040ad94b83dd1bb59",
+   "sheetBox": [
+    1782,
+    241,
+    2136,
+    608
+   ],
+   "factor": 1.3267,
+   "box": [
+    375,
+    413,
+    470,
+    487
+   ],
+   "layer": "whole",
+   "overLine": 0,
+   "laidOver": "yardstick"
+  },
+  "open-1": {
+   "dustTakenOut": 0,
+   "loose": 0,
+   "sheet": "original/t1_breath.png",
+   "sheetSha256": "781c4100498357ef7b9915dc984c6e0fe06feb91f6dec1a040ad94b83dd1bb59",
+   "sheetBox": [
+    39,
+    242,
+    395,
+    607
+   ],
+   "factor": 1.3267,
+   "box": [
+    373,
+    416,
+    472,
+    484
+   ],
+   "layer": "whole",
+   "overLine": 0
   },
   "entry-1": {
    "dustTakenOut": 0,
@@ -1293,6 +1308,46 @@
     307,
     303,
     426
+   ],
+   "layer": "over"
+  },
+  "beside-one-tell-2": {
+   "dustTakenOut": 0,
+   "loose": 1,
+   "sheet": "original/t1_oneknife.png",
+   "sheetSha256": "2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372",
+   "sheetBox": [
+    461,
+    135,
+    848,
+    589
+   ],
+   "factor": 0.816,
+   "box": [
+    394,
+    374,
+    316,
+    370
+   ],
+   "layer": "over"
+  },
+  "beside-one-tell-3": {
+   "dustTakenOut": 0,
+   "loose": 1,
+   "sheet": "original/t1_oneknife.png",
+   "sheetSha256": "2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372",
+   "sheetBox": [
+    909,
+    21,
+    1312,
+    588
+   ],
+   "factor": 0.816,
+   "box": [
+    398,
+    276,
+    329,
+    463
    ],
    "layer": "over"
   }

@@ -260,6 +260,11 @@ def baked(spec, index, write):
                               middle of the run's figure's paint; a key named in `over` is laid instead over the key
                               named there (or over the yardstick, which stands where the run's figure stands) where
                               their lower left share, the boar's trunk and legs, differs least.
+      a sheet's own words     `passedIn`: the take was an edit of another sheet than whole-five.png (open-five.py: the
+                              first opening key five times); `yardstickAlso`: its figure 1 is a key too, so that a loop
+                              of two keys comes from ONE take (the yardstick and a step from it); `planted`: a key laid
+                              over another whose hooves stand: across by the fit, down by its own lowest paint on the
+                              line; a figure named `unused` is cut as no key.
       down                    a key stands with its own lowest paint on the anchor's line; a key named in `inTheAir`
                               (a stretched flight: the charge, the burst in, the sprint) hangs as far over the line
                               as the run's own stretched key does (`inTheAirAs`), and NOT as its sheet draws it: the
@@ -269,11 +274,6 @@ def baked(spec, index, write):
                               sheet's standing keys' lowest paint and the line under its yardstick.
     `write(name, picture, corner, sheet, box, factor, extra)` writes a key and its row of the index."""
     cv, bk, search = spec['canvas'], spec['layers']['baked'], spec['layers']['search']
-    was = json.load(open(os.path.join(HERE, bk['passedIn'])))
-    ref_sheet = Image.open(os.path.join(HERE, was['file'])).convert('RGBA')
-    x, y, w, h = was['boxes'][0]
-    ref = ref_sheet.crop((x, y, x + w, y + h))
-    c0 = was['canvasBox']                                                 # the run's figure on the canvas
     lo, hi, st = bk['factorOfPassedIn']
     sizes = [round(lo + i * st, 4) for i in range(int(round((hi - lo) / st)) + 1)]
     cache_path = os.path.join(HERE, 'keys', 'fit-baked.json')
@@ -281,6 +281,13 @@ def baked(spec, index, write):
     region = bk['overRegion']
     report = {}
     for sh in bk['sheets']:
+        # what the take was an edit of: the run's figure five times (whole-five.py), or, where the sheet names its
+        # own (`passedIn`), another of this part's keys five times (open-five.py: the first opening key)
+        was = json.load(open(os.path.join(HERE, sh.get('passedIn', bk['passedIn']))))
+        ref_sheet = Image.open(os.path.join(HERE, was['file'])).convert('RGBA')
+        x, y, w, h = was['boxes'][0]
+        ref = ref_sheet.crop((x, y, x + w, y + h))
+        c0 = was['canvasBox']                                             # the passed-in figure on the canvas
         path = os.path.join(HERE, 'original', sh['sheet'])
         figs = figures(Image.open(path).convert('RGBA'), len(sh['figures']))
         if len(figs) != len(sh['figures']):
@@ -308,11 +315,11 @@ def baked(spec, index, write):
         pics = {n: scaled(im, f) for n, (_, im, _) in zip(sh['figures'], figs)}
         boxes = {n: box for n, (box, _, _) in zip(sh['figures'], figs)}
         air, over = sh.get('inTheAir', []), sh.get('over', {})
-        standing = [n for n in sh['figures'][1:] if n not in air and n not in over]
+        standing = [n for n in sh['figures'][1:] if n not in air and n not in over and n != 'unused']
         y_low = boxes['yardstick'][3] + was['footOverLowestPaint'] * was['scale'] / got['yardstickFactor']     # the line under the yardstick, sheet px
         ground = float(np.median([boxes[n][3] for n in standing])) if standing else y_low
         place = {'yardstick': (round(c0[0] + got['yardstickOff'][0] / was['scale']), round(c0[1] + got['yardstickOff'][1] / was['scale']))}   # where the run's figure stands
-        todo = [n for n in sh['figures'][1:]]
+        todo = [n for n in sh['figures'][1:] if n != 'unused']                 # a figure named `unused` is cut as no key
         mass = lambda im: float(np.where(np.asarray(im)[..., 3] > ALPHA_MIN)[1].mean())          # the middle column of a picture's paint
         run_mid = c0[0] + mass(ref) / was['scale']                        # the run's figure's, on the canvas
         while todo:
@@ -323,11 +330,19 @@ def baked(spec, index, write):
                     todo.append(n); continue
                 bx, by = place[over[n]]
                 place[n] = (bx + got['over'][n][1], by + got['over'][n][2])
+                if n in sh.get('planted', []):                            # its hooves are planted: across by the fit, down by its own lowest paint on the line
+                    place[n] = (place[n][0], round(cv['footY'] - im.height))
             else:
                 ox = round(run_mid - mass(im))
                 up = index[bk['inTheAirAs']]['overLine'] if n in air else 0
                 place[n] = (ox, round(cv['footY'] - up - im.height))
-        for n in sh['figures'][1:]:
+        also = sh.get('yardstickAlso')                                    # the yardstick is a key too (a loop of two keys from ONE take: the yardstick and a step from it)
+        if also:
+            pics[also], boxes[also] = pics['yardstick'], boxes['yardstick']
+            place[also] = (place['yardstick'][0], round(cv['footY'] - pics[also].height) if also in sh.get('planted', []) else place['yardstick'][1])
+        for n in sh['figures'][1:] + ([also] if also else []):
+            if n == 'unused':
+                continue
             ox, oy = place[n]
             low = oy + pics[n].height
             if low > cv['footY']:
@@ -337,7 +352,8 @@ def baked(spec, index, write):
                    **({'laidOver': over[n]} if n in over else {}), **({'inTheAir': True} if n in air else {})})
         report[sh['sheet']] = {'factor': f, 'yardstickFactor': got['yardstickFactor'], 'yardstickCost': got['yardstickCost'],
                                'groundOfItsStandingKeys': round(ground, 1), 'groundUnderItsYardstick': round(y_low, 1),
-                               'standingKeysLowestPaint': {n: boxes[n][3] for n in standing}}
+                               'standingKeysLowestPaint': {n: boxes[n][3] for n in standing},
+                               'passedIn': was['file']}
     return report
 
 

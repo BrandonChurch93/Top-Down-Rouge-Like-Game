@@ -413,40 +413,40 @@
    "sha256": "427c2378b3b29acbb2cdb7e1bef29ad5c031b6fb9591053807d8a99fad7e91f4"
   },
   "assets-src/body-la1-fox-plunder-rider/keys/open-1.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_open.png",
-   "sha256": "14b46ec34e8fbaae78462db107d1700124ba6852fce6dd98978bb07b4a49bc30"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_breath.png",
+   "sha256": "781c4100498357ef7b9915dc984c6e0fe06feb91f6dec1a040ad94b83dd1bb59"
   },
   "assets-src/body-la1-fox-plunder-rider/edge/open-1.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_open.png",
-   "sha256": "14b46ec34e8fbaae78462db107d1700124ba6852fce6dd98978bb07b4a49bc30"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_breath.png",
+   "sha256": "781c4100498357ef7b9915dc984c6e0fe06feb91f6dec1a040ad94b83dd1bb59"
   },
   "assets-src/body-la1-fox-plunder-rider/flash/open-1.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_open.png",
-   "sha256": "14b46ec34e8fbaae78462db107d1700124ba6852fce6dd98978bb07b4a49bc30"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_breath.png",
+   "sha256": "781c4100498357ef7b9915dc984c6e0fe06feb91f6dec1a040ad94b83dd1bb59"
   },
   "assets-src/body-la1-fox-plunder-rider/keys/open-2.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_open.png",
-   "sha256": "14b46ec34e8fbaae78462db107d1700124ba6852fce6dd98978bb07b4a49bc30"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_breath.png",
+   "sha256": "781c4100498357ef7b9915dc984c6e0fe06feb91f6dec1a040ad94b83dd1bb59"
   },
   "assets-src/body-la1-fox-plunder-rider/edge/open-2.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_open.png",
-   "sha256": "14b46ec34e8fbaae78462db107d1700124ba6852fce6dd98978bb07b4a49bc30"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_breath.png",
+   "sha256": "781c4100498357ef7b9915dc984c6e0fe06feb91f6dec1a040ad94b83dd1bb59"
   },
   "assets-src/body-la1-fox-plunder-rider/flash/open-2.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_open.png",
-   "sha256": "14b46ec34e8fbaae78462db107d1700124ba6852fce6dd98978bb07b4a49bc30"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_breath.png",
+   "sha256": "781c4100498357ef7b9915dc984c6e0fe06feb91f6dec1a040ad94b83dd1bb59"
   },
   "assets-src/body-la1-fox-plunder-rider/keys/rider-caltrop-recovery-1.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_caltrop.png",
-   "sha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png",
+   "sha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286"
   },
   "assets-src/body-la1-fox-plunder-rider/edge/rider-caltrop-recovery-1.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_caltrop.png",
-   "sha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png",
+   "sha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286"
   },
   "assets-src/body-la1-fox-plunder-rider/flash/rider-caltrop-recovery-1.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_caltrop.png",
-   "sha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png",
+   "sha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286"
   },
   "assets-src/body-la1-fox-plunder-rider/keys/rider-caltrop-recovery-2.png": {
    "original": "assets-src/body-la1-fox-plunder-rider/original/t1_recover.png",
@@ -473,52 +473,52 @@
    "sha256": "441bada2604efc6a6e3af0816e51e80dbe0da96dc820ee1bee7b0171ffe56d10"
   },
   "assets-src/body-la1-fox-plunder-rider/keys/rider-caltrop-strike-1.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_caltrop.png",
-   "sha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png",
+   "sha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286"
   },
   "assets-src/body-la1-fox-plunder-rider/edge/rider-caltrop-strike-1.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_caltrop.png",
-   "sha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png",
+   "sha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286"
   },
   "assets-src/body-la1-fox-plunder-rider/flash/rider-caltrop-strike-1.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_caltrop.png",
-   "sha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png",
+   "sha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286"
   },
   "assets-src/body-la1-fox-plunder-rider/keys/rider-caltrop-tell-1.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_caltrop.png",
-   "sha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png",
+   "sha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286"
   },
   "assets-src/body-la1-fox-plunder-rider/edge/rider-caltrop-tell-1.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_caltrop.png",
-   "sha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png",
+   "sha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286"
   },
   "assets-src/body-la1-fox-plunder-rider/flash/rider-caltrop-tell-1.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_caltrop.png",
-   "sha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png",
+   "sha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286"
   },
   "assets-src/body-la1-fox-plunder-rider/keys/rider-caltrop-tell-2.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_caltrop.png",
-   "sha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png",
+   "sha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286"
   },
   "assets-src/body-la1-fox-plunder-rider/edge/rider-caltrop-tell-2.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_caltrop.png",
-   "sha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png",
+   "sha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286"
   },
   "assets-src/body-la1-fox-plunder-rider/flash/rider-caltrop-tell-2.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_caltrop.png",
-   "sha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png",
+   "sha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286"
   },
   "assets-src/body-la1-fox-plunder-rider/keys/rider-caltrop-tell-3.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_caltrop.png",
-   "sha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png",
+   "sha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286"
   },
   "assets-src/body-la1-fox-plunder-rider/edge/rider-caltrop-tell-3.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_caltrop.png",
-   "sha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png",
+   "sha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286"
   },
   "assets-src/body-la1-fox-plunder-rider/flash/rider-caltrop-tell-3.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_caltrop.png",
-   "sha256": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png",
+   "sha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286"
   },
   "assets-src/body-la1-fox-plunder-rider/keys/rider-knife-recovery-1.png": {
    "original": "assets-src/body-la1-fox-plunder-rider/original/t1_knife.png",
@@ -581,28 +581,28 @@
    "sha256": "f2072622155fe37ffaffe5509766ba66c9e6be1af08f77ac28276a3f55a1d017"
   },
   "assets-src/body-la1-fox-plunder-rider/keys/rider-knife-tell-2.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_oneknife.png",
-   "sha256": "2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_threeknives.png",
+   "sha256": "193c23ecdf1c1a9f3fa641b00caacb90efb4f0c91d03219db060657e81f3096d"
   },
   "assets-src/body-la1-fox-plunder-rider/edge/rider-knife-tell-2.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_oneknife.png",
-   "sha256": "2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_threeknives.png",
+   "sha256": "193c23ecdf1c1a9f3fa641b00caacb90efb4f0c91d03219db060657e81f3096d"
   },
   "assets-src/body-la1-fox-plunder-rider/flash/rider-knife-tell-2.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_oneknife.png",
-   "sha256": "2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_threeknives.png",
+   "sha256": "193c23ecdf1c1a9f3fa641b00caacb90efb4f0c91d03219db060657e81f3096d"
   },
   "assets-src/body-la1-fox-plunder-rider/keys/rider-knife-tell-3.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_oneknife.png",
-   "sha256": "2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_threeknives.png",
+   "sha256": "193c23ecdf1c1a9f3fa641b00caacb90efb4f0c91d03219db060657e81f3096d"
   },
   "assets-src/body-la1-fox-plunder-rider/edge/rider-knife-tell-3.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_oneknife.png",
-   "sha256": "2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_threeknives.png",
+   "sha256": "193c23ecdf1c1a9f3fa641b00caacb90efb4f0c91d03219db060657e81f3096d"
   },
   "assets-src/body-la1-fox-plunder-rider/flash/rider-knife-tell-3.png": {
-   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_oneknife.png",
-   "sha256": "2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372"
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_threeknives.png",
+   "sha256": "193c23ecdf1c1a9f3fa641b00caacb90efb4f0c91d03219db060657e81f3096d"
   },
   "assets-src/body-la1-fox-plunder-rider/keys/rider-rest-1.png": {
    "original": "assets-src/body-la1-fox-plunder-rider/original/t1_rider.png",

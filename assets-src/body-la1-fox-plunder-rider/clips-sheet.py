@@ -27,7 +27,8 @@ WHAT IT PROVES BEFORE IT WRITES (it stops with NOT PROVEN otherwise):
                things its own act throws), and none of them reaches as low as the floor's line.
   the steel    (a sheet that names `steel`): on the DRAWN cell of the wide window at 100 percent, the bright steel
                over the named key is read back from the picture (pale, nearly grey pixels that the floor did not
-               hold): how many pieces it stands in, how long each is, and the narrowest gap between two of them.
+               hold): how many pieces it stands in, how long and how thick each is, the narrowest gap between two of
+               them, and how far their tips (their outer halves) stand clear of each other.
 """
 import glob, importlib.util, json, os, sys
 import numpy as np
@@ -198,7 +199,27 @@ def main():
                     for b_ in range(a_):
                         dist = float(ndimage.distance_transform_edt(~pcs[a_]['mask'])[pcs[b_]['mask']].min())
                         gap = dist if gap is None else min(gap, dist)
-                steel_rec[want['key']] = {'pieces': len(pcs), 'longPx': [q['longPx'] for q in pcs], 'px': [q['px'] for q in pcs], 'thickPx': [q['thickPx'] for q in pcs],
+                # THE TIPS (the lead, Dec 5, 2026, 5:45 AM MT: `the tips clear of each other by at least 3 px`): a piece's
+                # outer half is the half of it, along its own long axis, that lies farther from the other pieces (the
+                # blades part from one fist); the least distance between two pieces' outer halves is how far the tips
+                # stand clear of each other
+                tips = None
+                if len(pcs) > 1:
+                    outer = []
+                    for i_, q in enumerate(pcs):
+                        yy, xx = np.where(q['mask'])
+                        pts = np.stack([xx, yy], 1).astype(float)
+                        c = pts.mean(0)
+                        t = (pts - c) @ np.linalg.svd(pts - c, full_matrices=False)[2][0]
+                        oc = np.concatenate([np.stack(np.where(o['mask'])[::-1], 1) for j_, o in enumerate(pcs) if j_ != i_]).mean(0)
+                        far = max((pts[t.argmin()], pts[t.argmax()]), key=lambda e: float(np.hypot(*(e - oc))))
+                        half = (t > 0) if ((far - c) @ np.linalg.svd(pts - c, full_matrices=False)[2][0]) > 0 else (t < 0)
+                        outer.append(pts[half])
+                    for a_ in range(len(outer)):
+                        for b_ in range(a_):
+                            d_ = float(np.sqrt(((outer[a_][:, None, :] - outer[b_][None, :, :]) ** 2).sum(-1)).min())
+                            tips = d_ if tips is None else min(tips, d_)
+                steel_rec[want['key']] = {'pieces': len(pcs), 'tipsClearPx': None if tips is None else round(tips, 1), 'longPx': [q['longPx'] for q in pcs], 'px': [q['px'] for q in pcs], 'thickPx': [q['thickPx'] for q in pcs],
                                           'narrowestGapPx': None if gap is None else round(gap, 1),
                                           'steelPxInRegion': int(m.sum())}
 
@@ -218,7 +239,8 @@ def main():
         lines.append("THE STEEL, MEASURED on the DRAWN cell of the wide window at 100 percent (pale, nearly grey pixels that the floor did not hold, in the part of the cell over the fox's ear tips, where only the raised blades stand): "
                      + '; '.join(f"{said(k)} ({cl['steelSay'][k]}): {sum(v['px'])} px of bright steel in {v['pieces']} piece{'s' if v['pieces'] != 1 else ''}"
                                  + (f", {', '.join(f'{x:g}' for x in v['longPx'])} px long and {', '.join(f'{x:g}' for x in v['thickPx'])} px thick" if v['pieces'] else '')
-                                 + (f", the narrowest gap between two {v['narrowestGapPx']:g} px" if v['narrowestGapPx'] is not None else '') for k, v in steel_rec.items())
+                                 + (f", the narrowest gap between two {v['narrowestGapPx']:g} px" if v['narrowestGapPx'] is not None else '')
+                                 + (f", the tips (the blades' outer halves) clear of each other by {v['tipsClearPx']:g} px" if v.get('tipsClearPx') is not None else '') for k, v in steel_rec.items())
                      + ". The dark edge takes its own width from each side of a blade: derive.py lays it "
                      + f"{json.load(open(os.path.join(ROOT, 'src/world/bodies/plan-lines.json')))['values']['edge_dark_inside_L']['value'] * per_wide:.1f} px inside the paint in this window.")
     lines += [cl['how'], "THE SIZE, MEASURED: each drawn body read back from its 100 percent cell is as wide and as tall as the part's key says within 2 px. No two keys are one picture; no two cells of a strip are equal."]

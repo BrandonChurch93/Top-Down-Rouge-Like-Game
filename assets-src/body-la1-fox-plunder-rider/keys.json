@@ -59,7 +59,7 @@
    ],
    "more": [
     {
-     "sheet": "t1_caltrop.png",
+     "sheet": "t1_sack.png",
      "figures": [
       "rider-caltrop-tell-1",
       "rider-caltrop-tell-2",
@@ -90,6 +90,16 @@
     },
     {
      "sheet": "t1_oneknife.png",
+     "figures": [
+      "unused",
+      "beside-one-tell-2",
+      "beside-one-tell-3",
+      "unused",
+      "unused"
+     ]
+    },
+    {
+     "sheet": "t1_threeknives.png",
      "figures": [
       "unused",
       "rider-knife-tell-2",
@@ -212,16 +222,34 @@
      "sheet": "t1_open.png",
      "figures": [
       "yardstick",
-      "open-1",
-      "open-2",
+      "unused",
+      "unused",
       "flinch-1",
       "flinch-2"
      ],
      "over": {
-      "open-2": "open-1",
       "flinch-1": "yardstick",
       "flinch-2": "yardstick"
      }
+    },
+    {
+     "sheet": "t1_breath.png",
+     "passedIn": "passed-in/open-five.json",
+     "figures": [
+      "yardstick",
+      "unused",
+      "unused",
+      "unused",
+      "open-2"
+     ],
+     "over": {
+      "open-2": "yardstick"
+     },
+     "yardstickAlso": "open-1",
+     "planted": [
+      "open-1",
+      "open-2"
+     ]
     },
     {
      "sheet": "t1_enter.png",
