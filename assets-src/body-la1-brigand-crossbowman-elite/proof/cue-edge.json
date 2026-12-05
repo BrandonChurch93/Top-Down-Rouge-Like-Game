@@ -6,67 +6,78 @@
  "keys": {
   "arrival-1": {
    "box": [
-    563,
-    352,
-    609,
-    380
+    569,
+    337,
+    604,
+    364
    ],
-   "crimsonPx": 238,
+   "crimsonPx": 202,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 58,
+    "withoutTheEntry": 33,
     "laid": 0
    },
-   "edgePxChanged": 58,
+   "edgePxChanged": 33,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "2971c24f93eea56e31668c13fb4d6561a8888cfa0f0fea71ebe05ec20a17ae5d"
+   "edgeSha256": "31c6ef225fc6cc08e5ead3018cdd81dede305be422c3e77b0758c82daab4fc00"
   },
   "arrival-2": {
    "box": [
-    576,
-    306,
-    621,
-    334
+    586,
+    304,
+    620,
+    333
    ],
-   "crimsonPx": 264,
+   "crimsonPx": 184,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 62,
+    "withoutTheEntry": 41,
     "laid": 0
    },
-   "edgePxChanged": 62,
+   "edgePxChanged": 41,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "750cf39617fd92d0d05a0a81c4c5197575d17b320c0b9a049089338b4da325cc"
+   "edgeSha256": "92be3e60f60402ef0e5dc97e3d86431b560df7ab846bca64993f43e0d3702514"
   },
   "arrival-3": {
    "box": [
-    592,
-    283,
-    632,
-    311
+    570,
+    305,
+    604,
+    333
    ],
-   "crimsonPx": 222,
+   "crimsonPx": 189,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 51,
+    "withoutTheEntry": 42,
     "laid": 0
    },
-   "edgePxChanged": 51,
+   "edgePxChanged": 42,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "199afdac4dfee1e3b576db56bb99de924593fc38d82862690a0dd53e90a4ed02"
+   "edgeSha256": "adde7ae3f8cca939dbcbc8f87c27245fd3aa9708f1d391c44495833689d3efe6"
+  },
+  "arrival-4": {
+   "box": [
+    581,
+    278,
+    616,
+    306
+   ],
+   "crimsonPx": 205,
+   "innerStripOnCrimsonPx": {
+    "withoutTheEntry": 50,
+    "laid": 0
+   },
+   "edgePxChanged": 50,
+   "changedOutsideTheBoxPx": 0,
+   "edgeSha256": "49d8d165b95b1b25b0026136bec906e85eaa84303fe244d2ec88712543267380"
   },
   "death-1": {
-   "box": [
-    590,
-    290,
-    626,
-    319
-   ],
-   "crimsonPx": 214,
+   "box": null,
+   "crimsonPx": 0,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 37,
+    "withoutTheEntry": 0,
     "laid": 0
    },
-   "edgePxChanged": 37,
+   "edgePxChanged": 0,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "8a9865f46357ffd542da02c4c11543207e9403379fa1e7fb9a72d16484f4b515"
+   "edgeSha256": "1a0eccfad933bb05addba2ff9bc2142657198b347043506de92a270ffb3b5dc8"
   },
   "death-2": {
    "box": null,
@@ -77,7 +88,7 @@
    },
    "edgePxChanged": 0,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "1bc7de749a39ace8e5e77d33c876e252ff0eaa14d51afa0fbeec223bf4bf65d5"
+   "edgeSha256": "13164239f0b2b2acffad428a82795a42154242b3b7b5d055ed30dcfb6e1a44c5"
   },
   "death-3": {
    "box": null,
@@ -88,71 +99,114 @@
    },
    "edgePxChanged": 0,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "02f651ad8dd9348c0044d69b640ccf6ee892f401e78e2fe185bdfb6cc60ed652"
+   "edgeSha256": "95b5f5a171b8ebfb45ac5b4d0ab08a7b7cfb939c4913d91e86ed08f08f4f6969"
+  },
+  "death-4": {
+   "box": null,
+   "crimsonPx": 0,
+   "innerStripOnCrimsonPx": {
+    "withoutTheEntry": 0,
+    "laid": 0
+   },
+   "edgePxChanged": 0,
+   "changedOutsideTheBoxPx": 0,
+   "edgeSha256": "52d8769bf2c0409cf2eebca512ed81591fd8d95bc7b04880e9108bbbc0cd448b"
   },
   "hit-1": {
    "box": [
-    539,
-    170,
-    577,
-    201
+    538,
+    194,
+    575,
+    224
    ],
-   "crimsonPx": 257,
+   "crimsonPx": 243,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 19,
+    "withoutTheEntry": 36,
     "laid": 0
    },
-   "edgePxChanged": 19,
+   "edgePxChanged": 36,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "c13dd0c61b8a530660da550ecc7851da6074da0e152f6491bbc107a3d009da6e"
+   "edgeSha256": "f97dcf3ede58fd603e89ecbd0cab7cbde6895784629066b89308407e2b3476e4"
   },
   "hit-2": {
    "box": [
-    593,
-    281,
-    628,
-    309
+    413,
+    113,
+    442,
+    144
    ],
-   "crimsonPx": 199,
+   "crimsonPx": 166,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 44,
+    "withoutTheEntry": 41,
     "laid": 0
    },
-   "edgePxChanged": 44,
+   "edgePxChanged": 41,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "0f13b6d6202f108bc65b0f772cbc90aa8255ce7347d53cc1717fdb0c3c095375"
+   "edgeSha256": "4387a239f8e45329f991a042cf9f706bd3c4ec88af1b1563202fee89149a8adf"
+  },
+  "hit-3": {
+   "box": [
+    567,
+    285,
+    601,
+    313
+   ],
+   "crimsonPx": 201,
+   "innerStripOnCrimsonPx": {
+    "withoutTheEntry": 39,
+    "laid": 0
+   },
+   "edgePxChanged": 39,
+   "changedOutsideTheBoxPx": 0,
+   "edgeSha256": "35945e647719a25e1c5a88306af7a8ea3d404d78c04ef1f0294441fc44c6c2f4"
   },
   "idle-1": {
    "box": [
-    593,
-    280,
-    630,
-    310
+    567,
+    277,
+    599,
+    304
    ],
-   "crimsonPx": 230,
+   "crimsonPx": 174,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 46,
+    "withoutTheEntry": 43,
     "laid": 0
    },
-   "edgePxChanged": 46,
+   "edgePxChanged": 43,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "2b1069561a168f5997e75ff4a65f3e7ae32c147b842c8471faf98cfa43f8e419"
+   "edgeSha256": "39fd9671a33c17e1f9a1fd56219084197d035e268037db88dea629b6adf7339b"
   },
   "idle-2": {
    "box": [
-    587,
-    256,
-    623,
+    551,
+    258,
+    585,
     285
    ],
-   "crimsonPx": 211,
+   "crimsonPx": 164,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 31,
+    "withoutTheEntry": 45,
     "laid": 0
    },
-   "edgePxChanged": 31,
+   "edgePxChanged": 45,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "d0519b379efd93f46d5ed3642d5001e5f243351e010f130777d8280af636aa67"
+   "edgeSha256": "478764e15da1774c5b8db3c16b11fb64bb18167d7d3aafeeba1a3fc2eae6be95"
+  },
+  "idle-3": {
+   "box": [
+    563,
+    273,
+    599,
+    302
+   ],
+   "crimsonPx": 207,
+   "innerStripOnCrimsonPx": {
+    "withoutTheEntry": 43,
+    "laid": 0
+   },
+   "edgePxChanged": 43,
+   "changedOutsideTheBoxPx": 0,
+   "edgeSha256": "75a1ec287d1e43afb7cae3a979edd2908ff2329809ac62f996808f7e00d771b9"
   },
   "move-1": {
    "box": [
@@ -297,7 +351,7 @@
    },
    "edgePxChanged": 0,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "d9d6048bc7d801f9e4c97d1124fcde200ad89639fce9ca36adbd30db3fc94432"
+   "edgeSha256": "b13b0a7511ca33e8080c33b5ad07bd19807d8a9a30e42d0f7570df9a98a7f554"
   },
   "strike-2": {
    "box": null,
@@ -308,7 +362,7 @@
    },
    "edgePxChanged": 0,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "f8627d3273001ea1c2b3759a42acb47239b240d429192e0677da18919835cee3"
+   "edgeSha256": "25cf6157c84767e5897b7a1b9ae034fa8304936c8899097383f5ce159caef9ba"
   },
   "strike-3": {
    "box": null,
@@ -319,55 +373,82 @@
    },
    "edgePxChanged": 0,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "6b38571eba62d3cded0c36232b79126ce30ca1c7e2f0a273f3640a4adde2e8a2"
+   "edgeSha256": "0e0d98cd540c64205609c3fd155edb51217de684b088dff2203b6de4206727b5"
+  },
+  "strike-4": {
+   "box": null,
+   "crimsonPx": 0,
+   "innerStripOnCrimsonPx": {
+    "withoutTheEntry": 0,
+    "laid": 0
+   },
+   "edgePxChanged": 0,
+   "changedOutsideTheBoxPx": 0,
+   "edgeSha256": "1b9d3f0d90f794f36587a62a30374b07ac4937ae8a46526096b4f5110493fdb2"
   },
   "windup-1": {
    "box": [
-    576,
-    337,
-    611,
-    367
+    579,
+    336,
+    615,
+    364
    ],
-   "crimsonPx": 221,
-   "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 58,
-    "laid": 0
-   },
-   "edgePxChanged": 58,
-   "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "4e8caf52eafd78e06c479ec1ee8c7cf67a8f5d2be520f762e935c9a2cd913fc5"
-  },
-  "windup-2": {
-   "box": [
-    574,
-    377,
-    611,
-    407
-   ],
-   "crimsonPx": 228,
+   "crimsonPx": 199,
    "innerStripOnCrimsonPx": {
     "withoutTheEntry": 50,
     "laid": 0
    },
    "edgePxChanged": 50,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "273198471dfd4551f68fbc1dec857fbed842fc7e0f0d42a10b8a21aa28618ead"
+   "edgeSha256": "6d8ec715f866656bb528cb58e49bceb0bd6bd09d4ec02dd402be7811b06d5a27"
+  },
+  "windup-2": {
+   "box": [
+    572,
+    370,
+    607,
+    398
+   ],
+   "crimsonPx": 188,
+   "innerStripOnCrimsonPx": {
+    "withoutTheEntry": 46,
+    "laid": 0
+   },
+   "edgePxChanged": 46,
+   "changedOutsideTheBoxPx": 0,
+   "edgeSha256": "24cc1b9cca85d366ad11cfd064da599d3a9b53b760db1965b72e8d6c42b1e293"
   },
   "windup-3": {
    "box": [
-    558,
-    383,
-    593,
+    570,
+    387,
+    606,
     413
    ],
-   "crimsonPx": 214,
+   "crimsonPx": 176,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 48,
+    "withoutTheEntry": 37,
     "laid": 0
    },
-   "edgePxChanged": 48,
+   "edgePxChanged": 37,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "2315b6f3fc2117c24c4ea2d5008fe7f07dbd43ac238b62156fb9450f112669e7"
+   "edgeSha256": "09a5fa841d83690faf2e2c05a559714860ad2e5b20780104224f20d790655434"
+  },
+  "windup-4": {
+   "box": [
+    580,
+    378,
+    614,
+    405
+   ],
+   "crimsonPx": 182,
+   "innerStripOnCrimsonPx": {
+    "withoutTheEntry": 44,
+    "laid": 0
+   },
+   "edgePxChanged": 44,
+   "changedOutsideTheBoxPx": 0,
+   "edgeSha256": "c9c027209fa85b4fe7ad3673295a9768664f43e4453ac3075c84b06fd752f8dd"
   }
  }
 }

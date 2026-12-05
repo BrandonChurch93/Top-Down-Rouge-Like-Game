@@ -1,5 +1,5 @@
 {
- "note": "The sheets of the tool painted for this elite alone (original/, bytes untouched), and which key stands where on each, left to right, as in the regular's keys.json. make.py leaves out the regular's keys of a clip named here. The plan: game-plan/ENEMIES-behaviours.md l.622 to l.629, the column Elite (Move 6 keys, Idle 3, Arrival 4, Wind-up 4, Strike 4, Recovery 3, Hit 3, Death 4). SO FAR (Dec 5, 2026, 5:36 AM MT): the walk of 6 keys, for the first sheet (the lead's word of Dec 5, 2026, 3:46 AM MT); every other clip is still the regular's, at the Regular column's counts. afterCut: the regular's keys are mended after the cut by its own quarrel.py (assets-src/body-la1-brigand-crossbowman/quarrel.py: the quarrel's crimson as approved, the lead's ruling of Dec 4, 2026, 9:32 AM MT), so make.py runs it on this folder too; copies: the approved figure's cut that script reads from beside it. quarrel: where the quarrel lies on this elite's own keys (on, off, putBack, as in the regular's keys.json).",
+ "note": "The sheets of the tool painted for this elite alone (original/, bytes untouched), and which key stands where on each, left to right, as in the regular's keys.json. make.py leaves out the regular's keys of a clip named here. The plan: game-plan/ENEMIES-behaviours.md l.622 to l.629, the column Elite (Move 6 keys, Idle 3, Arrival 4, Wind-up 4, Strike 4, Recovery 3, Hit 3, Death 4). Every clip but the recovery is this elite's own (Dec 5, 2026, 6:04 AM MT); the recovery's three keys are the regular's. afterCut: the regular's keys are mended after the cut by its own quarrel.py (assets-src/body-la1-brigand-crossbowman/quarrel.py: the quarrel's crimson as approved, the lead's ruling of Dec 4, 2026, 9:32 AM MT), so make.py runs it on this folder too; copies: the approved figure's cut that script reads from beside it. quarrel: where the quarrel lies on this elite's own keys (on, off, putBack, as in the regular's keys.json).",
  "sheets": {
   "e1_move.png": [
    "cal",
@@ -9,6 +9,43 @@
    "move-4",
    "move-5",
    "move-6"
+  ],
+  "e2_idlehit.png": [
+   "cal",
+   "idle-1",
+   "idle-2",
+   "idle-3",
+   "hit-1",
+   "hit-2",
+   "hit-3"
+  ],
+  "e2_arrival.png": [
+   "cal",
+   "arrival-1",
+   "arrival-2",
+   "arrival-3",
+   "arrival-4"
+  ],
+  "e2_windup.png": [
+   "cal",
+   "windup-1",
+   "windup-2",
+   "windup-3",
+   "windup-4"
+  ],
+  "e2_strike.png": [
+   "cal",
+   "strike-1",
+   "strike-2",
+   "strike-3",
+   "strike-4"
+  ],
+  "e2_death.png": [
+   "cal",
+   "death-1",
+   "death-2",
+   "death-3",
+   "death-4"
   ]
  },
  "keep": [
@@ -27,9 +64,34 @@
    "move-3",
    "move-4",
    "move-5",
-   "move-6"
+   "move-6",
+   "idle-1",
+   "idle-2",
+   "idle-3",
+   "hit-1",
+   "hit-2",
+   "hit-3",
+   "arrival-1",
+   "arrival-2",
+   "arrival-3",
+   "arrival-4",
+   "windup-1",
+   "windup-2",
+   "windup-3",
+   "windup-4"
   ],
-  "off": [],
-  "putBack": []
+  "off": [
+   "strike-1",
+   "strike-2",
+   "strike-3",
+   "strike-4",
+   "death-1",
+   "death-2",
+   "death-3",
+   "death-4"
+  ],
+  "putBack": [
+   "arrival-4"
+  ]
  }
 }

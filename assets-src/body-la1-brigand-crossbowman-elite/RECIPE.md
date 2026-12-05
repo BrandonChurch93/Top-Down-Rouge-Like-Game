@@ -51,3 +51,12 @@ FAULTS a fresh eye would name, mine, by the sheet at 100 and 300 percent:
 4. THE HEAD RISES 6 px at the wide window between the contact and the second down key (109 to 115 px): a stronger bob than the regular's 2 px.
 5. THE QUARREL'S HEAD (SEEN, not measured on the stills): at the regular's size at 100 percent it reads as a red point, not as a head; on the elite it reads as a head.
 6. NOT YET HIS OWN: idle, hit, arrival, wind-up, strike and death are still the regular's keys at the Regular column's counts.
+
+A FRESH EYE (the knight's painter, the regular's own painter, by mail at about 6:02 AM MT Dec 5; a look, no gate; written here 6:03 AM MT). STATED by him, not measured by me: the hood, the mask, the quiver and the quarrel's head are his regular's hand. What parts from it:
+
+7. THE LATH: on the elite a big recurve seen flat, two bowed limbs above and below the stock; in `move-4` the lower limb reads as a second bow under the first, where the regular's lath is a short flat bar across the stock's end (kind: one thing reads as another).
+8. THE STRIDE: the legs are spread about as wide as he is tall in every key, a lunge held, so at 100 percent he reads as the regular's shooting stance sliding and not as a walk; beside EN11-2 he is crouched where the approved figure stands upright.
+9. THE SIZE: 109 to 115 px over the six keys, 5 percent, will show as a swell in the loop (the same as my fault 4).
+
+Cure of 7 to 9, and its cost: one more take of the walk (asked upright as EN11-2, a shorter stride, the lath as the regular's keys draw it), or for 9 alone the keys brought to one hood height by code (no take). MY PICK: no second walk take before his other five clips are kept; then one, if three takes or more remain of the ten. Named to the lead with the next sheet.
+
