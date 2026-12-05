@@ -146,14 +146,15 @@ def main():
     # THE SHEET: a row a window: bare, without the edge, with it, each at 100 percent and enlarged
     CW, CH = 150, 110
     f, small = font(20), font(16)
-    head = 150
+    head = 170
     cellW = CW * ZOOM + CW + PAD
     sheet = Image.new('RGB', (PAD + 3 * (cellW + PAD), head + len(rows) * (CH * ZOOM + 96 + PAD) + 20), BG)
     d = ImageDraw.Draw(sheet)
-    d.text((PAD, PAD), f'O961, the Unbroken Charge\'s READY crescent with the dark edge the game\'s bodies have, {where}. Seed 20261202, main {main_sha}. A sheet, nothing of it in the game.', font=f, fill=INK)
-    d.text((PAD, PAD + 30), f'The edge: the crescent\'s own piece laid {CHARGE["edgeCopies"]:g} times under it in the bodies\' edge colour (edge_dark_rgb), pushed out {CHARGE["edgeOut"]:g} of the bodies\' whole dark edge (edge_dark_L), at {CHARGE["edgeAlpha"]:g} of the crescent\'s paint. No new frame.', font=small, fill=INK)
-    d.text((PAD, PAD + 54), f'MEASURED on these stills by the script, the plan\'s gauge for a body\'s edge (BALANCE-feel.md l.216): the 10th percentile, over the crescent\'s contour, of the contrast of the best ink within {NEAR} px against the nearest bare floor; the plan\'s pass number {GAUGE:g}:1.', font=small, fill=INK)
-    d.text((PAD, PAD + 78), LINE, font=small, fill=DIM)
+    d.text((PAD, PAD), f'O961, the Unbroken Charge\'s READY crescent with the dark edge the game\'s bodies have. Seed 20261202, main {main_sha}. A sheet, nothing of it in the game.', font=f, fill=INK)
+    d.text((PAD, PAD + 30), f'The floor: {where}.', font=small, fill=INK)
+    d.text((PAD, PAD + 52), f'The edge: the crescent\'s own piece laid {CHARGE["edgeCopies"]:g} times under it in the bodies\' edge colour (edge_dark_rgb), pushed out {CHARGE["edgeOut"]:g} of the bodies\' whole dark edge (edge_dark_L), at {CHARGE["edgeAlpha"]:g} of the crescent\'s paint; the crescent over it painted {CHARGE["edgeFill"]:g} of the way from its rest to full. No new frame.', font=small, fill=INK)
+    d.text((PAD, PAD + 74), f'MEASURED on these stills by the script, the plan\'s gauge for a body\'s edge (BALANCE-feel.md l.216): the 10th percentile, over the crescent\'s contour, of the contrast of the best ink within {NEAR} px against the nearest bare floor; the plan\'s pass number {GAUGE:g}:1.', font=small, fill=INK)
+    d.text((PAD, PAD + 96), LINE, font=small, fill=DIM)
     for i, label in enumerate(('the bare floor', 'the crescent as the sheet of Dec 5 showed it', 'the crescent with the dark edge')):
         d.text((PAD + i * (cellW + PAD), head - 30), label, font=small, fill=INK)
     for j, (window, m, bare, plain, edged) in enumerate(rows):

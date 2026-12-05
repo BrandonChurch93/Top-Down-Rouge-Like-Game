@@ -89,7 +89,7 @@ export const CHARGE = {
    * round a turn, at `edgeAlpha` of the crescent's own paint: paint, never light, and not dimmed alone (it
    * follows the crescent's paint, so no edge stands where no crescent does).
    */
-  edgeCopies: 16,
+  edgeCopies: 12,
   edgeOut: 1,
   edgeAlpha: 1,
   /**
