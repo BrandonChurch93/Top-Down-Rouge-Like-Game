@@ -932,14 +932,16 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     body.targetable = true;
     // A drum that still rolls when the next block is locked halts where it is, lying as it was dropped.
     haltRoll(state, ctx, fight, body);
-    // The land's long block (the kit's `drop.logL`): the ground it will cover is told with the ring, in the
-    // ring's own bag as `footprint`, for the scene ("Landing ring FX6-6 and footprint preview; solid footprint
-    // after blast", LA2-blackwood-weald.md l.108). It hurts nobody: what hurts is the ring.
+    // The ground the block will cover is told with the ring, in the ring's own bag as `footprint`, for the
+    // scene: the land's long block (the kit's `drop.logL`; "Landing ring FX6-6 and footprint preview; solid
+    // footprint after blast", LA2-blackwood-weald.md l.108) and the round block too (the scene builder's ask of
+    // Dec 5, 2026, 11:39 AM MT: one word for both), the very shape of the block that then lies (`blockShape`).
+    // It hurts nobody: what hurts is the ring.
     own.lay = layOf(d.logL, d.blockR, aim);
-    const footprint = own.lay ? blockShape({ id: own.fallen, x: rider.x, y: rider.y, r: d.blockR, until: landsAt, ...own.lay }) : null;
+    const footprint = blockShape({ id: own.fallen, x: rider.x, y: rider.y, r: d.blockR, until: landsAt, ...(own.lay ?? {}) });
     const hazard = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: d.name, class: d.class, phase: 'tell', shape: mark,
-      liveAt, endAt: landsAt, once: false, raw: frame.raw(state, ctx, d.class), own: footprint ? { footprint } : {},
+      liveAt, endAt: landsAt, once: false, raw: frame.raw(state, ctx, d.class), own: { footprint },
     });
     own.hazard = hazard.id;
     if (d.roll && lane && way) {
