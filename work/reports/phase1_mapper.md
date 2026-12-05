@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 129, IN WORK, NOT A HAND-IN (8:10 AM MT, Dec 5, 2026): waiting on T47's landing; the landing's rows are written ahead and tried on a made-up landing
+
+- Main at this push: 5c6048991dc6201c6fff1fdd63265e876e0c529c (MEASURED by `git ls-remote origin main`); T47 has not landed. `trial/t47` is dea696f3d56bf051638c0e1415a22a098a4fcaee on the remote (MEASURED by the same call; not fetched).
+- LAID SINCE THE 7:48 AM BLOCK: the lead's mail of 7:50 AM MT (O447: no cure, the limit reads half a step) and the knight's painter's of 8:09 AM MT (the Fox's loose coins, on O1497, a PICK of mine that it is no row of its own).
+- WRITTEN AHEAD FOR THE LANDING, in my working files, nothing pushed: 28 rows that close by RULE G2 if the sha of T47's union that holds their rev stands under the landed main (each tried by ancestry in the script, a row staying open where it does not); 22 rows more stated by ancestry, their wait moved where the landing moves it; the heads that moved since the fetch of 6:09 AM MT, each named. Tried against a made-up landing on the old main: the script runs to its end (MEASURED); no count of it is a count of the rev.
+- Counts of the last green run of the working chain (MEASURED by the script, NOT a pushed rev): 874 open of 1,564 ids; 7 closed, 61 new, 33 moved.
+- A NOTE ON THE MERGE: rev 128 79d644da is in T47's union, so the landed main will hold it; my branch `agent/phase2-map` then moves forward to main with no merge commit of mine, and rev 129 is laid on main's own sha. `agent/parts` takes main by a merge, as before.
+- NOT DONE: as the 7:48 AM block has it.
+
 ## OWED rev 129, IN WORK, NOT A HAND-IN (7:48 AM MT, Dec 5, 2026): the 24 reports of the 7:35 AM fetch are all read; rev 129 waits on T47's landing
 
 - Main at this push: 5c6048991dc6201c6fff1fdd63265e876e0c529c (MEASURED by `git ls-remote origin main`, 7:48 AM MT); T47 has not landed. `trial/t47` is dea696f3d56bf051638c0e1415a22a098a4fcaee on the remote at the same call (MEASURED; not fetched, nothing of it read by me); the lead's mail of 7:40 AM MT named the join 11bc7acd and said the riders' table is merged before the landing (STATED).
