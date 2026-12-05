@@ -224,6 +224,39 @@ function cases(): void {
     }
   }, TEST_MS);
 
+  it('A STACK MOVES AS ONE: a number laid above another stands by that one, not by its own body: where the two bodies part (a blow throws one, the other walks), the two numbers keep the ruling\'s room and never meet', () => {
+    for (const key of PHASE_1_WINDOWS) {
+      const b = bed(key, 2, FAR);
+      b.step([0]);
+      b.step([1]);
+      let s = b.seen();
+      const [walker, thrown] = [b.bodies[0]!, b.bodies[1]!];
+      const aside = s.get(1)!.item.x - s.get(0)!.item.x;
+      // The test's own motion (no number of the game): a share of the body's radius a tick, the first body
+      // to the right, the second straight down, onto where the first's number stands.
+      const PACE = 1 / 5;
+      let pictures = 0;
+      while (s.size === 2) {
+        const [first, second] = [s.get(0)!, s.get(1)!];
+        const at = `${key}, picture ${pictures}`;
+        expect(meet(first.box, second.box), at).toBe(false);
+        expect(Math.abs(first.box.y0 - second.box.y1 - b.clear), at).toBeLessThan(NEAR);
+        // The lower one over its own body still (O1633; a picture at the tick's start shows the body's place
+        // of the tick before); the upper one beside it as it was born.
+        expect([first.item.x, first.item.y], at).toEqual([walker.prev.x, walker.prev.y]);
+        expect(Math.abs(second.item.x - first.item.x - aside), at).toBeLessThan(NEAR);
+        pictures++;
+        walker.prev = { ...walker.pos };
+        walker.pos.x += walker.radius * PACE;
+        thrown.prev = { ...thrown.pos };
+        thrown.pos.y += thrown.radius * PACE;
+        b.step();
+        s = b.seen();
+      }
+      expect(pictures, key).toBeGreaterThan(1);
+    }
+  }, TEST_MS);
+
   it('(a) a number that is half faded is met by nothing: one born a tick before that is laid above it, one born then at its own place', () => {
     for (const key of PHASE_1_WINDOWS) {
       // The tick at which the first number is laid at half its strength at birth or under, read from what is laid.

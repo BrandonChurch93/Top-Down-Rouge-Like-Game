@@ -118,6 +118,12 @@ interface Effect {
   oy: number;
   fresh: boolean;
   strength: number;
+  /**
+   * A number: the body whose place it takes at each tick (followBodies). Its own (`owner`) while it stands
+   * at its own place; the body of the number it was laid above or beside from the tick the stack laid it
+   * there (stackNumbers: a stack moves as one). -1: it stands still.
+   */
+  anchor: number;
 }
 
 /** A number as the stack reads it (stackNumbers): the box it is laid in at this tick, in L on the ground; `gone`, let go in this tick. */
@@ -783,7 +789,8 @@ export class SceneModel {
     //    body that walks out from under the edge while its number stands moves it once. To undo: judge once,
     //    at the hit.
     //  - to the right of the mark; to the left where the right would leave the view. To undo: `side`.
-    if (it.y - over < edge && !this.numbersAsBefore && fx.owner >= 0) {
+    // A number the stack laid by another (Effect.anchor) is not over its own body: its body's mark is not read.
+    if (it.y - over < edge && !this.numbersAsBefore && fx.owner >= 0 && fx.anchor === fx.owner) {
       // The mark is the one this picture lists for the number's own body (the numbers are listed last): a
       // body with no mark over it (no elite, its bar at the top, the Revive prompt up, gone) has none to meet.
       let listed: DrawItem | undefined;
@@ -1426,6 +1433,7 @@ export class SceneModel {
       fx.overR = radius;
       if (crit) fx.flags |= FLAG.crit;
       if (big) fx.flags |= FLAG.big;
+      fx.anchor = enemyId;
       // Born again at this hit: the stack lays it anew, as a number of this tick (stackNumbers).
       if (!fx.fresh) { fx.fresh = true; this.bornNumbers.push(fx); }
       return;
@@ -1434,6 +1442,7 @@ export class SceneModel {
     fx.fresh = true;
     this.bornNumbers.push(fx);
     fx.owner = enemyId;
+    fx.anchor = enemyId;
     fx.overLook = look;
     fx.overForm = form;
     fx.overR = radius;
@@ -1443,13 +1452,15 @@ export class SceneModel {
    * Every number of a body that is on the field takes the body's place of this tick and of the tick before
    * (Effect.px; O1633): its item then stands at the body's shown place at every picture, so the height it
    * starts at (numberLift, measured from the body's own place) is over the health mark wherever the body has
-   * walked or been thrown. A number whose body is gone stays where the body was last seen.
+   * walked or been thrown. A number whose body is gone stays where the body was last seen. A number the
+   * stack laid above or beside another takes the place of THAT number's body (Effect.anchor), so the two
+   * keep the room they were born with wherever the two bodies go.
    */
   private followBodies(state: State): void {
     if (this.numbersAsBefore) return;
     for (const fx of this.effects) {
       if (fx.kind !== 'number' || fx.owner < 0) continue;
-      const body = enemyById(state, fx.owner);
+      const body = fx.anchor >= 0 ? enemyById(state, fx.anchor) : undefined;
       if (body && !body.gone) {
         fx.px = body.prev.x;
         fx.py = body.prev.y;
@@ -1492,8 +1503,13 @@ export class SceneModel {
    *  (b) At most NUMBER_STEPS_MOST such steps. Where it still meets a number after them, the oldest of the
    *      numbers it met on its way lets go at once (it is no longer listed), and the new one begins again at
    *      its own place: so it takes the lowest place that is free.
-   *  (c) What it is laid by is kept (Effect.ox, oy) and never changes: it follows its body as before (O1633)
-   *      and rises as its painter says, and nothing else moves it. No number is summed with another body's.
+   *  (c) What it is laid by is kept (Effect.ox, oy) and never changes, and it rises as its painter says. A
+   *      number at its own place follows its body as before (O1633). A number laid above or beside another
+   *      follows the body THAT one follows from then on (Effect.anchor), by the room it was born with: a
+   *      stack moves as one and its numbers never slide into each other where their bodies part (MEASURED
+   *      before this line stood: on the sheet's own tick 7 pairs of 27 numbers met in the cure's cell, each
+   *      a number that had walked off with its body into the one it was laid clear of). No number is summed
+   *      with another body's.
    *  (d) Where the numbers of that stack and the new one are not all big hits or all plain, the one let go is
    *      the oldest PLAIN one; the new one itself where it is the only plain one (it is never listed).
    *  (e) Where a step up would bring its top over the strip's edge at any moment of its rise, it is laid
@@ -1505,6 +1521,11 @@ export class SceneModel {
    *    standing PICK) is laid anew as a number of that tick, and is the youngest from then. The ruling's "none
    *    is summed with another" is read of two bodies; whether the hits on ONE body stay one figure is asked of
    *    the lead. To undo: `fresh` is not set in number()'s loop.
+   *  - "no number moves after it is born" beside "a number's foot is over the BODY'S own place" (O1633):
+   *    the two rulings part where two bodies part. Read here: the number at its own place keeps O1633, the
+   *    one laid by the stack keeps its room to that number and leaves its own body. Where it stepped by two
+   *    stacks it follows the last. Two numbers each at its own place may still walk into each other with
+   *    their bodies: nothing moves them (c). To undo: the lines of `anchor` in stackNumbers.
    *  - (d) is read at the cap alone: under the cap a big hit and a plain one stand in one stack. To undo:
    *    let the plain one go where `mixed` is first known.
    *  - (e) is judged once, at the birth, by the view of that tick and the whole of the rise that is left (read
@@ -1563,6 +1584,11 @@ export class SceneModel {
       let side = 0;
       let kept = true;
       met.length = 0;
+      // Its own place, to begin again from at the cap.
+      const ownX = fx.x;
+      const ownY = fx.y;
+      const ownPx = fx.px;
+      const ownPy = fx.py;
       for (;;) {
         const x = fx.x + fx.ox;
         const y = held(fx.y + fx.oy, box);
@@ -1576,11 +1602,12 @@ export class SceneModel {
         let top = 0;
         let outRight = 0;
         let outLeft = 0;
+        let under: StoodNumber | null = null;
         for (let i = 0; i < count; i++) {
           const s = stood[i]!;
           if (s.gone || !(x0 < s.x1 - STACK_EPS && s.x0 < x1 - STACK_EPS && y0 < s.y1 - STACK_EPS && s.y0 < y1 - STACK_EPS)) continue;
           if (!met.includes(s)) met.push(s);
-          if (!any || s.y0 > top) top = s.y0;
+          if (!any || s.y0 > top) { top = s.y0; under = s; }
           if (!any || s.x1 > outRight) outRight = s.x1;
           if (!any || s.x0 < outLeft) outLeft = s.x0;
           any = true;
@@ -1606,6 +1633,11 @@ export class SceneModel {
           this.effects.splice(this.effects.indexOf(out.fx), 1);
           fx.ox = 0;
           fx.oy = 0;
+          fx.x = ownX;
+          fx.y = ownY;
+          fx.px = ownPx;
+          fx.py = ownPy;
+          fx.anchor = fx.owner;
           steps = 0;
           side = 0;
           met.length = 0;
@@ -1618,6 +1650,17 @@ export class SceneModel {
           // The side is taken once for a number: a second step beside goes on the same way, never back.
           if (side === 0) side = outRight + clear + (x1 - x0) > right ? -1 : 1;
           fx.ox += side > 0 ? outRight + clear - x0 : outLeft - clear - x1;
+        }
+        // From here it stands by the number it stepped clear of: at that one's place, by the room it has.
+        if (under && under.fx !== fx) {
+          const to = under.fx;
+          fx.ox += fx.x - to.x;
+          fx.oy += fx.y - to.y;
+          fx.x = to.x;
+          fx.y = to.y;
+          fx.px = to.px;
+          fx.py = to.py;
+          fx.anchor = to.anchor;
         }
         steps++;
       }
@@ -1637,7 +1680,7 @@ export class SceneModel {
   ): Effect {
     // At the cap the oldest gives way: the list is in the order the marks were made.
     if (this.effects.length >= EFFECT_CAP) this.effects.shift();
-    const fx: Effect = { kind, id: this.nextEffectId++, look, born, life, x, y, x2, y2, size, value, flags, follow, owner: -1, overLook: '', overForm: '', overR: 0, form: '', angle: 0, ox: 0, oy: 0, fresh: false, strength: 0 };
+    const fx: Effect = { kind, id: this.nextEffectId++, look, born, life, x, y, x2, y2, size, value, flags, follow, owner: -1, anchor: -1, overLook: '', overForm: '', overR: 0, form: '', angle: 0, ox: 0, oy: 0, fresh: false, strength: 0 };
     this.effects.push(fx);
     return fx;
   }
