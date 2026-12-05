@@ -29,13 +29,18 @@ Orders: the lead's mails of Dec 5, 1:30 AM (the guard for T47), 2:05 AM (R134 my
 - What a real card needs to make it MEASURED: the same command with `--gpu` on a machine that draws by its graphics card (the line then reads "drawing by the graphics card"), the four windows at their device sizes; the script ms of that picture against the device's own picture length (16.7 ms at 60 a second) is the figure.
 - THE AFTER: the same command on T46's landed main with `--ticks wide=298,ipad=231,phoneUpright=340,phoneSideways=274`.
 
-### The guard of a player's ride (T47), so far
-- Branch agent/capture-guard (local, not handed in): 91a6144ae holds tests/capture/players-ride.test.ts alone, RED FIRST MEASURED: 19 failed, 2 passed of 21, "playersRide is not a function". The function is written and not yet run.
-- PICK in it: the cap row must be the window's (LR515 (i)); one line to take out.
+### The guard of a player's ride (T47): BUILT AND GREEN on its own branch, not yet handed in (added 3:04 AM)
+- Branch agent/capture-guard (local): 91a6144ae the tests alone, RED FIRST MEASURED (19 failed, 2 passed of 21, "playersRide is not a function"); 6eb055225fa0e9667c7e85e075586bb8cf62d5dc the function `playersRide(replay, { rules, cfg })` in tools/lib/judged-ride.mjs and the tests turned green. It holds main 739c642a by agent/capture; for T47 it is merged on T46's landed main and run again before it is mailed.
+- What it holds: (1) the start view equals the app's windowView of a window of the config under the level's first bar (a start that is no window's is named with the nearest window and the keys that differ, and is NOT played); (2) the cap row is that window's; (3) no keptAlive; (4) before each step the app's own barOwedNow says whether a view is owed, and the file's view inputs on that step must be exactly viewInputOf of the window's view of that kind: a missing one, an extra one and another one are each named with the step; (5) the play against the file's checkpoints and end. A file of another data set or format is a fault by name, no throw. It gives { pass, window, faults, steps, viewInputs, owed }.
+- PICK (tools/lib/judged-ride.mjs, playersRide, clause 2): the cap row must be the window's (game-plan/GAME-PLAN-logic-rulings.md, LR515 (i), as src/app/core.ts reads it). The order names the view alone; one line to take out.
+- Two things the tests taught: config/showcase.json's `windows` holds a `note` beside the windows, so a window is an entry with a width and a height; and a view told moves the state, so the test's ride that holds an owed view is given the checkpoints the rules give it (playFile), not the stored ones.
+- MEASURED: `npx vitest run tests/capture/players-ride.test.ts`, alone, 2:51:45 to 2:58:08 AM: 21 passed of 21, 374 s; ALL NINE stored rides pass, each played whole (12 to 49 s a ride): replays/ three (wide), judged/ six. tsc 0. The 29 ride-reading files on the same tree, alone, 2:58:29 to 3:03:24 AM: 28 files passed, 454 tests passed, 1 skipped, 1 todo, and the one known red (tests/tools/gate.test.ts l.330, 12 against 9).
+- NOT RUN on it: the whole npm test (no file under src/ touched). NOT DONE: the guard is called by no command yet (the order is one function and one test).
+- Slip of mine: this block's title above says "written 2:46 AM"; the clock read 2:44 AM.
 
 ### NOT DONE
 - The six of judged/ and the record of twelve on T46's union: wait for the head the lead names (about 3:25 AM).
-- Brandon's three stills from main 739c642a (by 4:30 AM). The first hit's AFTER. Both tables on a landed main. The guard's function. The new stored ride of T47 (the riders' builder's, in replays/).
+- Brandon's three stills from main 739c642a (by 4:30 AM). The first hit's AFTER (one line on T46's union head). Both tables: they wait for T46's landed main, since T46 moves the data set (my pick, said in the next mail). The guard's hand-in for T47. Brandon's three stills WERE mailed at 2:51 AM (the lead numbers them 76 to 78): wide step 31,287, the iPad's Giant Boar Raider step 18,494, the upright phone's touch ride step 39,162, each by tools/view.mjs (gamePng, alpha 1).
 
 ## T45: THE SIX OF judged/ ON THE UNION OF t45 (b4dd6bc6, TAKEN, ONE VIEW MOVED BY ITS RULE); THE PLAY PROOF OF MAIN f66c178e (9 OF 9); THE FRAMES LEG OPENS THE DEVICE'S OWN WINDOW; TWELVE PAIRS SIDE BY SIDE EQUAL TO ONE AFTER ANOTHER; THE GUARD'S DRY CALL, written Dec 5, 2026, 2:18 AM MT (sandbox clock, TZ=America/Boise)
 
