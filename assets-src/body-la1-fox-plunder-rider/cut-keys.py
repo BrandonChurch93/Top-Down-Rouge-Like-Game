@@ -67,14 +67,18 @@ def stop(why):
     sys.exit(1)
 
 
-def figures(im):
+def figures(im, count=None):
     """The figures of a take, left to right: the pieces of paint that hang together; a small loose piece (a coin)
-    goes to the figure nearest to it. Returns (box on the sheet, picture with the others' paint cleared)."""
+    goes to the figure nearest to it. Returns (box on the sheet, picture with the others' paint cleared).
+    `count`: the sheet holds this many figures, its largest pieces; every other piece, however large (a rider thrown
+    clear of its mount, a chest in the air), goes to the figure nearest to it."""
     px = np.asarray(im)
     a = px[..., 3] > ALPHA_MIN
     lab, n = ndimage.label(ndimage.binary_dilation(a, iterations=GAP_MIN // 2))
     sizes = ndimage.sum(a, lab, range(1, n + 1))
     big = [i + 1 for i in range(n) if sizes[i] >= SMALL * sizes.max()]
+    if count and len(big) > count:
+        big = sorted(big, key=lambda i: -sizes[i - 1])[:count]
     cx = {i: float(np.where((lab == i).any(0))[0].mean()) for i in big}
     big.sort(key=lambda i: cx[i])
     owner = {i: i for i in big}
@@ -246,6 +250,97 @@ def measure_more(spec, takes, more, fr):
     return out
 
 
+def baked(spec, index, write):
+    """THE BAKED CLIPS (the lead, Dec 5, 2026, 4:27 AM MT: `every other clip one baked key`): the Fox whole, boar, rider and
+    chest in one key (keys.json, `layers.baked`). Each sheet is an edit of passed-in/whole-five.png (whole-five.py: the
+    Fox as the game lays him at the run, from this part's own keys, five times in a row), its figure 1 asked unchanged:
+      the sheet's ONE factor  its figure 1, the YARDSTICK, laid whole over whole-five.png's figure 1 at the sizes asked
+                              (`factorOfPassedIn`); that size over the scale whole-five.py set the run's figure down at.
+      across                  a key stands with the middle of its own paint (each px weighed alike) on the column of the
+                              middle of the run's figure's paint; a key named in `over` is laid instead over the key
+                              named there (or over the yardstick, which stands where the run's figure stands) where
+                              their lower left share, the boar's trunk and legs, differs least.
+      down                    a key stands with its own lowest paint on the anchor's line; a key named in `inTheAir`
+                              (a stretched flight: the charge, the burst in, the sprint) hangs as far over the line
+                              as the run's own stretched key does (`inTheAirAs`), and NOT as its sheet draws it: the
+                              tool sets a flying figure up to 22 sheet px from its sheet's standing figures' ground,
+                              which would hang the charge a quarter of a tile over the floor; a key named in `over`
+                              takes its height from the key it is laid over. For the reader, the index holds each
+                              sheet's standing keys' lowest paint and the line under its yardstick.
+    `write(name, picture, corner, sheet, box, factor, extra)` writes a key and its row of the index."""
+    cv, bk, search = spec['canvas'], spec['layers']['baked'], spec['layers']['search']
+    was = json.load(open(os.path.join(HERE, bk['passedIn'])))
+    ref_sheet = Image.open(os.path.join(HERE, was['file'])).convert('RGBA')
+    x, y, w, h = was['boxes'][0]
+    ref = ref_sheet.crop((x, y, x + w, y + h))
+    c0 = was['canvasBox']                                                 # the run's figure on the canvas
+    lo, hi, st = bk['factorOfPassedIn']
+    sizes = [round(lo + i * st, 4) for i in range(int(round((hi - lo) / st)) + 1)]
+    cache_path = os.path.join(HERE, 'keys', 'fit-baked.json')
+    cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
+    region = bk['overRegion']
+    report = {}
+    for sh in bk['sheets']:
+        path = os.path.join(HERE, 'original', sh['sheet'])
+        figs = figures(Image.open(path).convert('RGBA'), len(sh['figures']))
+        if len(figs) != len(sh['figures']):
+            stop(f"{sh['sheet']} holds {len(figs)} figures, keys.json names {len(sh['figures'])}")
+        if sh['figures'][0] != 'yardstick':
+            stop(f"{sh['sheet']}: its first figure is not named the yardstick")
+        key = sha(path) + sha(os.path.join(HERE, was['file'])) + json.dumps([sizes, sh, region])
+        key = hashlib.sha256(key.encode()).hexdigest()
+        got = cache.get(sh['sheet'])
+        if not got or got['of'] != key:
+            cost, fy, dx, dy = lay_sized(ref, figs[0][1], (0, 0, 1, 1), sizes, search['reachNear'], search['step'])
+            if fy in (sizes[0], sizes[-1]):
+                stop(f"{sh['sheet']}: its yardstick fits best at the edge of the sizes asked ({fy})")
+            f = fy / was['scale']
+            pics = {n: scaled(im, f) for n, (_, im, _) in zip(sh['figures'], figs)}
+            over = {}
+            for n, on in sh.get('over', {}).items():
+                a, b = pics[on], pics[n]
+                c, ox, oy = lay(a, b, region, (0, a.height - b.height), search['reach'], search['step'])
+                over[n] = [c, ox, oy]
+            got = {'of': key, 'yardstickFactor': fy, 'yardstickCost': cost, 'yardstickOff': [dx, dy], 'factor': round(f, 4), 'over': over}
+            cache[sh['sheet']] = got
+            json.dump(cache, open(cache_path, 'w'), indent=1)
+        f = got['factor']
+        pics = {n: scaled(im, f) for n, (_, im, _) in zip(sh['figures'], figs)}
+        boxes = {n: box for n, (box, _, _) in zip(sh['figures'], figs)}
+        air, over = sh.get('inTheAir', []), sh.get('over', {})
+        standing = [n for n in sh['figures'][1:] if n not in air and n not in over]
+        y_low = boxes['yardstick'][3] + was['footOverLowestPaint'] * was['scale'] / got['yardstickFactor']     # the line under the yardstick, sheet px
+        ground = float(np.median([boxes[n][3] for n in standing])) if standing else y_low
+        place = {'yardstick': (round(c0[0] + got['yardstickOff'][0] / was['scale']), round(c0[1] + got['yardstickOff'][1] / was['scale']))}   # where the run's figure stands
+        todo = [n for n in sh['figures'][1:]]
+        mass = lambda im: float(np.where(np.asarray(im)[..., 3] > ALPHA_MIN)[1].mean())          # the middle column of a picture's paint
+        run_mid = c0[0] + mass(ref) / was['scale']                        # the run's figure's, on the canvas
+        while todo:
+            n = todo.pop(0)
+            im = pics[n]
+            if n in over:
+                if over[n] not in place:
+                    todo.append(n); continue
+                bx, by = place[over[n]]
+                place[n] = (bx + got['over'][n][1], by + got['over'][n][2])
+            else:
+                ox = round(run_mid - mass(im))
+                up = index[bk['inTheAirAs']]['overLine'] if n in air else 0
+                place[n] = (ox, round(cv['footY'] - up - im.height))
+        for n in sh['figures'][1:]:
+            ox, oy = place[n]
+            low = oy + pics[n].height
+            if low > cv['footY']:
+                oy -= low - cv['footY']                                   # never under the line
+            write(n, pics[n], (ox, oy), sh['sheet'], boxes[n], f,
+                  {'layer': 'whole', 'overLine': cv['footY'] - (oy + pics[n].height),
+                   **({'laidOver': over[n]} if n in over else {}), **({'inTheAir': True} if n in air else {})})
+        report[sh['sheet']] = {'factor': f, 'yardstickFactor': got['yardstickFactor'], 'yardstickCost': got['yardstickCost'],
+                               'groundOfItsStandingKeys': round(ground, 1), 'groundUnderItsYardstick': round(y_low, 1),
+                               'standingKeysLowestPaint': {n: boxes[n][3] for n in standing}}
+    return report
+
+
 def main():
     spec = json.load(open(os.path.join(HERE, 'keys.json')))
     cv = spec['canvas']
@@ -387,10 +482,38 @@ def main():
                                         'layer': 'under' if n in keys_b else 'over'})
         if n in keys_b:
             index[n]['overLine'] = cv['footY'] - (oy + im.height)        # how far its lowest paint hangs over the anchor's line
+    # THE BAKED CLIPS, after the two layers (they are cut from the run's own keys' size)
+    baked_report = {}
+    if lay_.get('baked'):
+        allow = lay_['baked'].get('looseAtMost', {})
+
+        def write(n, im, corner, sheet, box, f_, extra):
+            ox, oy = corner
+            if n in index:
+                stop(f'{n} is named twice')
+            if ox < 0 or oy < 0 or ox + im.width > cv['width'] or oy + im.height > cv['height']:
+                stop(f'{n}: does not fit the canvas ({ox},{oy},{im.width},{im.height})')
+            c = Image.new('RGBA', (cv['width'], cv['height']), (0, 0, 0, 0))
+            c.paste(im, (ox, oy))
+            px = np.asarray(c).copy()
+            lab, k = ndimage.label(px[..., 3] > ALPHA_MIN)
+            small = [i for i, v in enumerate(ndimage.sum(px[..., 3] > ALPHA_MIN, lab, range(1, k + 1)), 1) if v < DUST]
+            if small:
+                px[np.isin(lab, small)] = 0
+                c = Image.fromarray(px, 'RGBA')
+            loose = k - len(small) - 1
+            most = allow.get(n, lay_['over']['coinsAtMost'])
+            if loose > most:
+                stop(f'{n}: {loose} loose pieces, keys.json allows {most}')
+            c.save(os.path.join(HERE, 'keys', n + '.png'), optimize=True)
+            index[n] = {'dustTakenOut': len(small), 'loose': loose, 'sheet': 'original/' + sheet, 'sheetSha256': sha(os.path.join(HERE, 'original', sheet)),
+                        'sheetBox': list(box), 'factor': f_, 'box': [ox, oy, im.width, im.height], **extra}
+
+        baked_report = baked(spec, index, write)
     for old in os.listdir(os.path.join(HERE, 'keys')):                   # a key of an earlier cut that keys.json names no more
         if old.endswith('.png') and old[:-4] not in index:
             os.remove(os.path.join(HERE, 'keys', old))
-    json.dump({'canvas': cv, 'riderSheetsUnevenByTheChestFit': spread, 'keys': index, 'beside': beside}, open(os.path.join(HERE, 'keys', 'index.json'), 'w'), indent=1)
+    json.dump({'canvas': cv, 'riderSheetsUnevenByTheChestFit': spread, 'bakedSheets': baked_report, 'keys': index, 'beside': beside}, open(os.path.join(HERE, 'keys', 'index.json'), 'w'), indent=1)
 
     # layers.json: the seat and where it rides
     r_first = next(n for n in names_r if n != 'unused')

@@ -157,6 +157,126 @@
     0.45,
     0.6
    ]
+  },
+  "baked": {
+   "passedIn": "passed-in/whole-five.json",
+   "factorOfPassedIn": [
+    0.9,
+    1.1,
+    0.01
+   ],
+   "overRegion": [
+    0.0,
+    0.5,
+    0.8,
+    1.0
+   ],
+   "sheets": [
+    {
+     "sheet": "t1_gore.png",
+     "figures": [
+      "yardstick",
+      "gore-tell-1",
+      "gore-tell-2",
+      "gore-tell-3",
+      "gore-strike-1"
+     ],
+     "inTheAir": [
+      "gore-strike-1"
+     ]
+    },
+    {
+     "sheet": "t1_gorehit.png",
+     "figures": [
+      "yardstick",
+      "gore-strike-2",
+      "gore-recovery-1",
+      "gore-recovery-2",
+      "gore-recovery-3"
+     ]
+    },
+    {
+     "sheet": "t1_shy.png",
+     "figures": [
+      "yardstick",
+      "headoff-1",
+      "headoff-2",
+      "headoff-3",
+      "headoff-4"
+     ],
+     "over": {
+      "headoff-2": "headoff-1"
+     }
+    },
+    {
+     "sheet": "t1_open.png",
+     "figures": [
+      "yardstick",
+      "open-1",
+      "open-2",
+      "flinch-1",
+      "flinch-2"
+     ],
+     "over": {
+      "open-2": "open-1",
+      "flinch-1": "yardstick",
+      "flinch-2": "yardstick"
+     }
+    },
+    {
+     "sheet": "t1_enter.png",
+     "figures": [
+      "yardstick",
+      "entry-1",
+      "entry-2",
+      "entry-3",
+      "entry-4"
+     ],
+     "inTheAir": [
+      "entry-1"
+     ]
+    },
+    {
+     "sheet": "t1_flee.png",
+     "figures": [
+      "yardstick",
+      "flinch-3",
+      "escape-1",
+      "escape-2",
+      "escape-3"
+     ],
+     "over": {
+      "flinch-3": "yardstick",
+      "escape-1": "yardstick",
+      "escape-3": "escape-2"
+     },
+     "inTheAir": [
+      "escape-2"
+     ]
+    },
+    {
+     "sheet": "t1_fall.png",
+     "figures": [
+      "yardstick",
+      "death-1",
+      "death-2",
+      "death-3",
+      "death-4"
+     ],
+     "over": {
+      "death-4": "death-3"
+     }
+    }
+   ],
+   "looseAtMost": {
+    "headoff-3": 6,
+    "entry-1": 6,
+    "flinch-3": 5,
+    "death-2": 7,
+    "death-3": 16
+   },
+   "looseAtMostHow": "A key not named here may hold the run's three coins at most (over.coinsAtMost). The card asks a spray in these: headoff-3 `coins flying` (six asked), entry-1 `a spray of coins` (six asked), flinch-3 `a coin spurt` (five asked), death-2 `the fox tumbles off` (the fox and the chest are loose of the boar, five coins asked), death-3 `the chest bursts open` (ten coins asked, the two crowns, the goblet, the lid and the planks: sixteen pieces is the take's own count).",
+   "inTheAirAs": "move-5"
   }
  }
 }

@@ -4,7 +4,7 @@ Kept by knight_painter (Q4), by the lead's ruling of Dec 5, 2026, 3:44 AM MT (O1
 
 Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
-STATE (Dec 5, 2026, 5:41 AM MT): THE TWO TELLS OF THE RIDER'S LAYER, KEY BY KEY, for the lead's eye (FOX 5): Caltrop Spill and Knife Flick, each tell 1 to 3, strike, recovery 1 to 3, over the galloping boar; the riding clip of two keys from one new sheet. 26 keys are cut (the boar's eight gallop keys under; 18 keys of the rider's layer over: the riding clip's two, the rest's two, Caltrop Spill's seven, Knife Flick's seven), each with its edge and its flash; four more pictures lie in `beside/` (cut as keys are, no keys of the part: the three-knife tell keys and the two riding keys of the sheets before); `layers.json` stands. NOT YET: the baked clips (Wheel and Gore, Head Off, the opening pose, flinch, entry, escape, death), `part.json` in a commit (the pack takes every folder that holds one, so it stays out until the whole part stands; `make-part.py` writes it), nothing in a pack, no code of the game. 14 takes made, 10 kept.
+STATE (Dec 5, 2026, 5:58 AM MT): THE BAKED CLIPS, KEY BY KEY, for the lead's eye (FOX 6): Wheel and Gore (tell 3, strike 2, recovery 3), Head Off (4), the opening pose (2), the flinch (3), the entry (4), the escape (3), the death (4): 28 keys, each the boar, the fox and the chest in one picture, from seven takes that are edits of the Fox as the game lays him at the run. With FOX 5's 26 keys (the boar's eight gallop keys under; 18 keys of the rider's layer over) 54 keys are cut, each with its edge and its flash; four more pictures lie in `beside/`; `layers.json` stands. NOT YET: the three knives' one fair take and Caltrop Spill's sack again (the lead, 5:45 AM), the breath of the opening pose again (my pick), his size key by key by a ruler (the lead, 5:45 AM), `part.json` in a commit (the pack takes every folder that holds one, so it stays out until the whole part stands; `make-part.py` writes it), nothing in a pack, no code of the game. 21 takes made, 17 kept.
 
 ## What is here
 
@@ -14,6 +14,7 @@ STATE (Dec 5, 2026, 5:41 AM MT): THE TWO TELLS OF THE RIDER'S LAYER, KEY BY KEY,
 - `first-sheet.py`, `look.json`: the first sheet. The floor and the knight are the game's own page (`npm run view` on step 59 of my rides of LA1.4, seed 0, the wide window and the upright phone; the ride files and their facts under `out/work/bodies-q4/banner/`, made by `assets-src/body-la1-brigand-crossbowman/beside-ride.mjs`, each ride made twice and found equal). The Fox's figures are LAID BY THE SCRIPT at the Boss's size; they are in no pack and cast no shadow. It proves before it writes (each take's count of figures; no two figures equal pixel for pixel; every laid figure read back from the drawn patch at the height its factor says and where it was laid, within 1.5 px; the ride equal on a second ride) and stops with `NOT PROVEN` otherwise. It types no number of the game.
 - `keys.json`, `cut-keys.py`: the cut. One canvas for every key (the giants' painter's: 1200 by 1000, the feet's anchor 600, 900, facing right). The boar's layer is `original/t1_boar.png`, the rider's `original/t1_rider.png`. Each layer has ONE factor, found by laying it over the approved body (`passed-in/EN5-3-fox-plunder-rider-cut.png`, 521 px tall): the script tries factors and places and keeps the best match of the paint (`keys/fit.json`). `keys/index.json`: each key's take, figure, layer and loose pieces (coins).
 - `layers.json` (the giants' painter's shape, its mail of 4:17 AM MT): `over`, `under`, the rider's `seat` and the boar's `saddle` a key, canvas px, MEASURED by `cut-keys.py` and said in its `how`; beside them `back` (the trunk's place a key) and `riderFollows`.
+- `whole-five.py`, `passed-in/whole-five.png`, `passed-in/whole-five.json`: the picture passed in for the baked clips' takes: the Fox as the game lays him at the run (boar key 1 under, the first riding key over, set by the saddle mark; no edge, no shadow), five times in a row on a sheet of the tool's own size; the json holds the scale and the boxes the cut reads. Made once, before the takes; the cut's fit is keyed to its sha256.
 - `make-part.py` (the giants' painter's, for this body), `derive.py` (the Quarrelmaster's, with THE SEAM added: a rider key's edge holds no pixel over the boar's paint at any of the boar's keys): `part.json` (not committed yet), `edge/`, `flash/`, `marks.json`.
 - `layers-sheet.py`, `look.json`'s `layers`: the sheets of FOX 4 (a sheet of strips a window, the seam's sheet), the two clips (written under `out/work/bodies-q4/fox/`, never committed) and their proofs. FOX 3's two sheets stand in the commit 5b08a70a.
 - `proof/`: the sheets (JPEG 92, each under 3 MB) and the records of the measures (`first-sheet-record.json`, `loop-sheet-record.json`, `layers-sheet-record.json`).
@@ -51,6 +52,13 @@ STATE (Dec 5, 2026, 5:41 AM MT): THE TWO TELLS OF THE RIDER'S LAYER, KEY BY KEY,
 | `t1_recover.png` | `441bada2604efc6a6e3af0816e51e80dbe0da96dc820ee1bee7b0171ffe56d10` | 2172x724 | Dec 5, 2026, 5:12 AM | `original/t1_rider.png` alone | KEPT: looking ahead, urging the boar on (`rider-caltrop-recovery-2`, `-3`), grabbing the reins, leaning into the run (`rider-knife-recovery-2`, `-3`). Its fifth figure, asked as the riding clip's in-between, is NO KEY: it came with the hood up and its outline 14 px (wide window) from the riding keys'. |
 | `t1_oneknife.png` | `2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372` | 2172x724 | Dec 5, 2026, 5:29 AM | `original/t1_knife.png` alone | KEPT, ONE BROAD KNIFE (the lead, 4:54 AM: `show the arm with one knife beside it and say which reads`): `rider-knife-tell-2` (the knife shown) and `rider-knife-tell-3` (the arm cocked, held). PICK: these are the part's keys, for the blade reads at 100 percent; the three-knife keys lie beside. |
 | `t1_ride.png` | `e1ee09187db95de493d2bc45b8a7178bee39762bb7aaa102d0271b9597ad3ad0` | 2172x724 | Dec 5, 2026, 5:34 AM | `original/t1_rider.png` alone | KEPT, THE RIDING CLIP: the whole clip asked in one take as five steps of one swing; its figures 3 and 4 are `rider-ride-1`, `rider-ride-2` (the two that lie nearest each other by their outlines); figures 1, 2 and 5 are no keys. |
+| `t1_gore.png` | `31e95af67ae0652eb7deb8e1bbfd6a0732cade5617a580af1d4c80d756c76092` | 2172x724 | Dec 5, 2026, 5:46 AM | `passed-in/whole-five.png` alone | KEPT, WHEEL AND GORE, the tell and the charge: planting (`gore-tell-1`), wheeling (`gore-tell-2`), head down and held (`gore-tell-3`), the charge travelling (`gore-strike-1`). Figure 1, asked unchanged, is the yardstick and no key. |
+| `t1_gorehit.png` | `935ad45eda92cf159fd63f67039682c58a6350dd0b5c03feb564051206cc74d8` | 2172x724 | Dec 5, 2026, 5:46 AM | `passed-in/whole-five.png` alone | KEPT, WHEEL AND GORE, the impact and the recovery: the impact (`gore-strike-2`), the skid, the stagger, coming to a stand (`gore-recovery-1` to `-3`). FAULT named on its sheet: the impact throws the head up and reads as a squeal. Figure 1, asked unchanged, is the yardstick and no key. |
+| `t1_shy.png` | `76445a2d287ad5c83e218a2283efb03df7a318a37de3bff13e61b2a0eb02946e` | 2172x724 | Dec 5, 2026, 5:46 AM | `passed-in/whole-five.png` alone | KEPT, HEAD OFF: the rear, the fox clutching the chest, landing sideways with coins flying, stopping (`headoff-1` to `-4`). FAULT named on its sheet: in key 2 the boar turns to the viewer and the fox's body is hidden. Figure 1, asked unchanged, is the yardstick and no key. |
+| `t1_open.png` | `14b46ec34e8fbaae78462db107d1700124ba6852fce6dd98978bb07b4a49bc30` | 2172x724 | Dec 5, 2026, 5:46 AM | `passed-in/whole-five.png` alone | KEPT: the opening pose, breath out and breath in (`open-1`, `open-2`), the fox ducking and the boar squealing (`flinch-1`, `flinch-2`). FAULT named on its sheet: the second opening key is another pose, not the first breathing in. Figure 1, asked unchanged, is the yardstick and no key. |
+| `t1_enter.png` | `34612e305a778883ae908abf15c5cf8b012b36fe3dfbaadd8363af54c2ab3132` | 2172x724 | Dec 5, 2026, 5:46 AM | `passed-in/whole-five.png` alone | KEPT, THE ENTRY: bursting in with a spray of six coins, the skid, the look round and the grin, pawing the ground (`entry-1` to `-4`). FAULT named on its sheet: the pawing does not read at 100 percent. Figure 1, asked unchanged, is the yardstick and no key. |
+| `t1_flee.png` | `ae89d8a24a5f28c6cf8e5e5e4bb6046cc17c4ad64dff610b37511ee3626bf03e` | 2172x724 | Dec 5, 2026, 5:46 AM | `passed-in/whole-five.png` alone | KEPT: the coin spurt (`flinch-3`) and THE ESCAPE: pointing the way, the full sprint, gone waving its tail (`escape-1` to `-3`). FAULT named on its sheet: in escape 3 the raised tail stands on the chest where the heap was. Figure 1, asked unchanged, is the yardstick and no key. |
+| `t1_fall.png` | `525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c` | 2172x724 | Dec 5, 2026, 5:46 AM | `passed-in/whole-five.png` alone | KEPT, THE DEATH: the stumble, the fox tumbling off, the chest bursting open, still (`death-1` to `-4`). FAULTS named on its sheet: the chest is half as large in key 2 and three pieces in keys 3 and 4; no ring of coins on the floor (PICK). Figure 1, asked unchanged, is the yardstick and no key. |
 
 ## What failed, and what held
 
@@ -101,6 +109,18 @@ STATE (Dec 5, 2026, 5:41 AM MT): THE TWO TELLS OF THE RIDER'S LAYER, KEY BY KEY,
 - `beside/`: a figure named `beside-<name>` in `keys.json` is cut as a key is and written there with its edge (`edge-<name>.png`); it is no key and no frame of the part; a sheet shows it beside a key.
 - THE CONTACT SHADOW, STATED from the code read in my tree (not run): the big bodies' painter lays the shared shadow at the feet of every big body by its look's share (`src/world/bodies/big/painter.ts` l.43 to l.46), and the Ogre wears `bossShadowShare()` (`ogre.ts` l.99, `plan.ts` l.215). The Fox's own laying code is not written yet, so that he wears it is UNKNOWN until it stands.
 - `clips-sheet.py <sheet> <main> "<the tree's words>"` with `look.json`'s `clips`: a sheet a clip, its keys at 100 percent of the wide window and of the upright phone and at 300 percent of the wide window, on land 1's floor from the game's own page; what it proves before it writes stands in its head; `proof/clips-sheet-<sheet>-record.json` holds every measure.
+
+## The baked clips (FOX 6, Dec 5, 2026, 5:58 AM MT; the lead's rulings of 4:27 AM and 5:11 AM)
+
+- THE RULING (4:27 AM): `every other clip one baked key (entry, opening pose, flinch, death, Head Off, Wheel and Gore, where the boar plants)`; (5:11 AM) `then Head Off, the opening pose, flinch, entry, escape, death`. The card: `game-plan/boss-cards/LA1-borderland-keep.md` l.160 to l.183.
+- THE SETS (frames numbered from 1): `gore-tell` 3, `gore-strike` 2, `gore-recovery` 3, `headoff` 4, `open` 2, `flinch` 3, `entry` 4, `escape` 3, `death` 4: 28 keys, 28 edges; with the run's 26, `make-part.py` writes 108 frames in 18 sets. STATED, for the sheets' builder: the land's pack is near its line (the lead, 5:11 AM); these are 28 keys of up to 618 by 580 px of the canvas, and whether they fit is the pack's to say.
+- HOW THEY WERE ASKED (HELD): seven takes, each an edit of `passed-in/whole-five.png` passed in ALONE, `FIGURE 1 ... STAYS EXACTLY AS IT IS`, `FIGURES 2, 3, 4 AND 5 ... DRAWN AT EXACTLY THE SCALE OF FIGURE 1`, four poses a sheet in the card's words. All seven came at the first asking with five figures, the body and the look of the run, and figure 1 at 0.97 to 1.00 of the passed-in size (MEASURED by the cut: `keys/index.json`, `bakedSheets`). The five prompts written at 4:16 AM for the approved crop (`t1_entry`, `t1_death`, `t1_goretell`, `t1_gorestrike`, `t1_headoff` in `prompts.json`) were never asked; these supersede them.
+- HOW A BAKED KEY IS CUT (`keys.json`, `layers.baked`; `cut-keys.py`, `baked()`): the sheet's ONE factor is its figure 1, the yardstick, laid whole over the passed-in figure at the sizes asked, over the scale `whole-five.py` set the run's figure down at (1.37 to 1.41 of the tool's pixels). ACROSS: the middle of the key's paint on the column of the middle of the run's figure's paint; a key named in `over` is laid over the key named there (or over the yardstick, which stands where the run's figure stands) where the lower left share, the boar's trunk and legs, differs least: `open-2` over `open-1`, `headoff-2` over `headoff-1`, `death-4` over `death-3`, `escape-3` over `escape-2`, and the flinch's three and `escape-1` over the yardstick (their boar gallops as figure 1). DOWN: a standing key's lowest paint on the anchor's line; a key named `inTheAir` (`gore-strike-1`, `entry-1`, `escape-2`) hangs as far over the line as the run's stretched key `move-5` (7 px of the canvas).
+- WHAT FAILED IN THE CUT, and what I changed: (1) the first rule for a flying key took its height from its own sheet (over the sheet's standing figures' ground); the tool sets a flying figure up to 22 sheet px from that ground, which hung the charge 73 px of the canvas (a quarter of a tile) over the floor. PICK, mine: the run's stretched key's own height. (2) `figures()` took the tumbling fox of the death's second key as a sixth figure; a baked sheet now names its count and every further piece goes to the figure nearest it.
+- THE LOOSE PIECES: a baked key may hold the run's three coins; `keys.json`'s `looseAtMost` names the keys whose spray the card asks and how many each was asked (its `looseAtMostHow`). PICK, mine: where the card says a spray (`entry-1`, `flinch-3`, `headoff-3`, the death) the coins are painted in the air over the chest and never on the floor's line (the lead, 4:17 AM); the death's last key holds no ring of coins on the floor.
+- THE SHEETS: `clips-sheet.py gore|headoff|open|entry|escape|death`; `look.json`'s `clips` hold each sheet's cells and what a fresh eye would fault. A sheet of wider keys names a wider cell (`cellWideL`, `cellAnchorL`).
+- NOT MEASURED: his size key by key inside a sheet (the lead's ruling 4 of 5:45 AM: the chest's breadth in every key, a key more than 3 percent off the first riding key's rescaled at the cut): it comes with the whole part.
+- THE CONTACT SHADOW, STATED by the giants' painter (5:46 AM, a read, nothing run): the Fox will wear the big bodies' shared contact shadow once, under the boar, by `bossShadowShare()` (`layered.ts` l.186, `plan.ts` l.215); the laying code is not written, so no test holds it. No shadow is painted into a key.
 
 ## The prompts, whole
 
@@ -386,4 +406,207 @@ Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the
 Fully transparent background. No ground, no floor, no cast shadow, no dust, no motion lines, no speed streaks, no glow, no sparkle stars, no blood, no text, no letters, no numbers, no labels, no frames, no borders.
 
 COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glows are amber, orange or gold.
+```
+
+### `original/t1_gore.png`
+
+Passed in: `passed-in/whole-five.png` alone.
+
+```
+Image 1 is a sprite sheet on a transparent background that shows the same figure five times in one row: a red fox with a white muzzle, in a teal cloak flecked with gold and gold-trimmed armour, its hood down behind its head and both ears showing, riding a big tusked shaggy brown wild boar at the gallop on a low brown leather saddle over a dark red saddle cloth; strapped on the boar's back directly behind the fox is one open iron-bound wooden treasure chest heaped with gold coins, two jewelled crowns, a gold goblet and gems; the fox's bushy orange tail with its white tip streams out to the left under the chest, and two small gold coins hang in the air behind the chest.
+
+Redraw this sheet with exactly five figures in one row, each standing where a figure of image 1 stands, with clear empty space between them. FIGURE 1, the leftmost, STAYS EXACTLY AS IT IS IN IMAGE 1: the same place, the same size, the same pose, nothing changed.
+
+FIGURES 2, 3, 4 AND 5 are the same fox on the same boar with the same chest, DRAWN AT EXACTLY THE SCALE OF FIGURE 1, in four new poses. In each of them these are exactly as large and painted exactly as in figure 1: the boar's head with its two pale tusks, pink snout and amber eye; the boar's deep shaggy trunk; the fox's head, white muzzle and two ears; the teal cloak; the golden shoulder plate; the chest with its same heap, as long as the boar's back from shoulder to rump. Do not draw a figure smaller to make room: every pose fits in its place. Everything faces right, in the same three-quarter side view as figure 1, unless a pose says otherwise.
+
+THE GROUND: there is no ground drawn. Every hoof that a pose calls planted stands on one same invisible horizontal line, a little below the lowest hoof of figure 1.
+
+THE ACT, left to right in figures 2 to 5: the boar stops dead, wheels round and lowers its tusks, then charges. In all four the fox CLINGS ON and holds no weapon.
+
+2. Planting: the boar has stopped dead in its run. Both forelegs are planted, stiff and straight, close together under its chest; the stop throws its weight forward, so the trunk tilts down toward the head and the hindquarters lift, both hind legs bent and a little off the ground. The mouth is open. The fox is thrown forward and hauls back hard on the reins with both hands, leaning back, its ears flat; the cloak's hem and the tail swing forward.
+3. Wheeling: the boar is caught in the middle of a tight turn on its planted forelegs. Its trunk is bent in a curve: the head and shoulders are turned toward the viewer and to the right, the snout pointing a little out of the picture, both tusks seen; the hindquarters skid round behind it to the left, both hind hooves planted and sliding, the hind legs spread. The fox clings low against the boar's neck with both arms, its ears flat; the cloak and the tail whip round behind.
+4. Head down, ready to charge, a held pose: the boar faces right and stands on all four planted hooves, the forelegs bent and the shoulders dropped low, the hind legs coiled under the rump; the head is lowered almost to the ground line with BOTH PALE TUSKS POINTING STRAIGHT FORWARD to the right, the amber eye glaring up from under the brow, the bristles along the spine raised in a crest. The fox lies flat along the boar's neck, clinging with both hands in the bristles, its head low behind the boar's head, ears flat, grinning.
+5. The charge, travelling: the boar runs flat out with its head held down below the line of its back and both pale tusks pointing straight forward to the right like two spear points; all four hooves are off the ground, the forelegs reaching forward, the hind legs stretched back, the trunk low, long and level, the bristles along the spine raised. The fox lies flat along the boar's neck, clinging with both hands, ears flat; the cloak and the tail stream straight back.
+
+THE COINS: in every figure exactly two small gold coins hang in the air close behind the chest, as in figure 1. Never more, never a stream, and never a coin on the ground.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no dirt clods, no skid marks, no motion lines, no speed streaks, no glow, no sparkle stars, no breath cloud, no spit, no blood, no text, no letters, no numbers, no labels, no frames, no borders. No gate, no wall, no post.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere but the boar's own snout and tongue; warm glows are amber, orange or gold.
+```
+
+### `original/t1_gorehit.png`
+
+Passed in: `passed-in/whole-five.png` alone.
+
+```
+Image 1 is a sprite sheet on a transparent background that shows the same figure five times in one row: a red fox with a white muzzle, in a teal cloak flecked with gold and gold-trimmed armour, its hood down behind its head and both ears showing, riding a big tusked shaggy brown wild boar at the gallop on a low brown leather saddle over a dark red saddle cloth; strapped on the boar's back directly behind the fox is one open iron-bound wooden treasure chest heaped with gold coins, two jewelled crowns, a gold goblet and gems; the fox's bushy orange tail with its white tip streams out to the left under the chest, and two small gold coins hang in the air behind the chest.
+
+Redraw this sheet with exactly five figures in one row, each standing where a figure of image 1 stands, with clear empty space between them. FIGURE 1, the leftmost, STAYS EXACTLY AS IT IS IN IMAGE 1: the same place, the same size, the same pose, nothing changed.
+
+FIGURES 2, 3, 4 AND 5 are the same fox on the same boar with the same chest, DRAWN AT EXACTLY THE SCALE OF FIGURE 1, in four new poses. In each of them these are exactly as large and painted exactly as in figure 1: the boar's head with its two pale tusks, pink snout and amber eye; the boar's deep shaggy trunk; the fox's head, white muzzle and two ears; the teal cloak; the golden shoulder plate; the chest with its same heap, as long as the boar's back from shoulder to rump. Do not draw a figure smaller to make room: every pose fits in its place. Everything faces right, in the same three-quarter side view as figure 1, unless a pose says otherwise.
+
+THE GROUND: there is no ground drawn. Every hoof that a pose calls planted stands on one same invisible horizontal line, a little below the lowest hoof of figure 1.
+
+THE ACT, left to right in figures 2 to 5: the end of the boar's tusk charge and its slow stop. In all four the fox holds no weapon.
+
+2. The impact: both forelegs are planted and the boar's head is tossed sharply UP and to the right, the snout high, both tusks hooking upward through the air at the top of their swing, the mouth open; the hindquarters are lifted by the stop, both hind hooves a little off the ground. The fox is thrown forward and up, half out of the saddle, holding on by the reins with both hands; the chest's heap jolts.
+3. The skid after it: the boar slides with all four legs braced stiff, the forelegs out in front and the hind legs set wide, all four hooves planted, the trunk leaning back, the head coming down, the mouth open. The fox drops back into the saddle, pulling on the reins with both hands; the cloak falls.
+4. Staggering: the boar takes one heavy slow step, three hooves planted and the near foreleg lifted and bent, the head hanging low, the mouth open, blowing hard, the flanks swollen. The fox sits back, one hand on the reins, the other wiping its brow, looking ahead to the right, its tongue out.
+5. Coming to a stand: the boar stands on all four planted hooves, the legs braced a little apart, the head low, the mouth open. The fox sits upright and has begun to turn its head back to the left to look over its shoulder, its ears going flat; the tail hangs down behind, the cloak hangs straight.
+
+THE COINS: in every figure exactly two small gold coins hang in the air close behind the chest, as in figure 1. Never more, never a stream, and never a coin on the ground.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no dirt clods, no skid marks, no motion lines, no speed streaks, no glow, no sparkle stars, no breath cloud, no spit, no blood, no text, no letters, no numbers, no labels, no frames, no borders. No gate, no wall, no post.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere but the boar's own snout and tongue; warm glows are amber, orange or gold.
+```
+
+### `original/t1_shy.png`
+
+Passed in: `passed-in/whole-five.png` alone.
+
+```
+Image 1 is a sprite sheet on a transparent background that shows the same figure five times in one row: a red fox with a white muzzle, in a teal cloak flecked with gold and gold-trimmed armour, its hood down behind its head and both ears showing, riding a big tusked shaggy brown wild boar at the gallop on a low brown leather saddle over a dark red saddle cloth; strapped on the boar's back directly behind the fox is one open iron-bound wooden treasure chest heaped with gold coins, two jewelled crowns, a gold goblet and gems; the fox's bushy orange tail with its white tip streams out to the left under the chest, and two small gold coins hang in the air behind the chest.
+
+Redraw this sheet with exactly five figures in one row, each standing where a figure of image 1 stands, with clear empty space between them. FIGURE 1, the leftmost, STAYS EXACTLY AS IT IS IN IMAGE 1: the same place, the same size, the same pose, nothing changed.
+
+FIGURES 2, 3, 4 AND 5 are the same fox on the same boar with the same chest, DRAWN AT EXACTLY THE SCALE OF FIGURE 1, in four new poses. In each of them these are exactly as large and painted exactly as in figure 1: the boar's head with its two pale tusks, pink snout and amber eye; the boar's deep shaggy trunk; the fox's head, white muzzle and two ears; the teal cloak; the golden shoulder plate; the chest with its same heap, as long as the boar's back from shoulder to rump. Do not draw a figure smaller to make room: every pose fits in its place. Everything faces right, in the same three-quarter side view as figure 1, unless a pose says otherwise.
+
+THE GROUND: there is no ground drawn. Every hoof that a pose calls planted stands on one same invisible horizontal line, a little below the lowest hoof of figure 1.
+
+THE ACT, left to right in figures 2 to 5: something has stepped into the boar's path and the boar shies: it rears, squeals, comes down sideways and stops. The fox holds no weapon.
+
+2. Rearing: the boar rears up on its hind legs, both hind hooves planted, its trunk tilted up at about forty-five degrees, both forelegs lifted and pawing in the air in front of its chest, the head thrown up and back, the mouth wide open in a squeal, the eye rolling white. The fox is thrown back against the chest, one hand on the reins; the cloak and the tail hang down behind.
+3. The fox clutches the chest: the boar is still reared at the top of the rear, exactly as in figure 2. The fox has let go of the reins and twisted round to throw BOTH ARMS AROUND THE CHEST to hold it on, its eyes wide and round with white showing, its ears flat, its mouth open in alarm; the chest tilts backward.
+4. Landing sideways: the boar comes down hard on its forelegs, twisted toward the viewer: both fore hooves planted with the knees bent, the hindquarters skewed round behind and still in the air, the head turned away to the left as it shies from what is in front of it. The fox hangs on to the chest with one arm and the reins with the other, its body flung sideways.
+5. Stopping: the boar stands on all four planted hooves with its legs splayed wide, its head swinging low, the mouth open, blowing. The fox pushes itself upright off the chest with one hand, its ears flat and its eyes still wide, looking back to the left over its shoulder.
+
+THE COINS: figures 2 and 3, exactly three small gold coins slide off the back of the chest into the air behind it; figure 4, a loose spray of exactly six small gold coins flies up from the chest, close above it; figure 5, exactly two coins hang close behind the chest. Never a stream, and never a coin on the ground.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no dirt clods, no skid marks, no motion lines, no speed streaks, no glow, no sparkle stars, no breath cloud, no spit, no blood, no text, no letters, no numbers, no labels, no frames, no borders. No gate, no wall, no post.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere but the boar's own snout and tongue; warm glows are amber, orange or gold.
+```
+
+### `original/t1_open.png`
+
+Passed in: `passed-in/whole-five.png` alone.
+
+```
+Image 1 is a sprite sheet on a transparent background that shows the same figure five times in one row: a red fox with a white muzzle, in a teal cloak flecked with gold and gold-trimmed armour, its hood down behind its head and both ears showing, riding a big tusked shaggy brown wild boar at the gallop on a low brown leather saddle over a dark red saddle cloth; strapped on the boar's back directly behind the fox is one open iron-bound wooden treasure chest heaped with gold coins, two jewelled crowns, a gold goblet and gems; the fox's bushy orange tail with its white tip streams out to the left under the chest, and two small gold coins hang in the air behind the chest.
+
+Redraw this sheet with exactly five figures in one row, each standing where a figure of image 1 stands, with clear empty space between them. FIGURE 1, the leftmost, STAYS EXACTLY AS IT IS IN IMAGE 1: the same place, the same size, the same pose, nothing changed.
+
+FIGURES 2, 3, 4 AND 5 are the same fox on the same boar with the same chest, DRAWN AT EXACTLY THE SCALE OF FIGURE 1, in four new poses. In each of them these are exactly as large and painted exactly as in figure 1: the boar's head with its two pale tusks, pink snout and amber eye; the boar's deep shaggy trunk; the fox's head, white muzzle and two ears; the teal cloak; the golden shoulder plate; the chest with its same heap, as long as the boar's back from shoulder to rump. Do not draw a figure smaller to make room: every pose fits in its place. Everything faces right, in the same three-quarter side view as figure 1, unless a pose says otherwise.
+
+THE GROUND: there is no ground drawn. Every hoof that a pose calls planted stands on one same invisible horizontal line, a little below the lowest hoof of figure 1.
+
+Figures 2 and 3 are one standing pose at two moments of a breath; figures 4 and 5 are two moments of a flinch at the run. The fox holds no weapon.
+
+2. Halted and blowing, breath out: the boar has skidded to a halt and stands still on all four planted hooves, the four legs braced a little apart, the head low, the mouth open, the flanks drawn in. The fox sits upright in the saddle and looks back over its shoulder to the left, its muzzle seen in profile pointing left over the chest, its ears pressed flat back against its head, the eyes wide; the tail hangs down behind, the cloak hangs straight.
+3. The same pose, breath in: figure 2 again, exactly where and as it stands, as if traced, with only these changes: the boar's flanks and ribs are swollen outward and its back is a little higher, its head is lifted a little, its mouth is open wider; the fox's tail has flicked up and curls behind the chest. Hooves, legs, fox, cloak and chest are exactly as in figure 2.
+4. The fox ducks: the boar gallops exactly as in figure 1, legs and all. The fox has ducked down flat behind the boar's neck, its head pulled down between its shoulders, its eyes squeezed shut, its ears flat, one arm thrown up over its head; the cloak billows up behind it.
+5. The boar squeals: the boar still at the gallop with its legs as in figure 1, but its head is thrown up and back, the mouth wide open in a squeal, the eye squeezed shut, the bristles along the spine raised. The fox is still ducked low as in figure 4, peering out with one eye open.
+
+THE COINS: in every figure exactly two small gold coins hang in the air close behind the chest, as in figure 1. Never more, never a stream, and never a coin on the ground.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no dirt clods, no skid marks, no motion lines, no speed streaks, no glow, no sparkle stars, no breath cloud, no spit, no blood, no text, no letters, no numbers, no labels, no frames, no borders. No gate, no wall, no post.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere but the boar's own snout and tongue; warm glows are amber, orange or gold.
+```
+
+### `original/t1_enter.png`
+
+Passed in: `passed-in/whole-five.png` alone.
+
+```
+Image 1 is a sprite sheet on a transparent background that shows the same figure five times in one row: a red fox with a white muzzle, in a teal cloak flecked with gold and gold-trimmed armour, its hood down behind its head and both ears showing, riding a big tusked shaggy brown wild boar at the gallop on a low brown leather saddle over a dark red saddle cloth; strapped on the boar's back directly behind the fox is one open iron-bound wooden treasure chest heaped with gold coins, two jewelled crowns, a gold goblet and gems; the fox's bushy orange tail with its white tip streams out to the left under the chest, and two small gold coins hang in the air behind the chest.
+
+Redraw this sheet with exactly five figures in one row, each standing where a figure of image 1 stands, with clear empty space between them. FIGURE 1, the leftmost, STAYS EXACTLY AS IT IS IN IMAGE 1: the same place, the same size, the same pose, nothing changed.
+
+FIGURES 2, 3, 4 AND 5 are the same fox on the same boar with the same chest, DRAWN AT EXACTLY THE SCALE OF FIGURE 1, in four new poses. In each of them these are exactly as large and painted exactly as in figure 1: the boar's head with its two pale tusks, pink snout and amber eye; the boar's deep shaggy trunk; the fox's head, white muzzle and two ears; the teal cloak; the golden shoulder plate; the chest with its same heap, as long as the boar's back from shoulder to rump. Do not draw a figure smaller to make room: every pose fits in its place. Everything faces right, in the same three-quarter side view as figure 1, unless a pose says otherwise.
+
+THE GROUND: there is no ground drawn. Every hoof that a pose calls planted stands on one same invisible horizontal line, a little below the lowest hoof of figure 1.
+
+THE ACT, left to right in figures 2 to 5: the fox and the boar burst into an arena and pull up. The fox holds no weapon.
+
+2. Bursting in at full gallop: the boar at full stretch, all four hooves off the ground, the forelegs reaching far forward, the hind legs far back, the head low and thrust forward. The fox crouches low over the boar's neck with a wide grin; the cloak and the tail stream straight back.
+3. The skid: the boar brakes hard, both forelegs stiff and braced far out in front with both fore hooves planted, its haunches dropped low and its hind legs folded under the rump, the rump almost sitting, the head thrown up and back, the mouth open. The fox is thrown forward against the boar's neck, one hand gripping the reins, the other flung back to hold the chest; the cloak and the tail swing forward.
+4. The look round: the boar stands still on all four planted hooves, legs braced a little apart, head level, snorting. The fox sits upright, turns its head and shoulders to look back to the left over its shoulder, and GRINS slyly with its teeth showing, its ears pricked; the tail curls up behind.
+5. Pawing the ground: the boar stands with three hooves planted and its near foreleg lifted and bent, the hoof scraping backward; its head is lowered with the tusks pointing forward and down. The fox leans forward over the boar's neck, looking ahead to the right, narrow-eyed, both hands on the reins.
+
+THE COINS: figure 2, a loose spray of exactly six small gold coins flies up and back from the chest, close above and behind it; figures 3, 4 and 5, exactly two coins hang close behind the chest. Never a stream, and never a coin on the ground.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no dirt clods, no skid marks, no motion lines, no speed streaks, no glow, no sparkle stars, no breath cloud, no spit, no blood, no text, no letters, no numbers, no labels, no frames, no borders. No gate, no wall, no post.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere but the boar's own snout and tongue; warm glows are amber, orange or gold.
+```
+
+### `original/t1_flee.png`
+
+Passed in: `passed-in/whole-five.png` alone.
+
+```
+Image 1 is a sprite sheet on a transparent background that shows the same figure five times in one row: a red fox with a white muzzle, in a teal cloak flecked with gold and gold-trimmed armour, its hood down behind its head and both ears showing, riding a big tusked shaggy brown wild boar at the gallop on a low brown leather saddle over a dark red saddle cloth; strapped on the boar's back directly behind the fox is one open iron-bound wooden treasure chest heaped with gold coins, two jewelled crowns, a gold goblet and gems; the fox's bushy orange tail with its white tip streams out to the left under the chest, and two small gold coins hang in the air behind the chest.
+
+Redraw this sheet with exactly five figures in one row, each standing where a figure of image 1 stands, with clear empty space between them. FIGURE 1, the leftmost, STAYS EXACTLY AS IT IS IN IMAGE 1: the same place, the same size, the same pose, nothing changed.
+
+FIGURES 2, 3, 4 AND 5 are the same fox on the same boar with the same chest, DRAWN AT EXACTLY THE SCALE OF FIGURE 1, in four new poses. In each of them these are exactly as large and painted exactly as in figure 1: the boar's head with its two pale tusks, pink snout and amber eye; the boar's deep shaggy trunk; the fox's head, white muzzle and two ears; the teal cloak; the golden shoulder plate; the chest with its same heap, as long as the boar's back from shoulder to rump. Do not draw a figure smaller to make room: every pose fits in its place. Everything faces right, in the same three-quarter side view as figure 1, unless a pose says otherwise.
+
+THE GROUND: there is no ground drawn. Every hoof that a pose calls planted stands on one same invisible horizontal line, a little below the lowest hoof of figure 1.
+
+Figure 2 is the last moment of a flinch at the run; figures 3 to 5 are the fox's escape, left to right. The fox holds no weapon.
+
+2. The coin spurt: the boar gallops exactly as in figure 1, legs and all. The chest has been jolted hard and tilts back; the fox, sitting as in figure 1, glances back at it over its shoulder with a wince, one hand reaching back to the chest's rim.
+3. The fox points the way: the boar gallops exactly as in figure 1. The fox rises in the saddle and stretches its forward arm out straight ahead, POINTING to the right with one gloved finger, its mouth open in a yip, its ears pricked forward; the other hand holds the reins.
+4. The full sprint: the boar runs faster than in figure 1, flat out and stretched to its longest, the trunk low and level, all four hooves off the ground, the forelegs reaching far forward and the hind legs stretched far back, the head thrust forward, the ears laid back. The fox lies low along the boar's neck, both hands on the reins; the cloak and the tail stream straight back, level.
+5. Gone, waving its tail: the boar exactly as in figure 4, at the full sprint. The fox has turned round in the saddle to look back to the left, laughing with its mouth open and its eyes shut, and its bushy orange tail with the white tip is raised HIGH above the chest and curled over like a waving flag; one hand is lifted in a mocking wave beside its head, the other holds the reins.
+
+THE COINS: figure 2, a spurt of exactly five small gold coins jumps straight up out of the chest, close above it; figures 3, 4 and 5, exactly two coins hang close behind the chest. Never a stream, and never a coin on the ground.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no dirt clods, no skid marks, no motion lines, no speed streaks, no glow, no sparkle stars, no breath cloud, no spit, no blood, no text, no letters, no numbers, no labels, no frames, no borders. No gate, no wall, no post.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere but the boar's own snout and tongue; warm glows are amber, orange or gold.
+```
+
+### `original/t1_fall.png`
+
+Passed in: `passed-in/whole-five.png` alone.
+
+```
+Image 1 is a sprite sheet on a transparent background that shows the same figure five times in one row: a red fox with a white muzzle, in a teal cloak flecked with gold and gold-trimmed armour, its hood down behind its head and both ears showing, riding a big tusked shaggy brown wild boar at the gallop on a low brown leather saddle over a dark red saddle cloth; strapped on the boar's back directly behind the fox is one open iron-bound wooden treasure chest heaped with gold coins, two jewelled crowns, a gold goblet and gems; the fox's bushy orange tail with its white tip streams out to the left under the chest, and two small gold coins hang in the air behind the chest.
+
+Redraw this sheet with exactly five figures in one row, each standing where a figure of image 1 stands, with clear empty space between them. FIGURE 1, the leftmost, STAYS EXACTLY AS IT IS IN IMAGE 1: the same place, the same size, the same pose, nothing changed.
+
+FIGURES 2, 3, 4 AND 5 are the same fox on the same boar with the same chest, DRAWN AT EXACTLY THE SCALE OF FIGURE 1, in four new poses. In each of them these are exactly as large and painted exactly as in figure 1: the boar's head with its two pale tusks, pink snout and amber eye; the boar's deep shaggy trunk; the fox's head, white muzzle and two ears; the teal cloak; the golden shoulder plate; the chest with its same heap, as long as the boar's back from shoulder to rump. Do not draw a figure smaller to make room: every pose fits in its place. Everything faces right, in the same three-quarter side view as figure 1, unless a pose says otherwise.
+
+THE GROUND: there is no ground drawn. Every hoof that a pose calls planted stands on one same invisible horizontal line, a little below the lowest hoof of figure 1.
+
+THE ACT, left to right in figures 2 to 5: the boar goes down and the fox and its chest with it; it is their defeat. Each figure stays as wide as figure 1: the fox falls toward the viewer, never out in front of the boar's snout. The fox holds no weapon.
+
+2. The stumble: the boar's forelegs buckle at the knees, both knees down on the ground line, the snout dropping to the ground, the rump still up and the hind legs still driving, the eye squeezed shut. The fox is pitched forward over the boar's neck, its arms flung out, the reins flying loose, its eyes wide and its mouth open; the chest tips forward.
+3. The fox tumbles off: the boar is down on its chest and belly on the ground line, the legs folding under it, the head turned aside, the mouth open. The fox is in the air beside the boar's near shoulder, falling toward the viewer head over heels, upside down, the cloak flapping over it and the tail above it; the chest has broken its straps and slides off the boar's back toward the rump, tilted.
+4. The chest bursts open: the boar lies on its side on the ground line, the legs limp, the eye shut, the tongue out. The fox lies sprawled on its back on the ground line against the boar's near flank, in front of its belly, limbs spread, the eyes shut, the tail limp. The chest has hit the ground behind the boar's rump and split: its lid is off and its planks are sprung apart, and the two crowns, the goblet and a burst of coins fly up out of it, all of them in the air above it.
+5. Still: the boar lies on its side exactly as in figure 4. The fox lies on its back exactly as in figure 4. The chest lies broken open on its side behind the boar's rump, EMPTY and dark inside. The crowns and the goblet are gone.
+
+THE COINS: figure 2, exactly three coins tumble behind the chest; figure 3, a short pour of exactly five coins falls from the tilted chest through the air; figure 4, a burst of exactly ten small gold coins in the air above the split chest; figure 5, exactly three coins still in the air low above the broken chest, falling. In no figure does a coin, a crown or a goblet lie on the ground.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no dirt clods, no skid marks, no motion lines, no speed streaks, no glow, no sparkle stars, no breath cloud, no spit, no blood, no text, no letters, no numbers, no labels, no frames, no borders. No gate, no wall, no post.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere but the boar's own snout and tongue; warm glows are amber, orange or gold.
 ```

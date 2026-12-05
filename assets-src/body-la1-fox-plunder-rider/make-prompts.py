@@ -283,6 +283,87 @@ There is no boar, no saddle and no rein anywhere; under the fox's seat and the c
 
 """ + RIDER_TAIL)
 
+# THE BAKED CLIPS (the lead's ruling of Dec 5, 2026, 4:27 AM MT: `every other clip one baked key (entry, opening pose,
+# flinch, death, Head Off, Wheel and Gore, where the boar plants)`): the Fox whole, boar, rider and chest in one key.
+# Each is an EDIT of passed-in/whole-five.png passed in alone (made by whole-five.py from the part's own cut keys: the
+# Fox as the game lays him at the run, five times in a row), so that the body, the look and the size are the run's.
+# FIGURE 1 OF EVERY SHEET IS ASKED UNCHANGED: it is the yardstick cut-keys.py lays over whole-five.png's figure 1 to
+# find the take's one factor, and no key. These supersede t1_entry, t1_death, t1_goretell, t1_gorestrike and t1_headoff
+# above, which were written at 4:16 AM for the approved crop and were NEVER ASKED. The card: l.160 to l.183.
+BAKED_HEAD = ("""Image 1 is a sprite sheet on a transparent background that shows the same figure five times in one row: a red fox with a white muzzle, in a teal cloak flecked with gold and gold-trimmed armour, its hood down behind its head and both ears showing, riding a big tusked shaggy brown wild boar at the gallop on a low brown leather saddle over a dark red saddle cloth; strapped on the boar's back directly behind the fox is one open iron-bound wooden treasure chest heaped with gold coins, two jewelled crowns, a gold goblet and gems; the fox's bushy orange tail with its white tip streams out to the left under the chest, and two small gold coins hang in the air behind the chest.
+
+Redraw this sheet with exactly five figures in one row, each standing where a figure of image 1 stands, with clear empty space between them. FIGURE 1, the leftmost, STAYS EXACTLY AS IT IS IN IMAGE 1: the same place, the same size, the same pose, nothing changed.
+
+FIGURES 2, 3, 4 AND 5 are the same fox on the same boar with the same chest, DRAWN AT EXACTLY THE SCALE OF FIGURE 1, in four new poses. In each of them these are exactly as large and painted exactly as in figure 1: the boar's head with its two pale tusks, pink snout and amber eye; the boar's deep shaggy trunk; the fox's head, white muzzle and two ears; the teal cloak; the golden shoulder plate; the chest with its same heap, as long as the boar's back from shoulder to rump. Do not draw a figure smaller to make room: every pose fits in its place. Everything faces right, in the same three-quarter side view as figure 1, unless a pose says otherwise.
+
+THE GROUND: there is no ground drawn. Every hoof that a pose calls planted stands on one same invisible horizontal line, a little below the lowest hoof of figure 1.
+""")
+BAKED_TAIL = ("""Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no dirt clods, no skid marks, no motion lines, no speed streaks, no glow, no sparkle stars, no breath cloud, no spit, no blood, no text, no letters, no numbers, no labels, no frames, no borders. No gate, no wall, no post.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere but the boar's own snout and tongue; warm glows are amber, orange or gold.""")
+TWO_COINS = "THE COINS: in every figure exactly two small gold coins hang in the air close behind the chest, as in figure 1. Never more, never a stream, and never a coin on the ground."
+
+
+def baked(act, poses, coins=TWO_COINS):
+    return BAKED_HEAD + "\n" + act + "\n\n" + poses + "\n\n" + coins + "\n\n" + BAKED_TAIL
+
+
+WHOLE['t1_gore.png'] = baked(
+    "THE ACT, left to right in figures 2 to 5: the boar stops dead, wheels round and lowers its tusks, then charges. In all four the fox CLINGS ON and holds no weapon.",
+    """2. Planting: the boar has stopped dead in its run. Both forelegs are planted, stiff and straight, close together under its chest; the stop throws its weight forward, so the trunk tilts down toward the head and the hindquarters lift, both hind legs bent and a little off the ground. The mouth is open. The fox is thrown forward and hauls back hard on the reins with both hands, leaning back, its ears flat; the cloak's hem and the tail swing forward.
+3. Wheeling: the boar is caught in the middle of a tight turn on its planted forelegs. Its trunk is bent in a curve: the head and shoulders are turned toward the viewer and to the right, the snout pointing a little out of the picture, both tusks seen; the hindquarters skid round behind it to the left, both hind hooves planted and sliding, the hind legs spread. The fox clings low against the boar's neck with both arms, its ears flat; the cloak and the tail whip round behind.
+4. Head down, ready to charge, a held pose: the boar faces right and stands on all four planted hooves, the forelegs bent and the shoulders dropped low, the hind legs coiled under the rump; the head is lowered almost to the ground line with BOTH PALE TUSKS POINTING STRAIGHT FORWARD to the right, the amber eye glaring up from under the brow, the bristles along the spine raised in a crest. The fox lies flat along the boar's neck, clinging with both hands in the bristles, its head low behind the boar's head, ears flat, grinning.
+5. The charge, travelling: the boar runs flat out with its head held down below the line of its back and both pale tusks pointing straight forward to the right like two spear points; all four hooves are off the ground, the forelegs reaching forward, the hind legs stretched back, the trunk low, long and level, the bristles along the spine raised. The fox lies flat along the boar's neck, clinging with both hands, ears flat; the cloak and the tail stream straight back.""")
+
+WHOLE['t1_gorehit.png'] = baked(
+    "THE ACT, left to right in figures 2 to 5: the end of the boar's tusk charge and its slow stop. In all four the fox holds no weapon.",
+    """2. The impact: both forelegs are planted and the boar's head is tossed sharply UP and to the right, the snout high, both tusks hooking upward through the air at the top of their swing, the mouth open; the hindquarters are lifted by the stop, both hind hooves a little off the ground. The fox is thrown forward and up, half out of the saddle, holding on by the reins with both hands; the chest's heap jolts.
+3. The skid after it: the boar slides with all four legs braced stiff, the forelegs out in front and the hind legs set wide, all four hooves planted, the trunk leaning back, the head coming down, the mouth open. The fox drops back into the saddle, pulling on the reins with both hands; the cloak falls.
+4. Staggering: the boar takes one heavy slow step, three hooves planted and the near foreleg lifted and bent, the head hanging low, the mouth open, blowing hard, the flanks swollen. The fox sits back, one hand on the reins, the other wiping its brow, looking ahead to the right, its tongue out.
+5. Coming to a stand: the boar stands on all four planted hooves, the legs braced a little apart, the head low, the mouth open. The fox sits upright and has begun to turn its head back to the left to look over its shoulder, its ears going flat; the tail hangs down behind, the cloak hangs straight.""")
+
+WHOLE['t1_shy.png'] = baked(
+    "THE ACT, left to right in figures 2 to 5: something has stepped into the boar's path and the boar shies: it rears, squeals, comes down sideways and stops. The fox holds no weapon.",
+    """2. Rearing: the boar rears up on its hind legs, both hind hooves planted, its trunk tilted up at about forty-five degrees, both forelegs lifted and pawing in the air in front of its chest, the head thrown up and back, the mouth wide open in a squeal, the eye rolling white. The fox is thrown back against the chest, one hand on the reins; the cloak and the tail hang down behind.
+3. The fox clutches the chest: the boar is still reared at the top of the rear, exactly as in figure 2. The fox has let go of the reins and twisted round to throw BOTH ARMS AROUND THE CHEST to hold it on, its eyes wide and round with white showing, its ears flat, its mouth open in alarm; the chest tilts backward.
+4. Landing sideways: the boar comes down hard on its forelegs, twisted toward the viewer: both fore hooves planted with the knees bent, the hindquarters skewed round behind and still in the air, the head turned away to the left as it shies from what is in front of it. The fox hangs on to the chest with one arm and the reins with the other, its body flung sideways.
+5. Stopping: the boar stands on all four planted hooves with its legs splayed wide, its head swinging low, the mouth open, blowing. The fox pushes itself upright off the chest with one hand, its ears flat and its eyes still wide, looking back to the left over its shoulder.""",
+    "THE COINS: figures 2 and 3, exactly three small gold coins slide off the back of the chest into the air behind it; figure 4, a loose spray of exactly six small gold coins flies up from the chest, close above it; figure 5, exactly two coins hang close behind the chest. Never a stream, and never a coin on the ground.")
+
+WHOLE['t1_open.png'] = baked(
+    "Figures 2 and 3 are one standing pose at two moments of a breath; figures 4 and 5 are two moments of a flinch at the run. The fox holds no weapon.",
+    """2. Halted and blowing, breath out: the boar has skidded to a halt and stands still on all four planted hooves, the four legs braced a little apart, the head low, the mouth open, the flanks drawn in. The fox sits upright in the saddle and looks back over its shoulder to the left, its muzzle seen in profile pointing left over the chest, its ears pressed flat back against its head, the eyes wide; the tail hangs down behind, the cloak hangs straight.
+3. The same pose, breath in: figure 2 again, exactly where and as it stands, as if traced, with only these changes: the boar's flanks and ribs are swollen outward and its back is a little higher, its head is lifted a little, its mouth is open wider; the fox's tail has flicked up and curls behind the chest. Hooves, legs, fox, cloak and chest are exactly as in figure 2.
+4. The fox ducks: the boar gallops exactly as in figure 1, legs and all. The fox has ducked down flat behind the boar's neck, its head pulled down between its shoulders, its eyes squeezed shut, its ears flat, one arm thrown up over its head; the cloak billows up behind it.
+5. The boar squeals: the boar still at the gallop with its legs as in figure 1, but its head is thrown up and back, the mouth wide open in a squeal, the eye squeezed shut, the bristles along the spine raised. The fox is still ducked low as in figure 4, peering out with one eye open.""")
+
+WHOLE['t1_enter.png'] = baked(
+    "THE ACT, left to right in figures 2 to 5: the fox and the boar burst into an arena and pull up. The fox holds no weapon.",
+    """2. Bursting in at full gallop: the boar at full stretch, all four hooves off the ground, the forelegs reaching far forward, the hind legs far back, the head low and thrust forward. The fox crouches low over the boar's neck with a wide grin; the cloak and the tail stream straight back.
+3. The skid: the boar brakes hard, both forelegs stiff and braced far out in front with both fore hooves planted, its haunches dropped low and its hind legs folded under the rump, the rump almost sitting, the head thrown up and back, the mouth open. The fox is thrown forward against the boar's neck, one hand gripping the reins, the other flung back to hold the chest; the cloak and the tail swing forward.
+4. The look round: the boar stands still on all four planted hooves, legs braced a little apart, head level, snorting. The fox sits upright, turns its head and shoulders to look back to the left over its shoulder, and GRINS slyly with its teeth showing, its ears pricked; the tail curls up behind.
+5. Pawing the ground: the boar stands with three hooves planted and its near foreleg lifted and bent, the hoof scraping backward; its head is lowered with the tusks pointing forward and down. The fox leans forward over the boar's neck, looking ahead to the right, narrow-eyed, both hands on the reins.""",
+    "THE COINS: figure 2, a loose spray of exactly six small gold coins flies up and back from the chest, close above and behind it; figures 3, 4 and 5, exactly two coins hang close behind the chest. Never a stream, and never a coin on the ground.")
+
+WHOLE['t1_flee.png'] = baked(
+    "Figure 2 is the last moment of a flinch at the run; figures 3 to 5 are the fox's escape, left to right. The fox holds no weapon.",
+    """2. The coin spurt: the boar gallops exactly as in figure 1, legs and all. The chest has been jolted hard and tilts back; the fox, sitting as in figure 1, glances back at it over its shoulder with a wince, one hand reaching back to the chest's rim.
+3. The fox points the way: the boar gallops exactly as in figure 1. The fox rises in the saddle and stretches its forward arm out straight ahead, POINTING to the right with one gloved finger, its mouth open in a yip, its ears pricked forward; the other hand holds the reins.
+4. The full sprint: the boar runs faster than in figure 1, flat out and stretched to its longest, the trunk low and level, all four hooves off the ground, the forelegs reaching far forward and the hind legs stretched far back, the head thrust forward, the ears laid back. The fox lies low along the boar's neck, both hands on the reins; the cloak and the tail stream straight back, level.
+5. Gone, waving its tail: the boar exactly as in figure 4, at the full sprint. The fox has turned round in the saddle to look back to the left, laughing with its mouth open and its eyes shut, and its bushy orange tail with the white tip is raised HIGH above the chest and curled over like a waving flag; one hand is lifted in a mocking wave beside its head, the other holds the reins.""",
+    "THE COINS: figure 2, a spurt of exactly five small gold coins jumps straight up out of the chest, close above it; figures 3, 4 and 5, exactly two coins hang close behind the chest. Never a stream, and never a coin on the ground.")
+
+WHOLE['t1_fall.png'] = baked(
+    "THE ACT, left to right in figures 2 to 5: the boar goes down and the fox and its chest with it; it is their defeat. Each figure stays as wide as figure 1: the fox falls toward the viewer, never out in front of the boar's snout. The fox holds no weapon.",
+    """2. The stumble: the boar's forelegs buckle at the knees, both knees down on the ground line, the snout dropping to the ground, the rump still up and the hind legs still driving, the eye squeezed shut. The fox is pitched forward over the boar's neck, its arms flung out, the reins flying loose, its eyes wide and its mouth open; the chest tips forward.
+3. The fox tumbles off: the boar is down on its chest and belly on the ground line, the legs folding under it, the head turned aside, the mouth open. The fox is in the air beside the boar's near shoulder, falling toward the viewer head over heels, upside down, the cloak flapping over it and the tail above it; the chest has broken its straps and slides off the boar's back toward the rump, tilted.
+4. The chest bursts open: the boar lies on its side on the ground line, the legs limp, the eye shut, the tongue out. The fox lies sprawled on its back on the ground line against the boar's near flank, in front of its belly, limbs spread, the eyes shut, the tail limp. The chest has hit the ground behind the boar's rump and split: its lid is off and its planks are sprung apart, and the two crowns, the goblet and a burst of coins fly up out of it, all of them in the air above it.
+5. Still: the boar lies on its side exactly as in figure 4. The fox lies on its back exactly as in figure 4. The chest lies broken open on its side behind the boar's rump, EMPTY and dark inside. The crowns and the goblet are gone.""",
+    "THE COINS: figure 2, exactly three coins tumble behind the chest; figure 3, a short pour of exactly five coins falls from the tilted chest through the air; figure 4, a burst of exactly ten small gold coins in the air above the split chest; figure 5, exactly three coins still in the air low above the broken chest, falling. In no figure does a coin, a crown or a goblet lie on the ground.")
+
+
 
 def main():
     path = os.path.join(HERE, 'original', 'prompts.json')

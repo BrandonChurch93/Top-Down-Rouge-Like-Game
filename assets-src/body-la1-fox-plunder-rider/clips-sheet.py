@@ -72,6 +72,7 @@ def main():
     level = json.load(open(os.path.join(ROOT, 'src/world/bodies/plan-lines.json')))['values']['edge_contour_alpha_pct']['value'] / 100 * 255
     over = spec['layers']['over']
     cells = cl['cells']                                                  # [{rider, boar, say}] or [{key, say}]
+    cell_w, cell_at = cl.get('cellWideL', CELL_W_L), cl.get('cellAnchorL', CELL_AT_L)   # a sheet of wider keys (a stretched flight) names a wider cell
     for c in cells:
         for k in ('rider', 'boar', 'key'):
             if k in c and c[k] not in index: LS.stop(f"{c[k]} is no key of the part")
@@ -147,7 +148,7 @@ def main():
         kx, ky = (kn['x'] - (v['x'] - v['w'] / 2)) * per, (kn['y'] - (v['y'] - v['h'] / 2)) * per
         F = per / px_L
         if per_wide is None: per_wide = per
-        cw, ch = round(CELL_W_L * per), round((CELL_UP_L + CELL_DOWN_L) * per)
+        cw, ch = round(cell_w * per), round((CELL_UP_L + CELL_DOWN_L) * per)
         x0, y0 = round(kx + fl['besideL'] * per), round(ky - (fl['groundUpL'] + CELL_UP_L) * per)
         if x0 < 0 or x0 + cw > still.width or y0 < 0 or y0 + ch > still.height: LS.stop(f'{win}: the cell leaves the still')
         floor = still.crop((x0, y0, x0 + cw, y0 + ch))
@@ -156,7 +157,7 @@ def main():
         drawn, sizes = [], []
         for c, comp in zip(cells, comps):
             s = LS.scaled(comp.crop(box), F)
-            cell = floor.copy(); cell.paste(s, (round(CELL_AT_L * per) - at[0], gy - at[1]), s)
+            cell = floor.copy(); cell.paste(s, (round(cell_at * per) - at[0], gy - at[1]), s)
             d = np.abs(np.asarray(cell).astype(int) - np.asarray(floor).astype(int)).sum(-1) > 24
             dy_, dx_ = np.where(d)
             a = np.asarray(comp)[..., 3] > 0
