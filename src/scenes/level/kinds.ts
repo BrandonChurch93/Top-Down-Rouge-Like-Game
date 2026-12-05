@@ -73,7 +73,12 @@ export interface DrawItem {
   facing: 1 | -1;
   /** The row inside the kind: a body's look, a hazard's shape, a gem's tier, a pickup's kind, a ring's cause. */
   look: string;
-  /** An enemy's form; a hazard's phase (`tell` or `live`); a chest's source; a damage class where it colours. */
+  /**
+   * An enemy's form; a hazard's phase (`tell` or `live`); a chest's source; a damage class where it colours.
+   * A status mark: the form of the body it stands on (the lead's ruling of Dec 5, 2026, 7:43 AM MT), but the
+   * ice (STATUS_FROZEN), which says '' while the bodies' painter names its ice for that form alone
+   * (src/world/bodies/ice.ts, FROZEN_ITEM.form): a need of the bodies' part.
+   */
   form: string;
   /** A share from 0 to 1: how far a tell has run, how much of a mark's life is spent. */
   t: number;

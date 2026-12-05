@@ -87,7 +87,9 @@ describe('the status marks of a body, items of their own (R62)', () => {
           expect(e, `body ${body.id}`).toBeDefined();
           expect(marks.map((m) => m.look), `body ${body.id} in ${name}`).toEqual(carried(state, e!));
           for (const m of marks) {
-            expect(m).toMatchObject({ id: body.id, x: body.x, y: body.y, size: e!.radius, facing: body.facing, flags: body.flags, form: '', t: 0 });
+            // Each mark says the body's form (the lead's ruling of Dec 5, 2026, 7:43 AM MT: "the status item says the
+            // bodys form word"), but for the ice, whose painter is listed for no form alone (status-form.test.ts).
+            expect(m).toMatchObject({ id: body.id, x: body.x, y: body.y, size: e!.radius, facing: body.facing, flags: body.flags, form: m.look === STATUS_FROZEN ? '' : e!.form, t: 0 });
             const of = STATUS_MARKS.find((s) => s.look === m.look);
             if (of) expect(m.flags & of.flag).not.toBe(0);
             // The ice: a stunned body by the rules (a Freeze writes stunUntil), and no stun mark beside it.
@@ -225,7 +227,7 @@ describe('the status marks of a body, items of their own (R62)', () => {
     paint('enemy', group.body.look, ANY, () => {});
     expect(laid()).toEqual({ body: true, marks: group.marks.map(() => false) });
     for (const [kind, look, form] of lines.splice(0)) unregister(kind, look, form);
-    for (const m of group.marks) paint('status', m.look, '', () => {});
+    for (const m of group.marks) paint('status', m.look, m.form, () => {});
     expect(laid()).toEqual({ body: false, marks: group.marks.map(() => true) });
   });
 

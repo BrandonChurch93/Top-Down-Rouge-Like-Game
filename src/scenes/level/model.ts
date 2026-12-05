@@ -8,7 +8,7 @@
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
 import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
-import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight,
@@ -31,6 +31,7 @@ import type { PropSignal } from './prop-sounds';
 import { BARRIER, BEAT_ESCAPE, HIT_BY_ENEMY, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
+import { ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, entryAngle, entryMarkDrawnL, spawnMarkTurn } from './entry-marks';
 import { inPaintedMark, markOutsetL } from './in-mark';
 import { wallCut } from './wall-clip';
 import { WALL_FOOT_FORM } from './wall-foot';
@@ -604,6 +605,11 @@ export class SceneModel {
     this.figuresPt = figuresPt ? { big: figuresPt.big, plain: figuresPt.plain } : null;
   }
 
+  /** One point of the screen in L at a picture, as the view sums it (view.ts, lay: the larger scale holds); nought for no screen. */
+  private pointLOf(cam: Camera): number {
+    return this.screenWidePt > 0 ? 1 / Math.max(this.screenWidePt / cam.w, this.screenTallPt / cam.h) : 0;
+  }
+
   /**
    * A damage figure is kept under the top interface's lower edge (the lead's order of Dec 4, 2026, 9:17 PM
    * MT, on the mapper's row O893: "a figure's place is kept under the top interface's lower edge by the
@@ -622,8 +628,7 @@ export class SceneModel {
     const viewTop = cam.y - cam.h / 2;
     if (it.y < viewTop) return;
     const edge = viewTop + state.view.base.hudTop * state.view.zoom;
-    // One point of the screen in L at this picture, as the view sums it (view.ts, lay: the larger scale holds).
-    const pointL = this.screenWidePt > 0 ? 1 / Math.max(this.screenWidePt / cam.w, this.screenTallPt / cam.h) : 0;
+    const pointL = this.pointLOf(cam);
     const over = figureTopOver(it, pointL, this.figuresPt);
     if (it.y - over < edge) it.y = edge + over;
   }
@@ -1890,7 +1895,7 @@ export class SceneModel {
       this.hazard(h, now, a, false, state.enemies);
       if (this.markLine && isLined(h)) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') lined.push(i);
     }
-    if (fight) this.wallMarks(state, fight, now, a);
+    if (fight) this.wallMarks(state, fight, now, a, this.pointLOf(cam));
 
     // The knight's weapons' shapes that lie on the ground (kit/REQUESTS.md R60; the lead's ruling of Dec 3,
     // 2026, 9:02 AM MT: "those two looks before the bodies"; kinds.ts, GROUND_SHAPE_LOOKS): under every body,
@@ -2170,6 +2175,9 @@ export class SceneModel {
         st.look = m.look;
         st.facing = facing;
         st.flags = flags;
+        // The body's form word, as a hit's spark says it (the lead's ruling of Dec 5, 2026, 7:43 AM MT, on
+        // the effects painter's ask: "so that the slowed mark of a big form can be laid at his heels").
+        st.form = e.form;
       }
       // No ice for a body under ground (the mapper's row O1217, ruled by the lead on Dec 4, 2026, 10:49 PM
       // MT: "no frozen item in the pose under ground"; the manager's BUILD-53 point 7 (c): "no ice is drawn
@@ -2194,6 +2202,7 @@ export class SceneModel {
         st.look = STATUS_RALLIED;
         st.facing = facing;
         st.flags = flags;
+        st.form = e.form;
         st.until = e.rallyUntil;
         st.stateSince = e.rallyRefreshedAt;
       }
@@ -2535,14 +2544,34 @@ export class SceneModel {
   }
 
   /**
-   * The entry marks of a boss's call on the ring wall (ENEMIES-bosses.md l.628, card G1: "six points of the
-   * ring wall"), shown from the call's tell to the end of its strike, as warnings: helpers enter there, the
-   * marks themselves hurt nobody. PICK (src/sim/contract/types.ts, BossFight.own: the contract gives the scene
-   * no word for the marks): they are read from the boss module's own bag, by the three keys of
-   * src/sim/boss/index.ts l.56 to l.64 (`marks`, `attack` 'warcry', `hazard`), on the lead's word that the
-   * marks are to be seen; a bag of another form shows no mark and stops nothing. A need of the contract.
+   * The entry marks of a boss's call on the ring wall, as warnings: helpers enter there, the marks themselves
+   * hurt nobody.
+   *  - A giant's (ENEMIES-bosses.md l.628, card G1: "six points of the ring wall"), shown from the call's
+   *    tell to the end of its strike. PICK (src/sim/contract/types.ts, BossFight.own: the contract gives the
+   *    scene no word for the marks): they are read from the boss module's own bag, by the three keys of
+   *    src/sim/boss/index.ts l.56 to l.64 (`marks`, `attack` 'warcry', `hazard`), on the lead's word that the
+   *    marks are to be seen; a bag of another form shows no mark and stops nothing. A need of the contract.
+   *  - A role's (the lead's order of Dec 5, 2026, 7:30 AM MT: "the scene hands the marks of
+   *    own.warlord.marks and own.skylord.marks to the marks painter as warning, look entry, as a giants"):
+   *    the Warlord's Call to Arms and the Skylord's Rookery Call, through the call's tell; at its end the
+   *    helpers step in and the marks are gone (src/sim/boss/warlord.ts l.929: "The strike has no time of its
+   *    own"; skylord.ts l.1290, callFliers at the tell's end). A NEW READING OF fight.own, ordered by name:
+   *    the role's bag under the role's own key (WARLORD_KEY, SKYLORD_KEY), its `phase` 'tell', `attack`
+   *    'call', `from`, `until` and `marks` (src/sim/boss/role.ts, LoopOwn). A need of the contract.
+   * Where each is drawn and how it is turned: entry-marks.ts (the lead's rulings of 7:30 and 7:36 AM MT).
    */
-  private wallMarks(state: State, fight: BossFight, now: number, alpha: number): void {
+  private wallMarks(state: State, fight: BossFight, now: number, alpha: number, pointL: number): void {
+    for (const key of ROLE_CALL_KEYS) {
+      const bag = fight.own[key];
+      if (bag === undefined || bag === null || typeof bag !== 'object' || Array.isArray(bag)) continue;
+      const marks = bag['marks'];
+      const from = bag['from'];
+      const until = bag['until'];
+      if (bag['phase'] !== ROLE_CALL.phase || bag['attack'] !== ROLE_CALL.attack || !Array.isArray(marks) || typeof from !== 'number' || typeof until !== 'number') continue;
+      const span = until - from;
+      this.entryMarks(fight, marks, ROLE_CALL.phase, span > 0 ? clamp01((now + alpha - from) / span) : 1, until, until, pointL);
+      return;
+    }
     const marks = fight.own['marks'];
     if (fight.own['attack'] !== 'warcry' || !Array.isArray(marks)) return;
     const id = fight.own['hazard'];
@@ -2555,18 +2584,32 @@ export class SceneModel {
       const span = call.liveAt - from;
       t = span > 0 ? clamp01((now + alpha - from) / span) : 1;
     }
+    this.entryMarks(fight, marks, call.phase, t, call.liveAt, call.endAt, pointL);
+  }
+
+  /**
+   * One `warning` of the look `entry` for each rules point of a call, the size the knight's radius. The
+   * rules point stays on the wall; the mark is drawn with its middle one drawn radius inward along the line
+   * to the ring's middle, and turned so that its notch faces that middle (entry-marks.ts). With no ring, or
+   * a point on the ring's middle, it is drawn where the rules have it.
+   */
+  private entryMarks(fight: BossFight, marks: readonly Json[], form: string, t: number, liveAt: number, endAt: number, pointL: number): void {
+    const ring = fight.ring;
+    const inward = entryMarkDrawnL(this.riderR, pointL);
     for (let k = 0; k < marks.length; k++) {
       const m = marks[k];
-      if (m === null || typeof m !== 'object' || Array.isArray(m)) continue;
+      if (m === null || m === undefined || typeof m !== 'object' || Array.isArray(m)) continue;
       const x = m['x'];
       const y = m['y'];
       if (typeof x !== 'number' || typeof y !== 'number') continue;
-      const it = this.item('warning', k, x, y, this.riderR);
+      const d = ring ? Math.hypot(ring.x - x, ring.y - y) : 0;
+      const it = ring && d > 0 ? this.item('warning', k, x + ((ring.x - x) / d) * inward, y + ((ring.y - y) / d) * inward, this.riderR) : this.item('warning', k, x, y, this.riderR);
       it.look = ENTRY_MARK_LOOK;
-      it.form = call.phase;
+      it.form = form;
       it.t = t;
-      it.liveAt = call.liveAt;
-      it.endAt = call.endAt;
+      it.liveAt = liveAt;
+      it.endAt = endAt;
+      if (ring && d > 0) it.angle = entryAngle(x, y, ring.x, ring.y);
     }
   }
 
@@ -2689,6 +2732,7 @@ export class SceneModel {
     // The rules' two ticks of the mark (kit/REQUESTS.md R29): a painter reckons a live mark's age by them.
     it.liveAt = h.liveAt;
     it.endAt = h.endAt;
+    let spawn = false;
     if (!shot && isNeutralHazard(h) && isSolidHazard(h)) {
       // The tell of a thing that will stand solid (kinds.ts, WARNING_SOLID): neutral, a look of its own, its
       // geometry said in `shape`.
@@ -2701,6 +2745,15 @@ export class SceneModel {
       it.kind = 'warning';
       it.look = WARNING_NEUTRAL;
       it.shape = shape;
+      // A boss's spawn mark (types.ts, the neutral mark `spot`: "a neutral broken circle where a body will
+      // stand"; today the lords' calling cards alone lay one for a boss, src/sim/boss/lords/frame.ts,
+      // neutralMark) arrives as the entry mark (the lead's ruling of Dec 5, 2026, 7:30 AM MT;
+      // LEAD-RULINGS.md LR328 (10): the two "name one mark"), its size the rules' radius; its turn below.
+      // PICK (the ruling names the lords' marks; a hazard says no lord): every `spot` on a whole circle whose
+      // owner is the boss. An enemy's `spot` (ENEMIES-behaviours.md l.367, the child spots) stays the
+      // neutral mark the marks' painter draws in toward its centre. To undo: this one line.
+      spawn = printed !== null && printed.kind === SPAWN_MARK && h.owner === 'boss' && s.kind === 'circle';
+      if (spawn) it.look = ENTRY_MARK_LOOK;
     } else if (!shot && isNeutralHazard(h)) {
       // A mark that hurts nobody and has no effect (kinds.ts, isNeutralHazard: it deals nothing): the
       // warning of an event (the director's ground mark), drawn as a notice. The ring's gap is read from the
@@ -2738,6 +2791,8 @@ export class SceneModel {
       const span = h.liveAt - from;
       it.t = span > 0 ? clamp01((now + alpha - from) / span) : 1;
     }
+    // A spawn mark turns in place over its tell and stands turned through its strike (entry-marks.ts).
+    if (spawn) it.angle = spawnMarkTurn(it.t);
   }
 
   /**
