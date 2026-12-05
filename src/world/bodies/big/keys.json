@@ -400,6 +400,39 @@
     "cough": 1,
     "blast": 4
    }
+  },
+  "body-la1-skull-banner-warchief": {
+   "pack": "la1",
+   "look": "enemy_la1_skull_banner_warchief",
+   "form": "boss",
+   "clips": {
+    "move": 4,
+    "rest": 3,
+    "open": 1,
+    "entry": 4,
+    "flinch": 3,
+    "death": 3,
+    "call-tell": 3,
+    "call-strike": 1,
+    "call-rec": 3,
+    "lunge": 1,
+    "roar-tell": 3,
+    "roar-strike": 1,
+    "roar-rec": 3,
+    "heave": 2,
+    "reave-tell": 3,
+    "reave-strike": 1,
+    "reave-rec": 3
+   }
+  },
+  "body-la1-warchief-standard": {
+   "pack": "la1",
+   "look": "enemy_la1_skull_banner_warchief",
+   "form": "part",
+   "clips": {
+    "stand": 3,
+    "lie": 1
+   }
   }
  }
 }

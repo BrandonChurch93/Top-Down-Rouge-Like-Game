@@ -1,0 +1,29 @@
+{
+ "note": "Which key stands where on the sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Skull-Banner Warchief of EN5 (EN5-2), standard in hand; the height of its BODY (the mantle's top to the boots, cut-keys.py `body_top`) sets the sheet's scale, as in assets-src/body-la1-skull-banner-warchief/, and it is not a key. The keys are the STANDARD ALONE: planted (three states of the banner and the jaw) and toppled. A planted key stands on the foot of its pole; 'stance' names the columns of the pole's foot on the sheet for the toppled key, whose foot is its left end: the foot stays where it was planted.",
+ "reference": {
+  "key": "EN5-2 Skull-Banner Warchief, the body (the mantle's top to the boots)",
+  "heightPx": 512
+ },
+ "canvas": {
+  "width": 1400,
+  "height": 1000,
+  "footX": 700,
+  "footY": 900
+ },
+ "steady": [],
+ "sheets": {
+  "t1_standard.png": [
+   "cal",
+   "stand-1",
+   "stand-2",
+   "stand-3",
+   "lie-1"
+  ]
+ },
+ "stance": {
+  "lie-1": [
+   1190,
+   1206
+  ]
+ }
+}

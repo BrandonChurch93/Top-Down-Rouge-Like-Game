@@ -108,8 +108,11 @@ export function even(keys: number, ticks: number, loop = false): Clip {
  */
 const WHOLE_WITHIN = 1e-9;
 
-/** The plan's `ceil` of a count of keys: the whole number it stands at, or the next one up. */
-function wholeKeys(count: number): number {
+/**
+ * The plan's `ceil` of a count of keys: the whole number it stands at, or the next one up. Exported: every count
+ * of tell keys of a big body asks this word and types no ceiling of its own (the lead's word of Dec 5, 2026).
+ */
+export function wholeKeys(count: number): number {
   const near = Math.round(count);
   return Math.abs(count - near) < WHOLE_WITHIN ? near : Math.ceil(count);
 }
