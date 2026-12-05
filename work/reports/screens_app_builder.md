@@ -2,6 +2,29 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## THE RIDE'S LIST, THE HAND-IN FOR T45: the same code on the join of t43, the second whole run alone. Dec 4, 2026, 10:38 PM MT
+
+src/data/MANIFEST.json does not move (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json` prints nothing).
+
+WHY A SECOND RUN: while the first whole run went (the entry below, on the cut af162fd8), origin/trial/t43 moved to e19d8229 (the rides and the packs made anew); found by `git fetch` at 9:04 PM MT. A hand-in holds the trial's head, so I merged it and ran again. T44 was cut at 10:03 PM MT without it; by the lead's word of 10:11 PM MT it rides T45 and no third run is asked.
+
+THE COMMITS over the entry below: 82a34625a, the merge of origin/trial/t43 e19d8229 (THE SECOND WHOLE RUN WAS ON THIS TREE, 8c8d7038); 956c6ff5d, the merge of origin/main aad6367d (main e72159e3 has the trial's own tree 5aff8961, MEASURED by `git rev-parse`; aad6367d over it is PROGRESS update 27 and adds 8 files of kit/ and work/lead/, none of src, tests, tools or config: READ by `git diff --name-only 82a34625a HEAD`; tsc 0 on it; NOT run again, STATED: no test names those files); this report's commit, the handed sha. No line of code is changed since 29a7bc71b.
+
+A FAULT OF MINE, mended before any push: a `git commit --amend` of mine ran after a merge that had failed for a missing blob and renamed the pushed merge 82a34625a on my machine; I set the branch back to 82a34625a (`git reset --soft`, the trees equal) before anything was pushed. Nothing was forced.
+
+### MEASURED: the second whole run, ALONE, on 82a34625a
+
+Begun 9:06:11 PM MT, ended 10:31:42 PM MT. Beside it on my machine: no test, no build, no page; reads of its log and of the clock, two light git calls (a push at its start, a fetch of two refs), one mail. Free on my disk: 5.3 GB of 25 before and after.
+
+- `npm test`, niced: plan-values equal; tsc passed; Test Files 3 failed | 1126 passed (1129); Tests 3 failed | 17736 passed | 6 expected fail | 76 skipped | 15 todo (17836); 4356.00 s (the first run: 3101.40 s; the load average read 5.99 at 10:11 PM; why it was slower is UNKNOWN).
+- THE 3 RED FILES, each a time limit and none mine (tests/sim): tests/sim/director/room.test.ts (1 of 12, timed out in 600000 ms), tests/sim/integration/run-wall.test.ts (1 of 17, 600000 ms), tests/sim/weapons/iron_bulwark.real.test.ts (1 of 4, "its replay", 240000 ms); each file took about 2,126 s in the whole run. RUN AGAIN ALONE on the same tree, one at a time, 10:32 to 10:36 PM MT: 12 passed (98.79 s); 13 passed | 4 skipped (97.38 s); 4 passed (97.46 s). Time-limit reds of the load, not faults of the tree. The three time-limit reds of the first run (blight_curse, cinder_hatchets, pyre_nova) passed in this one.
+- THE EXPECTED REDS OF THE BARE CUT ARE GONE on the join: tests/ui/words-made.test.ts, tests/world/sheets/held.test.ts, passed.test.ts and THE PLAYED CHECK tests/ui/ride-list.test.ts all pass. The played check, whole and green: the three stored rides of replays/ (data set 51ca9190..., the tree's) played whole, 39096, 42154 and 13961 pictures of as many steps; each told 42 single pictures; fetched while it stood: none; standing pictures painted twice: none; fetched while it went: none; the loader's count of late asks: none.
+- `npm run build`: exit 0; dist holds 3657 files, 119,268,637 B.
+- `npm run hostcheck -- --no-build`, its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- THE PAGE, twelve cases: 568 PASS, 0 FAIL, 13 NOTE (live 40, fresh 3, bar 7, menus 5, map 32, teach 33, fights 140, landrule 180, mouse 50, face 50, refused 26, list 2).
+
+What the sha holds, its picks, the question with my pick (the notice stays two lines), what is not done and not measured: the entry below, unchanged.
+
 ## THE RIDE'S LIST of single pictures, with the view's points of 6:56 PM and of 7:34 PM, for T44. On the cut origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017, held by a merge; it holds the helper's late asks 792e69ab (code 5968fed8) by a merge. Dec 4, 2026, 9:04 PM MT
 
 src/data/MANIFEST.json does not move (MEASURED: `git diff --stat origin/trial/t43 HEAD -- src/data/MANIFEST.json` prints nothing).
