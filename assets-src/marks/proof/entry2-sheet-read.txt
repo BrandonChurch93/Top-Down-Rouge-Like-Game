@@ -1,0 +1,266 @@
+entry sheet 2: LA1 wide: differ: arms-today and arms-in: 6510 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-today and arms-inward: 7780 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-today and arms-inward-plain: 7924 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-today and arms-second: 13382 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-today and arms-second-plain: 13606 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-today and arms-near: 2071800 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-today and arms-near-today: 2071799 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-today and arms-live-second: 19442 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-today and arms-live-plain: 19666 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-today and arms-live-today: 6681 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-in and arms-inward: 14290 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-in and arms-inward-plain: 14434 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-in and arms-second: 19404 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-in and arms-second-plain: 19628 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-in and arms-near: 2071800 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-in and arms-near-today: 2071799 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-in and arms-live-second: 24855 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-in and arms-live-plain: 25079 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-in and arms-live-today: 12528 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-inward and arms-inward-plain: 260 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-inward and arms-second: 11942 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-inward and arms-second-plain: 12186 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-inward and arms-near: 2071800 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-inward and arms-near-today: 2071799 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-inward and arms-live-second: 18181 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-inward and arms-live-plain: 18425 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-inward and arms-live-today: 13851 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-inward-plain and arms-second: 11938 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-inward-plain and arms-second-plain: 12178 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-inward-plain and arms-near: 2071800 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-inward-plain and arms-near-today: 2071799 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-inward-plain and arms-live-second: 18177 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-inward-plain and arms-live-plain: 18417 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-inward-plain and arms-live-today: 13995 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-second and arms-second-plain: 436 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-second and arms-near: 2071801 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-second and arms-near-today: 2071800 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-second and arms-live-second: 6671 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-second and arms-live-plain: 7107 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-second and arms-live-today: 19442 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-second-plain and arms-near: 2071802 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-second-plain and arms-near-today: 2071801 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-second-plain and arms-live-second: 7107 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-second-plain and arms-live-plain: 6671 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-second-plain and arms-live-today: 19666 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-near and arms-near-today: 10031 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-near and arms-live-second: 2071801 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-near and arms-live-plain: 2071802 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-near and arms-live-today: 2071800 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-near-today and arms-live-second: 2071800 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-near-today and arms-live-plain: 2071801 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-near-today and arms-live-today: 2071799 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-live-second and arms-live-plain: 436 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-live-second and arms-live-today: 13191 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: arms-live-plain and arms-live-today: 13415 of 2073600 px differ
+entry sheet 2: LA1 wide: READ the marks of "arms-in" (against "arms-today"): 1: 1616 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.01 L from the rules' point at -68 degrees of the ring's middle, 0.56 of it beyond the wall, -0.48 L short of the wall; 2: 1639 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.01 L from the rules' point at -150 degrees of the ring's middle, 0.58 of it beyond the wall, -0.49 L short of the wall; 3: 1615 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.01 L from the rules' point at +136 degrees of the ring's middle, 0.57 of it beyond the wall, -0.49 L short of the wall; 4: 1640 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.01 L from the rules' point at +44 degrees of the ring's middle, 0.57 of it beyond the wall, -0.48 L short of the wall
+entry sheet 2: LA1 wide: READ the marks of "arms-inward" (against "arms-today"): 1: 1945 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.54 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 2: 1945 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.53 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.04 L short of the wall; 3: 1945 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.53 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.04 L short of the wall; 4: 1945 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.54 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall
+entry sheet 2: LA1 wide: READ the marks of "arms-inward-plain" (against "arms-today"): 1: 1981 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.55 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 2: 1981 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.53 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.04 L short of the wall; 3: 1981 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.53 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.04 L short of the wall; 4: 1981 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.55 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall
+entry sheet 2: LA1 wide: READ the marks of "arms-second" (against "arms-today"): 1: 3346 px, drawn radius 0.64 L, line 24 px (0.30 L), its middle 0.64 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.06 L short of the wall; 2: 3345 px, drawn radius 0.64 L, line 24 px (0.30 L), its middle 0.62 L from the rules' point at -0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 3: 3345 px, drawn radius 0.64 L, line 24 px (0.30 L), its middle 0.63 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 4: 3346 px, drawn radius 0.64 L, line 24 px (0.30 L), its middle 0.64 L from the rules' point at +0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.07 L short of the wall
+entry sheet 2: LA1 wide: READ the marks of "arms-second-plain" (against "arms-today"): 1: 3402 px, drawn radius 0.64 L, line 23 px (0.29 L), its middle 0.64 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.06 L short of the wall; 2: 3401 px, drawn radius 0.64 L, line 23 px (0.29 L), its middle 0.63 L from the rules' point at -0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 3: 3401 px, drawn radius 0.64 L, line 23 px (0.29 L), its middle 0.63 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 4: 3402 px, drawn radius 0.64 L, line 23 px (0.29 L), its middle 0.64 L from the rules' point at +0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.07 L short of the wall
+entry sheet 2: LA1 wide: READ the notch of "arms-second" (against "arms-second-plain"): 1: 109 px in a box 42 px by 25 px, +1 degrees of the ring's middle; 2: 109 px in a box 25 px by 42 px, +1 degrees of the ring's middle; 3: 109 px in a box 42 px by 25 px, +1 degrees of the ring's middle; 4: 109 px in a box 25 px by 42 px, +1 degrees of the ring's middle
+entry sheet 2: LA1 wide: READ the pale under the notch of "arms-inward": 1: 7 of 35 rays meet no pale, the fewest pale px on a ray 0; 2: 7 of 35 rays meet no pale, the fewest pale px on a ray 0; 3: 7 of 35 rays meet no pale, the fewest pale px on a ray 0; 4: 7 of 35 rays meet no pale, the fewest pale px on a ray 0
+entry sheet 2: LA1 wide: READ the pale under the notch of "arms-second": 1: 0 of 35 rays meet no pale, the fewest pale px on a ray 2; 2: 0 of 35 rays meet no pale, the fewest pale px on a ray 2; 3: 0 of 35 rays meet no pale, the fewest pale px on a ray 3; 4: 0 of 35 rays meet no pale, the fewest pale px on a ray 3
+entry sheet 2: LA1 wide: READ what a helper hides, Call to Arms: of each mark's pixels in the tell the strike's still shows 1: 0.96, 2: 0.98, 3: 1.00, 4: 0.96
+entry sheet 2: LA1 wide: READ the stand-in of Call to Arms ("arms-today" against "arms-nobody"): 1.79 L by 2.26 L
+entry sheet 2: LA1 wide: READ the window on the rider (FACTS.json, the page's word of the places), Call to Arms: of 4 rules' points 3 lie a mark's breadth inside the window (1, 2, 4)
+entry sheet 2: LA1 wide: differ: rook-today and rook-in: 4898 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-today and rook-inward: 5847 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-today and rook-inward-plain: 5945 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-today and rook-second: 10034 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-today and rook-second-plain: 10212 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-today and rook-near: 2071537 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-today and rook-near-today: 2071537 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-today and rook-live-second: 241872 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-today and rook-live-plain: 242050 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-today and rook-live-today: 232340 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-in and rook-inward: 10745 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-in and rook-inward-plain: 10843 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-in and rook-second: 14588 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-in and rook-second-plain: 14766 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-in and rook-near: 2071538 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-in and rook-near-today: 2071538 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-in and rook-live-second: 245917 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-in and rook-live-plain: 246095 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-in and rook-live-today: 236696 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-inward and rook-inward-plain: 202 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-inward and rook-second: 8993 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-inward and rook-second-plain: 9180 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-inward and rook-near: 2071537 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-inward and rook-near-today: 2071537 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-inward and rook-live-second: 240933 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-inward and rook-live-plain: 241120 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-inward and rook-live-today: 237690 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-inward-plain and rook-second: 9004 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-inward-plain and rook-second-plain: 9187 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-inward-plain and rook-near: 2071537 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-inward-plain and rook-near-today: 2071537 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-inward-plain and rook-live-second: 240944 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-inward-plain and rook-live-plain: 241127 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-inward-plain and rook-live-today: 237788 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-second and rook-second-plain: 326 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-second and rook-near: 2071537 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-second and rook-near-today: 2071537 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-second and rook-live-second: 232324 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-second and rook-live-plain: 232650 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-second and rook-live-today: 241872 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-second-plain and rook-near: 2071537 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-second-plain and rook-near-today: 2071537 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-second-plain and rook-live-second: 232650 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-second-plain and rook-live-plain: 232324 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-second-plain and rook-live-today: 242050 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-near and rook-near-today: 8154 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-near and rook-live-second: 2071729 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-near and rook-live-plain: 2071729 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-near and rook-live-today: 2071729 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-near-today and rook-live-second: 2071729 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-near-today and rook-live-plain: 2071729 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-near-today and rook-live-today: 2071729 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-live-second and rook-live-plain: 326 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-live-second and rook-live-today: 9898 of 2073600 px differ
+entry sheet 2: LA1 wide: differ: rook-live-plain and rook-live-today: 10076 of 2073600 px differ
+entry sheet 2: LA1 wide: READ the marks of "rook-in" (against "rook-today"): 1: 1622 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.01 L from the rules' point at -84 degrees of the ring's middle, 0.58 of it beyond the wall, -0.48 L short of the wall; 2: 1639 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.01 L from the rules' point at +171 degrees of the ring's middle, 0.58 of it beyond the wall, -0.50 L short of the wall; 3: 1637 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.01 L from the rules' point at +64 degrees of the ring's middle, 0.57 of it beyond the wall, -0.49 L short of the wall
+entry sheet 2: LA1 wide: READ the marks of "rook-inward" (against "rook-today"): 1: 1948 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.54 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 2: 1949 px, drawn radius 0.55 L, line 16 px (0.20 L), its middle 0.53 L from the rules' point at +0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.04 L short of the wall; 3: 1950 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.54 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall
+entry sheet 2: LA1 wide: READ the marks of "rook-inward-plain" (against "rook-today"): 1: 1983 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.54 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 2: 1982 px, drawn radius 0.54 L, line 16 px (0.20 L), its middle 0.53 L from the rules' point at +0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.04 L short of the wall; 3: 1980 px, drawn radius 0.54 L, line 16 px (0.19 L), its middle 0.55 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall
+entry sheet 2: LA1 wide: READ the marks of "rook-second" (against "rook-today"): 1: 3344 px, drawn radius 0.64 L, line 24 px (0.30 L), its middle 0.63 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.06 L short of the wall; 2: 3345 px, drawn radius 0.64 L, line 24 px (0.30 L), its middle 0.62 L from the rules' point at +0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.04 L short of the wall; 3: 3345 px, drawn radius 0.64 L, line 24 px (0.30 L), its middle 0.64 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.06 L short of the wall
+entry sheet 2: LA1 wide: READ the marks of "rook-second-plain" (against "rook-today"): 1: 3404 px, drawn radius 0.64 L, line 23 px (0.29 L), its middle 0.64 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.06 L short of the wall; 2: 3404 px, drawn radius 0.64 L, line 23 px (0.29 L), its middle 0.63 L from the rules' point at +0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.04 L short of the wall; 3: 3404 px, drawn radius 0.64 L, line 23 px (0.29 L), its middle 0.64 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.06 L short of the wall
+entry sheet 2: LA1 wide: READ the notch of "rook-second" (against "rook-second-plain"): 1: 111 px in a box 34 px by 29 px, +0 degrees of the ring's middle; 2: 106 px in a box 34 px by 32 px, -0 degrees of the ring's middle; 3: 109 px in a box 24 px by 38 px, +0 degrees of the ring's middle
+entry sheet 2: LA1 wide: READ the pale under the notch of "rook-inward": 1: 5 of 35 rays meet no pale, the fewest pale px on a ray 0; 2: 5 of 35 rays meet no pale, the fewest pale px on a ray 0; 3: 6 of 35 rays meet no pale, the fewest pale px on a ray 0
+entry sheet 2: LA1 wide: READ the pale under the notch of "rook-second": 1: 0 of 35 rays meet no pale, the fewest pale px on a ray 3; 2: 0 of 35 rays meet no pale, the fewest pale px on a ray 3; 3: 0 of 35 rays meet no pale, the fewest pale px on a ray 3
+entry sheet 2: LA1 wide: READ what a helper hides, Rookery Call: of each mark's pixels in the tell the strike's still shows 1: 0.96, 2: 1.00, 3: 0.96
+entry sheet 2: LA1 wide: READ the stand-in of Rookery Call ("rook-today" against "rook-nobody"): 1.85 L by 1.45 L
+entry sheet 2: LA1 wide: READ the window on the rider (FACTS.json, the page's word of the places), Rookery Call: of 3 rules' points 2 lie a mark's breadth inside the window (1, 3)
+entry sheet 2: LA1 wide: wrote the wide sheet, 2728 x 2412, 2150156 B
+entry sheet 2: LA1 phoneUpright: differ: arms-today and arms-in: 7740 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-today and arms-inward: 11305 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-today and arms-inward-plain: 11500 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-today and arms-second: 19419 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-today and arms-second-plain: 19765 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-today and arms-near: 3011004 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-today and arms-near-today: 3011004 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-today and arms-live-second: 28052 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-today and arms-live-plain: 28398 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-today and arms-live-today: 9508 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-in and arms-inward: 19045 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-in and arms-inward-plain: 19240 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-in and arms-second: 26527 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-in and arms-second-plain: 26873 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-in and arms-near: 3011005 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-in and arms-near-today: 3011005 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-in and arms-live-second: 34294 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-in and arms-live-plain: 34640 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-in and arms-live-today: 16312 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-inward and arms-inward-plain: 383 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-inward and arms-second: 17386 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-inward and arms-second-plain: 17744 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-inward and arms-near: 3011004 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-inward and arms-near-today: 3011004 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-inward and arms-live-second: 26261 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-inward and arms-live-plain: 26619 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-inward and arms-live-today: 19941 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-inward-plain and arms-second: 17389 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-inward-plain and arms-second-plain: 17741 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-inward-plain and arms-near: 3011004 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-inward-plain and arms-near-today: 3011004 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-inward-plain and arms-live-second: 26264 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-inward-plain and arms-live-plain: 26616 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-inward-plain and arms-live-today: 20136 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-second and arms-second-plain: 629 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-second and arms-near: 3011004 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-second and arms-near-today: 3011004 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-second and arms-live-second: 9485 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-second and arms-live-plain: 10114 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-second and arms-live-today: 28052 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-second-plain and arms-near: 3011004 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-second-plain and arms-near-today: 3011004 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-second-plain and arms-live-second: 10114 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-second-plain and arms-live-plain: 9485 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-second-plain and arms-live-today: 28398 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-near and arms-near-today: 14587 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-near and arms-live-second: 3011006 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-near and arms-live-plain: 3011006 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-near and arms-live-today: 3011006 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-near-today and arms-live-second: 3011006 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-near-today and arms-live-plain: 3011006 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-near-today and arms-live-today: 3011006 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-live-second and arms-live-plain: 629 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-live-second and arms-live-today: 19151 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: arms-live-plain and arms-live-today: 19497 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: READ the marks of "arms-in" (against "arms-today"): 1: 2337 px, drawn radius 0.55 L, line 19 px (0.20 L), its middle 0.01 L from the rules' point at -70 degrees of the ring's middle, 0.57 of it beyond the wall, -0.49 L short of the wall; 2: 1533 px, drawn radius 0.55 L, line 21 px (0.22 L), its middle 0.01 L from the rules' point at -60 degrees of the ring's middle, 0.35 of it beyond the wall, -0.29 L short of the wall (CUT BY THE WINDOW'S SIDE); 3: 2337 px, drawn radius 0.55 L, line 19 px (0.20 L), its middle 0.01 L from the rules' point at +136 degrees of the ring's middle, 0.57 of it beyond the wall, -0.50 L short of the wall; 4: 1533 px, drawn radius 0.55 L, line 21 px (0.22 L), its middle 0.02 L from the rules' point at -11 degrees of the ring's middle, 0.34 of it beyond the wall, -0.28 L short of the wall (CUT BY THE WINDOW'S SIDE)
+entry sheet 2: LA1 phoneUpright: READ the marks of "arms-inward" (against "arms-today"): 1: 2827 px, drawn radius 0.54 L, line 19 px (0.20 L), its middle 0.54 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 2: 2825 px, drawn radius 0.55 L, line 19 px (0.20 L), its middle 0.53 L from the rules' point at -0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.04 L short of the wall; 3: 2827 px, drawn radius 0.54 L, line 19 px (0.20 L), its middle 0.53 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.04 L short of the wall; 4: 2826 px, drawn radius 0.55 L, line 19 px (0.20 L), its middle 0.54 L from the rules' point at +0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall
+entry sheet 2: LA1 phoneUpright: READ the marks of "arms-inward-plain" (against "arms-today"): 1: 2875 px, drawn radius 0.54 L, line 19 px (0.19 L), its middle 0.54 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 2: 2875 px, drawn radius 0.54 L, line 19 px (0.19 L), its middle 0.53 L from the rules' point at -0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.04 L short of the wall; 3: 2875 px, drawn radius 0.54 L, line 19 px (0.19 L), its middle 0.54 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.04 L short of the wall; 4: 2875 px, drawn radius 0.54 L, line 19 px (0.19 L), its middle 0.55 L from the rules' point at +0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall
+entry sheet 2: LA1 phoneUpright: READ the marks of "arms-second" (against "arms-today"): 1: 4853 px, drawn radius 0.64 L, line 28 px (0.30 L), its middle 0.64 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.06 L short of the wall; 2: 4855 px, drawn radius 0.64 L, line 28 px (0.30 L), its middle 0.63 L from the rules' point at -0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 3: 4855 px, drawn radius 0.64 L, line 28 px (0.30 L), its middle 0.63 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 4: 4856 px, drawn radius 0.64 L, line 28 px (0.30 L), its middle 0.64 L from the rules' point at +0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.06 L short of the wall
+entry sheet 2: LA1 phoneUpright: READ the marks of "arms-second-plain" (against "arms-today"): 1: 4939 px, drawn radius 0.64 L, line 28 px (0.29 L), its middle 0.64 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.06 L short of the wall; 2: 4942 px, drawn radius 0.64 L, line 28 px (0.29 L), its middle 0.63 L from the rules' point at -0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 3: 4941 px, drawn radius 0.64 L, line 28 px (0.29 L), its middle 0.63 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 4: 4943 px, drawn radius 0.64 L, line 28 px (0.29 L), its middle 0.64 L from the rules' point at +0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.06 L short of the wall
+entry sheet 2: LA1 phoneUpright: READ the notch of "arms-second" (against "arms-second-plain"): 1: 161 px in a box 51 px by 29 px, +0 degrees of the ring's middle; 2: 154 px in a box 30 px by 50 px, -0 degrees of the ring's middle; 3: 161 px in a box 51 px by 29 px, +0 degrees of the ring's middle; 4: 153 px in a box 30 px by 50 px, -0 degrees of the ring's middle
+entry sheet 2: LA1 phoneUpright: READ the pale under the notch of "arms-inward": 1: 5 of 35 rays meet no pale, the fewest pale px on a ray 0; 2: 5 of 35 rays meet no pale, the fewest pale px on a ray 0; 3: 5 of 35 rays meet no pale, the fewest pale px on a ray 0; 4: 5 of 35 rays meet no pale, the fewest pale px on a ray 0
+entry sheet 2: LA1 phoneUpright: READ the pale under the notch of "arms-second": 1: 0 of 35 rays meet no pale, the fewest pale px on a ray 3; 2: 0 of 35 rays meet no pale, the fewest pale px on a ray 4; 3: 0 of 35 rays meet no pale, the fewest pale px on a ray 3; 4: 0 of 35 rays meet no pale, the fewest pale px on a ray 4
+entry sheet 2: LA1 phoneUpright: READ what a helper hides, Call to Arms: of each mark's pixels in the tell the strike's still shows 1: 0.96, 2: 0.98, 3: 1.00, 4: 0.96
+entry sheet 2: LA1 phoneUpright: READ the stand-in of Call to Arms ("arms-today" against "arms-nobody"): 1.78 L by 2.27 L
+entry sheet 2: LA1 phoneUpright: READ the window on the rider (FACTS.json, the page's word of the places), Call to Arms: of 4 rules' points 3 lie a mark's breadth inside the window (1, 3, 4)
+entry sheet 2: LA1 phoneUpright: differ: rook-today and rook-in: 6108 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-today and rook-inward: 8509 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-today and rook-inward-plain: 8651 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-today and rook-second: 14583 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-today and rook-second-plain: 14838 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-today and rook-near: 3010632 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-today and rook-near-today: 3010631 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-today and rook-live-second: 350940 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-today and rook-live-plain: 351195 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-today and rook-live-today: 337092 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-in and rook-inward: 14617 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-in and rook-inward-plain: 14759 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-in and rook-second: 20193 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-in and rook-second-plain: 20448 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-in and rook-near: 3010632 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-in and rook-near-today: 3010631 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-in and rook-live-second: 355912 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-in and rook-live-plain: 356167 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-in and rook-live-today: 342512 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-inward and rook-inward-plain: 283 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-inward and rook-second: 13026 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-inward and rook-second-plain: 13285 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-inward and rook-near: 3010633 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-inward and rook-near-today: 3010632 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-inward and rook-live-second: 349558 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-inward and rook-live-plain: 349817 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-inward and rook-live-today: 344870 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-inward-plain and rook-second: 13029 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-inward-plain and rook-second-plain: 13288 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-inward-plain and rook-near: 3010633 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-inward-plain and rook-near-today: 3010632 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-inward-plain and rook-live-second: 349561 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-inward-plain and rook-live-plain: 349820 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-inward-plain and rook-live-today: 345012 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-second and rook-second-plain: 465 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-second and rook-near: 3010633 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-second and rook-near-today: 3010632 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-second and rook-live-second: 337067 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-second and rook-live-plain: 337532 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-second and rook-live-today: 350940 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-second-plain and rook-near: 3010633 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-second-plain and rook-near-today: 3010632 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-second-plain and rook-live-second: 337532 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-second-plain and rook-live-plain: 337067 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-second-plain and rook-live-today: 351195 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-near and rook-near-today: 14571 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-near and rook-live-second: 3010905 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-near and rook-live-plain: 3010905 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-near and rook-live-today: 3010904 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-near-today and rook-live-second: 3010904 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-near-today and rook-live-plain: 3010904 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-near-today and rook-live-today: 3010903 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-live-second and rook-live-plain: 465 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-live-second and rook-live-today: 14388 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: differ: rook-live-plain and rook-live-today: 14643 of 3013524 px differ
+entry sheet 2: LA1 phoneUpright: READ the marks of "rook-in" (against "rook-today"): 1: 2378 px, drawn radius 0.54 L, line 19 px (0.20 L), its middle 0.01 L from the rules' point at -83 degrees of the ring's middle, 0.57 of it beyond the wall, -0.49 L short of the wall; 2: 2369 px, drawn radius 0.54 L, line 19 px (0.20 L), its middle 0.01 L from the rules' point at +170 degrees of the ring's middle, 0.58 of it beyond the wall, -0.50 L short of the wall; 3: 1361 px, drawn radius 0.55 L, line 21 px (0.22 L), its middle 0.03 L from the rules' point at +30 degrees of the ring's middle, 0.25 of it beyond the wall, -0.20 L short of the wall (CUT BY THE WINDOW'S SIDE)
+entry sheet 2: LA1 phoneUpright: READ the marks of "rook-inward" (against "rook-today"): 1: 2838 px, drawn radius 0.55 L, line 19 px (0.20 L), its middle 0.54 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 2: 2834 px, drawn radius 0.54 L, line 19 px (0.19 L), its middle 0.53 L from the rules' point at +0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.04 L short of the wall; 3: 2837 px, drawn radius 0.54 L, line 19 px (0.20 L), its middle 0.54 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall
+entry sheet 2: LA1 phoneUpright: READ the marks of "rook-inward-plain" (against "rook-today"): 1: 2886 px, drawn radius 0.54 L, line 19 px (0.19 L), its middle 0.54 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 2: 2882 px, drawn radius 0.54 L, line 19 px (0.19 L), its middle 0.53 L from the rules' point at +0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.04 L short of the wall; 3: 2883 px, drawn radius 0.54 L, line 19 px (0.19 L), its middle 0.54 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall
+entry sheet 2: LA1 phoneUpright: READ the marks of "rook-second" (against "rook-today"): 1: 4856 px, drawn radius 0.64 L, line 28 px (0.29 L), its middle 0.63 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.06 L short of the wall; 2: 4864 px, drawn radius 0.64 L, line 28 px (0.29 L), its middle 0.62 L from the rules' point at +0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 3: 4863 px, drawn radius 0.64 L, line 28 px (0.29 L), its middle 0.64 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.06 L short of the wall
+entry sheet 2: LA1 phoneUpright: READ the marks of "rook-second-plain" (against "rook-today"): 1: 4943 px, drawn radius 0.64 L, line 28 px (0.29 L), its middle 0.64 L from the rules' point at -1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.06 L short of the wall; 2: 4950 px, drawn radius 0.64 L, line 28 px (0.29 L), its middle 0.63 L from the rules' point at +0 degrees of the ring's middle, 0.00 of it beyond the wall, +0.05 L short of the wall; 3: 4945 px, drawn radius 0.64 L, line 28 px (0.29 L), its middle 0.64 L from the rules' point at +1 degrees of the ring's middle, 0.00 of it beyond the wall, +0.06 L short of the wall
+entry sheet 2: LA1 phoneUpright: READ the notch of "rook-second" (against "rook-second-plain"): 1: 154 px in a box 42 px by 35 px, -1 degrees of the ring's middle; 2: 157 px in a box 43 px by 38 px, +0 degrees of the ring's middle; 3: 154 px in a box 28 px by 49 px, -0 degrees of the ring's middle
+entry sheet 2: LA1 phoneUpright: READ the pale under the notch of "rook-inward": 1: 5 of 35 rays meet no pale, the fewest pale px on a ray 0; 2: 5 of 35 rays meet no pale, the fewest pale px on a ray 0; 3: 6 of 35 rays meet no pale, the fewest pale px on a ray 0
+entry sheet 2: LA1 phoneUpright: READ the pale under the notch of "rook-second": 1: 0 of 35 rays meet no pale, the fewest pale px on a ray 2; 2: 0 of 35 rays meet no pale, the fewest pale px on a ray 4; 3: 0 of 35 rays meet no pale, the fewest pale px on a ray 3
+entry sheet 2: LA1 phoneUpright: READ what a helper hides, Rookery Call: of each mark's pixels in the tell the strike's still shows 1: 0.97, 2: 1.00, 3: 0.96
+entry sheet 2: LA1 phoneUpright: READ the stand-in of Rookery Call ("rook-today" against "rook-nobody"): 1.85 L by 1.44 L
+entry sheet 2: LA1 phoneUpright: READ the window on the rider (FACTS.json, the page's word of the places), Rookery Call: of 3 rules' points 2 lie a mark's breadth inside the window (1, 3)
+entry sheet 2: LA1 phoneUpright: wrote the upright phone sheet, 2800 x 3088, 2716948 B

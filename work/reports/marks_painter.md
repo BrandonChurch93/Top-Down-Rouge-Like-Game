@@ -3,6 +3,82 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## LAND 1, the entry marks' SECOND sheet: drawn inward, turned in, the broad line; red first, on a dev lay; NOTHING WIRED (Dec 5, 2026, 8:09 AM MT)
+
+The rulings (the lead on sheet 7: 7:30 AM MT (a), (b); 7:36 AM MT; said again 7:54 AM MT: "The entry marks
+second sheet stays next"). Built on aed8da79 (which holds main 5c604899, T46). One commit, this one.
+
+**WHAT IS BUILT** (all code, no picture; `src/world/marks/paint.ts`, `numbers.ts`).
+- INWARD. `entryDrawn(it, sink, broad)` (exported) says where an entry mark is drawn: where its item names
+  the ring (`x2`, `y2` the ring's middle, `size2` its wall, more than nought) the item's `x`, `y` are the
+  RULES' point on the wall and the drawing's middle lies one of its own drawn radii (the item's `size` and
+  the line's breadth) toward the ring's middle: the outer lip touches the wall at the rules' point and no
+  part lies beyond the wall. No number is typed for it.
+- TURNED IN, by the painter: the first arc's middle (the notch's arc) faces the ring's middle, so the rules'
+  point lies in the GAP between the two other arcs: the helper steps in between two arcs. The item's
+  `angle` turns it on from there (the lords' turning marks).
+- THE BROAD LINE (PICK 53, `ENTRY_BROAD.paleUnderTip`): the line is as broad as leaves, under the notch's
+  tip, the two dark edges and one of the plan's least pale lines. No breadth is typed. The dark edges keep
+  their width; the pale between them is broader.
+- An item that names no ring is drawn as today, part for part (a test). The game's own row lays today's
+  line with no notch (`NOTCH.inGame` false, `ENTRY_BROAD.inGame` false); no item of the game names a ring
+  today, so NOTHING OF THE GAME MOVES (the giants' Warcry Rally mark stands where it stood).
+- A ring-named entry mark is cut by the ring and the walls' bodies alone, not by the walls' shadow wedges
+  (those are told from the item's place, which is not the drawing's).
+
+**THE WORD AS BUILT** (no builder hands it yet): a row `warning` of look `entry`; `x`, `y` the RULES' point
+on the ring wall; `x2`, `y2`, `size2` the ring; `size` the mark's radius; `angle` the turning, nought for a
+mark that stands. The PAINTER shifts and turns. This differs a little from the 7:30 AM words "the scene hands
+the angle": the scene hands the turning alone; the facing is told from the ring. A scene that would rather
+lay it itself reads `entryDrawn` and then names NO ring; never both, or the mark is shifted twice.
+
+**PICK 53** (numbers.ts, `ENTRY_BROAD`; no line of the plan gives the breadth of a neutral cue's line under a
+notch): `paleUnderTip` 1.
+
+**RED FIRST, and every edit of a test after its red.** `tests/world/marks/entry-inward.test.ts`, 12 tests,
+written before the painter on stubs. RED 7:55 AM MT: 9 failed, 3 passed of 12 (the three that passed: no
+colour but the cue's two; an item that names no ring as before; a ring that is none moves nothing). GREEN
+7:56 AM MT: 12 passed. ONE EDIT AFTER THE RED, said in the file: `GAP_SHORT_DEG` 2 to 4 (the thin line at
+the first bearing read 47.75 of 50 degrees of gap: an arc's straight pieces overrun its ends).
+
+**THE SHEETS** (assets-src/marks/proof/): `Dusk Knight - Marks entry marks second sheet wide on main
+5c604899 - 2728x2412.png` (2,150,156 B), `... phone upright on main 5c604899 - 2800x3088.png` (2,716,948 B),
+`entry2-sheet-read.txt` (the tool's whole output). 48 stills by `dev/entry-still.mjs --set second --lands
+LA1 --windows wide,phoneUpright` (alone, exit 0, 8:03 AM MT; out/work/marks/entry2/, not committed), 24 a
+window: per call today, nobody, on the wall (sheet 7's offer), inward with today's line with and without
+the notch, inward broad with and without the notch, the strike with a helper (broad with notch, broad
+without, today's), the window on the rider (broad, today). The stills are the capture's own door (keepStill),
+not window.game.draw(). Each sheet shows BOTH readings of the two mails (7:30 AM: the notch; 7:36 AM: "no
+notch").
+MEASURED by the sheet tool (differ.py): every pair of stills set side by side differs, 55 pairs a call, 110 a
+window, 220 in all; the least 202 px (wide, Rookery Call, today's line inward with the notch against
+without).
+
+**THE TOOL'S FIGURES OFF THE STILLS (STATED: held by no test; the tests hold the rule on the painter's parts).**
+Wide (80 px to one L): on the wall (sheet 7's offer) 0.56 to 0.58 of a mark lies beyond the wall. Inward,
+today's line: drawn radius 0.54 to 0.55 L, the line 16 px, the middle 0.53 to 0.55 L from the rules' point
+within 1 degree of the ring's middle, nothing beyond the wall, the nearest paint 0.04 to 0.05 L short of it.
+Inward, broad: drawn radius 0.64 L, the line 23 to 24 px (0.29 to 0.30 L), the middle 0.62 to 0.64 L, nothing
+beyond the wall, 0.04 to 0.07 L short. The notch: 106 to 111 px in a box of at most 42 px by 42 px, within 1
+degree of the ring's middle. The pale under the notch (35 rays a mark): today's line 5 to 7 rays meet no
+pale; the broad line none, the fewest pale pixels on a ray 2 to 3. At the strike 0.96 to 1.00 of a mark
+shows beside the helper. Upright phone (96.44 px to one L): the same shares; the line 19 px and 28 px; the
+notch 153 to 161 px; on the wall two Call to Arms marks and one Rookery Call mark are cut by the window's
+side, inward none.
+
+**WHAT A FRESH EYE WOULD FAULT** (dev/entry2-faults.txt, on both sheets): S1 the broad line is LOUD (all its
+gain is pale: it reads white, like road paint, not "grey"); S2 without a notch the broad line has no reason;
+S3 the notch at 100% is a nick, and in today's line it all but cuts the arc in two; S4 the notch stands on
+the far arc while the helper comes through the gap at the wall; S5 the circle touches the wall, no paint
+does (the rules' point lies in a gap); S6 the helper at the strike stands on the wall, on the band; S7 but
+for the notch it is still the plain neutral circle; S8 a far mark is off the window on the rider; S9 it
+stands whole at once and goes at once.
+
+**MEASURED on this tree** (each alone, niced): `npx vitest run tests/world/marks/entry-inward.test.ts tests/world/marks/entry.test.ts`: 2 files, 21 passed. `npx tsc --noEmit`: exit 0. `npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`: 41 files, 1,270 passed, 0 failed, 0 skipped (8:08 AM MT).
+
+**NOT RUN, NOT DONE**: the whole `npm test` and `npm run build` (the next whole run is the T48 hand-in's);
+nothing wired; no motion; the real bosses, guards and Fliers (stand-ins on the sheets); a mark at a gate.
+
 ## LAND 1, the Rallying Roar's gust: red first, on a dev lay, a sheet for each window; NOTHING WIRED (Dec 5, 2026, 7:50 AM MT)
 
 The order (the lead, 3:56 AM MT, point 3, last in the player's order: "the Roar's gust (level 6)"; said

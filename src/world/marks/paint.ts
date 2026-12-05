@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, GUST, NEUTRAL, NOTCH, PATCH, SOLID, SPARK, SPOT, STRIP, TRAIL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, NOTCH, PATCH, SOLID, SPARK, SPOT, STRIP, TRAIL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { healthHalfWideL } from './field';
 import { allOf, boxHole, cutSink, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
@@ -1041,11 +1041,13 @@ export function warning(it: WorldItem, sink: WorldSink): void {
     const card = entry ? null : cardFor(it);
     const n = numbersFor(sink);
     const tol = widths(n, sink.pointL, false, sink.pixelL).pale * STRIP.rimOff;
-    const { walls, all } = cutsOf(it, !card || card.kind !== 'lane', n, tol);
+    // An entry mark drawn inward of its item's place is cut by the ring and by the walls' bodies alone: the
+    // walls' shadow is told from the item's own place (wall-cut.ts, wedges), which is not the drawing's.
+    const { walls, all } = cutsOf(it, card ? card.kind !== 'lane' : !ringNamed(it), n, tol);
     if (!walls) return;
     const into = all.length > 0 ? cutSink(sink, allOf(all), tol, lapOf(sink), lapOf(sink) * STRIP.lapMost) : sink;
     if (!card) {
-      entryMark(it, into, entry && NOTCH.inGame);
+      entryMark(it, into, entry && NOTCH.inGame, entry && ENTRY_BROAD.inGame);
       return;
     }
     const form = formOf(it, card);
@@ -1057,17 +1059,17 @@ export function warning(it: WorldItem, sink: WorldSink): void {
 }
 
 /**
- * The entry mark with the arrival notch asked by hand (`notched`), cut by the walls as `warning` cuts it: for
+ * The entry mark with the arrival notch (`notched`) and the broad line (`broad`) asked by hand, cut by the walls as `warning` cuts it: for
  * the test and the dev page of its sheet, until `NOTCH.inGame` says the game wears it (the lead looks first).
  * Nothing of the game calls it.
  */
-export function entryNotched(it: WorldItem, sink: WorldSink, notched: boolean): void {
+export function entryNotched(it: WorldItem, sink: WorldSink, notched: boolean, broad = false): void {
   if (it.line) return;
   const n = numbersFor(sink);
   const tol = widths(n, sink.pointL, false, sink.pixelL).pale * STRIP.rimOff;
-  const { walls, all } = cutsOf(it, true, n, tol);
+  const { walls, all } = cutsOf(it, !ringNamed(it), n, tol);
   if (!walls) return;
-  entryMark(it, all.length > 0 ? cutSink(sink, allOf(all), tol, lapOf(sink), lapOf(sink) * STRIP.lapMost) : sink, notched);
+  entryMark(it, all.length > 0 ? cutSink(sink, allOf(all), tol, lapOf(sink), lapOf(sink) * STRIP.lapMost) : sink, notched, broad);
 }
 
 /** A line of a neutral cue: its graphite outer, and its inner (off-white, or a solid's tan) one dark edge short of every side. */
@@ -1231,15 +1233,55 @@ function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: n
   }
 }
 
+/** Where an entry mark is drawn, how far its outer lip is from its middle, and how it is turned. */
+export interface EntryDrawn { readonly x: number; readonly y: number; readonly r: number; readonly angle: number }
+
+/** The breadth of an entry mark's line: the neutral cue's, or the broad one by its rule (numbers.ts, ENTRY_BROAD). */
+function entryLine(w: Widths, broad: boolean): number {
+  return broad ? (w.dark * 2 + w.pale * ENTRY_BROAD.paleUnderTip) / (1 - NOTCH.deep) : w.dark * CUE.widthInDarks;
+}
+
+/** Whether an entry mark's item names the ring: its wall more than nought, its middle a place other than the item's. */
+function ringNamed(it: WorldItem): boolean {
+  if (!(it.size2 > 0) || !Number.isFinite(it.size2)) return false;
+  const far = Math.hypot(it.x2 - it.x, it.y2 - it.y);
+  return Number.isFinite(far) && far > 0;
+}
+
+/**
+ * WHERE AN ENTRY MARK IS DRAWN (the lead's ruling of Dec 5, 2026, 7:36 AM MT; numbers.ts, PICK 53). The
+ * rules' mark stays on the ring wall: the item's `x`, `y`. Where the item names the ring (`x2`, `y2` its
+ * middle, `size2` its wall) the DRAWING's middle lies one of its own drawn radii from that point toward the
+ * ring's middle, so that the circle stands whole inside the wall and its outer lip touches the wall at the
+ * rules' point; and it is turned so that its first arc's middle (the notch) faces the ring's middle, the
+ * item's `angle` on from there. The drawn radius is the item's `size` and the line's breadth: `r`.
+ * An item that names no ring is drawn on its own place, turned by its own angle: every mark of today.
+ * It never throws.
+ */
+export function entryDrawn(it: WorldItem, sink: WorldSink, broad = false): EntryDrawn {
+  const r = it.size + entryLine(widths(numbersFor(sink), sink.pointL, false, sink.pixelL), broad);
+  const angle = Number.isFinite(it.angle) ? it.angle : 0;
+  if (!ringNamed(it) || !Number.isFinite(r)) return { x: it.x, y: it.y, r, angle };
+  const dx = it.x2 - it.x;
+  const dy = it.y2 - it.y;
+  const far = Math.hypot(dx, dy);
+  // Never past the ring's middle (a ring smaller than the mark: no ring of the game).
+  const by = Math.min(r, far);
+  const first = (CUE.firstDeg * RAD) + (TURN * NOTCH.arc) / CUE.arcs + (CUE.arcDeg * RAD) / 2;
+  return { x: it.x + (dx / far) * by, y: it.y + (dy / far) * by, r, angle: Math.atan2(dy, dx) - first + angle };
+}
+
 /**
  * A neutral cue on a circle (GAME-PLAN-settings.md l.119 and l.120): arcs that never close, each with a
  * graphite outer and an off-white inner; no wash, no front, no countdown. It is not grown (l.138).
  */
-function entryMark(it: WorldItem, sink: WorldSink, notched: boolean): void {
+function entryMark(it: WorldItem, sink: WorldSink, notched: boolean, broad: boolean): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, false, sink.pixelL);
-  const wide = w.dark * CUE.widthInDarks;
+  const wide = entryLine(w, broad);
   const r = it.size + wide / 2;
+  // Drawn inward of the rules' point and turned in where the item names the ring (entryDrawn).
+  const at = entryDrawn(it, sink, broad);
   const outer = layer(sink, NEUTRAL.outer, 1);
   const inner = layer(sink, NEUTRAL.inner, 1);
   const half = (CUE.arcDeg * RAD) / 2;
@@ -1247,13 +1289,13 @@ function entryMark(it: WorldItem, sink: WorldSink, notched: boolean): void {
   const short = w.dark / r;
   // The mark is turned in place by the item's angle (ENEMIES-lords.md l.119: "The arcs turn slowly in
   // place"); an angle that is no number is nought, the fixture's bearings, and the scene hands nought today.
-  const turned = Number.isFinite(it.angle) ? it.angle : 0;
+  const turned = at.angle;
   const thin = wide - w.dark * 2;
   for (let i = 0; i < CUE.arcs; i++) {
     const mid = turned + CUE.firstDeg * RAD + (TURN * i) / CUE.arcs + half;
     if (!notched || i !== NOTCH.arc) {
-      arcLine(outer, it.x, it.y, r, mid - half, mid + half, wide);
-      arcLine(inner, it.x, it.y, r, mid - half + short, mid + half - short, thin);
+      arcLine(outer, at.x, at.y, r, mid - half, mid + half, wide);
+      arcLine(inner, at.x, at.y, r, mid - half + short, mid + half - short, thin);
       continue;
     }
     // The arrival notch (numbers.ts, NOTCH): a V cut into this arc's OUTER lip at its middle, "not a fourth
@@ -1263,19 +1305,19 @@ function entryMark(it: WorldItem, sink: WorldSink, notched: boolean): void {
     // then under each stair as thin as the stair leaves it, and gone under the tip, where less than
     // `NOTCH.least` of the dark edge's width would be left of it.
     const mouth = half * NOTCH.mouth;
-    arcLine(outer, it.x, it.y, r, mid - half, mid - mouth, wide);
-    arcLine(outer, it.x, it.y, r, mid + mouth, mid + half, wide);
+    arcLine(outer, at.x, at.y, r, mid - half, mid - mouth, wide);
+    arcLine(outer, at.x, at.y, r, mid + mouth, mid + half, wide);
     const stair = (mouth * 2) / NOTCH.steps;
     const leftAt = (j: number): number => wide - wide * NOTCH.deep * (1 - Math.abs(stair * (j + 1 / 2) - mouth) / mouth);
     for (let j = 0; j < NOTCH.steps; j++) {
       const left = leftAt(j);
-      arcLine(outer, it.x, it.y, it.size + left / 2, mid - mouth + stair * j, mid - mouth + stair * (j + 1), left);
+      arcLine(outer, at.x, at.y, it.size + left / 2, mid - mouth + stair * j, mid - mouth + stair * (j + 1), left);
     }
-    arcLine(inner, it.x, it.y, r, mid - half + short, mid - mouth, thin);
-    arcLine(inner, it.x, it.y, r, mid + mouth, mid + half - short, thin);
+    arcLine(inner, at.x, at.y, r, mid - half + short, mid - mouth, thin);
+    arcLine(inner, at.x, at.y, r, mid + mouth, mid + half - short, thin);
     for (let j = 0; j < NOTCH.steps; j++) {
       const pale = leftAt(j) - w.dark * 2;
-      if (pale >= w.dark * NOTCH.least) arcLine(inner, it.x, it.y, it.size + w.dark + pale / 2, mid - mouth + stair * j, mid - mouth + stair * (j + 1), pale);
+      if (pale >= w.dark * NOTCH.least) arcLine(inner, at.x, at.y, it.size + w.dark + pale / 2, mid - mouth + stair * j, mid - mouth + stair * (j + 1), pale);
     }
   }
 }

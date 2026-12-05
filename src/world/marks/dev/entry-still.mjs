@@ -16,6 +16,16 @@
 //   live-in live-today
 //            the strike's first tick, a body of the pack on each mark (the helpers as they step in), the
 //            marks handed as `in`; and the same with none handed
+// THE SECOND SHEET (`--set second`; the lead's rulings of Dec 5, 2026, 7:30 and 7:36 AM MT; to
+// out/work/marks/entry2/): of each call today, nobody, and by hand (dev/entry-hand.ts):
+//   in            the first sheet's offer: on the wall, today's line, the notch turned in
+//   inward        drawn inward of the rules' point, today's line, the notch
+//   inward-plain  drawn inward, today's line, no notch: what the game's own row lays of an item that names the ring
+//   second        drawn inward, the BROAD line, the notch
+//   second-plain  drawn inward, the BROAD line, no notch
+//   near          as `second`, the window on the rider;  near-today  the same window, none handed
+//   live-second live-plain live-today
+//                 the strike's first tick, a body of the pack on each rules' point
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The PNGs go to out/work/marks/entry/ (git ignores it), with FACTS.json beside them: for each still the
 // window, the pixels to one L, the places on the screen of the ring's middle, the rider and each mark, and
@@ -32,12 +42,24 @@ const cfg = config();
 const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide'];
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`entry still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
 const lands = typeof a.lands === 'string' ? a.lands.split(',') : ['LA1'];
-const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/entry';
+const SECOND = a.set === 'second';
+const OUT = typeof a.out === 'string' ? a.out : SECOND ? 'out/work/marks/entry2' : 'out/work/marks/entry';
 const PAGE = '/src/world/marks/dev/pack.html';
 // The shots: the asking of the page for each.
 const SHOTS = [];
 for (const [call, short] of [['arms', 'arms'], ['rookery', 'rook']]) {
   const base = { call, marks: 'tell', pack: 'none', share: 0.5 };
+  if (SECOND) {
+    SHOTS.push([`${short}-today`, { ...base }]);
+    SHOTS.push([`${short}-nobody`, { ...base, nobody: true }]);
+    for (const how of ['in', 'inward', 'inward-plain', 'second', 'second-plain']) SHOTS.push([`${short}-${how}`, { ...base, how }]);
+    SHOTS.push([`${short}-near`, { ...base, how: 'second', near: true }]);
+    SHOTS.push([`${short}-near-today`, { ...base, near: true }]);
+    SHOTS.push([`${short}-live-second`, { call, marks: 'live', pack: 'free', share: 1, how: 'second' }]);
+    SHOTS.push([`${short}-live-plain`, { call, marks: 'live', pack: 'free', share: 1, how: 'second-plain' }]);
+    SHOTS.push([`${short}-live-today`, { call, marks: 'live', pack: 'free', share: 1 }]);
+    continue;
+  }
   SHOTS.push([`${short}-today`, { ...base }]);
   SHOTS.push([`${short}-bare`, { ...base, word: false }]);
   SHOTS.push([`${short}-nobody`, { ...base, nobody: true }]);

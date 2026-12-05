@@ -680,6 +680,26 @@ export const CUE = { arcs: 3, arcDeg: 70, firstDeg: 8, widthInDarks: 3 } as cons
 // come back.
 export const NOTCH = { arc: 0, mouth: 14 / 70, deep: (0.36 - 0.265 - 0.01) / (18 / 96.4), steps: 7, least: 1 / 4, inGame: false } as const;
 
+// PICK 53 (the lead's rulings of Dec 5, 2026: 7:30 AM MT, sheet 7 (a): "the notch does NOT go into the game
+// as built; a second sheet with the entry marks line broad enough for the pale to run whole under the
+// notch"; (b) "turned IN, the notch faces the rings middle, the way the helper steps"; 7:36 AM MT: "The
+// DRAWING lies inward: the dashed circle is drawn with its middle ONE OF ITS OWN DRAWN RADII inward from the
+// rules point along the line to the rings middle, so that it stands whole on the floor and its outer edge
+// touches the wall at the rules point ... The drawn radius is yours and the looks, named in your part,
+// typed nowhere in the rules"): THE ENTRY MARK OF THE SECOND SHEET.
+//   `paleUnderTip`: THE BROAD LINE: the line is as broad as leaves, under the notch's tip, the two dark edges
+//     and between them so many of the plan's least pale lines (the paint's own `pale` width): the pale then
+//     runs whole under the notch. No breadth is typed: it follows from the dark edge, the pale's least and
+//     the notch's depth (NOTCH.deep). The painter's own: no line of the plan gives it.
+//   `inGame`: whether the game's own entry marks wear the broad line. FALSE until the lead has looked at the
+//     second sheet; until then it is asked by hand (paint.ts, entryNotched: the test and the dev page).
+// THE INWARD DRAWING needs no number: where an entry mark's item names the ring (`x2`, `y2` its middle,
+// `size2` its wall, more than nought) the item's `x`, `y` are the rules' point and the mark is drawn one of
+// its own drawn radii (paint.ts, entryDrawn: the item's `size` and the line's breadth) toward the ring's
+// middle, its first arc's middle (the notch) turned to the ring's middle, the item's `angle` on from there.
+// No item names a ring today: nothing of the game moves.
+export const ENTRY_BROAD = { paleUnderTip: 1, inGame: false } as const;
+
 // PICK 17 (research/round6/tools/mark_paint.py l.358 to l.364, fixture FX9-3, "Sand Ridges open corner
 // bracket", the plate's footprint of l.90 and l.505: each corner piece runs along the long side from 0.43 to
 // the corner at 0.75 and is 0.138 thick against a half thickness of 0.225; game-plan/LEAD-RULINGS.md l.219,
