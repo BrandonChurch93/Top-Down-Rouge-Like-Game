@@ -208,10 +208,22 @@ describe('the cut beside a danger mark (the lead, Dec 5, 2026, 12:35 AM MT: "THE
     const eight = { boxes: 0, places: 0 };
     run({ t: 1, shape: RALLY_OCTAGON }, { markOver: rightOf(1e9, eight) });
     expect(eight).toEqual({ boxes: AURA.sides, places: 0 });
+    // a round mark as wide as a piece is long, its middle on the outline where two pieces cross the bearer's right: it covers the end of one piece
     const some = { boxes: 0, places: 0 };
-    run({ t: 1 }, { markOver: rightOf(10 + Math.cos(TURN / 6) * r, some) });
+    const mx = 10 + Math.cos(TURN / 12) * r, my = -4 + Math.sin(TURN / 12) * r, mr = ((TURN / AURA.arcs) * AURA.arcOf * r) / 2;
+    const round = (x0: number, y0: number, x1: number, y1: number): boolean => {
+      if (x0 === x1 && y0 === y1) some.places++; else some.boxes++;
+      const nx = Math.max(Math.min(x0, x1), Math.min(mx, Math.max(x0, x1))), ny = Math.max(Math.min(y0, y1), Math.min(my, Math.max(y0, y1)));
+      return Math.hypot(nx - mx, ny - my) <= mr;
+    };
+    const cut = run({ t: 1 }, { markOver: round });
+    expect(cut.length).toBeLessThan(run({ t: 1 }).length + 5);
     expect(some.places).toBeGreaterThan(0);
     expect(some.boxes + some.places).toBeLessThan(steps / 2);
+    // and where half of it lies under one mark, fewer asks than the steps it has
+    const half = { boxes: 0, places: 0 };
+    run({ t: 1 }, { markOver: rightOf(10 + Math.cos(TURN / 6) * r, half) });
+    expect(half.boxes + half.places).toBeLessThan(steps);
   });
 
   it('cuts the formation skin\'s straight sides as finely', () => {

@@ -81,8 +81,17 @@ export const AURA = {
    * MEASURED on the drawn stills of land 1's palest and darkest floor (assets-src/fx-banner/, RECIPE.md).
    */
   strength: 0.7,
-  /** B8 (RULED 3): the outline is asked of the sink in steps this many widths of the line long; a step that touches a danger mark as painted is not laid, with what a cut end would need: no lifted end, a plain graphite end. */
+  /**
+   * B8 (RULED 3; the lead, Dec 5, 2026, 12:35 AM MT: "THE PAINTER STEPS FINER ... a box of no size is the exact
+   * word of one place ...: halve a step between a place that says yes and one that says no until the outlines
+   * cut under a danger mark is as fine as you need"): a piece is asked of the sink WHOLE, as one box; where
+   * the box touches a danger mark as painted it is halved, down to steps `step` widths of the line long; in
+   * such a step the PLACES across the line's breadth are asked (a box of no size each), and between a place
+   * that says yes and one that says no the step is halved `halvings` times. What lies under a mark is not
+   * laid, with what a cut end would need: no lifted end, a plain graphite end.
+   */
   step: 1 / 3,
+  halvings: 3,
   /**
    * B9 (the lead, Dec 5, 2026, 12:24 AM MT, on the pop at the tell's end: "a fade of two or three ticks inside
    * the rules own hold"): the outline goes out over its last so many ticks, a step a tick, by the tick the
@@ -110,22 +119,80 @@ function marked(sink: WorldSink, x: number, y: number, half: number): boolean {
   return false;
 }
 
+/** Whether a danger mark lies as painted at the place (x, y): a box of no size where the sink answers boxes (the scene's exact word of one place), else its word of a place, else no. */
+function placed(sink: WorldSink, x: number, y: number): boolean {
+  if (sink.markOver) return sink.markOver(x, y, x, y);
+  if (sink.inMark) return sink.inMark(x, y);
+  return false;
+}
+
+/**
+ * The stretches of a piece that are shown, in steps: [from, to] of each, in order, 0 to `n`, a part of a step
+ * too. `box(u0, u1)`: whether the ground the stretch covers may touch a mark (no is certain); `at(u)`: whether
+ * a mark lies on the line's breadth at `u`. A stretch whose box says no is shown whole at the cost of that one
+ * ask; one that says yes is halved down to single steps; a step is judged at its two ends, and between an end
+ * that says yes and one that says no it is halved `halvings` times: the shown part ends at the last place
+ * that said no, so that nothing is laid under a mark. A stretch of no more than 2 to the power `halvings`
+ * steps whose two ends and whose middle lie under a mark is taken as under it whole (a hole of a mark
+ * narrower than that, with paint on both its sides, stays bare of the outline: nothing is laid wrongly).
+ */
+function shownOf(n: number, box: (u0: number, u1: number) => boolean, at: (u: number) => boolean, halvings: number): [number, number][] {
+  const under = 2 ** halvings;
+  const ends = new Map<number, boolean>();
+  const end = (i: number): boolean => { let v = ends.get(i); if (v === undefined) ends.set(i, v = at(i)); return v; };
+  const runs: [number, number][] = [];
+  const show = (u0: number, u1: number): void => {
+    const last = runs[runs.length - 1];
+    if (last && last[1] === u0) last[1] = u1; else if (u1 > u0) runs.push([u0, u1]);
+  };
+  /** The last place that says no between `no` and `yes`. */
+  const edge = (no: number, yes: number): number => {
+    for (let k = 0; k < halvings; k++) { const mid = (no + yes) / 2; if (at(mid)) yes = mid; else no = mid; }
+    return no;
+  };
+  const cover = (i: number, j: number): void => {
+    if (!box(i, j)) { show(i, j); return; }
+    if (j - i > 1) {
+      // a short stretch whose two ends and whose middle lie under a mark lies under it whole: no step of it is asked
+      if (j - i <= under && end(i) && end(j) && at((i + j) / 2)) return;
+      const mid = (i + j) >> 1;
+      cover(i, mid);
+      cover(mid, j);
+      return;
+    }
+    const e0 = end(i), e1 = end(j);
+    if (e0 && e1) return;
+    if (!e0 && e1) { show(i, edge(i, j)); return; }
+    if (e0 && !e1) { show(edge(j, i), j); return; }
+    const mid = (i + j) / 2;
+    if (!at(mid)) { show(i, j); return; }
+    show(i, edge(i, mid));
+    show(edge(j, mid), j);
+  };
+  cover(0, n);
+  return runs;
+}
+
+/** What the sink can say of a stretch's box (x0, y0, x1, y1): its own answer; yes where it answers places alone (so that every step is asked); no where it answers nothing. */
+function boxed(sink: WorldSink, x0: number, y0: number, x1: number, y1: number): boolean {
+  if (sink.markOver) return sink.markOver(x0, y0, x1, y1);
+  return sink.inMark !== undefined;
+}
+
 /** How far the unfolding has run at the share `t` of the tell: 0 to 1, slowing to its end. */
 export function unfolded(t: number, live: boolean, over: number = AURA.unfold): number {
   const u = live ? 1 : Math.max(0, Math.min(1, t / over));
   return 1 - (1 - u) * (1 - u);
 }
 
-/** The runs of steps that are shown: [first, last] of each, in order. */
-function runsOf(shown: readonly boolean[]): [number, number][] {
-  const runs: [number, number][] = [];
-  let from = -1;
-  for (let k = 0; k <= shown.length; k++) {
-    if (k < shown.length && shown[k]) { if (from < 0) from = k; continue; }
-    if (from >= 0) runs.push([from, k - 1]);
-    from = -1;
-  }
-  return runs;
+/** The box of the ground a stretch of a ring covers: about (cx, cy), between the radii `rIn` and `rOut`, from the angle `b0` to `b1` (b0 below b1): [x0, y0, x1, y1]. */
+function arcBox(cx: number, cy: number, rIn: number, rOut: number, b0: number, b1: number): [number, number, number, number] {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const take = (a: number, r: number): void => { const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; };
+  for (const a of [b0, b1]) { take(a, rIn); take(a, rOut); }
+  // where the stretch passes a quarter of a turn its outer edge reaches farthest
+  for (let q = Math.ceil(b0 / (TURN / 4)); q * (TURN / 4) < b1; q++) take(q * (TURN / 4), rOut);
+  return [x0, y0, x1, y1];
 }
 
 /**
@@ -187,12 +254,17 @@ export function rallyAura(look: AuraLook = AURA): WorldPainter {
         const ux = (x1 - x0) / len, uy = (y1 - y0) / len;
         const n = Math.max(1, Math.ceil(len / (l.wide * look.step)));
         const part = len / n;
-        const shown = Array.from({ length: n }, (_, k) => !marked(sink, x0 + ux * part * (k + 0.5), y0 + uy * part * (k + 0.5), part / 2 + l.wide / 2));
-        for (const [from, to] of runsOf(shown)) straight(sink, l, x0 + ux * part * from, y0 + uy * part * from, x0 + ux * part * (to + 1), y0 + uy * part * (to + 1), a);
+        // the ground a stretch covers: the box of its two ends' middles, grown by half the line's width; the places across its breadth: its two edges and its middle
+        const hw = l.wide / 2;
+        const runs = shownOf(n,
+          (u0, u1) => { const ax = x0 + ux * part * u0, ay = y0 + uy * part * u0, bx = x0 + ux * part * u1, by = y0 + uy * part * u1; return boxed(sink, Math.min(ax, bx) - hw, Math.min(ay, by) - hw, Math.max(ax, bx) + hw, Math.max(ay, by) + hw); },
+          (u) => { const px = x0 + ux * part * u, py = y0 + uy * part * u; return placed(sink, px, py) || placed(sink, px - uy * hw, py + ux * hw) || placed(sink, px + uy * hw, py - ux * hw); },
+          look.halvings);
+        for (const [from, to] of runs) straight(sink, l, x0 + ux * part * from, y0 + uy * part * from, x0 + ux * part * to, y0 + uy * part * to, a);
         // two lifted ends that face each other across a corner leave a third of the way between them bare (LR290 (2): no closed outline)
         const lift = Math.min(high, (Math.hypot(cx1 - cx0, cy1 - cy0) * cut * 2) / (3 * l.wide));
-        if (shown[0]) lifted(sink, l, x0, y0, -ux, -uy, lift, a, look.shade);
-        if (shown[n - 1]) lifted(sink, l, x1, y1, ux, uy, lift, a, look.shade);
+        if (runs.length && runs[0]![0] === 0) lifted(sink, l, x0, y0, -ux, -uy, lift, a, look.shade);
+        if (runs.length && runs[runs.length - 1]![1] === n) lifted(sink, l, x1, y1, ux, uy, lift, a, look.shade);
       }
       return;
     }
@@ -201,15 +273,16 @@ export function rallyAura(look: AuraLook = AURA): WorldPainter {
     const rOut = r + l.wide / 2, rIn = r - l.wide / 2;
     const n = Math.max(1, Math.ceil((span * r) / (l.wide * look.step)));
     const part = span / n;
-    // what a step covers of the ground, from its middle: half its outer chord and half the line's width
-    const reach = rOut * Math.sin(part / 2) + l.wide / 2;
     // an end's graphite, as an angle at the line's middle
     const cap = l.dark / r;
     for (let i = 0; i < look.arcs; i++) {
       const a0 = TURN * look.first + each * i + (each - span) / 2;
-      const shown = Array.from({ length: n }, (_, k) => { const at = a0 + part * (k + 0.5); return !marked(sink, it.x + Math.cos(at) * r, it.y + Math.sin(at) * r, reach); });
-      for (const [from, to] of runsOf(shown)) {
-        const b0 = a0 + part * from, b1 = a0 + part * (to + 1);
+      const runs = shownOf(n,
+        (u0, u1) => { const b = arcBox(it.x, it.y, rIn, rOut, a0 + part * u0, a0 + part * u1); return boxed(sink, b[0], b[1], b[2], b[3]); },
+        (u) => { const c = Math.cos(a0 + part * u), s = Math.sin(a0 + part * u); return placed(sink, it.x + c * r, it.y + s * r) || placed(sink, it.x + c * rIn, it.y + s * rIn) || placed(sink, it.x + c * rOut, it.y + s * rOut); },
+        look.halvings);
+      for (const [from, to] of runs) {
+        const b0 = a0 + part * from, b1 = a0 + part * to;
         const mid = (b0 + b1) / 2, half = (b1 - b0) / 2;
         if (!(half > cap)) continue;
         // the graphite on the outer and the inner side, then across the two ends; the bone between: no part over another
@@ -221,8 +294,8 @@ export function rallyAura(look: AuraLook = AURA): WorldPainter {
       const a1 = a0 + span;
       // two lifted ends that face each other across a gap leave a third of it bare (LR290 (2): no closed outline)
       const lift = Math.min(high, (r * (each - span)) / (3 * l.wide));
-      if (shown[0]) lifted(sink, l, it.x + Math.cos(a0) * r, it.y + Math.sin(a0) * r, Math.sin(a0), -Math.cos(a0), lift, a, look.shade);
-      if (shown[n - 1]) lifted(sink, l, it.x + Math.cos(a1) * r, it.y + Math.sin(a1) * r, -Math.sin(a1), Math.cos(a1), lift, a, look.shade);
+      if (runs.length && runs[0]![0] === 0) lifted(sink, l, it.x + Math.cos(a0) * r, it.y + Math.sin(a0) * r, Math.sin(a0), -Math.cos(a0), lift, a, look.shade);
+      if (runs.length && runs[runs.length - 1]![1] === n) lifted(sink, l, it.x + Math.cos(a1) * r, it.y + Math.sin(a1) * r, -Math.sin(a1), Math.cos(a1), lift, a, look.shade);
     }
   };
 }
