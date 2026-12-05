@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## 4:58 AM MT, Dec 5: THE RING'S WALL, THREE LOOKS SIDE BY SIDE (the lead's rulings of 4:39 AM MT on the twenty-seventh sheet): THE TWENTY-EIGHTH SHEET. One take more (bluer banners), the uneven picket by code. The fallen block's take is made and kept; its sheet is next. NOTHING IS BUILT INTO THE GAME.
+## 4:56 AM MT, Dec 5: THE RING'S WALL, THREE LOOKS SIDE BY SIDE (the lead's rulings of 4:39 AM MT on the twenty-seventh sheet): THE TWENTY-EIGHTH SHEET. One take more (bluer banners), the uneven picket by code. The fallen block's take is made and kept; its sheet is next. NOTHING IS BUILT INTO THE GAME.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
