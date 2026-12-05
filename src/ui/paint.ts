@@ -1592,17 +1592,29 @@ export class ScreenPainter {
     if (socket === null) return null;
     const inSeat = box(iconIn(laid.seat, of.seat.icon, iconWidth(this.kit.register, icon.piece, 1)), icon.piece, icon.ink);
     const drawn = this.painted(inSeat) ?? [this.stroked(inSeat, undefined)?.drawn ?? standIn(inSeat, icon)];
-    let rule: Container;
-    if (fade !== null) rule = this.glow(laid.rule, fade, icon.alpha);
-    else {
-      const g = new Graphics();
-      shape(g, { kind: 'rect', rect: laid.rule, fill: plain, stroke: null, strokeW: 0, radius: 0, alpha: 1 });
-      g.alpha = icon.alpha;
-      rule = g;
+    // A bar of the seat in a paint of the row's: a fading paint by a picture of bytes, a plain one by a shape, at the icon's strength.
+    const bar = (rect: Rect, wash: Wash | null, flat: Paint | null, label: string): Container => {
+      let made: Container;
+      if (wash !== null) made = this.glow(rect, wash, icon.alpha);
+      else {
+        const g = new Graphics();
+        shape(g, { kind: 'rect', rect, fill: flat, stroke: null, strokeW: 0, radius: 0, alpha: 1 });
+        g.alpha = icon.alpha;
+        made = g;
+      }
+      made.label = label;
+      return made;
+    };
+    // KIT 41: the edge under the rule (a gold rule is read on a gold plate); a paint that cannot be read leaves the edge out alone.
+    const under: Container[] = [];
+    if (laid.edge !== null && of.seat.rule_edge !== undefined) {
+      const wash = washOf(of.seat.rule_edge, laid.edge, { width: laid.edge.width, height: laid.edge.height }, false);
+      const flat = wash === null ? parsePaint(of.seat.rule_edge) : null;
+      if (wash !== null || flat !== null) under.push(bar(laid.edge, wash, flat, `${of.part}:edge`));
     }
-    rule.label = `${of.part}:rule`;
+    const rule = bar(laid.rule, fade, plain, `${of.part}:rule`);
     // The word is fitted in the room after the rule, so it can always stand clear of it.
-    return [...socket, ...drawn, rule, ...this.dressed(item, this.after(item, on, items))];
+    return [...socket, ...drawn, ...under, rule, ...this.dressed(item, this.after(item, on, items))];
   }
 
   /**

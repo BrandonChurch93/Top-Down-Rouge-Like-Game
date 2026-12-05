@@ -309,7 +309,8 @@ describe('the seat grows by the plate\'s width, and its rule stands on an edge (
   });
 
   it('the edge is never thinner than the rule as drawn: on a low plate where the rule is a hair, the edge is the hair wide at the least', () => {
-    const low: Rect = { ...NARROW, height: 10 };
+    const low: Rect = { ...NARROW, width: 60, height: 10 };
+    expect(k(low)).toBe(1);
     expect(MORE.rule_edge_thick * low.height * k(low)).toBeLessThan(HAIR_PX);
     const { rule, edge } = seatIn(low, of, HAIR_PX);
     near(edge!.width, rule.width);

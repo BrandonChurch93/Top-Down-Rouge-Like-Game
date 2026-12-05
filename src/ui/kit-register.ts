@@ -38,7 +38,14 @@ export type KitKind = 'frame' | 'plate' | 'piece';
  * icon is drawn in the socket at its largest, a share of the socket's width. `rule_fill`: the rule's paint as a
  * layout writes a fill (a colour, or a gradient of the forms src/ui/compose.ts `washOf` reads).
  */
-export interface SeatWord { on: string[]; icons: string[]; across: number; in: number; icon: number; rule_in: number; rule_tall: number; rule_thick: number; rule_fill: string; gap: number }
+export interface SeatWord {
+  on: string[]; icons: string[]; across: number; in: number; icon: number; rule_in: number; rule_tall: number; rule_thick: number; rule_fill: string; gap: number;
+  /** KIT 41: the seat's least width as a share of the plate's drawn WIDTH: the seat grows by it (src/ui/seat.ts `growOf`). A row without it never grows. */
+  across_least?: number;
+  /** KIT 41: a paint laid under the rule, and how wide, as a share of the plate's height (grown as the seat is). The two go together; a row without them has no edge. */
+  rule_edge?: string;
+  rule_edge_thick?: number;
+}
 
 export interface KitPart {
   file: string;
@@ -255,12 +262,17 @@ const SEAT_FAULT = 'gives a `seat` that is not well made (the plates it stands o
 /** The lengths of a seat that may be nothing (a place, a room) and those that may not (a size). */
 const SEAT_PLACES = ['in', 'rule_in', 'gap'] as const;
 const SEAT_SIZES = ['across', 'icon', 'rule_tall', 'rule_thick'] as const;
+const SEAT_MORE = ['across_least', 'rule_edge_thick'] as const;
 function isSeat(v: unknown): v is SeatWord {
   if (!isObject(v)) return false;
   const names = (list: unknown): boolean => Array.isArray(list) && list.length > 0 && list.every((part) => typeof part === 'string' && part.length > 0);
   if (!names(v.on) || !names(v.icons)) return false;
   if (typeof v.rule_fill !== 'string' || v.rule_fill.length === 0) return false;
-  return SEAT_PLACES.every((word) => isSize(v[word])) && SEAT_SIZES.every((word) => isSize(v[word]) && v[word] > 0);
+  if (!SEAT_PLACES.every((word) => isSize(v[word])) || !SEAT_SIZES.every((word) => isSize(v[word]) && v[word] > 0)) return false;
+  // KIT 41: the three words more may each be lacking; given, each is well made, and the edge's two go together.
+  if (!SEAT_MORE.every((word) => v[word] === undefined || (isSize(v[word]) && v[word] > 0))) return false;
+  if (v.rule_edge !== undefined && (typeof v.rule_edge !== 'string' || v.rule_edge.length === 0)) return false;
+  return (v.rule_edge === undefined) === (v.rule_edge_thick === undefined);
 }
 
 const isHex = (v: unknown): v is string => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v);

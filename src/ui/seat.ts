@@ -20,26 +20,43 @@ export function seatOf(register: KitRegister): SeatOf | null {
   return null;
 }
 
-/** A plate with its seat laid: the socket's box, the rule's, and where the word may start (the rule's end and the gap). */
-export interface Seated { seat: Rect; rule: Rect; from: number }
+/** A plate with its seat laid: the socket's box, the rule's, the edge under the rule (null where the row gives none), and where the word may start (the rule's end and the gap). */
+export interface Seated { seat: Rect; rule: Rect; edge: Rect | null; from: number }
+
+/**
+ * How much a seat grows on a plate (KIT 41, the kit's own sum, pipeline/art/ui_kit.mjs `seatGrows`): 1, or the
+ * share that makes the socket `across_least` of the plate's WIDTH where that is more than `across` of its
+ * height (UI5-1 paints one socket down a column of plates of two heights). A row without the word never grows.
+ */
+export function growOf(seat: SeatWord, plate: Rect): number {
+  if (seat.across_least === undefined || !(plate.height > 0)) return 1;
+  return Math.max(1, (seat.across_least * plate.width) / (seat.across * plate.height));
+}
 
 /**
  * The seat on a plate drawn in `plate`: the socket `across` of the plate's height wide, in its picture's own
  * shape (the picture less its bleed), its middle `in` of the height from the plate's left end; the rule upright,
- * its middle `rule_in` from the left end, never thinner than `hair`; both on the plate's middle line.
+ * its middle `rule_in` from the left end, never thinner than `hair`; both on the plate's middle line. EVERY
+ * LENGTH ALONG THE PLATE (`across`, `in`, `rule_in`, `rule_thick`, `rule_edge_thick`, `gap`) is laid grown
+ * (`growOf`); the rule's height is not. The edge lies under the rule, on its middle, as tall as it, never
+ * thinner than the rule as drawn, and moves no word.
  */
 export function seatIn(plate: Rect, of: SeatOf, hair: number): Seated {
   const h = plate.height;
   const { seat, row } = of;
+  const along = h * growOf(seat, plate);
   const [w, tall] = row.turned === true ? [row.size[1], row.size[0]] : row.size;
   const innerW = w - (row.bleed?.left ?? 0) - (row.bleed?.right ?? 0);
   const innerH = tall - (row.bleed?.top ?? 0) - (row.bleed?.bottom ?? 0);
-  const width = seat.across * h;
+  const width = seat.across * along;
   const height = innerW > 0 && innerH > 0 ? (width * innerH) / innerW : width;
   const middle = plate.y + h / 2;
-  const thick = Math.max(seat.rule_thick * h, hair);
-  const rule: Rect = { x: plate.x + seat.rule_in * h - thick / 2, y: middle - (seat.rule_tall * h) / 2, width: thick, height: seat.rule_tall * h };
-  return { seat: { x: plate.x + seat.in * h - width / 2, y: middle - height / 2, width, height }, rule, from: rule.x + rule.width + seat.gap * h };
+  const thick = Math.max(seat.rule_thick * along, hair);
+  const at = plate.x + seat.rule_in * along;
+  const rule: Rect = { x: at - thick / 2, y: middle - (seat.rule_tall * h) / 2, width: thick, height: seat.rule_tall * h };
+  const wide = seat.rule_edge_thick !== undefined ? Math.max(seat.rule_edge_thick * along, thick) : 0;
+  const edge: Rect | null = seat.rule_edge !== undefined && seat.rule_edge_thick !== undefined ? { x: at - wide / 2, y: rule.y, width: wide, height: rule.height } : null;
+  return { seat: { x: plate.x + seat.in * along - width / 2, y: middle - height / 2, width, height }, rule, edge, from: rule.x + rule.width + seat.gap * along };
 }
 
 /**

@@ -22,7 +22,7 @@ import { compose, type Composed, type Item } from '../../src/ui/compose';
 import { addressOf, COMMITTED, readRegister, wellOf, type KitRegister, type Piece, type SeatWord } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import type { Kit } from '../../src/ui/paint';
-import { HAIR_PX, seatIn, seatOf, type SeatOf } from '../../src/ui/seat';
+import { growOf, HAIR_PX, seatIn, seatOf, type SeatOf } from '../../src/ui/seat';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family, Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
@@ -64,7 +64,7 @@ const sums: Record<string, { sha256: string; bytes: number }> = { ...(manifest a
 
 /** A made-up seat for a register that holds none: its picture a part the register already has, its shares made up. */
 const MADE_SEAT = 'made.seat';
-const MADE_WORD: SeatWord = { on: plates, icons, across: 0.5, in: 0.7, icon: 0.6, rule_in: 1.15, rule_tall: 0.6, rule_thick: 0.02, rule_fill: '#123456', gap: 0.1 };
+const MADE_WORD: SeatWord = { on: plates, icons, across: 0.5, in: 0.7, icon: 0.6, rule_in: 1.15, rule_tall: 0.6, rule_thick: 0.02, rule_fill: '#123456', gap: 0.1, across_least: 0.07, rule_edge: '#654321', rule_edge_thick: 0.05 };
 /** The register the walk paints by: the kit's own seat, or the made-up one; a seat of the kit's that is ill made (a fault of the register) is the made-up one too, and said. */
 function seated(): { register: KitRegister; whose: string } {
   if (seatOf(COMMITTED) !== null) return { register: COMMITTED, whose: 'the kit\'s own' };
@@ -196,7 +196,8 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
     const of = seatOf(register)!;
     const RULE = `${of.part}:rule`;
     const faults: string[] = [];
-    const count = { files: 0, plates: 0, lines: 0, moved: 0, smaller: 0, smallerToday: 0, under: 0, led: 0, parted: 0 };
+    const count = { files: 0, plates: 0, lines: 0, moved: 0, smaller: 0, smallerToday: 0, under: 0, led: 0, parted: 0, edges: 0, grown: 0 };
+    const EDGE = `${of.part}:edge`;
     const windows = new Set<string>();
     const smaller: string[] = [];
     let least = 1;
@@ -229,6 +230,9 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
       const sockets = drawn.filter((node) => node.label === of.part);
       const rules = drawn.filter((node) => node.label === RULE);
       if (sockets.length !== wanted.length || rules.length !== wanted.length) faults.push(`${name}: ${wanted.length} buttons of the seat's, ${sockets.length} sockets and ${rules.length} rules drawn`);
+      const edges = drawn.filter((node) => node.label === EDGE);
+      if (edges.length !== (of.seat.rule_edge !== undefined ? wanted.length : 0)) faults.push(`${name}: ${wanted.length} buttons of the seat's, ${edges.length} edges drawn`);
+      for (const edge of edges) if (drawn[drawn.indexOf(edge) + 1]?.label !== RULE) faults.push(`${name}: an edge is not drawn just under its rule`);
       if (wanted.length > 0) count.files += 1;
       else if (asked.has(addressOf(of.row.file))) faults.push(`${name}: no button of the notes, and the kit was asked for the socket's picture`);
       for (const { item, plate } of wanted) {
@@ -236,9 +240,18 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
         const on = plate.rect;
         const laid = seatIn(on, of, HAIR_PX);
         const who = `${name}: "${item.text}"`;
+        if (growOf(of.seat, on) > 1) count.grown += 1;
         if (!within(laid.seat, on)) faults.push(`${who}: the socket ${JSON.stringify(laid.seat)} is not inside its plate ${JSON.stringify(on)}`);
         if (!within(laid.rule, on)) faults.push(`${who}: the rule is not inside its plate`);
         if (laid.rule.x < right(laid.seat) - FINE) faults.push(`${who}: the rule stands on the socket`);
+        // KIT 41: the edge under the rule: inside the plate, after the socket, the rule inside it, and drawn just before the rule.
+        if (laid.edge !== null) {
+          if (!within(laid.edge, on)) faults.push(`${who}: the rule's edge is not inside its plate`);
+          if (laid.edge.x < right(laid.seat) - FINE) faults.push(`${who}: the rule's edge stands on the socket`);
+          if (!within(laid.rule, laid.edge)) faults.push(`${who}: the rule is not inside its edge`);
+          if (laid.from < right(laid.edge) - FINE) faults.push(`${who}: the word may start on the rule's edge`);
+          count.edges += 1;
+        }
         if (laid.from >= right(on)) faults.push(`${who}: no room after the rule`);
         const socket = sockets.find((node) => Math.abs(node.x + node.width / 2 - mid(laid.seat).x) < FINE && Math.abs(node.y + node.height / 2 - mid(laid.seat).y) < FINE);
         if (socket === undefined) { faults.push(`${who}: no socket drawn about the seat's middle`); continue; }
@@ -246,7 +259,7 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
         const icon = drawn[at + 1];
         if (icon === undefined || icon.label === RULE || isA(icon, pixi.Text)) faults.push(`${who}: no icon drawn after the socket`);
         else if (isA(icon, pixi.Sprite) && !within({ x: icon.x, y: icon.y, width: icon.width, height: icon.height }, laid.seat, WHOLE_PX)) faults.push(`${who}: the icon is not inside the socket`);
-        if (icon !== undefined && item.icon !== undefined) sizes.set(`${held.file.shape}, ${item.icon.piece.part} on ${(plate.kind !== 'text' ? plate.piece?.part : undefined) ?? ''} ${on.height.toFixed(1)} px high`, `socket ${laid.seat.width.toFixed(1)} px, icon ${Math.max(icon.width, icon.height).toFixed(1)} px in it, ${item.icon.h.toFixed(1)} px as laid today`);
+        if (icon !== undefined && item.icon !== undefined) sizes.set(`${held.file.shape}, ${item.icon.piece.part} on ${(plate.kind !== 'text' ? plate.piece?.part : undefined) ?? ''} ${on.height.toFixed(1)} px high`, `grown ${growOf(of.seat, on).toFixed(2)}, socket ${laid.seat.width.toFixed(1)} px, its left edge ${(laid.seat.x - on.x).toFixed(1)} px from the plate's, icon ${Math.max(icon.width, icon.height).toFixed(1)} px in it, ${item.icon.h.toFixed(1)} px as laid today`);
         const text = drawn.find((node, i) => i > at && node.label === `word:${item.text}`);
         if (text === undefined) { faults.push(`${who}: no word drawn after the socket`); continue; }
         const box: Rect = { x: text.x, y: text.y, width: text.width, height: text.height };
@@ -288,7 +301,7 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
       }
       painter.destroy();
     }
-    console.log(`the seat (${whose}): ${walked.length} files of ${[...windows].sort().join(', ')}; ${count.plates} buttons seated in ${count.files} files, ${count.lines} lines under a word, ${count.led} of them moved with their word by the rule, ${count.parted} of those parted from it at their own room's end; ${count.moved} words moved from their own middle, ${count.smaller} words made smaller by the seat (the least to ${least.toFixed(3)} of its size today), ${count.smallerToday} already made smaller today; ${faults.length} faults`);
+    console.log(`the seat (${whose}): ${walked.length} files of ${[...windows].sort().join(', ')}; ${count.plates} buttons seated in ${count.files} files (${count.grown} grown by their plate's width, ${count.edges} rules on an edge), ${count.lines} lines under a word, ${count.led} of them moved with their word by the rule, ${count.parted} of those parted from it at their own room's end; ${count.moved} words moved from their own middle, ${count.smaller} words made smaller by the seat (the least to ${least.toFixed(3)} of its size today), ${count.smallerToday} already made smaller today; ${faults.length} faults`);
     for (const [where, size] of [...sizes].sort()) console.log(`the seat: SIZE ${where}: ${size}`);
     for (const line of smaller) console.log(`the seat: SMALLER ${line}`);
     for (const line of faults.slice(0, 40)) console.log(`the seat: FAULT ${line}`);
