@@ -3,6 +3,39 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AB: THE TABLE AT THE GATE MADE ANEW ON T47'S UNION (Dec 5, 2026, 7:56 AM MT)
+
+The table ruling (row O1370) and the lead's words of 7:03 and 7:19 AM MT: bots/out/LA1.1.md made anew as ONE child
+of RIDERS-AA 07d68872. This commit holds the table and this entry. src/data/MANIFEST.json does not move.
+
+MEASURED, alone, 7:18:32 to 7:54:25 AM MT on 07d68872: `node bots/run.mjs --level LA1.1 --seeds 20 --out
+bots/out/LA1.1.md`: exit 0, "bots: PASS  60 of 60 rides reached an end without error; the table was not compared
+(no --check)", 2,149.9 s of wall time (on main 5c604899 this morning: 1,904.6 s; 1.13 times).
+MEASURED from the 60 ride files (/tmp/t36/table-facts.mjs, not committed), main 5c604899 beside the union:
+
+| rider | cleared on main | cleared now | falls | median clear on main | median clear now |
+|---|---|---|---|---|---|
+| none | 19 of 20 | 19 of 20 | seed 3, death, tick 13578 on main, 13012 now | 11:08 (10:38 to 12:57) | 11:12 (10:40 to 12:59) |
+| expected | 19 of 20 | 19 of 20 | seed 3, death, tick 13578 on main, 13012 now | 11:08 (10:38 to 12:57) | 11:12 (10:40 to 12:59) |
+| all | 20 of 20 | 20 of 20 | none | 10:34 (10:23 to 11:03) | 10:33 (10:23 to 10:57) |
+
+No ride ends otherwise than on main. The table against main's, commits masked: 151 of 287 lines differ (286 lines
+on main: one row more in the table of the hits by minute); the data set's line does not (d9acfedf in both).
+MEASURED on the new table: `npx vitest run tests/bots/check.test.ts tests/bots/elites.test.ts`: 2 files, 14 passed,
+0 failed (the two tests that read the file, as a text of the layout alone).
+
+A FAULT OF MINE, owned: at 7:38 AM MT I mailed the lead that a ride of the table took TWICE the wall time on the
+union. It was a misread of my own print: the rider expected rides nothing where his start equals none's (20 of the
+60 are written in 0 s), so 19 rides of none at 19 minutes was the place of "40 of 60", not half of it. Taken back
+at 7:48 AM MT. The true size, MEASURED three ways: the table 2,149.9 against 1,904.6 s (1.13), the record of the
+three stored rides 237.2 against 210.0 s (1.13), the weapons' builder's one ride 115.2 against 102.2 s (1.13). Its
+head, STATED from the weapons' builder's profile of 7:51 AM MT: packStep and pursue of src/sim/enemies (the pack).
+The lesson: read a progress print against what it counts before a rate is drawn from it.
+
+NOT DONE at this commit: `npm run bots -- --check` on it (the table is the tool's own print of these 60 rides); the
+320 level rides on any tree, their true length UNKNOWN (more than 110 minutes on the join's rules, stopped); the
+whole npm test, tsc and build (no code in it).
+
 ## RIDERS-AA: THE THREE STORED RIDES ANEW ON T47'S UNION (Dec 5, 2026, 7:18 AM MT)
 
 The lead's mail of 7:03 AM MT: the three rides of replays/ recorded anew on the union's rules as ONE child of
