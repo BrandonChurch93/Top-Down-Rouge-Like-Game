@@ -67,6 +67,31 @@ NOT DONE / NOT MEASURED:
 2. A slider inside a list that scrolls (Settings on the phones) is set at the lift where the finger landed ("tap its groove", GAME-PLAN-settings.md l.297); a finger drawn along its groove drags the list if the list moves that way and sets nothing. Dragging a slider's knob by a finger was not built before this rev and is not built by it.
 3. A second finger set down while the first waits: the first's press is replaced by the second's (one press waits at a time). Not measured on a page.
 4. The flick (a list that goes on after the finger lifts) is not built; the plan names none.
+## EVERY SIDE OF AN EDGE MARKER'S BOX LIES INSIDE THE HUD-SAFE RECTANGLE (the lead's order of 8:01 and 8:03 AM MT; the red that held T47's landing), ONE commit, parent the join 11bc7acd. Dec 5, 2026, 8:12 AM MT
+
+src/data/MANIFEST.json DOES NOT MOVE (the commit holds src/ui/edge-marker.ts, tests/ui/edge-marker-inside.test.ts and this report). No file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit/ moves: nothing for the sheets' painter.
+
+THE FAULT (found by the lords' builder, 7:55 AM MT, on the join's upright phone, the whole ride of a lord, ticks 81196 to 81198: the boss's marker of the top side over the rectangle's right side by 1.22, 5.90 and 10.57 px; his figures). READ: src/ui/edge-marker.ts `place()`, the one door every marker is laid by, centred the box on the pinned point along the border; `pinOnBorder` holds the POINT inside the rectangle and nothing held the BOX. Latent on main; no commit of this round touches the file.
+
+RED FIRST, MEASURED on the join with the test alone and the door as it stood (`npx vitest run tests/ui/edge-marker-inside.test.ts`): 6 of 7 clauses red. Each of the five kinds: 64 of 96 places hang over the rectangle (four windows, four sides, the two corners of each side, the point pinned at the corner, at a quarter and at half the marker's size from it: at the corner and at a quarter it hangs, at half it does not); the five kinds together 320 of 480. The boss's own door on a made scene (a giant beyond each side near each corner): 64 of 96. On the upright phone the top marker pinned at the right corner hung over the right side by 48.00 px, at a quarter by 24.00 px (the test's own print). The red was measured, not committed: the order is one commit.
+
+THE CURE: `place()` takes the rectangle the point was pinned on and holds the box inside it along the border: on a top or bottom side the box's left stands between the rectangle's left and its right less the marker's width; on a left or right side the top the same way. Away from the corners nothing moves (a clause holds a marker at the middle of each side centred on its point). The four callers (the boss's marker, the guide markers, the chevrons, the withdrawal cues) each hand it the rectangle they pinned by. A rectangle shorter than a marker (no window of the plan) keeps the marker in its middle. THE POINTING TIP: the look has none aimed at a point; the guide arrow is turned to its SIDE by quarter turns (the composed marker of the top, hud/hud_guide_arrows_off) and is as it was.
+
+IS THE HOLD RIGHT FOR EACH (the lead's point 3)? None must hang over; each is held by a clause of its own in the new test, with its own composed form, its own parts and its own pointing:
+- the guide arrow to an elite and the chest's plate: YES. game-plan/BALANCE-feel.md l.405 names them in the rule's own sentence: "Any tracked boss, Runner, Runner exit gate, off-screen cued attack lane, chest, or elite whose centre lies outside this HUD-safe rectangle pins its marker cleanly along that border". The chest's plate is not square and lies along the way it points: held with its turned box.
+- the attack-entry chevron: YES. The same line ("off-screen cued attack lane") and l.105 ("an always-on HUD-safe attack-entry chevron"): HUD-safe is the plan's own word for it. ONE THING TO KNOW: a lane that comes in nearer a corner than half a chevron now has its chevron up to half a chevron beside the lane's own line (48 px at most on the upright phone), inside the rectangle, not on the line and over the side.
+- the withdrawal cue: YES. It is the elite's marker at the place the elite left by (LEAD-RULINGS.md l.109, LR83; `leavingPin`: "inside the HUD-safe rectangle"), under the same l.405.
+
+MEASURED ON THE COMMIT'S TREE (8:05 to 8:12 AM MT, one after the other, nothing beside them):
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/ui` (whole): Test Files 152 passed (152), 0 failed; Tests 1727 passed (1727), 0 failed; 399.96 s. The new file in it: 7 of 7.
+- `npm run build`: exit 0.
+- Free space: 3.6 GB.
+
+NOT RUN: the whole `npm test`, hostcheck, the page cases (the order names tests/ui whole, tsc and build). The lords' builder rides LORD_RIDE=all on the sha.
+NOT DONE: `clearOfHud` (a marker moved down under a part of the HUD it lies over) is as it was: it moves a box down and never sideways; whether a box so moved can pass the rectangle's bottom was not measured here. No PICK.
+
+THE TOUCH LISTS' WHOLE RUN (634d6bed) was stopped by hand at 8:04 AM MT for this cure, as ordered: `npm test` (1233 files passed, 0 failed), build 0, hostcheck PASS and seventeen page cases, all exit 0, had ended; the cases `net` and `taps` had not. They are run again alone and the hand-in follows.
 
 ## THE LAYOUTS REV MERGED WITH T46'S LANDED MAIN 5c604899, ONE sha FOR T47 (the lead's order of 6:08 AM MT). Dec 5, 2026, 6:29 AM MT
 
