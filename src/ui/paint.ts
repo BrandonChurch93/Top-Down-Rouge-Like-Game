@@ -1133,7 +1133,7 @@ export class ScreenPainter {
       const shape = item.kind !== 'text' ? this.wellOver(item) : null;
       const inWell = shape !== null ? [new Shaped(shape, made)] : made;
       const flipped = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, inWell)] : inWell;
-      const drawn = item.kind !== 'text' && item.turn !== undefined ? [turned(item.rect, item.turn, flipped)] : flipped;
+      const drawn = item.turn !== undefined ? [turned(item.about ?? { x: item.rect.x + item.rect.width / 2, y: item.rect.y + item.rect.height / 2 }, item.turn, flipped)] : flipped;
       if (item.clip !== undefined) into.addChild(new Cut(item.clip, drawn));
       else for (const one of drawn) into.addChild(one);
     };
@@ -1670,15 +1670,17 @@ function mirrored(rect: Rect, flip: 'h' | 'v', drawn: readonly Container[]): Con
 }
 
 /**
- * The pictures of an item turned about the middle of its box, by degrees clockwise on the screen (compose.ts
- * `turn`, a layout's `rotate`); an item mirrored too is mirrored first and the mirrored holder turned.
+ * The pictures of an item turned about a point, by degrees clockwise on the screen (compose.ts `turn`, a
+ * layout's `rotate`): the point the item names (`about`: the middle of the turned element that holds it), else
+ * the middle of its own box; a word is turned as any other item. An item mirrored too is mirrored first and
+ * the mirrored holder turned.
  */
-function turned(rect: Rect, degrees: number, drawn: readonly Container[]): Container {
+function turned(about: { x: number; y: number }, degrees: number, drawn: readonly Container[]): Container {
   const holder = new Container();
   holder.label = `turn:${degrees}`;
   for (const one of drawn) holder.addChild(one);
-  holder.pivot.set(rect.x + rect.width / 2, rect.y + rect.height / 2);
-  holder.position.set(rect.x + rect.width / 2, rect.y + rect.height / 2);
+  holder.pivot.set(about.x, about.y);
+  holder.position.set(about.x, about.y);
   holder.angle = degrees;
   return holder;
 }

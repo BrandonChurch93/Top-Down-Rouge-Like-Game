@@ -105,9 +105,16 @@ export interface Wash { layers: (Radial | Sweep)[]; ground: Paint | null }
  */
 export interface Highlit { words: readonly string[]; color: Paint }
 
+/**
+ * `turn` on an item: the turn of the element that laid it, or of the element that holds that one, in degrees
+ * clockwise (src/ui/layouts.ts `rotate`). `about`: the point the item is turned about, in device px, where it is
+ * not the middle of the item's own box: the middle of the turned element's box (a card of the chest's fan turns
+ * its picture and its name about the card's middle). The painter turns the item so; `rect` and `clip` stay
+ * upright, as every check of the composing reads them.
+ */
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; well?: { piece: Piece; rect: Rect }; fade?: Fade }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; fade?: Fade; hl?: Highlit };
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade }
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -742,8 +749,8 @@ function sight(r: Rect, box: Rect, y: boolean, x: boolean): Rect | null {
 const HAIR = 1e-3;
 
 /**
- * An item carried with the list or the window that holds it: its box, the part of it in sight, its track's well
- * and its fading ground (a `glow`, the layers of a `wash`), each told in device px where the item stands. A
+ * An item carried with the list or the window that holds it: its box, the part of it in sight, the point it is
+ * turned about, its track's well and its fading ground (a `glow`, the layers of a `wash`), each told in device px where the item stands. A
  * ground left behind lay off its box: a hairline rule moved further than its own length was past its fade's
  * ends and drawn clear, and the fog of a map that pans stayed on the glass (O1488; tests/ui/moved-ground.test.ts).
  * NOT BUILT: the `fade` of a window that stands inside a moved list (one object on every item of the window, by
@@ -753,6 +760,7 @@ function carry(item: Item, dx: number, dy: number): void {
   const moved = <T extends { x: number; y: number }>(p: T): T => ({ ...p, x: p.x + dx, y: p.y + dy });
   item.rect = moved(item.rect);
   if (item.clip !== undefined) item.clip = moved(item.clip);
+  if (item.about !== undefined) item.about = moved(item.about);
   if (item.kind === 'text') return;
   if (item.well !== undefined) item.well = { ...item.well, rect: moved(item.well.rect) };
   if (item.glow !== undefined) item.glow = { ...item.glow, centre: moved(item.glow.centre) };
@@ -760,17 +768,22 @@ function carry(item: Item, dx: number, dy: number): void {
 }
 
 /**
- * The turn of an element told on the items it laid (from `from` on), about the middle of its box. A round mark
- * that stands on that middle (the stand-in ring of an icon) is the same picture turned: it is told none.
+ * The turn of an element told on the items it and its children laid (from `from` on), about the middle of its
+ * box; an item whose own middle is not that point names the point (`about`). A round mark that stands on the
+ * point (the stand-in ring of an icon) is the same picture turned: it is told none.
+ * PICK (no line of the record says how two turns of one branch meet in one item; CSS lays the inner first and
+ * the outer over it): an item that carries the turn of an inner element keeps it and is told no second one. No
+ * carried file turns an element inside a turned one (tests/ui/turned-groups.test.ts holds that).
  */
 function tellTurn(items: Item[], from: number, degrees: number, about: { x: number; y: number }): void {
   for (let i = from; i < items.length; i++) {
     const item = items[i]!;
-    if (item.kind === 'text') continue;
+    if (item.turn !== undefined) continue;
     const mid = { x: item.rect.x + item.rect.width / 2, y: item.rect.y + item.rect.height / 2 };
     const onIt = Math.abs(mid.x - about.x) <= HAIR && Math.abs(mid.y - about.y) <= HAIR;
-    if (item.kind !== 'rect' && item.wash === undefined && onIt && Math.abs(item.rect.width - item.rect.height) <= HAIR) continue;
+    if ((item.kind === 'ellipse' || item.kind === 'ring') && item.wash === undefined && onIt && Math.abs(item.rect.width - item.rect.height) <= HAIR) continue;
     item.turn = degrees;
+    if (!onIt) item.about = { ...about };
   }
 }
 
@@ -1228,11 +1241,15 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     // THE TURN (src/ui/layouts.ts `rotate`: "in degrees clockwise"; research/round7/compose/SCHEMA.md gives it to
     // any element, and compose.py l.1287 writes it as `transform:rotate(<deg>)` on the element, so about the
     // middle of its box). R118 (the lead, Dec 4, 2026, 2:47 PM MT) told the turn of an icon that stands alone;
-    // O1280 (the lead's ruling of Dec 5, 2026, 4:22 AM MT, K2): every piece that stands alone is turned: a part
-    // (the dashes of a land's way, a tooltip's pointer), a plain face (the points of the FALLEN ring, the marks
-    // of a land's rule), a picture's plate. The turn is told on each item the element lays and the painter
-    // draws that item turned about its box's middle; the boxes stay upright for every check of this file.
-    if (el.rotate !== undefined && el.rotate !== 0 && (el.children === undefined || el.children.length === 0)) tellTurn(items, first, el.rotate, { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 });
+    // O1280 (the lead's ruling of Dec 5, 2026, 4:22 AM MT): every piece is turned. K2, one that stands alone: a
+    // part (the dashes of a land's way, a tooltip's pointer), a plain face (the points of the FALLEN ring, the
+    // marks of a land's rule), a picture's plate. K1, one with children, and they with it: the cards of the
+    // chest's fan, the parts of an evolution and a fusion, the new card with its seal, their words too. The
+    // turn is told on each item the element and its children laid and the painter draws that item turned
+    // about the middle of the ELEMENT's box (tellTurn); the boxes stay upright for every check of this file,
+    // and so does the box of a control inside a turned piece (NOT BUILT: a turned hit box; the one role the
+    // carried files give inside a turned piece is `read`, a card that is read).
+    if (el.rotate !== undefined && el.rotate !== 0) tellTurn(items, first, el.rotate, { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 });
   }
 
   for (const el of file.elements) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
