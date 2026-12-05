@@ -348,6 +348,15 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   let last = ready;
   let at: Hold | null = null;
   let turns = 0;
+  // THE RIDE'S PICTURES ON THE CARD (`Kit.card`): the page's call, and each picture the ride told holds there with the library's word of it as it was.
+  let toCard: ((picture: Texture) => void) | null = null;
+  const onCard = new Map<Texture, boolean>();
+  const sendAll = (): void => {
+    if (toCard === null) return;
+    for (const picture of onCard.keys()) {
+      try { toCard(picture); } catch { /* the library lays it in the frame that first draws it */ }
+    }
+  };
   const hold = (word: Hold, asked?: readonly string[]): Promise<void> => {
     // A call that failed (a loader that threw) does not stop the calls after it.
     last = last.catch(() => undefined).then(async () => {
@@ -373,10 +382,21 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // The words of the time before go with its pictures, before the pictures of this time are made.
       if (turned) spillAll();
       await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address)).map((address) => load(io, address)));
-      // The card's copy of what a going ride never draws (`CARD_FREED_AT_RIDE`): the picture stays the kit's.
-      if (frees && word === RIDE) {
+      // What the ride before held on the card is the library's to let go again, as it was (`Kit.card`).
+      for (const [picture, was] of onCard) if (!picture.destroyed) picture.source.autoGarbageCollect = was;
+      onCard.clear();
+      if (word === RIDE) {
         const rides = new Set(heldIn(register, RIDE));
-        for (const [address, texture] of textures) if (!rides.has(address) && !texture.destroyed) texture.source.unload();
+        for (const [address, texture] of textures) {
+          if (texture.destroyed) continue;
+          // What the ride can show, the rows of a ride and the single pictures of its list, stays on the card through it.
+          if (rides.has(address) || (asked !== undefined && wanted.has(address))) {
+            onCard.set(texture, texture.source.autoGarbageCollect);
+            texture.source.autoGarbageCollect = false;
+          // The card's copy of what a going ride never draws (`CARD_FREED_AT_RIDE`): the picture stays the kit's.
+          } else if (frees) texture.source.unload();
+        }
+        sendAll();
       }
     });
     return last;
@@ -392,8 +412,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     wanted.set(address, load(io, address));
   };
   const asked = (): Promise<void> => Promise.all([...wanted.values()]).then(() => undefined);
-  // RED: named, nothing built.
-  const card = (send: (picture: Texture) => void): void => { void send; };
+  const card = (send: (picture: Texture) => void): void => {
+    toCard = send;
+    // A ride told before the page had its renderer is sent now.
+    sendAll();
+  };
   return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card };
 }
 
