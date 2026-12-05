@@ -936,6 +936,8 @@ try {
         const w = await open(name);
         await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
         const facts = [];
+        // --shaft 0.8 (a sheet's word): the game's painter's shaft for these stills (dev.ts, shaftAs); the game's file is not touched
+        if (typeof a.shaft === 'string') console.log(`effects still: ${name}: the shots' shaft drawn at ${await w.page.evaluate(([v]) => window.effectsDev.shaftAs(v), [Number(a.shaft)])}`);
         for (const t of ticks) {
           const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
           if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
@@ -1033,6 +1035,17 @@ try {
             // the grid's places as shares of the window's own half sides, so that every window holds all sixteen
             const halfW = w.width / got.pxPerL / 2, halfH = w.height / got.pxPerL / 2, far = (await w.page.evaluate(() => window.effectsDev.quarrelsHere(null))).settleL * 4;
             for (const fy of [-0.66, -0.22, 0.22, 0.66]) for (const fx of [-0.66, -0.22, 0.22, 0.66]) flights.push({ way: ways[(i++ + Math.floor((i - 1) / 4)) % ways.length], travelled: far, at: { dx: fx * halfW, dy: fy * halfH } });
+            // --quarrelways 16 (with --shafts 0.7,0.75,0.8): THE FIT ON SIXTEEN WAYS (the lead's ruling of Dec 5, 2026, 9:29 AM MT): the grid's sixteen
+            // flights each on its own way, a sixteenth of a turn apart, drawn by the GAME's painter, once for each shaft named (dev.ts, quarrelsHere, `shaft`)
+            if (typeof a.quarrelways === 'string') {
+              const n = Number(a.quarrelways);
+              flights.forEach((f, j) => { f.way = (j % n) * 2 * Math.PI / n; });
+              // --quarrelrfrom <a measured json holding "radiusL">: the flights' disk is that shot's (the Quarrelmaster's bolt of bolt-measured.json), typed nowhere
+              const radius = typeof a.quarrelrfrom === 'string' ? Number(/"radiusL":\s*([0-9.]+)/.exec(readFileSync(a.quarrelrfrom, 'utf8'))[1]) : undefined;
+              await shoot('bare', { shots: 'none', glint: false, flights, radius });
+              for (const shaft of String(a.shafts ?? '0').split(',').map(Number)) await shoot(`game-shaft-${shaft}`, { shots: 'game', glint: false, flights, shaft, radius });
+              continue;
+            }
             await shoot('bare', { shots: 'none', glint: false, flights });
             await shoot('flights', { shots: 'sheet', glint: false, flights });
             await shoot('game', { shots: 'game', glint: false, flights });

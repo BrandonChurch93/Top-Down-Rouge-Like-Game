@@ -39,6 +39,7 @@ import type { WorldDoor } from '../../index';
 import { PAINTED, bodyLines } from '../../bodies/index';
 import { momentOf, regularBody, regularPainter } from '../../bodies/regular';
 import { bodyBoxOf, deathPainter, pennantFacts, pulseRadiusL } from '../index';
+import { QUARREL as GAME_QUARREL } from '../shots';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath, BIG_FORMS } from '../steel';
 import { MUTATION_BLIGHT, MUTATION_FIRE, rotBurst, trailFire } from '../mutations';
@@ -262,6 +263,8 @@ const pennantLines = new Set<string>();
 /** `groundShownAs`: the strength the page shows the ground looks' one layer at in place of the scene's own (view.ts, GROUND_LAYER); null: the scene's own. */
 let groundAs: number | null = null;
 
+/** The game's own shaft, read once before the page sets another for a sheet (`quarrelsHere`, `shaft`). */
+const GAME_SHAFT_WIDE: number = GAME_QUARREL.shaftWide;
 /** `quarrelsHere`: the Crossbowman's quarrel in flight and his sight's glint, a sheet's stills (dev/quarrel.ts). Nothing of it in the game. */
 const BOWMAN = 'enemy_la1_brigand_crossbowman';
 const BOWMAN_FORM = 'regular';
@@ -1110,8 +1113,12 @@ const effectsDev = {
    * the rules lay at a release (src/sim/enemies/skirmisher.ts, release), flown `travelled` L along `way`
    * from his ground point. The state of the rules is not written. Answers who was posed and what was laid.
    */
-  quarrelsHere(points: QuarrelPoints | null, opts: { shots?: 'sheet' | 'none' | 'game'; look?: QuarrelLook; bodies?: boolean; glint?: boolean; pose?: { state: string; share: number; way: number } | null; flights?: { way: number; travelled: number; at?: { dx: number; dy: number } }[] } = {}): { bowman: number | null; at: { x: number; y: number } | null; flights: number; stepL: number; settleL: number } {
+  quarrelsHere(points: QuarrelPoints | null, opts: { shots?: 'sheet' | 'none' | 'game'; look?: QuarrelLook; bodies?: boolean; glint?: boolean; pose?: { state: string; share: number; way: number } | null; flights?: { way: number; travelled: number; at?: { dx: number; dy: number } }[]; shaft?: number; radius?: number } = {}): { bowman: number | null; at: { x: number; y: number } | null; flights: number; stepL: number; settleL: number } {
     const was = quarrelled as Quarrelled | null;
+    // `shaft` (a sheet's word, the lead's ruling of Dec 5, 2026, 9:29 AM MT: "the shaft at 0.7 to 0.8 of the disks radius, a sheet and a
+    // drawn test on sixteen ways first"): the game's painter's own `shaftWide` set for the pictures of THIS page until the next call, and
+    // set back at every call; the game's file is not touched and nothing of this is in the game.
+    (GAME_QUARREL as { shaftWide: number }).shaftWide = opts.shaft !== undefined && opts.shaft > 0 ? opts.shaft : GAME_SHAFT_WIDE;
     if (was) {
       if (was.body) register('enemy', BOWMAN, BOWMAN_FORM, was.body);
       if (was.shot) register('shot', ANY, ANY, was.shot); else unregister('shot', ANY, ANY);
@@ -1125,7 +1132,9 @@ const effectsDev = {
     const inWindow = (e: { pos: { x: number; y: number } }): boolean => Math.abs((e.pos.x - v.x) * k) < width / 2 && Math.abs((e.pos.y - v.y) * k) < height / 2;
     const man = opts.pose || opts.flights?.length ? [...st.enemies].filter((e) => (e as unknown as { hp: number }).hp > 0 && e.form === BOWMAN_FORM && String(e.body) === BOWMAN && inWindow(e))
       .sort((a, b) => Math.hypot(a.pos.x - at.x, a.pos.y - at.y) - Math.hypot(b.pos.x - at.x, b.pos.y - at.y))[0] : undefined;
-    const r = behaviourAttackNumber(BOLT_CARD, 'shotDiameter_L') / 2;
+    // `radius` (a sheet's word): the stand-in flights' disk as another shot's, read by the still's script from a measured ride (the
+    // Quarrelmaster's bolt as the scene listed it: assets-src/fx-quarrel/proof/bolt-measured.json, radiusL); absent: the Crossbowman's card
+    const r = opts.radius !== undefined && opts.radius > 0 ? opts.radius : behaviourAttackNumber(BOLT_CARD, 'shotDiameter_L') / 2;
     const ticks = ticksOf(behaviourAttackNumber(BOLT_CARD, 'shotTravel_s'));
     const step = behaviourAttackNumber(BOLT_CARD, 'shotReach_L') / ticks;
     // a flight with `at` leaves no bow: its head stands that far from the knight on the ground, flown `travelled` to there, born at the flight height (a shot over a floor, for the floor's sake)
@@ -1867,6 +1876,8 @@ const effectsDev = {
   },
   /** The picture without the missiles in flight (true) or with them again (false): see `shotsHidden`. */
   shotsHide(on: boolean): void { shotsHidden = on; },
+  /** A sheet's word (`quarrelsHere`, `shaft`): the game's painter's shaft for the pictures of this page from here on; 0 sets the game's own back. Nothing of it in the game. */
+  shaftAs(shaft: number): number { (GAME_QUARREL as { shaftWide: number }).shaftWide = shaft > 0 ? shaft : GAME_SHAFT_WIDE; return GAME_QUARREL.shaftWide; },
   /**
    * The missiles the scene listed in the picture just drawn (its own items of kind `shot`, read only): the ground
    * place of each head and the place it was, in px of the picture, its radius in L and its way. A sheet's script
