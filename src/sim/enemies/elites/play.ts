@@ -2205,6 +2205,30 @@ export const elites: Hand = {
       const h = hazardOf(state, rec.id);
       if (h) h.phase = 'spent';
     }
+    // Boss withdrawal (LR4): "every living elite halts, cancels any in-progress attack tell, active ground
+    // hazard, rally link or pending summon, and withdraws" (l.19); the Obsidian Scarab-Guard "cancels charge,
+    // fissure and any active Sand Ridge" (l.235), the Bile-Belly Troll "stampede, belch and active trail
+    // puddles" (l.169), the Alpha Dire Wolf "halts any lunge chain, clears marks" (l.103). What a card left
+    // to the ground to outlive its body (`own.stays`: a ridge, a pool, a patch) goes with a living elite who
+    // leaves at a warning, pending or live, and a ridge's crest is lowered on that tick with its mark
+    // (`lowerCrest`), as on the land's boundary (`packRidges`). No end is told of it: it was cancelled.
+    // The frame's `leave` names no way of leaving (../frame.ts, Hand.leave), so the withdrawal is read off
+    // the state: a body with health (a kill has taken it, `die` above runs first) that leaves while a boss's
+    // warning runs. The director withdraws on the warning's first tick (../../director, withdrawElites),
+    // with the fight's stage already written.
+    // PICK (l.19, "active ground hazard", names no kind; l.103, l.135, l.201 and l.267 name no ground mark of
+    // their own): the patches that slow and hurt nobody (a snag, the Hex-Cross Root Glyph) go with their
+    // elite too, as the pools and the ridge do by their own lines. To undo: the test of `own['harm']` here.
+    // PICK (l.19 speaks of a living elite; ENEMIES-behaviours.md l.517, "not merely because their source gets
+    // hit"): what a dead elite left stands to its own end, the warning or no; the boss's clearing takes what
+    // of it harms (ENEMIES-bosses.md l.72), and a ridge is left to its own clock. To undo: `e.hp > 0` here.
+    if (e.hp > 0 && state.boss !== null && state.boss.stage === 'warning') {
+      for (const h of state.hazards) {
+        if (h.owner !== 'enemies' || h.ownerId !== e.id || h.own['elite'] !== true || h.own['stays'] !== true || h.phase === 'spent') continue;
+        h.phase = 'spent';
+        lowerCrest(state, ctx, h);
+      }
+    }
     // "Killing Houndmaster during Wind-up cancels all pending births" (l.77): the sites go with the attack.
     bag.left = bag.cds.map((c) => Math.max(0, c - tick));
     bag.hz = [];
