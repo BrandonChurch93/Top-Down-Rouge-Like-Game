@@ -54,7 +54,8 @@ import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
 // asks for them rides the level twice, whole; the second ride's level is the longer one: 261 s alone on the
 // weapons' builder's machine at the picking of RING_LAND (the first two rides 195 s), and a ride under the
 // load of a whole run has taken near twice its lone time (212 s of a ride of some 110 s, the tools' builder's
-// run of Dec 5, 2026), so 480,000 left too little room. A limit is no asking of the game. No number of the game.
+// run of Dec 5, 2026), so 480,000 left too little room. The hand's two rides, which the one test that asks for
+// them first rides whole, took 231 s together, alone. A limit is no asking of the game. No number of the game.
 const FILE_MS = 900_000;
 vi.setConfig({ testTimeout: FILE_MS });
 
@@ -91,6 +92,7 @@ function theLevel(): LevelId {
  * AT THE PICKING THE WALL'S WITNESS STOOD ON ONE BODY (a helper Light Pack Flanker), of 16 pushed in the ring.
  * So a later round's rules that move this ride may take the witness away with no rule failed: such a red is
  * read as the ride's first (the made clauses of the rule are in mutation.test.ts), and is not to be cut.
+ * SINCE THE HAND'S RIDES (the header) the wall's witness is asked of them, and of this ride the ring and the air.
  * The eleven rides of the picking, on 11bc7acd; each: capsules; in a locked ring; stopped at its wall; in the
  * air; every one with 0 capsules whose end is not the body's place:
  *   LA7.10 seed 20261202: 315; 16; 1; 6.      LA2.10 seed 20261203: 41; 34; 0; 0.
@@ -190,39 +192,39 @@ function watch(e: Enemy, s: Shove): () => void {
 
 /**
  * THE TEST'S HAND IN THE RING (the header; the lead's ruling of Dec 5, 2026, 8:11 AM MT): the bed's rider until
- * a ring stands locked and a pulse of the ride has shown its reach (the radius of the line's circle, read
- * from the ride's own shapes). From then on, while no overlay is open, he steers to the place on his own
- * bearing from the ring's centre that lies a pulse's reach inside the wall, and stands there.
+ * a ring stands locked. From then on, while no overlay is open, he steers at full tilt along his own bearing
+ * from the ring's centre, outward, and so stands pressed on the ring's wall.
  * Only the input is the test's: the ring, the births and every rule are the game's.
+ * PICK of the bed (the ruling's "to a pulses reach inside the locked rings wall" took up the builder's own
+ * words; no line of the plan names a place): pressed on the wall, the wall is within a pulse's reach of him
+ * on either hand. MEASURED on the rules of T47's head (e540cad4), red first (the commit before this one):
+ * standing a whole reach inside the wall showed no body stopped at it (LA2.10 seed 20261202: 26 pushed in the ring, 0 at the wall; seed 20261203: 22, 0): a pulse goes off where the
+ * knight is hurt, the bodies it pushes are those about him, and the push is shorter than the reach, so a
+ * body pushed from his side does not come to the wall. Pressed on the wall, a body that comes to him along
+ * the wall stands on it when the pulse goes off (seed 20261202: 50 pushed in the ring, 8 stopped at the wall, 8 bodies, 4 of them moved by a part of
+ * their push; seed 20261203: 184, 70, 62 bodies, every one moved by a part).
+ * IT IS STILL A RIDE'S FACT AND NO MADE CASE: the made clause of the wall is mutation.test.ts's. To undo: the
+ * stand of the commit before.
  */
 class RingHand {
   private readonly bed: EveryTickRider;
-  /** The reach of a pulse, as the ride's last pulse showed it; null while none was seen. */
-  private reach: number | null = null;
 
   constructor(seed: number) {
     this.bed = new EveryTickRider(seed);
   }
 
   inputs(state: State): InputBody[] {
-    for (const w of state.shapes) if (w.weapon === STEEL && w.shape.kind === 'circle') this.reach = w.shape.r;
     const fight = state.boss;
     const ring = fight !== null && fight.stage !== 'dead' && fight.ring !== null && fight.ring.locked ? fight.ring : null;
-    if (state.run.overlay !== null || ring === null || this.reach === null) return this.bed.inputs(state);
-    const at = state.rider.pos;
-    const ox = at.x - ring.x;
-    const oy = at.y - ring.y;
+    if (state.run.overlay !== null || ring === null) return this.bed.inputs(state);
+    const ox = state.rider.pos.x - ring.x;
+    const oy = state.rider.pos.y - ring.y;
     const out = Math.hypot(ox, oy);
-    // His place: on his bearing from the centre (at the centre itself, along the first axis), a reach inside the wall.
-    const stand = Math.max(0, ring.r - this.reach);
-    const dx = ring.x + (out > 0 ? ox / out : 1) * stand - at.x;
-    const dy = ring.y + (out > 0 ? oy / out : 0) * stand - at.y;
-    const d = Math.hypot(dx, dy);
-    if (!(d > 0)) return [{ type: 'steer', x: 0, y: 0 }];
-    // At full tilt beyond his own body's radius of the place, slower within it.
-    const tilt = Math.min(1, d / data.number('rider_body_radius_L'));
+    // Outward on his bearing from the centre; at the centre itself, along the first axis.
+    const x = out > 0 ? ox / out : 1;
+    const y = out > 0 ? oy / out : 0;
     // `+ 0` so that no minus zero goes into an input (the bed's own rider).
-    return [{ type: 'steer', x: Math.round((dx / d) * tilt * STEER_GRID) + 0, y: Math.round((dy / d) * tilt * STEER_GRID) + 0 }];
+    return [{ type: 'steer', x: Math.round(x * STEER_GRID) + 0, y: Math.round(y * STEER_GRID) + 0 }];
   }
 }
 
@@ -419,7 +421,7 @@ describe('R114 on the real loop, in a boss\'s locked ring and with a flier: the 
   });
 });
 
-describe('R114 on the real loop, the knight steered by the test\'s hand a pulse\'s reach inside the locked ring\'s wall: the wall\'s own bed', () => {
+describe('R114 on the real loop, the knight steered by the test\'s hand, pressed on the locked ring\'s wall: the wall\'s own bed', () => {
   // The probe is the first ride's own (its twin ride above shows that it moves nothing); no twin is ridden here.
   it('the rides have what is asked: bodies pushed in the locked ring on each, and a body its owner stopped at the ring\'s wall', () => {
     const rides = byHand();
