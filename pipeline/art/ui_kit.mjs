@@ -313,19 +313,24 @@ export const WELL_FILE = (name) => `kit/${name}.well.png`;
 export const BANDS = 'bands/bands.json';
 
 /**
- * THE MOST A SIDE OF ONE PICTURE OF THE KIT MAY BE, in px of the file.
- * PICK (the lead's mail of Dec 4, 2026, 2:58 PM MT: nine kit pictures were wider than 2048 px, "how they come
- * to 2048 or under"; its ruling of 3:05 PM MT, (c): "THE SIDE'S NAME: your marked PICK constant in ui_kit.mjs,
- * citing my mail of 2:58 PM, now. The data gets one named value for it ... when it stands on main your constant
- * and the packer's read it, one line each, in the round behind"). The number is the lead's, 2048: the least a
- * WebGL 2 device must take as one picture (STATED: OpenGL ES 3.0, glGet, GL_MAX_TEXTURE_SIZE "must be at least
- * 2048"). The plan's own ceiling stands over it and is not this (src/data/settings.json l.6104,
- * `sprite_sheet_side_max_px`; game-plan/STORES.md l.175, "Sprite sheets are 4096 px a side at most").
- * A picture of the record that is wider is baked narrower by assets-src/ui-kit/narrow/make.py, which reads this
- * line by its name (NARROW is its index); the build ships that file in the original's place, the row says
- * `narrowed`, and a picture over the side that is not narrowed is a fault of the build by name (overSide).
+ * THE MOST A SIDE OF ONE PICTURE OF THE KIT MAY BE, in px of the file: the data's setting, read by its name
+ * (kit/addenda/028-the-largest-side-of-a-shipped-picture.md, "## The setting" and rule 7: "once it stands they
+ * read it by name"; it stands in src/data/settings.json since main e72159e3). Until then this line held the
+ * number as a marked PICK (the lead's mails of Dec 4, 2026, 2:58 PM and 3:05 PM MT, (c)); no number is typed
+ * here now. The plan's own ceiling stands over it and is not this (`sprite_sheet_side_max_px`;
+ * game-plan/STORES.md l.175, "Sprite sheets are 4096 px a side at most").
+ * A picture of the record that is wider is baked narrower by assets-src/ui-kit/narrow/make.py, which reads the
+ * same setting by the same name (NARROW is its index); the build ships that file in the original's place, the
+ * row says `narrowed`, and a picture over the side that is not narrowed is a fault of the build by name (overSide).
  */
-export const SIDE_MOST = 2048;
+export const SIDE_NAME = 'shipped_picture_side_max_px';
+export const SIDE_MOST = sideOf(ROOT, SIDE_NAME);
+/** A setting of the data that is a whole number of px, by its name; a name the data does not hold so is a fault said. */
+function sideOf(root, name) {
+  const row = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'))[name];
+  if (!row || row.kind !== 'number' || row.unitInValue !== 'px' || !Number.isInteger(row.value) || row.value <= 0) throw new Error(`src/data/settings.json holds no ${name} that is a whole number of px`);
+  return row.value;
+}
 export const NARROW = 'narrow/narrow.json';
 /** What a narrowed row says of itself, after its numbers (the lead's ruling of Dec 4, 2026, 3:05 PM MT, (a)). */
 const NARROWED_SAYS = 'the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original';
