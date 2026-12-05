@@ -16,7 +16,7 @@ import { judge } from '../fit/measure';
 import { patience } from '../fit/patience';
 import owed from './codex_owed.json';
 import band from './codex_band.json';
-import { COMMITTED, frameIn, readRegister, type KitPart, type KitRegister } from '../../../src/ui/kit-register';
+import { COMMITTED, frameIn, readRegister, sliceAsCut, type KitPart, type KitRegister } from '../../../src/ui/kit-register';
 import * as kitScript from '../../../pipeline/art/ui_kit.mjs';
 import { freshRunUi } from '../../../src/ui/flow';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
@@ -38,9 +38,10 @@ const files = everyFile(SCREEN);
 const READS_MS = 120_000;
 /**
  * A band measured in px of a frame's picture (codex_band.json: left, top, right, bottom), in pt as drawn: each
- * reach times the row's `slice_pt` over its top slice (the lead's ruling of Dec 3, 2026, 3:44 PM MT, point (a)).
+ * reach times the row's `slice_pt` over its top slice (the lead's ruling of Dec 3, 2026, 3:44 PM MT, point (a)),
+ * the slice of the picture AS CUT, which is what the px were measured on (`sliceAsCut`).
  */
-const bandAsDrawn = (row: KitPart, px: readonly number[]): number[] => px.map((n) => (n * row.slice_pt!) / row.slice!.top);
+const bandAsDrawn = (row: KitPart, px: readonly number[]): number[] => px.map((n) => (n * row.slice_pt!) / sliceAsCut(row)!.top);
 /** The bodies the lists composed a page for, each with its moment: read from the files. */
 const DETAILS: Record<string, string> = Object.fromEntries(Object.values(PAGES).map((moment) => [entryIn(fileOf(SCREEN, moment).elements)!, moment]));
 const TABS = ['menu.codex.tab_armoury', 'menu.codex.tab_bestiary', 'menu.codex.tab_achievements'];

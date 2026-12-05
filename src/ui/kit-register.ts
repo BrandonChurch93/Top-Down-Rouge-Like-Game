@@ -185,6 +185,16 @@ const isPair = (v: unknown): v is [number, number] => Array.isArray(v) && v.leng
 const isSides = (v: unknown): v is Sides => isObject(v) && isSize(v.left) && isSize(v.top) && isSize(v.right) && isSize(v.bottom);
 const isFile = (v: unknown): v is string => typeof v === 'string' && v.length > 0 && !v.includes(':') && !v.startsWith('/') && !v.includes('..');
 
+/**
+ * A frame's slice in px of its picture AS CUT: the one the row says it had before the kit made its picture
+ * smaller (`trimmed.before`), else the row's own. What a measure made on the cut picture is held to (the band of
+ * tests/ui/binders/codex_band.json); the painter lays the made file and reads the row's own `slice`.
+ */
+export function sliceAsCut(row: KitPart): Sides | undefined {
+  const was = row.trimmed?.before?.slice;
+  return isSides(was) ? was : row.slice;
+}
+
 /** Why a row cannot be drawn, or null. */
 function faultOf(row: unknown): string | null {
   if (!isObject(row)) return 'is no row';
