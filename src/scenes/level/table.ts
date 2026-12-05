@@ -86,6 +86,19 @@ export interface PictureSink extends PartSink {
    * picture; the whole picture is then laid at the least strength of its pieces.
    */
   part?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number): void;
+  /**
+   * A frame's SHAPE in one colour, made at the draw (the lead's order of Dec 4, 2026, 1:21 PM MT, the flash of
+   * a struck body made at the draw; flat-picture.ts): the frame's own alpha in the colour `rgb` at the
+   * strength `alpha`, laid where and as `picture` lays the frame (the same place, size, turn and anchor;
+   * `add` as there). No picture is made and none is kept; it ends no batch.
+   * PICK (the word's name and its place: no word of src/contracts/world.ts yet; the contract's builder names
+   * it, the lead's ruling of Dec 4, 2026, 3:53 PM MT, "The contract's builder names both words", said of the
+   * solids' two and taken here the same way): the scene's own, optional, until the contract's stands; then
+   * this line is `WorldSink['...']`. To undo: rename it here, in view.ts and in the test.
+   * Absent: a sink that cannot make it (a measuring sink; the sink that cuts a solid's picture, cutBy); the
+   * painter then lays its stored frame by `picture`, as today.
+   */
+  shapeOf?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, rgb: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
 }
 
 /** The seam holds: the scene's sink is the contract's, and its shapes are the contract's, one for one. */
@@ -1322,7 +1335,10 @@ function cutBy(s: PictureSink, g: GiveWay, part: GivePart): PictureSink {
   let t = cutters.get(s);
   if (!t) {
     const made: Cutter = { sink: s, give: g, part, seen: 0 };
-    const sink = Object.create(s) as { add: PictureSink['add']; picture: PictureSink['picture'] };
+    const sink = Object.create(s) as { add: PictureSink['add']; picture: PictureSink['picture']; shapeOf: PictureSink['shapeOf'] };
+    // A shape is not cut here: the sink says it cannot make one, and the painter lays its stored frame by
+    // `picture`, which is cut (PictureSink.shapeOf, absent). No solid's painter lays a shape today.
+    sink.shapeOf = undefined;
     sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => { if (made.part !== 'over') s.add(shape, x, y, sx, sy, rot, colour, alpha, p0, p1); };
     sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => {
       made.seen++;
