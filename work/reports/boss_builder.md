@@ -110,6 +110,19 @@ NOT MEASURED: `npm test` whole, `npm run build` (the whole run waits on the name
 `node tools/picks.mjs --check`: exit 1, "1953 picks in 406 files" (it was 1,952 on J 52: my one new PICK;
 work/PICKS.md is not mine to write).
 
+J2'S 20 BRIDGE LOCKS, READ AGAIN BY MY SWEEP (J2's mail of 9:22 PM MT by its clock: 20 Bridge places of seed 1
+where a gate is shut by a solid that stands and the ring lies whole inside the walls, measured by its
+runner-gap-hunt.test.ts on agent/boss-2 f4f5650f). All 20 lie on my sweep's own lattice. MEASURED on 71188d90
+(a scratch copy of runner-lock-sweep.test.ts that prints each such place, `RUNNER_LOCK=all`, 1 passed, 47.85 s,
+/tmp/j53_j2places.log; the copy is in no commit): 20 OF 20 READ THE SAME by both hands: the ring's middle and
+its slide to three places, the gate shut, the one solid's id, the other gate open; a pocket at 19 and none at
+LA6.5 (38, 6.86). By my kinds: 12 where rule 5 has given the keep-inside up, 8 where it has given nothing up.
+My finer lattice holds 45 such places (27 and 18, the Bridge's line of the sweep: 155 gates left shut, 110
+where rule 5 has given way); none of the 45, and none of the 155, with both gates shut. Nothing of my files
+moves for it: the kept test already prints these and holds no count of them (the pin's "NOT HELD, printed").
+J2's (a) and (b) (runnerLeaves reckoned from the ring's middle; rideToward's stride) are on its branch and
+NOT MEASURED by me on mine: they reach my lock tests when its sha lands.
+
 PICKS (1 new): src/sim/boss/index.ts l.2790: the cue B429's words, "the body coils, steps or flies"
 (game-plan/sound/cues.tsv l.741), name three things a body does and no tick. Of the three the kit's rules
 hold a tick of this frame for one, "flies": the run of a strike ("a charging run with the club levelled and
