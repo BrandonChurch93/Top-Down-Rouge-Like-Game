@@ -290,6 +290,10 @@ function poolsFollow(state: State, ctx: Ctx, host: Host): void {
       ownerId: held.ownerId, owner: 'enemies', attack: held.attack, class: held.class, phase: 'tell',
       shape: pool,
       liveAt, endAt, once: true, raw: held.raw ?? 0,
+      // The word of lingering ground (the lead's rulings of Dec 5, 2026, 7:12 and 7:14 AM MT, "the maker
+      // of the hazard writes the word"; the contract's DANGER_MARK_KINDS, 'patch'): the pool's own disc,
+      // from the tick it is warned. No Hazard.group: it is its cast alone.
+      mark: { kind: 'patch', shape: { ...pool }, from: state.clock.tick },
       own: { hand: POOL, rule: DEPOSIT, stays: true },
     });
     restSite(state, ctx, { id: held.ownerId }, DEPOSIT, undefined, pool, endAt, ring.id);
