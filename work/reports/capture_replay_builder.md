@@ -34,7 +34,7 @@ Orders: the lead's mails of 2:53 PM (the stills of the six opened for faults; th
 - A FINDING, routed by the lead (3:36 PM, with the floors builder's sheet 37): all three barriers are the boss's (ids -1, -2) and carry NO `what`; the field's `from` alone is written.
 - The other four levels (LA1.5, LA1.7, LA1.9, LA1.10) are NOT ridden: the lead's word of 3:36 PM.
 
-### A dry read of the rehearsal trial/t49-dry2 067608705551b79cd64afc4f0d00eefcd40db3fa (added 4:23 PM MT, clock read before writing; mailed 4:22 PM)
+### A dry read of the rehearsal trial/t49-dry2 067608705551b79cd64afc4f0d00eefcd40db3fa (added 4:22 PM MT, clock read before writing; mailed 4:22 PM)
 - Read only, nothing merged, nothing committed; tree 05597372d959f0fe51a1e1e87ba2aaa4dcfb1ad0; it holds fbbe7f49, e3a7d420 and the riders' child. MEASURED, alone, real node_modules, 4:02:54 to 4:22:10 PM, free disk 3.2 GB: build exit 0 (dist 3,727 files, 137,082,158 bytes, sha256 78223c805ea5655b6a7325869ad23328f3616e0ad2aa38e66f52622ff0ca0f5d); `node tools/replay.mjs judged/*.json` PASS, 6 of 6 equal at every checkpoint and at the end (the files byte for byte fbbe7f49's, by their sha256); `node tools/judged.mjs --check` PASS (22 views found again at their seconds, 6 of 6 screens stand on the page); `npx vitest run tests/capture/players-ride.test.ts` 22 passed, 0 failed, 436 s; `npx tsc --noEmit -p .` exit 0.
 - What it means, STATED: if the real T49 head holds dry2's src, bots, config and data, the six of fbbe7f49 need no new child; they are proved on the named head the same way, and made anew only if a replay is not equal there.
 
