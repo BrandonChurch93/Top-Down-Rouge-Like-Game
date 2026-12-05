@@ -176,6 +176,8 @@ function inCard(f: BossFixture): boolean {
 
 /** The place of the added attack in a giant's loop, counted from nothing (ENEMIES-bosses.md l.614: the third attack). */
 const ADDED_PLACE = 2;
+/** An id that no body of a fixture has: the test's own. */
+const NOBODY = -1;
 /** The loops a likeness is played for: the test's own. */
 const LOOPS = 2;
 
@@ -201,6 +203,8 @@ describe.each(GIANTS.map((kind) => [kind] as const))('R89: the giant made of the
     toSlot(f);
     // The tick the slot began: the carry first, as on every tick the body is between its cards, then the start.
     expect(d.asked.filter((a) => a.tick === f.state.clock.tick).map((a) => a.word)).toEqual(['carry', 'start']);
+    // Nothing was asked in the entry before that tick.
+    expect(d.asked.filter((a) => a.tick < f.state.clock.tick)).toHaveLength(0);
     // Out of range: no aim is taken, so none is asked.
     outOfRange(f);
     expect(words(f, d)).toEqual(['carry', 'start']);
@@ -438,8 +442,19 @@ describe.each(GIANTS.map((kind) => [kind] as const))('R89: the giant made of the
     const body = bossBody(f);
     const way = Math.atan2(f.state.rider.pos.y - body.pos.y, f.state.rider.pos.x - body.pos.x) + TURN;
     d.copy = at(body.pos, way, body.radius + body.radius);
+    // Three marks that are not the rule's copy for this body, the other way from it and earlier in the list:
+    // another body's, a spent one of this body's, and a hazard of the boss's own with this body's number.
+    const away = at(body.pos, way + Math.PI, body.radius + body.radius);
+    const mark = { attack: RULE, class: 'Graze', shape: { kind: 'circle', x: away.x, y: away.y, r: body.radius }, liveAt: Number.MAX_SAFE_INTEGER, endAt: Number.MAX_SAFE_INTEGER, once: false, raw: 0, effect: 'none', tellAt: f.state.clock.tick, own: {} } as const;
+    addHazard(f.state, { ...mark, ownerId: NOBODY, owner: 'enemies', phase: 'tell' });
+    addHazard(f.state, { ...mark, ownerId: body.id, owner: 'enemies', phase: 'spent' });
+    addHazard(f.state, { ...mark, ownerId: body.id, owner: 'boss', phase: 'tell' });
+    // The body walked on the tick before.
+    expect(gap(body.vel, { x: 0, y: 0 })).toBeGreaterThan(0);
     d.start = 'step';
     expect(words(f, d)).toEqual(['carry', 'start']);
+    // It stands, and it is turned.
+    expect(bossBody(f).vel).toEqual({ x: 0, y: 0 });
     expect(Math.cos(own(f).face - way)).toBeCloseTo(1);
     expect(bossBody(f).act!.dir.x).toBeCloseTo(Math.cos(way));
     expect(bossBody(f).act!.dir.y).toBeCloseTo(Math.sin(way));
