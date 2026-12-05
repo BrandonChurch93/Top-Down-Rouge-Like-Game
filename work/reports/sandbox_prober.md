@@ -2,6 +2,99 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 12:22 PM MT: T48b: the played check on the trial's head, one clause mended, the played row written
+
+Branch `agent/packs-t48b`, a plain child of trial/t48 98c31bf066807e97d26aa4d96061d89ae910d6db, three commits:
+07a514254635315905f29c048aee2a05a1576fee (the clause and its tests), 0ea6a8f58df3bfcf92dddbc5502115f6cd0c36a0
+(the two ledger files as the ride wrote them) and this file. NO FILE UNDER src IS MOVED. Moved:
+tests/doorways/level-held.mjs and .d.mts, tests/doorways/level-row.test.ts, tests/doorways/picture-memory-check.mjs,
+pipeline/PICTURE-MEMORY.page.json, pipeline/PICTURE-MEMORY.tsv, this file. No file of dist reads or carries
+either ledger file (MEASURED by grep over dist of 98c31bf0: no "PICTURE-MEMORY", no file of that name; the
+ledger's module src/app/doorways/picture-memory.mjs is imported by no file of src outside src/app/doorways;
+src/ui/paint.ts names the tsv in a comment alone): the page json is read by the check and the ledger, never by
+the game. The test files that read the two ledger files (by name or through `LEDGER`, `PAGE_RECORD`,
+`readPageRow`, `readPlayedRow`): tests/data/assets-rows.test.ts and, under tests/doorways, browsers-own,
+level-held, level-row, one-window, picture-forecast, picture-memory (the .test.ts files), with the checks
+picture-memory-check.mjs and stand-in-check.mjs.
+
+### The run on the trial's head (98c31bf0), MEASURED, alone 11:58:10 AM to 12:17:20 PM
+
+tsc 0; build 0; the played check `--write` exit 1 in 1,075 s: 102 PASS, 1 FAIL; the ledger made again PASS,
+`--check` PASS; the quick list 30 files, 195 passed. 316 picture files (310 counted, 6 left out). Disk 7.1 GB
+free of 25.
+
+| window | the plain ride's peak | the heavy ride beside its land (at) | LA1.10 ridden: held / peak |
+|---|---|---|---|
+| wide | 179.6 MB | 107.5 MB (pause/pause_build); main's row 105.4 | 236.7 / 237.5 MB |
+| ipad | 185.0 MB | 113.3 MB (end_run_confirm); main's row 110.7 | 237.0 / 242.8 MB |
+| phone upright | 182.0 MB | 118.6 MB (leave_prompt); main's row 116.9 | 236.9 / 239.8 MB |
+| phone sideways | 181.8 MB | 115.6 MB; main's row 114.0 | 236.9 / 239.7 MB |
+
+- LA1.10 holds in each window exactly its 19 files of the land's 24: 135,871,632 bytes (the land whole 173.8 MB).
+- THE WRITING MOVED BOTH LEDGER FILES. The trial's head carried main's played row; this tree's ride holds 1.6
+  to 2.6 MB more beside its land in every window, so without `--write` the check is red on the played row in
+  all four (the tenth rule). Written: the ledger's peak 287.0 of 300 MB (the trial said 286.9: the page's ride
+  row 1.9 to 2.0 MB); the iPad's played line 249.1 of the tripwire of 290 MB (the trial said 246.6). The
+  lead's word of 12:18 PM: from T49 on the `--write` ride is a step of the cut before the trial's head is
+  pushed, or the head is named not final until it.
+- LA1.2 loads 93,797,520 bytes of land where main loads 72,826,000: wholly the round's packs
+  (pipeline/art/LEVELS.tsv read on both): three groups more in its list (the elite Brigand Crossbowman, the
+  Brigand Quarrelmaster, the elite Ogre-Knight: 20,578,304 bytes) and the land's base 393,216 bytes more.
+  LA1.1: 77,626,512 to 78,019,728 bytes, the base alone.
+
+### The one FAIL, and the clause mended (the lead's ruling of 12:16 PM)
+
+The iPad's window, the change by Next from LA1.1 to LA1.2 on the stored won ride
+(judged/la1-1-none-seed-20261202-ipad.json). Held in all / the land's own sheets / beside the land, bytes:
+
+| picture | held | land | beside |
+|---|---|---|---|
+| the ride left (LA1.1) | 181,961,860 | 78,019,728 | 103,942,132 |
+| Victory | 189,563,140 | 78,019,728 | 111,543,412 |
+| the Loadout | 85,206,060 | 0 | 85,206,060 |
+| the ride begun (LA1.2) | 194,888,836 | 93,797,520 | 101,091,316 |
+| the page's own peak through it | 198,870,148 | | |
+
+The clause as I first wrote it held the peak against the most a picture shows (194,888,836): red by
+3,981,312 bytes. That is no second list (a list is 78.0 MB at the least): 3,981,312 = 1152 x 864 x 4, one
+picture of the page's own drawing size in the iPad's window (2048 by 1536, times 0.5625; the lead's
+arithmetic), held between two pictures. By Retry it was green only because Victory's picture hid it (peak
+189,563,140 at Victory; the ride begun 179,111,044); by the same sum it stands on main too, hidden there
+(172.2 and 4.0 under 187.6 MB). So it is not new in this round: it shows now that LA1.2 is the heavier ride.
+NOT YET NAMED (which picture, who makes it, when it is let go): a probe after the hand-in, and a row to the
+mapper under its owner if it is let go a picture late; no fault a player meets (198.9 MB of the 290; with
+LA1.10 in the place of LA1.2 240.9 MB by Next, 247.4 MB by Retry).
+
+THE MEND (07a51425), in tests/doorways/level-held.mjs: `changeTold` gives the heavier of the two levels' lists,
+the most held BESIDE the land at a picture or in either ride and where, their sum (the limit), the most held
+in all at a picture, and what the peak holds over that (held between two pictures: told in the check's line
+and kept in the record under `changes[].told`, no judge). `changeFaults` keeps its first fault (a picture at
+which the land's own sheets weigh more than the heavier level's) and judges the peak against the limit and the
+grain. On the real ride: by Next the limit is 111,543,412 + 93,797,520 = 205,340,932 bytes, the peak
+198,870,148 under it by 6.5 MB, and a second list would stand 78.0 MB over; by Retry the limit is 189,563,140,
+the peak equal to it.
+
+RED FIRST (MEASURED): the test written first failed on the old code (1 failed, 8 passed, `changeTold is not a
+function`); and the old clause laid on the made loader says of one picture of 16 between two pictures "the
+page's peak through the change, 576 bytes, passes the most held ... (560 bytes)": the fault this mend ends.
+After the mend 9 of 9. THE TEST HOLDS BOTH ENDS on a made loader (tests/doorways/level-row.test.ts): a loader
+that holds both levels' lists for one picture FAILS (two faults by name); one that holds both between two
+pictures FAILS (the peak alone sees it); one that holds one picture of the window's own size between two
+pictures PASSES and tells 16 bytes; Victory's own pictures pass; the grain passes and a byte over it fails.
+
+PICK (the plan's line "through a change of level the held bytes never pass the heavier of the two", the
+lead's of 8:40 AM, 9:17 AM and 12:16 PM): the new clause can tell a second list from the screens' own
+pictures only while the lighter of the two lists weighs more than what is held beside the land differs
+across the pictures (here 78.0 MB against 26.3 MB). Where it does not, `changeFaults` says by name that
+nothing is judged of the peak, a fault and no pass: a blind check must not read green.
+
+MEASURED on the two commits before this file: tsc 0; the quick list 30 files, 195 passed, 0 failed;
+tests/data/assets-rows.test.ts 3 passed; the ledger `--check` PASS. The build is the trial's: no file under
+src differs. NOT RUN before this file: the played check without `--write` on this head, all four windows
+(begun the minute this head is pushed; its line goes by mail and into the next entry); the whole run (the
+lead's, on the trial); `npm run seams`; the draw cost (no pack of the page and no scenes listing moves in
+this child; owed on the landed main of T48).
+
 ## Dec 5, 2026, 11:40 AM MT: the draw cost on the landed main of T47 (the owed row)
 
 MEASURED, alone 11:27:01 to 11:39:48 AM (`node tests/doorways/draw-cost-check.mjs`, exit 0 in 767 s; its
