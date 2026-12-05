@@ -95,7 +95,8 @@ describe('the page of a holed mark under bodies (addendum 029 rule 7\'s sheet)',
     state.run.gateTick = tick;
     model.tick(state, []);
     const marks: WorldItem[] = [];
-    for (const row of model.list(state, 1)) if (row.kind === 'hazard') marks.push({ ...(row as unknown as WorldItem) });
+    // The mark's first listing: where the scene lists it a second time itself (R123, `line: true`), that one is its line and no mark more.
+    for (const row of model.list(state, 1)) if (row.kind === 'hazard' && (row as unknown as WorldItem).line !== true) marks.push({ ...(row as unknown as WorldItem) });
     expect(marks).toHaveLength(1);
     const mark = marks[0]!;
     expect(mark.hole).toBeDefined();

@@ -90,7 +90,7 @@ describe('a mark the scene lists a second time for its pale line is one mark', (
   /** The scene's own list with every hazard listed once more after it, `line: true`, unless the scene has done so itself. */
   const twice = (model: SceneModel): SceneModel => {
     const two = Object.create(model) as SceneModel;
-    two.list = (state: State, alpha?: number) => {
+    two.list = (state: State, alpha: number) => {
       const rows = model.list(state, alpha);
       if (rows.some((r) => (r as unknown as WorldItem).line === true)) return rows;
       return [...rows, ...rows.filter((r) => r.kind === 'hazard').map((r) => ({ ...r, line: true }))] as typeof rows;
