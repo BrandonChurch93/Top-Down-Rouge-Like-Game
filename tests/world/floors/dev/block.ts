@@ -34,7 +34,7 @@
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../../src/core/renderer';
 import { levels, settingNumber } from '../../../../src/data/index';
-import { kitNumber } from '../../../../src/data/views';
+import { kitNumber, proseNumber } from '../../../../src/data/views';
 import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../../src/sim/index';
 import type { CapRowName, InputBody, Sim, State } from '../../../../src/sim/index';
 import type { Bounds, Hazard, Solid } from '../../../../src/sim/contract/types';
@@ -51,6 +51,8 @@ import { PLACE, measure, named } from '../../../../src/sim/boss/lords/numbers';
 import { ridgeMeasures } from '../../../../src/sim/enemies/ridges';
 import { BLOCK, fallenBlock } from './block-look';
 import type { BlockShow } from './block-look';
+import { LANDS } from '../../../../src/world/floors/index';
+import { RING_WALL_KIND, paintRingWall } from '../../../../src/world/floors/ring-wall';
 import { raisedRow } from './barrier-look';
 import type { RaisedTint } from './barrier-look';
 
@@ -224,6 +226,30 @@ const blockDev = {
       barriers: (st.field.barriers ?? []).map((q) => ({ id: q.id, x: q.shape.x, y: q.shape.y, hx: q.shape.kind === 'capsule' ? q.shape.hx : 0, hy: q.shape.kind === 'capsule' ? q.shape.hy : 0, r: q.shape.r, until: q.until, passing: [...(q.passing ?? [])] })),
       rider: { x: st.rider.pos.x, y: st.rider.pos.y }, hp: st.rider.hp,
     };
+  },
+  /**
+   * THE RING AS THE RULES HOLD IT, read only (the sheet of the ring's wall laid by the game): its place, whether
+   * it is locked, the tick the warning ends (the scene's wall rises from it: src/scenes/level/model.ts), the ticks
+   * the plan's rise of the wall takes (game-plan/ENEMIES-bosses.md l.83, by the data's own number) and its gates.
+   */
+  ringNow(): { tick: number; stage: string; x: number; y: number; r: number; locked: boolean; warningUntil: number; riseTicks: number; gates: { dir: number; open: boolean }[] } | null {
+    const st = need().state;
+    const b = st.boss;
+    if (!b || !b.ring) return null;
+    return {
+      tick: st.clock.tick, stage: b.stage, x: b.ring.x, y: b.ring.y, r: b.ring.r, locked: b.ring.locked, warningUntil: b.warningUntil,
+      riseTicks: Math.round(proseNumber('boss_arena_wall_rises_s') * settingNumber('sim_step_hz')),
+      gates: (b.ring.gates ?? []).map((g) => ({ dir: g.dir, open: g.open })),
+    };
+  },
+  /**
+   * FOR THE BARE STILL of that sheet alone: the game's painter of the ring's wall switched off (`true`: the wall's
+   * item is listed and nothing is laid for it) or named again as the game names it. Called after `world` stood.
+   * Says whether the game's own painter answers for the wall after the call.
+   */
+  wallOff(off: boolean): boolean {
+    for (const land of LANDS) register(RING_WALL_KIND, land, ANY, off ? () => { /* nothing is laid */ } : paintRingWall);
+    return lookFor(RING_WALL_KIND, '', 'fight') === paintRingWall;
   },
   /**
    * THE PAGE'S OWN RIDE OF A BOSS'S FIGHT, by inputs alone (no state set by hand, no committed replay): each tick
