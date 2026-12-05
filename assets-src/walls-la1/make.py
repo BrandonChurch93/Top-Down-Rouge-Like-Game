@@ -913,6 +913,11 @@ def second_parapet(strip, src, line_rgb, salt):
 LOWER = {'in_part': True, 'order': (1, 2, 0), 'walk_bands': 2, 'walk_moves': (0.43, 0.17), 'face_more': False, 'ground_least_L': 0.25, 'lip_px': 3,
          'top': {'paler': 1.14, 'sat': 0.82, 'dark_kept': 0.4, 'light_kept': 0.6, 'moss_kept': 0.0, 'shade_px': 9, 'shade_depth': 0.5}, 'drop_salt': 'walls-la1 run_low', 'wear_salt': 'low',
          'gate': {'sill_as_walk': True, 'sill_light': 1.0, 'step_px': 9, 'step_depth': 0.0, 'face_as_run': True, 'jamb_px': 2}}
+# An offer shown on a sheet before the lead's word (offer_gate.py sets it and writes under out/ alone): a function
+# that makes the upper gate another way. None: the kept pieces, as `--check` proves.
+OFFER = None
+
+
 def face_as_run(made, passes, gate, row0, jamb_px):
     """The face under the upper gate's piers is the run's own. `made`: the run with its bay and piers, cast and worn;
     `passes`: the same run with no bay, cast by the same shares and worn by the same salt (the wall as it passes).
@@ -1244,8 +1249,14 @@ def build():
     # still of gate G1 north in the game: the bay's dark line down each pier's outer side read as a seam of the wall).
     # Laid after the cast and the wear are read, so no px of the run moves but under the two piers.
     passes = settled(grown(*weathered(cast_both(broken, bayed)[0], top_of, 'top'), la1['moss']), la1, la1_spread)[0]
-    cast_top = face_as_run(cast_top, passes, gate, breaches['rows_px']['low_course_foot'], GATE['jamb_px'])
-    cast_top, bars = gate_bars(cast_top, gate)
+    if OFFER is None:
+        cast_top = face_as_run(cast_top, passes, gate, breaches['rows_px']['low_course_foot'], GATE['jamb_px'])
+        cast_top, bars = gate_bars(cast_top, gate)
+    else:
+        # An offer for a sheet (offer_gate.py): the same run with another gate, written to a folder under out/ alone.
+        cast_top, bars = OFFER({'made': cast_top, 'passes': passes, 'gate': gate, 'whole': whole, 'broken': broken, 'bayed': bayed, 'row0': breaches['rows_px']['low_course_foot'],
+                                'line_rgb': line_rgb, 'hi': hi, 'sill_rows': added[-1], 'lines': [*first, *np.cumsum([first[-1], *added]).tolist()[1:]], 'ppl_t': ppl_t, 'top_of': top_of, 'cast': lambda rgba: cast_both(rgba, bayed)[0],
+                                'wear': lambda rgba, tops: settled(grown(*weathered(rgba, tops, 'top'), la1['moss']), la1, la1_spread)[0]})
     # Read back from the made upper run, as the lower run's is (joint_facts), on the rows under the merlons' blocks:
     # no dark upright joint under a pier's outer side.
     gate['joint'] = joint_facts(cast_top, gate['piers'][0]['at_px'][0], gate['piers'][1]['at_px'][1], breaches['rows_px']['low_course_foot'])
