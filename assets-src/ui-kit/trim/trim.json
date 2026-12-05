@@ -677,7 +677,7 @@
       "widest": {
         "window": "3840 x 2160",
         "layout": "chest/chest_lands_computer",
-        "how": "stand-in"
+        "how": "composed"
       },
       "by": "the longer side of a whole picture",
       "x": [
@@ -721,7 +721,7 @@
       "widest": {
         "window": "3840 x 2160",
         "layout": "chest/chest_summary_one_computer",
-        "how": "stand-in"
+        "how": "composed"
       },
       "by": "the longer side of a whole picture",
       "x": [
