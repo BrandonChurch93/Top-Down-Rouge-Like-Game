@@ -1,5 +1,11 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 129, IN WORK, NOT A HAND-IN (8:37 AM MT, Dec 5, 2026): still waiting on T47's landing; nothing new laid
+
+- Main at this push: 5c6048991dc6201c6fff1fdd63265e876e0c529c (MEASURED by `git ls-remote origin main`); T47 has not landed. `trial/t47` is dea696f3d56bf051638c0e1415a22a098a4fcaee on the remote (MEASURED by the same call; not fetched), as at the 8:10 AM block.
+- Since the 8:10 AM block: no mail and no fetch; the working chain stands at its last green run (874 open of 1,564 ids; 7 closed, 61 new, 33 moved: MEASURED by the script, NOT a pushed rev). The texts of the rev's head are drafted for the landing. One call to the remote answered 503 at 8:33 AM MT and the next answered.
+- NOT DONE: as the 7:48 AM block has it.
+
 ## OWED rev 129, IN WORK, NOT A HAND-IN (8:10 AM MT, Dec 5, 2026): waiting on T47's landing; the landing's rows are written ahead and tried on a made-up landing
 
 - Main at this push: 5c6048991dc6201c6fff1fdd63265e876e0c529c (MEASURED by `git ls-remote origin main`); T47 has not landed. `trial/t47` is dea696f3d56bf051638c0e1415a22a098a4fcaee on the remote (MEASURED by the same call; not fetched).
