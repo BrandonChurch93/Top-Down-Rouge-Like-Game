@@ -1,5 +1,88 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 33, on main 1fe21cdc (T47 landed), for T48: SOUND 33 as built below, merged, and the sampled levels ridden once more by a knight kept alive (row O362) (Dec 5, 2026; written 11:15 AM MT)
+
+The order. The lead, 9:54 AM MT: "EVERY BUILDER merges this main into its branch now (a merge, never rebase,
+never force) and names it in its next mail ... YOURS: merge this main and say whether a file of yours moved;
+what you hold for T48 as ONE sha by 11:50 AM." The lead, 7:03 AM MT: "SOUND 33 after the landing, for T48."
+
+The merge. 738864f8 holds main 1fe21cdc332245c9fd7e1812825e96689e230025 by a merge (parents 615bad44 and
+1fe21cdc; no rebase, no force). ONE FILE OF MINE MOVED WITH THE LANDING: tests/sound/owed.json, 7 lines to 6,
+as the union held it (the lead, 7:16 AM MT: "TAKEN, NO CHILD"). src/data/MANIFEST.json does not move by me.
+No file of src moves in SOUND 33.
+
+Commits over the section below (a5a1c7f1): 615bad44 (RED: the kept rides, the list not yet made), 738864f8
+(the merge), 50d98a51 (deaf.json by the tool, 15 words to 20), and this report. Two files move over the
+section below: tests/sound/deaf.test.ts, tests/sound/deaf.json.
+
+WHAT IT HOLDS, over the section below:
+- tests/sound/deaf.test.ts (10 tests as before): THE KEPT RIDES. The levels the plan's review samples (4, 7
+  and 10 of each land, read from the data) are ridden once more, for the level's whole length, by a knight
+  kept alive with the contract's own test switch (src/sim/contract/types.ts, RunStart.keptAlive), by the rider
+  who rides at the nearest body: 24 rides. Only under a switch of their own, SOUND_KEPT=1, and by the tool
+  that makes the list, which rides all. A kept ride that ends by the knight's fall is a red; one that does not
+  end rides the level's whole length. Without the switch the file rides what it rode.
+- Why: on the deep rides the rider falls early (STATED from the runs below: 36,000 or 54,000 ticks kept,
+  against a fall long before), so a word sent late in a level was found by no ride.
+- tests/sound/deaf.json, by the tool, the file removed first for the added words: 20 words, 2 cards. FIVE
+  WORDS ARE NEW, each sent on a kept ride and named by no line:
+  - `attackBeat 2 Two-Head Quarrel`, `hazardEnded.owner 2 Two-Head Quarrel`: the three falling ice chunks of
+    the Avalanche Ettin (LA5.10). The rules lay their Landing rings under the signature's name
+    (src/sim/boss/breaker-la5.ts l.221, STATED) and say `tell` and `strike` of them.
+  - `attackBeat 2 Cracked Step Plates`, `hazardEnded.owner 2 Cracked Step Plates`: the hot crack of the Basalt
+    Behemoth (LA6.10; src/sim/boss/breaker-la6.ts l.138, STATED). Its sound is sent beside it as the moment
+    B251, so nothing is silent there (STATED, read).
+  - `lastGone.form 1 event`: the last body of an event of a level is gone (first on LA2.7 and LA4.7 in the
+    probe, STATED).
+- A FINDING FOR THE DATA, STATED (read, held by no test): the cue B221 (game-plan/sound/cues.tsv l.533: "the
+  landing of the three falling ice chunks at the end of their own 1.0 s Landing rings, after the B3 wave has
+  passed; not the landing of the stomp itself") hangs in the data's table on
+  `attackBeat enemy_la5_avalanche_ettin|Quake Stomp|strike`, the stomp's own landing. The chunks' landing is
+  sent as `attackBeat enemy_la5_avalanche_ettin|Two-Head Quarrel|strike`. Asked of the lead with my pick: the
+  line moves to that key, the data's builder's move, and the two words leave the list by the tool in that rev.
+
+MEASURED (none is a whole run; each with nothing beside it but the runs named with it):
+- The tree. The merge's tree a45f4ee5 is the tree of the scratch join 615bad44 + trial/t47c b4346e37
+  (cc0ee4be, never pushed), and main's tree 95ec2ed7 is t47c's (git rev-parse, git merge-tree --write-tree).
+  The three long runs below rode that scratch join; the list they made is the one file between it and 50d98a51.
+- RED, SOUND_KEPT=1 with the list of 15 words (a copy of the folder, removed after), 9:49:32 to 10:41:06 AM
+  MT: 1 failed, 9 passed, 3,089.85 s: the five words above and no other. 40 rides, 24 of them kept; every
+  kept ride rode its level's whole length.
+- THE TOOL, SOUND_DEAF_WRITE=1, the file removed first, 9:49:32 to 10:53:24 AM MT: exit 0, 6 passed,
+  3,828.50 s, 88 rides; 20 words, 2 cards.
+- GREEN, SOUND_KEPT=1 SOUND_DEEP=1, 9:59:13 to 11:02:34 AM MT (it reads the list at its end, after the tool):
+  10 passed, 3,798.14 s; 88 rides (16 of the first levels, 48 deep, 24 kept), 2,203 kinds of signal, 1,382
+  heard, 821 deaf; 19 words on the rides, 3 of the contract's lists, 20 listed.
+  These three ran beside each other, and the two below beside the green's end.
+- On 50d98a51: tsc 0; the quick list (tests/sound, tests/engine-math.test.ts, tests/no-clock.test.ts)
+  10:53:40 to 11:03:12 AM MT: 19 files, 160 passed, 0 failed, 550.55 s.
+- On 50d98a51, the deep file as ruled, SOUND_DEEP=1 alone of the switches, 10:53:40 to 11:15:10 AM
+  MT: 10 passed, 1,285.50 s; 64 rides, 1,199 kinds of signal, 787 heard, 412 deaf; 14 words on the rides, 3
+  of the contract's lists, 20 listed.
+- The other tools on 50d98a51, 11:03:23 to 11:05:46 AM MT, beside the deep file: SOUND_CALLS_WRITE=1 (3
+  passed), SOUND_OWED_WRITE=1 (4 passed), SOUND_ARMS_WRITE=1 (5 passed): no list moves (git status --short
+  empty).
+- What the kept rides cost: about 45 minutes of one core (the red above less the first levels' rides), so the
+  tool takes about 64 minutes now, and the deep file under SOUND_DEEP=1 what it took.
+
+NOT RUN: the whole `npm test` and `npm run build` on any rev of SOUND 33 (no file of src moves in it; the
+whole run of the sounds' last rev of src stands on 06aecf9b, SOUND 32's code on the union trial/t46 7df387d3). The rider who keeps away, kept alive, in a held test (a probe of 9:28 to
+9:45 AM MT rode him on these 24 levels and he sent 18 of the 19 words and no other: STATED, not held). Levels
+other than 1, 4, 7 and 10; a second seed.
+
+PICKS: 2 new, 37 stand. tests/sound/deaf.test.ts, KEPT_WAYS (the rider at the nearest body alone) and
+KEPT_SWITCH (a switch of the kept rides' own, not the deep rides': the gate's time is the lead's to give),
+one PICK comment, src/sim/contract/types.ts RunStart.keptAlive. With the one of the section below
+(tests/sound/callers.test.ts).
+
+NOT DONE: B221's line (the data's, asked). E073, the Dead Fuse: eight lines `<body>|Dead Fuse|strike` and no
+sender; the enemies builder puts it to the lead with my pick as its own (its mail of 10:10 AM MT). E076 and
+E077 on `enemyBeat <body>|split` with src/sound/low.ts following (T48, with the data's builder; a whole run
+is owed for that rev). O361: B247 and B668 wait on the scene. The gate's step for SOUND_DEEP (the tools
+builder's) and whether the gate rides SOUND_KEPT (asked).
+
+Free disk: 8.6 GB (df -h, read at the writing).
+
 ## SOUND 33, built on main 5c604899 (T46 landed), for T48: the lines that wait on a call of the app or of the scene as a made list that only falls (rows O361, O1482; F1), and the contract's closed lists held with no ride (row O362) (Dec 5, 2026; written 8:51 AM MT)
 
 NOT HANDED IN YET: the lead, 7:03 AM MT, "SOUND 33 after the landing, for T48". It is merged with T47's landed
