@@ -2201,7 +2201,7 @@
         "widest": {
           "window": "3840 x 2160",
           "layout": "chest/chest_lands_computer",
-          "how": "stand-in"
+          "how": "composed"
         },
         "before": {},
         "says": "made of 1098 x 685 px at 860 x 537: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
@@ -2239,7 +2239,7 @@
         "widest": {
           "window": "3840 x 2160",
           "layout": "chest/chest_summary_one_computer",
-          "how": "stand-in"
+          "how": "composed"
         },
         "before": {},
         "says": "made of 1098 x 906 px at 653 x 539: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
