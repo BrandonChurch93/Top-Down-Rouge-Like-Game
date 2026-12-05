@@ -397,7 +397,9 @@ try {
       /** The ticks of the field's small lights in the view, by look (--rings' pieces in the real level). */
       const lights = {};
       let last = { end: 'reached', tick: from, hz: 0 };
-      const STEP = 600;
+      // --findstep 30: how many ticks are ridden between two readings of the list (default 600). A death's place is said as a point of the
+      // window as it stood when the list was read, so with a long step a death said to be in the view may have lain outside it on its own tick.
+      const STEP = typeof a.findstep === 'string' && Number(a.findstep) > 0 ? Number(a.findstep) : 600;
       for (let t = from + STEP; t <= to && last.end === 'reached'; t += STEP) {
         const got = await w.page.evaluate(([x]) => { const g = window.effectsDev.rideToTick(x); return { g, d: window.effectsDev.deaths() }; }, [t]);
         last = got.g;
@@ -642,6 +644,26 @@ try {
               console.log(`effects still: ${file}  over ${g.over.length} bodies, ${g.frozen.length} of them shown frozen`);
             }
           }
+          // --pennantcure <name>=<word>:<n>,<word>:<n>/<name>=...: A SHEET'S CURE OF THE PENNANTS IN A KNOT, NOTHING OF IT IN THE GAME: the game's
+          // pennant at rest over the same bodies under other words of ../status.ts PENNANT (dev.ts, pennantsCured), a still a cure, the words in the facts.
+          if (typeof a.pennantcure === 'string') {
+            for (const part of a.pennantcure.split('/').filter(Boolean)) {
+              const cut = part.indexOf('=');
+              const cure = part.slice(0, cut), words = Object.fromEntries(part.slice(cut + 1).split(',').map((kv) => { const [k, v] = kv.split(':'); return [k, Number(v)]; }));
+              const c = await w.page.evaluate(([list, wd]) => {
+                const d = window.effectsDev;
+                d.pennantsAs('game');
+                const inForce = d.pennantsCured(wd);
+                const over = d.pennantsHere(list, -1);
+                const url = d.png(1);
+                d.pennantsCured(null); d.pennantsShown(false); d.pennantsAs('sheet');
+                return { inForce, over, url };
+              }, [ids, words]);
+              const file = save(`ban-${name}-t${t}-pennantcure-${cure}.png`, c.url);
+              facts.push({ ...base, file, what: `game pennant under a cure's words, ${cure}`, cure, words, inForce: c.inForce, over: c.over });
+              console.log(`effects still: ${file}  over ${c.over.length} bodies`);
+            }
+          }
           for (const after of pulse) {
             const on = await w.page.evaluate(([at]) => window.effectsDev.rideToTick(at), [t + after]);
             if (on.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t + after} was not reached (${on.end})`); break; }
@@ -679,9 +701,12 @@ try {
       ...three.map((sh) => ({ name: `wave-whole-warm-s${sh * 100}`, parts: ['wave'], share: sh, words: { wave: 'whole', warm: true } })),
       { name: 'tells-s50', parts: ['tells'], share: 0.5 },
       { name: 'shield-ready', parts: ['shield'], share: 0 },
+      // U7 (dev/unbroken.ts): the ready crescent once more without its dark edge, as the sheet of Dec 5 showed it, to be laid beside
+      { name: 'shield-ready-noedge', parts: ['shield'], share: 0, words: { edge: false } },
       ...[0.1, 0.4, 0.8].map((sh) => ({ name: `block-s${sh * 100}`, parts: ['shield'], share: 0, words: { block: sh } })),
       { name: 'all-s50', parts: ['thrust', 'wave', 'shield'], share: 0.5 },
-    ];
+    // --cases shield,block: only the cases whose name begins with one of these words (the stills of one fault's cure)
+    ].filter((c) => typeof a.cases !== 'string' || a.cases.split(',').some((p) => c.name.startsWith(p)));
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
@@ -711,6 +736,90 @@ try {
       }
       writeFileSync(`${OUT}/charge-${name}.json`, JSON.stringify(facts, null, 1));
       await w.context.close();
+    }
+  }
+  // THE CROSSBOWMAN'S QUARREL IN FLIGHT AND HIS SIGHT'S GLINT, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the lead's order of Dec 5, 2026,
+  // 2:20 AM MT; dev.ts, quarrelsHere; dev/quarrel.ts). --points <release.json of the knight's painter> names the bow's front end and the sight.
+  // --quarrel scan:600,18000,30 says the ticks at which a living regular Crossbowman stands in the window (and his act);
+  // --quarrel 12600[,..] makes the stills of each tick: bare, the body cut, the glint over W3, the release along the row, up and down the picture,
+  // the same flights as the game lays them today; --quarrel floor:600 lays flights that leave no bow over the floor round the knight (--level 5.1).
+  if (typeof a.quarrel === 'string') {
+    const src = JSON.parse(readFileSync(typeof a.points === 'string' ? a.points : at('assets-src/body-la1-brigand-crossbowman/release.json'), 'utf8'));
+    const points = { release: { forward: src.release_forward_L, up: src.release_up_L }, sight: { forward: src.sight_forward_L, up: src.sight_up_L } };
+    for (const v of [points.release.forward, points.release.up, points.sight.forward, points.sight.up]) if (!(typeof v === 'number')) throw new Error('effects still: --points names a file without the four lengths of the release and the sight');
+    const by = 'the dev page: the living Crossbowman nearest the knight shown in an act of his Single Bolt and stand-in shots as the rules lay them at a release, in a copy of the state; the sheet\'s painter of dev/quarrel.ts; not of a ride, nothing of it in the game';
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    if (a.quarrel.startsWith('scan:')) {
+      const [from, to, step] = a.quarrel.slice(5).split(',').map(Number);
+      const w = await open(names[0]);
+      const found = [];
+      let last = { end: 'reached', tick: from };
+      for (let t = from; t <= to && last.end === 'reached'; t += step) {
+        const got = await w.page.evaluate(([x]) => { const g = window.effectsDev.rideToTick(x); return { g, n: window.effectsDev.bowmenNow() }; }, [t]);
+        last = got.g;
+        if (got.n.men.length) found.push(got.n);
+      }
+      writeFileSync(`${OUT}/quarrel-scan-${names[0]}.json`, JSON.stringify({ window: names[0], seed, replay: typeof a.replay === 'string' ? a.replay : null, from, to: last.tick, step, end: last.end, found }));
+      console.log(`effects still: ${names[0]}: ridden to ${last.tick} (${last.end}); a Crossbowman in the window at ${found.length} of the readings; first ${found.slice(0, 12).map((f) => `${f.tick}:${f.men.length}:${f.men[0].state || '-'}:${f.men[0].dL}`).join(' ')}`);
+      await w.context.close();
+    } else {
+      const floor = a.quarrel.startsWith('floor:');
+      const ticks = (floor ? a.quarrel.slice(6) : a.quarrel).split(',').map(Number).sort((x, y) => x - y);
+      const UP = -Math.PI / 2, DOWN = Math.PI / 2;
+      for (const name of names) {
+        const w = await open(name);
+        await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+        const facts = [];
+        for (const t of ticks) {
+          const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+          if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+          const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by, points };
+          const shoot = async (what, opts) => {
+            const shot = await w.page.evaluate(([p, o]) => { const laid = window.effectsDev.quarrelsHere(p, o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), seen: window.effectsDev.quarrelsSeen(), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [points, opts]);
+            const file = save(`quarrel-${name}-t${t}-${what}.png`, shot.url);
+            facts.push({ ...base, file, what, opts, laid: shot.laid, seen: shot.seen, unpainted: shot.unpainted, knight: shot.knight });
+            console.log(`effects still: ${file}  bowman ${shot.laid.bowman}, ${shot.laid.flights} flights, ${shot.seen.shots.length} shots and ${shot.seen.bodies.length} bowmen laid`);
+            return shot;
+          };
+          if (floor) {
+            // flights that leave no bow, settled, on a grid round the knight: along the row both ways, up and down the picture
+            const ways = [0, Math.PI, UP, DOWN];
+            const flights = [];
+            let i = 0;
+            // the grid's places as shares of the window's own half sides, so that every window holds all sixteen
+            const halfW = w.width / got.pxPerL / 2, halfH = w.height / got.pxPerL / 2, far = (await w.page.evaluate(() => window.effectsDev.quarrelsHere(null))).settleL * 4;
+            for (const fy of [-0.66, -0.22, 0.22, 0.66]) for (const fx of [-0.66, -0.22, 0.22, 0.66]) flights.push({ way: ways[(i++ + Math.floor((i - 1) / 4)) % ways.length], travelled: far, at: { dx: fx * halfW, dy: fy * halfH } });
+            await shoot('bare', { shots: 'none', glint: false, flights });
+            await shoot('flights', { shots: 'sheet', glint: false, flights });
+            await shoot('game', { shots: 'game', glint: false, flights });
+            continue;
+          }
+          // the body's facing as the scene draws it, read back from the posed picture: the row's way is his facing's
+          const strike = { state: 'strike', share: 0.15 };
+          const first = await shoot('s1-bare', { shots: 'none', glint: false, pose: { ...strike, way: 0 } });
+          const man = first.seen.bodies.find((b) => b.id === first.laid.bowman);
+          if (!man) { failed = true; console.error(`effects still: ${name}: tick ${t}: no living regular Crossbowman stands in the window`); continue; }
+          const row = man.facing > 0 ? 0 : Math.PI;
+          await shoot('s1-nobody', { shots: 'none', glint: false, bodies: false, pose: { ...strike, way: row } });
+          // the flights' lengths: the first step of the rules, then shares of the plan's settling length (read of the page, typed nowhere)
+          const lengths = [first.laid.stepL, ...[0.5, 1, 2.4, 4.4].map((k) => first.laid.settleL * k)];
+          for (const [what, way] of [['row', row], ['up', UP], ['down', DOWN]]) {
+            // the bare still of the same pose: what the flights' stills are cut against
+            await shoot(`s1-${what}-bare`, { shots: 'none', glint: false, pose: { ...strike, way }, flights: lengths.map((l) => ({ way, travelled: l })) });
+            await shoot(`s1-${what}`, { shots: 'sheet', glint: false, pose: { ...strike, way }, flights: lengths.map((l) => ({ way, travelled: l })) });
+            await shoot(`s1-${what}-first`, { shots: 'sheet', glint: false, pose: { ...strike, way }, flights: [{ way, travelled: lengths[0] }] });
+            await shoot(`s1-${what}-game`, { shots: 'game', glint: false, pose: { ...strike, way }, flights: lengths.map((l) => ({ way, travelled: l })) });
+          }
+          for (const sh of [0.5, 0.75, 0.85, 0.97]) {
+            await shoot(`tell-s${Math.round(sh * 100)}-noglint`, { shots: 'none', glint: false, pose: { state: 'tell', share: sh, way: row } });
+            await shoot(`tell-s${Math.round(sh * 100)}`, { shots: 'none', glint: true, pose: { state: 'tell', share: sh, way: row } });
+          }
+          await w.page.evaluate(() => window.effectsDev.quarrelsHere(null));
+        }
+        writeFileSync(`${OUT}/quarrel-${name}.json`, JSON.stringify(facts, null, 1));
+        if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
+        await w.context.close();
+      }
     }
   }
   // --rallies 43500: rides to that tick and says the War Banner's outlines the ride laid (dev.ts, ralliesSeen): <out>/rallies-<window>.json

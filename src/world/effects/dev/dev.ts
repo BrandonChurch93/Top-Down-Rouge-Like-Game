@@ -43,22 +43,26 @@ import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLi
 import { guardSpark, hitSpark, steelDeath } from '../steel';
 import { MUTATION_BLIGHT, MUTATION_FIRE, rotBurst, trailFire } from '../mutations';
 import { REDUCE_MOTION, RING_LOOKS } from '../rings';
-import { RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS, rallyPennant } from '../status';
+import { PENNANT as PENNANT_WORDS, RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS, rallyPennant } from '../status';
 import { STRIKE, SWING_KIND } from '../swing';
 import { SMITE } from '../smite';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { views } from '../../../data/index';
 import { NEUTRAL_CLASS } from '../../../sim/enemies/reads';
 import { NEUTRAL_LOOK, warning as marksWarning } from '../../marks/paint';
-import { aura as bannerAura, pennant as bannerPennant, unfolded as bannerUnfolded } from './banner';
+import { aura as bannerAura, pennant as bannerPennant, pennantWith, unfolded as bannerUnfolded, type PennantWords } from './banner';
 import { AURA, AURA_LIFTED, RALLY_LOOK, RALLY_OCTAGON, rallyAura, unfolded as rallyUnfolded } from '../banner';
 import type { BoneWord, PulseWord } from './banner';
-import { enemyAttackNumber } from '../../../data/index';
+import { behaviourAttackNumber, enemyAttackNumber } from '../../../data/index';
 import type { RingLook } from '../rings';
 import { laidOnBareFloor } from './measure';
 import { CHARGE_LOOK, CHARGE_WORDS, chargePainter } from './unbroken';
 import type { ChargeWords } from './unbroken';
 import { lanceTimes } from '../../../sim/weapons/knight_lance';
+import { drawnAt, quarrelPainter, sightGlint } from './quarrel';
+import type { QuarrelFacts } from './quarrel';
+import { tellKeys } from '../../bodies/clip';
+import { codeMotionOfRegular, regularClipTable, stepHz } from '../../bodies/plan';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -238,10 +242,12 @@ let pennants: { ids: number[]; pulse: number; on: boolean; bone: BoneWord; as: P
  */
 let pennantsBy: 'sheet' | 'game' = 'sheet';
 const gamePennant = rallyPennant(pennantFacts());
+/** `pennantsCured`: the words a sheet's cure lays the game's pennant under (dev/banner.ts, pennantWith); null: the game's own painter. Nothing of it in the game. */
+let curedPennant: WorldPainter | null = null;
 function layGamePennant(item: WorldItem, sink: WorldSink): void {
   if (!pennants) return;
   const since = pennants.pulse >= 0 ? (sink.now ?? 0) - Math.round(pennants.pulse * pennantFacts().pulseTicks) : undefined;
-  gamePennant({ ...item, kind: STATUS_KIND as WorldKind, look: RALLIED_LOOK, stateSince: since } as WorldItem, sink);
+  (curedPennant ?? gamePennant)({ ...item, kind: STATUS_KIND as WorldKind, look: RALLIED_LOOK, stateSince: since } as WorldItem, sink);
 }
 /** The ids of the bodies shown to the scene as frozen (`iceHere`), for a still alone; none in a ride. */
 let iced: number[] = [];
@@ -251,7 +257,39 @@ const pennantLines = new Set<string>();
 /** `groundShownAs`: the strength the page shows the ground looks' one layer at in place of the scene's own (view.ts, GROUND_LAYER); null: the scene's own. */
 let groundAs: number | null = null;
 
+/** `quarrelsHere`: the Crossbowman's quarrel in flight and his sight's glint, a sheet's stills (dev/quarrel.ts). Nothing of it in the game. */
+const BOWMAN = 'enemy_la1_brigand_crossbowman';
+const BOWMAN_FORM = 'regular';
+const BOLT_CARD = 'Single Bolt, Skirmisher';
+/** As the rules name a Skirmisher's shot (src/sim/enemies/skirmisher.ts l.26, not exported): a word, no number. */
+const BOLT_HAND = 'skirmisher.shot';
+const TELL = 'tell';
+export interface QuarrelPoints { release: { forward: number; up: number }; sight: { forward: number; up: number } }
+interface QuarrelPose { id: number; state: string; share: number; way: number }
+interface Quarrelled {
+  tick: number; points: QuarrelPoints; shots: 'sheet' | 'none' | 'game'; bodies: boolean; glint: boolean;
+  pose: QuarrelPose | null; flights: { id: number; way: number; travelled: number; free: boolean; from: { x: number; y: number } }[]; hazards: unknown[];
+  body: WorldPainter | null; shot: WorldPainter | null;
+  /** What the wrapped painters laid in the picture last shown, read back for the facts. */
+  seen: { bodies: { id: number; x: number; y: number; facing: number; state: string; share: number; glint: number | null }[]; shots: { id: number; x: number; y: number; r: number; travelled: number; way: number; drawn: { x: number; y: number; height: number; side: number } }[] };
+}
+let quarrelled: Quarrelled | null = null;
+
 function shownState(): State {
+  const st = shownState0();
+  const q = quarrelled;
+  if (!q || q.tick !== st.clock.tick) return st;
+  const pose = q.pose;
+  const enemies = pose ? st.enemies.map((e) => {
+    if (e.id !== pose.id) return e;
+    const ticks = ticksOf(behaviourAttackNumber(BOLT_CARD, pose.state === TELL ? 'tell_s' : 'strike_s'));
+    const since = st.clock.tick - Math.round(pose.share * ticks);
+    return { ...e, act: { state: pose.state, since, until: since + ticks, card: BOLT_CARD, dir: { x: Math.cos(pose.way), y: Math.sin(pose.way) } } };
+  }) : st.enemies;
+  return { ...st, enemies, hazards: [...st.hazards, ...q.hazards] } as unknown as State;
+}
+
+function shownState0(): State {
   const real = need().state;
   const st0 = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
   const st1 = marked && marked.on && marked.tick === real.clock.tick ? ({ ...st0, hazards: [...st0.hazards, marked.hazard] } as unknown as State) : st0;
@@ -835,6 +873,12 @@ const effectsDev = {
     }
     return out;
   },
+  /** A sheet's cure: from now on the game's pennant of `pennantsAs('game')` is laid under these words in place of ../status.ts PENNANT's (those not named stay the game's); null: the game's own painter again. Returns the words in force. */
+  pennantsCured(words: Partial<PennantWords> | null): PennantWords {
+    const all = { ...PENNANT_WORDS, ...(words ?? {}) } as PennantWords;
+    curedPennant = words ? pennantWith(all, pennantFacts()) : null;
+    return all;
+  },
   /** Who paints the pennants of `pennantsHere` from now on: the sheet's painter or the game's (see `pennantsBy`). */
   pennantsAs(by: 'sheet' | 'game'): string {
     pennantsBy = by;
@@ -963,6 +1007,123 @@ const effectsDev = {
     scene.tick({ ...st, shapes: [...kept, ...shapes] } as unknown as State, []);
     stood = mine ? { tick: now, shapes: [...kept, ...shapes] } : null;
     return laid;
+  },
+  /**
+   * THE CROSSBOWMAN'S QUARREL IN FLIGHT AND HIS SIGHT'S GLINT, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME
+   * (the lead's order of Dec 5, 2026, 2:20 AM MT; the mapper's row O1398; dev/quarrel.ts). `points`: the bow's
+   * front end on S1 and the sight on W3, L from his ground point as he faces right (the knight's painter's
+   * release.json, read by the still's script and handed in: never typed here); null: the page's wraps are
+   * taken off again. `shots`: `sheet` names the sheet's painter for the kind `shot`, `none` a painter that
+   * lays nothing, `game` what the game lays today. `bodies` false: the Crossbowman's body is not laid (a
+   * still to cut his pixels by). `glint` false: no glint. `pose`: the living regular Crossbowman of the
+   * window nearest the knight is SHOWN (in a copy of the state) in the act `state` (`tell`, `strike`) of his
+   * Single Bolt, `share` of it gone, aimed along `way`. `flights`: stand-in shots of his, each a copy of what
+   * the rules lay at a release (src/sim/enemies/skirmisher.ts, release), flown `travelled` L along `way`
+   * from his ground point. The state of the rules is not written. Answers who was posed and what was laid.
+   */
+  quarrelsHere(points: QuarrelPoints | null, opts: { shots?: 'sheet' | 'none' | 'game'; bodies?: boolean; glint?: boolean; pose?: { state: string; share: number; way: number } | null; flights?: { way: number; travelled: number; at?: { dx: number; dy: number } }[] } = {}): { bowman: number | null; at: { x: number; y: number } | null; flights: number; stepL: number; settleL: number } {
+    const was = quarrelled as Quarrelled | null;
+    if (was) {
+      if (was.body) register('enemy', BOWMAN, BOWMAN_FORM, was.body);
+      if (was.shot) register('shot', ANY, ANY, was.shot); else unregister('shot', ANY, ANY);
+    }
+    quarrelled = null;
+    const stepOf = (): number => behaviourAttackNumber(BOLT_CARD, 'shotReach_L') / ticksOf(behaviourAttackNumber(BOLT_CARD, 'shotTravel_s'));
+    if (!points) return { bowman: null, at: null, flights: 0, stepL: stepOf(), settleL: settingNumber('shot_settle_L') };
+    const st = need().state;
+    const now = st.clock.tick, at = st.rider.pos, v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const inWindow = (e: { pos: { x: number; y: number } }): boolean => Math.abs((e.pos.x - v.x) * k) < width / 2 && Math.abs((e.pos.y - v.y) * k) < height / 2;
+    const man = opts.pose || opts.flights?.length ? [...st.enemies].filter((e) => (e as unknown as { hp: number }).hp > 0 && e.form === BOWMAN_FORM && String(e.body) === BOWMAN && inWindow(e))
+      .sort((a, b) => Math.hypot(a.pos.x - at.x, a.pos.y - at.y) - Math.hypot(b.pos.x - at.x, b.pos.y - at.y))[0] : undefined;
+    const r = behaviourAttackNumber(BOLT_CARD, 'shotDiameter_L') / 2;
+    const ticks = ticksOf(behaviourAttackNumber(BOLT_CARD, 'shotTravel_s'));
+    const step = behaviourAttackNumber(BOLT_CARD, 'shotReach_L') / ticks;
+    // a flight with `at` leaves no bow: its head stands that far from the knight on the ground, flown `travelled` to there, born at the flight height (a shot over a floor, for the floor's sake)
+    const flights = (opts.flights ?? []).filter((f) => f.at || man).map((f, i) => ({ id: Number.MAX_SAFE_INTEGER - 500 - i, way: f.way, travelled: f.travelled, free: f.at !== undefined, from: f.at ? { x: at.x + f.at.dx - Math.cos(f.way) * f.travelled, y: at.y + f.at.dy - Math.sin(f.way) * f.travelled } : { x: man!.pos.x, y: man!.pos.y } }));
+    const hazards = flights.map((f) => {
+      const dx = Math.cos(f.way), dy = Math.sin(f.way);
+      const x1 = f.from.x + dx * f.travelled, y1 = f.from.y + dy * f.travelled;
+      const flown = Math.max(1, Math.round(f.travelled / step));
+      return {
+        id: f.id, ownerId: f.free || !man ? -1 : man.id, owner: 'enemies', attack: BOLT_CARD.split(',')[0]!.trim(), class: 'Hit', phase: 'live',
+        shape: { kind: 'capsule', x0: x1 - dx * step, y0: y1 - dy * step, x1, y1, r },
+        liveAt: now - flown + 1, endAt: now - flown + 1 + ticks, once: true, raw: 0,
+        prev: { x: x1 - dx * step, y: y1 - dy * step },
+        own: { hand: BOLT_HAND, vx: dx * step, vy: dy * step, group: f.id, rays: 1, stays: false, free: f.free, ox: f.from.x, oy: f.from.y },
+      };
+    });
+    const body = lookFor('enemy', BOWMAN, BOWMAN_FORM);
+    const shot = lookFor('shot', '', '');
+    const q: Quarrelled = {
+      tick: now, points, shots: opts.shots ?? 'sheet', bodies: opts.bodies !== false, glint: opts.glint !== false,
+      pose: man && opts.pose ? { id: man.id, ...opts.pose } : null, flights, hazards, body, shot, seen: { bodies: [], shots: [] },
+    };
+    quarrelled = q;
+    const motion = codeMotionOfRegular(), table = regularClipTable();
+    if (body) register('enemy', BOWMAN, BOWMAN_FORM, (item, sink) => {
+      if (q.bodies) body(item, sink);
+      // W3 is the tell's last key (src/world/bodies/clip.ts, tellKeys): the glint's share is the share of that key's own time that is gone
+      let share = -1;
+      const since = item.stateSince ?? 0, until = item.until ?? since;
+      if (item.state === TELL && item.deadAt === undefined && until > since) {
+        const clip = tellKeys((until - since) / stepHz(), until - since, table.tellKeys, motion);
+        const last = clip.starts[clip.starts.length - 1] ?? 0;
+        const t = (sink.now ?? since) - since;
+        share = until - since > last ? (t - last) / (until - since - last) : -1;
+      }
+      const gx = item.x + item.facing * q.points.sight.forward, gy = item.y - q.points.sight.up;
+      const on = q.glint && share >= 0 && share <= 1;
+      if (on) sightGlint(sink, gx, gy, share, r);
+      q.seen.bodies.push({ id: item.id, x: item.x, y: item.y, facing: item.facing, state: item.state ?? '', share, glint: on ? share : null });
+    });
+    const facts = (item: WorldItem): QuarrelFacts | null => {
+      const h = shownState().hazards.find((x) => x.id === item.id);
+      if (!h || h.own['hand'] !== BOLT_HAND || h.shape.kind !== 'capsule') return null;
+      const vx = Number(h.own['vx']), vy = Number(h.own['vy']), sp = Math.hypot(vx, vy);
+      if (!(sp > 0)) return null;
+      const dx = vx / sp, dy = vy / sp;
+      // the release's ground point: the head of the tick, back by as many steps as were flown (the first on the tick of the release)
+      const flown = shownState().clock.tick - h.liveAt + 1;
+      // a stand-in of the page says its own release point (its length is not a whole number of steps)
+      const ox = typeof h.own['ox'] === 'number' ? (h.own['ox'] as number) : h.shape.x1 - dx * sp * flown, oy = typeof h.own['oy'] === 'number' ? (h.own['oy'] as number) : h.shape.y1 - dy * sp * flown;
+      const travelled = (item.x - ox) * dx + (item.y - oy) * dy;
+      const owner = q.seen.bodies.find((b) => b.id === h.ownerId);
+      const facing = owner ? owner.facing : dx < 0 ? -1 : 1;
+      if (h.own['free'] === true) return { travelled, way: Math.atan2(dy, dx) };
+      return { travelled, way: Math.atan2(dy, dx), muzzle: { dx: facing * q.points.release.forward, up: q.points.release.up } };
+    };
+    const sheet = quarrelPainter(facts);
+    if (q.shots !== 'game') register('shot', ANY, ANY, (item, sink) => {
+      const f = facts(item);
+      if (f) q.seen.shots.push({ id: item.id, x: item.x, y: item.y, r: item.size, travelled: f.travelled, way: f.way, drawn: drawnAt(item.x, item.y, f) });
+      if (q.shots === 'sheet') sheet(item, sink);
+    });
+    return { bowman: man ? man.id : null, at: man ? { x: man.pos.x, y: man.pos.y } : null, flights: flights.length, stepL: step, settleL: settingNumber('shot_settle_L') };
+  },
+  /** The living regular Crossbowmen of the window at this tick, nearest the knight first, with the act each is in, and how many of their shots fly: for finding a still's tick. Reads only. */
+  bowmenNow(): { tick: number; men: { id: number; state: string; card: string; dL: number }[]; shots: number } {
+    const st = need().state;
+    const at = st.rider.pos, v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const inWindow = (e: { pos: { x: number; y: number } }): boolean => Math.abs((e.pos.x - v.x) * k) < width / 2 && Math.abs((e.pos.y - v.y) * k) < height / 2;
+    const men = [...st.enemies].filter((e) => (e as unknown as { hp: number }).hp > 0 && e.form === BOWMAN_FORM && String(e.body) === BOWMAN && inWindow(e))
+      .map((e) => ({ id: e.id, state: String(e.act?.state ?? ''), card: String((e.act as unknown as { card?: string } | undefined)?.card ?? ''), dL: Math.round(Math.hypot(e.pos.x - at.x, e.pos.y - at.y) * 100) / 100 }))
+      .sort((a, b) => a.dL - b.dL);
+    return { tick: st.clock.tick, men, shots: st.hazards.filter((h) => h.own['hand'] === BOLT_HAND && h.phase === 'live').length };
+  },
+  /** What the quarrel's wraps laid in the picture last shown (`quarrelsHere`), each place also as a point of this window: read after `show`. */
+  quarrelsSeen(): { pxPerL: number; bodies: unknown[]; shots: unknown[] } {
+    const v = need().state.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const px = (x: number, y: number): [number, number] => [Math.round((width / 2 + (x - v.x) * k) * 100) / 100, Math.round((height / 2 + (y - v.y) * k) * 100) / 100];
+    const q = quarrelled;
+    if (!q) return { pxPerL: k, bodies: [], shots: [] };
+    return {
+      pxPerL: k,
+      bodies: q.seen.bodies.map((b) => ({ ...b, groundPx: px(b.x, b.y), sightPx: px(b.x + b.facing * q.points.sight.forward, b.y - q.points.sight.up), releasePx: px(b.x + b.facing * q.points.release.forward, b.y - q.points.release.up) })),
+      shots: q.seen.shots.map((s) => ({ ...s, groundPx: px(s.x, s.y), drawnPx: px(s.drawn.x, s.drawn.y) })),
+    };
   },
   /**
    * THE UNBROKEN CHARGE, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the mapper's row O961; dev/unbroken.ts).
@@ -1447,6 +1608,7 @@ const effectsDev = {
   standsNow(): boolean { return stood !== null && stood.tick === need().state.clock.tick; },
   show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number; left: string[]; unpainted: Record<string, number>; painted: Record<string, number> } {
     scene.setDiagnostic('none');
+    if (quarrelled) quarrelled.seen = { bodies: [], shots: [] };
     scene.draw(shownState(), alpha);
     // `groundShownAs`: the ground looks' layer shown at the page's strength, or at the scene's own again
     const shownAt = groundAs === null ? groundShownAt() : Math.floor(groundAs * CHANNEL_WHOLE) / CHANNEL_WHOLE;

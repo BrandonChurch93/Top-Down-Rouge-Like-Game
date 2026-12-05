@@ -79,6 +79,14 @@ export const LOOK = {
    *  The spray, the grit, the splinters and the dust are on every death. An elite's and a big body's blow is
    *  always lit. */
   flashShare: 0.5,
+  /**
+   * Under `flashing` reduced (game-plan/GAME-PLAN-settings.md l.36: "caps luminance pulses and drops bright
+   * strike flares"; l.96: with Reduce Motion active the word is `reduced` unless the player chose `off`): the
+   * heart of a death's flash, of a hit's spark and of a guarded hit's glint is laid as paint, with no light,
+   * at or under this opacity. The rot burst's own cap (mutations.ts, ROT_BURST.reducedCap): the two parts of
+   * one death are held alike (tests/world/effects/steel-flashing.test.ts keeps the two numbers together).
+   */
+  reducedCap: 0.5,
   hitGrow: [0.75, 1.15],
   ringGrow: [0.7, 1.25],
   /** A death's embers: thin streaks that fly far and are seen through (FX4-2_m1 and _m2: they reach a body's height beyond the body). */
@@ -164,6 +172,32 @@ function put(
   sink.picture(name, x, y, (mirror ? -f.wL : f.wL) * scale, f.hL * scale, rot, WHITE, alpha > 1 ? 1 : alpha, f.ax, f.ay, glow);
 }
 
+/** The words of the player's `flashing` (game-plan/GAME-PLAN-settings.md l.36), as `WorldSink.flashing` hands them. Words of a setting, not numbers. */
+const FLASHING_REDUCED = 'reduced', FLASHING_OFF = 'off';
+
+/**
+ * THE HEART of a flash: the one bright burst of a death, of a hit or of a guarded hit, by the word of the
+ * player's `flashing` on the sink (O234; game-plan/GAME-PLAN-settings.md l.36 and l.96; GAME-PLAN-systems.md
+ * l.608: "with flashing Off no cue is a bright flash"):
+ *   no word, or `on`: light, as painted;
+ *   `reduced`: paint and no light, at or under LOOK.reducedCap ("caps luminance pulses and drops bright strike flares");
+ *   `off`: not laid ("removes all flashes").
+ * PICK: what flies off the blow after the heart (the embers, the broken ring of a guarded hit) is no flash: it
+ * rises as the heart goes and is laid under every word, so a hit and a guarded hit keep a sign with `off`.
+ * Reduce Motion is not read here: the one who shows the scene hands `reduced` while it is active (l.96;
+ * src/scenes/level/model.ts, setFlashing), and nothing of a death's pieces is on the plan's list of what
+ * Reduce Motion changes (l.93 to l.106).
+ */
+function heart(
+  sink: WorldSink, book: FrameBook, piece: string, x: number, y: number, scale: number, mirror: boolean,
+  rot: number, alpha: number,
+): void {
+  const word = sink.flashing;
+  if (word === FLASHING_OFF) return;
+  if (word === FLASHING_REDUCED) put(sink, book, piece, x, y, scale, mirror, rot, Math.min(alpha, LOOK.reducedCap), false);
+  else put(sink, book, piece, x, y, scale, mirror, rot, alpha, true);
+}
+
 /**
  * The spark of a weapon's hit: the heart and its streaks, then the embers it leaves. `unitL` is the radius the
  * pieces were painted for (the pack's part). The scene gives a spark the size of a loose thing, the same for
@@ -179,7 +213,7 @@ export function hitSpark(book: FrameBook, settings: SettingsOf, unitL: number): 
     const y = item.y - unitL * LOOK.hitLift;
     const rot = shareOf(item.id, 1) * TURN;
     const piece = shareOf(item.id, 2) < 0.5 ? 'spark-1' : 'spark-2';
-    put(sink, book, piece, item.x, y, k * mix(LOOK.hitGrow, thrown(t)), false, rot, (1 - t * t) * bright, true);
+    heart(sink, book, piece, item.x, y, k * mix(LOOK.hitGrow, thrown(t)), false, rot, (1 - t * t) * bright);
     // the embers fly on the way the blow went (R15: `angle`, the scene's reading of the blow)
     const [ux, uy] = wayOf(item);
     const far = unitL * LOOK.hitThrow * thrown(t);
@@ -197,7 +231,7 @@ export function guardSpark(book: FrameBook, settings: SettingsOf, unitL: number)
     const y = item.y - unitL * LOOK.hitLift;
     const flip = shareOf(item.id, 1) < 0.5;
     const first = 1 - clamp01(t / LOOK.fadeFrom);
-    put(sink, book, 'guard-1', item.x, y, k, flip, 0, first * bright, true);
+    heart(sink, book, 'guard-1', item.x, y, k, flip, 0, first * bright);
     put(sink, book, 'guard-2', item.x, y, k, flip, 0, (1 - first) * fadeAfter(t, LOOK.fadeFrom) * bright, true);
   };
 }
@@ -282,7 +316,7 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
     //    its embers stand in the spray's place the flash's own embers are not laid over them.
     if (!lit) return;
     const flash = 1 - clamp01(t / LOOK.flashEnds);
-    put(sink, book, 'spark-1', item.x, sy, k * mix(LOOK.flashGrow, clamp01(t / LOOK.flashEnds)), left, lean, flash * LOOK.flashAlpha * brightness, true);
+    heart(sink, book, 'spark-1', item.x, sy, k * mix(LOOK.flashGrow, clamp01(t / LOOK.flashEnds)), left, lean, flash * LOOK.flashAlpha * brightness);
     if ((blood || long) && kept(item.id, 7, set.dust)) put(sink, book, 'spark-3', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness, true);
   };
 }

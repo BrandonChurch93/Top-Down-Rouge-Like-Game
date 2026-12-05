@@ -31,6 +31,7 @@ import { PULSE_PART, WINGS } from '../mutations';
 import { PART as STEEL_PART } from '../steel';
 import type { EffectSettings, FrameBook, SettingsOf } from '../steel';
 import { lightLeft, listed } from '../weapons';
+import { edgeAndShadow } from '../../bodies/plan';
 
 const TURN = Math.PI * 2;
 const WHITE = 0xffffff;
@@ -48,6 +49,8 @@ export interface ChargeWords {
   block: number;
   /** The fusion's light held down inside a danger mark (BALANCE-weapons.md l.1206): the scene's sink does it for a painter that says the word. */
   dim: boolean;
+  /** The dark edge round the ready crescent (U7); absent: laid. `false`: the crescent as the sheet of Dec 5 showed it, for a still to be laid beside. */
+  edge?: boolean;
 }
 export const CHARGE_WORDS: ChargeWords = { wave: 'thrown', warm: true, block: -1, dim: true };
 
@@ -77,6 +80,18 @@ export const CHARGE = {
   blockOut: 0.18,
   blockGlow: 0.9,
   sparkScale: 1.15,
+  /**
+   * U7 (the lead's order of Dec 5, 2026, 2:05 AM MT on the sheet's own fault, "the ready crescent all but lost on
+   * a pale floor (give it the dark edge the game's bodies have, Brandon's pick of Dec 4 ...)"): THE DARK EDGE.
+   * No new frame: under the crescent the same piece is laid `edgeCopies` times in the bodies' dark edge colour
+   * (game-plan/BALANCE-feel.md l.214 `edge_dark_rgb`, read by src/world/bodies/plan.ts), each pushed out from
+   * the crescent's place by `edgeOut` of the bodies' whole dark edge (`edge_dark_L`, the same line), evenly
+   * round a turn, at `edgeAlpha` of the crescent's own paint: paint, never light, and not dimmed alone (it
+   * follows the crescent's paint, so no edge stands where no crescent does).
+   */
+  edgeCopies: 8,
+  edgeOut: 1,
+  edgeAlpha: 0.8,
   /** The middle of the pulse's first crescent as it was cut, a share of a turn clockwise on the screen from the right (assets-src/fx-pulse/pieces/index.json, firstMiddleDeg): a fact of the piece. */
   crescentAt: 47 / 360,
   /** Where on the crescent's radius its paint's middle lies, a share (the same file: nearestPx and farthestPx over radiusPx). */
@@ -155,6 +170,15 @@ export function chargePainter(book: FrameBook, settings: SettingsOf, words: () =
       const rot = item.angle - CHARGE.crescentAt * TURN;
       const rest = CHARGE.shieldRest;
       const paint = hit ? rest + (1 - rest) * (1 - w.block) : rest;
+      // U7: the dark edge first, under the crescent
+      if (w.edge !== false) {
+        const e = edgeAndShadow();
+        const out = (e.darkInsideL + e.darkOutsideL) * CHARGE.edgeOut;
+        for (let i = 0; i < CHARGE.edgeCopies; i++) {
+          const at = (i / CHARGE.edgeCopies) * TURN;
+          sink.picture(crescent, item.x + Math.cos(at) * out, y + Math.sin(at) * out, f.wL * k, f.hL * k, rot, e.darkRgb, paint * bright * CHARGE.edgeAlpha, f.ax, f.ay, false);
+        }
+      }
       sink.picture(crescent, item.x, y, f.wL * k, f.hL * k, rot, WHITE, paint * bright, f.ax, f.ay, false);
       if (!hit) return;
       sink.picture(crescent, item.x, y, f.wL * k, f.hL * k, rot, WHITE, CHARGE.blockGlow * (1 - w.block) * bright, f.ax, f.ay, true);

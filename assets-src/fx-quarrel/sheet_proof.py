@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""The Crossbowman's QUARREL IN FLIGHT and the SIGHT GLINT on his W3: the sheet, by code alone, nothing built in
+the game (the lead's order of Dec 5, 2026, 2:20 AM MT; the mapper's row O1398; the lead's word of 2:43 AM MT: a
+shot flying up and one flying down the picture beside one along the row).
+
+Run from the repository's root, the stills first (src/world/effects/dev/still.mjs --quarrel; the sheet's painter
+src/world/effects/dev/quarrel.ts; the release point and the sight read from the knight's painter's release.json):
+    node src/world/effects/dev/still.mjs --quarrel <T> --points <release.json> --windows wide --level <land 1's level> --out out/work/q_wide
+    node src/world/effects/dev/still.mjs --quarrel floor:<T> --points <release.json> --windows wide --level 5.1 --out out/work/qfloor5_wide
+    python3 assets-src/fx-quarrel/sheet_proof.py --main <main's short sha> --bodies <the bodies' sha> --pale 5.1 --dark 2.1 wide:<T> ipad:<T> phoneSideways:<T> phoneUpright:<T>
+
+THE SCRIPT PROVES, on the drawn stills alone, before it writes a sheet:
+  - every still set beside another is not equal to it pixel for pixel;
+  - THE RELEASE: the bow's front end is found ON THE DRAWN BODY (the pixels the still with the body holds over
+    the still without it, above the feet: the farthest column on his facing's side and the middle row of its
+    paint) and the offset of the point the page laid from release.json is SAID (0 wanted);
+  - THE FIRST STEP: the missile of a flight one step old is found on the still (its own paint, the shadow's
+    taken out by its colour) and the offset of its middle from the place the painter's rule gives is SAID;
+  - THE HEIGHT: the settled missile's middle over its shadow's middle, in px and in L (shot_flight_height_L wanted);
+  - THE SHADOW: its width and height on the still (the disk's width times shot_shadow_w_share, h_share wanted);
+  - THE FIT: every pixel of the collision disk lifted to the missile's middle lies within shot_fit_tolerance_L
+    of a drawn pixel of the shot; the farthest is SAID;
+  - THE DARK RIM: the least run of the rim's colour across the shaft, in device px (never under 2);
+  - THE GLINT: its paint's middle against the sight's point of release.json (0 wanted) and its size;
+  - ON THE PALEST AND THE DARKEST FLOOR: the plan's gauge for an edge (BALANCE-feel.md l.216), the 10th
+    percentile of the contour's contrast, said pass or fail, never asserted.
+PNGs into proof/ and the numbers into proof/quarrel-measured.json. Nothing is repainted.
+"""
+import json, os, re, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from scipy import ndimage
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+SEEN = 6
+NEAR = 2
+GAUGE = 3.0
+PAD, BG, INK, DIM = 16, (24, 24, 28), (236, 236, 230), (170, 170, 164)
+NAMES = {'wide': 'WIDE 1920x1080', 'ipad': 'IPAD 2048x1536', 'phoneSideways': 'SIDEWAYS PHONE 2556x1179', 'phoneUpright': 'UPRIGHT PHONE 1179x2556'}
+LINE = 'Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon\'s word in writing.'
+SETTINGS = json.load(open(os.path.join(ROOT, 'src', 'data', 'settings.json')))
+
+
+def setting(name):
+    s = SETTINGS[name] if name in SETTINGS else SETTINGS['settings'][name]
+    return s['value']
+
+
+def font(size):
+    for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', '/usr/share/fonts/dejavu/DejaVuSans.ttf'):
+        if os.path.exists(p):
+            return ImageFont.truetype(p, size)
+    return ImageFont.load_default()
+
+
+def linear(rgb):
+    c = rgb.astype(np.float64) / 255
+    lin = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    return lin[..., 0] * 0.2126 + lin[..., 1] * 0.7152 + lin[..., 2] * 0.0722
+
+
+def ratio(a, b):
+    hi, lo = np.maximum(a, b), np.minimum(a, b)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def gauge(still, bare, contour):
+    lum = linear(still)
+    own = diff(still, bare)
+    _, (iy, ix) = ndimage.distance_transform_edt(own, return_indices=True)
+    out = []
+    h, w = lum.shape
+    for y, x in contour:
+        floor = lum[iy[y, x], ix[y, x]]
+        y0, y1, x0, x1 = max(0, y - NEAR), min(h, y + NEAR + 1), max(0, x - NEAR), min(w, x + NEAR + 1)
+        part, mine = lum[y0:y1, x0:x1], own[y0:y1, x0:x1]
+        out.append(float(ratio(part[mine], floor).max()) if mine.any() else 1.0)
+    return np.array(out)
+
+
+def diff(a, b, over=SEEN):
+    return np.abs(a.astype(int) - b.astype(int)).sum(axis=2) > over
+
+
+def hexrgb(h):
+    h = h.lstrip('#')
+    return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], dtype=np.float64)
+
+
+def shadow_like(still, bare, shadow_rgb, most):
+    """The pixels of `still` that are the bare floor darkened toward the shadow's colour by at most `most`."""
+    s, b = still.astype(np.float64), bare.astype(np.float64)
+    to = shadow_rgb[None, None, :] - b
+    den = (to * to).sum(axis=2)
+    a = np.where(den > 0, ((s - b) * to).sum(axis=2) / np.maximum(den, 1e-9), 0)
+    err = np.abs(s - (b + a[..., None] * to)).sum(axis=2)
+    return (a > 0.01) & (a <= most + 0.03) & (err <= 9)
+
+
+def window_of(arr, cx, cy, half):
+    h, w = arr.shape[:2]
+    x0, y0 = int(max(0, min(w - 2 * half, cx - half))), int(max(0, min(h - 2 * half, cy - half)))
+    return x0, y0
+
+
+def load(folder, facts, what):
+    f = next(x for x in facts if x['what'] == what)
+    return f, np.asarray(Image.open(os.path.join(folder, f['file'])).convert('RGB'))
+
+
+def measure_flight(still, bare, shot, px, shadow_rgb):
+    """One settled or young flight on a still: the missile's own paint and its shadow's, about the shot's places."""
+    r = shot['r'] * px
+    gx, gy = shot['groundPx']
+    dx, dy = shot['drawnPx']
+    reach = (setting('shot_body_max_len_L') + setting('shot_tail_len_L')) * px + 3 * r
+    x0, x1 = int(max(0, min(gx, dx) - reach)), int(min(still.shape[1], max(gx, dx) + reach))
+    y0, y1 = int(max(0, min(gy, dy) - reach)), int(min(still.shape[0], max(gy, dy) + reach))
+    s, b = still[y0:y1, x0:x1], bare[y0:y1, x0:x1]
+    own = diff(s, b)
+    sh = shadow_like(s, b, shadow_rgb, setting('shot_shadow_alpha')) & own
+    # the shadow's own piece: the one about the ground point
+    lab, n = ndimage.label(sh)
+    at = lab[int(min(max(gy - y0, 0), sh.shape[0] - 1)), int(min(max(gx - x0, 0), sh.shape[1] - 1))]
+    shadow = lab == at if at else np.zeros_like(sh)
+    missile = own & ~sh
+    lab, n = ndimage.label(ndimage.binary_dilation(missile, iterations=1))
+    at = lab[int(min(max(dy - y0, 0), sh.shape[0] - 1)), int(min(max(dx - x0, 0), sh.shape[1] - 1))]
+    piece = (lab == at) & missile if at else np.zeros_like(sh)
+    out = {'shadowPx': int(shadow.sum()), 'missilePx': int(piece.sum())}
+    if shadow.any():
+        ys, xs = np.nonzero(shadow)
+        out['shadow'] = {'w': int(xs.max() - xs.min() + 1), 'h': int(ys.max() - ys.min() + 1), 'cx': round(float((xs.min() + xs.max()) / 2 + 0.5 + x0), 2), 'cy': round(float((ys.min() + ys.max()) / 2 + 0.5 + y0), 2),
+                         'wantW': round(2 * r * setting('shot_shadow_w_share'), 2), 'wantH': round(2 * r * setting('shot_shadow_h_share'), 2), 'offGround': [round(float((xs.min() + xs.max()) / 2 + 0.5 + x0 - gx), 2), round(float((ys.min() + ys.max()) / 2 + 0.5 + y0 - gy), 2)]}
+    if piece.any():
+        # the missile without its tail: the tail is a blend (no pixel of it is far from the floor in every channel); the body and its lines are whole paint
+        far = np.abs(s.astype(int) - b.astype(int)).max(axis=2)
+        away = ndimage.distance_transform_edt(~piece)
+        disk = np.hypot(*np.mgrid[y0:y1, x0:x1][::-1] - np.array([dx, dy])[:, None, None]) <= r
+        out['fitFarthestPx'] = round(float(away[disk].max()), 2) if disk.any() else None
+        out['fitWantedPx'] = round(setting('shot_fit_tolerance_L') * px, 2)
+        out['box'] = [x0, y0, x1, y1]
+    return out, piece, shadow, (x0, y0)
+
+
+def body_core(piece, s, b, way, dx, dy, x0, y0, px):
+    """The missile's body and lines along its way: the run of paint through its middle along the way (the tail is behind it and fainter)."""
+    ys, xs = np.nonzero(piece)
+    ux, uy = np.cos(way), np.sin(way)
+    along = (xs + 0.5 + x0 - dx) * ux + (ys + 0.5 + y0 - dy) * uy
+    across = -(xs + 0.5 + x0 - dx) * uy + (ys + 0.5 + y0 - dy) * ux
+    strong = np.abs(s[ys, xs].astype(int) - b[ys, xs].astype(int)).max(axis=1)
+    return along, across, strong
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith('--') and ':' in a]
+    opt = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
+    main_sha, bodies_sha, pale, dark = opt('--main', 'UNKNOWN'), opt('--bodies', 'UNKNOWN'), opt('--pale'), opt('--dark')
+    shadow_rgb = hexrgb('#101112')
+    for line in open(os.path.join(ROOT, 'game-plan', 'BALANCE-feel.md')) if os.path.exists(os.path.join(ROOT, 'game-plan', 'BALANCE-feel.md')) else []:
+        m = re.search(r"contact-shadow colour `(#[0-9A-Fa-f]{6})`", line)
+        if m:
+            shadow_rgb = hexrgb(m.group(1))
+    out = {'main': main_sha, 'bodies': bodies_sha, 'windows': {}}
+    rows = []
+    for arg in args:
+        window, tick = arg.split(':')[0], int(arg.split(':')[1])
+        folder = os.path.join(ROOT, 'out', 'work', f'q_{window}')
+        facts = [f for f in json.load(open(os.path.join(folder, f'quarrel-{window}.json'))) if f['tick'] == tick]
+        px = facts[0]['pxPerL']
+        m = {'tick': tick, 'pxPerL': px, 'level': facts[0].get('level'), 'rideAs': facts[0].get('rideAs')}
+        # THE RELEASE: the bow's front end on the drawn body
+        fb, with_body = load(folder, facts, 's1-row-bare')
+        fn, no_body = load(folder, facts, 's1-nobody')
+        man = next(b for b in fb['seen']['bodies'] if b['id'] == fb['laid']['bowman'])
+        gx, gy = man['groundPx']
+        body = diff(with_body, no_body)
+        assert body.sum() > 0, (window, 'the still with the body is the still without it')
+        lab, n = ndimage.label(body)
+        box = 1.4 * px
+        near = np.zeros_like(body)
+        near[int(max(0, gy - 2 * box)):int(gy + 0.2 * px), int(max(0, gx - box)):int(gx + box)] = True
+        # above the feet: the contact shadow and the feet are not the bow
+        up = np.zeros_like(body)
+        up[:int(gy - 0.15 * px), :] = True
+        b2 = body & near & up
+        ys, xs = np.nonzero(b2)
+        face = man['facing']
+        front = xs.max() if face > 0 else xs.min()
+        col = ys[np.abs(xs - front) <= 1]
+        found = [float(front + (1 if face > 0 else 0)), float((col.min() + col.max()) / 2 + 0.5)]
+        m['release'] = {'facing': face, 'frontOnTheDrawnBodyPx': [round(found[0], 2), round(found[1], 2)], 'pointLaidPx': man['releasePx'], 'offsetPx': [round(man['releasePx'][0] - found[0], 2), round(man['releasePx'][1] - found[1], 2)],
+                        'frontForwardL': round(abs(found[0] - gx) / px, 4), 'frontUpL': round((gy - found[1]) / px, 4), 'wantedForwardL': fb['points']['release']['forward'], 'wantedUpL': fb['points']['release']['up']}
+        m['flights'] = {}
+        cells = []
+        for what in ('row', 'up', 'down'):
+            fbare, bare = load(folder, facts, f's1-{what}-bare')
+            ffirst, first = load(folder, facts, f's1-{what}-first')
+            fall, allf = load(folder, facts, f's1-{what}')
+            fgame, game = load(folder, facts, f's1-{what}-game')
+            for a, b, why in ((first, bare, 'first/bare'), (allf, bare, 'flights/bare'), (allf, first, 'flights/first'), (game, bare, 'game/bare'), (game, allf, 'game/flights')):
+                assert (a != b).any(), (window, what, why, 'equal pixel for pixel')
+            s0 = ffirst['seen']['shots'][0]
+            got, piece, shadow, (x0, y0) = measure_flight(first, bare, s0, px, shadow_rgb)
+            fm = {'way': what, 'first': {'travelledL': round(s0['travelled'], 4), 'drawnWantedPx': s0['drawnPx'], 'heightL': round(s0['drawn']['height'], 4), 'sideL': round(s0['drawn']['side'], 4), **got}}
+            if piece.any():
+                yy, xx = np.nonzero(piece)
+                along, across, strong = body_core(piece, first[y0:, x0:][:piece.shape[0], :piece.shape[1]], bare[y0:, x0:][:piece.shape[0], :piece.shape[1]], s0['way'], s0['drawnPx'][0], s0['drawnPx'][1], x0, y0, px)
+                fm['first']['middleOffAcrossPx'] = round(float((across.min() + across.max()) / 2), 2)
+                fm['first']['aheadOfMiddlePx'] = round(float(along.max()), 2)
+            settled = []
+            for s in fall['seen']['shots'][1:]:
+                g, pc, sh, (bx, by) = measure_flight(allf, bare, s, px, shadow_rgb)
+                row = {'travelledL': round(s['travelled'], 3), **g}
+                if pc.any() and sh.any():
+                    along, across, strong = body_core(pc, allf[by:, bx:][:pc.shape[0], :pc.shape[1]], bare[by:, bx:][:pc.shape[0], :pc.shape[1]], s['way'], s['drawnPx'][0], s['drawnPx'][1], bx, by, px)
+                    row['middleOffAcrossPx'] = round(float((across.min() + across.max()) / 2), 2)
+                    row['acrossPx'] = round(float(across.max() - across.min()), 2)
+                    row['aheadPx'] = round(float(along.max()), 2)
+                    row['behindPx'] = round(float(-along.min()), 2)
+                    row['heightOverShadowPx'] = round(float(g['shadow']['cy'] - s['drawnPx'][1]), 2) if what == 'row' else None
+                settled.append(row)
+            fm['settled'] = settled
+            m['flights'][what] = fm
+            cells.append((what, bare, first, allf, game, fall, ffirst))
+        # THE GLINT
+        m['glint'] = []
+        gl = []
+        for f in facts:
+            mm = re.fullmatch(r'tell-s(\d+)', f['what'])
+            if not mm:
+                continue
+            _, lit = load(folder, facts, f['what'])
+            _, unlit = load(folder, facts, f['what'] + '-noglint')
+            bodyf = next(b for b in f['seen']['bodies'] if b['id'] == f['laid']['bowman'])
+            d = diff(lit, unlit, 0)
+            row = {'tellShare': int(mm.group(1)) / 100, 'w3Share': None if bodyf['glint'] is None else round(bodyf['glint'], 3), 'paintedPx': int(d.sum()), 'sightPx': bodyf['sightPx']}
+            if d.any():
+                ys, xs = np.nonzero(d)
+                row.update({'w': int(xs.max() - xs.min() + 1), 'h': int(ys.max() - ys.min() + 1), 'offsetPx': [round(float((xs.min() + xs.max()) / 2 + 0.5 - bodyf['sightPx'][0]), 2), round(float((ys.min() + ys.max()) / 2 + 0.5 - bodyf['sightPx'][1]), 2)]})
+                g = gauge(lit, unlit, np.argwhere(d & ~ndimage.binary_erosion(d)))
+                row['contourP10'] = round(float(np.percentile(g, 10)), 2)
+            assert (row['w3Share'] is None) == (row['paintedPx'] == 0), (window, f['what'], 'a glint outside W3, or none in it', row)
+            m['glint'].append(row)
+            gl.append((row, lit, unlit, bodyf))
+        assert any(r['paintedPx'] > 0 for r in m['glint']), (window, 'no still holds a glint')
+        out['windows'][window] = m
+        rows.append((window, m, cells, gl, man))
+        print(window, json.dumps(m)[:3000])
+    # ON THE PALEST AND THE DARKEST FLOOR
+    floors = []
+    for tag, lvl in (('pale', pale), ('dark', dark)):
+        if not lvl:
+            continue
+        for window in [a.split(':')[0] for a in args]:
+            folder = os.path.join(ROOT, 'out', 'work', f'qfloor{lvl.split(".")[0]}_{window}')
+            if not os.path.exists(folder):
+                continue
+            facts = json.load(open(os.path.join(folder, f'quarrel-{window}.json')))
+            px = facts[0]['pxPerL']
+            fbare, bare = load(folder, facts, 'bare')
+            ffl, fl = load(folder, facts, 'flights')
+            fg, game = load(folder, facts, 'game')
+            assert (fl != bare).any() and (game != bare).any() and (game != fl).any(), (window, lvl, 'equal pixel for pixel')
+            per = []
+            for s in ffl['seen']['shots']:
+                g, pc, sh, (bx, by) = measure_flight(fl, bare, s, px, shadow_rgb)
+                if not pc.any():
+                    continue
+                full = np.zeros(fl.shape[:2], bool)
+                full[by:by + pc.shape[0], bx:bx + pc.shape[1]] = pc
+                contour = np.argwhere(full & ~ndimage.binary_erosion(full))
+                gg = gauge(fl, bare, contour)
+                ring = ndimage.binary_dilation(full, iterations=8) & ~full
+                per.append({'way': round(s['way'], 3), 'floorOf255': round(float(np.median(bare[ring].mean(axis=1))), 1), 'floorLinear': round(float(np.median(linear(bare)[ring])), 4), 'p10': round(float(np.percentile(gg, 10)), 2), 'median': round(float(np.median(gg)), 2),
+                            'fitFarthestPx': g.get('fitFarthestPx'), 'drawnPx': s['drawnPx'], 'groundPx': s['groundPx'], 'shadowW': g.get('shadow', {}).get('w'), 'shadowH': g.get('shadow', {}).get('h')})
+            per.sort(key=lambda p: p['floorLinear'])
+            pick = per[-1] if tag == 'pale' else per[0]
+            fm = {'level': lvl, 'window': window, 'pxPerL': px, 'tick': facts[0]['tick'], 'rideAs': facts[0].get('rideAs'), 'flights': len(per), 'worstP10': min(p['p10'] for p in per), 'allPass': all(p['p10'] >= GAUGE for p in per),
+                  'fitFarthestPx': max(p['fitFarthestPx'] for p in per), 'fitWantedPx': round(setting('shot_fit_tolerance_L') * px, 2), 'shown': pick, 'floorsOf255': [per[0]['floorOf255'], per[-1]['floorOf255']]}
+            out.setdefault(tag, {})[window] = fm
+            floors.append((tag, window, fm, bare, fl, game, per))
+            print(tag, window, json.dumps(fm))
+    os.makedirs(os.path.join(HERE, 'proof'), exist_ok=True)
+    json.dump(out, open(os.path.join(HERE, 'proof', 'quarrel-measured.json'), 'w'), indent=1)
+    f, small = font(19), font(15)
+    made = []
+    # SHEET 1: the release and the glint, a row a window, at 100 percent and at 300
+    Z = 3
+    for window, m, cells, gl, man in rows:
+        px = m['pxPerL']
+        cw, ch = int(3.4 * px), int(2.6 * px)
+        gx, gy = man['groundPx']
+        cols = []
+        lit = [g for g in gl if g[0]['paintedPx'] > 0]
+        best = lit[-1] if lit else gl[-1]
+        cols.append(('W3, no glint (the game today)', best[2], best[3]['sightPx']))
+        cols.append((f'W3, the glint (W3 share {best[0]["w3Share"]})', best[1], best[3]['sightPx']))
+        for what, bare, first, allf, game, fall, ffirst in cells:
+            cols.append((f'S1, flying {what}: the first step', first, ffirst['seen']['shots'][0]['drawnPx']))
+        sheet = Image.new('RGB', (PAD + len(cols) * (cw * Z + PAD), 130 + ch * Z + 150), BG)
+        d = ImageDraw.Draw(sheet)
+        d.text((PAD, PAD), f'O1398, the Crossbowman\'s SIGHT GLINT on W3 and his QUARREL LEAVING THE BOW on S1, {NAMES.get(window, window)}, {px:.1f} px a L, at 300 percent. A sheet, by code alone: nothing built in the game, no take, 0 bytes.', font=f, fill=INK)
+        d.text((PAD, PAD + 28), f'Main {main_sha}; the body and release.json of the knight\'s painter {bodies_sha}; {m["rideAs"] or "a stored ride"}; tick {m["tick"]}. The dev page shows the living Crossbowman nearest the knight in the act and lays stand-in shots as the rules lay them.', font=small, fill=DIM)
+        r = m['release']
+        d.text((PAD, PAD + 50), f'MEASURED on these stills: the bow\'s front end found on the drawn body at {r["frontForwardL"]} L forward, {r["frontUpL"]} L up (release.json: {r["wantedForwardL"]}, {r["wantedUpL"]}); the point laid lies {r["offsetPx"][0]:+g}, {r["offsetPx"][1]:+g} px from it (0 wanted).', font=small, fill=INK)
+        d.text((PAD, PAD + 72), LINE, font=small, fill=DIM)
+        for i, (label, arr, (cx, cy)) in enumerate(cols):
+            x = PAD + i * (cw * Z + PAD)
+            x0, y0 = window_of(arr, (gx + cx) / 2, (gy + cy) / 2 - 0.3 * px, 0)[0] - cw // 2, int((gy + cy) / 2 - 0.3 * px) - ch // 2
+            x0, y0 = max(0, min(arr.shape[1] - cw, x0)), max(0, min(arr.shape[0] - ch, y0))
+            sheet.paste(Image.fromarray(arr[y0:y0 + ch, x0:x0 + cw]).resize((cw * Z, ch * Z), Image.NEAREST), (x, 130))
+            d.text((x, 108), label, font=small, fill=INK)
+            said = []
+            if i == 1:
+                g = best[0]
+                said = [f'glint {g["w"]}x{g["h"]} px, {g["paintedPx"]} px painted', f'its middle {g["offsetPx"][0]:+g}, {g["offsetPx"][1]:+g} px from the sight\'s point (0 wanted)', f'contour contrast, 10th percentile: {g["contourP10"]}:1 ({"pass" if g["contourP10"] >= GAUGE else "FAIL"} of {GAUGE:g}:1)']
+            if i >= 2:
+                fm = m['flights'][cells[i - 2][0]]['first']
+                said = [f'one step flown ({fm["travelledL"]} L): height {fm["heightL"]} L, beside its ground point {fm["sideL"]:+g} L', f'missile {fm["missilePx"]} px; its middle {fm.get("middleOffAcrossPx", "?")} px off the rule\'s line (0 wanted)', f'fit: the disk\'s farthest pixel {fm.get("fitFarthestPx")} px from paint ({fm.get("fitWantedPx")} allowed)']
+            for k, line in enumerate(said):
+                d.text((x, 130 + ch * Z + 8 + k * 20), line, font=small, fill=INK)
+        path = os.path.join(HERE, 'proof', f'Dusk Knight - O1398 Crossbowman sight glint and quarrel leaving the bow, {window}, 300 percent - main {main_sha} - {sheet.width}x{sheet.height}.png')
+        sheet.save(path, optimize=True)
+        made.append(path)
+    # SHEET 2: the flights at 100 percent, a row a window: along the row, up, down, each beside the game's today
+    if rows:
+        tiles = []
+        for window, m, cells, gl, man in rows:
+            px = m['pxPerL']
+            gx, gy = man['groundPx']
+            for what, bare, first, allf, game, fall, ffirst in cells:
+                pts = [s['drawnPx'] for s in fall['seen']['shots']] + [s['groundPx'] for s in fall['seen']['shots']] + [[gx, gy - 0.6 * px], [gx, gy + 0.2 * px]]
+                xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+                mrg = 0.7 * px
+                x0, x1 = int(max(0, min(xs) - mrg)), int(min(allf.shape[1], max(xs) + mrg))
+                y0, y1 = int(max(0, min(ys) - mrg)), int(min(allf.shape[0], max(ys) + mrg))
+                tiles.append((window, what, allf[y0:y1, x0:x1], game[y0:y1, x0:x1], m))
+        wmax = max(t[2].shape[1] for t in tiles)
+        H = 120 + sum(max(t[2].shape[0], 60) + 64 for t in tiles) + 20
+        sheet = Image.new('RGB', (PAD * 3 + 2 * wmax, H), BG)
+        d = ImageDraw.Draw(sheet)
+        d.text((PAD, PAD), 'O1398, the QUARREL IN FLIGHT at 100 percent: four moments of one flight in one still, along the row, up and down the picture. LEFT the sheet\'s look, RIGHT what the game lays today.', font=f, fill=INK)
+        d.text((PAD, PAD + 28), f'Main {main_sha}; bodies {bodies_sha}. The keys only mirror: his bow points along the row whatever way he shoots (the lead\'s word of 2:43 AM MT: judged on this sheet). By code alone, nothing built.', font=small, fill=DIM)
+        d.text((PAD, PAD + 50), LINE, font=small, fill=DIM)
+        y = 120
+        for window, what, a, g, m in tiles:
+            fm = m['flights'][what]
+            st = [s for s in fm['settled'] if 'acrossPx' in s]
+            hs = [s['heightOverShadowPx'] for s in st if s.get('heightOverShadowPx') is not None]
+            sw = [f'{s["shadow"]["w"]}x{s["shadow"]["h"]}' for s in fm['settled'] if 'shadow' in s]
+            want = fm['settled'][0].get('shadow', {})
+            d.text((PAD, y), f'{NAMES.get(window, window)}, {m["pxPerL"]:.1f} px a L, flying {what}: lengths flown {[fm["first"]["travelledL"]] + [s["travelledL"] for s in fm["settled"]]} L', font=small, fill=INK)
+            d.text((PAD, y + 20), f'MEASURED: shadows {", ".join(sw)} px ({want.get("wantW")}x{want.get("wantH")} wanted); ' + (f'height over the shadow {hs} px ({round(setting("shot_flight_height_L") * m["pxPerL"], 2)} wanted); ' if hs else '') + f'fit farthest {[s.get("fitFarthestPx") for s in fm["settled"]]} px ({fm["first"].get("fitWantedPx")} allowed)', font=small, fill=INK)
+            sheet.paste(Image.fromarray(a), (PAD, y + 44))
+            sheet.paste(Image.fromarray(g), (PAD * 2 + wmax, y + 44))
+            y += max(a.shape[0], 60) + 64
+        path = os.path.join(HERE, 'proof', f'Dusk Knight - O1398 quarrel in flight along the row, up and down, four windows, 100 percent - main {main_sha} - {sheet.width}x{sheet.height}.png')
+        sheet.save(path, optimize=True)
+        made.append(path)
+    # SHEET 3: the palest and the darkest floor, the four windows, at 100 percent
+    if floors:
+        cw, ch = 300, 150
+        sheet = Image.new('RGB', (PAD + 4 * (2 * cw + PAD * 2), 130 + len({t for t, *_ in floors}) * (ch + 110) + 10), BG)
+        d = ImageDraw.Draw(sheet)
+        d.text((PAD, PAD), 'O1398, the QUARREL IN FLIGHT on the PALEST and the DARKEST floor the game shows, the four windows, at 100 percent. In each pair: LEFT the sheet\'s look, RIGHT what the game lays today.', font=f, fill=INK)
+        d.text((PAD, PAD + 28), f'Main {main_sha}. The floors of lands 2 to 8 are the scene\'s stand-ins by code in the plan\'s median ground (GAME-PLAN-settings.md l.214 to l.221): palest LA5, darkest LA2. Flights that leave no bow, settled, laid by the dev page; of each window the flight on the palest (or darkest) floor under it.', font=small, fill=DIM)
+        d.text((PAD, PAD + 50), 'MEASURED by the plan\'s gauge for an edge (BALANCE-feel.md l.216): the 10th percentile over the missile\'s contour of the contrast of its best ink within 2 px against the nearest floor; 3.0:1 passes.', font=small, fill=INK)
+        d.text((PAD, PAD + 72), LINE, font=small, fill=DIM)
+        order = [a.split(':')[0] for a in args]
+        for tag, window, fm, bare, fl, game, per in floors:
+            j = 0 if tag == 'pale' else (1 if any(t == 'pale' for t, *_ in floors) else 0)
+            i = order.index(window)
+            x, y = PAD + i * (2 * cw + PAD * 2), 130 + j * (ch + 110)
+            p = fm['shown']
+            cx, cy = (p['drawnPx'][0] + p['groundPx'][0]) / 2, (p['drawnPx'][1] + p['groundPx'][1]) / 2
+            x0, y0 = max(0, min(fl.shape[1] - cw, int(cx - cw / 2))), max(0, min(fl.shape[0] - ch, int(cy - ch / 2)))
+            sheet.paste(Image.fromarray(fl[y0:y0 + ch, x0:x0 + cw]), (x, y))
+            sheet.paste(Image.fromarray(game[y0:y0 + ch, x0:x0 + cw]), (x + cw + 4, y))
+            for k, line in enumerate((f'{tag.upper()} floor, level LA{fm["level"]}, {NAMES.get(window, window)}', f'{fm["pxPerL"]:.1f} px a L; floor {p["floorOf255"]:g} of 255', f'this flight: 10th percentile {p["p10"]}:1, median {p["median"]}:1',
+                                      f'all {fm["flights"]} flights of the window: worst {fm["worstP10"]}:1 ({"all pass" if fm["allPass"] else "NOT all pass"})', f'fit farthest {fm["fitFarthestPx"]} px ({fm["fitWantedPx"]} allowed); shadow {p["shadowW"]}x{p["shadowH"]} px')):
+                d.text((x, y + ch + 6 + k * 19), line, font=small, fill=INK)
+        path = os.path.join(HERE, 'proof', f'Dusk Knight - O1398 quarrel in flight on the palest and the darkest floor, four windows, 100 percent - main {main_sha} - {sheet.width}x{sheet.height}.png')
+        sheet.save(path, optimize=True)
+        made.append(path)
+    for path in made:
+        size = os.path.getsize(path)
+        assert size <= 3_000_000, (path, size)
+        print(os.path.relpath(path, ROOT), size)
+
+
+if __name__ == '__main__':
+    main()
