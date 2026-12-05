@@ -1,0 +1,217 @@
+{
+ "body": "Giant Glacial Ram",
+ "tree": "on main 739c642a",
+ "sheets": [
+  {
+   "file": "Dusk Knight - Giant Glacial Ram at play, on main 739c642a, wide and upright phone, level LA5.4, 100 and 300 percent - 4077x1762.jpg",
+   "bytes": 1005615,
+   "sha256": "f330ef773fadfda4a2dc15c68c0c34b3da3453390f0494d4b7f9e8c9875d9810"
+  }
+ ],
+ "windows": [
+  {
+   "window": "wide",
+   "level": "LA5.4",
+   "seed": "0",
+   "tree": "936cb358a14f98b7963af280fedc31f6c93bfd43",
+   "rides": [
+    "3b8113d0fdb4"
+   ],
+   "boxes": [
+    [
+     626,
+     529,
+     806,
+     669
+    ],
+    [
+     519,
+     541,
+     699,
+     681
+    ],
+    [
+     519,
+     541,
+     699,
+     681
+    ],
+    [
+     519,
+     541,
+     699,
+     681
+    ],
+    [
+     903,
+     512,
+     1083,
+     652
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 12985,
+     "differ": 6268,
+     "of": 25200
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing off",
+     "step": 12985,
+     "differ": 6291,
+     "of": 25200
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit, Flashing off",
+     "step": 12985,
+     "differ": 6121,
+     "of": 25200
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Glacial Ram giant tell",
+     "file": "la5-4-none-seed-0-wide-s13113-wide.png",
+     "sha256": "fe4f8fea1dca",
+     "step": 13113,
+     "said": "Giant Glacial Ram: tell of ram, loop 0 step 0, 85 percent through (tell from tick 12872 to 12944); time 0 of 23: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Glacial Ram giant hit, Flashing on",
+     "file": "la5-4-none-seed-0-wide-s12985-wide.png",
+     "sha256": "518d4a6c3985",
+     "step": 12985,
+     "said": "Giant Glacial Ram: the rules sent enemyHit of it, not guarded, at this step (world tick 12805); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2833.592 left; the fight's phase entry; time 0 of 14: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Glacial Ram giant hit, Flashing reduced",
+     "file": "la5-4-none-seed-0-wide-s12985-wide-flashing-reduced.png",
+     "sha256": "110d7b56f5f0",
+     "step": 12985,
+     "said": "Giant Glacial Ram: the rules sent enemyHit of it, not guarded, at this step (world tick 12805); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2833.592 left; the fight's phase entry; time 0 of 14: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Glacial Ram giant hit, Flashing off",
+     "file": "la5-4-none-seed-0-wide-s12985-wide-flashing-off.png",
+     "sha256": "c5d15bf2a72d",
+     "step": 12985,
+     "said": "Giant Glacial Ram: the rules sent enemyHit of it, not guarded, at this step (world tick 12805); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2833.592 left; the fight's phase entry; time 0 of 14: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Glacial Ram giant flinch, Flashing off",
+     "file": "la5-4-none-seed-0-wide-s13241-wide-flashing-off.png",
+     "sha256": "ba8e9c62ba37",
+     "step": 13241,
+     "said": "Giant Glacial Ram: the rules sent enemyHit of it, not guarded, at this step (world tick 13061); its hit before stands 42 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2752.592 left; the fight's phase rest; time 0 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    }
+   ],
+   "pxPerL": 64.918
+  },
+  {
+   "window": "phoneUpright",
+   "level": "LA5.4",
+   "seed": "0",
+   "tree": "936cb358a14f98b7963af280fedc31f6c93bfd43",
+   "rides": [
+    "ebf6026d94f3"
+   ],
+   "boxes": [
+    [
+     898,
+     1155,
+     1165,
+     1363
+    ],
+    [
+     832,
+     1168,
+     1099,
+     1376
+    ],
+    [
+     832,
+     1168,
+     1099,
+     1376
+    ],
+    [
+     832,
+     1168,
+     1099,
+     1376
+    ],
+    [
+     498,
+     1276,
+     765,
+     1484
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 13131,
+     "differ": 13785,
+     "of": 55536
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing off",
+     "step": 13131,
+     "differ": 13811,
+     "of": 55536
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit, Flashing off",
+     "step": 13131,
+     "differ": 13429,
+     "of": 55536
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Glacial Ram giant tell",
+     "file": "la5-4-none-seed-0-phone-upright-s13190-phoneUpright.png",
+     "sha256": "586d02463aac",
+     "step": 13190,
+     "said": "Giant Glacial Ram: tell of ram, loop 0 step 0, 85 percent through (tell from tick 12908 to 12980); time 0 of 19: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Glacial Ram giant hit, Flashing on",
+     "file": "la5-4-none-seed-0-phone-upright-s13131-phoneUpright.png",
+     "sha256": "d7be6bd13a43",
+     "step": 13131,
+     "said": "Giant Glacial Ram: the rules sent enemyHit of it, not guarded, at this step (world tick 12910); its hit before stands 49 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2801.192 left; the fight's phase tell; time 2 of 10: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Glacial Ram giant hit, Flashing reduced",
+     "file": "la5-4-none-seed-0-phone-upright-s13131-phoneUpright-flashing-reduced.png",
+     "sha256": "35eaedd0f5b0",
+     "step": 13131,
+     "said": "Giant Glacial Ram: the rules sent enemyHit of it, not guarded, at this step (world tick 12910); its hit before stands 49 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2801.192 left; the fight's phase tell; time 2 of 10: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Glacial Ram giant hit, Flashing off",
+     "file": "la5-4-none-seed-0-phone-upright-s13131-phoneUpright-flashing-off.png",
+     "sha256": "e383fc354838",
+     "step": 13131,
+     "said": "Giant Glacial Ram: the rules sent enemyHit of it, not guarded, at this step (world tick 12910); its hit before stands 49 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2801.192 left; the fight's phase tell; time 2 of 10: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Glacial Ram giant flinch, Flashing off",
+     "file": "la5-4-none-seed-0-phone-upright-s15393-phoneUpright-flashing-off.png",
+     "sha256": "029fac8ca5a7",
+     "step": 15393,
+     "said": "Giant Glacial Ram: the rules sent enemyHit of it, not guarded, at this step (world tick 15172); its hit before stands 34 ticks back, the flash and the rest between two are 23 ticks; 15.12 of its health taken, 1511.132 left; the fight's phase approach; time 1 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    }
+   ],
+   "pxPerL": 96.442
+  }
+ ]
+}

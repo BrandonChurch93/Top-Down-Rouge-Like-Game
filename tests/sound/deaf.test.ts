@@ -5,7 +5,8 @@
 // tests/sound/owed.json and tests/sound/owed-arms.json hold one side: a line of the pairing that no ride asks
 // for. This file holds the other side: a thing a ride says that no line hears.
 //
-// THE RIDES. The first level of each land of the data is ridden twice on the bed's first seed: by the bed's
+// THE RIDES. The first level of each land of the data, and beyond it the levels the plan's review samples
+// (DEEP_LEVELS below, a PICK), is ridden twice on the bed's first seed: by the bed's
 // rider who steers every tick, for the level's whole length or till he falls, and by the rider who rides at the
 // nearest body (tests/sound/arms.ts), till he falls. The sound hears each ride's events as it hears a run's
 // (signalsOfStart, signalsOf). A signal is HEARD when a line of the pairing or of the loops' ends fits it, and
@@ -19,7 +20,7 @@
 // either a line of the pairing takes it or the list is made anew and the diff shows it. A listed word that a
 // line names now fails too: the list is lowered in the rev that brings the line.
 //
-// THE CARDS. The rides reach only what a first level holds. So the same is asked of the data, with no ride: a
+// THE CARDS. The rides reach only what their levels hold while the rider lives. So the same is asked of the data, with no ride: a
 // card of the attack cards (a kit card by its kit name, any other by its heading up to the first comma, as
 // tests/sound/pairing.test.ts reads them) whose name no line of `attackBeat` names. tests/sound/deaf.json
 // lists them under `cards`, by the card's heading. The same two rules hold the list.
@@ -36,15 +37,16 @@
 //    ride's luck (which body lived to which beat), so a list of them would go red at any change of a ride that
 //    is no fault of the sound;
 //  - a listed word that no ride sends today: the list may hold more than one day's rides say. The tool drops it;
-//  - a word that is sent only beyond the first level of a land, or only by a rider these two are not;
+//  - a word that is sent only on a level these rides do not ride, later in a level than the rider lives, or
+//    only by a rider these two are not;
 //  - a signal that fits a line of the wrong cue: that side is the owed lists'.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { attackCards, kitCards, levels } from '../../src/data/index';
+import { attackCards, kitCards, levels, views } from '../../src/data/index';
 import { buildModules, createSim, levelId, ticksOf } from '../../src/sim/index';
 import type { LevelId, RunStart } from '../../src/sim/index';
-import { KEY_JOIN, TRIGGER_NAMES, ends, newMemory, pairing, signalsOf, signalsOfStart } from '../../src/sound/index';
+import { KEY_JOIN, TRIGGER_NAMES, eliteLines, ends, newMemory, pairing, signalsOf, signalsOfStart } from '../../src/sound/index';
 import type { Pair, Signal } from '../../src/sound/index';
 import { readerOf } from '../../src/sound/match';
 import { BED_SEEDS, EveryTickRider, data, start } from '../sim/integration/bed';
@@ -55,12 +57,19 @@ import { SOUND_TEST_LIMIT_MS } from './limits';
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 const DEAF_FILE = join(import.meta.dirname, 'deaf.json');
-const NOTE = 'What the rules say and the sound has no name for, when this list was made. `words`: a trigger, the part of its key and the word there, of a signal that no line of the pairing or of the ends fitted on the rides of tests/sound/deaf.test.ts (the first level of each land), where no line names that word at any trigger. `cards`: the attack cards of the data whose name no line of attackBeat names. Made by SOUND_DEAF_WRITE=1 npx vitest run tests/sound/deaf.test.ts, never by hand; both lists may only fall.';
+const NOTE = 'What the rules say and the sound has no name for, when this list was made. `words`: a trigger, the part of its key and the word there, of a signal that no line of the pairing or of the ends fitted on the rides of tests/sound/deaf.test.ts (the first level of each land and the levels the plan\'s review samples), where no line names that word at any trigger. `cards`: the attack cards of the data whose name no line of attackBeat names. Made by SOUND_DEAF_WRITE=1 npx vitest run tests/sound/deaf.test.ts, never by hand; both lists may only fall.';
 
 type Lines = Readonly<Record<string, readonly Pair[]>>;
 
-/** The pairing and the ends as one table: a loop's end is a line of the sound as its start is. */
-const TABLE: Lines = { ...pairing, ...Object.fromEntries(Object.entries(ends).map(([cue, pairs]) => [`the end of ${cue}`, pairs])) };
+/**
+ * The pairing, the ends and the lines of the elite forms as one table: a loop's end is a line of the sound as its
+ * start is, and so is a regular's cue started at the rate of an elite's move (src/sound/elite.ts; game-plan/SOUND.md l.157).
+ */
+const TABLE: Lines = {
+  ...pairing,
+  ...Object.fromEntries(Object.entries(ends).map(([cue, pairs]) => [`the end of ${cue}`, pairs])),
+  ...Object.fromEntries(Object.entries(eliteLines).map(([cue, pairs]) => [`${cue} at the rate`, pairs])),
+};
 
 /** A table without the lines that name a word (the red control strikes a word out with it). */
 const without = (table: Lines, word: string): Lines =>
@@ -112,8 +121,20 @@ function landRide(level: LevelId, way: Way): LandRide {
 
 /** The first level of each land, by the data. */
 const FIRST_LEVELS: LevelId[] = levels.map((land) => levelId({ land: land.number, level: land.levels[0]!.level }));
+/**
+ * BEYOND THE FIRST LEVEL (the map's row O362, its open half: "the words sent only beyond a land's first level").
+ *
+ * PICK (the plan names no levels for the sound's rides; game-plan/ENEMIES-behaviours.md l.535, the review of the
+ * land rules: "full portrait runs on levels 4, 7 and 10"): the levels the plan's own review samples, read from
+ * the data (views.landRuleTargets.review.sampleLevels), of every land, ridden as the first levels are. To undo
+ * or to widen: this list alone. The rider starts each as the bed starts a first run, so he falls on most of
+ * them before their length: a ride hears what a level sends until then, and no more is claimed of it.
+ */
+const DEEP_LEVELS: LevelId[] = levels.flatMap((land) =>
+  views.landRuleTargets.review.sampleLevels.levels.filter((level) => level !== land.levels[0]!.level).map((level) => levelId({ land: land.number, level })));
+const RIDDEN: LevelId[] = [...FIRST_LEVELS, ...DEEP_LEVELS];
 const WAYS: readonly Way[] = ['away', 'at'];
-const rides: LandRide[] = FIRST_LEVELS.flatMap((level) => WAYS.map((way) => landRide(level, way)));
+const rides: LandRide[] = RIDDEN.flatMap((level) => WAYS.map((way) => landRide(level, way)));
 
 /** Every kind of signal the rides sent, once. */
 const sentKinds: Signal[] = [...new Map(rides.flatMap((ride) => ride.kinds).map((signal) => [kindOf(signal), signal])).values()];
@@ -133,7 +154,7 @@ const heard = hearing(TABLE, sentKinds);
 
 /** The name a card's beat carries: a kit card's name, else the heading up to its first comma without a lord's code (tests/sound/pairing.test.ts). */
 const nameOfCard = (heading: string): string => (kitCards as Record<string, { name: string }>)[heading]?.name ?? heading.split(',')[0]!.replace(/^[A-Z]+\d+\. /, '').trim();
-const beatNames = new Set<string>(Object.values(pairing).flatMap((pairs) => pairs.filter((pair) => pair.trigger === 'attackBeat').map((pair) => pair.key.split(KEY_JOIN)[1]!)));
+const beatNames = new Set<string>([...Object.values(pairing), ...Object.values(eliteLines)].flatMap((pairs) => pairs.filter((pair) => pair.trigger === 'attackBeat').map((pair) => pair.key.split(KEY_JOIN)[1]!)));
 const allCards: string[] = attackCards.cards.map((card) => card.card);
 /** The cards no line of an attack's beat names, in the data's order. */
 const unnamedCards: string[] = allCards.filter((heading) => !beatNames.has(nameOfCard(heading)));
@@ -141,11 +162,14 @@ const unnamedCards: string[] = allCards.filter((heading) => !beatNames.has(nameO
 interface Lists { words: string[]; cards: string[] }
 const readLists = (): Lists => (existsSync(DEAF_FILE) ? (JSON.parse(readFileSync(DEAF_FILE, 'utf8')) as Lists) : { words: [], cards: [] });
 
-describe('the first level of every land, ridden and heard', () => {
-  it('rides the first level of each land of the data both ways, and the sound hears some of each ride and not all', () => {
+describe('the first level of every land and the levels the plan\'s review samples, ridden and heard', () => {
+  it('rides the first level and the sampled levels of each land of the data both ways, and the sound hears some of each ride and not all', () => {
     expect(FIRST_LEVELS.length).toBe(levels.length);
     expect(new Set(FIRST_LEVELS).size).toBe(levels.length);
-    expect(rides.length).toBe(levels.length * WAYS.length);
+    expect(DEEP_LEVELS.length).toBe(levels.length * views.landRuleTargets.review.sampleLevels.levels.length);
+    expect(new Set(RIDDEN).size).toBe(RIDDEN.length);
+    for (const level of DEEP_LEVELS) expect(() => data.level(level), level).not.toThrow();
+    expect(rides.length).toBe(RIDDEN.length * WAYS.length);
     const fitting = readerOf(TABLE, 'The sound');
     for (const ride of rides) {
       const deaf = ride.kinds.filter((signal) => fitting(signal).length === 0).length;
@@ -222,7 +246,7 @@ describe('what the rules say and the sound has no name for, as two lists that on
     const strangeKinds = heard.deaf.filter((signal) => signal.key.split(KEY_JOIN).some((word, part) => heard.strange.includes(lineOf(signal.trigger, part, word))));
     const by: Record<string, number> = {};
     for (const signal of heard.deaf) by[signal.trigger] = (by[signal.trigger] ?? 0) + 1;
-    console.log(`sound deaf: ${sentKinds.length} kinds of signal on ${rides.length} rides of ${FIRST_LEVELS.length} first levels; ${sentKinds.length - heard.deaf.length} heard, ${heard.deaf.length} deaf; `
+    console.log(`sound deaf: ${sentKinds.length} kinds of signal on ${rides.length} rides of ${FIRST_LEVELS.length} first levels and ${DEEP_LEVELS.length} levels beyond them; ${sentKinds.length - heard.deaf.length} heard, ${heard.deaf.length} deaf; `
       + `${strangeKinds.length} of the deaf carry a word no line names (${heard.strange.length} words on the rides, ${lists.words.length} listed: ${[...new Set(lists.words.map(wordOf))].join(', ') || 'none'}); `
       + `the other ${heard.deaf.length - strangeKinds.length} are of words the sound names elsewhere and are not listed. Deaf kinds by trigger: ${Object.entries(by).map(([trigger, n]) => `${trigger} ${n}`).join(', ')}. `
       + `Cards: ${lists.cards.length} of ${allCards.length} attack cards of the data are named by no line of attackBeat (${lists.cards.map(nameOfCard).join(', ') || 'none'}).`);

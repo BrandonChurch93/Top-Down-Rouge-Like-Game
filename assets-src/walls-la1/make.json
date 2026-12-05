@@ -1855,19 +1855,14 @@
       "shade_deep_px": 69.5,
       "shade_lean_px": 31.3,
       "shade_from_px": 61.1,
-      "shade_lines": 14,
+      "shade_lines": 0,
+      "shade_stripes": 0,
       "setting": "escape_gate_width_L",
       "pick": {
         "sill_light": 1.1,
         "sill_move": 0.5,
         "point_px": 7,
-        "high": 1.0,
-        "rails": [
-          0.1,
-          0.55,
-          1.0
-        ],
-        "shade_px": 4
+        "high": 1.0
       }
     },
     "toward_la1": {
@@ -1892,11 +1887,11 @@
     "is": {
       "stone": {
         "hue": 30.67,
-        "sat": 0.293,
-        "light": 0.541
+        "sat": 0.292,
+        "light": 0.537
       },
       "moss": {
-        "hue": 67.94,
+        "hue": 67.93,
         "sat": 0.676,
         "share": 0.114
       }
@@ -1999,7 +1994,8 @@
       "shade_deep_px": 69.5,
       "shade_lean_px": 31.3,
       "shade_from_px": 61.1,
-      "shade_lines": 14,
+      "shade_lines": 0,
+      "shade_stripes": 0,
       "setting": "escape_gate_width_L"
     },
     "toward_la1": {
@@ -2019,14 +2015,14 @@
     },
     "is": {
       "stone": {
-        "hue": 30.97,
-        "sat": 0.295,
-        "light": 0.537
+        "hue": 30.91,
+        "sat": 0.294,
+        "light": 0.533
       },
       "moss": {
         "hue": 67.24,
         "sat": 0.662,
-        "share": 0.121
+        "share": 0.12
       }
     },
     "scale": 0.672162,
@@ -4299,13 +4295,13 @@
     "rail_top_2.png": "5a58f60f7e52f5b3d666adc77cb52f2e2a72dcd03d4d2fe4ba06ef2b062e0a5a",
     "rail_top_2_foot.png": "2d2dedd84728e7c0381390753f136d508200072ad77df56fd23e577fb4d3d0e8",
     "river.png": "20e2ac3cb4512b807ef29079475f1f5c18cb62f16f162121bc677b256729bb4e",
-    "run_left.png": "a34b7c63f14b4be2349709d3e67b6e0220750d251ca4ee139be581f9770dac27",
+    "run_left.png": "698c0b1879fe9e0479183bbfa4de455ae5e958cc5a7f90f95e534e3ec938c997",
     "run_left_0.png": "495476ca4661e9406411b13834c76b1024412d010c56b62b289a255fb30c2fd3",
     "run_left_0_foot.png": "ff21c7e488b711b5d8db095728ca98e87132c69360e89a4a94ffe9462042bd6a",
-    "run_left_1.png": "54110f10f5f2a42f91f4d0a0bdd6d63fa777642e0dcb5c90a18759bfac308773",
-    "run_left_1_foot.png": "5044ca57d5b0999da29cd1ec1e016269aac1efc74e9e1435bdff62ae810b2ef1",
-    "run_left_2.png": "ac5e6069dc655cdafef8982d6491ae132d7544042d1d9e46b977dfee6d45f5f6",
-    "run_left_2_foot.png": "913cea01339e0b989d21b36829977d774ec6f8cdc5a900a5c0f8ed8d1440c015",
+    "run_left_1.png": "8efeeba2cc882a5ccae108b6fc3f9ec18bf736c609484afb00c6109dcf39294c",
+    "run_left_1_foot.png": "cc9d17eba9d8e5fffdd6b0014b121808153ee4407222faed8bc4aabbaa7970bf",
+    "run_left_2.png": "d98360be3de1b1fb3da54ac250518b0eed6a04f9a2c9d5681278baea4ef8547d",
+    "run_left_2_foot.png": "0f574da02a9f06140fbadb30c590eb7e4664ff32c6fc0258dd7b0dcb73768a32",
     "run_left_3.png": "2bba1f61779abbe8986046d43c315ecf6fa8baf12da56108a75a6c7b546cecb8",
     "run_left_3_foot.png": "6e4c37b421f5f3a112fa885976b807ecb1010fde9ded4bec0c2cbac31bd9cd28",
     "run_low.png": "0cba90d264110a498b3c5af8a71cf654e811db18134a671cc6def65e183d1ffa",
@@ -4313,12 +4309,12 @@
     "run_low_1.png": "1fcc9766dcf62107e24c94c0926e41840209fa81ee8acb80607d68f786b1f8ea",
     "run_low_2.png": "c3bb59ab584029cc08e4a10fb4ed90324fa4e5fd967de555d56e02ee4536cdd4",
     "run_low_3.png": "d2b93ba3d73726ca1188c9eca1311572fff63101b68bd7a7d13bfbcfefedd61b",
-    "run_right.png": "5b11c90eaa74e146ba5f62c2ae6411e4a54b6f9c1459c4d006ecd5b15d49573c",
+    "run_right.png": "0adcab2b8b58039e485dd9494669d8479bf7cbfa878b2e9864ef31a12edce065",
     "run_right_0.png": "5b60bef0a3c0637e9e7ac1473caa11e5ca639e387fa41f11b963123dde8ad4fb",
     "run_right_0_foot.png": "da68cca736ab6b218350088fce4d41d0a5f4eff56d3fa6fec33c22a5b5045228",
-    "run_right_1.png": "a2bcb1445639544334ba8dc792efad52b7fa8d4a1e905e6329465c5a9011dcd6",
+    "run_right_1.png": "5dfd2cbb3fe5da1a883006324653aaa6fcc73c2b74167cfbb42cd5090a48457f",
     "run_right_1_foot.png": "da68cca736ab6b218350088fce4d41d0a5f4eff56d3fa6fec33c22a5b5045228",
-    "run_right_2.png": "e9fea8066829ea8ed67beb52539a81063053b441f3e0129d4ba6e49595341af9",
+    "run_right_2.png": "d431b81fe5148fed780b1c2360f9bd1a79d5b93a7ac14cd43ed038d58348b123",
     "run_right_2_foot.png": "edba7ed5e08ec05a222608b035059ef0afb6c42ef2812a90bb1fef6b1e9bd8f6",
     "run_right_3.png": "f3eeb6f456ef1de99891b5b48bd0a0ac018ac040aeea37536a0a9b337201671d",
     "run_right_3_foot.png": "da68cca736ab6b218350088fce4d41d0a5f4eff56d3fa6fec33c22a5b5045228",
