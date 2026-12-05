@@ -1,6 +1,6 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
-## OWED rev 113, HANDED IN: THE LANDING REV OF T44, on main f66c178e; T45's list and the lead's mails of 11:23 and 11:50 PM MT laid (Dec 5, 2026, 12:13 AM MT)
+## OWED rev 113, HANDED IN: THE LANDING REV OF T44, on main f66c178e; T45's list and the lead's mails of 11:23 and 11:50 PM MT laid (Dec 5, 2026, 12:12 AM MT, read from the clock at the push; this line said 12:13 AM in the commit before, a minute not read)
 
 - `src/data/MANIFEST.json`: NOT moved by a commit of mine. The landing moved it on main with three files more of `src/data/`; my merge of main brought the four (MEASURED by `git diff --name-only 6f217b65 ebc39d98 -- src/data`), and my branch holds main's but for `work/OWED.md` (MEASURED by `git diff --name-only origin/main HEAD`).
 - `agent/phase2-map` 114f0a5f23e07bfb00436bb651ad9bb633345bb7 (OWED rev 113, written Dec 5, 2026, 12:07 AM MT, pushed 12:12 AM MT) over the merge ebc39d98938d89640608bcf93f4e144045e25602 of main f66c178e into rev 112 6f217b65 (a merge, no rebase, no force; rev 112 stands under it unchanged). Main at the push: f66c178ee9f7fc7c641195aee51167059aedc21a (MEASURED by `git ls-remote origin main`).
