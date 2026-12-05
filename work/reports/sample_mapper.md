@@ -6,7 +6,7 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
-## LANDRULES rev 26 MERGED with T46's main and RIDING T47: eff87435 (Dec 5, 2026, 7:22 AM MT)
+## LANDRULES rev 26 MERGED with T46's main and RIDING T47: eff87435 (Dec 5, 2026, 7:20 AM MT)
 
 `src/data/MANIFEST.json` not moved by me. The lead, 6:08 AM MT (STATED): "T46 HAS LANDED at 5:59 AM MT, Dec 5:
 main = 5c6048991dc6201c6fff1fdd63265e876e0c529c"; "EVERY BUILDER merges this main into its branch now (a merge,
