@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## THE LINE'S SWITCH ON, AS ONE SHA OF ITS OWN (FOR T48), AND THE JOIN OF T47 (written Dec 5, 7:38 AM MT by my clock)
+## THE LINE'S SWITCH ON, AS ONE SHA OF ITS OWN (FOR T48), AND THE JOIN OF T47 (written Dec 5, 7:37 AM MT by my clock)
 
 ### 1. THE HAND-IN: agent/scene-line-on `d0170d96cb859796944ac4ac2c5b04adccdb1146`
 
@@ -33,7 +33,7 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
   c252d94e2, "the deaf rides go beyond a land's first level"); on the T47 run it rode the first levels alone.
   STATED from the file and the two logs; nothing of it failed. A whole run on this main is about an hour.
 - LIGHT WORK BESIDE THE RUN, said plainly; the run is green and I hold that none of this takes from it, but
-  it is the lead's to judge: reading files with rg and sed; mails (6:29, 6:45, and reading four); four
+  it is the lead's to judge: reading files with rg and sed; mails (6:29, 6:45, and reading four); five
   `git fetch --filter=blob:none` (agent/enemies-pack, agent/world-floors, agent/world-effects, trial/t47,
   agent/riders-t47-rides) and one fetch of 540 named blobs (the paths that differ between this sha and the
   riders' 07d68872, about 200 MB into .git), all with GIT_NO_LAZY_FETCH=1 where a tree was read; `git
@@ -175,7 +175,7 @@ at all, every shape, a missile neither); nothing new built.
 - STILLS, made by out/work/scene/barrier/still.mjs on the scene's dev page (door `loadBarriers`), from main
   739c642a and this branch, the demo crowd, row computer:
   out/work/scene/barrier/barrier-main739c642a-{wide,ipad,phoneUpright,phoneSideways}{,-none}.png and the
-  sheet sheet-barrier-main739c642a.png. MEASURED by the script: each pair (none, with) differs, in all four
+  sheet sheet-barrier-main739c642a.png. MEASURED by the script: each pair (none, with) differs, in all five
   windows; errors none. A stand-in laid on a dev page: read back from the DRAWN picture (the pixel at the
   long's middle 179,171,149 in all four).
 - SEEN, all four windows: a pale grey long bar up and left of the knight and a pale grey round up and right
@@ -722,7 +722,7 @@ dev tools of the measures below. MANIFEST not moved by me. tsc 0 MEASURED on e98
   (wide 3,867 to 3,981; ipad 2,868 to 2,944; phones 2,355 to 2,412), 3 to 7 over the picture with neither.
 - THE TWO STATES ARE TWO PICTURES, MEASURED by the script (it fails where they are one): pixels that differ,
   before against now, at 2, 3, 5 ticks on: wide 1,299 / 1,487 / 1,424; ipad 1,974 / 2,245 / 2,185; phoneUpright
-  1,893 / 2,161 / 2,077; phoneSideways 1,892 / 2,153 / 2,090. At 1 tick on they differ in 0 pixels in all four
+  1,893 / 2,161 / 2,077; phoneSideways 1,892 / 2,153 / 2,090. At 1 tick on they differ in 0 pixels in all five
   windows. Why: UNKNOWN, not chased (my guess, not measured: at its first tick the two shapes lie wholly clear
   of the knight's picture, so the pass they are in changes no pixel). I looked at no still of these.
 - R124 moved the pass and cost no draw call.
@@ -977,7 +977,7 @@ tests/scenes/level/ alone.
 
 ### What is built (src/scenes/level/flat-picture.ts, view.ts, table.ts)
 - A picture of the scene is a Sprite of the scene's own kind (`FlatPicture`) with one word, `flat`. The scene's own
-  pipe hands it to the ENGINE'S OWN batcher as the engine's sprite pipe does, with one number more on its four
+  pipe hands it to the ENGINE'S OWN batcher as the engine's sprite pipe does, with one number more on its five
   corners (the corner's rounding number, 0 or 1 for the engine, 2 for the word). A batcher that holds such a
   picture draws with the engine's own batch program and one line more: `if (vFlat > 0.5) outColor = vec4(outColor.a);` (the picture's colour is its
   alpha: a white shape, premultiplied); the engine's tint and strength apply after it as to any picture.
@@ -1034,7 +1034,7 @@ carrying the flash bit (set by the page round the painter's call), the land's pa
   stored frame from its own; the same alpha read at another place of a sheet rounds differently in the last bit.
 - THE TIME is of 40 pictures a mode, each timed from outside the page (the page reads no clock), the modes taken
   in turns of ten, a call into the page (0.9 ms) taken off. made over today, median: wide 1.001, ipad 1.017, phoneUpright 0.999, phoneSideways 1.007.
-- The worst of the 40, made over today: wide 1.029, ipad 1.006, phoneUpright 1.058, phoneSideways 1.021: all four
+- The worst of the 40, made over today: wide 1.029, ipad 1.006, phoneUpright 1.058, phoneSideways 1.021: all five
   above 1 in this run. THE SPREAD OF THE MEASURE ITSELF (MEASURED): the run before this one (on 0b888a62, 60
   pictures a mode, same script) gave by the median wide 426.5 over 422.3, ipad 560.2 over 564.2, phoneUpright
   494.8 over 496.7, phoneSideways 492.6 over 490.4, and by the worst 511.8 over 492.7, 654.1 over 618.7, 563.4
@@ -2061,7 +2061,7 @@ the merge of main 878347f4bb55fb5a94ddf38b8c92cb2437a6e703 at the tip. TAKEN by 
 (his mail of 7:38 AM). It is NOT on agent/scene-32. It does not move src/data/MANIFEST.json.
 
 ORDERED: the lead, Dec 4, 6:17 AM, 6:26 AM and 6:31 AM MT: "a GATE's stand-in is told from the wall it stands
-in, so that the eye sees where a Plunderer leaves ... the plainest form that reads at 100 percent in the four
+in, so that the eye sees where a Plunderer leaves ... the plainest form that reads at 100 percent in the five
 windows, your pick, said as a PICK, red first, one still".
 
 WHAT IT HOLDS:
@@ -2787,7 +2787,7 @@ window, the level set, the knight ridden up until the view and he stand 90 steps
 interface off and on; HOLD.json), measure.py (before, after, sheets; sheets/MEASURE.json), zz-shake.test.ts.txt
 (the scene's shake at each still's tick on the same ride, proved the same by equal view and rider; SHAKE.json).
 THE SHEETS (each made by measure.py, which proves each pair before it lays it; 2,984,994 B and 2,964,012 B,
-not committed): "Dusk Knight - Top wall at the hold, before and after the wall drawn from the bounds, four
+not committed): "Dusk Knight - Top wall at the hold, before and after the wall drawn from the bounds, five
 windows, LA1.6 - 2095x1234.png" and the same for LA1.5.
 
 MEASURED, 8 pairs (wide, ipad, phoneUpright, phoneSideways on LA1.6 at tick 357 or 358 and on LA1.5 at tick
@@ -4607,7 +4607,7 @@ this report. origin/main stands at d6a3d888 (MEASURED, `git fetch origin main` a
 
 ### SEEN (each still looked at by me)
 
-- `out/work/scene/attach/rev6-wide-ground-0-1-3-looks-and-3-with-the-layer-off-300.png` (95db0f955ad2), four
+- `out/work/scene/attach/rev6-wide-ground-0-1-3-looks-and-3-with-the-layer-off-300.png` (95db0f955ad2), five
   cuts at 300 percent side by side, the dev page's stand-ins: the knight is a white oval, an enemy a red
   disc, the ground flat dark green. First: no look. Second: one pale green disc beside the knight. Third:
   three on one place, a little paler than one, the ground still plainly seen through it. Fourth (the layer
@@ -5786,7 +5786,7 @@ MEASURED (Dec 3, 7:35 AM MT, on b55160cd, the last commit of code; main 7fcf9876
 | phoneSideways | 8645 (144.08 s) | rules | Hook, Swarmer | 34 of 42 | 55 | 0, 0 |
 | phoneUpright | 14901 (248.35 s) | rules | Hook, Swarmer | 34 of 42 | 105 | 0, 0 |
 
-  Before T29 the same script read "acts by dev" and an empty card; now the rules give the tell. In all four
+  Before T29 the same script read "acts by dev" and an empty card; now the rules give the tell. In all five
   the winding body has no hazard of its own in the list (the Hook's tell lays none; the wind-up is the
   body's own mark).
 - The ring-spot rides (`node src/scenes/level/dev/ring-spot-still.mjs --hud --windows
@@ -6980,7 +6980,7 @@ the 0.5 s looks. The numbers are in `out/work/scene/seam/REACH.json` and `REACH-
 
 ### Stills, MEASURED and seen
 
-- `node src/scenes/level/dev/seam-still.mjs` (exit 0, 16 stills, 0 requests to another site). The four
+- `node src/scenes/level/dev/seam-still.mjs` (exit 0, 16 stills, 0 requests to another site). The five
   `painted` stills are equal by sha256 to SEAM's (cbe00b876ad8e438, 85fc04ef8157b2cd, c9b041f25f6df541,
   0533ac7ba1c73878) and `nothing` at wide is again 7eea8ffb89baa2c4.
 - `node src/scenes/level/dev/still.mjs --run --windows wide`, nothing registered: the seven stills are equal
@@ -6997,7 +6997,7 @@ the 0.5 s looks. The numbers are in `out/work/scene/seam/REACH.json` and `REACH-
 
 ### going.test.ts (the lead's fault of 1:53 AM)
 
-The long test (every edge, form, ride, Reduce motion and taking, for every tick of a warning, in four
+The long test (every edge, form, ride, Reduce motion and taking, for every tick of a warning, in five
 windows) is now one test a window: four tests of about a quarter of the work each, asserting what the one
 did, and the sums that were asked of the four windows together (every taking seen going, some taken later
 seen, the test bites, each went off in sight) are now asked of each window, which is more. The file's two
