@@ -1584,7 +1584,7 @@ export class SceneModel {
         // look's painter says, as `dimInMark` is said).
         const wholeInCrowd = row === 1 && sh.kind !== 'capsule';
         if (!wholeInCrowd) for (const e of state.enemies) {
-          if (e.gone || over(e) !== 0) continue;
+          if (e.gone || over(e, now) !== 0) continue;
           const y = e.pos.y;
           if (y >= anchor || !bodyHidden(g, e.pos.x, y, e.radius)) continue;
           columnsAcross(g, boxInFrame.x0, boxInFrame.x1, across);
@@ -2335,7 +2335,7 @@ export class SceneModel {
     const winders = this.winders;
     winders.length = 0;
     for (const e of state.enemies) if (!e.gone) bodies.push(e);
-    bodies.sort((p, q) => over(p) - over(q) || lerp(p.prev.y, p.pos.y, a) - lerp(q.prev.y, q.pos.y, a) || p.id - q.id);
+    bodies.sort((p, q) => over(p, now) - over(q, now) || lerp(p.prev.y, p.pos.y, a) - lerp(q.prev.y, q.pos.y, a) || p.id - q.id);
     // The solids that stand (R93), among the bodies by their ground anchors (kinds.ts, solidAnchorY): each is
     // laid right before the first body that stands as low as its anchor or lower, so every body higher up
     // lies under it and every other over it; two solids by their anchors, then by their ids.
@@ -2359,7 +2359,7 @@ export class SceneModel {
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
       // Before a body aloft or one that winds up, every solid left: those are the last of the order.
-      layUpTo(over(e) !== 0, y);
+      layUpTo(over(e, now) !== 0, y);
       if (!seen(x, y, e.radius)) continue;
       // His status marks that lie on the ground under him (kinds.ts, STATUS_UNDER; the lead's order of Dec 5,
       // 2026, 9:03 AM MT, (1)): listed right BEFORE him, as many as the facts he carries of them; each is
@@ -3282,13 +3282,23 @@ interface SeenShape { tick: number; dx: number; dy: number; sense: 1 | -1; item:
  * PICK (no line orders a flier against a body that winds up): the wind-up stays on top, as it was. To undo:
  * the two numbers.
  */
-function over(e: Enemy): number {
-  return winds(e) !== 0 ? 2 : e.pose === POSE_ALOFT ? 1 : 0;
+function over(e: Enemy, now: number): number {
+  return winds(e, now) !== 0 ? 2 : e.pose === POSE_ALOFT ? 1 : 0;
 }
 
-function winds(e: Enemy): number {
+/**
+ * 1 for a regular or an elite in its tell or its strike, 0 for every other body, and 0 for a body the rules
+ * HOLD at the tick `now` (Enemy.stunUntil past it; the mapper's row O1636, the lead's ruling of Dec 5, 2026,
+ * 12:21 PM MT, on the second eye's stills of 1:21 PM MT: a hound frozen in its tell lay over the Giant that
+ * stood in front of it). The rules stop a held body with its act as it was (src/sim/enemies/index.ts, think),
+ * so its tell would keep it over the pack through the whole hold.
+ * PICK (game-plan/ENEMIES-behaviours.md l.81, "The wind-up is the warning", orders no body over another and
+ * says nothing of a held body): a held body warns of nothing, and is laid by its feet until the hold ends.
+ * To undo: the one condition on stunUntil.
+ */
+function winds(e: Enemy, now: number): number {
   const act = e.act;
-  return act !== undefined && (act.state === 'tell' || act.state === 'strike') && WIND_UP_FORMS.includes(e.form) ? 1 : 0;
+  return act !== undefined && now >= e.stunUntil && (act.state === 'tell' || act.state === 'strike') && WIND_UP_FORMS.includes(e.form) ? 1 : 0;
 }
 
 /**
