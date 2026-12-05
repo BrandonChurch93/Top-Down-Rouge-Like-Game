@@ -3,7 +3,8 @@
 // land 2's three giants: the Giant Briar Thrall, the Giant Dire Wolf and the Giant Barkskin Treant; land 1's
 // second named elite, the Houndmaster; and land 3's three giants: the Giant Bog Drowned, the Giant Marsh Leech and
 // the Giant Mire Troll; and land 4's three giants: the Giant Sand Skitterer, the Giant Jackal Raider and the Giant
-// Sandstone Golem; and land 5's three giants: the Giant Frost Draugr, the Giant Snow Stalker and the Giant Glacial Ram.
+// Sandstone Golem; and land 5's three giants: the Giant Frost Draugr, the Giant Snow Stalker and the Giant Glacial Ram;
+// and the first body painted in layers, land 1's Marksman, the Brigand Quarrelmaster (./layered.ts).
 // Two doors, one list:
 //   BODIES        the lines /root/bodies_builder's `installBodies()` names after its own (src/world/bodies/index.ts);
 //   installBig()  the pack's install line (/root/sheets_builder's): names the same lines, safe to call twice,
@@ -20,11 +21,14 @@ import { GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_STALKER_PA
 import { GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, giantBody } from './giant';
 import { GIANT_GOLEM_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
 import { HOUNDMASTER_PART, houndmasterBody } from './houndmaster';
+import type { LayeredBody } from './layered';
+import { layeredPainter, layeredTopL } from './layered';
 import { OGRE_PART, ogreBody } from './ogre';
 import type { BigBody } from './painter';
 import { bigPainter } from './painter';
-import { partKeys } from './plan';
+import { codeMotionOfBig, partKeys } from './plan';
 import type { PartName } from './plan';
+import { QUARRELMASTER_PART, quarrelmasterBody } from './quarrelmaster';
 import { partTopL } from './top';
 
 let giant: BigBody | null = null;
@@ -82,6 +86,12 @@ function houndmasterOnce(): EliteBody {
   return houndmaster;
 }
 
+let quarrelmaster: LayeredBody | null = null;
+function quarrelmasterOnce(): LayeredBody {
+  quarrelmaster ??= quarrelmasterBody(QUARRELMASTER_PART);
+  return quarrelmaster;
+}
+
 const GIANT = partKeys(GIANT_BOAR_PART);
 const OGRE = partKeys(OGRE_PART);
 const CAPTAIN = partKeys(CAPTAIN_PART);
@@ -100,6 +110,7 @@ const GOLEM = partKeys(GIANT_GOLEM_PART);
 const DRAUGR = partKeys(GIANT_DRAUGR_PART);
 const STALKER = partKeys(GIANT_STALKER_PART);
 const RAM = partKeys(GIANT_RAM_PART);
+const QUARRELMASTER = partKeys(QUARRELMASTER_PART);
 
 /** Every big body that has a painter, whether a pack of the game holds its frames or not. The dev page draws from this list. */
 export const LINES: readonly BodyLine[] = [
@@ -121,6 +132,7 @@ export const LINES: readonly BodyLine[] = [
   { pack: DRAUGR.pack, look: DRAUGR.look, form: DRAUGR.form, painter: (frames: FrameBook) => bigPainter(draugrOnce(), frames) },
   { pack: STALKER.pack, look: STALKER.look, form: STALKER.form, painter: (frames: FrameBook) => bigPainter(stalkerOnce(), frames) },
   { pack: RAM.pack, look: RAM.look, form: RAM.form, painter: (frames: FrameBook) => bigPainter(ramOnce(), frames) },
+  { pack: QUARRELMASTER.pack, look: QUARRELMASTER.look, form: QUARRELMASTER.form, painter: (frames: FrameBook) => layeredPainter(quarrelmasterOnce(), frames) },
 ];
 
 /** A line that waits: a body whose painter stands and whose frames the pack on disk does not hold. */
@@ -138,6 +150,7 @@ export interface WaitingLine { readonly look: string; readonly form: string; rea
  * for that pack.
  */
 export const WAITING: readonly WaitingLine[] = [
+  { look: QUARRELMASTER.look, form: QUARRELMASTER.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
 ];
 const waits = (look: string, form: string): boolean => WAITING.some((w) => w.look === look && w.form === form);
 
@@ -147,7 +160,11 @@ export const BODIES: readonly BodyLine[] = LINES.filter((l) => !waits(l.look, l.
 /** A body's highest drawn top: its look, its form and the number, in L above the item's place (its ground point). */
 export interface BigTop { readonly look: string; readonly form: string; readonly topL: number }
 
-const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }; radiusL: () => number }[] = [
+/**
+ * `topL`, where a line has one: the top of a body whose keys alone do not say it. A body painted in layers
+ * raises its weapon by code, higher than any of its frames stands as painted (./layered.ts, layeredTopL).
+ */
+const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }; radiusL: () => number; topL?: () => number }[] = [
   { part: GIANT_BOAR_PART, keys: GIANT, radiusL: () => giantOnce().radiusL },
   { part: OGRE_PART, keys: OGRE, radiusL: () => ogreOnce().radiusL },
   { part: CAPTAIN_PART, keys: CAPTAIN, radiusL: () => captainOnce().radiusL },
@@ -166,7 +183,12 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
   { part: GIANT_DRAUGR_PART, keys: DRAUGR, radiusL: () => draugrOnce().radiusL },
   { part: GIANT_STALKER_PART, keys: STALKER, radiusL: () => stalkerOnce().radiusL },
   { part: GIANT_RAM_PART, keys: RAM, radiusL: () => ramOnce().radiusL },
+  {
+    part: QUARRELMASTER_PART, keys: QUARRELMASTER, radiusL: () => quarrelmasterOnce().radiusL,
+    topL: () => layeredTopL(quarrelmasterOnce().layers, partTopL(QUARRELMASTER_PART), codeMotionOfBig().squashShare),
+  },
 ];
+const topOf = (line: (typeof TOP_LINES)[number]): number => (line.topL ? line.topL() : partTopL(line.part));
 
 /**
  * The highest drawn top of each big body, one line a body as BODIES holds them (src/world/bodies/big/top.ts):
@@ -175,7 +197,7 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
  * /root/bodies_builder's `bodyTopL(look, form)` (src/world/bodies/top.ts) reads these lines, so the scene asks
  * one name for every body.
  */
-export const TOPS: readonly BigTop[] = TOP_LINES.filter((line) => !waits(line.keys.look, line.keys.form)).map((line) => ({ look: line.keys.look, form: line.keys.form, get topL(): number { return partTopL(line.part); } }));
+export const TOPS: readonly BigTop[] = TOP_LINES.filter((line) => !waits(line.keys.look, line.keys.form)).map((line) => ({ look: line.keys.look, form: line.keys.form, get topL(): number { return topOf(line); } }));
 
 /**
  * The highest drawn top of a big body, in L above the item's place (the ground point its keys hang on): the same
@@ -188,7 +210,7 @@ export function bigTopL(look: string, form: string, size?: number): number | und
   if (!line || waits(look, form)) return undefined;
   const radius = line.radiusL();
   const scale = size !== undefined && size > 0 && radius > 0 ? size / radius : 1;
-  return partTopL(line.part) * scale;
+  return topOf(line) * scale;
 }
 
 /** Name the big bodies' painters in the register. Answers how many lines were named. */
@@ -201,6 +223,9 @@ export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART, GIAN
 export { ogreBody, OGRE_PART } from './ogre';
 export { captainBody, CAPTAIN_PART } from './captain';
 export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
+export { quarrelmasterBody, QUARRELMASTER_PART } from './quarrelmaster';
+export { layeredPainter, layeredPoseAt, layeredTopL, aimOf, aimMarginRad, bowAt, mouthOf, shoulderOf, layersOf } from './layered';
+export type { LayeredBody, LayeredPart, Layers, Laid, BowLay, BowLayer } from './layered';
 export { namedEliteBody } from './named';
 export type { CardPrefix } from './named';
 export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_JACKAL_PART, GIANT_STALKER_PART } from './flanker';

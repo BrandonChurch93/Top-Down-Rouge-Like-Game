@@ -26,6 +26,8 @@ facing, y down) and radians (0 toward his facing, above 0 down the screen):
                  of the key's paint), MEASURED here on the cut keys
   level, down    each layer's painted aim and its mouth from the shoulder as painted (the middle bolt's tip)
   handOver, ease, rest, kick, dip, tip   the picks of layers.json, in radians
+  reachL         how far the weapon ever reaches from the shoulder: the farthest painted pixel of any of its pictures
+                 from its anchor, and the dark edge outside it (the body's one top stands on it, whatever the aim)
   crankTurn      the frames of one turn of the crank, in order
 """
 import json, math, os
@@ -120,6 +122,19 @@ def main():
         m = (tip - p) / px_l
         return {'paintedRad': round(math.atan2(along[1], along[0]), 5), 'mouthL': [round(float(m[0]), 4), round(float(m[1]), 4)]}
 
+    # how far the weapon reaches from its anchor, whatever its angle: the farthest painted pixel of each of its
+    # pictures, and past it the dark edge derive.py lays outside the paint (the plan's width, soft over a pixel)
+    lines = json.load(open(os.path.join(ROOT, 'src/world/bodies/plan-lines.json')))['values']
+    outside = (lines['edge_dark_L']['value'] - lines['edge_dark_inside_L']['value']) * px_l
+    far = 0.0
+    for f in frames:
+        if 'anchor' not in f or f['name'].startswith('edge-'):
+            continue
+        ys, xs = np.nonzero(np.array(Image.open(os.path.join(HERE, f['file'])).convert('RGBA'))[..., 3])
+        ax, ay = f['anchor']
+        far = max(far, float(np.sqrt(np.maximum(np.abs(xs - ax), np.abs(xs + 1 - ax)) ** 2 + np.maximum(np.abs(ys - ay), np.abs(ys + 1 - ay)) ** 2).max()))
+    reach = math.ceil(far + outside + 2) / px_l
+
     aims, rad = LSPEC['aims'], math.radians
     row = {
         'pivotL': [round(float(v), 4) for v in (np.array(pivot, float) - foot) / px_l],
@@ -129,6 +144,7 @@ def main():
         'restRad': round(rad(aims['restLowDeg']), 5), 'kickRad': round(rad(aims['kickDeg']), 5),
         'dipRad': round(rad(aims['dipDeg']), 5), 'tipRad': round(rad(aims['tipDeg']), 5),
         'crankTurn': [f'bow-{k}' for k in LAYERS['crank']['turn']],
+        'reachL': round(reach, 4),
     }
     out = os.path.join(ROOT, OUT)
     kept = json.load(open(out)) if os.path.exists(out) else {'note': 'MADE BY assets-src/<part>/make-part.py of each body painted in layers, from its layers.json and layers/index.json. Never edit by hand.', 'parts': {}}
