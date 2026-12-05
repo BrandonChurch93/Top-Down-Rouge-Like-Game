@@ -354,7 +354,8 @@ def main():
         if 'thirty-seventh sheet' in old: os.remove(os.path.join(p35.OUT, old))
     # The upright phone's panels are large: its drop stands on a page of its own (a page stays under 3 MB).
     wide, phone = blocks('wide'), blocks('phoneUpright')
-    pages = [('wide', wide), ('phoneUpright', phone[:1]), ('phoneUpright', phone[1:])]
+    # The legend is long: the wide window's drop stands with it, the rest on a page of its own.
+    pages = [('wide', wide[:1]), ('wide', wide[1:]), ('phoneUpright', phone[:1]), ('phoneUpright', phone[1:])]
     for i, (win, blks) in enumerate(pages):
         title = f"Dusk Knight - Working - The Gargoyle's Block Drop laid by the game, the block falling, three faults as built, main c2535c66 with the scene's T49 - thirty-seventh sheet, page {i + 1} of {len(pages)}"
         p35.page(title, under, legend if i == 0 else short(f"{WINDOWS[win]}."), blks, title, numbers)
