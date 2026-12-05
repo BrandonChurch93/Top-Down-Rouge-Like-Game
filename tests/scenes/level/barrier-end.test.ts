@@ -88,11 +88,13 @@ describe('a raised solid that is gone (the Gargoyle\'s fallen block\'s end)', ()
     expect(a).toMatchObject({ look: BARRIER, x: x + R * 4, y, size: R, x2: 0, y2: 0, brokenAt: at, t: 0, state: BARRIER_END.shattered });
     const b = itemOf(model, state, long.id)!;
     expect(b).toMatchObject({ look: BARRIER, x: x - R * 4, y: y - R, size: R / 2, x2: R * 2, y2: R, brokenAt: at, t: 0, state: BARRIER_END.shattered });
-    // Flat on the floor: before every mark, every body and the knight.
+    // The round one flat on the floor: before every mark, every body and the knight. (The row sinks among the
+    // bodies where it stood, for its own ticks: shattered-row.test.ts.)
     const list = copy(model.list(state, 0));
     const first = list.findIndex((it) => it.kind === 'hazard' || it.kind === 'warning' || it.kind === 'enemy' || it.kind === 'rider');
     expect(first).toBeGreaterThan(0);
-    for (const gone of [round, long]) expect(list.findIndex((it) => it.kind === 'solid' && it.id === gone.id)).toBeLessThan(first);
+    expect(list.findIndex((it) => it.kind === 'solid' && it.id === round.id)).toBeLessThan(first);
+    expect(list.findIndex((it) => it.kind === 'solid' && it.id === long.id)).toBeGreaterThan(first);
     // Between two ticks the share runs on; half the show in, half is spent.
     expect(itemOf(model, state, round.id, 0.5)!.t).toBeCloseTo(0.5 / BARRIER_GONE_TICKS, 12);
     const half = Math.floor(BARRIER_GONE_TICKS / 2);

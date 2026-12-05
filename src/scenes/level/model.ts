@@ -19,7 +19,7 @@ import type { DeadBody } from './bodies';
 import { BodyMoments, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { figureTopOver, topOver, turnedBoxOf } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
-import { BARRIER_GONE_TICKS, GoneBarriers, passesRider } from './gone-barriers';
+import { BARRIER_SINK_TICKS, GoneBarriers, goneTicks, passesRider, sinks } from './gone-barriers';
 import { ShotFlights } from './shot-flights';
 import { GateLeavers } from './gate-leaving';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
@@ -360,6 +360,8 @@ export class SceneModel {
   private chargeBlock = { born: -1, tick: -1, slot: 0, form: '' };
   /** The words of the mount's mutation in the knight's item (mount-look.ts; kit/REQUESTS.md R120). */
   private readonly mountLook = new MountLook();
+  /** The moment of the picture being listed, in ticks of the rules and the share between two (list). */
+  private listNow = 0;
   /** The breath's items of the picture being listed (kinds.ts, BREATH_FROM_THE_MUZZLE): each takes the muzzle's point once the knight's item stands. */
   private readonly breaths: DrawItem[] = [];
   /** The hazards seen live: one that turns live is new to it. */
@@ -1549,6 +1551,15 @@ export class SceneModel {
     // lay the rise and sink the row over its last 9 ticks while it still blocks"): `until` the rules' own
     // (Barrier.until), `since` the tick the scene saw it come (gone-barriers.ts, raisedAt: a PICK).
     if (so.class === BARRIER) {
+      // A row that sinks after an early end (list; gone-barriers.ts, sinks): the tick it went, the word of
+      // how and the share of the sinking that is spent, and none of a standing one's ticks.
+      const gone = this.goneBarriers.goneOf(so.id);
+      if (gone !== undefined && gone.solid === so) {
+        it.brokenAt = gone.at;
+        it.state = gone.state;
+        it.t = clamp01((this.listNow - gone.at) / BARRIER_SINK_TICKS);
+        return it;
+      }
       it.since = this.goneBarriers.raisedAt(so.id);
       it.until = (so as Barrier).until;
       // A block of the Skylord: the first tick a lane ended at it (skylord-blocks.ts; the floors' ask).
@@ -1727,6 +1738,7 @@ export class SceneModel {
     this.out.length = 0;
     this.fightNow = state.boss;
     this.breaths.length = 0;
+    this.listNow = now + a;
 
     const rider = state.rider;
     const rx = lerp(rider.prev.x, rider.pos.x, a);
@@ -1865,6 +1877,18 @@ export class SceneModel {
         if (seen(sh.x, sh.y, half + sh.r)) this.stand(b);
       }
     }
+    // A ROW THAT WAS ENDED BEFORE ITS TIME sinks where it stood (the lead's ruling of Dec 5, 2026, 9:29 AM MT,
+    // (4); gone-barriers.ts, sinks; src/world/floors/raised.ts: "the SINKING ... after an early end, from the
+    // tick it went (the scene's kept item, `brokenAt`, `state` shattered)"): clumps that sink are upright
+    // things, so its kept item stands among the bodies by its ground anchor as it did while it blocked, for
+    // the ticks of the sinking, for a painter alone (the stand-in has no end of a barrier). It gives way to
+    // nothing: the rules hold it no more and decideGives walks it not. No foot is kept for it.
+    // PICK (the ruling names the sinking and not the place in the order): where it stood. To undo: `sinks`
+    // gives false, and it lies flat with the others below.
+    for (const b of this.goneBarriers.gone) {
+      if (!sinks(b) || now + a >= b.at + BARRIER_SINK_TICKS || !seen(b.x, b.y, Math.hypot(b.hx, b.hy) + b.r)) continue;
+      if (lookFor('solid', BARRIER, '')) this.stand(b.solid);
+    }
 
     // The raised solids that are gone (gone-barriers.ts; the floors' painter's ask of Dec 5, 2026, 5:00 AM
     // MT): each where it stood, as a solid of the look `barrier` with the tick it went (`brokenAt`), the
@@ -1875,14 +1899,14 @@ export class SceneModel {
     // where a cleared solid lies, under every mark and every body, and not among the bodies by an anchor.
     // To undo: stand it (this.stand) in place of the item.
     for (const b of this.goneBarriers.gone) {
-      if (now + a >= b.at + BARRIER_GONE_TICKS || !seen(b.x, b.y, Math.hypot(b.hx, b.hy) + b.r)) continue;
+      if (sinks(b) || now + a >= b.at + goneTicks(b) || !seen(b.x, b.y, Math.hypot(b.hx, b.hy) + b.r)) continue;
       if (!lookFor('solid', BARRIER, '')) continue;
       const it = this.item('solid', b.id, b.x, b.y, b.r);
       it.look = BARRIER;
       it.x2 = b.hx;
       it.y2 = b.hy;
       it.brokenAt = b.at;
-      it.t = clamp01((now + a - b.at) / BARRIER_GONE_TICKS);
+      it.t = clamp01((now + a - b.at) / goneTicks(b));
       it.state = b.state;
       // A block of the Skylord: the bag's own word of its end stands over the scene's reading of the two
       // ticks, and the first tick a lane ended at it is carried on (skylord-blocks.ts).

@@ -23,6 +23,16 @@ import { CLEARED_SHOW_TICKS } from './standin-style';
  */
 export const BARRIER_GONE_TICKS = CLEARED_SHOW_TICKS;
 
+/**
+ * How long a ROW that was ended before its time is listed sinking, in ticks of the rules (the lead's ruling
+ * of Dec 5, 2026, 9:29 AM MT, (4); the floors' painter sinks the clumps "after an early end, from the tick
+ * it went", src/world/floors/raised.ts).
+ * PICK, A STAND-IN UNTIL THE FLOORS' OWN WORD IS ON MAIN (`PIKE_SINK_TICKS` of src/world/floors/index.ts,
+ * agent/world-floors; main 1fe21cdc holds it not): the show of a barrier that is gone. The painter lays
+ * nothing past its own sinking, so a longer listing shows nothing more. To undo: the floors' word here.
+ */
+export const BARRIER_SINK_TICKS: number = BARRIER_GONE_TICKS;
+
 /** How a barrier went (DrawItem.state on its last listing). */
 export const BARRIER_END = { shattered: 'shattered', spent: 'spent' } as const;
 export type BarrierEnd = (typeof BARRIER_END)[keyof typeof BARRIER_END];
@@ -39,6 +49,22 @@ export interface GoneBarrier {
   hx: number;
   hy: number;
   state: BarrierEnd;
+  /**
+   * The barrier as a solid of the field, as it last stood: what the scene stands among the bodies for a row
+   * that sinks (model.ts, list). Its `until` is the tick it went: it blocks nothing and stands in no list
+   * of the rules.
+   */
+  solid: Barrier;
+}
+
+/** True for a barrier that is gone and sinks where it stood: a row (a spine) that was ended before its time. */
+export function sinks(b: GoneBarrier): boolean {
+  return b.state === BARRIER_END.shattered && (b.hx !== 0 || b.hy !== 0);
+}
+
+/** The ticks a barrier that is gone stays listed from the tick it went. */
+export function goneTicks(b: GoneBarrier): number {
+  return sinks(b) ? BARRIER_SINK_TICKS : BARRIER_GONE_TICKS;
 }
 
 /** The knight's passing of a barrier: his place at the last tick he passed it, and the first tick he passed it no longer. */
@@ -49,7 +75,7 @@ export function passesRider(b: Barrier): boolean {
   return b.passing !== undefined && b.passing.includes(RIDER_PASSING);
 }
 
-interface Stood { id: number; x: number; y: number; r: number; hx: number; hy: number; until: number }
+interface Stood { id: number; x: number; y: number; r: number; hx: number; hy: number; until: number; owner: Barrier['owner'] }
 
 /**
  * The scene's memory of the raised solids: who stood at the tick before, who went and is still listed.
@@ -96,6 +122,12 @@ export class GoneBarriers {
     return this.raised.get(id);
   }
 
+  /** The barrier `id` where it is gone and still listed (the oldest of that id; an id is a run's own). */
+  goneOf(id: number): GoneBarrier | undefined {
+    for (const b of this.gone) if (b.id === id) return b;
+    return undefined;
+  }
+
   reset(): void {
     this.raised.clear();
     this.passed.clear();
@@ -110,13 +142,16 @@ export class GoneBarriers {
     const barriers: readonly Barrier[] | undefined = state.field.barriers;
     // The ones whose time is spent leave the list.
     let kept = 0;
-    for (const b of this.gone) if (now - b.at < BARRIER_GONE_TICKS && now >= b.at) this.gone[kept++] = b;
+    for (const b of this.gone) if (now - b.at < goneTicks(b) && now >= b.at) this.gone[kept++] = b;
     this.gone.length = kept;
     if (this.stoodAt === now - 1) {
       for (const [id, was] of this.stood) {
         let stands = false;
         if (barriers !== undefined) for (const b of barriers) if (b.id === id) { stands = true; break; }
-        if (!stands) this.gone.push({ id, at: now, x: was.x, y: was.y, r: was.r, hx: was.hx, hy: was.hy, state: now >= was.until ? BARRIER_END.spent : BARRIER_END.shattered });
+        if (stands) continue;
+        const long = was.hx !== 0 || was.hy !== 0;
+        const solid: Barrier = { id, class: 'barrier', shape: long ? { kind: 'capsule', x: was.x, y: was.y, hx: was.hx, hy: was.hy, r: was.r } : { kind: 'circle', x: was.x, y: was.y, r: was.r }, until: now, owner: was.owner };
+        this.gone.push({ id, at: now, x: was.x, y: was.y, r: was.r, hx: was.hx, hy: was.hy, state: now >= was.until ? BARRIER_END.spent : BARRIER_END.shattered, solid });
       }
     }
     // The ones that came in this tick: not held at the tick before, which the scene saw. One that stands keeps its tick.
@@ -152,7 +187,7 @@ export class GoneBarriers {
       for (const b of barriers) {
         const sh = b.shape;
         const capsule = sh.kind === 'capsule';
-        this.stood.set(b.id, { id: b.id, x: sh.x, y: sh.y, r: sh.r, hx: capsule ? sh.hx : 0, hy: capsule ? sh.hy : 0, until: b.until });
+        this.stood.set(b.id, { id: b.id, x: sh.x, y: sh.y, r: sh.r, hx: capsule ? sh.hx : 0, hy: capsule ? sh.hy : 0, until: b.until, owner: b.owner });
       }
     }
     this.stoodAt = now;
