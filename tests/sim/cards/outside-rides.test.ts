@@ -20,6 +20,9 @@ const ROOT = join(import.meta.dirname, '..', '..', '..');
 const CODE = /\.(?:ts|tsx|mts|mjs|cjs|js|html)$/;
 const SKIP = new Set(['node_modules', '.git']);
 const ORDER: readonly Sets[] = ['start', 'bare', 'fights', 'wave', 'boss', 'health', 'place'];
+/** Where the list is, and whose: a red line of the walk says it, since the owner who meets it does not know this folder. */
+const LIST = 'tests/sim/cards/outside-rides.list.ts';
+const LIST_OWNER = 'the list is SIGNS A\'s (cards_chests_builder): mail it the row, or the line to change';
 
 /** Every file of code under a folder, as paths from the root. */
 function filesUnder(rel: string): string[] {
@@ -149,11 +152,11 @@ describe('the walk against the one list', () => {
   });
   it('a file of the walk that makes a sim outside the players\' way, or sets a state by hand, is listed: a new one is red until it is', () => {
     const listed = new Set(ROWS.map((row) => row.file));
-    expect(outside.filter((f) => !listed.has(f.file)).map((f) => `${f.file}: ${f.sets.join(', ')}`)).toEqual([]);
+    expect(outside.filter((f) => !listed.has(f.file)).map((f) => `${f.file}: ${f.sets.join(', ')}: a ride outside the players' way with no row in ${LIST}; add its row there, with its owner and its reason (${LIST_OWNER})`)).toEqual([]);
   });
   it('a row is taken out when its file does so no more: no row of a file the walk finds nothing in', () => {
     const found = new Set(outside.map((f) => f.file));
-    expect(ROWS.filter((row) => !found.has(row.file)).map((row) => row.file)).toEqual([]);
+    expect(ROWS.filter((row) => !found.has(row.file)).map((row) => `${row.file}: it rides the players' way now, or is gone, and still has a row in ${LIST}; take its row out there (${LIST_OWNER})`)).toEqual([]);
   });
   const rows: readonly Row[] = [...ROWS, ...BEDS];
   it('the list holds rows of the walk and the beds of the ruling', () => {
@@ -161,8 +164,8 @@ describe('the walk against the one list', () => {
     expect(BEDS.length).toBeGreaterThan(0);
   });
   it.each(rows.map((row) => [row.file, row] as const))('%s is there, does what its row says, and has its owner and its reason', (file, row) => {
-    expect(existsSync(join(ROOT, file))).toBe(true);
-    expect(seen(readText(file))).toEqual(row.sets);
+    expect(existsSync(join(ROOT, file)), `${file} is gone and still has a row in ${LIST}; take its row out there (${LIST_OWNER})`).toBe(true);
+    expect(seen(readText(file)), `${file}: what it sets by hand is no longer what its row in ${LIST} says; change the row's \`sets\` there to what is received (${LIST_OWNER})`).toEqual(row.sets);
     expect(row.sets.length).toBeGreaterThan(0);
     expect(row.owner.trim()).not.toBe('');
     expect(row.reason.trim()).not.toBe('');
