@@ -2,9 +2,9 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
-## Dec 5, 2026, 1:41 PM MT: the six more draw calls of T48 named: the two bars of the HUD, three each
+## Dec 5, 2026, 1:39 PM MT: the six more draw calls of T48 named: the two bars of the HUD, three each
 
-A probe of mine (not committed), MEASURED once, alone 1:34 to 1:40 PM: the draw-cost check's own hundred
+A probe of mine (not committed), MEASURED once, alone 1:34 to 1:38 PM: the draw-cost check's own hundred
 (the iPad's window, judged/la1-1-none-seed-20261202-ipad.json, steps 30,898 to 30,997, drawn as the check
 draws them) on the build of main c2535c66 and on a build of T47's main 1fe21cdc made for it (in my clone, the
 tree swapped and swapped back, the build deleted after). Every drawElements logged with its index count, its
