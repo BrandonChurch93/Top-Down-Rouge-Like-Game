@@ -5,6 +5,9 @@
 //   --ride <file>       this stored ride, not the densest
 //   --any-window        the densest of all the stored rides, whatever window it was recorded in
 //   --gpu               draw on the graphics card, not in software
+//   --slow <rate>       the page's processor slowed that many times (the browser's own CPU throttle) for the
+//                       pictures that warm the page and the hundred; the ride is taken to them at the
+//                       machine's own pace. No rule judges a slowed measure, and it is in no list.
 //
 // kit/addenda/028-the-largest-side-of-a-shipped-picture.md, rule 4: "The cost of the drawing is measured before
 // the packs ride: the draw calls a frame and the frame's time at the 95th of 100 on the iPad's window in the
@@ -28,23 +31,34 @@
 // shared, and one run's time is one reading); the densest by the bodies of the rules' state, as the views'
 // tool counts the fullest field. To undo: --runs 1; the page's own loop needs a picture clock (tools/rates.mjs).
 //
-// The exit code is 0 when today's cost was measured and, with --beside, nothing is worse by more than a
-// tenth; 1 else. The record: out/work/draw-cost/draw-cost.json.
-import { existsSync } from 'node:fs';
+// THE STEP AND THE BODY (the lead's orders of Dec 5, 2026, 8:13 AM and 8:40 AM MT; tests/doorways/draw-cost.mjs,
+// `stepsOf`, `byTheBody`, `meanOf`, `slowRate`): beside the rule's figure each side says the frame's time BY
+// THE BODY and the mean of its runs' 95ths, so that a fuller field and a dearer body are told apart, and the
+// STEP of the rules of all its pictures against the time a step has at play (a second over the steps of a
+// second, read by name from the data as the played check reads them): the mean, the median, the 95th, the
+// worst and how many go over. With --slow the page's processor is slowed for the pictures alone: what a
+// weaker machine pays for the step. The drawing is the card's and is slowed only in what the page's own
+// script does of it. STATED, not judged: no line of the plan names a time for the step alone.
+//
+// The exit code is 0 when today's cost was measured and, with --beside on a page not slowed, nothing is worse
+// by more than a tenth; 1 else. The record: out/work/draw-cost/draw-cost.json (slowed: draw-cost-slow-<rate>.json).
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ensureBuilt, launch, record, serveDist } from '../../tools/browser.mjs';
-import { args, at, mt, writeJson } from '../../tools/lib.mjs';
+import { args, at, config, mt, writeJson } from '../../tools/lib.mjs';
 import { windowsAsked } from '../../tools/lib/game-page.mjs';
 import { committedReplays, isRefusal, openRules, readReplay } from '../../tools/lib/replay-run.mjs';
 import { replayFitsWindow } from '../../tools/lib/views-read.mjs';
 import { SEAM } from '../../tools/playproof.mjs';
 import { headlessHashes } from '../../tools/views.mjs';
-import { COUNT_SCRIPT, RULE, costOf, fullest, hundredFrom, middle, ridePictures, worse } from './draw-cost.mjs';
+import { COUNT_SCRIPT, PLAIN, RULE, SLOW_CALL, byTheBody, costOf, fullest, hundredFrom, meanOf, middle, ridePictures, slowRate, startOf, stepsOf, worse } from './draw-cost.mjs';
 
 /** The pictures drawn before the hundred, not read: the check's own patience (the programs made, the sheets laid on the card). */
 const WARM = 20;
 const RUNS = 3;
-const OUT = 'out/work/draw-cost/draw-cost.json';
+// The steps of a second, by name (the setting the showcase's own file names, as the played check reads it).
+const STEP_SETTING = config().simulation?.simStepSetting ?? 'sim_step_hz';
+const STEPS = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8'))[STEP_SETTING].value;
 const say = (line) => console.log(`draw-cost: ${line}`);
 const f2 = (n) => n.toFixed(2);
 
@@ -64,7 +78,7 @@ function fullestStep(rules, replay) {
 }
 
 /** One ride of the hundred on a page of its own. */
-async function rideOnce(browser, baseUrl, window, replay, first) {
+async function rideOnce(browser, baseUrl, window, replay, first, slow) {
   const context = await browser.newContext({ viewport: { width: window.width, height: window.height }, deviceScaleFactor: 1, hasTouch: window.touch === true, colorScheme: 'dark', reducedMotion: 'no-preference' });
   const outside = [];
   await context.route('**/*', (route) => {
@@ -81,7 +95,16 @@ async function rideOnce(browser, baseUrl, window, replay, first) {
     await page.goto(`${baseUrl}${SEAM.url(window.name)}`, { waitUntil: 'load' });
     await page.evaluate(() => window.showcase.ready);
     await page.evaluate((file) => window.showcase.loadReplay(file), replay);
-    const read = await page.evaluate(ridePictures, { first, count: RULE.hundred, warm: WARM });
+    let read;
+    if (slow === PLAIN) read = await page.evaluate(ridePictures, { first, count: RULE.hundred, warm: WARM });
+    else {
+      // The slowed measure: the ride is taken to the pictures at the machine's own pace, and the page's
+      // processor is slowed for the pictures that warm the page and the hundred alone.
+      await page.evaluate((to) => window.showcase.toTick(to), startOf(first, WARM));
+      const protocol = await context.newCDPSession(page);
+      await protocol.send(SLOW_CALL, { rate: slow });
+      try { read = await page.evaluate(ridePictures, { first, count: RULE.hundred, warm: WARM, seek: false }); } finally { await protocol.send(SLOW_CALL, { rate: PLAIN }); }
+    }
     const end = await page.evaluate(() => {
       const now = window.showcase.run();
       const layout = window.showcase.layout();
@@ -100,6 +123,8 @@ const runs = a.runs === undefined ? RUNS : Number(a.runs);
 if (!Number.isInteger(runs) || runs < 1) throw new Error('--runs is a whole number of 1 or more.');
 const [window] = windowsAsked([typeof a.window === 'string' ? a.window : RULE.window]);
 const besideDir = typeof a.beside === 'string' ? resolve(a.beside) : null;
+const slow = slowRate(a.slow);
+const OUT = slow === PLAIN ? 'out/work/draw-cost/draw-cost.json' : `out/work/draw-cost/draw-cost-slow-${slow}.json`;
 if (besideDir !== null && !existsSync(resolve(besideDir, 'index.html'))) throw new Error(`${a.beside} holds no index.html: it is no built site.`);
 
 const started = mt();
@@ -136,11 +161,12 @@ try {
   const other = besideDir === null ? null : await serveDist(besideDir);
   const launched = await launch({ gpu: Boolean(a.gpu) });
   say(`browser ${launched.version}, drawn in ${launched.drawing}`);
+  if (slow !== PLAIN) say(`NOTE  the page's processor is slowed ${slow} times (${SLOW_CALL}) for the ${WARM} pictures that warm the page and the ${RULE.hundred}; the ride is taken to them at the machine's own pace; no rule judges a slowed measure`);
   const sides = [{ name: 'today', dir: 'dist', url: site.url, runs: [] }, ...(other ? [{ name: 'beside', dir: a.beside, url: other.url, runs: [] }] : [])];
   try {
     for (let r = 1; r <= runs; r++) {
       for (const side of sides) {
-        const read = await rideOnce(launched.browser, side.url, window, chosen.replay, first);
+        const read = await rideOnce(launched.browser, side.url, window, chosen.replay, first, slow);
         const where = `${side.name} (${side.dir}), run ${r}`;
         if (read.fault || read.pictures.length !== RULE.hundred) { fails.push(`${where}: ${read.fault ?? `${read.pictures.length} pictures were read, not ${RULE.hundred}`}${read.faults.length ? ` (${read.faults.join('; ')})` : ''}`); continue; }
         if (read.outside.length) fails.push(`${where}: the page asked ${read.outside.length} addresses outside this machine`);
@@ -167,18 +193,28 @@ try {
     const p95s = side.runs.map((r) => r.cost.frameMs.p95);
     rows[side.name] = { dir: side.dir, calls: middle(means), callsSame: means.every((m) => m === means[0]), callsOfRuns: means, frameMs: middle(p95s), frameMsOfRuns: p95s, drawMsOfRuns: side.runs.map((r) => r.cost.drawMs.p95), byName: side.runs[0].byName };
     say(`${side.name} (${side.dir}): the draw calls a frame ${f2(rows[side.name].calls)} (${rows[side.name].callsSame ? `the same in each of ${means.length} runs` : `the runs: ${means.map(f2).join(', ')}`}; by name over the ${RULE.hundred}: ${Object.entries(side.runs[0].byName).map(([n, c]) => `${n} ${c}`).join(', ')}); the frame's time at the 95th of ${RULE.hundred}: ${f2(rows[side.name].frameMs)} ms, the middle of ${p95s.map(f2).join(', ')}`);
+    // The frame by the body, the mean of the measures, and the step against the time a step has at play.
+    const mid = side.runs.find((r) => r.cost.frameMs.p95 === rows[side.name].frameMs) ?? side.runs[0];
+    const bodies = { least: Math.min(...side.runs.map((r) => r.cost.bodies.least)), most: Math.max(...side.runs.map((r) => r.cost.bodies.most)) };
+    const step = stepsOf(side.runs.map((r) => r.pictures), STEPS);
+    Object.assign(rows[side.name], { frameMsMean: meanOf(p95s), bodies, frameMsByBody: byTheBody(rows[side.name].frameMs, mid.cost.bodies), frameMsMeanByBody: byTheBody(meanOf(p95s), bodies), step });
+    say(`${side.name}: by the body ${f2(rows[side.name].frameMsByBody)} ms (the frame's time over the middle of the ${mid.cost.bodies.least} to ${mid.cost.bodies.most} bodies of that run); the mean of the ${p95s.length} measures ${f2(rows[side.name].frameMsMean)} ms, by the body ${f2(rows[side.name].frameMsMeanByBody)} ms (${bodies.least} to ${bodies.most} bodies)`);
+    say(`${side.name}: the step of the rules${slow === PLAIN ? '' : `, the page slowed ${slow} times`}, against the ${f2(step.budgetMs)} ms a step has at play (${STEP_SETTING}): mean ${f2(step.meanMs)} ms (the runs: ${step.meanMsOfRuns.map(f2).join(', ')}), median ${f2(step.medianMs)}, the 95th ${f2(step.p95Ms)}, the worst ${f2(step.worstMs)}; ${step.over} of ${step.steps} steps go over (the runs: ${step.overOfRuns.join(', ')})`);
   }
   let judged = null;
   if (rows.today && rows.beside) {
     judged = worse(rows.today, rows.beside);
     const share = (k) => `${(((rows.beside[k] - rows.today[k]) / rows.today[k]) * RULE.hundred).toFixed(1)} in a hundred`;
     say(`beside today's: the draw calls a frame ${share('calls')} more, the frame's time at the 95th ${share('frameMs')} more (less than nothing is fewer, or faster)`);
-    for (const fault of judged) fails.push(fault);
+    say(`beside today's: by the body ${share('frameMsByBody')} more, the mean of the measures ${share('frameMsMean')} more, by the body ${share('frameMsMeanByBody')} more; the step's mean ${(((rows.beside.step.meanMs - rows.today.step.meanMs) / rows.today.step.meanMs) * RULE.hundred).toFixed(1)} in a hundred more, over the step's time ${rows.beside.step.over} against ${rows.today.step.over} of ${rows.today.step.steps} (STATED: no rule judges these)`);
+    // A slowed measure is judged by no rule (the lead's order of Dec 5, 2026, 8:40 AM MT: "no gate").
+    if (slow === PLAIN) for (const fault of judged) fails.push(fault);
+    else for (const fault of judged) say(`NOTE  slowed ${slow} times, and so no fault: ${fault}`);
   } else if (besideDir === null) {
     say('NOTE  no second site was named (--beside): today\'s cost is measured, and nothing is judged beside it');
   }
   writeJson(OUT, record({
-    made: mt(), started, rule: RULE, window, warm: WARM, runs,
+    made: mt(), started, rule: RULE, window, warm: WARM, runs, slow, stepSetting: STEP_SETTING, stepsOfASecond: STEPS,
     browser: launched.version, drawing: launched.drawing,
     rides: played.map(({ path, bodies, step, steps, own }) => ({ path, bodies, step, steps, own })),
     ride: { path: chosen.path, bodies: chosen.bodies, step: chosen.step, steps: chosen.steps, ownWindow, firstStep: first, lastStep: first + RULE.hundred - 1 },
@@ -189,5 +225,5 @@ try {
   await rules.close();
 }
 for (const fail of fails) say(`FAIL  ${fail}`);
-say(`${fails.length ? 'FAIL' : 'PASS'}  ${fails.length ? `${fails.length} faults` : `the cost of the drawing is measured${besideDir === null ? '' : ' and nothing is worse by more than a tenth'}`}; record: ${OUT}`);
+say(`${fails.length ? 'FAIL' : 'PASS'}  ${fails.length ? `${fails.length} faults` : `the cost of the drawing is measured${besideDir === null ? '' : slow === PLAIN ? ' and nothing is worse by more than a tenth' : `, slowed ${slow} times, and judged by no rule`}`}; record: ${OUT}`);
 process.exit(fails.length ? 1 : 0);

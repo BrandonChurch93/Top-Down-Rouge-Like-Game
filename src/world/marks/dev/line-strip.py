@@ -14,6 +14,11 @@ the pale line cut by its maker's box (`--rim pale`), the line whole (`--rim pale
 maker's box shown in the page's green (`--rim-show box`) and the picture bare of the maker (`--rim-show
 bare`). The line here is the game's own painter (paint.ts, an item with `line`), laid by the dev page's
 stand-in (dev/rim-over.ts): the scene lists no second item yet (R123).
+WITH --game, once the scene lists the second item (R123): the line is in the picture as built, laid by the
+game and cut by the view's own box, and the five are the picture with no line (`--line off`), the picture as
+built (`--painted`), the line whole (`--line whole`), the box as the view says it (`--line box`) and the
+picture bare of the maker and of the line (`--line bare`), by dev/line-game.ts. All is read as before, each
+still held against the picture with no line.
 
 WHAT IS READ FROM THE DRAWN PICTURES, never from the state: the box (the pixels the still of the box differs
 in from the picture as built), the line (the pixels the still of the line differs in from the picture as
@@ -50,6 +55,11 @@ sheet = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sheet)
 
 WHO = "line strip"
+# The five stills of a step by the end of their names: the picture with no line, the line cut, the line whole,
+# the maker's box, the picture bare of the maker. PAGE: the line laid by the page's stand-in. GAME (--game):
+# the line listed by the scene, shown the page's way (dev/line-game.ts).
+PAGE = ("-painted", "-rim-pale", "-rim-pale-nomaker", "-rim-pale-box", "-rim-pale-bare")
+GAME = ("-line-off", "-painted", "-line-whole", "-line-box", "-line-bare")
 # Beside the box: this many px about it, each way.
 BESIDE = 14
 # The box shown close: each pixel this many across.
@@ -119,6 +129,7 @@ def main(argv):
     arg = sheet.arg
     directory, window, out, what = arg("--dir", argv), arg("--window", argv), arg("--out", argv), arg("--what", argv)
     first, last = int(arg("--from", argv)), int(arg("--to", argv))
+    game = "--game" in argv
     steps = list(range(first, last + 1))
     cover = json.load(open(arg("--cover", argv)))["rides"][0]
     if cover["window"] != window:
@@ -137,7 +148,7 @@ def main(argv):
             fault(f"step {s}: {len(makers[s])} marks with a maker are judged on it: one is asked")
         key, row = makers[s][0]
         stem = os.path.join(directory, f"marks-s{s}-{window}")
-        built, cure, whole, boxed, bare = (sheet.load(f"{stem}{v}.png") for v in ("-painted", "-rim-pale", "-rim-pale-nomaker", "-rim-pale-box", "-rim-pale-bare"))
+        built, cure, whole, boxed, bare = (sheet.load(f"{stem}{v}.png") for v in (GAME if game else PAGE))
         box = box_of(sheet.changed(built, boxed), f"step {s}")
         line, full = sheet.changed(built, cure), sheet.changed(built, whole)
         if not full.any():
@@ -235,7 +246,7 @@ def main(argv):
 
     print(f"{WHO}: the cut at 100 percent {top[0].shape[1]} x {top[0].shape[0]} px, the box's lesser corner at ({left}, {up}) of it on every tick; the box close {bw} x {bh} px at {CLOSE_BIG * 100} percent")
     sheet.lay_sheet([padded(top), padded(under)], out, [f"step {t['step']} (tick {t['tick']})" for t in ticks],
-                    [f"the {what}: the pale line cut by its maker's box, at 100 percent, the cut following the box (the dev page's stand-in lays the game's own painter)",
+                    [f"the {what}: the pale line cut by its maker's box, at 100 percent, the cut following the box ({'the game lays it: the scene lists the second item' if game else 'the dev page' + chr(39) + 's stand-in lays the game' + chr(39) + 's own painter'})",
                      f"the maker's box and {BESIDE} px about it, at {CLOSE_BIG * 100} percent"])
 
 

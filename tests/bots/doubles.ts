@@ -64,9 +64,13 @@ export class DoubleSim {
       const input = { ...body, tick: state.run.gateTick } as InputEvent;
       this.inputs.push(input);
       if (input.type === 'steer') state.rider.steer = { x: input.x, y: input.y };
+      // Pause as the loop holds it (src/sim/loop/sim.ts, the inputs `pause` and `resume`): no world tick under it.
+      if (input.type === 'pause' && state.run.pause === null) state.run.pause = { stage: 'menu' };
+      if (input.type === 'resume' && state.run.pause !== null) state.run.pause = null;
     }
     this.steps++;
     state.run.gateTick++;
+    if (state.run.pause !== null) return { worldTick: false, events };
     script.each?.(state, (e) => events.push(e));
     state.clock.tick++;
     state.clock.wave++;

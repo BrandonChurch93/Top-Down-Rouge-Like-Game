@@ -15,7 +15,7 @@ import type { PennantFacts } from '../../../src/world/effects/status';
 type Part = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number };
 
 /** Numbers of the test's own, in L and ticks: none of the game (the painter takes what it is handed). */
-const FACTS: PennantFacts = { iconL: 0.5, iconMinPt: 10, beatTicks: 30, waveRadiusL: 1, untargetableShare: 0.4, pulseTicks: 12 };
+const FACTS: PennantFacts = { iconL: 0.5, iconMinPt: 10, beatTicks: 30, waveRadiusL: 1, untargetableShare: 0.4, bigRadiusL: 0, pulseTicks: 12 };
 const R = 0.4;
 const AT = { x: 3, y: -2 };
 const UNTARGETABLE = 8;
@@ -40,11 +40,11 @@ const cloths = (parts: Part[]): Part[] => parts.filter((p) => p.shape === 'tri')
 const motes = (parts: Part[]): Part[] => parts.filter((p) => p.shape === 'diamond');
 
 describe('the pennant and the data', () => {
-  it('is named by installEffects for the kind status and its own look, in every form, the last line of all', () => {
+  it('is named by installEffects for the kind status and its own look, in every form, the last line but the shot\'s', () => {
     const lines: string[] = [];
     const n = installEffects({ paint: (pack, kind, look, form) => { lines.push([pack, kind, look, form].join('|')); }, frameInfo: () => null, ANY: '*' });
     expect(n).toBe(lines.length);
-    expect(lines.at(-1)).toBe(`${PACK}|${STATUS_KIND}|${RALLIED_LOOK}|*`);
+    expect(lines.at(-2)).toBe(`${PACK}|${STATUS_KIND}|${RALLIED_LOOK}|*`);
     expect(lines.filter((l) => l.includes(`|${RALLIED_LOOK}|`))).toHaveLength(1);
   });
   it('reads its size and the pulse\'s time by name: an overhead status mark\'s size and the elite Banner\'s card', () => {
@@ -57,18 +57,22 @@ describe('the pennant and the data', () => {
 });
 
 describe('the pennant at rest', () => {
-  it('is a staff and a cloth of two tongues, shapes of the scene alone: a lighter staff, a paler cloth, the cue\'s graphite round the cloth', () => {
+  it('is a staff and a cloth of two tongues, shapes of the scene alone: the staff in the cue\'s graphite, a paler cloth, the cue\'s graphite round the cloth', () => {
     const parts = run();
     expect(parts.map((p) => p.shape).sort()).toEqual(['box', 'tri', 'tri', 'tri', 'tri']);
     expect(staff(parts).colour).toBe(PENNANT_STAFF);
     // the graphite of both tongues first, then the cloth of both: one cloth with a torn end
     expect(cloths(parts).map((p) => p.colour)).toEqual([GRAPHITE, GRAPHITE, PENNANT_CLOTH, PENNANT_CLOTH]);
-    // RULED 5: the staff is lighter than the cue's graphite, the cloth paler than the outline's warm bone, and neither is past the plan's bone-white
-    expect(light(PENNANT_STAFF)).toBeGreaterThan(light(GRAPHITE));
+    // THE FLAG (O1416; the lead's ruling of Dec 5, 2026, 4:33 AM MT): the staff is the cue's graphite itself, read by name; RULED 5: the cloth
+    // is paler than the outline's warm bone and not past the plan's bone-white
+    expect(PENNANT_STAFF).toBe(GRAPHITE);
+    expect(PENNANT.staffLight).toBe(0);
     expect(light(PENNANT_STAFF)).toBeLessThan(light(PENNANT_CLOTH));
     expect(light(PENNANT_CLOTH)).toBeGreaterThan(light(BONE));
     expect(light(PENNANT_CLOTH)).toBeLessThanOrEqual(light(BONE_WHITE));
     for (const p of parts) expect(p.alpha).toBe(1);
+    // THE FLAG's words as ruled on its sheet ("no smaller than this in any window"): three quarters of the 0.8, 0.9 and 0.42 they were
+    expect([PENNANT.cloth, PENNANT.staff, PENNANT.mote]).toEqual([0.6, 0.675, 0.315]);
     // the cloth inside its graphite: each inner tongue is shorter and lower than its outer
     const [o1, o2, i1, i2] = cloths(parts);
     expect(i1!.sx).toBeLessThan(o1!.sx); expect(i1!.sy).toBeLessThan(o1!.sy);
@@ -146,8 +150,9 @@ describe('the refresh\'s pulse', () => {
     const y = (parts: Part[]): number => Math.min(...motes(parts).map((p) => p.y));
     expect(y(late)).toBeLessThan(y(early));
     expect(motes(late)[1]!.alpha).toBeLessThan(motes(early)[1]!.alpha);
-    // larger lozenges (RULED 6): each is more than a third of the mark's size
-    expect(motes(early)[1]!.sx).toBeGreaterThan(iconSizeL({}, FACTS) / 3);
+    // larger lozenges (RULED 6): each is larger than the first sheet's, which carried 0.28 of the mark's size (status.ts, PENNANT.mote's
+    // note). THE FLAG (O1416, the lead's ruling of Dec 5, 2026, 4:33 AM MT) lays them at three quarters of the 0.42 they were: still over 0.28
+    expect(motes(early)[1]!.sx).toBeGreaterThan(iconSizeL({}, FACTS) * 0.28);
     // the cloth: longer than at rest and whiter, and back toward rest as the pulse goes
     const len = (parts: Part[]): number => cloths(parts)[0]!.sx, col = (parts: Part[]): number => cloths(parts)[2]!.colour;
     expect(len(early)).toBeGreaterThan(len(late));
