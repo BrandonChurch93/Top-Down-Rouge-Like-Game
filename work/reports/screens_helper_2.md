@@ -6,6 +6,55 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T49 hand-in: the two cures (O1631, O1624) with main c2535c66 merged in; the whole run; the edge over a real field (Dec 5, 2026, 2:47 PM MT)
+
+ASKED by the lead's mails of 12:22 PM MT ("0b1325de... is TAKEN FOR T49 on these terms: when T48 has landed you
+merge its main, run the whole npm test alone, and mail the hand-in with the merged sha; one still of the edge over
+a REAL field at a boss warning (the four windows, 100 percent)") and 1:19 PM MT (main = c2535c66).
+
+THE SHA THAT WAS RUN: `bc7402acfce3da586647a9e0a4dc080bfa2b9719`, a merge (never a rebase): parents
+`0b1325de4959fa51d30bc1ef2a64b4a7d9d4c1b7` (the two cures) and main `c2535c667522c30a533a7c697ab913909764f26d`.
+The merge was clean (no conflict, no file edited by hand). The head that is handed in adds this file alone.
+
+MEASURED on bc7402ac, tree clean
+- The whole `npm test`, ALONE on this machine, niced, 1:34 PM to 2:46 PM MT: exit 0. plan-values --check OK;
+  tsc --noEmit clean; vitest 1,375 of 1,375 files passed, 0 failed; 22,364 tests passed, 0 failed, 6 expected
+  fail, 101 skipped, 15 todo (22,486); 4,322.55 s. No file red (the reference file the contract builder's machine
+  lacked is here).
+- `npm run build`: exit 0; dist/ 3,720 files, 133,501,120 bytes; 0 paths not relative, 0 outside addresses.
+  (Main's own build as the lead's mail gives it: 3,720 files, 133,500,944 bytes: STATED.)
+- Before the whole run, on the merged tree: tsc exit 0; the 4 test files the cures touch, 58 passed.
+- `node tests/ui/stills/outline-edge-check.mjs` (the two cures on a real canvas in a browser), run again after
+  the whole run since the merge moved src/ui/paint.ts and src/ui/compose.ts: exit 0; 88 glyphs, 192 bands of 48
+  files in the four windows; 0 failed.
+
+THE EDGE OVER A REAL FIELD (a ride, not the capture door's stand-in field)
+- How: the built game at the capture door, `rideAt` of the first level whose fight shows a bar, stepped a step at
+  a time, a card or the first enabled control pressed at each overlay, until the screen is `boss_warning` by the
+  rules' own clock (not set by hand), then 30 steps more; the stage read as a PNG. The four windows, Text size 100.
+- Reached in all four: `boss_warning/warning_boss`, the level's boss at 10:00 of the ride's clock (SIEGE-BREAKER
+  OGRE).
+- LOOKED AT by me at its own size: over grass the edge is the whole red at the window's border and falls to
+  nothing inward; no hard inner side, no flat band, in the four windows. The sheet (the bottom-left corner
+  600 x 400 and the right side's middle 300 x 400 of each window, 100 percent; 2.56 MB) went with the mail; it is
+  not committed. The stills themselves are 5 to 7 MB each and stay on this machine.
+
+THE BLACK LENS at the upright phone's bottom left in the sheet B-edge-2 (the lead's question)
+- It is no rest plate of a stick. It is the gap between the rounded corners of two stand-in tiles of the layout's
+  own field (`field tile 0 1` and `field tile 0 2` of "the field (stand-in ...)" in
+  src/ui/layouts/boss_warning/warning_giant_upright_phone.json, meeting at y 825.5 units = 2,476 px): the same dark
+  cusp stands at each of the four tile seams on both sides (MEASURED by reading the still's dots).
+- It is drawn only where the capture door opens the screen with no ride under it. In a ride the composer leaves
+  the layout's field out (src/ui/compose.ts, `overScene`), and the ride's still of the upright phone shows clean
+  grass there (LOOKED AT).
+
+PICKS: none new (the two of 0b1325de stand as the lead ruled at 12:22 PM).
+
+NOT DONE
+- The pulse of the edge (O1661, mine by the lead's 12:22 PM and 2:26 PM): next, red first, in a child of this.
+  G lent three lines for the flashing's word to reach a binder (1:36 PM MT).
+- The health figure's last digit on the bar's gold end, upright phone: after the pulse; measure first.
+
 ### G2 two cures over T48's sha: the outline's spike (O1631) and the boss warning's flat red edge (O1624) (Dec 5, 2026, 12:19 PM MT)
 
 ASKED by the lead's mail of 11:40 AM MT: "TWO CURES ARE YOURS NOW, both of the first ten minutes, ONE child over
