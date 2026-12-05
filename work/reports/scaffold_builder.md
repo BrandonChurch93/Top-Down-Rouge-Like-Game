@@ -1,5 +1,17 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 12:31 AM MT, Dec 5: O511, WEBKIT 27.2 NOW COVERED on this machine (a measure, no rev of the check or of src)
+
+MEASURED on agent/signs-b 626a4d7e78586d63170accb27b1c31d572bf71e5 (its tests/app/save/page-check.mjs is b83ad571's, byte for byte; this report is the commit after it and moves no other file), alone on this machine.
+
+- How it starts, with NO change of the system (no apt, as ordered at 12:20 AM): playwright-core's WebKit 27.2 (its build 2388, the WPE MiniBrowser) in the machine's cache; the 50 packages of libraries it wants downloaded as files and unpacked into a folder of their own (/home/user/.cache/wk-libs, 245 MB, outside the tree); 118 links to them laid in the browser's own sys/lib in the cache (its wrapper drops any LD_LIBRARY_PATH given to it); Mesa's software drawing named by the environment (__EGL_VENDOR_LIBRARY_DIRS, LIBGL_DRIVERS_PATH, GBM_BACKENDS_PATH into that folder, LIBGL_ALWAYS_SOFTWARE=1) and PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1. The machine's own Mesa, libdrm, libgbm and LLVM are untouched. First try failed twice before it started: libevent not found (the wrapper), then "Could not create EGL display" (the vendor file).
+- `SAVE_CHECK_BROWSER=webkit node tests/app/save/page-check.mjs` (12:25:28 to 12:31 AM MT): ALL PASS, 39 of 39 lines, exit 0. 9a: 0 LATE of 120 takings (the old tabs' wallet changes: 1,197 answered true, 120 false; 0 takings in which the old tab had written nothing). 9b: 0 LATE of 52 takings; silent through the whole taking, the old tab's change answered true in 0 of 26. Take over from a tab that never replies waited 4.01 s. No taking was said and made again. The line "NOTHING IS LOST THIS WAY" printed (as in Firefox: rule 4's window is not opened).
+- A first run with --takings=21 (12:20:32 to 12:25:18 AM MT): ALL PASS, 39 of 39 lines, 0 LATE of 21 and of 52.
+- Memory through the 120 run, sampled each 10 s (33 samples): the RSS of all the browser's processes summed 2,522 MB at most, the biggest one 309 MB. No kill by the kernel. (Firefox's growth of 9a is not seen here.)
+- NOT RUN in WebKit: the three controls (they were red in Firefox, on the same file), any other page check, vitest (no file moved since the 12:14 AM measure).
+- WHAT THIS IS NOT, said plainly: it is the WPE build of WebKit on Linux, headless, drawn in software; it is not a real Safari on a Mac or a phone. A frozen tab of a phone and a person's own Safari stay a row for Brandon's play review. STATED, not measured: that Safari's navigator.locks behaves as this build's.
+- Disk: 2.5 GB free of 25 GB; no new tree made.
+
 ## 12:19 AM MT, Dec 5: HAND-IN, O511: TAKE OVER IN A SECOND BROWSER (Firefox 159.0), measured; no fault of the save found; WebKit NOT COVERED
 
 HAND-IN: agent/signs-b b83ad571941b897cb57bcd20ef1b263287aa0da2 (the measured sha; this report is the commit after it and moves no other file). It holds main f66c178ee9f7fc7c641195aee51167059aedc21a (the landed t44) by a merge. Over that main, ONE path and this report: tests/app/save/page-check.mjs. No file of src moved. src/data/MANIFEST.json NOT moved.
