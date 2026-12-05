@@ -840,7 +840,11 @@ export function roundSolids(g: Footing, ring: Ring | null, r: number, from: Vec,
  */
 export function freeSpot(g: Footing, ring: Ring | null, r: number, at: Vec, from?: Vec): Vec {
   // `from`: where the body stands. With it, a place it cannot come to is no goal (`reachOf`).
-  const reach = from === undefined ? null : reachOf(g, ring, r, from);
+  return freeSpotBy(g, ring, r, at, from === undefined ? null : reachOf(g, ring, r, from));
+}
+
+/** freeSpot with the word of the ground the body stands on reckoned already (`reachOf`; null: every place). */
+function freeSpotBy(g: Footing, ring: Ring | null, r: number, at: Vec, reach: ((p: Vec) => boolean) | null): Vec {
   let p = inBounds(g.bounds, r, at);
   for (let i = 0; i < FREE_TRIES; i++) {
     if (placeFree(g.solids, p.x, p.y, r, i === 0 ? 0 : -EDGE)) {
@@ -1158,11 +1162,19 @@ export function rideGoal(g: Footing, ring: Ring | null, r: number, to: Vec, from
  * Gives true when the body stands on it: on the nearest free place to it (freeSpot). On bare ground (no
  * solid, no wall of a map) it is stepToward, bit for bit. `hug`: round a solid it keeps to the solid's own
  * edge (roundSolids); left out, it rides as it rode.
+ * It keeps to the piece of ground it stands on (`reachOf`): a stride that would end on another piece is
+ * not taken, and that side of the solid it rounds is shut, as where a wall holds it (roundSolids). Its goal
+ * lies on its own piece, so such a stride leads away from it. MEASURED before it
+ * (tests/sim/boss/runner-gap-hunt.test.ts, ABOUT THE GATE, red first): between a long prop and the ring's
+ * wall, where the room is the body's own width to within the rounding of a stride, the Runner on the
+ * prop's edge was let through by the stride and was then, by the reckoning of the ground, in a room no way
+ * leads out of: it was through its gate at the far end of that room, beside the gate's own place.
  */
 export function rideToward(g: Footing, ring: Ring | null, body: Enemy, to: Vec, stride: number, round: Round, hug = false): boolean {
   if (bare(g)) return stepToward(body, to, stride);
   const from = { x: body.pos.x, y: body.pos.y };
-  const goal = rideGoal(g, ring, body.radius, to, from);
+  const reach = reachOf(g, ring, body.radius, from);
+  const goal = freeSpotBy(g, ring, body.radius, to, reach);
   const away = dist(from, goal);
   if (away <= stride || away <= 0) {
     // The last stride: it stands on the goal, put clear of a solid that touches the goal's own place.
@@ -1173,7 +1185,15 @@ export function rideToward(g: Footing, ring: Ring | null, body: Enemy, to: Vec, 
     return true;
   }
   const wished = { x: from.x + ((goal.x - from.x) / away) * stride, y: from.y + ((goal.y - from.y) / away) * stride };
-  const at = roundSolids(g, ring, body.radius, from, wished, away, round, hug);
+  let at = roundSolids(g, ring, body.radius, from, wished, away, round, hug);
+  if (reach !== null && !reach(at)) {
+    // Off its own piece of ground: it stands, and turns to the solid's other side, once for that solid.
+    at = from;
+    if (round.turn !== 0 && !round.turned) {
+      round.turn = -round.turn;
+      round.turned = true;
+    }
+  }
   body.pos.x = at.x;
   body.pos.y = at.y;
   return false;
