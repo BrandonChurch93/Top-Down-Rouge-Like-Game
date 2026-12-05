@@ -97,7 +97,7 @@ describe('the chest\'s edge marker shows a chest on the composed plate, dimmer t
   });
 
   for (const window of WINDOWS) for (const side of Object.keys(BEYOND) as Side[]) {
-    it(`${window}, a chest beyond the ${side} side: the plate whole at the composed strength and pointing off that side, the chest's piece whole inside it, both in the styles' dimmed look, and nothing drawn as an empty plate`, () => {
+    it(`${window}, a chest beyond the ${side} side: the plate whole at the composed strength and pointing off that side, the chest's piece whole inside it in its own colours, the plate in the styles' dimmed look, and nothing drawn as an empty plate`, () => {
       const { state, lay, file, forms, made, row } = ride(window);
       state.field.chests.push({ id: state.field.chests.length, pos: BEYOND[side](state.view), source: 'elite', baseGold: NONE, opened: false, touched: false });
       const markers = guideMarkers(forms, state, lay, row, [], has);
@@ -159,10 +159,11 @@ describe('the chest\'s edge marker shows a chest on the composed plate, dimmer t
       // Nothing of the marker is drawn as an empty plate: every piece of it is a picture of the kit.
       expect(items.filter((item) => pieceOf(item) === undefined).map((item) => item.kind)).toEqual([]);
 
-      // Dimmer than a threat's chevron: the plate and the chest stand in the styles' own dimmed look, which
-      // leaves less of a colour's light than a chevron of the warning keeps (it stands in no state).
+      // Dimmer than a threat's chevron: the plate stands in the styles' own dimmed look, which leaves less of a
+      // colour's light than a chevron of the warning keeps (it stands in no state). The chest keeps its own
+      // colours, as the composed picture shows it: darkened with its plate it did not read as a chest.
       expect(plate.piece?.state).toBe(DIMMED_STATE);
-      expect(chest.piece?.state).toBe(DIMMED_STATE);
+      expect(chest.piece?.state).toBeUndefined();
       expect(lightLeft(DIMMED_STATE)).toBeLessThan(1);
       const chevron = bossMarkerForm(layoutFile(CHEVRON_SOURCE.id, CHEVRON_SOURCE.moment, lay.family))!;
       const threat = made([chevron], has).filter((item) => pieceOf(item) !== undefined);
