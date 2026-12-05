@@ -23,6 +23,7 @@
 //                          seeded) with a still at the middle and the last tick of each tell, the first tick and
 //                          the middle of each strike and the middle of each recovery, the painter on, and the
 //                          first of them with the painter off (act-<window>-<n>-<state>.png, ACT.json)
+//   --join                 with --act: also the last tick of the strike and the first of the recovery (the join of two clips)
 //   --cuts 2               with --act: how many cuts the card must play (1 where none is given; a pair's is 2)
 //   --part, --within       with --act as with --death
 //   --meet                 the page's rider rides towards an elite of a painted body once one lives, and stands still
@@ -57,7 +58,12 @@
 //                          no shadow (for the measure of the body's own height above its feet) and on each floor of
 //                          <folder>/floors.json (play-<window>-<clip>-<nn>-<ground>.png, PLAY.json)
 //   --every 3              with --play: a still every that many ticks (3 where none is given)
+//   --level LA1.2          the stills, --probe, --act and --death in that level and not in the first ride's (a body the
+//                          roster first sends later: the Ogre-Knight at Level 2)
+//   --tell                 with --play: the card's stills stop at the release (a part with no key of the strike)
 //   --cell 2.4             with --play: the least width of a still in L (a strike that reaches past the page's cell)
+//   --clips walk,idle      with --play: only those of its clips (walk, card, death, hit, arrival, idle); all where none
+//                          is given. For a part whose other clips are not cut yet (an elite's first sheet of the walk)
 //   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
@@ -84,6 +90,8 @@ const OUT = typeof a.out === 'string' ? a.out : 'out/work/bodies';
 const CROSS = a.cross !== undefined;
 const MEET = a.meet !== undefined || CROSS;
 const RIDER = CROSS ? 'cross' : MEET ? 'meet' : 'round';
+/** --level LA1.2: another level than the first ride's (dev.ts, startRun: RunStart.level), where a body is first met later. */
+const LEVEL = typeof a.level === 'string' ? a.level : null;
 if (CROSS && typeof a.part !== 'string') throw new Error('--cross needs --part: the elite whose lane is crossed');
 const PAGE = '/src/world/bodies/dev/index.html';
 /** The ground of the strips: the page's own flat colour (proof.py takes it as the median of FX7-1's grass). */
@@ -138,7 +146,7 @@ try {
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const loaded = await page.evaluate(() => window.bodiesDev.load());
-    await page.evaluate(([s, m, k, p, row]) => { window.bodiesDev.ride(m, p); window.bodiesDev.startRun(row, s, k); }, [seed, RIDER, MEET, CROSS ? a.part : null, row]);
+    await page.evaluate(([s, m, k, p, row, lv]) => { window.bodiesDev.ride(m, p); window.bodiesDev.startRun(row, s, k, null, lv); }, [seed, RIDER, MEET, CROSS ? a.part : null, row, LEVEL]);
     if (typeof a.probe === 'string') {
       // which second shows the crowd: the boars in the view at each second named, and nothing else
       for (const sec of a.probe.split(',').map(Number)) {
@@ -155,9 +163,11 @@ try {
       const painted = a.floor === 'painted';
       const cam = await page.evaluate((on) => { if (on) window.bodiesDev.floorOn(); const got = window.bodiesDev.rideTo(0); window.bodiesDev.paint('on'); return got; }, painted);
       const url = await page.evaluate(() => window.bodiesDev.png(0));
+      // the level's solids of that tick, in L and in px of this still (the outline's judge marks the places the rules forbid)
+      const solids = await page.evaluate(() => window.bodiesDev.solids());
       const file = `${OUT}/floor-${painted ? 'painted-' : ''}${name}.${STILL_KIND}`;
-      floorStills.push({ file, window: name, width, height, capRow: row, tick: cam.tick, enemies: cam.enemies, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, sha256: save(file, url) });
-      console.log(`bodies still: ${name}: the level's floor at tick ${cam.tick}, ${cam.enemies} bodies, ${cam.pxPerL.toFixed(2)} px a L, zoom ${cam.zoom}`);
+      floorStills.push({ file, window: name, width, height, capRow: row, tick: cam.tick, enemies: cam.enemies, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, solids: solids.solids, solidsTick: solids.tick, sha256: save(file, url) });
+      console.log(`bodies still: ${name}: the level's floor at tick ${cam.tick}, ${cam.enemies} bodies, ${solids.solids.length} solids of the rules, ${cam.pxPerL.toFixed(2)} px a L, zoom ${cam.zoom}`);
       if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
       await context.close();
       continue;
@@ -178,19 +188,31 @@ try {
       const snap = [b.hook.tell - 2, b.hook.tell - 1, b.hook.tell, b.hook.tell + 1];
       const CLIPS = {
         walk: [...steps(b.clips.move), b.clips.move].map((t) => ({ walk: t })),
-        card: [...new Set([...steps(card), ...snap])].sort((x, y) => x - y).map((t) => ({ hook: t })),
+        // --tell: the card's stills stop at the release (a body whose part holds no key of the strike: the Siege
+        // Sapper, whose body is gone at the blast; tests/world/bodies/keys.test.ts, BLAST_OWED)
+        card: [...new Set(a.tell === true ? [...steps(b.hook.tell), b.hook.tell - 2, b.hook.tell - 1] : [...steps(card), ...snap])].sort((x, y) => x - y).map((t) => ({ hook: t })),
         death: [...steps(b.clips.death), b.clips.death - 1].map((t) => ({ death: t })),
         hit: steps(b.clips.hit).map((t) => ({ hit: t })),
         arrival: steps(b.clips.arrival).map((t) => ({ arrival: t })),
         idle: steps(b.clips.idle).map((t) => ({ idle: t })),
       };
       const GROUNDS = [['flat', null], ...Object.keys(floors).map((f) => [f, f])];
+      if (typeof a.clips === 'string') {
+        const asked = a.clips.split(',');
+        for (const c of asked) if (!(c in CLIPS)) throw new Error(`--clips: "${c}" is no clip of --play (${Object.keys(CLIPS).join(', ')})`);
+        for (const c of Object.keys(CLIPS)) if (!asked.includes(c)) delete CLIPS[c];
+      }
       for (const [clip, moments] of Object.entries(CLIPS)) {
         for (const [k, m] of moments.entries()) {
           for (const [ground, floor] of GROUNDS) {
             const more = { ...(floor ? { floor: `data:image/png;base64,${readFileSync(at(floors[floor].file)).toString('base64')}` } : { noShadow: true }), ...(typeof a.cell === 'string' ? { cellWL: Number(a.cell) } : {}) };
             const st = await page.evaluate(([mo, px, g, part, w, mr]) => window.bodiesDev.strip([mo], px, 1, g, 1, part, false, w, mr), [m, cam.pxPerL, GROUND, a.part, win, more]);
-            if (st.frames.length !== 1) { failed = true; console.error(`bodies still: ${name}: ${clip}, tick ${Object.values(m)[0]}, on ${ground}: the painter laid ${st.frames.length} keys, not one (is the part in the pack the page reads, out/work/bodies/pack?)`); }
+            // an elite whose head travels is laid as two layers of the one key (nohead-<key>, head-<key>; the head's
+            // may be the next key's, where it travels to): the key of the moment is the body's
+            const whole = (f) => f.replace(/\/(?:nohead|head)-/, '/');
+            const layered = st.frames.length === 2 && /\/nohead-/.test(st.frames[0]) && /\/head-/.test(st.frames[1]);
+            if (layered) st.frames = [whole(st.frames[0])];
+            if (st.frames.length !== 1) { failed = true; console.error(`bodies still: ${name}: ${clip}, tick ${Object.values(m)[0]}, on ${ground}: the painter laid ${st.frames.length} keys, not one (${st.frames.join(', ')}; is the part in the pack the page reads, out/work/bodies/pack?)`); }
             const file = `${OUT}/play-${name}-${clip}-${String(k + 1).padStart(2, '0')}-${ground}.${STILL_KIND}`;
             plays.push({ file, window: name, width: st.width, height: st.height, capRow: row, body: b.id, part: b.part, clip, tick: Object.values(m)[0], key: st.frames[0] ?? null, ground: floor ? null : GROUND, floor, shadow: floor !== null, footPx: st.cell.footL * cam.pxPerL, cellL: st.cell, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, sha256: save(file, st.url) });
           }
@@ -348,10 +370,12 @@ try {
       if (!found) { failed = true; console.error(`bodies still: ${name}: no painted body${only ? ` of ${only}` : ''} played a card of ${cuts} cut${cuts > 1 ? 's' : ''} whole and well inside the view within ${within} s of second ${from} (the ride stood at tick ${rode.tick}${rode.end ? `, the run ended: ${rode.end}` : ''}); ${onTheWay}`); await context.close(); continue; }
       console.log(`bodies still: ${name}: ${found.part} (${found.form}, id ${found.id}) played "${found.card}": ${found.stages.map((g) => `${g.state} ${g.since} to ${g.until}`).join(', ')}; ${onTheWay}`);
       // the same run again from its start: the rules are seeded, so the same body plays the same card on the same ticks
-      await page.evaluate(([s, k, row]) => { window.bodiesDev.startRun(row, s, k); window.bodiesDev.paint('on'); }, [seed, MEET, row]);
+      await page.evaluate(([s, k, row, lv]) => { window.bodiesDev.startRun(row, s, k, null, lv); window.bodiesDev.paint('on'); }, [seed, MEET, row, LEVEL]);
       const moments = found.stages.flatMap((g) => {
         const mid = Math.floor((g.since + g.until) / 2);
-        const ticks = g.state === 'tell' ? [['middle', mid], ['last', g.until - 1]] : g.state === 'strike' ? [['first', g.since], ['middle', mid]] : [['middle', mid]];
+        const ticks = g.state === 'tell' ? [['middle', mid], ['last', g.until - 1]]
+          : g.state === 'strike' ? [['first', g.since], ['middle', mid], ...(a.join ? [['last', g.until - 1]] : [])]
+          : [...(a.join ? [['first', g.since]] : []), ['middle', mid]];
         return ticks.filter(([, t], i, all) => all.findIndex(([, u]) => u === t) === i).map(([at, tick]) => ({ ...g, at, tick }));
       });
       for (const [k, m] of moments.entries()) {

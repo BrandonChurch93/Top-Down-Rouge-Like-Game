@@ -1,0 +1,162 @@
+{
+ "main": "5c604899",
+ "bodies": "822105f3",
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "tick": 660,
+   "fitWantedPx": 3.2,
+   "flights": 16,
+   "beforeUnlikeAfterPx": 17646,
+   "afterUnlikeTheRuledSheetPx": 0,
+   "beforeUnlikeBarePx": 4593,
+   "afterUnlikeBarePx": 16041,
+   "bareUnlikeBarePx": 0,
+   "before": {
+    "measured": 0,
+    "fitFarthestPx": null,
+    "fitPasses": false,
+    "missilePx": [],
+    "worstP10Lines": null,
+    "paintAtTheGroundPoint": {
+     "flights": 16,
+     "boxMiddleOffPx": [
+      2.78,
+      3.22
+     ],
+     "boxPx": [
+      [
+       17,
+       23
+      ],
+      [
+       24,
+       18
+      ]
+     ],
+     "diskPx": 17.6
+    }
+   },
+   "after": {
+    "measured": 16,
+    "fitFarthestPx": 3.0,
+    "fitPasses": true,
+    "missilePx": [
+     839,
+     843,
+     846,
+     848,
+     849,
+     851,
+     852,
+     852,
+     853,
+     855,
+     855,
+     856,
+     866,
+     866,
+     869,
+     873
+    ],
+    "worstP10Lines": 3.28,
+    "paintAtTheGroundPoint": {
+     "flights": 16,
+     "boxMiddleOffPx": [
+      0.28,
+      10.32
+     ],
+     "boxPx": [
+      [
+       19,
+       27
+      ],
+      [
+       31,
+       28
+      ]
+     ],
+     "diskPx": 17.6
+    }
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "tick": 660,
+   "fitWantedPx": 3.86,
+   "flights": 16,
+   "beforeUnlikeAfterPx": 27724,
+   "afterUnlikeTheRuledSheetPx": 0,
+   "beforeUnlikeBarePx": 6682,
+   "afterUnlikeBarePx": 25446,
+   "bareUnlikeBarePx": 0,
+   "before": {
+    "measured": 0,
+    "fitFarthestPx": null,
+    "fitPasses": false,
+    "missilePx": [],
+    "worstP10Lines": null,
+    "paintAtTheGroundPoint": {
+     "flights": 16,
+     "boxMiddleOffPx": [
+      3.26,
+      3.75
+     ],
+     "boxPx": [
+      [
+       21,
+       28
+      ],
+      [
+       29,
+       21
+      ]
+     ],
+     "diskPx": 21.22
+    }
+   },
+   "after": {
+    "measured": 16,
+    "fitFarthestPx": 2.0,
+    "fitPasses": true,
+    "missilePx": [
+     1362,
+     1366,
+     1368,
+     1368,
+     1369,
+     1371,
+     1371,
+     1373,
+     1377,
+     1377,
+     1380,
+     1381,
+     1384,
+     1384,
+     1387,
+     1397
+    ],
+    "worstP10Lines": 3.38,
+    "paintAtTheGroundPoint": {
+     "flights": 16,
+     "boxMiddleOffPx": [
+      0.62,
+      12.32
+     ],
+     "boxPx": [
+      [
+       23,
+       54
+      ],
+      [
+       45,
+       34
+      ]
+     ],
+     "diskPx": 21.22
+    }
+   }
+  }
+ }
+}
