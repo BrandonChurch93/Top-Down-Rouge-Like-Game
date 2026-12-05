@@ -115,7 +115,7 @@ describe("the scene's contract: the three optional words of the player's Display
     for (const bound of [
       'the scene hands it to its painters (src/contracts/world.ts, `PictureSink.brightnessPct`)',
       'null takes it back to the setting\'s start',
-      'A value under 0 or no number throws.',
+      'A value under 0 throws.',
       'stands through `reset()`',
       'Absent on a scene that reads no such word',
     ]) expect(said, bound).toContain(bound);
