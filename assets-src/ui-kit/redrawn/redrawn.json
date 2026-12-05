@@ -310,8 +310,8 @@
       }
     },
     "kit/icon.castle.png": {
-      "take": "original/takes/icon_castle_t1.png",
-      "take_sha256": "74e6a9c4015af41120ecb7a254d887e6f34fcad61b1dc89943f88a30166b508e",
+      "take": "original/takes/icon_castle_t2.png",
+      "take_sha256": "cca5f608bfa6d8b6c417558a3ed6f1354f89a5d44c8afa420b33946b107e1273",
       "of": "assets-src/ui-kit/original/redraw/icon.menu.castle.png",
       "of_sha256": "6fdb837cae2abd5283a38c158d5e9dd4c1f5498e33d9e88e3544c6975d92b1f1",
       "from": [
@@ -353,22 +353,22 @@
         "icon.castle": {}
       },
       "box": [
-        7,
-        29,
-        1230,
-        1175
+        13,
+        33,
+        1333,
+        1119
       ],
-      "stretch": 0.9249,
+      "stretch": 1.0534,
       "same": {
-        "shape": 0.9113,
-        "colour": 35.47
+        "shape": 0.9208,
+        "colour": 24.91
       },
       "file": "redrawn/icon.castle.png",
-      "sha256": "544f8e85b592f4904ff06d3bba1c24fd5d6b76afee9f9fb2312ab2628095068e"
+      "sha256": "24d52eb822cd46a4ee306524fadaa8dd4675df77afefeabe46e98ea00fa00841"
     },
     "kit/icon.coin.png": {
-      "take": "original/takes/icon_coin_t1.png",
-      "take_sha256": "5f52eccf66620ab0c0ae2ea3a4d2438f9504a20c0d0e97170aa6bfe70a50c331",
+      "take": "original/takes/icon_coin_t2.png",
+      "take_sha256": "7bb376eb41251f6add1a9b5532e37a3fdb47f54662bb1f968450c33ef20ea048",
       "of": "assets-src/ui-kit/original/redraw/icon.coin_stack.png",
       "of_sha256": "7db52b738c735f054670448107614cb1de0e27496185e673964424998dda211d",
       "from": [
@@ -389,7 +389,7 @@
         ],
         [
           58,
-          128
+          127
         ]
       ],
       "y": [
@@ -403,7 +403,7 @@
         ]
       ],
       "size": [
-        128,
+        127,
         92
       ],
       "rows": {
@@ -411,21 +411,21 @@
       },
       "box": [
         2,
-        0,
-        1474,
-        1045
+        3,
+        1471,
+        1057
       ],
-      "stretch": 1.02,
+      "stretch": 1.0093,
       "same": {
-        "shape": 0.9713,
-        "colour": 33.43
+        "shape": 0.9753,
+        "colour": 23.06
       },
       "file": "redrawn/icon.coin.png",
-      "sha256": "d383c6123b640ff1c0b8269ec30d9a951a9f4ddab0969359a81c2fa5c7ede42f"
+      "sha256": "5d5b06177642beb32821a91595fc31a29ab83a8eaf3e60c22b7907543522b947"
     },
     "kit/icon.crossed_swords.png": {
-      "take": "original/takes/icon_crossed_swords_t1.png",
-      "take_sha256": "3ead41ea8e83ecce1cf266f98621ccc5a64b117ba902e4f554d23f2de71cf374",
+      "take": "original/takes/icon_crossed_swords_t2.png",
+      "take_sha256": "0c54934aa7def4dbf20419fb0b18a076ff7744d1abe754e32c555865210d5149",
       "of": "assets-src/ui-kit/original/redraw/icon.menu.crossed_swords.png",
       "of_sha256": "dc0b5642311b4d06568162ef4f46df32db32f3884a98098e22fcf4a6997f4634",
       "from": [
@@ -467,18 +467,18 @@
         "icon.crossed_swords": {}
       },
       "box": [
-        11,
-        16,
-        1288,
-        1181
+        10,
+        26,
+        1290,
+        1177
       ],
-      "stretch": 1.0231,
+      "stretch": 1.0379,
       "same": {
-        "shape": 0.9469,
-        "colour": 18.2
+        "shape": 0.9389,
+        "colour": 17.87
       },
       "file": "redrawn/icon.crossed_swords.png",
-      "sha256": "cd1d8069dde67b4073dfa5be24222cadbbc0aae683b101c71796b4d9cf126364"
+      "sha256": "44352afd2dacaa0a2ec18e9b67669c5440bd777e378726df33ce96085288ad20"
     }
   }
 }

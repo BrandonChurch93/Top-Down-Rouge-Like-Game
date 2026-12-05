@@ -59,6 +59,8 @@ export const ASKED = 'trim/asked.json';
 const BASE = 'run';
 /** Less than this of a px is no px more (a scale is a quotient of two sizes). */
 const HAIR = 1e-6;
+/** A box of the page is compared to this many places of a px. */
+const BOX_PLACES = 4;
 /** The pieces made from a take by one reduction (assets-src/ui-kit/pieces/make.py, its last branch): made again at their widest draw. */
 export const RECUT = ['icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume'];
 /**
@@ -68,9 +70,9 @@ export const RECUT = ['icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.resta
 export const REDRAW = {
   'bar.escape.track': 'original/takes/bar_escape_track_t1.png',
   'bar.groove.track': 'original/takes/bar_groove_track_t1.png',
-  'icon.castle': 'original/takes/icon_castle_t1.png',
-  'icon.coin': 'original/takes/icon_coin_t1.png',
-  'icon.crossed_swords': 'original/takes/icon_crossed_swords_t1.png',
+  'icon.castle': 'original/takes/icon_castle_t2.png',
+  'icon.coin': 'original/takes/icon_coin_t2.png',
+  'icon.crossed_swords': 'original/takes/icon_crossed_swords_t2.png',
 };
 /**
  * A TRACK WITH A WELL'S MASK IS LEFT AS IT IS, AND ITS MASK (MY PICK, Dec 5, 2026, said to the lead with the rev):
@@ -120,13 +122,18 @@ export function planOf(W, H, rows, scale, { larger = false } = {}) {
   const whole1 = frames.length === 0 && plates.length === 0;
   const k = larger && whole1 ? whole(H * scale) / H : whole(of * scale) / of;
   if (larger ? !(k > 1) : !(k < 1)) return null;
-  const lines = (set) => {
+  // A whole picture painted again larger: its width is the whole px nearest the record's proportions, and never
+  // under its widest draw. A line of words lays an icon by its width to its height, so the word beside it stays
+  // where it stood (MEASURED on the stills of KIT 34: the coin made a px wider than its proportions moved the
+  // price beside it; assets-src/ui-kit/RECIPE.md, KIT 34).
+  const across = (v) => { const n = Math.max(1, Math.round(v)); return larger && whole1 && n >= W * scale - HAIR ? n : whole(v); };
+  const lines = (set, step) => {
     const places = [...set].sort((a, b) => a - b);
     const out = [[0, 0]];
-    for (let i = 1; i < places.length; i++) out.push([places[i], out[i - 1][1] + whole((places[i] - places[i - 1]) * k)]);
+    for (let i = 1; i < places.length; i++) out.push([places[i], out[i - 1][1] + step((places[i] - places[i - 1]) * k)]);
     return out;
   };
-  const x = lines(xs), y = lines(ys);
+  const x = lines(xs, across), y = lines(ys, whole);
   const [W2, H2] = [x[x.length - 1][1], y[y.length - 1][1]];
   if (!larger && W2 >= W && H2 >= H) return null;
   const X = (v) => at(x, v), Y = (v) => at(y, v);
@@ -273,6 +280,21 @@ async function main(argv) {
     mostRedrawn = Math.max(mostRedrawn, d.judged.scale);
     if (d.judged.scale > 1 + HAIR) faults.push(`${file} is drawn at ${d.judged.scale.toFixed(4)} times its cut in a judged window (${d.judged.window}; ${d.judged.layout}): painted again, and under its widest judged draw (run pipeline/art/ui_kit.trim.mjs, then ${SRC}/redrawn/make.py)`);
   }
+  // NO BOX MOVES WITH THEM: every place the page gives a picture of the kit is the same box with the pictures painted
+  // again as with the record's in their place (the lead: "a player must not tell the new from the old but by its
+  // sharpness"). The page is composed once more, on the kit built with none painted again.
+  let placesHeld = 0;
+  if (Object.keys(again.rows ?? {}).length > 0) {
+    const boxes = (ds) => {
+      const out = new Map();
+      for (const [file, d] of ds) for (const [key, p] of Object.entries(d.places ?? {})) out.set(`${file} ${key}`, p.rect.map((v) => v.toFixed(BOX_PLACES)).join(', '));
+      return out;
+    };
+    const [with_, without] = [boxes(draws), boxes((await drawsOf(ROOT, build(ROOT, { redrawn: {} }))).draws)];
+    placesHeld = with_.size;
+    const other = [...new Set([...with_.keys(), ...without.keys()])].filter((k) => with_.get(k) !== without.get(k));
+    if (other.length > 0) faults.push(`${other.length} places of the page are laid in another box with the pictures painted again than with the record's (the first: ${other[0]}: [${without.get(other[0]) ?? 'no place'}] with the record's, [${with_.get(other[0]) ?? 'no place'}] with them)`);
+  }
   for (const [name, r] of Object.entries(asked.recut ?? {})) if (parts[name] && parts[name].size[1] !== r.high) faults.push(`${name} is ${parts[name].size[1]} px high, and ${SRC}/${ASKED} asks ${r.high} (run ${SRC}/pieces/make.py and the kit's --take)`);
   // What the measure would ask now, where it is not what stands: said, and no fault while nothing is under its draw.
   const now = (await planOfKit(ROOT)).asked;
@@ -281,7 +303,7 @@ async function main(argv) {
   for (const f of Object.keys({ ...now.redrawn, ...asked.redrawn })) if (JSON.stringify(now.redrawn[f]?.size) !== JSON.stringify(asked.redrawn?.[f]?.size)) faults.push(`${f}: the measure asks it painted again at ${now.redrawn[f]?.size?.join(' x ') ?? 'no size'}, and ${SRC}/${ASKED} holds ${asked.redrawn?.[f]?.size?.join(' x ') ?? 'no row of it'} (run pipeline/art/ui_kit.trim.mjs, then ${SRC}/redrawn/make.py)`);
   if (moved.length > 0) console.log(`trim: NOTE: the measure would now ask another size of ${moved.length} pictures (${moved.slice(0, 6).join(', ')}${moved.length > 6 ? ', ...' : ''}); none is a fault while no picture is under its widest draw`);
   for (const f of faults) console.error(`trim: FAULT: ${f}`);
-  console.log(`trim: ${Object.keys(index.rows).length} trimmed pictures and ${Object.keys(asked.recut ?? {}).length} pieces cut again, the largest drawn at ${most.toFixed(4)} times its cut; ${Object.keys(again.rows ?? {}).length} painted again larger, the largest drawn at ${mostRedrawn.toFixed(4)} times its cut in a judged window${faults.length === 0 ? ', whole' : ''}`);
+  console.log(`trim: ${Object.keys(index.rows).length} trimmed pictures and ${Object.keys(asked.recut ?? {}).length} pieces cut again, the largest drawn at ${most.toFixed(4)} times its cut; ${Object.keys(again.rows ?? {}).length} painted again larger, the largest drawn at ${mostRedrawn.toFixed(4)} times its cut in a judged window; ${placesHeld} places the page gives a picture of the kit compared with them and with the record's${faults.length === 0 ? ': no box moved, whole' : ''}`);
   if (faults.length > 0) process.exitCode = 1;
 }
 

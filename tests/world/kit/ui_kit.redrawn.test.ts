@@ -45,8 +45,8 @@ const OVER_PX = 1;
  * "The same design", as far as a measure holds it (the test's own floors, no number of the game): the made
  * picture laid on the record's at the record's size. ONE SILHOUETTE: of the px either draws, at least this
  * share is drawn by both. ONE COLOURING: where both are whole, a channel stands this near the record's on the
- * mean, of 255. MEASURED at the hand-in (the index, `same`): the lowest shape 0.9113 (the castle), the farthest
- * colour 35.47 (the castle: its stones lie a px or two from the record's, so px by px it differs more than its
+ * mean, of 255. MEASURED at the hand-in (the index, `same`): the lowest shape 0.9208 (the castle), the farthest
+ * colour 24.91 (the castle: its stones lie a px or two from the record's, so px by px it differs more than its
  * mean does). A take of another design (another icon, a bar of another metal) stands far under these.
  */
 const SAME_SHAPE = 0.9;
