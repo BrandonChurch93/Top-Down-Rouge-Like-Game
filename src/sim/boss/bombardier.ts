@@ -232,7 +232,8 @@ export interface BombardierKit extends RoleKit {
   lob: Card & { class: DamageClass; count: number; radiusL: number; gapS: number; windupS: number; strikeS: number };
   roll: Card & { class: DamageClass; endClass: DamageClass; wideL: number; longL: number; radiusL: number; leadingL: number };
   ring: Card & { class: DamageClass; count: number; radiusL: number; awayL: number; strikeS: number };
-  barrel: Card & { class: DamageClass; radiusL: number; windupS: number; strikeS: number };
+  /** `marks` and `markS`: the fuse marks on the barrel's rim and the time each burns down (card Bo4, Tell, l.409). */
+  barrel: Card & { class: DamageClass; radiusL: number; windupS: number; strikeS: number; marks: number; markS: number };
 }
 
 
@@ -316,6 +317,9 @@ export function bombardierKit(data: SimData, land: number): BombardierKit {
       tellS: data.number('bombardier.barrel.tell_s'),
       windupS: kitCardDurationS('Bo4', 'Wind-up'),
       strikeS: kitCardDurationS('Bo4', 'Strike'),
+      // "three fuse marks on its rim burn down one after another, 0.8 s each, so the rider can count" (l.409).
+      marks: kitNumber('Bo4', 'Tell', 'count'),
+      markS: kitCardNumber('Bo4', 'Tell', 'time_s'),
       // "Recovery: none for the barrel" (l.412).
       recoveryS: 0,
     },
@@ -413,6 +417,10 @@ const OPEN_WORD = 'open';
 const RESUPPLY = 'B010';
 /** The Smoke-Chain Bearer's cast coal falls toward its mark (LA8). */
 const CAST = 'B669';
+/** A jar is armed (LA3, the Marsh-Gas Ferryman's jar tick). */
+const JAR = 'B132';
+/** The stronger form's added attack begins (LA3, the Ferryman's cage rattle). */
+const CAGE = 'B136';
 
 const circle = (k: Keg): Shape => ({ kind: 'circle', x: k.x, y: k.y, r: k.r });
 const blastOf = (f: Fuse): Blast => ({ attack: f.attack, nth: f.nth, x: f.x, y: f.y, r: f.r });
@@ -448,6 +456,40 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       if (b.attack !== 'lob' || b.lit || tick >= b.liveAt) continue;
       sayFall(ctx, body, tick, b.from, b.liveAt);
       if (fallBegins(ctx, CAST, tick, b.from, b.liveAt)) sayMoment(ctx, body, CAST);
+    }
+  }
+
+  /**
+   * A jar is armed (game-plan/sound/cues.tsv, the Marsh-Gas Ferryman's jar tick: "one tick for each jar that
+   * is armed: each of the three jars of Bo1, the four jars set down in Bo3, and the three counted ticks of
+   * Bo4 (0.8 s apart)"). Named here once; a body the data keys no such cue to says nothing.
+   */
+  function jar(ctx: Ctx, body: Enemy): void {
+    sayMoment(ctx, body, JAR);
+  }
+
+  /**
+   * The jars of a Powder Ring and the counted ticks of a Great Barrel, each on its tick of the tell.
+   * PICK (card Bo3, l.397 "four fuses lit, one after another" and l.398 "Wind-up, 0.8 s inside the tell: it
+   * drops the ground keg and the three kegs" name no tick of a jar, and the data names the wind-up's time in
+   * no number): the card's count of jars, the first on the tick the tell begins and each as long after the
+   * one before it as the tell's length shared among them.
+   * PICK (card Bo4, l.409 "three fuse marks on its rim burn down one after another, 0.8 s each, so the rider
+   * can count" names no tick of a mark in a tell a first loop plays longer, l.146): each mark's tick is the
+   * one it begins to burn on, counted back from the burst, so that the last burns down as the barrel bursts;
+   * in a longer tell the first begins that much later.
+   */
+  function jarsOfTell(state: State, ctx: Ctx, own: BombardierOwn, body: Enemy): void {
+    if (own.phase !== 'tell') return;
+    const kit = kitFor(state, ctx);
+    const tick = state.clock.tick;
+    if (own.attack === 'ring') {
+      const n = kit.ring.count;
+      for (let k = 0; k < n; k++) if (tick === own.from + Math.floor((k * (own.until - own.from)) / n)) jar(ctx, body);
+    }
+    if (own.attack === 'barrel') {
+      const each = ctx.ticks(kit.barrel.markS);
+      for (let k = 0; k < kit.barrel.marks; k++) if (tick === own.until - (kit.barrel.marks - k) * each) jar(ctx, body);
     }
   }
 
@@ -863,6 +905,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     // It faces its throw.
     own.aim = angleTo(body.pos, rider, own.aim) + 0;
     own.lob.thrown += 1;
+    // "each of the three jars of Bo1" (the Ferryman's jar tick): a jar is armed on the tick it is thrown.
+    jar(ctx, body);
     // A keg is off the frame (LR106); the stronger form carries none in view.
     if (!own.strong) own.kegs.out += 1;
     own.lob.ends = lastEnd(own, 'lob');
@@ -986,6 +1030,10 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     own.head = angleTo(rider, body.pos, own.aim + TAU / 2) + 0;
     own.wall = false;
     tell(state, ctx, fight, own, 'barrel', tellS);
+    // PICK (game-plan/sound/cues.tsv, the Ferryman's cage rattle, "Dread (stronger) form only: added attack
+    // Bo4", names no tick of the attack; LA3-blighted-mire.md l.82, its first tell pose "cage pulls hood
+    // back"): the tick the tell begins.
+    sayMoment(ctx, body, CAGE);
   }
 
   /**
@@ -1384,6 +1432,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         lobOn(state, ctx, fight, body);
         kegsFall(state, ctx, own, body);
         kegsBack(state, ctx, own, body);
+        jarsOfTell(state, ctx, own, body);
         act(state, ctx, fight, body);
       });
     },

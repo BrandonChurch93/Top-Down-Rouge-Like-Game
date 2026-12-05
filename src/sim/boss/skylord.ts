@@ -33,12 +33,12 @@ import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kit
 import { addHazard, enemyById, wholeOf } from '../contract/index';
 import type { BossFight, Bounds, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
-import { sayMoment } from './beats';
+import { sayChain, sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { atan2 } from '../../core/math';
 import { angleTo, chord, dist, flownPart, held, holdInRing, inBounds, laneBox, laneTold, layOwn, leadingBand, ownOf, ownShape, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
-import { addPart, fadePart, fallBegins, isTick, sayFall, seamsOf } from './role';
+import { addPart, cueTicks, entryKeyBegins, fadePart, fallBegins, isTick, sayFall, seamsOf } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -57,6 +57,12 @@ const NEW_LOG = 'B642';
 /** The flight of the stronger form's body, a loop: the Battlement Gargoyle's four wings, the Seraph's eight. */
 const FOUR_WINGS = 'B045';
 const EIGHT_WINGS = 'B391';
+/** The Great Roc's scream on its entry (LA4). */
+const ENTRY_SCREAM = 'B179';
+/** The Great Roc's drum rolls along its lane after it lands (LA4). */
+const DRUM_ROLL = 'B182';
+/** The Death's-Head Moth's eye-spots blink (LA7), the stronger form's. */
+const EYES = 'B319';
 
 export type SkylordAttack = 'drop' | 'swoop' | 'call' | 'cross';
 
@@ -1205,6 +1211,42 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
   }
 
   /** After a Block Drop: the flight to the ring wall for a new block, counted once, in the rest's place (l.425, l.445). */
+  /**
+   * The loose chain worn on the body (beats.ts, `sayChain`: the family chain_body, "the body coils, steps or
+   * flies"; the Ember Wyrm's collar chains). The moment is named in beats.ts alone; this is where a Skylord
+   * calls it.
+   * PICK (the family's row names no tick of a body that flies the whole fight; LA6-ashen-citadel.md l.101,
+   * the rest after its Slab Drop, "Hovers briefly at the wall rim with collar chains swaying"): the tick a
+   * flight of its own begins that the rider sees: a dive (the first tick of the strike of a Swoop or of a
+   * Cross Swoop's dive) and the flight to the ring wall after a Block Drop.
+   */
+  function chain(ctx: Ctx, body: Enemy): void {
+    sayChain(ctx, body);
+  }
+
+  /**
+   * The Death's-Head Moth's eye-spots blink (game-plan/sound/cues.tsv, moth_eyes_blink: "Dread form look, not
+   * S4: wherever the plain form flashes its eye-spots (Entry key 3, the held pose of the S2 tell, the S3
+   * tell, Lost in the Dust key 3)"): the stronger form's alone. Named here once; the entry's key is asked of
+   * `entry`, the signature's key of the signature's own file.
+   * PICK (LA7-gloaming-glade.md l.132, the Dust Ball's tell, "held, ball raised, eye-spots flashing", its
+   * last pose, names no tick the held pose begins on): the blink begins its own cue's length before the
+   * tell ends, so that it ends as the held pose does; on the tell's first tick where the tell is shorter.
+   * PICK (l.133, the Rookery Call's tell, "it raises the forewings straight up, hindwings open, eye-spots
+   * blazing", names no tick of that pose; the cue's row says "the S3 tell"): the tick that tell begins.
+   */
+  function blink(ctx: Ctx, body: Enemy): void {
+    sayMoment(ctx, body, EYES);
+  }
+
+  /** The eye-spots of the tells, on their ticks (`blink`, its picks). */
+  function eyes(state: State, ctx: Ctx, own: SkylordOwn, body: Enemy): void {
+    if (!own.strong || own.phase !== 'tell') return;
+    const tick = state.clock.tick;
+    if (own.attack === 'call' && tick === own.from) blink(ctx, body);
+    if (own.attack === 'drop' && tick === Math.max(own.from, own.until - cueTicks(ctx, EYES))) blink(ctx, body);
+  }
+
   function flightNow(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const own = skylordOwn(fight);
     const tick = state.clock.tick;
@@ -1216,6 +1258,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     // PICK (l.425 "rest (it flies to the ring wall and tears a new block from it, 1.2 s ...)" and the cues'
     // "the rest after S2 Block Drop (1.2 s, every loop)" name no tick of the rest): the tick the rest begins.
     sayMoment(ctx, body, NEW_BLOCK, NEW_LOG);
+    chain(ctx, body);
     // The place of the ring's wall, or the place inside the map's walls nearest it (inWalls).
     own.goal = { ...inWalls(state, wallNear(fight, body, own.aim), body.radius) };
   }
@@ -1238,6 +1281,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
           // The dive: it is in the view again, and can be hit (l.421).
           aloft(own, body, 'air');
           body.targetable = true;
+          chain(ctx, body);
         }
         if (own.attack === 'call') callFliers(state, ctx, fight);
         return;
@@ -1257,6 +1301,9 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
             roll.from = tick;
             roll.until = told.endAt;
             told.phase = 'live';
+            // "the drum rolls along its 3.0 L lane after it lands" (game-plan/sound/cues.tsv, the Great Roc's
+            // drum roll; LA4-scorched-wastes.md l.123): the tick the roll begins.
+            sayMoment(ctx, body, DRUM_ROLL);
             told.shape = flownPart(rollLine(roll), kit.drop.roll?.wideL ?? 0, 0, 0);
           } else {
             haltRoll(state, ctx, fight, body);
@@ -1460,6 +1507,19 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       seamsFor(state)?.begin?.(state, ctx, fight, body);
     },
 
+    /**
+     * A tick of the entry (role.ts, `entry`): the moments the plan names by an entry key. "third entry pose,
+     * after the glide down: wings flare and the bird screams" (game-plan/sound/cues.tsv, the Great Roc's
+     * entry scream; LA4-scorched-wastes.md l.114); the Moth's eye-spots on its "Entry key 3", the stronger
+     * form's alone. Each on the first tick of its key.
+     */
+    entry(state, ctx, fight, body) {
+      const own = skylordOwn(fight);
+      const tick = state.clock.tick;
+      if (entryKeyBegins(ctx, ENTRY_SCREAM, tick, own.from)) sayMoment(ctx, body, ENTRY_SCREAM);
+      if (own.strong && entryKeyBegins(ctx, EYES, tick, own.from)) blink(ctx, body);
+    },
+
     move(state, ctx, fight, body) {
       const own = skylordOwn(fight);
       const tick = state.clock.tick;
@@ -1482,6 +1542,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         if (own.phase === 'beat') bt.step(state, ctx, fight, body);
         else if (own.phase !== 'toMiddle' && tick >= own.until) next(state, ctx, fight, body);
         blockFalls(state, ctx, own, body);
+        eyes(state, ctx, own, body);
         act(state, ctx, fight, body);
       });
     },
