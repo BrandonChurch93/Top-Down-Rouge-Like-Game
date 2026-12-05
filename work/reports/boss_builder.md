@@ -1,5 +1,116 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 51: THE LOCK of a Runner's ring and its two gates (BUILD-57 1 (c)), its sweep by field shape (1 (d)); the text on Rot, Shock, Chill and Smite on a boss's parts (Dec 4, 2026, 6:36 PM MT)
+
+agent/boss-39. THE MEASURED CODE IS d960d846eda5454608274d30a25bd00f00c8ef7b; this report alone lies above
+it. It holds, by two merges with the trailer, origin/trial/t42: first the cut 4948a563 (6cb90927), then
+425af596e6babe54958e0d45224100337bb146eb (THE HEAD I STOOD ON: the joined head 5e31edd5 and the lead's two
+commits of record above it, kit/CLOCK.json, kit/PROGRESS.md and kit/REQUESTS.md alone). A SLIP OF MINE, in a
+message and not in the tree: the merge commit d960d846 names 5e31edd5 in its message; what it merged is
+425af596, which holds 5e31edd5. It holds too, by a fast forward, the roles' builder's one commit 8f992be5
+(tests/sim/boss/runner-ring.test.ts alone: its two calls of ringSpot hand the gates). FILES OF src/ MOVED BY ME against J 50 (a711675f): src/sim/boss/index.ts alone.
+A RULE MOVER: the lock of a Runner's ring. src/data/MANIFEST.json not moved.
+
+What it holds, red first, a thing a line:
+
+- THE LOCK (work/manager/BUILD-57.md l.10; red 1e2f80d9: 8 failed, 3 passed; mend b6f4b42b; tests 554f1996,
+  770c1f1a). `ringSpot` takes a seventh word, `gates: RingGates | null` (`{ bodyR, halfGapL, footing }`, made
+  by the exported `ringGates(state, bodyR)`). With it a spot is free where no prop makes a pocket (rule 2, as
+  before) AND neither gate is shut. A gate is shut where the Runner passes the wall there, by the roles' own
+  word (`runnerLeaves` of runner.ts, asked and not copied), farther from where it passes on bare ground than
+  half the drawn gap less its body. The ring slides the shortest way to the nearest free spot, in the same
+  reach (boss_arena_slide_keep_inside_L) and inside the same walls (rule 5's order is untouched: the walls
+  first). The props stay; the knight is never moved. The list of points the search looks at grows by each
+  solid grown by the Runner's body and set off as a gate's own place is, so it ends as before.
+  `lockSpot` hands the gates for a Runner's fight alone, on the warning's first tick and on each tick of it;
+  every other ring is found as it was (ringSpot with no gates is what it was, bit for bit: the four kept
+  files of ringSpot's tests are green unmoved).
+- WHERE NO SPOT IN REACH IS FREE (rule 4's way): the fewest props that make a pocket, of those the fewest
+  shut gates, the nearest of those. A PICK (below).
+- THE WALLS' SEAM: a solid of the map's own edge (class wall, gate) shuts no gate; a map's wall is read by the
+  bounds alone, through the footing (role.ts, footingOf).
+- tests/sim/boss/runner-lock.test.ts, 21 tests: THE CASE the roles' builder found (a small and a medium prop
+  on a gate's axis with its edge way_out_clear_L from the wall, before the top gate and the bottom): the law
+  (rule 2 alone leaves the ring round the knight and the gate shut; with the gates it slides to a spot with
+  both gates open and no pocket, and no place of a lattice nearer the knight is free); in the fight (the
+  would-be ring is at that spot from the warning's first tick, it locks there, knight and prop unmoved, the
+  Runner's body clear of the prop); a prop that shuts no gate moves nothing; every other kind of fight
+  the data holds (a giant, the Breaker and each other role, the first fight of each) has no gate;
+  rule 4's count first; rule 4's way with no free spot; the walls' seam.
+- MUTANTS (python3 /tmp/mut52.py, 17 changes of index.ts, each against the two new files): 16 red. The one
+  green is no change of the law: the two gates lie opposite each other, so setting the gates' edges off the
+  other way gives the same set of edges.
+
+MEASURED, BUILD-57 1 (d), "the locks of a Runner's ring that find no such spot, by field shape"
+(`RUNNER_LOCK=all nice -n 15 npx vitest run tests/sim/boss/runner-lock-sweep.test.ts`, 1 passed, 46.05 s;
+ringSpot with the gates at a knight's place on every step of a lattice over each Runner level's real field,
+seed 1 a level; the Runner's body 0.60 L, half the gap 0.60 L; the places are the measure's, not a player's):
+
+- Open Field: 88,661 places; a gate is shut at rule 2's own spot at 1,021 (1.2%); the ring slides for it at
+  all 1,021, 0.97 L from the knight at the median, 3.61 L at the most; NO SPOT at 0.
+- Walled Courtyard: 38,496 places; a gate is shut at rule 2's own spot at 1,696 (4.4%); the ring slides for
+  a gate at 8; NO SPOT at 2,040 (5.3%): a gate is left shut at 1,688, at every one of them by the map's wall
+  alone (the knight so near a wall that rule 5 lets the ring's edge pass it, and the gate's place lies beyond
+  the wall); a pocket is left at 352 (rule 4's, as before the gates).
+- Bridge: 29,179 places; a gate is shut at rule 2's own spot at 1,744 (6.0%); the ring slides for a gate at
+  1,589 (5.4%), 6.03 L at the median, 8.63 L at the most (where the map wall leaves no spot that gives the
+  keep-inside, rule 5); NO SPOT at 2,290 (7.8%): a gate is left shut at 155, none by a wall alone; a pocket
+  is left at 2,287.
+- The real loop, the roles' builder's locks (tests/sim/boss/runner-ring.test.ts, 4 seeds a level on 24
+  levels): before its test took the gates, 95 of 96 locks stood at rule 2's spot, so 1 of 96 slid for a gate.
+- NOT MEASURED BY ME: the hunt with the drawn gap (the rides in which a part of the Runner is outside the gap
+  as it passes the wall): the roles' builder's, on a head that holds this lock.
+
+PICKS, two, both marked in src/sim/boss/index.ts:
+
+1. l.493, `ringGates`: half the drawn gap is the Runner's own body radius, the narrowest gap that holds its
+   body whole (BUILD-57 l.9: "THE WIDTH is its painter's to state with the sheet, a marked pick under one
+   name. The plan gives a ring's gate none"; no name of the data holds it). So the lock keeps every class of
+   prop away from a gate's own place; a wider gap, once named, holds the small and the medium prop by itself
+   (the roles' sweep: 0.35 L and 0.42 L to the side). To undo: that one line.
+2. l.374, `ringSpot`: where no spot in reach is free, a pocket counts before a shut gate (BUILD-57 l.10 names
+   rule 4's way and no order between the two). No ring takes a pocket it did not take before for a gate's
+   sake. To undo: the one comparison marked at l.438.
+
+THE TEXT ON A BOSS'S BREAKABLE PARTS (asked 4:00 PM, mailed 4:25 PM, RULED 4:28 PM: my pick taken whole;
+nothing of it is built in my frame, the weapons' builder builds the part's own word, default NO Smite).
+MEASURED on 9f79bf0c by a real-loop scratch that is not in the tree (output kept at /tmp/j51_parts_measure.log;
+3 of 3 rides passed; the Greatsword's first row, 9 a plain hit):
+
+- the standard of land 1 (LA1.6), the slab of land 6 (part name `block`, LA6.4), the clapper of land 3:
+  ROT is laid and shown, and the next hit takes 9.72 (x 1.08); SHOCK is laid and shown, the next hit takes
+  10.08 (x 1.12) and spends it; CHILL lays nothing; SMITE acts: 10.08, `enemyHit.smite` true.
+- The standard's bar loses those amounts (it topples by damage); the slab and the clapper count hits, and
+  their bar is whole again after each.
+- The plan: BALANCE-build.md l.98 to l.106 hold no row for a part; l.89 "Elites, giants, bosses and lords all
+  qualify. An ordinary helper does not inherit its caller's class".
+- RULED: Rot and Shock as on any body, no Chill, NO Smite on every part that is a thing. The cost, a marked
+  pick of the lead's: a Smite hit takes 9 where it took 10.08 off the standard's bar. BESIDE, ruled to stand
+  as built: a hit on the slab or the clapper is counted as damage dealt though its bar never moves.
+
+MEASURED, the runs:
+
+- The flag's whole lattice, all lands, ALONE, on 770c1f1a (my last change of src/sim/boss), 4:45:54 PM to
+  5:17:02 PM MT: `STILL_KNIGHT=all nice -n 15 npx vitest run tests/sim/boss/still-knight-giants.test.ts
+  tests/sim/boss/still-knight-lands.test.ts tests/sim/boss/still-knight.test.ts -t "BUILD-55, point 3"`:
+  3 files; 52 passed, 0 failed, 22 skipped; 1866.03 s.
+- The boss folder on b6f4b42b, before the roles' test took the gates: 205 files, 1 failed
+  (runner-ring.test.ts, "expected 95 to be 96": the law moving), 3,678 passed, 10 skipped, 10 todo; 283.93 s.
+- THE WHOLE RUN, ALONE, on d960d846, 5:58:11 PM to 6:36:18 PM MT (`nice -n 15 npm test`, then
+  `npx tsc --noEmit`, then `npm run build`; log /tmp/g67.log): npm test exit 0: 1,092 of 1,092 files;
+  17,223 passed, 0 failed, 6 expected fail, 78 skipped, 15 todo; 2261.65 s. tsc exit 0. build exit 0.
+- The whole run before it, ALONE, on 6cb90927 (the bare cut 4948a563 under my lock), 5:17:39 PM to
+  5:57:54 PM MT (log /tmp/g66_barecut.log): 5 files failed, 1,087 passed; 16 tests failed, 17,216 passed. The
+  five are the cut's own pictures, the lead's five of 5:50 PM and no other: tests/ui/paint-hold-ride.test.ts,
+  tests/world/kit/ui_kit.test.ts, tests/world/kit/ui_kit.side.test.ts, tests/world/sheets/held.test.ts,
+  tests/world/sheets/passed.test.ts. Cured by the joined head, as the run above shows. tsc 0, build 0.
+- `node tools/picks.mjs --check`: exit 1, "work/PICKS.md is not what a fresh writing gives (1920 picks in 395
+  files)". Not mine to write; my two new marks are in that count's tree.
+- src/data/MANIFEST.json: `git diff --name-only a711675f HEAD -- src/data/MANIFEST.json` prints nothing.
+
+NOT DONE: the hunt of 1 (d) (the roles' builder's); the drawn gap's width by its name (its painter's; the
+stand-in is one line); nothing on the parts (ruled: nothing in my frame).
+
 ## J 50: R117'S UNION (the guard in boss.damage, with the enemies' clause, the weapons' reds, the lords' proof and the roles' Role.shut); the sixth word of a role's hit; the killing hit said where died() left the body; R113's other sender; land 1's lattice thin by rule (Dec 4, 2026, 4:21 PM MT)
 
 agent/boss-39. THE MEASURED CODE IS 9f79bf0c835c1d9f48e182bb2a63115eb3ed8255; this report alone lies above

@@ -1,9 +1,12 @@
 // What a pack is to the game: the JSON `npm run art` writes (pipeline/art/pack.mjs, PACK.md) and the
 // frames it names. This file holds no picture and asks for none: the tests and the bots read it freely.
-import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
+import type { FrameStand, WorldItem, WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 
-/** One frame of a sheet, as pack.json gives it. */
-export interface FrameInfo {
+/**
+ * One frame of a sheet, as pack.json gives it. `lies` and `top` (FrameStand) stand on a frame whose part's
+ * manifest says them, carried untouched by the packer; absent on every other frame.
+ */
+export interface FrameInfo extends Partial<FrameStand> {
   /** The index of its sheet in `sheets`. */
   readonly sheet: number;
   /** Its box in the sheet, in pixels (trimmed to its paint). */

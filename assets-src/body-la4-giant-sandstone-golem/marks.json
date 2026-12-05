@@ -1,0 +1,403 @@
+{
+ "made_by": [
+  "src/world/bodies/big/dev/build.py"
+ ],
+ "files": {
+  "assets-src/body-la4-giant-sandstone-golem/keys/move-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_move.png",
+   "sha256": "c58f1859b1bdbafb42bff4412f9f9fc0679b448c872cb72a776fde897fdec6fa"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/move-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_move.png",
+   "sha256": "c58f1859b1bdbafb42bff4412f9f9fc0679b448c872cb72a776fde897fdec6fa"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/move-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_move.png",
+   "sha256": "c58f1859b1bdbafb42bff4412f9f9fc0679b448c872cb72a776fde897fdec6fa"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/move-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_move.png",
+   "sha256": "c58f1859b1bdbafb42bff4412f9f9fc0679b448c872cb72a776fde897fdec6fa"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/move-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_move.png",
+   "sha256": "c58f1859b1bdbafb42bff4412f9f9fc0679b448c872cb72a776fde897fdec6fa"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/move-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_move.png",
+   "sha256": "c58f1859b1bdbafb42bff4412f9f9fc0679b448c872cb72a776fde897fdec6fa"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/move-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_move.png",
+   "sha256": "c58f1859b1bdbafb42bff4412f9f9fc0679b448c872cb72a776fde897fdec6fa"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/move-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_move.png",
+   "sha256": "c58f1859b1bdbafb42bff4412f9f9fc0679b448c872cb72a776fde897fdec6fa"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/move-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_move.png",
+   "sha256": "c58f1859b1bdbafb42bff4412f9f9fc0679b448c872cb72a776fde897fdec6fa"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/move-4.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_move.png",
+   "sha256": "c58f1859b1bdbafb42bff4412f9f9fc0679b448c872cb72a776fde897fdec6fa"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/move-4.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_move.png",
+   "sha256": "c58f1859b1bdbafb42bff4412f9f9fc0679b448c872cb72a776fde897fdec6fa"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/move-4.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_move.png",
+   "sha256": "c58f1859b1bdbafb42bff4412f9f9fc0679b448c872cb72a776fde897fdec6fa"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/rest-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_rest.png",
+   "sha256": "3e52a8470ef6de66d1355a7f3011b87e59504766c20d57ce6741c1f638531350"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/rest-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_rest.png",
+   "sha256": "3e52a8470ef6de66d1355a7f3011b87e59504766c20d57ce6741c1f638531350"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/rest-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_rest.png",
+   "sha256": "3e52a8470ef6de66d1355a7f3011b87e59504766c20d57ce6741c1f638531350"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/rest-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_rest.png",
+   "sha256": "3e52a8470ef6de66d1355a7f3011b87e59504766c20d57ce6741c1f638531350"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/rest-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_rest.png",
+   "sha256": "3e52a8470ef6de66d1355a7f3011b87e59504766c20d57ce6741c1f638531350"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/rest-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_rest.png",
+   "sha256": "3e52a8470ef6de66d1355a7f3011b87e59504766c20d57ce6741c1f638531350"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/open-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_opening.png",
+   "sha256": "38a3fd259059c55076236b2646a9c6e40b763bec2bb0fdfab8948216fef055a3"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/open-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_opening.png",
+   "sha256": "38a3fd259059c55076236b2646a9c6e40b763bec2bb0fdfab8948216fef055a3"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/open-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_opening.png",
+   "sha256": "38a3fd259059c55076236b2646a9c6e40b763bec2bb0fdfab8948216fef055a3"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/open-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_opening.png",
+   "sha256": "38a3fd259059c55076236b2646a9c6e40b763bec2bb0fdfab8948216fef055a3"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/open-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_opening.png",
+   "sha256": "38a3fd259059c55076236b2646a9c6e40b763bec2bb0fdfab8948216fef055a3"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/open-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_opening.png",
+   "sha256": "38a3fd259059c55076236b2646a9c6e40b763bec2bb0fdfab8948216fef055a3"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/flinch-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_flinch.png",
+   "sha256": "e0f0b0012ac42d54a64b38fa8936543d87ea868be3b807966741c24cd59ba878"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/flinch-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_flinch.png",
+   "sha256": "e0f0b0012ac42d54a64b38fa8936543d87ea868be3b807966741c24cd59ba878"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/flinch-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_flinch.png",
+   "sha256": "e0f0b0012ac42d54a64b38fa8936543d87ea868be3b807966741c24cd59ba878"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/flinch-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_flinch.png",
+   "sha256": "e0f0b0012ac42d54a64b38fa8936543d87ea868be3b807966741c24cd59ba878"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/flinch-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_flinch.png",
+   "sha256": "e0f0b0012ac42d54a64b38fa8936543d87ea868be3b807966741c24cd59ba878"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/flinch-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_flinch.png",
+   "sha256": "e0f0b0012ac42d54a64b38fa8936543d87ea868be3b807966741c24cd59ba878"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/shove-tell-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shovetell.png",
+   "sha256": "178eff123feaba0cf0407c03b24524a7648f682f8da31f96f9bdeeac28dbf767"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/shove-tell-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shovetell.png",
+   "sha256": "178eff123feaba0cf0407c03b24524a7648f682f8da31f96f9bdeeac28dbf767"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/shove-tell-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shovetell.png",
+   "sha256": "178eff123feaba0cf0407c03b24524a7648f682f8da31f96f9bdeeac28dbf767"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/shove-tell-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shovetell.png",
+   "sha256": "178eff123feaba0cf0407c03b24524a7648f682f8da31f96f9bdeeac28dbf767"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/shove-tell-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shovetell.png",
+   "sha256": "178eff123feaba0cf0407c03b24524a7648f682f8da31f96f9bdeeac28dbf767"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/shove-tell-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shovetell.png",
+   "sha256": "178eff123feaba0cf0407c03b24524a7648f682f8da31f96f9bdeeac28dbf767"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/shove-tell-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shovetell.png",
+   "sha256": "178eff123feaba0cf0407c03b24524a7648f682f8da31f96f9bdeeac28dbf767"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/shove-tell-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shovetell.png",
+   "sha256": "178eff123feaba0cf0407c03b24524a7648f682f8da31f96f9bdeeac28dbf767"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/shove-tell-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shovetell.png",
+   "sha256": "178eff123feaba0cf0407c03b24524a7648f682f8da31f96f9bdeeac28dbf767"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/shove-strike-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shovestrike.png",
+   "sha256": "ddca58726203ab796b63c98db5154f97d728586813cff2bd12aa25d8eeefaaeb"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/shove-strike-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shovestrike.png",
+   "sha256": "ddca58726203ab796b63c98db5154f97d728586813cff2bd12aa25d8eeefaaeb"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/shove-strike-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shovestrike.png",
+   "sha256": "ddca58726203ab796b63c98db5154f97d728586813cff2bd12aa25d8eeefaaeb"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/shove-recovery-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shoverecovery.png",
+   "sha256": "b5c190a6e4c6a3d38997d4a749e3b3562086a2a56101b0050cac39793a2e1832"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/shove-recovery-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shoverecovery.png",
+   "sha256": "b5c190a6e4c6a3d38997d4a749e3b3562086a2a56101b0050cac39793a2e1832"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/shove-recovery-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shoverecovery.png",
+   "sha256": "b5c190a6e4c6a3d38997d4a749e3b3562086a2a56101b0050cac39793a2e1832"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/shove-recovery-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shoverecovery.png",
+   "sha256": "b5c190a6e4c6a3d38997d4a749e3b3562086a2a56101b0050cac39793a2e1832"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/shove-recovery-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shoverecovery.png",
+   "sha256": "b5c190a6e4c6a3d38997d4a749e3b3562086a2a56101b0050cac39793a2e1832"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/shove-recovery-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shoverecovery.png",
+   "sha256": "b5c190a6e4c6a3d38997d4a749e3b3562086a2a56101b0050cac39793a2e1832"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/shove-recovery-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shoverecovery.png",
+   "sha256": "b5c190a6e4c6a3d38997d4a749e3b3562086a2a56101b0050cac39793a2e1832"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/shove-recovery-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shoverecovery.png",
+   "sha256": "b5c190a6e4c6a3d38997d4a749e3b3562086a2a56101b0050cac39793a2e1832"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/shove-recovery-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_shoverecovery.png",
+   "sha256": "b5c190a6e4c6a3d38997d4a749e3b3562086a2a56101b0050cac39793a2e1832"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/slam-tell-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamtell.png",
+   "sha256": "e46881cf0ac08cef591d91faeb1642d1536ff40a61d549ec715b82d1dd68a978"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/slam-tell-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamtell.png",
+   "sha256": "e46881cf0ac08cef591d91faeb1642d1536ff40a61d549ec715b82d1dd68a978"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/slam-tell-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamtell.png",
+   "sha256": "e46881cf0ac08cef591d91faeb1642d1536ff40a61d549ec715b82d1dd68a978"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/slam-tell-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamtell.png",
+   "sha256": "e46881cf0ac08cef591d91faeb1642d1536ff40a61d549ec715b82d1dd68a978"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/slam-tell-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamtell.png",
+   "sha256": "e46881cf0ac08cef591d91faeb1642d1536ff40a61d549ec715b82d1dd68a978"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/slam-tell-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamtell.png",
+   "sha256": "e46881cf0ac08cef591d91faeb1642d1536ff40a61d549ec715b82d1dd68a978"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/slam-tell-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamtell.png",
+   "sha256": "e46881cf0ac08cef591d91faeb1642d1536ff40a61d549ec715b82d1dd68a978"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/slam-tell-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamtell.png",
+   "sha256": "e46881cf0ac08cef591d91faeb1642d1536ff40a61d549ec715b82d1dd68a978"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/slam-tell-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamtell.png",
+   "sha256": "e46881cf0ac08cef591d91faeb1642d1536ff40a61d549ec715b82d1dd68a978"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/slam-strike-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamstrike.png",
+   "sha256": "91869f2137888691b55c538549fe1d2f4d033afa9b4e1647dbf291b0b7b5afa9"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/slam-strike-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamstrike.png",
+   "sha256": "91869f2137888691b55c538549fe1d2f4d033afa9b4e1647dbf291b0b7b5afa9"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/slam-strike-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamstrike.png",
+   "sha256": "91869f2137888691b55c538549fe1d2f4d033afa9b4e1647dbf291b0b7b5afa9"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/slam-recovery-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamrecovery.png",
+   "sha256": "be9d99f464114216a4e6d55fff0b584418876295ad7bb8a40faac1bab49a36f2"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/slam-recovery-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamrecovery.png",
+   "sha256": "be9d99f464114216a4e6d55fff0b584418876295ad7bb8a40faac1bab49a36f2"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/slam-recovery-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamrecovery.png",
+   "sha256": "be9d99f464114216a4e6d55fff0b584418876295ad7bb8a40faac1bab49a36f2"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/slam-recovery-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamrecovery.png",
+   "sha256": "be9d99f464114216a4e6d55fff0b584418876295ad7bb8a40faac1bab49a36f2"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/slam-recovery-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamrecovery.png",
+   "sha256": "be9d99f464114216a4e6d55fff0b584418876295ad7bb8a40faac1bab49a36f2"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/slam-recovery-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamrecovery.png",
+   "sha256": "be9d99f464114216a4e6d55fff0b584418876295ad7bb8a40faac1bab49a36f2"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/slam-recovery-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamrecovery.png",
+   "sha256": "be9d99f464114216a4e6d55fff0b584418876295ad7bb8a40faac1bab49a36f2"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/slam-recovery-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamrecovery.png",
+   "sha256": "be9d99f464114216a4e6d55fff0b584418876295ad7bb8a40faac1bab49a36f2"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/slam-recovery-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_slamrecovery.png",
+   "sha256": "be9d99f464114216a4e6d55fff0b584418876295ad7bb8a40faac1bab49a36f2"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/death-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deatha.png",
+   "sha256": "ae7ee24457c9ca5993a56a64c89da4a9139afd5d3342c4612a3521bf58a88e08"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/death-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deatha.png",
+   "sha256": "ae7ee24457c9ca5993a56a64c89da4a9139afd5d3342c4612a3521bf58a88e08"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/death-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deatha.png",
+   "sha256": "ae7ee24457c9ca5993a56a64c89da4a9139afd5d3342c4612a3521bf58a88e08"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/death-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deatha.png",
+   "sha256": "ae7ee24457c9ca5993a56a64c89da4a9139afd5d3342c4612a3521bf58a88e08"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/death-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deatha.png",
+   "sha256": "ae7ee24457c9ca5993a56a64c89da4a9139afd5d3342c4612a3521bf58a88e08"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/death-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deatha.png",
+   "sha256": "ae7ee24457c9ca5993a56a64c89da4a9139afd5d3342c4612a3521bf58a88e08"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/death-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deatha.png",
+   "sha256": "ae7ee24457c9ca5993a56a64c89da4a9139afd5d3342c4612a3521bf58a88e08"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/death-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deatha.png",
+   "sha256": "ae7ee24457c9ca5993a56a64c89da4a9139afd5d3342c4612a3521bf58a88e08"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/death-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deatha.png",
+   "sha256": "ae7ee24457c9ca5993a56a64c89da4a9139afd5d3342c4612a3521bf58a88e08"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/death-4.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deathb.png",
+   "sha256": "bb226f454c10d30ac0099a3c9c7a7a2c551690112aedcc0e42b83b3b1a09106f"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/death-4.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deathb.png",
+   "sha256": "bb226f454c10d30ac0099a3c9c7a7a2c551690112aedcc0e42b83b3b1a09106f"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/death-4.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deathb.png",
+   "sha256": "bb226f454c10d30ac0099a3c9c7a7a2c551690112aedcc0e42b83b3b1a09106f"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/death-5.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deathb.png",
+   "sha256": "bb226f454c10d30ac0099a3c9c7a7a2c551690112aedcc0e42b83b3b1a09106f"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/death-5.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deathb.png",
+   "sha256": "bb226f454c10d30ac0099a3c9c7a7a2c551690112aedcc0e42b83b3b1a09106f"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/death-5.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deathb.png",
+   "sha256": "bb226f454c10d30ac0099a3c9c7a7a2c551690112aedcc0e42b83b3b1a09106f"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/death-6.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deathb.png",
+   "sha256": "bb226f454c10d30ac0099a3c9c7a7a2c551690112aedcc0e42b83b3b1a09106f"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/death-6.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deathb.png",
+   "sha256": "bb226f454c10d30ac0099a3c9c7a7a2c551690112aedcc0e42b83b3b1a09106f"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/death-6.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t1_deathb.png",
+   "sha256": "bb226f454c10d30ac0099a3c9c7a7a2c551690112aedcc0e42b83b3b1a09106f"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/entry-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t2_entry.png",
+   "sha256": "0ea6ba55688e9810069277451c280cc2048273505f56182f4cdadc7560976a6d"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/entry-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t2_entry.png",
+   "sha256": "0ea6ba55688e9810069277451c280cc2048273505f56182f4cdadc7560976a6d"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/entry-1.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t2_entry.png",
+   "sha256": "0ea6ba55688e9810069277451c280cc2048273505f56182f4cdadc7560976a6d"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/entry-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t2_entry.png",
+   "sha256": "0ea6ba55688e9810069277451c280cc2048273505f56182f4cdadc7560976a6d"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/entry-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t2_entry.png",
+   "sha256": "0ea6ba55688e9810069277451c280cc2048273505f56182f4cdadc7560976a6d"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/entry-2.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t2_entry.png",
+   "sha256": "0ea6ba55688e9810069277451c280cc2048273505f56182f4cdadc7560976a6d"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/keys/entry-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t2_entry.png",
+   "sha256": "0ea6ba55688e9810069277451c280cc2048273505f56182f4cdadc7560976a6d"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/edge/entry-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t2_entry.png",
+   "sha256": "0ea6ba55688e9810069277451c280cc2048273505f56182f4cdadc7560976a6d"
+  },
+  "assets-src/body-la4-giant-sandstone-golem/flash/entry-3.png": {
+   "original": "assets-src/body-la4-giant-sandstone-golem/original/t2_entry.png",
+   "sha256": "0ea6ba55688e9810069277451c280cc2048273505f56182f4cdadc7560976a6d"
+  }
+ }
+}

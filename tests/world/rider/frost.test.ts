@@ -21,7 +21,10 @@ const ROOT = join(__dirname, '..', '..', '..');
 const read = (rel: string): string => readFileSync(join(ROOT, rel), 'utf8');
 const KEYS = [...rig.gallop, ...rig.halt, ...rig.rear];
 // the ranks that are cut today (frost-marks.json, `cut.ranks`): the tests hold each of them, and none by a typed count
-const marks = JSON.parse(read('assets-src/mount-destrier/frost-marks.json')) as { cut: { ranks: Record<string, { take: string }>; holeWithinPx: number; seamLevels: number; seamShareOfAWidePixel: number } };
+const marks = JSON.parse(read('assets-src/mount-destrier/frost-marks.json')) as {
+  takes: Record<string, { file: string; apart?: { name: string }[] }>;
+  cut: { ranks: Record<string, { take: string }>; holeWithinPx: number; seamLevels: number; seamShareOfAWidePixel: number; apartWithinPx: number; apartSizeShare: number };
+};
 const RANKS = Object.keys(marks.cut.ranks).map(Number).sort((a, b) => a - b);
 const LEAST = RANKS[0]!;
 
@@ -103,8 +106,9 @@ describe('the painter with the frost', () => {
 describe('the frost as it is cut', () => {
   const part = JSON.parse(read('assets-src/mount-destrier/part.json')) as { size: { px: number; L: number }; frames: { name: string; file: string; anchor: number[]; from: string }[] };
   const level = JSON.parse(read('assets-src/rider/proof/level.json')) as { windows: { wide: { rider: { pxPerL: number } } } };
-  type Key = { nostril: number[]; hole: number[]; holeFromNostrilPx: number; seamPixels: number; changedOutsideTheFrame: number; framePixels: number };
-  const proof = JSON.parse(read('assets-src/mount-destrier/proof/frost-cut.json')) as { holeWithinPx: number; seamLevels: number; madeFrom: { sha256: string }; ranks: Record<string, { take: string; keys: Record<string, Key> }> };
+  type Key = { nostril: number[]; hole: number[]; holeFromNostrilPx: number; seamPixels: number; changedOutsideTheFrame: number; outsideWorstLevels: number; framePixels: number };
+  type Apart = { name: string; middleApartPx: number; widthShare: number; heightShare: number };
+  const proof = JSON.parse(read('assets-src/mount-destrier/proof/frost-cut.json')) as { holeWithinPx: number; seamLevels: number; madeFrom: { sha256: string }; ranks: Record<string, { take: string; apart?: Apart[]; keys: Record<string, Key> }> };
 
   it('holds, for each rank that is cut, one frame and one white shape for every key of the horse, each from its take', () => {
     for (const rank of RANKS) {
@@ -151,7 +155,39 @@ describe('the frost as it is cut', () => {
       for (const [key, k] of Object.entries(proof.ranks[String(rank)]!.keys)) {
         expect(k.framePixels, `rank ${rank} ${key}`).toBeGreaterThan(0);
         expect(k.seamPixels, `rank ${rank} ${key}`).toBeLessThanOrEqual(most);
+        // outside its frame a frame changes nothing: there the key under its own edge is the picture, to the same levels
+        expect(k.outsideWorstLevels, `rank ${rank} ${key}`).toBeLessThanOrEqual(proof.seamLevels);
         expect(k.changedOutsideTheFrame, `rank ${rank} ${key}`).toBe(0);
+      }
+    }
+  });
+
+  // The tool's sheet does not keep, on its figure of the ice alone, the distance of a piece that stands apart from
+  // the muzzle's frost (the horns of the second rank, the crown of the third): the build sets it where the take's own
+  // head wears it (assets-src/mount-destrier/frostcut.py, `apart`; the marks' note says the measure on take 3)
+  it('sets a piece of ice that stands apart from the muzzle where the take\'s own head wears it, at the head\'s size', () => {
+    let pieces = 0;
+    for (const rank of RANKS) {
+      const named = (marks.takes[marks.cut.ranks[String(rank)]!.take]!.apart ?? []).map((a) => a.name);
+      const got = proof.ranks[String(rank)]!.apart ?? [];
+      expect(got.map((a) => a.name), `rank ${rank}`).toEqual(named);
+      for (const a of got) {
+        pieces++;
+        expect(a.middleApartPx, `rank ${rank} ${a.name}`).toBeLessThanOrEqual(marks.cut.apartWithinPx);
+        expect(Math.abs(a.widthShare - 1), `rank ${rank} ${a.name}`).toBeLessThanOrEqual(marks.cut.apartSizeShare);
+        expect(Math.abs(a.heightShare - 1), `rank ${rank} ${a.name}`).toBeLessThanOrEqual(marks.cut.apartSizeShare);
+      }
+    }
+    // every rank above the least wears such a piece (game-plan/GAME-PLAN-systems.md l.333: `Rime Horns: ice horns and icicle beard`, `Winter Crown: ice crown`)
+    expect(pieces).toBe(RANKS.length - 1);
+  });
+
+  it('grows with its rank: on every key a rank\'s frame holds more paint than the frame of the rank under it', () => {
+    expect(RANKS.length).toBeGreaterThan(1);
+    for (let i = 1; i < RANKS.length; i++) {
+      for (const key of KEYS) {
+        const under = proof.ranks[String(RANKS[i - 1])]!.keys[key]!.framePixels;
+        expect(proof.ranks[String(RANKS[i])]!.keys[key]!.framePixels, `rank ${RANKS[i]} ${key}`).toBeGreaterThan(under);
       }
     }
   });

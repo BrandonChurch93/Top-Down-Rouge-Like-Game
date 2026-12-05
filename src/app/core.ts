@@ -54,6 +54,7 @@ import { settlementOf } from './settle';
 import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
 import type { Banner } from '../ui/binders/g2/trouble';
+import { LAND_REFUSED, PLATE_MOMENT, TRY_AGAIN } from '../ui/land-refused';
 import { createStore } from './store';
 import type { MotionWord, Store } from './store';
 import type { Modules } from '../sim/contract/index';
@@ -238,6 +239,20 @@ export interface Core {
   onStep: ((state: State, events: readonly SimEvent[]) => void) | null;
   /** Called when a run starts: the scene is reset. */
   onRun: (() => void) | null;
+  /**
+   * Called at the press that starts a level, with the level, where the page asks the door for its land before
+   * the ride (R119, the lead's ruling of Dec 4, 2026, 2:58 PM MT: "every pack that level draws from ... must
+   * stand"). The page answers by `landAnswer`. Null: no page asks, and the press rides at once (Node, a tool).
+   */
+  onLandAsk: ((level: string) => void) | null;
+  /** True from that press until the page has answered: the screen before (or the plate) stays and takes no press. */
+  asking(): boolean;
+  /** The level whose land did not load while the plate of it stands (src/ui/land-refused.ts); null else. */
+  refused(): string | null;
+  /** The screen the press came from, where the view's BACK leads: `screen()` as it is with no view of a land that did not load. */
+  under(): ScreenNow;
+  /** The page's answer to `onLandAsk`: the land stands and the ride pressed begins, or it does not and the plate stands. */
+  landAnswer(stands: boolean): void;
   /** Called with the account's export code where a banner's Export code is pressed: the page hands it to the player. */
   onExport: ((code: string) => void) | null;
 }
@@ -529,6 +544,8 @@ export function createCore(options: CoreOptions): Core {
   }
   function begin(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string): void {
     endPacksRun();
+    // A ride begun stands: no land is waited for any more and no plate stands (a tool's door may begin one over either).
+    wanted = null; landAsked = false; plate = false;
     sim = createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     ours = false;
     last = { start: structuredClone(start), capRow };
@@ -549,6 +566,50 @@ export function createCore(options: CoreOptions): Core {
     store.countRun();
     sounds.runBegins(start);
     core.onRun?.();
+  }
+
+  // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): NO RIDE BEGINS ON STAND-INS OF A PACK THAT EXISTS.
+  // "(a) At the press that starts a level, every pack that level draws from (the common pack and the land's)
+  // must stand ... If it still does not stand the level does not start and nothing of a ride is written. (b)
+  // Then your plate of the kit's own parts stands over the screen before ... TRY AGAIN asks the door again, as
+  // often as pressed." The page asks the door (`onLandAsk`, src/app/world.ts `ask`) and answers (`landAnswer`).
+  // The second ruling (6:16 PM MT): the plate is a view of its own, a screen (src/ui/land-refused.ts), and its
+  // BACK leads to the screen the press came from, which stands as it stood.
+  // PICKS (the ruling says "the press that starts a level"):
+  // 1. A tool's door is no press: `rideAt`, `startRun` and a ride played back begin at once, as before (a
+  //    proof, a check and a record are made by them, and they name their own start).
+  // 2. Pause's Restart is not asked: the same level begins again, and its land stood for the ride it leaves.
+  /** The ride a press began and the land it waits for; null where none waits and no plate stands. */
+  let wanted: { level: string; go: () => void } | null = null;
+  let landAsked = false;
+  /** The plate stands: the door answered no, and until the land stands or the player goes back. */
+  let plate = false;
+  function atPress(level: string, go: () => void): void {
+    const ask = core.onLandAsk;
+    if (ask === null) { go(); return; }
+    wanted = { level, go };
+    landAsked = true;
+    ask(level);
+  }
+  /**
+   * The view's two actions: the door asked again, and the way back. No control of another screen is one of its own.
+   * BACK (the second ruling of Dec 4, 2026, 6:16 PM MT: "BACK leads ... to the screen the press came from ...
+   * after BACK the screen stands as it stood"): the view goes, and nothing of the screen the press came from
+   * was touched while it stood: its place, its view, its way back, a ride that ended under it.
+   */
+  function actOnPlate(control: string): Taken {
+    if (wanted === null) return 'none';
+    if (control === TRY_AGAIN) {
+      const ask = core.onLandAsk;
+      if (ask === null) { const go = wanted.go; wanted = null; plate = false; go(); return 'screen'; }
+      landAsked = true;
+      ask(wanted.level);
+      return 'screen';
+    }
+    if (control !== BACK) return 'none';
+    wanted = null;
+    plate = false;
+    return 'screen';
   }
 
   /** A run started from a screen: the seed is the page's, moved on by the count of runs (src/core/rng.ts), or the one given once. */
@@ -838,7 +899,12 @@ export function createCore(options: CoreOptions): Core {
       case 'deed': {
         // Ruling O2: on the first launch the Title's Ride goes straight into the level.
         // A page that reads only starts no ride (exact-rules l.129, H6).
-        if (step.deed.type === DEED.ride) { if (readsOnly()) return 'none'; ride(id === 'title', step.deed); return 'screen'; }
+        if (step.deed.type === DEED.ride) {
+          if (readsOnly()) return 'none';
+          const deed = step.deed, first = id === 'title';
+          atPress(String(deed.level), () => ride(first, deed));
+          return 'screen';
+        }
         if (!done(step.deed)) return 'none';
         if (step.then === 'back') return back();
         if (step.then === 'stay') {
@@ -918,7 +984,7 @@ export function createCore(options: CoreOptions): Core {
       // only starts no ride (l.129, H6). Where this window's family holds no Loadout, today's road: the ride at once.
       if (control === 'run.result.retry') {
         if (readsOnly()) return 'none';
-        if (land === null || !toLoadout(land, level)) { store.setHasSave(true); ride(false); }
+        if (land === null || !toLoadout(land, level)) atPress(firstRideStart(data).level, () => { store.setHasSave(true); ride(false); });
         return 'screen';
       }
       // "Ordinary Victory Next opens the next level's Loadout" (l.89, F6).
@@ -1107,7 +1173,7 @@ export function createCore(options: CoreOptions): Core {
   const GROOVE_ENDS = [0, 1] as const;
   /** Core.shut. Nothing is changed by the asking: a reducer's answer is a step, and no step is taken here. */
   function shut(control: string): boolean {
-    if (fixed !== null || (sim !== null && !aside)) return false;
+    if (fixed !== null || wanted !== null || (sim !== null && !aside)) return false;
     if (menu.id === SETTINGS) {
       if (control === SETTINGS_EXPORT) return saves === null || readsOnly();
       if (!readsOnly()) return false;
@@ -1361,20 +1427,38 @@ export function createCore(options: CoreOptions): Core {
     if (event === ASKED && sim !== null) await saves.checkpoint(sim.saved(), PAUSED);
   });
 
+  /** The screen that stands, the plate of a land that did not load aside. */
+  function beneath(): ScreenNow {
+    if (fixed !== null) return { ...fixed };
+    if (sim !== null && !aside) return runScreen(sim.state, ui);
+    sync();
+    return menu.id === 'title' ? at('title', titleMoment()) : { ...menu };
+  }
+
   const core: Core = {
     data,
     store,
     onStep: null,
     onRun: null,
-    onExport: null,
-    screen() {
-      if (fixed !== null) return { ...fixed };
-      if (sim !== null && !aside) return runScreen(sim.state, ui);
-      sync();
-      return menu.id === 'title' ? at('title', titleMoment()) : { ...menu };
+    onLandAsk: null,
+    asking: () => landAsked,
+    refused: () => (wanted !== null && plate ? wanted.level : null),
+    under: () => beneath(),
+    landAnswer(stands) {
+      if (!landAsked || wanted === null) return;
+      landAsked = false;
+      if (!stands) { plate = true; return; }
+      const go = wanted.go;
+      wanted = null;
+      plate = false;
+      go();
     },
+    onExport: null,
+    // The view of a land that did not load is a screen of its own, and stays while the door is asked again.
+    screen: () => (wanted !== null && plate ? at(LAND_REFUSED, PLATE_MOMENT) : beneath()),
     fixed: () => fixed !== null,
     openScreen(id, moment) {
+      wanted = null; landAsked = false; plate = false;
       // The two routes of the gate open here: the Title of a first launch and the Title of a save.
       if (id === 'title' && (moment === undefined || moment === 'first_ride' || moment === 'returning_main')) {
         if (moment !== undefined) store.setHasSave(moment === 'returning_main');
@@ -1392,6 +1476,7 @@ export function createCore(options: CoreOptions): Core {
       fixed = at(id, moment ?? id);
     },
     openLive(id, moment) {
+      wanted = null; landAsked = false; plate = false;
       if (sim !== null) { sim = null; ui = freshRunUi(); endPacksRun(); }
       aside = false;
       toMain();
@@ -1449,6 +1534,9 @@ export function createCore(options: CoreOptions): Core {
     saveStands: () => (saves === null ? null : saves.status()),
     act(control, along) {
       if (fixed !== null) return 'none';
+      // The land is asked for: nothing takes a press. The plate stands: its two actions, and nothing under it.
+      if (landAsked) return 'none';
+      if (wanted !== null) return actOnPlate(control);
       if (playback && sim !== null) return 'none';
       return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along);
     },

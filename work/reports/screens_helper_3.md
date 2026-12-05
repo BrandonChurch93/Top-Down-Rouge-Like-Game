@@ -2,6 +2,230 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE CARD'S COPY FREED AT A RIDE'S TELLING, BUILT ON ONE SWITCH (Dec 4, 2026, written 5:19 PM MT, the runs added 6:08 PM MT)
+
+(The head of this entry first read 5:22 PM MT: it was written at 5:19:31 PM by the machine's clock, a time typed
+before the clock was read. My slip.)
+
+RULED by the lead, 5:04 PM MT: "YES, BUILD THE ONE PICK on origin/trial/t42 4948a563 for the round after, red
+first: at the ride's telling the loader frees the card's copy of the kit's rows of over and of every single
+picture, by the library's own call (the kit keeps the picture; it is laid again in the frame it is drawn);
+nothing a going or a standing ride draws is touched." "NOT the rows of run." "ONE CONDITION: the freeing hangs
+on ONE named word (a switch, on by default)."
+
+WHAT IS BUILT (branch agent/screens-3-packs, on origin/trial/t42 4948a563 by the merge 2a8808c28):
+- src/ui/paint.ts: `export const CARD_FREED_AT_RIDE = true` (THE SWITCH: one word, one line to turn off) and
+  `kitOf(register, io, frees = CARD_FREED_AT_RIDE)`. In `Kit.hold`, when the word told is a ride's and the
+  pictures of that time have come: for every picture the kit holds that `heldIn(register, 'run')` does not name
+  (the rows of over still held, and every single picture held), `texture.source.unload()`, the call the library
+  itself makes on a picture not drawn for 60 s. The kit keeps the picture and gives the same texture, so no part
+  is its stand-in; the library lays it on the card again in the frame that first draws it. A ride told again
+  (a screen of over behind a pause was closed) frees again. A single picture asked for after the telling is not
+  touched until a ride is next told. `over` and `menus` free nothing. No row of a ride is touched.
+- tests/ui/paint-card.test.ts, 9 tests, a clause each, on a made-up register (the library's call is counted by
+  the source's own event `unload`). RED FIRST: 157e59d75, 6 of 9 red, 5:07 PM MT. GREEN: 5efa1c220, 9 of 9.
+  The red control is the switch off: a ride told frees nothing.
+
+NAMED FAULT (the lead's words): the frame in which the pictures of over are laid again was measured on software
+GL alone (no cost seen over the spread of the frames; 3 pictures, 0.5 MB, at Defeat on the upright phone); A
+PHONE'S TIME IS UNKNOWN. The answer to a phone's finding is one line: `CARD_FREED_AT_RIDE = false`.
+ALSO NAMED: (1) a single picture is freed with the rows of over, as picked and ruled ("of every single
+picture"); the screens of a standing ride that draw singles (Level up, the chest) lay them on the card again in
+their first frame, as they do today after the library's 60 s. The HUD's one single (0.5 MB) is laid again in the
+ride's first frame. (2) In the register committed on this head `floor.iron` (6 MB) is a row of over and is
+Level up's frame's floor: it is freed and laid again at Level up until the kit's c5199602 and the sheets' pack
+are on the head (then it is a ride's row and is not touched).
+
+THE PROOF, MEASURED 5:06 to 5:14 PM MT on my machine (niced; headless Chromium, software GL, NO CARD; the built
+page of each tree; the scratch probe of the entry below, not in the tree: every screen's first moment shown, so
+all pictures lie on the card; then the stored ride la1-1-none-seed-3 through `showcase.loadReplay`; MB held by
+the packs' builder's count; in every row the peak so far is the held of that row):
+                    the ride's first count / after Level up's first frames / after Defeat's first frames
+  upright phone  before (2a8808c28)  214.2 / 221.8 / 235.0     after (5efa1c220)  185.1 / 201.5 / 217.6
+  iPad           before              225.7 / 232.5 / 237.9     after              185.7 / 201.9 / 210.7
+  wide           before              224.7 / 228.3 / 235.0     after              184.8 / 197.8 / 207.9
+  sideways phone before              214.5 / 220.9 / 228.0     after              185.4 / 194.6 / 211.1
+At the ride's first count, after: kit rows of over 0 on the card in all four (before: 15 in 15.3, 17 in 24.4,
+28 in 24.3, 14 in 14.7 MB); singles 1 in 0.5 (before 25 in 14.3, 28 in 16.1, 28 in 16.1, 26 in 14.9); kit rows
+of run as before (76 in 50.3, 79 in 50.4, 78 in 50.0, 79 in 50.4). No page error in any of the eight.
+The first frames, ms, one sample each (the "before" samples were taken beside a vitest file and tsc of mine and
+are NOT a clean time; the "after" four ran with nothing beside): Level up before 1,538 / 1,309 / 813 / 1,193,
+after 1,554 / 1,401 / 861 / 1,151 (upright, iPad, wide, sideways); Defeat before 1,503 (beside a vitest) / 865
+/ 611 / 804, after 795 / 848 / 520 / 745. Level up's first frame lays, after: upright 16.4 MB (7.7 before:
+floor.iron 6 MB and the hand's singles laid again), iPad 16.1 (6.8), wide 13.0 (3.7), sideways 9.2 (6.4).
+THE AIM OF 189 MB: the first count is under it in all four windows; the ride's peak (after Defeat) is not:
+207.9 to 217.6. What is over it then is the kit's rows of run (50 MB, ruled: stay) and what Level up and Defeat
+lay again.
+
+THE RUNS, MEASURED on my machine, niced:
+- THE WHOLE `npm test` on 5711e22ac (my code and this report on the bare cut 4948a563), ALONE, nothing beside
+  it: 5:19:43 to 5:58:35 PM MT. plan-values passed, tsc 0; 1,091 files, 5 failed, 1,086 passed; 17,318 tests:
+  16 failed, 17,204 passed, 6 expected fail, 77 skipped, 15 todo. The five red files are the five the lead
+  named at 5:50 PM MT as the cut's own pictures (tests/world/sheets/held and passed, tests/world/kit/ui_kit and
+  ui_kit.side, tests/ui/paint-hold-ride, 12 of its 18), and no other.
+- c950397a3 = 5711e22ac + the merge of origin/trial/t42 425af596 (the joined head 5e31edd5 and main's
+  1ef7bfec, three paths of kit/), no conflict; src/data/MANIFEST.json equal to the trial's. On it: tsc 0; the
+  quick list with tests/world/sheets (tests/ui, tests/app, tests/packs, tests/doorways, tests/world/kit,
+  tests/world/sheets and four files), 5:59:09 to 6:06:49 PM MT: 228 files, 228 passed; 2,339 tests: 2,336
+  passed, 1 expected fail, 2 skipped (the five files green on the join); `npm run build` 0, dist 3,655 files,
+  115,472,994 B; hostcheck PASS. NO whole run on the merged head (the lead, 5:50 PM MT: "no second whole run is
+  owed for them"); the join's own code is under the lead's whole test.
+- THE PROOF ABOVE WAS MEASURED ON THE BARE CUT: its register (floor.iron a row of over), its kit's pictures and
+  its stored ride. Not measured again on the joined head in this entry.
+
+## A MEASURE, NOTHING BUILT: THE CARD'S COPY FREED BY THE LOADER'S OWN HAND AT A RIDE'S TELLING (Dec 4, 2026, 5:02 PM MT)
+
+ASKED by the lead, 4:38 PM MT: "Can the loader free the card's copy of the kit's rows that a going ride never
+draws (the menus' and the rows of over) by its own hand at the ride's first frame, so that the peak is the lower
+number at once, and what does it cost when Defeat or Victory next draws them (the time of the frame they come
+back in, MEASURED on the upright phone's window)? No build before your line." Mailed 5:01 PM MT.
+
+HOW (all scratch; nothing of it is committed):
+- A scratch line in `Kit.hold` of src/ui/paint.ts, read from the page's address (`free=over`, `free=all`): at a
+  ride's telling `texture.source.unload()` for every picture the kit holds that `heldIn(register, 'run')` does
+  not name (`over`: the rows of over and every single picture asked for), or for every picture it holds
+  (`all`). It is the call the library itself makes on a picture not drawn for 60 s; the kit keeps the picture,
+  so no part is its stand-in, and the library lays it on the card again in the frame it is next drawn. Taken
+  out again (`git checkout src/ui/paint.ts`), dist built again from the committed tree (3,655 files,
+  115,457,615 B).
+- A scratch probe on the built page (kept at /tmp/zz-card-probe.mjs, not in the tree): every screen's first
+  moment shown, the Title, then the stored ride la1-1-none-seed-3 by the page's own door
+  (`showcase.loadReplay`, this round's file, e4a6165a..., aff077ff5), a second of the ride drawn three times
+  (THE RIDE'S FIRST COUNT), on to the first Level up (step 430) and its first four frames timed, on to 300
+  steps before the end with no picture between, then the death and Defeat's first four frames timed (the run
+  stands under it). A frame's time is the page's own `draw()` (compose, lay, render, wait for the card). The
+  held bytes are the packs' builder's count (`TALLY_SCRIPT`), told by kind by the sizes of the ledger's rows.
+  With `gc`: the ride is drawn for 70 s before Level up and again before the death.
+- THE MACHINE HAS NO CARD: headless Chromium with software GL. A frame that lays nothing takes 690 to 830 ms
+  in the upright phone's window here. The laying of a picture on the card is a copy here: A PHONE'S TIME IS
+  UNKNOWN from this measure.
+
+MEASURED, 4:49:10 to 5:00:35 PM MT (MB held at the ride's first count / after Level up's frames / after Defeat's):
+  upright phone   today                         214.2 / 221.8 / 235.0   (twice; 213.4 at the first count in the gc ride)
+                  over rows and singles freed   185.1 / 201.5 / 217.6
+                  every kit row and single      136.2 / 168.7 / 189.3
+                  today, the ride drawn 72 s    136.2 after the wait / 168.7 / 189.3 (175.3 before the death)
+  iPad            today                         225.7 / 232.5 / 237.9
+                  over rows and singles freed   185.7 / 201.9 / 210.7
+                  every kit row and single      136.8 (the page's peak 159.2: the common sheet came before the
+                                                menus' pictures were gone) / 170.1 / 183.6
+BY KIND at the ride's first count, upright phone, today: the land 3 pictures in 112.5; kit rows of run 76 in
+50.3; the common sheet 19.4; kit rows of over 15 in 15.3; single pictures 25 in 14.3; the page's own 15 in 1.1;
+of a size two kinds share 1.3. After the library's 60 s: the land 112.5, the common sheet 19.4, kit rows of run
+15 in 2.7 (what the HUD draws), the page's own 1.1, one single 0.5.
+iPad, today: the land 112.5; kit rows of run 79 in 50.4; kit rows of over 17 in 24.4; the common sheet 19.4;
+singles 28 in 16.1; the page's own 1.6; shared 1.3.
+
+THE FRAME THEY COME BACK IN, upright phone, one sample each (ms; made = textures made in the frame, words and
+pictures; MB = what the frame added to the card):
+  Defeat's first frame     pictures on the card   813.2 and 751.9 (made 13, 9.0 MB); the three after 706 to 830
+                           over and singles freed 782.9 (made 16, 9.5 MB: 3 pictures, 0.5 MB laid again)
+                           all freed              777.1 (made 21, 14.0 MB: 8 pictures, 5.0 MB laid again)
+                           the library's freeing  805.5 (made 21, 14.0 MB)
+  Level up's first frame   pictures on the card   1,594.5 and 1,495.6 (made 42, 7.7 MB); the three after 690 to 819
+                           over and singles freed 1,510.1 (made 48, 16.4 MB: floor.iron, 6 MB, is `over` in this
+                                                  register and Level up's frame's floor; the kit's c5199602 mends it)
+                           all freed              1,543.7 (made 61, 32.5 MB: 19 pictures, 24.8 MB laid again)
+                           the library's freeing  1,603.3 (made 61, 32.5 MB)
+  iPad, Defeat: 871.4 on the card, 881.1 with over and singles freed, 843.7 with all freed; Level up 1,226.3,
+  1,268.5, 1,314.6.
+NO COST SEEN OVER THE SPREAD OF THE FRAMES on this machine. Not measured: Victory (the ride of a clear is three
+times as long; the same call).
+
+FOUND:
+(a) Level up's first frame costs about 800 ms over a still frame here whether or not a picture is laid: the
+    hand's composing and its 42 words, not pictures. Software GL; a phone's time unknown.
+(b) A picture the library freed once and that was drawn again was NOT freed again in a second 70 s of the ride
+    drawn (released 1,412 before and after). So the held of a long ride climbs after its first minute and does
+    not fall: 136.2, then 168.7 after Level up, 175.3 near the end, 189.3 after Defeat (upright phone). CAUSE
+    READ, NOT PROVED (node_modules/pixi.js GCSystem.mjs `addResource`, GlTextureSystem.mjs `bindSource`): the
+    library marks the picture used before it asks to watch it again, and a picture marked used is not put back
+    on the watched list.
+(c) The peak that counts is today's first count, and it is the kit's rows of run (50.3 MB, of which a going
+    ride draws 2.7) that weigh most after the land.
+
+MY PICK (mailed): free at the ride's telling the card's copy of the rows of `over` and of every single picture.
+Nothing a going or standing ride draws is touched; about 29 MB (upright phone) and 40 MB (iPad) off the peak at
+once; the iPad's first count 185.7, under the aim of 189. NOT my pick without the lead's word: freeing the rows
+of `run` too (the lowest peak; Level up's and the chest's pictures laid again in their first frame from the
+ride's start, as the library does today after a minute): the rule NO WAIT INSIDE A RIDE is the lead's to read,
+and a real phone's time is wanted first.
+
+## AFTER THE HAND-IN: THE OLD RIDES OF THE WORDS' MEASURE, AND WHAT LETS THE over PICTURES GO IN A RIDE (Dec 4, 2026, 4:46 PM MT)
+
+c750f96db is taken for the next cut with the kit's c5199602 (the lead, 4:08 and 4:38 PM MT). Nothing below
+moves it; this section and one test's change stand on agent/screens-3-packs for my next rev.
+
+1. THE WORDS' MEASURE OF 1:14 PM WAS MADE ON OLD RIDES (a fault of mine; found by the lead and the capture's
+   builder, 4:11 PM MT). MEASURED by `git show a6e0903ed:replays/<file>`: the three files my tree held then
+   read dataHash 95cd29a3..., buildCommit bc913752 (39,056, 13,429 and 41,106 steps); that tree did not hold
+   870ecae1c, the rides made anew on trial/t39. `tests/ui/words-made.test.ts` read them with readFileSync and
+   fed them to the app's core past the page's own door (showcase.loadReplay refuses a file of another data
+   set), so la1-1-none-seed-0 ended at 15,211 of 41,106 steps: the knight died where the old ride did not.
+   No parting. EVERY COUNT OF THE SECTION BELOW HEADED "THE LEAD'S MEASURE" IS OF THOSE OLD RIDES.
+   - THE MEND (tests/ui/words-made.test.ts): the file's dataHash is the core's own (`core.replay().dataHash`
+     of the ride it begins) and the pictures counted are the file's steps, both held by an expect; the folder
+     of the rides can be named (`DK_WORDS_RIDES`) for the red control.
+   - RED, MEASURED 4:21:38 to 4:24:11 PM MT with the three old files in a folder of their own: 3 of 3 red,
+     "expected '95cd29a3...' to be 'e4a6165a...'"; none-seed-0 15,211 pictures of the file's 41,106 steps.
+   - GREEN, MEASURED 4:41:22 to 4:45:32 PM MT on this round's files (e4a6165a..., aff077ff5), the iPad's
+     window, 3 of 3, every ride whole:
+       la1-1-all-seed-0: 39,146 of 39,146; 8,025 made; most 67 (Victory's first picture, the ride over);
+         53 pictures over four: Level up 31, the chest 8, evolution and the choice 8, the wave's banner 2,
+         the boss warnings 2, the level's clear 1, Victory 1.
+       la1-1-none-seed-0: 42,154 of 42,154; 5,589 made; most 67 (Victory's first picture); 45 over four:
+         Level up 21, the chest 7, the wave's banner 4, the boss warnings 5, evolution and the choice 6,
+         the level's clear 1, Victory 1.
+       la1-1-none-seed-3: 13,961 of 13,961; 2,220 made; most 42 (Level up's hand); 20 over four: Level up
+         14, the chest 3, the wave's banner 1, the choice 1, evolution 1.
+     Still not through the page's door: the measure on the cut reads the trial's nine by showcase.loadReplay
+     (the lead, 4:11 and 4:23 PM MT). The ruling the old counts fed (nothing built; 1:14 and 4:08 PM MT)
+     leans on the kind of picture and stands on these counts too: the pictures that make many are the ones
+     that open a screen under which the ride stands still, and Victory's, where it is over.
+   - Also MEASURED (a scratch test, not committed, 4:10:40 to 4:20:38 PM MT): the three files of this round
+     each play every step in the app's core in the wide window and the iPad's alike (state hashes at the last
+     step c0a0b6dbea9ee75d, 6275956f9d1b591a, fdac6c33c3b83381).
+
+2. WHAT LETS THE over PICTURES GO IN A RIDE: THE CANVAS LIBRARY, NOT A LOADER (the lead's ask of 4:23 PM MT,
+   from the packs' builder's read "31 held, then 0, then 28 again" on 4c1f9e40).
+   - By the code, MEASURED over trial/t41's register: t41's loader holds in a ride every row whose word is
+     not `menus` (136 of 191 addresses); mine told a bare `run` holds the same 136, the sets equal; told with
+     a list, 101.
+   - MEASURED on my build of c750f96d's sources with the packs' check, its group word set to `over` and its
+     patience named (a scratch copy, not committed):
+       patience 20 s (4:27:03 to 4:31:58 PM MT): 31 held in the ride (wide), the wait given up.
+       patience 400 s (4:32:22 to 4:41:13 PM MT), exit 0:
+         window          over held, shown / ride's first count / after the wait / again   held at first count -> after
+         wide            31 / 31 / 0 after 63.7 s / 28 (28 by the same showing before)    242.0 -> 144.1 MB
+         iPad            17 / 17 / 0 after 65.5 s / 17                                    236.1 -> 143.9 MB
+         upright phone   15 / 15 / 0 after 65.9 s / 15                                    224.5 -> 143.8 MB
+         sideways phone  14 / 14 / 0 after 67.4 s / 14                                    224.6 -> 143.8 MB
+   - READ in node_modules/pixi.js (GCSystem.mjs): the library unloads the card's copy of a picture not drawn
+     for `gcMaxUnusedTime` (60,000 ms), looked at every `gcFrequency` (30,000 ms); the picture's own bytes
+     stay with its source and it is laid on the card again in the frame it is next drawn (STATED from the
+     library; that frame's time is not measured yet).
+   - SO: c750f96d takes away no let-go the trial has; the page's held bytes fall by themselves about a minute
+     into a ride, by about 81 to 98 MB, which is more than the 35 pictures of `over` (27.7 MB by the ledger):
+     every picture a going ride does not draw goes, Level up's and the chest's among them, and comes back to
+     the card in the first frame of its screen. NOT MEASURED: what that frame costs.
+   - RULED (the lead, 4:38 PM MT): the measure on the cut names BOTH numbers a window, the peak at the ride's
+     start and the held after the library's 60 s. The idle words spilled at every change of the word: left.
+   - MY LOADER LETS NOTHING OF A RIDE GO ON THE WORD `over` (the lead's rule of 4:23 PM MT: a land's let-go
+     hangs on Defeat and Victory by name): `hold('over')` lets go only rows of `menus`, loads the rows of
+     `over`, touches no single picture and no land's picture.
+
+3. THE CALLS THE APP OWES, mailed to the screens app builder 4:10 PM MT (the lead's order of 4:08 PM MT):
+   `kit.hold('run', list)` at a ride's beginning, waited for with the land; `await kit.hold('over')` before
+   the first frame of a screen `asksOver` names while a run stands; `kit.hold('run', list)` again with the
+   same list when it closes into the ride (a bare `run` keeps the over pictures: the guard); `menus` as today.
+
+4. MY CLOCK: the mail to the lead headed 4:11 PM MT was sent at about 4:09:30 PM MT (the clock was read at
+   4:09:02 and the time written ahead). Read at the sending since.
+
+NEXT, by the lead's 4:38 PM MT, a measure and one line before any build: can the loader free the card's copy
+of the kit's rows a going ride never draws at the ride's first frame, so the peak is the lower number at once,
+and what the frame costs in which Defeat or Victory next draws them (the upright phone's window).
+
 ## THE PACKS' ROUND ON THIS ROUND'S TRIAL (trial/t41 19c2c122): A RIDE TOLD WITH NO LIST, THE KIT'S ONE WORD, THE WALK (Dec 4, 2026, 3:29 PM MT; the whole run added 4:07 PM MT)
 
 THE BASE (the lead, 2:39 and 2:56 PM MT): a hand-in for the round after holds trial/t41
@@ -113,6 +337,8 @@ WHAT IS BUILT
 MEASURED (my machine, niced)
 - tsc 0. tests/ui/paint-over.test.ts 11 of 11 (8 red before), tests/ui/paint-words.test.ts 8 of 8 (8 red
   before), tests/ui/paint-hold.test.ts and paint-hold-ride.test.ts green as they were.
+- (MADE ON OLD RIDES: files of data 95cd29a3..., build bc913752, fed past the page's door; see the section of
+  4:46 PM MT above. The counts below are of those rides, and la1-1-none-seed-0's ride was cut short by it.)
 - THE LEAD'S MEASURE (tests/ui/words-made.test.ts; the stored rides of replays/ played by the app's own core,
   a step a picture, the iPad's window; a texture made = a label on the painter's stage that was not on it the
   picture before; node, so counted by the painter's labels and not on a card):

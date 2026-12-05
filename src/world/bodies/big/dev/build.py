@@ -13,6 +13,8 @@ What it reads:
   cut.json        what is this body's own, where the cut needs a word (all of it optional):
                     measure   `width` or `height`: the side of the reference pose the sheet is scaled by
                               (when absent: the longer side of the approved cut under passed-in/)
+                    side      the words part.json names that side by, where a body measured across is no beast
+                              from nose to tail (when absent: `length, nose to tail tip,` or `height`)
                     anchor    `feet` (the middle of the stance, read on the lowest rows of the body: a body on two
                               legs) or `mass` (the body's own centre of paint: a body on four legs, whose lowest
                               rows hold one paw)
@@ -33,6 +35,8 @@ What it does, and nothing else:
 The clip the plan calls `opening` is named `open` in the part, the name the painter asks (src/world/bodies/big).
 No colour is changed and nothing is painted in. No number of the game is typed here: the size is the class's drawn
 length read from the plan's table, the edge's widths and colours from src/world/bodies/plan-lines.json.
+The pale line is laid at the data's strength (src/data/settings.json, edge_ivory_strength, 0 to 1): its share of a
+pixel is multiplied by it and the dark edge does not move.
 Nothing reads a clock and nothing is random: run twice, the files are the same bytes."""
 import hashlib, json, os, sys
 
@@ -219,7 +223,7 @@ def clip_of(name):
     return name.rsplit('-', 1)[0]
 
 
-def write_part(folder, plan, cv, ref_px, measure, index, order):
+def write_part(folder, plan, cv, ref_px, measure, index, order, side_words=None):
     L, line = drawn_length()
     # the keys of a clip in their own order (move-1, move-2, ...), the clips in the order they were cut
     sets = {}
@@ -230,7 +234,7 @@ def write_part(folder, plan, cv, ref_px, measure, index, order):
     names = [n for c in sets.values() for n in c]
     frames = [{'name': pre + n, 'file': f'{sub}/{n}.png', 'from': index[n]['sheet']}
               for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-')) for n in names]
-    side = 'length, nose to tail tip,' if measure == 'width' else 'height'
+    side = side_words or ('length, nose to tail tip,' if measure == 'width' else 'height')
     index_from = json.load(open(os.path.join(folder, 'keys', 'index.json'), encoding='utf8'))['reference'].get('pxFrom')
     part = {
         'part': os.path.basename(os.path.abspath(folder)), 'pack': f"la{plan['land']}",
@@ -253,6 +257,16 @@ def write_part(folder, plan, cv, ref_px, measure, index, order):
     return part, names
 
 
+def strength():
+    """The standing pale line's strength, 0 to 1 (the lead's ruling of Dec 4, 2026, 2:47 PM MT): the data's setting
+    edge_ivory_strength, read by name. The pale band's share of a pixel is multiplied by it and nothing else moves:
+    at 1 a frame is the frame as it was, at 0 no pale pixel is laid and the painting shows up to the dark edge."""
+    held = json.load(open(os.path.join(ROOT, 'src/data/settings.json'))).get('edge_ivory_strength')
+    if held is None:
+        raise SystemExit('src/data/settings.json holds no edge_ivory_strength: the pale line cannot be laid')
+    return held['value']
+
+
 def band(s, lo, hi):
     return np.clip(s - lo + 0.5, 0, 1) * np.clip(hi - s + 0.5, 0, 1)
 
@@ -267,6 +281,7 @@ def derive(folder, part, names, index):
     if outside > value('edge_dark_outside_max_L') * px_per_l + 1e-9:
         raise SystemExit('the dark edge would stand further outside than the plan allows')
     ivory = value('edge_ivory_L') * px_per_l
+    pale_share = strength()
     level = value('edge_contour_alpha_pct') / 100 * 255
     dark, pale = np.array(rgb('edge_dark_rgb'), float), np.array(rgb('edge_ivory_rgb'), float)
     for sub in ('edge', 'flash'):
@@ -280,7 +295,7 @@ def derive(folder, part, names, index):
         im = np.array(Image.open(os.path.join(folder, 'keys', name + '.png')).convert('RGBA'))
         m = im[..., 3].astype(float) >= level
         s = np.where(m, ndimage.distance_transform_edt(m) - 0.5, -(ndimage.distance_transform_edt(~m) - 0.5))
-        cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory)
+        cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory) * pale_share
         out = np.zeros_like(im)
         w = np.maximum(cd + ci, 1e-9)[..., None]
         out[..., :3] = np.round((dark * cd[..., None] + pale * ci[..., None]) / w).astype(np.uint8)
@@ -303,7 +318,7 @@ def derive(folder, part, names, index):
     with open(os.path.join(folder, 'marks.json'), 'w') as f:
         json.dump({'made_by': ['src/world/bodies/big/dev/build.py'], 'files': marks}, f, indent=1)
         f.write('\n')
-    return outside, inside, ivory, px_per_l
+    return outside, inside, ivory, px_per_l, pale_share
 
 
 def main():
@@ -312,12 +327,12 @@ def main():
     spec_path = os.path.join(folder, 'cut.json')
     spec = json.load(open(spec_path, encoding='utf8')) if os.path.exists(spec_path) else {}
     cv, ref_px, measure, index, order = cut(folder, plan, spec)
-    part, names = write_part(folder, plan, cv, ref_px, measure, index, order)
-    outside, inside, ivory, px_per_l = derive(folder, part, names, index)
+    part, names = write_part(folder, plan, cv, ref_px, measure, index, order, spec.get('side'))
+    outside, inside, ivory, px_per_l, pale_share = derive(folder, part, names, index)
     want = sorted(part_name(k) for k in plan['keys'])
     missing = [k for k in want if k not in index]
     print(f"{plan['name']}: {len(names)} keys of {len(want)} cut ({ref_px} px the {measure}, {px_per_l:.1f} px a L; edge "
-          f"{outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory)" + (f"; NOT YET: {', '.join(missing)}" if missing else ''))
+          f"{outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory, the pale line at strength {pale_share})" + (f"; NOT YET: {', '.join(missing)}" if missing else ''))
 
 
 if __name__ == '__main__':

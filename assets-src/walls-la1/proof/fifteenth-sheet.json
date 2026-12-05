@@ -1,0 +1,606 @@
+{
+  "made": "python3 assets-src/walls-la1/proof14.py",
+  "stills": "node tests/world/floors/dev/foot-still.mjs --windows wide,phoneUpright --in 5.6,2.2 --near 0.3 --seconds 40 --seed 20261202 --share 0.6 --class Hit",
+  "tree": "5b54e358e572f15f43a76e81985c98fd3c8d52a5",
+  "tree_in_words": "clean, as committed and pushed",
+  "changed_files_of_the_tree": [],
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "ring": {
+    "besideL": -2.3,
+    "insideL": 0.7,
+    "rL": 1.5
+  },
+  "lane": {
+    "fromBesideL": 1.2,
+    "toBesideL": 3,
+    "fromInsideL": 2.6,
+    "toOutsideL": 0.4,
+    "rL": 0.45
+  },
+  "feet": {
+    "run_top_0": {
+      "ground_lies": "below",
+      "wall_px": [
+        887,
+        139
+      ],
+      "foot_px": [
+        887,
+        72
+      ],
+      "joined_equal": true
+    },
+    "run_top_1": {
+      "ground_lies": "below",
+      "wall_px": [
+        887,
+        139
+      ],
+      "foot_px": [
+        887,
+        72
+      ],
+      "joined_equal": true
+    },
+    "run_top_2": {
+      "ground_lies": "below",
+      "wall_px": [
+        886,
+        139
+      ],
+      "foot_px": [
+        886,
+        72
+      ],
+      "joined_equal": true
+    },
+    "run_top_3": {
+      "ground_lies": "below",
+      "wall_px": [
+        887,
+        139
+      ],
+      "foot_px": [
+        887,
+        72
+      ],
+      "joined_equal": true
+    },
+    "run_left_0": {
+      "ground_lies": "right",
+      "wall_px": [
+        104,
+        887
+      ],
+      "foot_px": [
+        72,
+        887
+      ],
+      "joined_equal": true
+    },
+    "run_left_1": {
+      "ground_lies": "right",
+      "wall_px": [
+        104,
+        887
+      ],
+      "foot_px": [
+        72,
+        887
+      ],
+      "joined_equal": true
+    },
+    "run_left_2": {
+      "ground_lies": "right",
+      "wall_px": [
+        104,
+        886
+      ],
+      "foot_px": [
+        72,
+        886
+      ],
+      "joined_equal": true
+    },
+    "run_left_3": {
+      "ground_lies": "right",
+      "wall_px": [
+        104,
+        887
+      ],
+      "foot_px": [
+        72,
+        887
+      ],
+      "joined_equal": true
+    },
+    "run_right_0": {
+      "ground_lies": "left",
+      "wall_px": [
+        104,
+        887
+      ],
+      "foot_px": [
+        7,
+        887
+      ],
+      "joined_equal": true
+    },
+    "run_right_1": {
+      "ground_lies": "left",
+      "wall_px": [
+        104,
+        887
+      ],
+      "foot_px": [
+        7,
+        887
+      ],
+      "joined_equal": true
+    },
+    "run_right_2": {
+      "ground_lies": "left",
+      "wall_px": [
+        104,
+        886
+      ],
+      "foot_px": [
+        7,
+        886
+      ],
+      "joined_equal": true
+    },
+    "run_right_3": {
+      "ground_lies": "left",
+      "wall_px": [
+        104,
+        887
+      ],
+      "foot_px": [
+        7,
+        887
+      ],
+      "joined_equal": true
+    },
+    "corner_ul": {
+      "ground_lies": "below right",
+      "wall_px": [
+        214,
+        274
+      ],
+      "side_px": [
+        0,
+        0
+      ],
+      "foot_px": [
+        74,
+        82
+      ],
+      "joined_equal": true
+    },
+    "corner_ur": {
+      "ground_lies": "below left",
+      "wall_px": [
+        214,
+        273
+      ],
+      "side_px": [
+        0,
+        0
+      ],
+      "foot_px": [
+        37,
+        81
+      ],
+      "joined_equal": true
+    },
+    "rail_top_0": {
+      "ground_lies": "below",
+      "wall_px": [
+        788,
+        140
+      ],
+      "foot_px": [
+        788,
+        51
+      ],
+      "joined_equal": true
+    },
+    "rail_top_1": {
+      "ground_lies": "below",
+      "wall_px": [
+        789,
+        140
+      ],
+      "foot_px": [
+        789,
+        51
+      ],
+      "joined_equal": true
+    },
+    "rail_top_2": {
+      "ground_lies": "below",
+      "wall_px": [
+        788,
+        140
+      ],
+      "foot_px": [
+        788,
+        51
+      ],
+      "joined_equal": true
+    }
+  },
+  "places": {
+    "courtyard-upper": {
+      "wide": {
+        "tick": 299,
+        "level": "LA1.3",
+        "px_per_L": 80,
+        "face_row_read_on_the_still": 328,
+        "face_row_by_the_page": 327.5,
+        "mark_px": 138942,
+        "mark_px_on_the_ground": 101268,
+        "mark_px_past_the_face": 37674,
+        "before": {
+          "mark_px_on_the_ground_with_a_thing_over_them": 21356,
+          "deepest_px": 56,
+          "deepest_L": 0.7,
+          "covered_wholly_px": 1576,
+          "covered_wholly_deepest_px": 44
+        },
+        "after": {
+          "wall_px_on_the_ground_in_the_marks_columns": 0,
+          "covered_wholly_px": 0,
+          "covered_wholly_deepest_px": 0
+        },
+        "stills_without_the_marks_px_that_differ_before_and_after": 0,
+        "before_and_after_px_that_differ": 21356,
+        "marks_listed": 2,
+        "rider": {
+          "x": -12.224124385399568,
+          "y": -15.575966337703257
+        },
+        "marks": {
+          "ids": [
+            14,
+            15
+          ],
+          "shapes": [
+            {
+              "kind": "circle",
+              "x": -14.524124385399567,
+              "y": -17.3,
+              "r": 1.5
+            },
+            {
+              "kind": "capsule",
+              "x0": -11.024124385399569,
+              "y0": -15.4,
+              "x1": -9.224124385399568,
+              "y1": -18.4,
+              "r": 0.45
+            }
+          ],
+          "class": "Hit",
+          "share": 0.6
+        },
+        "panel_box_px": [
+          224,
+          240,
+          925,
+          488
+        ]
+      },
+      "phoneUpright": {
+        "tick": 299,
+        "level": "LA1.3",
+        "px_per_L": 96.44169222903548,
+        "face_row_read_on_the_still": 719,
+        "face_row_by_the_page": 719.163,
+        "mark_px": 201976,
+        "mark_px_on_the_ground": 147662,
+        "mark_px_past_the_face": 54314,
+        "before": {
+          "mark_px_on_the_ground_with_a_thing_over_them": 31663,
+          "deepest_px": 69,
+          "deepest_L": 0.715,
+          "covered_wholly_px": 2307,
+          "covered_wholly_deepest_px": 55
+        },
+        "after": {
+          "wall_px_on_the_ground_in_the_marks_columns": 0,
+          "covered_wholly_px": 0,
+          "covered_wholly_deepest_px": 0
+        },
+        "stills_without_the_marks_px_that_differ_before_and_after": 0,
+        "before_and_after_px_that_differ": 31663,
+        "marks_listed": 2,
+        "rider": {
+          "x": -12.220830514199388,
+          "y": -15.571771715317267
+        },
+        "marks": {
+          "ids": [
+            14,
+            15
+          ],
+          "shapes": [
+            {
+              "kind": "circle",
+              "x": -14.520830514199389,
+              "y": -17.3,
+              "r": 1.5
+            },
+            {
+              "kind": "capsule",
+              "x0": -11.020830514199389,
+              "y0": -15.4,
+              "x1": -9.220830514199388,
+              "y1": -18.4,
+              "r": 0.45
+            }
+          ],
+          "class": "Hit",
+          "share": 0.6
+        },
+        "panel_box_px": [
+          177,
+          613,
+          1021,
+          912
+        ]
+      }
+    },
+    "courtyard-lower": {
+      "wide": {
+        "tick": 318,
+        "level": "LA1.3",
+        "px_per_L": 80,
+        "face_row_read_on_the_still": 960,
+        "face_row_by_the_page": 960.0,
+        "mark_px": 137817,
+        "mark_px_on_the_ground": 100393,
+        "mark_px_past_the_face": 37424,
+        "before": {
+          "mark_px_on_the_ground_with_a_thing_over_them": 1790,
+          "deepest_px": 40,
+          "deepest_L": 0.5,
+          "covered_wholly_px": 816,
+          "covered_wholly_deepest_px": 35
+        },
+        "after": {
+          "wall_px_on_the_ground_in_the_marks_columns": 0,
+          "covered_wholly_px": 0,
+          "covered_wholly_deepest_px": 0
+        },
+        "stills_without_the_marks_px_that_differ_before_and_after": 0,
+        "before_and_after_px_that_differ": 1790,
+        "marks_listed": 2,
+        "rider": {
+          "x": -12.317073123095414,
+          "y": 15.69454533354408
+        },
+        "marks": {
+          "ids": [
+            15,
+            16
+          ],
+          "shapes": [
+            {
+              "kind": "circle",
+              "x": -14.617073123095413,
+              "y": 17.3,
+              "r": 1.5
+            },
+            {
+              "kind": "capsule",
+              "x0": -11.117073123095414,
+              "y0": 15.4,
+              "x1": -9.317073123095414,
+              "y1": 18.4,
+              "r": 0.45
+            }
+          ],
+          "class": "Hit",
+          "share": 0.6
+        },
+        "panel_box_px": [
+          217,
+          800,
+          918,
+          1048
+        ]
+      },
+      "phoneUpright": {
+        "tick": 299,
+        "level": "LA1.3",
+        "px_per_L": 96.44169222903548,
+        "face_row_read_on_the_still": 2411,
+        "face_row_by_the_page": 2411.337,
+        "mark_px": 200644,
+        "mark_px_on_the_ground": 146026,
+        "mark_px_past_the_face": 54618,
+        "before": {
+          "mark_px_on_the_ground_with_a_thing_over_them": 2471,
+          "deepest_px": 47,
+          "deepest_L": 0.487,
+          "covered_wholly_px": 1150,
+          "covered_wholly_deepest_px": 44
+        },
+        "after": {
+          "wall_px_on_the_ground_in_the_marks_columns": 0,
+          "covered_wholly_px": 0,
+          "covered_wholly_deepest_px": 0
+        },
+        "stills_without_the_marks_px_that_differ_before_and_after": 0,
+        "before_and_after_px_that_differ": 2471,
+        "marks_listed": 2,
+        "rider": {
+          "x": -12.224124385399568,
+          "y": 15.575966337703257
+        },
+        "marks": {
+          "ids": [
+            14,
+            15
+          ],
+          "shapes": [
+            {
+              "kind": "circle",
+              "x": -14.524124385399567,
+              "y": 17.3,
+              "r": 1.5
+            },
+            {
+              "kind": "capsule",
+              "x0": -11.024124385399569,
+              "y0": 15.4,
+              "x1": -9.224124385399568,
+              "y1": 18.4,
+              "r": 0.45
+            }
+          ],
+          "class": "Hit",
+          "share": 0.6
+        },
+        "panel_box_px": [
+          177,
+          2218,
+          1021,
+          2517
+        ]
+      }
+    },
+    "bridge-lower": {
+      "wide": {
+        "tick": 190,
+        "level": "LA1.5",
+        "px_per_L": 80,
+        "face_row_read_on_the_still": 960,
+        "face_row_by_the_page": 960.0,
+        "mark_px": 138956,
+        "mark_px_on_the_ground": 101520,
+        "mark_px_past_the_face": 37436,
+        "before": {
+          "mark_px_on_the_ground_with_a_thing_over_them": 6323,
+          "deepest_px": 63,
+          "deepest_L": 0.787,
+          "covered_wholly_px": 3330,
+          "covered_wholly_deepest_px": 61
+        },
+        "after": {
+          "wall_px_on_the_ground_in_the_marks_columns": 0,
+          "covered_wholly_px": 0,
+          "covered_wholly_deepest_px": 0
+        },
+        "stills_without_the_marks_px_that_differ_before_and_after": 0,
+        "before_and_after_px_that_differ": 6323,
+        "marks_listed": 2,
+        "rider": {
+          "x": 5.493983103940899,
+          "y": 8.63349623671432
+        },
+        "marks": {
+          "ids": [
+            12,
+            13
+          ],
+          "shapes": [
+            {
+              "kind": "circle",
+              "x": 3.193983103940899,
+              "y": 10.3,
+              "r": 1.5
+            },
+            {
+              "kind": "capsule",
+              "x0": 6.693983103940899,
+              "y0": 8.4,
+              "x1": 8.493983103940899,
+              "y1": 11.4,
+              "r": 0.45
+            }
+          ],
+          "class": "Hit",
+          "share": 0.6
+        },
+        "panel_box_px": [
+          602,
+          800,
+          1302,
+          1048
+        ]
+      },
+      "phoneUpright": {
+        "tick": 154,
+        "level": "LA1.5",
+        "px_per_L": 96.44169222903548,
+        "face_row_read_on_the_still": 2411,
+        "face_row_by_the_page": 2411.337,
+        "mark_px": 202018,
+        "mark_px_on_the_ground": 147400,
+        "mark_px_past_the_face": 54618,
+        "before": {
+          "mark_px_on_the_ground_with_a_thing_over_them": 9175,
+          "deepest_px": 76,
+          "deepest_L": 0.788,
+          "covered_wholly_px": 4850,
+          "covered_wholly_deepest_px": 73
+        },
+        "after": {
+          "wall_px_on_the_ground_in_the_marks_columns": 0,
+          "covered_wholly_px": 0,
+          "covered_wholly_deepest_px": 0
+        },
+        "stills_without_the_marks_px_that_differ_before_and_after": 0,
+        "before_and_after_px_that_differ": 9175,
+        "marks_listed": 2,
+        "rider": {
+          "x": 5.440256717805919,
+          "y": 8.549154814904659
+        },
+        "marks": {
+          "ids": [
+            9,
+            10
+          ],
+          "shapes": [
+            {
+              "kind": "circle",
+              "x": 3.1402567178059195,
+              "y": 10.3,
+              "r": 1.5
+            },
+            {
+              "kind": "capsule",
+              "x0": 6.6402567178059195,
+              "y0": 8.4,
+              "x1": 8.44025671780592,
+              "y1": 11.4,
+              "r": 0.45
+            }
+          ],
+          "class": "Hit",
+          "share": 0.6
+        },
+        "panel_box_px": [
+          143,
+          2218,
+          987,
+          2517
+        ]
+      }
+    }
+  },
+  "sheet": {
+    "file": "Dusk Knight - Working - A mark at a wall's foot - fifteenth sheet - 2806x3368.jpg",
+    "bytes": 2934011,
+    "quality": 92,
+    "size": [
+      2806,
+      3368
+    ]
+  }
+}
