@@ -2,6 +2,65 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## THE FAULT PLATE (O1168; BUILD-55 point 2), THE HAND-IN FOR T46, with the land's notice on one line and the way back by the data's keys. Dec 5, 2026, 1:19 AM MT
+
+src/data/MANIFEST.json MOVES against main f66c178e (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json`: 1 file changed, 18 insertions, 18 deletions). The move is not mine: the branch holds the data builder's DV48 and DV49 (agent/data-views 7de59484, the three words of the plate) by a merge, and they are not on main yet.
+
+THE BRANCH: agent/screens-fault-plate. The code measured whole is c837ef225f7c1e88a9d5c0b3da9aebe69720616e; the sha handed in is this report's commit over it (work/reports alone). It holds main f66c178e (T44) by the merge 08c6902e6 and the ride's list c 85ed3430 (taken for T45) by the merge 53de9fff3. Every commit of `git rev-list origin/main..HEAD` ends with the trailer once (MEASURED by a loop over the 43).
+
+### What it holds, in the commits' order
+
+- 2ed7c7e96 RED, 2134fef62 GREEN: the plate. The frame's callback runs under a catch (src/app/ride-fault.ts `underCatch`); a throw in a ride tells the fault's words to the console, halts the core for good (nothing steps, nothing is written after the throw, no sound of the ride is counted after it), and the plate stands over the stilled picture (src/ui/fault-plate.ts, the kit's recovery panel, no new form); its one action BACK TO TITLE reloads the page, which is the fresh launch.
+- 4e7ba9d22 RED, b8975d4ab GREEN: nothing of the screen that stood is drawn under the plate (the HUD's Pause button looked live there and did nothing; a lesson's line said a thing no longer true). SEEN first on my own sheet, mended before this hand-in.
+- 4d46faa5d RED, dd94f64e5 GREEN: the notice of LAND NOT LOADED whole on ONE line by its key where its box holds it (the lead, Dec 4, 10:49 PM MT), a sentence an element only where the words do not fit. On the upright phone at Text size 150 it stands on three lines (the lead, 12:10 AM MT: STANDS).
+- 1b396d697 RED, c837ef225 GREEN: the way back of LAND NOT LOADED is said by the data's keys (DV46: menu.land.refused_back_title, menu.land.refused_back_loadout); no word is typed in the view.
+
+### MEASURED: the whole run, ALONE, on c837ef22
+
+Begun 12:17:55 AM MT, ended 1:16:36 AM MT (the log's own two dates). Beside it on my machine: no test, no build, no page, no edit of the tree; reads of files and of the log, python reads of the layouts into /tmp, light git reads with GIT_NO_LAZY_FETCH=1, one `git fetch origin trial/t45` at 12:59 AM, and short low mails. Free space at its end: 5.0 GB (`df -h /`).
+
+- `npm test`, niced: Test Files 2 failed | 1160 passed (1162); Tests 6 failed | 18500 passed | 6 expected fail | 77 skipped | 15 todo (18604); 2410.39 s. tsc inside it passed.
+- THE 2 RED FILES, 3 tests each, ONE CAUSE, NOT OF THIS REV: tests/ui/ride-list.test.ts ("is of this tree's data and is played whole", the three rides of replays/ in the window ipad) and tests/ui/words-made.test.ts (the same three rides). Each fails on the one line that holds the stored ride's data set to the tree's: the rides say c3806d43db8c..., the tree says b204bfad1c01.... READ: c3806d43 is main f66c178e's `dataSetHash` (src/data/MANIFEST.json) and the `dataHash` of all three rides of replays/ on main (made on t44's head a3d67a98); b204bfad is this branch's, moved by DV48 and DV49. The rides of replays/ are made anew at a round's join (the riders' RIDERS-T), not by me, and never by hand. READ on origin/trial/t45 646f04a8 (it holds DV49 and 85ed3430): its three rides are still of c3806d43, so the same two files are red there until its rides are made anew. NOT MEASURED: the two files green on this code; that needs the rides of the main that holds DV49. I run those two files alone on the first main that holds them and mail the two lines; the review door stacks on this branch and its whole run on that main rides this code again.
+- `npm run build`: exit 0; dist holds 3657 files, 119,142,828 B.
+- `npm run hostcheck -- --no-build`, its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- THE WHOLE PAGE CHECK, sixteen cases, each alone after the other, every exit code 0, 687 PASS, 0 FAIL: live 40 (38 s), fresh 3 (14 s), bar 7 (8 s), menus 5 (13 s), map 32 (92 s), teach 33 (61 s), fights 140 (252 s), landrule 180 (138 s), mouse 50 (45 s), face 50 (55 s), refused 26 (20 s), list 2 (5 s), fault 84 (305 s), devices 11 (11 s), locks 12 (11 s), save 12 (16 s). The case `fault` is new with this rev: in the four windows a test door throws in the frame of a real ride; the throw is caught, the plate is the screen with its one control, the loop steps no more; outside the plate's room the picture is the stilled field's pixel for pixel; the one action loads the page again by each of seven ways (a click, a tap, Enter, Escape, controller A, B and Menu). That nothing is written and no sound is counted after the throw is tests/app/ride-fault.test.ts's (l.161 to l.194), green in the whole run.
+
+### THE SHEET
+
+/tmp/sheet/fault-plate--four-windows--t100--dd94f64e--main-aad6367d.jpg, mailed with the hand-in: the plate in the four windows at 100 percent, made from the built page at dd94f64e, which held main aad6367d (the 9:28 PM main e72159e3 is in it). The plate's code did not move between dd94f64e and c837ef22 (READ: the two commits over it touch src/ui/land-refused.ts and two tests alone). No sheet of two states is in this hand-in.
+
+MY OWN LIST OF THE PLATE'S FAULTS (SEEN on the sheet):
+1. The focus ring of BACK TO TITLE lies on or against the panel's gold inner line at its left, right and bottom in all four windows, worst on the upright phone. The ring's offset is mine to turn, red first, a rev of its own (the lead, 10:49 PM MT).
+2. No dim layer: over a bright field the panel's edge reads weakly (pick 2 below; one element undoes it).
+3. The knight and the bodies stand still under the plate and can stand partly under the panel; nothing says the picture is stilled but the plate itself.
+4. After BACK TO TITLE a save that has ridden meets the returning Title (title/returning_main), not the first-ride Title: true of its save, but not the look of the first launch.
+
+### PICKS (10 marked PICK in a comment: src/ui/fault-plate.ts l.17 to l.33, six; src/app/game.ts l.175, l.497, l.829; src/app/ride-fault.ts l.18)
+
+1. fault-plate.ts 1: the form is the kit's recovery panel, as the other plate of today.
+2. fault-plate.ts 2: no floor and no dim layer under the plate ("over the stilled picture").
+3. fault-plate.ts 3 and 4: the one action is the form's first button; the rows of the two buttons not laid make the panel shorter.
+4. fault-plate.ts 5: the head on one line and the rule under it as wide as its words, by the land's view's two rules.
+5. fault-plate.ts 6: nothing of the screen that stood is drawn under the plate.
+6. game.ts l.175: BACK TO TITLE loads the page again: the reload is the fresh launch, so nothing of the thrown page is carried.
+7. game.ts l.497: a second throw, in the plate's own painting, is told and the plate is painted alone without the scene; a third is told and nothing more is tried.
+8. game.ts l.829: the plate's own small loop reads the controller for the one action alone; it steps nothing.
+9. ride-fault.ts l.18: a throw with no ride on hand is thrown on as before (BUILD-55 (e) asks and rules nothing). QUESTION, my pick: it stays so until a plate with true words for it is ordered.
+NOT MARKED PICK, said here: the plate's form is asked for when a ride starts, so the plate waits on no file after a fault (game.ts l.353); the focus ring shows by the device that leads, as on every screen. The land's notice on one line where its box holds it is the lead's word, no pick.
+
+### NOT DONE, NOT MEASURED
+
+- BUILD-55 (d), a throw while Resume's road is being ridden: waits on Resume's road.
+- A throw inside an event handler (a press) and inside a driven `advance` of a tool is not caught: the catch is the frame's.
+- The sound: MEASURED only as counts (no sound of the ride is counted after the throw). Whether a sound already begun (a loop of music) plays on behind the plate is NOT MEASURED: I did not listen.
+- The sheet was not made anew on c837ef22 or on main f66c178e.
+
+### ASKED OF ME AND ANSWERED HERE
+
+- WHO HOLDS THE SAVE'S FILES TODAY (the lead, 12:10 AM MT): src/app/save/ is V1's, /root/scaffold_builder, by the owners' list. The kept ride's row went to the mapper for Phase 2.
+- THE HOLD OF THE BAR'S STRIP (the lead, 1:13 AM MT; src/ui/hud-top.ts barMemoAtStart, barOwedNow l.168 to l.176): READ, not ridden. The strip told at a ride's start is the first fight's kind. When a fight ends, the next fight not over is the one ahead, and its strip is told once no fight is on hand and boss_camera_ease_s has passed: between fights, never inside one. A player who comes to the lord through his giants is told the lord's strip after the last giants' fight plus that ease, unless the lord's fight begins sooner than the ease, when it is told only after the lord's fight. A tool that begins at the lord by `rideAt` is told the level's first fight's strip and keeps it through the lord's fight: that is LORD 37's case. Whether the camera's top moves as a jump when the strip is told I cannot say without a ride: how a `view` input moves the camera is the rules'.
+- MY ORDER after the fault plate, the review door and the why-line with the deaf moment (the lead, 12:54 AM and 1:06 AM MT), by what a player meets first: O1365 the Pause under a steering thumb (with the deaf moment, the same branch); O1372 the Runner's exit gate's edge marks (LA1.3, the first land); O1371 the chevron and the lord's marker both read (LA1.10), its test on my own page's numbers; the chevron's look (what the composed form holds, said with that rev); O1373 the lord's name wider than its plate (land 2); then the stars of the top strip, the ring's offset, and the rows held before (O463, O77, O285, O75, O1279, O1239, the chest). For T46: the plate, the door, the why-line with the deaf moment and O1365. The rest T47. The Revive prompt's crimson and R135 are held by the lead (1:10 AM MT): nothing built.
+
 ## THE RIDE'S LIST, THE HAND-IN FOR T45: the same code on the join of t43, the second whole run alone. Dec 4, 2026, 10:38 PM MT
 
 src/data/MANIFEST.json does not move (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json` prints nothing).
