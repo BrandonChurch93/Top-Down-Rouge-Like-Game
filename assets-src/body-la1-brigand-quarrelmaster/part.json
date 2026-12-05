@@ -1,0 +1,337 @@
+{
+  "part": "body-la1-brigand-quarrelmaster",
+  "pack": "la1",
+  "size": {
+    "px": 512,
+    "L": 1.85,
+    "pick": "game-plan/BALANCE-feel.md l.241: Boss, drawn length 1.85 L, and no setting holds it; 512 px is the height this part gives the Brigand Quarrelmaster as he stands on the approved sheet EN4 (EN4-2, the hood's top to the boots), to which cut-keys.py scales every key. tests/world/bodies/big/keys.test.ts reads the plan's table in src/data and fails if this number parts from it."
+  },
+  "anchor": [
+    700,
+    900
+  ],
+  "frames": [
+    {
+      "name": "move-1",
+      "file": "keys/move-1.png",
+      "from": "original/t1_bare_walk.png"
+    },
+    {
+      "name": "move-2",
+      "file": "keys/move-2.png",
+      "from": "original/t1_bare_walk.png"
+    },
+    {
+      "name": "move-3",
+      "file": "keys/move-3.png",
+      "from": "original/t1_bare_walk.png"
+    },
+    {
+      "name": "move-4",
+      "file": "keys/move-4.png",
+      "from": "original/t1_bare_walk.png"
+    },
+    {
+      "name": "rest-1",
+      "file": "keys/rest-1.png",
+      "from": "original/t1_bare_rest.png"
+    },
+    {
+      "name": "rest-2",
+      "file": "keys/rest-2.png",
+      "from": "original/t1_bare_rest.png"
+    },
+    {
+      "name": "rest-3",
+      "file": "keys/rest-3.png",
+      "from": "original/t1_bare_rest.png"
+    },
+    {
+      "name": "flinch-1",
+      "file": "keys/flinch-1.png",
+      "from": "original/t1_bare_rest.png"
+    },
+    {
+      "name": "entry-1",
+      "file": "keys/entry-1.png",
+      "from": "original/t1_bare_entry.png"
+    },
+    {
+      "name": "entry-2",
+      "file": "keys/entry-2.png",
+      "from": "original/t1_bare_entry.png"
+    },
+    {
+      "name": "entry-3",
+      "file": "keys/entry-3.png",
+      "from": "original/t1_bare_entry.png"
+    },
+    {
+      "name": "death-1",
+      "file": "keys/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-2",
+      "file": "keys/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-3",
+      "file": "keys/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "open-1",
+      "file": "keys/open-1.png",
+      "from": "original/t1_open.png"
+    },
+    {
+      "name": "open-2",
+      "file": "keys/open-2.png",
+      "from": "original/t1_open.png"
+    },
+    {
+      "name": "brace-1",
+      "file": "layers/body.png",
+      "from": "original/t1_body.png"
+    },
+    {
+      "name": "bow-1",
+      "file": "layers/bow.png",
+      "from": "original/t1_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "bow-2",
+      "file": "layers/bow-2.png",
+      "from": "original/t1_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "bow-3",
+      "file": "layers/bow-3.png",
+      "from": "original/t1_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "bow-4",
+      "file": "layers/bow-4.png",
+      "from": "original/t1_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "bowdown-1",
+      "file": "layers/bow-down.png",
+      "from": "original/t2_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "hood-1",
+      "file": "layers/hood.png",
+      "from": "original/t1_body.png"
+    },
+    {
+      "name": "edge-move-1",
+      "file": "edge/move-1.png",
+      "from": "original/t1_bare_walk.png"
+    },
+    {
+      "name": "edge-move-2",
+      "file": "edge/move-2.png",
+      "from": "original/t1_bare_walk.png"
+    },
+    {
+      "name": "edge-move-3",
+      "file": "edge/move-3.png",
+      "from": "original/t1_bare_walk.png"
+    },
+    {
+      "name": "edge-move-4",
+      "file": "edge/move-4.png",
+      "from": "original/t1_bare_walk.png"
+    },
+    {
+      "name": "edge-rest-1",
+      "file": "edge/rest-1.png",
+      "from": "original/t1_bare_rest.png"
+    },
+    {
+      "name": "edge-rest-2",
+      "file": "edge/rest-2.png",
+      "from": "original/t1_bare_rest.png"
+    },
+    {
+      "name": "edge-rest-3",
+      "file": "edge/rest-3.png",
+      "from": "original/t1_bare_rest.png"
+    },
+    {
+      "name": "edge-flinch-1",
+      "file": "edge/flinch-1.png",
+      "from": "original/t1_bare_rest.png"
+    },
+    {
+      "name": "edge-entry-1",
+      "file": "edge/entry-1.png",
+      "from": "original/t1_bare_entry.png"
+    },
+    {
+      "name": "edge-entry-2",
+      "file": "edge/entry-2.png",
+      "from": "original/t1_bare_entry.png"
+    },
+    {
+      "name": "edge-entry-3",
+      "file": "edge/entry-3.png",
+      "from": "original/t1_bare_entry.png"
+    },
+    {
+      "name": "edge-death-1",
+      "file": "edge/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-death-2",
+      "file": "edge/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-death-3",
+      "file": "edge/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-open-1",
+      "file": "edge/open-1.png",
+      "from": "original/t1_open.png"
+    },
+    {
+      "name": "edge-open-2",
+      "file": "edge/open-2.png",
+      "from": "original/t1_open.png"
+    },
+    {
+      "name": "edge-brace-1",
+      "file": "edge/brace-1.png",
+      "from": "original/t1_body.png"
+    },
+    {
+      "name": "edge-bow-1",
+      "file": "edge/bow-1.png",
+      "from": "original/t1_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-bow-2",
+      "file": "edge/bow-2.png",
+      "from": "original/t1_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-bow-3",
+      "file": "edge/bow-3.png",
+      "from": "original/t1_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-bow-4",
+      "file": "edge/bow-4.png",
+      "from": "original/t1_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-bowdown-1",
+      "file": "edge/bowdown-1.png",
+      "from": "original/t2_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-hood-1",
+      "file": "edge/hood-1.png",
+      "from": "original/t1_body.png"
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la1_brigand_quarrelmaster",
+      "form": "boss",
+      "sets": {
+        "move": [
+          "move-1",
+          "move-2",
+          "move-3",
+          "move-4"
+        ],
+        "rest": [
+          "rest-1",
+          "rest-2",
+          "rest-3"
+        ],
+        "flinch": [
+          "flinch-1"
+        ],
+        "entry": [
+          "entry-1",
+          "entry-2",
+          "entry-3"
+        ],
+        "death": [
+          "death-1",
+          "death-2",
+          "death-3"
+        ],
+        "open": [
+          "open-1",
+          "open-2"
+        ],
+        "brace": [
+          "brace-1"
+        ],
+        "bow": [
+          "bow-1",
+          "bow-2",
+          "bow-3",
+          "bow-4"
+        ],
+        "bowdown": [
+          "bowdown-1"
+        ],
+        "hood": [
+          "hood-1"
+        ]
+      }
+    }
+  ]
+}
