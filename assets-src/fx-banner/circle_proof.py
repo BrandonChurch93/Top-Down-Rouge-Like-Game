@@ -34,6 +34,7 @@ STILLS, TREE = os.path.abspath(sys.argv[1]), sys.argv[2]
 SEEN = 24            # of 765: a pixel whose three channels changed by more than this in sum counts as painted
 W = 2400             # the sheet's width
 SPECK = 3            # px: a run of changed pixels this small or smaller is not counted as a part cut away
+NEAR = 30           # px: how far beside a mark the cut may take outline before this script calls it a fault that stops the sheet (the farthest measured is printed)
 ROOM = 1.5           # px: the page softens an edge over a pixel and the arcs are straight steps
 GAP = 12
 BAND = (1.5, 2.5)    # game-plan/LEAD-RULINGS.md l.377, LR290 (3): a harmless cue's contrast against its own floor
@@ -235,7 +236,24 @@ def stand_in(window, title, rows, numbers):
             free = {s: hp(name(s)) for s in SHARES}
             under = {s: gp(name(s)) for s in SHARES}
             least = unlike([bare] + [free[s] for s in SHARES[:-1]], (window, t, card, 'free'))
-            least = min(least, unlike([mark_base] + [under[s] for s in SHARES[:-1]], (window, t, card, 'under')))
+            # A moment at which NOTHING of the outline shows (ruling 3: it lies where the mark is drawn, or so close beside it that the cut
+            # takes it) gives a still that IS the mark's alone. That is measured here and said in its cell, never hidden: the still under the
+            # mark equals the mark's pixel for pixel, most of the outline drawn free lies where the mark is drawn, and what lies beside it
+            # lies no farther from the mark's drawn edge than NEAR px. Such a still is left out of the test that the row's stills differ.
+            hidden = {}
+            for s in SHARES[:-1]:
+                if int((np.asarray(under[s]) != np.asarray(mark_base)).any(axis=2).sum()) > 0:
+                    continue
+                f_all = change(free[s], bare).sum(axis=2) > SEEN
+                f_off = f_all & ~in_mark
+                lab0, n0 = ndimage.label(f_off)
+                runs = ndimage.sum(np.ones_like(lab0), lab0, range(1, n0 + 1)) if n0 else np.array([])
+                big = np.isin(lab0, 1 + np.nonzero(runs > SPECK)[0])
+                far0 = float(away[big].max()) if big.any() else 0.0
+                n_in, n_off = int((f_all & in_mark).sum()), int(big.sum())
+                assert n_in > n_off and far0 <= NEAR, ('a still under the mark equals the mark alone, yet its outline drawn free lies off the mark', window, t, card, s, n_in, n_off, far0)
+                hidden[s] = (n_in, n_off, far0)
+            least = min(least, unlike([mark_base] + [under[s] for s in SHARES[:-1] if s not in hidden], (window, t, card, 'under')))
             # whole at 0.50 and at 0.80 of the tell: the outline is flat and still, so the two may be one picture; said, not hidden
             same = int((change(free[50], free[80]).sum(axis=2) > 0).sum())
             on = change(free[80], bare).sum(axis=2) > SEEN
@@ -277,14 +295,17 @@ def stand_in(window, title, rows, numbers):
                     f'ITS STRENGTH (the one opacity of every part, {AURA["strength"]:g}): THE BONE {c_bone:.2f}:1 against the floor under it (median light {floor:.3f}; the plan\'s band {BAND[0]}:1 to {BAND[1]}:1, LR290 (3)), the floor against its graphite {c_dark:.2f}:1; '
                     f'UNDER THE DANGER MARK ({mark["attack"]}, a {mark["kind"]} of the ride\'s own, laid again by the page): of the {crossed} px of the whole outline that lie where the mark is drawn, {shows[80]} px show (0 wanted; at the five moments {", ".join(str(shows[s]) for s in SHARES)}); '
                     f'beside the mark the cut takes {lost[80]} px of outline that lie on bare floor (in runs of more than {SPECK} px), the farthest {lost_far[80]:.1f} px from the mark\'s drawn edge (at the five moments the farthest {", ".join(f"{lost_far[s]:.1f}" for s in SHARES)} px; the painter cuts in steps of a third of its line\'s width, the scene answers of a box about each step, and a lifted end goes with its piece).')
+            for s, (n_in, n_off, far0) in hidden.items():
+                said += (f' AT {s / 100:.2f} OF THE TELL NOTHING OF THE OUTLINE SHOWS: that still equals the still of the mark alone pixel for pixel (MEASURED; it is left out of the test that the row\'s stills differ). '
+                         f'Of the outline drawn free at that moment {n_in} px lie where the mark is drawn and {n_off} px beside it, the farthest {far0:.1f} px from the mark\'s drawn edge: the cut takes those too.')
             numbers[f'{window} tick {t} {card}'] = said
-            numbers[f'{window} tick {t} {card} numbers'] = {'floorMedianLightUnderIt': round(floor, 4), 'bone': round(c_bone, 3), 'graphite': round(c_dark, 3), 'strength': AURA['strength'], 'showsInMarkPx': shows, 'cutBesideMarkPx': lost, 'cutFarthestPx': {s: round(v, 1) for s, v in lost_far.items()}, 'middleOffPx': round(off, 3)}
+            numbers[f'{window} tick {t} {card} numbers'] = {'floorMedianLightUnderIt': round(floor, 4), 'bone': round(c_bone, 3), 'graphite': round(c_dark, 3), 'strength': AURA['strength'], 'showsInMarkPx': shows, 'cutBesideMarkPx': lost, 'cutFarthestPx': {s: round(v, 1) for s, v in lost_far.items()}, 'middleOffPx': round(off, 3), 'nothingShowsAtShares': {s: {'inMarkPx': v[0], 'besideMarkPx': v[1], 'farthestPx': round(v[2], 1)} for s, v in hidden.items()}}
             # the whole outline in every cell: five to a row where they fit, else as many as fit
             far = float(d.max())
             five = (W - 6 * GAP) / 5
             side = int(five if 2 * far + 4 <= five else 2 * far + 12)
             shown = [s for s in SHARES if s != 80]
-            cells = [cell(about(free[80], bx, by, side, side), 'WHOLE, NO MARK')] + [cell(about(under[s], bx, by, side, side), ('WHOLE (0.50 ON), THE MARK OVER IT' if s == 50 else f'{s / 100:.2f} OF THE TELL, THE MARK OVER IT')) for s in shown]
+            cells = [cell(about(free[80], bx, by, side, side), 'WHOLE, NO MARK')] + [cell(about(under[s], bx, by, side, side), ('WHOLE (0.50 ON), THE MARK OVER IT' if s == 50 else (f'{s / 100:.2f}: NOTHING SHOWS (THE MARK ALONE)' if s in hidden else f'{s / 100:.2f} OF THE TELL, THE MARK OVER IT'))) for s in shown]
             rows.extend(cells_in_rows(said + ' At the game\'s size; the still at 0.80 of the tell is measured and not shown (it is the still at 0.50).', cells))
 
 
@@ -302,7 +323,7 @@ def main():
     out = os.path.join(HERE, 'proof')
     os.makedirs(out, exist_ok=True)
     json.dump(numbers, open(os.path.join(out, 'circle-measured.json'), 'w'), indent=1)
-    finish(rows, out, 'Dusk Knight - The War Banner outline by the game painter unfolding tick by tick on a real Banner of land 1 strength on two floors cut under a danger mark wide and upright phone')
+    finish(rows, out, 'Dusk Knight - The War Banner outline by the game painter unfolding tick by tick on a real Banner of land 1 strength on two floors cut under a danger mark wide and upright phone on main f66c178e')
 
 
 main()

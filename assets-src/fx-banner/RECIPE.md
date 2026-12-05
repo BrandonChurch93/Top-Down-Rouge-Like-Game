@@ -48,3 +48,5 @@ python3 assets-src/fx-banner/circle_proof.py out/work "<the tree, in words>"
 ```
 
 The stills were made on agent/world-effects at 4489b40c0 with the dev page's doors of the commit that holds this text. T44's join makes every stored ride anew (the pipeline's DV46), so the ticks of the stored ride of LA1.1 named here will not hold after it; the level-4 run is the page's own and holds while the rules and the data hold.
+
+MADE AGAIN on Dec 5, 2026, 12:22 AM MT on agent/world-effects 0e1ddb8d6 (main f66c178e, T44 landed, by a merge; `npm run art` first): the seven parts whose names end "on main f66c178e" replace the seven of 4489b40c0. The same commands; the ticks named above held (the real outlines begin at the same ticks; the stored rides of LA1.1, made anew by T44, play to those ticks). `circle_proof.py` changed in one thing: a moment at which nothing of the outline shows beside or under the mark gives a still equal to the mark's alone; the script now proves that case on the stills and says it in the cell (NEAR, 30 px) where it stopped before.
