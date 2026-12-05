@@ -206,17 +206,11 @@ function promised(state: State): number {
  * The births the casts under way have promised (the manager's BUILD-53, point 10, as the lead told it on Dec
  * 4, 2026, 8:47 AM MT: "THE PROMISE IS OF THE BIRTH: the count told is the count born (told places count as
  * taken from the tell on)"): a place under the cap for each circle a cast has laid, from its tell to its
- * births. A stand-in (the contract holds no word of a promise, asked as R97; the director imports nothing of
- * the enemies' folder): the count is read in the casters' own bags, where the enemies' Host.promise writes
- * the places, x then y, under `births`; a caster that is gone promises none.
+ * births. The count is the contract's word (R97, EnemiesModule.promisedBirths: "The director reads this word
+ * and no bag of a body's `ai`"; "absent is 0": a module that summons nothing holds no word).
  */
-function promisedBirths(state: State): number {
-  let n = 0;
-  for (const e of state.enemies) {
-    const at = e.gone ? undefined : e.ai['births'];
-    if (Array.isArray(at)) n += at.length / 2;
-  }
-  return n;
+function promisedBirths(state: State, ctx: Ctx): number {
+  return ctx.modules.enemies.promisedBirths?.(state) ?? 0;
 }
 
 /**
@@ -224,8 +218,8 @@ function promisedBirths(state: State): number {
  * 017, rule 1: the cap "is of the bodies the director lays"), over those a running warning has promised and
  * over the births a cast has promised.
  */
-function eventRoom(state: State): number {
-  return Math.max(0, state.meta.capRow.event - bodies(state).length - promised(state) - promisedBirths(state));
+function eventRoom(state: State, ctx: Ctx): number {
+  return Math.max(0, state.meta.capRow.event - bodies(state).length - promised(state) - promisedBirths(state, ctx));
 }
 
 /**
@@ -234,8 +228,8 @@ function eventRoom(state: State): number {
  * the lower: no event is larger than what the event's cap holds over the ordinary one. Nor in the room a cast
  * has promised its births (BUILD-53, point 10 (b); promisedBirths): the count they stop at is lower by those.
  */
-function arrivalsCap(state: State): number {
-  return Math.min(ordinaryCap(state), state.meta.capRow.event - promised(state)) - promisedBirths(state);
+function arrivalsCap(state: State, ctx: Ctx): number {
+  return Math.min(ordinaryCap(state), state.meta.capRow.event - promised(state)) - promisedBirths(state, ctx);
 }
 
 /** The rider's heading: where he rides, or where he faces when he stands still. */
@@ -837,7 +831,7 @@ function request(state: State, ctx: Ctx, body: DataId, form: EnemyForm, pos: Vec
 /** Make room under the cap for a scripted body: the newest ordinary body off screen leaves in silence. */
 function makeRoom(state: State, ctx: Ctx): void {
   const all = bodies(state);
-  if (all.length < arrivalsCap(state)) return;
+  if (all.length < arrivalsCap(state, ctx)) return;
   const ordinary = all.filter((e) => e.form === 'regular');
   const out = [...ordinary].reverse().find((e) => pastEdge(state, e.pos, e.radius) >= 0) ?? ordinary[ordinary.length - 1];
   if (out) ctx.modules.enemies.remove(state, ctx, out.id, 'silent');
@@ -1011,7 +1005,7 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
     // PICK (the same ruling: "Whether a part too small to read as its event waits instead is the enemies'
     // agent's marked pick"; BALANCE.md l.325 to l.327 give each event its size and no least part of it): a
     // part of one body or more is told. To undo: ask `room < least` here, with the least a kind reads by.
-    const room = eventRoom(state);
+    const room = eventRoom(state, ctx);
     if (room === 0) {
       noteNoRoom(state, kind);
       continue;
@@ -1162,7 +1156,7 @@ function formSweep(state: State, ctx: Ctx, body: { id: DataId; hpClass: string; 
   }
   // The flock forms at once, so it is told by the part that is born; with room for none it waits unsaid in
   // its window (BUILD-47 (b); eventRoom).
-  const room = eventRoom(state);
+  const room = eventRoom(state, ctx);
   if (room === 0) return 'noRoom';
   const size = Math.min(own.sweepDue.size, room);
   if (size === 0) return 'wait';
@@ -1449,7 +1443,7 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan, sh
     own.acc -= 1;
     const at = owedSlot(shares, own.arrivals);
     const slot = plan.slots[at]!;
-    if (count >= arrivalsCap(state)) {
+    if (count >= arrivalsCap(state, ctx)) {
       // The cap stops the director: the budget it could not spawn becomes health (cap_toughness_convert).
       state.director.unspawned += 1;
       stopped += baseHp(data, slot.hpClass, 'regular') * growth;
@@ -1469,7 +1463,7 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan, sh
       // spawns by themselves"; l.523, "do not increase the wave population"). Whether a file marches is the
       // enemies' (the rule's cap and its lesson, l.605, "first a single open file"). To undo: drop this
       // branch.
-      const born = sendFile(state, ctx, slot, at, Math.min(fileMost(data), arrivalsCap(state) - count));
+      const born = sendFile(state, ctx, slot, at, Math.min(fileMost(data), arrivalsCap(state, ctx) - count));
       if (born === 0) {
         // No legal place inside the walls on this tick (BALANCE-feel.md l.398, "or defers"): the arrival is
         // kept and asked again on the next tick, as below.

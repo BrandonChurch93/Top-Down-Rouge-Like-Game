@@ -5,6 +5,7 @@
 // so that a sheet can say of every pixel what the mark alone changes (marks against none), under no body,
 // under the free pack and under the held one. `--lands all` takes every land of the data (to find the
 // palest and the darkest floor as drawn). `--floors` writes only the bare floor of each land.
+// `--lay dense` asks the page for its other layout, into out/work/marks/pack-dense/ (dev/dense-sheet.py reads it).
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The PNGs go to out/work/marks/pack/ (git ignores it), with FACTS.json beside them.
 import { createHash } from 'node:crypto';
@@ -18,7 +19,11 @@ const a = args();
 const cfg = config();
 const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide'];
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`pack still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
-const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/pack';
+// `--lay dense`: the densest pack the cap allows over the land's smallest mark (BUILD-57, 7 (a)); the cap is
+// the window's, by the name of its setting (a phone's, an iPad's or a computer's window, by the window's name).
+const LAY = a.lay === 'dense' ? 'dense' : 'pair';
+const capOf = (name) => (/phone/i.test(name) ? 'cap_phone' : /ipad|tablet/i.test(name) ? 'cap_ipad' : 'cap_computer');
+const OUT = typeof a.out === 'string' ? a.out : LAY === 'dense' ? 'out/work/marks/pack-dense' : 'out/work/marks/pack';
 const PAGE = '/src/world/marks/dev/pack.html';
 
 const server = await createServer({
@@ -58,12 +63,12 @@ try {
     const shots = a.floors ? [['none', 'none']] : [['tell', 'none'], ['tell', 'free'], ['tell', 'held'], ['live', 'none'], ['live', 'free'], ['live', 'held'], ['none', 'none'], ['none', 'free'], ['none', 'held']];
     for (const land of lands) {
       for (const [marks, pack] of shots) {
-        const loaded = await page.evaluate((q) => window.packDev.load(q), { land, pack, marks });
+        const loaded = await page.evaluate((q) => window.packDev.load(q), { land, pack, marks, lay: LAY, cap: capOf(name) });
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
         const file = `${OUT}/${land}-${name}-${marks}-${pack}.${STILL_KIND}`;
         writeFileSync(at(file), bytes);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
-        facts.push({ file, land, window: name, width, height, marks, pack, enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, packs: loaded.packs, bytes: bytes.length, sha256: sha });
+        facts.push({ file, land, window: name, width, height, marks, pack, lay: LAY, cap: capOf(name), enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, packs: loaded.packs, bytes: bytes.length, sha256: sha });
         console.log(`pack still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${loaded.hazards} hazards, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }

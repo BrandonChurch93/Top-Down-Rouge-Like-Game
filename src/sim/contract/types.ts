@@ -720,8 +720,13 @@ export interface PushAsk {
  * Revision 1: the keys of Enemy.status that more than one module reads. All else in the bag is the weapons'.
  * A slow stays in Enemy.slowMult and a freeze or a stun in Enemy.stunUntil, as before.
  * Contract 3, words (E12; ENEMIES-behaviours.md l.462): while a body is untargetable the timers of a status
- * that stands on it run on, a tick of it deals nothing (enemies.damage turns it away), and a push or a root
- * asked of it is dropped.
+ * that stands on it run on, and a push or a root asked of it is dropped.
+ * OVERTURNED for the tick (the manager's BUILD-55, point 5, work/manager/BUILD-55.md l.39; BUILD-57, point
+ * 3, BUILD-57.md l.20): E12 said "a tick of it deals nothing (enemies.damage turns it away)". A tick of a
+ * Bleed or a Burn pays as it comes due on a body wherever the plan does not call that body invulnerable,
+ * unhittable or gone; what misses a body that is not to be hit is a blow. Where the tick is lost (BUILD-57
+ * 3 (b)) the status's time runs on, as E12 had it. enemies.damage (modules.ts) says who answers for which
+ * body.
  */
 export interface SharedStatus {
   /**
@@ -1411,8 +1416,8 @@ export interface BossFight {
   clearAt?: Tick;
   /**
    * R110 (kit/REQUESTS.md; the lead's orders of Dec 4, 2026, 12:24 and 12:30 PM MT on the manager's BUILD-57,
-   * ruled in Brandon's place: "IN F3'S WAIT THE KNIGHT'S HEALTH DOES NOT MEND BY TIME, from the end of F3's
-   * strike until the tick he stands inside. Nothing else of his changes"; game-plan/ENEMIES-lords.md l.411,
+   * point 2 (b), work/manager/BUILD-57.md l.16, ruled in Brandon's place: "IN F3'S WAIT THE KNIGHT'S HEALTH
+   * DOES NOT MEND BY TIME, from the end of F3's strike until the tick he stands inside. Nothing else of his changes"; game-plan/ENEMIES-lords.md l.411,
    * the Winter Sovereign's F3, "No following tell until the rider stands inside"): while the key stands,
    * the knight's health does not mend by time. A PRESENCE and no more: no id and no count (one lord stands
    * in a fight, and F3's wait is one at a time). Absent = none; it is never said `false`.
