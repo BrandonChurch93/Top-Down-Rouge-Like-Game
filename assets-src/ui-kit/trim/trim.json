@@ -1489,6 +1489,83 @@
       "file": "trim/panel.crest.png",
       "sha256": "06b746a113f97c14eaf4fe8d604772aec311acddb6fe2112d71e9b196beeaf0d"
     },
+    "kit/panel.frame.webp": {
+      "of": "assets-src/ui-kit/original/panel.frame.frame.webp",
+      "of_sha256": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
+      "from": [
+        1439,
+        917
+      ],
+      "scale": 0.9519083969465647,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "abandon_confirm/abandon_and_ride_upright_phone",
+        "how": "composed"
+      },
+      "by": "the top slice of a frame",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          124,
+          120
+        ],
+        [
+          1315,
+          1264
+        ],
+        [
+          1439,
+          1384
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          96
+        ],
+        [
+          821,
+          789
+        ],
+        [
+          917,
+          882
+        ]
+      ],
+      "size": [
+        1384,
+        882
+      ],
+      "rows": {
+        "panel.frame": {
+          "slice": {
+            "left": 120,
+            "top": 96,
+            "right": 120,
+            "bottom": 93
+          },
+          "band_px": [
+            46,
+            46,
+            47,
+            46
+          ],
+          "run": [
+            1144,
+            693
+          ]
+        }
+      },
+      "file": "trim/panel.frame.webp",
+      "sha256": "91821834795410a394ae7a585a4690f917fbd474d8ad0eb4c4dbba47a47ddebb"
+    },
     "kit/pips.diamond.empty.png": {
       "of": "assets-src/ui-kit/original/redraw/pips.diamond.empty.png",
       "of_sha256": "789b46a550160ded95fa0438853987d33d83a545386b5c2748ae4ca1b4e556a0",

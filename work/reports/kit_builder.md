@@ -5,6 +5,21 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 40, THE PAGE'S FRAME IS TRIMMED WITH THE REST (written 11:26 AM MT, Dec 5, 2026); HOLDS MAIN 1fe21cdc (T47); a child of the hand-in b080bb10, for T49; NOT A HAND-IN: the whole `npm test` and the build are NOT RUN on it
+
+FIRST: no test of `npm test` holds the base's table; `ui_kit.base_table.mjs --check` was run on this tree: whole, 117 files, 59,795,904 B.
+
+- T48: the hand-in b080bb109c7b7816a91b152efe1f5fe4921be46c is TAKEN (the lead, 11:20 AM MT); the pack in the sha as a commit of its own: YES; the 19 rows of KIT 39 ride as working pictures, NOT APPROVED; the ledger's file is made by the trial on the joined tree.
+- A FAULT OF MINE, said once: the three mails I sent after the hand-in's push carry stamps (11:18, 11:19, 11:19 AM) typed with no clock read between them; the clock read 11:17 before and 11:19 after. The clock is read before every stamp again.
+- WHAT MOVED: `MEASURED_AS_CUT` of `pipeline/art/ui_kit.trim.mjs` names nothing (the table and its reading stay). KIT 32 left `kit/panel.frame.webp` as cut for a test of the screens; the third screens helper's d669ea3e, on this main, made that test read the row's own px (his mail of 6:20 AM MT: "yours to drop when you like, on a tree that holds my sha").
+- RED FIRST (a commit of its own): `tests/world/kit/ui_kit.trim.test.ts`, 10 tests, 1 failed ("expected [ 'kit/panel.frame.webp' ] to deeply equal []"); green with the line gone.
+- MEASURED on this tree, 11:21 to 11:25 AM MT, niced, nothing of mine beside: the kit made anew, exit 0; `/tmp/rim/checks.sh` whole, 18 of 18 (tsc 0); the kit's list and the four files of the screens and the tools that name the frame (tests/app/defeat-art, tests/app/results, tests/tools/marks, tests/ui/binders/codex_bestiary): 31 files passed; 403 tests, 402 passed, 1 expected fail, 0 failed (11:23:51 to 11:25:04 AM); `npm run marks` exit 0 ("marks: PASS 769 pictures read of this tree ... 0 with no row").
+- THE FIGURES: the frame 1439 x 917 to 1384 x 882 (0.9519; its widest draw 1373 px, 11 to spare). The base 117 files, 60,191,404 to 59,795,904 B loaded: 395,500 B less. The pack 234 files, 29,305,789 to 29,304,607 B. The ledger's script, read-only (its file not current, not mine): peak 263.1 to 262.7 MB of 300 (the base 72.6 to 72.2).
+- NOT LOOKED AT by me in a still of the game: the frame at its new size on a screen. It is the trim's own way (Lanczos between the plan's lines), held by the trim's tests; no eye has judged it.
+- NOT RUN: the whole `npm test`; `npm run build`; the quick list of 73 files. NOT DONE: the seat's numbers (next); O1502's sheet (waits on the binding); F2; the map's look.
+- FREE DISK: 3.5G (11:26 AM MT); no new tree made.
+
+
 ## THE HAND-IN FOR T48: KIT 34 TO 39b AS ONE CHILD ON MAIN 1fe21cdc (written 11:16 AM MT, Dec 5, 2026); HOLDS MAIN 1fe21cdc332245c9fd7e1812825e96689e230025 (T47)
 
 FIRST: no test of `npm test` holds the base's table (the standing line above); `ui_kit.base_table.mjs --check` was run on this tree (10:05 and 10:12 AM MT): 117 files, 60,191,404 B, whole.

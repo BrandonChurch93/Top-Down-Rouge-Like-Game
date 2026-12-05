@@ -1343,3 +1343,13 @@ To undo: drop the 19 rows of `binds.json`, `PLACED` to an empty table, and run `
 
 - `original/redraw/icon.stepper.png`: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, `references/kit/parts/redraw/icon.stepper.png`, not a tool's file of this build). It ships as `kit/icon.step_left.png` and, mirrored by `pieces/make.py`, as `kit/icon.step_right.png` (KIT 12).
 - `original/redraw/plate.level.plate_h145.png`: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, `references/kit/parts/redraw/plate.level.plate_h145.png`, not a tool's file of this build). It ships as `kit/plate.level.png` (KIT 32, `LARGER_CUT`).
+
+## KIT 40: THE PAGE'S FRAME IS TRIMMED WITH THE REST (`MEASURED_AS_CUT` names nothing)
+
+No take, nothing generated. KIT 32 trimmed every picture of the base to its widest draw but `kit/panel.frame.webp`, left as cut (1439 x 917) because tests/ui/binders/codex_bestiary.test.ts held the band of the page's frame in px of the picture as cut (tests/ui/binders/codex_band.json), and the trim turned that test red. The third screens helper's d669ea3e (on main 1fe21cdc) made that test read the row's own px and what the row says it was; his mail of Dec 5, 2026, 6:20 AM MT: the line is "yours to drop when you like, on a tree that holds my sha".
+
+What was done, in order: (1) red first, `tests/world/kit/ui_kit.trim.test.ts`: the table names nothing, the plan asks the frame smaller and leaves it no more, its rows say what it was (MEASURED: 10 tests, 1 failed, "expected [ 'kit/panel.frame.webp' ] to deeply equal []"); (2) `MEASURED_AS_CUT = {}` in `pipeline/art/ui_kit.trim.mjs` (the table and its reading stay for a picture another test may hold so); (3) the kit made anew in its order (trim, pieces, portraits, --take, trim, trim/make.py, redrawn, rims, the kit, the base's table).
+
+MEASURED (11:26 AM MT, Dec 5, 2026): the plan asks 48 pictures smaller and leaves 2 as before (`kit/bar.boss.track.png`, `kit/bar.health.track.png`; the plan's own why beside each in `trim/asked.json`, `left`); the frame is 1384 x 882 (0.9519 of its sides; its widest draw 1373 px across on the upright phone's Abandon prompt, 11 px to spare), slices 120, 96, 120, 93 px. The base: 117 files, 59,795,904 B loaded (60,191,404 before: 395,500 B less). The pack: 234 files, 29,304,607 B (29,305,789 before).
+
+- `trim/panel.frame.webp`: no content credentials (made by `trim/make.py`, Pillow, from `original/panel.frame.frame.webp`; not a tool's file).
