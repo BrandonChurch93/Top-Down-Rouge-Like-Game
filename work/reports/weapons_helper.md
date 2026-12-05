@@ -2,6 +2,40 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## HELPER ROWS 7 rev e: the rule-offs of revs a to d run again on the newest grid file (the mapper's O1451) (Dec 5, 2026, 8:51 AM MT)
+
+Report alone; no code moved since 4ba76826. Thirteen rule-offs, each MEASURED: one line of src changed in the
+working tree of T47's join trial/t47 11bc7acd (checked out detached; the grid file there is rev e's, byte for
+byte the handed one), `npx vitest run tests/sim/weapons/made_7e_grid.test.ts` alone, nothing beside it, the
+file restored and compared by `cmp` after each; never committed; `git status` clean at the end. One run of
+/tmp/ro7.sh, 7:46:29 to 8:50:16 AM MT. With no rule off the file is 643 passed (7:40:14 AM, the section below).
+ALL THIRTEEN ARE RED.
+
+| # | the rule taken out | of rev | when (AM MT) | failed / passed | the first red |
+|---|---|---|---|---|---|
+| 1 | weapons/frame.ts push without the share's gate (`share <= 0`) | a, c | 7:46:29–7:50:51 | 74 / 569 | LA1 Swarmer, pull by the Maw, 'tell' |
+| 2 | frame.ts `foes` without `e.targetable` | a, c | 7:50:51–7:55:06 | 22 / 621 | LA2 Burrower, root by the Iron Snares, 'under ground' |
+| 3a | frame.ts freezeFrom (the call's Freeze) without the stun | c | 7:55:06–7:59:27 | 41 / 602 | LA1 Swarmer, Freeze by the call, 'walking' |
+| 3b | frame.ts freeze (a weapon's Freeze) without the stun | c | 7:59:27–8:03:46 | 126 / 517 | LA1 Swarmer, Freeze by frost_horn, 'walking' |
+| 4 | frame.ts push gives a way on its own point | b | 8:03:46–8:08:11 | 8 / 635 | LA1 Flier, push by frostfire_maelstrom, 'recovery', on the push's own point |
+| 5 | enemies/index.ts takePush without the solids' clip | b | 8:08:11–8:12:38 | 1 / 642 | LA1 Plunderer, push by iron_bulwark, 'walking' (step 181, the rider riding at it) |
+| 6 | enemies/index.ts standStill without the cooldowns' shift | a | 8:12:38–8:17:15 | 7 / 636 | LA1 Skirmisher, Freeze by frost_horn, 'walking' |
+| 7 | frame.ts tickStatuses, the Chill's loss doubled | a | 8:17:15–8:21:51 | 36 / 607 | LA1 Swarmer, slow by frost_horn, 'walking' |
+| 8 | frame.ts tickStatuses without the root's stop | a | 8:21:51–8:26:21 | 24 / 619 | LA1 Swarmer, root by the Iron Snares, 'walking' |
+| 9 | enemies/plunderer.ts hold without the burst's shift | e | 8:26:21–8:30:50 | 3 / 640 | the frost_horn cell (step 28), the frostfire_maelstrom cell (step 170), the NAMED cell "in his Sprint" (step 24) |
+| 10 | plunderer.ts hold without the rest's shift | e | 8:30:50–8:35:13 | 4 / 639 | the same three and one more (its name not kept: STATED, my reading, the NAMED cell "in his rest after it") |
+| 11 | weapons/fireball.ts the burst without its push | d | 8:35:13–8:45:44 | 1 / 626 (627) | the grid's own test: 16 stretches not reached, by name |
+| 12 | fireball.ts the push from the rider, not from the blast's centre | d | 8:45:44–8:50:16 | 18 / 624 (642) | the grid's own test (1 not reached: the Burrower's 'tell') and 17 cells |
+
+What moved against the earlier revs, read off the table: 1, 2, 3b, 8 are the counts of rev c and rev a (74,
+22, 126, 24); 4 is 8 where rev b had 16 (rev d reaches eight of those stretches on beds off the push's own
+point: STATED, my reading, not traced); 5 is another cell than rev b's (pyre_nova, step 141 then); 7 is 36
+where rev a had 29 of fewer cells. Label 3a is new: rev c's script named line 1038 "freezeFrom" and the report
+"the weapon's Freeze"; both are run here and both bite.
+
+NOT DONE: no rule-off of the Sapper's wave test; no rule-off run on main 5c604899's tree (the join's src is
+what T47 lands). The names of the reds after the third of each run were not kept.
+
 ## HELPER ROWS 7 rev e, after the hand-in: the two files on T47's union and join (Dec 5, 2026, 7:45 AM MT)
 
 Report alone; no code moved since 4ba76826. Rev e 61829ceb was taken for T47 (the lead's mail of 6:39 AM).
