@@ -443,6 +443,8 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
     const room = halfGapL - bodyR;
     /** The fights whose walls the measure wrote into the state itself. */
     let ownBounds = 0;
+    /** THE OTHER GATE: the fights in which a gate with its own place shut unbarred while the other one's was open (none wanted). */
+    const shutUnbarred: string[] = [];
     for (const level of RUNNER_LEVELS) {
       for (let seed = 1; seed <= RIDES; seed += 1) {
         const made = simAt(level, seed);
@@ -522,7 +524,8 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
         if (ride.end === 'away' && ride.gateOpen) expect(ride.passOff, `${level.id}, seed ${seed}: the gate was open at the lock and it passed the wall this far from the gate's own place`).toBeLessThanOrEqual(room + EDGE);
         // THE OTHER GATE (the lead's ruling of 10:11 PM MT): where a gate's own place was open on the tick one
         // unbarred, the gate that unbarred was such a one.
-        if (ride.openAtUnbar !== null && ride.openAtUnbar.some((o) => o)) expect(ride.openAtUnbar[ride.gate < 0 ? 0 : 1], `${level.id}, seed ${seed}: a gate's own place was open as one unbarred (the top ${ride.openAtUnbar[0] ? 'open' : 'shut'}, the bottom ${ride.openAtUnbar[1] ? 'open' : 'shut'}) and the ${ride.gate < 0 ? 'top' : 'bottom'} one unbarred`).toBe(true);
+        // Held after the lines are printed, so that a tree that fails it is read whole.
+        if (ride.openAtUnbar !== null && ride.openAtUnbar.some((o) => o) && !ride.openAtUnbar[ride.gate < 0 ? 0 : 1]) shutUnbarred.push(`${level.id}, seed ${seed}: a gate's own place was open as one unbarred (the top ${ride.openAtUnbar[0] ? 'open' : 'shut'}, the bottom ${ride.openAtUnbar[1] ? 'open' : 'shut'}) and the ${ride.gate < 0 ? 'top' : 'bottom'} one unbarred`);
         byShape.set(ride.shape, [...(byShape.get(ride.shape) ?? []), ride]);
       }
     }
@@ -558,6 +561,7 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
         + `; its body lay over a solid prop in ${over.length} fights (${pct(over.length, n)}), for ${quantile(over, 1 / 2)} ticks at the median and ${over[over.length - 1] ?? 0} at the most, ${f2(Math.max(0, ...rides.map((r) => r.deepest)))} L deep at the most`
         + (rides.some((r) => r.beyondWall > EDGE) ? `; its body's edge was beyond a map wall in ${count((r) => r.beyondWall > EDGE)} fights (${pct(count((r) => r.beyondWall > EDGE), n)}), ${f2(Math.max(...rides.map((r) => r.beyondWall)))} L at the most, for ${Math.max(...rides.map((r) => r.beyondTicks))} ticks at the most; the first such tick of the first three: ${rides.filter((r) => r.beyondAt !== '').slice(0, 3).map((r) => r.beyondAt).join(' | ')}` : shape === 'Open Field' ? '' : '; its body\'s edge was beyond a map wall on no tick of any fight'));
     }
+    expect(shutUnbarred.slice(0, 4), `${shutUnbarred.length} fights in which a shut gate unbarred with the other one open`).toEqual([]);
     console.log(`RUNNER RING THE RIDES, the walls: the measure wrote the map's walls into state.field.bounds itself in ${ownBounds} fights (the field of this tree had written none there)`);
   }, RIDES_MS);
 
