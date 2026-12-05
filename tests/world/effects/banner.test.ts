@@ -226,6 +226,19 @@ describe('the cut beside a danger mark (the lead, Dec 5, 2026, 12:35 AM MT: "THE
     expect(half.boxes + half.places).toBeLessThan(steps);
   });
 
+  it('keeps a lifted end whose box touches a mark where no place of the end lies under it, and cuts one away where a place does', () => {
+    for (const shape of ['circle', RALLY_OCTAGON]) {
+      const free = run({ t: AURA.unfold * 0.3, shape });
+      // a sink that says yes of every box and no of every place: a mark beside everything, under nothing
+      expect(run({ t: AURA.unfold * 0.3, shape }, { markOver: (x0, y0, x1, y1) => !(x0 === x1 && y0 === y1) })).toEqual(free);
+      // a mark over the right half: fewer parts than the free outline, and none of a lifted end (a box that is no long side of a piece) right of the edge
+      const cut = run({ t: AURA.unfold * 0.3, shape }, { markOver: rightOf(10) });
+      expect(cut.length).toBeGreaterThan(0);
+      expect(cut.length).toBeLessThan(free.length);
+      for (const p of cut) if (p.shape === 'box') expect(p.x).toBeLessThanOrEqual(10 + 1e-9);
+    }
+  });
+
   it('cuts the formation skin\'s straight sides as finely', () => {
     const whole = run({ t: 1, shape: RALLY_OCTAGON });
     const bone = (ps: Part[]): Part[] => ps.filter((p) => p.shape === 'box' && p.colour === BONE);
