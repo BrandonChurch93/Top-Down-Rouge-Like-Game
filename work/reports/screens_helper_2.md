@@ -6,6 +6,60 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T49 second hand-in, the whole run, and THE SWEEP's list (Dec 5, 2026, 4:40 PM MT)
+
+THE WHOLE RUN, MEASURED, alone on 62143f7b6403d79dea16c5d59d835990c6722a29 (clean tree, niced, started 3:29:55 PM MT):
+1,377 files passed of 1,377; 22,369 tests passed, 0 failed, 6 expected fail, 101 skipped, 15 todo (22,491);
+4,226.26 s; exit 0 (plan-values --check, tsc --noEmit and vitest; ended 4:40 PM MT).
+tsc --noEmit: 0 faults (in the run). `npm run build` before the run: exit 0; dist 3,720 files, 133,502,539 bytes.
+The sha that was RUN is 62143f7b; the head handed in is its child and adds this section alone (no file of the
+game or of a test differs).
+
+THE SWEEP (the lead's order of 3:10 PM MT, point 3: "every layout of the screens and the HUD where a number that
+can grow sits in a box no wider than its sample's text, with the largest value the game can put there").
+HOW: a scratch test of mine (not committed) read every carried file of every screen (the four families, the
+three Text sizes), took each text that holds a digit (22,049 texts), and measured the room of its box (less its
+pad) against its words by the page's own table of widths (src/ui/own-words.ts); 151 groups of one-line numbers
+came of it, 38 with less than one digit to spare. The figures of scale below are RECKONED from those widths and
+are STATED until a test holds them; a tabular digit is one width, a comma about half of one. The sweep's spare
+does not take off an icon beside the words (the wallet's coin is taken off by hand below).
+"Largest" is from src/data by name where a bound is there, else what a stored ride shows, else UNKNOWN.
+
+1. THE WALLET (16 screens, 1,770 texts): the pill is as wide as its sample (pad, coin, gap, words). A wallet of
+   more digits than the file's sample shrinks. Sample 0 in 17 moments (Main with no ride saved and its tips and
+   banners; the Store's short-of-gold moments; Upgrades short_none_bought); 461 in 4; the others 4 or 5 digits.
+   Largest: `wallet_gold_max` 9,999,999 (game-plan/GAME-PLAN-exact-rules.md l.137, H10: "seven digits ... the
+   longest {gold}"). On Main, computer, with no ride saved: 100 at 0.58 of its size or under, 1,000 at 0.38.
+   A FAULT OF THE FIRST TEN MINUTES; mailed at 3:38 PM MT; ruled mine at 3:38 PM MT; the next child.
+2. THE RESULTS (Victory, Defeat):
+   - the gold lines' amounts: CURED in 62143f7b (tests/ui/binders/results-amounts.test.ts).
+   - stat KILLS value: holds 4 digits; 10,000 at 0.83 to 0.85. A stored ride of main (la1-1-all-seed-0) ends
+     with 5,800 kills (STATED); 10,000 in a lord's level of 900 s is UNKNOWN.
+   - damage of a weapon: holds 5 digits; 100,000 at 0.86 to 0.87. The sample is 38,077 at the first level; the
+     later lands' health stands up to about 3.7 times it (`land_hp_step`, `level_hp_step`): six digits are
+     likely, UNKNOWN till ridden.
+   - stat LEVEL value: holds 2 digits; 100 at 0.70. No cap in src/data; 33 to 36 seen: not expected.
+   - damage a second: holds 4 digits. Total gold: holds 5 digits. stat TIME: mm:ss, fixed.
+3. THE HUD (and under the 19 to 22 screens laid over it):
+   - level: holds 2 digits; 100 at 0.87 (no cap in src/data).
+   - gold and kills: hold 5 digits; 100,000 at 0.85.
+   - the clock: mm:ss, fixed (the longest level is 900 s). Health: fits to 999 / 999 (the most is 200 / 200 by
+     `knight_health` and `max_health_mult_cap`, STATED). Level-ups waiting: holds 3 digits.
+   - the "damage number" elements are the stand-in field's samples, not the live field's.
+4. THE CHEST: the chest's gold holds 4 digits (the largest about +1,072 by `war_chest_gold`, `land_gold_step`,
+   `gold_gain_mult_cap`: fits, STATED).
+5. PAUSE and its prompts: the values of Kills and Gold so far (two lines, an icon beside: not reckoned with the
+   icon); Time fixed; ranks one digit (`rank_cap`).
+6. BOUNDED BY THE DATA, fit as composed: the prices of ranks (the most 7,000; REVIVE's 15,000 has its own box),
+   the Store's prices (the most 1,500), percents (the most +50%), a land's counts n/10, the bosses' clocks, the
+   Codex's counts, the Settings' values, key caps.
+7. NOT MEASURED (UNKNOWN): words that wrap and hold a number that grows (the refund's body, "You keep N gold"
+   of abandon, end, restart and leave, "Need N more gold", a weapon's price line, the saved ride's time): a
+   longer number can cost a line, and the painter also shrinks by height. PICK: a red test of the same shape
+   as the gold lines' before any cure.
+MY PICK OF THE ORDER: 1 (the wallet, in hand); then 2's damage and kills with 3's gold, kills and level by the
+gold lines' way (the box as wide as its row allows, laid from the edge it is aligned to); then 7's red test.
+
 ### G2 T49 second hand-in: the boss warning's pulse (O1661) and the results' amounts that stood smaller (Dec 5, 2026, 3:29 PM MT)
 
 ASKED: the mapper's row O1661 (the lead's yes of 2:26 PM MT; the lead's mail of 2:49 PM MT, "On with the pulse
