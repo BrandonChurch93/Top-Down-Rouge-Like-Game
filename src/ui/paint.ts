@@ -786,6 +786,27 @@ export function wordLabel(item: Item & { kind: 'text' }, face: string): string {
   return JSON.stringify([drawn, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast, spacing, item.unit ?? 0]);
 }
 
+/** A line of the focus ring: the rounded rectangle its middle runs on, and how wide it is drawn. */
+export interface RingLine { rect: Rect; radius: number; width: number }
+/**
+ * THE TWO LINES OF THE FOCUS RING (the lead's order of Dec 4, 2026, 7:40 PM MT: "the focus ring's dark line of
+ * 1 ... as the kit's style has it, drawn by your painter in src/ui/paint.ts from the rectangle and width the
+ * app's game.ts gives"). `focus` and `width` are the page's: the gold line is `width` wide and its middle runs
+ * `width` outside `focus`, as before. The dark line is the style's `focus_ring.dark`, `dark_w` wide where the
+ * gold is `gold_w` (so it is in the units the page gave the width in), and it lies against the gold's OUTER
+ * edge, its corner round the same middle. READ in the kit's own drawing of the ring (research/round7/compose/
+ * compose.py l.1399 to l.1408): the gold is a border from `offset` to `offset + gold_w` outside the control and
+ * the dark is a spread shadow of `dark_w` round that border; with a cut corner, "the line between the box
+ * grown by" `offset + gold_w + dark_w` "and the box grown by" `offset + gold_w`. The ring's reach of LR515
+ * (7 pt: 3 and 3 and 1) counts it so.
+ */
+export function ringLines(focus: Rect, width: number): { gold: RingLine; dark: RingLine & { color: number } } {
+  const grown = (by: number): Rect => ({ x: focus.x - by, y: focus.y - by, width: focus.width + by * 2, height: focus.height + by * 2 });
+  const gold: RingLine = { rect: grown(width), radius: width * 2, width };
+  // RED: named, nothing built.
+  return { gold, dark: { rect: gold.rect, radius: gold.radius, width: 0, color: 0 } };
+}
+
 export class ScreenPainter {
   readonly root = new Container();
   private key = '';
@@ -861,8 +882,10 @@ export class ScreenPainter {
     if (composed === null) { this.drain(); this.spill(laid); return; }
     this.lay(composed.items);
     if (focus !== null && ring !== null) {
+      const { gold, dark } = ringLines(focus, ring.width);
       const f = new Graphics();
-      f.roundRect(focus.x - ring.width, focus.y - ring.width, focus.width + ring.width * 2, focus.height + ring.width * 2, ring.width * 2).stroke({ color: ring.color, width: ring.width });
+      if (dark.width > 0) f.roundRect(dark.rect.x, dark.rect.y, dark.rect.width, dark.rect.height, dark.radius).stroke({ color: dark.color, width: dark.width });
+      f.roundRect(gold.rect.x, gold.rect.y, gold.rect.width, gold.rect.height, gold.radius).stroke({ color: ring.color, width: gold.width });
       this.root.addChild(f);
       this.lay(over);
     }
