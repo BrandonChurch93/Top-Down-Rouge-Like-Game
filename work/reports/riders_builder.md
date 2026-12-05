@@ -3,6 +3,151 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-T: THE THREE RIDES ANEW ON T44'S HEAD a3d67a98 (Dec 4, 2026, 10:38 PM MT)
+
+The rev: ONE child of the head of trial t44, a3d67a98d0ffb900ca3f5f7a03e3a21cde15fcfd (the lead's mail of
+10:29 PM). It holds the three files of replays/, replays/README.md and this entry; no code. Made by
+`node bots/run.mjs --record replays` on the bare head, 10:33:12 to 10:36:57 PM, exit 0 ("3 of 3 replays
+recorded", 222.1 s). The data set read from src/data/MANIFEST.json: c3806d43db8c1acad837e150093b2448d58c543cf01c38be113b73402ab7cc70
+(t43's was 51ca9190). src/data/MANIFEST.json does not move by this rev.
+
+MEASURED, each file read against its file of t43 (0111db56), key by key:
+
+| ride | steps | checkpoints | end | hash of the last checkpoint | inputs | start | steps and end | checkpoint hashes |
+|---|---|---|---|---|---|---|---|---|
+| la1-1-none-seed-0.json | 42,154 | 117 | clear at tick 41,466 | 28973691d328111d | stand | stands | stand | 117 of 117 move, no tick or cause moves |
+| la1-1-none-seed-3.json | 13,961 | 48 | death at tick 13,578 | 68c1caa70a192771 | stand | stands | stand | 48 of 48 move, no tick or cause moves |
+| la1-1-all-seed-0.json | 39,096 | 128 | clear at tick 38,165 | a8440652b18c9966 | stand | stands | stand | 128 of 128 move, no tick or cause moves |
+
+So the boss roles' three mends of the Runner's ride and the enemies' exact cut of the march move no input, no
+step and no end of a ride of LA1.1: banked gold, run level and kills at the end are those of t43 (1,133, 25,
+3,313; 221, 15, 1,159; 1,442, 33, 5,795, read from the files' `end`).
+
+A FINDING ON THE HASHES. I recorded the three first on the first cut 4b7a59ab (10:12 to 10:15 PM, before the
+head was named; not committed). Those files and these differ in `buildCommit` and in every checkpoint hash and
+in nothing else, with one data set and no line of src/sim between the two trees. MEASURED on the head's tree:
+the file of seed 3 made on 4b7a59ab replays equal there (48 of 48, end hash 9695f6f64d26bc7d) and the file
+made on the head replays equal there too (48 of 48, end hash 68c1caa70a192771). So a ride's hashes move with
+the build it names, read from its own file, and a ride recorded on one tree stays good on a later tree whose
+rules and data stand. On 4b7a59ab the three passed `node tools/replay.mjs --twice --all-rates` (3 of 3, 10:16
+to 10:24 PM) and tsc was 0; tests/bots/replays.test.ts and tests/ui/words-made.test.ts were 2 of 2 files, 7 of
+7 tests there; `node tools/determinism.mjs --replays-only` passed my three and refused the six judged rides by
+name for their data set (51ca9190), which are the capture builder's to make anew.
+
+NOT MEASURED at the commit: the replay of the three, tsc and the two test files on this sha; they follow the
+push and go to the lead by mail and into the next entry. PICKS: 0 new.
+
+## RIDERS-S: THE REPORT OF T43'S MEASURES OVER MAIN e72159e3, AND THE REPLAY PROOF OF T43 (Dec 4, 2026, 9:31 PM MT)
+
+The rev: a merge of main e72159e37b65f10ae78241cfa8d759b338da1fe3 (t43 landed) into my branch and this entry.
+Against main it moves this report alone (`git diff --stat origin/main HEAD`: 1 file); no code, no ride;
+src/data/MANIFEST.json does not move. It carries the entry below (the gate hunt, R125's cut case, the long
+rides, LA1.8), which was pushed at 8:29 PM and not handed in.
+
+THE REPLAY PROOF OF ROUND T43, by the lead's order of 8:47 PM. MEASURED, alone on my machine, on a detached
+checkout of the trial head e19d8229b12ffb97d7d5cd726feb5cdfbeaec1f9 (tree 5aff8961d0b77909e91933ee79cbac50d8ee15f3,
+now main's own tree) in my sparse clone, after `npm ci` (exit 0): `npm run -s replay`
+(node tools/replay.mjs --twice --all-rates), 8:47:40 to 9:19:02 PM, exit 0. Its last line: "replay: PASS  9 of 9
+replays equal at every checkpoint and at the end, and at 30, 60, 120 pictures a second; record:
+out/work/replay/replay.json". Data set 51ca9190.
+
+| ride | steps | checkpoints | end | end hash |
+|---|---|---|---|---|
+| replays/la1-1-all-seed-0.json | 39,096 | 128 | clear at tick 38,165 | c40bb3989ddd3d08 |
+| replays/la1-1-none-seed-0.json | 42,154 | 117 | clear at tick 41,466 | 60716384da053b5a |
+| replays/la1-1-none-seed-3.json | 13,961 | 48 | death at tick 13,578 | 36e1e3991e81ce4a |
+| judged/la1-1-none-seed-20261202-ipad.json | 46,521 | 121 | clear at tick 45,852 | 8f205ed0b8303bb3 |
+| judged/la1-1-none-seed-20261202-phone-sideways.json | 47,043 | 121 | clear at tick 46,375 | 005c2cdd99d48ff8 |
+| judged/la1-1-none-seed-20261202-phone-upright.json | 45,299 | 118 | clear at tick 44,650 | 56c82bb2226b4008 |
+| judged/la1-1-none-seed-20261202-wide.json | 44,355 | 125 | clear at tick 43,606 | ae510b7c9e04a80a |
+| judged/la1-1-none-seed-20261203-phone-upright.json | 39,063 | 125 | clear at tick 38,170 | 6685624c94e88e59 |
+| judged/la1-1-none-seed-20261205-wide.json | 39,090 | 122 | clear at tick 38,198 | 531f7735f60f1c5d |
+
+PICKS: 0 new. NOT DONE: R126's measure (no sha yet); the three rides anew on t44's join (when its head is named).
+
+## AT T43'S CUT: THE GATE HUNT, R125'S CUT CASE, THE LONG RIDES, LA1.8 (Dec 4, 2026, 8:29 PM MT)
+
+No code. All of it MEASURED on the bare cut origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017 by scratch
+files that are not committed (a copy of the cut's tree in memory; the probes of out/work/), niced, one thing at a
+time on the machine.
+
+THE GATE HUNT (BUILD-57 1 (d); the lead's word of 12:17 PM and its rulings of 7:05 and 8:00 PM).
+- The instrument: the roles' builder's real-loop rides of tests/sim/boss/runner-ring.test.ts (simAt one tick
+  before the Runner's warning, putRider by the seed, the bed's AwayRider 'far' who never catches it) as a scratch
+  copy that writes, at each lock, the lock's own reading of each gate (runnerLeaves on the footing less the wall
+  and gate classes against runnerLeaves on bare ground) and, at the escape, where the body left (the event
+  bossEscaped's pos) against the gate's own place. Where a gate is shut at the lock, a grid of 0.05 L about the
+  knight is searched for a place that holds his whole body with both gates open and no pocket.
+- The gap: STATED, the cut's data names no width of a ring gate's drawn gap; the lock's PICK stands (half the gap
+  = the Runner's body, 0.60 L), so the room to the side is 0 and "outside the gap" is any leaving place farther
+  than 1e-6 L from the gate's own.
+- 24 levels hold a Runner; 100 seeds a level = 2,400 fights, 7:54:55 to 7:58:11 PM. All 2,400 end by the gate
+  (0 killed, 0 not ended); 0 fights with the body over a prop; 0 with its edge beyond a map's wall.
+
+| map | fights (distinct locks) | locks with no such spot | of them by the map's wall alone | by another solid | rides outside the gap | where a spot exists |
+|---|---|---|---|---|---|---|
+| Open Field | 900 (848) | 0 | 0 | 0 | 0 | 0 |
+| Bridge | 700 (610) | 8 (4 places) | 0 | 8 (strewn props: medium 5, small 2, long 1) | 2 | 0 |
+| Walled Courtyard | 800 (100) | 56 (7 places, each on all 8 levels) | 48 (6 places) | 8 (1 place: the yard's own pillar) | 42 | 0 |
+
+- Every one of the 64 locks with a gate shut stands at the body's reach (slide 8.640 L = the radius less the
+  knight's body) with the ring's outer edge over a wall (0.02 to 2.14 L): rule 5's own spot (addendum 007: no
+  ring inside the walls holds the knight, it gives way by the least, "No prop moves that spot"), reached before
+  the gates are asked. RULED by the lead (7:05 and 8:00 PM): these are locks that find no such spot. THE LINE:
+  0 rides outside the gap wherever a spot exists within the same walls.
+- What the ride shows where no spot exists. Courtyard, by the wall alone: the Runner leaves at the map's wall,
+  0.385 to 1.740 L short of the ring's wall in 35 rides (the median of all 42: 0.576), 0.000 L to the side of the
+  gate's point.
+  Courtyard, the pillar (seed 88: knight 17.263, -0.763; ring 8.623, -0.763; the pillar id 2 at 7.5, 7.5, r 0.55
+  lies 0.018 L into the Runner's body at the bottom gate's place): 7 of 8 rides took that gate and left 0.018 L
+  to the side. Bridge (knight at the top wall, y -10.27 to -10.30; ring over the wall by 0.03 to 0.06 L; a prop
+  0.126 to 1.350 L into the body at the bottom gate's place): 6 of 8 rides took the open top gate; 2 took the
+  shut one and left 0.123 and 0.218 L to the side (LA2.5 seed 36, LA4.5 seed 34).
+- The grid at the 64 locks: at none is there a place inside the walls that holds the knight with both gates
+  open; at 24 there is none anywhere; at 40 such places exist only with the ring farther over a wall than rule 5
+  leaves it (seed 22: 1.76 L against 1.18 L).
+- RED FIRST, the same hunt at 25 seeds a level on t42's head 425af596 (no gate lock), 7:00:21 to 7:01:29 PM:
+  Bridge 10 locks with a gate shut by a prop, each with a spot inside the walls on the grid (45 to 6,226
+  places), 4 rides outside the gap (0.07 to 0.68 L to the side); on J 51's own tree 2f0247b3 at 25 seeds
+  (6:58:29 to 6:59:28 PM): Bridge 0 and 0. So the lock mends every case found where a spot exists.
+- The five places with a solid that is not the wall were sent to the bosses' builder and the roles' builder
+  (8:03 and 8:29 PM) with their levels, seeds, places and solids, for J 52's pin.
+- UNKNOWN: how often a played knight stands at such a place at a Runner's warning. The hunt puts him anywhere
+  on the field by the seed, the walls and corners as likely as the middle.
+
+R125 (the field's walls and pillars built once a level and kept; 6c4766f6, in the cut), THE CUT CASE: LA1.3,
+wide, my kept-alive rider, cut a second after the first told view (`node out/work/probe-np2.mjs OUT LA1.3 wide
+1 50`), 7:53:23 to 7:54:49 PM, twice on each tree.
+
+| tree | steps | waiting steps | freePlace calls in them | a waiting step | any other step | steps a second in step() |
+|---|---|---|---|---|---|---|
+| t42 (4948a563), from RIDERS-Q | 15,039 | 4,248 | 3,440,067 | 6.4 to 6.6 ms | about 0.8 ms | about 420 |
+| t43's cut af162fd8 | 15,039 | 4,248 | 3,440,067 | 1.86 and 1.88 ms | 0.59 ms | 1,046 and 1,058 |
+| 6c4766f6's own tree | 15,039 | 4,248 | 3,440,067 | 1.89 and 1.95 ms | not read | 1,036 and 1,063 |
+
+The same ride step for step (the stampede told at tick 11,264 on all three). The cost of one asking fell 3.4
+times; the asking itself (810 freePlace calls a waiting step, on every step) is the director's and is ruled to
+the enemies' builder (R126, anew at 7:56 PM: the march cut exactly; its sha for t44, my measure after then).
+
+THE LONG RIDES behind BAR_VIEW_WHOLE=1 (`BAR_VIEW_WHOLE=1 nice -n 10 npx vitest run tests/bots/bar-view.test.ts`),
+7:59:23 to 8:20:16 PM: 18 of 18 passed, 0 failed, 0 skipped, 1,245.6 s (t42: 1,367.3 s). The lord's level whole:
+wide 260.7 s, ipad 259.2 s, phoneUpright 269.2 s, phoneSideways 273.7 s. Not alone to the second: from 8:00 to
+8:04 PM files were read and a mail written beside it (rg, three node reads of a json; no ride). The count stands.
+THE FAST FILE, 8:20:16 to 8:24:37 PM, alone: 18 of 18 passed, 253.2 s (t42: 340.2 s; t41: 242.1 s).
+
+LA1.8 (the field builder's note in its report 79135492: no end by tick 79,780 for a knight kept alive at the top
+wall): IT IS THE RIDER, NOT THE LEVEL. MEASURED 8:25 to 8:28 PM on the cut: that knight made again (seed 0, the
+wide view, kept alive, steered straight up at step 0, the first card at every hand, chests collected). At tick
+79,739 the level's clock stands at 12,600 (3:30), the first boss's time. The Skull-Banner Warchief (a Warlord)
+is in its ring (middle 0, -5; radius 6) at 5.4, -5 with 3,031.6 of 3,031.6 health, 7.81 L from the knight at
+0, -10.64 on every tick of the fight: he never strikes it, and a boss in its ring holds the level's clock. The
+fight is played all the while: 1,816 attack beats, 962 helpers called and 955 of them killed, 258 hits on the
+knight, 4,120 health lost (a knight of 100 health dies 41 times), so it is no safe corner and nothing is won
+there. My kept-alive rider clears LA1.8 in the wide window on the cut in 43,713 steps (8:26:40 to 8:27:50 PM).
+Nothing built. STATED, not searched: a Warlord that holds one place for a whole fight is its role's own way.
+
+PICKS: 0 new. NOT DONE: R126's measure (no sha yet).
+
 ## RIDERS-R: THE THREE RIDES OF replays/ ANEW ON T43'S CUT (Dec 4, 2026, 7:53 PM MT)
 
 The rev: one commit over the bare cut origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017. It holds the three
