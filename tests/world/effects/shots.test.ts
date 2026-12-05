@@ -3,6 +3,8 @@
 // The plan: game-plan/BALANCE-feel.md l.196 to l.207, "The shot in flight". Every part the painter asks of the
 // sink is read back here; the item is the scene's of today (src/scenes/level/model.ts, hazard: the head, the
 // place it was, the disk's radius, the release). The numbers of the items are the test's own, none of the game.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
@@ -210,6 +212,38 @@ describe('the tail of a shot', () => {
     // the tail lies under the lines: laid before the first of them
     const firstRim = parts.findIndex((p) => p.colour === palette.rim);
     expect(parts.indexOf(t.at(-1)!)).toBeLessThan(firstRim);
+  });
+});
+
+describe('the shaft of an arrowed shot (the lead\'s ruling of Dec 5, 2026, 10:07 AM MT: "ONE figure (QUARREL.shaftWide)" for every arrowed shot, "your two scripts as its measure")', () => {
+  const shaftOf = (size: number): Part => {
+    const { sink, parts } = sinkOf(RELEASE + 5);
+    shotPainter(none)(shot({ size }), sink);
+    return parts.find((p) => p.shape === 'box' && p.colour === QUARREL.shaft)!;
+  };
+
+  it('is as broad as the one share of the disk\'s radius, whatever the disk, and narrower than the head and the vanes (broader, it reads as a bar)', () => {
+    for (const size of [R, R * 2, R / 2]) expect(shaftOf(size).sy).toBeCloseTo(size * QUARREL.shaftWide, 12);
+    expect(QUARREL.shaftWide).toBeLessThan(QUARREL.headWide);
+    expect(QUARREL.shaftWide).toBeLessThan(QUARREL.vaneWide);
+  });
+
+  it('is built at a share the measure on sixteen ways passed in every window, for the Crossbowman\'s quarrel and for the Quarrelmaster\'s bolt (RED before the build: at the old share his bolt stood over the fit on one way of the wide window)', () => {
+    // the measure of the drawn stills (assets-src/fx-quarrel/ways16_measure.py): the rule of game-plan/BALANCE-feel.md,
+    // `shot_fit_tolerance_L`, read on the picture; its numbers lie beside the sheet the lead ruled on
+    for (const who of ['crossbowman', 'quarrelmaster']) {
+      const file = fileURLToPath(new URL(`../../../assets-src/fx-quarrel/proof/ways16-${who}-measured.json`, import.meta.url));
+      const measured = JSON.parse(readFileSync(file, 'utf8')) as { toleranceL: number; windows: Record<string, { shafts: Record<string, { passes: boolean; waysOver: number[] }> }> };
+      expect(measured.toleranceL).toBe(settingNumber('shot_fit_tolerance_L'));
+      const windows = Object.keys(measured.windows).sort();
+      expect(windows).toEqual(['ipad', 'phoneSideways', 'phoneUpright', 'wide']);
+      for (const w of windows) {
+        const at = measured.windows[w].shafts[String(QUARREL.shaftWide)];
+        expect(at, `${who}, ${w}: the share built was measured`).toBeDefined();
+        expect(at.waysOver, `${who}, ${w}: the ways over the fit`).toEqual([]);
+        expect(at.passes, `${who}, ${w}`).toBe(true);
+      }
+    }
   });
 });
 

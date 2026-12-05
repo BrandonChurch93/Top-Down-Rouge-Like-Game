@@ -8,6 +8,8 @@ without, `shotsHide`; the places are those the scene LISTED) and says for every 
 point from a drawn pixel of the shot (sheet_proof.measure_flight, unchanged) against `shot_fit_tolerance_L`.
     python3 assets-src/fx-quarrel/bolt_ride_measure.py 0.7:qb3_07 0.8:qb3_08
 Writes proof/bolt-ride-shafts-measured.json. Stops where the stills of two shafts at a tick are equal.
+After the build (the lead, Dec 5, 2026, 10:07 AM MT: "your two scripts as its measure"):
+    python3 assets-src/fx-quarrel/bolt_ride_measure.py --as=built 0.7:qbb_07 built:qbb_built
 """
 import json, os, sys
 import numpy as np
@@ -27,7 +29,10 @@ def main():
     srgb = ap.shadow_rgb(); height = sp.setting('shot_flight_height_L')
     out = {'rule': 'game-plan/BALANCE-feel.md, shot_fit_tolerance_L', 'shafts': {}}
     seen = {}
-    for arg in sys.argv[1:]:
+    args = sys.argv[1:]
+    # --as=<tag>: another file than the mailed sheet's (proof/bolt-ride-<tag>-measured.json); a shaft named `built` is the game's own, no shaft named to the page
+    tag = args.pop(0)[len('--as='):] if args and args[0].startswith('--as=') else 'shafts'
+    for arg in args:
         shaft, name = arg.split(':')
         g = load(name)
         rows = []
@@ -46,7 +51,7 @@ def main():
         fits = [r['fitPx'] for r in rows if r['fitPx'] is not None]
         out['shafts'][shaft] = {'stills': name, 'pxPerL': px, 'allowedPx': allowed, 'worstPx': max(fits), 'over': sum(1 for v in fits if v > allowed), 'of': len(fits), 'rows': rows}
         print(shaft, 'allowed', allowed, 'worst', max(fits), 'over', out['shafts'][shaft]['over'], 'of', len(fits), [r['fitPx'] for r in rows], flush=True)
-    json.dump(out, open(os.path.join(HERE, 'proof', 'bolt-ride-shafts-measured.json'), 'w'), indent=1)
+    json.dump(out, open(os.path.join(HERE, 'proof', f'bolt-ride-{tag}-measured.json'), 'w'), indent=1)
 
 
 if __name__ == '__main__':
