@@ -2,6 +2,43 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 36, the child for T49 (Dec 5, 2026, 11:23 AM MT), branch agent/elites, code rev 64bbec02a51c8f931aac3ff090f25b9848e94f77
+
+Over ELITES 35 (6f97944e), a test alone: no file of src moved, so no whole run was made and whole run 44 on 6eabccef
+stands for the rules. The lead's rows of 11:15 and 11:19 AM MT: ELITES 35 rides T49 on trial/t49-rides, and this is
+the ONE sha of mine for it.
+
+WHAT: tests/sim/enemies/elites/field-cleared.test.ts, "a Dire Wolf who withdraws over his live snag". With the
+level's regulars about him the Wolf's follow-up Briar Snags came to the land's free place only because another
+body's card had been denied its way out (the rider field's trace: tick 361, the Wolf's circle over the standing
+knight). Under agent/rider-field-heavy ce278665 (way-out.ts answers a way there) that card began and held the place,
+and no snag was laid before he left.
+- 34b9a990 red: the ride as it stood with one expect more (no way out denied on the way to the snag). The file
+  alone: 1 failed, 6 passed on this tree's way-out.ts (denied at ticks 340 and 361); 1 failed, 6 passed with
+  ce278665's way-out.ts laid over it ("The elite left the field before a patch of his in its live").
+- 64bbec02 green: the Wolf's case rides alone (the director brings nobody after him, as in the Scarab-Guard's
+  case) and holds that a way out was asked and none denied. The file alone: 7 passed on this tree's way-out.ts;
+  7 passed with ce278665's laid over it. So: green WITH the cure and green WITHOUT it.
+- The ride wraps the rider's wayOut in the copy of the modules it already made, passes the answer on untouched and
+  keeps the ticks of each null.
+
+MEASURED on 64bbec02 (11:20 to 11:22 AM MT; none of it a whole run):
+- tsc --noEmit exit 0.
+- tests/sim/enemies/elites, the folder: 46 files, 1,264 passed, 1 skipped, 0 failed.
+- the same folder on a scratch join never committed (ce278665's way-out.ts and the two files of the enemies'
+  7d691d11, src/sim/enemies/index.ts and pack.ts, laid over as its diff from its own base 56b3bb94): tsc exit 0;
+  46 files, 1,264 passed, 1 skipped, 0 failed.
+STATED (a probe line that is not in the file): the Wolf's snag is live at tick 399 with four ways out asked and none
+denied, the same under both way-out.ts.
+
+SEEN BESIDE IT, not changed: the Troll's case of the same file ("a live pool of his wake") rides with ways out
+denied on the way under both (on this tree's way-out.ts 22 denials from tick 269 on; with ce278665's three, at 313,
+314, 314) and is green under both; alone it still has two (313, 314) with ce278665's, the Troll's own asks. The pool
+is live at tick 314 in each. Whether that case leans on a denial is UNKNOWN: I did not trace it.
+
+NOT RUN: npm test whole, npm run build (no src moved). NOT DONE: the patch words (T49, after this).
+PICKS: 81, unchanged.
+
 ## ELITES 35, the hand-in for T48 (Dec 5, 2026, 11:17 AM MT), branch agent/elites, code rev 6eabccef02466f87780782491b748f922df624a1
 
 ONE sha; it holds main 1fe21cdc332245c9fd7e1812825e96689e230025 (T47 landed) by a merge (e6baf76a). It rides T48 ONLY
