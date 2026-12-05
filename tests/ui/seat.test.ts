@@ -31,14 +31,17 @@ const OTHER = 'made.other';
 const SEAT = 'made.seat';
 const ICON = 'icon.made_wide';
 const TALL = 'icon.made_tall';
+/** An icon the seat is not for. */
+const COIN = 'icon.made_coin';
 const SEAT_FILE = 'kit/made.seat.png';
-const WORD = { on: [PLATE], across: 0.5, in: 0.7, icon: 0.6, rule_in: 1.1, rule_tall: 0.6, rule_thick: 0.025, rule_fill: '#b58a2e', gap: 0.1 };
+const WORD = { on: [PLATE], icons: [ICON, TALL], across: 0.5, in: 0.7, icon: 0.6, rule_in: 1.1, rule_tall: 0.6, rule_thick: 0.025, rule_fill: '#b58a2e', gap: 0.1 };
 const rows = (seat: unknown, more: object = {}): Record<string, unknown> => ({
   [PLATE]: { file: 'kit/made.plate.png', size: [300, 40], kind: 'plate', caps: [30, 40] },
   [OTHER]: { file: 'kit/made.other.png', size: [300, 40], kind: 'plate', caps: [30, 40] },
   [SEAT]: { file: SEAT_FILE, size: [120, 100], kind: 'piece', hold: 'menus', seat, ...more },
   [ICON]: { file: 'kit/made.wide.png', size: [120, 40], kind: 'piece' },
   [TALL]: { file: 'kit/made.tall.png', size: [40, 120], kind: 'piece' },
+  [COIN]: { file: 'kit/made.coin.png', size: [120, 40], kind: 'piece' },
 });
 const read = readRegister({ version: 1, fonts: {}, parts: rows(WORD) });
 const MADE: KitRegister = read.register;
@@ -65,7 +68,7 @@ describe('the seat: its word on the kit\'s row', () => {
   });
 
   it('an ill-made `seat` is no row and one fault, so the plate is drawn as today: each word wrong in turn, a word lacking, no object', () => {
-    const wrong: [string, unknown][] = [['on', []], ['on', 'made.plate'], ['on', ['']], ['on', [3]], ['rule_fill', ''], ['rule_fill', 3]];
+    const wrong: [string, unknown][] = [['on', []], ['on', 'made.plate'], ['on', ['']], ['on', [3]], ['icons', []], ['icons', 'icon.made_wide'], ['icons', ['']], ['icons', [3]], ['rule_fill', ''], ['rule_fill', 3]];
     for (const word of ['across', 'in', 'icon', 'rule_in', 'rule_tall', 'rule_thick', 'gap']) for (const bad of [-1, 'a half', null, Number.NaN]) wrong.push([word, bad]);
     for (const word of ['across', 'icon', 'rule_tall', 'rule_thick']) wrong.push([word, 0]);
     for (const [word, bad] of wrong) {
@@ -358,6 +361,21 @@ describe('the seat: what the painter draws', () => {
     const away = shown(MADE, [plate(PLATE, { ...BOX, y: BOX.y + 300 }), word()]);
     expect(labels(away)).toEqual([PLATE, ICON, TEXT]);
     away.destroy();
+  });
+
+  it('an icon the seat is not for (not one of its `icons`) on a plate of the seat\'s is one group with its word as today, the line under it too, and the kit is not asked for the socket', () => {
+    const painter = shown(MADE, [plate(), word(beside(COIN))]);
+    expect(labels(painter)).toEqual([PLATE, COIN, TEXT]);
+    today(painter, BOX, COIN);
+    expect(asked).not.toContain(addressOf(SEAT_FILE));
+    painter.destroy();
+    const half: Rect = { ...BOX, height: BOX.height / 2 };
+    const low: Rect = { ...BOX, y: BOX.y + BOX.height / 2, height: BOX.height / 2 };
+    const two = shown(MADE, [plate(), word(beside(COIN), { rect: half }), { ...(word(null, { rect: low }) as Item & { kind: 'text' }), text: 'made under' }]);
+    expect(labels(two)).not.toContain(SEAT);
+    expect(rooms[rooms.length - 1]).toEqual(low);
+    expect(asked).not.toContain(addressOf(SEAT_FILE));
+    two.destroy();
   });
 
   it('(d) an icon on the right of its word or over it is not seated', () => {

@@ -1,6 +1,8 @@
 // THE SEAT ON THE CARRIED FILES (the lead's ruling of Dec 5, 2026, 8:58 AM MT; bounds (i) and (iv)): the four
 // screens whose layouts say their buttons' icons have no seat (abandon_confirm, main_menu, resume_panel and
-// save_notices, found here by the note itself, none typed), in the four windows, every Text size.
+// save_notices, found here by the note itself, none typed), in the four windows, every Text size; and every
+// other carried screen, where no seat is drawn. THE SEAT'S BUTTONS ARE THE NOTES' OWN, no more: the same plates
+// carry an icon and a word with no note on Pause, Level up, the Store, Upgrades and the confirms.
 //   (i)   no layout file moves: each file that carries the note is the bytes its manifest names, and still
 //         carries the note; no carried file lays the seat's part itself.
 //   (iv)  on every moment: the socket and its rule inside the plate, the icon inside the socket, the rule after
@@ -17,8 +19,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import manifest from '../../src/ui/layouts/MANIFEST.json';
 import { screenSums } from '../../src/ui/carry-screen.mjs';
 import { compose, type Composed, type Item } from '../../src/ui/compose';
-import { COMMITTED, readRegister, wellOf, type KitRegister, type Piece, type SeatWord } from '../../src/ui/kit-register';
-import type { LayoutFile } from '../../src/ui/layouts';
+import { addressOf, COMMITTED, readRegister, wellOf, type KitRegister, type Piece, type SeatWord } from '../../src/ui/kit-register';
+import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import type { Kit } from '../../src/ui/paint';
 import { HAIR_PX, seatIn, seatOf, type SeatOf } from '../../src/ui/seat';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
@@ -34,13 +36,27 @@ const WHOLE_PX = 1;
 const FINE = 1e-6;
 
 /** The note of a plate whose icon has no seat, and the plate it names (research/round7/compose: "STAND-IN on `button.iron`: the icon ... has no seat at the plate's left end with a rule after it"). */
-const NOTE = /STAND-IN on `([^`]+)`: the icon `[^`]+` has no seat at the plate's left end with a rule after it/;
-const noteOf = (held: Held): string[] => everyElement(held.file).map(({ el }) => NOTE.exec((el as unknown as { note?: string }).note ?? '')?.[1]).filter((plate): plate is string => plate !== undefined);
+const NOTE = /STAND-IN on `([^`]+)`: the icon `([^`]+)` has no seat at the plate's left end with a rule after it/;
+/** A button the note stands on: its plate, its icon, and its word (the element's own, or its first child's that carries the icon). */
+interface Noted { plate: string; icon: string; text: string }
+const textOf = (el: LayoutElement): string | null => (el.text !== undefined ? el.text : el.text_key !== undefined ? words(el.text_key, el.vars) : el.name_id !== undefined ? nameOf(el.name_id) : null);
+function notedOf(held: Held): Noted[] {
+  const out: Noted[] = [];
+  for (const { el } of everyElement(held.file)) {
+    const said = NOTE.exec((el as unknown as { note?: string }).note ?? '');
+    if (said === null) continue;
+    const bearer = el.icon !== undefined ? el : (el.children ?? []).find((child) => child.icon !== undefined);
+    out.push({ plate: said[1]!, icon: said[2]!, text: (bearer !== undefined ? textOf(bearer) : null) ?? '' });
+  }
+  return out;
+}
+const noteOf = (held: Held): string[] => notedOf(held).map((one) => one.plate);
 
 const all: Held[] = screenFolders().flatMap((folder) => layoutsOf(folder));
 const noted: Held[] = all.filter((held) => noteOf(held).length > 0);
 const screens: string[] = [...new Set(noted.map((held) => held.screen))].sort();
 const plates: string[] = [...new Set(noted.flatMap(noteOf))].sort();
+const icons: string[] = [...new Set(noted.flatMap((held) => notedOf(held).map((one) => one.icon)))].sort();
 /** Every file of the screens the note stands on: a moment with no button of the seat's is walked too (nothing astray). */
 const walked: Held[] = all.filter((held) => screens.includes(held.screen));
 /** The sums of both lists of copies (CARRY.json's manifest and a file a screen of src/ui/carry/), as tests/ui/carry.test.ts reads them. */
@@ -48,7 +64,8 @@ const sums: Record<string, { sha256: string; bytes: number }> = { ...(manifest a
 
 /** A made-up seat for a register that holds none: its picture a part the register already has, its shares made up. */
 const MADE_SEAT = 'made.seat';
-const MADE_WORD: SeatWord = { on: plates, across: 0.5, in: 0.7, icon: 0.6, rule_in: 1.15, rule_tall: 0.6, rule_thick: 0.02, rule_fill: '#123456', gap: 0.1 };
+const MADE_WORD: SeatWord = { on: plates, icons, across: 0.5, in: 0.7, icon: 0.6, rule_in: 1.15, rule_tall: 0.6, rule_thick: 0.02, rule_fill: '#123456', gap: 0.1 };
+/** The register the walk paints by: the kit's own seat, or the made-up one; a seat of the kit's that is ill made (a fault of the register) is the made-up one too, and said. */
 function seated(): { register: KitRegister; whose: string } {
   if (seatOf(COMMITTED) !== null) return { register: COMMITTED, whose: 'the kit\'s own' };
   const lent = Object.values(COMMITTED.parts).find((row) => row.kind === 'piece');
@@ -70,9 +87,12 @@ describe('(i) the seat moves no layout file', () => {
     expect(screens.length).toBeGreaterThan(0);
     expect(noted.length).toBeGreaterThan(0);
     expect(plates.length).toBeGreaterThan(0);
-    console.log(`the seat: the note stands in ${noted.length} files of ${screens.join(', ')} (${walked.length} files in all), on the plates ${plates.join(', ')}`);
+    console.log(`the seat: the note stands on ${noted.reduce((n, held) => n + notedOf(held).length, 0)} buttons in ${noted.length} files of ${screens.join(', ')} (${walked.length} files of theirs, ${all.length} carried files in all), on the plates ${plates.join(', ')} and the icons ${icons.join(', ')}`);
     const kit = seatOf(COMMITTED);
-    if (kit !== null) expect([...kit.seat.on].sort(), 'the kit\'s seat is for the plates the notes name').toEqual(plates);
+    if (kit !== null) {
+      expect([...kit.seat.on].sort(), 'the kit\'s seat is for the plates the notes name').toEqual(plates);
+      expect([...kit.seat.icons].sort(), 'the kit\'s seat is for the icons the notes name').toEqual(icons);
+    }
   }, SEAT_WALK_MS);
 
   it('every file that carries the note is the bytes its manifest names (the planning\'s own), note and all', () => {
@@ -132,7 +152,8 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
     };
   });
 
-  const kitOf = (register: KitRegister): Kit => ({ register, texture: () => pixi.Texture.WHITE, face: () => paint.STAND_IN_FACE, stamp: () => 1, ready: Promise.resolve(), faults: () => [] });
+  const asked = new Set<string>();
+  const kitOf = (register: KitRegister): Kit => ({ register, texture: (address) => { asked.add(address); return pixi.Texture.WHITE; }, face: () => paint.STAND_IN_FACE, stamp: () => 1, ready: Promise.resolve(), faults: () => [] });
   type Node = { label: string; x: number; y: number; width: number; height: number; children?: Node[] };
   const isA = (node: Node, kind: unknown): boolean => (node as { constructor: unknown }).constructor === kind;
   /** Every drawn thing of a painter in its order, the things inside a holder after it. */
@@ -151,7 +172,7 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
     const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
     styleOf = new Map();
     for (const { el } of everyElement(held.file)) {
-      const text = el.text !== undefined ? el.text : el.text_key !== undefined ? words(el.text_key, el.vars) : el.name_id !== undefined ? nameOf(el.name_id) : null;
+      const text = textOf(el);
       if (text !== null && el.style !== undefined) styleOf.set(text, el.style);
     }
     return compose(held.file as LayoutFile, layoutWindow(win), {
@@ -162,7 +183,7 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
   }
 
   /** The plate of a word: the last thing drawn before it that holds its middle, where that is a plate of the seat's (the painter's own rule, read here from the items). */
-  const plateOf = (items: readonly Item[], at: number, of: SeatOf): Item | null => {
+  const plateOf = (items: readonly Item[], at: number, of: SeatOf): Exclude<Item, { kind: 'text' }> | null => {
     for (let i = at - 1; i >= 0; i -= 1) {
       const one = items[i]!;
       if (one.kind !== 'text' && holds(one.rect, items[at]!.rect)) return one.piece !== undefined && of.seat.on.includes(one.piece.part) ? one : null;
@@ -177,9 +198,11 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
     const faults: string[] = [];
     const count = { files: 0, plates: 0, lines: 0, moved: 0, smaller: 0, smallerToday: 0, under: 0 };
     const windows = new Set<string>();
+    const smaller: string[] = [];
     let least = 1;
     for (const held of walked) {
       const name = `${held.screen}/${held.name}`;
+      asked.clear();
       const made = composed(held, register);
       const items = made.items;
       windows.add(held.file.shape);
@@ -194,12 +217,18 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
       painter.show(made, null, null);
       const drawn = drawnOf(painter.root as unknown as Node);
       const fitOf = new Map(fits.map((one) => [one.text, one.fit]));
-      // The buttons the seat is for: a word with an icon at its left on a plate of the seat's.
-      const wanted = items.flatMap((item, at) => (item.kind === 'text' && item.icon?.side === 'left' ? [{ item, plate: plateOf(items, at, of) }] : [])).filter((one): one is { item: Item & { kind: 'text' }; plate: Item } => one.plate !== null);
+      // The buttons the seat is for: the notes' own, each found among the items by its word, its icon and its plate.
+      const wanted: { item: Item & { kind: 'text' }; plate: Item }[] = [];
+      for (const one of notedOf(held)) {
+        const at = items.findIndex((item, i) => item.kind === 'text' && item.text === one.text && item.icon?.piece.part === one.icon && plateOf(items, i, of)?.piece?.part === one.plate && !wanted.some((had) => had.item === item));
+        if (at < 0) { faults.push(`${name}: the noted button "${one.text}" (${one.icon} on ${one.plate}) is not among the items`); continue; }
+        wanted.push({ item: items[at] as Item & { kind: 'text' }, plate: plateOf(items, at, of)! });
+      }
       const sockets = drawn.filter((node) => node.label === of.part);
       const rules = drawn.filter((node) => node.label === RULE);
       if (sockets.length !== wanted.length || rules.length !== wanted.length) faults.push(`${name}: ${wanted.length} buttons of the seat's, ${sockets.length} sockets and ${rules.length} rules drawn`);
       if (wanted.length > 0) count.files += 1;
+      else if (asked.has(addressOf(of.row.file))) faults.push(`${name}: no button of the notes, and the kit was asked for the socket's picture`);
       for (const { item, plate } of wanted) {
         count.plates += 1;
         const on = plate.rect;
@@ -225,7 +254,7 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
         const fit = fitOf.get(item.text) ?? 1;
         const was = today.get(item.text) ?? 1;
         if (was < 1) count.smallerToday += 1;
-        if (fit < was - FINE) { count.smaller += 1; least = Math.min(least, fit / was); }
+        if (fit < was - FINE) { count.smaller += 1; least = Math.min(least, fit / was); smaller.push(`${name} "${item.text}" to ${(fit / was).toFixed(3)}`); }
         const own = item.rect.x + (item.rect.width - box.width) / 2;
         if (Math.abs(box.x - own) > WHOLE_PX) count.moved += 1;
         // The line under the word, and every other word of the plate: clear of the rule.
@@ -246,9 +275,35 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
       painter.destroy();
     }
     console.log(`the seat (${whose}): ${walked.length} files of ${[...windows].sort().join(', ')}; ${count.plates} buttons seated in ${count.files} files, ${count.lines} lines under a word; ${count.moved} words moved from their own middle, ${count.smaller} words made smaller by the seat (the least to ${least.toFixed(3)} of its size today), ${count.smallerToday} already made smaller today; ${faults.length} faults`);
+    for (const line of smaller) console.log(`the seat: SMALLER ${line}`);
     for (const line of faults.slice(0, 40)) console.log(`the seat: FAULT ${line}`);
     expect(windows.size).toBe(4);
     expect(count.plates).toBeGreaterThan(0);
     expect(faults).toEqual([]);
+  }, SEAT_WALK_MS);
+
+  it('on every other carried screen (Pause, Level up, the Store, Upgrades, the confirms: the same plates with an icon and no note) no socket and no rule is drawn, and the kit is not asked for the socket\'s picture', () => {
+    const { register, whose } = seated();
+    const of = seatOf(register)!;
+    const RULE = `${of.part}:rule`;
+    const others = all.filter((held) => !screens.includes(held.screen));
+    const astray: string[] = [];
+    let carrying = 0;
+    for (const held of others) {
+      asked.clear();
+      fits = [];
+      const made = composed(held, register);
+      carrying += made.items.filter((item, at) => item.kind === 'text' && item.icon?.side === 'left' && plateOf(made.items, at, of) !== null).length;
+      const painter = new Painter(kitOf(register));
+      painter.show(made, null, null);
+      const drawn = drawnOf(painter.root as unknown as Node);
+      const seats = drawn.filter((node) => node.label === of.part || node.label === RULE).length;
+      if (seats > 0 || asked.has(addressOf(of.row.file))) astray.push(`${held.screen}/${held.name}: ${seats} sockets and rules${asked.has(addressOf(of.row.file)) ? ', the socket\'s picture asked for' : ''}`);
+      painter.destroy();
+    }
+    console.log(`the seat (${whose}): ${others.length} files of the other ${new Set(others.map((held) => held.screen)).size} screens; ${carrying} words carry an icon at their left on a plate of the seat's with no note; ${astray.length} files with a seat astray`);
+    for (const line of astray.slice(0, 20)) console.log(`the seat: ASTRAY ${line}`);
+    expect(others.length).toBeGreaterThan(0);
+    expect(astray).toEqual([]);
   }, SEAT_WALK_MS);
 });
