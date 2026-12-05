@@ -852,14 +852,15 @@ export interface RingLine { rect: Rect; radius: number; width: number }
  * (`ScreenPainter.show`, the ring's `round`); a rectangle alone does not tell it.
  */
 export function ringLines(focus: Rect, width: number, round: boolean = false): { gold: RingLine; dark: RingLine & { color: number } } {
-  void round; // RED: named, nothing built.
   const grown = (by: number): Rect => ({ x: focus.x - by, y: focus.y - by, width: focus.width + by * 2, height: focus.height + by * 2 });
   // The gold's corner is the kit's: its outer edge round by the style's radius, offset and gold_w (compose.py l.1399), in the units of the width given.
   const gold: RingLine = { rect: grown(width), radius: ((styles.focus_ring.radius + styles.focus_ring.offset + styles.focus_ring.gold_w) * width) / styles.focus_ring.gold_w - width / 2, width };
   const line = (width * styles.focus_ring.dark_w) / styles.focus_ring.gold_w;
   // The dark line's middle: past the gold's outer half and its own inner half.
   const past = width / 2 + line / 2;
-  return { gold, dark: { rect: grown(width + past), radius: gold.radius + past, width: line, color: parsePaint(styles.focus_ring.dark)!.color } };
+  const dark: RingLine & { color: number } = { rect: grown(width + past), radius: gold.radius + past, width: line, color: parsePaint(styles.focus_ring.dark)!.color };
+  if (round) for (const one of [gold, dark]) one.radius = Math.min(one.rect.width, one.rect.height) / 2;
+  return { gold, dark };
 }
 
 export class ScreenPainter {
@@ -938,7 +939,7 @@ export class ScreenPainter {
     if (composed === null) { this.drain(); this.spill(laid); return; }
     this.lay(composed.items);
     if (focus !== null && ring !== null) {
-      const { gold, dark } = ringLines(focus, ring.width);
+      const { gold, dark } = ringLines(focus, ring.width, ring.round === true);
       const f = new Graphics();
       if (dark.width > 0) f.roundRect(dark.rect.x, dark.rect.y, dark.rect.width, dark.rect.height, dark.radius).stroke({ color: dark.color, width: dark.width });
       f.roundRect(gold.rect.x, gold.rect.y, gold.rect.width, gold.rect.height, gold.radius).stroke({ color: ring.color, width: gold.width });

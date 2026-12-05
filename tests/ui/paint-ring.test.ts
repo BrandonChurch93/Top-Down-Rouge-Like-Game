@@ -173,7 +173,7 @@ describe('the two lines of the focus ring (ringLines)', () => {
   const turns = (painter: InstanceType<Paint['ScreenPainter']>): number[] => {
     const drawn = rootOf(painter).children.at(-1);
     if (!(drawn instanceof pixi.Graphics)) return [];
-    return drawn.context.instructions.filter((i) => i.action === 'stroke').map((i) => (i.data as unknown as { path: { instructions: { data: number[] }[] } }).path.instructions[0]!.data[4]!);
+    return drawn.context.instructions.filter((i) => i.action === 'stroke').map((i) => (i.data as unknown as { path: { instructions: { action: string; data: number[] }[] } }).path.instructions.find((step) => step.action === 'roundRect')!.data[4]!);
   };
   it('is stroked round by the painter where the page says the control in focus is round, and not where it does not', () => {
     const painter = new paint.ScreenPainter(kit);
