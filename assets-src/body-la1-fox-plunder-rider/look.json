@@ -1,0 +1,106 @@
+{
+ "name": "Fox Plunder-Rider",
+ "id": "enemy_la1_fox_plunder_rider",
+ "approved": "passed-in/EN5-3-fox-plunder-rider-cut.png",
+ "className": "Boss",
+ "takes": {
+  "move": {
+   "file": "original/t4_move.png",
+   "figures": [
+    "move-1",
+    "move-2",
+    "move-3",
+    "move-4",
+    "spare"
+   ],
+   "cal": "move-1",
+   "onGround": [
+    "move-2",
+    "move-4"
+   ],
+   "label": "The gallop, the kept take (original/t4_move.png, the fourth of four): gathered (the scale figure, the key nearest the approved pose), hind push, stretched flight, fore landing, and a second fore landing kept as a spare"
+  },
+  "rest": {
+   "file": "original/t1_rest.png",
+   "figures": [
+    "cal",
+    "rest-2",
+    "rest-3",
+    "open-1"
+   ],
+   "onGround": [
+    "open-1"
+   ],
+   "label": "Rest and the opening pose, the kept take (original/t1_rest.png, one made): the reference pose, then glancing back, adjusting the chest, halted and blowing",
+   "cal": "cal"
+  }
+ },
+ "referenceLiftFrom": "move",
+ "asReference": [
+  "rest-2",
+  "rest-3"
+ ],
+ "grid": [
+  [
+   "approved",
+   "knight",
+   "move-1"
+  ],
+  [
+   "move-2",
+   "move-3",
+   "move-4"
+  ],
+  [
+   "rest-2",
+   "rest-3",
+   "open-1"
+  ]
+ ],
+ "pair": [
+  "knight",
+  "move-1"
+ ],
+ "labels": {
+  "approved": "his approved body",
+  "knight": "the knight, drawn by the game",
+  "move-1": "gallop 1, gathered",
+  "move-2": "gallop 2, hind push",
+  "move-3": "gallop 3, stretched",
+  "move-4": "gallop 4, fore landing",
+  "rest-2": "rest, glancing back",
+  "rest-3": "rest, adjusting the chest",
+  "open-1": "opening pose, halted"
+ },
+ "floors": {
+  "wide": {
+   "still": "out/work/bodies-q4/fox/floor-wide",
+   "facts": "out/work/bodies-q4/banner/herald-wide.facts.json",
+   "short": "wide window",
+   "label": "Wide window (1920 by 1080), 100 percent, {per} px a L"
+  },
+  "phoneUpright": {
+   "still": "out/work/bodies-q4/fox/floor-phoneUpright",
+   "facts": "out/work/bodies-q4/banner/herald-phoneUpright.facts.json",
+   "short": "upright phone",
+   "label": "Upright phone (1179 by 2556), 100 percent, {per} px a L"
+  }
+ },
+ "bigLabel": "300 percent, the same pixels: the knight beside gallop 1",
+ "title": "THE FOX PLUNDER-RIDER, FIRST SHEET: the gallop and the rest at the game's size on land 1's painted floor, beside his approved body and beside the knight",
+ "what": "The Fox Plunder-Rider, first sheet, the gallop and the rest at the game's size on land 1's floor beside his approved body and the knight, wide and upright phone at 100 and 300 percent",
+ "takesTitle": "THE FOX PLUNDER-RIDER: the two kept takes whole, at their own size, and his approved body (EN5, the right-hand figure)",
+ "takesWhat": "The Fox Plunder-Rider, the gallop's and the rest's takes whole at their own size with his approved body",
+ "approvedLabel": "His approved body, cut off the approved sheet EN5 by the sheet's own alpha",
+ "allTitle": "THE FOX PLUNDER-RIDER, FIRST SHEET: every figure at 300 percent of the {window}, the same pixels as at the game's size, on land 1's floor beside the knight",
+ "allWhat": "The Fox Plunder-Rider, first sheet, every figure at 300 percent of the {window} on land 1's floor beside the knight",
+ "says": [
+  "WHAT IS SHOWN. The floor and the knight are drawn by the game. The Fox's figures are laid on that still by this sheet's script, at the size the plan gives a Boss (his approved body's height, hooves to the top of the hoard, is the class's drawn length): he is in no pack yet, casts no shadow and nothing of the game moves him. Top row: his approved body, the knight, the first gallop key. Middle row: the other three gallop keys. Bottom row: the two rest keys and the opening pose.",
+  "HOW HE DIFFERS FROM THE KNIGHT. OUTLINE: the knight is a narrow upright shape with a tall plume, a horse's raised neck and one long straight lance; the Fox is a low wide lump with no upright line at all, the boar's head carried down at the front with two pale tusks, and a square chest of gold standing behind the rider as the highest point. He is plainly the larger and the heavier of the two on the floor. COLOUR: the knight is crimson, steel and a bay horse; the Fox is a dark brown boar under a teal cloak with a gold heap. THE ONE SHARED COLOUR is the fox's orange fur and tail, near the knight's cape: it is small, sits low behind and ends in a white tip, and I do not take one rider for the other at either window; a fresh eye should still look at it."
+ ],
+ "foot": [
+  "MY OWN FAULTS, by the kinds of kit/FAULTS.md. (1) Does not match the approved picture: four or five coins tumble behind the chest where the approved body has three; the gallop's take has no exact copy of the approved pose, so its size is set by its gathered key standing as tall as the approved body (an error of a few percent, not measured). (2) Flicker or pop, NOT YET JUDGED: these are stills; the gallop has not been played as a loop. By design only the boar's legs and trunk change through the gallop: the fox, the cloak and the chest hold still, which may read stiff. (3) One thing reads as another: the painted coins behind the chest travel with the body and could be read as gold a player may pick up. (4) Empty or unfinished: no shadow under him here, and no outline or flash pass yet. (5) Blurry: at 100 percent of the wide window the fox's face is a few pixels; he reads by cloak, tail and hoard, not by his face.",
+  "HOW MADE: 5 takes with gpt_image_2_6_flare (transparent ground, one sheet a clip, passed in: his approved body on white and the whole approved sheet EN5); 2 kept (the gallop's fourth, the rest's first), 3 gallops thrown away (first: the boar's build changed from key to key; second: the hind push reared and hid the boar's head; third: the fox, the cloak and the chest came smaller against the boar than in the approved body). MEASURED by this script before it wrote: each kept take holds the figures named; no two figures are equal pixel for pixel; every laid figure read back from the drawn patch stands as tall as its factor says and where it was laid, within 1.5 px."
+ ],
+ "referenceLiftOf": "move-1"
+}
