@@ -2130,6 +2130,55 @@ try {
           `${name}: review: the first press of RIDE rides the level the plain page's rides: ${JSON.stringify({ plain: plainRide, review: reviewRide, faults: first.faults })}`);
         await first.context.close();
 
+        // LEVEL SELECT OF A LOADED LAND SAYS THE LINE (the lead's order of Dec 5, 2026, 6:25 AM MT): the Land view
+        // of a fresh save (land 1, level 1), reached by the World Map, is drawn by the plain page and by the review copy through the frame
+        // interface's own door for a still (window.showcase.gamePng), and the two pictures are read point by
+        // point: they differ, and every point that differs lies inside one box that is on no control. The page
+        // tells no test its words (src/contracts/game.ts), so the picture is what is read.
+        const levelsOf = async (base) => {
+          const here = await open(base);
+          const got = await here.run(async () => {
+            const g = window.game;
+            // By the road, as a player comes: the World Map, the first land's plaque, ENTER (a fresh save's own land:
+            // it opens on the plain page too). A Land view opened from outside has no view of the road and no land.
+            g.openLive('world_map', 'realm_save_a');
+            await g.draw();
+            const plaque = g.controls().map((c) => c.id).find((id) => id.startsWith('menu.map.land.'));
+            g.pressControl(plaque);
+            await g.draw();
+            g.pressControl('menu.map.enter');
+            await g.draw();
+            const png = await window.showcase.gamePng();
+            return { screen: g.screen(), png, controls: g.controls(), layout: g.layout() };
+          });
+          return { here, got };
+        };
+        const plainLevels = await levelsOf(site.url);
+        await plainLevels.here.context.close();
+        const reviewLevels = await levelsOf(reviewSite.url);
+        const differs = reviewLevels.got.fault !== undefined || plainLevels.got.fault !== undefined ? { fault: reviewLevels.got.fault ?? plainLevels.got.fault } : await reviewLevels.here.run(async ({ a, b }) => {
+          const load = (src) => new Promise((ok, no) => { const img = new Image(); img.onload = () => ok(img); img.onerror = () => no(new Error('a picture did not decode')); img.src = src; });
+          const read = (img) => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0); return x.getImageData(0, 0, img.width, img.height).data; };
+          const [one, two] = [await load(a), await load(b)];
+          if (one.width !== two.width || one.height !== two.height) return { fault: `the pictures are not of one size: ${one.width}x${one.height}, ${two.width}x${two.height}` };
+          const [p, q] = [read(one), read(two)];
+          const CHANNELS = 4;
+          let points = 0, left = one.width, top = one.height, right = -1, bottom = -1;
+          for (let i = 0; i < p.length; i += CHANNELS) {
+            if (p[i] === q[i] && p[i + 1] === q[i + 1] && p[i + 2] === q[i + 2] && p[i + 3] === q[i + 3]) continue;
+            const n = i / CHANNELS, x = n % one.width, y = (n - x) / one.width;
+            points += 1; left = Math.min(left, x); top = Math.min(top, y); right = Math.max(right, x); bottom = Math.max(bottom, y);
+          }
+          return { width: one.width, height: one.height, points, box: points === 0 ? null : { x: left, y: top, width: right - left + 1, height: bottom - top + 1 } };
+        }, { a: plainLevels.got.png, b: reviewLevels.got.png });
+        const under = differs.box == null ? [] : (reviewLevels.got.controls ?? []).filter((c) => c.x < differs.box.x + differs.box.width && differs.box.x < c.x + c.width && c.y < differs.box.y + differs.box.height && differs.box.y < c.y + c.height).map((c) => c.id);
+        const sameControls = JSON.stringify(plainLevels.got.controls?.map((c) => [c.id, c.x, c.y, c.width, c.height])) === JSON.stringify(reviewLevels.got.controls?.map((c) => [c.id, c.x, c.y, c.width, c.height]));
+        say(differs.fault === undefined && plainLevels.got.screen?.id === 'land_view' && reviewLevels.got.screen?.id === 'land_view' && plainLevels.got.screen.moment === reviewLevels.got.screen.moment
+          && differs.points > 0 && under.length === 0 && sameControls && (reviewLevels.got.controls ?? []).length > 0 && reviewLevels.here.faults.length === 0,
+          `${name}: review: Level Select of a fresh save's land is the plain page's picture with the line and nothing else: the two pictures differ in ${differs.points} points, all inside one box that is on no control, and every control stands where the plain page has it: ${JSON.stringify({ screen: reviewLevels.got.screen, plain: plainLevels.got.screen, size: [differs.width, differs.height], box: differs.box, under, controls: (reviewLevels.got.controls ?? []).length, sameControls, fault: differs.fault, faults: reviewLevels.here.faults }).slice(0, 500)}`);
+        await still(reviewLevels.here.page, `review--${name}--levels`);
+        await reviewLevels.here.context.close();
+
         // The walk of Level Select: every land of the World Map, by its plaque; ENTER where it takes a press.
         const at2 = await open(reviewSite.url);
         const lands = await at2.run(async () => {
