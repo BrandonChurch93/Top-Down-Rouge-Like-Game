@@ -928,7 +928,11 @@ export const field: BuiltField = {
       delete own.carriers[String(from.id)];
       if (credit) placePickup(state, ctx, from.pos, pickupKind(tactic), 0, true);
     }
-    if (from.form === 'helper' || from.form === 'giant' || from.form === 'boss') return;
+    // A part (EnemyForm 'part': a boss's or an elite's) leaves nothing, whoever hands it and whatever its class
+    // word: the lead's word of Dec 4, 2026, 4:38 PM MT, his and not a pick ("a part lays no gem whoever hands
+    // it (the rule must not hang on a caller's manners)"; ENEMIES-elites.md l.540, the planted staff: "`Light`
+    // health class ... zero XP/gold/chest on break"; types.ts, EnemyForm 'part': "pays no reward").
+    if (from.form === 'helper' || from.form === 'giant' || from.form === 'boss' || from.form === 'part') return;
     // Exact-rules F2, ruling O14: at a field clearing only a body on screen leaves its gem and its carried
     // coin; one off screen is removed without loot. A body is on screen when its circle reaches the rectangle.
     if (!credit && !inView(state, from.pos, from.radius)) return;

@@ -266,10 +266,13 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
         if (since === undefined || (sink.now ?? 0) - since < tint.ticks) lay('flash-', item.x, item.y, tint.rgb, tint.alpha * alpha);
       }
     }
-    // The ice block over a frozen body, over all of it (ice.ts): round the box of the key it stands in. A
-    // stunned body tells its box, so that the scene's `frozen` item after it finds the body it is of.
-    if ((item.flags & FLAG.stunned) !== 0) {
-      noteBody(sink, item.id, bx, by, bw, bh, alpha);
+    // The ice block over a frozen body, over all of it (ice.ts): round the box of the key it stands in.
+    // Every body tells its box, so that the scene's item after it (`frozen`; `thawed`, whose ice falls round
+    // the box the body stood in: ice.ts, thawMarkOf) finds the body it is of.
+    const stunned = (item.flags & FLAG.stunned) !== 0;
+    // and whether it stands a held body IN its ice (the half under it laid above): the thaw's plain fade reads it
+    noteBody(sink, item.id, bx, by, bw, bh, alpha, stunned, lines !== null || glassStands(frames));
+    if (stunned) {
       if (within) {
         const veil = iceVeil();
         lay('flash-', item.x, item.y, veil.rgb, veil.alpha * alpha);

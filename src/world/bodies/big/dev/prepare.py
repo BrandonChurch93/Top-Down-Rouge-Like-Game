@@ -125,8 +125,10 @@ def who_words(body):
             "same colours and the same soft light from above.")
 
 
-def look_prompt(body):
-    it = body['words']
+def look_prompt(body, take=1):
+    # `lookAsked`: the words a take of the look was sent with, where the body's words have changed since (a take's
+    # prompt stays as it was sent); a take it does not name is asked with the body's words as they stand.
+    it = {**body['words'], **body.get('lookAsked', {}).get(take, {})}
     return '\n\n'.join([
         f"Image 1 is the regular {body['parent']['name']} of a 2D video game, cut from its approved sheet, image 2 (it is the "
         f"{body['parent']['where']} figure there). Image 3 is how this same game paints a giant of one of its regulars: a figure "
@@ -231,8 +233,15 @@ def prepare(body, folder):
         takes.append(look)
         # `lookAgain`: a later take of the look asked with more words, as a piece's `again`
         for number, words in sorted(body.get('lookAgain', {}).items()):
-            prompts[f't{number}_look'] = look_prompt(body) + '\n\n' + words
-            again.append({'file': f't{number}_look', 'piece': 'look', 'take': number, 'adds': words})
+            prompts[f't{number}_look'] = look_prompt(body, number) + '\n\n' + words
+            row = {'file': f't{number}_look', 'piece': 'look', 'take': number, 'adds': words}
+            # `lookReworded`: a take of the look whose words are not its first take's names the ruling that changed
+            # them (a take of a sheet is always asked in its first take's words)
+            if look_prompt(body, number) != prompts['t1_look']:
+                if number not in body.get('lookReworded', {}):
+                    raise SystemExit(f't{number}_look is asked in other words than t1_look: name the ruling (lookReworded)')
+                row['reworded'] = body['lookReworded'][number]
+            again.append(row)
     for piece in body['pieces']:
         text, n = sheet_prompt(body, piece)
         file = 't1_' + piece['piece'].replace('-', '')

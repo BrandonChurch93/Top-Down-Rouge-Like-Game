@@ -1,5 +1,65 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, LAND 4'S THREE GIANTS: EVERY KEY CUT, THE THREE IN CODE, THEIR EDGE FRAMES AT STRENGTH 0 ON THE OUTLINE'S BRANCH; THE QUAKE CLEAR IN THE IPAD AND THE UPRIGHT PHONE; THE UNION WITH THE JOINED HEAD OF trial/t42 (branches agent/world-giants and agent/world-giants-outline)
+
+Start: 2:32 AM MT of Dec 3. Written at 6:35 PM MT of Dec 4 (2,403 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. Every key of land 4 is a WORKING PICTURE: what Brandon has not seen is not approved.
+
+### Why
+
+- The lead's mail of 3:53 PM MT: "(1) YES: the Jackal's longer side stays his drawn length, and his keys are asked more upright, tail high and close. If after two takes he still reads as a raider beside the Boar, send the sheet and I rule on his height. (2) YES: the card (one impact pose for Giant Hook and Shield Shove, two for Cut-in). (3) GO: land 4's keys, in your order."
+- The lead's mail of 4:00 PM MT: "YES, the war paint a broad band of deep indigo. YOUR CHANGES IN THE ASKING: all taken"; "the Golem's round shield is the sand's own colour and is held on both grounds by its iron bands alone; keep the bands and a dark rim in every key. Go on to the keys."
+
+### A. The takes and the keys (711686d7cc28413a55e7593c6132415fef6a3ade)
+
+- TAKES, each body from its look to its last sheet, every call naming its model (gpt_image_2_6_flare), the approved pictures passed in, the tool's file kept as it came under `original/` with its sha256: Giant Sand Skitterer 15 made, 14 kept; Giant Jackal Raider 16 made, 15 kept; Giant Sandstone Golem 15 made, 14 kept. 46 made, 43 kept; 4 of the 46 are the looks of the block before, 42 are the sheets of this one. Kept means in use: all 46 files stand in the tree with a row. The three not in use: the Jackal's first look (take 1 of 2; his sheets are asked from take 2, as ruled), the Skitterer's `t1_hookrecovery.png` and the Golem's `t1_entry.png` (each made again once; their rows say NOT IN USE). A first call of the Jackal's pace sheet ended in a service error with no file: no take. 12 a piece is a tripwire, not a cap: each body is over it by its count of sheets, one take a sheet but for the two made again.
+- KEYS CUT, MEASURED by build.py: Skitterer 32 of 32 (525 px the width, 283.8 px a L); Jackal 38 of 38 (565 px the height, 305.4 px a L); Golem 33 of 33 (412 px across, 222.7 px a L). Canvas 1024 by 800, the foot at 512, 740; no key touches a canvas edge. Every key looked at by me on the three sheets of `proof/`: whole, facing right, on one ground line; the Golem's iron bands and dark rim in every key; the Jackal's war paint a broad band of deep indigo.
+- ROWS: 43 rows at the END of table Pictures of ASSETS.md (40 by rows.py, 3 by hand: the Jackal's second look and the two NOT IN USE). `npm run -s marks`: PASS, 637 pictures read, 637 named by a row, 0 with no row.
+- IN THE TOOLS OF MY FOLDER: prepare.py knows a look asked again and a look reworded by a named ruling; build.py reads the measured side's name from cut.json; `tests/world/bodies/big/prepared.test.ts` allows a reworded look only with its ruling named.
+
+### B. The three in code (c18a8570f060460ec870cf729984f099d6fe393f)
+
+- One line each, like land 3's: `GIANT_SKITTERER_PART` (giant.ts), `GIANT_JACKAL_PART` (flanker.ts), `GIANT_GOLEM_PART` (heavy.ts); index.ts names them in LINES and TOP_LINES; keys.json and tops.json hold 15 parts.
+- RED FIRST: `tests/world/bodies/big/land4.test.ts`, seen red before the wiring. MEASURED after: `npx tsc --noEmit` 0; `npx vitest run tests/world/bodies/big`: 16 files, 308 passed, 18 skipped.
+- TOPS, MEASURED by tops.mjs, nothing tightened: Skitterer top 1.768952 L (edge-cry-tell-3), side 0.997238 L; Jackal top 1.889292 L (edge-cutin-recovery-3), side 1.417788 L; Golem top 2.501092 L (edge-slam-tell-3), side 1.472816 L.
+
+### C. The pale line (agent/world-giants-outline 83ee3bdbb23c8e0d4110e0ad8db359fc5c1c62ad; NOT on agent/world-giants until the union lands)
+
+- 602f21e5, then c18a8570 by a merge. The three's 103 edge frames baked by build.py at `edge_ivory_strength` as the data holds it (0); no key, flash or part.json moves; tops.json made again for 15 parts.
+- MEASURED on it: tsc 0; `npx vitest run tests/world/bodies/big`: 17 files, 326 passed, 18 skipped (pale-line.test.ts asks the three with the others, unedited); marks PASS, 637 pictures. Sent to the bodies' builder at 4:26 PM MT. NOT RUN by me: a whole run of it, the outline's judge on the three.
+
+### D. The Quake's tell clear of the knight in the iPad and the upright phone (ebf6801a112df09d4651ccf070aa52812f6b5098)
+
+- The lead's word of 3:53 PM MT: "STILL OWED, yours: the Quake shown clear on the iPad and the upright phone".
+- Rides of my own on 1e9fe9ae (the union with trial/t42), LA1.1, rider none, seed 20261202, each begun in its window's own shape and played again equal: `nice -n 15 node src/world/bodies/big/dev/window-moments.mjs --seed 20261202 --windows ipad,phoneUpright --moments "Quake"`, 5:06 to 5:12 PM MT, exit 0: iPad 46,521 steps, upright phone 45,299.
+- MEASURED from the rules' state: the Quake Stomp's tell of a later loop, 85 percent through, at step 46039 in the iPad and at step 44145 in the upright phone, each time whole inside the view, under the top strip, THE KNIGHT NOT OVER HIM. One sheet under the Ogre's `proof/` (the two stills at their own size, 2 of 2 differ, 2,214,468 bytes) and one bullet on top of "In the level" of his RECIPE.md.
+- SEEN by me: the Ogre whole, the ram raised on his shoulder; the knight below and to his left in the iPad, to his right in the upright phone, touching him in neither; a blue-white ring of a weapon over his feet and a damage number above him (the game's effects).
+- NOT FOUND on the tree's other named seeds, the same call: 20261203 (the fight ends before a later loop's Quake), 3 (the knight dies before the fight), the committed replay's 0 (never whole inside with the knight not over him).
+
+### E. The hand-in and its whole runs
+
+- The hand-in (66817c37e81247c5d47f7aba349cfba1539cca44 and this report alone) = c18a8570, then main c6df503f by a merge (45cf613f, at 4:25 PM MT, before the lead's mail of 4:39 PM MT that no merge of main is needed; not a handed sha), then the cut of trial/t42 4948a5630b9fe8a3116990682119e64438316e43 by a merge (1e9fe9ae), then the Quake's sheet and recipe (ebf6801a), then origin/trial/t42 425af596e6babe54958e0d45224100337bb146eb by a merge (66817c37; it holds the joined head 5e31edd518ab8d16a68fa4fbc59fb46dfb8a02d8 of the lead's mail of 5:50 PM MT), then this report. No conflict in any merge. Against 425af596 it differs in files of my folders and in ASSETS.md (my rows) alone. src/data/MANIFEST.json DOES NOT MOVE (the same as trial/t42's).
+- MEASURED, THE WHOLE RUN of 66817c37 (`nice -n 10 npm test` in /tmp/wt, 5:54:24 to 6:32:05 PM MT): exit 1; 1,091 files, 1,089 passed, 2 failed; 17,337 tests: 17,237 passed, 2 failed, 6 expected fail, 77 skipped, 15 todo; 2,253.05 s. THE TWO RED FILES: `tests/world/sheets/held.test.ts` and `tests/world/sheets/passed.test.ts`, one test each. The cut's three others (ui_kit, ui_kit.side, paint-hold-ride) are green on the joined head.
+- MEASURED before it, the same call, each alone: 45cf613f (4:25:56 to 5:00:24 PM MT): exit 1; 1,048 files, 1,046 passed, 2 failed (`tests/world/sheets/held.test.ts`, `tests/world/sheets/passed.test.ts`); 16,704 tests: 16,604 passed, 2 failed, 6 expected fail, 77 skipped, 15 todo; 2,055.55 s. ebf6801a, on the bare cut (5:14:09 to 5:53:45 PM MT): exit 1; 1,091 files, 1,086 passed, 5 failed; 17,346 tests: 17,232 passed, 16 failed, 6 expected fail, 77 skipped, 15 todo; 2,368.96 s; the five are the lead's five of 5:50 PM MT (`tests/world/sheets/held.test.ts` and `passed.test.ts`, `tests/world/kit/ui_kit.test.ts` and `ui_kit.side.test.ts`, `tests/ui/paint-hold-ride.test.ts`).
+- held.test.ts AND passed.test.ts, EXPLAINED, a cause of MY parts beside the cut's own: MEASURED by `checkAll` of pipeline/art/pack.mjs on 45cf613f and again on 66817c37: 1 fault, "public/assets/la4/pack.json is not there; run npm run art". Land 4's three folders now hold a part.json with pack "la4" and no la4 pack stands; la2 and la3 were so until the sheets' builder's rows in "passed" of pipeline/art/held.json. That file and the packs are not mine: asked of the sheets' builder at 4:48 PM MT (three rows); nothing of it edited by me. No answer by mail. STATED by the sheets' builder's commit c156742063380ab7ee84b6f8370c5727a41b0e44 (agent/world-sheets-outline-la4): on the outline's union, "land 4's three giants as the pack la4, named on the game's list"; MEASURED by me on that sha by git alone: it holds public/assets/la4/pack.json and my 83ee3bdb. So the two are cured where the outline's union lands; on agent/world-giants alone they stay red until a la4 pack or three rows of "passed" stand. NOT RUN by me: the two tests on c1567420.
+- Beside the run of 45cf613f ran: reads, text edits, git fetch and push, one `checkAll` (niced, about 3 s). Beside the run of ebf6801a: reads and text edits. Beside the run of 66817c37: reads and a text edit of this report.
+
+### PICKS
+
+- (a) The Golem is measured across, fist to shield rim (412 px), the longer side of his look (1274 by 1233), by the rule of the Jackal's ruling (cut.json `side`): game-plan/BALANCE-feel.md l.240.
+- (b) The Jackal's lunge shows travel, then impact, in every lane, `pounceOf` of flanker.ts when a part has one impact pose: game-plan/boss-cards/LA4-scorched-wastes.md l.237.
+- (c) Land 4's three lines are named in LINES and TOP_LINES like land 3's, though no la4 pack stands: src/world/bodies/big/index.ts.
+- (d) The Jackal holds at his drawn length, no second take of the look: upright (pace and rest) he stands as tall as the Giant Boar Raider at the game's size and reads as a giant, leaner by kind; in his card's low poses (run, the Cut-in's tell, the lunge) he is lower. The sheet is in his `proof/`; its edges still carry the pale line (the outline's branch bakes strength 0). The lead rules from the sheet.
+
+### FAULTS I SEE AND NAME
+
+- Jackal `death-1`: one blade in sight, not two. Skitterer: `entry-2` and the hook's strike hold the antennae forward; the cry's strike holds the wing-cases shut. Golem: the shove's three tell poses differ little.
+
+### NOT DONE
+
+- No pack of land 4 (the packs are the sheets' builder's); the looks are judged again on land 4's floor when it stands, and the bodies' builder's judge speaks then.
+- A big body looked at with the edge at strength 0: TRIED at 6:33 PM MT and NOT DONE. MEASURED on 66817c37: `node src/world/bodies/big/dev/still.mjs --fight 0 --moment tell:hook:0.5 --nth seen` exit 1, "The pack .../pack/la2/pack.json did not load": my dev page enters the packs of every big body, and the packer passes la2 and la3 by. A mend of my dev page (it enters the packs that stand), red first, is next; then the look on the union. No still of a big body at strength 0 has been seen by me.
+- (c) of the mail of 1:52 PM stays where it is. Land 3's two faults stay owed with land 3. The thaw's two words on `noteBody`: nothing before the scene's sha is named.
+
 ## Dec 4, 2026, LAND 4'S LOOKS ON THE ROUND'S BASE WITH ITS WHOLE RUN; THE OUTLINE'S BAKE OF THE BIG BODIES (branches agent/world-giants and agent/world-giants-outline)
 
 Start: 2:32 AM MT of Dec 3. Written at 3:46 PM MT of Dec 4 (2,234 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
