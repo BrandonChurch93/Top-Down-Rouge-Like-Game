@@ -1,0 +1,377 @@
+// THE SEAT (the lead's ruling of Dec 5, 2026, 8:58 AM MT, "(b), BY THE PAINTER"; the kit's part `button.seat`,
+// the kit builder's mail of 8:55 AM MT; the approved picture UI5-1, the Main menu's NEW RUN and SETTINGS): on a
+// button's plate the icon stands in a round socket at the plate's left end, one upright gold rule after it, the
+// word after the rule. The carried layouts lay the icon and the word as one centred group and say so in a note
+// (219 files, "STAND-IN ... has no seat at the plate's left end with a rule after it"); they are the planning's
+// and stay byte for byte, so the seat is a rule of how the painter draws a word that carries an icon on such a
+// plate. THE BOUNDS of the ruling held here: (ii) every number of the seat is a word of the kit's row, read by
+// name (`seat`: the plates it stands on, its places, the rule's, the rule's paint, the room before the word);
+// (iii) the painter draws the seat only where the layout itself lays none in that plate; (v) where the register
+// holds no seat, or its picture is not loaded, the plate is drawn as today. (i) and (iv) are held on the carried
+// files, in tests/ui/seat-moments.test.ts.
+// PICKS (the ruling names the places; these it does not): (a) a length of the seat is a share of the PLATE'S
+// drawn height, the seat's middle on the plate's middle line (the kit builder's reading of UI5-1 is in shares of
+// the button's height); (b) the word stays where its own room lays it while it stands clear of the rule by the
+// seat's `gap` (UI5-1's NEW RUN stands about the plate's middle), else it lies by its `align` in the room after
+// the rule, and it is always fitted in that room; (c) the socket and the rule take the icon's strength (a dead
+// label's icon is dim); (d) only an icon at the LEFT of its word is seated; (e) the plate of a word is the last
+// plate drawn before it whose box holds the word's middle. The made-up boxes, sizes, shares and colours of this
+// file are no number of the game.
+import './fit/limit-files';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { groupOf, iconWidth, wordsRoom, type IconRoom } from '../../src/ui/beside';
+import type { Beside, Item } from '../../src/ui/compose';
+import { addressOf, readRegister, type KitRegister, type Piece } from '../../src/ui/kit-register';
+import type { Kit } from '../../src/ui/paint';
+import { HAIR_PX, iconIn, seatIn, seatOf, wordFrom } from '../../src/ui/seat';
+import type { Rect } from '../../src/ui/window-rule';
+
+const PLATE = 'made.plate';
+const OTHER = 'made.other';
+const SEAT = 'made.seat';
+const ICON = 'icon.made_wide';
+const TALL = 'icon.made_tall';
+const SEAT_FILE = 'kit/made.seat.png';
+const WORD = { on: [PLATE], across: 0.5, in: 0.7, icon: 0.6, rule_in: 1.1, rule_tall: 0.6, rule_thick: 0.025, rule_fill: '#b58a2e', gap: 0.1 };
+const rows = (seat: unknown, more: object = {}): Record<string, unknown> => ({
+  [PLATE]: { file: 'kit/made.plate.png', size: [300, 40], kind: 'plate', caps: [30, 40] },
+  [OTHER]: { file: 'kit/made.other.png', size: [300, 40], kind: 'plate', caps: [30, 40] },
+  [SEAT]: { file: SEAT_FILE, size: [120, 100], kind: 'piece', hold: 'menus', seat, ...more },
+  [ICON]: { file: 'kit/made.wide.png', size: [120, 40], kind: 'piece' },
+  [TALL]: { file: 'kit/made.tall.png', size: [40, 120], kind: 'piece' },
+});
+const read = readRegister({ version: 1, fonts: {}, parts: rows(WORD) });
+const MADE: KitRegister = read.register;
+/** The same register with no seat in it: an older pack. */
+const NO_SEAT: KitRegister = readRegister({ version: 1, fonts: {}, parts: Object.fromEntries(Object.entries(rows(WORD)).filter(([name]) => name !== SEAT)) }).register;
+const BOX: Rect = { x: 100, y: 60, width: 600, height: 80 };
+const H = BOX.height;
+const mid = (r: Rect): { x: number; y: number } => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 });
+const right = (r: Rect): number => r.x + r.width;
+const near = (a: number, b: number, what = ''): void => expect(Math.abs(a - b), `${what} ${a} ${b}`).toBeLessThan(1e-9);
+
+describe('the seat: its word on the kit\'s row', () => {
+  it('(ii) a well-made `seat` is read with its row, without a fault, every number kept by its name', () => {
+    expect(read.faults).toEqual([]);
+    expect(MADE.parts[SEAT]!.seat).toEqual(WORD);
+    const of = seatOf(MADE);
+    expect(of?.part).toBe(SEAT);
+    expect(of?.seat).toEqual(WORD);
+    expect(of?.row).toBe(MADE.parts[SEAT]);
+  });
+
+  it('(v) a register that holds no row with a seat has none', () => {
+    expect(seatOf(NO_SEAT)).toBeNull();
+  });
+
+  it('an ill-made `seat` is no row and one fault, so the plate is drawn as today: each word wrong in turn, a word lacking, no object', () => {
+    const wrong: [string, unknown][] = [['on', []], ['on', 'made.plate'], ['on', ['']], ['on', [3]], ['rule_fill', ''], ['rule_fill', 3]];
+    for (const word of ['across', 'in', 'icon', 'rule_in', 'rule_tall', 'rule_thick', 'gap']) for (const bad of [-1, 'a half', null, Number.NaN]) wrong.push([word, bad]);
+    for (const word of ['across', 'icon', 'rule_tall', 'rule_thick']) wrong.push([word, 0]);
+    for (const [word, bad] of wrong) {
+      const got = readRegister({ version: 1, fonts: {}, parts: rows({ ...WORD, [word]: bad }) });
+      expect(got.faults.length, `${word} ${String(bad)}`).toBe(1);
+      expect(seatOf(got.register), `${word} ${String(bad)}`).toBeNull();
+    }
+    for (const word of Object.keys(WORD)) {
+      const got = readRegister({ version: 1, fonts: {}, parts: rows(Object.fromEntries(Object.entries(WORD).filter(([name]) => name !== word))) });
+      expect(got.faults.length, word).toBe(1);
+      expect(seatOf(got.register), word).toBeNull();
+    }
+    for (const bad of ['seat', 3, [], null]) expect(readRegister({ version: 1, fonts: {}, parts: rows(bad) }).faults.length, String(bad)).toBe(1);
+  });
+});
+
+describe('the seat: where it, its rule and the word stand on a plate', () => {
+  const of = seatOf(MADE)!;
+
+  it('the socket is `across` of the plate\'s height wide, in its picture\'s own shape, its middle `in` of the height from the plate\'s left end and on the plate\'s middle line', () => {
+    const { seat } = seatIn(BOX, of, HAIR_PX);
+    near(seat.width, WORD.across * H);
+    near(seat.height, (seat.width * 100) / 120);
+    near(mid(seat).x, BOX.x + WORD.in * H);
+    near(mid(seat).y, mid(BOX).y);
+  });
+
+  it('the socket\'s shape is its picture less the bleed', () => {
+    const bled = readRegister({ version: 1, fonts: {}, parts: rows(WORD, { bleed: { left: 10, top: 5, right: 10, bottom: 15 } }) });
+    expect(bled.faults).toEqual([]);
+    const { seat } = seatIn(BOX, seatOf(bled.register)!, HAIR_PX);
+    near(seat.width, WORD.across * H);
+    near(seat.height, (seat.width * 80) / 100);
+  });
+
+  it('the rule is upright: its middle `rule_in` of the height from the left end and on the middle line, `rule_tall` tall, `rule_thick` thick', () => {
+    const { rule } = seatIn(BOX, of, HAIR_PX);
+    near(rule.width, WORD.rule_thick * H);
+    near(rule.height, WORD.rule_tall * H);
+    near(mid(rule).x, BOX.x + WORD.rule_in * H);
+    near(mid(rule).y, mid(BOX).y);
+  });
+
+  it('the rule is never thinner than a hair: on a low plate it is the hair wide, about the same middle', () => {
+    const low: Rect = { ...BOX, height: 20 };
+    const { rule } = seatIn(low, of, HAIR_PX);
+    expect(WORD.rule_thick * low.height).toBeLessThan(HAIR_PX);
+    near(rule.width, HAIR_PX);
+    near(mid(rule).x, low.x + WORD.rule_in * low.height);
+  });
+
+  it('the rule stands after the socket, and the word may start `gap` of the height after the rule', () => {
+    const { seat, rule, from } = seatIn(BOX, of, HAIR_PX);
+    expect(rule.x).toBeGreaterThan(right(seat));
+    near(from, right(rule) + WORD.gap * H);
+  });
+
+  it('the icon is drawn in the socket: `icon` of the socket\'s width at its widest or highest, its own shape kept, about the socket\'s middle', () => {
+    const { seat } = seatIn(BOX, of, HAIR_PX);
+    const side = WORD.icon * seat.width;
+    for (const [shape, width, height] of [[3, side, side / 3], [1 / 3, side / 3, side], [1, side, side]] as const) {
+      const icon = iconIn(seat, WORD.icon, shape);
+      near(icon.width, width, 'width');
+      near(icon.height, height, 'height');
+      near(mid(icon).x, mid(seat).x);
+      near(mid(icon).y, mid(seat).y);
+    }
+  });
+
+  it('the word stays where its own room lays it while it stands clear of the rule, by every align', () => {
+    const room: Rect = { x: 100, y: 60, width: 600, height: 80 };
+    const from = 220;
+    near(wordFrom(room, from, 200, 'center'), 300);
+    near(wordFrom(room, from, 200, 'right'), 500);
+    near(wordFrom(room, 90, 200, 'left'), 100);
+  });
+
+  it('a word that would stand on the rule lies by its align in the room after the rule', () => {
+    const room: Rect = { x: 100, y: 60, width: 600, height: 80 };
+    const from = 220;
+    // Centred on its room it would start at 190, before the rule's end: it is centred between the rule and the room's end.
+    near(wordFrom(room, from, 420, 'center'), from + (right(room) - from - 420) / 2);
+    near(wordFrom(room, from, 200, 'left'), from);
+    // Wider than the room after the rule: it starts where it may and hangs out at its far end, never over the rule.
+    near(wordFrom(room, from, 500, 'center'), from);
+    near(wordFrom(room, from, 500, 'right'), from);
+  });
+});
+
+describe('the seat: what the painter draws', () => {
+  type Pixi = typeof import('pixi.js');
+  type Paint = typeof import('../../src/ui/paint');
+  let pixi: Pixi;
+  let paint: Paint;
+  // Node has no canvas to measure a word on: the word is made unmeasured and told a size; the room it was fitted in is kept.
+  const SIZE = { width: 120, height: 22 };
+  let rooms: Rect[] = [];
+  let Painter: Paint['ScreenPainter'];
+
+  beforeAll(async () => {
+    // PixiJS reads the browser's name when it is loaded; the test runs in node, which has none.
+    if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
+    pixi = await import('pixi.js');
+    paint = await import('../../src/ui/paint');
+    Painter = class extends paint.ScreenPainter {
+      protected override word(item: Item & { kind: 'text' }) {
+        rooms.push(item.rect);
+        const made = new pixi.Text({ text: item.text });
+        made.label = item.text;
+        Object.defineProperties(made, { width: { value: SIZE.width }, height: { value: SIZE.height } });
+        return made;
+      }
+    };
+  });
+
+  const INK = { color: 0x123456, alpha: 0.8 };
+  const ALPHA = 0.5;
+  const ICON_H = 24;
+  const GAP = 8;
+  const TEXT = 'made up';
+  const asked: string[] = [];
+  const kitOf = (register: KitRegister, missing: readonly string[] = []): Kit => ({ register, texture: (address) => { asked.push(address); return missing.includes(address) ? undefined : pixi.Texture.WHITE; }, face: () => paint.STAND_IN_FACE, stamp: () => 1, ready: Promise.resolve(), faults: () => [] });
+  const piece = (part: string): Piece => ({ part, pt: 1 });
+  const plate = (part: string = PLATE, rect: Rect = BOX): Item => ({ kind: 'rect', rect, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: 1, piece: piece(part) });
+  const beside = (part: string = ICON, side: Beside['side'] = 'left'): Beside => ({ piece: piece(part), h: ICON_H, gap: GAP, side, alpha: ALPHA, ink: INK });
+  const word = (icon: Beside | undefined = beside(), more: Partial<Item & { kind: 'text' }> = {}): Item => ({ kind: 'text', rect: BOX, text: TEXT, color: INK, sizePx: 20, weight: 700, align: 'center', valign: 'middle', lines: 1, lineHeight: 1, alpha: 1, ...(icon !== undefined ? { icon } : {}), ...more });
+  const shown = (register: KitRegister, items: Item[], missing: readonly string[] = []) => {
+    rooms = [];
+    asked.length = 0;
+    const painter = new Painter(kitOf(register, missing));
+    painter.show({ items, controls: [], scrolls: [] }, null, null);
+    return painter;
+  };
+  type Kid = { constructor: unknown; label: string; x: number; y: number; width: number; height: number; alpha: number; getLocalBounds(): { x: number; y: number; width: number; height: number } };
+  const kids = (painter: { root: unknown }): Kid[] => (painter.root as { children: Kid[] }).children;
+  const labels = (painter: { root: unknown }): string[] => kids(painter).map((kid) => kid.label);
+  const RULE = `${SEAT}:rule`;
+  const seated = (box: Rect = BOX) => seatIn(box, seatOf(MADE)!, HAIR_PX);
+  /** A word and its icon as they are laid today: one group, by the word's align. */
+  const today = (painter: { root: unknown }, room: Rect = BOX, part: string = ICON, side: Beside['side'] = 'left'): void => {
+    const icon: IconRoom = { width: iconWidth(MADE, piece(part), ICON_H), height: ICON_H, gap: GAP, side };
+    const at = groupOf(room, icon, SIZE, 'center', 'middle');
+    expect(labels(painter)).not.toContain(RULE);
+    expect(rooms).toEqual([wordsRoom(room, icon)]);
+    const drawn = kids(painter).find((kid) => kid.label === part)!;
+    near(drawn.x, at.icon.x);
+    near(drawn.y, at.icon.y);
+    near(drawn.width, at.icon.width);
+    const text = kids(painter).find((kid) => kid.label === TEXT)!;
+    expect([text.x, text.y]).toEqual([Math.round(at.words.x), Math.round(at.words.y)]);
+  };
+
+  it('a word with an icon on a plate of the seat\'s: the plate, then the socket, the icon, the rule and the word, in that order', () => {
+    const painter = shown(MADE, [plate(), word()]);
+    expect(labels(painter)).toEqual([PLATE, SEAT, ICON, RULE, TEXT]);
+    expect(asked).toContain(addressOf(SEAT_FILE));
+    painter.destroy();
+  });
+
+  it('the socket is drawn in the seat\'s box and the icon inside it, in the icon\'s own shape', () => {
+    for (const part of [ICON, TALL]) {
+      const painter = shown(MADE, [plate(), word(beside(part))]);
+      const { seat } = seated();
+      const socket = kids(painter).find((kid) => kid.label === SEAT)!;
+      for (const [got, want] of [[socket.x, seat.x], [socket.y, seat.y], [socket.width, seat.width], [socket.height, seat.height]] as const) near(got, want, 'socket');
+      const want = iconIn(seat, WORD.icon, iconWidth(MADE, piece(part), 1));
+      const icon = kids(painter).find((kid) => kid.label === part)!;
+      for (const [got, wanted] of [[icon.x, want.x], [icon.y, want.y], [icon.width, want.width], [icon.height, want.height]] as const) near(got, wanted, part);
+      expect(icon.x).toBeGreaterThanOrEqual(seat.x);
+      expect(icon.x + icon.width).toBeLessThanOrEqual(right(seat));
+      expect(icon.y).toBeGreaterThanOrEqual(seat.y);
+      expect(icon.y + icon.height).toBeLessThanOrEqual(seat.y + seat.height);
+      painter.destroy();
+    }
+  });
+
+  it('the rule is drawn in the rule\'s box, in the row\'s paint: a plain colour by a shape, a fading one by a picture of bytes', () => {
+    const plain = shown(MADE, [plate(), word()]);
+    const { rule } = seated();
+    const drawn = kids(plain).find((kid) => kid.label === RULE)!;
+    expect(drawn.constructor).toBe(pixi.Graphics);
+    const box = drawn.getLocalBounds();
+    for (const [got, want] of [[box.x, rule.x], [box.y, rule.y], [box.width, rule.width], [box.height, rule.height]] as const) near(got, want, 'rule');
+    plain.destroy();
+    const fading = readRegister({ version: 1, fonts: {}, parts: rows({ ...WORD, rule_fill: 'linear-gradient(180deg,#0000,#b58a2e 25%,#b58a2e 75%,#0000)' }) }).register;
+    const painter = shown(fading, [plate(), word()]);
+    const faded = kids(painter).find((kid) => kid.label === RULE)!;
+    expect(faded.constructor).toBe(pixi.Sprite);
+    for (const [got, want] of [[faded.x, rule.x], [faded.y, rule.y], [faded.width, rule.width], [faded.height, rule.height]] as const) near(got, want, 'faded rule');
+    painter.destroy();
+  });
+
+  it('the word is fitted in the room after the rule and stands where its own room lays it while clear of the rule', () => {
+    const painter = shown(MADE, [plate(), word()]);
+    const { from } = seated();
+    expect(rooms).toEqual([{ ...BOX, x: from, width: right(BOX) - from }]);
+    const text = kids(painter).find((kid) => kid.label === TEXT)!;
+    // 120 wide, centred on a room 600 wide from 100: it starts at 340, clear of the rule.
+    expect(text.x).toBe(Math.round(wordFrom(BOX, from, SIZE.width, 'center')));
+    expect(text.x).toBe(Math.round(BOX.x + (BOX.width - SIZE.width) / 2));
+    expect(text.y).toBe(Math.round(BOX.y + (BOX.height - SIZE.height) / 2));
+    painter.destroy();
+  });
+
+  it('on a narrow plate the word lies after the rule and inside the plate', () => {
+    const narrow: Rect = { ...BOX, width: 240 };
+    const painter = shown(MADE, [plate(PLATE, narrow), word(beside(), { rect: narrow })]);
+    const { from, rule } = seated(narrow);
+    const text = kids(painter).find((kid) => kid.label === TEXT)!;
+    expect(text.x).toBe(Math.round(wordFrom(narrow, from, SIZE.width, 'center')));
+    expect(text.x).toBeGreaterThanOrEqual(Math.floor(from));
+    expect(text.x).toBeGreaterThan(right(rule));
+    expect(text.x + SIZE.width).toBeLessThanOrEqual(right(narrow));
+    painter.destroy();
+  });
+
+  it('a word that is one line of a taller plate: the socket and the rule stand on the PLATE\'S middle line, by the plate\'s height', () => {
+    const line: Rect = { ...BOX, height: BOX.height / 2 };
+    const painter = shown(MADE, [plate(), word(beside(), { rect: line })]);
+    const { seat } = seated();
+    const socket = kids(painter).find((kid) => kid.label === SEAT)!;
+    near(socket.y + socket.height / 2, mid(BOX).y);
+    near(socket.width, seat.width);
+    expect(kids(painter).find((kid) => kid.label === TEXT)!.y).toBe(Math.round(line.y + (line.height - SIZE.height) / 2));
+    painter.destroy();
+  });
+
+  it('the plate of a word is the last plate drawn before it that holds its middle', () => {
+    const under: Rect = { x: 0, y: 0, width: 900, height: 400 };
+    const painter = shown(MADE, [plate(PLATE, under), plate(), word()]);
+    const socket = kids(painter).find((kid) => kid.label === SEAT)!;
+    near(socket.x, seated().seat.x);
+    painter.destroy();
+  });
+
+  it('(c) the socket and the rule take the icon\'s strength', () => {
+    const painter = shown(MADE, [plate(), word()]);
+    for (const label of [SEAT, ICON, RULE]) expect(kids(painter).find((kid) => kid.label === label)!.alpha, label).toBe(ALPHA);
+    painter.destroy();
+  });
+
+  it('(iii) where the layout itself lays a seat in the plate the painter draws none: one socket, no rule, the word and its icon as today', () => {
+    const laid: Rect = { x: BOX.x + 10, y: BOX.y + 20, width: 40, height: 40 };
+    const painter = shown(MADE, [plate(), { ...plate(SEAT, laid) }, word()]);
+    expect(labels(painter)).toEqual([PLATE, SEAT, ICON, TEXT]);
+    today(painter);
+    painter.destroy();
+  });
+
+  it('(iii) a seat the layout lays in another plate does not take this plate\'s', () => {
+    const far: Rect = { x: BOX.x, y: BOX.y + 300, width: BOX.width, height: BOX.height };
+    const painter = shown(MADE, [plate(PLATE, far), plate(SEAT, { x: far.x + 10, y: far.y + 20, width: 40, height: 40 }), plate(), word()]);
+    expect(labels(painter).filter((label) => label === RULE).length).toBe(1);
+    expect(labels(painter).filter((label) => label === SEAT).length).toBe(2);
+    painter.destroy();
+  });
+
+  it('(v) a register with no seat: the plate, the icon and the word as today', () => {
+    const painter = shown(NO_SEAT, [plate(), word()]);
+    expect(labels(painter)).toEqual([PLATE, ICON, TEXT]);
+    today(painter);
+    painter.destroy();
+  });
+
+  it('(v) the seat\'s picture not loaded: asked of the kit, and the word and its icon as today', () => {
+    const painter = shown(MADE, [plate(), word()], [addressOf(SEAT_FILE)]);
+    expect(asked).toContain(addressOf(SEAT_FILE));
+    expect(labels(painter)).toEqual([PLATE, ICON, TEXT]);
+    today(painter);
+    painter.destroy();
+  });
+
+  it('(v) a rule whose paint cannot be read: as today', () => {
+    const unread = readRegister({ version: 1, fonts: {}, parts: rows({ ...WORD, rule_fill: 'gold' }) }).register;
+    const painter = shown(unread, [plate(), word()]);
+    expect(labels(painter)).toEqual([PLATE, ICON, TEXT]);
+    today(painter);
+    painter.destroy();
+  });
+
+  it('a word with an icon on no plate, or on a plate that is not the seat\'s, is drawn as today', () => {
+    const bare = shown(MADE, [word()]);
+    expect(labels(bare)).toEqual([ICON, TEXT]);
+    today(bare);
+    bare.destroy();
+    const other = shown(MADE, [plate(OTHER), word()]);
+    expect(labels(other)).toEqual([OTHER, ICON, TEXT]);
+    today(other);
+    other.destroy();
+    const away = shown(MADE, [plate(PLATE, { ...BOX, y: BOX.y + 300 }), word()]);
+    expect(labels(away)).toEqual([PLATE, ICON, TEXT]);
+    away.destroy();
+  });
+
+  it('(d) an icon on the right of its word or over it is not seated', () => {
+    for (const side of ['right', 'top'] as const) {
+      const painter = shown(MADE, [plate(), word(beside(ICON, side))]);
+      expect(labels(painter), side).not.toContain(SEAT);
+      expect(labels(painter), side).not.toContain(RULE);
+      painter.destroy();
+    }
+  });
+
+  it('a word with no icon on a plate of the seat\'s has no socket and no rule', () => {
+    const painter = shown(MADE, [plate(), word(undefined)]);
+    expect(labels(painter)).toEqual([PLATE, TEXT]);
+    painter.destroy();
+  });
+});
