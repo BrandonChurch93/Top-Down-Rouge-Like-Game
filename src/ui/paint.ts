@@ -39,7 +39,7 @@ import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed,
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
 import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
-import { HAIR_PX, iconIn, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
+import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
 import type { Rect } from './window-rule';
@@ -1101,6 +1101,7 @@ export class ScreenPainter {
       if (item.clip !== undefined) into.addChild(new Cut(item.clip, drawn));
       else for (const one of drawn) into.addChild(one);
     };
+    this.stacks.clear();
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i]!;
       turn(item.fade);
@@ -1129,6 +1130,14 @@ export class ScreenPainter {
       shape(g, item);
     }
     turn(undefined);
+    // A line made for a seated plate and drawn by no word of it goes back to the pool: none is left behind.
+    for (const stack of this.stacks.values()) for (const text of stack.texts.values()) {
+      if (text.parent !== null) continue;
+      const list = this.pool.get(text.label) ?? [];
+      list.push(text);
+      this.pool.set(text.label, list);
+    }
+    this.stacks.clear();
   }
 
   /**
@@ -1465,17 +1474,47 @@ export class ScreenPainter {
     if (washOf(fill, on.laid.rule, { width: on.laid.rule.width, height: on.laid.rule.height }, false) === null && parsePaint(fill) === null) return null;
     const socket = lay(this.kit.register, { part: on.of.part, pt: 1 }, on.laid.seat);
     if (socket.kind === 'stand_in' || this.kit.texture(socket.address) === undefined) return null;
-    return this.after(item, on.laid.from);
+    return this.after(item, on, items);
   }
 
-  /** A word fitted in the room after a seat's rule (`from`), standing where its own room lays it while that is clear of the rule (src/ui/seat.ts `wordFrom`). */
-  private after(item: Item & { kind: 'text' }, from: number): Text {
-    const text = this.word({ ...item, rect: { ...item.rect, x: from, width: Math.max(0, item.rect.x + item.rect.width - from) } });
+  /** The lines of each seated plate of the drawing being laid, by the plate: each made once, and how far they are moved together. */
+  private readonly stacks = new Map<Item, { lead: number; texts: Map<Item, Text> }>();
+
+  /**
+   * The lines of a seated plate (the word the painter seats and the words with no icon on the same plate), each
+   * fitted in the room after the rule, and their `lead`: the most any of them is pushed by the rule. They are
+   * moved by it together (src/ui/seat.ts `lineFrom`), so a word and the line under it stand over one another as
+   * the layout lays them. Made once a plate for a drawing; asked only where the seat is drawn.
+   */
+  private stackOn(on: { plate: Item; laid: Seated }, items: readonly Item[]): { lead: number; texts: Map<Item, Text> } {
+    const had = this.stacks.get(on.plate);
+    if (had !== undefined) return had;
+    const from = on.laid.from;
+    const stack = { lead: 0, texts: new Map<Item, Text>() };
+    items.forEach((one, i) => {
+      if (one.kind !== 'text' || (one.icon !== undefined && !this.seatFor(one.icon)) || this.seatUnder(one, items, i)?.plate !== on.plate) return;
+      const text = this.word({ ...one, rect: { ...one.rect, x: from, width: Math.max(0, one.rect.x + one.rect.width - from) } });
+      stack.texts.set(one, text);
+      const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
+      stack.lead = Math.max(stack.lead, wordFrom(one.rect, from, width, one.align) - wordFrom(one.rect, Number.NEGATIVE_INFINITY, width, one.align));
+    });
+    this.stacks.set(on.plate, stack);
+    return stack;
+  }
+
+  /**
+   * A line of a seated plate, fitted in the room after the rule (`from`): where its own room lays it while the
+   * plate's lines are clear of the rule, else moved with them (`stackOn`, src/ui/seat.ts `lineFrom`).
+   */
+  private after(item: Item & { kind: 'text' }, on: { plate: Item; laid: Seated }, items: readonly Item[]): Text {
+    const from = on.laid.from;
+    const stack = this.stackOn(on, items);
+    const text = stack.texts.get(item) ?? this.word({ ...item, rect: { ...item.rect, x: from, width: Math.max(0, item.rect.x + item.rect.width - from) } });
     const lines = this.boxOf(text);
     const fit = text.scale.y;
     const words = { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit };
     const down = groupOf(item.rect, NO_ICON, words, item.align, item.valign).words.y;
-    text.position.set(Math.round(wordFrom(item.rect, from, words.width, item.align)), Math.round(down - lines.top * fit));
+    text.position.set(Math.round(lineFrom(item.rect, from, words.width, item.align, stack.lead)), Math.round(down - lines.top * fit));
     return text;
   }
 
@@ -1513,7 +1552,7 @@ export class ScreenPainter {
     }
     rule.label = `${of.part}:rule`;
     // The word is fitted in the room after the rule, so it can always stand clear of it.
-    return [...socket, ...drawn, rule, ...this.dressed(item, this.after(item, laid.from))];
+    return [...socket, ...drawn, rule, ...this.dressed(item, this.after(item, on, items))];
   }
 
   /**

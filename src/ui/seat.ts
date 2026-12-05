@@ -63,3 +63,16 @@ export function wordFrom(room: Rect, from: number, width: number, align: 'left' 
   const own = lies(room.x, room.width);
   return own >= from ? own : Math.max(from, lies(from, room.x + room.width - from));
 }
+
+/**
+ * Where a line of a seated plate starts across when the plate's lines are moved together: its own place moved by
+ * `lead` (the most any line of the plate is pushed by the rule), so the lines stand over one another as the
+ * layout lays them, and no further than its own room lets it (it ends at its room's end, never outside). Where
+ * it would then still stand nearer than `from` (it is wider than the room after the rule), it is laid as a word
+ * is (`wordFrom`). A `lead` of nothing is a word's own laying.
+ */
+export function lineFrom(room: Rect, from: number, width: number, align: 'left' | 'center' | 'right', lead: number): number {
+  const own = align === 'left' ? room.x : align === 'right' ? room.x + room.width - width : room.x + (room.width - width) / 2;
+  const moved = Math.min(own + lead, room.x + room.width - width);
+  return lead > 0 && moved >= from && moved >= own ? moved : wordFrom(room, from, width, align);
+}
