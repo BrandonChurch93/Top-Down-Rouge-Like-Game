@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 129, IN WORK, NOT A HAND-IN (9:22 AM MT, Dec 5, 2026): three mails more laid; still waiting on T47's landing
+
+- Main at this push: 5c6048991dc6201c6fff1fdd63265e876e0c529c (MEASURED by `git ls-remote origin main`); T47 has not landed. `trial/t47` is dea696f3d56bf051638c0e1415a22a098a4fcaee on the remote (MEASURED by the same call; not fetched).
+- LAID SINCE THE 9:03 AM BLOCK, in the working files:
+  - the second screens' helper's mail of 9:03 AM MT (its own line says 9:10): O1342 CLOSED, a PICK of mine on its owner's word (first half landed with T46, MEASURED by ancestry; second half read as composed, STATED); O1456 moved to another owner (the binding is not handed in and its files are the sheets' painter's after T47 lands, STATED);
+  - the lead's mail of 9:13 AM MT: one new row, O1566, the World Map's pan bar on the sideways phone (no owner named, waits on the lead; nothing of it seen by me). The second thing of that mail (the new card's empty picture well on the reveal of an evolution and of a fusion) is NOT a row until the helper answers, by the mail's own word;
+  - the lead's mail of 9:19 AM MT: O1501, O1502 and O1503 ruled and ordered. PICK of mine, a row holding one owner: O1501 stands under the knight's painter, O1502 under the kit's builder, O1503 under the sheets' builder, each waiting on nothing; the sheets' builder's files and the apps' builder's binding stand in each row's wait. The floors' builder's new painting is not ordered and is no row.
+- Counts of the last green run of the working chain (MEASURED by the script, NOT a pushed rev): 875 open of 1,566 ids; 8 closed, 63 new, 37 moved.
+- NOT DONE: as the 7:48 AM block has it.
+
 ## OWED rev 129, IN WORK, NOT A HAND-IN (9:03 AM MT, Dec 5, 2026): two mails more laid; still waiting on T47's landing
 
 - Main at this push: 5c6048991dc6201c6fff1fdd63265e876e0c529c (MEASURED by `git ls-remote origin main`); T47 has not landed. `trial/t47` is dea696f3d56bf051638c0e1415a22a098a4fcaee on the remote (MEASURED by the same call; not fetched).
