@@ -8,6 +8,36 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 5, 2026, 1:33 PM MT, THE LOOKS OF THE LAST THREE OF LAND 1 (Battlement Gargoyle, Carrion Crow-Swarm, Camp Looter), ONE TAKE EACH, to the lead before any sheet of keys; main c2535c66 merged; the Rookery Gargoyle's whole run restarted on the union.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WHAT STANDS (branch agent/world-bodies-flier, pushed head 48e77182753efe924e48687bce28acd13e4fb169):
+
+- MERGED main c2535c667522c30a533a7c697ab913909764f26d (T48 landed, the lead's mail of 1:19 PM MT) at 1:21 PM MT: the union 5a115d2acbf1e85e9e56e1ada6b125e7a819ccc1 (no conflict). The whole run on the older main was stopped by me and restarted ALONE at 1:23:15 PM MT on 5a115d2a in a thrown-away worktree. MEASURED so far on it: art 0, levels 0, the ledger PASS (311 pictures, peak 288.0 of 300 MB; the iPad's played row 250.1 of 290 MB): 12.0 MB of room with the Rookery Gargoyle's 46 frames in. The test step began 1:26:08 PM MT; its figures come in the hand-in's entry, not here.
+- A FAULT OF THE MACHINE, named to the lead at 1:27 PM MT: the shared disk stood at 0 bytes free at 1:21 PM MT (the worktree's checkout failed on its index's lock). I removed about 1.5 GB of my own stills and scratch (nothing committed, nothing of another builder) and it stood at 1.3 GB free at 1:26 PM MT: under the 3 GB a new clone needs, so none is made.
+- THE COMMITS OVER THE UNION hold look files, their sheets, rows of ASSETS.md and this report only: no line of code the game runs. b2aca815, ef751144, cfc86ff0 (Battlement; under the union), 62b08579, 43da6154 (Crow), 19d29458, 48e77182 (Looter).
+
+THE THREE LOOKS. Each: `cut-approved.py` (the approved figure off its approved sheet by the sheet's alpha), ONE take by `generate_image` with `model: "gpt_image_2_6_flare"` named, the take looked at whole at its full size on white, `look-proof.py` (the figures at the game's size on land 1's painted floor, palest and darkest place, four windows at 100 percent and the wide window at 300), `RECIPE.md`, `original/prompts.json`, a row of ASSETS.md by script. The floor's stills were made when this branch held main 1fe21cdc and not again since (each sheet says so; they are remade when no whole run is on). Sizes MEASURED by the scripts, not by a test.
+
+| Body | Folder | Take | Size row, px in the four windows (wide, iPad, upright, sideways) | What a fresh eye would fault (whole list in the folder's RECIPE.md) | Mailed |
+|---|---|---|---|---|---|
+| Battlement Gargoyle (a BOSS, the Skylord; EN5-1) | `assets-src/body-la1-battlement-gargoyle/` | `original/t1_look.png`, 2019x779 | Boss 1.85 L along the width: 148.0, 182.3, 178.4, 178.4; the approved figure 148, 182, 178, 178 wide and 183, 225, 220, 220 tall with its block | two wing states, not four; the tail gone on the downbeat; the far wing only on the downbeat; figure 1 not a true copy; the rubble differs; near the grass's tone | 1:14 PM MT, two sheets, 5 questions |
+| Carrion Crow-Swarm (EN2-4) | `assets-src/body-la1-carrion-crow-swarm/` | `original/t1_look.png`, 2138x735 | Fodder 0.55 L along the flock's width: 44.0, 54.2, 53.0, 53.0; the flock 44, 54, 53, 53 wide, 29, 35, 35, 35 tall | nine crows in 44 px are a smudge; a sweep of 12 to 20 bodies reads as three dark bars; no wingbeat in the take; four headings and one picture; the feathers differ | 1:27 PM MT, three sheets, 5 questions |
+| Camp Looter (EN2-5) | `assets-src/body-la1-camp-looter/` | `original/t1_move.png`, 2172x724 | Light 0.70 L along his height: 56.0, 69.0, 67.5, 67.5; the approved figure 56, 69, 68, 68; the take's five 56, 55, 58, 56, 55 at wide | the two strides read as one picture at 56 px; the rise stands bolt upright; the hem changes; brown and grey near the dark grass; figure 1 not a true copy; no tail, as approved | 1:30 PM MT, one sheet, 4 questions |
+
+PICKS (each in its folder's RECIPE.md and asked of the lead with the look; I build on them unless he says no, and cut NO KEY of the Battlement before his word on its look, by his mail of 1:19 PM MT):
+
+- BATTLEMENT: 1.85 L along the width; the carried block's proportions kept; whole keys with the block painted in and a set without it; the rubble off the keys. THE PICTURE MEMORY is the open matter: 12.0 MB of room, and my ESTIMATE (not measured) of his whole keys is above it: the figures go to the lead before any cut.
+- CROW: one crow a body (not nine in 44 px), turned by code to its heading (the item's `angle`), mirrored for the left; the height as the Rookery Gargoyle's; keys 5 / 3 / 3 as the card writes. NOTE: the card says "5 / 3 / 3 flock key poses, not a separate cycle per bird" (game-plan/ENEMIES-behaviours.md l.119): one crow a body is a pick AGAINST the letter of that line, asked as such.
+- LOOTER: keys on this look; no coin in the air on a key ("dropping stray coins", rosters l.117, asked of the scene as an effect); the Sprint plays the run's four keys at the Sprint's pose rate; the length along his height.
+
+TAKES after these: Battlement Gargoyle 1, Carrion Crow-Swarm 1, Camp Looter 1 (all looks), Rookery Gargoyle 7 made (3 left of 10). Tripwire nowhere.
+
+NOT RUN on the head 48e77182: tsc, vitest, build, marks (it adds no code; the whole run is on 5a115d2a).
+
+WRITTEN, NOT RUN, NOT COMMITTED (the whole run is alone on the machine): the Looter's burst, red first: `tests/world/bodies/looter.test.ts`; `plan.ts` (`BodyOfPlan.burst` off the roster's note `(Sprint bursts when chased)`, `gaitSpeedL`), `clip.ts` (`BodyClips.burst`: the move's keys at the burst gait's pose rate, shown while the item's speed is over the half-way of the two gaits' speeds). It is measured and committed after the run ends.
+
 ## Dec 5, 2026, 1:05 PM MT, THE ROOKERY GARGOYLE'S FIRST PLAY SHEET, ITS HIT BY THE KNIGHT IN FLIGHT, AND THE ELITE OGRE-KNIGHT'S JOIN TICK BY TICK. Pictures for the lead's rulings; the hand-in's whole run was started at 1:04 PM MT on this code and is NOT in this entry.
 
 Working minutes: 3,079 (start Dec 3, 12:53 AM MT). Branch `agent/world-bodies-flier`, pushed; the code is `92b1798b9e02b2b8f797b6496173bf3b63beded2`, the sheets (all made on that tree, clean) are `df66ba2830fe00e000e197ddd17d7e404e617340`; it holds main `1fe21cdc332245c9fd7e1812825e96689e230025`.
