@@ -1,0 +1,367 @@
+// AN ENEMY'S SHOT IN FLIGHT (the kind `shot`), THE CROSSBOWMAN'S QUARREL AND THE SIGHT GLINT ON HIS W3.
+// The lead's order of Dec 5, 2026, 2:20 AM MT: "the Crossbowmans QUARREL IN FLIGHT and the SIGHT GLINT on his
+// W3, a sheet first from kept pieces and code ... laid from the release point the knights painter writes in
+// L, the quarrel at the bows height over its true ground place with its small shadow; no take without my
+// word". The sheets were made by the dev page (dev/dev.ts, quarrelsHere), which hands this painter the facts
+// the scene's item does not carry today (how far the shot has flown, its way, where the bow's front end lies).
+// IN THE GAME from the lead's ruling of Dec 5, 2026, 6:15 AM MT ("YES, build arrowed ... Built in your own
+// part with what the scene hands a shot today; the three facts of the seam keep their place in the scenes T48
+// and nothing of yours waits on them"): `shotPainter` at the end of this file, named by index.ts for the kind
+// `shot`. This file stood as dev/quarrel.ts until then; dev/quarrel.ts hands its names on.
+//
+// What the plan says of its look:
+//   game-plan/BALANCE-feel.md l.196 to l.207, "The shot in flight" (LR474 (8)): lifted above its ground
+//     shadow by `shot_flight_height_L`; the shadow on the centre of the collision disk, `shot_shadow_w_share`
+//     of it wide and `shot_shadow_h_share` tall, the contact shadow's colour at `shot_shadow_alpha`, soft by
+//     `shot_shadow_feather_L`; two lines by code round the missile, a dark rim `shot_rim_dark_L` in the
+//     palette's rim colour (doubled under `highlight_enemy_attacks`) and inside it a bright line
+//     `shot_rim_bright_L` in the palette's bright colour, both outside the missile's own outline; "The painted
+//     missile itself carries no danger colour"; the tail `shot_tail_len_L` behind it in the palette's core
+//     colour, `shot_tail_alpha` at the missile falling to nothing, as wide as the missile at its start and a
+//     third of that at its end, no rim; "Nothing in the shot pulses or flashes"; a missile at most
+//     `shot_body_max_len_L` long; "the shot appears at the painted muzzle of the S1 key, over the weapon's
+//     ground point, and its height eases to the flight height within its first `shot_settle_L` of travel";
+//     "`vfx_brightness_pct` and `graphics_quality` never dim or thin a shot".
+//   game-plan/ENEMIES-behaviours.md l.246 (Single Bolt, Skirmisher): "W3 holds the straight aiming silhouette,
+//     sight glint at the origin"; l.247: "Shoot at height visually but use a small ground shadow as the centre
+//     of the collision disk"; l.249: "Paint one bolt body and one glint; shadow and flight are moved by the
+//     game" (the body and the glint are laid here BY CODE for the sheet: no take without the lead's word).
+//
+// Every painter is a function of its item, of the facts it is handed and of the sink: no clock of the
+// wall, no random number; the one memory is `shotPainter`'s, of what it drew (said there). No length, speed or time of the game is typed here: every figure below
+// is a share (of the plan's own lengths, read by name) or a colour of the missile's own paint.
+import type { WorldItem, WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/index';
+import { paintNumbers } from '../marks/numbers';
+import { edgeAndShadow } from '../bodies/plan';
+import type { FrameBook } from './steel';
+
+const TURN = Math.PI * 2;
+
+/** What the scene's item of a shot does not say today (src/scenes/level/model.ts, hazard: the head, the place it was, the disk's radius): the page reads them off the state it shows. */
+export interface QuarrelFacts {
+  /** How far the shot's ground point has flown from its release, in L. */
+  travelled: number;
+  /** Its way on the ground, in radians (the item's own two places give none where they meet). */
+  way: number;
+  /**
+   * The release point of the bow, from the shot's ground point at its release: `forward` L before the bowman
+   * and `up` L over the ground (the bodies' painter's key in L). Absent: a shot of no weapon, born at the
+   * flight height. THE LEAD'S RULING B of Dec 5, 2026, 4:27 AM MT: "laid from the release point turned about
+   * the bow's hub by the aim, 0 px of slide": the point is turned with the shot's way about the upright line
+   * over the bowman's ground point, so the quarrel is born `forward` along its OWN way and never beside it.
+   */
+  muzzle?: { forward: number; up: number };
+}
+
+// PICKS Q1 to Q7 of the sheet, each with the plan's line above:
+export const QUARREL = {
+  /** Q1 (BALANCE-feel.md l.203 "a painted missile is at most `shot_body_max_len_L` long"): the quarrel's own length, tip to nock, as a share of that most. */
+  len: 1,
+  /** Q1: its parts as shares of that length (the head, the vanes; the shaft runs the whole of it under both), and their widths as shares of the collision disk's radius (the item's size). */
+  /** The arrow of the approved picture (references/approved, FX6-1_m2: a shaft, a broad head, vanes as broad as the head), with the shaft as thick as the rule of the fit asks: with a shaft of 0.5 the disk's side points stood 4.0 px from the shot's paint where the rule allows 3.2 (BALANCE-feel.md l.203, `shot_fit_tolerance_L`; MEASURED on the wide still of Dec 5 by assets-src/fx-quarrel/sheet_proof.py). */
+  headLen: 0.32,
+  headWide: 1.25,
+  vaneLen: 0.3,
+  vaneWide: 1.15,
+  shaftWide: 0.7,
+  /** Q2 (l.200 "The painted missile itself carries no danger colour"): dark ash for the shaft, dark iron for the head, tanned hide for the vanes: paint of the missile, colours of no palette of danger, and DARK, so that the missile stands as a shape inside the palette's bright line (a pale head is lost in it: seen on the first still of Dec 5). */
+  shaft: 0x3a2c20,
+  head: 0x565c64,
+  vane: 0x7a6748,
+  /** Q3 (l.200 "Both lie outside the missile's own outline"): a line is the missile's own shapes laid once more, pushed out this many times evenly round a turn (a grown shape with round corners, whatever the shape). */
+  rimCopies: 8,
+  /** Q3 for the painted piece: its white outline laid this many times round a turn for a line (a line of 2 to 6 px: sixteen leave no notch at a tip). */
+  maskCopies: 16,
+  /** Q4 (l.201 "as wide as the missile at its start and a third of that at its end ... falling to nothing"): the tail in this many pieces, each narrower and fainter than the one before it. */
+  tailPieces: 9,
+  tailEndWide: 1 / 3,
+  /** Q5 (l.199 "soft edge `shot_shadow_feather_L`"): the shadow as this many discs over each other across the soft edge, whose paint together is `shot_shadow_alpha` in the middle. */
+  shadowDiscs: 3,
+} as const;
+
+// PICKS G1 to G4 of the sight's glint:
+export const GLINT = {
+  /** G1 (ENEMIES-behaviours.md l.246 "W3 holds the straight aiming silhouette, sight glint at the origin"): two thin diamonds across each other and a small heart, each arm this many of the shot's disk radii long and this share of that wide. */
+  arm: 1.5,
+  thin: 0.22,
+  heart: 0.3,
+  /** G2: pale steel, as the quarrel's head; no colour of danger (a regular's wind-up is the warning and he has no mark, l.244). */
+  colour: 0xf2f4f5,
+  /** G3 (kit/FAULTS.md "flicker or pop"; BALANCE-feel.md l.201 "Nothing ... pulses or flashes"): it opens over this share of W3 from nothing to its whole size and then STANDS until the release; it never blinks, turns or breathes. */
+  openOver: 1 / 3,
+  /** G4 (Brandon's pick of Dec 4: the dark outline alone on bodies; BALANCE-feel.md l.214): under it the same shapes in the bodies' dark edge colour, grown by the bodies' whole dark edge, so that it stands on a pale floor. */
+  edgeAlpha: 0.85,
+} as const;
+
+/** The frames of the part `fx-quarrel` (assets-src/fx-quarrel/part.json): the painted quarrel, pointing along +x, and its outline in white. */
+export const PAINTED = 'fx-quarrel/quarrel', MASK = 'fx-quarrel/quarrel-mask';
+const WHITE = 0xffffff;
+/**
+ * How the two lines stand round the painted quarrel, a word of the sheet: `hugged`, round its outline alone (the
+ * plan's plain words); `fitted`, round its outline and as a ring where the shaft is thin, so that the rule of the fit
+ * holds (the lead's ruling A: "the lines carry the fit where the shaft is thin"); `code`, the code's own arrow (the
+ * sheet of 4:24 AM, the stand-in where no piece is cut).
+ */
+export type QuarrelLook = 'hugged' | 'fitted' | 'code' | 'stout' | 'stoutfitted' | 'arrowed' | 'arrowedwide';
+/**
+ * THE STOUT QUARREL (the lead's ruling of Dec 5, 2026, 5:11 AM MT: "ONE MORE ROUND OF TAKES ... a STOUT quarrel, as a
+ * crossbow's bolt is ... So the two lines, which follow the piece's own outline, draw an arrow and not a pill, and the
+ * fit holds with NO ring at mid-shaft: measure it"). Look `stout`: the stout piece, hugged, no ring; `stoutfitted`: the
+ * same with the ring, for the measure's sake. A trial part of the sheets' own pack (`fx-quarrel-stout`), not of the game.
+ * DROPPED by the lead's ruling of Dec 5, 2026, 5:45 AM MT ("the stout one is not plainly better ... nothing of them goes
+ * into a pack"): no pack holds these frames, and the two looks fall back to the code arrow. Kept as the record of the sheet.
+ */
+export const STOUT = 'fx-quarrel-stout/quarrel', STOUT_MASK = 'fx-quarrel-stout/quarrel-mask';
+/**
+ * Look `arrowed`, A SHEET (the lead's ruling of Dec 5, 2026, 5:45 AM MT: "YES, a sheet first ...: the painted quarrel laid
+ * INSIDE the code arrow's own two lines, the grey fill giving way to the paint, the lines keeping the arrow's corners. No
+ * take"; the stout takes are dropped, so the piece is the kept slim one). The two lines stand as the code arrow's own
+ * corners; inside them the arrow's own dark paint, and over it the painted quarrel at its true size, so that no floor
+ * shows between the piece and its lines. `arrowedwide`: the same with the piece laid as broad as the arrow itself (its
+ * breadth alone grown; a stretched picture, shown to be judged). Plan: BALANCE-feel.md l.200 ("Both lie outside the
+ * missile's own outline").
+ */
+const isArrowed = (l: QuarrelLook): boolean => l === 'arrowed' || l === 'arrowedwide';
+const isStout = (l: QuarrelLook): boolean => l === 'stout' || l === 'stoutfitted';
+
+function clamp01(v: number): number { return v < 0 ? 0 : v > 1 ? 1 : v; }
+/** Ease out and in, even at both ends: no jump of the height at the bow and none where the flight settles. */
+function ease(t: number): number { const c = clamp01(t); return c * c * (3 - 2 * c); }
+
+interface Part { shape: WorldShape; at: number; long: number; wide: number; colour: number }
+
+/** One part of the missile on its axis: `at` its middle along the axis from the missile's middle, in L. */
+function lay(sink: WorldSink, p: Part, mx: number, my: number, cos: number, sin: number, rot: number, colour: number, alpha: number, grow: number, copies: number): void {
+  const x = mx + cos * p.at, y = my + sin * p.at;
+  if (!(grow > 0)) { sink.add(p.shape, x, y, p.long, p.wide, rot, colour, alpha); return; }
+  if (p.shape === 'box') { sink.add('box', x, y, p.long + 2 * grow, p.wide + 2 * grow, rot, colour, alpha); return; }
+  for (let i = 0; i < copies; i++) {
+    const a = (i / copies) * TURN;
+    sink.add(p.shape, x + Math.cos(a) * grow, y + Math.sin(a) * grow, p.long, p.wide, rot, colour, alpha);
+  }
+}
+
+/**
+ * Where the missile's middle is drawn for a shot whose ground point is (x, y): over it by the height, and
+ * before it along its own way by what is left of the bow's length, both eased over the first `shot_settle_L`
+ * of the flight.
+ */
+export function drawnAt(x: number, y: number, facts: QuarrelFacts): { x: number; y: number; height: number; lead: number; side: number } {
+  const flight = settingNumber('shot_flight_height_L');
+  const settle = settingNumber('shot_settle_L');
+  const e = settle > 0 ? ease(facts.travelled / settle) : 1;
+  const m = facts.muzzle;
+  const height = m ? m.up + (flight - m.up) * e : flight;
+  // what is left of the bow's own length, along the shot's way: never across it (`side` is 0 and is said, for the sheet's measure)
+  const lead = m ? m.forward * (1 - e) : 0;
+  return { x: x + Math.cos(facts.way) * lead, y: y + Math.sin(facts.way) * lead - height, height, lead, side: 0 };
+}
+
+/** THE SHADOW of a shot, on its ground point: what can hit, side to side (BALANCE-feel.md l.199). */
+function layShadow(item: WorldItem, sink: WorldSink): void {
+  const r = item.size;
+  const es = edgeAndShadow();
+  const sw = r * settingNumber('shot_shadow_w_share'), sh = r * settingNumber('shot_shadow_h_share');
+  const feather = settingNumber('shot_shadow_feather_L');
+  const each = 1 - Math.pow(1 - clamp01(settingNumber('shot_shadow_alpha')), 1 / QUARREL.shadowDiscs);
+  for (let i = 0; i < QUARREL.shadowDiscs; i++) {
+    const g = feather * (0.5 - i / (QUARREL.shadowDiscs - 1));
+    sink.add('disc', item.x, item.y, Math.max(0, sw + g), Math.max(0, sh + g), 0, es.shadowRgb, each);
+  }
+}
+
+/** The two lines' widths in L for this picture: by whole device pixels where the sink says one (the rulings in `quarrelPainter`). */
+function lineWidths(sink: WorldSink, highlight: boolean): { bright: number; dark: number } {
+  const px = sink.pixelL && sink.pixelL > 0 ? sink.pixelL : 0;
+  const whole = (l: number, least: number): number => (px > 0 ? Math.max(least, Math.round(l / px)) * px : l);
+  const plainDark = whole(settingNumber('shot_rim_dark_L'), 2);
+  const bright = px > 0 ? Math.max(whole(settingNumber('shot_rim_bright_L'), 1), plainDark) : settingNumber('shot_rim_bright_L');
+  return { bright, dark: whole(settingNumber('shot_rim_dark_L') * (highlight ? 2 : 1), 2) };
+}
+
+/**
+ * The quarrel in flight over a shot's item (the kind `shot`: x, y the head's ground point, size the disk's
+ * radius). `facts`: what the item does not say; null for an item: nothing is laid for it.
+ */
+export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, book?: FrameBook, look: () => QuarrelLook = () => 'fitted'): WorldPainter {
+  return (item, sink): void => {
+    const f = facts(item);
+    const r = item.size;
+    if (!f || !(r > 0)) return;
+    const n = paintNumbers(sink.highlightAttacks, sink.markPalette);
+    layShadow(item, sink);
+    // THE MISSILE, lifted
+    const at = drawnAt(item.x, item.y, f);
+    const cos = Math.cos(f.way), sin = Math.sin(f.way);
+    const len = settingNumber('shot_body_max_len_L') * QUARREL.len;
+    const headLen = len * QUARREL.headLen, vaneLen = len * QUARREL.vaneLen;
+    // THE PAINTED QUARREL (the lead's ruling A of Dec 5, 2026, 4:27 AM MT: "the missile is PAINTED and the code lays two
+    // lines and a tail round it"): the piece of assets-src/fx-quarrel where the book holds it and its outline; the
+    // code's own arrow below stands in only where it does not.
+    const PIECE = isStout(look()) ? STOUT : PAINTED, PIECE_MASK = isStout(look()) ? STOUT_MASK : MASK;
+    const painted = look() !== 'code' && book ? book(PIECE) : null, mask = painted && book ? book(PIECE_MASK) : null;
+    const arrowed = isArrowed(look()) && !!painted;
+    const wide = painted && mask && !arrowed ? painted.hL : r * Math.max(QUARREL.headWide, QUARREL.vaneWide);
+    const parts: Part[] = [
+      { shape: 'box', at: -headLen / 2, long: len - headLen, wide: r * QUARREL.shaftWide, colour: QUARREL.shaft },
+      { shape: 'tri', at: -len / 2 + vaneLen / 2, long: vaneLen, wide: r * QUARREL.vaneWide, colour: QUARREL.vane },
+      { shape: 'tri', at: len / 2 - headLen / 2, long: headLen, wide: r * QUARREL.headWide, colour: QUARREL.head },
+    ];
+    // the tail first, under the lines: from the nock back, never behind the bow it left
+    const tailLen = Math.min(settingNumber('shot_tail_len_L'), Math.max(0, f.travelled));
+    const tailA = clamp01(settingNumber('shot_tail_alpha'));
+    if (tailLen > 0 && tailA > 0) {
+      const piece = tailLen / QUARREL.tailPieces;
+      for (let i = 0; i < QUARREL.tailPieces; i++) {
+        const mid = (i + 0.5) / QUARREL.tailPieces;
+        const d = len / 2 + piece * (i + 0.5);
+        sink.add('box', at.x - cos * d, at.y - sin * d, piece, wide * (1 - (1 - QUARREL.tailEndWide) * mid), f.way, n.palette.core, tailA * (1 - mid));
+      }
+    }
+    // the two lines, by a whole number of device pixels where the sink says one: the dark never under two
+    // THE LEAD'S RULING C (the same mail): "the bright line one pixel wider on the iPad and the phones; it departs
+    // from shot_rim_bright_L by that pixel in three windows". As a rule with no figure typed: the bright line is never
+    // fewer whole pixels than the PLAIN dark rim (not the doubled one of `highlight_enemy_attacks`). MEASURED on the
+    // sheet of Dec 5: 2 and 2 px in the wide window (unmoved), 3 over 2 in the other three (there the bright becomes 3).
+    const px = sink.pixelL && sink.pixelL > 0 ? sink.pixelL : 0;
+    const { bright, dark } = lineWidths(sink, n.highlight);
+    if (painted && mask && !arrowed) {
+      // the quarrel's own outline, tinted, pushed out evenly round a turn: a line that hugs the painted missile
+      const hug = (colour: number, grow: number): void => {
+        for (let i = 0; i < QUARREL.maskCopies; i++) {
+          const a = (i / QUARREL.maskCopies) * TURN;
+          sink.picture(PIECE_MASK, at.x + Math.cos(a) * grow, at.y + Math.sin(a) * grow, mask.wL, mask.hL, f.way, colour, 1, mask.ax, mask.ay);
+        }
+      };
+      // THE FIT (l.202 "every point of [the disk] lies within `shot_fit_tolerance_L` of a drawn pixel of the shot
+      // (missile or lines)"): the painted quarrel is slim, so its hugging lines leave the disk's sides bare. Under the
+      // look `fitted` the same two lines also stand as a ring about the missile's middle, the least ring that carries
+      // the fit: its outer edge `shot_fit_tolerance_L` inside the disk's.
+      // MEASURED on the stills of Dec 5, 4:48 AM MT with the edge at exactly that place: the disk's farthest pixel read 3.0
+      // to 4.0 px from paint in the wide window where 3.2 are allowed (a still is read by its pixels' middles: half a
+      // pixel is lost at each end). So the ring's outer edge stands one whole device pixel farther out than the rule's
+      // least: the fit then holds on the drawn picture and not only in the sums.
+      const ringOut = r - settingNumber('shot_fit_tolerance_L') + (px > 0 ? px : 0);
+      const ring = (look() === 'fitted' || look() === 'stoutfitted') && ringOut > bright + dark;
+      if (ring) sink.add('annulus', at.x, at.y, ringOut, ringOut, 0, n.palette.rim, 1, (ringOut - dark) / ringOut);
+      hug(n.palette.rim, bright + dark);
+      if (ring) sink.add('annulus', at.x, at.y, ringOut - dark, ringOut - dark, 0, n.palette.bright, 1, (ringOut - dark - bright) / (ringOut - dark));
+      hug(n.palette.bright, bright);
+      sink.picture(PIECE, at.x, at.y, painted.wL, painted.hL, f.way, WHITE, 1, painted.ax, painted.ay);
+      return;
+    }
+    for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.rim, 1, bright + dark, QUARREL.rimCopies);
+    for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.bright, 1, bright, QUARREL.rimCopies);
+    for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, p.colour, 1, 0, 0);
+    if (arrowed && painted) sink.picture(PIECE, at.x, at.y, painted.wL, look() === 'arrowedwide' ? wide : painted.hL, f.way, WHITE, 1, painted.ax, painted.ay);
+  };
+}
+
+/**
+ * The sight's glint: laid at (x, y) of the picture (the page hands the sight's own place over the bowman's
+ * ground point), `share` of W3 gone (under 0 or over 1: nothing), `r` the radius of the disk of his shot.
+ */
+export function sightGlint(sink: WorldSink, x: number, y: number, share: number, r: number): void {
+  if (!(share >= 0) || share > 1 || !(r > 0)) return;
+  const open = GLINT.openOver > 0 ? ease(share / GLINT.openOver) : 1;
+  if (!(open > 0)) return;
+  const es = edgeAndShadow();
+  const arm = r * GLINT.arm * open, thin = arm * GLINT.thin, heart = r * GLINT.heart * open;
+  const g = es.darkInsideL + es.darkOutsideL;
+  // 'diamond' is 0.72 of its scale wide and 1 tall (src/scenes/level/shapes.ts): its long way is its y
+  sink.add('diamond', x, y, thin + 2 * g, 2 * arm + 2 * g, 0, es.darkRgb, GLINT.edgeAlpha);
+  sink.add('diamond', x, y, thin + 2 * g, 2 * arm + 2 * g, TURN / 4, es.darkRgb, GLINT.edgeAlpha);
+  sink.add('disc', x, y, heart + g, heart + g, 0, es.darkRgb, GLINT.edgeAlpha);
+  sink.add('diamond', x, y, thin, 2 * arm, 0, GLINT.colour, 1);
+  sink.add('diamond', x, y, thin, 2 * arm, TURN / 4, GLINT.colour, 1);
+  sink.add('disc', x, y, heart, heart, 0, GLINT.colour, 1);
+}
+
+// ---------------------------------------------------------------------------------------------------
+// IN THE GAME: the painter of the kind `shot` (index.ts).
+
+/** What `shotPainter` keeps of a shot it drew: the way it flew when last it could be read, and where it was first seen. */
+interface SeenShot { liveAt: number; way: number; fromX: number | null; fromY: number | null }
+
+/**
+ * How many shots `shotPainter` remembers, the oldest dropped first: a size of the painter's own memory and no
+ * number of the game (a field of the plan holds far fewer missiles at once; a dropped one is read anew).
+ */
+export const SHOTS_KEPT = 256;
+
+/**
+ * The facts of a shot read from the scene's item of TODAY alone (src/scenes/level/model.ts, hazard: `x`, `y`
+ * the head between the place it was and the place it is, `x2`, `y2` the place it was, `liveAt` its release),
+ * with `seen`, the painter's memory of what it drew. Null: a shot whose way cannot be told yet.
+ *
+ * PICK S1 (BALANCE-feel.md l.201 "the tail ... behind it"; the item says no way): the way is the line from the
+ * place it was to its head. The two meet in a picture drawn at the very start of a tick (the loop's share 0;
+ * a still by `draw()` alone): the way is then the one this painter read for the same shot (same id, same
+ * release) in a picture before, so a flight does not pop to a round and back (kit/FAULTS.md "flicker or pop").
+ * A shot never seen with a way is drawn round (`roundShot`). To undo: with the way on the item (the seam of
+ * the scene's T48) this memory goes.
+ * PICK S2 (l.201 the tail; the dev sheet's "never behind the bow it left"): how far it has flown is counted
+ * from the place it was when first seen, if that was within its first two ticks (then that place is the
+ * bowman's, or one step short of it: the tail is never longer than the flight); a shot first seen later is
+ * given its whole tail. To undo: with the release place on the item this goes too.
+ * NOT TOLD by today's item, so not drawn: the ease from the bow's mouth (no maker on a shot's item: it is
+ * born at the flight height over its ground point), and WHICH missile it is: every enemy's shot is laid as the
+ * arrow (the Toad's Acid Glob too: kit/FAULTS.md "one thing reads as another", said in the hand-in).
+ */
+export function shotFactsOf(item: WorldItem, now: number, seen: Map<number, SeenShot>): QuarrelFacts | null {
+  const liveAt = item.liveAt ?? Number.NEGATIVE_INFINITY;
+  const dx = item.x - item.x2, dy = item.y - item.y2;
+  let kept = seen.get(item.id);
+  if (kept && kept.liveAt !== liveAt) kept = undefined;
+  const told = dx !== 0 || dy !== 0;
+  if (!kept) {
+    if (!told) return null;
+    const early = now - liveAt < FIRST_TICKS;
+    kept = { liveAt, way: Math.atan2(dy, dx), fromX: early ? item.x2 : null, fromY: early ? item.y2 : null };
+    seen.delete(item.id);
+    seen.set(item.id, kept);
+    if (seen.size > SHOTS_KEPT) for (const first of seen.keys()) { seen.delete(first); break; }
+  } else if (told) {
+    kept.way = Math.atan2(dy, dx);
+  }
+  const travelled = kept.fromX !== null && kept.fromY !== null ? Math.hypot(item.x - kept.fromX, item.y - kept.fromY) : Number.POSITIVE_INFINITY;
+  return { travelled, way: kept.way };
+}
+/** S2: a shot first seen within this many ticks of its release is counted from the place it then was. */
+const FIRST_TICKS = 2;
+
+/**
+ * A shot whose way is not told yet (PICK S1): its shadow, and at the flight height the collision disk itself as
+ * the missile's dark iron with the two lines as its edge, so the rule of the fit holds by itself (l.202).
+ */
+export function roundShot(item: WorldItem, sink: WorldSink): void {
+  const r = item.size;
+  if (!(r > 0)) return;
+  const n = paintNumbers(sink.highlightAttacks, sink.markPalette);
+  layShadow(item, sink);
+  const y = item.y - settingNumber('shot_flight_height_L');
+  const { bright, dark } = lineWidths(sink, n.highlight);
+  sink.add('disc', item.x, y, r, r, 0, n.palette.rim, 1);
+  sink.add('disc', item.x, y, Math.max(0, r - dark), Math.max(0, r - dark), 0, n.palette.bright, 1);
+  sink.add('disc', item.x, y, Math.max(0, r - dark - bright), Math.max(0, r - dark - bright), 0, QUARREL.head, 1);
+}
+
+/**
+ * THE GAME'S PAINTER OF AN ENEMY'S SHOT (the lead's ruling of Dec 5, 2026, 6:15 AM MT: "YES, build arrowed.
+ * Why: it reads as an arrow where fitted reads as a pill; it keeps the paint inside the two lines and free of
+ * danger colour; the fit and the gauge pass in the four windows"): the look `arrowed` of `quarrelPainter`,
+ * the code arrow's own two lines and tail with the painted quarrel inside them where the pack holds the piece
+ * (`fx-quarrel/quarrel`), the arrow's own dark paint alone where it does not. It reads the item and the
+ * sink; what it keeps between two pictures is its own (S1, S2) and nothing of the state.
+ */
+export function shotPainter(book?: FrameBook): WorldPainter {
+  const seen = new Map<number, SeenShot>();
+  let facts: QuarrelFacts | null = null;
+  const arrow = quarrelPainter(() => facts, book, () => 'arrowed');
+  return (item, sink): void => {
+    facts = shotFactsOf(item, sink.now ?? 0, seen);
+    if (facts) arrow(item, sink);
+    else roundShot(item, sink);
+  };
+}

@@ -1,0 +1,39 @@
+{
+ "note": "The sheets of the tool painted for this elite alone (original/, bytes untouched), and which key stands where on each, left to right, as in the regular's keys.json. make.py leaves out the regular's keys of a clip named here. The plan: game-plan/ENEMIES-behaviours.md l.622 to l.629, the column Elite (Move 6 keys, Idle 3, Arrival 4, Wind-up 4, Strike 4, Recovery 3, Hit 3, Death 4) and l.620 (a heavy elite uses the elite counts and heavy poses). The regular's own walk (6), hit (3), death (4) and recovery (3) already stand at the Elite's counts and stay his (the lead's word of Dec 5, 2026, 4:45 AM MT); the idle, the arrival, the wind-up and the strike are this elite's own. rearHeel names the own sheets whose keys are set by the rear boot's heel, as the regular's wind-up and strike are (assets-src/body-la1-ogre-knight/keys.json). original/not-kept/ holds the takes no key is cut from, bytes untouched (why: RECIPE.md).",
+ "sheets": {
+  "e1_idle.png": [
+   "cal",
+   "idle-1",
+   "idle-2",
+   "idle-3"
+  ],
+  "e2_arrival.png": [
+   "cal",
+   "arrival-1",
+   "arrival-2",
+   "arrival-3",
+   "arrival-4"
+  ],
+  "e2_windup.png": [
+   "cal",
+   "windup-1",
+   "windup-2",
+   "windup-3",
+   "windup-4"
+  ],
+  "e3_strike.png": [
+   "cal",
+   "strike-1",
+   "strike-2",
+   "strike-3",
+   "strike-4"
+  ]
+ },
+ "rearHeel": [
+  "e2_windup.png",
+  "e3_strike.png"
+ ],
+ "keep": [
+  "original/prompts.json"
+ ]
+}

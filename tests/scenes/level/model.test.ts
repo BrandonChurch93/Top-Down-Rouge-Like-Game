@@ -14,7 +14,7 @@ const ALPHAS = [0, 0.25, 0.5, 1];
 
 /** The order of the kinds in a picture: a body's status marks lie right after it, among the bodies (R62), and a solid that stands lies among them by its anchor (R93; solid-anchor.test.ts); the scene's own marks may lie among each other, the numbers are last. */
 const LAYER: Record<ItemKind, number> = {
-  ground: 0, solid: 8, prop: 1, arena: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, status: 8, swing: 8, health: 9, rider: 10, shot: 11, shape: 12,
+  ground: 0, solid: 8, prop: 1, arena: 2, arenaWall: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, status: 8, swing: 8, health: 9, rider: 10, shot: 11, shape: 12,
   trace: 13, spark: 13, burst: 13, ring: 13, number: 14,
 };
 
@@ -417,8 +417,15 @@ describe('the model of a level\'s scene', () => {
     model.tick(dev.state, []);
     const wall = (): DrawItem[] => copy(model.list(dev.state, 0)).filter((it) => it.kind === 'warning' && it.look === ENTRY_MARK_LOOK && it.size === riderRadius());
     const seen = wall();
+    // Each lies at the rules' point on the wall and names the ring, its middle and its wall, and stands
+    // unturned: the marks' painter draws it inward and turns a gap to the wall (the lead's ruling of Dec 5,
+    // 2026, 8:19 AM MT: "the scene hands the rules point, the ring and the turning; the painter shifts and
+    // turns; never both").
     expect(seen.map((it) => [it.x, it.y])).toEqual(marks.map((m) => [m.x, m.y]));
-    for (const it of seen) expect(Math.hypot(it.x - ring.x, it.y - ring.y)).toBeCloseTo(ring.r);
+    for (const it of seen) {
+      expect(Math.hypot(it.x - ring.x, it.y - ring.y)).toBeCloseTo(ring.r);
+      expect([it.x2, it.y2, it.size2, it.angle]).toEqual([ring.x, ring.y, ring.r, 0]);
+    }
     // The entry mark has a word of its own (R27): no event's mark wears it, and every entry mark does. Each
     // carries the call's two ticks (R29).
     expect(seen.length).toBe(n);
