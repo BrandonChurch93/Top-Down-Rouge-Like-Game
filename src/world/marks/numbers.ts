@@ -4,7 +4,7 @@
 // (kit/REQUESTS.md R31). What stands only in research/round6/tools/mark_paint.py (the shockwave's law, the
 // band's material, the cue's arcs, the ring's ticks) and what is measured off an approved picture stays
 // below once each, as a PICK with its file and line.
-import { planTable, proseNumber, settingFlag, settingNumber, settingWord, views } from '../../data/index';
+import { kitCardNumber, kitNumber, planTable, proseNumber, settingFlag, settingNumber, settingWord, views } from '../../data/index';
 
 /** The four colours of a danger palette (GAME-PLAN-settings.md l.195 on, the table `danger_mark_palette`). */
 export interface DangerPalette {
@@ -368,6 +368,61 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 // apart" of radius 0.7 L), wear stripes that meet and no stripe is laid beside another's in the overlap. To
 // undo: the lattice about each patch's own middle, in `paintPatch` (paint.ts).
 export const PATCH = { word: 'patch', runX: 0.78, runY: -1.22, stepL: 0.18, lineOfDark: 5 / 6, arcInsetL: 0.16 } as const;
+
+// THE FUSE MARKS of the Great Barrel (card Bo4, game-plan/ENEMIES-bosses.md l.409: "one Landing ring of
+// radius 3.5 L around the spot where the barrel is set; three fuse marks on its rim burn down one after
+// another, 0.8 s each, so the rider can count"; l.1206 "Great Barrel: the three fuse marks on the ring's
+// rim"; game-plan/boss-cards/LA1-borderland-keep.md l.90 "One large Landing ring with three fuse marks burning
+// in turn"). How many they are and how long each burns are the card's, read by name (`fuseCard`, below).
+// PICK 39 (no fixture of mark_paint.py and no approved picture draws a fuse mark; the plan's nearest words
+// are the Lit Fuse's ring, ENEMIES-behaviours.md l.281: "outer outline stays fixed while an inner line grows
+// and a bright bead runs along the rim", and the lingering patch's arc, l.55, mark_paint.py l.329: time left
+// is a pale arc inside the rim that stands from 12 o'clock clockwise and drains from its far end back):
+// the marks are that one arc parted into as many equal pieces as the card counts, so each is a pale line in
+// its dark surround along the rim, and they burn as that arc drains: the last clockwise first, each from its
+// far end back to its near end, a bead at the burning end. The whole footprint, its wash, its filling front
+// and its two edges stay the Landing ring's own (way B), so the fuses add a count and take nothing away.
+//   `word`: the item's `mark` that says a round mark's tell wears them. MINE UNTIL RULED, as PATCH.word is:
+//     no builder writes it yet, so nothing of the game wears a fuse mark.
+//   `card`: the kit card whose Tell names their count and the time of each.
+//   `insetL`: the middle of their line lies so far inside the painted outline: where the Landing ring's own
+//     fixture keeps its rim notch (mark_paint.py l.290 to l.292, fixture FX6-6: "s.disk(1.35)" and
+//     "s.arc(1.11, 259, 281, p, s.td)", an arc 0.24 inside its card's edge; GAME-PLAN-settings.md l.136:
+//     "What the fixture keeps at a set distance from the shape's edge keeps that distance, in L, from the
+//     painted outline"). Farther in than the patch's arc (PATCH.arcInsetL): on the first stills a burnt
+//     mark's dark line at that place ran into the rim's dark edge as one thick rim (Dec 5, 2026).
+//   `gapDeg`: the bare rim between two marks, in degrees (mark_paint.py l.294, fixture FX6-6, the Landing
+//     ring's three ticks stand 17 degrees apart: "for da in (-17, 0, 17)"); the first gap lies about 12
+//     o'clock. An angle, as the fixtures' are: three long lines, never the short segments of a neutral cue.
+//   `beadOfDark`: the bead's radius as a share of the dark edge's plain width, so that it holds the same
+//     floor in points of the screen: twice the pale line's width across where that line is half the dark edge.
+// PICK 40 (the card says "burn down" and no line says what a burnt mark leaves): the dark surround of a
+// burnt mark stays as its ash, so that the rider counts three at any moment of the tell: the pale ones are
+// the time left, the dark ones the time gone. To undo: lay the surround only as far as the pale line, in
+// `fuseMarks` (paint.ts), and the one test of tests/world/marks/fuse.test.ts that names it.
+// PICK 41 (the role's own, src/sim/boss/bombardier.ts of the trial t46, `jarsOfTell`: "each mark's tick is
+// the one it begins to burn on, counted back from the burst ... in a longer tell the first begins that much
+// later"): the marks' time is counted back from the tick the mark goes live on (WorldItem.liveAt less the
+// sink's `now`), so a first loop's longer tell wears them whole until their time begins. Where the item or
+// the sink says no clock, the tell's own share (`t`) is parted evenly among them.
+export const FUSE = { word: 'fuse', card: 'Bo4', insetL: 0.24, gapDeg: 17, beadOfDark: 1 } as const;
+
+let fuseRead: { count: number; ticks: number } | null | undefined;
+/**
+ * The card's fuse marks: how many, and the ticks each burns (the role's own rounding of the card's seconds,
+ * ctx.ticks). Null where the data names none: the mark is then painted with no fuse, and nothing is thrown.
+ */
+export function fuseCard(): { count: number; ticks: number } | null {
+  if (fuseRead !== undefined) return fuseRead;
+  try {
+    const count = kitNumber(FUSE.card, 'Tell', 'count');
+    const ticks = Math.round(kitCardNumber(FUSE.card, 'Tell', 'time_s') * settingNumber('sim_step_hz'));
+    fuseRead = Number.isInteger(count) && count > 0 && ticks > 0 ? { count, ticks } : null;
+  } catch {
+    fuseRead = null;
+  }
+  return fuseRead;
+}
 
 // PICK (mark_paint.py, fixture FX9-4, "for a in (8, 128, 248): s.arc(.35, a, a + 70, 18)"): a neutral
 // circle is three arcs of 70 degrees, a third of a turn apart, 18 px wide at the plate's scale, which is

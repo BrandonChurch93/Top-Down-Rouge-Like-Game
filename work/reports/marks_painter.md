@@ -3,6 +3,134 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## LAND 1, B: the Great Barrel's three fuse marks, red first, on a dev lay; a sheet to the lead first (Dec 5, 2026, 4:46 to 5:10 AM MT)
+
+For the lead's order of 3:56 AM MT, point 3, and its word of 4:49 AM MT ("NEXT: YES, the Great Barrel's
+three fuse marks and states, red first, a sheet to me"). NOTHING IS WIRED INTO THE GAME: the word `fuse`
+reaches a painter from no builder; the dev lay writes it by hand. On the working tree over d3ad259c (rev
+A2; main 739c642a merged). The Great Barrel is the STRONGER Bombardier's card (Bo4): no fight of this
+main lays it (the role stands on the trial t46 alone, read there and not built on).
+
+**Since A2, from the others.**
+- `/root/boss_roles_builder`, 4:47 AM MT: both facts of A2 YES (one `liveAt` and `endAt` for every patch
+  of a Fall Back; `lingering` writes one `group` and one `again.every` on all: one Graze a clock for the
+  whole cast). NOT held by it: that two casts never stand at once with overlapping discs. Two casts are two
+  groups and two clocks; a rider where they overlap can take a Graze from EACH (STATED by it, not
+  measured). So a wash laid twice where two casts overlap says what is true there: nothing to mend.
+  UNKNOWN to it: the breaker's crack, the lords' ground, enemies' pools and clouds.
+- The lead, 4:49 AM MT: Q1 THE FIXTURE'S STRIPES STAND (GAME-PLAN-settings.md l.136: a glyph's own size
+  and every line weight are not scaled); the offer stays a dev offer; G6 and G3 are look findings of Phase
+  3. Q2 the hand: yes. Q3: no fade, four rings in the tell. G1 (the seam) is cured in T48 with the one wash.
+- THE LINE I MEANT where my A2 mail wrote "LR379" for the hatch: line 379 of `game-plan/LEAD-RULINGS.md`,
+  which is ruling LR292 ("Two marks that an entry mounts in one shared stripe are one mark at two sizes
+  ... the two patches are one hazard"), beside l.377, LR290 (1) (the stripe is danger's alone). I wrote a
+  file's line as a ruling's number: my fault. (The mail's own text is not before me at the writing: this
+  is read back from the file.)
+
+**Red first, MEASURED.** `tests/world/marks/fuse.test.ts`, 12 tests (limit `READ_LIMIT_MS`); the word is
+laid on the item by hand. Before a line of the painter: the file failed whole (`FUSE` is not defined).
+After the painter's first lay: 5 failed, 7 passed; then the mends below; then 12 passed. (The clock was not
+read at each run: all between 4:46 and 4:55 AM MT.)
+Edits of the test AFTER its red, each said: (i) the place of the marks' line: first asked at the patch's
+arc's inset; there the bead did not lie inside the pale edge, and on the first stills a burnt mark's dark
+line ran into the rim's dark edge as one thick rim; the painter's number moved to 0.24 L (FX6-6's rim
+notch) and the test asks `painted - max(FUSE.insetL, dark + pale + surround + bead)`; (ii) "nothing beyond
+a wall": the farthest place of a box was reckoned wrongly by me (now by the box's true corners); (iii) a
+file's name in a comment (`game-plan/boss-cards/LA1-borderland-keep.md`).
+What the 12 hold: the card names count and time (3 asked of it); whole marks with bare rim between; a
+longer tell (first loop, ENEMIES-bosses.md l.146) wears them whole till their time; they burn one after
+another, the last clockwise first, from the far end back; a burnt mark keeps its dark line and the gaps
+stay bare; one bead, broader than the line, at the burning end and nowhere else; marks and bead inside the
+two edges, the edges at every moment; nothing beyond a wall that cuts the mark; the strike is the mark's
+own part for part; ring, lane and wedge with the word are painted as with none; the line above the bodies
+(R123) is the pale edge alone; no clock: the tell's share parted evenly, nothing thrown.
+
+**What it holds.**
+- `src/world/marks/numbers.ts`: `FUSE` (l.408) and `fuseCard()` (count by `kitNumber('Bo4','Tell','count')`,
+  the ticks of each by `kitCardNumber('Bo4','Tell','time_s')` and `sim_step_hz`; null and no throw where
+  the data names none).
+- `src/world/marks/paint.ts`: `Fuses`, `fusesOf` (word `fuse`, in its tell, a whole round card), `fuseMarks`
+  (after the front, before the two edges; darks, then pales, then the bead), `paintDanger(..., fuses)`.
+  An item without the word is painted part for part as on d3ad259c (the quick list's other 1,144 stand).
+- `src/world/marks/dev/`: `barrel-lay.ts` (the card by the data's names; the word by hand into
+  Hazard.mark.kind), `pack-state.ts` (lay `barrel`, `left`, `first`), `barrel-still.mjs`, `fuse-sheet.py`,
+  `fuse-faults.txt`.
+
+**PICKS (3 of the look, 1 of the dev lay).**
+- PICK 39 (numbers.ts l.377; no fixture of mark_paint.py and no approved picture draws a fuse mark on the
+  ground; nearest words ENEMIES-behaviours.md l.281 "a bright bead runs along the rim", l.55 with
+  mark_paint.py l.329, the patch's arc): the marks are ONE arc inside the rim parted in as many as the card
+  counts: a pale line in its dark surround; inset 0.24 L (mark_paint.py l.290 to l.292, FX6-6's rim
+  notch); 17 degrees of bare rim between (l.294, FX6-6's ticks); the first gap at 12 o'clock; the last
+  clockwise burns first, from its far end back; a bead at the burning end. Wash, fill (way B), edges stay.
+- PICK 40 (l.399; the card says "burn down", no line says what is left): a burnt mark keeps its dark
+  surround as ash, so three are counted at any moment. To undo: one line of `fuseMarks`, one test.
+- PICK 41 (l.403; trial t46's bombardier.ts, `jarsOfTell`): the time is counted back from `liveAt` less
+  the sink's `now`; a first loop's 0.2 s more wears them whole; with no clock the tell's share, evenly.
+- PICK (dev only, pack-state.ts `BARREL`): the ring's middle up and right of the rider so that he stands in
+  it and the whole rim is in both windows; four bodies on the rim.
+
+**The sheets (assets-src/marks/proof/), by `dev/fuse-sheet.py` off 18 stills of `dev/barrel-still.mjs`**
+(taken ALONE, written 4:53 to 4:55 AM MT; Chromium 159.0.8154.6 headless, drawn in software; by
+`packDev.png()`, the page's own true draw, not window.game.draw()):
+- `Dusk Knight - Marks Great Barrel three fuse marks Bo4 land 1 floor wide at 100 and 300 percent dev lay
+  on main 739c642a - 3300x1573.png` (2,851,173 B): at 100% the first loop's first frame and 2.5, 1.5, 0.5
+  marks' time left; eight places at 300%.
+- `... upright phone ... - 3026x1638.png` (2,952,649 B): at 100% the first frame, 1.5 and 0.5 left (a
+  fourth would pass 3,000,000 B: 2.5 left is there at 300%); the same eight places.
+- Beside them: the order, the card's words, the family's, the picks, the approved EN9-3 (a part of
+  `references/approved/Dusk Knight - Approved - EN9 - Stronger forms of bosses A - 1672x941.png`, made
+  smaller: the barrel with three lit fuses on its lid), the read, my faults. `fuse-sheet-read.txt`: the read.
+- MEASURED by the tool before each sheet was written (differ.py, `refuse_equal`): all 9 stills of a
+  window differ, each from each, in the cut shown: 36 pairs a window, the least 7,194 px (wide, 1.5 left
+  with and without bodies) and 10,275 px (phone, the same pair).
+- READ off the stills (a tool's figures, STATED, held by no test; the tests hold the rule): the painted
+  radius 3.97 L (wide) and 3.96 L (phone); the marks' line 0.235 and 0.222 L inside it (asked 0.24);
+  3 bare places of 16 degrees, 1.03 to 1.04 L, about 120, 240, 360 degrees; the pale line 2.3 px (wide)
+  and 3.2 px (phone) broad, 6.3 and 7.6 px at the bead; the pale line left as a share of the first
+  frame's: 0.83 / 0.47 / 0.19 / 0.04 (wide) and 0.82 / 0.47 / 0.18 / 0.04 (phone) with 2.5 / 1.5 / 0.5 /
+  0.1 marks' time left (thirds would be 0.83 / 0.50 / 0.17 / 0.03); it ends 300, 180, 60, 19 degrees
+  clockwise from 12 o'clock; the bodies about 44, 118, 180, 290 degrees (a standing mark, a gap, the
+  burning end, a burnt mark).
+- LOOKED AT by me: the wide sheet whole at full size in five pieces; the phone sheet whole at half size and
+  its panel of words at full size.
+
+**What a fresh eye would fault (kinds of kit/FAULTS.md; no number), `dev/fuse-faults.txt`, on the sheets.**
+B1 a standing mark is the rim's own line a quarter of an L inside it: two outlines, no part looks like
+a fuse, and three separated arcs are the plan's form of a harmless ring (LR162 with LR328); B2 the ash is the boldest line on the ring: the eye counts what is gone; B3 two clocks in one ring
+(the fill and the fuses); B4 in the last frames the fill's head comes up under the marks' line: five lines
+within a third of an L; B5 the bead is small and runs anticlockwise; B6 a body on the burning end hides the
+bead (the marks are on the ground; the line above bodies is the pale edge alone); B7 the count needs the
+whole rim on the screen; B8 a mark's ends are cut square. NOT SHOWN: the barrel (a picture, not made), the
+Bombardier, the hisses, motion, the strike, a ring a wall cuts, other lands.
+
+**MEASURED on this tree (5:03 to 5:05 AM MT).** `npx tsc --noEmit`, niced, alone: exit 0. The quick list
+`npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`,
+niced, alone: 35 files, 1,157 tests passed, 0 failed, 0 skipped (1,144 on d3ad259c, these 12, and one of
+limits.test.ts, which holds a test a test file).
+NOT RUN: the whole `npm test`, `npm run build`, the rides (no file of the game reads the word; the hand-in
+for a train rides T48 with A2). Takes: 0 made, 0 kept.
+
+**QUESTIONS, each with my pick (nothing is wired before the lead's look).**
+- Q1 the form: three long arcs inside the rim with a bead and ash, as built; or three short fuse glyphs at
+  one place of the rim (nearer the approved barrel's three cords). PICK: the arcs (a count that is read
+  from any side of the ring), with the ash laid thinner than a standing mark if B2 is called (one line of
+  `fuseMarks`). Against my own pick, said in B1: three separated arcs of a ring are also how the plan draws
+  a HARMLESS ring (LEAD-RULINGS.md l.219, LR162 read with LR328); these wear danger's colours inside
+  danger's closed loop.
+- Q2 the fill from the middle stays beside the fuses (the family's way B, ENEMIES-behaviours.md l.51).
+  PICK: yes; the card names "one Landing ring" and adds the fuses to it (B3 and B4 stand as faults).
+- Q3 the burn runs anticlockwise from 12 o'clock, as the patch's arc drains (FX8-4). PICK: keep: one law
+  for every line on a rim that tells time left.
+- Q4 the barrel itself "with its three fuse states" (ENEMIES-bosses.md l.413; LA1 card l.233, "To be
+  drawn") is a picture: NOT MINE. PICK: the effects' painter, with the kegs.
+- Q5 FOR kit/REQUESTS.md, when the look is yes: the scene hands the item's `mark` = `fuse` for the hazard
+  the Great Barrel lays (as `patch`); count and time I read from card Bo4 by name; `liveAt` is on the item.
+
+**NOT DONE.** Nothing wired. The Fox's dust trail is next, then the falling block's shadow, the entry marks
+of Call to Arms and Rookery Call, the Roar's gust. Owed in T48: the patch's wash laid whole (G1), A2's
+hand-in with one whole run; the dev ride's mend (messages of 2:50 AM MT) when T46 has landed.
+
 ## LAND 1, A2: the caltrop patches of one cast as ONE field, red first, on a dev lay; the second sheet to the lead first (Dec 5, 2026, 4:22 to 4:45 AM MT)
 
 For the lead's ruling of 4:22 AM MT on sheet 1 (Q1 yes: "ONE outline about the union of the cast's discs,

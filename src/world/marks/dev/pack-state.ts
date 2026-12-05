@@ -10,6 +10,7 @@ import { PACK, barPlaces, denseCone, densePlaces, holedPlaces, holedStrip, packL
 import type { CapName } from './pack-places';
 import { slabBoard, slabCard } from './slabs';
 import { layPatches, patchCard, patchRow } from './patch-lay';
+import { barrelCard, layBarrel } from './barrel-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -42,6 +43,13 @@ export function placeBoar(state: State, x: number, y: number): Enemy {
   });
 }
 
+/**
+ * The lay `barrel`, the page's own and no number of the game: how far the ring's middle lies right of the
+ * rider and above him, in its radius; the bearings of the bodies on its rim, in turns from 3 o'clock
+ * clockwise on the screen; and how far from its middle their feet stand, in its radius (on its painted rim).
+ */
+const BARREL = { right: 0.4, up: 0.55, bodies: [-1 / 8, 1 / 12, 1 / 4, 11 / 20], out: 1.12 } as const;
+
 export interface Asked {
   /** The land whose floor is shown, by its code. */
   land: string;
@@ -64,7 +72,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -84,6 +92,16 @@ export interface Asked {
   place?: { x: number; y: number };
   cast?: boolean;
   offer?: boolean;
+  /**
+   * Of the lay `barrel` alone (dev/barrel-lay.ts: the Great Barrel's ring about `place`, left out: a place
+   * of the lay's own that keeps the whole ring in a wide and in an upright window with the rider inside it):
+   * the time left to the burst at the still, in fuse marks (left out: all the card counts; more: a first
+   * loop's longer tell). `first`: the first frame of a first loop's tell instead (game-plan/ENEMIES-bosses.md
+   * l.146: "The first loop of a boss's first fight in a run plays every tell 0.2 s longer"), by the data's
+   * names. `word` as above. Bodies asked: four of the pack's stand on the fuse marks' line.
+   */
+  left?: number;
+  first?: boolean;
 }
 
 /** What `packState` builds: the state, the tick of the still, and the middle of each pack on the ground. */
@@ -192,6 +210,19 @@ export function packState(asked: Asked, aspect: number): PackState {
       hold(placeHound(state, row[0]!.x, row[0]!.y - card.radiusL));
     }
     return { state, tick, at: row };
+  } else if (asked.lay === 'barrel') {
+    const card = barrelCard();
+    // The ring's middle: up and to the right of the rider by shares of its radius, so that the rider stands
+    // inside it (card Bo4, "What the rider does: leave the ring") and its whole rim is in both windows.
+    const spot = asked.place ?? { x: card.radiusL * BARREL.right, y: -card.radiusL * BARREL.up };
+    const left = asked.first ? (card.tellS + settingNumber('boss_first_loop_extra_tell_s')) / card.markS : asked.left ?? card.marks;
+    if (asked.marks !== 'none') layBarrel(state, card, spot, tick, asked.marks === 'live', left, asked.word !== false);
+    if (asked.pack !== 'none') {
+      // A body on the rim at each of four bearings: with the time of one mark and a half left, on the mark
+      // that stands, in a gap, on the burning end and on a burnt mark.
+      for (const turn of BARREL.bodies) hold(placeHound(state, spot.x + Math.cos(turn * Math.PI * 2) * card.radiusL * BARREL.out, spot.y + Math.sin(turn * Math.PI * 2) * card.radiusL * BARREL.out));
+    }
+    return { state, tick, at: [spot] };
   } else if (asked.lay === 'holed') {
     const c = at[0]!;
     const strip = holedStrip(c.x, c.y);

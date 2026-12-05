@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, PATCH, SOLID, SPARK, SPOT, STRIP, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, FUSE, GLOW_STEPS, GOING, NEUTRAL, PATCH, SOLID, SPARK, SPOT, STRIP, coneShare, diskShare, flashes, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { healthHalfWideL } from './field';
 import { allOf, boxHole, cutSink, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
@@ -237,7 +237,7 @@ function formOf(it: WorldItem, card: Card): Form {
  * A danger mark: the grown footprint, its wash, its front at the share `t` of the tell, its two edges.
  * `accent`: the strike's first frame (numbers.ts, the rim accent): the dark outer edge is laid pale.
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   const p = live ? 1 : t < 0 ? 0 : t > 1 ? 1 : t;
@@ -245,8 +245,76 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   const under = n.outsetL - w.dark - w.pale / 2;
   fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
   front(card, p, live, sink, n, w, under);
+  if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+}
+
+/** The fuse marks of a tell: how many the card counts, and how many of them are left to burn (0 to `count`, a share of one among them). */
+export interface Fuses { readonly count: number; readonly left: number }
+
+/**
+ * THE FUSE MARKS on a round mark's rim (card Bo4, game-plan/ENEMIES-bosses.md l.409: "three fuse marks on
+ * its rim burn down one after another, 0.8 s each, so the rider can count"; numbers.ts, FUSE, PICK 39 to 41).
+ * One arc inside the rim, where the Landing ring's fixture keeps its rim notch, parted into `count` equal marks
+ * with bare rim between them, the first gap about 12 o'clock. Each mark: its dark line whole at every
+ * moment (a burnt mark's ash, PICK 40); over it the pale line as far as it is not yet burnt, from its near
+ * end clockwise; and where it burns, a pale bead in its dark surround. The last mark clockwise burns first.
+ * Laid after the front and before the two edges, as the plan orders a mark's paint (GAME-PLAN-settings.md
+ * l.137: "wash, fill, surround, pale lines, dark edge, pale edge"): every dark part first, then the pale.
+ */
+function fuseMarks(card: Extract<Card, { kind: 'round' }>, fuses: Fuses, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+  const { count } = fuses;
+  const line = w.pale;
+  const bead = Math.max(n.darkL, n.darkPt * w.point) * FUSE.beadOfDark;
+  // The line's middle: the set length inside the painted outline, and no nearer than keeps the bead and its
+  // surround clear of the pale edge.
+  const at = card.r + n.outsetL - Math.max(FUSE.insetL, w.dark + w.pale + w.surround + bead);
+  const each = TURN / count;
+  const span = each - FUSE.gapDeg * RAD;
+  // A ring too small to hold marks longer than a bead wears none.
+  if (!(count > 0) || !(span > 0) || !(at > bead + w.surround) || !(span * at > bead * 2)) return;
+  const dark = layer(sink, n.edge, 1);
+  const pale = layer(sink, n.palette.bright, 1);
+  const cap = w.surround / at;
+  const left = fuses.left > 0 ? (fuses.left < count ? fuses.left : count) : 0;
+  const from = (k: number): number => -HALF + each * k + (each - span) / 2;
+  /** The share of the mark `k` that is not yet burnt. */
+  const stands = (k: number): number => (left - k > 0 ? (left - k < 1 ? left - k : 1) : 0);
+  for (let k = 0; k < count; k++) {
+    arcLine(dark, card.x, card.y, at, from(k) - cap, from(k) + span + cap, line + w.surround * 2);
+    const s = stands(k);
+    if (s > 0 && s < 1) {
+      const a = from(k) + span * s;
+      dark('disc', card.x + Math.cos(a) * at, card.y + Math.sin(a) * at, bead + w.surround, bead + w.surround, 0);
+    }
+  }
+  for (let k = 0; k < count; k++) {
+    const s = stands(k);
+    if (!(s > 0)) continue;
+    arcLine(pale, card.x, card.y, at, from(k), from(k) + span * s, line);
+    if (s < 1) {
+      const a = from(k) + span * s;
+      pale('disc', card.x + Math.cos(a) * at, card.y + Math.sin(a) * at, bead, bead, 0);
+    }
+  }
+}
+
+/**
+ * The fuse marks an item wears: those of the card, on the tell of a whole round mark with the word of the
+ * fuse (numbers.ts, FUSE.word); null for every other item and where the data names no such card. How many
+ * are left is counted back from the tick the mark goes live on (PICK 41); with no clock, the tell's own
+ * share parted evenly among them. Never a throw.
+ */
+function fusesOf(it: WorldItem, card: Card, sink: WorldSink): Fuses | null {
+  if (it.mark !== FUSE.word || it.form === 'live' || card.kind !== 'round' || card.hole > 0) return null;
+  const of = fuseCard();
+  if (!of) return null;
+  const { liveAt } = it;
+  let left: number;
+  if (liveAt !== undefined && Number.isFinite(liveAt) && sink.now !== undefined) left = (liveAt - sink.now) / of.ticks;
+  else left = of.count * (1 - (it.t > 0 ? (it.t < 1 ? it.t : 1) : 0));
+  return { count: of.count, left: left > 0 ? left : 0 };
 }
 
 /**
@@ -749,7 +817,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const about = cast ? middleOf(cast.discs) : null;
   const paint = (into: WorldSink): void => {
     if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink));
+    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink));
   };
   const cuts = share.length > 0 ? [...all, ...share] : all;
   if (cuts.length === 0) {
