@@ -14,11 +14,12 @@
 // LA4-scorched-wastes.md l.123, l.128, l.131) the block of S2 rolls on after it landed (`drop.roll`,
 // `rollOn`). It is the role's, not a signature's (the lead's word to SIGNS A, Dec 3, 2026, 4:25 AM MT).
 //
-// WAITS FOR CONTRACT 3 (asked of the mapper Dec 3, 2026):
+// WAITS FOR THE CONTRACT (asked of the mapper Dec 3, 2026; CONTRACT 3 carries no height):
 // - A boss in the air. Today the body carries `targetable` alone: it is false while the Skylord is out of the
 //   view (the Swoop's wind-up, l.433) and true otherwise (l.421 "It can be hit whenever it is on screen").
 //   Where it is (on the ground, in the air, out of the view) stands in this role's bag as `air`, for the
 //   scene's shadow, until the contract carries a height.
+// ON CONTRACT 3:
 // - The fallen block as a solid (l.444): a barrier of the field (field.raise of CONTRACT 3), from the tick
 //   it lies to the tick it crumbles away, taken off where a signature shatters or takes it. The blocks stand
 //   in this role's bag too (`blocks`: where, how wide, until when, the barrier's id).
@@ -360,7 +361,8 @@ export interface SkylordSeams extends BeatSeams {
    * and is not told (BUILD-57 point 4). `breaks`: the role takes the block off the
    * floor. `openS` not null: the Skylord drops where it hovers and stands open that long, its marks that are
    * not yet live cleared; a dive under way is flown out first.
-   * WAITS for the frame: a block has no body of its own yet, so no weapon reaches it.
+   * A weapon reaches a block only where `landed` named it a `target`: it is then a part of the Skylord
+   * named BLOCK_PART, and the frame asks this seam for a hit on that part.
    */
   struck?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, block: Block, dealt: number): { breaks: boolean; openS: number | null } | null;
   /**
