@@ -577,6 +577,61 @@ function stepperCell(rect: Rect, scale: number, family: Family): number {
 }
 
 /**
+ * How a slider and a switch are drawn, by the record's rule (research/round7/compose/compose.py l.1307 to
+ * l.1319; the record's settings RULES.md l.193 to l.194: "The slider's track, slider.track (entry 3.9), its gold
+ * fill is bar.fill.gold"). A composed file asks for each by its `role` alone and names no part.
+ * A switch: `toggle.track` over the whole box, in the state on or off by the element's `on`; the round knob as
+ * far from the track's left end when off, and from its right end when on, as it stands from the top.
+ * A slider: `slider.track` as high as the family's groove, in the middle of the box and as wide as it; the gold
+ * fill on it from its left end to the knob's middle; the round knob, its middle half a knob from the left end at
+ * the value none and half a knob from the right end at the value whole.
+ * The knob's side and the groove's height are the family's by name (rules.json shapes.<family>.sizes.toggle.knob,
+ * .slider.knob, .slider.groove). The element's own state (`disabled`) goes to every piece of it: the record lays
+ * the state's filter on the whole element (compose.py l.1351 to l.1354).
+ * FOLLOWED: the record as composed, not SCHEMA.md l.189 to l.195 and kit_parts.json, which name the groove
+ * `bar.groove.track` (the lead's ruling of Dec 4, 2026, 11:12 PM MT; the kit's builder's word of 11:06 PM MT).
+ */
+export const TOGGLE_TRACK = 'toggle.track';
+/** The switch's two states, off first. */
+export const TOGGLE_STATES = ['off', 'on'] as const;
+export const SLIDER_TRACK = 'slider.track';
+export const SLIDER_FILL = 'bar.fill.gold';
+export const ROUND_KNOB = 'knob.round';
+/**
+ * The record's own measures of the slider's fill, in the layout's units (compose.py l.1316: `if cxk > 2`, the
+ * least width a fill is drawn at; `max(1, gv - 2)` high at `gy + 1`: one unit clear of the track's top and of
+ * its bottom, one unit high at least). Of the drawing; no value of the game.
+ */
+const SLIDER_FILL_CLEAR = 1;
+const SLIDER_FILL_LEAST_W = 2;
+type RoledSizes = { toggle: { knob: number }; slider: { groove: number; knob: number } };
+const roledSizes = (family: Family): RoledSizes => (rules.shapes as unknown as Record<string, { sizes: RoledSizes }>)[family]!.sizes;
+/** The pieces of a switch or a slider in its box, in the order they are drawn; none for another role. */
+function roledPieces(el: LayoutElement, rect: Rect, scale: number, family: Family): { part: string; rect: Rect; state?: string; face: Paint }[] {
+  if (el.role === 'toggle') {
+    const side = roledSizes(family).toggle.knob * scale;
+    const room = (rect.height - side) / 2;
+    const on = el.on === true;
+    return [
+      { part: TOGGLE_TRACK, rect, state: TOGGLE_STATES[on ? 1 : 0], face: on ? FACE.gold : FACE.dark },
+      { part: ROUND_KNOB, rect: { x: on ? rect.x + rect.width - side - room : rect.x + room, y: rect.y + room, width: side, height: side }, face: FACE.light },
+    ];
+  }
+  if (el.role === 'slider') {
+    const { groove, knob } = roledSizes(family).slider;
+    const side = knob * scale, high = groove * scale, clear = SLIDER_FILL_CLEAR * scale;
+    const top = rect.y + (rect.height - high) / 2;
+    const at = side / 2 + Math.max(0, Math.min(1, el.value ?? 0)) * (rect.width - side);
+    return [
+      { part: SLIDER_TRACK, rect: { x: rect.x, y: top, width: rect.width, height: high }, face: FACE.dark },
+      ...(at > SLIDER_FILL_LEAST_W * scale ? [{ part: SLIDER_FILL, rect: { x: rect.x, y: top + clear, width: at, height: Math.max(clear, high - clear - clear) }, face: FACE.gold }] : []),
+      { part: ROUND_KNOB, rect: { x: rect.x + at - side / 2, y: rect.y + (rect.height - side) / 2, width: side, height: side }, face: FACE.light },
+    ];
+  }
+  return [];
+}
+
+/**
  * STAND-IN, PICK (the lead's ruling of Dec 3, 2026, 1:52 AM MT; the composed files
  * src/ui/layouts/remap_keys/controller_caps_playstation_<family>[_t125|_t150].json, the elements `cap ✕` and
  * `cap ○` of `key legend`): the two marks of a PlayStation controller's caps are in no face of the plan
@@ -925,6 +980,15 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           items.push({ kind: 'rect', rect: box, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: strength, piece: { part: icon, pt, unit: scale }, ink: FACE.light });
           if (options.cut?.(icon) !== true && !FILLED_ICONS.includes(icon)) items.push({ kind: 'ring', rect: box, fill: null, stroke: FACE.light, strokeW: Math.max(1, h / 8), radius: 0, alpha: strength });
         });
+      }
+      // A switch's and a slider's own pieces, where the file names no part (TOGGLE_TRACK's note). Each is told to
+      // the painter by its part; its face is the STAND-IN until the kit holds the picture, dim in a dead state as
+      // any other part is.
+      if (el.part === undefined) {
+        for (const made of roledPieces(el, rect, scale, lay.family)) {
+          const told = state ?? made.state;
+          items.push({ kind: 'rect', rect: made.rect, fill: made.face, stroke: FACE.rim, strokeW: scale, radius: Math.min(made.rect.width, made.rect.height) / 2, alpha: off && options.cut?.(made.part) !== true ? a / 2 : a, piece: { part: made.part, ...(told !== undefined ? { state: told } : {}), pt, unit: scale } });
+        }
       }
       let beside: Beside | null = null;
       if (el.icon !== undefined) {
