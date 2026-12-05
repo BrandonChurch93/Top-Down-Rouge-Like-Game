@@ -19,13 +19,14 @@ import type { DeadBody } from './bodies';
 import { BodyMoments, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { figureTopOver, topOver, turnedBoxOf } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
+import { GateLeavers } from './gate-leaving';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
 import type { BodyCircle } from './footprint';
 import { landCodeOf } from './lands';
 import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
-import { HIT_BY_ENEMY, MAP_GATE, NO_BLOW_ANGLE, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { BEAT_ESCAPE, HIT_BY_ENEMY, MAP_GATE, NO_BLOW_ANGLE, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { inPaintedMark, markOutsetL } from './in-mark';
@@ -463,6 +464,15 @@ export class SceneModel {
   private readonly moments = new BodyMoments();
   private readonly props = new PropSounds();
   private readonly brokenProps = new BrokenProps();
+  /** The bodies that left through a gate and are drawn on (gate-leaving.ts; O1082). */
+  private readonly gateLeavers = new GateLeavers();
+  /** The side a living body is drawn with at the tick in hand (bodies.ts), as an elite's kept place reads it; the tick and the rider's x it is asked with. */
+  private sideAt = 0;
+  private sideRiderX = 0;
+  private readonly sideOf = (e: Enemy): -1 | 1 => {
+    const side = this.moments.facingOf(e.id, this.sideAt);
+    return side !== 0 ? side : facingAtFirst(e, this.sideRiderX);
+  };
   private landId = '';
   private landCode = '';
   /** Whether the run's level is one from which the land's named elites are veterans (veteranBit). */
@@ -511,6 +521,7 @@ export class SceneModel {
     this.moments.reset();
     this.props.reset();
     this.brokenProps.reset();
+    this.gateLeavers.reset();
     this.riderFlashUntil = 0;
     this.worldTickSeen = -1;
     this.gateAtWorldTick = 0;
@@ -724,6 +735,10 @@ export class SceneModel {
     this.riderFaced = faces;
     this.props.tick(state);
     this.brokenProps.tick(state);
+    this.sideAt = now;
+    this.sideRiderX = state.rider.pos.x;
+    // The bodies that left through a gate (gate-leaving.ts): after the tick's events and the bodies' moments.
+    this.gateLeavers.tick(state, this.sideOf);
     if (this.ringSeen && this.ringDiedAt >= 0 && now - this.ringDiedAt >= this.bandFades) {
       this.ringSeen = null;
       this.ringDiedAt = -1;
@@ -882,6 +897,10 @@ export class SceneModel {
     switch (e.type) {
       case 'eliteWithdrawn':
         this.startGoing(state, e.id, e.tick);
+        break;
+      case 'enemyBeat':
+        // The end of an escape through a gate (gate-leaving.ts; O1082): he is drawn on from where he stood.
+        if (e.beat === BEAT_ESCAPE) this.gateLeavers.start(e.id, e.tick, this.goingBy.speedLs);
         break;
       case 'enemyHit': {
         // The flash lasts its own length from the hit that began it; a later hit never holds it, and begins
@@ -1561,7 +1580,7 @@ export class SceneModel {
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
-    it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined;
+    it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined;
     it.line = undefined; it.maker = undefined;
     this.out.push(it);
     return it;
@@ -1930,6 +1949,32 @@ export class SceneModel {
       const solid = this.solidBehind(x, y, g.radius);
       if (solid >= 0) beforeSolid.push({ dead: false, at: k, solid });
       else layGoing(g);
+    }
+
+    // The bodies that left through a gate (gate-leaving.ts; O1082): each from where he stood straight out,
+    // between his place of the tick before and his place of this one, with the flag of a body going off,
+    // the way he goes, the speed he goes at and `t`, the share of his way that is spent; the scene thins
+    // him by that share itself (DrawItem.thins; table.ts, layItem), so a painter draws him whole. No mark
+    // of health and no status mark is listed for him, as for none that goes off.
+    // PICK (the order, "thinning under the gate", names no layer; R99 lays the map's gates under every
+    // body): where the elites going off lie, over the gate's picture and under every living body, so that
+    // he does not change his side of the gate on the tick of the beat. To undo: move this block before the
+    // edge's second pass.
+    for (const g of this.gateLeavers.leaving) {
+      const x = lerp(g.px, g.x, a);
+      const y = lerp(g.py, g.y, a);
+      if (!seen(x, y, g.radius)) continue;
+      const it = this.item('enemy', g.id, x, y, g.radius);
+      it.look = bodyLook(g.body).id;
+      it.form = g.form;
+      it.facing = g.facing;
+      it.angle = Math.atan2(g.dy, g.dx);
+      it.speed = g.speed;
+      it.since = g.since >= 0 ? g.since : undefined;
+      it.flags = FLAG.leaving | (g.gold ? FLAG.carriesGold : 0) | this.veteranBit(state, g.form);
+      it.picture = this.pictureOf(state, g.form, g.id, fight);
+      it.t = g.far > 0 ? clamp01(lerp(g.goneBefore, g.gone, a) / g.far) : 1;
+      it.thins = it.t;
     }
 
     // The bodies that died: each at the place it died, for a painter alone (bodies.ts).

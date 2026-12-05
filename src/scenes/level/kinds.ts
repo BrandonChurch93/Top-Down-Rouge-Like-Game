@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 import type { GivePart, GiveWay } from './give-way';
@@ -132,6 +132,14 @@ export interface DrawItem {
    * the order. `over`: the part over its foot once more, laid right after the knight where he is behind it.
    */
   givePart: GivePart | undefined;
+  /**
+   * kind enemy, on a body that left through a gate alone (gate-leaving.ts; the lead's order of Dec 5, 2026,
+   * 3:53 AM MT, O1082: "thinning under the gate over his last steps"): the share of his picture the scene
+   * takes away, his `t`. The scene thins every part laid for the item by it itself (table.ts, layItem), a
+   * stand-in's and a painter's alike: a painter draws him whole and reads nothing for it. Undefined on
+   * every other item. Not a word of src/contracts/world.ts.
+   */
+  thins: number | undefined;
   /**
    * kind enemy, a living body: what it does now (src/contracts/world.ts, WorldItem.state; kit/REQUESTS.md R7, R19).
    * kind burst: the id of the mutation line whose circle the rules laid about the fallen body on the tick of
@@ -272,7 +280,7 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, gives: undefined, givePart: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, line: undefined, maker: undefined,
   };
@@ -732,6 +740,12 @@ export function solidGivesS(): number {
  *    The depth reads the view's size, strip and zoom and never its place: a wall does not change as the
  *    camera moves.
  */
+/**
+ * The beat the rules send when an escape ends (src/sim/contract/events.ts, ENEMY_BEATS; SOUND.md, E034; the
+ * enemies' plunderer.ts, escapes): on a walled field, the tick a body's middle is past a gate's line.
+ */
+export const BEAT_ESCAPE: EnemyBeat = 'escape';
+
 export const MAP_WALL: SolidClass = 'wall';
 export const MAP_GATE: SolidClass = 'gate';
 export const MAP_WALL_IDS = { x0: -1, x1: -2, y0: -3, y1: -4 } as const;

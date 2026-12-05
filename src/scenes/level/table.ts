@@ -1436,6 +1436,33 @@ function cutBy(s: PictureSink, g: GiveWay, part: GivePart): PictureSink {
   return t.sink;
 }
 
+/** A sink that lays every part at a share of its strength, and the sink it lays into. */
+interface Thinner { sink: PictureSink; into: PictureSink; left: number }
+const thinners = new WeakMap<PictureSink, Thinner>();
+
+/**
+ * The sink `s` with every part laid at `left` of its own strength (kinds.ts, DrawItem.thins; O1082): the
+ * shapes, a mark's wash, the pictures, their pieces and their shapes alike. Everything else of the sink is
+ * the sink's own. One is kept for each sink and used again.
+ */
+function thinBy(s: PictureSink, left: number): PictureSink {
+  let t = thinners.get(s);
+  if (!t) {
+    const made: Thinner = { sink: s, into: s, left };
+    const sink = Object.create(s) as { add: PictureSink['add']; wash: PictureSink['wash']; picture: PictureSink['picture']; part: PictureSink['part']; shapeOf: PictureSink['shapeOf'] };
+    sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.add(shape, x, y, sx, sy, rot, colour, alpha * made.left, p0, p1);
+    if (s.wash) sink.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.wash!(shape, x, y, sx, sy, rot, colour, alpha * made.left, p0, p1);
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => made.into.picture(frame, x, y, sx, sy, rot, tint, alpha * made.left, ax, ay, add);
+    if (s.part) sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1) => made.into.part!(frame, x, y, sx, sy, rot, tint, alpha * made.left, ax, ay, add, x0, y0, x1, y1);
+    if (s.shapeOf) sink.shapeOf = (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add) => made.into.shapeOf!(frame, x, y, sx, sy, rot, rgb, alpha * made.left, ax, ay, add);
+    made.sink = sink as PictureSink;
+    thinners.set(s, made);
+    t = made;
+  }
+  t.left = left;
+  return t.sink;
+}
+
 /**
  * Lays one thing: by its painter of src/world/ where one is registered for its kind, look and form; else by
  * its stand-in, exactly as before the seam. The scene lays nothing over a painted thing: what it once kept
@@ -1447,6 +1474,8 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   const row = DRAW_TABLE[it.kind];
   if (!row) throw new Error(`The scene's draw table has no row for the kind "${String(it.kind)}": its rows are ${ITEM_KINDS.join(', ')}`);
   const painter = lookFor(it.kind, it.look, it.form);
+  // A body that left through a gate (kinds.ts, DrawItem.thins; O1082): all that is laid for it thins.
+  if (it.thins !== undefined) s = thinBy(s, 1 - it.thins);
   // The foot of a map's wall (wall-foot.ts, R116) is laid by the painter named for the foot and by nothing
   // else: a stand-in is laid once, by the wall's own item, and the wall's painter of every form (a pack whose
   // code names no foot) is not handed the wall a second time, under the marks.

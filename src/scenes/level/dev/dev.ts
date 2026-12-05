@@ -721,6 +721,43 @@ function loadShot(row: string): Record<string, number> {
   const sy = (n: number): number => height / 2 + (n - v.y) * px;
   return { hazard: shot.id, groundX: sx(at.x), groundY: sy(at.y), drawnY: sy(at.y - shotLiftL()), radiusPx: at.r * px, liftPx: shotLiftL() * px };
 }
+/**
+ * The demo state with a RALLY's ring laid by hand about the demo's named elite, as the elites' Shield-Wall
+ * Rally lays it (a hazard with the effect none, a whole circle; game-plan/ENEMIES-elites.md l.43), in its tell
+ * or live, and a danger's tell that lies over its edge. `word`: the hazard prints the contract's neutral
+ * mark `aura` with its own shape from its tell's first tick (R71), as the elites' rev of Dec 5, 2026 does;
+ * false: no mark, as before that rev. It is no ride of the rules; the lengths are the page's own, in the
+ * knight's radii, no number of the game (the card's reach is not read). Gives the places in px.
+ */
+function loadAura(row: string, word: boolean, live: boolean): Record<string, number> {
+  load('demo', row, 0);
+  const state = need();
+  const v = state.view;
+  const r = settingNumber('rider_body_radius_L');
+  const tick = state.clock.tick;
+  const span = devMarkTicks();
+  const elite = state.enemies.find((e) => e.form === 'namedElite' && !e.gone)!;
+  elite.pos = { x: state.rider.pos.x + r * AURA_AT.away, y: state.rider.pos.y - r * AURA_AT.up };
+  elite.prev = { ...elite.pos };
+  elite.vel = { x: 0, y: 0 };
+  const shape = { kind: 'circle' as const, x: elite.pos.x, y: elite.pos.y, r: r * AURA_AT.reach };
+  const ring = addHazard(state, {
+    ownerId: elite.id, owner: 'enemies', attack: 'a rally of the dev page', class: 'Hit', effect: 'none', phase: live ? 'live' : 'tell',
+    shape, liveAt: live ? tick : tick + span, endAt: tick + span * 2, once: false, own: {}, tellAt: tick - span,
+    ...(word ? { mark: { kind: 'aura' as const, shape: { ...shape }, from: tick - span } } : {}),
+  });
+  const danger = addHazard(state, {
+    ownerId: -1, owner: 'enemies', attack: 'a danger of the dev page', class: 'Hit', phase: 'tell',
+    shape: { kind: 'circle', x: shape.x - shape.r, y: shape.y, r: r * AURA_AT.danger }, liveAt: tick + span, endAt: tick + span * 2, once: false, own: {}, tellAt: tick - span,
+  });
+  state.clock.tick++;
+  scene.tick(state, []);
+  const px = Math.max(width / v.w, height / v.h);
+  return { ring: ring.id, danger: danger.id, x: width / 2 + (shape.x - v.x) * px, y: height / 2 + (shape.y - v.y) * px, reachPx: shape.r * px, dangerPx: r * AURA_AT.danger * px };
+}
+/** Where the page's rally lies and how large it and its danger mark are, in the knight's radii: the page's own. */
+const AURA_AT = { away: 8, up: 2, reach: 6, danger: 2.5 } as const;
+
 /** Where the page's shot lies and how large it is, in the knight's radii: the page's own. */
 const SHOT_AT = { away: 6, up: 3, round: 0.3, step: 1.5 } as const;
 
@@ -1211,6 +1248,7 @@ const sceneDev = {
   loadGround,
   loadBarriers,
   loadShot,
+  loadAura,
   enterWorld,
   loadGroundCap,
   /** R88: the dim of the listed looks inside a mark, on (the game's) or off (view.ts, setInMarkDim), and what it did in the last picture. */
