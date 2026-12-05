@@ -3,6 +3,90 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## ONE DUST FOR A LAND, AND THE FOX'S TRAIL DRAWN OUT: red first; the second sheet, to the lead first; nothing wired (Dec 5, 2026, 9:20 AM MT)
+
+The rulings (the lead, 8:54 AM MT): (b) "YES, ONE DUST TONE FOR A LAND, read from that lands road and named
+once in your numbers (land 1 the tan of this sheet; lands 2 to 8 when their floors are built), for the gust,
+the Foxs trail and any dust your painter raises from the ground at a blow. NOT yours to retone: a painted
+frame of the effects painters pack"; (B) the trail "AS BUILT IT IS NOT TAKEN ... (1) THE TONE: the lands dust
+tan as the gusts. (2) THE SHAPE: each puff low and broad and DRAWN OUT ALONG THE PATHS WAY ... (3) YOUR D3
+CURE: YES ... (4) ... still first ... (5) ... no edge. (6) D5 and D7: left as they are and named. THE HAND-IN:
+a second sheet first".
+
+ONE REV FOR THE TWO, and why: the tone's test forbids the trail's own tones and its cast shade, which the
+old painter read; so the tone and the shape could not be two green revs.
+
+- RED FIRST, both before any paint. `tests/world/marks/dust.test.ts` (new, 5 tests): MEASURED 9:06 AM MT,
+  5 failed, 0 passed. `tests/world/marks/trail.test.ts` (rewritten in part, 17 tests; the old cast-shade
+  block taken out): MEASURED 9:08 AM MT, 9 failed, 8 passed. After the build, MEASURED 9:11 AM MT: the
+  two with the gust's two files 48 of 48.
+- EVERY EDIT OF A TEST AFTER ITS RED, each said in the file too:
+  (1) trail.test.ts, "every puff away from its two ends lies where it lay": its zone of "away from the
+  ends" read the WHOLE spacing of the puffs; with the spacing I then picked (0.6 L) no part was left to
+  hold at 23 strides ("expected 0 to be greater than 0"). It now reads HALF the spacing, which is what the
+  painter needs: it holds MORE of the dust still than before, not less.
+  (2) gust.test.ts and gust-wisps.test.ts: the gust's two dust tones are read as the land's
+  (`landDust('LA1')`) where they were `GUST.dust` and `GUST.light`; in gust-wisps the two lines that held
+  the gust's tones apart from the TRAIL's own (which are gone) are taken out and its title says "the
+  land's one dust". No bound of the gust moved; the gust paints as it did (the tones are the same two).
+  (3) Stamps: I wrote two times ahead of the clock again (9:10 for 9:08, 9:13 for 9:10, 9:12 for 9:11)
+  and set each to the clock's.
+- WHEN A PICK FAILED A BOUND I CHANGED THE PICK: the share of the path under dust came to 0.81 against
+  the bound's 0.8 with a puff every 0.5 L; the spacing is 0.6 L now (`TRAIL.everyL`), the bound untouched.
+- (b) `numbers.ts`: `LAND_DUST` (land 1 alone: `road` the take's tan, `dust` that a fifth toward white,
+  `light` that lit by 1.12: PICK 54's figures, moved, named ONCE as `DUST_TONE`), `landDust(land?)`.
+  The gust (gust.ts) and the trail (trail.ts) read it; `GUST.road/dust/light/dustPale/heartLift` and the
+  trail's three tones are gone. PICK 48 IS TAKEN OUT. PICK 56 (new): for a land whose road is not read
+  yet, `landDust` answers land 1's and never throws. NOT DONE, a question for the contract when land 2's
+  floor is built: nothing tells a mark's painter the land (no item, no sink); the painters ask with none.
+  ANY DUST MY PAINTER RAISES AT A BLOW: it raises none. The blow's dust is the pack's frame
+  `fx-steel/dust-2`, the effects painter's: it stays as it is.
+- (B)(2) THE SHAPE (`trail.ts`, PICK 47 rewritten in numbers.ts): a puff is 3 lobes (a small one 2) strung
+  along the path, each a filled round with its long way the path's at its own place (within 8 degrees),
+  0.4 to 0.52 L the whole puff, its breadth 0.4 to 0.44 of its length, the lobes of unlike lengths, lapping
+  unevenly, one weak paler heart; no lobe in another about one middle, no cast shade, no edge. Where the
+  path bends under a lobe it is laid smaller or not at all. Tests hold: every lobe half again as long as
+  broad at the least, its way within 15 degrees of the path's; 8 or more unlike lengths; no two of a tone
+  on one middle; NO PLACE OF A PART'S RIM farther from the path's line than `TRAIL.offMostL` 0.26 L, and
+  that no more than `rider_body_radius_L`.
+- (B)(3) THE ENDS THIN (`TRAIL.thinL` 0.5 L, the ruling's half L): at the far end a puff is at nothing
+  where it first can lie and whole half an L farther in; a loose fleck from nothing at the end itself. At
+  the near end the same from where a puff goes to the Runner's body's rim. Tests hold: a part that was not
+  there a stride before is faint; no part grows by more than a stride's share; nothing outside the
+  Runner's body is thinned (l.178).
+- STRENGTHS, MY FIGURES AFTER TWO LOOKS (STATED, by eye): the first try (lobes 0.36, heart 0.3) was all
+  but unseen on earth; they are `lobeAlpha` 0.5 (the test's most) and `heartAlpha` 0.45.
+- THE SECOND SHEETS, made 9:16 to 9:18 AM MT, LOOKED AT, each under 3,000,000 B:
+  `assets-src/marks/proof/Dusk Knight - Marks Fox dust trail second sheet wide on main 5c604899 - 2524x1770.png`
+  (1,248,353 B) and `... second sheet upright phone on main 5c604899 - 3682x1770.png` (1,623,158 B); the
+  tool's lines in `trail2-read.txt`. Tool `src/world/marks/dev/trail2-sheet.py`; my faults
+  `dev/trail2-faults.txt` (E1 to E8). MEASURED BY THE TOOL BEFORE IT WRITES: the 10 stills of each window
+  (the second look's 9 and the first look's trail) differ each from each, 45 pairs; the two looks are of
+  one moment (the same places; their stills with no trail differ in no pixel by 6 levels or more: 1,590
+  and 2,494 px by 1 of 255); the dust lies still (0 px differ about the trail's middle 20 strides later).
+  THE TOOL'S FIGURES OFF THE STILLS (STATED, no test holds them), wide then upright phone: the dust's
+  middle tone (198, 160, 95) and (193, 159, 93), the first look's (176, 150, 114) and (186, 169, 135); a
+  puff's long way against its broad way 2.78 and 2.56 the middle one (the first look 1.11 and 1.21);
+  farthest pixel 0.14 L from a place of the path; the palest place 1.51:1 and 1.56:1, the darkest 1.92:1
+  and 1.88:1; the last eighth of the path 1.13:1 and 1.19:1.
+- WHAT A FRESH EYE WOULD FAULT (no number given: rule 6), the two that matter: E1, ON BARE EARTH THE
+  LAND'S DUST IS THE FLOOR'S OWN TONE: the stretch of the trail over the earth by the paving is all but
+  unseen at 100 percent; E2, THE THINNED END is where the card sends the rider ("to the trail's end",
+  l.177) and it is now the faintest half L: the trail reads about half an L short. Then E3 (flat ovals
+  with hard rims at 300 percent), E4 (slivers on the bend read as dashes), E5 to E8 on the sheet.
+- NOT MADE AGAIN: the first look's stills are the first sheet's own, kept in out/work/marks/trail1.
+- MEASURED, each ALONE: tsc 0 (9:19 AM MT); the quick list (tests/world/marks,
+  tests/scenes/level/standins.test.ts, tests/world/floors/walls.test.ts) 44 files, 1,301 passed, 0 failed,
+  0 skipped (9:19 AM MT). NOT RUN: the whole npm test, the build (they ride the T48 hand-in).
+- Disk: deleted out/work/marks/entry2 and barrel (380 MB); free 4.4 GB before the stills.
+
+THE LEAD'S CORRECTION OF 9:03 AM MT ON THE BLOCK (for the section below): the landed block's picture is THE
+FLOORS' BUILDER'S (WALLS 12, take 11, ordered built for T48), not the effects painter's. "ROUND STANDS for
+your shade now; once the chunk is in land 1s pack, ONE strip from you of the shade drawn from the chunks own
+foot outline beside the round one, wide and upright phone at 100 percent, and I pick." OWED BY ME THEN: that
+strip. The block in the air has no picture of its own (the lead's pick, asked of the scene: the floors' chunk
+laid coming down over the strike's 9 ticks with my shade under it).
+
 ## THE FALLING BLOCK'S SHADOW: THE DEEPER SHADE AND THE RIM THAT FIRMS; red first; rides T48 (Dec 5, 2026, 9:03 AM MT)
 
 The ruling (the lead, 8:55 AM MT, on sheet 6): "(1) YOUR B1: YES TO THE OFFER, the deeper shade (1.8 times, 63

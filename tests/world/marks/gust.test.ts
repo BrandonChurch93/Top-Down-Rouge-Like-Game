@@ -36,13 +36,17 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { kitCardNumber, settingNumber } from '../../../src/data/index';
 import { paintNumbers } from '../../../src/world/marks/index';
 import { warning } from '../../../src/world/marks/paint';
-import { GUST, gustCard } from '../../../src/world/marks/numbers';
+import { GUST, gustCard, landDust } from '../../../src/world/marks/numbers';
 import { gust } from '../../../src/world/marks/gust';
 import { inPart, item, outline, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
+
+// EDITED Dec 5, 2026, 9:10 AM MT for the lead's ruling of 8:54 AM MT (one dust tone for a land, named once):
+// the gust's two dust tones are read as the land's (numbers.ts, landDust) where they were GUST's own; nothing else.
+const DUST = landDust('LA1');
 
 // The test's own: the length of a point in L, where the banner stands, and a hair for sums of lengths.
 const POINT_L = 1 / 80;
@@ -125,7 +129,7 @@ describe('the gust reads the kit by name, and is no danger mark (l.500: "no dang
     expect(washed).toBe(0);
     const danger = [n.edge, ...Object.values(n.palette)];
     for (const p of rec.parts) expect(danger, `colour ${p.colour.toString(16)}`).not.toContain(p.colour);
-    expect([...new Set(rec.parts.map((p) => p.colour))].sort()).toEqual([GUST.dust, GUST.light, GUST.straw].sort());
+    expect([...new Set(rec.parts.map((p) => p.colour))].sort()).toEqual([DUST.dust, DUST.light, GUST.straw].sort());
   });
 
   // CHANGED WITH THE DRAWN-OUT PUFFS (Dec 5, 2026, 8:17 AM MT): as first written a disc was round (its two
@@ -228,7 +232,7 @@ describe('the front (l.502: "its front of separated puffs is 0.4 L deep and has 
   });
 
   it('no edge ahead and none behind: the litter is faintest at the front\'s two sides and strongest inside it', () => {
-    const parts = FRONTS.filter((f) => f >= 2 && f <= TO).flatMap((f) => paint(strike(f)).filter((p) => p.colour === GUST.dust).map((p) => ({ q: (f - away(p)) / DEEP, alpha: p.alpha })));
+    const parts = FRONTS.filter((f) => f >= 2 && f <= TO).flatMap((f) => paint(strike(f)).filter((p) => p.colour === DUST.dust).map((p) => ({ q: (f - away(p)) / DEEP, alpha: p.alpha })));
     const mean = (lo: number, hi: number): number => {
       const of = parts.filter((p) => p.q >= lo && p.q < hi);
       expect(of.length, `dust between ${lo} and ${hi} of the depth`).toBeGreaterThan(0);
@@ -245,8 +249,8 @@ describe('things in motion, never a line or band that travels (LR328 (2), (7))',
     const step = 0.05;
     let followed = 0;
     for (const f of [2, 3.3, 4.6]) {
-      const a = paint(strike(f)).filter((p) => p.colour === GUST.dust);
-      const b = paint(strike(f + step)).filter((p) => p.colour === GUST.dust);
+      const a = paint(strike(f)).filter((p) => p.colour === DUST.dust);
+      const b = paint(strike(f + step)).filter((p) => p.colour === DUST.dust);
       for (const p of a) {
         // The same disc a little later: of its own size, nearest its bearing (a lobe stands beside its puff's
         // middle, so its bearing from the banner moves a hair as the puff is carried out).

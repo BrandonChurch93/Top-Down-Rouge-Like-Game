@@ -18,7 +18,7 @@
 // number of its own (trail.ts, `grain`): its bearing, whether it holds a puff of dust or a straw, how long,
 // how broad, how far turned off the gust's way and how strong. A PUFF IS DRAWN OUT ALONG THE GUST'S WAY (the
 // lead's ruling of Dec 5, 2026, 7:54 AM MT): longer than broad, a head that leads and a thin tail toward
-// the banner, in the tan of land 1's road (PICK 54); no part of it is round.
+// the banner, in the land's one dust (numbers.ts, LAND_DUST; PICK 54); no part of it is round.
 // A place is lifted on the tick the front reaches it: its litter stands just inside the front, is carried
 // out slower than the front (`drift`), so it falls back through the front's depth, thinning, and is gone at
 // the front's back. Every part lies WHOLE between the rules' front and the card's depth behind it: nothing
@@ -30,10 +30,12 @@
 // It reads no clock and no chance and keeps no memory but the places (read once from the kit's card). It
 // never throws: an item that is no gust lays nothing.
 import type { WorldItem, WorldSink } from '../../contracts/world';
-import { GUST, gustCard, type GustRead } from './numbers';
+import { GUST, gustCard, landDust, type GustRead } from './numbers';
 import { grain } from './trail';
 
 const TURN = Math.PI * 2;
+/** The land's one dust (numbers.ts, LAND_DUST): no item names the land to this painter today, so land 1's. */
+const DUST = landDust();
 /** How far a straw reaches from its middle, whichever way it lies (the sink's `box` is as long and as thick as its two sizes say). */
 const STRAW_REACH = Math.hypot(GUST.strawL, GUST.strawThinL) / 2;
 
@@ -151,7 +153,7 @@ function foot(it: WorldItem, sink: WorldSink): void {
     const a = (grain(me, 3) + way * GUST.footTurns * t * (0.6 + 0.4 * grain(me, 4))) * TURN;
     const x = it.x + Math.cos(a) * out, y = it.y + Math.sin(a) * out;
     if (straw) sink.add('box', x, y, GUST.strawL, GUST.strawThinL, (grain(me, 5) + GUST.strawTurns * t * way) * TURN, GUST.straw, GUST.strawAlpha);
-    else sink.add('disc', x, y, half, half, 0, k % 2 === 0 ? GUST.light : GUST.dust, GUST.fleckAlpha);
+    else sink.add('disc', x, y, half, half, 0, k % 2 === 0 ? DUST.light : DUST.dust, GUST.fleckAlpha);
   }
 }
 
@@ -191,15 +193,15 @@ export function gust(it: WorldItem, sink: WorldSink): void {
     const way = p.th + p.tilt;
     const ux = Math.cos(way), uy = Math.sin(way);
     const long = p.h * 2;
-    add(sink, null, 'disc', mx, my, p.h, p.side * GUST.tailBroadOf, way, GUST.dust, GUST.tailAlpha * w);
+    add(sink, null, 'disc', mx, my, p.h, p.side * GUST.tailBroadOf, way, DUST.dust, GUST.tailAlpha * w);
     const head = (long * GUST.headOf) / 2;
     const hx = mx + ux * (p.h - head), hy = my + uy * (p.h - head);
-    add(sink, null, 'disc', hx, hy, head, p.side, way, GUST.dust, GUST.headAlpha * w);
+    add(sink, null, 'disc', hx, hy, head, p.side, way, DUST.dust, GUST.headAlpha * w);
     const heart = (long * GUST.heartOf[0]) / 2;
     lights.push({ x: hx + ux * (head - heart) * GUST.heartOut, y: hy + uy * (head - heart) * GUST.heartOut, long: heart, broad: p.side * GUST.heartOf[1], way, w });
   }
   // The dust first, then its paler hearts, then the straws: a straw is never under dust.
-  for (const l of lights) add(sink, null, 'disc', l.x, l.y, l.long, l.broad, l.way, GUST.light, GUST.lightAlpha * l.w);
+  for (const l of lights) add(sink, null, 'disc', l.x, l.y, l.long, l.broad, l.way, DUST.light, GUST.lightAlpha * l.w);
   for (const p of straws) {
     const q = (front - p.b) / p.span;
     const c = standsAt(p, front);

@@ -11,13 +11,17 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { kitCardNumber } from '../../../src/data/index';
-import { GUST, TRAIL } from '../../../src/world/marks/numbers';
+import { GUST, landDust } from '../../../src/world/marks/numbers';
 import { gust } from '../../../src/world/marks/gust';
 import { inPart, item, outline, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
+
+// EDITED Dec 5, 2026, 9:10 AM MT for the lead's ruling of 8:54 AM MT (one dust tone for a land, named once):
+// the gust's two dust tones are read as the land's (numbers.ts, landDust) where they were GUST's own; nothing else.
+const DUST = landDust('LA1');
 
 // The test's own: the length of a point in L, where the banner stands, a hair.
 const POINT_L = 1 / 80;
@@ -116,21 +120,19 @@ function tan(rgb: number): { short: number; warm: boolean } {
 }
 
 describe('(1) the dust in the tan of land 1\'s road, not grey-white', () => {
-  it('the gust\'s two dust tones are tans of the road: red over green over blue, far from a grey; and they are not the trail\'s', () => {
-    for (const tone of [GUST.dust, GUST.light]) {
+  it('the gust\'s two dust tones are tans of the road: red over green over blue, far from a grey; and they are the land\'s one dust', () => {
+    for (const tone of [DUST.dust, DUST.light]) {
       const t = tan(tone);
       expect(t.warm, `tone ${tone.toString(16)}`).toBe(true);
       expect(t.short, `tone ${tone.toString(16)}`).toBeGreaterThanOrEqual(TAN_LEAST);
     }
-    // The trail's two tones are the ones the lead saw as grey-white on sheet 8.
-    expect([TRAIL.dust, TRAIL.light]).not.toContain(GUST.dust);
-    expect([TRAIL.dust, TRAIL.light]).not.toContain(GUST.light);
-    expect(GUST.light).not.toBe(GUST.dust);
+    // (The trail's two tones of its own, which the lead saw as grey-white on sheet 8, are gone: tests/world/marks/dust.test.ts.)
+    expect(DUST.light).not.toBe(DUST.dust);
   });
 
   it('the strike is laid in those tones and the straw\'s, and nothing else', () => {
     const seen = new Set(STILLS.flatMap((f) => paint(strike(f)).map((p) => p.colour)));
-    expect([...seen].sort()).toEqual([GUST.dust, GUST.light, GUST.straw].sort());
+    expect([...seen].sort()).toEqual([DUST.dust, DUST.light, GUST.straw].sort());
   });
 });
 
