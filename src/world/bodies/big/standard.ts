@@ -12,6 +12,9 @@
 // the lead, Dec 5, 2026; the lead's answer of 6:31 AM MT: "until then it is drawn standing where the rules put
 // it, your pick"). So:
 //   - it STANDS, wherever the rules put it, and its banner ripples through the three planted keys;
+//   - its pole is drawn BESIDE the rules' place and not on it (`standardPainter`): the rules plant it on the very
+//     spot the Warchief stands on and hold it at his place through the Roar, so a pole drawn on that spot stands
+//     through his middle and its banner hides his head (MEASURED Dec 5, 2026, the first clips of his fight);
 //   - the toppled key (`lie-1` of the part) is painted and in the part, and no state of the game shows it today;
 //   - it is drawn WHOLE while it is no target (the flag `untargetable`): the big bodies' painter fades such a
 //     body to the contour's strength (./painter.ts), and the standard is no target for most of a fight (held
@@ -93,8 +96,17 @@ export function standardKeyAt(body: StandardBody, now: number): string | null {
 const WHITE = 0xffffff;
 
 /**
- * The painter. The standard never turns: a planted pole does not face the rider, so the item's `facing` is not
- * read and the banner hangs to the side it was painted on.
+ * The painter.
+ * WHERE THE POLE IS DRAWN. PICK (the card: he "plants the standard with a stamp"; the approved EN5-2 and the
+ * entry's two planted keys hold the pole upright in front of his boots, the skull's middle 0.43 to 0.53 L before
+ * the mark of his feet, MEASURED on entry-3 and entry-4; his tells clench the far fist before his chest about
+ * a post that is not drawn): the pole's foot stands on the rim of the item's own circle (its `size`, the
+ * circle the rules test about the standard, `warchief.standard_radius_L`), on the side the item faces, and the
+ * picture is mirrored with it, as the key that carried it in was. A standing body faces the rider
+ * (src/scenes/level/bodies.ts), as the Warchief does, so the pole stands before him and inside its own
+ * target. WHAT A FRESH EYE WOULD FAULT: a planted pole that changes sides when the knight rides past it; the
+ * cure is the rules' word, the part told to face (Enemy.facing) the way he faced when he planted it, asked of
+ * the lead. To undo: `side` 0 below, and the pole stands on the rules' place again.
  */
 export function standardPainter(body: StandardBody, frames: FrameBook): WorldPainter {
   const look = edgeAndShadow(), tint = reducedHitTint();
@@ -105,16 +117,18 @@ export function standardPainter(body: StandardBody, frames: FrameBook): WorldPai
     const f = frames(`${body.part}/${key}`);
     if (!f) return;
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
+    const side = item.facing < 0 ? -1 : 1;
+    const x = item.x + side * body.radiusL * scale;
     const shadow = frames(SHADOW_FRAME);
-    if (shadow) sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * body.shadowShare * scale, shadow.hL * body.shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha, shadow.ax, shadow.ay);
-    sink.picture(`${body.part}/${key}`, item.x, item.y, f.wL * scale, f.hL * scale, 0, WHITE, 1, f.ax, f.ay);
+    if (shadow) sink.picture(SHADOW_FRAME, x, item.y, shadow.wL * body.shadowShare * scale, shadow.hL * body.shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha, shadow.ax, shadow.ay);
+    sink.picture(`${body.part}/${key}`, x, item.y, f.wL * scale * side, f.hL * scale, 0, WHITE, 1, f.ax, f.ay);
     const edge = frames(`${body.part}/edge-${key}`);
-    if (edge) sink.picture(`${body.part}/edge-${key}`, item.x, item.y, edge.wL * scale, edge.hL * scale, 0, WHITE, 1, edge.ax, edge.ay);
+    if (edge) sink.picture(`${body.part}/edge-${key}`, x, item.y, edge.wL * scale * side, edge.hL * scale, 0, WHITE, 1, edge.ax, edge.ay);
     // the hit, as the big bodies' painter lays it (./painter.ts): the white shape; under `reduced` the tint for its own time; under `off` nothing
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
       const shown = hit === 'white' || (hit === 'tint' && (item.hitAt === undefined || now - item.hitAt < tint.ticks));
-      if (shown) layShape(sink, frames, body.part, key, f, (p) => [p.wL * scale, p.hL * scale], item.x, item.y, 0, hit === 'tint' ? tint.rgb : WHITE, hit === 'tint' ? tint.alpha : 1);
+      if (shown) layShape(sink, frames, body.part, key, f, (p) => [p.wL * scale * side, p.hL * scale], x, item.y, 0, hit === 'tint' ? tint.rgb : WHITE, hit === 'tint' ? tint.alpha : 1);
     }
   };
 }

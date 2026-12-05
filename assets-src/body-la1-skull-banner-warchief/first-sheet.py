@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The Skull-Banner Warchief's FIRST SHEET: his rest and his walk, and his standard's four keys, at the game's size
-on land 1's painted floor beside his approved body (EN5-2), a window a sheet, at 100 percent and at 300 (the lead's
+on land 1's painted floor beside his approved body (EN5-2), a window a sheet, at 100 percent and at 300, in the upright phone at 200 (the lead's
 order of Dec 5, 2026, 3:44 AM MT). The standard is a part of its own (assets-src/body-la1-warchief-standard/).
 
 Run: python3 assets-src/body-la1-skull-banner-warchief/first-sheet.py <window> <still> <px a L> <top strip's share> <the still in words>
@@ -33,7 +33,10 @@ LEFT = {'lie-1': 0.08}                             # where a key's anchor stands
 ALPHA_MIN, LEAP = 24, 0.12                         # as cut-keys.py: paint, and the leap of the paint's top where the banner begins
 SETS = ('rest', 'move')
 SAID = {'rest': 'rest', 'move': 'walk'}
-PAD, ZOOM = 10, 3
+PAD = 10
+# how large the second look is: 300 percent in the wide window; 200 in the upright phone, where 300 percent
+# puts the file over the limit of a proof file (MEASURED Dec 5, 2026: 3,777,071 bytes against 3,000,000)
+ZOOMS = {'wide': 3, 'phoneUpright': 2}
 CELL_W, CELL_H, FOOT = 1.2, 1.75, 0.94  # a cell in the plan's drawn lengths, and where the feet stand down it
 STEP, BLUE, DARK = 0.25, 30, 48          # the search of the floor's clean cuts, as first-sheet.py of the Brigand Quarrelmaster
 GREY = 16                                # and a pixel whose channels lie this close together is a mark's line or its pale wash, not the floor's
@@ -100,6 +103,7 @@ def row_of(cells):
 
 
 def main():
+    ZOOM = ZOOMS[sys.argv[1]]
     window, still_file, px_l, top_share, still_words = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), sys.argv[5]
     part = json.load(open(os.path.join(HERE, 'part.json')))
     drawn_l = plan_length()
@@ -184,7 +188,7 @@ def main():
         f'PROVED before this sheet was written: the {len(names) + len(flags)} keys are {len(seen)} different pictures; every cell differs from its bare floor; the approved figure\'s body is the plan\'s length within 1 px; {cuts} clean cuts of the floor searched, the palest and the darkest are two places.',
         STATUS,
     ])
-    stem = f'Dusk Knight - Work In Progress - {NAME} rest and walk and his standard, first sheet, {WINDOWS[window]}, at the game size on the painted floor of land 1 beside {REF}, 100 percent and 300'
+    stem = f'Dusk Knight - Work In Progress - {NAME} rest and walk and his standard, first sheet, {WINDOWS[window]}, at the game size on the painted floor of land 1 beside {REF}, 100 percent and {ZOOM}00'
     folder = os.path.join(HERE, 'proof')
     os.makedirs(folder, exist_ok=True)
     for old in os.listdir(folder):

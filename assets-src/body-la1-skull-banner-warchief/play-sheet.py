@@ -22,8 +22,8 @@ sys.path.insert(0, os.path.join(HERE, '..', 'body-common'))
 import differ as D   # noqa: E402
 import sheet as S    # noqa: E402
 
-SMALL = (-90, -200, 130, 50)      # a cell at 100 percent, from the feet
-LARGE = (-90, -165, 130, 45)      # a cell at 300 percent, from the feet
+SMALL = (-90, -245, 130, 50)      # a cell at 100 percent, from the feet
+LARGE = (-90, -240, 130, 45)      # a cell at 300 percent, from the feet
 WIDTH, LABEL, BACK = 2640, 28, (14, 14, 14)
 WINDOW = 'wide window'
 

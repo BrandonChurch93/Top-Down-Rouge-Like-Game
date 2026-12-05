@@ -1,0 +1,82 @@
+{
+ "window": "phoneUpright",
+ "pxPerL": 96.44169222903547,
+ "drawnL": 1.85,
+ "planPx": 178.4,
+ "approvedPx": 179,
+ "cellPx": [
+  214,
+  312
+ ],
+ "still": {
+  "file": "out/work/giants/pb-phone/stills/la1-5-none-seed-0-phone-upright-s10336-phoneUpright.png",
+  "sha256": "390c93291acdd08bb178becc01103cc7f00d16c227c2b71e9f7df7229749133f",
+  "said": "the upright phone as the game drew it on level LA1.5, the game of main 5c6048991dc6201c6fff1fdd63265e876e0c529c with my branch over it, my ride out/work/giants/pb-phone/la1-5-none-seed-0-phone-upright.json at tick 10156"
+ },
+ "floor": {
+  "palest": {
+   "atPx": [
+    0,
+    1510
+   ],
+   "luminance": 0.29109919264912876
+  },
+  "darkest": {
+   "atPx": [
+    156,
+    730
+   ],
+   "luminance": 0.26449885857142785
+  }
+ },
+ "cutsSearched": 103,
+ "keysPx": {
+  "rest-1": [
+   130,
+   186
+  ],
+  "rest-2": [
+   131,
+   180
+  ],
+  "rest-3": [
+   118,
+   189
+  ],
+  "move-1": [
+   134,
+   176
+  ],
+  "move-2": [
+   121,
+   175
+  ],
+  "move-3": [
+   125,
+   177
+  ],
+  "move-4": [
+   124,
+   176
+  ],
+  "stand-1": [
+   80,
+   253
+  ],
+  "stand-2": [
+   81,
+   253
+  ],
+  "stand-3": [
+   96,
+   253
+  ],
+  "lie-1": [
+   189,
+   59
+  ]
+ },
+ "tree": "TREE: e5ebb555ac9c2c7df30d998e707b9ab270280db2, with 3 uncommitted file(s) of src/ or assets-src/",
+ "sheet": "Dusk Knight - Work In Progress - Skull-Banner Warchief rest and walk and his standard, first sheet, upright phone, at the game size on the painted floor of land 1 beside EN5-2, 100 percent and 200 - 2698x3240.jpg",
+ "bytes": 2599206
+}

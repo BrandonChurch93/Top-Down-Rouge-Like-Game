@@ -89,28 +89,41 @@ describe('the Warchief\'s standard: a part of the boss with a painter of its own
     expect(standardKeyAt({ ...body, ripple: [] }, 0)).toBeNull();
   });
 
-  it('lays the shadow, the key and its edge about the pole\'s foot, at the painted size where the item\'s size is the data\'s radius', () => {
+  it('lays the shadow, the key and its edge with the pole\'s foot on the rim of its own circle, on the side it faces, at the painted size where the item\'s size is the data\'s radius', () => {
     const look = edgeAndShadow();
     const { calls, sink } = sinkOf(0);
     standardPainter(body, book)(itemOf(), sink);
+    const x = 3 + body.radiusL;
+    expect(body.radiusL).toBeGreaterThan(0);
     expect(calls).toEqual([
-      { by: 'picture', frame: SHADOW_FRAME, numbers: [3, 4, 2 * body.shadowShare, 0.5 * body.shadowShare, 0, look.shadowRgb, look.shadowAlpha, 0.5, 0.5] },
-      { by: 'picture', frame: `${P}/stand-1`, numbers: [3, 4, 2, 4, 0, 0xffffff, 1, 0.5, 0.875] },
-      { by: 'picture', frame: `${P}/edge-stand-1`, numbers: [3, 4, 2.25, 4.25, 0, 0xffffff, 1, 0.5, 0.9375] },
+      { by: 'picture', frame: SHADOW_FRAME, numbers: [x, 4, 2 * body.shadowShare, 0.5 * body.shadowShare, 0, look.shadowRgb, look.shadowAlpha, 0.5, 0.5] },
+      { by: 'picture', frame: `${P}/stand-1`, numbers: [x, 4, 2, 4, 0, 0xffffff, 1, 0.5, 0.875] },
+      { by: 'picture', frame: `${P}/edge-stand-1`, numbers: [x, 4, 2.25, 4.25, 0, 0xffffff, 1, 0.5, 0.9375] },
     ]);
   });
 
-  it('never turns with the facing and is drawn whole while it is no target; a larger target is drawn larger by its share', () => {
+  it('stands on the side it faces, mirrored with it, never over the place the rules give it (where the Warchief stands when he plants it); it is drawn whole while it is no target; a larger target is drawn larger by its share', () => {
     const run = (over: Record<string, unknown>): Call[] => { const s = sinkOf(body.hold); standardPainter(body, book)(itemOf(over), s.sink); return s.calls; };
     const plain = run({});
     expect(plain[1]!.frame).toBe(`${P}/stand-${body.ripple[1]}`);
-    expect(run({ facing: -1 })).toEqual(plain);
+    // facing the other way: the pole as far on the other side of the rules' place, the picture mirrored (the shadow is the same both ways)
+    const left = run({ facing: -1 });
+    expect(left.map((c) => c.frame)).toEqual(plain.map((c) => c.frame));
+    left.forEach((c, i) => {
+      expect(c.numbers[0]! - 3).toBeCloseTo(-(plain[i]!.numbers[0]! - 3), 9);
+      expect(c.numbers[1]).toBe(plain[i]!.numbers[1]);
+      expect(c.numbers[2]).toBeCloseTo((i === 0 ? 1 : -1) * plain[i]!.numbers[2]!, 9);
+      expect(c.numbers.slice(3)).toEqual(plain[i]!.numbers.slice(3));
+    });
+    // no picture of it is laid with its anchor on the rules' place
+    for (const c of [...plain, ...left]) expect(Math.abs(c.numbers[0]! - 3)).toBeCloseTo(body.radiusL, 9);
     expect(run({ flags: FLAG.untargetable })).toEqual(plain);
     const twice = run({ size: 2 * body.radiusL });
     twice.forEach((c, i) => {
       expect(c.numbers[2]).toBeCloseTo(2 * plain[i]!.numbers[2]!, 9);
       expect(c.numbers[3]).toBeCloseTo(2 * plain[i]!.numbers[3]!, 9);
-      expect(c.numbers.slice(0, 2)).toEqual(plain[i]!.numbers.slice(0, 2));
+      expect(c.numbers[0]! - 3).toBeCloseTo(2 * (plain[i]!.numbers[0]! - 3), 9);
+      expect(c.numbers[1]).toBe(plain[i]!.numbers[1]);
     });
     // an item of no size is drawn at the painted size
     expect(run({ size: 0 })).toEqual(plain);
@@ -121,9 +134,9 @@ describe('the Warchief\'s standard: a part of the boss with a painter of its own
     const run = (flashing: string | undefined, over: Record<string, unknown>, now = 0, word = true): Call[] => { const s = sinkOf(now, flashing, word); standardPainter(body, book)(itemOf({ flags: FLAG.flash, ...over }), s.sink); return s.calls; };
     const on = run(undefined, {});
     expect(on).toHaveLength(4);
-    expect(on[3]).toEqual({ by: 'shapeOf', frame: `${P}/stand-1`, numbers: [3, 4, 2, 4, 0, 0xffffff, 1, 0.5, 0.875] });
+    expect(on[3]).toEqual({ by: 'shapeOf', frame: `${P}/stand-1`, numbers: [3 + body.radiusL, 4, 2, 4, 0, 0xffffff, 1, 0.5, 0.875] });
     const reduced = run('reduced', { hitAt: 0 });
-    expect(reduced[3]).toEqual({ by: 'shapeOf', frame: `${P}/stand-1`, numbers: [3, 4, 2, 4, 0, tint.rgb, tint.alpha, 0.5, 0.875] });
+    expect(reduced[3]).toEqual({ by: 'shapeOf', frame: `${P}/stand-1`, numbers: [3 + body.radiusL, 4, 2, 4, 0, tint.rgb, tint.alpha, 0.5, 0.875] });
     expect(run('reduced', { hitAt: 0 }, tint.ticks)).toHaveLength(3);
     expect(run('off', {})).toHaveLength(3);
     // no flag, no shape
