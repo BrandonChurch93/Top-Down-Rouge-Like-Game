@@ -7,7 +7,14 @@
 // let go; a hand of cards answered by its first card and a chest collected, each on the first step the rules
 // take it; the revive prompt answered Rise again when its guard is over; then `--after` ticks more. The rules
 // hand the ride back as a replay (sim.replay()), which `npm run view` draws in the game's own page.
-//   node src/world/rider/dev/wall-ride.mjs --level LA1.3 [--replay replays/la1-1-all-seed-0.json] [--window wide] [--after 120] [--limit 40000] --out out/work/rider/wall/<name>.json
+//   node src/world/rider/dev/wall-ride.mjs --level LA1.3 [--replay replays/la1-1-all-seed-0.json] [--window wide] [--after 120] [--limit 40000] [--steer "0,-1;-1,0"] --out out/work/rider/wall/<name>.json
+// --steer <x>,<y>[;<x>,<y>...]: the ways the stick is held one after the other, each -1, 0 or 1 of the stick's whole
+// tilt (x to the right, y down the screen); the default 0,-1 is straight up, to the top wall. Each way is held until
+// he has stood in one place through a whole second, then the next is taken; after the last the stick is let go.
+// "0,-1;-1,0" rides up to the top wall and then left along it into the UPPER LEFT CORNER. A thing of the map can hold
+// him as a wall does (a diagonal ride of LA1.3 stops at one, 11 L short of the corner): the facts carry the rules' own
+// bounds, and the still's script proves which walls hold him. --steer none: the stick is never touched; he stands where the
+// level begins, in the open, and the ride needs no wall (the still of the Revive prompt in the open, row O907).
 // It types no number of the game and reaches no rule and no pixel: a dev tool of the proof.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,6 +31,11 @@ const from = typeof a.replay === 'string' ? a.replay : 'replays/la1-1-all-seed-0
 const windowName = typeof a.window === 'string' ? a.window : 'wide';
 const after = typeof a.after === 'string' ? Number(a.after) : 120;
 const limit = typeof a.limit === 'string' ? Number(a.limit) : 40000;
+const ways = a.steer === 'none' ? [] : (typeof a.steer === 'string' ? a.steer : '0,-1').split(';').map((one) => one.split(',').map(Number));
+if (ways.some((way) => way.length !== 2 || way.some((v) => v !== -1 && v !== 0 && v !== 1) || (way[0] === 0 && way[1] === 0))) {
+  console.error('wall ride: --steer is <x>,<y>[;<x>,<y>...], each -1, 0 or 1, no way both 0');
+  process.exit(1);
+}
 const ts = await openTs();
 try {
   const levels = await ts.load('bots/levels-ride.ts');
@@ -46,15 +58,18 @@ try {
   const start = { ...structuredClone(file.start), level: a.level, firstRun: false, view: window.view };
   const made = sim.createSim(start, file.seed, window.capRow, sim.buildModules(), { data, buildCommit: commit });
   const hz = stepHz();
-  const UP = { type: 'steer', x: 0, y: -(sim.STEER_GRID ?? grid.STEER_GRID) };
+  const whole = sim.STEER_GRID ?? grid.STEER_GRID;
+  const held = (way) => ({ type: 'steer', x: way[0] * whole, y: way[1] * whole });
+  const UP = ways.length ? held(ways[0]) : null;
+  let phase = 0;
   const state = made.state;
-  let played = 0, stood = 0, wallStep = null, promptStep = null, riseStep = null, last = { x: NaN, y: NaN, tick: -1 };
-  const facts = { level: a.level, window: windowName, from, seed: file.seed, capRow: window.capRow, view: window.view };
+  let played = 0, stood = 0, wallStep = ways.length ? null : 0, promptStep = null, riseStep = null, last = { x: NaN, y: NaN, tick: -1 };
+  const facts = { level: a.level, window: windowName, from, seed: file.seed, capRow: window.capRow, view: window.view, steer: ways, holds: [], hz: stepHz(), startAt: { x: state.rider.pos.x, y: state.rider.pos.y } };
   while (played < limit && state.run.end === null && (riseStep === null || state.clock.tick < facts.riseTick + after)) {
     const overlay = state.run.overlay;
     const due = overlay !== null && state.run.gateTick >= overlay.inputFrom;
     const given = [];
-    if (played === 0) given.push(UP);
+    if (played === 0 && UP !== null) given.push(UP);
     if (due && overlay.kind === 'hand') given.push({ type: 'pick', position: 0 });
     else if (due && overlay.kind === 'chest') given.push({ type: 'prompt', prompt: 'chestCollect' });
     else if (due && overlay.kind === 'revive') { given.push({ type: 'prompt', prompt: 'revive', rise: true }); promptStep = played; }
@@ -62,14 +77,26 @@ try {
     if (wallStep === null && state.clock.tick !== last.tick) {
       stood = state.rider.pos.x === last.x && state.rider.pos.y === last.y ? stood + 1 : 0;
       last = { x: state.rider.pos.x, y: state.rider.pos.y, tick: state.clock.tick };
-      if (stood >= hz) { wallStep = played; given.push({ type: 'steer', x: 0, y: 0 }); facts.wall = { step: played, tick: state.clock.tick, x: last.x, y: last.y }; }
+      if (stood >= hz) {
+        facts.holds.push({ way: ways[phase], step: played, tick: state.clock.tick, x: last.x, y: last.y });
+        phase += 1; stood = 0;
+        if (phase < ways.length) given.push(held(ways[phase]));
+        else { wallStep = played; given.push({ type: 'steer', x: 0, y: 0 }); facts.wall = { step: played, tick: state.clock.tick, x: last.x, y: last.y }; }
+      }
     }
     const report = made.step(given);
     played += 1;
     if (report.events.some((e) => e.type === 'revived')) { riseStep = played; facts.riseStep = played; facts.riseTick = state.clock.tick; facts.riseAt = { x: state.rider.pos.x, y: state.rider.pos.y }; facts.safetyUntil = state.rider.safetyUntil; }
   }
+  if (!ways.length) facts.wall = { step: 0, tick: 0, x: facts.startAt.x, y: facts.startAt.y };
   if (wallStep === null) throw new Error(`he came to no wall within ${played} steps (at ${JSON.stringify(state.rider.pos)})`);
   if (riseStep === null) throw new Error(`no rise within ${played} steps: wall ${JSON.stringify(facts.wall)}, health ${state.rider.hp}, end ${JSON.stringify(state.run.end)}`);
+  // who stands by him at the ride's end: every body of the rules within NEAR of his place (its form, health and where from him),
+  // so a still's script can say whose a bar over his head is; NEAR is this tool's own pick, in L, no number of the game
+  const NEAR = 3;
+  facts.nearAtEnd = state.enemies.filter((e) => Math.hypot(e.pos.x - state.rider.pos.x, e.pos.y - state.rider.pos.y) <= NEAR)
+    .map((e) => ({ body: e.body, form: e.form, hp: e.hp, maxHp: e.maxHp, dx: e.pos.x - state.rider.pos.x, dy: e.pos.y - state.rider.pos.y }));
+  facts.bounds = state.field.bounds ?? null;   // the rules' own walls, for a still that must prove which walls hold him
   facts.steps = played; facts.endTick = state.clock.tick; facts.promptStep = promptStep; facts.end = state.run.end;
   fs.mkdirSync(path.dirname(at(a.out)), { recursive: true });
   fs.writeFileSync(at(a.out), `${JSON.stringify(made.replay())}\n`);
