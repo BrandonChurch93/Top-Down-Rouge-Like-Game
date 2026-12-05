@@ -11,6 +11,7 @@ import { WORD_PICKS_HEADER, WordPickError, readWordPicks } from '../lib/wordpick
 const tableName = 'pipeline/words.picks.tsv';
 const tableText = fs.readFileSync(path.join(ROOT, tableName), 'utf8');
 const text = loadData('text.json'), prov = loadData('provenance/text.json');
+const views = loadData('views.json'), viewsProv = loadData('provenance/views.json');
 const picked = Object.keys(prov).filter((k) => prov[k].source === 'pick');
 const planStrings = Object.fromEntries(Object.entries(text.strings).filter(([k]) => !picked.includes(k)));
 const refuses = (f, re) => assert.throws(f, (e) => e instanceof WordPickError && re.test(e.message), String(re));
@@ -26,22 +27,40 @@ test('word picks: every row of the table is a string of the data with the row as
     const p = prov[key], cells = lines[p.line - 1].split('\t');
     assert.equal(p.file, tableName, key);
     assert.deepEqual([cells[0], cells[1]], [key, text.strings[key]], key);
-    assert.ok(p.status.startsWith('PICK') && p.pick.startsWith('PICK: ') && p.pick === cells[2], key);
+    assert.equal(p.fills, cells[2], key);
+    assert.ok(p.status.startsWith('PICK') && p.pick.startsWith('PICK: ') && p.pick === cells[3], key);
     assert.ok(!Object.hasOwn(planStrings, key), key);
   }
   // every other string of the data is the plan's, as before
   for (const k of Object.keys(planStrings)) assert.ok(prov[k].file !== tableName && prov[k].source !== 'pick', k);
 });
 
+test('word picks: a row whose cell fills holds the record\'s mark of the sentence lines is a sentence key of the line rule, by its row', () => {
+  const rule = viewsProv.lineBreakRules.sentenceKeys, lines = tableText.split('\n');
+  const marked = picked.filter((k) => prov[k].fills.includes(rule.mark));
+  for (const key of marked) {
+    assert.ok(views.lineBreakRules.sentenceKeys.includes(key), key);
+    assert.deepEqual([rule.keys[key].file, rule.keys[key].line], [tableName, prov[key].line], key);
+    assert.ok(lines[prov[key].line - 1].split('\t')[2].includes(rule.mark), key);
+  }
+  // and no other pick is one: a sentence key that is a pick carries the mark in its own row
+  for (const key of picked.filter((k) => !marked.includes(k))) assert.ok(!views.lineBreakRules.sentenceKeys.includes(key) || rule.keys[key].how.startsWith('the same words as '), key);
+  // the mark is the record's own words, read from the record's line and never typed here
+  assert.equal(rule.file, 'research/round7/compose/dk/strings.py');
+  assert.ok(rule.markLine > 0 && rule.mark.length > 0);
+});
+
 test('word picks: the reader stops by name', () => {
   const head = WORD_PICKS_HEADER.join('\t') + '\n';
-  const row = (o = {}) => [o.key ?? 'zz.test.words', o.words ?? 'Some words.', o.source ?? 'PICK: a test'].join('\t') + '\n';
+  const row = (o = {}) => [o.key ?? 'zz.test.words', o.words ?? 'Some words.', o.fills ?? 'Where the words stand', o.source ?? 'PICK: a test'].join('\t') + '\n';
   const made = (t, known = {}, cards = new Set()) => readWordPicks({ path: 'a.tsv', text: t }, known, cards);
   assert.deepEqual(made(head + row()).strings, { 'zz.test.words': 'Some words.' });
   assert.deepEqual(made(head).order, []);
   refuses(() => made(head.replace('words', 'word') + row()), /the header must be/);
   refuses(() => made(head + row().replace(/\t[^\t]*\n$/, '\n')), /a row needs/);
   refuses(() => made(head + row({ words: '' })), /a row needs/);
+  refuses(() => made(head + row({ fills: '' })), /a row needs/);
+  assert.equal(made(head + row({ fills: 'Under `zz.test.other`' })).provenance['zz.test.words'].fills, 'Under `zz.test.other`');
   refuses(() => made(head + row({ key: 'Words' })), /is no text key/);
   refuses(() => made(head + row({ key: 'words' })), /is no text key/);
   refuses(() => made(head + row() + row()), /stands on two rows/);

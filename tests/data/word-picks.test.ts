@@ -7,25 +7,40 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { strings } from '../../src/data/index';
 import textProvenance from '../../src/data/provenance/text.json';
+import viewsProvenance from '../../src/data/provenance/views.json';
+import { views } from '../../src/data/index';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test that reads a carried file names its own time limit.
 const READS_CARRIED_FILES_MS = 60_000;
 const TABLE = 'pipeline/words.picks.tsv';
-const prov = textProvenance as unknown as Record<string, { file: string; line: number; source?: string; status?: string; pick?: string } | undefined>;
+const prov = textProvenance as unknown as Record<string, { file: string; line: number; source?: string; status?: string; fills?: string; pick?: string } | undefined>;
 const held = strings as unknown as Record<string, string | undefined>;
 
 describe('the words laid as marked picks', () => {
   const [head, ...rows] = readFileSync(new URL(`../../${TABLE}`, import.meta.url), 'utf8').split('\n').filter((l) => l !== '');
   it('are strings of the data, each with its row as its source and the mark of a pick', () => {
-    expect(head!.split('\t').slice(0, 2)).toEqual(['key', 'words']);
+    expect(head!.split('\t')).toEqual(['key', 'words', 'fills', 'source']);
     expect(rows.length).toBeGreaterThan(0);
     rows.forEach((row, i) => {
-      const [key, words, source] = row.split('\t') as [string, string, string];
+      const [key, words, fills, source] = row.split('\t') as [string, string, string, string];
       expect(held[key], key).toBe(words);
-      expect(prov[key], key).toMatchObject({ file: TABLE, line: i + 2, source: 'pick', pick: source });
+      expect(prov[key], key).toMatchObject({ file: TABLE, line: i + 2, source: 'pick', fills, pick: source });
       expect(prov[key]!.status!.startsWith('PICK'), key).toBe(true);
       expect(source.startsWith('PICK: '), key).toBe(true);
     });
+  }, READS_CARRIED_FILES_MS);
+
+  it('start each sentence on a line where the row\'s cell fills holds the record\'s mark of the sentence lines', () => {
+    const rule = (viewsProvenance as unknown as { lineBreakRules: { sentenceKeys: { mark: string; keys: Record<string, { file: string; line: number } | undefined> } } }).lineBreakRules.sentenceKeys;
+    const sentenceKeys = views.lineBreakRules.sentenceKeys as readonly string[];
+    rows.forEach((row, i) => {
+      const [key, , fills] = row.split('\t') as [string, string, string];
+      if (!fills.includes(rule.mark)) return;
+      expect(sentenceKeys, key).toContain(key);
+      expect(rule.keys[key], key).toMatchObject({ file: TABLE, line: i + 2 });
+    });
+    // every sentence key that the plan's own rows do not mark is a row of the table
+    for (const key of sentenceKeys) if (!prov[key]!.file.startsWith('game-plan/')) expect(rows.some((r) => r.split('\t')[0] === key && r.split('\t')[2]!.includes(rule.mark)), key).toBe(true);
   }, READS_CARRIED_FILES_MS);
 
   it('are the only strings that are not the plan\'s own', () => {

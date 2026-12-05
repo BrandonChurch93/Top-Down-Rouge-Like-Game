@@ -14630,6 +14630,11 @@
     "sentenceKeys": {
       "file": "research/round7/compose/dk/strings.py",
       "keys": {
+        "menu.land.refused_notice": {
+          "file": "pipeline/words.picks.tsv",
+          "how": "the cell Fills of the key's row holds \"Each sentence starts a line\"",
+          "line": 3
+        },
         "run.teach.first_chest": {
           "alsoNamedAt": 908,
           "file": "game-plan/GAME-PLAN-text.md",

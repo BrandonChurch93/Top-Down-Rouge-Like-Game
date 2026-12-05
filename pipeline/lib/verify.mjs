@@ -94,10 +94,10 @@ export function verifyData(dataDir, root, overridesFile) {
     strings++;
     const p = textProv[key];
     const line = p ? lineOf(p.file, p.line) : undefined;
-    // A string laid as a marked pick (pipeline/words.picks.tsv) is held against its row: the key, the words, the mark.
+    // A string laid as a marked pick (pipeline/words.picks.tsv) is held against its row: the key, the words, what they fill, the mark.
     if (p?.source === 'pick') {
       const cells = (line ?? '').split('\t');
-      if (cells[0] !== key || cells[1] !== value || cells[2] !== p.pick || !String(p.pick).startsWith('PICK: ') || String(p.file).startsWith('game-plan/')) differ.push({ name: key, why: 'the row of the picks does not hold the key, the words and the mark' });
+      if (cells[0] !== key || cells[1] !== value || cells[2] !== p.fills || cells[3] !== p.pick || !String(p.pick).startsWith('PICK: ') || String(p.file).startsWith('game-plan/')) differ.push({ name: key, why: 'the row of the picks does not hold the key, the words, what they fill and the mark' });
       continue;
     }
     if (!line || !line.includes('`' + key + '`') || !line.includes('`' + value + '`')) differ.push({ name: key, why: 'the plan line does not hold the key and the string' });
