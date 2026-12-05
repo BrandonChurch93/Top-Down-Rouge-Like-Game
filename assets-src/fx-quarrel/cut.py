@@ -70,7 +70,10 @@ def main():
             {'name': 'quarrel-mask', 'file': 'pieces/quarrel-mask.png', 'from': SHEET},
         ],
     }
-    json.dump(part, open(os.path.join(HERE, 'part.json'), 'w'), indent=2)
+    # THE PART WAITS: the packer reads `part.json` alone, and the game's packs are the sheets builder's to commit. Until the
+    # scene's seams for a shot land and the sheets builder packs the part, the file is `part.waits.json` (the packer
+    # does not read it, so the packs of the game stand as committed). Renamed to `part.json` in the rev that lays it.
+    json.dump(part, open(os.path.join(HERE, 'part.waits.json'), 'w'), indent=2)
     print(json.dumps(index))
 
 

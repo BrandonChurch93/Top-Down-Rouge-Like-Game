@@ -61,3 +61,9 @@ The whole quarrel is about three times as long as it is broad at its widest, and
 
 Painted in the style of image 1: painterly brush strokes, rich colour, crisp readable shapes, a thin dark brown-black painted outline round the whole object, lit softly and evenly from above. Its colours are dark wood brown, grey iron and tan feather only. No red, no crimson, no magenta, no pink and no purple anywhere, and no glow of any colour.
 ```
+
+## The part waits (Dec 5, 2026, 5:09 AM MT)
+
+- The packer's file is kept as `part.waits.json`, not `part.json`: the packer reads `part.json` alone, and with it `tests/world/sheets/held.test.ts` is red against the committed packs (MEASURED: six faults, "the source assets-src/fx-quarrel/part.json is not in pack.json; run npm run art" and five like it) until the sheets builder packs the part. The packs of the game are the sheets builder's to commit, and nothing of the quarrel is in the game before the scene's seams for a shot land. With the file renamed: `held.test.ts` and `pack.test.ts`, 23 passed (MEASURED).
+- To make the sheets' pack (a trial pack outside the repository): copy the file to `part.json` in a side tree and run the packer there.
+- It is renamed to `part.json` in the rev that lays the quarrel in the game, with the sheets builder's count of land 1's room after it.
