@@ -6,6 +6,37 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LANDRULES rev 27, BEGUN and not handed in: the two giants in the real loop (Dec 5, 2026, 5:33 AM MT)
+
+`src/data/MANIFEST.json` not moved by me. Tests only; no line of src. Branch agent/land-rules-giant-loop
+291d787d6b1a8f772867e82d0c317d6fdb035dbd, two commits over rev 26 (b1c2db72), the trailer on each.
+The lead, 5:31 AM MT (STATED): "YES to the Giant Gloam Hound's copy in the real loop for the round after
+T47, red first on a branch from the main T47 lands on; the scratch join stays unpushed."
+
+- `tests/sim/enemies/glamour.giant.loop.test.ts` (3 tests) and `formation.giant.loop.test.ts` (1 test):
+  createSim with every real module on the level of the data that holds the giant, from one tick before
+  the fight's mark. RED BY DESIGN on this branch, MEASURED 4 of 4 red (no copy; 17 lanes, 0 along an
+  axis): a main without the enemies' door and the boss's asking offers a giant no copy and no axis.
+- MEASURED green, 4 of 4, on a SCRATCH JOIN in my clone that was never pushed: b1c2db72 + the enemies'
+  door de68bf27dd0f677f5de47fe11a4619f165f5d7f1 + the boss's asking
+  8b1ec86e7c24be01992019f675fb74be25864f8e (merged clean; tsc 0; my 7 older files and D's land-rule-door
+  227 of 227; J's land-rule-ask 63 of 63). Not a whole run.
+- READINGS printed by those tests on the join (held only as "at least one"): a weapon's touch alone pops
+  the giant's copy for 6 of 18 weapons (cinder_hatchets, fireball, frost_horn, greatsword, plague_mire,
+  spiked_flail); 17 lanes told, 17 along an axis, 11 away from the way at the knight.
+- STATED, probes of mine I did not keep, on the same join: (a) on every tick of a giant's tell, the added
+  attack's place too, the rule reads the giant as in a card (ruleland.ts, giantInCard), so J's row "the
+  inherited card told in the place of the added attack asks the aim and never the start" fits by itself;
+  (b) through the boss's STRIKE the rule reads the giant as in a card on few ticks (the Ram: 180 of 756 at
+  place 0, none at place 1), so "a travelling axis Ram, through the end of its pattern" (l.605) is not
+  counted through the travel; no other body stood in the ring in that ride, so nothing read the count.
+  My cure for a later round, mine alone: formation.ts answers the door's `ended`.
+- ONE ROW, J's and mine (J 56, 5:05 AM; the lead's YES 5:31 AM to leave it this round): where a giant's
+  turned aim fails J's check and the plain Ram runs, the formation's note counts one instance and one lane
+  too many until that Ram's hazard is spent.
+- NEXT: when T47's main is named, merge it into agent/land-rules-giant-loop, the 4 tests green, tsc 0, and
+  hand in for the round after.
+
 ## LANDRULES rev 26: a weapon's touch pops the Fae Glamour copy, the map's row O580 (Dec 5, 2026; HANDED IN 5:18 AM MT for T47)
 
 `src/data/MANIFEST.json` not moved by me. This entry stands on agent/land-rules-grace alone (the report's
