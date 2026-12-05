@@ -42,9 +42,12 @@ const GIANTS = "the giants' painter's: ordered of it by the lead for T46 (the le
  */
 const NOT_YET: Readonly<Record<string, string>> = Object.fromEntries([
   ...[
-    // in a pack today (the first land's, the fourth's)
+    // in a pack today (the first land's, the fourth's, the fifth's)
     'body-la1-giant-battering-rammer', 'body-la1-giant-boar-raider', 'body-la1-giant-gargoyle-hound', 'body-la1-ironclad-captain', 'body-la1-siege-breaker-ogre',
     'body-la4-giant-jackal-raider', 'body-la4-giant-sand-skitterer', 'body-la4-giant-sandstone-golem',
+    // the fifth land's three, in its pack since T45's main 739c642a (Dec 5, 2026, 2:19 AM MT): they landed beside this test,
+    // which went red on the union by them (MEASURED 2:24 AM MT on the merge f9d8d518: 29, 32 and 35 makeable frames)
+    'body-la5-giant-frost-draugr', 'body-la5-giant-glacial-ram', 'body-la5-giant-snow-stalker',
     // named for a pack in assets-src/ and in no pack yet
     'body-la1-battering-rammer', 'body-la1-houndmaster',
     'body-la2-giant-barkskin-treant', 'body-la2-giant-briar-thrall', 'body-la2-giant-dire-wolf',
@@ -112,6 +115,8 @@ function walkSource(root: string): FlashFound[] {
   return found;
 }
 
+/** The names of a list that no longer hold a makeable flash frame: what the round after takes off NOT_YET. */
+const listedNoMore = (listed: readonly string[], holds: ReadonlySet<string>): string[] => listed.filter((part) => !holds.has(part));
 const faults = (found: readonly FlashFound[]): string[] => found.filter((f) => f.makeable.length > 0 && NOT_YET[f.part] === undefined).map((f) => `${f.at}: ${f.part} names ${f.makeable.length} flash frames the draw can make (${f.makeable.slice(0, 3).join(', ')}, ...)`);
 const line = (what: string, found: readonly FlashFound[]): string => `flash out: ${what}: ${found.length} parts with flash frames; makeable ${found.reduce((n, f) => n + f.makeable.length, 0)} (${found.filter((f) => f.makeable.length > 0).map((f) => `${f.part} ${f.makeable.length}`).join(', ') || 'none'}); kept ${found.reduce((n, f) => n + f.kept.length, 0)} (${found.filter((f) => f.kept.length > 0).map((f) => `${f.part} ${f.kept.length}`).join(', ') || 'none'})`;
 
@@ -125,6 +130,19 @@ describe('the flash frames the draw can make, by discovery', () => {
   it('no part.json under assets-src/ names for a pack a flash frame the draw can make, but for the parts not yet out', () => {
     console.info(line('assets-src/', source));
     expect(faults(source)).toEqual([]);
+  });
+
+  // THE LIST CANNOT HIDE A BODY FOR GOOD (the lead, Dec 5, 2026, 2:26 AM MT: "one line of the test that names a listed body
+  // that no longer needs listing, as a NOTE, not a red"): a name of NOT_YET whose part.json names no makeable flash frame any
+  // more (or which has no part.json) is said here by name, so that the round after takes it off the list.
+  it('says, as a NOTE, each name of the list that no longer needs listing', () => {
+    const holds = new Set(source.filter((f) => f.makeable.length > 0).map((f) => f.part));
+    const done = listedNoMore(Object.keys(NOT_YET), holds);
+    for (const part of done) console.info(`flash out: NOTE: ${part} stands on NOT_YET and names no makeable flash frame any more: take it off the list`);
+    console.info(`flash out: NOT_YET names ${Object.keys(NOT_YET).length} parts; ${done.length} of them need no listing any more`);
+    // the note's own rule, on a made case: a listed name that holds one is not said, one that holds none is
+    expect(listedNoMore(['a', 'b'], new Set(['a']))).toEqual(['b']);
+    expect(done.every((part) => NOT_YET[part] !== undefined && !holds.has(part))).toBe(true);
   });
 
   it('no pack under public/assets/ names a flash frame the draw can make, but for the parts not yet out', () => {
