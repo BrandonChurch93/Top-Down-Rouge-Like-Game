@@ -2,6 +2,58 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE CARD'S COPY FREED AT A RIDE'S TELLING, BUILT ON ONE SWITCH (Dec 4, 2026, 5:22 PM MT)
+
+RULED by the lead, 5:04 PM MT: "YES, BUILD THE ONE PICK on origin/trial/t42 4948a563 for the round after, red
+first: at the ride's telling the loader frees the card's copy of the kit's rows of over and of every single
+picture, by the library's own call (the kit keeps the picture; it is laid again in the frame it is drawn);
+nothing a going or a standing ride draws is touched." "NOT the rows of run." "ONE CONDITION: the freeing hangs
+on ONE named word (a switch, on by default)."
+
+WHAT IS BUILT (branch agent/screens-3-packs, on origin/trial/t42 4948a563 by the merge 2a8808c28):
+- src/ui/paint.ts: `export const CARD_FREED_AT_RIDE = true` (THE SWITCH: one word, one line to turn off) and
+  `kitOf(register, io, frees = CARD_FREED_AT_RIDE)`. In `Kit.hold`, when the word told is a ride's and the
+  pictures of that time have come: for every picture the kit holds that `heldIn(register, 'run')` does not name
+  (the rows of over still held, and every single picture held), `texture.source.unload()`, the call the library
+  itself makes on a picture not drawn for 60 s. The kit keeps the picture and gives the same texture, so no part
+  is its stand-in; the library lays it on the card again in the frame that first draws it. A ride told again
+  (a screen of over behind a pause was closed) frees again. A single picture asked for after the telling is not
+  touched until a ride is next told. `over` and `menus` free nothing. No row of a ride is touched.
+- tests/ui/paint-card.test.ts, 9 tests, a clause each, on a made-up register (the library's call is counted by
+  the source's own event `unload`). RED FIRST: 157e59d75, 6 of 9 red, 5:07 PM MT. GREEN: 5efa1c220, 9 of 9.
+  The red control is the switch off: a ride told frees nothing.
+
+NAMED FAULT (the lead's words): the frame in which the pictures of over are laid again was measured on software
+GL alone (no cost seen over the spread of the frames; 3 pictures, 0.5 MB, at Defeat on the upright phone); A
+PHONE'S TIME IS UNKNOWN. The answer to a phone's finding is one line: `CARD_FREED_AT_RIDE = false`.
+ALSO NAMED: (1) a single picture is freed with the rows of over, as picked and ruled ("of every single
+picture"); the screens of a standing ride that draw singles (Level up, the chest) lay them on the card again in
+their first frame, as they do today after the library's 60 s. The HUD's one single (0.5 MB) is laid again in the
+ride's first frame. (2) In the register committed on this head `floor.iron` (6 MB) is a row of over and is
+Level up's frame's floor: it is freed and laid again at Level up until the kit's c5199602 and the sheets' pack
+are on the head (then it is a ride's row and is not touched).
+
+THE PROOF, MEASURED 5:06 to 5:14 PM MT on my machine (niced; headless Chromium, software GL, NO CARD; the built
+page of each tree; the scratch probe of the entry below, not in the tree: every screen's first moment shown, so
+all pictures lie on the card; then the stored ride la1-1-none-seed-3 through `showcase.loadReplay`; MB held by
+the packs' builder's count; in every row the peak so far is the held of that row):
+                    the ride's first count / after Level up's first frames / after Defeat's first frames
+  upright phone  before (2a8808c28)  214.2 / 221.8 / 235.0     after (5efa1c220)  185.1 / 201.5 / 217.6
+  iPad           before              225.7 / 232.5 / 237.9     after              185.7 / 201.9 / 210.7
+  wide           before              224.7 / 228.3 / 235.0     after              184.8 / 197.8 / 207.9
+  sideways phone before              214.5 / 220.9 / 228.0     after              185.4 / 194.6 / 211.1
+At the ride's first count, after: kit rows of over 0 on the card in all four (before: 15 in 15.3, 17 in 24.4,
+28 in 24.3, 14 in 14.7 MB); singles 1 in 0.5 (before 25 in 14.3, 28 in 16.1, 28 in 16.1, 26 in 14.9); kit rows
+of run as before (76 in 50.3, 79 in 50.4, 78 in 50.0, 79 in 50.4). No page error in any of the eight.
+The first frames, ms, one sample each (the "before" samples were taken beside a vitest file and tsc of mine and
+are NOT a clean time; the "after" four ran with nothing beside): Level up before 1,538 / 1,309 / 813 / 1,193,
+after 1,554 / 1,401 / 861 / 1,151 (upright, iPad, wide, sideways); Defeat before 1,503 (beside a vitest) / 865
+/ 611 / 804, after 795 / 848 / 520 / 745. Level up's first frame lays, after: upright 16.4 MB (7.7 before:
+floor.iron 6 MB and the hand's singles laid again), iPad 16.1 (6.8), wide 13.0 (3.7), sideways 9.2 (6.4).
+THE AIM OF 189 MB: the first count is under it in all four windows; the ride's peak (after Defeat) is not:
+207.9 to 217.6. What is over it then is the kit's rows of run (50 MB, ruled: stay) and what Level up and Defeat
+lay again.
+
 ## A MEASURE, NOTHING BUILT: THE CARD'S COPY FREED BY THE LOADER'S OWN HAND AT A RIDE'S TELLING (Dec 4, 2026, 5:02 PM MT)
 
 ASKED by the lead, 4:38 PM MT: "Can the loader free the card's copy of the kit's rows that a going ride never
