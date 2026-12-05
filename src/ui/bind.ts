@@ -6,6 +6,7 @@
 // or a shown name of the data. Where the rules hold no value yet, a line shows the dash the layouts
 // themselves use for "no value" and nothing is made up.
 import type { BossStage, State } from '../sim/contract/index';
+import { slotReady } from '../sim/cards/told';
 import { xpNeed } from '../sim/cards/xp';
 import { stepHz } from '../sim/contract/ticks';
 import type { RunUi } from './flow';
@@ -157,9 +158,11 @@ export function bindHud(elements: LayoutElement[], state: State): void {
       const m = el.name.match(new RegExp(`^${word} slot (\\d+)( .*)?$`));
       if (!m) continue;
       const slot = slots[Number(m[1]) - 1];
-      // The slot's ready frame and ready star: no evolution is told by the stubs. The slot's own parts (its
-      // picture, its rank pips) bear the slot's name too and are left to the slot.
-      if (m[2] !== undefined) { if (READY.test(m[2])) el.hidden = true; continue; }
+      // The slot's ready frame and ready star: shown where the rules' own door says the carried weapon stands
+      // ready to evolve (src/sim/cards/told.ts `slotReady`; the lead's ruling of Dec 5, 2026, 9:46 AM MT: the binder
+      // works out no rule), hidden everywhere else. The slot's own parts (its picture, its rank pips) bear the
+      // slot's name too and are left to the slot.
+      if (m[2] !== undefined) { if (READY.test(m[2]) && !(word === 'weapon' && slot !== undefined && slotReady(state, slot.item))) el.hidden = true; continue; }
       if (slot === undefined) { delete el.children; continue; }
       // A held slot the composed file left empty takes the parts of a slot the file filled (its picture and
       // its rank pips, in the slot's own box: every slot of a file has one size), of its own kind where the
@@ -173,6 +176,41 @@ export function bindHud(elements: LayoutElement[], state: State): void {
       setPips(kids(el).filter((k) => / rank pip /.test(k.name)), slot.rank);
     }
   }
+  layReady(elements, state);
+}
+
+/** A weapon's slot of the HUD by its place, and the pieces that tell it ready. */
+const weaponSlot = (place: number): string => `weapon slot ${place}`;
+const READY_PIECE = /^(weapon slot \d+) ready /;
+/** A box is its left and its top, then its width and its height: where the size begins among its numbers. */
+const SIZE_AT = 2;
+/**
+ * The ready frame and the ready star of a ready weapon's slot the composed file drew none on (a file draws them
+ * on the slot of its sample): copies of the file's own pair of another slot, moved by as much as the two slots
+ * stand apart (every slot of a file has one size), under this slot's name, in the pair's own list. No new form.
+ */
+function layReady(elements: LayoutElement[], state: State): void {
+  const all = [...each(elements)];
+  const first = all.find((el) => READY_PIECE.test(el.name));
+  const of = first?.name.match(READY_PIECE)?.[1];
+  if (first === undefined || of === undefined) return;
+  const list = listOf(elements, first);
+  const from = all.find((el) => el.name === of)?.box;
+  if (list === null || from === undefined) return;
+  const pair = list.filter((el) => el.name.startsWith(`${of} ready `));
+  state.build.weapons.forEach((slot, i) => {
+    const name = weaponSlot(i + 1);
+    const to = all.find((el) => el.name === name)?.box;
+    if (to === undefined || !slotReady(state, slot.item) || all.some((el) => el.name.startsWith(`${name} ready `))) return;
+    for (const piece of pair) {
+      if (piece.box === undefined) continue;
+      const copy = structuredClone(piece);
+      copy.name = piece.name.replace(of, name);
+      copy.box = piece.box.map((v, at) => (at < SIZE_AT ? v + (to[at] ?? 0) - (from[at] ?? 0) : v));
+      delete copy.hidden;
+      list.splice(list.indexOf(piece) + 1, 0, copy);
+    }
+  });
 }
 
 /** How full the experience bar is: the experience held toward the next run level over what that level costs. */

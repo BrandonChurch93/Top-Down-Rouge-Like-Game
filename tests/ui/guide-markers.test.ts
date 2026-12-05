@@ -8,6 +8,7 @@ import { createStore } from '../../src/app/store';
 import { proseNumber, settingWord } from '../../src/data/index';
 import type { Enemy, State } from '../../src/sim/contract/index';
 import { bound } from '../../src/ui/bound';
+import { DIMMED_STATE } from '../../src/ui/compose';
 import { bossMarkerForm, CHEST_MARKER, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, ELITE_MARKER, elitesToFind, guideMarkers, hudSafe, inSight, pinOnBorder } from '../../src/ui/edge-marker';
 import type { Side } from '../../src/ui/edge-marker';
 import { hudRowShare, TOP_PINS } from '../../src/ui/hud-top';
@@ -84,9 +85,10 @@ describe('the guide arrows to chests and elites', () => {
         expect(got.map((m) => m.name).sort()).toEqual([`${CHEST_MARKER}, ${side}`, `${ELITE_MARKER}, ${side}`].sort());
         const lying = side === 'top' || side === 'bottom';
         for (const marker of got) {
-          // Dimmer than the danger marks: the composer's own dim.
-          expect(marker.off).toBe(true);
           const chest = marker.name.startsWith(CHEST_MARKER);
+          // Dimmer than the danger marks: the elite's by the composer's own dim, the chest's by the styles' dimmed
+          // state on its plate (tests/ui/chest-marker.test.ts).
+          if (chest) { expect(marker.off).toBeUndefined(); expect((marker.children ?? []).map((child) => child.state)).toContain(DIMMED_STATE); } else expect(marker.off).toBe(true);
           const form = chest ? forms.chest : forms.elite;
           const [, , fw, fh] = form.box as [number, number, number, number];
           // The composed size; a marker that is not square lies along the way it points.
