@@ -2,10 +2,11 @@
 // data, the revealed notice and the next weapon to find. Every expectation is read from the data, the fixture
 // or the layout as carried.
 import '../fit/limit-files';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { count, each, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
-import { fusions, levels, weapons } from '../../../src/data/index';
+import { fusions, levels, views, weapons } from '../../../src/data/index';
 import { saveA, saveB } from '../../../src/ui/binders/fixtures/account';
 import { SHAPES, armouryMoment, entries, materialKey, recipesOf, sectionOf, wordsKey, bind, chosenIn, evolvedOf, foundAt, foundWeapons, isDark, isMet, nextToFind, pillHold, relicOf, screens, show, shownView, tilesOf } from '../../../src/ui/binders/codex_armoury';
 import { widths, wordWidth } from '../../../src/ui/own-words';
@@ -16,7 +17,7 @@ import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
 import owed from './codex_owed.json';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
-import { BACK, SECTION_CHIPS, TABS as TAB_SCREENS, closed, controlOf, linkOf, press } from '../../../src/ui/binders/codex_armoury';
+import { BACK, FOUND_KIND, SECTION_CHIPS, TABS as TAB_SCREENS, closed, controlOf, linkOf, press } from '../../../src/ui/binders/codex_armoury';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
 
@@ -365,3 +366,32 @@ describe('the road\'s Back on the Armoury (G, Dec 3, 2:23 AM: Back comes to the 
   });
 });
 
+// O1338 (the mapper's row; G2's mail of Dec 4, 2026, 11:07 PM MT): the binder typed the store's column
+// "Opened by" and read its cell by a pattern of its own. What opens an entry is the data's own view
+// (src/data/views.ts `views.unlocks`): its kinds, and for a weapon found on a level its land and level.
+describe('where a found weapon is found is the data\'s own view of what opens it (O1338)', () => {
+  const SOURCE = readFileSync(new URL('../../../src/ui/binders/codex_armoury.ts', import.meta.url), 'utf8');
+  const locks = views.unlocks.locks;
+  const byView = Object.keys(locks).filter((id) => locks[id]!.kind === FOUND_KIND);
+
+  it('the binder types no column of the plan\'s store', () => {
+    expect(SOURCE).not.toContain(views.unlocks.cell);
+  });
+
+  it('the kind the binder reads a find by is a kind of the view', () => {
+    expect(views.unlocks.kinds).toContain(FOUND_KIND);
+  });
+
+  it('every entry the view opens by a find is found at the view\'s land and level', () => {
+    expect(byView.length).toBeGreaterThan(0);
+    for (const id of byView) expect(foundAt(id), id).toEqual({ land: locks[id]!.land, level: locks[id]!.level });
+  });
+
+  it('an entry the view opens another way, or does not hold, is found on no level', () => {
+    for (const id of [...Object.keys(weapons), ...Object.keys(locks)]) if (!byView.includes(id)) expect(foundAt(id), id).toBeNull();
+  });
+
+  it('the found weapons are the entries the view opens by a find, each once', () => {
+    expect([...foundWeapons()].sort()).toEqual([...byView].sort());
+  });
+});

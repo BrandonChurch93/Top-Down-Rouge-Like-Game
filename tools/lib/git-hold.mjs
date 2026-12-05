@@ -120,3 +120,148 @@ export function layBlobs({ root, entries, copy }) {
   }
   return { files: entries.length, bytes, fault: null };
 }
+
+// ---- The list of what the gate's steps read from git by name, and the check of the list by git's own trace.
+//
+// The case (Dec 5, 2026, 4:05 AM MT, the rehearsal of the gate on main 739c642a in a clone that fetches
+// nothing by the way): M3 read FAIL by the clone alone, because pipeline/lib/build.mjs reads a file of the
+// planning record that the clone did not check out by `git show <the plan's commit>:<file>`, and no list of
+// the gate held that blob. The lead's row of 4:14 AM MT: "the list names every blob a gate line reads by git
+// show; say ... how the list is made so that the next such blob is found by the tool and not by a red."
+//
+// How the list is made. No path of it is typed here: each row takes its paths from the file its reader
+// takes them from, so a path a reader adds is on the list with the same commit:
+//   M3      the data's build and its tests read a source the clone lacks at the plan's commit: the sources
+//           are the keys of `sources` of the data's manifest, which the build itself writes;
+//   M3      the plan's check scripts, which the data's first tests run, read a picture the clone lacks from
+//           HEAD: the paths are the ones each script names in its own text (pathsNamedIn), those the commit
+//           holds (found by the trace below on Dec 5, 2026, 4:38 AM MT: thirteen pictures, on no list);
+//   M2      the register of parts reads four files from HEAD: the names are the register's own constants;
+//   LEVELS, HELD   the gate reads the riders' committed tables from HEAD: the names are the gate's own;
+//   M7, MARKS      as before (the copy of the plan's check; the ledger and the pictures' roots).
+// And the list is checked by every gate: the gate's steps run with git's own trace on (GIT_TRACE2_EVENT),
+// and at its end the gate reads which blobs `git show` and `git cat-file` were asked for by name, and names,
+// in a note of its own, each one that no row of the list held and that is not a file the clone checked out.
+// In a clone that fetches by the way such a read is green and is named; the next gate's list then holds it.
+
+/**
+ * The rows of the list: who reads, at which commit, which paths. A row whose paths could not be read carries
+ * the fault, and the others stand.
+ * @param {{ planCommit: string | null, sources: Record<string, { atPlanCommit?: boolean }> | null, parts: Record<string, unknown> | null, tables: { LEVELS: string, HELD: string }, checks: { file: string, text: string }[] | null }} m
+ *   sources: `sources` of the data's manifest; parts: what pipeline/parts.mjs exports; tables: the riders'
+ *   committed tables; checks: the plan's check scripts, each with its text
+ * @returns {{ step: string, reader: string, rev: string, paths: string[], named?: boolean, fault?: string }[]}
+ *   named: the paths are what a text names, and one that is no file of the commit is no fault
+ */
+export function gitReadList(m) {
+  const out = [];
+  {
+    const reader = 'npm run data: pipeline/lib/build.mjs and pipeline/tests/helpers.mjs, by git show of the plan\'s commit';
+    const fault = !m.planCommit ? 'the config names no commit of the plan (plan.commit)' : !m.sources || typeof m.sources !== 'object' ? 'the data\'s manifest has no `sources`' : null;
+    out.push({ step: 'M3', reader, rev: m.planCommit ?? 'HEAD', paths: fault ? [] : Object.keys(m.sources ?? {}).filter((p) => m.sources?.[p]?.atPlanCommit === true), ...(fault ? { fault } : {}) });
+  }
+  {
+    const reader = 'npm run data: the plan\'s check scripts, by git show of HEAD of a file each names by its path';
+    const fault = !m.checks || m.checks.length === 0 ? 'the plan\'s check scripts could not be read for the paths they name' : null;
+    out.push({ step: 'M3', reader, rev: 'HEAD', paths: [...new Set((m.checks ?? []).flatMap((c) => pathsNamedIn(c.text)))], named: true, ...(fault ? { fault } : {}) });
+  }
+  {
+    const reader = 'npm run parts -- --check: pipeline/parts.mjs, by git show of HEAD';
+    const names = ['METHOD_FILE', 'KIT_PARTS_FILE', 'STAND_INS_FILE', 'SCENE_STAND_INS_FILE'];
+    const none = names.filter((n) => typeof m.parts?.[n] !== 'string');
+    const fault = !m.parts ? 'pipeline/parts.mjs could not be read for the names of the files it reads' : none.length ? `pipeline/parts.mjs does not export ${none.join(', ')}` : null;
+    out.push({ step: 'M2', reader, rev: 'HEAD', paths: names.map((n) => m.parts?.[n]).filter((p) => typeof p === 'string'), ...(fault ? { fault } : {}) });
+  }
+  out.push({ step: 'LEVELS', reader: 'tools/gate.mjs, by git show of HEAD', rev: 'HEAD', paths: [m.tables.LEVELS] });
+  out.push({ step: 'HELD', reader: 'tools/gate.mjs, by git cat-file of HEAD', rev: 'HEAD', paths: [m.tables.HELD] });
+  return out;
+}
+
+/**
+ * The files a text names by a path of the repo: every quoted string that reads as a path from the repo's
+ * root to a file with an ending, past the heads `{REPO}/` and `git:HEAD:` the plan's check scripts write.
+ * What it gives is what a text names: whether the commit holds such a file is asked of the commit.
+ * @param {string} text @returns {string[]}
+ */
+export function pathsNamedIn(text) {
+  const out = new Set();
+  for (const m of String(text ?? '').matchAll(/(["'])((?:(?!\1)[^\n\\])*)\1/g)) {
+    const path = m[2].replace(/^\{REPO\}\//, '').replace(/^git:HEAD:/, '');
+    if (!path.includes('/') || /^[./]/.test(path) || path.includes('://') || /[{}]/.test(path) || !/\.[A-Za-z0-9]{1,5}$/.test(path)) continue;
+    out.add(path);
+  }
+  return [...out];
+}
+
+/** The calls of git, other than show and cat-file, that can read a blob the clone lacks: counted by name. */
+const CAN_READ_A_BLOB = ['diff', 'grep', 'archive', 'blame', 'checkout', 'restore', 'merge', 'cherry-pick', 'stash', 'apply', 'format-patch', 'difftool'];
+/** The options of git itself that take their value as the next word. */
+const TAKES_A_WORD = ['-c', '-C', '--git-dir', '--work-tree', '--namespace', '--exec-path', '--super-prefix', '--config-env'];
+const KINDS_OF_OBJECT = ['blob', 'tree', 'commit', 'tag'];
+
+/**
+ * The calls of git a run made, from git's own trace (GIT_TRACE2_EVENT: a line of JSON an event; a call's
+ * first event is `start`, with its words). The objects `git show` and `git cat-file` were asked for by name
+ * are read; a call that gives its objects by stdin is counted; so is a call that can read a blob by the way.
+ * @param {string} text
+ * Where git wrote who called it (`cmd_ancestry`, on Linux), a read carries the nearest caller that is not a
+ * shell or node itself: the step's own words, as `npm run data`.
+ * @returns {{ calls: number, reads: { sub: string, object: string, by?: string }[], byStdin: number, others: Record<string, number> }}
+ */
+export function tracedReads(text) {
+  const out = { calls: 0, reads: /** @type {{ sub: string, object: string, by?: string }[]} */ ([]), byStdin: 0, others: /** @type {Record<string, number>} */ ({}) };
+  /** @type {Map<string, { sub: string, object: string, by?: string }[]>} */
+  const bySid = new Map();
+  for (const line of String(text ?? '').split('\n')) {
+    if (!line.includes('"start"') && !line.includes('"cmd_ancestry"')) continue;
+    let e;
+    try { e = JSON.parse(line); } catch { continue; }
+    if (e?.event === 'cmd_ancestry' && Array.isArray(e.ancestry)) {
+      const by = e.ancestry.map(String).find((a) => !['git', 'node', 'sh', 'bash', 'dash', 'python3', 'python'].includes(a));
+      if (by) for (const r of bySid.get(e.sid) ?? []) r.by = by;
+      continue;
+    }
+    if (e?.event !== 'start' || !Array.isArray(e.argv)) continue;
+    out.calls += 1;
+    let i = 1;
+    while (i < e.argv.length && String(e.argv[i]).startsWith('-')) i += TAKES_A_WORD.includes(e.argv[i]) ? 2 : 1;
+    const sub = e.argv[i];
+    const rest = e.argv.slice(i + 1).map(String);
+    if (sub === 'show' || sub === 'cat-file') {
+      if (sub === 'cat-file' && rest.some((w) => w.startsWith('--batch'))) { out.byStdin += 1; continue; }
+      const end = rest.indexOf('--');
+      const words = (end < 0 ? rest : rest.slice(0, end)).filter((w) => !w.startsWith('-'));
+      // `git cat-file <kind> <object>`: the kind is no object.
+      const objects = sub === 'cat-file' && words.length > 1 && KINDS_OF_OBJECT.includes(words[0]) ? words.slice(1) : words;
+      for (const object of objects) { const r = { sub, object }; out.reads.push(r); bySid.set(e.sid, [...(bySid.get(e.sid) ?? []), r]); }
+    } else if (CAN_READ_A_BLOB.includes(sub)) out.others[sub] = (out.others[sub] ?? 0) + 1;
+  }
+  return out;
+}
+
+/**
+ * The reads of a trace that no row of the list held: a blob asked for by name, not held in the gate's first
+ * minutes and not a file this clone checked out. Each is named once, with how often it was asked for.
+ * @param {{ reads: { sub: string, object: string, by?: string }[], shaOf: (object: string) => string | null, held: Set<string>, checkedOut: (sha: string, object: string) => boolean, isBlob: (sha: string) => boolean | null }} m
+ *   shaOf: the object's name in git, null where there is none; held: the blobs the first minutes held;
+ *   isBlob: null where the clone does not hold the object at all
+ * @returns {{ object: string, sha: string, sub: string, calls: number, missing: boolean, by?: string }[]}
+ */
+export function offTheList(m) {
+  /** @type {Map<string, { object: string, sha: string, sub: string, calls: number, missing: boolean, by?: string }>} */
+  const off = new Map();
+  /** @type {Map<string, string | null>} */
+  const known = new Map();
+  for (const r of m.reads) {
+    if (!known.has(r.object)) known.set(r.object, m.shaOf(r.object));
+    const sha = known.get(r.object);
+    if (!sha || m.held.has(sha)) continue;
+    const seen = off.get(r.object);
+    if (seen) { seen.calls += 1; continue; }
+    if (m.checkedOut(sha, r.object)) continue;
+    const blob = m.isBlob(sha);
+    if (blob === false) continue;
+    off.set(r.object, { object: r.object, sha, sub: r.sub, calls: 1, missing: blob === null, ...(r.by ? { by: r.by } : {}) });
+  }
+  return [...off.values()];
+}

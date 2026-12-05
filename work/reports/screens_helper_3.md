@@ -2,6 +2,31 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE RIMS ON T47'S MAIN, WITH THE TURN'S BARE MOMENT (agent/screens-3-rims, the code 65dd22a44, the hand-in is the commit of this entry; written Sat Dec  5 11:06:46 MST 2026 by the machine's clock)
+
+The lead's rulings of Dec 5, 2026: 8:58 AM MT ("T47s main, the merge, the turns cure, ONE whole run alone, the hand-in") and 9:54 AM MT ("the rims 78c68ade on this main, ONE sha, your whole run alone"). Main 1fe21cdc (T47) is held by the merge dd15c5d27.
+
+WHAT THE SHA HOLDS, in order:
+1. THE RIMS' SWAP 78c68ade (O1446; mine: src/ui/paint.ts, src/ui/kit-register.ts, tests/ui/paint-rims.test.ts): on the six tracks whose row gives `rim`, `well_under` and `under`, the fill is drawn under the track's rim inside the grown shape; the row's `well_mask` is not read.
+2. THE KIT'S DROPPING CHILD 9f1d3910 (the kit builder's, held by a fast-forward: his KIT 36 f57c7189 and KIT 37, `MASK_BESIDE_RIM = false`): the six rows with a rim say no `well_mask` and their six files leave the pack. Nothing of pipeline/art, assets-src or public/assets is mine.
+3. THE MERGE of main 1fe21cdc (dd15c5d27). ONE conflict, src/ui/kit-register.ts, `addressesOf` and the `stays` of `heldIn`: main's window family (`inWindow(row, family)`) and the rims' `filesOf(row)`, both kept.
+4. THE TURN'S BARE MOMENT (the lead's yes of 8:01 AM MT, a row of its own, red first: 9dce46b51 red, 2 failed 34 passed; 65dd22a44 the cure). src/ui/paint.ts `hold`: the menus told at the menus, or first (a window that turned to another family), lets the pictures of the family left go AFTER the new family's have come, as a ride left already does. tests/ui/paint-window.test.ts: two clauses with a loader that answers when the test lets it (the old cut is given until the new has come; it goes when the new has come). G2 told at 10:01 AM MT (paint.ts was in its pen for O1280).
+
+MEASURED on 65dd22a44, the pack `npm run kit` makes on it in the tree (215 files, 25,976,151 B; not committed by me: the pack is the kit builder's to commit):
+- the whole `npm test`, ALONE (nothing beside it on my machine), niced: 1,290 files: 1,287 passed, 3 failed; 21,231 tests: 21,116 passed, 3 failed, 90 skipped, 6 expected fail, 16 todo; Sat Dec  5 10:02:26 to 11:06:01 MST (vitest 3,805.92 s). The three reds are the ledger's, below; nothing else red, no time-limit red. The disk's two minutes at 0 bytes (10:08 to 10:10 AM, the lead's mail of 10:14) left no ENOSPC line in the log.
+- tsc 0; build 0 (3,690 files, 120,506,215 B).
+- before the run: tests/ui paint-window, paint-hold, paint-over, paint-late, paint-title, paint-warm, paint-hold-ride 7 files 141 passed.
+
+THE LEDGER'S REDS, THREE, NOT TWO (not mine: pipeline/PICTURE-MEMORY.tsv, the committed ledger, is not made again against the pack `npm run kit` makes on this sha):
+- tests/doorways/picture-memory.test.ts, M12.8 "the ledger file is current";
+- tests/doorways/picture-forecast.test.ts, "the ledger holds the forecast of every land that has a pack";
+- tests/doorways/one-window.test.ts, THE TREE (came with T47's main; l.213: `expected 274 to be 281`, the rows of the ledger's file against the pack's).
+ON THE LANDED MAIN THEY DO NOT STAND: MEASURED at 11:06 AM MT on 1fe21cdc checked out whole, where `npm run kit` leaves the tree as committed (git status empty): the three files, 33 passed (at 10:01 AM MT the two files of then, 24 passed). They come with the kit's new pack (KIT 34 to 37 and the rims' dropped masks), and go when the ledger is made again on the kit's child (`node src/app/doorways/picture-memory.mjs`, the test's own word); the ledger and the pack are not mine to commit.
+
+STATED (probes of mine, no test holds the px): on the dropping child's pack 44 of 44 bar stills were px for px the swap's stills (9:20 AM MT, before the merge; not taken again on this sha).
+
+NOT DONE: no still on this sha; the live turn's stills (out/work/title-live-turn.mjs) not taken again after the cure; scroll.track showed no still difference (STATED); art, glow and wash fills on a rimmed track UNKNOWN; the look and the time on a real card UNKNOWN (SwiftShader only).
+
 ## THE SEAT, THE SHEET FIRST (branch agent/screens-3-seat, 2d6080708; NOT a hand-in; written Sat Dec  5 09:47:30 MST 2026 by the machine's clock)
 
 The lead's ruling of Dec 5, 2026, 8:58 AM MT: the seat (b), BY THE PAINTER; a sheet before the hand-in. The branch stands on the rims' swap (78c68ade) in the kit's dropping child 9f1d3910, with the kit's rows 4e9bc58e (`seat`) and 512d412f (`icons`) merged; main 5c604899.
@@ -35,6 +60,188 @@ MY OWN LIST OF FAULTS OF THE LOOK (the eye's, at 100 percent):
 6. The socket's picture is the kit's working picture, NOT APPROVED.
 
 NOT RUN on 2d6080708: the quick list, the whole npm test. tsc 0, build 0 (3,680 files, 120,796,463 B). UNKNOWN: the look on a real card.
+## THE TITLE'S PAINTING SHOWN: ONE CHILD ON trial/t47 0d29d5a0 (G3 TITLE ART)
+
+The lead's order of Dec 5, 2026, 7:34 AM MT, said again at 7:40 AM. Written Sat Dec  5 07:59:53 MST 2026 (the machine's clock).
+
+WHAT WAS WRONG (my scratch on the built page of 0d29d5a0, STATED: a probe, no test holds it): in the four judged
+windows the Title showed its lettering, RIDE and the words "ART OWED: Title painting"; every window asked all
+four `art.title.<family>.webp` and `art.title.rider.png`, and no texture of a painting's size stood on the card.
+Two causes: `committedKit()` was told no family (src/app/game.ts), so the kit fetched every family's painting;
+and nothing laid the part in the placeholder's box (src/ui/binders/title.ts binds nothing).
+
+WHAT THE CHILD HOLDS: the app builder's draft (screens_app_builder, mailed 7:35 AM MT, "take or leave"), taken
+WHOLE; the code is its, the measures below are mine.
+- src/app/title-art.ts (new): `withPaintings(file, has)` lays `art.title.<family>` in the placeholder's own box
+  and `art.title.rider` in the layer's box where the register holds the rows; the placeholder's look and its
+  words go. One place for the five screens whose files hold the placeholder (Title, Main menu, Resume panel,
+  the save's notices, the Abandon prompt).
+- src/app/game.ts: `committedKit(() => core.layout().family)`; `world.holds(..., core.layout().family)`;
+  `if (!plated && riding === null) laid = withPaintings(laid, cut);`.
+- src/app/world.ts: `holds(kit, word, asked?, family = null)` tells the menus again at a turn and waits.
+- tests/app/title-art.test.ts (new, 12 clauses).
+A DEVIATION FROM THE RULING'S LETTER, SAID: the laying is NOT in src/ui/binders/title.ts. That file is untouched,
+so the second helper's clause "lays nothing: every file stands as composed" stands and no expect of another
+agent's test moved. My own binder version (title.ts + a test, red 2 of 4 before it) is kept out of the tree.
+tests/app/page-check.mjs is the app builder's: its drafted page case `title` is NOT applied.
+
+MEASURED (this machine, niced, nothing beside each):
+- RED FIRST: the draft's test and title-art.ts in, world.ts and game.ts unedited: tests/app/title-art.test.ts
+  1 failed, 11 passed (the clause of the turn: `expected null not to be null`), and tsc red by 12 lines TS2554.
+  After the edits: tsc 0; 12 of 12.
+- BUILD exit 0: dist 3,683 files, 119,914,078 bytes.
+- THE FOUR WINDOWS (scratch out/work/title-windows.mjs on that dist, capture mode; STATED as a probe): 4 of 4
+  windows ask the one painting of their own family and the rider and no other (200 each), one texture of that
+  painting's size on the card, console 0 lines; the stills show the painting, the rider, the lettering, RIDE and
+  no ART OWED (wide computer 1920 x 1080; ipad 2048 x 1536; upright_phone 945 x 2048; sideways_phone 2048 x 945).
+- A TURN (the same scratch, --turn, `game.setWindow(<name>)` to each other window, 12 turns): each asks the new
+  family's painting alone and it is on the card at the first drawing after; console 0 lines.
+- A TURN ON THE LIVE PAGE (scratch out/work/title-live-turn.mjs: a window of touch 393 by 852 at 3, laid on its
+  side and back): no line of the console; the sideways painting is asked once at the turn, nothing is asked on
+  the way back. SEEN, the app builder's caution: for the length of the load the screen before stands WITHOUT
+  its painting and rider (the floor's colour under the lettering) at its old layout; then the new painted
+  Title. A blemish of under a few seconds here, no fault. Its cure is in src/ui/paint.ts `hold` (the new
+  family's painting loaded before the old is let go, the way of a ride left): NOT built, not lent for this child.
+- THE PART RUN on the child over 0d29d5a0 (07:43:21 to 07:52:24): 270 files, 263 passed, 7 FAILED; 2,930
+  tests: 2,918 passed, 9 failed, 1 expected fail, 2 skipped. The nine are the tree's of 0d29d5a0, not the
+  child's: four read the picture ledger (tests/doorways/level-held, one-window, picture-forecast,
+  picture-memory: the two packs moved it; the join's a0b50b65 makes it anew) and five play stored rides
+  (tests/ui/ride-list 2, words-made 2, binders/results-line-row 1: the join's 07d68872 records them anew).
+- THE SAME ON THE JOIN (trial/t47 11bc7acd, the child's four files laid over it in the working tree, nothing
+  committed there; 07:54:25 to 07:59:17): the seven files that were red, with tests/app/title-art.test.ts and
+  tests/ui/binders/title.test.ts: 9 files, 9 passed; 82 tests, 82 passed; tsc 0 there too. So the nine reds
+  leave with the join and the child's four files lie on it without a conflict (src/app is not in the join's
+  diff from 0d29d5a0).
+
+WHAT A PLAYER SEES THAT IS NOT THIS CHILD'S (SEEN in the stills, said so that it is not lost): on the iPad RIDE
+stands at the left edge while the lettering is centred; on the wide window and the sideways phone RIDE lies over
+the castle's rock. The boxes are the carried layouts'; nothing of them was moved.
+
+NOT RUN: the whole `npm test` (the small round's); the app builder's page case `title`; the other four screens
+that hold the placeholder (Main menu, Resume panel, the notices, the Abandon prompt) were not looked at on the
+page. NOT DONE: the rider is the kit's one picture, not the equipped look; the turn's bare moment (above).
+
+## KIT 32's ASK: THE BAND READ ON THE PICTURE AS CUT (written Sat Dec  5 06:08:11 MST 2026)
+
+The code is d7e893cc2 on agent/screens-3-title (red 61c861bcd), over 3aa6a9c93, the merge of KIT 32 04c5d3c6
+(agent/world-kit) into 6ac870c6. MANIFEST and CARRY unmoved.
+
+WHAT WAS ASKED (the kit's builder, 4:34 AM MT; laid as a row by the lead, 5:05 AM MT). KIT 32 makes 46 pictures
+smaller once, to their widest draw. A row whose picture is made smaller gives `size`, `slice`, `caps`, `well` in
+the MADE file's px and says `trimmed`, with the px it had under `trimmed.before` and the cut size under
+`trimmed.from`. tests/ui/binders/codex_bestiary.test.ts held the band of kit/panel.frame.webp (codex_band.json,
+48, 48, 49, 47 px measured on the picture as cut) to the row's own top slice: on the kit's first trim, 3d802b3e,
+that read 14.80 pt against the row's 14.21 (the kit's MEASURE, STATED to me). The kit left the frame as cut for it
+(`MEASURED_AS_CUT`, pipeline/art/ui_kit.trim.mjs l.67) "until that test reads the row's own px".
+
+WHAT IS BUILT.
+- src/ui/kit-register.ts: `KitPart.trimmed` (a type: `from`, `before.slice`, `before.caps`, `before.well`) and
+  `sliceAsCut(row)`: the slice the row says it had before the trim, else the row's own. The PAINTER IS UNTOUCHED:
+  it lays the made file by the row's own slice, which is right. `frameIn` reads `band_pt`, which is pt of the
+  drawing and does not move with a trim.
+- tests/ui/binders/codex_bestiary.test.ts: the measure is one named reading, `bandAsDrawn(row, px)`, over
+  `sliceAsCut`; the old clause (THE PANEL GROWS) reads it. Two new clauses on the register the kit's script gives
+  NOW (`build(ROOT)` of pipeline/art/ui_kit.mjs through `readRegister`; READS_MS 120,000 of their own):
+  1. on every frame of the build, made smaller (5: button.iconbox, card.frame.dark, card.frame.evolved,
+     card.frame.gold, plate.row) or left as cut, a reach as deep as the cut top slice is the row's `slice_pt`.
+  2. the measured frame made smaller as the kit makes its smallest (each slice by itself, rounded up) names the
+     four it names as cut, and those are the row's own `band_pt` to a hundredth.
+  RED FIRST at 61c861bcd, MEASURED: 2 failed, 33 passed: clause 1 named the five frames (button.iconbox 10.91 pt
+  against 10; plate.row 30.03 against 11), clause 2 read 37.62, 37.62, 38.41, 36.84 against 13.92, 13.92, 14.21,
+  13.63. At d7e893cc2: 35 of 35.
+
+MEASURED on d7e893cc2: tsc 0. The quick list (tests/ui, tests/app, tests/packs, tests/doorways, tests/world/kit, tests/world/sheets and the four named files), niced, nothing beside it, 05:58:08 to 06:07:58 MST: 255 files, 254 passed, 1 FAILED; 2,767 tests passed, 1 failed, 1 expected fail, 2 skipped. THE ONE RED is the kit's pack again, not a clause of this rev: tests/world/kit/ui_kit.test.ts, "holds what lies in public/assets/ui/, where it lies there, to the sources as they are now": public/assets/ui is not made anew on this tree (the join's making); the same file, the same clause as on 6ac870c6 and on KIT 31's own tree.
+THEN MAIN 5c604899 (T46 landed) merged in: 44ca8834c. MEASURED on 44ca8834c: tsc 0; the same quick list, niced,
+nothing beside it, 06:08:59 to 06:19:28 MST: 260 files, 259 passed, 1 FAILED; 2,836 tests passed, 1 failed, 1
+expected fail, 2 skipped; the one red the same clause of tests/world/kit/ui_kit.test.ts (the pack under public/
+not made anew: the Title's five files not there, and the files KIT 32 made smaller not what the sources give now).
+NOT RUN: a whole `npm test` of this sha (the lead asked the kit's part and tsc for T47's cut; the whole run goes
+alone next and its numbers are mailed); build and hostcheck of this sha.
+
+NOT DONE, and whose: the kit's `MEASURED_AS_CUT` line for kit/panel.frame.webp can go now (the kit's file, told
+by mail); NOT MEASURED by me on a frame.webp truly made smaller (its picture is the kit's to make): clause 2 holds
+it on a double made by the kit's own rule. Disk 3095 MB free of 25 G.
+
+## THE FETCH AHEAD'S CALL, THE WIDTHS' TABLE ASKED AGAIN, R132 ON KIT 31's REAL ROWS, THE DISK: dcd421b14 on agent/screens-3-title, on main 739c642a and KIT 31 e55707ee by merges (Dec 5, 2026; written Sat Dec  5 05:03:50 MST 2026 by the machine's clock)
+
+THREE SHAS, EACH HOLDING THE ONE BEFORE (MANIFEST unmoved; CARRY.json unmoved):
+- agent/screens-3-ahead 2c505173c (red 9c7c9f911), on the ring 144f06e8: THE FETCH AHEAD (the lead's order of 3:51 AM MT; the word settled with the sheets' builder, 3:57 AM MT). src/app/world.ts: `WorldDoor.ahead?(level: string): void`, optional as `sheets` and `missing` are; `WorldBoot.begin`'s then calls it ONCE a level that begins, after the level's sheets went to the card, inside a try, never awaited. tests/app/world-ahead.test.ts, 12 clauses (7 red first). PICK (the order names the call, the settled word "ONCE a level"; neither names a level that does not start): a level refused by R119 (`missing(level)` not empty after `enter`) asks nothing ahead; a land played on its stand-ins is told as any other. Easiest to undo: the one `refused` line. NOT TOUCHED: `installOfWorld`'s stand-in door for a door without `missing` hands neither `sheets` nor `ahead` through; the real door names `missing` and is handed through whole.
+- agent/screens-3-ahead 6a5ec3040 (red 1b268a10f): A TABLE OF WIDTHS THAT DID NOT COME IS ASKED AGAIN (G's ask of 4:04 AM MT for the layouts' door, row O1392; G names src/ui/own-words.ts mine and changes nothing of it). `widths()` forgets a failed asking and throws it on to the one who asked; the next asking asks the chunk anew; an asking on its way is handed out once, a table that came is never asked again. A measure's own asking (`faceOf`) hears its failure: before, it left a rejection unheard (the page's console would say it); after a failed asking `widthsOwed()` is null until a measure asks again. tests/ui/own-words-asked.test.ts, 8 clauses (5 red first); the chunk's double fails in the reading of its table, inside the asking's own promise.
+- agent/screens-3-title dcd421b14: a merge of KIT 31 e55707ee (3bc05ab17) and R132, THE SCREENS' HALF, ON THE REAL ROWS: tests/ui/paint-title.test.ts, 28 clauses on the register the kit's own script builds from its sources (`build(ROOT)`; public/assets/ui holds the rows only when the join makes the kit's pack anew). NO RED: the reader and the kit's obedience were red first at e6ce535cd (b2f2ada87, in the ring); these clauses were green at their first run. PROVED THAT THEY CAN FAIL: with the reader's word switched off (`inWindow` always true, scratch, reverted) 12 of 28 are red. No file of src/ moved by it.
+
+WHAT THE 28 HOLD: each `art.title.<family>` carries the word of its own family and the rider none; the four paintings are four files, all the menus'; at boot a window fetches, decodes, holds and keeps the file of its own painting, once, and none of the other three; every window takes the rider; a ride holds no painting, and the menus after it decode the window's own again from its kept file with no fetch; A TURN (the teller's family changes, then `hold('menus')` is told): the old painting is let go, the new is fetched, decoded and held, the rider and every other picture of the menus stay as they are; a turn back takes the first again from its kept file; a turn inside a ride takes nothing until the menus are told. PICK (the order names the decoded picture and no kept file): the packed FILE of a painting the window turned away from stays kept, as every file of the menus is (O732).
+
+THE MENUS' COUNT, from the kit's build (my reading; held by my clauses as sets and pixels, the bytes STATED): told no family the menus hold 56 files, 65,200,632 B decoded; told a family 53 files: computer 37,134,840, ipad 41,423,352, upright_phone 36,581,880, sideways_phone 36,581,880 B. The heaviest family holds 23,777,280 B less than four paintings.
+THE LEDGER DOES NOT SAY IT YET, AND NOT BY A FILE OF MINE: pipeline/PICTURE-MEMORY.tsv is made by src/app/doorways/picture-memory.mjs (the prober's), which reads the `hold` of pack.json's `sheets[]`; those rows carry no `window` (the kit's script), so made anew on KIT 31 the ledger counts all four. Mailed to both at 4:13 AM MT with my pick: the ledger reads the row's `window` and counts the rows without the word plus the heaviest family's.
+WHAT THE PAGE STILL NEEDS (the app's half, mailed 4:13 AM MT): the kit's teller at its FIRST use (`committedKit(() => core.layout().family)`; a teller that answers null loads all four) and `hold('menus')` told again when the window's family changes.
+
+THE DISK (the lead's order of 4:02 AM MT): 3,256 MB free of 25 G after it, from 1,009. Dropped: out/work/stills, look3 and breaks (my stills of rounds landed), vitest's module cache older than a day, npm's cache, /tmp stills and trees of probes thrown away (the field's two difference sheets with them: remade by the scratch scripts if asked), git prune-packed. It cannot reach 5 GB: what is left is one 7.39 GB pack of Dec 4 00:19 (a gc's union before gc was put off; it holds the tree I hand in from) and the checked-out assets-src (2.6 GB).
+
+MEASURED ON dcd421b14 (the report's commit after it moves no code):
+- tsc --noEmit: exit 0.
+- THE WHOLE RUN, ALONE, niced, 04:12:52 to 05:02:15 MST: `npm test` EXIT 1; 1,206 files, 1,205 passed, 1 FAILED; 19,835 tests passed, 1 failed, 6 expected fail, 80 skipped, 15 todo. THE ONE RED IS KIT 31's OWN, in every tree that holds e55707ee and a public/assets/ui not made anew: tests/world/kit/ui_kit.test.ts, "holds what lies in public/assets/ui/, where it lies there, to the sources as they are now", eight lines (the five Title files are not there; kit/register.json and pack.json are not what the sources give now; kit/slider.track.png is a file the kit did not write). MEASURED on e55707ee's own tree checked out in this clone, that file alone, 05:02 to 05:03: 1 failed, 27 passed, 1 expected fail, the same eight lines. It goes when the join makes the kit's pack anew (the sheets' builder's making); no file of mine is in it. So the code of the two shas below it (2c505173c, 6a5ec3040, whose trees hold no KIT 31) ran in this run with no red of their own; a whole run of 6a5ec3040's own tree follows this hand-in.
+- `npm run build`: exit 0; dist 3,671 files, 122,564,423 bytes. `npm run hostcheck -- --no-build`: PASS.
+- The disk after it: 3111 MB free of 25 G.
+
+NOT DONE: the app tells the kit no family yet; the ledger's count (above); the page's proof of one painting (the guard's texture lines on the app's sha, once the join's pack holds the rows); `node pipeline/art/ui_kit.mjs --check` is red on this tree as on e55707ee itself (the kit's pack under public/ is made anew at the join, not by me: the five Title files and the register are not there yet); the guard's other three families whole; no stored ride opens Pause, the Revive or a fusion; clause 3 (the net) told until the app's cure lands; the kept still (O1403).
+
+## THE WARM-UP'S FAULT AND ITS CURE, THE RING'S THREE, THE GUARD's --file, --gpu AND THE PICTURES' TIMES, THE FIELD UNDER THE STANDING HAND: 9a2cfe096 on agent/screens-3-ring, on main 739c642a (Dec 5, 2026; written Sat Dec  5 03:59:33 MST 2026 by the machine's clock)
+
+THE WARM-UP'S FAULT (the prober's find on T45's join, the lead's order of 2:18 AM MT): at the first drawing the console said "PixiJS Deprecation Warning: addChild: Only Containers will be allowed to add children in v8.0.0", in all four windows; T44 had none. Mine: d9a527bc5 (T45) gave the warm-up's masked Sprite its mask as a child. THE CURE (d9821a36a, src/ui/paint.ts `warmPicture`, 4 lines): the thing and its mask are both children of a Container, the mask's effect on the Container, as `Shaped` holds them. RED FIRST (ad2b80900): tests/ui/paint-warm.test.ts, 2 new clauses red by `[ 'Sprite' ]` (the warm-up adds no child to anything that is not a Container, by the library's own `allowChildren`; the masked thing is still there with its mask a child of the holder), then 16 of 16. ON THE PAGE, by the guard's new judged line (the page's console warned of nothing and told of no error): on the old warm-up `programs: FAIL ... the console, warning, before the ride's first step: PixiJS Deprecation Warning ... addChild: Only Containers will be allowed to add children in v8.0.0`; with the cure PASS, 0 lines said. THE PROGRAMS MADE BY THE WARM-UP: 6 before the ride's first step, as before (the batch, the colour matrix, the two blurs, the mask, the shape).
+
+WHAT THE SHA HOLDS (all on main 739c642a by merges; MANIFEST unmoved; CARRY.json unmoved):
+- b2f2ada87 (red e6ce535cd) THE ROW'S WORD OF ITS WINDOW (the lead's ruling of Dec 4, 11:30 PM MT; R132, my half): src/ui/kit-register.ts, src/ui/paint.ts; tests/ui/paint-window.test.ts. A row of the kit's register may carry `window`, a family of the window rule or a list; a kit told a family (a teller read at boot and at every telling) asks the loader for no row of another family, and lets go one held from a family the window has left. PICKS (4, the ruling of Dec 4, 11:30 PM): a kit told no family loads every row; the family is read at every telling; a row may carry a list; a word that is no family is said and the row read without it.
+- 8962e9768 (red 3dae473f4) THE RING OF A CONTROL WITH CUT CORNERS IS CUT WITH IT (fault 4 of the ring's sheet; the lead's ruling of Dec 4, 11:12 PM MT): src/ui/paint.ts; tests/ui/paint-ring.test.ts.
+- acce97aba (red d581db970) O1338: the Armoury's binder reads where a weapon is found from the data's own view of what opens an entry: src/ui/binders/codex_armoury.ts; tests/ui/binders/codex_armoury.test.ts.
+- ad2b80900, d9821a36a THE WARM-UP'S CURE, above.
+- 7e35f3f3e (the guard rev 2, in T46 by ea413973), 4058e643b `--file=<path>` (a ride of the tree the built page does not hold), 9a2cfe096 `--gpu`, the card's name and the pictures' times: tests/ui alone.
+
+THE GUARD'S NEW WORDS (tests/ui/programs-page-check.mjs, tests/ui/programs-made.mjs, .d.mts, .test.ts: 49 clauses; 14 new, each red first):
+- JUDGED, new: the page's console warns of nothing and tells of no error, before the ride, inside it and after it; a fault is told with its text and with the head of the console's group it was said under (the library says what it warns of in the head). A note of the card's driver on its own speed ("GL Driver Message (OpenGL, Performance, ...): GPU stall due to ReadPixels", said under --gpu because the driven drive waits for each picture's end) is told apart and is no fault.
+- `--file=<path>`: MEASURED `--file=judged/la1-1-none-seed-20261203-phone-upright.json --window=phoneUpright --steps=500`: ridden 500 of 39,063 steps (the fusion's ride; whole it is about 10 minutes). On T46's data set (d9acfedf) the six rides of judged/ are refused until made anew.
+- `--gpu`: the browser is launched without the software arguments (tools/browser.mjs `launch({ gpu: true })`); the first line tells the card as the browser names it (WEBGL_debug_renderer_info). MEASURED here: with and without `--gpu` the name is "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)": this machine has no other card, and the guard then says so in a line. The gate's machine (the scaffold's builder, 2:50 AM MT, by reading only): no /dev/dri, no /dev/nvidia*, no /sys/class/drm, so software only; what the browser names there under --gpu is UNKNOWN (not started). So the time of a picture on a real card stays UNKNOWN on both machines; the one line for a machine with a card: `node tests/ui/programs-page-check.mjs --gpu --window=phoneUpright --side=2556 --steps=440`.
+- TOLD, NEVER JUDGED (the lead's yes of 2:47 AM MT): each screen the ride shows, with the count of its driven pictures, their median, its longest picture with its step and the median of the ten around that; and the picture a program was made at, the same way. This is the line that can hold "the first hit's picture against its neighbours" and, after the scene's cure, the longest picture of each screen.
+THE GUARD ON THIS SHA'S OWN BUILT PAGE, MEASURED, wide, the whole ride la1-1-all-seed-0 (39,096 steps), 03:48:57 to 03:59:15 MST, the software card: `programs: FAIL`, exit 1, BY THE SCENE'S TWO PROGRAMS ALONE, as it must on main 739c642a (the scene's cure 279c7f30 is in T46's union, not in this main; on the union the same guard says PASS, below):
+- PASS the page's console warned of nothing and told of no error (0 lines said in all): the page's line of the warm-up's cure.
+- PASS 6 programs made before the ride's first step; PASS 157 textures from picture files, 230.36 MB, sent before the first step, none inside; 395 files asked before the first step.
+- FAIL step 133 (hud): the scene's flat program (words dusk, flat, vFlat); the picture that made it 122 ms against 9 ms, the median of the pictures around it. FAIL step 699 (hud): the AlphaFilter's twin; its picture 34 ms against 13.5 ms.
+- TOLD, the pictures by screen (count, median, the longest with its step, the median around it): hud 35,964, 13 ms, 122 ms at step 133 (9); level_up 630, 17, 176 at step 419 (13.5); chest 168, 13, 63 at 34242 (17); boss_warning 360, 13, 68 at 38075 (17.5); boss_bar 1,805, 13, 89 at 19536 (12.5); evolve_fuse_choice 84, 15, 155 at 19804 (15); evolution 84, 14, 90 at 25612 (18); victory 1, 159 at step 39096 (11). These are the guard's own window (its default side), not the window's own size: the figures of the probes below are at the window's own size.
+
+THE FIRST HIT'S PICTURE, ONE MEASURE OR TWO (the lead's question of 2:32 AM MT; all figures of my probes on the software card, held by no test: STATED):
+- The 12:35 AM pair 617 and 717 was the GAP of the one picture that made the scene's flat program, by the browser's clock in the page's own loop (autopilot, /tmp/gap/zz-gap-probe.mjs, main f66c178e): wide 616.7, iPad 716.6, upright 616.6, sideways 666.6 ms, against the HUD's median gap 250.0 / 383.3 / 350.0 / 350.1: 367 / 333 / 267 / 317 ms more than a usual picture.
+- The 2:14 AM pair 617.5 and 717.5 was the median of five driven pictures under the standing hand (iPad, upright). Two measures that agree by chance; the windows are crossed.
+- The program by itself in the driven drive (scratch zz-made.mjs, alone 02:33:32 to 02:39:52, T45's main with the warm cure, the window's own size): step 133 (flat) 344 against a median of 253 around it (wide), 452 against 366 (iPad), 458 against 322 (upright), 461 against 334 (sideways): 91 / 86 / 136 / 127 ms more. Step 699 (the AlphaFilter) 254 / 384 / 401 / 378 against the three after it 226 to 283 / 394 to 469 / 357 to 386 / 326 to 375: not told from noise.
+
+THE STANDING HAND WITHOUT THE INTERFACE (the lead's order of 2:15 AM MT, (3); scratch probes with one scratch line in paint.ts that gave the page's tree to the probe, reverted; the software card; STATED, held by no test). Upright phone 1179 x 2556, the stored ride la1-1-all-seed-0 at step 425 (the first Level up standing, the rules' tick 419), medians of 5 driven pictures:
+
+| what is drawn | ms |
+|---|---|
+| the hand with the field | 713 |
+| the field alone (no interface) | 339 to 347 |
+| nothing of the field | 5 |
+| the field without its floor's one shape (a Graphics 8,748 by 6,760) / that shape alone | 260 / 94 |
+| without the floor's six pictures (2,102 px each of 1,094 px sources) / they alone | 256 / 93 |
+| without 32 big pictures at strength 0.7 of the 2,048 by 2,032 sheet (1.55 windows by their boxes) / they alone | 273 / 76 |
+| without 191 small pictures (bodies, pickups, effects; 1.69 windows by their boxes) / they alone | 244 / 105 |
+| without the frame | 350 |
+| the field as ONE kept still (a texture of the window's size, one Sprite) | 94 |
+| the hand over the kept still | 481 to 490 |
+
+READ: the laying in script is under 5 ms and the card's call 0 to 1 ms; all of it is the card filling pixels, waited for at the picture's end. A layer that fills the window costs 65 to 95 ms here whatever it is (about 30 ns a pixel a layer); the field is four such. No filter stands on the field at that step.
+THE HOLD BY WINDOW (zz-hold.mjs, alone 02:43:55 to 02:46:38, medians of 7): the hand as it is / over a kept still (the field alone as it is / as one still): wide 385 / 217 (238 / 73); iPad 599 / 330 (353 / 97); upright 716 / 478 (348 / 97); sideways 570 / 316 (333 / 104) ms: 168 / 269 / 238 / 254 ms a picture less. The hand over the kept still against the hand over the field, same step, upright: 284 of 3,013,524 pixels differ, by at most 4 of 255 in one channel.
+THE FIELD DOES NOT STAND STILL AT ONCE: the rules' tick stays 419 from step 425 to 439, yet stills without the interface differ: 425 to 430 177,619 pixels, 430 to 435 103,810, 435 to 437 11,121, 437 to 438 3,691, 438 to 439 344 (by 1 of 255). Of 231 things the field shows 199 are the same from step to step; 28 to 35 change a step from 426 to 431, then 14, 13, 10, 9, 6, 4, 1, and 0 at step 439 (the 20th step after the hand's tick): every one a picture of the 2,048 px sheets in the plain or the adding blend (blood, sparks, bursts, a gem's flight, by the stills). The same list in all four windows.
+A FAULT OF MY OWN METHOD, FOUND AND CURED BEFORE THE MAIL: my first comparison of stills said EQUAL for every pair; it used Pillow's `getbbox()` on an RGBA difference, which looks at the alpha channel alone (equal in every still). Compared byte for byte the stills differ, as above. Every figure above is from the byte comparison.
+RULED (2:43 AM MT): the kept still is NOT built now; a row for Phase 3 (the mapper's O1403) with the figures and the condition: kept from the picture whose list equals the last one's, dropped at the first change, a resize or the hand's close.
+
+THE GUARD ON T46's UNION (the lead's order of 3:24 AM MT), MEASURED alone, wide, the whole ride, 03:37:51 to 03:48:11 (618 s): `programs: PASS`, exit 0, on agent/riders-t46-rides f86741c74 (the union 7df387d3 plus the riders' three rides made anew). 8 programs before the ride's first step, none inside; 156 textures from picture files, 215.52 MB, before the first step, none inside; the eleven files still asked of the net inside the ride (told). ON THE UNION'S HEAD ITSELF the ride is refused ("made on the data set 0f26f690...; the data set here is d9acfedf..."): the guard dies at its first line there.
+
+MEASURED ON 9a2cfe096 (the code of this sha; the report's commit after it moves no code):
+- tsc --noEmit: exit 0.
+- THE WHOLE RUN, ALONE, niced, 02:50:21 to 03:36:12 MST: `npm test` exit 0; 1,202 files, 1,202 passed, 0 failed; 19,781 tests passed, 6 expected fail, 80 skipped, 15 todo. (A whole run started 02:42:41 on 4058e643b was killed by me at 02:43:34 for the lead's question, unread.)
+- `npm run build`: exit 0; dist 3,671 files, 122,564,194 bytes. `npm run hostcheck -- --no-build`: PASS.
+- The disk after it: 1009M free of 25G.
+
+NOT DONE: the app tells the kit no family yet (the row's word is asleep on the page until it does); KIT 31's real rows art.title.<family> and the ledger (R132, next, on a merge of e55707ee); the guard's other three families whole (`--window=all`, about 40 min); the words' bytes at the window's own size over a whole ride; no stored ride opens Pause, the Revive or a fusion (the lead ordered one new ride of the riders' and the capture's builders, 2:24 AM MT); a lost context makes the warm-up's programs at their first use again; clause 3 (the net) stays TOLD until the app's cure of the eleven files lands.
 
 ## THE GUARD rev 2 (7e35f3f3e), THE TEXTURES NAMED, THE STANDING HAND'S COST, PAUSE ON THE PAGE, THE LOST NET (Dec 5, 2026; written Sat Dec  5 02:13:35 MST 2026 by the machine's clock)
 

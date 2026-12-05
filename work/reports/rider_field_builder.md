@@ -2,6 +2,113 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 5:38 AM MT: B PEN 1, the way out of a barrier alone (OWED O611, gate line M9; for T47)
+
+Branch `agent/rider-field-pen`, cut from trial/t46 7df387d3 (which holds B EASE 1 758a96fb) and holding the
+JOINED HEAD of T46, 7e959ab6802eceb2bc1645ef1c90c078322a1de7 (the lead's mail of 4:14 AM MT), by the merge
+55a38306bc89c1ca571df9367a4bf4cf466a0ca5. Since the cut: M src/sim/rider/way-out.ts; A
+tests/sim/rider/way-out-barrier.test.ts; M tests/sim/rider/way-out.test.ts (one test's name and a comment).
+No data; src/data/MANIFEST.json not moved. No path of another owner touched; no expect of another's test moved.
+
+THE ORDER (the lead, 3:53 AM MT): "the plan's line (game-plan/ENEMIES-behaviours.md l.564, the Sand Ridge's
+strike: at least one complete reachable route stays open through the full 2.00 s solid window) names no
+danger, so the route is asked of a knight nothing threatens too; today your wayOut answers that there is
+nothing to get out of where no danger stands or is warned, so a ridge can pen him. Build the reading for a
+barrier alone, red first (a ridge that would pen a knight nothing threatens goes to the harmless crumble, as
+the line says), gate line M9; say which stored rides move, if any."
+
+THE CAUSE (STATED, read): wayOut's first return answered `{ place: his own, at: now, still: true }` wherever
+no shape that hurts was laid or standing, before a solid to be (a hazard of effect 'solid' in its tell) was
+looked at. The enemies' rule asks it with nothing laid at the ridge's lay (src/sim/enemies/index.ts,
+followUp) and at its tell's end (src/sim/enemies/ridges.ts, routeOpen); both got "open".
+
+THE CURE (src/sim/rider/way-out.ts, wayOut; two lines of code and the comments):
+- the first return stands only where nothing hurts AND no solid to be is warned;
+- else the two askings a danger gets: the standstill answer (a clear disk `way_out_clear_L` across in reach
+  of his pivot as he stands, the solid to be counted for the widths), then the probe, the solid to be a wall
+  to his travel from the tick it stands; with no shape that hurts, the probe's end is the latest end among
+  the solids to be (the ridge's whole window). Null is the pen; the asker crumbles the ridge.
+- before a danger nothing moves: with a shape that hurts laid or standing the probe ends with the latest hit
+  as it did.
+
+RED FIRST (MEASURED): 7d9ac9200, tests only, `npx vitest run tests/sim/rider/way-out-barrier.test.ts` on the
+reader as it stood: 4 failed, 6 passed of 10 ((3) the band all about him, (4) its gate, (5) the band not yet
+standing, (7) the ridge that corks a dead end was RAISED: `[1, 1, 'live']` where `[0, 0, 'spent']` is asked).
+The cure d893ce82f: 10 passed.
+
+THE TESTS (tests/sim/rider/way-out-barrier.test.ts, 10; the time limit named, TEST_LIMIT_MS):
+- the plan's line l.564 read from the plan; the sizes of the file;
+- (1) no solid to be: he is where he is; (2) a solid to be beside open ground: still, a clear disk in reach;
+- (3) a band of a solid to be all about him, its hollow tighter than a clear disk: null for a window of one
+  round of the bearings and of its square (open ground beyond it, and its end, give no route);
+- (4) the band with a gate: half a pad of room, null; a pad and a half, out through the gate in the window;
+- (5) the band that stands two steps on: he rides off its ground first, the way out beyond it;
+- (6) a hazard of the word that is live or spent is no solid to be;
+- (7) THE RIDGE ITSELF, on the enemies' bed (tests/sim/enemies/ridges-bed, read, not edited), laid by the
+  rule's own call (`ridges.ended`), with the real wayOut and tellWayOut written on the bed's rider for the
+  test and taken off after it: a lane of two thin walls runs on from the ridge's near tip, in the ridge's own
+  line, 1.095 L between the walls (his body with its pad rides it; no clear disk fits); the walls' ends keep
+  the way-out width from the far tip, so the rule's own tests of the ground pass (asserted in the test: the
+  far tip open by placeFree at `way_out_clear_L`, he on no part of the ridge, nothing that hurts); the near
+  tip corks the mouth. The lane's back walled: the crumble, no barrier, the ridge spent on that tick, told
+  `cancelled` once. The twin with the back open: the crest raised, told `begun` once.
+  WHY END-ON (STATED: read from src/sim/enemies/ridges.ts, tipOpen and routeRound, and a throwaway sketch of
+  mine that no test holds): a ridge laid ACROSS a mouth has both tips
+  within the way-out width of the walls and is refused by the enemies' own tips' test before my reader is
+  asked; the pens that test does not see are those about the NEAR tip with the far tip open.
+
+PICKS (3, all in the comment of wayOut, src/sim/rider/way-out.ts, "A barrier alone"):
+1. l.564 names "one complete reachable route" and not where it leads: a route is a way to a place that
+   counts by l.39, a clear disk in reach; a knight shut in ground that holds such a disk is not penned.
+2. "stays open through the full 2.00 s solid window": the probe ends with the window; a place he comes to
+   only when the window is over is no route through it.
+3. The ridge is not asked whether it is the cause: a knight with no clear disk in reach through the window,
+   walled in by the map alone, also gets null, and the ridge crumbles. It errs to the harmless crumble,
+   never to a pen. To undo: a second asking with the solids to be left out.
+
+WHAT ELSE IT MOVES (STATED, read):
+- followUp (src/sim/enemies/index.ts l.561-575) asks `wayOut(state, ctx, [])` at every land effect's lay: a
+  lay made while a solid to be is warned and nothing hurts is now refused where he has no clear disk in
+  reach through that solid's window (l.519, "Test damage, solids and speed changes as applicable through the
+  end of the proposed effect").
+- The elites' seeded ridge (src/sim/enemies/elites/play.ts, seedRidge, l.1278-1311) lays a hazard of effect
+  'solid' too and counts as a solid to be for every such asking; its own raise asks nothing of my reader
+  (it has its own tips' test): NAMED, not mine.
+- Stale words in the enemies' file, theirs to move (mailed to the enemies' builder, about 4:09 AM): ridges.ts,
+  routeOpen's "STATED of the reader" and routeRound's PICK say the old reading.
+
+STORED RIDES (MEASURED): `node tools/replay.mjs replays/*.json judged/*.json` alone on 55a38306b, 4:15:38 to
+4:21:56 AM MT: "9 of 9 replays equal at every checkpoint and at the end", exit 0. NONE MOVES. (All nine are
+LA1.1; the Sand Ridges are LA4's.) The same command on d893ce82f over 7df387d3 at 4:09 AM refused all nine
+for the data set (made on 0f26f690, the tree's d9acfedf): the rides were made anew in the join (f86741c7,
+d6c811e2), not by me.
+
+MEASURED on the way: tests/sim/rider + tests/sim/field on d893ce82f: 69 files, 1,406 passed, 4 expected
+fail; tests/sim/enemies whole on d893ce82f: 138 files, 3,686 passed, 1 skipped (m9.test.ts and the ridge files
+among them); tests/sim/rider + field + the enemies' sand-ridges, ridge and m9 files on the merge 55a38306b:
+75 files, 1,518 passed, 4 expected fail. tsc --noEmit on d893ce82f: no output.
+
+THE WHOLE RUN (MEASURED, alone: nothing beside it on the machine but file edits and git in the other clone),
+in the clone dk-run on 55a38306b: `npm test` 4:22:12 to
+5:25:11 AM MT, EXIT 1: 1,232 files, 1,231 passed, 1 FAILED; tests 20,332 passed, 2 failed, 6 expected fail,
+80 skipped, 17 todo (20,437); tsc inside it passed (vitest ran after it); `npm run build` exit 0 at 5:25:31 AM.
+Logs /tmp/o-box/union20.log, union20-build.log. Rule 9's ui_kit.icon did not red. Free disk after it 1.8 GB
+of 25 (under the 3 GB rule: no new tree made; two dist folders and the replay's record deleted).
+THE ONE RED IS THE JOINED HEAD'S OWN, NOT MINE (MEASURED): tests/sim/weapons/made_7e_grid.test.ts, "LA1
+Plunderer (Camp Looter): Freeze by frost_horn in the state 'walking'" and "... by frostfire_maelstrom ..."
+("after the thaw it does not resume from the same point: 1 steps on it is 0.0200 L off the twin"). The file
+run alone on 55a38306b: 2 failed, 622 passed; the same file with src/sim/rider/way-out.ts put back to
+7e959ab6's: the same 2 failed, 622 passed. Not touched: the weapons' test, the enemies' Plunderer.
+THE RUN'S LENGTH (63 minutes where the last took 46): tests/sound/deaf.test.ts rides 64 levels at its load
+since the cut (c252d94e2: the first level and levels 4, 7, 10 of every land, both ways; 16 rides before).
+Not my change: a throwaway probe of mine (STATED, no test holds it; not committed) rode LA4.1, LA4.4, LA4.7
+and LA4.10 with the bed's every-tick rider, with the cure and with 7e959ab6's file: the same end hash on each
+of the four (40dffde9827b4faa, 6ef5152a6a4dad52, acb614e3237eedbf, 85c9f74cb8b65120), wayOut asked 133, 36,
+84, 96 times a ride (40, 12, 23, 21 with nothing laid) for 34, 8, 19, 21 ms a ride in all, no null with
+nothing laid: on those rides the bot is never penned and the reader's cost is as it was.
+
+NOT DONE: the cause asking of PICK 3; no ride of bots on LA4 (no order asks it); the enemies' comments.
+
 ## Dec 5, 2026, 3:09 AM MT: B EASE 1, the held edge eases to the strip's new foot; with the tests-only (a)+(b) (for T46 if whole by the cut, else T47)
 
 Branch `agent/rider-field-corner`, holds main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf (T45 landed) by the merge

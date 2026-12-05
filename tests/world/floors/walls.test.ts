@@ -14,7 +14,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { MAP_WALL, MAP_WALL_IDS, blankItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import type { Bounds } from '../../../src/sim/contract/types';
-import { WALL_LOOK } from '../../../src/world/floors/look';
+import { RING_WALL, WALL_LOOK } from '../../../src/world/floors/look';
 import { SOLIDS, registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
 import { FOOT_FRAMES, MAP_WALL_FOOT, RAIL_FRAMES, WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
 import { lookFor } from '../../../src/world/index';
@@ -350,6 +350,12 @@ describe('the map wall is IN the game: the switch', () => {
       for (const n of [...named]) if (n.startsWith(`${run}_`)) named.push(`${n}${FOOT_FRAMES.foot}`);
     }
     for (const corner of WALL_FRAMES.corner.y0) named.push(`${corner}${FOOT_FRAMES.foot}`);
+    // THE WALL OF A BOSS'S RING (the lead's word of Dec 5, 2026, 4:59 AM MT; ring-wall.ts, ring-wall.test.ts): its
+    // stakes, its four blue banners, the gate barred and unbarred, the three pictures of a broken stake.
+    const ring = RING_WALL.frames;
+    for (let k = 0; k < RING_WALL.stakes; k++) named.push(`${ring.stake}${k}`);
+    for (let k = 0; k < RING_WALL.blues; k++) named.push(`${ring.blue}${k}`);
+    named.push(ring.barred, ring.openLeft, ring.openRight, ...ring.broken);
     expect([...names].sort()).toEqual([...named].sort());
     for (const f of part.frames) {
       expect(existsSync(join(dir, f.file)), f.file).toBe(true);

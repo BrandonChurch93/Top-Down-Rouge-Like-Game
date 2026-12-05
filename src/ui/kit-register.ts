@@ -6,7 +6,7 @@
 // loads nothing and every part is a stand-in. No Pixi here: this file is plain data and sums.
 import styles from '../data/ui/styles.json';
 import { glyphRuns } from './icon-strokes';
-import type { Rect } from './window-rule';
+import { FAMILIES, type Family, type Rect } from './window-rule';
 
 /** How far in from each edge of the picture a cut lies, in the picture's pixels. */
 export interface Sides { left: number; top: number; right: number; bottom: number }
@@ -54,6 +54,13 @@ export interface KitPart {
   inner_shadow_pt?: number;
   /** How far a frame's band reaches in from its edge, in pt as drawn at its `slice_pt`: one number, or one a side (the record's key, research/round7/compose/dk/widgets.py l.2568, `ROW_BAND_PT`). No row of the committed register names it yet. */
   band_pt?: number | number[];
+  /**
+   * KIT 32 (pipeline/art/ui_kit.mjs, `TRIM`): the row's picture was made smaller once, to the largest size any
+   * window draws it at. `size` and every px of the row (`slice`, `caps`, `well` and the rest) are then of the made
+   * file, which is what the painter lays; `from` is the size of the picture as cut and `before` holds the px the
+   * row gave on it. The numbers in pt (`slice_pt`, `band_pt`) are of the drawing and do not move.
+   */
+  trimmed?: { from?: [number, number]; before?: { slice?: Sides; caps?: [number, number]; well?: [number, number, number, number] } };
   floor_fill?: string;
   px_per_pt?: number;
   middle?: string;
@@ -102,6 +109,14 @@ export interface KitPart {
    * none stay.
    */
   hold?: string;
+  /**
+   * THE ROW'S WORD OF ITS WINDOW (`WINDOW_KEY`; the lead's ruling of Dec 4, 2026, 11:30 PM MT: "a row of the
+   * kit's register may carry the word of a window's family ... such a row is fetched and decoded in that family
+   * alone; a row without the word is as today"): a family of the window rule (src/ui/window-rule.ts `FAMILIES`),
+   * or a list of them where windows share a painting. A loader told its window's family neither fetches nor
+   * decodes a row of another family (`addressesOf`, `heldIn`). The layout of a family names its own row, as before.
+   */
+  window?: Family | readonly Family[];
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
   from?: string;
   made?: string;
@@ -168,6 +183,15 @@ export interface KitRegister {
   over_screens?: readonly string[];
 }
 
+/** The key of a row's word of its window (`KitPart.window`). */
+export const WINDOW_KEY = 'window';
+const isFamily = (v: unknown): v is Family => (FAMILIES as readonly unknown[]).includes(v);
+/** Whether a row's word of its window is one the window rule knows: a family, or a list of families with one at least. */
+const isWindowWord = (v: unknown): v is Family | readonly Family[] => isFamily(v) || (Array.isArray(v) && v.length > 0 && v.every(isFamily));
+/** Whether a row is a window's: every row where no family is told, a row without the word in every family, a row with the word in its own alone. */
+const inWindow = (row: KitPart, family: Family | null | undefined): boolean =>
+  family === null || family === undefined || row.window === undefined || (typeof row.window === 'string' ? row.window === family : row.window.includes(family));
+
 /** The register of a tree with no pack: every part is a stand-in and the words keep the stand-in face. */
 export const NO_KIT: KitRegister = { version: 0, fonts: {}, parts: {} };
 
@@ -190,6 +214,16 @@ const isSize = (v: unknown): v is number => typeof v === 'number' && Number.isFi
 const isPair = (v: unknown): v is [number, number] => Array.isArray(v) && v.length === 2 && v.every(isSize);
 const isSides = (v: unknown): v is Sides => isObject(v) && isSize(v.left) && isSize(v.top) && isSize(v.right) && isSize(v.bottom);
 const isFile = (v: unknown): v is string => typeof v === 'string' && v.length > 0 && !v.includes(':') && !v.startsWith('/') && !v.includes('..');
+
+/**
+ * A frame's slice in px of its picture AS CUT: the one the row says it had before the kit made its picture
+ * smaller (`trimmed.before`), else the row's own. What a measure made on the cut picture is held to (the band of
+ * tests/ui/binders/codex_band.json); the painter lays the made file and reads the row's own `slice`.
+ */
+export function sliceAsCut(row: KitPart): Sides | undefined {
+  const was = row.trimmed?.before?.slice;
+  return isSides(was) ? was : row.slice;
+}
 
 /** Why a row cannot be drawn, or null. */
 function faultOf(row: unknown): string | null {
@@ -275,11 +309,17 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
   for (const [name, row] of Object.entries(isObject(raw.parts) ? raw.parts : {})) {
     const fault = faultOf(row);
     if (fault !== null) { faults.push(`${name} ${fault}`); continue; }
-    // A row is never lost for its `seat`: a `seat` the painter cannot lay by (ill made, or a word of another
-    // kind under that name) is said and left unread, and the row is drawn as it is without one.
-    const { seat, ...plain } = row as KitPart & { seat?: unknown };
-    if (seat === undefined || isSeat(seat)) parts[name] = row as KitPart;
-    else { parts[name] = plain; faults.push(`${name} ${SEAT_FAULT}`); }
+    // A row is never lost for a word the painter cannot read: a `seat` it cannot lay by (ill made, or a word of
+    // another kind under that name) and a word of its window that is no family of the window rule are each said
+    // and left unread, and the row is drawn as it is without them (in every window, never bare).
+    const read = { ...(row as Record<string, unknown>) };
+    const said = faults.length;
+    if (read.seat !== undefined && !isSeat(read.seat)) { delete read.seat; faults.push(`${name} ${SEAT_FAULT}`); }
+    if (read[WINDOW_KEY] !== undefined && !isWindowWord(read[WINDOW_KEY])) {
+      delete read[WINDOW_KEY];
+      faults.push(`${name} carries a word of its window that is no family of the window rule (${FAMILIES.join(', ')})`);
+    }
+    parts[name] = faults.length === said ? (row as KitPart) : (read as unknown as KitPart);
   }
   for (const [name, row] of Object.entries(parts)) {
     for (const [state, to] of Object.entries(row.states ?? {})) if (parts[to] === undefined) faults.push(`${name} names ${to} for ${state}, which is no part of the register`);
@@ -684,9 +724,13 @@ export function inkMatrix(ink: string): number[] {
   return [0, 0, 0, 0, r!, 0, 0, 0, 0, g!, 0, 0, 0, 0, b!, 0, 0, 0, 1, 0];
 }
 
-/** Every address the register's pictures are loaded from, each once: a part's picture and, where it has them, its rim and its grown shape, or else its well's shape (`filesOf`). */
-export function addressesOf(register: KitRegister): string[] {
-  return [...new Set(Object.values(register.parts).flatMap((row) => filesOf(row).map((file) => addressOf(file))))].sort();
+/**
+ * Every address the register's pictures are loaded from, each once: a part's picture and, where it has them, its
+ * rim and its grown shape, or else its well's shape (`filesOf`). Told a window's `family`, the rows of another
+ * family are left out (`KitPart.window`); by address: a picture that a row of this window reads too is named.
+ */
+export function addressesOf(register: KitRegister, family?: Family | null): string[] {
+  return [...new Set(Object.values(register.parts).filter((row) => inWindow(row, family)).flatMap((row) => filesOf(row).map((file) => addressOf(file))))].sort();
 }
 
 /**
@@ -708,11 +752,11 @@ const LET_GO: Record<Hold, readonly string[]> = { run: ['menus', 'over'], over: 
  * time lets go read (`LET_GO`). By address: a picture a row that stays reads too stays (a copy of it, a well's
  * shape).
  */
-export function heldIn(register: KitRegister, word: Hold): string[] {
-  const all = addressesOf(register);
+export function heldIn(register: KitRegister, word: Hold, family?: Family | null): string[] {
+  const all = addressesOf(register, family);
   const goes = LET_GO[word];
   if (goes.length === 0) return all;
-  const stays = new Set(Object.values(register.parts).filter((row) => row.hold === undefined || !goes.includes(row.hold)).flatMap((row) => filesOf(row).map((file) => addressOf(file))));
+  const stays = new Set(Object.values(register.parts).filter((row) => inWindow(row, family) && (row.hold === undefined || !goes.includes(row.hold))).flatMap((row) => filesOf(row).map((file) => addressOf(file))));
   return all.filter((address) => stays.has(address));
 }
 
