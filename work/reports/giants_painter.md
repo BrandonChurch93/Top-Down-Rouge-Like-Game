@@ -1,5 +1,17 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, THE WHOLE RUN OF cd471f3d0fa74cb16f22d054d9dda1536842c54c (land 5's first looks, built on origin/trial/t43), handed in for T44
+
+Start: 2:32 AM MT of Dec 3. Written at 8:16 PM MT of Dec 4 (2,504 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- MEASURED: `nice -n 10 npm test` on cd471f3d0fa74cb16f22d054d9dda1536842c54c, the tree clean, ALONE as a run (no other test, build or ride of mine beside it), 7:38:12 PM to 8:15:51 PM MT of Dec 4: exit 1. Test files 1,124: 1,121 passed, 3 failed. Tests 17,763: 17,659 passed, 5 failed, 6 expected fail, 78 skipped, 15 todo. Duration 2,251.60 s by vitest.
+- Beside it ran, of mine: reads of the tree, text edits and picture cuts under /tmp, ONE call of the picture tool (the Snow Stalker's second take, a remote call), and the scratch prepares and sheet builds of land 5 under /tmp (Python, seconds each). Nothing was written into the tree under test. What other builders ran on the same machine is UNKNOWN to me.
+- THE THREE RED FILES, all three on the lead's list of 7:34 PM MT ("EXPECTED RED on the bare cut until the join"), each read for its cause:
+  - `tests/ui/words-made.test.ts`, 3 of 3 failed, no time limit hit: each is `expected 'e4a6165a…' to be '51ca9190…'` at l.106, the data set the three stored rides of `replays/` carry against the data set of the cut. The lead's named cause. Nothing of Q3B is in it.
+  - `tests/world/sheets/held.test.ts` (1 of 3) and `tests/world/sheets/passed.test.ts` (1 of 3): the packer's check gives 149 lines where none is wanted. MEASURED by reading all 149: every line names `public/assets/common` against `assets-src/mount-destrier` (the frost frames) or `public/assets/la1` against `assets-src/floor-la1`, `assets-src/walls-la1` or `assets-src/props-la1` (the quiet paving, the wall feet): the packs of the cut are older than those sources, and the packs are Q1's to commit at the join. NO line names a `body-` folder. Nothing of Q3B is in it.
+- NOT red here, though the lead's list names them as expected red on the bare cut: the stored-rides test, the replay proofs and the picture-memory tests. Why they pass on this tree is UNKNOWN to me; I did not run them apart.
+- No other file is red.
+
 ## Dec 4, 2026, LAND 5'S THREE GIANTS: THE FIRST LOOKS, ONE TAKE EACH, ON THE APPROVED FROSTPEAK PASS; NO KEY IS CUT (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 7:38 PM MT of Dec 4 (2,466 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
