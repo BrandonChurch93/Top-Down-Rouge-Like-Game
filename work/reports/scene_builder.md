@@ -3,6 +3,75 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## R124 AND markOver, ONE HAND-IN FOR T44 (written Dec 4, 8:29 PM MT by my clock)
+
+THE SHA: agent/scene-r124 `9b1c7fc6db1c868a9ff1759fc68fc3bd659c451f` = R124 `52ffa16c0f89cb96c75d2da809be7897809959d1`
+(over the flash 8edd9c24) + the merge of the cut origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017
+(`a71dd81232183e7d9eb430b7241956e14f090ef9`, it ends with the trailer) + markOver as a commit of its own. It holds
+425af596. Files: src/scenes/level/ and tests/scenes/level/ alone. src/data/MANIFEST.json not moved by me. The sink's
+form as the painters read it from af162fd8 is unchanged by R124; markOver is one more optional word on it.
+
+### R124: the knight over his own steel pulse and frost breath (the lead, 5:29 PM and 5:34 PM)
+- WHAT: the pulse's circle and the breath's sector are listed in a pass of their own, after every enemy with its
+  marks and the health marks, before a take's rings and the knight. Before, they lay among the knight's weapon
+  shapes, over him. kinds.ts `SHAPES_UNDER_THE_KNIGHT`, `isShapeUnderTheKnight`; model.ts `shapeLayer`, `SHAPE_LAYER`.
+- THE CAPSULE of the pulse (look mutation_steel) is NOT in the row: it stays as (iii) of 4:00 PM has it, for R122.
+- RED FIRST, MEASURED 6:51 PM: tests/scenes/level/under-knight.test.ts before the build 3 failed of 3
+  (out/work/scene/r124-red1.json), with half of it 2 failed of 3 (r124-red2.json), then 3 passed.
+- A WHOLE RUN ON 52ffa16c ALONE (before the cut was merged), MEASURED 7:03:34 to 7:41:45 PM: 1092 files, 17211
+  passed, 0 failed, 6 expected fail, 78 skipped, 15 todo; build 0, dist 3655 files, 115474998 B.
+- THE STILL, out/work/scene/r124/wide-PAIR.png (wide, 5 ticks on, twice the size; made by
+  src/scenes/level/dev/under-knight-still.mjs, which FAILS where two cells are the same picture). Three cells of
+  one state: neither shape; the RED CONTROL (both listed over the knight, as before); as listed now. MEASURED:
+  control against now differ by 27 px at 1 tick on, 1270 at 2, 1654 at 3, 2053 at 5 (most 241 of 255), all in the
+  box [893,437,1031,485] about the knight; neither against now 46924 px at 5 ticks. SEEN by me: in the control a
+  white blade of the pulse lies across the knight's head and banner; now the knight stands over it. The other
+  blades and the pale sector of the breath are the same in both and still lie over the enemies. FAULT SEEN: none
+  new; the breath's sector is faint at this age and hard to tell from the floor at 100 percent.
+- NOT MEASURED: the draw calls of a picture with a pulse live, before against after (a third run of shapes splits
+  no batch that I know of, but I did not count it). It is a still of a dev page, not a ride of the rules.
+
+### markOver on the scene's sink (the contract's word, src/contracts/world.ts l.626)
+- WHAT: `sink.markOver(x0, y0, x1, y1)`: does paint of an enemy's danger mark lie in this box of the ground. Read
+  by a painter that lays a thing over a mark (the ice of a held body). in-mark.ts, table.ts (`PictureSink.markOver?:
+  WorldSink['markOver']`), view.ts, tests/scenes/level/mark-over.test.ts.
+- CHANGED AGAINST ea488a24 (the round-c build): the contract says "the answer is never false where paint of a mark
+  lies in the box, and may be true where the grown shape is cut away". The old build halved the box
+  MARK_OVER_HALVINGS times and said NO for a last cell that was neither clear nor full; that could say no where a
+  thin stroke crossed the cell. Now such a cell says YES. So a yes can be wrong by at most the outset and one
+  finest cell's reach (half the box's diagonal / 2^MARK_OVER_HALVINGS) from the paint; a no is never wrong.
+- RED FIRST, MEASURED about 7:46 PM: the rewritten test against the old last-cell-no: 1 failed of 4 ("sector tell
+  ... expected false to be true", out/work/scene/r124/markover-red.json); with the build mark-over and in-mark 12
+  passed of 12 (markover-2.json).
+- NOT RE-MEASURED: what it costs a picture. The numbers of 3:45 PM (out/work/scene/markover/NOTES.md) are of the
+  old way; the new way ends a walk sooner, never later, by reading; not run.
+- PICK: MARK_OVER_HALVINGS (in-mark.ts), the fineness. No reader of it is in this sha: the bodies' builder lays the
+  ice by it on its side.
+
+### The whole run on the tip, on the cut
+`nice -n 15 npm test; nice -n 15 npm run build` on 9b1c7fc6, MEASURED 7:47:51 to 8:24:59 PM, alone but for light
+work of mine (reading files, a git fetch, drafts written under out/work/, which git ignores and no test reads):
+- npm test EXIT 1: 1125 files, 1122 passed, 3 failed; 17658 tests passed, 5 failed, 6 expected fail, 79 skipped,
+  15 todo. tsc 0 (the run reached vitest).
+- THE THREE RED FILES ARE ALL OF THE LEAD'S LIST OF 7:34 PM (expected on the bare cut until the join):
+  tests/ui/words-made.test.ts (3 tests, a stored hash), tests/world/sheets/held.test.ts (1) and passed.test.ts (1)
+  (149 frames of a held part in a pack). None is of the scene; nothing else is red. The stored-rides test, the
+  replay proofs and the picture-memory tests of that list were NOT red in my run.
+- npm run build EXIT 0: dist 3655 files, 114100312 B.
+- The quick list on the same tip, MEASURED 7:47 PM: `npx vitest run tests/scenes/level tests/no-clock.test.ts`:
+  81 files, 483 passed, 0 failed.
+- PICKS of the scene: 128 (`node tools/picks.mjs`, then counted in work/PICKS.md and the file put back): 126 at
+  the flash, +1 the place of the new pass (model.ts), +1 MARK_OVER_HALVINGS.
+
+### NOT DONE, in the order it now stands (the lead, 8:04 PM and 8:22 PM)
+1. R116, the feet of a map's walls listed after the ground and before the marks: NEXT, a piece of its own.
+2. R123 whole (the second listing with `line` and `maker`, `laidBox`, the door for the giant's box): drafted
+   under out/work/scene/r123/, not applied, not compiled.
+3. The scene's reading of a lord's 'break' and 'dying' (model.ts l.643, l.1671; table.ts ARENA_STAGES).
+4. R112, R115, R120, R122 (the capsule's place of (iii) with it).
+5. OWED: the worst tick of a real ride on the built page in the four windows, made against stored, and the
+   reduced flashing on the crowd, once the painters lay their side by shapeOf. On a graphics card: UNKNOWN.
+
 ## THE FLASH MADE AT THE DRAW, THE PROOF (written Dec 4, 6:48 PM MT by my clock)
 
 ORDERED: the lead, 1:21 PM, moved to the front at 4:17 PM and its terms said again at 4:19 PM: "the body's layer
