@@ -24,6 +24,7 @@ import { GLASS, ICE, MARK_GRID, frozenMarkOf, iceBoxOf, iceOverMark, iceVeil, la
 import { regularBody, regularPainter } from '../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { BODY_TEST_LIMIT_MS } from './limit';
+import { withWord } from './made';
 
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
@@ -38,13 +39,14 @@ function sink(now: number, says: Says = {}): { pics: Pic[]; shapes: WorldShape[]
   const pics: Pic[] = [], shapes: WorldShape[] = [], boxes: Box[] = [], places: [number, number][] = [];
   return {
     pics, shapes, boxes, places,
-    sink: {
+    // the sink has the word `shapeOf`: a made flash is written down under its flash frame's name (./made.ts)
+    sink: withWord({
       now,
       add: (shape: WorldShape) => { shapes.push(shape); },
       picture: (frame: string, x: number, y: number, sx: number, sy: number, _rot: number, tint: number, alpha: number) => { pics.push({ frame, x, y, sx, sy, tint, alpha }); },
       ...(says.over ? { markOver: (x0: number, y0: number, x1: number, y1: number) => { boxes.push([x0, y0, x1, y1]); return says.over!([x0, y0, x1, y1]); } } : {}),
       ...(says.at ? { inMark: (x: number, y: number) => { places.push([x, y]); return says.at!(x, y); } } : {}),
-    } as unknown as WorldSink,
+    } as unknown as WorldSink),
   };
 }
 const index = JSON.parse(readFileSync(resolve('assets-src/body-ice/pieces/index.json'), 'utf8')) as Record<string, { box: [number, number, number, number] }>;
