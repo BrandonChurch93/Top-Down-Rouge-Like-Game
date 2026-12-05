@@ -138,7 +138,6 @@ export interface WaitingLine { readonly look: string; readonly form: string; rea
  * for that pack.
  */
 export const WAITING: readonly WaitingLine[] = [
-  { look: HOUNDMASTER.look, form: HOUNDMASTER.form, why: 'MEASURED Dec 4, 2026, 12:04 PM MT on trial/t39 0592589f: public/assets/la1/pack.json holds no frame of body-la1-houndmaster (the sheets\' builder\'s mail of 11:54 AM MT: he is not packed in the next pack of land 1 by the lead\'s order)' },
 ];
 const waits = (look: string, form: string): boolean => WAITING.some((w) => w.look === look && w.form === form);
 

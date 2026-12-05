@@ -10,6 +10,7 @@
 // The engine names no window: the app hands it the maker of the audio context, a test hands it a fake.
 import { musicList, settingNumber } from '../data/index';
 import { isCut } from './cuts';
+import { ELITE_RATE } from './elite';
 import { Loops, isLoop } from './loops';
 
 /** The faces of Web Audio the engine uses. An AudioContext, a GainNode and an AudioBufferSourceNode fit them. */
@@ -23,6 +24,11 @@ export interface SourceLike {
   connect(to: unknown): unknown;
   start(): void;
   stop(): void;
+  /**
+   * How fast the buffer is played (an AudioBufferSourceNode has it). The engine sets it on the voice of a cue
+   * that plays low (src/sound/elite.ts) and leaves every other voice at the browser's own.
+   */
+  playbackRate?: { value: number };
   /**
    * The browser calls it when the voice has played out or was stopped (an AudioBufferSourceNode has it). The
    * engine sets it on the voice of a cue a moment can cut short, and reads no clock to know the voice is over.
@@ -162,13 +168,17 @@ export class SoundEngine {
     return this.buffers.has(cue);
   }
 
-  /** A voice for a cue, joined to its volume and started; null before the tap or with no buffer for it. */
-  private voice(cue: string, loop: boolean): SourceLike | null {
+  /**
+   * A voice for a cue, joined to its volume and started; null before the tap or with no buffer for it. A low
+   * voice is started at the rate of an elite form's move (game-plan/SOUND.md l.157; src/sound/elite.ts).
+   */
+  private voice(cue: string, loop: boolean, low = false): SourceLike | null {
     const buses = this.buses;
     if (!buses || !this.buffers.has(cue)) return null;
     const source = buses.context.createBufferSource();
     source.buffer = this.buffers.get(cue);
     source.loop = loop;
+    if (low && source.playbackRate) source.playbackRate.value = ELITE_RATE;
     source.connect(cue in musicList ? buses.music : buses.sfx);
     source.start();
     return source;
@@ -179,8 +189,8 @@ export class SoundEngine {
   }
 
   /**
-   * A cue fires. With no buffer for it (every cue, today) or before the tap, nothing sounds. True when a
-   * voice was started.
+   * A cue fires, `low` at the rate of an elite form's move. With no buffer for it (every cue, today) or before
+   * the tap, nothing sounds. True when a voice was started.
    *
    * A cue played once is dropped under a cover: its moment is past when the cover is off. A loop (src/sound/
    * loops.ts) is held: it has one voice, a firing while it sounds starts no second one, and under a cover it
@@ -191,13 +201,14 @@ export class SoundEngine {
   // does to either kind): one voice a loop, a second asking makes none (the lead's order of Dec 3, 1:04 AM
   // MT); a loop asked for before the tap or its buffer is remembered; under a cover a loop runs on unheard and
   // a cue played once is dropped.
-  fire(cue: string): boolean {
+  fire(cue: string, low = false): boolean {
     if (isLoop(cue)) {
+      // A loop has one voice and one rate: no line of the elite forms starts one (tests/sound/elite.test.ts).
       this.loops.ask(cue);
       return this.fill().includes(cue);
     }
     if (this.covered) return false;
-    const voice = this.voice(cue, false);
+    const voice = this.voice(cue, false, low);
     if (voice !== null && isCut(cue)) this.keep(cue, voice);
     return voice !== null;
   }
@@ -240,12 +251,12 @@ export class SoundEngine {
 
   /**
    * The moves of one moment (SoundCounter.eventMoves): the loops that end stop and the cues cut short lose a
-   * voice, then the cues fire.
+   * voice, then the cues fire, those the moment names low at the rate of an elite form's move.
    */
-  hear(moves: { end: readonly string[]; cut?: readonly string[]; fire: readonly string[] }): void {
+  hear(moves: { end: readonly string[]; cut?: readonly string[]; fire: readonly string[]; low?: readonly string[] }): void {
     for (const cue of moves.end) this.stop(cue);
     for (const cue of moves.cut ?? []) this.cut(cue);
-    for (const cue of moves.fire) this.fire(cue);
+    for (const cue of moves.fire) this.fire(cue, moves.low?.includes(cue) ?? false);
   }
 
   /** True while a loop has its voice. */

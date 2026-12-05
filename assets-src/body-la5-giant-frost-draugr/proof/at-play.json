@@ -1,0 +1,204 @@
+{
+ "body": "Giant Frost Draugr",
+ "tree": "on main 739c642a",
+ "sheets": [
+  {
+   "file": "Dusk Knight - Giant Frost Draugr at play, on main 739c642a, wide and upright phone, level LA5.1, 100 and 300 percent - 5652x2270.jpg",
+   "bytes": 1375804,
+   "sha256": "cde0d7c8dcec3e610b9619b83c3824e27d6aef8eecc673eb3e4dd35b18c7fa45"
+  }
+ ],
+ "windows": [
+  {
+   "window": "wide",
+   "level": "LA5.1",
+   "seed": "0",
+   "tree": "936cb358a14f98b7963af280fedc31f6c93bfd43",
+   "rides": [
+    "bb8d4acfb955"
+   ],
+   "boxes": [
+    [
+     981,
+     555,
+     1294,
+     746
+    ],
+    [
+     1154,
+     490,
+     1467,
+     681
+    ],
+    [
+     1154,
+     490,
+     1467,
+     681
+    ],
+    [
+     1154,
+     490,
+     1467,
+     681
+    ],
+    [
+     1021,
+     536,
+     1334,
+     727
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 18430,
+     "differ": 6628,
+     "of": 59783
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing off",
+     "step": 18430,
+     "differ": 6636,
+     "of": 59783
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit, Flashing off",
+     "step": 18430,
+     "differ": 6297,
+     "of": 59783
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Draugr giant tell",
+     "file": "la5-1-none-seed-0-wide-s18582-wide.png",
+     "sha256": "a60b5c31084a",
+     "step": 18582,
+     "said": "Giant Frost Draugr: tell of hook, loop 0 step 0, 85 percent through (tell from tick 18306 to 18372); time 0 of 27: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Draugr giant hit, Flashing on",
+     "file": "la5-1-none-seed-0-wide-s18430-wide.png",
+     "sha256": "0581a673f8f0",
+     "step": 18430,
+     "said": "Giant Frost Draugr: the rules sent enemyHit of it, not guarded, at this step (world tick 18210); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2377.4 left; the fight's phase entry; time 0 of 5: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Draugr giant hit, Flashing reduced",
+     "file": "la5-1-none-seed-0-wide-s18430-wide-flashing-reduced.png",
+     "sha256": "f4aab78a1bdf",
+     "step": 18430,
+     "said": "Giant Frost Draugr: the rules sent enemyHit of it, not guarded, at this step (world tick 18210); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2377.4 left; the fight's phase entry; time 0 of 5: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Draugr giant hit, Flashing off",
+     "file": "la5-1-none-seed-0-wide-s18430-wide-flashing-off.png",
+     "sha256": "68c05c217406",
+     "step": 18430,
+     "said": "Giant Frost Draugr: the rules sent enemyHit of it, not guarded, at this step (world tick 18210); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2377.4 left; the fight's phase entry; time 0 of 5: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Draugr giant flinch, Flashing off",
+     "file": "la5-1-none-seed-0-wide-s18506-wide-flashing-off.png",
+     "sha256": "cb4edd444a35",
+     "step": 18506,
+     "said": "Giant Frost Draugr: the rules sent enemyHit of it, not guarded, at this step (world tick 18286); its hit before stands 76 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2361.2 left; the fight's phase approach; time 0 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    }
+   ],
+   "pxPerL": 64.918
+  },
+  {
+   "window": "phoneUpright",
+   "level": "LA5.1",
+   "seed": "0",
+   "tree": "936cb358a14f98b7963af280fedc31f6c93bfd43",
+   "rides": [
+    "59ef320630b1"
+   ],
+   "boxes": [
+    [
+     577,
+     570,
+     1043,
+     854
+    ],
+    [
+     661,
+     1003,
+     1127,
+     1287
+    ],
+    [
+     661,
+     1003,
+     1127,
+     1287
+    ],
+    [
+     661,
+     1003,
+     1127,
+     1287
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 18492,
+     "differ": 13021,
+     "of": 132344
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit and flinch, Flashing off",
+     "step": 18492,
+     "differ": 13027,
+     "of": 132344
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit and flinch, Flashing off",
+     "step": 18492,
+     "differ": 12332,
+     "of": 132344
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Draugr giant tell",
+     "file": "la5-1-none-seed-0-phone-upright-s18570-phoneUpright.png",
+     "sha256": "dce24fea124a",
+     "step": 18570,
+     "said": "Giant Frost Draugr: tell of hook, loop 0 step 0, 85 percent through (tell from tick 18274 to 18340); time 0 of 26: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Draugr giant hit, Flashing on",
+     "file": "la5-1-none-seed-0-phone-upright-s18492-phoneUpright.png",
+     "sha256": "c3caa1a5bab2",
+     "step": 18492,
+     "said": "Giant Frost Draugr: the rules sent enemyHit of it, not guarded, at this step (world tick 18252); its hit before stands 47 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2361.2 left; the fight's phase approach; time 1 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Draugr giant hit, Flashing reduced",
+     "file": "la5-1-none-seed-0-phone-upright-s18492-phoneUpright-flashing-reduced.png",
+     "sha256": "71a265fd9ea0",
+     "step": 18492,
+     "said": "Giant Frost Draugr: the rules sent enemyHit of it, not guarded, at this step (world tick 18252); its hit before stands 47 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2361.2 left; the fight's phase approach; time 1 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Draugr giant hit, Flashing off",
+     "file": "la5-1-none-seed-0-phone-upright-s18492-phoneUpright-flashing-off.png",
+     "sha256": "65eee4d97844",
+     "step": 18492,
+     "said": "Giant Frost Draugr: the rules sent enemyHit of it, not guarded, at this step (world tick 18252); its hit before stands 47 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2361.2 left; the fight's phase approach; time 1 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    }
+   ],
+   "pxPerL": 96.442
+  }
+ ]
+}
