@@ -42,6 +42,7 @@ THE LINE over DV47's report commit 8b643674: 00015a85 (DV48), 7de59484 (DV49), e
 - MEASURED on the merge of main f66c178e: 728 lines, 676 table rows; 85 rows stood more than once byte for byte, 94 lines too many. After: 634 lines, 582 rows, 0 twice. `git diff --numstat`: 0 added, 94 removed; the sorted lines without repeats are the same before and after (MEASURED by diff).
 - LEFT AS THEY ARE AND LISTED FOR THE LEAD (mailed 11:53 PM MT, before the cut): 18 leading paths that stand in more than one text (15 pictures, 3 folders). By line of the file BEFORE the cut: 64 vs 73; 88 vs 89; 110 vs 349; 299 (=367) vs 303 (=373); 306 vs 310; 350 vs 356; 370 (=376) vs 375; 432 vs 674; 433 vs 722; 434 vs 721; 476..482 (=646..652) vs 501..507; 495 (=666) vs 498 (=669).
 - Red first 11:53:04 PM MT (tests/data/assets-rows.test.ts: 1 failed, 2 passed), green after the cut (3 passed).
+- MY FAULT, MENDED IN THE NEXT COMMIT: the test's first form held a `@ts-expect-error` line that tsc names as unused (TS2578); I had not run tsc after writing it. The first whole run, on b46fd010, ended at tsc after 43 s (11:54:53 to 11:55:36 PM MT) and is thrown away; the line is out, tsc 0 (MEASURED), and the whole run was started again on the mended sha.
 - THE SCRIPT (pipeline/assets-rows.mjs, as committed; `node pipeline/assets-rows.mjs` lists and ends with 1 when a row stands twice; `--write` keeps the first copy of each):
 
 ```js

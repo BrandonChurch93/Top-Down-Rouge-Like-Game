@@ -5,7 +5,6 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-// @ts-expect-error a script of the pipeline, with no types of its own
 import { doubledRows, LEDGER } from '../../pipeline/assets-rows.mjs';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. This reads a carried file.
