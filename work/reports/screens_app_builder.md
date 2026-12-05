@@ -1,3 +1,21 @@
+## THE HELD CHILD ON MAIN c2535c66 (T48): THE WHOLE RUN AND THE PAGE CHECK. Written 2:58 PM MT, Dec 5, 2026 (clock read before this line was written).
+
+src/data/MANIFEST.json MOVES ONLY AS MAIN's (the merge brings main's; no line of mine touches it). No layout, kit part or style moves by my lines: no sha owed to the sheets' painter.
+
+HOLDS: the held child 06f75aa19b01cb56d45dd713416a4e80cd192335 and main c2535c667522c30a533a7c697ab913909764f26d by the merge a77dc24d2e7b2c782d9a199d00b49ae89dac7130 (a merge, no rebase, no force; the trailer on it), then this report alone. One conflict, src/ui/compose.ts, the push of a shape: main's `line` and my `rect: laidIn` and `turn: turnBy` are both kept.
+
+THE WHOLE RUN, on a77dc24d, niced, one chain (npm test, npm run build, npm run hostcheck -- --no-build, node tests/app/page-check.mjs), 1:22:29 PM to 2:57:24 PM MT. ALONE AS TO RUNS: no test, no build and no browser of mine ran beside it. SAID AS IT IS: beside it I read files with git show, fetched twice, pushed once and wrote mails.
+- MEASURED `npm test`: exit 1. The plan's values and tsc passed (vitest ran after them). vitest: 1,377 files, 1,376 passed, 1 failed; 22,562 tests: 22,440 passed, 1 failed, 6 expected fail, 100 skipped, 15 todo; 3,669.44 s.
+- THE ONE RED FILE: tests/world/kit/ui_kit.portraits.test.ts (the kit's, new on main), 1 of its 6 tests: `ENOENT ... references/approved/MANIFEST.sha256`. My sparse clone did not hold that file (the standing rule: never all of references/). It is a fault of my clone, not of the tree: with that ONE file checked out (one line added to .git/info/sparse-checkout) MEASURED `npx vitest run tests/world/kit/ui_kit.portraits.test.ts` alone on the same tree: 1 file passed, 6 of 6 tests.
+- MEASURED `npm run build`: exit 0 (built in 4.25 s).
+- MEASURED `npm run hostcheck -- --no-build`: exit 0; its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- MEASURED the whole page check (`node tests/app/page-check.mjs`, every case): exit 0, `page-check: all passed`, 659 lines PASS, 0 FAIL, 2:24:05 PM to 2:57:24 PM MT.
+- MEASURED free space after it: 2.7 G of 25 G (`df -h /home/user`).
+
+PICK, named again (1): the loan's `Found` stays beside `Held` (src/ui/binders/level_up.ts `tagsOf`; game-plan/GAME-PLAN-text.md l.145).
+
+NOT DONE: the before and after crop was made on main 1fe21cdc and is not made anew on c2535c66. Not run: the whole run a second time with the one file in place (the one file was run alone).
+
 ## THE HELD CHILD: A HELD CARD WEARS `Held` IN THE PLACE OF `New` (the lead's ruling of Dec 5, 12:46 PM MT; game-plan/GAME-PLAN-text.md l.145), over agent/screens-t49 64aff6bb. Written 1:14 PM MT, Dec 5 (clock read).
 
 src/data/MANIFEST.json DOES NOT MOVE. No layout, kit part or style moves (the one src file is src/ui/binders/level_up.ts): no sha owed to the sheets' painter.
