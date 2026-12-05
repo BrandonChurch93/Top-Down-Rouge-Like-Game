@@ -167,12 +167,17 @@ describe('Cracked Step Plates: the crack (LA6-ashen-citadel.md l.28)', () => {
     expect(inside(h.shape, middle(lane))).toBe(true);
   });
 
-  it('"Graze once per second inside" (l.28): the crack is lingering ground, with the data\'s one clock, lingering_ground_every_s, and a group of its own', () => {
+  it('"Graze once per second inside" (l.28): the crack carries the clock of lingering ground, the data\'s lingering_ground_every_s', () => {
     const f = behemoth();
     runCharge(f);
     const h = hazardOf(f, cracks(f)[0]!)!;
     expect(h.again).toEqual({ every: T(f, 'lingering_ground_every_s') });
-    expect(h.group).toBe(h.id);
+  });
+
+  it('the crack is one mark and no piece of a cast: it carries no group, so its clock is its own (the contract\'s H3; M9\'s floor reads a group as a mark in pieces)', () => {
+    const f = behemoth();
+    runCharge(f);
+    expect(hazardOf(f, cracks(f)[0]!)!.group).toBeUndefined();
   });
 
   it('a rider held in the crack through its hot time takes the Grazes that clock allows and no more: one as it is laid, then one a clock\'s length', () => {
@@ -189,14 +194,15 @@ describe('Cracked Step Plates: the crack (LA6-ashen-citadel.md l.28)', () => {
     expect(landings([h], h.liveAt, h.endAt, () => [h])).toEqual(allowed);
   });
 
-  it('the next Charge\'s crack has a clock of its own: its group is its own mark', () => {
+  it('the next Charge\'s crack has a clock of its own: another mark, the same clock\'s length, no group', () => {
     const f = behemoth();
     runCharge(f);
     const first = hazardOf(f, cracks(f)[0]!)!.id;
     until(f, () => cracks(f).length === 2, 'the next Charge\'s crack');
     const next = hazardOf(f, cracks(f)[1]!)!;
     expect(next.id).not.toBe(first);
-    expect(next.group).toBe(next.id);
+    expect(next.again).toEqual({ every: T(f, 'lingering_ground_every_s') });
+    expect(next.group).toBeUndefined();
   });
 
   it('it burns to the end of its hot time and never after: the mark is spent on that tick, and the plate is cooled behemoth.plate_cool_s later', () => {
