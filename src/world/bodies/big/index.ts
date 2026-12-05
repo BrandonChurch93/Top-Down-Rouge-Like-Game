@@ -31,7 +31,10 @@ import { bigPainter } from './painter';
 import { codeMotionOfBig, partKeys } from './plan';
 import type { PartName } from './plan';
 import { QUARRELMASTER_PART, quarrelmasterBody } from './quarrelmaster';
-import { partTopL, partWholeTopL } from './top';
+import type { StandardBody } from './standard';
+import { STANDARD_PART, standardBody, standardPainter } from './standard';
+import { partReach, partTopL, partWholeTopL } from './top';
+import { WARCHIEF_PART, warchiefBody } from './warchief';
 
 let giant: BigBody | null = null;
 /** The giant's body, made at the first asking: the data is read then and not when the file is loaded. */
@@ -100,6 +103,13 @@ function badgerOnce(): BigBody {
   return badger;
 }
 
+const warchiefOnce = once(() => warchiefBody(WARCHIEF_PART));
+let standard: StandardBody | null = null;
+function standardOnce(): StandardBody {
+  standard ??= standardBody(STANDARD_PART);
+  return standard;
+}
+
 const GIANT = partKeys(GIANT_BOAR_PART);
 const OGRE = partKeys(OGRE_PART);
 const CAPTAIN = partKeys(CAPTAIN_PART);
@@ -120,6 +130,8 @@ const STALKER = partKeys(GIANT_STALKER_PART);
 const RAM = partKeys(GIANT_RAM_PART);
 const QUARRELMASTER = partKeys(QUARRELMASTER_PART);
 const BADGER = partKeys(BADGER_PART);
+const WARCHIEF = partKeys(WARCHIEF_PART);
+const STANDARD = partKeys(STANDARD_PART);
 
 /** Every big body that has a painter, whether a pack of the game holds its frames or not. The dev page draws from this list. */
 export const LINES: readonly BodyLine[] = [
@@ -143,6 +155,9 @@ export const LINES: readonly BodyLine[] = [
   { pack: RAM.pack, look: RAM.look, form: RAM.form, painter: (frames: FrameBook) => bigPainter(ramOnce(), frames) },
   { pack: QUARRELMASTER.pack, look: QUARRELMASTER.look, form: QUARRELMASTER.form, painter: (frames: FrameBook) => layeredPainter(quarrelmasterOnce(), frames) },
   { pack: BADGER.pack, look: BADGER.look, form: BADGER.form, painter: (frames: FrameBook) => bigPainter(badgerOnce(), frames) },
+  { pack: WARCHIEF.pack, look: WARCHIEF.look, form: WARCHIEF.form, painter: (frames: FrameBook) => bigPainter(warchiefOnce(), frames) },
+  // his standard: a part of the boss, of his look under the rules' form `part`, laid as an item of its own (./standard.ts)
+  { pack: STANDARD.pack, look: STANDARD.look, form: STANDARD.form, painter: (frames: FrameBook) => standardPainter(standardOnce(), frames) },
 ];
 
 /** A line that waits: a body whose painter stands and whose frames the pack on disk does not hold. */
@@ -162,6 +177,8 @@ export interface WaitingLine { readonly look: string; readonly form: string; rea
 export const WAITING: readonly WaitingLine[] = [
   { look: QUARRELMASTER.look, form: QUARRELMASTER.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
   { look: BADGER.look, form: BADGER.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
+  { look: WARCHIEF.look, form: WARCHIEF.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
+  { look: STANDARD.look, form: STANDARD.form, why: 'the pack la1 on disk was made before its part stood: it holds none of its frames' },
 ];
 const waits = (look: string, form: string): boolean => WAITING.some((w) => w.look === look && w.form === form);
 
@@ -200,6 +217,10 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
   },
   // he shows a key outside its own clip (./badger.ts, SHOWN): every key with both limits whole
   { part: BADGER_PART, keys: BADGER, radiusL: () => badgerOnce().radiusL, deathTicks: () => deathTicks(badgerOnce().clips), topL: () => partWholeTopL(BADGER_PART) },
+  // he shows a key outside its own clip (./warchief.ts, SHOWN): every key with both limits whole
+  { part: WARCHIEF_PART, keys: WARCHIEF, radiusL: () => warchiefOnce().radiusL, deathTicks: () => deathTicks(warchiefOnce().clips), topL: () => partWholeTopL(WARCHIEF_PART) },
+  // the standard stands as painted, by no squash and no lean (./standard.ts); it has no death of its own: no death key, no death box
+  { part: STANDARD_PART, keys: STANDARD, radiusL: () => standardOnce().radiusL, deathTicks: () => 0, topL: () => partReach(STANDARD_PART).topL },
 ];
 const topOf = (line: (typeof TOP_LINES)[number]): number => (line.topL ? line.topL() : partTopL(line.part));
 
@@ -243,13 +264,14 @@ const FIRST_DEATH_KEY = 'death-1';
  * PICK (the seam's words name "the picture a body is drawn as on the tick of its death"; a giant and a boss hold,
  * through the hitstop, the pose of the tick they died, whichever it was, and the first death key follows it): the
  * box is the first death key's, as for the small bodies, so one box answers every death of a body.
- * NULL for a look and form no big body has, for a body that waits for its pack (WAITING), and while the pack is
- * not entered or holds no such key. NOT IN THE BOX: an elite's rim and ring, and the contact shadow.
+ * NULL for a look and form no big body has, for a body that waits for its pack (WAITING), for a part that has no
+ * death of its own (the Warchief's standard: the rules fade it with its boss), and while the pack is not entered
+ * or holds no such key. NOT IN THE BOX: an elite's rim and ring, and the contact shadow.
  * Reads the register's frames and changes nothing.
  */
 export function bigDeathBoxL(look: string, form: string, size?: number, frames: FrameBook | undefined = frameInfo): BigDeathBox | null {
   const line = TOP_LINES.find((l) => l.keys.look === look && l.keys.form === form);
-  if (!line || waits(look, form) || !frames) return null;
+  if (!line || waits(look, form) || !frames || partKeys(line.part).clips['death'] === undefined) return null;
   const f = frames(`${line.part}/${FIRST_DEATH_KEY}`);
   if (!f) return null;
   const radius = line.radiusL();
@@ -270,6 +292,9 @@ export { ogreBody, OGRE_PART } from './ogre';
 export { captainBody, CAPTAIN_PART } from './captain';
 export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
 export { quarrelmasterBody, QUARRELMASTER_PART } from './quarrelmaster';
+export { warchiefBody, WARCHIEF_PART } from './warchief';
+export { standardBody, standardPainter, standardKeyAt, rippleOf, STANDARD_PART } from './standard';
+export type { StandardBody } from './standard';
 export { badgerBody, BADGER_PART } from './badger';
 export { layeredPainter, layeredPoseAt, layeredTopL, aimOf, aimMarginRad, bowAt, mouthOf, shoulderOf, layersOf } from './layered';
 export type { LayeredBody, LayeredPart, Layers, Laid, BowLay, BowLayer } from './layered';

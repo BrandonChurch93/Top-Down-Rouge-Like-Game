@@ -49,19 +49,22 @@ from PIL import Image
 w, h, q, m = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
 im = Image.frombytes('RGBA', (w, h), sys.stdin.buffer.read()).convert('RGB')
 buf = io.BytesIO()
-im.save(buf, 'WEBP', quality=q, method=6)
+im.save(buf, 'WEBP', quality=q, method=m)
 sys.stdout.buffer.write(buf.getvalue())
 `;
 
+/** The writer's method for an opaque lossy file: its slowest and smallest (libwebp, 0 to 6). */
+const LOSSY_METHOD = 6;
+
 /**
  * An opaque picture as a lossy WebP of a quality from 1 to 100: for a floor whose bytes rule (PACK.md, the
- * measure: a fifth of the lossless bytes at 90, the colour off by 5 of 255 in the mean). Never for a frame
+ * measure: 4.2 times smaller than lossless at 90, the colour off by 5 of 255 in the mean). Never for a frame
  * with alpha: the measure shows the colour at an edge washed out.
  */
 export function encodeWebpLossy(img, quality) {
   const enc = webpEncoder();
   if (!enc.ok) throw new Error(`no WebP writer: ${enc.why}`);
-  const r = spawnSync('python3', ['-c', LOSSY, String(img.width), String(img.height), String(quality), String(method)], { input: Buffer.from(img.data.buffer, img.data.byteOffset, img.data.byteLength), maxBuffer: 1 << 30 });
+  const r = spawnSync('python3', ['-c', LOSSY, String(img.width), String(img.height), String(quality), String(LOSSY_METHOD)], { input: Buffer.from(img.data.buffer, img.data.byteOffset, img.data.byteLength), maxBuffer: 1 << 30 });
   if (r.status !== 0) throw new Error(`the WebP writer failed: ${String(r.stderr).trim() || `exit ${r.status}`}`);
   return r.stdout;
 }
