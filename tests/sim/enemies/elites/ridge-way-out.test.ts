@@ -1,0 +1,238 @@
+// The way out of an elite's Sand Ridge (game-plan/ENEMIES-elites.md l.26: the elite uses its land's rule "with
+// the exact mark, sizes, times, placement offsets, caps" of ENEMIES-behaviours.md; l.564 of that file, the
+// ridge's strike: "At tell end recheck no rider or ground body overlaps and at least one complete reachable
+// route stays open through the full 2.00 s solid window. If either fails, go straight to harmless crumble; do
+// not delay or displace anything"). The lead's order of Dec 5, 2026, 5:45 AM MT: the elite's ridge "owes the
+// same recheck": its own `packRidges` asks the rider's `wayOut` at the tell's end, after the overlap's recheck,
+// with the ridge's hazard read as in its tell; null is the harmless crumble, told 'cancelled' once; else the
+// crest is raised and 'begun' is told once.
+//
+// THE SCENE is the one the rider's own file holds for the regulars' ridge (tests/sim/rider/
+// way-out-barrier.test.ts, (7)): a ridge that would cork the mouth of a dead end on a knight nothing threatens,
+// and its twin with the dead end's back open. The reader is the rider's real one (src/sim/rider/way-out.ts,
+// wayOut, tellWayOut), written on the bed's rider for the test and taken off after it.
+//
+// THE SAME ANSWER: the regulars' ridge (src/sim/enemies/ridges.ts) on the enemies' bed and the elite's on the
+// elite's bed, each before the same walls and the same knight, give one answer.
+//
+// No number of the game is typed: every size is a setting read by its name, the card's own number read by its
+// key, or the ridge's own shape.
+import { afterEach, describe, expect, it } from 'vitest';
+import { settingNumber } from '../../../../src/data/index';
+import { placeFree, solidsOf } from '../../../../src/sim/contract/index';
+import type { Barrier, Enemy, Hazard, Solid, State, Vec } from '../../../../src/sim/contract/index';
+import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
+import { bodyId, hostOf } from '../../../../src/sim/enemies/index';
+import { ruleInPlay } from '../../../../src/sim/enemies/landrule';
+import { RIDGE, RIDGE_CARRIERS, RIDGE_RULE, ridgeMeasures, ridges } from '../../../../src/sim/enemies/ridges';
+import { barriersStep, lowerBarrier, raiseBarrier } from '../../../../src/sim/field/barriers';
+import { tellWayOut, wayOut, wayOutCounts } from '../../../../src/sim/rider/way-out';
+import { makeBed } from '../ridges-bed';
+import { beatsOf, half, makeEliteBed, NEVER, start } from './bed';
+import type { EliteBed } from './bed';
+
+/** The clock's limit of each test (two beds, not the real loop). No rule reads it. */
+const LIMIT_MS = 60_000;
+
+const ELITE = 'Obsidian Scarab-Guard';
+const LANCE = 'Obsidian Lance-Charge, Obsidian Scarab-Guard';
+const TOSS = 'Horn-Toss Fissure, Obsidian Scarab-Guard';
+const num = (heading: string) => (key: string): number => eliteNumber(heading, key);
+
+const TWO = 1 + 1;
+const PAD = settingNumber('ClearancePad');
+const BODY = settingNumber('rider_body_radius_L');
+const CLEAR = settingNumber('way_out_clear_L');
+const HAIR = Math.sqrt(Number.EPSILON);
+
+const barriersOf = (state: State): Barrier[] => state.field.barriers ?? [];
+/** The elite's ridge marks that lie on the ground, by the hand's own keys. */
+const marksOf = (bed: EliteBed): Hazard[] => bed.state.hazards.filter((h) => h.phase !== 'spent' && h.own['elite'] === true && h.own['form'] === 'ridge');
+/** The ridge's beats of the hand: its tell and, when it packs, its strike. */
+const ridgeBeats = (bed: EliteBed): string[] => beatsOf(bed).filter((b) => b.attack === RIDGE_RULE).map((b) => b.beat);
+
+type Field = { raise?: unknown; lower?: unknown };
+type Side = { wayOut?: unknown; tellWayOut?: unknown };
+
+/** What a test wrote on the modules the beds share: put back after each test. */
+const undo: (() => void)[] = [];
+afterEach(() => {
+  for (const back of undo.splice(0)) back();
+});
+
+/** The rider's real reader in the rider's place, for this test. */
+function reader(side: object): void {
+  Object.assign(side, { wayOut, tellWayOut });
+  undo.push(() => {
+    delete (side as Side).wayOut;
+    delete (side as Side).tellWayOut;
+  });
+}
+
+/** The field's real barriers under the elite's bed, for this test (as ridge-crest.test.ts rides them). */
+function realCrests(bed: EliteBed): void {
+  const field = bed.ctx.modules.field as Field;
+  const was: Field = { raise: field.raise, lower: field.lower };
+  field.raise = raiseBarrier;
+  field.lower = (_s: unknown, _c: unknown, id: number): boolean => lowerBarrier(bed.state, id);
+  undo.push(() => {
+    for (const key of ['raise', 'lower'] as const) {
+      if (was[key]) Object.assign(field, { [key]: was[key] });
+      else delete field[key];
+    }
+  });
+}
+
+/**
+ * The dead end about a ridge that lies along y, as the rider's file builds it ((7), `scene`): a lane runs on
+ * from the ridge's near tip, in the ridge's own line: two thin walls, as far apart as his body rides with its
+ * pad and nearer than a clear disk asks, whose ends by the ridge keep the way-out width and a wall's half from
+ * the far tip's round (so that tip is open). The near tip stands in the lane's mouth as a cork: beside it
+ * nothing of his rides. The knight stands in the lane, a pad off the near tip. `shut`: the lane's back is
+ * walled a pad behind him; else the walls end there and the ground is open.
+ */
+function deadEnd(state: State, h: Hazard, shut: boolean): Vec {
+  if (h.shape.kind !== 'capsule') throw new Error('A ridge is a capsule');
+  const c = h.shape;
+  expect(c.x0).toBe(c.x1);
+  const [near, tip] = c.y0 < c.y1 ? [{ x: c.x0, y: c.y0 }, { x: c.x1, y: c.y1 }] : [{ x: c.x1, y: c.y1 }, { x: c.x0, y: c.y0 }];
+  const thin = PAD / TWO / TWO;
+  const lane = (BODY + PAD) * TWO + PAD / TWO;
+  expect(lane).toBeLessThan(CLEAR);
+  const side = lane / TWO + thin;
+  const keep = c.r + CLEAR + thin + thin;
+  const mouth = tip.y - Math.sqrt(keep * keep - side * side);
+  expect(Math.hypot(side, near.y - mouth) - c.r - thin).toBeLessThan(BODY * TWO);
+  const knight: Vec = { x: near.x, y: near.y - c.r - PAD - BODY };
+  const back = knight.y - BODY - PAD - PAD - thin;
+  expect(knight.y).toBeLessThan(mouth);
+  // The walls' numbers: past every solid and every crest the field holds.
+  const first = solidsOf(state).reduce((most, s) => Math.max(most, s.id), TWO) + TWO;
+  const wall = (id: number, x: number, y: number, hx: number, hy: number): Solid => ({ id, class: 'wall', shape: { kind: 'capsule', x, y, hx, hy, r: thin } });
+  const walls: Solid[] = [-1, 1].map((way, i) => wall(first + i, near.x + side * way, (mouth + back) / TWO, 0, (mouth - back) / TWO));
+  if (shut) walls.push(wall(first + walls.length, near.x, back, side, 0));
+  state.field.solids = walls;
+  state.rider.pos = { ...knight };
+  state.rider.prev = { ...knight };
+  // The far tip is open at the way-out width, he lies on no part of the ridge and leans on no wall, and
+  // nothing on the ground hurts: the question is the barrier's alone.
+  expect(placeFree(solidsOf(state), tip.x, tip.y, c.r, CLEAR)).toBe(true);
+  expect(placeFree(solidsOf(state), knight.x, knight.y, BODY, PAD - HAIR)).toBe(true);
+  expect(Math.hypot(knight.x - near.x, knight.y - near.y) - c.r - BODY).toBeGreaterThanOrEqual(PAD - HAIR);
+  expect(state.hazards.filter((x) => x.phase !== 'spent' && x.effect === undefined).length).toBe(0);
+  return knight;
+}
+
+/** What the tell's end gave: the crests that stand, the ridge's phase, and what the rider was told by it. */
+interface Answer { crests: number; phase: Hazard['phase']; begun: number; cancelled: number }
+
+/** The elite's ridge of a card, ridden to the tick before its tell ends, the knight far to the side of it. */
+function elitesRidge(heading: string): { bed: EliteBed; h: Hazard } {
+  const n = num(heading);
+  const bed = makeEliteBed(ELITE);
+  realCrests(bed);
+  reader(bed.ctx.modules.rider);
+  bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+  start(bed, heading);
+  bed.rider(0, -(n('reach_L') + n('reach_L') + n('reach_L')));
+  bed.bag().cds = bed.bag().cds.map(() => NEVER);
+  // A bound of the test, not of the game: no card runs as long as the elite's cooldowns together.
+  const most = bed.cards.reduce((sum, c) => sum + c.cooldown, 0);
+  for (let i = 0; i < most && marksOf(bed).length === 0; i++) {
+    bed.step();
+    barriersStep(bed.state, bed.ctx);
+  }
+  expect(marksOf(bed).length).toBe(1);
+  const h = marksOf(bed)[0]!;
+  expect([h.effect, h.phase]).toEqual(['solid', 'tell']);
+  for (let i = bed.state.clock.tick; i < h.liveAt - 1; i++) {
+    bed.step();
+    barriersStep(bed.state, bed.ctx);
+  }
+  expect([bed.state.clock.tick, h.phase, barriersOf(bed.state).length]).toEqual([h.liveAt - 1, 'tell', 0]);
+  return { bed, h };
+}
+
+/** The elite's answer at its tell's end before the dead end or its twin. */
+function elites(heading: string, shut: boolean): { bed: EliteBed; h: Hazard; answer: Answer } {
+  const { bed, h } = elitesRidge(heading);
+  deadEnd(bed.state, h, shut);
+  const before = wayOutCounts(bed.state);
+  bed.step();
+  barriersStep(bed.state, bed.ctx);
+  const after = wayOutCounts(bed.state);
+  return { bed, h, answer: { crests: barriersOf(bed.state).length, phase: h.phase, begun: after.begun - before.begun, cancelled: after.cancelled - before.cancelled } };
+}
+
+/** The regulars' ridge by the land's own rule on the enemies' bed, before the same dead end or its twin. */
+function regulars(shut: boolean): Answer {
+  const LAND = 'LA4';
+  const CUT = 'Cut-in, Pack Flanker';
+  const m = ridgeMeasures();
+  const b = makeBed();
+  b.step();
+  reader(b.ctx.modules.rider);
+  const source: Enemy = b.put(bodyId(b.data, LAND, RIDGE_CARRIERS[0]!), 'regular', { x: b.state.rider.pos.x - b.state.view.w * TWO * TWO, y: b.state.rider.pos.y });
+  const known = new Set(b.state.hazards.map((x) => x.id));
+  const spot: Vec = { x: b.state.rider.pos.x + m.across * TWO, y: b.state.rider.pos.y };
+  ridges.ended!(b.state, b.ctx, hostOf(b.state, b.ctx), source, { at: spot, dir: { x: 1, y: 0 }, card: CUT, blocked: false });
+  const h = b.state.hazards.find((x) => x.own['hand'] === RIDGE && !known.has(x.id))!;
+  expect([h.effect, h.phase]).toEqual(['solid', 'tell']);
+  b.step(h.liveAt - b.state.clock.tick - 1);
+  expect([h.phase, barriersOf(b.state).length]).toEqual(['tell', 0]);
+  deadEnd(b.state, h, shut);
+  const before = wayOutCounts(b.state);
+  b.step();
+  const after = wayOutCounts(b.state);
+  return { crests: barriersOf(b.state).length, phase: h.phase, begun: after.begun - before.begun, cancelled: after.cancelled - before.cancelled };
+}
+
+for (const heading of [LANCE, TOSS]) {
+  const name = heading.slice(0, heading.indexOf(','));
+
+  describe(`${name}: the elite's Sand Ridge keeps a way out at its tell's end (ENEMIES-behaviours.md l.564; ENEMIES-elites.md l.26)`, () => {
+    it('the dead end\'s mouth: the harmless crumble, nothing raised, the ridge over on that tick with its site\'s rest, no strike of it, and the rider told once it was cancelled', () => {
+      const { bed, answer } = elites(heading, true);
+      expect(answer).toEqual({ crests: 0, phase: 'spent', begun: 0, cancelled: 1 });
+      expect(marksOf(bed)).toEqual([]);
+      expect(ruleInPlay(bed.state, RIDGE_RULE)).toBe(0);
+      expect(bed.state.hazards.filter((x) => x.phase !== 'spent' && x.own['rest'] === true)).toEqual([]);
+      expect((bed.bag().sites ?? []).length).toBe(0);
+      expect(ridgeBeats(bed)).toEqual(['tell']);
+      // Nothing is asked or told again of a ridge that is over.
+      const told = wayOutCounts(bed.state);
+      bed.step();
+      barriersStep(bed.state, bed.ctx);
+      expect(wayOutCounts(bed.state)).toEqual(told);
+      expect(barriersOf(bed.state).length).toBe(0);
+    }, LIMIT_MS);
+
+    it('the twin with the lane\'s back open: the crest is raised under its live mark and the rider told once it began', () => {
+      const { bed, h, answer } = elites(heading, false);
+      expect(answer).toEqual({ crests: 1, phase: 'live', begun: 1, cancelled: 0 });
+      expect(marksOf(bed).map((x) => x.id)).toEqual([h.id]);
+      expect(ridgeBeats(bed)).toEqual(['tell', 'strike']);
+      // It is told once: the crest stands on and nothing more is said of it.
+      const told = wayOutCounts(bed.state);
+      bed.step();
+      barriersStep(bed.state, bed.ctx);
+      expect(wayOutCounts(bed.state)).toEqual(told);
+      expect(barriersOf(bed.state).length).toBe(1);
+    }, LIMIT_MS);
+
+    it('the overlap is rechecked first: a knight who stands on the ridge crumbles it with nothing asked and nothing told', () => {
+      const { bed, h } = elitesRidge(heading);
+      if (h.shape.kind !== 'capsule') throw new Error('A ridge is a capsule');
+      bed.rider(half(h.shape.x0 + h.shape.x1), half(h.shape.y0 + h.shape.y1));
+      const before = wayOutCounts(bed.state);
+      bed.step();
+      barriersStep(bed.state, bed.ctx);
+      expect([barriersOf(bed.state).length, h.phase]).toEqual([0, 'spent']);
+      expect(wayOutCounts(bed.state)).toEqual(before);
+    }, LIMIT_MS);
+
+    it('the regulars\' ridge and the elite\'s give one answer before the same dead end and before its twin', () => {
+      for (const shut of [true, false]) expect(elites(heading, shut).answer, shut ? 'the dead end' : 'the twin').toEqual(regulars(shut));
+    }, LIMIT_MS);
+  });
+}
