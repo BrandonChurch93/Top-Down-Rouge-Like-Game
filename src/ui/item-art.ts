@@ -39,6 +39,14 @@ export const supplyOf = (kind: (typeof SUPPLY_KINDS)[number]): string => `${SUPP
 /** The pictures of the cards that are no item's: single files beside the items', none of them an item's. */
 export const SUPPLY_IDS: ReadonlySet<string> = new Set(SUPPLY_KINDS.map(supplyOf));
 
+/**
+ * The tail of a larger cut of a picture: where a box asks more than the first cut holds, the composing names the
+ * same piece by its cut's side (research/round7/compose/dk/art.py l.39: "f'{pid}.webp') if max_px == 640 else
+ * ... f'{pid}_{max_px}.webp'"). The site keeps one file an item (pipeline/art/PACK.md, "The single pictures"),
+ * so every cut of an item is that item's one file.
+ */
+const CUT = /_\d+$/;
+
 /** The address of an item's picture in the site. */
 export const itemAddress = (id: string): string => `${ITEMS_AT}${id}${KIND}`;
 
@@ -48,8 +56,11 @@ export const itemAddress = (id: string): string => `${ITEMS_AT}${id}${KIND}`;
  */
 export function itemOf(picture: string): string | null {
   if (!picture.startsWith(COMPOSED_AT) || !picture.endsWith(KIND)) return null;
-  const id = picture.slice(COMPOSED_AT.length, picture.length - KIND.length);
-  return ITEM_IDS.has(id) || SUPPLY_IDS.has(id) ? id : null;
+  const stem = picture.slice(COMPOSED_AT.length, picture.length - KIND.length);
+  const single = (id: string): boolean => ITEM_IDS.has(id) || SUPPLY_IDS.has(id);
+  if (single(stem)) return stem;
+  const id = stem.replace(CUT, '');
+  return id !== stem && single(id) ? id : null;
 }
 
 /** The picture a layout names for an item. */
