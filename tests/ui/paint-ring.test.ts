@@ -215,4 +215,130 @@ describe('the two lines of the focus ring (ringLines)', () => {
     expect(drawings([plate(FOCUS)], null, { color: GOLD, width: WIDTHS[0]! })).toBe(bare);
     expect(drawings([plate(FOCUS)], FOCUS, null)).toBe(bare);
   });
+
+  // A CONTROL WITH CUT CORNERS (the lead's ruling of Dec 4, 2026, 11:12 PM MT, fault 4 of the ring's sheet: the
+  // octagon, YES; the kit's own drawing, compose.py l.1400 to l.1406, ruling 25 (d): "the focus ring of an element
+  // with cut corners is cut with it: the same two lines at the same distances, each as thick along the cut as
+  // along the sides"; "the line between the box grown by a_ and the box grown by b_", a box grown by a having its
+  // corner cut the control's cut and a times two less the root of two). The page says the control's cut, in the
+  // units of its rectangle (`ScreenPainter.show`, the ring's `cut`). The cuts of this file are made up.
+  const CUTS = [FOCUS.height / 8, FOCUS.height / 4, FOCUS.height / 3];
+  /** How much a corner's cut grows for each unit its box grows by, so the cut's line moves out as far as the sides do: two less the root of two (plane geometry, no number of the game). */
+  const CUT_GROWS = 2 - Math.SQRT2;
+  /** The control the page's rectangle is round: the ring's gold begins the style's offset outside it (src/app/focus-ring.ts, `ringAt`). */
+  const insideBy = (width: number): number => (styles.focus_ring.offset * width) / styles.focus_ring.gold_w - width / 2;
+  /** How far outside the control a line's middle runs along a side. */
+  const outOf = (line: { rect: Rect }, width: number): number => FOCUS.x - line.rect.x + insideBy(width);
+  /** How far from the page's corner the line of a corner's cut lies, square to it: a line through (x + cut, y) and (x, y + cut). */
+  const cutAt = (line: { rect: Rect; cut?: number }): number => (line.rect.x + line.rect.y + line.cut!) / Math.SQRT2;
+
+  it('carries no cut where the page says none', () => {
+    const { gold, dark } = paint.ringLines(FOCUS, WIDTHS[0]!);
+    expect(gold.cut).toBeUndefined();
+    expect(dark.cut).toBeUndefined();
+  });
+
+  it('carries no cut where the page says a cut of nothing', () => {
+    expect(paint.ringLines(FOCUS, WIDTHS[0]!, false, 0)).toEqual(paint.ringLines(FOCUS, WIDTHS[0]!));
+  });
+
+  it('cuts the gold line with the control: the control\'s cut and what the line\'s middle lies outside it, times two less the root of two', () => {
+    for (const width of WIDTHS) for (const cut of CUTS) {
+      const { gold } = paint.ringLines(FOCUS, width, false, cut);
+      expect(gold.cut).toBeCloseTo(cut + outOf(gold, width) * CUT_GROWS, NEAR);
+    }
+  });
+
+  it('cuts the dark line with the control by the same rule', () => {
+    for (const width of WIDTHS) for (const cut of CUTS) {
+      const { dark } = paint.ringLines(FOCUS, width, false, cut);
+      expect(dark.cut).toBeCloseTo(cut + outOf(dark, width) * CUT_GROWS, NEAR);
+    }
+  });
+
+  it('keeps the two lines as far apart along the cut as along the sides: no gap between them and no lap there', () => {
+    for (const width of WIDTHS) for (const cut of CUTS) {
+      const { gold, dark } = paint.ringLines(FOCUS, width, false, cut);
+      expect(cutAt(gold) - cutAt(dark)).toBeCloseTo(gold.rect.x - dark.rect.x, NEAR);
+    }
+  });
+
+  it('keeps a cut ring\'s lines where the other ring\'s are on the four sides, as wide and of the same dark', () => {
+    for (const width of WIDTHS) {
+      const cut = paint.ringLines(FOCUS, width, false, CUTS[0]!);
+      const other = paint.ringLines(FOCUS, width);
+      expect(cut.gold.rect).toEqual(other.gold.rect);
+      expect(cut.dark.rect).toEqual(other.dark.rect);
+      expect(cut.gold.width).toBe(other.gold.width);
+      expect(cut.dark.width).toBe(other.dark.width);
+      expect(cut.dark.color).toBe(other.dark.color);
+    }
+  });
+
+  it('never cuts more than half the control\'s shorter side', () => {
+    const width = WIDTHS[0]!;
+    const most = paint.ringLines(FOCUS, width, false, FOCUS.height * 4);
+    const half = (FOCUS.height - insideBy(width) * 2) / 2;
+    expect(most.gold.cut).toBeCloseTo(half + outOf(most.gold, width) * CUT_GROWS, NEAR);
+  });
+
+  it('is cut and not round where the page says both (the kit draws the cut)', () => {
+    const both = paint.ringLines(SQUARE, WIDTHS[0]!, true, CUTS[0]!);
+    expect(both.gold.cut).toBeCloseTo(paint.ringLines(SQUARE, WIDTHS[0]!, false, CUTS[0]!).gold.cut!, NEAR);
+  });
+
+  it('gives the eight corners of a cut box in their order round it, the first right of the top left corner', () => {
+    const box: Rect = { x: 10, y: 20, width: 100, height: 60 };
+    const c = 8;
+    expect(paint.octagonOf(box, c)).toEqual([box.x + c, box.y, box.x + box.width - c, box.y, box.x + box.width, box.y + c, box.x + box.width, box.y + box.height - c, box.x + box.width - c, box.y + box.height, box.x + c, box.y + box.height, box.x, box.y + box.height - c, box.x, box.y + c]);
+  });
+
+  /** The shapes the painter stroked in its last drawing, the dark's first: each shape's name and what it was given. */
+  const shapes = (painter: InstanceType<Paint['ScreenPainter']>): { action: string; data: unknown[] }[] => {
+    const drawn = rootOf(painter).children.at(-1);
+    if (!(drawn instanceof pixi.Graphics)) return [];
+    return drawn.context.instructions.filter((i) => i.action === 'stroke').flatMap((i) => (i.data as unknown as { path: { instructions: { action: string; data: unknown[] }[] } }).path.instructions);
+  };
+
+  it('is stroked by the painter as two boxes of eight corners where the page says the control\'s cut', () => {
+    const painter = new paint.ScreenPainter(kit);
+    const width = WIDTHS[1]!;
+    painter.show(screen([plate(FOCUS)]), FOCUS, { color: GOLD, width, cut: CUTS[1]! });
+    const lines = paint.ringLines(FOCUS, width, false, CUTS[1]!);
+    const drawn = shapes(painter);
+    expect(drawn.map((shape) => shape.action)).toEqual(['poly', 'poly']);
+    expect(drawn[0]!.data[0]).toEqual(paint.octagonOf(lines.dark.rect, lines.dark.cut!));
+    expect(drawn[1]!.data[0]).toEqual(paint.octagonOf(lines.gold.rect, lines.gold.cut!));
+  });
+
+  it('closes each of the two cut boxes', () => {
+    const painter = new paint.ScreenPainter(kit);
+    painter.show(screen([plate(FOCUS)]), FOCUS, { color: GOLD, width: WIDTHS[1]!, cut: CUTS[1]! });
+    expect(shapes(painter).map((shape) => shape.data[1])).toEqual([true, true]);
+  });
+
+  it('strokes the cut ring\'s lines as wide and in the colours of the other ring\'s: the dark first, the gold over it', () => {
+    const painter = new paint.ScreenPainter(kit);
+    const width = WIDTHS[1]!;
+    painter.show(screen([plate(FOCUS)]), FOCUS, { color: GOLD, width, cut: CUTS[1]! });
+    const lines = stroked(painter);
+    expect(lines).toHaveLength(2);
+    expect(lines[0]!.color).toBe(DARK);
+    expect(lines[0]!.width).toBeCloseTo(paint.ringLines(FOCUS, width).dark.width, NEAR);
+    expect(lines[1]).toEqual({ color: GOLD, width });
+  });
+
+  it('strokes rounded boxes, as before, where the page says no cut', () => {
+    const painter = new paint.ScreenPainter(kit);
+    painter.show(screen([plate(FOCUS)]), FOCUS, { color: GOLD, width: WIDTHS[1]! });
+    expect(shapes(painter).map((shape) => shape.action)).toEqual(['roundRect', 'roundRect']);
+  });
+
+  it('draws the ring again where the page gives a cut round the same control', () => {
+    const painter = new paint.ScreenPainter(kit);
+    const shown = screen([plate(FOCUS)]);
+    painter.show(shown, FOCUS, { color: GOLD, width: WIDTHS[0]! });
+    painter.show(shown, FOCUS, { color: GOLD, width: WIDTHS[0]!, cut: CUTS[0]! });
+    expect(shapes(painter).map((shape) => shape.action)).toEqual(['poly', 'poly']);
+  });
 });
