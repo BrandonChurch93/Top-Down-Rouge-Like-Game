@@ -2,6 +2,82 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 30, a living elite who withdraws at a warning lets go what his cards left on the ground; O958 and O1088 as one test; O1227 and O136 read (Dec 4, 2026, 10:59 PM MT), branch agent/elites, code rev 01d5fc3e1bea838bf462f58c65eebe89c0a721d7
+
+THE ORDER (the lead, Dec 4, 2026, 9:30 PM MT): "(1) row O1227: your keeper: no root and no Freeze on the planted
+staff; (2) rows O958 and O1088 as ONE test of yours: ... a Sand Ridge standing when the field is cleared: its
+crest falls with its mark; and a cleared shot of an elite is told as ended; red first where either fails; (3) row
+O136: the other veteran trims numbers, the rows mailed to the pipeline builder; (4) row O785, a rev of its own
+after T44, red first".
+
+WHAT THIS REV HOLDS (two commits over 495ca0f2, which holds main e72159e3):
+- 663fb055 the test alone, red: tests/sim/enemies/elites/field-cleared.test.ts, 7 tests on the real loop.
+- 01d5fc3e the mend: src/sim/enemies/elites/play.ts, `leave`, one block.
+
+THE FAULT, FOUND BY THE TEST (MEASURED red on 663fb055, 10:15 PM MT: 7 tests, 5 failed, 2 passed):
+ENEMIES-elites.md l.19 says of the warning "every living elite halts, cancels any in-progress attack tell, active
+ground hazard, rally link or pending summon, and withdraws", and the elites' own lines name the things (l.235
+"any active Sand Ridge", l.169 "active trail puddles", l.103 "clears marks"). My `leave` spent what the card
+under way held and left what a card had given to the ground to outlive its body (`own.stays`). So on the
+warning's first tick, with the elite gone:
+- a Scarab-Guard's Sand Ridge stood on, live under its crest (red 1) or still a bracket (red 2);
+- a Troll's pool of his wake lay live (red 3);
+- a Dire Wolf's snag lay live (red 4);
+- a Briar Witch's glyph, warned where her two bolts cross, lay in its tell (red 5; the two bolts were gone).
+Green before the mend: the Sun-Priestess's orb (gone on the first tick, no end told, never splits); the ridge of
+a Scarab-Guard KILLED before the warning (it stands through the clearing with its crest, no crest a tick without
+its live mark, both gone on the tick of the mark's own end).
+
+THE MEND: a body with health that leaves while a boss's warning runs (state.boss.stage 'warning'; the frame's
+`leave` names no way of leaving) has every hazard of his with `own.stays` spent on that tick, and a ridge's crest
+lowered with its mark. No end is told of any of it. After it: 7 of 7 green (MEASURED).
+Two PICKS, marked in play.ts at the block:
+1. l.19 "active ground hazard" names no kind: the patches that only slow (a snag, the Root Glyph) go too.
+2. l.19 speaks of a living elite: what a DEAD elite left stands to its own end (ENEMIES-behaviours.md l.517, "not
+   merely because their source gets hit"); the boss's clearing takes what of it harms, a ridge is left to its clock.
+
+IT MOVES RIDES (STATED by reading, not counted): any ride in which an elite withdraws with a ridge, a pool, a
+snag or a glyph of his on the field differs from that tick on. No stored ride of the tree moved: the whole run
+below holds every stored hash and has 0 failed.
+
+HOW THE TEST RIDES, said plainly (the file's header holds each line): the real loop and modules; the level's
+first elite is made due on tick 1 by the loop's own word (State.due.elites), so the director brings him and
+holds him for the withdrawal; the knight stands still (the bed's every-tick rider keeps away and no card begins)
+and rides off a ridge's bracket; his health is kept whole; in the two cases where a ridge must stand the director
+brings nobody after the elite (MEASURED with the regulars: a Sand Skitterer stood on the bracket at tick 306 and
+the ridge crumbled). These are stagings of a state, not rides a player made.
+
+THE FOUR ROWS:
+- O1088 (a mark of mine leaving the list between two steps): still no path of the game does it, STATED by reading
+  (boss/index.ts clearField spares a hazard with an effect; lords/frame.ts spares 'solid'; nothing of the rider,
+  the weapons or the director spends a mark of mine). What the order names is MEASURED by the test: at a middle
+  boss's warning a living elite's ridge falls with its crest on the first tick, a second before the clearing; a
+  dead elite's ridge is not taken by the clearing and its crest and mark go on one tick.
+- O958 (a cleared shot of an elite told as ended): no shot of an elite is on the field at the clearing in the
+  game: a living elite's are cancelled on the warning's first tick, a dead elite's went with him. The test holds
+  that no `hazardEnded` is said in his name on the first tick or on any tick to the lock. My hand sends no
+  `hazardEnded` for any shot and calls no `host.ended`; D's readers of an ended shot read D's own shots only
+  (STATED by reading skirmisher.ts). So "told as ended" is not built and not red: there is nothing to tell.
+- O1227: nothing to build. The keeper stands since d51fcf49: tests/sim/enemies/elites/module.test.ts l.336 to
+  l.392, "no root and no Freeze is laid on it, and it is never told held". MEASURED green on 495ca0f2
+  (`npx vitest run tests/sim/enemies/elites/module.test.ts -t "planted"`: 16 passed, 32 skipped) and in the
+  whole run below.
+- O136: no row to mail. MEASURED on this tree: `views.eliteTrimNumbers` holds all 16 named elites' trims and 46
+  names of numbers, and my reads.ts reads them (`eliteTrimNumber`, `eliteTrimClass`). Two holes that are the
+  plan's own, each a marked PICK, not a data row: cards.ts l.931 (ENEMIES-elites.md l.224 names no class for
+  Ring 3) and l.1315 (l.525 names no strike time for the star).
+- O785: NOT DONE, a rev of its own after T44 lands, as ordered.
+
+MEASURED, whole run 38 on 01d5fc3e, alone (10:16 to 10:57 PM MT; beside it I read the clock and the log's tail,
+nothing else): npm test exit 0; files 1,127: 1,127 passed, 0 failed; tests 18,143: 18,045 passed, 0 failed, 6
+expected fail, 77 skipped, 15 todo; vitest 2,418 s; tsc 0 (inside npm test); npm run build exit 0. Free disk 9.7 G.
+Quick list before it (my folders and five neighbours): 138 files, 3,643 passed, 1 skipped.
+PICKS: `rg -c PICK` 82 lines (play.ts 56, cards.ts 25, reads.ts 1); 2 new, both in play.ts `leave`.
+MANIFEST not moved.
+
+QUESTION, with my pick: should an elite's shot that ends at its reach or at a wall say `hazardEnded`, as a
+skirmisher's does? Today none does. My pick: nothing built until D or the sound's owner names a reader of it.
+
 ## ELITES 29 b, the measure of marks that leave the window after their tell began (Dec 4, 2026, 9:44 PM MT), branch agent/elites, the script 043a2d01f911b61dfc9a5fa568f19bb9dd808041 over ELITES 29 a2e29efa03afbd31b85a8191d8c420b5bcd6c646 (no file of src changed; nothing built)
 
 THE ORDER (the lead, Dec 4, 2026, 8:57 PM MT, point 4 of his ruling on ELITES 29): "A mark that leaves the window
