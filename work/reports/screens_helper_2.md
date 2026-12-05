@@ -6,6 +6,50 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### O78 (Dec 4, 2026, 11:06 PM MT): my four binders ask the data what opens a thing (`unlockOf`)
+
+Holds main `aad6367d97d430eb96b43568613295a3f8cc0951` by a merge (`a6bb46ab`; before it main e72159e3 by
+`52f60a75`). `src/data/MANIFEST.json` not moved. Code sha `a6bb46ab5ec760c795fbe28c9e157026b9f494fb`; the
+handed sha adds this section alone.
+
+What changed (row O78 of work/OWED.md; the mapper's rev 105 put the value in `src/data/views.ts`):
+- `src/ui/binders/store.ts`: a row's lock is `unlockOf(id)`: its kind by `LOCK_KINDS` (exported; the data's
+  five kinds `views.unlocks.kinds` to the lock's kinds), a lord's land by `opens.land`, an achievement by
+  `opens.achievement`. The reading of the cell's first words and its PICK comment are gone.
+- `src/ui/binders/stable.ts`: a mount's land is `unlockOf(id).land`.
+- `src/ui/binders/loadout.ts`: `STARTERS` is the weapons in the catalogue's order whose `unlockOf(id).starter`
+  is true; the pattern of the cell's word is gone.
+- `src/ui/binders/mount_won.ts`: `landOfMount` is `unlockOf(id).land`, `MOUNTS` is `dataTableIds('mounts')`;
+  the read of the catalogue's cell and the pattern of a land's code are gone.
+- `tests/ui/binders/data-tables.test.ts`: two tests. One of values (each item's lock against `unlockOf`, each
+  mount's land in the Stable and in Mount won, the starters, the mounts' order). One of the four sources (each
+  holds `unlockOf(`, none holds `views.unlocks.cell` nor the pattern of `views.unlocks.starterWord`).
+
+Red first, MEASURED: `b0de3acd` (2 tests red: store, stable, loadout), mend `66f6c4ba`; then
+`926c7161` (1 test red: mount_won named as the fourth), mend `3048898c`.
+
+MEASURED:
+- Whole `npm test` on `a6bb46ab`, niced, alone (nothing beside it), 10:27 to 11:06 PM MT: 1,125 files passed;
+  17,666 passed, 0 failed, 6 expected fail, 77 skipped, 15 todo; exit 0 (plan-values --check and tsc in it).
+- Before it, whole `npm test` on `66f6c4ba` (three binders, main e72159e3), alone, 9:44 to 10:24 PM MT: the
+  same counts, exit 0.
+- `npx tsc --noEmit -p .` 0; `npm run build` exit 0; `node tools/hostcheck.mjs` PASS (on `a6bb46ab`).
+- BUILD-27: `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints
+  nothing. Free disk 3.5 GB after the run.
+
+A fault of mine, said plainly: my note of 9:30 PM held Mount won's binder as another owner's. `git log` shows
+it is G2's (f7b3a79f8 and after), so it is mended here; that cost a second whole run.
+
+NOT DONE, and whose:
+- `src/ui/binders/codex_armoury.ts` l.33 (`const OPENED = 'Opened by'`) is G3's (commits SCREENS-3 / G3). Not
+  touched.
+- `src/ui/binders/evolution.ts` l.9 holds the two words in a sentence of a comment ("Opened by its id with no
+  reveal held"); it reads no cell. Nothing to swap.
+- `tests/ui/binders/store.test.ts` l.60 still reads the catalogue's cell: a test's own second reading of the
+  plan against the lock, left as it is.
+
+PICKS: none new (one PICK comment of store.ts went with the reading it marked).
+
 ### The look goes on (Dec 4, 2026, 4:23 PM MT): Text 150%, the Loadout and the Outfitter live; no new rev, a379c83e stands as handed
 
 No file of the game or of a test changed after a379c83e; this section alone is added. All of it MEASURED by
