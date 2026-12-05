@@ -9,7 +9,7 @@ import { TAU, cos, hypot, sin } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
-  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, firstHit, firstRideStart, hashState, killKind, moveRound,
+  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, fieldZoomStart, firstHit, firstRideStart, hashState, killKind, moveRound,
   resumeSim, shotStrays, solidGap, solidsOf, stubModules, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec } from '../../../src/sim/index';
@@ -323,6 +323,12 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   for (const [name, left] of Object.entries(state.charges)) if (!whole(left)) faults.push(`the charge ${name} is ${left}`);
   if (state.gold.collected < 0 || state.gold.banked < 0) faults.push(`gold: ${state.gold.collected} collected, ${state.gold.banked} banked`);
   if (!(state.view.w > 0) || !(state.view.h > 0)) faults.push(`the view is ${state.view.w} by ${state.view.h}`);
+  // The field zoom (the lead's order of Dec 5, 2026, 1:06 PM MT): the sides shown are the base's times the
+  // zoom that stands, and no tick shows a view closer than the ride's start value.
+  if (state.view.w !== state.view.base.w * state.view.zoom || state.view.h !== state.view.base.h * state.view.zoom) {
+    faults.push(`the view is ${state.view.w} by ${state.view.h}, not its base ${state.view.base.w} by ${state.view.base.h} times its zoom ${state.view.zoom}`);
+  }
+  if (state.view.zoom < fieldZoomStart(state.meta.start, data)) faults.push(`the view's zoom ${state.view.zoom} is closer than the ride's start value ${fieldZoomStart(state.meta.start, data)}`);
 
   // No ordinary body farther outside the field than the plan allows.
   if (worldTick && live) {
