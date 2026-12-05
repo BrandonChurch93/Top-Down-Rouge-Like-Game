@@ -33,6 +33,8 @@
 // and gust.test.ts.
 // The file as edited, on the painter of 15bdf057 again (12:49 PM MT): 5 failed, 2 passed of 7; gust-settle.test.ts
 // as restated passes on that painter too, 9 of 9 (it asks nothing the first child did not hold).
+// AN EIGHTH TEST, NO LAST WINK, was added from the child's own stills and is red first on the child (it says
+// where it stands); gust.test.ts restates one line for it.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { kitCardDurationS, kitCardNumber, settingNumber } from '../../../src/data/index';
@@ -60,6 +62,8 @@ const KEEP_LEAST = 0.9;
 const STEP_MOST = 1 / 10;
 /** And the whole picture at most so much of what it was at the strike's last tick. */
 const WHOLE_STEP_MOST = 1 / 10;
+/** NO LAST WINK: a part that is laid at one tick and gone at the next was, when last laid, at most so much of the strongest part's strength at the strike's last tick. */
+const OUT_MOST = 1 / 20;
 /** The settle is seen: half way through it so much of the last tick's dust is left, at the least. */
 const HALF_LEAST = 0.2;
 
@@ -206,5 +210,31 @@ describe('(2) the band\'s own dashes rest where they stood at the strike\'s last
         wasWhole = nowWhole;
       }
     }
+  });
+
+  // ADDED Dec 5, 2026, 12:55 PM MT, BEFORE ITS MEND, from the child's own stills (dev/settle-sheet.py, a tool's
+  // figures): the largest step between two neighbouring ticks was the LAST: 28 to 29 ticks after, the brightest
+  // pixel fell 19 levels of 255 to nothing and 8 in 100 of the last tick's litter went at once. The table's
+  // `faint` ("a part weaker than this is not laid") cut every part two ticks' worth of thinning before it was
+  // nothing. RED on the child of 5efebaa5, 12:55 PM MT: 1 failed, 7 passed of 8 (a part went out 29 ticks after
+  // from 0.051 of 1 where 0.045 is the most).
+  it('NO LAST WINK: no part goes out from more than a twentieth of the strongest part\'s strength at the strike\'s last tick: it thins to nothing and is not cut; so with a ring', () => {
+    let out = 0;
+    for (const more of LAYS) {
+      const first = paint(strike(TO, more));
+      const most = Math.max(...first.map((p) => p.alpha));
+      let was = byPlace(first);
+      for (let n = 1; n <= LEFT_MOST_TICKS; n++) {
+        const now = byPlace(paint(strike(after(n), more)));
+        for (const [place, alpha] of was) {
+          if (now.has(place)) continue;
+          out++;
+          expect(alpha, `gone ${n} ticks after (${place})`).toBeLessThanOrEqual(OUT_MOST * most + HAIR);
+        }
+        was = now;
+      }
+      expect(was.size, 'thirty ticks after').toBe(0);
+    }
+    expect(out).toBeGreaterThan(0);
   });
 });

@@ -243,8 +243,8 @@ function homesOf(card: GustRead): Home[] {
 /** How strong a thing is at the share `q` of its life: it comes over the first of it and thins over the last. */
 const strength = (q: number): number => Math.max(0, Math.min(1, q / GUST.rise, (1 - q) / GUST.fall));
 
-function add(sink: WorldSink, ring: { x: number; y: number; r: number } | null, shape: 'disc' | 'box', x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number): void {
-  if (!(alpha >= GUST.faint)) return;
+function add(sink: WorldSink, ring: { x: number; y: number; r: number } | null, shape: 'disc' | 'box', x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, least: number = GUST.faint): void {
+  if (!(alpha >= least)) return;
   if (ring !== null && Math.hypot(x - ring.x, y - ring.y) + (shape === 'box' ? STRAW_REACH : sx) > ring.r) return;
   sink.add(shape, x, y, sx, sy, rot, colour, Math.min(1, alpha));
 }
@@ -333,6 +333,10 @@ export function gust(it: WorldItem, sink: WorldSink): void {
   const laid = lift(card, it, ring, past > 0 ? card.toL : front);
   // The band's own parts keep so much of what they were at the strike's last tick (all of it in the strike).
   const keep = past > 0 ? Math.max(0, 1 - past / GUST.hangL) : 1;
+  // AT REST A PART THINS TO NOTHING AND IS NOT CUT (numbers.ts, `restLeast`): what the strike's last tick laid
+  // (`faint`, as ever) is laid until it can move no pixel; a part that tick did not lay is never laid.
+  const least = past > 0 ? GUST.restLeast : GUST.faint;
+  const laidLast = (alpha: number): boolean => past === 0 || alpha >= GUST.faint;
   const lights: { x: number; y: number; long: number; broad: number; way: number; w: number }[] = [];
   // What hangs first (it lies under the band's litter), then the band's.
   for (const pass of [true, false]) {
@@ -353,23 +357,24 @@ export function gust(it: WorldItem, sink: WorldSink): void {
       const way = p.th + p.tilt;
       const ux = Math.cos(way), uy = Math.sin(way);
       const long = p.h * 2;
-      add(sink, null, 'disc', mx, my, p.h, p.side * GUST.tailBroadOf, way, DUST.dust, GUST.tailAlpha * w);
+      add(sink, null, 'disc', mx, my, p.h, p.side * GUST.tailBroadOf, way, DUST.dust, GUST.tailAlpha * w, least);
       const head = (long * GUST.headOf) / 2;
       const hx = mx + ux * (p.h - head), hy = my + uy * (p.h - head);
-      add(sink, null, 'disc', hx, hy, head, p.side, way, DUST.dust, GUST.headAlpha * w);
-      if (d.hung) continue;
+      add(sink, null, 'disc', hx, hy, head, p.side, way, DUST.dust, GUST.headAlpha * w, least);
+      if (d.hung || !laidLast(GUST.lightAlpha * d.light)) continue;
       const heart = (long * GUST.heartOf[0]) / 2;
       lights.push({ x: hx + ux * (head - heart) * GUST.heartOut, y: hy + uy * (head - heart) * GUST.heartOut, long: heart, broad: p.side * GUST.heartOf[1], way, w: d.light * keep });
     }
   }
   // The dust first, then its paler hearts, then the straws: a straw is never under dust.
-  for (const l of lights) add(sink, null, 'disc', l.x, l.y, l.long, l.broad, l.way, DUST.light, GUST.lightAlpha * l.w);
+  for (const l of lights) add(sink, null, 'disc', l.x, l.y, l.long, l.broad, l.way, DUST.light, GUST.lightAlpha * l.w, least);
   // A straw tumbles as the front carries it; at rest (the settle) it lies as it lay.
   const at = past > 0 ? card.toL : front;
   for (const p of laid.straws) {
     const q = (at - p.b) / p.span;
     const c = standsAt(p, at);
     const me = { x: p.row, y: p.at };
-    add(sink, ring, 'box', it.x + Math.cos(p.th) * c, it.y + Math.sin(p.th) * c, GUST.strawL, GUST.strawThinL, (grain(me, 6) + GUST.strawTurns * q * (grain(me, 7) < 0.5 ? -1 : 1)) * TURN, GUST.straw, GUST.strawAlpha * strength(q) * keep);
+    if (!laidLast(GUST.strawAlpha * strength(q))) continue;
+    add(sink, ring, 'box', it.x + Math.cos(p.th) * c, it.y + Math.sin(p.th) * c, GUST.strawL, GUST.strawThinL, (grain(me, 6) + GUST.strawTurns * q * (grain(me, 7) < 0.5 ? -1 : 1)) * TURN, GUST.straw, GUST.strawAlpha * strength(q) * keep, least);
   }
 }

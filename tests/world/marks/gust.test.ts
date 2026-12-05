@@ -159,7 +159,10 @@ describe('the gust reads the kit by name, and is no danger mark (l.500: "no dang
           expect(p.sy).toBe(GUST.strawThinL);
           expect(p.colour).toBe(GUST.straw);
         }
-        expect(p.alpha).toBeGreaterThanOrEqual(GUST.faint);
+        // RESTATED Dec 5, 2026, 12:56 PM MT, with the settle's last wink (gust-rest.test.ts, NO LAST WINK): it
+        // asked `faint` at every front of FRONTS; past the card's reach a part at rest thins to nothing
+        // and is not cut, so there the least is the table's `restLeast`.
+        expect(p.alpha).toBeGreaterThanOrEqual(f > TO + HAIR ? GUST.restLeast : GUST.faint);
         expect(p.alpha).toBeLessThanOrEqual(1);
       }
     }

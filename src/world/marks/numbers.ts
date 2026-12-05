@@ -693,6 +693,11 @@ export const TRAIL = {
 //     its step 10,246, then 9,020, 7,079, 5,859, 4,541, 3,342, 2,094, 1,299, 586, 48 and 0 at 1, 2, 3, 4,
 //     6, 12, 16, 20, 24 and 26 frames after (brightest 138 at 4 frames, 52 at 6): "a fall over 0.43 s with
 //     no step in it". With `hangL` and the strike's step it is thirty ticks to nothing (gust-rest.test.ts).
+//     `restLeast`: AT REST A PART THINS TO NOTHING AND IS NOT CUT: the table's `faint` would take every
+//     part two ticks' worth of thinning before it was nothing, all at once (the child's own stills: 28 to
+//     29 ticks after, the brightest pixel fell 19 levels of 255 to nothing). A part the strike's last tick
+//     laid is laid until it is weaker than this: half a level of 255, under which it moves no pixel (a
+//     fact of the picture, not a figure of the game).
 //   `strawEvery`, `strawL`, `strawThinL`, `strawAlpha`, `strawTurns`: one place in so many holds a straw
 //     and no puff; a straw's length, its thickness and strength, and how many turns it tumbles in its life.
 //   `footL`, `footFlecks`, `footStraws`, `footTurns`, `fleckL`, `fleckAlpha`: THE TELL: so many flecks of
@@ -719,7 +724,7 @@ export const GUST = {
   rowL: 0.08, alongL: 0.18, asideOf: 0.3, fewest: 3, apartL: 0.06,
   puffL: [0.2, 0.38], broadOf: [0.3, 0.45], deepOf: [0.6, 1], drift: 0.9, rise: 0.15, fall: 0.3,
   headOf: 0.72, tailBroadOf: 0.6, heartOf: [0.45, 0.5], heartOut: 0.5, tailAlpha: 0.6, headAlpha: 0.8, lightAlpha: 0.9, askAt: 3, sectors: 90,
-  hangL: 1, hangMost: 0.5, hangOf: 0.4, hangAskL: 0.03, settleStepOf: 1 / 3,
+  hangL: 1, hangMost: 0.5, hangOf: 0.4, hangAskL: 0.03, settleStepOf: 1 / 3, restLeast: 1 / 510,
   strawEvery: 4, strawL: 0.22, strawThinL: 0.035, strawAlpha: 0.9, strawTurns: 0.75,
   footL: 0.35, footOff: 0.35, footFlecks: 8, footStraws: 4, footTurns: 1.5, fleckL: 0.11, fleckAlpha: 0.7,
   tiltDeg: 10,
