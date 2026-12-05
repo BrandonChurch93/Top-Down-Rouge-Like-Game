@@ -1688,7 +1688,11 @@ function moveLord(state: State, ctx: Ctx): void {
  * `shockSpent` where it spent a Shock that stood on the body (contract 3A2). Each key is absent when it is
  * not true, as the contract has it ("Absent when no Shock was spent: never false"). And `source` (contract 3,
  * H13; EnemyHit.weapon: a hit no weapon of the rider dealt "says `source: 'enemy'` ... the event enemyHit then
- * carries `source: 'enemy'` too"): copied where the request says it, absent otherwise.
+ * carries `source: 'enemy'` too"): copied where the request says it, absent otherwise. And `from` (R113; the
+ * contract's README, "The place a foe's blow came from": "on a hit that says `source: 'enemy'` alone ... a
+ * place of the event's own, never the request's object. Absent when the hit has no place of its own, and on
+ * every hit whose source is not an enemy, whatever its request holds"): a foe's blow that names its place has
+ * it copied into a place of the event's own; the knight's hit says none, so no event of his moves.
  */
 function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
   if (dealt <= 0) return;
@@ -1697,6 +1701,7 @@ function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
     ...(hit.smite === true ? { smite: true } : {}),
     ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
     ...(hit.source === 'enemy' ? { source: 'enemy' as const } : {}),
+    ...(hit.source === 'enemy' && hit.from !== undefined ? { from: { x: hit.from.x, y: hit.from.y } } : {}),
   });
 }
 
