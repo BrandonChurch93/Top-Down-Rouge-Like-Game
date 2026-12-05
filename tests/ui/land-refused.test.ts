@@ -45,10 +45,11 @@ const NOTICE = words(NOTICE_KEY);
 /** The sentences of the notice, in their order: cut after a sentence's end before a blank. */
 const SENTENCES = NOTICE.split(/(?<=[.!?]) /);
 /**
- * BACK says where it leads (the lead's ruling of 7:34 PM MT; its yes of 7:40 PM MT to the working words, until
- * the data's builder lays keys): by the screen the press came from.
+ * BACK says where it leads (the lead's ruling of 7:34 PM MT), by the screen the press came from: the words by
+ * the data's keys (DV46), none typed in the view.
  */
-const LEADS = { title: 'BACK TO TITLE', loadout: 'BACK TO LOADOUT' } as const;
+const LEAD_KEYS = { title: 'menu.land.refused_back_title', loadout: 'menu.land.refused_back_loadout' } as const;
+const LEADS = Object.fromEntries(Object.entries(LEAD_KEYS).map(([from, key]) => [from, words(key)]));
 /** The view's words, in the order they are laid, for a way back that says `back`. */
 /** The notice of the form, in a file. */
 const formNoticeOf = (file: LayoutFile): LayoutElement => file.elements.find((el) => said(el) !== null && el.role === undefined)!;
@@ -124,6 +125,9 @@ describe('R119: the view of a land that did not load', () => {
         const fit = judge(button, view, back);
         expect(fit.fits, `${held.name} from ${from}: ${JSON.stringify(fit)}`).toBe(true);
         expect(button.lines ?? 1).toBe(1);
+        // No word of the view is typed in it: the way back is said by the data's key.
+        expect(button.text, `${held.name} from ${from}`).toBeUndefined();
+        expect(button.text_key, `${held.name} from ${from}`).toBe(LEAD_KEYS[from as keyof typeof LEAD_KEYS]);
       }
       expect(everyElement(plateView(held.file, 'defeat')).map(({ el }) => said(el)).filter((w): w is string => w !== null)).toEqual(spokenIn(held.file));
     }
