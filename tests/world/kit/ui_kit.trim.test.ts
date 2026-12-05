@@ -14,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ROOT, SRC, TRIM_PX, build, sizeOf } from '../../../pipeline/art/ui_kit.mjs';
+import { LARGER_CUT, ROOT, SRC, TRIM_PX, build, sizeOf } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -32,6 +32,7 @@ const ICONS = ['icon.resume', 'icon.restart', 'icon.quit', 'icon.close'];
 type Sides = { left: number; top: number; right: number; bottom: number };
 type Numbers = { slice?: Sides; caps?: [number, number]; well?: number[] };
 type Line = [number, number];
+type Larger = { row: string; own: { size: [number, number]; caps: [number, number] } };
 type Asked = { of: string; of_sha256: string; from: [number, number]; scale: number; x: Line[]; y: Line[]; size: [number, number]; rows?: Record<string, Numbers> };
 type Made = Asked & { file: string; sha256: string; well?: number[] };
 type Part = { file: string; kind: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; slice?: Sides; slice_pt?: number; caps?: [number, number]; well?: number[]; well_mask?: string; from?: string; status?: string; trimmed?: { from: [number, number]; of: string; scale: number; before: Numbers; says: string }; narrowed?: unknown; hold?: string };
@@ -179,6 +180,36 @@ describe('the pictures cut wider than any window draws them', { timeout: READS_M
       expect(row.size[1], `${name}: its height`).toBe(r.high);
       expect(row.trimmed, `${name} is made from its take, not trimmed`).toBeUndefined();
       expect(asked!.rows[row.file], `${name} is not in the plan of the trims`).toBeUndefined();
+    }
+  });
+
+  it('a plate the record cuts at two heights is taken at the larger: the level\'s plate is the record\'s plate.level.h145, its row and its file, and its row says so', () => {
+    // The lead's yes of Dec 5, 2026, 2:18 AM MT, (b): "plate.level from the record's h145 cut if the two side by
+    // side are one plate". (That they are one plate is MEASURED by assets-src/ui-kit/proof_trim.py on the two files.)
+    expect(LARGER_CUT).toEqual({ 'plate.level': 'plate.level.h145' });
+    const kit = (JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')) as { rows: Record<string, { size: [number, number]; caps: [number, number]; source: string; original: string; larger_cut?: Larger }> }).rows;
+    for (const [name, of] of Object.entries(LARGER_CUT as Record<string, string>)) {
+      const row = kit[name]!;
+      const said = row.larger_cut;
+      expect(said?.row, `${name}: the kit's row says which row of the record it is`).toBe(of);
+      // The larger cut: wider and higher than the name's own row of the record, of one shape and one share of caps, each within a px of the smaller.
+      const own = said!.own;
+      expect(row.size[0] > own.size[0] && row.size[1] > own.size[1], `${name}: ${row.size.join(' x ')} against ${own.size.join(' x ')}`).toBe(true);
+      expect(Math.abs(row.size[0] / row.size[1] - own.size[0] / own.size[1]), `${name}: one shape`).toBeLessThan(1 / own.size[1]);
+      for (const i of [0, 1]) expect(Math.abs(row.caps[i]! / row.size[1] - own.caps[i]! / own.size[1]), `${name}: one share of caps`).toBeLessThan(1 / own.size[1]);
+      // Its file is the record's file of the larger cut, and no file of the name's own cut is taken.
+      expect(row.source.endsWith('.plate_h145.png'), row.source).toBe(true);
+      expect(sizeOf(readFileSync(join(ROOT, SRC, row.original)), row.original)).toEqual(row.size);
+      // The larger cut is no row of its own: the name alone is laid, and its row of the register says so and names the larger file.
+      expect(kit[of], `${of} is no row of the kit`).toBeUndefined();
+      expect(parts[of], `${of} is no row of the register`).toBeUndefined();
+      const part = parts[name]!;
+      expect((part as unknown as { larger_cut?: Larger }).larger_cut, name).toEqual(said);
+      expect(part.from, name).toBe(`${SRC}/${row.original}`);
+      // No window draws it larger than the larger cut: it is one of the trimmed, made of that file, no higher than it.
+      expect(part.trimmed?.from, `${name}: trimmed from the larger cut`).toEqual(row.size);
+      expect(part.size[1], name).toBeLessThan(row.size[1]);
+      expect(part.size[1], `${name}: more px than its own cut had`).toBeGreaterThan(own.size[1]);
     }
   });
 
