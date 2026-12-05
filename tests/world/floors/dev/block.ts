@@ -203,9 +203,11 @@ const blockDev = {
    * the knight steers at a place `awayL` from the boss's body at `angle` round him (before a body stands: he
    * stands), so that his own weapons reach the boss. It ends when `stop` holds: `raised` a raised solid stands in
    * the field; `none` no raised solid stands any longer; `ticks` so many ticks were run; or at the rules' clock
-   * `untilS`. `awayL` and `angle` are the rider's way, no number of the game.
+   * `untilS`; `card`: the lord's fight is at the card of that code (its tell begins). `to`: the knight steers at
+   * that place of the ring instead, from its middle in L (to stand where a row will rise). `awayL`, `angle` and
+   * `to` are the rider's way, no number of the game.
    */
-  rideFight(awayL: number, angle: number, stop: 'raised' | 'none' | 'ticks', n: number, untilS: number): { end: string; ran: number } {
+  rideFight(awayL: number, angle: number, stop: 'raised' | 'none' | 'ticks' | 'card', n: number, untilS: number, card?: string, to?: { x: number; y: number }): { end: string; ran: number } {
     const sim = need();
     const hz = settingNumber('sim_step_hz');
     let end = 'clock';
@@ -218,10 +220,12 @@ const blockDev = {
       if (stop === 'none' && raised === 0) { end = 'none'; break; }
       if (stop === 'ticks' && ran >= n) { end = 'ticks'; break; }
       const b = st.boss;
+      if (stop === 'card' && b && b.stage === 'fight' && isLordFight(b) && lordOwn(b).card === card) { end = 'card'; break; }
       const body = b ? st.enemies.find((e) => e.id === b.enemyId) : undefined;
       let steer: InputBody[] = [{ type: 'steer', x: 0, y: 0 }];
       if (body) {
-        const gx = body.pos.x + Math.cos(angle) * awayL - st.rider.pos.x, gy = body.pos.y + Math.sin(angle) * awayL - st.rider.pos.y;
+        const ring = b?.ring;
+        const gx = (to && ring ? ring.x + to.x : body.pos.x + Math.cos(angle) * awayL) - st.rider.pos.x, gy = (to && ring ? ring.y + to.y : body.pos.y + Math.sin(angle) * awayL) - st.rider.pos.y;
         const left = Math.hypot(gx, gy);
         // Within a step of the place he stands: `+ 0` so that no minus zero goes into an input.
         if (left > settingNumber('rider_body_radius_L')) steer = [{ type: 'steer', x: Math.round((gx / left) * STEER_GRID) + 0, y: Math.round((gy / left) * STEER_GRID) + 0 }];

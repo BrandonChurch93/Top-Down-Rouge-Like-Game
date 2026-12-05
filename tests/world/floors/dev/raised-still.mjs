@@ -29,11 +29,15 @@ const PAGE = '/tests/world/floors/dev/block.html';
  * The sheet's own way, no number of the game: how far from the lord's body and at which angle round him the
  * knight rides (below him on the screen), the most seconds of the rules' clock a ride may take, the ticks
  * between two lines of the probe, and WHICH TICKS OF A ROW ARE DRAWN: so many ticks after the tick it was first
- * seen (`after`), and so many before its end (`before`).
+ * seen (`after`), and so many before its end (`before`). `--inrow`: THE RIDER'S FOOTPRINT: at the tell of the
+ * card `card` the knight rides to `inRow` (from the ring's middle, in L: a place on a row's spine) and stands
+ * while the row rises about him; then he rides out of it, back to the lord, and the ticks `leaveTicks` after
+ * the rules say he passes it no longer are drawn.
  */
 const WAY = {
   awayL: typeof a.away === 'string' ? Number(a.away) : 1.6, angle: typeof a.angle === 'string' ? Number(a.angle) : Math.PI / 2, untilS: typeof a.seconds === 'string' ? Number(a.seconds) : 2400, lineTicks: 1800,
   after: [0, 1, 3, 4, 6, 7, 9, 12], before: [10, 9, 7, 6, 4, 3, 2, 1],
+  card: 'V3', inRow: { x: typeof a.inx === 'string' ? Number(a.inx) : 2.6, y: 0 }, leaveTicks: [1, 2, 4, 5, 7, 8, 10, 13],
 };
 
 function pack(extra) {
@@ -78,11 +82,20 @@ try {
     if (!door.stood) throw new Error(`the pack did not stand: ${JSON.stringify(door)}`);
     console.log(`raised still: ${name}: ${started.level}, seed ${seed}, kept alive ${started.keptAlive}; the game's own painter of a raised solid named: ${door.before}`);
     const fight = () => page.evaluate(() => window.blockDev.fight());
-    const ride = (stop, n) => page.evaluate(([w, an, st, k, u]) => window.blockDev.rideFight(w, an, st, k, u), [WAY.awayL, WAY.angle, stop, n, WAY.untilS]);
+    const ride = (stop, n, card, to) => page.evaluate(([w, an, st, k, u, c, t]) => window.blockDev.rideFight(w, an, st, k, u, c ?? undefined, t ?? undefined), [WAY.awayL, WAY.angle, stop, n, WAY.untilS, card ?? null, to ?? null]);
     const line = (f) => `tick ${f.tick}: ${f.stage ?? 'no fight'}${f.phase ? `, phase ${f.phase}, ${f.card} ${f.step}` : ''}${f.lord ? `, the lord ${Math.round(f.lord.hp)} of ${Math.round(f.lord.maxHp)}` : ''}, the knight ${Math.round(f.hp)}, raised ${f.barriers.length}`;
     // THE RIDE: until the rules raise a row.
     let rode = { end: 'ticks' };
     for (;;) {
+      if (a.inrow && !a.probe) {
+        // THE RIDER'S FOOTPRINT: to the tell of the Pike Wall as before, then into the place a row will rise at.
+        rode = await ride('card', 0, WAY.card);
+        console.log(`raised still: the card came (${rode.end}): ${line(await fight())}`);
+        if (rode.end !== 'card') break;
+        if (a.trace) for (let i = 0; i < 16; i++) { await ride('ticks', 10, undefined, WAY.inRow); const g = await fight(); console.log(`raised still: ${line(g)}; the knight at ${g.rider.x.toFixed(2)}, ${g.rider.y.toFixed(2)}, the ring ${JSON.stringify(g.ring)}`); if (g.barriers.length) break; }
+        rode = await ride('raised', 0, undefined, WAY.inRow);
+        break;
+      }
       rode = a.probe ? await ride('ticks', WAY.lineTicks) : await ride('raised', 0);
       const f = await fight();
       if (a.probe) console.log(`raised still: ${line(f)}`);
@@ -104,7 +117,17 @@ try {
       facts.push({ file, state, view, counts, fight: f, ...more });
       console.log(`raised still: ${name}-${state}  ${line(f)}; stand-ins ${counts.standIns.length}, px/L ${view.pxPerL.toFixed(3)}`);
     };
-    if (!a.probe) {
+    if (a.inrow) {
+      // He stands in the row: the first tick, and the row grown about him.
+      await still('in+0');
+      await ride('ticks', 12, undefined, WAY.inRow); await still('in+12');
+      // He rides out of it (at the lord again) until the rules say he passes no longer; then the clumps rise behind him.
+      let out = 0;
+      while ((await fight()).barriers.some((b) => b.passing.includes(0)) && out < until - since) { await ride('ticks', 1); out++; }
+      console.log(`raised still: he passed it no longer after ${out} ticks: ${line(await fight())}`);
+      let at_ = 0;
+      for (const k of WAY.leaveTicks) { if ((await fight()).barriers.length === 0) break; await ride('ticks', k - 1 - at_); at_ = k - 1; await still(`left+${k}`); }
+    } else if (!a.probe) {
       // THE RISE: the ticks after the row was first seen.
       let at_ = 0;
       for (const k of WAY.after) { if (k > at_) { await ride('ticks', k - at_); at_ = k; } await still(`rise+${k}`); }
