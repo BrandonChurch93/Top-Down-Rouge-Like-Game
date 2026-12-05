@@ -36,8 +36,8 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../../contracts/w
 import { FLAG, enter, entered, frame, frameInfo, lookFor, paint, unregister } from '../../../index';
 import { installBodies } from '../../index';
 import { packsToEnter } from './packs';
-import { LINES as BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, ogreBody } from '../index';
-import type { BigBody, BigMoment, EliteBody, EliteMoment } from '../index';
+import { LINES as BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody } from '../index';
+import type { BigBody, BigMoment, EliteBody, EliteMoment, LayeredBody } from '../index';
 import { partKeys } from '../plan';
 import type { PartName } from '../plan';
 
@@ -50,7 +50,12 @@ const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART)
   giantBody(GIANT_THRALL_PART), flankerGiantBody(GIANT_WOLF_PART), heavyGiantBody(GIANT_TREANT_PART),
   giantBody(GIANT_DROWNED_PART), flankerGiantBody(GIANT_LEECH_PART), heavyGiantBody(GIANT_TROLL_PART),
   giantBody(GIANT_SKITTERER_PART), flankerGiantBody(GIANT_JACKAL_PART), heavyGiantBody(GIANT_GOLEM_PART),
-  giantBody(GIANT_DRAUGR_PART), flankerGiantBody(GIANT_STALKER_PART), chargerGiantBody(GIANT_RAM_PART)];
+  giantBody(GIANT_DRAUGR_PART), flankerGiantBody(GIANT_STALKER_PART), chargerGiantBody(GIANT_RAM_PART),
+  quarrelmasterBody(QUARRELMASTER_PART)];
+/** A body in layers (../layered.ts): its painter is the layers' own, and its item needs the aim. */
+const layered = (b: BigBody): b is LayeredBody => 'layers' in b;
+/** The painter of a big body: the layers' own where the body stands in layers. */
+const painterOf = (b: BigBody, moment: (item: WorldItem) => BigMoment): WorldPainter => (layered(b) ? layeredPainter(b, frameInfo, moment) : bigPainter(b, frameInfo, moment));
 let GIANT: BigBody = ALL[0]!;
 let LINE = BODIES.find((b) => b.look === GIANT.id)!;
 /** The bodies' packs that do not stand in the folder the page was given (`load`): none until it is told. */
@@ -102,19 +107,40 @@ async function load(base: string, more: readonly string[] = [], standing?: reado
   return { named, big, entered: packs.enter.filter((n) => entered(n)), absent: [...packs.absent] };
 }
 
+/** The frame's phase while a role fights (the probe of Dec 5, 2026 on LA1.4: `fight role` from the entry's end on). */
+const ROLE_PHASE = 'role';
 /** The fight's own state of the rules, as plain data. */
 function own(): { enemyId: number; stage: string; phase: string; until: number; attack: string; loop: number; step: number; rose: boolean } | null {
   const fight = calls.gameState()?.boss ?? null;
   if (fight === null) return null;
   const o = fight.own as { phase?: string; until?: number; attack?: string; loop?: number; step?: number; rose?: boolean };
+  // A fight of a role (src/sim/boss/role.ts: the frame's phase is then this one word and the role's bag lies under
+  // its own key): said in the words the scene's item carries, the fight's pose (B11) and the body's own act (E15).
+  if (o.phase === ROLE_PHASE) {
+    const act = calls.gameState()?.enemies.find((x) => x.id === fight.enemyId)?.act;
+    return { enemyId: fight.enemyId, stage: fight.stage, phase: fight.pose ?? '', until: act?.until ?? 0, attack: act?.card ?? '', loop: o.loop ?? 0, step: o.step ?? 0, rose: false };
+  }
   return { enemyId: fight.enemyId, stage: fight.stage, phase: o.phase ?? '', until: o.until ?? 0, attack: o.attack ?? '', loop: o.loop ?? 0, step: o.step ?? 0, rose: o.rose === true };
 }
 
 /** The moment of the fight's body as the rules say it: what the scene's item is asked to carry. */
 function fromRules(item: WorldItem): BigMoment {
   const at = bigMomentOf(item, FLAG.open), f = own();
+  // a layered body reads the scene's own item (state, since, until, card): the page adds the aim alone (aimFromRules)
+  if (layered(GIANT)) return at;
   if (f === null || f.stage !== 'fight' || f.enemyId !== item.id || item.deadAt !== undefined) return at;
   return { ...at, state: f.phase, until: f.until, card: f.attack === '' ? undefined : f.attack, first: f.loop === 0 && !f.rose };
+}
+
+/**
+ * The aim of the fight's body as the rules say it, in the words the scene's item is to carry (the scene's builder,
+ * Dec 5, 2026, 4:19 AM MT, agent/scene-t47: `angle` of an enemy = atan2(act.dir.y, act.dir.x), 0 to the right,
+ * clockwise with y down, not mirrored by `facing`; 0 where there is no aim). The tree's scene writes none yet.
+ */
+function aimFromRules(item: WorldItem): WorldItem {
+  const e = calls.gameState()?.enemies.find((x) => x.id === item.id);
+  const d = e?.act?.dir;
+  return d && (d.x !== 0 || d.y !== 0) ? { ...item, angle: Math.atan2(d.y, d.x) } : item;
 }
 
 /**
@@ -194,15 +220,17 @@ function besideMoment(elite: EliteBody, b: { state: string; card: number; share:
 let asked = 0;
 function says(mode: 'off' | 'item' | 'rules'): void {
   if (mode === 'off') { unregister('enemy', LINE.look, LINE.form); return; }
-  const painter = mode !== 'rules' ? LINE.painter(frameInfo) : ELITE ? elitePainter(ELITE, frameInfo, eliteFromRules) : bigPainter(GIANT, frameInfo, fromRules);
+  const painter = mode !== 'rules' ? LINE.painter(frameInfo) : ELITE ? elitePainter(ELITE, frameInfo, eliteFromRules) : painterOf(GIANT, fromRules);
+  /** Under `rules` a layered body's item carries the rules' aim; under `item` it is the scene's own, as it stands. */
+  const aimed = mode === 'rules' && !ELITE && layered(GIANT);
   paint(LINE.pack, 'enemy', LINE.look, LINE.form, (item, sink) => {
     asked += 1;
     last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null };
-    painter(item, sink);
+    painter(aimed ? aimFromRules(item) : item, sink);
     BESIDE.forEach((b, k) => {
       const form = BODIES.find((l) => l.look === b.id)?.form ?? item.form;
       const own = { ...item, id: item.id + k + 1, x: item.x + b.dx, y: item.y + b.dy, look: b.id, form, flags: 0, hitAt: undefined, deadAt: undefined };
-      if (b.body) bigPainter(b.body, frameInfo, (it) => ({ id: it.id, state: b.state, open: false }))({ ...own, size: b.body.radiusL }, sink);
+      if (b.body) painterOf(b.body, (it) => ({ id: it.id, state: b.state, open: false }))({ ...own, size: b.body.radiusL }, sink);
       else if (b.elite) { const el = b.elite; elitePainter(el, frameInfo, (it) => besideMoment(el, b, it.id, sink.now ?? 0))({ ...own, size: el.radiusL }, sink); }
       else if (b.plain) b.plain({ ...own, form: PLAIN_FORM }, sink);
     });
@@ -260,6 +288,8 @@ export interface StripMoment {
   at: Partial<BigMoment> & Partial<EliteMoment>; now: number; flash?: boolean; flashing?: string; label: string;
   /** The item carries the bit of a veteran (the contract's FLAG.veteran, R46): a named elite then wears the veteran ring. */
   veteran?: boolean;
+  /** The item's `angle` (a layered body's aim, in the scene's words: 0 to the right, clockwise, not mirrored); none: 0. */
+  angle?: number;
   /** The sink says a window this many device px wide and the length of one device pixel of the strip (R11, R47), as the scene's sink does; none: the sink says neither, as before. */
   widthPx?: number;
 }
@@ -383,7 +413,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
     };
     const item = { kind: 'enemy', id: 0, x: ((i % perRow) + 0.5) * CELL_W, y: (Math.floor(i / perRow) + FOOT) * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: shown.id, form: LINE.form, t: 0, value: 1, flags: (m.flash ? FLAG.flash : 0) | (m.veteran ? ((FLAG as { readonly veteran?: number }).veteran ?? 0) : 0) } as WorldItem;
     if (ELITE) elitePainter(ELITE, frameInfo, () => ({ id: 0, ...m.at }))(item, sink);
-    else bigPainter(GIANT, frameInfo, () => ({ id: 0, open: false, ...m.at }))(item, sink);
+    else painterOf(GIANT, () => ({ id: 0, open: false, ...m.at }))(m.angle === undefined ? item : { ...item, angle: m.angle }, sink);
   });
   app.renderer.render(app.stage);
   const cell = { cellW: CELL_W * px * zoom, cellH: CELL_H * px * zoom };
