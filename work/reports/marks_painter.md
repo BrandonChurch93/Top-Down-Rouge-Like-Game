@@ -3,7 +3,7 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
-## What the pale line costs: the batches and a picture's time at each window's cap, with the page's stand-in (Dec 5, 2026, 12:03 to 12:41 AM MT)
+## What the pale line costs: the batches and a picture's time at each window's cap, with the page's stand-in (Dec 5, 2026, 12:03 to 12:57 AM MT)
 
 For kit/addenda/029-the-pale-line-of-a-danger-mark.md rule 10 ("the batches and the frame's time at each
 window's cap with marks live, beside the same without the line"), which MADE.txt held as UNKNOWN. No code of
@@ -52,8 +52,38 @@ whole run (none is owed for a tree with no code of the game changed).
    NOT MEASURED: the game's own line (R123 not landed: `--game` then); a graphics card; a phone. A picture
    of software drawing says nothing of a frame's time on a card: UNKNOWN.
    Facts: `assets-src/marks/proof/line-cost-standin-main-f66c178e-measured.json`; MADE.txt's entry on top.
-5. MEASURED on the tree of this section: tsc exit 0; tests/world/marks 30 files passed, 0 failed, 1,089
+5. MEASURED on the tree of point 4: tsc exit 0; tests/world/marks 30 files passed, 0 failed, 1,089
    tests passed, 0 failed (the measure had ended; nothing ran beside it).
+6. THE TOOL'S `--game` REHEARSED, 12:42 to 12:55 AM MT, on a LOCAL SCRATCH UNION never pushed and deleted
+   since: this branch + origin/agent/scene-r123 cc2187bb (the scene's R123 with main f66c178e merged, not
+   handed in when read), its switch `MARK_LINE_LISTED` set true by hand (`src/scenes/level/kinds.ts`, restored).
+   - A FAULT OF MY DEV PAGE FOUND BY IT, mended red first: the first try ended at the second load in
+     "Maximum call stack size exceeded". The page's two views of the line (the stand-in `rimOver`, set by
+     every load; the game's line's views `lineGame`, set by the tool) each took what stood on the register's
+     line of a mark for the game's painter, so each held the other. RED `tests/world/marks/line-views.test.ts`
+     (4328034d, 4 of 5 red), then `dev/own-mark.ts` (f0db9baa, 5 of 5 green): one view stands on a mark's
+     line at a time, the last put, and under it the game's own painter. No picture already mailed was made
+     with both views on one page (the stills' page sets the one, the pack's stills the other): STATED, by
+     the tools' text.
+   - MEASURED after the mend (wide and upright phone, 120 pictures a way, software drawing, nothing beside
+     it), the GAME'S OWN line (the scene's second item, the view's `laidBox`) beside the same with no second
+     item laid; the tool proved each pair differs and that second items reached the page:
+
+| window | load | draws, no line / line | indices, no line / line | a picture's time ms, median | the scene's draw alone ms |
+|---|---|---|---|---|---|
+| wide 1920x1080 | dense, 300 bodies, 1 mark | 3 / 3 | 7,176 / 7,518 | 255.7 / 256.2 (+0.5) | 0.98 / 1.15 (+0.17) |
+| wide 1920x1080 | every, 300 bodies, 300 marks | 601 / 601 | 260,130 / 353,730 | 465.4 / 494.7 (+29.3) | 3.48 / 7.53 (+4.05) |
+| wide 1920x1080 | pair, 24 bodies, 2 marks | 5 / 5 | 5,766 / 7,230 | 234.1 / 236.7 (+2.7) | 0.46 / 0.35 (-0.11) |
+| phoneUpright 1179x2556 | dense, 150 bodies, 1 mark | 3 / 3 | 4,434 / 4,776 | 352.0 / 350.0 (-2.0) | 0.80 / 0.78 (-0.03) |
+| phoneUpright 1179x2556 | every, 150 bodies, 150 marks | 301 / 301 | 130,488 / 177,288 | 490.6 / 510.1 (+19.5) | 1.89 / 3.66 (+1.77) |
+| phoneUpright 1179x2556 | pair, 24 bodies, 2 marks | 5 / 5 | 5,724 / 7,188 | 347.8 / 348.9 (+1.1) | 0.27 / 0.30 (+0.03) |
+
+     READ: the game's own line draws the same batches and indices as the stand-in said, pair for pair, and
+     adds no draw. "No line" here still holds the scene's LISTING of the second item (the page lays none):
+     what the listing costs the scene is in both columns and is not in the difference. A REHEARSAL: the
+     scene's branch is not landed; the measure is made again on the landed main with every window.
+   - MEASURED on f0db9baa: tsc exit 0; tests/world/marks 31 files passed, 0 failed, 1,095 tests passed, 0
+     failed.
 
 ## The sheets of MARKS 22 again on the landed main of T44; the page's views of the game's own line, rehearsed (Dec 4, 2026, 11:40 PM to Dec 5, 12:03 AM MT)
 
