@@ -1,0 +1,71 @@
+{
+  "note": "Which key stands where on each sheet the picture tool returned (left to right). 'yardstick' is figure 1, the passed-in figure asked unchanged: it sets the sheet's scale and is no key. 'unused' is a pose of a kept sheet that is no key. `row` names what was passed in (rows.py). `approved` names the keys that are the approved picture's own three figures, cut from it and not from a take. `stance` names, for a key whose boots the cut cannot find by itself (a planted butt, a blade on the ground, a cloak's hem), the boots' own first and last column on the sheet; `ground` the ground line's row on the sheet where a key's lowest paint is not its boots. Set names are the giants' painter's (its mail of Dec 5, 2026, 6:19 AM MT): <set>-<n>, the phase in the set's name; entry and death are fixed names.",
+  "reference": {
+    "key": "EN6 Castellan Vane, Phase I (the left figure of the approved picture)",
+    "heightPx": 609,
+    "heightPxFrom": "the giants' painter's rule (its mail of Dec 5, 2026, 6:19 AM MT): the same px a L as its bosses, so the Siege-Breaker Ogre's reference.heightPx times the Lord row's drawn length over the Boss row's (game-plan/BALANCE-feel.md, table Enemy class), rounded; cut-keys.py works it out again and stops if this number parts from it",
+    "approvedBody": {
+      "figure": 0,
+      "top": 200,
+      "bottom": 898,
+      "read": "rows of the approved picture, by eye at 400 percent: the top of his helmet (its brass plume holder; the plume is not counted) and the lowest paint of his boots"
+    }
+  },
+  "canvas": {
+    "width": 2000,
+    "height": 1200,
+    "footX": 1000,
+    "footY": 1100
+  },
+  "approved": {
+    "p1-open-1": 0,
+    "p2-open-1": 1,
+    "p3-open-1": 2
+  },
+  "sheets": {
+    "t1_p1march.png": {"row": "passed-in/p1-five.json", "figures": ["yardstick", "p1-move-1", "p1-move-2", "p1-rest-1", "p1-guard-1"]},
+    "t1_p1flinch.png": {"row": "passed-in/p1-four.json", "figures": ["yardstick", "p1-flinch-1", "p1-flinch-2", "entry-1"]},
+    "t1_p1sweeptell.png": {"row": "passed-in/p1-four.json", "figures": ["yardstick", "p1-v1-tell-1", "p1-v1-tell-2", "p1-v1-tell-3"]},
+    "t2_p1sweep.png": {"row": "passed-in/p1-four.json", "figures": ["yardstick", "p1-v1-strike-1", "p1-v1-strike-2", "p1-v1-rec-1"]},
+    "t1_p1thrusttell.png": {"row": "passed-in/p1-four.json", "figures": ["yardstick", "p1-v2-tell-1", "p1-v2-tell-2", "unused"]},
+    "t2_p1thrust.png": {"row": "passed-in/p1-four.json", "figures": ["yardstick", "p1-v2-tell-3", "p1-v2-strike-1", "p1-v2-recopen-1"]},
+    "t1_p1thrust.png": {"row": "passed-in/p1-four.json", "figures": ["yardstick", "unused", "p1-v2-strike-2", "p1-v2-rec-1"]},
+    "t1_gate1.png": {"row": "passed-in/p1-four.json", "figures": ["yardstick", "gate1-1", "gate1-2", "gate1-3"]},
+    "t1_p2march.png": {"row": "passed-in/p2-four.json", "figures": ["yardstick", "p2-move-1", "p2-move-2", "p2-guard-1"]},
+    "t1_p2flinch.png": {"row": "passed-in/p2-four.json", "figures": ["yardstick", "p2-flinch-1", "p2-flinch-2", "p2-rest-1"]},
+    "t1_p2piketell.png": {"row": "passed-in/p2-four.json", "figures": ["yardstick", "p2-v3-tell-1", "p2-v3-tell-2", "p2-v3-tell-3"]},
+    "t1_p2pike.png": {"row": "passed-in/p2-four.json", "figures": ["yardstick", "p2-v3-strike-1", "p2-v3-rec-1", "p2-v3-rec-2"]},
+    "t1_p2banner.png": {"row": "passed-in/p2-four.json", "figures": ["yardstick", "p2-v6-tell-1", "p2-v6-strike-1", "p2-v6-rec-1"]},
+    "t1_p2thrusttell.png": {"row": "passed-in/p2-four.json", "figures": ["yardstick", "p2-v2-tell-1", "p2-v2-tell-2", "p2-v2-strike-1"]},
+    "t1_p2thrust.png": {"row": "passed-in/p2-four.json", "figures": ["yardstick", "p2-v2-strike-2", "p2-v2-rec-1", "p2-v2-recopen-1"]},
+    "t1_p3march.png": {"row": "passed-in/p3-four.json", "figures": ["yardstick", "p3-move-1", "p3-move-2", "p3-guard-1"]},
+    "t1_p3flinch.png": {"row": "passed-in/p3-four.json", "figures": ["yardstick", "p3-flinch-1", "p3-flinch-2", "p3-rest-1"]},
+    "t1_p3hooktell.png": {"row": "passed-in/p3-four.json", "figures": ["yardstick", "p3-v5-tell-1", "p3-v5-tell-2", "p3-v5-tell-3"]},
+    "t1_p3hook.png": {"row": "passed-in/p3-four.json", "figures": ["yardstick", "p3-v5-strike-1", "p3-v5-strike-2", "p3-v5-rec-1"]},
+    "t1_p3lasttell.png": {"row": "passed-in/p3-four.json", "figures": ["yardstick", "p3-v4-tell-1", "p3-v4-tell-2", "p3-v4-tell-3"]},
+    "t1_p3last.png": {"row": "passed-in/p3-four.json", "figures": ["yardstick", "p3-v4-strike-1", "p3-v4-strike-2", "p3-v4-strike-3"]},
+    "t1_p3lastrec.png": {"row": "passed-in/p3-four.json", "figures": ["yardstick", "p3-v4-rec-1", "p3-v4-recopen-1", "p3-v4-recopen-2"]},
+    "t1_p3thrusttell.png": {"row": "passed-in/p3-four.json", "figures": ["yardstick", "p3-v2-tell-1", "p3-v2-tell-2", "p3-v2-strike-1"]},
+    "t1_p3thrust.png": {"row": "passed-in/p3-four.json", "figures": ["yardstick", "p3-v2-strike-2", "p3-v2-rec-1", "p3-v2-recopen-1"]},
+    "t1_gate2.png": {"row": "passed-in/p2-four.json", "figures": ["yardstick", "gate2-1", "gate2-2", "gate2-3"]},
+    "t1_p3death-a.png": {"row": "passed-in/p3-four.json", "figures": ["yardstick", "death-2", "death-1", "death-3"],
+      "say": "the tool drew the missed thrust in the third place and the bracing in the second: the keys are named by what they show, not by their place"},
+    "t1_p3death-b.png": {"row": "passed-in/p3-four.json", "figures": ["yardstick", "death-4", "death-5", "death-6"]}
+  },
+  "redrawn": {
+    "t1_p3march.png": "seen by eye beside the passed-in figure: figure 1 came drawn afresh, stockier, the hooked blade larger; its size is the fit's, which lies within 0.03 of its box's height",
+    "t1_p3hooktell.png": "as t1_p3march.png"
+  },
+  "headOver": {
+    "t1_p3march.png": {"over": 1.111, "say": "heads.py (the approved Phase III head laid over each key's, a probe of mine, coarse): its three keys came with the head at 1.14, 1.11 and 1.11 of the approved, agreeing 0.66 to 0.69, after the yardstick's fit; the box of the redrawn yardstick came 1.150 as broad as passed in against the fit's 1.085. Two measures say the fit read this sheet small; the keys are cut by the middle head."},
+    "t1_p3hooktell.png": {"over": 1.136, "say": "as t1_p3march.png: the one key whose head agrees (0.68) came at 1.14; the yardstick's box 1.187 as broad against the fit's 1.085."}
+  },
+  "stanceSay": "named where one boot alone shows or stands on the line (the other leg is folded under him or thrown up): from the planted boot's outer column to the forward knee's or the lifted boot's, so that his hips stand over the anchor as in the keys beside it",
+  "stance": {
+    "p3-open-1": [1169, 1398],
+    "p3-v5-strike-1": [589, 759],
+    "p3-v4-tell-1": [598, 723],
+    "p2-flinch-1": [740, 955]
+  },
+  "ground": {}
+}

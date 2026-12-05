@@ -54,7 +54,7 @@ HALBERD = {
 }
 
 
-def sheet(phase, count, act, poses, more=''):
+def sheet(phase, count, act, poses, more='', halberd=None):
     n = {4: 'four', 5: 'five'}[count]
     last = {4: 'FIGURES 2, 3 AND 4', 5: 'FIGURES 2, 3, 4 AND 5'}[count]
     new = {4: 'three', 5: 'four'}[count]
@@ -64,7 +64,7 @@ def sheet(phase, count, act, poses, more=''):
             f"{last} are the same {WHO[phase]}, DRAWN AT EXACTLY THE SCALE OF FIGURE 1, in {new} new poses, each in the middle of the place where a figure of image 1 stands. In each of "
             f"them these are exactly as large and painted exactly as in figure 1: {SAME[phase]}. Do not draw a figure smaller to make room: every pose fits in its place, and a pose that reaches wide uses the empty space "
             "beside it. The knight faces right, in the same three-quarter side view as figure 1, in every figure.\n\n"
-            f"{HALBERD[phase]}\n\n"
+            f"{halberd or HALBERD[phase]}\n\n"
             "THE GROUND: there is no ground drawn. Every boot that a pose calls planted stands on one same invisible horizontal line, the line the boots of figure 1 stand on.\n\n"
             f"THE ACT, left to right in the new figures: {act}\n\n{poses}\n\n{more}"
             "Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same battered "
@@ -380,6 +380,63 @@ WHOLE['t1_gate1.png'] = sheet('p1', 4,
     "bearded face, grey beard and hard eyes are bare and plainly seen under the raised visor. The plume is broken off short, a ragged stub of dark feathers. The halberd "
     "stands upright in his forward gauntlet, its butt on the line.",
     more=ONE)
+
+
+# THE SECOND GATE (the card: `drops helm and banner and snaps the haft butt`): from the Phase II look to the Phase III look.
+TAKES['t1_gate2.png'] = 'passed-in/p2-four.png'
+WHOLE['t1_gate2.png'] = sheet('p2', 4,
+    "the knight, beaten nearly to his end, throws off his helmet and the banner from his back and breaks his halberd short across his knee to fight on with the stump.",
+    "2. Staggered: he has straightened out of his crouch but sags, knees bent, his helmeted head bowed. The halberd stands upright in front of him, its butt on the line, "
+    "gripped in his forward gauntlet at chest height, and he leans on it. His other gauntlet has gone up to the rim of his half helmet. The banner is still on his back.\n"
+    "3. The helmet comes off: he stands, feet apart. His rear arm is stretched out behind him to the left and holds the half helmet out at arm's length in its gauntlet, "
+    "about to drop it. His head is BARE: cropped grey hair, grey beard, a hard tired face looking to the right. The banner's pole has slipped from its strap and leans "
+    "away from his back to the left, its torn blue cloth with the white tower hanging down, the pole still touching his rear shoulder. The halberd stands upright in his "
+    "forward gauntlet, its butt on the line.\n"
+    "4. The haft snapped, a held pose: he wears NO helmet and NO banner; there is nothing on his back. Bare grey head, grey beard. His forward knee is raised, the boot "
+    "off the line, and he has just broken the halberd's shaft across that thigh: in his forward fist, held up and out to the right at chest height, is the SHORT upper "
+    "half, about as long as one of his arms, with the spike and the curved blade at its tip and a pale splintered broken end at its other end; in his rear fist, held "
+    "low behind him to the left, is the other half, a bare piece of shaft about as long, splintered at one end. A strip of the torn blue tower cloth is wound round his "
+    "forward upper arm.",
+    halberd=("THE HALBERD is one rigid straight pole and never bends. In figures 2 and 3 it is whole and exactly as long as in figure 1 (from its butt to its spike a little "
+             "longer than the knight is tall when he stands upright), with the same spike and the same broad curved blade. In figure 4 it is broken in two as the pose says, "
+             "and its two pieces together are as long as the whole. ONLY ONE HALBERD IN EACH FIGURE: one spike and one curved blade, where the pose puts them; no second "
+             "blade and no second spike anywhere. Standing upright he is about one and a third times as tall as figure 1 is in its crouch: the size of his head, armour and "
+             "limbs never changes. Nothing floats apart from him: the helmet is in his hand, the banner touches his shoulder."))
+
+# THE DEATH (the card: `K1 Halberd misses low; K2 he braces on the shaft; K3 one knee hits the flags; K4 his grip loosens; K5 the tower cloth settles; K6 the armor
+# stills in sunlit dust`): the Phase III look, two takes of three keys. The dust is the game's, not the key's.
+DEATH = ("THE BROKEN HALBERD is one rigid straight short pole and never bends; in every figure it is exactly as long as in figure 1, with the same one hooked blade at its tip "
+         "and a splintered broken end at its butt. Each figure shows exactly one weapon. Standing upright he would be about one and a half times as tall as figure 1 is in its "
+         "crouch: the size of his head, armour and limbs never changes. No wound and no blood is drawn; he is spent, not cut open.")
+TAKES['t1_p3death-a.png'] = 'passed-in/p3-four.png'
+WHOLE['t1_p3death-a.png'] = sheet('p3', 4,
+    "the old knight's last thrust fails and his strength leaves him: he misses, props himself on his broken halberd, and goes down on one knee.",
+    "2. The thrust misses low: he has lunged to the right, far over his bent forward knee, both arms straight out, and the thrust has gone wide and LOW: the hooked blade "
+    "has struck the ground line well in front of his forward boot and the shaft slants down to it. He is off balance, his head down, his rear leg dragging straight "
+    "behind him with only the toe on the line.\n"
+    "3. He braces on the shaft: both boots are on the line, the knees buckling inward. He has set the broken halberd upright in front of him, its hooked blade UP at the "
+    "height of his face, its splintered butt on the line, and hangs on it with both hands, one above the other, his arms bent, his forehead nearly against the shaft, his "
+    "back rounded.\n"
+    "4. One knee down, a held pose: his rear knee is on the line, the shin flat behind it; his forward boot is still planted flat, that knee bent square. One hand still "
+    "grips the upright shaft, whose butt stands on the line beside his forward boot, the hooked blade up beside his head; his other arm hangs straight down, the knuckles "
+    "of its gauntlet on the line. His bare grey head is bowed to his chest.",
+    halberd=DEATH)
+
+TAKES['t1_p3death-b.png'] = 'passed-in/p3-four.png'
+WHOLE['t1_p3death-b.png'] = sheet('p3', 4,
+    "the old knight dies: kneeling, his grip on the broken halberd slips; he falls forward to the right; he lies still.",
+    "2. His grip loosens: he kneels on BOTH knees on the line, sitting back on his heels, his body sagging forward to the right, his bare head hanging. The broken halberd, "
+    "its butt on the line in front of his knees, is tipping away from him to the right, slanted, the hooked blade leading; his forward hand has slid down the shaft and "
+    "holds it only with open fingers. His other arm hangs slack at his side.\n"
+    "3. He falls: he has toppled forward to the right and is nearly down, his body slanting low over the line, caught for a moment on his forward forearm and elbow, which "
+    "are on the line; his knees are still on the line behind him. His head hangs between his shoulders. The broken halberd lies flat on the line in front of him, the "
+    "hooked blade pointing right, his open hand resting on its shaft. The torn blue tower cloth has come loose from his arm and is in the air above his shoulder, "
+    "spread, the white tower seen on it, one corner still caught on his shoulder plate.\n"
+    "4. He lies still, a held pose: he lies full length on the line on his chest, his head to the right, turned so that his bearded face is seen in profile, eyes closed; "
+    "his legs lie straight out to the left, the boots on their sides; one arm lies stretched out to the right past his head, its open hand on the shaft of the broken "
+    "halberd, which lies flat on the line beyond his head, the hooked blade pointing right. The blue tower cloth lies spread flat over his back and shoulder, the white "
+    "tower plainly seen. This figure is long and low: it lies along the line and uses all the space to the right of figure 3.",
+    halberd=DEATH)
 
 
 def main():
