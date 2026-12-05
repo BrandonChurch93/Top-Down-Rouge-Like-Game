@@ -49,7 +49,7 @@ import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '.
 import { bodyOfPlan, cardCooldownS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
-import { FLASH } from '../flash';
+import { FLASH, flashFrom, flashOf } from '../flash';
 import { FROZEN_ITEM, GLASS, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, iceLeanOf, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
 import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture, takeCluster } from './ice-painted';
@@ -84,11 +84,15 @@ const takeName = (name: string): string => {
 };
 
 /** The game's own way in: the painters named by `installBodies`, the packs entered by the sheets' `enter`. */
-async function load(): Promise<{ named: number; entered: string[]; pxPerL: number }> {
+async function load(base: string = PACK_BASE): Promise<{ named: number; entered: string[]; pxPerL: number; flashFrames: number }> {
+  // `base`: another folder of packs than still.mjs's (flash-out-still.mjs: the packs with the flash frames the
+  // draw can make put back, beside the packs as the source names them)
   const named = installBodies();
-  for (const name of PACKS) await enter(name, PACK_BASE);
-  const json = (await (await fetch(`${PACK_BASE}${BOAR.pack}/pack.json`)).json()) as { pxPerL: number };
-  return { named, entered: PACKS.filter((n) => entered(n)), pxPerL: json.pxPerL };
+  for (const name of PACKS) await enter(name, base);
+  const json = (await (await fetch(`${base}${BOAR.pack}/pack.json`)).json()) as { pxPerL: number; frames: Record<string, unknown> };
+  // how many flash frames the draw can make this pack holds for the bodies of this page (0 since the lead's ruling of Dec 4, 2026, 11:12 PM MT)
+  const flashFrames = Object.keys(json.frames).filter((n) => BODIES.some((b) => n.startsWith(`${b.part}/`)) && isFlashFrame(n) && flashFrom(n) !== null).length;
+  return { named, entered: PACKS.filter((n) => entered(n)), pxPerL: json.pxPerL, flashFrames };
 }
 
 /** The page's own: how far apart two bodies of neighbouring ids begin their attack, as a share of the cycle. */
@@ -123,13 +127,13 @@ const BODIES = PAINTED.map(pageBody);
 const bodyOf = (id: string) => { const b = BODIES.find((x) => x.part === id) ?? BODIES.find((x) => x.id === id); if (!b) throw new Error(`"${id}" is no painted body: ${BODIES.map((x) => x.id).join(', ')}`); return b; };
 const asked = new Map<string, number>();
 /** What the painters were handed in one picture, in the order the scene handed it. */
-let handed: { id: number; x: number; y: number; facing: 1 | -1; form: string; dead: boolean; look: string; deadAt: number | undefined; state: string | undefined; until: number | undefined; card: string | undefined; key: string }[] = [];
+let handed: { id: number; x: number; y: number; facing: 1 | -1; form: string; dead: boolean; look: string; deadAt: number | undefined; state: string | undefined; until: number | undefined; card: string | undefined; key: string; flash: boolean }[] = [];
 const counted = (key: string, p: WorldPainter): WorldPainter => (it, s) => {
   asked.set(key, (asked.get(key) ?? 0) + 1);
   // what the scene says the body does (R7: state, until, card) and the key the painter laid for it: the first
   // picture that is the body's own (no shadow, no line of the rim, no outline pair)
   const said = it as WorldItem & { state?: string; until?: number; card?: string };
-  const h = { id: it.id, x: it.x, y: it.y, facing: it.facing, form: it.form, dead: it.deadAt !== undefined, look: it.look, deadAt: it.deadAt, state: said.state, until: said.until, card: said.card, key: '' };
+  const h = { id: it.id, x: it.x, y: it.y, facing: it.facing, form: it.form, dead: it.deadAt !== undefined, look: it.look, deadAt: it.deadAt, state: said.state, until: said.until, card: said.card, key: '', flash: (it.flags & FLAG.flash) !== 0 };
   handed.push(h);
   p(it, { ...s, picture: (name, ...rest) => { if (h.key === '' && name.startsWith(`${key}/`) && !name.includes('/edge-') && !name.includes('/flash-')) h.key = name.slice(key.length + 1).replace(/^(?:nohead|head)-/, ''); s.picture(name, ...rest); } });
 };
@@ -144,11 +148,14 @@ const counted = (key: string, p: WorldPainter): WorldPainter => (it, s) => {
 interface PageHands { heightPx?: number; capRow?: WorldSink['capRow']; flashing?: string; veteran?: boolean; flash?: FlashAs }
 let hands: PageHands = {};
 /**
- * A CONTROL OF THE FLASH MADE AT THE DRAW (../flash.ts; the contract's `shapeOf`): how the bodies' flash frames
- * reach the scene's sink in the pictures that follow. `made`: as the game lays them (by `shapeOf` where the sink
- * has it); `stored`: the word hidden from the painters, so that each lays its stored frame as before the word;
- * `none`: no flash frame laid at all (the still that says the flash is IN the other two). Each counts what it
- * passed, for `flashes()`. Absent: the sink as the scene hands it, nothing counted.
+ * A CONTROL OF THE FLASH MADE AT THE DRAW (../flash.ts; the contract's `shapeOf`): how the bodies' flashes
+ * reach the scene's sink in the pictures that follow. `made`: as the game lays them (by `shapeOf`; the layers of
+ * FLASH.stored by their stored frames); `stored`: THE WAY BEFORE THE WORD, which the painters have no more (the
+ * lead's ruling of Dec 4, 2026, 11:12 PM MT: no pack holds a flash the draw can make): the page hands each made
+ * shape to the sink's `picture` under its flash frame's name, with the numbers the painter gave, where the pack
+ * the page was loaded with still holds that frame (flash-out-still.mjs loads such a pack), and drops it where it
+ * does not; `none`: no flash laid at all (the still that says the flash is IN the other two). Each counts what
+ * it passed, for `flashes()`. Absent: the sink as the scene hands it, nothing counted.
  */
 type FlashAs = 'made' | 'stored' | 'none';
 /** What a flash is laid for, told by its colour: the hit's white, the ice's wash, another (a rim's line round an elite, the reduced hit's tint). */
@@ -160,6 +167,42 @@ const PLAIN_TINT = 0xffffff;
 const noFlash = (): { made: number; stored: number; dropped: number; white: number; wash: number; other: number; at: { x: number; y: number; kind: FlashKind }[] } => ({ made: 0, stored: 0, dropped: 0, white: 0, wash: 0, other: 0, at: [] });
 let flashLaid = noFlash();
 const isFlashFrame = (name: string): boolean => name.slice(name.indexOf('/') + 1).startsWith(FLASH.prefix);
+/** The flash frame's name of a plain frame: `<part>/<key>` gives `<part>/flash-<key>` (../flash.ts, flashFrom, the other way). */
+const flashNameOf = (plain: string): string => { const cut = plain.indexOf('/'); return `${plain.slice(0, cut + 1)}${FLASH.prefix}${plain.slice(cut + 1)}`; };
+/**
+ * THE PAGE'S OWN SINKS HAVE THE WORD (the lead's ruling of Dec 4, 2026, 11:12 PM MT: "your dev pages sinks get
+ * shapeOf by flashOf"). The strips and the stills of one body are drawn by sinks of this page, not by the
+ * scene's; a painter lays a flash the draw can make by `shapeOf` alone, and no pack holds its frame. So:
+ * `worded` gives a sink of the page the word, which hands the shape to the sink's own `picture` under its flash
+ * frame's name (the page's sinks tell a rim's line, the ice's wash and a ring's line by that name and the
+ * colour); and `pageFrame` answers that name with THE SHAPE MADE BY THE RULE (flashOf) of the plain frame's own
+ * pixels, once a frame: white, as clear as the plain frame, tinted and laid by the sprite as a stored frame was.
+ * `pageInfo`: a made flash's size and anchor are its plain frame's own (../flash.ts).
+ */
+const madeShapes = new Map<string, Texture>();
+const madeFrom = (name: string): string | null => (isFlashFrame(name) ? flashFrom(name) : null);
+function madeShape(plain: string): Texture | null {
+  const kept = madeShapes.get(plain);
+  if (kept) return kept;
+  const t = frame(plain);
+  if (!t) return null;
+  const w = Math.round(t.frame.width), h = Math.round(t.frame.height);
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const c = canvas.getContext('2d', { willReadFrequently: true })!;
+  c.drawImage(t.source.resource as CanvasImageSource, Math.round(t.frame.x), Math.round(t.frame.y), w, h, 0, 0, w, h);
+  const d = c.getImageData(0, 0, w, h);
+  d.data.set(flashOf(d.data));
+  c.putImageData(d, 0, 0);
+  const tex = Texture.from(canvas);
+  madeShapes.set(plain, tex);
+  return tex;
+}
+const pageFrame = (name: string): Texture | null => { const from = madeFrom(name); return frame(name) ?? (from === null ? null : madeShape(from)); };
+const pageInfo: FrameBook = (name) => { const from = madeFrom(name); return frameInfo(name) ?? (from === null ? null : frameInfo(from)); };
+function worded<S extends { picture: WorldSink['picture'] }>(sink: S): S & { shapeOf: NonNullable<WorldSink['shapeOf']> } {
+  return { ...sink, shapeOf: (name, x, y, sx, sy, rot, colour, alpha, ax, ay, add) => { sink.picture(flashNameOf(name), x, y, sx, sy, rot, colour, alpha, ax, ay, add); } };
+}
 function flashAs(sink: WorldSink, how: FlashAs): WorldSink {
   const { shapeOf, ...wordless } = sink;
   const note = (x: number, y: number, colour: number): void => {
@@ -175,8 +218,18 @@ function flashAs(sink: WorldSink, how: FlashAs): WorldSink {
     }
     sink.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
   };
-  if (how !== 'made' || shapeOf === undefined) return { ...wordless, picture };
-  return { ...wordless, picture, shapeOf: (name, x, y, sx, sy, rot, colour, alpha, ax, ay, add) => { note(x, y, colour); flashLaid.made++; sink.shapeOf!(name, x, y, sx, sy, rot, colour, alpha, ax, ay, add); } };
+  if (shapeOf === undefined) return { ...wordless, picture };
+  return {
+    ...wordless, picture,
+    shapeOf: (name, x, y, sx, sy, rot, colour, alpha, ax, ay, add) => {
+      note(x, y, colour);
+      if (how === 'made') { flashLaid.made++; shapeOf.call(sink, name, x, y, sx, sy, rot, colour, alpha, ax, ay, add); return; }
+      const stored = flashNameOf(name);
+      if (how === 'none' || frame(stored) === null) { flashLaid.dropped++; return; }
+      flashLaid.stored++;
+      sink.picture(stored, x, y, sx, sy, rot, colour, alpha, ax, ay, add);
+    },
+  };
 }
 /**
  * What the bodies' painters laid of the flash in the last picture, under a control of `paint` (`flash`): made at
@@ -381,13 +434,16 @@ function need(): Sim {
 }
 
 /** Start a run of the real rules in this window's view. */
-function startRun(row: string, seed: number, keptAlive = false, starter: string | null = null): { w: number; h: number } {
+function startRun(row: string, seed: number, keptAlive = false, starter: string | null = null, level: string | null = null): { w: number; h: number } {
   if (!(CAP_ROW_NAMES as readonly string[]).includes(row)) throw new Error(`There is no cap row "${row}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
   // `starter`: another starter weapon of the plan's list, by its data id (RunStart.loadout: a rider may start
   // with any starter he owns); null: the first ride's own.
   const first = firstRideStart();
   if (starter !== null && !catalogue['Armoury and build IDs']!.order.includes(starter)) throw new Error(`"${starter}" is no weapon of the armoury`);
-  const start = starter === null ? first : { ...first, loadout: { ...first.loadout, starter } };
+  // `level`: another level than the first ride's, by the rules' own name of it (RunStart.level, `LA<land>.<level>`):
+  // a body the roster first sends in a later level is met there (the Ogre-Knight: index.ts, "first met at Level 2").
+  if (level !== null && !/^LA\d+\.\d+$/.test(level)) throw new Error(`"${level}" is no level's name (LA<land>.<level>)`);
+  const start = { ...first, ...(starter === null ? {} : { loadout: { ...first.loadout, starter } }), ...(level === null ? {} : { level: level as typeof first.level }) };
   // `keptAlive`: the contract's own switch of a test (RunStart.keptAlive, R11): the knight's health never falls
   // under 1, so the run does not end by his death; nothing else of the rules reads it. Off unless asked.
   run = createSim({ ...start, view: viewOf(width / height), ...(keptAlive ? { keptAlive: true } : {}) }, seed, row as CapRowName, buildModules());
@@ -601,6 +657,38 @@ function rideToFrozen(seconds: number, into: number, part?: string, want?: 'regu
       // clear of the knight, who stands at the view's middle, by an eighth of the view's shorter side (as rideToDeath)
       if (now - since.get(e.id)! < into || !inside(e) || Math.hypot(e.pos.x - v.x, e.pos.y - v.y) < Math.min(v.w, v.h) * CLEAR) continue;
       return { tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, until: e.stunUntil, x: e.pos.x, y: e.pos.y, pxPerL: k, frozenInView: frozen.filter(inside).length, tells };
+    }
+  }
+  return null;
+}
+/**
+ * Ride on, a tick at a time, until THE RULES LAND A HIT on a living body of `part` in `form` that stands well
+ * inside the view and clear of the knight (rideToFrozen's framing), is not held by the ice (the hit's white
+ * alone, no wash over it), and whose item the scene hands its painter WITH THE FLASH (FLAG.flash) on that very
+ * tick. At most `seconds` more of the rules' clock. What was found, with the body's place in px of the window,
+ * or null. The page sets no flag: the hit is the rules', the flash the scene's (flash-out-still.mjs).
+ */
+function rideToHit(seconds: number, part: string, form: 'regular' | 'elite'): { tick: number; clockS: number; id: number; look: string; form: string; part: string; px: number; py: number; pxPerL: number; tried: number } | null {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  const until = sim.state.clock.tick + seconds * hz;
+  const b = bodyOf(part);
+  let tried = 0;
+  while (sim.state.clock.tick < until && sim.state.run.end === null) {
+    const report = sim.step(inputs(sim.state, hz));
+    scene.tick(sim.state, report.events);
+    follow(sim.state);
+    const st = sim.state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h);
+    const inside = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < (INSIDE * width) / k / 2 && Math.abs(e.pos.y - v.y) < (INSIDE * height) / k / 2;
+    for (const ev of report.events) {
+      if (ev.type !== 'enemyHit' || ev.guarded === true) continue;
+      const e = st.enemies.find((x) => x.id === ev.id);
+      if (!e || e.hp <= 0 || e.body !== b.id || e.form !== form || e.stunUntil > now) continue;
+      if (!inside(e) || Math.hypot(e.pos.x - v.x, e.pos.y - v.y) < Math.min(v.w, v.h) * CLEAR) continue;
+      tried++;
+      show(0);
+      if (handed.find((h) => h.id === e.id)?.flash !== true) continue;
+      return { tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, pxPerL: k, tried };
     }
   }
   return null;
@@ -822,7 +910,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
         shapes++;
       },
       picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5) => {
-        const t = frame(name);
+        const t = pageFrame(name);
         if (!t) return;
         if (more.noShadow === true && name.includes('shadow')) return;
         if (relay && name.includes('/flash-')) {
@@ -853,7 +941,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
     };
     const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: b.id, form: b.forms[0]!, t: 0, value: 1, flags: (flash ? FLAG.flash : 0) | (m.frozen === true ? FLAG.stunned : 0), ...at } as WorldItem;
     if (m.frozen === true && !frozenOf(item)) throw new Error('the strip asked a frozen body and the painter would not hold it one');
-    (veteran ? b.veteran! : b.real)(item, sink);
+    (veteran ? b.veteran! : b.real)(item, worded(sink));
   });
   app.renderer.render(app.stage);
   const cell = { wL: CELL_W, hL: CELL_H, footL: FOOT * CELL_H };
@@ -1006,7 +1094,7 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
         },
       } as unknown as WorldSink;
       const body = { kind: 'enemy', id, x: nowX, y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: big ? big.look : small!.id, form, t: 0, value: 1, flags: 0 } as WorldItem;
-      (as === 'built' ? painter : codePainter)(body, free);
+      (as === 'built' ? painter : codePainter)(body, worded(free));
       if (ice !== 0) throw new Error('a free body laid ice');
       // `more.thaw.bare`: the body alone on that tick, no item of the thaw after it: what a proof measures the thaw against
       if (room !== null || more.thaw?.bare !== true) thawMarkOf(as === 'built' ? frameInfo : codeFrames)({ ...body, kind: THAWED_ITEM.kind, look: THAWED_ITEM.look, form: THAWED_ITEM.form, x, y, x2: nowX, y2: y, t: thawTick / thawTimes().ticks, flags: (room !== null ? room.reduce : more.thaw?.reduce === true) ? FLAG.reduceMotion : 0 } as WorldItem, free);
@@ -1096,7 +1184,7 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
     const item = { kind: 'enemy', id, x, y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: big ? big.look : small!.id, form, t: 0, value: 1, flags: FLAG.stunned, speed: 0 } as WorldItem;
     if (small && !frozenOf(item)) throw new Error('the page asked a frozen body and the painter would not hold it one');
     const asGame = as === 'built' || as === 'wash';
-    (asGame ? painter : codePainter)(item, sink);
+    (asGame ? painter : codePainter)(item, worded(sink));
     // the scene's `frozen` item right after the body (R78): the ice where the painter has told its box alone
     (asGame ? builtMark : frozenMark)({ ...item, kind: FROZEN_ITEM.kind, look: FROZEN_ITEM.look, form: FROZEN_ITEM.form } as WorldItem, sink);
     const want = asGame && glassBuilt ? 0 : ICE.parts;
@@ -1125,7 +1213,7 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
       const body = own as { name: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number } | null;
       if (!veiled && body !== null) {
         const name = body.name.replace('/', '/flash-');
-        const shape = frameInfo(name), key = frameInfo(body.name);
+        const shape = pageInfo(name), key = frameInfo(body.name);
         if (!shape || !key) throw new Error(`the sheets hold no shape of ${body.name} for the veil`);
         const veil = iceVeil();
         to.picture(name, body.x, body.y, shape.wL * (body.sx / key.wL), shape.hL * (body.sy / key.hL), body.rot, veil.rgb, veil.alpha * body.alpha, shape.ax, shape.ay);
@@ -1247,7 +1335,7 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
       row.addChild(g);
     },
     picture: ((name, x, y, sx, sy, rot, tint, alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
-      const t = frame(name) ?? pieceTexture(name);
+      const t = pageFrame(name) ?? pieceTexture(name);
       if (!t) return;
       const s = new Sprite(t);
       s.anchor.set(ax, ay);
@@ -1379,6 +1467,8 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
     ...(win.capRow === undefined ? {} : { capRow: win.capRow }),
     add: (_shape: string, x: number, y: number, sx: number, sy: number) => add(x, y, Math.hypot(sx, sy) * HALF_UNIT),
     picture,
+    // the word (worded): a made flash, the lines of an elite's rim and of a veteran's ring, under its flash frame's name
+    shapeOf: (name: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, ax?: number, ay?: number, add?: boolean) => { picture(flashNameOf(name), x, y, sx, sy, rot, colour, alpha, ax, ay, add); },
   } as unknown as WorldSink);
   const itemOf = (n: number, ox: number, oy: number): WorldItem => {
     const b = bodies[n]!;
@@ -1413,7 +1503,7 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
     const edge = name.includes('/edge-'), shadow = name.includes('shadow');
     if (!parts.includes(edge ? 'e' : shadow ? 's' : 'b')) return;
     if (edge && how === 'none') return;
-    const t = edge ? leveredEdge(name, share) : frame(name);
+    const t = edge ? leveredEdge(name, share) : pageFrame(name);
     if (!t) return;
     if (edge) edges++;
     // THE RING'S LEVER: the veteran ring's light line is the body's white shape laid in the ring's light colour (../regular.ts,
@@ -1456,7 +1546,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, standIn, where, show, png,
+  load, floorOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
