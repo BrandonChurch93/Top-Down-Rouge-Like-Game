@@ -1,5 +1,38 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 28, on main e72159e3 (the landing of T43): the dead word contract3 leaves the sound's files, row O217 (Dec 4, 2026; written 10:13 PM MT)
+
+SOUND 27 (a7990f9b) landed with T43 (the lead's mail of 9:30 PM MT; main e72159e3 holds it: MEASURED, git diff
+--name-only origin/main HEAD after the merge named no file). That mail's order for me: "row O217: the dead word
+contract3 leaves the sounds files (src/sound/triggers.ts l.7, l.18; tests/sound/count.test.ts l.114;
+tests/sound/ends.test.ts l.77); the tests of tests/sound green after; one sha on this main." It lifts the ruling
+of 1:28 PM that left the word.
+
+Commits: 2fbcee4c (merge of main e72159e3), 8ecc7a3a (red), 0dc8b0c6 (the word gone). Over main three files:
+src/sound/triggers.ts, tests/sound/count.test.ts, tests/sound/ends.test.ts. src/data/MANIFEST.json does not move.
+
+- Red first, 8ecc7a3a: src/sound/triggers.ts gains the list TRIGGER_SOURCES (TriggerSource is its members);
+  tests/sound/count.test.ts gains "names no source that no trigger comes from". MEASURED red, 1 failed of 13:
+  "a source of src/sound/triggers.ts that no trigger has: contract3".
+- 0dc8b0c6: the source 'contract3' and its two comment lines leave triggers.ts; its counts leave the printed
+  lines of count.test.ts and ends.test.ts; ends.test.ts walks TRIGGER_SOURCES in place of a list of its own.
+  MEASURED after: "SOUND cues 1356; with a trigger of today's rules 1275; waiting 81: only the app 61, only the
+  scene 20, mixed 0"; "loops: 83; with an end of today's events: 82; ended by the screens: 10; by the scene: 4".
+- LEFT, said in the mail: the name of the test file tests/sound/contract3.test.ts (the tests of CONTRACT 3's
+  events) in src/sound/pairing.ts l.57 and tests/sound/gen/stages-gen.ts l.8, l.9: a file's name, not the dead
+  source. NOT MINE, STATED: the data's own table still names a source contract3 (src/data/sound-triggers.ts
+  l.117; pipeline/sound-triggers.where.tsv l.68 to l.71, l.74: runnerBeat, runnerEscaped, lordWarning,
+  lordRingLocked, bossBeatEnded); the pipeline's owner's, not asked.
+- PICKS: none new; 34 stand.
+
+MEASURED:
+- Whole run ALONE on 0dc8b0c6 (holds main e72159e3), nothing beside it, niced, 9:34:37 PM to 10:12:35 PM MT:
+  npm test exit 0: 1,125 of 1,125 files passed, 0 failed; 17,664 tests passed, 0 failed, 6 expected fail, 78
+  skipped, 15 todo (2,247.48 s). npm run build exit 0 (3,657 files, 119,266,368 bytes in dist). npx tsc
+  --noEmit exit 0. Log /tmp/s28-main.log. Free disk 9.9 GB. Numbers mailed to the lead at 10:13 PM MT.
+- Before it, on the same tree: tsc 0; the quick list 16 files, 135 passed, 0 failed.
+- NOT MEASURED: no sound was played (ElevenLabs 0); the game was not played.
+
 ## SOUND 27, on the next round's cut trial/t42: every line of the 42 arms is asked for on a ride; the weapons' owed list is 0 of 165 (Dec 4, 2026; written 5:42 PM MT)
 
 SOUND 26 (8475ff6c) was taken by the lead's mail of 4:15 PM MT and is in the cut origin/trial/t42 4948a563. Its
