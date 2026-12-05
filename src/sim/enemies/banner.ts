@@ -110,7 +110,10 @@ function refresh(state: State, e: Enemy, host: Host): void {
   play.refreshAt = -1;
   const live = linkedBy(state, e);
   if (live.length === 0) return;
-  host.link(e, live, play.linkUntil, false);
+  // Each link keeps its own end (l.428 restores the boost and lays "no new link"): the end is a clock of the
+  // linked body, and a freeze of that body or of the Banner has moved it apart from the Banner's own record.
+  const endOf = (o: Enemy): number => (o.ai['rally'] as Link).until;
+  for (const until of new Set(live.map(endOf))) host.link(e, live.filter((o) => endOf(o) === until), until, false);
   for (const o of live) o.rallyRefreshedAt = state.clock.tick;
 }
 
@@ -262,8 +265,13 @@ export const banner: Hand = {
     host.unlink(e);
   },
 
-  hold(): void {
-    // One hazard, the module's to shift (ai.hz). A link runs by the clock of the field, held or not.
+  hold(state: State, _ctx: Ctx, e: Enemy): void {
+    // One hazard, the module's to shift (ai.hz). The Banner's own clocks stand with it (BALANCE-build.md
+    // l.94, LR80; the lead's ruling of Dec 5, 2026, 4:49 AM MT): the tick of its refresh and its record of
+    // its links' end. A link's end on a linked body is that body's clock (the module's standStill).
+    const play = playOf(e);
+    if (state.clock.tick < play.linkUntil) play.linkUntil += 1;
+    if (play.refreshAt >= 0) play.refreshAt += 1;
   },
 
   /** The Banner leaves: its outline and its links' marks go with it (the module ends the links of a body it removes). */

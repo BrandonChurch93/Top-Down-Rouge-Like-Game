@@ -1332,6 +1332,15 @@ function standStill(state: State, ctx: Ctx, e: Enemy): void {
   if (ai.ruleStep === tick - 1) ai.ruleStep = tick;
   // The far removal's delay (cleanUp, BALANCE-feel.md l.400) is a clock of the body: it stands with it (LR80).
   if (ai.far >= 0) ai.far += 1;
+  // A rally's link on this body is a clock of the linked body (LR80; ENEMIES-behaviours.md l.414): its end
+  // stands with it, in the module's record, on the body for the scene (contract 3, E5) and in the Banner
+  // hand's record (ai.rally).
+  if (tick < ai.rallyUntil) {
+    ai.rallyUntil += 1;
+    if (e.rallyUntil !== undefined) e.rallyUntil = ai.rallyUntil;
+  }
+  const link = e.ai['rally'] as { until?: number } | undefined;
+  if (link && typeof link.until === 'number' && tick < link.until) link.until += 1;
   const h = hazardOf(state, ai);
   if (h && h.phase !== 'spent') {
     h.liveAt += 1;
