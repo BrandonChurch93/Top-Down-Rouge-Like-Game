@@ -1,5 +1,5 @@
 {
- "tree": "TREE: 1d3f1a7ca208a08ad72e6129e2fb841039620354, no uncommitted file of src/ or assets-src/",
+ "tree": "TREE: 8cbf94440bb3c718911444ebdbfa57afbea5488c, with 4 uncommitted file(s) of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "seed": 20261202,
@@ -118,16 +118,41 @@
        64,
        72
       ],
+      "footPx": [
+       32,
+       55
+      ],
+      "radiusL": 0.2,
       "places": 1132,
       "under": 1,
       "best": 4.109102214717089,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
       "underAt": [
-       [
-        360,
-        0,
-        1.9093229898504875
-       ]
-      ]
+       {
+        "atPx": [
+         360,
+         0
+        ],
+        "p10": 1.9093229898504875,
+        "solid": {
+         "id": 4,
+         "class": "medium",
+         "gapL": 4.060741613965711
+        }
+       }
+      ],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
+      "underAt": []
      }
     },
     "ipad": {
@@ -184,9 +209,27 @@
        78,
        88
       ],
+      "footPx": [
+       39,
+       67
+      ],
+      "radiusL": 0.2,
       "places": 1140,
       "under": 0,
       "best": 4.127912112074574,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -235,25 +278,57 @@
       }
      },
      "whole": {
-      "worst": 1.6985263851025276,
+      "worst": 2.035112977569258,
       "atPx": [
-       864,
-       2304
+       768,
+       240
       ],
       "boxPx": [
        77,
        86
       ],
-      "places": 1096,
-      "under": 1,
+      "footPx": [
+       38,
+       66
+      ],
+      "radiusL": 0.2,
+      "places": 1088,
+      "under": 0,
       "best": 3.9982167678688776,
-      "underAt": [
-       [
-        864,
-        2304,
-        1.6985263851025276
-       ]
+      "forbidden": 8,
+      "forbiddenUnder": 1,
+      "forbiddenWorst": 1.6985263851025276,
+      "underAt": [],
+      "forbiddenUnderAt": [
+       {
+        "atPx": [
+         864,
+         2304
+        ],
+        "p10": 1.6985263851025276,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -0.5640408939069665
+        }
+       }
       ]
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 20,
+      "worst": 2.2152021120176486,
+      "atPx": [
+       948,
+       2364
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.138098827098287
+      },
+      "under": 0,
+      "underAt": []
      }
     },
     "phoneSideways": {
@@ -301,25 +376,57 @@
       }
      },
      "whole": {
-      "worst": 1.906752972785149,
+      "worst": 2.0015254782019776,
       "atPx": [
-       0,
-       720
+       1344,
+       864
       ],
       "boxPx": [
        77,
        86
       ],
-      "places": 1106,
-      "under": 1,
+      "footPx": [
+       38,
+       66
+      ],
+      "radiusL": 0.2,
+      "places": 1098,
+      "under": 0,
       "best": 3.9124890992743917,
-      "underAt": [
-       [
-        0,
-        720,
-        1.906752972785149
-       ]
+      "forbidden": 8,
+      "forbiddenUnder": 1,
+      "forbiddenWorst": 1.906752972785149,
+      "underAt": [],
+      "forbiddenUnderAt": [
+       {
+        "atPx": [
+         0,
+         720
+        ],
+        "p10": 1.906752972785149,
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": -0.5742650108827069
+        }
+       }
       ]
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 22,
+      "worst": 2.281189273709984,
+      "atPx": [
+       2466,
+       449
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.15184267617047892
+      },
+      "under": 0,
+      "underAt": []
      }
     }
    }
@@ -386,9 +493,27 @@
        83,
        60
       ],
+      "footPx": [
+       41,
+       41
+      ],
+      "radiusL": 0.24,
       "places": 1106,
       "under": 0,
       "best": 3.4757386272215145,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -446,9 +571,27 @@
        102,
        73
       ],
+      "footPx": [
+       51,
+       50
+      ],
+      "radiusL": 0.24,
       "places": 1110,
       "under": 0,
       "best": 3.7691566647965313,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -497,30 +640,69 @@
       }
      },
      "whole": {
-      "worst": 1.8351007643381894,
+      "worst": 2.0965354710358453,
       "atPx": [
-       912,
-       2352
+       816,
+       2160
       ],
       "boxPx": [
        100,
        72
       ],
-      "places": 1106,
-      "under": 2,
+      "footPx": [
+       50,
+       48.99999999999999
+      ],
+      "radiusL": 0.24,
+      "places": 1099,
+      "under": 0,
       "best": 3.717114511791705,
-      "underAt": [
-       [
-        912,
-        2352,
-        1.8351007643381894
-       ],
-       [
-        864,
-        2352,
-        1.8743693094331901
-       ]
+      "forbidden": 7,
+      "forbiddenUnder": 2,
+      "forbiddenWorst": 1.8351007643381894,
+      "underAt": [],
+      "forbiddenUnderAt": [
+       {
+        "atPx": [
+         912,
+         2352
+        ],
+        "p10": 1.8351007643381894,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -0.2626071434102895
+        }
+       },
+       {
+        "atPx": [
+         864,
+         2352
+        ],
+        "p10": 1.8743693094331901,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -0.6021331412032334
+        }
+       }
       ]
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 21,
+      "worst": 2.113517076377552,
+      "atPx": [
+       932,
+       2377
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.04073133204959016
+      },
+      "under": 0,
+      "underAt": []
      }
     },
     "phoneSideways": {
@@ -568,18 +750,43 @@
       }
      },
      "whole": {
-      "worst": 2.0945917033874126,
+      "worst": 2.112784824643377,
       "atPx": [
-       2448,
-       576
+       1968,
+       816
       ],
       "boxPx": [
        100,
        72
       ],
-      "places": 1148,
+      "footPx": [
+       50,
+       49
+      ],
+      "radiusL": 0.24,
+      "places": 1139,
       "under": 0,
       "best": 3.752275947954897,
+      "forbidden": 9,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": 2.0945917033874126,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 25,
+      "worst": 2.2700574022037943,
+      "atPx": [
+       2426,
+       630
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.12877936799690515
+      },
+      "under": 0,
       "underAt": []
      }
     }
@@ -647,9 +854,27 @@
        112,
        114
       ],
+      "footPx": [
+       56,
+       94
+      ],
+      "radiusL": 0.34,
       "places": 1040,
       "under": 0,
       "best": 4.204575826725442,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -707,9 +932,27 @@
        137,
        140
       ],
+      "footPx": [
+       68,
+       116.00000000000001
+      ],
+      "radiusL": 0.34,
       "places": 1050,
       "under": 0,
       "best": 4.317558945971818,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -758,25 +1001,57 @@
       }
      },
      "whole": {
-      "worst": 1.7650471534487973,
+      "worst": 2.310556128352308,
       "atPx": [
-       864,
-       2256
+       816,
+       2352
       ],
       "boxPx": [
        135,
        137
       ],
-      "places": 1001,
-      "under": 1,
+      "footPx": [
+       67,
+       113.00000000000001
+      ],
+      "radiusL": 0.34,
+      "places": 991,
+      "under": 0,
       "best": 4.177245987026252,
-      "underAt": [
-       [
-        864,
-        2256,
-        1.7650471534487973
-       ]
+      "forbidden": 10,
+      "forbiddenUnder": 1,
+      "forbiddenWorst": 1.7650471534487973,
+      "underAt": [],
+      "forbiddenUnderAt": [
+       {
+        "atPx": [
+         864,
+         2256
+        ],
+        "p10": 1.7650471534487973,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -0.6661486348234295
+        }
+       }
       ]
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 25,
+      "worst": 2.304274467536658,
+      "atPx": [
+       809,
+       2352
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.05023327734875666
+      },
+      "under": 0,
+      "underAt": []
      }
     },
     "phoneSideways": {
@@ -824,18 +1099,43 @@
       }
      },
      "whole": {
-      "worst": 2.355687339373775,
+      "worst": 2.4144726246381554,
       "atPx": [
-       2400,
-       528
+       960,
+       240
       ],
       "boxPx": [
        135,
        137
       ],
-      "places": 1001,
+      "footPx": [
+       67,
+       112.99999999999999
+      ],
+      "radiusL": 0.34,
+      "places": 994,
       "under": 0,
       "best": 4.062294467608358,
+      "forbidden": 7,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": 2.355687339373775,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 19,
+      "worst": 2.513478529420207,
+      "atPx": [
+       2376,
+       557
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.15643710247333822
+      },
+      "under": 0,
       "underAt": []
      }
     }
@@ -903,9 +1203,27 @@
        127,
        140
       ],
+      "footPx": [
+       63,
+       120
+      ],
+      "radiusL": 0.43,
       "places": 959,
       "under": 0,
       "best": 3.029844651705742,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -963,9 +1281,27 @@
        155,
        171
       ],
+      "footPx": [
+       77,
+       147
+      ],
+      "radiusL": 0.43,
       "places": 971,
       "under": 0,
       "best": 2.6963839723371152,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -1023,9 +1359,34 @@
        151,
        168
       ],
-      "places": 979,
+      "footPx": [
+       75,
+       144
+      ],
+      "radiusL": 0.43,
+      "places": 967,
       "under": 0,
       "best": 2.837198134934733,
+      "forbidden": 12,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": 2.365601111569194,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 24,
+      "worst": 2.3857284849244578,
+      "atPx": [
+       936,
+       2192
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.13273188572314487
+      },
+      "under": 0,
       "underAt": []
      }
     },
@@ -1083,9 +1444,34 @@
        151,
        168
       ],
-      "places": 990,
+      "footPx": [
+       75,
+       144
+      ],
+      "radiusL": 0.43,
+      "places": 981,
       "under": 0,
       "best": 2.7870014628464386,
+      "forbidden": 9,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": 2.4000457600009715,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 21,
+      "worst": 2.374196528578159,
+      "atPx": [
+       2383,
+       373
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.12992152511348756
+      },
+      "under": 0,
       "underAt": []
      }
     }
@@ -1153,9 +1539,27 @@
        139,
        88
       ],
+      "footPx": [
+       69,
+       69
+      ],
+      "radiusL": 0.43,
       "places": 1015,
       "under": 0,
       "best": 2.994135907791163,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -1213,9 +1617,27 @@
        170,
        108
       ],
+      "footPx": [
+       85,
+       84
+      ],
+      "radiusL": 0.43,
       "places": 1060,
       "under": 0,
       "best": 2.704488531751295,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -1273,9 +1695,34 @@
        166,
        106
       ],
-      "places": 1024,
+      "footPx": [
+       83,
+       82
+      ],
+      "radiusL": 0.43,
+      "places": 1012,
       "under": 0,
       "best": 2.687780326446489,
+      "forbidden": 12,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": 2.3445218504147993,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 24,
+      "worst": 2.340322122789258,
+      "atPx": [
+       760,
+       2374
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.08014898757294707
+      },
+      "under": 0,
       "underAt": []
      }
     },
@@ -1333,9 +1780,34 @@
        166,
        106
       ],
-      "places": 1040,
+      "footPx": [
+       83,
+       82
+      ],
+      "radiusL": 0.43,
+      "places": 1034,
       "under": 0,
       "best": 2.703758402855456,
+      "forbidden": 6,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": 2.369236639651864,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 18,
+      "worst": 2.3515578836895754,
+      "atPx": [
+       2327,
+       531
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.13639578226351926
+      },
+      "under": 0,
       "underAt": []
      }
     }
@@ -1403,9 +1875,27 @@
        87,
        85
       ],
+      "footPx": [
+       43,
+       66
+      ],
+      "radiusL": 0.24,
       "places": 1050,
       "under": 0,
       "best": 4.477584652659634,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -1463,9 +1953,27 @@
        108,
        105
       ],
+      "footPx": [
+       54,
+       81
+      ],
+      "radiusL": 0.24,
       "places": 1100,
       "under": 0,
       "best": 4.258283579451373,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -1514,30 +2022,69 @@
       }
      },
      "whole": {
-      "worst": 1.7952797145880748,
+      "worst": 2.2459292422288564,
       "atPx": [
-       864,
-       2304
+       624,
+       1536
       ],
       "boxPx": [
        105,
        103
       ],
-      "places": 1096,
-      "under": 2,
+      "footPx": [
+       52.00000000000001,
+       80
+      ],
+      "radiusL": 0.24,
+      "places": 1087,
+      "under": 0,
       "best": 4.394897881624288,
-      "underAt": [
-       [
-        864,
-        2304,
-        1.7952797145880748
-       ],
-       [
-        816,
-        2304,
-        1.919041467496777
-       ]
+      "forbidden": 9,
+      "forbiddenUnder": 2,
+      "forbiddenWorst": 1.7952797145880748,
+      "underAt": [],
+      "forbiddenUnderAt": [
+       {
+        "atPx": [
+         864,
+         2304
+        ],
+        "p10": 1.7952797145880748,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -0.7703997667843724
+        }
+       },
+       {
+        "atPx": [
+         816,
+         2304
+        ],
+        "p10": 1.919041467496777,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -0.3080014960235115
+        }
+       }
       ]
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 21,
+      "worst": 2.306887788077729,
+      "atPx": [
+       786,
+       2322
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.027318275279687047
+      },
+      "under": 0,
+      "underAt": []
      }
     },
     "phoneSideways": {
@@ -1585,25 +2132,57 @@
       }
      },
      "whole": {
-      "worst": 1.796590892455623,
+      "worst": 2.2193518818473223,
       "atPx": [
-       2448,
-       528
+       1632,
+       1008
       ],
       "boxPx": [
        105,
        103
       ],
-      "places": 1096,
-      "under": 1,
+      "footPx": [
+       52,
+       80
+      ],
+      "radiusL": 0.24,
+      "places": 1088,
+      "under": 0,
       "best": 4.390159522703069,
-      "underAt": [
-       [
-        2448,
-        528,
-        1.796590892455623
-       ]
+      "forbidden": 8,
+      "forbiddenUnder": 1,
+      "forbiddenWorst": 1.796590892455623,
+      "underAt": [],
+      "forbiddenUnderAt": [
+       {
+        "atPx": [
+         2448,
+         528
+        ],
+        "p10": 1.796590892455623,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": -0.603266635160231
+        }
+       }
       ]
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 21,
+      "worst": 2.102710138759431,
+      "atPx": [
+       2400,
+       575
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.08285441286591635
+      },
+      "under": 0,
+      "underAt": []
      }
     }
    }
@@ -1670,9 +2249,27 @@
        85,
        104
       ],
+      "footPx": [
+       42,
+       84
+      ],
+      "radiusL": 0.24,
       "places": 1040,
       "under": 0,
       "best": 4.342224120824684,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -1730,9 +2327,27 @@
        104,
        128
       ],
+      "footPx": [
+       52,
+       104
+      ],
+      "radiusL": 0.24,
       "places": 1060,
       "under": 0,
       "best": 4.107308193148804,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -1781,35 +2396,82 @@
       }
      },
      "whole": {
-      "worst": 1.748889499107331,
+      "worst": 1.979347102902851,
       "atPx": [
-       864,
-       2304
+       336,
+       816
       ],
       "boxPx": [
        102,
        125
       ],
-      "places": 1073,
-      "under": 3,
+      "footPx": [
+       51,
+       100.99999999999999
+      ],
+      "radiusL": 0.24,
+      "places": 1065,
+      "under": 1,
       "best": 4.271374204135519,
+      "forbidden": 8,
+      "forbiddenUnder": 2,
+      "forbiddenWorst": 1.748889499107331,
       "underAt": [
-       [
-        864,
-        2304,
-        1.748889499107331
-       ],
-       [
-        864,
-        2352,
-        1.7600915370918786
-       ],
-       [
-        336,
-        816,
-        1.979347102902851
-       ]
+       {
+        "atPx": [
+         336,
+         816
+        ],
+        "p10": 1.979347102902851,
+        "solid": {
+         "id": 2,
+         "class": "medium",
+         "gapL": 9.851055225892765
+        }
+       }
+      ],
+      "forbiddenUnderAt": [
+       {
+        "atPx": [
+         864,
+         2304
+        ],
+        "p10": 1.748889499107331,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -0.5606554216458087
+        }
+       },
+       {
+        "atPx": [
+         864,
+         2352
+        ],
+        "p10": 1.7600915370918786,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -0.06299020063357975
+        }
+       }
       ]
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 21,
+      "worst": 2.269465388610992,
+      "atPx": [
+       931,
+       2349
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.19718454255990733
+      },
+      "under": 0,
+      "underAt": []
      }
     },
     "phoneSideways": {
@@ -1857,30 +2519,70 @@
       }
      },
      "whole": {
-      "worst": 1.9110663803612729,
+      "worst": 1.9822321364293378,
       "atPx": [
        2448,
-       480
+       576
       ],
       "boxPx": [
        102,
        125
       ],
-      "places": 1034,
-      "under": 2,
+      "footPx": [
+       51.00000000000001,
+       101
+      ],
+      "radiusL": 0.24,
+      "places": 1025,
+      "under": 1,
       "best": 4.121338348871582,
+      "forbidden": 9,
+      "forbiddenUnder": 1,
+      "forbiddenWorst": 1.9110663803612729,
       "underAt": [
-       [
-        2448,
-        480,
-        1.9110663803612729
-       ],
-       [
-        2448,
-        576,
-        1.9822321364293378
-       ]
+       {
+        "atPx": [
+         2448,
+         576
+        ],
+        "p10": 1.9822321364293378,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.03431433277945661
+        }
+       }
+      ],
+      "forbiddenUnderAt": [
+       {
+        "atPx": [
+         2448,
+         480
+        ],
+        "p10": 1.9110663803612729,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": -0.46807716248021275
+        }
+       }
       ]
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 25,
+      "worst": 2.1492895076304577,
+      "atPx": [
+       2425,
+       578
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.12877936799690515
+      },
+      "under": 0,
+      "underAt": []
      }
     }
    }
@@ -1947,9 +2649,27 @@
        168,
        194
       ],
+      "footPx": [
+       84,
+       160
+      ],
+      "radiusL": 0.6,
       "places": 856,
       "under": 0,
       "best": 3.672545370844593,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -2007,9 +2727,27 @@
        206,
        238
       ],
+      "footPx": [
+       103,
+       197
+      ],
+      "radiusL": 0.6,
       "places": 870,
       "under": 0,
       "best": 3.584240921141962,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -2058,30 +2796,69 @@
       }
      },
      "whole": {
-      "worst": 1.9614516604522976,
+      "worst": 2.330341903513406,
       "atPx": [
-       816,
-       2208
+       720,
+       2256
       ],
       "boxPx": [
        202,
        233
       ],
-      "places": 873,
-      "under": 2,
+      "footPx": [
+       100.99999999999999,
+       193
+      ],
+      "radiusL": 0.6,
+      "places": 857,
+      "under": 0,
       "best": 3.5373662186925174,
-      "underAt": [
-       [
-        816,
-        2208,
-        1.9614516604522976
-       ],
-       [
-        768,
-        2208,
-        1.9880710445202252
-       ]
+      "forbidden": 16,
+      "forbiddenUnder": 2,
+      "forbiddenWorst": 1.9614516604522976,
+      "underAt": [],
+      "forbiddenUnderAt": [
+       {
+        "atPx": [
+         816,
+         2208
+        ],
+        "p10": 1.9614516604522976,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -0.9603754562499661
+        }
+       },
+       {
+        "atPx": [
+         768,
+         2208
+        ],
+        "p10": 1.9880710445202252,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -0.642482132850198
+        }
+       }
       ]
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 32,
+      "worst": 2.28074814096201,
+      "atPx": [
+       822,
+       2318
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.18132905020186246
+      },
+      "under": 0,
+      "underAt": []
      }
     },
     "phoneSideways": {
@@ -2129,18 +2906,43 @@
       }
      },
      "whole": {
-      "worst": 2.2550882822955645,
+      "worst": 2.3836518332093513,
       "atPx": [
-       2352,
-       480
+       1200,
+       864
       ],
       "boxPx": [
        202,
        233
       ],
-      "places": 844,
+      "footPx": [
+       101,
+       193.00000000000003
+      ],
+      "radiusL": 0.6,
+      "places": 836,
       "under": 0,
       "best": 3.5426401173249706,
+      "forbidden": 8,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": 2.2550882822955645,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 21,
+      "worst": 2.619611886120904,
+      "atPx": [
+       2317,
+       475
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.08535077299991131
+      },
+      "under": 0,
       "underAt": []
      }
     }
@@ -2208,9 +3010,27 @@
        168,
        187
       ],
+      "footPx": [
+       84,
+       153
+      ],
+      "radiusL": 0.6,
       "places": 856,
       "under": 0,
       "best": 3.3084082782325877,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -2268,9 +3088,27 @@
        206,
        230
       ],
+      "footPx": [
+       103,
+       188
+      ],
+      "radiusL": 0.6,
       "places": 870,
       "under": 0,
       "best": 3.3142148937929528,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -2319,25 +3157,57 @@
       }
      },
      "whole": {
-      "worst": 1.937961122441144,
+      "worst": 2.2303148987291923,
       "atPx": [
-       816,
-       2208
+       48,
+       576
       ],
       "boxPx": [
        202,
        225
       ],
-      "places": 873,
-      "under": 1,
+      "footPx": [
+       100.99999999999999,
+       184
+      ],
+      "radiusL": 0.6,
+      "places": 855,
+      "under": 0,
       "best": 3.4165060598561676,
-      "underAt": [
-       [
-        816,
-        2208,
-        1.937961122441144
-       ]
+      "forbidden": 18,
+      "forbiddenUnder": 1,
+      "forbiddenWorst": 1.937961122441144,
+      "underAt": [],
+      "forbiddenUnderAt": [
+       {
+        "atPx": [
+         816,
+         2208
+        ],
+        "p10": 1.937961122441144,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -1.0519470974580005
+        }
+       }
       ]
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 32,
+      "worst": 2.1686452300709242,
+      "atPx": [
+       798,
+       2327
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.18804045587830331
+      },
+      "under": 0,
+      "underAt": []
      }
     },
     "phoneSideways": {
@@ -2394,9 +3264,34 @@
        202,
        225
       ],
-      "places": 844,
+      "footPx": [
+       101,
+       184
+      ],
+      "radiusL": 0.6,
+      "places": 836,
       "under": 0,
       "best": 3.350310917956582,
+      "forbidden": 8,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": 2.3539436391219626,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 21,
+      "worst": 2.3525525595881995,
+      "atPx": [
+       2317,
+       484
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.08535077299991131
+      },
+      "under": 0,
       "underAt": []
      }
     }
@@ -2465,9 +3360,27 @@
        128,
        146
       ],
+      "footPx": [
+       64,
+       118
+      ],
+      "radiusL": 0.43,
       "places": 948,
       "under": 0,
       "best": 3.2747674224140892,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -2525,9 +3438,27 @@
        157,
        179
       ],
+      "footPx": [
+       78,
+       146
+      ],
+      "radiusL": 0.43,
       "places": 960,
       "under": 0,
       "best": 3.016735251325841,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -2585,9 +3516,34 @@
        154,
        175
       ],
-      "places": 968,
+      "footPx": [
+       77,
+       142
+      ],
+      "radiusL": 0.43,
+      "places": 955,
       "under": 0,
       "best": 3.091805827954584,
+      "forbidden": 13,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": 2.82246404718594,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 24,
+      "worst": 2.7650538641904303,
+      "atPx": [
+       934,
+       2194
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.13273188572314487
+      },
+      "under": 0,
       "underAt": []
      }
     },
@@ -2645,9 +3601,34 @@
        154,
        175
       ],
-      "places": 939,
+      "footPx": [
+       77,
+       142
+      ],
+      "radiusL": 0.43,
+      "places": 929,
       "under": 0,
       "best": 3.084131127229489,
+      "forbidden": 10,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": 2.771482107578799,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 21,
+      "worst": 2.7137843173167324,
+      "atPx": [
+       3,
+       535
+      ],
+      "solid": {
+       "id": 1,
+       "class": "medium",
+       "gapL": 0.16088426688205307
+      },
+      "under": 0,
       "underAt": []
      }
     }
@@ -2715,9 +3696,27 @@
        188,
        131
       ],
+      "footPx": [
+       94,
+       97
+      ],
+      "radiusL": 0.6,
       "places": 924,
       "under": 0,
       "best": 3.6436860311571566,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -2775,9 +3774,27 @@
        231,
        161
       ],
+      "footPx": [
+       115.00000000000001,
+       120.00000000000001
+      ],
+      "radiusL": 0.6,
       "places": 970,
       "under": 0,
       "best": 3.685177220137992,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -2826,18 +3843,43 @@
       }
      },
      "whole": {
-      "worst": 2.1243163322833793,
+      "worst": 2.423695387426077,
       "atPx": [
-       768,
-       2304
+       720,
+       2352
       ],
       "boxPx": [
        226,
        158
       ],
-      "places": 857,
+      "footPx": [
+       113.00000000000001,
+       117
+      ],
+      "radiusL": 0.6,
+      "places": 841,
       "under": 0,
       "best": 3.72491299843033,
+      "forbidden": 16,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": 2.1243163322833793,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 32,
+      "worst": 2.3726382095110643,
+      "atPx": [
+       906,
+       2346
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.21556326500428283
+      },
+      "under": 0,
       "underAt": []
      }
     },
@@ -2895,9 +3937,34 @@
        226,
        158
       ],
-      "places": 922,
+      "footPx": [
+       112.99999999999999,
+       117
+      ],
+      "radiusL": 0.6,
+      "places": 917,
       "under": 0,
       "best": 3.8645489593143756,
+      "forbidden": 5,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": 2.5418944946173045,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 17,
+      "worst": 2.4788450292283915,
+      "atPx": [
+       2281,
+       527
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.1974817888888323
+      },
+      "under": 0,
       "underAt": []
      }
     }
@@ -2965,9 +4032,27 @@
        168,
        195
       ],
+      "footPx": [
+       84,
+       162
+      ],
+      "radiusL": 0.6,
       "places": 856,
       "under": 0,
       "best": 3.736776531740969,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -3025,9 +4110,27 @@
        206,
        239
       ],
+      "footPx": [
+       103,
+       199
+      ],
+      "radiusL": 0.6,
       "places": 870,
       "under": 0,
       "best": 3.658006279208496,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
       "underAt": []
      }
     },
@@ -3076,18 +4179,43 @@
       }
      },
      "whole": {
-      "worst": 2.161634939228921,
+      "worst": 2.2778411958184326,
       "atPx": [
-       768,
-       2208
+       720,
+       2256
       ],
       "boxPx": [
        202,
        234
       ],
-      "places": 873,
+      "footPx": [
+       100.99999999999999,
+       195
+      ],
+      "radiusL": 0.6,
+      "places": 857,
       "under": 0,
       "best": 3.8073455372684113,
+      "forbidden": 16,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": 2.161634939228921,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 32,
+      "worst": 2.406817376678004,
+      "atPx": [
+       726,
+       2268
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.07990007932100548
+      },
+      "under": 0,
       "underAt": []
      }
     },
@@ -3136,18 +4264,43 @@
       }
      },
      "whole": {
-      "worst": 2.3610047496722126,
+      "worst": 2.5157097269122892,
       "atPx": [
-       2352,
-       432
+       1248,
+       864
       ],
       "boxPx": [
        202,
        234
       ],
-      "places": 844,
+      "footPx": [
+       101,
+       195
+      ],
+      "radiusL": 0.6,
+      "places": 836,
       "under": 0,
       "best": 3.704471822426235,
+      "forbidden": 8,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": 2.3610047496722126,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 21,
+      "worst": 2.5629177310441826,
+      "atPx": [
+       2341,
+       497
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.07233494234155562
+      },
+      "under": 0,
       "underAt": []
      }
     }
@@ -3355,7 +4508,1212 @@
  "whole": {
   "stepL": 0.5,
   "clearL": 2.0,
-  "what": "every place of the grid over the whole still of the window's painted floor where the body's box lies inside the still and clear of its middle; the lowest is the window's number"
+  "what": "every place of the grid over the whole still of the window's painted floor where the body's box lies inside the still and clear of its middle, and where the rules allow the body to stand (its ground point outside every solid of the level grown by the body's radius); the lowest is the window's number; the places the rules forbid are counted beside"
+ },
+ "solids": {
+  "wide": {
+   "tick": 0,
+   "solids": [
+    {
+     "id": 1,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -118.44899027497831,
+      "y": 711.6669115526274,
+      "hx": 0,
+      "hy": 0,
+      "r": 80
+     }
+    },
+    {
+     "id": 2,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 725.5995291979839,
+      "y": -537.4428592494237,
+      "hx": 0,
+      "hy": 0,
+      "r": 80
+     }
+    },
+    {
+     "id": 3,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": 2040.4991302769768,
+      "y": 525.730340787926,
+      "hx": -56.53635956761086,
+      "hy": 29.9940001807331,
+      "r": 40
+     }
+    },
+    {
+     "id": 4,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 162.92142842651583,
+      "y": -298.05181340828665,
+      "hx": 0,
+      "hy": 0,
+      "r": 80
+     }
+    },
+    {
+     "id": 5,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 1229.5692619393697,
+      "y": 1563.3304059597856,
+      "hx": 0,
+      "hy": 0,
+      "r": 44
+     }
+    },
+    {
+     "id": 6,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -1033.40795372457,
+      "y": 705.1046531737277,
+      "hx": 0,
+      "hy": 0,
+      "r": 80
+     }
+    },
+    {
+     "id": 7,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": 1986.1160879776983,
+      "y": -244.53083335110148,
+      "hx": -2.800614084789394,
+      "hy": 63.938693767921784,
+      "r": 40
+     }
+    },
+    {
+     "id": 8,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -206.24654861591603,
+      "y": 1446.2995542375438,
+      "hx": 0,
+      "hy": 0,
+      "r": 80
+     }
+    },
+    {
+     "id": 9,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 990.3322907000063,
+      "y": -1096.4145422887532,
+      "hx": 0,
+      "hy": 0,
+      "r": 80
+     }
+    },
+    {
+     "id": 10,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 2719.292431370134,
+      "y": 654.0069780096358,
+      "hx": 0,
+      "hy": 0,
+      "r": 44
+     }
+    },
+    {
+     "id": 11,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -1115.0155621775712,
+      "y": -403.24700239188485,
+      "hx": 5.234097081698954,
+      "hy": 63.78561144756198,
+      "r": 40
+     }
+    },
+    {
+     "id": 12,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 2197.334265567428,
+      "y": 1818.999385499863,
+      "hx": 0,
+      "hy": 0,
+      "r": 44
+     }
+    },
+    {
+     "id": 13,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -215.94277893547428,
+      "y": -1132.8862159666153,
+      "hx": 38.17914170032179,
+      "hy": 51.36490182047222,
+      "r": 40
+     }
+    },
+    {
+     "id": 14,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 954.9567900417576,
+      "y": 2647.4104364499653,
+      "hx": 0,
+      "hy": 0,
+      "r": 44
+     }
+    },
+    {
+     "id": 16,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 3036.140272547755,
+      "y": -167.12092251339595,
+      "hx": 0,
+      "hy": 0,
+      "r": 44
+     }
+    },
+    {
+     "id": 17,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -865.1546078489671,
+      "y": 1480.0612908535634,
+      "hx": -24.807081863352764,
+      "hy": 58.99668371548451,
+      "r": 40
+     }
+    },
+    {
+     "id": 18,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 1921.150597053074,
+      "y": -1510.0321851521685,
+      "hx": 0,
+      "hy": 0,
+      "r": 80
+     }
+    },
+    {
+     "id": 19,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": 158.0116511642558,
+      "y": 2442.241585623765,
+      "hx": 62.21831359691983,
+      "hy": 14.996047917879647,
+      "r": 40
+     }
+    },
+    {
+     "id": 23,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 3046.7375375115803,
+      "y": 1338.6873464424789,
+      "hx": 0,
+      "hy": 0,
+      "r": 80
+     }
+    },
+    {
+     "id": 24,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -939.0393258940526,
+      "y": -1234.2124968485014,
+      "hx": 0,
+      "hy": 0,
+      "r": 80
+     }
+    },
+    {
+     "id": 25,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 1834.7095122900218,
+      "y": 2720.5635788344016,
+      "hx": 0,
+      "hy": 0,
+      "r": 80
+     }
+    },
+    {
+     "id": 31,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": 2815.1887493698823,
+      "y": -1521.8289650552788,
+      "hx": 43.01559163789025,
+      "hy": 47.3883833448902,
+      "r": 40
+     }
+    },
+    {
+     "id": 32,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -980.1100701486494,
+      "y": 2701.0979110191943,
+      "hx": -25.3267015780758,
+      "hy": 58.775489680436465,
+      "r": 40
+     }
+    },
+    {
+     "id": 40,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 2618.7121929059313,
+      "y": 2384.4674383826896,
+      "hx": 0,
+      "hy": 0,
+      "r": 44
+     }
+    }
+   ]
+  },
+  "ipad": {
+   "tick": 0,
+   "solids": [
+    {
+     "id": 1,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -304.3046716640829,
+      "y": 987.6701993959879,
+      "hx": 0,
+      "hy": 0,
+      "r": 98.53444594169613
+     }
+    },
+    {
+     "id": 2,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 735.2934935131327,
+      "y": -550.8340404332514,
+      "hx": 0,
+      "hy": 0,
+      "r": 98.53444594169613
+     }
+    },
+    {
+     "id": 3,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": 2354.8297892790806,
+      "y": 758.6557371385026,
+      "hx": -69.63473581943809,
+      "hy": 36.94302736729587,
+      "r": 49.26722297084807
+     }
+    },
+    {
+     "id": 4,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 42.25380722510192,
+      "y": -255.98073961625641,
+      "hx": 0,
+      "hy": 0,
+      "r": 98.53444594169613
+     }
+    },
+    {
+     "id": 5,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 1356.0232233513468,
+      "y": 2036.6475812732149,
+      "hx": 0,
+      "hy": 0,
+      "r": 54.193945267932875
+     }
+    },
+    {
+     "id": 6,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -1431.2418532002594,
+      "y": 979.5875932273485,
+      "hx": 0,
+      "hy": 0,
+      "r": 98.53444594169613
+     }
+    },
+    {
+     "id": 7,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": 2287.8472525092902,
+      "y": -190.059988163865,
+      "hx": -3.4494619642654167,
+      "hy": 78.7520470582244,
+      "r": 49.26722297084807
+     }
+    },
+    {
+     "id": 8,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -412.44321874105844,
+      "y": 1892.5029546165163,
+      "hx": 0,
+      "hy": 0,
+      "r": 98.53444594169613
+     }
+    },
+    {
+     "id": 9,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 1061.359693228345,
+      "y": -1239.308604000473,
+      "hx": 0,
+      "hy": 0,
+      "r": 98.53444594169613
+     }
+    },
+    {
+     "id": 10,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 3190.8863121809454,
+      "y": 916.6515793373164,
+      "hx": 0,
+      "hy": 0,
+      "r": 54.193945267932875
+     }
+    },
+    {
+     "id": 11,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -1531.7563592445513,
+      "y": -385.5476103941421,
+      "hx": 6.446735699378189,
+      "hy": 78.56349853797288,
+      "r": 49.26722297084807
+     }
+    },
+    {
+     "id": 12,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 2548.0005787795253,
+      "y": 2351.5500968164697,
+      "hx": 0,
+      "hy": 0,
+      "r": 54.193945267932875
+     }
+    },
+    {
+     "id": 13,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -424.3858772693177,
+      "y": -1284.230055980654,
+      "hx": 47.02450717463393,
+      "hy": 63.26515177162312,
+      "r": 49.26722297084807
+     }
+    },
+    {
+     "id": 14,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 1017.7883762624617,
+      "y": 3371.8878957833012,
+      "hx": 0,
+      "hy": 0,
+      "r": 54.193945267932875
+     }
+    },
+    {
+     "id": 16,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 3581.1416431591883,
+      "y": -94.71570472899737,
+      "hx": 0,
+      "hy": 0,
+      "r": 54.193945267932875
+     }
+    },
+    {
+     "id": 17,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -1224.0074755291457,
+      "y": 1934.086629760128,
+      "hx": -30.554400835447044,
+      "hy": 72.66506927878442,
+      "r": 49.26722297084807
+     }
+    },
+    {
+     "id": 18,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 2207.8305193394385,
+      "y": -1748.7534198911853,
+      "hx": 0,
+      "hy": 0,
+      "r": 98.53444594169613
+     }
+    },
+    {
+     "id": 19,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": 36.20652994717773,
+      "y": 3119.185407775124,
+      "hx": 76.63308822123993,
+      "hy": 18.47034091129246,
+      "r": 49.26722297084807
+     }
+    },
+    {
+     "id": 23,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 3594.194088555537,
+      "y": 1759.9590887208988,
+      "hx": 0,
+      "hy": 0,
+      "r": 98.53444594169613
+     }
+    },
+    {
+     "id": 24,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -1315.0098474807824,
+      "y": -1409.0316678060203,
+      "hx": 0,
+      "hy": 0,
+      "r": 98.53444594169613
+     }
+    },
+    {
+     "id": 25,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 2101.3627144178568,
+      "y": 3461.989200205107,
+      "hx": 0,
+      "hy": 0,
+      "r": 98.53444594169613
+     }
+    },
+    {
+     "id": 31,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": 3308.999944205369,
+      "y": -1763.2832845367989,
+      "hx": 52.98146861117217,
+      "hy": 58.36735121201821,
+      "r": 49.26722297084807
+     }
+    },
+    {
+     "id": 32,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -1365.5958853500297,
+      "y": 3438.0137152918996,
+      "hx": -31.19440634407975,
+      "hy": 72.39262888267106,
+      "r": 49.26722297084807
+     }
+    },
+    {
+     "id": 40,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 3067.0035863090216,
+      "y": 3048.0261129232076,
+      "hx": 0,
+      "hy": 0,
+      "r": 54.193945267932875
+     }
+    }
+   ]
+  },
+  "phoneUpright": {
+   "tick": 0,
+   "solids": [
+    {
+     "id": 1,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -710.5930700601693,
+      "y": 1356.189579319665,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903548
+     }
+    },
+    {
+     "id": 2,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 306.9252742071368,
+      "y": -149.63867162999077,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903548
+     }
+    },
+    {
+     "id": 3,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": 1892.0645571989087,
+      "y": 1132.03911017202,
+      "hx": -68.15577736462015,
+      "hy": 36.158401676848705,
+      "r": 48.22084611451774
+     }
+    },
+    {
+     "id": 4,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -371.39507852561485,
+      "y": 138.9522979374824,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903548
+     }
+    },
+    {
+     "id": 5,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 914.4714474295617,
+      "y": 2382.8879369486654,
+      "hx": 0,
+      "hy": 0,
+      "r": 53.04293072596952
+     }
+    },
+    {
+     "id": 6,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -1813.5954545002046,
+      "y": 1348.2786380333491,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903548
+     }
+    },
+    {
+     "id": 7,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": 1826.5046493500886,
+      "y": 203.47297151837483,
+      "hx": -3.3761995202195076,
+      "hy": 77.07944782365577,
+      "r": 48.22084611451774
+     }
+    },
+    {
+     "id": 8,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -816.4348838098881,
+      "y": 2241.804769659936,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903548
+     }
+    },
+    {
+     "id": 9,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 626.0662180536456,
+      "y": -823.4908593853033,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903548
+     }
+    },
+    {
+     "id": 10,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 2710.364240088375,
+      "y": 1286.679309760917,
+      "hx": 0,
+      "hy": 0,
+      "r": 53.04293072596952
+     }
+    },
+    {
+     "id": 11,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -1911.9751527248545,
+      "y": 12.137272438340005,
+      "hx": 6.309814748126291,
+      "hy": 76.89490384833269,
+      "r": 48.22084611451774
+     }
+    },
+    {
+     "id": 12,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 2081.1326303036694,
+      "y": 2691.102299915112,
+      "hx": 0,
+      "hy": 0,
+      "r": 53.04293072596952
+     }
+    },
+    {
+     "id": 13,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -828.1238945631465,
+      "y": -867.4582334842808,
+      "hx": 46.025762917889615,
+      "hy": 61.921475659307575,
+      "r": 48.22084611451774
+     }
+    },
+    {
+     "id": 14,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 583.4203037170097,
+      "y": 3689.7693451008818,
+      "hx": 0,
+      "hy": 0,
+      "r": 53.04293072596952
+     }
+    },
+    {
+     "id": 16,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 3092.3310148669557,
+      "y": 296.79225647446333,
+      "hx": 0,
+      "hy": 0,
+      "r": 53.04293072596952
+     }
+    },
+    {
+     "id": 17,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -1610.7624870072004,
+      "y": 2282.505257307935,
+      "hx": -29.90546192707444,
+      "hy": 71.12175016778133,
+      "r": 48.22084611451774
+     }
+    },
+    {
+     "id": 18,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 1748.1873758343283,
+      "y": -1322.1156770544612,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903548
+     }
+    },
+    {
+     "id": 19,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -377.3139188711149,
+      "y": 3442.4339555213155,
+      "hx": 75.00549313654695,
+      "hy": 18.078052974350214,
+      "r": 48.22084611451774
+     }
+    },
+    {
+     "id": 23,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 3105.10624194334,
+      "y": 2112.075976856703,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903548
+     }
+    },
+    {
+     "id": 24,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -1699.8320774838653,
+      "y": -989.6092084283259,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903548
+     }
+    },
+    {
+     "id": 25,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 1643.9808196760503,
+      "y": 3777.9570056437146,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903548
+     }
+    },
+    {
+     "id": 31,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": 2825.969279918743,
+      "y": -1336.3369447633286,
+      "hx": 51.85620562239105,
+      "hy": 57.12769852224314,
+      "r": 48.22084611451774
+     }
+    },
+    {
+     "id": 32,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -1749.3437284466058,
+      "y": 3754.4907313378785,
+      "hx": -30.531874484617667,
+      "hy": 70.8550960796438,
+      "r": 48.22084611451774
+     }
+    },
+    {
+     "id": 40,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 2589.1126350597797,
+      "y": 3372.7859989335807,
+      "hx": 0,
+      "hy": 0,
+      "r": 53.04293072596952
+     }
+    }
+   ]
+  },
+  "phoneSideways": {
+   "tick": 0,
+   "solids": [
+    {
+     "id": 1,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -22.09307006016911,
+      "y": 791.5295793196652,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903547
+     }
+    },
+    {
+     "id": 2,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 995.4252742071369,
+      "y": -714.2986716299902,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903547
+     }
+    },
+    {
+     "id": 3,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": 2580.5645571989085,
+      "y": 567.3791101720201,
+      "hx": -68.15577736462014,
+      "hy": 36.1584016768487,
+      "r": 48.220846114517734
+     }
+    },
+    {
+     "id": 4,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 317.10492147438526,
+      "y": -425.7077020625171,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903547
+     }
+    },
+    {
+     "id": 5,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 1602.9714474295617,
+      "y": 1818.2279369486653,
+      "hx": 0,
+      "hy": 0,
+      "r": 53.04293072596951
+     }
+    },
+    {
+     "id": 6,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -1125.0954545002046,
+      "y": 783.6186380333494,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903547
+     }
+    },
+    {
+     "id": 7,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": 2515.0046493500886,
+      "y": -361.1870284816247,
+      "hx": -3.376199520219507,
+      "hy": 77.07944782365576,
+      "r": 48.220846114517734
+     }
+    },
+    {
+     "id": 8,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -127.93488380988788,
+      "y": 1677.1447696599362,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903547
+     }
+    },
+    {
+     "id": 9,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 1314.5662180536456,
+      "y": -1388.1508593853023,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903547
+     }
+    },
+    {
+     "id": 10,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 3398.8642400883746,
+      "y": 722.0193097609172,
+      "hx": 0,
+      "hy": 0,
+      "r": 53.04293072596951
+     }
+    },
+    {
+     "id": 11,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -1223.475152724854,
+      "y": -552.5227275616596,
+      "hx": 6.30981474812629,
+      "hy": 76.89490384833267,
+      "r": 48.220846114517734
+     }
+    },
+    {
+     "id": 12,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 2769.632630303669,
+      "y": 2126.442299915112,
+      "hx": 0,
+      "hy": 0,
+      "r": 53.04293072596951
+     }
+    },
+    {
+     "id": 13,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -139.62389456314622,
+      "y": -1432.1182334842797,
+      "hx": 46.02576291788961,
+      "hy": 61.92147565930757,
+      "r": 48.220846114517734
+     }
+    },
+    {
+     "id": 16,
+     "class": "small",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 3780.8310148669552,
+      "y": -267.8677435255362,
+      "hx": 0,
+      "hy": 0,
+      "r": 53.04293072596951
+     }
+    },
+    {
+     "id": 17,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": -922.2624870072,
+      "y": 1717.8452573079353,
+      "hx": -29.905461927074438,
+      "hy": 71.12175016778131,
+      "r": 48.220846114517734
+     }
+    },
+    {
+     "id": 18,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 2436.687375834328,
+      "y": -1886.7756770544606,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903547
+     }
+    },
+    {
+     "id": 23,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": 3793.60624194334,
+      "y": 1547.4159768567029,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903547
+     }
+    },
+    {
+     "id": 24,
+     "class": "medium",
+     "cleared": false,
+     "kind": "circle",
+     "px": {
+      "x": -1011.3320774838649,
+      "y": -1554.2692084283258,
+      "hx": 0,
+      "hy": 0,
+      "r": 96.44169222903547
+     }
+    },
+    {
+     "id": 31,
+     "class": "long",
+     "cleared": false,
+     "kind": "capsule",
+     "px": {
+      "x": 3514.4692799187424,
+      "y": -1900.9969447633284,
+      "hx": 51.856205622391045,
+      "hy": 57.127698522243136,
+      "r": 48.220846114517734
+     }
+    }
+   ]
+  }
  },
  "same": 4,
  "sameMadeRim": 6,
@@ -3468,29 +5826,26 @@
   "floor": "palest"
  },
  "lowestWhole": {
-  "worst": 1.6985263851025276,
+  "worst": 1.9093229898504875,
   "body": "body-la1-boar-raider.regular",
-  "window": "phoneUpright",
+  "window": "wide",
   "atPx": [
-   864,
-   2304
+   360,
+   0
   ]
  },
  "sweeps": 48,
  "besides": 192,
  "underGateWhole": [
   "body-la1-boar-raider.regular, wide",
-  "body-la1-boar-raider.regular, phoneUpright",
-  "body-la1-boar-raider.regular, phoneSideways",
-  "body-la1-gargoyle-hound.regular, phoneUpright",
-  "body-la1-ogre-knight.regular, phoneUpright",
-  "body-la1-brigand-crossbowman.regular, phoneUpright",
-  "body-la1-brigand-crossbowman.regular, phoneSideways",
   "body-la1-warhorn-herald.regular, phoneUpright",
-  "body-la1-warhorn-herald.regular, phoneSideways",
-  "enemy_la1_giant_boar_raider.giant, phoneUpright",
-  "enemy_la1_siege_breaker_ogre.boss, phoneUpright"
+  "body-la1-warhorn-herald.regular, phoneSideways"
  ],
+ "forbidden": 240,
+ "forbiddenUnder": 14,
+ "touches": 560,
+ "underGateTouching": [],
+ "touchStepL": 0.25,
  "lowestBeside": {
   "worst": 2.2169002268603357,
   "body": "enemy_la1_siege_breaker_ogre.boss",

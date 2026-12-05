@@ -69,6 +69,30 @@ SWEEP_CLEAR_L = 2.0
 # larger or smaller"): the same search of the same still at the cut's side less this and more this, the nine patches laid on
 # each as on the cut itself. They gate as the cut does. The judge's own, no number of the game.
 BESIDE_L = 1.0
+# THE PLACES THE RULES FORBID (the lead, Dec 5, 2026, 2:48 AM MT): the level's solids stop a ground body (game-plan/BALANCE-feel.md
+# l.326: "they stop ground bodies only (the knight, ground enemies, and bosses)"; a tree stump is a Small solid, l.316, a ruined
+# wall a Long one, l.318). The floor's still-maker writes state.field.solids of the tick it read, in px of the still
+# (src/world/bodies/dev/still.mjs, --floor painted: FLOOR-PAINTED.json beside the picture), the judge's stills say the radius
+# the rules stop each body at (OUTLINE.json, `radiusL`), and a place of the sweep where the body's ground point lies inside
+# a solid's shape grown by that radius is FORBIDDEN: counted beside, never held against the gate, since no body stands there.
+# A place just outside it is ALLOWED and judged: the body's picture does overlap the solid's there, from in front or behind.
+# THE BODY AGAINST A SOLID: the grid of the sweep is coarse beside a stump, so every solid is walked round too: the body's
+# ground point at every place of a finer grid (TOUCH_STEP_L apart) that lies outside the grown solid by less than one step
+# of it, where the body's box lies in the still. That is the body pressed against the prop, from every side. The judge's own.
+TOUCH_STEP_L = 0.25
+
+
+def solid_gap(o, x, y, r):
+    """How far the circle of radius r at (x, y) stands off a solid's shape, in px (under 0: inside it), as the contract's solidGap."""
+    p = o['px']
+    if o['shape']['kind'] == 'circle':
+        d = np.hypot(x - p['x'], y - p['y'])
+    else:
+        ax, ay, bx, by = p['x'] - p['hx'], p['y'] - p['hy'], p['x'] + p['hx'], p['y'] + p['hy']
+        ll = (bx - ax) ** 2 + (by - ay) ** 2
+        t = 0.0 if ll == 0 else min(1.0, max(0.0, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ll))
+        d = np.hypot(x - (ax + t * (bx - ax)), y - (ay + t * (by - ay)))
+    return float(d - p['r'] - r)
 
 
 def edges_sha(part):
@@ -106,15 +130,23 @@ def main():
     M = {'tree': S.tree(), 'browser': said['browser'], 'drawing': said['drawing'], 'seed': said['seed'], 'strength': strength,
          'line': LINE, 'gate': GATE, 'reachPx': O.REACH, 'bare': O.BARE, 'patches': O.GRID * O.GRID, 'windows': said['windows'], 'floors': O.FLOORS,
          'land': floors[said['windows'][0]][O.FLOORS[0]]['land'], 'notJudged': {'why': 'not of the land whose painted floor this is', 'bodies': said.get('notOfLand', [])}, 'floorPictures': {w: {f: floors[w][f]['pictureSha256'] for f in O.FLOORS} for w in said['windows']}, 'bodies': {}}
-    under_gate, under_line, worst_check, count, sweeps, besides, under_whole = [], [], 0, 0, 0, 0, []
+    under_gate, under_line, worst_check, count, sweeps, besides, under_whole, forbidden, forbidden_under, touches, under_touch = [], [], 0, 0, 0, 0, [], 0, 0, 0, []
     # the whole still of each window's painted floor, the picture its cuts were taken from, by its sha256
-    stills, beside = {}, {}
+    stills, beside, solids = {}, {}, {}
     for window in said['windows']:
         one = floors[window][O.FLOORS[0]]
         raw = open(os.path.join(ROOT, one['picture']), 'rb').read()
         if hashlib.sha256(raw).hexdigest() != one['pictureSha256'] or any(floors[window][f]['pictureSha256'] != one['pictureSha256'] for f in O.FLOORS):
             sys.exit(f"STOPPED: {one['picture']} is not the floor's still its cuts name")
         stills[window] = np.asarray(Image.open(io.BytesIO(raw)).convert('RGB'), dtype=np.float64)
+        # the level's solids of the tick the floor's still was read at, said by the still's own maker beside the picture
+        listed = [f for f in os.listdir(os.path.dirname(os.path.join(ROOT, one['picture']))) if f.startswith('FLOOR') and f.endswith('.json')]
+        own = [st for f in listed for st in json.load(open(os.path.join(os.path.dirname(os.path.join(ROOT, one['picture'])), f)))['stills'] if st['file'] == one['picture'] and st['sha256'] == one['pictureSha256']]
+        if len(own) != 1 or 'solids' not in own[0]:
+            sys.exit(f"STOPPED: {one['picture']}: its maker's list does not say the level's solids of that still: make it again by `node src/world/bodies/dev/still.mjs --seed <seed> --floor painted`, then the floors, then the judge's stills")
+        solids[window] = {'tick': own[0]['solidsTick'], 'stillTick': own[0]['tick'], 'all': own[0]['solids']}
+        if solids[window]['tick'] != solids[window]['stillTick']:
+            sys.exit(f"STOPPED: {window}: the solids are of tick {solids[window]['tick']}, the floor's still of tick {solids[window]['stillTick']}")
         if any('cutL' not in floors[window][f] or 'midPx' not in floors[window][f] for f in O.FLOORS):
             sys.exit(f"STOPPED: {said['floors']} does not say its cut's side in L and its middle: the judge's floors are made by `python3 assets-src/body-ice/painted-proof.py floors <folder>` and by no other script (a cut of another side moves every number: MEASURED Dec 5, 2026, the ice's cut of 7.0 L against this one's)")
         cut_l = floors[window][O.FLOORS[0]]['cutL']
@@ -130,7 +162,11 @@ def main():
     M['cuts'] = {w: {f: {'sidePx': floors[w][f]['sidePx'], 'sideL': floors[w][f]['cutL'], 'midPx': floors[w][f]['midPx'], 'placePx': floors[w][f]['placePx'], 'file': floors[w][f]['file']} for f in O.FLOORS} for w in said['windows']}
     M['besideL'] = BESIDE_L
     M['cutsBeside'] = {w: {n: {'sideL': b['sideL'], 'sidePx': b['sidePx'], **{f: b['cuts'][f]['placePx'] for f in O.FLOORS}} for n, b in beside[w].items()} for w in said['windows']}
-    M['whole'] = {'stepL': SWEEP_STEP_L, 'clearL': SWEEP_CLEAR_L, 'what': "every place of the grid over the whole still of the window's painted floor where the body's box lies inside the still and clear of its middle; the lowest is the window's number"}
+    M['whole'] = {'stepL': SWEEP_STEP_L, 'clearL': SWEEP_CLEAR_L, 'what': "every place of the grid over the whole still of the window's painted floor where the body's box lies inside the still and clear of its middle, and where the rules allow the body to stand (its ground point outside every solid of the level grown by the body's radius); the lowest is the window's number; the places the rules forbid are counted beside"}
+    M['solids'] = {w: {'tick': solids[w]['tick'], 'solids': [{'id': o['id'], 'class': o['class'], 'cleared': o['cleared'], 'kind': o['shape']['kind'], 'px': o['px']} for o in solids[w]['all']]} for w in said['windows']}
+    for w in said['windows']:
+        inside = [o for o in solids[w]['all'] if -o['px']['r'] <= o['px']['x'] < stills[w].shape[1] + o['px']['r'] and -o['px']['r'] <= o['px']['y'] < stills[w].shape[0] + o['px']['r']]
+        print(f"SOLIDS {S.WINDOWS[w]}, tick {solids[w]['tick']}: {len(solids[w]['all'])} solids of the rules in the level's window (state.field.solids), {len(inside)} of them with their middle in or at the still: " + ', '.join(f"{o['class']} {o['id']} at ({o['px']['x']:.0f}, {o['px']['y']:.0f})" for o in inside))
     for w in said['windows']:
         print('READ ' + S.WINDOWS[w] + ', tick ' + str(M['tick']) + ': ' + '; '.join(f"the {f} cut {M['cuts'][w][f]['sidePx']} px a side ({M['cuts'][w][f]['sideL']:.2f} L) at ({M['cuts'][w][f]['placePx'][0]}, {M['cuts'][w][f]['placePx'][1]}) of the still" for f in O.FLOORS))
     worst_at = ''
@@ -205,21 +241,60 @@ def main():
             step, clear = max(1, round(SWEEP_STEP_L * pxl)), SWEEP_CLEAR_L * pxl
             h, w = a.shape
             H, W = still.shape[:2]
-            found = []
+            if 'radiusL' not in b:
+                sys.exit(f"STOPPED: {body}: the judge's stills do not say the radius the rules stop it at: make them again (outline-still.mjs --judge)")
+            foot, r_px = ones[(body, 'pair', 'sbe', window, 'black')]['place'], b['radiusL'] * pxl
+            stops = [o for o in solids[window]['all'] if not o['cleared']]
+
+            def nearest(x, y):
+                """The solid nearest the body's ground point when its box's corner is at (x, y), and how far its grown shape stands off, in L."""
+                gaps = sorted((solid_gap(o, x + foot['x'], y + foot['y'], r_px), o['id'], o['class']) for o in stops)
+                return None if not gaps else {'id': gaps[0][1], 'class': gaps[0][2], 'gapL': gaps[0][0] / pxl}
+
+            found, barred = [], []
             for y in range(0, H - h + 1, step):
                 for x in range(0, W - w + 1, step):
                     if x < W / 2 + clear and x + w > W / 2 - clear and y < H / 2 + clear and y + h > H / 2 - clear:
                         continue
-                    found.append((number(still, y, x)[1], x, y))
+                    near = nearest(x, y)
+                    (barred if near is not None and near['gapL'] < 0 else found).append((number(still, y, x)[1], x, y, near))
             if not found:
                 sys.exit(f'STOPPED: {body}, {window}: no place of the whole floor holds its box')
-            found.sort()
-            w_rec['whole'] = {'worst': found[0][0], 'atPx': [found[0][1], found[0][2]], 'boxPx': [w, h], 'places': len(found), 'under': sum(1 for f in found if f[0] < GATE), 'best': found[-1][0]}
+            found.sort(key=lambda f: f[:3])
+            barred.sort(key=lambda f: f[:3])
+            w_rec['whole'] = {'worst': found[0][0], 'atPx': [found[0][1], found[0][2]], 'boxPx': [w, h], 'footPx': [foot['x'], foot['y']], 'radiusL': b['radiusL'], 'places': len(found), 'under': sum(1 for f in found if f[0] < GATE), 'best': found[-1][0],
+                              'forbidden': len(barred), 'forbiddenUnder': sum(1 for f in barred if f[0] < GATE), 'forbiddenWorst': barred[0][0] if barred else None}
             sweeps += 1
-            w_rec['whole']['underAt'] = [[f[1], f[2], f[0]] for f in found if f[0] < GATE]
+            forbidden += len(barred)
+            forbidden_under += w_rec['whole']['forbiddenUnder']
+            w_rec['whole']['underAt'] = [{'atPx': [f[1], f[2]], 'p10': f[0], 'solid': f[3]} for f in found if f[0] < GATE]
+            w_rec['whole']['forbiddenUnderAt'] = [{'atPx': [f[1], f[2]], 'p10': f[0], 'solid': f[3]} for f in barred if f[0] < GATE]
+            # the body against each solid of the still, from every side
+            q = max(1, round(TOUCH_STEP_L * pxl))
+            touch = []
+            for o in stops:
+                ext = abs(o['px']['hx']) + abs(o['px']['hy']) + o['px']['r'] + r_px + q
+                for gy in range(int(o['px']['y'] - ext), int(o['px']['y'] + ext) + 1, q):
+                    for gx in range(int(o['px']['x'] - ext), int(o['px']['x'] + ext) + 1, q):
+                        x, y = round(gx - foot['x']), round(gy - foot['y'])
+                        if x < 0 or y < 0 or x + w > W or y + h > H or not 0 <= solid_gap(o, gx, gy, r_px) < q:
+                            continue
+                        if any(solid_gap(other, gx, gy, r_px) < 0 for other in stops):
+                            continue
+                        touch.append((number(still, y, x)[1], x, y, {'id': o['id'], 'class': o['class'], 'gapL': solid_gap(o, gx, gy, r_px) / pxl}))
+            touch.sort(key=lambda f: f[:3])
+            touches += len(touch)
+            w_rec['touching'] = {'stepL': TOUCH_STEP_L, 'places': len(touch), 'worst': touch[0][0] if touch else None, 'atPx': [touch[0][1], touch[0][2]] if touch else None, 'solid': touch[0][3] if touch else None,
+                                 'under': sum(1 for f in touch if f[0] < GATE), 'underAt': [{'atPx': [f[1], f[2]], 'p10': f[0], 'solid': f[3]} for f in touch if f[0] < GATE]}
+            if touch and touch[0][0] < GATE:
+                under_touch.append(f'{body}, {window}')
+                print(f"NAMED {body}, {S.WINDOWS[window]}, the body against a solid: {touch[0][0]:.2f} at ({touch[0][1]}, {touch[0][2]}) of the still, against {touch[0][3]['class']} {touch[0][3]['id']}; {w_rec['touching']['under']} of {len(touch)} places round the solids under the gate")
             if found[0][0] < GATE:
                 under_whole.append(f'{body}, {window}')
-                print(f"NAMED {body}, {S.WINDOWS[window]}, the whole floor: {found[0][0]:.2f} at ({found[0][1]}, {found[0][2]}) of the still, {w_rec['whole']['under']} of {len(found)} places under the gate")
+                for f in found:
+                    if f[0] < GATE:
+                        by = 'no solid in the window' if f[3] is None else f"the nearest solid {f[3]['class']} {f[3]['id']}, {f[3]['gapL']:.2f} L off the body's own round"
+                        print(f"NAMED {body}, {S.WINDOWS[window]}, the whole floor, a place the rules allow: {f[0]:.2f} at ({f[1]}, {f[2]}) of the still; {by}")
             rec['windows'][window] = w_rec
         M['bodies'][body] = rec
         print(f"MEASURED {body} (laying against the game's still: {rec['check']:.0f} of 255): " + '; '.join(f"{S.WINDOWS[w]} " + ', '.join(f"{f} {rec['windows'][w][f]['worst']:.2f}" for f in O.FLOORS) + ', a L smaller ' + '/'.join(f"{rec['windows'][w]['beside']['smaller'][f]:.2f}" for f in O.FLOORS) + ', a L larger ' + '/'.join(f"{rec['windows'][w]['beside']['larger'][f]:.2f}" for f in O.FLOORS) + f", the whole floor {rec['windows'][w]['whole']['worst']:.2f} ({rec['windows'][w]['whole']['places']} places)" for w in said['windows']))
@@ -231,7 +306,8 @@ def main():
     M['lowest'] = {'worst': low[0], 'body': low[1], 'window': low[2], 'floor': low[3]}
     lw = min((r['windows'][w]['whole']['worst'], b, w) for b, r in M['bodies'].items() for w in said['windows'])
     M['lowestWhole'] = {'worst': lw[0], 'body': lw[1], 'window': lw[2], 'atPx': M['bodies'][lw[1]]['windows'][lw[2]]['whole']['atPx']}
-    M['sweeps'], M['besides'], M['underGateWhole'] = sweeps, besides, under_whole
+    M['sweeps'], M['besides'], M['underGateWhole'], M['forbidden'], M['forbiddenUnder'] = sweeps, besides, under_whole, forbidden, forbidden_under
+    M['touches'], M['underGateTouching'], M['touchStepL'] = touches, under_touch, TOUCH_STEP_L
     lb = min((r['windows'][w]['beside'][n][f], b, w, n, f) for b, r in M['bodies'].items() for w in said['windows'] for n in ('smaller', 'larger') for f in O.FLOORS)
     M['lowestBeside'] = {'worst': lb[0], 'body': lb[1], 'window': lb[2], 'cut': lb[3], 'floor': lb[4]}
     os.makedirs(os.path.join(HERE, 'proof'), exist_ok=True)
@@ -242,7 +318,9 @@ def main():
           f"the lowest {low[0]:.2f} ({low[1]}, {S.WINDOWS[low[2]]}, the {low[3]} place); under the reported line {LINE:g}: {len(under_line)}; under the gate {GATE:g}: {len(under_gate)}; "
           f"the laying against the game's own still: at most {worst_check:.0f} of 255")
     print(f"MEASURED, the cut a L smaller and a L larger: {besides} numbers; the lowest {lb[0]:.2f} ({lb[1]}, {S.WINDOWS[lb[2]]}, the {lb[4]} place of the cut a L {lb[3]})")
-    print(f"MEASURED, the whole floor: {len(under_whole)} of {sweeps} (a body, a window) hold a place under the gate {GATE:g}, NAMED above and in the file (underGateWhole): the judge does not stop on them, its test holds their list")
+    print(f"MEASURED, the whole floor: {len(under_whole)} of {sweeps} (a body, a window) hold a place the rules allow under the gate {GATE:g}, NAMED above and in the file (underGateWhole): the judge does not stop on them, its test holds their list; {forbidden} places more are forbidden by the level's solids (the body's ground point inside a solid grown by its radius), {forbidden_under} of them under the gate, counted and not held")
+    tw = [(r['windows'][w]['touching']['worst'], b, w) for b, r in M['bodies'].items() for w in said['windows'] if r['windows'][w]['touching']['places']]
+    print(f"MEASURED, the body against a solid: {touches} places round the solids of the stills, {TOUCH_STEP_L:g} L apart; {len(under_touch)} (a body, a window) hold one under the gate {GATE:g}, NAMED above and in the file (underGateTouching), held by the test" + (f"; the lowest {min(tw)[0]:.2f} ({min(tw)[1]}, {S.WINDOWS[min(tw)[2]]})" if tw else ''))
     print(f"MEASURED, the whole floor: {sweeps} numbers (a body, a window), each the lowest of every place of a grid {SWEEP_STEP_L:g} L apart over the window's whole still; the lowest {lw[0]:.2f} ({lw[1]}, {S.WINDOWS[lw[2]]}, at ({M['lowestWhole']['atPx'][0]}, {M['lowestWhole']['atPx'][1]}) of the still)")
     if under_gate:
         sys.exit('UNDER THE GATE, not to be packed before the lead has looked:\n  ' + '\n  '.join(under_gate))

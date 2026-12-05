@@ -155,9 +155,11 @@ try {
       const painted = a.floor === 'painted';
       const cam = await page.evaluate((on) => { if (on) window.bodiesDev.floorOn(); const got = window.bodiesDev.rideTo(0); window.bodiesDev.paint('on'); return got; }, painted);
       const url = await page.evaluate(() => window.bodiesDev.png(0));
+      // the level's solids of that tick, in L and in px of this still (the outline's judge marks the places the rules forbid)
+      const solids = await page.evaluate(() => window.bodiesDev.solids());
       const file = `${OUT}/floor-${painted ? 'painted-' : ''}${name}.${STILL_KIND}`;
-      floorStills.push({ file, window: name, width, height, capRow: row, tick: cam.tick, enemies: cam.enemies, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, sha256: save(file, url) });
-      console.log(`bodies still: ${name}: the level's floor at tick ${cam.tick}, ${cam.enemies} bodies, ${cam.pxPerL.toFixed(2)} px a L, zoom ${cam.zoom}`);
+      floorStills.push({ file, window: name, width, height, capRow: row, tick: cam.tick, enemies: cam.enemies, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, solids: solids.solids, solidsTick: solids.tick, sha256: save(file, url) });
+      console.log(`bodies still: ${name}: the level's floor at tick ${cam.tick}, ${cam.enemies} bodies, ${solids.solids.length} solids of the rules, ${cam.pxPerL.toFixed(2)} px a L, zoom ${cam.zoom}`);
       if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
       await context.close();
       continue;

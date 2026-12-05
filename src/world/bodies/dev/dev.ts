@@ -41,6 +41,7 @@ import type { EnemyAttackCard } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { ANY, enter, entered, frame, frameInfo, lookFor, register, unregister } from '../../index';
 import { installField, installMarks } from '../../marks/index';
+import { bodyDef } from '../../../sim/enemies/bodies';
 import { shapeTouches } from '../../../sim/enemies/hand';
 import { attackAt } from '../clip';
 import type { Moment } from '../clip';
@@ -765,6 +766,34 @@ function where(id: number): { x: number; y: number; px: number; py: number; pxPe
   if (!h) return null;
   const v = need().state.view, k = Math.max(width / v.w, height / v.h);
   return { x: h.x, y: h.y, px: width / 2 + (h.x - v.x) * k, py: height / 2 + (h.y - v.y) * k, pxPerL: k, ...zoomOf(v), dead: h.dead, facing: h.facing, state: h.state, until: h.until, card: h.card, key: h.key };
+}
+
+/**
+ * THE LEVEL'S SOLIDS OF THE TICK THE RUN STANDS AT (state.field.solids: the rules' own list, read and not written), each
+ * with its shape in L and in px from the canvas' corner as the last picture's view lays the ground. For the outline's
+ * judge (assets-src/body-common/outline-judge.py): a place of the floor's still where a body's ground point would lie
+ * inside a solid grown by the body's radius is a place the rules forbid (game-plan/BALANCE-feel.md l.326), and no number
+ * of the judge is held against it. A solid a lord's ring cleared (`cleared`) stops no body and is said so.
+ */
+function solids(): { tick: number; pxPerL: number; solids: { id: number; class: string; cleared: boolean; shape: NonNullable<State['field']['solids']>[number]['shape']; px: { x: number; y: number; hx: number; hy: number; r: number } }[] } {
+  const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+  return {
+    tick: st.clock.tick, pxPerL: k,
+    solids: (st.field.solids ?? []).map((o) => ({
+      id: o.id, class: o.class, cleared: o.clearedAt !== undefined, shape: o.shape,
+      px: { x: width / 2 + (o.shape.x - v.x) * k, y: height / 2 + (o.shape.y - v.y) * k, hx: o.shape.kind === 'capsule' ? o.shape.hx * k : 0, hy: o.shape.kind === 'capsule' ? o.shape.hy * k : 0, r: o.shape.r * k },
+    })),
+  };
+}
+/**
+ * The radius in L the rules stop a ground body of the data's id and form at (the same the rules give it: bodyDef of
+ * src/sim/enemies/bodies.ts for a regular, an elite and a named elite; a giant's and a boss's by the settings the
+ * rules read for them, src/sim/field/solids.ts l.587). Read by name; nothing typed.
+ */
+function groundRadius(id: string, form: string): number {
+  if (form === 'giant') return settingNumber('enemy_giant_body_radius_L');
+  if (form === 'boss') return settingNumber('enemy_boss_body_radius_L');
+  return bodyDef(buildData(), id as Parameters<typeof bodyDef>[1], form as EnemyForm).radius;
 }
 
 /** One picture on the canvas; what the scene's view counted for it. */
@@ -1546,7 +1575,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, standIn, where, show, png,
+  load, floorOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

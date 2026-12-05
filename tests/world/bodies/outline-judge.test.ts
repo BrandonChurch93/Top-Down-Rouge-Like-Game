@@ -28,30 +28,33 @@ const MINE: [string, string][] = [
 ];
 interface Place { worst: number; best: number; patches: number[] }
 interface Cut { sidePx: number; sideL: number; midPx: number; placePx: [number, number] }
-interface Whole { worst: number; atPx: [number, number]; places: number; under: number; underAt: [number, number, number][] }
-interface InWindow { pxPerL: number; palest: Place; darkest: Place; beside: Record<string, Record<string, number>>; whole: Whole }
+interface At { atPx: [number, number]; p10: number; solid: { id: number; class: string; gapL: number } | null }
+interface Whole { worst: number; atPx: [number, number]; places: number; under: number; underAt: At[]; forbidden: number; forbiddenUnder: number; forbiddenUnderAt: At[]; radiusL: number }
+interface Touching { places: number; worst: number | null; under: number; underAt: At[] }
+interface InWindow { pxPerL: number; palest: Place; darkest: Place; beside: Record<string, Record<string, number>>; whole: Whole; touching: Touching }
 interface Judge {
   strength: number; line: number; gate: number; patches: number; windows: string[]; floors: string[]; underGate: string[]; checkWorst: number;
-  tick: number; besideL: number; cuts: Record<string, Record<string, Cut>>; underGateWhole: string[];
+  underGateTouching: string[]; touches: number;
+  tick: number; besideL: number; cuts: Record<string, Record<string, Cut>>; underGateWhole: string[]; forbidden: number; forbiddenUnder: number;
+  solids: Record<string, { tick: number; solids: { id: number; class: string; cleared: boolean }[] }>;
   cutsBeside: Record<string, Record<string, { sideL: number; sidePx: number; palest: [number, number]; darkest: [number, number] }>>;
   bodies: Record<string, { part: string; edges: string | null; windows: Record<string, InWindow> }>;
 }
 /**
- * THE PLACES OF THE WHOLE FLOOR UNDER THE GATE, as named to the lead on Dec 5, 2026 (rule 7 of
- * kit/addenda/027-the-outlines-pale-line.md: a body under its gate on a floor of its own land is named to the lead).
- * The judge sweeps the window's whole still of land 1's painted floor and names these without stopping; a (body,
- * window) more is red here until it is named too, one fewer is red until this list is shortened. LOOKED AT by the
- * bodies' painter at 100% on that day: 15 of the 17 places of these 11 lie over a prop's picture (the tree stump of
- * the upright phone's still, the stone ruin at the sideways phone's edge), 2 on the floor itself (the Boar Raider,
- * wide, by the purple flowers at the still's upper edge; the Herald, upright phone, on a dark tuft of grass).
+ * THE PLACES OF THE WHOLE FLOOR UNDER THE GATE THAT THE RULES ALLOW A BODY TO STAND AT, as named to the lead on Dec 5,
+ * 2026 (rule 7 of kit/addenda/027-the-outlines-pale-line.md: a body under its gate on a floor of its own land is named
+ * to the lead; the lead's rulings of that day, 2:46 and 2:48 AM MT: no cure now, they stand as findings for Phase 3's
+ * look, and the held list is of the ALLOWED places). The judge sweeps the window's whole still of land 1's painted floor
+ * and names these without stopping; a (body, window) more is red here until it is named too, one fewer is red until
+ * this list is shortened. A place where the body's ground point lies inside a solid of the level grown by the body's
+ * radius is forbidden by the rules (game-plan/BALANCE-feel.md l.326) and is counted beside, never held.
  */
 const NAMED_WHOLE = [
-  'body-la1-boar-raider.regular, wide', 'body-la1-boar-raider.regular, phoneUpright', 'body-la1-boar-raider.regular, phoneSideways',
-  'body-la1-gargoyle-hound.regular, phoneUpright', 'body-la1-ogre-knight.regular, phoneUpright',
-  'body-la1-brigand-crossbowman.regular, phoneUpright', 'body-la1-brigand-crossbowman.regular, phoneSideways',
+  'body-la1-boar-raider.regular, wide',
   'body-la1-warhorn-herald.regular, phoneUpright', 'body-la1-warhorn-herald.regular, phoneSideways',
-  'enemy_la1_giant_boar_raider.giant, phoneUpright', 'enemy_la1_siege_breaker_ogre.boss, phoneUpright',
 ];
+/** The same of a body pressed against a solid of the level from every side (the judge's walk round each solid): none. */
+const NAMED_TOUCHING: string[] = [];
 const judge = (existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : null) as Judge | null;
 const config = JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8')) as { windows: Record<string, unknown> };
 const settings = JSON.parse(readFileSync(join(ROOT, 'src/data/settings.json'), 'utf8')) as Record<string, { value: unknown }>;
@@ -131,10 +134,35 @@ describe('the judge of the outline as baked', () => {
       const whole = b.windows[w]!.whole;
       expect(whole.places).toBeGreaterThan(0);
       expect(whole.underAt.length).toBe(whole.under);
-      expect(whole.underAt.every(([, , v]) => v < judge!.gate)).toBe(true);
+      expect(whole.underAt.every((at) => at.p10 < judge!.gate)).toBe(true);
+      // a place held against the gate is one the rules allow: the body's ground point outside every solid grown by its radius
+      expect(whole.radiusL).toBeGreaterThan(0);
+      expect(whole.underAt.every((at) => at.solid === null || at.solid.gapL >= 0), `${name}, ${w}: a held place lies inside a solid`).toBe(true);
+      expect(whole.forbiddenUnderAt.length).toBe(whole.forbiddenUnder);
+      expect(whole.forbiddenUnderAt.every((at) => at.solid !== null && at.solid.gapL < 0 && at.p10 < judge!.gate)).toBe(true);
       if (whole.worst < judge!.gate) found.push(`${name}, ${w}`);
     }
     expect(found).toEqual(NAMED_WHOLE);
+    // the solids are the rules' own list of the tick the floor's still was read at, a window a list
+    for (const w of judge!.windows) expect(judge!.solids[w]!.tick).toBe(judge!.tick);
+    expect(Object.values(judge!.bodies).reduce((n, b) => n + judge!.windows.reduce((m, w) => m + b.windows[w]!.whole.forbidden, 0), 0)).toBe(judge!.forbidden);
+  });
+
+  it('walks round every solid of the stills with every body, and names under the gate there no (body, window) but those named to the lead', () => {
+    expect(judge!.underGateTouching).toEqual(NAMED_TOUCHING);
+    expect(judge!.touches, 'no solid of the level stands in any still: the walk measured nothing').toBeGreaterThan(0);
+    const found: string[] = [];
+    let places = 0;
+    for (const [name, b] of Object.entries(judge!.bodies)) for (const w of judge!.windows) {
+      const t = b.windows[w]!.touching;
+      places += t.places;
+      expect(t.underAt.length).toBe(t.under);
+      // a place of the walk is outside the solid it is walked round, and no farther than the walk's step
+      expect(t.underAt.every((at) => at.solid !== null && at.solid.gapL >= 0 && at.p10 < judge!.gate)).toBe(true);
+      if (t.worst !== null && t.worst < judge!.gate) found.push(`${name}, ${w}`);
+    }
+    expect(places).toBe(judge!.touches);
+    expect(found).toEqual(NAMED_TOUCHING);
   });
 
   it('names no body under the gate, the giants\' painter\'s among them, and measured each one\'s edge frames as they lie', () => {
