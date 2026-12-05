@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 3:35 AM MT: DV58, the names the rules read quietly held as numbers of the data (tests alone; no move of src/data)
+
+DOES NOT MOVE src/data/MANIFEST.json (data set d9acfedf). One file, tests/data/quiet-names.test.ts, 3 tests, commit 41ae6f1a6d590dda93eab3e10603ce9e5f6b5156 on top of DV57 20067cbf; it holds main 739c642a.
+
+- WHY: src/sim/boss/role.ts l.332 `namedOrNull(data, name)` gives null where the data names no setting, and "What needs it stays off until then (WAITS for the data agent; no stand-in is typed)". It is the one reader of a setting that does not stop by name. The tests of each move hold both sides (the move on, the move off), so a name the data lost or a letter wrong at a call would turn a boss's own move off with no test red.
+- WHAT IT HOLDS: the calls are read off the files of src (not src/data): the second word of each call, a text between quotes or a constant of the same file that is one; the reader's own declaration is no call; a call whose name cannot be read is a fault by file and line. Every name is a setting of kind number with a finite value.
+- MEASURED on my head, and again on the union trial/t46 7df387d3 (the file laid in untracked, run, taken out; tree clean after): 29 calls in 10 files ask for 25 names, all 25 numbers of src/data/settings.json; 3 tests passed. tsc exit 0. The quick list (tests/tools, tests/data, engine-math, no-clock, tests/ui/line-break): 77 files passed, 644 tests passed, 1 skipped, 0 failed.
+- NO RED FIRST, said plainly: green at its first run (3:32 AM MT). The third test lays each fault and expects its line: the name out of the data, the name as a word, NaN, a letter changed at the call, a name built at run time.
+- NOT IN IT: the other quiet reads, by design and not names the data owes: the Plunderer's burstOf (src/sim/enemies/plunderer.ts l.38; DV55's test holds its three names), ofLandCardOrNull (src/sim/boss/runner.ts l.145, skylord.ts l.122: a land with no name spills nothing more), pickupCap (src/sim/field/index.ts l.239), the save's secondsOrNull (src/app/save/numbers.ts l.70). A call written over two lines would not be read (none stands: 29 lines hold the reader's name, one of them its declaration, one holds two calls).
+- NOT RUN: the whole npm test (no file of src moved). PICKS: 0.
+- MY FAULT, said: the hand-in mail of 3:34 AM MT carried a sha wrong after its twelfth character (written from the short form); mended by a mail of 3:35 AM MT with the sha read by git rev-parse.
+
 ## Dec 5, 2026, 3:31 AM MT: T46's union read; DV57 taken for T47; O1405 ruled (no data rev)
 
 No commit of the data in this block but this report. src/data/MANIFEST.json does not move (data set d9acfedf).
