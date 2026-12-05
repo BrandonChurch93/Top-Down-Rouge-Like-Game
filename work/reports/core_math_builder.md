@@ -1,5 +1,184 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 30, on main f66c178e (T44 landed): row O694, the 59 silent lines of the middle bosses placed owner by owner; three acted rides, and the owed list falls to 56 (Dec 4, 2026; written 11:55 PM MT)
+
+The lead's order of 11:37 PM MT: "NEXT: O694 as you have it, each silent line mailed to its owner."
+
+Commits over SOUND 29 (47b5ee5a): df1c988e (red: the three acted rides), a05e1a82 (the made list), d3774375
+(merge of main f66c178e, T44 landed: its tree is the trial head's, which SOUND 29 held; no file moves by it),
+and this report. Over main two files of tests move beside SOUND 29's: tests/sound/acts.ts and
+tests/sound/owed.json. No file of src. src/data/MANIFEST.json does not move.
+
+WHAT IT HOLDS:
+- Three acted rides (tests/sound/acts.ts, 21 acts now), each held by its owner's exported state and each with
+  its idle twin:
+  - B172, the Jackal Sun-Archer (LA4, both forms): the knight keeps by him, half `sunarcher.flank_range_L`
+    from his middle, at his own pace; as the third shot is sighted on a mirror (mirrorOwn().sight) he rides
+    to the place straight behind him from the mirror's face; held by mirrorOwn().broken. MEASURED on a
+    scratch test (deleted): asked for at tick 319 in both forms; the idle ride asks for nothing.
+  - B261 with B590, the Ember Wyrm (LA6, both forms): a cracked slab lies with its target while the Wyrm is
+    in the air, no dive under way, within `ember_wyrm.slab_vent_range_L` of it; the knight at the slab's edge
+    strikes its target until hotSlabOwn() holds the slab no more; held by that and by skylordOwn().air ===
+    'ground' (the smoke dropped it). MEASURED: both asked for at tick 321 in both forms; idle, neither.
+- tests/sound/owed.json, by the sound's own tool: 59 lines to 56 (B172, B261, B590 out, nothing in).
+
+THE 59 LINES, PLACED (each cue's words are the data's `plays_when`; MEASURED by rg over src/sim and by a
+scratch ride of all 72 bodies, three riders, the kill and the acted rides: every bossBeat that is sent is heard,
+so a silent line is a sender missing or a ride of mine missing, never a key that misses):
+- 3 were sent and no ride of mine reached them: B172 (E's file), B261 and B590 (V1's file). Done above.
+- 8 are J's, each placed by J's own report (work/reports/boss_builder.md), no mail owed: B429 of the
+  Siege-Breaker Ogre, the Giant Gargoyle Hound and the Giant Iron Juggernaut and B247 of the Giant Glacial Ram
+  ("the scene's steps"); B613 of the Giant Blackthorn Knight ("an UNKNOWN row: the manager's": the cue's own
+  words say no attack swings the glaive); B114 `Briar Snags|tell`, B347 and B611 (a giant's land rule: row O376,
+  a seam of the contract).
+- 48 are J2's (42 lines of bodies, 6 keyed to every body). Mailed to J2 at 11:42 PM MT, line by line with the
+  cue's words. J2's answer of 11:50 PM MT (STATED by J2; not read or run by me):
+  - SENT on agent/boss-2 fe1d565e (handed to the lead 11:48 PM, not on main; owed.json lowered there by the
+    tool, "57 -> 31 lines"): lastSeconds, sprint, coins, gate, B010; B428 (the Runner's five lands, the
+    Marksman's three); B196; B437 (three Bombardiers, the Seraph); B669; B043, B045, B543, B544, B642, B391.
+  - SENT there and no ride of mine reaches it: B051 and B052 (the Warchief's standard struck). The ride is mine:
+    the next rev, on the tree that holds the sender.
+  - NOT SENT YET, J2's next rev: B132, B136, B150, B153, B559, B148, B201, B660, B182, B233, B320, B321, B324,
+    B368, B429 of the Wyrm, B319 (the tells), B179 and B319's entry key (they wait on a call of the frame,
+    asked of J).
+  - B668 (each swing of the censer): J2 takes my pick, it is the scene's (no sender of the rules; with row O361).
+  - B031, B306 (attackBeat `Powder Ring|recovery`): no sender; J2 looks at it with its next rev.
+  - J2 sends the cue's own id for a land's own sound beside the role's name: no move of the data.
+
+ONE FILE, TWO HANDS: tests/sound/owed.json is lowered here and on J2's fe1d565e, each by the tool. MEASURED by a
+trial merge (aborted, nothing kept): one conflict, the block "LA4 Jackal Sun-Archer" (J2 takes B428 out of it,
+I take B172 out). The cure: that block goes whole; or the tool once on the joined tree.
+
+MEASURED on the tree of this sha's code (a05e1a82's files over the trial head's tree, which is main's):
+- `nice -n 15 npx tsc --noEmit`: exit 0 (11:46 PM MT, and again on d3774375, 11:55 PM MT).
+- `nice -n 15 npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`, 11:46:30 to
+  11:53:30 PM MT: 17 of 17 files, 142 passed, 0 failed (411.36 s).
+- Red first: on df1c988e tests/sound/owed.test.ts 1 failed, 5 passed ("the owed list is behind" by the three).
+- NOT RUN: the whole npm test and npm run build. No file of src moves since SOUND 29's whole run (c69bd74a,
+  10:47 to 11:31 PM MT); main's tree is the trial head's that SOUND 29 held.
+- Free disk: 9.7 GB.
+
+PICKS: none new; 34 stand.
+
+NOT DONE: the ride that strikes the Warchief's standard (B051, B052); the rate of SOUND.md l.157 (waits on the
+data's row); O362 beyond a land's first level.
+
+QUESTIONS, each with my pick:
+1. B429 x3, B247 (J) and B668 (J2) are sounds of a step or a swing of the picture, which the rules do not know.
+   MY PICK: they stay in owed.json until the scene sends a word for a body's step, and are counted with row
+   O361, not against a boss's owner.
+2. B613 (the Blackthorn Knight's glaive swing: the cue's own words are "UNKNOWN: no attack on the card swings
+   the glaive"). MY PICK: it stays listed and is the manager's to word; nobody builds a sender.
+
+## SOUND 29, on the cut trial/t44: what the rules say and the sound has no name for, held by two made lists that only fall; row O362, the open half (Dec 4, 2026; written 11:37 PM MT)
+
+SOUND 28 (0dc8b0c6) was taken for T44 by the lead's mail of 10:14 PM MT: "Go on with the next rows of your own
+list for T45". I took the open half of the map's row O362 (my line to the lead, 10:17 PM MT): "the names the
+rules SEND are held to the pairing's only on the first level's ride and the 72 bosses".
+
+Commits over SOUND 28's report commit e4913e8d: 413658c4 (merge of the cut 203ea24e), 2e84061c (red), b9e53b86
+(merge of the cut a3d67a98), c69bd74a (the made list), 6d2ddeae (merge of the cut 3934a37d: stored rides and
+config/showcase.json, no file of src), and this report. Over the cut three files of mine: tests/sound/deaf.test.ts
+(new), tests/sound/deaf.json (new, made), tests/sound/arms.ts (one word: AtRider is exported). No file of src.
+src/data/MANIFEST.json does not move.
+
+WHAT IT HOLDS (tests/sound/deaf.test.ts, 7 tests):
+- The first level of each of the 8 lands of the data is ridden twice on the bed's first seed: by the bed's rider
+  who steers every tick, for the level's whole length or till he falls, and by the rider who rides at the nearest
+  body, till he falls. 16 rides, ridden as the file is read. The sound hears each as it hears a run.
+- A signal is heard when a line of the pairing or of the loops' ends fits it. MEASURED: 442 kinds of signal;
+  303 heard, 139 deaf.
+- WORDS: a word of a deaf signal's key that no line of the pairing or of the ends names at any trigger is held in
+  tests/sound/deaf.json. MEASURED, 9 lines of 4 words: the forms `event` and `giant` (enemySpawned.form,
+  enemyHit.form, enemyKilled.form; `giant` at lastGone.form too) and the cards `Crossing Pair` and `Raking Pair`
+  (attackBeat). A strange word outside the list fails; a listed word that a line names now fails.
+- CARDS, from the data alone, no ride: the attack cards whose name no line of attackBeat names. MEASURED, 12 of
+  156: Raking Pair, Crossing Pair, Braced Shove, Fan Shot, Deep Fuse, Elite Shell Snap, Backlog Brood, Rank Raise,
+  Fairy-ring Rank Raise, Echo Dive, Double Break (the eleven cards of an elite form) and Split. The same two
+  rules hold the list.
+- Red control: with every line that names one heard attack struck out, that attack is strange and no other word.
+- The tool: SOUND_DEAF_WRITE=1 npx vitest run tests/sound/deaf.test.ts; it only lowers.
+
+FOUND (not a fault of a sender; a rule of the plan that nothing builds yet):
+- game-plan/SOUND.md l.157: "the elite form of a regular enemy's move plays the regular's sound one fixed step
+  lower, set once here: a playback rate of 0.89 ... 15 of the 17 elite and giant cards of the behaviours file do
+  this and 2 add a short sound of their own." MEASURED: the two with a sound of their own are paired (L001
+  Turnback Ram, L002 Marching Rally); the eleven other cards of an elite form have no line at attackBeat, so an
+  elite regular's own attack is silent today (on the rides: Raking Pair once in LA4.1, Crossing Pair once in
+  LA6.1). MEASURED by rg: no 0.89 and no "playback rate" in src/data (the .ts and .json
+  files) or pipeline/*.tsv; no rate, pitch or detune in src/sound/engine.ts, session.ts, lines.ts. No row of work/OWED.md rev 109 names l.157 (rg: no hit). Asked of the lead in
+  the mail, with my pick; not built here: the lines and the number are the data's.
+- Split is not silent: E076 and E077 sound it at enemyKilled.body (MEASURED, read in src/data/sound-triggers.json).
+  It stays on the list of cards because no line of attackBeat names it: the list says so, it does not judge.
+- The forms event and giant: L005 and L006 name the forms elite and namedElite only (MEASURED, the same file); a
+  giant's hit is sounded by its body (B003 at enemyHit.body). UNKNOWN whether the plan wants a sound keyed to
+  either form: I found no row that asks for one and did not read all of SOUND.md for it.
+
+WHAT IT DOES NOT HOLD (said in the file's head):
+- The other 126 deaf kinds, of words the sound names elsewhere, are counted and printed by trigger, not listed
+  (attackBeat 52, enemySpawned.body 28, hazardEnded.owner 16, hazardEnded 8, weaponCarried 6, enemyKilled.body 6,
+  lastGone.body 5, the three form triggers 4 each, enemyHit.weapon 4, lastGone.form 2): which of them a ride
+  sends turns on the ride's luck, and a list of them would go red at a change of a ride that is no fault of the
+  sound. So "every signal no line fits" of my line of 10:17 PM is narrowed to the words no line names anywhere.
+- Words sent only beyond the first level of a land, or only by another rider. A listed word that no ride sends
+  today stays until the tool drops it.
+- Of the two riders, the one who rides at the nearest body falls within 2,313 ticks in every land (MEASURED),
+  so what he adds is small; the bed's rider fell before the level's end in LA1.1, LA5.1 and LA6.1.
+- THE COST: the file rides for about 350 s alone as it is read (MEASURED 347.69 s and 355.86 s).
+
+PICKS: none new; 34 stand. No number of the game is typed: the levels are the data's, a ride's length the
+level's own, the seed and the riders the bed's.
+
+MEASURED:
+- Red first, 2e84061c: npx vitest run tests/sound/deaf.test.ts, 2 failed, 5 passed (the 9 words and the 12 cards
+  told, no list yet).
+- Whole run ALONE on c69bd74a (holds the cut a3d67a98 and main aad6367d), nothing beside it, niced, 10:47:23 PM
+  to 11:31:28 PM MT: npm test exit 1: 1,152 of 1,153 files passed, 1 failed; 18,376 tests passed, 3 failed, 6
+  expected fail, 79 skipped, 15 todo (2,615.16 s). npm run build exit 0 (3,657 files, 119,134,017 bytes in
+  dist). npx tsc --noEmit exit 0. Log /tmp/s29.log. Free disk 9.7 GB before and after.
+- THE ONE RED FILE is not the sound's: tests/ui/words-made.test.ts, 3 tests, each "expected '51ca9190...' to be
+  'c3806d43...'" at its l.106: the stored rides are of the data set 51ca9190 and the tree's is c3806d43
+  (src/data/MANIFEST.json l.304). The cut's own stored rides; my diff over the cut is the four files named above.
+- On 6d2ddeae (the cut 3934a37d merged: the rides made anew): npx tsc --noEmit exit 0; npx vitest run
+  tests/ui/words-made.test.ts alone, 11:32 PM to 11:36 PM MT: 1 file passed, 3 tests passed, 0 failed (260.19 s).
+  So the one red of the whole run is mended by the cut's own rides.
+- NOT MEASURED: no whole run on 6d2ddeae (its diff over c69bd74a is the cut's: 7 files of judged/, 4 of
+  replays/, config/showcase.json, a report); the bare cut was not run by me; no sound was played (ElevenLabs
+  0); the game was not played.
+
+## SOUND 28, on main e72159e3 (the landing of T43): the dead word contract3 leaves the sound's files, row O217 (Dec 4, 2026; written 10:13 PM MT)
+
+SOUND 27 (a7990f9b) landed with T43 (the lead's mail of 9:30 PM MT; main e72159e3 holds it: MEASURED, git diff
+--name-only origin/main HEAD after the merge named no file). That mail's order for me: "row O217: the dead word
+contract3 leaves the sounds files (src/sound/triggers.ts l.7, l.18; tests/sound/count.test.ts l.114;
+tests/sound/ends.test.ts l.77); the tests of tests/sound green after; one sha on this main." It lifts the ruling
+of 1:28 PM that left the word.
+
+Commits: 2fbcee4c (merge of main e72159e3), 8ecc7a3a (red), 0dc8b0c6 (the word gone). Over main three files:
+src/sound/triggers.ts, tests/sound/count.test.ts, tests/sound/ends.test.ts. src/data/MANIFEST.json does not move.
+
+- Red first, 8ecc7a3a: src/sound/triggers.ts gains the list TRIGGER_SOURCES (TriggerSource is its members);
+  tests/sound/count.test.ts gains "names no source that no trigger comes from". MEASURED red, 1 failed of 13:
+  "a source of src/sound/triggers.ts that no trigger has: contract3".
+- 0dc8b0c6: the source 'contract3' and its two comment lines leave triggers.ts; its counts leave the printed
+  lines of count.test.ts and ends.test.ts; ends.test.ts walks TRIGGER_SOURCES in place of a list of its own.
+  MEASURED after: "SOUND cues 1356; with a trigger of today's rules 1275; waiting 81: only the app 61, only the
+  scene 20, mixed 0"; "loops: 83; with an end of today's events: 82; ended by the screens: 10; by the scene: 4".
+- LEFT, said in the mail: the name of the test file tests/sound/contract3.test.ts (the tests of CONTRACT 3's
+  events) in src/sound/pairing.ts l.57 and tests/sound/gen/stages-gen.ts l.8, l.9: a file's name, not the dead
+  source. NOT MINE, STATED: the data's own table still names a source contract3 (src/data/sound-triggers.ts
+  l.117; pipeline/sound-triggers.where.tsv l.68 to l.71, l.74: runnerBeat, runnerEscaped, lordWarning,
+  lordRingLocked, bossBeatEnded); the pipeline's owner's, not asked.
+- PICKS: none new; 34 stand.
+
+MEASURED:
+- Whole run ALONE on 0dc8b0c6 (holds main e72159e3), nothing beside it, niced, 9:34:37 PM to 10:12:35 PM MT:
+  npm test exit 0: 1,125 of 1,125 files passed, 0 failed; 17,664 tests passed, 0 failed, 6 expected fail, 78
+  skipped, 15 todo (2,247.48 s). npm run build exit 0 (3,657 files, 119,266,368 bytes in dist). npx tsc
+  --noEmit exit 0. Log /tmp/s28-main.log. Free disk 9.9 GB. Numbers mailed to the lead at 10:13 PM MT.
+- Before it, on the same tree: tsc 0; the quick list 16 files, 135 passed, 0 failed.
+- NOT MEASURED: no sound was played (ElevenLabs 0); the game was not played.
+
 ## SOUND 27, on the next round's cut trial/t42: every line of the 42 arms is asked for on a ride; the weapons' owed list is 0 of 165 (Dec 4, 2026; written 5:42 PM MT)
 
 SOUND 26 (8475ff6c) was taken by the lead's mail of 4:15 PM MT and is in the cut origin/trial/t42 4948a563. Its

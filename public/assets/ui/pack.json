@@ -3,7 +3,7 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face's licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "69e336d3e2badcd5cb1fce27999519bac3e309e386e35bc4d19f318baa8d04d5",
-    "assets-src/ui-kit/kit.json": "d5858f56c548d84d6f766e0bce6e87285fc043b64c39809dbe75bb62cf5123e6"
+    "assets-src/ui-kit/kit.json": "be189f00a61b40f3dcbaad9994befd0d09f785f2b07f14871a54a061895fdd2b"
   },
   "originals": {
     "assets-src/ui-kit/fonts/Vollkorn-OFL.txt": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
@@ -165,12 +165,15 @@
     "assets-src/ui-kit/original/redraw/seal.star_wax.png": "fe9ab9ea781783324f447c68a725ec2b898c121ed1cbbe2dfe0b505ec7a84b6b",
     "assets-src/ui-kit/original/redraw/section.pill.pill.png": "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6",
     "assets-src/ui-kit/original/redraw/section.strip.gold.strip.png": "4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207",
+    "assets-src/ui-kit/original/redraw/slider.track.track.png": "b1925ec2d78d93f40ab997fcda237048e2da1dad0ff5e3dfe3662f65f7ed70cb",
     "assets-src/ui-kit/original/redraw/slot.hud.slot.png": "afc7ab2bc94275b2480d9fa9d144bcf3fda686cf61cd96ff0f4a7d5ef886db76",
     "assets-src/ui-kit/original/redraw/strip.parchment.strip.png": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
     "assets-src/ui-kit/original/redraw/tab.selected.png": "0c61bd142bcf059dc37ac3168003cf3f1b4cf75f4fd0d29b925079ce38027419",
     "assets-src/ui-kit/original/redraw/tab.unselected.png": "bc15d1a9b2cc93f8e2b81b25fffa9d375313e16effdb52fc21f46b7d1ab5532a",
     "assets-src/ui-kit/original/redraw/tag.new.tag.png": "093a16cf7146c172d6f855e572072fc0f6f520bc682b435cf92aa5e97af3627d",
     "assets-src/ui-kit/original/redraw/timer.flourish.flourish.png": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3",
+    "assets-src/ui-kit/original/redraw/toggle.track.off.png": "aa5df5d239b5f192157a624ca84ef84d3bbc26c47e272d6bc27e4868b3aaaec3",
+    "assets-src/ui-kit/original/redraw/toggle.track.on.png": "70cbf40bcb0b194d03acf6713889194576d9e830d9a7a0e2c9b68888795514f6",
     "assets-src/ui-kit/original/redraw/well.art.chosen.png": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358",
     "assets-src/ui-kit/original/redraw/well.art.locked.png": "1d42eaf8a1b77846daf19f5da5382414067a2e0bbcb16561d8fcd29fc23134ee",
     "assets-src/ui-kit/original/redraw/well.art.normal.png": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d",
@@ -1228,8 +1231,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 162425,
-      "sha256": "5218591e8f2725e1ad3b7d42b05aa4f340b73373d71c8f08bfdefaf06c1ee1af"
+      "bytes": 164702,
+      "sha256": "7d5078478d6698c21bf6442455ac2c14c86843bb9b4e046c76ee7264415be487"
     },
     {
       "file": "kit/ring.medallion.png",
@@ -1298,6 +1301,12 @@
       "hold": "run"
     },
     {
+      "file": "kit/slider.track.png",
+      "bytes": 5979,
+      "sha256": "b1925ec2d78d93f40ab997fcda237048e2da1dad0ff5e3dfe3662f65f7ed70cb",
+      "hold": "run"
+    },
+    {
       "file": "kit/slot.hud.final.png",
       "bytes": 178605,
       "sha256": "c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75",
@@ -1349,6 +1358,18 @@
       "file": "kit/timer.flourish.png",
       "bytes": 13726,
       "sha256": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3",
+      "hold": "run"
+    },
+    {
+      "file": "kit/toggle.track.off.png",
+      "bytes": 45543,
+      "sha256": "aa5df5d239b5f192157a624ca84ef84d3bbc26c47e272d6bc27e4868b3aaaec3",
+      "hold": "run"
+    },
+    {
+      "file": "kit/toggle.track.on.png",
+      "bytes": 40951,
+      "sha256": "70cbf40bcb0b194d03acf6713889194576d9e830d9a7a0e2c9b68888795514f6",
       "hold": "run"
     },
     {
@@ -3232,8 +3253,18 @@
         "assets-src/ui-kit/original/section.strip.iron.webp"
       ]
     },
-    "slot.hud.final/whole": {
+    "slider.track/whole": {
       "sheet": 186,
+      "x": 0,
+      "y": 0,
+      "w": 262,
+      "h": 20,
+      "from": [
+        "assets-src/ui-kit/original/redraw/slider.track.track.png"
+      ]
+    },
+    "slot.hud.final/whole": {
+      "sheet": 187,
       "x": 0,
       "y": 0,
       "w": 440,
@@ -3243,7 +3274,7 @@
       ]
     },
     "slot.hud/whole": {
-      "sheet": 187,
+      "sheet": 188,
       "x": 0,
       "y": 0,
       "w": 220,
@@ -3253,7 +3284,7 @@
       ]
     },
     "slot/whole": {
-      "sheet": 188,
+      "sheet": 189,
       "x": 0,
       "y": 0,
       "w": 414,
@@ -3263,7 +3294,7 @@
       ]
     },
     "stepper.plate/whole": {
-      "sheet": 189,
+      "sheet": 190,
       "x": 0,
       "y": 0,
       "w": 2048,
@@ -3273,7 +3304,7 @@
       ]
     },
     "strip.parchment/whole": {
-      "sheet": 190,
+      "sheet": 191,
       "x": 0,
       "y": 0,
       "w": 771,
@@ -3283,7 +3314,7 @@
       ]
     },
     "tab.selected/whole": {
-      "sheet": 191,
+      "sheet": 192,
       "x": 0,
       "y": 0,
       "w": 677,
@@ -3293,7 +3324,7 @@
       ]
     },
     "tab.unselected/whole": {
-      "sheet": 192,
+      "sheet": 193,
       "x": 0,
       "y": 0,
       "w": 671,
@@ -3303,7 +3334,7 @@
       ]
     },
     "tag.new/whole": {
-      "sheet": 193,
+      "sheet": 194,
       "x": 0,
       "y": 0,
       "w": 240,
@@ -3313,7 +3344,7 @@
       ]
     },
     "timer.flourish/whole": {
-      "sheet": 194,
+      "sheet": 195,
       "x": 0,
       "y": 0,
       "w": 200,
@@ -3322,8 +3353,28 @@
         "assets-src/ui-kit/original/redraw/timer.flourish.flourish.png"
       ]
     },
+    "toggle.track.off/whole": {
+      "sheet": 196,
+      "x": 0,
+      "y": 0,
+      "w": 273,
+      "h": 117,
+      "from": [
+        "assets-src/ui-kit/original/redraw/toggle.track.off.png"
+      ]
+    },
+    "toggle.track.on/whole": {
+      "sheet": 197,
+      "x": 0,
+      "y": 0,
+      "w": 273,
+      "h": 117,
+      "from": [
+        "assets-src/ui-kit/original/redraw/toggle.track.on.png"
+      ]
+    },
     "tooltip.pointer/whole": {
-      "sheet": 195,
+      "sheet": 198,
       "x": 0,
       "y": 0,
       "w": 239,
@@ -3333,7 +3384,7 @@
       ]
     },
     "tooltip/whole": {
-      "sheet": 196,
+      "sheet": 199,
       "x": 0,
       "y": 0,
       "w": 759,
@@ -3343,7 +3394,7 @@
       ]
     },
     "well.art.chosen/whole": {
-      "sheet": 197,
+      "sheet": 200,
       "x": 0,
       "y": 0,
       "w": 564,
@@ -3353,7 +3404,7 @@
       ]
     },
     "well.art.locked/whole": {
-      "sheet": 198,
+      "sheet": 201,
       "x": 0,
       "y": 0,
       "w": 564,
@@ -3363,7 +3414,7 @@
       ]
     },
     "well.art/whole": {
-      "sheet": 199,
+      "sheet": 202,
       "x": 0,
       "y": 0,
       "w": 564,

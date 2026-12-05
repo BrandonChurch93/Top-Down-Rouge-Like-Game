@@ -18,7 +18,8 @@
 // 2. A BUTTON FOR THE WAY BACK: a finger has no back input on this view, so the panel's second button says
 //    BACK (the words' table's own `menu.common.back`) and is the back input.
 // 4. THE THIRD BUTTON of the form is not laid (the view has two actions); the panel is shorter by its row and
-//    stays about its own middle, where the form's panel stands: its crest, head and rule are not moved in it.
+//    stays about its own middle, where the form's panel stands: its crest, head and rule are not moved in it
+//    (the rule is made as wide as the head's words, about its own middle: `ruleUnderHead`).
 // 3. THE HEAD'S WIDTH: `LAND NOT LOADED` on one line at the form's size is wider than the form's head box in
 //    every window (measured: tests/ui/land-refused.test.ts; the box was cut for `SAVE NOT LOADED`). The head
 //    keeps its size and its one line and takes the width it lacks into the panel's padding, about its own
@@ -27,12 +28,15 @@
 //    conditions hold in every file (the same test): the padding left is not under the rule's least, and no
 //    rivet lies under the word, read by the boxes (the word's box meets no corner square of the frame). Where
 //    one did not, the head would stand as composed.
-// 5. THE WORDS: `TRY AGAIN` and `BACK` are the words' table's own. The head and the notice stand here as the
-//    second ruling wrote them until the table's keys (`menu.land.refused_head`, `menu.land.refused_notice`,
-//    the data builder's) are on this branch.
+// 5. THE WORDS are the words' table's: the head and the notice by the data's keys (DV45, laid here by the
+//    lead's order of 7:34 PM MT), `TRY AGAIN` by the table's own. No word of the view is typed here but the
+//    two of pick 6.
+// 6. BACK SAYS WHERE IT LEADS (the lead's ruling of 7:34 PM MT; its yes of 7:40 PM MT to the working words):
+//    `BACK_LEADS` below.
 import type { LayoutElement, LayoutFile } from './layouts';
 import { frameOf, padOf } from './binders/codex_bestiary';
 import { needOf, over, wordWidth } from './own-words';
+import { words } from './words';
 
 /** The screen's id while the plate stands, and its one moment. No layout is carried under this name: the form is `PLATE_FORM`'s. */
 export const LAND_REFUSED = 'land_refused';
@@ -43,14 +47,22 @@ export const PLATE_FORM = { id: 'save_notices', moment: 'unreadable' } as const;
 export const TRY_AGAIN = 'land.try_again';
 /** The way back, as every screen of the menus names it (src/app/core.ts `BACK`). */
 const BACK = 'back';
-/** The working words (the second ruling, 2 and 3); `again` and `back` are keys of the words' table. */
+/** The view's words, each a key of the words' table. */
 export const PLATE_WORDS = {
-  head: 'LAND NOT LOADED',
-  /** The notice's two sentences, in their order. */
-  sentences: ['This land could not be loaded.', 'Nothing is lost.'],
+  head: 'menu.land.refused_head',
+  notice: 'menu.land.refused_notice',
   again: 'menu.packs.try_again',
   back: 'menu.common.back',
 } as const;
+/**
+ * What the way back says, by the screen the press came from: where it leads.
+ * PICK (the lead's ruling of Dec 4, 2026, 7:34 PM MT, "BACK says where it leads"; no line of the plan and no key
+ * of the words' table gives these words; the lead's yes of 7:40 PM MT: "working words BACK TO TITLE and BACK
+ * TO LOADOUT, literals marked PICK until the data's builder lays the keys"). The two doors of today (the
+ * Title's RIDE, the Loadout's RIDE OUT). From any other screen the button says the table's own BACK.
+ * Easiest to undo: this table.
+ */
+export const BACK_LEADS: Readonly<Record<string, string>> = { title: 'BACK TO TITLE', loadout: 'BACK TO LOADOUT' };
 
 const X = 0, Y = 1, W = 2, H = 3;
 const HALF = 2;
@@ -59,24 +71,30 @@ const QUARTER = 1 / 4;
 const worded = (el: LayoutElement): boolean => el.text !== undefined || el.text_key !== undefined;
 const isButton = (el: LayoutElement): boolean => el.role !== undefined && el.part !== undefined && worded(el);
 const moved = (el: LayoutElement, by: number): void => { if (el.box !== undefined) el.box = el.box.map((n, i) => (i === Y ? n + by : n)); };
-/** The notice as one line of words. */
-export const PLATE_NOTICE = PLATE_WORDS.sentences.join(' ');
 const says = (el: LayoutElement, text: string): void => { delete el.text_key; delete el.vars; el.text = text; };
+const keyed = (el: LayoutElement, key: string): void => { delete el.text; delete el.vars; el.text_key = key; };
+
+/** dk/measure.py _SENT, as the record's breaker reads it (src/ui/line-break.ts `SENT`): a sentence's end before a blank. */
+const AFTER_SENTENCE = /(?<=[.?!]["\u201d\u2019)]?) /;
 
 /**
  * The notice as it is laid: "Two sentences, each on its own line where the width holds it" (the second ruling,
- * 3). The form's notice breaks at a sentence's end only where its words do not stand on one line
- * (src/ui/line-break.ts, `break: sentence`); "each sentence starts a line" is a mark of a key of the words'
- * table (the data's `lineBreakRules.sentenceKeys`), which these working words are not yet.
- * PICK, a stand-in until the notice's key stands in the table with that mark (asked of the data builder by
- * mail): the notice is laid a sentence an element, in the notice's own box, style and size, one under the
- * other and together about the box's middle. Each takes the lines its own words need in the box's width
- * (src/ui/own-words.ts `needOf`): one where the width holds the sentence. Where the table of widths has not
- * come the sentences share the box evenly (the page lays the screen again when it has: `widthsOwed`).
+ * 3). Its words are the table's (`PLATE_WORDS.notice`), and the data marks that key "each sentence starts a
+ * line" (`views.lineBreakRules.sentenceKeys`). FOUND when the key was laid on the form's own notice: the
+ * record's breaker starts the sentences of a marked key each on a line only where the words do NOT stand on
+ * one line (src/ui/line-break.ts `bySentence`, dk/measure.py by_sentence); in the files whose box holds the
+ * whole notice on one line it is one line (tests/ui/land-refused.test.ts names them).
+ * PICK (the lead's yes of Dec 4, 2026, 6:56 PM MT to "a sentence an element", a stand-in; it was to go when the
+ * data's mark rode, and the mark alone does not give the ruling's two lines): the notice is laid a sentence
+ * an element, each a piece of the key's words cut at a sentence's end, in the notice's own box, style and size,
+ * one under the other and together about the box's middle. Each takes the lines its own words need in the
+ * box's width (src/ui/own-words.ts `needOf`): one where the width holds the sentence. Where the table of
+ * widths has not come the sentences share the box evenly (the page lays the screen again when it has).
+ * Easiest to undo: `keyed(notice, PLATE_WORDS.notice)` in the place of this function's rows.
  */
 function noticeRows(notice: LayoutElement, form: LayoutFile): LayoutElement[] {
   const [x, y, w, h] = notice.box as [number, number, number, number];
-  const rows = PLATE_WORDS.sentences.map((sentence, i) => {
+  const rows = words(PLATE_WORDS.notice).split(AFTER_SENTENCE).map((sentence, i) => {
     const el = structuredClone(notice);
     says(el, sentence);
     el.name = `${notice.name}, sentence ${i + 1}`;
@@ -116,11 +134,36 @@ function headOnOneLine(head: LayoutElement, panel: LayoutElement, form: LayoutFi
 }
 
 /**
+ * The rule under the head (the lead's ruling of Dec 4, 2026, 6:56 PM MT, (1): "the rule under the head at least
+ * as wide as the head's words where the kit's piece stretches"). The form's rule is two lines, each a box with
+ * a fill, and between them a diamond, a cut of the kit: the lines stretch and the diamond does not. Where the
+ * rule is narrower than the head's words it takes what lacks, up to the next unit, half on each side, about
+ * its own middle and never past the head's box: each line is longer by that half, from the rule's end to as
+ * far from the diamond as the form lays it; the diamond stays as cut, in the middle. A form that lays no rule
+ * under its head (the sideways phone at one Text size) has none here. Where the table of widths has not come
+ * the rule stands as composed (the page lays the screen again when it has).
+ */
+function ruleUnderHead(rule: LayoutElement | undefined, head: LayoutElement, form: LayoutFile): void {
+  const wide = wordWidth(head, form);
+  if (rule === undefined || rule.box === undefined || rule.children === undefined || head.box === undefined || wide === null || wide <= rule.box[W]!) return;
+  const side = Math.min(Math.ceil(wide - rule.box[W]!) / HALF, Math.max(0, rule.box[X]! - head.box[X]!), Math.max(0, head.box[X]! + head.box[W]! - (rule.box[X]! + rule.box[W]!)));
+  const middle = rule.box[W]! / HALF;
+  for (const piece of rule.children) {
+    if (piece.box === undefined) continue;
+    const [x, y, w, h] = piece.box as [number, number, number, number];
+    // A line left of the middle keeps its start and is longer; one right of it starts later and is longer; the diamond is moved with the middle.
+    if (piece.fill === undefined) piece.box = [x + side, y, w, h];
+    else piece.box = x + w / HALF < middle ? [x, y, w + side, h] : [x + side, y, w + side, h];
+  }
+  rule.box = [rule.box[X]! - side, rule.box[Y]!, rule.box[W]! + side + side, rule.box[H]!];
+}
+
+/**
  * The view's elements, and nothing else is laid with them: the form's own floor, the panel with its head, the
- * notice and the two buttons. `form` is the carried file of `PLATE_FORM` for the window's family and Text
+ * notice and the two buttons. `from` is the screen the press came from. `form` is the carried file of `PLATE_FORM` for the window's family and Text
  * size; it is not changed.
  */
-export function plateElements(form: LayoutFile): LayoutElement[] {
+export function plateElements(form: LayoutFile, from?: string): LayoutElement[] {
   const all = structuredClone(form.elements);
   const floor = all[0];
   const panel = all.find((el) => el.children !== undefined && el.children.some(worded));
@@ -129,11 +172,15 @@ export function plateElements(form: LayoutFile): LayoutElement[] {
   const [again, back, ...rest] = buttons;
   if (floor === undefined || floor.bleed !== true || panel === undefined || notice === undefined || again === undefined || back === undefined || panel.box === undefined) throw new Error(`The form "${PLATE_FORM.id}/${PLATE_FORM.moment}" is not a floor and a panel with a head, a notice and two buttons.`);
   const head = panel.children!.find(worded)!;
-  says(head, PLATE_WORDS.head);
+  keyed(head, PLATE_WORDS.head);
   headOnOneLine(head, panel, form);
-  again.text_key = PLATE_WORDS.again;
+  // What the form lays in its panel after the head, of pieces of its own: the rule.
+  ruleUnderHead(panel.children!.slice(panel.children!.indexOf(head) + 1).find((el) => el.children !== undefined), head, form);
+  keyed(again, PLATE_WORDS.again);
   again.control = TRY_AGAIN;
-  back.text_key = PLATE_WORDS.back;
+  const leads = from === undefined ? undefined : BACK_LEADS[from];
+  if (leads === undefined) keyed(back, PLATE_WORDS.back);
+  else says(back, leads);
   back.control = BACK;
   // The rows of the buttons not laid: the panel is shorter by them,
   const last = rest.at(-1);
@@ -146,4 +193,5 @@ export function plateElements(form: LayoutFile): LayoutElement[] {
 }
 
 /** The view, a screen of its own: the form's file with the view's elements and none of another screen. */
-export const plateView = (form: LayoutFile): LayoutFile => ({ ...form, elements: plateElements(form) });
+/** `from`: the screen the press came from, by its id; the way back says where it leads (`BACK_LEADS`). */
+export const plateView = (form: LayoutFile, from?: string): LayoutFile => ({ ...form, elements: plateElements(form, from) });
