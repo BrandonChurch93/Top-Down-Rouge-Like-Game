@@ -17,6 +17,10 @@
 // no memory. It reads the state's facts off the item and changes nothing.
 import type { WorldFlags, WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import type { FrameBook, FrameFacts } from './steel';
+import { settingWord } from '../../data/index';
+import { NEUTRAL, paintNumbers } from '../marks/numbers';
+import { widths } from '../marks/paint';
+import { BONE } from './banner';
 
 /** The scene's kind for the three (src/contracts/world.ts, WorldKind, from SCENE 29 on). */
 export const STATUS_KIND = 'status';
@@ -147,6 +151,126 @@ export function statusMark(look: StatusLook, book: FrameBook, facts: StatusFacts
       case 'slowed': slowed(item, sink, f, facts); return;
       case 'stunned': stunned(item, sink, f, facts); return;
       case 'gold': gold(item, sink, f, facts); return;
+    }
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------
+// THE PENNANT OF A BODY THE WAR BANNER'S RALLY STANDS ON (game-plan/ENEMIES-behaviours.md l.417: "Show the
+// attacker rising a little taller with a small ragged pennant above it"; l.428: "At 1.50 s after release, one
+// harmless bone pulse ... on each live link"; l.430: "a single neutral refresh pulse").
+// RULED by the lead on the sheet of the mapper's row O36 (Dec 4, 2026, 9:58 PM MT):
+//   5 "THE PENNANT: ... a new look of the kind status for a body whose rallyUntil is past now, painted in
+//     src/world/effects/status.ts beside the other overhead marks, one order for all of them; a lighter staff
+//     and a paler cloth so it reads as cloth and not as a letter."
+//   6 "THE PULSE: over the cloth with larger lozenges, no pulse on the floor ... It is the elites alone
+//     (l.428, l.430), once, 1.50 s after the release, on each live link that had used its boost."
+//   7 "NO aura follows the bearer through the linked seconds ... The pennants tell the links."
+// Shapes of the scene alone (a box, triangles, lozenges): no picture of a pack, no frame.
+//
+// THE SEAM (the scene's to build; until it is no item of the look is listed and the line answers nothing):
+// one item of the kind `status` for a living body whose Enemy.rallyUntil (src/sim/contract/types.ts, E5) is
+// past now, right after its body with its other marks: the body's id, drawn place, radius, facing and flags.
+// PICK (asked of the lead for kit/REQUESTS.md, Dec 4, 2026): the look RALLIED_LOOK; `until` the body's
+// rallyUntil; `stateSince` the tick of the refresh's pulse on this body, absent where none was (the tick the
+// contract's builder names under R130). To undo: the word below and the two fields `pulseOf` reads.
+//
+// THE ORDER OF THE OVERHEAD MARKS (RULED 5, "one order for all of them"). PICK: the stun's stars (and the
+// painted marks of a status when they are built) hold the middle over the head, in the mark's own size; the
+// pennant stands LAST, on its staff BEHIND the head the way the body looks, its cloth flying backward, so no
+// part of it lies in the middle the others hold. To undo: PENNANT.behind.
+
+/** The look of a body the Rally stands on (the seam's PICK above). */
+export const RALLIED_LOOK = 'rallied';
+
+// PICKS of the pennant, every one a share (of the overhead mark's size, of the body's radius, of a turn, of
+// a colour's way to another): no length, speed or time of the game stands here.
+export const PENNANT = {
+  /** l.417 "a small ragged pennant above it"; the size is an overhead status mark's (BALANCE-feel.md l.161): the cloth's length, of that size; its height at the staff, of its length; the staff, of that size. */
+  cloth: 0.8, high: 0.6, staff: 0.9,
+  /** The staff's foot over the body's place, in its radius (a painted body's head stands higher than its circle: STATUS.stunned.above), and behind its middle the way it looks. */
+  above: 1.5, behind: 0.35,
+  /** "ragged": the cloth is two tongues, the upper the whole length and `upper` of the height, the lower `lowerLong` of the length, hung `lowerAt` of the height down. */
+  upper: 0.7, lowerLong: 0.62, lowerAt: 0.38,
+  /** The cloth swings by this much of a turn, once in so many of the marks' beats. */
+  swing: 0.035, beats: 1,
+  /** RULED 5 "a lighter staff": the staff's colour, this far from the cue's graphite to the plan's bone-white; its width, of the cue's dark edge. */
+  staffLight: 0.5, staffWide: 0.8,
+  /** RULED 5 "a paler cloth": the cloth's colour, this far from the outline's warm bone to the plan's bone-white; the graphite round it, of the cue's dark edge (the sheet's cloth carried 0.8 and read as a letter). */
+  clothPale: 0.6, clothEdge: 0.5,
+  /** RULED 6 (l.428 "one harmless bone pulse"): in the pulse the cloth stands this much longer at its start and its colour goes this far toward white. */
+  swell: 0.45, white: 0.7,
+  /** RULED 6 "over the cloth with larger lozenges": `motes` bone lozenges rise from the staff's top, each `mote` of the mark's size (the sheet's carried 0.28), parted by `apart` of it, climbing `rise` of it over the pulse and going out at its end; the outer ones climb `lag` less. */
+  motes: 3, mote: 0.42, apart: 0.5, rise: 0.9, lag: 0.25,
+} as const;
+
+/** The numbers of the data the pennant needs beside the marks', read by name in index.ts. */
+export interface PennantFacts extends StatusFacts {
+  /** The ticks the refresh's pulse is shown for (index.ts names the card's time it reads). */
+  readonly pulseTicks: number;
+}
+
+function rgb(word: string): number { return parseInt(word.replace('#', ''), 16); }
+/** `share` of the way from one colour to another, a channel at a time. */
+function mix(from: number, to: number, share: number): number {
+  const ch = (s: number): number => Math.round(((from >> s) & 255) + (((to >> s) & 255) - ((from >> s) & 255)) * share);
+  return (ch(16) << 16) | (ch(8) << 8) | ch(0);
+}
+/** The plan's bone-white (game-plan/LEAD-RULINGS.md l.259, LR202, in the data as `veteran_ring_light_rgb`). */
+const BONE_WHITE = rgb(settingWord('veteran_ring_light_rgb'));
+/** The pennant's two colours at rest (RULED 5). */
+export const PENNANT_CLOTH = mix(BONE, BONE_WHITE, PENNANT.clothPale);
+export const PENNANT_STAFF = mix(NEUTRAL.outer, BONE_WHITE, PENNANT.staffLight);
+
+/** The share of the refresh's pulse that is gone at this picture, or -1 where none runs (the seam's `stateSince`). */
+export function pulseOf(item: Pick<WorldItem, 'stateSince'>, now: number, pulseTicks: number): number {
+  const since = item.stateSince;
+  if (since === undefined || !(pulseTicks > 0)) return -1;
+  const share = (now - since) / pulseTicks;
+  return share >= 0 && share < 1 ? share : -1;
+}
+
+/** The painter of the pennant: the look RALLIED_LOOK of the scene's kind `status`. As the other marks, `vfx_brightness_pct` does not dim it. */
+export function rallyPennant(facts: PennantFacts): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (!(item.size > 0)) return;
+    const sizeL = iconSizeL(sink, facts);
+    if (!(sizeL > 0)) return;
+    const dark = widths(paintNumbers(sink.highlightAttacks, sink.markPalette), sink.pointL, false, sink.pixelL).dark;
+    const p = PENNANT;
+    const pulse = pulseOf(item, sink.now ?? 0, facts.pulseTicks);
+    const lit = pulse >= 0 ? 1 - pulse : 0;
+    const cloth = mix(PENNANT_CLOTH, WHITE, p.white * lit);
+    const a = faint(item, facts);
+    const back = item.facing < 0 ? 1 : -1;
+    const fx = item.x + back * item.size * p.behind, fy = item.y - item.size * p.above;
+    const top = fy - sizeL * p.staff;
+    sink.add('box', fx, (fy + top) / 2, dark * p.staffWide, fy - top, 0, PENNANT_STAFF, a);
+    const long = sizeL * p.cloth * (1 + p.swell * lit);
+    const high = long * p.high;
+    const turn = Math.sin((beats(sink, facts) / p.beats + own(item)) * TURN) * p.swing * TURN;
+    // the two tongues: the graphite of both first, then the cloth of both, so that the cloth is one cloth with a torn end
+    const tongues = [
+      { len: long, tall: high * p.upper, y: top + (high * p.upper) / 2, rot: turn },
+      { len: long * p.lowerLong, tall: high * (1 - p.lowerAt), y: top + high * p.lowerAt + (high * (1 - p.lowerAt)) / 2, rot: -turn },
+    ];
+    const edge = dark * p.clothEdge;
+    for (const inner of [false, true]) {
+      for (const t of tongues) {
+        const rot = (back > 0 ? 0 : Math.PI) + t.rot * back;
+        const len = inner ? t.len - edge * 3 : t.len, tall = inner ? t.tall - edge * 2 : t.tall, start = inner ? edge : 0;
+        if (len > 0 && tall > 0) sink.add('tri', fx + Math.cos(rot) * (start + len / 2), t.y + Math.sin(rot) * (start + len / 2), len, tall, rot, inner ? cloth : NEUTRAL.outer, a);
+      }
+    }
+    if (pulse < 0) return;
+    // the pulse: bone lozenges over the staff's top, climbing and going out; nothing on the floor (RULED 6)
+    const m = sizeL * p.mote;
+    const mid = (p.motes - 1) / 2;
+    for (let i = 0; i < p.motes; i++) {
+      const x = fx + (i - mid) * sizeL * p.apart;
+      const y = top - m / 2 - edge - sizeL * p.rise * pulse * (1 - p.lag * Math.abs(i - mid));
+      sink.add('diamond', x, y, m + edge * 2, m + edge * 2, 0, NEUTRAL.outer, lit * a);
+      sink.add('diamond', x, y, m, m, 0, cloth, lit * a);
     }
   };
 }
