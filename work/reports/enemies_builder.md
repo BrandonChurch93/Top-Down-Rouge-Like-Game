@@ -1,5 +1,78 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 5, 2026, 2:44 PM MT. D T49, the second cure of the pack's cost (agent/enemies-t49): the reach by the walker's own radius
+
+Branch agent/enemies-t49, over the child handed in at 1:06 PM MT (ddfc4247, TAKEN for T49). THE SHA of the
+whole run: cea2e8d2f644da8ed8fe7dd692275ef1599a8f92 = the cure f51f633c67b2f5f02f4c9d31a33aa0dcf286842a
+merged with main c2535c66 (T48 landed; a merge, never a rebase); the sha handed in is its one child, this
+report alone over it. src/data/MANIFEST.json does NOT move (equal to main's). The lead's YES of 11:09 AM MT ("the second cure (the reach by the
+walkers own radius): YES as you pick, T49 after the ridge, with its red-first count and the stored rides
+as judge"). Built WITHOUT the ridge so that the nine stored rides can judge it; the merge with the ridge is
+named below.
+
+WHAT IT IS. `src/sim/enemies/pack.ts`, packStep. For a stride the pack looks up the cells of the grid round
+the stride's end. Before: one cell (the distance the two widest bodies of the crowd keep) and two strides
+to each side, 9 to 16 cells, whoever walks. Now: the distance THIS walker keeps to the widest body of the
+crowd, two strides, and the rounding's width (the file's own ROUNDINGS, a bound of the arithmetic and no
+number of the game). `Pack.widest` is the crowd's widest radius, read once at openPack. No rule moves: the
+cells are a sieve before the test `near` of each body; a cell left out holds no body under its own `near`,
+so the bodies read, their order and the stride laid are the same, bit for bit.
+- Red first (0d7ff74c1), the count: `tests/sim/enemies/pack-reach.test.ts`, test 1: the narrowest Swarmer of the
+  rosters in a crowd with the widest regular body, its stride ending on a corner of four cells: 16 cells
+  looked up before ("expected 16 to be 4"), 4 after. The expected count is computed from the rosters' radii,
+  enemy_sep_factor and the gait's stride; no number typed.
+- The guard, test 2 (green before and after): a lattice of narrow and widest bodies round the walker, the
+  stride's end at each place of a lattice finer than the cell: every body under its `near` is in a cell
+  looked up. It IS live: with the reach cut to the walker's own radius twice it went red with 680 bodies
+  missed (tried on the tree at 1:07 PM MT and put back; not committed).
+- The rounding's width: a body a rounding inside its `near` of a widest walker could lie a rounding past the
+  last cell looked up (the old look had the same edge for a widest walker beside a widest body). The width
+  closes it; it can only add a cell, never drop one.
+
+THE STORED RIDES, MEASURED by `npm run replay` on f51f633c (the cure before main's merge), alone (nothing beside it but this draft under
+/tmp and two reads of git with GIT_NO_LAZY_FETCH=1): 1:07:52 PM to 1:42:22 PM MT, exit 0: 9 of 9 replays equal at every checkpoint and at the end, twice, at 30, 60, 120 pictures a second.
+
+MEASURED, whole run ALONE on cea2e8d2 (the merge): START 1:44:15 PM, END 2:42:24 PM MT, npm test
+EXIT 1, said as it is: 1,378 files, 1,377 passed, 1 FAILED; 22,498 tests, 22,374 passed, 1 failed, 102 skipped,
+6 expected fail, 15 todo; 3,481 s. Build after it: BUILD EXIT 0.
+- THE ONE RED IS MY CLONE'S, NOT THE REV'S, and no time limit: tests/world/kit/ui_kit.portraits.test.ts (came
+  in with main's T48), its third test: "Error: ENOENT: no such file or directory, open
+  '/tmp/wtm/references/approved/MANIFEST.sha256'". My worktree is sparse and left references/ out. I put that
+  one file into the checkout (git sparse-checkout add; a tracked file of the tree, nothing written) and ran
+  the file alone, 2:42:56 to 2:43:02 PM MT: 1 file, 6 of 6 passed. The whole run was NOT run again.
+- BESIDE THE RUN (said plainly; the run is not "alone" in the strict sense for these minutes): about 2:24 to
+  2:26 PM MT I answered the sheets' builder's question of the lead's order by reading (rg, sed, short python
+  reads of src and game-plan), and drafted this report under /tmp. No vitest, tsc, node tool or git write
+  beside it. No time-limit red came of it.
+tsc --noEmit exit 0 on cea2e8d2 (before the whole run). Disk: 5.6 GB free of 25 GB after the run (df, 2:42 PM MT).
+
+HOW MUCH IT SAVES: STATED, counted before it was built on one LA1.1 ride of the bots (no rider, seed 0) and
+not counted again on the built code: bodies read 24.97 million for 31.26 million, cells looked up 36.7
+million for 46.0 million; 87% of the strides are a body narrower than the widest. No time was taken: a
+time of mine beside other work would be no measure; the prober's bench is the judge of the time.
+
+THE MERGES, dry (`git merge-tree --write-tree --name-only`), MEASURED 2:43 PM MT on cea2e8d2 (the handed
+sha's own measure is in the mail):
+- with the ridge 94de1f29: TWO files in conflict, src/sim/enemies/pack.ts and work/reports/enemies_builder.md.
+- with the rides' head of T49 a3db6945 (the lead's mail of 2:30 PM MT; it holds the ridge, main and ddfc4247):
+  ONE file in conflict, src/sim/enemies/pack.ts.
+- pack.ts, the same place in both: the Pack's fields and openPack's lines. The ridge added `light` (the one
+  weight of the regulars, "heavy pushes light"), this adds `widest`: both are kept, side by side. STATED by
+  reading, not run: the cure stands under the weights' rule as it is; that rule passes over more bodies, it
+  reads none farther.
+- the report: both put a section on top; both are kept.
+The merged tree was NOT run. The rides' head moves stored rides, so the replay above (on main's rides) does
+not judge the cure on it. MY PICK, built on next: I make the merge with a3db6945 myself (pack.ts is mine to
+resolve), run the replay there as judge and a whole run, and hand in that ONE sha in place of this one.
+
+SLIPS, mine: two mails stamped without the clock read: to the weapons' builder "1:23 PM" and to the sounds'
+builder "1:27 PM" (the clock read 1:25:53 PM just after the second). Neither went to the lead.
+
+PICKS: 176 in 24 files; none added (the cure is no reading of the plan).
+
+NOT DONE / NOT RUN: the merged tree with the ridge; a count or a time on the built cure; Hazard.mouth and
+Hazard.flown on my shots (waits for the contract's one handed sha of agent/contract-t49).
+
 ## Dec 5, 2026, 1:06 PM MT. D T49, the child (agent/enemies-t49): the patch word, Departure.blast, the Dead Fuse's beat, on 6e3f8432 and the contract's 461e781b, WITHOUT the ridge
 
 Branch agent/enemies-t49 (new; the lead's YES of 11:24 AM MT to its base). THE SHA of the whole run:
