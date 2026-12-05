@@ -401,13 +401,34 @@ try {
       `devices: a key pressed in a hand and held on steers when the ride comes back, and not before: ${JSON.stringify({ inHand, afterHand })}`);
 
     // The window loses the keyboard: the key that is down is held no more, and its late keyup changes nothing.
+    // O1337 (the lead's order of Dec 4, 2026, 11:23 PM MT): by the plan's Pause on focus loss
+    // (game-plan/GAME-PLAN-settings.md l.56, on by default; src/app/game.ts onBlur: the keys let go, then
+    // core.focusLost) the ride stands paused there, so the case reads the Pause too.
     await run(() => { window.dispatchEvent(new Event('blur')); window.game.advance(2); });
     const blurred = await lastSteer();
     await page.keyboard.up('KeyD');
     await run(() => window.game.advance(2));
     const lateUp = await lastSteer();
-    say(blurred.count === afterHand.count + 1 && blurred.last.x === 0 && blurred.last.y === 0 && lateUp.count === blurred.count,
-      `devices: the window loses the keyboard, the held key steers no more: ${JSON.stringify({ blurred, lateUp })}`);
+    say(blurred.count === afterHand.count + 1 && blurred.last.x === 0 && blurred.last.y === 0 && blurred.screen === 'pause' && lateUp.count === blurred.count,
+      `devices: the window loses the keyboard, the held key steers no more and the ride is paused (Pause on focus loss, on): ${JSON.stringify({ blurred, lateUp })}`);
+    // Under that Pause a key steers nothing, down or up.
+    await page.keyboard.down('KeyD');
+    await run(() => window.game.advance(2));
+    const underPause = await lastSteer();
+    await page.keyboard.up('KeyD');
+    await run(() => window.game.advance(2));
+    const underPauseUp = await lastSteer();
+    say(underPause.screen === 'pause' && underPause.count === lateUp.count && underPauseUp.count === lateUp.count,
+      `devices: under the Pause of a focus lost a key steers nothing: ${JSON.stringify({ underPause, underPauseUp })}`);
+    // Resumed by the control, the key pressed again steers (the case below presses it).
+    const left = await run(async () => {
+      const g = window.game;
+      const took = g.pressControl('run.pause.resume');
+      g.advance(2);
+      await g.draw();
+      return { took, screen: g.screen().id };
+    });
+    say(left.took === true && left.screen === 'hud', `devices: the Pause of a focus lost is left by its Resume: ${JSON.stringify(left)}`);
     // The page hidden: the same, beside what the page does when it is hidden.
     await page.keyboard.down('KeyD');
     await run(() => window.game.advance(2));
@@ -428,7 +449,7 @@ try {
       return { count: all.length, screen: g.screen().id };
     });
     await page.keyboard.up('KeyD');
-    say(again.last.x > 0 && hidden.count === again.count + 1 && hidden.last.x === 0 && hidden.last.y === 0 && seen.screen === 'hud' && seen.count === hidden.count, `devices: the page hidden, the held key steers no more: ${JSON.stringify({ again, hidden, seen })}`);
+    say(again.screen === 'hud' && again.count === underPauseUp.count + 1 && again.last.x > 0 && hidden.count === again.count + 1 && hidden.last.x === 0 && hidden.last.y === 0 && seen.screen === 'hud' && seen.count === hidden.count, `devices: resumed, the key pressed again steers; the page hidden, the held key steers no more: ${JSON.stringify({ again, hidden, seen })}`);
 
     // The finger: on the stick it steers on the ride; no steer leaves the app while a hand shows; still down, it steers when the ride comes back.
     const finger = (type, id, at) => run(({ type, id, at }) => {
@@ -495,6 +516,54 @@ try {
       `devices: a controller that comes back with A held and the stick leaning: held, not fresh, until at rest: ${JSON.stringify({ gone, back, pressed })}`);
     say(faults.length === 0, `devices: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
     await context.close();
+
+    // O1337, the switch off: a focus lost lets the held key go and the ride goes on (GAME-PLAN-settings.md l.56;
+    // src/app/core.ts focusLost reads the player's switch). The switch is turned by the store's own door.
+    {
+      const SWITCH = 'pause_on_focus_loss';
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      const lastSteer = () => run(() => { const g = window.game; const all = g.replay().inputs.filter((i) => i.type === 'steer'); return { count: all.length, last: all.at(-1) ?? null, screen: g.screen().id, tick: g.state().clock.tick }; });
+      const set = await run(async (name) => {
+        await window.showcase.ready;
+        const g = window.game;
+        const on = String(g.core.store.setting(name));
+        g.core.store.setSetting(name, 'off');
+        const off = String(g.core.store.setting(name));
+        g.openScreen('title', 'first_ride');
+        await g.draw();
+        g.pressControl('menu.title.ride');
+        // To the ride itself: the first hand is taken by its first card.
+        const limit = g.handLimitSteps();
+        for (let n = 0; g.screen().id !== 'level_up' && n < limit; n++) g.advance(1);
+        for (let n = 0; g.state().run.overlay !== null && g.state().run.gateTick < g.state().run.overlay.inputFrom && n < limit; n++) g.advance(1);
+        await g.draw();
+        return { on, off, run: g.state() !== null, screen: g.screen().id };
+      }, SWITCH);
+      await page.keyboard.press('Digit1');
+      await run(() => window.game.advance(3));
+      await page.keyboard.down('KeyD');
+      await run(() => window.game.advance(2));
+      const held = await lastSteer();
+      await run(() => { window.dispatchEvent(new Event('blur')); window.game.advance(2); });
+      const blurred = await lastSteer();
+      await page.keyboard.up('KeyD');
+      await run(() => window.game.advance(2));
+      const lateUp = await lastSteer();
+      await page.keyboard.down('KeyD');
+      await run(() => window.game.advance(2));
+      const again = await lastSteer();
+      await page.keyboard.up('KeyD');
+      say(!set.fault && set.off !== set.on && set.run === true && held.screen === 'hud' && held.last !== null && held.last.x > 0
+        && blurred.count === held.count + 1 && blurred.last.x === 0 && blurred.last.y === 0 && blurred.screen === 'hud' && blurred.tick > held.tick
+        && lateUp.count === blurred.count && lateUp.screen === 'hud' && again.count === lateUp.count + 1 && again.last.x > 0 && again.screen === 'hud' && faults.length === 0,
+        `devices: Pause on focus loss off: a focus lost lets the held key go and the ride goes on; the key pressed again steers: ${JSON.stringify({ set, held, blurred, lateUp, again, faults })}`);
+      await context.close();
+    }
   }
   // Defeat acts on a fresh press alone (the lead's ruling of Dec 3, 2026, on BUILD-31; tests/app/defeat-fresh.test.ts
   // holds the core's half): a key, a thumb and a controller's button held from the ride through the death moment
