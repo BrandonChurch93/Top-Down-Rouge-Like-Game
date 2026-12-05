@@ -15,11 +15,14 @@ import { SOUND_TEST_LIMIT_MS } from './limits';
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 /**
- * The attacks the sound has a name for: the body and the attack of every line of an attack's beat (at any beat).
- * The rides below hold what the rules send against it.
+ * The attacks the sound has a name for: the body and the attack of every line of an attack's beat (at any beat),
+ * of the pairing and of the elite forms' moves (src/sound/elite.ts: the regular's cue at the rate; the lead's
+ * order of Dec 5, 2026, 3:30 AM MT: no row of an elite form's move goes into the pairing). The rides below hold
+ * what the rules send against it.
  */
 function knownAttacks(): Set<string> {
-  return new Set(CUE_IDS.flatMap((cue) => pairing[cue]!).filter((pair) => pair.trigger === 'attackBeat').map((pair) => pair.key.split(KEY_JOIN).slice(0, 2).join(KEY_JOIN)));
+  return new Set([...CUE_IDS.flatMap((cue) => pairing[cue]!), ...Object.values(eliteLines).flat()]
+    .filter((pair) => pair.trigger === 'attackBeat').map((pair) => pair.key.split(KEY_JOIN).slice(0, 2).join(KEY_JOIN)));
 }
 
 /** How long a whole run may take on a slow machine, in milliseconds of the test's own patience. */
