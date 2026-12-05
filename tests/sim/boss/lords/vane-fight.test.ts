@@ -193,7 +193,8 @@ describe('the death of Castellan Vane', () => {
     expect(f.state.stats.bossKillTicks).toEqual([at]);
     expect(body.targetable).toBe(false);
     expect(hit(f, 1)).toEqual({ dealt: 0, killed: false });
-    expect(f.state.boss!.stage).toBe('fight');
+    // seam.ts, LORD_WRITES_BREAK_AND_DYING_STAGES (on since LORD 36): the stage is 'dying' from the killing hit.
+    expect(f.state.boss!.stage).toBe('dying');
     expect(f.state.clock.held).toBe('fight');
     expect(f.calls.xp).toHaveLength(0);
     expect(events(f, 'bossKilled')).toHaveLength(0);
@@ -210,7 +211,7 @@ describe('the death of Castellan Vane', () => {
 
     const death = f.ctx.ticks(deathS!);
     ticks(f, death - 1);
-    expect(f.state.boss!.stage).toBe('fight');
+    expect(f.state.boss!.stage).toBe('dying');
     expect(hazards(f)).toHaveLength(0);
     tick(f);
     expect(f.state.clock.tick - at).toBe(death);

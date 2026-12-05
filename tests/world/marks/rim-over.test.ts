@@ -23,6 +23,7 @@ const BODY = 0x0000b0;
 const BAR = 0x00b000;
 const KNIGHT = 0xb0b000;
 const RING = 0xb000b0;
+const STATUS = 0x00b0b0;
 
 const dot = (colour: number): WorldPainter => (it, sink) => sink.add('disc', it.x, it.y, 1, 1, 0, colour, 1);
 const knightOrRing: WorldPainter = (it, sink) => dot(it.form === RIDER_FORM.safetyRing ? RING : KNIGHT)(it, sink);
@@ -30,6 +31,7 @@ const knightOrRing: WorldPainter = (it, sink) => dot(it.form === RIDER_FORM.safe
 const LANE = item('hazard', { id: 7, look: 'capsule.Hit', form: 'live', x: 0, y: 0, x2: 1.5, y2: 0.4, size: 0.26, t: 1, mark: 'lane' });
 const RINGMARK = item('hazard', { id: 8, look: 'ring.Hit', form: 'tell', x: 3, y: 1, size: 3, size2: 2, t: 0.5 });
 const body = (id: number): WorldItem => item('enemy', { id, x: id, y: 0, size: 0.5 });
+const status = (id: number, look: string): WorldItem => item('status', { id, x: id, y: 0, size: 0.5, look });
 const bar = (id: number): WorldItem => item('health', { id, x: id, y: -1, size: 0.5 });
 const SAFETY = item('rider', { id: 1, form: RIDER_FORM.safetyRing });
 const RIDER = item('rider', { id: 1, form: RIDER_FORM.own });
@@ -57,12 +59,13 @@ beforeAll(() => {
   register('hazard', ANY, ANY, hazard);
   register('enemy', ANY, ANY, dot(BODY));
   register('health', ANY, ANY, dot(BAR));
+  register('status', ANY, ANY, dot(STATUS));
   register('rider', ANY, ANY, knightOrRing);
 });
 
 afterAll(() => {
   rimOver(null);
-  for (const kind of ['hazard', 'enemy', 'health', 'rider'] as const) unregister(kind, ANY, ANY);
+  for (const kind of ['hazard', 'enemy', 'health', 'status', 'rider'] as const) unregister(kind, ANY, ANY);
 });
 
 describe('the cure\'s line on a dev page lies above every body and under a health mark', () => {
@@ -83,6 +86,50 @@ describe('the cure\'s line on a dev page lies above every body and under a healt
     // Once a mark and no more: not again before the second bar, nor before the knight.
     expect(got.parts).toHaveLength(built.length + 4 + line.length + 3);
     expect(rimsLaid() - before).toBe(2);
+  });
+
+  it('above every body\'s status marks and its ice (addendum 029 rule 5): each body with its own things, THEN the line, then the bars', () => {
+    rimOver('pale');
+    const got = recorder(POINT_L, 6);
+    // As the scene lists them: a body, then its status marks (the ice of a held body is one of them).
+    lay([LANE, SAFETY, body(2), status(2, 'ice'), body(3), status(3, 'stun'), status(3, 'ice'), body(4), bar(2), bar(3), bar(4), RIDER], got.sink);
+    const built = asBuilt([LANE]);
+    const line = lineOf([LANE]);
+    const colours = got.parts.map((p) => p.colour);
+    expect(got.parts.slice(0, built.length)).toEqual(built);
+    expect(colours.slice(built.length, built.length + 7)).toEqual([RING, BODY, STATUS, BODY, STATUS, STATUS, BODY]);
+    expect(got.parts.slice(built.length + 7, built.length + 7 + line.length)).toEqual(line);
+    expect(colours.slice(built.length + 7 + line.length)).toEqual([BAR, BAR, BAR, KNIGHT]);
+  });
+
+  it('the page\'s pale line is the game\'s own painter: the mark\'s item a second time with `line`, part for part', () => {
+    rimOver('pale');
+    const got = recorder(POINT_L, 7);
+    lay([LANE, RINGMARK, body(2), bar(2), RIDER], got.sink);
+    const built = asBuilt([LANE, RINGMARK]);
+    const games = recorder(POINT_L);
+    for (const m of [LANE, RINGMARK]) hazard({ ...m, line: true } as WorldItem, games.sink);
+    expect(games.parts.length).toBeGreaterThan(0);
+    expect(got.parts.slice(built.length + 1, built.length + 1 + games.parts.length)).toEqual(games.parts);
+    expect(got.parts).toHaveLength(built.length + 1 + games.parts.length + 2);
+  });
+
+  it('a scene that lists the second item itself (R123): the page lays no line of its own beside it', () => {
+    rimOver('pale');
+    const got = recorder(POINT_L, 8);
+    const again = { ...LANE, line: true } as WorldItem;
+    // The scene's own order: the mark, the bodies, the mark's second item, the bars, the knight.
+    lay([LANE, body(2), body(3), again, bar(2), RIDER], got.sink);
+    const built = asBuilt([LANE]);
+    const line = lineOf([LANE]);
+    // The scene's own item is painted as the line, and the page drops the first listing it had kept: once, not twice.
+    expect(got.parts.slice(built.length + 2, built.length + 2 + line.length)).toEqual(line);
+    expect(got.parts).toHaveLength(built.length + 2 + line.length + 2);
+    rimOver(null);
+    const bare = recorder(POINT_L, 9);
+    lay([LANE, body(2), body(3), again, bar(2), RIDER], bare.sink);
+    expect(bare.parts.slice(built.length + 2, built.length + 2 + line.length)).toEqual(line);
+    expect(bare.parts).toHaveLength(built.length + 2 + line.length + 2);
   });
 
   it('with no health mark in the picture: the line is laid right before the knight, above every body', () => {

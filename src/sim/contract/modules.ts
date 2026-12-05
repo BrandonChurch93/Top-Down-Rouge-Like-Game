@@ -423,6 +423,9 @@ export interface FieldModule {
    * elite's, a lord's wider still: BALANCE-feel.md l.495 to l.501), or the thing's own for a chest or a mark;
    * the caller adds nothing to it. The pad is the field's (the plan's l.324 names none) and is added to the
    * radius inside, so that no body is born in a solid or against one (ENEMIES-behaviours.md l.29).
+   * A map's wall aside (the lead's yes of Dec 4, 2026, 9:53 PM MT; the field's own words, src/sim/field/
+   * solids.ts, freePlace): on a walled map the thing is held whole inside the walls, its edge at the
+   * wall's face at the nearest, with no clear of the wall: the pad is not read for a map's wall.
    */
   freePlace?(state: State, ctx: Ctx, pos: Vec, radius: number): Vec;
   /**

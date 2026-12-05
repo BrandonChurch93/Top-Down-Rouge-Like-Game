@@ -1,16 +1,18 @@
 // The highest drawn top of each big painted body (src/world/bodies/big/top.ts, tops.json, tops.mjs): one number
 // a body for the scene to lift a health bar above. It holds every frame of the body's sheet and every pose of
-// its painter, and the kept file stands on the part as it is now. Every check has a red control beside it.
+// its painter, key by key (O1101: the number is tightened to each body's tallest key), and the kept file stands
+// on the part as it is now. Every check has a red control beside it.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../../src/contracts/world';
 import { FLAG } from '../../../../src/world/index';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DROWNED_PART, GIANT_HOUND_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, OGRE_PART, TOPS, bigPainter, bigTopL, captainBody, chargerGiantBody, drawnTopL, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, ogreBody, partReach, partTopL } from '../../../../src/world/bodies/big/index';
+import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, TOPS, bigPainter, bigTopL, captainBody, chargerGiantBody, drawnTopL, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, keyMotion, keyTopL, ogreBody, partReach, partTopL } from '../../../../src/world/bodies/big/index';
+import type { KeyMotion } from '../../../../src/world/bodies/big/index';
 import { codeMotionOfBig } from '../../../../src/world/bodies/big/plan';
 import type { PartName } from '../../../../src/world/bodies/big/plan';
-import { mark, markOf, reach, reachOfFile } from '../../../../src/world/bodies/big/tops.mjs';
+import { corners, keyOf, mark, markOf, reach, reachOfFile } from '../../../../src/world/bodies/big/tops.mjs';
 
 interface Part { pack: string; size: { px: number; L: number }; anchor: [number, number]; frames: { name: string; file: string }[] }
 interface PackFrame { wL: number; hL: number; ax: number; ay: number }
@@ -29,6 +31,9 @@ const itemOf = (look: string, form: string, over: Record<string, unknown> = {}):
 const giant = giantBody(), ogre = ogreBody(), captain = captainBody(), hound = flankerGiantBody(), rammer = chargerGiantBody();
 const thrall = giantBody(GIANT_THRALL_PART), wolf = flankerGiantBody(GIANT_WOLF_PART), treant = heavyGiantBody(GIANT_TREANT_PART);
 const drowned = giantBody(GIANT_DROWNED_PART), leech = flankerGiantBody(GIANT_LEECH_PART), troll = heavyGiantBody(GIANT_TROLL_PART);
+const skitterer = giantBody(GIANT_SKITTERER_PART), jackal = flankerGiantBody(GIANT_JACKAL_PART), golem = heavyGiantBody(GIANT_GOLEM_PART);
+const draugr = giantBody(GIANT_DRAUGR_PART), stalker = flankerGiantBody(GIANT_STALKER_PART), ram = chargerGiantBody(GIANT_RAM_PART);
+const houndmaster = houndmasterBody();
 const fight = (body: typeof giant): Record<string, unknown>[] => {
   const out: Record<string, unknown>[] = [{ deadAt: 0 }];
   for (const state of ['entry', 'approach', 'rest', 'opening', 'wallStun', 'wrongFoot', 'crouch', 'slam']) out.push({ state, until: 130 });
@@ -37,11 +42,11 @@ const fight = (body: typeof giant): Record<string, unknown>[] => {
   for (const a of body.clips.attacks) for (const state of ['tell', 'strike', 'recovery']) out.push({ state, until: 130, card: a.names[0] });
   // an attack whose runs are painted apart (a Pounce Chain's lanes): every run's strike
   for (const a of body.clips.attacks) (a.strikeFrames ?? []).forEach((_, run) => out.push({ state: 'strike', until: 130, card: a.names[0], run }));
-  return out.flatMap((m) => [m, { ...m, hitAt: 0 }]);
+  return out.flatMap((m) => [m, { ...m, hitAt: 0 }, { ...m, hitAt: 100 }]);
 };
-const duel = (): Record<string, unknown>[] => {
+const duel = (body: typeof captain = captain): Record<string, unknown>[] => {
   const out: Record<string, unknown>[] = [{}, { speed: 0 }, { since: 0 }, { hitAt: 0 }, { deadAt: 0 }];
-  captain.clips.attacks.forEach((_, k) => { for (const state of ['tell', 'strike', 'recover']) out.push({ state, until: 130, card: k }); });
+  body.clips.attacks.forEach((_, k) => { for (const state of ['tell', 'strike', 'recover']) out.push({ state, until: 130, card: k }, { state, until: 130, card: k, hitAt: 0 }, { state, until: 130, card: k, hitAt: 100 }); });
   return out;
 };
 /** `lying`: a body painted along the ground, whose part's size is its length and not its height (the Giant Gargoyle Hound). */
@@ -57,6 +62,13 @@ const BIG: readonly { name: string; part: PartName; radiusL: number; painter: (b
   { name: 'Giant Bog Drowned', part: GIANT_DROWNED_PART, radiusL: drowned.radiusL, painter: (book) => bigPainter(drowned, book), moments: fight(drowned) },
   { name: 'Giant Marsh Leech', part: GIANT_LEECH_PART, radiusL: leech.radiusL, painter: (book) => bigPainter(leech, book), moments: fight(leech), lying: true },
   { name: 'Giant Mire Troll', part: GIANT_TROLL_PART, radiusL: troll.radiusL, painter: (book) => bigPainter(troll, book), moments: fight(troll) },
+  { name: 'Houndmaster', part: HOUNDMASTER_PART, radiusL: houndmaster.radiusL, painter: (book) => elitePainter(houndmaster, book), moments: duel(houndmaster) },
+  { name: 'Giant Sand Skitterer', part: GIANT_SKITTERER_PART, radiusL: skitterer.radiusL, painter: (book) => bigPainter(skitterer, book), moments: fight(skitterer), lying: true },
+  { name: 'Giant Jackal Raider', part: GIANT_JACKAL_PART, radiusL: jackal.radiusL, painter: (book) => bigPainter(jackal, book), moments: fight(jackal) },
+  { name: 'Giant Sandstone Golem', part: GIANT_GOLEM_PART, radiusL: golem.radiusL, painter: (book) => bigPainter(golem, book), moments: fight(golem) },
+  { name: 'Giant Frost Draugr', part: GIANT_DRAUGR_PART, radiusL: draugr.radiusL, painter: (book) => bigPainter(draugr, book), moments: fight(draugr) },
+  { name: 'Giant Snow Stalker', part: GIANT_STALKER_PART, radiusL: stalker.radiusL, painter: (book) => bigPainter(stalker, book), moments: fight(stalker), lying: true },
+  { name: 'Giant Glacial Ram', part: GIANT_RAM_PART, radiusL: ram.radiusL, painter: (book) => bigPainter(ram, book), moments: fight(ram), lying: true },
 ];
 
 const packs = new Map<string, Pack>();
@@ -91,6 +103,35 @@ function shown(b: (typeof BIG)[number], look: string, form: string, size: number
   return laid;
 }
 
+/** A key to its clip. */
+const clipOfKey = (key: string): string => key.slice(0, key.lastIndexOf('-'));
+/** How many keys a part holds of each clip, by the kept file. */
+function countsOf(keys: Readonly<Record<string, unknown>>): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const key of Object.keys(keys)) counts.set(clipOfKey(key), Math.max(counts.get(clipOfKey(key)) ?? 0, Number(key.slice(key.lastIndexOf('-') + 1))));
+  return counts;
+}
+/** What a share may be off by where it is read back from a picture's sides (a float's own, no number of the game). */
+const HAIR = 1e-9;
+type Posed = { key: string; up: number; lean: number };
+/**
+ * Every key a painter lays through its moments over a book that answers every name with one square frame on its
+ * feet: how much taller than painted the key is drawn, as a share of the squash limit, and how far it leans, as
+ * a share of the tilt limit. No pack is read: a body whose pack no commit holds yet is walked as the others.
+ */
+function posed(b: (typeof BIG)[number], look: string, form: string): Posed[] {
+  const m = codeMotionOfBig(), lead = `${b.part}/`;
+  const paint = b.painter((name) => (name.startsWith(lead) ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1 } : null) as ReturnType<FrameBook>);
+  const out: Posed[] = [];
+  for (const moment of b.moments) for (let now = 0; now < 130; now++) {
+    const sink = { now, add: () => { /* no shape counts here */ }, picture: (frame: string, _x: number, _y: number, _sx: number, sy: number, rot: number) => {
+      if (frame.startsWith(lead)) out.push({ key: keyOf(frame.slice(lead.length)), up: (Math.abs(sy) - 1) / m.squashShare, lean: Math.abs(rot) / m.tiltRad });
+    } } as unknown as WorldSink;
+    paint(itemOf(look, form, moment), sink);
+  }
+  return out;
+}
+
 describe('the picture reader of tops.mjs', () => {
   const picture = (width: number, height: number, solid: [number, number][]) => {
     const data = new Uint8Array(width * height * 4);
@@ -106,7 +147,204 @@ describe('the picture reader of tops.mjs', () => {
     // a pixel barely not clear counts; a clear picture has no reach
     expect(reach(picture(8, 8, []), [4, 7])).toBeNull();
   });
+
+  it('keeps of a key\'s frames the corners no other reaches both higher and farther, the highest first', () => {
+    expect(corners([[3, 1], [2, 2], [2, 1], [1, 5], [3, 0.5]])).toEqual([[3, 1], [2, 2], [1, 5]]);
+    expect(corners([[2, 2], [2, 2]])).toEqual([[2, 2]]);
+    // an outline that holds its key is the key's one corner
+    expect(corners([[10, 4], [12, 5], [10, 4]])).toEqual([[12, 5]]);
+    expect(keyOf('edge-hook-tell-3')).toBe('hook-tell-3');
+    expect(keyOf('rim-rally-strike-1')).toBe('rally-strike-1');
+    expect(keyOf('flash-rest-2')).toBe('rest-2');
+    expect(keyOf('rest-2')).toBe('rest-2');
+  });
 });
+
+describe('what the painters give a key of the plan\'s two limits (keyMotion)', () => {
+  it('a body that stands breathes and does not lean, a strike takes both whole, a tell sinks key by key, the death lies as painted', () => {
+    expect(keyMotion('death-2', 3)).toEqual([{ up: 0, lean: 0 }]);
+    // a rest of two keys: the first is shown through the breath in, the second through the breath out
+    const [rest1] = keyMotion('rest-1', 2), [rest2] = keyMotion('rest-2', 2);
+    expect(keyMotion('rest-1', 2).length).toBe(1);
+    expect(rest1!.lean).toBe(0);
+    expect(rest1!.up).toBeGreaterThan(0);
+    expect(rest1!.up).toBeLessThan(1);
+    expect(rest2!.up).toBeGreaterThanOrEqual(0);
+    expect(rest2!.up).toBeLessThan(HAIR);
+    expect(keyMotion('idle-1', 2)).toEqual(keyMotion('rest-1', 2));
+    // a rest of three keys: the crest of the breath lies in the first, the second is shown from its fall on
+    const three = [1, 2, 3].map((k) => keyMotion(`rest-${k}`, 3)[0]!.up);
+    expect(three[0]).toBe(rest1!.up);
+    expect(three[1]).toBeCloseTo(rest1!.up * Math.sin((2 * Math.PI) / 3), 12);
+    expect(three[2]).toBeLessThan(HAIR);
+    // a walk bobs twice a stride: of four keys the first and the third are shown through a crest
+    const walk = [1, 2, 3, 4].map((k) => keyMotion(`move-${k}`, 4)[0]!);
+    for (const w of walk) { expect(w.lean).toBeGreaterThan(0); expect(w.lean).toBeLessThan(1); }
+    expect(walk[0]!.up).toBe(rest1!.up);
+    expect(walk[2]!.up).toBe(rest1!.up);
+    expect(walk[1]!.up).toBeLessThan(HAIR);
+    expect(walk[3]!.up).toBeLessThan(HAIR);
+    // a gait of a body's own takes the whole bob at every key
+    for (const k of [1, 2, 3, 4]) expect(keyMotion(`pace-${k}`, 4)).toEqual([{ up: rest1!.up, lean: walk[0]!.lean }]);
+    expect(keyMotion('hook-strike-2', 2)).toEqual([{ up: 1, lean: 1 }]);
+    expect(keyMotion('pounce-travel-1', 2)).toEqual([{ up: 1, lean: 1 }]);
+    expect(keyMotion('wallstun-1', 1)).toEqual([{ up: 1, lean: 1 }]);
+    expect(keyMotion('arrival-1', 4)).toEqual([{ up: 1, lean: 0 }]);
+    expect(keyMotion('hook-recovery-1', 3)).toEqual([{ up: 0, lean: 1 }]);
+    // an elite's strike snaps tall on its first key and eases out: each later key lower; a giant's takes both whole
+    const snap = [1, 2, 3].map((k) => keyMotion(`rally-strike-${k}`, 3, true));
+    expect(snap[0]).toEqual([{ up: 1, lean: 1 }]);
+    for (let k = 1; k < snap.length; k++) expect(snap[k]![0]!.up).toBeLessThan(snap[k - 1]![0]!.up);
+    expect(snap[2]![0]!.up).toBeGreaterThan(0);
+    expect(keyMotion('rally-strike-3', 3)).toEqual([{ up: 1, lean: 1 }]);
+    // a hit throws back and lower at once, easing out: its first key the whole of it, never taller than painted
+    const hit = [1, 2, 3].map((k) => keyMotion(`hit-${k}`, 3)[0]!), flinch = [1, 2, 3].map((k) => keyMotion(`flinch-${k}`, 3)[0]!);
+    expect(hit[0]!.lean).toBe(1);
+    expect(flinch[0]!.lean).toBeLessThan(1);
+    for (const rows of [hit, flinch]) {
+      for (const r of rows) expect(r.up).toBeLessThanOrEqual(0);
+      for (let k = 1; k < rows.length; k++) { expect(rows[k]!.lean).toBeLessThan(rows[k - 1]!.lean); expect(rows[k]!.up).toBeGreaterThan(rows[k - 1]!.up); }
+      expect(Object.is(rows[2]!.up, -0) || rows[2]!.up === 0).toBe(true);
+    }
+    // the opening and the entry: as they breathe up to half the recoil's lean, lower by that half past it
+    const open = keyMotion('open-1', 2), out = keyMotion('open-2', 2), entry = keyMotion('entry-2', 3);
+    expect(open.length).toBe(2);
+    expect(open[0]!.up).toBe(rest1!.up);
+    expect(open[1]!.lean).toBe(2 * open[0]!.lean);
+    expect(open[1]!.up).toBe(open[0]!.up - open[0]!.lean);
+    expect(out[0]!.up).toBe(0);
+    expect(out[1]!.up).toBeLessThan(0);
+    expect(entry).toEqual(open);
+    // the tell: its first key as painted at the most, each later key lower, the last lower than any before it
+    const tell = [0, 1, 2, 3].map((k) => keyMotion(`slam-tell-${k + 1}`, 4));
+    expect(tell[0]![0]!.up).toBe(0);
+    for (let k = 1; k < 3; k++) for (const [i, row] of tell[k]!.entries()) expect(row.up).toBeLessThan(tell[k - 1]![i]!.up);
+    expect(tell[3]![0]!.up).toBeLessThanOrEqual(tell[2]![0]!.up);
+    expect(tell[3]![0]!.up).toBeGreaterThan(tell[2]![1]!.up);
+    // a key before the last: leaned to its own load as it stands, and to the whole only where it stands as low as its next key begins
+    for (let k = 0; k < 3; k++) {
+      expect(tell[k]!.length).toBe(2);
+      expect(tell[k]![0]!.lean).toBeCloseTo((k + 1) / 3, 12);
+      expect(tell[k]![1]!.lean).toBe(1);
+      if (k < 2) expect(tell[k]![1]!.up).toBe(tell[k + 1]![0]!.up);
+    }
+    expect(tell[3]!).toEqual([{ up: tell[3]![0]!.up, lean: 1 }]);
+    expect(tell[3]![0]!.up).toBeGreaterThan(-1);
+    // the count of the clip's keys says which key is the last: the same key of a longer tell is not
+    expect(keyMotion('slam-tell-3', 3).length).toBe(1);
+    expect(keyMotion('slam-tell-3', 4).length).toBe(2);
+    expect(keyMotion('slam-tell-2', 3)[0]!.up).toBeLessThan(keyMotion('slam-tell-2', 4)[0]!.up);
+  });
+
+  it('a corner stretched and leaned stands at up * s * cos(a) + out * sin(a), and no higher than straight over the feet', () => {
+    const a = Math.PI / 20;
+    expect(drawnTopL(2, 1, 0, 0)).toBe(2);
+    expect(drawnTopL(2, 1, 0.1, 0)).toBeCloseTo(2.2, 12);
+    expect(drawnTopL(2, 1, -0.1, 0)).toBeCloseTo(1.8, 12);
+    expect(drawnTopL(2, 1, 0.1, a)).toBeCloseTo(2.2 * Math.cos(a) + Math.sin(a), 12);
+    // a corner nearly over the feet is highest when the lean brings it straight over them, and leaning on lowers it
+    expect(drawnTopL(2, 0.1, 0, a)).toBeCloseTo(Math.hypot(2, 0.1), 12);
+    expect(drawnTopL(2, 0.1, 0, a)).toBeGreaterThan(2 * Math.cos(a) + 0.1 * Math.sin(a));
+    // red control: under the sum the number was before O1101
+    expect(drawnTopL(2, 1, 0.1, a)).toBeLessThan(2 * 1.1 + Math.sin(a));
+  });
+});
+
+/** The form of the parts the elites' painter draws (src/world/bodies/big/elite.ts). */
+const ELITE_FORM = 'namedElite';
+const STEPS = 8;
+
+/** A pose lies under one of its key's rows, each lowered by `drop` of the squash limit. */
+function under(p: { up: number; lean: number }, rows: readonly KeyMotion[], drop: number): boolean {
+  return rows.some((row) => p.up <= row.up - drop + HAIR && p.lean <= row.lean + HAIR);
+}
+
+/** The highest of corners [up, out] in L, stretched and leaned from nothing to the most of each row, by steps. */
+function stepped(pairs: readonly (readonly [number, number])[], rows: readonly KeyMotion[], m: { squashShare: number; tiltRad: number }): number {
+  let top = 0;
+  for (const row of rows) for (const [up, out] of pairs) for (let i = 0; i <= STEPS; i++) for (let j = 0; j <= STEPS; j++) {
+    const s = 1 + m.squashShare * (row.up - (1 + row.up) * (i / STEPS)), a = (m.tiltRad * row.lean * j) / STEPS;
+    top = Math.max(top, up * s * Math.cos(a) + out * Math.sin(a));
+  }
+  return top;
+}
+
+for (const b of BIG) {
+  const kept = partReach(b.part);
+  describe(`the painter of the ${b.name}, key by key, with no pack read`, () => {
+    it('lays no key taller or farther leaned than keyMotion gives it, through every state, hit and not, and lays every key', () => {
+      const counts = countsOf(kept.keys), laid = posed(b, kept.look, kept.form);
+      const lawOf = (key: string) => keyMotion(key, counts.get(clipOfKey(key))!, kept.form === ELITE_FORM);
+      expect(laid.length).toBeGreaterThan(0);
+      // every key laid is a key of the part, and every key of the part is laid in some moment
+      expect([...new Set(laid.map((p) => p.key))].sort()).toEqual(Object.keys(kept.keys).sort());
+      const over = laid.filter((p) => !under(p, lawOf(p.key), 0));
+      expect([...new Set(over.map((p) => `${p.key} up ${p.up.toFixed(4)} lean ${p.lean.toFixed(4)}`))]).toEqual([]);
+      // not loose where the top is decided: the last key of every tell is drawn within a tenth of the squash
+      // limit of its row and leaned to the whole of it; a key that stands breathes to its row
+      const TENTH = 1 / 10;
+      const most = (key: string, of: 'up' | 'lean'): number => Math.max(...laid.filter((p) => p.key === key).map((p) => p[of]));
+      for (const [clip, n] of counts) {
+        if (clip.endsWith('-tell')) {
+          const last = `${clip}-${n}`;
+          expect(lawOf(last).length, last).toBe(1);
+          expect(lawOf(last)[0]!.up - most(last, 'up'), last).toBeLessThan(TENTH);
+          expect(most(last, 'lean'), last).toBeGreaterThan(1 - HAIR);
+        }
+        if (clip === 'rest' || clip === 'idle') for (let k = 1; k <= n; k++) expect(lawOf(`${clip}-${k}`)[0]!.up - Math.max(most(`${clip}-${k}`, 'up'), 0), `${clip}-${k}`).toBeLessThan(TENTH);
+      }
+      // red control: with every row a tenth of the limit lower the walk tells, and it names the last key of a tell
+      const lower = new Set(laid.filter((p) => !under(p, lawOf(p.key), TENTH)).map((p) => p.key));
+      expect([...lower].some((key) => clipOfKey(key).endsWith('-tell') && key.endsWith(`-${counts.get(clipOfKey(key))!}`))).toBe(true);
+      // TIGHTENED (O1101): the highest any key is laid in the walk, by its corners of the kept file, stands under
+      // the one top, and the one top over it by less than half the squash limit's share of it; by less than the
+      // whole share where a giant's strike decides the top (its row is both limits whole: a long key shakes to
+      // them, and no part knows its body's clock)
+      const m = codeMotionOfBig(), one = partTopL(b.part);
+      let high = 0, by = '';
+      for (const p of laid) for (const [up, out] of kept.keys[p.key]!) {
+        const top = up! * (1 + m.squashShare * p.up) * Math.cos(m.tiltRad * p.lean) + out! * Math.sin(m.tiltRad * p.lean);
+        if (top > high) { high = top; by = p.key; }
+      }
+      const deciding = Object.keys(kept.keys).reduce((a, key) => (keyTopL(b.part, key)! > keyTopL(b.part, a)! ? key : a));
+      if (process.env['GIANTS_SAY']) console.log(`${b.name}: the one top ${one.toFixed(3)} L (${deciding}); the highest key laid ${high.toFixed(3)} L (${by}), ${(one - high).toFixed(3)} L under it; before O1101 ${(kept.topL * (1 + m.squashShare) + kept.sideL * Math.sin(m.tiltRad)).toFixed(3)} L; as painted ${kept.topL.toFixed(3)} L (${kept.topFrame})`);
+      expect(high).toBeLessThanOrEqual(one);
+      const room = (m.squashShare * high) / (kept.form !== ELITE_FORM && clipOfKey(deciding).endsWith('-strike') ? 1 : 2);
+      expect(one - high, by).toBeLessThan(room);
+    }, FILES_MS);
+
+    it('the one top is the highest corner of any key under its own row, under the old bound, and tops.json holds the deciding key\'s corners pixel by pixel', () => {
+      const m = codeMotionOfBig(), counts = countsOf(kept.keys), one = partTopL(b.part);
+      let high = 0, by = '';
+      for (const [key, pairs] of Object.entries(kept.keys)) {
+        // every corner, stretched and leaned from nothing to each of its rows' most, by steps
+        const top = stepped(pairs.map(([up, out]) => [up!, out!]), keyMotion(key, counts.get(clipOfKey(key))!, kept.form === ELITE_FORM), m);
+        expect(keyTopL(b.part, key), key).toBeGreaterThanOrEqual(top);
+        expect(keyTopL(b.part, key)! - top, key).toBeLessThan(DIGIT * (top + 2) + (kept.topL + kept.sideL) * (1 - Math.cos(m.tiltRad / STEPS)));
+        if (keyTopL(b.part, key)! > high) { high = keyTopL(b.part, key)!; by = key; }
+      }
+      expect(one).toBe(high);
+      expect(keyTopL(b.part, 'no-key-1')).toBeUndefined();
+      // tightened: under the number as it stood before O1101 (the tallest frame with the widest, both limits whole)
+      expect(one).toBeLessThan(kept.topL * (1 + m.squashShare) + kept.sideL * Math.sin(m.tiltRad));
+      // and no lower than the tallest frame as the painter may draw it at its lowest
+      expect(one).toBeGreaterThan(kept.topL * (1 - m.squashShare) * Math.cos(m.tiltRad));
+      // the deciding key's frames, read again pixel by pixel
+      const part = JSON.parse(readFileSync(`assets-src/${b.part}/part.json`, 'utf8')) as Part, perPx = part.size.L / part.size.px;
+      const read = part.frames.filter((f) => keyOf(f.name) === by).map((f): [number, number] => { const r = reachOfFile(process.cwd(), b.part, f.file, part.anchor)!; return [r.topPx, r.sidePx]; });
+      expect(read.length).toBeGreaterThan(1);
+      const again = (corners(read) as [number, number][]).map(([up, out]) => [Number((up * perPx).toFixed(6)), Number((out * perPx).toFixed(6))]);
+      expect(kept.keys[by]).toEqual(again);
+      // red control: a frame of the key a pixel of the part higher is another corner
+      const taller = corners([...read, [Math.max(...read.map((r) => r[0])) + 1, 0]]) as [number, number][];
+      expect(Number((taller[0]![0] * perPx).toFixed(6))).toBeGreaterThan(kept.keys[by]![0]![0]!);
+      // every key of the part has its corners, and the tallest and the widest of them are the part's
+      expect(Object.keys(kept.keys).sort()).toEqual([...new Set(part.frames.map((f) => keyOf(f.name)))].sort());
+      expect(Math.max(...Object.values(kept.keys).map((pairs) => pairs[0]![0]!))).toBe(kept.topL);
+      expect(Math.max(...Object.values(kept.keys).map((pairs) => pairs[pairs.length - 1]![1]!))).toBe(kept.sideL);
+    }, FILES_MS);
+  });
+}
 
 for (const b of BIG) {
   const kept = partReach(b.part);
@@ -162,26 +400,28 @@ for (const b of BIG) {
       expect(over(raised, kept.topL, kept.sideL)).toEqual([name]);
     }, FILES_MS);
 
-    it.skipIf(!packed)('is the frames\' reach with the code\'s stretch and lean, and no pose of the painter draws above it', () => {
-      const m = codeMotionOfBig();
+    it.skipIf(!packed)('is the frames\' reach with the code\'s stretch and lean, key by key, and no pose of the painter draws above it', () => {
+      const m = codeMotionOfBig(), counts = countsOf(kept.keys);
       const one = partTopL(b.part);
-      expect(one).toBe(drawnTopL(kept.topL, kept.sideL, m.squashShare, m.tiltRad));
-      expect(one).toBeGreaterThan(kept.topL);
-      // every corner of every frame of the sheet, stretched and leaned to the limits and between them
-      const STEPS = 8;
+      // every corner of every frame of the sheet, stretched and leaned to its key's rows and under them
       let corner = 0;
-      for (const [, f] of sheetOf(b.part, part.pack)) for (let i = -STEPS; i <= STEPS; i++) for (let j = 0; j <= STEPS; j++) {
-        const s = 1 + (m.squashShare * i) / STEPS, a = (m.tiltRad * j) / STEPS;
-        corner = Math.max(corner, f.ay * f.hL * s * Math.cos(a) + Math.max(f.ax, 1 - f.ax) * f.wL * Math.sin(a));
+      for (const [name, f] of sheetOf(b.part, part.pack)) {
+        corner = Math.max(corner, stepped([[f.ay * f.hL, Math.max(f.ax, 1 - f.ax) * f.wL]], keyMotion(keyOf(name), counts.get(clipOfKey(keyOf(name)))!, kept.form === ELITE_FORM), m));
       }
       expect(corner).toBeLessThanOrEqual(one + slack(one));
+      // red control: the sheet's tallest frame with its widest, both limits whole, as the number stood before O1101, stands above it
+      const sheet = sheetOf(b.part, part.pack);
+      expect(Math.max(...sheet.map(([, f]) => f.ay * f.hL)) * (1 + m.squashShare) + Math.max(...sheet.map(([, f]) => Math.max(f.ax, 1 - f.ax) * f.wL)) * Math.sin(m.tiltRad)).toBeGreaterThan(one);
       // the painter itself, through every state of a fight and the death, hit and not
       const laid = shown(b, kept.look, kept.form, 0);
       const names = new Set(laid.map((l) => l.frame));
       expect(names.has(kept.topFrame), kept.topFrame).toBe(true);
       const high = laid.reduce((a, l) => (l.top > a.top ? l : a));
-      expect(high.top).toBeLessThanOrEqual(one);
-      expect(laid.filter((l) => l.top > one).map((l) => l.frame)).toEqual([]);
+      expect(high.top).toBeLessThanOrEqual(one + slack(one));
+      expect(laid.filter((l) => l.top > one + slack(one)).map((l) => l.frame)).toEqual([]);
+      // TIGHTENED (O1101): by the pack's own frames too
+      const deciding = Object.keys(kept.keys).reduce((a, key) => (keyTopL(b.part, key)! > keyTopL(b.part, a)! ? key : a));
+      expect(one - high.top).toBeLessThan((m.squashShare * high.top) / (kept.form !== ELITE_FORM && clipOfKey(deciding).endsWith('-strike') ? 1 : 2) + slack(one));
       // red control: a number a hair under the highest picture laid is caught
       expect(laid.filter((l) => l.top > high.top * (1 - DIGIT)).map((l) => l.frame)).toContain(high.frame);
       // not loose by more than the stretch and the lean it allows for
@@ -201,7 +441,7 @@ for (const b of BIG) {
       // the painter draws the larger body under the larger number, and above the smaller one
       const laid = shown(b, kept.look, kept.form, 2 * b.radiusL);
       const high = Math.max(...laid.map((l) => l.top));
-      expect(high).toBeLessThanOrEqual(twice);
+      expect(high).toBeLessThanOrEqual(twice + slack(twice));
       expect(high).toBeGreaterThan(partTopL(b.part));
     }, FILES_MS);
   });
