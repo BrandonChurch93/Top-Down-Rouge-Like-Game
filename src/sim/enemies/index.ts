@@ -768,8 +768,10 @@ function unlink(state: State, by: number, targets?: readonly Enemy[]): void {
       ai.rallyBy = -1;
       ai.rallyHit = 0;
       delete ai.rallyPush;
-      // Contract 3, E5: the scene's pennant falls with the link.
+      // Contract 3, E5: the scene's pennant falls with the link, and with it the tick of a refresh that
+      // passed over it (R130: "deleted where rallyUntil is deleted").
       delete e.rallyUntil;
+      delete e.rallyRefreshedAt;
     }
   }
 }
@@ -1804,6 +1806,12 @@ export function hostOf(state: State, ctx: Ctx): Host {
       for (const o of targets) {
         if (o.owner !== 'enemies' || o.gone) continue;
         const ai = aiOf(o);
+        // R130 (Enemy.rallyRefreshedAt, "Absent = no refresh has passed over this link"). PICK
+        // (ENEMIES-behaviours.md l.428 and the word's own text name the link's end and the Banner's death,
+        // and not a link that ran out by its time and is laid anew, where rallyUntil is written over and
+        // never deleted): a link laid anew carries no refresh; the same body's link laid again while it
+        // lasts (a refresh) keeps it. To undo: drop the line.
+        if (ai.rallyBy !== by.id || !(state.clock.tick < ai.rallyUntil)) delete o.rallyRefreshedAt;
         ai.rallyUntil = until;
         // Contract 3, E5: the same tick on the body itself, for the scene's pennant; the rule reads the bag.
         o.rallyUntil = until;

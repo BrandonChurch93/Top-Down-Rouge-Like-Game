@@ -5,8 +5,9 @@
 // Its way between two casts is the seeking of l.410 (`seek`, below): the middle of the group of regulars
 // round it, the rider's circle kept clear. The two measures of that line are read by name from the body's
 // own card (the data lays them on both); a name lost from the data throws, as every measure of a card does.
-// NOT BUILT: the octagon of a formation skin and the refresh's pulse (l.415, l.428: pictures with no rule
-// in them).
+// The refresh's pulse (l.428) is a picture with no rule in it: the hand writes its tick on each live link
+// (R130, Enemy.rallyRefreshedAt) and the scene shows it.
+// NOT BUILT: the octagon of a formation skin (l.415: a picture with no rule in it).
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State } from '../contract/index';
 import type { Hand, HandSays, Host } from './frame';
@@ -96,13 +97,21 @@ function linkedBy(state: State, e: Enemy): Enemy[] {
   return state.enemies.filter((o) => !o.gone && linkedTo(state, o) === e.id);
 }
 
-/** The refresh of a Marching Rally (l.428): the boost of each live link is one again; no new link. */
+/**
+ * The refresh of a Marching Rally (l.428): the boost of each live link is one again; no new link.
+ * R130 (the contract's Enemy.rallyRefreshedAt, "the tick on which a rally's refresh last passed over this
+ * linked body ... on each live body linked to that Banner", its PICK: "on EVERY live link of the Banner,
+ * used or not"): the tick of the pulse is written on each of them, for the scene's and the painter's pulse.
+ * No rule reads it; the module takes it off where it takes the link off (index.ts, unlink).
+ */
 function refresh(state: State, e: Enemy, host: Host): void {
   const play = playOf(e);
   if (play.refreshAt < 0 || state.clock.tick < play.refreshAt) return;
   play.refreshAt = -1;
   const live = linkedBy(state, e);
-  if (live.length > 0) host.link(e, live, play.linkUntil, false);
+  if (live.length === 0) return;
+  host.link(e, live, play.linkUntil, false);
+  for (const o of live) o.rallyRefreshedAt = state.clock.tick;
 }
 
 function snap(state: State, e: Enemy): void {
