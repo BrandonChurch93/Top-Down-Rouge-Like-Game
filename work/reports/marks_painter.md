@@ -48,7 +48,12 @@ whole run (none is owed for a tree with no code of the game changed).
    for one cone, 1,464 for a ring and a lane). At the loads of play a picture's time differs by -3.9 to
    +4.0 ms of 236 to 379: under the measure's own spread. At the bound +16 to +29 ms (3 to 6 of 100); the
    scene's draw alone +2.8 to +4.8 ms there, 0.00 to 0.37 ms at the loads of play.
-   ALSO SEEN, not the line's: a mark is two draws of its own (150 marks, no body: 301 draws).
+   ALSO SEEN, not the line's: a mark is two draws of its own (150 marks, no body: 301 draws). WHY, read in
+   the scene's text and not measured apart (STATED: src/scenes/level/view.ts, `gateAt` and `turnGate`): a
+   mark's wash is laid through the scene's gate with a number of its own (mark_overlap_paint "stacked"), and
+   the gate's turn before the wash and after it ends a batch each: the wash is one draw, the mark's other
+   parts ride the next. It is the scene's rule of overlapping washes, no fault; a state of play holds few
+   marks at once (the bound's 150 to 300 are this page's).
    NOT MEASURED: the game's own line (R123 not landed: `--game` then); a graphics card; a phone. A picture
    of software drawing says nothing of a frame's time on a card: UNKNOWN.
    Facts: `assets-src/marks/proof/line-cost-standin-main-f66c178e-measured.json`; MADE.txt's entry on top.
