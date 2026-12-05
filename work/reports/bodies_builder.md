@@ -8,6 +8,36 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 5, 2026, 6:00 AM MT, THE ELITE CROSSBOWMAN'S FIRST SHEET (his walk of six own keys beside his regular and beside EN11-2); the lead's rulings of 5:32 AM MT written down. NOT A HAND-IN.
+
+Branch `agent/world-bodies-lines`. Working minutes 2,655 (start Dec 3, 12:53 AM MT).
+
+WHAT THE COMMIT HOLDS
+- `assets-src/body-la1-brigand-crossbowman-elite/` (new, mine by the lead's word of 3:46 AM MT; the regular's folder read, not written): `make.py`, `own.json`, the part (25 keys at 1.35 L: 19 the regular's byte for byte, 6 its own walk), `walk-proof.py`, `RECIPE.md`, `proof/` (the sheet, `walk-measures.json`, `cue-edge.json`).
+- `make.py` in the four elites' folders, one file: runs the regular's script named by `own.json` `afterCut` (the Crossbowman's `quarrel.py`), takes the elite's own quarrel names, hands `derive.py` the danger's cue. MEASURED: the Boar's, the Hound's and the Ogre-Knight's elites made again by it: no file of their folders changed.
+- `assets-src/body-common/rimform.py` (new): the rim form's name by the body's id from `src/data/catalogue.json` (the lead's ruling 4). The elite Ogre-Knight's `act-proof.py` brought to it (MEASURED: the figure it cuts is the old one pixel for pixel; the two sheets NOT made again); his `walk-proof.py` names no rim form and is left.
+- `assets-src/body-la1-ogre-knight-elite/RECIPE.md`: the line of the part's frames CORRECTED (it said 31 flash frames; the part holds 31 keys, 31 edge frames, 109 head layers).
+- NOT in the commit: the elite Crossbowman's row of `PAINTED` (kept as a patch on my tree; with it `tests/world/bodies/top.test.ts` wants his `top.json` and `tests/world/bodies/two-lines.test.ts` holds the Crossbowman to one row: both come red first with his other clips), the pack, `held.json`, the judge's test and JSON (as before).
+
+WHY A TAKE BEFORE THE FIRST SHEET: the look rule said no look take for the two elites. The Elite column asks a walk of six keys and the regular Crossbowman has four, so "the walk at the Elite's length" could not be drawn from the regular's keys. One take (the walk), model `gpt_image_2_6_flare`, kept. Takes of this body: 1 made, 1 kept, 9 of 10 remain.
+
+MEASURED (on my tree, the row off, the pack local, the judge's test uncommitted as before)
+- Quick list `npx vitest run tests/world/bodies tests/world/rider tests/engine-math.test.ts tests/no-clock.test.ts`: 69 files passed, 1032 passed, 0 failed, 37 skipped. `npx tsc --noEmit -p .`: 0.
+- With the row on: 2 files failed, 1 test failed (the two named above), 985 passed, 28 skipped.
+- The sheet's own measures: `assets-src/body-la1-brigand-crossbowman-elite/RECIPE.md` (heights, colours, the quarrel's test).
+- NOT RUN: the whole `npm test`, the build, the played picture-memory check, the outline judge with him, a level with him, the iPad and the sideways phone.
+- The pack on my tree with his 50 frames: la1 1,627 frames, 9 sheets, 134,909,072 bytes of picture memory once loaded (with the Rammer's 81 and the elite Ogre-Knight's 171).
+
+A SLIP OF MINE, no harm found: I started the packer a second time while the first still ran (I read `cat`'s failure on the missing flag as the packer's). Both were stopped and one run made alone; the sheet was made after that run.
+
+THE LEAD'S RULINGS OF 5:32 AM MT ON THE ELITE OGRE-KNIGHT (e178123f), for Phase 3's look list, each with its cure and cost:
+- (a) the spiked cap on the rear knee in wind-up 3 and 4: a seventh take of the wind-up (one take), or a mend of the knee in the two keys by code (no take; my estimate half an hour, STATED). No take spent now.
+- (b) strike-4 to recovery-1 (the body rises 86 to 110 px at the wide window in one tick): one own first recovery key (one take). A hold of strike-4 for the recovery's first ticks: STATED, not looked at in motion yet: it moves the jump later and does not make it smaller, so it is no cure alone. Owed with his hand-in: one line after I see it played, whether it reads as a pop.
+- (c) the idle's bob: on the list; cure a remade third idle key (one take) or the key dropped by code to the first's height (no take).
+- (d) OWED with his hand-in, a measure and no cure: the mean colour of the armour in EN1-3, EN11-1 and the built walk key. Regrade nothing now.
+- 4: done here (`rimform.py`). 5 and 6: owed before his hand-in, none run yet: the whole `npm test` alone, the build, the played picture-memory check under 300 with its line of PICTURE-MEMORY.tsv (trim no key without the lead's word), the outline judge with him, a level played, the iPad and the sideways phone drawn; on T46's landed main, whose sha the lead mails.
+- 7: four takes of the Ogre-Knight's ten kept.
+
 ## Dec 5, 2026, 5:30 AM MT, THE ELITE OGRE-KNIGHT: his own idle, arrival, wind-up and strike, his head's layer, his row, three sheets. NOT A HAND-IN (no whole run; it waits on T46's landed main with the Rammer's line).
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

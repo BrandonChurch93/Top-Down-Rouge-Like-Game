@@ -22,7 +22,6 @@ tests hold to the plan's table); `every`, ZOOM, CLEAR, ROOM and `big` are the sh
 import importlib.util, json, os, shutil, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
-from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -38,31 +37,15 @@ W = here('walk-proof')
 S, differ, look, kp = W.S, W.differ, W.look, W.kp
 ROOT, OUT, FLOORS, SHOWN, BODY = W.ROOT, W.OUT, W.FLOORS, W.SHOWN, W.BODY
 ZOOM, CLEAR, ROOM = W.ZOOM, W.CLEAR, W.ROOM
-APPROVED = 'EN11-1'
-# the tile of the approved sheet EN11 that holds this body, as shares of the sheet (left, top, right, bottom)
-TILE = (0.0, 0.0, 0.5, 0.5)
-# what a sheet shows: the clips asked of the page, the sets of part.json they play in order, the keys enlarged
-SHEETS = {
-    # 'every': a still every so many ticks; the strike's four keys share the card's strike ticks, which are fewer
-    # than three a key, so the attack is read at every tick
-    'attack': {'clips': ['card'], 'sets': ['windup', 'strike', 'recovery'], 'big': ['windup-4', 'strike-3'], 'every': 1,
-               'what': 'its own wind-up and strike of 4 keys each, then its regular\'s recovery'},
-    'stand': {'clips': ['idle', 'arrival'], 'sets': ['idle', 'arrival'], 'big': ['idle-2', 'arrival-3'], 'every': 3,
-              'what': 'its own idle of 3 keys and arrival of 4'},
-}
+import rimform      # noqa: E402
+# the approved rim form's name, read from src/data/catalogue.json by the body's id (the lead's word of Dec 5, 2026,
+# 5:32 AM MT; body-common/rimform.py), not typed
+APPROVED = rimform.name_of(rimform.id_of(W.NAME))[0]
 
 
 def approved(path):
-    """This body's figure of the approved sheet: the largest painted piece of its tile, trimmed to its paint."""
-    im = Image.open(path).convert('RGBA')
-    l, t, r, b = TILE
-    tile = np.array(im.crop((int(l * im.width), int(t * im.height), int(r * im.width), int(b * im.height))))
-    lab, n = ndimage.label(tile[..., 3] > 0)
-    if n == 0:
-        sys.exit('STOPPED, no sheet written: the approved sheet\'s tile holds no paint')
-    sizes = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
-    tile[lab != int(np.argmax(sizes)) + 1, 3] = 0
-    return S.trimmed(Image.fromarray(tile, 'RGBA'))
+    """This body's figure of the approved sheet of rim forms: the largest painted piece of its quarter, trimmed to its paint."""
+    return rimform.figure(path, rimform.id_of(W.NAME))[0]
 
 
 def main():

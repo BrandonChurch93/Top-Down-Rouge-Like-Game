@@ -1,0 +1,431 @@
+{
+ "tree": "TREE: e178123f5aef0b77168e3bec9fbe418744927966, with 6 uncommitted file(s) of src/ or assets-src/",
+ "main": "main 739c642a",
+ "rimForm": {
+  "name": "EN11-2",
+  "where": "upper right",
+  "readFrom": "src/data/catalogue.json",
+  "id": "enemy_la1_brigand_crossbowman"
+ },
+ "every": 3,
+ "stepHz": 60,
+ "browser": "159.0.8154.6",
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "zoom": 1,
+   "planPx": {
+    "regular": 56.0,
+    "elite": 108.0
+   },
+   "approvedPx": 56,
+   "rimFormPx": 108,
+   "footPx": {
+    "regular": 68.70400000000001,
+    "elite": 126.51428571428573
+   },
+   "floor": {
+    "palest": {
+     "atPx": [
+      1680,
+      864
+     ],
+     "sidePx": 191,
+     "luminance": 0.2586502488482935
+    },
+    "darkest": {
+     "atPx": [
+      1296,
+      720
+     ],
+     "sidePx": 191,
+     "luminance": 0.19708927024822867
+    }
+   },
+   "walk": {
+    "regular": [
+     {
+      "tick": 0,
+      "key": "move-1",
+      "heightPx": 57,
+      "widthPx": 66,
+      "pixels": 1793
+     },
+     {
+      "tick": 3,
+      "key": "move-1",
+      "heightPx": 59,
+      "widthPx": 66,
+      "pixels": 1858
+     },
+     {
+      "tick": 6,
+      "key": "move-1",
+      "heightPx": 58,
+      "widthPx": 66,
+      "pixels": 1837
+     },
+     {
+      "tick": 9,
+      "key": "move-2",
+      "heightPx": 56,
+      "widthPx": 57,
+      "pixels": 1574
+     },
+     {
+      "tick": 12,
+      "key": "move-2",
+      "heightPx": 55,
+      "widthPx": 57,
+      "pixels": 1540
+     },
+     {
+      "tick": 15,
+      "key": "move-3",
+      "heightPx": 55,
+      "widthPx": 69,
+      "pixels": 1781
+     },
+     {
+      "tick": 18,
+      "key": "move-3",
+      "heightPx": 57,
+      "widthPx": 69,
+      "pixels": 1843
+     },
+     {
+      "tick": 21,
+      "key": "move-3",
+      "heightPx": 56,
+      "widthPx": 69,
+      "pixels": 1810
+     },
+     {
+      "tick": 24,
+      "key": "move-4",
+      "heightPx": 55,
+      "widthPx": 55,
+      "pixels": 1529
+     },
+     {
+      "tick": 27,
+      "key": "move-4",
+      "heightPx": 55,
+      "widthPx": 55,
+      "pixels": 1496
+     },
+     {
+      "tick": 30,
+      "key": "move-1",
+      "heightPx": 57,
+      "widthPx": 66,
+      "pixels": 1793
+     }
+    ],
+    "elite": [
+     {
+      "tick": 0,
+      "key": "move-1",
+      "heightPx": 109,
+      "widthPx": 136,
+      "pixels": 7700
+     },
+     {
+      "tick": 3,
+      "key": "move-1",
+      "heightPx": 113,
+      "widthPx": 136,
+      "pixels": 7937
+     },
+     {
+      "tick": 6,
+      "key": "move-2",
+      "heightPx": 110,
+      "widthPx": 118,
+      "pixels": 7357
+     },
+     {
+      "tick": 9,
+      "key": "move-2",
+      "heightPx": 106,
+      "widthPx": 119,
+      "pixels": 7156
+     },
+     {
+      "tick": 12,
+      "key": "move-3",
+      "heightPx": 110,
+      "widthPx": 112,
+      "pixels": 6501
+     },
+     {
+      "tick": 15,
+      "key": "move-3",
+      "heightPx": 110,
+      "widthPx": 112,
+      "pixels": 6501
+     },
+     {
+      "tick": 18,
+      "key": "move-4",
+      "heightPx": 112,
+      "widthPx": 125,
+      "pixels": 7611
+     },
+     {
+      "tick": 21,
+      "key": "move-4",
+      "heightPx": 115,
+      "widthPx": 125,
+      "pixels": 7850
+     },
+     {
+      "tick": 24,
+      "key": "move-5",
+      "heightPx": 115,
+      "widthPx": 120,
+      "pixels": 7481
+     },
+     {
+      "tick": 27,
+      "key": "move-5",
+      "heightPx": 111,
+      "widthPx": 120,
+      "pixels": 7265
+     },
+     {
+      "tick": 30,
+      "key": "move-6",
+      "heightPx": 113,
+      "widthPx": 108,
+      "pixels": 6547
+     },
+     {
+      "tick": 33,
+      "key": "move-6",
+      "heightPx": 113,
+      "widthPx": 108,
+      "pixels": 6547
+     },
+     {
+      "tick": 36,
+      "key": "move-1",
+      "heightPx": 109,
+      "widthPx": 136,
+      "pixels": 7700
+     }
+    ]
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "planPx": {
+    "regular": 67.5,
+    "elite": 130.2
+   },
+   "approvedPx": 68,
+   "rimFormPx": 130,
+   "footPx": {
+    "regular": 82.82412528629567,
+    "elite": 152.51564756791757
+   },
+   "floor": {
+    "palest": {
+     "atPx": [
+      171,
+      2280
+     ],
+     "sidePx": 229,
+     "luminance": 0.2615569821120126
+    },
+    "darkest": {
+     "atPx": [
+      684,
+      2280
+     ],
+     "sidePx": 229,
+     "luminance": 0.1965664397373021
+    }
+   },
+   "walk": {
+    "regular": [
+     {
+      "tick": 0,
+      "key": "move-1",
+      "heightPx": 68,
+      "widthPx": 79,
+      "pixels": 2599
+     },
+     {
+      "tick": 3,
+      "key": "move-1",
+      "heightPx": 71,
+      "widthPx": 79,
+      "pixels": 2696
+     },
+     {
+      "tick": 6,
+      "key": "move-1",
+      "heightPx": 70,
+      "widthPx": 79,
+      "pixels": 2663
+     },
+     {
+      "tick": 9,
+      "key": "move-2",
+      "heightPx": 67,
+      "widthPx": 69,
+      "pixels": 2293
+     },
+     {
+      "tick": 12,
+      "key": "move-2",
+      "heightPx": 66,
+      "widthPx": 69,
+      "pixels": 2259
+     },
+     {
+      "tick": 15,
+      "key": "move-3",
+      "heightPx": 66,
+      "widthPx": 82,
+      "pixels": 2578
+     },
+     {
+      "tick": 18,
+      "key": "move-3",
+      "heightPx": 69,
+      "widthPx": 82,
+      "pixels": 2684
+     },
+     {
+      "tick": 21,
+      "key": "move-3",
+      "heightPx": 68,
+      "widthPx": 82,
+      "pixels": 2649
+     },
+     {
+      "tick": 24,
+      "key": "move-4",
+      "heightPx": 67,
+      "widthPx": 67,
+      "pixels": 2207
+     },
+     {
+      "tick": 27,
+      "key": "move-4",
+      "heightPx": 66,
+      "widthPx": 67,
+      "pixels": 2176
+     },
+     {
+      "tick": 30,
+      "key": "move-1",
+      "heightPx": 68,
+      "widthPx": 79,
+      "pixels": 2599
+     }
+    ],
+    "elite": [
+     {
+      "tick": 0,
+      "key": "move-1",
+      "heightPx": 131,
+      "widthPx": 163,
+      "pixels": 10825
+     },
+     {
+      "tick": 3,
+      "key": "move-1",
+      "heightPx": 135,
+      "widthPx": 163,
+      "pixels": 11142
+     },
+     {
+      "tick": 6,
+      "key": "move-2",
+      "heightPx": 132,
+      "widthPx": 142,
+      "pixels": 10378
+     },
+     {
+      "tick": 9,
+      "key": "move-2",
+      "heightPx": 127,
+      "widthPx": 142,
+      "pixels": 10061
+     },
+     {
+      "tick": 12,
+      "key": "move-3",
+      "heightPx": 132,
+      "widthPx": 134,
+      "pixels": 9132
+     },
+     {
+      "tick": 15,
+      "key": "move-3",
+      "heightPx": 132,
+      "widthPx": 134,
+      "pixels": 9132
+     },
+     {
+      "tick": 18,
+      "key": "move-4",
+      "heightPx": 134,
+      "widthPx": 148,
+      "pixels": 10673
+     },
+     {
+      "tick": 21,
+      "key": "move-4",
+      "heightPx": 138,
+      "widthPx": 149,
+      "pixels": 11000
+     },
+     {
+      "tick": 24,
+      "key": "move-5",
+      "heightPx": 138,
+      "widthPx": 144,
+      "pixels": 10536
+     },
+     {
+      "tick": 27,
+      "key": "move-5",
+      "heightPx": 133,
+      "widthPx": 143,
+      "pixels": 10213
+     },
+     {
+      "tick": 30,
+      "key": "move-6",
+      "heightPx": 136,
+      "widthPx": 129,
+      "pixels": 9192
+     },
+     {
+      "tick": 33,
+      "key": "move-6",
+      "heightPx": 136,
+      "widthPx": 129,
+      "pixels": 9192
+     },
+     {
+      "tick": 36,
+      "key": "move-1",
+      "heightPx": 131,
+      "widthPx": 163,
+      "pixels": 10825
+     }
+    ]
+   }
+  }
+ },
+ "sheet": {
+  "name": "Dusk Knight - Brigand Crossbowman elite, the walk at the Elite's length with the rim beside its regular on land 1's painted floor, wide and upright phone at 100 and 300 percent (main 739c642a) - 2505x4108.jpg",
+  "bytes": 2540487
+ }
+}
