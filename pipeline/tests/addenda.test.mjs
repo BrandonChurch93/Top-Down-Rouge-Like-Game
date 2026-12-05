@@ -23,14 +23,25 @@ test('addenda: every line of a list under the heading of a row is a setting of t
     const start = text.findIndex((l) => l.trim() === heading);
     assert.ok(start >= 0, `${file}: ${heading}`);
     for (let i = start + 1; i < text.length && !/^#{1,6} /.test(text[i]); i++) {
-      const m = /^- `([^`]+)` = (\S+)(?: (\S+))?$/.exec(text[i]);
-      if (!m) { assert.ok(!text[i].startsWith('- `'), text[i]); continue; }
+      // a list by commas, in the form of the plan's own cards (addendum 032): each part a number, in the line's order
+      const many = /^- `([^`]+)` = ([^,\s]+(?:, [^,\s]+)+)$/.exec(text[i]);
+      const m = many ? null : /^- `([^`]+)` = (\S+)(?: (\S+))?$/.exec(text[i]);
+      if (!m && !many) { assert.ok(!text[i].startsWith('- `'), text[i]); continue; }
       lines++;
-      const [, name, number, unit] = m;
-      assert.equal(settings[name].kind, 'number', name);
-      assert.equal(settings[name].value, Number(number), name);
-      assert.equal(settings[name].raw, unit ? `${number} ${unit}` : number, name);
-      assert.equal(settings[name].unitInValue, unit, name);
+      const [, name, number, unit] = many ?? m;
+      if (many) {
+        const parts = number.split(', ').map(Number);
+        for (const v of parts) assert.ok(Number.isFinite(v), `${name}: ${number}`);
+        assert.equal(settings[name].kind, 'list', name);
+        assert.equal(settings[name].of, 'number', name);
+        assert.deepEqual(settings[name].value, parts, name);
+        assert.equal(settings[name].raw, number, name);
+      } else {
+        assert.equal(settings[name].kind, 'number', name);
+        assert.equal(settings[name].value, Number(number), name);
+        assert.equal(settings[name].raw, unit ? `${number} ${unit}` : number, name);
+        assert.equal(settings[name].unitInValue, unit, name);
+      }
       assert.deepEqual({ file: prov[name].file, line: prov[name].line, source: prov[name].source, heading: prov[name].heading }, { file: `${dir}/${file}`, line: i + 1, source: 'addendum', heading }, name);
       assert.ok(Object.hasOwn(manifest.sources, prov[name].file), `${prov[name].file} is a source of the manifest`);
     }

@@ -10,7 +10,7 @@ import { expect } from 'vitest';
 import { catalogue, rosters, SOUND_KEY_ANY, SOUND_KEY_JOIN, soundTriggers } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
 import { addEnemy, addHazard, makeFixture } from '../../../../src/sim/contract/index';
-import type { DamageClass, DataId, Enemy, Fixture, Hazard, SimEvent, Vec } from '../../../../src/sim/contract/index';
+import type { DamageClass, DataId, Enemy, Fixture, Hazard, NeutralMarkKind, SimEvent, Vec } from '../../../../src/sim/contract/index';
 import type { CardKeys, Gait, HandSays, Host, Laid } from '../../../../src/sim/enemies/frame';
 import { bagOf, cardsOfElite, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, EliteBag } from '../../../../src/sim/enemies/elites/index';
@@ -437,6 +437,8 @@ export function cued(trigger: 'attackBeat' | 'enemyBeat', parts: string[]): bool
 
 /** A tick no cooldown of a test reaches. */
 export const NEVER = Number.MAX_SAFE_INTEGER;
+/** The contract's word for a rally's ring (R71, NEUTRAL_MARK_KINDS). */
+const AURA: NeutralMarkKind = 'aura';
 
 /** Start a card of the bed's elite by its heading: the other card waits on its cooldown. */
 export function start(bed: EliteBed, heading: string): number {
@@ -449,7 +451,11 @@ export function start(bed: EliteBed, heading: string): number {
   return at;
 }
 
-/** Run the card under way to its end and until its last mark is gone. */
+/**
+ * Run the card under way to its end and until its last mark is gone. A planted zone's own hazard (the Solar
+ * Standard's circle, `own.form` 'zone') is no mark of the cast: it lies on for the zone's time after the card,
+ * and the ride does not wait for it.
+ */
 export function runOut(bed: EliteBed, at: number, each?: () => void): Seen {
   // The tell's first tick is the tick the card began on: `start` stepped it.
   const seen: Seen = { laid: [], stages: { [bed.keys().st]: 1 }, end: -1, stood: { ...bed.e.pos } };
@@ -469,7 +475,7 @@ export function runOut(bed: EliteBed, at: number, each?: () => void): Seen {
   const bag = bed.bag();
   // A bound of the test, not of the game: no card runs as long as the elite's two cooldowns together.
   const most = bed.cards.reduce((sum, c) => sum + c.cooldown, 0);
-  for (let i = 0; i < most && (seen.end < 0 || bed.hazards().length > 0 || bag.later.length > 0); i++) {
+  for (let i = 0; i < most && (seen.end < 0 || bed.hazards().some((h) => h.own['form'] !== 'zone') || bag.later.length > 0); i++) {
     bed.step(1, () => {
       note();
       if (seen.end < 0) {
@@ -537,12 +543,14 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
     if (live.length > 0 && tick < began + ctx.ticks(n(tellKey))) early = true;
     // A slow patch is no mark of a strike: it is live while it slows, and never hurts (CONTRACT 3, H5). Nor is
     // a solid to be: it lies live under its crest while the crest stands, and never hurts (CONTRACT 3B).
-    if (live.some((h) => h.own['harm'] !== true && h.effect !== 'slow' && h.effect !== 'solid')) neutralLive = true;
+    // Nor is a rally's aura: its locked ring stands live through the card's Strike and never hurts (the lead's
+    // ruling of Dec 5, 2026, 6:15 AM MT; ./looks.ts ringPrintsAura holds its ticks).
+    if (live.some((h) => h.own['harm'] !== true && h.effect !== 'slow' && h.effect !== 'solid' && h.mark?.kind !== AURA)) neutralLive = true;
     hits.forEach((spot, i) => { if (bed.touched(spot)) hit[i] = true; });
     misses.forEach((spot, i) => { if (bed.touched(spot)) missed[i] = true; });
   });
   expect(early, 'nothing is live inside the tell').toBe(false);
-  expect(neutralLive, 'a neutral mark never turns live').toBe(false);
+  expect(neutralLive, 'a neutral mark never turns live, but an aura in its Strike').toBe(false);
   expect(hit, 'the places the card hurts').toEqual(hits.map(() => true));
   expect(missed, 'the places beside it').toEqual(misses.map(() => false));
   if (hits.length === 0) expect(seen.laid.every((l) => !l.harm), 'a card of no damage lays neutral marks only').toBe(true);
@@ -601,7 +609,13 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   expect(bed.keys().st).toBe('move');
   expect(bed.keys().hz).toBe(-1);
   if (card.stays === 0) expect(bed.bag().cds[at]).toBe(seen.end + card.cooldown);
-  expect(bed.hazards().length).toBe(0);
+  // Nothing of the cast lies on. A planted zone's own circle does, for the zone's time and no longer: one
+  // hazard while the bag holds a zone, none without one, and it hurts nobody.
+  const lies = bed.hazards().filter((h) => h.phase !== 'spent');
+  const zones = lies.filter((h) => h.own['form'] === 'zone');
+  expect(lies.length - zones.length).toBe(0);
+  expect(zones.map((h) => h.id)).toEqual(bed.bag().zone ? [bed.bag().zone!.hz] : []);
+  for (const h of zones) expect([h.effect, h.raw, h.own['harm'], h.endAt]).toEqual(['none', 0, false, bed.bag().zone!.until]);
   if (card.acts.length === 1 && !card.chain) {
     expect(seen.stages['tell']).toBe(card.acts[0]!.tell);
     expect(seen.stages['strike']).toBe(card.acts[0]!.strike);

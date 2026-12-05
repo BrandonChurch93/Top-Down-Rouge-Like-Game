@@ -22,9 +22,11 @@
 //     that stops a body is never unseen.
 // THE FALLEN BLOCK (look.ts, FALLEN_BLOCK; the walls' part): one picture over the plan's contact shadow, as every
 // solid of this painter (solids.ts), its ground pivot on the place the rules hold: whole, and cracked from the
-// tick a lane first ended at it (`lanedAt`: the scene hands no such word yet, a need; without it the block
+// tick a lane first ended at it (`lanedAt`, the item's own word from the scene's T49 on; without it the block
 // stays whole). Gone (the scene's kept item, flat under every mark and body): a heap with its middle on the
-// place, by the share of the show that is spent, no shadow.
+// place, by the share of the show that is spent, no shadow. WHILE IT FALLS (the item of the form and state
+// `falling`, laid by a painter of its own over every body): the whole block coming down over its place by the
+// share of the fall the scene hands, its shadow growing on the ground under it; never a block that stands.
 // It reads the item and the moment of the rules (the sink's `now`) and changes nothing; it keeps nothing
 // between two pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
@@ -147,7 +149,7 @@ function row(item: WorldItem, sink: WorldSink): void {
   pikes(sink, clumps, now, left);
 }
 
-/** The tick a lane first ended at a block, where the scene hands it (no word of the contract yet: a need of the floors). */
+/** The tick a lane first ended at a block, where the scene hands it (`WorldItem.lanedAt`, a word of the contract from T49 on: the cast goes with it). */
 function lanedAt(item: WorldItem): number | undefined {
   return (item as WorldItem & { readonly lanedAt?: number | undefined }).lanedAt;
 }
@@ -183,15 +185,44 @@ function blockOf(item: WorldItem, sink: WorldSink): void {
 /** A raised solid that has a spine is a row; one with none is round (the scene's words: `x2`, `y2` its half spine, 0 and 0 round). */
 const long = (item: WorldItem): boolean => item.x2 !== 0 || item.y2 !== 0;
 
+/** A block that still falls, by either word the scene hands (look.ts, RAISED.falling): never laid as one that stands. */
+const falls = (item: WorldItem): boolean => item.form === RAISED.falling || item.state === RAISED.falling;
+
+/**
+ * THE FALLING BLOCK (look.ts, FALLEN_BLOCK.fall): the whole block straight over the place it will lie, by the
+ * share of the fall the scene hands (`t`, held to 0 and 1) and by nothing else; under it, on the ground, its
+ * shadow growing to the lying block's own, so that nothing jumps at the tick it lands. A long one lays nothing:
+ * land 1 has none, and a row of pikes never falls (another land's long block is owed with that land's wall).
+ */
+export const paintRaisedFalling: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
+  if (long(item)) return;
+  const fall = FALLEN_BLOCK.fall;
+  const t = Math.min(1, Math.max(0, item.t));
+  const up = fall.fromL * (1 - t * t);
+  const grown = fall.shadowFrom + (1 - fall.shadowFrom) * t;
+  const alpha = t >= fall.fadeIn ? 1 : fall.faint + (1 - fall.faint) * t / fall.fadeIn;
+  shadowOf(sink, item.x, item.y, (item.size + item.size) * grown, SOLID_SHADOW.wide, 0, grown);
+  const frame = named(FALLEN_BLOCK.part, FALLEN_BLOCK.whole);
+  const f = frameInfo(frame);
+  if (!f) {
+    // No picture of it in the pack: the plain round of a block that lies, over its place.
+    const p = WALL_LOOK.plain;
+    sink.add('disc', item.x, item.y - up, item.size, item.size, 0, p.edge, alpha);
+    sink.add('disc', item.x, item.y - up, item.size * (1 - p.edgeShare), item.size * (1 - p.edgeShare), 0, p.colour, alpha);
+    return;
+  }
+  sink.picture(frame, item.x, item.y - up, f.wL, f.hL, 0, WHITE, alpha, f.ax, f.ay);
+};
+
 /** A raised solid where it stands among the bodies, and where it lies once it is gone. The foot's item is not its own. */
 export const paintRaised: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
-  if (item.form === RAISED.foot) return;
+  if (item.form === RAISED.foot || falls(item)) return;
   if (long(item)) row(item, sink); else blockOf(item, sink);
 };
 
 /** A raised solid's foot, under every body: a row's band. A block has none (its heaps are its kept item). */
 export const paintRaisedFoot: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
-  if (!long(item) || item.brokenAt !== undefined || !pikesHeld()) return;
+  if (!long(item) || falls(item) || item.brokenAt !== undefined || !pikesHeld()) return;
   const now = sink.now ?? 0;
   const left = leftOf(item, now);
   if (left !== undefined && left <= 0) return;
@@ -205,16 +236,19 @@ export const paintRaisedFoot: WorldPainter = (item: WorldItem, sink: WorldSink):
 export function paintRaisedSolids(): void {
   paint(PACK, 'solid', RAISED.look, ANY, paintRaised);
   paint(PACK, 'solid', RAISED.look, RAISED.foot, paintRaisedFoot);
+  paint(PACK, 'solid', RAISED.look, RAISED.falling, paintRaisedFalling);
 }
 
 /** Name them outright, with no pack (a test, a dev page). */
 export function registerRaised(): void {
   register('solid', RAISED.look, ANY, paintRaised);
   register('solid', RAISED.look, RAISED.foot, paintRaisedFoot);
+  register('solid', RAISED.look, RAISED.falling, paintRaisedFalling);
 }
 
 /** Take them back (a test, a dev page). */
 export function unregisterRaised(): void {
   unregister('solid', RAISED.look, ANY);
   unregister('solid', RAISED.look, RAISED.foot);
+  unregister('solid', RAISED.look, RAISED.falling);
 }
