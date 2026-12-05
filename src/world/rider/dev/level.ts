@@ -69,7 +69,7 @@ scene.setReduceMotion(reduceScene);
  * the game's world stands still in the death moment.
  * ?flashing=reduced|off: the setting, on a tree whose scene raises `flash` under every value (Proof).
  */
-const moment = { rise: null as number | null, fall: null as number | null, at: null as { x: number; y: number } | null, follow: null as number | null };
+const moment = { rise: null as number | null, fall: null as number | null, at: null as { x: number; y: number } | null, follow: null as number | null, gallop: false };
 const flashingAsked = new URLSearchParams(window.location.search).get('flashing');
 // Where the scene of the tree takes the word itself (src/contracts/level-scene.ts, setFlashing), it is told, as
 // the app tells it, and the knight's flags are the scene's own; where it does not, the painter is shown the
@@ -96,6 +96,9 @@ const proof: Proof = {
       item = { ...item, speed: item.speed * Math.max(1 - left * left, 1 / 1024) };
     }
     if (frostWord !== '') item = { ...item, look: frostWord };
+    // `gallop`: A SHEET'S POSE BY THE PAGE'S HAND: his item made to say the whole riding speed, so the painter lays the
+    // gallop of this tick where the rules have him stand. The rules are not touched.
+    if (moment.gallop) item = { ...item, speed: riderPlan().rideSpeed };
     if (moment.fall !== null) return { ...item, state: 'down', stateSince: now, flags: item.flags | FLAG.down };
     const until = moment.rise === null ? 0 : moment.rise + settingNumber('revive_safety_s') * stepHz();
     return moment.rise !== null && now >= moment.rise && now < until ? { ...item, state: 'risen', stateSince: moment.rise, until } : item;
@@ -345,6 +348,10 @@ const riderLevel = {
     const r = need().state.rider.pos;
     moment.at = dx === null ? null : { x: r.x + dx, y: r.y + dy };
     return moment.at;
+  },
+  /** A sheet's pose by the page's hand: his item says the whole riding speed (the gallop of this tick), or again what the rules say. */
+  gallop(on: boolean): void {
+    moment.gallop = on;
   },
   /** The offer's sheet of a turn whose cape and tail follow for `ticks` ticks (null: none); see `moment.follow` above. */
   follow(ticks: number | null): void {

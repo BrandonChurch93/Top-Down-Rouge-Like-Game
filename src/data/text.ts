@@ -311,6 +311,8 @@ export type TextKey =
   | "menu.land.level"
   | "menu.land.level_lock"
   | "menu.land.longest"
+  | "menu.land.refused_head"
+  | "menu.land.refused_notice"
   | "menu.land.start"
   | "menu.loadout.equipped"
   | "menu.loadout.mount"
