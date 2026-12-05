@@ -349,7 +349,47 @@ export type KegView =
   /** `turn`: the picture turned about its middle; `lift`: its foot this far over its ground point; `fuse`: by code at its top, at its own bung, or none. */
   | { what: 'keg'; frame: 'roll-1' | 'roll-2' | 'roll-3' | 'roll-4' | 'tumble'; at: { x: number; y: number }; lift: number; turn: number; fuse: 'top' | 'bung' | 'none' }
   /** A keg that lies across its `way` (the Fuse Roll's lane), one frame held. */
-  | { what: 'lying'; frame: 'roll-1' | 'roll-2' | 'roll-3' | 'roll-4' | 'tumble'; at: { x: number; y: number }; way: number };
+  | { what: 'lying'; frame: 'roll-1' | 'roll-2' | 'roll-3' | 'roll-4' | 'tumble'; at: { x: number; y: number }; way: number }
+  /** SHEET 4 (take 2, the keg seen from above and in front): the keg STANDING; `turn` about its middle; `fuse` by code out of its lid or none. */
+  | { what: 'stand'; frame: 'stand-1' | 'stand-2'; at: { x: number; y: number }; lift: number; turn: number; fuse: 'top' | 'none' }
+  /** SHEET 4: the keg ROLLING along `way`, its view and its turn picked by the way (rollingOf), `step` frames on in its roll. */
+  | { what: 'rolling'; at: { x: number; y: number }; way: number; step: number };
+
+/**
+ * SHEET 4, THE VIEWS OF TAKE 2 (the lead's word of Dec 5, 9:10 AM MT: "The standing one replaces A; side on rolls up
+ * and down the screen, end on rolls left and right, the headings between by the turn"). Every line a PICK of the sheet.
+ */
+export const KEG4 = {
+  /** The middle of the standing keg's lid, this share of the picture's height under its top (read off the piece by eye: STATED). */
+  lidAt: 0.17,
+  /** The code's fuse and light are sized as sheet 3 ruled them (9:10 AM "YES as you laid it"): for a keg this many times the standing keg's height (sheet 3's keg was 0.6 L long, this one stands 0.44 L). */
+  light: 1.35,
+  /** The middle of the lid of the keg seen end on, this share of the picture's height under its middle (by eye: STATED). */
+  endLid: 0.08,
+  /** A rolling keg's middle stands this share of its picture's height over its ground point; its shadow this share of its width and of its height. */
+  lift: 0.3, shadowWide: 0.8, shadowTall: 0.36,
+  /** The three frames of a roll (boss-cards.json l.308 "the rolling keg (its own 3-step roll layer)"). */
+  frames: 3,
+} as const;
+
+const V = 'fx-keg-views';
+
+/**
+ * Which view rolls along a way, how far the picture is turned and which of its frames stands: END ON for a way nearer
+ * the screen's left and right (the lid turns like a wheel: on for right, back for left), SIDE ON for a way nearer up
+ * and down (the staves come down toward the viewer for down, go up for up); between, the picture turned by what is
+ * left of the way (never more than an eighth of a turn).
+ */
+export function rollingOf(way: number, step: number): { view: 'end' | 'side'; frame: number; rot: number; fuse: -1 | 0 | 1 } {
+  const c = Math.cos(way), s = Math.sin(way);
+  const end = Math.abs(c) >= Math.abs(s);
+  const on = end ? c > 0 : s > 0;
+  const base = end ? (c > 0 ? 0 : Math.PI) : s > 0 ? Math.PI / 2 : -Math.PI / 2;
+  let rot = way - base;
+  rot = Math.atan2(Math.sin(rot), Math.cos(rot));
+  const n = ((step % KEG4.frames) + KEG4.frames) % KEG4.frames;
+  return { view: end ? 'end' : 'side', frame: on ? n : (KEG4.frames - n) % KEG4.frames, rot, fuse: end ? 0 : s > 0 ? -1 : 1 };
+}
 
 /** Every line a PICK of sheet 3. */
 export const KEG3 = {
@@ -384,6 +424,16 @@ function lit(sink: WorldSink, book: FrameBook, x: number, y: number, lengthL: nu
 /** The middle, the size and the turn a thing of sheet 3 is drawn at: what the sheet's script measures the still against. */
 export function kegViewAt(book: FrameBook, v: KegView): { name: string; x: number; y: number; wL: number; hL: number; rot: number; ax: number; ay: number } | null {
   if (v.what === 'frame') { const f = book(v.frame); return f ? { name: v.frame, x: v.at.x, y: v.at.y, wL: f.wL, hL: f.hL, rot: 0, ax: f.ax, ay: f.ay } : null; }
+  if (v.what === 'stand') {
+    const name = `${V}/${v.frame}`, f = book(name);
+    // drawn about its middle (it turns about it in the air): its foot, the frame's own anchor, `lift` over the ground point
+    return f ? { name, x: v.at.x, y: v.at.y - v.lift - (f.ay - 0.5) * f.hL, wL: f.wL, hL: f.hL, rot: v.turn, ax: 0.5, ay: 0.5 } : null;
+  }
+  if (v.what === 'rolling') {
+    const r = rollingOf(v.way, v.step);
+    const name = `${V}/${r.view}-${r.frame + 1}`, f = book(name);
+    return f ? { name, x: v.at.x, y: v.at.y - f.hL * KEG4.lift, wL: f.wL, hL: f.hL, rot: r.rot, ax: 0.5, ay: 0.5 } : null;
+  }
   const name = `${K}/${v.frame}`;
   const f = book(name), size = kegSize(book);
   if (!f || !size) return null;
@@ -398,6 +448,37 @@ export function kegView(sink: WorldSink, book: FrameBook, v: KegView, shadowAlph
   const d = kegViewAt(book, v), size = kegSize(book);
   if (!d) return false;
   if (v.what === 'frame') { sink.picture(d.name, d.x, d.y, d.wL, d.hL, 0, WHITE, 1, d.ax, d.ay); return true; }
+  if (v.what === 'stand' || v.what === 'rolling') {
+    const dark = edgeAndShadow();
+    const c4 = Math.cos(d.rot), s4 = Math.sin(d.rot);
+    const at = (x: number, y: number): { x: number; y: number } => ({ x: d.x + x * c4 - y * s4, y: d.y + x * s4 + y * c4 });
+    const stand = book(`${V}/stand-1`);
+    const sized = (stand ? stand.hL : d.hL) * KEG4.light;
+    const len = sized * KEG3.stub;
+    if (v.what === 'stand') {
+      const air = v.lift > 0;
+      if (!alone) softDisc(sink, v.at.x, v.at.y, d.wL * KEG3.standShadow * (air ? mix(KEG.shadowFrom, 1, 0.5) : 1), d.wL * KEG3.standShadow * KEG3.standFlat * (air ? mix(KEG.shadowFrom, 1, 0.5) : 1), dark.shadowRgb, shadowAlpha * (air ? mix(KEG.shadowAlphaFrom, KEG.shadowAlphaTo, 0.5) : KEG.shadowAlphaTo));
+      sink.picture(d.name, d.x, d.y, d.wL, d.hL, d.rot, WHITE, 1, d.ax, d.ay);
+      if (alone || v.fuse !== 'top') return true;
+      // the fuse by code out of the lid's middle (it turns with the keg), its light at its end
+      const ux = Math.sin(KEG3.stubLean), uy = -Math.cos(KEG3.stubLean), ly = (KEG4.lidAt - 0.5) * d.hL;
+      const mid = at((ux * len) / 2, ly + (uy * len) / 2), end = at(ux * len, ly + uy * len);
+      sink.add('box', mid.x, mid.y, len, sized * KEG3.stubWide, Math.atan2(uy, ux) + d.rot, dark.darkRgb, 1);
+      lit(sink, book, end.x, end.y, sized);
+      return true;
+    }
+    const r = rollingOf(v.way, v.step);
+    if (!alone) softDisc(sink, v.at.x, v.at.y, d.wL * KEG4.shadowWide, d.hL * KEG4.shadowTall, dark.shadowRgb, shadowAlpha * KEG.shadowAlphaTo);
+    sink.picture(d.name, d.x, d.y, d.wL, d.hL, d.rot, WHITE, 1, d.ax, d.ay);
+    if (alone) return true;
+    // the fuse by code at a lid's middle, on the keg's own axis (it does not go round as the keg rolls): end on, on the lid
+    // the viewer sees; side on, out of the keg's end
+    if (r.fuse === 0) { const e = at(0, KEG4.endLid * d.hL); lit(sink, book, e.x, e.y, sized); return true; }
+    const mid = at(r.fuse * (d.wL / 2 + len / 2), 0), end = at(r.fuse * (d.wL / 2 + len), 0);
+    sink.add('box', mid.x, mid.y, len, sized * KEG3.stubWide, d.rot, dark.darkRgb, 1);
+    lit(sink, book, end.x, end.y, sized);
+    return true;
+  }
   if (!size) return false;
   const shadow = edgeAndShadow().shadowRgb;
   if (!alone && v.what === 'keg') softDisc(sink, v.at.x, v.at.y, size.girthL * KEG3.standShadow * (v.lift > 0 ? mix(KEG.shadowFrom, 1, 0.5) : 1), size.girthL * KEG3.standShadow * KEG3.standFlat * (v.lift > 0 ? mix(KEG.shadowFrom, 1, 0.5) : 1), shadow, shadowAlpha * (v.lift > 0 ? mix(KEG.shadowAlphaFrom, KEG.shadowAlphaTo, 0.5) : KEG.shadowAlphaTo));

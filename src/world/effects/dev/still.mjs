@@ -611,6 +611,30 @@ try {
       { tag: 'crate-2', what: 'frame', frame: 'props-la1/crate', dx: -2.6, dy: 3.2 },
       ...['roll-3', 'roll-1', 'roll-2', 'tumble'].flatMap((frame, r) => [['right', 0], ['left', Math.PI], ['up', -Math.PI / 2], ['down', Math.PI / 2]].map(([h, way], c) => ({ tag: `lying-${frame}-${h}`, what: 'lying', frame, dx: 1.9 + 1.1 * c, dy: 0.5 + 1.0 * r, way }))),
     ].map((t) => ({ ...t, dx: t.dx + off[0], dy: t.dy + off[1] }));
+    // SHEET 4, THE VIEWS OF TAKE 2 (the lead's word of Dec 5, 9:10 AM MT): --kegsset 4 lays the take's standing keg in A's
+    // places (A itself kept once, as the fallback it is), the rolling keg beside his keg at the roll, and the rolling keg at
+    // the four headings in its three frames and at two headings between (30 and 45 degrees on from each).
+    const D = Math.PI / 180;
+    const heads = [['right', 0], ['left', Math.PI], ['up', -Math.PI / 2], ['down', Math.PI / 2]];
+    const things4 = [
+      { tag: 'badger-lob', what: 'frame', frame: `${B}/lob-tell-3`, dx: -4.75, dy: top },
+      { tag: 'N-air', what: 'stand', frame: 'stand-1', dx: -3.7, dy: top, lift: air, turn: 0, fuse: 'top' },
+      { tag: 'crate', what: 'frame', frame: 'props-la1/crate', dx: -2.65, dy: top },
+      { tag: 'food-barrel', what: 'frame', frame: 'props-la1/food_barrel', dx: -1.4, dy: top },
+      { tag: 'N-ground', what: 'stand', frame: 'stand-1', dx: -0.5, dy: top, lift: 0, turn: 0, fuse: 'top' },
+      { tag: 'N2-ground', what: 'stand', frame: 'stand-2', dx: 0.3, dy: top, lift: 0, turn: 0, fuse: 'top' },
+      { tag: 'A-ground', what: 'keg', frame: 'roll-3', dx: 1.15, dy: top, lift: 0, turn: 0, fuse: 'top' },
+      { tag: 'N-air-turned', what: 'stand', frame: 'stand-1', dx: 2.3, dy: top, lift: air, turn: 0.6, fuse: 'top' },
+      { tag: 'N2-air-turned', what: 'stand', frame: 'stand-2', dx: 3.3, dy: top, lift: air, turn: -0.6, fuse: 'top' },
+      { tag: 'N-ground-unlit', what: 'stand', frame: 'stand-1', dx: 4.3, dy: top, lift: 0, turn: 0, fuse: 'none' },
+      { tag: 'badger-roll', what: 'frame', frame: `${B}/roll-tell-2`, dx: -4.4, dy: 3.2 },
+      { tag: 'by-him-right', what: 'rolling', dx: -2.95, dy: 3.2, way: 0, step: 0 },
+      { tag: 'by-him-down', what: 'rolling', dx: -2.3, dy: 3.2, way: Math.PI / 2, step: 0 },
+      { tag: 'crate-2', what: 'frame', frame: 'props-la1/crate', dx: -1.4, dy: 3.2 },
+      ...[0, 1, 2].flatMap((step) => heads.map(([h, way], c) => ({ tag: `rolling-${h}-${step + 1}`, what: 'rolling', dx: 1.9 + 1.1 * c, dy: 0.45 + 0.8 * step, way, step }))),
+      ...[30, 45].flatMap((deg, r) => heads.map(([h, way], c) => ({ tag: `rolling-${h}-and-${deg}`, what: 'rolling', dx: 1.9 + 1.1 * c, dy: 0.45 + 0.8 * (3 + r), way: way + deg * D, step: 0 }))),
+    ].map((t) => ({ ...t, dx: t.dx + off[0], dy: t.dy + off[1] }));
+    if (a.kegsset === '4') things.splice(0, things.length, ...things4);
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
