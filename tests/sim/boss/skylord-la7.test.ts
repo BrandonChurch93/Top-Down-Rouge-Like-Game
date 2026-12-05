@@ -8,7 +8,7 @@
 //
 // Every number of this signature has its name in the data: no stand-in is used.
 import { describe, expect, it, vi } from 'vitest';
-import { SOUND_KEY_JOIN, kitCardNumber, soundEnds } from '../../../src/data/index';
+import { SOUND_KEY_JOIN, kitCardNumber, soundCues, soundEnds } from '../../../src/data/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { LOST_IN_THE_DUST_KEY, dustOwn, lostInTheDust } from '../../../src/sim/boss/skylord-la7';
@@ -481,6 +481,100 @@ describe('Lost in the Dust, its sounds (game-plan/sound/cues.tsv, B316 and B317)
     searched(f);
     tick(f);
     expect(saidAt(f, 'B317')).toHaveLength(2);
+  });
+});
+
+describe('Lost in the Dust, the stronger form\'s eyes blink at key 3 (game-plan/sound/cues.tsv, B319; LA7 l.141 and l.143)', () => {
+  /** The plan's own words of a cue for when it plays (the data's `plays_when`). */
+  const when = (cue: string) => String((soundCues as Readonly<Record<string, Record<string, string | number | null>>>)[cue]!['plays_when'] ?? '');
+  /** The first number the words give after a mark, as the data wrote it; throws where the words have none. */
+  const numberAfter = (words: string, mark: string): number => {
+    const found = new RegExp(`${mark}(\\d+)`).exec(words);
+    if (!found) throw new Error(`"${words}" names no number after "${mark}"`);
+    return Number(found[1]);
+  };
+  /** The key pose the eyes blink at ("... Lost in the Dust key 3", the cue B319). */
+  const blinkKey = () => numberAfter(when('B319'), 'Lost in the Dust key ');
+  /** The search's last key pose ("the end of the Lost in the Dust window (key 4)", the cue B317): its count of keys. */
+  const keys = () => numberAfter(when('B317'), 'Lost in the Dust window \\(key ');
+  /**
+   * The tick a key pose of the search begins at, from the tick the stand opened.
+   * PICK (l.141 numbers the search's four key poses and names no time of any; l.138 gives the whole search
+   * `deathshead.lost_open_s`): the keys share the search evenly, so key k begins when k - 1 of its shares
+   * have run, on a whole tick, rounded down.
+   */
+  const keyTick = (f: F, opened: number, key: number) => opened + Math.floor((f.ctx.ticks(n(f, 'deathshead.lost_open_s')) * (key - 1)) / keys());
+  /** The ticks the blink was said at from a tick to a tick, both within. */
+  const blinks = (f: F, from: number, to: number) => saidAt(f, 'B319').filter((t) => t >= from && t <= to);
+  /** Rides to the search's opening: the tick the Moth stood open at. */
+  function opened(f: F): number {
+    const cloud = burst(f);
+    swoopDue(f, { x: cloud.x, y: cloud.y });
+    until(f, () => f.fight.open, 'the Moth lands and searches');
+    return f.state.clock.tick;
+  }
+
+  it('the data asks for the cue by a moment of the Deathshead Moth, names key 3 of the search for it, and key 4 as the search\'s last', () => {
+    const f = moth(true);
+    expect(cueAsks(f, 'B319', 'bossBeat', 'B319')).toBe(true);
+    expect(when('B319')).toContain(lostInTheDust().name);
+    expect(blinkKey()).toBeGreaterThan(1);
+    expect(blinkKey()).toBeLessThan(keys());
+  });
+
+  it('the stronger form: said once in the search, on the tick key 3 begins, inside the open stand', () => {
+    const f = moth(true);
+    const open = opened(f);
+    const at = keyTick(f, open, blinkKey());
+    expect(at).toBeGreaterThan(open);
+    until(f, () => !f.fight.open, 'the search ends');
+    const end = f.state.clock.tick;
+    expect(at).toBeLessThan(end);
+    expect(blinks(f, open, end)).toEqual([at]);
+  });
+
+  it('the stronger form: not said in the search before key 3 begins', () => {
+    const f = moth(true);
+    const open = opened(f);
+    const at = keyTick(f, open, blinkKey());
+    until(f, () => f.state.clock.tick === at - 1, 'the tick before key 3');
+    expect(f.fight.open).toBe(true);
+    expect(blinks(f, open, at - 1)).toEqual([]);
+    tick(f);
+    expect(blinks(f, open, at)).toEqual([at]);
+  });
+
+  it('the plain form never says it: not in the search, nor anywhere in a loop', () => {
+    const f = moth();
+    const open = opened(f);
+    until(f, () => !f.fight.open, 'the search ends');
+    expect(f.state.clock.tick - open).toBe(f.ctx.ticks(n(f, 'deathshead.lost_open_s')));
+    until(f, () => own(f).loop >= 1, 'a whole loop');
+    expect(saidAt(f, 'B319')).toEqual([]);
+  });
+
+  it('the stronger form: a search broken off before key 3 says none', () => {
+    const f = moth(true);
+    const open = opened(f);
+    const at = keyTick(f, open, blinkKey());
+    f.role.rest(f.state, f.ctx, f.fight, f.body, n(f, 'deathshead.lost_open_s'));
+    until(f, () => f.state.clock.tick === at, 'the tick key 3 would have begun at');
+    expect(dust(f).lost).toBeNull();
+    expect(blinks(f, open, at)).toEqual([]);
+  });
+
+  it('the stronger form: said again in the next loop\'s search, once, at its own key 3', () => {
+    const f = moth(true);
+    const first = opened(f);
+    until(f, () => !f.fight.open, 'the search ends');
+    until(f, () => own(f).loop === 1 && own(f).phase === 'flight', 'the next loop\'s Dust Ball');
+    const next = dust(f).clouds[dust(f).clouds.length - 1]!;
+    swoopDue(f, { x: next.x, y: next.y });
+    until(f, () => f.fight.open, 'the Moth lands and searches again');
+    const second = f.state.clock.tick;
+    until(f, () => !f.fight.open, 'the second search ends');
+    expect(blinks(f, first, first + f.ctx.ticks(n(f, 'deathshead.lost_open_s')))).toEqual([keyTick(f, first, blinkKey())]);
+    expect(blinks(f, second, f.state.clock.tick)).toEqual([keyTick(f, second, blinkKey())]);
   });
 });
 
