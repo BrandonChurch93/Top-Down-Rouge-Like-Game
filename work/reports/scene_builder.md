@@ -21,7 +21,7 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
   tests/world/floors tests/sim/contract/world-shape-of.test.ts tests/world/sheets tests/world/marks`, 11:52:10 to
   11:54:21 PM): 127 files, 1,646 tests passed, 0 failed, 0 skipped. `npx tsc --noEmit` exit 0.
 - MEASURED, THE WHOLE RUN, ALONE and niced (`nice -n 15 npm test`, then `nice -n 15 npm run build`; log
-  out/work/scene/r123/whole.log; beside it on this machine: reading files, three long polls of the log, and the
+  out/work/scene/r123/whole.log; beside it on this machine: reading files, polls of the log, and the
   writing of this text; no other test, browser or build; the box's measure had been stopped before it):
   `npm test` 11:54:28 PM to 12:32:51 AM, exit 0: 1,153 files passed, 0 failed; 18,483 tests: 18,384 passed,
   0 failed, 6 expected fail, 78 skipped, 15 todo (2,293.12 s); plan-values OK and tsc 0 within it;
@@ -90,7 +90,7 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
     the same): MEASURED 12 of 12 cells differ, 3,252 px in all (164 to 444 a cell; facts PAIR.json).
   - THE BOX, step by step, px (width by height): BEFORE 155.3x84.4, 155.3x84.4, 155.3x84.5, 162.9x86.5, 162.8x86.0,
     162.9x86.4, 163.0x87.3, 163.0x87.4, 162.9x86.4, 162.8x85.7, 162.9x86.3, 163.0x87.5 (it widens AND narrows,
-    rises AND falls: 8 of the 11 changes are a shrinking in width or height). AFTER 158.3x99.4, 158.3x99.4,
+    rises AND falls: 4 of the 11 changes are a shrinking in width or height). AFTER 158.3x99.4, 158.3x99.4,
     158.3x99.5, 164.3x100.4, then 164.3 to 164.4 by 100.4 to the end: it grows at tick 31263 by 6.0 px and never
     shrinks.
   - WHAT I SEE, faults included: a grey hound with a gold edge mid-leap over a crowd of Boar Raiders, a hit
@@ -98,8 +98,8 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
     the lane's end under it and stops at the two sides of the hound. In the lower row the gap is taller (the line's
     left end starts lower, the right end stops higher) and stands still from cell to cell; in the upper row the
     ends move by a pixel or two between cells. To the eye at 200 percent the two rows are NEARLY THE SAME: the
-    flicker cured here is 1 to 3 px of the box's height and 0.2 px of its width a step, but for the one step of
-    7.6 px. The line lies OVER the Boar Raiders (the pale line is over every body but the maker, by the rule).
+    flicker cured here is at most 1.25 px of the box's height and 0.18 px of its width a step (1.85 px of height
+    over the nine steps after the pose changes), but for the one step of 7.6 px wide and 2.0 px high at tick 31263. The line lies OVER the Boar Raiders (the pale line is over every body but the maker, by the rule).
     The crowd moves under it, so the line's own change from cell to cell is not counted apart.
 
 ## O893, O1217, THE ENEMY'S TURN: BUILT, PUSHED, NOT HANDED IN (written Dec 4, 11:32 PM MT by my clock)
