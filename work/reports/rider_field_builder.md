@@ -2,6 +2,31 @@
 
 Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 2:51 PM MT: THE DOOR'S ONE FACT, fieldZoomRidden (the screens and app builder's mail of 2:45 PM MT on the lead's order of 2:35 PM); the whole run begun at 2:37 PM on 1e1d4897 was stopped for it at 2:49 PM and is thrown away
+
+- `src/sim/rider/field-zoom-ridden.ts`, `fieldZoomRidden(data: SimData): readonly number[]`: the rows of the
+  data's list `field_zoom_start_choices` that a test has ridden whole on the four judged windows, in the list's
+  order; none where the data holds no list. What is ridden is the MADE data's list, every row (the four level
+  files ride each row on each judged window), so a row is given only where the made data's list holds it: a list
+  laid over the data, or a row a later data brings, is offered by no door before `npm test` has ridden it green.
+  No row is typed. On DV64 it gives 0.67, 0.75, 0.83 and 1.00 (the four the level files rode green, MEASURED in
+  the pre-check of 2:36 PM, the entry under this one).
+- `tests/sim/rider/field-zoom-ridden.test.ts`, 6 tests: the made data's rows are all given, in order, none twice,
+  each a row the level files ride (VALUES of field-zoom-level.ts); each judged window has its level file and the
+  windows are the plan's; the window itself and a closer row are given; no list, nothing; a list laid over the
+  data gives only the rows the made list holds; the setting of the start is not read.
+  RED FIRST, MEASURED: against a stand-in giving nothing, 4 failed, 2 passed of 6; against the list itself with no
+  reading of the made data (a mutation), 1 failed, 5 passed of 6 (the laid list); 6 of 6 after.
+- `tests/sim/rider/field-zoom-level.ts`: the list of the level files is exported (RIDDEN_WINDOWS), a name alone.
+- MEASURED, 2:50 to 2:51 PM MT, my sparse clone: tsc --noEmit clean; `npx vitest run` of shapes-one-reader,
+  engine-math, tools/picks, field-zoom-ridden, field-zoom-start, field-zoom: 6 files, 227 passed; the first test
+  of the four level files: 4 passed (their 16 rides not ridden again here: the whole run rides them).
+- THE WHOLE RUN of 2:37 PM on 1e1d4897 ran alone for 12 minutes and was stopped by me at 2:49 PM, so that one sha
+  holds the rule, the barrier's words and the door's fact with one whole run: thrown away, both times named. What
+  it had shown by then: tests/ui/words-made.test.ts (4 failed of 4) and tests/ui/ride-list.test.ts (4 failed of
+  20), both the stored rides replayed on DV64: the reds the lead named as red until the record.
+- PICK of mine, said to the lead: the hand-in moves from about 4:15 PM to about 4:45 PM for it.
+
 ## Dec 5, 2026, 2:36 PM MT: THE FIELD'S ZOOM, step 1, and T49's barrier words: what the hand-in holds, on the join with trial/t49-rides a3db6945 (9f6fff6f); the whole run's figures come in the entry above this one when it has run
 
 The lead's orders of 1:35 PM, 2:00 PM, 2:11 PM and 2:23 PM MT. This entry holds what is longer than a mail: the

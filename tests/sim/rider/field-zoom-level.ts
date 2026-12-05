@@ -135,9 +135,9 @@ export function rideLevel(j: Judged, value: number, data: SimData = LEVEL_DATA):
 /** The level's own end. */
 const CLEAR: NonNullable<State['run']['end']>['route'] = 'clear';
 
-/** The test files of this folder that ride a judged window, by the window's name. */
+/** The test files of this folder that ride a judged window, by the window's name (read by field-zoom-ridden.test.ts too). */
 const FILE = /^field-zoom-level-(.+)\.test\.ts$/;
-const RIDDEN: string[] = readdirSync('tests/sim/rider').map((f) => FILE.exec(f)?.[1]).filter((n): n is string => n !== undefined);
+export const RIDDEN_WINDOWS: string[] = readdirSync('tests/sim/rider').map((f) => FILE.exec(f)?.[1]).filter((n): n is string => n !== undefined);
 
 /**
  * The tests of one judged window, a file a window so that the rides of two windows may run side by side:
@@ -152,7 +152,7 @@ export function levelTests(name: string): void {
 
     it('the window is a judged one; every judged window has its file, and they are as many as the plan\'s windows; the list holds the window itself and a closer row', () => {
       expect(judged).toBeDefined();
-      expect([...RIDDEN].sort()).toEqual(JUDGED.map((j) => j.name).sort());
+      expect([...RIDDEN_WINDOWS].sort()).toEqual(JUDGED.map((j) => j.name).sort());
       expect(JUDGED.length).toBe(WINDOWS.length);
       expect(VALUES).toContain(ZOOM_NONE);
       expect(VALUES.some((v) => v < ZOOM_NONE)).toBe(true);
