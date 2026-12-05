@@ -3,7 +3,10 @@
     "original/wall_run_top_t1.png": "a0507bf32b446110e1021ed2e185bc79ed00d303877e798a071be340ecb94593",
     "original/wall_run_left_t1.png": "882dcd3af84d1c3b37bd248610cd948cb21c7b46a1c84e20d1c5840106efdd75",
     "original/wall_corner_t1.png": "2af6a445a25749a9407dd805ff6f4bfba091de8270a6cb3d8cedbf1c45d7047c",
-    "original/rail_run_t1.png": "a15be58fc833df6e0d47c6d1a6cbdc8b5aaa8244066c97bad0a33e5f7ff0c17b"
+    "original/rail_run_t1.png": "a15be58fc833df6e0d47c6d1a6cbdc8b5aaa8244066c97bad0a33e5f7ff0c17b",
+    "original/ring_stakes_t1.png": "de83efd6f59e6992d8aad49489ddfad686dd36594a3eea5335871dbb2daa112f",
+    "original/ring_gate_t1.png": "37f7ccc7c854dd31ce8696a80945e87070090995d2c95185f2b4b8cf52956fd2",
+    "original/ring_banners_t1.png": "94364c8aa1972dbbf28af6e1acbe8e587739654dbe90464cdc3599ede62792ca"
   },
   "la1": {
     "file": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
@@ -3852,6 +3855,302 @@
       }
     }
   },
+  "ring": {
+    "stakeL": 0.8,
+    "blueL": 1.0,
+    "clearL": 2.7,
+    "pieces": {
+      "ring_stake_0": {
+        "px": [
+          14,
+          80
+        ],
+        "L": [
+          0.1421,
+          0.812
+        ],
+        "scale": 0.20082
+      },
+      "ring_stake_1": {
+        "px": [
+          14,
+          78
+        ],
+        "L": [
+          0.1421,
+          0.7917
+        ],
+        "scale": 0.20082
+      },
+      "ring_stake_2": {
+        "px": [
+          14,
+          76
+        ],
+        "L": [
+          0.1421,
+          0.7714
+        ],
+        "scale": 0.20082
+      },
+      "ring_stake_3": {
+        "px": [
+          14,
+          85
+        ],
+        "L": [
+          0.1421,
+          0.8627
+        ],
+        "scale": 0.20082
+      },
+      "ring_stake_4": {
+        "px": [
+          17,
+          78
+        ],
+        "L": [
+          0.1725,
+          0.7917
+        ],
+        "scale": 0.20082
+      },
+      "ring_stake_5": {
+        "px": [
+          14,
+          82
+        ],
+        "L": [
+          0.1421,
+          0.8323
+        ],
+        "scale": 0.20082
+      },
+      "ring_stake_6": {
+        "px": [
+          14,
+          79
+        ],
+        "L": [
+          0.1421,
+          0.8018
+        ],
+        "scale": 0.20082
+      },
+      "ring_stake_7": {
+        "px": [
+          14,
+          79
+        ],
+        "L": [
+          0.1421,
+          0.8018
+        ],
+        "scale": 0.20082
+      },
+      "ring_stake_8": {
+        "px": [
+          14,
+          81
+        ],
+        "L": [
+          0.1421,
+          0.8221
+        ],
+        "scale": 0.20082
+      },
+      "ring_stake_9": {
+        "px": [
+          14,
+          79
+        ],
+        "L": [
+          0.1421,
+          0.8018
+        ],
+        "scale": 0.20082
+      },
+      "ring_stake_10": {
+        "px": [
+          14,
+          79
+        ],
+        "L": [
+          0.1421,
+          0.8018
+        ],
+        "scale": 0.20082
+      },
+      "ring_stake_11": {
+        "px": [
+          16,
+          79
+        ],
+        "L": [
+          0.1624,
+          0.8018
+        ],
+        "scale": 0.20082
+      },
+      "ring_blue_0": {
+        "px": [
+          99,
+          79
+        ],
+        "L": [
+          1.0048,
+          0.8018
+        ],
+        "scale": 0.21396
+      },
+      "ring_blue_1": {
+        "px": [
+          98,
+          80
+        ],
+        "L": [
+          0.9946,
+          0.812
+        ],
+        "scale": 0.21396
+      },
+      "ring_blue_2": {
+        "px": [
+          98,
+          82
+        ],
+        "L": [
+          0.9946,
+          0.8323
+        ],
+        "scale": 0.21396
+      },
+      "ring_blue_3": {
+        "px": [
+          99,
+          79
+        ],
+        "L": [
+          1.0048,
+          0.8018
+        ],
+        "scale": 0.21396
+      },
+      "ring_broken_lying": {
+        "px": [
+          48,
+          21
+        ],
+        "L": [
+          0.4872,
+          0.2131
+        ],
+        "scale": 0.20082
+      },
+      "ring_broken_stump": {
+        "px": [
+          15,
+          38
+        ],
+        "L": [
+          0.1522,
+          0.3857
+        ],
+        "scale": 0.20082
+      },
+      "ring_broken_loose": {
+        "px": [
+          42,
+          21
+        ],
+        "L": [
+          0.4263,
+          0.2131
+        ],
+        "scale": 0.20082
+      },
+      "ring_gate_barred": {
+        "px": [
+          346,
+          118
+        ],
+        "L": [
+          3.5117,
+          1.1976
+        ],
+        "scale": 0.28853
+      },
+      "ring_gate_open_left": {
+        "px": [
+          99,
+          128
+        ],
+        "L": [
+          1.0048,
+          1.2991
+        ],
+        "scale": 0.28416
+      },
+      "ring_gate_open_right": {
+        "px": [
+          99,
+          128
+        ],
+        "L": [
+          1.0048,
+          1.2991
+        ],
+        "scale": 0.28416
+      }
+    },
+    "sha256": {
+      "original/ring_stakes_t1.png": "de83efd6f59e6992d8aad49489ddfad686dd36594a3eea5335871dbb2daa112f",
+      "original/ring_gate_t1.png": "37f7ccc7c854dd31ce8696a80945e87070090995d2c95185f2b4b8cf52956fd2",
+      "original/ring_banners_t1.png": "94364c8aa1972dbbf28af6e1acbe8e587739654dbe90464cdc3599ede62792ca"
+    },
+    "blue": {
+      "count": 4,
+      "of": 6,
+      "leftOut": [
+        2,
+        4
+      ],
+      "spanL": 1.0,
+      "scale": 0.21396
+    },
+    "stakes": {
+      "count": 12,
+      "medianTallPx": 392.5,
+      "scale": 0.20082,
+      "bannerL": 0.8,
+      "bannerScale": 0.36919
+    },
+    "gate": {
+      "clearPx": 922,
+      "postPx": 130.0,
+      "scale": 0.28853,
+      "postL": 0.3807,
+      "gate_open_left": {
+        "postPx": 132,
+        "scale": 0.28416,
+        "facePx": 319,
+        "footPx": [
+          175,
+          307
+        ]
+      },
+      "gate_open_right": {
+        "postPx": 132,
+        "scale": 0.28416,
+        "facePx": 26,
+        "footPx": [
+          40,
+          172
+        ]
+      }
+    },
+    "memory_B": 455648
+  },
   "feet": {
     "run_top_0": {
       "ground_lies": "below",
@@ -4141,6 +4440,94 @@
         0,
         0
       ],
+      "ring_blue_0.png": [
+        384,
+        0
+      ],
+      "ring_blue_1.png": [
+        361,
+        0
+      ],
+      "ring_blue_2.png": [
+        472,
+        0
+      ],
+      "ring_blue_3.png": [
+        443,
+        0
+      ],
+      "ring_broken_loose.png": [
+        98,
+        0
+      ],
+      "ring_broken_lying.png": [
+        117,
+        0
+      ],
+      "ring_broken_stump.png": [
+        72,
+        0
+      ],
+      "ring_gate_barred.png": [
+        2397,
+        0
+      ],
+      "ring_gate_open_left.png": [
+        637,
+        0
+      ],
+      "ring_gate_open_right.png": [
+        671,
+        0
+      ],
+      "ring_stake_0.png": [
+        169,
+        0
+      ],
+      "ring_stake_1.png": [
+        161,
+        0
+      ],
+      "ring_stake_10.png": [
+        187,
+        0
+      ],
+      "ring_stake_11.png": [
+        170,
+        0
+      ],
+      "ring_stake_2.png": [
+        148,
+        0
+      ],
+      "ring_stake_3.png": [
+        176,
+        0
+      ],
+      "ring_stake_4.png": [
+        169,
+        0
+      ],
+      "ring_stake_5.png": [
+        149,
+        0
+      ],
+      "ring_stake_6.png": [
+        174,
+        0
+      ],
+      "ring_stake_7.png": [
+        169,
+        0
+      ],
+      "ring_stake_8.png": [
+        177,
+        0
+      ],
+      "ring_stake_9.png": [
+        180,
+        0
+      ],
       "river.png": [
         0,
         0
@@ -4282,7 +4669,7 @@
     "corner_ul_foot.png": "d1df6be323637847d2aebc850b04db6faadbebfa89747ad19831dde3525a75cc",
     "corner_ur.png": "d8cb8ec1ef71608d52684482b689af4b6f277fc5356ee9993ac9fcf168539843",
     "corner_ur_foot.png": "146968cf27a6bdb75a12c350eeceee38cd9c2c4314d1a84b4ac1d77ab289f3b0",
-    "part.json": "84fbe14b2307dc4a2afcf3fa8e4a918b09f0b17d477f6baeb435cf6f507c7d7a",
+    "part.json": "31330c6b9cda1eaa1293011707864bb828f2514760d2081b53177e9ebf0f9c48",
     "rail_low.png": "23fb9c4a5aee111daded23c68207d775a8934739ecf946c9db818bef55e17791",
     "rail_low_0.png": "f95d9182d2a5c9c6a34540834411a4ea70cc96d08ce110c5a1818b648f6f8874",
     "rail_low_1.png": "0ecdb47929076ad6641a9a2c0e4a0723f4c11ef9937a10dbf41f40a87a716ef4",
@@ -4294,6 +4681,28 @@
     "rail_top_1_foot.png": "f3cacf5e33bb3e0091596f7ea4e1ed93a06cf1c539b19737719a7df5fdd2902a",
     "rail_top_2.png": "5a58f60f7e52f5b3d666adc77cb52f2e2a72dcd03d4d2fe4ba06ef2b062e0a5a",
     "rail_top_2_foot.png": "2d2dedd84728e7c0381390753f136d508200072ad77df56fd23e577fb4d3d0e8",
+    "ring_blue_0.png": "60b68a8895aa751fb2f53b7668b70f289aa299ddb71dc8a935b7042869aaefac",
+    "ring_blue_1.png": "f1cb5fce29b40ffdb9a4f34b027bc4c64ee898951b958ad07604aec1013a42d1",
+    "ring_blue_2.png": "e4a02fbc33548ef7f7af57c1954abc33fddeca77330a9e8988bb05a48b01a621",
+    "ring_blue_3.png": "6b09f84377451df85a4406129294648b59b106620f9fdcdceef557faabb7b4ad",
+    "ring_broken_loose.png": "8daa5c5812ccc95417655243083135ee21587a020a7a446da796cd2759064196",
+    "ring_broken_lying.png": "5cd930d0b0d50cbc159b51d8e6184ccce7483b04c411aa54d5eb0260e7723993",
+    "ring_broken_stump.png": "d59009f05c7710635c5b59490dd470df2c84b257eac8178511c03e41ec4034f2",
+    "ring_gate_barred.png": "ca79cad8222d191a5dde72cfdcabbde879ab78f2f465ef2304f8c8b7b35d9ed0",
+    "ring_gate_open_left.png": "7b0c50756881f1f4672efabbd954e5c1c99401f50dc92de60721b303001028f5",
+    "ring_gate_open_right.png": "8129f9c5912e53257dc0ab78578f947dfb913af7aae3d3f8e47fc54167b45597",
+    "ring_stake_0.png": "dc82f0bf8e9dce0f8c1cca5852fe69491c0e8419d7c26de317bbce246a99df3d",
+    "ring_stake_1.png": "8cdb344e35122e44c658b30fce04c3d883ac762734a3c38ea40d680d405d2c17",
+    "ring_stake_10.png": "8efdc036b050df9a6d555fd505ebb822a32caef7cbe1c0c5c2271cce9571472a",
+    "ring_stake_11.png": "a618acd6ac9ca8bc152242a0a2ff3eb15f704bd88e9dffe2fa2a1bafe2a4823f",
+    "ring_stake_2.png": "26d890ea062223e3dffc54cefcd0948dbe145f0a4c1fd79c79f3695d05f551fa",
+    "ring_stake_3.png": "3de97e563ee7bd43bda08a6ac5d51044688b6da8a2411978c2fad734c6eb5bbd",
+    "ring_stake_4.png": "0e3a103cd4be734828ad05c53f9f20bd7b4b1b3a267be30d9921c4fcf29d34ce",
+    "ring_stake_5.png": "92a4f2d4687900315e454eea645617a16fd03904380003216acb6fddcb91a49b",
+    "ring_stake_6.png": "65ea2cb3cd56e9ba8b8ecc4ee1c131b59cfda9d301f4b3bce493cb3be5d74b76",
+    "ring_stake_7.png": "2e4e1cbc0a487a2828ae02985a6ab7c8a85d25f24ace3ea02389bac6a720c466",
+    "ring_stake_8.png": "0904c2523750d4150c9e1f177afefe763cbfd32b452369add4729c9be0b8cc2d",
+    "ring_stake_9.png": "59d548767a1d7d46964368869048ff8ed0570b5773b92bcf0ec9cba40cb44d7d",
     "river.png": "20e2ac3cb4512b807ef29079475f1f5c18cb62f16f162121bc677b256729bb4e",
     "run_left.png": "698c0b1879fe9e0479183bbfa4de455ae5e958cc5a7f90f95e534e3ec938c997",
     "run_left_0.png": "495476ca4661e9406411b13834c76b1024412d010c56b62b289a255fb30c2fd3",

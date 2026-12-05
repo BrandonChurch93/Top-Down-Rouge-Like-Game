@@ -117,6 +117,32 @@ describe('the painter\'s programs are made before a ride', () => {
     expect(renderer.seen[0]!.unbatched).toBeGreaterThan(0);
   });
 
+  // The lead's order of Dec 5, 2026, 2:18 AM MT (the prober's find on T45's join, all four windows: the console
+  // said "PixiJS Deprecation Warning: addChild: Only Containers will be allowed to add children" at the first
+  // drawing): "the Sprite and its mask as children of a Container; red first ...: the warm-up adds no child to
+  // anything that is not a Container".
+  it('the warm-up adds no child to anything that is not a Container', () => {
+    const all: Container[] = [];
+    const walk = (one: Container): void => { all.push(one); for (const child of one.children) walk(child); };
+    walk(paint.warmPicture());
+    const parents = all.filter((one) => one.children.length > 0);
+    expect(parents.length).toBeGreaterThan(0);
+    // The library's own word of what may hold a child (`allowChildren`: a Container's is true, a Sprite's, a shape's and a word's false).
+    expect(parents.filter((one) => !one.allowChildren).map((one) => one.constructor.name)).toEqual([]);
+  });
+
+  it('the thing masked by a picture\'s alpha is still there, and its mask is drawn with it: a child of the holder it masks', () => {
+    const all: Container[] = [];
+    const walk = (one: Container): void => { all.push(one); for (const child of one.children) walk(child); };
+    walk(paint.warmPicture());
+    const masked = all.filter((one) => (one.effects ?? []).some((effect) => effect instanceof pixi.AlphaMask));
+    expect(masked.length).toBe(1);
+    const by = (masked[0]!.effects!.find((effect) => effect instanceof pixi.AlphaMask) as InstanceType<Pixi['AlphaMask']>).mask;
+    expect(by).toBeInstanceOf(pixi.Sprite);
+    expect(masked[0]!.children).toContain(by);
+    expect(masked[0]!.children.filter((child) => child !== by && child instanceof pixi.Sprite).length).toBe(1);
+  });
+
   it('once a renderer: its later drawings, and another painter drawn by it, give it nothing more', async () => {
     const renderer = rendererOf();
     const painter = new paint.ScreenPainter(kit);

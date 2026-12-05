@@ -63,15 +63,17 @@ export const ZOOM_NONE = 1;
 
 /** The view of a run's first tick: the window at 1.00x round the origin, its top HUD strip in `base` (absent is 0). */
 export function viewAtStart(view: ViewSize): State['view'] {
-  return { x: 0, y: 0, w: view.w, h: view.h, zoom: ZOOM_NONE, base: baseOf(view.w, view.h, view.hudTop ?? 0, view.hudOver, view.hudTray) };
+  return { x: 0, y: 0, w: view.w, h: view.h, zoom: ZOOM_NONE, base: baseOf(view.w, view.h, view.hudTop ?? 0, view.hudOver, view.hudTray, view.hudRow) };
 }
 
 /** The view's base: the window at 1.00x, its top strip, and (R82) a copy of the HUD's parts over the field where one is given. */
-function baseOf(w: number, h: number, hudTop: number, hudOver: readonly HudRect[] | undefined, hudTray: number | undefined): State['view']['base'] {
+function baseOf(w: number, h: number, hudTop: number, hudOver: readonly HudRect[] | undefined, hudTray: number | undefined, hudRow: number | undefined): State['view']['base'] {
   const base: State['view']['base'] = { w, h, hudTop };
   if (hudOver !== undefined && hudOver.length > 0) base.hudOver = hudOver.map((p) => ({ part: p.part, x: p.x, y: p.y, w: p.w, h: p.h }));
   // R96: a tray is one only where it hangs lower than the strip's foot; else the key is left off.
   if (hudTray !== undefined && hudTray > hudTop) base.hudTray = hudTray;
+  // O592: a row is one of its own only where its foot is above the block's; else the key is left off.
+  if (hudRow !== undefined && hudRow > 0 && hudRow < hudTop) base.hudRow = hudRow;
   return base;
 }
 
@@ -79,8 +81,8 @@ function baseOf(w: number, h: number, hudTop: number, hudOver: readonly HudRect[
  * The loop's write of a window (the start, the input `view`): the base, and w and h as the base's times the
  * zoom that stands, so that nothing is stale before the rider's step writes them.
  */
-export function setViewBase(state: State, w: number, h: number, hudTop: number, hudOver?: readonly HudRect[], hudTray?: number): void {
-  state.view.base = baseOf(w, h, hudTop, hudOver, hudTray);
+export function setViewBase(state: State, w: number, h: number, hudTop: number, hudOver?: readonly HudRect[], hudTray?: number, hudRow?: number): void {
+  state.view.base = baseOf(w, h, hudTop, hudOver, hudTray, hudRow);
   state.view.w = w * state.view.zoom;
   state.view.h = h * state.view.zoom;
 }
@@ -130,6 +132,20 @@ export function isRegenHeld(state: State): boolean {
 export function hudFoot(state: State): number {
   const base = state.view.base;
   return base.hudTray ?? base.hudTop;
+}
+
+/**
+ * O592 (types.ts, ViewSize.hudRow; game-plan/BALANCE-feel.md l.405, "the bottom of the top HUD strip"): the
+ * foot of the top strip as it stands in the field, with no boss's block under its row, in L at 1.00x,
+ * measured from the window's top: the row's foot where the window says one, else the block's foot
+ * (base.hudTop; 0 with no strip: the PICK said at ViewSize.hudRow). It reads state.view.base alone, as
+ * hudFoot does: no zoom and no place of the view is in it, so a reader lays it under the view's top times
+ * the zoom that stands. It never reads the tray, and hudFoot never reads the row. Whether the boss's block
+ * shows now is not said here: a reader that draws under a fight's bar reads base.hudTop.
+ */
+export function hudRowFoot(state: State): number {
+  const base = state.view.base;
+  return base.hudRow ?? base.hudTop;
 }
 
 /**

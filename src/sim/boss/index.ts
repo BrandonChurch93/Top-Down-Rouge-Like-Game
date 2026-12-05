@@ -10,7 +10,7 @@ import { asin, atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, hitOrigin, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
 import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import type { AnyShape, Barrier, BossFight, BossModule, Bounds, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, Barrier, BossFight, BossModule, Bounds, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleStart, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
 import { beatsBegin, kitCodeOf, kitNameOf, sayAct, sayChain, sayMarks, sayMoment } from './beats';
 import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
@@ -644,8 +644,13 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   own.until = state.clock.tick + ctx.ticks(size.entryS);
   // A role lays its own bag on the tick its body stands in the ring (role.ts, `begin`); a Breaker's signature
   // lays its state (breaker.ts, `begin`).
-  if (role) role.begin(state, ctx, fight, body);
-  else if (own.kind === 'breaker') signOf(state)?.seams.begin?.(state, ctx, fight, body);
+  // The tick the body stands in the ring is the entry's first (`own.until` is counted from it) and the loop
+  // is not played on it, so the role's `entry` is asked here for that tick, after its `begin` (runLoop asks
+  // it on the others): a moment on the first entry key is not lost.
+  if (role) {
+    role.begin(state, ctx, fight, body);
+    role.entry?.(state, ctx, fight, body);
+  } else if (own.kind === 'breaker') signOf(state)?.seams.begin?.(state, ctx, fight, body);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -1558,25 +1563,6 @@ function fanFrom(boss: Enemy, move: 'hook' | 'shove', aim: number): Vec {
 }
 
 /**
- * The When of the Giant Hook in an inherited slot (ENEMIES-behaviours.md l.103 "Try if rider is within 2.13 L
- * in front, feet clear and route safe; otherwise continue regular giant approach"): the rider is in its range,
- * and the way-out check holds for the fan that would lock on this tick (l.39, Keep a way out). The manager's
- * ruling of Dec 2, 2026, 10:43 PM MT, Part 1 point 3: a check that fails in an inherited slot is a When that
- * does not hold, so the slot goes on as addendum 005 has it and no rest is laid in its place.
- * PICK (ENEMIES-behaviours.md, the card Giant Hook, When): the range is measured from centre to centre.
- */
-function hookHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: 'hook' | 'shove' = 'hook'): boolean {
-  const kit = kitFor(state, ctx);
-  const own = bossOwn(fight);
-  const rider = state.rider.pos;
-  // The Giant Shield Shove's When is the Hook's in its own numbers (ENEMIES-behaviours.md l.190 "rider within
-  // 2.50 L in front and a safe route"), measured the same.
-  const card = move === 'hook' ? kit.giant.hook : kit.giant.shove;
-  if (dist(rider, boss.pos) > card.rangeL) return false;
-  return wayOut(state, ctx, fight, kit, rider, tellOf(kit, own, card), fanMark(fanOf(boss, move, kit, aimOf(own, boss, rider))));
-}
-
-/**
  * The When of the Bulwark Slam (card G4, ENEMIES-bosses.md l.658 "the rider is within 4 L").
  * The range is measured from centre to centre (addendum 010, rule 6: "A When's range is measured from the
  * giant's middle to the rider's middle").
@@ -1744,6 +1730,15 @@ function cutAim(state: State, kit: Kit, own: BossOwn, boss: Enemy): number {
 }
 
 /**
+ * The When of the Giant Hook in an inherited slot (ENEMIES-behaviours.md l.103 "Try if rider is within 2.13 L
+ * in front, feet clear and route safe; otherwise continue regular giant approach"): the rider is in its range,
+ * and the way-out check holds for the fan that would lock on this tick (l.39, Keep a way out). The manager's
+ * ruling of Dec 2, 2026, 10:43 PM MT, Part 1 point 3: a check that fails in an inherited slot is a When that
+ * does not hold, so the slot goes on as addendum 005 has it and no rest is laid in its place.
+ * PICK (ENEMIES-behaviours.md, the card Giant Hook, When): the range is measured from centre to centre.
+ * The Giant Shield Shove's When is the Hook's in its own numbers (ENEMIES-behaviours.md l.190 "rider within
+ * 2.50 L in front and a safe route"), measured the same.
+ *
  * The When of a giant's inherited lunge in its slot: the Giant Cut-in (ENEMIES-behaviours.md l.152 "Try from
  * 1.05 to 2.40 L on a clear flank with a safe route") and the Giant Ram (l.227 "from 1.65 to 4.50 L with a
  * passable straight path and safe route"): the rider is in its range, the lane that would lock on this tick
@@ -1760,16 +1755,170 @@ function cutAim(state: State, kit: Kit, own: BossOwn, boss: Enemy): number {
  * giant's middle to the rider's middle").
  * PICK (l.227 "a passable straight path"; no line says how long): as the Cut-in's clear flank, a run of at
  * least one tick of the lunge; the lane is then as long as the wall and the solids leave it.
+ *
+ * It gives the aim the card may lock on this tick (ruledAim: the land's rule is asked where the aim is
+ * taken, R89), or null where its When does not hold.
  */
-function lungeHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: 'cutin' | 'ram'): boolean {
+function inheritedHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: Inherited): number | null {
+  if (!inheritedRange(state, kitFor(state, ctx), boss, move)) return null;
+  return ruledAim(state, ctx, fight, boss, move);
+}
+
+// ---------------------------------------------------------------------------------------------------
+// R89: a giant asks its land's rule at its inherited attack
+
+/** The four inherited attacks of the giants (ENEMIES-bosses.md l.610 to l.613, the table's second column). */
+type Inherited = 'hook' | 'cutin' | 'ram' | 'shove';
+
+function isInherited(move: AttackName): move is Inherited {
+  return move === 'hook' || move === 'cutin' || move === 'ram' || move === 'shove';
+}
+
+/** The rider stands in the range of an inherited card's When, from where the body stands (inheritedHolds). */
+function inheritedRange(state: State, kit: Kit, boss: Enemy, move: Inherited): boolean {
+  const away = dist(state.rider.pos, boss.pos);
+  if (move === 'cutin' || move === 'ram') {
+    const c = move === 'cutin' ? kit.giant.cutin : kit.giant.ram;
+    return away >= c.fromL && away <= c.toL;
+  }
+  return away <= (move === 'hook' ? kit.giant.hook : kit.giant.shove).rangeL;
+}
+
+/**
+ * What an inherited card would lock along an aim from where the body stands: the shape of its tell, the
+ * mark its way out is checked against, and the ticks its strike hurts for; null for a rush with no run
+ * that way (lungeFrom).
+ */
+function inheritedMark(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: Inherited, aim: number): { shape: Shape; mark: (fromDamage: number) => Kept; strike: number } | null {
+  const kit = kitFor(state, ctx);
+  if (move === 'cutin' || move === 'ram') {
+    const c = move === 'cutin' ? kit.giant.cutin : kit.giant.ram;
+    const l = lungeFrom(state, ctx, fight, boss, c, boss.pos, aim);
+    return l === null ? null : { shape: lungeTold(c, l), mark: laneMark(lungeLane(c, l)), strike: lungeTicks(ctx, c, l.travel) };
+  }
+  const fan = fanOf(boss, move, kit, aim);
+  return { shape: fan, mark: fanMark(fan), strike: Math.max(1, ctx.ticks(attackOf(kit, move).strikeS ?? 0)) };
+}
+
+/**
+ * The aim an inherited card may lock on this tick, its mark's way out checked for it (the last check made
+ * is the one that stands in the bag, as ever); null where the card may not begin.
+ * R89 (src/sim/contract/modules.ts, EnemiesModule.landRuleAim: "asked where the body takes it and before
+ * its lane, its place and its way out are asked ... The answer is `plain` where no rule has a say, a unit
+ * bearing of a rule's own, or null: the card does not begin on this tick"; ENEMIES-bosses.md l.612, LR74;
+ * ENEMIES-behaviours.md l.159, l.234, "apply it to this attack as on its regular"): a giant asks the land's
+ * rule with the card's heading as the plan writes it and its own bearing, and a bearing the rule turns is
+ * checked as the plain one is, for its run and its way out.
+ * PICK (ENEMIES-behaviours.md l.609, "a denied formation may fall back to the fully warned plain parent move
+ * if independently legal"; the seam names no answer for a turned aim whose mark cannot be laid; agreed with
+ * the rules' builder on Dec 5, 2026, 12:06 AM MT, its pick): where the turned aim has no run or leaves no
+ * way out, the card is tried with the plain aim, checked in its turn, and does not begin only where that
+ * fails too. To undo: `return null` in place of the fall to the plain aim.
+ */
+function ruledAim(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: Inherited): number | null {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
-  const c = move === 'cutin' ? kit.giant.cutin : kit.giant.ram;
-  const rider = state.rider.pos;
-  const away = dist(rider, boss.pos);
-  if (away < c.fromL || away > c.toL) return false;
-  const l = lungeFrom(state, ctx, fight, boss, c, boss.pos, lungeAim(state, kit, own, boss, move));
-  return l !== null && wayOut(state, ctx, fight, kit, rider, tellOf(kit, own, c), laneMark(lungeLane(c, l)));
+  const card = attackOf(kit, move);
+  const holds = (aim: number): boolean => {
+    const m = inheritedMark(state, ctx, fight, boss, move, aim);
+    return m !== null && wayOut(state, ctx, fight, kit, state.rider.pos, tellOf(kit, own, card), m.mark);
+  };
+  const plain = lungeAim(state, kit, own, boss, move);
+  if (own.kind === 'giant' && ctx.modules.enemies.landRuleAim) {
+    const bearing = unitOf(plain);
+    const said = ctx.modules.enemies.landRuleAim(state, ctx, boss, card.code, bearing);
+    if (said === null) return null;
+    if (said.x !== bearing.x || said.y !== bearing.y) {
+      const turned = atan2(said.y, said.x);
+      if (holds(turned)) return turned;
+    }
+  }
+  return holds(plain) ? plain : null;
+}
+
+/**
+ * R89 (EnemiesModule.landRuleStart: "asked once the inherited card is ready to make its attempt but for
+ * where the feet stand, the place and the way out ... `ready` reads the card's own When at `body.pos` as it
+ * stands when called and gives the shapes the card would lay from there, or null where it would not begin;
+ * a rule may set `body.pos` for the call and sets it back"; ENEMIES-behaviours.md l.595, "test the fully
+ * formed copy's position first, rather than requiring the original feet to be in range"): the land's rule
+ * is asked before the giant's own try, on every tick of its inherited slot between its cards. `ready` is
+ * the card's range and its run from where the body stands at the call, at its plain aim, and the one shape
+ * its tell would lay, live for the ticks its strike hurts; the way out is the rule's to ask of it, and the
+ * giant's own check is made again where the card is then tried (ruledAim; l.595, "Retest the real tell at
+ * arrival").
+ * 'none' with no such call, for a boss that is no giant, and for a move that is not its inherited one.
+ * NOT BUILT: the asking in the place of the added attack, where the inherited move is told in its stead
+ * (addendum 010, rule 4: "the giant's inherited move is told in that place, with its own full tell"): that
+ * place is no slot and holds no walk for a step to stand in; the card's aim is asked there (startTell).
+ */
+function ruleStart(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: AttackName): LandRuleStart {
+  const own = bossOwn(fight);
+  if (own.kind !== 'giant' || !isInherited(move) || move !== inheritedOf(own) || !ctx.modules.enemies.landRuleStart) return 'none';
+  const kit = kitFor(state, ctx);
+  const ready = (): readonly LaidShape[] | null => {
+    if (!inheritedRange(state, kit, boss, move)) return null;
+    const m = inheritedMark(state, ctx, fight, boss, move, lungeAim(state, kit, own, boss, move));
+    if (m === null) return null;
+    const from = state.clock.tick + ctx.ticks(tellOf(kit, own, attackOf(kit, move)));
+    return [{ shape: m.shape, from, to: from + m.strike }];
+  };
+  return ctx.modules.enemies.landRuleStart(state, ctx, boss, ready);
+}
+
+/**
+ * R89 (EnemiesModule.landRuleCarry: "true while a step that a rule began at `landRuleStart` carries the
+ * body, asked by the boss once a tick for a body between its cards ... the rule moved the body on this
+ * tick, the boss runs nothing of its own for it"; ENEMIES-behaviours.md l.596, l.597): asked at the head of
+ * every tick a giant walks up in its inherited slot. While it answers true the giant is turned the way the
+ * rule moved it (l.596, "turns its full body toward the copy"), its speed is the step's, and the slot's
+ * end waits the tick (l.596, "The step adds time; it never replaces any warning key or time"). "the body
+ * gives no touch" (l.597): a boss's body gives none at any time (the body's `contact`, never set).
+ * PICK (l.596 gives the step's time to the warning; addendum 005, rule 1, gives the slot its length "for as
+ * long as its own move lasts" and names no step): a tick the rule holds the body, the 'step' answer's own
+ * among them, is no tick of the slot, so that the card is tried from the landed feet before the slot can
+ * close. To undo: the two `own.until += 1`.
+ * NOT BUILT: the turn to the copy on the tick the step begins (the 'step' answer names no place to turn
+ * to); the body turns with its first stride.
+ */
+function carried(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
+  const own = bossOwn(fight);
+  if (own.kind !== 'giant' || own.phase !== 'approach' || (own.attack !== '' && own.attack !== inheritedOf(own))) return false;
+  if (!ctx.modules.enemies.landRuleCarry?.(state, ctx, boss)) return false;
+  own.until += 1;
+  const dx = boss.pos.x - boss.prev.x;
+  const dy = boss.pos.y - boss.prev.y;
+  if (dx !== 0 || dy !== 0) own.face = atan2(dy, dx);
+  boss.vel.x = dx * ctx.data.stepHz;
+  boss.vel.y = dy * ctx.data.stepHz;
+  return true;
+}
+
+/**
+ * R89 (EnemiesModule.landRuleEnded: "the body's inherited attack ended, said by the boss once for each
+ * completed attack where the card's last strike is over (never for a cancelled one)"; LandRuleEnd: "the
+ * stopped feet of a rush (the Giant Cut-in, the Giant Ram), the tip of a standing cone (the Giant Hook, the
+ * Giant Shield Shove)"): said as a giant's inherited strike ends and its recovery begins.
+ * PICK (LandRuleEnd.blocked, "True for a rush that a solid or a root stopped short of its lane's end"; a
+ * giant's lane is cut at its lock by the wall and the solids, lungeFrom, and nothing stops its lunge after
+ * that): blocked where the lane locked shorter than its card's length. To undo: `blocked: false`.
+ */
+function ruleEnded(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
+  const own = bossOwn(fight);
+  const move = own.attack;
+  if (own.kind !== 'giant' || move === '' || !isInherited(move) || move !== inheritedOf(own) || !ctx.modules.enemies.landRuleEnded) return;
+  const kit = kitFor(state, ctx);
+  const dir = unitOf(own.aim);
+  let at: Vec = { x: boss.pos.x, y: boss.pos.y };
+  let blocked = false;
+  if (move === 'cutin' || move === 'ram') {
+    const l = own.chain[own.run];
+    blocked = l !== undefined && l.travel < (move === 'cutin' ? kit.giant.cutin : kit.giant.ram).longL;
+  } else {
+    const fan = fanOf(boss, move, kit, own.aim);
+    at = { x: fan.x + dir.x * fan.rOuter, y: fan.y + dir.y * fan.rOuter };
+  }
+  ctx.modules.enemies.landRuleEnded(state, ctx, boss, { at, dir, card: attackOf(kit, move).code, blocked });
 }
 
 /**
@@ -1842,12 +1991,15 @@ function pounceHolds(state: State, ctx: Ctx, boss: Enemy): boolean {
  * Pounce Chain's first lane is checked in its tell (LR29).
  */
 function tries(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: AttackName): boolean {
+  if (move !== 'pounce' && move !== 'wallbreaker' && move !== 'bulwark') {
+    const aim = inheritedHolds(state, ctx, fight, boss, isInherited(move) ? move : 'hook');
+    if (aim !== null) startTell(state, ctx, fight, boss, move, true, aim);
+    return aim !== null;
+  }
   const holds = move === 'pounce' ? pounceHolds(state, ctx, boss)
     : move === 'wallbreaker' ? wallBreakerHolds(state, ctx, boss)
-    : move === 'bulwark' ? bulwarkHolds(state, ctx, boss)
-    : move === 'cutin' || move === 'ram' ? lungeHolds(state, ctx, fight, boss, move)
-    : hookHolds(state, ctx, fight, boss, move === 'shove' ? 'shove' : 'hook');
-  if (holds) startTell(state, ctx, fight, boss, move, move !== 'pounce' && move !== 'wallbreaker' && move !== 'bulwark');
+    : bulwarkHolds(state, ctx, boss);
+  if (holds) startTell(state, ctx, fight, boss, move);
   return holds;
 }
 
@@ -2000,15 +2152,29 @@ function guards(state: State, kit: Kit, own: BossOwn, boss: Enemy, hit: EnemyHit
 }
 
 /** A tell starts: the aim locks, the mark is laid as a hazard that cannot hurt yet (l.152). */
-function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack: AttackName, checked = false): void {
+function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack: AttackName, checked = false, aimed?: number): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
   const rider = state.rider.pos;
   const card = attackOf(kit, attack);
-  own.aim = lungeAim(state, kit, own, boss, attack);
+  let aim = aimed ?? lungeAim(state, kit, own, boss, attack);
+  // R89: a giant's inherited card that comes here unchecked (told in the place of its added attack) asks the
+  // land's rule where its aim is taken, as it does in its own slot (ruledAim, which checks the mark of the
+  // aim it gives); where the card may not begin, the rest stands in its place as for a check that fails.
+  let barred = false;
+  if (!checked && own.kind === 'giant' && isInherited(attack) && attack === inheritedOf(own) && ctx.modules.enemies.landRuleAim) {
+    const ruled = ruledAim(state, ctx, fight, boss, attack);
+    if (ruled === null) barred = true;
+    else {
+      aim = ruled;
+      checked = true;
+    }
+  }
+  own.aim = aim;
   own.face = own.aim;
   if (own.kind === 'breaker') signOf(state)?.seams.told?.(state, ctx, fight, boss);
   own.attack = attack;
+  if (barred) return restInstead(state, ctx, fight);
   const tellS = tellOf(kit, own, card);
   let strikeS = card.strikeS ?? 0;
   let shape: Shape;
@@ -2021,7 +2187,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       const l = lungeFrom(state, ctx, fight, boss, c, boss.pos, own.aim);
       // The way-out check on the plain attack itself (l.145): no run, or no place clear of the lane in reach,
       // and the giant rests. A lunge of an inherited slot comes here checked, on this tick and for this lane
-      // (lungeHolds).
+      // (inheritedHolds).
       if (l === null || (!checked && !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(c, l))))) return restInstead(state, ctx, fight);
       return startLunges(state, ctx, fight, boss, c, l, tellS);
     }
@@ -2061,7 +2227,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
     case 'shove': {
       const fan = fanOf(boss, attack, kit, own.aim);
       // The way-out check on the plain attack itself (l.145): no place clear of the fan in reach, and the giant
-      // rests. A Hook of an inherited slot comes here checked, on this tick and for this fan (hookHolds).
+      // rests. A Hook of an inherited slot comes here checked, on this tick and for this fan (inheritedHolds).
       if (!checked && !wayOut(state, ctx, fight, kit, rider, tellS, fanMark(fan))) return restInstead(state, ctx, fight);
       shape = fan;
       break;
@@ -2313,7 +2479,10 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
     // The inherited move is tried when its When holds; otherwise the giant goes on walking up
     // (ENEMIES-behaviours.md l.103 "Try if rider is within 2.13 L in front ...; otherwise continue regular
     // giant approach"; l.152, the Giant Cut-in, the same words).
-    if (tries(state, ctx, fight, boss, move)) return;
+    // R89: where the land's rule may start before the giant's own try (ruleStart), the slot's first try is
+    // the loop's own on this same tick, after the rule is asked (runLoop, the walk up), and not this one.
+    const ruleFirst = step !== LAST_STEP && ctx.modules.enemies.landRuleStart !== undefined;
+    if (!ruleFirst && tries(state, ctx, fight, boss, move)) return;
     // The manager's addendum 010 (kit/addenda/010-a-giant-against-its-body.md), rule 4, which closes rule 6
     // of addendum 005: "On the first tick of that place the added attack starts if its card's When holds. If
     // it does not, the giant's inherited move is told in that place, with its own full tell, and the opening
@@ -2859,6 +3028,8 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       }
       own.endRing = -1;
       const card = attackOf(kit, own.attack as AttackName);
+      // R89: a giant's inherited attack is over; the land's rule is told where and how (ruleEnded).
+      ruleEnded(state, ctx, fight, boss);
       own.phase = 'recovery';
       own.until = tick + ctx.ticks(card.recoveryS);
       if (card.openRecovery) setOpen(state, ctx, fight, true, own.until);
@@ -2957,6 +3128,11 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
       boss.prev.y = boss.pos.y;
       boss.vel.x = 0;
       boss.vel.y = 0;
+      // A tick of the entry is the role's to speak in (role.ts, `entry`, optional: "a tick of the entry,
+      // before the role's loop is played"; ENEMIES-bosses.md l.227, "each entry key is held
+      // `boss_entry_key_s`"): asked on every tick of the entry; on its first, the tick the body is laid, it is
+      // asked where `begin` is (the loop is not played on that tick).
+      role.entry?.(state, ctx, fight, boss);
       return;
     }
     own.phase = 'role';
@@ -2978,6 +3154,11 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
     return;
   }
 
+  // R89: a step of the land's rule carries the body (carried): nothing of the giant's own on this tick.
+  if (carried(state, ctx, fight, boss)) return;
+
+  // The tick the last strike began, as it stood before a place of the loop may begin on this tick.
+  const struck = own.from;
   if (tick >= own.until) nextPhase(state, ctx, fight, boss);
 
   // A Pounce Chain tells its later lanes while the first is told and while it lunges and crouches.
@@ -2986,9 +3167,22 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   if (own.kind === 'breaker') stuns(state, ctx, fight, boss);
 
   switch (own.phase) {
-    case 'approach':
-      if (!tries(state, ctx, fight, boss, own.attack === '' ? inheritedOf(own) : own.attack)) walk(state, ctx, fight, boss);
+    case 'approach': {
+      const move = own.attack === '' ? inheritedOf(own) : own.attack;
+      // R89: the land's rule may start before the giant's own try (ruleStart). 'step': the rule holds the
+      // body from this tick, which is none of the slot's (carried); 'wait': no card begins on this tick and
+      // the giant walks on as ever.
+      const word = ruleStart(state, ctx, fight, boss, move);
+      if (word === 'step') {
+        own.until += 1;
+        break;
+      }
+      if (word === 'wait' || !tries(state, ctx, fight, boss, move)) walk(state, ctx, fight, boss);
+      // A card that begins on the tick its slot began (beginStep, where the rule is asked first) begins as
+      // one that the slot's first try began: the slot's own start is not kept in the strike's place.
+      else if (own.from === tick) own.from = struck;
       break;
+    }
     case 'rest':
       if (own.kind === 'breaker' && earns(state, ctx, fight, boss)) break;
       if (own.gives) giveGround(state, ctx, fight, boss);
