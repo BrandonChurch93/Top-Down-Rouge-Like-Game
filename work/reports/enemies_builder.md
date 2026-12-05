@@ -1,5 +1,109 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 5, 2026, 12:31 AM MT. D NEXT 1 (agent/enemies-next): the Plunderer's burst tests (O1331), the Burrower out of the separation, the O1298 measure pinned, postOf from the contract (O649); O224, O1302 and O1303 read
+
+MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine). Cut from D SLOT 1
+cc260154227df2dd8ccbd9689ab4a6d9b5e08f95; holds main f66c178ee9f7fc7c641195aee51167059aedc21a (T44 landed) by
+the merge f3b4a53f37ebc10468579925c8282dc85e8367cf, which is the tree of the whole run. Six commits of mine
+under the merge:
+
+1. THE PLUNDERER'S BURST, THE TESTS FIRST (the lead's order of 10:49 PM MT; ENEMIES-behaviours.md l.488,
+   l.492). 6419f0a0ac48768d39e6a1f3835664fe455b0be3 and a9b3dfee91fa04e1e8b57f186bcb36fa4faba4e2.
+   - THE READING: the burst does NOT break the kick against the plan. With the three names in the data a
+     fresh body with the rider inside the kick's 0.70 L stands inside the burst's 1.20 L, so it bursts on
+     its first tick (l.488, "Once within 1.20 L of the rider, can Sprint for `plunderer_burst_s`") and a
+     body whose "movement is ... already in a Sprint burst" kicks at no one (l.492). The kick then comes in
+     the rest (2.80 s of Run; the kick's tell, strike and recovery are 1.24 s), and the body bursts again
+     when the rest is over. Every red test was red because its bed laid a FRESH body at half the kick's
+     range. So the tests turn, and no rule of the game moves.
+   - WHAT TURNED: tests/sim/enemies/handbed.ts has `spendBurst(bed, e)`: the two clocks of the body's bag
+     as the hand leaves them at a burst's end, the rest the data's own; it writes nothing where the data
+     names no burst, so each test stands with the burst in the data and without it. The kick's beds of
+     plunderer.test.ts, m9, mark-none, rally-class and wayout lay it before the kick. plunderer-wayout.test.ts
+     is the weapons helper's: its yes by mail of 11:28 PM MT ("lay the two lines ... in your rev ... so one
+     sha holds all 15"); two lines of setup, no expect moved. plunderer.ts: `playOf` and `Play` exported for
+     the bed, the header says both readings; no other line of src.
+   - ONE NEW TEST (plunderer.test.ts): where the data names a burst the fresh body sprints its whole burst
+     with no warning, warns on the first tick of its Run, only runs to the rest's end however near the rider
+     is, and sprints again on the tick the rest is over; where the data names none it warns at once.
+   - MEASURED, the burst OFF (today's data): in the whole run below. MEASURED, the burst ON, on a scratch
+     merge of the pipeline's side branch origin/agent/data-views-plunderer
+     fc818e8b20b0373a3733edf6ba21ab6fc26536d9 (settings 0.7 and 2.8 read back; never pushed, deleted): on
+     6419f0a0 the quick list 169 of 170 files, 3,714 passed, 4 failed (the four of plunderer-wayout, not yet
+     turned), 1 skipped, END 11:35:24 PM MT; on a9b3dfee the seven files that name the kick (the six and
+     hands.test.ts): 117 of 117. The 16 reds before the turn, on a stand-in of the three names: the 15 the
+     pipeline named (m9 1, mark-none 1, plunderer 6, plunderer-wayout 4, rally-class 1, wayout 2) and one of
+     hands.test.ts that was my stand-in's own lack (the card's row), green on the true branch.
+   - NOT MEASURED: the whole run with the burst ON (the pipeline builder's, over this sha, as it wrote).
+     The director's and the real loop's tests of the gold runner were green with the burst ON in the quick
+     list above; what the burst does to a real chase of a gold runner (how often the kick still comes) is
+     UNKNOWN.
+2. THE BURROWER UNDER THE SOIL IS OUT OF THE SEPARATION, BOTH WAYS (the weapons helper's finding of 10:26 PM
+   MT and its pick, taken). b3eb5e308826586e455b412be7690372beb1b1bc (tests/sim/enemies/burrower-crowd.test.ts,
+   three tests, 2 of 3 red) and 60843b5003f5dab6b3edd57534fe48758f04e234 (the mend, src/sim/enemies/index.ts,
+   `separate`): a body under the soil is neither pushed by the bodies above it nor pushes them, and the
+   crowd's hold (`ai.wait`) is not laid on it. One PICK (ENEMIES-behaviours.md l.462, "Underground, body has
+   no contact and ordinary hits miss", names no crowd). The helper's second finding (a root laid in step 7 of
+   tick N stops the stride from tick N+2) is not acted on: no ask.
+3. THE O1298 MEASURE, PINNED. 28b6fc8f5d00913728961a47820c4e1c09b7118c, tests/sim/enemies/birth-walls.test.ts
+   (one test added to the file; red when the ring's clause of legalBirth is taken out, MEASURED). The question: does a brood's
+   circle laid before a ring locks bear a child past the ring's wall. MEASURED: 14 Splitters (regular and
+   elite, LA2 to LA8), 1,120 made deaths; 2,560 first circles, 1,536 of them past or across the wall's line
+   when the ring locked; 448 second circles (laid with the ring locked), 0 past; 1,472 children born, 0 past
+   or across the wall; 1,536 circles bore no child; the nearest child 0.0953 L inside the wall. COUNT: 0.
+   What follows (my pick): nothing to build. A circle cut off by a wall that locks later shows its harmless
+   cue and bears no child (told is not born for that circle); STATED: the warning's clearing spends such
+   circles before a fight anyway.
+4. O649. 65f97793be4c29c762e068450d50e0edfe39265c, src/sim/enemies/post.ts: `postOf` returns the contract's
+   `e.post`, and `Post` is the contract's `EnemyPost`. post.test.ts 15 of 15.
+5. READ, NOT BUILT (three one-line answers).
+   - O224, "Cinder Fall never at a called guard's death": ALREADY BUILT since ENEMIES 11 (0b509643):
+     `carries` (src/sim/enemies/landrule.ts l.193 to l.196) answers no for every form but 'regular' and
+     'elite', the boss's frame spawns its guards with form 'helper' (src/sim/boss/index.ts l.2422, read), and
+     tests/sim/enemies/cinder-fall.test.ts l.130 ("no pulse for a helper ...") is green in the whole run
+     below. So the todo at tests/sim/boss/warlord-la6.test.ts l.524 is free for its owner now.
+   - O1302, the Horse-Thief's hounds of land 7: the Flanker's card asks the start of the land's rule for
+     every body (src/sim/enemies/index.ts, rulesStart), and the rule's own start (glamour.ts,
+     carriesGlamour: the sample mapper's file) answers no for form 'helper'. So the hounds get NO copy: NOT
+     BUILT against the boss card LA7-gloaming-glade.md l.199 and ENEMIES-behaviours.md l.601 (glamour.ts
+     itself says NOT HERE at l.56).
+   - O1303, the carrier in a fight: the Queen's pair is no carrier by ENEMIES-lords.md l.558 ("G4 calls the
+     base Cut-in only, with no regular land rule"), built so. The one line to build for O1302 would stand in
+     glamour.ts (the sample mapper's), telling the Runner's hounds from the Queen's pair.
+6. MEASURED, THE QUICK LIST (tests/sim/enemies, tests/sim/director, engine-math, no-clock, land-rule-targets,
+   sound pairing and owed), the burst OFF, on 65f97793 (before the two commits of 1 and before the merge),
+   END 11:21:45 PM MT: 170 files passed, 3,717 tests passed, 1 skipped, 415 s. With the burst OFF after the
+   turn: the six files of the kick on the tree of 6419f0a0, 113 of 113; plunderer-wayout on a9b3dfee, 5 of 5. `npx tsc --noEmit` 0 on a9b3dfee
+   and on the merge f3b4a53f.
+7. MEASURED, THE WHOLE RUN, ALONE on the merge f3b4a53f (nothing beside it on the machine: I read mails and
+   source and polled the wait), niced: `npm test` 11:52:28 PM to
+   12:30:44 AM MT, 2,288 s, EXIT 0: 1,154 files, 1,154 passed, 0 failed; 18,488 tests: 18,390 passed, 0
+   failed, 6 expected fail, 78 skipped, 14 todo. `npm run build` after it, alone: EXIT 0.
+   A whole run on a9b3dfee (before main moved) was begun 11:36:16 PM and STOPPED by me at 11:52:01 PM MT when
+   T44 landed: thrown away, no count of it is used.
+8. DISK: 7.9 GB free of 25 GB at 12:31 AM MT (df). No clone or tree made for this rev beyond /tmp/wtm.
+
+PICKS: 171 in 23 files of mine on the merge (173 on D SLOT 1, one added here, and three of banner.ts fewer
+by main: the weapons helper's 1de44d0c, landed with T44, cites them as the manager's ruling); the one added: src/sim/enemies/index.ts, `separate` (ENEMIES-behaviours.md l.462): a
+Burrower under the soil is out of the separation both ways. To undo: its filter.
+
+CLOCK WARTS of the last hand-in, said: the heading of D SLOT 1 reads 11:04 PM (the clock read 11:03:31 PM);
+my two mails said 11:08 and 11:09 PM (the clock read 11:07:32 and 11:07:55 PM).
+
+NOT DONE: the pack mend and R130's fill (for the round after T45, ruled 11:12 PM MT; the pack's measure
+before the mend is in my mail of 11:08 PM: LA1.1, both bed seeds, the 8 s circle: 26 to 41 pursuing pairs
+under the 0.90 at every sampled tick, least 0.7268 and 0.6273 of the radii's sum); R89's door (O1332, the four calls of the
+contract's seam in the module's object: see QUESTIONS); O706 (no order); the O1035 count; ENEMIES 29 and O878 (not begun).
+
+QUESTIONS, each with my pick:
+- O1302: who builds the hounds' copy. My pick: the sample mapper, one line in its glamour.ts; I build
+  nothing in its file.
+- O1332 (R89's door: EnemiesModule.landRuleAim, landRuleStart, landRuleCarry, landRuleEnded in
+  src/sim/enemies/index.ts): the sample mapper's mail of 11:59 PM MT names the four lines its rules need
+  (agent/land-rules-giants 16548ad2) and says the door is mine. No module answers them on main (MEASURED by
+  git grep). My pick: I build the door red first in my next rev, for the round after T45, so that it lands
+  in one round with the boss's asking (the sample mapper's pick too); say so if it is wanted sooner.
+
 ## Dec 4, 2026, 11:04 PM MT. D SLOT 1 (agent/enemies-slot): the event-only flock's role place (O1100 question 2, ruled 8:57 PM MT)
 
 MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine). For T45. Cut from D MARCH 1
