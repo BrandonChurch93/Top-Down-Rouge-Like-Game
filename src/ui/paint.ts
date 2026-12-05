@@ -361,12 +361,15 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const watch = (redraw: () => void): (() => void) => { watchers.add(redraw); return () => { watchers.delete(redraw); }; };
   // The pictures asked for (`Kit.ask`): each is on its way, has come, or failed and waits for the next `hold`.
   const wanted = new Map<string, Promise<void>>();
+  // THE LATE ASKS (`Kit.late`): what a screen asked for inside a ride that the kit neither held nor had on its way.
+  const late: string[] = [];
   const ask = (address: string): void => {
     if (io === null || wanted.has(address)) return;
+    if (at === RIDE) late.push(address);
     wanted.set(address, load(io, address));
   };
   const asked = (): Promise<void> => Promise.all([...wanted.values()]).then(() => undefined);
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late };
 }
 
 /**
