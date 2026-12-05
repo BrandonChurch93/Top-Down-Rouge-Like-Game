@@ -3,6 +3,116 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## ROWS O1172 AND O1156: LEVEL 5 AND LEVEL 1 OF LAND 6, SEEDS 0 TO 3, NO RIDE WITHOUT AN END (Dec 5, 2026, 12:39 AM MT)
+
+The lead's order (the queue's first): after the Runner's mend of the boss roles builder (5efc5370) is on main,
+ride level 5 of land 6 on seeds 0 to 3 and the level of the pair of role bosses of land 6 with the expected
+rider, and name each ride's end and steps; a ride with no end at the step guard goes to the boss roles
+builder with its record. The level of the pair is LA6.1 (the Twin Forge-Wardens are its boss; its other fight
+is a giant), read from the screens builder's report (the Twins on LA6.1) and from the ride's own record (giant
+1, boss 1). No code in this commit: the report alone.
+
+RESULT: 64 rides, 64 ends, 0 at the step guard (bots/play.ts, STEP_GUARD times the level's length), 0 throws.
+Nothing goes to the boss roles builder.
+
+1. THE EXPECTED RIDER (the order's rider; a mortal one). MEASURED on the trial head 3934a37d, whose tree
+6e0ac467 is main f66c178e's own: `node bots/levels.mjs --levels LA6.5,LA6.1 --rider expected --seeds 4`, the
+four judged windows, 4 commands side by side, 11:35:34 to 11:42:41 PM Dec 4 (424.5 s), nothing else beside.
+Exit 1 by the command's own rule (a level "reached its own end" only on a clear): 32 of 32 rides ended, 0
+threw, 0 without an end.
+- LA6.5: 16 of 16 rides end in death, at 9,699 to 22,097 calls of step() (2:38 to 4:05 of the wave clock); 9
+  met the first fight, 1 won it; none lived to the Runner's fight. So the expected rider does not reach the
+  place of row O1156 at all. Why he falls so soon on LA6.5 is UNKNOWN to me (not asked, not examined).
+- LA6.1: 6 clears (seed 0 in all four windows; seed 2 on the iPad and the phone held sideways), each with the
+  giant and the Twins both won; 10 deaths, 8 of them before any fight (seeds 1 and 3, 7,210 to 11,011 calls)
+  and 2 after the giant fell and before the Twins' ring (seed 2, wide and upright phone). Every ride that
+  met the Twins won their fight.
+
+| Level | Window | Seed | End | Calls of step() | World ticks at the end | Fights met | Fights won | Bosses escaped |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA6.5 | wide | 0 | death | 18,351 | 18,171 | 1 | 0 | 0 |
+| LA6.5 | wide | 1 | death | 11,472 | 11,372 | 0 | 0 | 0 |
+| LA6.5 | wide | 2 | death | 15,448 | 15,268 | 1 | 0 | 0 |
+| LA6.5 | wide | 3 | death | 11,006 | 10,846 | 0 | 0 | 0 |
+| LA6.5 | ipad | 0 | death | 16,590 | 16,430 | 1 | 0 | 0 |
+| LA6.5 | ipad | 1 | death | 12,264 | 12,064 | 0 | 0 | 0 |
+| LA6.5 | ipad | 2 | death | 14,418 | 14,238 | 1 | 0 | 0 |
+| LA6.5 | ipad | 3 | death | 9,703 | 9,543 | 0 | 0 | 0 |
+| LA6.5 | phoneUpright | 0 | death | 21,908 | 21,586 | 1 | 1 | 0 |
+| LA6.5 | phoneUpright | 1 | death | 9,975 | 9,795 | 0 | 0 | 0 |
+| LA6.5 | phoneUpright | 2 | death | 17,205 | 17,005 | 1 | 0 | 0 |
+| LA6.5 | phoneUpright | 3 | death | 9,699 | 9,499 | 0 | 0 | 0 |
+| LA6.5 | phoneSideways | 0 | death | 16,288 | 16,088 | 1 | 0 | 0 |
+| LA6.5 | phoneSideways | 1 | death | 13,391 | 13,191 | 1 | 0 | 0 |
+| LA6.5 | phoneSideways | 2 | death | 22,097 | 21,917 | 1 | 0 | 0 |
+| LA6.5 | phoneSideways | 3 | death | 13,130 | 12,910 | 1 | 0 | 0 |
+| LA6.1 | wide | 0 | clear | 42,415 | 41,931 | 2 | 2 | 0 |
+| LA6.1 | wide | 1 | death | 10,647 | 10,487 | 0 | 0 | 0 |
+| LA6.1 | wide | 2 | death | 35,723 | 35,238 | 1 | 1 | 0 |
+| LA6.1 | wide | 3 | death | 10,574 | 10,394 | 0 | 0 | 0 |
+| LA6.1 | ipad | 0 | clear | 42,717 | 42,172 | 2 | 2 | 0 |
+| LA6.1 | ipad | 1 | death | 10,442 | 10,262 | 0 | 0 | 0 |
+| LA6.1 | ipad | 2 | clear | 44,705 | 44,098 | 2 | 2 | 0 |
+| LA6.1 | ipad | 3 | death | 10,842 | 10,702 | 0 | 0 | 0 |
+| LA6.1 | phoneUpright | 0 | clear | 42,562 | 42,036 | 2 | 2 | 0 |
+| LA6.1 | phoneUpright | 1 | death | 9,803 | 9,643 | 0 | 0 | 0 |
+| LA6.1 | phoneUpright | 2 | death | 40,227 | 39,661 | 1 | 1 | 0 |
+| LA6.1 | phoneUpright | 3 | death | 11,011 | 10,851 | 0 | 0 | 0 |
+| LA6.1 | phoneSideways | 0 | clear | 42,786 | 42,342 | 2 | 2 | 0 |
+| LA6.1 | phoneSideways | 1 | death | 8,401 | 8,261 | 0 | 0 | 0 |
+| LA6.1 | phoneSideways | 2 | clear | 43,981 | 43,353 | 2 | 2 | 0 |
+| LA6.1 | phoneSideways | 3 | death | 7,210 | 7,090 | 0 | 0 | 0 |
+
+2. THE RIDER KEPT ALIVE (not ordered; added because the mortal rider never reaches the Runner, and it is the
+rider of the ride with no end of row O1156). MEASURED on RIDERS-U 6ae3090b (main f66c178e's src and bots, not a
+byte of them moved; the record names commit 6ae3090b, tree a32c98dd): `node bots/levels.mjs --levels
+LA6.5,LA6.1 --rider kept-alive --seeds 4`, 12:26:12 to 12:38:21 AM Dec 5, nothing else beside, exit 0:
+"levels: PASS  2 of 2 levels reached their own end in every ride; 0 of 32 rides threw".
+- LA6.5: 16 of 16 clear, 42,477 to 45,059 calls of step(). Three bosses met in every ride; the Runner (the
+  second) fell in 7 rides and escaped in 9 (one `bossEscaped` each), and the ride went on to its end either
+  way. Seed 3, the seed of row O1156, clears in all four windows with all three bosses won (42,715, 43,271,
+  42,765 and 42,865 calls).
+- LA6.1: 16 of 16 clear, 38,718 to 39,369 calls of step(); the giant and the Twins won in every ride.
+
+| Level | Window | Seed | End | Calls of step() | World ticks at the end | Fights met | Fights won | Bosses escaped |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA6.5 | wide | 0 | clear | 44,011 | 43,142 | 3 | 2 | 1 |
+| LA6.5 | wide | 1 | clear | 42,828 | 41,879 | 3 | 2 | 1 |
+| LA6.5 | wide | 2 | clear | 43,313 | 42,321 | 3 | 3 | 0 |
+| LA6.5 | wide | 3 | clear | 42,715 | 41,500 | 3 | 3 | 0 |
+| LA6.5 | ipad | 0 | clear | 44,651 | 43,782 | 3 | 2 | 1 |
+| LA6.5 | ipad | 1 | clear | 42,938 | 42,008 | 3 | 2 | 1 |
+| LA6.5 | ipad | 2 | clear | 42,477 | 41,382 | 3 | 3 | 0 |
+| LA6.5 | ipad | 3 | clear | 43,271 | 42,093 | 3 | 3 | 0 |
+| LA6.5 | phoneUpright | 0 | clear | 44,304 | 43,435 | 3 | 2 | 1 |
+| LA6.5 | phoneUpright | 1 | clear | 42,854 | 41,783 | 3 | 2 | 1 |
+| LA6.5 | phoneUpright | 2 | clear | 43,707 | 42,818 | 3 | 2 | 1 |
+| LA6.5 | phoneUpright | 3 | clear | 42,765 | 41,551 | 3 | 3 | 0 |
+| LA6.5 | phoneSideways | 0 | clear | 45,059 | 44,230 | 3 | 2 | 1 |
+| LA6.5 | phoneSideways | 1 | clear | 43,246 | 42,154 | 3 | 2 | 1 |
+| LA6.5 | phoneSideways | 2 | clear | 43,094 | 42,122 | 3 | 3 | 0 |
+| LA6.5 | phoneSideways | 3 | clear | 42,865 | 41,672 | 3 | 3 | 0 |
+| LA6.1 | wide | 0 | clear | 39,233 | 38,302 | 2 | 2 | 0 |
+| LA6.1 | wide | 1 | clear | 38,779 | 37,748 | 2 | 2 | 0 |
+| LA6.1 | wide | 2 | clear | 38,980 | 37,988 | 2 | 2 | 0 |
+| LA6.1 | wide | 3 | clear | 38,832 | 37,800 | 2 | 2 | 0 |
+| LA6.1 | ipad | 0 | clear | 39,113 | 38,163 | 2 | 2 | 0 |
+| LA6.1 | ipad | 1 | clear | 38,833 | 37,822 | 2 | 2 | 0 |
+| LA6.1 | ipad | 2 | clear | 38,718 | 37,746 | 2 | 2 | 0 |
+| LA6.1 | ipad | 3 | clear | 38,929 | 37,877 | 2 | 2 | 0 |
+| LA6.1 | phoneUpright | 0 | clear | 39,039 | 38,048 | 2 | 2 | 0 |
+| LA6.1 | phoneUpright | 1 | clear | 39,057 | 38,026 | 2 | 2 | 0 |
+| LA6.1 | phoneUpright | 2 | clear | 39,080 | 38,088 | 2 | 2 | 0 |
+| LA6.1 | phoneUpright | 3 | clear | 39,084 | 38,052 | 2 | 2 | 0 |
+| LA6.1 | phoneSideways | 0 | clear | 39,099 | 38,168 | 2 | 2 | 0 |
+| LA6.1 | phoneSideways | 1 | clear | 38,901 | 37,870 | 2 | 2 | 0 |
+| LA6.1 | phoneSideways | 2 | clear | 39,369 | 38,418 | 2 | 2 | 0 |
+| LA6.1 | phoneSideways | 3 | clear | 39,111 | 38,059 | 2 | 2 | 0 |
+
+WHAT IS NOT SHOWN: the knight no one steers of row O1172 (the screens builder's ride) was not ridden; by the
+lead's ruling a pair that keeps its whole health under him is no fault by itself. The scratch records are
+/tmp/t36/la6-t44.json and /tmp/t36/la6k-main.json (never committed). PICKS: 0. DISK: 4.6 GB free of 25.
+
 ## THE 60 RIDES AT THE GATE ON THE LANDED MAIN f66c178e: THE BEFORE OF THE PACK MEND (Dec 5, 2026, 12:25 AM MT)
 
 The rev: one commit over main f66c178ee9f7fc7c641195aee51167059aedc21a (t44 landed; tree
@@ -97,6 +207,7 @@ say if the review must read the other.
 NOT MEASURED on this rev: the whole npm test and the build (no code in it). PICKS: 0 new in code; the two of
 the hand-in (the file's place bots/gate/, the last table = bots/out/LA1.1.md) stand by the lead's word of
 11:50 PM. NOT DONE: (B) the rows O1172 and O1156 (next); the AFTER of this table, on the pack mend's sha.
+
 ## AFTER RIDERS-T: ITS MEASURES, THE REPLAY PROOF OF T44, R126'S CUT CASE (Dec 4, 2026, 11:34 PM MT)
 
 No code and no ride in this commit: the report alone, over RIDERS-T 6b1cfa2bd04eb491f63fa8058dfbf5faa882860e.
