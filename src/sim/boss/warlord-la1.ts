@@ -31,6 +31,7 @@
 // The guards' smaller damage near the banner is the kit's (warlord.ts, `Enemy.takenMult`). The glow is out
 // while the role's bag says `toppled`.
 import type { BossFight, Json } from '../contract/index';
+import { sayMoment } from './beats';
 import { laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
 import { warlordOwn } from './warlord';
@@ -38,6 +39,9 @@ import type { WarlordSeams } from './warlord';
 
 /** The key of fight.own this signature keeps its state under. */
 export const STRIKE_THE_STANDARD_KEY = 'warlord.la1';
+
+/** The moment the standard topples, by its cue of the plan's sound list (beats.ts, sayMoment). */
+const TOPPLE = 'B051';
 
 export type StandardOwn = {
   /** The loop the standard last fell in; -1 before its first fall. */
@@ -79,11 +83,14 @@ export function strikeTheStandard(): Signature<WarlordSeams> {
       },
 
       /** Happens (l.149): when the bar is empty the standard topples, once a loop. */
-      struck(_state, ctx, fight, _body, _dealt, left) {
+      struck(_state, ctx, fight, body, _dealt, left) {
         const own = standardOwn(fight);
         const loop = warlordOwn(fight).loop;
         if (left > 0 || own.fell === loop) return null;
         own.fell = loop;
+        // "it topples" (l.149; game-plan/sound/cues.tsv, standard_topple, "signature or counter moment:
+        // Strike the Standard"): on the tick its bar is empty.
+        sayMoment(ctx, body, TOPPLE);
         return { openS: ctx.data.number('warchief.raise_open_s') };
       },
     },

@@ -136,6 +136,79 @@ const inward = (b: Box, side: Side, by: number): number => b[side] + (side === '
 /** The cards whose plan line names a ground mark (pipeline/GROUND-MARKS.tsv, as M9 reads it) and that lay a shape that hurts on the tick they begin. */
 const BOUND = PLAYS.filter((p) => attackCardLaysMark('elites', p.heading) && firstOf(p).length > 0);
 
+/**
+ * The cases of one card, the rider where the play has him: each side of the window, the paint's outset, the top
+ * strip and a part of the HUD, laid over the card's painted shape alone.
+ */
+function windowCases(p: Play): void {
+  for (const side of SIDES) {
+    it(`the window's side ${side} cuts the shape, and no tell begins; with the shape whole in sight it begins`, () => {
+      const shape = grown(round(toldOf(p)), PAINT);
+      const bed = set(p);
+      const hair = bed.e.radius;
+      const whole = open(bed);
+      // The side lies a hair inside the painted shape's own side.
+      show(bed.state, sideAt(whole, side, inward(shape, side, hair)));
+      expect(begins(bed, p.heading), 'the card does not begin').toBe(false);
+      expect(hurts(bed, p.heading), 'no mark of it is laid').toEqual([]);
+      expect(bed.keys().st, 'no wind-up').toBe('move');
+      expect(bed.held, 'no place of the land\'s count is taken').toBe(false);
+      // The window moves on, and the same body begins the card.
+      show(bed.state, whole);
+      expect(begins(bed, p.heading), 'with the shape whole in sight it begins').toBe(true);
+    }, LIMIT_MS);
+  }
+
+  it('the window holds every shape that hurts, but a side cuts the paint: no tell begins', () => {
+    const hurt = round(toldOf(p));
+    for (const side of SIDES) {
+      const bed = set(p);
+      // The side lies between the shape that hurts and the outline of its paint: half the outset past the shape.
+      show(bed.state, sideAt(open(bed), side, grown(hurt, half(PAINT))[side]));
+      expect(begins(bed, p.heading), `the side ${side}`).toBe(false);
+      expect(hurts(bed, p.heading)).toEqual([]);
+    }
+  }, LIMIT_MS);
+
+  it('the window is wide enough, but the top strip lies over a part of the shape: no tell begins', () => {
+    const shape = grown(round(toldOf(p)), PAINT);
+    const bed = set(p);
+    const hair = bed.e.radius;
+    const whole = open(bed);
+    // The strip reaches from the window's top to a hair inside the shape's top.
+    const strip = shape.y0 + hair - whole.y0;
+    expect(strip).toBeGreaterThan(0);
+    show(bed.state, sideAt(whole, 'y0', shape.y0 + hair), strip);
+    // The window itself holds the whole shape: only the strip hides a part.
+    expect(bed.state.view.y - half(bed.state.view.h)).toBeLessThan(shape.y0);
+    expect(begins(bed, p.heading), 'the card does not begin').toBe(false);
+    expect(hurts(bed, p.heading)).toEqual([]);
+    // The strip's lower edge a hair above the shape: it begins.
+    show(bed.state, sideAt(whole, 'y0', shape.y0 - hair), shape.y0 - hair - whole.y0);
+    expect(begins(bed, p.heading)).toBe(true);
+  }, LIMIT_MS);
+
+  it('a part of the HUD over the field lies over a corner of a painted shape: no tell begins; a hair off it, it begins', () => {
+    const boxes = toldOf(p).map((b) => grown(b, PAINT));
+    const bed = set(p);
+    const hair = bed.e.radius;
+    const whole = open(bed);
+    // The part: a rectangle from the window's upper left corner, as the rows of slots lie (R82), whose
+    // lower right corner lies a hair inside the upper left corner of the uppermost painted box.
+    const first = boxes.reduce((a, b) => (b.y0 < a.y0 ? b : a));
+    const part = (w: number, h: number): HudRect[] => [{ part: 'weapons', x: 0, y: 0, w, h }];
+    expect(first.x0).toBeGreaterThan(whole.x0);
+    expect(first.y0).toBeGreaterThan(whole.y0);
+    show(bed.state, whole, 0, part(first.x0 + hair - whole.x0, first.y0 + hair - whole.y0));
+    expect(begins(bed, p.heading), 'the card does not begin').toBe(false);
+    expect(hurts(bed, p.heading)).toEqual([]);
+    expect(bed.held, 'no place of the land\'s count is taken').toBe(false);
+    // The same part a hair short of the box on both sides: it lies over nothing of the shape.
+    show(bed.state, whole, 0, part(first.x0 - hair - whole.x0, first.y0 - hair - whole.y0));
+    expect(begins(bed, p.heading)).toBe(true);
+  }, LIMIT_MS);
+}
+
 describe('a card of a named elite begins only with its whole painted shape in the window, clear of the top strip and of the HUD\'s parts over the field (ENEMIES-behaviours.md l.37; O925)', () => {
   it('the cards held here are the cards that lay a shape that hurts on the tick they begin, and the Heavy Cleave is one', () => {
     expect(BOUND.length).toBeGreaterThan(half(PLAYS.length));
@@ -154,87 +227,18 @@ describe('a card of a named elite begins only with its whole painted shape in th
     }
   }, LIMIT_MS);
 
-  for (const p of BOUND) {
-    describe(p.heading, () => {
-      for (const side of SIDES) {
-        it(`the window's side ${side} cuts the shape, and no tell begins; with the shape whole in sight it begins`, () => {
-          const shape = grown(round(toldOf(p)), PAINT);
-          const bed = set(p);
-          const hair = bed.e.radius;
-          const whole = open(bed);
-          // The side lies a hair inside the painted shape's own side.
-          show(bed.state, sideAt(whole, side, inward(shape, side, hair)));
-          expect(begins(bed, p.heading), 'the card does not begin').toBe(false);
-          expect(hurts(bed, p.heading), 'no mark of it is laid').toEqual([]);
-          expect(bed.keys().st, 'no wind-up').toBe('move');
-          expect(bed.held, 'no place of the land\'s count is taken').toBe(false);
-          // The window moves on, and the same body begins the card.
-          show(bed.state, whole);
-          expect(begins(bed, p.heading), 'with the shape whole in sight it begins').toBe(true);
-        }, LIMIT_MS);
-      }
-
-      it('the window holds every shape that hurts, but a side cuts the paint: no tell begins', () => {
-        const hurt = round(toldOf(p));
-        for (const side of SIDES) {
-          const bed = set(p);
-          // The side lies between the shape that hurts and the outline of its paint: half the outset past the shape.
-          show(bed.state, sideAt(open(bed), side, grown(hurt, half(PAINT))[side]));
-          expect(begins(bed, p.heading), `the side ${side}`).toBe(false);
-          expect(hurts(bed, p.heading)).toEqual([]);
-        }
-      }, LIMIT_MS);
-
-      it('the window is wide enough, but the top strip lies over a part of the shape: no tell begins', () => {
-        const shape = grown(round(toldOf(p)), PAINT);
-        const bed = set(p);
-        const hair = bed.e.radius;
-        const whole = open(bed);
-        // The strip reaches from the window's top to a hair inside the shape's top.
-        const strip = shape.y0 + hair - whole.y0;
-        expect(strip).toBeGreaterThan(0);
-        show(bed.state, sideAt(whole, 'y0', shape.y0 + hair), strip);
-        // The window itself holds the whole shape: only the strip hides a part.
-        expect(bed.state.view.y - half(bed.state.view.h)).toBeLessThan(shape.y0);
-        expect(begins(bed, p.heading), 'the card does not begin').toBe(false);
-        expect(hurts(bed, p.heading)).toEqual([]);
-        // The strip's lower edge a hair above the shape: it begins.
-        show(bed.state, sideAt(whole, 'y0', shape.y0 - hair), shape.y0 - hair - whole.y0);
-        expect(begins(bed, p.heading)).toBe(true);
-      }, LIMIT_MS);
-
-      it('a part of the HUD over the field lies over a corner of a painted shape: no tell begins; a hair off it, it begins', () => {
-        const boxes = toldOf(p).map((b) => grown(b, PAINT));
-        const bed = set(p);
-        const hair = bed.e.radius;
-        const whole = open(bed);
-        // The part: a rectangle from the window's upper left corner, as the rows of slots lie (R82), whose
-        // lower right corner lies a hair inside the upper left corner of the uppermost painted box.
-        const first = boxes.reduce((a, b) => (b.y0 < a.y0 ? b : a));
-        const part = (w: number, h: number): HudRect[] => [{ part: 'weapons', x: 0, y: 0, w, h }];
-        expect(first.x0).toBeGreaterThan(whole.x0);
-        expect(first.y0).toBeGreaterThan(whole.y0);
-        show(bed.state, whole, 0, part(first.x0 + hair - whole.x0, first.y0 + hair - whole.y0));
-        expect(begins(bed, p.heading), 'the card does not begin').toBe(false);
-        expect(hurts(bed, p.heading)).toEqual([]);
-        expect(bed.held, 'no place of the land\'s count is taken').toBe(false);
-        // The same part a hair short of the box on both sides: it lies over nothing of the shape.
-        show(bed.state, whole, 0, part(first.x0 - hair - whole.x0, first.y0 - hair - whole.y0));
-        expect(begins(bed, p.heading)).toBe(true);
-      }, LIMIT_MS);
-    });
-  }
+  for (const p of BOUND) describe(p.heading, () => windowCases(p));
 });
 
-// THE RECTANGLE A LANE PRINTS (O925; BUILD-36, the lead's order of Dec 3, 2026, 5:27 PM MT, point 1: "a lane, a
-// lash and a strip print their card's rectangle as the contract's box"). The shape such a card is told with and
-// asked its way out for is the stand-in inside that rectangle (a capsule, round at its ends); the mark on the
-// ground is the rectangle (Hazard.mark.shape), square at its ends. Along the ground's axes the two fill one box.
-// On a slant the rectangle's corners lie past the stand-in's round ends, and the card's shape, "the full hurt
-// shape" of l.37, is the rectangle: "Charge lane", "Fissure strip" (ENEMIES-elites.md l.86, l.109, l.252). The
-// second measure of O925 (32 rides) found one such start: a Glamour Spear-Vault whose printed lane alone lay
-// under the top strip. So each card that prints a rectangle is played on a slant, and the window is laid between
-// the stand-in's paint and the rectangle's.
+// THE RECTANGLE OF A LANE (O925; BUILD-36, the manager, Dec 3, 2026, 4:54 PM MT: "a lane hurts, is checked for a
+// way out and is painted as its card's rectangle, square at its two ends"; the lead's order of Dec 4, 2026,
+// 9:30 PM MT, row O785: "the boxes in the stand-ins place"). The shape a rush, a lash and a strip is told with,
+// hurts with and asks its way out for IS its card's rectangle, the contract's box, and the mark on the ground
+// (Hazard.mark.shape) is that same box: no round stand-in lies inside it. Along the ground's axes a rectangle
+// and a round-ended lane fill one box, so the cases above cannot tell the two apart; on a slant the rectangle's
+// corners lie past a round end. The second measure of O925 (32 rides) found one such start: a Glamour
+// Spear-Vault whose printed lane alone lay under the top strip. So each card that prints a rectangle is played
+// on a slant: what it is told with is what it prints, and the window is bound by that rectangle's paint.
 
 /** An eighth of a turn: a count of the test, not of the game (the slant on which a rectangle's corners lie farthest past a round end). */
 const EIGHTH = Math.PI / 4;
@@ -246,87 +250,36 @@ const slant = (p: Play): Play => ({
     return { x: s.x * Math.cos(EIGHTH) - s.y * Math.sin(EIGHTH), y: s.x * Math.sin(EIGHTH) + s.y * Math.cos(EIGHTH) };
   },
 });
-/** The marks that hurt which the card lays on the tick it begins, each as it is printed on the ground: its footprint where it says one, its shape where it says none. */
-function printOf(p: Play): Box[] {
+/** The marks that hurt which the card lays on the tick it begins and that print a footprint of the contract's box. */
+function boxesOf(p: Play): Hazard[] {
   const bed = set(p);
-  expect(begins(bed, p.heading), `${p.heading} begins in the open`).toBe(true);
-  return hurts(bed, p.heading).map((h) => boxOf(h.mark?.shape ?? h.shape));
+  if (!begins(bed, p.heading)) return [];
+  return hurts(bed, p.heading).filter((h) => h.mark?.shape.kind === 'box');
 }
-/** How far `a` lies past `b` on a side, outward. */
-const past = (side: Side, a: Box, b: Box): number => (side === 'x0' || side === 'y0' ? b[side] - a[side] : a[side] - b[side]);
-/** The sides on which the printed paint lies past the paint of the shapes the card is told with. */
-const pastOn = (p: Play): Side[] => {
-  const told = round(toldOf(p));
-  const print = round(printOf(p));
-  return SIDES.filter((side) => past(side, print, told) > 0);
-};
-/** The cards that begin on the slant and whose printed footprint lies past their told shape there. */
-const PRINTS = BOUND.map(slant).filter((p) => begins(set(p), p.heading) && pastOn(p).length > 0);
+/** The cards that begin on the slant and print a rectangle there. */
+const PRINTS = BOUND.map(slant).filter((p) => boxesOf(p).length > 0);
 
-describe('a card whose mark prints its card\'s rectangle begins only with that whole painted rectangle in the window, clear of the top strip and of the HUD\'s parts (ENEMIES-behaviours.md l.37; BUILD-36; O925)', () => {
+describe('a card whose mark is its card\'s rectangle is told with that rectangle, and begins only with it whole and painted in the window, clear of the top strip and of the HUD\'s parts (ENEMIES-behaviours.md l.37; BUILD-36; O925; O785)', () => {
   it('the cards held here: a rush, a lash and a strip are among them, and the Spear-Vault the measure found', () => {
     const names = PRINTS.map((p) => p.heading);
     expect(names).toContain('Glamour Spear-Vault, Huntsman of the Glade');
     expect(names).toContain('Chain-Collar Lash, Houndmaster');
     expect(names).toContain('Horn-Toss Fissure, Obsidian Scarab-Guard');
-    // Along the ground's axes no card's print lies past its told shape: the cases above never met it.
-    for (const p of BOUND) expect(pastOn(p), p.heading).toEqual([]);
   }, LIMIT_MS);
 
   for (const p of PRINTS) {
     describe(`${p.heading}, on a slant`, () => {
-      /** The told shapes' paint and the print's paint, and a side of the window between the two and one as far past the print. */
-      const lines = (side: Side): { between: number; beyond: number } => {
-        const told = grown(round(toldOf(p)), PAINT);
-        const print = grown(round(printOf(p)), PAINT);
-        const gap = half(past(side, print, told));
-        expect(gap).toBeGreaterThan(0);
-        return { between: inward(print, side, gap), beyond: inward(print, side, -gap) };
-      };
+      it('the shape that is told and hurts is the printed rectangle itself, and the way out is asked for it', () => {
+        const marks = boxesOf(p);
+        for (const h of marks) expect(h.shape, 'the shape of the tell is the box it prints').toEqual(h.mark!.shape);
+        // The box round what the way out is asked for holds the box round every printed rectangle: no corner
+        // of a print lies past what is told, on any side.
+        const told = round(toldOf(p));
+        const print = round(marks.map((h) => boxOf(h.mark!.shape)));
+        for (const side of SIDES) expect(side === 'x0' || side === 'y0' ? told[side] - print[side] : print[side] - told[side], `how far the print lies past what is told on the side ${side}`).toBeLessThanOrEqual(0);
+      }, LIMIT_MS);
 
-      for (const side of pastOn(p)) {
-        it(`the window's side ${side} holds the stand-in's paint and cuts the printed rectangle's: no tell begins; with the rectangle whole in sight it begins`, () => {
-          const l = lines(side);
-          const bed = set(p);
-          const whole = open(bed);
-          show(bed.state, sideAt(whole, side, l.between));
-          expect(begins(bed, p.heading), 'the card does not begin').toBe(false);
-          expect(hurts(bed, p.heading), 'no mark of it is laid').toEqual([]);
-          expect(bed.keys().st, 'no wind-up').toBe('move');
-          expect(bed.held, 'no place of the land\'s count is taken').toBe(false);
-          show(bed.state, sideAt(whole, side, l.beyond));
-          expect(begins(bed, p.heading), 'with the rectangle whole in sight it begins').toBe(true);
-        }, LIMIT_MS);
-      }
-
-      if (pastOn(p).includes('y0')) {
-        it('the top strip lies over the printed rectangle alone: no tell begins; above it, it begins', () => {
-          const l = lines('y0');
-          const bed = set(p);
-          const whole = open(bed);
-          show(bed.state, sideAt(whole, 'y0', l.between), l.between - whole.y0);
-          // The window itself holds the whole print: only the strip hides a part.
-          expect(bed.state.view.y - half(bed.state.view.h)).toBeLessThan(l.beyond);
-          expect(begins(bed, p.heading), 'the card does not begin').toBe(false);
-          expect(hurts(bed, p.heading)).toEqual([]);
-          show(bed.state, sideAt(whole, 'y0', l.beyond), l.beyond - whole.y0);
-          expect(begins(bed, p.heading)).toBe(true);
-        }, LIMIT_MS);
-
-        it('a part of the HUD lies over the printed rectangle alone: no tell begins; clear of it, it begins', () => {
-          const l = lines('y0');
-          const bed = set(p);
-          const whole = open(bed);
-          // The part: from the window's upper left corner across its whole width, down to between the two paints.
-          const part = (h: number): HudRect[] => [{ part: 'weapons', x: 0, y: 0, w: whole.x1 - whole.x0, h }];
-          show(bed.state, whole, 0, part(l.between - whole.y0));
-          expect(begins(bed, p.heading), 'the card does not begin').toBe(false);
-          expect(hurts(bed, p.heading)).toEqual([]);
-          expect(bed.held, 'no place of the land\'s count is taken').toBe(false);
-          show(bed.state, whole, 0, part(l.beyond - whole.y0));
-          expect(begins(bed, p.heading)).toBe(true);
-        }, LIMIT_MS);
-      }
+      windowCases(p);
     });
   }
 });

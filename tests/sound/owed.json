@@ -1,42 +1,19 @@
 {
   "note": "The lines of the pairing (cue, trigger, key) of each middle boss that no ride of tests/sound/owed.test.ts asked for when this list was made: no ride asked for it (its sender is not there yet, or no ride reaches its act yet). The list only falls: a line is removed in the rev that brings its sender or its ride. Made with SOUND_OWED_WRITE=1.",
   "bosses": {
-    "LA1 Siege-Breaker Ogre": [
-      "B429 bossBeat enemy_la1_siege_breaker_ogre|B429"
-    ],
-    "LA1 Giant Gargoyle Hound": [
-      "B429 bossBeat enemy_la1_giant_gargoyle_hound|B429"
-    ],
-    "LA1 Fox Plunder-Rider": [
-      "B428 bossBeat enemy_la1_fox_plunder_rider|B428"
-    ],
     "LA1 Powder-Badger": [
-      "B031 attackBeat enemy_la1_powder_badger|Powder Ring|recovery",
-      "B437 bossBeat enemy_la1_powder_badger|B437"
-    ],
-    "LA1 Battlement Gargoyle": [
-      "B043 bossBeat enemy_la1_battlement_gargoyle|B043",
-      "B045 bossBeat enemy_la1_battlement_gargoyle|B045",
-      "B543 bossBeat enemy_la1_battlement_gargoyle|B543",
-      "B544 bossBeat enemy_la1_battlement_gargoyle|B544"
+      "B031 attackBeat enemy_la1_powder_badger|Powder Ring|recovery"
     ],
     "LA1 Skull-Banner Warchief": [
       "B051 bossBeat enemy_la1_skull_banner_warchief|B051",
       "B052 bossBeat enemy_la1_skull_banner_warchief|B052"
     ],
-    "LA2 Briar Huntmistress": [
-      "B428 bossBeat enemy_la2_briar_huntmistress|B428"
-    ],
     "LA2 Giant Briar Thrall": [
       "B114 attackBeat enemy_la2_giant_briar_thrall|Briar Snags|tell"
     ],
-    "LA2 Hollowmoon Owl": [
-      "B642 bossBeat enemy_la2_hollowmoon_owl|B642"
-    ],
     "LA3 Marsh-Gas Ferryman": [
       "B132 bossBeat enemy_la3_marsh_gas_ferryman|B132",
-      "B136 bossBeat enemy_la3_marsh_gas_ferryman|B136",
-      "B437 bossBeat enemy_la3_marsh_gas_ferryman|B437"
+      "B136 bossBeat enemy_la3_marsh_gas_ferryman|B136"
     ],
     "LA3 Toadback Smuggler": [
       "B150 bossBeat enemy_la3_toadback_smuggler|B150",
@@ -47,14 +24,8 @@
       "B148 bossBeat enemy_la3_drowned_bell_captain|B148"
     ],
     "LA4 Gold-Thief on a Sand Strider": [
-      "B196 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B196",
       "B201 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B201",
-      "B428 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B428",
       "B660 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B660"
-    ],
-    "LA4 Jackal Sun-Archer": [
-      "B172 bossBeat enemy_la4_jackal_sun_archer|B172",
-      "B428 bossBeat enemy_la4_jackal_sun_archer|B428"
     ],
     "LA4 Great Roc": [
       "B179 bossBeat enemy_la4_great_roc|B179",
@@ -63,19 +34,11 @@
     "LA5 Mammoth Bull": [
       "B233 bossBeat enemy_la5_mammoth_bull|B233"
     ],
-    "LA5 Draugr Sled-Robber": [
-      "B428 bossBeat enemy_la5_draugr_sled_robber|B428"
-    ],
     "LA5 Giant Glacial Ram": [
       "B247 bossBeat enemy_la5_giant_glacial_ram|B247"
     ],
-    "LA6 Giant Iron Juggernaut": [
-      "B429 bossBeat enemy_la6_giant_iron_juggernaut|B429"
-    ],
     "LA6 Ember Wyrm": [
-      "B261 bossBeat enemy_la6_ember_wyrm|B261",
-      "B429 bossBeat enemy_la6_ember_wyrm|B429",
-      "B590 bossBeat enemy_la6_ember_wyrm|B590"
+      "B429 bossBeat enemy_la6_ember_wyrm|B429"
     ],
     "LA7 Death's-Head Moth": [
       "B319 bossBeat enemy_la7_deaths_head_moth|B319"
@@ -85,14 +48,7 @@
       "B611 bossBeat enemy_la7_giant_gloam_hound|B611"
     ],
     "LA7 Spore Duchess": [
-      "B306 attackBeat enemy_la7_spore_duchess|Powder Ring|recovery",
-      "B437 bossBeat enemy_la7_spore_duchess|B437"
-    ],
-    "LA7 Hob Horse-Thief": [
-      "B428 bossBeat enemy_la7_hob_horse_thief|B428"
-    ],
-    "LA7 Lantern Courtier": [
-      "B428 bossBeat enemy_la7_lantern_courtier|B428"
+      "B306 attackBeat enemy_la7_spore_duchess|Powder Ring|recovery"
     ],
     "LA7 Giant Blackthorn Knight": [
       "B613 bossBeat enemy_la7_giant_blackthorn_knight|B613"
@@ -105,24 +61,8 @@
     "LA8 Arbiter of Rays": [
       "B368 bossBeat enemy_la8_arbiter_of_rays|B368"
     ],
-    "LA8 Seraph of the Long Watch": [
-      "B391 bossBeat enemy_la8_seraph_of_the_long_watch|B391",
-      "B437 bossBeat enemy_la8_seraph_of_the_long_watch|B437"
-    ],
-    "LA8 Treasury Chariot": [
-      "B428 bossBeat enemy_la8_treasury_chariot|B428"
-    ],
     "LA8 Smoke-Chain Bearer": [
-      "B668 bossBeat enemy_la8_smoke_chain_bearer|B668",
-      "B669 bossBeat enemy_la8_smoke_chain_bearer|B669"
-    ],
-    "every middle boss": [
-      "B007 bossBeat *|lastSeconds",
-      "B008 bossBeat *|sprint",
-      "B010 bossBeat *|B010",
-      "B430 bossBeat *|coins",
-      "B439 bossBeat *|gate",
-      "U004 bossBeat *|gate"
+      "B668 bossBeat enemy_la8_smoke_chain_bearer|B668"
     ]
   }
 }
