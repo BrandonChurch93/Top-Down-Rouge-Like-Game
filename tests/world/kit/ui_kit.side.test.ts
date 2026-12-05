@@ -215,10 +215,20 @@ describe('the pictures baked narrower', { timeout: READS_MS }, () => {
     expect(read).toBeGreaterThan(0);
   });
 
+  // THIS TEST'S TIME (KIT 30). It met its limit in a whole run: 61,509 ms against READS_MS of 60,000 in the sample
+  // mapper's whole `npm test` (alone on its machine, Dec 4 to 5, 2026, 11:57:28 PM to 12:42:34 AM MT), and 55,801 ms
+  // run alone right after; MEASURED on the kit's machine alone, the script by itself: 52,629 ms and 51,950 ms. The
+  // lead's word of 12:51 AM MT, Dec 5: raise the limit to what holds under a whole run's load, both times in this
+  // note. THE CAUSE WAS FOUND FIRST AND TAKEN OUT INSTEAD: the script's check encoded every narrowed file again (a
+  // lossless WebP at the encoder's slowest setting) and then held the files to the PIXELS, never to those bytes. A
+  // check makes the pixels only now (narrow/make.py, `make(encoded=False)`): 460 ms and 430 ms, MEASURED alone, so
+  // the 60,000 ms of a test that decodes pictures is over a hundred times the measure and is not lifted. The limit
+  // is named of this test's own, so that it is raised here alone, from a measure, should the script grow.
+  const NARROW_CHECK_MS = READS_MS;
   const pillow = spawnSync('python3', ['-c', 'import PIL, numpy'], { encoding: 'utf8' }).status === 0;
   it.skipIf(!pillow)('the kit\'s own script finds every narrowed file whole (the WebPs too: ends pixel for pixel, the run squeezed again and equal), where python3 with Pillow answers', () => {
     const ran = spawnSync('python3', [join(ROOT, SRC, 'narrow/make.py'), '--check'], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
     expect(ran.status, `${ran.stdout}${ran.stderr}`).toBe(0);
     expect(ran.stdout).toContain('whole');
-  });
+  }, NARROW_CHECK_MS);
 });

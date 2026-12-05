@@ -19,7 +19,7 @@
 // by cutoffOwn, clapperOwn and bankPlaces, downdraftOwn, forkOwn, breathOwn, crewOwn, cutLooseOwn, shadowOwn
 // and shadowOf, squareOwn, railsOwn, graftOwn, sprayOwn with sprayLines and threatens, quarrelOwn with
 // blindMid, looseDrumOwn (and its type Drum), followOwn with archesOf, acidOwn with ACID_CENTRE_IN, mirrorOwn,
-// hotSlabOwn, and their names BUCK_THE_DOWNDRAFT, FROST_BREATH, PLATFORM_CREW.
+// hotSlabOwn, standardOwn, and their names BUCK_THE_DOWNDRAFT, FROST_BREATH, PLATFORM_CREW.
 //
 // Three kinds of ride beside the blow and the short ride: the Titan's drum is pushed by the knight's steering
 // (state.rider.steer, the one thing of his the drum reads beside his place), so those rides set it as they
@@ -55,6 +55,7 @@ import { BUCK_THE_DOWNDRAFT, downdraftOwn } from '../../src/sim/boss/skylord-la4
 import { FROST_BREATH, breathOwn } from '../../src/sim/boss/skylord-la5';
 import { hotSlabOwn } from '../../src/sim/boss/skylord-la6';
 import { warlordOwn } from '../../src/sim/boss/warlord';
+import { standardOwn } from '../../src/sim/boss/warlord-la1';
 import { bankPlaces, clapperOwn } from '../../src/sim/boss/warlord-la3';
 import { forkOwn } from '../../src/sim/boss/warlord-la4';
 import { PLATFORM_CREW, crewOwn } from '../../src/sim/boss/warlord-la5';
@@ -344,6 +345,30 @@ function backwashPlan(r: Riding): Backwash | null {
     }
   }
   return best && best.far <= least + (radius - least) * HALF ? best : null;
+}
+
+/**
+ * The Warchief's planted standard is struck down: the knight at its foot, blows on its body (the role's part,
+ * warlordOwn().standard) until the signature's own state says it fell in this loop. The role reads what the
+ * standard lost when it next looks, so each blow is followed by a tick.
+ */
+function strikeStandard(r: Riding): void {
+  const standing = (): Enemy | undefined => {
+    const role = warlordOwn(r.fight());
+    if (role.toppled || standardOwn(r.fight()).fell === role.loop) return undefined;
+    return r.f.state.enemies.find((e) => e.id === role.standard && !e.gone && e.targetable);
+  };
+  r.until(() => standing() !== undefined, 'the standard stands, a target');
+  const loop = warlordOwn(r.fight()).loop;
+  r.act(() => {
+    for (let n = 0; n <= 1 / BLOW && standardOwn(r.fight()).fell !== loop; n++) {
+      const part = standing() ?? r.fail('the standard is no target any more, and has not fallen');
+      rideTo(r.f, at(part.pos, Math.atan2(part.pos.y - r.body().pos.y, part.pos.x - r.body().pos.x), part.radius));
+      boss.damage(r.f.state, r.f.ctx, part, { enemyId: part.id, amount: part.maxHp * BLOW, weapon: TEST_WEAPON, crit: false });
+      r.step();
+    }
+  });
+  r.made(standardOwn(r.fight()).fell === loop, 'the standard fell in this loop');
 }
 
 export const ACTS: readonly Act[] = [
@@ -736,6 +761,22 @@ export const ACTS: readonly Act[] = [
       r.made(!lies(), 'the slab is broken');
       // The smoke reached it: it drops where it hovered.
       r.made(skylordOwn(r.fight()).air === 'ground', 'the Wyrm is dropped to the floor');
+    },
+  },
+  {
+    cue: 'B051',
+    what: 'the Warchief: the knight at the foot of its planted standard, blows on the standard until it topples',
+    ride(r) {
+      strikeStandard(r);
+    },
+  },
+  {
+    cue: 'B052',
+    what: 'the Warchief: its standard struck down as above, and the Warchief left to run to it and heave it upright',
+    ride(r) {
+      strikeStandard(r);
+      r.act(() => r.until(() => warlordOwn(r.fight()).phase === 'raise', 'the Warchief heaves its standard upright'));
+      r.made(warlordOwn(r.fight()).phase === 'raise', 'the Warchief heaves its standard upright');
     },
   },
 ];

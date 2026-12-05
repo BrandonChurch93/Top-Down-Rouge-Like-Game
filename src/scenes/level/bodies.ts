@@ -3,9 +3,9 @@
 // its last hit; and the bodies that died, for as long as a painted death may take. A painter keeps no memory:
 // what it needs of a body's past, the scene hands it on the item. Everything here counts in ticks of the
 // rules and is moved once a tick, so the same run gives the same pictures at any picture rate.
-import { pickNumber, planTable, settingNumber } from '../../data/index';
+import { planTable, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
-import type { Enemy, EnemyPose, State } from '../../sim/contract/index';
+import type { Enemy, EnemyAct, EnemyPose, State } from '../../sim/contract/index';
 import { STATUS_FROZEN } from './kinds';
 import { RATIO } from './standin-style';
 
@@ -82,35 +82,45 @@ export function paintedHealthBarTop(r: number): number {
 }
 
 /**
- * How far sideways a body's direction must lean before it turns to that side, as a share of the direction's
- * length.
- * PICK (game-plan/BALANCE-feel.md l.519 gives `facing_flip_deadzone` for the knight's mount; the plan has no
- * line for an enemy's turn, and src/sim/contract/types.ts l.541 to l.545 give an enemy a way it faces and no
- * side): an enemy turns by the mount's dead zone, over the way its owner tells as over the way it moves. A
- * body that comes straight down the screen at the knight then keeps the side it had, where it flipped on
- * every tick its sideways part crossed zero.
+ * How far sideways an ENEMY's direction must lean before it turns to that side, as a share of the direction's
+ * length: the plan's `enemy_mirror_deadzone_share` (game-plan/ENEMIES-behaviours.md l.618: "of horizontal
+ * travel relative to total travel; inside it retain last clear side"). The lead's order of Dec 4, 2026,
+ * 10:49 PM MT, point 2: "THE PLAN'S LINE RULES and my ruling of Dec 3 falls ... for an ENEMY facingDeadShare
+ * reads enemy_mirror_deadzone_share (the mount keeps facing_flip_deadzone)". The mount's own dead zone is
+ * the rules' to read (src/sim/rider); the scene reads it nowhere. A body that comes straight down the
+ * screen at the knight keeps the side it had, where it would flip on every tick its sideways part crossed
+ * zero ("Flip once, not on every vertical step").
  */
 export function facingDeadShare(): number {
-  return settingNumber('facing_flip_deadzone');
+  return settingNumber('enemy_mirror_deadzone_share');
 }
 
 /**
- * The seconds from one turn of an ENEMY's body to its next, at the least: the data's pick
- * `enemy_turn_hold_s`, read by its name (pipeline/picks.where.tsv; the lead's order of Dec 3, 2026, 11:39 PM
- * MT: a pick may be a number the plan lends, here the plan's own value of `facing_flip_s`,
- * game-plan/BALANCE-feel.md l.520, as it stands before the row of the overrides).
- * PICK, RULED by the lead on Dec 3, 2026, 11:20 PM MT, point 1 ("AN ENEMY'S TURN STAYS AS IT IS TODAY. Its
- * hold between two turns keeps today's 0.10 s by a name of the scene's own"): until that day the hold read
- * the mount's `facing_flip_s`, the scene's pick for a thing the plan has no line for. The manager's BUILD-38
- * took that setting to no time for the RIDER ("A turn narrows the rider by nothing"; the plan narrows no
- * other body: ENEMIES-bosses.md l.220, ENEMIES-behaviours.md l.618), by one row of pipeline/OVERRIDES.tsv;
- * the enemies keep the plan's value, so that no enemy's picture changes. The scene types no number for it:
- * tests/scenes/level/seam-bodies.test.ts and flip-none.test.ts hold the read to the plan's line.
- * To undo: another name of the data.
+ * The seconds from one turn of an ENEMY's body to its next, at the least: the plan's `enemy_mirror_hold_s`
+ * (game-plan/ENEMIES-behaviours.md l.618: "with `enemy_mirror_hold_s` 0.12 s to prevent jitter"), by the
+ * same order. Until that day the hold read the data's pick `enemy_turn_hold_s` (the lead's ruling of Dec 3,
+ * 2026, 11:20 PM MT, which stood on the plan having no line for an enemy's turn; it has this one). The
+ * RIDER's flip is another setting (riderFlipS below) and is read by no enemy.
  */
 export function enemyTurnHoldS(): number {
-  return pickNumber('enemy_turn_hold_s');
+  return settingNumber('enemy_mirror_hold_s');
 }
+
+/** The act of a body in its wind-up (src/sim/contract/types.ts, EnemyAct.state). */
+const WIND_UP: EnemyAct['state'] = 'tell';
+
+/**
+ * The states of a body's act in which its side is locked (game-plan/ENEMIES-behaviours.md l.618: "Lock
+ * mirror choice during wind-up and strike, then allow it in recovery or movement"): the wind-up and the
+ * strike, by the contract's own words (EnemyAct.state). A body with no act moves.
+ * PICK (the line says the lock and not the step it falls on; the lead's word of Dec 4, 2026, 11:03 PM MT,
+ * point 2: YES): the wind-up's FIRST step, the first tick the scene sees the body in that wind-up, is the
+ * last step the ordinary rule runs (the dead zone and the hold); from the next tick to the strike's last
+ * the side stands. A turn the hold forbids on that first step is not made later in the wind-up. A strike
+ * the scene saw no wind-up of is locked from its first tick. To undo: BodyMoments.tick, the lines that read
+ * this list.
+ */
+export const TURN_LOCKED_STATES: readonly EnemyAct['state'][] = [WIND_UP, 'strike'];
 
 /**
  * The RIDER's flip in seconds: the data's `facing_flip_s` (game-plan/BALANCE-feel.md l.520), read by a name of
@@ -201,6 +211,8 @@ interface Memo {
   /** 0: not looked at yet (a body hit on the tick it was made). */
   facing: -1 | 0 | 1;
   turnedAt: number;
+  /** The first tick (EnemyAct.since) of the wind-up whose first step was looked at; undefined outside a wind-up and a strike. */
+  windSince: number | undefined;
   hitAt: number | undefined;
   since: number | undefined;
   radius: number;
@@ -216,6 +228,9 @@ interface Memo {
 
 /** The pose of a body aloft (src/sim/contract/types.ts, EnemyPose: "a Flier, a boss aloft"; its owner writes it each tick). */
 export const POSE_ALOFT: EnemyPose = 'air';
+
+/** The pose of a body under the ground (src/sim/contract/types.ts, EnemyPose: "'under' the ground (a Burrower)"). */
+export const POSE_UNDER: EnemyPose = 'under';
 
 /** A body that died, as the scene lists it for a painter. */
 export interface DeadBody {
@@ -261,7 +276,7 @@ export class BodyMoments {
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false, frozenSince: undefined, air: false };
+      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false, frozenSince: undefined, air: false };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
@@ -300,7 +315,7 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false, frozenSince: undefined, air: false };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false, frozenSince: undefined, air: false };
         this.memo.set(e.id, m);
       }
       m.seen = now;
@@ -319,6 +334,16 @@ export class BodyMoments {
         // The first look is no turn: the body may turn on its next tick.
         m.turnedAt = now - this.hold;
         continue;
+      }
+      // The side is locked through a wind-up and its strike (TURN_LOCKED_STATES): the wind-up's first step
+      // is the last the rule below runs.
+      const act = e.act;
+      if (act !== undefined && TURN_LOCKED_STATES.includes(act.state)) {
+        const first = act.state === WIND_UP && m.windSince !== act.since;
+        if (act.state === WIND_UP) m.windSince = act.since;
+        if (!first) continue;
+      } else {
+        m.windSince = undefined;
       }
       // The direction its owner tells (Enemy.facing); not told, the direction it moves in; standing, the
       // direction to the rider. The dead zone and the hold stand over all three.

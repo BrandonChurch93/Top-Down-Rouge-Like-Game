@@ -39,6 +39,8 @@ import { loadConfig } from './config-env.mjs';
 import { approvedNotChecked, m1State } from '../src/core/config.mjs';
 import { committedReplays } from './lib/replay-run.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
+import { holdBlobs, layBlobs } from './lib/git-hold.mjs';
+import { MARKS } from './marks.mjs';
 import { pictureFacts } from './lib/png.mjs';
 import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS, firstLaunchInput, routesOf, windowSpecs } from './playproof.mjs';
 import {
@@ -159,25 +161,56 @@ function rideCommand(R, words, m) {
 }
 
 /**
- * The plan's check of record, run on a copy (M7): what the check needs is laid from the commit under
- * out/work/ (so a clone that did not check research/ out lays it too: git fetches what it lacks), the check
- * is run there with the copy as its repo, and its fresh report is read beside the build's kept one
- * (work/gate/) and the plan's kept one of the commit (research/). Nothing is written in research/, in
- * game-plan/ or in work/.
+ * The copy the plan's check of record runs on (M7), laid from the commit under out/work/: what the check
+ * needs is listed from the commit's trees, the blobs this clone lacks are fetched by name and no other
+ * (tools/lib/git-hold.mjs: a clone that did not check research/ out lays it too, and never asks the remote
+ * for the rest of the tree, as `git archive` did), and the copy is laid from what the clone then holds. The
+ * plan's kept report is held with them and not laid: the check writes its own in that place.
+ * The gate calls this in its first minutes, so that M7, hours later, asks nothing of the remote.
  * @param {string} [root] the repo
- * @returns {{ shown: string, fault: string | null, code: number | null, seconds: number, stdout: string, stderr: string, fresh: string | null, kept: string | null, plan: string | null }}
+ * @param {boolean} [fetch] false: nothing is asked of the remote, and what the clone lacks is the fault
+ * @returns {{ shown: string, fault: string | null, files: number, bytes: number, missing: number, fetched: number, planFault: string | null }}
  */
-export function textCheckRun(root = at('.')) {
+export function textCheckLay(root = at('.'), fetch = true) {
+  const C = TEXT_CHECK;
+  const copy = `${root}/${C.copy}`;
+  rmSync(copy, { recursive: true, force: true });
+  mkdirSync(copy, { recursive: true });
+  const out = { shown: '', fault: null, files: 0, bytes: 0, missing: 0, fetched: 0, planFault: null };
+  const held = holdBlobs({ root, paths: C.needs, fetch });
+  out.missing = held.missing;
+  out.fetched = held.fetched;
+  const said = () => `the copy of the plan's check of record under ${C.copy}: ${out.files} files, ${out.bytes} bytes of ${C.needs.length} named paths of the commit; ${out.missing} of their ${held.asked} blobs were not in this clone, ${out.fetched} fetched by name${out.fault ? `; NOT LAID: ${out.fault}` : ''}`;
+  if (held.fault !== null) { out.fault = held.fault; out.shown = said(); return out; }
+  const laid = layBlobs({ root, entries: held.entries, copy });
+  out.files = laid.files;
+  out.bytes = laid.bytes;
+  out.fault = laid.fault;
+  // The plan's kept report: held, not laid. A report the commit does not hold is no fault here (M7 says so).
+  const plan = holdBlobs({ root, paths: [C.report], fetch });
+  if (plan.entries.length && plan.fault !== null) out.planFault = plan.fault;
+  out.shown = said();
+  return out;
+}
+
+/**
+ * The plan's check of record, run on a copy (M7): the copy is laid (textCheckLay), the check is run there
+ * with the copy as its repo, and its fresh report is read beside the build's kept one (work/gate/) and the
+ * plan's kept one of the commit (research/). Nothing is written in research/, in game-plan/ or in work/.
+ * @param {string} [root] the repo
+ * @param {ReturnType<typeof textCheckLay> | null} [first] what the gate's first minutes laid: given, the
+ *   remote is not asked again (the copy is laid anew from what the clone holds), and a fault of the first
+ *   minutes stands; not given, the copy is laid now, fetching by name what the clone lacks
+ * @returns {{ shown: string, fault: string | null, code: number | null, seconds: number, stdout: string, stderr: string, fresh: string | null, kept: string | null, plan: string | null, planFault: string | null }}
+ */
+export function textCheckRun(root = at('.'), first = null) {
   const C = TEXT_CHECK;
   const copy = `${root}/${C.copy}`;
   const shown = `${C.words.join(' ')} in ${C.copy}/${C.folder}/`;
-  const out = { shown, fault: null, code: null, seconds: 0, stdout: '', stderr: '', fresh: null, kept: null, plan: null };
-  rmSync(copy, { recursive: true, force: true });
-  mkdirSync(copy, { recursive: true });
-  const archive = spawnSync('git', ['archive', '--format=tar', 'HEAD', ...C.needs], { cwd: root, maxBuffer: 1024 * 1024 * 1024 });
-  if (archive.status !== 0) return { ...out, fault: `git archive HEAD of what it needs exit code ${archive.status ?? 'none'} (${String(archive.stderr ?? '').trim().split('\n').pop()?.slice(0, 160) ?? ''})` };
-  const laid = spawnSync('tar', ['-x', '-C', copy], { input: archive.stdout, maxBuffer: 16 * 1024 * 1024 });
-  if (laid.status !== 0) return { ...out, fault: `tar could not lay the copy under ${C.copy} (exit code ${laid.status ?? 'none'})` };
+  const out = { shown, fault: null, code: null, seconds: 0, stdout: '', stderr: '', fresh: null, kept: null, plan: null, planFault: null };
+  if (first && first.fault !== null) return { ...out, fault: first.fault };
+  const laid = textCheckLay(root, first === null);
+  if (laid.fault !== null) return { ...out, fault: laid.fault };
   const t0 = process.hrtime.bigint();
   // DK_REPO: the plan the check reads is the copy's. DK_CHECK_OUT unset: its two reports go to the copy's list/.
   const env = { ...process.env, DK_REPO: copy };
@@ -190,8 +223,9 @@ export function textCheckRun(root = at('.')) {
   const fresh = `${copy}/${C.report}`;
   if (existsSync(fresh)) out.fresh = readFileSync(fresh, 'utf8');
   if (existsSync(`${root}/${C.kept}`)) out.kept = readFileSync(`${root}/${C.kept}`, 'utf8');
-  const plan = spawnSync('git', ['show', `HEAD:${C.report}`], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const plan = spawnSync('git', ['show', `HEAD:${C.report}`], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, GIT_NO_LAZY_FETCH: '1' } });
   if (plan.status === 0) out.plan = plan.stdout;
+  else out.planFault = laid.planFault ?? first?.planFault ?? null;
   return out;
 }
 
@@ -742,6 +776,29 @@ const riding = phase === '1' || two;
 const p2 = { tests: [], testOut: '', m4: null, passes: null, seen: [], ride: null, scripts: null };
 const git = (...p) => spawnSync('git', p, { cwd: at('.'), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env: { ...process.env, GIT_NO_LAZY_FETCH: '1' } });
 
+// ---- The gate's first minutes: everything it asks of the remote and of the host, asked now.
+// A gate of phase 2 runs for hours and cannot count on the remote in its last one (Dec 5, 2026, 12:46 AM
+// MT: every call answered 407 in the fifth hour, and M7 and MARKS read FAIL by the clone alone). So, before
+// the build: the copy of M7 is laid; the files MARKS reads from the commit, those this clone did not check
+// out, are fetched by name; and the host's listing of the tree is read for M15. Each is said in a note
+// before the lines (no line of its own: the gate's lines are the plan's), and each line then reads what was
+// got here. (The lead's ruling of Dec 5, 2026, 1:06 AM MT, (a).)
+const first = { m7: null, marks: null, listing: null };
+{
+  const note = (text) => { console.log(`gate: (first minutes, ${mt()}) ${text}`); log.push(`===== first minutes, ${mt()}: ${text}`); };
+  if (two) {
+    first.m7 = textCheckLay();
+    note(first.m7.shown);
+    first.marks = holdBlobs({ root: at('.'), paths: [MARKS.ledger, ...MARKS.roots], only: (path) => !existsSync(at(path)) });
+    note(`what ${PHASE2.marks.command} reads from the commit and this clone did not check out: ${first.marks.entries.length} files; ${first.marks.missing} of their ${first.marks.asked} blobs were not in this clone, ${first.marks.fetched} fetched by name${first.marks.fault ? `; NOT HELD: ${first.marks.fault}` : ''}`);
+  }
+  const absent = git('ls-files', '-z').stdout.split('\0').filter(Boolean).filter((path) => !existsSync(at(path))).length;
+  if (absent && !a['no-remote']) {
+    try { first.listing = remoteSizes(); } catch (e) { first.listing = { fault: String(e.message ?? e).split('\n')[0] }; }
+    note(`the host's listing of the tree, for M15: ${first.listing.fault ? `NOT READ: ${first.listing.fault}` : `${first.listing.sizes.size} files of commit ${first.listing.commit}`} (${absent} tracked files are not checked out in this clone)`);
+  }
+}
+
 // ---- M1: the game builds and every test passes.
 function runWords(shown, argv) {
   const t0 = process.hrtime.bigint();
@@ -977,7 +1034,7 @@ if (two) {
   {
     const m = t('M7');
     const tests = readTests({ ...m, tests: testsOfMeasure(p2.tests, 'M7'), printed: printedBy(p2.testOut, 'M7') });
-    const run = textCheckRun();
+    const run = textCheckRun(at('.'), first.m7);
     log.push(`===== ${run.shown} exit code ${run.code ?? 'none'} (${run.seconds.toFixed(1)} s), ${mt()}`, run.stdout, run.stderr);
     const more = readTextCheck({ ...run, lastLine: lastLineOf(run.stdout, run.stderr), copy: TEXT_CHECK.copy, freshPath: `${TEXT_CHECK.copy}/${TEXT_CHECK.report}`, keptPath: TEXT_CHECK.kept, planPath: TEXT_CHECK.report });
     const read = withMore(tests, more);
@@ -1064,9 +1121,10 @@ if (two) {
   }
   // The files a sparse clone does not hold: their sizes are asked of the host (GitHub's tree listing,
   // through the gh command), never fetched. With --no-remote, or with no gh, they stay NOT MEASURED.
+  // The listing was read in the gate's first minutes (above): the host is not asked again here.
   let remote = null;
   if (absent && !a['no-remote']) {
-    try { remote = remoteSizes(); } catch (e) { remote = { fault: String(e.message ?? e).split('\n')[0] }; }
+    remote = first.listing ?? { fault: 'the listing was not asked for in the first minutes: no tracked file was missing then' };
     if (remote && !remote.fault) {
       for (const [path, bytes] of remote.sizes) {
         if (bytes > largest.bytes) largest = { path, bytes };
