@@ -4,6 +4,8 @@ Kept by giants_painter (Q3B) by the lead's word of Dec 4, 2026, 9:04 AM MT ("it 
 
 Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI), named in each call. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
+STATE, Dec 5, 2026, 6:40 AM MT (the lead's order of 3:53 AM MT, after T46's main 5c604899): `part.json` names the 27 keys and their 27 outline pairs, 54 frames; the 27 flash frames have left it, since the draw makes a key's white shape from the key's own frame (`src/world/bodies/flash.ts`). `flash/` stays in this folder, written by `derive.py` as before. `tests/world/bodies/big/regular.test.ts` holds it, red first (1 failed, 5 passed of 6 before the frames left; 6 passed after).
+
 STATE, Dec 4, 2026, 10:00 AM MT: ALL SEVEN SHEETS taken, the 27 keys cut, each with its outline pair and its flash, and `part.json` written in the bodies' builder's format. IN NO PACK and NOT IN THE GAME: packing is the sheets' builder's, and the code that plays the plan's column Heavy (`src/world/bodies/plan.ts`) is the bodies' builder's and had not landed at its 977a6dbb. WORKING PICTURES: what Brandon has not seen is not approved.
 
 SIZE, IN ONE LINE, FOR BRANDON (the lead's ruling of 9:21 AM MT): the body keeps ONE scale in all 27 keys, set so that the approved lunge EN2-2 is as long as the plan's drawn length; standing in his walk he is taller than his lunge is long, 479 to 487 px where the plan's length is 468 px at the source scale: 3 to 4 percent over the plan's length (the first walk's sheet stood 7 percent over; the walk in use is take 2).

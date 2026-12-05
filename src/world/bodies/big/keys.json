@@ -375,6 +375,31 @@
     "bowdown": 1,
     "hood": 1
    }
+  },
+  "body-la1-powder-badger": {
+   "pack": "la1",
+   "look": "enemy_la1_powder_badger",
+   "form": "boss",
+   "clips": {
+    "move": 4,
+    "rest": 3,
+    "open": 1,
+    "entry": 4,
+    "flinch": 3,
+    "death": 3,
+    "lob-tell": 3,
+    "lob-strike": 1,
+    "lob-rec": 2,
+    "hold": 3,
+    "roll-tell": 3,
+    "roll-strike": 1,
+    "watch": 1,
+    "clap": 1,
+    "soot": 1,
+    "ring-tell": 3,
+    "cough": 1,
+    "blast": 4
+   }
   }
  }
 }

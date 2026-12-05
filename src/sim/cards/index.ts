@@ -7,9 +7,8 @@
 // HandOverlay.landedAt (the contract's revision 1).
 import { proseNumber } from '../../data/index';
 import type { CardsModule, Ctx, DataId, HandCard, HandOverlay, InputEvent, State } from '../contract/index';
-import { dealHand, canReroll, isRankTarget, itemCard, legalPicks, refillItem, rerollItems, slotOf, withFallbacks } from './hand';
+import { dealHand, canReroll, isRankTarget, itemCard, legalPicks, place, refillItem, rerollItems, slotOf, withFallbacks } from './hand';
 import type { Deal } from './hand';
-import { kindOf } from './pool';
 import { xpNeed } from './xp';
 
 /** The loan of a Ride from the reveal schedule (exact-rules E1), for whoever lays the run's start: `RunStart.loan`. */
@@ -110,12 +109,10 @@ function grant(state: State, ctx: Ctx, item: DataId): void {
   const slot = slotOf(state, item);
   if (slot) {
     if (!isRankTarget(state, slot)) throw new Error(`"${item}" can take no rank now: it is at rank_cap, not in base form, banished or closed (exact-rules A5)`);
-    slot.rank += 1;
-  } else {
-    if (!legalPicks(state).includes(item)) throw new Error(`"${item}" is no legal new item now: it is out of the pool, banished, closed, or its row is full (exact-rules A3)`);
-    const row = kindOf(item) === 'weapon' ? state.build.weapons : state.build.relics;
-    row.push({ item, rank: 1, form: 'base', since: state.clock.tick, own: {} });
+  } else if (!legalPicks(state).includes(item)) {
+    throw new Error(`"${item}" is no legal new item now: it is out of the pool, banished, closed, or its row is full (exact-rules A3)`);
   }
+  place(state, item);
   ctx.modules.weapons.rebuild(state, ctx);
   checkHold(state);
 }
