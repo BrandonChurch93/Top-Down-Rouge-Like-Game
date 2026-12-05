@@ -23,7 +23,7 @@ import { AWAITED, HALVES, HOLDS, LAYOUTS, OFFERED, OVER_A_RUN, RIDE_OVER, ROOT, 
  * suite of the kit's tests names it. */
 const READS_MS = 60_000;
 
-type Part = { file: string; kind: string; size: [number, number]; hold?: string; copy_of?: string; well_mask?: string; states?: Record<string, string>; built_into?: string[]; awaited_by?: string[]; asked_by?: string[]; caps?: unknown; slice?: unknown; slice_pt?: number; floor?: string; fixed?: boolean };
+type Part = { file: string; kind: string; size: [number, number]; hold?: string; copy_of?: string; well_mask?: string; states?: Record<string, string>; built_into?: string[]; awaited_by?: string[]; asked_by?: string[]; caps?: unknown; slice?: unknown; slice_pt?: number; floor?: string; fixed?: boolean; narrowed?: unknown };
 type El = { part?: string; state?: string; icon?: string; floor?: string | false; children?: El[] };
 type KitRow = { original?: string; take?: string; kind?: string };
 
@@ -285,7 +285,8 @@ describe('one file for two rows of one original', { timeout: READS_MS }, () => {
       const one = parts[first]!;
       expect(one.copy_of, first).toBeUndefined();
       expect(files.has(one.file), one.file).toBe(true);
-      expect(sha(files.get(one.file)!)).toBe(sha(readFileSync(join(ROOT, SRC, kit[first]!.original!))));
+      // (A picture baked narrower, KIT 27, is not its original byte for byte: tests/world/kit/ui_kit.side.test.ts holds it.)
+      if (one.narrowed === undefined) expect(sha(files.get(one.file)!)).toBe(sha(readFileSync(join(ROOT, SRC, kit[first]!.original!))));
       for (const name of rest) {
         const row = parts[name]!;
         expect(row.file, name).toBe(one.file);

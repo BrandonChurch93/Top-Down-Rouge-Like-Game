@@ -196,9 +196,11 @@ describe('the wind-up by code on a regular\'s and an elite\'s stand-in', () => {
     // Two more items, right after the rider; the list is else as it was but for the bodies' own order.
     const rider = now.indexOf('rider');
     expect(now.slice(rider + 1, rider + 3)).toEqual(['windPart', 'windPart']);
-    // A body's status marks go with it (R62), so they are counted and the others are held to their order.
-    const notStatus = (k: string): boolean => k !== 'status';
+    // A body's status marks go with it (R62), and a solid that stands lies among the bodies and under every
+    // one that winds up (R93; solid-anchor.test.ts): both are counted, and the others are held to their order.
+    const notStatus = (k: string): boolean => k !== 'status' && k !== 'solid';
     expect(now.filter((k) => k !== 'windPart' && notStatus(k))).toEqual(before.filter(notStatus));
+    expect(now.filter((k) => k === 'solid').length).toBe(before.filter((k) => k === 'solid').length);
     expect(now.length).toBe(before.length + 2);
     expect(now.indexOf('shot')).toBeGreaterThan(rider + 2);
     expect(now.indexOf('shape')).toBeGreaterThan(rider + 2);

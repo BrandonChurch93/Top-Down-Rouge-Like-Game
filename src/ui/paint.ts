@@ -854,7 +854,8 @@ export class ScreenPainter {
       g = null;
       const shape = item.kind !== 'text' ? this.wellOver(item) : null;
       const inWell = shape !== null ? [new Shaped(shape, made)] : made;
-      const drawn = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, inWell)] : inWell;
+      const flipped = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, inWell)] : inWell;
+      const drawn = item.kind !== 'text' && item.turn !== undefined ? [turned(item.rect, item.turn, flipped)] : flipped;
       if (item.clip !== undefined) into.addChild(new Cut(item.clip, drawn));
       else for (const one of drawn) into.addChild(one);
     };
@@ -1386,6 +1387,20 @@ function mirrored(rect: Rect, flip: 'h' | 'v', drawn: readonly Container[]): Con
   holder.label = `flip:${flip}`;
   for (const one of drawn) holder.addChild(one);
   if (flip === 'h') { holder.scale.x = -1; holder.x = rect.x + rect.x + rect.width; } else { holder.scale.y = -1; holder.y = rect.y + rect.y + rect.height; }
+  return holder;
+}
+
+/**
+ * The pictures of an item turned about the middle of its box, by degrees clockwise on the screen (compose.ts
+ * `turn`, a layout's `rotate`); an item mirrored too is mirrored first and the mirrored holder turned.
+ */
+function turned(rect: Rect, degrees: number, drawn: readonly Container[]): Container {
+  const holder = new Container();
+  holder.label = `turn:${degrees}`;
+  for (const one of drawn) holder.addChild(one);
+  holder.pivot.set(rect.x + rect.width / 2, rect.y + rect.height / 2);
+  holder.position.set(rect.x + rect.width / 2, rect.y + rect.height / 2);
+  holder.angle = degrees;
   return holder;
 }
 
