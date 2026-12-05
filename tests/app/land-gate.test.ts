@@ -317,6 +317,7 @@ describe('R119, the second ruling, 5: when the view opens, TRY AGAIN holds the f
 
   it('from the Loadout, with the focus on RIDE OUT before the press', () => {
     const { core } = gated(makeCore());
+    core.openScreen('title', 'returning_main');
     for (const id of TO_LOADOUT) expect(core.act(id), id).toBe('screen');
     const focus = new Focus();
     focus.on(core.screen(), composed(core).controls);

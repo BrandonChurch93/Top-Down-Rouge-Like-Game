@@ -21,7 +21,7 @@ import type { BarKind } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
-import { PLATE_FORM, withPlate } from '../ui/land-refused';
+import { PLATE_FORM, plateView } from '../ui/land-refused';
 import { widthsOwed } from '../ui/own-words';
 import { committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import { iconWidth } from '../ui/beside';
@@ -290,16 +290,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The land of a level pressed is asked for (R119): the picture that stands stays and nothing of it can be
     // pressed, the look this page has for a screen that has not come (the PICK above).
     if (core.asking()) { stale = true; return; }
-    // The plate of a land that did not load lies over the screen before, which is laid as it stands.
+    // The view of a land that did not load is a screen of its own (R119, the second ruling of Dec 4, 2026,
+    // 6:16 PM MT: "the form's own floor, nothing of the screen before drawn under it, no dim layer"): it is laid
+    // from the kit's recovery panel alone (src/ui/land-refused.ts), and no layout is carried under its own name.
     const plated = core.refused() !== null;
-    const screen = plated ? core.under() : core.screen();
+    const screen = core.screen();
     const lay = core.layout();
     const pct = core.store.textSizePct();
     const moment = screen.moment ?? screen.id;
-    if (!hasLayout(screen.id, moment, lay.family, pct)) throw new Error(`The screen "${screen.id}/${moment}" has no layout for ${lay.family} at ${pct}%.`);
-    const file = loadedLayout(screen.id, moment, lay.family, pct);
+    const source = plated ? PLATE_FORM : { id: screen.id, moment };
+    if (!hasLayout(source.id, source.moment, lay.family, pct)) throw new Error(`The screen "${source.id}/${source.moment}" has no layout for ${lay.family} at ${pct}%.`);
+    const file = loadedLayout(source.id, source.moment, lay.family, pct);
     if (file === null) {
-      const load = loadLayout(screen.id, moment, lay.family, pct);
+      const load = loadLayout(source.id, source.moment, lay.family, pct);
       pending.add(load);
       void load.finally(() => pending.delete(load));
       // The picture of the screen before stays until the new one is laid; its controls do not: nothing of it can be pressed.
@@ -331,13 +334,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (held === null) owed = true;
       return held;
     };
-    let laid = bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
+    let laid = plated ? plateView(whole) : bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
     if (owed) { stale = true; return; }
-    if (plated) {
-      const form = borrow(PLATE_FORM.id, PLATE_FORM.moment, pct);
-      if (form === null) { stale = true; return; }
-      laid = withPlate(laid, form);
-    }
     // A binder that measures its own words asked for the widths' table before it had come (src/ui/own-words.ts,
     // G3's seam): the screen is not laid until it has, as with a sibling's file, and is laid again then.
     const table = widthsOwed();
@@ -376,7 +374,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };
     }
     const stands = `${screen.id}/${moment}`;
-    if (stands !== scrollOf) {
+    // The view of a land that did not load holds no list and moves none: after its BACK the screen the press
+    // came from stands as it stood, each list where it was.
+    if (!plated && stands !== scrollOf) {
       // A list begins at its top on every screen moment. A place that moves by its file's own word (the World Map
       // of the phones) stays where it stands through the moments of its screen: a land picked changes the moment,
       // and "A tap on a land in view does not move the map; the map moves only to bring a focused or newly opened
@@ -391,7 +391,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const key = JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
     if (key === composedKey) return;
     composedKey = key;
-    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
     // The composer asked the record's line ends of a word before the widths' table had come (src/ui/line-break.ts):
     // the words stand wrapped as before, and the screen is composed again when the table has come. draw() waits for it.
     const late = widthsOwed();

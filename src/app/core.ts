@@ -249,7 +249,7 @@ export interface Core {
   asking(): boolean;
   /** The level whose land did not load while the plate of it stands (src/ui/land-refused.ts); null else. */
   refused(): string | null;
-  /** The screen the plate stands over: `screen()` as it is with no plate. */
+  /** The screen the press came from, where the view's BACK leads: `screen()` as it is with no view of a land that did not load. */
   under(): ScreenNow;
   /** The page's answer to `onLandAsk`: the land stands and the ride pressed begins, or it does not and the plate stands. */
   landAnswer(stands: boolean): void;
@@ -573,6 +573,8 @@ export function createCore(options: CoreOptions): Core {
   // must stand ... If it still does not stand the level does not start and nothing of a ride is written. (b)
   // Then your plate of the kit's own parts stands over the screen before ... TRY AGAIN asks the door again, as
   // often as pressed." The page asks the door (`onLandAsk`, src/app/world.ts `ask`) and answers (`landAnswer`).
+  // The second ruling (6:16 PM MT): the plate is a view of its own, a screen (src/ui/land-refused.ts), and its
+  // BACK leads to the screen the press came from, which stands as it stood.
   // PICKS (the ruling says "the press that starts a level"):
   // 1. A tool's door is no press: `rideAt`, `startRun` and a ride played back begin at once, as before (a
   //    proof, a check and a record are made by them, and they name their own start).
@@ -589,7 +591,12 @@ export function createCore(options: CoreOptions): Core {
     landAsked = true;
     ask(level);
   }
-  /** The plate's two actions: the door asked again, and the way back to the Title. Every other control is the screen's under it, and takes nothing. */
+  /**
+   * The view's two actions: the door asked again, and the way back. No control of another screen is one of its own.
+   * BACK (the second ruling of Dec 4, 2026, 6:16 PM MT: "BACK leads ... to the screen the press came from ...
+   * after BACK the screen stands as it stood"): the view goes, and nothing of the screen the press came from
+   * was touched while it stood: its place, its view, its way back, a ride that ended under it.
+   */
   function actOnPlate(control: string): Taken {
     if (wanted === null) return 'none';
     if (control === TRY_AGAIN) {
@@ -602,12 +609,6 @@ export function createCore(options: CoreOptions): Core {
     if (control !== BACK) return 'none';
     wanted = null;
     plate = false;
-    // A ride that ended stands under the plate where Retry was the press: it is left, as its own way out leaves it.
-    if (sim !== null) { sim = null; ui = freshRunUi(); endPacksRun(); store.setHasSave(true); }
-    trail = [];
-    menu = at('title', titleMoment());
-    menuView = undefined;
-    aside = false;
     return 'screen';
   }
 
@@ -1453,7 +1454,7 @@ export function createCore(options: CoreOptions): Core {
       go();
     },
     onExport: null,
-    // The plate of a land that did not load stands over the screen before, and stays while the door is asked again.
+    // The view of a land that did not load is a screen of its own, and stays while the door is asked again.
     screen: () => (wanted !== null && plate ? at(LAND_REFUSED, PLATE_MOMENT) : beneath()),
     fixed: () => fixed !== null,
     openScreen(id, moment) {

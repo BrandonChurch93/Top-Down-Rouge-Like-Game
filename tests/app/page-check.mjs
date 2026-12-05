@@ -1537,6 +1537,12 @@ try {
         say(clicked && drawn === true && at.tick === null && JSON.stringify(at.controls) === JSON.stringify([AGAIN, 'back']) && inside && p.faults.length === 0,
           `${tag}: the plate stands with TRY AGAIN and the way back, each whole in the window, and no run: ${JSON.stringify({ clicked, drawn, screen: at.screen, tick: at.tick, controls: at.controls, inside, boxes, faults: p.faults })}`);
         if (stills) await p.page.screenshot({ path: `${out}/refused--${other}--plate.png` });
+        // The second ruling, 5: by the keys the ring stands on TRY AGAIN (a Tab a stop, never more of them than the view has controls).
+        let on = null;
+        for (let n = 0; on !== AGAIN && Array.isArray(boxes) && n <= boxes.length; n++) { await p.page.keyboard.press('Tab'); on = await p.run(() => window.game.focus()); }
+        await p.run(() => window.game.draw());
+        say(on === AGAIN, `${tag}: by the keys the focus stands on TRY AGAIN: ${JSON.stringify({ on })}`);
+        if (stills) await p.page.screenshot({ path: `${out}/refused--${other}--plate-keys.png` });
         await p.context.close();
       }
       // 2. The pack stands at the second asking: the ride begins and the player sees nothing of it.

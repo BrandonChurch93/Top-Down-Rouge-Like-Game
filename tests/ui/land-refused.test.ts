@@ -10,9 +10,10 @@
 // dim layer; composed, the floor fills the window and the two controls take a press.
 import './fit/limit-loop';
 import { describe, expect, it } from 'vitest';
+import { frameOf, padOf } from '../../src/ui/binders/codex_bestiary';
 import { compose } from '../../src/ui/compose';
-import { PLATE_FORM, PLATE_WORDS, plateView, TRY_AGAIN } from '../../src/ui/land-refused';
-import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import { PLATE_FORM, PLATE_NOTICE, PLATE_WORDS, plateView, TRY_AGAIN } from '../../src/ui/land-refused';
+import type { LayoutElement } from '../../src/ui/layouts';
 import { linesFallen, linesTold } from '../../src/ui/line-break';
 import { widths } from '../../src/ui/own-words';
 import { designBox, layoutWindow } from '../../src/ui/window-rule';
@@ -31,8 +32,10 @@ const BACK = 'back';
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const FILES = layoutsOf(PLATE_FORM.id).filter((held) => held.name.startsWith(`${PLATE_FORM.moment}_`));
 const said = (el: LayoutElement): string | null => (el.text !== undefined ? el.text : el.text_key !== undefined ? words(el.text_key, el.vars) : null);
-/** The sentences of the notice, each with its end. */
-const SENTENCES = PLATE_WORDS.notice.match(/[^.]+\./g)!.map((t) => t.trim());
+/** The sentences of the notice, in their order. */
+const SENTENCES = PLATE_WORDS.sentences;
+/** The view's words, in the order they are laid. */
+const SPOKEN = [PLATE_WORDS.head, ...SENTENCES, words(PLATE_WORDS.again), words(PLATE_WORDS.back)];
 
 describe('R119: the view of a land that did not load', () => {
   it('the form is carried for every family at every Text size', () => {
@@ -41,9 +44,10 @@ describe('R119: the view of a land that did not load', () => {
     for (const family of families) expect(FILES.some((held) => held.file.shape === family), family).toBe(true);
   }, READS_FILES_MS);
 
-  it('the notice is two sentences', () => {
-    expect(SENTENCES).toHaveLength(2);
-    expect(SENTENCES.join(' ')).toBe(PLATE_WORDS.notice);
+  it('the words are the second ruling\'s: the head, and a notice of two sentences', () => {
+    expect(PLATE_WORDS.head).toBe('LAND NOT LOADED');
+    expect(PLATE_NOTICE).toBe('This land could not be loaded. Nothing is lost.');
+    expect(SENTENCES).toHaveLength(PLATE_NOTICE.split('. ').length);
   });
 
   it.each(FILES.map((held) => [held.name, held] as const))('%s: the form\'s own floor and no dim layer; the words, each in its box, the head on one line; two controls and no third; inside the design box', (_name, held) => {
@@ -55,7 +59,7 @@ describe('R119: the view of a land that did not load', () => {
     expect(view.elements[0]!.bleed).toBe(true);
     expect(all.filter(({ el }) => el.dim !== undefined)).toEqual([]);
     const spoken = all.map(({ el }) => said(el)).filter((w): w is string => w !== null);
-    expect(spoken).toEqual([PLATE_WORDS.head, PLATE_WORDS.notice, words(PLATE_WORDS.again), words(PLATE_WORDS.back)]);
+    expect(spoken).toEqual(SPOKEN);
     for (const { el, who } of all) {
       const w = said(el);
       if (w === null) continue;
@@ -64,15 +68,33 @@ describe('R119: the view of a land that did not load', () => {
     }
     const pressed = all.filter(({ el }) => el.role !== undefined && el.control !== undefined).map(({ el }) => el.control);
     expect(pressed).toEqual([TRY_AGAIN, BACK]);
-    const [, panel, notice, again, back] = view.elements as [LayoutElement, LayoutElement, LayoutElement, LayoutElement, LayoutElement];
-    expect(view.elements).toHaveLength([panel, notice, again, back].length + 1);
+    const [, panel, ...under] = view.elements as [LayoutElement, LayoutElement, ...LayoutElement[]];
+    const [again, back] = under.slice(SENTENCES.length) as [LayoutElement, LayoutElement];
+    expect(under).toHaveLength(SENTENCES.length + [again, back].length);
     // The head stands on one line, in the form's own head box: the panel's crest, head and rule are the form's, not moved.
     const formPanel = held.file.elements.find((el) => el.name === panel.name)!;
     const head = panel.children!.find((el) => said(el) !== null)!;
     const formHead = formPanel.children!.find((el) => said(el) !== null)!;
-    expect(head.box).toEqual(formHead.box);
     expect(head.lines ?? 1).toBe(1);
-    expect(panel.children!.map((el) => el.box)).toEqual(formPanel.children!.map((el) => el.box));
+    expect([head.size, head.style]).toEqual([formHead.size, formHead.style]);
+    expect(panel.children!.filter((el) => el !== head).map((el) => el.box)).toEqual(formPanel.children!.filter((el) => el !== formHead).map((el) => el.box));
+    // PICK 3: the head's words are wider than the form's head box, so the head takes what lacks into the panel's
+    // padding, about its own middle, as high as it was; the padding left is not under the rule's least (the
+    // frame's band plus a quarter of S.pad_s, never under S.pad_s), and the word stands clear of the frame's corners.
+    expect(judge(formHead, held.file, PLATE_WORDS.head).fits).toBe(false);
+    const [hx, hy, hw, hh] = head.box as [number, number, number, number];
+    const [ox, oy, ow, oh] = formHead.box as [number, number, number, number];
+    expect([hy, hh]).toEqual([oy, oh]);
+    expect(hx + hw / 2).toBe(ox + ow / 2);
+    expect(hw).toBeGreaterThan(ow);
+    const frame = frameOf(panel)!;
+    const pad = padOf(held.file);
+    const [, , panelW, panelH] = panel.box as [number, number, number, number];
+    const left = Math.min(hx, panelW - hx - hw);
+    expect(left).toBeGreaterThanOrEqual(Math.max(frame.band + pad / [pad, pad, pad, pad].length, pad));
+    // No rivet under the word: its box meets none of the frame's four corner squares.
+    const corners = [[0, 0], [panelW - frame.corner, 0], [0, panelH - frame.corner], [panelW - frame.corner, panelH - frame.corner]] as const;
+    for (const [cx, cy] of corners) expect(hx < cx + frame.corner && hx + hw > cx && hy < cy + frame.corner && hy + hh > cy, `${held.name}: a corner at ${cx}, ${cy}`).toBe(false);
     // The panel stands inside the design box, in the form's own place: as wide, and about the same middle.
     const box = designBox(held.file.shape as Family);
     const [px, py, pw, ph] = panel.box as [number, number, number, number];
@@ -81,16 +103,18 @@ describe('R119: the view of a land that did not load', () => {
     expect(py + ph / 2).toBeCloseTo(fy + fh / 2, 0);
     expect(py).toBeGreaterThanOrEqual(box.y);
     expect(py + ph).toBeLessThanOrEqual(box.y + box.height);
-    for (const el of [notice, again, back]) {
+    for (const el of under) {
       const [x, y, w, h] = el.box as [number, number, number, number];
       expect(x >= px && x + w <= px + pw && y >= py && y + h <= py + ph, el.name).toBe(true);
     }
-    // No two of the notice and the buttons overlap, top to bottom.
-    const rows = [notice, again, back].map((el) => el.box as [number, number, number, number]);
-    for (let i = 1; i < rows.length; i++) expect(rows[i]![1]).toBeGreaterThanOrEqual(rows[i - 1]![1] + rows[i - 1]![3]);
+    // No two of the head's rule, the notice's sentences and the buttons overlap, top to bottom.
+    const rule = panel.children!.at(-1)!.box as [number, number, number, number];
+    const rows = [[px + rule[0], py + rule[1], rule[2], rule[3]], ...under.map((el) => el.box as [number, number, number, number])];
+    for (let i = 1; i < rows.length; i++) expect(rows[i]![1], under[i - 1]!.name).toBeGreaterThanOrEqual(rows[i - 1]![1]! + rows[i - 1]![3]!);
     // The foot of the panel under its last button is the form's own, under its last.
     const formLast = held.file.elements.at(-1)!.box as [number, number, number, number];
-    expect(py + ph - (rows[2]![1] + rows[2]![3])).toBeCloseTo(fy + fh - (formLast[1] + formLast[3]));
+    const lastRow = rows.at(-1)!;
+    expect(py + ph - (lastRow[1]! + lastRow[3]!)).toBeCloseTo(fy + fh - (formLast[1] + formLast[3]));
     // The file it was made of is not changed.
     expect(JSON.stringify(held.file)).toBe(before);
   }, READS_FILES_MS);
@@ -111,26 +135,36 @@ describe('R119: the view of a land that did not load', () => {
     expect(over.items[0]!.rect).toEqual(floor);
     // The words drawn are the view's and no other screen's.
     const drawn = made.items.flatMap((item) => (item.kind === 'text' ? [item.text.replace(/\s+/g, ' ')] : []));
-    expect(drawn).toEqual([PLATE_WORDS.head, PLATE_WORDS.notice, words(PLATE_WORDS.again), words(PLATE_WORDS.back)]);
+    expect(drawn).toEqual(SPOKEN);
   }, READS_FILES_MS);
 
   it.each(FILES.map((held) => [held.name, held] as const))('%s: the notice\'s sentences, each on its own line where the width holds it', (_name, held) => {
     const view = plateView(held.file);
-    const notice = view.elements.find((el) => said(el) === PLATE_WORDS.notice)!;
-    // The record's own line ends for the notice in its box (src/ui/line-break.ts), as the page draws them.
-    const lines = linesTold(notice, view, PLATE_WORDS.notice)!.map((t) => t.trim());
-    expect(lines.join(' ')).toBe(PLATE_WORDS.notice);
-    // Every sentence starts a line; and where a sentence is held by the width alone (it fits its box on one line), it is one line.
-    let at = 0;
-    for (const sentence of SENTENCES) {
-      expect(sentence.startsWith(lines[at]!), `${sentence}: ${JSON.stringify(lines)}`).toBe(true);
-      const alone = linesFallen(notice, view, sentence)!;
-      let taken = lines[at]!;
-      let n = 1;
-      while (taken !== sentence) { taken = `${taken} ${lines[at + n]!}`; n += 1; }
-      if (alone.length === 1) expect(n, `${sentence}: ${JSON.stringify(lines)}`).toBe(1);
-      at += n;
+    const formNotice = held.file.elements.find((el) => said(el) !== null && el.role === undefined)!;
+    const [, , fw, fh] = formNotice.box as [number, number, number, number];
+    const rows = view.elements.filter((el) => (SENTENCES as readonly string[]).includes(said(el) ?? ''));
+    expect(rows.map((el) => said(el))).toEqual(SENTENCES);
+    let foot: number | null = null;
+    for (const el of rows) {
+      const sentence = said(el)!;
+      const [, y, w, h] = el.box as [number, number, number, number];
+      // Each in the notice's own width, style and size, and under the one before: a sentence starts a line.
+      expect(w).toBe(fw);
+      expect([el.style, el.size]).toEqual([formNotice.style, formNotice.size]);
+      if (foot !== null) expect(y).toBe(foot);
+      foot = y + h;
+      // What a browser makes of the sentence alone in that width (the breaker with no rule on top): where that
+      // is one line, the width holds it, and it is laid on one line and drawn on one.
+      const alone = linesFallen(formNotice, view, sentence)!;
+      const told = linesTold(el, view, sentence);
+      if (alone.length === 1) {
+        expect(el.lines, sentence).toBe(1);
+        expect(told === null || told.length === 1, `${sentence}: ${JSON.stringify(told)}`).toBe(true);
+      } else expect(told, sentence).toHaveLength(el.lines!);
     }
-    expect(at).toBe(lines.length);
+    // Together about the middle of the notice's own box, moved as the panel's rows are.
+    const [, top] = rows[0]!.box as [number, number, number, number];
+    const moved = (view.elements.find((el) => el.control === TRY_AGAIN)!.box as number[])[1]! - (held.file.elements.find((el) => el.role !== undefined && said(el) !== null)!.box as number[])[1]!;
+    expect((top + foot!) / 2).toBeCloseTo((formNotice.box as number[])[1]! + moved + fh / 2, 0);
   }, READS_FILES_MS);
 });
