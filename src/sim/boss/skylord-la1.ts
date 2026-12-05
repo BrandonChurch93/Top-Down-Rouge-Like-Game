@@ -18,8 +18,8 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
-// WAITS FOR CONTRACT 3: the fallen block as a solid (skylord.ts, the same wait). The blocks stand in the
-// Skylord's bag and stop nobody yet; the lane ends at them all the same.
+// ON CONTRACT 3: the fallen block is a solid (skylord.ts, `raiseBlock`: a barrier of the field while it
+// lies). The blocks stand in the Skylord's bag too, and the lane ends at them.
 import { sayMoment } from './beats';
 import type { Signature } from './role';
 import { skylordOwn } from './skylord';

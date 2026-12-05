@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from 'vitest';
 // whole run on two cores has made a file many times slower. No number of the game.
 const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, levels, runnerLand, runnerStrongerSpill } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
 import { solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { Shape, Solid, Vec } from '../../../src/sim/contract/index';
@@ -550,6 +550,32 @@ describe('card R4, Cart Fishtail (the stronger form; l.587 to l.595)', () => {
     park(f);
     untilPhase(f, 'rest');
     expect(own(f).until - f.state.clock.tick).toBe(restTicks(f));
+  });
+
+  // Card R4, Recovery (l.593 "then thumps down, spilling extra coins"), land by land: the data's view
+  // runnerStrongerSpill names what each land's own card spills there, by the settings' names. A land whose
+  // card says the recovery "uses the same spill" (boss-cards/LA2-blackwood-weald.md l.172, the Hart's Shrine
+  // Swing) spills its kit health spill, pouches and coins both.
+  it.each(levels.map((l) => l.number))('in land %i the cart\'s recovery spills what the land\'s own card names for it (the data\'s view runnerStrongerSpill)', (land) => {
+    const f = roleFixture(runner, 'Runner', true, land);
+    const named = runnerStrongerSpill(`LA${land}`);
+    const pouches = named.settings.pouches === undefined ? 0 : n(f, named.settings.pouches);
+    const coins = named.settings.coins === undefined ? 0 : n(f, named.settings.coins);
+    // Every land's card names a thing spilt there: a view that named none would make this test say nothing.
+    expect(pouches + coins).toBeGreaterThan(0);
+    if (named.same) {
+      const of = runnerLand(`LA${land}`).runner;
+      expect(named.settings).toEqual({ pouches: `${of}.spill.pouches`, coins: `${of}.spill.coins` });
+    }
+    toCart(f);
+    untilPhase(f, 'strike', 'cart');
+    expect(f.calls.placed).toHaveLength(0);
+    untilPhase(f, 'recovery', 'cart');
+    const placed = f.calls.placed as { kind: string; gold: number; line: string }[];
+    expect(placed.filter((thing) => thing.line === 'pouch')).toHaveLength(pouches);
+    expect(placed.filter((thing) => thing.line === 'coin')).toHaveLength(coins);
+    for (const thing of placed) expect(thing).toMatchObject({ kind: 'coin', gold: n(f, thing.line === 'pouch' ? 'pouch' : 'coin') });
+    expect(own(f).spilt).toBe(pouches * n(f, 'pouch') + coins * n(f, 'coin'));
   });
 
   it('with no way out of its cone, the Knife Flick is played in its place', () => {
@@ -1515,4 +1541,17 @@ describe('the Runner\'s moments (game-plan/sound/cues.tsv; SOUND.md l.169)', () 
   // The cue's row: "faster as the bar empties". The plan names no rate of it: nothing is built
   // (the lead's standing order: an unnamed number stays off behind a test marked todo).
   it.todo('the escape bar ticks "faster as the bar empties" (game-plan/sound/cues.tsv, the Runner\'s escape bar): the plan names no rate');
+});
+
+// The time out of reach (ENEMIES-bosses.md, LR63): every land's Runner has a setting of its own for it, and
+// the data's view runnerLand names the Runner's word the setting opens with. Two cards (the Hart's, LA2 l.172,
+// and the Smuggler's, LA3 l.173: "unreachable time is zero (LR63)") write no name in their own words; the
+// data names both all the same (`hart.unreachable_max_s`, `smuggler.unreachable_max_s`), and the kit reads
+// every land's by its name.
+describe('the Runner\'s time out of reach, land by land (LR63)', () => {
+  it.each(levels.map((l) => l.number))('in land %i the kit holds the land\'s own unreachable_max_s, read by the name of the data\'s view runnerLand', (land) => {
+    const f = roleFixture(runner, 'Runner', true, land);
+    const name = `${runnerLand(`LA${land}`).runner}.unreachable_max_s` as Parameters<typeof f.data.number>[0];
+    expect(f.kit.unreachableMaxS).toBe(f.data.number(name));
+  });
 });

@@ -135,6 +135,11 @@ export class WorldBoot {
   private coming: Promise<void> | null = null;
   /** The ride's list as it was last told, and its coming while a ride that begins waits for it. */
   private listed: string | null = null;
+  /**
+   * The family of the window the page last said (src/ui/paint.ts `WindowTeller`: the kit reads the family at its
+   * first use and at every telling); null until the page first says one.
+   */
+  private family: string | null = null;
   private listing: Promise<void> | null = null;
   /** The land asked for has answered. */
   private entered = false;
@@ -303,10 +308,21 @@ export class WorldBoot {
    * its slot's picture and no hand waits. Easiest to undo: `listing` out of `entering`.
    * `run` after `over` with the same list (a screen behind the pause is shut): the ride's pictures never went,
    * nothing is waited for. `run` with no list is the telling of a kit that speaks none: as before, not waited.
+   * THE WINDOW'S FAMILY (`family`; kit/REQUESTS.md R132, the helper's word of Dec 5, 2026, 4:13 AM MT: "tell
+   * `hold('menus')` again when the window's family changes (a turn)"): a row of the kit may be one family's alone
+   * (the Title's painting), and the kit reads the family at each telling. The page says the family with every
+   * asking; where it is another than the last and the menus stand, the menus are told AGAIN and waited for as
+   * at their first telling (the kit lets the old family's painting go and takes the new). The first family said
+   * is the one the kit loaded in: nothing is told. Inside a ride and at the time over one a change tells
+   * nothing: no row of those times is a family's alone, and the menus told after it read the family then.
+   * A caller that says no family is as before.
    */
-  holds(kit: TakesHold, word: Hold, asked?: readonly string[]): Promise<void> | null {
+  holds(kit: TakesHold, word: Hold, asked?: readonly string[], family: string | null = null): Promise<void> | null {
     const list = word !== 'run' || asked === undefined ? null : asked.join('\n');
-    if (word === this.held && (word !== 'run' || list === this.listed)) return null;
+    // A TURN AT THE MENUS (`family`, above): the window's family is another than the one last said.
+    const turned = family !== null && this.family !== null && family !== this.family;
+    if (family !== null) this.family = family;
+    if (word === this.held && (word !== 'run' || list === this.listed) && !(turned && word === 'menus')) return null;
     const from = this.held;
     const fresh = list !== this.listed;
     this.held = word;

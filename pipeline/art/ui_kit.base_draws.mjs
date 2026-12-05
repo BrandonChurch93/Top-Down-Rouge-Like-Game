@@ -43,6 +43,8 @@ const STORES = 'game-plan/STORES.md';
 const RULES = 'src/data/ui/rules.json';
 /** The knob the record's composer lays on a slider and on a toggle (compose.py l.1311, l.1319). */
 const KNOB = 'knob.round';
+/** What tests/world/kit/stills.mjs `--as` takes from an element it answers as a part (its `BY_CODE`). */
+const AS_BY_CODE = ['fill', 'stroke', 'stroke_w', 'cut'];
 /** How a draw was measured, the surest first: one of the surer kind is kept before a larger of a less sure. */
 export const HOW = ['composed', 'stand-in', 'role'];
 /** The plan's sentence of the phones' two captures, and of the iPad's (game-plan/STORES.md section 9). */
@@ -52,6 +54,18 @@ const STORES_IPAD = /The iPad's are captured sideways, at (\d+) by (\d+) px/;
 const FILM_TIMES = 2;
 /** The four judged windows are of this kind; the others are named by where they come from. */
 export const KINDS = ['judged', 'stores', 'film'];
+/** The word of a place that is a line of words with the icon beside it (the line's box, not the icon's). */
+export const WORDS = 'words';
+/**
+ * A PLATE DRAWN WITH NO RUN LEFT (the lead's yes of Dec 5, 2026, 5:12 AM MT: "the test that lists every place
+ * where a plate of the kit is drawn with no run left"). The painter's rule (src/ui/kit-register.ts `lay`: "A box
+ * smaller than its corners draws them smaller, so no corner lies over another") gives a plate the scale of its
+ * box's height, and a smaller one where the box is narrower than its two caps at that scale: then the caps are
+ * squeezed and meet, the last column of the left against the first of the right, with nothing of the run between
+ * (found on the sheet of the enlarged pictures: a step in the gold band of the plain dark pill). `NONE`: the run
+ * left in px of the picture under which there is none (the sum is of floats; no size of the game).
+ */
+const NONE = 1e-6;
 
 /** The windows the game is shown or recorded in, each as the window rule lays it. */
 function windowsOf(root, W) {
@@ -81,9 +95,13 @@ function windowsOf(root, W) {
 }
 
 /**
- * @returns {Promise<{ windows: { name: string, kind: string, family: string, pxPerUnit: number }[], draws: Map<string, { judged: Draw | null, all: Draw | null, shown?: [number, number] }> }>}
- * where a Draw is { scale, window, layout, how }: the largest scale of the file in the judged windows, and in all
- * (of the surest kind of measure there is for it, HOW).
+ * @returns {Promise<{ windows: { name: string, kind: string, family: string, pxPerUnit: number, width: number, height: number }[], draws: Map<string, { judged: Draw | null, all: Draw | null, shown?: [number, number] }> }>}
+ * where a Draw is { scale, window, layout, how, rect? }: the largest scale of the file in the judged windows, and in all
+ * (of the surest kind of measure there is for it, HOW); `windows` holds the same for each window by its name,
+ * `rect` is the box of the element that draws it there, in px of the window, where the page gives it a place, and
+ * `places` every layout that gives it a place (its largest there), by the window's name and the layout's.
+ * `plates`: every place a composed page draws a plate not turned ({ part, window, kind, layout, rect, scale: a px of the picture drawn as so many of the window, run: the px of the picture left between its caps }).
+ * `noRun`: every place a composed page draws a plate with no run left between its caps ({ part, file, window, kind, layout, rect: the element's box in px of the window }).
  */
 export async function drawsOf(root, made) {
   const server = await createServer({ configFile: join(root, 'vite.config.ts'), root, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, watch: null, ws: false }, optimizeDeps: { noDiscovery: true, include: [] } });
@@ -99,31 +117,43 @@ export async function drawsOf(root, made) {
     const windows = windowsOf(root, W);
     const fileOf = (address) => address.slice(K.PACK.length);
     const draws = new Map();
+    // (Every place a composed page draws a plate with no run left: NONE above. A turned plate is not read: none is drawn so.)
+    const noRun = [];
+    const plates = [];
     const sizes = JSON.parse(readFileSync(join(root, RULES), 'utf8')).shapes;
     let how = HOW[0];
-    const keep = (file, scale, win, layout, shown) => {
+    const keep = (file, scale, win, layout, shown, rect, words = false) => {
       if (!(scale > 0)) return;
-      const d = draws.get(file) ?? { judged: null, all: null };
-      const at = { scale, window: win.name, layout, how };
+      const d = draws.get(file) ?? { judged: null, all: null, windows: {} };
+      // (`rect`: the box of the element that draws it, in px of the window, where the page gives it one: a proof finds the picture on a still by it.)
+      // (`in: 'words'`: an icon beside a line of words: the box is the line's, the icon stands somewhere in it.)
+      const at = { scale, window: win.name, layout, how, ...(rect ? { rect: [rect.x, rect.y, rect.width, rect.height] } : {}), ...(rect && words ? { in: WORDS } : {}) };
       const more = (was) => was === null || HOW.indexOf(how) < HOW.indexOf(was.how) || (how === was.how && scale > was.scale);
       if (win.kind === KINDS[0] && more(d.judged)) d.judged = at;
       if (more(d.all)) d.all = at;
+      if (more(d.windows[win.name] ?? null)) d.windows[win.name] = at;
+      // Every layout that gives it a place, by window: the largest of each.
+      if (rect) { const key = `${win.name}\n${layout}`; const was = (d.places ??= {})[key]; if (was === undefined || scale > was.scale) d.places[key] = at; }
       if (shown) d.shown = [Math.max(d.shown?.[0] ?? 0, shown[0]), Math.max(d.shown?.[1] ?? 0, shown[1])];
       draws.set(file, d);
     };
     /** The scale of a floor's tiles and how far into the file they reach. */
-    const tiled = (address, tiles, win, layout) => {
+    const tiled = (address, tiles, win, layout, rect) => {
       if (tiles.length === 0) return;
       const t = tiles[0];
-      keep(fileOf(address), t.rect.width / t.source.width, win, layout, [Math.max(...tiles.map((x) => x.source.x + x.source.width)), Math.max(...tiles.map((x) => x.source.y + x.source.height))]);
+      keep(fileOf(address), t.rect.width / t.source.width, win, layout, [Math.max(...tiles.map((x) => x.source.x + x.source.width)), Math.max(...tiles.map((x) => x.source.y + x.source.height))], rect);
     };
-    const laid = (piece, rect, win, layout) => {
+    // (`place`: the box a proof finds the picture by; null where the page gives it none; `words`: the box is a line of words' and the icon stands in it.)
+    const laid = (piece, rect, win, layout, place = rect, words = false) => {
       const l = K.lay(register, piece, rect);
-      if (l.kind === 'slices') keep(fileOf(l.address), l.scale, win, layout);
-      else if (l.kind === 'whole') { const row = register.parts[l.part]; const [w, h] = row.turned === true ? [row.size[1], row.size[0]] : row.size; keep(fileOf(l.address), Math.max(l.width / w, l.height / h), win, layout); }
-      else if (l.kind === 'tiles') tiled(l.address, l.tiles, win, layout);
+      const box = place ?? undefined;
+      if (l.kind === 'slices') keep(fileOf(l.address), l.scale, win, layout, undefined, box, words);
+      if (l.kind === 'slices' && how === HOW[0] && register.parts[l.part].kind === 'plate' && register.parts[l.part].turned !== true) plates.push({ part: l.part, window: win.name, kind: win.kind, layout, rect: [rect.x, rect.y, rect.width, rect.height], scale: l.scale, run: l.width - l.cut.left - l.cut.right });
+      if (l.kind === 'slices' && how === HOW[0] && register.parts[l.part].kind === 'plate' && register.parts[l.part].turned !== true && !(l.width - l.cut.left - l.cut.right > NONE)) noRun.push({ part: l.part, file: fileOf(l.address), window: win.name, kind: win.kind, layout, rect: [rect.x, rect.y, rect.width, rect.height] });
+      else if (l.kind === 'whole') { const row = register.parts[l.part]; const [w, h] = row.turned === true ? [row.size[1], row.size[0]] : row.size; keep(fileOf(l.address), Math.max(l.width / w, l.height / h), win, layout, undefined, box, words); }
+      else if (l.kind === 'tiles') tiled(l.address, l.tiles, win, layout, box);
       const floor = K.floorOf(register, piece, rect);
-      if (floor !== null && floor.address !== null) tiled(floor.address, floor.tiles, win, layout);
+      if (floor !== null && floor.address !== null) tiled(floor.address, floor.tiles, win, layout, box);
     };
     const offered = Object.entries(OFFERED);
     for (const d of readdirSync(join(root, LAYOUTS), { withFileTypes: true }).filter((x) => x.isDirectory()).sort((a, b) => (a.name < b.name ? -1 : 1))) {
@@ -136,7 +166,7 @@ export async function drawsOf(root, made) {
           const page = C.compose(file, win.lay, options);
           for (const item of page.items) {
             if (item.kind === 'text') {
-              if (item.icon !== undefined) laid(item.icon.piece, { x: 0, y: 0, width: B.iconWidth(register, item.icon.piece, item.icon.h), height: item.icon.h }, win, layout);
+              if (item.icon !== undefined) laid(item.icon.piece, { x: 0, y: 0, width: B.iconWidth(register, item.icon.piece, item.icon.h), height: item.icon.h }, win, layout, item.rect, true);
               continue;
             }
             if (item.piece !== undefined) laid(item.piece, item.rect, win, layout);
@@ -148,7 +178,7 @@ export async function drawsOf(root, made) {
           const box = (w, h) => ({ x: 0, y: 0, width: w * k, height: h * k });
           const walk = (e) => {
             how = HOW[1];
-            if (typeof e.note === 'string' && Array.isArray(e.box)) for (const [name, notes] of offered) if (register.parts[name] !== undefined && notes.some((n) => e.note.startsWith(n))) laid({ part: name, pt }, box(e.box[2], e.box[3]), win, layout);
+            if (typeof e.note === 'string' && Array.isArray(e.box)) for (const [name, notes] of offered) if (register.parts[name] !== undefined && notes.some((n) => e.note.startsWith(n))) laid({ part: name, pt }, box(e.box[2], e.box[3]), win, layout, null);
             // A part the record's composer draws for the element's role (ROLED) and its knob.
             how = HOW[2];
             const roled = Array.isArray(e.box) ? roledOf(e) : null;
@@ -156,17 +186,43 @@ export async function drawsOf(root, made) {
               const of = sizes[win.family].sizes[e.role];
               for (const state of roled.states) {
                 const name = state === undefined ? roled.part : register.parts[roled.part]?.states?.[state] ?? roled.part;
-                if (register.parts[name] !== undefined) laid({ part: name, pt }, box(e.box[2], of.groove ?? e.box[3]), win, layout);
+                if (register.parts[name] !== undefined) laid({ part: name, pt }, box(e.box[2], of.groove ?? e.box[3]), win, layout, null);
               }
-              if (of.knob !== undefined && register.parts[KNOB] !== undefined) laid({ part: KNOB, pt }, box(of.knob, of.knob), win, layout);
+              if (of.knob !== undefined && register.parts[KNOB] !== undefined) laid({ part: KNOB, pt }, box(of.knob, of.knob), win, layout, null);
             }
             for (const c of e.children ?? []) walk(c);
           };
           for (const e of file.elements ?? []) walk(e);
+          // WHERE A STAND-IN'S PICTURE WOULD STAND (for a proof alone; no measure reads it): the same layout with
+          // each stand-in of ONE picture answered as that picture, as tests/world/kit/stills.mjs `--as` answers
+          // it (the element's fill and line by code gone, its `part` named), composed again: the place of the
+          // piece is the place the game's painter gives it in that trial.
+          const as = JSON.parse(JSON.stringify(file));
+          const stood = new Set();
+          const answer = (e) => {
+            if (typeof e.note === 'string' && Array.isArray(e.box)) {
+              const of = offered.filter(([name, notes]) => register.parts[name] !== undefined && notes.some((n) => e.note.startsWith(n)));
+              if (of.length === 1) { for (const key of AS_BY_CODE) delete e[key]; e.part = of[0][0]; stood.add(of[0][0]); }
+            }
+            for (const c of e.children ?? []) answer(c);
+          };
+          for (const e of as.elements ?? []) answer(e);
+          if (stood.size > 0) {
+            for (const item of C.compose(as, win.lay, options).items) {
+              if (item.kind === 'text' || item.piece === undefined || !stood.has(item.piece.part)) continue;
+              const l = K.lay(register, item.piece, item.rect);
+              const row = register.parts[item.piece.part];
+              const scale = l.kind === 'slices' ? l.scale : l.kind === 'whole' ? Math.max(l.width / row.size[0], l.height / row.size[1]) : null;
+              const d = draws.get(row.file);
+              if (scale === null || d === undefined) continue;
+              const key = `${win.name}\n${layout}`;
+              if ((d.places ??= {})[key] === undefined || scale > d.places[key].scale) d.places[key] = { scale, window: win.name, layout, how: HOW[1], rect: [item.rect.x, item.rect.y, item.rect.width, item.rect.height] };
+            }
+          }
         }
       }
     }
-    return { windows: windows.map((w) => ({ name: w.name, kind: w.kind, family: w.family, pxPerUnit: w.lay.pxPerUnit })), draws };
+    return { windows: windows.map((w) => ({ name: w.name, kind: w.kind, family: w.family, pxPerUnit: w.lay.pxPerUnit, width: w.spec.width, height: w.spec.height })), draws, noRun, plates };
   } finally {
     await server.close();
   }

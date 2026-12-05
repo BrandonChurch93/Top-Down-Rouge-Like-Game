@@ -8,10 +8,21 @@ import packsJson from './packs.json';
 
 export interface LoadedPack {
   readonly json: PackJson;
-  /** The frames' textures by name (`<part>/<frame>`). */
+  /** The textures of the frames whose sheets stand, by name (`<part>/<frame>`): a group's enter with `add` and leave with `drop`. */
   readonly textures: ReadonlyMap<string, Texture>;
-  /** The sheets themselves, in the pack's order: what goes to the card (the door's `sheets`). Empty once released. */
+  /** The sheets that stand, in the pack's order: what goes to the card (the door's `sheets`). Empty once released. */
   readonly sheets: readonly Texture[];
+  /** The groups asked for at the load whose sheets did not come, a line each (`<group>: <why>`): the pack stands without them. */
+  readonly failed: readonly string[];
+  /** Whether a group's sheets stand. */
+  has(group: string): boolean;
+  /**
+   * Load one more group's sheets. Answers true once they stand (at once where they do); false where `drop`
+   * or `release` came before the load ended. Rejects where a sheet did not load: nothing of the group stands then.
+   */
+  add(group: string): Promise<boolean>;
+  /** Let one group's sheets go; the pack stays. Safe for a group that does not stand. */
+  drop(group: string): void;
   /** Milliseconds are not measured here (no clock in src/): pipeline/art/measure.mjs times a load from outside. */
   release(): void;
 }
@@ -80,7 +91,7 @@ export function addressOf(repeat: unknown): { addressMode: 'repeat' } | { addres
 }
 
 /**
- * Load `<base><pack>/pack.json` and every sheet it names. A sheet is one texture source, filtered linear,
+ * Load `<base><pack>/pack.json` and its sheets. A sheet is one texture source, filtered linear,
  * with no mipmaps (PACK.md, The texture: the pack is cut for the sharpest window and the camera never shows a
  * frame under about two thirds of its pixels). A frame is a sub-rect of its sheet with the pack's anchor as
  * its `defaultAnchor`; no trim and no turn is set (the frame as packed is "the whole frame" of the seam).
@@ -91,8 +102,12 @@ export function addressOf(repeat: unknown): { addressMode: 'repeat' } | { addres
  * A pack with a sheet over the device's largest picture (deviceSide) is refused by name before a sheet is
  * asked for: a texture over that side is not drawn, or is drawn black, and says nothing; the door keeps the
  * fault and the scene its stand-ins.
+ * THE GROUPS (PACK.md, The groups). `pick` is asked with the pack's JSON for the groups to load beside the
+ * base (the sheets that name no group); with no `pick`, or where it answers null, every sheet is loaded, as
+ * before the groups. A sheet of the base that does not load fails the pack; a group whose sheet does not load
+ * is left out and named in `failed`, and the pack stands without it.
  */
-export async function loadPack(pack: string, base: string = ASSETS, mipmaps = false): Promise<LoadedPack> {
+export async function loadPack(pack: string, base: string = ASSETS, mipmaps = false, pick: ((json: PackJson) => readonly string[] | null) | null = null): Promise<LoadedPack> {
   if (!canLoad()) throw new Error('loadPack needs a page: under Node no picture is loaded.');
   const dir = `${base}${pack}/`;
   const answer = await fetch(`${dir}pack.json`);
@@ -106,31 +121,121 @@ export async function loadPack(pack: string, base: string = ASSETS, mipmaps = fa
   const urls = json.sheets.map((s) => `${dir}${s.file}`);
   // PixiJS keeps the first `data` it was given for a name: the measure's load with mipmaps goes under a name of its own.
   const names = urls.map((src) => (mipmaps ? `${src}#mipmaps` : src));
-  const sheets = await Promise.all(urls.map((src, i) => Assets.load<Texture>({ alias: names[i]!, src, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } })));
-  // A sheet is never let go while its pack stands: the engine lets the card's copy of a picture go when nothing
-  // drew it for a minute of the machine's clock and sends it anew at its next use, a picture seconds long in
-  // mid play (PACK.md, The lay). A picture of an image answers true whatever `data` asks, so the word is set here,
-  // on the source itself; release() below lets the sheet go with its pack.
-  for (const s of sheets) s.source.autoGarbageCollect = false;
+  /** The sheets by their place in the pack; null where a sheet does not stand. */
+  const slots: (Texture | null)[] = json.sheets.map(() => null);
   const textures = new Map<string, Texture>();
-  for (const [name, f] of Object.entries(json.frames)) {
-    const sheet = sheets[f.sheet];
-    if (!sheet) throw new Error(`The pack ${pack} names sheet ${f.sheet} for the frame ${name} and holds ${sheets.length}.`);
-    textures.set(name, new Tex({ source: sheet.source, frame: new Rectangle(f.x, f.y, f.w, f.h), defaultAnchor: { x: f.ax, y: f.ay }, label: name }));
-  }
+  const whole: Texture[] = [];
   let released = false;
-  const whole = [...sheets];
+  /** Load the sheets at these places and make the textures of their frames; rejects, with nothing kept, where one does not load. */
+  const bring = async (at: readonly number[], kept: () => boolean): Promise<boolean> => {
+    const got = await Promise.allSettled(at.map((i) => Assets.load<Texture>({ alias: names[i]!, src: urls[i]!, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } })));
+    const bad = got.find((g) => g.status === 'rejected');
+    if (bad || !kept()) {
+      got.forEach((g, k) => { if (g.status === 'fulfilled') void Assets.unload(names[at[k]!]!); });
+      if (bad) throw (bad as PromiseRejectedResult).reason instanceof Error ? (bad as PromiseRejectedResult).reason : new Error(String((bad as PromiseRejectedResult).reason));
+      return false;
+    }
+    at.forEach((i, k) => {
+      const sheet = (got[k] as PromiseFulfilledResult<Texture>).value;
+      // A sheet is never let go while it stands: the engine lets the card's copy of a picture go when nothing
+      // drew it for a minute of the machine's clock and sends it anew at its next use, a picture seconds long in
+      // mid play (PACK.md, The lay). A picture of an image answers true whatever `data` asks, so the word is set here,
+      // on the source itself; `drop` and `release` below let the sheet go.
+      sheet.source.autoGarbageCollect = false;
+      slots[i] = sheet;
+    });
+    const mine = new Set(at);
+    for (const [name, f] of Object.entries(json.frames)) {
+      if (!mine.has(f.sheet)) continue;
+      textures.set(name, new Tex({ source: slots[f.sheet]!.source, frame: new Rectangle(f.x, f.y, f.w, f.h), defaultAnchor: { x: f.ax, y: f.ay }, label: name }));
+    }
+    whole.length = 0;
+    for (const s of slots) if (s) whole.push(s);
+    return true;
+  };
+  /** Let the sheets at these places go, with the textures of their frames. */
+  const part = (at: readonly number[]): void => {
+    const mine = new Set(at.filter((i) => slots[i] !== null));
+    for (const [name, f] of Object.entries(json.frames)) {
+      if (!mine.has(f.sheet)) continue;
+      textures.get(name)?.destroy(false);
+      textures.delete(name);
+    }
+    for (const i of mine) { slots[i] = null; void Assets.unload(names[i]!); }
+    whole.length = 0;
+    for (const s of slots) if (s) whole.push(s);
+  };
+  for (const [name, f] of Object.entries(json.frames)) {
+    if (!json.sheets[f.sheet]) throw new Error(`The pack ${pack} names sheet ${f.sheet} for the frame ${name} and holds ${json.sheets.length}.`);
+  }
+  const placesOf = (group: string | undefined): number[] => json.sheets.flatMap((s, i) => (s.group === group ? [i] : []));
+  const groups = [...new Set(json.sheets.flatMap((s) => (s.group === undefined ? [] : [s.group])))];
+  const asked = pick?.(json) ?? null;
+  const wanted = new Set<string>(asked === null ? groups : asked.filter((g) => groups.includes(g)));
+  /** The groups that stand, and the ones on their way: `add` twice is one load. */
+  const here = new Set<string>();
+  const coming = new Map<string, Promise<boolean>>();
+  const failed: string[] = [];
+  const add = (group: string): Promise<boolean> => {
+    if (released || !groups.includes(group)) return Promise.resolve(false);
+    if (here.has(group)) return Promise.resolve(true);
+    let run = coming.get(group);
+    if (!run) {
+      wanted.add(group);
+      const mine: Promise<boolean> = bring(placesOf(group), () => !released && wanted.has(group) && coming.get(group) === mine).then((stood) => {
+        if (coming.get(group) === mine) coming.delete(group);
+        if (stood) here.add(group);
+        return stood;
+      }, (e: unknown) => { if (coming.get(group) === mine) coming.delete(group); throw e; });
+      coming.set(group, run = mine);
+    }
+    return run;
+  };
+  // The base and the groups asked for go out together; the base's failing is the pack's.
+  const first = [...wanted];
+  const [stood] = await Promise.all([
+    bring(placesOf(undefined), () => !released),
+    ...first.map((g) => add(g).catch((e: unknown) => { failed.push(`${g}: ${e instanceof Error ? e.message : String(e)}`); return false; })),
+  ]).catch((e: unknown) => {
+    released = true;
+    part(json.sheets.map((_, i) => i));
+    throw e;
+  });
+  void stood;
   return {
     json,
     textures,
     sheets: whole,
+    failed,
+    has: (group) => here.has(group),
+    add,
+    drop(group) {
+      wanted.delete(group);
+      coming.delete(group);
+      if (!here.delete(group)) return;
+      part(placesOf(group));
+    },
     release() {
       if (released) return;
       released = true;
-      whole.length = 0;
-      for (const t of textures.values()) t.destroy(false);
-      textures.clear();
-      for (const name of names) void Assets.unload(name);
+      here.clear();
+      coming.clear();
+      part(json.sheets.map((_, i) => i));
     },
   };
+}
+
+/**
+ * Ask the net for the sheet files of some groups of a pack and keep nothing: no picture is decoded and no
+ * texture made, the browser's own store holds the bytes for the load that follows (the door's `ahead`).
+ * Nothing is thrown and nothing is answered: a file that does not come is asked for again by that load.
+ */
+export function fetchAhead(pack: string, json: PackJson, groups: readonly string[], base: string = ASSETS): void {
+  if (!canLoad()) return;
+  for (const s of json.sheets) {
+    if (s.group === undefined || !groups.includes(s.group)) continue;
+    try {
+      void fetch(`${base}${pack}/${s.file}`).then((answer) => answer.arrayBuffer()).then(() => undefined, () => undefined);
+    } catch { /* that level's own load asks again */ }
+  }
 }
