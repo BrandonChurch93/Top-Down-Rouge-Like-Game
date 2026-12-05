@@ -3,7 +3,7 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
-## After MARKS 23: the strip of the upright phone, and what it corrects (Dec 4, 2026, 10:21 to 10:29 PM MT)
+## After MARKS 23: the strip of the upright phone, and what it corrects (Dec 4, 2026, 10:21 to 10:27 PM MT)
 
 No code is changed: two sheets, MADE.txt's entry on top, this section. The sha of this commit differs from the
 hand-in 4b6e0bc19273c91772196dd18e17dd2f71bbeb28 by those alone, so no whole run was made on it.
@@ -32,7 +32,7 @@ hand-in 4b6e0bc19273c91772196dd18e17dd2f71bbeb28 by those alone, so no whole run
 - QUESTION to the lead, my pick: NAMED, NOTHING BUILT NOW. A mend in the painter (to leave the line whole
   where it only grazes the box) needs a number of how deep a graze is, and the addendum allows no new number
   (rule 2); the true cure is the cut by the maker's own shape, named for the look sample of Phase 3.
-- Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026; 2,576 working minutes at 10:29 PM MT, Dec 4.
+- Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026; 2,574 working minutes at 10:27 PM MT, Dec 4 (the clock read at this writing).
 
 ## MARKS 23: the pale line of a danger mark in the painter (addendum 029, R123), with its sheets (Dec 4, 2026, 9:00 to 10:19 PM MT)
 
