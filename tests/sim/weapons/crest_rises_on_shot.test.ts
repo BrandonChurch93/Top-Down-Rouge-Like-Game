@@ -248,6 +248,32 @@ describe('rune_stones: a crest that rises on a stone in flight ends it where it 
     { name: 'in the crest\'s far half', past: half(half(m.thick)) },
   ] as const;
 
+  /**
+   * The crest rises with the stone `past` its middle, before the weapons' step of the next tick: the stone is
+   * gone on that tick and says `end` where it stood; to the end of the crest's time nothing of the weapon is
+   * shown past that place and the foe behind the crest is never hit.
+   */
+  function endsThere(c: Cast, stone: Flying, past: number): void {
+    const at = c.fx.state.clock.tick - 1;
+    const shape = crest({ x: stone.x - stone.dx * past, y: stone.y - stone.dy * past }, { x: stone.dx, y: stone.dy });
+    standsClear(c.fx, shape);
+    // The stone's middle is inside the crest.
+    expect(solidGap(shape, stone.x, stone.y, 0)).toBeLessThan(0);
+    rise(c.fx, shape);
+    const ended = beats(c.seen, 'end').length;
+    watch(c.fx, 1, c.seen);
+    expect(c.stones()).toEqual([]);
+    expect(flying(c.seen, at + 1, 'circle')).toEqual([]);
+    expect(beats(c.seen, 'end').slice(ended).map((b) => ({ tick: b.tick, pos: { x: b.pos.x, y: b.pos.y } }))).toEqual([{ tick: at + 1, pos: { x: stone.x, y: stone.y } }]);
+    const hitsBefore = c.first ? hitsOn(c.fx, c.first) : 0;
+    watch(c.fx, c.fx.ctx.ticks(m.solid) - 1, c.seen);
+    for (const [t, list] of c.seen.shapes) if (t > at) for (const s of list) if (s.flight === true && s.shape.kind === 'circle') expect(ahead(c.fx, s.shape.x), `tick ${t}`).toBeLessThanOrEqual(ahead(c.fx, stone.x));
+    expect(hitsOn(c.fx, c.behind)).toBe(0);
+    // The stone that ended pays no return to the foe it had hit: every hit on it after is a new stone's, one
+    // a stone where the foe stands before the crest, none where the crest stands before it.
+    if (c.first) expect(hitsOn(c.fx, c.first) - hitsBefore).toBe(ahead(c.fx, c.first.pos.x) < ahead(c.fx, stone.x) ? (named(c.fx) ?? 0) - 1 : 0);
+  }
+
   for (const struck of [false, true]) {
     const what = struck ? 'a stone that has hit a foe and flies to the next' : 'a stone that has hit nothing';
 
@@ -269,25 +295,18 @@ describe('rune_stones: a crest that rises on a stone in flight ends it where it 
     for (const place of PLACES) {
       it(`${what}, ${place.name} when it rises: it is gone on that tick and says \`end\` at the very place it stood; no stone is shown past it and the foe behind the crest is never hit`, () => {
         const c = cast(struck);
-        const stone = toTheMiddle(c);
-        const at = c.fx.state.clock.tick - 1;
-        const shape = crest({ x: stone.x - stone.dx * place.past, y: stone.y - stone.dy * place.past }, { x: stone.dx, y: stone.dy });
-        standsClear(c.fx, shape);
-        // The stone's middle is inside the crest, on the side the case names.
-        expect(solidGap(shape, stone.x, stone.y, 0)).toBeLessThan(0);
-        rise(c.fx, shape);
-        watch(c.fx, 1, c.seen);
-        expect(c.stones()).toEqual([]);
-        expect(flying(c.seen, at + 1, 'circle')).toEqual([]);
-        expect(beats(c.seen, 'end').map((b) => ({ tick: b.tick, pos: { x: b.pos.x, y: b.pos.y } }))).toEqual([{ tick: at + 1, pos: { x: stone.x, y: stone.y } }]);
-        // To the end of the crest's time: nothing of the weapon past the place, and no hit behind it.
-        const hitsBefore = struck ? hitsOn(c.fx, c.first!) : 0;
-        watch(c.fx, c.fx.ctx.ticks(m.solid) - 1, c.seen);
-        for (const [t, list] of c.seen.shapes) if (t > at) for (const s of list) if (s.flight === true && s.shape.kind === 'circle') expect(ahead(c.fx, s.shape.x), `tick ${t}`).toBeLessThanOrEqual(ahead(c.fx, stone.x));
-        expect(hitsOn(c.fx, c.behind)).toBe(0);
-        // The stone that ended pays no return to the foe it had hit: every hit on it after is a new stone's.
-        if (struck) expect(hitsOn(c.fx, c.first!) - hitsBefore).toBe((named(c.fx) ?? 0) - 1);
+        endsThere(c, toTheMiddle(c), place.past);
       });
     }
   }
+
+  it('a stone that turned at a foe on the tick before, where no barrier stood, in the crest\'s far half when it rises: it ends where it stood as the others; a turn at a foe lets no leg go', () => {
+    const c = cast(true);
+    for (let i = span(c.fx); i > 0 && c.stones().length === 1 && c.stones()[0]!.taken.length === 0; i--) watch(c.fx, 1, c.seen);
+    const stone: Flying = { ...c.stones()[0]!, taken: [...c.stones()[0]!.taken] };
+    // The hit and the turn to the next foe were on the tick just played.
+    expect(stone.taken).toEqual([c.first!.id]);
+    expect(beats(c.seen, 'bounce').map((b) => b.tick)).toEqual([c.fx.state.clock.tick - 1]);
+    endsThere(c, stone, PLACES[PLACES.length - 1]!.past);
+  });
 });
