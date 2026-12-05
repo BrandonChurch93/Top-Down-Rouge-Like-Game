@@ -242,8 +242,6 @@ export function iceBoxOf(book: IceBook, cx: number, cy: number, w: number, h: nu
  */
 export const MARK_GRID = { across: 3, down: 4 } as const;
 
-/** What a sink may say of the marks beside the contract's `inMark`: a box of the ground against the marks as painted (asked of the scene: kit/REQUESTS.md, the bodies' builder's line of Dec 4, 2026, 3:30 PM MT). */
-type MarkSink = WorldSink & { markOver?(x0: number, y0: number, x1: number, y1: number): boolean };
 /** An answer: whether the ice lies over a mark, and the box's corner it was asked for (the same id at another place is another scene's body: asked anew). */
 type Answer = { over: boolean; x0: number; y0: number };
 /** The answers of one tick of one sink, by the body's id: one test a body a tick. */
@@ -265,13 +263,14 @@ let askedOf: WorldSink | null = null, answers: Answers | null = null;
  * AT ONCE BOTH WAYS (point 4: "The cluster goes on the tick the mark is first painted under it, at once"; PICK
  * for the way back, which the ruling leaves to the painter: at once too, with motion as under Reduce Motion:
  * a hold is short, and a cluster that faded in would keep a memory a body). Nothing is kept beyond the tick.
- * The sink says it: by `markOver`, a box against the marks as painted, where it has it; else by the contract's
- * `inMark` at the places of MARK_GRID (which says yes near a drawn enemy missile too: the cluster gives way
- * there as well); a sink that has neither cannot say, and the ice is laid as outside every mark.
+ * The sink says it: by the contract's `markOver` (src/contracts/world.ts, WorldSink: a box of the ground
+ * against the marks as painted, never a missile or a warning), where it has it; ABSENT is "cannot say", never
+ * a no, and the fallback is the contract's `inMark` at the places of MARK_GRID (which says yes near a drawn
+ * enemy missile too: the cluster gives way there as well, a known fault of the fallback that ends when the
+ * sink has `markOver`); a sink that has neither cannot say, and the ice is laid as outside every mark.
  */
 export function iceOverMark(sink: WorldSink, book: IceBook, cx: number, cy: number, w: number, h: number, id: number): boolean {
-  const s = sink as MarkSink;
-  if (s.markOver === undefined && s.inMark === undefined) return false;
+  if (sink.markOver === undefined && sink.inMark === undefined) return false;
   const tick = Math.floor(sink.now ?? 0);
   if (askedOf !== sink || answers === null) {
     askedOf = sink;
@@ -283,11 +282,11 @@ export function iceOverMark(sink: WorldSink, book: IceBook, cx: number, cy: numb
   const known = answers.by.get(id);
   if (known !== undefined && known.x0 === x0 && known.y0 === y0) return known.over;
   let over = false;
-  if (s.markOver !== undefined) over = s.markOver(x0, y0, x1, y1);
+  if (sink.markOver !== undefined) over = sink.markOver(x0, y0, x1, y1);
   else {
     for (let j = 0; j < MARK_GRID.down && !over; j++) {
       const y = y0 + ((y1 - y0) * j) / (MARK_GRID.down - 1);
-      for (let i = 0; i < MARK_GRID.across && !over; i++) over = s.inMark!(x0 + ((x1 - x0) * i) / (MARK_GRID.across - 1), y);
+      for (let i = 0; i < MARK_GRID.across && !over; i++) over = sink.inMark!(x0 + ((x1 - x0) * i) / (MARK_GRID.across - 1), y);
     }
   }
   answers.by.set(id, { over, x0, y0 });

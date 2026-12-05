@@ -34,6 +34,8 @@ STEM = 'Dusk Knight - Ice of a Freeze over a danger mark, the tick on which the 
 # the sheet's own framing, no number of the game: the margin round the bodies that turn (px of the window), a body's
 # crop (px about its feet: to a side, upward, downward) and how many times it is enlarged
 MARGIN, SIDE, UP, DOWN, TIMES = 220, 70, 100, 40, 4
+# whose data set the stored rides are of (the head they were made on), named on the sheet: the round's cut
+RIDES_OF = ("the round's cut origin/trial/t42", '425af596')
 
 
 def differ(a, b):
@@ -90,7 +92,7 @@ def main():
         f"THE FALLBACK'S KNOWN FAULT (the ice pale by a drawn missile alone, no mark under it): {missile} held body ticks on these rides.",
         "TOP ROW: left the tick before, right the tick of the turn, the same part of the wide window at 100 percent. BOTTOM ROW: each body that turned, before and after, enlarged without smoothing.",
         "BUILT: the lay BOTH and the switch over a mark (src/world/bodies/ice.ts), on the tree named below; the stills are the real level of land 1, the game's own painted floor and marks, this folder's painters, the ride as stored. NOT BUILT on this page: the knight and the weapons' effects are the scene's stand-ins (their painters are not this folder's); the scene's answer by a box (markOver): the sink answers by places (inMark) here.",
-        f"THE DATA SET: the stored rides are of trial/t41's (19c2c122) data set and the loop refuses them on any other; for this measure and these stills alone src/data of 19c2c122 lay over the tree, uncommitted ({M['dataSet'][:12]}). The code that draws is the tree's.",
+        f"THE DATA SET: the stored rides are of the data set of {RIDES_OF[0]} ({RIDES_OF[1]}) and the loop refuses them on any other; for this measure and these stills alone src/data of {RIDES_OF[1]} lay over the tree, uncommitted ({M['dataSet'][:12]}). The code that draws is the tree's.",
         f"MEASURED: the two stills differ in {whole:,} px of the window, in {area:,} px of the part shown, and each body's pair differs (least {min(pairs[2:]):,} px).",
         LP.STATUS,
     ]
