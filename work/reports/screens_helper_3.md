@@ -2,6 +2,84 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## A MEASURE, NOTHING BUILT: THE CARD'S COPY FREED BY THE LOADER'S OWN HAND AT A RIDE'S TELLING (Dec 4, 2026, 5:02 PM MT)
+
+ASKED by the lead, 4:38 PM MT: "Can the loader free the card's copy of the kit's rows that a going ride never
+draws (the menus' and the rows of over) by its own hand at the ride's first frame, so that the peak is the lower
+number at once, and what does it cost when Defeat or Victory next draws them (the time of the frame they come
+back in, MEASURED on the upright phone's window)? No build before your line." Mailed 5:01 PM MT.
+
+HOW (all scratch; nothing of it is committed):
+- A scratch line in `Kit.hold` of src/ui/paint.ts, read from the page's address (`free=over`, `free=all`): at a
+  ride's telling `texture.source.unload()` for every picture the kit holds that `heldIn(register, 'run')` does
+  not name (`over`: the rows of over and every single picture asked for), or for every picture it holds
+  (`all`). It is the call the library itself makes on a picture not drawn for 60 s; the kit keeps the picture,
+  so no part is its stand-in, and the library lays it on the card again in the frame it is next drawn. Taken
+  out again (`git checkout src/ui/paint.ts`), dist built again from the committed tree (3,655 files,
+  115,457,615 B).
+- A scratch probe on the built page (kept at /tmp/zz-card-probe.mjs, not in the tree): every screen's first
+  moment shown, the Title, then the stored ride la1-1-none-seed-3 by the page's own door
+  (`showcase.loadReplay`, this round's file, e4a6165a..., aff077ff5), a second of the ride drawn three times
+  (THE RIDE'S FIRST COUNT), on to the first Level up (step 430) and its first four frames timed, on to 300
+  steps before the end with no picture between, then the death and Defeat's first four frames timed (the run
+  stands under it). A frame's time is the page's own `draw()` (compose, lay, render, wait for the card). The
+  held bytes are the packs' builder's count (`TALLY_SCRIPT`), told by kind by the sizes of the ledger's rows.
+  With `gc`: the ride is drawn for 70 s before Level up and again before the death.
+- THE MACHINE HAS NO CARD: headless Chromium with software GL. A frame that lays nothing takes 690 to 830 ms
+  in the upright phone's window here. The laying of a picture on the card is a copy here: A PHONE'S TIME IS
+  UNKNOWN from this measure.
+
+MEASURED, 4:49:10 to 5:00:35 PM MT (MB held at the ride's first count / after Level up's frames / after Defeat's):
+  upright phone   today                         214.2 / 221.8 / 235.0   (twice; 213.4 at the first count in the gc ride)
+                  over rows and singles freed   185.1 / 201.5 / 217.6
+                  every kit row and single      136.2 / 168.7 / 189.3
+                  today, the ride drawn 72 s    136.2 after the wait / 168.7 / 189.3 (175.3 before the death)
+  iPad            today                         225.7 / 232.5 / 237.9
+                  over rows and singles freed   185.7 / 201.9 / 210.7
+                  every kit row and single      136.8 (the page's peak 159.2: the common sheet came before the
+                                                menus' pictures were gone) / 170.1 / 183.6
+BY KIND at the ride's first count, upright phone, today: the land 3 pictures in 112.5; kit rows of run 76 in
+50.3; the common sheet 19.4; kit rows of over 15 in 15.3; single pictures 25 in 14.3; the page's own 15 in 1.1;
+of a size two kinds share 1.3. After the library's 60 s: the land 112.5, the common sheet 19.4, kit rows of run
+15 in 2.7 (what the HUD draws), the page's own 1.1, one single 0.5.
+iPad, today: the land 112.5; kit rows of run 79 in 50.4; kit rows of over 17 in 24.4; the common sheet 19.4;
+singles 28 in 16.1; the page's own 1.6; shared 1.3.
+
+THE FRAME THEY COME BACK IN, upright phone, one sample each (ms; made = textures made in the frame, words and
+pictures; MB = what the frame added to the card):
+  Defeat's first frame     pictures on the card   813.2 and 751.9 (made 13, 9.0 MB); the three after 706 to 830
+                           over and singles freed 782.9 (made 16, 9.5 MB: 3 pictures, 0.5 MB laid again)
+                           all freed              777.1 (made 21, 14.0 MB: 8 pictures, 5.0 MB laid again)
+                           the library's freeing  805.5 (made 21, 14.0 MB)
+  Level up's first frame   pictures on the card   1,594.5 and 1,495.6 (made 42, 7.7 MB); the three after 690 to 819
+                           over and singles freed 1,510.1 (made 48, 16.4 MB: floor.iron, 6 MB, is `over` in this
+                                                  register and Level up's frame's floor; the kit's c5199602 mends it)
+                           all freed              1,543.7 (made 61, 32.5 MB: 19 pictures, 24.8 MB laid again)
+                           the library's freeing  1,603.3 (made 61, 32.5 MB)
+  iPad, Defeat: 871.4 on the card, 881.1 with over and singles freed, 843.7 with all freed; Level up 1,226.3,
+  1,268.5, 1,314.6.
+NO COST SEEN OVER THE SPREAD OF THE FRAMES on this machine. Not measured: Victory (the ride of a clear is three
+times as long; the same call).
+
+FOUND:
+(a) Level up's first frame costs about 800 ms over a still frame here whether or not a picture is laid: the
+    hand's composing and its 42 words, not pictures. Software GL; a phone's time unknown.
+(b) A picture the library freed once and that was drawn again was NOT freed again in a second 70 s of the ride
+    drawn (released 1,412 before and after). So the held of a long ride climbs after its first minute and does
+    not fall: 136.2, then 168.7 after Level up, 175.3 near the end, 189.3 after Defeat (upright phone). CAUSE
+    READ, NOT PROVED (node_modules/pixi.js GCSystem.mjs `addResource`, GlTextureSystem.mjs `bindSource`): the
+    library marks the picture used before it asks to watch it again, and a picture marked used is not put back
+    on the watched list.
+(c) The peak that counts is today's first count, and it is the kit's rows of run (50.3 MB, of which a going
+    ride draws 2.7) that weigh most after the land.
+
+MY PICK (mailed): free at the ride's telling the card's copy of the rows of `over` and of every single picture.
+Nothing a going or standing ride draws is touched; about 29 MB (upright phone) and 40 MB (iPad) off the peak at
+once; the iPad's first count 185.7, under the aim of 189. NOT my pick without the lead's word: freeing the rows
+of `run` too (the lowest peak; Level up's and the chest's pictures laid again in their first frame from the
+ride's start, as the library does today after a minute): the rule NO WAIT INSIDE A RIDE is the lead's to read,
+and a real phone's time is wanted first.
+
 ## AFTER THE HAND-IN: THE OLD RIDES OF THE WORDS' MEASURE, AND WHAT LETS THE over PICTURES GO IN A RIDE (Dec 4, 2026, 4:46 PM MT)
 
 c750f96db is taken for the next cut with the kit's c5199602 (the lead, 4:08 and 4:38 PM MT). Nothing below
