@@ -12104,6 +12104,81 @@
     "line": 64,
     "where": "pipeline/elite-bodies.where.tsv"
   },
+  "eliteMoveSounds": {
+    "cards": {
+      "Backlog Brood, elite Splitter on death": {
+        "behaviourLine": 311,
+        "line": 349,
+        "regularLine": 338
+      },
+      "Braced Shove, elite Heavy Shieldbearer": {
+        "behaviourLine": 161,
+        "line": 177,
+        "regularLine": 165
+      },
+      "Crossing Pair, elite Pack Flanker": {
+        "behaviourLine": 123,
+        "line": 139,
+        "regularLine": 127
+      },
+      "Deep Fuse, elite Sapper": {
+        "behaviourLine": 274,
+        "line": 289,
+        "regularLine": 278
+      },
+      "Double Break, elite Burrower": {
+        "behaviourLine": 460,
+        "line": 475,
+        "regularLine": 464
+      },
+      "Echo Dive, elite Flier": {
+        "behaviourLine": 434,
+        "line": 449,
+        "regularLine": 438
+      },
+      "Elite Shell Snap, elite Splitter": {
+        "behaviourLine": 311,
+        "line": 327,
+        "regularLine": 315
+      },
+      "Fairy-ring Rank Raise, LA7 elite Summoner": {
+        "behaviourLine": 360,
+        "line": 397,
+        "regularLine": 386
+      },
+      "Fan Shot, elite Skirmisher": {
+        "behaviourLine": 236,
+        "line": 252,
+        "regularLine": 240
+      },
+      "Marching Rally, elite War Banner": {
+        "behaviourLine": 408,
+        "line": 423,
+        "regularLine": 412
+      },
+      "Raking Pair, elite Swarmer": {
+        "behaviourLine": 74,
+        "line": 90,
+        "regularLine": 78
+      },
+      "Rank Raise, elite Summoner": {
+        "behaviourLine": 360,
+        "line": 375,
+        "regularLine": 364
+      },
+      "Turnback Ram, elite Telegraphed Charger": {
+        "behaviourLine": 199,
+        "line": 214,
+        "regularLine": 203
+      }
+    },
+    "cardsFile": "game-plan/ENEMIES-behaviours.md",
+    "file": "game-plan/SOUND.md",
+    "how": "the rate stands on the line of the rule (\"the elite form of a regular enemy's move plays the regular's sound one fixed step lower\"), read in figures at the words of the row \"rate\", and the plan's own count of the cards on the same line is held to the cards and the lines (the row \"count\"); the cards of an elite form are the cards of game-plan/ENEMIES-behaviours.md whose heading bears \"elite\" after the attack's name, each the form of the card that stands before it under its behaviour's heading; a line is a line of attackBeat of the sound triggers that names the regular's move, with the name of the elite card's attack in its place; a card whose attack a line of attackBeat names already is marked ownSound and takes the regular's lines as well",
+    "line": 157,
+    "where": "pipeline/elite-move-sounds.where.tsv",
+    "words": "a playback rate of 0.89, about"
+  },
   "eliteTimes": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text, each list held against the row of the table that gives the same times as clocks; the levels are that row's",

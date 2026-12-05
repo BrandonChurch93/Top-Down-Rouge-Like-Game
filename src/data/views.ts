@@ -3,6 +3,7 @@ import viewsJson from './views.json';
 import type { SettingName } from './settings';
 import type { TextKey } from './text';
 import type { RelicId } from './relics';
+import type { SoundTriggerLine, SoundTriggerName } from './sound-triggers';
 
 // The views: values the settings hold only as text, or that stand in the plan's prose, each in a typed shape.
 // The setting's own entry stays as it is; the plan file and line of a view are in ./provenance/views.json.
@@ -712,6 +713,23 @@ export type RosterRaiseBody =
   | "Ring-Weaver";
 /** What a land's Summoner raises in one cast: the swarm body of its own land (raised), how many (count; named when it is the count the card gives where the roster names it) and the words of its own roster line. */
 export interface RosterRaise { land: number; body: RosterRaiseBody; raised: string; count: number; named: boolean; words: string }
+/** A card of an elite form of a regular's move, by its heading in the plan (views.eliteMoveSounds). */
+export type EliteMoveCard =
+  | "Backlog Brood, elite Splitter on death"
+  | "Braced Shove, elite Heavy Shieldbearer"
+  | "Crossing Pair, elite Pack Flanker"
+  | "Deep Fuse, elite Sapper"
+  | "Double Break, elite Burrower"
+  | "Echo Dive, elite Flier"
+  | "Elite Shell Snap, elite Splitter"
+  | "Fairy-ring Rank Raise, LA7 elite Summoner"
+  | "Fan Shot, elite Skirmisher"
+  | "Marching Rally, elite War Banner"
+  | "Raking Pair, elite Swarmer"
+  | "Rank Raise, elite Summoner"
+  | "Turnback Ram, elite Telegraphed Charger";
+/** An elite card's sound: its attack, its behaviour, the card and the attack of the regular's move it is the form of, whether a line of the sound triggers names its attack already (ownSound: it adds a sound of its own), and how many lines of the regular's it takes. */
+export interface EliteMoveSound { attack: string; behaviour: string; regular: string; regularAttack: string; ownSound: boolean; lines: number }
 /** A land rule of the plan's table of caps and frequency, by the name its row gives it. */
 export type LandRuleTargetName =
   | "Briar Snags"
@@ -824,6 +842,8 @@ export interface Views {
   composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
   rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
   rosterRaises: { order: RosterRaiseBody[]; bodies: Record<RosterRaiseBody, RosterRaise> };
+  /** The sound of an elite form's move: the rate the regular's sound is played at (game-plan/SOUND.md, section 5.3) and, by cue, the lines that start it at that rate; the lines of the sound triggers stay as they are. */
+  eliteMoveSounds: { rate: number; trigger: SoundTriggerName; order: EliteMoveCard[]; cards: Record<EliteMoveCard, EliteMoveSound>; cues: Record<string, SoundTriggerLine[]>; counts: { cards: number; cardsWithLines: number; ownSounds: number; giantCards: number; cues: number; lines: number } };
   /** The two lists the line rule of the composed screens holds: the little words a line does not end on, and the text keys whose words start each sentence on a line. */
   lineBreakRules: { little: string[]; sentenceKeys: TextKey[] };
   /** The minute pattern inside a level (game-plan/ENEMIES-behaviours.md): rows, the table cell by cell as written; runs, the rows of each column as its reader walks them (see minuteRows). */
@@ -1178,6 +1198,10 @@ export function rosterChild(body: string): RosterChild | null {
 /** What a roster Summoner raises in one cast, by the body's name as the rosters write it: the swarm body of its land and how many, as its own roster line names them; null for a body that raises none by the card Raise. */
 export function rosterRaise(body: string): RosterRaise | null {
   return (views.rosterRaises.bodies as Record<string, RosterRaise | undefined>)[body] ?? null;
+}
+/** The lines that start a cue at the rate of an elite form's move (views.eliteMoveSounds.rate): each a line of a regular's move with the elite card's attack in its place; none for a cue of no such move. */
+export function eliteMoveSoundLines(cue: string): SoundTriggerLine[] {
+  return (views.eliteMoveSounds.cues as Record<string, SoundTriggerLine[] | undefined>)[cue] ?? [];
 }
 /** What the plan's table of the land rules gives beside a rule's cap: its shares and its visible starts a minute; throws on a name the table does not hold. */
 export function landRuleTarget(rule: LandRuleTargetName): LandRuleTarget {
