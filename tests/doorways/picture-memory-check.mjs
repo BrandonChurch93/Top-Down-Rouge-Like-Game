@@ -63,15 +63,17 @@
 // THE PLAYED ROW (RULED, the lead's mail of Dec 4, 2026, 8:33 PM MT: "the played check rides the heavy moments
 // (a level up, a chest, Pause and Settings, Defeat) in each of the four windows and writes what stands BESIDE
 // THE LAND at its highest count into the ledger as a measured row, as the row of the page is, judged against
-// 290 MB on the iPad; the sum stays the ceiling and nothing is taken out of it by hand"). Last on that second
-// page, right after the screens were shown again: the ride of tests/doorways/heavy-ride.mjs, the knight kept
+// 290 MB on the iPad; the sum stays the ceiling and nothing is taken out of it by hand"). PICK (that ruling,
+// which names no place in the check for the ride): last on that second page, right after the screens were
+// shown again, the heaviest start the check has: the ride of tests/doorways/heavy-ride.mjs, the knight kept
 // alive, stepped and never waited for, each of its moments drawn and counted. The lines of a window: the ride
 // stood on every moment the ruling names; what it held beside the land's own sheets at its highest count,
 // with the most it held in all under the danger line, within the ledger's peak and, in the tripwire's window,
 // under the tripwire; and the row: written with --write, held to the page without it (a tenth of a MB more
 // than the record says is red, as the page's row). The canvas's own buffers are the browser's: no count of
 // the page's textures sees them, and the line and the row name their size.
-// THE HIGHEST, NOT A LUCKY LOW: the canvas library frees the card's copy of a picture its idle time after the
+// THE HIGHEST, NOT A LUCKY LOW. PICK (the same ruling, "at its highest count"; it says nothing of a count the
+// library may have lowered; to undo: write whatever was counted): the canvas library frees the card's copy of a picture its idle time after the
 // picture's last draw, so a ride that outlasts that time since the showing before it began may have had
 // pictures of that showing freed under it, and its count is then no highest. The line says how long the ride
 // took since that showing began. With --write a ride that outlasted the idle time is red and nothing is
