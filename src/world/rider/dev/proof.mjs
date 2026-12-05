@@ -6,7 +6,8 @@
 //     --still <step>                            the step of the stills, one a window of config/showcase.json
 //     --clip <step> --seconds 5                 the first step of the clip (the wide window), its length
 //     --out assets-src/rider/proof
-//     --scan <step>                             no picture: the steps of his hits and turns up to that step
+//     --scan <step> [--window <key>]            no picture: the steps of his hits and turns up to that step, in that window (default wide;
+//                                               a replay recorded in another window's shape rides another ride here: scan it in its own)
 //     --strip <step> --ticks 12                 a picture a step from that step on (the wide window), into out/work/rider/strip/
 //     --stop <at>,<again> --from <step> --to <step>   no still: MY OWN RIDE WITH A STOP (the replay holds none): the stick let go at <at>, the
 //                                               replay's last steering before it given anew at <again>; a picture a step of the wide window
@@ -151,6 +152,9 @@ try {
     const world = await page.evaluate((b) => window.riderLevel.world(b), packBase);
     if (!world.ready || !world.stood || !world.rider) throw new Error(`the world did not stand with a painter for the rider: ${JSON.stringify(world)}`);
     if (a.scan !== undefined) {
+      // --window <key>: the scan in that window (default wide). A replay rides its own recorded ride only in a window of its
+      // own shape (level.ts, `load`): a phone's replay scanned in the wide window names the steps of another ride.
+      if (key !== only) { await context.close(); continue; }
       // no picture: where the rider is hit and where he turns, for the choice of --clip and --still
       const got = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.scan));
       console.log(`proof: scan to step ${got.step}: end ${got.end}; hits at ${got.hits.join(', ')}; turns at ${got.turns.join(', ')}; halts at ${got.halts.join(', ')}; starts at ${got.starts.join(', ')}`);
