@@ -34,11 +34,11 @@ const boxes = json<Boxes>(`${PART}/keys/quarrel.json`);
 const picture = (rel: string): Picture => decodePng(readFileSync(join(ROOT, rel)), rel) as Picture;
 const proof = (): Proof => json<Proof>(`${PART}/proof/cue-edge.json`);
 
-// The sheet's own count of the quarrel's point (edge-sheet.py): a red pixel is one whose red is at least RED_MIN
-// and stands RED_OVER over its green and its blue. Read out of the script, typed nowhere else.
-const reds = /RED_MIN, RED_OVER = (\d+), (\d+)/.exec(read(`${PART}/edge-sheet.py`));
-const RED_MIN = Number(reds?.[1]);
-const RED_OVER = Number(reds?.[2]);
+// The cue's red, read out of the body's own entry (the bake reads the same): a red pixel is one whose red is at
+// least RED_MIN and stands RED_OVER over its green and its blue. Typed nowhere else but in the proof sheet's count.
+const red = (keys[ENTRY] as { red?: { atLeast: number; overGreenAndBlue: number } } | undefined)?.red;
+const RED_MIN = Number(red?.atLeast);
+const RED_OVER = Number(red?.overGreenAndBlue);
 // Paint, as the plan's danger tool and the bake count it: a pixel of the key that is more than half there (the
 // keys' paint is seldom wholly there: 244 to 251 of 255 on the quarrel).
 const HALF = 127;
@@ -78,6 +78,11 @@ describe('the dark edge on the Crossbowman\'s quarrel', () => {
     expect(script).toContain(`'${ENTRY}'`);
     expect(script).toContain(`'${SWITCH}'`);
     expect(script).toContain('keys.json');
+  });
+
+  it('the entry\'s red is the red the proof sheet counts: the two never part', () => {
+    const counted = /RED_MIN, RED_OVER = (\d+), (\d+)/.exec(read(`${PART}/edge-sheet.py`));
+    expect([RED_MIN, RED_OVER]).toEqual([Number(counted?.[1]), Number(counted?.[2])]);
   });
 
   it('the bake\'s measure is of the frames that stand: every edge frame by its sha256', () => {
