@@ -21,7 +21,7 @@ import type { BarKind } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
-import { faultView, overStilled } from '../ui/fault-plate';
+import { faultView } from '../ui/fault-plate';
 import { PLATE_FORM, plateView } from '../ui/land-refused';
 import { ringAt } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
@@ -214,13 +214,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let stale = false;
   const controlsNow = (): Composed['controls'] => (stale || composed === null ? [] : composed.controls);
   let composedKey = '';
-  /**
-   * What was laid when the loop threw in a ride (O1168; src/ui/fault-plate.ts, PICK 6), and the window it was
-   * laid for: drawn under the plate, as part of the stilled picture. Null before a throw, and from a change of
-   * the window on (PICK: it was laid in the pixels of the window before, and cannot be laid again; the plate
-   * then stands over the ride's picture alone).
-   */
-  let stilled: { laid: Composed; window: string } | null = null;
   /** What the plate was last painted for (the window, the Text size, the kit's pictures, the device, what is still awaited). */
   let plateFor = '';
   // The lists that scroll (LEAD-RULINGS.md LR363, LR377): how far each has been moved, in pixels, on the screen
@@ -320,23 +313,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /**
    * The plate of a loop that threw in a ride (O1168; the manager's BUILD-55, point 2 (b): "a plain plate of the
    * game's own kit over the stilled picture"): laid from the kit's recovery panel alone (src/ui/fault-plate.ts),
-   * over what was laid when the loop threw. Nothing of the ride is bound here, and no rule of the game is read:
+   * and nothing of the screen that stood when the loop threw (src/ui/fault-plate.ts, PICK 6). Nothing of the ride is bound here, and no rule of the game is read:
    * the road that threw is not walked again.
    */
   function layPlate(): void {
     const lay = core.layout();
     const pct = core.store.textSizePct();
     const file = plateForm();
-    // The form has not come (it is asked for where a ride begins, below): the stilled picture stays, and nothing of it can be pressed.
-    if (file === null) { stale = true; return; }
+    // The form has not come (it is asked for where a ride begins, below): the stilled field stands alone, and nothing can be pressed.
+    if (file === null) { stale = true; composed = null; return; }
     stale = false;
-    const window = JSON.stringify(lay);
-    if (stilled !== null && stilled.window !== window) stilled = null;
-    const key = JSON.stringify([RIDE_STOPPED_KEY, lay, pct, stilled === null]);
+    const key = JSON.stringify([RIDE_STOPPED_KEY, lay, pct]);
     if (key === composedKey) return;
     composedKey = key;
-    const plate = compose(faultView(file), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
-    composed = overStilled(stilled === null ? null : stilled.laid, plate);
+    composed = compose(faultView(file), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
     // The head's width was asked of the widths' table before it had come: the plate is laid again when it has.
     const late = widthsOwed();
     if (late !== null && !pending.has(late)) { pending.add(late); void late.finally(() => { pending.delete(late); composedKey = ''; }); }
@@ -503,10 +493,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /**
    * The plate of a loop that threw, painted over the stilled picture: the ride's scene as it was last drawn
-   * (it is not drawn again: the rules' state is not read), what was laid over it, and the plate.
+   * (it is not drawn again: the rules' state is not read) and the plate.
    * PICK (BUILD-55 2 (b) names no case where the stilled picture itself cannot be drawn again, as where the
    * throw came from the painting): a second throw here is told in the console as the first was, and the plate
-   * is painted alone, with neither the scene nor what was laid; a third is told and nothing more is tried.
+   * is painted alone, without the scene; a third is told and nothing more is tried.
    * The one action is reached with or without the picture (the keys, the controller and the pointer read the
    * plate's control from what was composed, not from what was painted).
    */
@@ -517,8 +507,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       showScreen();
     } catch (fault) {
       console.error(fault);
-      if (stilled === null && !scene.root.visible) return;
-      stilled = null;
+      if (!scene.root.visible) return;
       scene.root.visible = false;
       composedKey = '';
       try { refresh(); showScreen(); } catch (again) { console.error(again); }
@@ -821,13 +810,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /**
    * The loop threw in a ride: the page is halted (core.halt: nothing steps, nothing is written), the held
-   * input goes, what was laid is kept to stand under the plate, and the plate is painted.
+   * input goes, what was laid goes (nothing of it stands under the plate), and the plate is painted.
    */
   function rideStopped(): void {
     core.halt();
     if (!core.halted()) return;
     letGo();
-    stilled = composed === null ? null : { laid: composed, window: JSON.stringify(core.layout()) };
+    composed = null;
     composedKey = '';
     plateFor = '';
     plateWatch();

@@ -25,9 +25,12 @@
 // 5. THE HEAD on one line, and the rule under it as wide as its words, by the land's view's own two rules
 //    (`headOnOneLine`, `ruleUnderHead`): the lead's rulings made for that panel (Dec 4, 2026, 6:16 PM and
 //    6:56 PM MT), taken for this one.
-// 6. WHAT WAS LAID WHEN THE LOOP THREW (the ride's top strip, a hand of cards, the Pause) stays drawn under the
-//    plate, as part of "the stilled picture", and none of it takes a press (`overStilled`).
-import type { Composed } from './compose';
+// 6. NOTHING OF THE SCREEN THAT STOOD WHEN THE LOOP THREW (the ride's top strip, a lesson's line, a hand of
+//    cards, the Pause) is drawn under the plate: "the stilled picture" is the ride's field. A strip left there
+//    showed its Pause button, which looked live and did nothing (the lead's rule: "no button looks live and
+//    does nothing"), and a lesson's "Hold to ride" under THE RIDE STOPPED was not "what is true at that
+//    moment" (2 (b)). First built the other way and SEEN on the sheet; mended before the hand-in. Undone in
+//    src/app/game.ts (`rideStopped`, `layPlate`).
 import { PLATE_FORM, headOnOneLine, isButton, keyed, moved, noticeRows, ruleUnderHead, worded } from './land-refused';
 import type { LayoutElement, LayoutFile } from './layouts';
 
@@ -75,9 +78,3 @@ export function faultElements(form: LayoutFile): LayoutElement[] {
 
 /** The plate, a screen of its own: the form's file with the plate's elements and none of another screen. */
 export const faultView = (form: LayoutFile): LayoutFile => ({ ...form, elements: faultElements(form) });
-
-/**
- * The plate over the stilled picture (PICK 6): what was laid when the loop threw is drawn under the plate, in
- * its order; its controls and its lists are gone, and the plate's one control is the screen's.
- */
-export const overStilled = (stilled: Composed | null, plate: Composed): Composed => (stilled === null ? plate : { items: [...stilled.items, ...plate.items], controls: plate.controls, scrolls: [] });

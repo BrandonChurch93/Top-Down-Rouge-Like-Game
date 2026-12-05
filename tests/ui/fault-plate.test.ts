@@ -17,9 +17,8 @@ import './fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { frameOf, padOf } from '../../src/ui/binders/codex_bestiary';
 import { compose } from '../../src/ui/compose';
-import type { Composed } from '../../src/ui/compose';
 import { strings, views } from '../../src/data/index';
-import { FAULT_BACK, FAULT_WORDS, faultView, overStilled } from '../../src/ui/fault-plate';
+import { FAULT_BACK, FAULT_WORDS, faultView } from '../../src/ui/fault-plate';
 import { PLATE_FORM } from '../../src/ui/land-refused';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { widths, wordWidth } from '../../src/ui/own-words';
@@ -136,19 +135,5 @@ describe('O1168: the plate of a loop that threw in a ride', () => {
     // The control stands whole in the window.
     const hit = made.controls[0]!.hit;
     expect(hit.x >= 0 && hit.y >= 0 && hit.x + hit.width <= lay.widthPx && hit.y + hit.height <= lay.heightPx).toBe(true);
-  }, READS_FILES_MS);
-
-  it('over the stilled picture: what was laid when the loop threw stays drawn under the plate, in its order, and none of its controls or lists is left', () => {
-    const lay = layoutWindow(windowOf(WINDOWS[0]!));
-    const plate = compose(faultView(layoutFile(PLATE_FORM.id, PLATE_FORM.moment, lay.family)), lay, { overScene: true, words, nameOf, deviceScale: windowOf(WINDOWS[0]!).deviceScale });
-    // A screen that stood: the form itself, composed, with its three controls.
-    const stood: Composed = compose(layoutFile(PLATE_FORM.id, PLATE_FORM.moment, lay.family), lay, { overScene: true, words, nameOf, deviceScale: windowOf(WINDOWS[0]!).deviceScale });
-    expect(stood.controls.length).toBeGreaterThan(1);
-    const over = overStilled(stood, plate);
-    expect(over.items).toEqual([...stood.items, ...plate.items]);
-    expect(over.controls).toEqual(plate.controls);
-    expect(over.scrolls).toEqual([]);
-    // With nothing laid before (the throw came before a screen was laid) the plate stands alone.
-    expect(overStilled(null, plate)).toEqual(plate);
   }, READS_FILES_MS);
 });
