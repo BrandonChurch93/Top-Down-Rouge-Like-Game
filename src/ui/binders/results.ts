@@ -5,7 +5,7 @@ import { receiptOf } from '../../sim/field/index';
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars, share } from '../bind';
 import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
-import { showItem, shownItem } from '../item-art';
+import { ITEM_IDS, showItem, shownItem } from '../item-art';
 import type { LayoutElement } from '../layouts';
 import { nameOf } from '../words';
 import { ITEMS } from './store';
@@ -78,12 +78,22 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi): void {
     const [item, damage] = got;
     const slot = state.build.weapons.find((s) => s.item === item);
     const heldS = slot === undefined ? 0 : (end.tick - slot.since) / stepHz();
+    const shown = shownItem(slot ?? { item });
     for (const k of kids(row)) {
       if (/^damage name /.test(k.name)) setText(k, nameOf(item));
       else if (k.text_key === 'run.result.damage_dps') { if (heldS > 0) k.vars = { dps: count(damage / heldS) }; else k.hidden = true; }
       else if (/^damage (?!art |row )/.test(k.name) && k.text !== undefined) setText(k, count(damage));
+      // PICK (K5, the lead's ruling of Dec 5, 2026, 5:35 AM MT: "On a results row with no picture of its own
+      // (a mutation's line) the picture's place is left EMPTY: no dark box, no plate, no ring; the row's rule,
+      // name and total stand where the others' do"; game-plan/SCREENS-run.md, Screens 12 and 13, name no
+      // picture for a line): a thing the list counts that is no item with a picture (src/ui/item-art.ts,
+      // ITEM_IDS: the rules count a mutation line's damage under an id of its own, src/sim/weapons/frame.ts,
+      // mutationId) shows none, as the composing's own row with no picture stands (the rows "–" of the
+      // carried files of Defeat). The kit's mark of the element is not held at the results' time (the register's
+      // rows icon.element.<line> are of hold "menus"): named to the lead, not built.
+      else if (k.picture !== undefined && !ITEM_IDS.has(shown)) k.hidden = true;
       // The row's picture is its weapon's own, in the form it was held in (the place's is its sample's).
-      else showItem(k, shownItem(slot ?? { item }));
+      else showItem(k, shown);
     }
   });
   // The ring heading of a defeat inside a boss's ring: the boss's shown name and what was left of its health (exact-rules G7).

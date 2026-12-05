@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -33,7 +33,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -2099,6 +2099,226 @@ try {
       say(turned.fault === undefined && turned.window === to && same(turned.was) && turned.now.family !== turned.was.family && turned.now.window[0] === turned.was.window[1] && same(turned.now) && same(turned.after) && turned.ticks[1] > turned.ticks[0] && faults.length === 0,
         `${name}: turn: turned to ${to} inside a ride: after the rest the window laid is the turned one, the canvas has its size, and the ride goes on: ${JSON.stringify({ ...turned, faults }).slice(0, 420)}`);
       await context.close();
+    }
+  }
+  // O1392: THE NET GONE INSIDE A RIDE (the lead's order of Dec 5, 2026, 2:05 AM MT; found by the helper's guard,
+  // tests/ui/programs-page-check.mjs: "a ride's screen asks its layout of the net at its first showing; with the
+  // net gone the level up hand is never laid"). Red first, by the helper's bed: a ride begun, the net cut, a
+  // level earned. Driven, a step a call, in each of the four windows:
+  // (1) every layout a ride can show for the window's family, and the widths' table, are asked before the ride's
+  //     first step (their files and bytes are told), so with the net cut the first hand is laid with its cards,
+  //     a card is picked, Pause, its Settings and the way back are laid, and the page asks nothing of the site;
+  // (2) a change of family inside the ride (the phone turned) never kills it: with the net cut the ride keeps
+  //     the family it has in the new window and goes on, and (3) the files that did not come are asked again on a
+  //     slowing clock, never every picture; with the net back they come and the ride takes the window's family.
+  //     With the net there from the first, the turn loads the other family's files and the ride waits on them.
+  if (only === null || only === 'net') {
+    const HAND = 'level_up';
+    const RIDE = 'menu.title.ride';
+    const PROBE = 'page-check-net-probe';
+    /** The check's own patience, no number of the game: steps a call, the most time of a walk, the pictures drawn to read the clock of the asks. */
+    const CHUNK = 240;
+    const MOST_MS = 120000;
+    const PICTURES = 240;
+    /** The window a window turns to: the two phones turn to each other; the others are not turned. */
+    const TURNS = { phoneUpright: 'phoneSideways', phoneSideways: 'phoneUpright' };
+    const layoutFile = /_(computer|ipad|upright_phone|sideways_phone)(_t\d+)?-[^/]*\.js$/;
+    const open = async (name) => {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      const asks = [];
+      let phase = 'title';
+      page.on('request', (r) => { if (!r.url().includes(PROBE)) asks.push({ url: r.url().replace(site.url, ''), phase }); });
+      const got = [];
+      page.on('response', (res) => { const mine = phase; got.push(res.body().then((b) => ({ url: res.url().replace(site.url, ''), phase: mine, bytes: b.length }), () => null)); });
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      await page.goto(`${site.url}?mode=capture&scene=game&window=${name}`);
+      await run(async () => { await window.showcase.ready; await window.game.draw(); });
+      const walk = async (to) => {
+        const from = Date.now();
+        let steps = 0;
+        let at = 'hud';
+        while (at !== to && Date.now() - from < MOST_MS) {
+          const went = await run(([want, chunk]) => {
+            const g = window.game;
+            let n = 0;
+            while (n < chunk && g.screen().id !== want && g.state() !== null) { g.advance(1); n += 1; }
+            return { n, screen: g.screen().id };
+          }, [to, CHUNK]);
+          if (went.fault !== undefined) return { steps, at: null, fault: went.fault };
+          steps += went.n;
+          at = went.screen;
+        }
+        return { steps, at };
+      };
+      /** The net cut, and proved cut: a file of the site asked by the page itself does not come. */
+      const cut = async (off) => {
+        await context.setOffline(off);
+        return run(async (probe) => { try { await fetch(`${location.pathname}?${probe}`, { cache: 'no-store' }); return true; } catch { return false; } }, PROBE);
+      };
+      /** The files that are no layouts, by the end of their names: how many and how many bytes of each. */
+      const kindsOf = (list) => {
+        const kinds = {};
+        for (const r of list) { const kind = /\.([a-z0-9]+)(?:\?.*)?$/.exec(r.url)?.[1] ?? 'other'; const at = (kinds[kind] ??= [0, 0]); at[0] += 1; at[1] += r.bytes; }
+        return kinds;
+      };
+      const begin = async () => {
+        phase = 'start';
+        const begun = await run(async (ride) => {
+          const g = window.game;
+          g.pressControl(ride);
+          const TRIES = 600;
+          for (let n = 0; n < TRIES && g.state() === null; n++) await g.draw();
+          await g.draw();
+          return { riding: g.state() !== null, tick: g.state()?.clock.tick ?? null, family: g.layout().family };
+        }, RIDE);
+        const came = (await Promise.all(got.splice(0))).filter((r) => r !== null && r.phase === 'start');
+        const forms = came.filter((r) => layoutFile.test(r.url));
+        return { begun, files: came.length, bytes: came.reduce((sum, r) => sum + r.bytes, 0), forms: forms.length, formBytes: forms.reduce((sum, r) => sum + r.bytes, 0), table: came.filter((r) => /face-table[^/]*\.js$/.test(r.url)).length, kinds: kindsOf(came.filter((r) => !layoutFile.test(r.url))) };
+      };
+      /** What stands, drawn: the screen, what is laid, the controls that take a press. */
+      const stands = () => run(async () => {
+        const g = window.game;
+        await g.draw();
+        const stage = document.getElementById('stage');
+        return { screen: g.screen().id, moment: g.screen().moment, laid: g.laid(), family: g.layout().family, window: [g.layout().widthPx, g.layout().heightPx], canvas: [stage.width, stage.height], tick: g.state()?.clock.tick ?? null, controls: g.controls().filter((c) => c.enabled).map((c) => c.id) };
+      });
+      return { context, page, faults, asks, run, walk, cut, begin, stands, phase: (word) => { phase = word; } };
+    };
+    const inRide = (p) => p.asks.filter((a) => a.phase === 'ride');
+
+    for (const [name] of windows) {
+      // (2) With the net there: the turn loads the other family's files, the ride waits on them and takes the family.
+      const to = TURNS[name];
+      /** The family of the window turned to, as the page itself tells it where the net is there. */
+      let other = null;
+      if (to !== undefined) {
+        const q = await open(name);
+        const start2 = await q.begin();
+        q.phase('ride');
+        await q.run(() => { window.game.advance(30); });
+        const was = await q.stands();
+        const turned = await q.run(async ([window_, limit]) => {
+          const g = window.game;
+          g.setWindow(window_);
+          let n = 0;
+          for (; n < limit && g.core.window().name !== window_; n++) { g.advance(1); if (n % 30 === 0) await g.draw(); }
+          await g.draw();
+          if (g.screen().id === 'pause') g.pressControl('run.pause.resume');
+          const from = g.state().clock.tick;
+          g.advance(30);
+          return { steps: n, window: g.core.window().name, ticks: [from, g.state().clock.tick] };
+        }, [to, CHUNK * 4]);
+        const now = await q.stands();
+        const forms = inRide(q).filter((a) => layoutFile.test(a.url));
+        say(start2.begun.riding === true && turned.window === to && now.family !== was.family && now.canvas?.[0] === now.window?.[0] && now.canvas?.[1] === now.window?.[1] && forms.length > 0 && forms.every((a) => a.url.includes(`_${now.family}`)) && turned.ticks?.[1] > turned.ticks?.[0] && q.faults.length === 0,
+          `${name}: net: (2) turned to ${to} with the net there: ${forms.length} layouts of ${now.family} are asked at the turn, the ride waits on them, takes the family and goes on: ${JSON.stringify({ was: was.family, now: now.family, window: now.window, canvas: now.canvas, turned, faults: q.faults, fault: turned.fault ?? now.fault })}`);
+        other = now.family ?? null;
+        await q.context.close();
+      }
+      const p = await open(name);
+      const start = await p.begin();
+      say(start.begun.riding === true && start.forms > 0 && start.table === 1,
+        `${name}: net: (1) before the ride's first step the page asks the site for ${start.forms} layouts of ${start.begun.family}, ${start.formBytes} bytes, and the widths' table (${start.table}); in all ${start.files} files, ${start.bytes} bytes, from the press of RIDE to the first step (the files that are no layouts, [files, bytes] by kind: ${JSON.stringify(start.kinds)}): ${JSON.stringify(start.begun)}`);
+      p.phase('ride');
+      const reached = await p.cut(true);
+      say(reached === false, `${name}: net: the net is cut inside the ride (a file of the site asked by the page comes: ${JSON.stringify(reached)})`);
+      const walked = await p.walk(HAND);
+      const hand = await p.stands();
+      const cards = (hand.controls ?? []).filter((id) => id.startsWith('card:'));
+      say(hand.screen === HAND && hand.laid?.startsWith(`${HAND}/`) === true && cards.length > 0,
+        `${name}: net: (1) a level earned with the net cut (${walked.steps} steps): the hand is laid with its cards: ${JSON.stringify({ screen: hand.screen, moment: hand.moment, laid: hand.laid, cards, fault: hand.fault ?? walked.fault })}`);
+      // A card picked, Pause, its Settings, the way back, and on: each laid with something to press.
+      // The hand takes no press before its cards have stood their moment (card_input_delay_s, the game's own number).
+      const picked = await p.run(() => { const g = window.game; const deaf = Math.ceil(g.core.data.number('card_input_delay_s') * g.core.data.stepHz); g.advance(deaf + 1); const took = g.pressControl('card:0'); g.advance(2); return { took, deaf, screen: g.screen().id }; });
+      const paused = await p.run(() => { const g = window.game; if (g.screen().id === 'level_up') return { fault: 'the hand still stands' }; g.core.press({ type: 'pause' }); g.advance(1); return {}; });
+      const pause = await p.stands();
+      const toSettings = await p.run(() => window.game.pressControl('run.pause.settings'));
+      const settings = await p.stands();
+      const back = await p.run(() => window.game.pressControl('back'));
+      const again = await p.stands();
+      const resumed = await p.run(() => { const g = window.game; const took = g.pressControl('run.pause.resume'); g.advance(2); return { took, screen: g.screen().id }; });
+      const on = await p.stands();
+      say(picked.took === true && paused.fault === undefined && pause.screen === 'pause' && pause.laid?.startsWith('pause/') === true && pause.controls.includes('run.pause.settings')
+        && toSettings === true && settings.screen === 'settings' && settings.laid?.startsWith('settings/') === true && settings.controls.length > 0
+        && back === true && again.screen === 'pause' && again.controls.includes('run.pause.resume') && resumed.took === true && on.tick > hand.tick,
+        `${name}: net: (1) with the net cut a card is picked, Pause, its Settings and the way back are laid and take their presses, and the ride goes on: ${JSON.stringify({ picked, pause: [pause.laid, pause.controls?.length], settings: [settings.laid, settings.controls?.length], again: again.laid, resumed, ticks: [hand.tick, on.tick], fault: paused.fault ?? pause.fault ?? settings.fault ?? again.fault ?? on.fault })}`);
+      say(inRide(p).length === 0, `${name}: net: (1) from the cut on the page asks the site for nothing: ${inRide(p).length} asks${inRide(p).length ? `: ${[...new Set(inRide(p).map((a) => a.url))].slice(0, 6).join(', ')}` : ''}`);
+
+      // (2), (3): the phone turned with the net cut.
+      if (to !== undefined) {
+        const was = on;
+        const turned = await p.run(async ([window_, limit]) => {
+          const g = window.game;
+          g.setWindow(window_);
+          // The rest of a window's change, and a picture after each step: what was asked for is waited for as a page's drawing waits.
+          for (let n = 0; n < limit && (g.core.window().name !== window_ || g.state().run.frozen === true); n++) { g.advance(1); if (n % 30 === 0) await g.draw(); }
+          await g.draw();
+          return { window: g.core.window().name };
+        }, [to, CHUNK * 4]);
+        const kept = await p.stands();
+        const wide = kept.window?.[0] > kept.window?.[1];
+        say(turned.window === to && kept.family === was.family && wide !== (was.window[0] > was.window[1]) && kept.canvas?.[0] === kept.window?.[0] && kept.canvas?.[1] === kept.window?.[1] && kept.laid !== null && kept.controls?.length > 0,
+          `${name}: net: (2) turned to ${to} with the net cut: the ride keeps the family ${was.family} in the window turned, laid, with something to press: ${JSON.stringify({ turned, family: kept.family, window: kept.window, canvas: kept.canvas, laid: kept.laid, controls: kept.controls?.length, fault: turned.fault ?? kept.fault })}`);
+        const goes = await p.run(() => { const g = window.game; if (g.screen().id === 'pause') g.pressControl('run.pause.resume'); const from = g.state().clock.tick; g.advance(30); return { from, to: g.state().clock.tick, screen: g.screen().id }; });
+        say(goes.to > goes.from, `${name}: net: (2) and it goes on: ${JSON.stringify(goes)}`);
+        // (3) The files that did not come are asked again on a slowing clock: over the pictures drawn, each a few times.
+        const before = inRide(p).length;
+        await p.run(async (pictures) => { const g = window.game; for (let n = 0; n < pictures; n++) { g.advance(1); await g.draw(); } }, PICTURES);
+        const late = inRide(p).slice(before);
+        const most = Math.max(0, ...Object.values(late.reduce((by, a) => ({ ...by, [a.url]: (by[a.url] ?? 0) + 1 }), {})));
+        const MOST_ASKS = Math.ceil(Math.log2(PICTURES)) + 1;
+        say(inRide(p).length > 0 && most <= MOST_ASKS,
+          `${name}: net: (3) the other family's files were asked at the turn (${before} asks) and are asked again on a slowing clock: over ${PICTURES} more pictures no file is asked more than ${most} times (a doubling clock asks at most ${MOST_ASKS} times)`);
+        // The net back: the files come at the clock's next asking, and the ride takes the window's family.
+        const reachedAgain = await p.cut(false);
+        const took = await p.run(async ([family, limit]) => {
+          const g = window.game;
+          let n = 0;
+          for (; n < limit && g.layout().family !== family; n++) { g.advance(1); await g.draw(); }
+          if (g.screen().id === 'pause') g.pressControl('run.pause.resume');
+          const from = g.state().clock.tick;
+          g.advance(30);
+          await g.draw();
+          return { pictures: n, family: g.layout().family, ticks: [from, g.state().clock.tick], laid: g.laid() };
+        }, [other, CHUNK * 8]);
+        say(reachedAgain === true && took.family === other && took.ticks?.[1] > took.ticks?.[0] && took.laid !== null,
+          `${name}: net: (2) with the net back the files come at the clock's next asking, the ride takes the family ${other} and goes on: ${JSON.stringify(took)}`);
+      } else {
+        // THE TEXT SIZE CHANGED INSIDE THE RIDE WITH THE NET CUT (src/app/forms.ts, PICK 2): the size's layouts
+        // are asked for and do not come; the ride's screens stay laid at the size they have, take their
+        // presses, and the ride goes on. Before the cure the Settings stood with nothing to press.
+        // The Text sizes are the layouts' own (src/data/ui/rules.json `text_scales`), as whole hundredths.
+        const PCT = 100;
+        const sizes = JSON.parse(readFileSync(at('src/data/ui/rules.json'), 'utf8')).text_scales.map((scale) => Math.round(scale * PCT));
+        const sized = await p.run(async (sizes) => {
+          const g = window.game;
+          const was = g.core.store.textSizePct();
+          const size = sizes.find((pct) => pct !== was) ?? null;
+          if (size === null) return { fault: 'no other Text size' };
+          g.core.press({ type: 'pause' }); g.advance(1); await g.draw();
+          const opened = g.pressControl('run.pause.settings'); await g.draw();
+          g.setTextSize(size);
+          for (let n = 0; n < 3; n++) await g.draw();
+          const settings = { screen: g.screen().id, laid: g.laid(), controls: g.controls().filter((c) => c.enabled).length };
+          const back = g.pressControl('back'); await g.draw();
+          const resumed = g.pressControl('run.pause.resume');
+          const from = g.state().clock.tick;
+          g.advance(30); await g.draw();
+          return { was, size, opened, settings, back, resumed, ticks: [from, g.state().clock.tick], screen: g.screen().id, laid: g.laid(), controls: g.controls().length };
+        }, sizes);
+        const sizeFile = new RegExp(`_t${sized.size}-[^/]*\\.js$`);
+        const askedOfSize = inRide(p).filter((a) => sizeFile.test(a.url));
+        say(sized.fault === undefined && sized.opened === true && sized.settings.screen === 'settings' && sized.settings.laid?.startsWith('settings/') === true && sized.settings.controls > 0
+          && sized.back === true && sized.resumed === true && sized.ticks[1] > sized.ticks[0] && sized.laid?.startsWith(`${sized.screen}/`) === true
+          && askedOfSize.length > 0 && inRide(p).length === askedOfSize.length,
+          `${name}: net: the Text size changed to ${sized.size} in the Settings over Pause with the net cut: ${askedOfSize.length} files of that size are asked for and none other, the Settings stay laid with something to press, the way back and Resume take their presses and the ride goes on: ${JSON.stringify(sized)}`);
+      }
+      say(p.faults.length === 0, `${name}: net: page faults: ${p.faults.length}${p.faults.length ? ` ${p.faults.join(' | ').slice(0, 300)}` : ''}`);
+      await p.context.close();
+
     }
   }
 } finally {
