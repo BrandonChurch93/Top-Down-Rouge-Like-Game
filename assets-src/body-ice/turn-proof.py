@@ -35,7 +35,7 @@ STEM = 'Dusk Knight - Ice of a Freeze over a danger mark, the tick on which the 
 # crop (px about its feet: to a side, upward, downward) and how many times it is enlarged
 MARGIN, SIDE, UP, DOWN, TIMES = 220, 70, 100, 40, 4
 # where the stored rides were made anew (the join of the round's trial: its head, and the two heads the rides name)
-RIDES_OF = ("the join of the round's trial, origin/trial/t43", 'e19d8229', 'replays/ on af162fd8, judged/ on 24523517')
+RIDES_OF = ("the join of the round's trial, origin/trial/t44", 'a3d67a98', 'replays/ on 6b1cfa2b, judged/ on b0b36a82')
 
 
 def differ(a, b):
