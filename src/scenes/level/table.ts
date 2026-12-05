@@ -15,6 +15,7 @@ import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 import { gateWidthL } from './kinds';
 import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
 import type { GivePart, GiveWay } from './give-way';
+import { isWallFoot } from './wall-foot';
 
 /** The unit shapes drawn once by code (shapes.ts) and laid many times. */
 export const STATIC_SHAPES = [
@@ -77,6 +78,13 @@ export interface PictureSink extends PartSink {
   readonly highlightAttacks?: boolean;
   readonly markPalette?: string;
   inMark?: WorldSink['inMark'];
+  /**
+   * Whether a box of the ground, in L, touches an enemy danger mark of this picture AS PAINTED (in-mark.ts,
+   * markOver; the lead's ask of Dec 4, 2026, 3:33 PM MT, for the ice of a held body). Not a drawn missile,
+   * not a warning. The contract's word (src/contracts/world.ts, WorldSink.markOver); a painter reads it as
+   * absent where the one who lays cannot say.
+   */
+  markOver?: WorldSink['markOver'];
   /**
    * A piece of a picture: what of the frame, laid as `picture` lays it, lies inside the box from (x0, y0) to
    * (x1, y1), in L; a bound may be without end (Infinity). The box is of the picture's own frame: the ground
@@ -1366,6 +1374,10 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   const row = DRAW_TABLE[it.kind];
   if (!row) throw new Error(`The scene's draw table has no row for the kind "${String(it.kind)}": its rows are ${ITEM_KINDS.join(', ')}`);
   const painter = lookFor(it.kind, it.look, it.form);
+  // The foot of a map's wall (wall-foot.ts, R116) is laid by the painter named for the foot and by nothing
+  // else: a stand-in is laid once, by the wall's own item, and the wall's painter of every form (a pack whose
+  // code names no foot) is not handed the wall a second time, under the marks.
+  if (isWallFoot(it) && (!painter || painter === lookFor(it.kind, it.look, ''))) return false;
   if (!painter) {
     // A stand-in is its foot alone: it never gives way, and is not laid a second time after the knight.
     if (it.givePart === 'over') return false;
