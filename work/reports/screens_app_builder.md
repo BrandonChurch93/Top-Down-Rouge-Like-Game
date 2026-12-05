@@ -1,3 +1,28 @@
+## THE LAYOUTS REV MERGED WITH T46'S LANDED MAIN 5c604899, ONE sha FOR T47 (the lead's order of 6:08 AM MT). Dec 5, 2026, 6:29 AM MT
+
+src/data/MANIFEST.json DOES NOT MOVE over main (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json`: nothing). The merge is 49dfde27 (parents 1fc7f43d, the hand-in below, and main 5c6048991dc6201c6fff1fdd63265e876e0c529c), clean, no file of mine touched by hand; over main the sha holds nine files: src/app/core.ts, src/app/forms.ts, src/app/game.ts, src/ui/flow.ts, src/ui/layouts.ts, src/ui/window-rule.ts, tests/app/forms.test.ts, tests/app/page-check.mjs and this report. No layout file moves.
+
+MEASURED ON THE MERGE, one after the other, nothing beside them on my machine but reads of files and one short mail (6:09 to 6:28 AM MT):
+- `npx tsc --noEmit`: exit 0.
+- `npm run build`: exit 0. `npm run hostcheck -- --no-build`, its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- the page case `net`, alone: exit 0, 36 PASS, 0 FAIL, 383 s. The case `turn`, alone: exit 0, all passed, 11 s.
+- the quick list (tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts): Test Files 391 passed (391), 0 failed; Tests 5549 passed, 0 failed, 2 expected fail, 32 skipped (5583); 760.69 s.
+- NOT RUN ON THE MERGE: the whole `npm test` and the other eighteen page cases. The whole run alone stands on 31375538 (the entry below: 1204 files, 19754 passed, 0 failed; nineteen cases 748 PASS); the merge brings main's files alone, and main's own whole run is the lords builder's (the lead's mail of 6:08 AM, STATED).
+- Free space: 4.1 GB.
+
+THE FILES BEFORE THE FIRST STEP ON THIS MAIN (the case `net` on the merge; T46 moved the land's and the ride's own files, the cure's part is as it was):
+
+| window | layouts of the family | their bytes | all files | all bytes |
+|---|---|---|---|---|
+| wide (computer) | 104 | 1,533,029 | 159 | 26,833,079 |
+| ipad | 109 | 1,536,691 | 164 | 26,836,741 |
+| phoneUpright | 109 | 1,438,201 | 164 | 26,738,251 |
+| phoneSideways | 111 | 1,457,262 | 167 | 30,436,740 |
+
+The sideways phone's count holds one picture more than the others' (one file of 3,679,428 B by the difference: 55 files that are no layouts and no table against 54): the edge of the count named in the entry below, a file that had answered when the first step was read; STATED, not measured by name.
+
+NOT DONE: O1407. Its row is not in work/OWED.md of this main (MEASURED: `git grep -n O1407 origin/main -- work/`: nothing; the file there is OWED rev 122); it rides OWED 126 (59b02287, T47). I read it at T47's landing and it comes in the sha after. The touch lists (red 0edc3a3a, the cure over it, on agent/screens-touch-lists, the case `taps` 19 PASS on the cure) ride T48 after their whole run; R132 after them over dcd421b1 on this main; the review door's line on Level Select (the lead's order of 6:25 AM) off T47's landed main.
+
 ## THE LAYOUTS A RIDE CAN SHOW ARE HELD BEFORE ITS FIRST STEP (O1392), a sha of its own over the turn fix 5ace6c3c, FOR T47. Dec 5, 2026, 5:56 AM MT
 
 src/data/MANIFEST.json DOES NOT MOVE (MEASURED: `git diff --stat 5ace6c3c HEAD -- src/data/MANIFEST.json`: nothing). No file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit/ moves: nothing for the sheets' painter.

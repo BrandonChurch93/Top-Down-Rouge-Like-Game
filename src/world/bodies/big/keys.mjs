@@ -33,7 +33,9 @@ export function read(root = ROOT) {
     for (const [clip, keys] of Object.entries(look.sets)) {
       keys.forEach((key, i) => {
         if (key !== `${clip}-${i + 1}`) throw new Error(`keys: ${name}: key ${i + 1} of ${clip} is named ${key}`);
-        for (const frame of [key, `edge-${key}`, `flash-${key}`]) if (!names.has(frame)) throw new Error(`keys: ${name} holds no frame ${frame}`);
+        for (const frame of [key, `edge-${key}`]) if (!names.has(frame)) throw new Error(`keys: ${name} holds no frame ${frame}`);
+        // the key's white shape is no frame of the part (shape.ts: made at the draw from the key's own frame); its file stands beside the key
+        if (!existsSync(join(root, 'assets-src', name, 'flash', `${key}.png`))) throw new Error(`keys: ${name} holds no file flash/${key}.png`);
       });
       clips[clip] = keys.length;
     }

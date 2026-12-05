@@ -30,7 +30,10 @@ def main():
     L, line = drawn_length()
     names = [n for sheet in SPEC['sheets'].values() for n in sheet if n not in ('cal', 'unused')]
     frames, sets = [], {}
-    for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-')):
+    # The key's white shape (flash/<key>.png) is no frame of the part since Dec 4, 2026, 11:18 PM MT (the lead's ruling): the
+    # painters make it at the draw from the key's own frame (src/world/bodies/big/shape.ts), so no sheet holds it. The file
+    # is still written beside the key and held to the key byte for byte (tests/world/bodies/big/flash.test.ts).
+    for sub, pre in (('keys', ''), ('edge', 'edge-')):
         for n in names:
             frames.append({'name': pre + n, 'file': f'{sub}/{n}.png', 'from': INDEX[n]['sheet']})
     for n in names:

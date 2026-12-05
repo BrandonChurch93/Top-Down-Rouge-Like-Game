@@ -3,6 +3,260 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 39, THE IPAD'S LORD ON HIS TRUE BLOCK; THE FAULT OF THE STRIP; THE CASES ANEW. Branch agent/lords-ipad, on LORD 37 d491699f (holds main f66c178e)
+
+Written 1:52 AM MT, Dec 5 (clock read). No src touched: one test, one line of work/CAMERA.md, this report.
+This block also holds LORD 38 (mailed 1:02 AM MT with no rev), set right where it was wrong.
+
+THE ORDERS (the lead, Dec 5). 12:59 AM MT: "THE CAMERA STANDS AS BUILT ... a lord's fight on the iPad takes
+l.176's branch for a ring over the cap ... OWED of you ... ONE line in work/CAMERA.md under ruling 6 ..., a
+test that holds it (the iPad's lord: zoom = the cap, the markers on, the knight never nearer than
+camera_ring_knight_min_edge_L), and ONE still of the iPad's lord fight at the ring's far side with the markers
+showing". 1:12 AM MT: "V3's ROW IS NOT PAINTED OVER THE KNIGHT ... Set the line right in LORD 38's report".
+1:13 AM MT: "its FIGURES ARE REPLACED by yours of now ... Mend the probe (the giants marked over, the strip
+told, then the lord called) ... Ride the phases' cases again on the upright phone for the four ticks ...
+EVERYTHING OF LORD 37 AND LORD 38 THAT HANGS ON THE CAMERA'S TOP IS UNKNOWN UNTIL RIDDEN AGAIN". 1:21 AM MT:
+"MEASURE on a ride that reaches the lord by play ... in the four windows, the camera's top and the knight's
+place on the window in the step before the change and the step after; does anything jump in one step".
+
+(1) THE FAULT OF THE STRIP, MINE. Found 1:11 AM MT when the iPad's test went red on its first run (3.806 L
+where the lord's block is 4.191 L). CAUSE, READ in src/ui/hud-top.ts: at a ride's start the rules are told the
+strip of the bar of the level's FIRST fight (`barMemoAtStart`, l.160); the strip of another kind is told only
+when the fights before it are over, no fight is on hand and `boss_camera_ease_s` has passed (`barOwedNow`,
+l.170). LA1.10's fights are a giant, a giant and the lord (Dread, Dread, captioned); LA2.10's the same. My
+probes of LORD 36, 37 and 38 began the level by `core.rideAt` and called the lord by hand at tick 0, so every
+ride of theirs was fought under the Dread frame's strip and not the lord's. Under the same fault the Runner of
+LA1.3 (its second fight) was ridden under its level's first bar.
+- MEASURED now, `view.base.hudTop` as the rules hold it: iPad 3.8058 L under the fault, 4.191 L when told
+  (4.1914 L = 26.89% of 15.588 L before the input's rounding to thousandths); upright phone 6.5791 L, told
+  6.315 L; the Runner on the upright phone 5.957 L, told 6.221 L. The other windows: section (5).
+- So in LORD 37's block below these lines are WRONG: "`view.base.hudTop` is 6.58 L in the lord's fight and
+  5.96 L in the Runner's" (6.315 L and 6.221 L); "MEASURED `hudTop` in a lord's fight: wide 3.18 L, iPad
+  3.81 L, upright phone 6.58 L, sideways phone 3.56 L" (those are the Dread frame's); "the clear height under
+  the lord's block is 14.73 L and 1.77 L of the ring's floor lies under the block" (worked from 3.81 L). Every
+  tick of LORD 37 and 38 is of a ride that does not happen in play. I left LORD 37's block as it was handed.
+- THE MEND: the three probes (/tmp/edge_probe.mjs, /tmp/phase_probe.mjs, /tmp/flip_probe.mjs; not in the
+  repo) now mark the fights before the asked one over in `state.fightsDone`, step until the app's own rule
+  has told the strip (92 ticks each time, MEASURED), print both strips, and only then call the fight. The
+  test of this rev does the same on the real loop and fails if no other strip is told.
+
+(2) THE IPAD'S LORD, the three things owed.
+- THE LINE: work/CAMERA.md, under ruling 6, one line: the lord's captioned block on the iPad 26.89% =
+  4.191 L, clear 11.397 L, the ring of 16.8 L needs 1.474, over `boss_camera_max_zoom_out`; l.176's branch
+  taken as ruling 3; the plan's row l.144 (1.21x, fits, no markers) parted from for a lord's fight alone; the
+  ruling's two stamps. The figures are the lead's of 1:13 AM MT, which are mine of 1:12 AM MT.
+- THE TEST: tests/sim/boss/lords/ipad-lord-camera.test.ts, 7 clauses, every number read by name. (a) the
+  captioned block is deeper than the boss's and that than the plan's share (BALANCE-feel.md l.57 to l.60);
+  (b) `ringFit` under the lord's block: need over the cap, zoom = the cap, fits side to side and not top to
+  bottom, not held; (c) under the plan's share the same ring needs less than the cap and the plan's row's
+  zoom to two places, and the row says fits, no markers: what the ruling parts from; (d) on the real loop
+  (the app's core at the iPad's window, LA1.10) another strip stands at the start, the lord's is told before
+  his fight, the fight is fought under it and the zoom at the lock is the cap; (e) the zoom is the cap on
+  every tick of four legs (to the far wall, along it, across to the gate-side wall, along that); (f) the
+  knight is never nearer than `camera_ring_knight_min_edge_L` to the top or the bottom of the HUD-clear
+  rectangle; (g) the marker is laid at the top border of the HUD-safe rectangle on the boss's bar's screen
+  with the knight at the far wall, and never while a part of the lord's picture lies inside that rectangle.
+  RED FIRST: the first run failed (d) with 3.806 against 4.191, which is the fault of (1). PICK (the lead's
+  yes of 1:13 AM MT): the giants are marked over in `state.fightsDone` and not fought; a ride that kills
+  them is section (5)'s, on the built page.
+  MEASURED by one run with a print (the print is not in the file): strip at the start 3.8058 L, told after 92
+  ticks 4.191 L; zoom at the lock 1.25; each leg 240 ticks, the one zoom 1.25 in all; nearest to the clear
+  rectangle's top and bottom: 5.927 / 5.595 L (to the far wall), 8.002 / 5.645 L (along it), 3.470 / 6.246 L
+  (across), 3.250 / 10.499 L (along the gate-side wall), against the keeping of 3 L; the marker laid on 134
+  ticks of the first leg and 29 of the second, side `top` alone, screen `boss_bar` alone, 0 ticks with his
+  picture inside; none on the last two legs.
+- THE STILL: lord39-ipad-lord-far-side--main-f66c178e--tree-14a96d77--ipad--LA1.10--tick-65415.png. Phase II,
+  the knight at (0, 7.49) by the far wall, Vane at (0, -4) under his block and telling V2 Gate Thrust; the view
+  25.98 x 19.48 L at zoom 1.25, `hudTop` 4.19 L; his marker (a skull, an arrow up) at the top border under
+  the "Phase 2 of 3" plate. From /tmp/phase_probe.mjs `ipad south 2500 3 0.4`: 5,000 ticks of phases II and
+  III, zoom 1.25 on every one, the knight never nearer than 4.99 L to the view's edge.
+  SEEN in it and UNKNOWN whose: a small round brown mark with a pale ring left of the lane, not the knight
+  and not a foe of the fight's list.
+
+(3) THE PHASES' CASES ANEW, upright phone, LA1.10, the lord's strip told (6.315 L; the ride
+`phoneUpright side,hold,rim 5000`, phase II from tick 64941, phase III from 145329). This is LORD 38's look
+made again; each tick below is the old one + 132, each gap as before to 0.01 L.
+- TOUCHING (both plates read, one on the other's edge): V2 Gate Thrust, phase II, tick 65415, 1.01 L apart;
+  V2, phase III, tick 145527, 0.99 L apart.
+- COVERED (one plate seen, the chevron under the marker): V4 Last Gate, phase III, tick 150348, 0.00 L apart;
+  V2, phase III, tick 150742, 0.01 L apart.
+- A CHEVRON BY ITSELF: V3 Pike Wall, phase II, tick 65617: the west row comes in from the right border, its
+  chevron there, the lord's marker 4.0 L above. BOTH READ.
+- NO CHEVRON where the lane's first end lies inside the window: V3, phase II, tick 70335 (edge-marker.ts
+  l.283, a PICK of its owner; RULED to stand, the lead, 1:06 AM MT).
+- Counts of ticks, chevron shown / chevron and marker both: phase II side 1043 / 1043, hold 473 / 473 (and
+  626 ticks of a lane told with the lord out and no chevron owed); phase III side 63 / 63 (819), hold
+  187 / 187, rim 12 / 12.
+- V3's ROW AND THE KNIGHT, SET RIGHT: LORD 38's mail said of the stills at ticks 65485 and 70203 (now 65617
+  and 70335) that the row is painted over the knight. It is NOT: the row lies under the rider, MEASURED by the
+  scene's builder at pixel level on those two stills, 1:11 AM MT (STATED to me by the lead, 1:12 AM MT). My
+  line was a look at 100 percent and no measure. ENEMIES-lords.md l.31 is held; no row, no cure.
+
+(4) LORD 37's EDGE MARKERS ANEW, upright phone, each fight's own strip told (`edge_probe.mjs phoneUpright
+side,top 12000`, `... rim 12000`, `... side 1200 3 runner`). The answers are LORD 37's; the ticks are new.
+- THE LORD beyond a side edge: YES, tick 788, 3.64 L beyond the left edge (was 696).
+- THE LORD above the block's foot: YES, tick 1202, 4.61 L above it and 1.70 L inside the window's top, his
+  marker at the block's foot. The ride of now never took him past the window's top (LORD 37's tick 11186,
+  0.04 L past it, is not in this ride): UNKNOWN under the true strip.
+- A LANE from beyond the left edge: tick 1099, from 2.09 L out; from under the block: tick 1473. One plate
+  seen each time (the COVERED case of (3), phase I).
+- A GATE: the Runner, LA1.3, tick 478: both gates 1.79 L beyond the right edge, the Runner's marker YES, no
+  gate mark, as LORD 37 found.
+
+(5) THE CHANGE OF THE STRIP BEFORE A LORD'S FIGHT, ON A RIDE THAT REACHES HIM BY PLAY (the lead, 1:21 AM MT).
+THE RIDE, MEASURED on the built page (tree 14a96d77, src equal to main f66c178e), probe /tmp/play_probe.mjs,
+not in the repo. PICK, mine (the order's "the app's own chain, not rideAt"): the level LA1.10 is begun by
+core.rideAt('LA1.10', true), the one door a tool has to a level, and the knight is kept alive; nothing else is
+done by hand: the two giants come by the level's own clock (wave 18000 and 36000), each is killed by the
+knight steered at it, every hand and chest is pressed as a player presses it, the strip is told by the app's
+own rule (src/ui/hud-top.ts l.160 to l.170), and the lord comes at wave 54000. The four rides ran beside each
+other and beside nothing else: wide 61745 steps and 36 presses, iPad 61403 and 39, sideways phone 64229 and
+40, upright phone 61983 and 39.
+WHAT WAS FOUND, MEASURED, the same in all four windows: the change comes 91 ticks after the second giant's
+fight ends (boss_camera_ease_s at sim_step_hz, and one), with no fight on hand, the zoom 1.0000 the step
+before and the step after, the knight standing.
+  window (px, px a L)            ticks            hudTop, L (px)                  the tray's foot           the foot the rules hold   camera's top   knight on the window, px   under the new foot
+  iPad 2048 x 1536, 98.53        42527 to 42528   3.8058 to 4.191 (375.0, 413.0)  4.0189 (396 px) to none   396 to 413 px, +17        +0.07 px       (1024.0, 829.9), 0.04      no
+  wide 1920 x 1080, 80           42931 to 42932   3.1812 to 3.338 (254.5, 267.0)  3.4875 to 3.488, stays    279.00 to 279.04 px       +0.06 px       (960.0, 583.8), 0.06       no
+  sideways 2556 x 1179, 96.44    45367 to 45368   3.5617 to 3.842 (343.5, 370.5)  3.7017 (357 px) to none   357 to 370.5 px, +13.5    +0.06 px       (1278.0, 637.3), 0.06      no
+  upright 1179 x 2556, 96.44     43103 to 43104   6.5791 to 6.315 (634.5, 609.0)  none, none                634.5 to 609 px, -25.5    +0.00 px       (589.5, 1201.3), 0.00      no
+NOTHING JUMPS on LA1.10: the camera's top and the knight's place move by 0.07 px or less in that step, which
+is the tail of the camera's way back from the giant's ring (its largest one-step move in the 91 steps before
+is 2.4 to 3.6 px, the ease itself; in the 240 steps after, 0.05 px a step or less). What does move in that
+one step is the foot the rules hold (State.view.base: hudFoot = hudTray ?? hudTop, src/sim/contract/state.ts
+l.132), by the figures of the table. The parts of hudOver are the same before and after. The lord's fight then
+runs at zoom 1.25 (iPad, wide) and 1 (upright phone) under the told strip.
+THE STILLS OF THAT STEP PROVE LESS THAN I TOOK THEM FOR, MEASURED: window.game.draw() paints at alpha 0
+(src/app/game.ts l.767), and the scene's camera at alpha 0 is the view of the tick BEFORE (src/scenes/level/
+model.ts l.1492 to l.1500). So my pairs before and after on LA1.10 (/tmp/play/LA1.10-<window>-stand--*.png),
+whose ground shifts by (0, 0) px, show the camera one tick late; the figures above are the rules' own view
+(State.view), read each step, and they are what holds the finding.
+A PIN ON THE HUD-SAFE TOP BORDER (an edge marker held at hudFoot) in that step: UNKNOWN, none was on the
+window in any of the four rides at the change.
+THE ONE JUMP FOUND, NOT ON A LORD'S LEVEL, NAMED AND LEFT (no line built on it; the cure is the lead's to
+rule; the file is src/sim/rider/index.ts, the rider's builder's). MEASURED: heldAtEdge (src/sim/rider/
+index.ts l.470) holds the camera at a walled map's top wall by `lo - camera_wall_overscan_L + span / 2 -
+strip`, and the strip it is handed is hudFoot times the zoom (l.424), read anew each step with no ease. So
+where a map has walls and the camera is held at the top wall, the camera moves in ONE step by what the foot
+moves. Ridden by the same probe (`node /tmp/play_probe.mjs <window> LA1.3 2 400000 edge 1`: LA1.3 begun by
+rideAt and the knight kept alive as above, the knight ridden to the north wall, the first giant, the
+Siege-Breaker Ogre, come by the level's clock at wave 12600 and killed by the knight, the strip told by the
+app's own rule 91 ticks after his fight ends), state.field.bounds x and y -18 to 18 L:
+  upright phone: tick 15757 to 15758, hudTop 5.957 to 6.221 L (574.5 to 600.0 px), no tray; the camera's top
+    -25.457 to -25.721 L = 25.46 px in one step; the knight on the window (589.5, 753.9) to (589.5, 779.3)
+    px, 25.47 px down; the knight not under the new foot (779 against 600 px).
+  iPad: tick 14850 to 14851, hudTop 3.207 to 4.100 L, the tray's foot 4.019 L (396 px) to none sent, so the
+    foot 396 to 404 px; the camera's top 7.99 px in one step; the knight (1024.0, 579.3) to (1024.0, 587.3)
+    px, 8.01 px down; not under the new foot (587 against 404 px).
+THE PIXELS, drawn at alpha 1 (draw({ alpha: 1 }), so the picture is the tick's own view): the ground of the
+two stills fits best at a shift of (0, 25) px on the upright phone (mean error 3.2 levels against 21.0
+unshifted) and (0, 8) px on the iPad (0.18 against 18.7). Sheet: lord39-strip-change-at-a-wall ... LA1.3.
+The same pair first drawn at alpha 0 fitted best at (0, 0): the picture a tick late, as said above.
+WHERE IT CAN BE MET, MEASURED: state.field.bounds is null on LA1.1, LA1.10, LA2.10, LA3.10, LA4.10, LA5.10
+and LA6.10 and set on LA1.3; no other level was asked. Wide and sideways phone on LA1.3, the bottom wall and
+the side walls: not ridden, UNKNOWN (STATED of the code: the strip is handed to the y axis's top side alone,
+l.424; the wide window's foot moved 0.04 px on LA1.10 because its tray stays the foot).
+The wide red ground in the sheet's stills is some body's warning, not looked into: UNKNOWN whose.
+
+(6) THE SHEETS.
+- MADE ANEW (mailed with this rev; each name says main f66c178e and tree 14a96d77):
+  lord39-phases-II-III ... phoneUpright (replaces lord38-phases-II-III); lord39-edge-markers ... phoneUpright
+  (replaces lord37-edge-markers); the iPad's still of (2).
+- ALSO MADE ANEW, ridden again under the told strip (/tmp/flip_probe.mjs, OUT=/tmp/flip_true; six rides, two
+  beside each other at a time, beside the LA1.3 rides of (5)):
+  lord39-flip ... ipad-and-phoneSideways--LA1.10 (replaces lord37-flip): strips told 4.191 L and 3.842 L;
+  fight 303, break 64881, dying 195429, dead 195549, dead later 195578 (were 211, 64749, 195297, 195417,
+  195446).
+  lord39-land2 ... wide-and-phoneUpright--LA2.10 (replaces lord37-land2) and lord39-land2 ...
+  ipad-and-phoneSideways--LA2.10 (replaces lord38-land2): strips told 3.338, 6.315, 4.191, 3.842 L; break
+  73477, dying 221433, dead 221553, dead later 221582 on all four windows (were 73411, 221449, 221569,
+  221598). Each ride ended "end clear", 221532 steps on LA2.10.
+  PLAIN, all 26 stills, as LORD 37 and LORD 38 said of them: SEEN by me on the three sheets at 1900 px wide,
+  not at 100 percent.
+- NO SHEET OF LORD 37 OR LORD 38 STANDS AS IT WAS: all five are replaced by the five named here, and a sixth
+  is new (the wall of (5)). The order of drawing (V3's row under the rider) hangs on no strip.
+- All six sheets and the iPad's still lie in /tmp/q39 of my sandbox, not in the repo.
+
+MY FAULTS OF THIS STRETCH. (a) The strip, section (1): three revs' rides under a strip no player meets, and
+figures of it handed as the lord's. (b) A stamp typed unread: "1:07 AM" in a mail to the scene's builder; the
+file's stamp said 1:08:04; mended by a second mail. (c) "painted over the knight" said of a look, section (3).
+
+RUNS, MEASURED. `npx tsc --noEmit`: nothing printed, exit 0. The quick list (`npx vitest run tests/sim/boss/lords tests/sim/rider/camera.test.ts
+tests/ui/edge-marker.test.ts tests/engine-math.test.ts tests/no-clock.test.ts`), on this tree with the test and the line of
+work/CAMERA.md in it, begun 1:50 AM MT: 75 files, 1318 tests passed, 0 failed, 0 skipped, 113.42 s, exit 0; nothing ran
+beside it. PICK, mine (the lead's "a whole run alone where the rev touched src since its owner's last whole run"): no
+whole `npm test` and no `npm run build`, for this rev touches no file of src and none of src/data; the last whole run
+of this line is LORD 36's (14a96d77). NOT RUN: plan-values --check, the whole vitest, the build.
+
+## LORD 37, THREE LOOKS (no src, no test; the report alone). Branch agent/lords-seen, on LORD 36 14a96d77 (holds main f66c178e)
+
+Written 12:44 AM MT, Dec 5 (clock read). THE ORDER (the lead, 12:28 AM MT, Dec 5): "(1) THE EDGE MARKERS of l.137: on the
+upright phone, a ride of LA1.10 in which the knight is steered away until the lord stands beyond a side edge,
+then beyond the top: do HUD-safe edge markers show for the lord, for a gate and for a lane, each yes or no
+with a still ... (2) THE FLIP ON THE OTHER TWO WINDOWS: the same five moments ... on the iPad and the sideways
+phone, LA1.10, on your handed tree; BROKEN or PLAIN each. (3) ONE LORD MORE: the lord of land 2, wide and
+upright phone, break and death alone, through the tools door if the land loads there ... No whole run for
+these: stills and counts."
+
+HOW, MEASURED: the built page of this tree (`git diff 07d95417 14a96d77 -- src` is empty, so the build of the
+whole run's tree stands), `?mode=capture&window=<name>&scene=game`, by tools/browser.mjs; the ride begun by
+`core.rideAt(level, true)` (the rules' kept-alive switch), the fight called by hand (`state.due.bossWarning`),
+the knight steered by `steer` inputs, a still by the canvas's own picture after `draw()`. The probes are not
+in the repo (/tmp/edge_probe.mjs, /tmp/flip_probe.mjs). Nothing ran beside them but each other. Three sheets
+went to the lead by mail; each name says main f66c178e and tree 14a96d77.
+
+(1) THE EDGE MARKERS, upright phone (window 1179 x 2556). MEASURED in the state: the view is 12.23 x 26.5 L at
+zoom 1 (the plan's row l.147 writes 12.23 x 22.26: another phone's shape), it follows the knight, and
+`view.base.hudTop` is 6.58 L in the lord's fight and 5.96 L in the Runner's.
+- THE LORD beyond a side edge: YES. Sheet panel A, tick 696: his centre 3.64 L beyond the left edge, one
+  dark plate with a pale arrow and a skull pinned at the left border at his height. (Stills at 0.64, 1.64,
+  2.64, 3.64 and 4.64 L out; the most in the ride 5.23 L.)
+- THE LORD beyond the top: YES. Panel C, tick 11186: his feet 0.04 L beyond the window's top and 6.62 L above
+  the foot of his block; the plate stands under the block, arrow up. In 12,000 ticks of a ride steered for
+  it (along the north rim, then straight south on his tell) 0.04 L is the most his feet went past the
+  window's top: the ring is 16 L across and the window 26.5 L high. Under the block he is in plain sight
+  between the HUD's plates while the marker shows (the HUD-safe rectangle's top is the block's foot, R118).
+- A LANE: NO chevron of its own to the eye. Panels B (tick 1007, his thrust told from 2.09 L beyond the left
+  edge) and D (tick 1378, from under the block): where the lane comes in, one plate is seen, his marker's. In
+  B's crop the lower edge of a second plate shows under it. READ in src/ui/edge-marker.ts and src/app/game.ts
+  l.364 to l.365: the chevron is laid first and the marker after it, each pinned where the lane's middle line
+  and his body meet the border, which for a lane that starts at him is the same spot. The plate is the dark
+  one with a pale arrow (edge-marker.ts l.151, a PICK of its owner: "the composed marker's guide arrow on its
+  backing"); the plan's l.127 says "pulsing danger-coloured attack-entry chevrons". UNKNOWN: a chevron seen by
+  itself (no card of Vane's phase I comes in away from him; V3 Pike Wall of phase II was not ridden here).
+- A GATE: LA1.10 holds none (a lord's ring has no exit gate; the plan's l.127 and l.405 name "Runner exit
+  gate"). So one ride of the Runner, LA1.3 (the first `runner` of barKindFights), panel E, tick 393: the knight
+  at the west wall, both gates (the ring's north and south points, `ring.gates` dir -pi/2 and pi/2, both
+  barred) 2.31 L beyond the right edge: the Runner's marker shows (YES), no gate mark (NO). MEASURED by rg:
+  src/ui/edge-marker.ts holds no word "gate". The plan: BALANCE-feel.md l.127 "both Runner exit gate edge
+  marks during a `9 L` Runner fight", l.405 "Runner exit gate", and the table's l.147 "Yes (boss / gates /
+  lanes)". Whose: the app's (G) by work/CAMERA.md l.41 ("G: ... The edge marker of a boss out of view on the
+  HUD-safe border (l.405)"); I found no file called the kits table, so that reading is mine.
+
+(2) THE FLIP ON THE IPAD (2048 x 1536) AND THE SIDEWAYS PHONE (2556 x 1179), LA1.10, MEASURED: the ride's
+turns are the wide window's and the upright phone's to the tick (fight 181, break 64689 to 64809 and 130095 to
+130215, dying 195237, dead 195417, Victory 195489; the two lists of turns are equal by diff). LOOKED AT, five
+moments a window (fight 211, break 64749, dying 195297, dead 195417, dead later 195446): PLAIN, all ten. The
+ring is kept through the break and the death and is pale 29 ticks after `dead`; the bar says Guarded in the
+break and Level clear from the killing hit.
+SEEN there, not the flip's: on the iPad the zoom is 1.25 and the view 25.98 x 19.49 L with `hudTop` 3.81 L,
+so the clear height under the lord's block is 14.73 L and 1.77 L of the ring's floor lies under the block
+(the knight near the ring's middle); the plan's l.144 writes "1.21x ... Yes" and no markers. The lord's block
+is the first "deeper block" of work/CAMERA.md's ruling 6. MEASURED `hudTop` in a lord's fight: wide 3.18 L,
+iPad 3.81 L, upright phone 6.58 L, sideways phone 3.56 L (the boss's, STATED there: 2.59, 3.21, 5.96, 2.94).
+On the sideways phone the ring is cut top and bottom, as the plan's l.149 writes.
+
+(3) THE LORD OF LAND 2, The Horned Warden, LA2.10 (its third fight), wide and upright phone. The land loads
+through `core.rideAt`: no fault of the page, `world().painted` false (grey stand-in ground and props).
+MEASURED: fight 181, break 73351 to 73471 and 147469 to 147589, dying 221389, dead 221569, Victory 221641,
+equal on the two windows by diff; his health 36,540, the gates at 24,360 and 12,180. LOOKED AT, break (73411)
+and death (221449, 221569, 221598) on each window: PLAIN, all eight, as land 1's lord.
+ONE FAULT SEEN, the app's: the name "The Horned Warden" is wider than its plate on both windows, its first
+and last letters over the plate's ends; "Castellan Vane" fits.
+
+NOT DONE: a chevron seen by itself; the lanes of phases II and III on the upright phone; land 2's lord on the
+iPad and the sideways phone; any other lord.
+
 ## LORD 36, THE FLIP: the switch LORD_WRITES_BREAK_AND_DYING_STAGES on; and the timed rider (O1289's end). Branch agent/lords-flip (holds main f66c178e, the landing of T44, by a merge)
 
 THE ORDER (the lead, 8:04 PM MT, and 10:14 PM MT once both readers' shas were named: the rider field's
