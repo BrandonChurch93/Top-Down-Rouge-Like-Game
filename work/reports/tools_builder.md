@@ -1,5 +1,39 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T47, THE CURE OF tests/tools/git-hold.test.ts UNDER AN EXPORTED GIT_NO_LAZY_FETCH=1 (Dec 5, 2026, 7:25 to 7:28 AM MT)
+
+- WHY (the scaffold's builder, 7:23 AM MT, and the lead's order of 7:25 AM): the closing gate on main 5c604899
+  read M1 FAIL by nine tests of this one file, each `Error: Command failed: git checkout --quiet` at l.70. The
+  gate rides its whole length with GIT_NO_LAZY_FETCH=1; the test's own made clone (blobless, no checkout) fetches
+  README.md's blob by the way at its first checkout and took the caller's environment, so under the word it
+  could not be made. A fault of the test's preparing step, not of the tools: no line of tools/ moves.
+- THE CURE, the test alone, ONE child of trial/t47 0d29d5a0: the two preparing steps of `clone()` (the clone and
+  its first checkout) run with the word taken out of their environment (`preparing()`); what is under test keeps
+  the word (`git`, `holds`, and the tools' own calls). One test more holds it without an export: it sets the word
+  in the run's own environment, makes a clone, and reads that README.md is there and no other blob.
+- RED FIRST, on the child's tree before the cure: with the word exported, `GIT_NO_LAZY_FETCH=1 npx vitest run
+  tests/tools/git-hold.test.ts`: 9 failed, 1 passed (10), nine times `Command failed: git checkout --quiet`;
+  with the new test and no export: 1 failed, 10 passed (11), the new test, by the same words.
+- MEASURED after the cure, the file alone twice: with GIT_NO_LAZY_FETCH=1 exported 1 file, 11 passed, 0 failed
+  (5.5 s); without it (`env -u GIT_NO_LAZY_FETCH`) 1 file, 11 passed, 0 failed (5.4 s). The whole folder with the
+  word exported, `GIT_NO_LAZY_FETCH=1 npx vitest run tests/tools`: 20 files, 449 passed, 0 failed. `npx tsc
+  --noEmit -p .` exit 0.
+- THE OTHER TESTS OF tests/tools, by rg of `execFileSync(`, `spawnSync(`, `execSync(`, `spawn(`, `exec(` and of
+  `clone`: NONE makes a clone. Git with the caller's bare environment: tests/tools/gate-record.test.ts l.510
+  alone (`git rev-parse HEAD` in this repo: it reads no blob and fetches nothing). tests/tools/git-reads.test.ts
+  l.168 and l.169 call git on a repo made by `git init` (no remote, every blob its own) with an environment
+  given. Four files start a tool of the repo with the caller's environment (gate-record.test.ts l.495,
+  gate.test.ts l.82, parts.test.ts l.200 and l.304, picture-helpers.test.ts l.68); all were green under the
+  word in the run above.
+- THE WHOLE RUN ON THE MERGE 5cfd2a6a (owed from the hand-in below), alone, by the maker, 6:01 to 7:25 AM MT
+  (beside it: reading files, the report's commit and push at 6:48 AM, nothing that rides): npm run build exit
+  0; npm test exit 0, 3,897.1 s: 1,233 files, 20,419 passed (6 of them expected fails), 0 failed, 79 skipped, 17
+  todo; `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts` exit 0, 1,109.9 s, 1 file, 7 passed (main's file
+  rides the levels beyond the first with or without the variable: 64 rides); the record PASS, 1,484,930 bytes.
+  It ran WITHOUT the word exported, as every whole run of mine did: so it could not see this red.
+- NOT DONE: no whole run on the child (the lead: the join's whole run holds it); the file was not run inside a
+  gate.
+
 ## T47: A GATE BY RECORDS, THE LINES PROGRAMS AND DEEP, M15 WITHOUT THE HOST'S LISTING, THE LIST OF WHAT THE STEPS READ FROM GIT (Dec 5, 2026, 2:05 to 6:49 AM MT)
 
 ### What it is (the lead's rulings of Dec 5: 1:08, 1:36, 1:43, 2:05, 3:19 and 4:14 AM MT; rows O1395, O1418, O1429)

@@ -99,7 +99,8 @@ function viewHashed(view: State['view']): Record<string, unknown> {
   const base = view.base;
   // R82: a base that carries the HUD's parts over the field says something; the key is absent where there is none.
   // R96: so does a base that carries the tray's foot.
-  const plain = base === undefined || (base.w === view.w && base.h === view.h && base.hudTop === 0 && base.hudOver === undefined && base.hudTray === undefined);
+  // O592: and one that carries the row's foot (it stands only over a strip, so never beside a hudTop of 0).
+  const plain = base === undefined || (base.w === view.w && base.h === view.h && base.hudTop === 0 && base.hudOver === undefined && base.hudTray === undefined && base.hudRow === undefined);
   return { ...view, zoom: view.zoom === ZOOM_NONE ? undefined : view.zoom, base: plain ? undefined : base };
 }
 
