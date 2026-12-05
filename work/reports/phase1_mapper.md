@@ -1,5 +1,22 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 131, PUSHED AND NOT MAILED (11:19 AM MT, Dec 5, 2026): a plain rev over rev 130 and LAND1's fourth cut; six mails laid; it is handed in with rev 132, which holds it
+
+- `src/data/MANIFEST.json`: NOT MOVED by me.
+- `agent/phase2-map` 9d47260ac9a9252b972805fcd3e9305d99d53815 (OWED rev 131, written 11:14 AM MT, Dec 5, 2026, pushed 11:19 AM MT): one commit over LAND1's fourth cut fbf2db54754d13fa6e2990645878f900f2fa1c8f, which is one commit over rev 130 f5574f384ef63c76516b8db102586988fbb1947d; `work/OWED.md` alone. It holds main 1fe21cdc332245c9fd7e1812825e96689e230025; no merge, no fetch.
+- THE BLOCK BELOW THE NEXT ONE SAYS rev 130 rides the round after T48: SUPERSEDED. The lead's mails of 10:56 AM and 11:04 AM MT (STATED): rev 130, and then fbf2db54 in its place, ride T48.
+- NOT RUN for rev 131: `npm test`, tsc, the build (the lead: no whole run for a rev of the list alone). No still, sheet or page looked at. The list is written by my script, which ended with exit 0.
+- COUNTS of rev 131 (MEASURED by the script that writes the list): 891 open of 1,616 ids; 0 closed, 1 new (O1616), 10 moved.
+- BY WAIT (MEASURED, the same script): nothing 339, the lead 225, another owner 188, not owed 61, Brandon 57, UNKNOWN 11, CONTRACT 4 8, the data 2.
+- LAID: the lead's mails of 10:56 AM, 11:04 AM and 11:06 AM MT, Dec 5; the contract's builder's and the effects' painter's of 11:11 AM MT; the rider's field's builder's of 11:12 AM MT; each quoted on its rows.
+- THE OWNERS' THREE MAILS (each sha its owner's, STATED; MEASURED by me by `git ls-remote` at 11:12 AM MT alone that `agent/contract-t48` is 461e781b and `agent/rider-field-heavy` 21f1a76b; `agent/world-effects` is 89136a57 and whether it holds 57f55e10 is NOT measured; nothing fetched, read or run): to the lead, T48's landing: O1449, O1564, O1555 (the contract's 461e781b), O1445, O1543, O1398 (the effects' 57f55e10); to the lead, T49: O1589 (B HEAVY 1 handed in, rides T49). O1449 and O1543, which their owners say built or no fault, stay open until their sha lands (RULE G2). NEW: O1616, one test of the elites' builder red under B HEAVY 1, its wait UNKNOWN. Restated: O1460, O1462, O1575.
+- MOVED: O1614 to nothing (the fleck by the Title's lettering: the apps' builder's, by the lead; he reads where it lies and passes it to the kit's builder if it is the painting's); O1597 and O1598 to another owner (the apps' builder's for the laying, the kit's builder named beside the sheets' builder for the pictures; the kit's register on main holds no row of a land's picture, MEASURED).
+- RESTATED: O1572 (rev 130 and the fourth cut ride T48); O1215 (the fourth cut handed in and taken); O1591 (ruled 7:43 AM MT: the switch rides T48 only with its cure; closes when the cure is on main with the switch); O1611 (ruled and built by the lead's word of its builder, rides T48; by the data a player can meet it in the land's first level, MEASURED on main 1fe21cdc, no ride); O1612 (stays on Phase 3's look list; by the data met at the end of the second level).
+- PICKS in rev 131 (plan line: the lead's order of the list, "A line you cannot place is UNKNOWN, never guessed", and its mail of 12:48 PM MT, Dec 4, "you build on your pick unless I say no"): `work/OWED.md` O1597 and O1598, that the laying waits on the pictures.
+- A SMALL FAULT OF REV 130'S TEXT, MENDED: one line of section 4 said "Not measured again for rev 8 to rev 129"; it says rev 131 now.
+- DECIDED: no hand-in mail for rev 131 alone. Three more owners' mails came while it was written (the sound's of 11:16 AM, the bosses' and the elites' of 11:17 AM MT) and more are to come before T48's cut; they are laid in rev 132, and one mail hands in both by rev 132's full sha. A push alone is no hand-in: until that mail, rev 131 is not handed in.
+- NOT DONE: the child of PARTS 5 on the union's sha at T48's cut (O1430); the reports and hand-ins pushed since the fetch of 9:53 AM MT are not read.
+
 ## LAND1, the fourth cut, HANDED IN (11:02 AM MT, Dec 5, 2026): land 1's stand-ins read on the landed main; and a correction of mine
 
 Written 11:04 AM MT, Dec 5, 2026 (clock read).
