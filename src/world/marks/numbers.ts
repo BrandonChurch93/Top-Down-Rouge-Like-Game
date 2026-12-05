@@ -449,16 +449,19 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 //   `asThrees`, `asLead`: the names by which (b) and (c) are asked of the filled train, after `asFilled` and
 //     a point; (a) is the filled train with no name after it. Names for the sheet: no word of the game.
 //     RULED Dec 5, 2026, 4:02 PM MT: (b) is the working pick and is what the plain `train` wears while the
-//     lever stands at filled (paint.ts, WAYS_A); (a) and (c) are OUT of the game. MY PICK: both stay askable
-//     by name, for a dev page alone, until Brandon's word on the look is in; no plain word reaches them.
+//     lever stands at filled (paint.ts, WAYS_A); (a) and (c) are OUT of the game.
+//     PICK 68 (the ruling puts (a) and (c) out and does not say whether their names go; mine): both stay
+//     askable by name, for a dev page alone, until Brandon's word on the look is in; no plain word reaches
+//     them, and both come out on the lead's no.
 // PICK 66 (what "a gap as long as a group" measures; the ruling's own words, read by me): a group is as long
 // as from its lead point to its hindmost chevron's arm ends, and the next group's lead point stands twice
 // that behind this group's: the bare lane between two groups is as long as a group. In every way a chevron
 // stands only where it is whole inside the lines at the attacker's end, so (b) and (c) grow there one by
 // one as (a) does.
 // PICK 63 IS OUT (the lead's ruling of Dec 5, 2026, 3:13 PM MT on the second sheet: "THE SWEPT WASH: NO,
-// dropped, as you read D4 and D5 (two clocks in one lane); PICK 63 comes out with it"): no faint swept wash
-// lies under the chevrons, its number and its name are gone, and the word that asked it is no word of way A.
+// dropped, as you read D4 and D5 (two clocks in one lane)", and the number 63 with it by the same ruling): no
+// faint swept wash lies under the chevrons, its number and its name are gone, and the word that asked it is
+// no word of way A.
 export const CHEVRON = {
   word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55,
   train: 'chevronTrain', stepOf: 0.7, trainMost: 64, hair: 1e-6,
