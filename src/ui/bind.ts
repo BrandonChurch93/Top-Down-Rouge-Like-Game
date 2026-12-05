@@ -105,6 +105,36 @@ export function setPips(pips: LayoutElement[], rank: number): void {
 const READY = /^ ready /;
 /** A slot of the build on the HUD, by its name alone (its parts bear the name too, with more after it). */
 const SLOT = /^(weapon|relic) slot \d+$/;
+/** The HUD's own composed files of a live field with no level-up waiting, of every family and Text size: the files that hold the seal's star. */
+const hudFiles = import.meta.glob<LayoutFile>('./layouts/hud/hud_wave_*.json', { import: 'default', eager: true });
+const SEAL = 'level seal';
+const SEAL_STAR = 'level seal star';
+/** Where a seal stands and what it is: two seals are one seal when this is the same. */
+const sealPlace = (seal: LayoutElement): string => JSON.stringify([seal.part ?? null, seal.box ?? null, seal.pin ?? null]);
+/** The list of a tree that holds an element itself, or null. */
+function listOf(elements: LayoutElement[], el: LayoutElement): LayoutElement[] | null {
+  if (elements.includes(el)) return elements;
+  for (const e of elements) { const list = listOf(kids(e), el); if (list) return list; }
+  return null;
+}
+/**
+ * The seal's star where no level-up waits (the probe of trial/t44, (d); the lead's ruling of Dec 4, 2026,
+ * 11:12 PM MT: "the seal lays its star when no count waits, as the HUDs and Pauses files hold it"). A composed
+ * file that shows the count on the seal holds no star; the star is the HUD's own, a copy of the element the
+ * HUD's file of a live field lays in a seal that stands where this file's seal stands (in the carried files
+ * that is the file of the same family and Text size: tests/ui/binders/hud-seal.test.ts), laid where the count
+ * stood. Where the file holds no seal beside the count, holds a star already, or no file of the HUD holds that
+ * seal, or the files that hold it differ on its star, nothing is laid: no box is made up.
+ */
+function laySealStar(elements: LayoutElement[], count: LayoutElement): void {
+  const list = listOf(elements, count);
+  const seal = list?.find((el) => el.name === SEAL);
+  if (!list || !seal || list.some((el) => el.name === SEAL_STAR)) return;
+  const stars = Object.values(hudFiles).filter((file) => file.elements.some((el) => el.name === SEAL && sealPlace(el) === sealPlace(seal))).map((file) => file.elements.find((el) => el.name === SEAL_STAR));
+  const [star] = stars;
+  if (star === undefined || stars.some((other) => JSON.stringify(other) !== JSON.stringify(star))) return;
+  list.splice(list.indexOf(count), 0, structuredClone(star));
+}
 /** The HUD's readings; it is part of every layout of a run that shows it. */
 export function bindHud(elements: LayoutElement[], state: State): void {
   const { rider, xp, clock, gold, stats, build } = state;
@@ -114,7 +144,7 @@ export function bindHud(elements: LayoutElement[], state: State): void {
   setVars(elements, 'run.hud.gold', { gold: count(gold.collected) });
   setVars(elements, 'run.hud.kills', { kills: count(stats.kills) });
   const waiting = xp.handQueue.length;
-  for (const el of byKey(elements, 'run.hud.levelups_waiting')) { if (waiting > 0) el.vars = { n: waiting }; else el.hidden = true; }
+  for (const el of byKey(elements, 'run.hud.levelups_waiting')) { if (waiting > 0) el.vars = { n: waiting }; else { el.hidden = true; laySealStar(elements, el); } }
   const health = named(elements, 'health bar fill');
   if (health) health.amount = share(rider.hp, rider.maxHp);
   const need = xp.handQueue.length > 0 ? 1 : xpShare(state);

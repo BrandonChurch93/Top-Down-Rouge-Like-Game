@@ -163,7 +163,8 @@ def real(window, title, rows, numbers):
         is_whole = at >= AURA['unfold']
         if is_whole:
             lifted_whole = max(lifted_whole, up)
-            if whole is None or at > whole[0]:
+            # the last ticks of the tell go out (AURA.fade, FX 34): the whole outline is measured at its one strength, before them
+            if (whole is None or at > whole[0]) and o['liveAt'] - (t + 1) > AURA.get('fade', 0):
                 whole = (at, t, on, bx, by, r, bare, game)
         else:
             lifted_while += 1 if up > 0 else 0

@@ -247,6 +247,9 @@ def drawn_length():
     raise SystemExit('the plan gives no drawn length for ' + CLASS)
 
 
+PART_FRAMES = (('keys', ''), ('edge', 'edge-'))
+
+
 def clip_of(name):
     return name.rsplit('-', 1)[0]
 
@@ -260,8 +263,11 @@ def write_part(folder, plan, cv, ref_px, measure, index, order, side_words=None)
     for c in sets:
         sets[c].sort(key=lambda n: int(n.rsplit('-', 1)[1]))
     names = [n for c in sets.values() for n in c]
+    # The key's white shape (flash/<key>.png) is no frame of the part since Dec 4, 2026, 11:18 PM MT (the lead's ruling): the
+    # painters make it at the draw from the key's own frame (src/world/bodies/big/shape.ts), so no sheet holds it. The file
+    # is still written beside the key and held to the key byte for byte (tests/world/bodies/big/flash.test.ts).
     frames = [{'name': pre + n, 'file': f'{sub}/{n}.png', 'from': index[n]['sheet']}
-              for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-')) for n in names]
+              for sub, pre in PART_FRAMES for n in names]
     side = side_words or ('length, nose to tail tip,' if measure == 'width' else 'height')
     index_from = json.load(open(os.path.join(folder, 'keys', 'index.json'), encoding='utf8'))['reference'].get('pxFrom')
     part = {

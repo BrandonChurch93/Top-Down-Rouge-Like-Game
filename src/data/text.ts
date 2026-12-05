@@ -412,6 +412,7 @@ export type TextKey =
   | "menu.resume.level"
   | "menu.resume.resume"
   | "menu.resume.title"
+  | "menu.review.open_levels"
   | "menu.save.cannot_save"
   | "menu.save.delete1_body"
   | "menu.save.delete1_title"

@@ -1122,7 +1122,7 @@ describe('what the plan gives the readers today', () => {
     const none = mkdtempSync(join(tmpdir(), 'dk-m7-'));
     try {
       const run = gate.textCheckRun(none);
-      expect(run.fault).toContain('git archive HEAD');
+      expect(run.fault).toContain('git ls-tree HEAD of 5 named paths exit code 128');
       expect(run.code).toBeNull();
       expect(g.readTextCheck({ ...run, lastLine: '', copy: g.TEXT_CHECK.copy, keptPath: g.TEXT_CHECK.kept, planPath: g.TEXT_CHECK.report }).faults).toHaveLength(1);
     } finally {

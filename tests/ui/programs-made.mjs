@@ -1,0 +1,241 @@
+// The parts of the played check of the card's programs (node tests/ui/programs-page-check.mjs) that need no
+// page: the recorder laid before the page's first script, the judge of what it kept, the words that name a
+// program, the small copy of a window. NO WAIT INSIDE A RIDE (the packs' order): "nothing a ride can show
+// while it goes or stands still ... is loaded or made at its first showing". A program of the card is made at
+// the first drawing of what needs it, and the page stands still while the card makes it.
+// REV 2 (the lead's ruling of Dec 5, 2026, 1:47 AM MT): the recorder also keeps every texture the card is sent
+// (from a picture file, from a canvas of words, from bytes, empty) and every file the page asks of the net.
+// A texture from a picture file sent inside the ride, and a file asked of the net inside the ride, are faults;
+// the words of each showing of a screen are told with their bytes and not judged.
+// Held by tests/ui/programs-made.test.ts. No number and no word of the game is here.
+
+/** The name the recorder keeps its list under, on the page's window. */
+export const KEEP = '__programsMade';
+
+/** The first step of a ride, counted as the rules count their steps: a program made at it or after it is made inside the ride. */
+export const FIRST_STEP = 1;
+
+/** What a texture is sent from: a picture file (decoded, an image of the page, or packed), a canvas (the page's words), bytes, nothing. */
+export const FILE = 'file';
+export const WORDS = 'words';
+export const BYTES = 'bytes';
+export const EMPTY = 'empty';
+
+/** The bytes of one dot of a texture as the card keeps it where the page names no other form (four parts, a byte each). */
+export const DOT_BYTES = 4;
+
+/** The bytes of a megabyte, as the pack's sizes are told. */
+export const MEGABYTE = 1024 * 1024;
+
+/**
+ * Laid into the page before its first script, as its own text (it reads nothing outside itself): every
+ * program the page asks the card to link is kept once, at its first link, with the texts of its parts in the
+ * order they were attached, and the step, the screen and the ride's end as the rider last told them (`step`,
+ * `screen`, `ended` of the kept record: the rider writes them, the recorder reads them).
+ * Every texture the card is sent is kept in `sends` with what it was sent from, its size and the showing the
+ * rider told last (`showing`: the rider counts a screen shown again as another). `look()` keeps in `asks`
+ * every file the page asked of the net since the look before: the rider looks after every picture.
+ */
+export function recorder(scope, keep) {
+  const seen = { list: [], sends: [], asks: [], step: 0, ended: false, screen: null, showing: 0, look: () => {} };
+  scope[keep] = seen;
+  // The kinds' names and the bytes of a dot, as the judge has them (the test holds that they agree).
+  const kinds = { file: 'file', words: 'words', bytes: 'bytes', empty: 'empty' };
+  const dot = 4;
+  // More files than the page's list keeps by itself: a page that fills its list keeps no file after it.
+  const room = 100000;
+  const isA = (thing, name) => typeof scope[name] === 'function' && thing instanceof scope[name];
+  const kindOf = (src) => {
+    if (src === null || src === undefined) return kinds.empty;
+    if (typeof src !== 'object' || ArrayBuffer.isView(src) || src instanceof ArrayBuffer) return kinds.bytes;
+    if (isA(src, 'HTMLCanvasElement') || isA(src, 'OffscreenCanvas')) return kinds.words;
+    if (isA(src, 'ImageData')) return kinds.bytes;
+    return kinds.file;
+  };
+  const keepSend = (level, src, width, height, packed) => {
+    const kind = packed ? kinds.file : kindOf(src);
+    const own = kind === kinds.file || kind === kinds.words;
+    const w = own && !packed ? Number(src.width) : Number(width);
+    const h = own && !packed ? Number(src.height) : Number(height);
+    const from = src === null || src === undefined ? 'nothing' : typeof src === 'object' && src.constructor ? src.constructor.name : typeof src;
+    seen.sends.push({ step: seen.step, ended: seen.ended, screen: seen.screen, showing: seen.showing, kind, from, width: w, height: h, bytes: packed && src && typeof src.byteLength === 'number' ? src.byteLength : w * h * dot, level: Number(level) });
+  };
+  const net = scope.performance;
+  if (net && typeof net.getEntriesByType === 'function') {
+    if (typeof net.setResourceTimingBufferSize === 'function') net.setResourceTimingBufferSize(room);
+    let counted = 0;
+    seen.look = () => {
+      const rows = net.getEntriesByType('resource');
+      for (; counted < rows.length; counted += 1) {
+        const row = rows[counted];
+        seen.asks.push({ step: seen.step, ended: seen.ended, screen: seen.screen, name: String(row.name), how: String(row.initiatorType), bytes: Number(row.decodedBodySize) || 0 });
+      }
+    };
+  }
+  const textOf = new WeakMap();
+  const partsOf = new WeakMap();
+  const rowOf = new WeakMap();
+  for (const name of ['WebGL2RenderingContext', 'WebGLRenderingContext']) {
+    const proto = scope[name] && scope[name].prototype;
+    if (!proto) continue;
+    const source = proto.shaderSource;
+    const attach = proto.attachShader;
+    const link = proto.linkProgram;
+    proto.shaderSource = function (shader, text) {
+      textOf.set(shader, String(text));
+      return source.call(this, shader, text);
+    };
+    proto.attachShader = function (program, shader) {
+      const parts = partsOf.get(program) || [];
+      parts.push(shader);
+      partsOf.set(program, parts);
+      return attach.call(this, program, shader);
+    };
+    // The two forms of each call: with a picture (its size is the picture's) and with a size and bytes.
+    const whole = proto.texImage2D;
+    const part = proto.texSubImage2D;
+    const packed = proto.compressedTexImage2D;
+    const packedPart = proto.compressedTexSubImage2D;
+    if (whole) proto.texImage2D = function (...a) {
+      if (a.length <= 6) keepSend(a[1], a[5], 0, 0, false); else keepSend(a[1], a[8], a[3], a[4], false);
+      return whole.apply(this, a);
+    };
+    if (part) proto.texSubImage2D = function (...a) {
+      if (a.length <= 7) keepSend(a[1], a[6], 0, 0, false); else keepSend(a[1], a[8], a[4], a[5], false);
+      return part.apply(this, a);
+    };
+    if (packed) proto.compressedTexImage2D = function (...a) {
+      keepSend(a[1], a[6], a[3], a[4], true);
+      return packed.apply(this, a);
+    };
+    if (packedPart) proto.compressedTexSubImage2D = function (...a) {
+      keepSend(a[1], a[7], a[4], a[5], true);
+      return packedPart.apply(this, a);
+    };
+    proto.linkProgram = function (program) {
+      let row = rowOf.get(program);
+      if (!row) {
+        row = { step: seen.step, ended: seen.ended, screen: seen.screen, texts: (partsOf.get(program) || []).map((shader) => textOf.get(shader) || ''), links: 0 };
+        rowOf.set(program, row);
+        seen.list.push(row);
+      }
+      row.links += 1;
+      return link.call(this, program);
+    };
+  }
+}
+
+/**
+ * What the recorder kept, sorted: `before` the ride's first step (no fault: the page's start and the land's
+ * load are where a program is made), `inside` the ride (each a fault), `after` its end (told, no fault of the
+ * ride). `blind`: no program at all was kept before the ride, so the recorder saw nothing of the card and the
+ * list proves nothing.
+ */
+export function judge(list) {
+  const before = [];
+  const inside = [];
+  const after = [];
+  for (const p of list) (p.ended ? after : p.step >= FIRST_STEP ? inside : before).push(p);
+  return { before, inside, after, blind: before.length === 0 };
+}
+
+/**
+ * Rows the recorder kept (textures sent, files asked), sorted as the programs are: `before` the ride's first
+ * step, `inside` the ride, `after` its end.
+ */
+export function sortOf(rows) {
+  const before = [];
+  const inside = [];
+  const after = [];
+  for (const row of rows) (row.ended ? after : row.step >= FIRST_STEP ? inside : before).push(row);
+  return { before, inside, after };
+}
+
+/** Bytes as megabytes, to two places. */
+export function megabytes(bytes) {
+  return `${(bytes / MEGABYTE).toFixed(2)} MB`;
+}
+
+/** One line that tells a texture the card was sent. */
+export function lineOfSend(row) {
+  return `step ${row.step}, screen ${row.screen}: a texture of ${row.width} by ${row.height} (${megabytes(row.bytes)}${row.level ? `, its smaller copy ${row.level}` : ''}) sent from ${row.kind === FILE ? 'a picture file' : row.kind === WORDS ? 'a canvas of words' : row.kind} (${row.from})`;
+}
+
+/** One line that tells a file the page asked of the net: its name without the page's address. */
+export function lineOfAsk(row) {
+  const name = row.name.replace(/^[a-z]+:\/\/[^/]*\//, '');
+  return `step ${row.step}, screen ${row.screen}: ${name} asked of the net (${row.how}, ${row.bytes} bytes)`;
+}
+
+/**
+ * The words sent inside the ride, a showing a row (the showing as the rider told it: a screen shown again is
+ * another): its screen, its first and last step, how many textures were sent and their bytes. Told, not judged.
+ */
+export function wordsShown(sends) {
+  const out = [];
+  for (const row of sortOf(sends).inside) {
+    if (row.kind !== WORDS) continue;
+    const last = out.at(-1);
+    if (last && last.showing === row.showing) {
+      last.to = row.step;
+      last.sends += 1;
+      last.bytes += row.bytes;
+    } else out.push({ screen: row.screen, showing: row.showing, from: row.step, to: row.step, sends: 1, bytes: row.bytes });
+  }
+  return out;
+}
+
+/** One line that tells the words of a showing. */
+export function lineOfShowing(shown) {
+  return `steps ${shown.from} to ${shown.to}, screen ${shown.screen}: its words, ${shown.sends} texture${shown.sends === 1 ? '' : 's'} sent, ${megabytes(shown.bytes)}`;
+}
+
+/** The names in a program's texts, each once, in their order. */
+export function wordsOf(texts) {
+  const out = [];
+  const had = new Set();
+  for (const text of texts) {
+    for (const word of text.match(/[A-Za-z_][A-Za-z0-9_]*/g) || []) {
+      if (had.has(word)) continue;
+      had.add(word);
+      out.push(word);
+    }
+  }
+  return out;
+}
+
+/** The words of the program at `index` that no program made before it holds: what names it. */
+export function newWords(list, index) {
+  const had = new Set();
+  for (let n = 0; n < index; n += 1) for (const word of wordsOf(list[n].texts)) had.add(word);
+  return wordsOf(list[index].texts).filter((word) => !had.has(word));
+}
+
+/** How many of a program's new words a line tells. */
+const WORDS_TOLD = 12;
+
+/** How many letters of the end of a program's last text a line tells. */
+export const TAIL_LETTERS = 160;
+
+/** The end of a text, its spaces squeezed: where a program's last part says what it does. */
+export function tailOf(text) {
+  return text.replace(/\s+/g, ' ').trim().slice(-TAIL_LETTERS);
+}
+
+/** One line that tells the program at `index` of the list: where it was made, the length of each of its texts, the words new with it, the end of its last text. */
+export function lineOf(list, index) {
+  const p = list[index];
+  const words = newWords(list, index);
+  const lengths = p.texts.map((text) => `${text.length}`).join(' + ');
+  const named = words.length === 0
+    ? 'no word of its own (told by its lengths alone: a twin of an earlier program in other letters)'
+    : `words new with it: ${words.slice(0, WORDS_TOLD).join(', ')}${words.length > WORDS_TOLD ? `, and ${words.length - WORDS_TOLD} more` : ''}`;
+  return `step ${p.step}, screen ${p.screen}: a program of ${lengths} letters, linked ${p.links} time${p.links === 1 ? '' : 's'}; ${named}; its last text ends: ${tailOf(p.texts.at(-1) ?? '')}`;
+}
+
+/** A window's small copy: its shape, with `side` pixels as its longer side; never larger than the window. */
+export function smallOf(win, side) {
+  const long = Math.max(win.width, win.height);
+  if (long <= side) return { width: win.width, height: win.height };
+  return { width: Math.max(1, Math.round((win.width * side) / long)), height: Math.max(1, Math.round((win.height * side) / long)) };
+}

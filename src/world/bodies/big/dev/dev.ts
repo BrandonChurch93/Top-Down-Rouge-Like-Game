@@ -27,7 +27,7 @@
 //                 A look no code of the big bodies names (a FIRST LOOK, packed as a part of one frame into a
 //                 further pack) is drawn by the painter the game's own door stands for it (`lookFor`), state `look`.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
-import { Application, Container, Sprite } from 'pixi.js';
+import { Application, ColorMatrixFilter, Container, Sprite } from 'pixi.js';
 import { createGame } from '../../../../app/game';
 import type { AppGame } from '../../../../app/game';
 import { installGameInterface } from '../../../../capture/game-interface';
@@ -356,6 +356,29 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
         s.alpha = alpha;
         row.addChild(s);
         if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('/rim-') && !name.includes('shadow')) frames.push(name);
+      },
+      // A key's shape in one colour (the contract's `shapeOf`; ../shape.ts): the packs hold no flash frame of the big
+      // bodies since Dec 5, 2026, so a strip whose sink had `picture` alone would show no hit, no reduced tint and
+      // no veteran ring, and say nothing. The page's own way, a filter on the one picture (the scene's own is a line
+      // of its batch program, src/scenes/level/flat-picture.ts; the page has no batch of the scene's): every pixel of
+      // the frame takes the asked colour, its alpha times the asked strength. The share of 0xff is the engine's.
+      shapeOf: (name, x, y, sx, sy, rot, colour, alpha, ax = 0.5, ay = 0.5) => {
+        const t = frame(name);
+        if (!t) return;
+        const s = new Sprite(t);
+        s.anchor.set(ax, ay);
+        s.position.set(x * px, y * px);
+        s.scale.set((sx * px) / t.width, (sy * px) / t.height);
+        s.rotation = rot;
+        const one = new ColorMatrixFilter();
+        one.matrix = [
+          0, 0, 0, 0, ((colour >> 16) & 0xff) / 0xff,
+          0, 0, 0, 0, ((colour >> 8) & 0xff) / 0xff,
+          0, 0, 0, 0, (colour & 0xff) / 0xff,
+          0, 0, 0, alpha, 0,
+        ];
+        s.filters = [one];
+        row.addChild(s);
       },
     };
     const item = { kind: 'enemy', id: 0, x: ((i % perRow) + 0.5) * CELL_W, y: (Math.floor(i / perRow) + FOOT) * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: shown.id, form: LINE.form, t: 0, value: 1, flags: (m.flash ? FLAG.flash : 0) | (m.veteran ? ((FLAG as { readonly veteran?: number }).veteran ?? 0) : 0) } as WorldItem;

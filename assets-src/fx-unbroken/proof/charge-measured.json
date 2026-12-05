@@ -1,0 +1,555 @@
+{
+ "painter": {
+  "warmAt": 0.66,
+  "warmBody": 0.55,
+  "warmGlow": 0.5,
+  "shieldAt": 3.1,
+  "shieldLift": 1.5,
+  "shieldRest": 0.6,
+  "blockOut": 0.18,
+  "blockGlow": 0.9,
+  "sparkScale": 1.15,
+  "crescentAt": 0.13055555555555556,
+  "crescentMid": 0.82
+ },
+ "wide tick 12600 in mark": {
+  "markPx": 62994,
+  "heldEqualsWhole": true
+ },
+ "wide tick 12600": {
+  "pxPerL": 80,
+  "knight": {
+   "x": -36.77191615234297,
+   "y": 4.841134234711717,
+   "px": 975.3855405873458,
+   "py": 564.9248867715365,
+   "facing": -1,
+   "pxPerL": 80
+  },
+  "rulePx": 15619,
+  "thrust": [
+   [
+    10,
+    436.88554058734576,
+    332.88554058734576
+   ],
+   [
+    50,
+    501.88554058734576,
+    381.88554058734576
+   ],
+   [
+    90,
+    500.88554058734576,
+    380.88554058734576
+   ]
+  ],
+  "jab": 213.88554058734576,
+  "wave": [
+   [
+    "parents-wave",
+    10,
+    0.11764705882352941,
+    46.92292113434952,
+    42.22222222222222
+   ],
+   [
+    "parents-wave",
+    50,
+    0.5294117647058824,
+    117.69010429260982,
+    106.00000000000001
+   ],
+   [
+    "parents-wave",
+    90,
+    0.9411764705882353,
+    184.85126614033075,
+    169.77777777777777
+   ],
+   [
+    "wave-thrown-warm",
+    10,
+    0.11764705882352941,
+    50.575989393459906,
+    208.0
+   ],
+   [
+    "wave-thrown-warm",
+    50,
+    0.5294117647058824,
+    134.05267475064198,
+    208.0
+   ],
+   [
+    "wave-thrown-warm",
+    90,
+    0.9411764705882353,
+    215.26467038578232,
+    208.0
+   ],
+   [
+    "wave-thrown-plain",
+    10,
+    0.11764705882352941,
+    50.575989393459906,
+    208.0
+   ],
+   [
+    "wave-thrown-plain",
+    50,
+    0.5294117647058824,
+    134.05267475064198,
+    208.0
+   ],
+   [
+    "wave-thrown-plain",
+    90,
+    0.9411764705882353,
+    215.26467038578232,
+    208.0
+   ],
+   [
+    "wave-whole-warm",
+    10,
+    0.11764705882352941,
+    230.96524369545318,
+    208.0
+   ],
+   [
+    "wave-whole-warm",
+    90,
+    0.9411764705882353,
+    227.300890732053,
+    208.0
+   ]
+  ],
+  "shieldReady": 87.43368916947625,
+  "blocks": [
+   [
+    10,
+    102.88846029787456
+   ],
+   [
+    40,
+    110.88824965642141
+   ],
+   [
+    80,
+    105.88837757748196
+   ]
+  ],
+  "tellsPx": 0,
+  "said": {
+   "thrust": "WIDE 1920x1080, tick 12600. THE THRUST (BALANCE-weapons.md l.1099 \"Keeps from the Lance: jab and couched thrust on the facing\"; l.1101 \"Couched lane 6.0 L\"): THE LANCE'S OWN THRUST, the same painter on the same pieces, as long as the lane the rules hit in. The couched lane is 6 L by the data (`f_unbroken_couch_length_L`), the Lance's last rank 4.5 L (`w_lance_couch_length_L`), 0.6 L wide; one L is 80.00 px. MEASURED on the drawn stills, each against the same tick with nothing laid: the farthest paint along the knight's facing from his drawn place, the fusion's 436.9 px at 0.10, 501.9 px at 0.50, 500.9 px at 0.90 (the lane's round end lies at 504.0 px), the Lance's 332.9 px, 381.9 px, 380.9 px (its end at 384.0 px); the jab's 213.9 px (its end at 216.0 px). The 6 stills differ each from each.",
+   "wave": "WIDE 1920x1080, tick 12600. THE WAVE (l.1099 \"From the Bulwark: the shockwave\"; l.1100 \"one wave round the knight (one per attack, not per foe)\"; SOUND.md l.346 \"a deep plate-backed boom leaving on all sides with a warm ring of bronze inside it\"): THE BULWARK'S RING. The fusion's radius is 2.6 L (`f_unbroken_wave_radius_L`), the Bulwark's last rank 2.35 L (`w_bulwark_radius_L`). THE RULES OF THE FUSION LIST THE WHOLE CIRCLE on every tick of the hit span (src/sim/weapons/unbroken_charge.ts l.113); the Bulwark's own list the front as it grows (iron_bulwark.ts l.74). THROWN: the painter runs the front itself from the Bulwark's start to the circle over the listed life. WHOLE: the ring stands on the circle from the first tick. THE WARM RING: the same piece once more at 0.66 of the front, in the gold the holy line's wings carry. MEASURED on the drawn stills: the farthest paint from the knight's drawn place against the circle laid: the bulwark (parent) at 0.12: 46.9 of 42.2 px; the bulwark (parent) at 0.53: 117.7 of 106.0 px; the bulwark (parent) at 0.94: 184.9 of 169.8 px; thrown, warm ring (my pick) at 0.12: 50.6 of 208.0 px; thrown, warm ring (my pick) at 0.53: 134.1 of 208.0 px; thrown, warm ring (my pick) at 0.94: 215.3 of 208.0 px; thrown, no warm ring at 0.12: 50.6 of 208.0 px; thrown, no warm ring at 0.53: 134.1 of 208.0 px; thrown, no warm ring at 0.94: 215.3 of 208.0 px; whole as the rules list it, warm ring at 0.12: 231.0 of 208.0 px; whole as the rules list it, warm ring at 0.94: 227.3 of 208.0 px. THE RIM (where the picture changed most, ring by ring from his drawn place) against the same circle: the bulwark (parent) at 0.10: 42.5 of 42.2 px; the bulwark (parent) at 0.50: 106.5 of 106.0 px; the bulwark (parent) at 0.90: 170.5 of 169.8 px; thrown, warm ring (my pick) at 0.10: 45.5 of 208.0 px; thrown, warm ring (my pick) at 0.50: 120.5 of 208.0 px; thrown, warm ring (my pick) at 0.90: 197.5 of 208.0 px; thrown, no warm ring at 0.10: 45.5 of 208.0 px; thrown, no warm ring at 0.50: 120.5 of 208.0 px; thrown, no warm ring at 0.90: 197.5 of 208.0 px; whole as the rules list it, warm ring at 0.10: 208.5 of 208.0 px; whole as the rules list it, warm ring at 0.90: 208.5 of 208.0 px. So the farthest paint is the rim's own soft outer edge, past the circle that hits; the Bulwark's shipped ring does the same. The 11 stills differ each from each. THE RING LAID WHOLE at 0.50 is the same picture as at an earlier share, pixel for pixel (it stands still until it fades): shown once.",
+   "shield": "WIDE 1920x1080, tick 12600. THE SHIELD (l.1100 \"While couched, the shield blocks one enemy hit every `f_unbroken_block_every_s` (Shielded while galloping); not couched, it does not block.\"): THE RULES LAY NO SHAPE FOR IT TODAY (the block is the beat `block` alone): these stills are the sheet's offer of a seam. READY: one crescent of the steel line's pulse before the knight on his facing, lifted to his chest, at 0.6 of its paint; it stands, it does not turn or breathe. A BLOCK: the crescent at its whole paint with light, thrown out 0.18 of its radius and back, and the guard's spark on it. MEASURED: the ready crescent's farthest paint 87.4 px from the place the painter lays it about (wanted 89.3 px = 3.1 of the knight's body radius of 28.8 px); in a block 102.9 px at 0.10, 110.9 px at 0.40, 105.9 px at 0.80. The wind-ups of the thrust and of the wave (`tell@`, `waveTell@`) paint NOTHING, as the parents': 0 px of that still differ from the still with nothing laid (not shown).",
+   "all": "WIDE 1920x1080, tick 12600. ALL THREE AT ONCE, beside what the game shows today for the rules' shapes with no painter named (15619 px changed against the still with nothing laid). INSIDE A DANGER MARK (l.1206: the six fusions hold their light down inside a danger mark): the painter says the scene's word for it (`listed`, `dimInMark`, as the other weapons' lines). NOT SHOWN HELD DOWN: MEASURED, the still of the painter that says the word EQUALS the still of the one that does not, pixel for pixel, because the scene of this main reads the word nowhere (kit/REQUESTS.md R88 is not built in src/scenes of main f66c178e: no line of it names `dimInMark`). The look lies over the mark's 62994 px at its whole strength here."
+  }
+ },
+ "wide tick 17850 in mark": {
+  "markPx": 58884,
+  "heldEqualsWhole": true
+ },
+ "wide tick 17850": {
+  "pxPerL": 80,
+  "knight": {
+   "x": -17.58968066771072,
+   "y": 13.015521894966998,
+   "px": 958.8256733499011,
+   "py": 559.1213899148981,
+   "facing": 1,
+   "pxPerL": 80
+  },
+  "rulePx": 15591,
+  "thrust": [
+   [
+    10,
+    436.6743266500989,
+    332.6743266500989
+   ],
+   [
+    50,
+    501.6743266500989,
+    382.6743266500989
+   ],
+   [
+    90,
+    500.6743266500989,
+    381.6743266500989
+   ]
+  ],
+  "jab": 213.67432665009892,
+  "wave": [
+   [
+    "parents-wave",
+    10,
+    0.11764705882352941,
+    46.689810991951056,
+    42.22222222222222
+   ],
+   [
+    "parents-wave",
+    50,
+    0.5294117647058824,
+    117.45564117233376,
+    106.00000000000001
+   ],
+   [
+    "parents-wave",
+    90,
+    0.9411764705882353,
+    185.67178526601367,
+    169.77777777777777
+   ],
+   [
+    "wave-thrown-warm",
+    10,
+    0.11764705882352941,
+    50.58876734015132,
+    208.0
+   ],
+   [
+    "wave-thrown-warm",
+    50,
+    0.5294117647058824,
+    135.0933325825483,
+    208.0
+   ],
+   [
+    "wave-thrown-warm",
+    90,
+    0.9411764705882353,
+    215.0235191947065,
+    208.0
+   ],
+   [
+    "wave-thrown-plain",
+    10,
+    0.11764705882352941,
+    50.58876734015132,
+    208.0
+   ],
+   [
+    "wave-thrown-plain",
+    50,
+    0.5294117647058824,
+    135.0933325825483,
+    208.0
+   ],
+   [
+    "wave-thrown-plain",
+    90,
+    0.9411764705882353,
+    215.0235191947065,
+    208.0
+   ],
+   [
+    "wave-whole-warm",
+    10,
+    0.11764705882352941,
+    231.3010851218206,
+    208.0
+   ],
+   [
+    "wave-whole-warm",
+    90,
+    0.9411764705882353,
+    227.06058574517704,
+    208.0
+   ]
+  ],
+  "shieldReady": 86.79517596364123,
+  "blocks": [
+   [
+    10,
+    102.3314854346102
+   ],
+   [
+    40,
+    110.2838253673467
+   ],
+   [
+    80,
+    106.20249669515508
+   ]
+  ],
+  "tellsPx": 0,
+  "said": {
+   "thrust": "WIDE 1920x1080, tick 17850. THE THRUST (BALANCE-weapons.md l.1099 \"Keeps from the Lance: jab and couched thrust on the facing\"; l.1101 \"Couched lane 6.0 L\"): THE LANCE'S OWN THRUST, the same painter on the same pieces, as long as the lane the rules hit in. The couched lane is 6 L by the data (`f_unbroken_couch_length_L`), the Lance's last rank 4.5 L (`w_lance_couch_length_L`), 0.6 L wide; one L is 80.00 px. MEASURED on the drawn stills, each against the same tick with nothing laid: the farthest paint along the knight's facing from his drawn place, the fusion's 436.7 px at 0.10, 501.7 px at 0.50, 500.7 px at 0.90 (the lane's round end lies at 504.0 px), the Lance's 332.7 px, 382.7 px, 381.7 px (its end at 384.0 px); the jab's 213.7 px (its end at 216.0 px). The 6 stills differ each from each.",
+   "wave": "WIDE 1920x1080, tick 17850. THE WAVE (l.1099 \"From the Bulwark: the shockwave\"; l.1100 \"one wave round the knight (one per attack, not per foe)\"; SOUND.md l.346 \"a deep plate-backed boom leaving on all sides with a warm ring of bronze inside it\"): THE BULWARK'S RING. The fusion's radius is 2.6 L (`f_unbroken_wave_radius_L`), the Bulwark's last rank 2.35 L (`w_bulwark_radius_L`). THE RULES OF THE FUSION LIST THE WHOLE CIRCLE on every tick of the hit span (src/sim/weapons/unbroken_charge.ts l.113); the Bulwark's own list the front as it grows (iron_bulwark.ts l.74). THROWN: the painter runs the front itself from the Bulwark's start to the circle over the listed life. WHOLE: the ring stands on the circle from the first tick. THE WARM RING: the same piece once more at 0.66 of the front, in the gold the holy line's wings carry. MEASURED on the drawn stills: the farthest paint from the knight's drawn place against the circle laid: the bulwark (parent) at 0.12: 46.7 of 42.2 px; the bulwark (parent) at 0.53: 117.5 of 106.0 px; the bulwark (parent) at 0.94: 185.7 of 169.8 px; thrown, warm ring (my pick) at 0.12: 50.6 of 208.0 px; thrown, warm ring (my pick) at 0.53: 135.1 of 208.0 px; thrown, warm ring (my pick) at 0.94: 215.0 of 208.0 px; thrown, no warm ring at 0.12: 50.6 of 208.0 px; thrown, no warm ring at 0.53: 135.1 of 208.0 px; thrown, no warm ring at 0.94: 215.0 of 208.0 px; whole as the rules list it, warm ring at 0.12: 231.3 of 208.0 px; whole as the rules list it, warm ring at 0.94: 227.1 of 208.0 px. THE RIM (where the picture changed most, ring by ring from his drawn place) against the same circle: the bulwark (parent) at 0.10: 42.5 of 42.2 px; the bulwark (parent) at 0.50: 106.5 of 106.0 px; the bulwark (parent) at 0.90: 169.5 of 169.8 px; thrown, warm ring (my pick) at 0.10: 45.5 of 208.0 px; thrown, warm ring (my pick) at 0.50: 120.5 of 208.0 px; thrown, warm ring (my pick) at 0.90: 197.5 of 208.0 px; thrown, no warm ring at 0.10: 45.5 of 208.0 px; thrown, no warm ring at 0.50: 120.5 of 208.0 px; thrown, no warm ring at 0.90: 197.5 of 208.0 px; whole as the rules list it, warm ring at 0.10: 207.5 of 208.0 px; whole as the rules list it, warm ring at 0.90: 208.5 of 208.0 px. So the farthest paint is the rim's own soft outer edge, past the circle that hits; the Bulwark's shipped ring does the same. The 11 stills differ each from each. THE RING LAID WHOLE at 0.50 is the same picture as at an earlier share, pixel for pixel (it stands still until it fades): shown once.",
+   "shield": "WIDE 1920x1080, tick 17850. THE SHIELD (l.1100 \"While couched, the shield blocks one enemy hit every `f_unbroken_block_every_s` (Shielded while galloping); not couched, it does not block.\"): THE RULES LAY NO SHAPE FOR IT TODAY (the block is the beat `block` alone): these stills are the sheet's offer of a seam. READY: one crescent of the steel line's pulse before the knight on his facing, lifted to his chest, at 0.6 of its paint; it stands, it does not turn or breathe. A BLOCK: the crescent at its whole paint with light, thrown out 0.18 of its radius and back, and the guard's spark on it. MEASURED: the ready crescent's farthest paint 86.8 px from the place the painter lays it about (wanted 89.3 px = 3.1 of the knight's body radius of 28.8 px); in a block 102.3 px at 0.10, 110.3 px at 0.40, 106.2 px at 0.80. The wind-ups of the thrust and of the wave (`tell@`, `waveTell@`) paint NOTHING, as the parents': 0 px of that still differ from the still with nothing laid (not shown).",
+   "all": "WIDE 1920x1080, tick 17850. ALL THREE AT ONCE, beside what the game shows today for the rules' shapes with no painter named (15591 px changed against the still with nothing laid). INSIDE A DANGER MARK (l.1206: the six fusions hold their light down inside a danger mark): the painter says the scene's word for it (`listed`, `dimInMark`, as the other weapons' lines). NOT SHOWN HELD DOWN: MEASURED, the still of the painter that says the word EQUALS the still of the one that does not, pixel for pixel, because the scene of this main reads the word nowhere (kit/REQUESTS.md R88 is not built in src/scenes of main f66c178e: no line of it names `dimInMark`). The look lies over the mark's 58884 px at its whole strength here."
+  }
+ },
+ "phoneUpright tick 7200 in mark": {
+  "markPx": 96354,
+  "heldEqualsWhole": true
+ },
+ "phoneUpright tick 7200": {
+  "pxPerL": 96.44169222903548,
+  "knight": {
+   "x": 3.471353911456301,
+   "y": -24.488135364112523,
+   "px": 617.0897986621553,
+   "py": 1196.8674928287746,
+   "facing": -1,
+   "pxPerL": 96.44169222903548
+  },
+  "rulePx": 22138,
+  "thrust": [
+   [
+    10,
+    527.5897986621553,
+    401.5897986621553
+   ],
+   [
+    50,
+    605.5897986621553,
+    461.5897986621553
+   ],
+   [
+    90,
+    604.5897986621553,
+    460.5897986621553
+   ]
+  ],
+  "jab": 258.5897986621553,
+  "wave": [
+   [
+    "parents-wave",
+    10,
+    0.11764705882352941,
+    56.572449334675305,
+    50.89978200976873
+   ],
+   [
+    "parents-wave",
+    50,
+    0.5294117647058824,
+    141.67954666889005,
+    127.78524220347204
+   ],
+   [
+    "parents-wave",
+    90,
+    0.9411764705882353,
+    223.5017426790753,
+    204.6707023971753
+   ],
+   [
+    "wave-thrown-warm",
+    10,
+    0.11764705882352941,
+    60.96963629001293,
+    250.74839979549228
+   ],
+   [
+    "wave-thrown-warm",
+    50,
+    0.5294117647058824,
+    162.7227762557031,
+    250.74839979549228
+   ],
+   [
+    "wave-thrown-warm",
+    90,
+    0.9411764705882353,
+    259.6116020695548,
+    250.74839979549228
+   ],
+   [
+    "wave-thrown-plain",
+    10,
+    0.11764705882352941,
+    60.96963629001293,
+    250.74839979549228
+   ],
+   [
+    "wave-thrown-plain",
+    50,
+    0.5294117647058824,
+    162.7227762557031,
+    250.74839979549228
+   ],
+   [
+    "wave-thrown-plain",
+    90,
+    0.9411764705882353,
+    259.6116020695548,
+    250.74839979549228
+   ],
+   [
+    "wave-whole-warm",
+    10,
+    0.11764705882352941,
+    278.76578678502824,
+    250.74839979549228
+   ],
+   [
+    "wave-whole-warm",
+    90,
+    0.9411764705882353,
+    274.43306899181044,
+    250.74839979549228
+   ]
+  ],
+  "shieldReady": 106.0354162998832,
+  "blocks": [
+   [
+    10,
+    124.59182750687604
+   ],
+   [
+    40,
+    133.5916908247738
+   ],
+   [
+    80,
+    127.59177980370086
+   ]
+  ],
+  "tellsPx": 0,
+  "said": {
+   "thrust": "UPRIGHT PHONE 1179x2556, tick 7200. THE THRUST (BALANCE-weapons.md l.1099 \"Keeps from the Lance: jab and couched thrust on the facing\"; l.1101 \"Couched lane 6.0 L\"): THE LANCE'S OWN THRUST, the same painter on the same pieces, as long as the lane the rules hit in. The couched lane is 6 L by the data (`f_unbroken_couch_length_L`), the Lance's last rank 4.5 L (`w_lance_couch_length_L`), 0.6 L wide; one L is 96.44 px. MEASURED on the drawn stills, each against the same tick with nothing laid: the farthest paint along the knight's facing from his drawn place, the fusion's 527.6 px at 0.10, 605.6 px at 0.50, 604.6 px at 0.90 (the lane's round end lies at 607.6 px), the Lance's 401.6 px, 461.6 px, 460.6 px (its end at 462.9 px); the jab's 258.6 px (its end at 260.4 px). The 6 stills differ each from each.",
+   "wave": "UPRIGHT PHONE 1179x2556, tick 7200. THE WAVE (l.1099 \"From the Bulwark: the shockwave\"; l.1100 \"one wave round the knight (one per attack, not per foe)\"; SOUND.md l.346 \"a deep plate-backed boom leaving on all sides with a warm ring of bronze inside it\"): THE BULWARK'S RING. The fusion's radius is 2.6 L (`f_unbroken_wave_radius_L`), the Bulwark's last rank 2.35 L (`w_bulwark_radius_L`). THE RULES OF THE FUSION LIST THE WHOLE CIRCLE on every tick of the hit span (src/sim/weapons/unbroken_charge.ts l.113); the Bulwark's own list the front as it grows (iron_bulwark.ts l.74). THROWN: the painter runs the front itself from the Bulwark's start to the circle over the listed life. WHOLE: the ring stands on the circle from the first tick. THE WARM RING: the same piece once more at 0.66 of the front, in the gold the holy line's wings carry. MEASURED on the drawn stills: the farthest paint from the knight's drawn place against the circle laid: the bulwark (parent) at 0.12: 56.6 of 50.9 px; the bulwark (parent) at 0.53: 141.7 of 127.8 px; the bulwark (parent) at 0.94: 223.5 of 204.7 px; thrown, warm ring (my pick) at 0.12: 61.0 of 250.7 px; thrown, warm ring (my pick) at 0.53: 162.7 of 250.7 px; thrown, warm ring (my pick) at 0.94: 259.6 of 250.7 px; thrown, no warm ring at 0.12: 61.0 of 250.7 px; thrown, no warm ring at 0.53: 162.7 of 250.7 px; thrown, no warm ring at 0.94: 259.6 of 250.7 px; whole as the rules list it, warm ring at 0.12: 278.8 of 250.7 px; whole as the rules list it, warm ring at 0.94: 274.4 of 250.7 px. THE RIM (where the picture changed most, ring by ring from his drawn place) against the same circle: the bulwark (parent) at 0.10: 50.5 of 50.9 px; the bulwark (parent) at 0.50: 128.5 of 127.8 px; the bulwark (parent) at 0.90: 205.5 of 204.7 px; thrown, warm ring (my pick) at 0.10: 54.5 of 250.7 px; thrown, warm ring (my pick) at 0.50: 146.5 of 250.7 px; thrown, warm ring (my pick) at 0.90: 238.5 of 250.7 px; thrown, no warm ring at 0.10: 54.5 of 250.7 px; thrown, no warm ring at 0.50: 146.5 of 250.7 px; thrown, no warm ring at 0.90: 238.5 of 250.7 px; whole as the rules list it, warm ring at 0.10: 251.5 of 250.7 px; whole as the rules list it, warm ring at 0.90: 251.5 of 250.7 px. So the farthest paint is the rim's own soft outer edge, past the circle that hits; the Bulwark's shipped ring does the same. The 11 stills differ each from each. THE RING LAID WHOLE at 0.50 is the same picture as at an earlier share, pixel for pixel (it stands still until it fades): shown once.",
+   "shield": "UPRIGHT PHONE 1179x2556, tick 7200. THE SHIELD (l.1100 \"While couched, the shield blocks one enemy hit every `f_unbroken_block_every_s` (Shielded while galloping); not couched, it does not block.\"): THE RULES LAY NO SHAPE FOR IT TODAY (the block is the beat `block` alone): these stills are the sheet's offer of a seam. READY: one crescent of the steel line's pulse before the knight on his facing, lifted to his chest, at 0.6 of its paint; it stands, it does not turn or breathe. A BLOCK: the crescent at its whole paint with light, thrown out 0.18 of its radius and back, and the guard's spark on it. MEASURED: the ready crescent's farthest paint 106.0 px from the place the painter lays it about (wanted 107.6 px = 3.1 of the knight's body radius of 34.7 px); in a block 124.6 px at 0.10, 133.6 px at 0.40, 127.6 px at 0.80. The wind-ups of the thrust and of the wave (`tell@`, `waveTell@`) paint NOTHING, as the parents': 0 px of that still differ from the still with nothing laid (not shown).",
+   "all": "UPRIGHT PHONE 1179x2556, tick 7200. ALL THREE AT ONCE, beside what the game shows today for the rules' shapes with no painter named (22138 px changed against the still with nothing laid). INSIDE A DANGER MARK (l.1206: the six fusions hold their light down inside a danger mark): the painter says the scene's word for it (`listed`, `dimInMark`, as the other weapons' lines). NOT SHOWN HELD DOWN: MEASURED, the still of the painter that says the word EQUALS the still of the one that does not, pixel for pixel, because the scene of this main reads the word nowhere (kit/REQUESTS.md R88 is not built in src/scenes of main f66c178e: no line of it names `dimInMark`). The look lies over the mark's 96354 px at its whole strength here."
+  }
+ },
+ "phoneUpright tick 13200 in mark": {
+  "markPx": 87407,
+  "heldEqualsWhole": true
+ },
+ "phoneUpright tick 13200": {
+  "pxPerL": 96.44169222903548,
+  "knight": {
+   "x": 39.896942128484326,
+   "y": -15.351044769729898,
+   "px": 574.5594600262357,
+   "py": 1186.8449220953864,
+   "facing": 1,
+   "pxPerL": 96.44169222903548
+  },
+  "rulePx": 22096,
+  "thrust": [
+   [
+    10,
+    527.9405399737643,
+    401.9405399737643
+   ],
+   [
+    50,
+    603.9405399737643,
+    461.9405399737643
+   ],
+   [
+    90,
+    603.9405399737643,
+    459.9405399737643
+   ]
+  ],
+  "jab": 258.9405399737643,
+  "wave": [
+   [
+    "parents-wave",
+    10,
+    0.11764705882352941,
+    56.422439913288876,
+    50.89978200976873
+   ],
+   [
+    "parents-wave",
+    50,
+    0.5294117647058824,
+    141.89381082965718,
+    127.78524220347204
+   ],
+   [
+    "parents-wave",
+    90,
+    0.9411764705882353,
+    224.3816464991948,
+    204.6707023971753
+   ],
+   [
+    "wave-thrown-warm",
+    10,
+    0.11764705882352941,
+    61.17222586666853,
+    250.74839979549228
+   ],
+   [
+    "wave-thrown-warm",
+    50,
+    0.5294117647058824,
+    163.15194126809985,
+    250.74839979549228
+   ],
+   [
+    "wave-thrown-warm",
+    90,
+    0.9411764705882353,
+    260.3628981950097,
+    250.74839979549228
+   ],
+   [
+    "wave-thrown-plain",
+    10,
+    0.11764705882352941,
+    61.17222586666853,
+    250.74839979549228
+   ],
+   [
+    "wave-thrown-plain",
+    50,
+    0.5294117647058824,
+    163.15194126809985,
+    250.74839979549228
+   ],
+   [
+    "wave-thrown-plain",
+    90,
+    0.9411764705882353,
+    260.3628981950097,
+    250.74839979549228
+   ],
+   [
+    "wave-whole-warm",
+    10,
+    0.11764705882352941,
+    279.06889029706235,
+    250.74839979549228
+   ],
+   [
+    "wave-whole-warm",
+    90,
+    0.9411764705882353,
+    274.49446277746773,
+    250.74839979549228
+   ]
+  ],
+  "shieldReady": 106.04517976840971,
+  "blocks": [
+   [
+    10,
+    123.70524609025614
+   ],
+   [
+    40,
+    133.6480404260613
+   ],
+   [
+    80,
+    128.6755350095288
+   ]
+  ],
+  "tellsPx": 0,
+  "said": {
+   "thrust": "UPRIGHT PHONE 1179x2556, tick 13200. THE THRUST (BALANCE-weapons.md l.1099 \"Keeps from the Lance: jab and couched thrust on the facing\"; l.1101 \"Couched lane 6.0 L\"): THE LANCE'S OWN THRUST, the same painter on the same pieces, as long as the lane the rules hit in. The couched lane is 6 L by the data (`f_unbroken_couch_length_L`), the Lance's last rank 4.5 L (`w_lance_couch_length_L`), 0.6 L wide; one L is 96.44 px. MEASURED on the drawn stills, each against the same tick with nothing laid: the farthest paint along the knight's facing from his drawn place, the fusion's 527.9 px at 0.10, 603.9 px at 0.50, 603.9 px at 0.90 (the lane's round end lies at 607.6 px), the Lance's 401.9 px, 461.9 px, 459.9 px (its end at 462.9 px); the jab's 258.9 px (its end at 260.4 px). The 6 stills differ each from each.",
+   "wave": "UPRIGHT PHONE 1179x2556, tick 13200. THE WAVE (l.1099 \"From the Bulwark: the shockwave\"; l.1100 \"one wave round the knight (one per attack, not per foe)\"; SOUND.md l.346 \"a deep plate-backed boom leaving on all sides with a warm ring of bronze inside it\"): THE BULWARK'S RING. The fusion's radius is 2.6 L (`f_unbroken_wave_radius_L`), the Bulwark's last rank 2.35 L (`w_bulwark_radius_L`). THE RULES OF THE FUSION LIST THE WHOLE CIRCLE on every tick of the hit span (src/sim/weapons/unbroken_charge.ts l.113); the Bulwark's own list the front as it grows (iron_bulwark.ts l.74). THROWN: the painter runs the front itself from the Bulwark's start to the circle over the listed life. WHOLE: the ring stands on the circle from the first tick. THE WARM RING: the same piece once more at 0.66 of the front, in the gold the holy line's wings carry. MEASURED on the drawn stills: the farthest paint from the knight's drawn place against the circle laid: the bulwark (parent) at 0.12: 56.4 of 50.9 px; the bulwark (parent) at 0.53: 141.9 of 127.8 px; the bulwark (parent) at 0.94: 224.4 of 204.7 px; thrown, warm ring (my pick) at 0.12: 61.2 of 250.7 px; thrown, warm ring (my pick) at 0.53: 163.2 of 250.7 px; thrown, warm ring (my pick) at 0.94: 260.4 of 250.7 px; thrown, no warm ring at 0.12: 61.2 of 250.7 px; thrown, no warm ring at 0.53: 163.2 of 250.7 px; thrown, no warm ring at 0.94: 260.4 of 250.7 px; whole as the rules list it, warm ring at 0.12: 279.1 of 250.7 px; whole as the rules list it, warm ring at 0.94: 274.5 of 250.7 px. THE RIM (where the picture changed most, ring by ring from his drawn place) against the same circle: the bulwark (parent) at 0.10: 50.5 of 50.9 px; the bulwark (parent) at 0.50: 128.5 of 127.8 px; the bulwark (parent) at 0.90: 205.5 of 204.7 px; thrown, warm ring (my pick) at 0.10: 54.5 of 250.7 px; thrown, warm ring (my pick) at 0.50: 146.5 of 250.7 px; thrown, warm ring (my pick) at 0.90: 238.5 of 250.7 px; thrown, no warm ring at 0.10: 54.5 of 250.7 px; thrown, no warm ring at 0.50: 146.5 of 250.7 px; thrown, no warm ring at 0.90: 238.5 of 250.7 px; whole as the rules list it, warm ring at 0.10: 251.5 of 250.7 px; whole as the rules list it, warm ring at 0.90: 251.5 of 250.7 px. So the farthest paint is the rim's own soft outer edge, past the circle that hits; the Bulwark's shipped ring does the same. The 11 stills differ each from each. THE RING LAID WHOLE at 0.50 is the same picture as at an earlier share, pixel for pixel (it stands still until it fades): shown once.",
+   "shield": "UPRIGHT PHONE 1179x2556, tick 13200. THE SHIELD (l.1100 \"While couched, the shield blocks one enemy hit every `f_unbroken_block_every_s` (Shielded while galloping); not couched, it does not block.\"): THE RULES LAY NO SHAPE FOR IT TODAY (the block is the beat `block` alone): these stills are the sheet's offer of a seam. READY: one crescent of the steel line's pulse before the knight on his facing, lifted to his chest, at 0.6 of its paint; it stands, it does not turn or breathe. A BLOCK: the crescent at its whole paint with light, thrown out 0.18 of its radius and back, and the guard's spark on it. MEASURED: the ready crescent's farthest paint 106.0 px from the place the painter lays it about (wanted 107.6 px = 3.1 of the knight's body radius of 34.7 px); in a block 123.7 px at 0.10, 133.6 px at 0.40, 128.7 px at 0.80. The wind-ups of the thrust and of the wave (`tell@`, `waveTell@`) paint NOTHING, as the parents': 0 px of that still differ from the still with nothing laid (not shown).",
+   "all": "UPRIGHT PHONE 1179x2556, tick 13200. ALL THREE AT ONCE, beside what the game shows today for the rules' shapes with no painter named (22096 px changed against the still with nothing laid). INSIDE A DANGER MARK (l.1206: the six fusions hold their light down inside a danger mark): the painter says the scene's word for it (`listed`, `dimInMark`, as the other weapons' lines). NOT SHOWN HELD DOWN: MEASURED, the still of the painter that says the word EQUALS the still of the one that does not, pixel for pixel, because the scene of this main reads the word nowhere (kit/REQUESTS.md R88 is not built in src/scenes of main f66c178e: no line of it names `dimInMark`). The look lies over the mark's 87407 px at its whole strength here."
+  }
+ }
+}

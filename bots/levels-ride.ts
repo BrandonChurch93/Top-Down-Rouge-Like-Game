@@ -16,11 +16,11 @@
 import { views } from '../src/data/index';
 import { CAP_ROW_NAMES, levelId, parseLevelId } from '../src/sim/contract/index';
 import type { CapRowName, DataId, EndRoute, LevelFight, LevelId, RunStart, SimData, SimEvent, State, ViewSize } from '../src/sim/contract/index';
-import { barViewOf } from './bar-view';
+import { barViewOf, owedRule } from './bar-view';
 import type { BarKind, BarRule } from './bar-view';
 import { SHOWCASE_FILE, levelFactsOf, weaponIdsByName } from './command';
 import type { CommandIo, SimApi } from './command';
-import { BUILD_FILE, FEEL_FILE, MODEL_FILE, RIDER_NAMES, SYSTEMS_FILE, S_PER_MIN, readCardScore, readModelSeeds, readRecipes, readTopHudShare } from './plan';
+import { BUILD_FILE, MODEL_FILE, RIDER_NAMES, SYSTEMS_FILE, S_PER_MIN, readCardScore, readModelSeeds, readRecipes } from './plan';
 import type { RiderName } from './plan';
 import { BOSS_OWNER, NO_END_WORDS, PART_FORM, playRun } from './play';
 import type { SimLike } from './play';
@@ -125,19 +125,20 @@ export interface RideWindow {
 
 /**
  * What the ride needs of the window rule (src/ui/), handed in by the command: the top HUD strip's share of a
- * window's height, and the cap row the window takes. Without it every window rides the plan's share for its
- * shape and the ride names no cap row but the one asked for.
+ * window's height, the window's view, the rule of the bar's view and the cap row the window takes. All of it
+ * is owed (the lead's order of Dec 5, 2026, 1:24 AM MT, "the silent fall"): a rule that is absent, or holds no
+ * `viewOf` or no `bar`, is refused (rideWindows, levelsSetup), where before every window fell without a word
+ * to the plan's share for its shape, the ground alone and the cap row Computer.
  */
 export interface WindowRule {
   shareOf(windowName: string, size: { width: number; height: number }): number;
   /**
    * The window's whole view as the app hands it to the rules (src/ui/hud-top.ts, windowView): the ground, the
    * strip of a kind of the boss's bar (no kind named: the plain bar's) and the HUD's parts over the field.
-   * Without it a window's view is the ground and the share alone.
    */
-  viewOf?(windowName: string, size: { width: number; height: number }, data: SimData, kind?: BarKind): ViewSize;
-  /** The app's rule of which kind of bar a run is told and when (bots/bar-view.ts); without it a ride holds the view it began with. */
-  bar?: BarRule;
+  viewOf(windowName: string, size: { width: number; height: number }, data: SimData, kind?: BarKind): ViewSize;
+  /** The app's rule of which kind of bar a run is told and when (bots/bar-view.ts). */
+  bar: BarRule;
   /** The family the window rule gives the window (src/ui/window-rule.ts, layoutWindow). */
   familyOf(windowName: string, size: { width: number; height: number }): string;
   from: string;
@@ -279,20 +280,19 @@ export function levelsAsked(args: LevelsArgs, data: SimData): LevelId[] {
  * The judged windows of config/showcase.json as the ride takes them, in the file's order.
  * PICK (kit/07-QUALITY-BAR.md, M6: "the highest count seen in each window beside its cap"; the lead's mail of
  * Dec 3, 2026, 12:27 AM MT asks the rows phone and ipad beside computer and names no window): every entry of
- * `windows` that has a width and a height is ridden, with the cap row the window rule gives it. Without a
- * window rule a window rides the row Computer.
+ * `windows` that has a width and a height is ridden, with the cap row the window rule gives it.
  */
-export function rideWindows(sim: Pick<SimApi, 'viewOf'>, io: Pick<CommandIo, 'read'>, data: SimData, rule?: WindowRule): RideWindow[] {
+export function rideWindows(_sim: unknown, io: Pick<CommandIo, 'read'>, data: SimData, rule: WindowRule): RideWindow[] {
+  // `_sim` keeps the place it had (the contract's viewOf made the view that is refused now), so that a caller
+  // of before meets the words of owedRule and no other throw.
+  const app = owedRule(rule, 'rideWindows (bots/levels-ride.ts)');
   const windows = (JSON.parse(io.read(SHOWCASE_FILE)) as { windows: Record<string, unknown> }).windows;
-  const feel = io.read(FEEL_FILE);
   const out: RideWindow[] = [];
   for (const [name, entry] of Object.entries(windows)) {
     const size = entry as { width?: unknown; height?: unknown };
     if (typeof size.width !== 'number' || typeof size.height !== 'number') continue;
     const box = { width: size.width, height: size.height };
-    const aspect = box.width / box.height;
-    const share = rule ? rule.shareOf(name, box) : readTopHudShare(feel, aspect).value;
-    out.push({ name, capRow: capRowOfFamily(rule ? rule.familyOf(name, box) : FAMILY_COMPUTER), view: rule?.viewOf ? rule.viewOf(name, box, data) : sim.viewOf(aspect, data, share), share, box });
+    out.push({ name, capRow: capRowOfFamily(app.familyOf(name, box)), view: app.viewOf(name, box, data), share: app.shareOf(name, box), box });
   }
   return out;
 }
@@ -439,16 +439,17 @@ export interface LevelsSetup {
   recipes: ReturnType<typeof readRecipes>['value'];
   cues?: CueMap;
   buildCommit?: string;
-  /** The window rule of the app: with its `bar` a ride holds the view the app tells (bots/bar-view.ts). */
-  windowRule?: WindowRule;
+  /** The window rule of the app: by its `viewOf` and `bar` a ride holds the view the app tells (bots/bar-view.ts). */
+  windowRule: WindowRule;
 }
 
 /** The setup of the rides, from the plan's files. */
-export function levelsSetup(sim: SimApi, io: Pick<CommandIo, 'read'>, rider: LevelsRider, cues?: CueMap, buildCommit = '', windowRule?: WindowRule): LevelsSetup {
+export function levelsSetup(sim: SimApi, io: Pick<CommandIo, 'read'>, rider: LevelsRider, cues: CueMap | undefined, buildCommit: string, windowRule: WindowRule): LevelsSetup {
+  owedRule(windowRule, 'levelsSetup (bots/levels-ride.ts)');
   const data = sim.buildData();
   const score = readCardScore(io.read(MODEL_FILE)).value;
   const recipes = readRecipes(io.read(SYSTEMS_FILE), io.read(BUILD_FILE), weaponIdsByName(data)).value;
-  return { sim, data, rider, score, recipes, ...(cues ? { cues } : {}), buildCommit, ...(windowRule ? { windowRule } : {}) };
+  return { sim, data, rider, score, recipes, ...(cues ? { cues } : {}), buildCommit, windowRule };
 }
 
 
@@ -502,8 +503,8 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
     const facts = levelFactsOf(level, data);
     const kept = setup.rider === TEST_RIDER;
     // The view the app tells (bots/bar-view.ts): the strip of the level's first bar at the start, the next kind's as the app's step() tells it.
-    const rule = setup.windowRule;
-    const barView = barViewOf(rule?.bar, data, level, (kind) => (rule?.viewOf && kind !== undefined ? rule.viewOf(window.name, window.box, data, kind) : window.view));
+    const rule = owedRule(setup.windowRule, 'levelRide (bots/levels-ride.ts)');
+    const barView = barViewOf(rule.bar, data, level, (kind) => (kind !== undefined ? rule.viewOf(window.name, window.box, data, kind) : window.view));
     const tell = barView.teller();
     // PICK (game-plan/GAME-PLAN-exact-rules.md l.69, E2, lends the scheduled found weapon and names no ride that is lent another): a rider who holds a weapon
     // starts with it as the level's loan, so the first hand offers it by the rules' own guarantee and he takes it
@@ -588,7 +589,7 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
       replay: () => made.replay(),
     };
     const mind = makeMind({ data, seed, score: setup.score, recipes: setup.recipes, modelWay: false, lord: facts.lord, ...(holds !== undefined ? { holds } : {}) });
-    const record = playRun(counted, mind, { data, aliveAtS: [], ...(tell ? { tell } : {}) });
+    const record = playRun(counted, mind, { data, aliveAtS: [], tell });
     ride.end = { route: record.route, steps: record.steps, kills: record.kills, runLevel: record.runLevel, fightsWon: record.bossKillS.filter((s) => s !== null).length };
   } catch (error) {
     ride.thrown = thrownAt(error);
@@ -859,7 +860,7 @@ export interface LevelsTableInput {
   rules: string;
   eventTypes: readonly string[];
   cues?: CueMap;
-  windowRule?: WindowRule;
+  windowRule: WindowRule;
 }
 
 /** The words of the table's head on its rider. */
@@ -886,7 +887,7 @@ export function printLevels(input: LevelsTableInput): string {
   out.push('');
   out.push(`${ended.length} of ${levels.length} levels reach their own end (${OWN_END}) in every ride; ${levels.length - ended.length} do not. Of ${rides.length} rides, ${rides.length - thrown.length - other.length} reach the level's own end, ${other.length} end another way, ${thrown.length - noEnd.length} throw${noEnd.length === 0 ? '' : `, ${noEnd.length} reach no end within the guard of the command (${NO_END}: ${noEnd.map((r) => `${r.level} in ${r.window}${input.seeds === 1 ? '' : `, seed ${r.seed}`}`).join('; ')})`}.`);
   out.push('');
-  out.push(`The windows are those of ${SHOWCASE_FILE}; each rides the cap row ${input.windowRule ? `of the family the window rule gives it (${input.windowRule.from})` : 'Computer (no window rule was handed in)'}: ${windows.map((w) => `${w.name} ${show(w.view.w)} by ${show(w.view.h)} L, row ${w.capRow}`).join('; ')}.`);
+  out.push(`The windows are those of ${SHOWCASE_FILE}; each rides the cap row of the family the window rule gives it (${input.windowRule.from}): ${windows.map((w) => `${w.name} ${show(w.view.w)} by ${show(w.view.h)} L, row ${w.capRow}`).join('; ')}.`);
 
   // One line a level.
   out.push('', '## The levels, one line a level', '');
@@ -1127,16 +1128,19 @@ export interface LevelsPlan {
 export interface LevelsOptions {
   buildCommit?: string;
   rules?: string;
-  windowRule?: WindowRule;
+  /** Owed: the rides hold the app's view by it, and a plan without it is refused (levelsSetup). */
+  windowRule: WindowRule;
   cues?: CueMap;
 }
 
 /** The plan of the rides from the command's words. */
-export function levelsPlan(args: LevelsArgs, sim: SimApi, io: Pick<CommandIo, 'read'>, options: LevelsOptions = {}): LevelsPlan {
-  const setup = levelsSetup(sim, io, args.rider, options.cues, options.buildCommit ?? '', options.windowRule);
+export function levelsPlan(args: LevelsArgs, sim: SimApi, io: Pick<CommandIo, 'read'>, options: LevelsOptions): LevelsPlan {
+  // A caller with no options at all (a .mjs of before) meets the words of owedRule, as one with no rule does.
+  const windowRule = owedRule((options as LevelsOptions | undefined)?.windowRule, 'levelsPlan (bots/levels-ride.ts)');
+  const setup = levelsSetup(sim, io, args.rider, options.cues, options.buildCommit ?? '', windowRule);
   const { data } = setup;
   const levels = levelsAsked(args, data);
-  const every = rideWindows(sim, io, data, options.windowRule);
+  const every = rideWindows(sim, io, data, windowRule);
   const windows = args.windows === null ? every : args.windows.map((name) => {
     const found = every.find((w) => w.name === name);
     if (!found) throw new Error(`${SHOWCASE_FILE} holds no window "${name}": its windows are ${every.map((w) => w.name).join(', ')}`);
@@ -1171,12 +1175,12 @@ export function gatherRides(plan: LevelsPlan, shares: readonly (readonly LevelRi
 }
 
 /** The table and the counts of a plan's rides; the table is written where the words ask. */
-export function levelsResult(plan: LevelsPlan, rides: LevelRide[], args: LevelsArgs, sim: Pick<SimApi, 'EVENT_TYPES'>, io: Pick<CommandIo, 'write'>, options: LevelsOptions = {}): LevelsResult {
+export function levelsResult(plan: LevelsPlan, rides: LevelRide[], args: LevelsArgs, sim: Pick<SimApi, 'EVENT_TYPES'>, io: Pick<CommandIo, 'write'>, options: LevelsOptions): LevelsResult {
   const { levels, windows, seedFrom } = plan;
   const { data } = plan.setup;
   const text = printLevels({
     rides, levels, windows, data, rider: args.rider, seedFrom, seeds: args.seeds, buildCommit: options.buildCommit ?? '', rules: options.rules ?? '', eventTypes: sim.EVENT_TYPES,
-    ...(options.cues ? { cues: options.cues } : {}), ...(options.windowRule ? { windowRule: options.windowRule } : {}),
+    ...(options.cues ? { cues: options.cues } : {}), windowRule: options.windowRule,
   });
   if (args.out !== null) io.write(args.out, text);
   const ofLevel = (level: LevelId) => rides.filter((r) => r.level === level);
@@ -1190,7 +1194,7 @@ export function levelsResult(plan: LevelsPlan, rides: LevelRide[], args: LevelsA
 }
 
 /** Ride the levels and print their table. It goes on after a throw. */
-export function levelsCommand(args: LevelsArgs, sim: SimApi, io: LevelsIo, options: LevelsOptions = {}): LevelsResult {
+export function levelsCommand(args: LevelsArgs, sim: SimApi, io: LevelsIo, options: LevelsOptions): LevelsResult {
   const plan = levelsPlan(args, sim, io, options);
   return levelsResult(plan, levelRides(plan, args.part, io), args, sim, io, options);
 }

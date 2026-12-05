@@ -1,0 +1,10 @@
+{
+ "faultsTitle": "WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (the faults first; no picture is given a number)",
+ "faults": [
+  "1. FLICKER OR POP, Flashing off: the pale band comes on whole inside one tick (the pixels at its full colour go from 1 before the hit to over a thousand at it, the same count as with Flashing on). No white shape is laid, as GAME-PLAN-settings.md l.36 asks (off removes all flashes and uses steady outlines), but a white rim round the whole of him that is there from one tick to the next is itself a sudden brightening. By the plan as written; said for Brandon's eye, nothing built.",
+  "2. ONE THING READS AS ANOTHER, Flashing reduced: the capped shape lies as one flat pale grey over all of him for the ticks of the flash. The brown horse reads as a grey horse and the armour sinks into it, while the cape's red and gold stand through: a faded figure with a red cape, not a struck knight. The cap is the one key look.flashCap of assets-src/rider/rig-marks.json, Brandon's lever.",
+  "3. VISIBLE SEAM OR EDGE, Flashing reduced: his dark edge shows through the capped shape as a grey line between him and the band, all the way round, as with Flashing on.",
+  "4. FLICKER OR POP, all three: the band thins and is gone before the safety is (the finding of the sheet of Flashing on, taken by the lead for the look sample of Phase 3). With Flashing off the band is the only sign of the hit, so in the last ticks of the safety nothing on him says he is safe.",
+  "NOT A FAULT, MEASURED: before the hit the three stills are equal pixel for pixel in the cut; the band is the same band under the three values; with Flashing off nothing is laid over him (the mean over his shape is his own colours'). Where a later still differs between the values, it is another body's flash inside the cut."
+ ]
+}
