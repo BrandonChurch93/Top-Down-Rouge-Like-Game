@@ -86,7 +86,7 @@
 //
 // Last line: `picture-memory: PASS` or `picture-memory: FAIL`; exit code 0 only on PASS. The measures are kept
 // in out/work/picture-memory/peak.json.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
@@ -94,7 +94,8 @@ import { at, config } from '../../tools/lib.mjs';
 import { BASE, CHANNELS, CLOCK_DOOR, PACK_FILE, HOLD_FIELD, LEDGER, LEFT_OUT, MENUS, OVER, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, PLAYED, PLAYED_STATE, SHIPS, TALLY_SCRIPT, TRIPWIRE, browsersOwn, holdsOf, mb, measure, pageRecordText, pictureFiles, planLine, readPageRow, readPlayedRow } from '../../src/app/doorways/picture-memory.mjs';
 import { DOORS, HEAVY, besideTheLand, heavyRide } from './heavy-ride.mjs';
 import { heldOfFiles } from './land-held.mjs';
-import { GROUP_FIELD, LEVELS, levelFiles, levelsOf } from './level-held.mjs';
+import { CHANGE, DRAWS, RIDE_MS, SECONDS_AFTER, changeRide, levelRide } from './level-change.mjs';
+import { GROUP_FIELD, LEVELS, changeFaults, levelFiles, levelsOf } from './level-held.mjs';
 import { liveScreens } from './live-screens.mjs';
 import { SEEN_SHARE, clockScript, givenBack, overLetGo, shortShowing, youngUnder } from './over-let-go.mjs';
 import { madeByThePage, overTheRow } from './page-made.mjs';
@@ -161,6 +162,16 @@ const sheetGroup = (file) => {
 };
 // What the heavy ride held beside its land, a window a row.
 const heavy = [];
+// A stored ride that ends won, for the change of level by the game's own road (tests/doorways/level-change.mjs):
+// the first of the judged rides (judged/, by name) that ends so, one of the tripwire's window's cap row before
+// another. Named by no level and no seed here.
+const STORED = 'judged';
+const WON = (existsSync(at(STORED)) ? readdirSync(at(STORED)).filter((n) => n.endsWith('.json')).sort() : [])
+  .map((n) => ({ name: `${STORED}/${n}`, file: JSON.parse(readFileSync(at(STORED, n), 'utf8')) }))
+  .filter((r) => r.file?.end?.route === CHANGE.won && Number.isInteger(r.file.steps))
+  .sort((a, b) => Number(b.file.capRow === TRIPWIRE.window) - Number(a.file.capRow === TRIPWIRE.window))[0] ?? null;
+// A ride of the real loop asked of a page, under its own time limit (RIDE_MS): a ride that outruns it is a fault, by name.
+const within = (ride, what) => { let timer; return Promise.race([ride, new Promise((_, no) => { timer = setTimeout(() => no(new Error(`${what} did not end in ${RIDE_MS} ms`)), RIDE_MS); })]).finally(() => clearTimeout(timer)); };
 
 try {
   // The files: every picture of the build stands in the ledger.
@@ -484,6 +495,63 @@ try {
       const pictures = [...askedOf.keys()].filter((path) => rows.some((r) => r.file === path)).length;
       say(sent.length === 0, `${name}: the browser's own pictures that no pack holds are never asked for by the page (${free.length} files named by the page's head or its manifest and by no pack's ${HOLD_FIELD}: ${free.map((o) => `${o.file} ${o.asked}`).join(', ') || 'none'}, each with the times a page of this window asked for it through the menus, the screens over a ride, the rides and the heavy ride; the browser asked for itself, as a page loaded: ${free.filter((o) => o.browser > 0).map((o) => `${o.file} ${o.browser}`).join(', ') || 'none'}; ${held.length} named there and held by a pack: ${held.map((o) => `${o.file} (${o.hold}) ${o.asked}`).join(', ') || 'none'}; the pages asked for ${pictures} of the ledger's ${rows.length} picture files in all)${sent.length ? `: SENT: ${sent.map((o) => o.file).join(', ')}` : ''}`);
       measures[measures.length - 1].browsersOwn = own;
+    }
+    // THE LEDGER'S ROW OF A LAND IS ITS HEAVIEST LEVEL (the lead's ruling of Dec 5, 2026, 8:40 AM MT; the rule at
+    // the head of src/app/doorways/picture-memory.mjs). Held here, each on a page of its own: (1) in every
+    // window the level the ledger counts is ridden and holds of its land the table's bytes, no sheet more;
+    // (2) in the tripwire's window ONE change of level is ridden by the game's own road, a stored ride's own
+    // Victory and its Next press, and again by Retry: through it the land's own sheets never weigh more than
+    // the heavier of the two levels', and the page's peak is one a picture shows (tests/doorways/level-held.mjs,
+    // `changeFaults`). In a tree without the table nothing of this is ridden and the land is counted whole.
+    const counted = (written.levels ?? []).find((l) => l.land === landWhole[0]?.group) ?? null;
+    if (counted !== null) {
+      const fresh = async (ride, ask, what) => {
+        const one = await context.newPage();
+        const errors = [];
+        one.on('pageerror', (e) => errors.push(String(e.message)));
+        try {
+          await one.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+          const got = await within(one.evaluate(ride, ask), what);
+          return errors.length > 0 ? { ...got, fault: got.fault ?? errors.join(' | ').slice(0, 300) } : got;
+        } catch (e) { return { fault: String(e.message ?? e) }; } finally { await one.close(); }
+      };
+      const ofLand = (snap) => heldOfFiles(snap, landWhole, rows);
+      // (1) The level the ledger counts.
+      const r = await fresh(levelRide, { level: counted.level, steps: STEPS, seconds: SECONDS_AFTER, title: CHANGE.title, titleState: CHANGE.titleState }, `${name}: the ride of ${counted.level}`);
+      if (r.fault) say(false, `${name}: the land's heaviest level ${counted.level} was not ridden: ${r.fault}`);
+      else {
+        let its = null;
+        try { its = levelFiles({ land: landWhole, level: counted.level, levels: LEVELS_TABLE, groupOf: sheetGroup }); } catch (e) { say(false, `${name}: ${String(e.message ?? e)}`); }
+        if (its !== null) {
+          const [mine, all] = [heldOfFiles(r, its.files, rows), ofLand(r)];
+          const told = mine.told === its.files.length && all.told === landWhole.length;
+          say(told && r.level === counted.level && mine.textures === its.files.length && mine.bytes === counted.bytes && all.bytes === counted.bytes, `${name}: the level the ledger counts of ${counted.land}, its heaviest by ${LEVELS} (${counted.level}), holds of its land what the ledger counts and no sheet more (${mine.textures} textures of its ${its.files.length} files, ${mine.bytes} bytes; of the land's ${landWhole.length} files ${all.bytes} bytes held; the ledger counts ${counted.bytes} bytes, ${mb(counted.bytes)} MB of the land's ${mb(counted.whole)} MB; the run names ${r.level} on ${r.screen}${told ? '' : `; the count tells ${all.told} of the land's ${landWhole.length} files`})`);
+          say(r.peakBytes <= cardPeak && r.peakBytes < plan.dangerBytes, `${name}: the ride of ${counted.level} holds ${mb(r.liveBytes)} MB in all and ${mb(r.peakBytes)} MB at its peak, no more than the ledger's peak says (${mb(written.peakBytes)} MB, of which ${mb(written.keptBytes)} MB are kept files and no textures)`);
+          measures[measures.length - 1].heaviest = { level: counted.level, bytes: counted.bytes, liveBytes: r.liveBytes, peakBytes: r.peakBytes, land: all.bytes, screen: r.screen };
+        }
+      }
+      // (2) The change of level, by the game's own road.
+      if (name === TRIPWIRE.window) {
+        if (WON === null) say(false, `${name}: no stored ride of ${STORED}/ ends in ${CHANGE.won}: the change of level was not ridden`);
+        else for (const [word, press] of [['Next', CHANGE.next], ['Retry', CHANGE.retry]]) {
+          const c = await fresh(changeRide, { file: WON.file, back: STEPS * SECONDS_AFTER, press, rideOut: CHANGE.rideOut, steps: STEPS, seconds: SECONDS_AFTER, draws: DRAWS }, `${name}: the change of level by ${word}`);
+          if (c.fault || c.from === null || c.to === null) { say(false, `${name}: the change of level by ${word} (${WON.name}) was not ridden: ${c.fault ?? 'no ride on one side of it'}`); continue; }
+          const side = (snap) => ({ level: snap.level ?? 'no level', heldBytes: snap.liveBytes, landBytes: ofLand(snap).bytes });
+          const [from, to] = [side(c.from), side(c.to)];
+          const samples = c.samples.map((x) => ({ at: `${x.at} (${x.screen})`, heldBytes: x.liveBytes, landBytes: ofLand(x).bytes }));
+          const faults = changeFaults({ from, to, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES });
+          const most = samples.reduce((a, b) => (b.heldBytes > a.heldBytes ? b : a));
+          const least = samples.reduce((a, b) => (b.landBytes < a.landBytes ? b : a));
+          const same = word === 'Retry';
+          const road = c.pressed !== false && c.rode !== false && c.runStands && c.to.level !== null && (c.to.level === c.from.level) === same;
+          say(road, `${name}: a change of level is ridden by the game's own road (${WON.name}, ${WON.file.steps} steps: ${c.from.level} to its end, on ${c.result}; ${press} pressed, then ${c.after}; ${CHANGE.rideOut} pressed, then a ride of ${c.to.level ?? 'no level'}${same ? ', the same level' : ', another level'})`);
+          say(road && faults.length === 0, `${name}: through the change by ${word}, from ${from.level} to ${to.level}, the page never holds the lists of two levels (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(least.landBytes)} MB at the least, on ${least.at}, ${mb(to.landBytes)} MB in the ride begun; held in all ${mb(from.heldBytes)} MB, then ${mb(to.heldBytes)} MB; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes)${faults.length ? `: ${faults.join('; ')}` : ''}`);
+          // With the land's heaviest level in the place of the heavier of the two ridden: what the ledger's row stands for.
+          const withHeaviest = c.peakBytes - Math.max(from.landBytes, to.landBytes) + counted.bytes;
+          say(road && c.peakBytes <= cardPeak && withHeaviest <= cardPeak && withHeaviest < TRIPWIRE.bytes, `${name}: the peak through the change by ${word}, ${mb(c.peakBytes)} MB, stands under the ledger's peak (${mb(cardPeak)} MB on the card), and with the land's heaviest level ${counted.level} in the place of the heavier of the two ridden it is ${mb(withHeaviest)} MB, under the tripwire of ${TRIPWIRE.mb} MB`);
+          (measures[measures.length - 1].changes ??= []).push({ by: word, ride: WON.name, from, to, peakBytes: c.peakBytes, most, least, withHeaviest, samples });
+        }
+      }
     }
     await context.close();
   }

@@ -44,6 +44,15 @@ No call of these fetches anything by the way (`GIT_NO_LAZY_FETCH=1`; `tools/lib/
 `tests/tools/git-hold.test.ts`). `git archive` is not used: in such a clone it asks the remote for every blob
 of the tree (7,066 MB that night).
 
+After the first minutes EVERY STEP OF THE GATE RIDES WITH `GIT_NO_LAZY_FETCH=1`, set by the gate itself whatever
+its caller exports (`RIDDEN_WITH` and `rideEnvOf` of `tools/lib/gate-record.mjs`; a note of the first minutes
+says so and what the caller's environment said). The maker of a record does the same before its runs: it holds
+the same lists (`holdForRides` of `tools/gate.mjs`, one function for both) and rides with the word, and the
+record says what its runs were ridden with (`riddenWith`); a record that does not say the word does not stand.
+Why: the closing gate on main 5c604899 (Dec 5, 2026, 7:22 AM MT), launched with the word exported, read M1 FAIL
+by nine tests of `tests/tools/git-hold.test.ts` that every whole run without the word had passed. A test whose
+own preparing step must fetch takes the word out of that step's environment, as that file does now.
+
 ### How the list is made, and how it is checked
 
 No path of the list is typed in the gate: each row takes its paths from the file its reader takes them from
