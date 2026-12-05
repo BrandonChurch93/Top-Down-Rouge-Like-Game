@@ -19,7 +19,7 @@ THE FILES BEFORE THE FIRST STEP ON THIS MAIN (the case `net` on the merge; T46 m
 | phoneUpright | 109 | 1,438,201 | 164 | 26,738,251 |
 | phoneSideways | 111 | 1,457,262 | 167 | 30,436,740 |
 
-The sideways phone's count holds one picture more than the others' (3,698,489 B by the difference): the edge of the count named in the entry below, a file that had answered when the first step was read; STATED, not measured by name.
+The sideways phone's count holds one picture more than the others' (one file of 3,679,428 B by the difference: 55 files that are no layouts and no table against 54): the edge of the count named in the entry below, a file that had answered when the first step was read; STATED, not measured by name.
 
 NOT DONE: O1407. Its row is not in work/OWED.md of this main (MEASURED: `git grep -n O1407 origin/main -- work/`: nothing; the file there is OWED rev 122); it rides OWED 126 (59b02287, T47). I read it at T47's landing and it comes in the sha after. The touch lists (red 0edc3a3a, the cure over it, on agent/screens-touch-lists, the case `taps` 19 PASS on the cure) ride T48 after their whole run; R132 after them over dcd421b1 on this main; the review door's line on Level Select (the lead's order of 6:25 AM) off T47's landed main.
 
