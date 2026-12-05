@@ -955,3 +955,15 @@ The scene lists a hazard's item a second time, after the last body's things and 
 - The name and the form are the scene's own, as it built them on its sink (`agent/scene-flash` `8edd9c24`, `src/scenes/level/table.ts`): no caller and no sink moves by the word.
 - Absent: the sink cannot make it (a measuring sink; the sink that cuts a giving solid's picture), and the painter lays its stored flash frame by `picture`, as before.
 - Who: the scene's builder builds the sink's side; the painters call it. Held here by `tests/sim/contract/world-shape-of.test.ts` (3 tests; red first by tsc: 7 lines with no such word).
+
+### The tick of a rally's refresh on a linked body: `Enemy.rallyRefreshedAt` (Dec 4, 2026, 10:56 PM MT; R130, the lead's order of 9:58 PM MT; the mapper's row O1316)
+
+The plan: `ENEMIES-behaviours.md` l.428 (Marching Rally, the elite War Banner: "At 1.50 s after release, one harmless bone pulse restores the next-Graze boost on each live link that has used it; any unused boost remains one. No new links, damage or stacked strength"), l.430 ("plus a single neutral refresh pulse on the shared aura layer"). The fault it answers: the Banner's `refreshAt` lives in its own bag (`src/sim/enemies/banner.ts`) and reaches no reader, so the scene and the effects painter cannot show the pulse.
+
+- THE WORD (`types.ts`, `Enemy`, beside `rallyUntil`): `rallyRefreshedAt?: Tick`, the tick on which a rally's refresh last passed over this linked body. Optional; absent = no refresh has passed over this link. One word, no type more, no event, no call.
+- WHO WRITES: the body's owner alone (the enemies' rules, the Banner's hand), on the tick of the refresh, on each live body linked to that Banner; deleted where `rallyUntil` is deleted (the link's end, the Banner's death). Not filled in this cut: the enemies' builder fills it in `src/sim/enemies/banner.ts`, red first, on the lead's order.
+- WHO READS: the scene and the effects painter, for the pulse, from this tick for a length of their own. The rule (which boost was used, which is one again) stays in the enemies' bag and no reader reads it.
+- PICK (l.428 and l.430 do not say whether a link whose boost was not used shows the pulse): the tick is written on every live link of the Banner, used or not, for the pulse is one and the aura is shared.
+- IT IS A PART OF THE STATE: the hash moves with it. This cut moves no state (nobody writes the word yet); the rev that FILLS it moves the state of a level where an elite Banner refreshes, and the stored rides that hold one are made anew with that rev.
+
+How it is held: `tests/sim/contract/rally-refreshed.test.ts` (4 tests; red first by tsc: 9 errors with no such word): absent on a spawned body and read guarded; written, the hash moves with it and with its tick and comes back when it is taken off; through a save whole beside `rallyUntil`; a tick and nothing else (tsc).

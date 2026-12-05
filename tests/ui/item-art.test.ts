@@ -201,7 +201,10 @@ describe('an item\'s picture: what the painter draws', () => {
       expect(kit.stamp()).toBeGreaterThan(before);
     });
 
-    it('it is kept through a ride and after it: never let go, never loaded twice', async () => {
+    // TURNED with the lead's order of Dec 4, 2026, 11:27 PM MT ("at a word that is not a ride's the loader empties
+    // wanted first": a ride left lets its single pictures go, tests/ui/paint-left.test.ts). Before it the clause
+    // held "kept through a ride and after it: never let go, never loaded twice".
+    it('it is kept through a ride told with no list, never let go in it and never loaded twice; the ride left, it is let go once and comes again when a screen asks', async () => {
       const log: string[] = [];
       const kit = paint.kitOf(MADE_UP, ioOf(log));
       await kit.ready;
@@ -212,10 +215,15 @@ describe('an item\'s picture: what the painter draws', () => {
       // the red control of the holding: the menus' own picture did go
       expect(addressesOf(MADE_UP).filter((address) => !heldIn(MADE_UP, RUN).includes(address)).map((address) => count(log, `unload ${address}`))).toEqual([1]);
       expect(kit.texture(ADDRESS)).toBe(had);
-      await kit.hold!(MENUS);
-      expect(kit.texture(ADDRESS)).toBe(had);
       expect(count(log, `unload ${ADDRESS}`)).toBe(0);
       expect(count(log, `load ${ADDRESS}`)).toBe(1);
+      await kit.hold!(MENUS);
+      expect(kit.texture(ADDRESS)).toBeUndefined();
+      expect(count(log, `unload ${ADDRESS}`)).toBe(1);
+      kit.ask!(ADDRESS);
+      await kit.asked!();
+      expect(kit.texture(ADDRESS)).toBeDefined();
+      expect(count(log, `load ${ADDRESS}`)).toBe(2);
     });
 
     it('a file that fails is named among the faults; it is not fetched at every asking, and is tried again when the holding turns', async () => {

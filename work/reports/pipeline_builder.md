@@ -2,6 +2,159 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, about 12:45 AM MT: THE ONE SHA FOR T45: DV47, DV48, DV49, DV50, DV51, DV52 and ASSETS, on main f66c178e (T44 landed 11:49 PM MT, Dec 4)
+
+MOVES src/data/MANIFEST.json: data set 0f26f690aa414b238079a1200558ddea38d8d498f8df19a8e9507e328f521504 (main f66c178e holds DV46's c3806d43db8c1acad837e150093b2448d58c543cf01c38be113b73402ab7cc70). This block was written BEFORE the whole run of the hand-in, so that the handed-in sha holds it; the whole run's counts are in the hand-in mail, not here (said so that no count below is taken for it).
+
+THE LINE over DV47's report commit 8b643674: 00015a85 (DV48), 7de59484 (DV49), e74fcff5 (DV50), 286df949 (DV51), 5c4f9961 (DV52), 6a493594 (merge of main f66c178e; no conflict; no new file of kit/addenda: 029 is the newest, as before), d73f3a0c (ASSETS), then this report. The trailer stands once on each (MEASURED at each push).
+
+### DV48 (00015a85): the view `rosterRaises`, accessor `rosterRaise(body)`
+- How many bodies a land's Summoner raises in one cast, and which: the count the body's own roster line names ("room for up to two local Fodder swarm bodies unless the roster names three", game-plan/ENEMIES-behaviours.md, Raise, When). pipeline/lib/rosterraises.mjs, pipeline/roster-raises.where.tsv. Red first 10:16:51 PM MT, Dec 4 (MEASURED).
+
+### DV49 (7de59484): three settings, two land-rule cards, one pick, three words
+- Settings `column_release_L`, `enemy_mirror_deadzone_share`, `enemy_mirror_hold_s` (game-plan/ENEMIES-behaviours.md l.618 for the two of the mirror; the lead's ruling of Dec 4, 10:49 PM MT: the plan's line rules, the ruling of Dec 3, 11:20 PM falls; `enemy_turn_hold_s` stays in the data until no one reads it).
+- views.landRuleAttacks: the card Fae Glamour (5 keys) and `release_L` on Geometric Formation.
+- PICK `neutral_aura_inner_rgb` #CABA9C (pipeline/picks.where.tsv l.4).
+- Words `menu.fault.head`, `menu.fault.notice`, `menu.fault.back_title` (marked picks, pipeline/words.picks.tsv).
+- WHOLE RUN d52 on 7de59484, ALONE, 10:44:46 to 11:22:40 PM MT, Dec 4 (MEASURED): data:check 0, plan-values 0, touch-wordings 0, tsc 0, build 0, hostcheck PASS; npm test 1,128 files: 1 failed, 1,127 passed; tests 3 failed, 17,670 passed, 6 expected fail, 79 skipped, 15 todo; 2,232.32 s. The red file: tests/ui/words-made.test.ts (la1-1-all-seed-0, la1-1-none-seed-0, la1-1-none-seed-3, window ipad): the stored rides carry main's data set; they are made anew at the round's join (the lead's word, 11:50 PM MT).
+- FOUND AND RULED (10:49 PM MT): the Plunderer's burst (`plunderer_burst_s` 0.70 s, `plunderer_burst_rest_s` 2.80 s, l.488, and `burstWithin_L` on Back Kick, Plunderer) is NOT in this sha: the enemies builder's tests come first, then my three rows, ONE cut. The three names stand on the side branch origin/agent/data-views-plunderer fc818e8b (never handed in), for the enemies builder to build against (mailed 11:25 PM MT).
+
+### DV50 (e74fcff5): `contract3` leaves; `run.pause.stalled`
+- O1324 (the lead's ruling of 11:03 PM MT: the dead word leaves in the data's next rev that moves the data set): five trigger rows cut from pipeline/sound-triggers.where.tsv (runnerBeat, runnerEscaped, lordWarning, lordRingLocked, bossBeatEnded; source `contract3`; named by no line that starts a cue and by no end of a loop; none in src/sound or the contract, MEASURED by rg). pipeline/lib/build.mjs now stops on a trigger no line names (`triggersThatWait`, pipeline/lib/soundends.mjs). `SoundTriggerName` loses the five names and `SoundTriggerSource` loses `contract3`. PICK (mine): the names leave with the word; undo = the five rows back. Red first 11:27:37 PM MT.
+- `run.pause.stalled` = "The picture stalled, so the ride was paused." (pipeline/words.picks.tsv l.9, a marked pick; the screens builder's ask by the lead's order of 11:29 PM MT). PICK (mine): it is NOT in views.lineBreakRules.sentenceKeys. Red first 11:31:31 PM MT. Strings 807.
+
+### DV51 (286df949): five numbers the plan names in code marks
+- `steel_blood_fade_s` 0.50 s (l.63), `crow_sweep_pose_rate_per_s` 11 (l.117), `enemy_facing_tilt_deg` 8 (l.618), `enemy_squash_height_share` raw "8%", value 8, unitInValue "%" (l.632), `tier_first_beat_s` 18 s (l.717), all game-plan/ENEMIES-behaviours.md, by rows of pipeline/settings.prose.tsv. New rule of the reader (pipeline/lib/prosesettings.mjs, pipeline/lib/verify.mjs): a `_share` name whose figure bears `%` keeps the sign. Red first 11:34:50 PM MT. Settings 1,282.
+
+### DV52 (5c4f9961): the view `eliteMoveSounds`, accessor `eliteMoveSoundLines(cue)` (the lead's order of 11:37 PM MT; the core math builder's SOUND 29)
+- THE PLAN (game-plan/SOUND.md l.157): "the elite form of a regular enemy's move plays the regular's sound one fixed step lower, set once here: a playback rate of 0.89 ... 15 of the 17 elite and giant cards of the behaviours file do this and 2 add a short sound of their own."
+- `views.eliteMoveSounds.rate` = 0.89, read in figures from that line at the words of the row `rate` of pipeline/elite-move-sounds.where.tsv; provenance file, line 157, words, how. It is NO setting: the plan gives it no name in code marks ("a word no line of the plan gives stays out of settings.json").
+- `cards`: the 13 cards of an elite form (a heading of game-plan/ENEMIES-behaviours.md that bears `elite` after the attack's name), each with the card that stands before it under its behaviour's heading, the regular's move it is the form of (Raking Pair <- Hook; Crossing Pair <- Cut-in; Braced Shove <- Shield Shove; Turnback Ram <- Ram; Fan Shot <- Single Bolt; Deep Fuse <- Lit Fuse; Elite Shell Snap <- Shell Snap; Backlog Brood <- Split; Rank Raise <- Raise; Fairy-ring Rank Raise <- Fairy-ring Raise; Marching Rally <- Rally; Echo Dive <- Dive; Double Break <- Erupt: MEASURED, made by the reader, none typed).
+- `cues`: by cue, the lines that start it at the rate: every line of `attackBeat` of the sound triggers that names a regular's move with an elite form, with the elite card's attack in its place (same body, same beat). MEASURED: 154 lines on 52 cues; 12 of the 13 cards take lines.
+- THE SOUND TRIGGERS STAY AS THEY ARE (soundTriggers.cues holds no new line): tests/sound/pairing.test.ts holds the pairing equal to them, and the sound's list of deaf cards (SOUND 29) falls only when the sound lays these lines with the rate. So this sha is green alone and the core math builder builds the rate in the engine after, over this view.
+- The plan's own count is held: 13 elite + 4 giant cards = 17; 2 elite cards have a line of their own already (Turnback Ram L001, Marching Rally L002) = "2 add"; 15 = 17 - 2. The build stops by name when any of the three no longer agrees.
+- PICK 1 (mine, the plan's word is "add"): the two cards marked `ownSound` take the regular's lines as well. Undo: the sound leaves out the lines of a card marked `ownSound`.
+- NOT BUILT, said: Backlog Brood takes no line (`lines` 0): its regular's move Split is sounded at enemyKilled.body (E076, E077), not at attackBeat, so an elite Splitter's death plays them at the rate of every cue. The four giants' inherited moves take no line here: the lead's order names the elite cards, and each giant's move has lines of its own. A regular's cue that loops would stop the build (none does today): the end of an elite form's loop is not built.
+- Red first 11:46:55 PM MT (tests/data/elite-move-sounds.test.ts 4 failed of 4; pipeline/tests/elitemovesounds.test.mjs 3 fail of 3). After: 202 node tests pass, data:check 0, plan-values 0, touch-wordings 0, tsc 0; tools + data + sound + the quick list 87 files, 732 passed, 1 skipped (11:49:28 to 11:51:26 PM MT; MEASURED on 5c4f9961's tree before the merge).
+
+### ASSETS (d73f3a0c): no table row of ASSETS.md stands twice (the lead's ruling of Dec 4, 10:14 PM MT; the file lent for this one rev)
+- WHY: `.gitattributes` holds `ASSETS.md merge=union`, so a row two branches both carry stands twice after a join.
+- MEASURED on the merge of main f66c178e: 728 lines, 676 table rows; 85 rows stood more than once byte for byte, 94 lines too many. After: 634 lines, 582 rows, 0 twice. `git diff --numstat`: 0 added, 94 removed; the sorted lines without repeats are the same before and after (MEASURED by diff).
+- LEFT AS THEY ARE AND LISTED FOR THE LEAD (mailed 11:53 PM MT, before the cut): 18 leading paths that stand in more than one text (15 pictures, 3 folders). By line of the file BEFORE the cut: 64 vs 73; 88 vs 89; 110 vs 349; 299 (=367) vs 303 (=373); 306 vs 310; 350 vs 356; 370 (=376) vs 375; 432 vs 674; 433 vs 722; 434 vs 721; 476..482 (=646..652) vs 501..507; 495 (=666) vs 498 (=669).
+- Red first 11:53:04 PM MT (tests/data/assets-rows.test.ts: 1 failed, 2 passed), green after the cut (3 passed).
+- MY FAULT, MENDED IN THE NEXT COMMIT: the test's first form held a `@ts-expect-error` line that tsc names as unused (TS2578); I had not run tsc after writing it. The first whole run, on b46fd010, ended at tsc after 43 s (11:54:53 to 11:55:36 PM MT) and is thrown away; the line is out, tsc 0 (MEASURED), and the whole run was started again on the mended sha.
+- THE SCRIPT (pipeline/assets-rows.mjs, as committed; `node pipeline/assets-rows.mjs` lists and ends with 1 when a row stands twice; `--write` keeps the first copy of each):
+
+```js
+// The table rows of ASSETS.md that stand more than once, byte for byte.
+//   node pipeline/assets-rows.mjs            lists them and ends with 1 when there is one
+//   node pipeline/assets-rows.mjs --write    keeps the FIRST copy of each and takes the later ones out
+// WHY (the lead's ruling of Dec 4, 2026, 10:14 PM MT): `.gitattributes` merges ASSETS.md by union, so a row
+// that two branches both carry stands twice after a join. A row is the same row only when every byte of the
+// line is the same; two rows of one picture that differ in a word are left as they are. Nothing but whole
+// lines is taken out, and a table's heading line is never one of them.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const LEDGER = 'ASSETS.md';
+const isRow = (line) => line.startsWith('| ');
+const isRule = (line) => /^\|[-: |]+\|?\s*$/.test(line);
+
+/** @returns {{ rows: number, groups: { first: number, later: number[], text: string }[], kept: string[], removed: number[] }} */
+export function doubledRows(text) {
+  const lines = text.split('\n');
+  const first = new Map(), groups = new Map(), removed = [];
+  let rows = 0;
+  lines.forEach((line, i) => {
+    if (!isRow(line) || isRule(line)) return;
+    // the heading line of a table: the line above its rule
+    if (isRule(lines[i + 1] ?? '')) return;
+    rows++;
+    if (!first.has(line)) { first.set(line, i + 1); return; }
+    if (!groups.has(line)) groups.set(line, { first: first.get(line), later: [], text: line });
+    groups.get(line).later.push(i + 1);
+    removed.push(i + 1);
+  });
+  const gone = new Set(removed);
+  return { rows, groups: [...groups.values()], kept: lines.filter((_, i) => !gone.has(i + 1)), removed };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const file = path.join(root, LEDGER);
+  const text = fs.readFileSync(file, 'utf8');
+  const r = doubledRows(text);
+  for (const g of r.groups) console.log(`${LEDGER}: line ${g.first} stands again at ${g.later.join(', ')}: ${g.text.slice(0, 100)}`);
+  console.log(`${LEDGER}: ${r.rows} table rows; ${r.groups.length} stand more than once, ${r.removed.length} lines too many`);
+  if (process.argv.includes('--write') && r.removed.length) {
+    fs.writeFileSync(file, r.kept.join('\n'));
+    console.log(`${LEDGER}: written without the ${r.removed.length} later copies`);
+  } else if (r.removed.length) process.exitCode = 1;
+}
+```
+
+PICKS of this sha (3 new, each said above): the five trigger names leave with `contract3` (DV50); `run.pause.stalled` is no sentence key (DV50); the `ownSound` cards take the regular's lines as well (DV52). Marked picks of the data's tables: `neutral_aura_inner_rgb`, `menu.fault.*` (3), `run.pause.stalled`.
+
+NOT DONE (carried): the Plunderer's three rows (wait for the enemies builder's tests); `regular_move_pose_rate_per_s` (four numbers by gait, l.624); addendum 022's row `censer_smoke_alpha_max_outside_mark` (ruled NO until the one trial with R87 and R88); the newer-addendum reading (built when the first such addendum is written); "late capstone blocks" starts; clauses l.645 to 649 of the minute pattern; other schema defaults; `ettin.chunk.count`; mark_paint.py-only numbers; lesson-showing rules; 8 word-valued appendix rows; the forms table; O873's other half; the roles' other `_s` lawful lines; the lords' measures seam.
+
+## Dec 4, 2026, 10:11 PM MT: DV47, the view `runnerStrongerSpill`: what the stronger Runner's own card spills as it recovers, by land; on main e72159e3 (T43 landed)
+
+MOVES src/data/MANIFEST.json: data set 4a7e7e6b96764731cf319e87f77d0b8f3520b92d965912aecd586c26be4216d6 (before, DV46: c3806d43db8c1acad837e150093b2448d58c543cf01c38be113b73402ab7cc70).
+
+THE HAND-IN: b548b68e520c5e8e215c35bc6f89b8d30208437c, for T44 in the place of DV46 (mailed 10:11 PM, before the lead's cut of 10:15 PM). Its line over DV46's report commit 82057c88: 9fb72e455be866caf7e5e5411d94194d73efac3c (the view) and b548b68e (merge of origin/main e72159e37b65f10ae78241cfa8d759b338da1fe3, no conflict). Trailer once on each (MEASURED).
+
+- WHY. src/sim/boss/runner.ts l.70 holds `CART_COINS = { 1: 'fox.cart_thump.coins' }` typed by hand and l.308 gives `coins: 0` for every other land when the kit card R4 recovers (MEASURED by reading, on main e72159e3). The kit card says "thumps down, spilling extra coins" (game-plan/ENEMIES-bosses.md, the Recovery of R4) and gives no count; each land's Runner card gives it. The data had no place where a consumer could read which setting that is by land.
+- WHAT IS BUILT: pipeline/lib/runnerstrongerspill.mjs (reader), pipeline/runner-stronger-spill.where.tsv (the words looked for: rows kit, label, named, each, same), its block in pipeline/lib/build.mjs, the type and the accessor `runnerStrongerSpill(land)` in pipeline/lib/indexts.mjs (made into src/data/views.ts), a paragraph of pipeline/README.md, pipeline/tests/runnerstrongerspill.test.mjs (4 tests), tests/data/runner-stronger-spill.test.ts (4 tests, limit 60,000 ms each).
+- WHAT THE VIEW HOLDS (MEASURED, src/data/views.json): card R4, field Recovery (found by the words of the row `kit`, no code typed), order LA1 to LA8, and by land the names of settings, never a number:
+  - LA1 `fox.cart_thump.coins` (boss card l.181), LA4 `goldthief.sledge_thump.coins` (l.194): the sentence has two subjects that "each" drop; the name at the subject's place in the round brackets is taken.
+  - LA5 `sled.fishtail.coins` (l.164), LA6 `tithe_rider.whip.coins` (l.163), LA7 `horsethief.coffer_thump.coins` (l.198), LA8 `chariot.lid_slam.coins` (l.203): the one name in the brackets after "the stronger form's".
+  - LA2 `hart.spill.coins` and `hart.spill.pouches` (l.172, "Shrine Swing recovery uses the same spill."), LA3 `smuggler.spill.coins` and `smuggler.spill.pouches` (l.173, "Sea-Chest Swing recovery uses the same spill."): `same` true; the attack is checked to stand beside R4 in a row of the Runner's own tables.
+- A FAULT OF MY READER FOUND BY THE BUILD, cured before the commit: the words "the stronger form's" open the sentence with a capital on lands 5, 7 and 8; the first build stopped by name on LA5 l.164. The words of the row `named` are now looked for without regard to the case of letters, and the test holds a sentence of each kind.
+- ADDITIVE (MEASURED against a7b6fc99 by comparing the files): views 51 to 52; no other view's value or provenance changed; settings 1,274 and strings 803 unchanged; src/data/views.ts gains one interface, one entry of the views type and one function; no export renamed; `npm run data` 0 differing; 194 node tests pass, 0 fail.
+- RED FIRST (MEASURED 8:49:30 PM): the node file failed with ERR_MODULE_NOT_FOUND; the vitest file failed ("Cannot read properties of undefined (reading 'order')").
+- WHOLE RUN ALONE on b548b68e, 9:33:05 to 10:10:53 PM MT, niced; beside it only the reading of two mails and one line appended to my notes: 1,126 files, 1,125 passed, 1 failed; 17,766 tests: 17,663 passed, 3 failed, 6 expected fail, 79 skipped, 15 todo; 2,225.16 s. data:check OK (99 files), plan-values 0, touch-wordings current, tsc 0, build 0, hostcheck PASS.
+  - The one red file: tests/ui/words-made.test.ts, 3 tests (la1-1-all-seed-0, la1-1-none-seed-0, la1-1-none-seed-3, window ipad), each "expected '51ca9190…' to be '4a7e7e6b…'": the stored rides carry main's data set. Any rev that moves the data set reds it until the rides are made anew on the join (the lead, 9:30 PM, of DV46).
+  - tests/world/sheets/held.test.ts and passed.test.ts are green on this main (they were red on the bare cut of t43).
+- THROWN AWAY: a whole run on 9fb72e45 (before the merge of main), 8:53:51 to 9:31:45 PM MT: 1,124 files, 1,121 passed, 3 failed (words-made, held, passed: the bare cut's). I worked beside it: at 8:58 PM I deleted 1.5 GB of old scratch under /tmp (fresh3, fresh4, fresh5, fresh6, fresh10, dtree, dv17tree, old21) on the lead's word of 8:57 PM. It is not the hand-in's run.
+- THE DISK (MEASURED, df): 11 GB free of 25 after the run. My DV46 run ended 8:43:05 PM, inside the lead's window of 0 B free (8:42 to 8:43:40 PM); it ended with the expected reds alone, build 0 and hostcheck PASS, so it stands by the lead's own rule.
+- Addendum 029 (kit/addenda/029-the-pale-line-of-a-danger-mark.md): none ("No setting is made"; the lead, 9:30 PM: no row owed).
+- PICKS: 0 new.
+- MAILED: the lead (hand-in, 10:11 PM); the boss roles builder (the view, the gap at runner.ts l.70 and l.308, that lands 2 and 3 spill pouches too); the mapper.
+- NOT DONE: runner.ts is unchanged (the roles' builder's). STATED only: whether "the same spill" of lands 2 and 3 also means the health spill's scatter; the card says no more. The kit builder's line of 10:02 PM (ASSETS.md holds the rows of KIT 21 and KIT 23 three times each) is not yet looked at.
+
+## Dec 4, 2026, 8:44 PM MT: DV46, the two words of the way back on the view of a land that did not load, as marked picks, on the cut of trial/t43; and what was taken back
+
+MOVES src/data/MANIFEST.json: data set c3806d43db8c1acad837e150093b2448d58c543cf01c38be113b73402ab7cc70 (before, DV45 and the cut: 51ca9190b72ed0083b78e8dff02190c5e8e7d1b4d1490f01a4f98c28b34143a4). Against the cut (MEASURED by comparing the made files): text.json 2 strings added, 0 changed, 0 gone (803); settings as they were (1,274); no export renamed.
+
+THE HAND-IN: a7b6fc9935cf4da32dd42593847ac8f16719d72a, for t44 (the lead, 8:03 PM: "It moves the data set, so it is NOT for the join of t43 ... and rides T44"). Its line over DV45's report commit 22c6622d: 95956061 (addendum 022's row, see below), c49ae48096a9f2a4794782934bdd7a74df4ad2f5 (its revert; tree equal to 22c6622d's), 28a6aee748cd02758029ee6bb3ebb165db20559a (merge of origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017, named by the lead at 7:34 PM; tree equal to the cut's), a7b6fc99 (the two rows). The trailer once on each (MEASURED).
+
+- WHAT WAS ASKED. The screens' builder (7:42 PM): two keys, `menu.land.refused_back_title` = BACK TO TITLE and `menu.land.refused_back_loadout` = BACK TO LOADOUT ("BACK on the view of a land not loaded says where it leads"), by the lead's yes of 7:40 PM. The lead to me (8:03 PM): "YES, YOUR PICK, FOR T44 ... My yes of 7:40 PM to the screens app builder is the ruling: they are working words until Brandons word".
+- WHAT IS BUILT: rows 4 and 5 of pipeline/words.picks.tsv (the reader and the build unchanged), a paragraph of pipeline/README.md. No line of the plan gives the words (searched game-plan/ and text.json: the plan's `menu.common.back` is BACK and names no place).
+- RED FIRST (8:02:48 PM, the rows written and the data not made): pipeline/tests/wordpicks.test.mjs 1 of 3 red; tests/data/word-picks.test.ts 1 of 3 red. Green after `npm run data`.
+- A FACT SAID TO THE LEAD AND THE SCREENS' BUILDER (MEASURED by search): the plan never shows the player the word TITLE for that screen; `run.result.main_menu` and `menu.title.main_menu` are MAIN MENU (game-plan/GAME-PLAN-text.md l.323, l.334). The screens' builder's answer (STATED, 8:08 PM, from its own tests): MAIN MENU is a button on the Title that leads away from it, so BACK TO MAIN MENU would name the wrong place for a first ride. The words stand as ruled. The room of the two words on the form's button: NOT MEASURED by me (the view's builder's).
+
+MEASURED on a7b6fc99:
+- Whole run ALONE (nothing beside it but notes and reading mails), 8:05:34 to 8:43:05 PM MT: npm test exit 1: 1,123 files, 1,120 passed, 3 failed; 17,651 passed, 5 failed, 6 expected fail, 79 skipped, 15 todo; 2,206.90 s. tsc 0; build 0; hostcheck PASS; data:check OK (99 files); plan-values 0; touch wordings current.
+- THE THREE RED FILES, each among the lead's EXPECTED RED on the bare cut until the join (7:34 PM), each for the cause named there: tests/ui/words-made.test.ts (3 tests: the three rides of replays/ carry the data set e4a6165a..., the test expects the data's own, c3806d43...); tests/world/sheets/held.test.ts (1) and tests/world/sheets/passed.test.ts (1) (149 frames in the packs that the packer holds back or passes by: the packs are not made anew). On the bare cut af162fd8 no whole run of mine: NOT MEASURED there. The stored-rides tests, tests/doorways/picture-memory.test.ts and the replay proofs inside npm test were green or skipped in this run.
+- npm run data: 0 settings differ; 190 node tests pass. Quick list with tests/ui/line-break.test.ts: 69 files, 596 passed, 1 skipped.
+
+ON THE CUT af162fd8 ITSELF (checked out bare, 8:00:16 to 8:00:48 PM, tree clean after; mailed 8:02 PM): npm run data 0 settings differ, 1,274 settings, data set 51ca9190..., 190 node tests; data:check OK; plan-values 0; touch current; the quick list 69 files, 596 passed, 1 skipped.
+
+TAKEN BACK, addendum 022's row. I asked the lead (about 7:21 PM) whether the row of `censer_smoke_alpha_max_outside_mark` could be laid now, built on my pick, and pushed it as 95956061 at 7:26 PM. The lead ruled NO at 7:34 PM ("Rule 6 of addendum 022 stands as the manager wrote it: the row waits for the one trial with R87 and R88"); I read it at 7:59 PM, killed the whole run begun at 7:26:45 PM on 95956061 (thrown away, no result) and took the commit back by a revert, c49ae480, with no force. Nobody was mailed 95956061. The work (the reader's form `value (unit)`, row 6 of pipeline/addenda.where.tsv, two tests, a README paragraph) is kept as a patch outside the repository for the Censer's trial. MEASURED while it stood: settings 1,275 (1 added, 0 changed), data set afd5a364..., 191 node tests.
+
+REPORTED, NO REV (the lead, 8:03 PM, an open row, not built now): a row of pipeline/OVERRIDES.tsv does not reach an addendum's setting (MEASURED by a scratch table on 95956061: the build stops "the setting censer_smoke_alpha_max_outside_mark is gone from the plan"). RULED for the day it is needed: "an older addendum is never edited and no override row reaches into one; a number of an addendum changes by a NEWER addendum that names the older ones setting, and the data then takes the newest; that reading is built red first when the first such addendum is written, not before."
+
+ADDENDA at the merge of af162fd8: one new file, kit/addenda/027-the-outlines-pale-line.md: none (a named override in the form of addendum 010 rule 3, no heading The setting; `edge_ivory_strength` one -> 0 and its two lawful lines stand since DV44; tests/data/pale-line-strength.test.ts green).
+
+CORRECTIONS OF MINE:
+- DV45's mail and report listed "the lines BUILD-57 asks for a boss's health" (O1200) as NOT DONE. They were built as DV40, 9ada2061ac9c7fa29009e713709fa65579e4c9e3, and are on main (mailed to the lead and the mapper about 7:21 PM; the lead's lists say so from its update 27).
+- Three stamps of mine said "clock read" and were not read at sending: the mails to the lead and the mapper stamped 7:24 PM were sent between 7:19:03 and 7:23:29 PM; the mail to the screens' builder stamped 8:05 PM was sent between 8:01:35 and 8:02:48 PM; the mail to the lead stamped 8:02 PM was sent in that same window.
+
+PICKS: 2 new (pipeline/words.picks.tsv rows 4 and 5: the words, the lead's yes; the keys' names, the screens' builder's). 5 in the table in all with DV45's three.
+
+NOT DONE: addendum 022's row (waits for the Censer's trial, ruled); the reading of a newer addendum over an older one's setting (ruled: not before the first such addendum); the roles' other `_s` lawful lines (when the roles' builder names them); CART_COINS by land; no room in the data for the four picked keys (ruled for the first two: none is typed); the older list below.
+
 ## Dec 4, 2026, 7:18 PM MT: DV45, the two keys of text of R119 laid as marked picks, the notice a sentence key, on the joined head of trial/t42
 
 MOVES src/data/MANIFEST.json: data set 51ca9190b72ed0083b78e8dff02190c5e8e7d1b4d1490f01a4f98c28b34143a4 (before, DV44: 42c2043df8394e9ff6e3fe86de088d57d09980bb43bfa50d122ee61b4d1994f9). Against DV44 (MEASURED by comparing the made files): text.json 2 strings added, 0 changed, 0 gone (801 strings: 792 of the text file, 7 of other plan files, 2 picks); rank cards and placeholders the same; settings.json the same (1,274); of the views `lineBreakRules` alone differs (`sentenceKeys` 2 keys, was 1); `TextKey` in src/data/text.ts grows by two; no export renamed, index.ts not moved.
