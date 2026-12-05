@@ -3,6 +3,67 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## The sheets of MARKS 22 again on the landed main of T44; the page's views of the game's own line, rehearsed (Dec 4, 2026, 11:40 PM to Dec 5, 12:03 AM MT)
+
+For the lead's words of 8:59 PM and 11:50 PM MT (T44 landed at 11:49 PM MT: main f66c178e; "YOURS: the sheets
+of MARKS 22 on this main (the reader of addendum 029 as it draws now), then the line measured in the game
+when the scene's R123 has landed"). No code of the game is changed: a dev page, its tests, two proofs,
+MADE.txt, this section. No whole run on it (none is owed for a tree with no code of the game).
+
+THE TREE: `agent/world-marks-dense` 7887c87465158d08da45fab0f03fb39f4547e27a = MARKS 24 c951444d + four
+commits of the dev page (below) + a merge of main f66c178ee9f7fc7c641195aee51167059aedc21a (fetched first).
+MEASURED on it: tsc exit 0; the quick list (tests/world/marks, tests/scenes/level/standins.test.ts,
+tests/world/floors/walls.test.ts) 31 files passed, 0 failed; 1,105 tests passed, 0 failed (44 s; nothing ran
+beside it). Free space 6.0 GB of 25 after the scratch stills of MARKS 23's strips and of the rehearsal were
+deleted (3.7 GB before).
+
+1. THE SHEETS OF MARKS 22 AGAIN (`assets-src/marks/proof/Dusk Knight - Marks 22 paint cut at walls again on
+   main f66c178e T44 landed ... <wide|upright phone> ... - <1656x1705|1656x1816>.png`, 1,914,397 B and
+   1,897,775 B; MADE.txt's entry on top holds every measured line).
+   - The same tools, rows and steps as on Dec 4: the stored ride judged/la1-1-none-seed-20261202-<wide|
+     phone-upright>.json is ACCEPTED on this tree and its cut ticks are the same byte for byte.
+   - MEASURED, past the ring wall's face, no word → the word: Quake Stomp wide 170,959 → 6 px (the farthest
+     painted pixel 286.56 → 0.13 px past it); upright phone 226,323 → 919 px (291.70 → 1.52 px); Cross Swoop
+     wide 35,066 → 377 px (70.46 → 1.29 px), upright phone 41,823 → 472 px (84.75 → 1.38 px). In a map
+     wall's body and behind it: 0 px with no word and with it, both windows, both rows.
+   - AGAINST Dec 4's sheets: the same, but 2 px of the upright phone's ring with no word (226,321 then), and
+     the map wall's rows before the wall (924 and 1,300 px wide, 1,264 and 1,803 px upright phone; then 891,
+     1,274, 1,260, 1,758), where now every px is the other still's picture one pixel aside. Why those
+     moved: UNKNOWN, not sought.
+   - STILL A STAND-IN: MEASURED, no file of src/scenes/ on main f66c178e names `paintCut`: the scene fills
+     none, so the game paints every mark as the left picture of each row (the Quake Stomp's tell 4.43 L past
+     the ring's face on the worst tick of the wide ride). The painter's reading waits on the scene's filling.
+   - PROVED before each sheet was written: of every row the three stills differ, each two (differ.py).
+   - What a fresh eye would fault (kit/FAULTS.md's kinds; no number, rule 6): in the left pictures the mark
+     runs over the ring wall and out of the field (a mark where no hit can land); in the right pictures the
+     pale edge ends flat at the wall's face with no closing line along it, which reads as a cut and not as a
+     drawn end; the map wall's rows show nothing to a player, as the wall and the ground behind cover it.
+
+2. THE PAGE'S VIEWS OF THE GAME'S OWN LINE (for "the line measured in the game" when R123 lands), red first:
+   - 136ca4c2 RED (5 of 9 on a stub), 579c60ab green: `src/world/marks/dev/line-game.ts` (off: no second
+     item laid; whole: the second item as if nobody made the mark; box: the maker's box AS THE VIEW SAYS IT,
+     `sink.laidBox`, in the page's green; bare: no line and none of the maker's pictures), `dev/install-
+     line.ts`, `dev/still.mjs --line <show>`, `dev/line-strip.py --game` (the strip's five stills asked the
+     other way about: each held against the picture with no line).
+   - 113d8797 RED (2 of 11), 067f1e86 green: FOUND BY THE REHEARSAL: a held world is drawn again and again
+     with one `sink.now` (a still), so the page told no picture from the next and the box was shown in the
+     first alone. Now a picture is told by the scene's order too (a first item after a second one).
+   - REHEARSED, not a hand-in and no proof of it committed: a LOCAL scratch union (never pushed, deleted
+     after) of my head with the scene's `agent/scene-r123` e981ad19, the switch `MARK_LINE_LISTED` turned on
+     by hand in the working tree (restored after). The stored ride judged/la1-1-none-seed-20261202-phone-
+     upright.json was accepted there; steps 31643 to 31654 (the worst tell, 12 ticks) and 38689 to 38694 (the
+     worst strike, 6 ticks), upright phone, five stills a step.
+     MEASURED: the game's own line through the scene's second listing and the view's own `laidBox` gives THE
+     SAME NUMBERS as MARKS 23's strip by the page's stand-in, pair for pair: line px beside the box that
+     change place, tell 42, 141, 106, 126, 115, 81, 82, 78, 56, 67, 45 (the whole line there 33, 135, 100,
+     123, 113, 79, 73, 77, 53, 67, 43), strike 67, 60, 83, 89, 120 (66, 53, 81, 81, 118); the cut line of
+     step 31643 is 1,109 px (the whole 1,347); on the box's outermost row 33 px on 7 of 12 ticks and 21 px on
+     3 of 6, none deeper than 1 px, none on a pixel of the maker as drawn. So the view's box is the box the
+     page recorded, to the pixel, on these 18 ticks.
+     NOT MEASURED: the wide window; the frame's time and the batches in a browser; anything on a landed tree.
+- NOT DONE: the line measured in the game (R123 has not landed); R115's gaps (no list from the scene yet).
+- Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026; 2,670 working minutes at 12:03 AM MT, Dec 5 (the clock read at this writing).
+
 ## After MARKS 24: the aura's word against every land's floor as it stands (Dec 4, 2026, 11:36 to 11:38 PM MT)
 
 MARKS 24 64803d97 was TAKEN for T45 (the lead's mail of 11:36 PM MT; pick 33 yes; the slabs' look named,
