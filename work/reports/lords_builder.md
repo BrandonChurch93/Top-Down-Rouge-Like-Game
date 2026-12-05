@@ -85,6 +85,11 @@ tests/sim/contract, gate_dots, engine-math, no-clock) 9:56:51 PM to 10:00:27 PM 
 4,722 tests passed, 0 failed, 1 skipped. NO WHOLE RUN: no line of src is touched since main's own whole run
 (e72159e3; STATED by the lead, 9:30 PM: 1,125 of 1,125 files). Free disk: 9.5 GB of 25 GB.
 
+THEN main aad6367d97d430eb96b43568613295a3f8cc0951 merged (the commit 9be65112; MEASURED by git diff --stat:
+8 files of kit/ and work/lead/, none of src or tests): tsc --noEmit exit 0; the quick list again with the 59
+test files outside it that read kit/REQUESTS.md, kit/PROGRESS.md or kit/CLOCK.json, 10:02:02 PM to 10:06:11
+PM MT: 307 files passed of 307, 5,645 tests passed, 0 failed, 1 expected fail, 1 skipped.
+
 NOT DONE: a rider who times his hit to the next tell (lands 3, 5, 6); whether lands 3, 5, 6 can come to such
 a lock at all stays UNKNOWN. src/data/MANIFEST.json not moved.
 
