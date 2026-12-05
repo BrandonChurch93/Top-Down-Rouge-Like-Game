@@ -1300,6 +1300,14 @@ export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: A
   ['mutation_frost', 'sector'],
 ];
 
+/**
+ * The knight's weapon's shape that is laid from the mount's muzzle, by its look and the kind of its shape
+ * (kit/REQUESTS.md R112 and R122; BUILD-56, point 4: "the frost breath is the mount's and leaves the
+ * muzzle"): the breath's sector, the second row of SHAPES_UNDER_THE_KNIGHT. Its item names the muzzle's
+ * point in its second place (model.ts, list).
+ */
+export const BREATH_FROM_THE_MUZZLE: readonly [look: string, shape: 'sector'] = ['mutation_frost', 'sector'];
+
 /** True for a weapon's shape of that look and kind that is listed under the knight (SHAPES_UNDER_THE_KNIGHT). */
 export function isShapeUnderTheKnight(look: string, shape: string | undefined): boolean {
   for (const [l, s] of SHAPES_UNDER_THE_KNIGHT) if (l === look && s === shape) return true;

@@ -29,7 +29,7 @@ import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, fallingBlock } from './skylord-blocks';
-import { BARRIER, BEAT_ESCAPE, HIT_BY_ENEMY, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, HIT_BY_ENEMY, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
@@ -38,6 +38,7 @@ import { wallCut } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
+import { muzzleAt } from '../../world/rider/index';
 import { bodyTopL } from '../../world/bodies/top';
 import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarLift, healthBarTop } from './standin-style';
 
@@ -356,6 +357,8 @@ export class SceneModel {
    * fusion, by the marks' own count (stoodBefore), or -1; the rules' own tick of it, its slot and the slot's form.
    */
   private chargeBlock = { born: -1, tick: -1, slot: 0, form: '' };
+  /** The breath's items of the picture being listed (kinds.ts, BREATH_FROM_THE_MUZZLE): each takes the muzzle's point once the knight's item stands. */
+  private readonly breaths: DrawItem[] = [];
   /** The hazards seen live: one that turns live is new to it. */
   private readonly hazardLive = new Set<number>();
 
@@ -1720,6 +1723,7 @@ export class SceneModel {
     this.used = 0;
     this.out.length = 0;
     this.fightNow = state.boss;
+    this.breaths.length = 0;
 
     const rider = state.rider;
     const rx = lerp(rider.prev.x, rider.pos.x, a);
@@ -2439,6 +2443,25 @@ export class SceneModel {
       safetyRing.state = r.state; safetyRing.stateSince = r.stateSince; safetyRing.until = r.until;
     }
 
+    // The breath's second place is the mount's muzzle (kit/REQUESTS.md R112 and R122; BUILD-56, point 4: "the
+    // frost breath is the mount's and leaves the muzzle"; the lead's order of Dec 4, 2026, 4:00 PM MT: "the
+    // line's far end is `muzzleAt`"): the knight's painter's own answer for his item of this very picture
+    // (src/world/rider/index.ts, muzzleAt), as far from the breath's own point as the muzzle is drawn from
+    // his shown place. The breath's painter reads it there (src/world/effects/mutations.ts, frostBreath: "x2,
+    // y2 = THE MUZZLE'S POINT in the picture where the scene names one (another place than x, y), else the
+    // knight's place"). The hit shape stays the rules': nothing but the second place moves.
+    // PICK (R112 names the point and not what the breath's point is where it is not the knight's shown
+    // place: a kept breath stands where it last was, a live one may be a tick behind him): the muzzle's
+    // offset from his shown place is laid on the breath's own point, so the fall stands over the cone it
+    // belongs to. To undo: the muzzle's own place, `m.x` and `m.y`.
+    // PICK (no line says it): only where a painter answers for the knight (the stand-in has no horse and
+    // so no muzzle), and not after the run's end (the rules fire nothing then, and the point of the fall is
+    // the sink's `sinceEnd`, which the list is not handed). To undo: drop the two terms.
+    if (this.breaths.length > 0 && state.run.end === null && lookFor('rider', r.look, r.form) !== null) {
+      const m = muzzleAt(r, now + a);
+      if (m !== null) for (const it of this.breaths) { it.x2 = it.x + (m.x - r.x); it.y2 = it.y + (m.y - r.y); }
+    }
+
     // The solids the knight is behind (BUILD-57, point 9 (c): "THE KNIGHT IS NEVER HIDDEN BY A PROP, AND HE
     // NEVER READS AS STANDING ON ONE HE IS BEHIND"; the lead's ruling of Dec 4, 2026, 2:18 PM MT, point 5: "He
     // is laid under the thinned part as you built it; the foot covers nothing of him"): the part over the
@@ -2625,6 +2648,7 @@ export class SceneModel {
       // A circle's second place is the knight's shown place in this picture (kit/REQUESTS.md R48): the far
       // end of a ball's chain, the start of a fall from him. A circle has no second place of its own.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
+      if (it.look === BREATH_FROM_THE_MUZZLE[0] && it.shape === BREATH_FROM_THE_MUZZLE[1]) this.breaths.push(it);
       const span = sh.until - sh.from;
       it.t = span > 0 ? clamp01((now + a - sh.from) / span) : 1;
     }
@@ -2642,6 +2666,7 @@ export class SceneModel {
       it.keptUntil = seen.tick + this.keptAfter(from);
       // A kept circle too (R48): where the knight is shown now, not where he was when it left the list.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
+      if (it.look === BREATH_FROM_THE_MUZZLE[0] && it.shape === BREATH_FROM_THE_MUZZLE[1]) this.breaths.push(it);
     }
     if (blocking && shapeLayer(CHARGE_LOOK, CHARGE_SHIELD_SHAPE) === layer) {
       // An id no shape of the rules bears (theirs count up from 1): under 0, one for each slot.
