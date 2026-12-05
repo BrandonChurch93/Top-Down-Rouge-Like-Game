@@ -92,8 +92,8 @@ base	assets/ui/kit/bar.boss.track.well.png	2048	94	770048	0
 base	assets/ui/kit/bar.boss.twin.png	22	108	9504	0
 base	assets/ui/kit/bar.escape.track.png	698	44	122848	0
 base	assets/ui/kit/bar.escape.track.well.png	698	44	122848	0
-menus	assets/ui/kit/bar.groove.track.png	515	30	61800	15414
-menus	assets/ui/kit/bar.groove.track.well.png	515	30	61800	282
+base	assets/ui/kit/bar.groove.track.png	515	30	61800	0
+base	assets/ui/kit/bar.groove.track.well.png	515	30	61800	0
 base	assets/ui/kit/bar.health.track.png	943	130	490360	0
 base	assets/ui/kit/bar.health.track.well.png	943	130	490360	0
 base	assets/ui/kit/bar.xp.track.webp	2048	52	425984	0
@@ -252,7 +252,6 @@ base	assets/ui/kit/seal.star.wax.png	115	120	55200	0
 base	assets/ui/kit/section.pill.png	800	120	384000	0
 over	assets/ui/kit/section.strip.gold.png	864	108	373248	137078
 base	assets/ui/kit/section.strip.iron.webp	2048	214	1753088	0
-base	assets/ui/kit/slider.track.png	262	20	20960	0
 base	assets/ui/kit/slot.hud.final.png	440	440	774400	0
 base	assets/ui/kit/slot.hud.png	220	220	193600	0
 base	assets/ui/kit/slot.webp	414	414	685584	0
@@ -269,10 +268,10 @@ over	assets/ui/kit/tooltip.webp	759	314	953304	111940
 menus	assets/ui/kit/well.art.chosen.png	564	540	1218240	231712
 menus	assets/ui/kit/well.art.locked.png	564	540	1218240	231982
 base	assets/ui/kit/well.art.png	564	540	1218240	0
-# sum	base	112 files	94.3 MB
+# sum	base	113 files	94.4 MB
 # sum	over	34 files	21.4 MB
 # sum	asked	54 files	35.4 MB
-# sum	menus	54 files	27.7 MB
+# sum	menus	52 files	27.6 MB
 # sum	LA1	8 files	106.7 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
@@ -281,13 +280,13 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA6	0 files	0.0 MB
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
-# kept	the files of the menus, as fetched	54 files	7.4 MB
+# kept	the files of the menus, as fetched	52 files	7.4 MB
 # kept	the files marked over, as fetched	34 files	3.0 MB
 # kept	the files marked asked, as fetched	54 files	3.4 MB
 # page	the textures the page makes itself, as the played check measured them (pipeline/PICTURE-MEMORY.page.json)	with the menus shown 28.2 MB (ipad)	in a ride 1.9 MB (ipad)
-# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1	273.4 MB	of 300 MB
-# played	what a ride begun after the menus were shown holds beside its land's own sheets at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), as the played check measured it (pipeline/PICTURE-MEMORY.page.json); it moves no sum and no peak	wide 127.9 MB at end_run_confirm/end_run_confirm, ipad 133.3 MB at end_run_confirm/end_run_confirm, phoneUpright 139.5 MB at leave_prompt/leave_prompt, phoneSideways 136.5 MB at end_run_confirm/end_run_confirm	NOT COUNTED: the canvas's own buffers, the browser's (wide 1920 by 1080 px, 8.3 MB a buffer, ipad 2048 by 1536 px, 12.6 MB a buffer, phoneUpright 1179 by 2556 px, 12.1 MB a buffer, phoneSideways 2556 by 1179 px, 12.1 MB a buffer, at 4 bytes a pixel; how many of them the browser holds is UNKNOWN)
-# played	judged: ipad 133.3 MB beside its land, with the heaviest land (LA1, 106.7 MB)	240.0 MB	of the tripwire of 290 MB
+# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1	273.5 MB	of 300 MB
+# played	what a ride begun after the menus were shown holds beside its land's own sheets at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), as the played check measured it (pipeline/PICTURE-MEMORY.page.json); it moves no sum and no peak	wide 127.3 MB at end_run_confirm/end_run_confirm, ipad 132.6 MB at end_run_confirm/end_run_confirm, phoneUpright 138.8 MB at leave_prompt/leave_prompt, phoneSideways 135.8 MB at end_run_confirm/end_run_confirm	NOT COUNTED: the canvas's own buffers, the browser's (wide 1920 by 1080 px, 8.3 MB a buffer, ipad 2048 by 1536 px, 12.6 MB a buffer, phoneUpright 1179 by 2556 px, 12.1 MB a buffer, phoneSideways 2556 by 1179 px, 12.1 MB a buffer, at 4 bytes a pixel; how many of them the browser holds is UNKNOWN)
+# played	judged: ipad 132.6 MB beside its land, with the heaviest land (LA1, 106.7 MB)	239.3 MB	of the tripwire of 290 MB
 # forecast	LA1	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.810 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA1	MEASURED	ground	floor-la1, props-la1, walls-la1	103 frames	25.0 MB
 # forecast	LA1	MEASURED	regular	Boar Raider	46 frames	0.4 MB	body-la1-boar-raider
@@ -328,8 +327,8 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA1	FORECAST	level 8	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Brigand Quarrelmaster	as sheets 117.3 to 126.1 MB	with the flash made at the draw 111.2 to 118.8 MB
 # forecast	LA1	FORECAST	level 9	the land's own pack and Powder-Badger, Battlement Gargoyle, Skull-Banner Warchief	as sheets 117.3 to 126.1 MB	with the flash made at the draw 111.2 to 118.8 MB
 # forecast	LA1	FORECAST	level 10	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Castellan Vane	as sheets 121.6 to 130.5 MB	with the flash made at the draw 115.5 to 123.2 MB
-# forecast	LA1	FORECAST	the heaviest level, 10, beside the 166.7 MB this ledger counts beside a land	288.3 to 297.1 MB of 300 MB	with the flash made at the draw 282.2 to 289.9 MB of 300 MB
-# forecast	LA1	FORECAST	the heaviest level, 10, beside the 133.3 MB the played ride held beside its land (ipad)	254.8 to 263.7 MB of the tripwire of 290 MB	with the flash made at the draw 248.8 to 256.4 MB of the tripwire of 290 MB
+# forecast	LA1	FORECAST	the heaviest level, 10, beside the 166.8 MB this ledger counts beside a land	288.4 to 297.2 MB of 300 MB	with the flash made at the draw 282.3 to 289.9 MB of 300 MB
+# forecast	LA1	FORECAST	the heaviest level, 10, beside the 132.6 MB the played ride held beside its land (ipad)	254.2 to 263.0 MB of the tripwire of 290 MB	with the flash made at the draw 248.1 to 255.8 MB of the tripwire of 290 MB
 # forecast	LA4	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.751 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA4	MEASURED	ground		0 frames	0.0 MB
 # forecast	LA4	UNKNOWN	regular	Sand Skitterer	no frames known	in no sum	the pack holds no body of its kind
@@ -370,8 +369,8 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA4	FORECAST	level 8	the land's own pack and Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller
 # forecast	LA4	FORECAST	level 9	the land's own pack and Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals
 # forecast	LA4	FORECAST	level 10	the land's own pack and Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust
-# forecast	LA4	FORECAST	the heaviest level, 4, beside the 166.7 MB this ledger counts beside a land	177.5 MB of 300 MB	with the flash made at the draw 177.5 MB of 300 MB
-# forecast	LA4	FORECAST	the heaviest level, 4, beside the 133.3 MB the played ride held beside its land (ipad)	144.0 MB of the tripwire of 290 MB	with the flash made at the draw 144.0 MB of the tripwire of 290 MB
+# forecast	LA4	FORECAST	the heaviest level, 4, beside the 166.8 MB this ledger counts beside a land	177.5 MB of 300 MB	with the flash made at the draw 177.5 MB of 300 MB
+# forecast	LA4	FORECAST	the heaviest level, 4, beside the 132.6 MB the played ride held beside its land (ipad)	143.4 MB of the tripwire of 290 MB	with the flash made at the draw 143.4 MB of the tripwire of 290 MB
 # forecast	LA5	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.773 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA5	MEASURED	ground		0 frames	0.0 MB
 # forecast	LA5	UNKNOWN	regular	Frost Draugr	no frames known	in no sum	the pack holds no body of its kind
@@ -412,5 +411,5 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA5	FORECAST	level 8	the land's own pack and Icebound Mortarman, Avalanche Ettin, Crag Wyvern Matriarch	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Icebound Mortarman, Avalanche Ettin, Crag Wyvern Matriarch
 # forecast	LA5	FORECAST	level 9	the land's own pack and Mammoth Bull, Frostbow Draugr, Icebound Mortarman	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Mammoth Bull, Frostbow Draugr, Icebound Mortarman
 # forecast	LA5	FORECAST	level 10	the land's own pack and Crag Wyvern Matriarch, Avalanche Ettin, The Winter Sovereign	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Crag Wyvern Matriarch, Avalanche Ettin, The Winter Sovereign
-# forecast	LA5	FORECAST	the heaviest level, 1, beside the 166.7 MB this ledger counts beside a land	176.0 MB of 300 MB	with the flash made at the draw 176.0 MB of 300 MB
-# forecast	LA5	FORECAST	the heaviest level, 1, beside the 133.3 MB the played ride held beside its land (ipad)	142.6 MB of the tripwire of 290 MB	with the flash made at the draw 142.6 MB of the tripwire of 290 MB
+# forecast	LA5	FORECAST	the heaviest level, 1, beside the 166.8 MB this ledger counts beside a land	176.1 MB of 300 MB	with the flash made at the draw 176.1 MB of 300 MB
+# forecast	LA5	FORECAST	the heaviest level, 1, beside the 132.6 MB the played ride held beside its land (ipad)	141.9 MB of the tripwire of 290 MB	with the flash made at the draw 141.9 MB of the tripwire of 290 MB
