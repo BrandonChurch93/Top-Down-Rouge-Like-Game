@@ -6,6 +6,45 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LANDRULES rev 27, handed in FOR T48: a held carrier and its outline (Dec 5, 2026, 8:37 AM MT)
+
+`src/data/MANIFEST.json` not moved by me. Branch agent/land-rules-forming
+a652f79d533f3303b90895c9c6794e0b7e0acecc = rev 26 (eff87435) + two commits, the trailer once on each: red
+b21babdf869bcc871686238aff04093cf5525ea6, mend a652f79d. It holds main 5c604899 (T46); T47's main is merged
+into it when the lead names it. Mailed to the lead at 8:36 AM MT. (The entry below named "rev 27, BEGUN" is
+the giants' two real-loop files, 291d787d: they join this sha after T47 lands and ride the same number.)
+
+- THE ROW: the enemies' builder's reading of 6:29 AM MT (STATED): the copy's `own.formedAt` is not shifted
+  while its carrier is held. MEASURED by my reading and by the red tests: so it was, and more: a body held
+  from its grace's end was shown a copy while held (12 of 18 red on b21babdf, 6 controls green).
+- THE MEND, `src/sim/enemies/glamour.ts` alone: `held(state, e)` (a regular or an elite on a tick before its
+  `Enemy.stunUntil`; never a giant), asked twice in the rule's `tick`: an outline that is not whole yet is put
+  off one tick, and no copy is laid for a held body (it asks again on its first free tick).
+- PICKS (2, marked at `held`; BALANCE-build.md l.94, LR80, "When a regular or an elite freezes, its body
+  and all its clocks stop"; ENEMIES-behaviours.md l.594, l.595 and l.597 name the showing, the 0.25 s and
+  the step, and nothing of a Freeze before the step): the showing is an act of the body; the threading in
+  is a clock of the body. A third, in the test file: its limit 60,000 ms (the lead's rule 1).
+- QUESTION to the lead, my pick built: is the copy's 0.25 s the body's clock (LR80) or the land's, as the
+  shards' rays were ruled (Dec 4, 12:48 PM)? My pick: the body's. To undo: the two askings of `held`.
+- TESTS: `tests/sim/enemies/glamour.hold.test.ts`, new, 18 tests over the three carriers, regular and
+  elite: a control (never held: whole after the plan's time), held while threading (whole that many ticks
+  later), held from the grace's end (no copy while held, one on the first free tick). MY THREE OLDER BEDS
+  (`glamour.test.ts`, `glamour.hounds.test.ts`, `glamour.weapon.test.ts`) held a body by a stun from its
+  grace's end and waited for its copy; they now stand it at a zero speed, free, until its copy is whole,
+  and hold it from then. One test of `glamour.test.ts` is two (on the rider; behind a solid): a free body
+  turns and begins its card, so each clause has its own bed. No expect of another owner's test moved.
+- MEASURED: with the mend and the old beds, 37 of my tests were red (the beds, not the rule); with the new
+  beds my 8 files green; tests/sim/enemies 140 files, 3,737 passed, 1 skipped (7:26:31 to 7:29:01 AM).
+- WHOLE RUN ALONE on a652f79d, MEASURED, 7:29:33 to 8:35:16 AM MT (nothing beside it; I read its log at
+  7:46, 8:02 and 8:19): npm test exit 0; 1,233 of 1,233 files; 20,495 tests (20,399 passed, 0 failed, 6 of
+  the passed expected fails, 79 skipped, 17 todo); 3,906.91 s; tsc 0; npm run build 0. No test that reads
+  a stored ride of T46's main went red. Disk 2,087 M free at the start, 1,951 M at the end, 2,086 M after
+  dist and the old logs were freed.
+- NOT DONE: the giants' real-loop files join after T47 lands; `formation.ts` answers the door's `ended`
+  (a giant's travelling Ram); the contract's `shapeHits` door (its sha not yet mailed). NOT RUN: nothing
+  on trial/t47. UNKNOWN: whether a ride recorded anew at T47's join moves under this rev; the whole run
+  after the merge tells.
+
 ## LANDRULES rev 26 MERGED with T46's main and RIDING T47: eff87435 (Dec 5, 2026, 7:20 AM MT)
 
 `src/data/MANIFEST.json` not moved by me. The lead, 6:08 AM MT (STATED): "T46 HAS LANDED at 5:59 AM MT, Dec 5:
