@@ -319,6 +319,9 @@ export class LevelView implements LevelScene {
   private item = -1;
   private washItem = -1;
   private marks = 0;
+  /** The number of the wash being laid, and the numbers of this picture's casts (washMark). */
+  private washNumber = 0;
+  private readonly castMarks = new Map<NonNullable<DrawItem['cast']>, number>();
   /** True while a painter of src/world/ lays its parts: they are no stand-in and wear no flag. */
   private painting = false;
   private readonly onPainter = (on: boolean): void => { this.painting = on; };
@@ -666,6 +669,8 @@ export class LevelView implements LevelScene {
     layer.grounded = false;
     this.washItem = -1;
     this.marks = 0;
+    this.washNumber = 0;
+    if (this.castMarks.size > 0) this.castMarks.clear();
     this.laying = list;
     this.marksGathered = false;
     this.laid = layer === this.ghost ? this.laidGhost : this.laidWorld;
@@ -814,14 +819,30 @@ export class LevelView implements LevelScene {
   /**
    * The mark of the wash being laid: all the wash parts of one thing of the list are one wash, and each
    * thing with a wash has a number of its own in the picture, from 1 (src/contracts/world.ts, `wash`).
+   * THE PATCHES OF ONE CAST ARE ONE THING HERE (kinds.ts, DrawItem.cast; the marks' painter's ask of Dec 5,
+   * 2026, 8:50 AM MT, on the lead's word of 5:37 AM MT): the things of a picture that carry the SAME `cast`
+   * array, by identity, have ONE number, so that where two patches' washes lap the wash lies and counts
+   * once (wash.ts: "the parts of one mark's wash that lie over each other ... lay and count once") and a
+   * cast counts once against the cap. A thing with no cast has a number of its own, as before.
+   * STATED, not cured: the gate holds a pixel back by the mark that LAST laid there, so where another
+   * mark's wash is laid BETWEEN two patches of a cast in the list's order, on a pixel all three cover, the
+   * cast lies twice there. The model lists the marks by the tick they go live (model.ts, the marks' order):
+   * the patches of a cast that go live in one tick follow each other.
    */
   private washMark(): number {
     if (MARK_OVERLAP_PAINT !== 'stacked') throw new Error(`The scene has no rule for mark_overlap_paint "${MARK_OVERLAP_PAINT}"`);
     if (this.washItem !== this.item) {
       this.washItem = this.item;
-      this.marks++;
+      const cast = this.laying[this.item]?.cast;
+      const known = cast === undefined ? undefined : this.castMarks.get(cast);
+      if (known !== undefined) this.washNumber = known;
+      else {
+        this.marks++;
+        this.washNumber = this.marks;
+        if (cast !== undefined) this.castMarks.set(cast, this.marks);
+      }
     }
-    return this.marks;
+    return this.washNumber;
   }
 
   /** A node that turns the gate when the picture is drawn; hidden until a place needs it. */
