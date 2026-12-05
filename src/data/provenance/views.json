@@ -14544,16 +14544,94 @@
             }
           }
         }
+      },
+      "Fae Glamour, LA7 Flanker, Skirmisher and Splitter": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 592,
+        "names": {
+          "appear_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /`GlamourAppear` ([\\d.]+) s/",
+            "line": 595,
+            "read": "Tell/`GlamourAppear` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 8
+            }
+          },
+          "clearance_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /`GlamourClearance` ([\\d.]+) L/",
+            "line": 594,
+            "read": "When/`GlamourClearance` ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 7
+            }
+          },
+          "dissolve_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /`GlamourDissolve` ([\\d.]+) s/",
+            "line": 598,
+            "read": "Recovery/`GlamourDissolve` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 10
+            }
+          },
+          "offset_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /`GlamourOffset` ([\\d.]+) L/",
+            "line": 594,
+            "read": "When/`GlamourOffset` ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 6
+            }
+          },
+          "step_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /`GlamourStep` ([\\d.]+) s/",
+            "line": 595,
+            "read": "Tell/`GlamourStep` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 9
+            }
+          }
+        }
+      },
+      "Geometric Formation, LA8 Swarmer, Skirmisher and Charger": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 603,
+        "names": {
+          "release_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /release each member to its usual chase within ([\\d.]+) L of rider/",
+            "line": 608,
+            "read": "Strike/release each member to its usual chase within ([\\d.]+) L of rider/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 11
+            }
+          }
+        }
       }
     },
     "counts": {
       "byCard": 0,
       "byName": 0,
-      "byPattern": 4,
+      "byPattern": 10,
       "byPlace": 0,
       "byWords": 0,
-      "cards": 1,
-      "numbers": 4
+      "cards": 3,
+      "numbers": 10
     },
     "file": "game-plan/ENEMIES-behaviours.md",
     "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, the plan's words before the number, the plan's words as a pattern, or the number another card holds)",
@@ -14994,6 +15072,17 @@
           "overridden": true,
           "setting": "facing_flip_s"
         }
+      },
+      "neutral_aura_inner_rgb": {
+        "file": "pipeline/picks.where.tsv",
+        "line": 4,
+        "plan": [
+          {
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "line": 415,
+            "words": "A broken, warm bone outline"
+          }
+        ]
       }
     }
   },

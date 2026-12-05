@@ -6951,16 +6951,44 @@
           "tell_s": 0.6
         },
         "strikeClass": null
+      },
+      "Fae Glamour, LA7 Flanker, Skirmisher and Splitter": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Fae Glamour, LA7 Flanker, Skirmisher and Splitter",
+        "numbers": {
+          "appear_s": 0.25,
+          "clearance_L": 0.1,
+          "dissolve_s": 0.2,
+          "offset_L": 0.75,
+          "step_s": 0.22
+        },
+        "strikeClass": null
+      },
+      "Geometric Formation, LA8 Swarmer, Skirmisher and Charger": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Geometric Formation, LA8 Swarmer, Skirmisher and Charger",
+        "numbers": {
+          "release_L": 2
+        },
+        "strikeClass": "Graze"
       }
     },
     "names": [
+      "appear_s",
+      "clearance_L",
       "diameter_L",
+      "dissolve_s",
       "live_s",
+      "offset_L",
       "recovery_s",
+      "release_L",
+      "step_s",
       "tell_s"
     ],
     "order": [
-      "Briar Snags, LA2 Swarmer, Skirmisher and Splitter"
+      "Briar Snags, LA2 Swarmer, Skirmisher and Splitter",
+      "Fae Glamour, LA7 Flanker, Skirmisher and Splitter",
+      "Geometric Formation, LA8 Swarmer, Skirmisher and Charger"
     ]
   },
   "landRuleDamageShare": {
@@ -10685,7 +10713,8 @@
   "picks": {
     "order": [
       "elite_boar_raider_weapon_hand",
-      "enemy_turn_hold_s"
+      "enemy_turn_hold_s",
+      "neutral_aura_inner_rgb"
     ],
     "values": {
       "elite_boar_raider_weapon_hand": {
@@ -10698,6 +10727,10 @@
         "source": "PICK: how long an enemy's body holds its turn before it is laid mirrored. The plan gives no number for an enemy's turn; the scene's agent picked the plan's own value of facing_flip_s for it (src/scenes/level/bodies.ts), and that value stays the enemy's when the row of pipeline/OVERRIDES.tsv puts the rider's to nothing, since Brandon's words of Dec 3, 2026, 10:45 PM MT speak of the knight alone (the lead's ruling of Dec 3, 2026, 11:20 PM MT; laid here by the lead's order of 11:39 PM MT). The number is not typed: it is read from the plan's line of facing_flip_s as it stood before that row. The name is the scene's.",
         "unit": "s",
         "value": "0.10"
+      },
+      "neutral_aura_inner_rgb": {
+        "source": "PICK: the colour of the inner line of the neutral aura, the cue of the War Banner's Rally (game-plan/ENEMIES-behaviours.md l.415, \"A broken, warm bone outline\"; game-plan/ENEMIES-elites.md l.43, \"Broken warm bone-gold circle\"). The plan names the colour in words and gives it no figures. The name and the value are the marks' painter's picks (its mail of Dec 4, 2026, 10:36 PM MT), by the lead's yes to it of Dec 4, 2026, 10:32 PM MT, as that mail quotes it: \"a colour word of the aura own in the data, warm bone, read by name, no strength under 1\". Why this colour, STATED by the marks' painter and not measured on a drawn still: it is the effects' painter's bone (the light of the veteran's ring a third of the way to the gold of the elite's rim) as it stands drawn at its strength over the floor of land 1, so that the aura that unfolds and the aura that stands read as one colour. The setting neutral_cue_inner_rgb stands unchanged for the spark, the spot, the bracket and the plain neutral cue. Read by src/world/marks/paint.ts alone, by pickWord",
+        "value": "#CABA9C"
       }
     }
   },

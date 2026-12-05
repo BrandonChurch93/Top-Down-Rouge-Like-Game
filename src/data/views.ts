@@ -541,12 +541,20 @@ export type InheritedAttackMeasure =
 export interface InheritedAttack { heading: InheritedAttackCard; file: string; numbers: Partial<Record<InheritedAttackMeasure, number>>; strikeClass: string | null }
 /** A land rule's own card (a card of the behaviours) whose numbers the view reads by the keys of pipeline/landrule-numbers.where.tsv. */
 export type LandRuleAttackCard =
-  | "Briar Snags, LA2 Swarmer, Skirmisher and Splitter";
+  | "Briar Snags, LA2 Swarmer, Skirmisher and Splitter"
+  | "Fae Glamour, LA7 Flanker, Skirmisher and Splitter"
+  | "Geometric Formation, LA8 Swarmer, Skirmisher and Charger";
 /** The keys of the land rules' numbers: _L in L, _s in seconds; a key without a unit is a count. */
 export type LandRuleAttackMeasure =
+  | "appear_s"
+  | "clearance_L"
   | "diameter_L"
+  | "dissolve_s"
   | "live_s"
+  | "offset_L"
   | "recovery_s"
+  | "release_L"
+  | "step_s"
   | "tell_s";
 export interface LandRuleAttack { heading: LandRuleAttackCard; file: string; numbers: Partial<Record<LandRuleAttackMeasure, number>>; strikeClass: string | null }
 /** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */

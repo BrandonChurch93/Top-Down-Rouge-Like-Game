@@ -2423,6 +2423,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "column_release_L": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 734,
+    "nameIsThePlans": "the plan's own name: how near the rider a marching file of the Geometric Formation is let go to its ordinary chase, in code marks in the row of LA8 of the table of the lands (game-plan/ENEMIES-behaviours.md l.734); the card's Strike says the same length without the name (l.608), and tests/data/role-names.test.ts holds the two equal (the formation's hand reads it by place until the data names it: src/sim/enemies/formation.ts l.69)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 150
+    },
+    "words": "Swarmer columns march straight until `column_release_L` 2.00 L"
+  },
   "cone_arc_surround_L": {
     "also": [
       {
@@ -3838,6 +3850,30 @@
     ],
     "source": "table",
     "tableLine": 441
+  },
+  "enemy_mirror_deadzone_share": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 618,
+    "nameIsThePlans": "the plan's own name: the share of an enemy's whole travel that its sideways travel must pass before its picture is mirrored, in code marks in the animation set (game-plan/ENEMIES-behaviours.md l.618); it stands in no setting table",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 151
+    },
+    "words": "`enemy_mirror_deadzone_share` is 0.10 of horizontal travel"
+  },
+  "enemy_mirror_hold_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 618,
+    "nameIsThePlans": "the plan's own name: how long an enemy keeps its last clear side inside the dead zone of its mirror, in code marks in the animation set (game-plan/ENEMIES-behaviours.md l.618); it stands in no setting table. The pick enemy_turn_hold_s of pipeline/picks.where.tsv is another name and stands as it was",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 152
+    },
+    "words": "with `enemy_mirror_hold_s` 0.12 s"
   },
   "enemy_sep_factor": {
     "columns": {
