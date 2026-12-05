@@ -1,0 +1,92 @@
+{
+ "tool": "research/round6/tools/danger_check.py (read out of the tree by git, as assets-src/body-la1-brigand-crossbowman/look-sheet.py reads it)",
+ "window": 20.0,
+ "maxPercent": 0.1,
+ "keys": {
+  "arrival-1": {
+   "dangerPx": 7,
+   "paintPx": 84917,
+   "percent": 0.008
+  },
+  "arrival-2": {
+   "dangerPx": 2,
+   "paintPx": 80883,
+   "percent": 0.002
+  },
+  "arrival-3": {
+   "dangerPx": 11,
+   "paintPx": 84458,
+   "percent": 0.013
+  },
+  "death-1": {
+   "dangerPx": 1,
+   "paintPx": 76898,
+   "percent": 0.001
+  },
+  "death-2": {
+   "dangerPx": 0,
+   "paintPx": 69179,
+   "percent": 0.0
+  },
+  "death-3": {
+   "dangerPx": 0,
+   "paintPx": 67935,
+   "percent": 0.0
+  },
+  "hit-1": {
+   "dangerPx": 0,
+   "paintPx": 83357,
+   "percent": 0.0
+  },
+  "hit-2": {
+   "dangerPx": 0,
+   "paintPx": 88992,
+   "percent": 0.0
+  },
+  "idle-1": {
+   "dangerPx": 0,
+   "paintPx": 89591,
+   "percent": 0.0
+  },
+  "idle-2": {
+   "dangerPx": 2,
+   "paintPx": 87972,
+   "percent": 0.002
+  },
+  "move-1": {
+   "dangerPx": 4,
+   "paintPx": 82896,
+   "percent": 0.005
+  },
+  "move-2": {
+   "dangerPx": 0,
+   "paintPx": 68316,
+   "percent": 0.0
+  },
+  "move-3": {
+   "dangerPx": 0,
+   "paintPx": 76542,
+   "percent": 0.0
+  },
+  "move-4": {
+   "dangerPx": 0,
+   "paintPx": 72776,
+   "percent": 0.0
+  },
+  "windup-1": {
+   "dangerPx": 1,
+   "paintPx": 67713,
+   "percent": 0.001
+  },
+  "windup-2": {
+   "dangerPx": 0,
+   "paintPx": 65406,
+   "percent": 0.0
+  },
+  "windup-3": {
+   "dangerPx": 0,
+   "paintPx": 83674,
+   "percent": 0.0
+  }
+ }
+}

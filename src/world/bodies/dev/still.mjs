@@ -57,7 +57,10 @@
 //                          no shadow (for the measure of the body's own height above its feet) and on each floor of
 //                          <folder>/floors.json (play-<window>-<clip>-<nn>-<ground>.png, PLAY.json)
 //   --every 3              with --play: a still every that many ticks (3 where none is given)
+//   --tell                 with --play: the card's stills stop at the release (a part with no key of the strike)
 //   --cell 2.4             with --play: the least width of a still in L (a strike that reaches past the page's cell)
+//   --clips walk,idle      with --play: only those of its clips (walk, card, death, hit, arrival, idle); all where none
+//                          is given. For a part whose other clips are not cut yet (an elite's first sheet of the walk)
 //   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
@@ -155,9 +158,11 @@ try {
       const painted = a.floor === 'painted';
       const cam = await page.evaluate((on) => { if (on) window.bodiesDev.floorOn(); const got = window.bodiesDev.rideTo(0); window.bodiesDev.paint('on'); return got; }, painted);
       const url = await page.evaluate(() => window.bodiesDev.png(0));
+      // the level's solids of that tick, in L and in px of this still (the outline's judge marks the places the rules forbid)
+      const solids = await page.evaluate(() => window.bodiesDev.solids());
       const file = `${OUT}/floor-${painted ? 'painted-' : ''}${name}.${STILL_KIND}`;
-      floorStills.push({ file, window: name, width, height, capRow: row, tick: cam.tick, enemies: cam.enemies, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, sha256: save(file, url) });
-      console.log(`bodies still: ${name}: the level's floor at tick ${cam.tick}, ${cam.enemies} bodies, ${cam.pxPerL.toFixed(2)} px a L, zoom ${cam.zoom}`);
+      floorStills.push({ file, window: name, width, height, capRow: row, tick: cam.tick, enemies: cam.enemies, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, solids: solids.solids, solidsTick: solids.tick, sha256: save(file, url) });
+      console.log(`bodies still: ${name}: the level's floor at tick ${cam.tick}, ${cam.enemies} bodies, ${solids.solids.length} solids of the rules, ${cam.pxPerL.toFixed(2)} px a L, zoom ${cam.zoom}`);
       if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
       await context.close();
       continue;
@@ -178,19 +183,31 @@ try {
       const snap = [b.hook.tell - 2, b.hook.tell - 1, b.hook.tell, b.hook.tell + 1];
       const CLIPS = {
         walk: [...steps(b.clips.move), b.clips.move].map((t) => ({ walk: t })),
-        card: [...new Set([...steps(card), ...snap])].sort((x, y) => x - y).map((t) => ({ hook: t })),
+        // --tell: the card's stills stop at the release (a body whose part holds no key of the strike: the Siege
+        // Sapper, whose body is gone at the blast; tests/world/bodies/keys.test.ts, BLAST_OWED)
+        card: [...new Set(a.tell === true ? [...steps(b.hook.tell), b.hook.tell - 2, b.hook.tell - 1] : [...steps(card), ...snap])].sort((x, y) => x - y).map((t) => ({ hook: t })),
         death: [...steps(b.clips.death), b.clips.death - 1].map((t) => ({ death: t })),
         hit: steps(b.clips.hit).map((t) => ({ hit: t })),
         arrival: steps(b.clips.arrival).map((t) => ({ arrival: t })),
         idle: steps(b.clips.idle).map((t) => ({ idle: t })),
       };
       const GROUNDS = [['flat', null], ...Object.keys(floors).map((f) => [f, f])];
+      if (typeof a.clips === 'string') {
+        const asked = a.clips.split(',');
+        for (const c of asked) if (!(c in CLIPS)) throw new Error(`--clips: "${c}" is no clip of --play (${Object.keys(CLIPS).join(', ')})`);
+        for (const c of Object.keys(CLIPS)) if (!asked.includes(c)) delete CLIPS[c];
+      }
       for (const [clip, moments] of Object.entries(CLIPS)) {
         for (const [k, m] of moments.entries()) {
           for (const [ground, floor] of GROUNDS) {
             const more = { ...(floor ? { floor: `data:image/png;base64,${readFileSync(at(floors[floor].file)).toString('base64')}` } : { noShadow: true }), ...(typeof a.cell === 'string' ? { cellWL: Number(a.cell) } : {}) };
             const st = await page.evaluate(([mo, px, g, part, w, mr]) => window.bodiesDev.strip([mo], px, 1, g, 1, part, false, w, mr), [m, cam.pxPerL, GROUND, a.part, win, more]);
-            if (st.frames.length !== 1) { failed = true; console.error(`bodies still: ${name}: ${clip}, tick ${Object.values(m)[0]}, on ${ground}: the painter laid ${st.frames.length} keys, not one (is the part in the pack the page reads, out/work/bodies/pack?)`); }
+            // an elite whose head travels is laid as two layers of the one key (nohead-<key>, head-<key>; the head's
+            // may be the next key's, where it travels to): the key of the moment is the body's
+            const whole = (f) => f.replace(/\/(?:nohead|head)-/, '/');
+            const layered = st.frames.length === 2 && /\/nohead-/.test(st.frames[0]) && /\/head-/.test(st.frames[1]);
+            if (layered) st.frames = [whole(st.frames[0])];
+            if (st.frames.length !== 1) { failed = true; console.error(`bodies still: ${name}: ${clip}, tick ${Object.values(m)[0]}, on ${ground}: the painter laid ${st.frames.length} keys, not one (${st.frames.join(', ')}; is the part in the pack the page reads, out/work/bodies/pack?)`); }
             const file = `${OUT}/play-${name}-${clip}-${String(k + 1).padStart(2, '0')}-${ground}.${STILL_KIND}`;
             plays.push({ file, window: name, width: st.width, height: st.height, capRow: row, body: b.id, part: b.part, clip, tick: Object.values(m)[0], key: st.frames[0] ?? null, ground: floor ? null : GROUND, floor, shadow: floor !== null, footPx: st.cell.footL * cam.pxPerL, cellL: st.cell, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, sha256: save(file, st.url) });
           }
