@@ -19,7 +19,7 @@ import { install as installWorld, lookFor, register, unregister } from '../../..
 import type { WorldPainter } from '../../../contracts/world';
 import { MAP_GATE, MAP_WALL, shotLiftL } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
-import { EFFECT_SOLID, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
+import { EFFECT_SOLID, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
@@ -859,6 +859,47 @@ function loadLined(row: string): Record<string, number> {
 /** Where the page's two lined marks lie about the knight and how large they are, in the knight's radii, where on each edge a body stands, in turns from the right, and how far past the edge its feet are, in its own radii: the page's own. */
 const LINE_AT = { away: 7, up: 1, reach: 5, past: 1.5, leftTurns: [0.25, 0.15, 0.75], rightTurns: [0.25, 0.37] } as const;
 
+/**
+ * The demo state with a danger mark in its tell laid by hand AT EACH STANDING SOLID of the view (the nearest
+ * to its middle first, LINE_SOLIDS.most at the most), so that the mark's pale edge runs through the solid's
+ * foot and up across its picture: for the stills of the line's cut where a solid stands (stood-cut.ts; the
+ * lead's ruling of Dec 5, 2026, 7:43 AM MT). It is no ride of the rules; the lengths are the page's own, in
+ * the knight's radii, no number of the game. The state is then ticked until every solid has given way to
+ * its mark as far as it will. Gives how many marks were laid and the first one's solid in px.
+ * The switches are the page's view's (sceneDev.markLine, sceneDev.lineCut).
+ */
+function loadLinedSolids(row: string): Record<string, number> {
+  load('demo', row, 0);
+  const state = need();
+  const v = state.view;
+  const r = settingNumber('rider_body_radius_L');
+  const tick = state.clock.tick;
+  // As many ticks as a solid takes to give way whole, and one more (model.ts, decideGives): the picture a player has once the fade is over.
+  const settle = ticksOf(solidGivesS()) + 1;
+  const span = devMarkTicks() + settle;
+  state.hazards = [];
+  const reach = r * LINE_SOLIDS.reach;
+  const stood = (state.field.solids ?? [])
+    .filter((so) => so.class !== MAP_WALL && so.class !== MAP_GATE && Math.abs(so.shape.x - v.x) < v.w / 2 && Math.abs(so.shape.y - v.y) < v.h / 2)
+    .sort((a, b) => Math.hypot(a.shape.x - v.x, a.shape.y - v.y) - Math.hypot(b.shape.x - v.x, b.shape.y - v.y) || a.id - b.id)
+    .slice(0, LINE_SOLIDS.most);
+  for (const so of stood) {
+    addHazard(state, {
+      ownerId: -1, owner: 'enemies', attack: 'a mark of the dev page', class: 'Hit', phase: 'tell',
+      shape: { kind: 'circle', x: so.shape.x - reach, y: so.shape.y, r: reach }, liveAt: tick + span, endAt: tick + span * 2, once: false, own: {}, tellAt: tick - span,
+    });
+  }
+  for (let i = 0; i < settle; i++) {
+    state.clock.tick++;
+    scene.tick(state, []);
+  }
+  const px = Math.max(width / v.w, height / v.h);
+  const first = stood[0];
+  return { marks: stood.length, reachPx: reach * px, firstX: first ? width / 2 + (first.shape.x - v.x) * px : -1, firstY: first ? height / 2 + (first.shape.y - v.y) * px : -1 };
+}
+/** How many solids of the view the page lays a lined mark at, and the mark's reach in the knight's radii: the page's own. */
+const LINE_SOLIDS = { most: 4, reach: 4 } as const;
+
 /** Where the page's shot lies and how large it is, in the knight's radii: the page's own. */
 const SHOT_AT = { away: 6, up: 3, round: 0.3, step: 1.5 } as const;
 
@@ -1352,6 +1393,7 @@ const sceneDev = {
   loadAura,
   loadGateLeaving,
   loadLined,
+  loadLinedSolids,
   enterWorld,
   loadGroundCap,
   /** R88: the dim of the listed looks inside a mark, on (the game's) or off (view.ts, setInMarkDim), and what it did in the last picture. */
