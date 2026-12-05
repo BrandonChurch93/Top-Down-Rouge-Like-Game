@@ -839,6 +839,14 @@ try {
           };
           await w.page.evaluate(() => window.effectsDev.slowHere([]));
           await shoot('bare', {});
+          // --noshots (with --bareonly): the same picture once more without an enemy's shot in flight (dev.ts, shotsHide), and what the scene listed of them (shotsListed): a sheet's script reads the drawn shot against it
+          if (a.noshots) {
+            const listed = await w.page.evaluate(() => window.effectsDev.shotsListed());
+            facts[facts.length - 1].shots = listed;
+            await w.page.evaluate(() => window.effectsDev.shotsHide(true));
+            await shoot('noshots', {});
+            await w.page.evaluate(() => window.effectsDev.shotsHide(false));
+          }
           // --bareonly: the bare still alone, to find the floors (the sheet's script reads the floor round the body)
           if (a.bareonly) continue;
           for (const look of ['built', 'was', 'paint', 'heels', 'heelslit']) {

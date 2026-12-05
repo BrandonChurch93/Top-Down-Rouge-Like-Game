@@ -294,8 +294,12 @@ let kegged: Kegged | null = null;
 /** PICK of the sheet (no body is painted for the Badger): the paw that throws stands this many of a boss's body radii over his ground point. */
 const KEG_PAW_RADII = 2;
 
+/** `shotsHide`: the picture without an enemy's shot in flight (a sheet's bare still of a real ride): the live missiles are left out of the copy the scene is shown, the state itself untouched. */
+let shotsHidden = false;
+
 function shownState(): State {
-  const st00 = shownState0();
+  const st000 = shownState0();
+  const st00 = shotsHidden ? ({ ...st000, hazards: st000.hazards.filter((h) => !isShot(h)) } as unknown as State) : st000;
   const st = kegged && kegged.tick === st00.clock.tick ? ({ ...st00, hazards: [...st00.hazards, ...kegged.hazards] } as unknown as State) : st00;
   const q = quarrelled;
   if (!q || q.tick !== st.clock.tick) return st;
@@ -1690,6 +1694,28 @@ const effectsDev = {
     // the second place of the item too (a sector's muzzle where the scene names one, a capsule's far end), and what a kept shape says of its kept time (R94): a sheet's script counts the life as the painter does
     const second = (it: WorldItem): { p2x: number; p2y: number } => { const q = place({ ...it, x: it.x2, y: it.y2 } as WorldItem); return { p2x: q.px, p2y: q.py }; };
     return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}) }));
+  },
+  /** The picture without the missiles in flight (true) or with them again (false): see `shotsHidden`. */
+  shotsHide(on: boolean): void { shotsHidden = on; },
+  /**
+   * The missiles the scene listed in the picture just drawn (its own items of kind `shot`, read only): the ground
+   * place of each head and the place it was, in px of the picture, its radius in L and its way. A sheet's script
+   * reads the DRAWN shot against these places.
+   */
+  shotsListed(): { id: number; groundPx: [number, number]; wasPx: [number, number]; r: number; way: number | null }[] {
+    const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
+    const cam = model.camera;
+    const k = Math.max(width / cam.w, height / cam.h);
+    const shake = (scene as LevelView).shake();
+    const cos = Math.cos(shake.roll), sin = Math.sin(shake.roll);
+    const place = (x: number, y: number): [number, number] => {
+      const dx = (x - cam.x - shake.x) * k, dy = (y - cam.y - shake.y) * k;
+      return [width / 2 + dx * cos - dy * sin, height / 2 + dx * sin + dy * cos];
+    };
+    return model.out.filter((it) => it.kind === 'shot').map((it) => ({
+      id: it.id, groundPx: place(it.x, it.y), wasPx: place(it.x2, it.y2), r: it.size,
+      way: it.x !== it.x2 || it.y !== it.y2 ? Math.atan2(it.y - it.y2, it.x - it.x2) + shake.roll : null,
+    }));
   },
   listed(kind: string): Record<string, number> {
     const v = need().state.view;

@@ -1,0 +1,163 @@
+{
+ "source": "original/t1_badger_keg.png",
+ "size": [
+  1536,
+  1024
+ ],
+ "alphaFloor": 12,
+ "hazePx": 138153,
+ "pieces": {
+  "roll-1": {
+   "box": [
+    54,
+    61,
+    330,
+    340
+   ],
+   "size": [
+    276,
+    279
+   ],
+   "paintedPx": 46569,
+   "alpha": [
+    12,
+    254
+   ],
+   "wholePx": 43594,
+   "barrelPx": 183,
+   "heightPx": 274
+  },
+  "roll-2": {
+   "box": [
+    439,
+    61,
+    715,
+    340
+   ],
+   "size": [
+    276,
+    279
+   ],
+   "paintedPx": 47488,
+   "alpha": [
+    12,
+    253
+   ],
+   "wholePx": 43944,
+   "barrelPx": 184,
+   "heightPx": 275
+  },
+  "roll-3": {
+   "box": [
+    822,
+    61,
+    1098,
+    340
+   ],
+   "size": [
+    276,
+    279
+   ],
+   "paintedPx": 46397,
+   "alpha": [
+    12,
+    254
+   ],
+   "wholePx": 43384,
+   "barrelPx": 183,
+   "heightPx": 274
+  },
+  "roll-4": {
+   "box": [
+    1206,
+    61,
+    1482,
+    340
+   ],
+   "size": [
+    276,
+    279
+   ],
+   "paintedPx": 47223,
+   "alpha": [
+    12,
+    254
+   ],
+   "wholePx": 43413,
+   "barrelPx": 181,
+   "heightPx": 275
+  },
+  "tumble": {
+   "box": [
+    70,
+    591,
+    307,
+    865
+   ],
+   "size": [
+    237,
+    274
+   ],
+   "paintedPx": 47563,
+   "alpha": [
+    12,
+    253
+   ],
+   "wholePx": 43262
+  },
+  "puff-1": {
+   "box": [
+    468,
+    621,
+    687,
+    839
+   ],
+   "size": [
+    219,
+    218
+   ],
+   "paintedPx": 36336,
+   "alpha": [
+    12,
+    253
+   ],
+   "wholePx": 28794
+  },
+  "puff-2": {
+   "box": [
+    796,
+    572,
+    1103,
+    903
+   ],
+   "size": [
+    307,
+    331
+   ],
+   "paintedPx": 63907,
+   "alpha": [
+    12,
+    253
+   ],
+   "wholePx": 42778
+  },
+  "burst": {
+   "box": [
+    1162,
+    546,
+    1519,
+    944
+   ],
+   "size": [
+    357,
+    398
+   ],
+   "paintedPx": 58993,
+   "alpha": [
+    12,
+    253
+   ],
+   "wholePx": 32874
+  }
+ }
+}
