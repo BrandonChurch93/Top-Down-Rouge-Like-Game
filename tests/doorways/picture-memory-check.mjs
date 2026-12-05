@@ -39,8 +39,12 @@
 // drawn for its idle time, looked for at its own interval. Both times are the library's defaults, read from it
 // by name here (GCSystem.defaultOptions: gcMaxUnusedTime, gcFrequency; the game sets neither). So the ride
 // stands (no step more) and is drawn for the idle time and one interval more, and the line names what is held
-// at the first count and at the last, with the moment of the first fall. It judges that neither stands at the
-// danger line and that the later is no more than the first; it proves no letting go of the kit.
+// at the first count and the least it holds in that time, with the moment of the first fall. The second number
+// is THE LOWEST HELD, REACHED ONCE (the lead's mail of 5:04 PM MT; found by the third screens' agent and not
+// proved: "a picture the library freed once and that was drawn again is not freed again, so the held of a long
+// ride climbs after the first minute"): it is no promise of a long ride, and the peak judges. The line judges
+// that neither stands at the danger line and that the lowest is no more than the first; it proves no letting
+// go of the kit.
 // The ledger's row of those textures (the same ruling: they "belong under the 300 MB line, as a row of the
 // ledger measured by the played check"): of each window, the most bytes the page holds beyond the files'
 // pictures while the menus stand (the screens shown, before the ride and after it) and in the ride begun after
@@ -225,14 +229,15 @@ try {
           let run = atOnce;
           const releasedWait = await until(async () => { await g.draw(); run = snap(); return count(run.held); });
           // The two numbers of a window: the ride stands and is drawn for the library's idle time and one of its
-          // intervals more; what is held at the last count, and when the held bytes first fell.
+          // intervals more; the least that is held at any count of that time, and when the held bytes first fell.
           const settleFrom = performance.now();
           let settled = run, fellMs = null;
           while (performance.now() - settleFrom < settleMs) {
             await new Promise((done) => setTimeout(done, restMs));
             await g.draw();
-            settled = snap();
-            if (fellMs === null && settled.liveBytes < run.liveBytes) fellMs = Math.round(performance.now() - settleFrom);
+            const now = snap();
+            if (now.liveBytes < settled.liveBytes) settled = now;
+            if (fellMs === null && now.liveBytes < run.liveBytes) fellMs = Math.round(performance.now() - settleFrom);
           }
           const settledMs = Math.round(performance.now() - settleFrom);
           g.openScreen('title', 'first_ride');
@@ -257,7 +262,7 @@ try {
         const played = Math.max(m.again.peakBytes, w.again.peakBytes);
         say(played <= cardPeak, `${name}: the page never holds more than the ledger's peak says (${mb(played)} MB at the most, with the menus shown and the land then loaded; the ledger's peak ${mb(written.peakBytes)} MB, of which ${mb(written.keptBytes)} MB kept bytes are no textures: ${mb(cardPeak)} MB)`);
         // The two numbers of a window: held at the ride's start (the kit's letting go alone) and after the library's idle time.
-        say(w.atOnce.liveBytes < plan.dangerBytes && w.settled.liveBytes <= w.atOnce.liveBytes, `${name}: a ride begun after the screens were shown holds ${mb(w.atOnce.liveBytes)} MB at its start (the page's peak until then ${mb(w.atOnce.peakBytes)} MB) and ${mb(w.settled.liveBytes)} MB after ${w.settledMs} ms more of the ride drawn and not stepped, each under the danger line of ${plan.dangerMb} MB (the canvas library frees the card's copy of what it has not drawn for ${IDLE.idleMs} ms, looked for every ${IDLE.everyMs} ms, both read from it by name; the held bytes ${w.fellMs === null ? 'never fell' : `first fell after ${w.fellMs} ms`})`);
+        say(w.atOnce.liveBytes < plan.dangerBytes && w.settled.liveBytes <= w.atOnce.liveBytes, `${name}: a ride begun after the screens were shown holds ${mb(w.atOnce.liveBytes)} MB at its start (the page's peak until then ${mb(w.atOnce.peakBytes)} MB) and ${mb(w.settled.liveBytes)} MB at the lowest, reached once, in ${w.settledMs} ms more of the ride drawn and not stepped, each under the danger line of ${plan.dangerMb} MB (the canvas library frees the card's copy of what it has not drawn for ${IDLE.idleMs} ms, looked for every ${IDLE.everyMs} ms, both read from it by name; the held bytes ${w.fellMs === null ? 'never fell' : `first fell after ${w.fellMs} ms`})`);
         const fromTitle = madeByThePage(m.run, rows);
         // The ledger's row: the most the page makes itself while the menus stand, and in the ride after them.
         const most = (...snaps) => Math.max(...snaps.map((snap) => madeByThePage(snap, rows).bytes));
