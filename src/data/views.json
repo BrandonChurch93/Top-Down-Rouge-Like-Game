@@ -5881,6 +5881,7 @@
       "cues": 52,
       "giantCards": 4,
       "lines": 154,
+      "onDeathCards": 1,
       "ownSounds": 2
     },
     "cues": {
@@ -6603,6 +6604,52 @@
           "key": "enemy_la5_ice_burrower|Double Break|strike",
           "trigger": "attackBeat"
         }
+      ]
+    },
+    "onDeath": {
+      "cards": {
+        "Backlog Brood, elite Splitter on death": {
+          "cues": {
+            "E076": [
+              {
+                "key": "enemy_la2_bramble_pod",
+                "trigger": "enemyKilled.body"
+              },
+              {
+                "key": "enemy_la4_sand_wraith",
+                "trigger": "enemyKilled.body"
+              },
+              {
+                "key": "enemy_la5_frost_revenant",
+                "trigger": "enemyKilled.body"
+              },
+              {
+                "key": "enemy_la6_ember_husk",
+                "trigger": "enemyKilled.body"
+              },
+              {
+                "key": "enemy_la7_glamour_changeling",
+                "trigger": "enemyKilled.body"
+              },
+              {
+                "key": "enemy_la8_shattered_idol",
+                "trigger": "enemyKilled.body"
+              }
+            ],
+            "E077": [
+              {
+                "key": "enemy_la3_leech_broodmother",
+                "trigger": "enemyKilled.body"
+              }
+            ]
+          },
+          "regular": "Split, Splitter on death",
+          "trigger": "enemyKilled.body",
+          "words": "Two separate split or chitter cues, the second quieter from beneath the crust."
+        }
+      },
+      "order": [
+        "Backlog Brood, elite Splitter on death"
       ]
     },
     "order": [
