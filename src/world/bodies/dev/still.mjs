@@ -23,6 +23,7 @@
 //                          seeded) with a still at the middle and the last tick of each tell, the first tick and
 //                          the middle of each strike and the middle of each recovery, the painter on, and the
 //                          first of them with the painter off (act-<window>-<n>-<state>.png, ACT.json)
+//   --join                 with --act: also the last tick of the strike and the first of the recovery (the join of two clips)
 //   --cuts 2               with --act: how many cuts the card must play (1 where none is given; a pair's is 2)
 //   --part, --within       with --act as with --death
 //   --meet                 the page's rider rides towards an elite of a painted body once one lives, and stands still
@@ -372,7 +373,9 @@ try {
       await page.evaluate(([s, k, row, lv]) => { window.bodiesDev.startRun(row, s, k, null, lv); window.bodiesDev.paint('on'); }, [seed, MEET, row, LEVEL]);
       const moments = found.stages.flatMap((g) => {
         const mid = Math.floor((g.since + g.until) / 2);
-        const ticks = g.state === 'tell' ? [['middle', mid], ['last', g.until - 1]] : g.state === 'strike' ? [['first', g.since], ['middle', mid]] : [['middle', mid]];
+        const ticks = g.state === 'tell' ? [['middle', mid], ['last', g.until - 1]]
+          : g.state === 'strike' ? [['first', g.since], ['middle', mid], ...(a.join ? [['last', g.until - 1]] : [])]
+          : [...(a.join ? [['first', g.since]] : []), ['middle', mid]];
         return ticks.filter(([, t], i, all) => all.findIndex(([, u]) => u === t) === i).map(([at, tick]) => ({ ...g, at, tick }));
       });
       for (const [k, m] of moments.entries()) {
