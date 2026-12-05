@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { dataTable, dataTableHas, dataTableIds, dataTableNumber, settingNumber, unlockOf, views } from '../../../src/data/index';
 import { STARTERS } from '../../../src/ui/binders/loadout';
+import { MOUNTS as MOUNT_IDS, landOfMount } from '../../../src/ui/binders/mount_won';
 import { LINES, MOUNTS } from '../../../src/ui/binders/stable';
 import { ITEMS, LOCK_KINDS, TABS, deedTarget, kindOf } from '../../../src/ui/binders/store';
 import { KINDS, SINGLES } from '../../../src/ui/binders/upgrades';
@@ -91,12 +92,14 @@ describe('the binders of G2 on the data\'s own tables (O78)', () => {
       expect(lock.kind === 'deed' ? lock.deed : null, item.id).toBe(opens.achievement);
     }
     for (const mount of MOUNTS) expect(mount.land?.code ?? null, mount.id).toBe(unlockOf(mount.id).land);
+    for (const mount of MOUNT_IDS) expect(landOfMount(mount), mount).toBe(unlockOf(mount).land);
     expect(STARTERS).toEqual(dataTableIds('store').filter((id) => unlockOf(id).starter));
     expect(STARTERS.length).toBeGreaterThan(NONE);
+    expect(MOUNT_IDS).toEqual(dataTableIds('mounts'));
   });
 
-  it('none of the three that ask what opens a thing reads the cell of words for it: each asks unlockOf, and none holds the cell\'s header or a form of the cell\'s word of a starter', () => {
-    for (const binder of ['store', 'stable', 'loadout']) {
+  it('none of the four that ask what opens a thing reads the cell of words for it: each asks unlockOf, and none holds the cell\'s header or a form of the cell\'s word of a starter', () => {
+    for (const binder of ['store', 'stable', 'loadout', 'mount_won']) {
       const text = source(binder);
       expect([binder, /\bunlockOf\(/.test(text)]).toEqual([binder, true]);
       expect([binder, text.includes(views.unlocks.cell), text.includes(`${views.unlocks.starterWord}\\b`)]).toEqual([binder, false, false]);
