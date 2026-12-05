@@ -30,7 +30,7 @@
 // machine's own Chromium through playwright-core, headless. FACTS.json: each file's sha256 and what it holds.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
@@ -69,9 +69,16 @@ const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
 /** The moments of a strip, as shares of the effect's life: the page's own choice of what to show. */
 const SHARES = [0, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95];
 
-const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', `${OUT}/assets`, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
-process.stdout.write(packed.stdout);
-if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
+// --packed <folder>: the art is not packed again; a pack made before by the same call of pipeline/art/pack.mjs from the same assets-src is copied in (a still's tool: many stills of one tree)
+if (typeof a.packed === 'string') {
+  mkdirSync(at(OUT), { recursive: true });
+  cpSync(a.packed, at(`${OUT}/assets`), { recursive: true });
+  console.log(`effects still: the pack of ${a.packed}, not packed again`);
+} else {
+  const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', `${OUT}/assets`, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
+  process.stdout.write(packed.stdout);
+  if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
+}
 
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',

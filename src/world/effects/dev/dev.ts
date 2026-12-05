@@ -37,7 +37,7 @@ import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../../con
 import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unregister } from '../../index';
 import type { WorldDoor } from '../../index';
 import { PAINTED, bodyLines } from '../../bodies/index';
-import { regularBody, regularPainter } from '../../bodies/regular';
+import { momentOf, regularBody, regularPainter } from '../../bodies/regular';
 import { bodyBoxOf, deathPainter, pennantFacts, pulseRadiusL } from '../index';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
@@ -61,7 +61,7 @@ import type { ChargeWords } from './unbroken';
 import { lanceTimes } from '../../../sim/weapons/knight_lance';
 import { drawnAt, quarrelPainter, sightGlint } from './quarrel';
 import type { QuarrelFacts } from './quarrel';
-import { tellKeys } from '../../bodies/clip';
+import { frameOf, poseAt, tellKeys } from '../../bodies/clip';
 import { codeMotionOfRegular, regularClipTable, stepHz } from '../../bodies/plan';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -271,7 +271,7 @@ interface Quarrelled {
   pose: QuarrelPose | null; flights: { id: number; way: number; travelled: number; free: boolean; from: { x: number; y: number } }[]; hazards: unknown[];
   body: WorldPainter | null; shot: WorldPainter | null;
   /** What the wrapped painters laid in the picture last shown, read back for the facts. */
-  seen: { bodies: { id: number; x: number; y: number; facing: number; state: string; share: number; glint: number | null }[]; shots: { id: number; x: number; y: number; r: number; travelled: number; way: number; drawn: { x: number; y: number; height: number; side: number } }[] };
+  seen: { bodies: { id: number; x: number; y: number; facing: number; state: string; share: number; glint: number | null; key: string; tilt: number; squash: number; sight: { x: number; y: number }; release: { x: number; y: number } }[]; shots: { id: number; x: number; y: number; r: number; travelled: number; way: number; drawn: { x: number; y: number; height: number; side: number } }[] };
 }
 let quarrelled: Quarrelled | null = null;
 
@@ -1055,6 +1055,9 @@ const effectsDev = {
     });
     const body = lookFor('enemy', BOWMAN, BOWMAN_FORM);
     const shot = lookFor('shot', '', '');
+    // the body's own clips, where this tree's bodies hold his line (src/world/bodies/index.ts, PAINTED): his pose is read as his painter reads it
+    const bowLine = PAINTED.find((b) => b.id === BOWMAN);
+    const bowBody = bowLine ? regularBody(bowLine.id, bowLine.part) : null;
     const q: Quarrelled = {
       tick: now, points, shots: opts.shots ?? 'sheet', bodies: opts.bodies !== false, glint: opts.glint !== false,
       pose: man && opts.pose ? { id: man.id, ...opts.pose } : null, flights, hazards, body, shot, seen: { bodies: [], shots: [] },
@@ -1072,10 +1075,21 @@ const effectsDev = {
         const t = (sink.now ?? since) - since;
         share = until - since > last ? (t - last) / (until - since - last) : -1;
       }
-      const gx = item.x + item.facing * q.points.sight.forward, gy = item.y - q.points.sight.up;
+      // A POINT OF A KEY AS THE BODY IS DRAWN (src/world/bodies/regular.ts, regularPainter: the picture is mirrored by the
+      // facing, its height alone takes the pose's squash about the feet, and it leans by the pose's tilt times the facing
+      // about the feet; a regular of this line is drawn at its keys' own size). The page does the body's own sum with the
+      // body's own pose (clip.ts, poseAt), as a seam of the bodies' painter would: seen on the first still of Dec 5, the
+      // point laid without the lean stood 5.5 px behind the drawn bow's front end and 2.9 px over it.
+      const pose = bowBody ? poseAt(bowBody.clips, momentOf(item), sink.now ?? 0) : null;
+      const rot = (pose ? pose.tilt : 0) * item.facing, tall = 1 + (pose ? pose.squash : 0);
+      const drawn = (pt: { forward: number; up: number }): { x: number; y: number } => {
+        const lx = item.facing * pt.forward, ly = -pt.up * tall;
+        return { x: item.x + lx * Math.cos(rot) - ly * Math.sin(rot), y: item.y + lx * Math.sin(rot) + ly * Math.cos(rot) };
+      };
+      const sight = drawn(q.points.sight), release = drawn(q.points.release);
       const on = q.glint && share >= 0 && share <= 1;
-      if (on) sightGlint(sink, gx, gy, share, r);
-      q.seen.bodies.push({ id: item.id, x: item.x, y: item.y, facing: item.facing, state: item.state ?? '', share, glint: on ? share : null });
+      if (on) sightGlint(sink, sight.x, sight.y, share, r);
+      q.seen.bodies.push({ id: item.id, x: item.x, y: item.y, facing: item.facing, state: item.state ?? '', share, glint: on ? share : null, key: pose ? frameOf(pose) : '', tilt: pose ? pose.tilt : 0, squash: pose ? pose.squash : 0, sight, release });
     });
     const facts = (item: WorldItem): QuarrelFacts | null => {
       const h = shownState().hazards.find((x) => x.id === item.id);
@@ -1091,7 +1105,8 @@ const effectsDev = {
       const owner = q.seen.bodies.find((b) => b.id === h.ownerId);
       const facing = owner ? owner.facing : dx < 0 ? -1 : 1;
       if (h.own['free'] === true) return { travelled, way: Math.atan2(dy, dx) };
-      return { travelled, way: Math.atan2(dy, dx), muzzle: { dx: facing * q.points.release.forward, up: q.points.release.up } };
+      // the release point as drawn on the body of this picture (a stand-in: the game's would be the point drawn on the tick of the release)
+      return { travelled, way: Math.atan2(dy, dx), muzzle: owner ? { dx: owner.release.x - owner.x, up: owner.y - owner.release.y } : { dx: facing * q.points.release.forward, up: q.points.release.up } };
     };
     const sheet = quarrelPainter(facts);
     if (q.shots !== 'game') register('shot', ANY, ANY, (item, sink) => {
@@ -1121,7 +1136,7 @@ const effectsDev = {
     if (!q) return { pxPerL: k, bodies: [], shots: [] };
     return {
       pxPerL: k,
-      bodies: q.seen.bodies.map((b) => ({ ...b, groundPx: px(b.x, b.y), sightPx: px(b.x + b.facing * q.points.sight.forward, b.y - q.points.sight.up), releasePx: px(b.x + b.facing * q.points.release.forward, b.y - q.points.release.up) })),
+      bodies: q.seen.bodies.map((b) => ({ ...b, groundPx: px(b.x, b.y), sightPx: px(b.sight.x, b.sight.y), releasePx: px(b.release.x, b.release.y) })),
       shots: q.seen.shots.map((s) => ({ ...s, groundPx: px(s.x, s.y), drawnPx: px(s.drawn.x, s.drawn.y) })),
     };
   },
