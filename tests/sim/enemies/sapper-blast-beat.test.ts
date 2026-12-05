@@ -56,11 +56,13 @@ describe('a Sapper\'s live blast says its strike', () => {
     expect(beatsOf(bed, e).map((v) => v.beat)).toEqual(['tell', 'strike']);
   });
 
-  it('a Sapper killed in its tell says no strike: its blast never went live', { timeout: RIDE_LIMIT_MS }, () => {
-    const { bed, e } = armed('regular');
+  it('a Sapper killed in its tell says no strike of its fuse: its blast never went live (its Dead Fuse says its own)', { timeout: RIDE_LIMIT_MS }, () => {
+    const { bed, e, rings } = armed('regular');
     bed.step();
     enemies.kill(bed.state, bed.ctx, e.id, null);
     bed.step(bed.ctx.ticks(num(LIT, 'tell_s')) + bed.ctx.ticks(num(LIT, 'strike_s')));
-    expect(beatsOf(bed, e).map((v) => v.beat)).toEqual(['tell']);
+    expect(beatsOf(bed, e).filter((v) => v.attack === rings[0]!.attack).map((v) => v.beat)).toEqual(['tell']);
+    // The pop's beat is another attack's (the lead's yes of Dec 5, 2026, 11:09 AM MT; dead-fuse-beat.test.ts).
+    expect(beatsOf(bed, e).filter((v) => v.attack !== rings[0]!.attack).map((v) => [v.attack, v.beat])).toEqual([['Dead Fuse', 'strike']]);
   });
 });

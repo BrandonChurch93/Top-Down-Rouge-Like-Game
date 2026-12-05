@@ -3,7 +3,7 @@
 // killed before its live blast). The LA3 Bloat Corpse's Lingering Bile (l.548) is landrule.ts's. NOT BUILT: "Solid walls stop the hit" (l.283): no solid of the field stops a
 // danger mark (BALANCE-feel.md l.326, the contract's Solid).
 import { addHazard } from '../contract/index';
-import type { Ctx, DamageClass, Enemy, JsonObject, State, Vec } from '../contract/index';
+import type { Ctx, DamageClass, DataId, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bodiesIn, dist, enter, faceRider, keysOf, over, spendOwn, takePlace, tierOf } from './hand';
 import { claimBile, leaveBile } from './landrule';
@@ -123,6 +123,19 @@ export function blastsCleared(state: State): void {
   for (const h of state.hazards) if (h.own['hand'] === BLAST || h.own['hand'] === DEAD_FUSE) h.phase = 'spent';
 }
 
+/**
+ * The Dead Fuse's beat (game-plan/SOUND.md l.460, E073: "a sapper is felled before its blast ... one short,
+ * muffled pop"; the lead's yes of Dec 5, 2026, 11:09 AM MT, on the sound's builder's ask: "the pop says a
+ * beat: attackBeat Dead Fuse, strike, class none, on the pops step"): one event on the tick the pop goes
+ * off, at once for a Sapper the rider felled, the chain's delay later for a link (ENEMIES-behaviours.md
+ * l.302, l.303). Class 'none' (src/sim/contract/events.ts, attackBeat: "'none' for a mark that hurts
+ * nothing"): the pop is a hazard of effect none, it hurts no rider.
+ */
+function popBeat(ctx: Ctx, pop: Hazard, body: DataId): void {
+  const at = pop.shape.kind === 'circle' ? pop.shape : { x: 0, y: 0 };
+  ctx.emit({ type: 'attackBeat', id: pop.ownerId, hazard: pop.id, body, attack: pop.attack, class: 'none', beat: 'strike', pos: { x: at.x, y: at.y } });
+}
+
 export const sapper: Hand = {
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).
   card: (_ctx: Ctx, e: Enemy): string => headingOf(e),
@@ -145,6 +158,9 @@ export const sapper: Hand = {
       if (h.own['hand'] === BLAST && h.phase === 'live' && (left.get(h.own['group'] as number) ?? 0) < (h.own['zones'] as number)) h.phase = 'spent';
       // A Dead Fuse that waits its link's delay goes off on its tick (l.302, l.305): enemies only.
       if (h.own['hand'] === DEAD_FUSE && h.phase !== 'spent' && h.own['at'] === tick && h.own['waits'] === true && h.shape.kind === 'circle') {
+        // The link's beat, on the tick its pop goes off: its body left state.departed ticks ago, so the
+        // pop carries the body's data id (`own.body`, written in `died`).
+        popBeat(ctx, h, h.own['body'] as DataId);
         blastBodies(state, ctx, host, { x: h.shape.x, y: h.shape.y }, null, h.ownerId, [{ r: h.shape.r, cls: h.class }]);
       }
     }
@@ -234,7 +250,7 @@ export const sapper: Hand = {
     // tell it from a danger mark.
     const end = at + ctx.ticks(num(DEAD, 'strike_s'));
     const shape = { kind: 'circle' as const, x: e.pos.x, y: e.pos.y, r };
-    addHazard(state, {
+    const pop = addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack: DEAD.split(',')[0]!.trim(), class: cls, phase: 'tell',
       shape, liveAt: end, endAt: end, once: true, raw: host.raw(cls),
       effect: 'none',
@@ -244,9 +260,15 @@ export const sapper: Hand = {
       // PICK (ENEMIES-behaviours.md l.303 names the spark "at the death point" and no size for it): the
       // mark's shape is the pop's own disk, the ground its blow reaches. To undo: another circle here.
       mark: { kind: 'spark', shape: { ...shape }, from: tick },
-      own: { hand: DEAD_FUSE, stays: true, effect: 'none', at, waits: link },
+      // A chain's link says its beat when its delay is over, with no body left to name: the pop carries
+      // the body's data id (the lead's yes of Dec 5, 2026, 11:09 AM MT: "a chains link carries its bodys
+      // id in Hazard.own"). A state key, on a link alone: the first of a chain speaks on this tick.
+      own: { hand: DEAD_FUSE, stays: true, effect: 'none', at, waits: link, ...(link ? { body: e.body } : {}) },
     });
-    if (!link) blastBodies(state, ctx, host, e.pos, null, e.id, [{ r, cls }]);
+    if (!link) {
+      popBeat(ctx, pop, e.body);
+      blastBodies(state, ctx, host, e.pos, null, e.id, [{ r, cls }]);
+    }
   },
 
   /** The body leaves: a ring whose blast never came goes with it; a blast that is live, and a pop, stay. */
