@@ -2,6 +2,71 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## HELPER ROWS 4 rev a: O430 (a level's two lesson beats) and O651's shot (Dec 4, 2026, 6:35 PM MT)
+
+Built on the joined head of trial/t42, 5e31edd518ab8d16a68fa4fbc59fb46dfb8a02d8, by two merges (0c5d24b8 of the
+cut 4948a563, 7d27e96b of the joined head; no rebase, no force). Two new test files of my own; NO file of the
+game is changed; src/data/MANIFEST.json NOT moved (MEASURED: `git diff --quiet 4948a563 HEAD -- src/data/MANIFEST.json`, exit 0).
+Named before building to the enemies' builder and the lead (4:44 PM MT); the lead's yes of 4:45 PM MT.
+
+- tests/sim/director/lesson-two-beats.test.ts (O430), 6 tests. LA1.2 and LA1.3, the first two levels of the
+  first land with two lesson minutes, ridden whole through both in the director's bed (driver.ts, makeBed),
+  seed 20261202. Asks: the second beat begins on its minute with its own role; the first beat's note is
+  cleared at it; the second role's first tell is noted the tick after it stood; one warning of the new role
+  at most; the new role and the Swarmer alone arrive; the role's debut lies in its beat.
+  MEASURED (the file's own printed lines): LA1.2: beat 1 Heavy Shieldbearer from tick 3600, no tell (10
+  arrive), beat 2 Skirmisher from 10800, first tell 11014, noted 11015. LA1.3: beat 1 Sapper, first tell 3812,
+  noted 3813; beat 2 Telegraphed Charger from 10800, first tell 11072, noted 11073. 11,881 ticks a ride.
+  RULE-OFFS, MEASURED by scratch mutations of src/sim/director/index.ts, each restored and compared by `cmp`:
+  the note not cleared at the new beat: 2 failed of 6; the first lesson alone begun: 3 failed of 6; the bound
+  `tick >= lessonUntil` of noteLessonTell dropped: 6 passed, so that bound is NOT ASKED by this file.
+  THE HEAVY SHIELDBEARER'S NO-TELL is the bed's, not the game's: MEASURED in the whole game's loop (a scratch
+  test, deleted), LA1.2, riders all and expected, seeds 0 and 1: its first tell stood inside its beat at ticks
+  3873, 3953, 3909, 4059. In the director's bed the knight stands still and it never comes to its card.
+- tests/sim/enemies/sand-ridges-shot.test.ts (O651, the shot), 10 tests. The real enemies' module, the real
+  weapons' module and the field's own barriers, stepped in the loop's order; the ridge laid by the rule's own
+  call a tell before the shot stands in its footprint; the test raises no barrier and moves no shot.
+  - A FINDING, pinned as built: a Skirmisher's live bolt in the footprint when the tell ends is a damage
+    shape within the way-out width of both tips (ridges.ts, tipOpen, asked again at the tell's end by
+    routeRound, the lead's PICK of Dec 3, 11:45 AM MT), so the ridge CRUMBLES: no crest on any tick, and the
+    bolt flies its whole way as with no ridge. MEASURED by a probe (scratch print in ridges.ts, restored): at
+    the tell's end overlapped false, clearOfSolids true, both tips shut. The same ridge with no Skirmisher on
+    the field rises and stops shots (the fifth test). So on the Sunscorched Sands an enemy's bolt crossing
+    the bracket at the tell's end cancels the ridge; a crest never rises on an enemy's shot.
+  - The Longbow's arrow: the crest rises on it; on the tick of the rise the arrow is shown with no stretch at
+    the place it stood, and is gone on the next; no arrow past that place and no hit on the foe behind while
+    the crest stands; arrows fly to the foe again after the crest's last tick.
+  RULE-OFFS, MEASURED the same way: weapons/frame.ts shotStop deaf to a stretch that begins inside a barrier:
+  2 failed of 10; ridges.ts tipOpen deaf to a live damage shape: 2 failed of 10; the ridge's barrier raised
+  with stopsShots false: 3 failed of 10. Each file restored, `cmp` equal.
+- PICKS: 5. Four stand from before (src/sim/enemies/flier.ts two, crow.ts, sapper.ts). One new, in
+  tests/sim/enemies/sand-ridges-shot.test.ts: ENEMIES-behaviours.md l.564 names the near edge and nothing of
+  a shot already inside when the crest rises; pinned as the build has it, the arrow ends where it stood.
+- MEASURED, ALONE (nothing beside them on this machine):
+  - WHOLE RUN 1, on 249e86399f7b0508f7c086bae66dbef82fd7504c (the bare cut 4948a563 and my two files),
+    `nice -n 15 npm test`, 5:14:12 to 5:53:48 PM MT: exit 1; 1092 files: 1087 passed, 5 failed; 17,325 tests:
+    17,210 passed, 16 failed, 78 skipped, 15 todo, 6 expected fail. The five files are the five the lead
+    named at 5:50 PM as the bare cut's own (tests/world/sheets/held and passed, tests/world/kit/ui_kit and
+    ui_kit.side, tests/ui/paint-hold-ride) and no other.
+  - WHOLE RUN 2, on 7d27e96bf1889967e556bb6222ee2806d56a1bb1 (run 1's sha merged with the joined head
+    5e31edd5), `nice -n 15 npm test`, 5:54:40 to 6:32:30 PM MT: exit 0; 1092 files: 1092 passed, 0 failed;
+    17,316 tests: 17,217 passed, 0 failed, 78 skipped, 15 todo, 6 expected fail.
+  - `npm run build` on 7d27e96b, 6:32:48 to 6:33:02 PM MT: exit 0, built in 6.68 s.
+  - `npx tsc --noEmit` on 7d27e96b: exit 0.
+  - The two files alone on 7d27e96b: 2 files passed, 16 tests passed, 19.83 s; the lesson file alone twice
+    before: 20.93 s and 20.07 s; the ridge file alone twice: 0.68 s and 0.79 s.
+  The sha handed in is this report's commit over 7d27e96b: it adds this file alone.
+- NOT DONE:
+  - O430: a tell that comes after a beat ended un-noted is not live in either ride (the bound above); the
+    first role standing in a tell inside the second beat before the second's own: 0 ticks in both rides.
+  - O651: the "small sand puff" has no event to ask (the row's own line). The Skirmisher's own stop at a
+    crest it began inside is not reached as built (the ridge crumbles first), so it is not asked. Of the
+    knight's floor-level shots the Longbow's alone is played; of the enemies', the Single Bolt alone.
+  - The row's other lines ask code, none built here.
+- QUESTION, with my pick: a bolt in the bracket at the tell's end cancels the ridge. My pick: leave it as
+  built (it is the route's test of l.561 as the lead picked it) and keep the pin; ridges.ts is the land
+  rules' and I laid no line in it.
+
 ## THE LEAD'S ORDER OF 3:53 PM: the owed rows read, and the two tasks in their place (Dec 4, 2026, 4:43 PM MT)
 
 - TAKEN by the lead at 3:53 PM MT for the round after: HELPER ROWS 3 rev a 908839130bc21393fb679ae47abca3f23cc8df82.
