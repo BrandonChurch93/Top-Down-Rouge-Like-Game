@@ -15,7 +15,7 @@ import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, Solid, State
 import {
   addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, foes,
   freeze, guardFacts, inCapsule, inCircle, inSector, isBig, killsForHalo, killsNoted, mutationId, nearestFirst, num,
-  nums, ownList, ownNumber, push, pushed, show, smites,
+  noteSmite, nums, ownList, ownNumber, push, pushed, show, smites,
 } from './frame';
 import type { Books, Control, Fire, HitOptions, Kill } from './frame';
 
@@ -201,7 +201,11 @@ function strike(m: M, line: string, e: Enemy, hp: number, guard: Pick<HitOptions
   if (smote) amount *= 1 + num('status_smite_bonus');
   if (amount <= 0) return;
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: mutationId(line), crit: false, ...guardFacts(m.state, guard) };
-  if (smote) sent.smite = true;
+  if (smote) {
+    sent.smite = true;
+    // The body shows the Smite of this hit on its tick, as under a weapon's hit (frame.ts, hit, showStatuses).
+    noteSmite(e);
+  }
   deal(m.state, m.ctx, e, sent);
 }
 

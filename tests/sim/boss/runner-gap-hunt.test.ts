@@ -38,6 +38,12 @@
 // GATE IS OPEN (both shut is a fault), and THE KNIGHT'S OWN BODY COMES TO AN OPEN GATE'S PLACE from where he
 // stands (a fault where it comes to none), by the test's own search; the whole hunt names each such lock where
 // the ring lies whole inside the map's walls.
+// And at every lock THE ROLE'S OWN CHOICE (the lead's ruling of Dec 4, 2026, 10:11 PM MT: "where the gate
+// farthest from the knight lies beyond a wall of the map, or a solid stands on its place (the Bridges 77),
+// THE OTHER GATE UNBARS, the edge marker points to it and the Runner rides for it"): one ride more with the
+// ground laid before its escape time runs out and the knight where he stands at the lock; the gate that
+// unbars is the role's own. Held: it is the farthest where that one is open, the other where the farthest is
+// shut and the other open; and through an open gate no part of the Runner is outside the gap.
 //
 // WHAT IS HELD (l.11: "0 wanted wherever a spot exists"):
 // - every ride is through within THE BOUND and lies over no prop and through no wall on any tick;
@@ -249,6 +255,44 @@ function leave(strong: boolean, land: number, ring: Vec, gate: Gate, at: Vec, so
   return { pass, bodyR, from };
 }
 
+/**
+ * THE ROLE'S OWN CHOICE: a Runner in a ring at `ring` over the props and inside the walls handed, the knight
+ * at `knight`, the ground laid before its escape time runs out. It starts on the nearest free place to the
+ * ring's middle; the time is run out, and the gate that unbars is the role's own. Then it is ridden through.
+ * Null where no place is free.
+ */
+function chooses(strong: boolean, land: number, ring: Vec, knight: Vec, solids: readonly Solid[], bounds: Bounds | null): { gate: Gate; pass: Pass } | null {
+  const f = roleFixture(runner, 'Runner', strong, land);
+  const at0 = f.fight.ring!;
+  at0.x = ring.x;
+  at0.y = ring.y;
+  rideTo(f, knight);
+  f.state.field.solids = [...solids];
+  if (bounds !== null) f.state.field.bounds = bounds;
+  const props = solids.filter(isProp);
+  const bodyR = f.body.radius;
+  const from = freeSpot(footingOf(f.state), at0, bodyR, ring);
+  if (!clearAt(props, bounds, from, bodyR) || far(from, ring) > R - bodyR + TOUCH) return null;
+  f.body.pos = { ...from };
+  f.body.prev = { ...from };
+  own(f).round = noRound();
+  own(f).lived = f.ctx.ticks(f.data.number('runner.escape_s'));
+  until(f, () => own(f).phase === 'gate', 'the ride for the gate');
+  const gate: Gate = own(f).gate!.y < ring.y ? -1 : 1;
+  // The contract's word of the ring's gates, which the edge marker reads, names the same one (the top first).
+  expect(at0.gates!.map((g) => g.open)).toEqual([gate < 0, gate > 0]);
+  const pass: Pass = { through: false, off: Infinity, ticks: 0, over: false };
+  const most = bound(f);
+  while (!own(f).escaped && pass.ticks <= most) {
+    pass.ticks += 1;
+    tick(f);
+    if (!clearAt(props, bounds, f.body.pos, bodyR) || far(f.body.pos, ring) > R - bodyR + TOUCH) pass.over = true;
+  }
+  pass.through = own(f).escaped;
+  pass.off = far(f.body.pos, gatePlace(ring, gate, bodyR));
+  return { gate, pass };
+}
+
 /** The places of a ring a ride starts from: its middle, either side of it, and the wall's own places a sixth of a turn to either side of the gate. */
 function startsOf(ring: Vec, gate: Gate, bodyR: number, whole: boolean): Vec[] {
   const out: Vec[] = [
@@ -299,10 +343,22 @@ interface Tally {
   farthestOpen: number;
   farthestShut: number;
   longest: number;
+  /**
+   * THE ROLE'S OWN CHOICE: the rides in which the gate that unbarred was the role's own; those where it was
+   * the nearer one to the knight; those where it unbarred a shut gate with the other one open (0 wanted);
+   * those where it took the nearer one with the farthest open (0 wanted); those through an open gate with a
+   * part of the body outside the gap (0 wanted); and how far from the gate's own place the farthest was through.
+   */
+  chosen: number;
+  chosenNearer: number;
+  chosenShut: number;
+  chosenAstray: number;
+  chosenOutside: number;
+  farthestChosen: number;
   faults: string[];
 }
 
-const tally = (): Tally => ({ locks: 0, slid: 0, shutLocks: 0, bothLocks: 0, roomLocks: 0, spotLocks: 0, pocketLocks: 0, insideLocks: 0, knightOut: 0, named: [], last: null, rides: 0, openRides: 0, shutRides: 0, outsideOpen: 0, outsideShut: 0, outsideSpot: 0, roomStarts: 0, farthestRoom: 0, stands: 0, over: 0, farthestOpen: 0, farthestShut: 0, longest: 0, faults: [] });
+const tally = (): Tally => ({ locks: 0, slid: 0, shutLocks: 0, bothLocks: 0, roomLocks: 0, spotLocks: 0, pocketLocks: 0, insideLocks: 0, knightOut: 0, named: [], last: null, rides: 0, openRides: 0, shutRides: 0, outsideOpen: 0, outsideShut: 0, outsideSpot: 0, roomStarts: 0, farthestRoom: 0, stands: 0, over: 0, farthestOpen: 0, farthestShut: 0, longest: 0, chosen: 0, chosenNearer: 0, chosenShut: 0, chosenAstray: 0, chosenOutside: 0, farthestChosen: 0, faults: [] });
 
 function lineOf(what: string, name: string, t: Tally, halfGapL: number): string {
   return `RUNNER GAP HUNT ${what}, ${name}: ${t.locks} locks, the ring slides at ${t.slid}; a gate is left shut at ${t.shutLocks} (both gates at ${t.bothLocks} of them; at ${t.roomLocks} of them by a room no way leads into; the test's grid finds a free spot in reach at ${t.spotLocks} of them), a pocket is left at ${t.pocketLocks}`
@@ -310,7 +366,8 @@ function lineOf(what: string, name: string, t: Tally, halfGapL: number): string 
     + `; ${t.rides} rides for a gate, ${t.openRides} to an open gate and ${t.shutRides} to a shut one; not through within the bound: ${t.stands}; over a prop or through a wall on a tick: ${t.over}`
     + `; with half the drawn gap ${f3(halfGapL)} L, a part of the Runner is outside the gap as it passes the wall in ${t.outsideOpen} of the ${t.openRides} rides to an open gate (0 wanted), ${f3(t.farthestOpen)} L from the gate's own place at the most`
     + `, and in ${t.outsideShut} of the ${t.shutRides} to a shut one, ${f3(t.farthestShut)} L at the most, ${t.outsideSpot} of them where a spot exists (0 wanted)`
-    + `; ${t.roomStarts} more rides began in a room the ring's middle cannot come to and were through there, ${f3(t.farthestRoom)} L from the gate's own place at the most (not held); the longest ride ${t.longest} ticks`;
+    + `; ${t.roomStarts} more rides began in a room the ring's middle cannot come to and were through there, ${f3(t.farthestRoom)} L from the gate's own place at the most (not held); the longest ride ${t.longest} ticks`
+    + `; THE ROLE'S OWN CHOICE, the knight where he stands at the lock: ${t.chosen} rides, the nearer gate unbarred at ${t.chosenNearer}; a shut gate unbarred with the other one open at ${t.chosenShut} (0 wanted); the nearer one with the farthest open at ${t.chosenAstray} (0 wanted); through an open gate a part of the Runner is outside the gap at ${t.chosenOutside} (0 wanted), ${f3(t.farthestChosen)} L from the gate's own place at the most`;
 }
 
 /**
@@ -462,6 +519,40 @@ function hunt(t: Tally, strong: boolean, land: number, knight: Vec, spot: Vec, s
     }
   } else {
     t.last = null;
+  }
+  {
+    // THE ROLE'S OWN CHOICE (the lead's ruling of Dec 4, 2026, 10:11 PM MT), the knight where he stands at the lock.
+    const ride = chooses(strong, land, spot, knight, solids, bounds);
+    if (ride !== null) {
+      t.chosen += 1;
+      // The farthest gate from the knight, as runner.ts reads it: the bottom where it is the farther, else the top.
+      const farthest: Gate = far(knight, { x: spot.x, y: spot.y + R }) > far(knight, { x: spot.x, y: spot.y - R }) ? 1 : -1;
+      const k = GATES.indexOf(ride.gate);
+      const said = `${where}; THE ROLE'S OWN CHOICE (the ${GATES.map((gate, i) => `${nameOf(gate)} gate ${open[i] ? 'open' : 'shut'}`).join(', the ')}; the ${nameOf(farthest)} one the farthest from the knight): the ${nameOf(ride.gate)} gate unbarred`;
+      if (ride.gate !== farthest) t.chosenNearer += 1;
+      if (!open[k] && open.some((o) => o)) {
+        t.chosenShut += 1;
+        t.faults.push(`${said}: a shut gate, with the other one open`);
+      }
+      if (ride.gate !== farthest && open[GATES.indexOf(farthest)]) {
+        t.chosenAstray += 1;
+        t.faults.push(`${said}: the nearer one, with the farthest open`);
+      }
+      if (ride.pass.over) {
+        t.over += 1;
+        t.faults.push(`${said}: its body lay over a prop or through a wall`);
+      }
+      if (!ride.pass.through) {
+        t.stands += 1;
+        t.faults.push(`${said}: not through its gate within the bound`);
+      } else if (open[k]) {
+        t.farthestChosen = Math.max(t.farthestChosen, ride.pass.off);
+        if (ride.pass.off > room + EDGE) {
+          t.chosenOutside += 1;
+          t.faults.push(`${said}: the gate is open and it passed the wall ${f3(ride.pass.off)} L from the gate's own place`);
+        }
+      }
+    }
   }
   let outsideHere = 0;
   for (const ride of rode) {

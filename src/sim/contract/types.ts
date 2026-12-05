@@ -678,6 +678,21 @@ export interface Enemy {
   /** E5 (ENEMIES-behaviours.md l.417): the War Banner's rally stands on this body until this tick, for the scene's pennant. The rule itself stays in the enemies' own bag. Absent = none. */
   rallyUntil?: Tick;
   /**
+   * R130 (ENEMIES-behaviours.md l.428, the elite War Banner's Marching Rally: "At 1.50 s after release, one
+   * harmless bone pulse restores the next-Graze boost on each live link that has used it; any unused boost
+   * remains one"; the lead's order of Dec 4, 2026, 9:58 PM MT): the tick on which a rally's refresh last
+   * passed over this linked body, for the scene's and the effects painter's pulse. Written by the body's
+   * owner alone (the enemies' rules, the Banner's hand), on the tick of the refresh, on each live body
+   * linked to that Banner; deleted where rallyUntil is deleted (the link's end, the Banner's death). The
+   * rule itself (which boost was used, which is one again) stays in the enemies' own bag: a reader shows
+   * its pulse from this tick for a length of its own and reads nothing else of it. Absent = no refresh
+   * has passed over this link. No event and no call go with it.
+   * PICK (ENEMIES-behaviours.md l.428 and l.430: the plan names "a single neutral refresh pulse on the
+   * shared aura layer" and does not say whether a link whose boost was not used shows it): the tick is
+   * written on EVERY live link of the Banner, used or not, for the pulse is one and the aura is shared.
+   */
+  rallyRefreshedAt?: Tick;
+  /**
    * E7 (b) (ENEMIES-bosses.md l.485; ENEMIES-lords.md l.41): damage this body takes from a weapon's hit is
    * multiplied by this; absent = 1. A boss or a lord writes it on its helpers; enemies.damage reads it.
    */

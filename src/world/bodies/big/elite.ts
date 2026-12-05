@@ -109,6 +109,8 @@ const TREMBLES_A_HOLD = 3;
 const HUNCH_SHARE = 1 / 2;
 /** The recoil of a hit where the hit keys do not show (in a tell, a strike, a recovery): half the limit, gone by the hit's end. */
 const RECOIL_SHARE = 1 / 2;
+/** The shares that say how far off its painting a key is ever drawn: src/world/bodies/big/top.ts reads them for a body's one top. */
+export const ELITE_SHARES = { breath: BREATH_SHARE, walkLean: WALK_LEAN_SHARE, load: LOAD_SHARE, tremble: TREMBLE_SHARE, recoil: RECOIL_SHARE } as const;
 const TURN = 2 * Math.PI;
 /** The golden section: two bodies of neighbouring ids stand apart by it in a loop. The code's own, no number of the game. */
 const APART_SHARE = (Math.sqrt(5) - 1) / 2;
