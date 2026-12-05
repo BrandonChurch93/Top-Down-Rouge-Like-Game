@@ -1,0 +1,120 @@
+{
+ "tree": "The tree of the stills: agent/body-fox f60dde90 (main 739c642a with the bodies' and the knight's branches of this night merged over it), the packs of out/work/rider/assets.",
+ "ringL": 8.0,
+ "card": {
+  "gapL": 2.1,
+  "wideL": 0.8,
+  "strikeS": 0.35,
+  "stampS": 0.18,
+  "recoveryS": 0.96,
+  "tellS": 1.25
+ },
+ "solidShare": 0.4,
+ "lordL": 2.2,
+ "heights": [
+  {
+   "say": "at the mounted knight's helmet",
+   "L": 1.17
+  }
+ ],
+ "windows": {
+  "wide": {
+   "closed": [
+    {
+     "height": "at the mounted knight's helmet",
+     "L": 1.17,
+     "clumps": [
+      15,
+      15
+     ],
+     "stepPx": [
+      37.07,
+      37.07
+     ],
+     "betweenClumpsPx": [
+      2,
+      3
+     ],
+     "betweenPikesPx": [
+      2,
+      3
+     ],
+     "collarHolesPx": 0,
+     "gapBetweenShaftsL": 2.11,
+     "gapBetweenCollarsL": 2.05,
+     "gapBetweenBandsL": 2.05,
+     "bandDeepL": 0.8
+    }
+   ]
+  },
+  "phoneUpright": {
+   "closed": [
+    {
+     "height": "at the mounted knight's helmet",
+     "L": 1.17,
+     "clumps": [
+      15,
+      15
+     ],
+     "stepPx": [
+      44.68,
+      44.68
+     ],
+     "betweenClumpsPx": [
+      2,
+      3
+     ],
+     "betweenPikesPx": [
+      3,
+      4
+     ],
+     "collarHolesPx": 0,
+     "gapBetweenShaftsL": 2.12,
+     "gapBetweenCollarsL": 2.06,
+     "gapBetweenBandsL": 2.05,
+     "bandDeepL": 0.8
+    }
+   ]
+  }
+ },
+ "ticks": {
+  "hz": 60,
+  "stamp": 11,
+  "strike": 21,
+  "recovery": 58
+ },
+ "sheets": {
+  "closed-wide": {
+   "file": "Dusk Knight - Castellan Vane's pike row closed across the ring, wide window - 1956x1430.jpg",
+   "bytes": 1044311
+  },
+  "closed-phoneUpright": {
+   "file": "Dusk Knight - Castellan Vane's pike row closed across the ring, upright phone - 1215x1814.jpg",
+   "bytes": 838225
+  },
+  "heights-wide": {
+   "file": "Dusk Knight - Castellan Vane's pike row before and behind, wide window - 1816x812.jpg",
+   "bytes": 547032
+  },
+  "heights-phoneUpright": {
+   "file": "Dusk Knight - Castellan Vane's pike row before and behind, upright phone - 2176x867.jpg",
+   "bytes": 670950
+  },
+  "clock": {
+   "file": "Dusk Knight - Castellan Vane's pike row rising and sinking by the game's clock, wide window - 2888x998.jpg",
+   "bytes": 971624
+  }
+ },
+ "clock": {
+  "propFrom": 12,
+  "propUntil": 79,
+  "holdTicks": 3,
+  "rise": [
+   "rise-1",
+   "rise-2",
+   "rise-3"
+  ],
+  "firstTipTick": 12,
+  "heavyTick": 11
+ }
+}
