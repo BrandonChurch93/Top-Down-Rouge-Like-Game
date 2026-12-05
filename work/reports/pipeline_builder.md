@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 4:24 AM MT: DV59, the shortest tell of the data held by a test (O814; tests alone; no move of src/data)
+
+DOES NOT MOVE src/data/MANIFEST.json (data set d9acfedf). One file, tests/data/shortest-tell.test.ts, 8 tests, commit 5ba022830a3fde2ed8ec57242d92d907671569c4 on top of DV58 41ae6f1a; it holds main 739c642a.
+
+- WHY: row O814, ruled by the lead (the mapper's mail of 4:17 AM MT, STATED): "it closes when the data's builder names the test that holds the shortest tell of any attack (one line); if none holds it, that test is the data's, T48." None held it: my read of Dec 3 (the block "How a tell was counted in ticks" below) was a script that was never committed.
+- WHAT IT HOLDS: every time the data keeps as a tell lasts more than one tick as the game counts ticks (src/sim/contract/ticks.ts `ticksAtRate`, at sim_step_hz). Five sets, each "there are some, and none lasts one tick or fewer": the one tell number of an attack card; every time in seconds and every named time of a card's field Tell in enemy-cards.json; the same of the 28 kit cards; every setting whose name says tell and ends in `_s`; every number of views.json so named, at any depth, but in a row the view itself marks as no attack (`needFromRest_s` null: the plan's row for walking in, game-plan/BALANCE-feel.md l.109, "Tell (s)" 0.00, need "n/a"). And set by set of the attack cards.
+- MEASURED (the test's own lines, 4:23 AM MT): attack cards 128 times, shortest 0.6 s = 36 ticks (Split, Splitter on death); by set: behaviours 34 cards 0.6 s = 36 ticks; elites 20 cards 0.85 s = 51 ticks (Chain-Collar Lash, Houndmaster); kit 19 cards 0.8 s = 48 ticks (Bo4); lords 55 cards 0.9 s = 54 ticks (R7. Hinge Line, The Dawn Archon). Fields Tell of enemy-cards.json: 165 times, shortest 0.1 s = 6 ticks (Dead Fuse: the delay of a chain link, "Heavy to enemies only", no tell to the rider). Kit fields: 82 times, shortest 0.4 s = 24 ticks (Bo1, the gap between throws). Settings: 40, shortest 0.2 s = 12 ticks (boss_first_loop_extra_tell_s, a time added to a tell). Views: 103, shortest 0.4 s = 24 ticks. The same figures as the read of Dec 3.
+- MEASURED: 8 tests passed; tsc exit 0; the quick list 78 files passed, 652 tests passed, 1 skipped, 0 failed.
+- NO RED FIRST, said plainly: the data holds no such tell, so it stood green at its first run. Its last test lays the fault in each place (a card's number, a field's measure and named time, a view's number at depth) and expects its line; a length of the same value is not read; a time one thousandth over a tick is two ticks.
+- NOT IN IT: the times that are not kept as tells (the 323 settings in seconds whatever their name; the read of Dec 3 found seven of 0 s, six `*.unreachable_max_s` and knight_regen_per_s, none a tell). The way out's own line (src/sim/rider/way-out.ts l.401) is not read or changed: it is B's.
+- NOT RUN: the whole npm test (no file of src moved). PICKS: 0.
+
 ## Dec 5, 2026, 3:35 AM MT: DV58, the names the rules read quietly held as numbers of the data (tests alone; no move of src/data)
 
 DOES NOT MOVE src/data/MANIFEST.json (data set d9acfedf). One file, tests/data/quiet-names.test.ts, 3 tests, commit 41ae6f1a6d590dda93eab3e10603ce9e5f6b5156 on top of DV57 20067cbf; it holds main 739c642a.
