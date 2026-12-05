@@ -203,6 +203,19 @@ function sayFight(ctx: Ctx, fight: BossFight, own: { gate: { x: number; y: numbe
   fight.escapeLeft = Math.max(0, ctx.ticks(escapeS) - own.lived);
 }
 
+/**
+ * The whole parts of its health a Runner has lost, of `parts` in all, no fewer than `from`: the count the
+ * spill's turns reach one by one (`lost * parts >= k * whole`), found at once. The floor of the quotient,
+ * set right by the turns' own test where the division rounds the other way.
+ */
+function partsLost(from: number, lost: number, parts: number, whole: number): number {
+  const near = Math.min(parts, Math.floor((lost * parts) / whole));
+  let k = Number.isFinite(near) ? Math.max(from, near) : from;
+  if (k > from && !(lost * parts >= k * whole)) k -= 1;
+  if (k < parts && lost * parts >= (k + 1) * whole) k += 1;
+  return k;
+}
+
 /** The Runner's kit in a land (the rest between attacks and the spill are the land's). */
 export function runnerKit(data: SimData, land: number): RunnerKit {
   let byLand = cache.get(data);
@@ -503,6 +516,12 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
   // -------------------------------------------------------------------------------------------------
   // The gold
 
+  /** True when a coin event of so many pouches and coins spills a thing: it holds one, and the cap has room for it whole (spill's PICK). */
+  function spillPays(kit: RunnerKit, own: RunnerOwn, pouches: number, coins: number): boolean {
+    const gold = pouches * kit.spill.pouchGold + coins * kit.spill.coinGold;
+    return !(pouches + coins <= 0 || own.spilt + gold > kit.spill.capGold);
+  }
+
   /**
    * One coin event: so many pouches and coins fall behind it (l.545; LR91). All the coins one Runner fight
    * spills are capped by runner.trail_gold_cap; "a coin event past the cap spills nothing" (l.545). The gold
@@ -516,7 +535,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const own = runnerOwn(fight);
     const gold = pouches * kit.spill.pouchGold + coins * kit.spill.coinGold;
     const things = pouches + coins;
-    if (things <= 0 || own.spilt + gold > kit.spill.capGold) return;
+    if (!spillPays(kit, own, pouches, coins)) return;
     own.spilt += gold;
     const back = own.head + TAU / 2;
     for (let k = 0; k < things; k++) {
@@ -1265,6 +1284,11 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       body.vel.y = 0;
     },
 
+    /** The body is shut while a beat holds it under (Role.shut, role.ts; beat.ts): no tick of a status pays. */
+    shut(_state, _ctx, fight) {
+      return bt.shut(fight);
+    },
+
     /**
      * The gold spill (l.545): "each time it loses a fifth of its health its chest spills a spray of coins
      * behind it" (runner.spill_every_share), the land's own pouches and coins (LR91). The fifths are counted
@@ -1276,9 +1300,32 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       if (body.id !== fight.enemyId) return;
       const parts = Math.round(1 / kit.spill.share);
       const lost = body.maxHp - body.hp;
-      while (own.spills < parts && lost * parts >= (own.spills + 1) * body.maxHp) {
-        own.spills += 1;
-        spill(state, ctx, fight, body, kit.spill.pouches, kit.spill.coins);
+      /**
+       * THE COUNT ENDS BY ITS OWN BOUND, whatever the data says of the share (the lead's order of Dec 4,
+       * 2026, 2:02 PM MT: a share of 0 gave parts without end, and this loop never ended on the first hit).
+       * A turn of it is one spill that pays: the cap has room for it whole and it adds gold. The first
+       * part that pays nothing, or adds none, ends it, and the parts lost beyond it are counted at once
+       * (partsLost), as the turns one by one counted them: past the cap "a coin event ... spills nothing"
+       * (l.545), and the gold spilled never falls. So one hit takes no more turns than the cap holds
+       * spills, and one.
+       * PICK (l.545 "each time it loses a fifth of its health" names a share that makes a whole count of
+       * parts; none is named for a share of nothing or of no number): such a share makes no part, and
+       * nothing spills by it.
+       */
+      if (Number.isFinite(parts)) {
+        while (own.spills < parts && lost * parts >= (own.spills + 1) * body.maxHp) {
+          const had = own.spilt;
+          if (!spillPays(kit, own, kit.spill.pouches, kit.spill.coins)) {
+            own.spills = partsLost(own.spills, lost, parts, body.maxHp);
+            break;
+          }
+          own.spills += 1;
+          spill(state, ctx, fight, body, kit.spill.pouches, kit.spill.coins);
+          if (!(own.spilt > had)) {
+            own.spills = partsLost(own.spills, lost, parts, body.maxHp);
+            break;
+          }
+        }
       }
       // The land's signature hears every hit that leaves it alive (beat.ts).
       if (own.phase !== 'start' && own.phase !== 'gone') bt.hit(state, ctx, fight, body, dealt, hit);
