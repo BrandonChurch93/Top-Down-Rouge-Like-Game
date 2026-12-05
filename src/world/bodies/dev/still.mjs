@@ -57,6 +57,8 @@
 //                          no shadow (for the measure of the body's own height above its feet) and on each floor of
 //                          <folder>/floors.json (play-<window>-<clip>-<nn>-<ground>.png, PLAY.json)
 //   --every 3              with --play: a still every that many ticks (3 where none is given)
+//   --level LA1.2          the stills, --probe, --act and --death in that level and not in the first ride's (a body the
+//                          roster first sends later: the Ogre-Knight at Level 2)
 //   --tell                 with --play: the card's stills stop at the release (a part with no key of the strike)
 //   --cell 2.4             with --play: the least width of a still in L (a strike that reaches past the page's cell)
 //   --clips walk,idle      with --play: only those of its clips (walk, card, death, hit, arrival, idle); all where none
@@ -87,6 +89,8 @@ const OUT = typeof a.out === 'string' ? a.out : 'out/work/bodies';
 const CROSS = a.cross !== undefined;
 const MEET = a.meet !== undefined || CROSS;
 const RIDER = CROSS ? 'cross' : MEET ? 'meet' : 'round';
+/** --level LA1.2: another level than the first ride's (dev.ts, startRun: RunStart.level), where a body is first met later. */
+const LEVEL = typeof a.level === 'string' ? a.level : null;
 if (CROSS && typeof a.part !== 'string') throw new Error('--cross needs --part: the elite whose lane is crossed');
 const PAGE = '/src/world/bodies/dev/index.html';
 /** The ground of the strips: the page's own flat colour (proof.py takes it as the median of FX7-1's grass). */
@@ -141,7 +145,7 @@ try {
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const loaded = await page.evaluate(() => window.bodiesDev.load());
-    await page.evaluate(([s, m, k, p, row]) => { window.bodiesDev.ride(m, p); window.bodiesDev.startRun(row, s, k); }, [seed, RIDER, MEET, CROSS ? a.part : null, row]);
+    await page.evaluate(([s, m, k, p, row, lv]) => { window.bodiesDev.ride(m, p); window.bodiesDev.startRun(row, s, k, null, lv); }, [seed, RIDER, MEET, CROSS ? a.part : null, row, LEVEL]);
     if (typeof a.probe === 'string') {
       // which second shows the crowd: the boars in the view at each second named, and nothing else
       for (const sec of a.probe.split(',').map(Number)) {
@@ -365,7 +369,7 @@ try {
       if (!found) { failed = true; console.error(`bodies still: ${name}: no painted body${only ? ` of ${only}` : ''} played a card of ${cuts} cut${cuts > 1 ? 's' : ''} whole and well inside the view within ${within} s of second ${from} (the ride stood at tick ${rode.tick}${rode.end ? `, the run ended: ${rode.end}` : ''}); ${onTheWay}`); await context.close(); continue; }
       console.log(`bodies still: ${name}: ${found.part} (${found.form}, id ${found.id}) played "${found.card}": ${found.stages.map((g) => `${g.state} ${g.since} to ${g.until}`).join(', ')}; ${onTheWay}`);
       // the same run again from its start: the rules are seeded, so the same body plays the same card on the same ticks
-      await page.evaluate(([s, k, row]) => { window.bodiesDev.startRun(row, s, k); window.bodiesDev.paint('on'); }, [seed, MEET, row]);
+      await page.evaluate(([s, k, row, lv]) => { window.bodiesDev.startRun(row, s, k, null, lv); window.bodiesDev.paint('on'); }, [seed, MEET, row, LEVEL]);
       const moments = found.stages.flatMap((g) => {
         const mid = Math.floor((g.since + g.until) / 2);
         const ticks = g.state === 'tell' ? [['middle', mid], ['last', g.until - 1]] : g.state === 'strike' ? [['first', g.since], ['middle', mid]] : [['middle', mid]];
