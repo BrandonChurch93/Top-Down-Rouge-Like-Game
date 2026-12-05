@@ -85,7 +85,7 @@ describe('the land\'s rule notice and its file\'s stand-in field (O1280, fault 8
     }
   }, RIDES_LOOP_MS);
 
-  it('every file of the notice, at every Text size: with a ride on its land the binder hides each loose piece and no other; with no ride it hides none', () => {
+  it('every file of the notice, at every Text size: with a ride on its land the binder hides each loose piece and lays the rest as it lays the file without them; with no ride it changes nothing', () => {
     const files = everyFile(SCREEN);
     expect(RULED.length).toBeGreaterThan(0);
     for (const land of RULED) {
@@ -100,9 +100,11 @@ describe('the land\'s rule notice and its file\'s stand-in field (O1280, fault 8
         const on = structuredClone(carried);
         bind(on, { screen: SCREEN, state, ui: uiWith({ landRuleMetAt: state.clock.tick }), file });
         expect(on.length, at).toBe(carried.length);
-        // Each loose piece is hidden; a piece that is not loose is hidden only where the file had it so.
+        // Each loose piece is hidden; every other piece is as the binder lays the file that holds none of them.
         expect(on.filter((el, i) => loose(carried[i]!) && el.hidden !== true).map((el) => el.name), at).toEqual([]);
-        expect(on.filter((el, i) => !loose(carried[i]!) && (el.hidden === true) !== (carried[i]!.hidden === true)).map((el) => el.name), at).toEqual([]);
+        const rest = structuredClone(kept(file).elements);
+        bind(rest, { screen: SCREEN, state, ui: uiWith({ landRuleMetAt: state.clock.tick }), file: kept(file) });
+        expect(on.filter((_, i) => !loose(carried[i]!)), at).toEqual(rest);
         const off = structuredClone(carried);
         bind(off, { screen: SCREEN, state: null, ui: uiWith(), file });
         expect(off, at).toEqual(carried);
