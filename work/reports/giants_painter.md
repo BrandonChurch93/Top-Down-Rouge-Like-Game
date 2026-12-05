@@ -1,5 +1,18 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 5, 2026, the Brigand Quarrelmaster's first sheet (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 3:59 AM MT of Dec 5 (2,967 working minutes by the clock). MEASURED is what I ran or read on the files; STATED is another's word or a size I did not ride. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE ORDER (the lead, 3:44 AM MT, O1162): land 1's Brigand Quarrelmaster, Powder-Badger and Skull-Banner Warchief are mine, each from first sheet to last; first the Quarrelmaster's rest and walk at the game's size on land 1's painted floor beside his approved body, wide and upright phone, 100 and 300 percent, with my own list of faults.
+- MADE: `assets-src/body-la1-brigand-quarrelmaster/`: the approved EN4-2 cut off the approved sheet EN4 (blob f76ea39734c295f3d71a07c89f5e2e79b8474cb8); 2 takes, both `gpt_image_2_6_flare` named in the call (the walk: the scale figure and 4 keys; the rest: the scale figure and 3 keys), both kept; 7 keys cut, the dark edge alone baked (the data's `edge_ivory_strength` is 0); `part.json` of 14 frames; two sheets under `proof/`, a window a sheet. No look take: his approved body stands.
+- MEASURED: wide window 64.92 px a L, the plan's length 120.1 px, the approved figure 120 px, the rest keys 127 to 131 px tall, the walk's 116 to 123; upright phone 96.44 px a L, the plan's 178.4 px, the approved 178, the rest 188 to 194, the walk 172 to 181. Both sheets PROVED by their script: 7 keys, 7 different pictures; every cell differs from its bare floor.
+- STATED: that his own fight is drawn at those sizes (they are the sizes of the fights I rode on LA1.1, LA1.2 and LA4.1; no ride of his fight was made).
+- MY FAULTS, in the order I would mend them: the bow aims one way (the card paints it apart on a pivot, l.50); he stands 6 to 9 percent taller at rest than in the walk; the bow is drawn slimmer at rest and its five heads cannot be counted at 100 percent of the wide window; the walk reads as a march on the spot; the crank does not tick; no shadow, no flash, no code: laid by a script. The whole list: the part's `RECIPE.md`.
+- PICKS (each in `RECIPE.md` with its line): his size by his height (`game-plan/BALANCE-feel.md` l.241; `game-plan/boss-cards/LA1-borderland-keep.md` l.14); the bow whole in the keys, three aims for the tells (l.50); the walk set by the upper body.
+- NOT DONE: every other key of his card; his code; a ride of his own fight; no test was run on this sha, and it is handed in for no landing. The regular Rammer's 27 flash frames leave `part.json` after T46's main (piece (a) of three, the lead's word of 3:53 AM MT); the box of a dying big body (O1098) goes with this boss's hand-in.
+- THE REGULAR RAMMER'S MISSING LINE, settled with the bodies' builder at 3:53 AM MT: one row of PAINTED in `src/world/bodies/index.ts`, the bodies' builder's, red first, for T47, with `assets-src/body-la1-battering-rammer/top.json` written by its test and committed in its sha by my yes.
+
 ## Dec 5, 2026, THE SIX GIANTS OF LANDS 4 AND 5 AT PLAY WITH THE DARK EDGE, ON MAIN 739c642a; THE HOUNDMASTER'S COST; THE WAITING ROW OUT (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 2:53 AM MT of Dec 5 (2,901 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

@@ -1,0 +1,136 @@
+{
+ "canvas": {
+  "width": 1400,
+  "height": 1000,
+  "footX": 700,
+  "footY": 900
+ },
+ "keys": {
+  "move-1": {
+   "sheet": "original/t1_move.png",
+   "sheetSha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563",
+   "sheetBox": [
+    369,
+    291,
+    701,
+    665
+   ],
+   "factor": 1.30612,
+   "box": [
+    502,
+    412,
+    434,
+    488
+   ],
+   "stance": 197.5
+  },
+  "move-2": {
+   "sheet": "original/t1_move.png",
+   "sheetSha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563",
+   "sheetBox": [
+    707,
+    291,
+    1018,
+    683
+   ],
+   "factor": 1.30612,
+   "box": [
+    516,
+    388,
+    406,
+    512
+   ],
+   "stance": 183.5
+  },
+  "move-3": {
+   "sheet": "original/t1_move.png",
+   "sheetSha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563",
+   "sheetBox": [
+    1028,
+    292,
+    1353,
+    665
+   ],
+   "factor": 1.30612,
+   "box": [
+    506,
+    413,
+    424,
+    487
+   ],
+   "stance": 194.0
+  },
+  "move-4": {
+   "sheet": "original/t1_move.png",
+   "sheetSha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563",
+   "sheetBox": [
+    1362,
+    291,
+    1669,
+    683
+   ],
+   "factor": 1.30612,
+   "box": [
+    519,
+    388,
+    401,
+    512
+   ],
+   "stance": 181.0
+  },
+  "rest-1": {
+   "sheet": "original/t1_rest.png",
+   "sheetSha256": "2a15382641ee59b6ae4d9c59ada3c3eaaf18c855c62c79236f9f14e633a19aff",
+   "sheetBox": [
+    485,
+    199,
+    835,
+    750
+   ],
+   "factor": 1.0,
+   "box": [
+    511,
+    349,
+    350,
+    551
+   ],
+   "stance": 189.0
+  },
+  "rest-2": {
+   "sheet": "original/t1_rest.png",
+   "sheetSha256": "2a15382641ee59b6ae4d9c59ada3c3eaaf18c855c62c79236f9f14e633a19aff",
+   "sheetBox": [
+    876,
+    203,
+    1240,
+    746
+   ],
+   "factor": 1.0,
+   "box": [
+    546,
+    357,
+    364,
+    543
+   ],
+   "stance": 153.5
+  },
+  "rest-3": {
+   "sheet": "original/t1_rest.png",
+   "sheetSha256": "2a15382641ee59b6ae4d9c59ada3c3eaaf18c855c62c79236f9f14e633a19aff",
+   "sheetBox": [
+    1295,
+    214,
+    1640,
+    746
+   ],
+   "factor": 1.0,
+   "box": [
+    508,
+    368,
+    345,
+    532
+   ],
+   "stance": 192.5
+  }
+ }
+}

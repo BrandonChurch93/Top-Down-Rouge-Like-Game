@@ -1,0 +1,10 @@
+{
+ "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Brigand Quarrelmaster of EN4 (EN4-2); it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose boots the script cannot read alone, the boots' own first and last column on the sheet; 'ground' the ground line's row on the sheet under the boots. 'steady' names the clips whose keys keep the scale figure's upper body and differ in the legs alone (the walk): cut-keys.py stands their upper body, the upper half of the paint, where the scale figure's stands over its own boots. 'leaveOut' names, for a sheet, the boxes of stray marks of the tool that are no part of a figure and go into no key (the sheet keeps its bytes).",
+ "reference": {"key": "EN4-2 Brigand Quarrelmaster", "heightPx": 512},
+ "canvas": {"width": 1400, "height": 1000, "footX": 700, "footY": 900},
+ "sheets": {
+  "t1_move.png": ["cal", "move-1", "move-2", "move-3", "move-4"],
+  "t1_rest.png": ["cal", "rest-1", "rest-2", "rest-3"]
+ },
+ "steady": ["move"]
+}
