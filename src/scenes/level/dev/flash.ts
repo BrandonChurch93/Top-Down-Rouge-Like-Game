@@ -265,6 +265,18 @@ const flashDev = {
     }
     return { pixels: p.length / 4, differ, most, overOne };
   },
+  /**
+   * One picture of the state in hand in a mode, drawn and put on the canvas, and what it laid: for the times
+   * of a real ride (flash-ride.mjs), the same state drawn the stored way and the made way. `made` false and
+   * `bare` true is the game as built.
+   */
+  picture(made: boolean, bare: boolean, alpha: number): { stored: number; made: number; keptPart: number; bodies: number; draws: number } {
+    hook();
+    flashDev.set(false, made, '', 0, bare);
+    zero();
+    window.sceneDev.show(alpha, 'none');
+    return { stored: laid.stored, made: laid.made, keptPart: laid.keptPart, bodies: laid.bodies, draws: calls.draws };
+  },
   /** The calls counted since the page began. */
   calls(): Record<string, number> {
     hook();

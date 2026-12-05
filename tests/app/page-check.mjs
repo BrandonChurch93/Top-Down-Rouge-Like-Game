@@ -32,7 +32,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -401,13 +401,34 @@ try {
       `devices: a key pressed in a hand and held on steers when the ride comes back, and not before: ${JSON.stringify({ inHand, afterHand })}`);
 
     // The window loses the keyboard: the key that is down is held no more, and its late keyup changes nothing.
+    // O1337 (the lead's order of Dec 4, 2026, 11:23 PM MT): by the plan's Pause on focus loss
+    // (game-plan/GAME-PLAN-settings.md l.56, on by default; src/app/game.ts onBlur: the keys let go, then
+    // core.focusLost) the ride stands paused there, so the case reads the Pause too.
     await run(() => { window.dispatchEvent(new Event('blur')); window.game.advance(2); });
     const blurred = await lastSteer();
     await page.keyboard.up('KeyD');
     await run(() => window.game.advance(2));
     const lateUp = await lastSteer();
-    say(blurred.count === afterHand.count + 1 && blurred.last.x === 0 && blurred.last.y === 0 && lateUp.count === blurred.count,
-      `devices: the window loses the keyboard, the held key steers no more: ${JSON.stringify({ blurred, lateUp })}`);
+    say(blurred.count === afterHand.count + 1 && blurred.last.x === 0 && blurred.last.y === 0 && blurred.screen === 'pause' && lateUp.count === blurred.count,
+      `devices: the window loses the keyboard, the held key steers no more and the ride is paused (Pause on focus loss, on): ${JSON.stringify({ blurred, lateUp })}`);
+    // Under that Pause a key steers nothing, down or up.
+    await page.keyboard.down('KeyD');
+    await run(() => window.game.advance(2));
+    const underPause = await lastSteer();
+    await page.keyboard.up('KeyD');
+    await run(() => window.game.advance(2));
+    const underPauseUp = await lastSteer();
+    say(underPause.screen === 'pause' && underPause.count === lateUp.count && underPauseUp.count === lateUp.count,
+      `devices: under the Pause of a focus lost a key steers nothing: ${JSON.stringify({ underPause, underPauseUp })}`);
+    // Resumed by the control, the key pressed again steers (the case below presses it).
+    const left = await run(async () => {
+      const g = window.game;
+      const took = g.pressControl('run.pause.resume');
+      g.advance(2);
+      await g.draw();
+      return { took, screen: g.screen().id };
+    });
+    say(left.took === true && left.screen === 'hud', `devices: the Pause of a focus lost is left by its Resume: ${JSON.stringify(left)}`);
     // The page hidden: the same, beside what the page does when it is hidden.
     await page.keyboard.down('KeyD');
     await run(() => window.game.advance(2));
@@ -428,7 +449,7 @@ try {
       return { count: all.length, screen: g.screen().id };
     });
     await page.keyboard.up('KeyD');
-    say(again.last.x > 0 && hidden.count === again.count + 1 && hidden.last.x === 0 && hidden.last.y === 0 && seen.screen === 'hud' && seen.count === hidden.count, `devices: the page hidden, the held key steers no more: ${JSON.stringify({ again, hidden, seen })}`);
+    say(again.screen === 'hud' && again.count === underPauseUp.count + 1 && again.last.x > 0 && hidden.count === again.count + 1 && hidden.last.x === 0 && hidden.last.y === 0 && seen.screen === 'hud' && seen.count === hidden.count, `devices: resumed, the key pressed again steers; the page hidden, the held key steers no more: ${JSON.stringify({ again, hidden, seen })}`);
 
     // The finger: on the stick it steers on the ride; no steer leaves the app while a hand shows; still down, it steers when the ride comes back.
     const finger = (type, id, at) => run(({ type, id, at }) => {
@@ -495,6 +516,54 @@ try {
       `devices: a controller that comes back with A held and the stick leaning: held, not fresh, until at rest: ${JSON.stringify({ gone, back, pressed })}`);
     say(faults.length === 0, `devices: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
     await context.close();
+
+    // O1337, the switch off: a focus lost lets the held key go and the ride goes on (GAME-PLAN-settings.md l.56;
+    // src/app/core.ts focusLost reads the player's switch). The switch is turned by the store's own door.
+    {
+      const SWITCH = 'pause_on_focus_loss';
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      const lastSteer = () => run(() => { const g = window.game; const all = g.replay().inputs.filter((i) => i.type === 'steer'); return { count: all.length, last: all.at(-1) ?? null, screen: g.screen().id, tick: g.state().clock.tick }; });
+      const set = await run(async (name) => {
+        await window.showcase.ready;
+        const g = window.game;
+        const on = String(g.core.store.setting(name));
+        g.core.store.setSetting(name, 'off');
+        const off = String(g.core.store.setting(name));
+        g.openScreen('title', 'first_ride');
+        await g.draw();
+        g.pressControl('menu.title.ride');
+        // To the ride itself: the first hand is taken by its first card.
+        const limit = g.handLimitSteps();
+        for (let n = 0; g.screen().id !== 'level_up' && n < limit; n++) g.advance(1);
+        for (let n = 0; g.state().run.overlay !== null && g.state().run.gateTick < g.state().run.overlay.inputFrom && n < limit; n++) g.advance(1);
+        await g.draw();
+        return { on, off, run: g.state() !== null, screen: g.screen().id };
+      }, SWITCH);
+      await page.keyboard.press('Digit1');
+      await run(() => window.game.advance(3));
+      await page.keyboard.down('KeyD');
+      await run(() => window.game.advance(2));
+      const held = await lastSteer();
+      await run(() => { window.dispatchEvent(new Event('blur')); window.game.advance(2); });
+      const blurred = await lastSteer();
+      await page.keyboard.up('KeyD');
+      await run(() => window.game.advance(2));
+      const lateUp = await lastSteer();
+      await page.keyboard.down('KeyD');
+      await run(() => window.game.advance(2));
+      const again = await lastSteer();
+      await page.keyboard.up('KeyD');
+      say(!set.fault && set.off !== set.on && set.run === true && held.screen === 'hud' && held.last !== null && held.last.x > 0
+        && blurred.count === held.count + 1 && blurred.last.x === 0 && blurred.last.y === 0 && blurred.screen === 'hud' && blurred.tick > held.tick
+        && lateUp.count === blurred.count && lateUp.screen === 'hud' && again.count === lateUp.count + 1 && again.last.x > 0 && again.screen === 'hud' && faults.length === 0,
+        `devices: Pause on focus loss off: a focus lost lets the held key go and the ride goes on; the key pressed again steers: ${JSON.stringify({ set, held, blurred, lateUp, again, faults })}`);
+      await context.close();
+    }
   }
   // Defeat acts on a fresh press alone (the lead's ruling of Dec 3, 2026, on BUILD-31; tests/app/defeat-fresh.test.ts
   // holds the core's half): a key, a thumb and a controller's button held from the ride through the death moment
@@ -746,6 +815,11 @@ try {
     await run(() => { const s = window.game.state(); s.rider.reviveLeft = 0; s.rider.hp = 0; });
     const fell = await until(() => window.game.screen().id === 'defeat' && window.game.laid() !== null && window.game.laid().startsWith('defeat/'), 60000);
     say(riding && fell && inRide.held === 'run' && inRide.holding === false, `menus: a live ride falls to Defeat; in the ride the kit holds the word run and nothing is waited for: ${JSON.stringify({ riding, fell, inRide })}`);
+    // Defeat is a screen of the time over a ride (the register's own list): it is laid when the pictures of that
+    // time have come (the lead's order of Dec 4, 2026, 12:57 PM MT; src/app/world.ts `timeOf`, `holds`).
+    const atDefeat = await run(() => ({ held: window.game.world().held, holding: window.game.world().holding, late: window.game.lateAsks() }));
+    say(fell && atDefeat.held === 'over' && atDefeat.holding === false && Array.isArray(atDefeat.late) && atDefeat.late.length === 0,
+      `menus: Defeat stands laid with the kit told the time over a ride and nothing waited for any more; the loader counted no late ask in the ride: ${JSON.stringify(atDefeat)}`);
     const askedBefore = asked;
     shut = true;
     await run(() => { window.game.pressControl('run.result.main_menu'); });
@@ -1545,6 +1619,50 @@ try {
         if (stills) await p.page.screenshot({ path: `${out}/refused--${other}--plate-keys.png` });
         await p.context.close();
       }
+      // 1c. The view opened from the Loadout (the lead's ruling of 6:56 PM MT, (3)): a profile that has ridden,
+      // the map, its land, the Loadout, RIDE OUT by a click. The view, no run; BACK by the keys gives the Loadout
+      // as it stood with the keys' focus on RIDE OUT (the same ruling, (2)); RIDE OUT by a key, and Escape, the same.
+      {
+        const tag = `${name}: refused from the Loadout, a device of ${small} px against sheets of up to ${largest} px`;
+        const OUT = 'menu.loadout.ride_out';
+        const WAY = ['menu.title.main_menu', 'level_select', 'menu.map.enter', 'menu.land.start'];
+        const p = await open({ side: small });
+        await p.run(() => { window.game.core.openScreen('title', 'returning_main'); });
+        let walked = true;
+        for (const id of WAY) {
+          walked = walked && await p.until((id) => window.game.controls().some((c) => c.id === id && c.enabled && !c.unseen), 30000, id) && await p.click(id);
+        }
+        const there = walked && await p.until((id) => window.game.screen().id === 'loadout' && window.game.controls().some((c) => c.id === id && c.enabled && !c.unseen), 30000, OUT);
+        const before = await p.stands();
+        const clicked = there && await p.click(OUT);
+        const plated = clicked && await p.until((id) => window.game.screen().id === id && window.game.controls().some((c) => c.enabled), 30000, PLATE);
+        const at = await p.stands();
+        say(there && clicked && plated && at.tick === null && at.runs === before.runs && at.world.level === null && JSON.stringify(at.controls) === JSON.stringify([AGAIN, 'back']),
+          `${tag}: RIDE OUT by a click shows the view with its two controls, no run stands and none is counted: ${JSON.stringify({ walked, there, clicked, plated, screen: at.screen, tick: at.tick, runs: [before.runs, at.runs], controls: at.controls, seen: at.seen })}`);
+        if (stills) await p.page.screenshot({ path: `${out}/refused--${name}--loadout-plate.png` });
+        // BACK by the keys: a Tab a stop to it, never more of them than the view has controls, and Enter.
+        let on = null;
+        for (let n = 0; on !== 'back' && n <= at.controls.length; n++) { await p.page.keyboard.press('Tab'); on = await p.run(() => window.game.focus()); }
+        if (on === 'back') await p.page.keyboard.press('Enter');
+        const backed = on === 'back' && await p.until(() => window.game.screen().id === 'loadout', 20000);
+        const after = await p.stands();
+        const focused = await p.run(() => window.game.focus());
+        say(backed && JSON.stringify(after.screen) === JSON.stringify(before.screen) && after.refused === null && after.tick === null && after.runs === before.runs && focused === OUT,
+          `${tag}: BACK by the keys gives the Loadout as it stood, the keys' focus on RIDE OUT: ${JSON.stringify({ on, backed, before: before.screen, after: after.screen, focused, runs: after.runs })}`);
+        if (stills) { await p.until(() => window.game.controls().some((c) => c.enabled), 30000); await p.page.screenshot({ path: `${out}/refused--${name}--loadout-back.png` }); }
+        // RIDE OUT by the key it stands on: the view again, TRY AGAIN in focus; Escape: the Loadout, the focus on RIDE OUT.
+        await p.page.keyboard.press('Enter');
+        const byKey = await p.until((id) => window.game.screen().id === id && window.game.controls().some((c) => c.enabled), 30000, PLATE);
+        const again = await p.run(() => window.game.focus());
+        await p.page.keyboard.press('Escape');
+        const escaped = await p.until(() => window.game.screen().id === 'loadout', 20000);
+        const last = await p.stands();
+        const lastFocus = await p.run(() => window.game.focus());
+        say(byKey && again === AGAIN && escaped && JSON.stringify(last.screen) === JSON.stringify(before.screen) && last.runs === before.runs && lastFocus === OUT,
+          `${tag}: RIDE OUT by a key shows the view with TRY AGAIN in focus, and Escape gives the Loadout with the focus on RIDE OUT: ${JSON.stringify({ byKey, again, escaped, screen: last.screen, lastFocus, runs: last.runs })}`);
+        say(p.faults.length === 0, `${tag}: page faults: ${p.faults.length}${p.faults.length ? ` ${p.faults.join(' | ').slice(0, 300)}` : ''}`);
+        await p.context.close();
+      }
       // 2. The pack stands at the second asking: the ride begins and the player sees nothing of it.
       {
         const tag = `${name}: refused, the land's pack lost once on the way`;
@@ -1595,6 +1713,67 @@ try {
         await p.context.close();
       } else console.log(`page-check: NOTE  ${name}: refused: OWED: a device of ${NARROW} px rides painted once no sheet of the built site is larger (the largest today: ${largest} px)`);
     }
+  }
+
+  // THE RIDE'S LIST OF SINGLE PICTURES (the lead's ruling of Dec 4, 2026, 6:25 PM MT; src/app/ride-list.ts,
+  // src/app/world.ts `holds`): the ride is told with its list where it begins and the list is waited for with
+  // the land, so the built page asks the site for no item's picture from the ride's first step to its first
+  // hand, and the loader counts no late ask (src/ui/paint.ts `Kit.late`). Driven, in the iPad's window (the
+  // window of the helper's played check, tests/ui/ride-list.test.ts); a step a call, no clock.
+  if (only === null || only === 'list') {
+    const name = 'ipad';
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message)));
+    const items = [];
+    page.on('request', (r) => { const m = /assets\/items\/([^/?]+)/.exec(r.url()); if (m) items.push(m[1]); });
+    const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+    await page.goto(`${site.url}?mode=capture&scene=game&window=${name}`);
+    await run(async () => { await window.showcase.ready; await window.game.draw(); });
+    const before = items.length;
+    // The press asks for the land; the ride begins when it stands, and its first picture waits for the list.
+    const begun = await run(async () => {
+      const g = window.game;
+      g.pressControl('menu.title.ride');
+      const TRIES = 600;
+      for (let n = 0; n < TRIES && g.state() === null; n++) await g.draw();
+      await g.draw();
+      return { riding: g.state() !== null, tick: g.state()?.clock.tick ?? null, world: g.world(), late: g.lateAsks() };
+    });
+    const told = items.length - before;
+    say(begun.riding === true && begun.world.held === 'run' && begun.world.entering === false && told > 0 && begun.late.length === 0,
+      `${name}: list: the ride begins told with its list: ${told} single pictures asked of the site before its first step, the kit holds the word run and the ride waits for nothing more: ${JSON.stringify({ riding: begun.riding, tick: begun.tick, held: begun.world?.held, entering: begun.world?.entering, late: begun.late, fault: begun.fault })}`);
+    // To the first hand, a step a call (no steering: the first hand comes by itself, as in tests/app/helpers.ts `toHand`).
+    const HAND = 'level_up';
+    /** Steps a call of the page, and how long the walk may take in all: a check's patience, no number of the game. */
+    const CHUNK = 240;
+    const MOST_MS = 120000;
+    const from = Date.now();
+    let steps = 0;
+    let at = begun.riding === true ? 'hud' : null;
+    while (at !== null && at !== HAND && Date.now() - from < MOST_MS) {
+      const went = await run(([hand, chunk]) => {
+        const g = window.game;
+        let n = 0;
+        while (n < chunk && g.screen().id !== hand && g.state() !== null) { g.advance(1); n += 1; }
+        return { n, screen: g.screen().id };
+      }, [HAND, CHUNK]);
+      if (went.fault !== undefined) { at = null; break; }
+      steps += went.n;
+      at = went.screen;
+    }
+    const hand = await run(async () => {
+      const g = window.game;
+      await g.draw();
+      const cards = g.state()?.run.overlay?.cards ?? [];
+      return { screen: g.screen().id, cards: cards.map((c) => c.item ?? c.kind), late: g.lateAsks(), held: g.world().held };
+    });
+    hand.steps = steps;
+    const during = items.length - before - told;
+    say(hand.screen === 'level_up' && during === 0 && Array.isArray(hand.late) && hand.late.length === 0 && faults.length === 0,
+      `${name}: list: from the ride's first step to its first hand drawn (${hand.steps} steps) the page asks the site for no item's picture and the loader counts no late ask: ${JSON.stringify({ screen: hand.screen, cards: hand.cards, asked: during, late: hand.late, held: hand.held, faults, fault: hand.fault })}`);
+    await context.close();
   }
 } finally {
   await browser.close();

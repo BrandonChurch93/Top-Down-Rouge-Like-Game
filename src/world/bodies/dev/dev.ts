@@ -28,8 +28,8 @@
 import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
-import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../sim/index';
-import type { CapRowName, EnemyForm, InputBody, Sim, State } from '../../../sim/index';
+import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
+import type { CapRowName, EnemyForm, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
@@ -52,7 +52,7 @@ import { mixRgb } from '../colour';
 import { FLASH } from '../flash';
 import { FROZEN_ITEM, GLASS, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, iceLeanOf, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
-import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture } from './ice-painted';
+import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture, takeCluster } from './ice-painted';
 import { BODIES as BIG_LINES } from '../big/index';
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
@@ -64,6 +64,24 @@ const bareFrames: FrameBook = (name) => (name.includes('/edge-') ? null : frameI
 /** The page's packs without the painted ice's pieces (../ice.ts, GLASS): a painter handed this book lays the ice of code, as the game does where its shared pack holds no piece. */
 const codeFrames: FrameBook = (name) => (name.startsWith(`${GLASS.part}/`) ? null : frameInfo(name));
 const isGlass = (name: string): boolean => name.startsWith(`${GLASS.part}/`);
+/**
+ * TAKE 3 STANDING FOR THE CLUSTERS, NOTHING CUT (./ice-painted.ts, TAKE3; IceLever.take): the page's packs, but each
+ * of the three clusters of the game's lay (GLASS.behind, in their order) is told by the size of the take's piece of
+ * that place, its foot's middle as the cut piece's own. A painter handed this book lays the game's own lay round
+ * the take's shapes; the page's sink then draws the take's piece for the name (takeName).
+ */
+const takeFrames: FrameBook = (name) => {
+  const n = (GLASS.behind as readonly string[]).indexOf(name.slice(GLASS.part.length + 1));
+  const cut = frameInfo(name);
+  if (!name.startsWith(`${GLASS.part}/`) || n < 0 || cut === null) return cut;
+  const p = takeCluster(n);
+  // as high as the cut piece of that name stands in the pack, its breadth by the take's own shape: the lay reads the shape alone
+  return { wL: cut.hL * (p.w / p.h), hL: cut.hL, ax: cut.ax, ay: cut.ay };
+};
+const takeName = (name: string): string => {
+  const n = (GLASS.behind as readonly string[]).indexOf(name.slice(GLASS.part.length + 1));
+  return name.startsWith(`${GLASS.part}/`) && n >= 0 ? takeCluster(n).name : name;
+};
 
 /** The game's own way in: the painters named by `installBodies`, the packs entered by the sheets' `enter`. */
 async function load(): Promise<{ named: number; entered: string[]; pxPerL: number }> {
@@ -83,6 +101,8 @@ function pageBody(b: (typeof PAINTED)[number]) {
   const bare = regularPainter(body, bareFrames);
   /** The same body with the ice of code, whatever the page's packs hold (the sheets set it beside the painted ice). */
   const code = regularPainter(body, codeFrames);
+  /** The same body with the third take's pieces standing for the clusters (takeFrames): a sheet's alone, nothing cut. */
+  const take = regularPainter(body, takeFrames);
   /** The same body as a veteran (LR202), for the strip of the veteran ring: no line of the register is one yet. */
   const veteran = b.elite === true ? regularPainter(regularBody(b.id, b.part, true, true), frameInfo) : null;
   // the body's own first card: a regular's Hook or Cut-in, an elite's own (its role's elite card stands first)
@@ -96,7 +116,7 @@ function pageBody(b: (typeof PAINTED)[number]) {
     return a.state === 'move' ? {} : { state: a.state, until: now + a.left, card: hook.card };
   };
   const hooking: WorldPainter = (it, s) => real({ ...it, ...hookMoment(it.id, s.now ?? 0) } as WorldItem, s);
-  return { ...b, elite: b.elite === true, body, real, bare, code, veteran, hook, cycle, hooking };
+  return { ...b, elite: b.elite === true, body, real, bare, code, take, veteran, hook, cycle, hooking };
 }
 const BODIES = PAINTED.map(pageBody);
 /** A body by its part, or by its id (the regular, which stands first). */
@@ -374,6 +394,49 @@ function startRun(row: string, seed: number, keptAlive = false, starter: string 
   scene.reset();
   chains.clear();
   return { w: run.state.view.w, h: run.state.view.h };
+}
+
+/** A stored ride's inputs by the gate's tick they were taken at, and how many of its steps are played (startReplay). */
+let replayInputs: Map<number, InputBody[]> | null = null;
+let replayed = 0;
+/** How far a window's shape may lie from a ride's own view and still be the window it was made in. The page's own, no number of the game. */
+const ASPECT_SLACK = 1e-6;
+
+/**
+ * A stored ride from its start: its own start (its view, its HUD strip), its seed, its cap row, its inputs at
+ * their gate ticks. The rules refuse by name a file of another data set or format before a step is made; and
+ * this page refuses a window of another shape than the ride's own view: the field of view is a rule, so the
+ * ride in another window is not the ride as stored.
+ */
+function startReplay(file: ReplayFile): { w: number; h: number; steps: number; seed: number } {
+  refuseReplay(file, buildData());
+  const own = file.start.view;
+  if (Math.abs(own.w / own.h - width / height) > ASPECT_SLACK) throw new Error(`This ride was made in a view of ${own.w} by ${own.h} L: this window is another shape, and the ride in it is not the stored ride`);
+  const byTick = new Map<number, InputBody[]>();
+  for (const input of file.inputs) {
+    const list = byTick.get(input.tick);
+    if (list) list.push(input);
+    else byTick.set(input.tick, [input]);
+  }
+  run = createSim(file.start, file.seed, file.capRow, buildModules(), { buildCommit: file.buildCommit });
+  replayInputs = byTick;
+  replayed = 0;
+  scene.reset();
+  chains.clear();
+  return { w: run.state.view.w, h: run.state.view.h, steps: file.steps, seed: file.seed };
+}
+
+/** Play the stored ride on until `steps` of its steps are made (the gate's ticks); the scene is ticked with every step's events. */
+function replayTo(steps: number): { steps: number; tick: number; held: number; hash: string } {
+  const sim = need();
+  if (replayInputs === null) throw new Error('No stored ride is started: call bodiesDev.startReplay first');
+  while (replayed < steps) {
+    const report = sim.step(replayInputs.get(replayed) ?? []);
+    replayed += 1;
+    scene.tick(sim.state, report.events);
+    follow(sim.state);
+  }
+  return { steps: replayed, tick: sim.state.clock.tick, held: sim.state.enemies.filter((e) => e.shown !== undefined && e.shown.includes('frozen')).length, hash: sim.hash() };
 }
 
 /** Ride the run to `seconds` of the rules' clock; the scene is ticked with every step's events, as the app ticks it. */
@@ -807,24 +870,38 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
 const ICE_LAYS = { built: layIce, code: layIce, wash: layIce, over: layIce, offered: layOffered, cut: layCutBlock, block: layBlock, bare: (): void => { /* the frozen body with no ice laid: what the proof measures the ice against */ }, painted: (): void => { /* the painted piece (./ice-painted.ts): two pictures, one under the body and one over it; paintInto lays them itself, in that order */ }, held: (): void => { /* the second take (./ice-painted.ts, HELD_ICE): the cluster under the body, the game's veil over it, the panes and the row over that; paintInto lays them itself */ }, glass: (): void => { /* the second take's quieter lay (./ice-painted.ts, HELD_ICE.glass) */ } } as const;
 type IceMode = keyof typeof ICE_LAYS;
 /**
- * THE TWO LEVERS OF THE SHEET OF LAYS (the lead's mail of Dec 4, 2026, 1:35 PM MT: "ORDERED, ONE SHEET, by the lay and by script alone,
- * no take and no new painting: four columns at 100 percent: as cut; the tall cluster; the wash at half; both"). THE PAGE'S OWN, laid over
- * the game's own picture (`built`) and nothing of the game: NOT BUILT.
- * `tall`: "UPWARD the box is not the bound: the tall cluster may rise over its body's head to the take's own height, as shown at
- *   11:58 AM, its breadth inside the box's breadth": the cluster behind the body stands as high as the lay shown at 11:58 AM had it
- *   (./ice-painted.ts, layHeld: the share GLASS.tall of the ice's box, by the cut's own GLASS.tallBy), whatever the box's breadth. THE
- *   PAGE'S PICK for the breadth: of the cut's clusters, by the body's id, those whose own shape at that height stands inside the box's
- *   breadth; where none does (a body whose box is higher than wide: the Boar Raider), those of them that are taller than wide, their
- *   breadth pressed to the box's (the shape NOT kept; the wide low cluster would be pressed to half itself). As in the cut (../ice.ts,
- *   layPiece) a piece is set inward until it stands inside the box's sides. To undo: any other choice of the breadth.
- * `wash`: "The wash at half its strength is the second lever": the body's pale wash (../ice.ts, iceVeil) at this share of its opacity.
+ * THE LEVERS OF THE ICE'S SHEETS. THE PAGE'S OWN, laid over the game's own picture (`built`) and nothing of the game.
+ * `tall`, `wash` at HALF: THE SHEET OF LAYS (the lead's mail of Dec 4, 2026, 1:35 PM MT: "four columns at 100 percent: as cut; the tall
+ *   cluster; the wash at half; both"). BOTH IS BUILT SINCE (the lead's pick of 2:20 PM MT; ../ice.ts: clusterOf, GLASS.wash): the game
+ *   lays the tall cluster and the wash at half itself. `tall` is a word that changes nothing now, and `wash` is a share of the wash AS
+ *   BUILT (of the half). The sheet of lays and the probe (ice-lays-still.mjs) were made before and cannot be made again from this page.
  * `drop`: A MEASURE'S OWN, on no sheet as a look: the pieces of the ice whose names begin so are not laid (which piece hides a mark).
  * `see`: THE PROBE (the lead's word of Dec 4, 2026, 2:20 PM MT: "the cluster more see-through (GLASS.seeBehind)"): the cluster behind
  *   the body at this share of its opacity as cut (above 0 and at most 1; no cluster at all is `drop`).
+ * `thin`: the pieces whose names begin so, at this share of their opacity (0: not laid), on every body or on the bodies of `ids`
+ *   alone (THE FALLBACK the lead named on Dec 4, 2026, 3:14 PM MT: "the cluster at 25 in 100 over a mark"; the probe of the row
+ *   before the feet): columns of a sheet and a measure's own, NOT BUILT.
  */
-type IceLever = { tall?: boolean; wash?: number; drop?: string[]; see?: number };
-/** What the lever `tall` laid behind one body: the piece, its height and breadth in L, the box's breadth and height, the height the cut gave it, whether its breadth was pressed. */
-type TallSaid = { id: number; piece: string; highL: number; wideL: number; boxWL: number; boxHL: number; cutHighL: number; pressed: boolean };
+/**
+ * `broad` (with `take`): the take's cluster stands AS BROAD AS THE BODY'S BOX OF ICE at its own shape, so higher than the game's lay
+ * stands it (upward the box is not the bound: the lead, Dec 4, 2026, 1:35 PM MT), its foot line where the game lays it.
+ * `seeBehind`: the cluster at this opacity in place of ../ice.ts GLASS.seeBehind (the panes and the row as they are).
+ * Both are the page's alone, for the sheet the lead asked on Dec 4, 2026, 7:53 PM MT: NOT BUILT, nothing cut.
+ */
+type IceLever = { tall?: boolean; wash?: number; washOnMark?: 'half'; drop?: string[]; see?: number; thin?: { pieces: string[]; see: number; ids?: number[] }[]; take?: 3; broad?: boolean; seeBehind?: number };
+/** The cluster the game laid behind one body: the piece, its height and breadth in L, the ice's box's breadth and height, whether its breadth was pressed (its shape not kept). */
+type TallSaid = { id: number; piece: string; highL: number; wideL: number; boxWL: number; boxHL: number; pressed: boolean };
+/**
+ * THE MARKS A STILL'S SINK ANSWERS OF (the lead's ruling of Dec 4, 2026, 3:14 PM MT: the cluster gives way where a mark is; ../ice.ts,
+ * iceOverMark). THE PAGE'S OWN STAND-IN FOR THE SCENE'S ANSWER: a mark as painted is every pixel that the picture `with` (the floor with
+ * the mark, no body) holds apart from the picture `without` (the same floor with no mark) by `least` levels of a channel or more; both
+ * of the floor's own size, and the pack is laid by `more.places` on it.
+ * `by`: `box` the sink has `markOver` (a box of the ground against those pixels); `places` it has the contract's `inMark` alone (a
+ * place against those pixels: the fallback, 12 places a body); `none` it has neither.
+ */
+type IceMarks = { with: string; without: string; least: number; by: 'box' | 'places' | 'none' };
+/** The page's own: a cluster is told as pressed where its breadth is under its own shape's by more than this share (a rounding is none). */
+const PRESSED_BY = 1e-6;
 /** The page's own: the clear room round the widest of a body's three stills, in L. */
 const ICE_ROOM_L = 0.12;
 
@@ -840,7 +917,7 @@ const ICE_ROOM_L = 0.12;
  * BODIES). The three modes of one body give stills of one size with the body at one place: the room is the
  * widest of them (`bare`, the frozen body with no ice, is the fourth: the proof measures the ice against it). Gives the PNG, the shapes the ice cost, and the block's box in px of the still (before its lean).
  */
-async function iceStill(look: string, formAsked: string, mode: IceMode, px: number, floor: string, win: StripWindow, facing: 1 | -1 = 1, more: { count?: number; gapL?: number; painted?: boolean; norim?: boolean; places?: { x: number; y: number }[]; origin?: { x: number; y: number }; thaw?: { tick: number; reduce?: boolean; bare?: boolean }; ids?: number[]; among?: { at: number; look: string; form: string }; lay?: IceLever } = {}): Promise<{ url: string; width: number; height: number; shapes: number; frames: string[]; tall: TallSaid[]; box: { x: number; y: number; w: number; h: number }; place: { x: number; y: number }; floorAt: { x: number; y: number }; lean: number; darkPx: number }> {
+async function iceStill(look: string, formAsked: string, mode: IceMode, px: number, floor: string, win: StripWindow, facing: 1 | -1 = 1, more: { count?: number; gapL?: number; painted?: boolean; norim?: boolean; places?: { x: number; y: number }[]; origin?: { x: number; y: number }; thaw?: { tick: number; reduce?: boolean; bare?: boolean }; ids?: number[]; among?: { at: number; look: string; form: string }; lay?: IceLever; roomOf?: IceLever[]; noshadow?: boolean; marks?: IceMarks } = {}): Promise<{ url: string; width: number; height: number; shapes: number; frames: string[]; tall: TallSaid[]; gaveWay: number[]; markPx: number; box: { x: number; y: number; w: number; h: number }; place: { x: number; y: number }; floorAt: { x: number; y: number }; lean: number; darkPx: number }> {
   const big = BIG_LINES.find((l) => l.look === look && l.form === formAsked);
   const smallAsked = big ? null : BODIES.find((x) => (x.part === look || x.id === look) && x.forms.includes(formAsked)) ?? null;
   if (!big && !smallAsked) throw new Error(`"${look}", "${formAsked}" is no painted body of the bodies' nor of the giants' painter`);
@@ -870,6 +947,11 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
   /** `more.painted`: the painted piece's room is counted in every mode's still, so that the stills of the sheet that sets it beside the game's ice are of one size. */
   const withPainted = mode === 'painted' || mode === 'held' || mode === 'glass' || more.painted === true;
   if (withPainted) { await loadPaintedIce(1); await loadPaintedIce(2); }
+  /** `more.lay.take`: the third take's pieces stand for the clusters (takeFrames), nothing cut: the bodies' painter's bodies alone. */
+  if ([more.lay, ...(more.roomOf ?? [])].some((l) => l?.take === 3)) {
+    if (big) throw new Error("the third take is laid behind the bodies' painter's bodies alone");
+    await loadPaintedIce(3);
+  }
   /** The page's own, for a measure alone (`more.norim`): the same still without the elite's rim (the rim is the body's shape laid in the rim's colours: neither the veil's nor a hit's white stands in a still of a held body). */
   const isRim = (name: string, tint: number): boolean => name.includes('/flash-') && !isVeil(name, tint);
   type Call = { shape: 'box' | 'tri'; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number };
@@ -880,6 +962,10 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
   /** The levers of the sheet of lays in force (IceLever): off while the page asks the box of a body, and set by the room's own pass. */
   let lever: IceLever | undefined = more.lay;
   const tallSaid: TallSaid[] = [];
+  const gaveWay: number[] = [];
+  /** The marks' pixels on the floor's picture (IceMarks), and what the still's sink answers of them; set when the cut's place is known. */
+  let markAt: { box: (x0: number, y0: number, x1: number, y1: number) => boolean; place: (x: number, y: number) => boolean } | null = null;
+  let markPx = 0;
   let saying = false;
   /** While the room of a thaw's strip is measured: which way of the thaw is laid for the measure (with motion, then under Reduce Motion), whatever the still asks. */
   let room: { reduce: boolean } | null = null;
@@ -887,22 +973,13 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
     /** `more.ids`: the bodies' ids, place by place (the ice changes its pieces by the id; a pack of the scene's has the rules' ids): else the place's own count. */
     const id = more.ids?.[n] ?? n;
     const facing = faceOf(n);
+    /** The lever in force lays the third take's pieces for the clusters. */
+    const taken = lever?.take === 3;
     const other = amongBody !== null && n === more.among!.at ? amongBody : null;
     const small = other ?? smallAsked;
     const form = other !== null ? more.among!.form : formAsked;
-    const painter: WorldPainter = other !== null ? other.real : painterAsked;
+    const painter: WorldPainter = taken ? small!.take : other !== null ? other.real : painterAsked;
     const codePainter: WorldPainter = other !== null ? other.code : codePainterAsked;
-    // the lever `tall`: the body's box first (the game's own picture, nothing laid), then the cluster the page lays in the cut's place
-    let tallBox: { cx: number; cy: number; w: number; h: number; alpha: number } | null = null;
-    if (lever?.tall === true && as === 'built' && thawTick === null) {
-      const kept = lever;
-      lever = undefined;
-      paintInto(x, y, as, { add: () => {}, picture: () => {} }, n);
-      lever = kept;
-      const b = icedBox();
-      if (b === null || b.id !== id) throw new Error('the page asked a body\'s box for the tall cluster and the game told none');
-      tallBox = { cx: b.cx, cy: b.cy, w: b.w, h: b.h, alpha: b.alpha };
-    }
     /**
      * THE THAW (`more.thaw`; ../ice.ts, thawMarkOf; BUILD-56 point 1), `thawTick` ticks after the hold's end (0: the thaw's own tick): the
      * body FREE, as its own painter lays a free body that walks (no `stunned`, no `deadAt`), and right after it the scene's item
@@ -944,9 +1021,23 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
     let veiled = false;
     // `built`: the picture in the game's own order (a rimmed body stands IN its crystal: shapes, pictures, shapes). Any other look: the
     // body with nothing of the game's ice (no shape, no veil), and the look laid over it round the same box.
-    let laid = 0;
+    let laid = 0, clusters = 0;
+    // `broad`: the breadth of this body's box of ice and its middle, asked of the game's own painter in a pass that draws nothing
+    // (the cluster is laid before the body tells its box)
+    let broad: { cx: number; bw: number } | null = null;
+    if (as === 'built' && taken && lever?.broad === true) {
+      const keep = { lever, saying };
+      lever = undefined; saying = false;
+      const stood = paintInto(x, y, 'built', { add: () => {}, picture: () => {} }, n);
+      lever = keep.lever; saying = keep.saying;
+      broad = { cx: stood.box.cx, bw: stood.box.w * (1 + 2 * ICE.pad) };
+    }
+    let said: TallSaid | null = null;
     const sink = {
       now, widthPx: win.widthPx, pixelL: 1 / px,
+      // the marks, in the still's own pass alone (the room's passes ask nothing: every still of a sheet is of one size)
+      ...(saying && markAt !== null && more.marks!.by === 'box' ? { markOver: (bx0: number, by0: number, bx1: number, by1: number): boolean => markAt!.box(bx0, by0, bx1, by1) } : {}),
+      ...(saying && markAt !== null && more.marks!.by === 'places' ? { inMark: (mx: number, my: number): boolean => markAt!.place(mx, my) } : {}),
       ...(win.heightPx === undefined ? {} : { heightPx: win.heightPx }),
       ...(win.capRow === undefined ? {} : { capRow: win.capRow }),
       add: (shape: string, sx0: number, sy0: number, sx: number, sy: number, rot: number, colour: number, alpha: number) => {
@@ -956,38 +1047,50 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
       },
       picture: (name: string, x0: number, y0: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean) => {
         if (more.norim === true && isRim(name, tint)) return;
+        if (more.noshadow === true && name.includes('shadow')) return;
         if (as === 'wash' && isGlass(name)) return;
         if (as === 'built' && lever !== undefined) {
+          if (name.startsWith(`${GLASS.part}/cluster-`)) {
+            // as broad as the box at its own shape: higher by as much as it is broader, between the box's two sides
+            if (broad !== null) {
+              const by = broad.bw / Math.abs(sx), mirrored = sx < 0, a = ax ?? HALF_UNIT;
+              sy *= by;
+              sx = (mirrored ? -1 : 1) * broad.bw;
+              x0 = broad.cx - broad.bw * HALF_UNIT + (mirrored ? 1 - a : a) * broad.bw;
+            }
+            if (lever.seeBehind !== undefined) {
+              if (!(lever.seeBehind > 0) || lever.seeBehind > 1) throw new Error('the cluster is laid at an opacity above 0 and at most 1');
+              alpha *= lever.seeBehind / GLASS.seeBehind;
+            }
+          }
           if (lever.drop !== undefined && lever.drop.some((d) => name.startsWith(`${GLASS.part}/${d}`))) return;
           // the wash at a share of its strength
           if (lever.wash !== undefined && isVeil(name, tint)) alpha *= lever.wash;
+          // a column for the eye, what the game laid before the lead's ruling of 4:12 PM MT: the wash at half, as on a body clear of
+          // every mark, on a body whose cluster gave way; the cluster is laid before the body, so none counted here is one that gave way
+          if (lever.washOnMark === 'half' && isVeil(name, tint) && clusters === 0) alpha *= GLASS.wash / GLASS.washOnMark;
           // the cluster at a share of its opacity
           if (lever.see !== undefined && name.startsWith(`${GLASS.part}/cluster-`)) {
             if (!(lever.see > 0) || lever.see > 1) throw new Error('the cluster is seen through at a share above 0 and at most 1 (no cluster is `drop`)');
             alpha *= lever.see;
           }
-          // the tall cluster in the cut's cluster's place: the same foot, the same side, as see-through as the cut's
-          if (tallBox !== null && name.startsWith(`${GLASS.part}/cluster-`)) {
-            const bw = tallBox.w * (1 + 2 * ICE.pad), bh = tallBox.h * (1 + 2 * ICE.pad);
-            const turnOf = Math.abs(Math.trunc(id));
-            const shapeOf = (short: string) => frameInfo(`${GLASS.part}/${short}`);
-            const fits = GLASS.behind.filter((c) => { const p = shapeOf(c); return p !== null && bh * GLASS.tall * (p.wL / p.hL) <= bw; });
-            const upright = GLASS.behind.filter((c) => { const p = shapeOf(c); return p !== null && p.hL > p.wL; });
-            const of = fits.length > 0 ? fits : upright;
-            if (of.length === 0) throw new Error('no cluster of the cut is taller than wide: the tall cluster has no piece');
-            const short = of[turnOf % of.length]!, p = shapeOf(short)!;
-            const high = bh * GLASS.tall * GLASS.tallBy[Math.floor(turnOf / (2 * of.length)) % GLASS.tallBy.length]!;
-            const wide = Math.min(high * (p.wL / p.hL), bw), mirror = Math.floor(turnOf / of.length) % 2 === 1 ? -1 : 1;
-            const left = (mirror < 0 ? 1 - p.ax : p.ax) * wide;
-            const at = Math.min(Math.max(tallBox.cx, tallBox.cx - bw * HALF_UNIT + left), tallBox.cx + bw * HALF_UNIT - (wide - left));
-            if (saying) tallSaid.push({ id, piece: short, highL: high, wideL: wide, boxWL: bw, boxHL: bh, cutHighL: Math.abs(sy), pressed: fits.length === 0 });
-            out.picture(`${GLASS.part}/${short}`, at, y0, mirror * wide, high, 0, tint, alpha, p.ax, p.ay, add);
-            return;
+          for (const t of lever.thin ?? []) {
+            if (!t.pieces.some((d) => name.startsWith(`${GLASS.part}/${d}`)) || (t.ids !== undefined && !t.ids.includes(id))) continue;
+            if (!(t.see > 0)) return;
+            alpha *= t.see;
+          }
+        }
+        // the cluster the game laid behind this body, for the still's own account
+        if (as === 'built' && name.startsWith(`${GLASS.part}/cluster-`)) {
+          clusters++;
+          if (saying) {
+            const p = (taken ? takeFrames : frameInfo)(name);
+            said = { id, piece: name.slice(GLASS.part.length + 1), highL: Math.abs(sy), wideL: Math.abs(sx), boxWL: 0, boxHL: 0, pressed: p !== null && Math.abs(sx) / Math.abs(sy) < (p.wL / p.hL) * (1 - PRESSED_BY) };
           }
         }
         if (isVeil(name, tint)) veiled = true;
         else if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) own = { name, x: x0, y: y0, sx, sy, rot, alpha };
-        if (as === 'built' || as === 'code' || as === 'wash' || as === 'held' || as === 'glass' || !isVeil(name, tint)) out.picture(name, x0, y0, sx, sy, rot, tint, alpha, ax, ay, add);
+        if (as === 'built' || as === 'code' || as === 'wash' || as === 'held' || as === 'glass' || !isVeil(name, tint)) out.picture(taken && as === 'built' ? takeName(name) : name, x0, y0, sx, sy, rot, tint, alpha, ax, ay, add);
       },
     } as unknown as WorldSink;
     const item = { kind: 'enemy', id, x, y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: big ? big.look : small!.id, form, t: 0, value: 1, flags: FLAG.stunned, speed: 0 } as WorldItem;
@@ -1001,6 +1104,12 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
     // the body's box: the one the game's ice was laid round
     const box = icedBox();
     if (box === null || box.id !== id) throw new Error('the game laid no ice round the body the page asked frozen');
+    if (saying && as === 'built' && glassBuilt) {
+      const mine = said as TallSaid | null;
+      if (mine !== null) tallSaid.push({ ...mine, boxWL: box.w * (1 + 2 * ICE.pad), boxHL: box.h * (1 + 2 * ICE.pad) });
+      // a held body that wears no cluster where the page's lever dropped none: its ice gave way to a mark
+      else if (clusters === 0 && !(lever?.drop ?? []).some((d) => 'cluster-'.startsWith(d))) gaveWay.push(id);
+    }
     if (as === 'built' || as === 'code' || as === 'wash') return { box, shapes: asGame && glassBuilt ? GLASS.pictures : laid };
     if (as === 'painted') {
       layPainted({ ...sink, picture: to.picture } as unknown as WorldSink, box.cx, box.cy, box.w, box.h, id, box.alpha, 'behind');
@@ -1043,18 +1152,19 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
       },
     }, n);
   }
-  // the sheet of lays: the room of the tall cluster in every still of it, so that the four columns are of one size with the body at one place
-  if (more.lay !== undefined) {
-    lever = { tall: true };
+  // `more.roomOf`: the room of the same bodies under each of these levers too, so that the columns of a sheet are of one size
+  for (const other of more.roomOf ?? []) {
+    const keep = lever;
+    lever = other;
     for (let n = 0; n < count; n++) paintInto(spots[n]!.x, spots[n]!.y, 'built', {
       add: (c) => reach(c.x, c.y, Math.hypot(c.sx, c.sy) * HALF_UNIT),
       picture: (name, x, y, sx, sy, _rot, _tint, _alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
-        if (name.includes('shadow')) return;
+        if (name.includes('shadow')) { reach(x - (ax - HALF_UNIT) * sx, y - (ay - HALF_UNIT) * sy, Math.max(Math.abs(sx), Math.abs(sy)) * HALF_UNIT); return; }
         const w0 = Math.abs(sx), h0 = Math.abs(sy), side = Math.max(ax, 1 - ax) * w0;
         x0 = Math.min(x0, x - side); x1 = Math.max(x1, x + side); y0 = Math.min(y0, y - ay * h0); y1 = Math.max(y1, y + (1 - ay) * h0);
       },
     }, n);
-    lever = more.lay;
+    lever = keep;
   }
   // a thaw: the room of the held still and of every tick of the thaw, so that the stills of a strip are of one size with the body's first place at one place
   if (more.thaw !== undefined) {
@@ -1092,6 +1202,37 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
     under.position.set(-cutAt.x, -cutAt.y);
   }
   row.addChild(under);
+  if (more.marks !== undefined && more.marks.by !== 'none') {
+    if (cutAt === null) throw new Error('marks are answered for a pack laid on a picture of the floor (more.places, more.origin)');
+    const read = async (url: string): Promise<ImageData> => {
+      const m = new Image();
+      m.src = url;
+      await m.decode();
+      if (m.width !== img.width || m.height !== img.height) throw new Error(`a picture of the marks is ${m.width}x${m.height} px, the floor ${img.width}x${img.height}`);
+      const c = document.createElement('canvas');
+      c.width = m.width; c.height = m.height;
+      const g = c.getContext('2d', { willReadFrequently: true })!;
+      g.drawImage(m, 0, 0);
+      return g.getImageData(0, 0, m.width, m.height);
+    };
+    const [on, off] = [await read(more.marks.with), await read(more.marks.without)];
+    const W = on.width, H = on.height, mark = new Uint8Array(W * H);
+    for (let i = 0; i < W * H; i++) {
+      let most = 0;
+      for (let c = 0; c < CHANNELS - 1; c++) most = Math.max(most, Math.abs(on.data[i * CHANNELS + c]! - off.data[i * CHANNELS + c]!));
+      if (most >= more.marks.least) { mark[i] = 1; markPx++; }
+    }
+    // a place in L of the still is the pixel of the floor's picture it falls in; a box is every pixel it touches
+    const pxOf = (l: number, from: number): number => Math.floor(l * px + from);
+    markAt = {
+      place: (x, y) => { const u = pxOf(x, cutAt.x), v = pxOf(y, cutAt.y); return u >= 0 && v >= 0 && u < W && v < H && mark[v * W + u] === 1; },
+      box: (bx0, by0, bx1, by1) => {
+        const u0 = Math.max(0, pxOf(bx0, cutAt.x)), u1 = Math.min(W - 1, pxOf(bx1, cutAt.x)), v0 = Math.max(0, pxOf(by0, cutAt.y)), v1 = Math.min(H - 1, pxOf(by1, cutAt.y));
+        for (let v = v0; v <= v1; v++) for (let u = u0; u <= u1; u++) if (mark[v * W + u] === 1) return true;
+        return false;
+      },
+    };
+  }
   const frames: string[] = [];
   const lays = {
     add: (c: Call): void => {
@@ -1134,7 +1275,7 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
   app.renderer.render(app.stage);
   const pad = 1 + 2 * ICE.pad;
   return {
-    url: alone.toDataURL('image/png'), width: w, height: h, shapes, frames, tall: tallSaid,
+    url: alone.toDataURL('image/png'), width: w, height: h, shapes, frames, tall: tallSaid, gaveWay, markPx,
     box: { x: (box.cx - (box.w * pad) / 2) * px, y: (box.cy - (box.h * pad) / 2) * px, w: box.w * pad * px, h: box.h * pad * px },
     place: { x: at.x * px, y: at.y * px },
     floorAt: cutAt ?? { x: -under.position.x, y: -under.position.y },
@@ -1281,7 +1422,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, standIn, where, show, png,
+  load, floorOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
