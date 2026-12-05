@@ -19,7 +19,7 @@ import { NO_KIT } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
 
 /** The call the painter makes of a renderer, as a renderer of the library takes it. */
-interface Call { container: Container; target: Texture; destroyedAtCall: boolean }
+interface Call { container: Container; target: Texture; destroyedAtCall: boolean; /** The target's size when it was given (it is let go after). */ size: [number, number] }
 
 describe('the painter\'s programs are made before a ride', () => {
   type Paint = typeof import('../../src/ui/paint');
@@ -34,6 +34,8 @@ describe('the painter\'s programs are made before a ride', () => {
     pixi = await import('pixi.js');
     paint = await import('../../src/ui/paint');
     kit = paint.kitOf(NO_KIT, null);
+    // A filter of the canvas asks for a card when it is made, to learn how fine it counts; node has none, and the filter then takes the least.
+    pixi.DOMAdapter.set({ ...pixi.DOMAdapter.get(), createCanvas: () => ({ getContext: () => null }) as unknown as ReturnType<ReturnType<typeof pixi.DOMAdapter.get>['createCanvas']> });
   });
 
   /** A renderer that notes what it is given to draw, and what stood in it when it was given. */
@@ -42,7 +44,7 @@ describe('the painter\'s programs are made before a ride', () => {
       calls: [] as Call[],
       seen: [] as { filters: string[]; masked: number; unbatched: number }[],
       render: (options: { container: Container; target: Texture }): void => {
-        out.calls.push({ container: options.container, target: options.target, destroyedAtCall: options.container.destroyed || options.target.destroyed });
+        out.calls.push({ container: options.container, target: options.target, destroyedAtCall: options.container.destroyed || options.target.destroyed, size: [options.target.source.width, options.target.source.height] });
         const all: Container[] = [];
         const walk = (one: Container): void => { all.push(one); for (const child of one.children) walk(child); };
         walk(options.container);
@@ -81,8 +83,8 @@ describe('the painter\'s programs are made before a ride', () => {
     const renderer = rendererOf();
     await drawnBy(new paint.ScreenPainter(kit), renderer);
     expect(renderer.calls[0]!.target).toBeInstanceOf(pixi.Texture);
-    expect(renderer.calls[0]!.target.source.width).toBeGreaterThan(0);
-    expect(renderer.calls[0]!.target.source.height).toBeGreaterThan(0);
+    expect(renderer.calls[0]!.size[0]).toBeGreaterThan(0);
+    expect(renderer.calls[0]!.size[1]).toBeGreaterThan(0);
   });
 
   it('the picture is not drawn inside the drawing that told of the renderer: it comes after it', () => {

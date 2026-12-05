@@ -25,7 +25,7 @@
 // LIT (the record's `hl`, src/ui/lit.ts): a word in one colour whose item carries `hl` is drawn twice at one
 // place, in its own colour and in the `hl` colour, and each is shown where its letters are (`LitWord`): no
 // letter moves, each letter is drawn in one colour as any word is, and the shadow is the word's.
-import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
+import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
@@ -903,6 +903,77 @@ export function ringLines(focus: Rect, width: number, round: boolean = false): {
   return { gold, dark };
 }
 
+/**
+ * EVERY PROGRAM OF THE PAINTER IS MADE BEFORE A RIDE (the lead's ruling of Dec 4, 2026, 11:29 PM MT: "(a) every
+ * program made before a ride (colour matrix, blur, mask, unbatched shape; at the painter's first show on the
+ * Title): YES, yours, paint.ts, red first, moves no picture"; the packs' order, NO WAIT INSIDE A RIDE: "nothing
+ * a ride can show ... is loaded or made at its first showing").
+ * MEASURED before it (the built page, the stored ride la1-1-all-seed-0, the software card, by the clock): the
+ * first Level up's second picture took 847 ms of script in the wide window, 949 on the iPad and 1,095 on the
+ * upright phone; 649, 829 and 975 ms of it were the making of ONE program of the card, the colour matrix's
+ * (a part in a state, an inked icon), which the painter first asked for there. Live it was made at the first
+ * picture of a Pause instead (384 ms), with the program of a shape the library does not batch. The program
+ * itself is 14 to 50 ms (the same card, a canvas a quarter the size): the rest is its first question to the
+ * card, which the library asks at once and which waits for every picture still in the card's queue.
+ * On: at the first drawing of a renderer that draws a painter's root (the library's `Container.onRender`, which
+ * gives the renderer), the painter gives that renderer `warmPicture` to draw into a texture of its own, off
+ * the screen, in the turn after that drawing; both are let go then. Once a renderer. Nothing of it is a child
+ * of a painter's root and nothing is drawn onto the canvas, so no picture of a screen moves. Off: each program
+ * is made in the frame that first draws a thing of its kind, as before.
+ * NOT CURED HERE: a card that loses its programs (a lost context) makes each again at its first use.
+ */
+export const PROGRAMS_BEFORE_A_RIDE = true;
+
+/** What the painter asks of the page's renderer: a thing drawn into a texture (the library's own `render`). */
+export interface DrawsOff { render(options: { container: Container; target: Texture }): void }
+
+/** The side of the texture the programs' picture is drawn into, in px, and the side of its things (a size of this drawing alone, no number of the game). */
+const WARM_PX = 16;
+const WARM_THING_PX = 4;
+
+/**
+ * One of each thing the painter draws by a program of the card other than the library's batch: a part under a
+ * colour matrix and a blur (`inState`, an icon's ink), a thing masked by a picture's alpha (`Shaped`, `Faded`,
+ * a lit word), and a shape the library does not batch (a screen's many shapes in one `Graphics`).
+ */
+export function warmPicture(): Container {
+  const picture = new Container();
+  const thing = (): Sprite => {
+    const one = new Sprite(Texture.WHITE);
+    one.position.set(WARM_THING_PX, WARM_THING_PX);
+    one.setSize(WARM_THING_PX, WARM_THING_PX);
+    return one;
+  };
+  const inState = thing();
+  inState.filters = [new ColorMatrixFilter(), new BlurFilter({ strength: 1 })];
+  const masked = thing();
+  const by = thing();
+  masked.addChild(by);
+  masked.addEffect(new AlphaMask({ mask: by }));
+  const shape = new Graphics();
+  shape.context.batchMode = 'no-batch';
+  shape.rect(WARM_THING_PX, WARM_THING_PX, WARM_THING_PX, WARM_THING_PX).fill({ color: WHOLE });
+  picture.addChild(inState, masked, shape);
+  return picture;
+}
+
+/** The renderers that have drawn the programs' picture: each once. */
+const WARMED = new WeakSet<object>();
+
+/** The first drawing of a renderer: the programs' picture is drawn by it in the turn after (never inside a drawing). */
+function warm(renderer: unknown): void {
+  if (!PROGRAMS_BEFORE_A_RIDE || typeof renderer !== 'object' || renderer === null || WARMED.has(renderer)) return;
+  WARMED.add(renderer);
+  if (typeof (renderer as Partial<DrawsOff>).render !== 'function') return;
+  queueMicrotask(() => {
+    const picture = warmPicture();
+    const target = RenderTexture.create({ width: WARM_PX, height: WARM_PX });
+    try { (renderer as DrawsOff).render({ container: picture, target }); } catch { /* each program is made at its first use, as before */ }
+    picture.destroy({ children: true });
+    target.destroy(true);
+  });
+}
+
 export class ScreenPainter {
   readonly root = new Container();
   private key = '';
@@ -928,6 +999,8 @@ export class ScreenPainter {
     this.unwatch = kit.watch?.(() => { if (this.shown !== null) this.show(...this.shown); });
     this.turn = kit.turn?.() ?? 0;
     PAINTERS.add(this);
+    // The renderer that draws this root makes the painter's programs at its first drawing (`PROGRAMS_BEFORE_A_RIDE`).
+    this.root.onRender = warm;
   }
 
   /**
