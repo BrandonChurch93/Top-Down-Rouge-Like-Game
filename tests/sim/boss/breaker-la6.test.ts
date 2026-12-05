@@ -11,6 +11,7 @@ import type { Crack } from '../../../src/sim/boss/breaker-la6';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
 import { bossBody, bossFixture, enter, hazard, hit, inside, laneOf, momentOf, moments, own, phaseLog, planNumber, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
+import { landings } from './role-helpers';
 
 /**
  * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
@@ -164,6 +165,38 @@ describe('Cracked Step Plates: the crack (LA6-ashen-citadel.md l.28)', () => {
     const strikes = landMult(lordLevel ? 'lord_hit_land_mult' : 'boss_hit_land_mult', land);
     expect(h.raw).toBeCloseTo(n('graze') * (1 + n('level_dmg_step') * (level - 1)) * (1 + n('land_dmg_step') * (land - 1)) * strikes);
     expect(inside(h.shape, middle(lane))).toBe(true);
+  });
+
+  it('"Graze once per second inside" (l.28): the crack is lingering ground, with the data\'s one clock, lingering_ground_every_s, and a group of its own', () => {
+    const f = behemoth();
+    runCharge(f);
+    const h = hazardOf(f, cracks(f)[0]!)!;
+    expect(h.again).toEqual({ every: T(f, 'lingering_ground_every_s') });
+    expect(h.group).toBe(h.id);
+  });
+
+  it('a rider held in the crack through its hot time takes the Grazes that clock allows and no more: one as it is laid, then one a clock\'s length', () => {
+    const f = behemoth();
+    runCharge(f);
+    const h = hazardOf(f, cracks(f)[0]!)!;
+    const every = T(f, 'lingering_ground_every_s');
+    // A clock of one tick could not be told from none.
+    expect(every).toBeGreaterThan(1);
+    const allowed: number[] = [];
+    for (let t = h.liveAt; t < h.endAt; t += every) allowed.push(t);
+    expect(allowed).toHaveLength(Math.ceil(T(f, 'behemoth.crack_hot_s') / every));
+    // The rider's own reading of a hazard that stays (role-helpers.ts, landings): he touches it on every tick.
+    expect(landings([h], h.liveAt, h.endAt, () => [h])).toEqual(allowed);
+  });
+
+  it('the next Charge\'s crack has a clock of its own: its group is its own mark', () => {
+    const f = behemoth();
+    runCharge(f);
+    const first = hazardOf(f, cracks(f)[0]!)!.id;
+    until(f, () => cracks(f).length === 2, 'the next Charge\'s crack');
+    const next = hazardOf(f, cracks(f)[1]!)!;
+    expect(next.id).not.toBe(first);
+    expect(next.group).toBe(next.id);
   });
 
   it('it burns to the end of its hot time and never after: the mark is spent on that tick, and the plate is cooled behemoth.plate_cool_s later', () => {
