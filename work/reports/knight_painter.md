@@ -1,6 +1,6 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
-## Dec 5, 2026, 6:16 AM MT (clock read 6:15:26 AM and again before the commit): KNIGHT T47, the branch merged with main 5c604899 (T46's landing), the ride's view handed `bar`
+## Dec 5, 2026, 6:15 AM MT (clock read 6:15:48 AM before the commit): KNIGHT T47, the branch merged with main 5c604899 (T46's landing), the ride's view handed `bar`
 
 - THE LEAD'S ORDER (3:29 AM, again 6:08 AM): `merge it, run the wall ride and ride-view against the riders' new rideWindows, and hand in ONE sha for T47`.
 - THE MERGE: 92cbcd3b, main 5c6048991dc6201c6fff1fdd63265e876e0c529c into `agent/bodies-q4-sheet` (4b6f4bc5, which holds 822105f3); no conflict.
