@@ -3,6 +3,44 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## THE LORDS' STAGE READERS, FOR T44 (written Dec 4, 10:11 PM MT by my clock)
+
+THE SHA: agent/scene-stages `78a66a822308b4f6a5e4f3bf1b115987a9b81140` = R116 d9197d46 + the readers
+`d0a182272d0e6f0b90738d3b01d853e302c22c34` + the merge of main e72159e37b65f10ae78241cfa8d759b338da1fe3 (t43
+landed; the merge ends with the trailer). Handed in by mail at 10:11 PM. MANIFEST not moved by me.
+
+- THE ORDER (the lead, 8:04 PM): "a lord in a break or dying must draw as the fight draws: the ring kept at its
+  place, the arena item in the fight's form ... both lines hold break and dying with fight, red first by a test
+  that lays a snapshot in each stage by hand ... No draw may change while the switch is off".
+- WHAT: src/scenes/level/kinds.ts `drawnStage(stage)`: 'break' and 'dying' say 'fight'; 'warning', 'fight' and 'dead'
+  as they are. model.ts reads it where the ring's last drawn place is kept for the band (ringSeen) and where the
+  arena's item takes its form. table.ts unchanged: the item never says break or dying, so ARENA_STAGES stays
+  warning, fight, dead (the lords' builder named that line; no change is needed there).
+- STATED (read): the scene's other readers of the stage (model.ts, the ring's shown spot, the going's end, the
+  lord's ring wall; lord-props.ts) test 'warning' or 'dead' alone and hold through both stages as written. The
+  lords' frame sends bossKilled at the END of dying, with the stage 'dead' (src/sim/boss/lords/frame.ts, finish),
+  so the band's fade starts there and the ring stands through the death's seconds.
+- RED FIRST, MEASURED: tests/scenes/level/lord-stages.test.ts, 5 tests, TEST_MS 60,000. With drawnStage saying the
+  stage as it is: 5 failed of 5 (out/work/scene/stages/red1.json). With the form alone: 4 failed of 5, each at the
+  death's picture, the band left where the fight's first tick drew the ring (red2.json). Then 5 of 5 (green1.json).
+  The test lays the demo's fight locked off the knight, one tick of the fight, three ticks held in the stage with
+  the shown spot gliding, then the death; with the role 'lord' and with none; in the three windows of Phase 1; and
+  holds every list equal to the same ticks held in 'fight'.
+- NO DRAW CHANGES WITH THE SWITCH OFF. MEASURED: drawnStage gives the same word for the three stages written today
+  (the test's first case); tests/scenes/level and no-clock, 83 files, 495 passed, 0 failed before the merge
+  (quick1.json); with main merged and the floors', the sheets' and the contract's new test beside: 103 files, 695
+  passed, 0 failed (quick2.json). STATED: src/sim/boss/lords/seam.ts l.158 is the one line of src/sim that writes
+  'break' or 'dying', behind LORD_WRITES_BREAK_AND_DYING_STAGES (false, l.126). No ride of a lord was run.
+- THE WHOLE RUN on 78a66a82, alone, `nice -n 15 npm test; nice -n 15 npm run build`, 9:34:02 to 10:10:58 PM: 1129
+  files, 1129 passed, 0 failed; 17682 tests passed, 0 failed, 6 expected fail, 78 skipped, 15 todo; tsc 0; build
+  exit 0, dist 3657 files, 119268799 B. Disk free 7.6 GB after it. Beside it: reading, drafts under out/work/, one
+  low mail (to the sample mapper). No tree edit.
+- A RUN THROWN AWAY: a whole run on d0a18227 started 9:23:14 PM was stopped by hand at 9:31:30 PM, when the lead's
+  mail of 9:30 PM named the landed main; nothing of it is claimed.
+- PICKS: 129, none new.
+- A FAULT OF MINE: the low mail to the sample mapper was stamped 9:36 PM with no clock read; it was about 9:34 PM.
+- NOT DONE: no still (the picture of a break is the picture of the fight, by the test); the three owed measures.
+
 ## R116, THE FEET OF A MAP'S WALLS UNDER THE DANGER MARKS, FOR T44 (written Dec 4, 9:18 PM MT by my clock)
 
 THE SHA: agent/scene-r116 `d9197d46eda785e2800872291f7f9bee8ddbf9fa`, three commits over my R124 head
