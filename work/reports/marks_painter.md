@@ -3,6 +3,58 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## What the pale line costs: the batches and a picture's time at each window's cap, with the page's stand-in (Dec 5, 2026, 12:03 to 12:45 AM MT)
+
+For kit/addenda/029-the-pale-line-of-a-danger-mark.md rule 10 ("the batches and the frame's time at each
+window's cap with marks live, beside the same without the line"), which MADE.txt held as UNKNOWN. No code of
+the game is changed: a lay of the dev page red first, the page's counters, a tool, a json, this section. No
+whole run (none is owed for a tree with no code of the game changed).
+
+1. RED FIRST: `tests/world/marks/pack-every.test.ts` (e18c6b4a, 10 of 10 red), then the lay `every` of
+   `dev/pack-state.ts` (10 of 10 green): the cap of bodies where the densest pack stands and a mark of EVERY
+   body, the land's smallest, each at its maker's place and its maker's own (Hazard.ownerId). More lines
+   than a state of play holds: a bound from above, no picture of the game. `pack-still.mjs --lay every`
+   draws it (looked at once: 300 cones and 300 lines over the pack; not committed, it is no proof of a look).
+2. THE PAGE (`dev/pack.ts`): the card's calls counted (drawElements, drawArrays and the instanced two, after
+   the habit of the scene's flash page); `packDev.draw(n)`, `drawOnly(n)`, `nothing()`, `setLine(line)`,
+   `setView(show)`, `linesSeen`.
+3. THE TOOL `dev/line-cost.mjs` (after the scene's flash proof): the page BUILT and served, each window at its
+   cap by name, the two ways in turns of 10 pictures, each picture timed from outside less what a call into
+   the page costs; the proof by read-back that the two ways' pictures differ, or the tool ends 1. Without
+   `--game` the line is the page's stand-in; with `--game` it is the game's own (the scene's second item,
+   the view's `laidBox`) beside `lineGame('off')`, and the tool refuses a tree whose scene lists none.
+   A FAULT OF THE TOOL FOUND AND MENDED, said plainly: built in chunks the page never started and gave no
+   error (it waits at its top for the stage and the packs, and a chunk loaded later read the page's own
+   chunk); the tool builds the page as one file.
+4. MEASURED, 12:12 to 12:36 AM MT, nothing beside it on this machine, Chromium 159.0.8154.6 headless,
+   SOFTWARE drawing (no graphics card), 120 pictures a way; no line / with the line:
+
+| window | load | bodies | marks live | draws a picture, no line / line | indices, no line / line | a picture's time ms, median, no line / line | the 95th | the worst | the scene's draw alone ms, median |
+|---|---|---|---|---|---|---|---|---|---|
+| wide 1920x1080 | dense | 300 | 1 | 3 / 3 | 7,176 / 7,518 (+342) | 256.4 / 258.0 (+1.6) | 286.2 / 282.7 | 318.1 / 395.1 | 0.97 / 1.12 (+0.15) |
+| wide 1920x1080 | every | 300 | 300 | 601 / 601 | 260,130 / 353,730 (+93,600) | 460.9 / 488.0 (+27.1) | 500.8 / 524.0 | 546.8 / 646.6 | 3.05 / 7.90 (+4.85) |
+| wide 1920x1080 | pair | 24 | 2 | 5 / 5 | 5,766 / 7,230 (+1,464) | 236.2 / 236.9 (+0.7) | 267.7 / 270.1 | 306.8 / 295.5 | 0.47 / 0.47 (-0.00) |
+| ipad 2048x1536 | dense | 220 | 1 | 3 / 3 | 5,694 / 6,036 (+342) | 378.4 / 375.4 (-3.1) | 395.1 / 404.5 | 447.0 / 471.3 | 0.92 / 1.29 (+0.37) |
+| ipad 2048x1536 | every | 220 | 220 | 441 / 441 | 190,968 / 259,608 (+68,640) | 588.8 / 617.9 (+29.1) | 639.6 / 664.0 | 692.0 / 731.2 | 2.58 / 6.03 (+3.46) |
+| ipad 2048x1536 | pair | 24 | 2 | 5 / 5 | 5,724 / 7,188 (+1,464) | 366.7 / 364.1 (-2.6) | 393.2 / 404.2 | 440.4 / 452.6 | 0.28 / 0.32 (+0.04) |
+| phoneUpright 1179x2556 | dense | 150 | 1 | 3 / 3 | 4,434 / 4,776 (+342) | 351.4 / 347.5 (-3.9) | 389.2 / 375.2 | 425.0 / 417.3 | 0.90 / 0.95 (+0.05) |
+| phoneUpright 1179x2556 | every | 150 | 150 | 301 / 301 | 130,488 / 177,288 (+46,800) | 488.6 / 509.8 (+21.2) | 541.4 / 556.8 | 605.5 / 654.5 | 1.85 / 5.42 (+3.57) |
+| phoneUpright 1179x2556 | pair | 24 | 2 | 5 / 5 | 5,724 / 7,188 (+1,464) | 343.5 / 345.6 (+2.0) | 382.2 / 376.5 | 476.9 / 471.2 | 0.28 / 0.26 (-0.02) |
+| phoneSideways 2556x1179 | dense | 150 | 1 | 3 / 3 | 4,476 / 4,818 (+342) | 346.5 / 350.5 (+4.0) | 375.9 / 410.0 | 432.1 / 444.0 | 0.78 / 1.10 (+0.32) |
+| phoneSideways 2556x1179 | every | 150 | 150 | 301 / 301 | 130,530 / 177,330 (+46,800) | 484.2 / 500.6 (+16.4) | 519.2 / 539.6 | 557.6 / 692.9 | 1.85 / 4.63 (+2.78) |
+| phoneSideways 2556x1179 | pair | 24 | 2 | 5 / 5 | 5,766 / 7,230 (+1,464) | 337.4 / 337.4 (+0.0) | 368.1 / 362.0 | 425.5 / 371.6 | 0.32 / 0.34 (+0.01) |
+
+   READ: the line adds NO draw at any window or load, the bound of 150 to 300 lines too; indices alone (342
+   for one cone, 1,464 for a ring and a lane). At the loads of play a picture's time differs by -3.9 to
+   +4.0 ms of 236 to 379: under the measure's own spread. At the bound +16 to +29 ms (3 to 6 of 100); the
+   scene's draw alone +2.8 to +4.8 ms there, 0.00 to 0.37 ms at the loads of play.
+   ALSO SEEN, not the line's: a mark is two draws of its own (150 marks, no body: 301 draws).
+   NOT MEASURED: the game's own line (R123 not landed: `--game` then); a graphics card; a phone. A picture
+   of software drawing says nothing of a frame's time on a card: UNKNOWN.
+   Facts: `assets-src/marks/proof/line-cost-standin-main-f66c178e-measured.json`; MADE.txt's entry on top.
+5. MEASURED on the tree of this section: tsc exit 0; tests/world/marks 30 files passed, 0 failed, 1,089
+   tests passed, 0 failed (the measure had ended; nothing ran beside it).
+
 ## The sheets of MARKS 22 again on the landed main of T44; the page's views of the game's own line, rehearsed (Dec 4, 2026, 11:40 PM to Dec 5, 12:03 AM MT)
 
 For the lead's words of 8:59 PM and 11:50 PM MT (T44 landed at 11:49 PM MT: main f66c178e; "YOURS: the sheets

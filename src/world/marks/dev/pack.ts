@@ -24,6 +24,8 @@ import { makerIn } from './maker';
 import { rimOver, rimsLaid } from './rim-over';
 import type { RimShow } from './rim-over';
 import type { RimLine } from './rim';
+import { lineGame, linesSeen } from './line-game';
+import type { LineShow } from './line-game';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -71,6 +73,21 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   };
 }
 
+// The card's calls, counted (dev/line-cost.mjs: the batches of a picture, addendum 029 rule 10): every draw
+// the page asks of the card, and the indices it draws, after the habit of the scene's own flash page.
+const calls = { draws: 0, indices: 0 };
+{
+  const g = stage.gl as WebGL2RenderingContext;
+  const de = g.drawElements.bind(g);
+  g.drawElements = (m, c, t, o) => { calls.draws++; calls.indices += c; de(m, c, t, o); };
+  const da = g.drawArrays.bind(g);
+  g.drawArrays = (m, f, c) => { calls.draws++; calls.indices += c; da(m, f, c); };
+  const dei = g.drawElementsInstanced.bind(g);
+  g.drawElementsInstanced = (m, c, t, o, n) => { calls.draws++; calls.indices += c * n; dei(m, c, t, o, n); };
+  const dai = g.drawArraysInstanced.bind(g);
+  g.drawArraysInstanced = (m, f, c, n) => { calls.draws++; calls.indices += c * n; dai(m, f, c, n); };
+}
+
 const packDev = {
   width, height, shared, land,
   faults: (): readonly string[] => door.faults(),
@@ -78,6 +95,43 @@ const packDev = {
   /** How many rims the cure's line laid over the bodies since the page began. */
   rimsLaid,
   load,
+  /**
+   * The line of the loaded state from now on, with no new load: the page's stand-in (`pale`, `whole`: the
+   * mark's maker read from the state) or none (null: the picture as the game draws it).
+   */
+  setLine(line: RimLine | null): void {
+    if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
+    const state = shown;
+    rimOver(line, (mark) => makerIn(state, mark), 'line');
+  },
+  /** The game's own line shown the page's way from now on (dev/line-game.ts), or as the game lays it (null). */
+  setView(show: LineShow | null): void {
+    if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
+    const state = shown;
+    lineGame(show, (mark) => makerIn(state, mark));
+  },
+  /** How many second items of a danger mark (R123) reached the page while a view was set. */
+  linesSeen,
+  /** `n` pictures drawn, each to its end on the card; the draws and the indices of the last one. */
+  draw(n: number): { draws: number; indices: number } {
+    if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
+    let last = { draws: 0, indices: 0 };
+    for (let i = 0; i < n; i++) {
+      const before = { ...calls };
+      scene.draw(shown, 0.5);
+      stage.renderer.render(top);
+      finish(stage);
+      last = { draws: calls.draws - before.draws, indices: calls.indices - before.indices };
+    }
+    return last;
+  },
+  /** The scene's draw alone, `n` times: the list made and laid, nothing asked of the card. */
+  drawOnly(n: number): void {
+    if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
+    for (let i = 0; i < n; i++) scene.draw(shown, 0.5);
+  },
+  /** Nothing: what a call into the page costs by itself. */
+  nothing(): number { return 0; },
   /** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */
   png(): string {
     if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
