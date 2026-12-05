@@ -1,5 +1,5 @@
 {
- "tree": "TREE: 6bb44465f2ec01e4ecb65f83a96c34ba8102e548, with 3 uncommitted file(s) of src/ or assets-src/",
+ "tree": "TREE: d5a584a0896a58311216cf0a64c8b20a333e3616, no uncommitted file of src/ or assets-src/",
  "drawnL": 0.7,
  "every": 3,
  "stepHz": 60,
@@ -1953,19 +1953,19 @@
  "sheets": [
   {
    "sheet": "Dusk Knight - Camp Looter played by his painter tick by tick on land 1's painted floor beside EN2-5 (main c2535c66), part 1 of 4, wide at 100 percent - 2674x2461.jpg",
-   "bytes": 2055162
+   "bytes": 2054178
   },
   {
    "sheet": "Dusk Knight - Camp Looter played by his painter tick by tick on land 1's painted floor beside EN2-5 (main c2535c66), part 2 of 4, upright phone at 100 percent - 3178x2774.jpg",
-   "bytes": 2555622
+   "bytes": 2554340
   },
   {
    "sheet": "Dusk Knight - Camp Looter played by his painter tick by tick on land 1's painted floor beside EN2-5 (main c2535c66), part 3 of 4, wide at 300 percent - 2514x3674.jpg",
-   "bytes": 2838522
+   "bytes": 2837409
   },
   {
    "sheet": "Dusk Knight - Camp Looter played by his painter tick by tick on land 1's painted floor beside EN2-5 (main c2535c66), part 4 of 4, wide at 300 percent - 1888x946.jpg",
-   "bytes": 675230
+   "bytes": 674712
   }
  ]
 }

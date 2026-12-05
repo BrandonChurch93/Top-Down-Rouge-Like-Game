@@ -54,11 +54,12 @@ R = L.R
 NAME, REF, MAIN, FLOOR_MAIN = L.NAME, L.REF, L.MAIN, L.FLOOR_MAIN
 SHOWN = ('wide', 'phoneUpright')
 ZOOM = 3
-EDGE = 0.5            # the floor shown round a sweep, in drawn lengths
+EDGE = 1.0            # the floor shown round a sweep, in drawn lengths
 PAD = R.PAD
 WORK = 'out/work/bodies/crow-lane'
 APART_SHARE = (math.sqrt(5) - 1) / 2   # clip.ts, APART_SHARE
 HEADINGS = {'right': (1, 0), 'left': (-1, 0), 'down': (0, 1), 'up': (0, -1)}
+LOOSE_SHARE = math.sqrt(2) - 1         # the sheet's own: a second share that never repeats, for how far a loose body is drawn off its place
 TURNS = {'right': 0, 'down': 3, 'left': 2, 'up': 1}   # quarter turns of np.rot90 (against the clock) that turn a mark heading right
 
 
@@ -124,8 +125,11 @@ def crow_keys(px_l, drawn_l):
     return out
 
 
-def sweep_cell(still, at, px_l, size, heading, lift_l, bodies, shadow, mark, width_l, r_l, drawn_l, one):
-    """One sweep on a cut of the floor with the lane under it. `bodies`: the keys of one crow (`one`) or the one flock picture."""
+def sweep_cell(still, at, px_l, size, heading, lift_l, bodies, shadow, mark, width_l, r_l, drawn_l, one, loose=False):
+    """One sweep on a cut of the floor with the lane under it. `bodies`: the keys of one crow (`one`) or the one flock picture.
+    `loose`: THE OFFER AGAINST THE GRID (not built, the sheet's own stand-in): every body and its shadow are drawn off the
+    body's place by its id, as far as its own body radius at the most (the way by the id times the golden share of a
+    turn, how far by the root of the id times LOOSE_SHARE's fraction, so the bodies fill their rounds evenly)."""
     dx, dy = HEADINGS[heading]
     columns = max(1, int(width_l // (2 * r_l)))
     ranks = (size - 1) // columns + 1
@@ -159,6 +163,9 @@ def sweep_cell(still, at, px_l, size, heading, lift_l, bodies, shadow, mark, wid
         else:
             head = h - (EDGE * drawn_l + drawn_l / 2) * px_l if dy > 0 else (EDGE * drawn_l + drawn_l / 2) * px_l + drawn_l * px_l
             gx, gy = cx - dy * across * px_l, head - dy * back * px_l
+        if loose:
+            turn, far = 2 * math.pi * ((i + 1) * APART_SHARE % 1), r_l * math.sqrt((i + 1) * LOOSE_SHARE % 1) * px_l
+            gx, gy = gx + far * math.cos(turn), gy + far * math.sin(turn)
         spots.append((gy, gx, i + 1))
     for gy, gx, body_id in sorted(spots):
         out.alpha_composite(shadow, (round(gx - shadow.width / 2), round(gy - shadow.height / 2)))
@@ -199,8 +206,8 @@ def main():
                        'shadowPx': [shadow.width, shadow.height], 'lane': {k: meta[k] for k in ('lengthL', 'radiusL', 'parts', 't', 'look', 'edge')}, 'floor': {p: {'atPx': list(v[1:]), 'luminance': v[0]} for p, v in found.items()}}
         said.append(f'{S.WINDOWS[w]} ({px_l:.2f} px a L, zoom {zoom:.2f}): the plan\'s length {drawn_l * px_l:.1f} px; the crow\'s three keys, length x span: {", ".join(f"{b[2] - b[0]}x{b[3] - b[1]}" for b in boxes)} px; the approved flock {flock.width}x{flock.height} px; the shadow {shadow.width}x{shadow.height} px')
 
-        def cell(size, heading, lift, one, place):
-            return sweep_cell(still, found[place][1:], px_l, size, heading, lift, keys if one else [flock], shadow, mark, width_l, r_l, drawn_l, one)
+        def cell(size, heading, lift, one, place, loose=False):
+            return sweep_cell(still, found[place][1:], px_l, size, heading, lift, keys if one else [flock], shadow, mark, width_l, r_l, drawn_l, one, loose)
 
         # 1. one crow a body beside nine a body, both sizes
         row, big = [], []
@@ -216,6 +223,19 @@ def main():
                                   f'WIDE at {ZOOM}00 percent, nearest pixel. THE SWEEP OF {size}, heading right over its lane, on the darkest place of the floor', ImageFont.load_default(size=26)))
         parts['100'].append(titled(R.row_of(row), f'{S.WINDOWS[w].upper()} at 100 percent, {px_l:.2f} px a L. THE SWEEP as the rules form it, heading right over its lane, hung its drawn length: ONE CROW A BODY beside NINE A BODY, on the darkest place of the floor', head))
         parts['300'] += big
+        # 1b. the offer against the grid: the same sweeps, every body drawn off its place by its id
+        row, big = [], []
+        for size in (small, large):
+            a = cell(size, 'right', drawn_l, True, 'darkest')[0]
+            b = cell(size, 'right', drawn_l, True, 'darkest', True)[0]
+            if (np.asarray(a) == np.asarray(b)).all():
+                sys.exit(f'STOPPED, no sheet written: {w}: the sweep of {size} in its ranks and drawn loose are one picture')
+            row += [captioned(a, [f'{size} bodies, IN THEIR RANKS', 'as the rules place them'], font), captioned(b, [f'{size} bodies, DRAWN LOOSE', 'off its place by its id'], font)]
+            if w == 'wide':
+                big.append(titled(R.row_of([captioned(c.resize((c.width * ZOOM, c.height * ZOOM), Image.NEAREST), [t], ImageFont.load_default(size=22)) for c, t in ((a, f'{size} bodies, IN THEIR RANKS'), (b, f'{size} bodies, DRAWN LOOSE (the offer)'))]),
+                                  f'WIDE at {ZOOM}00 percent, nearest pixel. THE OFFER AGAINST THE GRID, the sweep of {size}: in its ranks beside drawn loose', ImageFont.load_default(size=26)))
+        parts['100'].append(titled(R.row_of(row), f'{S.WINDOWS[w].upper()} at 100 percent. THE OFFER AGAINST THE GRID (not built): one crow a body IN ITS RANKS beside DRAWN LOOSE, each body and its shadow off its place by its id, a body radius at the most', head))
+        parts['300'] += big
         if w != 'wide':
             continue
         # 2. the four headings
@@ -228,17 +248,17 @@ def main():
         words = {'right': 'RIGHT: as painted', 'left': 'LEFT: mirrored', 'down': 'DOWN: turned a quarter', 'up': 'UP: turned a quarter'}
         parts['100'].append(titled(R.row_of([captioned(c, [words[hd], 'the shadow not turned'], font) for hd, c in cells.items()]),
                                    f'WIDE at 100 percent. THE FOUR HEADINGS of a sweep of {small}, one crow a body, on the palest place of the floor', head))
-        parts['300'].append(titled(R.row_of([captioned(c.resize((c.width * ZOOM, c.height * ZOOM), Image.NEAREST), [words[hd] + '; the shadow not turned'], ImageFont.load_default(size=22)) for hd, c in cells.items()]),
+        parts['300'].append(titled(R.row_of([captioned(c.resize((c.width * ZOOM, c.height * ZOOM), Image.NEAREST), [words[hd], 'the shadow not turned'], ImageFont.load_default(size=22)) for hd, c in cells.items()]),
                                    f'WIDE at {ZOOM}00 percent, nearest pixel. THE FOUR HEADINGS of a sweep of {small}, one crow a body, on the palest place of the floor', ImageFont.load_default(size=26)))
         # 3. the two hangs
         hangs = [(hd, lift, cell(small, hd, lift, True, 'palest')[0]) for hd in ('right', 'down') for lift in (drawn_l, drawn_l / 2)]
         for (h1, l1, c1), (h2, l2, c2) in zip(hangs[::2], hangs[1::2]):
             if (np.asarray(c1) == np.asarray(c2)).all():
                 sys.exit(f'STOPPED, no sheet written: heading {h1}, the two hangs are one picture')
-        hang_words = [(f'heading {hd.upper()}', f'HUNG {"ITS DRAWN LENGTH" if lift == drawn_l else "HALF ITS DRAWN LENGTH"}: {lift * px_l:.1f} px over its shadow') for hd, lift, _ in hangs]
+        hang_words = [(f'heading {hd.upper()}', 'HUNG ITS DRAWN LENGTH' if lift == drawn_l else 'HUNG HALF OF IT', f'{lift * px_l:.1f} px over its shadow') for hd, lift, _ in hangs]
         parts['100'].append(titled(R.row_of([captioned(c, list(t), font) for (_, _, c), t in zip(hangs, hang_words)]),
                                    f'WIDE at 100 percent. THE TWO HANGS over the lane, a sweep of {small}, one crow a body, heading right and heading down, on the palest place of the floor', head))
-        parts['300'].append(titled(R.row_of([captioned(c.resize((c.width * ZOOM, c.height * ZOOM), Image.NEAREST), [', '.join(t)], ImageFont.load_default(size=22)) for (_, _, c), t in zip(hangs, hang_words)]),
+        parts['300'].append(titled(R.row_of([captioned(c.resize((c.width * ZOOM, c.height * ZOOM), Image.NEAREST), list(t), ImageFont.load_default(size=22)) for (_, _, c), t in zip(hangs, hang_words)]),
                                    f'WIDE at {ZOOM}00 percent, nearest pixel. THE TWO HANGS over the lane, a sweep of {small}, heading right and heading down', ImageFont.load_default(size=26)))
     takes = json.load(open(os.path.join(HERE, 'keys', 'index.json')))['sheets']
     common = [
@@ -247,7 +267,9 @@ def main():
         'THE LANE IS THE GAME\'S OWN MARK: the marks\' painter\'s parts for a lane of the card\'s width at the end of its tell (src/world/marks/dev/on-floor.ts), turned by the sheet for the other headings. The lane on the sheet is cut at the cell\'s edges; in the game it crosses the whole view.',
         f'ONE CROW A BODY: the three keys of the strike (burst, flat, upsweep) cut from ONE take of the single crow ({", ".join(takes)}), each at the plan\'s drawn length of a Fodder body, {drawn_l} L, beak to tail (a pick: the plan\'s table gives the class one length and says no side of it). Every body stands in the wingbeat at a share of the turn of its own by its id, so the wings do not beat as one. NINE A BODY: the approved {REF} (a cut of the approved sheet, NOT a take) on every body, {drawn_l} L along its larger side.',
         'THE HEADING is laid by code: right as painted, left mirrored, down and up turned a quarter. THE SHADOW is laid by code at the body\'s ground point, never turned, in the plan\'s shadow colour at the strength of shot_shadow_alpha. THE HANG is how far over its shadow a body is drawn: its drawn length (as the Rookery Gargoyle), or half of it.',
-        'MEASURED: ' + '. '.join(said) + '. Before a sheet was written: each pair of one crow and nine a body differs, the four headings differ, the two hangs differ.',
+        f'WHAT A FRESH EYE WOULD FAULT. ONE CROW A BODY: the rules place the bodies {2 * r_l:g} L apart along the way and {width_l / columns:.3f} L across, and a crow is {drawn_l} L long and wider than that across its open wings, so the crows lie over each other and the sweep reads as a grid, beak on tail. Hung its drawn length, the far rank is drawn over the lane\'s edge, off the band that hurts. NINE A BODY: at the game\'s size no crow reads; the sweep is dark bars.',
+        'THE OFFER AGAINST THE GRID (the painter\'s, NOT BUILT, asked of the lead): every body and its shadow drawn off the body\'s place by its id, a body radius at the most. No rule changes: the band alone hurts, a body\'s own place hurts nobody.',
+        'MEASURED: ' + '. '.join(said) + '. Before a sheet was written: each pair of one crow and nine a body differs, each pair in its ranks and drawn loose differs, the four headings differ, the two hangs differ.',
         f'THE CROW\'S KEYS are generated working pictures, NOT APPROVED (assets-src/body-la1-carrion-crow-swarm/RECIPE.md says each take\'s model). Made on main {MAIN}.',
         L.STATUS,
     ]
