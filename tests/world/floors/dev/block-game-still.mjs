@@ -25,6 +25,7 @@
 //              rules' solid): a still of each, named <window>-held-below.png and <window>-held-above.png, and of
 //              the block cracked where a lane ended at it meanwhile; FACTS says his place and the block's
 //   --pack dir the pack the page enters (default out/work/floors/assets; with --packed it is kept as it stands)
+//   --laned a,b,c  which ticks after a lane first ended at a block are drawn (default 0,1,6,24)
 //   --tell N   a still every N ticks of the Block Drop's tell (its mark stands, not yet live), and at its last tick;
 //              named b<mark>-tell-k, k the ticks before the mark is live; 0 or not given: none.
 // THE RIDE IS FOLLOWED TICK BY TICK: a still is made at every tick that is a moment of some block (so many ticks
@@ -65,7 +66,7 @@ const TELL = typeof a.tell === 'string' ? Number(a.tell) : 0;
  */
 const WAY = {
   awayL: typeof a.away === 'string' ? Number(a.away) : 1.6, angle: typeof a.angle === 'string' ? Number(a.angle) : Math.PI / 2, untilS: typeof a.seconds === 'string' ? Number(a.seconds) : 1200, lineTicks: 1800,
-  after: typeof a.after === 'string' ? a.after.split(',').map(Number) : [0, 6, 12, 18, 36, 120], before: [2, 1], laned: [0, 1, 6, 24], gone: [0, 1, 4, 8, 12, 16, 20, 24, 28, 32, 36, 48, 60, 90], ends: typeof a.ends === 'string' ? Number(a.ends) : 4,
+  after: typeof a.after === 'string' ? a.after.split(',').map(Number) : [0, 6, 12, 18, 36, 120], before: [2, 1], laned: typeof a.laned === 'string' ? a.laned.split(',').map(Number) : [0, 1, 6, 24], gone: [0, 1, 4, 8, 12, 16, 20, 24, 28, 32, 36, 48, 60, 90], ends: typeof a.ends === 'string' ? Number(a.ends) : 4,
 };
 
 function pack(extra) {
