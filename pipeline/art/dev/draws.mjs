@@ -19,6 +19,7 @@
 //                         counted and not handed to the card: the way takes minutes less in software drawing
 //   --gpu                 draw on the graphics card, not in software
 //   --out out/work/draws  where <label>.json is kept
+//   --still <file>        the window after the measure is written there as a PNG (not committed)
 // With --against <label>: the two records side by side, and exit 1 where this one is worse than that one by
 // more than --tenth (default 0.1) in the draw calls' mean or in the time at the 95th of a hundred.
 import { createHash } from 'node:crypto';
@@ -222,6 +223,8 @@ try {
   const got = await page.evaluate(([n, ms, only]) => window.__draws.measure(n, ms, only), [pictures, 1000 / rate, Boolean(a['finish-only'])]);
   const after = await page.evaluate(() => { const s = window.showcase.gameState(); return { bodies: s.enemies.length, tick: s.clock.tick }; });
   const still = got.still === null ? null : createHash('sha256').update(got.still).digest('hex');
+  // --still <file>: the window after the measure, as a PNG (two lays' windows are set pixel against pixel by it; never committed).
+  if (typeof a.still === 'string' && got.still !== null) writeFileSync(a.still, Buffer.from(got.still.slice(got.still.indexOf(',') + 1), 'base64'));
   const sorted = (k) => got.read.map((r) => r[k]).sort((x, y) => x - y);
   const atShare = (list) => list[Math.min(list.length - 1, Math.ceil(SHARE * list.length) - 1)];
   const mean = (list) => list.reduce((s, v) => s + v, 0) / list.length;
