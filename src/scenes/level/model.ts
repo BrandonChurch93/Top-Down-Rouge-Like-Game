@@ -11,7 +11,7 @@ import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftO
 import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight,
   STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
@@ -1716,7 +1716,7 @@ export class SceneModel {
     // ground danger mark under them reads"): over the danger marks, as that line has them, and under the
     // gems, the gold, the pickups and the chests, which nothing of the knight's should veil. To undo: move
     // this one call.
-    this.shapes(state, now, a, rx, ry, true);
+    this.shapes(state, now, a, rx, ry, SHAPE_LAYER.ground);
 
     // A revive's paint on the floor (kinds.ts, RING_REVIVE_FLOOR; the lead's order of Dec 3, 2026, 1:52 PM
     // MT: "They are floor paint: laid under every body"): under every body and the knight, over the ground
@@ -2007,6 +2007,16 @@ export class SceneModel {
     // him is not the cure if it hides him). MEASURED by the effects' painter: listed over him, a take's glint
     // lay on the horse's body when he rode down the screen. It rests on that word and on no plan line.
     // To undo: isTakeRing gives false.
+    // Before them, in the same pass, the knight's own steel pulse (its circle) and his frost breath (its
+    // sector), live and kept alike (kit/REQUESTS.md R124; the lead's order of Dec 4, 2026, 5:29 PM MT: "THE
+    // KNIGHT'S PICTURE IS DRAWN OVER HIS OWN STEEL PULSE AND HIS OWN FROST BREATH ... under the knight and
+    // over every enemy and its marks, after the bodies and their health marks, before the rider's item";
+    // kinds.ts, SHAPES_UNDER_THE_KNIGHT). "Known and wanted with it: the striking parts of winding bodies and
+    // the enemy shots then lie OVER the pulse and the breath."
+    // PICK (the order names the pass and not the order inside it; no plan line): the shapes first, the rings
+    // of a take over them, so that a take's small glint is not lost under a wave as wide as the pulse.
+    // To undo: the two lines change places.
+    this.shapes(state, now, a, rx, ry, SHAPE_LAYER.underKnight);
     for (const fx of this.effects) if (isTakeRing(fx)) this.effect(fx, flashNow, a, rx, ry);
 
     const r = this.item('rider', 0, rx, ry, this.riderR);
@@ -2108,11 +2118,12 @@ export class SceneModel {
 
     // The knight's weapons' shapes (R24), over the shots: those of the rules' list in its order (slot order),
     // then those that left it, kept on for the scene's short time. The shapes that lie on the ground are not
-    // among them: they were laid under the bodies (above; kinds.ts, GROUND_SHAPE_LOOKS).
+    // among them: they were laid under the bodies (above; kinds.ts, GROUND_SHAPE_LOOKS). Nor are the pulse's
+    // circle and the breath's sector: they were laid under the knight (above; R124).
     // PICK (no line of the plan orders a weapon's shape among the bodies; game-plan/BALANCE-feel.md l.326:
     // a solid never blocks "player weapons"): over the bodies, the knight and the shots, so that none hides
     // where a weapon hits; under the scene's own marks of a hit.
-    this.shapes(state, now, a, rx, ry, false);
+    this.shapes(state, now, a, rx, ry, SHAPE_LAYER.over);
 
     // The gold cue of each elite going off that this picture shows (kit/REQUESTS.md R36): an item of its own
     // on the kind `ring`, the look `going`, at his shown place, with his way, his radius and his form; `t`
@@ -2194,12 +2205,13 @@ export class SceneModel {
   }
 
   /**
-   * The knight's weapons' shapes of one layer: those that lie on the ground (`ground`), or the others. Those
-   * of the rules' list in its order (slot order), then those that left it, kept on for the scene's short time.
+   * The knight's weapons' shapes of one layer (shapeLayer): those that lie on the ground, those listed under
+   * the knight, or the others. Those of the rules' list in its order (slot order), then those that left it,
+   * kept on for the scene's short time. Every shape is of one layer and no other, so it is listed once.
    */
-  private shapes(state: State, now: number, a: number, rx: number, ry: number, ground: boolean): void {
+  private shapes(state: State, now: number, a: number, rx: number, ry: number, layer: ShapeLayer): void {
     for (const sh of state.shapes ?? NO_SHAPES) {
-      if (isGroundShape(sh.weapon) !== ground) continue;
+      if (shapeLayer(sh.weapon, sh.shape.kind) !== layer) continue;
       const seen = this.shapesSeen.get(sh.id);
       const kept = seen !== undefined && seen.tick === now;
       const it = this.item('shape', sh.id, 0, 0, 0);
@@ -2222,7 +2234,7 @@ export class SceneModel {
       it.t = span > 0 ? clamp01((now + a - sh.from) / span) : 1;
     }
     for (const [id, seen] of this.shapesSeen) {
-      if (seen.tick >= now || isGroundShape(seen.item.look) !== ground) continue;
+      if (seen.tick >= now || shapeLayer(seen.item.look, seen.item.shape) !== layer) continue;
       const from = seen.item;
       const it = this.item('shape', id, from.x, from.y, from.size);
       it.x2 = from.x2; it.y2 = from.y2; it.size2 = from.size2; it.angle = from.angle; it.arc = from.arc;
@@ -2746,6 +2758,22 @@ function holeOf(shape: HazardShape): DrawItem['hole'] {
   if (!isHoled(shape)) return undefined;
   const box = laneOf(shape.hole)!;
   return { x: box.x0, y: box.y0, x2: box.x1, y2: box.y1, size: box.r, size2: box.half ?? 0, angle: box.way ?? 0 };
+}
+
+/** The three places of the list a weapon's shape is listed at (list; shapes). */
+const SHAPE_LAYER = { ground: 'ground', underKnight: 'underKnight', over: 'over' } as const;
+type ShapeLayer = (typeof SHAPE_LAYER)[keyof typeof SHAPE_LAYER];
+
+/**
+ * The place of a weapon's shape of that look and that kind of geometry: on the ground under every body
+ * (kinds.ts, GROUND_SHAPE_LOOKS), under the knight and over the enemies (SHAPES_UNDER_THE_KNIGHT, R124), or
+ * over the bodies, the knight and the shots as every other shape is. A ground look is on the ground whatever
+ * its geometry, as before R124. The kind is the rules' own (WeaponShape.shape.kind), as the item keeps it
+ * for a kept shape.
+ */
+function shapeLayer(look: string, kind: string | undefined): ShapeLayer {
+  if (isGroundShape(look)) return SHAPE_LAYER.ground;
+  return isShapeUnderTheKnight(look, kind) ? SHAPE_LAYER.underKnight : SHAPE_LAYER.over;
 }
 
 /** True for the ring of a take: listed under the knight and over the enemies (list; kinds.ts, RINGS_OF_A_TAKE). */
