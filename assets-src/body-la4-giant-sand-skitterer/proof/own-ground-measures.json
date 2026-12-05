@@ -1,0 +1,129 @@
+{
+ "tree": "TREE: 1246ebcc2ac730e878ee4c8e175115dea9c5a198, no uncommitted file of src/ or assets-src/",
+ "approved": "references/approved/Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png",
+ "approvedSha256": "3a84a34464c049dda81d1047f963282d318944bdff75e9849b0115effd9ace35",
+ "pxPerL": 64.91815476190476,
+ "drawnLengthL": 1.85,
+ "grounds": [
+  {
+   "ground": "bare sand",
+   "patch": [
+    560,
+    300,
+    1120,
+    500
+   ],
+   "looks": [
+    {
+     "name": "Giant Sand Skitterer",
+     "asTaken": {
+      "p10": 3.69,
+      "middle": 6.18,
+      "contourPx": 559,
+      "differPx": 3360
+     },
+     "darkEdge": {
+      "p10": 3.52,
+      "middle": 7.0,
+      "contourPx": 540,
+      "differPx": 3753
+     }
+    },
+    {
+     "name": "Giant Jackal Raider",
+     "asTaken": {
+      "p10": 2.64,
+      "middle": 4.64,
+      "contourPx": 639,
+      "differPx": 4742
+     },
+     "darkEdge": {
+      "p10": 3.33,
+      "middle": 6.36,
+      "contourPx": 590,
+      "differPx": 5119
+     }
+    },
+    {
+     "name": "Giant Sandstone Golem",
+     "asTaken": {
+      "p10": 2.75,
+      "middle": 4.26,
+      "contourPx": 473,
+      "differPx": 9714
+     },
+     "darkEdge": {
+      "p10": 3.41,
+      "middle": 6.13,
+      "contourPx": 464,
+      "differPx": 9902
+     }
+    }
+   ]
+  },
+  {
+   "ground": "the paving",
+   "patch": [
+    500,
+    620,
+    1060,
+    820
+   ],
+   "looks": [
+    {
+     "name": "Giant Sand Skitterer",
+     "asTaken": {
+      "p10": 2.98,
+      "middle": 5.47,
+      "contourPx": 559,
+      "differPx": 3350
+     },
+     "darkEdge": {
+      "p10": 3.07,
+      "middle": 5.83,
+      "contourPx": 540,
+      "differPx": 3741
+     }
+    },
+    {
+     "name": "Giant Jackal Raider",
+     "asTaken": {
+      "p10": 2.56,
+      "middle": 4.77,
+      "contourPx": 639,
+      "differPx": 4736
+     },
+     "darkEdge": {
+      "p10": 3.22,
+      "middle": 6.35,
+      "contourPx": 590,
+      "differPx": 5110
+     }
+    },
+    {
+     "name": "Giant Sandstone Golem",
+     "asTaken": {
+      "p10": 2.77,
+      "middle": 4.55,
+      "contourPx": 473,
+      "differPx": 9804
+     },
+     "darkEdge": {
+      "p10": 3.35,
+      "middle": 6.34,
+      "contourPx": 464,
+      "differPx": 9965
+     }
+    }
+   ]
+  }
+ ],
+ "judged": [
+  "GIANT SAND SKITTERER: on its own sand it reads BEST of the three, the reverse of the grass: the blue-black legs and antennae stand dark on the orange and the gold bands hold. On the paving a leg crossing a dark joint is lost for a few pixels. CHANGE IN THE ASKING: none of colour; the legs and antennae are asked no thinner than this look, the shell's gold plates with few large notches (the card's) that this size can show.",
+  "GIANT JACKAL RAIDER: the pale grey-and-cream fur lies near the sand's own lightness; he is held by his dark lines and the indigo cloth. THE TWO SCIMITARS, bronze-gold on orange sand, ARE NEARLY LOST on both grounds, and the bone-white war paint cannot show on pale fur. CHANGE IN THE ASKING (with the lead's ruling: more upright, tail high and close): a second take of the look; the blades broad and heavy in deep shaded bronze with one bright edge; the cracked war paint a broad band of deep indigo, the colour of his own cloth, across the snout (the card names no colour for it).",
+  "GIANT SANDSTONE GOLEM: rose stone on rose paving is one family of colour; it stands by its dark joints, the grey iron straps and the indigo cloth, and with the dark edge it is whole on both grounds. CHANGE IN THE ASKING: none of the stone's colour (the approved EN16-3's); the mortar fissures asked deeper and darker (the card's), the iron straps dark with few large runes, the two teal eyes larger, and the indigo cloth kept in sight in every key.",
+  "ALL THREE: the dark edge without the pale line holds on both grounds by the painter's rough measure (no look under 3.0 at its tenth part); the judge's own number is the bodies' builder's and is not run here. The paving and the sand are a painting's, at the painting's own scale: the game's floor of land 4 may be lighter or darker."
+ ],
+ "sheet": "Dusk Knight - Work In Progress - Land 4 giants as first looks on a patch of the approved Scorched Wastes, a reference ground, 100 percent and 200 - 1150x2810.jpg",
+ "bytes": 1221677
+}

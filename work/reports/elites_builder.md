@@ -2,6 +2,116 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 28, the planted Chime-Staff's four cases of BUILD-57 4 (e), its own class word, and no body to the mount (Dec 4, 2026, 5:42 PM MT), branch agent/elites, code rev f126b93d57a3b807908d2f18ce24d88ddcbdcb44
+
+THE RULINGS (the lead):
+- 4:00 PM MT, BUILD-57 4 (e), on my text of 3:56 PM: "1. ROT on the planted staff: stands as built. 2. SHOCK:
+  stands as built. 3. CHILL: none laid, as built. 4. SMITE: NO Smite on the staff. The hit lands plain: no
+  bonus, no flag on the hit, nothing shown (l.89: An ordinary helper does not inherit its caller's class; the
+  staff is of the Light health class)." Widened at 4:28 PM MT to every part that is a thing, "by one word of
+  the weapons' builder's with the default no".
+- 4:08 PM MT, on my fault and question of 4:06 PM: "the rider's reader standOf answers none for a part (form
+  part), as it does for a boss's parts; the staff keeps its own class word Light for its health and for what
+  the weapons ask of it; no slowing and no slide by it."
+The laying is the weapons' builder's and the rider's builder's; mine is the staff's class word and the keeper.
+
+THE FAULT, FOUND BY MEASURING (mine, since the staff was built): the planted staff carried its HOLDER's class
+word. `plant` (src/sim/enemies/elites/play.ts) asks the module for a part of the Caller's own body, and the
+module gives a body its row's class, so the staff said `Elite`; the rider's reader (src/sim/rider/stand.ts
+standOf) read that word as `heavy`, the stand of BALANCE-feel.md l.250 (a Heavy or an Elite slows the mount and
+slides it by). The plan: "a destructible non-solid prop ... never blocks riding" (ENEMIES-elites.md l.540), "of
+the Light health class" (l.540 to l.541). My own comment in cards.ts said the staff "blocks nothing"; that was
+never measured against the mount.
+THE PROBE (a test file of the real enemies module in tests/sim/enemies/elites/, never committed: the Caller
+put by `makeBed().put`, stepped until its part stands, then `standOf(state, part)` and the staff's fields
+read), MEASURED on 6f44759c at about 4:05 PM MT:
+  {"hpClass":"Elite","callerClass":"Elite","stand":"heavy","radius":0.24,"contact":false}
+and on a96fcbb4 (the word Light written): stand `small`, the stand of l.249 (it yields, and counts toward the
+small crowd's slowing): still a body to the mount. On the hand-in, with the rider's mend: `none`.
+NOT MEASURED: how far the staff ever slowed a rider in a ride (no ride of mine was read for it). No stored ride
+meets a planted staff: every file of replays/ and judged/ is a ride of LA1.1 (their names, read 5:41 PM MT on f126b93d: no file of the two folders is of another level), and
+the Chime Caller is LA8's second named elite (ENEMIES-elites.md l.529), so no stored hash moves by the word.
+
+THE FOUR CASES AS THEY STOOD BEFORE THE RULING (the same kind of probe, MEASURED on 6f44759c at 3:55 PM MT; a
+share is the damage dealt over the hit's basis times its crit):
+- Rot: a hit on the staff under Rot pays 1.08 times.
+- Shock: the next hit on the staff under Shock pays 1.12 times and the one after 1.00 (spent).
+- Chill: none laid (the weapons' 8de7f819, in ELITES 27).
+- Smite: a hit flagged Smite paid 1.12 times.
+
+THE CHAIN over ELITES 27 6f44759c535c885e84d42d9d6846364e8b23e411:
+- 95222464dd0a6c894e8a8f9fcd551b15df65c9fb RED: tests/sim/enemies/elites/module.test.ts, the describe "Rot and
+  Shock stand on it and pay, no Chill is laid on it, and a Smite hit lands on it plain" (five cases: nothing
+  laid shows nothing; Rot stands, is shown and pays its share; Shock stands, pays once and is spent; no Chill
+  is laid by the weapons' own word, the same word taken by a regular beside it; a hit marked with Smite deals
+  the plain hit's share, carries no flag and shows nothing), and `expect(staff.hpClass).toBe('Light')` in the
+  staff's first case. MEASURED: 2 failed, 45 passed of 47 (the word; the Smite case, 1.12 for 1).
+- a96fcbb4a767b50a7dc5e43e719fac0b62d28869: the hand's one change. ./cards.ts `Prop.cls`, the staff's own class
+  word, `Light`, beside its health (`hp_light`); ./play.ts `plant` writes it on the part on the tick it is
+  planted. The plan's word (l.540 to l.541), no pick. MEASURED: 46 passed, 1 failed of 47 (the Smite case).
+- 66ce5b5bd9539c1985e62324f7ef1eea7cce1ec6 RED: the case "to the rider's mount it is no body: it never blocks
+  riding, and the Caller that holds it stands as an elite does" (the rider's own `standOf`: the Caller `heavy`,
+  the staff `none`). MEASURED: 46 passed, 2 failed of 48 ("expected 'small' to be 'none'"; "expected 1.12 to be
+  close to 1"); the quick list 134 files, 133 passed, 1 failed; 3,236 passed, 2 failed, 1 skipped; tsc 0.
+- 3eb2d0dde372d34dc8b37f0ce1d0f575de956ef5: the merge of the weapons' rev origin/agent/weapons
+  f0653b33694962499992f92c16f4dd0b6725ba0a (its builder's mail of 4:31 PM MT: `smites(state, e)` gives a part
+  Smite only as a body of the fight's one bar; it does not read the staff's word. It also holds the Burrower on
+  the real loop and its R114, by its builder's mail of 4:18 PM MT). STATED by its builder: its own whole run
+  began 4:31 PM MT.
+- 923e9ed136b107d257c871e4b17f1b193f98c953: the merge of the rider's rev dba69c813d53b6d81a7cbf70bfd1e607264d1ab4
+  (origin/agent/rider-field-part; its builder's mail of 4:37 PM MT: standOf answers none for the form part
+  before any other reading; tests/sim/rider/stand-part.test.ts; it also holds its rooms' camera tests of
+  f322eb73). STATED by its builder: no whole run on its side.
+- 8d174da4bd4790a19fad1a172e91d4c3eec0ac99: the merge of main 46ced7fb20182847e2fc03eef0da7a3f3988d2f2 (the
+  round t41 landed, 4:39 PM MT).
+- f126b93d57a3b807908d2f18ce24d88ddcbdcb44: the merge of the next round's head origin/trial/t42
+  4948a5630b9fe8a3116990682119e64438316e43 (the lead's mail of 4:56 PM MT: "a hand-in from now on builds on
+  origin/trial/t42 by a merge"; t42 holds ELITES 27 6f44759c and main 46ced7fb, and neither f0653b33 nor the
+  rider's parts). f126b93d differs from 4948a563 by eleven files and by nothing else: mine three
+  (src/sim/enemies/elites/cards.ts, play.ts, tests/sim/enemies/elites/module.test.ts), the rider's two
+  (src/sim/rider/stand.ts, tests/sim/rider/stand-part.test.ts), the weapons' six (src/sim/weapons/frame.ts,
+  mutation.ts, tests/sim/weapons/contract3.test.ts, mutation.test.ts, part_smite.test.ts, part_thing.test.ts).
+  src/data/MANIFEST.json is not moved: the same as t42's.
+THIS REV CARRIES THE WEAPONS' AND THE RIDER'S REVS AND STANDS ONLY WHERE BOTH STAND: without f0653b33 the
+Smite case is red, without dba69c81 the mount's case is red.
+
+MEASURED:
+- 8d174da4, 4:40 to 4:42 PM MT: tsc 0; module.test.ts with the rider's stand-part.test.ts and the weapons'
+  part_smite.test.ts, 3 files, 72 passed of 72; the quick list 134 of 134 files, 3,238 passed, 0 failed, 1
+  skipped.
+- f126b93d, 4:57 PM MT: tsc 0; the same three files, 72 passed of 72.
+- THE WHOLE RUN 36 on f126b93d, niced, the tree untouched: `npm test` from 4:57:33 PM to 5:39:08 PM MT (vitest's
+  own 2,487.79 s), exit 1; `npm run build` after it to 5:39:23 PM MT, exit 0. ALONE: nothing ran beside it on
+  this machine but reads of files (rg, sed), and one sum of the measure's JSON files under /tmp of about a
+  second at 4:58 PM MT; no ride, no test, no build.
+  Test files 1,092: 1,087 passed, 5 failed. Tests 17,346: 17,232 passed, 16 failed, 6 expected fail, 77
+  skipped, 15 todo.
+  THE FIVE RED FILES, each a red of the bare head and none of the eleven files of this rev:
+  - tests/world/sheets/held.test.ts (1 test) and tests/world/sheets/passed.test.ts (1 test): named by the
+    lead's mail of 4:56 PM MT ("the stored rides and the packs on that head are NOT yet the round's: a red of
+    stored-rides, held.test.ts or passed.test.ts on the bare head is named and not counted").
+  - tests/ui/paint-hold-ride.test.ts (12 tests: the four windows, three cases each, "asks no picture the ride
+    has let go"), tests/world/kit/ui_kit.side.test.ts (1 test, "no PNG or WebP under public/assets/ui/ is over
+    the side") and tests/world/kit/ui_kit.test.ts (1 test, "holds what lies in public/assets/ui/ ... to the
+    sources as they are now"): pictures and their record, no rule of the game.
+  THE CONTROL, MEASURED at 5:40 PM MT: the same five files alone on the bare head origin/trial/t42 4948a563
+  (checked out detached in this clone, then agent/elites again): 16 failed, 46 passed, 1 expected fail of 63,
+  the same sixteen tests by name. WHY they are red on the head I did not measure: they are not mine to read.
+  tests/sim/integration/stored-rides.test.ts was green in this run.
+
+PICKS: 72 in the hand, none new (play.ts 45, cards.ts 26, reads.ts 1). The staff's word is the plan's.
+
+ASKED BY THE LEAD (4:08 PM MT, "you name me any [part] that does [say it blocks riding]"): none in this hand.
+The staff is the hand's one part (./play.ts `plant`, the one call with form `part`). The Scarab-Guard's Sand
+Ridge is no part: it is a solid of the land's rule raised for its time (./play.ts `packRidges`), and it is
+meant to stand in the way (ENEMIES-elites.md l.246).
+
+NOT DONE:
+- The mapper's row O925 (the other 31 cards against "the full hurt shape is readable", staged, each with its
+  count): begun apart, not in this rev. A measure of every card's starts against the window, the strip and the
+  HUD's parts over the field is written (cards-window.mjs, not committed here) and its rides before the mend
+  are under way; the nine cards that say no shape at their start wait on the lead (O1100).
+
 ## ELITES 27, the staff's keeper widened: no root and no Freeze is laid on the planted Chime-Staff (Dec 4, 2026, 3:37 PM MT), branch agent/elites, code rev 70db6f90abc7474a1baa342785ccf2b5c12ce7e5
 
 THE RULING (the lead, Dec 4, 2026, 12:57 PM MT, on BUILD-57 4 (c) and (d)): "On a part of an enemy that is an
