@@ -217,13 +217,12 @@ export interface CodeMotion {
 let codeMotion: CodeMotion | null = null;
 export function codeMotionOfRegular(): CodeMotion {
   if (codeMotion) return codeMotion;
-  const t = table('ENEMIES-animation', ['Class', 'Painted on its own layer', 'Driven by code']);
-  const words = cell(t, 'Regular', 'Driven by code');
-  const [squashPct] = numbers(words, /`enemy_squash_height_share` (\d+)%/, 'enemy_squash_height_share');
-  const [tiltDeg] = numbers(words, /`enemy_facing_tilt_deg` (\d+) degrees/, 'enemy_facing_tilt_deg');
+  // the two limits are settings of the data since T45 (main 739c642a; the pipeline builder's word of Dec 5, 2026, 1:32 AM
+  // MT): read by name, where they were read out of the words of the plan's table (ENEMIES-animation, Regular, Driven by
+  // code). The squash is said in per cent (the setting's `unitInValue`).
   codeMotion = {
-    squashShare: squashPct! / PER_CENT,
-    tiltRad: (tiltDeg! * Math.PI) / HALF_TURN_DEG,
+    squashShare: settingNumber('enemy_squash_height_share') / PER_CENT,
+    tiltRad: (settingNumber('enemy_facing_tilt_deg') * Math.PI) / HALF_TURN_DEG,
     flashTicks: ticksOf(proseNumber('HitFlash_s')),
     tellLastKeyShare: lineNumber('tell_last_key_share'),
     tellKeysMin: lineNumber('tell_keys_min'),
