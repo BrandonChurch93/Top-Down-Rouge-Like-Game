@@ -1,5 +1,57 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, THE GOLEM'S FLINCH TAKE 2 KEPT, A FACTOR A KEY; THE WHOLE RUN OF ed15733a (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 11:57 PM MT of Dec 4 (2,725 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+`src/data/MANIFEST.json` does not move. The sha handed in: ed15733a8f9e19b5b4c16079adb7a18d4b0eb500 (on 24ff30831f0a55496d04a3273d8cb65b4833f169; it holds main aad6367d97d430eb96b43568613295a3f8cc0951 by the merge 444131fbae8d4b62afdea63ee0469f85f0fe4c82); this report is the commit on top of it and changes no other file. No take was made for it. It rides T45 with land 5's keys, as the lead ruled at 10:32 PM MT. Nothing under `public/assets/` or `src/world/sheets/packs.json` moves: land 4's pack is the sheets builder's to make again from this sha.
+
+### Why
+
+- The lead's ruling of 10:32 PM MT: "Q1 the Golem flinch take 2: YES, with a factor a key as you measured (flinch-1 by 1.10, flinch-2 by 0.98…)… It rides T45 with the keys". The sheet of take 2 (`t2_flinch`, made at 8:26 PM MT with `gpt_image_2_6_flare`) paints its two poses at two sizes, so no one factor held the twentieth of the lead's condition of 8:57 PM MT (my report under this one); a factor a key does.
+
+### What the rev holds
+
+- `src/world/bodies/big/dev/build.py`: one new word of a part's `cut.json`, `scale: {<key>: <factor>}`, laid on top of the sheet's own factor for that key alone; a part without the word is built as before.
+- `src/world/bodies/big/dev/prepare.py`: the RECIPE and `prepared.json` say a key's own factor only where a key has one. MEASURED: the make of the Jackal's, the Ogre's and the Draugr's prompts run again gives no difference in their folders.
+- `src/world/bodies/big/dev/keys-sheet.py`: a third word, optional, carried into the sheet's file name (here: which main the keys stand on).
+- `assets-src/body-la4-giant-sandstone-golem/`: `cut.json` (flinch from `t2_flinch`, flinch-1 by 1.1, flinch-2 by 0.98), `takes.json` (take 1's flinch out of use, its file kept), the two keys with their outline and flash, `keys/index.json`, `part.json`, `marks.json`, `prepared.json`, `RECIPE.md`, `flinch-strip.py`, and the proof sheets named below. `ASSETS.md`: the Golem's two rows. `src/world/bodies/big/keys.json` and `tops.json`: the Golem's lines; its one top does not move (the flinch decides no top).
+- Takes: none new. The Golem stands at 16 made, 14 kept.
+
+### MEASURED (the marks of the three parts on the cut keys, px of the painting; `marks.json` and `proof/flinch-take-2-marks.json`)
+
+| Key | Head | Shield | Foot | Of the two rests' mean |
+|---|---|---|---|---|
+| rest-1 / rest-2 | 76.0 / 76.0 | 237.4 / 228.3 | 151.0 / 143.0 | the measure |
+| flinch-1 (by 1.10) | 78.0 | 225.0 | 151.7 | 1.026 / 0.966 / 1.032 |
+| flinch-2 (by 0.98) | 75.9 | 220.9 | 153.8 | 0.999 / 0.949 / 1.046 |
+
+- The shield of flinch-2 stands a thousandth under the twentieth I hold a part to (0.949). The marks are set by hand and read to about 2 px, so this is inside the measure's own error; a factor of 0.982 would hold all three parts inside the twentieth. I followed the ruled 0.98 and say it here.
+- In land 4's pack as it stands on main (pxPerL 98.534446; the Golem 412 px tall at 1.85 L) the two keys' boxes are [270,316,496,424] and [326,370,405,370]: the pack still holds take 1's two keys until it is made again.
+- Before the commit: tsc 0; `keys.mjs --check` and `tops.mjs --check` green; `npm run -s marks` PASS (697 pictures, 0 faults); the big folder's tests 19 files, 436 passed, 30 skipped.
+
+### The whole run (alone, niced 10, on ed15733a)
+
+- MEASURED: `nice -n 10 npm test` (plan-values --check, tsc --noEmit, vitest run), begun 11:18:34 PM MT on the clean tree of ed15733a. The data check and tsc passed; vitest ran from 11:18:42 to 11:56:55 PM MT: 1,125 of 1,127 files passed, 2 failed; 17,884 tests: 17,772 passed, 2 failed, 6 expected fail, 89 skipped, 15 todo (2,288.78 s). Log `/tmp/whole-golem.txt`.
+- TO SAY: at 11:26:12 PM MT the shell's line of `npm test` was ended from outside ("Terminated", the wrapper's exit 143). I sent no signal; the cause is UNKNOWN (the session's own commands were carried over at that second). The one vitest process that npm had started ran on by itself, niced, writing to the same log, to its own summary above; so the counts are vitest's own and the wrapper's exit code was not read. MY PICK: the run counts, with this said; it would have ended 1 in any case by the two red files.
+- Alone: `ps` at 11:26 PM MT showed vitest's workers and nothing else of work on the machine. Beside it, by me: reads of files and scratch text written under /tmp (no test, no node work, no python work on pictures). Free disk 3.8 GB of 25 GB at its start and at its end. `git status` clean at its end.
+
+### The two red files, and their second cause
+
+- `tests/world/sheets/held.test.ts` (1 red) and `tests/world/sheets/passed.test.ts` (1 red) are the two the lead ruled at 9:45 PM MT for land 5 ("pack.json is not there"). On this sha each says a SECOND thing beside it, of my making: 9 lines of `public/assets/la4`: the Golem's `part.json` and its keys, outlines and flashes of flinch-1 and flinch-2 "changed since the pack", the original `t2_flinch.png` not in `pack.json`, which still names `t1_flinch.png`. That is what a kept take does to a pack not yet made again; it ends with the sheets builder's repack of land 4 from this sha. No third file is red.
+
+### Proof (all under 3,000,000 B, in `assets-src/body-la4-giant-sandstone-golem/proof/`)
+
+- `Dusk Knight - Work In Progress - Giant Sandstone Golem flinch take 2 as kept, rest, flinch, flinch, rest, at the pack's size, 100 percent and 300, keys of the branch on main aad6367d - 2856x824.jpg` (SEEN: reads as a stagger, one body).
+- `… the three parts marked on rest, flinch, flinch, rest, at 200 percent of the cut keys, keys of the branch on main aad6367d - 4264x920.jpg`.
+- `… every cut key beside the kept look, a working picture, at 50 percent of the painting's size, keys of the branch on main aad6367d - 2044x3516.jpg`.
+- These are working pictures: what Brandon has not seen is not approved.
+
+### NOT DONE
+
+- Land 4's pack is not made again (the sheets builder's). The Golem's flinch is not seen in the game on this sha: a still of it in a ride waits on that pack.
+- The flash by `shapeOf` (the lead's order of 11:12 PM MT, my pick ruled YES at 11:18 PM MT) is the next rev, not in this one.
+
 ## Dec 4, 2026, O1101: THE ONE TOP OF A BIG BODY TIGHTENED TO ITS TALLEST KEY, KEY BY KEY; THE WHOLE RUN OF 444131fb (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 11:10 PM MT of Dec 4 (2,678 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

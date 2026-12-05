@@ -10,6 +10,10 @@
 //   --hits                                      each body's hit as well, a still a word of the player's `flashing`
 //                                               (on, reduced, off): it needs tools/view.mjs --flashing (kit/REQUESTS.md
 //                                               R77, the capture agent's), and says so where the tree's tool has none
+//   --level LA1.2                               another level than the committed replay's (a level the data names): the
+//                                               rides are recorded on it; a body whose fight the level does not hold
+//                                               has no moment there and the tool says NONE (the Hound and the Rammer
+//                                               giants stand in other levels of their land than the committed replay's)
 // One tool rules what a window shows (the lead's ruling of Dec 3, 2026, 5:21 PM MT), so nothing of the page of
 // this folder is used here: (1) a ride a window is RECORDED on this tree, begun in that window's own shape, by the
 // capture agent's own library, unedited (tools/lib/judged-ride.mjs: windowStart, recordRide; the level and the seed
@@ -69,6 +73,8 @@ const BODIES = {
   giant: { part: 'body-la1-giant-boar-raider', elite: false, said: 'Giant Boar Raider' },
   ogre: { part: 'body-la1-siege-breaker-ogre', elite: false, said: 'Siege-Breaker Ogre' },
   captain: { part: 'body-la1-ironclad-captain', elite: true, said: 'Ironclad Captain' },
+  hound: { part: 'body-la1-giant-gargoyle-hound', elite: false, said: 'Giant Gargoyle Hound' },
+  rammer: { part: 'body-la1-giant-battering-rammer', elite: false, said: 'Giant Battering Rammer' },
 };
 for (const b of Object.values(BODIES)) { b.look = KEYS[b.part].look; b.top = TOPS[b.part]; b.L = JSON.parse(readFileSync(at(`assets-src/${b.part}/part.json`), 'utf8')).size.L; }
 /**
@@ -99,6 +105,8 @@ const MOMENTS = [
   { words: 'Boar hit', body: 'giant', hit: true },
   { words: 'Ogre hit', body: 'ogre', hit: true },
   { words: 'Captain hit', body: 'captain', hit: true },
+  { words: 'Hound hit', body: 'hound', hit: true },
+  { words: 'Rammer hit', body: 'rammer', hit: true },
 ].filter((m) => (a.hits !== undefined || !m.hit) && (typeof a.moments !== 'string' || a.moments.split(',').some((w) => m.words.includes(w.trim()))));
 if (MOMENTS.length === 0) { console.error(`window moments: no moment holds one of "${a.moments}"${a.hits === undefined ? ' (the hits are made with --hits)' : ''}`); process.exit(1); }
 /** The words of the player's `flashing` a hit is drawn under, the setting's start first (tools/view.mjs draws under it where no word is given). */
@@ -110,6 +118,8 @@ const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: at('.'), encoding: '
 const committed = JSON.parse(readFileSync(at(COMMITTED), 'utf8'));
 /** The rides' seed: the one asked for, else the committed replay's. */
 const SEED = ASKED ?? committed.seed;
+/** The rides' level: the one asked for by word, else the committed replay's. */
+const LEVEL = typeof a.level === 'string' ? a.level : committed.start.level;
 mkdirSync(at(OUT, 'stills'), { recursive: true });
 
 /** What stands of a body at a step, for a row: the view shown, the places, and whether it is whole inside and the knight over it. */
@@ -148,14 +158,14 @@ try {
   for (const window of WINDOWS) {
     // (1) the ride of this tree, begun in the window's own shape
     const start = await windowStart(rules, cfg, window);
-    const name = replayName(committed.start.level, RIDER, SEED, window);
+    const name = replayName(LEVEL, RIDER, SEED, window);
     const path = `${OUT}/${name}`;
     let replay;
     // a ride kept under out/ is taken again where this tree's rules play it equal from its file; else one is recorded
     const kept = existsSync(at(path)) ? JSON.parse(readFileSync(at(path), 'utf8')) : null;
     if (kept && kept.dataHash === data.hash && checkFile(rules, kept).equal) { replay = kept; console.log(`window moments: ${window}: the ride kept under out/ (recorded at ${String(kept.buildCommit).slice(0, 8)}) plays again equal on this tree`); }
     else {
-      replay = await recordRide(rules, io, { level: committed.start.level, rider: RIDER, seed: SEED, start, buildCommit: head });
+      replay = await recordRide(rules, io, { level: LEVEL, rider: RIDER, seed: SEED, start, buildCommit: head });
       const again = checkFile(rules, replay);
       if (!again.equal) throw new Error(`The ride of ${window} does not play again from its file: ${differenceWords(again)}`);
       writeFileSync(at(path), JSON.stringify(replay));
@@ -282,7 +292,7 @@ if (a['no-stills'] === undefined) {
 
 // (4) the table, in the capture agent's own form
 const lines = [
-  `# Stills for the giants' painter, made by the giants' painter: ${committed.start.level}, rider ${RIDER}, seed ${SEED}, each ride BEGUN in its window's own shape`,
+  `# Stills for the giants' painter, made by the giants' painter: ${LEVEL}, rider ${RIDER}, seed ${SEED}, each ride BEGUN in its window's own shape`,
   '',
   `Tree: ${head}. All MEASURED by src/world/bodies/big/dev/window-moments.mjs: the rides by recordRide and windowStart of tools/lib/judged-ride.mjs, each played again equal from its file; the moments read from the rules' state of each ride played again headless; the stills by tools/view.mjs in the ride's own window (the build of this tree, the packs of public/assets/ as the tree holds them).`,
   '',
