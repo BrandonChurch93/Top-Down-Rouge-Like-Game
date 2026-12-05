@@ -53,6 +53,8 @@ import { BLOCK, fallenBlock } from './block-look';
 import type { BlockShow } from './block-look';
 import { LANDS } from '../../../../src/world/floors/index';
 import { RING_WALL_KIND, paintRingWall } from '../../../../src/world/floors/ring-wall';
+import { paintRaised, paintRaisedFalling, paintRaisedFoot } from '../../../../src/world/floors/raised';
+import { RAISED } from '../../../../src/world/floors/look';
 import { raisedRow } from './barrier-look';
 import type { RaisedTint } from './barrier-look';
 
@@ -209,6 +211,36 @@ const blockDev = {
       blocks: own.blocks.map((q) => ({ id: q.id, x: q.x, y: q.y, r: q.r, until: q.until, lanedAt: q.lanedAt ?? -1, solid: q.solid ?? -1 })),
       gone: (own.gone ?? []).map((q) => ({ id: q.id, at: q.at, ended: q.ended, lanedAt: q.lanedAt ?? -1 })),
     };
+  },
+  /**
+   * THE BLOCK DROP'S MARK AS THE RULES HOLD IT, read only (the thirty-seventh sheet: the block that falls, laid
+   * by the game): the Skylord's attack and its phase, and the hazard his bag names, with its own phase, the tick
+   * it is live from, the tick it ends and its place. null while no Skylord fights; `mark` null while the bag
+   * names no hazard of the state. The scene lists the falling block from the same words (its skylord-blocks.ts).
+   */
+  drop(): { tick: number; attack: string; phase: string; mark: { id: number; phase: string; liveAt: number; endAt: number; x: number; y: number; r: number } | null } | null {
+    const st = need().state;
+    const b = st.boss;
+    if (!b || b.stage !== 'fight' || b.own[SKYLORD_KEY] === undefined) return null;
+    const own = skylordOwn(b);
+    const h = st.hazards.find((q) => q.id === own.hazard);
+    return {
+      tick: st.clock.tick, attack: own.attack, phase: own.phase,
+      mark: h === undefined ? null : { id: h.id, phase: h.phase, liveAt: h.liveAt, endAt: h.endAt, x: h.shape.kind === 'circle' ? h.shape.x : Number.NaN, y: h.shape.kind === 'circle' ? h.shape.y : Number.NaN, r: h.shape.kind === 'circle' ? h.shape.r : Number.NaN },
+    };
+  },
+  /**
+   * FOR THE BARE STILL of that sheet alone: the game's painters of a raised solid switched off (`true`: a block
+   * that lies is listed and nothing is laid for it; one that falls is not listed, since no painter of its own
+   * answers) or named again as the game names them. Called after `world` stood with `own`. Says whether the
+   * game's own painters answer after the call.
+   */
+  raisedOff(off: boolean): boolean {
+    const none = (): void => { /* nothing is laid */ };
+    register('solid', RAISED.look, ANY, off ? none : paintRaised);
+    register('solid', RAISED.look, RAISED.foot, off ? none : paintRaisedFoot);
+    register('solid', RAISED.look, RAISED.falling, off ? none : paintRaisedFalling);
+    return lookFor('solid', RAISED.look, '') === paintRaised && lookFor('solid', RAISED.look, RAISED.falling) === paintRaisedFalling;
   },
   /**
    * THE FIGHT AS THE RULES HOLD IT, read only (the sheet of the pike row laid by the game; the lead's order of Dec

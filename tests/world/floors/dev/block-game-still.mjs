@@ -10,6 +10,13 @@
 //   --ends N   how many blocks' ends the ride waits for     --after a,b,c   which ticks after a landing are drawn
 //   --away L --angle rad   the rider's way round the boss   --seconds S     the most the ride may take
 //   --out dir  where the stills go
+//   --bare     the same ride with the game's painters of a raised solid switched off by the page (the sheet's script
+//              reads what the game laid as the px that differ from the bare still of the same tick)
+//   --fall N   a still every N ticks of a block's fall (the Block Drop's mark live, the scene's falling item), and
+//              at its last tick; named b<mark>-fall+k of <ticks>; 0: none. A still is drawn at the whole tick
+//              (alpha 1), so the still of the fall's tick k shows the share (k + 1) of the fall, and at the
+//              fall's last tick the scene lists no falling block any more (model.ts: `now + a < lands`) while
+//              the rules have not yet raised the one that lies: in play alpha is under 1 and it is listed.
 // THE RIDE IS FOLLOWED TICK BY TICK: a still is made at every tick that is a moment of some block (so many ticks
 // after it was first seen, before its end, after a lane first ended at it, after it went), one still a tick
 // however many blocks call for it. A still is named <window>-t<tick>.png; which moments of which block it holds
@@ -20,7 +27,8 @@
 // says of a still is the rules' state at it, STATED until read from the still (the sheet's own script).
 // No number of the game is typed: what is typed here is the rider's way and which ticks of a block are drawn.
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
@@ -32,6 +40,11 @@ const seed = typeof a.seed === 'string' ? Number(a.seed) : cfg.seed ?? 1;
 const PACK_OUT = 'out/work/floors/assets';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/block-game';
 const PAGE = '/tests/world/floors/dev/block.html';
+/** The painters' files as this tree's working files hold them (FACTS says which the ride served). */
+const PAINTERS = Object.fromEntries(['src/world/floors/raised.ts', 'src/world/floors/look.ts'].map((f) => [f, createHash('sha256').update(readFileSync(at(f))).digest('hex')]));
+/** The Skylord's words of a block that falls (src/sim/boss/skylord.ts l.89 `drop`, l.95 `strike`; the scene's skylord-blocks.ts reads the same). */
+const DROP = { attack: 'drop', phase: 'strike', spent: 'spent' };
+const FALL = typeof a.fall === 'string' ? Number(a.fall) : 1;
 /**
  * The sheet's own way, no number of the game: how far from the boss's body and at which angle round him the
  * knight rides, the most seconds of the rules' clock a ride may take, the ticks between two lines of the probe,
@@ -84,12 +97,15 @@ try {
     const started = await page.evaluate(([s, n]) => window.blockDev.startRun('computer', s, n), [seed, level]);
     const door = await page.evaluate(([b]) => window.blockDev.world(b, '', true), [`/${PACK_OUT}/`]);
     if (!door.stood) throw new Error(`the pack did not stand: ${JSON.stringify(door)}`);
+    const own = await page.evaluate(([off]) => window.blockDev.raisedOff(off), [Boolean(a.bare)]);
+    if (own === Boolean(a.bare)) throw new Error(`the painters of a raised solid: own ${own}, bare ${Boolean(a.bare)}`);
     console.log(`block game still: ${name}: ${started.level}, seed ${seed}, kept alive ${started.keptAlive}; the game's own painter of a raised solid named: ${door.before}`);
     const fight = () => page.evaluate(() => window.blockDev.fight());
     const sky = () => page.evaluate(() => window.blockDev.sky());
+    const drop = () => page.evaluate(() => window.blockDev.drop());
     const ride = (stop, n) => page.evaluate(([w, an, st, k, u]) => window.blockDev.rideFight(w, an, st, k, u), [WAY.awayL, WAY.angle, stop, n, WAY.untilS]);
     const line = (f, s) => `tick ${f.tick}: ${f.stage ?? 'no fight'}${f.lord ? `, the boss ${Math.round(f.lord.hp)} of ${Math.round(f.lord.maxHp)}` : ''}, the knight ${Math.round(f.hp)}, raised ${f.barriers.map((b) => `#${b.id} until ${b.until}`).join(' ') || 'none'}${s ? `; ${s.attack || 'no attack'} ${s.air}; blocks ${s.blocks.map((b) => `${b.id}(solid ${b.solid}, until ${b.until}, laned ${b.lanedAt})`).join(' ') || 'none'}; gone ${s.gone.map((g) => `${g.id} ${g.ended} at ${g.at}`).join(' ') || 'none'}` : ''}`;
-    const more = { window: name, width, height, seed, level: started.level, keptAlive: started.keptAlive, door };
+    const more = { window: name, width, height, seed, level: started.level, keptAlive: started.keptAlive, door, bare: Boolean(a.bare), painterOwn: own };
     const still = async (state, states) => {
       const f = await fight();
       const s = await sky();
@@ -98,7 +114,7 @@ try {
       const counts = await page.evaluate(() => window.blockDev.show(1));
       const file = `${OUT}/${name}-${state}.png`;
       if (!a.probe) writeFileSync(at(file), pngBytes(url));
-      facts.push({ file, state, states, view, counts, fight: f, sky: s, ...more });
+      facts.push({ file, state, states, view, counts, fight: f, sky: s, drop: await drop(), ...more });
       console.log(`block game still: ${name}-${state} (${states.join(', ')})  ${line(f, s)}; stand-ins ${counts.standIns.length}, px/L ${view.pxPerL.toFixed(3)}`);
     };
     // THE RIDE: until the rules raise a solid in a Skylord's fight.
@@ -135,6 +151,12 @@ try {
         if (WAY.before.includes(b.until - f.tick)) states.push(`b${b.id}-end-${b.until - f.tick}`);
         if (b.lanedAt >= 0 && WAY.laned.includes(f.tick - b.lanedAt)) states.push(`b${b.id}-laned+${f.tick - b.lanedAt}`);
       }
+      // THE FALL: the Block Drop's mark is live and not spent, the Skylord strikes: the scene lists the falling block.
+      const d = FALL > 0 ? await drop() : null;
+      if (d && d.attack === DROP.attack && d.phase === DROP.phase && d.mark && d.mark.phase !== DROP.spent && f.tick >= d.mark.liveAt && f.tick < d.mark.endAt) {
+        const k = f.tick - d.mark.liveAt;
+        if (k % FALL === 0 || f.tick === d.mark.endAt - 1) states.push(`b${d.mark.id}-fall+${k} of ${d.mark.endAt - d.mark.liveAt}`);
+      }
       for (const g of s.gone) {
         const m = seen.get(g.id);
         if (!m) continue;
@@ -151,7 +173,7 @@ try {
     await context.close();
   }
   const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-  if (!a.probe) writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/block-game-still.mjs ${process.argv.slice(2).join(' ')}`, tree, browser: version, drawing, alpha: 1, seed, way: WAY, ride: 'the page\'s own rider, by inputs alone; no committed replay', stills: facts }, null, 1));
+  if (!a.probe) writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/block-game-still.mjs ${process.argv.slice(2).join(' ')}`, tree, painters: PAINTERS, bare: Boolean(a.bare), browser: version, drawing, alpha: 1, seed, way: WAY, ride: 'the page\'s own rider, by inputs alone; no committed replay', stills: facts }, null, 1));
   console.log(`block game still: ${version}, ${drawing}; the tree ${tree}`);
 } catch (e) {
   failed = true;
