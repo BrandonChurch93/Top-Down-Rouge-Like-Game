@@ -1022,3 +1022,11 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - `mark`: the scene's sentences for `patch` and `fuse`. `WorldFlags.leaving`: also on a body the rules took off the field through a gate (O1082).
 - Comments and two optional fields; no state moved. The scene fills, the painters read; each holds its own. The form is held by `tests/sim/contract/world-cast-gates.test.ts` (6 tests).
 - Red first for the three files: tsc 26 errors; vitest 5 of 15 red.
+
+### `Departure.blast`: the strike and the recovery of a body that perished at its own live blast (Dec 5, 2026, 9:21 AM MT; the lead's ruling of 8:29 AM MT; the words agreed with the enemies' builder, 8:55 AM MT)
+
+- `Departure.blast?: { strikeUntil: Tick; recoverUntil: Tick }` (`types.ts`): written by the body's owner on the record `noteDeparture` gave back, on the tick the body leaves, for a body that perished at its own LIVE blast (the Sapper's Lit Fuse and Deep Fuse). Absent on every other leaving; a Sapper killed before its blast (the Dead Fuse) carries none. `noteDeparture` never writes it and takes no new argument.
+- Both are world ticks, read as every `Until` of the contract: the card's strike is shown on every tick before `strikeUntil` (the blast ring's own `Hazard.endAt`), its recovery from `strikeUntil` and before `recoverUntil`. So `tick <= strikeUntil <= recoverUntil`; `blastStrays(record)` of `state.ts` says when not, and the bed asks it of every record of every ride.
+- Who reads it: the scene, to keep an item at `pos` for the strike and the recovery. The record still leaves `state.departed` after its two ticks: the reader keeps the two ticks it read.
+- A state key, hashed where given: the enemies' rev that writes it moves the rides that hold such a death. Not written by anyone in this cut.
+- Held by `tests/sim/contract/departure-blast.test.ts` (4 tests). Red first: tsc 15 errors, all in that file; vitest 3 of 4 red.

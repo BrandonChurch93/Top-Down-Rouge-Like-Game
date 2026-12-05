@@ -989,6 +989,22 @@ export interface Departure {
    * it from SharedStatus.burning; the key is absent when the body did not burn.
    */
   burning?: boolean;
+  /**
+   * T48 (the lead's ruling of Dec 5, 2026, 8:29 AM MT, on the one answer of the enemies' builder and the
+   * scene's; the words agreed with the enemies' builder, 8:55 AM MT): the body perished AT ITS OWN LIVE
+   * BLAST (the Sapper's Lit Fuse and Deep Fuse, src/sim/enemies/sapper.ts), and these are the ticks of
+   * that blast's card, so that the scene keeps an item at `pos` for the strike and the recovery of a body
+   * that is no longer in the list. Both are world ticks, read as every `Until` of this contract: the
+   * card's strike is shown on every tick BEFORE `strikeUntil` (the blast ring's own Hazard.endAt: the
+   * blast's tick and the card's strike_s), its recovery on every tick from `strikeUntil` and before
+   * `recoverUntil` (strikeUntil and the card's recovery_s); so tick <= strikeUntil <= recoverUntil
+   * (blastStrays of state.ts says when not). Written by the body's owner on the record noteDeparture
+   * gave back, on the tick the body leaves; noteDeparture itself never writes it. Absent on every other
+   * leaving: a Sapper killed before its blast (the Dead Fuse) carries none. The record still leaves
+   * state.departed after its two ticks: a reader keeps the two ticks it read. A state key, hashed where
+   * given.
+   */
+  blast?: { strikeUntil: Tick; recoverUntil: Tick };
 }
 
 /** H4, H5 and contract 3B: the words of `Hazard.effect`, each worded on the field itself. */
