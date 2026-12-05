@@ -11,11 +11,11 @@
 // shape grown outward by `mark_paint_outset_L` on every side, as a true offset (round corners)"
 // (game-plan/BALANCE-feel.md l.189).
 // Each case moves the window alone: the body, the rider and the card stay as they are. The shapes are read
-// off the hazards the card lays on the tick it begins with the whole ground in sight; no number of the game
-// is typed here.
+// off what the card lays and asks its way out for on the tick it begins with the whole ground in sight; no
+// number of the game is typed here.
 import { describe, expect, it } from 'vitest';
 import { wholeOf } from '../../../../src/sim/contract/index';
-import type { Hazard, HudRect, State } from '../../../../src/sim/contract/index';
+import type { Hazard, HazardShape, HudRect, State } from '../../../../src/sim/contract/index';
 import { attackCardLaysMark, settingNumber } from '../../../../src/data/index';
 import { eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, NEVER, PLAYS } from './bed';
@@ -31,7 +31,7 @@ type Side = keyof Box;
 const SIDES: readonly Side[] = ['x0', 'y0', 'x1', 'y1'];
 
 /** The box round a shape of the contract, a hole filled: the test's own measure, apart from the hand's. */
-function boxOf(shape: Hazard['shape']): Box {
+function boxOf(shape: HazardShape): Box {
   const s = wholeOf(shape);
   if (s.kind === 'circle') return { x0: s.x - s.r, y0: s.y - s.r, x1: s.x + s.r, y1: s.y + s.r };
   if (s.kind === 'ring') return { x0: s.x - s.rOuter, y0: s.y - s.rOuter, x1: s.x + s.rOuter, y1: s.y + s.rOuter };
@@ -114,6 +114,20 @@ function firstOf(p: Play): Box[] {
   return hurts(bed, p.heading).map((h) => boxOf(h.shape));
 }
 
+/**
+ * Every shape of the card's first tell that hurts, as it would lie were it laid on the tick the card begins:
+ * the shapes the hand hands the frame for the rider's way out on that tick (../../../../src/sim/enemies/frame.ts,
+ * Host.place; the bed keeps each asking, ./bed `asked`), a mark laid later in the tell with them (a split
+ * orb, a later ring). The box round each as it hurts.
+ */
+function toldOf(p: Play): Box[] {
+  const bed = set(p);
+  expect(begins(bed, p.heading), `${p.heading} begins in the open`).toBe(true);
+  const first = bed.asked.find((a) => a.how === 'place' && a.body === bed.e.id);
+  expect(first, `${p.heading} asks its way out as it begins`).toBeDefined();
+  return first!.laid.map((l) => boxOf(l.shape));
+}
+
 /** The open with one side moved to `to`. */
 const sideAt = (b: Box, side: Side, to: number): Box => ({ ...b, [side]: to });
 /** Inward of a side by `by`. */
@@ -128,13 +142,23 @@ describe('a card of a named elite begins only with its whole painted shape in th
     expect(BOUND.map((p) => p.heading)).toContain('Heavy Cleave, Ironclad Captain');
     // Every other card of the hand lays none on that tick: nothing of it is asked here.
     for (const p of PLAYS) if (!BOUND.includes(p)) expect(firstOf(p), p.heading).toEqual([]);
+    // What a card lays on the tick it begins lies inside what it is asked for: no shape of that tick is left out.
+    for (const p of BOUND) {
+      const told = round(toldOf(p));
+      for (const b of firstOf(p)) {
+        expect(b.x0, p.heading).toBeGreaterThanOrEqual(told.x0);
+        expect(b.y0, p.heading).toBeGreaterThanOrEqual(told.y0);
+        expect(b.x1, p.heading).toBeLessThanOrEqual(told.x1);
+        expect(b.y1, p.heading).toBeLessThanOrEqual(told.y1);
+      }
+    }
   }, LIMIT_MS);
 
   for (const p of BOUND) {
     describe(p.heading, () => {
       for (const side of SIDES) {
         it(`the window's side ${side} cuts the shape, and no tell begins; with the shape whole in sight it begins`, () => {
-          const shape = grown(round(firstOf(p)), PAINT);
+          const shape = grown(round(toldOf(p)), PAINT);
           const bed = set(p);
           const hair = bed.e.radius;
           const whole = open(bed);
@@ -151,7 +175,7 @@ describe('a card of a named elite begins only with its whole painted shape in th
       }
 
       it('the window holds every shape that hurts, but a side cuts the paint: no tell begins', () => {
-        const hurt = round(firstOf(p));
+        const hurt = round(toldOf(p));
         for (const side of SIDES) {
           const bed = set(p);
           // The side lies between the shape that hurts and the outline of its paint: half the outset past the shape.
@@ -162,7 +186,7 @@ describe('a card of a named elite begins only with its whole painted shape in th
       }, LIMIT_MS);
 
       it('the window is wide enough, but the top strip lies over a part of the shape: no tell begins', () => {
-        const shape = grown(round(firstOf(p)), PAINT);
+        const shape = grown(round(toldOf(p)), PAINT);
         const bed = set(p);
         const hair = bed.e.radius;
         const whole = open(bed);
@@ -180,7 +204,7 @@ describe('a card of a named elite begins only with its whole painted shape in th
       }, LIMIT_MS);
 
       it('a part of the HUD over the field lies over a corner of a painted shape: no tell begins; a hair off it, it begins', () => {
-        const boxes = firstOf(p).map((b) => grown(b, PAINT));
+        const boxes = toldOf(p).map((b) => grown(b, PAINT));
         const bed = set(p);
         const hair = bed.e.radius;
         const whole = open(bed);
