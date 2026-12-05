@@ -593,7 +593,9 @@ export function warning(it: WorldItem, sink: WorldSink): void {
       entryMark(it, into);
       return;
     }
-    brokenMark(card, into, it.look === SOLID_LOOK ? SOLID.tan : NEUTRAL.inner, formOf(it, card), it.t, it.form === 'live');
+    const form = formOf(it, card);
+    // The aura's pale inside is a word of its own in the data (numbers.ts, PICK 33); every other form's is the cue's off-white.
+    brokenMark(card, into, it.look === SOLID_LOOK ? SOLID.tan : form === 'aura' ? NEUTRAL.aura : NEUTRAL.inner, form, it.t, it.form === 'live');
     return;
   }
   dangerOf(it, sink);

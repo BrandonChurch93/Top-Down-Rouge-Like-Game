@@ -28,6 +28,8 @@ const paint = (it0: WorldItem): Part[] => {
   warning(it0, rec.sink);
   return rec.parts;
 };
+// A lane of the test's own (the scene's shape word `capsule`): a shape the aura has no form for.
+const LANE = { shape: 'capsule', x2: 4, y2: 1, size: 0.4 } as const;
 const MOMENTS: readonly Partial<WorldItem>[] = [{ t: 0 }, { t: 0.2 }, { t: 0.6 }, { t: 1 }, { form: 'live', t: 1, liveAt: 3 }];
 
 describe('the aura wears its own word of the data; no other neutral cue does', () => {
@@ -52,7 +54,7 @@ describe('the aura wears its own word of the data; no other neutral cue does', (
   });
 
   it('spark, spot, bracket, the plain neutral cue and the solid mark: none wears the aura\'s word', () => {
-    const others: WorldItem[] = [of('spark'), of('spot'), of('bracket'), of(undefined), of(undefined, { look: SOLID_LOOK }), of('bracket', { shape: 'box', size: 2, size2: 1 })];
+    const others: WorldItem[] = [of('spark'), of('spot'), of('bracket'), of(undefined), of(undefined, { look: SOLID_LOOK }), of('bracket', LANE)];
     for (const it0 of others) {
       for (const m of MOMENTS) {
         const parts = paint({ ...it0, ...m });
@@ -64,11 +66,13 @@ describe('the aura wears its own word of the data; no other neutral cue does', (
     for (const word of ['spark', 'spot', 'bracket', undefined]) expect(paint(of(word)).some((p) => p.colour === NEUTRAL.inner), String(word)).toBe(true);
   });
 
-  it('an aura on a shape it has no form for (a box) is the look\'s own broken rim, in the cue\'s off-white: the word is the aura form\'s alone', () => {
+  it('an aura on a shape it has no form for (a lane) is the look\'s own broken rim, in the cue\'s off-white: the word is the aura form\'s alone', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-    const parts = paint(of('aura', { shape: 'box', size: 2, size2: 1 }));
-    warn.mockRestore();
+    const parts = paint(of('aura', LANE));
     expect(parts.length).toBeGreaterThan(0);
     expect(parts.filter((p) => p.colour === OWN.colour)).toEqual([]);
+    expect(parts.some((p) => p.colour === NEUTRAL.inner)).toBe(true);
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
   });
 });
