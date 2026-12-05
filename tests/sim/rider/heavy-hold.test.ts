@@ -16,7 +16,8 @@
 //   LAID    on the knight's very place, and the stick is held from the next tick;
 //   WALKED  three halves of an EscapeGap off, with a crowd of the land's small carriers in a ring between;
 //           the knight stands until the Golem's body circle holds his place and its walk brings it no
-//           nearer, and the stick is held from then.
+//           nearer, and the stick is held from then (a Golem his own weapons knock off his place again is
+//           waited for until it walks back: the stick is never held with its circle clear of his place).
 // His health is filled before each tick (no ride ends in his death); an overlay is answered as the bed's
 // rider answers it and is no tick of the ride. The stick: eight ways, an eighth of a turn apart.
 //
@@ -117,6 +118,11 @@ function ride(seed: number, way: number, walked: boolean): Rode {
     if (rode.heldAt >= 0 && !walked) break;
     if (!step([{ type: 'steer', x: 0, y: 0 }])) continue;
     if (rode.heldAt >= 0 && !(off() < was)) {
+      // A hit of his own weapons may knock the Golem off his place again: the wait goes on until it walks back.
+      if (off() > golem.radius) {
+        rode.heldAt = -1;
+        continue;
+      }
       rode.heldAt = state.clock.tick;
       rode.heldOff = off();
       break;
