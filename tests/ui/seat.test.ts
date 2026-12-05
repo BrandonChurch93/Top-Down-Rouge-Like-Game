@@ -191,7 +191,7 @@ describe('the seat: what the painter draws', () => {
   const piece = (part: string): Piece => ({ part, pt: 1 });
   const plate = (part: string = PLATE, rect: Rect = BOX): Item => ({ kind: 'rect', rect, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: 1, piece: piece(part) });
   const beside = (part: string = ICON, side: Beside['side'] = 'left'): Beside => ({ piece: piece(part), h: ICON_H, gap: GAP, side, alpha: ALPHA, ink: INK });
-  const word = (icon: Beside | undefined = beside(), more: Partial<Item & { kind: 'text' }> = {}): Item => ({ kind: 'text', rect: BOX, text: TEXT, color: INK, sizePx: 20, weight: 700, align: 'center', valign: 'middle', lines: 1, lineHeight: 1, alpha: 1, ...(icon !== undefined ? { icon } : {}), ...more });
+  const word = (icon: Beside | null = beside(), more: Partial<Item & { kind: 'text' }> = {}): Item => ({ kind: 'text', rect: BOX, text: TEXT, color: INK, sizePx: 20, weight: 700, align: 'center', valign: 'middle', lines: 1, lineHeight: 1, alpha: 1, ...(icon !== null ? { icon } : {}), ...more });
   const shown = (register: KitRegister, items: Item[], missing: readonly string[] = []) => {
     rooms = [];
     asked.length = 0;
@@ -370,7 +370,7 @@ describe('the seat: what the painter draws', () => {
   });
 
   it('a word with no icon on a plate of the seat\'s has no socket and no rule', () => {
-    const painter = shown(MADE, [plate(), word(undefined)]);
+    const painter = shown(MADE, [plate(), word(null)]);
     expect(labels(painter)).toEqual([PLATE, TEXT]);
     painter.destroy();
   });

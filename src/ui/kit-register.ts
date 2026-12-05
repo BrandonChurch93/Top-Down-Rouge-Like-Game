@@ -28,6 +28,16 @@ export type KitKind = 'frame' | 'plate' | 'piece';
  * `turned` (SCHEMA.md l.459): the picture is an upright strip (the scroll bar) and is read lying down, its top at
  * the left; `size` is the file's own, as every row's, and `caps`, `slice` and `bleed` are of the picture as read.
  */
+/**
+ * Where a seat is drawn (`KitPart.seat`), every number the kit's own. `on`: the plates it stands on, by part.
+ * The lengths are shares of the plate's drawn height: `across`, the socket's width; `in`, its middle from the
+ * plate's left end; `rule_in`, the middle of the upright rule after it; `rule_tall` and `rule_thick`, the rule's
+ * height and thickness; `gap`, the least clear room between the rule and the word. `icon`: how wide or high the
+ * icon is drawn in the socket at its largest, a share of the socket's width. `rule_fill`: the rule's paint as a
+ * layout writes a fill (a colour, or a gradient of the forms src/ui/compose.ts `washOf` reads).
+ */
+export interface SeatWord { on: string[]; across: number; in: number; icon: number; rule_in: number; rule_tall: number; rule_thick: number; rule_fill: string; gap: number }
+
 export interface KitPart {
   file: string;
   size: [number, number];
@@ -68,6 +78,11 @@ export interface KitPart {
   rim?: string;
   well_under?: string;
   under?: number;
+  /**
+   * THE SEAT (the lead's ruling of Dec 5, 2026, 8:58 AM MT; the kit's part `button.seat`): the row of a round
+   * socket a button's icon stands in says here where it is drawn; the painter draws it (src/ui/seat.ts).
+   */
+  seat?: SeatWord;
   /** The state the picture is already painted in (the slicing record's `painted_as`: a dead plate): that state's filter is not laid on it a second time. */
   painted_as?: string;
   turned?: boolean;
@@ -194,10 +209,21 @@ function faultOf(row: unknown): string | null {
   if (row.rim !== undefined && !isFile(row.rim)) return 'names a rim that is no file of the pack';
   if (row.well_under !== undefined && !isFile(row.well_under)) return 'names a grown well shape that is no file of the pack';
   if (row.under !== undefined && !isSize(row.under)) return 'gives an `under` that is no length in px';
+  if (row.seat !== undefined && !isSeat(row.seat)) return 'gives a `seat` that is not well made (the plates it stands on, its seven lengths, its rule\'s paint)';
   if (row.turned !== undefined && typeof row.turned !== 'boolean') return 'is turned by a word that is no yes or no';
   if (row.ink !== undefined && typeof row.ink !== 'boolean') return 'is in an ink by a word that is no yes or no';
   if (row.ink === true && !isHex(row.ink_colour)) return 'is drawn in one ink and gives no ink_colour of the form #RRGGBB';
   return null;
+}
+
+/** The lengths of a seat that may be nothing (a place, a room) and those that may not (a size). */
+const SEAT_PLACES = ['in', 'rule_in', 'gap'] as const;
+const SEAT_SIZES = ['across', 'icon', 'rule_tall', 'rule_thick'] as const;
+function isSeat(v: unknown): v is SeatWord {
+  if (!isObject(v)) return false;
+  if (!Array.isArray(v.on) || v.on.length === 0 || !v.on.every((part) => typeof part === 'string' && part.length > 0)) return false;
+  if (typeof v.rule_fill !== 'string' || v.rule_fill.length === 0) return false;
+  return SEAT_PLACES.every((word) => isSize(v[word])) && SEAT_SIZES.every((word) => isSize(v[word]) && v[word] > 0);
 }
 
 const isHex = (v: unknown): v is string => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v);

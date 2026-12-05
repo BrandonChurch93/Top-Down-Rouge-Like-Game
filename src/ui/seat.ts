@@ -1,0 +1,65 @@
+// THE SEAT (the lead's ruling of Dec 5, 2026, 8:58 AM MT, "by the painter"; the kit's part `button.seat`; the
+// approved picture UI5-1): on a button's plate the icon stands in a round socket at the plate's left end, one
+// upright rule after it, the word after the rule. The carried layouts lay the icon and its word as one centred
+// group (src/ui/beside.ts) and are not changed; where the register holds a row with a `seat` and the word's
+// plate is one of that seat's, the painter draws the group this way instead (src/ui/paint.ts `seated`). Every
+// number is a word of the kit's row (src/ui/kit-register.ts `SeatWord`): none is typed here. Where a thing
+// stands hangs on the plate's box and the word's drawn width, so the sums are here for the painter. No Pixi.
+import type { KitPart, KitRegister, SeatWord } from './kit-register';
+import type { Rect } from './window-rule';
+
+/** The thinnest a rule is drawn, in px of the screen: a line thinner than one is not a line. A fineness of the drawing, no number of the game. */
+export const HAIR_PX = 1;
+
+/** The register's seat: the row that carries the word, by its part. */
+export interface SeatOf { part: string; row: KitPart; seat: SeatWord }
+
+/** The seat of a register (the first row that carries a `seat`), or null: an older pack, or a row ill made and left out. */
+export function seatOf(register: KitRegister): SeatOf | null {
+  for (const [part, row] of Object.entries(register.parts)) if (row.seat !== undefined) return { part, row, seat: row.seat };
+  return null;
+}
+
+/** A plate with its seat laid: the socket's box, the rule's, and where the word may start (the rule's end and the gap). */
+export interface Seated { seat: Rect; rule: Rect; from: number }
+
+/**
+ * The seat on a plate drawn in `plate`: the socket `across` of the plate's height wide, in its picture's own
+ * shape (the picture less its bleed), its middle `in` of the height from the plate's left end; the rule upright,
+ * its middle `rule_in` from the left end, never thinner than `hair`; both on the plate's middle line.
+ */
+export function seatIn(plate: Rect, of: SeatOf, hair: number): Seated {
+  const h = plate.height;
+  const { seat, row } = of;
+  const [w, tall] = row.turned === true ? [row.size[1], row.size[0]] : row.size;
+  const innerW = w - (row.bleed?.left ?? 0) - (row.bleed?.right ?? 0);
+  const innerH = tall - (row.bleed?.top ?? 0) - (row.bleed?.bottom ?? 0);
+  const width = seat.across * h;
+  const height = innerW > 0 && innerH > 0 ? (width * innerH) / innerW : width;
+  const middle = plate.y + h / 2;
+  const thick = Math.max(seat.rule_thick * h, hair);
+  const rule: Rect = { x: plate.x + seat.rule_in * h - thick / 2, y: middle - (seat.rule_tall * h) / 2, width: thick, height: seat.rule_tall * h };
+  return { seat: { x: plate.x + seat.in * h - width / 2, y: middle - height / 2, width, height }, rule, from: rule.x + rule.width + seat.gap * h };
+}
+
+/**
+ * The icon in its socket: `share` of the socket's width at its widest or highest, its own shape kept (`shape`:
+ * its width over its height), about the socket's middle.
+ */
+export function iconIn(seat: Rect, share: number, shape: number): Rect {
+  const side = share * seat.width;
+  const width = shape >= 1 ? side : side * shape;
+  const height = shape >= 1 ? side / shape : side;
+  return { x: seat.x + (seat.width - width) / 2, y: seat.y + (seat.height - height) / 2, width, height };
+}
+
+/**
+ * Where a word `width` wide starts across: where its own room lays it by its `align` while that is no nearer
+ * the plate's left end than `from`; else by its `align` in the room between `from` and its room's end, and no
+ * nearer than `from` however wide it is (it hangs out at its far end, never over the rule).
+ */
+export function wordFrom(room: Rect, from: number, width: number, align: 'left' | 'center' | 'right'): number {
+  const lies = (start: number, length: number): number => (align === 'left' ? start : align === 'right' ? start + length - width : start + (length - width) / 2);
+  const own = lies(room.x, room.width);
+  return own >= from ? own : Math.max(from, lies(from, room.x + room.width - from));
+}

@@ -22,6 +22,10 @@
 // UNDER ITS TRACK'S RIM (row O1446, the dark row along a fill; kit/REQUESTS.md, Q8's ask of Dec 5, 2026): where
 // the track's row holds a rim (src/ui/kit-register.ts `KitPart.rim`) the fill is drawn in a box grown toward the
 // well's walls and the rim over it, both in the one holder and shown inside the grown shape (`rimOver`).
+// IN ITS SEAT (the lead's ruling of Dec 5, 2026, 8:58 AM MT; src/ui/seat.ts): a word that carries an icon and
+// stands on a plate the kit's seat is for is drawn with the icon in the seat's socket at the plate's left end,
+// one upright rule after it and the word after the rule (`seated`); where the kit holds no seat, or the layout
+// lays one itself, the two are one group as before.
 // MIRRORED (O539): a part whose item carries `flip` is drawn mirrored in its own box, before any `clip` cuts it.
 // BY STROKES: an icon the record draws by strokes in the label's colour (src/ui/icon-strokes.ts: icon.arrow,
 // icon.plus) is drawn from its glyph in the data, where the register has no picture of that name.
@@ -31,10 +35,11 @@
 import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
-import { PAINTED_DEAD, parsePaint, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
+import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
 import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
+import { HAIR_PX, iconIn, seatIn, seatOf, wordFrom } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
 import type { Rect } from './window-rule';
@@ -1100,7 +1105,7 @@ export class ScreenPainter {
       const item = items[i]!;
       turn(item.fade);
       (row as Faded | null)?.keep(item);
-      if (item.kind === 'text') { add(item, item.icon !== undefined ? this.beside(item, item.icon) : this.dressed(item, this.word(item))); continue; }
+      if (item.kind === 'text') { add(item, item.icon !== undefined ? this.seated(item, item.icon, items, i) ?? this.beside(item, item.icon) : this.dressed(item, this.word(item))); continue; }
       // An item's own picture, where the kit has it: it stands for the item's plain plate.
       const art = item.kind === 'rect' && item.art !== undefined ? this.art(item, item.art) : null;
       if (art !== null) { add(item, [art]); continue; }
@@ -1419,6 +1424,57 @@ export class ScreenPainter {
   }
 
   /**
+   * A word and its icon on a plate with a seat (src/ui/seat.ts; the lead's ruling of Dec 5, 2026, 8:58 AM MT):
+   * the socket at the plate's left end, the icon in it, the rule after it, the word after the rule, in that
+   * order, the socket and the rule at the icon's strength. `at`: the word's place among `items`; its plate is
+   * the last plate of the seat's drawn before it whose box holds the word's middle. Null, and the two are drawn
+   * as one group (`beside`): the register holds no seat; the icon is not at the left of its word; the word
+   * stands on no such plate; the layout itself lays a seat in that plate (so nothing is drawn twice the day the
+   * planning lays it); the socket's picture is not loaded (the kit is asked for it); the rule's paint cannot be
+   * read.
+   */
+  private seated(item: Item & { kind: 'text' }, icon: Beside, items: readonly Item[], at: number): Container[] | null {
+    const of = seatOf(this.kit.register);
+    if (of === null || icon.side !== 'left') return null;
+    const middle = { x: item.rect.x + item.rect.width / 2, y: item.rect.y + item.rect.height / 2 };
+    const holds = (rect: Rect, point: { x: number; y: number }): boolean => point.x >= rect.x && point.x <= rect.x + rect.width && point.y >= rect.y && point.y <= rect.y + rect.height;
+    let plate: (Item & { kind: 'rect' }) | null = null;
+    for (let i = at - 1; i >= 0 && plate === null; i -= 1) {
+      const one = items[i]!;
+      if (one.kind === 'rect' && one.piece !== undefined && of.seat.on.includes(one.piece.part) && holds(one.rect, middle)) plate = one as Item & { kind: 'rect' };
+    }
+    if (plate === null) return null;
+    const on = plate.rect;
+    if (items.some((one) => one.kind !== 'text' && one.piece?.part === of.part && holds(on, { x: one.rect.x + one.rect.width / 2, y: one.rect.y + one.rect.height / 2 }))) return null;
+    const laid = seatIn(on, of, HAIR_PX);
+    const fade = washOf(of.seat.rule_fill, laid.rule, { width: laid.rule.width, height: laid.rule.height }, false);
+    const plain = fade === null ? parsePaint(of.seat.rule_fill) : null;
+    if (fade === null && plain === null) return null;
+    const box = (rect: Rect, piece: Piece, ink?: Paint): Item & { kind: 'rect' } => ({ kind: 'rect', rect, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: icon.alpha, piece, ...(ink !== undefined ? { ink } : {}) });
+    const socket = this.painted(box(laid.seat, { ...icon.piece, part: of.part }));
+    if (socket === null) return null;
+    const inSeat = box(iconIn(laid.seat, of.seat.icon, iconWidth(this.kit.register, icon.piece, 1)), icon.piece, icon.ink);
+    const drawn = this.painted(inSeat) ?? [this.stroked(inSeat, undefined)?.drawn ?? standIn(inSeat, icon)];
+    let rule: Container;
+    if (fade !== null) rule = this.glow(laid.rule, fade, icon.alpha);
+    else {
+      const g = new Graphics();
+      shape(g, { kind: 'rect', rect: laid.rule, fill: plain, stroke: null, strokeW: 0, radius: 0, alpha: 1 });
+      g.alpha = icon.alpha;
+      rule = g;
+    }
+    rule.label = `${of.part}:rule`;
+    // The word is fitted in the room after the rule, so it can always stand clear of it.
+    const text = this.word({ ...item, rect: { ...item.rect, x: laid.from, width: Math.max(0, item.rect.x + item.rect.width - laid.from) } });
+    const lines = this.boxOf(text);
+    const fit = text.scale.y;
+    const words = { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit };
+    const down = groupOf(item.rect, NO_ICON, words, item.align, item.valign).words.y;
+    text.position.set(Math.round(wordFrom(item.rect, laid.from, words.width, item.align)), Math.round(down - lines.top * fit));
+    return [...socket, ...drawn, rule, ...this.dressed(item, text)];
+  }
+
+  /**
    * A word and the icon beside it, as one group: the words are fitted in the room the icon and the gap leave,
    * then both are placed by the words' drawn size. The icon is under its words in the list (it is drawn first).
    */
@@ -1652,6 +1708,9 @@ function pictureOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>, texture:
   }
   return part;
 }
+
+/** No icon beside a word: the word alone in its room, laid by the rule of a group (src/ui/beside.ts `groupOf`). */
+const NO_ICON: IconRoom = { width: 0, height: 0, gap: 0, side: 'left' };
 
 /** A fill under its track's rim, for the painter (`ScreenPainter.rimOver`): the box the fill is painted in, and the rim to lay over it. */
 interface Rimmed { rect: Rect; over(): Container }
