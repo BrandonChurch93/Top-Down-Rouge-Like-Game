@@ -1,0 +1,82 @@
+{
+ "window": "wide",
+ "pxPerL": 64.91815476190476,
+ "drawnL": 1.85,
+ "planPx": 120.1,
+ "approvedPx": 120,
+ "cellPx": [
+  144,
+  210
+ ],
+ "still": {
+  "file": "out/work/giants/pb/lob/fight0-wide-rules.png",
+  "sha256": "52897bf346ffc3e0549aacde5c1f1cc45d877a2808ad4ca369217b1ef2259d62",
+  "said": "the wide window as the game drew it pulled back in the Powder-Badger's fight of level LA1.5, the game of main 5c6048991dc6201c6fff1fdd63265e876e0c529c with my branch over it, my ride out/work/giants/pb/la1-5-none-seed-0-wide.json at tick 12940"
+ },
+ "floor": {
+  "palest": {
+   "atPx": [
+    832,
+    676
+   ],
+   "luminance": 0.29068545660457973
+  },
+  "darkest": {
+   "atPx": [
+    988,
+    520
+   ],
+   "luminance": 0.26500884270449704
+  }
+ },
+ "cutsSearched": 102,
+ "keysPx": {
+  "rest-1": [
+   88,
+   126
+  ],
+  "rest-2": [
+   88,
+   122
+  ],
+  "rest-3": [
+   80,
+   127
+  ],
+  "move-1": [
+   90,
+   119
+  ],
+  "move-2": [
+   82,
+   118
+  ],
+  "move-3": [
+   85,
+   119
+  ],
+  "move-4": [
+   84,
+   118
+  ],
+  "stand-1": [
+   53,
+   171
+  ],
+  "stand-2": [
+   54,
+   171
+  ],
+  "stand-3": [
+   65,
+   171
+  ],
+  "lie-1": [
+   127,
+   40
+  ]
+ },
+ "tree": "TREE: e5ebb555ac9c2c7df30d998e707b9ab270280db2, with 2 uncommitted file(s) of src/ or assets-src/",
+ "sheet": "Dusk Knight - Work In Progress - Skull-Banner Warchief rest and walk and his standard, first sheet, wide window, at the game size on the painted floor of land 1 beside EN5-2, 100 percent and 300 - 1858x2806.jpg",
+ "bytes": 2006085
+}

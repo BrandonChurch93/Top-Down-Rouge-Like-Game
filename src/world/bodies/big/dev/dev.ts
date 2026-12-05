@@ -36,7 +36,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../../contracts/w
 import { FLAG, enter, entered, frame, frameInfo, lookFor, paint, unregister } from '../../../index';
 import { installBodies } from '../../index';
 import { packsToEnter } from './packs';
-import { LINES as BODIES, BADGER_PART, badgerBody, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody } from '../index';
+import { LINES as BODIES, BADGER_PART, badgerBody, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment, LayeredBody } from '../index';
 import { partKeys } from '../plan';
 import type { PartName } from '../plan';
@@ -51,7 +51,7 @@ const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART)
   giantBody(GIANT_DROWNED_PART), flankerGiantBody(GIANT_LEECH_PART), heavyGiantBody(GIANT_TROLL_PART),
   giantBody(GIANT_SKITTERER_PART), flankerGiantBody(GIANT_JACKAL_PART), heavyGiantBody(GIANT_GOLEM_PART),
   giantBody(GIANT_DRAUGR_PART), flankerGiantBody(GIANT_STALKER_PART), chargerGiantBody(GIANT_RAM_PART),
-  quarrelmasterBody(QUARRELMASTER_PART), badgerBody(BADGER_PART)];
+  quarrelmasterBody(QUARRELMASTER_PART), badgerBody(BADGER_PART), warchiefBody(WARCHIEF_PART)];
 /** A body in layers (../layered.ts): its painter is the layers' own, and its item needs the aim. */
 const layered = (b: BigBody): b is LayeredBody => 'layers' in b;
 /** The painter of a big body: the layers' own where the body stands in layers. */
@@ -219,6 +219,13 @@ function besideMoment(elite: EliteBody, b: { state: string; card: number; share:
 
 let asked = 0;
 function says(mode: 'off' | 'item' | 'rules'): void {
+  // The shown body's PARTS (a line of its look under another form: the Warchief's standard): each by its own
+  // painter whenever the body has one, and off with it. A part's line waits for its pack as its body's does
+  // (../index.ts, WAITING), so the game's own installBig does not name it here.
+  for (const part of BODIES.filter((l) => l.look === LINE.look && l.form !== LINE.form)) {
+    if (mode === 'off') unregister('enemy', part.look, part.form);
+    else paint(part.pack, 'enemy', part.look, part.form, part.painter(frameInfo));
+  }
   if (mode === 'off') { unregister('enemy', LINE.look, LINE.form); return; }
   const painter = mode !== 'rules' ? LINE.painter(frameInfo) : ELITE ? elitePainter(ELITE, frameInfo, eliteFromRules) : painterOf(GIANT, fromRules);
   /** Under `rules` a layered body's item carries the rules' aim; under `item` it is the scene's own, as it stands. */

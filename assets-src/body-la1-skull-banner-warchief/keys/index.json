@@ -1,0 +1,850 @@
+{
+ "canvas": {
+  "width": 1800,
+  "height": 1250,
+  "footX": 900,
+  "footY": 1150
+ },
+ "keys": {
+  "move-1": {
+   "sheet": "original/t1_move.png",
+   "sheetSha256": "0432c558514e71b6232a07d67d87a5d34fd4da3f2b7de423851fa7649e81d957",
+   "sheetBox": [
+    362,
+    357,
+    663,
+    758
+   ],
+   "factor": 1.24878,
+   "calBodyPx": 410,
+   "calPx": 639,
+   "box": [
+    725,
+    649,
+    376,
+    501
+   ],
+   "stance": 175.2
+  },
+  "move-2": {
+   "sheet": "original/t1_move.png",
+   "sheetSha256": "0432c558514e71b6232a07d67d87a5d34fd4da3f2b7de423851fa7649e81d957",
+   "sheetBox": [
+    692,
+    358,
+    965,
+    756
+   ],
+   "factor": 1.24878,
+   "calBodyPx": 410,
+   "calPx": 639,
+   "box": [
+    744,
+    653,
+    341,
+    497
+   ],
+   "stance": 156.2
+  },
+  "move-3": {
+   "sheet": "original/t1_move.png",
+   "sheetSha256": "0432c558514e71b6232a07d67d87a5d34fd4da3f2b7de423851fa7649e81d957",
+   "sheetBox": [
+    1005,
+    359,
+    1289,
+    760
+   ],
+   "factor": 1.24878,
+   "calBodyPx": 410,
+   "calPx": 639,
+   "box": [
+    734,
+    649,
+    355,
+    501
+   ],
+   "stance": 166.2
+  },
+  "move-4": {
+   "sheet": "original/t1_move.png",
+   "sheetSha256": "0432c558514e71b6232a07d67d87a5d34fd4da3f2b7de423851fa7649e81d957",
+   "sheetBox": [
+    1340,
+    359,
+    1618,
+    756
+   ],
+   "factor": 1.24878,
+   "calBodyPx": 410,
+   "calPx": 639,
+   "box": [
+    740,
+    654,
+    347,
+    496
+   ],
+   "stance": 160.2
+  },
+  "rest-1": {
+   "sheet": "original/t1_rest.png",
+   "sheetSha256": "b156e814995fed022740ed9df2fddb88d381ea666faf2f85234686347aea5bc5",
+   "sheetBox": [
+    397,
+    357,
+    700,
+    793
+   ],
+   "factor": 1.20755,
+   "calBodyPx": 424,
+   "calPx": 638,
+   "box": [
+    699,
+    624,
+    366,
+    526
+   ],
+   "stance": 201.0
+  },
+  "rest-2": {
+   "sheet": "original/t1_rest.png",
+   "sheetSha256": "b156e814995fed022740ed9df2fddb88d381ea666faf2f85234686347aea5bc5",
+   "sheetBox": [
+    714,
+    372,
+    1018,
+    794
+   ],
+   "factor": 1.20755,
+   "calBodyPx": 424,
+   "calPx": 638,
+   "box": [
+    710,
+    640,
+    367,
+    510
+   ],
+   "stance": 189.5
+  },
+  "rest-3": {
+   "sheet": "original/t1_rest.png",
+   "sheetSha256": "b156e814995fed022740ed9df2fddb88d381ea666faf2f85234686347aea5bc5",
+   "sheetBox": [
+    1043,
+    355,
+    1321,
+    798
+   ],
+   "factor": 1.20755,
+   "calBodyPx": 424,
+   "calPx": 638,
+   "box": [
+    716,
+    615,
+    336,
+    535
+   ],
+   "stance": 184.5
+  },
+  "open-1": {
+   "sheet": "original/t1_rest.png",
+   "sheetSha256": "b156e814995fed022740ed9df2fddb88d381ea666faf2f85234686347aea5bc5",
+   "sheetBox": [
+    1349,
+    400,
+    1632,
+    807
+   ],
+   "factor": 1.20755,
+   "calBodyPx": 424,
+   "calPx": 638,
+   "box": [
+    723,
+    659,
+    342,
+    491
+   ],
+   "stance": 177.0
+  },
+  "entry-1": {
+   "sheet": "original/t1_entry.png",
+   "sheetSha256": "5263498f51b016a6c273d48d65423f84152fc06bd86b8b4539fba86aa309accf",
+   "sheetBox": [
+    356,
+    110,
+    644,
+    792
+   ],
+   "factor": 1.4755,
+   "calBodyPx": 347,
+   "calPx": 501,
+   "box": [
+    691,
+    144,
+    425,
+    1006
+   ],
+   "stance": 209.0
+  },
+  "entry-2": {
+   "sheet": "original/t1_entry.png",
+   "sheetSha256": "5263498f51b016a6c273d48d65423f84152fc06bd86b8b4539fba86aa309accf",
+   "sheetBox": [
+    685,
+    173,
+    1012,
+    791
+   ],
+   "factor": 1.4755,
+   "calBodyPx": 347,
+   "calPx": 501,
+   "box": [
+    679,
+    238,
+    482,
+    912
+   ],
+   "stance": 221.0
+  },
+  "entry-3": {
+   "sheet": "original/t1_entry.png",
+   "sheetSha256": "5263498f51b016a6c273d48d65423f84152fc06bd86b8b4539fba86aa309accf",
+   "sheetBox": [
+    1016,
+    280,
+    1331,
+    791
+   ],
+   "factor": 1.4755,
+   "calBodyPx": 347,
+   "calPx": 501,
+   "box": [
+    696,
+    396,
+    465,
+    754
+   ],
+   "stance": 204.5
+  },
+  "entry-4": {
+   "sheet": "original/t1_entry.png",
+   "sheetSha256": "5263498f51b016a6c273d48d65423f84152fc06bd86b8b4539fba86aa309accf",
+   "sheetBox": [
+    1361,
+    291,
+    1669,
+    794
+   ],
+   "factor": 1.4755,
+   "calBodyPx": 347,
+   "calPx": 501,
+   "box": [
+    691,
+    408,
+    454,
+    742
+   ],
+   "stance": 209.0
+  },
+  "flinch-1": {
+   "sheet": "original/t1_flinch.png",
+   "sheetSha256": "252929004faf6ec1733a07122beaeef57cc2c419fd2c5d517b794f5b89a20722",
+   "sheetBox": [
+    349,
+    371,
+    720,
+    763
+   ],
+   "factor": 1.27047,
+   "calBodyPx": 403,
+   "calPx": 631,
+   "box": [
+    666,
+    652,
+    471,
+    498
+   ],
+   "stance": 234.5
+  },
+  "flinch-2": {
+   "sheet": "original/t1_flinch.png",
+   "sheetSha256": "252929004faf6ec1733a07122beaeef57cc2c419fd2c5d517b794f5b89a20722",
+   "sheetBox": [
+    700,
+    346,
+    1015,
+    755
+   ],
+   "factor": 1.27047,
+   "calBodyPx": 403,
+   "calPx": 631,
+   "box": [
+    644,
+    630,
+    400,
+    520
+   ],
+   "stance": 256.0
+  },
+  "flinch-3": {
+   "sheet": "original/t1_flinch.png",
+   "sheetSha256": "252929004faf6ec1733a07122beaeef57cc2c419fd2c5d517b794f5b89a20722",
+   "sheetBox": [
+    1000,
+    376,
+    1337,
+    762
+   ],
+   "factor": 1.27047,
+   "calBodyPx": 403,
+   "calPx": 631,
+   "box": [
+    654,
+    660,
+    428,
+    490
+   ],
+   "stance": 245.5
+  },
+  "death-1": {
+   "sheet": "original/t1_flinch.png",
+   "sheetSha256": "252929004faf6ec1733a07122beaeef57cc2c419fd2c5d517b794f5b89a20722",
+   "sheetBox": [
+    1361,
+    382,
+    1656,
+    763
+   ],
+   "factor": 1.27047,
+   "calBodyPx": 403,
+   "calPx": 631,
+   "box": [
+    692,
+    666,
+    375,
+    484
+   ],
+   "stance": 208.5
+  },
+  "death-2": {
+   "sheet": "original/t1_death.png",
+   "sheetSha256": "ababf6f8de582ffab14717b2b0cac54cb34d33fdc134140044ce2ac83d4406df",
+   "sheetBox": [
+    601,
+    425,
+    1086,
+    884
+   ],
+   "factor": 0.89982,
+   "calBodyPx": 569,
+   "calPx": 854,
+   "box": [
+    719,
+    737,
+    436,
+    413
+   ],
+   "stance": 181.0
+  },
+  "death-3": {
+   "sheet": "original/t1_death.png",
+   "sheetSha256": "ababf6f8de582ffab14717b2b0cac54cb34d33fdc134140044ce2ac83d4406df",
+   "sheetBox": [
+    1074,
+    621,
+    1665,
+    882
+   ],
+   "factor": 0.89982,
+   "calBodyPx": 569,
+   "calPx": 854,
+   "box": [
+    634,
+    915,
+    532,
+    235
+   ],
+   "stance": 266.5
+  },
+  "call-tell-1": {
+   "sheet": "original/t1_calltell.png",
+   "sheetSha256": "e7416282b0ef1a97e84e245a85ba1e3b6ea522de0ec99925c91abad807d3c572",
+   "sheetBox": [
+    350,
+    365,
+    676,
+    775
+   ],
+   "factor": 1.30946,
+   "calBodyPx": 391,
+   "calPx": 592,
+   "box": [
+    686,
+    613,
+    427,
+    537
+   ],
+   "stance": 213.5
+  },
+  "call-tell-2": {
+   "sheet": "original/t1_calltell.png",
+   "sheetSha256": "e7416282b0ef1a97e84e245a85ba1e3b6ea522de0ec99925c91abad807d3c572",
+   "sheetBox": [
+    681,
+    201,
+    982,
+    773
+   ],
+   "factor": 1.30946,
+   "calBodyPx": 391,
+   "calPx": 592,
+   "box": [
+    686,
+    401,
+    394,
+    749
+   ],
+   "stance": 214.0
+  },
+  "call-tell-3": {
+   "sheet": "original/t1_calltell.png",
+   "sheetSha256": "e7416282b0ef1a97e84e245a85ba1e3b6ea522de0ec99925c91abad807d3c572",
+   "sheetBox": [
+    977,
+    195,
+    1283,
+    775
+   ],
+   "factor": 1.30946,
+   "calBodyPx": 391,
+   "calPx": 592,
+   "box": [
+    684,
+    391,
+    401,
+    759
+   ],
+   "stance": 216.5
+  },
+  "call-strike-1": {
+   "sheet": "original/t1_calltell.png",
+   "sheetSha256": "e7416282b0ef1a97e84e245a85ba1e3b6ea522de0ec99925c91abad807d3c572",
+   "sheetBox": [
+    1267,
+    388,
+    1665,
+    770
+   ],
+   "factor": 1.30946,
+   "calBodyPx": 391,
+   "calPx": 592,
+   "box": [
+    648,
+    650,
+    521,
+    500
+   ],
+   "stance": 252.0
+  },
+  "call-rec-1": {
+   "sheet": "original/t1_callrec.png",
+   "sheetSha256": "20da266cbf32d41368c1336acc37adcda760076828be51f13cdc4ac9352cb5b0",
+   "sheetBox": [
+    381,
+    364,
+    648,
+    766
+   ],
+   "factor": 1.2962,
+   "calBodyPx": 395,
+   "calPx": 590,
+   "box": [
+    721,
+    629,
+    346,
+    521
+   ],
+   "stance": 179.0
+  },
+  "call-rec-2": {
+   "sheet": "original/t1_callrec.png",
+   "sheetSha256": "20da266cbf32d41368c1336acc37adcda760076828be51f13cdc4ac9352cb5b0",
+   "sheetBox": [
+    669,
+    380,
+    961,
+    766
+   ],
+   "factor": 1.2962,
+   "calBodyPx": 395,
+   "calPx": 590,
+   "box": [
+    720,
+    650,
+    378,
+    500
+   ],
+   "stance": 180.5
+  },
+  "call-rec-3": {
+   "sheet": "original/t1_callrec.png",
+   "sheetSha256": "20da266cbf32d41368c1336acc37adcda760076828be51f13cdc4ac9352cb5b0",
+   "sheetBox": [
+    974,
+    380,
+    1286,
+    766
+   ],
+   "factor": 1.2962,
+   "calBodyPx": 395,
+   "calPx": 590,
+   "box": [
+    718,
+    650,
+    404,
+    500
+   ],
+   "stance": 181.5
+  },
+  "lunge-1": {
+   "sheet": "original/t1_callrec.png",
+   "sheetSha256": "20da266cbf32d41368c1336acc37adcda760076828be51f13cdc4ac9352cb5b0",
+   "sheetBox": [
+    1281,
+    418,
+    1666,
+    767
+   ],
+   "factor": 1.2962,
+   "calBodyPx": 395,
+   "calPx": 590,
+   "box": [
+    650,
+    698,
+    499,
+    452
+   ],
+   "stance": 249.5
+  },
+  "roar-tell-1": {
+   "sheet": "original/t1_roartell.png",
+   "sheetSha256": "b107e55bc524bae7677e0e593cd7301d3cf6ea3c53a3b313c9feafbce79e01c3",
+   "sheetBox": [
+    362,
+    352,
+    685,
+    751
+   ],
+   "factor": 1.38378,
+   "calBodyPx": 370,
+   "calPx": 565,
+   "box": [
+    670,
+    598,
+    447,
+    552
+   ],
+   "stance": 230.0
+  },
+  "roar-tell-2": {
+   "sheet": "original/t1_roartell.png",
+   "sheetSha256": "b107e55bc524bae7677e0e593cd7301d3cf6ea3c53a3b313c9feafbce79e01c3",
+   "sheetBox": [
+    694,
+    351,
+    997,
+    757
+   ],
+   "factor": 1.38378,
+   "calBodyPx": 370,
+   "calPx": 565,
+   "box": [
+    673,
+    588,
+    419,
+    562
+   ],
+   "stance": 227.0
+  },
+  "roar-tell-3": {
+   "sheet": "original/t1_roartell.png",
+   "sheetSha256": "b107e55bc524bae7677e0e593cd7301d3cf6ea3c53a3b313c9feafbce79e01c3",
+   "sheetBox": [
+    998,
+    286,
+    1305,
+    759
+   ],
+   "factor": 1.38378,
+   "calBodyPx": 370,
+   "calPx": 565,
+   "box": [
+    681,
+    495,
+    425,
+    655
+   ],
+   "stance": 219.0
+  },
+  "roar-strike-1": {
+   "sheet": "original/t1_roartell.png",
+   "sheetSha256": "b107e55bc524bae7677e0e593cd7301d3cf6ea3c53a3b313c9feafbce79e01c3",
+   "sheetBox": [
+    1283,
+    317,
+    1651,
+    759
+   ],
+   "factor": 1.38378,
+   "calBodyPx": 370,
+   "calPx": 565,
+   "box": [
+    610,
+    538,
+    509,
+    612
+   ],
+   "stance": 290.5
+  },
+  "roar-rec-1": {
+   "sheet": "original/t1_roarrec.png",
+   "sheetSha256": "5daf97e045a6da9163ab0628a5e797875e0982cd19e4c8cefe3c93a19fbde537",
+   "sheetBox": [
+    370,
+    420,
+    684,
+    777
+   ],
+   "factor": 1.18794,
+   "calBodyPx": 431,
+   "calPx": 670,
+   "box": [
+    698,
+    726,
+    373,
+    424
+   ],
+   "stance": 201.5
+  },
+  "roar-rec-2": {
+   "sheet": "original/t1_roarrec.png",
+   "sheetSha256": "5daf97e045a6da9163ab0628a5e797875e0982cd19e4c8cefe3c93a19fbde537",
+   "sheetBox": [
+    702,
+    397,
+    1019,
+    781
+   ],
+   "factor": 1.18794,
+   "calBodyPx": 431,
+   "calPx": 670,
+   "box": [
+    702,
+    694,
+    377,
+    456
+   ],
+   "stance": 198.0
+  },
+  "roar-rec-3": {
+   "sheet": "original/t1_roarrec.png",
+   "sheetSha256": "5daf97e045a6da9163ab0628a5e797875e0982cd19e4c8cefe3c93a19fbde537",
+   "sheetBox": [
+    1007,
+    347,
+    1330,
+    781
+   ],
+   "factor": 1.18794,
+   "calBodyPx": 431,
+   "calPx": 670,
+   "box": [
+    693,
+    634,
+    384,
+    516
+   ],
+   "stance": 207.0
+  },
+  "heave-1": {
+   "sheet": "original/t1_roarrec.png",
+   "sheetSha256": "5daf97e045a6da9163ab0628a5e797875e0982cd19e4c8cefe3c93a19fbde537",
+   "sheetBox": [
+    1334,
+    438,
+    1641,
+    782
+   ],
+   "factor": 1.18794,
+   "calBodyPx": 431,
+   "calPx": 670,
+   "box": [
+    686,
+    741,
+    365,
+    409
+   ],
+   "stance": 213.5
+  },
+  "reave-tell-1": {
+   "sheet": "original/t1_reavetell.png",
+   "sheetSha256": "fb226e803d6e1cfcb9d2fa8f50b1c9e59f0a7c6b774c0af14dc7e21913c71d5b",
+   "sheetBox": [
+    322,
+    393,
+    638,
+    744
+   ],
+   "factor": 1.39891,
+   "calBodyPx": 366,
+   "calPx": 566,
+   "box": [
+    646,
+    659,
+    442,
+    491
+   ],
+   "stance": 253.5
+  },
+  "reave-tell-2": {
+   "sheet": "original/t1_reavetell.png",
+   "sheetSha256": "fb226e803d6e1cfcb9d2fa8f50b1c9e59f0a7c6b774c0af14dc7e21913c71d5b",
+   "sheetBox": [
+    616,
+    432,
+    919,
+    740
+   ],
+   "factor": 1.39891,
+   "calBodyPx": 366,
+   "calPx": 566,
+   "box": [
+    650,
+    719,
+    424,
+    431
+   ],
+   "stance": 250.5
+  },
+  "reave-tell-3": {
+   "sheet": "original/t1_reavetell.png",
+   "sheetSha256": "fb226e803d6e1cfcb9d2fa8f50b1c9e59f0a7c6b774c0af14dc7e21913c71d5b",
+   "sheetBox": [
+    940,
+    455,
+    1257,
+    739
+   ],
+   "factor": 1.39891,
+   "calBodyPx": 366,
+   "calPx": 566,
+   "box": [
+    676,
+    753,
+    443,
+    397
+   ],
+   "stance": 224.5
+  },
+  "reave-strike-1": {
+   "sheet": "original/t1_reavetell.png",
+   "sheetSha256": "fb226e803d6e1cfcb9d2fa8f50b1c9e59f0a7c6b774c0af14dc7e21913c71d5b",
+   "sheetBox": [
+    1251,
+    433,
+    1672,
+    741
+   ],
+   "factor": 1.39891,
+   "calBodyPx": 366,
+   "calPx": 566,
+   "box": [
+    632,
+    719,
+    589,
+    431
+   ],
+   "stance": 268.5
+  },
+  "reave-rec-1": {
+   "sheet": "original/t1_reaverec.png",
+   "sheetSha256": "cb56b28b9052616d4a839b67a28d5a8401caee0942903a9f7613240e9a75603e",
+   "sheetBox": [
+    350,
+    428,
+    730,
+    769
+   ],
+   "factor": 1.3545,
+   "calBodyPx": 378,
+   "calPx": 610,
+   "box": [
+    640,
+    688,
+    515,
+    462
+   ],
+   "stance": 260.5
+  },
+  "reave-rec-2": {
+   "sheet": "original/t1_reaverec.png",
+   "sheetSha256": "cb56b28b9052616d4a839b67a28d5a8401caee0942903a9f7613240e9a75603e",
+   "sheetBox": [
+    731,
+    372,
+    1053,
+    770
+   ],
+   "factor": 1.3545,
+   "calBodyPx": 378,
+   "calPx": 610,
+   "box": [
+    658,
+    611,
+    436,
+    539
+   ],
+   "stance": 241.5
+  },
+  "reave-rec-3": {
+   "sheet": "original/t1_reaverec.png",
+   "sheetSha256": "cb56b28b9052616d4a839b67a28d5a8401caee0942903a9f7613240e9a75603e",
+   "sheetBox": [
+    1069,
+    368,
+    1362,
+    771
+   ],
+   "factor": 1.3545,
+   "calBodyPx": 378,
+   "calPx": 610,
+   "box": [
+    707,
+    604,
+    397,
+    546
+   ],
+   "stance": 193.0
+  },
+  "heave-2": {
+   "sheet": "original/t1_reaverec.png",
+   "sheetSha256": "cb56b28b9052616d4a839b67a28d5a8401caee0942903a9f7613240e9a75603e",
+   "sheetBox": [
+    1384,
+    376,
+    1653,
+    774
+   ],
+   "factor": 1.3545,
+   "calBodyPx": 378,
+   "calPx": 610,
+   "box": [
+    708,
+    611,
+    364,
+    539
+   ],
+   "stance": 191.5
+  }
+ }
+}
