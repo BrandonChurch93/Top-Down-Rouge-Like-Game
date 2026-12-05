@@ -1,0 +1,936 @@
+{
+ "main": "739c642a",
+ "bodies": "822105f3",
+ "floors": {
+  "pale": {
+   "wide": {
+    "pxPerL": 80,
+    "tick": 600,
+    "fitWantedPx": 3.2,
+    "looks": {
+     "fitted": {
+      "flights": 16,
+      "worstP10Lines": 6.34,
+      "worstP10Within2": 5.37,
+      "fitFarthestPx": 3.0,
+      "fitPasses": true,
+      "missilePx": 760,
+      "unlikeFittedPx": 0,
+      "shown": {
+       "way": -1.571,
+       "floorLinear": 0.3967,
+       "p10": 7.62,
+       "p10Lines": 7.8,
+       "fitFarthestPx": 2.0,
+       "missilePx": 760,
+       "drawnPx": [
+        1573.13,
+        896.2
+       ]
+      }
+     },
+     "code": {
+      "flights": 16,
+      "worstP10Lines": 3.78,
+      "worstP10Within2": 3.42,
+      "fitFarthestPx": 3.0,
+      "fitPasses": true,
+      "missilePx": 860,
+      "unlikeFittedPx": 11276,
+      "shown": {
+       "way": -1.571,
+       "floorLinear": 0.3967,
+       "p10": 7.99,
+       "p10Lines": 7.99,
+       "fitFarthestPx": 2.0,
+       "missilePx": 860,
+       "drawnPx": [
+        1573.13,
+        896.2
+       ]
+      }
+     },
+     "arrowed": {
+      "flights": 16,
+      "worstP10Lines": 3.78,
+      "worstP10Within2": 3.42,
+      "fitFarthestPx": 3.0,
+      "fitPasses": true,
+      "missilePx": 860,
+      "unlikeFittedPx": 10706,
+      "shown": {
+       "way": -1.571,
+       "floorLinear": 0.3967,
+       "p10": 7.99,
+       "p10Lines": 7.99,
+       "fitFarthestPx": 2.0,
+       "missilePx": 860,
+       "drawnPx": [
+        1573.13,
+        896.2
+       ]
+      }
+     },
+     "arrowedwide": {
+      "flights": 16,
+      "worstP10Lines": 3.78,
+      "worstP10Within2": 3.42,
+      "fitFarthestPx": 3.0,
+      "fitPasses": true,
+      "missilePx": 860,
+      "unlikeFittedPx": 11912,
+      "shown": {
+       "way": -1.571,
+       "floorLinear": 0.3967,
+       "p10": 7.99,
+       "p10Lines": 7.99,
+       "fitFarthestPx": 2.0,
+       "missilePx": 860,
+       "drawnPx": [
+        1573.13,
+        896.2
+       ]
+      }
+     }
+    },
+    "paintAgainstLines": {
+     "insidePx": 3046,
+     "edgeOrLinePx": 377,
+     "outsideTheArrowPx": 0
+    }
+   },
+   "ipad": {
+    "pxPerL": 98.53444594169613,
+    "tick": 600,
+    "fitWantedPx": 3.94,
+    "looks": {
+     "fitted": {
+      "flights": 16,
+      "worstP10Lines": 3.48,
+      "worstP10Within2": 2.79,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1305,
+      "unlikeFittedPx": 0,
+      "shown": {
+       "way": 3.142,
+       "floorLinear": 0.5588,
+       "p10": 7.16,
+       "p10Lines": 7.26,
+       "fitFarthestPx": 2.0,
+       "missilePx": 1305,
+       "drawnPx": [
+        1224.07,
+        1282.86
+       ]
+      }
+     },
+     "code": {
+      "flights": 16,
+      "worstP10Lines": 3.42,
+      "worstP10Within2": 3.42,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1457,
+      "unlikeFittedPx": 19467,
+      "shown": {
+       "way": 3.142,
+       "floorLinear": 0.5588,
+       "p10": 7.42,
+       "p10Lines": 7.42,
+       "fitFarthestPx": 1.0,
+       "missilePx": 1457,
+       "drawnPx": [
+        1224.07,
+        1282.86
+       ]
+      }
+     },
+     "arrowed": {
+      "flights": 16,
+      "worstP10Lines": 3.42,
+      "worstP10Within2": 3.42,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1457,
+      "unlikeFittedPx": 18571,
+      "shown": {
+       "way": 3.142,
+       "floorLinear": 0.5588,
+       "p10": 7.42,
+       "p10Lines": 7.42,
+       "fitFarthestPx": 1.0,
+       "missilePx": 1457,
+       "drawnPx": [
+        1224.07,
+        1282.86
+       ]
+      }
+     },
+     "arrowedwide": {
+      "flights": 16,
+      "worstP10Lines": 3.42,
+      "worstP10Within2": 3.42,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1457,
+      "unlikeFittedPx": 20457,
+      "shown": {
+       "way": 3.142,
+       "floorLinear": 0.5588,
+       "p10": 7.42,
+       "p10Lines": 7.42,
+       "fitFarthestPx": 1.0,
+       "missilePx": 1457,
+       "drawnPx": [
+        1224.07,
+        1282.86
+       ]
+      }
+     }
+    },
+    "paintAgainstLines": {
+     "insidePx": 4653,
+     "edgeOrLinePx": 583,
+     "outsideTheArrowPx": 0
+    }
+   },
+   "phoneSideways": {
+    "pxPerL": 96.44169222903547,
+    "tick": 600,
+    "fitWantedPx": 3.86,
+    "looks": {
+     "fitted": {
+      "flights": 16,
+      "worstP10Lines": 6.34,
+      "worstP10Within2": 6.34,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1271,
+      "unlikeFittedPx": 0,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.5588,
+       "p10": 7.42,
+       "p10Lines": 7.42,
+       "fitFarthestPx": 1.0,
+       "missilePx": 1271,
+       "drawnPx": [
+        1534.49,
+        714.02
+       ]
+      }
+     },
+     "code": {
+      "flights": 16,
+      "worstP10Lines": 7.49,
+      "worstP10Within2": 7.49,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1412,
+      "unlikeFittedPx": 18697,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.5588,
+       "p10": 10.89,
+       "p10Lines": 10.89,
+       "fitFarthestPx": 1.0,
+       "missilePx": 1412,
+       "drawnPx": [
+        1534.49,
+        714.02
+       ]
+      }
+     },
+     "arrowed": {
+      "flights": 16,
+      "worstP10Lines": 7.49,
+      "worstP10Within2": 7.49,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1412,
+      "unlikeFittedPx": 17730,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.5588,
+       "p10": 10.89,
+       "p10Lines": 10.89,
+       "fitFarthestPx": 1.0,
+       "missilePx": 1412,
+       "drawnPx": [
+        1534.49,
+        714.02
+       ]
+      }
+     },
+     "arrowedwide": {
+      "flights": 16,
+      "worstP10Lines": 7.49,
+      "worstP10Within2": 7.49,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1412,
+      "unlikeFittedPx": 19638,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.5588,
+       "p10": 10.89,
+       "p10Lines": 10.89,
+       "fitFarthestPx": 1.0,
+       "missilePx": 1412,
+       "drawnPx": [
+        1534.49,
+        714.02
+       ]
+      }
+     }
+    },
+    "paintAgainstLines": {
+     "insidePx": 4401,
+     "edgeOrLinePx": 582,
+     "outsideTheArrowPx": 0
+    }
+   },
+   "phoneUpright": {
+    "pxPerL": 96.44169222903548,
+    "tick": 600,
+    "fitWantedPx": 3.86,
+    "looks": {
+     "fitted": {
+      "flights": 16,
+      "worstP10Lines": 3.47,
+      "worstP10Within2": 2.76,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1304,
+      "unlikeFittedPx": 0,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.5588,
+       "p10": 10.29,
+       "p10Lines": 10.66,
+       "fitFarthestPx": 2.0,
+       "missilePx": 1304,
+       "drawnPx": [
+        435.14,
+        1992.47
+       ]
+      }
+     },
+     "code": {
+      "flights": 16,
+      "worstP10Lines": 3.42,
+      "worstP10Within2": 3.42,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1373,
+      "unlikeFittedPx": 18837,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.5588,
+       "p10": 10.89,
+       "p10Lines": 10.89,
+       "fitFarthestPx": 2.0,
+       "missilePx": 1373,
+       "drawnPx": [
+        435.14,
+        1992.47
+       ]
+      }
+     },
+     "arrowed": {
+      "flights": 16,
+      "worstP10Lines": 3.42,
+      "worstP10Within2": 3.42,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1373,
+      "unlikeFittedPx": 17819,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.5588,
+       "p10": 10.89,
+       "p10Lines": 10.89,
+       "fitFarthestPx": 2.0,
+       "missilePx": 1373,
+       "drawnPx": [
+        435.14,
+        1992.47
+       ]
+      }
+     },
+     "arrowedwide": {
+      "flights": 16,
+      "worstP10Lines": 3.42,
+      "worstP10Within2": 3.42,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1373,
+      "unlikeFittedPx": 19654,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.5588,
+       "p10": 10.89,
+       "p10Lines": 10.89,
+       "fitFarthestPx": 2.0,
+       "missilePx": 1373,
+       "drawnPx": [
+        435.14,
+        1992.47
+       ]
+      }
+     }
+    },
+    "paintAgainstLines": {
+     "insidePx": 4428,
+     "edgeOrLinePx": 598,
+     "outsideTheArrowPx": 0
+    }
+   }
+  },
+  "dark": {
+   "wide": {
+    "pxPerL": 80,
+    "tick": 660,
+    "fitWantedPx": 3.2,
+    "looks": {
+     "fitted": {
+      "flights": 16,
+      "worstP10Lines": 4.6,
+      "worstP10Within2": 2.08,
+      "fitFarthestPx": 3.0,
+      "fitPasses": true,
+      "missilePx": 732,
+      "unlikeFittedPx": 0,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 2.11,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 3.0,
+       "missilePx": 732,
+       "drawnPx": [
+        319.08,
+        173.28
+       ]
+      }
+     },
+     "code": {
+      "flights": 16,
+      "worstP10Lines": 4.6,
+      "worstP10Within2": 4.6,
+      "fitFarthestPx": 3.0,
+      "fitPasses": true,
+      "missilePx": 855,
+      "unlikeFittedPx": 11170,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 4.6,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 3.0,
+       "missilePx": 855,
+       "drawnPx": [
+        319.08,
+        173.28
+       ]
+      }
+     },
+     "arrowed": {
+      "flights": 16,
+      "worstP10Lines": 4.6,
+      "worstP10Within2": 4.6,
+      "fitFarthestPx": 3.0,
+      "fitPasses": true,
+      "missilePx": 855,
+      "unlikeFittedPx": 10622,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 4.6,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 3.0,
+       "missilePx": 855,
+       "drawnPx": [
+        319.08,
+        173.28
+       ]
+      }
+     },
+     "arrowedwide": {
+      "flights": 16,
+      "worstP10Lines": 4.55,
+      "worstP10Within2": 3.42,
+      "fitFarthestPx": 3.0,
+      "fitPasses": true,
+      "missilePx": 855,
+      "unlikeFittedPx": 11765,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 4.03,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 3.0,
+       "missilePx": 855,
+       "drawnPx": [
+        319.08,
+        173.28
+       ]
+      }
+     }
+    },
+    "paintAgainstLines": {
+     "insidePx": 3042,
+     "edgeOrLinePx": 399,
+     "outsideTheArrowPx": 0
+    }
+   },
+   "ipad": {
+    "pxPerL": 98.53444594169613,
+    "tick": 600,
+    "fitWantedPx": 3.94,
+    "looks": {
+     "fitted": {
+      "flights": 16,
+      "worstP10Lines": 3.42,
+      "worstP10Within2": 1.46,
+      "fitFarthestPx": 3.0,
+      "fitPasses": true,
+      "missilePx": 1235,
+      "unlikeFittedPx": 0,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 2.02,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 2.0,
+       "missilePx": 1235,
+       "drawnPx": [
+        322.95,
+        269.1
+       ]
+      }
+     },
+     "code": {
+      "flights": 16,
+      "worstP10Lines": 3.42,
+      "worstP10Within2": 1.46,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1432,
+      "unlikeFittedPx": 19075,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 2.1,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 1.0,
+       "missilePx": 1432,
+       "drawnPx": [
+        322.95,
+        269.1
+       ]
+      }
+     },
+     "arrowed": {
+      "flights": 16,
+      "worstP10Lines": 3.42,
+      "worstP10Within2": 1.46,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1432,
+      "unlikeFittedPx": 18179,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 2.1,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 1.0,
+       "missilePx": 1432,
+       "drawnPx": [
+        322.95,
+        269.1
+       ]
+      }
+     },
+     "arrowedwide": {
+      "flights": 16,
+      "worstP10Lines": 3.42,
+      "worstP10Within2": 1.46,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1432,
+      "unlikeFittedPx": 20065,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 2.1,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 1.0,
+       "missilePx": 1432,
+       "drawnPx": [
+        322.95,
+        269.1
+       ]
+      }
+     }
+    },
+    "paintAgainstLines": {
+     "insidePx": 4653,
+     "edgeOrLinePx": 583,
+     "outsideTheArrowPx": 0
+    }
+   },
+   "phoneSideways": {
+    "pxPerL": 96.44169222903547,
+    "tick": 600,
+    "fitWantedPx": 3.86,
+    "looks": {
+     "fitted": {
+      "flights": 16,
+      "worstP10Lines": 3.5,
+      "worstP10Within2": 1.44,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1188,
+      "unlikeFittedPx": 0,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 1.44,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 2.0,
+       "missilePx": 1188,
+       "drawnPx": [
+        409.85,
+        195.26
+       ]
+      }
+     },
+     "code": {
+      "flights": 16,
+      "worstP10Lines": 3.5,
+      "worstP10Within2": 1.64,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1374,
+      "unlikeFittedPx": 18327,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 2.1,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 1.0,
+       "missilePx": 1374,
+       "drawnPx": [
+        409.85,
+        195.26
+       ]
+      }
+     },
+     "arrowed": {
+      "flights": 16,
+      "worstP10Lines": 3.5,
+      "worstP10Within2": 1.64,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1373,
+      "unlikeFittedPx": 17360,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 2.1,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 1.0,
+       "missilePx": 1373,
+       "drawnPx": [
+        409.85,
+        195.26
+       ]
+      }
+     },
+     "arrowedwide": {
+      "flights": 16,
+      "worstP10Lines": 3.5,
+      "worstP10Within2": 1.64,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1374,
+      "unlikeFittedPx": 19268,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 2.1,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 1.0,
+       "missilePx": 1374,
+       "drawnPx": [
+        409.85,
+        195.26
+       ]
+      }
+     }
+    },
+    "paintAgainstLines": {
+     "insidePx": 4401,
+     "edgeOrLinePx": 582,
+     "outsideTheArrowPx": 0
+    }
+   },
+   "phoneUpright": {
+    "pxPerL": 96.44169222903548,
+    "tick": 600,
+    "fitWantedPx": 3.86,
+    "looks": {
+     "fitted": {
+      "flights": 16,
+      "worstP10Lines": 3.42,
+      "worstP10Within2": 1.46,
+      "fitFarthestPx": 2.24,
+      "fitPasses": true,
+      "missilePx": 1198,
+      "unlikeFittedPx": 0,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 2.03,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 2.0,
+       "missilePx": 1198,
+       "drawnPx": [
+        175.76,
+        305.51
+       ]
+      }
+     },
+     "code": {
+      "flights": 16,
+      "worstP10Lines": 3.42,
+      "worstP10Within2": 1.46,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1369,
+      "unlikeFittedPx": 18264,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 2.1,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 2.0,
+       "missilePx": 1369,
+       "drawnPx": [
+        175.76,
+        305.51
+       ]
+      }
+     },
+     "arrowed": {
+      "flights": 16,
+      "worstP10Lines": 3.42,
+      "worstP10Within2": 1.46,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1369,
+      "unlikeFittedPx": 17388,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 2.1,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 2.0,
+       "missilePx": 1369,
+       "drawnPx": [
+        175.76,
+        305.51
+       ]
+      }
+     },
+     "arrowedwide": {
+      "flights": 16,
+      "worstP10Lines": 3.42,
+      "worstP10Within2": 1.46,
+      "fitFarthestPx": 2.0,
+      "fitPasses": true,
+      "missilePx": 1367,
+      "unlikeFittedPx": 19298,
+      "shown": {
+       "way": 0,
+       "floorLinear": 0.0676,
+       "p10": 2.1,
+       "p10Lines": 4.6,
+       "fitFarthestPx": 2.0,
+       "missilePx": 1367,
+       "drawnPx": [
+        175.76,
+        305.51
+       ]
+      }
+     }
+    },
+    "paintAgainstLines": {
+     "insidePx": 4431,
+     "edgeOrLinePx": 555,
+     "outsideTheArrowPx": 0
+    }
+   }
+  }
+ },
+ "land1": {
+  "wide": {
+   "pxPerL": 80,
+   "tick": 11160,
+   "fitWantedPx": 3.2,
+   "arrowed": {
+    "row": 3.0,
+    "up": 2.0,
+    "down": 2.0
+   },
+   "row": {
+    "arrowed": {
+     "fitFarthestPx": 3.0,
+     "worstP10Lines": 3.35,
+     "missilePx": 775
+    },
+    "fitted": {
+     "fitFarthestPx": 3.0,
+     "worstP10Lines": 3.42,
+     "missilePx": 688
+    },
+    "code": {
+     "fitFarthestPx": 3.0,
+     "worstP10Lines": 3.35,
+     "missilePx": 775
+    },
+    "arrowedwide": {
+     "fitFarthestPx": 3.0,
+     "worstP10Lines": 3.35,
+     "missilePx": 775
+    }
+   },
+   "paintAgainstLines": {
+    "insidePx": 564,
+    "edgeOrLinePx": 81,
+    "outsideTheArrowPx": 0
+   },
+   "stoutWorstPx": 3.0,
+   "stoutPasses": true
+  },
+  "ipad": {
+   "pxPerL": 98.53444594169613,
+   "tick": 11100,
+   "fitWantedPx": 3.94,
+   "arrowed": {
+    "row": 2.0,
+    "up": 2.0,
+    "down": 2.0
+   },
+   "row": {
+    "arrowed": {
+     "fitFarthestPx": 2.0,
+     "worstP10Lines": 3.63,
+     "missilePx": 1316
+    },
+    "fitted": {
+     "fitFarthestPx": 2.0,
+     "worstP10Lines": 3.42,
+     "missilePx": 1196
+    },
+    "code": {
+     "fitFarthestPx": 2.0,
+     "worstP10Lines": 3.63,
+     "missilePx": 1316
+    },
+    "arrowedwide": {
+     "fitFarthestPx": 2.0,
+     "worstP10Lines": 3.63,
+     "missilePx": 1316
+    }
+   },
+   "paintAgainstLines": {
+    "insidePx": 834,
+    "edgeOrLinePx": 117,
+    "outsideTheArrowPx": 0
+   },
+   "stoutWorstPx": 2.0,
+   "stoutPasses": true
+  },
+  "phoneSideways": {
+   "pxPerL": 96.44169222903547,
+   "tick": 11040,
+   "fitWantedPx": 3.86,
+   "arrowed": {
+    "row": 2.0,
+    "up": 2.0,
+    "down": 2.0
+   },
+   "row": {
+    "arrowed": {
+     "fitFarthestPx": 2.0,
+     "worstP10Lines": 3.37,
+     "missilePx": 1246
+    },
+    "fitted": {
+     "fitFarthestPx": 2.0,
+     "worstP10Lines": 3.25,
+     "missilePx": 1142
+    },
+    "code": {
+     "fitFarthestPx": 2.0,
+     "worstP10Lines": 3.37,
+     "missilePx": 1247
+    },
+    "arrowedwide": {
+     "fitFarthestPx": 2.0,
+     "worstP10Lines": 3.37,
+     "missilePx": 1247
+    }
+   },
+   "paintAgainstLines": {
+    "insidePx": 843,
+    "edgeOrLinePx": 102,
+    "outsideTheArrowPx": 0
+   },
+   "stoutWorstPx": 2.0,
+   "stoutPasses": true
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "tick": 11040,
+   "fitWantedPx": 3.86,
+   "arrowed": {
+    "row": 1.0,
+    "up": 1.0,
+    "down": 1.0
+   },
+   "row": {
+    "arrowed": {
+     "fitFarthestPx": 1.0,
+     "worstP10Lines": 3.75,
+     "missilePx": 1264
+    },
+    "fitted": {
+     "fitFarthestPx": 2.0,
+     "worstP10Lines": 3.37,
+     "missilePx": 1155
+    },
+    "code": {
+     "fitFarthestPx": 1.0,
+     "worstP10Lines": 3.75,
+     "missilePx": 1264
+    },
+    "arrowedwide": {
+     "fitFarthestPx": 1.0,
+     "worstP10Lines": 3.75,
+     "missilePx": 1264
+    }
+   },
+   "paintAgainstLines": {
+    "insidePx": 849,
+    "edgeOrLinePx": 99,
+    "outsideTheArrowPx": 0
+   },
+   "stoutWorstPx": 1.0,
+   "stoutPasses": true
+  }
+ }
+}

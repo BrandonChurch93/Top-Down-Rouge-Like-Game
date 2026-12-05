@@ -360,8 +360,20 @@ export type BombardierOwn = LoopOwn & BeatsOwn & {
   told?: ToldMark[];
   /** A Keg Lob under way: the tick of its first throw, the kegs thrown, whether a failed check cancelled the rest, and the tick the last thrown ring ends. */
   lob: { began: Tick; thrown: number; cancelled: boolean; ends: Tick };
-  /** The rolling keg of a Fuse Roll: its hazard (-1 when none rolls or waits), its lane from the front edge of the body to the lane's end, the tick it starts to roll and the tick it comes to the end. */
-  roll: { id: number; x0: number; y0: number; x1: number; y1: number; length: number; liveAt: Tick; endAt: Tick };
+  /**
+   * The rolling keg of a Fuse Roll: its hazard (-1 when none rolls or waits), its lane from the front edge of
+   * the body to the lane's end, the tick it starts to roll and the tick it comes to the end.
+   * For the scene alone, no rule reads them (the lead's ruling of Dec 5, 2026, 8:49 AM MT): `heading`, the
+   * way the lane runs, an angle, written once at the lock (a rolling keg never turns; it is the lane's own
+   * and not `aim`, the body's facing, where a signature throws from another place); and `fx`, `fy`, the point
+   * of the keg's front on this tick: the lane's start while it waits, then the front rim of the band that
+   * hurts, written on each live tick (`clocks`), the lane's end on the last. When the keg is spent or cleared
+   * (`id` -1) the three stand as they were last written.
+   * PICK (ENEMIES-bosses.md l.155 "only its leading part" hurts names the keg's front and no middle of a
+   * drawn keg): the point is the keg's FRONT edge; the painter sets his picture's middle back by his own
+   * drawn radius.
+   */
+  roll: { id: number; x0: number; y0: number; x1: number; y1: number; length: number; liveAt: Tick; endAt: Tick; heading: number; fx: number; fy: number };
   /** A Great Barrel: where it is set, and where the rider stood when it was. */
   spot: { x: number; y: number };
   fled: { x: number; y: number };
@@ -810,6 +822,11 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         hazard.phase = 'live';
         const front = roll.length * Math.min(1, (tick - roll.liveAt + 1) / Math.max(1, roll.endAt - roll.liveAt));
         if (roll.length > 0) hazard.shape = leadingBand(roll, kit.roll.wideL, Math.min(kit.roll.leadingL, roll.length), front);
+        // The keg's front, for the scene: the same sum, the point on the lane.
+        if (roll.length > 0) {
+          roll.fx = roll.x0 + ((roll.x1 - roll.x0) * front) / roll.length + 0;
+          roll.fy = roll.y0 + ((roll.y1 - roll.y0) * front) / roll.length + 0;
+        }
       }
     }
     for (const b of [...own.blasts]) {
@@ -983,7 +1000,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       // The card's rectangle for the paint ("Charge lane 1.0 L wide and 7 L long", l.386; BUILD-36 1 (e)).
       mark: { kind: 'lane', shape: laneBox(lane, c.wideL), from: state.clock.tick },
     });
-    own.roll = { id: hazard.id, ...lane, liveAt, endAt: liveAt + travel };
+    own.roll = { id: hazard.id, ...lane, liveAt, endAt: liveAt + travel, heading: aim + 0, fx: lane.x0, fy: lane.y0 };
   }
 
   /**
@@ -1390,7 +1407,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         also: [],
         neutral: [],
         lob: { began: 0, thrown: 0, cancelled: false, ends: 0 },
-        roll: { id: -1, x0: 0, y0: 0, x1: 0, y1: 0, length: 0, liveAt: 0, endAt: 0 },
+        roll: { id: -1, x0: 0, y0: 0, x1: 0, y1: 0, length: 0, liveAt: 0, endAt: 0, heading: 0, fx: 0, fy: 0 },
         spot: { x: body.pos.x + 0, y: body.pos.y + 0 },
         fled: { x: body.pos.x + 0, y: body.pos.y + 0 },
         way: null,

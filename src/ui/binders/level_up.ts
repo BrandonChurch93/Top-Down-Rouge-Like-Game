@@ -12,7 +12,7 @@ import { needOf } from '../own-words';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
 import { bodyLines, partnerItems, partnerLine } from '../card-lines';
-import { showItem, shownItem } from '../item-art';
+import { showItem, shownItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
 
@@ -489,10 +489,9 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   }
   if (p['footRule']) { if (foot === undefined) p['footRule'].hidden = true; else if (lower.rule !== undefined && p['footRule'].box !== undefined) p['footRule'].box = p['footRule'].box.map((v, i) => (i === Y ? lower.rule! : v)); }
   const fallback = c.kind === 'heal' || c.kind === 'gold';
-  // The card's own picture: its item's. PICK (the composed files name a fallback's picture `art/cache/pickup_heal`
-  // and `pickup_gold`, SEEN in src/ui/layouts/level_up; no file of the plan names them): a fallback's picture
-  // is named by that pattern, so a place whose sample is an item never shows that item on a Heal or a Gold card.
-  if (p['art']) showItem(p['art'], fallback ? `${FALLBACK_ART}${c.kind}` : c.item ?? '');
+  // The card's own picture: its item's; a fallback's is its own single picture (src/ui/item-art.ts, `supplyOf`:
+  // the composed files' names), so a place whose sample is an item never shows that item on a Heal or a Gold card.
+  if (p['art']) showItem(p['art'], c.kind === 'heal' || c.kind === 'gold' ? supplyOf(c.kind) : c.item ?? '');
   if (p['name']) setText(p['name'], fallback ? words(`run.card.fallback_${c.kind}_name`) : nameOf(c.item ?? ''));
   // The element: the one the rules read (src/sim/weapons/recipes.ts `factsOf`, the weapon table of the systems
   // file), so the card and the rules cannot differ; the word by its key (game-plan/GAME-PLAN-text.md l.761).
@@ -512,9 +511,6 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   // weapon ready to evolve that is not ready now, both as the rules' own door says them (`cardTold`).
   bindTags(card, p.badges, tagsOf(fallback ? 'run.card.fallback_badge' : `run.card.badge_${c.kind}`, c.isNew && !fallback ? found ? FOUND : NEW_TAG : null, told, c.held), form);
 }
-
-/** The head of the name of a fallback card's picture in the composed files (`pickup_heal`, `pickup_gold`). */
-const FALLBACK_ART = 'pickup_';
 
 /** The tag of a found weapon's loan (game-plan/GAME-PLAN-text.md l.142). */
 export const FOUND = 'run.card.badge_found';

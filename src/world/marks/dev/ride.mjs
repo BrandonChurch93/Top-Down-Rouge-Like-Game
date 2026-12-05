@@ -30,13 +30,20 @@ try {
   const rule = await ts.load('src/ui/window-rule.ts');
   const io = { read: (file) => fs.readFileSync(at(file), 'utf8') };
   const textPct = rule.textScales()[0] * 100;
-  // The window rule of the app, as bots/levels.mjs hands it to the rides.
+  // The window rule of the app, as bots/levels.mjs hands it to the rides (the lead's mend of Dec 5, 2026,
+  // 2:50 AM MT: since T46 a ride that is handed no `viewOf` and no `bar` of the app throws: bots/bar-view.ts,
+  // owedRule): the window's whole view by the app's one call, and the app's rule of the bar's view.
   const windowRule = {
     shareOf: (name, size) => hudTop.hudTopShareOf(rule.referenceWindow(name, size), textPct),
+    viewOf: (name, size, data, kind) => {
+      const win = rule.referenceWindow(name, size);
+      return hudTop.windowView(win, rule.layoutWindow(win), data, textPct, kind);
+    },
+    bar: hudTop,
     familyOf: (name, size) => rule.layoutWindow(rule.referenceWindow(name, size)).family,
   };
   const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: at('.'), encoding: 'utf8' }).trim();
-  const setup = levels.levelsSetup(sim, io, levels.TEST_RIDER, undefined, commit);
+  const setup = levels.levelsSetup(sim, io, levels.TEST_RIDER, undefined, commit, windowRule);
   const { data } = setup;
   if (!levels.everyLevel(data).includes(a.level)) throw new Error(`The data holds no level ${a.level}`);
   const window = levels.rideWindows(sim, io, data, windowRule).find((w) => w.name === windowName);

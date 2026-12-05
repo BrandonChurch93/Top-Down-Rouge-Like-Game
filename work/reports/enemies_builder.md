@@ -1,5 +1,109 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 5, 2026, 11:08 AM MT. D T48, the first piece (agent/enemies-t48): the pack's cost, clearAt, levelBodies, the Sapper's strike beat, on main 1fe21cdc
+
+Branch agent/enemies-t48. THE SHA of the whole run: dffab98c9a7ec6b947870eb5a54ff31101846ca2; the sha handed in is its one child,
+this report alone over it (work/reports/enemies_builder.md; no file of src or tests). It holds main 1fe21cdc (T47 landed) by a merge, never a rebase. src/data/MANIFEST.json does NOT move.
+
+WHAT IT HOLDS OVER 61e75a83 (the lead's question of 9:47 AM MT): three things, each red first, and the merge.
+- 9743dda0 O1421, `levelBodies(data, level)` (src/sim/director/index.ts; `roleOfBody`, `landBodyOfRole` in
+  plan-of-level.ts): what a level can bring, asked by the sheets' builder. A new door; nothing calls it in
+  the rules.
+- 377f495b (red test 496945c7) the Sapper's strike beat at its live blast (src/sim/enemies/sapper.ts, the
+  lead's ruling of 8:29 AM MT). An event; no state key.
+- dffab98c the merge of main 1fe21cdc.
+Under 61e75a83, as mailed before: fbc8af8b clearAt skips a hazard of effect none (src/sim/enemies/hand.ts),
+61e75a83 the pack's cost (src/sim/enemies/pack.ts).
+
+1. THE PACK'S COST (the lead's order of 7:52 and 7:59 AM MT). `src/sim/enemies/pack.ts`, outOfCrowd asks
+   the Burrower's own word (`burrower.plays`) before it searches the hands (`handOf`). No rule moved.
+   - Which walk: each walking body against the bodies of the grid's cells within one cell and two strides
+     of its stride's end (9 to 16 cells); neither its pack alone nor the whole crowd.
+   - MEASURED counts, one LA1.1 ride of the bots (no rider, seed 0): 4.25 million strides, 46.0 million
+     cells looked up (10.8 a stride), 31.3 million bodies read (7.35 a stride), 7.58 million near (1.78 a
+     stride), 1.59 million strides turned. Each read searched all eleven hands: about 35 million searches.
+   - Red first: `tests/sim/enemies/pack-reads.test.ts`, 2 tests: 45,351 searches in the pack's step of a
+     pressed crowd of 140 Swarmers before, 0 after; a Burrower under the soil is passed over and it alone
+     is searched.
+   - MEASURED time, the same ride, the same commit both sides (2954a22a, the cure as a change of the
+     tree), alone, one each: 113.80 s before, 105.93 s after; 119 of 119 checkpoints and the end equal
+     (the two records compared by me). A second cured ride under the profiler 105.55 s; a third with
+     counters in it 103.45 s. Main 5c604899 on this machine 112.00 s: another ride (no pack, 117
+     checkpoints), no measure of the step.
+   - THE PROOF THAT NO RULE MOVED, on this sha: tests/sim/integration/stored-rides.test.ts and
+     tests/sim/director/walls-ride.test.ts green, with the readers of the stored and judged rides
+     (tests/ui/ride-list, tests/ui/words-made, tests/scenes/level/marks-under-rider): MEASURED, 14 files 75
+     of 75, 9:56:51 to 10:08:50 AM MT, and again in the whole run. The prober's (STATED by him, 9:46 AM):
+     bit-equal on 12 runs of the judged iPad ride; a step's mean 3.90 to 3.47 ms plain, 18.10 to 14.77
+     slowed fourfold; by the body 5.7 in a hundred over main.
+   - STATED, one profile each (main's figure is the weapons builder's): pursue inclusive 34.97 then
+     24.61 s (main 19.3); packStep inclusive 10.40 then 5.69 s; outOfCrowd 3.91 then 0.59 s.
+   - WHERE THE REMAINING TWO FIFTHS GO (the lead's question; STATED, the one profile after the cure, 108 s
+     of samples): they are the walk itself. packStep's own lines 4.06 s (the grid's look-ups, 10.8 cells a
+     stride, and the reads, 7.35 bodies a stride, to find 1.78 near), what it calls 1.63 s (outOfCrowd
+     0.59, of which the Burrower's word; the square roots; openPack, the grid's making, 0.57 s beside it).
+     Nothing of it is a search any more.
+   - A SECOND CURE IN REACH WITHOUT MOVING A RIDE: yes, one, COUNTED AND NOT BUILT (the lead's yes of
+     8:46 AM): the reach by the walker's own radius. The grid's cell is the widest body's; 87 in a hundred
+     strides are a narrower body's. Such a reach reads 24.97 million bodies instead of 31.26 (a fifth
+     fewer) and 36.7 million cells instead of 46.0, and missed none of the 7.58 million near ones on that
+     ride. By reading it is equal where the grid holds each body's place of now; where another body's card
+     moves a body mid tick it is not proven by reading, so it wants its own red-first count and the stored
+     rides as judge. A third, smaller: the grid as numbers in one array instead of a Map of lists (the
+     look-up's own cost); not counted.
+   - The tenth is NOT claimed by me: at a pressed block (pack-cost's ratio, a scratch print, two runs each
+     turn about) 1.59 and 1.61 before, 1.26 and 1.43 after.
+2. clearAt (the lead's ruling of 8:00 AM): `src/sim/enemies/hand.ts` clearAt skips a hazard of effect
+   none; `tests/sim/enemies/clear-none.test.ts`, 3 tests, 2 red without the mend. It rides with ELITES 34
+   5da759ce. Stored rides moved: none (the same 14 files).
+3. O1421, `levelBodies`: `tests/sim/director/level-bodies.test.ts`, 6 tests, three rides of the real loop.
+   NOT HELD: a boss's, a giant's, a lord's bodies and their helpers; what a named elite's card bears; a
+   land rule's own. One PICK (the key (body, form) and the first cause).
+4. THE SAPPER AT ITS LIVE BLAST: attackBeat strike on the blast's tick (id, the first ring's id, attack,
+   class, pos the ring's middle); `tests/sim/enemies/sapper-blast-beat.test.ts`, 3 tests, 2 red without.
+   The sound's builder MEASURED on a scratch join (9:23 to 9:27 AM): no list of his moves; it feeds the 8
+   lines of E070, E071, E072. No recovery beat. The key Departure.blast is the NEXT child (below).
+
+MEASURED, the whole run, alone (nothing beside it on this machine but drafts written under /tmp, two
+mails, one fetch of a branch's head, two files read from the host by gh and one git merge-tree with no
+checkout; no vitest, no tsc, no node): 10:09:03 to 11:07:39 AM MT on dffab98c, `nice -n 15 npm test`
+exit 0: 1,291 files, 1,291 passed, 0 failed; 21,196 tests, 21,083 passed, 0 failed, 91 skipped, 6 expected
+fail, 16 todo; 3,507.80 s. `npm run build` exit 0 after it. tsc 0 on it before the run. Disk 6.6 GB free
+at its end. No ENOSPC and no file not written in its log (the shared disk's two minutes of 10:08 to
+10:10 AM left no mark on it).
+An earlier whole run, of 377f495b BEFORE the merge of main, 9:00:36 to 9:55:42 AM: 1,240 files, 9 failed;
+20,485 tests, 12 failed; every one a red of the old base (the stored rides' holders and readers, sound
+count and deaf, boss elites-t0, sapper-boss-wave) and green on this sha (the 14 files above).
+
+PICKS: 176 in 24 files of src/sim/enemies and src/sim/director that are mine (175 at D PACK 2; one new, levelBodies in
+src/sim/director/index.ts).
+
+NOT DONE, and what comes next:
+- The patch word on my three hazards (Briar Snag, Lingering Bile ring, the Toad's pool) and Departure.blast:
+  T49 with its own whole run (the lead's ruling of 10:14 AM), on this sha and the contract's 461e781b
+  (mailed to me at 10:02 AM), red first.
+- The ridge 7d691d11 (a Heavy pushes a Light): T49's first piece by the lead's ruling of 10:19 AM, merged
+  over this sha in its own sha, with the rider's ce278665; the rides are made anew by their owners.
+- The mapper's rows of 10:22 AM: O1527 is cured here (tests/sim/enemies/pack-cost.test.ts is in this
+  tree); O1514 names src/sim/enemies/ridges.ts, the lords' builder's file, not mine; O1528 and O1560 are
+  the ridge above.
+- THE DEAD FUSE says no beat (the sound's builder, 9:28 AM: E073 has 8 lines and no sender). A question
+  for the lead; my pick is his: attackBeat 'Dead Fuse' strike, class 'none', on the tick the pop goes off.
+  A chain's link needs its body's data id on the pop (Hazard.own, a state key).
+- O1380 (Backlog Brood's second cue), the pipeline's stand-ins (landrule.ts, summoner.ts rosterRaise,
+  splitter.ts rosterChild), O706, O1164, O1035, ENEMIES 29, O878, the followUp comment of index.ts, a
+  still of the spark.
+- Mixed heavy and light: a block no longer holds 0.90 at every tick (STATED, of 7d691d11). An anchored
+  lighter body and a heavier walker overlap while its card lasts (PICK there).
+- The Warlord's Lit Fuse case was dropped from my sapper-boss-ride test (lit: false) in an earlier rev.
+
+Slips of mine in this stretch, named:
+- Stamps ahead of the clock: a mail to the elites' builder stamped 8:46 AM, sent at 8:43; a mail to the
+  contract builder stamped 8:57 AM, sent at 8:55; earlier a mail stamped 6:30 AM sent at about 6:29.
+- The mail to the lords' builder on the stale routeOpen/routeRound wording of ridges.ts was NOT sent.
+- What I did not run: the bots' sixty rides, the played check, the captures, the gate; the prober's
+  measure is his.
+
 ## Dec 5, 2026, 6:26 AM MT. D PACK 2 (agent/enemies-pack): the freeze clocks, the Dead Fuse's spark, O1192, on T46's join child
 
 MANIFEST NOT MOVED against main 5c6048991dc6201c6fff1fdd63265e876e0c529c (T46 landed; `git diff` of

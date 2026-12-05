@@ -1,0 +1,19 @@
+A sprite sheet for a top-down pixel-art action game, on a fully transparent background. The picture is wide: 16:9.
+
+It holds FOUR separate pictures in ONE ROW, left to right, each well apart from its neighbours with clear transparent space between them, their lowest points on one level line. All four are drawn AT ONE AND THE SAME SCALE: a single squared stone (a brick) is exactly the same size in all four.
+
+FIRST, at the far left: THE CHUNK OF FALLEN CASTLE MASONRY OF THE FIRST IMAGE, as it is there: the same tilted lump of small squared grey stones with green moss, one corner sunk in a lip of thrown brown earth. It stands here only to set the scale and the stone.
+
+THEN THREE HEAPS OF THAT SAME CHUNK AFTER IT HAS BURST APART, lying where it stood. Every piece in the three heaps is THE CHUNK'S OWN STONE: the same small squared bricks, the same cool grey with a faint violet cast, the same dark joints, the same GREEN moss on some faces. Not cream, not tan, not yellow, not brown stone. NO PIECE IN ANY HEAP IS LARGER THAN TWO OF THE CHUNK'S BRICKS: there are no boulders and no big slabs. Each heap lies low and flat on the ground, no taller than a third of the chunk, on the same low uneven patch of thrown dark brown earth and clods that lay at the chunk's foot.
+
+SECOND: the heap of BROKEN PIECES: about twelve to sixteen pieces tumbled over one another, most of them a single brick, some of them two bricks still mortared together with moss in the joint, their broken faces paler grey. As wide as the chunk.
+
+THIRD: the scatter of SINGLE STONES: a lower, looser scatter of about ten single bricks and half bricks lying apart from one another, some tipped on edge, with small chips between them. A little wider than the chunk and lower than the second heap.
+
+FOURTH: the GRIT: a thin flat scatter of small stone chips, crumbs and grey grit with two or three half bricks left, on the patch of brown earth. Lower than the third.
+
+Each heap is seen as the game sees every thing on the ground: from the front and a little from above.
+
+NOTHING else: no ground beyond the patch of thrown earth under each, no grass, no cast shadow, no dust cloud, no glow, no smoke. Everything that is not stone, moss or thrown earth is fully transparent.
+
+Style: the game's approved land painting (second image): crisp hand-pixelled 16-bit look, warm low light from the upper left, muted dusk colours. The outline round each piece is THIN and soft, no heavier than the outlines of the rocks, stumps and ruins in the second image: never a thick black line round every brick. No text, no labels, no frame, no characters.

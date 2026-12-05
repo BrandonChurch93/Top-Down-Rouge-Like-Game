@@ -161,6 +161,16 @@ export const sapper: Hand = {
       const r = blastRadius(state, ctx, e);
       const zones = isElite(e) ? [{ r: num(heading, 'coreRadius_L'), cls: classes[0]! }, { r, cls: classes[1]! }] : [{ r, cls: classes[0]! }];
       k.st = 'strike';
+      // The strike's beat (src/sim/contract/events.ts l.10 to 14, "'strike' on the tick the hazard goes
+      // live"; the lead's ruling of Dec 5, 2026, 8:29 AM MT): the body leaves on this tick, before the
+      // module's copy of its card could say it, so the hand says it here, as the module would: one event
+      // a stage, with the first ring of the attack, at the ring's middle. No recovery beat (the ruling).
+      const ring = state.hazards.find((h) => h.id === k.hz && h.phase !== 'spent');
+      const middle = ring && (ring.shape.kind === 'circle' || ring.shape.kind === 'ring') ? ring.shape : e.pos;
+      ctx.emit({
+        type: 'attackBeat', id: e.id, hazard: ring ? ring.id : -1, body: e.body, attack: heading.split(',')[0]!.trim(),
+        class: ring ? ring.class : classes[0]!, beat: 'strike', pos: { x: middle.x, y: middle.y },
+      });
       k.hz = -1;
       blastBodies(state, ctx, host, e.pos, e, e.id, zones);
       // The land rules of the list: a live blast's centre and the bearing the fuse was lit on (never a Dead

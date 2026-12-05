@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { visibleArea } from '../../../src/core/window';
-import { enemyAttackNumber, settingNumber } from '../../../src/data/index';
+import { enemyAttackNumber, planTable, settingNumber } from '../../../src/data/index';
 import type { EnemyAttackCard } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { attackAt, attackOf, clipsOf, frameOf, keyAt, poseAt, tellLoad } from '../../../src/world/bodies/clip';
@@ -81,6 +81,16 @@ describe(`the ${B.name}'s clips`, () => {
     for (let k = 1; k < n; k++) expect((hook.windup.starts[k]! - hook.windup.starts[k - 1]!) / stepHz()).toBeLessThanOrEqual(m.tellKeyEveryS);
     for (let t = Math.ceil(hook.windup.starts[n - 1]!); t < T; t++) expect(keyAt(hook.windup, t)).toBe(n - 1);
     expect(tellLoad(hook.windup, hook.windup.starts[n - 1]!)).toBe(1);
+  });
+
+  // The two limits of the code's motion are settings of the data since T45 (main 739c642a): read by name (plan.ts,
+  // codeMotionOfRegular), and the words of the plan's own table still say the same two numbers.
+  it('reads the squash limit and the facing tilt from the data by name, as the plan\'s table words them', () => {
+    expect(m.squashShare).toBe(settingNumber('enemy_squash_height_share') / 100);
+    expect(m.tiltRad).toBe((settingNumber('enemy_facing_tilt_deg') * Math.PI) / 180);
+    const words = JSON.stringify(planTable('ENEMIES-animation'));
+    expect(words).toContain(`\`enemy_squash_height_share\` ${settingNumber('enemy_squash_height_share')}%`);
+    expect(words).toContain(`\`enemy_facing_tilt_deg\` ${settingNumber('enemy_facing_tilt_deg')} degrees`);
   });
 
   it('snaps: the last tell key on the tell\'s last tick, the first strike key on the tick the tell ends', () => {

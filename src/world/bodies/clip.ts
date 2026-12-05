@@ -54,11 +54,25 @@ function even(name: ClipName, keys: number, ticks: number, loop = false): Clip {
 }
 
 /**
+ * The code's own, no number of the game: how near a whole number a quotient of two of the plan's times must
+ * stand to be that whole number. The plan's times are decimals and the machine's are not: the Lit Fuse's
+ * 1.05 s over the 0.35 s of a key is three by the plan and a hair over three by the machine, whose ceiling
+ * asked a fourth key no card paints (tests/world/bodies/sapper.test.ts).
+ */
+const WHOLE_WITHIN = 1e-9;
+
+/** The plan's `ceil` of a count of keys: the whole number it stands at, or the next one up. */
+function wholeKeys(count: number): number {
+  const near = Math.round(count);
+  return Math.abs(count - near) < WHOLE_WITHIN ? near : Math.ceil(count);
+}
+
+/**
  * The keys of a tell of `tellS` seconds: n = max(the least, ceil(T / a key's longest), the card's own count),
  * key k of n at lastShare x T x (k - 1) / (n - 1), the last held to T (ENEMIES-animation.md l.46, l.47, l.80).
  */
 export function tellKeys(tellS: number, tellTicks: number, cardKeys: number, m: CodeMotion): Clip {
-  const n = Math.max(m.tellKeysMin, Math.ceil(tellS / m.tellKeyEveryS), cardKeys);
+  const n = Math.max(m.tellKeysMin, wholeKeys(tellS / m.tellKeyEveryS), cardKeys);
   const starts = Array.from({ length: n }, (_, k) => (m.tellLastKeyShare * tellTicks * k) / (n - 1));
   return { name: 'windup', starts, ticks: tellTicks, loop: false };
 }

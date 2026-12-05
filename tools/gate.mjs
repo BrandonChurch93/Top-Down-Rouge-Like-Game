@@ -51,7 +51,7 @@ import { approvedNotChecked, m1State } from '../src/core/config.mjs';
 import { committedReplays } from './lib/replay-run.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { entriesOf, gitReadList, holdBlobs, layBlobs, offTheList, tracedReads } from './lib/git-hold.mjs';
-import { RECORD_KINDS, countsWords, heldWords, markLine, probeLast, probeReplay, probeRides, readHanded } from './lib/gate-record.mjs';
+import { RECORD_KINDS, RIDDEN_WITH, countsWords, heldWords, markLine, probeLast, probeReplay, probeRides, readHanded, riddenWithWords, rideEnvOf } from './lib/gate-record.mjs';
 import { MARKS } from './marks.mjs';
 import { pictureFacts } from './lib/png.mjs';
 import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS, firstLaunchInput, routesOf, windowSpecs } from './playproof.mjs';
@@ -511,6 +511,39 @@ export async function holdGitReads(root, cfg, fetch = true) {
     const row = listed.named && !listed.fault ? { ...listed, paths: entriesOf(root, listed.rev, listed.paths).entries.map((e) => e.path).filter((p) => listed.paths.includes(p)) } : listed;
     const held = row.fault ? null : row.paths.length === 0 ? { entries: [], asked: 0, missing: 0, fetched: 0, fault: null } : holdBlobs({ root, rev: row.rev, paths: row.paths, only: (path) => !existsSync(`${root}/${path}`), fetch });
     out.push({ row, held });
+  }
+  return out;
+}
+
+/**
+ * What is held of the commit before a ride, by name, of the files this clone did not check out: the three
+ * lists of the gate's first minutes (the copy of M7's check of record, what the marks' check reads, and the
+ * rows of gitReadList). One function for the gate and for the maker of a record (tools/gate-record.mjs), so
+ * that a run made elsewhere reads the clone the gate's own run would read. A fault of the listing is said and
+ * thrown nowhere: the steps then read what the clone holds.
+ * @param {string} root @param {any} cfg @param {boolean} [fetch] false: say what is missing and fetch nothing
+ */
+export async function holdForRides(root, cfg, fetch = true) {
+  const m7 = textCheckLay(root, fetch);
+  const marks = holdBlobs({ root, paths: [MARKS.ledger, ...MARKS.roots], only: (path) => !existsSync(`${root}/${path}`), fetch });
+  /** @type {Awaited<ReturnType<typeof holdGitReads>>} */
+  let reads = [];
+  /** @type {string | null} */
+  let fault = null;
+  try { reads = await holdGitReads(root, cfg, fetch); } catch (e) { fault = String(e?.message ?? e).split('\n')[0]; }
+  return { m7, marks, reads, fault };
+}
+
+/** What holdForRides held, a line a list, as the gate's first minutes say it. @param {Awaited<ReturnType<typeof holdForRides>>} held */
+export function holdForRidesWords(held) {
+  const out = [held.m7.shown];
+  out.push(`what ${PHASE2.marks.command} reads from the commit and this clone did not check out: ${held.marks.entries.length} files; ${held.marks.missing} of their ${held.marks.asked} blobs were not in this clone, ${held.marks.fetched} fetched by name${held.marks.fault ? `; NOT HELD: ${held.marks.fault}` : ''}`);
+  if (held.fault) out.push(`what the steps read from git by name: NOT LISTED: ${held.fault}`);
+  for (const { row, held: h } of held.reads) {
+    const names = h && h.entries.length ? ` (${h.entries.slice(0, NAMED_AT_MOST).map((e) => e.path).join(', ')}${h.entries.length > NAMED_AT_MOST ? ', ...' : ''})` : '';
+    const notIn = h?.fault && / not in the commit$/.test(h.fault) ? h.fault : null;
+    out.push(`what ${row.step} reads from commit ${row.rev} by name and this clone did not check out (${row.reader}): ` +
+      (row.fault || !h ? `NOT LISTED: ${row.fault}` : `${h.entries.length} of ${row.paths.length} files${names}; ${h.missing} of their ${h.asked} blobs were not in this clone, ${h.fetched} fetched by name${notIn ? `; ${notIn}` : h.fault ? `; NOT HELD: ${h.fault}` : ''}`));
   }
   return out;
 }
@@ -1061,23 +1094,16 @@ const first = { m7: null, marks: null, listing: null, reads: /** @type {any[]} *
 {
   const note = (text) => { console.log(`gate: (first minutes, ${mt()}) ${text}`); log.push(`===== first minutes, ${mt()}: ${text}`); };
   if (two) {
-    first.m7 = textCheckLay();
-    note(first.m7.shown);
-    first.marks = holdBlobs({ root: at('.'), paths: [MARKS.ledger, ...MARKS.roots], only: (path) => !existsSync(at(path)) });
-    note(`what ${PHASE2.marks.command} reads from the commit and this clone did not check out: ${first.marks.entries.length} files; ${first.marks.missing} of their ${first.marks.asked} blobs were not in this clone, ${first.marks.fetched} fetched by name${first.marks.fault ? `; NOT HELD: ${first.marks.fault}` : ''}`);
-    // The rest of what a step reads from git by name (tools/lib/git-hold.mjs, gitReadList: how the list is
-    // made): each row's files that this clone did not check out, held now. A file that is not in the commit
-    // is said and is no fault here: the step that reads it says its own.
-    // A fault of the listing itself is said and costs the gate nothing: the steps then read what the clone holds.
-    let listed = [];
-    try { listed = await holdGitReads(at('.'), cfg); } catch (e) { note(`what the steps read from git by name: NOT LISTED: ${String(e?.message ?? e).split('\n')[0]}`); }
-    for (const { row, held } of listed) {
-      first.reads.push({ ...row, held });
-      const names = held && held.entries.length ? ` (${held.entries.slice(0, NAMED_AT_MOST).map((e) => e.path).join(', ')}${held.entries.length > NAMED_AT_MOST ? ', ...' : ''})` : '';
-      const notIn = held?.fault && / not in the commit$/.test(held.fault) ? held.fault : null;
-      note(`what ${row.step} reads from commit ${row.rev} by name and this clone did not check out (${row.reader}): ` +
-        (row.fault ? `NOT LISTED: ${row.fault}` : `${held.entries.length} of ${row.paths.length} files${names}; ${held.missing} of their ${held.asked} blobs were not in this clone, ${held.fetched} fetched by name${notIn ? `; ${notIn}` : held.fault ? `; NOT HELD: ${held.fault}` : ''}`));
-    }
+    // What a step reads from git by name (holdForRides: the copy of M7, the marks' roots, and the rows of
+    // tools/lib/git-hold.mjs, gitReadList): each list's files that this clone did not check out, held now. A
+    // file that is not in the commit is said and is no fault here: the step that reads it says its own. A fault
+    // of the listing itself is said and costs the gate nothing: the steps then read what the clone holds.
+    const held = await holdForRides(at('.'), cfg);
+    first.m7 = held.m7;
+    first.marks = held.marks;
+    for (const { row, held: h } of held.reads) first.reads.push({ ...row, held: h });
+    for (const line of holdForRidesWords(held)) note(line);
+    note(`from here on every step of this gate rides with ${riddenWithWords(RIDDEN_WITH)}, set by the gate itself (its caller's environment says: ${riddenWithWords(Object.fromEntries(Object.keys(RIDDEN_WITH).filter((k) => process.env[k] !== undefined).map((k) => [k, process.env[k]])))}): git fetches nothing by the way`);
   }
   const absent = git('ls-files', '-z').stdout.split('\0').filter(Boolean).filter((path) => !existsSync(at(path))).length;
   if (absent && !a['no-remote']) {
@@ -1099,7 +1125,7 @@ if (two) {
 // ---- M1: the game builds and every test passes.
 function runWords(shown, argv, env = {}) {
   const t0 = process.hrtime.bigint();
-  const r = spawnSync(argv[0], argv.slice(1), { cwd: at('.'), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0', ...env } });
+  const r = spawnSync(argv[0], argv.slice(1), { cwd: at('.'), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env: two ? rideEnvOf(process.env, env) : { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0', ...env } });
   const seconds = Number(process.hrtime.bigint() - t0) / 1e9;
   log.push(`===== ${shown}: exit code ${r.status}, ${seconds.toFixed(2)} s, ${mt()}`, r.stdout ?? '', r.stderr ?? '');
   return { code: r.status, seconds, out: ((r.stdout ?? '') + (r.stderr ?? '')).replace(/\u001b\[[0-9;]*m/g, ''), stdout: (r.stdout ?? '').replace(/\u001b\[[0-9;]*m/g, ''), stderr: (r.stderr ?? '').replace(/\u001b\[[0-9;]*m/g, '') };
