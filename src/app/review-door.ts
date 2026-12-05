@@ -9,7 +9,7 @@
 // Vite folds to a constant), and this file is asked for only behind it: the plain build holds no line of it.
 // Nothing here writes: the door is three rows laid over the road's own (src/app/roads.ts), a mark on two views
 // which their binders honour (src/ui/binders/world_map.ts `MapView.open`, land_view.ts `LandView.open`), and
-// what it lays on the Title and on Main after their binders. The account is never touched, so nothing of the
+// what it lays on the Title, on Main and on Level Select of a loaded land after their binders. The account is never touched, so nothing of the
 // save's body differs from a fresh save's, and the land's own door still answers (src/app/core.ts `onLandAsk`:
 // a land whose pack does not stand is LAND NOT LOADED, as without the word).
 //
@@ -26,13 +26,22 @@
 //    picture kept clear as well, then with the line let over it. Where none holds it the line is not laid.
 // 4. WHAT A LEVEL LOOKS LIKE is not changed: the lane's seals, its fog and the knight stand as the account has
 //    them (a level past the one to win next keeps its locked seal), and START answers on every one of them.
+// 5. LEVEL SELECT OF A LOADED LAND says the line too (the lead's order of Dec 5, 2026, 6:25 AM MT: "by the same
+//    rule of bands as your pick 3 (inside the design box, clear of the lane, the seals, the panel and every
+//    control; where no band holds it, it is not laid)"). Its bands, the first that holds: under the header; under
+//    the lane; over the header. In a band the line takes the widest run of the header's width that stands the
+//    kit's least gap clear of every thing of the screen and holds the line's widest word (the knight stands
+//    over a seal of the upper tier once that level is the one to win next, and the line then stands beside
+//    him); where no run holds it so, the bands are read again with the line on nothing and no gap kept. The ground the whole screen
+//    stands on (the backdrop, the fog over it) is under the line. The World Map says no line (the lead's pick:
+//    "a locked land there is truly not loaded").
 import rules from '../data/ui/rules.json';
 import { OPENS } from '../ui/binders/g2/deeds';
 import * as land from '../ui/binders/land_view';
 import * as title from '../ui/binders/title';
 import * as map from '../ui/binders/world_map';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
-import { needOf } from '../ui/own-words';
+import { needOf, over, widestPiece } from '../ui/own-words';
 import { designBox } from '../ui/window-rule';
 import type { Family } from '../ui/window-rule';
 import { hasWords } from '../ui/words';
@@ -61,8 +70,8 @@ export interface ReviewDoor {
   /** The rows laid over the road's own (src/app/roads.ts `ROADS`). */
   readonly roads: Readonly<Record<string, RoadScreen>>;
   /**
-   * What the door lays on a screen after its binder: on the Title and on Main the line, and on a fresh save's
-   * Title the way to Main. `sibling` gives another moment's file of the same screen (null until it has come).
+   * What the door lays on a screen after its binder: on the Title, on Main and on Level Select of a loaded land
+   * the line, and on a fresh save's Title the way to Main. `sibling` gives another moment's file of the same screen (null until it has come).
    * The file given is not changed: the answer is a copy where anything was laid.
    */
   lay(file: LayoutFile, screen: { id: string; moment?: string | null }, sibling: (moment: string) => LayoutFile | null): LayoutFile;
@@ -178,12 +187,86 @@ function withLine(file: LayoutFile): LayoutFile {
   return file;
 }
 
+/**
+ * The boxes of a Land view the line stands clear of (pick 5): every boxed thing at the file's top, but the ground
+ * the whole screen stands on (a thing that bleeds and covers the whole design box) and what floats; a thing that
+ * bleeds with no look of its own (the lane's dashes) by its children.
+ */
+function laneThings(file: LayoutFile): Box[] {
+  const d = designBox(file.shape);
+  const whole = (b: Box): boolean => b[X] <= d.x && b[Y] <= d.y && b[X] + b[W] >= d.x + d.width && b[Y] + b[H] >= d.y + d.height;
+  const out: Box[] = [];
+  for (const el of file.elements) {
+    if (el.box === undefined || el.hidden === true || floats(el)) continue;
+    const box = boxOf(el);
+    if (el.bleed === true && whole(box)) continue;
+    const kids = (el.children ?? []).filter((kid) => kid.box !== undefined);
+    if (isGround(el) && el.part === undefined && kids.length > 0) for (const kid of kids) out.push([box[X] + boxOf(kid)[X], box[Y] + boxOf(kid)[Y], boxOf(kid)[W], boxOf(kid)[H]]);
+    else out.push(box);
+  }
+  return out;
+}
+
+/** The Land view with the line (pick 5); the same file where no band holds it, the file has no header, or the widths' table has not come. */
+function withLaneLine(file: LayoutFile): LayoutFile {
+  const header = file.elements.find((e) => e.part === 'header.bar' && e.box !== undefined && e.hidden !== true);
+  if (header === undefined) return file;
+  const all = laneThings(file);
+  const shape = shapes[file.shape]!;
+  const gap = shape.gap_min;
+  const said = hasWords(REVIEW_LINE) ? { text_key: REVIEW_LINE } : { text: REVIEW_LINE_STAND_IN };
+  const h = boxOf(header);
+  const [left, right] = [h[X], h[X] + h[W]];
+  /** The line at a place, as high as its words ask at that width; `top` is given the height and answers the line's top. */
+  const el = (x: number, width: number, top: (height: number) => number): LayoutElement | null => {
+    if (!(width > 0)) return null;
+    const made: LayoutElement = { name: REVIEW_NAME, box: [x, 0, width, 0], style: 'small', size: shape.label_min, scales: true, ...said };
+    const need = needOf(made, file);
+    const piece = widestPiece(made, file);
+    // A run narrower than the line's widest word holds no line.
+    if (need === null || piece === null || over(piece, width)) return null;
+    return { ...made, box: [x, top(need.height), width, need.height], lines: need.lines };
+  };
+  /** Clear by `by` on every side: a thing that stands just that far off is clear. */
+  const clear = (box: Box, by: number): boolean => !all.some((t) => hits([box[X] - by, box[Y] - by, box[W] + by + by, box[H] + by + by], t));
+  // The runs of the header's width: from its left edge or the gap past a thing, to its right edge or the gap before one; the widest first, then the leftmost.
+  const starts = [left, ...all.map((t) => t[X] + t[W] + gap)].filter((x) => x >= left && x < right);
+  const ends = [right, ...all.map((t) => t[X] - gap)].filter((x) => x > left && x <= right);
+  const runs = [...new Set(starts)].flatMap((a) => [...new Set(ends)].filter((b) => b > a).map((b) => [a, b] as const)).sort((p, q) => q[1] - q[0] - (p[1] - p[0]) || p[0] - q[0]);
+  // The lane: the seals, and everything that stands on them (the ring, the knight, the dashes).
+  const seals = file.elements.filter((e) => e.role === 'seal' && e.box !== undefined && e.hidden !== true).map(boxOf);
+  const low = (boxes: readonly Box[]): number => Math.max(...boxes.map((b) => b[Y] + b[H]));
+  const lane = seals.length === 0 ? null : low(all.filter((t) => seals.some((s) => hits(t, s))));
+  const bands: ((height: number) => number)[] = [
+    () => h[Y] + h[H] + gap,
+    ...(lane === null ? [] : [() => lane + gap]),
+    (height) => h[Y] - gap - height,
+  ];
+  // First with the kit's least gap kept on every side of the line; then, as pick 3, with the line on nothing.
+  for (const by of [gap, 0]) {
+    for (const band of bands) {
+      for (const [a, b] of runs) {
+        const line = el(a, b - a, band);
+        if (line === null || !inside(boxOf(line), file.shape) || !clear(boxOf(line), by)) continue;
+        return { ...file, elements: laidIn(file.elements, line) };
+      }
+    }
+  }
+  return file;
+}
+
 /** The door. `packs` is the list of the packs that lie beside the page; by default the game's own. */
 export function reviewDoor(packs: readonly string[] = PACKS): ReviewDoor {
   const loaded = map.LANDS.filter((l) => packs.includes(packOf(l.code)));
   const lands = loaded.map((l) => l.number);
   const codes = loaded.map((l) => l.code);
   const own = { title: ROADS['title']!, map: ROADS['world_map']!, land: ROADS['land_view']! };
+  /**
+   * The land of the Land view the road last made, pressed or asked the moment of: `lay` is told the screen and
+   * not its view (src/app/game.ts), so the door keeps which land's Level Select stands. Null until one is told.
+   */
+  let shown: string | null = null;
+  const told = <V>(view: V): V => { shown = (view as Partial<land.LandView> | null | undefined)?.land ?? null; return view; };
   const roads: Record<string, RoadScreen> = {
     // A fresh save's Title opens Main (pick 2); every other press is the Title's own, RIDE's too.
     title: {
@@ -197,14 +280,17 @@ export function reviewDoor(packs: readonly string[] = PACKS): ReviewDoor {
       ...own.land,
       view: (account, was, where) => {
         const view = own.land.view(account, was, where) as land.LandView;
-        return codes.includes(view.land) ? { ...view, open: true } : view;
+        return told(codes.includes(view.land) ? { ...view, open: true } : view);
       },
+      press: (view, control, where) => own.land.press(told(view), control, where),
+      moment: (view, where) => own.land.moment(told(view), where),
     },
   };
   return {
     lands,
     roads,
     lay(file, screen, sibling) {
+      if (screen.id === 'land_view') return shown !== null && codes.includes(shown) ? withLaneLine(file) : file;
       if (screen.id !== 'title' && screen.id !== 'main_menu') return file;
       return withLine(screen.id === 'title' ? withMain(file, screen.moment, sibling) : file);
     },

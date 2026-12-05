@@ -34,7 +34,7 @@ import showcase from '../../config/showcase.json';
 import { judge } from '../ui/fit/measure';
 import { READS_FILES_MS, RIDES_LOOP_MS } from '../ui/fit/patience';
 import { layoutsOf } from '../ui/fit/walk';
-import { composed, makeCore, SEED, WINDOW_NAMES, windowOf } from './helpers';
+import { composed, laidFile, makeCore, SEED, WINDOW_NAMES, windowOf } from './helpers';
 
 beforeAll(async () => { await widths(); });
 
@@ -405,6 +405,36 @@ describe('the review door: Level Select of a loaded land says it in the same lin
       expect(reviewDoor().lay(held.file, { id: LAND, moment: at.moment }, siblingOf(LAND, held)), held.name).toBe(held.file);
     }
   }, READS_FILES_MS);
+
+  it.each(WINDOWS)('%s: with the knight at every level in turn (a save that has won 0 levels of the land, 1, and on to all but the last), at every Text size, the line the page lays stands inside the design box, fits, and lies on nothing; where no band holds it the place is named', (window) => {
+    const none: string[] = [];
+    let places = 0;
+    for (const scale of textScales()) for (const l of LOADED) for (const won of l.levels.map((_, i) => i)) {
+      const account = { ...emptyKept(), clears: { [l.code]: l.levels.slice(0, won).map((v) => v.level) } };
+      const core = createCore({ window: windowOf(window), seed: SEED, review: reviewDoor(), account });
+      core.setTextSize(scale * PER_CENT);
+      toLand(core, l.code);
+      places += 1;
+      const file = laidFile(core);
+      const lines = file.elements.filter((el) => el.name === REVIEW_NAME);
+      if (lines.length === 0) { none.push(`${l.code}, ${won} won, ${scale}`); continue; }
+      expect(lines).toHaveLength(1);
+      const box = lines[0]!.box as unknown as Box;
+      const d = designBox(file.shape);
+      const at = `${l.code}, ${won} won, ${scale}`;
+      expect(box[X] >= d.x && box[Y] >= d.y && box[X] + box[W] <= d.x + d.width && box[Y] + box[H] <= d.y + d.height, `${at}: inside the design box`).toBe(true);
+      expect(judge(lines[0]!, file, said).fits, `${at}: the words fit`).toBe(true);
+      expect(landThings(file).filter((w) => hits(box, w.box)).map((w) => w.who), `${at}: under the line`).toEqual([]);
+    }
+    console.log(`review door: Level Select, ${window}: the line stands in ${places - none.length} of ${places} places (a Text size, a loaded land, the levels won); no band holds it in ${none.length}: ${none.join('; ')}`);
+    expect(places).toBe(textScales().length * LOADED.reduce((n, l) => n + l.levels.length, 0));
+    // MEASURED Dec 5, 2026 (this clause's own line above): the computer and the iPad hold the line in every place; a
+    // phone holds none in a few places of the larger Text sizes, where the knight stands over the middle of the
+    // upper tier, under the header (upright 12 of 90, sideways 3 of 90). The first Text size holds it everywhere.
+    const phone = door(window).layout().family.endsWith('phone');
+    expect(none.filter((at) => !phone || at.endsWith(`, ${textScales()[0]}`)), 'the places in which no band holds the line, of the computer, the iPad and the first Text size').toEqual([]);
+    expect(none.length, 'the places in which no band holds the line are the fewer').toBeLessThan(places - none.length);
+  }, RIDES_LOOP_MS);
 
   it.each(WINDOWS)('%s: on the page\'s own composing Level Select of every loaded land shows the line at every Text size, over no control, on a level that is open and on one past it; the World Map shows none', (window) => {
     const shows = (core: Core) => composed(core).items.filter((item) => item.kind === 'text' && item.text === said);
