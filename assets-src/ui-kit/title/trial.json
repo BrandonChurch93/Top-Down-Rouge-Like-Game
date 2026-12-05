@@ -1,5 +1,5 @@
 {
- "note": "The Title's painting, four cuts, WORKING PICTURES, NOT APPROVED, bound in NO row of the game: rows for the kit's trial of the painter alone (tests/world/kit/stills.mjs --trial). Written by title/make.py.",
+ "note": "The Title's painting, four cuts, WORKING PICTURES, NOT APPROVED: the rows of the kit's trial of the painter (tests/world/kit/stills.mjs --trial), by which the working sheets were made. The game's own rows of the same four files are art.title.<family> of binds.json, each with the word of its window. Written by title/make.py.",
  "parts": {
   "art.title.wide": {
    "file": "trial/art.title.wide.webp",

@@ -3,6 +3,16 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
+## KIT 31: the Title's four paintings as rows of their window's family, and the default rider's cut on clear (built 1:53 to 2:01 AM MT, Dec 5, 2026)
+
+- THE ORDER: the lead, 12:51, 12:59 and 1:43 AM MT ("four cuts as rows art.title.<window>, the default rider's cut on clear as a row"); the field's name `window` is the third screens helper's word of 1:43 AM MT (its reader b2f2ada87 on agent/screens-3-ring).
+- RED FIRST: 5bcba635 (tests/world/kit/ui_kit.title.test.ts: MEASURED 4 failed, 3 passed).
+- BUILT: `binds.json` holds `art.title.computer`, `art.title.ipad`, `art.title.upright_phone`, `art.title.sideways_phone` (each `window`: its family; the cuts of title/make.py as they stood, byte for byte) and `art.title.rider` (no `window`; `pieces/art.title.rider.png`, the approved KN1-1 alone on clear, 792 x 543, the record's box and join). `ui_kit.mjs`: `WINDOW_KEY`, a bind's `window` held to the families of rules.json and carried to the register; STOOD_FOR gives the layouts' placeholders their rows (names built from the data, no size typed), read on the screens outside the order too. `binds.json` `also` keeps `slider.track` through a take (KIT 30's word).
+- MEASURED on the built kit: 210 parts on 203 pictures, 208 files, 29,498,295 B (KIT 30: 205, 198, 203, 27,904,906); the five rows are held `menus`; the BASE IS UNCHANGED (112 files, 80,528,540 B, by ui_kit.base_table.mjs --check); a window told its family reads one painting and the rider (the test).
+- PICKS, each said in RECIPE.md KIT 31: the rider's cut is the picture's own size, not enlarged to the largest box (the sideways phone's 1230 px draws it 1.55 times larger; the kit makes no pixel); no alpha lifted (the figure's inside lies at alpha 250 to 254 in the approved picture).
+- PROOF: `assets-src/ui-kit/proof/Dusk Knight - kit Title rider, the approved KN1-1 cut alone on clear, at 100 percent on two grounds - 2472x683.png` (proof_title_rider.py PROVES the box and the cut differ: 4,760 pixels made clear, 192,814 kept, each the picture's own). The paintings' sheets are those of rev 2 (f6e81ca7): the same four files.
+- NOT DONE: the game draws none of the five until the screens name the rows (R132) and the app tells the kit its window's family (the helper's limit (a): until then a kit told no family loads all four paintings, 36.3 MB decoded, with the menus). marks FAILS by the eleven Google blocks (R133, the tools').
+
 ## THE KIT'S BASE AS A TABLE, AND WHAT A RIDE NEED NOT HOLD FROM ITS FIRST STEP (the lead's ask of 1:43 AM MT, Dec 5, 2026: "a table and no build"; written 1:50 AM MT)
 
 - THE TABLE: `assets-src/ui-kit/BASE-TABLE.md`, made by `node pipeline/art/ui_kit.base_table.mjs` (`--check` holds it to the kit); it changes nothing of the kit. MEASURED on the kit of KIT 30 as built: 112 files, 80,528,540 B, the ledger's own sum of the base under assets/ui/ to the byte. Each file with its px, its bytes loaded and the screens that name it at each time of a ride; the times are PICKS of the script (`WHEN`, each with its place: the run half's own words, exact rules l.131 for the save's banner).

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The Title's painting cut to the four judged windows (O1228; the lead's order of Dec 4, 2026, 11:03 PM MT, (A),
-and its YES of 11:29 PM MT to the plan): WORKING PICTURES, NOT APPROVED, bound in NO row of the game.
+and its YES of 11:29 PM MT to the plan): WORKING PICTURES, NOT APPROVED. Since KIT 31 each is bound as the row of
+its window's family, art.title.<family> (assets-src/ui-kit/binds.json; the lead's rulings of Dec 5, 12:51 to 1:43 AM MT).
 
     python3 assets-src/ui-kit/title/make.py            writes the four cuts and trial.json
     python3 assets-src/ui-kit/title/make.py --check    writes nothing; exit 1 when a cut is not what its take gives now
@@ -13,7 +14,8 @@ config/showcase.json `windows`; no size of the game is typed. What IS typed is o
 a window is cut from and where its box lies in that take (`at`: the share of the take's spare width or height
 that is left before the box; 0.5 is the middle), each a PICK of the kit's builder, seen on the working sheet.
 The cuts are WebP (`quality`, `method`: of the file alone, a PICK): a painting of this size as a PNG is 4 to 5 MB.
-trial.json holds the four as rows for the kit's trial of the painter (tests/world/kit/stills.mjs --trial).
+trial.json holds the four as rows for the kit's trial of the painter (tests/world/kit/stills.mjs --trial), by
+which the working sheets were made before the cuts were bound.
 Needs Pillow with WebP. Reads no clock and no random number.
 """
 import io, json, os, sys
@@ -73,7 +75,7 @@ def main():
         else:
             open(path, 'wb').write(data)
             print(f'{rel}: {size[0]} x {size[1]}, {len(data)} B; box {box[2]} x {box[3]} at ({box[0]}, {box[1]}) of {CUTS[window]["take"]}, reduced to {by:.4f}')
-    trial = json.dumps({'note': 'The Title\'s painting, four cuts, WORKING PICTURES, NOT APPROVED, bound in NO row of the game: rows for the kit\'s trial of the painter alone (tests/world/kit/stills.mjs --trial). Written by title/make.py.', 'parts': parts}, indent=1) + '\n'
+    trial = json.dumps({'note': 'The Title\'s painting, four cuts, WORKING PICTURES, NOT APPROVED: the rows of the kit\'s trial of the painter (tests/world/kit/stills.mjs --trial), by which the working sheets were made. The game\'s own rows of the same four files are art.title.<family> of binds.json, each with the word of its window. Written by title/make.py.', 'parts': parts}, indent=1) + '\n'
     tpath = os.path.join(HERE, 'trial.json')
     if check:
         same = os.path.exists(tpath) and open(tpath).read() == trial

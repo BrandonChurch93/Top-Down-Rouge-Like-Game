@@ -500,13 +500,16 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     // KIT 12: a mirrored piece is one more; its `take` is the kit's own picture (its own test below).
     // The Defeat art's two cuts are two more; their `take` is the picked picture's byte copy (their own test below).
     // KIT 24: the two chests seen from the front and the divider's arm and star are four more, each from a kept take (ui_kit.offered.test.ts).
-    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', 'icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right']);
+    // KIT 31: the Title's four paintings, each from a kept take, and its rider, a cut of the approved picture's byte copy (ui_kit.title.test.ts).
+    const TITLE = ['art.title.computer', 'art.title.ipad', 'art.title.rider', 'art.title.sideways_phone', 'art.title.upright_phone'];
+    const PICKED = [...CUT, 'art.title.rider'];
+    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', 'icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right']);
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {
       const take = `${SRC}/${b.take}`;
       // The take lies with the tool's files, and is the file the kit holds. A mirrored piece's is a picture of the kit.
-      expect(b.take, name).toMatch(CUT.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
+      expect(b.take, name).toMatch(PICKED.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
       expect(sha(readFileSync(join(ROOT, take))), name).toBe(kit[name]!.take_sha256);
       // The game's file is the piece, byte for byte; its original, in the register and in the pack, is the take.
       const row = register.parts[name]!;

@@ -106,10 +106,42 @@ export const BUILT_LIST = 'src/data/ui/kit_parts.json';
  * upright phone (src/ui/layouts/defeat/). Both pictures are cuts of the picture Brandon picked, bound in
  * binds.json, NOT APPROVED. An element that names the part itself is read as every other.
  */
-export const STOOD_FOR = {
+const DEFEAT_STOOD_FOR = {
   'PLACEHOLDER Defeat art': 'art.defeat.knight.sword',
   'PLACEHOLDER Defeat background: the knight here': 'art.defeat.knight',
 };
+/**
+ * THE TITLE'S PAINTING AND ITS RIDER (O1228; the lead's rulings of Dec 5, 2026, 12:51, 12:59 and 1:43 AM MT:
+ * "four cuts as rows art.title.<window>, the default rider's cut on clear as a row"; "the rider IS a layer
+ * (SCREENS-menus.md l.86, l.116, l.624 ... LR382)"). The carried layouts of Title, Main menu, the Resume panel,
+ * the save's notices and the Abandon prompt hold the painting as a placeholder named by its window's size in px
+ * ("PLACEHOLDER ART OWED: Title painting, 1920 x 1080 px"), one name a family, and the rider as the layer
+ * `TITLE_RIDER_AT`. Each stands for a row: the painting for `art.title.<family>`, the family whose reference
+ * window has that size (src/data/ui/rules.json `shapes`: `pt` times `px_per_pt`; no size is typed here), the
+ * layer for `art.title.rider`. WORKING PICTURES, NOT APPROVED, bound in binds.json.
+ * A PAINTING'S ROW CARRIES THE WORD OF ITS WINDOW (`WINDOW_KEY`; the lead's ruling of Dec 4, 2026, 11:30 PM MT:
+ * "a row of the kit's register may carry the word of a window's family ... such a row is fetched and decoded in
+ * that family alone"; the screens' reader, src/ui/kit-register.ts on agent/screens-3-ring b2f2ada87): a bind
+ * says `window`, a family of the window rule, and the row of the record and of the register say it after it.
+ */
+export const WINDOW_KEY = 'window';
+const RULES = 'src/data/ui/rules.json';
+/** The families of the window rule, as the data names them. */
+export function familiesOf(root = ROOT) {
+  return Object.keys(JSON.parse(readFileSync(join(root, RULES), 'utf8')).shapes);
+}
+export const TITLE_ROW = (family) => `art.title.${family}`;
+export const TITLE_RIDER = 'art.title.rider';
+export const TITLE_RIDER_AT = 'rider layer (knight; Greatsword rider owed)';
+/** The placeholder a family's layouts hold for the painting: named by the px of the family's reference window. */
+export function titlePaintingAt(family, root = ROOT) {
+  const shape = JSON.parse(readFileSync(join(root, RULES), 'utf8')).shapes[family];
+  return `PLACEHOLDER ART OWED: Title painting, ${shape.pt[0] * shape.px_per_pt} x ${shape.pt[1] * shape.px_per_pt} px`;
+}
+function titleStoodFor(root) {
+  return { ...Object.fromEntries(familiesOf(root).map((family) => [titlePaintingAt(family, root), TITLE_ROW(family)])), [TITLE_RIDER_AT]: TITLE_RIDER };
+}
+export const STOOD_FOR = { ...DEFEAT_STOOD_FOR, ...titleStoodFor(ROOT) };
 /**
  * KIT 29, PARTS DRAWN FOR AN ELEMENT'S ROLE (the lead's question of Dec 4, 2026, 11:03 PM MT, (B): the probe of
  * T44 found that Settings, Sound draws a name and a value and no slider, track or switch). A carried layout asks
@@ -406,7 +438,7 @@ export function overSide(files, side = SIDE_MOST) {
 // `unit` and `stud` (KIT 23; release 4 of the record, research/round7/compose/SCHEMA.md l.632, held by one row,
 // bar.boss.dread): the painted run of the plate is one unit of that many px over and over, a stud in each; the
 // record's tool lays the run in whole units, nothing stretched through a stud. The record's own keys, as they stand.
-const CARRIED = ['painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
+const CARRIED = [WINDOW_KEY, 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 // `stretch` (release 6 of the record, research/round7/compose/SCHEMA.md l.634: one picture resampled whole to its
 // box, once, never cut, mirrored or tiled; one row holds it, bar.boss.dread.floor): PICK (KIT 23): the register's
@@ -619,6 +651,8 @@ export function asksOf(root = ROOT) {
         standIn(e, screen);
         roled(e, screen);
         if (typeof e.part === 'string' && ahead.has(e.part)) add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
+        // A placeholder that stands for a part (STOOD_FOR: the Title's painting and its rider) asks that part on a screen outside the order too.
+        else if (e.part === undefined && typeof e.name === 'string' && Object.hasOwn(STOOD_FOR, e.name)) add(STOOD_FOR[e.name], 'part', undefined, screen);
         else if (typeof e.part === 'string' && typeof e.state === 'string' && held.has(e.part)) elsewhere(e.part, e.state, screen);
         else if (typeof e.part === 'string' && held.has(e.part)) asks.get(e.part).bare = true;
         if (typeof e.icon === 'string') icon(e, screen);
@@ -777,6 +811,11 @@ export function take(root = ROOT, rev = 'origin/main') {
     const row = { kind: boundKind, status: b.status, bound: b.why };
     for (const key of BOUND_KINDS[boundKind]) { if (b[key] === undefined) throw new Error(`${BINDS}: ${bound} is a ${boundKind} with no ${key}`); row[key] = b[key]; }
     if (boundKind === 'frame' && b.middle !== undefined) row.middle = b.middle;
+    // The word of its window (WINDOW_KEY): one family of the window rule; the row is fetched and decoded in that family alone.
+    if (b[WINDOW_KEY] !== undefined) {
+      if (!familiesOf(root).includes(b[WINDOW_KEY])) throw new Error(`${BINDS}: ${bound} says the window ${JSON.stringify(b[WINDOW_KEY])}, no family of the window rule (${familiesOf(root).join(', ')})`);
+      row[WINDOW_KEY] = b[WINDOW_KEY];
+    }
     let bytes;
     if (typeof b.source === 'string' && b.source.startsWith(KIT_FILES)) {
       bytes = recordFile(root, rev, b.source);
