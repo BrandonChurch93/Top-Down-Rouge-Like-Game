@@ -3,6 +3,30 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-V: THE THREE STORED RIDES MADE ANEW ON T45'S CUT (Dec 5, 2026, 12:52 AM MT)
+
+The lead's order of 12:46 AM MT: the stored rides of replays/ made anew as ONE child of origin/trial/t45
+8fe0793ccaab34a6c4725b3a6d5964637aa10810. This commit holds the three rides, replays/README.md and this entry.
+src/data/MANIFEST.json does not move (the tree's data set is 0f26f690aa414b238079a1200558ddea38d8d498f8df19a8e9507e328f521504).
+
+MEASURED, 12:47:34 to 12:51:06 AM MT, nothing beside it on my machine: `nice -n 10 node bots/run.mjs --record replays`,
+exit 0, "3 of 3 replays recorded into replays/", 209.4 s of wall time.
+
+| Ride | Steps | Checkpoints | End | Last hash | Against T44's file (build a3d67a98d) |
+|---|---|---|---|---|---|
+| la1-1-none-seed-0 | 42,154 | 117 | clear at tick 41,466 | 9d6fde40ab8e982a | inputs, start, steps and end STAND; every checkpoint's tick and cause stands; all 117 hashes move |
+| la1-1-none-seed-3 | 13,961 | 48 | death at tick 13,578 | f4d189466bac7f15 | inputs, start, steps and end STAND; every tick and cause stands; all 48 hashes move |
+| la1-1-all-seed-0 | 39,096 | 128 | clear at tick 38,165 | 7eb3d578450aa408 | inputs, start, steps and end STAND; every tick and cause stands; all 128 hashes move |
+
+MEASURED by a key-by-key compare of each file with T44's (a scratch script, not committed): the keys that move are
+dataHash, buildCommit and checkpoints (their hashes alone); banked gold, run level and kills at the end stand
+(1,133, 25, 3,313; 221, 15, 1,159; 1,442, 33, 5,795). So nothing this cut holds (the data set 0f26f690, ELITES 31,
+WEAPONS C, D NEXT 1, boss J 54, J2) moves a step of these three rides of LA1.1; the hashes move with the build
+and the data set the files name (the finding of RIDERS-T). Why each of those revs moves no step here is UNKNOWN
+(not read).
+
+NOT DONE in this commit, mailed after it: replay --twice --all-rates on this sha, tsc, the two test files.
+
 ## ROWS O1172 AND O1156: LEVEL 5 AND LEVEL 1 OF LAND 6, SEEDS 0 TO 3, NO RIDE WITHOUT AN END (Dec 5, 2026, 12:39 AM MT)
 
 The lead's order (the queue's first): after the Runner's mend of the boss roles builder (5efc5370) is on main,
