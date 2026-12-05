@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -33,7 +33,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -2057,6 +2057,48 @@ try {
         await at2.context.close();
       }
       await reviewSite.close();
+    }
+  }
+  // A PHONE TURNED INSIDE A RIDE (found Dec 5, 2026, 3:13 AM MT; the lead's word of 3:14 AM MT): in a ride the
+  // core holds a window's change through its rest (LR515 (h)) and lays it steps later; the stage and the scene
+  // are fitted to the window that is laid, when it is laid. Driven, each phone turned to the other: after the
+  // rest the game's window is the turned one, the canvas has its size, and the ride goes on.
+  if (only === null || only === 'turn') {
+    const TURNS = { phoneUpright: 'phoneSideways', phoneSideways: 'phoneUpright' };
+    /** The check's own patience: the most steps the rest of a window's change is waited for. */
+    const MOST_STEPS = 960;
+    for (const [name, to] of Object.entries(TURNS)) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      await page.goto(`${site.url}?mode=capture&scene=game&window=${name}`);
+      const turned = await page.evaluate(async ([window_, limit]) => {
+        await window.showcase.ready;
+        const g = window.game;
+        await g.draw();
+        g.pressControl('menu.title.ride');
+        await g.draw();
+        g.advance(30);
+        await g.draw();
+        const stage = document.getElementById('stage');
+        const read = () => ({ family: g.layout().family, window: [g.layout().widthPx, g.layout().heightPx], canvas: [stage.width, stage.height] });
+        const was = read();
+        g.setWindow(window_);
+        let n = 0;
+        for (; n < limit && g.core.window().name !== window_; n++) { g.advance(1); if (n % 30 === 0) await g.draw(); }
+        await g.draw();
+        const now = read();
+        if (g.screen().id === 'pause') g.pressControl('run.pause.resume');
+        const from = g.state().clock.tick;
+        g.advance(30);
+        await g.draw();
+        return { was, now, steps: n, window: g.core.window().name, ticks: [from, g.state().clock.tick], after: read() };
+      }, [to, MOST_STEPS]).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      const same = (a) => a !== undefined && a.canvas[0] === a.window[0] && a.canvas[1] === a.window[1];
+      say(turned.fault === undefined && turned.window === to && same(turned.was) && turned.now.family !== turned.was.family && turned.now.window[0] === turned.was.window[1] && same(turned.now) && same(turned.after) && turned.ticks[1] > turned.ticks[0] && faults.length === 0,
+        `${name}: turn: turned to ${to} inside a ride: after the rest the window laid is the turned one, the canvas has its size, and the ride goes on: ${JSON.stringify({ ...turned, faults }).slice(0, 420)}`);
+      await context.close();
     }
   }
 } finally {
