@@ -33,6 +33,19 @@ const BODIES = [
   { name: 'elite Brigand Crossbowman', part: 'body-la1-brigand-crossbowman-elite', look: 'enemy_la1_brigand_crossbowman', className: 'Elite', side: 'heightPx', form: 'elite', of: 'body-la1-brigand-crossbowman', own: ['arrival', 'death', 'hit', 'idle', 'move', 'strike', 'windup'], heavy: false },
 ] as const;
 
+/**
+ * HEAD_OWED: the elites whose head or crest layer is OWED and not yet cut, each with its reason and its date
+ * (the way of NOT_YET in tests/world/bodies/flash-out.test.ts). game-plan/ENEMIES-animation.md l.32 stands
+ * (`Elite | As its regular, plus head or crest`): this is no exemption and no pick. The lead's ruling of
+ * Dec 5, 2026, 7:25 AM MT: a listed elite is drawn whole (src/world/bodies/regular.ts, headShift: null where
+ * the part has no head of its own) until its layer is cut by code after the picture memory's ledger has passed
+ * with the layer in; THE LIST IS EMPTY BEFORE THE FIRST LAND IS CALLED FINISHED, or the departure is Brandon's.
+ * A listed part that holds a head layer is red: it comes off the list in the sha that cuts its layer.
+ */
+const HEAD_OWED: Readonly<Record<string, string>> = {
+  'body-la1-brigand-crossbowman-elite': "Dec 5, 2026, 7:25 AM MT, the lead: owed; cut by code after T47's main, once the ledger's check passes with the elite Ogre-Knight and him packed and his layer in (about 109 frames more, STATED)",
+};
+
 interface Part {
   part: string;
   size: { px: number; L: number; pick: string };
@@ -96,7 +109,17 @@ describe(`the ${B.name}'s keys`, () => {
     if (B.of === '') expect(names).toHaveLength(whole.length);
   });
 
-  it.skipIf(B.of === '')('holds, as an elite, the head of every key as a layer of its own, cut by code from that key (ENEMIES-animation.md l.32)', () => {
+  it('stands on the list of owed head layers only as an elite that holds none yet, with a reason and a date (HEAD_OWED)', () => {
+    const why = HEAD_OWED[B.part];
+    if (why === undefined) return;
+    expect(B.of, 'only an elite owes a head layer').not.toBe('');
+    expect(why).toMatch(/^[A-Z][a-z]{2} \d{1,2}, \d{4}, \d{1,2}:\d{2} [AP]M MT, \S/);
+    // a listed part that holds its layer is red: take it off the list in the sha that cuts the layer
+    expect(existsSync(join(PART, 'crest.json')), `${B.part} holds crest.json: take it off HEAD_OWED`).toBe(false);
+    expect(part.frames.filter((f) => f.file.startsWith('crest/') || /\/(flash-)?(no)?head-/.test(f.name)).map((f) => f.name), `${B.part} holds head frames: take it off HEAD_OWED`).toEqual([]);
+  });
+
+  it.skipIf(B.of === '' || HEAD_OWED[B.part] !== undefined)('holds, as an elite, the head of every key as a layer of its own, cut by code from that key (ENEMIES-animation.md l.32)', () => {
     const crest = read<{ still: string[]; heads: Record<string, [number, number, number, number, number?]> }>('crest.json');
     const keys = Object.keys(index.keys);
     expect(Object.keys(crest.heads).sort()).toEqual(keys.slice().sort());
@@ -232,3 +255,9 @@ describe(`the ${B.name}'s keys`, () => {
   });
 });
 }
+
+describe('the list of owed head layers (HEAD_OWED)', () => {
+  it('names only parts of this file\'s bodies, each an elite', () => {
+    for (const part of Object.keys(HEAD_OWED)) expect(BODIES.filter((b) => b.part === part && b.of !== '').map((b) => b.part), part).toEqual([part]);
+  });
+});

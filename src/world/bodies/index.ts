@@ -45,6 +45,7 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   // NOT THIS PAINTER'S: the quarrel in flight (the Crossbowman's keys hold it on the bow and off it; the shot
   // is the scene's missile) and the Rally's ring and links (marks of the ground).
   { id: 'enemy_la1_brigand_crossbowman', pack: 'la1', part: 'body-la1-brigand-crossbowman', forms: ['regular', 'event', 'helper'] },
+  { id: 'enemy_la1_brigand_crossbowman', pack: 'la1', part: 'body-la1-brigand-crossbowman-elite', forms: ['elite'], elite: true },
   { id: 'enemy_la1_warhorn_herald', pack: 'la1', part: 'body-la1-warhorn-herald', forms: ['regular', 'event', 'helper'] },
   // THE REGULAR BATTERING RAMMER, after the lines that stood. The lead's order of Dec 5, 2026, 3:44 AM MT ("packed
   // (81 frames) and still a disc"); settled with the giants' painter at 3:52 AM MT: painted by the giants' painter,

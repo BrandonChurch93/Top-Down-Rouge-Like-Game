@@ -5,8 +5,9 @@ lead's word of Dec 5, 2026, 4:45 AM MT: "FROM HERE ON his sheets stand beside EN
 the game's size in the first cell").
 
 Run: node src/world/bodies/dev/still.mjs --seed 20261202 --floor painted
-     python3 assets-src/<the regular's part>-elite/act-proof.py attack|stand <the approved sheet EN11>
+     python3 assets-src/<the regular's part>-elite/act-proof.py <a sheet of act-sheets.json> <the approved sheet of its rim form>
 
+The same file stands in each elite's folder that has own keys; what differs a body is act-sheets.json.
 The approved sheet is read where the caller keeps it (one file of references/approved/, never a checkout of
 the folder). The script cuts the palest and the darkest place of each shown window's still of the floor, has
 the bodies' dev page draw the elite alone by the game's own painter, a still every so many ticks of each clip (the sheet's `every`)
@@ -40,7 +41,12 @@ ZOOM, CLEAR, ROOM = W.ZOOM, W.CLEAR, W.ROOM
 import rimform      # noqa: E402
 # the approved rim form's name, read from src/data/catalogue.json by the body's id (the lead's word of Dec 5, 2026,
 # 5:32 AM MT; body-common/rimform.py), not typed
-APPROVED = rimform.name_of(rimform.id_of(W.NAME))[0]
+APPROVED, OF_SHEET, _n = rimform.name_of(rimform.id_of(W.NAME))
+WHERE = rimform.WHERE[_n]
+# what a sheet shows (act-sheets.json of this folder, the sheet's own layout and no number of the game): the clips
+# asked of the page, the sets of part.json they play in order, the keys enlarged, a still every so many ticks
+ACT = json.load(open(os.path.join(HERE, 'act-sheets.json')))
+SHEETS = ACT['sheets']
 
 
 def approved(path):
@@ -50,7 +56,7 @@ def approved(path):
 
 def main():
     if len(sys.argv) != 3 or sys.argv[1] not in SHEETS:
-        sys.exit('act-proof.py attack|stand <the approved sheet EN11>')
+        sys.exit(f'act-proof.py {"|".join(SHEETS)} <the approved sheet of its rim form>')
     which, sheet_of = sys.argv[1], SHEETS[sys.argv[1]]
     EVERY = sheet_of['every']
     floor_stills = {st['window']: st for st in json.load(open(os.path.join(ROOT, look.STILLS)))['stills']}
@@ -160,11 +166,11 @@ def main():
     own = json.load(open(os.path.join(HERE, 'own.json')))['sheets']
     lines = [
         f'EVERY CELL BUT THE FIRST OF A ROW IS DRAWN BY THE GAME\'S OWN PAINTER (src/world/bodies/regular.ts) from the packed keys, the elite alone with its gold rim and its head on its own layer, through the bodies\' dev page (src/world/bodies/dev: no level, no knight, no effect, no HUD): the first still of each key as the painter plays the clip by the tick ({hz} ticks a second; a still every {EVERY} ticks; t is the tick of the clip). ' + ' '.join(said_by_page[-2:-1]),
-        f'THE FIRST CELL of a row at 100 percent is the approved {APPROVED} (the upper left figure of the approved picture EN11, the Ogre-Knight\'s rim form; a cut, NOT a take, NOT built), scaled so that its painted height with its rim is the Elite\'s length. THE WHITE TICK at a cell\'s left edge is the sheet\'s own, not the game\'s: the Elite\'s length above the feet\'s line.',
+        f'THE FIRST CELL of a row at 100 percent is the approved {APPROVED} (the {WHERE} figure of the approved picture {OF_SHEET}, the {BODY}\'s rim form; a cut, NOT a take, NOT built), scaled so that its painted height with its rim is the Elite\'s length. THE WHITE TICK at a cell\'s left edge is the sheet\'s own, not the game\'s: the Elite\'s length above the feet\'s line.',
         'THE FLOOR IS BUILT: land 1\'s painted floor as the game\'s own window draws it at the run\'s first tick (seed 20261202), cut at the palest and the darkest place of each window\'s still. The contact shadow is the game\'s.',
         'MEASURED: ' + '. '.join(said) + '.',
         'MEASURED before the sheet was written: the approved figure\'s painted height is the Elite\'s length within 1 px in both windows; the painter laid every key named; no two stills that lay two keys are one picture, and no two cells that stand side by side are one picture.',
-        f'THE ELITE\'S OWN SHEETS (own.json): {", ".join(sorted(own))}. Its walk, hit, death and recovery are its regular\'s keys, byte for byte (make.py). THE KEYS are generated working pictures, NOT APPROVED (RECIPE.md of this folder and of assets-src/{os.path.basename(W.REG)} say each one\'s model).',
+        f'THE ELITE\'S OWN SHEETS (own.json): {", ".join(sorted(own))}. {ACT["regulars"]} THE KEYS are generated working pictures, NOT APPROVED (RECIPE.md of this folder and of assets-src/{os.path.basename(W.REG)} say each one\'s model).',
         'Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon\'s word in writing.',
     ]
     folder = os.path.join(HERE, 'proof')
