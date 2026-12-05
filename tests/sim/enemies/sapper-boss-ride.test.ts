@@ -30,8 +30,7 @@ const BODY = 'Siege Sapper';
  * fight's body comes within the blast of where a fuse lights and the knight's weapons leave the fight alive
  * that long; whether they do is the ride's, and a change of the crowd's walk moves every ride (MEASURED Dec 5,
  * 2026: with the crowd's room kept, ../../../src/sim/enemies/pack.ts, the Warlord's Lit Fuse held on the
- * second seed alone; a trial of one more clause of the walk, not kept, took the Skylord's Deep Fuse core from
- * that seed and left it on the first).
+ * second seed alone; with the heavier body's way kept as well it holds on neither, see LEVELS).
  * So a case of a blast is sought on the bed's seeds in turn and is the first ride that holds it: what the
  * blast then does is asked on that ride as before. The second seed is tried first, and is the ride of the
  * cases that ask no luck of it (a Sapper killed against the body).
@@ -44,13 +43,19 @@ const RIDES: readonly number[] = [SEED, ...BED_SEEDS.filter((seed) => seed !== S
  * loop and two bosses of a role. The form is what the fight's body is asked to be. A boss that holds off
  * from the knight (the Marksman of LA1.4) is no case of the Lit Fuse here: its fuse never lights in reach.
  */
-const LEVELS: readonly { level: LevelId; form: 'giant' | 'boss'; what: string; deep: boolean }[] = [
-  { level: 'LA1.1', form: 'giant', what: 'a giant', deep: true },
-  { level: 'LA1.3', form: 'boss', what: 'the Breaker', deep: true },
-  { level: 'LA1.7', form: 'boss', what: 'the Skylord', deep: true },
+const LEVELS: readonly { level: LevelId; form: 'giant' | 'boss'; what: string; lit: boolean; deep: boolean }[] = [
+  { level: 'LA1.1', form: 'giant', what: 'a giant', lit: true, deep: true },
+  { level: 'LA1.3', form: 'boss', what: 'the Breaker', lit: true, deep: true },
+  { level: 'LA1.7', form: 'boss', what: 'the Skylord', lit: true, deep: true },
+  // `lit` false: the Warlord holds off from the knight as the Marksman does, farther than the fuse's range
+  // and the blast's reach together, so a Lit Fuse reaches its body only where the knight's own turn brings
+  // the two together inside one fuse: the ride's luck and no made case (MEASURED Dec 5, 2026, with the
+  // heavier body's way kept in the crowd's walk: 119 blasts on the bed's two rides, 99 and 20, the body never
+  // nearer the blast than 2.40 L against a reach of 2.30 L; one blast of the second seed's ride held it
+  // before). Its Dead Fuse, which asks nothing of the knight's place, is the Warlord's case here.
   // `deep` false: on this ride the Warlord stands off from where an elite's fuse lights (every blast of a
   // whole fight with its body outside both zones); its Deep Fuse is no case here, its Dead Fuse is.
-  { level: 'LA1.10', form: 'boss', what: 'the Warlord', deep: false },
+  { level: 'LA1.10', form: 'boss', what: 'the Warlord', lit: false, deep: false },
 ];
 
 interface Fight { sim: Sim; rider: EveryTickRider; boss: Enemy; cap: number; events: SimEvent[] }
@@ -104,8 +109,8 @@ const bossHits = (f: Fight, events: readonly SimEvent[]): { none: number[]; all:
 };
 
 describe('O192 on the real loop: a Sapper\'s blast and the fight\'s own body (ENEMIES-behaviours.md l.283, l.305)', () => {
-  for (const { level, form, what } of LEVELS) {
-    it(`${level}, ${what}: a Lit Fuse that goes off with the boss's body in its disk takes the blast's raw damage off its health once, as a hit of no weapon`, () => {
+  for (const { level, form, what, lit } of LEVELS) {
+    if (lit) it(`${level}, ${what}: a Lit Fuse that goes off with the boss's body in its disk takes the blast's raw damage off its health once, as a hit of no weapon`, () => {
       let struck = 0;
       let blasts = 0;
       for (const seed of RIDES) {
