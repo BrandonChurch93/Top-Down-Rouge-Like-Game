@@ -2,6 +2,68 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 31, O785: the stand-in ends; a lane, a lash and a strip hurt, are told and ask their way out as their card's rectangle, the contract's box (Dec 5, 2026, 12:38 AM MT), branch agent/elites, code rev eb4b040471dfcb9848281d2dee1dab9d8f63b8e6
+
+THE ORDER (the lead, Dec 4, 2026, 9:30 PM MT, item 4): "row O785, a rev of its own after T44, red first: the boxes
+in the stand-ins place, as BUILD-36 rules (the box readers table reads right: tests/sim/integration/box-readers.test.ts
+is green in the whole run of the landed tree); it moves stored rides: say so in the hand-in." T44 landed at
+11:49 PM MT (main f66c178e, the lead's mail of 11:50 PM MT); this rev holds that main by the merge eb4b0404.
+
+THE CHAIN, on ELITES 30 (06c51521):
+- 0f4c7b295d160a732341258b37df3fa05404e0d7: the tests alone. MEASURED on it (the four files below): 24 failed,
+  443 passed.
+- ea3d187235415b82563fb75780ce6051c771c962: the rules. MEASURED: the four files 467 passed.
+- eb4b040471dfcb9848281d2dee1dab9d8f63b8e6: the merge of main f66c178e (T44). Nothing of my folders differs
+  from ea3d1872. THE CODE REV of whole run 40.
+
+WHAT CHANGED IN THE RULES (two places, src/sim/enemies/elites/):
+- cards.ts `lane`: gives the contract's box (shapeBox) from the lane's origin to its length, the card's width
+  across, square at both ends: the very box `rect` prints in Hazard.mark. With `from` and `to` it gives a
+  head's part of that box, its back edge at `from` and its front at `to`, both kept inside the lane.
+- play.ts `moved`: its return type takes the box (AnyShape). Nothing else of play.ts changed but its words:
+  `long`, `placeOf`, `boxRound` and `shown` knew a box already.
+- The PICK "a lane shorter than it is wide is a round as wide as it is long" FELL with the round end: a box is
+  as long as it is open. A lane of no length (a wall at its origin) is the contract's box of no length, its
+  middle point (src/sim/contract/shapes.ts), as the capsule of no radius was.
+- A shot stays the ground its disk sweeps, a capsule (`flight`): untouched.
+
+WHAT A PLAYER MEETS (STATED from the shapes, not looked at in a played game): the four corners of a Charge
+lane, of the Houndmaster's lash and of a Fissure strip now hurt and are told, where the round ends left them
+out; the head of a rush is as deep as its card's leading box says and no longer at least as deep as it is wide.
+The painted mark is the same rectangle as before.
+
+THE TESTS (tests/sim/enemies/elites/):
+- lanes.test.ts: the shape that is told and hurts is a box on every tick for a rush, a lash and a strip, a
+  capsule for a shot; the printed footprint is the shape as laid; nothing stands out of the rectangle; and the
+  rectangle's four corners, each drawn in by an eighth of the half width, are in the mark in its tell and
+  while it hurts (a round end leaves them out).
+- cards-window.test.ts: the cases of one card are one function (`windowCases`), asked of every card along the
+  ground's axes as before and of every card that prints a rectangle on a slant of an eighth of a turn; on the
+  slant the shape of the tell equals the box it prints and no print lies past what the way out is asked for.
+  The cases that laid the window between the stand-in's paint and the rectangle's are gone with the stand-in.
+- machine.test.ts, walls.test.ts: a lane's far end and a strip's line are read off the box.
+
+MEASURED, whole run 40 on eb4b0404, ALONE (nothing beside it but reads of the clock and of the log's tail),
+Dec 4, 11:53 PM to Dec 5, 12:36 AM MT: npm test exit 0; files 1,153 passed, 0 failed; tests 18,501: 18,403
+passed, 0 failed, 6 expected fail, 77 skipped, 15 todo (2,524.84 s); tsc 0 (in npm test); npm run build exit 0.
+Free disk after it: 11 G. MANIFEST: not moved by me (as main f66c178e holds it).
+MEASURED before the merge, whole run 39 on ea3d1872 (main aad6367d), alone, 11:11 to 11:52 PM MT: npm test exit
+0; files 1,127 passed, 0 failed; tests 18,165: 18,067 passed, 0 failed, 6 expected fail, 77 skipped, 15 todo;
+build 0.
+MEASURED, the quick list on ea3d1872: 138 files, 3,665 passed, 1 skipped.
+
+THE STORED RIDES: STATED by the order: it moves them. MEASURED: no test of either whole run that holds a stored
+ride or a hash went red. UNKNOWN: the nine stored rides of the riders builder's replay; I did not run it. A ride
+moves where a rider or a body stands in a corner of a named elite's lane, lash or strip, or in the ground a
+rush's round head held past its box.
+
+PICKS, `rg -c PICK` of src/sim/enemies/elites: 81 lines (play.ts 56, cards.ts 24, reads.ts 1); one fewer than
+ELITES 30 (the lane shorter than it is wide).
+
+NOT DONE: the count by card on the joined tree (32 rides), owed as one low line: it follows this hand-in. The
+refresh by Enemy.rallyRefreshedAt (play.ts l.904 to l.907): ordered for the round after T45, nothing before.
+The enemies' own lanes (../hand.ts `laneStandIn`) are D's and stand as they are.
+
 ## ELITES 30, a living elite who withdraws at a warning lets go what his cards left on the ground; O958 and O1088 as one test; O1227 and O136 read (Dec 4, 2026, 10:58 PM MT), branch agent/elites, code rev 01d5fc3e1bea838bf462f58c65eebe89c0a721d7
 
 THE ORDER (the lead, Dec 4, 2026, 9:30 PM MT): "(1) row O1227: your keeper: no root and no Freeze on the planted
