@@ -6,6 +6,7 @@ import { CAP_ROW_NAMES } from '../../sim/contract/index';
 import type { AnyShape, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
+import type { GivePart, GiveWay } from './give-way';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
@@ -118,6 +119,20 @@ export interface DrawItem {
    */
   keptUntil: number | undefined;
   /**
+   * kind solid, on a solid that stands (STANDING_SOLIDS) alone, while it gives way to what lies behind it
+   * (the lead's rulings of Dec 4, 2026, 12:17 PM MT, BUILD-57, point 9 (d): "It is the solid that gives way,
+   * never the mark or the body", and 2:18 PM MT): what the solid keeps for that (give-way.ts), the model's
+   * own record and not a copy. The scene cuts the picture by it itself (table.ts, layItem): the foot whole,
+   * the part over it at each column's strength; a painter reads nothing for it. Absent: the solid is whole.
+   * Not a word of src/contracts/world.ts.
+   */
+  gives: GiveWay | undefined;
+  /**
+   * kind solid, with `gives`: which of the solid's two items this is. `under`: the solid in its own place of
+   * the order. `over`: the part over its foot once more, laid right after the knight where he is behind it.
+   */
+  givePart: GivePart | undefined;
+  /**
    * kind enemy, a living body: what it does now (src/contracts/world.ts, WorldItem.state; kit/REQUESTS.md R7, R19).
    * kind burst: the id of the mutation line whose circle the rules laid about the fallen body on the tick of
    * its death (`mutation_blight`: the Blight's strike at a death, the manager's BUILD-47, point 4); absent on
@@ -213,7 +228,7 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined,
   };
@@ -538,6 +553,68 @@ export function barAtTopShows(state: State, id: number): boolean {
 
 /** Every class of a solid prop of the contract. The draw table has a row for each (table.ts, SOLID_ROW). */
 export const SOLID_CLASSES = ['small', 'medium', 'long', 'pillar'] as const satisfies readonly SolidClass[];
+
+/**
+ * The classes of a solid that STANDS: one listed among the bodies by its ground anchor, so that a body higher
+ * up the screen than the anchor is drawn before it and one lower down after it (R93, the lead's ruling of
+ * Dec 4, 2026, 8:47 AM MT, from the floors' sheet O343: "a standing solid is listed among the bodies by its
+ * ground anchor (kit/02-SUBJECT.md l.82) in place of under every body"; the kit's line: "everything that
+ * stands is sorted by its ground anchor, so a body lower on the screen is drawn over one higher up").
+ * PICK (the ruling says "a standing solid" and names no class; game-plan/BALANCE-feel.md l.314 to l.318 draws
+ * every interior class as a thing with a height: pillars, stones, towers, walls): every class of a solid
+ * prop stands. The two classes of a walled map's edge (MAP_WALL, MAP_GATE) are not in the list: they lie
+ * where they lay, under every mark and every body. To undo for a class: drop it from this list.
+ */
+export const STANDING_SOLIDS: readonly SolidClass[] = SOLID_CLASSES;
+
+/**
+ * The ground anchor of a standing solid, in L down the screen: the y its item is sorted among the bodies by.
+ * PICK (kit/02-SUBJECT.md l.82 names the anchor and not where a solid's lies; the floors' painter lays a
+ * solid's picture "with its ground pivot on the place the rules hold", src/world/floors/solids.ts l.4): the
+ * middle of the shape as the rules hold it, as a body's anchor is its place. One number a solid, so a long
+ * wall that runs askew is sorted by its middle, not by where a body stands along it. To undo: this function.
+ */
+export function solidAnchorY(shape: { readonly y: number }): number {
+  return shape.y;
+}
+
+/**
+ * The share of its strength a standing solid's picture is laid at while a danger mark, a living body or the
+ * knight lies behind it (BUILD-57, point 9 (a) to (d): "NO PART OF A DANGER MARK IS HIDDEN BY A PROP", "A
+ * LIVING BODY IS NEVER HIDDEN WHOLE BY A PROP", "THE KNIGHT IS NEVER HIDDEN BY A PROP", "It is the solid that
+ * gives way").
+ * PICK (the ruling names the outcome and no share; the plan has one share for a thing that is drawn over a
+ * danger mark and must leave it readable, game-plan/BALANCE-weapons.md l.1208 to l.1210: "inside an enemy
+ * danger mark, the listed weapons draw at this share of their opacity", `effect_in_mark_alpha`): that
+ * setting, by the like rule. To undo: this function.
+ */
+export function solidSeenThroughShare(): number {
+  return settingNumber('effect_in_mark_alpha');
+}
+
+/**
+ * The share of its strength the part of a standing solid over its foot is laid at over the knight while he
+ * is behind it (the lead's ruling of Dec 4, 2026, 2:18 PM MT, point 5: "Q2, the share 0.40 above the foot:
+ * KEEP for (a) and (b). For (c), the knight: show his cell at 0.40 and at 0.25, side by side; I pick from
+ * the sheet").
+ * PICK (until the lead picks from the sheet): the same share as for a mark and a body. To undo: this function.
+ */
+export function solidOverKnightShare(): number {
+  return solidSeenThroughShare();
+}
+
+/**
+ * How long a standing solid takes to give way and to come back, in seconds (the lead's ruling of Dec 4,
+ * 2026, 2:18 PM MT, point 4: "A FADE, in and out, by ticks ... your pick of its length between 0.10 and
+ * 0.20 s ... The same under Reduce Motion").
+ * PICK (no line of the plan times a prop that gives way; game-plan/GAME-PLAN-settings.md l.104 and l.182
+ * have one length over which a thing of the ground fades in, with Reduce Motion and without, "the missing
+ * pieces of the edge fade in over the same 0.15 s"): that setting, `mark_preview_close_s`, which lies
+ * between the two bounds of the ruling. To undo: this function.
+ */
+export function solidGivesS(): number {
+  return settingNumber('mark_preview_close_s');
+}
 
 /**
  * The walls of a walled map as the scene draws them from the legal ground the state holds

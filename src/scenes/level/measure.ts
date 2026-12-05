@@ -47,3 +47,135 @@ export function topOver(painter: WorldPainter, it: DrawItem): number {
   painter(asWorldItem(it), sink);
   return sink.top;
 }
+
+/** The box of the pictures a painter lays: L on the ground, y down the screen. */
+export interface PictureBox { x0: number; y0: number; x1: number; y1: number }
+
+class Pictures implements WorldSink {
+  any = false;
+  readonly box: PictureBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
+
+  add(): void {
+    // A shape is no picture: a painter's coded shadow lies flat on the ground and is not what stands.
+  }
+
+  picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
+    // The frame about its anchor, before it is turned: a negative size mirrors it about the anchor.
+    const shareX = ax ?? 0.5;
+    const shareY = ay ?? 0.5;
+    const left = -Math.abs(sx) * (sx < 0 ? 1 - shareX : shareX);
+    const top = -Math.abs(sy) * (sy < 0 ? 1 - shareY : shareY);
+    const right = left + Math.abs(sx);
+    const bottom = top + Math.abs(sy);
+    const c = Math.cos(rot);
+    const s = Math.sin(rot);
+    // Turned about the anchor: the box that holds its four corners.
+    this.corner(x + left * c - top * s, y + left * s + top * c);
+    this.corner(x + right * c - top * s, y + right * s + top * c);
+    this.corner(x + left * c - bottom * s, y + left * s + bottom * c);
+    this.corner(x + right * c - bottom * s, y + right * s + bottom * c);
+  }
+
+  private corner(x: number, y: number): void {
+    const b = this.box;
+    if (!this.any) {
+      b.x0 = x; b.x1 = x; b.y0 = y; b.y1 = y;
+      this.any = true;
+      return;
+    }
+    if (x < b.x0) b.x0 = x;
+    if (x > b.x1) b.x1 = x;
+    if (y < b.y0) b.y0 = y;
+    if (y > b.y1) b.y1 = y;
+  }
+}
+
+const pictures = new Pictures();
+
+/**
+ * The box that holds every picture `painter` lays for the item where the item stands, in L on the ground;
+ * null where it lays no picture (a painter whose pack is not entered yet lays none). The shapes it lays (a
+ * coded shadow) are not counted. The whole frame counts, its
+ * clear rim with it: the box is never smaller than what is seen. The box is the measure's own, used again
+ * at the next call: read it, do not keep it.
+ */
+export function boxOf(painter: WorldPainter, it: DrawItem): PictureBox | null {
+  pictures.any = false;
+  painter(asWorldItem(it), pictures);
+  return pictures.any ? pictures.box : null;
+}
+
+/** The box of a picture in the ground turned by `rot` about a place (give-way.ts, GiveWay), and how many pictures the painter laid. */
+export interface TurnedBox extends PictureBox { rot: number; pictures: number }
+
+class Turned implements WorldSink {
+  any = false;
+  px = 0;
+  py = 0;
+  cos = 1;
+  sin = 0;
+  readonly box: TurnedBox = { x0: 0, y0: 0, x1: 0, y1: 0, rot: 0, pictures: 0 };
+
+  add(): void {
+    // A shape is no picture.
+  }
+
+  picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
+    // Each picture anew: the box is the last one's alone (turnedBoxOf).
+    this.any = false;
+    this.box.pictures++;
+    this.box.rot = rot;
+    this.cos = Math.cos(rot);
+    this.sin = Math.sin(rot);
+    const shareX = ax ?? 0.5;
+    const shareY = ay ?? 0.5;
+    const left = -Math.abs(sx) * (sx < 0 ? 1 - shareX : shareX);
+    const top = -Math.abs(sy) * (sy < 0 ? 1 - shareY : shareY);
+    const c = Math.cos(rot);
+    const s = Math.sin(rot);
+    for (const cx of [left, left + Math.abs(sx)]) {
+      for (const cy of [top, top + Math.abs(sy)]) {
+        // The corner on the ground, then in the frame of the first picture's turn about the item's place.
+        const gx = x + cx * c - cy * s - this.px;
+        const gy = y + cx * s + cy * c - this.py;
+        this.corner(this.px + gx * this.cos + gy * this.sin, this.py - gx * this.sin + gy * this.cos);
+      }
+    }
+  }
+
+  private corner(x: number, y: number): void {
+    const b = this.box;
+    if (!this.any) {
+      b.x0 = x; b.x1 = x; b.y0 = y; b.y1 = y;
+      this.any = true;
+      return;
+    }
+    if (x < b.x0) b.x0 = x;
+    if (x > b.x1) b.x1 = x;
+    if (y < b.y0) b.y0 = y;
+    if (y > b.y1) b.y1 = y;
+  }
+}
+
+const turned = new Turned();
+
+/**
+ * The box of the picture that STANDS of those `painter` lays for the item, in the frame of that picture: the
+ * ground turned about the item's place by the picture's own turn (`rot`), so the box of a picture that is
+ * turned is the picture's own, not the larger box that holds it on the ground. For a standing solid that
+ * gives way (give-way.ts): its picture is cut along its own sides. A picture that is not turned: its box on
+ * the ground, `rot` 0. `pictures`: how many pictures the painter laid. Null where it lays none. The box is
+ * the measure's own, used again at the next call.
+ * PICK (src/contracts/world.ts gives a picture no word that says whether it stands or lies on the ground;
+ * the painter of the solids lays a painted shadow first and the solid after it, src/world/floors/solids.ts,
+ * painterOf): of the pictures a painter lays for a solid the LAST is the solid, and every one before it lies
+ * on the ground under it. To undo: a word of the contract for a picture that lies flat, read here.
+ */
+export function turnedBoxOf(painter: WorldPainter, it: DrawItem): TurnedBox | null {
+  turned.any = false;
+  turned.box.pictures = 0;
+  turned.px = it.x;
+  turned.py = it.y;
+  painter(asWorldItem(it), turned);
+  return turned.any ? turned.box : null;
+}
