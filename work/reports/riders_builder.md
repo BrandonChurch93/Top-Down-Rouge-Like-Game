@@ -97,6 +97,57 @@ say if the review must read the other.
 NOT MEASURED on this rev: the whole npm test and the build (no code in it). PICKS: 0 new in code; the two of
 the hand-in (the file's place bots/gate/, the last table = bots/out/LA1.1.md) stand by the lead's word of
 11:50 PM. NOT DONE: (B) the rows O1172 and O1156 (next); the AFTER of this table, on the pack mend's sha.
+## AFTER RIDERS-T: ITS MEASURES, THE REPLAY PROOF OF T44, R126'S CUT CASE (Dec 4, 2026, 11:34 PM MT)
+
+No code and no ride in this commit: the report alone, over RIDERS-T 6b1cfa2bd04eb491f63fa8058dfbf5faa882860e.
+
+1. RIDERS-T ON ITS OWN SHA. MEASURED 10:38 to 10:52 PM, in turn, nothing else beside:
+`node tools/replay.mjs --twice --all-rates` of the three, exit 0, "replay: PASS  3 of 3 replays equal at every
+checkpoint and at the end, and at 30, 60, 120 pictures a second" (15 of 15 proof lines pass); end hashes
+28973691d328111d (none, seed 0), 68c1caa70a192771 (none, seed 3), a8440652b18c9966 (all, seed 0);
+`npx tsc --noEmit` exit 0; `npx vitest run tests/bots/replays.test.ts tests/ui/words-made.test.ts`: 2 of 2
+files, 7 passed, 0 failed, 0 skipped. NOT MEASURED on it: the whole npm test and the build (no code in it).
+STATED for the finding on the hashes: src/sim/contract/state.ts l.148 puts `buildCommit` into `state.meta`,
+and src/sim/loop/replay.ts l.47 hands the file's own to the sim; the lead logged it, nothing is built.
+
+2. THE REPLAY PROOF OF ROUND T44, by the lead's order of 11:00 PM. MEASURED, alone on my machine, on a
+detached checkout of the trial head 3934a37de4f9bb676abe3005090b7a4d88f2faf5 (tree
+6e0ac467020305f654d2a834f50560eef898ca02): `npm run -s replay`, 11:00:13 to 11:33:18 PM (33 min 5 s), exit 0,
+45 of 45 proof lines pass. Its last line: "replay: PASS  9 of 9 replays equal at every checkpoint and at the
+end, and at 30, 60, 120 pictures a second; record: out/work/replay/replay.json". Data set c3806d43.
+
+| ride | steps | checkpoints | end | end hash |
+|---|---|---|---|---|
+| replays/la1-1-all-seed-0.json | 39,096 | 128 | clear at tick 38,165 | a8440652b18c9966 |
+| replays/la1-1-none-seed-0.json | 42,154 | 117 | clear at tick 41,466 | 28973691d328111d |
+| replays/la1-1-none-seed-3.json | 13,961 | 48 | death at tick 13,578 | 68c1caa70a192771 |
+| judged/la1-1-none-seed-20261202-ipad.json | 46,521 | 121 | clear at tick 45,852 | 29c770a58fb48ee8 |
+| judged/la1-1-none-seed-20261202-phone-sideways.json | 47,043 | 121 | clear at tick 46,375 | 4c1a974ae1597a13 |
+| judged/la1-1-none-seed-20261202-phone-upright.json | 45,299 | 118 | clear at tick 44,650 | 8d3f1e0b5c22eff1 |
+| judged/la1-1-none-seed-20261202-wide.json | 44,355 | 125 | clear at tick 43,606 | a35b342849287236 |
+| judged/la1-1-none-seed-20261203-phone-upright.json | 39,063 | 125 | clear at tick 38,170 | 1143b84f7f1b7b3b |
+| judged/la1-1-none-seed-20261205-wide.json | 39,090 | 122 | clear at tick 38,198 | 05b0ff0b66f38adc |
+
+Steps, checkpoints and ends of all nine are those of t43's proof (the entry RIDERS-S below); every end hash moved.
+
+3. R126, THE EXACT CUT OF THE MARCH (the enemies' builder, bd88922ce, in the cut), on the cut case of R125:
+LA1.3 in the wide window, the ride cut one second after its first view input. MEASURED twice on the head
+a3d67a98, 10:52:06 to 10:52:37 PM, alone, by the scratch probe out/work/probe-np2.mjs (never committed; the
+times are the probe's own clock, not the rules').
+
+| tree | steps | waiting steps | asks of the field for a free place (on waiting steps) | a waiting step | another step | steps a second |
+|---|---|---|---|---|---|---|
+| t43's cut af162fd8 | 15,039 | 4,248 | 3,442,478 (3,440,067) | 1.88 ms | 0.59 ms | 1,046 |
+| t44's head a3d67a98, first | 15,039 | 4,248 | 142,284 (140,273) | 0.93 ms | 0.60 ms | 1,441 |
+| t44's head a3d67a98, second | 15,039 | 4,248 | 142,284 (140,273) | 0.90 ms | 0.61 ms | 1,450 |
+
+The probe's trace (tick, the rider's place, the count of enemies, hp, the kinds that wait) is equal to t43's on
+15,039 of 15,039 rows, and the stampede is told at ticks 11,264 and 14,527 on both: the cut is exact on this
+case. A correction of the entry of 8:29 PM: its "3,440,067 freePlace calls" is the count on the waiting steps;
+the whole ride's is 3,442,478.
+
+PICKS: 0 new. DISK: 4.6 GB free of 25. NOT DONE: the queue, in the lead's order: (1) O1172 and O1156, (2) O1060,
+(3) O95 (not now).
 
 ## RIDERS-T: THE THREE RIDES ANEW ON T44'S HEAD a3d67a98 (Dec 4, 2026, 10:38 PM MT)
 
