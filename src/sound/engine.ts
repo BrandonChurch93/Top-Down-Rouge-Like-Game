@@ -11,7 +11,8 @@
 //
 // The engine names no window: the app hands it the maker of the audio context, a test hands it a fake.
 import { musicList, settingNumber } from '../data/index';
-import type { SoundBudget } from './budget';
+import { factsOf, sameCapOf } from './budget';
+import type { CueFacts, SoundBudget } from './budget';
 import { isCut } from './cuts';
 import { ELITE_RATE } from './elite';
 import { Loops, isLoop } from './loops';
@@ -82,6 +83,16 @@ export const planLevels = (): SoundLevels => ({
 /** The names of what may cover the sound: a thing over the whole screen (an ad, a store sheet), the page in the background. */
 export const COVER = { fullScreen: 'fullScreen', background: 'background' } as const;
 
+/** One tick of a rate: a unit, not a number of the game. */
+const ONE_TICK = 1;
+
+/** A voice of a cue played once that sounds, as the budget counts it. */
+interface Shot {
+  cue: string;
+  source: SourceLike;
+  facts: CueFacts;
+}
+
 interface Buses {
   context: ContextLike;
   master: GainLike;
@@ -96,6 +107,10 @@ export class SoundEngine {
   private readonly loops = new Loops<Stoppable>();
   /** The voices that sound of each cue played once that a moment can cut short (src/sound/cuts.ts), oldest first. */
   private readonly shots = new Map<string, SourceLike[]>();
+  /** The voices of the cues played once that sound, oldest first: kept only where the budget counts voices. */
+  private readonly live: Shot[] = [];
+  /** The audio context's time at which each cue last started a voice: kept only where the budget holds a time. */
+  private readonly last = new Map<string, number>();
   /** The volume of its own of each voice that has one: a loop's, where the budget hands a ramp. It dies with its voice. */
   private readonly owns = new WeakMap<SourceLike, GainLike>();
   private levels: SoundLevels;
@@ -226,7 +241,7 @@ export class SoundEngine {
   private end(source: SourceLike): void {
     const rampS = this.budget.rampS;
     const gain = this.owns.get(source)?.gain;
-    const now = this.buses?.context.currentTime;
+    const now = this.now();
     if (rampS === undefined || gain === undefined || now === undefined || !gain.setValueAtTime || !gain.linearRampToValueAtTime) {
       source.stop();
       return;
@@ -238,6 +253,94 @@ export class SoundEngine {
 
   private fill(): string[] {
     return this.loops.fill((cue) => this.loopVoice(cue));
+  }
+
+  /** The audio context's own time, in seconds; none before the tap or in a browser that tells none. */
+  private now(): number | undefined {
+    return this.buses?.context.currentTime;
+  }
+
+  /** True where the budget counts the voices that sound: a cap of all the effects, of the same sound, of the mount effects. */
+  private get counted(): boolean {
+    const { effectVoices, sameWeapon, sameEnemy, sameInterface, hitVoices, mountEffects } = this.budget;
+    return [effectVoices, sameWeapon, sameEnemy, sameInterface, hitVoices, mountEffects].some((cap) => cap !== undefined);
+  }
+
+  /**
+   * True for a firing that comes too soon after the last voice of its cue: inside the window of one play ("one
+   * play for an attack inside 0.05 s however many bodies it strikes", game-plan/SOUND.md l.166), or, for a gem
+   * tick, sooner than the budget's ticks a second allow ("held to about ten a second", l.170).
+   */
+  // PICK (l.166 says the window "for every hit and status row"; the engine is fired cue by cue and a second voice
+  // of any one sound inside the window is the same sound twice at once): the window holds every cue played once,
+  // not the hit and status rows alone. To undo: a test of the cue's kind here.
+  // PICK (l.170, "the gem tick is held to about ten a second"; the list has two gem ticks, the small and the
+  // large): each of the two is held by itself. To undo: one time for both in `last`.
+  private tooSoon(cue: string, facts: CueFacts): boolean {
+    const now = this.now();
+    const before = this.last.get(cue);
+    if (now === undefined || before === undefined) return false;
+    const since = now - before;
+    const { onceWindowS, gemTicksPerS } = this.budget;
+    if (onceWindowS !== undefined && since < onceWindowS) return true;
+    return facts.gem && gemTicksPerS !== undefined && since * gemTicksPerS < ONE_TICK;
+  }
+
+  /** A voice that sounds is taken for a new one: it stops at once and holds no place. */
+  private take(shot: Shot): void {
+    this.forget(shot.source);
+    shot.source.stop();
+  }
+
+  /** A voice is over (it played out, was cut or was taken): it holds no place among the voices counted. */
+  private forget(source: SourceLike): void {
+    const at = this.live.findIndex((shot) => shot.source === source);
+    if (at < 0) return;
+    const [shot] = this.live.splice(at, 1);
+    const kept = this.shots.get(shot!.cue);
+    const among = kept?.indexOf(source) ?? -1;
+    if (among >= 0) kept!.splice(among, 1);
+  }
+
+  /** The oldest of the voices are taken until fewer than `cap` are left: "A new play replaces the oldest" (l.165). */
+  private replace(voices: readonly Shot[], cap: number | undefined): void {
+    if (cap === undefined) return;
+    for (const shot of voices.slice(0, Math.max(voices.length - cap + ONE_TICK, SILENT))) this.take(shot);
+  }
+
+  /**
+   * Room for a new voice of a cue played once, by the budget (game-plan/SOUND.md l.164 to l.171). False when the
+   * cap of all the effects is full of voices it may not take: the firing starts no voice.
+   *
+   * Of the same sound, and of the mount effects, the oldest voice gives way. Of all the effects, the voice taken
+   * is the oldest of the lowest group of priority that sounds, and never one of a higher group than the new
+   * voice's ("A lower group never takes a voice from a higher one"), never the hurt sound's ("The hurt sound
+   * always wins") and never a loop's.
+   */
+  // PICK (l.164, l.171 say which group may take from which, not which voice of it, nor what a loop is to the
+  // count): the oldest voice of the lowest group; a loop of the effects counts among them, is asked for and held
+  // as it always was, and is never taken, since a loop that is taken would stay silent for as long as its state
+  // lasts. A new voice that would need more places than it may take takes none. To undo: `victims` below.
+  private room(cue: string, facts: CueFacts): boolean {
+    const { effectVoices, mountEffects } = this.budget;
+    if (effectVoices !== undefined && facts.effect) {
+      const over = this.effects - effectVoices + ONE_TICK;
+      if (over > this.victims(facts).length) return false;
+    }
+    this.replace(this.live.filter((shot) => shot.cue === cue), sameCapOf(facts.same, this.budget));
+    if (facts.mount) this.replace(this.live.filter((shot) => shot.facts.mount), mountEffects);
+    if (effectVoices !== undefined && facts.effect) {
+      const over = this.effects - effectVoices + ONE_TICK;
+      for (const shot of this.victims(facts).slice(0, Math.max(over, SILENT))) this.take(shot);
+    }
+    return true;
+  }
+
+  /** The voices a new one of these facts may take, the first to go first: the lowest group, and in a group the oldest. */
+  private victims(facts: CueFacts): Shot[] {
+    const may = this.live.filter((shot) => shot.facts.effect && !shot.facts.hurt && shot.facts.place >= facts.place);
+    // A sort keeps the order of equals: the oldest of a group stays first.
+    return may.sort((a, b) => b.facts.place - a.facts.place);
   }
 
   /**
@@ -259,20 +362,34 @@ export class SoundEngine {
       this.loops.ask(cue);
       return this.fill().includes(cue);
     }
-    if (this.covered) return false;
+    if (this.covered || !this.buses || !this.buffers.has(cue)) return false;
+    const facts = factsOf(cue);
+    if (this.tooSoon(cue, facts) || (this.counted && !this.room(cue, facts))) return false;
     const voice = this.voice(cue, false, low);
-    if (voice !== null && isCut(cue)) this.keep(cue, voice);
-    return voice !== null;
+    if (voice === null) return false;
+    this.keep(cue, voice, facts);
+    return true;
   }
 
-  /** The voice of a cue a moment can cut short is kept until it has played out (the browser says so) or is cut. */
-  private keep(cue: string, voice: SourceLike): void {
-    const list = this.shots.get(cue) ?? [];
-    this.shots.set(cue, list);
-    list.push(voice);
+  /**
+   * A voice of a cue played once is kept until it has played out (the browser says so), is cut or is taken: among
+   * the voices the budget counts, and, for a cue a moment can cut short, among the voices of its cue. The time it
+   * started at is kept where the budget holds a time.
+   */
+  private keep(cue: string, voice: SourceLike, facts: CueFacts): void {
+    const now = this.now();
+    if (now !== undefined && (this.budget.onceWindowS !== undefined || this.budget.gemTicksPerS !== undefined)) this.last.set(cue, now);
+    const list = isCut(cue) ? this.shots.get(cue) ?? [] : null;
+    if (list) {
+      this.shots.set(cue, list);
+      list.push(voice);
+    }
+    if (this.counted) this.live.push({ cue, source: voice, facts });
+    if (!list && !this.counted) return;
     voice.onended = () => {
-      const at = list.indexOf(voice);
-      if (at >= 0) list.splice(at, 1);
+      const at = list?.indexOf(voice) ?? -1;
+      if (at >= 0) list!.splice(at, 1);
+      this.forget(voice);
     };
   }
 
@@ -285,7 +402,10 @@ export class SoundEngine {
   // crush, bossBeat B303, carries no word of which bud): of several voices of one cue that sound at once, a cut
   // stops the oldest, one voice a cut. To undo: this method's one line, when a moment names its bud.
   cut(cue: string): void {
-    this.shots.get(cue)?.shift()?.stop();
+    const voice = this.shots.get(cue)?.shift();
+    if (!voice) return;
+    this.forget(voice);
+    voice.stop();
   }
 
   /** How many voices of a cue a moment can cut short sound now. */
@@ -313,7 +433,7 @@ export class SoundEngine {
 
   /** How many effect voices sound now, as the budget counts them (src/sound/budget.ts). */
   get effects(): number {
-    return SILENT;
+    return this.live.filter((shot) => shot.facts.effect).length + this.loops.cues().filter((cue) => factsOf(cue).effect).length;
   }
 
   /** True while a loop has its voice. */
