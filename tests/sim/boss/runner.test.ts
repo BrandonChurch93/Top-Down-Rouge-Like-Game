@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from 'vitest';
 // whole run on two cores has made a file many times slower. No number of the game.
 const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, levels, runnerLand, runnerStrongerSpill } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
 import { solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { Shape, Solid, Vec } from '../../../src/sim/contract/index';
@@ -550,6 +550,32 @@ describe('card R4, Cart Fishtail (the stronger form; l.587 to l.595)', () => {
     park(f);
     untilPhase(f, 'rest');
     expect(own(f).until - f.state.clock.tick).toBe(restTicks(f));
+  });
+
+  // Card R4, Recovery (l.593 "then thumps down, spilling extra coins"), land by land: the data's view
+  // runnerStrongerSpill names what each land's own card spills there, by the settings' names. A land whose
+  // card says the recovery "uses the same spill" (boss-cards/LA2-blackwood-weald.md l.172, the Hart's Shrine
+  // Swing) spills its kit health spill, pouches and coins both.
+  it.each(levels.map((l) => l.number))('in land %i the cart\'s recovery spills what the land\'s own card names for it (the data\'s view runnerStrongerSpill)', (land) => {
+    const f = roleFixture(runner, 'Runner', true, land);
+    const named = runnerStrongerSpill(`LA${land}`);
+    const pouches = named.settings.pouches === undefined ? 0 : n(f, named.settings.pouches);
+    const coins = named.settings.coins === undefined ? 0 : n(f, named.settings.coins);
+    // Every land's card names a thing spilt there: a view that named none would make this test say nothing.
+    expect(pouches + coins).toBeGreaterThan(0);
+    if (named.same) {
+      const of = runnerLand(`LA${land}`).runner;
+      expect(named.settings).toEqual({ pouches: `${of}.spill.pouches`, coins: `${of}.spill.coins` });
+    }
+    toCart(f);
+    untilPhase(f, 'strike', 'cart');
+    expect(f.calls.placed).toHaveLength(0);
+    untilPhase(f, 'recovery', 'cart');
+    const placed = f.calls.placed as { kind: string; gold: number; line: string }[];
+    expect(placed.filter((thing) => thing.line === 'pouch')).toHaveLength(pouches);
+    expect(placed.filter((thing) => thing.line === 'coin')).toHaveLength(coins);
+    for (const thing of placed) expect(thing).toMatchObject({ kind: 'coin', gold: n(f, thing.line === 'pouch' ? 'pouch' : 'coin') });
+    expect(own(f).spilt).toBe(pouches * n(f, 'pouch') + coins * n(f, 'coin'));
   });
 
   it('with no way out of its cone, the Knife Flick is played in its place', () => {
