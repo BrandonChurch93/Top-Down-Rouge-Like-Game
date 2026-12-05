@@ -5,13 +5,21 @@
 // tests/sound/owed.json and tests/sound/owed-arms.json hold one side: a line of the pairing that no ride asks
 // for. This file holds the other side: a thing a ride says that no line hears.
 //
-// THE RIDES. The first level of each land of the data, and beyond it the levels the plan's review samples
-// (DEEP_LEVELS below, a PICK), is ridden twice on the bed's first seed: by the bed's
+// THE RIDES. The first level of each land of the data is ridden twice on the bed's first seed: by the bed's
 // rider who steers every tick, for the level's whole length or till he falls, and by the rider who rides at the
 // nearest body (tests/sound/arms.ts), till he falls. The sound hears each ride's events as it hears a run's
 // (signalsOfStart, signalsOf). A signal is HEARD when a line of the pairing or of the loops' ends fits it, and
 // DEAF when none does. The rides are ridden as the file is read (as tests/sound/owed.test.ts rides its bosses):
 // no test's clock runs on them.
+//
+// THE DEEP RIDES. Beyond the first level, the levels the plan's review samples (DEEP_LEVELS below, a PICK) are
+// ridden the same two ways ONLY UNDER A SWITCH: SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts (and by the
+// tool that makes the lists, which rides all). They are three times the first levels' rides and cost a whole
+// run about 18 minutes of one core (MEASURED Dec 5, 2026: this file alone, 1,098 s to 1,121 s with them), so
+// `npm test` rides the first levels and the round's gate rides the deep ones (the lead's mail of Dec 5, 2026,
+// 2:48 AM MT: "the deep levels (4, 7, 10) move to the gate's own rides ... and the test keeps one level a
+// land"). A word sent only on a deep level is so found at the gate, a round later than in `npm test`, and at
+// every rev of the sounds, which runs the switch and names its count.
 //
 // THE WORDS. A word is one part of a signal's key. A word of a deaf signal that no line of the pairing and no
 // line of the ends names, at any trigger and in any part, is STRANGE: the sender says a thing the sound has no
@@ -132,7 +140,10 @@ const FIRST_LEVELS: LevelId[] = levels.map((land) => levelId({ land: land.number
  */
 const DEEP_LEVELS: LevelId[] = levels.flatMap((land) =>
   views.landRuleTargets.review.sampleLevels.levels.filter((level) => level !== land.levels[0]!.level).map((level) => levelId({ land: land.number, level })));
-const RIDDEN: LevelId[] = [...FIRST_LEVELS, ...DEEP_LEVELS];
+/** The switch of the deep rides: set, the levels beyond the first are ridden too. The tool that makes the lists rides them always. */
+const DEEP_SWITCH = 'SOUND_DEEP';
+const DEEP: boolean = process.env[DEEP_SWITCH] !== undefined || process.env.SOUND_DEAF_WRITE !== undefined;
+const RIDDEN: LevelId[] = DEEP ? [...FIRST_LEVELS, ...DEEP_LEVELS] : [...FIRST_LEVELS];
 const WAYS: readonly Way[] = ['away', 'at'];
 const rides: LandRide[] = RIDDEN.flatMap((level) => WAYS.map((way) => landRide(level, way)));
 
@@ -162,12 +173,13 @@ const unnamedCards: string[] = allCards.filter((heading) => !beatNames.has(nameO
 interface Lists { words: string[]; cards: string[] }
 const readLists = (): Lists => (existsSync(DEAF_FILE) ? (JSON.parse(readFileSync(DEAF_FILE, 'utf8')) as Lists) : { words: [], cards: [] });
 
-describe('the first level of every land and the levels the plan\'s review samples, ridden and heard', () => {
-  it('rides the first level and the sampled levels of each land of the data both ways, and the sound hears some of each ride and not all', () => {
+describe('the first level of every land, and under the switch the levels the plan\'s review samples, ridden and heard', () => {
+  it('rides the first level of each land of the data both ways, the sampled levels too under the switch, and the sound hears some of each ride and not all', () => {
     expect(FIRST_LEVELS.length).toBe(levels.length);
     expect(new Set(FIRST_LEVELS).size).toBe(levels.length);
     expect(DEEP_LEVELS.length).toBe(levels.length * views.landRuleTargets.review.sampleLevels.levels.length);
-    expect(new Set(RIDDEN).size).toBe(RIDDEN.length);
+    expect(new Set([...FIRST_LEVELS, ...DEEP_LEVELS]).size).toBe(FIRST_LEVELS.length + DEEP_LEVELS.length);
+    expect(RIDDEN.length, `${DEEP_SWITCH} ${DEEP ? 'set' : 'not set'}`).toBe(FIRST_LEVELS.length + (DEEP ? DEEP_LEVELS.length : 0));
     for (const level of DEEP_LEVELS) expect(() => data.level(level), level).not.toThrow();
     expect(rides.length).toBe(RIDDEN.length * WAYS.length);
     const fitting = readerOf(TABLE, 'The sound');
@@ -246,7 +258,7 @@ describe('what the rules say and the sound has no name for, as two lists that on
     const strangeKinds = heard.deaf.filter((signal) => signal.key.split(KEY_JOIN).some((word, part) => heard.strange.includes(lineOf(signal.trigger, part, word))));
     const by: Record<string, number> = {};
     for (const signal of heard.deaf) by[signal.trigger] = (by[signal.trigger] ?? 0) + 1;
-    console.log(`sound deaf: ${sentKinds.length} kinds of signal on ${rides.length} rides of ${FIRST_LEVELS.length} first levels and ${DEEP_LEVELS.length} levels beyond them; ${sentKinds.length - heard.deaf.length} heard, ${heard.deaf.length} deaf; `
+    console.log(`sound deaf: ${sentKinds.length} kinds of signal on ${rides.length} rides of ${FIRST_LEVELS.length} first levels and ${RIDDEN.length - FIRST_LEVELS.length} levels beyond them (${DEEP ? 'the deep rides ridden' : `the deep rides not ridden: ${DEEP_SWITCH}=1 rides them`}); ${sentKinds.length - heard.deaf.length} heard, ${heard.deaf.length} deaf; `
       + `${strangeKinds.length} of the deaf carry a word no line names (${heard.strange.length} words on the rides, ${lists.words.length} listed: ${[...new Set(lists.words.map(wordOf))].join(', ') || 'none'}); `
       + `the other ${heard.deaf.length - strangeKinds.length} are of words the sound names elsewhere and are not listed. Deaf kinds by trigger: ${Object.entries(by).map(([trigger, n]) => `${trigger} ${n}`).join(', ')}. `
       + `Cards: ${lists.cards.length} of ${allCards.length} attack cards of the data are named by no line of attackBeat (${lists.cards.map(nameOfCard).join(', ') || 'none'}).`);

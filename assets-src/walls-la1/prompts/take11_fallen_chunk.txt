@@ -1,0 +1,16 @@
+A sprite sheet for a top-down pixel-art action game, on a fully transparent background. The picture is wide: 16:9.
+
+It holds TWO pictures, side by side with a wide clear transparent space between them, of ONE and the same CHUNK OF CASTLE MASONRY THAT HAS FALLEN FROM THE SKY: the block the stone gargoyle of the first image carries in its claws, after the gargoyle let it drop. No gargoyle, no claws.
+
+THE CHUNK: one rough lump of a battlement torn out of a wall, about as wide as it is tall: four or five courses of squared stones still mortared together, its edges broken and jagged where it was torn free, stones jutting, the stump of one merlon on what was its top. THE STONE IS EXACTLY THE FIRST IMAGE'S: a cool grey with a faint violet cast, dark joints, GREEN moss in the joints and on the upper faces. Not brown, not pink, not warm.
+
+IT FELL AND IT LIES AS IT LANDED, and this must be plain at a glance: the whole chunk is TILTED about 30 degrees, so that its courses run ASKEW to the ground and no course is level; it came down on ONE CORNER, and that corner is SUNK INTO THE GROUND. Around the sunk corner and along the chunk's foot the earth is THROWN UP: a low uneven lip of dark brown earth pushed up against the stone, with a few clods of earth and two or three small stone chips lying close by. The chunk's foot is hidden by this lip of earth: the stone does not end in a straight line anywhere. The high side of the chunk hangs a little over the ground. It is seen as the game sees every standing thing: from the front and a little from above, so that its front face and its upper face are both seen.
+
+THE LEFT PICTURE: the chunk whole.
+THE RIGHT PICTURE: THE VERY SAME CHUNK, stone for stone, the same tilt, the same size, the same earth and clods, with ONE difference only: a long dark crack runs down its front face from the upper edge to the earth, splitting the stones it crosses (a dark crack, not glowing).
+
+Both the same size, their lowest points on one level line. Each fills about a third of the picture's width.
+
+NOTHING else: no ground beyond the lip of thrown earth and the clods, no grass, no cast shadow, no dust cloud, no glow. Everything that is not stone, moss or thrown earth is fully transparent.
+
+Style: the game's approved land painting (second image): crisp hand-pixelled 16-bit look, warm low light from the upper left, muted dusk colours. The outline round the chunk and the line round each stone are THIN and soft, no heavier than the outlines of the rocks, stumps and ruins in the second image: never a thick black line round every brick. No text, no labels, no frame, no characters.
