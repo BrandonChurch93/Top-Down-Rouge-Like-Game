@@ -45,6 +45,11 @@ describe('a record of the gate', () => {
     expect(typeof r.files[0].gzip).toBe('string');
   });
 
+  it('carries the folder of the maker\'s clone, from which a report of the tests names its files', () => {
+    expect(made().root).toBeNull();
+    expect(made({ root: '/home/maker/dusk-knight' }).root).toBe('/home/maker/dusk-knight');
+  });
+
   it('gives its files back byte for byte', () => {
     const files = filesOf(made());
     expect(new TextDecoder().decode(files.get(REPORT))).toBe('{"testResults":[]}');

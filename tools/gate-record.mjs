@@ -87,7 +87,7 @@ function main() {
   });
   // The tree must be as clean at the end as at the start: a run that moved a tracked file is no record of this tree.
   const after = git('status', '--porcelain').split('\n').filter(Boolean);
-  const record = makeRecord({ kind, maker, commit, tree, dirty: after.length > 0, dataHash, node: process.version, made: mt(), commands, files });
+  const record = makeRecord({ kind, maker, commit, tree, dirty: after.length > 0, dataHash, node: process.version, root: at('.'), made: mt(), commands, files });
   const text = `${JSON.stringify(record)}\n`;
   mkdirSync(dirname(at(out)), { recursive: true });
   writeFileSync(at(out), text);

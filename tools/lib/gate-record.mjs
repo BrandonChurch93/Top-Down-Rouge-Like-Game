@@ -56,7 +56,7 @@ const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 /**
  * A record, as its maker writes it.
  * @param {{
- *   kind: string, maker: string, commit: string, tree: string, dirty: boolean, dataHash: string, node: string, made: string,
+ *   kind: string, maker: string, commit: string, tree: string, dirty: boolean, dataHash: string, node: string, made: string, root?: string,
  *   commands: { words: string, code: number | null, lastLine: string, seconds: number, began: string, ended: string }[],
  *   files: { path: string, bytes: Uint8Array }[],
  * }} m
@@ -68,6 +68,8 @@ export function makeRecord(m) {
     maker: m.maker,
     made: m.made,
     node: m.node,
+    // The clone's own folder on the maker's machine: the report of the tests names each file from it.
+    root: m.root ?? null,
     commit: m.commit,
     tree: m.tree,
     dirty: m.dirty,

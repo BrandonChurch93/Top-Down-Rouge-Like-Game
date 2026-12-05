@@ -1024,7 +1024,9 @@ let freshNote = '';
   const test = two ? rideOrHold('tests', runsOf('tests'))[0] : run('test');
   if (two) {
     const report = readRecord(PHASE2.testReport);
-    p2.tests = report && !report.fault ? testsOf(report, at('.')) : [];
+    // A report held by a record names its files from the maker's folder, which the record carries.
+    const held = handed.tests && handed.tests.faults.length === 0 ? handed.tests.record : null;
+    p2.tests = report && !report.fault ? testsOf(report, typeof held?.root === 'string' ? held.root : at('.')) : [];
     p2.testOut = test.out;
     const notRun = p2.tests.filter((t) => t.status !== 'passed' && t.status !== 'failed');
     log.push(`===== the tests of npm test by name: ${p2.tests.length} read from ${PHASE2.testReport}${report?.fault ? ` (${report.fault})` : report ? '' : ' (no report was written)'}; ${notRun.length} did not run, by name:`, ...notRun.map((t) => `  ${t.status}  ${t.file} > ${t.titles.join(' > ')}`));
