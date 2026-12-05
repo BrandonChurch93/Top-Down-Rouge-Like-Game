@@ -104,7 +104,10 @@ describe('the chevrons\' two looks behind one lever', () => {
       it(`${name}, ${what}: the plain word wears the look the lever names, part for part; asked by name the open look is the first child's`, () => {
         for (const t of SHARES) {
           const plain = laid(rowOf(r, { t, mark: word } as Partial<WorldItem>));
-          const named = laid(rowOf(r, { t, mark: word + (C.filled ? FILLED : OPEN) } as Partial<WorldItem>));
+          // RESTATED Dec 5, 2026, 4:10 PM MT (before: `word + (C.filled ? FILLED : OPEN)`; red on the two lanes
+          // long enough for a second group when the lever went to filled): a filled train's plain word
+          // stands in threes (chevron-lever.test.ts; the lead's ruling of 4:02 PM MT).
+          const named = laid(rowOf(r, { t, mark: word + (C.filled ? (word === C.train ? `${FILLED}.${C.asThrees}` : FILLED) : OPEN) } as Partial<WorldItem>));
           expect(named.length).toBe(plain.length);
           expect(named.every((p, i) => same(p, plain[i]!))).toBe(true);
           // The open look: every pale part is the rim's pale line broad (a box across, a disc through).

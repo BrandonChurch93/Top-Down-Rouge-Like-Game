@@ -268,7 +268,9 @@ describe('the lane\'s way A: two travelling chevrons on the tell of a lane that 
     for (const t of SHARES) {
       const rec = recorder(POINT_L, 0);
       const lay = (colour: number): Lay => (shape, x, y, sx, sy, rot) => rec.sink.add(shape, x, y, sx, sy, rot, colour, 1);
-      expect(laneChevrons(c, t, lay(n.edge), lay(n.palette.bright), o, w)).toBe(true);
+      // RESTATED Dec 5, 2026, 4:10 PM MT (before: no ask handed, so the child read the lever; red when the
+      // lever went to filled, which lays no disc): this test is the OPEN two's, and asks them by hand.
+      expect(laneChevrons(c, t, lay(n.edge), lay(n.palette.bright), o, w, { train: false, filled: false })).toBe(true);
       let far = -Infinity;
       for (const p of rec.parts) {
         for (const q of outline(p, 64)) {

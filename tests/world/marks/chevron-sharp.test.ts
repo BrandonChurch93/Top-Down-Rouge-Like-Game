@@ -140,7 +140,9 @@ describe('the filled chevron, sharp and notched', () => {
   it('its numbers are named: what the lighter edge holds in is the pale colour at a strength told from the edge and from the bare lane', () => {
     expect(FILL_OF).toBeGreaterThanOrEqual(FILL_LEAST);
     expect(FILL_OF).toBeLessThanOrEqual(FILL_MOST);
-    expect(CHEVRON.filled).toBe(false);
+    // RESTATED Dec 5, 2026, 4:10 PM MT (before: `toBe(false)`, "in the code it stands at OPEN until the third
+    // sheet is ruled"): the third sheet is ruled (4:02 PM MT) and the lever stands at filled (chevron-lever.test.ts).
+    expect(CHEVRON.filled).toBe(true);
   });
 
   for (const [name, r] of Object.entries(LANES)) {

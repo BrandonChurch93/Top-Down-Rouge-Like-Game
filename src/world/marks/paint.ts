@@ -696,12 +696,13 @@ type WayA = ChevronAsk;
 
 /**
  * The words of way A and how each asks the chevrons (numbers.ts, CHEVRON: mine until ruled; no builder
- * writes them): the plain word wears the look the lever names; a look is asked by its name too, whatever the
- * lever says (the sheet that sets the looks side by side).
+ * writes them): the plain word wears the look the lever names, a filled train in threes; a look is asked by
+ * its name too, whatever the lever says (the sheet that sets the looks side by side).
  */
 const WAYS_A: ReadonlyMap<string, WayA> = new Map<string, WayA>(
   ([[CHEVRON.word, false], [CHEVRON.train, true]] as const).flatMap(([word, train]): [string, WayA][] => [
-    [word, { train, filled: CHEVRON.filled }],
+    // The plain word: the lever's look; a filled train stands in threes (the lead's ruling of Dec 5, 2026, 4:02 PM MT).
+    [word, CHEVRON.filled && train ? { train, filled: true, groups: 'threes' } : { train, filled: CHEVRON.filled }],
     [`${word}.${CHEVRON.asOpen}`, { train, filled: false }],
     [`${word}.${CHEVRON.asFilled}`, { train, filled: true }],
     // The third sheet's ways of a filled train (numbers.ts, PICK 66): by name alone.

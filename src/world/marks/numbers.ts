@@ -393,7 +393,11 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 // inside the two edge lines). My working pick is the FILLED ... Keep both behind the one lever until he has
 // seen it").
 //   `filled`: THE LEVER, Brandon's: what a lane of the plain words (`word`, `train`) wears. false: the
-//     fixture's thin open two, as built. true: the filled look. Nothing of the game carries the words yet.
+//     fixture's thin open two, as built. true: the filled look, the train in threes. AT TRUE since the lead's
+//     ruling of Dec 5, 2026, 4:02 PM MT on the third sheet ("WAY (b), IN THREES WITH A GAP AS LONG AS A
+//     THREE: YES, the working pick ... It goes to Brandon once, in a status, as a working pick; his word
+//     replaces it"; and of 3:13 PM MT: "FILLED stays the working pick for both lanes once the shape is
+//     sharp"). Nothing of the game carries the words yet: the wiring is the scene's.
 //   `fillBroadOf`: a filled chevron is so broad, from the outside of one arm's end to the outside of the
 //     other's, as a share of the painted breadth (the ruling's "about half").
 //   `fillLineOf`: a filled chevron's pale line is so broad, as a share of the chevron's breadth.
@@ -444,6 +448,9 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 //   `groupOf`: so many chevrons to a group.
 //   `asThrees`, `asLead`: the names by which (b) and (c) are asked of the filled train, after `asFilled` and
 //     a point; (a) is the filled train with no name after it. Names for the sheet: no word of the game.
+//     RULED Dec 5, 2026, 4:02 PM MT: (b) is the working pick and is what the plain `train` wears while the
+//     lever stands at filled (paint.ts, WAYS_A); (a) and (c) are OUT of the game. MY PICK: both stay askable
+//     by name, for a dev page alone, until Brandon's word on the look is in; no plain word reaches them.
 // PICK 66 (what "a gap as long as a group" measures; the ruling's own words, read by me): a group is as long
 // as from its lead point to its hindmost chevron's arm ends, and the next group's lead point stands twice
 // that behind this group's: the bare lane between two groups is as long as a group. In every way a chevron
@@ -455,7 +462,7 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 export const CHEVRON = {
   word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55,
   train: 'chevronTrain', stepOf: 0.7, trainMost: 64, hair: 1e-6,
-  filled: false as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, fillOf: 0.55, fillUnder: 0.5, runOf: 1, asOpen: 'open', asFilled: 'filled',
+  filled: true as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, fillOf: 0.55, fillUnder: 0.5, runOf: 1, asOpen: 'open', asFilled: 'filled',
   groupOf: 3, asThrees: 'threes', asLead: 'lead',
 } as const;
 
