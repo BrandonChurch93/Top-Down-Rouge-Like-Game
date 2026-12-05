@@ -2,6 +2,77 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## R118: the boss's edge marker goes by the body's picture box, and a layout's turn of an icon is drawn. On trial/t41 19c2c122. Dec 4, 2026, 4:44 PM MT
+
+Ordered by the lead (2:47 PM MT, R118: "the marker is laid only while NO part of the body's picture box lies inside that same HUD-safe rectangle; where it is pinned stays as today. Red first, with a giant coming in at the upright phone's left side"; "SECOND, measure and say: in those stills the arrow stands left of the skull and points UP; by edge-marker.ts l.98 it should point left"). The branch is agent/screens-marker, cut from FACE's hand-in 22728558 (which holds trial/t41 19c2c122 by a merge). src/data/MANIFEST.json does not move (MEASURED: `git diff --name-only 19c2c122 HEAD | rg -c MANIFEST` gives nothing).
+
+### 1. What the rev holds
+
+- THE RULE. `src/ui/edge-marker.ts`: `pictureBox(body)` is the scene's box (the scene's word of 2:58 PM MT: `drawnHeightL(radius)` of src/scenes/level/bodies.ts, feet at the body's place, as wide as high: `[x - h/2, y - h, h, h]`), `overlap(a, b)` says whether two rectangles share ground, and `bossMarker` gives no marker while the box overlaps the HUD-safe rectangle (`bossSafe`). Where the marker is pinned is unchanged: by the ground point, as before.
+- THE ARROW (the lead's SECOND). READ: the cause is that a layout's `rotate` was read by no file: the composer dropped it and the painter drew every icon unturned, so the guide arrow, drawn pointing up in its own picture, pointed up at every side. Now `src/ui/compose.ts` puts `turn` (degrees) on the item of an icon that stands alone, and `src/ui/paint.ts` `turned(rect, degrees, drawn)` turns it in a holder labelled `turn:<deg>` (the painter's YES of 3:18 PM MT for these lines alone; an item with both is mirrored first and the mirrored holder turned). It reaches the boss's marker, the attack-entry chevrons and guide arrows of boss_warning, and the guide arrow of teach_captions.
+- RED FIRST: 74384a1d5 (tests/ui/boss-marker-box.test.ts 5 of 5 red; tests/ui/icon-turn.test.ts 3 of 3 red and tsc 4 lines). Green: d9698f3dc.
+
+### 2. The stills (MEASURED; scratch scripts out/work/marker-stills.mjs and marker-sheet.mjs, not committed; the built page, capture mode, the upright phone 393 x 852 at 3x; the giant of LA1.1's first fight moved by hand to the left side)
+
+- The script proves the stills differ, before (22728558) against after (d9698f3dc), of 3,013,524 px each: feet 0.2 L inside the view's left edge 9,419 px differ (the marker is gone); feet 0.5 L outside 582 px (the marker stays, the arrow turned); feet 1.5 L outside 582 px.
+- SEEN: before, the arrow points UP left of the skull, over the giant's lower half: the lead's still, made again. After, the arrow points LEFT, and with any part of the box inside the rectangle there is no marker.
+- SEEN and said, not mended: the giant's painted picture reaches about 1.28 L right of his feet, and the box's half width is 0.925 L (drawnHeightL 1.85 for radius 0.6). With his feet 0.5 L outside the view a strip of him shows beside the marker. The box's width is the scene's pick, and the 0.50 L margin lies outside the HUD-safe rectangle by the ruling.
+
+### 3. A FINDING, with my pick
+
+Other `rotate`s of the carried layouts are still drawn unturned, because they are not icons that stand alone: the chest's `card.frame.dark` tilts (-5.5 to 5.5), `tooltip.pointer` 180 on main_menu and the Resume panel, land_view's `path.dash` angles, evolution's and fusion's parts (8, 5), land_rules, revive_prompt 45, the field's tiles 180. My pick: a rev of its own after the lead's word, each with its sheet, because every one of them changes a screen Brandon has seen.
+
+### 4. MEASURED
+
+- The whole run, ALONE (nothing beside it on this machine but file reads and mails), on d9698f3dcfaa2c6bd334a3bebaa1dc153d57ec93, 3:57:46 PM to 4:43:31 PM MT: `npm test` exit 0: 1,051 files passed, 0 failed; 16,599 tests passed, 6 expected fail, 76 skipped, 15 todo; 2,046.87 s. `npm run build` exit 0. `npm run hostcheck -- --no-build`: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed." `node tests/app/page-check.mjs only=<name>`: live 40, fresh 3, bar 7, menus 4, map 32, teach 33, fights 140, landrule 180, mouse 50, face 50 PASS; 0 FAIL in all ten.
+- `npx tsc --noEmit` exit 0 (before the run, on the same tree).
+
+### 5. PICKS (2 new, marked in the code)
+
+- src/ui/compose.ts: only an icon that stands alone is turned (the reading easiest to undo; the rest is the finding above).
+- src/ui/edge-marker.ts `overlap`: two rectangles that share only a border do not overlap.
+
+### 6. NOT DONE
+
+- R119 (no ride on stand-ins of a pack that exists): next, red first.
+- The four rows: O463 waits on Resume's road; O77, O285, O75 not built; after R119 in that order.
+- Resume and the fault's plate; the app's calls of the kit's loader (the painter's mail of 4:10 PM MT), after R119.
+
+## FACE and the HUD's TRAY: the page tells the facing side (R101) and hands the foot of the weapons' tray to the rules (R96). On trial/t41 19c2c122 (main a5415529 in it). Dec 4, 2026, 3:45 PM MT
+
+Ordered by the lead (1:52 PM MT: "NEXT as you list it: FACE and hudTray on 1a85d219, red first"; 2:39 PM and 2:56 PM: one sha that holds trial/t41 19c2c122 by a merge, a whole run alone on that union). Branch `agent/screens-face`. Rev: the commit that adds this section, on the merge f0d7d28b978630c0474a36866a14f6f15669e874 (the tree the whole run below rode; this section is the one file after it, no code). src/data/MANIFEST.json does NOT move by this rev (MEASURED: `git diff --name-only 19c2c122 HEAD | rg -c MANIFEST` gives 0).
+
+### 1. What the rev holds (MEASURED: `git diff --stat 19c2c122 HEAD`: 10 files, 567 lines added, 15 taken)
+
+- THE HUD'S TRAY (R96, BUILD-53: "at a wall no part of the painted knight lies under any piece of the top interface, THE WEAPONS' TRAY INCLUDED"). `src/ui/hud-top.ts`: `windowView` sets `view.hudTray`, the lowest foot of the parts that lie over the scene (hudOver), only where it lies lower than `hudTop`; `viewInputOf` sends `hudTray` in thousandths of L with the start and with every view, only where it is lower. Red first (91191d45a: 6 of 7 red), green b59d37612. `tests/ui/hud-tray.test.ts` (new, 7 tests); `tests/ui/hud-over.test.ts` and `tests/ui/hud-top.test.ts` compare without the new word.
+- MEASURED at the base text size (tests/ui/hud-tray.test.ts and a scratch probe): a tray is said in wide for all five kinds of ride (3.4875 L against a hudTop of 2.59 to 3.34 L), in ipad with the bar and at the dread (4.0189 L), in phoneSideways with the bar and at the dread (3.7017 L); none in phoneUpright (its slots lie inside the strip) and none in ipad and phoneSideways for the captioned, the runner's and the twin's rides.
+- A RIDE'S HASH: the start's view now carries `hudTray` where it is said, so the hash of a ride made anew by the app or the bots in the windows wide, ipad and phoneSideways moves; a recorded ride plays as recorded.
+- FACE (R101, BUILD-55 A: "FACE = the side"). `src/app/inputs/face.ts` (new): `faceOfPointer` (the pointer's side of the knight on the ground), `faceOfStick` (the right stick's side), `faceTold` (which of the two speaks). `src/app/inputs/gamepad.ts`: the right stick's two axes, read after the radial `gamepad_deadzone` of the data. `src/app/core.ts`: `face(side?)`, sent as the input `face` on a change, in the step after the steer, never after the run has ended; cleared by a new ride and by `away()`; a playback ignores it. `src/app/game.ts`: `tellFace()` at every step with the steer; the pointer leaving the window tells none. Red first (3b9adab4b: the test cannot load), green fceb3fa8e. `tests/app/face.test.ts` (new, 14 tests, the loop's at 240,000 ms by name); `tests/app/page-check.mjs only=face` (the built live page, by clicks and a pad).
+- The rider reads the side (R102) in trial/t41 itself (src/sim/rider/index.ts l.1748 to 1758, STATED, read): nothing of the speed is held here ("hold nothing of your own for the least speed").
+
+### 2. WHOLE RUN, MEASURED
+
+ALONE on my machine (beside it only the waiting loop, file reads of src/ui, src/app, src/world and the layouts, and mails), 2:57:18 to 3:43:47 PM MT, Dec 4, 2026, on the merge f0d7d28b9 (this branch with origin/trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 in it), niced 15:
+
+- `npm test`: 1,049 files, 1,049 passed, 0 failed; 16,591 tests passed, 0 failed, 6 expected fail, 76 skipped, 15 todo; 2,074.37 s; exit 0. No red file.
+- `npx tsc --noEmit`: 0 lines (before the run, on the same tree). `npm run build`: exit 0. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- `node tests/app/page-check.mjs only=<name>` on the built page, PASS and FAIL: live 40 and 0, fresh 3 and 0, bar 7 and 0, menus 4 and 0, map 32 and 0, teach 33 and 0, fights 140 and 0, landrule 180 and 0, mouse 50 and 0, face 50 and 0.
+- The kit's test that was red on trial/t39 (tests/world/kit/ui_kit.test.ts) is green on this union: the sheets' register made anew (7f227947) is in trial/t41.
+
+### 3. PICKS (4, all in this rev)
+
+- `src/app/inputs/face.ts`, `faceOfPointer`: no dead band; a pointer straight over or under the knight keeps the side that stood (game-plan/GAME-PLAN-settings.md l.49, BALANCE-feel.md l.282 name the side and no band).
+- `src/app/inputs/face.ts`, `faceTold`: with Mouse control at Face AND Right stick facing on, the stick speaks while it leans, else the pointer (GAME-PLAN-systems.md l.93 names both and no order).
+- `src/app/game.ts`, `tellFace`: off the ride (a hand, a chest, Pause) nothing new is told; the side that stood stands.
+- `src/app/game.ts`: a pointer out of the window (pointerleave) tells no side; a window that loses the keys (blur) does not change it.
+
+### 4. NOT DONE, and what is next
+
+- R118 (the boss's edge marker by the body's picture box; the arrow's turn). READ, the cause of the arrow pointing up: a layout's `rotate` is read by nothing (`rg rotate src/ui/compose.ts src/ui/paint.ts`: 0 lines), so every guide arrow is drawn as the icon's own drawing. The painter's side has G3's yes (3:18 PM MT) to be written in my rev. The box's word is the scene's `drawnHeightL(radius)` (the scene's yes, 2:58 PM MT).
+- R119 (no ride begins on stand-ins of a pack that exists; the plate; the dev switch), after R118.
+- Resume and the fault's plate; the packs' calls for Defeat, Victory, Mount won and Settings (G3's `kit.hold('over')` is on agent/screens-3-packs; no list to `hold('run', list)` until the kit mends floor.iron, G3's word); O463, O77, O285, O75 after R118 and R119 (the lead, 3:33 PM MT).
+- The touch's side of FACE: none (the plan gives the mouse and the right stick; settings l.49, systems l.93).
+
 ## MOUSE: with Mouse control set to Steer the knight rides toward the pointer; Hold click to steer; the ride's two mouse lessons. On the next round's base, origin/trial/t39 0592589f. Dec 4, 2026, 1:49 PM MT
 
 Ordered by the lead (BUILD-55 A, the ruling of Dec 4, 2026, 9:56 AM MT, on agent/screens-mouse, red first, for the round after the larger trial): the mouse's steer goes in as the input `steer`, as a stick's; the mount is rider.pos; the ramp between the plan's two ends is a marked pick; "a press on a control of the interface never steers"; the rider's own step makes the least speed. FACE (the side) is not in this rev: it is built red first on the contract's R101 (origin/agent/contract-round 1a85d219, named to me at 12:43 PM MT) as the rev after.

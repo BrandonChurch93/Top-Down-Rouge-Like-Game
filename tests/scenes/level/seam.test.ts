@@ -12,12 +12,12 @@ import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { FIRST_LAND, LAND_FLOORS, landCodeOf } from '../../../src/scenes/level/lands';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { STAND_INS } from '../../../src/scenes/level/standins';
-import { DRAW_TABLE, casesOf, layItem, painterOf, rowOf, standInCases, standInIdsLeft, standInsWhy, wholeKindPainted } from '../../../src/scenes/level/table';
+import { DRAW_TABLE, casesOf, layItem, painterOf, standInCases, standInIdsLeft, standInsWhy, wholeKindPainted } from '../../../src/scenes/level/table';
 import { parseLevelId } from '../../../src/sim/contract/index';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
 import { ANY, FLAG as WORLD_FLAG, frame, lookFor, register, unregister } from '../../../src/world/index';
-import { PHASE_1_WINDOWS, aspectOf, copy, recorder, windowPx } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, layRow, recorder, windowPx } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
 type Pixi = typeof import('pixi.js');
@@ -73,7 +73,7 @@ describe('the picture seam of a level\'s scene', () => {
       const before = recorder();
       const after = recorder();
       for (const it of items) {
-        rowOf(it.kind).parts(it, before.sink);
+        layRow(it, before.sink);
         expect(painterOf(it)).toBeNull();
         expect(layItem(it, after.sink)).toBe(false);
       }
@@ -91,7 +91,7 @@ describe('the picture seam of a level\'s scene', () => {
     expect(new Set(boars.map((it) => it.form)).size).toBeGreaterThan(1);
     for (const it of items) {
       const standIn = recorder();
-      rowOf(it.kind).parts(it, standIn.sink);
+      layRow(it, standIn.sink);
       const seam = recorder();
       const told: boolean[] = [];
       const painted = layItem(it, seam.sink, (on) => told.push(on));

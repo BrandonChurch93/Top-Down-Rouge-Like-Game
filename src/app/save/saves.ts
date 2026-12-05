@@ -604,30 +604,39 @@ export function createSaves(options: SavesOptions): Saves {
     token = mine;
     counted = count;
     // 4. The names of the holders before this page (addendum 015, rule 5; addendum 021, rule 1), and of
-    // them only: a lesser count, or the old build's name of a ride. A removal that fails leaves a name no
-    // page reads; the next taking removes it. Last, the plain name of the account is given the record
-    // that is no account (rule 7).
+    // them only (`sweep`). A removal that fails leaves a name no page reads while this page's name holds
+    // the account; the next taking removes it, and so does Delete save. Last, the plain name of the
+    // account is given the record that is no account (rule 7).
     try {
-      const keys = (await door.names?.()) ?? [...keysOf(rideName(before)), ...keysOf(KEY.run), ...keysOf(accountName(before)), ...keysOf(accountName(last.under))];
-      const lesser = (of: string | null): boolean => {
-        const at = of === null ? null : countOf(of);
-        return at !== null && at < count;
-      };
-      const gone = [...new Set(keys)].filter((key) => {
-        const name = nameOfKey(key);
-        if (name === null || name === rideName(mine) || name === accountName(mine) || name === KEY.account) return false;
-        if (name === KEY.run) return true;
-        return lesser(tokenIn(name, KEY.run)) || lesser(tokenIn(name, KEY.account));
-      });
-      if (gone.length > 0) {
-        await owns();
-        for (const key of gone) await door.remove(key);
-      }
+      await sweep([...keysOf(rideName(before)), ...keysOf(KEY.run), ...keysOf(accountName(before)), ...keysOf(accountName(last.under))]);
       await move();
     } catch (e) {
       if (e instanceof ClaimLost) lose();
     }
     return { brought, account };
+  }
+
+  /**
+   * Remove the names of the holders before this page, and of them only (addendum 015, rule 5; addendum
+   * 021, rule 1): a ride or an account under a token of a lesser count than this page's, or the old
+   * build's name of a ride. Never this page's own names, never the plain name of the account. `known`:
+   * the keys to try where the store cannot list its own.
+   */
+  async function sweep(known: string[]): Promise<void> {
+    const keys = (await door.names?.()) ?? known;
+    const lesser = (of: string | null): boolean => {
+      const at = of === null ? null : countOf(of);
+      return at !== null && at < counted;
+    };
+    const gone = [...new Set(keys)].filter((key) => {
+      const name = nameOfKey(key);
+      if (name === null || name === rideName(token) || name === accountName(token) || name === KEY.account) return false;
+      if (name === KEY.run) return true;
+      return lesser(tokenIn(name, KEY.run)) || lesser(tokenIn(name, KEY.account));
+    });
+    if (gone.length === 0) return;
+    await owns();
+    for (const key of gone) await door.remove(key);
   }
 
   /**
@@ -1191,6 +1200,13 @@ export function createSaves(options: SavesOptions): Saves {
         if (!done.saved) return done;
         // The wiped account was the commit; with its record gone too, the next launch is a first launch.
         try {
+          // PICK (GAME-PLAN-settings.md l.70: Delete "clears local profile, active run and receipts";
+          // addendum 021, rule 7, has a launch look for the account under the name of a holder before
+          // where its holder's own name holds none): a name of a holder before that a taking could not
+          // remove goes with the Delete, or the launch after it brings the deleted profile back. FIRST,
+          // while the wiped account still stands under this page's name: if a removal fails here, Delete
+          // answers "not saved" and the next launch finds the wiped account, not the one before it.
+          if (token !== null) await sweep([]);
           await ownAccount().clear();
           // With no account under a token name the plain name says nothing either (addendum 021, rule 7).
           if (accountName(token) !== KEY.account) await slot(guarded, KEY.account).clear();
