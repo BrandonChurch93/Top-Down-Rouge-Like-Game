@@ -14544,16 +14544,94 @@
             }
           }
         }
+      },
+      "Fae Glamour, LA7 Flanker, Skirmisher and Splitter": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 592,
+        "names": {
+          "appear_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /`GlamourAppear` ([\\d.]+) s/",
+            "line": 595,
+            "read": "Tell/`GlamourAppear` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 8
+            }
+          },
+          "clearance_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /`GlamourClearance` ([\\d.]+) L/",
+            "line": 594,
+            "read": "When/`GlamourClearance` ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 7
+            }
+          },
+          "dissolve_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /`GlamourDissolve` ([\\d.]+) s/",
+            "line": 598,
+            "read": "Recovery/`GlamourDissolve` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 10
+            }
+          },
+          "offset_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /`GlamourOffset` ([\\d.]+) L/",
+            "line": 594,
+            "read": "When/`GlamourOffset` ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 6
+            }
+          },
+          "step_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /`GlamourStep` ([\\d.]+) s/",
+            "line": 595,
+            "read": "Tell/`GlamourStep` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 9
+            }
+          }
+        }
+      },
+      "Geometric Formation, LA8 Swarmer, Skirmisher and Charger": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 603,
+        "names": {
+          "release_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /release each member to its usual chase within ([\\d.]+) L of rider/",
+            "line": 608,
+            "read": "Strike/release each member to its usual chase within ([\\d.]+) L of rider/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 11
+            }
+          }
+        }
       }
     },
     "counts": {
       "byCard": 0,
       "byName": 0,
-      "byPattern": 4,
+      "byPattern": 10,
       "byPlace": 0,
       "byWords": 0,
-      "cards": 1,
-      "numbers": 4
+      "cards": 3,
+      "numbers": 10
     },
     "file": "game-plan/ENEMIES-behaviours.md",
     "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, the plan's words before the number, the plan's words as a pattern, or the number another card holds)",
@@ -14994,6 +15072,17 @@
           "overridden": true,
           "setting": "facing_flip_s"
         }
+      },
+      "neutral_aura_inner_rgb": {
+        "file": "pipeline/picks.where.tsv",
+        "line": 4,
+        "plan": [
+          {
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "line": 415,
+            "words": "A broken, warm bone outline"
+          }
+        ]
       }
     }
   },
@@ -16263,6 +16352,34 @@
     "how": "each body by its own line \"Attack on this body\": \"<n> <words> children\", the count and the name the words write in capitals; where its \"Land twist\" says \"splits into <n> ... children\" the count and the name are held against it (twistLine); a line of the rosters that says \"children\" and is not read so stops the build; the line of each body stands under bodies",
     "line": 197
   },
+  "rosterRaises": {
+    "bodies": {
+      "Coven Hexer": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 205
+      },
+      "Dread Herald": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 661
+      },
+      "Gate Prelate": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 889
+      },
+      "Mirage Priest": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 437
+      },
+      "Ring-Weaver": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 767
+      }
+    },
+    "file": "game-plan/ENEMIES-rosters.md",
+    "how": "each roster body whose behaviour is \"Summoner\" alone, by its own line \"Attack on this body\": a number word, small words, then the name of the one body of its land whose behaviour is \"Swarmer\", with or without a final s; the count is one of the two of views.summonerRaiseCount (named: it is the one the card gives where the roster names it); the words looked for are the rows of pipeline/roster-raises.where.tsv; the line of each body stands under bodies",
+    "line": 205,
+    "where": "pipeline/roster-raises.where.tsv"
+  },
   "runnerLands": {
     "byLand": {
       "LA1": {
@@ -16473,6 +16590,86 @@
           "span": "`<runner>.spill.coins`"
         }
       ]
+    }
+  },
+  "runnerStrongerSpill": {
+    "byLand": {
+      "LA1": {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "heading": "Fox Plunder-Rider (Runner)",
+        "how": "the name at place 2 of 2 in the round brackets, as the subject with \"the stronger form's\" stands at place 2 of the subjects joined by and that \"each\" spill",
+        "line": 181,
+        "sentence": "The Head Off spray and the stronger form's cart thump each drop five coins (`fox.headoff.coins` = 5, `fox.cart_thump.coins` = 5)."
+      },
+      "LA2": {
+        "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+        "heading": "Reliquary Hart (Runner)",
+        "how": "the sentence ends \"recovery uses the same spill\": the settings of the kit health spill, the pattern's names that end in a spill's word on the Runner's first part; \"Shrine Swing\" stands beside R4 in a row of the Runner's tables",
+        "line": 172,
+        "sentence": "Shrine Swing recovery uses the same spill."
+      },
+      "LA3": {
+        "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+        "heading": "Toadback Smuggler (Runner)",
+        "how": "the sentence ends \"recovery uses the same spill\": the settings of the kit health spill, the pattern's names that end in a spill's word on the Runner's first part; \"Sea-Chest Swing\" stands beside R4 in a row of the Runner's tables",
+        "line": 173,
+        "sentence": "Sea-Chest Swing recovery uses the same spill."
+      },
+      "LA4": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "heading": "Gold-Thief on a Sand Strider (Runner)",
+        "how": "the name at place 2 of 2 in the round brackets, as the subject with \"the stronger form's\" stands at place 2 of the subjects joined by and that \"each\" spill",
+        "line": 194,
+        "sentence": "The Burrow Collapse spray and the stronger form's Sledge Tail-Whip thump each drop five coins (`goldthief.collapse.coins` = 5, `goldthief.sledge_thump.coins` = 5)."
+      },
+      "LA5": {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "heading": "Draugr Sled-Robber (Runner)",
+        "how": "the one name in code marks in the round brackets after \"the stronger form's\"",
+        "line": 164,
+        "sentence": "The stronger form's Runner Fishtail (R4) spills five coins (`sled.fishtail.coins` = 5)."
+      },
+      "LA6": {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "heading": "Ashen Tithe-Rider (Runner)",
+        "how": "the one name in code marks in the round brackets after \"the stronger form's\"",
+        "line": 163,
+        "sentence": "Each Molten Tithe Spill (R1) puddle cools into one coin (`tithe_rider.trail_puddle.coins` = 1, up to five coins per spill), and the stronger form's Chest-Chain Whip (R4) spills five coins (`tithe_rider.whip.coins` = 5)."
+      },
+      "LA7": {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "heading": "Hob Horse-Thief (Runner)",
+        "how": "the one name in code marks in the round brackets after \"the stronger form's\"",
+        "line": 198,
+        "sentence": "The stronger form's coffer thump at the end of Coffer Swing drops five coins (`horsethief.coffer_thump.coins` = 5)."
+      },
+      "LA8": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "heading": "Treasury Chariot (Runner)",
+        "how": "the one name in code marks in the round brackets after \"the stronger form's\"",
+        "line": 203,
+        "sentence": "The stronger form's lid slam at the end of Coffer Flare drops five coins (`chariot.lid_slam.coins` = 5)."
+      }
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "how": "the kit card and its field are the one field of the bosses' kit cards that holds the words of the row \"kit\" of pipeline/runner-stronger-spill.where.tsv; for a land, the one bullet of its Runner's card whose label bears the words of the row \"label\", read one of two ways (the rows \"named\" and \"each\", or the row \"same\"); a value is the name of a setting, never a number",
+    "kit": {
+      "card": "R4",
+      "field": "Recovery",
+      "file": "game-plan/ENEMIES-bosses.md",
+      "line": 593,
+      "words": "spilling extra coins"
+    },
+    "line": 593,
+    "where": {
+      "file": "pipeline/runner-stronger-spill.where.tsv",
+      "lines": {
+        "each": 5,
+        "kit": 2,
+        "label": 3,
+        "named": 4,
+        "same": 6
+      }
     }
   },
   "splitterChildren": {

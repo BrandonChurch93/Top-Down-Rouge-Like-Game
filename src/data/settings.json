@@ -1132,6 +1132,13 @@
     "unitInValue": "s",
     "value": 2.2
   },
+  "column_release_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.00 L",
+    "unitInValue": "L",
+    "value": 2
+  },
   "cone_arc_surround_L": {
     "kind": "number",
     "parsed": true,
@@ -1851,6 +1858,19 @@
     "raw": "0.30",
     "unit": "L",
     "value": 0.3
+  },
+  "enemy_mirror_deadzone_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.10",
+    "value": 0.1
+  },
+  "enemy_mirror_hold_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.12 s",
+    "unitInValue": "s",
+    "value": 0.12
   },
   "enemy_sep_factor": {
     "kind": "number",

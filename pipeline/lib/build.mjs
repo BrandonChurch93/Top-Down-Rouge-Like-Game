@@ -27,6 +27,7 @@ import { readEliteTrimNumbers, EliteTrimNumberError } from './elitetrimnumbers.m
 import { readBestiaryWords, BestiaryWordError } from './bestiarywords.mjs';
 import { readBestiaryClasses, BestiaryClassError } from './bestiaryclasses.mjs';
 import { readRunnerLands, RunnerLandError } from './runnerlands.mjs';
+import { readRunnerStrongerSpill, RunnerStrongerSpillError } from './runnerstrongerspill.mjs';
 import { readUnlocks, UnlockError } from './unlocks.mjs';
 import { readPicks, PickError } from './picks.mjs';
 import { readWordPicks, WordPickError } from './wordpicks.mjs';
@@ -36,6 +37,7 @@ import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readComposeDefaults, ComposeDefaultError } from './composedefaults.mjs';
 import { readRosterChildren, RosterChildError } from './rosterchildren.mjs';
+import { readRosterRaises, RosterRaiseError } from './rosterraises.mjs';
 import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
@@ -384,6 +386,20 @@ export function buildData(root, opt = {}) {
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof RosterChildError) throw new BuildError(e.message); throw e; }
+  // How many bodies a land's Summoner raises in one cast, and which, by the body's own line and the rows of
+  // pipeline/roster-raises.where.tsv (views.rosterRaises).
+  const rosterRaises = (() => {
+    const raisesWhere = 'pipeline/roster-raises.where.tsv';
+    if (!views.values.summonerRaiseCount) throw new BuildError('view rosterRaises: the view summonerRaiseCount is not made before it');
+    try {
+      const r = readRosterRaises({ path: raisesWhere, text: fs.readFileSync(path.join(root, raisesWhere), 'utf8') }, firstRun.rosters.values, firstRun.rosters.provenance, views.values.summonerRaiseCount);
+      views.values.rosterRaises = r.value;
+      views.provenance.rosterRaises = r.provenance;
+      views.counts.views++;
+      views.names = Object.keys(views.values).sort(cmp);
+      return r;
+    } catch (e) { if (e instanceof RosterRaiseError) throw new BuildError(e.message); throw e; }
+  })();
   // What the table of the land rules gives beside each cap: the shares, the starts a minute, the levels and the
   // numbers of the review (views.landRuleTargets).
   try {
@@ -502,6 +518,25 @@ export function buildData(root, opt = {}) {
     } catch (e) { if (e instanceof RunnerLandError) throw new BuildError(e.message); throw e; }
     views.values.runnerLands = r.value;
     views.provenance.runnerLands = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+  // What the stronger Runner's own card spills as it recovers, by land: the names of the settings, by the rows
+  // of pipeline/runner-stronger-spill.where.tsv (views.runnerStrongerSpill).
+  const runnerStrongerSpill = (() => {
+    const spillWhere = 'pipeline/runner-stronger-spill.where.tsv';
+    const linesOf = (file) => {
+      const md = firstRun.byPath.get(file);
+      if (!md) throw new BuildError(`view runnerStrongerSpill: the plan holds no file ${file}`);
+      return md.lines;
+    };
+    let r;
+    try {
+      r = readRunnerStrongerSpill({ path: spillWhere, text: fs.readFileSync(path.join(root, spillWhere), 'utf8') }, runnerLands, levels.cards.values, levels.cards.provenance, { value: kitCards.values, provenance: kitCards.provenance }, settings, linesOf);
+    } catch (e) { if (e instanceof RunnerStrongerSpillError) throw new BuildError(e.message); throw e; }
+    views.values.runnerStrongerSpill = r.value;
+    views.provenance.runnerStrongerSpill = r.provenance;
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
     return r;
@@ -894,6 +929,8 @@ export function buildData(root, opt = {}) {
   counts.bestiaryWords = bestiaryWords.counts;
   counts.bestiaryClasses = bestiaryClasses.counts;
   counts.runnerLands = runnerLands.counts;
+  counts.runnerStrongerSpill = runnerStrongerSpill.counts;
+  counts.rosterRaises = rosterRaises.counts;
   counts.unlocks = unlocks.counts;
   counts.picks = picks.counts;
   counts.bossSignatures = bossSignatures.counts;
