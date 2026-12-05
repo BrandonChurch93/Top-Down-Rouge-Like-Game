@@ -1,5 +1,30 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 1:57 AM MT, Dec 5: HAND-IN, B319: the stronger Moth's eyes blink at key 3 of Lost in the Dust (branch agent/signs-b-b319)
+
+THE BRANCH: agent/signs-b-b319 = agent/signs-b ec652f2b + J2's agent/boss-2 by two merges (23015719, the code the whole run stood on; then 058b9cc9, J2's rev TAKEN for T46 by the lead's word of 1:43 AM, which adds J2's report alone over 23015719: CHECKED by git diff --stat, one file, work/reports/boss_roles_builder.md). It holds main f66c178e. HELD, not mine: J2's 058b9cc9 (with SOUND 30 fde4f47d in it). The lead's yes to the branch of its own: his mail of 1:11 AM, point 4.
+
+### What was built (two commits of mine: aaa0bfde RED, 8d7daac5 the mend)
+
+- The row: J2's of 11:52 PM (B319, moth_eyes_blink, fourth place "Lost in the Dust key 3", game-plan/boss-cards/LA7-gloaming-glade.md l.141 and l.143; the cue's row in src/data/sound.json).
+- src/sim/boss/skylord-la7.ts, the seam `tick`: on the tick key 3 of the search begins it calls the role's one call `skylordBlink(ctx, fight, body)` (skylord.ts, J2's), which says the moment for the stronger form alone. No cue id is typed in my file (beats.test.ts: a moment is named at one place of the folder).
+- PICK, marked in the code at the call (l.127 to l.139): l.141 numbers the search's four key poses and names no time of any; l.138 gives the whole search `deathshead.lost_open_s`; the role's stand holds no tick of a key (STATED by J2). So the keys share the open stand evenly: key k begins when k - 1 shares have run, on a whole tick, rounded down, from the tick the stand opened. With today's data: 2.0 s, key 3 of 4, so 1.0 s after it lands. To undo: the one branch.
+- No number typed: which key (3) and how many (4) are read from the sound list's own rows by the signature's name (`keyAfter`: "... Lost in the Dust key 3" and "the end of the Lost in the Dust window (key 4)"), as J2's entryKeyOf reads an entry key.
+
+### MEASURED
+
+- RED first, on aaa0bfde (the test alone, the code as J2's 23015719 has it): tests/sim/boss/skylord-la7.test.ts 3 failed, 36 passed, 1 todo: "said once in the search, on the tick key 3 begins", "not said in the search before key 3 begins", "said again in the next loop's search"; each `expected [] to deeply equal [ 286 ]`. Green from the start: the data asks for the cue and names key 3 and key 4; the plain form never says it; a search broken off before key 3 says none.
+- The mend, 8d7daac5: that file 39 passed, 1 todo; tsc --noEmit exit 0.
+- Controls on 8d7daac5 (one change each, the file restored after), each RED: the share of key 4 in key 3's place: 3 failed; the call taken out: 3 failed; `>=` in place of `===` at the tick (said through the search and while it comes down): 4 failed.
+- THE WHOLE RUN, alone on this machine (nothing beside it; no browser, no other vitest), niced 15, on 8d7daac50d3d81e2ac9f9882c5aa5696b84621af, 1:14:38 to 1:56:27 AM MT: `npm test` exit 0; 1,157 of 1,157 test files passed; 18,559 tests passed, 6 expected fail, 78 skipped, 18 todo, 0 failed; vitest's own time 2,500.75 s.
+- The sound's owed list: not moved by me; the whole run is green with it as J2's rev left it.
+- NOT RUN: npm run build, hostcheck, the page checks (no file of the page moved). NOT MEASURED after the second merge beyond tsc and the one test file: it adds J2's report alone.
+
+### Also in this hour
+
+- THE CLOSING GATE (the lead's order of 1:08 AM): my clone is made ready for it, not a whole clone (the files of main are 10.9 GB, the disk 25 GB). Freed: two old worktrees (agent/saves, cards-only; clean, on the remote), four Phase 0 clones, 959 MB of a broken fetch's leavings in .git/objects/pack. Free: 7.1 GB. The tools' steps and its answers (uharfbuzz 0.57.0; the gate reads no file of another commit; no stop word, kill after M3; one more path for M7, research/round7/compose/list/check_text_real_output.txt) are in its mails of 1:14 and 1:20 AM.
+- A NEW ROW, J2's of 1:48 AM, mine, NOT BUILT: src/sim/boss/breaker-la6.ts, the crack's Graze is spaced by the rider's own safety alone, not by `lingering_ground_every_s` (LA6 l.28); role.ts exports `lingering`. Next after the rehearsal's time allows a whole run.
+
 ## 12:31 AM MT, Dec 5: O511, WEBKIT 27.2 NOW COVERED on this machine (a measure, no rev of the check or of src)
 
 MEASURED on agent/signs-b 626a4d7e78586d63170accb27b1c31d572bf71e5 (its tests/app/save/page-check.mjs is b83ad571's, byte for byte; this report is the commit after it and moves no other file), alone on this machine.
