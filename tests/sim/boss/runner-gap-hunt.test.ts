@@ -250,6 +250,8 @@ interface Tally {
   slid: number;
   /** The locks with a gate left shut: by a prop or a map's wall on its place, by a room no way leads into; and of them all, those where the test's own grid finds a spot. */
   shutLocks: number;
+  /** Of them, the locks with both gates shut. */
+  bothLocks: number;
   roomLocks: number;
   spotLocks: number;
   pocketLocks: number;
@@ -271,10 +273,10 @@ interface Tally {
   faults: string[];
 }
 
-const tally = (): Tally => ({ locks: 0, slid: 0, shutLocks: 0, roomLocks: 0, spotLocks: 0, pocketLocks: 0, rides: 0, openRides: 0, shutRides: 0, outsideOpen: 0, outsideShut: 0, outsideSpot: 0, roomStarts: 0, farthestRoom: 0, stands: 0, over: 0, farthestOpen: 0, farthestShut: 0, longest: 0, faults: [] });
+const tally = (): Tally => ({ locks: 0, slid: 0, shutLocks: 0, bothLocks: 0, roomLocks: 0, spotLocks: 0, pocketLocks: 0, rides: 0, openRides: 0, shutRides: 0, outsideOpen: 0, outsideShut: 0, outsideSpot: 0, roomStarts: 0, farthestRoom: 0, stands: 0, over: 0, farthestOpen: 0, farthestShut: 0, longest: 0, faults: [] });
 
 function lineOf(what: string, name: string, t: Tally, halfGapL: number): string {
-  return `RUNNER GAP HUNT ${what}, ${name}: ${t.locks} locks, the ring slides at ${t.slid}; a gate is left shut at ${t.shutLocks} (at ${t.roomLocks} of them by a room no way leads into; the test's grid finds a free spot in reach at ${t.spotLocks} of them), a pocket is left at ${t.pocketLocks}`
+  return `RUNNER GAP HUNT ${what}, ${name}: ${t.locks} locks, the ring slides at ${t.slid}; a gate is left shut at ${t.shutLocks} (both gates at ${t.bothLocks} of them; at ${t.roomLocks} of them by a room no way leads into; the test's grid finds a free spot in reach at ${t.spotLocks} of them), a pocket is left at ${t.pocketLocks}`
     + `; ${t.rides} rides for a gate, ${t.openRides} to an open gate and ${t.shutRides} to a shut one; not through within the bound: ${t.stands}; over a prop or through a wall on a tick: ${t.over}`
     + `; with half the drawn gap ${f3(halfGapL)} L, a part of the Runner is outside the gap as it passes the wall in ${t.outsideOpen} of the ${t.openRides} rides to an open gate (0 wanted), ${f3(t.farthestOpen)} L from the gate's own place at the most`
     + `, and in ${t.outsideShut} of the ${t.shutRides} to a shut one, ${f3(t.farthestShut)} L at the most, ${t.outsideSpot} of them where a spot exists (0 wanted)`
@@ -399,6 +401,7 @@ function hunt(t: Tally, strong: boolean, land: number, knight: Vec, spot: Vec, s
   const open = GATES.map((_, k) => clear[k]! && !shutIn[k]!);
   const found = open.every((o) => o) ? null : gridFinds(props, bounds, knight, bodyR);
   if (open.some((o) => !o)) t.shutLocks += 1;
+  if (open.every((o) => !o)) t.bothLocks += 1;
   if (shutIn.some((o) => o)) t.roomLocks += 1;
   if (found !== null) t.spotLocks += 1;
   let outsideHere = 0;
