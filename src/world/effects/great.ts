@@ -130,14 +130,28 @@ export function smokeUnderRule(puffs: readonly Puff[], most: number): number[] {
 }
 
 /**
+ * A puff's paint on its way from its own strength to the rule's (`t` 0 to 1): the WEIGHT (the minus logarithm of
+ * what it lets through) goes from the one to the other by even RATIOS, not by even steps. Puffs lie one over
+ * another, and what the eye sees is all of them: by even steps of each one's paint the mass stayed near whole and
+ * fell by more than a fifth on the strike's last tick (seen on the built sheet); by even ratios the mass falls
+ * fastest early, under the flash, and comes onto the rule gently.
+ */
+function easedToRule(own: number, ruled: number, t: number): number {
+  if (t >= 1 || own <= ruled) return Math.min(own, ruled);
+  if (t <= 0 || ruled <= 0) return t <= 0 ? own : mix(own, ruled, t);
+  const from = -Math.log(1 - Math.min(clamp01(own), 0.999)), to = -Math.log(1 - Math.min(clamp01(ruled), 0.999));
+  return 1 - Math.exp(-from * Math.pow(to / from, t));
+}
+
+/**
  * THE GREAT BARREL'S BURST (`b.ringL` the barrel's ring, `b.ago` the ticks since it burst, `b.strikeTicks` the
  * card's strike): the keg's flash by the barrel's ring, spent with the strike; the smoke one mass, its middle
  * larger and two rings of puffs near their own size about it; the ten splinters three times over, the first ten
  * larger. THE PLAYER'S SETTINGS as the keg's blast obeys them (RULED 3): `flashing` reduced lays the flash warm,
  * as paint of KEGS.flashReduced at the most, UNDER the smoke; off lays none; `b.bright` (Effect brightness) dims
  * the flash and the smoke and the splinters alike. THE SMOKE (RULED 6): from the first tick after the strike it
- * covers no point by more than GREAT.smokeMost; through the strike each puff's paint comes down evenly from its
- * own to the rule's, so that it has no cliff. Answers false and lays nothing while the pack holds no puff.
+ * covers no point by more than GREAT.smokeMost; through the strike each puff's paint comes down from its
+ * own to the rule's by even ratios of its weight (easedToRule), so that the mass has no cliff. Answers false and lays nothing while the pack holds no puff.
  */
 export function greatBurst(sink: WorldSink, book: FrameBook, b: KegBurst): boolean {
   const life = greatBurstLife(b.strikeTicks);
@@ -193,10 +207,10 @@ export function greatBurst(sink: WorldSink, book: FrameBook, b: KegBurst): boole
   if (turnOver < 1) smoke.push({ name: KEG_PUFFS[0], x: b.at.x, y: b.at.y - up, w: young.wL * s * KEGS.youngLarger, h: young.hL * s * KEGS.youngLarger, mirror: seed.mirror, alpha: thin * (1 - turnOver) });
   if (turnOver > 0) smoke.push({ name: KEG_PUFFS[1], x: b.at.x, y: b.at.y - up, w: old.wL * s, h: old.hL * s, mirror: seed.mirror, alpha: thin * turnOver });
   const ruled = smokeUnderRule(smoke, GREAT.smokeMost);
-  // through the strike each puff's paint comes down evenly from its own to the rule's; from the first tick after it, it is the rule's
+  // through the strike each puff's paint comes down from its own to the rule's (easedToRule); from the first tick after it, it is the rule's
   const toRule = clamp01(b.ago / b.strikeTicks);
   smoke.forEach((p, i) => {
-    sink.picture(p.name, p.x, p.y, p.mirror * p.w, p.h, 0, WHITE, mix(p.alpha, ruled[i]!, toRule) * bright, 0.5, 0.5);
+    sink.picture(p.name, p.x, p.y, p.mirror * p.w, p.h, 0, WHITE, easedToRule(p.alpha, ruled[i]!, toRule) * bright, 0.5, 0.5);
   });
   // the splinters: each of the keg's ten, GREAT.splinterRounds times, each round turned on and thrown its own length
   const hop = R * GREAT.hop * Math.sin(Math.PI * Math.min(1, out * 1.15));
