@@ -337,7 +337,7 @@ export function mutationLines(book: FrameBook): ShapeLine[] {
  * stands still, `status_freeze_s`, by name: the stars over it go round once while it lasts.
  */
 export function statusFacts(): StatusFacts {
-  return { iconL: proseNumber('status_icon_L'), iconMinPt: settingNumber('status_icon_min_pt'), beatTicks: ticksOf(settingNumber('status_freeze_s')), waveRadiusL: settingNumber(BULWARK_PART_SETTING), untargetableShare: settingNumber('edge_contour_alpha_pct') / PER_CENT };
+  return { iconL: proseNumber('status_icon_L'), iconMinPt: settingNumber('status_icon_min_pt'), beatTicks: ticksOf(settingNumber('status_freeze_s')), waveRadiusL: settingNumber(BULWARK_PART_SETTING), bigRadiusL: Math.min(settingNumber('enemy_giant_body_radius_L'), settingNumber('enemy_boss_body_radius_L')), untargetableShare: settingNumber('edge_contour_alpha_pct') / PER_CENT };
 }
 /** The elite Banner's card: the refresh's pulse is its alone (game-plan/ENEMIES-behaviours.md l.428, l.430). */
 export const MARCH_CARD: BehaviourAttackCard = 'Marching Rally, elite War Banner';

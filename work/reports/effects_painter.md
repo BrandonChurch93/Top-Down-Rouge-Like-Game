@@ -1,5 +1,38 @@
 # effects_painter: report (newest on top)
 
+## Q7 BUILT ON THE RULINGS OF 7:43 AM: THE SLOWED MARK AT A BIG FORM'S HEELS, THE CLEAN GLINT, PICK B5; NOT YET HANDED IN (written 7:56 AM MT, Dec 5, 2026)
+
+Start 2:32 AM MT, Dec 3; 3204 working minutes at this writing. Takes: 31 made, all `gpt_image_2_6_flare`; none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### 1. THE PLAN'S LINES ON THE SLOWED MARK (the lead's first condition), read before the build
+
+- `game-plan/GAME-PLAN-systems.md` l.175 (the row of Chill, its cell Icon): "To be drawn: a snowflake with stack pips for Chill; an ice block over the body for Freeze".
+- `game-plan/GAME-PLAN-systems.md` l.181: "Icons sit in a short row above the foe and under a boss's bar. Each is told apart by its shape, never by colour alone. MEASURED: no status icon is drawn on any sheet so far".
+- `game-plan/BALANCE-feel.md` l.161: "Overhead enemy status icon | 0.40 L (min `14.0 pt`)"; l.451 `status_icon_min_pt` 14.0.
+- NO line of the plan sizes a slowed mark by the body: the plan's own mark of Chill is an overhead icon of a fixed size, a snowflake with pips, and under a boss's bar on a boss. The ring is not that icon: it is the mark the scene laid by its own code, handed to this part by the ruling of Dec 3, 9:22 AM MT (kit/REQUESTS.md R62; `src/world/effects/status.ts` l.1 to l.14: "No generated picture for it: the marks you hold and code"; "The five painted marks of a status ... wait for Brandon's pick of their reference"). So nothing of the plan rules against the ruling of 7:43 AM, and the plan's snowflake with pips is NOT BUILT (a row for the look list: it needs a picture, so a take, so the lead's word).
+
+### 2. CAN THE RING LIE UNDER HIS BOOTS (the second condition): NOT BY THIS PART ALONE
+
+- The sink has no layer: `picture` lays in the place of the order (src/contracts/world.ts, WorldSink), and the scene lists the status item right after its body (src/scenes/level/model.ts, `this.item('status', e.id, x, y, e.radius)`), so every status mark is over the body.
+- It can once the scene lists the `slowed` item of a body BEFORE that body. ONE LINE FOR kit/REQUESTS.md: "the status item of look `slowed` is listed before its body (ground side), the stunned and gold marks after it as today; or for big forms alone if a regular's ring is to stay over his feet as approved". Nothing of mine changes for it: the painter lays the same ring wherever its item stands in the list.
+- Until then: as offered, over his boots. FAULT for a row (parts pass through each other): the ring crosses his boots.
+
+### 3. BUILT, each red first
+
+- THE SLOWED MARK ON A BIG FORM (`src/world/effects/status.ts`, `STATUS.slowed.heels` 0.42, `slowedBig`; `index.ts`, `statusFacts().bigRadiusL` = the lesser of `enemy_giant_body_radius_L` and `enemy_boss_body_radius_L`, by name): the same ring with its light at 0.42 of the built size about his ground point. Big = the item's form word where the scene says one (`giant`, `boss`, `part`); until it does (form '' today) the radius alone. Regular foes, elites (0.43 L) and heavies as built. RED FIRST: `tests/world/effects/status.test.ts` 2 failed of 18, then 18 passed.
+- THE CLEAN GLINT (`assets-src/fx-steel/clean_glint.py`, `pieces/glint.png`, the frame `glint` in `part.json`: 13 frames, 12 before; `steel.ts`, `GLINT`): a guarded hit on a big body lays the star alone; where a pack does not hold the frame yet, `guard-1` as before, never nothing. No take: every kept pixel is guard-1's own (MEASURED by the script: 15,749 px kept of 27,943; one piece). ASSETS.md l.694 (a note row, added at the end); RECIPE.md of fx-steel.
+- PICK B5 (`steel.ts`, guardSpark): under `flashing` off a guarded hit on a big body showed NOTHING (the heart of a spark is not laid under off, and a big body has no ring): now its glint is laid as debris (paint, no light, at or under the reduced cap), by the words of O234's ruling "a blow keeps its sign; the broken ring of a guarded hit stands". RED FIRST with the glint's test: `tests/world/effects/big-spark.test.ts` 4 failed, then green.
+
+### 4. THE SHEETS OF THE BUILD (main 5c604899, seed 20261202, level 1.1, the Giant Boar Raider; dev page, `show(1)`)
+
+- `assets-src/fx-rings/proof/Dusk Knight - O1445 BUILT the slowed mark on a giant BEFORE and AFTER, at rest and in a tell, wide and upright phone at 100 and 300 percent - main 5c604899 - 2104x2252.jpg` (1,402,749 B; `slowed_big_proof.py`, `slowed-big-measured.json`; pack of `npm run art` on 61d63ff9). AFTER is the game's own painter on the scene's own status item (no form word: known by his radius); BEFORE the same painter told he is a regular (the build before). MEASURED on the drawn stills: before unlike after 8,995 and 9,006 px (wide), 12,650 and 13,092 px (upright); AFTER equal to the look of the sheet the ruling was given on, 0 px unlike, in all 4; AFTER box 58x58 and 59x57 px for a rim of 52.4 (wide), 70x68 and 70x71 for 63.2 (upright): 0.60 to 0.62 of his own circle (before 1.45 to 1.47); its middle within 0.7 px of his ground point (0 wanted).
+- `assets-src/fx-steel/proof/Dusk Knight - the guards spark on a giant with the CLEAN glint BEFORE and AFTER at 100 and 300 percent, wide and upright phone - main 5c604899 - 2104x2492.jpg` (1,494,951 B; `glint_proof.py`, `glint-big-measured.json`; pack made of this tree's assets-src by pipeline/art/pack.mjs, which holds `fx-steel/glint`). The form and radius are laid by the dev page (T47 is not on this main): a stand-in, read back from the drawn picture. MEASURED: before, after and bare unlike pixel for pixel in 4 tells; AFTER 434 to 439 px (wide), 640 to 654 px (upright) of paint (before 925 to 1,346 with the ring); the middle of the paint 1.0 to 1.8 px off the place wanted (0 wanted: the star's own box is 5 px off its anchor in the 1024 px cell, and a faded star's box is read to the pixel).
+- FAULTS a fresh eye would name: the heel ring over his boots (parts pass through each other); small at 100 percent on the wide window; the clean glint keeps a nub on its upper right ray; under `off` the glint as paint was not put on a still (a test holds it, no picture).
+
+### 5. MEASURED (7:52 AM, before the stills)
+
+`npx vitest run tests/world/effects/ tests/engine-math.test.ts tests/no-clock.test.ts`: 24 files, 399 passed, 0 failed, 1 expected fail, 0 skipped. `npx tsc --noEmit` exit 0. `node tools/marks.mjs` PASS (720 pictures). No build, no whole run: WORK, no hand-in.
+
 ## Q7 TWO SHEETS ON BIG FORMS (THE SLOWED MARK, NOTHING BUILT; THE GUARD'S SPARK BEFORE AND AFTER) AND PICKS B3, B4 (written 7:39 AM MT, Dec 5, 2026)
 
 Start 2:32 AM MT, Dec 3; 3187 working minutes at this writing. Takes: 31 made, all `gpt_image_2_6_flare`; none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

@@ -192,6 +192,12 @@ const ELITES: ReadonlySet<string> = new Set(['elite', 'namedElite']);
  * stands at its mid height (sparkAt).
  */
 export const BIG_FORMS: ReadonlySet<string> = new Set(['giant', 'boss', 'part']);
+/**
+ * The clean glint: the star of `guard-1` without its small arcs and shards (assets-src/fx-steel/clean_glint.py;
+ * the lead's ruling of Dec 5, 2026, 7:43 AM MT: "The clean glint as a new cut of the kept take, no take: YES").
+ * A guarded hit on a big body lays it alone.
+ */
+export const GLINT = 'glint';
 /** 1 until `from`, then down to 0 at `to`. */
 const fadeBetween = (t: number, from: number, to: number): number => (t <= from ? 1 : clamp01((to - t) / (to - from)));
 /** 1 until `from`, then down to 0 at 1. */
@@ -288,7 +294,12 @@ export function guardSpark(book: FrameBook, settings: SettingsOf, unitL: number)
     // gone): on a big body no ring takes the glint's place, so the glint fades over the spark's WHOLE life; on a
     // regular it is out at `fadeFrom`, where the ring is at its strongest.
     const first = big ? 1 - t : 1 - clamp01(t / LOOK.fadeFrom);
-    heart(sink, book, 'guard-1', x, y, k, flip, 0, first * bright);
+    // the star alone on a big body (GLINT); a pack cut before it holds none: the regular's piece then, never nothing
+    const piece = big && book(`${PART}/${GLINT}`) ? GLINT : 'guard-1';
+    // PICK B5 (O234's ruling, "a blow keeps its sign; the broken ring of a guarded hit stands"): a big body has no
+    // ring, so under `off` its glint is that sign: paint, no light, at or under the reduced cap (debris)
+    if (big && sink.flashing === FLASHING_OFF) debris(sink, book, piece, x, y, k, flip, 0, first * bright);
+    else heart(sink, book, piece, x, y, k, flip, 0, first * bright);
     // the broken ring lies round a regular's body; round a big body's feet it read as a dome: the glint alone (LOOK.bigMid)
     if (big) return;
     debris(sink, book, 'guard-2', x, y, k, flip, 0, (1 - first) * fadeAfter(t, LOOK.fadeFrom) * bright);

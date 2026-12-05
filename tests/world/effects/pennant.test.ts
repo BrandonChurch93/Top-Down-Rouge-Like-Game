@@ -15,7 +15,7 @@ import type { PennantFacts } from '../../../src/world/effects/status';
 type Part = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number };
 
 /** Numbers of the test's own, in L and ticks: none of the game (the painter takes what it is handed). */
-const FACTS: PennantFacts = { iconL: 0.5, iconMinPt: 10, beatTicks: 30, waveRadiusL: 1, untargetableShare: 0.4, pulseTicks: 12 };
+const FACTS: PennantFacts = { iconL: 0.5, iconMinPt: 10, beatTicks: 30, waveRadiusL: 1, untargetableShare: 0.4, bigRadiusL: 0, pulseTicks: 12 };
 const R = 0.4;
 const AT = { x: 3, y: -2 };
 const UNTARGETABLE = 8;

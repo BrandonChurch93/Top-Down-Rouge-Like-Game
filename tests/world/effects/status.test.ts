@@ -9,7 +9,7 @@ import { ticksOf } from '../../../src/sim/contract/ticks';
 import { FLAG } from '../../../src/world/index';
 import { PACK, installEffects, statusFacts, statusPainter } from '../../../src/world/effects/index';
 import { BULWARK_PART_SETTING } from '../../../src/world/effects/open';
-import { STATUS, STATUS_KIND, STATUS_LOOKS, STATUS_PIECES, iconSizeL, statusMark } from '../../../src/world/effects/status';
+import { STATUS, STATUS_KIND, STATUS_LOOKS, STATUS_PIECES, iconSizeL, slowedBig, statusMark } from '../../../src/world/effects/status';
 import type { StatusFacts, StatusLook } from '../../../src/world/effects/status';
 import type { FrameBook, FrameFacts } from '../../../src/world/effects/steel';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
@@ -71,6 +71,43 @@ describe('the marks and the data', () => {
 });
 
 describe('a slowed body\'s ring', () => {
+  // THE LEAD'S RULING of Dec 5, 2026, 7:43 AM MT (O1445; the sheet of 7:40 AM): on a big form the ring as built read
+  // as a bubble or a second ring of his own; "YES, YOUR OFFER, built for big forms (0.42 of the built size, at the
+  // heels, with the light), regular foes as built". Until the status item says the body's form (asked for
+  // kit/REQUESTS.md) the painter decides by the radius alone: a giant's or a boss's radius of the data, or more.
+  it('knows a big body by the radius of the data until the item says its form, and by its form word once it does', () => {
+    expect(FACTS.bigRadiusL).toBe(Math.min(settingNumber('enemy_giant_body_radius_L'), settingNumber('enemy_boss_body_radius_L')));
+    expect(FACTS.bigRadiusL).toBeGreaterThan(settingNumber('enemy_elite_body_radius_L'));
+    expect(settingNumber('enemy_lord_body_radius_L')).toBeGreaterThanOrEqual(FACTS.bigRadiusL);
+    expect(slowedBig(item({ size: FACTS.bigRadiusL }), FACTS)).toBe(true);
+    expect(slowedBig(item({ size: settingNumber('enemy_elite_body_radius_L'), form: 'namedElite' }), FACTS)).toBe(false);
+    expect(slowedBig(item({ size: settingNumber('enemy_heavy_body_radius_L'), form: 'regular' }), FACTS)).toBe(false);
+    for (const form of ['giant', 'boss', 'part']) expect(slowedBig(item({ size: R, form }), FACTS)).toBe(true);
+    // a form word that says it is no big body rules over the radius
+    expect(slowedBig(item({ size: FACTS.bigRadiusL, form: 'regular' }), FACTS)).toBe(false);
+  });
+  it('on a big form is the same ring with its light at the heels\' share of the built size, about his ground point (RED before the build: at his full girth, over his shins)', () => {
+    expect(STATUS.slowed.heels).toBeGreaterThan(0);
+    expect(STATUS.slowed.heels).toBeLessThan(1 / STATUS.slowed.line);
+    const size = settingNumber('enemy_giant_body_radius_L');
+    const big = run(paint('slowed'), item({ size }), 37), was = run(paint('slowed'), item({ size, form: 'regular' }), 37);
+    expect(big.length).toBe(2);
+    expect(was.length).toBe(2);
+    for (let i = 0; i < 2; i++) {
+      const b = big[i]!, w = was[i]!;
+      expect([b.frame, b.x, b.y, b.rot, b.tint, b.alpha, b.add]).toEqual([w.frame, w.x, w.y, w.rot, w.tint, w.alpha, w.add]);
+      expect(b.sx).toBeCloseTo(w.sx * STATUS.slowed.heels, 12);
+      expect(b.sy).toBeCloseTo(w.sy * STATUS.slowed.heels, 12);
+      // its rim lies inside his own circle: a mark ON him, never a ring round him
+      expect(FACTS.waveRadiusL * (b.sx / book(b.frame)!.wL)).toBeLessThan(size);
+    }
+    expect(big[1]!.add).toBe(true);
+  });
+  it('on a regular, an elite and a body of no form word under that radius stays as built', () => {
+    for (const [size, form] of [[R, ''], [R, 'regular'], [settingNumber('enemy_elite_body_radius_L'), 'namedElite'], [settingNumber('enemy_heavy_body_radius_L'), '']] as const) {
+      for (const p of run(paint('slowed'), item({ size, form }))) expect(FACTS.waveRadiusL * (p.sx / book(p.frame)!.wL)).toBeCloseTo(size * STATUS.slowed.line, 9);
+    }
+  });
   it('lies about the body\'s place with its painted rim at the share of the body\'s radius, as paint and as light, in frost\'s tint', () => {
     for (const size of [R, R * 2.5]) {
       const laid = run(paint('slowed'), item({ size }));

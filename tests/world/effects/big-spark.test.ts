@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
-import { BIG_FORMS, LOOK, PART, guardSpark, hitSpark, sparkAt } from '../../../src/world/effects/steel';
+import { BIG_FORMS, GLINT, LOOK, PART, guardSpark, hitSpark, sparkAt } from '../../../src/world/effects/steel';
 import { SMITE, SMITE_FRAME, smiteSpark } from '../../../src/world/effects/smite';
 
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; alpha: number };
@@ -87,7 +87,7 @@ describe('the three sparks on a big body', () => {
       const small = lay(guardSpark(every, on, UNIT), item({ t }));
       const big = lay(guardSpark(every, on, UNIT), item({ t, form: 'giant', size2: BIG_R }));
       expect(short(big).filter((n) => n === 'guard-2')).toEqual([]);
-      const glints = big.filter((l) => l.frame.endsWith('/guard-1')), was = small.filter((l) => l.frame.endsWith('/guard-1'));
+      const glints = big.filter((l) => l.frame.endsWith(`/${GLINT}`)), was = small.filter((l) => l.frame.endsWith('/guard-1'));
       // one glint while the spark lives; a regular's is out where its ring takes over (PICK B3, the test below)
       expect(glints.length).toBe(1);
       for (let i = 0; i < was.length; i++) {
@@ -100,14 +100,14 @@ describe('the three sparks on a big body', () => {
       }
     }
     // the glint is laid at all
-    expect(short(lay(guardSpark(every, on, UNIT), item({ t: 0, form: 'boss', size2: BIG_R })))).toContain('guard-1');
+    expect(short(lay(guardSpark(every, on, UNIT), item({ t: 0, form: 'boss', size2: BIG_R })))).toContain(GLINT);
   });
   it('the glint of a big body lasts the spark\'s whole life, since no ring takes its place (RED before the cure: gone at the share the ring takes over)', () => {
     // seen on the still of Dec 5, 2026 (a giant\'s tell at 300 percent): a third of its life in, the glint alone was all but gone
     const paint = guardSpark(every, on, UNIT);
     for (const t of [LOOK.fadeFrom, (LOOK.fadeFrom + 1) / 2]) {
       const big = lay(paint, item({ look: 'guard', form: 'giant', size2: BIG_R, t }));
-      expect(short(big)).toEqual(['guard-1']);
+      expect(short(big)).toEqual([GLINT]);
       expect(big[0]!.alpha).toBeGreaterThan(0);
       // on a regular the glint is out by then and the ring is what shows
       const regular = lay(paint, item({ look: 'guard', form: 'regular', size2: UNIT, t }));
@@ -119,6 +119,35 @@ describe('the three sparks on a big body', () => {
     expect(at(0)).toBe(1);
     expect(at(0.5)).toBeLessThan(at(0.25));
     expect(at(1)).toBe(0);
+  });
+  it('the glint of a big body is the CLEAN glint, the star without the small arcs and shards of the regular\'s piece (RED before the cut: guard-1, arcs and all)', () => {
+    // the lead's ruling of Dec 5, 2026, 7:43 AM MT: "The clean glint as a new cut of the kept take, no take: YES"
+    expect(GLINT).toBe('glint');
+    for (const form of BIG) expect(short(lay(guardSpark(every, on, UNIT), item({ look: 'guard', form, size2: BIG_R, t: 0.2 })))).toEqual([GLINT]);
+    // a regular keeps its own piece
+    expect(short(lay(guardSpark(every, on, UNIT), item({ look: 'guard', form: 'regular', size2: UNIT, t: 0.2 })))).toContain('guard-1');
+    // a pack that does not hold the clean glint yet (packed before this cut) shows the regular's piece, never nothing
+    const old: FrameBook = (name) => (name.endsWith(`/${GLINT}`) ? undefined : every(name));
+    expect(short(lay(guardSpark(old, on, UNIT), item({ look: 'guard', form: 'giant', size2: BIG_R, t: 0.2 })))).toEqual(['guard-1']);
+  });
+  it('under flashing off a guarded hit on a big body keeps its sign: the glint as paint, no light, at or under the reduced cap (RED before the cure: nothing at all)', () => {
+    // O234, the lead's ruling of 4:33 AM MT: "They stay as debris, so a blow keeps its sign; the broken ring of a guarded
+    // hit stands": a big body has no ring, so under off its glint is the sign
+    const laid: { frame: string; alpha: number; add: boolean }[] = [];
+    const sink = {
+      now: 0, flashing: 'off',
+      add: () => { throw new Error('a spark lays no stand-in shape'); },
+      picture: (frame: string, _x: number, _y: number, _sx: number, _sy: number, _rot: number, _tint: number, alpha: number, _ax?: number, _ay?: number, add?: boolean) => { laid.push({ frame, alpha, add: add === true }); },
+    } as unknown as WorldSink;
+    guardSpark(every, on, UNIT)(item({ look: 'guard', form: 'giant', size2: BIG_R, t: 0 }), sink);
+    expect(laid.map((l) => l.frame)).toEqual([`${PART}/${GLINT}`]);
+    expect(laid[0]!.add).toBe(false);
+    expect(laid[0]!.alpha).toBeGreaterThan(0);
+    expect(laid[0]!.alpha).toBeLessThanOrEqual(LOOK.reducedCap);
+    // a regular under off: no glint, the ring stands (as ruled)
+    laid.length = 0;
+    guardSpark(every, on, UNIT)(item({ look: 'guard', form: 'regular', size2: UNIT, t: 0.7 }), sink);
+    expect(laid.map((l) => l.frame)).toEqual([`${PART}/guard-2`]);
   });
   it('the ring stays on a regular body, as painted and approved', () => {
     const names = short(lay(guardSpark(every, on, UNIT), item({ t: 0.6, form: 'regular', size2: 0.2 })));

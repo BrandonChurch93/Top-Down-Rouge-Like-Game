@@ -17,6 +17,7 @@
 // no memory. It reads the state's facts off the item and changes nothing.
 import type { WorldFlags, WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import type { FrameBook, FrameFacts } from './steel';
+import { BIG_FORMS } from './steel';
 import { settingWord } from '../../data/index';
 import { NEUTRAL, paintNumbers } from '../marks/numbers';
 import { widths } from '../marks/paint';
@@ -48,7 +49,16 @@ export const STATUS = {
    * laid once as paint and once as light, and one slow turn in `beatsATurn` of
    * the mark's beat, against the clock: a thing that drags.
    */
-  slowed: { line: 1.3, tint: 0x99e6ff, body: 0.7, glow: 0.6, beatsATurn: 6 },
+  /**
+   * `heels` (THE LEAD'S RULING of Dec 5, 2026, 7:43 AM MT, O1445, on the sheet of 7:40 AM: "YES, YOUR OFFER, built
+   * for big forms (0.42 of the built size, at the heels, with the light), regular foes as built"): on a giant, a
+   * boss or a part of one the same ring with its light at this share of the built size about his ground point:
+   * round his full girth it read as a bubble or a second ring of his own. The plan's own mark of Chill is another
+   * thing (game-plan/GAME-PLAN-systems.md l.175 "a snowflake with stack pips", l.181 "Icons sit in a short row above
+   * the foe and under a boss's bar"; its size game-plan/BALANCE-feel.md l.161, 0.40 L and never under 14 pt): no
+   * line of the plan sizes this ring by the body.
+   */
+  slowed: { line: 1.3, tint: 0x99e6ff, body: 0.7, glow: 0.6, beatsATurn: 6, heels: 0.42 },
   /**
    * The mark of a stunned body: `count` small stars that go round over its head, once a beat. The whole
    * mark is an overhead status mark and has that mark's size (index.ts reads it by name). `orbit`: the
@@ -77,6 +87,18 @@ export interface StatusFacts {
   readonly waveRadiusL: number;
   /** The share a body the rider cannot hit now is drawn at (`edge_contour_alpha_pct` as a share: the bodies' painter fades the body by it, src/world/bodies/regular.ts l.140). */
   readonly untargetableShare: number;
+  /** The least radius of a big body in L (index.ts: the lesser of `enemy_giant_body_radius_L` and `enemy_boss_body_radius_L`). */
+  readonly bigRadiusL: number;
+}
+
+/**
+ * Whether a slowed body is a big form (the ring at its heels). By the item's form word where the scene says one
+ * (asked for kit/REQUESTS.md, Dec 5, 2026: "the status item says the body's form word, as the spark does since
+ * T47"); until then the item's form is '' and the radius alone decides (the lead, 7:43 AM MT: "until it stands you
+ * decide by the radius alone").
+ */
+export function slowedBig(item: WorldItem, facts: StatusFacts): boolean {
+  return item.form !== '' ? BIG_FORMS.has(item.form) : facts.bigRadiusL > 0 && item.size >= facts.bigRadiusL;
 }
 
 /** A body's own share of a turn, from its id: two bodies side by side do not move as one. */
@@ -104,7 +126,7 @@ export function iconSizeL(sink: Pick<WorldSink, 'pointL'>, facts: StatusFacts): 
 function slowed(item: WorldItem, sink: WorldSink, f: FrameFacts, facts: StatusFacts): void {
   const p = STATUS.slowed;
   if (!(facts.waveRadiusL > 0)) return;
-  const k = (item.size * p.line) / facts.waveRadiusL;
+  const k = ((item.size * p.line) / facts.waveRadiusL) * (slowedBig(item, facts) ? p.heels : 1);
   const rot = -(beats(sink, facts) / p.beatsATurn + own(item)) * TURN;
   const a = faint(item, facts);
   sink.picture(STATUS_PIECES.slowed, item.x, item.y, f.wL * k, f.hL * k, rot, p.tint, a * p.body, f.ax, f.ay, false);

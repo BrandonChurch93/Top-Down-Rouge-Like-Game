@@ -323,11 +323,11 @@ let bare = false;
  * the row O1445: "A SHEET FIRST, nothing built: the ring as built beside the ring as paint alone (no light) and one more
  * offer of your own that reads as a status ON him and not as a ground mark OF his"). The bodies named are shown to the
  * scene as slowed in a copy of the state (`slowHere`); the looks: `built` the game's own painter untouched; `paint` the
- * same painter, its light not laid; `heels` the same painter, no light, the ring at SLOW_HEELS of its size about his
+ * same painter, its light not laid (`was`: the build before the ruling of 7:43 AM MT, the ring at his full girth); `heels` the same painter, no light, the ring at SLOW_HEELS of its size about his
  * ground point (PICK of the sheet: a rime ring round his heels, well inside his outline); `heelslit` the same small
  * ring with its light.
  */
-type SlowLook = 'built' | 'paint' | 'heels' | 'heelslit';
+type SlowLook = 'built' | 'was' | 'paint' | 'heels' | 'heelslit';
 const SLOW_HEELS = 0.42;
 let slowedShown: { ids: number[]; look: SlowLook } | null = null;
 let slowWrapped = false;
@@ -1171,7 +1171,11 @@ const effectsDev = {
           // the game's own painter, its light not laid (the eleventh word of `picture`: laid as light)
           const noLight = Object.create(sink) as WorldSink;
           noLight.picture = (name, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { if (add !== true) sink.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add); };
-          before(s.look === 'paint' ? item : { ...item, size: item.size * SLOW_HEELS }, s.look === 'heelslit' ? sink : noLight);
+          // since the ruling of 7:43 AM MT the game's painter lays a big body's ring at its heels (`built`); the looks of
+          // the sheet of 7:40 AM are laid as on a regular (the form word rules over the radius): `was`, the build before it
+          const regular = { ...item, form: 'regular' } as typeof item;
+          if (s.look === 'was') { before(regular, sink); return; }
+          before(s.look === 'paint' ? regular : { ...regular, size: item.size * SLOW_HEELS }, s.look === 'heelslit' ? sink : noLight);
         });
       }
     }

@@ -797,7 +797,7 @@ try {
           await shoot('bare', {});
           // --bareonly: the bare still alone, to find the floors (the sheet's script reads the floor round the body)
           if (a.bareonly) continue;
-          for (const look of ['built', 'paint', 'heels', 'heelslit']) {
+          for (const look of ['built', 'was', 'paint', 'heels', 'heelslit']) {
             await w.page.evaluate(([id, l]) => window.effectsDev.slowHere([id], l), [body.id, look]);
             await shoot(look, { look });
           }
