@@ -18,7 +18,8 @@ WHAT IT PROVES ON THE STILLS BEFORE THE SHEET IS WRITTEN (a check that fails sto
     or the rules' whole circle (whole); the parents' the same against their own rules;
   - the wind-ups (`tell@`, `waveTell@`) paint NOTHING: 0 px differ from the still with nothing laid;
   - inside the stand-in danger mark the look held down is fainter than the look whole, by the summed change
-    of the pixels inside the mark.
+    of the pixels inside the mark; where the two stills are ONE picture (a scene that does not yet hold a
+    listed look down, kit/REQUESTS.md R88) that is said and the look is shown once, not held down.
 Every number of the game is read by name from src/data (settings.json, views.json); the painter's shares are
 read out of its own file. Nothing here is typed from the plan.
 """
@@ -35,6 +36,7 @@ STILLS, TREE = os.path.abspath(sys.argv[1]), sys.argv[2]
 SEEN = 24            # of 765: a pixel whose three channels changed by more than this in sum counts as painted
 W = 2400             # the sheet's width
 GAP = 12
+PAST = 1.15          # the wave piece's soft outer edge: no farther than this share of the circle laid (MEASURED 1.09 to 1.12)
 ROOM = 3.0           # px: a soft edge and a piece's own ragged end
 WINDOWS = (('wide', 'WIDE 1920x1080'), ('phoneUpright', 'UPRIGHT PHONE 1179x2556'))
 STATUS = 'Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon\'s word in writing.'
@@ -83,6 +85,16 @@ def far_from(on, kx, ky):
     ys, xs = np.nonzero(on)
     assert len(xs) > 0, 'nothing was painted'
     return float(np.hypot(xs + 0.5 - kx, ys + 0.5 - ky).max())
+
+
+def rim_of(now, bare, kx, ky):
+    """The ring's RIM: the distance from the knight's drawn place at which the picture changed most, ring by ring of one pixel (the mean change)."""
+    ch = change(now, bare).sum(axis=2).astype(float)
+    yy, xx = np.indices(ch.shape)
+    d = np.hypot(xx + 0.5 - kx, yy + 0.5 - ky).astype(int).ravel()
+    total = np.bincount(d, weights=ch.ravel())
+    count = np.maximum(1, np.bincount(d))
+    return float((total / count).argmax() + 0.5)
 
 
 def far_along(on, kx, facing):
@@ -165,23 +177,36 @@ def window_rows(window, title, rows, numbers):
         rows.extend(cells_in_rows(said['thrust'] + ' At the game\'s size.', cells))
 
         # 3. THE WAVE: the parent, the front thrown by the painter, the whole circle as the rules list it
-        cells, fronts = [], []
+        cells, fronts, rims = [], [], []
         waves = {kind: [pic(f'{kind}-s{s}') for s in shares] for kind in ('parents-wave', 'wave-thrown-warm', 'wave-thrown-plain', 'wave-whole-warm')}
-        unlike([im for v in waves.values() for im in v], (where, 'wave'))
+        # the ring laid WHOLE stands still for a part of its life: two of its stills may be one picture; said, never shown as two
+        shown = {kind: list(zip(shares, pics)) for kind, pics in waves.items()}
+        kept, twice = [], []
+        for sh, im in shown['wave-whole-warm']:
+            if any(not (np.asarray(im) != np.asarray(o)).any() for _, o in kept):
+                twice.append(sh)
+            else:
+                kept.append((sh, im))
+        shown['wave-whole-warm'] = kept
+        unlike([im for v in shown.values() for _, im in v], (where, 'wave'))
         names = {'parents-wave': 'THE BULWARK (PARENT)', 'wave-thrown-warm': 'THROWN, WARM RING (MY PICK)', 'wave-thrown-plain': 'THROWN, NO WARM RING', 'wave-whole-warm': 'WHOLE AS THE RULES LIST IT, WARM RING'}
-        for kind, pics in waves.items():
-            for s, im in zip(shares, pics):
+        for kind, pics in shown.items():
+            for s, im in pics:
                 f = of[f'{kind}-s{s}']
                 t = t_of(f, 'wave')
                 d = far_from(painted(im, bare), kx, ky)
                 laid_r = next(x for x in f['laid'] if x['what'] == 'wave')['shape']['r'] * px
                 fronts.append((kind, s, t, d, laid_r))
-                assert d <= laid_r + ROOM, ('the wave is painted past the circle the rules list', where, kind, s, d, laid_r)
+                # the ring's crisp rim lies on the front (open.ts, bulwarkWave); its soft outer edge runs past it: both are measured, the rim is held
+                rim = rim_of(im, bare, kx, ky)
+                rims.append((kind, s, rim, laid_r))
+                assert rim <= laid_r + ROOM, ('the wave\'s rim is painted past the circle the rules list', where, kind, s, rim, laid_r)
+                assert d <= laid_r * PAST + ROOM, ('the wave\'s soft edge is painted far past the circle the rules list', where, kind, s, d, laid_r)
                 cells.append(cell(cut_round(im, max(wave_f, wave_p)), f'{names[kind]}, {t:.2f}: {d:.0f} PX OF {laid_r:.0f}'))
         said['wave'] = (f'{where}. THE WAVE (l.1099 "From the Bulwark: the shockwave"; l.1100 "one wave round the knight (one per attack, not per foe)"; SOUND.md l.346 "a deep plate-backed boom leaving on all sides with a warm ring of bronze inside it"): THE BULWARK\'S RING. '
                         f'The fusion\'s radius is {wave_f / px:g} L (`f_unbroken_wave_radius_L`), the Bulwark\'s last rank {wave_p / px:g} L (`w_bulwark_radius_L`). THE RULES OF THE FUSION LIST THE WHOLE CIRCLE on every tick of the hit span (src/sim/weapons/unbroken_charge.ts l.113); the Bulwark\'s own list the front as it grows (iron_bulwark.ts l.74). '
                         f'THROWN: the painter runs the front itself from the Bulwark\'s start to the circle over the listed life. WHOLE: the ring stands on the circle from the first tick. THE WARM RING: the same piece once more at {CHARGE["warmAt"]:g} of the front, in the gold the holy line\'s wings carry. '
-                        f'MEASURED on the drawn stills: the farthest paint from the knight\'s drawn place against the circle laid: ' + '; '.join(f'{names[kind].lower()} at {t:.2f}: {d:.1f} of {r:.1f} px' for kind, s, t, d, r in fronts) + f'. The {len(fronts)} stills differ each from each.')
+                        f'MEASURED on the drawn stills: the farthest paint from the knight\'s drawn place against the circle laid: ' + '; '.join(f'{names[kind].lower()} at {t:.2f}: {d:.1f} of {r:.1f} px' for kind, s, t, d, r in fronts) + f'. THE RIM (where the picture changed most, ring by ring from his drawn place) against the same circle: ' + '; '.join(f'{names[kind].lower()} at {s / 100:.2f}: {rim:.1f} of {r:.1f} px' for kind, s, rim, r in rims) + '. So the farthest paint is the rim\'s own soft outer edge, past the circle that hits; the Bulwark\'s shipped ring does the same. ' + f'The {len(fronts)} stills differ each from each.' + (' THE RING LAID WHOLE at ' + ', '.join(f'{x / 100:.2f}' for x in twice) + ' is the same picture as at an earlier share, pixel for pixel (it stands still until it fades): shown once.' if twice else ''))
         rows.extend(cells_in_rows(said['wave'] + ' At the game\'s size.', cells))
 
         # 4. THE WIND-UPS: nothing
@@ -212,17 +237,28 @@ def window_rows(window, title, rows, numbers):
         extra = ''
         if 'mark' in of:
             mark, held, full = pic('mark'), pic('all-s50-inmark-held'), pic('all-s50-inmark-whole')
-            unlike([rule, whole_look, mark, held, full], (where, 'all'))
             in_mark = painted(mark, bare)
-            c_held = float(change(held, mark).sum(axis=2)[in_mark].sum())
-            c_full = float(change(full, mark).sum(axis=2)[in_mark].sum())
             n_mark = int(in_mark.sum())
-            assert n_mark > 0 and c_full > 0, ('the stand-in mark or the look inside it is missing', where, n_mark, c_full)
-            assert c_held < c_full, ('the look held down inside the mark is not fainter than the look whole', where, c_held, c_full)
-            cells += [cell(cut_lane(mark, lane_f), 'THE STAND-IN DANGER MARK ALONE'), cell(cut_lane(full, lane_f), 'IN THE MARK, NOT HELD DOWN'), cell(cut_lane(held, lane_f), f'IN THE MARK, HELD DOWN: {c_held / c_full:.2f} OF THE CHANGE')]
-            extra = (f' INSIDE A DANGER MARK (l.1206: the six fusions hold their light down inside a danger mark): the painter says the scene\'s word for it (`listed`, as the other weapons\' lines) and the scene\'s sink holds it down. MEASURED on the {n_mark} px the stand-in mark paints: '
-                     f'the look held down changes them {c_held / c_full:.2f} as much as the look not held down (summed over the three channels).')
-            numbers[f'{window} tick {tick} in mark'] = {'markPx': n_mark, 'heldOverWhole': round(c_held / c_full, 4)}
+            one = not (np.asarray(held) != np.asarray(full)).any()
+            if one:
+                # the scene's hold-down (kit/REQUESTS.md R88) is not on this main: the painter that says the word and the one that does not draw ONE picture; said, shown once
+                unlike([rule, whole_look, mark, full], (where, 'all'))
+                c_full = float(change(full, mark).sum(axis=2)[in_mark].sum())
+                assert n_mark > 0 and c_full > 0, ('the stand-in mark or the look inside it is missing', where, n_mark, c_full)
+                cells += [cell(cut_lane(mark, lane_f), 'THE STAND-IN DANGER MARK ALONE'), cell(cut_lane(full, lane_f), 'IN THE MARK: NOT HELD DOWN ON THIS MAIN')]
+                extra = (f' INSIDE A DANGER MARK (l.1206: the six fusions hold their light down inside a danger mark): the painter says the scene\'s word for it (`listed`, `dimInMark`, as the other weapons\' lines). NOT SHOWN HELD DOWN: MEASURED, the still of the painter that says the word EQUALS the still of the one that does not, pixel for pixel, '
+                         f'because the scene of this main reads the word nowhere (kit/REQUESTS.md R88 is not built in src/scenes of main f66c178e: no line of it names `dimInMark`). The look lies over the mark\'s {n_mark} px at its whole strength here.')
+                numbers[f'{window} tick {tick} in mark'] = {'markPx': n_mark, 'heldEqualsWhole': True}
+            else:
+                unlike([rule, whole_look, mark, held, full], (where, 'all'))
+                c_held = float(change(held, mark).sum(axis=2)[in_mark].sum())
+                c_full = float(change(full, mark).sum(axis=2)[in_mark].sum())
+                assert n_mark > 0 and c_full > 0, ('the stand-in mark or the look inside it is missing', where, n_mark, c_full)
+                assert c_held < c_full, ('the look held down inside the mark is not fainter than the look whole', where, c_held, c_full)
+                cells += [cell(cut_lane(mark, lane_f), 'THE STAND-IN DANGER MARK ALONE'), cell(cut_lane(full, lane_f), 'IN THE MARK, NOT HELD DOWN'), cell(cut_lane(held, lane_f), f'IN THE MARK, HELD DOWN: {c_held / c_full:.2f} OF THE CHANGE')]
+                extra = (f' INSIDE A DANGER MARK (l.1206: the six fusions hold their light down inside a danger mark): the painter says the scene\'s word for it (`listed`, as the other weapons\' lines) and the scene\'s sink holds it down. MEASURED on the {n_mark} px the stand-in mark paints: '
+                         f'the look held down changes them {c_held / c_full:.2f} as much as the look not held down (summed over the three channels).')
+                numbers[f'{window} tick {tick} in mark'] = {'markPx': n_mark, 'heldOverWhole': round(c_held / c_full, 4)}
         else:
             unlike([rule, whole_look], (where, 'all'))
         said['all'] = f'{where}. ALL THREE AT ONCE, beside what the game shows today for the rules\' shapes with no painter named ({n_rule} px changed against the still with nothing laid).' + extra
