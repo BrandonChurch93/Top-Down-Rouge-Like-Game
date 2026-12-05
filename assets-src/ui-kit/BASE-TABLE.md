@@ -194,8 +194,8 @@ The 50 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/button.iconbox.png` | 176 x 176 | 123,904 | 176 (0.995; 1290 x 2796; abandon_confirm/abandon_and_ride_upright_phone) | 160 | 0 |  | save_notices | credits, remap_keys, save_notices, settings | buy_confirm, refund_confirm, upgrades |  |
 | `kit/seal.collar.png` | 216 x 137 | 118,368 | 288 (1.333; 3840 x 2160; evolution/evolution_m3_computer) | 232 | -72 |  | evolution, fusion |  |  |  |
 | `kit/pill.dark.png` | 302 x 90 | 108,720 | 591 (1.956; 3840 x 2160; buy_confirm/focus_trap_computer) | 333 | -289 |  | chest, level_up, teach_captions |  | buy_confirm, defeat, victory |  |
-| `kit/toggle.track.off.png` | 246 x 106 | 104,304 | 244 (0.991; 1290 x 2796; save_notices/cannot_save_banner_upright_phone; role) | 223 | 2 |  | save_notices | settings |  |  |
-| `kit/toggle.track.on.png` | 246 x 106 | 104,304 | 244 (0.991; 1290 x 2796; save_notices/cannot_save_banner_upright_phone; role) | 223 | 2 |  | save_notices | settings |  |  |
+| `kit/toggle.track.off.png` | 246 x 106 | 104,304 | 244 (0.991; 1290 x 2796; settings/group_danger_upright_phone) | 223 | 2 |  | save_notices | settings |  |  |
+| `kit/toggle.track.on.png` | 246 x 106 | 104,304 | 244 (0.991; 1290 x 2796; save_notices/cannot_save_banner_upright_phone) | 223 | 2 |  | save_notices | settings |  |  |
 | `kit/divider.webp` | 391 x 60 | 93,840 | 386 (0.985; 1290 x 2796; buy_confirm/single_purchase_upright_phone) | 352 | 5 |  | chest, evolution, fusion, teach_captions |  | buy_confirm, mount_won, refund_confirm, upgrades |  |
 | `kit/slot.hud.final.png` | 144 x 144 | 82,944 | 144 (1.000; 3840 x 2160; fusion/fusion_m4_computer) | 88 | 0 |  | fusion, level_up |  |  |  |
 | `kit/bar.groove.track.png` | 515 x 30 | 61,800 | 2215 (4.300; 3840 x 2160; codex_achievements/list_save_a_computer_t150) | 1254 | -1700 |  | save_notices | settings |  |  |
@@ -208,7 +208,7 @@ The 50 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/cap.round.webp` | 100 x 102 | 40,800 | 100 (1.000; 3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 87 | 0 |  | controller_lost | remap_keys, settings | buy_confirm |  |
 | `kit/icon.resume.png` | 93 x 108 | 40,176 | 93 (0.995; 2752 x 2064; controller_lost/ctrl_lost_over_overlay_ipad) | 69 | 0 |  | controller_lost, pause | end_run_confirm, leave_prompt, restart_confirm |  |  |
 | `kit/icon.warning.png` | 99 x 86 | 34,056 | 216 (2.182; 3840 x 2160; resume_panel/boss_note_computer_t150) | 174 | -117 |  | save_notices | save_notices, settings |  |  |
-| `kit/knob.round.png` | 92 x 92 | 33,856 | 92 (0.999; 1290 x 2796; save_notices/cannot_save_banner_upright_phone; role) | 84 | 0 |  | save_notices | settings |  |  |
+| `kit/knob.round.png` | 92 x 92 | 33,856 | 92 (0.999; 1290 x 2796; save_notices/cannot_save_banner_upright_phone) | 84 | 0 |  | save_notices | settings |  |  |
 | `kit/icon.gear.png` | 91 x 92 | 33,488 | 91 (0.993; 2752 x 2064; controller_lost/ctrl_lost_over_overlay_ipad) | 78 | 0 |  | controller_lost, pause | end_run_confirm, leave_prompt, restart_confirm |  |  |
 | `kit/icon.quit.png` | 90 x 92 | 33,120 | 90 (0.993; 2752 x 2064; controller_lost/ctrl_lost_over_overlay_ipad) | 77 | 0 |  | controller_lost, pause | end_run_confirm, leave_prompt, restart_confirm |  |  |
 | `kit/icon.restart.png` | 85 x 92 | 31,280 | 85 (0.993; 2752 x 2064; controller_lost/ctrl_lost_over_overlay_ipad) | 73 | 0 |  | controller_lost, pause | end_run_confirm, leave_prompt, restart_confirm |  |  |
