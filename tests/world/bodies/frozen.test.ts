@@ -408,7 +408,8 @@ describe('the ice over a frozen body: the crystals (BUILD-31, 8 (d); game-plan/G
     const count = installBodies({ paint: (pack, kind, look, form, painter) => { if (kind === FROZEN_ITEM.kind && look === FROZEN_ITEM.look && typeof painter === 'function') named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every });
     const packs = [...new Set(bodyLines().map((l) => l.pack))];
     expect(named).toEqual(packs.map((pack) => `${pack} ${FROZEN_ITEM.kind} ${FROZEN_ITEM.look} ${FROZEN_ITEM.form}`));
-    expect(count).toBe(bodyLines().length + packs.length);
+    // a pack's two lines more: this item and its thaw's (thaw.test.ts)
+    expect(count).toBe(bodyLines().length + 2 * packs.length);
     expect(frozenOf({ ...item({ flags: FLAG.stunned }), deadAt: 3 } as WorldItem)).toBe(false);
   });
 

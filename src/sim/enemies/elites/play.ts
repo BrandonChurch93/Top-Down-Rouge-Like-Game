@@ -759,6 +759,9 @@ function plant(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, prop: Prop, lock
   part.hp = part.maxHp;
   part.hurtRadius = prop.hurtR;
   part.radius = prop.bodyR;
+  // The module makes a part with its holder's class word (the holder's body); the staff's is its own
+  // ("`Light` health class", l.540), as its health and its circles are.
+  part.hpClass = prop.cls;
   bag.part = { id: part.id, hp: part.maxHp };
 }
 

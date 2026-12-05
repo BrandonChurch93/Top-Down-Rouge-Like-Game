@@ -11,6 +11,7 @@ import { bound } from '../../src/ui/bound';
 import { chestFile, pctOf } from '../../src/ui/chest-extras';
 import { compose } from '../../src/ui/compose';
 import type { Composed } from '../../src/ui/compose';
+import { LAND_REFUSED, PLATE_FORM, plateView } from '../../src/ui/land-refused';
 import type { LayoutFile } from '../../src/ui/layouts';
 import { referenceWindow, textScales } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
@@ -37,6 +38,8 @@ export function composed(core: Core, scroll?: Record<string, number>): Composed 
   const state = core.fixed() ? null : core.state();
   // The file of the Text size the store holds, as the page takes it.
   const scale = textScales().find((s) => pctOf(s) === core.store.textSizePct()) ?? textScales()[0]!;
+  // The view of a land that did not load is a screen of its own, laid from the kit's recovery panel alone (src/app/game.ts).
+  if (screen.id === LAND_REFUSED) return compose(plateView(layoutFile(PLATE_FORM.id, PLATE_FORM.moment, lay.family, scale)), lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut });
   const own = layoutFile(screen.id, screen.moment ?? screen.id, lay.family, scale);
   // The chest's summary takes Redraw and the overflow's note from other composed files, as the page does (src/app/game.ts).
   const file = screen.id === 'chest' ? chestFile(own, state, (moment, scale) => layoutFile(screen.id, moment, lay.family, scale))! : own;

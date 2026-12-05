@@ -48,17 +48,28 @@ export interface GameAsk {
    * The word is left out where the page keeps none (tests/capture/rates-page.test.ts holds the ask of a replay whole).
    */
   save?: true;
+  /**
+   * The page rides on stand-ins on purpose (R119 (d), the lead's ruling of Dec 4, 2026, 2:58 PM MT: "A page
+   * that rides on stand-ins on purpose (a test, a proof, a builder's own page) says so by one named dev switch
+   * that is off in the shipped build"): a press that starts a level does not wait for its land, and a pack
+   * that did not load is drawn as its stand-ins, as before the ruling. The switch is `standins=ride` in the
+   * address, in every mode; the word is left out where the address does not name it.
+   * PICK (the ruling names no word and no place): the address, as every other word of a builder's page is;
+   * the shipped page's own address names none, and no control of the game sets it.
+   */
+  standIns?: true;
 }
 
-export const GAME_QUERY = { word: 'scene', value: 'game', replay: 'replay', save: 'save', page: 'page' } as const;
+export const GAME_QUERY = { word: 'scene', value: 'game', replay: 'replay', save: 'save', page: 'page', standIns: 'standins', ride: 'ride' } as const;
 
 export function parseGameAsk(search: string, mode: Mode): GameAsk {
   const params = new URLSearchParams(search);
   const asked = params.get(GAME_QUERY.word) === GAME_QUERY.value;
   const replay = mode === 'autopilot' ? params.get(GAME_QUERY.replay) : null;
   if (replay !== null && /^[a-z][a-z0-9+.-]*:|^\/\//i.test(replay)) throw new Error('A replay file is named by a path relative to the page, never by an outside address.');
-  if (mode === 'live') return { game: true, drive: 'clock', replay: null, save: true };
-  if (mode === 'autopilot') return { game: replay !== null, drive: 'clock', replay };
+  const standIns = params.get(GAME_QUERY.standIns) === GAME_QUERY.ride ? { standIns: true as const } : {};
+  if (mode === 'live') return { game: true, drive: 'clock', replay: null, save: true, ...standIns };
+  if (mode === 'autopilot') return { game: replay !== null, drive: 'clock', replay, ...standIns };
   const kept = asked && params.get(GAME_QUERY.save) === GAME_QUERY.page;
-  return { game: asked, drive: 'driven', replay: null, ...(kept ? { save: true as const } : {}) };
+  return { game: asked, drive: 'driven', replay: null, ...(kept ? { save: true as const } : {}), ...standIns };
 }
