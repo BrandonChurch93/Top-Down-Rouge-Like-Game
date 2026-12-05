@@ -66,6 +66,8 @@ INDEX = 'redrawn.json'
 WHOLE = 250
 # A pixel fainter than this is not drawn: the drawn box is cut by it (pieces/make.py, the same word).
 DRAWN = 8
+# A pixel at least this strong is of the shape, where two shapes are laid on each other (`same`).
+HALF = 128
 # The steps of a channel: a value is one of this many.
 STEPS = 256
 # The rule of colour is held to this many places, so that the index says the rule that was laid.
@@ -76,7 +78,8 @@ NOTE = ('Written by `python3 assets-src/ui-kit/redrawn/make.py`; never by hand. 
         'height against the record\'s. `tone`: where the made picture\'s colours were set to the record\'s, the one rule laid on '
         'every pixel (`rule`: for each channel of the record, the weights of the made picture\'s red, green and blue and a '
         'constant), the mean of the shape before and after and the record\'s, and the mean difference from the record before '
-        'and after, of 255. `mask`: the well of a track, read on the made picture by the record\'s '
+        'and after, of 255. `same`: how near the made picture stands to the record\'s, laid on it at the record\'s size: `shape`, '
+        'the px both draw over the px either draws; `colour`, the mean difference of a channel where both are whole, of 255. `mask`: the well of a track, read on the made picture by the record\'s '
         'measure (wells/wells.json `measure`), with its bounds. `rows` are the numbers of each row that draws the picture, in the '
         'made file\'s px. The rest is the plan\'s own (pipeline/art/ui_kit.trim.mjs).')
 
@@ -139,6 +142,17 @@ def toned(made, record):
     before = float(np.abs(small[both][:, :3] - r[both][:, :3]).mean())
     after = float(np.abs((x @ rule).clip(0, STEPS - 1) - r[both][:, :3]).mean())
     return Image.fromarray(a, 'RGBA'), rule.T.tolist(), round(before, 2), round(after, 2)
+
+
+def same_of(made, record):
+    """How near the made picture stands to the record's, laid on it at the record's size (reduced as the game
+    would have drawn it there): `shape`, the px both draw over the px either draws (1 is one silhouette);
+    `colour`, the mean difference of a channel over the px both hold whole, of 255."""
+    small = np.asarray(made.convert('RGBa').resize(record.size, Image.LANCZOS).convert('RGBA')).astype(float)
+    r = np.asarray(record).astype(float)
+    a, b = small[..., 3] >= HALF, r[..., 3] >= HALF
+    both = (small[..., 3] >= WHOLE) & (r[..., 3] >= WHOLE)
+    return {'shape': round(float((a & b).sum() / max(1, (a | b).sum())), 4), 'colour': round(float(np.abs(small[both][:, :3] - r[both][:, :3]).mean()), 2)}
 
 
 def mean_of(img):
@@ -204,6 +218,7 @@ def make(encoded=True):
             before = mean_of(made)
             made, rule, off, near = toned(made, record)
             row['tone'] = {'rule': rule, 'before': before, 'after': mean_of(made), 'record': mean_of(record), 'off_before': off, 'off_after': near}
+        row['same'] = same_of(made, record)
         file = f'{FOLDER}/{name}'
         data = encode(made) if encoded else None
         if encoded and not np.array_equal(pixels(data), np.asarray(made)):

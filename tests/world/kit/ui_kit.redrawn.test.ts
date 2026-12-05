@@ -1,0 +1,252 @@
+// THE PICTURES PAINTED AGAIN LARGER (KIT 34; the lead's ruling of Dec 5, 2026, 5:03 AM MT, (a)): "redraw the five
+// met at the page's own Text size (icon.castle, icon.crossed_swords, icon.coin, bar.groove.track with its well
+// mask, bar.escape.track), each at its widest judged draw and no wider. The same design: silhouette, colours,
+// light from the same side; a player must not tell the new from the old but by its sharpness. Take with the
+// kit's own standing model, as the kit's pictures were made".
+//
+// No size is typed here: what is asked is read from the plan pipeline/art/ui_kit.trim.mjs writes from the game's
+// own composer (assets-src/ui-kit/trim/asked.json, `redrawn`), what is made from the index
+// assets-src/ui-kit/redrawn/make.py writes (assets-src/ui-kit/redrawn/redrawn.json), and both are held to the kit
+// as it is built. THE MEASURE ITSELF (that no judged window draws one of them larger than it is made) needs the
+// game's composer through vite and is no test of `npm test`: it is the plan's own `--check`
+// (`node pipeline/art/ui_kit.trim.mjs --check`), run by the kit's builder before every hand-in, as the base's
+// table is (the lead, Dec 5, 2026, 2:12 AM MT: "YES while --check is in your list before every hand-in").
+//
+// WHETHER A PLAYER TELLS THE NEW FROM THE OLD is a look, not a test: the sheet of the five, old beside new, is the
+// lead's to judge (assets-src/ui-kit/proof/). What a test can hold of "the same design" is held below: one
+// silhouette and one colouring, by measure, on the made picture laid on the record's.
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { REDRAWN, REDRAWN_STATUS, ROOT, SRC, TRIM_PX, build, sizeOf } from '../../../pipeline/art/ui_kit.mjs';
+import { REDRAW } from '../../../pipeline/art/ui_kit.trim.mjs';
+
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). */
+const READS_MS = 60_000;
+const ASKED = 'trim/asked.json';
+const TAKES = 'original/takes/';
+/** Less than this of a px is no px more (the plan's own hair). */
+const HAIR = 1e-6;
+/** The five the lead names (its mail of 5:03 AM MT, (a)), by the name each is laid under. */
+const FIVE = ['bar.escape.track', 'bar.groove.track', 'icon.castle', 'icon.coin', 'icon.crossed_swords'];
+/** "With its well mask": the one of the five whose mask the lead names; the other track has a well too. */
+const TRACKS = ['bar.escape.track', 'bar.groove.track'];
+/**
+ * "No wider": a stretch of a picture holds its widest judged draw rounded up to a whole px, and at most one px
+ * past that. (The one px: a picture is made at one scale, the one that brings its HEIGHT to a whole px, so a
+ * width rounded up from that scale may pass the width rounded up from the draw by one.)
+ */
+const OVER_PX = 1;
+/**
+ * "The same design", as far as a measure holds it (the test's own floors, no number of the game): the made
+ * picture laid on the record's at the record's size. ONE SILHOUETTE: of the px either draws, at least this
+ * share is drawn by both. ONE COLOURING: where both are whole, a channel stands this near the record's on the
+ * mean, of 255. MEASURED at the hand-in (the index, `same`): the lowest shape 0.9113 (the castle), the farthest
+ * colour 35.47 (the castle: its stones lie a px or two from the record's, so px by px it differs more than its
+ * mean does). A take of another design (another icon, a bar of another metal) stands far under these.
+ */
+const SAME_SHAPE = 0.9;
+const SAME_COLOUR = 40;
+/** The take's own proportions (its width over its height) against the record's: within this of one. A whole
+ * picture is laid at the record's proportions to the px, so a take this near is stretched by no more. */
+const STRETCH = 0.1;
+
+type Sides = { left: number; top: number; right: number; bottom: number };
+type Line = [number, number];
+type Numbers = { caps?: [number, number]; well?: number[]; clear_from?: [number, number]; run?: number };
+type Asked = { take: string; take_sha256: string; of: string; of_sha256: string; from: [number, number]; scale: number; widest: { window: string; layout: string; how: string }; by: string; x: Line[]; y: Line[]; size: [number, number]; rows: Record<string, Numbers> };
+type Made = Asked & { file: string; sha256: string; box: number[]; stretch: number; same: { shape: number; colour: number }; tone?: { rule: number[][]; off_before: number; off_after: number }; mask?: { file: string; sha256: string; size: [number, number]; well: number[] } };
+type Part = { file: string; kind: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; slice?: Sides; caps?: [number, number]; well?: number[]; well_mask?: string; run?: number; clear_from?: [number, number]; from?: string; status?: string; take?: string; hold?: string; asked_by?: string[];
+  redrawn?: { from: [number, number]; of: string; of_sha256: string; scale: number; widest: unknown; before: Record<string, unknown>; says: string }; trimmed?: unknown };
+type Built = { register: { parts: Record<string, Part>; originals: Record<string, string> }; files: Map<string, Uint8Array>; faults: string[] };
+
+const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
+const read = <T>(path: string): T | null => (existsSync(join(ROOT, SRC, path)) ? (JSON.parse(readFileSync(join(ROOT, SRC, path), 'utf8')) as T) : null);
+const asked = read<{ redrawn?: Record<string, Asked>; rows: Record<string, unknown>; recut: Record<string, unknown> }>(ASKED);
+const index = read<{ rows: Record<string, Made> }>(REDRAWN);
+const kit = read<{ rows: Record<string, { original?: string; sha256?: string; size?: [number, number]; caps?: [number, number]; well?: number[]; status?: string }> }>('kit.json')!.rows;
+const made = build(ROOT) as Built;
+/** The kit with no picture painted again: every row as the record gives it (its trims as they are). */
+const bare = build(ROOT, { redrawn: {} }) as Built;
+const parts = made.register.parts;
+const pack = JSON.parse(Buffer.from(made.files.get('pack.json')!).toString('utf8')) as { frames: Record<string, { w?: number; h?: number; from?: string[] }>; originals: Record<string, string> };
+const whole = (v: number): number => Math.max(1, Math.ceil(v - HAIR));
+/** The file a name is laid as. */
+const fileOf = (name: string): string => parts[name]!.file;
+
+describe('the five pictures a judged window draws larger than they were cut, painted again', { timeout: READS_MS }, () => {
+  it('have a plan, written from the measure: the five the lead names and no other, each with its kept take', () => {
+    expect(Object.keys(REDRAW).sort()).toEqual(FIVE);
+    expect(asked?.redrawn, `${SRC}/${ASKED} holds no plan of them (run pipeline/art/ui_kit.trim.mjs)`).toBeDefined();
+    expect(Object.keys(asked!.redrawn!).sort()).toEqual(FIVE.map(fileOf).sort());
+    for (const name of FIVE) {
+      const a = asked!.redrawn![fileOf(name)]!;
+      expect(Object.keys(a.rows), `${name}: the one row that draws its file`).toEqual([name]);
+      expect(a.take, name).toBe((REDRAW as Record<string, string>)[name]);
+      expect(a.take.startsWith(TAKES), `${name}: its take lies with the tool's files`).toBe(true);
+      // The take is the tool's file as it came, and the record's picture the file the record's row names: neither moved.
+      expect(sha(readFileSync(join(ROOT, SRC, a.take))), `${name}: ${a.take}`).toBe(a.take_sha256);
+      expect(a.of, name).toBe(`${SRC}/${kit[name]!.original}`);
+      expect(a.of_sha256, name).toBe(kit[name]!.sha256);
+      expect(sha(readFileSync(join(ROOT, a.of))), `${name}: ${a.of}`).toBe(a.of_sha256);
+      expect(a.from, name).toEqual(kit[name]!.size);
+      // None of them is one of the trimmed, nor one cut again from a take: a picture is made once.
+      expect(asked!.rows[fileOf(name)], `${name} is no row of the trims`).toBeUndefined();
+      expect(asked!.recut[name], `${name} is not cut again`).toBeUndefined();
+    }
+  });
+
+  it('the kit builds with no fault, with them and without', () => {
+    expect(made.faults).toEqual([]);
+    expect(bare.faults).toEqual([]);
+  });
+
+  it('each is asked at its widest judged draw and no wider: every stretch between two cuts holds its draw on whole px, and at most a px more', () => {
+    for (const name of FIVE) {
+      const a = asked!.redrawn![fileOf(name)]!;
+      expect(a.scale, `${name}: a judged window draws it larger than it was cut`).toBeGreaterThan(1);
+      expect(a.widest.window.length > 0 && a.widest.layout.length > 0, `${name}: the plan names the window and the layout of its widest draw`).toBe(true);
+      for (const [lines, side] of [[a.x, 0], [a.y, 1]] as [Line[], number][]) {
+        expect(lines[0], name).toEqual([0, 0]);
+        for (let i = 1; i < lines.length; i += 1) {
+          const [was, now] = [lines[i]![0] - lines[i - 1]![0], lines[i]![1] - lines[i - 1]![1]];
+          expect(Number.isInteger(lines[i]![1]) && now >= 1, `${name}: a cut on a whole px`).toBe(true);
+          expect(now, `${name}: a stretch of ${was} px drawn at ${a.scale} holds its draw`).toBeGreaterThanOrEqual(whole(was * a.scale));
+          expect(now, `${name}: a stretch of ${was} px drawn at ${a.scale} is no wider`).toBeLessThanOrEqual(whole(was * a.scale) + OVER_PX);
+        }
+        expect(lines[lines.length - 1]![0], name).toBe(a.from[side]);
+        expect(lines[lines.length - 1]![1], name).toBe(a.size[side]);
+      }
+      // Its height is its draw to the px: the scale of the game is by the height of a plate, and of an icon's box.
+      expect(a.size[1], `${name}: its height`).toBe(whole(a.from[1] * a.scale));
+    }
+  });
+
+  it('each ships at the size the plan asks, the made file byte for byte, made of its take: and the index holds the plan as it stands', () => {
+    expect(index, `${SRC}/${REDRAWN} (run ${SRC}/redrawn/make.py)`).not.toBeNull();
+    expect(Object.keys(index!.rows).sort()).toEqual(Object.keys(asked!.redrawn!).sort());
+    for (const name of FIVE) {
+      const file = fileOf(name);
+      const [a, m] = [asked!.redrawn![file]!, index!.rows[file]!];
+      for (const k of Object.keys(a) as (keyof Asked)[]) if (k !== 'rows') expect(m[k], `${name}: ${k} of the index is the plan's`).toEqual(a[k]);
+      const ships = made.files.get(file);
+      expect(ships, `${file} ships`).toBeDefined();
+      expect(sizeOf(ships!, file), `${file} as it ships`).toEqual(a.size);
+      expect(Buffer.from(ships!).equals(readFileSync(join(ROOT, SRC, m.file))), `${file} is the made file, byte for byte`).toBe(true);
+      expect(sha(ships!), file).toBe(m.sha256);
+      // Before, it shipped the record's file, byte for byte.
+      const was = bare.files.get(file)!;
+      expect(sizeOf(was, file), `${file} before`).toEqual(a.from);
+      expect(Buffer.from(was).equals(readFileSync(join(ROOT, a.of))), `${file} was ${a.of}`).toBe(true);
+      // More px than the record's cut had, each way.
+      expect(a.size[0] > a.from[0] && a.size[1] > a.from[1], `${name}: ${a.size.join(' x ')} against ${a.from.join(' x ')}`).toBe(true);
+    }
+  });
+
+  it('each is the same design by measure: one silhouette and one colouring with the record\'s, from a take of the record\'s proportions', () => {
+    for (const name of FIVE) {
+      const m = index!.rows[fileOf(name)]!;
+      expect(m.same.shape, `${name}: the px both draw, of the px either draws`).toBeGreaterThanOrEqual(SAME_SHAPE);
+      expect(m.same.colour, `${name}: a channel's mean difference from the record's, of 255`).toBeLessThanOrEqual(SAME_COLOUR);
+      expect(Math.abs(m.stretch - 1), `${name}: the take's proportions against the record's`).toBeLessThanOrEqual(STRETCH);
+      // A plate's colours are set to the record's by one rule, and stand nearer the record's for it.
+      if (TRACKS.includes(name)) { expect(m.tone, name).toBeDefined(); expect(m.tone!.off_after, name).toBeLessThanOrEqual(m.tone!.off_before); }
+      else expect(m.tone, `${name}: an icon is left as painted`).toBeUndefined();
+    }
+  });
+
+  it('every row of them gives its size and its cuts in the made file\'s px, each cut where the plan lays it, says what the record\'s row held, and is a working picture', () => {
+    for (const [name, row] of Object.entries(parts)) {
+      const before = bare.register.parts[name]!;
+      // A row whose picture is not painted again is the row it was, whole, and ships the file it shipped.
+      if (!FIVE.includes(name)) {
+        expect(row, `${name} is not painted again`).toEqual(before);
+        expect(Buffer.from(made.files.get(row.file)!).equals(Buffer.from(bare.files.get(row.file)!)), `${name}: ${row.file} ships as before`).toBe(true);
+        continue;
+      }
+      const a = asked!.redrawn![row.file]!;
+      // But for its px, its take and its status, the row it was: its kind, a number in pt, who asks it, when it is held.
+      const MOVED = ['size', 'frame', 'redrawn', 'status', 'take', 'from', ...(TRIM_PX as string[])];
+      const rest = (r: Part): Record<string, unknown> => Object.fromEntries(Object.entries(r).filter(([k]) => !MOVED.includes(k)));
+      expect(rest(row), `${name}: but for its px, its take and its status, the row it was`).toEqual(rest(before));
+      expect(row.trimmed, `${name} is no trimmed picture`).toBeUndefined();
+      for (const k of TRIM_PX as string[]) {
+        const was = (before as unknown as Record<string, unknown>)[k];
+        expect(row.redrawn?.before[k], `${name}: ${k} as it was`).toEqual(was);
+        expect((row as unknown as Record<string, unknown>)[k] === undefined, `${name}: ${k} is given where it was`).toBe(was === undefined);
+      }
+      const [w, h] = a.size;
+      expect(row.size, name).toEqual(a.size);
+      expect(row.frame, name).toEqual({ x: 0, y: 0, w, h });
+      expect(row.redrawn?.from, name).toEqual(a.from);
+      expect(row.redrawn?.of, name).toBe(a.of);
+      expect(row.redrawn?.of_sha256, name).toBe(a.of_sha256);
+      expect(row.redrawn?.scale, name).toBe(a.scale);
+      expect(row.redrawn?.widest, name).toEqual(a.widest);
+      // It is traced to its take, the tool's file, in the row and in the register's originals; the record's word
+      // of how far it is judged stands as what it was, and the row's own says a working picture.
+      expect(row.take, name).toBe(a.take);
+      expect(row.from, name).toBe(`${SRC}/${a.take}`);
+      expect(made.register.originals[row.from!], name).toBe(a.take_sha256);
+      // The row `npm run marks` reads names what it is made of: the take; and the record's picture too where its
+      // colours were set to the record's (a plate's: the rule is read on the record's pixels). The record's file
+      // stays an original of the pack either way.
+      const frame = pack.frames[`${name}/whole`]!;
+      expect(frame.from, `${name}: the pack's frame`).toEqual(index!.rows[row.file]!.tone ? [row.from, a.of] : [row.from]);
+      expect([frame.w, frame.h], name).toEqual(a.size);
+      expect(pack.originals[row.from!], name).toBe(a.take_sha256);
+      expect(pack.originals[a.of], name).toBe(a.of_sha256);
+      expect(before.from, name).toBe(a.of);
+      expect(row.redrawn?.before.status, name).toBe(before.status);
+      expect(row.redrawn?.before.status, name).toBe(kit[name]!.status);
+      expect(row.status, name).toBe(REDRAWN_STATUS);
+      expect(row.redrawn?.says ?? '', name).toContain('NOT APPROVED');
+      expect(row.redrawn?.says ?? '', name).toContain('generated by a machine');
+      const at = (lines: Line[], v: number): number => lines.find(([was]) => was === v)![1];
+      if (before.caps) {
+        const c = before.caps;
+        expect(row.caps, `${name}: its caps`).toEqual([at(a.x, c[0]), w - at(a.x, a.from[0] - c[1])]);
+        for (const v of row.caps!) expect(Number.isInteger(v) && v >= 1, `${name}: a cap of a whole px`).toBe(true);
+        expect(row.caps![0]! + row.caps![1]!, `${name}: a run is left between its caps`).toBeLessThan(w);
+        if (typeof before.run === 'number') expect(row.run, `${name}: its run`).toBe(w - row.caps![0]! - row.caps![1]!);
+      }
+    }
+  });
+
+  it('a track of them ships the mask of its well read on the made picture, of the made picture\'s size, and its row gives that mask\'s bounds', () => {
+    for (const name of FIVE) {
+      const row = parts[name]!;
+      const m = index!.rows[row.file]!;
+      expect(m.mask !== undefined, `${name}: a mask where the record's row has a well, and nowhere else`).toBe(Array.isArray(kit[name]!.well));
+      expect(TRACKS.includes(name), name).toBe(m.mask !== undefined);
+      if (!m.mask) { expect(row.well_mask, name).toBeUndefined(); continue; }
+      const ships = made.files.get(row.well_mask!);
+      expect(ships, `${name}: ${row.well_mask} ships`).toBeDefined();
+      expect(Buffer.from(ships!).equals(readFileSync(join(ROOT, SRC, m.mask.file))), `${name}: its mask is the made file, byte for byte`).toBe(true);
+      expect(sha(ships!), name).toBe(m.mask.sha256);
+      expect(sizeOf(ships!, row.well_mask!), `${name}: the mask's size is the picture's`).toEqual(row.size);
+      expect(m.mask.size, name).toEqual(row.size);
+      expect(row.well, name).toEqual(m.mask.well);
+      expect(row.well!.every((v) => Number.isInteger(v) && v >= 1), `${name}: a rim all round its well`).toBe(true);
+      expect(row.well![0]! + row.well![2]! < row.size[0] && row.well![1]! + row.well![3]! < row.size[1], `${name}: its well inside its picture`).toBe(true);
+      // The record's well stands as what it was; the made well is no nearer the edge than the record's, at the made scale's floor.
+      const was = row.redrawn!.before.well as number[];
+      expect(was, name).toEqual(kit[name]!.well);
+      for (let i = 0; i < was.length; i += 1) expect(row.well![i]!, `${name}: side ${i} of its well, in more px than the record's`).toBeGreaterThanOrEqual(was[i]!);
+    }
+  });
+
+  // THIS TEST'S TIME: a limit of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT). The script's check makes the
+  // pixels and encodes nothing (as trim/make.py's).
+  const REDRAWN_CHECK_MS = READS_MS;
+  const pillow = spawnSync('python3', ['-c', 'import PIL, numpy'], { encoding: 'utf8' }).status === 0;
+  it.skipIf(!pillow)('the kit\'s own script finds every made picture and mask whole, pixel for pixel, where python3 with Pillow answers', () => {
+    const ran = spawnSync('python3', [join(ROOT, SRC, 'redrawn/make.py'), '--check'], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
+    expect(ran.status, `${ran.stdout}${ran.stderr}`).toBe(0);
+    expect(ran.stdout).toContain('whole');
+  }, REDRAWN_CHECK_MS);
+});

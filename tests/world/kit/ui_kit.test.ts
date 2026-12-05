@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, REDRAWN_STATUS, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 import { licencesBesideFonts } from '../../../tools/lib/outside.mjs';
 
@@ -60,11 +60,15 @@ const files = made.files as Map<string, Uint8Array>;
  * file it is made of). The tests here that hold a picture to its original, to its take or to another picture
  * hold the file the kit shipped before the trim: `asCut` is that file, and the shipped one where no trim is.
  */
-const untrimmed = build(ROOT, { trim: {} }).files as Map<string, Uint8Array>;
+const untrimmed = build(ROOT, { trim: {}, redrawn: {} }).files as Map<string, Uint8Array>;
 type Trimmed = { trimmed?: { from: [number, number] } };
-const asCut = (row: { file: string }): Uint8Array | undefined => ((row as Trimmed).trimmed === undefined ? files : untrimmed).get(row.file);
-/** The size a row's picture was cut at: its own, or what its row says it was before the trim. */
-const sizeCut = (row: { size: [number, number] }): [number, number] => (row as Trimmed).trimmed?.from ?? row.size;
+/** A PICTURE PAINTED AGAIN LARGER (KIT 34) says `redrawn` on its row, with the record's picture (`of`), the size
+ * that was cut at (`from`) and what the record's row held (`before`): as cut, it is the record's file too
+ * (tests/world/kit/ui_kit.redrawn.test.ts holds the made picture and its row). */
+type Redrawn = { redrawn?: { from: [number, number]; of: string; before: Record<string, unknown> } };
+const asCut = (row: { file: string }): Uint8Array | undefined => ((row as Trimmed).trimmed === undefined && (row as Redrawn).redrawn === undefined ? files : untrimmed).get(row.file);
+/** The size a row's picture was cut at: its own, or what its row says it was before the trim or before it was painted again. */
+const sizeCut = (row: { size: [number, number] }): [number, number] => (row as Trimmed).trimmed?.from ?? (row as Redrawn).redrawn?.from ?? row.size;
 /** The height a piece cut again from its take is made at (assets-src/ui-kit/trim/asked.json, `recut`: its widest draw). */
 const recutHigh = (name: string): number => (JSON.parse(readFileSync(join(ROOT, SRC, 'trim/asked.json'), 'utf8')) as { recut: Record<string, { high: number }> }).recut[name]!.high;
 const codeStates = Object.keys(JSON.parse(readFileSync(join(ROOT, 'src/data/ui/styles.json'), 'utf8')).states).filter((k) => !k.startsWith('_'));
@@ -227,7 +231,11 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       // (A row by code names no asker: it says who waits for it, and nothing once a carried layout names it.)
       if (named) { if (file !== null) expect(row!.asked_by ?? [], name).toContain(BOSS_SCREEN); expect(row!.awaited_by, name).toBeUndefined(); }
       else { if (file !== null) expect(row!.asked_by ?? [], name).toEqual([]); expect(row!.awaited_by, name).toEqual([BOSS_SCREEN]); }
-      expect(row!.status, name).toBe(taken!.status);
+      // (A picture painted again larger, KIT 34, is a working picture Brandon has not seen: its row says so, and
+      // holds the record's word beside it as what it was.)
+      const larger = (row as Redrawn).redrawn;
+      expect(larger?.before.status ?? row!.status, name).toBe(taken!.status);
+      if (larger) expect(row!.status, `${name}: painted again, a working picture`).toBe(REDRAWN_STATUS);
       if (file === null) {
         // The ramp by code: no picture; the record's own words that call it a proposal ride on the row.
         expect(taken!.by_code, name).toBe(true);
@@ -251,9 +259,10 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       expect(row!.not_a_part, name).toBe(file.startsWith('drafts/') ? taken!.source : undefined);
       // A studded run keeps the record's unit and stud, as they stand.
       // (A trimmed row gives them in its made file's px and says what they were: `trimmed.before`.)
-      const was = ((row as { trimmed?: { before?: Record<string, unknown> } }).trimmed?.before ?? {});
+      // (So does a row painted again larger: `redrawn.before`; its `from` is its take, and `redrawn.of` the record's file.)
+      const was = ((row as { trimmed?: { before?: Record<string, unknown> } }).trimmed?.before ?? larger?.before ?? {});
       for (const k of ['unit', 'stud', 'run', 'caps', 'clear_from'] as const) expect(was[k] ?? (row as Record<string, unknown>)[k], `${name}: ${k}`).toEqual((taken as Record<string, unknown>)[k]);
-      expect(row!.from, name).toBe(`${SRC}/original/${file}`);
+      expect(larger?.of ?? row!.from, name).toBe(`${SRC}/original/${file}`);
       expect(files.get(row!.file), `${name}: ${row!.file} does not ship`).toBeDefined();
       const shipped = asCut(row!);
       expect(Buffer.from(shipped!).equals(original), `${name}: the file as cut is not its original byte for byte`).toBe(true);

@@ -1,5 +1,5 @@
 {
-  "note": "Written by `python3 assets-src/ui-kit/redrawn/make.py`; never by hand. Every picture of trim/asked.json `redrawn` painted again larger: `file` in this folder with its sha256, made of the kept take `take` (the tool's file, untouched) for the record's picture `of` (untouched). `box`: the drawn box of the take, in its px. `stretch`: the take's width over its height against the record's. `tone`: where the made picture's colours were set to the record's, the one rule laid on every pixel (`rule`: for each channel of the record, the weights of the made picture's red, green and blue and a constant), the mean of the shape before and after and the record's, and the mean difference from the record before and after, of 255. `mask`: the well of a track, read on the made picture by the record's measure (wells/wells.json `measure`), with its bounds. `rows` are the numbers of each row that draws the picture, in the made file's px. The rest is the plan's own (pipeline/art/ui_kit.trim.mjs).",
+  "note": "Written by `python3 assets-src/ui-kit/redrawn/make.py`; never by hand. Every picture of trim/asked.json `redrawn` painted again larger: `file` in this folder with its sha256, made of the kept take `take` (the tool's file, untouched) for the record's picture `of` (untouched). `box`: the drawn box of the take, in its px. `stretch`: the take's width over its height against the record's. `tone`: where the made picture's colours were set to the record's, the one rule laid on every pixel (`rule`: for each channel of the record, the weights of the made picture's red, green and blue and a constant), the mean of the shape before and after and the record's, and the mean difference from the record before and after, of 255. `same`: how near the made picture stands to the record's, laid on it at the record's size: `shape`, the px both draw over the px either draws; `colour`, the mean difference of a channel where both are whole, of 255. `mask`: the well of a track, read on the made picture by the record's measure (wells/wells.json `measure`), with its bounds. `rows` are the numbers of each row that draws the picture, in the made file's px. The rest is the plan's own (pipeline/art/ui_kit.trim.mjs).",
   "rows": {
     "kit/bar.escape.track.png": {
       "take": "original/takes/bar_escape_track_t1.png",
@@ -113,6 +113,10 @@
         ],
         "off_before": 12.1,
         "off_after": 11.08
+      },
+      "same": {
+        "shape": 0.9966,
+        "colour": 11.35
       },
       "file": "redrawn/bar.escape.track.png",
       "sha256": "7503236a8aeef024d401a33243a071d0876ef89fd2179f6238f5144a7eb76d0a",
@@ -264,6 +268,10 @@
         "off_before": 20.08,
         "off_after": 8.06
       },
+      "same": {
+        "shape": 0.9994,
+        "colour": 8.45
+      },
       "file": "redrawn/bar.groove.track.png",
       "sha256": "663dd0a6d77e1ea104f817c921232dac5eb911a74faee6523e49a1cc1cdb3d17",
       "mask": {
@@ -351,6 +359,10 @@
         1175
       ],
       "stretch": 0.9249,
+      "same": {
+        "shape": 0.9113,
+        "colour": 35.47
+      },
       "file": "redrawn/icon.castle.png",
       "sha256": "544f8e85b592f4904ff06d3bba1c24fd5d6b76afee9f9fb2312ab2628095068e"
     },
@@ -404,6 +416,10 @@
         1045
       ],
       "stretch": 1.02,
+      "same": {
+        "shape": 0.9713,
+        "colour": 33.43
+      },
       "file": "redrawn/icon.coin.png",
       "sha256": "d383c6123b640ff1c0b8269ec30d9a951a9f4ddab0969359a81c2fa5c7ede42f"
     },
@@ -457,6 +473,10 @@
         1181
       ],
       "stretch": 1.0231,
+      "same": {
+        "shape": 0.9469,
+        "colour": 18.2
+      },
       "file": "redrawn/icon.crossed_swords.png",
       "sha256": "cd1d8069dde67b4073dfa5be24222cadbbc0aae683b101c71796b4d9cf126364"
     }
