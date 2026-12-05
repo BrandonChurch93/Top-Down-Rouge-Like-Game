@@ -3,6 +3,24 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-W: THE TABLE AT THE GATE MADE ANEW ON T45'S DATA SET (Dec 5, 2026, 1:24 AM MT)
+
+The lead's ruling of 12:51 AM MT: from T45 on the riders' table at the gate, bots/out/LA1.1.md, is made anew by
+the riders at every cut whose data set moves. This commit is one child of RIDERS-V 108ca783: the table and this
+entry. src/data/MANIFEST.json does not move.
+
+MEASURED, 12:52:32 to 1:23:18 AM MT on 108ca783 (data set 0f26f690), `node bots/run.mjs --level LA1.1 --seeds 20
+--out bots/out/LA1.1.md`: exit 0, "bots: PASS  60 of 60 rides reached an end without error; the table was not
+compared (no --check)", 1,842.8 s of wall time. NOT ALONE to 1:05:13 AM: the replay proof, tsc and two test files of
+RIDERS-V ran beside it (the lead's yes of 12:54 AM); the table reads no clock.
+
+MEASURED by a diff of the table against bots/gate/LA1.1-before-the-pack-mend.md (main f66c178e, data c3806d43),
+commits taken out: two lines differ of 285: line 3 (the data set) and line 193, the count of the event bossBeat
+(303, 303, 186 over all rides and 14, 14, 9 a ride; before 256, 256, 155 and 12, 12, 7.5). Every reading of the 33
+rows, every clear and every time stands: cleared none 19 of 20, expected 19 of 20, all 20 of 20.
+
+NOT DONE: `npm run bots -- --check` on this commit (it rides the 60 again); run after it and mailed.
+
 ## RIDERS-V: THE THREE STORED RIDES MADE ANEW ON T45'S CUT (Dec 5, 2026, 12:52 AM MT)
 
 The lead's order of 12:46 AM MT: the stored rides of replays/ made anew as ONE child of origin/trial/t45
