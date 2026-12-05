@@ -6,6 +6,53 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### The larger cut of an item's picture (the lead's finding of 9:09 AM MT) and O1456, on the branch, not yet the T48 sha (Dec 5, 2026, 9:25 AM MT)
+
+ASKED by the lead's mail of 9:09 AM MT, point (5): on the iPad and the upright phone the new card's well of
+evolution_m3 and fusion_m3 is empty in the game's own stills; "is it the stills moment ... or does the game not
+draw it there; whose piece it is; is a row of the owed map already open for it".
+
+- WHAT IT IS (MEASURED by a read of the committed files, counted by `tests/ui/item-art-cut.test.ts`): where a
+  picture's box asks more than the first cut holds, the composing names a larger cut of the same piece
+  (research/round7/compose/dk/art.py l.39: `f'{pid}_{max_px}.webp'`). 31 places in 27 files name one:
+  `evolved_sunderlance_1280` (16), `comet_flail_1280` (9), `unbroken_charge_1280` (6), in evolution m3 (iPad,
+  upright phone) and m4 (upright phone), fusion m3 and m4 the same, and evolve_fuse_choice (the upright phone's two
+  single choices; choice_two_changes of the computer and the iPad). `itemOf` of `src/ui/item-art.ts` (mine)
+  knew the id alone, so the composer told the painter no file: the plain plate stood. Not the still's moment, not
+  the layout, not the kit's pack.
+- A LIVE RIDE WAS NOT TOUCHED BY IT (MEASURED, `tests/ui/reveal-art.test.ts`, 9 of 9 green BEFORE the cure): the
+  binders of the three screens name the made thing's own file (`<id>.webp`) over the sample's name, so at the
+  choice, on the new card (Moment 3) and on the card at rest (Moment 4) the painter is told the file in the four
+  windows. The empty well was met where the file's sample is shown unbound: the stills' door (`openScreen`).
+- NO ROW of work/OWED.md on origin/main 5c604899 names it (a search for `_1280`; MEASURED: no line).
+- CURE: `d4e46513` RED (2 of 5 red: "each is told as its item", "the composer tells the painter the item's own
+  file for each"), `575d9cad` GREEN: `itemOf` takes a larger cut of an item for the item (the id first, then the
+  id without the cut's tail; the site keeps one file an item, pipeline/art/PACK.md). No layout, no binder moved.
+- MEASURED: item-art-cut 5 of 5, reveal-art 9 of 9; tests/ui whole with tests/app/{item-binding, ride-pictures,
+  card-fit, reveal} and tests/world/sheets/items: 163 files, 162 passed, 1 failed; 2,084 tests, 2,081 passed,
+  2 skipped, 1 failed (`tests/ui/supplies-art.test.ts`, "each has its file in the site": the two files the
+  sheets' painter brings after T47 lands); 416.37 s; tsc 0; `npm run build` exit 0 on 575d9cad. item-art.test's
+  count of places rose from 10,705 to 10,736 (the 31).
+- SEEN (scratch, not committed): stills by the capture's door of builds of 4fe4fdb0 and 575d9cad, the iPad and
+  the upright phone, evolution_m3 and fusion_m3: a script proved each pair differs (42,469 to 108,023 pixels, all
+  in the card's box); the weapon stands in the well after.
+- SEEN BESIDE IT, NOT MINE: the files of the reveal hold `PLACEHOLDER vortex`, `PLACEHOLDER flash`, `PLACEHOLDER
+  rays` (24 files each; a box of purple with a bright rim round the card), and no binder hides them (a search of
+  src for the names: none). Whose: the reveal's binders are G's (O512), the effects the effects painter's.
+
+THE WORLD MAP ON A PHONE (point (6a)), by a READ of src/app/game.ts and src/ui/compose.ts, no test and no probe:
+the map opens AT REST every time the screen is entered (the kept places are emptied on a new screen, game.ts
+l.463 to l.471; compose reads `options.scroll?.[name] ?? 0`, l.1229; the file's own `scroll` is the sample's and
+is not read). It is moved to a control only when the keys' or the pad's focus comes to it (l.556 to l.566; never
+for a touch), or by a drag, a wheel or the bar. LR501: "A land is always picked: on entry the knight's land":
+picked, but out of sight on the upright phone from the fourth land on (the file's window holds two plaques whole
+and the third in part). Owner: G (`src/app/game.ts`).
+
+O1456 (on the branch, in the same T48 sha if the painter's files have come): `f476e9b5` RED,
+`463f7ee3` GREEN: `SUPPLY_KINDS`, `supplyOf`, `SUPPLY_IDS` in `src/ui/item-art.ts`; `src/ui/binders/level_up.ts`
+names the two by `supplyOf`; the files `public/assets/items/pickup_heal.webp` and `pickup_gold.webp` are the
+sheets' painter's (its yes of 8:51 AM MT, after T47 lands). The ride's list (src/app/ride-list.ts) is G's, asked.
+
 ### The turn and the lines (K2, K1, K3 of O1280) and the moved grounds (O1488), ONE sha for T48 (Dec 5, 2026, 8:44 AM MT)
 
 ORDERED by the lead's rulings of Dec 5, 4:22 AM MT (order K2, K1, K3, "each red first, each its own commit, ONE
