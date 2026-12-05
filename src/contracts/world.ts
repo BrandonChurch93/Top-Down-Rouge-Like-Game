@@ -525,6 +525,21 @@ export interface WorldSink {
    */
   picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
   /**
+   * A frame's SHAPE in one colour, made at the draw (the scene's builder's ask of Dec 4, 2026, 6:50 PM MT,
+   * built on its own sink for the flash of a struck body, the lead's order of 1:21 PM MT; the lead's ruling
+   * of 6:52 PM MT: the scene's own name and form): the frame's own alpha in the colour `colour` (0xRRGGBB,
+   * as `add` and `wash` name it) at the strength `alpha`, laid where and as `picture` lays the frame: the
+   * same frame by its name in the register, the same place, size, mirror, turn and anchor, and `add` as
+   * there. The numbers are `picture`'s own in `picture`'s order; where `picture` takes a tint, this takes
+   * the one colour every painted px of the frame is laid in, each at its own alpha times `alpha`. Nothing
+   * of the frame's own colours is seen. No picture is made of it and none is kept. A frame the register
+   * does not hold is not drawn.
+   * Absent: this sink cannot make it (a sink that measures; a sink that cuts a picture), and a painter then
+   * lays its stored frame by `picture`, as it did before the word. A painter asks `sink.shapeOf` before it
+   * calls it and never takes its absence for a fault.
+   */
+  shapeOf?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
+  /**
    * A part of the wash of a mark that hurts the rider (kit/REQUESTS.md R28; game-plan/GAME-PLAN-settings.md,
    * "Marks that overlap"): the numbers of `add`, laid in the same place of the order, and counted. All the
    * wash parts one thing lays in one picture are one wash, however they lie over each other. The one who
