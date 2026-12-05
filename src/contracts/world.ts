@@ -241,6 +241,17 @@ export interface WorldItem {
    * `how` 'shattered', src/sim/contract/events.ts; until the field sends it, the scene's own reading: it
    * ended before its time, a Skylord's block by its fight's word) and 'spent' on every other end. `since`,
    * `until`, `stateSince` and `hole` absent.
+   * BUT A ROW (a barrier with a spine: `x2`, `y2` not 0, 0) that ended before its time SINKS WHERE IT
+   * STOOD (the scene's builder's words of Dec 5, 2026, 12:02 PM MT, as sent): its kept item is listed as
+   * (A) is, `form` '', among the bodies by its ground anchor in the place of the order it stood in, ONLY
+   * where a painter answers for the look, from the tick it went for the ticks of the sinking (a named
+   * count: the floors' PIKE_SINK_TICKS once it is on main; until then the scene's show of a gone barrier)
+   * and no longer. `brokenAt` that tick, `state` 'shattered', `t` the share of the sinking that is spent
+   * (0, towards 1). It gives way to nothing (the scene's own item says no `gives`: src/scenes/level/
+   * kinds.ts; this item has no such word) and no foot (B) is listed for it. `since`, `until`, `stateSince`
+   * and `hole` absent. A round block that shattered and every barrier whose time ran out lie flat as (C)
+   * says. Until the field sends barrierEnded every row that left the field's list before its `until`
+   * sinks so; with `how` told, 'shattered' sinks and 'lowered' is drawn as spent.
    * (D) FALLING (the block of a Block Drop, from the strike's first tick to the tick it lands): `form`
    * 'falling' AND `state` 'falling', over every body and the shots, ONLY where a painter answers for
    * (solid, barrier, falling) that is not the look's own. `stateSince` the strike's first tick, `until` the
