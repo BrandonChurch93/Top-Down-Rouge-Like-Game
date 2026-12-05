@@ -1,5 +1,99 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 33, built on main 5c604899 (T46 landed), for T48: the lines that wait on a call of the app or of the scene as a made list that only falls (rows O361, O1482; F1), and the contract's closed lists held with no ride (row O362) (Dec 5, 2026; written 8:51 AM MT)
+
+NOT HANDED IN YET: the lead, 7:03 AM MT, "SOUND 33 after the landing, for T48". It is merged with T47's landed
+main and measured there before its sha is mailed; that goes in a section above this one.
+
+The orders. The cards and chests builder's line of 5:39 AM MT (F1): "THIRTEEN CUES OF THE SHOWS HAVE A ROW OF
+THE PAIRING AND NO SENDER ... the app calls sounds.app with four moves only, panelOpens, destructiveConfirm,
+resume, pause". My pick to the lead (6:01 AM MT): "a made list of the app's cues no call of src/app asks for,
+by a tool of the sounds, that only falls, as owed.json does for the bosses". The lead, 6:08 AM MT: "YES, a made
+list by a tool of the sounds that only falls, after the cut, for T48." The second half is mine, unordered: the
+red of 6:28 AM MT (the Splitter's `split`, found only when a pack moved the rides) is closed for its kind.
+
+Commits over SOUND 32b (0a5c80e9): 34a3e99c (RED: callers.test), 04c19b11 (the list by the tool), 02eaf63e
+(the contract's beats held with no ride), f27d07bd (deaf.json by the tool: its note), 77dcc7b5 (the statuses a
+weapon lays; deaf.json by the tool, 14 words to 15), and this report. Four files move: tests/sound/callers.test.ts
+and tests/sound/owed-calls.json (new), tests/sound/deaf.test.ts, tests/sound/deaf.json. No file of src moves.
+src/data/MANIFEST.json does not move.
+
+WHAT IT HOLDS:
+- tests/sound/callers.test.ts (5 tests; limit SOUND_TEST_LIMIT_MS): every .ts and .tsx file under src/ outside
+  src/sound is read as text. A call of the app is `.app('<move>')` or `.app('<move>', <key>)`; a key not
+  written as a string is taken as every key of its move. A call of the scene is `.scene(` with
+  `takeSignals()` in its brackets, taken as every line of the scene. A line of the pairing whose trigger is
+  the app's or the scene's (src/sound/triggers.ts, `sourceOf`) and that no call sends must stand on the list;
+  a listed line that a call sends now, or that is no line of the pairing now, is a red that says "Remove it".
+  A red control with made-up source texts. Red first on 34a3e99c: 1 failed, 4 passed (no list yet).
+- tests/sound/owed-calls.json, by the tool (SOUND_CALLS_WRITE=1 npx vitest run tests/sound/callers.test.ts;
+  it only lowers; to add, the file is removed first): 77 of the app's 81 lines (app.screen 12, app.mountWon
+  11, app.stablePick 9, app.press 9, app.chestShow 8, app.purchase 4, app.resultsLine 3, app.equip 3,
+  app.goldCount 2, app.evolveShow 2, app.landOpens 2, app.codex 2, app.select 2, and one each of
+  app.bestiaryReveal, app.weaponRevealed, app.readyMark, app.notice, app.focusMove, app.saveFailed,
+  app.taskDone, app.newMark) and the scene's 20 of 20 (scene.propInView). The thirteen of F1 are among them:
+  R003; R004, R005, R014, R015, R016, R019, R020, R021; R017, R018; R024, R025. What is called today: 9 calls
+  in one file (src/app/core.ts), four moves: panelOpens, resume, destructiveConfirm, pause; no call hands the
+  scene's `takeSignals()` to the sitting's count.
+- tests/sound/deaf.test.ts (10 tests, 7 before): the words of three closed lists of the contract
+  (src/sim/contract/events.ts: ATTACK_BEATS 6, ENEMY_BEATS 13, LAID_STATUSES 7) are held with no ride. A word
+  of a list that no line of the pairing, of the ends or of the elite forms names anywhere is a strange word as
+  a ride's is, at its trigger and the part of the key the sound puts it in (read from src/sound/triggers.ts),
+  and must stand on tests/sound/deaf.json; the tool writes the rides' words and these together. No line may
+  name a word of these three keys that the contract cannot send. A red control strikes one named word of each
+  list out of every line and finds it, and no other.
+  Three words are found so: `attackBeat 3 preview` and `enemyBeat 2 split` (both listed before, by a ride's
+  luck), and `statusLaid 1 root`, which no ride sent: the plan gives Root no cue of its own (STATED, read:
+  game-plan/SOUND.md l.304, W030, "roots what it catches", is the snare's own snap; the data's table hangs a
+  cue on bleed, burn, chill, freeze, shock and rot). It is listed now, so a ride that carries Iron Snares is
+  no red at a join.
+- tests/sound/deaf.json, by the tool, the file removed first for the added word: 15 words (13 of main's rides,
+  `enemyBeat 2 split`, `statusLaid 1 root`), 2 cards.
+
+MEASURED (each run with nothing beside it but the runs named with it; none is a whole run):
+- 04c19b11 (the caller list alone): quick list 6:56:25 to 7:03:23 AM MT, 19 files, 157 passed, 415.78 s; tsc 0.
+- The caller list on the scratch join 04c19b11 + trial/t47 967c5937 (tree 969bb497, never committed):
+  7:15:25 to 7:45:13 AM MT: tsc 0; quick list 19 files, 157 passed, 523.29 s; SOUND_DEEP=1 deaf.test 7
+  passed, 1,261.05 s, 64 rides, 14 words on the rides, 14 listed. callers.test there: 5 passed, the same 77
+  and 20 (503 files of src read).
+- The contract's beats, red: with SOUND 32's list of 13 words on main's own rides, no switch, 7:47:33 to
+  7:53:35 AM MT: 1 failed, 9 passed, `enemyBeat 2 split`, 359.51 s. The tool 7:53:47 to 8:12:50 AM MT: exit
+  0, 1,141.23 s. SOUND_DEEP=1 with the tool's file, 7:55:17 to 8:13:58 AM MT (beside the tool): 10 passed,
+  1,118.65 s. f27d07bd: quick list 8:14:26 to 8:21:25 AM MT, 19 files, 160 passed, 416.93 s; tsc 0.
+- The statuses, red: with the list of 14 words, no switch, 8:23:17 to 8:29:32 AM MT (beside the tool and the
+  deep file): 1 failed, 9 passed, `statusLaid 1 root`, 372.63 s. The tool, the file removed first, 8:23:17 to
+  8:42:23 AM MT: exit 0, 1,143.72 s. SOUND_DEEP=1 with the tool's file, 8:24:47 to 8:43:30 AM MT: 10 passed,
+  1,120.69 s; 64 rides, 13 words on the rides, 3 words of the contract's lists no line names, 15 listed.
+- 77dcc7b5: tsc 0; quick list 8:43:56 to 8:51:02 AM MT: 19 files, 19 passed; 160 tests, 160 passed; 424.41 s.
+
+NOT RUN: the whole npm test and the build on any of these revs (no file of src moves; tests/sound alone
+moves). Nothing on T47's landed main: it has not landed at the writing. The reds of the two lists are
+measured with the older list put in place, not committed as a red rev: the list that makes them green was
+already on the branch.
+
+PICKS: 1 new, 36 stand.
+- tests/sound/callers.test.ts, head: the plan names no way to hold a call of the app to the pairing
+  (game-plan/SOUND.md section 5.3 names the triggers only). Taken: a read of the source, not a ride of the
+  app. It does not see a move handed to `.app(` in a name and not in a string (its lines would stay listed
+  though sent), and it counts a call that is written and never reached as a sender. Easiest to undo: a ride
+  of the app's core that counts what the sitting was asked takes the file's place and the list stands.
+
+NOT DONE:
+- The calls themselves: the sender is the screens' builder's (src/app), 77 lines; the scene's signals are
+  handed over by no call (20 lines; B247 and B668 of owed.json wait on the scene too). The list falls by the
+  tool in the rev that brings a call.
+- E076 and E077 on `enemyBeat <body>|split` (the lead's YES of 7:03 AM MT, for T48): the data's move on a row
+  of the mapper's. With it, in the same round and mine: the word leaves deaf.json, and src/sound/low.ts
+  follows, since an elite's fall and its split are two events of one tick (src/sim/enemies/index.ts: `dies`
+  before the kill is sent) and the rate is asked of the fall's moment today (STATED, read).
+- The contract's other words of a key (a body's form, a hit's class, a pickup's kind, a chest's source) are
+  held by the rides alone: no closed list of the contract is theirs, or the sound's lines name words beside
+  it (a pickup's line names gem and coin, PICKUP_KINDS does not).
+- O362 beyond the sample; the Brood's quieter cue (no signal); the gate's SOUND_DEEP step (the tools'
+  builder's).
+
+Free disk: 8.8G (read at the writing).
+
 ## SOUND 32b, on SOUND 32 (1feaffa0, main 5c604899): the Splitter's beat `split` goes on the list of the words the sound has no name for (Dec 5, 2026; written 6:55 AM MT)
 
 The lead's order, 6:28 AM MT: "ONE RED FOR T47 ... tests/sound/deaf.test.ts l.215 fails, 1 case: the word
