@@ -1046,7 +1046,7 @@ try {
         };
         await shoot('bare', null);
         if (a.strayspart !== 'coins') {
-          // --legpiece <part/frame>: another frame of the pack for the knife (a take's sheet beside the quarrel; default the game's LEG_PIECE)
+          // --legpiece <part/frame>: another frame of the pack for the knife (the stand-in or a trial named outright; default what the game lays: the knife where the pack holds it, else the quarrel)
           // THE LEG: the root, the aim into the window's long side; the Fox fled straight away (`straight`) or a radian off it (`turned`)
           const aim = tall ? Math.PI / 2 : 0;
           const root = tall ? at(0, -0.15) : at(-0.15, 0);

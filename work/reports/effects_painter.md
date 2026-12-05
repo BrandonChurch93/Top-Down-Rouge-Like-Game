@@ -1,5 +1,39 @@
 # effects_painter: report (newest on top)
 
+## FX 45, THE KNIFE WIRED AS THE LEG'S PIECE, RED FIRST (the lead's ruling of 4:01 PM MT); NOT A HAND-IN: no whole run yet (written 4:07 PM MT, Dec 5, 2026)
+
+Start 2:32 AM MT, Dec 3; 3695 working minutes at this writing. Takes: 35 made, all `gpt_image_2_6_flare`; none new (the third knife take is not spent and, by the ruling, not to be). Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD'S RULINGS OF 4:01 PM MT (after his looks at FX 42, FX 43, FX 44):
+- FX 42: YES, take 1 is the leg's piece for the Runner's Knife Flick, the leg only (the lanes' shots stay the scene's), FOR T50, red first; the quarrel stays the piece where a pack holds no knife; the sheets builder packs the one frame after this yes (TOLD him, 4:02 PM MT). No third take. No further stills: FX 44 answers it.
+- FX 44: the streak on a pale floor is LEFT; the piece carries the leg. A Phase 3 look row (the lead's): the leg's streak on the palest floor of the game, at play.
+- FX 43: the kegs' reduced flash STAYS as ruled (kept, faint); the row stays for Brandon's eye at play; nothing built. The ring's rim pale under ON and dark under REDUCED and OFF on the strike's first step: the lead asks the scene builder whether it is meant.
+- FX 40, the Great Barrel: not looked at yet; ruled after the cut of T49, not before 5:15 PM. Nothing of it is built, no take.
+- FX 41's whole run and hand-in: on the main T49 lands on, as before.
+- THE LEAD'S NOTE, written here as he asked: FX 42's green was the leg's own quick list (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts), NOT a whole run. The same holds of every figure in this section.
+
+THE BUILD (a file the game loads moved: `src/world/effects/strays.ts`):
+- RED, commit 1ee742de: one new test in `tests/world/effects/strays.test.ts` ("THE KNIFE OF ITS OWN"); MEASURED 1 failed, 18 passed of that file.
+- GREEN: `LEG_KNIFE = 'fx-knife/knife'`; `legPieceOf(book)`: the knife where the pack holds it, the quarrel (`LEG_PIECE`) where it holds none; `flickLeg`'s piece, where none is named, is `legPieceOf(book)`, so the look's painter (`strayPainter('flick_leg', ...)`) lays it too. The places, the way, the shadows and the streak's rule are untouched (the test holds the same places and the same shadows for both pieces); the streak's length and breadth follow the piece's own size as before. No number of the game is typed: the knife's size is the pack's (the part's `shot_body_max_len_L`, read by name by the packer).
+- MUTATION: `legPieceOf` made to answer the knife always: 4 failed, 15 passed (caught); to answer the quarrel always is the red itself.
+- `assets-src/fx-knife/part.waits.json` is `part.json` now (git mv; `cut.py` writes `part.json`); RECIPE.md says so in a new section; ONE row added at the end of ASSETS.md (the piece, kept by the lead's ruling). The pack and `packs.json` are the sheets builder's alone: I committed neither.
+- THE DEV PAGE (not loaded by the game): a leg with no piece named lays what the game lays (`legPieceOf`); the stand-in is shot by `still.mjs --legpiece fx-quarrel/quarrel`.
+
+MEASURED: tsc no output; the quick list 27 files, 453 passed, 0 failed, 2 expected fail (the two as before: the scene hands no `coin_stray` item yet, and one older). No build, no whole run: this is NOT a hand-in.
+
+PROVED ON THE DRAWN STILLS (`assets-src/fx-knife/knife_built_proof.py`, figures in `proof/knife-built-measured.json`; wide, level 1.5, the leg straight and turned, four shares; no new sheet: the picture is the one the lead looked at):
+- the built leg, no piece named, on the pack that holds the knife, against the stills of FX 42's sheet of the knife: 25 stills, 0 px differ in any. The built leg IS the sheet's picture.
+- the built leg against the leg before this build (the quarrel), the 12 stills that hold a piece: every one differs, the least by 305 px, the most by 960 px.
+- the stand-in named outright on the built leg against the leg before this build: 25 stills, 0 px differ.
+- a pack that holds NO knife (an older pack of mine, `/tmp/packD`, no `fx-knife` in any of its four packs): no piece named against the quarrel named outright: 25 stills, 0 px differ; and its pieces alone against its lanes alone: every one differs, the least by 409 px (a piece is laid, not nothing).
+These are figures of my own script on stills of the dev page: MEASURED on the drawn pictures; the rule itself is held by the test above.
+
+THE ROOM OF THE COMMON PACK (the sheets builder, 3:56 PM MT, STATED by him, a sum and not a pack): 232 frames on his T49 sha f691cdc0, ONE sheet of 2048 by 1608 px, 13,172,736 B; with the knife's one frame 233, still one sheet, at most one row more (about +114,688 B) or nothing where it falls into a gap. Under 300. MEASURED by him when he packs it.
+
+THE STAND-IN ENDS WHERE THE PACK HOLDS THE KNIFE: until the sheets builder's pack with `fx-knife/knife` is on main, the game lays the quarrel on the leg as before (TOLD the mapper for his row).
+
+NOT DONE: the whole run and the hand-in (FX 41 and this, one sha, on the main T49 lands on; main is c2535c66 still at this writing); the Great Barrel (the lead's ruling, not before 5:15 PM); the iPad and the sideways phone of the built knife are not shot (the sheet of FX 42 held wide and upright phone); no film.
+
 ## FX 44, A SHEET BEFORE A BUILD: THE KNIFE BESIDE THE QUARREL ON A PALE AND ON A DARK FLOOR, HOW FAR EACH STANDS OFF THE FLOOR MEASURED (written 4:00 PM MT, Dec 5, 2026)
 
 Start 2:32 AM MT, Dec 3; 3688 working minutes at this writing. Takes: 35 made, all `gpt_image_2_6_flare`; none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

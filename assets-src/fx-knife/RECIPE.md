@@ -92,3 +92,11 @@ Colours: pale bright steel edges, dark blue-black iron, tan-brown leather, dark 
 - The packer's file is `part.waits.json`, not `part.json`: the packer reads `part.json` alone, and the game's packs are the sheets builder's to commit.
 - To make the sheet's pack (a trial pack outside the repository): copy the file to `part.json` in a side tree and run `node pipeline/art/pack.mjs --src assets-src --out <folder> --format png` there; the stills take it by `--packed <folder>` and lay the knife by `--legpiece fx-knife/knife`.
 - It is renamed to `part.json` in the rev that lays the knife in the game: after the lead's yes on the sheet, with the sheets builder's count of the common pack's frames after it (ONE frame more).
+
+## The part is the packer's (Dec 5, 2026, 4:06 PM MT)
+
+- RULED by the lead, Dec 5, 2026, 4:01 PM MT: take 1 is the leg's piece for the Runner's Knife Flick, the leg only (the lanes' shots stay the scene's), for T50; the quarrel stays the piece where a pack holds no knife; no third take.
+- `part.waits.json` is `part.json` from this rev on (`cut.py` writes `part.json`); the lines above that name the waiting file tell how it stood until then. The pack is the sheets builder's to make and commit; his count of the common pack with this one frame: 233 frames, still one sheet (STATED by him, Dec 5, 3:56 PM MT; MEASURED when he packs it).
+- The code: `src/world/effects/strays.ts` `LEG_KNIFE`, `legPieceOf(book)`: the knife where the pack holds `fx-knife/knife`, else the quarrel. A still of the stand-in is made by `--legpiece fx-quarrel/quarrel`.
+- `knife_built_proof.py`: proves on the drawn stills that the built leg is the sheet's knife pixel for pixel, and that a pack with no knife lays the quarrel (`proof/knife-built-measured.json`).
+

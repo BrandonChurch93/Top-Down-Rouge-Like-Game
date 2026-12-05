@@ -151,8 +151,16 @@ export const LEG = {
   shadow: 0.6, shadowFlat: 0.5,
 };
 
-/** The painted missile the pack holds (the part fx-quarrel): what flies in the lane today. */
+/** The painted missile every pack holds (the part fx-quarrel): the leg's piece where a pack holds no knife. */
 export const LEG_PIECE = 'fx-quarrel/quarrel';
+
+/** The Runner's thrown knife (the part fx-knife, take 1): the leg's piece, the leg only (RULED by the lead, 4:01 PM MT, Dec 5, 2026; the lanes' shots stay the scene's). */
+export const LEG_KNIFE = 'fx-knife/knife';
+
+/** The piece the leg lays from this pack: the knife where the pack holds it, the quarrel where it holds none. */
+export function legPieceOf(book: FrameBook): string {
+  return book(LEG_KNIFE) ? LEG_KNIFE : LEG_PIECE;
+}
 
 /** Where each knife of the leg is in the picture of its share: its ground point, its way. */
 export function legAt(l: FlickLeg): { x: number; y: number; way: number; flown: number }[] {
@@ -170,8 +178,8 @@ export function legAt(l: FlickLeg): { x: number; y: number; way: number; flown: 
   return out;
 }
 
-/** The leg: each knife as the pack's painted missile with NO line of a shot about it, its shadow under it, and (by the look) a pale streak behind it. `pieceName`: another frame of the pack for the knife (a sheet's trial; the game passes none and lays LEG_PIECE). */
-export function flickLeg(sink: WorldSink, book: FrameBook, l: FlickLeg, look: LegLook, pieceName: string = LEG_PIECE): void {
+/** The leg: each knife as the pack's painted piece (legPieceOf) with NO line of a shot about it, its shadow under it, and (by the look) a pale streak behind it. `pieceName`: a frame named outright (a sheet's still of the stand-in or of a trial); the game passes none. */
+export function flickLeg(sink: WorldSink, book: FrameBook, l: FlickLeg, look: LegLook, pieceName: string = legPieceOf(book)): void {
   if (!(l.t > 0) || l.t > 1 || !(l.size > 0)) return;
   const piece = book(pieceName);
   const es = edgeAndShadow();

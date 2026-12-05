@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cuts the Runner's thrown knife out of the sheet the picture tool returned (original/t1_knife_leaf.png, bytes
-untouched, a true transparent ground) into one piece (pieces/knife.png) and writes part.waits.json.
+untouched, a true transparent ground) into one piece (pieces/knife.png) and writes part.json.
 
 Run from the repository's root or from this folder: python3 assets-src/fx-knife/cut.py
 
@@ -13,9 +13,8 @@ What it does, and nothing else (the same cut as assets-src/fx-quarrel/cut.py):
      `shot_body_max_len_L` long"; PICK K1: the knife takes the whole of it, as the quarrel does), with its
      breadths at the pommel, the grip and the blade into pieces/index.json.
 
-THE PART WAITS: the packer reads `part.json` alone, and the game's packs are the sheets builder's to commit. The file
-is `part.waits.json` until the lead's word on the sheet and the sheets builder's count of the common pack's frames
-after it. A trial pack for a sheet is made in a side tree where the file is copied to `part.json`.
+THE PART: `part.json`, the packer's file, since the lead's yes on the sheet (Dec 5, 2026, 4:01 PM MT). It waited as
+`part.waits.json` until then. The game's packs are the sheets builder's to commit.
 """
 import hashlib, json, os
 from PIL import Image
@@ -66,7 +65,7 @@ def main():
         'anchor': 'centre', 'alpha': 'clean',
         'frames': [{'name': 'knife', 'file': 'pieces/knife.png', 'from': SHEET}],
     }
-    json.dump(part, open(os.path.join(HERE, 'part.waits.json'), 'w'), indent=2)
+    json.dump(part, open(os.path.join(HERE, 'part.json'), 'w'), indent=2)
     print(json.dumps(index))
 
 
