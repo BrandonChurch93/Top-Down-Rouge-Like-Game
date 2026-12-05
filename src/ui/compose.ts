@@ -106,7 +106,7 @@ export interface Wash { layers: (Radial | Sweep)[]; ground: Paint | null }
 export interface Highlit { words: readonly string[]; color: Paint }
 
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; well?: { piece: Piece; rect: Rect }; fade?: Fade }
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; well?: { piece: Piece; rect: Rect }; fade?: Fade }
   | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; fade?: Fade; hl?: Highlit };
 
 /**
@@ -870,15 +870,23 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         plain = fill === FACE.light || fill === FACE.dark || (fill === FACE.gold && !part.startsWith('bar') && !part.startsWith('pips'));
         stroke ??= FACE.rim;
         radius = Math.min(rect.width, rect.height) / (el.role !== undefined ? 6 : 8);
-      } else if (el.picture !== undefined && !top) {
-        // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
-        // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
-        fill = { ...FACE.dark, alpha: 0.5 };
-        radius = Math.min(rect.width, rect.height) / 8;
+      } else if (el.picture !== undefined) {
         // NOT BUILT: a `crop` of an item's picture (two places of the committed layouts) is counted in the
         // pixels of the planning's own file, which the site does not hold: such a place stays the plate.
         const id = el.fit === FIT_WHOLE && el.crop === undefined ? itemOf(el.picture) : null;
         if (id !== null) art = { address: itemAddress(id), fit: FIT_WHOLE, darken: el.darken ?? 0 };
+        if (!top) {
+          // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
+          // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
+          fill = { ...FACE.dark, alpha: 0.5 };
+          radius = Math.min(rect.width, rect.height) / 8;
+        } else if (art !== null) {
+          // An item's picture that is an element of its own, in no panel (the Store's medallion, the thing of
+          // the Buy prompt): the picture alone, with no stand-in plate under it (G's yes of Dec 4, 2026, 3:29
+          // PM MT, to G2's mend): a clear face holds its place until the kit has the file. Every other picture
+          // at a file's top level is not drawn, as before.
+          fill = { ...FACE.dark, alpha: 0 };
+        }
       }
       const edges = el.fill !== undefined && el.part === undefined ? edgeBands(el.fill, rect, scale) : null;
       // A plain box whose fill is one radial gradient is drawn as that gradient (the FALLEN prompt's red edge and
@@ -932,7 +940,14 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const iconAlpha = off || labelled ? a / 2 : a;
         // The icon's own box, told to the painter by its part (the kit's piece of that name, where one is cut).
         // It draws nothing as a stand-in; the faces below are the stand-in, left out where the kit has the piece.
-        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: iconAlpha, piece: { part: icon, pt, unit: scale }, ink: on });
+        // THE ICON'S TURN (src/ui/layouts.ts `rotate`: "in degrees clockwise from its own drawing"; R118, the
+        // lead, Dec 4, 2026, 2:47 PM MT: the boss's marker's arrow pointed up on every side, no file read the
+        // turn): told on the icon's own item, and the painter draws that item turned about its box's middle.
+        // PICK (research/round7/compose/SCHEMA.md gives `rotate` to any element; the carried files turn parts
+        // and pictures too: the chest's cards, a tooltip's pointer, the map's dashes): only an icon that stands
+        // alone is turned here, the least that R118 asks; the others are named to the lead and stay as they were.
+        const turn = alone && el.rotate !== undefined && el.rotate !== 0 ? { turn: el.rotate } : {};
+        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: iconAlpha, piece: { part: icon, pt, unit: scale }, ink: on, ...turn });
         // An icon beside words rides on its word: the painter places the two as one group (Beside).
         // PICK (research/round7/compose/SCHEMA.md l.136, "`gap`: between icon and words (default 8)"; compose.py
         // l.1395): the default stands in no file of src/data/. Where the file names no gap, the label's inset

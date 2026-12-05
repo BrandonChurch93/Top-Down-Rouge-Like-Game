@@ -1,0 +1,195 @@
+{
+ "note": "MADE BY assets-src/rider/outline-look.py. A LOOK: a dev lever alone; nothing of it is built, the game is as in column 1.",
+ "third": 0.3333,
+ "ringLays": 12,
+ "flashTicks": 3,
+ "safetyTicks": 30.0,
+ "cells": [
+  {
+   "window": "wide screen",
+   "pxPerL": 80,
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "tick": null,
+   "pixelsThatDifferBy32OrMore": 1440,
+   "pixelsThatDifferPairAndDark": 2848,
+   "pixelsThatDifferPairAndThird": 2769,
+   "pixelsThatDifferDarkAndThird": 2541,
+   "paleLineOfThirdOverPaleLineOfPair": 0.306
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 96.44,
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "tick": null,
+   "pixelsThatDifferBy32OrMore": 1770,
+   "pixelsThatDifferPairAndDark": 3358,
+   "pixelsThatDifferPairAndThird": 3279,
+   "pixelsThatDifferDarkAndThird": 3002,
+   "paleLineOfThirdOverPaleLineOfPair": 0.306
+  },
+  {
+   "window": "wide screen",
+   "pxPerL": 80,
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "tick": null,
+   "pixelsThatDifferBy32OrMore": 1325,
+   "pixelsThatDifferPairAndDark": 2707,
+   "pixelsThatDifferPairAndThird": 2619,
+   "pixelsThatDifferDarkAndThird": 2388,
+   "paleLineOfThirdOverPaleLineOfPair": 0.311
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 96.44,
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "tick": null,
+   "pixelsThatDifferBy32OrMore": 1664,
+   "pixelsThatDifferPairAndDark": 3195,
+   "pixelsThatDifferPairAndThird": 3077,
+   "pixelsThatDifferDarkAndThird": 2816,
+   "paleLineOfThirdOverPaleLineOfPair": 0.306
+  },
+  {
+   "window": "wide screen",
+   "pxPerL": 80,
+   "floor": "grass 1",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "tick": null,
+   "pixelsThatDifferBy32OrMore": 1442,
+   "pixelsThatDifferPairAndDark": 2848,
+   "pixelsThatDifferPairAndThird": 2769,
+   "pixelsThatDifferDarkAndThird": 2537,
+   "paleLineOfThirdOverPaleLineOfPair": 0.306
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 96.44,
+   "floor": "grass 1",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "tick": null,
+   "pixelsThatDifferBy32OrMore": 1770,
+   "pixelsThatDifferPairAndDark": 3360,
+   "pixelsThatDifferPairAndThird": 3280,
+   "pixelsThatDifferDarkAndThird": 3004,
+   "paleLineOfThirdOverPaleLineOfPair": 0.306
+  },
+  {
+   "window": "wide screen",
+   "pxPerL": 80,
+   "floor": "grass 1",
+   "which": "the darkest",
+   "key": "halt-1",
+   "tick": null,
+   "pixelsThatDifferBy32OrMore": 1327,
+   "pixelsThatDifferPairAndDark": 2700,
+   "pixelsThatDifferPairAndThird": 2612,
+   "pixelsThatDifferDarkAndThird": 2383,
+   "paleLineOfThirdOverPaleLineOfPair": 0.311
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 96.44,
+   "floor": "grass 1",
+   "which": "the darkest",
+   "key": "halt-1",
+   "tick": null,
+   "pixelsThatDifferBy32OrMore": 1666,
+   "pixelsThatDifferPairAndDark": 3195,
+   "pixelsThatDifferPairAndThird": 3076,
+   "pixelsThatDifferDarkAndThird": 2810,
+   "paleLineOfThirdOverPaleLineOfPair": 0.306
+  },
+  {
+   "window": "wide screen",
+   "pxPerL": 80,
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "tick": 3,
+   "pixelsThatDifferBy32OrMore": 1407,
+   "pixelsThatDifferPairAndDark": 2840,
+   "pixelsThatDifferPairAndThird": 2750,
+   "pixelsThatDifferDarkAndThird": 2537,
+   "paleLineOfThirdOverPaleLineOfPair": 0.308
+  },
+  {
+   "window": "wide screen",
+   "pxPerL": 80,
+   "floor": "grass 1",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "tick": 3,
+   "pixelsThatDifferBy32OrMore": 1407,
+   "pixelsThatDifferPairAndDark": 2840,
+   "pixelsThatDifferPairAndThird": 2750,
+   "pixelsThatDifferDarkAndThird": 2538,
+   "paleLineOfThirdOverPaleLineOfPair": 0.308
+  },
+  {
+   "window": "wide screen",
+   "pxPerL": 80,
+   "floor": "grass 1",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "tick": 0,
+   "pixelsThatDifferPairAndDark": 1854,
+   "pixelsThatDifferBy32OrMore": 27,
+   "pixelsOfTheStill": 49152
+  }
+ ],
+ "covered": {
+  "gallop-1": {
+   "paintingPx": 5952,
+   "darkEdgePx": 878.6,
+   "paleLinePx": 759.4,
+   "pair": {
+    "px": 1638.0,
+    "pct": 27.5
+   },
+   "dark": {
+    "px": 878.6,
+    "pct": 14.8
+   },
+   "third": {
+    "px": 1131.8,
+    "pct": 19.0,
+    "note": "the pale line lies on the same pixels as in column 1, each at a third"
+   }
+  },
+  "halt-1": {
+   "paintingPx": 5535,
+   "darkEdgePx": 860.0,
+   "paleLinePx": 696.8,
+   "pair": {
+    "px": 1556.9,
+    "pct": 28.1
+   },
+   "dark": {
+    "px": 860.0,
+    "pct": 15.5
+   },
+   "third": {
+    "px": 1092.3,
+    "pct": 19.7,
+    "note": "the pale line lies on the same pixels as in column 1, each at a third"
+   }
+  }
+ },
+ "measure": "proof/outline-measure.json",
+ "sheet": {
+  "file": "Dusk Knight - The outline three ways, the knight on the palest and the darkest floor of land 1, a LOOK, nothing built - 4191x4066.jpg",
+  "bytes": 2976238,
+  "quality": 84
+ },
+ "proved": "in every cell the three stills differ pixel for pixel, any two of them; the third of column 3 is read back from the drawn stills"
+}

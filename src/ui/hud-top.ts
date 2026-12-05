@@ -180,12 +180,15 @@ export function barOwedNow(memo: BarMemo, state: State, data: SimData): BarKind 
 /**
  * The input from a view: whole thousandths of L (VIEW_UNITS_PER_L), a view with no strip as 0. The HUD's parts
  * over the field go with it every time (R82: "the window is told whole: an input `view` without hudOver takes
- * the list away"); a view with none carries no such key.
+ * the list away"); a view with none carries no such key. The tray's foot likewise (R96: "an input without it
+ * takes the tray away").
  */
 export function viewInputOf(view: ViewSize): InputBody & { type: 'view' } {
   const units = (n: number): number => Math.round(n * VIEW_UNITS_PER_L);
   const body: InputBody & { type: 'view' } = { type: 'view', w: units(view.w), h: units(view.h), hudTop: units(view.hudTop ?? 0) };
   if (view.hudOver !== undefined && view.hudOver.length > 0) body.hudOver = view.hudOver.map((r) => ({ part: r.part, x: units(r.x), y: units(r.y), w: units(r.w), h: units(r.h) }));
+  // R96: the tray's foot in the same unit, only where it still hangs lower than the strip's foot as sent.
+  if (view.hudTray !== undefined && units(view.hudTray) > body.hudTop!) body.hudTray = units(view.hudTray);
   return body;
 }
 
@@ -236,14 +239,18 @@ export function hudOverOf(view: { w: number; h: number }, lay: WindowLayout, tex
 
 /**
  * The whole view of a window at 1.00x as the rules are handed it, at a run's start and by every input `view`
- * (viewInputOf): the ground it shows, the top strip of the kind of bar (hudTopShare) and the HUD's parts over
- * the field. One function for the app and for a ride under Node. A window with no such part has no key for
- * them (the start is hashed as it is handed).
+ * (viewInputOf): the ground it shows, the top strip of the kind of bar (hudTopShare), the HUD's parts over
+ * the field and (R96) the foot of the tray they make. One function for the app and for a ride under Node. A
+ * window with no such part has no key for them (the start is hashed as it is handed).
  */
 export function windowView(win: WindowSpec, lay: WindowLayout, data: SimData, textPct: number, kind: BarKind = 'bar'): ViewSize {
   const view = viewOf(win.width / win.height, data, hudTopShare(lay, textPct, kind));
   const over = hudOverOf(view, lay, textPct);
   if (over.length > 0) view.hudOver = over;
+  // R96 (ViewSize.hudTray): the foot of the tray, the lowest foot of those parts, said only where it hangs
+  // lower than the strip's foot (the contract: absent is the one way to say none, never 0).
+  const tray = over.reduce((foot, r) => Math.max(foot, r.y + r.h), 0);
+  if (tray > (view.hudTop ?? 0)) view.hudTray = tray;
   return view;
 }
 
