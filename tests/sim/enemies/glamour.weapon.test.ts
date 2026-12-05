@@ -23,6 +23,7 @@ import type { Modules } from '../../../src/sim/index';
 import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
 import { COPY, GLAMOUR_CARRIERS, GLAMOUR_FIGHT_HOUNDS, GLAMOUR_RULE, copyOf, formed, glamourMeasures, glamourStage } from '../../../src/sim/enemies/glamour';
 import { ruleCap, ruleInPlay } from '../../../src/sim/enemies/landrule';
+import { LINE_SLOT } from '../../../src/sim/weapons/frame';
 import { makeBed } from './driver';
 import type { Bed } from './driver';
 
@@ -223,6 +224,17 @@ describe('Fae Glamour, a weapon\'s touch: the pop', () => {
   it('a shot in flight that crosses the copy pops it (contract 3, W1: "a shot in flight")', () => {
     const { bed, e, h } = whole();
     wrote(bed, KINDS.capsule(e, h, FAR), 'live', true);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBe('pop');
+  });
+});
+
+describe('Fae Glamour, a weapon\'s touch: whose shape', () => {
+  it('a shape of a mutation line of the mount, which is no slot\'s, pops the copy as a carried weapon\'s does (contract 3, W1: "-1 for a mutation line\'s shape"; PICK: the knight\'s every shape that hits is his weapon\'s touch)', () => {
+    const { bed, e, h } = whole();
+    const [one] = wrote(bed, onCopy(e, h));
+    one!.slot = LINE_SLOT;
+    one!.weapon = `mutation_${Object.keys(bed.state.build.mutation)[0] ?? 'line'}`;
     stand(bed, e, 1);
     expect(h.own['out']).toBe('pop');
   });
