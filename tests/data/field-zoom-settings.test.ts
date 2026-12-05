@@ -102,3 +102,44 @@ describe('the settings of the field\'s view (addendum 031)', () => {
     expect(rate * Number(said[0]![2])).toBeCloseTo(1 / 4, 12);
   }, READS_CARRIED_FILES_MS);
 });
+
+// The start values a ride may carry (kit/addenda/032; the lead's order of Dec 5, 2026, 1:35 PM MT): one setting,
+// a list by commas, read from the addendum's own line by its row of pipeline/addenda.where.tsv. No value of the
+// list is typed here: the list is read from the addendum's line, and what is held of it is what the addendum's
+// own words say of it (the paragraph under the list, rules 1, 2 and 8).
+describe('the start values a ride may carry for the field\'s view (addendum 032)', () => {
+  const FILE_OF_CHOICES = /^kit\/addenda\/032-[^/]+\.md$/;
+
+  it('holds the addendum\'s one line as a list of numbers by commas, from the closest to the widest, whose last is the whole view; the start of the data is a row of it', () => {
+    const of = Object.keys(prov).filter((n) => FILE_OF_CHOICES.test(prov[n]!.file));
+    expect(of, 'the settings of addendum 032').toHaveLength(1);
+    const name = of[0]!, at = prov[name]!;
+    expect(at.source, name).toBe('addendum');
+    const text = lines(at.file);
+    const m = /^- `([^`]+)` = (.+)$/.exec(text[at.line - 1]!);
+    expect(m, text[at.line - 1]).not.toBeNull();
+    expect(m![1], name).toBe(name);
+    const written = m![2]!.split(',').map((s) => Number(s.trim()));
+    expect(written.length, name).toBeGreaterThan(1);
+    const h = held[name]!;
+    expect(h.kind, name).toBe('list');
+    expect(h.raw, name).toBe(m![2]);
+    expect(h.value, name).toEqual(written);
+    // shares of today's view: each above 0 and not over the whole; written from the closest to the widest, no value twice
+    for (const [i, v] of written.entries()) {
+      expect(Number.isFinite(v) && v > 0 && v <= 1, `${name}: ${v}`).toBe(true);
+      if (i > 0) expect(v, `${name}: ${v} after ${written[i - 1]}`).toBeGreaterThan(written[i - 1]!);
+    }
+    // "its last value is 1.00": the whole view, at which the rule of addendum 031 is off
+    expect(written[written.length - 1], name).toBe(1);
+    // rule 1: a start that carries none takes the setting of the start; rule 2: only a row of the list: so the
+    // setting of the start is itself a row, compared as the data holds it
+    expect(written, name).toContain(num(named('_zoom_start')));
+    // a numbered rule names the list in code marks, and rule 8's hundredths are the list's
+    const rules = text.filter((l) => /^\d+\. /.test(l));
+    expect(rules.some((l) => l.includes(`\`${name}\``)), `${at.file}: a rule that names ${name}`).toBe(true);
+    const shown = rules.map((l) => /hundredths[^:]*: ((?:\d+, )+\d+) \(today\)/.exec(l)).find((x) => x !== null);
+    expect(shown, `${at.file}: the rule that shows the values as hundredths`).toBeDefined();
+    expect(shown![1]!.split(',').map((s) => Number(s.trim())), name).toEqual(written.map((v) => Math.round(v * 100)));
+  }, READS_CARRIED_FILES_MS);
+});

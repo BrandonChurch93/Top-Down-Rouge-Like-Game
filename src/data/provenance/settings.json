@@ -5834,6 +5834,17 @@
       "line": 7
     }
   },
+  "field_zoom_start_choices": {
+    "file": "kit/addenda/032-the-start-values-a-ride-may-carry.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 8
+    }
+  },
   "first_chest_rank_count": {
     "columns": {
       "What it changes": "The first chest opened in the player's first run ever gives this many items instead of its roll (the exact rules' D2); later runs and later chests roll as usual."

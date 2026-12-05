@@ -2629,6 +2629,19 @@
     "raw": "1.00",
     "value": 1
   },
+  "field_zoom_start_choices": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "0.67, 0.75, 0.83, 1.00",
+    "shape": "commas",
+    "value": [
+      0.67,
+      0.75,
+      0.83,
+      1
+    ]
+  },
   "first_chest_rank_count": {
     "kind": "number",
     "parsed": true,

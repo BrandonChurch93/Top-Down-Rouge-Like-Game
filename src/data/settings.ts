@@ -398,6 +398,7 @@ export type SettingName =
   | "field_zoom_hold_s"
   | "field_zoom_rate_per_s"
   | "field_zoom_start"
+  | "field_zoom_start_choices"
   | "first_chest_rank_count"
   | "first_clear_bonus"
   | "flashing"
