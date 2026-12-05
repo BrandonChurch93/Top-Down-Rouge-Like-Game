@@ -2,6 +2,111 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE FOCUS RING'S DARK LINE AND THE RIDE'S KIT PICTURES ON THE CARD, b93abee0ec8e2eea24156c378eaf96a8cab7931f (Dec 4, 2026; written Fri Dec  4 22:40:44 MST 2026 by the machine's clock)
+
+Branch `agent/screens-3-ring`, on `agent/screens-3-card` 915ee0f0 (cure (b), taken). Holds main aad6367d by a
+merge (e72159e3 by b86985b6, then aad6367d by b93abee0: kit/ and work/lead/ notes alone, no source, so the whole
+run on 92465666e stands for b93abee0). MANIFEST unmoved. It missed T44's cut (said at 9:39 PM MT); it rides T45.
+
+### 1. The focus ring (the lead's row of 7:40 PM MT; ruled 9:32 PM MT: my pick stands)
+
+- RED 96a68970a: `ringLines` named in src/ui/paint.ts, nothing built; tests/ui/paint-ring.test.ts 6 of 9 red.
+- BUILT cfe6c8868: `ringLines(focus, width)` gives the two lines the painter strokes, the dark first and the gold
+  over it, in one drawing: the gold from the control's edge outward by the width given (the app's
+  src/app/focus-ring.ts gives rectangle and width in the window's units); the dark, the style's `dark`, of
+  width x dark_w / gold_w, round the gold's OUTER edge. No number typed: every one is read from
+  styles.focus_ring by name. The kit's own drawing is the word (research/round7/compose/compose.py l.1399 to 1408).
+- THE CORNER, red first a94ff0620 (1 of 10 red), built 87783e3ae: the gold's outer edge is round by the style's
+  radius + offset + gold_w, as the kit draws it (before: twice the width). One line of code, as the lead allowed.
+- THE SHEET (mailed 9:31 PM MT, not committed, 1.87 MB): 16 pairs before and after at 100 percent, Title, Settings,
+  Abandon and the Codex in the four windows, on the app's head 82a34625 as scratch; each pair PROVED different by
+  script, 729 to 7,834 pixels, all inside the ring's box. It was made BEFORE the corner's commit: the corner on
+  the sheet is the old one. NOT MEASURED after the corner on the page.
+
+### 2. The ride's kit pictures are sent to the card at the telling (the lead's ruling of 9:22 PM MT)
+
+- RED 5377ccbe1: `Kit.card?(send)` named in the kit's contract, nothing built; tests/ui/paint-sent.test.ts 10 of
+  17 red, and one expect of my own tests/ui/paint-card.test.ts turned and red (a picture of a ride's list is the
+  ride's: its copy on the card is NOT freed).
+- BUILT 92465666e (src/ui/paint.ts `kitOf`): at the telling of a ride, every picture the ride can show, the rows of
+  a ride and the single pictures of its list, is held on the card (the library's own let-go of it is switched off
+  for the ride and given back as it was at the next word) and sent through the page's call; a call given after
+  the telling is sent at once; a picture that cannot be sent goes up at its first drawing, as before. What a going
+  ride never draws is still freed from the card. A second test of my own turned in the same commit:
+  tests/ui/paint-late.test.ts "the card's copy freed at the telling is no fetch" now tells a ride with no list
+  (with a list nothing of it is freed any more).
+- THE LENT LINE of src/app/game.ts: line 704 on this head, in commit 92465666e, straight under my line of cure (b):
+  `kit.card?.((picture) => { stage?.renderer.texture.initSource(picture.source); });`
+- NOT in it: main's app tells a ride with NO list (the app builder's ride list is not on main), so on this head
+  alone only the rows of a ride are held and sent; the single pictures are freed as before.
+
+MEASURED on the page (my machine, niced, one at a time; the built page of a SCRATCH JOIN, not committed: this
+branch + the app builder's `agent/screens-ride-list` 82a34625, which tells the list; one conflict, the imports
+of src/app/world.ts, both kept; tsc 0). Stored ride la1-1-all-seed-0, its first 3,600 steps, a picture every 30
+steps, in capture mode on software GL: a frame here is the whole of `game.draw()`, not a player's frame.
+BEFORE is the same join with paint.ts of 5377ccbe1 and without the lent line.
+
+| the first Level up, step 420 | BEFORE wide | AFTER wide | BEFORE iPad | AFTER iPad |
+|---|---|---|---|---|
+| the frame | 560.3 ms | 564.2 ms | 911.6 ms | 856.4 ms |
+| sending pictures to the card inside it | 51.8 ms | 18.5 ms | 58.9 ms | 26.8 ms |
+| pictures of 1024 px or more on a side sent in it | 7 | 0 | 8 | 1 (1024 x 128, 0.9 ms) |
+| a HUD frame, the middle one of the run | 245.1 ms | 249.7 ms | 375.0 ms | 368.0 ms |
+| the wait for the land | 482.2 ms | 627.0 ms | 508.9 ms | 579.0 ms |
+| pictures of 200 px or more on both sides sent in that wait | 0 | 70 | 0 | 70 |
+| picture memory at the ride's first picture | 140.5 MB | 235.4 MB | 140.7 MB | 235.5 MB |
+| the peak of picture memory in the 3,600 steps | 176.3 MB | 240.7 MB | 183.9 MB | 248.6 MB |
+
+Run at: AFTER wide 9:40:16 to 9:40:57 PM, iPad to 9:41:54 PM; BEFORE wide 9:44:33 to 9:45:13 PM, iPad to 9:46:10
+PM MT. Two BEFORE runs made on a build that had failed (9:42 to 9:44 PM) were thrown away.
+
+What the table says, plainly:
+- The big kit pictures (1536 x 1024, 1439 x 917, 1530 x 969, 1390 x 240 and more) no longer go to the card in the
+  Level up frame: they go in the wait for the land. What is still sent in that frame is small (512 px and under,
+  the words' own canvases by their sizes: READ from the sizes, not proved).
+- THE FRAME ITSELF IS NOT SHORTER IN WIDE (560.3 to 564.2 ms) and 55 ms shorter on the iPad, one run each: the
+  sending was 52 to 59 ms of a frame that is 315 ms (wide) and 490 to 540 ms (iPad) longer than a HUD frame. What
+  the rest of it is spent on is UNKNOWN: NOT MEASURED. I do not call the Level up frame cured.
+- THE COST: about 95 MB more picture memory from the ride's first picture, and it no longer falls in the ride
+  (before, the library let go of what was undrawn for 60 s). The wait for the land is 70 to 145 ms longer.
+- The two long frames named before (1,211 ms at the HUD, step 3240, wide; 1,379 ms at Level up, iPad) were NOT
+  SEEN in these four runs (the longest HUD frame 304 to 511 ms; Level up as in the table), on other data (t43's
+  rides and packs made anew). NOT PROVED GONE.
+
+THE LAND'S PEAK AFTER, against 290 MB: `tests/doorways/picture-memory-check.mjs` on the same join, 9:47:16 to
+9:57:47 PM MT: PASS, every line. The peak wide 247.6, iPad 247.8, upright phone 247.7, sideways phone 247.7 MB;
+the most the page ever held 248.5, 253.9, 250.9, 250.7 MB, against the ledger's 290.1 MB (279.6 MB of textures).
+A ride held 90 s, drawn and not stepped: the held bytes never fell (247.6 to 247.8 MB), as built. For compare,
+the same check before this piece (8:28 PM MT, on f73df0e5 + cure (b), other data): 247.8, 238.0, 223.5, 223.4 MB.
+
+SEEN BESIDE IT, not mine: on this main the world's door names no `sheets` (src/world/index.ts has no such word;
+the sheets builder's lay is not on main), so cure (b) sends nothing, and the land's three sheets (4096 x 4060,
+4096 x 2980, 4096 x 1260) and the 1094 x 1094 go to the card inside the ride's FIRST picture: 190 to 233 ms of
+sending at step 0, before and after alike, wide and iPad.
+
+### 3. MEASURED, the whole
+
+- THE WHOLE `npm test` on 92465666e, ALONE (nothing beside it but the waits on its own end; three mails came and
+  were not worked), 9:58:07 to 10:38:38 PM MT: plan-values and tsc passed; 1,130 files, 1 failed, 1,129 passed;
+  tests 12 failed, 17,722 passed, 6 expected fail, 77 skipped, 15 todo. The one red file is
+  tests/ui/ride-list.test.ts, 12 of 15 (red by its order until the app tells the list; its three "is of this
+  tree's data and is played whole" are green since t43). Nothing else red.
+- On b93abee0 (the merge of main aad6367d, no source): tsc 0; build 0, 3,657 files, 119,267,457 B; hostcheck PASS;
+  tests/ui/paint-sent 17, paint-ring 10, paint-card 9, paint-late 16 green.
+- Before the whole run, on 92465666e: tests/ui of the painter and all of tests/app, 61 files, 791 passed.
+- Free space on my disk at the hand-in: 2.0 GB of 25 GB. No new clone, worktree or node_modules was made.
+
+PICKS: 0.
+
+NOT DONE:
+- After a lost GL context neither the sheets nor the kit's pictures are sent again.
+- The ring of a round control (the kit's 50 percent) is not round in the painter; the painter's key does not
+  redraw when the ring alone changes.
+- The phones: the Level up frame and the sending UNKNOWN (NOT MEASURED; the picture-memory check alone ran there).
+- The sheet of the ring after the corner; the measure of point 6 (waits on a sha of the app that tells the list).
+- The 95 MB: a narrower holding (say, only what a going ride shows without a pause) is NOT built; the lead's word
+  if 250 MB of 290 is too near.
+
 ## CURE (B) OF THE 2048 PX PACKS: each sheet of a land on the card before its first step, 038090687941ba723ab4de6e671ad3553b458b78 (Dec 4, 2026; written Fri Dec  4 21:21:55 MST 2026 by the machine's clock)
 
 Asked by the sheets builder, 7:34 PM MT; ruled by the lead, 7:36 PM MT, on a loan no wider than: in
