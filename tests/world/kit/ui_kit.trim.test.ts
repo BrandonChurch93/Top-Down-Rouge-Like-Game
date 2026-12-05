@@ -10,6 +10,7 @@
 // than cut in any window) needs the game's composer through vite and is no test of `npm test`: it is the plan's
 // own `--check` (`node pipeline/art/ui_kit.trim.mjs --check`), run by the kit's builder before every hand-in, as
 // the base's table is (the lead, Dec 5, 2026, 2:12 AM MT: "YES while --check is in your list before every hand-in").
+import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -32,7 +33,7 @@ const ICONS = ['icon.resume', 'icon.restart', 'icon.quit', 'icon.close'];
 type Sides = { left: number; top: number; right: number; bottom: number };
 type Numbers = { slice?: Sides; caps?: [number, number]; well?: number[] };
 type Line = [number, number];
-type Larger = { row: string; own: { size: [number, number]; caps: [number, number] } };
+type Larger = { row: string; own: { size: [number, number]; caps: [number, number]; original: string; sha256: string } };
 type Asked = { of: string; of_sha256: string; from: [number, number]; scale: number; x: Line[]; y: Line[]; size: [number, number]; rows?: Record<string, Numbers> };
 type Made = Asked & { file: string; sha256: string; well?: number[] };
 type Part = { file: string; kind: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; slice?: Sides; slice_pt?: number; caps?: [number, number]; well?: number[]; well_mask?: string; from?: string; status?: string; trimmed?: { from: [number, number]; of: string; scale: number; before: Numbers; says: string }; narrowed?: unknown; hold?: string };
@@ -200,6 +201,10 @@ describe('the pictures cut wider than any window draws them', { timeout: READS_M
       // Its file is the record's file of the larger cut, and no file of the name's own cut is taken.
       expect(row.source.endsWith('.plate_h145.png'), row.source).toBe(true);
       expect(sizeOf(readFileSync(join(ROOT, SRC, row.original)), row.original)).toEqual(row.size);
+      // The name's own cut stays in the kit beside it, the bytes the row names.
+      const kept = readFileSync(join(ROOT, SRC, own.original));
+      expect(sizeOf(kept, own.original), own.original).toEqual(own.size);
+      expect(createHash('sha256').update(kept).digest('hex'), own.original).toBe(own.sha256);
       // The larger cut is no row of its own: the name alone is laid, and its row of the register says so and names the larger file.
       expect(kit[of], `${of} is no row of the kit`).toBeUndefined();
       expect(parts[of], `${of} is no row of the register`).toBeUndefined();

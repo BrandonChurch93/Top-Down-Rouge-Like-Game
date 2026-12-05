@@ -2420,22 +2420,37 @@
     "plate.level": {
       "kind": "plate",
       "size": [
-        407,
-        58
+        1017,
+        145
       ],
       "caps": [
-        35,
-        35
+        88,
+        88
       ],
-      "run": 337,
+      "run": 841,
       "status": "not judged",
       "clear_from": [
-        7,
-        11
+        20,
+        28
       ],
-      "source": "references/kit/parts/redraw/plate.level.plate.png",
-      "original": "original/redraw/plate.level.plate.png",
-      "sha256": "ff9f0e3e66475e79857b92b17df0dd2dcde856be6bdf3f951cdca9aca8705f45"
+      "larger_cut": {
+        "row": "plate.level.h145",
+        "own": {
+          "size": [
+            407,
+            58
+          ],
+          "caps": [
+            35,
+            35
+          ],
+          "original": "original/redraw/plate.level.plate.png",
+          "sha256": "ff9f0e3e66475e79857b92b17df0dd2dcde856be6bdf3f951cdca9aca8705f45"
+        }
+      },
+      "source": "references/kit/parts/redraw/plate.level.plate_h145.png",
+      "original": "original/redraw/plate.level.plate_h145.png",
+      "sha256": "237ff15a57f3ffda5ac1fc88ae0dfb27b5491b76820e12355a46ffa9c0b9001e"
     },
     "plate.name.mount": {
       "kind": "plate",

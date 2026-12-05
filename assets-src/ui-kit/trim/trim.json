@@ -1698,6 +1698,68 @@
       "file": "trim/plate.boss_name.png",
       "sha256": "9f24945acabbd387e3ade11cb6ec214fcd858b5c58afb365e16a5f6b8d742500"
     },
+    "kit/plate.level.png": {
+      "of": "assets-src/ui-kit/original/redraw/plate.level.plate_h145.png",
+      "of_sha256": "237ff15a57f3ffda5ac1fc88ae0dfb27b5491b76820e12355a46ffa9c0b9001e",
+      "from": [
+        1017,
+        145
+      ],
+      "scale": 0.7172413793103448,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "banish_confirm/banish_carried_computer",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          88,
+          64
+        ],
+        [
+          929,
+          668
+        ],
+        [
+          1017,
+          732
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          145,
+          104
+        ]
+      ],
+      "size": [
+        732,
+        104
+      ],
+      "rows": {
+        "plate.level": {
+          "caps": [
+            64,
+            64
+          ],
+          "clear_from": [
+            15,
+            20
+          ],
+          "run": 604
+        }
+      },
+      "file": "trim/plate.level.png",
+      "sha256": "43ecdb51652abc5629db90c1444e92a049b3f37f02d8a9c5d41bdb6b85160cb7"
+    },
     "kit/plate.row.webp": {
       "of": "assets-src/ui-kit/original/redraw/plate.row.normal_t3.webp",
       "of_sha256": "bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef",

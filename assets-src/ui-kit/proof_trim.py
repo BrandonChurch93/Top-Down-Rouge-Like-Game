@@ -3,12 +3,13 @@
 on a screen of the game that draws it, at 100 percent, in the four judged windows and in the film's wide window
 (the lead's ruling of Dec 5, 2026, 2:12 AM MT: "ONE sheet: the eight largest [...] on a screen that draws each,
 before and after at 100 percent in the four windows and one at the film's window, with the count of pixels that
-differ and your own list of faults"); and under them the level's plate as it ships beside the record's cut of
-it 145 px high (2:18 AM MT, (b): "the pair to me in the trims' sheet").
+differ and your own list of faults"); and under them the level's plate, a row of the game like the eight, and
+its own cut of the record beside the record's larger cut, 145 px high (2:18 AM MT, (b): "the pair to me in the
+trims' sheet").
 
     python3 assets-src/ui-kit/proof_trim.py --moments
         says the moments the sheet needs stills of, a `<screen>/<moment>` each, for tests/world/kit/stills.mjs
-    python3 assets-src/ui-kit/proof_trim.py <stills before> <stills after> [--level <shipped> <record's cut>]
+    python3 assets-src/ui-kit/proof_trim.py <stills before> <stills after> [--level <the name's own cut> <the record's larger cut>]
         writes the sheet under assets-src/ui-kit/proof/ and says every count; the stills of the `trial:` moments
         (stills.mjs --as closed=chest.front.closed,open=chest.front.open) are read in `<stills before>-trial`
         and `<stills after>-trial`
@@ -33,6 +34,10 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 EIGHT = ['plate.row', 'card.frame.evolved', 'chest.front.open', 'card.frame.dark', 'stepper.plate', 'chest.front.closed', 'divider', 'card.frame.gold']
 # A difference of more than this of 255 in a colour is one an eye may find; under it, it is the resampling's grain.
 FAR = 8
+# The plate taken at the record's larger cut in this rev (ui_kit.mjs LARGER_CUT; the lead's (b) of 2:18 AM MT): its
+# pair in the game is a row of the sheet under the eight.
+PAIR = ['plate.level']
+SHOWN = EIGHT + PAIR
 # The sheet's own measures (px of the sheet, not of the game).
 CELL_W, CELL_H, PAD, GAP, LABEL_W, HEAD, CAP, FOOT, EDGE = 440, 250, 20, 6, 300, 96, 50, 30, 10
 PAPER, INK, FAINT, RED, GROUND = (30, 32, 38), (236, 232, 222), (160, 158, 150), (255, 120, 100), (12, 13, 17)
@@ -44,7 +49,7 @@ NEAR = 0.01
 
 
 def where():
-    out = subprocess.run(['node', 'pipeline/art/ui_kit.trim.mjs', '--where', *EIGHT], cwd=ROOT, capture_output=True, text=True)
+    out = subprocess.run(['node', 'pipeline/art/ui_kit.trim.mjs', '--where', *SHOWN], cwd=ROOT, capture_output=True, text=True)
     if out.returncode != 0: raise SystemExit(out.stderr or out.stdout)
     # (the config's own lines stand before the answer on the standard output)
     return json.loads(out.stdout[out.stdout.index('\n{\n') + 1:] if not out.stdout.startswith('{') else out.stdout)
@@ -89,7 +94,7 @@ def plan(found):
         if w['kind'] == 'judged': windows.append({**w, 'still': judged[(w['width'], w['height'])]})
         elif w['kind'] == 'film': windows.append({**w, 'still': f"{w['width']}x{w['height']}"})
     rows = []
-    for name in EIGHT:
+    for name in SHOWN:
         cells = []
         for w in windows:
             tail = '_' + w['family']
@@ -201,19 +206,21 @@ def main():
         shipped, record = pair
         y = HEAD + len(rows) * row_h
         d.line([PAD, y, W - PAD, y], fill=FAINT)
-        # the same plate? the record's cut reduced to the shipped size, against the shipped
+        # the same plate? the record's cut reduced to the smaller's size, against the smaller
         small_record = record.resize(shipped.size, Image.LANCZOS)
         any_, far, of = counts(shipped, small_record, (0, 0, *shipped.size))
-        up = shipped.resize(record.size, Image.BILINEAR)
-        d.text((PAD, y + 8), f"plate.level: as it ships, {shipped.size[0]} x {shipped.size[1]} px (first), and the record's cut of it, {record.size[0]} x {record.size[1]} px (second); under them the shipped enlarged to the record's size as a page enlarges it (third) beside the record's cut (fourth). The record's reduced to the shipped size differs from the shipped in {any_:,} of {of:,} px, by more than {FAR} in {far:,}.", font=small, fill=INK)
-        # two lines of two: as each lies in its file, then the shipped as a page enlarges it beside the record's cut
-        for line, ims in enumerate(((shipped, record), (up, record))):
+        # as each is drawn at the plate's widest draw: the smaller enlarged to it (as the page did), the larger as it ships now
+        now = Image.open(os.path.join(HERE, 'trim', 'plate.level.png')).convert('RGBA')
+        up = shipped.resize(now.size, Image.BILINEAR)
+        d.text((PAD, y + 8), f"plate.level, THE PAIR: first line, the name's own cut of the record, {shipped.size[0]} x {shipped.size[1]} px (KIT 31 shipped it), beside the record's larger cut, {record.size[0]} x {record.size[1]} px (plate.level.h145). Second line, at the plate's widest draw of {now.size[0]} x {now.size[1]} px: the own cut enlarged to it as a page enlarges it, beside the larger cut made to it (as it ships now).", font=small, fill=INK)
+        d.text((PAD, y + 28), f"MEASURED: the larger cut reduced to the own cut's size differs from the own cut in {any_:,} of {of:,} px, by more than {FAR} of 255 in {far:,}: ONE PLATE. The row above this strip is the pair in the game.", font=small, fill=INK)
+        for line, ims in enumerate(((shipped, record), (up, now))):
             yy = y + CAP + line * (record.size[1] + PAD)
             for k, im in enumerate(ims):
                 xx = PAD + k * (record.size[0] + PAD * 2)
                 d.rectangle([xx, yy, xx + record.size[0] - 1, yy + record.size[1] - 1], fill=GROUND)
                 sheet.paste(im.convert('RGB'), (xx, yy), im.getchannel('A'))
-        said.append(f"plate.level: shipped {shipped.size}, record's cut {record.size}; the record's reduced to the shipped size differs in {any_} of {of} px, by more than {FAR} in {far}")
+        said.append(f"plate.level: own cut {shipped.size}, the record's larger cut {record.size}; the larger reduced to the own's size differs in {any_} of {of} px, by more than {FAR} in {far}")
     for line in said: print(line)
     if missing: print('NO PLACE: ' + '; '.join(missing))
     if equal: raise SystemExit('ONE STILL TWICE, the sheet is not written: ' + '; '.join(equal))

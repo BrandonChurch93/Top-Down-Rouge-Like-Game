@@ -462,7 +462,15 @@ export function overSide(files, side = SIDE_MOST) {
 // `unit` and `stud` (KIT 23; release 4 of the record, research/round7/compose/SCHEMA.md l.632, held by one row,
 // bar.boss.dread): the painted run of the plate is one unit of that many px over and over, a stud in each; the
 // record's tool lays the run in whole units, nothing stretched through a stud. The record's own keys, as they stand.
-const CARRIED = [WINDOW_KEY, 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
+/**
+ * A plate the record holds at two heights, by the name the screens ask and the record's row of the larger cut.
+ * The lead's yes of Dec 5, 2026, 2:18 AM MT, (b): "plate.level from the record's h145 cut if the two side by
+ * side are one plate" (one plate: MEASURED by assets-src/ui-kit/proof_trim.py --level, the pair on the trims'
+ * sheet). The level's plate is drawn at up to 1.79 times its own cut of 58 px (trim/asked.json); the larger
+ * cut of 145 px holds that draw with no enlarging. Easy to undo: one line of this table and `--take`.
+ */
+export const LARGER_CUT = { 'plate.level': 'plate.level.h145' };
+const CARRIED = [WINDOW_KEY, 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 // `stretch` (release 6 of the record, research/round7/compose/SCHEMA.md l.634: one picture resampled whole to its
 // box, once, never cut, mirrored or tiled; one row holds it, bar.boss.dread.floor): PICK (KIT 23): the register's
@@ -786,7 +794,23 @@ export function take(root = ROOT, rev = 'origin/main') {
   const rows = {};
   const files = new Map();
   for (const name of [...want].sort()) {
-    const { file, made, ...row } = record[name];
+    // A name the record cuts at two heights (LARGER_CUT) is taken at the larger: that row and its file, under
+    // the name the screens ask; the row says which row of the record it is and what the name's own cut measured.
+    const larger = LARGER_CUT[name];
+    if (larger !== undefined) {
+      if (!record[larger]) throw new Error(`LARGER_CUT: ${name} names ${larger}, no row of the slicing record`);
+      if (want.has(larger)) throw new Error(`LARGER_CUT: ${larger} is a name a screen asks of its own; it cannot stand for ${name} too`);
+      if (record[larger].kind !== record[name].kind) throw new Error(`LARGER_CUT: ${larger} is a ${record[larger].kind}, ${name} a ${record[name].kind}`);
+    }
+    const { file, made, ...row } = record[larger ?? name];
+    if (larger !== undefined) {
+      // The name's own cut stays in the kit, byte for byte, beside the larger: nothing of the record is dropped.
+      const own = record[name].file.slice(record[name].file.indexOf('references/'));
+      if (!own.startsWith(KIT_FILES)) throw new Error(`LARGER_CUT: ${name}'s own file ${own} is no file of the kit`);
+      const ownBytes = recordFile(root, rev, own);
+      files.set(`original/${own.slice(KIT_FILES.length)}`, ownBytes);
+      row.larger_cut = { row: larger, own: { size: record[name].size, caps: record[name].caps, original: `original/${own.slice(KIT_FILES.length)}`, sha256: sha256(ownBytes) } };
+    }
     // A row by code the record's own words call a proposal (the lead's pick of Dec 3, 2026, 11:14 AM MT, of
     // bar.fill.gold: "the register takes the record's row as it stands ..., marked in the register as the
     // record's proposal, not approved"): the words are carried whole, read and not typed.
