@@ -1,0 +1,625 @@
+{
+ "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "id": "enemy_la5_giant_glacial_ram",
+ "name": "Giant Glacial Ram",
+ "land": 5,
+ "landName": "Frostpeak Pass",
+ "giantOf": "Telegraphed Charger",
+ "card": {
+  "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+  "from": 198,
+  "to": 210,
+  "head": {
+   "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+   "line": 198,
+   "quote": "### Giant Glacial Ram"
+  }
+ },
+ "parent": {
+  "key": "EN19-1",
+  "name": "Glacial Ram",
+  "where": "top left",
+  "sheet": "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png",
+  "blob": "7897d8f1349da5d99f6e4dadf5a0b23f4e8a3ee0",
+  "seed": [
+   234,
+   304
+  ],
+  "box": [
+   46,
+   61,
+   557,
+   454
+  ],
+  "paintPx": 120221,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN19-1-glacial-ram-cut.png",
+   "w": 511,
+   "h": 393,
+   "bytes": 324285,
+   "sha256": "e5d5a2ba09667565d8191a495372d8eeb57b5a1b8d632523ac9b953220ebbc30"
+  },
+  "crop": {
+   "file": "passed-in/EN19-1-glacial-ram-crop.png",
+   "w": 559,
+   "h": 441,
+   "bytes": 274335,
+   "sha256": "96793a2632da8cb8598b89dc8f5370f6a07adf9f3902361c876333aee448ddb4"
+  }
+ },
+ "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-glacial-ram-crop.png",
+  "of": "original/t1_look.png",
+  "ofSha256": "6aef4cb675be5b279b83ccad3e38f487de1caa11ff42f2a89985ab7f9c40772a",
+  "box": [
+   81,
+   1,
+   1479,
+   1023
+  ],
+  "w": 1446,
+  "h": 1070,
+  "bytes": 1736354,
+  "sha256": "42970b31d683dde54aac88df1072eaf44772027c28d264a72ca3e17ec9db9542",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  }
+ },
+ "gait": {
+  "card": "Walk",
+  "rest": "Walk",
+  "from": {
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 201,
+   "quote": "Medium, 1.4x, Walk between attacks"
+  },
+  "pick": "this card names no gait by its word (`game-plan/boss-cards/LA5-frostpeak-pass.md` l.201 paints the stride, \"stiff-legged, heavy-shouldered mountain trot\", and names no pace); the gait is its kind's, the Telegraphed Charger's",
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1",
+   "opening-2"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+   "line": 205,
+   "quote": "Opening pose (held, and what breathes): Forelegs buckled forward with the coiled horn tips resting against the snow, head shaking slowly from the impact, amber eyes half-shut; flanks heave heavily and steam puffs from the nostrils"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 620,
+   "quote": "the ram dropped across its feet, hands on its knees, head hung"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+  "line": 202,
+  "quote": "Painted apart: Head and iron-banded horns, shaggy neck and chest, torso with ice-crystal spine ridge, front legs with iron cuffs, hind legs with iron cuffs, short tail"
+ },
+ "toDraw": {
+  "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+  "line": 200,
+  "quote": "Picture: To be drawn, 2.5x the knight's size, painted right-facing three-quarter and mirrored, based on MEASURED Round 3 `EN19-1` (Glacial Ram)"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "ram-tell",
+   "keys": [
+    "ram-tell-1",
+    "ram-tell-2",
+    "ram-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 208,
+    "quote": "Tell poses (3)"
+   }
+  },
+  {
+   "clip": "ram-strike",
+   "keys": [
+    "ram-strike-1",
+    "ram-strike-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 208,
+    "quote": "Strike poses (2)"
+   }
+  },
+  {
+   "clip": "ram-recovery",
+   "keys": [
+    "ram-recovery-1",
+    "ram-recovery-2",
+    "ram-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 208,
+    "quote": "Recovery poses (3, 0.90 s)"
+   }
+  },
+  {
+   "clip": "breaker-tell",
+   "keys": [
+    "breaker-tell-1",
+    "breaker-tell-2",
+    "breaker-tell-3",
+    "breaker-tell-4"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 209,
+    "quote": "Tell poses (4)"
+   }
+  },
+  {
+   "clip": "breaker-strike",
+   "keys": [
+    "breaker-strike-1",
+    "breaker-strike-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 209,
+    "quote": "Strike poses (2)"
+   }
+  },
+  {
+   "clip": "breaker-recovery",
+   "keys": [
+    "breaker-recovery-1",
+    "breaker-recovery-2",
+    "breaker-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 209,
+    "quote": "Recovery poses (3, 1.2 s open)"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "figures": 1,
+   "keys": [],
+   "aspect_ratio": "1:1",
+   "passedIn": [
+    "passed-in/EN19-1-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "what": "the Giant Glacial Ram's own painting, alone: the reference pose of every sheet after it",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 4,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the mountain trot, its kind's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 201,
+     "quote": "stiff-legged, heavy-shouldered mountain trot that makes the iron fetlock cuffs clank and the hanging horn icicles chime on every step"
+    }
+   ],
+   "gait": "Walk",
+   "pick": "three keys of the trot, played move-1, move-2, move-3, move-2. The giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 203,
+     "quote": "1. Stomps out of the snowdrift head high, iron-banded horns gleaming, ice-crystal spine catching the light, amber eyes scanning the ring. 2. Lowers its horned crown sharply and paws the snow twice with the right forefoot, icicles rattling, eyes blazing orange. 3. Squares all four cloven hooves into a solid stance, jaw clenched, amber eyes locked on the rider"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 3,
+   "keys": [
+    "rest-1",
+    "rest-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 204,
+     "quote": "1. Broad four-hoofed stance with horns carried level and head slightly lowered, amber eyes glaring straight ahead. 2. Slow shoulder rock with a hot snort of frost steam from the nostrils, iron cuffs clinking softly, eyes steady"
+    }
+   ],
+   "pick": "two keys, the card's two poses; the heaving flanks, the frost plumes and the glint of the icicles between them are small motion by code and the effects.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 3,
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the opening pose, winded",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 205,
+     "quote": "Opening pose (held, and what breathes): Forelegs buckled forward with the coiled horn tips resting against the snow, head shaking slowly from the impact, amber eyes half-shut; flanks heave heavily and steam puffs from the nostrils"
+    }
+   ],
+   "pick": "two keys of the card's one held pose: the breath in and the breath out, the head tilted in the second (\"head shaking slowly\"); the steam is the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 3,
+   "keys": [
+    "flinch-1",
+    "flinch-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 206,
+     "quote": "1. Head jolts upward with a sharp hoof scuff, ice spine bristling, amber eyes snapping wide. 2. Drops its horned brow back down and stomps the snow, eyes glaring orange"
+    }
+   ],
+   "pick": "two keys, the card's two poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_ramtell",
+   "piece": "ram-tell",
+   "figures": 4,
+   "keys": [
+    "ram-tell-1",
+    "ram-tell-2",
+    "ram-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Giant Ram",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 208,
+     "quote": "Tell poses (3): 1. Drops its massive horned crown low between the forelegs, right hoof scuffing snow backward, amber eyes locked down the lane. 2. Hindquarters bunch tight with frost mist jetting from both nostrils, ice-crystal spine glowing pale cyan, eyes burning orange. 3. Held coiled charge crouch with horn bands lined straight down the filled lane, hooves trembling on the crust, amber eyes fierce"
+    }
+   ],
+   "pick": "three keys, the card's three poses; the pale-cyan light of the spines in the second key is painted, as the card names it. The frost mist is the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_ramstrike",
+   "piece": "ram-strike",
+   "figures": 3,
+   "keys": [
+    "ram-strike-1",
+    "ram-strike-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Giant Ram",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 208,
+     "quote": "Strike poses (2): 1. Travel pose: thunderous four-hoofed gallop down the 4.80 L lane, horned head held like a battering ram, eyes blazing. 2. Impact pose: violent upward horn-toss at the lane end, snow flying high, amber eyes bright"
+    }
+   ],
+   "pick": "two keys, the card's own count (`game-plan/ENEMIES-behaviours.md` l.769 gives the giant's row 3/3/3; this card dresses the strike on a travel pose and an impact pose), as RULED on land 4's by the lead (Dec 4, 2026, 3:53 PM MT).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_ramrecovery",
+   "piece": "ram-recovery",
+   "figures": 4,
+   "keys": [
+    "ram-recovery-1",
+    "ram-recovery-2",
+    "ram-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Giant Ram",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 208,
+     "quote": "Recovery poses (3, 0.90 s): 1. Cloven hooves dig long trenches in the snow, head snapping upright, eyes blinking frost. 2. Shakes snow off the iron-banded horns, stepping back onto balanced hooves, eyes tracking. 3. Returns to broad rest stance, horns level, amber eyes steady"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_breakertella",
+   "piece": "breaker-tell-a",
+   "figures": 3,
+   "keys": [
+    "breaker-tell-1",
+    "breaker-tell-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the wind-up of Wall Breaker, its first two keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 209,
+     "quote": "Tell poses (4): 1. Plants hind hooves deep and lowers its horned brow almost to the snow, icicles chiming, amber eyes sighting the full lane and end ring. 2. Paws the frozen crust hard with both front hooves in turn, frost steam streaming past the iron cuffs, eyes burning orange. 3. Spine crystals flare bright pale cyan as the haunches coil low, teeth bared, eyes narrowed. 4. Held taut launch poise at the back of the filled lane, horns levelled straight ahead, amber eyes fierce"
+    }
+   ],
+   "pick": "the card's four poses on two sheets of two keys (a sheet holds at most four figures with the reference pose; the body is broad).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_breakertellb",
+   "piece": "breaker-tell-b",
+   "figures": 3,
+   "keys": [
+    "breaker-tell-3",
+    "breaker-tell-4"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the wind-up of Wall Breaker, its last two keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 209,
+     "quote": "Tell poses (4): 1. Plants hind hooves deep and lowers its horned brow almost to the snow, icicles chiming, amber eyes sighting the full lane and end ring. 2. Paws the frozen crust hard with both front hooves in turn, frost steam streaming past the iron cuffs, eyes burning orange. 3. Spine crystals flare bright pale cyan as the haunches coil low, teeth bared, eyes narrowed. 4. Held taut launch poise at the back of the filled lane, horns levelled straight ahead, amber eyes fierce"
+    }
+   ],
+   "pick": "the pale-cyan light of the spines in these two keys is painted, as the card names it; the frost steam is the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_breakerstrike",
+   "piece": "breaker-strike",
+   "figures": 3,
+   "keys": [
+    "breaker-strike-1",
+    "breaker-strike-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the strike of Wall Breaker",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 209,
+     "quote": "Strike poses (2): 1. Travel pose: full-speed head-down gallop down the 4.80 L lane, snow spraying off the iron cuffs, eyes blazing. 2. Impact pose: slams its iron-banded horns straight into the ground at the ring centre, blasting the 2.0 L Landing ring outward in ice dust, amber eyes wide"
+    }
+   ],
+   "pick": "two keys, the card's two poses; the ring and the ice dust are the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_breakerrecovery",
+   "piece": "breaker-recovery",
+   "figures": 4,
+   "keys": [
+    "breaker-recovery-1",
+    "breaker-recovery-2",
+    "breaker-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the recovery of Wall Breaker",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 209,
+     "quote": "Recovery poses (3, 1.2 s open): 1. Horn tips stuck deep in the snow, dropping into the open Opening pose with flanks heaving and steam pulsing from the nostrils. 2. Yanks its horned head upward in a heavy tug, eyes squinting through frost dust. 3. Shakes its crown free and squares up into rest stance, amber eyes tracking the rider"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the death",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+     "line": 207,
+     "quote": "1. Iron-banded horns crack down the middle, knees buckling sideways into the snow, amber eyes dimming. 2. Crashes onto its shaggy flank as the pale-cyan spine crystals snap dull, hooves kicking once, eyes closing dark. 3. Body breaks apart in a short fading spray of frost crystals and brown-grey dust that clears cleanly, leaving no pool and no loose limbs"
+    }
+   ],
+   "pick": "three keys, the card's three poses: the last is the low remains the code fades; the spray of frost crystals, the dust and the fade are laid by code and by the effects, not painted into a key (\"no loose limbs\": the horns stay with the body).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "made": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:05 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN19-1-glacial-ram-crop.png",
+    "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t1_look",
+   "w": 1536,
+   "h": 1024,
+   "bytes": 2556377,
+   "sha256": "6aef4cb675be5b279b83ccad3e38f487de1caa11ff42f2a89985ab7f9c40772a",
+   "kept": true,
+   "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown massive, the double-coiled banded horns with their icicles, the ice spines and the four cuffs on it, in the broad stance of the regular. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge, and the figure stands whole by a hair: its highest ice spine ends 1 px under the top edge and its lowest hoof 1 px over the bottom edge."
+  }
+ ],
+ "keys": [
+  "breaker-recovery-1",
+  "breaker-recovery-2",
+  "breaker-recovery-3",
+  "breaker-strike-1",
+  "breaker-strike-2",
+  "breaker-tell-1",
+  "breaker-tell-2",
+  "breaker-tell-3",
+  "breaker-tell-4",
+  "death-1",
+  "death-2",
+  "death-3",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "move-1",
+  "move-2",
+  "move-3",
+  "opening-1",
+  "opening-2",
+  "ram-recovery-1",
+  "ram-recovery-2",
+  "ram-recovery-3",
+  "ram-strike-1",
+  "ram-strike-2",
+  "ram-tell-1",
+  "ram-tell-2",
+  "ram-tell-3",
+  "rest-1",
+  "rest-2"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

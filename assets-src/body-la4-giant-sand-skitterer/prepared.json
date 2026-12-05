@@ -107,6 +107,11 @@
   "line": 205,
   "quote": "Painted apart: Twin gold-edged pincer mandibles"
  },
+ "toDraw": {
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "line": 203,
+  "quote": "Giant 2.5x painting to be drawn separately (never bitmap-scaled)"
+ },
  "size": {
   "file": "game-plan/BALANCE-feel.md",
   "line": 240,

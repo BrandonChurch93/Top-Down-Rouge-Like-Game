@@ -31,7 +31,6 @@
     "assets-src/ui-kit/original/node.badge.badge.webp": "8e50a8774c3e5c3a1c5b92cbb52035a47376eae18b46adff8af70c5178c4e534",
     "assets-src/ui-kit/original/node.cleared.webp": "ca96564af93af019ea6242ea997cd86fef901c09b7a85713d616e5356a537a5b",
     "assets-src/ui-kit/original/node.locked.webp": "a1461e6dd5b0a04cd85142e9e345b4d5df7c0a5bec1e5830748a56c6ad55ccaf",
-    "assets-src/ui-kit/original/node.open.webp": "523b59c52adad5f0f2978be3071a43eff0aad10413fe6549e7862eeba8a99e22",
     "assets-src/ui-kit/original/panel.frame.frame.webp": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
     "assets-src/ui-kit/original/panel.parchment.frame.frame.webp": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
     "assets-src/ui-kit/original/picked/Rouge lite Game - Round 3 UI9-4 - Clean - 1254x1254.png": "eef13a28b15d9b16f5beec65d7c7a641b27af3ab3d2a24e25f9341f37c19cc34",
@@ -3811,27 +3810,29 @@
       "hold": "menus"
     },
     "node": {
-      "file": "kit/node.open.webp",
+      "file": "kit/node.current.png",
       "size": [
-        350,
-        352
+        176,
+        183
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 350,
-        "h": 352
+        "w": 176,
+        "h": 183
       },
       "kind": "piece",
-      "status": "passed",
-      "from": "assets-src/ui-kit/original/node.open.webp",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/node.current.node.png",
       "states": {
         "cleared": "node.cleared",
         "current": "node.current",
-        "locked": "node.locked",
+        "locked": "node.locked"
+      },
+      "default_state": "current",
+      "left_out": {
         "open": "node.open"
       },
-      "default_state": "open",
       "asked_by": [
         "land_view"
       ],
@@ -3906,23 +3907,6 @@
       "kind": "piece",
       "status": "passed",
       "from": "assets-src/ui-kit/original/node.locked.webp",
-      "hold": "menus"
-    },
-    "node.open": {
-      "file": "kit/node.open.webp",
-      "size": [
-        350,
-        352
-      ],
-      "frame": {
-        "x": 0,
-        "y": 0,
-        "w": 350,
-        "h": 352
-      },
-      "kind": "piece",
-      "status": "passed",
-      "from": "assets-src/ui-kit/original/node.open.webp",
       "hold": "menus"
     },
     "panel.crest": {
