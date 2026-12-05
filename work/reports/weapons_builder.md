@@ -13,6 +13,7 @@ Written at 02:30 MT (24-hour clock, read at the writing). The order: the lead's 
 - tsc --noEmit: exit 0, MEASURED on the merge.
 - `npx vitest run tests/sim/weapons`, ALONE (nothing beside it on my machine), 02:21:06 to 02:30:11 MT, MEASURED: 77 files of 77, 2,106 passed, 1 skipped, exit 0. The real loop's file of R114 (steel_pulse_loop.test.ts) is among them and green on this main.
 - NOT RUN at this writing: the whole `npm test` and `npm run build` on the merge. The last whole run of my code is that of e557b2eb on the main before (01:14:19 to 01:53:55 MT, green); no line of src was written by me since. A whole run of the merge is started alone after this push and its outcome goes to the lead in one line.
+- THE WHOLE RUN OF THE MERGE, MEASURED after the hand-in mail (written at 03:16 MT, read): 30d6c02bf4de64cfb4afdc3b726105605d456085, ALONE (nothing beside it on my machine), 02:30:51 to 03:15:47 MT: `npm test` plan-values equal, tsc 0, vitest 1,201 files of 1,201, 19,688 passed, 6 expected fail, 81 skipped, 15 todo, exit 0 (ended 03:15:29); `npm run build` exit 0. Logs /tmp/w15.log, /tmp/w15.build. The commit that carries this line is over 30d6c02b and moves this file alone.
 - Free disk: 6.0G, MEASURED (`df -h`).
 
 ## R114 on the real loop: the Steel pulse's capsule ends where the body's owner puts it by the push (Dec 5, 2026)
