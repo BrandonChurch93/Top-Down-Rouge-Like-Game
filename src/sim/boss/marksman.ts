@@ -34,13 +34,17 @@ import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, pro
 import { CLOCKWISE, addHazard } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn, sameShape } from './beat';
+import { sayMoment } from './beats';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, flownPart, footingOf, held, laneTold, holdOnGround, layOwn, lingering, noRound, ownOf, roundSolids, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, dist, fleeStep, flownPart, footingOf, held, laneTold, holdOnGround, layOwn, lingering, noRound, ownOf, roundSolids, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const MARKSMAN_KEY = 'marksman';
+
+/** The Arbiter of Rays' patch of sparks fizzes on the floor (LA8), a loop: a moment no attack's beat carries (beats.ts, sayMoment). */
+const SPARKS = 'B368';
 
 /** Its attacks, by the word a joint and a seam name them: M1, M2, M4, and the trigger M3. */
 export type MarksmanAttack = 'fan' | 'burst' | 'wall' | 'fallback';
@@ -909,6 +913,13 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           default:
             // Card M3, Strike (l.338): "it leaps back 3 L in 0.4 s".
             own.until = tick + Math.max(1, ctx.ticks(kit.fallback.leapS * own.leapShare));
+            // "the caltrops land in the four rings" (l.338; the family's cue, "the patch is thrown and
+            // lands", role.ts, sayCaltrops): on the tick they land, where a patch of this Fall Back lands.
+            if (own.patches.some((p) => p.liveAt === tick)) sayCaltrops(ctx, body);
+            // "ground effect that stays (M3)" (game-plan/sound/cues.tsv, the Arbiter's spark_patch_fizz, a
+            // loop; LA8-dawnreach-terrace.md l.80 "then the striped patch, drawn as scattered gold sparks"):
+            // begun on the tick the patches of this Fall Back lie; the data ends it with the patch's own end.
+            if (own.patches.some((p) => p.liveAt === tick)) sayMoment(ctx, body, SPARKS);
             // A leap the signature called unseen: no target from its first tick to its end.
             if (own.unseen) body.targetable = false;
             return;

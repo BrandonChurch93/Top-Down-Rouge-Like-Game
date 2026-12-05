@@ -44,6 +44,7 @@ import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, pro
 import { addHazard, enemyById } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
+import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { angleTo, dist, footingOf, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
@@ -58,6 +59,20 @@ export const CLAPPER = 'clapper';
 
 /** The key of fight.own this role keeps its state under. */
 export const WARLORD_KEY = 'warlord';
+
+/** The moment it heaves its fallen standard upright, by its cue of the plan's sound list (beats.ts, sayMoment). */
+const HEAVE = 'B052';
+// The moments of the lands' Warlords that no attack's beat carries, each named here once.
+/** The Mammoth Bull's trumpet (LA5): its helpers are called. */
+const TRUMPET = 'B233';
+/** The Hollow Herald's horn call (LA7): its helpers are called. */
+const HORN_CALL = 'B320';
+/** The fairy rings of toadstools the Herald's guards step through (LA7): its helpers are called. */
+const TOADSTOOLS = 'B324';
+/** The Herald's long horn (LA7): the gust of its Rallying Roar starts. */
+const HORN_LONG = 'B321';
+/** The Drowned Bell-Captain's marching splashes (LA3): the row of the stronger form's added attack marches. */
+const SPLASHES = 'B148';
 
 /**
  * The guards, by the roster's word for the behaviour of each (l.477 "Keep: two Ogre-Knights, two Boar
@@ -914,6 +929,12 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
           case 'call':
             // The strike has no time of its own (l.492): the guards step in and the recovery starts.
             callGuards(state, ctx, fight, body);
+            // "helpers are called (W1)" (game-plan/sound/cues.tsv, the Mammoth Bull's trumpet, the Hollow
+            // Herald's horn call and toadstool ring): the card's strike, "guards step in through the ring wall
+            // at the marks" (l.492); LA5-frostpeak-pass.md l.126, the strike pose "the trunk trumpets a booming
+            // call"; LA7-gloaming-glade.md l.159 "the horn's call as the first guard steps in through a fairy
+            // ring of tiny toadstools". A body the data keys none of them to says nothing.
+            sayMoment(ctx, body, TRUMPET, HORN_CALL, TOADSTOOLS);
             {
               // The land's signature may lay ground at the entry marks as the guards step out.
               const ground = seamsFor(state)?.called?.(state, ctx, fight, body, own.marks) ?? null;
@@ -921,6 +942,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
             }
             return phase(state, ctx, own, 'recovery', kit.call.recoveryS);
           case 'roar':
+            // "release (strike) of W2 Rallying Roar, as the gust starts" (game-plan/sound/cues.tsv, the
+            // Herald's long horn): the first tick of the strike.
+            sayMoment(ctx, body, HORN_LONG);
             return phase(state, ctx, own, 'strike', kit.roar.strikeS);
           case 'reave':
             return phase(state, ctx, own, 'strike', kit.reave.strikeS);
@@ -929,6 +953,11 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
             own.phase = 'strike';
             own.from = tick;
             own.until = hazard ? hazard.endAt : tick;
+            // PICK (game-plan/sound/cues.tsv, the Bell-Captain's marching splashes, "Dread (stronger) form
+            // only: added attack W4", names no tick of the attack; the cue's own words, "A line of feet
+            // marching through shallow water", and LA3-blighted-mire.md l.137, the strike "pale row walks
+            // through start"): the tick the row begins to march, the first of the strike.
+            sayMoment(ctx, body, SPLASHES);
             return;
           }
           default:
@@ -1294,6 +1323,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
           own.aim = angleTo(state.rider.pos, body.pos, own.aim);
           phase(state, ctx, own, 'raise', own.raiseS);
           setOpen(state, ctx, fight, true, own.until);
+          // "the Warchief heaves the fallen pole upright with its back to the rider, open" (game-plan/sound/
+          // cues.tsv, warchief_heave): on the tick the heave begins. Said for a body the data keys it to.
+          sayMoment(ctx, body, HEAVE);
         }
         break;
       case 'rest':
