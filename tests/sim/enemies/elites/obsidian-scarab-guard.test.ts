@@ -2,7 +2,7 @@
 // the plan says, it ends. The bed and the proof are ./bed.ts; every place below is made of the card's own
 // numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
-import { addHazard } from '../../../../src/sim/contract/index';
+import { addHazard, isNeutralMarkKind, neutralMarkStrays } from '../../../../src/sim/contract/index';
 import type { BarrierAsk, Hazard, Vec } from '../../../../src/sim/contract/index';
 import { eliteClass, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { restSite, ruleCap, ruleInPlay } from '../../../../src/sim/enemies/landrule';
@@ -152,6 +152,26 @@ describe('Obsidian Scarab-Guard: the Sand Ridge (ENEMIES-elites.md l.243, l.254)
       expect(b.h.tellAt).toBe(b.at);
       expect(b.h.own['harm']).toBe(false);
       expect(b.h.own['stays']).toBe(true);
+    });
+
+    it(`${name}: the ridge's hazard prints the contract's neutral word 'bracket' from its tell's first tick to its crest's last (ENEMIES-behaviours.md l.562)`, () => {
+      // "0.70 s neutral broken tan bracket bounds a 1.50 L ridge across the locked bearing" (l.562); the contract's
+      // word for it (types.ts, NEUTRAL_MARK_KINDS: "'bracket': a neutral broken bracket that bounds ground"),
+      // written by the hazard's maker (the lead's ruling of Dec 5, 2026, 7:52 AM MT). The shape that is drawn is
+      // the ridge's own footprint, a copy of it; `from` is the tick its tell began.
+      const bed = bedFor(heading);
+      const marks: { phase: Hazard['phase']; mark: Hazard['mark']; shape: Hazard['shape']; same: boolean; strays: boolean }[] = [];
+      const out = ride(bed, heading, { each: () => { for (const h of brackets(bed)) marks.push({ phase: h.phase, mark: h.mark && { ...h.mark }, shape: { ...h.shape }, same: h.mark?.shape === h.shape, strays: neutralMarkStrays(h) }); } });
+      expect(out.seen.length).toBe(1);
+      const b = out.seen[0]!;
+      expect(marks.some((m) => m.phase === 'tell')).toBe(true);
+      expect(marks.some((m) => m.phase === 'live')).toBe(true);
+      for (const m of marks) {
+        expect(m.mark).toEqual({ kind: 'bracket', shape: m.shape, from: b.at });
+        expect(m.same).toBe(false);
+        expect(m.strays).toBe(false);
+      }
+      expect(isNeutralMarkKind('bracket')).toBe(true);
     });
 
     it(`${name}: at the tell's end the field is asked for the solid, for the card's time, and it stops shots`, () => {
