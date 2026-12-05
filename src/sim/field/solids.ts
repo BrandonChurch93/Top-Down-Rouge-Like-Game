@@ -1,6 +1,8 @@
 // The solids of the Open Field (game-plan/BALANCE-feel.md l.310 to l.332): where they stand, the list near
 // the view, the two calls of the other modules. Where a solid stands is a pure function of the run's seed,
-// the level and the place: no stream is drawn and nothing is kept between two calls.
+// the level and the place: no stream is drawn, and nothing that an answer hangs on is kept between two
+// calls. R125: a Walled Courtyard's walls, gates and pillars, the same at every place asked, are built once
+// a level and kept beside the state (keptOf), never in it: no hash, no save and no replay holds them.
 //
 // The shapes, the list's one reader and the geometry are CONTRACT 2's (src/sim/contract/solids.ts, state.ts,
 // types.ts); the three calls of the field module are its FieldModule's (solidsWindow, solidsNear, freePlace).
@@ -262,6 +264,107 @@ function bridgeGateId(k: number, south: boolean): number {
 }
 
 /**
+ * Every wall and gate of a Walled Courtyard, whole, in id order: the builder of the yard's edge (the rule is
+ * told under wallsOfMap, below). It reads the level's shape and the data and no place: the same list at
+ * every ask of a level. R125: it runs once a level (keptOf).
+ */
+function courtyardEdges(state: State, ctx: Ctx): Solid[] {
+  BUILDS.walls += 1;
+  const b = boundsOf(state, ctx) as { x0: number; x1: number; y0: number; y1: number };
+  const r = ctx.data.number(WALL_DEPTH) / 2;
+  const reach = ctx.data.number(GATE_WIDTH) / 2 + r;
+  const out: Solid[] = [];
+  const gates = gatesOf(state, ctx);
+  const past = r + r;
+  let id = ctx.data.number(PILLAR_COUNT);
+  for (const side of SIDES) {
+    const alongX = side === 'y0' || side === 'y1';
+    const way = side === 'x0' || side === 'y0' ? -1 : 1;
+    const mids = gates
+      .map((g, n) => ({ n, mid: alongX ? g.x : g.y, side: sideOfGate(b, g) }))
+      .filter((g) => g.side === side)
+      .sort((p, q) => p.mid - q.mid);
+    let from = (alongX ? b.x0 : b.y0) - past;
+    for (const g of mids) {
+      out.push(edgeOf('wall', id, alongX, b[side], way, from, g.mid - reach, r));
+      id += 1;
+      out.push(edgeOf('gate', courtGateId(ctx, gates.length, g.n), alongX, b[side], way, g.mid - reach, g.mid + reach, r));
+      from = g.mid + reach;
+    }
+    out.push(edgeOf('wall', id, alongX, b[side], way, from, (alongX ? b.x1 : b.y1) + past, r));
+    id += 1;
+  }
+  return out.sort((p, q) => p.id - q.id);
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The solids of a yard, built once a level and kept (R125)
+
+/**
+ * What is kept of a Walled Courtyard's solids: its pillars and its walls and gates, each list whole and in
+ * id order, with the data they were built from.
+ */
+interface Kept {
+  data: Ctx['data'];
+  pillars: readonly Solid[];
+  edges: readonly Solid[];
+}
+
+/**
+ * R125 (the lead's row of Dec 4, 2026, 5:38 PM MT, his and not a pick: "THE SOLIDS OF A MAP ARE BUILT ONCE A
+ * LEVEL AND KEPT. The map's walls and a Courtyard's pillars are built when the level's field is made and read
+ * from then on; solidsNear and every other reader take the kept list, never a fresh build. A PURE SPEED-UP:
+ * no result may move"). Kept by the run's state and beside it, never in it: the state, its hash, a save and
+ * a replay are as they were, and a state that is taken up from a save builds its own at its first ask. A
+ * level is one state from its start to its end, so the builders run once a level: at the field's init,
+ * which lays the list near the view (solidsWindow).
+ * What a yard's solids are built from is the level's shape and the data alone (wallsOf, gatesOf, the plan's
+ * pillars): every yard's are the same, whatever its level's number, and the shape is read at every ask and
+ * never kept. Nothing of it changes inside a level: a lord's ring clears props, and a yard has none (its
+ * pillars stay, clearSolids); a breakable is no solid; a gate's solid is the same barred or open (who may
+ * pass reads `passableBy`); a barrier is the state's own and is read from it at every ask (solidsNear). So
+ * the list is made anew at one change alone: asked with another data than it was built from.
+ * PICK (R125 names "the map's walls and a Courtyard's pillars"; BALANCE-feel.md l.306, the Bridge is
+ * "endless along X", and l.323 lays the Open Field's and the Bridge's props by a density of the ground):
+ * a map with no whole list is not kept: the Bridge's stretches, gates and cells and the Open Field's cells
+ * are made from the place asked, as before. To undo: keep them piece by piece in this same record.
+ */
+const KEPT = new WeakMap<State, Kept>();
+
+/** A solid nobody can write on: the kept ones are handed out as copies and stay as they were built. */
+function fixed(s: Solid): Solid {
+  Object.freeze(s.shape);
+  return Object.freeze(s);
+}
+
+function keptOf(state: State, ctx: Ctx): Kept {
+  const had = KEPT.get(state);
+  if (had !== undefined && had.data === ctx.data) return had;
+  const kept: Kept = { data: ctx.data, pillars: courtyardSolids(ctx).map(fixed), edges: courtyardEdges(state, ctx).map(fixed) };
+  KEPT.set(state, kept);
+  return kept;
+}
+
+/**
+ * R125: let go of what is kept of the level's solids, so that the next ask builds them anew. For a test that
+ * holds the kept reading against a fresh build; no rule calls it.
+ */
+export function forgetSolids(state: State): void {
+  KEPT.delete(state);
+}
+
+/**
+ * Those of a kept list that the rectangle touches, in the list's order, each a copy that is the reader's
+ * own (its shape too), key for key as it was built: what a reader writes on it reaches nothing kept, and
+ * the state's own list (solidsWindow) holds no kept object.
+ */
+function handed(kept: readonly Solid[], x0: number, y0: number, x1: number, y1: number): Solid[] {
+  const out: Solid[] = [];
+  for (const s of kept) if (touches(s.shape, x0, y0, x1, y1)) out.push({ ...s, shape: { ...s.shape } });
+  return out;
+}
+
+/**
  * The walls and the gates of the run's level that the rectangle touches, in id order (BALANCE-feel.md l.304,
  * l.306, l.307; l.326 and l.332: what a wall stops is the reader's, by the contract's table of the
  * classes). None on an Open Field. Each bound of state.field.bounds is covered whole, and the bounds stay as
@@ -287,37 +390,14 @@ function bridgeGateId(k: number, south: boolean): number {
 function wallsOfMap(state: State, ctx: Ctx, x0: number, y0: number, x1: number, y1: number): Solid[] {
   const bounds = boundsOf(state, ctx);
   if (bounds === null) return [];
+  // R125: a yard's walls and gates are the kept ones, never built here.
+  if (mapShape(state) === WALLED_COURTYARD) return handed(keptOf(state, ctx).edges, x0, y0, x1, y1);
   const r = ctx.data.number(WALL_DEPTH) / 2;
   const reach = ctx.data.number(GATE_WIDTH) / 2 + r;
   const out: Solid[] = [];
   const take = (s: Solid): void => {
     if (touches(s.shape, x0, y0, x1, y1)) out.push(s);
   };
-  if (mapShape(state) === WALLED_COURTYARD) {
-    BUILDS.walls += 1;
-    const b = bounds as { x0: number; x1: number; y0: number; y1: number };
-    const gates = gatesOf(state, ctx);
-    const past = r + r;
-    let id = ctx.data.number(PILLAR_COUNT);
-    for (const side of SIDES) {
-      const alongX = side === 'y0' || side === 'y1';
-      const way = side === 'x0' || side === 'y0' ? -1 : 1;
-      const mids = gates
-        .map((g, n) => ({ n, mid: alongX ? g.x : g.y, side: sideOfGate(b, g) }))
-        .filter((g) => g.side === side)
-        .sort((p, q) => p.mid - q.mid);
-      let from = (alongX ? b.x0 : b.y0) - past;
-      for (const g of mids) {
-        take(edgeOf('wall', id, alongX, b[side], way, from, g.mid - reach, r));
-        id += 1;
-        take(edgeOf('gate', courtGateId(ctx, gates.length, g.n), alongX, b[side], way, g.mid - reach, g.mid + reach, r));
-        from = g.mid + reach;
-      }
-      take(edgeOf('wall', id, alongX, b[side], way, from, (alongX ? b.x1 : b.y1) + past, r));
-      id += 1;
-    }
-    return out.sort((p, q) => p.id - q.id);
-  }
   const spacing = ctx.data.number('bridge_escape_gate_spacing_L');
   for (const south of [false, true]) {
     const face = south ? bounds.y1 : bounds.y0;
@@ -369,12 +449,6 @@ export function gatesNear(state: State, ctx: Ctx, pos: Vec, reach: number): Fiel
   return out;
 }
 
-/**
- * R125: let go of what is kept of the level's solids, so that the next ask builds them anew. For a test that
- * holds the kept reading against a fresh build. Nothing is kept yet: every ask builds.
- */
-export function forgetSolids(_state: State): void {}
-
 /** True for a solid that is the map's own edge: a wall or a gate (the contract's classes, types.ts SolidClass). */
 function ofMapEdge(s: Solid): boolean {
   return s.class === 'wall' || s.class === 'gate';
@@ -388,7 +462,9 @@ function ofMapEdge(s: Solid): boolean {
 function solidsOfCells(state: State, ctx: Ctx, x0: number, y0: number, x1: number, y1: number): Solid[] {
   const map = mapShape(state);
   if (map === WALLED_COURTYARD) {
-    return [...courtyardSolids(ctx).filter((s) => touches(s.shape, x0, y0, x1, y1)), ...wallsOfMap(state, ctx, x0, y0, x1, y1)];
+    // R125: the kept lists, the pillars and then the walls and gates, as a fresh build laid them.
+    const kept = keptOf(state, ctx);
+    return [...handed(kept.pillars, x0, y0, x1, y1), ...handed(kept.edges, x0, y0, x1, y1)];
   }
   if (map === BRIDGE) {
     const len = bridgeCell(ctx);
