@@ -1293,9 +1293,18 @@ function layPools(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
     // leave the rider no way out is a spot skipped, as one its site or the cap refuses.
     if (!hasRoom(host, e, [{ shape: { kind: 'circle', x: p.x, y: p.y, r: pool.r }, from: liveAt, to: endAt }])) continue;
     laid += 1;
+    // The word of its footprint is its maker's to write (the contract's types.ts, DANGER_MARK_KINDS, "'patch':
+    // lingering ground, printed as a disc"; the lead's ruling of Dec 5, 2026, 7:52 AM MT: the Troll Bile Pools
+    // are patches). The disc is a copy of the pool's own circle, from the tick its tell begins.
+    // PICK (l.177, "each legal pool locks a ... Landing ring", "Graze once per rider overlap"; the contract's
+    // "the patches of one cast share Hazard.group"): the pools of one wake name NO group. Hazard.group is the
+    // word of one shared hit (H2) and the rider keeps a staying hazard's overlap by it, so under one number a
+    // rider who walks from one pool of a wake into the next is grazed once for the two. To undo: one number a
+    // wake, taken from its first pool's id.
     addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: pool.cls, phase: 'tell', shape: { kind: 'circle', x: p.x, y: p.y, r: pool.r },
       liveAt, endAt, once: false, raw: host.raw(pool.cls), again: 'overlap', tellAt: tick,
+      mark: { kind: 'patch', shape: { kind: 'circle', x: p.x, y: p.y, r: pool.r }, from: tick },
       own: { elite: true, form: 'pool', harm: true, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, pool: pool.of, stays: true },
     });
     bag.sites.push({ x: p.x, y: p.y, r: pool.r, until: endAt + pool.rest });
@@ -1564,6 +1573,10 @@ function seedPatch(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, 
   const init: Omit<Hazard, 'id'> = {
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'tell', shape: { kind: 'circle', x: p.x, y: p.y, r: patch.r },
     liveAt, endAt, once: false, raw: 0, effect: 'slow', share: ctx.data.number(patch.share), tellAt: tick,
+    // The word of its footprint, its maker's to write: "a patch that slows (an effect) carries 'patch' all the
+    // same" (the contract's types.ts, DANGER_MARK_KINDS; the lead's ruling of Dec 5, 2026, 7:52 AM MT: the
+    // Briar Snags and the Hex-Cross Root Glyph are patches). One patch is its cast alone: no group.
+    mark: { kind: 'patch', shape: { kind: 'circle', x: p.x, y: p.y, r: patch.r }, from: tick },
     own: { elite: true, form: 'patch', harm: false, g: 0, flock: 0, m: { k: 'stand' }, patch: patch.of, stays: true, body: e.body, ...(patch.rule ? { rule: patch.of } : { cast: bag.cast }), ...(follow ? { place: true } : {}) },
   };
   const h = follow ? follow(e, init) : addHazard(state, init);
