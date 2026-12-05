@@ -53,6 +53,13 @@ BODY = {
                  "painted. Its colours are rose, ochre, iron grey, indigo and teal; there is no magenta, no crimson and "
                  "no red anywhere on it. The grooves on the straps are plain geometric cuts: no marks that read as "
                  "signs and no letters on anything."),
+        # the painter's judgement on the reference ground (the Skitterer's proof/, the lead's order of Dec 4, 2026,
+        # 3:53 PM MT): rose stone on rose paving holds by its dark seams, its iron and its indigo cloth
+        'whole': ("In every pose the mortar seams between its blocks are deep, dark fissures, the three iron straps of the "
+                  "shield are dark iron grey, the two square teal eyes are large and bright, and the indigo cloth at its "
+                  "neck and at its waist is in sight. The domed shield keeps its three dark iron straps and a dark rim "
+                  "all round its edge in every pose (the lead, Dec 4, 2026, 4:00 PM MT: the shield is the sand's own "
+                  "colour and is held on its ground by its iron alone)."),
     },
     'pieces': [
         P('move', 'the stomp, the card\'s gait', [(246, 'Travels at Slow with heavy, ground-shaking stomps, domed shield held angled across its front')],
@@ -81,6 +88,9 @@ BODY = {
             ('entry-3', "Entry three, the fist clenches: standing wide-legged at its full height, the bare stone "
                         "fist raised in front of the chest and clenched, the teal eyes large and bright under the "
                         "brow, the shield at its side.")),
+          again={2: "Mind this above all, since the last try got it wrong: the last try laid a pale haze over the whole picture "
+                    "and a soft shadow round every figure. The background is fully transparent and empty: nothing at all is "
+                    "painted outside the four figures, no haze, no mist, no soft shadow, no ground."},
           pick='three keys, the card\'s three poses.'),
         P('rest', 'the rest between attacks', [(249, '1: solid wide-legged stance, domed shield squared forward, right fist hung low. 2: slight grinding shift of the shoulder blocks')],
           B("These two are its rest between attacks; it stands in the same place in both, at the same height.",
@@ -123,7 +133,7 @@ BODY = {
             ('shove-strike-1', "The shove: the front foot stamped down ahead, both arms thrust straight out so that "
                                "the whole domed face of the shield is punched far out in front of the body, "
                                "against the empty background, the indigo cloth streaming back behind it.")),
-          pick='one key of the strike, the card\'s own count (`game-plan/ENEMIES-behaviours.md` gives the regular\'s move three, as the Keep\'s giant strikes on three; this card dresses it on one impact pose): a QUESTION to the lead, my pick the card.'),
+          pick='one key of the strike, the card\'s own count (`game-plan/ENEMIES-behaviours.md` gives the regular\'s move three, as the Keep\'s giant strikes on three; this card dresses it on one impact pose): the card, RULED by the lead (Dec 4, 2026, 3:53 PM MT).'),
         P('shove-recovery', 'the recovery of the inherited Giant Shield Shove', [(254, 'Recovery (3 poses across 0.70 s, guard down): domed shield hangs heavy and extended; torso leans slightly forward exposing its unguarded back blocks; slowly hauls the shield back to its ribs')],
           B("These three are the recovery after the shove; its guard is down, and none of the three looks like a "
             "wind-up: the fist never braces the shield.",

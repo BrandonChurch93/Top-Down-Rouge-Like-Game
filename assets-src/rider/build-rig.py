@@ -7,9 +7,11 @@ Run: python3 assets-src/rider/build-rig.py
 Reads   assets-src/rider/rig-marks.json (the painter's marks, in pixels of each sheet)
         assets-src/mount-destrier/original/*.png, assets-src/rider/original/*.png (never written)
         src/world/bodies/plan-lines.json (the outline pair's widths and colours, read from game-plan/)
+        src/data/settings.json, `edge_ivory_strength` (the standing pale line's strength, 0 to 1, by the data's name)
 Writes  assets-src/mount-destrier/keys/  horse (6 gallop keys, 2 halt keys, 2 rearing keys), mane (3), tail (3)
         assets-src/rider/keys/           knight with lance (1), his fall (2), cape streaming (3), cape hanging (3)
-        <part>/edge/<key>.png            the dark edge and the ivory companion of a layer (LR323); the cape wears
+        <part>/edge/<key>.png            the dark edge and the ivory companion of a layer (LR323), the companion
+                                         at the data's `edge_ivory_strength` (0: none is laid); the cape wears
                                          it where it is the rig's outer shape (the plan's pass number), not
                                          where the horse lies under it (l.212: no outline of the cape's own)
         <part>/flash/<key>.png           the key's own shape in white, for the hit
@@ -28,12 +30,14 @@ Writes  assets-src/mount-destrier/keys/  horse (6 gallop keys, 2 halt keys, 2 re
         <part>/part.json                 the pack's manifest (size, anchors, `from`)
         <part>/marks.json                each made file with its original's path and sha256
         src/world/rider/rig.json         where the layers join, in L from the rider's place on the ground
+        assets-src/rider/proof/edge.json each edge frame's pale ink as laid and of the whole line, its sha256 and
+                                         the sha256 of the same frame laid with the whole line
 
 The horse is kept at the tool's own pixels; mane, tail and cape are scaled (Lanczos) to their part's pixels
 a L, the lengths being read off the approved figure KN1-1 (rig-marks.json, `approved`).
 No number of the game is typed here.
 """
-import hashlib, json, math, os, shutil
+import hashlib, io, json, math, os, shutil
 import numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage
@@ -52,6 +56,14 @@ SOLID = 127  # half of a byte: the paint that counts as a shape when the sheets 
 
 def value(name):
     return LINES[name]['value']
+
+
+def pale_strength():
+    """The standing pale line's strength, by the data's name (src/data/settings.json), held from 0 to 1 there."""
+    v = json.load(open(os.path.join(ROOT, 'src/data/settings.json')))['edge_ivory_strength']['value']
+    if not 0 <= v <= 1:
+        raise SystemExit(f'edge_ivory_strength is {v}: outside 0 to 1')
+    return v
 
 
 def rgb(name):
@@ -154,18 +166,29 @@ def edge_of(im, px_per_l, hide=None):
     gap = (ndimage.distance_transform_edt(grown) > clear / 2) & ~m
     cd, ci = np.where(gap, 0, cd), np.where(gap, 0, ci)
     edge_of.gap = int(gap.sum())
-    total = np.clip(cd + ci, 0, 1)
-    if (total[gap] > 0).any():
-        raise SystemExit('the edge fills a narrow gap')
-    if hide is not None:
-        total = total * (1 - np.clip(hide, 0, 1))
-    out = np.zeros_like(im)
-    w = np.maximum(cd + ci, 1e-9)[..., None]
-    out[..., :3] = np.round((dark * cd[..., None] + pale * ci[..., None]) / w).astype(np.uint8)
-    out[..., 3] = np.round(total * 255).astype(np.uint8)
-    out[out[..., 3] == 0] = 0
-    if out[0].any() or out[-1].any() or out[:, 0].any() or out[:, -1].any():
-        raise SystemExit('an edge touches its canvas: the pad is too small')
+    shown = 1 if hide is None else 1 - np.clip(hide, 0, 1)
+
+    def inked(ci):
+        total = np.clip(cd + ci, 0, 1)
+        if (total[gap] > 0).any():
+            raise SystemExit('the edge fills a narrow gap')
+        total = total * shown
+        out = np.zeros_like(im)
+        w = np.maximum(cd + ci, 1e-9)[..., None]
+        out[..., :3] = np.round((dark * cd[..., None] + pale * ci[..., None]) / w).astype(np.uint8)
+        out[..., 3] = np.round(total * 255).astype(np.uint8)
+        out[out[..., 3] == 0] = 0
+        if out[0].any() or out[-1].any() or out[:, 0].any() or out[:, -1].any():
+            raise SystemExit('an edge touches its canvas: the pad is too small')
+        return out
+
+    # THE STANDING PALE LINE'S STRENGTH (the lead's ruling of Dec 4, 2026, 2:47 PM MT; the data's name
+    # `edge_ivory_strength`, 0 to 1): the pale band's share of a pixel is multiplied by it and nothing else moves.
+    # At 1 the frame is the frame as it was; at 0 no pale ink is laid and the painting shows up to the dark edge.
+    strength = pale_strength()
+    out = inked(ci * strength)
+    edge_of.last = dict(out=out, one=out if strength == 1 else inked(ci),
+                        palePx=round(float((ci * strength * shown).sum()), 3), palePxAtOne=round(float((ci * shown).sum()), 3))
     return out
 
 
@@ -293,10 +316,26 @@ def aura_pieces(px_per_l):
     return out
 
 
+EDGES = {}   # each edge frame as laid: its ink, its pale ink, the pale ink of the whole line, its sha256 and the whole line's
+
+
+def png_bytes(im):
+    b = io.BytesIO()
+    Image.fromarray(im, 'RGBA').save(b, 'PNG', optimize=True)
+    return b.getvalue()
+
+
 def save(im, *path):
     p = os.path.join(*path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     Image.fromarray(im, 'RGBA').save(p, optimize=True)
+    if os.path.basename(os.path.dirname(p)) == 'edge':
+        last = edge_of.last
+        if last['out'] is not im:
+            raise SystemExit(f'{p}: saved as an edge, but it is not the edge last laid')
+        EDGES[os.path.relpath(p, ROOT).replace(os.sep, '/')] = dict(
+            inkedPx=int((im[..., 3] > 0).sum()), palePx=last['palePx'], palePxAtOne=last['palePxAtOne'],
+            sha256=sha(p), sha256AtOne=hashlib.sha256(png_bytes(last['one'])).hexdigest())
 
 
 def cover(im, box):
@@ -738,6 +777,12 @@ def main():
     stood = sorted(os.path.join(MOUNT, d, f) for d in ('keys', 'edge', 'frost') for f in os.listdir(os.path.join(MOUNT, d)) if f.endswith('.png') and (d == 'frost' or f.startswith('horse-')))
     frost_proof['madeFrom'] = dict(what='the horse keys, their edges and the frost frames, each path with its sha256, a line a file, sorted', files=len(stood),
                                    sha256=hashlib.sha256('\n'.join(f"{os.path.relpath(p, ROOT).replace(os.sep, '/')} {sha(p)}" for p in stood).encode()).hexdigest())
+    with open(os.path.join(RIDER, 'proof', 'edge.json'), 'w') as f:
+        json.dump(dict(
+            note='MADE BY assets-src/rider/build-rig.py. The standing pale line of each edge frame as laid (the lead\'s ruling of Dec 4, 2026, 2:47 PM MT): `palePx` is the sum of the pale band\'s share over the frame\'s pixels at the strength that stands, `palePxAtOne` the same of the whole line; `sha256AtOne` is the frame\'s file as the same run lays it with the whole line (strength 1). tests/world/rider/outline.test.ts holds it to the frames that stand.',
+            strength=dict(name='edge_ivory_strength', value=pale_strength(), read='src/data/settings.json'),
+            frames={k: EDGES[k] for k in sorted(EDGES)}), f, indent=1)
+        f.write('\n')
     os.makedirs(os.path.join(MOUNT, 'proof'), exist_ok=True)
     with open(os.path.join(MOUNT, 'proof', 'frost-cut.json'), 'w') as f:
         json.dump(frost_proof, f, indent=1)

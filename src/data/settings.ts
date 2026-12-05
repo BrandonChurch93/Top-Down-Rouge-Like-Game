@@ -247,6 +247,7 @@ export type SettingName =
   | "edge_dark_rgb"
   | "edge_ivory_L"
   | "edge_ivory_rgb"
+  | "edge_ivory_strength"
   | "effect_in_mark_alpha"
   | "elite_clear_after_boss_s"
   | "elite_clear_before_boss_s"

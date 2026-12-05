@@ -3264,6 +3264,27 @@
     },
     "words": "neutral ivory companion `#E7E6E1`"
   },
+  "edge_ivory_strength": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 215,
+    "nameIsAPick": "PICK: the strength of the ivory companion, the standing pale line, from nothing (no pale line) to the whole line the plan adds: the plan adds one companion (game-plan/BALANCE-feel.md l.215), and that one is the whole strength; the plan gives the value no name (asked by the lead, Dec 4, 2026, 2:47 PM MT, for the bakers of the bodies, the giants and the knight, who lay the pale band at this strength)",
+    "numberInAWord": true,
+    "overridden": {
+      "date": "2026-12-04",
+      "new_value": "0",
+      "overridesLine": 7,
+      "plan_value": "one",
+      "reason": "the lead's ruling of Dec 4, 2026, 2:47 PM MT (THE OUTLINE, RULED; the lead's addendum 027 is to carry it): \"THE STANDING PALE LINE GOES FROM EVERY BODY AND FROM THE KNIGHT. The dark edge stays as it is: colour, width, place.\"; the pale line's colour and width stay the plan's (the knight's hurt outline, the ice of code and the marks' hole strip read them); with this line taken out the plan's one stands again and the line comes back without a painting",
+      "who_asked": "the lead, mail of Dec 4, 2026, 2:47 PM MT"
+    },
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 149
+    },
+    "words": "add one non-glowing neutral ivory companion"
+  },
   "effect_in_mark_alpha": {
     "also": [
       {
