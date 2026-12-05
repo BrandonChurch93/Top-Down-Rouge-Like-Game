@@ -1,0 +1,115 @@
+{
+ "asked": {
+  "files": {
+   "t1_boar.png": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
+   "t1_rider.png": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
+   "t4_move.png": "911a4be7aea4d7a0c9fdcbc1c5dc597f0d4304b295186a495c9e628d0bb40213",
+   "passed-in/EN5-3-fox-plunder-rider-cut.png": "b826f736101bcd28701709490ac9967e2a34451ae99d5df24e88f7371b4454da"
+  },
+  "search": {
+   "reach": 120,
+   "reachNear": 40,
+   "step": 4,
+   "riderFactor": [
+    0.76,
+    0.94,
+    0.03
+   ],
+   "riderShare": 0.4,
+   "boarFactor": [
+    1.18,
+    1.36,
+    0.03
+   ],
+   "headRegion": [
+    0.6,
+    0.5,
+    1.0,
+    0.85
+   ],
+   "trunkShare": 0.5,
+   "chestRegion": [
+    0.05,
+    0.05,
+    0.45,
+    0.6
+   ]
+  }
+ },
+ "rider": {
+  "factor": 0.85,
+  "onApproved": [
+   67,
+   -7
+  ],
+  "cost": 45.411
+ },
+ "boar": {
+  "factor": 1.27,
+  "wholeOnApproved": [
+   2,
+   -6
+  ],
+  "cost": 41.722,
+  "aloneOnWhole": [
+   22,
+   186
+  ],
+  "aloneOnWholeCost": 29.921
+ },
+ "trunk": {
+  "0": [
+   0,
+   0,
+   0.0
+  ],
+  "1": [
+   -14,
+   2,
+   24.12
+  ],
+  "2": [
+   -41,
+   3,
+   23.773
+  ],
+  "3": [
+   15,
+   2,
+   27.725
+  ],
+  "4": [
+   34,
+   -1,
+   31.91
+  ]
+ },
+ "chest": {
+  "0": [
+   0,
+   0,
+   0.0
+  ],
+  "1": [
+   -8,
+   7,
+   69.308
+  ],
+  "2": [
+   -8,
+   2,
+   52.921
+  ],
+  "3": [
+   -5,
+   1,
+   55.612
+  ],
+  "4": [
+   3,
+   -16,
+   58.459
+  ]
+ },
+ "boarsWidthApart": 0.0164
+}

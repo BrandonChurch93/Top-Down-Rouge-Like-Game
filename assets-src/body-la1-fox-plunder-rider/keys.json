@@ -1,0 +1,45 @@
+{
+ "note": "Which key stands where on each sheet the picture tool returned (left to right); 'unused' is a figure of a kept sheet that is no key. `layers`: the two layers of the run (the boar under, the rider with the chest over), read by cut-keys.py, which says in its head what each word is for. The search's numbers are the script's own reach in px of the canvas and shares of a figure, no number of the game.",
+ "reference": {
+  "key": "EN5-3 Fox Plunder-Rider",
+  "file": "passed-in/EN5-3-fox-plunder-rider-cut.png",
+  "heightPx": 521
+ },
+ "canvas": {
+  "width": 1200,
+  "height": 1000,
+  "footX": 600,
+  "footY": 900
+ },
+ "layers": {
+  "under": {
+   "sheet": "t1_boar.png",
+   "clip": "move",
+   "figures": ["move-1", "move-2", "move-3", "move-4", "unused"],
+   "planted": ["move-2", "move-4"]
+  },
+  "over": {
+   "sheet": "t1_rider.png",
+   "clipPrefix": "rider",
+   "figures": ["rider-rest-1", "unused", "rider-rest-2", "rider-rest-3", "rider-knife-tell-3"],
+   "coinsAtMost": 3
+  },
+  "wholeGallop": {
+   "sheet": "t4_move.png",
+   "figures": ["move-1", "move-2", "move-3", "move-4", "unused"]
+  },
+  "riderFollows": 0.25,
+  "sameWithin": 0.03,
+  "search": {
+   "reach": 120,
+   "reachNear": 40,
+   "step": 4,
+   "riderFactor": [0.76, 0.94, 0.03],
+   "riderShare": 0.4,
+   "boarFactor": [1.18, 1.36, 0.03],
+   "headRegion": [0.6, 0.5, 1.0, 0.85],
+   "trunkShare": 0.5,
+   "chestRegion": [0.05, 0.05, 0.45, 0.6]
+  }
+ }
+}

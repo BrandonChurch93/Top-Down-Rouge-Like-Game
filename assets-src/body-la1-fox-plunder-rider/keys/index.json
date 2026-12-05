@@ -1,0 +1,158 @@
+{
+ "canvas": {
+  "width": 1200,
+  "height": 1000,
+  "footX": 600,
+  "footY": 900
+ },
+ "keys": {
+  "rider-rest-1": {
+   "coins": 2,
+   "sheet": "original/t1_rider.png",
+   "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
+   "sheetBox": [
+    15,
+    151,
+    410,
+    556
+   ],
+   "factor": 0.85,
+   "box": [
+    398,
+    370,
+    336,
+    344
+   ],
+   "layer": "over"
+  },
+  "rider-rest-2": {
+   "coins": 2,
+   "sheet": "original/t1_rider.png",
+   "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
+   "sheetBox": [
+    881,
+    155,
+    1243,
+    571
+   ],
+   "factor": 0.85,
+   "box": [
+    390,
+    372,
+    308,
+    354
+   ],
+   "layer": "over"
+  },
+  "rider-rest-3": {
+   "coins": 2,
+   "sheet": "original/t1_rider.png",
+   "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
+   "sheetBox": [
+    1291,
+    154,
+    1688,
+    575
+   ],
+   "factor": 0.85,
+   "box": [
+    393,
+    371,
+    337,
+    358
+   ],
+   "layer": "over"
+  },
+  "rider-knife-tell-3": {
+   "coins": 2,
+   "sheet": "original/t1_rider.png",
+   "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
+   "sheetBox": [
+    1728,
+    132,
+    2150,
+    575
+   ],
+   "factor": 0.85,
+   "box": [
+    401,
+    354,
+    359,
+    377
+   ],
+   "layer": "over"
+  },
+  "move-1": {
+   "sheet": "original/t1_boar.png",
+   "sheetSha256": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
+   "sheetBox": [
+    30,
+    291,
+    416,
+    537
+   ],
+   "factor": 1.27,
+   "box": [
+    355,
+    557,
+    490,
+    312
+   ],
+   "layer": "under"
+  },
+  "move-2": {
+   "sheet": "original/t1_boar.png",
+   "sheetSha256": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
+   "sheetBox": [
+    465,
+    294,
+    861,
+    551
+   ],
+   "factor": 1.27,
+   "box": [
+    341,
+    574,
+    503,
+    326
+   ],
+   "layer": "under"
+  },
+  "move-3": {
+   "sheet": "original/t1_boar.png",
+   "sheetSha256": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
+   "sheetBox": [
+    883,
+    298,
+    1302,
+    560
+   ],
+   "factor": 1.27,
+   "box": [
+    314,
+    560,
+    532,
+    333
+   ],
+   "layer": "under"
+  },
+  "move-4": {
+   "sheet": "original/t1_boar.png",
+   "sheetSha256": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
+   "sheetBox": [
+    1361,
+    301,
+    1733,
+    581
+   ],
+   "factor": 1.27,
+   "box": [
+    370,
+    544,
+    472,
+    356
+   ],
+   "layer": "under"
+  }
+ }
+}

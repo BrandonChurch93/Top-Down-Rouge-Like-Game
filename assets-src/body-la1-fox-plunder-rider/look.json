@@ -131,5 +131,33 @@
   "filmWhat": "The Fox Plunder-Rider, the gallop as a loop, 3 s at the game's size and at 300 percent beside the Boar Raider, wide window",
   "says": "JUDGED ON THE STRIPS AND THE KEYS; the film of 3 s is made and I cannot watch it. Motion that stutters or floats: (1) the body touches the floor's line once a turn, at the fore landing alone; the hind push, which should push off the ground, hangs over the line as it was painted (the measure below). I ran it with that hoof set down instead and did not keep it: the rider then dips 9.4 px for one key in four; (2) at the game's Run he covers less ground in a turn of the loop than his legs reach in the stretched key (the figures below), so the hooves will slip under him; (3) four keys at this rate stand six and five ticks by turns; on a body of this size it may read choppy. Flicker or pop: the four or five coins behind the chest change places from key to key (meant as bouncing, may read as flicker); a dark shaggy tuft shows behind the rump in the gathered key and the fore landing and not in the other two. Does not match the approved picture: more coins than its three. What holds, by my eye: the fox, the cloak and the chest stay on one column and one size through the loop while the legs go round; the hem, the tail and the heap are painted anew in each key, so they are never pixel-still, but their give is small. Empty or unfinished: no shadow, no edge, no squash or lean of the code; the Boar Raider beside him stands in place too.",
   "plant": "take"
+ },
+ "layers": {
+  "gait": "Run",
+  "burstGait": "Sprint",
+  "gaitPick": "PICK, the card's line `a boar at Run with Sprint bursts`, game-plan/boss-cards/LA1-borderland-keep.md l.158, and the regular's rate at that gait, as the giants' painter picks the Walk rate for a boss's walk",
+  "ticks": 24,
+  "held": "rider-rest-1",
+  "seamRiders": [
+   "rider-rest-1",
+   "rider-knife-tell-3"
+  ],
+  "says_keys": {
+   "move-1": "gathered",
+   "move-2": "hind push",
+   "move-3": "stretched",
+   "move-4": "fore landing"
+  },
+  "says_riders": {
+   "rider-rest-1": "The riding key, the first key of his rest",
+   "rider-knife-tell-3": "The arm cocked with three knives, the held key of Knife Flick's tell"
+  },
+  "title": "THE FOX PLUNDER-RIDER, TWO LAYERS AT THE RUN: the boar's four gallop keys under ONE held rider key, tick by tick at the game's rate, size and motion on land 1's floor, wide window and upright phone at 100 percent",
+  "what": "The Fox Plunder-Rider, two layers at the run, the boar's gallop under one held rider key tick by tick in the game's own motion on land 1's floor, wide and upright phone at 100 percent",
+  "seamTitle": "THE FOX PLUNDER-RIDER, THE SEAM OF THE TWO LAYERS: two rider keys over the boar's four gallop keys at 300 percent of the wide window on land 1's floor",
+  "seamWhat": "The Fox Plunder-Rider, the seam of the two layers, two rider keys over the boar's four gallop keys at 300 percent of the wide window on land 1's floor",
+  "says": "(1) Motion that stutters or floats: four keys of the boar; a planted hoof slides about three of its own widths over the floor while its key stands (the measure is under the strips), and the gathered key hangs 9 px over the line with no shadow under it (the shadow is the code's and is not laid here). (2) Motion that stutters: the trunk sinks 4 px at the hind push and rises 4 px at the fore landing, because the tool did not paint the hind hooves lower in two tries and so the planting moves the trunk; it reads as a rocking, even both ways. (3) Flat: with ONE held key the rider is still but for his pixel of rise and fall; the cloak's hem, the tail and the load do not give (the lead's line of 4:17 AM is not yet met; a riding clip of his own layer cures it). (4) Does not match the approved picture: two coins, not three; the reins lie on the boar's neck, not in his fist; the boar is 4 percent smaller than on the first sheet (both layers now fitted to the approved body).",
+  "seamSays": "(1) Visible seam or edge: none found by eye or by measure at the four leg keys: no floor between him and the boar, and no dark line of the rider's edge across his middle (his boot and hem keep the dark of their own painting). (2) Parts pass through each other: he rides a quarter of the trunk's rise and fall, so the saddle and its girth slip about 3 px under his boot each way between the hind push and the fore landing; look at the strap behind his knee. (3) Blurry where it should be sharp: the rider's grain is finer than the boar's (he is brought down to 0.85 of his take, the boar up to 1.27). (4) One thing reads as another: the three knives stand like a fan of feathers over the hoard at this size. (5) Does not match the approved picture: his two boots show on the near side.",
+  "shutIn": "the air under his forearm, over the boar's mane"
  }
 }

@@ -4,7 +4,7 @@ Kept by knight_painter (Q4), by the lead's ruling of Dec 5, 2026, 3:44 AM MT (O1
 
 Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
-STATE (Dec 5, 2026, 4:12 AM MT): THE FIRST SHEET ONLY (the rest and the gallop, for the lead's eye). No key is cut, no `keys.json`, no `part.json`, nothing in a pack, no code of the game. 5 takes made, 2 kept.
+STATE (Dec 5, 2026, 4:50 AM MT): THE TWO LAYERS AT THE RUN, for the lead's eye (FOX 3). Eight keys are cut (the boar's four gallop keys under; four keys of the rider's layer over), each layer's edge is made, `layers.json` stands. NOT YET: the tells, the baked clips, `part.json` in a commit (the pack takes every folder that holds one, so it stays out until the whole part stands; `make-part.py` writes it), nothing in a pack, no code of the game. 8 takes made, 4 kept.
 
 ## What is here
 
@@ -12,6 +12,10 @@ STATE (Dec 5, 2026, 4:12 AM MT): THE FIRST SHEET ONLY (the rest and the gallop, 
 - `make-prompts.py`: writes each sheet's prompt into `original/prompts.json` under the file its take is asked as, BEFORE the take; a prompt once written is never written again.
 - `original/`: the tool's files, bytes untouched, the thrown-away ones too (the table of takes), and `prompts.json`.
 - `first-sheet.py`, `look.json`: the first sheet. The floor and the knight are the game's own page (`npm run view` on step 59 of my rides of LA1.4, seed 0, the wide window and the upright phone; the ride files and their facts under `out/work/bodies-q4/banner/`, made by `assets-src/body-la1-brigand-crossbowman/beside-ride.mjs`, each ride made twice and found equal). The Fox's figures are LAID BY THE SCRIPT at the Boss's size; they are in no pack and cast no shadow. It proves before it writes (each take's count of figures; no two figures equal pixel for pixel; every laid figure read back from the drawn patch at the height its factor says and where it was laid, within 1.5 px; the ride equal on a second ride) and stops with `NOT PROVEN` otherwise. It types no number of the game.
+- `keys.json`, `cut-keys.py`: the cut. One canvas for every key (the giants' painter's: 1200 by 1000, the feet's anchor 600, 900, facing right). The boar's layer is `original/t1_boar.png`, the rider's `original/t1_rider.png`. Each layer has ONE factor, found by laying it over the approved body (`passed-in/EN5-3-fox-plunder-rider-cut.png`, 521 px tall): the script tries factors and places and keeps the best match of the paint (`keys/fit.json`). `keys/index.json`: each key's take, figure, layer and loose pieces (coins).
+- `layers.json` (the giants' painter's shape, its mail of 4:17 AM MT): `over`, `under`, the rider's `seat` and the boar's `saddle` a key, canvas px, MEASURED by `cut-keys.py` and said in its `how`; beside them `back` (the trunk's place a key) and `riderFollows`.
+- `make-part.py` (the giants' painter's, for this body), `derive.py` (the Quarrelmaster's, with THE SEAM added: a rider key's edge holds no pixel over the boar's paint at any of the boar's keys): `part.json` (not committed yet), `edge/`, `flash/`, `marks.json`.
+- `layers-sheet.py`, `look.json`'s `layers`: the two sheets of FOX 3 and their proofs.
 - `proof/`: the four sheets (JPEG 92, each under 3 MB) and `first-sheet-record.json`, the measures.
 
 ## The plan's lines
@@ -25,7 +29,8 @@ STATE (Dec 5, 2026, 4:12 AM MT): THE FIRST SHEET ONLY (the rest and the gallop, 
 
 - Tool: `generate_image` of the workspace, `model: "gpt_image_2_6_flare"` named in every call, `background: "transparent"`, `aspect_ratio: "16:9"` asked. MEASURED on each file's own PNG chunk `caBX`: `gpt-image-2.6-flare`. Not the tool's default choice, not `seedream_5`.
 - Passed in, in this order: (1) `passed-in/EN5-3-fox-plunder-rider-crop.png`; (2) the approved sheet `references/approved/Dusk Knight - Approved - EN5 - Borderland Keep bosses B - 1672x941.png`; for t2 and t3 alone (3) `passed-in/t1-move-stretched-crop.png`.
-- Date: Dec 5, 2026, 4:01 AM to 4:10 AM MT.
+- For the two layers: `t1_boar.png` was passed `original/t4_move.png` alone; `t1_rider.png` the crop, the approved sheet and `original/t1_rest.png`; `t2_boar.png` was passed `passed-in/t1-boar-ground-line.png` alone.
+- Date: Dec 5, 2026, 4:01 AM to 4:34 AM MT.
 
 ## The takes
 
@@ -36,12 +41,17 @@ STATE (Dec 5, 2026, 4:12 AM MT): THE FIRST SHEET ONLY (the rest and the gallop, 
 | `t2_move.png` | `7de0a634e760e221ae0d95acfb7824e08097d5ad8ba94abf98afd762a7bed296` | 2172x724 | Dec 5, 2026, 4:06 AM | crop, EN5, `passed-in/t1-move-stretched-crop.png` | THROWN AWAY: the hind push reared and hid the boar's head behind its forelegs; figure 1 copied image 3, not image 1 |
 | `t3_move.png` | `28c7924769ffcecce5a0a41b0b8ee6749239fcfe43d75aa02d85cda0be9edb51` | 2172x724 | Dec 5, 2026, 4:07 AM | crop, EN5, `passed-in/t1-move-stretched-crop.png` | THROWN AWAY: the four leg phases read, but the fox, the cloak and the chest came smaller against the boar than in the approved body (the passed-in third picture carried that drift) |
 | `t4_move.png` | `911a4be7aea4d7a0c9fdcbc1c5dc597f0d4304b295186a495c9e628d0bb40213` | 2172x724 | Dec 5, 2026, 4:10 AM | crop, EN5 | KEPT for the first sheet: gathered, hind push, stretched flight, fore landing, a second fore landing (spare). The upper half asked unchanged from image 1 |
+| `t1_boar.png` | `a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84` | 2172x724 | Dec 5, 2026, 4:31 AM | `original/t4_move.png` alone | KEPT, THE BOAR'S LAYER: the five boars of t4 redrawn where they stood, the fox and the load gone, a low empty saddle on the back. Figures 1 to 4 are `move-1` to `move-4`; figure 5 (the spare landing) is not used |
+| `t1_rider.png` | `6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d` | 2172x724 | Dec 5, 2026, 4:31 AM | crop, EN5, `original/t1_rest.png` | KEPT, THE RIDER'S LAYER: the fox with the chest and no boar, five figures: riding (`rider-rest-1`), riding with the hem lifted (not used yet), the glance back (`rider-rest-2`), the hand on the chest (`rider-rest-3`), the arm cocked with three knives (`rider-knife-tell-3`). Two coins a figure |
+| `t2_boar.png` | `e507302fa36c60b9f51adafa197378a440207924c069e70958edc4076a0e42b4` | 2172x724 | Dec 5, 2026, 4:34 AM | `passed-in/t1-boar-ground-line.png` (t1_boar with a red ground line drawn under it) | THROWN AWAY: asked to lengthen the hind push's hind legs down to the line; the hooves still hung 38 px of the take over it and the whole sheet moved up 10 px |
 
 ## What failed, and what held
 
 - Asking the fox to ride `low and forward` and `flat over the boar's neck` (t1 to t3) shrank the fox, the cloak and the chest. HELD (t4): `ONLY THE BOAR'S FOUR LEGS AND THE TILT OF ITS TRUNK CHANGE`, the whole upper half `IMAGE 1 UNCHANGED IN EVERY FIGURE`.
 - A redrawn figure passed in as a third picture (t2, t3) carried its own drift into every figure. HELD: the approved crop and the approved sheet alone.
 - `the front half in the air` (t2) reared the boar and hid its head. HELD (t3, t4): the slope said in degrees, `it does not rear`, and the head `in clear sight at the front`.
+- THE RIDER AND THE BOAR APART (t1_boar, t1_rider): an EDIT of the kept gallop sheet alone, `Each of the five boars stays exactly where it is in the picture and exactly as large ... ONE THING CHANGES: THE RIDER AND THE LOAD ARE GONE`, held each boar within about 10 px of its place and its legs as they were. The rider asked alone, with the kept rest take as a third picture, came with two coins a figure.
+- NOT HELD (t2_boar): legs made longer to reach a ground line, by words or by a red guide line drawn into the picture passed in. So the hind push is planted by moving the whole key down, and the trunk sinks with it.
 - NOT HELD in any take: `exactly two or three coins` (four or five came); figure 1 as an exact copy of the approved pose in the gallop's sheet (t4 gave a gathered key instead).
 
 ## The gallop as a loop (FOX 2, Dec 5, 2026, 4:25 AM MT; the lead's order of 4:17 AM)
@@ -50,6 +60,16 @@ STATE (Dec 5, 2026, 4:12 AM MT): THE FIRST SHEET ONLY (the rest and the gallop, 
 - HOW A KEY IS SET DOWN (`loop.plant`): `take` is KEPT, every key over the take's one ground line, so the rider keeps his height (1.5 px of rise and fall at the wide window, MEASURED by the script) and the hind push's hoof hangs 9 px over the line. `own` (each planted key on its own lowest hoof) was RUN and NOT KEPT: the rider then drops 9.4 px for the hind push alone, one key in four.
 - The ground the loop covers, by the data's names, and every measure stand on the sheet and in `proof/loop-sheet-record.json`.
 - The lead's conditions of 4:17 AM, kept for every key from here: three coins at most, hanging in the air behind the chest inside his own picture, never on the floor's line; through the gallop the cloak's hem, the tail and the load do not stand pixel-still.
+
+## The two layers at the run (FOX 3, Dec 5, 2026, 4:50 AM MT; the lead's ruling of 4:27 AM)
+
+- THE RULING: at the run TWO LAYERS, the boar with his legs under (the four gallop keys), the rider with the chest over (his rest, the glance back, the chest key and the held tells of Caltrop Spill and Knife Flick); every other clip one baked key. The plan's own line: the card's l.159.
+- THE SIZE (PICK, mine; it parts from the first sheet's): each layer is fitted to the approved body, the rider at factor 0.85 of his take and the boar at 1.27 of his (the first sheet scaled the gallop by the gathered key's height, 1.3257: the boar is now 4 percent smaller, and stands against the approved rider as the approved boar does).
+- THE BOAR BY ITS OWN HOOVES: `keys.json` names the planted keys (the hind push, the fore landing): their lowest paint lies ON the anchor's line. The keys in the air keep the trunk at the middle of the two planted trunks. MEASURED at the wide window's size by `layers-sheet.py` on the drawn cells: move-1 9 px over the line, move-2 0 px over the line, move-3 2 px over the line, move-4 0 px over the line; the trunk sinks 4.3 px at the hind push and rises 4.3 px at the fore landing.
+- THE SADDLE PATH (PICK, `layers.json`'s `riderFollows`): the rider rides a quarter of the trunk's rise and fall, 1.1 px each way at the wide window (the lead: `a smooth saddle path of a pixel or two`). The price: the saddle slips about 3 px under his boot each way.
+- THE SEAM: `derive.py` makes each layer's edge on that layer alone and then takes out of a rider key's edge every pixel that lies over the boar's paint at ANY of the boar's four keys (the boar's paint grown by a pixel). PROVEN by `layers-sheet.py` before it writes: 0 px of the rider's edge over the boar's paint, rider and boar one piece of paint beside his loose coins, at each of the four keys for both rider keys shown.
+- THE SLIDE OF A PLANTED HOOF, MEASURED on the drawn cells in the game's own motion (Run, by the data's names): wide window, move-2 17 px (0.21 L) from tick 6 to tick 10, move-4 17 px (0.21 L) from tick 17 to tick 21; a key stands 5.45 ticks, in which he covers 0.29 L. About three widths of the hoof.
+- The two sheets and `proof/layers-sheet-record.json` hold every measure. The floor's stills are the first sheet's.
 
 ## The prompts, whole
 
@@ -142,3 +162,60 @@ The coins: in every figure exactly two or three small gold coins tumble in the a
 COLOUR RULE: no magenta, pink, rose or crimson anywhere on the figure but the boar's own snout; warm glows are amber, orange or gold.
 ```
 
+### `original/t1_boar.png`
+
+```
+Image 1 is a sprite sheet of five figures in one row on a transparent background: a fox in a teal cloak riding a big tusked brown wild boar with a treasure chest strapped on the boar's back, in five keys of the boar's gallop.
+
+Redraw this same sheet, figure for figure. Each of the five boars stays exactly where it is in the picture and exactly as large, with exactly the same head, tusks, snout, eye, shaggy trunk, tail, studded leather harness and breast strap, and with its four legs in exactly the pose they have in that figure of image 1: do not change a leg, do not change the tilt of the trunk, do not change the size.
+
+ONE THING CHANGES: THE RIDER AND THE LOAD ARE GONE. In every figure remove the fox, its teal cloak, its orange tail, the treasure chest, the crowns, the goblet, the gems and every coin. Nothing of them is left: no hand, no boot, no cloth, no strap of the chest, no coin.
+
+Where they were, paint what they hid: the boar's own back, one unbroken line of shaggy dark brown bristles along the spine from the shoulders to the rump, at the height the back has in image 1 under the fox and under the chest, painted like the rest of the boar's hide. On the middle of the back lies a LOW EMPTY SADDLE: a flat brown leather saddle with a studded edge over a dark red saddle cloth, lying close on the back and no thicker than the boar's ear is long, held by a girth strap round the belly. The reins lie slack along the boar's neck from the bit to the front of the saddle. Nothing else stands on the boar's back.
+
+THE GROUND LINE: the planted hooves of figure 2 (the two hind hooves), of figure 4 and of figure 5 (the two fore hooves) all touch one same invisible horizontal line. In figure 2 the two hind legs reach down to that line, as long and as far down as the forelegs reach in figure 4; the boar's trunk in figure 2 stays as high as it is in image 1.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Wide clear empty space between the figures; nothing is cut off by the picture's edge.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no dirt clods, no motion lines, no speed streaks, no glow, no sparkle stars, no breath cloud, no blood, no text, no letters, no numbers, no labels, no frames, no borders.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere on the figure but the boar's own snout; warm glows are amber, orange or gold.
+```
+
+### `original/t1_rider.png`
+
+```
+Image 1 is the character to draw, the Fox Plunder-Rider: a red fox with a white muzzle and pointed ears, in a teal hooded cloak flecked with small gold marks, the hood up over its head, gold-trimmed armour with a golden shoulder plate, brown leather gloves and boots, riding astride a big tusked brown wild boar. The boar has shaggy dark brown bristles, two large pale tusks, a pink snout, small amber eyes and a studded brown leather harness with reins that the fox holds in its forward hand. Strapped on the boar's back behind the fox is one iron-bound wooden treasure chest, its lid open, heaped with gold coins, two jewelled gold crowns, one gold goblet and coloured gems. The fox's bushy orange tail with a white tip streams out behind, under the chest. Image 2 is the approved style sheet it comes from (it is the right-hand figure of the three): match its hand-painted medieval fantasy game-sprite style exactly, the same dark outline, the same chunky painterly brush texture, the same colours and the same soft top-left light.
+
+Draw one wide landscape sprite sheet holding exactly 5 figures in a single horizontal row, evenly spaced, with wide clear empty space between them and a wide empty margin at the left and right edges: nothing is cut off by the picture's edge. EVERY FIGURE IS THE RIDER AND ITS LOAD ALONE, WITHOUT THE BOAR. The boar is entirely left out of every figure: no boar, no head, no tusks, no bristles, no legs, no hooves, no harness, no reins, no saddle.
+
+WHAT EVERY FIGURE HOLDS, exactly as large and exactly as placed against each other as in image 1: the fox sitting astride as it sits on the boar in image 1, its near leg bent with the knee forward and the boot hanging down at the bottom of the figure; the teal hooded cloak with the hood up and the ears through it, draped from its shoulders down over its back; directly behind the fox and touching its back, the one iron-bound wooden treasure chest of image 1 with its lid open and its heap of gold coins, the two jewelled crowns, the goblet and the gems, as large against the fox as in image 1 and at the same height against the fox as in image 1, hanging in the air where the boar's back carried it; and under the chest the fox's bushy orange tail with its white tip, streaming out behind to the left. Where the boar was, the fox's seat, the cloak's hem and the chest's bottom simply end in their own clean dark painted outline; nothing is painted below them but the fox's hanging boot. Everything faces right in the same three-quarter side view as image 1. The five figures are one same fox with one same chest at one same scale, and the bottoms of the five chests lie on one horizontal line.
+
+1. The riding pose of image 1, copied unchanged without the boar (the reference pose): the fox leans forward, looking ahead to the right, both hands low in front of it closed as if gripping reins (no rein is drawn); the cloak's hem and the tail stream back.
+2. The same riding pose a moment later, for a loop with figure 1: the fox exactly as in figure 1, but the cloak's hem is lifted and curled a little higher, the tail's tip is a little higher, and the heap in the chest has jolted (the goblet tilted, one crown shifted).
+3. Glancing back: the fox twists its head and shoulders round to look back over its rear shoulder, to the left, with a sly grin and its ears pricked, one hand still low in front as if on the reins; the muzzle is seen in profile pointing left, over the chest.
+4. Adjusting the chest: the fox reaches back with its rear arm and presses its gloved hand flat on the edge of the chest's lid to steady it, glancing down at the heap; the other hand stays low in front as if on the reins.
+5. Arm cocked to throw, held: the fox has twisted round in its seat so that its chest and face are turned back to the left, looking back to the left over the treasure chest with narrowed eyes and bared teeth; its throwing arm is raised and cocked back beside its head, and three small steel throwing knives are fanned between the fingers of that gloved hand, their blades plain to see against the sky above the fox's shoulder; the other hand stays low in front as if on the reins. The knives are small: each as long as the fox's muzzle.
+
+THE COINS: in every figure exactly three small gold coins hang in the air close behind the chest, a little higher or lower from figure to figure. Never more than three, never a stream, and no coin anywhere below the chest's bottom.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no dirt clods, no motion lines, no speed streaks, no glow, no sparkle stars, no breath cloud, no blood, no text, no letters, no numbers, no labels, no frames, no borders.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere on the figure but the boar's own snout; warm glows are amber, orange or gold.
+```
+
+### `original/t2_boar.png`
+
+```
+Image 1 is a sprite sheet of five figures in one row: one same tusked brown wild boar with a low empty saddle, in five keys of its gallop. The thin RED horizontal line across the whole picture is a guide: it marks the ground. The fore hooves of figure 4 and of figure 5 stand on it.
+
+Redraw this same sheet on a fully transparent background WITHOUT the red line and without the white. Figures 1, 3, 4 and 5 are copied exactly as they are: the same place in the picture, the same size, the same head, tusks, trunk, saddle, harness, tail and legs.
+
+ONE FIGURE CHANGES, FIGURE 2 (the second from the left, the hind push): its two hind legs are drawn longer, reaching down and back, almost straight, so that BOTH HIND HOOVES STAND ON THE GUIDE LINE'S HEIGHT, exactly as low in the picture as the fore hooves of figure 4; the hind legs are thick and strong and drive the boar forward. Everything else of figure 2 stays as it is in image 1 and where it is: the head, the tusks, the trunk at the same height, the saddle, the tail, and both forelegs lifted and reaching forward off the ground. The boar does not rear and its trunk does not sink.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Wide clear empty space between the figures; nothing is cut off by the picture's edge.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no dirt clods, no motion lines, no speed streaks, no glow, no sparkle stars, no breath cloud, no blood, no text, no letters, no numbers, no labels, no frames, no borders. No red line.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere on the figure but the boar's own snout; warm glows are amber, orange or gold.
+```
