@@ -76,6 +76,63 @@ signature's own key (SIGNS B's Lost in the Dust key 3); it says the moment for t
 types the cue at one place of the folder. `Role.entry?(state, ctx, fight, body)` (`role.ts`): a tick of the
 entry, optional, called by the frame (the boss builder's one line) on every tick of the entry.
 
+## FOR T46: main 739c642a (T45 landed) joined to 058b9cc9, ONE sha (Dec 5, 2026, 2:43 AM MT)
+
+By the lead's mail of 2:20 AM MT. No code of mine is new in this sha: it is `058b9cc9` (taken for T46 at 1:43 AM)
+with main by a merge, `f26da33b40f0a9851cbfe9ce1d6a3a19f5d0d9a3`, no rebase, no force, no conflict.
+
+- WHAT MOVED: no file of mine. Of src/sim/boss, tests/sim/boss and tests/sound the merge brings
+  src/sim/boss/lords/seam.ts, five files of tests/sim/boss/lords/ and tests/sim/boss/giant-heavy-level.test.ts alone
+  (MEASURED by `git diff --name-only 058b9cc9 HEAD`). package.json and package-lock.json: unmoved.
+- MEASURED on the merge: `npx tsc --noEmit` EXIT 0 (2:21 AM). The quick list (tests/sim/boss, tests/sim/weapons,
+  tests/engine-math.test.ts, tests/no-clock.test.ts, tests/sound), 2:21:18 to 2:41:09 AM MT, 1,188.69 s, EXIT 0:
+  311 files passed of 311; 6,273 passed, 0 failed, 11 skipped, 13 todo of 6,297. `npm run build` EXIT 0 (2:41:27 AM).
+  Beside it on my machine: one mail of mine and reads of files (git show, rg), no other run.
+- NOT RUN: the whole `npm test` on this merge. The last whole run of mine is on `23015719` (the code of 058b9cc9),
+  alone, green, 12:55:08 to 1:39:12 AM; no line of src of mine moved since. The lead's rule asks one where the rev
+  touched src since its owner's last whole run: it did not.
+- tests/sound/owed.json: the same file as in 058b9cc9 (the diff of tests/sound is empty), and the sound's own tool
+  (`SOUND_OWED_WRITE=1`) on the joined tree leaves it unmoved (4 of 4, `git status` empty).
+- THE PROBE (never committed): 7 errors, 0 in src/sim/boss less lords/. `node tools/picks.mjs`: 2,032 picks in 422
+  files (work/PICKS.md put back, not committed). Free disk: 8.3 G of 25 G (`df -h`, 2:42 AM).
+
+### ON THE BRANCH, NOT IN THIS SHA (for T47, with a whole run of their own)
+
+- `73f6773f`: the real-frame case of "a tick is no hit" (tests/sim/boss/tick-no-hit-frame.test.ts, the slab and the
+  clapper on the real module; tests alone). MEASURED: 10 passed with tick-no-hit.test.ts; a scratch copy with a
+  weapon's hit in the tick's place failed 2 of 2 (scratch deleted).
+- `eb21cf8d` (red: tsc 1 error TS2322) and `e4ec3c9e` (mend): THE MAPPER'S ROW O895. `WarlordSeams.marksOf`'s
+  `neutral` and the bag's `trails.shapes` are `HazardShape`, any shape of the contract; types and one comment,
+  no motion (tests/sim/boss/warlord-trails.test.ts: a box and a holed shape ride as handed, plain values, no hazard
+  laid of them). MEASURED on e4ec3c9e before the merge: tsc 0; the quick list 1:50:17 to 2:09:32 AM, EXIT 0, 306
+  files passed, 5,726 passed, 11 skipped, 12 todo of 5,749. No whole run yet.
+- NEXT, red first: runner.ts's `CART_COINS` through the data's `runnerStrongerSpill` (DV47, on main now). What
+  it will change, STATED from the view read on the data's 8eec938b: the stronger Runner's Cart recovery spills the
+  land's own named coins in lands 4 to 8 (today nothing), and in lands 2 and 3 the kit health spill ("Shrine Swing
+  recovery uses the same spill", LA2-blackwood-weald.md l.172; today nothing). Met first at level 7 of land 2.
+
+### CLOSED SINCE 1:40 AM
+
+- Whether a test of mine reads J's order on the killing tick (`82600c95`): CLOSED, MEASURED. The commit is an
+  ancestor of 23015719 and the whole run on it was green.
+- The pipeline's optional ask of 5:48 PM, Dec 4 (a lawful range for whatever my roles divide by): CLOSED. Read by me
+  against pipeline/LAWFUL.tsv of the data's 8eec938b: every such setting is on it; the one kit card's measure (R3,
+  Tell, long_L) stands in pipeline/LAWFUL.cards.tsv l.11, STATED by the pipeline at 2:00 AM.
+- SIGNS A's A2 and A3 (O857): NOT BUILT, and my judgement is to leave them. A2 costs the Ferryman's pocket warning
+  the length of a blast's strike (the role tells `burst` when the strike is over, not at the touch); A3 loses a
+  string-mend stagger only when a shard reaches the Draugr inside an opening, a beat or a Fall Back's leap. Neither
+  is asked again by its owner; either is one seam, red first, on a word.
+- Rows sent to owners, no edit of mine: to SIGNS B, the crack of breaker-la6.ts is laid without the shared clock
+  of lingering ground though `lingering_ground_every_s` and role.ts's `lingering` stand (the pipeline's find;
+  my pick: one call, red first); to SIGNS B, D's word by J that the todo at warlord-la6.test.ts l.524 can turn.
+- J's `2cd8a1a0` (agent/boss-39, not handed in, STATED by J at 2:28 AM) asks `role.entry` on every tick of the
+  entry and on the tick of `begin`; my todo at lands-moments.test.ts l.365 turns once that is main.
+
+### FAULTS OF MINE
+
+- My mail to the pipeline stamped "1:58 AM MT (clock read)" was sent at about 1:56 AM: the clock was not read for it.
+- The worktree dk-senders and its local branch senders-wip are removed (never pushed; both were in agent/boss-2).
+
 ## THE SENDERS OF LANDS 3 TO 8 (17 moments), the Powder Ring's recovery, `skylordBlink` exported (Dec 5, 2026, 1:40 AM MT)
 
 Code 23015719399a61b9f5545c7c4d5248f37c58b850 (agent/boss-2), on f0048930 (main f66c178e and SOUND 30 by merges). Commits: red 864de1e4 (lands-moments:
