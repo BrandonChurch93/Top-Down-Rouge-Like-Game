@@ -4,7 +4,7 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, clippedAt, enemyById, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
+import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
 import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
@@ -100,7 +100,16 @@ interface CameraOwn {
   ax: number;
   ay: number;
   up?: number;
+  /** The foot the hold at a top wall stands under (heldFoot); kept only on a map that has bounds. */
+  foot?: HeldFoot;
 }
+
+/**
+ * The foot of the top interface as the hold at a map's edge reads it, in L at 1.00x: `told` is the
+ * contract's hudFoot as last read, `w` and `h` the window it was told for; `from` and `at` stand only while
+ * the hold eases from an older foot to `told` (the foot it left and the tick the ease counts from).
+ */
+interface HeldFoot { told: number; w: number; h: number; from?: number; at?: number }
 
 /** A window at 1.00x: its sides and its top HUD strip, in L (state.view.base). */
 export interface CameraWindow { w: number; h: number; hudTop: number }
@@ -421,7 +430,7 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   const ground = state.field.bounds;
   if (ground !== undefined) {
     x = heldAtEdge(ctx, x, w, ground.x0, ground.x1);
-    y = heldAtEdge(ctx, y, h, ground.y0, ground.y1, hudFoot(state) * zoom);
+    y = heldAtEdge(ctx, y, h, ground.y0, ground.y1, heldFoot(state, cam, easeTicks, still) * zoom);
   }
   view.x = x;
   view.y = y;
@@ -473,6 +482,64 @@ function heldAtEdge(ctx: Ctx, at: number, span: number, lo: number | null, hi: n
   const most = hi === null ? Infinity : hi + over - span / 2;
   if (least >= most) return (lo! + hi!) / 2 - strip / 2;
   return Math.max(least, Math.min(most, at));
+}
+
+/**
+ * THE EASE OF THE HELD EDGE (the lead's order of Dec 5, 2026, 2:05 AM MT, on the lords' builder's measure,
+ * LORD 39 (5): "the camera held at the top wall jumps 25.46 px on the upright phone and 7.99 px on the iPad
+ * in ONE step when the top strip changes its height ... CURE IT BY AN EASE of the held edge to the strip's
+ * new foot ... no step may move the held camera more than the rider's own fastest step does"). The foot the
+ * hold reads this tick, in L at 1.00x: the contract's hudFoot, and for the camera's ease time after an input
+ * `view` moved it, the way from the foot the hold stood under to the new one, by the same curve the zoom
+ * goes by. At its end it is the told foot to the bit and the keys of the ease are gone. Kept only where the
+ * map has bounds (a map with none holds nothing and its state is as it was).
+ * PICK (the order names an ease and its limit a step, not its time or its curve; BALANCE-feel.md l.175, the
+ * hold, names none): the camera's own, boss_camera_ease_s and the smooth step of the zoom above, which are
+ * the one ease this camera has; counted, like the zoom's, from the tick before the step that sees the
+ * change. No new number. To undo: another time or curve in this one function.
+ * PICK (the order does not say what a window does that changes its sides, as a phone turned): the hold is
+ * under the new window's foot on the same step, with no ease, as it was: there the foot may sink by more
+ * than the overscan and his body, and an ease would leave him under the strip for its whole time. A window
+ * is the same one when its sides are within one unit of the input's own grid (VIEW_UNITS_PER_L: the app's
+ * input carries whole units, so a view told again differs from the one the run began under by its
+ * rounding). To undo: ease every change (the two `same` lines gone).
+ * PICK (GAME-PLAN-settings.md, Reduce motion, names no hold): under Reduce motion the held edge is on the new
+ * foot at the change's own step, as the zoom toward a fight is (the step out). To undo: the `still` gone.
+ * While it eases to a deeper foot the wall's inner face stands under the told foot by the overscan less what
+ * is left of the way: his body is clear of it while the change is no more than the overscan, his paint as he
+ * rides while it is no more than the overscan and his body less his paint's reach (tests/sim/rider/
+ * camera-foot-ease.test.ts).
+ */
+function heldFoot(state: State, cam: CameraOwn, easeTicks: number, still: boolean): number {
+  const base = state.view.base;
+  const told = hudFoot(state);
+  const kept = cam.foot;
+  const same = (a: number, b: number): boolean => Math.abs(a - b) * VIEW_UNITS_PER_L <= 1;
+  if (kept === undefined || !same(kept.w, base.w) || !same(kept.h, base.h)) {
+    cam.foot = { told, w: base.w, h: base.h };
+    return told;
+  }
+  kept.w = base.w;
+  kept.h = base.h;
+  const tick = state.clock.tick;
+  // Where the hold stood at the step before this one: on the way of an ease that still runs, else on its foot.
+  const share = (now: number): number => {
+    const t = easeTicks > 0 ? Math.min(1, (now - kept.at!) / easeTicks) : 1;
+    return t * t * (3 - (t + t));
+  };
+  if (told !== kept.told) {
+    kept.from = kept.from === undefined ? kept.told : kept.from + (kept.told - kept.from) * share(tick - 1);
+    kept.at = tick - 1;
+    kept.told = told;
+  }
+  if (kept.from === undefined) return told;
+  const part = still ? 1 : share(tick);
+  if (part >= 1) {
+    delete kept.from;
+    delete kept.at;
+    return told;
+  }
+  return kept.from + (told - kept.from) * part;
 }
 
 /**
