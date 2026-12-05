@@ -287,6 +287,12 @@ export class LevelView implements LevelScene {
   private readonly stoodGhost = new StoodPictures();
   private stood = this.stoodWorld;
   private solidLaying = false;
+  /**
+   * The cut's switch of this view: whether a mark's line is laid less what the standing solids laid
+   * (stood-cut.ts). ON, as ruled; for a dev page's still with and without the cut, and the cure's undo (rule
+   * 13: this one word). The game sets it nowhere.
+   */
+  lineCut = true;
   private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; shapeOf: NonNullable<PictureSink['shapeOf']>; part: NonNullable<PictureSink['part']>; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean; markOver: (x0: number, y0: number, x1: number, y1: number) => boolean; laidBox: NonNullable<PictureSink['laidBox']> } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
@@ -695,7 +701,7 @@ export class LevelView implements LevelScene {
       else this.into = layer;
       if (listed && !this.run) this.beginRun(layer, ground);
       // A mark's line is laid less what the standing solids laid before it (stood-cut.ts).
-      layItem(it, it.line === true ? this.stood.lineSink(this.sink) : this.sink, this.onPainter);
+      layItem(it, it.line === true && this.lineCut ? this.stood.lineSink(this.sink) : this.sink, this.onPainter);
       // A maker's item has laid: its kept box grows by the pictures of this picture, about the body's place.
       if (grown && this.bodyLaying && grown.has(it.id)) {
         const box = this.laid.of(it.id);

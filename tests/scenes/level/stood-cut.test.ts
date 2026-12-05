@@ -186,6 +186,13 @@ describe('no line of a danger mark where a raised solid stands (the lead, Dec 5,
         expect(seen.clear, label).toBeGreaterThan(0);
         expect(seen.overFaint, label).toBeGreaterThan(0);
         counts.push(`${label}: ${seen.deep} deep, ${seen.clear} clear, ${seen.overFaint} over a fainter part`);
+        // The cut's switch off (view.ts, lineCut; the cure's undo): the line lies over the whole part again.
+        const deep = places.find((p) => about(p, got.pixel).every(whole))!;
+        const cut = shapesAt(got.nodes, deep);
+        expect(got.scene.lineCut, label).toBe(true);
+        got.scene.lineCut = false;
+        got.scene.draw(dev.state, 1);
+        expect(shapesAt(shown(got.scene), deep), `${label}: the switch off`).toBeGreaterThan(cut);
         got.scene.destroy();
         for (const [kind, look, form] of lines.splice(0)) unregister(kind, look, form);
       }

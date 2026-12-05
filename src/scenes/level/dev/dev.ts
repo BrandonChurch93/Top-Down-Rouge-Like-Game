@@ -1414,6 +1414,11 @@ const sceneDev = {
     (scene as LevelView).markLine = on;
     return (scene as LevelView).markLine;
   },
+  /** The switch of the line's cut where a solid stands (view.ts, LevelView.lineCut): for a still with and without it. */
+  lineCut(on: boolean): boolean {
+    (scene as LevelView).lineCut = on;
+    return (scene as LevelView).lineCut;
+  },
   rideTo,
   rideSteps,
   /** The body whose wind-up `rideTo('windUp', ...)` waits for, by its data id; '' for any. */
