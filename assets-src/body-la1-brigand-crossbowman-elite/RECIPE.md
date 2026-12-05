@@ -44,6 +44,47 @@ Each take was looked at whole at its full size. None holds a title word, a brand
 - `act-proof.py <a sheet of act-sheets.json> <the approved sheet EN11>`: his other clips played by the game's painter beside EN11-2 (the same file as the elite Ogre-Knight's; what differs a body is `act-sheets.json`).
 - `walk-proof.py <the approved sheet EN11>`: the first sheet. It reads the shown name, the base picture and the rim form from `src/data/catalogue.json` by the body's id, takes the floor's two places, a row and a stack from the Ogre-Knight's proof scripts (the regular's folder holds none of that name), and stops without a sheet as the Ogre-Knight elite's does.
 
+## THE TONE STEP: every key toned toward EN11-2 at the cut (Dec 5, 2026, 8:46 AM MT; main 5c604899)
+
+The lead's word of Dec 5, 2026, 8:24 AM MT: "all 31 keys toned toward EN11-2 at the cut with your figures (L star power 0.7632, chroma times 1.4202), as ONE step of the recipe written in RECIPE.md so that a later take is toned the same way."
+
+THE STEP, ONE, and where it stands in the make:
+
+1. `make.py` cuts the elite's own sheets (`own.json`), runs the regular's `quarrel.py` (`afterCut`), copies the regular's three recovery keys and proves them byte for byte the regular's (`shared`).
+2. THEN `tone.py` (`own.json`, `afterShared`: `["tone"]`; `make.py` of the four elites' folders got that hook in this commit, the same file in all four; the three others name no such step and their folders did not change). It reads `tone.json` (`toward` EN11-2, `power` 0.7632, `gain` 1.4202) and tones EVERY key of `keys/`, the three shared ones too: L* to the power (black stays black, white stays white), the chroma times the gain, the hue not turned, the alpha as cut.
+3. THEN `part.json` and the regular's `derive.py` (edge frames, the danger's cue) from the toned keys.
+
+A LATER TAKE IS TONED THE SAME WAY: a new sheet goes into `own.json` and `make.py` is run; the two figures of `tone.json` are NOT found again (they are the 31 keys' as cut on Dec 5, 2026, 8:10 AM MT, `proof/tone-measures.json`). `tone-proof.py` is the record of the offer and stops on a toned folder.
+
+WHAT THE STEP LEAVES AS CUT, and why:
+
+- THE QUARREL: its crimson and its dark edge, pixel for pixel (the lead, Dec 4, 2026, 9:32 AM MT: "the quarrel is crimson exactly as approved and the only crimson on him"). MEASURED: 9,228 px over the 31 keys; the script stops if one of them moves.
+- PAINT THAT THE TONE WOULD MAKE CRIMSON: a pixel outside the quarrel that the two figures would bring into the danger colour's window (the regular's `quarrel.py`), and that did not stand in it as cut, stays as cut. MEASURED: 1,426 px over the 31 keys (13 to 112 a key of about 65,000 painted: red-brown leather at its most saturated). 0 px of new danger colour after; the script stops on one. The first run without this rule stopped on `arrival-1` (69 px).
+- A key already toned is not toned twice: `toned.json` holds each key's sha256 as cut and as toned, and the script stops where a key of `keys/` is its toned sha before the cut.
+
+THE GOLD RIM IS THE GAME'S AND IS NOT TONED: it and its dark line are laid by code over the key (`src/world/bodies/plan.ts`, `eliteRim`). DO THE KEYS CARRY RIM PIXELS OF THEIR OWN? MEASURED, no: the share of gold pixels (L* over 55, b* over 30, a* between -5 and 30) in the outer band of the shape (0.03 of its height) is 13.61 in 100 on the approved EN11-2, which has the painted gold line, 3.96 on the regular's approved EN1-4, which has none, and 1.21 to 4.26 (mean 2.60) on his 31 toned keys: EN1-4's own level (gold flecks of the hood's trim and of the bow), no line round the shape. SEEN at 300 percent: none.
+
+THE SHARED KEYS AND THE TEST: the recovery's three are the regular's byte for byte before the tone; `tests/world/bodies/keys.test.ts` holds a toned part (its list `TONED`) to that through `toned.json`: the sha as cut of a shared key IS the regular's file, the sha as toned IS the file in `keys/`, the figures are `tone.json`'s. Red first: 2 failed, 60 passed, 10 skipped; after the step 62 passed, 10 skipped, 0 failed (8:31 AM MT).
+
+MEASURED by the step (`toned.json`; tone.py's measure, the paint inside the figure off its lines and off the crimson, pooled over the 31 keys without their edge frames):
+
+| what | red, green, blue | luminance | L* | chroma |
+|---|---|---|---|---|
+| EN11-2, approved (`proof/tone-measures.json`) | 126, 100, 65 | 103.4 | 44.3 | 32.2 |
+| his 31 keys as cut | 97.9, 80.0, 57.2 | 82.8 | 35.4 | 22.6 |
+| his 31 keys toned | 123.7, 99.3, 65.0 | 102.7 | 44.5 | 31.6 |
+
+THE REGULAR, MEASURED THE SAME WAY against HIS approved picture (the lead's ask (3); `regular-measure.py`, `proof/regular-measures.json`; nothing of the regular is changed, his folder is read only):
+
+| what | red, green, blue | luminance | L* | chroma |
+|---|---|---|---|---|
+| EN1-4, the regular's approved cut | 109.0, 88.6, 67.0 | 92.3 | 39.2 | 23.2 |
+| the regular's 23 keys with their edge frames | 100.2, 82.8, 60.9 | 85.5 | 36.5 | 22.0 |
+
+THE TWO FIGURES that would bring the regular's keys to EN1-4: L* to the power 0.9214, chroma times 1.0551 (the elite's: 0.7632 and 1.4202). READ: the regular stands 7 in 100 under his approved picture by luminance (85.5 against 92.3) and 5 in 100 by chroma; the elite as cut stood 20 and 30 under his. Key by key the regular runs luminance 83.4 to 88.5, chroma 18.6 to 23.8.
+
+THE SHEET after the step (the lead's ask (2)), the game's own painter's stills of the packed toned keys with the rim by code, beside EN11-2 and beside the regular as the game draws him, wide and upright phone, palest and darkest, 100 and 300 percent: `proof/Dusk Knight - Brigand Crossbowman elite, the walk at the Elite's length with the rim beside its regular on land 1's painted floor, wide and upright phone at 100 and 300 percent (main 5c604899) - 2645x4512.jpg` (2,985,933 B; it replaces the walk's sheet of before the tone; looked at at its full size). What a fresh eye would still name on it (kit/FAULTS.md's kinds): the hood now reads the teal of EN11-2 and the leather its red-brown; SEEN: HIS HOSE STAY DARKER AND BLUER than EN11-2's olive (the hue is not turned, and a power curve lifts the mid tones more than the darks); his stride is longer and lower than EN11-2's stand, so he reads wider; the walk's keys 4 to 6 stand 3 to 7 px taller than the Elite's length with the rim (133, 137, 135 at the upright phone against 130).
+
 ## The sheets of his own keys beside EN11-2, and the measure (Dec 5, 2026, 7:52 AM MT; main 5c604899)
 
 FOUR SHEETS in `proof/`, each looked at at its full size before it was kept:

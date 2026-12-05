@@ -139,6 +139,11 @@ def trim(im):
 def main():
     if len(sys.argv) != 2:
         sys.exit(f'tone-proof.py <the approved sheet {rimform.name_of(ID)[1]}>')
+    # THE OFFER IS TAKEN (the lead, Dec 5, 2026, 8:24 AM MT): the keys of keys/ are toned at the cut now (tone.py,
+    # toned.json), so this script would read toned keys as "cut" and tone them twice. It stands as the record of
+    # the offer: its sheet in proof/ and proof/tone-measures.json are the keys AS CUT, before the step.
+    if os.path.exists(os.path.join(HERE, 'toned.json')):
+        sys.exit('tone-proof.py: the keys of this folder are toned at the cut (toned.json): this script is the record of the offer and is not run on toned keys')
     approved, name, where = rimform.figure(sys.argv[1], ID)
     part = json.load(open(os.path.join(HERE, 'part.json')))
     index = json.load(open(os.path.join(HERE, 'keys/index.json')))['keys']

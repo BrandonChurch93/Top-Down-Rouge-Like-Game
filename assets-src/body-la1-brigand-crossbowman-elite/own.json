@@ -1,5 +1,5 @@
 {
- "note": "The sheets of the tool painted for this elite alone (original/, bytes untouched), and which key stands where on each, left to right, as in the regular's keys.json. make.py leaves out the regular's keys of a clip named here. The plan: game-plan/ENEMIES-behaviours.md l.622 to l.629, the column Elite (Move 6 keys, Idle 3, Arrival 4, Wind-up 4, Strike 4, Recovery 3, Hit 3, Death 4). Every clip but the recovery is this elite's own (Dec 5, 2026, 6:04 AM MT); the recovery's three keys are the regular's. afterCut: the regular's keys are mended after the cut by its own quarrel.py (assets-src/body-la1-brigand-crossbowman/quarrel.py: the quarrel's crimson as approved, the lead's ruling of Dec 4, 2026, 9:32 AM MT), so make.py runs it on this folder too; copies: the approved figure's cut that script reads from beside it. quarrel: where the quarrel lies on this elite's own keys (on, off, putBack, as in the regular's keys.json). e3_strike.png (Dec 5, 2026, 7:58 AM MT, the 7th take) replaces e2_strike.png (original/not-kept/): its second figure, `unused`, is the wind-up's last pose asked as an unchanged copy of passed-in/windup-4-cut.png, so that the shot starts in that kneel; no key is cut from it.",
+ "note": "The sheets of the tool painted for this elite alone (original/, bytes untouched), and which key stands where on each, left to right, as in the regular's keys.json. make.py leaves out the regular's keys of a clip named here. The plan: game-plan/ENEMIES-behaviours.md l.622 to l.629, the column Elite (Move 6 keys, Idle 3, Arrival 4, Wind-up 4, Strike 4, Recovery 3, Hit 3, Death 4). Every clip but the recovery is this elite's own (Dec 5, 2026, 6:04 AM MT); the recovery's three keys are the regular's. afterCut: the regular's keys are mended after the cut by its own quarrel.py (assets-src/body-la1-brigand-crossbowman/quarrel.py: the quarrel's crimson as approved, the lead's ruling of Dec 4, 2026, 9:32 AM MT), so make.py runs it on this folder too; copies: the approved figure's cut that script reads from beside it. quarrel: where the quarrel lies on this elite's own keys (on, off, putBack, as in the regular's keys.json). e3_strike.png (Dec 5, 2026, 7:58 AM MT, the 7th take) replaces e2_strike.png (original/not-kept/): its second figure, `unused`, is the wind-up's last pose asked as an unchanged copy of passed-in/windup-4-cut.png, so that the shot starts in that kneel; no key is cut from it. afterShared: this folder's tone.py, run by make.py after the shared keys were checked against the regular's and before derive.py: every key toned toward EN11-2 by the two figures of tone.json (the lead's word of Dec 5, 2026, 8:24 AM MT).",
  "sheets": {
   "e1_move.png": [
    "cal",
@@ -95,5 +95,8 @@
   "putBack": [
    "arrival-4"
   ]
- }
+ },
+ "afterShared": [
+  "tone"
+ ]
 }

@@ -9,6 +9,15 @@ import type { FrameBook } from './regular';
 import { regularBody, regularPainter } from './regular';
 
 /**
+ * THE FORM THE ICE'S TWO PAINTERS ARE NAMED FOR (the scene's `status` items `frozen` and `thawed`): every form.
+ * The scene's ask of Dec 5, 2026, 8:30 AM MT: its status item says its body's form from its next rev on (so that
+ * a mark can be laid at a big form's heels), and the ice was named for the form '' alone. The register finds a
+ * line of this word for the form '' as for a body's (../index.ts, lookFor), so today's item and the next rev's
+ * reach the one painter. The painters read no form: what they draw is unchanged (ice.ts is not touched).
+ */
+export const STATUS_FORM = world.ANY;
+
+/**
  * The bodies that have painted keys: the id of the data, the pack, the part of assets-src/ (part.json) and the
  * forms that wear these keys at the regular's own size.
  * PICK (work/SAMPLE-MAP.md l.41 and l.43, MEASURED there in the replays of LA1.1): the Boar Raider comes as
@@ -143,12 +152,13 @@ export function installBodies(register: Sheets = world as Sheets): number {
   // bodies it is laid over. `status` is the scene's agent's word of
   // Dec 3, 2026, 12:56 PM MT (R78), a kind of the contract since T34's main (src/contracts/world.ts l.15 to
   // l.17); a scene that lists no such item never asks for it.
+  // Both are named for EVERY form (STATUS_FORM), not for the form '' alone.
   for (const pack of new Set(bodyLines().map((line) => line.pack))) {
-    paint(pack, FROZEN_ITEM.kind, FROZEN_ITEM.look, FROZEN_ITEM.form, frozenMarkOf(frameInfo));
+    paint(pack, FROZEN_ITEM.kind, FROZEN_ITEM.look, STATUS_FORM, frozenMarkOf(frameInfo));
     named++;
     // The thaw (BUILD-56 point 1; ice.ts, thawMarkOf): the scene's item `thawed`, asked of the lead on Dec 4,
     // 2026; a scene that lists no such item never asks for it, and the ice goes at once as before.
-    paint(pack, THAWED_ITEM.kind, THAWED_ITEM.look, THAWED_ITEM.form, thawMarkOf(frameInfo));
+    paint(pack, THAWED_ITEM.kind, THAWED_ITEM.look, STATUS_FORM, thawMarkOf(frameInfo));
     named++;
   }
   return named;

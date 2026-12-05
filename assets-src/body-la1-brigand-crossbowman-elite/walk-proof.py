@@ -214,6 +214,19 @@ def main():
                     f'the elite\'s {len(hs["elite"])} {", ".join(map(str, hs["elite"]))} px with its rim (the Elite\'s {want["elite"]:.1f} without it)')
     hz = json.load(open(os.path.join(ROOT, 'src/data/settings.json')))['sim_step_hz']['value']
     own = json.load(open(os.path.join(HERE, 'own.json')))['sheets']
+    made = len(json.load(open(os.path.join(HERE, 'keys', 'index.json')))['keys'])
+    # THE TONE STEP, said on the sheet from the step's own record (toned.json, written by tone.py at the make): a
+    # folder with no such record says that its keys stand as cut.
+    at = os.path.join(HERE, 'toned.json')
+    if os.path.exists(at):
+        t = json.load(open(at))
+        m = t['measure']
+        toned_line = (f'THE KEYS ARE TONED AT THE CUT toward the approved rim form {t["toward"]} (the lead\'s word of Dec 5, 2026, 8:24 AM MT; tone.json: L star to the power {t["power"]}, chroma times {t["gain"]}; one step of the recipe, tone.py). '
+                      f'MEASURED over the paint of all {made} keys (toned.json): as cut L star {m["cut"]["L"]}, chroma {m["cut"]["chroma"]}; toned L star {m["toned"]["L"]}, chroma {m["toned"]["chroma"]}. '
+                      f'The quarrel and its dark edge stand as cut ({t["crimsonKeptPx"]} px); {t["heldAsCutPx"]} px outside it stand as cut because the tone would have brought them into the danger colour\'s window; {t["dangerNewPx"]} px of new danger colour. '
+                      'The gold rim and its dark line are the game\'s, laid by code over the toned key, and are not toned. THE REGULAR is not toned.')
+    else:
+        toned_line = 'THE KEYS stand as cut: this folder holds no tone step (no toned.json).'
     lines = [
         f'EVERY CELL BUT THE FIRST OF A ROW IS DRAWN BY THE GAME\'S OWN PAINTER (src/world/bodies/regular.ts) from the packed keys, the body alone, through the bodies\' dev page (src/world/bodies/dev: no level, no knight, no effect): the first still of each key of one turn of the walk, a still every {EVERY} ticks of {hz} a second. '
         f'THE REGULAR plays the Regular column of the plan\'s clip table (a walk of {len(size["regular"]["looks"][0]["sets"]["move"])} keys), THE ELITE the Elite column (game-plan/ENEMIES-behaviours.md l.622 to l.629: a walk of {len(size["elite"]["looks"][0]["sets"]["move"])} keys), at the Elite\'s length, with the gold rim and its dark line laid by code.',
@@ -221,7 +234,8 @@ def main():
         'THE FLOOR IS BUILT: land 1\'s painted floor as the game\'s own window draws it at the run\'s first tick (seed 20261202), cut at the palest and the darkest place of each window\'s still. The contact shadow is the game\'s.',
         'MEASURED: ' + '. '.join(said) + '.',
         'MEASURED before the sheet was written: each approved figure\'s painted height is its body\'s length within 1 px in both windows; both painters laid every key of the walk; no two stills that lay two keys are one picture; the elite\'s still of each key is no copy of the regular\'s; the palest place and the darkest are two places.',
-        f'THE ELITE\'S WALK IS ITS OWN: one take of six keys (original/e1_move.png, the model and the words in original/prompts.json), because the Elite column asks six keys of a walk and the regular has four. The quarrel\'s crimson is the one allowed danger colour on him (the lead\'s ruling of Dec 4, 2026, 9:32 AM MT) and is measured key by key (keys/quarrel.json). ' + 'Its own sheets so far: ' + ', '.join(sorted(own)) + '. NOT YET MADE: the elite\'s own idle (3 keys), hit (3), arrival (4), wind-up (4), strike (4) and death (4); this sheet is the first, before them.',
+        f'THE ELITE\'S WALK IS ITS OWN: one take of six keys (original/e1_move.png, the model and the words in original/prompts.json), because the Elite column asks six keys of a walk and the regular has four. The quarrel\'s crimson is the one allowed danger colour on him (the lead\'s ruling of Dec 4, 2026, 9:32 AM MT) and is measured key by key (keys/quarrel.json). ' + 'Its own sheets: ' + ', '.join(sorted(own)) + f' ({made} keys in keys/).',
+        toned_line,
         f'THE KEYS are generated working pictures, NOT APPROVED (assets-src/{os.path.basename(REG)}/RECIPE.md says the regular\'s models, original/prompts.json of this folder the elite\'s).',
         'Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon\'s word in writing.',
     ]

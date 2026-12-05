@@ -15,7 +15,8 @@ The elite of a body is that body at the Elite class's drawn length (game-plan/BA
   3. writes keys.json (the regular's, with its sheets of a clip the elite owns replaced by the elite's own)
      and cuts every key anew with the regular's own cut-keys.py (and runs the regular's own script named by
      own.json `afterCut`, where its keys are mended after the cut), then checks that each key the elite shares
-     with its regular is the regular's file byte for byte;
+     with its regular is the regular's file byte for byte, and then runs this folder's own script named by
+     own.json `afterShared`, where the elite's keys are toned at the cut (tone.py);
   4. writes part.json: the regular's, with this part's name, the form `elite`, the Elite's length, read from
      the plan's table and never typed, and the frames and sets of the keys it holds;
   5. runs the regular's own derive.py on this folder, so that edge/ holds the outline pair at the plan's widths
@@ -136,6 +137,15 @@ def main():
         rel = f'keys/{k}.png'
         if sha(os.path.join(REG, rel)) != sha(os.path.join(HERE, rel)):
             raise SystemExit(f'{rel}: cut anew here, it is not the regular\'s file')
+    # an elite whose keys are set toward its approved rim form at the cut (own.json, `afterShared`: a script of
+    # THIS folder, the elite Brigand Crossbowman's tone.py) has it run here: after each shared key was shown to be
+    # the regular's file, before the edge frames are made from the keys. Such a script keeps its own record of
+    # the bytes it changed (toned.json), and tests/world/bodies/keys.test.ts holds a shared key by that record.
+    for name in own.get('afterShared', []):
+        spec_ = importlib.util.spec_from_file_location(name.replace('-', '_'), os.path.join(HERE, name + '.py'))
+        after = importlib.util.module_from_spec(spec_)
+        spec_.loader.exec_module(after)
+        after.main()
     index = json.load(open(os.path.join(HERE, 'keys', 'index.json')))
     names = sorted(index['keys'])
     part = json.load(open(os.path.join(REG, 'part.json')))

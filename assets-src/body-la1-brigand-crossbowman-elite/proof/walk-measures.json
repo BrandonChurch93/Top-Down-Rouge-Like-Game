@@ -1,6 +1,6 @@
 {
- "tree": "TREE: e178123f5aef0b77168e3bec9fbe418744927966, with 6 uncommitted file(s) of src/ or assets-src/",
- "main": "main 739c642a",
+ "tree": "TREE: 2709a8e106528a38ddbbbfa0393b9c65b7d33936, with 56 uncommitted file(s) of src/ or assets-src/",
+ "main": "main 5c604899",
  "rimForm": {
   "name": "EN11-2",
   "where": "upper right",
@@ -22,7 +22,7 @@
    "rimFormPx": 108,
    "footPx": {
     "regular": 68.70400000000001,
-    "elite": 126.51428571428573
+    "elite": 138.672
    },
    "floor": {
     "palest": {
@@ -31,7 +31,7 @@
       864
      ],
      "sidePx": 191,
-     "luminance": 0.2586502488482935
+     "luminance": 0.2586500500472872
     },
     "darkest": {
      "atPx": [
@@ -39,7 +39,7 @@
       720
      ],
      "sidePx": 191,
-     "luminance": 0.19708927024822867
+     "luminance": 0.1970892851772702
     }
    },
    "walk": {
@@ -112,7 +112,7 @@
       "key": "move-4",
       "heightPx": 55,
       "widthPx": 55,
-      "pixels": 1496
+      "pixels": 1497
      },
      {
       "tick": 30,
@@ -135,77 +135,77 @@
       "key": "move-1",
       "heightPx": 113,
       "widthPx": 136,
-      "pixels": 7937
+      "pixels": 7932
      },
      {
       "tick": 6,
       "key": "move-2",
-      "heightPx": 110,
+      "heightPx": 109,
       "widthPx": 118,
-      "pixels": 7357
+      "pixels": 7364
      },
      {
       "tick": 9,
       "key": "move-2",
       "heightPx": 106,
-      "widthPx": 119,
-      "pixels": 7156
+      "widthPx": 118,
+      "pixels": 7133
      },
      {
       "tick": 12,
       "key": "move-3",
       "heightPx": 110,
       "widthPx": 112,
-      "pixels": 6501
+      "pixels": 6499
      },
      {
       "tick": 15,
       "key": "move-3",
       "heightPx": 110,
       "widthPx": 112,
-      "pixels": 6501
+      "pixels": 6499
      },
      {
       "tick": 18,
       "key": "move-4",
-      "heightPx": 112,
-      "widthPx": 125,
-      "pixels": 7611
+      "heightPx": 111,
+      "widthPx": 124,
+      "pixels": 7608
      },
      {
       "tick": 21,
       "key": "move-4",
       "heightPx": 115,
-      "widthPx": 125,
-      "pixels": 7850
+      "widthPx": 124,
+      "pixels": 7841
      },
      {
       "tick": 24,
       "key": "move-5",
       "heightPx": 115,
       "widthPx": 120,
-      "pixels": 7481
+      "pixels": 7476
      },
      {
       "tick": 27,
       "key": "move-5",
       "heightPx": 111,
       "widthPx": 120,
-      "pixels": 7265
+      "pixels": 7256
      },
      {
       "tick": 30,
       "key": "move-6",
       "heightPx": 113,
       "widthPx": 108,
-      "pixels": 6547
+      "pixels": 6527
      },
      {
       "tick": 33,
       "key": "move-6",
       "heightPx": 113,
       "widthPx": 108,
-      "pixels": 6547
+      "pixels": 6527
      },
      {
       "tick": 36,
@@ -228,7 +228,7 @@
    "rimFormPx": 130,
    "footPx": {
     "regular": 82.82412528629567,
-    "elite": 152.51564756791757
+    "elite": 167.1720293098101
    },
    "floor": {
     "palest": {
@@ -237,7 +237,7 @@
       2280
      ],
      "sidePx": 229,
-     "luminance": 0.2615569821120126
+     "luminance": 0.26155691351634314
     },
     "darkest": {
      "atPx": [
@@ -245,7 +245,7 @@
       2280
      ],
      "sidePx": 229,
-     "luminance": 0.1965664397373021
+     "luminance": 0.19656675416264216
     }
    },
    "walk": {
@@ -332,100 +332,100 @@
      {
       "tick": 0,
       "key": "move-1",
-      "heightPx": 131,
+      "heightPx": 130,
       "widthPx": 163,
-      "pixels": 10825
+      "pixels": 10809
      },
      {
       "tick": 3,
       "key": "move-1",
       "heightPx": 135,
       "widthPx": 163,
-      "pixels": 11142
+      "pixels": 11145
      },
      {
       "tick": 6,
       "key": "move-2",
-      "heightPx": 132,
+      "heightPx": 131,
       "widthPx": 142,
-      "pixels": 10378
+      "pixels": 10371
      },
      {
       "tick": 9,
       "key": "move-2",
       "heightPx": 127,
       "widthPx": 142,
-      "pixels": 10061
+      "pixels": 10057
      },
      {
       "tick": 12,
       "key": "move-3",
-      "heightPx": 132,
+      "heightPx": 131,
       "widthPx": 134,
-      "pixels": 9132
+      "pixels": 9136
      },
      {
       "tick": 15,
       "key": "move-3",
-      "heightPx": 132,
+      "heightPx": 131,
       "widthPx": 134,
-      "pixels": 9132
+      "pixels": 9136
      },
      {
       "tick": 18,
       "key": "move-4",
-      "heightPx": 134,
-      "widthPx": 148,
-      "pixels": 10673
+      "heightPx": 133,
+      "widthPx": 149,
+      "pixels": 10683
      },
      {
       "tick": 21,
       "key": "move-4",
       "heightPx": 138,
-      "widthPx": 149,
-      "pixels": 11000
+      "widthPx": 150,
+      "pixels": 11017
      },
      {
       "tick": 24,
       "key": "move-5",
-      "heightPx": 138,
-      "widthPx": 144,
-      "pixels": 10536
+      "heightPx": 137,
+      "widthPx": 143,
+      "pixels": 10535
      },
      {
       "tick": 27,
       "key": "move-5",
       "heightPx": 133,
       "widthPx": 143,
-      "pixels": 10213
+      "pixels": 10224
      },
      {
       "tick": 30,
       "key": "move-6",
-      "heightPx": 136,
-      "widthPx": 129,
-      "pixels": 9192
+      "heightPx": 135,
+      "widthPx": 130,
+      "pixels": 9195
      },
      {
       "tick": 33,
       "key": "move-6",
-      "heightPx": 136,
-      "widthPx": 129,
-      "pixels": 9192
+      "heightPx": 135,
+      "widthPx": 130,
+      "pixels": 9195
      },
      {
       "tick": 36,
       "key": "move-1",
-      "heightPx": 131,
+      "heightPx": 130,
       "widthPx": 163,
-      "pixels": 10825
+      "pixels": 10809
      }
     ]
    }
   }
  },
  "sheet": {
-  "name": "Dusk Knight - Brigand Crossbowman elite, the walk at the Elite's length with the rim beside its regular on land 1's painted floor, wide and upright phone at 100 and 300 percent (main 739c642a) - 2505x4108.jpg",
-  "bytes": 2540487
+  "name": "Dusk Knight - Brigand Crossbowman elite, the walk at the Elite's length with the rim beside its regular on land 1's painted floor, wide and upright phone at 100 and 300 percent (main 5c604899) - 2645x4512.jpg",
+  "bytes": 2985933
  }
 }

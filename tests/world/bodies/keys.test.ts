@@ -46,6 +46,17 @@ const HEAD_OWED: Readonly<Record<string, string>> = {
   'body-la1-brigand-crossbowman-elite': "Dec 5, 2026, 7:25 AM MT, the lead: owed; cut by code after T47's main, once the ledger's check passes with the elite Ogre-Knight and him packed and his layer in (about 109 frames more, STATED)",
 };
 
+/**
+ * TONED: the elites whose keys are set toward their approved rim form at the cut, ALL of them, by one step of
+ * their recipe (assets-src/<part>/tone.py with the two figures of tone.json: the lead's word of Dec 5, 2026,
+ * 8:24 AM MT, `all 31 keys toned toward EN11-2 at the cut ... as ONE step of the recipe ... so that a later
+ * take is toned the same way`). The step writes toned.json: its figures and, key by key, the sha256 of the key
+ * as cut and as toned. A listed part with no such record, a key off the record and a part toned off this list
+ * are red.
+ */
+const TONED: readonly string[] = ['body-la1-brigand-crossbowman-elite'];
+interface Toned { power: number; gain: number; keys: Record<string, { cut: string; toned: string }> }
+
 interface Part {
   part: string;
   size: { px: number; L: number; pick: string };
@@ -243,8 +254,11 @@ describe(`the ${B.name}'s keys`, () => {
     const regular = JSON.parse(readFileSync(join('assets-src', B.of, 'keys/index.json'), 'utf8')) as Index;
     // every key of the regular that is of no clip of the elite's own, and no other
     expect(shared.slice().sort()).toEqual(Object.keys(regular.keys).filter((k) => !ownClips.has(clipOf(k))).sort());
-    const files = [...shared.map((k) => `keys/${k}.png`), ...new Set(shared.map((k) => index.keys[k]!.sheet))];
-    for (const f of files) expect(sha(join(PART, f)), f).toBe(sha(join('assets-src', B.of, f)));
+    // a toned part's shared key is its regular's file AS CUT (the step's record says which bytes it toned);
+    // the tool's files are the regular's byte for byte either way
+    const toned = TONED.includes(B.part) ? read<Toned>('toned.json') : undefined;
+    for (const k of shared) expect(toned ? toned.keys[k]?.cut : sha(join(PART, `keys/${k}.png`)), k).toBe(sha(join('assets-src', B.of, `keys/${k}.png`)));
+    for (const f of new Set(shared.map((k) => index.keys[k]!.sheet))) expect(sha(join(PART, f)), f).toBe(sha(join('assets-src', B.of, f)));
     for (const k of shared) expect(index.keys[k], k).toEqual(regular.keys[k]);
     // its own keys come from its own sheets, which the regular does not hold
     for (const [k, key] of Object.entries(index.keys)) {
@@ -253,8 +267,33 @@ describe(`the ${B.name}'s keys`, () => {
       expect(existsSync(join('assets-src', B.of, key.sheet)), key.sheet).toBe(false);
     }
   });
+
+  it.skipIf(B.of === '')('is toned at the cut where the list TONED names it, every key by the recipe\'s one step, and nowhere else', () => {
+    const sha = (file: string): string => createHash('sha256').update(readFileSync(file)).digest('hex');
+    if (!TONED.includes(B.part)) {
+      for (const f of ['tone.json', 'toned.json']) expect(existsSync(join(PART, f)), f).toBe(false);
+      return;
+    }
+    const step = read<{ power: number; gain: number }>('tone.json'), toned = read<Toned>('toned.json');
+    expect({ power: toned.power, gain: toned.gain }).toEqual({ power: step.power, gain: step.gain });
+    // lighter and stronger, never the other way: the approved rim form is the paler and the more coloured
+    expect(step.power).toBeGreaterThan(0);
+    expect(step.power).toBeLessThan(1);
+    expect(step.gain).toBeGreaterThan(1);
+    expect(Object.keys(toned.keys).sort()).toEqual(Object.keys(index.keys).sort());
+    for (const [k, was] of Object.entries(toned.keys)) {
+      expect(sha(join(PART, `keys/${k}.png`)), k).toBe(was.toned);
+      expect(was.toned, k).not.toBe(was.cut);
+    }
+  });
 });
 }
+
+describe('the list of toned elites (TONED)', () => {
+  it('names only parts of this file\'s bodies, each an elite', () => {
+    for (const part of TONED) expect(BODIES.filter((b) => b.part === part && b.of !== '').map((b) => b.part), part).toEqual([part]);
+  });
+});
 
 describe('the list of owed head layers (HEAD_OWED)', () => {
   it('names only parts of this file\'s bodies, each an elite', () => {
