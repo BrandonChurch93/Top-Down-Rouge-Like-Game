@@ -2,7 +2,7 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## THE STATE AFTER ELITES 34, not a hand-in (Dec 5, 2026, 8:36 AM MT), branch agent/elites, head 06ecd86e63060a5ed8c304e0bf5ee6eafb62c20a
+## THE STATE AFTER ELITES 34, not a hand-in (Dec 5, 2026, 8:35 AM MT), branch agent/elites, head 06ecd86e63060a5ed8c304e0bf5ee6eafb62c20a
 
 FOR THE ROUND AFTER (T48). No whole run stands on any sha below. Base still main 5c604899 (T46): origin/main had not
 moved when this was written (read 8:35 AM MT), so the merge of the main T47 lands on is NOT DONE.
@@ -43,8 +43,8 @@ THE STORED RIDES (condition (2), and the bracket's):
   So nothing after ELITES 34 moves a checkpoint of those three.
 - MEASURED 8:14 to 8:20 AM MT on 3095286b: the nine stored rides of main each fail at the same first checkpoint with
   the same played hash as on 36121b72 (the list of the block below), and end with the recorded end hash.
-- STATED by reading: the six judged rides are LA1.1; no card of LA1 is touched after ELITES 34 (the ridge is LA4's, the
-  zone LA5's, the Cadence LA8's). UNKNOWN by a run: their checkpoints past the first that 36121b72 moves.
+- STATED by reading: the six judged rides are LA1.1; no card of LA1 is touched after ELITES 34 (the ridge and the
+  zone are LA4's, the Cadence LA8's). UNKNOWN by a run: their checkpoints past the first that 36121b72 moves.
 
 (d) A CHIME CALLER IN A BOSS FIGHT: NO. It is a rule, not the levels' data: ENEMIES-elites.md l.19, every living elite
 withdraws when a boss's or lord's warning begins, and one that falls due in the fight arrives after waves resume
