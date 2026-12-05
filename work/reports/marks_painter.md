@@ -3,6 +3,136 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## LAND 1, the Fox's dust trail: red first, on a dev lay, a sheet for each window; NOTHING WIRED (Dec 5, 2026, 6:14 AM MT)
+
+The order (the lead, 5:37 AM MT): "NEXT, YES: the Fox's dust trail, red first, a sheet to me." Sha of the
+paint and the sheets: 0deb19a87 (over fb29d052, main 739c642a). Then main 5c604899 (T46 landed, the lead's
+mail of 6:08 AM MT) merged by 301031d7b, and the dev ride's mend on it (below).
+
+**WHAT IS BUILT.** `src/world/marks/trail.ts`, read by `warning()` of paint.ts for the look `trail`
+(`TRAIL.look`) of an item that carries a `path` and no `line`: PUFFS OF DUST AND LOOSE FLECKS on the places
+the Runner will ride, from under its body to the path's end. Discs alone (so the scene keeps no new shape:
+a test holds "small discs alone"); no line, no outline, no fill, no glow, no colour of the danger palette.
+A whole puff is three soft lobes broader than tall, 0.44 L across (`puffL`), on a darker cast shade a
+little down the screen, with a paler heart; a small one is two lobes, 0.65 of that. What a place wears is
+read from that place's own coordinates alone (an integer grain of the place), at any tick: so the dust
+LIES STILL as the Runner rides it off its near end, and new puffs come at the far end; nothing slides, no
+edge travels (LR328 (7)). It reads no clock and no chance; it throws nothing on a path that is no list of
+places. It reaches the painter from NO builder: the scene lists no trail. The words that would hand it are
+question (a) below.
+
+**RED FIRST, and every edit of a test after its red.** 5:44 AM MT: `tests/world/marks/trail.test.ts`, 12
+tests, first red on a missing module (no test ran: no red of the tests themselves). 5:45 AM on a stub that
+lays nothing, with `TRAIL` in numbers.ts: 7 failed, 5 passed of 12. Then the painter: 12 passed. EDITS OF
+THE TESTS AFTER THAT RED: (i) the far-end line of "from the body that makes it ... to the trail's end" now
+asks dust within `gapMostL` of the last place (it asked `everyL`; the painter looks half of `everyL` to
+both sides of a place before it lays a puff, so the last quarter L cannot wear one without popping). (ii)
+A 13TH TEST, written after the sheet tool REFUSED the first stills ("the dust does not lie still: 58 px
+differ"): "stride by stride: no dust is taken away before the Runner's body is at it, and none comes late".
+Run RED on the then painter (12 parts came late at ridden 0: a small puff's presence hung on the whole
+puffs about it, which change as the trail grows); then amended to allow the flecks under the Runner's own
+body (they are kicked where it stands, by rule); then the painter mended (the small puffs are a second row
+that does not ask after the whole ones; a puff is laid only where the places to both its sides are all
+handed) and 13 passed. A real fault a still found and a test now holds.
+
+**PICKS (numbers.ts, `TRAIL`, each worded there with its undo).** PICK 47: every size, spacing, strength
+and bound of the dust (no line of the plan gives one). PICK 48: the three tones: THE GAME'S OWN DUST,
+MEASURED on the pack's frame `fx-steel/dust-2` (public/assets/common/common-0.webp of main 739c642a) over
+its pixels more than half opaque: `dust` its mean (185, 159, 128); `shade` its darkest tenth half way to
+black; `light` its lightest tenth half way to the neutral cue's off-white (`neutral_cue_inner_rgb`, read by
+name). THE HEART WAS MADE PALER AFTER THE FIRST STILLS: with the frame's own lightest tenth the puffs read
+1.15 to 1.38:1 against land 1's floor (wide, the trail's first still; a tool's figure, STATED); now on that
+still 1.33 to 1.63:1 wide and 1.25 to 1.97:1 on the upright phone (the least of any still: 1.18 and 1.21). LR290 (3) names 1.5:1 as the least a harmless cue is meant to have (its band
+is "not used to judge until it is proved on a pilot").
+
+**THE DEV LAY (nothing of the game reads it).** `dev/trail-lay.ts`: the fight's locked ring, the trail as
+the rules grow it (90 places, each from the one before by `fleeStep` of src/sim/boss/role.ts against a
+rider who stands; kept in `state.boss.own['runner.la1'].trail` as the fight keeps it) and A STAND-IN FOR
+THE FOX'S BODY: land 1's pack holds no picture of the Fox Plunder-Rider; the pack's Giant Boar Raider
+stands there with a boss's radii, and every sheet says so in its title. `dev/trail-hand.ts` hands the
+trail to the painter by hand right after the arena (over the floor and the band, under every body) and
+counts what it handed; `dev/trail-still.mjs` makes nine stills a window (floor, today, open, later,
+later-today, wall, wall-today, on, on-today) and throws where the handed count is not the asked one;
+`dev/trail-sheet.py` reads every figure from the DRAWN stills and writes no sheet where two stills are one
+picture or where the dust does not lie still. The stand-in's body is read back from the picture (a still
+against the still of the floor alone), never from the state.
+
+**THE SHEETS** (assets-src/marks/proof/, made on the tree over fb29d052, main 739c642a, BEFORE the merge
+of 5c604899; the READ lines whole in `trail-sheet-read.txt`):
+`Dusk Knight - Marks Fox dust trail wide on main 739c642a - 2524x2006.png` (1,660,537 B) and
+`Dusk Knight - Marks Fox dust trail phone upright on main 739c642a - 3580x2006.png` (2,183,333 B). Each:
+five stills at 100% (today; the trail; the same 20 strides later; 45 strides in, on the wall; the rider
+planted on the trail), eight places at 300%, the order, the plan's words (card l.175, l.177, l.178, l.233;
+LR290 (2)(3); LR328 (2)(7)(8)), what is built, the measure, my list of faults. NO APPROVED PICTURE AND NO
+FIXTURE DRAWS THE TRAIL (the card lists it "To be drawn", l.233; that EN5 and EN10 show the Fox's body
+alone is STATED from an earlier reading of mine).
+
+**READ FROM THE STILLS (a tool's figures, STATED: no test holds them; Chromium 159.0.8154.6 headless,
+software drawing).** MEASURED by the tool before each sheet: the stills differ, each from each (36 pairs
+of 9 stills a window; the pairs and their counts are in the read file).
+Wide, 1920x1080, 80 px to one L:
+- READ the path (FACTS.json): 90 places, 0.0533 L apart, 4.75 L from the first to the last; 80.00 px to one L
+- READ the dust of "open" (against "today"): 4829 px in 13 pieces of 6 px or more, 9 of them of 60 px or more (puffs), the broadest 0.57 L across; its farthest pixel 0.21 L from a place of the path; 0.73 of the path's places under dust, the longest bare stretch 0.32 L; the puffs against their own floor 1.33:1 the least, 1.45:1 the middle one, 1.63:1 the most; 9 of 9 paler than their floor
+- READ the dust of "later" (against "later-today"): 4748 px in 14 pieces of 6 px or more, 9 of them of 60 px or more (puffs), the broadest 0.53 L across; its farthest pixel 0.21 L from a place of the path; 0.70 of the path's places under dust, the longest bare stretch 0.37 L; the puffs against their own floor 1.18:1 the least, 1.36:1 the middle one, 1.63:1 the most; 9 of 9 paler than their floor
+- READ the dust of "wall" (against "wall-today"): 3599 px in 12 pieces of 6 px or more, 7 of them of 60 px or more (puffs), the broadest 0.71 L across; its farthest pixel 0.21 L from a place of the path; 0.58 of the path's places under dust, the longest bare stretch 0.75 L; the puffs against their own floor 1.20:1 the least, 1.35:1 the middle one, 1.48:1 the most; 7 of 7 paler than their floor
+- READ the dust of "on" (against "on-today"): 3678 px in 15 pieces of 6 px or more, 9 of them of 60 px or more (puffs), the broadest 0.55 L across; its farthest pixel 0.21 L from a place of the path; 0.54 of the path's places under dust, the longest bare stretch 0.85 L; the puffs against their own floor 1.20:1 the least, 1.43:1 the middle one, 1.63:1 the most; 9 of 9 paler than their floor
+- READ the stand-in's body in "today": 16671 px, 1.77 L by 2.25 L; its lowest middle lies -0.02 L, +0.28 L from the place the page says the Runner stands on
+- READ the stand-in's body in "later-today": 16662 px, 1.76 L by 2.26 L; its lowest middle lies -0.03 L, +0.29 L from the place the page says the Runner stands on
+- READ the stand-in's body in "wall-today": 16595 px, 1.73 L by 2.26 L; its lowest middle lies -0.00 L, +0.29 L from the place the page says the Runner stands on
+- READ the ride: the body's picture moved +1.06 L, +0.01 L from "today" to "later-today"; the page says the Runner's place moved +1.07 L, +0.00 L
+- READ the trail's near end: the nearest dust lies 0.07 L from the Runner's place; dust within 2 px of the body's picture: yes
+- READ the dust lies still: about 33 places from the trail's middle to seven eighths of it (9266 px, no nearer the bodies' pictures than 3 px), "open" and "later" differ in 0 px; 2699 px of that are dust
+Upright phone, 1179x2556, 96.44 px to one L:
+- READ the path (FACTS.json): 90 places, 0.0533 L apart, 4.75 L from the first to the last; 96.44 px to one L
+- READ the dust of "open" (against "today"): 7310 px in 12 pieces of 6 px or more, 9 of them of 60 px or more (puffs), the broadest 0.81 L across; its farthest pixel 0.20 L from a place of the path; 0.74 of the path's places under dust, the longest bare stretch 0.37 L; the puffs against their own floor 1.25:1 the least, 1.60:1 the middle one, 1.97:1 the most; 9 of 9 paler than their floor
+- READ the dust of "later" (against "later-today"): 7030 px in 18 pieces of 6 px or more, 11 of them of 60 px or more (puffs), the broadest 0.81 L across; its farthest pixel 0.20 L from a place of the path; 0.71 of the path's places under dust, the longest bare stretch 0.27 L; the puffs against their own floor 1.21:1 the least, 1.45:1 the middle one, 1.87:1 the most; 11 of 11 paler than their floor
+- READ the dust of "wall" (against "wall-today"): 7496 px in 11 pieces of 6 px or more, 8 of them of 60 px or more (puffs), the broadest 0.74 L across; its farthest pixel 0.20 L from a place of the path; 0.73 of the path's places under dust, the longest bare stretch 0.27 L; the puffs against their own floor 1.31:1 the least, 1.52:1 the middle one, 1.87:1 the most; 8 of 8 paler than their floor
+- READ the dust of "on" (against "on-today"): 6528 px in 15 pieces of 6 px or more, 11 of them of 60 px or more (puffs), the broadest 0.61 L across; its farthest pixel 0.20 L from a place of the path; 0.68 of the path's places under dust, the longest bare stretch 0.37 L; the puffs against their own floor 1.25:1 the least, 1.53:1 the middle one, 1.96:1 the most; 11 of 11 paler than their floor
+- READ the stand-in's body in "today": 24071 px, 1.74 L by 2.24 L; its lowest middle lies -0.02 L, +0.27 L from the place the page says the Runner stands on
+- READ the stand-in's body in "later-today": 24117 px, 1.75 L by 2.25 L; its lowest middle lies +0.01 L, +0.27 L from the place the page says the Runner stands on
+- READ the stand-in's body in "wall-today": 24137 px, 1.75 L by 2.25 L; its lowest middle lies -0.02 L, +0.27 L from the place the page says the Runner stands on
+- READ the ride: the body's picture moved +0.03 L, +1.07 L from "today" to "later-today"; the page says the Runner's place moved +0.00 L, +1.07 L
+- READ the trail's near end: the nearest dust lies 0.02 L from the Runner's place; dust within 2 px of the body's picture: yes
+- READ the dust lies still: about 33 places from the trail's middle to seven eighths of it (13830 px, no nearer the bodies' pictures than 3 px), "open" and "later" differ in 0 px; 3975 px of that are dust
+
+**WHAT A FRESH EYE WOULD FAULT (no picture gets a number; kinds of kit/FAULTS.md; whole on the sheets and in
+`src/world/marks/dev/trail-faults.txt`).** D1 one thing reads as another: still pale round puffs can read
+as stones, cotton or footprints. D2 hard to see on bare earth and paving, which are the dust's own tone.
+D3 pop: a puff comes whole at the far end (about three new ones in a third of a second). D4 the trail does
+not say which way it is ridden but by the body. D5 bare stretches between puffs: a rider there is ON the
+trail and sees no dust under him. D6 a body hides the dust under it; and, seen on my FIRST upright stills
+(not on the sheet), a Runner that rides UP the screen hides the near two L of its own trail behind its
+picture (the stand-in is 2.25 L tall): the phone sheet therefore looks at a flight DOWN the screen. D7 a
+small puff may lie on a whole one. D8 flat material: at 300% a puff is three flat discs, popcorn more than
+dust; at 100% on the phone the hearts read near white. D9 is question (c).
+
+**QUESTIONS, each with my pick.**
+(a) THE HAND-OVER, for kit/REQUESTS.md once the look is taken: a `warning` item, look `trail`, id the
+fight's, x and y the Runner's shown place, size its body's radius, `path` the places of
+`fight.own['runner.la1'].trail` as {x, y}, nearest first; listed while the trail is not empty, after the
+arena and under the bodies. MY PICK: the row `warning` (a look of a row that exists; no new row).
+(b) Still dust, or a slow billow in place (LR328 (2) says "things in motion")? MY PICK: still first; look
+at it in a ride.
+(c) GAME-PLAN-settings.md l.120 gives a non-damaging cue's segments "dual edges" (graphite outside,
+off-white inside); LR290 (2) says "no closed outline". MY PICK: a puff of dust wears no edge.
+(d) The tone: one dust for the whole game (the first stills read 1.15 to 1.38:1 with it), or this paler
+heart. MY PICK: this paler heart, as on the sheets.
+
+**THE MAIN OF T46 AND THE DEV RIDE'S MEND.** Fetched, then main 5c6048991dc6201c6fff1fdd63265e876e0c529c
+merged (301031d7b, a merge, the trailer on it). `src/world/marks/dev/ride.mjs` mended as the lead wrote at
+2:50 AM MT: `viewOf` and `bar` on its own window rule, and the rule handed to `levelsSetup` as its sixth
+word. RUN ONCE on the merged tree, alone, 6:12 AM MT: `nice -n 15 node src/world/marks/dev/ride.mjs
+--level LA1.1 --out out/work/marks-paint/t46-check.json`: "clear after 39096 steps", exit 0 (the file
+deleted after). No test of mine runs that file.
+
+**MEASURED on the merged tree with the mend, each run alone, nothing beside it.** tsc (`nice -n 15 npx tsc
+--noEmit`): exit 0, 6:10 AM MT. The quick list (`nice -n 15 npx vitest run tests/world/marks
+tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`): 37 files, 1,215 passed, 0 failed,
+0 skipped, 48 s, 6:11 AM MT (my last, 5:34 AM: 35 files, 1,165; + shapes-asked 34, + trail 13, + 3 tests of
+the floors' walls.test.ts that came with main 5c604899). **NOT RUN: the whole `npm test`, `npm run build`,
+any ride of the game with the trail (nothing is wired), the other windows, the other lands, a real GPU.**
+The stills were NOT remade after the merge. Disk: 4.5 GB free of 25 (df, 6:10 AM MT). Takes: 0 made, 0 kept.
+
 ## LAND 1, B2, the lead's point 6: does any other mark of mine ask the scene a new shape every frame? NO, by a count (Dec 5, 2026, 5:39 AM MT)
 
 The lead's ruling of 5:37 AM MT on sheet 4 (8dca72d9; the look stands, picks 42 to 46 taken, C3 yes, C1 a
