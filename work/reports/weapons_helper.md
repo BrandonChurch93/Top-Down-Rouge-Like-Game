@@ -2,6 +2,25 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## HELPER ROWS 7 rev e, after the hand-in: the two files on T47's union and join (Dec 5, 2026, 7:45 AM MT)
+
+Report alone; no code moved since 4ba76826. Rev e 61829ceb was taken for T47 (the lead's mail of 6:39 AM).
+Each run is `npx vitest run tests/sim/weapons/made_7e_grid.test.ts tests/sim/enemies/sapper-boss-wave.test.ts`,
+alone, nothing beside it, on the named sha checked out detached. MEASURED:
+
+| on | when (AM MT) | result |
+|---|---|---|
+| the union trial/t47 967c5937 (D PACK 2, ELITES, J2 and WEAPONS beside mine for the first time) | 7:04:09–7:08:39 | 2 files, 645 passed, 0 failed, 268.66 s; grid 640 cells, 0 not reached, NAMED (2); the wave file 2 passed in 40.0 s |
+| the join trial/t47 11bc7acd | 7:40:14–7:44:38 | 2 files, 645 passed, 0 failed, 261.74 s; grid 640 cells, 0 not reached, NAMED (2) |
+
+STATED: `git diff --name-only 967c5937 11bc7acd -- src tests/sim` is empty (read 7:40 AM).
+
+NOT DONE, said to the lead at 7:09 and 7:45 AM: no whole run stands on 61829ceb. Two were begun alone and
+stopped by me, both thrown away: 6:04:47–6:31:47 AM on 4ba76826 (it could not end before the cut; 45 files
+read, none red) and 6:38:20–7:03:55 AM on 61829ceb (stopped for the lead's order to run the two files on the
+union NOW; 53 files read, none red). On the union and the join I ran neither tsc nor any other file.
+Disk 9.6 GB free of 25 at 7:44 AM MT.
+
 ## HELPER ROWS 7 rev e: T46's red read to its two causes; the Looter's two clocks held by design; the grid whole; the Sapper's wave test, for T47 (Dec 5, 2026, 6:37 AM MT)
 
 Tests alone. TWO files moved over main 5c604899: tests/sim/weapons/made_7e_grid.test.ts and
