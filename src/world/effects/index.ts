@@ -443,8 +443,9 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // them and the lines answer nothing). PICK: the lines are named for the pack every land shares although the kegs'
   // frames lie in land 1's (assets-src/fx-keg/part.json): a line of a look outranks the death's line of every look
   // above, so a keg is never painted as a death where its frames do not stand; there each painter finds no frame
-  // and lays nothing, and the rules' own ring and lane stand as the scene draws them.
-  for (const look of KEG_LOOKS) paint(PACK, KEG_KIND, look, any, kegPainter(look, frameInfo, kegFacts) as WorldPainter);
+  // and lays nothing, and the rules' own ring and lane stand as the scene draws them. The blast alone reads the
+  // player's Effect brightness (kegs.ts, PICK K10); every keg reads the word of `flashing` off the sink itself.
+  for (const look of KEG_LOOKS) paint(PACK, KEG_KIND, look, any, kegPainter(look, frameInfo, kegFacts, false, effects) as WorldPainter);
   // The three marks of a body the scene laid by its own code (R62). The kind is a word of the contract from
   // SCENE 29 on; on a tree before it no item of the kind is listed and the lines answer nothing.
   for (const look of STATUS_LOOKS) paint(PACK, STATUS_KIND as WorldKind, look, any, statusPainter(look, frameInfo));

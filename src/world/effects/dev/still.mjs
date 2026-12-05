@@ -894,6 +894,8 @@ try {
         const halfW = w.width / got.pxPerL / 2, halfH = w.height / got.pxPerL / 2, tall = w.height > w.width;
         const at = (fx, fy) => ({ dx: fx * halfW, dy: fy * halfH });
         const shoot = async (what, opts, flash = '') => {
+          // --kegspart settings: the stills of the player's two settings and of the casks alone (the others stand as made)
+          if (a.kegspart === 'settings' && !/^(bare$|set-|casks)/.test(what)) return;
           const shot = await w.page.evaluate(([o, fl]) => { const flashBy = window.effectsDev.kegFlashAs(fl); const laid = window.effectsDev.kegsHere(o); const counts = window.effectsDev.show(1); return { laid, flashBy, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [opts, flash]);
           const file = save(`kegsbuilt-${name}-t${t}-${what}.png`, shot.url);
           facts.push({ ...base, file, what, laid: shot.laid, flashBy: shot.flashBy, unpainted: shot.unpainted, knight: shot.knight });
@@ -927,6 +929,24 @@ try {
         for (const fy of [-0.66, -0.22, 0.22, 0.66]) for (const fx of [-0.66, -0.22, 0.22, 0.66]) { rolls.push({ ...at(fx, fy), way: (i * 2 * Math.PI) / 16, rolled: 0.4 + 0.17 * i }); i++; }
         await shoot('roll', { rolls });
         await shoot('roll-alone', { rolls, alone: true });
+        // THE PLAYER'S TWO SETTINGS on one young blast (the lead, Dec 5, 2026, 12:11 PM MT): the strike's first tick (the flash whole) and a
+        // tick a third into the strike, side by side, under `flashing` on, reduced and off at Effect brightness 100, and under on at 50 and 25
+        const two = [{ ...(tall ? at(0, -0.3) : at(-0.35, 0)), share: 0, id: ids[0] }, { ...(tall ? at(0, 0.3) : at(0.35, 0)), share: 0.07, id: ids[0] }];
+        await shoot('set-rings', { from, blasts: two, kegs: false });
+        for (const [word, pct] of [['on', 100], ['reduced', 100], ['off', 100], ['on', 50], ['on', 25]]) {
+          await w.page.evaluate(([b, p, q, f]) => { window.effectsDev.set(b, p, q); window.effectsDev.sceneMotion(false, f === 'on' ? null : f); }, [blood, pct, quality, word]);
+          await shoot(`set-${word}-b${pct}`, { from, blasts: two });
+        }
+        await w.page.evaluate(([b, p, q]) => { window.effectsDev.set(b, p, q); window.effectsDev.sceneMotion(false, null); }, [blood, brightness, quality]);
+        // A SET KEG BESIDE A FOOD BARREL (the same mail, fault 2: "both small brown casks"): the barrel a stand-in prop of the rules' kind food
+        // drawn by the scene's own painter; the keg with its ring at the first tick it stands, with its ring half spent, and with no ring
+        const pair = (fx, fy, o) => ({ sets: [{ ...at(fx + (tall ? 0.16 : 0.07), fy), ...o }], barrels: [at(fx - (tall ? 0.16 : 0.07), fy)] });
+        const p1 = pair(tall ? 0 : -0.55, tall ? -0.5 : 0, { share: 0 }), p2 = pair(0, 0, { share: 0.5 }), p3 = pair(tall ? 0 : 0.55, tall ? 0.5 : 0, { ring: false });
+        const pairs = { from, sets: [...p1.sets, ...p2.sets, ...p3.sets], barrels: [...p1.barrels, ...p2.barrels, ...p3.barrels] };
+        await shoot('casks', pairs);
+        await shoot('casks-kegs-alone', { ...pairs, barrels: [], alone: true });
+        await shoot('casks-rings', { ...pairs, barrels: [], kegs: false });
+        await shoot('casks-barrels-alone', { from, barrels: pairs.barrels });
         await w.page.evaluate(() => { window.effectsDev.kegsHere(null); window.effectsDev.kegFlashAs(''); });
       }
       writeFileSync(`${OUT}/kegsbuilt-${name}.json`, JSON.stringify(facts));

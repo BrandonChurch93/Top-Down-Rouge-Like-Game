@@ -64,6 +64,7 @@ import { drawnAt, quarrelPainter, sightGlint } from './quarrel';
 import type { QuarrelFacts, QuarrelLook } from './quarrel';
 import { KEG as KEG_LOOK, KEG2 as KEG2_LOOK, KEG_FRAME, kegAt, kegBlast, kegFlight, kegRoll, kegSize, kegView, kegViewAt, rollFrame } from './kegs';
 import { BOMBARDIER_KEY } from '../../../sim/boss/bombardier';
+import { PROP as FIELD_PROP } from '../../../sim/field/index';
 import type { BombardierOwn } from '../../../sim/boss/bombardier';
 import type { KegBlast, KegFlight, KegRoll, KegView } from './kegs';
 import { KEG_FLASH as GAME_KEG_FLASH, KEG_LOOKS as GAME_KEG_LOOKS, blastSplinters as gameBlastSplinters, kegBlastLife as gameKegBlastLife, kegLobAt as gameKegLobAt, kegPainter as gameKegPainter, kegRollAt as gameKegRollAt } from '../kegs';
@@ -293,8 +294,13 @@ let quarrelled: Quarrelled | null = null;
  * quarrel), which the page's painter of the kind lays as the draft of dev/kegs.ts. The scene hands NO item for a keg
  * today: said on the sheet, with the line for kit/REQUESTS.md.
  */
+/** The rules' word of a food prop (src/sim/field/index.ts, PROP). */
+const FOOD_PROP = FIELD_PROP.food;
+
 type Kegged = {
   tick: number; hazards: unknown[]; shotWas: WorldPainter | null; kegs: boolean; alone?: boolean;
+  /** Stand-in food barrels (`barrels` of kegsHere): props of the kind `food` in the copy of the state the scene is shown, so the scene's own painter of a prop draws each. */
+  props?: unknown[];
   flights: Map<number, KegFlight>; blasts: Map<number, KegBlast>; rolls: Map<number, KegRoll>; views?: Map<number, KegView>;
   /** By the GAME's painters (`kegsAs('game')`): the item the scene will hand for the carrier's id, and its look. */
   game?: Map<number, { look: GameKegLook; item: KegItemOfScene }>;
@@ -312,7 +318,7 @@ const GAME_FLASH_BY = GAME_KEG_FLASH.by;
 type KegItemOfScene = { id: number; x: number; y: number; x2: number; y2: number; size: number; angle: number; t: number; flown: number };
 const kegItem = (over: Partial<KegItemOfScene> & { id: number; x: number; y: number }): KegItemOfScene => ({ x2: 0, y2: 0, size: 0, angle: 0, t: 0, flown: 0, ...over });
 function kegsByGame(q: Kegged): WorldPainter {
-  const by = (alone: boolean): Record<GameKegLook, ReturnType<typeof gameKegPainter>> => Object.fromEntries(GAME_KEG_LOOKS.map((l) => [l, gameKegPainter(l, frameInfo, kegFacts, alone)])) as Record<GameKegLook, ReturnType<typeof gameKegPainter>>;
+  const by = (alone: boolean): Record<GameKegLook, ReturnType<typeof gameKegPainter>> => Object.fromEntries(GAME_KEG_LOOKS.map((l) => [l, gameKegPainter(l, frameInfo, kegFacts, alone, effects)])) as Record<GameKegLook, ReturnType<typeof gameKegPainter>>;
   const whole = by(false), alone = by(true);
   return (item, sink) => {
     const g = q.game?.get(item.id);
@@ -365,7 +371,7 @@ let shotsHidden = false;
 function shownState(): State {
   const st000 = shownState0();
   const st00 = shotsHidden ? ({ ...st000, hazards: st000.hazards.filter((h) => !isShot(h)) } as unknown as State) : st000;
-  const st = kegged && kegged.tick === st00.clock.tick ? ({ ...st00, hazards: [...st00.hazards, ...kegged.hazards] } as unknown as State) : st00;
+  const st = kegged && kegged.tick === st00.clock.tick ? ({ ...st00, hazards: [...st00.hazards, ...kegged.hazards], ...(kegged.props?.length ? { field: { ...st00.field, props: [...st00.field.props, ...kegged.props] } } : {}) } as unknown as State) : st00;
   const q = quarrelled;
   if (!q || q.tick !== st.clock.tick) return st;
   const pose = q.pose;
@@ -1246,7 +1252,7 @@ const effectsDev = {
    * spent (its ring live while the strike lasts). `rolls`: a rolling keg each, `rolled` L along `way`. `rings`
    * false: no ring; `kegs` false: the rings alone (a still to cut the kegs' pixels by). null: taken off again.
    */
-  kegsHere(opts: null | { from?: { dx: number; dy: number }; lobs?: { dx: number; dy: number; share: number }[]; sets?: { dx: number; dy: number }[]; blasts?: { dx: number; dy: number; share: number; id?: number }[]; rolls?: { dx: number; dy: number; way: number; rolled: number }[]; rings?: boolean; kegs?: boolean; alone?: boolean }): Record<string, unknown> {
+  kegsHere(opts: null | { from?: { dx: number; dy: number }; lobs?: { dx: number; dy: number; share: number }[]; sets?: { dx: number; dy: number; share?: number; ring?: boolean }[]; barrels?: { dx: number; dy: number }[]; blasts?: { dx: number; dy: number; share: number; id?: number }[]; rolls?: { dx: number; dy: number; way: number; rolled: number }[]; rings?: boolean; kegs?: boolean; alone?: boolean }): Record<string, unknown> {
     if (kegged) { if (kegged.shotWas) register('shot', ANY, ANY, kegged.shotWas); else unregister('shot', ANY, ANY); }
     kegged = null;
     if (!opts) return {};
@@ -1302,10 +1308,18 @@ const effectsDev = {
     // a keg set on the ground (Card Bo3), by the game's painter alone: it stands in the middle of its ring through the ring's tell
     if (game) for (const k0 of opts.sets ?? []) {
       const to = { x: at.x + k0.dx, y: at.y + k0.dy };
-      ring(to.x, to.y, now - Math.round(tellTicks / 2));
+      // `share`: how much of its ring's tell is spent (0: the first tick the keg stands); `ring` false: the keg without its ring
+      const spent = Math.round((k0.share ?? 0.5) * tellTicks);
+      if (k0.ring !== false) ring(to.x, to.y, now - spent);
       const id = carrier(to.x, to.y);
       q.game!.set(id, { look: 'keg_set', item: kegItem({ id, x: to.x, y: to.y, size: ringL }) });
-      said.push({ what: 'set', groundPx: px(to.x, to.y), ringRPx: Math.round(ringL * k * 100) / 100 });
+      said.push({ what: 'set', groundPx: px(to.x, to.y), ringRPx: Math.round(ringL * k * 100) / 100, ring: k0.ring !== false, tellSpent: k0.ring !== false ? spent / tellTicks : null });
+    }
+    // a stand-in food barrel: a prop of the rules' kind `food` at the data's own radius, drawn by the scene's own painter of a prop
+    for (const b0 of opts.barrels ?? []) {
+      const to = { x: at.x + b0.dx, y: at.y + b0.dy };
+      (q.props ??= []).push({ id: Number.MAX_SAFE_INTEGER - 600 - n++, pos: to, kind: FOOD_PROP, hp: 0, radius: settingNumber('prop_small_radius_L') });
+      said.push({ what: 'barrel', groundPx: px(to.x, to.y), radiusPx: Math.round(settingNumber('prop_small_radius_L') * k * 100) / 100 });
     }
     for (const b of opts.blasts ?? []) {
       const to = { x: at.x + b.dx, y: at.y + b.dy };

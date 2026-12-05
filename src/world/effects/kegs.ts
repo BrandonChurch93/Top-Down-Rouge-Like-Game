@@ -26,7 +26,7 @@
 // share: no clock of the machine, no chance (tests/no-clock.test.ts).
 import type { WorldSink } from '../../contracts/world';
 import { edgeAndShadow } from '../bodies/plan';
-import type { FrameBook } from './steel';
+import type { FrameBook, SettingsOf } from './steel';
 
 const TURN = Math.PI * 2;
 const WHITE = 0xffffff;
@@ -124,7 +124,11 @@ export interface KegLob {
 export interface KegSet { readonly id: number; readonly at: { readonly x: number; readonly y: number } }
 
 /** A blast: its middle, the ring's radius, the ticks since it burst, the strike's ticks. */
-export interface KegBurst { readonly id: number; readonly at: { readonly x: number; readonly y: number }; readonly ringL: number; readonly ago: number; readonly strikeTicks: number }
+export interface KegBurst {
+  readonly id: number; readonly at: { readonly x: number; readonly y: number }; readonly ringL: number; readonly ago: number; readonly strikeTicks: number;
+  /** The player's `vfx_brightness_pct` as a share from 0 to 1 (PICK K10 at kegBlast); absent: the whole. */
+  readonly bright?: number;
+}
 
 /** The rolling keg: the front edge point of the rules' leading band, the lane's heading, how far it has rolled and the breadth the rules hurt with on its way (all in L). */
 export interface KegRolling { readonly id: number; readonly front: { readonly x: number; readonly y: number }; readonly way: number; readonly rolled: number; readonly laneWideL: number }
@@ -230,7 +234,22 @@ export function kegBlastLife(strikeTicks: number): number {
   return Math.max(1, strikeTicks * KEGS.blastLives);
 }
 
-/** THE BLAST: a flash spent with the strike, splinters thrown out, black smoke that rises and thins; no fire left behind. */
+/**
+ * THE BLAST: a flash spent with the strike, splinters thrown out, black smoke that rises and thins; no fire left behind.
+ *
+ * THE PLAYER'S TWO SETTINGS (the lead, Dec 5, 2026, 12:11 PM MT: "does the kegs flash obey the Flashing setting (reduced
+ * and off) and Effect brightness as the hit flashes do? If it does not, that is owed in the same sha"):
+ *   `flashing` (game-plan/GAME-PLAN-settings.md l.36): off lays no flash at all; reduced lays it as plain paint of
+ *     KEGS.flashReduced at most, never added light. The smoke and the splinters stand under every word of it.
+ *   `vfx_brightness_pct` (l.34: "Dims player weapon, explosion and mutation layers without dimming enemy danger marks,
+ *     enemy shots in flight ... pickups or the knight"; BALANCE-weapons.md l.1209: no floor). PICK K10: the blast is an
+ *     explosion's layer, so EVERY piece of it, the flash, its glow, the smoke and the splinters, is multiplied by the
+ *     share, as a death's pieces are (steel.ts) and the Rot's burst (mutations.ts); the keg in the air, set and rolling
+ *     is an enemy's shot in flight and is never dimmed, and the ring and the lane are the rules' danger marks, the
+ *     scene's. To undo for the smoke and the splinters alone: lay them with `bright` 1 here.
+ * THE FLASH'S STRENGTH: whole on the strike's first tick alone; it falls by one share of the strike a tick and is gone
+ * with the strike (tests/world/effects/kegs.test.ts holds it).
+ */
 export function kegBlast(sink: WorldSink, book: FrameBook, b: KegBurst): boolean {
   const life = kegBlastLife(b.strikeTicks);
   if (b.ago < 0 || b.ago >= life) return false;
@@ -238,10 +257,11 @@ export function kegBlast(sink: WorldSink, book: FrameBook, b: KegBurst): boolean
   const R = b.ringL;
   const out = 1 - (1 - t) * (1 - t);
   const seed = blastSeed(b.id);
+  const bright = b.bright === undefined ? 1 : clamp01(b.bright);
   const young = book(PUFF_YOUNG), old = book(PUFF_OLD);
   // a pack that holds nothing of the kegs: nothing is laid and the answer is false
   if (!young && !old && !book(`${KEG_PART}/splinter-1`)) return false;
-  const thin = clamp01(left * 1.5) * KEGS.smokeAlpha;
+  const thin = clamp01(left * 1.5) * KEGS.smokeAlpha * bright;
   const up = R * KEGS.rise * out;
   // the puffs about the middle, behind the middle's own
   if (young) for (let i = 0; i < KEGS.around; i++) {
@@ -262,14 +282,14 @@ export function kegBlast(sink: WorldSink, book: FrameBook, b: KegBurst): boolean
     const p = book(name);
     if (!p) continue;
     const d = R * mix(KEGS.splinterFrom, KEGS.splinterTo * sp.far, out);
-    sink.picture(name, b.at.x + Math.cos(sp.way) * d, b.at.y + Math.sin(sp.way) * d * KEGS.splinterFlat - hop, seed.mirror * p.wL, p.hL, sp.spin * TURN * KEGS.splinterTurns * out + sp.way, WHITE, clamp01(left * 2.2), 0.5, 0.5);
+    sink.picture(name, b.at.x + Math.cos(sp.way) * d, b.at.y + Math.sin(sp.way) * d * KEGS.splinterFlat - hop, seed.mirror * p.wL, p.hL, sp.spin * TURN * KEGS.splinterTurns * out + sp.way, WHITE, clamp01(left * 2.2) * bright, 0.5, 0.5);
   }
   // the flash: spent with the strike
   if (b.ago < b.strikeTicks && sink.flashing !== 'off') {
     const spent = b.ago / b.strikeTicks;
     const across = 2 * R * KEGS.flashOfRing * mix(KEGS.flashFrom, 1, spent);
     const reduced = sink.flashing === 'reduced';
-    const alpha = reduced ? Math.min(KEGS.flashReduced, 1 - spent) : 1 - spent;
+    const alpha = (reduced ? Math.min(KEGS.flashReduced, 1 - spent) : 1 - spent) * bright;
     const fx = b.at.x, fy = b.at.y - R * KEGS.flashUp;
     const spark = book(`${STEEL}/spark-1`);
     if (KEG_FLASH.by === 'warm') {
@@ -405,12 +425,12 @@ interface KegItem { readonly id: number; readonly x: number; readonly y: number;
  * the L it has rolled. It reads the item and changes nothing. `alone` (a sheet's measuring still): each keg's own
  * picture and nothing else of it, and no blast.
  */
-export function kegPainter(look: KegLook, book: FrameBook, facts: () => KegFacts, alone = false): (item: KegItem, sink: WorldSink) => void {
+export function kegPainter(look: KegLook, book: FrameBook, facts: () => KegFacts, alone = false, settings?: SettingsOf): (item: KegItem, sink: WorldSink) => void {
   return (item, sink): void => {
     const f = facts();
     if (look === 'keg_lob') kegLob(sink, book, { id: item.id, from: { x: item.x2, y: item.y2, up: f.pawUpL }, to: { x: item.x, y: item.y }, ringL: item.size, share: item.t }, f.shadowAlpha, alone);
     else if (look === 'keg_set') kegSet(sink, book, { id: item.id, at: { x: item.x, y: item.y } }, f.shadowAlpha, alone);
-    else if (look === 'keg_blast') { if (!alone) kegBlast(sink, book, { id: item.id, at: { x: item.x, y: item.y }, ringL: item.size, ago: clamp01(item.t) * kegBlastLife(f.strikeTicks), strikeTicks: f.strikeTicks }); }
+    else if (look === 'keg_blast') { if (!alone) kegBlast(sink, book, { id: item.id, at: { x: item.x, y: item.y }, ringL: item.size, ago: clamp01(item.t) * kegBlastLife(f.strikeTicks), strikeTicks: f.strikeTicks, ...(settings ? { bright: settings(sink).brightness } : {}) }); }
     else kegRoll(sink, book, { id: item.id, front: { x: item.x, y: item.y }, way: item.angle, rolled: item.flown ?? 0, laneWideL: f.laneWideL }, f.shadowAlpha, alone);
   };
 }

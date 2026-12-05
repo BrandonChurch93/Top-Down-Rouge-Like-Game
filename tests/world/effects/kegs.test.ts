@@ -15,15 +15,18 @@ import type { FrameBook } from '../../../src/world/effects/steel';
 type Part = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number };
 type Pic = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; add: boolean };
 
-function sinkOf(now: number, flashing?: string): { sink: WorldSink; parts: Part[]; pics: Pic[] } {
+function sinkOf(now: number, flashing?: string, brightnessPct?: number): { sink: WorldSink; parts: Part[]; pics: Pic[] } {
   const parts: Part[] = [], pics: Pic[] = [];
   const sink = {
-    now, flashing,
+    now, flashing, brightnessPct,
     add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number) => { parts.push({ shape, x, y, sx, sy, rot, colour, alpha }); },
     picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, _ax?: number, _ay?: number, add?: boolean) => { pics.push({ frame, x, y, sx, sy, rot, tint, alpha, add: add === true }); },
   };
   return { sink: sink as unknown as WorldSink, parts, pics };
 }
+
+/** The paint of the discs of one colour together, where all of them lie over each other. */
+const together = (parts: Part[], colour: number): number => 1 - parts.filter((p) => p.colour === colour).reduce((left, p) => left * (1 - p.alpha), 1);
 
 /** The test's own sizes of the pictures, in L: a standing keg, a view side on (broader than tall), a view end on (taller than broad). */
 const STAND = { wL: 0.4, hL: 0.45, ax: 0.5, ay: 1 };
@@ -185,6 +188,36 @@ describe('the blast', () => {
     expect(sparks(blast(1, 0, 'reduced')).map((p) => [p.add, p.alpha <= KEGS.flashReduced])).toEqual([[false, true]]);
     // and the smoke and the splinters stand under every setting
     expect(splinters(blast(1, 0, 'off')).length).toBe(KEG_SPLINTERS);
+  });
+
+  it('answers to Effect brightness as the hit flashes do (game-plan/GAME-PLAN-settings.md l.34: "Dims player weapon, explosion and mutation layers"; the lead, Dec 5, 2026, 12:11 PM MT; RED before: the blast read no brightness): every piece of it, the flash, its glow, the smoke and the splinters, stands at the share handed, with no floor, and nothing else of it moves', () => {
+    const at = (ago: number, bright?: number, flashing?: string): { parts: Part[]; pics: Pic[] } => { const s = sinkOf(0, flashing); kegBlast(s.sink, held, { id: 5, at: { x: 0, y: 0 }, ringL: RING, ago, strikeTicks: STRIKE, ...(bright === undefined ? {} : { bright }) }); return s; };
+    const bare = (l: { alpha: number }[]): string => JSON.stringify(l.map((p) => ({ ...p, alpha: 0 })));
+    expect(sparks(at(0).pics).length + at(0).parts.length).toBeGreaterThan(1);
+    for (const ago of [0, 1, STRIKE - 1, STRIKE, STRIKE * 3]) for (const share of [0.5, 0.25]) {
+      const full = at(ago), dim = at(ago, share);
+      expect(full.pics.length + full.parts.length).toBeGreaterThan(0);
+      expect(bare(dim.pics)).toBe(bare(full.pics));
+      expect(bare(dim.parts)).toBe(bare(full.parts));
+      dim.pics.forEach((p, i) => expect(p.alpha, `${p.frame} at ${ago}`).toBeCloseTo(full.pics[i]!.alpha * share, 12));
+      // a glow is so many discs over each other (a soft edge): what the share holds is the paint of them together where all lie
+      for (const colour of [KEGS.flameWarm, KEGS.flamePale]) expect(together(dim.parts, colour), `the glow at ${ago}`).toBeCloseTo(together(full.parts, colour) * share, 12);
+    }
+    // the whole share, or none handed: the blast as it was
+    expect(JSON.stringify(at(2, 1))).toBe(JSON.stringify(at(2)));
+    // a share past the whole lights nothing up, and none is no blast drawn at all
+    expect(JSON.stringify(at(2, 1.7))).toBe(JSON.stringify(at(2)));
+    for (const p of [...at(2, 0).pics, ...at(2, 0).parts]) expect(p.alpha).toBe(0);
+    // the two settings together: under reduced the flash's paint is the reduced share of the brightness, never more
+    expect(sparks(at(0, 0.5, 'reduced').pics).map((p) => [p.add, p.alpha <= KEGS.flashReduced * 0.5 + 1e-12])).toEqual([[false, true]]);
+    expect(sparks(at(0, 0.5, 'off').pics).length).toBe(0);
+  });
+
+  it('is at full strength on the strike\'s first tick alone and gone with the strike: the flash\'s paint falls by one share of the strike a tick', () => {
+    const spark = (ago: number): number | undefined => sparks(blast(1, ago))[0]?.alpha;
+    expect(spark(0)).toBe(1);
+    for (let ago = 1; ago < STRIKE; ago++) expect(spark(ago)!).toBeCloseTo(1 - ago / STRIKE, 12);
+    expect(spark(STRIKE)).toBeUndefined();
   });
 
   it('keeps every splinter inside the ring and thins the smoke to nothing at the end', () => {
@@ -352,6 +385,21 @@ describe('the kegs in the game: the lines of index.ts and the facts read by name
       .toBe(laid((s) => { kegRoll(s, held, { id: 7, front: { x: 3, y: 2 }, way: 1.1, rolled: 2.5, laneWideL: FACTS.laneWideL }, SHADOW); }));
     // every one of them lays something
     for (const look of KEG_LOOKS) expect(laid((s) => kegPainter(look, held, () => FACTS)(item({ t: 0.5, flown: 1 }), s))).not.toBe('[[],[]]');
+  });
+
+  it('the game\'s blast is dimmed by the player\'s Effect brightness as the sink says it, and the keg in the air, set and rolling are not (l.34: "without dimming enemy danger marks, enemy shots in flight"; RED before: the line of index.ts handed the painter no settings)', () => {
+    const painters = new Map<string, (item: never, sink: WorldSink) => void>();
+    installEffects({ paint: (_pack, _kind, look, _form, painter) => { painters.set(String(look), painter as never); }, frameInfo: held, ANY: '*' });
+    const by = (look: string, pct?: number): { parts: Part[]; pics: Pic[] } => { const s = sinkOf(5, undefined, pct); painters.get(look)!(item({ t: 0.02, flown: 1, x2: -4, y2: 1 }), s.sink); return s; };
+    const full = by('keg_blast', 100), half = by('keg_blast', 50);
+    expect(full.pics.length).toBeGreaterThan(0);
+    expect(full.parts.length).toBeGreaterThan(0);
+    half.pics.forEach((p, i) => expect(p.alpha, p.frame).toBeCloseTo(full.pics[i]!.alpha * 0.5, 12));
+    for (const colour of [KEGS.flameWarm, KEGS.flamePale]) expect(together(half.parts, colour)).toBeCloseTo(together(full.parts, colour) * 0.5, 12);
+    for (const look of ['keg_lob', 'keg_set', 'keg_roll']) { const dim = by(look, 25), whole = by(look, 100); expect(JSON.stringify([dim.parts, dim.pics]), look).toBe(JSON.stringify([whole.parts, whole.pics])); expect(whole.pics.length, look).toBeGreaterThan(0); }
+    // and the painter named without settings (a sheet's) reads none
+    expect(laid((s) => kegPainter('keg_blast', held, () => FACTS)(item({ t: 0.02 }), s))).toBe(laid((s) => kegPainter('keg_blast', held, () => FACTS, false, () => ({ blood: true, brightness: 1 }))(item({ t: 0.02 }), s)));
+    expect(laid((s) => kegPainter('keg_blast', held, () => FACTS, false, () => ({ blood: true, brightness: 0.5 }))(item({ t: 0.02 }), s))).not.toBe(laid((s) => kegPainter('keg_blast', held, () => FACTS)(item({ t: 0.02 }), s)));
   });
 
   it('where the pack holds no keg (another land) every painter lays nothing', () => {
