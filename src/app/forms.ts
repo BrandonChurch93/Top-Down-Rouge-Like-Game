@@ -1,0 +1,170 @@
+// THE LAYOUTS A RIDE CAN SHOW ARE HELD BEFORE ITS FIRST STEP (row O1392; the lead's order of Dec 5, 2026,
+// 2:05 AM MT): "with the net gone inside a ride the level-up hand is never laid and the ride is dead ... BUILD:
+// (1) before a ride's first step every layout a ride can show for the window's family, and the widths' table,
+// are loaded and held; (2) a change of family inside a ride (a phone turned) never kills it: the other family's
+// layouts are loaded when the turn comes and the ride waits on them drawn, and if they do not come the ride
+// keeps the family it has; (3) a failed load is asked again on a slowing clock, never every picture."
+//
+// A layout is a file of its own of the built game (src/ui/layouts.ts: asked for when a screen first shows).
+// This file holds: which layouts a ride can show (`rideForms`), and the one door through which the page asks
+// for a layout (`formsOf`): what is held is given, what is not is asked for once, and a file that did not come
+// is asked for again when its clock has run, which doubles at each failure. The clock counts pictures
+// (`picture`, a call a picture of the page): the page has no other clock that a recording does not change
+// (no Date, no performance.now in src/).
+//
+// WHAT A RIDE CAN SHOW, from the code that shows it and no list of its own:
+// - every screen the rules' state can stand on (src/ui/flow.ts `RUN_SCREENS`, held equal to `runScreen`'s ids
+//   by tests/app/forms.test.ts), the results among them;
+// - the Settings over Pause, and the screens their rows open over a paused run (src/app/roads.ts
+//   `SETTINGS_OPENS` less `NOT_IN_RUN`: Remap keys and the Credits);
+// - the form of the two plates (src/ui/land-refused.ts `PLATE_FORM`: the plate of a loop that threw);
+// - the forms of the marks on the border (src/ui/edge-marker.ts `CHEVRON_SOURCE`, `CHEST_SOURCE`).
+// Of each of these screens EVERY moment the family holds at the Text size is held: a moment is a look of the
+// screen, and which one stands is the binders' to say at each picture.
+// NOT HELD (said, not hidden): a screen opened over the RESULTS of an ended ride (Upgrades, Mount won): the ride
+// has ended and the menus' time has begun, whose pictures are asked of the site as well (src/app/world.ts).
+//
+// PICKS (each the reading easiest to undo; the order names none of these):
+// 1. THE CLOCK (the order: "a slowing clock, never every picture"; no line of game-plan/GAME-PLAN-exact-rules.md
+//    names a clock for a file asked again): `FIRST_WAIT` pictures after the first failure, twice as many after
+//    each one more, `MOST_WAIT` at the most. They are this module's own, no number of the game.
+// 2. THE TEXT SIZE CHANGED INSIDE A RIDE (the order names the family alone) is held the same way by the page
+//    (src/app/game.ts `ridePct`): the new size's layouts are asked for, and the ride's screens stay laid at the
+//    size it has until they are held.
+// 3. A RIDE WHOSE LAYOUTS DO NOT COME AT ITS PRESS does not begin: the page answers the core as for a land
+//    that did not load (src/app/game.ts `asksLand`; the plate's words: "This land could not be loaded. Nothing
+//    is lost.").
+import { CHEST_SOURCE, CHEVRON_SOURCE } from '../ui/edge-marker';
+import { RUN_SCREENS } from '../ui/flow';
+import { PLATE_FORM } from '../ui/land-refused';
+import { layoutPath, layoutsOf, loadLayout, loadedLayout } from '../ui/layouts';
+import type { LayoutFile } from '../ui/layouts';
+import { widths } from '../ui/own-words';
+import type { Family } from '../ui/window-rule';
+import { NOT_IN_RUN, SETTINGS_OPENS } from './roads';
+
+/** The Settings' screen (src/app/core.ts `SETTINGS` is this id; the core is not asked here, which it asks). */
+export const SETTINGS_SCREEN = 'settings';
+
+/** The screens a ride can show, by their ids (the list of this file's head). */
+export const RIDE_SCREENS: readonly string[] = [...new Set([
+  ...RUN_SCREENS,
+  SETTINGS_SCREEN,
+  ...Object.entries(SETTINGS_OPENS).filter(([control]) => !NOT_IN_RUN.includes(control)).map(([, screen]) => screen),
+  PLATE_FORM.id,
+  CHEVRON_SOURCE.id,
+  CHEST_SOURCE.id,
+])];
+
+/** Every layout a ride can show for a family at a Text size, each as [id, moment]. */
+export function rideForms(family: Family, textPct: number): readonly (readonly [string, string])[] {
+  const key = `${family}/${textPct}`;
+  let list = lists.get(key);
+  if (list === undefined) { list = layoutsOf(RIDE_SCREENS, family, textPct); lists.set(key, list); }
+  return list;
+}
+/** The lists made, by family and Text size: the files of the built game do not change while the page stands. */
+const lists = new Map<string, readonly (readonly [string, string])[]>();
+
+/** PICK 1: the pictures waited after a first failure, and the most waited after any. */
+export const FIRST_WAIT = 30;
+export const MOST_WAIT = 3840;
+/** The pictures waited after the `tries`-th failure in a row: twice as many each time, `MOST_WAIT` at the most. */
+export const waitAfter = (tries: number): number => Math.min(MOST_WAIT, FIRST_WAIT * 2 ** Math.max(0, tries - 1));
+
+/** `held`: all of it is here. `coming`: some of it is asked for and has not answered. `owed`: some of it did not come, and waits on its clock. */
+export type FormsState = 'held' | 'coming' | 'owed';
+
+export interface FormsIo {
+  loaded(id: string, moment: string, family: Family, textPct: number): LayoutFile | null;
+  load(id: string, moment: string, family: Family, textPct: number): Promise<LayoutFile>;
+  /** The widths' table (src/ui/own-words.ts `widths`). */
+  table(): Promise<void>;
+  /** Told of every asking as it begins: a promise that ends when the file has come or has not, and never throws. */
+  asked?(coming: Promise<boolean>): void;
+}
+
+export interface Forms {
+  /** The layout where it is held; else null, and it is asked for unless it is on its way or waits on its clock. */
+  get(id: string, moment: string, family: Family, textPct: number): LayoutFile | null;
+  /**
+   * Ask for everything a ride can show for a family at a Text size, and the widths' table. `now`: a failed file's
+   * clock is not waited for (a press of the player, a turn of the window). The answer ends true where all of it
+   * is held; null where nothing was asked (all held, or all that is missing waits on its clock).
+   */
+  hold(family: Family, textPct: number, now?: boolean): Promise<boolean> | null;
+  /** How a ride's layouts for a family at a Text size stand, the widths' table among them. */
+  state(family: Family, textPct: number): FormsState;
+  /** A picture of the page has passed: the clocks of the files that did not come run. */
+  picture(): void;
+}
+
+interface Ask { coming: Promise<boolean> | null; tries: number; left: number }
+const TABLE = 'the widths\' table';
+
+const browserIo: FormsIo = { loaded: loadedLayout, load: loadLayout, table: widths };
+
+/** The door to the layouts. `io` is the files' own in the game; a test gives one that fails. */
+export function formsOf(given: Partial<FormsIo> = {}): Forms {
+  const io: FormsIo = { ...browserIo, ...given };
+  const asks = new Map<string, Ask>();
+  let tableHeld = false;
+
+  /** Ask for one thing by its name, unless it is on its way or (not `now`) waits on its clock. Null: nothing was asked. */
+  function ask(name: string, load: () => Promise<unknown>, now: boolean): Promise<boolean> | null {
+    const at = asks.get(name) ?? { coming: null, tries: 0, left: 0 };
+    if (at.coming !== null) return at.coming;
+    if (!now && at.left > 0) return null;
+    asks.set(name, at);
+    let loading: Promise<unknown>;
+    try { loading = load(); } catch (fault) { loading = Promise.reject(fault); }
+    const coming = loading.then(
+      () => { asks.delete(name); return true; },
+      () => { at.coming = null; at.tries += 1; at.left = waitAfter(at.tries); return false; },
+    );
+    at.coming = coming;
+    io.asked?.(coming);
+    return coming;
+  }
+  const askForm = (id: string, moment: string, family: Family, textPct: number, now: boolean): Promise<boolean> | null =>
+    ask(layoutPath(id, moment, family, textPct), () => io.load(id, moment, family, textPct), now);
+  const askTable = (now: boolean): Promise<boolean> | null => (tableHeld ? null : ask(TABLE, () => io.table().then(() => { tableHeld = true; }), now));
+
+  function state(family: Family, textPct: number): FormsState {
+    let owed = false;
+    const read = (name: string, held: boolean): boolean => {
+      if (held) return false;
+      if (asks.get(name)?.coming != null) return true;
+      owed = true;
+      return false;
+    };
+    let coming = read(TABLE, tableHeld);
+    for (const [id, moment] of rideForms(family, textPct)) coming = read(layoutPath(id, moment, family, textPct), io.loaded(id, moment, family, textPct) !== null) || coming;
+    return coming ? 'coming' : owed ? 'owed' : 'held';
+  }
+
+  return {
+    get(id, moment, family, textPct) {
+      const held = io.loaded(id, moment, family, textPct);
+      if (held === null) void askForm(id, moment, family, textPct, false);
+      return held;
+    },
+    hold(family, textPct, now = false) {
+      const coming: Promise<boolean>[] = [];
+      for (const [id, moment] of rideForms(family, textPct)) {
+        if (io.loaded(id, moment, family, textPct) !== null) continue;
+        const one = askForm(id, moment, family, textPct, now);
+        if (one !== null) coming.push(one);
+      }
+      const table = askTable(now);
+      if (table !== null) coming.push(table);
+      if (coming.length === 0) return null;
+      const all = Promise.all(coming).then((came) => came.every((ok) => ok) && state(family, textPct) === 'held');
+      return all;
+    },
+    state,
+    picture() {
+      for (const at of asks.values()) if (at.coming === null && at.left > 0) at.left -= 1;
+    },
+  };
+}
