@@ -46,378 +46,432 @@
    "width": 354,
    "height": 432,
    "bytes": 64140,
-   "sha256": "351452cee04ecd3a8ce40970ad6feff101de21f6d7b7731ad148810dabb4639d"
+   "sha256": "351452cee04ecd3a8ce40970ad6feff101de21f6d7b7731ad148810dabb4639d",
+   "hold": "asked"
   },
   {
    "file": "cathedral_of_dawn.webp",
    "width": 432,
    "height": 432,
    "bytes": 67142,
-   "sha256": "81d01f4f17db6e6f38c98e3eb37e1af85175720ca3e06981bb0363a8221e5023"
+   "sha256": "81d01f4f17db6e6f38c98e3eb37e1af85175720ca3e06981bb0363a8221e5023",
+   "hold": "asked"
   },
   {
    "file": "censer.webp",
    "width": 326,
    "height": 414,
    "bytes": 53328,
-   "sha256": "03a9895c5594f0aec075360564f70ec41060565c765c3cd0d0a2e4092edee9a2"
+   "sha256": "03a9895c5594f0aec075360564f70ec41060565c765c3cd0d0a2e4092edee9a2",
+   "hold": "asked"
   },
   {
    "file": "cinder_hatchets.webp",
    "width": 432,
    "height": 418,
    "bytes": 49876,
-   "sha256": "755f3b6c3e712002ad9d03d24ddcd183e591bdcc11ed35082d3099d7964a1205"
+   "sha256": "755f3b6c3e712002ad9d03d24ddcd183e591bdcc11ed35082d3099d7964a1205",
+   "hold": "asked"
   },
   {
    "file": "comet_flail.webp",
    "width": 432,
    "height": 432,
    "bytes": 59196,
-   "sha256": "4b2d25a255a0c222f7978b71dad33c09d3cb642d18cb0e7906f30f8852e2e98d"
+   "sha256": "4b2d25a255a0c222f7978b71dad33c09d3cb642d18cb0e7906f30f8852e2e98d",
+   "hold": "asked"
   },
   {
    "file": "evolved_aegis_of_the_last_keep.webp",
    "width": 432,
    "height": 432,
    "bytes": 73624,
-   "sha256": "57fcf5a7cb0767342116103a68af7ad024a5ea5ba33ec1ed8c5dbacfe4075c10"
+   "sha256": "57fcf5a7cb0767342116103a68af7ad024a5ea5ba33ec1ed8c5dbacfe4075c10",
+   "hold": "asked"
   },
   {
    "file": "evolved_bow_of_the_long_winter.webp",
    "width": 432,
    "height": 432,
    "bytes": 64966,
-   "sha256": "49dfbe099c8db5e157cdefdd145be19623510eddbeb9f698916aed5237c1be5f"
+   "sha256": "49dfbe099c8db5e157cdefdd145be19623510eddbeb9f698916aed5237c1be5f",
+   "hold": "asked"
   },
   {
    "file": "evolved_crimson_oath.webp",
    "width": 432,
    "height": 432,
    "bytes": 65076,
-   "sha256": "7de04604d9779cefa6e59ea0dcfc938e038f22d3d4159c7f86dcc74dcafc0d62"
+   "sha256": "7de04604d9779cefa6e59ea0dcfc938e038f22d3d4159c7f86dcc74dcafc0d62",
+   "hold": "asked"
   },
   {
    "file": "evolved_doom_bell.webp",
    "width": 432,
    "height": 432,
    "bytes": 83502,
-   "sha256": "4d48ff53723a85bdfe024b2d0c70bba5699bce9cc4cfc38a3716fddc3be46e23"
+   "sha256": "4d48ff53723a85bdfe024b2d0c70bba5699bce9cc4cfc38a3716fddc3be46e23",
+   "hold": "asked"
   },
   {
    "file": "evolved_drowned_fen.webp",
    "width": 432,
    "height": 432,
    "bytes": 85776,
-   "sha256": "cd3c9c4cea11f9c43594ef18497f4d941495c38c39b229b184c43709ec56c96a"
+   "sha256": "cd3c9c4cea11f9c43594ef18497f4d941495c38c39b229b184c43709ec56c96a",
+   "hold": "asked"
   },
   {
    "file": "evolved_eye_of_dawn.webp",
    "width": 432,
    "height": 432,
    "bytes": 68838,
-   "sha256": "b2e48dbfa087547adb62e71787117b2556dc84bcd96b37ffce2f21d2bc44c087"
+   "sha256": "b2e48dbfa087547adb62e71787117b2556dc84bcd96b37ffce2f21d2bc44c087",
+   "hold": "asked"
   },
   {
    "file": "evolved_hellfire_barrage.webp",
    "width": 432,
    "height": 432,
    "bytes": 84758,
-   "sha256": "a8a87c5e886c0c2040595589cf4c8024eae830fa1588b6bf12348342c7d2b3e9"
+   "sha256": "a8a87c5e886c0c2040595589cf4c8024eae830fa1588b6bf12348342c7d2b3e9",
+   "hold": "asked"
   },
   {
    "file": "evolved_horn_of_the_long_winter.webp",
    "width": 432,
    "height": 432,
    "bytes": 90118,
-   "sha256": "9ce938a58c1cab53add3193fe5d030dfd6cdafc43a9d7868fe3c1f0d42da0f43"
+   "sha256": "9ce938a58c1cab53add3193fe5d030dfd6cdafc43a9d7868fe3c1f0d42da0f43",
+   "hold": "asked"
   },
   {
    "file": "evolved_maw_of_the_pit.webp",
    "width": 432,
    "height": 432,
    "bytes": 46022,
-   "sha256": "d5ecda7cc7c3caca711305f0e985a8708d41ded931d7bc7eb30d1169c2d34236"
+   "sha256": "d5ecda7cc7c3caca711305f0e985a8708d41ded931d7bc7eb30d1169c2d34236",
+   "hold": "asked"
   },
   {
    "file": "evolved_morning_star_of_ruin.webp",
    "width": 432,
    "height": 432,
    "bytes": 63162,
-   "sha256": "60e2c7ff60b7446f1aba16f708f768c18d2c2fffef53d49c72e3dca917e7376d"
+   "sha256": "60e2c7ff60b7446f1aba16f708f768c18d2c2fffef53d49c72e3dca917e7376d",
+   "hold": "asked"
   },
   {
    "file": "evolved_pestilence.webp",
    "width": 432,
    "height": 432,
    "bytes": 76414,
-   "sha256": "4ee4433a8d1a992f667abef1ea22faabe0a293eff4c2fd8d4752489df667697f"
+   "sha256": "4ee4433a8d1a992f667abef1ea22faabe0a293eff4c2fd8d4752489df667697f",
+   "hold": "asked"
   },
   {
    "file": "evolved_pyre_of_kings.webp",
    "width": 432,
    "height": 432,
    "bytes": 99670,
-   "sha256": "938591ffc87993dc713998f5b8a93e61cdaaceeb62e8848994677905c9e84c25"
+   "sha256": "938591ffc87993dc713998f5b8a93e61cdaaceeb62e8848994677905c9e84c25",
+   "hold": "asked"
   },
   {
    "file": "evolved_storm_eagles.webp",
    "width": 432,
    "height": 432,
    "bytes": 93606,
-   "sha256": "e53d37fa28c46025fed02bc63b4f23e089dcd9f6065f86f8fdb0d0ea3fdc4af2"
+   "sha256": "e53d37fa28c46025fed02bc63b4f23e089dcd9f6065f86f8fdb0d0ea3fdc4af2",
+   "hold": "asked"
   },
   {
    "file": "evolved_sunderlance.webp",
    "width": 432,
    "height": 432,
    "bytes": 46854,
-   "sha256": "0da65c0ccf3cc266b21bf7149e716d60b3637b7a86f51eac336ce2841a1dba03"
+   "sha256": "0da65c0ccf3cc266b21bf7149e716d60b3637b7a86f51eac336ce2841a1dba03",
+   "hold": "asked"
   },
   {
    "file": "evolved_thurible_of_judgement.webp",
    "width": 432,
    "height": 432,
    "bytes": 80486,
-   "sha256": "246e125348b1ac7384c55e37e0f836b8d6a6f881160f87f23e826a067940642d"
+   "sha256": "246e125348b1ac7384c55e37e0f836b8d6a6f881160f87f23e826a067940642d",
+   "hold": "asked"
   },
   {
    "file": "evolved_wildfire_volley.webp",
    "width": 432,
    "height": 432,
    "bytes": 84878,
-   "sha256": "a87b68237c1b9a82eb20108bb214cb0d21637a784f69fa7516719a8c00af1569"
+   "sha256": "a87b68237c1b9a82eb20108bb214cb0d21637a784f69fa7516719a8c00af1569",
+   "hold": "asked"
   },
   {
    "file": "evolved_winters_crescent.webp",
    "width": 432,
    "height": 432,
    "bytes": 49810,
-   "sha256": "205c512dd1e668208e2baf4d5939519d95852b2fe053a3be3f65b4f956bdc4ee"
+   "sha256": "205c512dd1e668208e2baf4d5939519d95852b2fe053a3be3f65b4f956bdc4ee",
+   "hold": "asked"
   },
   {
    "file": "evolved_wyrd_stones.webp",
    "width": 432,
    "height": 432,
    "bytes": 62020,
-   "sha256": "e66a197cd0bbe4223868e3bfd3118b1b183ad8b62ceec415b3e93a784308251a"
+   "sha256": "e66a197cd0bbe4223868e3bfd3118b1b183ad8b62ceec415b3e93a784308251a",
+   "hold": "asked"
   },
   {
    "file": "fireball.webp",
    "width": 338,
    "height": 356,
    "bytes": 55908,
-   "sha256": "ed84b2a20b8233917ece68904aee0d7ab0b52217907ed833ee3ea360a2a12adb"
+   "sha256": "ed84b2a20b8233917ece68904aee0d7ab0b52217907ed833ee3ea360a2a12adb",
+   "hold": "asked"
   },
   {
    "file": "frost_horn.webp",
    "width": 368,
    "height": 432,
    "bytes": 58500,
-   "sha256": "af1b882c0e3706d67565292735298691fcda4962ce90210eed36ae0015212af0"
+   "sha256": "af1b882c0e3706d67565292735298691fcda4962ce90210eed36ae0015212af0",
+   "hold": "asked"
   },
   {
    "file": "frostfire_maelstrom.webp",
    "width": 432,
    "height": 432,
    "bytes": 111964,
-   "sha256": "82e9d42d7940b9891aa6bec4452d3892a6ea04ad4974cbe226954483df491a0f"
+   "sha256": "82e9d42d7940b9891aa6bec4452d3892a6ea04ad4974cbe226954483df491a0f",
+   "hold": "asked"
   },
   {
    "file": "greatsword.webp",
    "width": 320,
    "height": 432,
    "bytes": 28242,
-   "sha256": "c1d01972c450c97f2e3b40abe4f15a36cf49f3283b0dd1c3531411b21937b78d"
+   "sha256": "c1d01972c450c97f2e3b40abe4f15a36cf49f3283b0dd1c3531411b21937b78d",
+   "hold": "asked"
   },
   {
    "file": "iron_bulwark.webp",
    "width": 307,
    "height": 432,
    "bytes": 63256,
-   "sha256": "31a2ea276e14f11ed98625f1d26ce14896d748b790e62fef5a5034194766e74d"
+   "sha256": "31a2ea276e14f11ed98625f1d26ce14896d748b790e62fef5a5034194766e74d",
+   "hold": "asked"
   },
   {
    "file": "iron_snares.webp",
    "width": 423,
    "height": 393,
    "bytes": 74426,
-   "sha256": "4e3dced930fbe8ebcf4cca450c8c1474781df2c5ba6481bd1df991418aaf99d7"
+   "sha256": "4e3dced930fbe8ebcf4cca450c8c1474781df2c5ba6481bd1df991418aaf99d7",
+   "hold": "asked"
   },
   {
    "file": "knight_lance.webp",
    "width": 320,
    "height": 432,
    "bytes": 25666,
-   "sha256": "bf120d52cdbc8c3b09f4ad98955dc159d9433f55c822c651e2f1ed55a6b2ad9f"
+   "sha256": "bf120d52cdbc8c3b09f4ad98955dc159d9433f55c822c651e2f1ed55a6b2ad9f",
+   "hold": "asked"
   },
   {
    "file": "longbow.webp",
    "width": 228,
    "height": 432,
    "bytes": 24474,
-   "sha256": "af56769d1c0a06a255dd4d27e8e6913cbe14925d0defbf3caf829879ff9ff89d"
+   "sha256": "af56769d1c0a06a255dd4d27e8e6913cbe14925d0defbf3caf829879ff9ff89d",
+   "hold": "asked"
   },
   {
    "file": "plague_mire.webp",
    "width": 432,
    "height": 361,
    "bytes": 59410,
-   "sha256": "3d204c60a7b268057f0338a71222bec1de0b8469eac98fdc516d4ec14a62bbea"
+   "sha256": "3d204c60a7b268057f0338a71222bec1de0b8469eac98fdc516d4ec14a62bbea",
+   "hold": "asked"
   },
   {
    "file": "pyre_nova.webp",
    "width": 365,
    "height": 358,
    "bytes": 69030,
-   "sha256": "8876c60d0bf7e1b2933cfd46eb37a75cb0534b86b8dcaca4c6bdd274267a5e69"
+   "sha256": "8876c60d0bf7e1b2933cfd46eb37a75cb0534b86b8dcaca4c6bdd274267a5e69",
+   "hold": "asked"
   },
   {
    "file": "relic_barding.webp",
    "width": 416,
    "height": 404,
    "bytes": 71098,
-   "sha256": "7166bb444c3cf78b0f3771d5e93cc290a373cb5acfdac1fb02e56db23dd4d231"
+   "sha256": "7166bb444c3cf78b0f3771d5e93cc290a373cb5acfdac1fb02e56db23dd4d231",
+   "hold": "asked"
   },
   {
    "file": "relic_fletching.webp",
    "width": 414,
    "height": 397,
    "bytes": 54114,
-   "sha256": "c435cbeeca2067ca8b299aaa1bff74593209482244d81e3e5a6231fa7fa9187c"
+   "sha256": "c435cbeeca2067ca8b299aaa1bff74593209482244d81e3e5a6231fa7fa9187c",
+   "hold": "asked"
   },
   {
    "file": "relic_gamblers_bones.webp",
    "width": 406,
    "height": 372,
    "bytes": 45496,
-   "sha256": "a877354122eb9c1ab7fc8cf1ce261acfd2e090309409070153ce25464bfba87b"
+   "sha256": "a877354122eb9c1ab7fc8cf1ce261acfd2e090309409070153ce25464bfba87b",
+   "hold": "asked"
   },
   {
    "file": "relic_gilded_spurs.webp",
    "width": 432,
    "height": 317,
    "bytes": 49064,
-   "sha256": "b182cc16f4fc6411ad2ec2e32327e9c9935711c3988527b245c09be39d004f89"
+   "sha256": "b182cc16f4fc6411ad2ec2e32327e9c9935711c3988527b245c09be39d004f89",
+   "hold": "asked"
   },
   {
    "file": "relic_grimoire.webp",
    "width": 432,
    "height": 395,
    "bytes": 78248,
-   "sha256": "9afdf26ebebfd70c37f1455d72af4854ca12b8eadfe6114adfb26c88bf0de549"
+   "sha256": "9afdf26ebebfd70c37f1455d72af4854ca12b8eadfe6114adfb26c88bf0de549",
+   "hold": "asked"
   },
   {
    "file": "relic_hourglass.webp",
    "width": 245,
    "height": 429,
    "bytes": 63862,
-   "sha256": "8844b41de9e34ede5ba7e47ce3aea8f7e4097217a5bf1bf2348899dd2b9b5169"
+   "sha256": "8844b41de9e34ede5ba7e47ce3aea8f7e4097217a5bf1bf2348899dd2b9b5169",
+   "hold": "asked"
   },
   {
    "file": "relic_lodestone.webp",
    "width": 418,
    "height": 381,
    "bytes": 69512,
-   "sha256": "79ecb6d73c7bbeeb8d4d3f61557e81ad6931d8aba218f152c526863bd3126b27"
+   "sha256": "79ecb6d73c7bbeeb8d4d3f61557e81ad6931d8aba218f152c526863bd3126b27",
+   "hold": "asked"
   },
   {
    "file": "relic_quiver.webp",
    "width": 428,
    "height": 432,
    "bytes": 50924,
-   "sha256": "818ecaa7dcb387861ba4bc768d58e72c99eaa841eebab53b45f53fb46a46595b"
+   "sha256": "818ecaa7dcb387861ba4bc768d58e72c99eaa841eebab53b45f53fb46a46595b",
+   "hold": "asked"
   },
   {
    "file": "relic_reliquary.webp",
    "width": 186,
    "height": 432,
    "bytes": 44642,
-   "sha256": "134db314bc488a800f89de09d67203d3a8285e8789d1ec7187442fca27075b2b"
+   "sha256": "134db314bc488a800f89de09d67203d3a8285e8789d1ec7187442fca27075b2b",
+   "hold": "asked"
   },
   {
    "file": "relic_scholars_crown.webp",
    "width": 432,
    "height": 310,
    "bytes": 67034,
-   "sha256": "c8223c039b1bbf6b14ac492bef21fb04e525e9e26dc65293dd72d2a4c0f47d56"
+   "sha256": "c8223c039b1bbf6b14ac492bef21fb04e525e9e26dc65293dd72d2a4c0f47d56",
+   "hold": "asked"
   },
   {
    "file": "relic_trolls_heart.webp",
    "width": 402,
    "height": 417,
    "bytes": 75958,
-   "sha256": "7b1fd16b7b89753466ad5a6cc5ef7b4058ce2101cac4790004eb5e47dce778e1"
+   "sha256": "7b1fd16b7b89753466ad5a6cc5ef7b4058ce2101cac4790004eb5e47dce778e1",
+   "hold": "asked"
   },
   {
    "file": "relic_whetstone.webp",
    "width": 432,
    "height": 365,
    "bytes": 45364,
-   "sha256": "2ace2e50077f44dcc44cd35c196a29aaac78bb9496171ad6910111ea73c9ba9c"
+   "sha256": "2ace2e50077f44dcc44cd35c196a29aaac78bb9496171ad6910111ea73c9ba9c",
+   "hold": "asked"
   },
   {
    "file": "rime_glaive.webp",
    "width": 432,
    "height": 394,
    "bytes": 37160,
-   "sha256": "c48dc91bebc5eddb268251733d46fb731ce3fb573a39292452f49a3516d0fa45"
+   "sha256": "c48dc91bebc5eddb268251733d46fb731ce3fb573a39292452f49a3516d0fa45",
+   "hold": "asked"
   },
   {
    "file": "rune_stones.webp",
    "width": 315,
    "height": 351,
    "bytes": 45606,
-   "sha256": "f7649895f3d6ccd37c219dcd12f44840ad229e9a5f2a80b88d8aa183ce049cbc"
+   "sha256": "f7649895f3d6ccd37c219dcd12f44840ad229e9a5f2a80b88d8aa183ce049cbc",
+   "hold": "asked"
   },
   {
    "file": "saints_ray.webp",
    "width": 386,
    "height": 394,
    "bytes": 53824,
-   "sha256": "4e60402ff08a415623e68b77153ef1ecdbe13911cb98c562513606e6c0a0aa6f"
+   "sha256": "4e60402ff08a415623e68b77153ef1ecdbe13911cb98c562513606e6c0a0aa6f",
+   "hold": "asked"
   },
   {
    "file": "spiked_flail.webp",
    "width": 339,
    "height": 432,
    "bytes": 48934,
-   "sha256": "beb1a206ae5221778c1c144bfdad1fce716bb34b041e69cc0fb0acc8c290d608"
+   "sha256": "beb1a206ae5221778c1c144bfdad1fce716bb34b041e69cc0fb0acc8c290d608",
+   "hold": "asked"
   },
   {
    "file": "storm_falcons.webp",
    "width": 428,
    "height": 432,
    "bytes": 68206,
-   "sha256": "8d3f03b27e188df26ece6e9ca44714379fe585ca88363be434e5c9e923b81a34"
+   "sha256": "8d3f03b27e188df26ece6e9ca44714379fe585ca88363be434e5c9e923b81a34",
+   "hold": "asked"
   },
   {
    "file": "stormward_snares.webp",
    "width": 432,
    "height": 432,
    "bytes": 74874,
-   "sha256": "44397c9ad07f17a163f8a9f1228a0821a5430716ae2fdb045618d16852536865"
+   "sha256": "44397c9ad07f17a163f8a9f1228a0821a5430716ae2fdb045618d16852536865",
+   "hold": "asked"
   },
   {
    "file": "the_wild_hunt.webp",
    "width": 432,
    "height": 432,
    "bytes": 55964,
-   "sha256": "e26456b8611b2bdb1240378cf1b51f8593aa137dae5e2302cc8a1782341c08a5"
+   "sha256": "e26456b8611b2bdb1240378cf1b51f8593aa137dae5e2302cc8a1782341c08a5",
+   "hold": "asked"
   },
   {
    "file": "thunder_bell.webp",
    "width": 317,
    "height": 383,
    "bytes": 50316,
-   "sha256": "07f4a72b681f44551283a5f6dea8df5c38e0d5dcf2f94e7849383f9fc9ab5f61"
+   "sha256": "07f4a72b681f44551283a5f6dea8df5c38e0d5dcf2f94e7849383f9fc9ab5f61",
+   "hold": "asked"
   },
   {
    "file": "unbroken_charge.webp",
    "width": 432,
    "height": 432,
    "bytes": 52530,
-   "sha256": "8167429e06e7a5e9f9ce58a18f8f700c4236cb4045bd5c760c5d0592479d92c9"
+   "sha256": "8167429e06e7a5e9f9ce58a18f8f700c4236cb4045bd5c760c5d0592479d92c9",
+   "hold": "asked"
   }
  ],
  "frames": {

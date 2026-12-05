@@ -452,17 +452,19 @@ const UNDER_ROWS = [...SHAPES_UNDER_THE_KNIGHT];
  * before R124. Gives the knight's place and the two reaches in px of the canvas, and whether a painter of
  * src/world/ answers for each look now.
  */
-function loadUnderKnight(row: string, age: number, shapes: boolean, under: boolean): Record<string, number | boolean> {
+function loadUnderKnight(row: string, age: number, shapes: boolean, under: boolean, which = 'demo'): Record<string, number | boolean> {
   const list = SHAPES_UNDER_THE_KNIGHT as (typeof UNDER_ROWS)[number][];
   list.length = 0;
   if (under) list.push(...UNDER_ROWS);
-  load('demo', row, 0);
+  load(which, row, 0);
   const state = need();
   const tick = state.clock.tick;
   const { x, y } = state.rider.pos;
   const [, radius] = settingNumbers('mutation_steel_ironclad');
   const [, length, angle] = settingNumbers('mutation_frost_winter_crown');
-  state.hazards = [];
+  // The demo's stills show the knight with no danger near; the crowd at the cap (under-knight-calls.mjs, the
+  // draw calls of a picture) keeps its marks, as a picture of play holds them.
+  if (which === 'demo') state.hazards = [];
   state.shapes = [];
   if (shapes) {
     state.shapes.push({ id: 1, slot: 0, weapon: UNDER_ROWS[0]![0], form: 'base', from: tick, until: tick, phase: 'live', shape: { kind: 'circle', x, y, r: radius! } });
@@ -671,9 +673,11 @@ function need(): State {
 }
 
 /** Start a run of the real rules (the loop and the modules of the registry) in this window's view, for the dev rider (ride.ts). */
-function startRun(row: string, seed: number, hudTopShare = 0): { view: { w: number; h: number } } {
+function startRun(row: string, seed: number, hudTopShare = 0, keptAlive = false): { view: { w: number; h: number } } {
   // The top HUD strip's share of the window's height, for the camera at a ring (work/CAMERA.md); 0 is none.
-  run = createSim({ ...firstRideStart(), view: viewOf(width / height, undefined, hudTopShare) }, seed, capRow(row), buildModules());
+  // `keptAlive`: the contract's switch of a test (RunStart.keptAlive: the knight's health never falls under 1),
+  // for a ride that must last its level; a script that asks it says so.
+  run = createSim({ ...firstRideStart(), view: viewOf(width / height, undefined, hudTopShare), ...(keptAlive ? { keptAlive: true } : {}) }, seed, capRow(row), buildModules());
   scene.reset();
   shown = run.state;
   return { view: { w: run.state.view.w, h: run.state.view.h } };
@@ -867,6 +871,18 @@ function windStep(): Record<string, number | string | boolean> {
   return windNow(run.state);
 }
 
+/**
+ * `n` more ticks of the run in hand, the dev rider riding (ride.ts) and the scene ticked with each step's
+ * events as the app ticks it; no picture is drawn. For the times of a real ride step by step (flash-ride.mjs):
+ * what stood after them.
+ */
+function rideSteps(n: number): Record<string, number | string> {
+  if (!run) throw new Error('rideSteps: no run is started');
+  const out = rideUntil(run, settingNumber('sim_step_hz'), n, () => false, (state, events) => scene.tick(state, events));
+  const st = run.state;
+  return { end: out.end, tick: st.clock.tick, enemies: st.enemies.filter((e) => !e.gone).length, hazards: st.hazards.length, overlay: st.run.overlay ? st.run.overlay.kind : 'none' };
+}
+
 function windNow(st: State): Record<string, number | string | boolean> {
   const e = st.enemies.find((o) => o.id === windId);
   const tick = st.clock.tick;
@@ -1016,6 +1032,7 @@ const sceneDev = {
   load,
   startRun,
   rideTo,
+  rideSteps,
   /** The body whose wind-up `rideTo('windUp', ...)` waits for, by its data id; '' for any. */
   windUpOf(body: string, first = false, unhurt = false): void {
     windBody = body;

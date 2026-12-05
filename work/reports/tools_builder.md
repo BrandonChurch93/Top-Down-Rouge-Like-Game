@@ -1,5 +1,31 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE TWELVE PAIRS: THE TEST'S TURN, WITH MAIN 739c642a, IN PLACE OF 88a461c1 FOR T46 (Dec 5, 2026, 2:21 to 2:26 AM MT)
+
+- WHY: the capture's twelve pairs (the sideways phone in the proof by play, the lead's ruling of Dec 4, 9:53 PM
+  MT) are handed in for T46; `tests/tools/gate.test.ts` l.330 said `expect(expected.length).toBe(9)` and was red
+  with the capture's rev (the capture's mail of 2:21 AM MT; the lead's YES of 2:24 AM MT).
+- WHAT: one test of tests/tools/gate.test.ts. It now asks for a pair of every window with every input of the
+  capture's own lists (`WINDOWS` and `INPUTS` of tools/playproof.mjs): the count is the two lists' product, each
+  pair is named, each name once, and every window the capture plays is a judged window of the config. No count
+  is typed. Three titles and one comment of the file no longer say "nine". Nothing of tools/gate.mjs moved: the
+  gate already asked for the lists' pairs (`expectedPairs`).
+- THE SHA holds 88a461c1 (R133, the M7 mend, the first minutes) and main 739c642a (T45) by a merge; no line
+  under src/ is mine; src/data/MANIFEST.json is not moved by me.
+- MEASURED on the merged tree with the turn: `npx tsc --noEmit -p .` exit 0; `npx vitest run
+  tests/tools/gate.test.ts` 39 passed with main's tools/playproof.mjs (three windows, nine pairs) AND 39 passed
+  with the capture's file laid over it for the run (`git show origin/agent/capture:tools/playproof.mjs`, at
+  08b5f6a29: four windows, twelve pairs; the file was put back, `git status` shows my test alone);
+  `npx vitest run tests/tools`: 18 files, 379 passed, 0 failed.
+- MEASURED on the merged tree: the plan's check of record on its copy (M7's step, `textCheckLay` and
+  `textCheckRun`): exit 0, and the fresh report equals the build's kept one
+  (work/gate/m7-check_text_real_output.txt): the text did not move in T45, the kept report is not laid again.
+- NOT DONE, and said: no whole `npm test` and no `npm run build` on this sha (it touches no file under src/;
+  the last whole run of mine was on 34bdf054, before the merge of T45: 1,153 files, 18,400 passed, 0 failed).
+  Not measured in a whole gate. The old red of l.330 with the capture's rev is the capture's measure, STATED.
+- T47 (the gate by records, line PROGRAMS, M15's FAIL without the host's listing) stands committed on agent/gate
+  at 1a120201a and is NOT in this sha.
+
 ## R133, THE M7 MEND AND THE GATE'S FIRST MINUTES, ONE REV FOR T46; THE WHOLE GATE ON d45fe8dc (Dec 4, 2026, 5:06 PM to Dec 5, 2026, 2:05 AM MT)
 
 ### R133 (the lead's mail of Dec 5, 12:51 AM MT): a signed block that names its maker and no model
