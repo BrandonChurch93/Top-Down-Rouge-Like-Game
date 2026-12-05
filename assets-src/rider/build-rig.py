@@ -633,7 +633,7 @@ def main():
     # frost wears the same edge by the same call, so the rig keeps one outline
     frost_marks = json.load(open(os.path.join(MOUNT, 'frost-marks.json')))
     frost_more, frost_proof = [], dict(
-        note='MADE BY assets-src/rider/build-rig.py (assets-src/mount-destrier/frostcut.py). MEASURED on the cut frames: per key the middle of the dark paint of the eye and of the nostril on the horse key, the middle of the open hole of the frost frame (in the key\'s px), how far the two lie apart, and how many pixels of the frame laid over the key and its edge differ by more than seamLevels of 255 from the horse and frost under their one edge. changedOutsideTheFrame: pixels of that picture which differ from the key under its own edge and lie outside the frame.',
+        note='MADE BY assets-src/rider/build-rig.py (assets-src/mount-destrier/frostcut.py). MEASURED on the cut frames: per key the middle of the dark paint of the eye and of the nostril on the horse key, the middle of the open hole of the frost frame (in the key\'s px), how far the two lie apart, and how many pixels of the frame laid over the key and its edge differ by more than seamLevels of 255 from the horse and frost under their one edge. changedOutsideTheFrame: pixels outside the frame at which the key under its own edge (all the painter lays there) differs from that picture by more than seamLevels of 255, reckoned as within the frame; outsideWorstLevels: the most it differs there.',
         holeWithinPx=frost_marks['cut']['holeWithinPx'], seamLevels=frost_marks['cut']['seamLevels'], ranks={})
     shutil.rmtree(os.path.join(MOUNT, 'frost'), ignore_errors=True)
     frost_index = {}

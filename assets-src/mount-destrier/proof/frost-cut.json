@@ -1,5 +1,5 @@
 {
- "note": "MADE BY assets-src/rider/build-rig.py (assets-src/mount-destrier/frostcut.py). MEASURED on the cut frames: per key the middle of the dark paint of the eye and of the nostril on the horse key, the middle of the open hole of the frost frame (in the key's px), how far the two lie apart, and how many pixels of the frame laid over the key and its edge differ by more than seamLevels of 255 from the horse and frost under their one edge. changedOutsideTheFrame: pixels of that picture which differ from the key under its own edge and lie outside the frame.",
+ "note": "MADE BY assets-src/rider/build-rig.py (assets-src/mount-destrier/frostcut.py). MEASURED on the cut frames: per key the middle of the dark paint of the eye and of the nostril on the horse key, the middle of the open hole of the frost frame (in the key's px), how far the two lie apart, and how many pixels of the frame laid over the key and its edge differ by more than seamLevels of 255 from the horse and frost under their one edge. changedOutsideTheFrame: pixels outside the frame at which the key under its own edge (all the painter lays there) differs from that picture by more than seamLevels of 255, reckoned as within the frame; outsideWorstLevels: the most it differs there.",
  "holeWithinPx": 1.5,
  "seamLevels": 3,
  "ranks": {
@@ -36,6 +36,7 @@
      ],
      "framePixels": 1394,
      "changedOutsideTheFrame": 0,
+     "outsideWorstLevels": 0.0,
      "horsesEdgeKept": 22,
      "seamPixels": 0,
      "seamWorstLevels": 0.6
@@ -69,6 +70,7 @@
      ],
      "framePixels": 1328,
      "changedOutsideTheFrame": 0,
+     "outsideWorstLevels": 0.0,
      "horsesEdgeKept": 12,
      "seamPixels": 0,
      "seamWorstLevels": 0.58
@@ -102,6 +104,7 @@
      ],
      "framePixels": 1276,
      "changedOutsideTheFrame": 0,
+     "outsideWorstLevels": 0.0,
      "horsesEdgeKept": 19,
      "seamPixels": 0,
      "seamWorstLevels": 0.5
@@ -135,6 +138,7 @@
      ],
      "framePixels": 1497,
      "changedOutsideTheFrame": 0,
+     "outsideWorstLevels": 0.0,
      "horsesEdgeKept": 25,
      "seamPixels": 0,
      "seamWorstLevels": 0.99
@@ -168,6 +172,7 @@
      ],
      "framePixels": 1542,
      "changedOutsideTheFrame": 0,
+     "outsideWorstLevels": 0.0,
      "horsesEdgeKept": 18,
      "seamPixels": 0,
      "seamWorstLevels": 1.19
@@ -201,6 +206,7 @@
      ],
      "framePixels": 1478,
      "changedOutsideTheFrame": 0,
+     "outsideWorstLevels": 0.0,
      "horsesEdgeKept": 17,
      "seamPixels": 1,
      "seamWorstLevels": 13.35
@@ -234,6 +240,7 @@
      ],
      "framePixels": 1501,
      "changedOutsideTheFrame": 0,
+     "outsideWorstLevels": 0.0,
      "horsesEdgeKept": 8,
      "seamPixels": 0,
      "seamWorstLevels": 0.82
@@ -267,6 +274,7 @@
      ],
      "framePixels": 1312,
      "changedOutsideTheFrame": 0,
+     "outsideWorstLevels": 0.0,
      "horsesEdgeKept": 7,
      "seamPixels": 0,
      "seamWorstLevels": 0.59
@@ -300,6 +308,7 @@
      ],
      "framePixels": 1768,
      "changedOutsideTheFrame": 0,
+     "outsideWorstLevels": 0.0,
      "horsesEdgeKept": 13,
      "seamPixels": 0,
      "seamWorstLevels": 0.76
@@ -333,6 +342,7 @@
      ],
      "framePixels": 1568,
      "changedOutsideTheFrame": 0,
+     "outsideWorstLevels": 0.0,
      "horsesEdgeKept": 13,
      "seamPixels": 2,
      "seamWorstLevels": 8.79

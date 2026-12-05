@@ -175,6 +175,10 @@ def cut_rank(here, marks, rank, horses, edge_of, px_per_l):
         err = np.maximum(np.abs(got[..., :3] * ga[..., None] - Tp[y0:y1, x0:x1]).max(-1), np.abs(ga - wa)) * 255
         outside = np.ones((H, W), bool)
         outside[y0:y1, x0:x1] = False
+        # outside the frame the painter lays the key and its edge alone: by how many of 255 that misses the wanted
+        # picture (the union's edge shifts by a level or two some pixels off the frost, where the edge's soft change
+        # along a fine tip reaches; a frame holds no pixel it cannot change)
+        miss_all = np.maximum(np.abs(Bp - Tp).max(-1), np.abs(Ba - Ta)) * 255   # as `err` within the frame
         fa8 = Fc[..., 3]
         frost_only = frost[y0:y1, x0:x1, 3] > 0.5
         hole = open_middle(fa8)
@@ -189,7 +193,8 @@ def cut_rank(here, marks, rank, horses, edge_of, px_per_l):
             takePxAKeyPx=round(1 / scale, 4), turnDeg=round(math.degrees(rot), 2),
             frostBoxKeyPx=[int(fxs.min() + x0 - pad), int(fys.min() + y0 - pad), int(fxs.max() + 1 + x0 - pad), int(fys.max() + 1 + y0 - pad)],
             frame=[int(x1 - x0), int(y1 - y0)], framePixels=int((fa8 > 0).sum()),
-            changedOutsideTheFrame=int((differs & outside).sum()),
+            changedOutsideTheFrame=int(((miss_all > c['seamLevels']) & outside).sum()),
+            outsideWorstLevels=round(float(np.where(outside, miss_all, 0).max()), 2),
             horsesEdgeKept=int(kept.sum()),
             seamPixels=int((err > c['seamLevels']).sum()), seamWorstLevels=round(float(err.max()), 2),
         )

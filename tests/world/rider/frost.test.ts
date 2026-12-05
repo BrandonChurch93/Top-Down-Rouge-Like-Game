@@ -103,7 +103,7 @@ describe('the painter with the frost', () => {
 describe('the frost as it is cut', () => {
   const part = JSON.parse(read('assets-src/mount-destrier/part.json')) as { size: { px: number; L: number }; frames: { name: string; file: string; anchor: number[]; from: string }[] };
   const level = JSON.parse(read('assets-src/rider/proof/level.json')) as { windows: { wide: { rider: { pxPerL: number } } } };
-  type Key = { nostril: number[]; hole: number[]; holeFromNostrilPx: number; seamPixels: number; changedOutsideTheFrame: number; framePixels: number };
+  type Key = { nostril: number[]; hole: number[]; holeFromNostrilPx: number; seamPixels: number; changedOutsideTheFrame: number; outsideWorstLevels: number; framePixels: number };
   const proof = JSON.parse(read('assets-src/mount-destrier/proof/frost-cut.json')) as { holeWithinPx: number; seamLevels: number; madeFrom: { sha256: string }; ranks: Record<string, { take: string; keys: Record<string, Key> }> };
 
   it('holds, for each rank that is cut, one frame and one white shape for every key of the horse, each from its take', () => {
@@ -151,6 +151,8 @@ describe('the frost as it is cut', () => {
       for (const [key, k] of Object.entries(proof.ranks[String(rank)]!.keys)) {
         expect(k.framePixels, `rank ${rank} ${key}`).toBeGreaterThan(0);
         expect(k.seamPixels, `rank ${rank} ${key}`).toBeLessThanOrEqual(most);
+        // outside its frame a frame changes nothing: there the key under its own edge is the picture, to the same levels
+        expect(k.outsideWorstLevels, `rank ${rank} ${key}`).toBeLessThanOrEqual(proof.seamLevels);
         expect(k.changedOutsideTheFrame, `rank ${rank} ${key}`).toBe(0);
       }
     }
