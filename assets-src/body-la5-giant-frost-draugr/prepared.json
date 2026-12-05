@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 18 made, of cry-recovery, cry-strike, cry-tell, death, entry, flinch, hook-recovery, hook-strike, hook-tell, look, move, opening, rest; no key is cut and no part.json stands",
+ "state": "BUILT: 18 takes made, 29 keys cut of 29 by src/world/bodies/big/dev/build.py; part.json stands",
  "id": "enemy_la5_giant_frost_draugr",
  "name": "Giant Frost Draugr",
  "land": 5,
@@ -563,6 +563,74 @@
    "adds": "Mind this above all, since the last try got it wrong: the last try stood the upright broadsword in front of the rear leg, so that the blade covered the rear boot and part of the rear leg. Set aside the words 'ahead of its leading boot': in every pose of this sheet after the reference pose the planted broadsword stands BEHIND the figure, at the left of it, a clear step to the left of the rear boot, upright, its point in the ground line, with clear empty background between the blade and the rear boot from the hilt down to the ground; the sword arm reaches back and out to its hilt. The blade touches and covers no boot, no shin, no knee and no thigh, and both legs are seen whole. In recovery one the broadsword still stands planted there: the sword hand alone on its hilt, the body sagging back toward it, the free hand hanging, the head dropped forward. In recovery two it is lifted out and carried level at the height of the belt, above the thighs."
   }
  ],
+ "built": {
+  "keys": 29,
+  "keyNames": [
+   "cry-recovery-1",
+   "cry-recovery-2",
+   "cry-recovery-3",
+   "cry-strike-1",
+   "cry-tell-1",
+   "cry-tell-2",
+   "cry-tell-3",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "hook-recovery-1",
+   "hook-recovery-2",
+   "hook-recovery-3",
+   "hook-strike-1",
+   "hook-tell-1",
+   "hook-tell-2",
+   "hook-tell-3",
+   "move-1",
+   "move-2",
+   "move-3",
+   "open-1",
+   "open-2",
+   "rest-1",
+   "rest-2"
+  ],
+  "sheets": [
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_hookrecovery.png",
+   "original/t1_hookstrike.png",
+   "original/t1_hooktell.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t2_cryrecovery.png",
+   "original/t2_crystrike.png",
+   "original/t2_crytell.png",
+   "original/t2_rest.png"
+  ],
+  "clips": {
+   "rest": 2,
+   "move": 3,
+   "entry": 3,
+   "open": 2,
+   "flinch": 2,
+   "hook-tell": 3,
+   "hook-strike": 1,
+   "hook-recovery": 3,
+   "death": 3,
+   "cry-tell": 3,
+   "cry-strike": 1,
+   "cry-recovery": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-frost-draugr-crop.png",
+   "measure": "height",
+   "px": 430
+  },
+  "anchor": "boots"
+ },
  "made": [
   {
    "file": "t1_look",
@@ -656,7 +724,7 @@
    "bytes": 1349371,
    "sha256": "7e9c342179239e87b7e609ce6f17cacab0710be68d5e1aa3c01116b899a1aaed",
    "kept": true,
-   "why": "KEPT: the rest asked again from the look's take 2. SEEN: in the reference pose and in both rests the blade hangs down and back behind the rear boot and crosses no part of either leg; both legs are seen whole; rest two stands a little taller with the chest swelled. FAULT, named: in rest two a soft grey smear lies on the ground line between the blade's point and the rear boot (a cast shadow, asked away). MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+   "why": "KEPT: the rest asked again from the look's take 2. SEEN: in the reference pose and in both rests the blade hangs down and back behind the rear boot and crosses no part of either leg; both legs are seen whole; rest two stands a little taller with the chest swelled. FAULT, named: in rest two a soft grey smear lies on the ground line between the blade's point and the rear boot (a cast shadow, asked away). The smear is left out of the cut by `cut.json` (`leaveOut`: the box 1228 to 1299 by 738 to 752 on the sheet, between the blade's point and the rear boot; SEEN on rest two at the game's size after the cut: no line under the blade). MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
   },
   {
    "file": "t1_move",

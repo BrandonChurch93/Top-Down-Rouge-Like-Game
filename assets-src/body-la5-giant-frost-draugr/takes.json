@@ -33,7 +33,7 @@
   "at": "Dec 4, 2026, 8:56 PM MT",
   "model": "gpt_image_2_6_flare",
   "kept": true,
-  "why": "KEPT: the rest asked again from the look's take 2. SEEN: in the reference pose and in both rests the blade hangs down and back behind the rear boot and crosses no part of either leg; both legs are seen whole; rest two stands a little taller with the chest swelled. FAULT, named: in rest two a soft grey smear lies on the ground line between the blade's point and the rear boot (a cast shadow, asked away). MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  "why": "KEPT: the rest asked again from the look's take 2. SEEN: in the reference pose and in both rests the blade hangs down and back behind the rear boot and crosses no part of either leg; both legs are seen whole; rest two stands a little taller with the chest swelled. FAULT, named: in rest two a soft grey smear lies on the ground line between the blade's point and the rear boot (a cast shadow, asked away). The smear is left out of the cut by `cut.json` (`leaveOut`: the box 1228 to 1299 by 738 to 752 on the sheet, between the blade's point and the rear boot; SEEN on rest two at the game's size after the cut: no line under the blade). MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
  },
  {
   "file": "t1_move",

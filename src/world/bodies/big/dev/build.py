@@ -16,8 +16,11 @@ What it reads:
                     side      the words part.json names that side by, where a body measured across is no beast
                               from nose to tail (when absent: `length, nose to tail tip,` or `height`)
                     anchor    `feet` (the middle of the stance, read on the lowest rows of the body: a body on two
-                              legs) or `mass` (the body's own centre of paint: a body on four legs, whose lowest
-                              rows hold one paw)
+                              legs), `mass` (the body's own centre of paint: a body on four legs, whose lowest
+                              rows hold one paw) or `boots` (the middle between its two boots, each a broad run of
+                              paint a little above the lowest row: a body on two legs whose blade's point stands
+                              low beside it and would be read as a foot; a key that shows fewer than two such runs
+                              is anchored as `feet`)
                     canvas    {width, height, footX, footY}
                     figures   {sheet: [names]} where a kept sheet's figures are not the plan's (`unused`: a pose
                               that is no key)
@@ -46,6 +49,9 @@ from scipy import ndimage
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', '..'))
 ALPHA_MIN = 24      # a column or a row "holds paint" above this alpha
+SOLID = 128         # paint as solid as not (the anchor `boots`: a soft smear under a blade's point is no boot)
+BOOT_ROWS = (0.035, 0.07)   # the anchor `boots` reads the rows this far above the lowest paint, in the reference pose's heights
+BOOT_MIN = 0.09     # and a run of paint there is a boot when it is at least this broad, in the same heights
 GAP_MIN = 6         # empty columns that part two poses
 CANVAS = {'width': 1024, 'height': 800, 'footX': 512, 'footY': 740}   # the Keep's first giant's own canvas
 CLASS = 'Giant'
@@ -64,6 +70,14 @@ def runs(mask, gap):
     if start is not None:
         out.append((start, last + 1))
     return out
+
+
+def boot_runs(pa, cal_h):
+    """The boots of a figure: the runs of solid paint, broad enough, in the rows a little above its lowest paint."""
+    rows = np.where((pa > ALPHA_MIN).sum(axis=1) > 0)[0]
+    low = int(rows[-1])
+    band = pa[max(0, low - round(BOOT_ROWS[1] * cal_h)):max(1, low - round(BOOT_ROWS[0] * cal_h)), :] >= SOLID
+    return [r for r in runs(band.any(axis=0), 1) if r[1] - r[0] >= BOOT_MIN * cal_h]
 
 
 def part_name(key):
@@ -157,6 +171,7 @@ def cut(folder, plan, spec):
         if ref_px is None:
             ref_px, px_from = (cal[2] - cal[0]) if measure == 'width' else (cal[3] - cal[1]), f'original/{sheet}.png'
         factor = ref_px / ((cal[2] - cal[0]) if measure == 'width' else (cal[3] - cal[1]))
+        cal_h = (cal[3] - cal[1]) * factor
         for name, ((x0, y0, x1, y1), part) in zip(names, parts):
             if name.startswith('cal'):
                 name = name[4:]
@@ -173,8 +188,11 @@ def cut(folder, plan, spec):
                 if n2 > 1:
                     big = 1 + int(np.argmax(ndimage.sum(np.ones_like(lab2), lab2, range(1, n2 + 1))))
                     pa = np.where(lab2 == big, pa, 0)
+                boots = boot_runs(pa, cal_h) if anchor == 'boots' else []
                 if anchor == 'mass':
                     stance = float(ndimage.center_of_mass(pa > ALPHA_MIN)[1]) + 0.5
+                elif len(boots) >= 2:
+                    stance = (boots[0][0] + boots[-1][1]) / 2
                 else:
                     rows_b = np.where((pa > ALPHA_MIN).sum(axis=1) > 0)[0]
                     foot_rows = pa[int(rows_b[-1] + 1 - (rows_b[-1] + 1 - rows_b[0]) * 0.12):rows_b[-1] + 1, :]

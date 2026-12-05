@@ -180,6 +180,42 @@
    "topL": 2.501092,
    "sideL": 1.472816,
    "framesSha256": "5ca2c17eb035970d5484c73e5207555546d46fc25f702aab0f6ef647c9036a20"
+  },
+  "body-la5-giant-frost-draugr": {
+   "look": "enemy_la5_giant_frost_draugr",
+   "form": "giant",
+   "frames": 87,
+   "topPx": 569,
+   "topFrame": "edge-hook-tell-3",
+   "sidePx": 503,
+   "sideFrame": "edge-hook-strike-1",
+   "topL": 2.448023,
+   "sideL": 2.16407,
+   "framesSha256": "35529629539574c2da106947dc3381bba8726856a8295a8dfdd6288142b6e3cc"
+  },
+  "body-la5-giant-snow-stalker": {
+   "look": "enemy_la5_giant_snow_stalker",
+   "form": "giant",
+   "frames": 105,
+   "topPx": 328,
+   "topFrame": "edge-pounce-tell-2",
+   "sidePx": 307,
+   "sideFrame": "edge-pounce-recovery-1",
+   "topL": 1.24856,
+   "sideL": 1.168621,
+   "framesSha256": "b0b673139533c2f09f8d3340de77f9d86ffec23b9a4746a37e8d2135d89adebd"
+  },
+  "body-la5-giant-glacial-ram": {
+   "look": "enemy_la5_giant_glacial_ram",
+   "form": "giant",
+   "frames": 96,
+   "topPx": 454,
+   "topFrame": "edge-ram-strike-2",
+   "sidePx": 312,
+   "sideFrame": "edge-ram-strike-1",
+   "topL": 1.653346,
+   "sideL": 1.13622,
+   "framesSha256": "949032ed7321e14221d47b16f76a7ed3fa07dd8ae08ce27504924b58e9536e9e"
   }
  }
 }

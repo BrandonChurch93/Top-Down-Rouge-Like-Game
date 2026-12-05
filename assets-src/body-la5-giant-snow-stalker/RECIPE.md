@@ -2,7 +2,7 @@
 
 Kept by giants_painter (Q3B). Written by `make-prompts.py` of this folder through `src/world/bodies/big/dev/prepare.py`; edit those, not this file. Every claim below is MEASURED on the files of this folder and on the plan's lines it cites, unless it says otherwise.
 
-**STATE: IN TAKES. 18 of the 14 planned takes made (cutin-recovery, cutin-strike, cutin-tell, death, entry, flinch, look, move, opening, pace, pounce-recovery, pounce-strike, pounce-tell, rest); 14 kept as working pictures, none approved: what Brandon has not seen is not approved. No key is cut and no `part.json` stands, so the game draws the scene's stand-in for this body.** Its takes are allowed since the partner's ruling of Dec 4, 2026, 7:16 AM MT (the manager's BUILD-52; the lead's mail of 7:23 AM MT), by the kit's own gates: each take names its model, the tool's file is kept untouched under `original/` with its sha256, each kept picture is a row of `ASSETS.md`, and a piece with no kept picture after 12 takes stops. The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+**STATE: BUILT. 18 takes made, 14 kept; 35 of the 35 keys cut from 13 kept sheets by `src/world/bodies/big/dev/build.py`, and `part.json` stands (move 3, pace 3, entry 3, rest 2, open 2, cutin-tell 3, cutin-strike 2, pounce-tell 3, pounce-travel 1, pounce-strike 1, pounce-crouch 1, pounce-recovery 3, death 3, flinch 2, cutin-recovery 3). WORKING PICTURES, none approved: what Brandon has not seen is not approved.** The reference pose of every sheet is the approved painting; the keys are the tool's. Its takes are allowed since the partner's ruling of Dec 4, 2026, 7:16 AM MT (the manager's BUILD-52; the lead's mail of 7:23 AM MT), by the kit's own gates: each take names its model, the tool's file is kept untouched under `original/` with its sha256, each kept picture is a row of `ASSETS.md`, and a piece with no kept picture after 12 takes stops. The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
 ## What is here
 
@@ -11,6 +11,7 @@ Kept by giants_painter (Q3B). Written by `make-prompts.py` of this folder throug
 - `make-prompts.py`: what is this giant's own (who it is, what each key shows, the card's line each piece stands on). `original/prompts.json`: every prompt whole, by the file its take will make (18 prompts). `prepared.json`: the plan of the takes, the card's lines quoted, the gait and the opening pose.
 - Checked by `tests/world/bodies/big/prepared.test.ts`: every quote stands on the line it is cited from, the cuts are the bytes named here, each sheet's prompt asks for exactly the figures its keys need, each take names its model, and the only pictures of the folder are the two cuts, the takes booked below (each the bytes of its sha256) and what lies under `proof/`.
 
+- `keys/` (35 keys, one file each on one canvas, and `index.json`: the sheet, its sha256, the figure's box on it, the sheet's one factor), `edge/` and `flash/` (the outline pair and the hit flash of each key), `part.json` (the frames and the sets the painter asks by clip) and `marks.json` (each made file's original and its sha256): all written by `src/world/bodies/big/dev/build.py` from the kept sheets; `cut.json`, where it stands, holds what the cut needs said of this body. The sheets are scaled so that their first figure, the reference pose, is 486 px in its width, the approved painting's own (`passed-in/look-giant-snow-stalker-crop.png`); the anchor of a key is its centre of paint. The plan's clip `opening` is the part's `open`.
 ## The takes made
 
 From `takes.json` of this folder (the painter's book) and the files it names, MEASURED by `prepare.py`. Every call: tool `generate_image`, background transparent, the prompt and the pictures passed in as below.
@@ -105,7 +106,7 @@ Counts the card gives by a number, and the keys that answer them: cutin-tell 3 (
 
 ## NOT DONE
 
-- The 0 sheets not yet taken; the keys; `part.json`; the look's approval by Brandon. Nothing of this body is in a pack.
+- No key is missing: every key of the plan is cut. Brandon has seen none of these keys: WORKING PICTURES. The part is in no pack until the sheets' owner (Q1) packs it; `public/assets/` is not the painter's to commit.
 - The layers the card names as painted apart (above).
 
 ## The prompts, whole
