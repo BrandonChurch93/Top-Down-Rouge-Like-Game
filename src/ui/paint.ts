@@ -907,7 +907,8 @@ export class ScreenPainter {
   show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number } | null, over: readonly Item[] = []): void {
     this.shown = [composed, focus, ring, over];
     const laid = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length]);
-    const key = composed === null ? '' : JSON.stringify([laid, this.kit.stamp()]);
+    // What the page says of the ring is a part of the drawing: another width, or none, round the same control is drawn again.
+    const key = composed === null ? '' : JSON.stringify([laid, this.kit.stamp(), focus === null ? null : ring]);
     if (key === this.key) return;
     this.key = key;
     const put = (child: Container): void => {
