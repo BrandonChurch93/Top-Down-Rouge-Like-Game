@@ -798,6 +798,47 @@ try {
       await w.context.close();
     }
   }
+  // THE KEGS OF A REAL FIGHT, THE KEGS' SHEET 2, NOTHING OF THEM IN THE GAME (the lead's ruling of Dec 5, 2026, 8:21 AM MT and his word of
+  // 8:25 AM MT: the Powder-Badger is called on land 1's level 5, first fight; dev.ts, watchKegs, kegsRide; dev/kegs.ts, draft 2).
+  // --kegsride scan:<to> rides to that tick and writes every ring and rolling keg the page saw of his bag (kegsride-scan-<window>.json);
+  // --kegsride 13000[,..] makes three stills of each tick: `bare` (this main: the rules' rings and lane, no keg), `kegs` (the draft's kegs) and `alone` (each keg's own picture and nothing else of it: what a size is measured on).
+  if (typeof a.kegsride === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const by = 'the dev page on a real fight: the rules\' own rings and lane; the kegs are the draft painter of dev/kegs.ts on stand-in shots shown to the scene in a copy of the state (dev.ts, kegsRide), from what the page read of the Bombardier\'s bag; nothing of it in the game';
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      if (a.kegsride.startsWith('scan:')) {
+        const to = Number(a.kegsride.slice(5));
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [to]);
+        const log = await w.page.evaluate(() => window.effectsDev.kegsLog());
+        writeFileSync(`${OUT}/kegsride-scan-${name}.json`, JSON.stringify({ window: name, seed, level: typeof a.level === 'string' ? a.level : null, end: got.end, ...log }));
+        console.log(`effects still: ${name}: ${log.rings.length} rings and ${log.rolls.length} rolling kegs seen to tick ${log.tick} (${got.end})`);
+        await w.context.close();
+        continue;
+      }
+      const ticks = a.kegsride.split(',').map(Number).sort((x, y) => x - y);
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
+        const shoot = async (what, opts) => {
+          const shot = await w.page.evaluate(([o]) => { const laid = window.effectsDev.kegsRide(o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow(), log: window.effectsDev.kegsLog() }; }, [opts]);
+          const file = save(`kegsride-${name}-t${t}-${what}.png`, shot.url);
+          facts.push({ ...base, file, what, laid: shot.laid, unpainted: shot.unpainted, knight: shot.knight, boss: shot.log.boss });
+          console.log(`effects still: ${file}`);
+        };
+        await shoot('bare', null);
+        await shoot('kegs', {});
+        // a measuring still: each keg's own picture and nothing else of it (no shadow, no smoke, no flame, no blast)
+        await shoot('alone', { alone: true });
+        await w.page.evaluate(() => window.effectsDev.kegsRide(null));
+      }
+      writeFileSync(`${OUT}/kegsride-${name}.json`, JSON.stringify(facts));
+      await w.context.close();
+    }
+  }
   // THE SLOWED MARK AND THE SPARK ON A BIG BODY, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the lead's rulings of Dec 5, 2026, 6:39 AM and
   // 2:58 AM MT; dev.ts, bigNow, slowHere, sparkHere). --slowed scan:600,36000,30 says the ticks at which a living big body stands in the window
   // (and its act); --slowed 18300[,..] makes the stills of each tick on the big body nearest the knight: bare; the slowed mark as built, as paint

@@ -61,7 +61,9 @@ import type { ChargeWords } from './unbroken';
 import { lanceTimes } from '../../../sim/weapons/knight_lance';
 import { drawnAt, quarrelPainter, sightGlint } from './quarrel';
 import type { QuarrelFacts, QuarrelLook } from './quarrel';
-import { KEG as KEG_LOOK, KEG_FRAME, kegAt, kegBlast, kegFlight, kegRoll } from './kegs';
+import { KEG as KEG_LOOK, KEG2 as KEG2_LOOK, KEG_FRAME, kegAt, kegBlast, kegFlight, kegRoll, kegSize, rollFrame } from './kegs';
+import { BOMBARDIER_KEY } from '../../../sim/boss/bombardier';
+import type { BombardierOwn } from '../../../sim/boss/bombardier';
 import type { KegBlast, KegFlight, KegRoll } from './kegs';
 import { kitCard, kitCardNumber, kitNumber } from '../../../data/index';
 import { frameOf, poseAt, tellKeys } from '../../bodies/clip';
@@ -287,12 +289,47 @@ let quarrelled: Quarrelled | null = null;
  * today: said on the sheet, with the line for kit/REQUESTS.md.
  */
 type Kegged = {
-  tick: number; hazards: unknown[]; shotWas: WorldPainter | null; kegs: boolean;
+  tick: number; hazards: unknown[]; shotWas: WorldPainter | null; kegs: boolean; alone?: boolean;
   flights: Map<number, KegFlight>; blasts: Map<number, KegBlast>; rolls: Map<number, KegRoll>;
 };
 let kegged: Kegged | null = null;
 /** PICK of the sheet (no body is painted for the Badger): the paw that throws stands this many of a boss's body radii over his ground point. */
 const KEG_PAW_RADII = 2;
+
+/**
+ * THE KEGS OF A REAL FIGHT (the kegs' sheet 2): what the page saw of the Powder-Badger's bag while it rode, read
+ * after each step and never written (src/sim/boss/bombardier.ts, BombardierOwn: `blasts`, the rings that have
+ * locked, and `roll`, the rolling keg). A ring is kept from the tick it locked with where his body stood on that
+ * tick (the throw); one a stun cleared before it burst is forgotten. The scene hands no item for a keg today, so
+ * the page remembers what an item would say.
+ */
+type KegSeen = { id: number; attack: string; x: number; y: number; r: number; from: number; liveAt: number; endAt: number; body: { x: number; y: number; r: number } };
+type RollSeen = { id: number; x0: number; y0: number; x1: number; y1: number; length: number; liveAt: number; endAt: number; from: number };
+const kegsSeen = new Map<number, KegSeen>();
+const rollsSeen = new Map<number, RollSeen>();
+let kegsWatchedAt = -1;
+function watchKegs(st: State): void {
+  const now = st.clock.tick;
+  if (now < kegsWatchedAt) { kegsSeen.clear(); rollsSeen.clear(); }
+  kegsWatchedAt = now;
+  const fight = st.boss;
+  const own = fight ? (fight.own[BOMBARDIER_KEY] as unknown as BombardierOwn | undefined) : undefined;
+  const there = new Set<number>();
+  if (fight && own) {
+    const body = st.enemies.find((e) => e.id === fight.enemyId);
+    for (const b of own.blasts) {
+      there.add(b.id);
+      if (!kegsSeen.has(b.id)) kegsSeen.set(b.id, { id: b.id, attack: b.attack, x: b.x, y: b.y, r: b.r, from: b.from, liveAt: b.liveAt, endAt: b.endAt, body: body ? { x: body.pos.x, y: body.pos.y, r: body.radius } : { x: b.x, y: b.y, r: 0 } });
+    }
+    if (own.roll.id >= 0) {
+      there.add(own.roll.id);
+      if (!rollsSeen.has(own.roll.id)) rollsSeen.set(own.roll.id, { ...own.roll, from: now });
+    }
+  }
+  // cleared before it burst (a stun): it bursts no more
+  for (const [id, k] of kegsSeen) if (!there.has(id) && now <= k.liveAt) kegsSeen.delete(id);
+  for (const [id, k] of rollsSeen) if (!there.has(id) && now < k.endAt) rollsSeen.delete(id);
+}
 
 /** `shotsHide`: the picture without an enemy's shot in flight (a sheet's bare still of a real ride): the live missiles are left out of the copy the scene is shown, the state itself untouched. */
 let shotsHidden = false;
@@ -659,6 +696,7 @@ const effectsDev = {
       for (const e of sim.state.enemies) { formOf.set(e.id, e.form); wasOf.set(e.id, { body: String(e.body), r: e.radius }); }
       const report = sim.step(replayInputs ? replayInputs.get(played) ?? [] : inputs(sim.state, hz));
       played += 1;
+      watchKegs(sim.state);
       const spreads: { x: number; y: number }[] = [];
       for (const e of report.events) {
         if (e.type === 'enemyKilled') {
@@ -1254,6 +1292,95 @@ const effectsDev = {
     });
     const keg = frameInfo(KEG_FRAME);
     return { card: card.name, ringL, tellTicks, strikeTicks, gapTicks, pawUpL: up, pxPerL: k, fromPx: px(from.x, from.y), kegL: keg ? [keg.wL, keg.hL] : null, kegPx: keg ? [Math.round(keg.wL * k * 100) / 100, Math.round(keg.hL * k * 100) / 100] : null, things: said };
+  },
+  /** Every ring and every rolling keg the page saw of the Powder-Badger's bag so far (watchKegs): a sheet's way to its ticks. */
+  kegsLog(): { tick: number; rings: KegSeen[]; rolls: RollSeen[]; boss: null | { card: string; id: number; x: number; y: number; state: string; actCard: string } } {
+    const st = need().state;
+    const body = st.boss ? st.enemies.find((e) => e.id === st.boss!.enemyId) : undefined;
+    return { tick: st.clock.tick, rings: [...kegsSeen.values()], rolls: [...rollsSeen.values()], boss: st.boss ? { card: st.boss.card, id: st.boss.enemyId, x: body?.pos.x ?? 0, y: body?.pos.y ?? 0, state: body?.act?.state ?? '', actCard: String(body?.act?.card ?? '') } : null };
+  },
+  /**
+   * THE KEGS OF A REAL FIGHT, for one still (dev/kegs.ts; nothing of the rules' state is written): at this tick, a
+   * keg in the air for every Keg Lob ring that has locked and not burst (from where his body stood at the throw,
+   * `share` the part of the ring's tell that is spent), a keg lying in every Powder Ring ring until it bursts, a
+   * blast for every ring that burst less than a blast's life ago, and the rolling keg where the rules' leading band
+   * is. The rings and the lane are the rules' own, drawn by the scene. `kegs` false: the stand-ins without their
+   * pictures. null: taken off again.
+   */
+  kegsRide(opts: null | { kegs?: boolean; alone?: boolean }): Record<string, unknown> {
+    if (kegged) { if (kegged.shotWas) register('shot', ANY, ANY, kegged.shotWas); else unregister('shot', ANY, ANY); }
+    kegged = null;
+    if (!opts) return {};
+    const st = need().state;
+    const now = st.clock.tick, v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const px = (x: number, y: number): [number, number] => [Math.round((width / 2 + (x - v.x) * k) * 100) / 100, Math.round((height / 2 + (y - v.y) * k) * 100) / 100];
+    const q: Kegged = { tick: now, hazards: [], shotWas: lookFor('shot', '', ''), kegs: opts.kegs !== false, alone: opts.alone === true, flights: new Map(), blasts: new Map(), rolls: new Map() };
+    const r = behaviourAttackNumber(BOLT_CARD, 'shotDiameter_L') / 2;
+    const ticks = ticksOf(behaviourAttackNumber(BOLT_CARD, 'shotTravel_s'));
+    const step = behaviourAttackNumber(BOLT_CARD, 'shotReach_L') / ticks;
+    let n = 0;
+    const carrier = (x: number, y: number): number => {
+      const id = Number.MAX_SAFE_INTEGER - 700 - n++;
+      q.hazards.push({
+        id, ownerId: -1, owner: 'enemies', attack: BOLT_CARD.split(',')[0]!.trim(), class: 'Hit', phase: 'live',
+        shape: { kind: 'capsule', x0: x - step, y0: y, x1: x, y1: y, r }, liveAt: now, endAt: now + ticks, once: true, raw: 0,
+        prev: { x: x - step, y }, own: { hand: BOLT_HAND, vx: step, vy: 0, group: id, rays: 1, stays: false, free: true, ox: x - step, oy: y },
+      });
+      return id;
+    };
+    const size = kegSize(frameInfo);
+    const said: Record<string, unknown>[] = [];
+    // PICK of the sheet: one life for every blast of his kegs, counted from the Keg Lob's own strike (the end ring of a Fuse Roll is live one tick in the rules)
+    const strikeTicks = Math.max(1, ticksOf(kitCardNumber('Bo1', 'Strike', 'time_s')));
+    for (const b of kegsSeen.values()) {
+      if (now < b.liveAt) {
+        if (b.attack === 'lob') {
+          const f: KegFlight = { id: 0, from: { x: b.body.x, y: b.body.y, up: KEG_PAW_RADII * b.body.r }, to: { x: b.x, y: b.y }, ringL: b.r, share: (now - b.from) / Math.max(1, b.liveAt - b.from) };
+          f.id = carrier(b.x, b.y);
+          q.flights.set(f.id, f);
+          const d = kegAt(f);
+          said.push({ what: 'lob', ring: b.id, share: f.share, ringPx: px(b.x, b.y), ringRPx: Math.round(b.r * k * 100) / 100, kegPx: px(d.x, d.y), heightPx: Math.round(d.height * k * 100) / 100, turn: d.rot, scale: d.scale, fromPx: px(b.body.x, b.body.y) });
+        } else if (b.attack === 'ring') {
+          // a keg dropped on the ground (Card Bo3): it lies in the middle of its ring, its fuse lit
+          const rk: KegRoll = { id: 0, at: { x: b.x, y: b.y }, way: 0, rolled: 0 };
+          rk.id = carrier(b.x, b.y);
+          q.rolls.set(rk.id, rk);
+          said.push({ what: 'dropped', ring: b.id, share: (now - b.from) / Math.max(1, b.liveAt - b.from), ringPx: px(b.x, b.y), ringRPx: Math.round(b.r * k * 100) / 100, groundPx: px(b.x, b.y) });
+        }
+      } else if (now - b.liveAt < strikeTicks * KEG_LOOK.blastLives) {
+        const bl: KegBlast = { id: 0, at: { x: b.x, y: b.y }, ringL: b.r, ago: now - b.liveAt, strikeTicks };
+        bl.id = carrier(b.x, b.y);
+        q.blasts.set(bl.id, bl);
+        said.push({ what: 'blast', ring: b.id, of: b.attack, agoTicks: bl.ago, lifeTicks: strikeTicks * KEG_LOOK.blastLives, strikeTicks, ringPx: px(b.x, b.y), ringRPx: Math.round(b.r * k * 100) / 100 });
+      }
+    }
+    for (const ro of rollsSeen.values()) {
+      if (now < ro.liveAt || now >= ro.endAt || !(ro.length > 0)) continue;
+      // where the rules' leading band is on this tick (bombardier.ts, clocks: `front`)
+      const front = ro.length * Math.min(1, (now - ro.liveAt + 1) / Math.max(1, ro.endAt - ro.liveAt));
+      const ux = (ro.x1 - ro.x0) / ro.length, uy = (ro.y1 - ro.y0) / ro.length;
+      // the keg lies on what hurts: the middle of the hazard's own leading part on this tick (role.ts, bandOn), read of the state; its front where none is live
+      const hz = st.hazards.find((h) => h.id === ro.id && h.phase === 'live');
+      const sh = hz?.shape as { kind: string; x?: number; y?: number; x0?: number; y0?: number; x1?: number; y1?: number } | undefined;
+      const mid = sh && sh.kind === 'capsule' ? { x: (sh.x0! + sh.x1!) / 2, y: (sh.y0! + sh.y1!) / 2 } : sh && sh.kind === 'circle' ? { x: sh.x!, y: sh.y! } : { x: ro.x0 + ux * front, y: ro.y0 + uy * front };
+      const along = (mid.x - ro.x0) * ux + (mid.y - ro.y0) * uy;
+      const rk: KegRoll = { id: 0, at: mid, way: Math.atan2(uy, ux), rolled: along };
+      rk.id = carrier(rk.at.x, rk.at.y);
+      q.rolls.set(rk.id, rk);
+      said.push({ what: 'roll', lane: ro.id, way: rk.way, rolledL: along, frontL: front, hurts: sh ? sh.kind : null, lengthL: ro.length, groundPx: px(rk.at.x, rk.at.y), frame: size ? rollFrame(rk, size.girthL).frame + 1 : null, lanePx: [px(ro.x0, ro.y0), px(ro.x1, ro.y1)] });
+    }
+    kegged = q;
+    const shadow = settingNumber('shot_shadow_alpha');
+    register('shot', ANY, ANY, (item, sink) => {
+      const fl = q.flights.get(item.id), bl = q.blasts.get(item.id), ro = q.rolls.get(item.id);
+      if (!fl && !bl && !ro) { q.shotWas?.(item, sink); return; }
+      if (!q.kegs) return;
+      if (fl) kegFlight(sink, frameInfo, fl, shadow, q.alone);
+      if (bl && !q.alone) kegBlast(sink, frameInfo, bl);
+      if (ro) kegRoll(sink, frameInfo, ro, shadow, q.alone);
+    });
+    return { tick: now, pxPerL: k, liftPx: size ? Math.round(size.girthL * KEG2_LOOK.rollLift * k * 100) / 100 : null, kegL: size, kegPx: size ? [Math.round(size.girthL * k * 100) / 100, Math.round(size.lengthL * k * 100) / 100] : null, things: said };
   },
   /** The living big bodies (giant, boss, part) in the window at this tick, nearest the knight first: their act and the share of it spent. */
   bigNow(): { tick: number; big: { id: number; body: string; form: string; state: string; card: string; share: number; px: number; py: number; rPx: number; dL: number }[]; marks: number } {

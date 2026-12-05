@@ -113,7 +113,8 @@ function fuse(sink: WorldSink, book: FrameBook, x: number, y: number, wL: number
 }
 
 /** THE KEG IN FLIGHT: its shadow growing on the ring's middle, the keg tumbling on its arc, its fuse lit. `shadowAlpha`: the plan's `shot_shadow_alpha`. */
-export function kegFlight(sink: WorldSink, book: FrameBook, k: KegFlight, shadowAlpha: number): boolean {
+export function kegFlight(sink: WorldSink, book: FrameBook, k: KegFlight, shadowAlpha: number, alone = false): boolean {
+  if (book(ROLLS[0])) return kegFlight2(sink, book, k, shadowAlpha, alone);
   const f = book(KEG_FRAME);
   if (!f) return false;
   const t = clamp01(k.share);
@@ -130,6 +131,7 @@ export interface KegBlast { id: number; at: { x: number; y: number }; ringL: num
 
 /** THE BLAST: a flash spent with the strike, splinters thrown out, black smoke that rises and thins, a scorch; no fire left behind. */
 export function kegBlast(sink: WorldSink, book: FrameBook, b: KegBlast): boolean {
+  if (book(ROLLS[0])) return kegBlast2(sink, book, b);
   const life = Math.max(1, b.strikeTicks * KEG.blastLives);
   if (b.ago < 0 || b.ago >= life) return false;
   const t = b.ago / life, left = 1 - t;
@@ -172,7 +174,8 @@ export function kegBlast(sink: WorldSink, book: FrameBook, b: KegBlast): boolean
 export interface KegRoll { id: number; at: { x: number; y: number }; way: number; rolled: number }
 
 /** THE ROLLING KEG: on its side across its way, turned over each half turn of its own girth, its shadow under it, dust behind, its fuse lit. */
-export function kegRoll(sink: WorldSink, book: FrameBook, k: KegRoll, shadowAlpha: number): boolean {
+export function kegRoll(sink: WorldSink, book: FrameBook, k: KegRoll, shadowAlpha: number, alone = false): boolean {
+  if (book(ROLLS[0])) return kegRoll2(sink, book, k, shadowAlpha, alone);
   const f = book(KEG_FRAME);
   if (!f) return false;
   const dx = Math.cos(k.way), dy = Math.sin(k.way);
@@ -190,5 +193,150 @@ export function kegRoll(sink: WorldSink, book: FrameBook, k: KegRoll, shadowAlph
   const mid = { x: k.at.x, y: k.at.y - f.hL * 0.5 };
   sink.picture(KEG_FRAME, mid.x, mid.y, f.wL, flipped ? -f.hL : f.hL, rot, WHITE, 1, 0.5, 0.5);
   fuse(sink, book, mid.x, mid.y, f.wL, f.hL, rot, flipped);
+  return true;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// DRAFT 2 (the lead's ruling of Dec 5, 2026, 8:21 AM MT: "the lob and the blast are built on kept pieces once the
+// scene hands the items; the rolling keg waits for the take ... ONE (gpt_image_2_6_flare, transparent) ... so that
+// it is his keg and not the pickups; the puffs replace the flat stain"): the SAME three things on the pieces of
+// that one take (assets-src/fx-keg/pieces, cut.py). They are in NO pack of the game: a sheet's page packs them
+// into a scratch pack of its own (two scratch parts, `fx-keg` and `fx-keg-smoke`), and where the book holds
+// `fx-keg/roll-1` the three painters above lay draft 2 instead of draft 1. Still nothing of it in the game.
+const K = 'fx-keg';
+const SMOKE = 'fx-keg-smoke';
+const ROLLS = [`${K}/roll-1`, `${K}/roll-2`, `${K}/roll-3`, `${K}/roll-4`] as const;
+const TUMBLE = `${K}/tumble`;
+const SPLINTERS = 10;
+
+/** The look of draft 2: every line a PICK of the sheet. */
+export const KEG2 = {
+  /**
+   * The lit end of the fuse in each rolling frame and in `tumble`, from the frame's anchor, in shares of the keg's
+   * LENGTH (the height of roll-1): MEASURED on the pieces by cut.py (pieces/index.json, `ember`, over the 274 px of
+   * roll-1's height). The third rolling frame has none (the bung is under the keg).
+   */
+  ember: [{ x: 0.049, y: -0.043 }, { x: 0.454, y: 0.062 }, null, { x: -0.466, y: 0.061 }] as const,
+  emberTumble: { x: -0.313, y: -0.372 },
+  /** PICK K6 (as draft 1): the flame at the fuse, of the keg's length, its two sizes turn about by the tick. */
+  flame: 0.42, flameBeat: 3,
+  /** PICK K8 (l.390 "the rolling keg"): it lies across its way and shows its four frames over one turn of its own girth; its middle stands this share of its girth over its ground point. */
+  rollLift: 0.3,
+  /** Its shadow, a disc's two radii: this share of its length and of its girth, under it (shorter than the keg: it shows below it and not beside it). */
+  rollShadowLong: 0.4, rollShadowWide: 0.36,
+  /** The fuse's smoke behind it: this many young puffs, each of this share of the puff's own size, this far behind (in girths), this much paint. */
+  trail: 2, trailSize: 0.2, trailStep: 0.9, trailAlpha: 0.45,
+  /** PICK K7 (l.377 "Black smoke and splinters, no fire left behind"): the young puff stands in the middle and gives way to the old one; young puffs about it swell, rise and thin. */
+  smokeYoung: 0.35, around: 4, aroundFrom: 0.1, aroundTo: 0.55, aroundSize: 0.55, middleFrom: 0.55, middleTo: 1.0, rise: 0.3, smokeAlpha: 0.92,
+  /** The splinters: each thrown its own way from the middle at the keg's OWN scale (no stave larger than the keg's), from and to these shares of the ring's radius, with a hop of this share of it, this many turns. */
+  splinterFrom: 0.12, splinterTo: 1.0, hop: 0.3, splinterTurns: 0.75,
+} as const;
+
+function flame(sink: WorldSink, book: FrameBook, x: number, y: number, lenL: number, at: { x: number; y: number } | null, rot: number, mirror: number): void {
+  if (!at || sink.flashing === 'off') return;
+  const sp = book(`${STEEL}/spark-3`);
+  if (!sp) return;
+  const fx = at.x * lenL * mirror, fy = at.y * lenL;
+  const px = x + fx * Math.cos(rot) - fy * Math.sin(rot), py = y + fx * Math.sin(rot) + fy * Math.cos(rot);
+  const beat = Math.floor((sink.now ?? 0) / KEG2.flameBeat) % 2;
+  const s = (lenL * KEG2.flame * (beat ? 1 : 0.7)) / sp.wL;
+  sink.picture(`${STEEL}/spark-3`, px, py, sp.wL * s, sp.hL * s, beat ? 0.6 : 0, WHITE, sink.flashing === 'reduced' ? KEG.flashReduced : 1, 0.5, 0.5, sink.flashing !== 'reduced');
+}
+
+/** The keg's length and girth in L, of the book's own frame (the first rolling frame: the barrel alone, no bung to a side). */
+export function kegSize(book: FrameBook): { lengthL: number; girthL: number } | null {
+  const f = book(ROLLS[0]);
+  return f ? { lengthL: f.hL, girthL: f.wL } : null;
+}
+
+/** `alone` (a sheet's measuring still): the keg's own picture and nothing else of it, no shadow, no smoke, no flame. */
+function kegFlight2(sink: WorldSink, book: FrameBook, k: KegFlight, shadowAlpha: number, alone: boolean): boolean {
+  const f = book(TUMBLE), size = kegSize(book);
+  if (!f || !size) return false;
+  const t = clamp01(k.share);
+  const sw = (size.lengthL / 2) * mix(KEG.shadowFrom, 1, t);
+  if (!alone) softDisc(sink, k.to.x, k.to.y, sw, sw * KEG.shadowFlat, edgeAndShadow().shadowRgb, shadowAlpha * mix(KEG.shadowAlphaFrom, KEG.shadowAlphaTo, t));
+  const at = kegAt(k);
+  sink.picture(TUMBLE, at.x, at.y, f.wL * at.scale, f.hL * at.scale, at.rot, WHITE, 1, 0.5, 0.5);
+  if (!alone) flame(sink, book, at.x, at.y, size.lengthL * at.scale, KEG2.emberTumble, at.rot, 1);
+  return true;
+}
+
+/** Which of the four rolling frames a keg shows that has rolled so far, and whether its picture is laid turned half about (a keg that rolls to the left of the picture: its light stays above). */
+export function rollFrame(k: KegRoll, girthL: number): { frame: number; rot: number; mirror: 1 | -1 } {
+  const quarter = (Math.PI * girthL) / 4;
+  const n = ((Math.floor(k.rolled / quarter) % 4) + 4) % 4;
+  // the frames turn the bung over towards the picture's right: a keg that rolls leftwards is the same picture mirrored
+  const left = Math.cos(k.way) < 0;
+  return { frame: n, rot: left ? k.way + Math.PI : k.way, mirror: left ? -1 : 1 };
+}
+
+function kegRoll2(sink: WorldSink, book: FrameBook, k: KegRoll, shadowAlpha: number, alone: boolean): boolean {
+  const size = kegSize(book);
+  if (!size) return false;
+  const { frame, rot, mirror } = rollFrame(k, size.girthL);
+  const name = ROLLS[frame]!;
+  const f = book(name);
+  if (!f) return false;
+  const dx = Math.cos(k.way), dy = Math.sin(k.way);
+  if (!alone) softDiscTurned(sink, k.at.x, k.at.y, size.girthL * KEG2.rollShadowWide, size.lengthL * KEG2.rollShadowLong, k.way, edgeAndShadow().shadowRgb, shadowAlpha * KEG.shadowAlphaTo);
+  const puff = book(`${SMOKE}/puff-1`);
+  if (puff && !alone) for (let i = KEG2.trail; i >= 1; i--) {
+    const s = KEG2.trailSize * (0.7 + 0.3 * i);
+    sink.picture(`${SMOKE}/puff-1`, k.at.x - dx * size.girthL * KEG2.trailStep * i, k.at.y - dy * size.girthL * KEG2.trailStep * i - size.girthL * KEG2.rollLift * (1 + 0.5 * i), puff.wL * s, puff.hL * s, 0, WHITE, KEG2.trailAlpha / i, 0.5, 0.5);
+  }
+  const mid = { x: k.at.x, y: k.at.y - size.girthL * KEG2.rollLift };
+  sink.picture(name, mid.x, mid.y, mirror * f.wL, f.hL, rot, WHITE, 1, f.ax, f.ay);
+  if (!alone) flame(sink, book, mid.x, mid.y, size.lengthL, KEG2.ember[frame] ?? null, rot, mirror);
+  return true;
+}
+
+function softDiscTurned(sink: WorldSink, x: number, y: number, w: number, h: number, rot: number, colour: number, alpha: number): void {
+  const each = 1 - Math.pow(1 - clamp01(alpha), 1 / KEG.shadowDiscs);
+  for (let i = 0; i < KEG.shadowDiscs; i++) {
+    const g = 1 + KEG.shadowSoft * (0.5 - i / (KEG.shadowDiscs - 1));
+    sink.add('disc', x, y, w * g, h * g, rot, colour, each);
+  }
+}
+
+function kegBlast2(sink: WorldSink, book: FrameBook, b: KegBlast): boolean {
+  const life = Math.max(1, b.strikeTicks * KEG.blastLives);
+  if (b.ago < 0 || b.ago >= life) return false;
+  const t = b.ago / life, left = 1 - t;
+  const R = b.ringL;
+  const out = 1 - (1 - t) * (1 - t);
+  const young = book(`${SMOKE}/puff-1`), old = book(`${SMOKE}/puff-2`);
+  const thin = clamp01(left * 1.5) * KEG2.smokeAlpha;
+  const up = R * KEG2.rise * out;
+  // the puffs about the middle, behind the middle's own
+  if (young) for (let i = 0; i < KEG2.around; i++) {
+    const a = (TURN * (i + 0.5)) / KEG2.around + (b.id % 3) * 0.7;
+    const d = R * mix(KEG2.aroundFrom, KEG2.aroundTo, out);
+    const s = KEG2.aroundSize * mix(0.6, 1, out);
+    sink.picture(`${SMOKE}/puff-1`, b.at.x + Math.cos(a) * d, b.at.y + Math.sin(a) * d * 0.6 - up * 0.8, (i % 2 ? -1 : 1) * young.wL * s, young.hL * s, 0, WHITE, thin * 0.85, 0.5, 0.5);
+  }
+  // the middle: the young puff gives way to the old one
+  const s = mix(KEG2.middleFrom, KEG2.middleTo, out);
+  const turnOver = clamp01((t - KEG2.smokeYoung * 0.5) / KEG2.smokeYoung);
+  if (young && turnOver < 1) sink.picture(`${SMOKE}/puff-1`, b.at.x, b.at.y - up, young.wL * s * 1.3, young.hL * s * 1.3, 0, WHITE, thin * (1 - turnOver), 0.5, 0.5);
+  if (old && turnOver > 0) sink.picture(`${SMOKE}/puff-2`, b.at.x, b.at.y - up, old.wL * s, old.hL * s, 0, WHITE, thin * turnOver, 0.5, 0.5);
+  // the splinters: each its own way, at the keg's own scale
+  for (let i = 0; i < SPLINTERS; i++) {
+    const name = `${K}/splinter-${i + 1}`;
+    const p = book(name);
+    if (!p) continue;
+    const a = (TURN * (i * 3 + 0.5 * (b.id % 2))) / SPLINTERS + 0.4;
+    const far = 1 - 0.35 * ((i * 7) % SPLINTERS) / SPLINTERS;
+    const d = R * mix(KEG2.splinterFrom, KEG2.splinterTo * far, out);
+    const hop = R * KEG2.hop * Math.sin(Math.PI * Math.min(1, out * 1.15));
+    sink.picture(name, b.at.x + Math.cos(a) * d, b.at.y + Math.sin(a) * d * 0.7 - hop, p.wL, p.hL, (i % 2 ? -1 : 1) * TURN * KEG2.splinterTurns * out + i, WHITE, clamp01(left * 2.2), 0.5, 0.5);
+  }
+  // the flash: spent with the strike
+  const spark = book(`${STEEL}/spark-1`);
+  if (spark && b.ago < b.strikeTicks && sink.flashing !== 'off') {
+    const fs = (2 * R * KEG.flashOfRing) / spark.wL * mix(0.6, 1, b.ago / b.strikeTicks);
+    const alpha = 1 - b.ago / b.strikeTicks;
+    sink.picture(`${STEEL}/spark-1`, b.at.x, b.at.y - R * 0.1, spark.wL * fs, spark.hL * fs, 0, WHITE, sink.flashing === 'reduced' ? Math.min(KEG.flashReduced, alpha) : alpha, 0.5, 0.5, sink.flashing !== 'reduced');
+  }
   return true;
 }

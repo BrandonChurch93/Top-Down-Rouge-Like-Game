@@ -16,6 +16,8 @@ SAID PLAINLY: the lead's correction of 8:24 AM asked that the take pass in the g
 
 - `original/t1_badger_keg.png`: the picture as the tool handed it, bytes untouched (sha256 in the table of takes; never saved again by a program, so it still carries its content credentials block `caBX`). `original/prompts.json` holds the prompt whole.
 - `cut.py`: cuts the eight pieces by the alpha (the haze of alpha 1 to 11 left out), writes `pieces/roll-1.png` to `roll-4.png` (ONE box about the barrel, so the four lie on each other), `tumble.png`, `puff-1.png`, `puff-2.png`, `burst.png` and `pieces/index.json` with what it measured.
+- `pieces/splinter-1.png` to `splinter-10.png` and `pieces/index.json` (`splinters`, `ember`): cut by `cut.py` from the SAME take, no new take: the staves, hoops and lid halves of `burst`, each alone (parts nearer than 3 px joined, 19 found, the 10 largest of 900 px or more kept), so that a blast throws each its own way at the keg's own scale; and where the lit end of the fuse stands in each rolling frame and in `tumble` (the middle of its brightest orange; the third rolling frame has none). The eight pieces cut before are byte for byte as they were (MEASURED by sha256 before and after).
+- `kegs2_proof.py`, `proof/kegs2-measured.json` and the sheet `... kegs SHEET 2 ...` (three parts): a REAL fight of land 1, level 5, before and after, on these pieces (the dev draft `src/world/effects/dev/kegs.ts`, draft 2; a scratch pack of the page's, in no pack of the game).
 - `kegs_proof.py` and `proof/`: the sheet of 8:11 AM (drawn with KEPT pieces of other parts, before this take) and what was measured on its stills.
 
 ## Tool, model, pictures passed in
