@@ -2,6 +2,58 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 7:32 AM MT: the two ledger files of T47's join (one child of the merge of the two packs), what moved in them, and the Title's paintings on the built page
+
+Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs; the run named here ALONE on the machine.
+Disk 8.2 GB free of 25. A MB is 10^6 bytes.
+
+1. THE CHILD: agent/packs-t47-join a0b50b650ecd27473a794188c8d8ee4cd9935c8a, ONE child of trial/t47
+   0d29d5a060b57a5e1966562a19a15be218960359 (the union 967c5937 + the sheets' child 92c6506f + the kits' child
+   2e295732). In it: pipeline/PICTURE-MEMORY.page.json and pipeline/PICTURE-MEMORY.tsv alone, made by the
+   played check --write once and the ledger tool; no hand's edit.
+2. MEASURED 7:11:49 to 7:28:13 AM on 0d29d5a0: tsc 0, build 0; played check --write exit 0 in 943 s, 90 PASS
+   lines, 0 FAIL; ledger --check PASS (again on the commit); quick list 28 files, 176 tests, 0 failed.
+   - Peak 258.1 MB of 300: the base 71.1, the kept bytes of the let-go files 15.3, over 21.4, asked 35.4, the
+     page's own textures 1.9, LA1 whole 113.1. 274 pictures + 6 left out. The menus 54 pictures, 41.9 MB, of
+     the Title's paintings the iPad's alone (12.6 MB, the heaviest); 3 of another window in no sum, 23.8 MB.
+   - The iPad played 110.7 MB beside the land; with LA1 whole 223.9 of the tripwire of 290.
+
+   | window | beside the land | held in all at the most in the heavy ride (with the level's 77.6 MB) |
+   |---|---|---|
+   | wide 1920x1080 | 105.4 MB | 183.0 MB |
+   | ipad 2048x1536 | 110.7 MB | 188.4 MB |
+   | upright phone 1179x2556 | 116.9 MB | 194.5 MB |
+   | sideways phone 2556x1179 | 114.0 MB | 191.6 MB |
+
+   - The level, all four alike: LA1.1 loads 10 of 16 files, 77,626,512 B (the table's, to the byte); of the
+     other 6 (35.5 MB) 0 textures held in the run and in the next; 10 held, 0 after leaving, 10 again.
+3. WHAT MOVED, MEASURED from the two ledgers (0f33fe4e to a0b50b65; the lead's STATED 278.4 and 245.7 were the
+   sheets' child before the kits' pack):
+   - the base fell 21,842,752 B: 52 pictures of the kit are smaller in pixels (plate.row.webp 3,900,480 to
+     526,592 B; card.frame.evolved.webp 4,926,768 to 1,981,816; chest.front.open.png 3,979,152 to 1,407,868;
+     card.frame.dark.png 2,074,080 to 668,528; stepper.plate.webp 1,933,312 to 605,088 ...); no row is gone;
+   - LA1 rose 589,824 B (la1-1.webp 8,847,360 to 9,633,792: the ring's wall, by the sheets builder's word);
+   - the menus hold 5 rows more, 38,080,416 B (art.title.ipad 12,582,912; .computer 8,294,400;
+     .sideways_phone and .upright_phone 7,741,440 each; art.title.rider.png 1,720,224), of which the iPad's
+     painting and the rider are in the sums (14.3 MB).
+4. THE TITLE'S PAINTINGS ON THE BUILT PAGE (STATED: my own probe of dist/ of 0d29d5a0, 7:30 AM, held by no
+   test; a page opened with no query, 9 s on the Title, every request listed):
+   - the Title shows the placeholder's words "ART OWED: Title painting" and no painting at 2048x1536,
+     1920x1080 and 1179x2556;
+   - every window asks for ALL four paintings and the rider (196 files of assets/ui/kit by fetch at load),
+     not its own family's alone;
+   - MEASURED by the played check: the Title holds 9.6 MB of textures on the iPad (wide 4.3, upright phone
+     6.7, sideways phone 6.5), less than a painting, so no painting is a texture there.
+   - So the ledger's loaded sum reads 12.6 MB HIGH (one painting the page does not yet hold), never low; the
+     kept bytes count all four files (my pick of 5:00 AM), as the page fetches them. Were all four decoded
+     the peak would be 281.9 MB of 300. Mailed to the lead and the third screens' agent at 7:32 AM; nothing
+     cured by me.
+5. THE DRAW COST, A SECOND MEASURE: started 7:02:33 AM on main 5c604899 to tell the tree from the machine,
+   killed at 7:11 AM for the join and thrown away. The 7.1 in a hundred of the entry below stays UNKNOWN.
+6. A WORD OF THE LEAD TAKEN (6:52 AM): the level mend rode inside the merge commit e1cd3b22; next time a mend
+   is a commit of its own after the merge.
+7. NOT RUN: npm test, npm run seams and the draw cost on 0d29d5a0 or a0b50b65; a real device.
+
 ## Dec 5, 2026, 7:02 AM MT: the played check judges the land by the level (the sheets' packs of T47), the window child on main 5c604899, and the draw cost of main 5c604899
 
 Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs; every run named here ALONE on the machine
