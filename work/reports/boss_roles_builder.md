@@ -76,6 +76,47 @@ signature's own key (SIGNS B's Lost in the Dust key 3); it says the moment for t
 types the cue at one place of the folder. `Role.entry?(state, ctx, fight, body)` (`role.ts`): a tick of the
 entry, optional, called by the frame (the boss builder's one line) on every tick of the entry.
 
+## CART_COINS THROUGH THE DATA'S VIEW; with O895 and the real-frame tick, for T47 (Dec 5, 2026, 3:38 AM MT)
+
+On the branch's head, which holds main `739c642a` (T45 landed) by the merge `6db476f4`. The code measured
+is `ff2b34e5b1be60b2380acbaae2258fb1ccad1196`; this commit adds the report alone.
+
+1. **The stronger Runner's cart spills what each land's own card names** (red `9bed8103`, mend `ff2b34e5`).
+   Card R4, Recovery (ENEMIES-bosses.md l.593 "then thumps down, spilling extra coins"). runner.ts's typed
+   table `CART_COINS` (the Keep alone) is gone; `runnerKit`'s cart reads pouches and coins by the names the
+   data's view `runnerStrongerSpill` (DV47) gives for the land. What a player now meets, from level 7 of
+   land 2 on: lands 4 to 8 spill their own named coins at the thump (before: nothing); lands 2 and 3 spill
+   the kit health spill, pouches and coins both ("Shrine Swing recovery uses the same spill",
+   LA2-blackwood-weald.md l.172; before: nothing). The Keep is as it was. Each is one coin event, counted
+   against `runner.trail_gold_cap` as every spill is, and says the land's coin sound as every spill does.
+   The test: tests/sim/boss/runner.test.ts, one case a land (8), the expected counts read from the data by the
+   view's names, never from the kit. RED MEASURED 2:44 AM: 7 failed (lands 2 to 8), 58 passed, 1 todo of 66.
+2. **The mapper's O895** (red `eb21cf8d`, tsc 1 error; mend `e4ec3c9e`): `WarlordSeams.marksOf`'s `neutral`
+   and the bag's `trails.shapes` are `HazardShape`. Types and one comment; no motion.
+3. **A tick is no hit, on the real frame** (`73f6773f`, tests alone): the slab and the clapper.
+
+### MEASURED on ff2b34e5
+
+- THE WHOLE RUN, ALONE: 2:49:26 to 3:37:40 AM MT, 2,886.96 s. `npm test` EXIT 0 (plan-values --check, tsc
+  --noEmit, vitest): 1,204 files passed of 1,204, 0 failed; 19,731 passed, 0 failed, 6 expected fail, 80 skipped,
+  16 todo of 19,833. `npm run build` EXIT 0 (3:37:54 AM). Beside it on my machine: the loop that waited on its
+  log and three reads of that log (date, sed, rg); no other run, no edit, no mail.
+- Before it: tsc 0; tests/sim/boss/runner* with lands-moments and still-knight, 18 files, 499 passed, 5 todo of
+  504 (2:45:20 to 2:47:52 AM); tests/sound/owed.json unmoved by the sound's own tool (4 of 4, `git status`
+  empty); THE PROBE (never committed) 7 errors, 0 in src/sim/boss less lords/; `node tools/picks.mjs` 2,032
+  picks in 422 files, none new of mine (work/PICKS.md put back).
+- Free disk after the whole run: 8.3 G of 25 G (`df -h`, 3:38 AM).
+- NOT RUN: the gate; any ride in a browser. No stored ride was made again by me; the whole run's own replays
+  are green as part of the count above.
+
+### NOT DONE
+
+- The todo at tests/sim/boss/lands-moments.test.ts l.365 (the frame calls `entry`): turns when J's `2cd8a1a0`
+  (STATED by J, not handed in at 2:28 AM) is main.
+- "Faster as the bar empties" (the escape bar's ticks): todo, the plan names no rate.
+- SIGNS A's A2 and A3: not built, by my judgement in the section below.
+- B051, B052 (the sound's ride), B668 (the scene's), B319 key 3 (SIGNS B's): as they stood.
+
 ## FOR T46: main 739c642a (T45 landed) joined to 058b9cc9, ONE sha (Dec 5, 2026, 2:43 AM MT)
 
 By the lead's mail of 2:20 AM MT. No code of mine is new in this sha: it is `058b9cc9` (taken for T46 at 1:43 AM)
