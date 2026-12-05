@@ -45,6 +45,7 @@ import { ANY, enter, frameInfo, install, lookFor, register } from '../../../../s
 import type { WorldDoor } from '../../../../src/world/index';
 import { hudTopShareOf } from '../../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../../src/ui/window-rule';
+import { isLordFight, lordOwn } from '../../../../src/sim/boss/lords/frame';
 import { PLACE, measure, named } from '../../../../src/sim/boss/lords/numbers';
 import { ridgeMeasures } from '../../../../src/sim/enemies/ridges';
 import { BLOCK, fallenBlock } from './block-look';
@@ -174,7 +175,64 @@ const blockDev = {
     shown = null;
     return { ...report(), end, fight: sim.state.boss?.stage ?? null };
   },
-  /** Every solid of the level (the rules' own list), for a place to be found free of them. Read only. */
+  /** The number of the lord's level of the first land: the level whose row holds the lord's fight. Read only. */
+  lordLevel(): number {
+    const found = levels[0]!.levels.find((l) => l.fights.some((x) => x.lord === true));
+    if (!found) throw new Error('the first land has no level with the lord\'s fight');
+    return found.level;
+  },
+  /**
+   * THE FIGHT AS THE RULES HOLD IT, read only (the sheet of the pike row laid by the game; the lead's order of Dec
+   * 5, 2026, 9:02 AM MT): the boss's stage, phase, card and step, his body, and every raised solid of the field.
+   */
+  fight(): { tick: number; stage: string | null; phase: number | null; card: string | null; step: string | null; lord: { x: number; y: number; hp: number; maxHp: number; r: number } | null; ring: { x: number; y: number; r: number } | null; barriers: { id: number; x: number; y: number; hx: number; hy: number; r: number; until: number; passing: number[] }[]; rider: { x: number; y: number }; hp: number } {
+    const st = need().state;
+    const b = st.boss;
+    const body = b ? st.enemies.find((e) => e.id === b.enemyId) : undefined;
+    const own = b && b.stage === 'fight' && isLordFight(b) ? lordOwn(b) : null;
+    return {
+      tick: st.clock.tick, stage: b ? `${b.card} ${b.stage}` : null, phase: own?.phase ?? null, card: own?.card ?? null, step: own?.step ?? null,
+      lord: body ? { x: body.pos.x, y: body.pos.y, hp: body.hp, maxHp: body.maxHp, r: body.hurtRadius } : null,
+      ring: b?.ring ? { x: b.ring.x, y: b.ring.y, r: b.ring.r } : null,
+      barriers: (st.field.barriers ?? []).map((q) => ({ id: q.id, x: q.shape.x, y: q.shape.y, hx: q.shape.kind === 'capsule' ? q.shape.hx : 0, hy: q.shape.kind === 'capsule' ? q.shape.hy : 0, r: q.shape.r, until: q.until, passing: [...(q.passing ?? [])] })),
+      rider: { x: st.rider.pos.x, y: st.rider.pos.y }, hp: st.rider.hp,
+    };
+  },
+  /**
+   * THE PAGE'S OWN RIDE OF A BOSS'S FIGHT, by inputs alone (no state set by hand, no committed replay): each tick
+   * the knight steers at a place `awayL` from the boss's body at `angle` round him (before a body stands: he
+   * stands), so that his own weapons reach the boss. It ends when `stop` holds: `raised` a raised solid stands in
+   * the field; `none` no raised solid stands any longer; `ticks` so many ticks were run; or at the rules' clock
+   * `untilS`. `awayL` and `angle` are the rider's way, no number of the game.
+   */
+  rideFight(awayL: number, angle: number, stop: 'raised' | 'none' | 'ticks', n: number, untilS: number): { end: string; ran: number } {
+    const sim = need();
+    const hz = settingNumber('sim_step_hz');
+    let end = 'clock';
+    let ran = 0;
+    while (sim.state.clock.tick < untilS * hz) {
+      const st = sim.state;
+      if (st.run.end !== null) { end = 'runOver'; break; }
+      const raised = (st.field.barriers ?? []).length;
+      if (stop === 'raised' && raised > 0) { end = 'raised'; break; }
+      if (stop === 'none' && raised === 0) { end = 'none'; break; }
+      if (stop === 'ticks' && ran >= n) { end = 'ticks'; break; }
+      const b = st.boss;
+      const body = b ? st.enemies.find((e) => e.id === b.enemyId) : undefined;
+      let steer: InputBody[] = [{ type: 'steer', x: 0, y: 0 }];
+      if (body) {
+        const gx = body.pos.x + Math.cos(angle) * awayL - st.rider.pos.x, gy = body.pos.y + Math.sin(angle) * awayL - st.rider.pos.y;
+        const left = Math.hypot(gx, gy);
+        // Within a step of the place he stands: `+ 0` so that no minus zero goes into an input.
+        if (left > settingNumber('rider_body_radius_L')) steer = [{ type: 'steer', x: Math.round((gx / left) * STEER_GRID) + 0, y: Math.round((gy / left) * STEER_GRID) + 0 }];
+      }
+      const made = sim.step(overlayInputs(st) ?? steer);
+      scene.tick(sim.state, made.events);
+      ran++;
+    }
+    shown = null;
+    return { end, ran };
+  },
   solidsAll(): { class: string; x: number; y: number; reach: number }[] {
     return (need().state.field.solids ?? []).map((s) => ({ class: s.class, x: s.shape.x, y: s.shape.y, reach: s.shape.r + (s.shape.kind === 'capsule' ? Math.hypot(s.shape.hx, s.shape.hy) : 0) }));
   },
@@ -185,11 +243,14 @@ const blockDev = {
     return (st.field.solids ?? []).filter((s) => Math.hypot(s.shape.x - p.x, s.shape.y - p.y) <= reachL).map((s) => ({ id: s.id, class: s.class, x: s.shape.x, y: s.shape.y, r: s.shape.r }));
   },
   /** The app's way in, whole, and the page's own pack and painter about it (see the head of the file). */
-  async world(base: string, blockBase: string): Promise<{ level: string; ready: boolean; stood: boolean; block: boolean; faults: string[]; frames: boolean; before: boolean; blockR: number }> {
+  async world(base: string, blockBase: string, own = false): Promise<{ level: string; ready: boolean; stood: boolean; block: boolean; faults: string[]; frames: boolean; before: boolean; blockR: number }> {
     const level = levelId(need().state.meta.level);
     door = install(base);
     const ready = await door.ready;
     const stood = await door.enter(level);
+    // `own`: THE GAME'S OWN PAINTER of a raised solid (src/world/floors/raised.ts, named by the land's pack): no
+    // pack of the page's and no painter of the page's. What stands is what the rules raised and the scene listed.
+    if (own) return { level, ready, stood, block: false, faults: [...door.faults()], frames: false, before: lookFor('solid', BARRIER, '') !== null, blockR: blockR() };
     const block = await enter(BLOCK_PACK, blockBase);
     const before = lookFor('solid', BARRIER, '') !== null;
     register('solid', BARRIER, ANY, (item, sink) => {
