@@ -23,6 +23,8 @@ export interface BindContext {
   sibling?(moment: string): LayoutFile | null;
   /** The screen's own view, as its reducer left it (src/ui/road.ts): the tab, the pick, the page. Absent on a screen of the run, and where the road holds no view of the screen yet (the binder then shows the view of a fresh account). */
   view?: unknown;
+  /** The word of the player's `flashing` as the app tells it to the scene (src/app/core.ts `flashing()`: the player's own, the row's middle word under Reduce Motion where the player had the first). Absent where none is given: a binder then shows what stands steady. */
+  flashing?: string;
 }
 /** A binder changes the elements it is given (a copy of the file's) in place and returns nothing. */
 export type Binder = (elements: LayoutElement[], ctx: BindContext) => void;

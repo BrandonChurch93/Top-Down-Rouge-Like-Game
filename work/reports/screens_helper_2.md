@@ -6,6 +6,63 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T49 second hand-in: the boss warning's pulse (O1661) and the results' amounts that stood smaller (Dec 5, 2026, 3:29 PM MT)
+
+ASKED: the mapper's row O1661 (the lead's yes of 2:26 PM MT; the lead's mail of 2:49 PM MT, "On with the pulse
+(O1661), red first"), and the lead's order of 3:10 PM MT ("A FAULT OF THE RESULTS, YOURS BY MY RULING": on
+Victory the amount of Unopened chests is drawn smaller than its neighbours once it has three digits).
+A child of fa56f834 (the first T49 hand-in). The whole run's figures are in the mail and in the section that
+follows this one when the run has ended: this section says what was run BEFORE the whole run.
+
+THE PULSE (O1661)
+- What a player sees: while the boss warning stands, its red edge falls to half its strength and comes back, once
+  a second, peaks at the half seconds; steady (the whole edge, as before) under Flashing reduced or off, and
+  under Reduce Motion. The first boss's lesson, which shows the warning's own layout, pulses the same.
+- The rate is `flash_vignette_pulse_max_per_s` of src/data (read by name); the clock is the state's own, counted
+  from the warning's start (`warningUntil` less `boss_warning_s`), so a stored ride draws the same.
+- PICK (game-plan/SCREENS-run.md l.943, ENEMIES-bosses.md l.58: both say the edge pulses, neither how far it
+  falls or by what curve): the trough is one half of the edge's strength, the curve a cosine.
+  src/ui/binders/boss_warning.ts, `EDGE_TROUGH`, `edgePulse`.
+- THE SEAM, G's loan of 1:36 PM MT, and nothing else in those three files: `flashing?: string` on BindContext
+  (src/ui/bind.ts, 2 lines); the last optional argument of `bound()` handed into the context (src/ui/bound.ts,
+  2 lines changed); `core.flashing()` at the one call of `bound(` (src/app/game.ts, 1 line changed).
+- RED FIRST, MEASURED: tests/ui/binders/boss-warning-pulse.test.ts (4 tests) on fa56f834: 3 failed, 1 passed.
+  With the cure: 4 passed; the test's own line: 3 peaks in 180 steps (3 s at 1 a second), at the steps 30, 90,
+  150; strength from 0.5 to 1; steady under reduced, off, Reduce Motion, and where no word is given.
+- STILLS over a real ride (the built game at the capture door, `rideAt`, the warning reached by the rules' own
+  clock; the four windows, Text size 100), at 60 steps into the warning (trough) and 90 (peak), made for
+  Flashing on, reduced, off, and on with Reduce Motion. The sheet's script PROVES the stills differ before it
+  draws (MEASURED, the redness of the left side's outermost dots): on: trough about 94, peak 136 to 138
+  (peak over trough 1.45 to 1.47) in all four windows; reduced, off and Reduce Motion: 136 to 138 at both steps.
+- LOOKED AT by me at their own size (the bottom-left corner and the right side's middle of each window, trough
+  beside peak): at the trough the edge is a thinner, paler red that still reaches the border; at the peak the
+  whole red; no hard inner side at either. Two sheets (2.74 MB, 2.09 MB) go with the mail; not committed.
+- THE COST, STATED (a probe of mine, no test holds it): a step and a picture through the warning on this
+  machine's software drawing: Flashing on median 427.9 ms, off 420.9 ms: none seen beyond the noise. The edge's
+  drawings are kept by a key without its strength, so no new one is made per picture.
+
+THE RESULTS' AMOUNTS
+- CAUSE, MEASURED by the red test: every carried file of Victory and Defeat gives a gold line's amount a box as
+  wide as its sample's words, and the painter draws a word wider than its box smaller (src/ui/paint.ts, `fit`).
+- RED FIRST, MEASURED: tests/ui/binders/results-amounts.test.ts on fa56f834 with the pulse: every carried file
+  of victory and defeat (72: the four windows by the three Text sizes), each gold line with amounts of 1, 2, 3,
+  4 and 5 digits of the widest digit, through the real binder: 1,500 amounts laid, 1,356 narrower than their
+  words (e.g. victory_first_clear_computer, "100": 56.10 units of words in a box of 40).
+- THE CURE, a PICK by the lead's lean (LEAD-RULINGS.md LR363; game-plan/GAME-PLAN-text.md l.34), in
+  src/ui/binders/results.ts alone (`roomForAmounts`); src/ui/paint.ts is NOT touched and no layout file moved:
+  each amount's box runs from the end of its line's words' box to its own right edge, which stands where the
+  file has it. Where the amount, with the least room the file leaves between a line's words and its amount,
+  would meet the words, the words' box gives way to the left; where the words then ask another line the row
+  grows by the rule of own words (`growOwnWords`) and the lines under it move down in their list, which scrolls.
+- GREEN, MEASURED: 0 of 1,500 narrower than their words; 17 lines' words stand on a line more in a row grown
+  for them (the first: victory_first_clear_upright_phone_t125, "Survival bonus, 3 quarters" with 1,000).
+- NOT DONE: no still of the cure. A ride to Victory is some 41,000 steps and the capture door's fixed moment
+  does not bind; the test holds the boxes, not a picture.
+
+MEASURED before the whole run, both changes in the tree
+- tsc --noEmit: exit 0. tests/ui and tests/app: 229 of 229 files passed, 2,853 tests passed, 2 skipped, 624.64 s.
+- `npm run build`: exit 0; dist/ 3,720 files, 133,502,539 bytes; 0 paths not relative, 0 outside addresses.
+
 ### G2 T49 hand-in: the two cures (O1631, O1624) with main c2535c66 merged in; the whole run; the edge over a real field (Dec 5, 2026, 2:47 PM MT)
 
 ASKED by the lead's mails of 12:22 PM MT ("0b1325de... is TAKEN FOR T49 on these terms: when T48 has landed you
