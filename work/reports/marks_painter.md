@@ -3,6 +3,64 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## The pale line measured IN THE GAME on main 739c642a (T45 landed), its switch set true by hand (Dec 5, 2026, 2:20 to 3:10 AM MT)
+
+For the lead's word of Dec 4, 11:50 PM MT ("then the line measured in the game when the scenes R123 has
+landed") and kit/addenda/029-the-pale-line-of-a-danger-mark.md rule 10. No code of the game is changed and
+no code of mine: a merge, four sheets, a json, MADE.txt, this section.
+
+1. MERGED main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf (d595cf95), as the lead's mail of 2:20 AM asks.
+   MEASURED on it: tsc 0; my quick list 33 files, 1,123 passed, 0 failed.
+2. WHAT STANDS ON THIS MAIN, MEASURED by reading the tree: R123 is in, and its switch `MARK_LINE_LISTED`
+   (src/scenes/level/kinds.ts l.240) is FALSE, so the game Brandon plays from this main lays NO pale line.
+   False on origin/agent/scene-r134 9c7858b2 too. Mailed low to the scene's builder and the lead at 2:27 AM.
+   MY PICK (the lead's rule of Dec 4, 10:32 PM: build on your pick where a wrong pick costs little): measure
+   now with the switch set true BY HAND in my working tree alone, say so in every file's name, never commit
+   it; measure once more if the flip lands with other code beside it. The file is put back (git checkout).
+3. THE STRIPS (four sheets under assets-src/marks/proof/, each under 3 MB): the worst tell and the worst
+   strike of the stored rides of the wide window and the upright phone, tick by tick, the GAME'S OWN line
+   (no stand-in of the page), stills by the capture's own tool (tools/views.mjs keepStill; not
+   window.game.draw(), which the lead's mail of 2:20 AM says paints at alpha 0 and a tick late). line-strip.py
+   proves on every tick that the still with the line and the still with none differ before it writes a sheet.
+   Line px beside the box that change place from tick to tick, the maker standing still:
+   upright phone tell 42 / 81 / 141 (least / median / most), wide tell 10 / 64 / 78; the cut's own share
+   +9 px at most; strikes (the maker moves on every step) 60 to 120 and 19 to 34. On the box's outermost row
+   the line's end wears at most 18 px on a tick, none deeper than 1 px, none on a pixel of the maker.
+   These are figures of my own probe, held by no test (the lead's rule of 2:20 AM); the tests hold the rule
+   (line-game, line-views, rim-maker). They are figure for figure what MARKS 23's stand-in strips said.
+4. THE COST with the game's line, 2:43 to 3:06 AM MT, niced, software drawing, 120 pictures a way; one `rg`
+   of my folders ran beside it at 2:52 AM for under a second, nothing else; no line / with the line:
+
+| window | load | bodies | marks live | draws a picture, no line / line | indices, no line / line | a picture's time ms, median, no line / line | the 95th | the worst | the scene's draw alone ms, median |
+|---|---|---|---|---|---|---|---|---|---|
+| wide 1920x1080 | dense | 300 | 1 | 3 / 3 | 7,176 / 7,518 (+342) | 255.6 / 255.6 (+0.0) | 279.4 / 290.3 | 307.4 / 357.0 | 1.06 / 1.07 (+0.01) |
+| wide 1920x1080 | every | 300 | 300 | 601 / 601 | 260,130 / 353,730 (+93,600) | 461.5 / 490.9 (+29.4) | 493.3 / 533.7 | 517.3 / 556.9 | 3.19 / 6.92 (+3.73) |
+| wide 1920x1080 | pair | 24 | 2 | 5 / 5 | 5,766 / 7,230 (+1,464) | 236.3 / 235.0 (-1.3) | 268.7 / 309.4 | 300.0 / 359.4 | 0.47 / 0.38 (-0.09) |
+| ipad 2048x1536 | dense | 220 | 1 | 3 / 3 | 5,694 / 6,036 (+342) | 376.7 / 377.6 (+0.9) | 403.2 / 409.6 | 448.0 / 452.9 | 0.91 / 1.08 (+0.17) |
+| ipad 2048x1536 | every | 220 | 220 | 441 / 441 | 190,968 / 259,608 (+68,640) | 589.5 / 617.8 (+28.3) | 640.6 / 673.9 | 703.9 / 726.6 | 2.67 / 5.48 (+2.81) |
+| ipad 2048x1536 | pair | 24 | 2 | 5 / 5 | 5,724 / 7,188 (+1,464) | 371.1 / 368.5 (-2.6) | 409.0 / 412.1 | 434.5 / 450.5 | 0.36 / 0.45 (+0.08) |
+| phoneUpright 1179x2556 | dense | 150 | 1 | 3 / 3 | 4,434 / 4,776 (+342) | 357.2 / 352.3 (-4.9) | 386.4 / 386.1 | 458.7 / 434.4 | 0.71 / 0.94 (+0.23) |
+| phoneUpright 1179x2556 | every | 150 | 150 | 301 / 301 | 130,488 / 177,288 (+46,800) | 492.7 / 507.4 (+14.7) | 539.4 / 551.3 | 592.4 / 592.2 | 1.90 / 3.72 (+1.82) |
+| phoneUpright 1179x2556 | pair | 24 | 2 | 5 / 5 | 5,724 / 7,188 (+1,464) | 343.5 / 344.4 (+0.9) | 380.3 / 371.5 | 421.8 / 412.4 | 0.28 / 0.28 (+0.00) |
+| phoneSideways 2556x1179 | dense | 150 | 1 | 3 / 3 | 4,476 / 4,818 (+342) | 340.1 / 342.6 (+2.4) | 370.3 / 381.6 | 403.5 / 420.4 | 0.80 / 0.93 (+0.13) |
+| phoneSideways 2556x1179 | every | 150 | 150 | 301 / 301 | 130,530 / 177,330 (+46,800) | 477.9 / 496.1 (+18.2) | 514.5 / 530.7 | 529.1 / 542.1 | 1.96 / 3.59 (+1.64) |
+| phoneSideways 2556x1179 | pair | 24 | 2 | 5 / 5 | 5,766 / 7,230 (+1,464) | 334.9 / 335.3 (+0.4) | 363.2 / 363.5 | 411.0 / 412.4 | 0.23 / 0.24 (+0.01) |
+
+   READ: NO draw added at any window or load; indices alone (+342 a cone, +1,464 the ring and the lane). At
+   the loads of play -4.9 to +2.4 ms a picture, under the spread of the measure; in the bound of a line a
+   body +14.7 to +29.4 ms of software drawing, the scene's draw alone +1.6 to +3.7 ms. On a card or a phone:
+   UNKNOWN. Facts: `assets-src/marks/proof/line-cost-game-main-739c642a-switch-by-hand-measured.json`.
+5. THE LEAD'S MAILS OF 2:50 AND 2:51 AM (the riders' rev of T46 makes a ride throw when no rule is handed):
+   MEASURED by `rg` of tests/world/marks and src/world/marks: NO test of mine runs `dev/ride.mjs` (its own
+   usage line alone names it). It is mended as a line of my next hand-in after T46 lands, as the mail says.
+6. NOT RUN: the whole npm test and npm run build on this head (no code changed since the merge; the last
+   whole run of mine is on d92c0114, before this main). NOT DONE: the flip of the switch (the scene's, on
+   the lead's word); the gaps at an unbarred gate (R115, when the scene hands them: red first); the Archon's
+   slabs and the aura on other lands' floors (named, nothing built). The disk: 5.3 GB free of 25 after the
+   stills (1.1 GB) and the built pages were deleted.
+7. Takes: 0 made, 0 kept (a code part). Working minutes: 2,724 at 12:57 AM; nothing worked from then to the
+   lead's mail of 2:20 AM; counted again from 2:20 AM.
+
 ## What the pale line costs: the batches and a picture's time at each window's cap, with the page's stand-in (Dec 5, 2026, 12:03 to 12:57 AM MT)
 
 For kit/addenda/029-the-pale-line-of-a-danger-mark.md rule 10 ("the batches and the frame's time at each
