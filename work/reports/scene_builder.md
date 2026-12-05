@@ -3,6 +3,137 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## THE SCENE'S ONE SHA FOR T46 ON THE LANDED MAIN OF T45: R134, O1378'S GUARD, O893, O1217, THE TURN, THE BOX'S ENDS (written Dec 5, 3:22 AM MT by my clock)
+
+### 1. THE HAND-IN: agent/scene-r134 `279c7f307980d47c9653542ae2f07c1874197911`
+
+- A merge (with the trailer; no rebase, no force) of 601ac353989bdc3408e4de4e5679b051a97e5715 and the landed
+  main of T45 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf. It holds the guard agent/screens-3-guard
+  9541c0685ec0390881d46112cd18f2115267cd67 by the merge 02aaf053 (the lead, 1:34 AM). src/data/MANIFEST.json is
+  NOT moved against this main (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json` is empty;
+  the data's 9bd68100, which the turn merged, is in T45's main). Files of it that main does not hold, MEASURED
+  by `git diff --name-status origin/main HEAD`: src/scenes/level/{bodies, laid-box, measure, model, view}.ts,
+  dev/dev.ts, dev/programs.mjs, dev/turn-strip.mjs; tests/scenes/level/{enemy-mirror, figure-under, ice-under,
+  laid-box-grown, marks-under-rider, no-wait}.test.ts (new), flip-none and seam-bodies (changed); the guard's
+  four files under tests/ui/ and its report work/reports/screens_helper_3.md (the third screens helper's, by
+  the merge the lead named; none of them written by me).
+- A RED OF MY OWN, FOUND BY THE QUICK LIST AND CURED BEFORE THE HAND-IN (never mailed red): on 02aaf053 the
+  quick list (2:15:50 to 2:18:39 AM, out/work/scene/guard/quick-pre.json) stood at 135 files, 1,700 passed,
+  10 FAILED, all `ReferenceError: document is not defined`: the warm cap's `new AlphaFilter` stood in the
+  view's constructor (0cd28d56), and the engine makes a filter's program by asking its adapter for a canvas,
+  which a test's node with no page cannot give. Red in tests/scenes/level/{field-standins, floors, in-mark,
+  laid-box-grown, mark-line, mark-over, seam-18, seam, since-end, view}.test.ts. THE CURE (601ac353, view.ts,
+  `canMakeACanvas`): the filter is made only where the adapter's own door gives a canvas; on a page nothing
+  changes (the guard's whole ride below is the proof that the program still stands before the first step), in
+  a node with no page the box stands with no filter, and nothing is drawn there. MEASURED after it: the ten
+  and no-wait.test.ts, 11 files, 69 tests passed, 0 failed. MY FAULT in the order of work: 0cd28d56 and
+  9c7858b2 were pushed after no-wait.test.ts and the guard test alone, not after the scene's own folder.
+- MEASURED, the quick list on 279c7f30 (`npx vitest run tests/scenes/level tests/no-clock.test.ts
+  tests/world/floors tests/sim/contract/world-shape-of.test.ts tests/world/sheets tests/world/marks
+  tests/sim/contract/world-laid-box.test.ts tests/ui/programs-made.test.ts tests/ui/ride-list.test.ts`,
+  2:22 to 2:26:36 AM; out/work/scene/t46/quick.json): 143 files, 1,866 tests passed, 0 failed, 0 skipped.
+  tests/ui/ride-list.test.ts, red 15 of 15 on 02aaf053 with main's old rides, is green with T45's rides.
+  `npx tsc --noEmit` exit 0.
+- MEASURED, THE WHOLE RUN, ALONE and niced (`nice -n 15 npm test`, then `nice -n 15 npm run build`; log
+  out/work/scene/t46/whole.log; beside it on this machine: one `git push`, two `git diff` of names, polls of
+  the log, and the writing of this text; no other test, browser or build): `npm test` 2:26:42 to 3:11:49 AM,
+  exit 0: 1,207 files passed, 0 failed, 0 skipped; 19,839 tests: 19,737 passed, 0 failed, 6 expected fail,
+  81 skipped, 15 todo (2,697.41 s); plan-values OK and tsc 0 within it; tests/world/kit/ui_kit.icon.test.ts
+  green. `npm run build` exit 0 at 3:12:05 AM: dist 3,671 files, 122,566,317 B.
+- MEASURED, THE GUARD'S WHOLE RIDE on this sha's built page (`node tests/ui/programs-page-check.mjs`, alone,
+  after the whole run; log out/work/scene/t46/guard.log): 3:12:13 to 3:22:05 AM,
+  exit 0: "programs: PASS  wide (computer, 240 by 135), 39096 steps of 39096, to the ride's end, 39100
+  pictures, 587 s: no program of the card is made inside the ride"; last line `programs: PASS`. 8 programs
+  made before the ride's first step: six at step 0 with no screen up (batch, color-matrix, two blurs, mask,
+  graphics) and two at step 0 on the screen hud (the batch with the flat word, dusk-flat; and a twin of 834 +
+  435 letters, the alpha filter's). Beside it: reading of files and one `git diff`; the PICKS count.
+  BEFORE IT, on 02aaf053 with the join's three rides laid in the working tree only (1:56:22 to 2:06:31 AM,
+  out/work/scene/guard/proof.log): PASS, 39,096 steps of 39,096, 591 s, 8 programs before the first step.
+- PICKS of the scene and its tests on this tree: 135 MEASURED (`node tools/picks.mjs`, `rg -c` of the
+  scene's rows, work/PICKS.md put back by `git checkout`). It was 133 on cc2187bb. MEASURED by `git diff origin/main HEAD` of
+  the two folders: four PICKs come (the turn's lock, bodies.ts; the box kept from a body's first mark,
+  laid-box.ts; a figure's place under the top interface, model.ts; the view's own door read for a body's box,
+  view.ts) and two go (the two of the old turn in bodies.ts, which the plan's line now settles).
+- Free disk: 4.2 GB of 25 after the whole run and the build (`df -h /`).
+
+### 2. R134: THE FLAT PROGRAM AND THE GROUND CAP'S ARE MADE BEFORE A RIDE'S FIRST STEP
+
+- THE FAULT, MEASURED on the built page of cc2187bb (src/scenes/level/dev/programs.mjs, a stored ride played
+  by the game's own door, the card's `linkProgram` counted with the step it fell in; the stored ride
+  la1-1-all-seed-0): the engine's batch program with the flat word (the scene's FlatPicture, `flat`) was made
+  at step 133 (the first flat picture of the field), and the AlphaFilter of the ground looks' cap at step 699
+  (the first ground look), both inside the ride.
+- THE CURE (view.ts, `warm`, `warmCap`; exported words `WARM_PICTURE = 'warm'`, `WARM_CAP = 'warm cap'`), by
+  the SAME path the game's sink uses and no call of the card by hand:
+  (a) ONE FLAT PICTURE DRAWN OFF THE SCREEN: a FlatPicture of the engine's own white pixel, a pixel clear of
+  the canvas's first corner, the scene's own child after the field and before the frame, in no list of the
+  model. It stands in every picture, so the program is made by the land's first picture, which the app draws
+  with no step and waits for, and again at once after a lost drawing context.
+  (b) ONE PIXEL UNDER AN AlphaFilter of the cap's own settings at strength none, on the canvas's first pixel
+  (a filter whose picture lies outside the canvas is not run), which lays nothing. It is shown only in the
+  pictures before a ride's first step (`reset()` shows it, `tick()` hides it): a filter is a pass of its own.
+- THE RED FIRST: tests/scenes/level/no-wait.test.ts, 5 tests: 4 of 5 red without the cure, 5 of 5 green with
+  it (MEASURED, both).
+- MEASURED on the built page (tree cc2187bb with the cure; out/work/scene/programs/PROGRAMS-cure.json,
+  cure.log), all four windows: 8 programs before the first step, the flat program and the alpha-filter among
+  them; after the first step only the screens' color-matrix-filter at step 419 in wide, ipad and the upright
+  phone (the screens' own, cured in T45 by d9a527bc5), none in the sideways phone. THE CURE HOLDS BOTH
+  PROGRAMS (the mapper's O1368 and its UNKNOWN of 1:51 AM): the guard's ride above finds none inside the ride.
+- THE COST AT THE LOAD: not measurable against the noise. The land's first picture, one run each (STATED as a
+  probe's figures, no test holds them): wide 1,340.3 ms before (the page's clock) and 1,315.5 ms after (node's
+  clock); ipad 1,670.2 after; the upright phone 1,642.3 before and 1,679.8 after; the sideways phone 1,833
+  after. The two clocks differ, so the pairs are a size and no proof of a gain or a loss.
+- EVERY OTHER PLACE OF THE SCENE WHERE A THING IS FIRST MADE AT ITS FIRST SHOWING (STATED, read):
+  src/scenes/level/flat-picture.ts (the flat word): before the ride, by (a).
+  view.ts `groundOf` (the cap's AlphaFilter): its PROGRAM before the ride, by (b); its room (the filter's
+  texture and frame buffer) is still made inside the ride at the first ground look: A ROW, cost UNKNOWN.
+  After a lost context inside a ride the cap's program is made again at the next ground look: A ROW.
+  view.ts `cacheAsTexture` (Reduce motion's ghost at a cut): a room made at the cut: A ROW, cost UNKNOWN.
+  view.ts `new Texture` (a window on a sheet already on the card): nothing made on the card.
+  shapes.ts GraphicsContext: geometry, the graphics program stands before the ride (the guard's list).
+
+### 3. O1378: THE GUARD THAT NO DANGER MARK IS LISTED AFTER THE KNIGHT
+
+- tests/scenes/level/marks-under-rider.test.ts (9c7858b2) rides the three stored rides of replays/ and reads
+  the scene's list at every tick: no item of a danger mark is listed after the knight's. WHAT IS LISTED AFTER
+  HIM, and by which ruling: a missile (`shot`); the upper part of a standing solid (BUILD-57, point 9(c)); a
+  body lower on the screen than he; the weapons' shapes; gold cues and numbers. It rides those three rides
+  alone: a land they never reach is not held by it (NOT DONE: the other six stored rides).
+
+### 4. STACKED UNDER IT SINCE T44, NAMED AGAIN (the sections "O893, O1217, THE ENEMY'S TURN" and "THE BOX'S ENDS" below tell them whole)
+
+- O893: a damage figure is kept under the top interface's lower edge (its PICK in model.ts; new word
+  `SceneModel.setScreen`). O1217: no ice for a body under ground.
+- THE ENEMY'S TURN by the plan's line (`enemy_mirror_deadzone_share`, `enemy_mirror_hold_s`; the side locked
+  through a wind-up and its strike, a PICK at bodies.ts l.116). MEASURED on the stored ride: turns 26,921
+  before, 29,186 after; turns inside a wind-up or a strike 112 before, 0 after. THE QUESTION HELD, with my
+  pick: should the lock hold through the recovery too? MY PICK: YES; NOT built (the plan's line names the
+  wind-up and the strike). The data's `enemy_turn_hold_s` is read by no line of the scene after this lands.
+- THE BOX'S ENDS (O1347; laid-box.ts `GrownBoxes`, two PICKs): a mark's maker is answered the box about every
+  picture laid for it since its mark first stood. Words of the view: `LevelView.laidBox(id)`,
+  `LevelView.markLine`. `MARK_LINE_LISTED` stays false (kinds.ts l.240): the marks' painter says at 2:27 AM
+  that this main holds its reader of the line (MARKS 23, MARKS 24) and that its rehearsal with the word set
+  true by hand held pair for pair on 18 ticks; THE FLIP IS NOT IN THIS SHA (its own red-first and whole run:
+  T47, on the lead's word).
+
+### 5. NOT DONE, AND WHAT I DID NOT RUN
+
+- THROWN AWAY: the whole run of 5eaa7109 (12:38:51 to 12:51:48 AM) was stopped for R134 and counts for nothing.
+- NOT RUN on 279c7f30: `npm run bots`, the play proof, the gate; the four windows' programs measure
+  (dev/programs.mjs) on this sha (run on cc2187bb with the cure; the guard rides wide alone); any still.
+- NOT DONE: the PICK at bodies.ts l.172 (the boss's death: `boss_death_hitstop_s`, `boss_death_key_s`,
+  `boss_death_fall_s` stand in the data now, the pipeline's builder, 1:32 AM) is not undone; paintCut (R95,
+  R128); the box's measures 1 and 3 on the other six rides; the flip of `MARK_LINE_LISTED`.
+- FOR T47, each red first, one sha with its own whole run: R88 (the how measured first: the listed looks laid
+  twice in two boxes under one stencil of the marks as painted and the missiles' rounds; warmed before the
+  ride if the stencil links a program); R131 (the look rallied); the Unbroken Charge's two seams (O961, the
+  effects' painter's words of 2:08 AM); no enemy's bar while the Revive prompt is up (ruled 2:15 AM); the
+  Crossbowman's shot at the bow's height with its small shadow and the sight glint on W3; with the third
+  screens helper, whether the field under a standing Level up hand need be drawn anew each picture.
+- THE RING AT THE WALL (closed, the lead 2:05 AM): the Ironclad Captain's slowed mark (item `status`, look
+  `slowed`, id 602), listed after its body and so over the wall's stones; 396 of 907 pale pixels left of the
+  bound's line, 13 px = 0.16 L past it; no cure before Brandon's eye.
+
 ## R123 HANDED IN ON THE LANDED MAIN OF T44; THE BOX'S ENDS AS THEY STAND (written Dec 5, 12:34 AM MT by my clock)
 
 ### 1. THE HAND-IN: agent/scene-r123 `cc2187bbb34772f4f38f485d561007faaf482958`
