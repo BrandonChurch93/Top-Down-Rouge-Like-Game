@@ -3,7 +3,7 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
-## LORD 36, THE FLIP: the switch LORD_WRITES_BREAK_AND_DYING_STAGES on; and the timed rider (O1289's end). Branch agent/lords-flip (on the cut origin/trial/t44, a3d67a98 by a merge)
+## LORD 36, THE FLIP: the switch LORD_WRITES_BREAK_AND_DYING_STAGES on; and the timed rider (O1289's end). Branch agent/lords-flip (holds main f66c178e, the landing of T44, by a merge)
 
 THE ORDER (the lead, 8:04 PM MT, and 10:14 PM MT once both readers' shas were named: the rider field's
 8b81c94a, the scene's 78a66a82): "THE FLIP is LORD 36, yours, one small rev on the cut that holds both: the
@@ -52,7 +52,7 @@ WHAT I SEE in the stills (10 sent to the lead; the lord draws as his stand-in, a
 rim: he has no painted body on this tree):
 - THE RING: in the fight, in both breaks and through the whole death the ring stands drawn at its place, the
   same band, unmoved between the stills of the break and of the death. On the first tick of 'dead' it still
-  stands whole; 30 ticks later it is a pale band a little wider; 60 ticks later it is gone. On the upright
+  stands whole; 29 ticks later it is a pale band a little wider; 59 ticks later it is gone. On the upright
   phone the ring is wider than the window and is cut left and right, in the fight as in the break.
 - THE BAR: in the fight, the name plate, a red bar with its two notches and `Phase 1 of 3`. In the break:
   the bar pale at the gate's health (two thirds, then one third), the caption `Guarded` beside
@@ -83,6 +83,25 @@ rides into a live mark, so that the grace of that hit holds through the next tel
 - land 3: NO LOCK IN 34 RIDES OF 34. The timed rider takes no hit there (no mark of that lord's is live in
   the window before a tell; a probe's least gap from a live mark to a tell: 75 ticks). UNKNOWN whether rule
   6's lock can be reached on land 3. By the ruling O1289 closes there; no further riders.
+
+THE WHOLE RUN, MEASURED, ALONE (niced, nothing beside it on my machine; I polled and did nothing else; free
+disk 8.6 GB of 25 GB before and after):
+- on 07d95417 (the flip with the trial head 3934a37d merged; its tree d17772ce), 11:45:10 PM to 12:25:26 AM
+  MT, exit 0: 1,152 of 1,152 files passed; 18,472 tests: 18,374 passed, 0 failed, 6 expected fail, 77
+  skipped, 15 todo (2,407.53 s). Then main f66c178e merged (12742236): THE TREE DID NOT MOVE (d17772ce before
+  and after, MEASURED by rev-parse), so that run is the run of the handed tree; the commit after it holds
+  this file alone. tsc 0, npm run build exit 0 on that tree.
+- a whole run before it, thrown away as a measure of the flip and kept as a measure of the cut: on 442ab025
+  (the flip on the cut a3d67a98), 10:59:38 to 11:39:30 PM MT, exit 1: 1 file red of 1,152
+  (tests/ui/words-made.test.ts, 3 tests: the stored rides of replays/ were of another data set than that
+  cut's, `expect(c.fileData).toBe(c.coreData)`), 18,370 passed. The cut's own, mended by the cut's next head
+  (3934a37d: the three rides made anew); on the merged tree words-made and stored-rides alone: 5 of 5.
+- ON WHICH TREE EACH MEASURE OF THE PAGE STANDS: the whole page-check on 2d4ebb6c (the flip on the cut
+  203ea24e); `only=fights` and the ride I looked at on 38ed6a67 (the cut a3d67a98 merged). Between those and
+  the handed tree no file of src moved; what moved: public/assets/ui (the kit's pack),
+  pipeline/PICTURE-MEMORY.tsv, tools/playproof.mjs, tests/capture/playproof-ride.test.ts,
+  config/showcase.json, judged/, replays/ and reports (MEASURED by diff --stat). The page-check was NOT run
+  again on the handed tree.
 
 PICKS: 0 new.
 
