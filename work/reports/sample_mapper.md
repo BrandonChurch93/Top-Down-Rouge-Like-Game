@@ -26,6 +26,11 @@ the giants' two real-loop files, 291d787d: they join this sha after T47 lands an
   is a clock of the body. A third, in the test file: its limit 60,000 ms (the lead's rule 1).
 - QUESTION to the lead, my pick built: is the copy's 0.25 s the body's clock (LR80) or the land's, as the
   shards' rays were ruled (Dec 4, 12:48 PM)? My pick: the body's. To undo: the two askings of `held`.
+  RULED, the lead, 8:56 AM MT (STATED): "YES TO YOUR PICK AS BUILT, the Fae Glamour copys 0.25 s is the
+  BODYS clock, so a held regular or elite is shown no copy and an outline begun does not thread in while
+  its body is held. A giant, boss or lord follows LR67 (l.96) and is not touched by this." And: "LANDRULES
+  rev 27 a652f79d533f3303b90895c9c6794e0b7e0acecc STANDS TAKEN FOR T48 as mailed." T47's landing is aimed at
+  about 10:00 AM MT; my next three rows are each built on the landed main once it is named.
 - TESTS: `tests/sim/enemies/glamour.hold.test.ts`, new, 18 tests over the three carriers, regular and
   elite: a control (never held: whole after the plan's time), held while threading (whole that many ticks
   later), held from the grace's end (no copy while held, one on the first free tick). MY THREE OLDER BEDS
