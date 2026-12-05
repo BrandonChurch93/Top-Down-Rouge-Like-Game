@@ -2,6 +2,38 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 4, 2026, 8:44 PM MT: DV46, the two words of the way back on the view of a land that did not load, as marked picks, on the cut of trial/t43; and what was taken back
+
+MOVES src/data/MANIFEST.json: data set c3806d43db8c1acad837e150093b2448d58c543cf01c38be113b73402ab7cc70 (before, DV45 and the cut: 51ca9190b72ed0083b78e8dff02190c5e8e7d1b4d1490f01a4f98c28b34143a4). Against the cut (MEASURED by comparing the made files): text.json 2 strings added, 0 changed, 0 gone (803); settings as they were (1,274); no export renamed.
+
+THE HAND-IN: a7b6fc9935cf4da32dd42593847ac8f16719d72a, for t44 (the lead, 8:03 PM: "It moves the data set, so it is NOT for the join of t43 ... and rides T44"). Its line over DV45's report commit 22c6622d: 95956061 (addendum 022's row, see below), c49ae48096a9f2a4794782934bdd7a74df4ad2f5 (its revert; tree equal to 22c6622d's), 28a6aee748cd02758029ee6bb3ebb165db20559a (merge of origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017, named by the lead at 7:34 PM; tree equal to the cut's), a7b6fc99 (the two rows). The trailer once on each (MEASURED).
+
+- WHAT WAS ASKED. The screens' builder (7:42 PM): two keys, `menu.land.refused_back_title` = BACK TO TITLE and `menu.land.refused_back_loadout` = BACK TO LOADOUT ("BACK on the view of a land not loaded says where it leads"), by the lead's yes of 7:40 PM. The lead to me (8:03 PM): "YES, YOUR PICK, FOR T44 ... My yes of 7:40 PM to the screens app builder is the ruling: they are working words until Brandons word".
+- WHAT IS BUILT: rows 4 and 5 of pipeline/words.picks.tsv (the reader and the build unchanged), a paragraph of pipeline/README.md. No line of the plan gives the words (searched game-plan/ and text.json: the plan's `menu.common.back` is BACK and names no place).
+- RED FIRST (8:02:48 PM, the rows written and the data not made): pipeline/tests/wordpicks.test.mjs 1 of 3 red; tests/data/word-picks.test.ts 1 of 3 red. Green after `npm run data`.
+- A FACT SAID TO THE LEAD AND THE SCREENS' BUILDER (MEASURED by search): the plan never shows the player the word TITLE for that screen; `run.result.main_menu` and `menu.title.main_menu` are MAIN MENU (game-plan/GAME-PLAN-text.md l.323, l.334). The screens' builder's answer (STATED, 8:08 PM, from its own tests): MAIN MENU is a button on the Title that leads away from it, so BACK TO MAIN MENU would name the wrong place for a first ride. The words stand as ruled. The room of the two words on the form's button: NOT MEASURED by me (the view's builder's).
+
+MEASURED on a7b6fc99:
+- Whole run ALONE (nothing beside it but notes and reading mails), 8:05:34 to 8:43:05 PM MT: npm test exit 1: 1,123 files, 1,120 passed, 3 failed; 17,651 passed, 5 failed, 6 expected fail, 79 skipped, 15 todo; 2,206.90 s. tsc 0; build 0; hostcheck PASS; data:check OK (99 files); plan-values 0; touch wordings current.
+- THE THREE RED FILES, each among the lead's EXPECTED RED on the bare cut until the join (7:34 PM), each for the cause named there: tests/ui/words-made.test.ts (3 tests: the three rides of replays/ carry the data set e4a6165a..., the test expects the data's own, c3806d43...); tests/world/sheets/held.test.ts (1) and tests/world/sheets/passed.test.ts (1) (149 frames in the packs that the packer holds back or passes by: the packs are not made anew). On the bare cut af162fd8 no whole run of mine: NOT MEASURED there. The stored-rides tests, tests/doorways/picture-memory.test.ts and the replay proofs inside npm test were green or skipped in this run.
+- npm run data: 0 settings differ; 190 node tests pass. Quick list with tests/ui/line-break.test.ts: 69 files, 596 passed, 1 skipped.
+
+ON THE CUT af162fd8 ITSELF (checked out bare, 8:00:16 to 8:00:48 PM, tree clean after; mailed 8:02 PM): npm run data 0 settings differ, 1,274 settings, data set 51ca9190..., 190 node tests; data:check OK; plan-values 0; touch current; the quick list 69 files, 596 passed, 1 skipped.
+
+TAKEN BACK, addendum 022's row. I asked the lead (about 7:21 PM) whether the row of `censer_smoke_alpha_max_outside_mark` could be laid now, built on my pick, and pushed it as 95956061 at 7:26 PM. The lead ruled NO at 7:34 PM ("Rule 6 of addendum 022 stands as the manager wrote it: the row waits for the one trial with R87 and R88"); I read it at 7:59 PM, killed the whole run begun at 7:26:45 PM on 95956061 (thrown away, no result) and took the commit back by a revert, c49ae480, with no force. Nobody was mailed 95956061. The work (the reader's form `value (unit)`, row 6 of pipeline/addenda.where.tsv, two tests, a README paragraph) is kept as a patch outside the repository for the Censer's trial. MEASURED while it stood: settings 1,275 (1 added, 0 changed), data set afd5a364..., 191 node tests.
+
+REPORTED, NO REV (the lead, 8:03 PM, an open row, not built now): a row of pipeline/OVERRIDES.tsv does not reach an addendum's setting (MEASURED by a scratch table on 95956061: the build stops "the setting censer_smoke_alpha_max_outside_mark is gone from the plan"). RULED for the day it is needed: "an older addendum is never edited and no override row reaches into one; a number of an addendum changes by a NEWER addendum that names the older ones setting, and the data then takes the newest; that reading is built red first when the first such addendum is written, not before."
+
+ADDENDA at the merge of af162fd8: one new file, kit/addenda/027-the-outlines-pale-line.md: none (a named override in the form of addendum 010 rule 3, no heading The setting; `edge_ivory_strength` one -> 0 and its two lawful lines stand since DV44; tests/data/pale-line-strength.test.ts green).
+
+CORRECTIONS OF MINE:
+- DV45's mail and report listed "the lines BUILD-57 asks for a boss's health" (O1200) as NOT DONE. They were built as DV40, 9ada2061ac9c7fa29009e713709fa65579e4c9e3, and are on main (mailed to the lead and the mapper about 7:21 PM; the lead's lists say so from its update 27).
+- Three stamps of mine said "clock read" and were not read at sending: the mails to the lead and the mapper stamped 7:24 PM were sent between 7:19:03 and 7:23:29 PM; the mail to the screens' builder stamped 8:05 PM was sent between 8:01:35 and 8:02:48 PM; the mail to the lead stamped 8:02 PM was sent in that same window.
+
+PICKS: 2 new (pipeline/words.picks.tsv rows 4 and 5: the words, the lead's yes; the keys' names, the screens' builder's). 5 in the table in all with DV45's three.
+
+NOT DONE: addendum 022's row (waits for the Censer's trial, ruled); the reading of a newer addendum over an older one's setting (ruled: not before the first such addendum); the roles' other `_s` lawful lines (when the roles' builder names them); CART_COINS by land; no room in the data for the four picked keys (ruled for the first two: none is typed); the older list below.
+
 ## Dec 4, 2026, 7:18 PM MT: DV45, the two keys of text of R119 laid as marked picks, the notice a sentence key, on the joined head of trial/t42
 
 MOVES src/data/MANIFEST.json: data set 51ca9190b72ed0083b78e8dff02190c5e8e7d1b4d1490f01a4f98c28b34143a4 (before, DV44: 42c2043df8394e9ff6e3fe86de088d57d09980bb43bfa50d122ee61b4d1994f9). Against DV44 (MEASURED by comparing the made files): text.json 2 strings added, 0 changed, 0 gone (801 strings: 792 of the text file, 7 of other plan files, 2 picks); rank cards and placeholders the same; settings.json the same (1,274); of the views `lineBreakRules` alone differs (`sentenceKeys` 2 keys, was 1); `TextKey` in src/data/text.ts grows by two; no export renamed, index.ts not moved.
