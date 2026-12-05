@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, REDRAWN_STATUS, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, PLACED, REDRAWN_STATUS, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 import { licencesBesideFonts } from '../../../tools/lib/outside.mjs';
 
@@ -529,9 +529,11 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     // KIT 31: the Title's four paintings, each from a kept take, and its rider, a cut of the approved picture's byte copy (ui_kit.title.test.ts).
     // KIT 36: the square tick badge is one more, in the place of the record's row of `badge`'s state `iron` (ui_kit.badge.test.ts).
     // KIT 36: the round seat of a button's icon is one more, offered ahead of the layouts (ui_kit.offered.test.ts).
+    // KIT 39: the mounts' bodies for the Stable and the ten head portraits, each a cut of a picked picture's byte copy (PLACED; ui_kit.portraits.test.ts).
+    const PORTRAITS = Object.keys(PLACED as Record<string, unknown>);
     const TITLE = ['art.title.computer', 'art.title.ipad', 'art.title.rider', 'art.title.sideways_phone', 'art.title.upright_phone'];
-    const PICKED = [...CUT, 'art.title.rider'];
-    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', 'icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right']);
+    const PICKED = [...CUT, 'art.title.rider', ...PORTRAITS];
+    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', 'icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS].sort());
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {

@@ -3341,6 +3341,26 @@
       "kind": "piece",
       "status": "not approved",
       "bound": "KIT 36. The round seat of a button's icon: a WORKING PICTURE, NOT APPROVED, OFFERED ahead of the layouts (the lead's words of Dec 5, 2026, 8:26 AM MT: \"the seat is UI5-1s seat; the rule of the take is a spindle, thicker and taller than UI5-1s hair line ... YES your pick: the seat a kit picture, the rule drawn by the layout as its other gold lines are, hair-thin as UI5-1 has it; no second take\"). The approved Main Menu (UI5-1) seats each button's icon in a round socket at the plate's left end with a thin gold rule after it; the carried layouts of abandon_confirm, main_menu, resume_panel and save_notices set the icon and the word as one centred group and say so (`STAND-IN on `button.iron`: the icon ... has no seat at the plate's left end with a rule after it, as painted`), and the kit held no seat. Take 1 (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, written before the call) holds the seat and, right of a clear gap, a rule; the rule is NOT taken. The piece is made from the take by pieces/make.py: the take's first figure from the left (all that lies left of its widest clear gap), ITS ALPHA LIFTED BY THE SCRIPT, cut to its drawn box, reduced once to the height the trim's plan gives it (pipeline/art/ui_kit.trim.mjs `recut`: until a layout lays it, the height of the tallest box that holds its stand-in, a button's whole box; from then on its own widest draw). It is a round socket: a dark grey-brown disc in a ring of pale steel with a dark line outside it, empty; the layout lays the icon over it. No layout names it yet: its row says who waits for it (`awaited_by`).",
+      "seat": {
+        "on": [
+          "button.iron",
+          "button.second2",
+          "button.gold",
+          "button.disabled"
+        ],
+        "icons": [
+          "icon.castle",
+          "icon.crossed_swords"
+        ],
+        "across": 0.47,
+        "in": 0.65,
+        "icon": 0.58,
+        "rule_in": 1.08,
+        "rule_tall": 0.59,
+        "rule_thick": 0.024,
+        "rule_fill": "linear-gradient(#0000,#b58a2e,#0000)",
+        "gap": 0.17
+      },
       "original": "pieces/button.seat.png",
       "take": "original/takes/icon_seat_t1.png",
       "take_sha256": "38b5b5ba005212bb5f34f23be323e0d4c950da10f5171157596075dfba7adc02",
@@ -3349,6 +3369,332 @@
         236
       ],
       "sha256": "5c94d3e4fa06e9afa8177aeeca5f0e39ad5a1e7a37baa08c9f61cdfb69f17dc3"
+    },
+    "portrait.knight": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The rider's head portrait for a tile of the Loadout: a WORKING PICTURE, NOT APPROVED (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"THE PORTRAITS of the riders tile and the nine mounts tiles ... Cuts of approved pictures as working pictures, no take without my word\"). No portrait was ever drawn as a portrait (the planning's own word, art_index.json `portrait_rule`; the layouts' note: \"STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait\"). A square of the body (the approved KN1-1), pixel for pixel, by portraits/make.py: around the head as the carried layouts' own crops give it (READ on the layouts, not typed), the head's longer side over 1 - 2 * OUTER so that a tile that cuts the outer tenth cuts no head (the screens' builder's ask of 9:25 AM MT); clear where the square passes the body's edge. `head` is the head's box [x, y, w, h] in px of this picture (portraits/portraits.json), for a painter that would lay the head whole in a tile of any shape: the iPad's tiles at the plain size of the words are 1.7 times as wide as high, and a square laid to cover there shows its middle 59 of 100 rows.",
+      "head": [
+        25,
+        30,
+        200,
+        191
+      ],
+      "original": "portraits/portrait.knight.png",
+      "take": "original/picked/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png",
+      "take_sha256": "9799eff584000e587fc8eba8e3ea0305ed82b750c59b2fe2b574df1187328e38",
+      "size": [
+        251,
+        251
+      ],
+      "sha256": "59c22db444e398b87948085cf781689ce693d1d8cbbc2caeef8a558844b90c67"
+    },
+    "picture.mount_destrier": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The Destrier's body whole on clear, the knight riding it as drawn: a WORKING PICTURE, NOT APPROVED AS A CUT (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"Cuts of approved pictures as working pictures, no take without my word\"). A cut of the approved MO1-1, pixel for pixel, by portraits/make.py: the planning record's own box of it (portraits/bodies.json, the row `mount_destrier` of research/round7/compose/art/art_index.json), the neighbours' paint made clear; nothing generated, scaled or repainted. The carried layouts lay the planning's cached picture of this body whole in the Stable's well and its tiles and on Mount won (`art/cache/mount_destrier.webp`), which the game does not hold: this row is offered for those places (pipeline/art/ui_kit.mjs PLACED), the binding the screens' builder's. THE STABLE'S LARGE WELL AND ITS TILES ARE THIS ONE PICTURE at two sizes in the planning's layouts; the plan's screen asks more of the well in time (game-plan/SCREENS-menus.md l.343: \"keep the stall and its big mount painting\"; l.529: \"its mount turns on the stall's floor\"), which no picture drawn yet gives.",
+      "original": "portraits/picture.mount_destrier.png",
+      "take": "original/picked/Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png",
+      "take_sha256": "7deaf9efa834270b911fc239049f550585f8d942ba48654f25533f0245bc25fe",
+      "size": [
+        515,
+        401
+      ],
+      "sha256": "a6b02119e701fc95f42448307bd997d5ff0c3a7ecfc32933b2fe467e9a940d7f"
+    },
+    "portrait.mount_destrier": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The Destrier's head portrait for a tile of the Loadout: a WORKING PICTURE, NOT APPROVED (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"THE PORTRAITS of the riders tile and the nine mounts tiles ... Cuts of approved pictures as working pictures, no take without my word\"). No portrait was ever drawn as a portrait (the planning's own word, art_index.json `portrait_rule`; the layouts' note: \"STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait\"). A square of the body (the approved MO1-1), pixel for pixel, by portraits/make.py: around the head as the carried layouts' own crops give it (READ on the layouts, not typed), the head's longer side over 1 - 2 * OUTER so that a tile that cuts the outer tenth cuts no head (the screens' builder's ask of 9:25 AM MT); clear where the square passes the body's edge. `head` is the head's box [x, y, w, h] in px of this picture (portraits/portraits.json), for a painter that would lay the head whole in a tile of any shape: the iPad's tiles at the plain size of the words are 1.7 times as wide as high, and a square laid to cover there shows its middle 59 of 100 rows.",
+      "head": [
+        19,
+        22,
+        149,
+        144
+      ],
+      "original": "portraits/portrait.mount_destrier.png",
+      "take": "original/picked/Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png",
+      "take_sha256": "7deaf9efa834270b911fc239049f550585f8d942ba48654f25533f0245bc25fe",
+      "size": [
+        187,
+        187
+      ],
+      "sha256": "eb9dbc29f02202b9003630a52e93f9db7c3520d6123e580f685ce895bede2d70"
+    },
+    "picture.mount_giant_boar": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The Giant Boar's body whole on clear, the knight riding it as drawn: a WORKING PICTURE, NOT APPROVED AS A CUT (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"Cuts of approved pictures as working pictures, no take without my word\"). A cut of the approved MO7-1, pixel for pixel, by portraits/make.py: the planning record's own box of it (portraits/bodies.json, the row `mount_giant_boar` of research/round7/compose/art/art_index.json), the neighbours' paint made clear; nothing generated, scaled or repainted. The carried layouts lay the planning's cached picture of this body whole in the Stable's well and its tiles and on Mount won (`art/cache/mount_giant_boar.webp`), which the game does not hold: this row is offered for those places (pipeline/art/ui_kit.mjs PLACED), the binding the screens' builder's. THE STABLE'S LARGE WELL AND ITS TILES ARE THIS ONE PICTURE at two sizes in the planning's layouts; the plan's screen asks more of the well in time (game-plan/SCREENS-menus.md l.343: \"keep the stall and its big mount painting\"; l.529: \"its mount turns on the stall's floor\"), which no picture drawn yet gives.",
+      "original": "portraits/picture.mount_giant_boar.png",
+      "take": "original/picked/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png",
+      "take_sha256": "996d9dacc5e3d57bffcb79dffa36ba1b962b98fb4873c1d2b4952d7eba88e7a1",
+      "size": [
+        522,
+        409
+      ],
+      "sha256": "db3f965b086899744828e9d0835bccddd90853788744d4bcfbd56c2bb4965520"
+    },
+    "portrait.mount_giant_boar": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The Giant Boar's head portrait for a tile of the Loadout: a WORKING PICTURE, NOT APPROVED (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"THE PORTRAITS of the riders tile and the nine mounts tiles ... Cuts of approved pictures as working pictures, no take without my word\"). No portrait was ever drawn as a portrait (the planning's own word, art_index.json `portrait_rule`; the layouts' note: \"STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait\"). A square of the body (the approved MO7-1), pixel for pixel, by portraits/make.py: around the head as the carried layouts' own crops give it (READ on the layouts, not typed), the head's longer side over 1 - 2 * OUTER so that a tile that cuts the outer tenth cuts no head (the screens' builder's ask of 9:25 AM MT); clear where the square passes the body's edge. `head` is the head's box [x, y, w, h] in px of this picture (portraits/portraits.json), for a painter that would lay the head whole in a tile of any shape: the iPad's tiles at the plain size of the words are 1.7 times as wide as high, and a square laid to cover there shows its middle 59 of 100 rows.",
+      "head": [
+        24,
+        21,
+        157,
+        164
+      ],
+      "original": "portraits/portrait.mount_giant_boar.png",
+      "take": "original/picked/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png",
+      "take_sha256": "996d9dacc5e3d57bffcb79dffa36ba1b962b98fb4873c1d2b4952d7eba88e7a1",
+      "size": [
+        205,
+        205
+      ],
+      "sha256": "5d55190df9852a8ab66d1b9e57f4f75f4bf5071eac6d885cd00bb2b534928bd0"
+    },
+    "picture.mount_war_wolf": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The War Wolf's body whole on clear, the knight riding it as drawn: a WORKING PICTURE, NOT APPROVED AS A CUT (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"Cuts of approved pictures as working pictures, no take without my word\"). A cut of the approved MO4-1, pixel for pixel, by portraits/make.py: the planning record's own box of it (portraits/bodies.json, the row `mount_war_wolf` of research/round7/compose/art/art_index.json), the neighbours' paint made clear; nothing generated, scaled or repainted. The carried layouts lay the planning's cached picture of this body whole in the Stable's well and its tiles and on Mount won (`art/cache/mount_war_wolf.webp`), which the game does not hold: this row is offered for those places (pipeline/art/ui_kit.mjs PLACED), the binding the screens' builder's. THE STABLE'S LARGE WELL AND ITS TILES ARE THIS ONE PICTURE at two sizes in the planning's layouts; the plan's screen asks more of the well in time (game-plan/SCREENS-menus.md l.343: \"keep the stall and its big mount painting\"; l.529: \"its mount turns on the stall's floor\"), which no picture drawn yet gives.",
+      "original": "portraits/picture.mount_war_wolf.png",
+      "take": "original/picked/Dusk Knight - Approved - MO4-1 - Dire Wolf option 1 of 3 on sheet MO4 - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO4-1 - Dire Wolf option 1 of 3 on sheet MO4 - 1672x941.png",
+      "take_sha256": "d53e97519e980fa5b01c4f2cc85c9a5cca8a366adb8615ab9b5722a33bb2398d",
+      "size": [
+        514,
+        358
+      ],
+      "sha256": "7b3141ebd927d60e0a4dcbf88b93caa1eafcc59f306a6f1e00e6f3da6b47321a"
+    },
+    "portrait.mount_war_wolf": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The War Wolf's head portrait for a tile of the Loadout: a WORKING PICTURE, NOT APPROVED (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"THE PORTRAITS of the riders tile and the nine mounts tiles ... Cuts of approved pictures as working pictures, no take without my word\"). No portrait was ever drawn as a portrait (the planning's own word, art_index.json `portrait_rule`; the layouts' note: \"STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait\"). A square of the body (the approved MO4-1), pixel for pixel, by portraits/make.py: around the head as the carried layouts' own crops give it (READ on the layouts, not typed), the head's longer side over 1 - 2 * OUTER so that a tile that cuts the outer tenth cuts no head (the screens' builder's ask of 9:25 AM MT); clear where the square passes the body's edge. `head` is the head's box [x, y, w, h] in px of this picture (portraits/portraits.json), for a painter that would lay the head whole in a tile of any shape: the iPad's tiles at the plain size of the words are 1.7 times as wide as high, and a square laid to cover there shows its middle 59 of 100 rows.",
+      "head": [
+        23,
+        19,
+        139,
+        147
+      ],
+      "original": "portraits/portrait.mount_war_wolf.png",
+      "take": "original/picked/Dusk Knight - Approved - MO4-1 - Dire Wolf option 1 of 3 on sheet MO4 - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO4-1 - Dire Wolf option 1 of 3 on sheet MO4 - 1672x941.png",
+      "take_sha256": "d53e97519e980fa5b01c4f2cc85c9a5cca8a366adb8615ab9b5722a33bb2398d",
+      "size": [
+        184,
+        184
+      ],
+      "sha256": "ac7e7e57176ce0204db79e69fe0580f04812a5b012e14078429874715aea0677"
+    },
+    "picture.mount_aurochs": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The Aurochs's body whole on clear, the knight riding it as drawn: a WORKING PICTURE, NOT APPROVED AS A CUT (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"Cuts of approved pictures as working pictures, no take without my word\"). A cut of the approved MO2-2, pixel for pixel, by portraits/make.py: the planning record's own box of it (portraits/bodies.json, the row `mount_aurochs` of research/round7/compose/art/art_index.json), the neighbours' paint made clear; nothing generated, scaled or repainted. The carried layouts lay the planning's cached picture of this body whole in the Stable's well and its tiles and on Mount won (`art/cache/mount_aurochs.webp`), which the game does not hold: this row is offered for those places (pipeline/art/ui_kit.mjs PLACED), the binding the screens' builder's. THE STABLE'S LARGE WELL AND ITS TILES ARE THIS ONE PICTURE at two sizes in the planning's layouts; the plan's screen asks more of the well in time (game-plan/SCREENS-menus.md l.343: \"keep the stall and its big mount painting\"; l.529: \"its mount turns on the stall's floor\"), which no picture drawn yet gives.",
+      "original": "portraits/picture.mount_aurochs.png",
+      "take": "original/picked/Dusk Knight - Approved - MO2-2 - Aurochs top middle of five on sheet MO2 - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO2-2 - Aurochs top middle of five on sheet MO2 - 1672x941.png",
+      "take_sha256": "9de5437e07ef0c5724a7655e11dc9ca897fb3007481c53a7d19acfd7ae32fb53",
+      "size": [
+        539,
+        403
+      ],
+      "sha256": "607b146a1deaf2263fa11d8245b42c40709e3a5540cabe087ead96bac31f4f85"
+    },
+    "portrait.mount_aurochs": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The Aurochs's head portrait for a tile of the Loadout: a WORKING PICTURE, NOT APPROVED (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"THE PORTRAITS of the riders tile and the nine mounts tiles ... Cuts of approved pictures as working pictures, no take without my word\"). No portrait was ever drawn as a portrait (the planning's own word, art_index.json `portrait_rule`; the layouts' note: \"STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait\"). A square of the body (the approved MO2-2), pixel for pixel, by portraits/make.py: around the head as the carried layouts' own crops give it (READ on the layouts, not typed), the head's longer side over 1 - 2 * OUTER so that a tile that cuts the outer tenth cuts no head (the screens' builder's ask of 9:25 AM MT); clear where the square passes the body's edge. `head` is the head's box [x, y, w, h] in px of this picture (portraits/portraits.json), for a painter that would lay the head whole in a tile of any shape: the iPad's tiles at the plain size of the words are 1.7 times as wide as high, and a square laid to cover there shows its middle 59 of 100 rows.",
+      "head": [
+        20,
+        23,
+        156,
+        149
+      ],
+      "original": "portraits/portrait.mount_aurochs.png",
+      "take": "original/picked/Dusk Knight - Approved - MO2-2 - Aurochs top middle of five on sheet MO2 - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO2-2 - Aurochs top middle of five on sheet MO2 - 1672x941.png",
+      "take_sha256": "9de5437e07ef0c5724a7655e11dc9ca897fb3007481c53a7d19acfd7ae32fb53",
+      "size": [
+        195,
+        195
+      ],
+      "sha256": "525564bd265c349da38a7b66c89ef20d83a3c9694df9d4354353b9762ea6a823"
+    },
+    "picture.mount_sabre_cat": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The Sabre Cat's body whole on clear, the knight riding it as drawn: a WORKING PICTURE, NOT APPROVED AS A CUT (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"Cuts of approved pictures as working pictures, no take without my word\"). A cut of the approved MO9-3, pixel for pixel, by portraits/make.py: the planning record's own box of it (portraits/bodies.json, the row `mount_sabre_cat` of research/round7/compose/art/art_index.json), the neighbours' paint made clear; nothing generated, scaled or repainted. The carried layouts lay the planning's cached picture of this body whole in the Stable's well and its tiles and on Mount won (`art/cache/mount_sabre_cat.webp`), which the game does not hold: this row is offered for those places (pipeline/art/ui_kit.mjs PLACED), the binding the screens' builder's. THE STABLE'S LARGE WELL AND ITS TILES ARE THIS ONE PICTURE at two sizes in the planning's layouts; the plan's screen asks more of the well in time (game-plan/SCREENS-menus.md l.343: \"keep the stall and its big mount painting\"; l.529: \"its mount turns on the stall's floor\"), which no picture drawn yet gives.",
+      "original": "portraits/picture.mount_sabre_cat.png",
+      "take": "original/picked/Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png",
+      "take_sha256": "0c7ca93848c70d5e952e9100f465966ca38a4eec6bbc17747de2b36255ed4a69",
+      "size": [
+        495,
+        400
+      ],
+      "sha256": "40800a224f73c27a2f82a00dd79faa50265c24cd9cd3dcdc7e1fe944661d7497"
+    },
+    "portrait.mount_sabre_cat": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The Sabre Cat's head portrait for a tile of the Loadout: a WORKING PICTURE, NOT APPROVED (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"THE PORTRAITS of the riders tile and the nine mounts tiles ... Cuts of approved pictures as working pictures, no take without my word\"). No portrait was ever drawn as a portrait (the planning's own word, art_index.json `portrait_rule`; the layouts' note: \"STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait\"). A square of the body (the approved MO9-3), pixel for pixel, by portraits/make.py: around the head as the carried layouts' own crops give it (READ on the layouts, not typed), the head's longer side over 1 - 2 * OUTER so that a tile that cuts the outer tenth cuts no head (the screens' builder's ask of 9:25 AM MT); clear where the square passes the body's edge. `head` is the head's box [x, y, w, h] in px of this picture (portraits/portraits.json), for a painter that would lay the head whole in a tile of any shape: the iPad's tiles at the plain size of the words are 1.7 times as wide as high, and a square laid to cover there shows its middle 59 of 100 rows.",
+      "head": [
+        21,
+        17,
+        129,
+        136
+      ],
+      "original": "portraits/portrait.mount_sabre_cat.png",
+      "take": "original/picked/Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png",
+      "take_sha256": "0c7ca93848c70d5e952e9100f465966ca38a4eec6bbc17747de2b36255ed4a69",
+      "size": [
+        170,
+        170
+      ],
+      "sha256": "d36e087847a30857cb531b65dc193088528bd8ae9ee4a2e7db71fc4c7810b9b9"
+    },
+    "picture.mount_war_bear": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The War Bear's body whole on clear, the knight riding it as drawn: a WORKING PICTURE, NOT APPROVED AS A CUT (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"Cuts of approved pictures as working pictures, no take without my word\"). A cut of the approved MO5-3, pixel for pixel, by portraits/make.py: the planning record's own box of it (portraits/bodies.json, the row `mount_war_bear` of research/round7/compose/art/art_index.json), the neighbours' paint made clear; nothing generated, scaled or repainted. The carried layouts lay the planning's cached picture of this body whole in the Stable's well and its tiles and on Mount won (`art/cache/mount_war_bear.webp`), which the game does not hold: this row is offered for those places (pipeline/art/ui_kit.mjs PLACED), the binding the screens' builder's. THE STABLE'S LARGE WELL AND ITS TILES ARE THIS ONE PICTURE at two sizes in the planning's layouts; the plan's screen asks more of the well in time (game-plan/SCREENS-menus.md l.343: \"keep the stall and its big mount painting\"; l.529: \"its mount turns on the stall's floor\"), which no picture drawn yet gives.",
+      "original": "portraits/picture.mount_war_bear.png",
+      "take": "original/picked/Dusk Knight - Approved - MO5-3 - War Bear ivory white option 3 of 3 on sheet MO5 - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO5-3 - War Bear ivory white option 3 of 3 on sheet MO5 - 1672x941.png",
+      "take_sha256": "c8afbf007a6a180e53e3bfed033370c7d5b13b08e2d285d4db9a01d6caf9d2c5",
+      "size": [
+        506,
+        437
+      ],
+      "sha256": "067f4835083abf1d476c0374551c59fdcf724cd51c61606f15fd966cbb27dabb"
+    },
+    "portrait.mount_war_bear": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The War Bear's head portrait for a tile of the Loadout: a WORKING PICTURE, NOT APPROVED (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"THE PORTRAITS of the riders tile and the nine mounts tiles ... Cuts of approved pictures as working pictures, no take without my word\"). No portrait was ever drawn as a portrait (the planning's own word, art_index.json `portrait_rule`; the layouts' note: \"STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait\"). A square of the body (the approved MO5-3), pixel for pixel, by portraits/make.py: around the head as the carried layouts' own crops give it (READ on the layouts, not typed), the head's longer side over 1 - 2 * OUTER so that a tile that cuts the outer tenth cuts no head (the screens' builder's ask of 9:25 AM MT); clear where the square passes the body's edge. `head` is the head's box [x, y, w, h] in px of this picture (portraits/portraits.json), for a painter that would lay the head whole in a tile of any shape: the iPad's tiles at the plain size of the words are 1.7 times as wide as high, and a square laid to cover there shows its middle 59 of 100 rows.",
+      "head": [
+        21,
+        35,
+        167,
+        140
+      ],
+      "original": "portraits/portrait.mount_war_bear.png",
+      "take": "original/picked/Dusk Knight - Approved - MO5-3 - War Bear ivory white option 3 of 3 on sheet MO5 - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO5-3 - War Bear ivory white option 3 of 3 on sheet MO5 - 1672x941.png",
+      "take_sha256": "c8afbf007a6a180e53e3bfed033370c7d5b13b08e2d285d4db9a01d6caf9d2c5",
+      "size": [
+        209,
+        209
+      ],
+      "sha256": "552871d9e83cabddc1ef9c56fff1e0bfac3fe23f5a2094183576a1f800cf0f04"
+    },
+    "picture.mount_wingless_drake": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The Wingless Drake's body whole on clear, the knight riding it as drawn: a WORKING PICTURE, NOT APPROVED AS A CUT (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"Cuts of approved pictures as working pictures, no take without my word\"). A cut of the approved MO14-2, pixel for pixel, by portraits/make.py: the planning record's own box of it (portraits/bodies.json, the row `mount_wingless_drake` of research/round7/compose/art/art_index.json), the neighbours' paint made clear; nothing generated or repainted; REDUCED ONCE, whole, to 0.4247 of its size (the picture holds this one figure, several times a body of a sheet of six: portraits/make.py `fit`, the largest body of a sheet), nothing enlarged. The carried layouts lay the planning's cached picture of this body whole in the Stable's well and its tiles and on Mount won (`art/cache/mount_wingless_drake.webp`), which the game does not hold: this row is offered for those places (pipeline/art/ui_kit.mjs PLACED), the binding the screens' builder's. THE STABLE'S LARGE WELL AND ITS TILES ARE THIS ONE PICTURE at two sizes in the planning's layouts; the plan's screen asks more of the well in time (game-plan/SCREENS-menus.md l.343: \"keep the stall and its big mount painting\"; l.529: \"its mount turns on the stall's floor\"), which no picture drawn yet gives.",
+      "original": "portraits/picture.mount_wingless_drake.png",
+      "take": "original/picked/Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png",
+      "take_sha256": "cac187e0254ea83d9285146a62b275a977b9907d3cf0fa16dcccc211e83dbb56",
+      "size": [
+        539,
+        390
+      ],
+      "sha256": "21025042290b9e029d8afd1b0c93333505ced7f9cff0073e15edc9dbd75dc951"
+    },
+    "portrait.mount_wingless_drake": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The Wingless Drake's head portrait for a tile of the Loadout: a WORKING PICTURE, NOT APPROVED (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"THE PORTRAITS of the riders tile and the nine mounts tiles ... Cuts of approved pictures as working pictures, no take without my word\"). No portrait was ever drawn as a portrait (the planning's own word, art_index.json `portrait_rule`; the layouts' note: \"STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait\"). A square of the body (the approved MO14-2), by portraits/make.py (the body reduced once to 0.4247 of its size, as its own row says; the square pixel for pixel of that body): around the head as the carried layouts' own crops give it (READ on the layouts, not typed), the head's longer side over 1 - 2 * OUTER so that a tile that cuts the outer tenth cuts no head (the screens' builder's ask of 9:25 AM MT); clear where the square passes the body's edge. `head` is the head's box [x, y, w, h] in px of this picture (portraits/portraits.json), for a painter that would lay the head whole in a tile of any shape: the iPad's tiles at the plain size of the words are 1.7 times as wide as high, and a square laid to cover there shows its middle 59 of 100 rows.",
+      "head": [
+        23,
+        52,
+        190,
+        134
+      ],
+      "original": "portraits/portrait.mount_wingless_drake.png",
+      "take": "original/picked/Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png",
+      "take_sha256": "cac187e0254ea83d9285146a62b275a977b9907d3cf0fa16dcccc211e83dbb56",
+      "size": [
+        238,
+        238
+      ],
+      "sha256": "69dee92b835bbacc2aaeebf3a4de2e50e09710126002268671e2e6d1044e5bbf"
+    },
+    "picture.mount_ninth": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The White Hart's body whole on clear, the knight riding it as drawn: a WORKING PICTURE, NOT APPROVED AS A CUT (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"Cuts of approved pictures as working pictures, no take without my word\"). A cut of the working picture MO15-1, the White Hart (LR233; not an approved picture), pixel for pixel, by portraits/make.py: the planning record's own box of it (portraits/bodies.json, the row `mount_ninth` of research/round7/compose/art/art_index.json), the neighbours' paint made clear; nothing generated or repainted; REDUCED ONCE, whole, to 0.3812 of its size (the picture holds this one figure, several times a body of a sheet of six: portraits/make.py `fit`, the largest body of a sheet), nothing enlarged. The carried layouts lay the planning's cached picture of this body whole in the Stable's well and its tiles and on Mount won (`art/cache/mount_ninth.webp`), which the game does not hold: this row is offered for those places (pipeline/art/ui_kit.mjs PLACED), the binding the screens' builder's. THE STABLE'S LARGE WELL AND ITS TILES ARE THIS ONE PICTURE at two sizes in the planning's layouts; the plan's screen asks more of the well in time (game-plan/SCREENS-menus.md l.343: \"keep the stall and its big mount painting\"; l.529: \"its mount turns on the stall's floor\"), which no picture drawn yet gives.",
+      "original": "portraits/picture.mount_ninth.png",
+      "take": "original/picked/Rouge lite Game - Round 5 MO15-1 - Clean - 1515x1038.webp",
+      "take_from": "references/drafts/round-5/clean/Rouge lite Game - Round 5 MO15-1 - Clean - 1515x1038.webp",
+      "take_sha256": "9636e0d9f3904046d0b67521efaf6ef3334baf94e4e000eec7b123c4002f58b7",
+      "size": [
+        539,
+        383
+      ],
+      "sha256": "4d783b80c145dd16e7ed05bc1a9c4b4d37c5d28f674e6a23cc3fcfdc508ca217"
+    },
+    "portrait.mount_ninth": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The White Hart's head portrait for a tile of the Loadout: a WORKING PICTURE, NOT APPROVED (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"THE PORTRAITS of the riders tile and the nine mounts tiles ... Cuts of approved pictures as working pictures, no take without my word\"). No portrait was ever drawn as a portrait (the planning's own word, art_index.json `portrait_rule`; the layouts' note: \"STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait\"). A square of the body (the working picture MO15-1, the White Hart (LR233; not an approved picture)), by portraits/make.py (the body reduced once to 0.3812 of its size, as its own row says; the square pixel for pixel of that body): around the head as the carried layouts' own crops give it (READ on the layouts, not typed), the head's longer side over 1 - 2 * OUTER so that a tile that cuts the outer tenth cuts no head (the screens' builder's ask of 9:25 AM MT); clear where the square passes the body's edge. `head` is the head's box [x, y, w, h] in px of this picture (portraits/portraits.json), for a painter that would lay the head whole in a tile of any shape: the iPad's tiles at the plain size of the words are 1.7 times as wide as high, and a square laid to cover there shows its middle 59 of 100 rows.",
+      "head": [
+        41,
+        22,
+        145,
+        181
+      ],
+      "original": "portraits/portrait.mount_ninth.png",
+      "take": "original/picked/Rouge lite Game - Round 5 MO15-1 - Clean - 1515x1038.webp",
+      "take_from": "references/drafts/round-5/clean/Rouge lite Game - Round 5 MO15-1 - Clean - 1515x1038.webp",
+      "take_sha256": "9636e0d9f3904046d0b67521efaf6ef3334baf94e4e000eec7b123c4002f58b7",
+      "size": [
+        227,
+        227
+      ],
+      "sha256": "d9e1695ac6150137ca12625df3d9522997f5ae39680b34a1d33ee930048f88e9"
+    },
+    "picture.mount_gryphon": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The Gryphon's body whole on clear, the knight riding it as drawn: a WORKING PICTURE, NOT APPROVED AS A CUT (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"Cuts of approved pictures as working pictures, no take without my word\"). A cut of the approved MO12-3, pixel for pixel, by portraits/make.py: the planning record's own box of it (portraits/bodies.json, the row `mount_gryphon` of research/round7/compose/art/art_index.json), the neighbours' paint made clear; nothing generated, scaled or repainted. The carried layouts lay the planning's cached picture of this body whole in the Stable's well and its tiles and on Mount won (`art/cache/mount_gryphon.webp`), which the game does not hold: this row is offered for those places (pipeline/art/ui_kit.mjs PLACED), the binding the screens' builder's. THE STABLE'S LARGE WELL AND ITS TILES ARE THIS ONE PICTURE at two sizes in the planning's layouts; the plan's screen asks more of the well in time (game-plan/SCREENS-menus.md l.343: \"keep the stall and its big mount painting\"; l.529: \"its mount turns on the stall's floor\"), which no picture drawn yet gives.",
+      "original": "portraits/picture.mount_gryphon.png",
+      "take": "original/picked/Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png",
+      "take_sha256": "2dbba21461f54e0ef26d4f674cc44387bcc52c5f6d1a7fc1a4161b7fe9d3ef49",
+      "size": [
+        523,
+        411
+      ],
+      "sha256": "4136dc1367c9597930344eb98abe90be2b72b584c1685266b470f19f6f825a1d"
+    },
+    "portrait.mount_gryphon": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "O1502. The Gryphon's head portrait for a tile of the Loadout: a WORKING PICTURE, NOT APPROVED (the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"THE PORTRAITS of the riders tile and the nine mounts tiles ... Cuts of approved pictures as working pictures, no take without my word\"). No portrait was ever drawn as a portrait (the planning's own word, art_index.json `portrait_rule`; the layouts' note: \"STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait\"). A square of the body (the approved MO12-3), pixel for pixel, by portraits/make.py: around the head as the carried layouts' own crops give it (READ on the layouts, not typed), the head's longer side over 1 - 2 * OUTER so that a tile that cuts the outer tenth cuts no head (the screens' builder's ask of 9:25 AM MT); clear where the square passes the body's edge. `head` is the head's box [x, y, w, h] in px of this picture (portraits/portraits.json), for a painter that would lay the head whole in a tile of any shape: the iPad's tiles at the plain size of the words are 1.7 times as wide as high, and a square laid to cover there shows its middle 59 of 100 rows.",
+      "head": [
+        18,
+        19,
+        141,
+        140
+      ],
+      "original": "portraits/portrait.mount_gryphon.png",
+      "take": "original/picked/Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png",
+      "take_sha256": "2dbba21461f54e0ef26d4f674cc44387bcc52c5f6d1a7fc1a4161b7fe9d3ef49",
+      "size": [
+        177,
+        177
+      ],
+      "sha256": "988af365e94c10eb8b818d948b14df321ed5a21cc93bc82953c81a427b852356"
     },
     "icon.arrow": {
       "kind": "glyph",
