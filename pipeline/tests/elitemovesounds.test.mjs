@@ -1,0 +1,134 @@
+// The sound of an elite form's move (views.eliteMoveSounds): the rate against the plan's own line, each card
+// against its heading in the plan, each line against the line of the regular's move it is made of, and each
+// fault stopping the reader by name. No name of a card and no number is typed here: every expected one is read
+// from the plan's text and from the made data, and every fault is made from them.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { loadData, recordText } from './helpers.mjs';
+import { readEliteMoveSounds, EliteMoveSoundError, ELITE_MOVE_SOUNDS_HEADER } from '../lib/elitemovesounds.mjs';
+import { parseTsv } from '../lib/util.mjs';
+
+const views = loadData('views.json');
+const prov = loadData('provenance/views.json');
+const triggers = loadData('sound-triggers.json');
+const ends = loadData('sound-ends.json');
+const wherePath = 'pipeline/elite-move-sounds.where.tsv';
+const whereText = fs.readFileSync(path.join(import.meta.dirname, '..', '..', wherePath), 'utf8');
+const W = Object.fromEntries(parseTsv(whereText).rows.map((r) => [r.cells[0], r.cells[1]]));
+const behaviours = prov.behaviourAttacks.behaviourField.lines;
+const p = prov.eliteMoveSounds ?? {};
+const soundPlan = { path: p.file, text: p.file ? recordText(p.file) : '' };
+const cardsPlan = { path: p.cardsFile, text: p.cardsFile ? recordText(p.cardsFile) : '' };
+const made = ({ w = whereText, sound = soundPlan, cards = cardsPlan, b = behaviours, t = triggers, loops = ends.loops } = {}) => readEliteMoveSounds({ path: wherePath, text: w }, sound, cards, b, t, loops);
+const copy = (x) => JSON.parse(JSON.stringify(x));
+
+test('elite move sounds: the view is what the reader makes of the plan and the sound triggers; the rate stands in figures on the line of the rule; every card stands on its heading, after the card of the regular\'s move, under its behaviour', () => {
+  const view = views.eliteMoveSounds;
+  assert.ok(view, 'views.eliteMoveSounds is not made');
+  const m = made();
+  assert.deepEqual(m.value, view);
+  assert.deepEqual(m.provenance, p);
+  assert.deepEqual(parseTsv(whereText).header, ELITE_MOVE_SOUNDS_HEADER);
+  const rule = soundPlan.text.split('\n')[p.line - 1];
+  assert.ok(rule.includes(W.rule));
+  assert.ok(rule.includes(p.words));
+  assert.equal(p.words, W.rate.replace('<n>', String(view.rate)));
+  assert.equal(p.where, wherePath);
+  const lines = cardsPlan.text.split('\n');
+  assert.ok(view.order.length >= 1);
+  assert.deepEqual(Object.keys(view.cards).sort(), [...view.order].sort());
+  for (const card of view.order) {
+    const c = view.cards[card], at = p.cards[card];
+    assert.ok(lines[at.line - 1].endsWith(` ${card}`) && lines[at.line - 1].startsWith('#'), card);
+    assert.ok(lines[at.regularLine - 1].endsWith(` ${c.regular}`) && lines[at.regularLine - 1].startsWith('#'), card);
+    assert.ok(lines[at.behaviourLine - 1].endsWith(` ${c.behaviour}`), card);
+    assert.ok(at.behaviourLine < at.regularLine && at.regularLine < at.line, card);
+    // no heading of a card stands between the regular's and the elite's
+    const depth = lines[at.line - 1].split(' ')[0];
+    assert.equal(lines.slice(at.regularLine, at.line - 1).filter((l) => l.startsWith(`${depth} `)).length, 0, card);
+    assert.ok(card.startsWith(`${c.attack}, `) && c.regular.startsWith(`${c.regularAttack}, `), card);
+    assert.ok(card.slice(c.attack.length).split(/[ ,]+/).includes(W.elite), card);
+    assert.ok(!c.regular.slice(c.regularAttack.length).split(/[ ,]+/).includes(W.elite), card);
+  }
+  // every heading of the cards' file that bears the word after its attack is a card of the view
+  const elite = lines.filter((l) => /^#{1,6} /.test(l) && l.includes(', ') && l.slice(l.indexOf(', ')).split(/[ ,]+/).includes(W.elite)).map((l) => l.replace(/^#+ /, ''));
+  assert.deepEqual(elite, view.order);
+});
+
+test('elite move sounds: every line is a line of the regular\'s move with the elite card\'s attack in its place, none is missing, and the sound triggers themselves hold no line of it; the plan\'s own count agrees', () => {
+  const view = views.eliteMoveSounds;
+  assert.ok(view, 'views.eliteMoveSounds is not made');
+  const byRegular = new Map(view.order.map((c) => [view.cards[c].regularAttack, view.cards[c]]));
+  const expected = {};
+  for (const [cue, list] of Object.entries(triggers.cues)) for (const l of list) {
+    const parts = l.key.split(triggers.join);
+    if (l.trigger !== W.trigger || !byRegular.has(parts[1])) continue;
+    (expected[cue] ??= []).push({ trigger: l.trigger, key: [parts[0], byRegular.get(parts[1]).attack, ...parts.slice(2)].join(triggers.join) });
+  }
+  assert.deepEqual(view.cues, expected);
+  const all = Object.values(view.cues).flat();
+  assert.equal(all.length, view.counts.lines);
+  assert.ok(all.length > 0);
+  for (const [cue, list] of Object.entries(view.cues)) {
+    assert.ok(!ends.loops.includes(cue), cue);
+    for (const l of list) assert.ok(!triggers.cues[cue].some((had) => had.trigger === l.trigger && had.key === l.key), `${cue} ${l.key}`);
+  }
+  for (const card of view.order) {
+    const c = view.cards[card];
+    assert.equal(c.lines, all.filter((l) => l.key.split(triggers.join)[1] === c.attack).length, card);
+    const named = Object.values(triggers.cues).flat().some((l) => l.trigger === W.trigger && l.key.split(triggers.join)[1] === c.attack);
+    assert.equal(c.ownSound, named, card);
+  }
+  // the plan's count on the rule's line
+  const rule = soundPlan.text.split('\n')[p.line - 1];
+  const said = rule.match(new RegExp(W.count.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replaceAll('<n>', '(\\d+)'))).slice(1).map(Number);
+  assert.equal(said[1], view.counts.cards + view.counts.giantCards);
+  assert.equal(said[2], view.counts.ownSounds);
+  assert.equal(said[0], said[1] - said[2]);
+});
+
+test('elite move sounds: a table of other columns, a row twice or missing, a number typed in the table, a rule that no longer reads so, a rate that is gone, a count that no longer agrees, an elite card that opens its behaviour or follows another, a regular\'s cue that loops, and a plan with no elite card each stop the reader by name', () => {
+  assert.ok(views.eliteMoveSounds, 'views.eliteMoveSounds is not made');
+  const view = views.eliteMoveSounds;
+  const fails = (run, re) => assert.throws(run, (e) => e instanceof EliteMoveSoundError && re.test(e.message), String(re));
+  const rate = String(view.rate);
+  fails(() => made({ w: whereText.replace('what\twords\twhy', 'what\twords') }), /the header must be/);
+  fails(() => made({ w: whereText + `elite\t${W.elite}\tagain\n` }), /stands twice/);
+  fails(() => made({ w: whereText.split('\n').filter((l) => !l.startsWith('rate\t')).join('\n') }), /holds no row "rate"/);
+  fails(() => made({ w: whereText.replace(`rate\t${W.rate}\t`, `rate\t${W.rate.replace('<n>', rate)}\t`) }), /names 0 places of a number/);
+  fails(() => made({ w: whereText.replace(`rate\t${W.rate}\t`, `rate\t${W.rate} ${rate}\t`) }), /holds a number/);
+  fails(() => made({ w: whereText.replace(`trigger\t${W.trigger}\t`, 'trigger\tnoSuchTrigger\t') }), /is no trigger of the sound's list/);
+  fails(() => made({ sound: { ...soundPlan, text: soundPlan.text.replace(W.rule, 'the elite form sounds as it will') } }), /stand 0 times in/);
+  fails(() => made({ sound: { ...soundPlan, text: `${soundPlan.text}\n- Again: ${W.rule}.\n` } }), /stand 2 times in/);
+  fails(() => made({ sound: { ...soundPlan, text: soundPlan.text.replace(p.words, 'a slower playback, about') } }), /stand 0 times on .*the line of the rule/);
+  // the plan's count: one card more that adds a sound of its own, by a line of the triggers
+  const quiet = view.order.find((c) => !view.cards[c].ownSound);
+  const t2 = copy(triggers);
+  const anyCue = Object.keys(t2.cues).find((cue) => !view.cues[cue]);
+  t2.cues[anyCue].push({ trigger: W.trigger, key: [triggers.any, view.cards[quiet].attack, 'tell'].join(triggers.join) });
+  fails(() => made({ t: t2 }), /cards that add a sound of their own/);
+  // one elite card fewer in the cards' file than the line counts
+  const b2 = copy(behaviours);
+  const withOne = Object.keys(b2).find((k) => b2[k].cards.includes(quiet));
+  b2[withOne].cards = b2[withOne].cards.filter((c) => c !== quiet);
+  fails(() => made({ b: b2 }), /elite and giant cards of the behaviours file/);
+  // an elite card that opens its behaviour, and one that follows another
+  const b3 = copy(behaviours);
+  b3[withOne].cards = [quiet, ...b3[withOne].cards.filter((c) => c !== quiet)];
+  fails(() => made({ b: b3 }), /opens the behaviour/);
+  const b4 = copy(behaviours);
+  const i = b4[withOne].cards.indexOf(quiet);
+  const other = view.order.find((c) => view.cards[c].behaviour !== view.cards[quiet].behaviour);
+  const from = Object.keys(b4).find((k) => b4[k].cards.includes(other));
+  b4[from].cards = b4[from].cards.filter((c) => c !== other);
+  b4[withOne].cards.splice(i, 0, other);
+  fails(() => made({ b: b4 }), /follows the elite card/);
+  // a regular's cue that loops
+  fails(() => made({ loops: [...ends.loops, Object.keys(view.cues)[0]] }), /is a loop/);
+  // no elite card at all
+  const b5 = copy(behaviours);
+  for (const k of Object.keys(b5)) b5[k].cards = b5[k].cards.filter((c) => !view.order.includes(c));
+  fails(() => made({ b: b5 }), /no card of .* is the card of an elite form/);
+});

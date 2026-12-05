@@ -73,6 +73,8 @@ interface Join { seat: number[]; withers: number[]; poll: number[]; dock: number
 const RIG = rigJson as unknown as {
   gallop: string[]; halt: string[]; states: Record<string, Join>;
   mane: string[]; tail: string[]; cape: string[]; capeHang: string[]; collar: number[];
+  /** The lance's point on the knight's own key, in L from his seat: the key's foremost paint (build-rig.py, `lance_of`). */
+  lance: number[];
   haltTurn: { tail: number; swing: number; cape: number };
   /** The death moment: the horse's rearing keys, the knight's two keys of the fall, and how they play (rig-marks.json, `fall.play`). */
   rear: string[]; fall: string[];
@@ -487,6 +489,68 @@ export function muzzleAt(item: WorldItem, now: number, sinceEnd?: number, p: Rid
   const at = muzzleOf(pose.state);
   if (!at) return null;
   return { x: item.x + pose.dx + at[0]! * pose.width, y: item.y + pose.dy + at[1]!, side: pose.width < 0 ? -1 : 1, key: pose.state };
+}
+
+/**
+ * The lance's point of the knight on one key of the horse he rides (a name of rig.json's `gallop` or `halt`), for
+ * a rider looking right: [L ahead of the rider's place on the ground, L down the screen from it]. It is the
+ * rig's one `lance` (the foremost paint of the knight's own key, from his seat) as he carries it on that key:
+ * lifted by the key's `rise` and leaned by its `lean` about his seat, as the painter lays him. Null for the
+ * rearing keys (he is out of the saddle then) and for a name that is no key of the horse. For a rider looking
+ * left the first is times -1.
+ */
+export function lanceOf(key: string): readonly number[] | null {
+  const join = RIG.states[key];
+  if (!join || !(RIG.gallop.includes(key) || RIG.halt.includes(key))) return null;
+  const cos = Math.cos(join.lean), sin = Math.sin(join.lean);
+  return [join.seat[0]! + RIG.lance[0]! * cos - RIG.lance[1]! * sin, join.seat[1]! - join.rise + RIG.lance[0]! * sin + RIG.lance[1]! * cos];
+}
+
+/** The lance's point of the knight as it is drawn on a tick; see `lanceAt`. */
+export interface Lance {
+  /** Where the foremost paint of his lance is laid, in the world's L (y down the screen, over his place on the ground). */
+  x: number;
+  y: number;
+  /** The side the lance looks to: 1 to the right, -1 to the left. */
+  side: 1 | -1;
+  /** The key of the horse he rides on that tick. */
+  key: string;
+}
+
+/**
+ * Where the point of the knight's lance is drawn on a tick (work/OWED.md O1175, asked by the effects' painter:
+ * `no part of the tree says where the lance's point is in each facing`; the lead's order of Dec 4, 2026, 8:40 PM
+ * MT). `item` is the rider's own item, `now` the sink's tick, `sinceEnd` the sink's own in the death moment: the
+ * same three the rider's painter reads, and the point is on the knight it lays with them. It reads the item and
+ * changes nothing, keeps no memory and reads no clock.
+ *  - HE HAS TWO FACINGS, to the right and to the left, and one key with his lance, mirrored for the left: the
+ *    lance looks level ahead of him on the side he faces and is never turned up or down the screen.
+ *  - At a gallop and at a halt: the point as he carries it on the key of the horse laid on that tick. It moves
+ *    from key to key with his lift and his lean, so a thing that begins at the point asks on every tick.
+ *  - ON THE TICK HIS FACING CHANGES he is laid mirrored, whole (the data's `facing_flip_s` is 0, BUILD-38), and
+ *    the point stands on his other side at the same height on that one tick: a jump of twice its reach ahead.
+ *    (For a flip of any ticks the point follows the squashed width, as his key does.)
+ *  - A hit throws his picture and the point with it (`rider_hit_recoil_L`); his place on the ground stays.
+ *  - Null IN THE DEATH MOMENT (`state` 'down'): he is out of the saddle, his key with the lance is not laid (the
+ *    lance falls with him in the fall's own keys), and the rules fire nothing then.
+ *  - Null for the item of the safety's ring (`form` SAFETY_RING), which lays no knight.
+ * The rules root the lance's lane at his place on the ground and aim it by his facing alone
+ * (src/sim/weapons/knight_lance.ts); this point is where the painted lance ends, and is no part of the hit.
+ */
+export function lanceAt(item: WorldItem, now: number, sinceEnd?: number, p: RiderPlan = riderPlan()): Lance | null {
+  if (item.form === SAFETY_RING) return null;
+  const pose = poseAt(item, now, p, undefined, sinceEnd);
+  const join = RIG.states[pose.state];
+  if (pose.fall !== null || !join || lanceOf(pose.state) === null) return null;
+  // as the painter lays his key: on his seat, as wide as the turn's share (mirrored for the left), then turned by the lean on his side
+  const w = pose.width, side = w < 0 ? -1 : 1;
+  const cos = Math.cos(join.lean), sin = Math.sin(join.lean) * side;
+  const ahead = RIG.lance[0]! * w, down = RIG.lance[1]!;
+  return {
+    x: item.x + pose.dx + join.seat[0]! * w + ahead * cos - down * sin,
+    y: item.y + pose.dy + join.seat[1]! - join.rise + ahead * sin + down * cos,
+    side, key: pose.state,
+  };
 }
 
 export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(), m: RiderMoment = momentOf(item), sinceEnd?: number): RiderPose {
