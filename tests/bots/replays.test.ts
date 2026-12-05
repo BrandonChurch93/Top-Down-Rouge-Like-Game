@@ -6,6 +6,8 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ReplayFile } from '../../src/sim/contract/index';
 import { RIDER_NAMES } from '../../bots/plan';
+import { readReplayLines } from '../../bots/record';
+import { data } from './files';
 import { PACK_MS } from './limits';
 
 const FOLDER = path.resolve(__dirname, '../../replays');
@@ -37,5 +39,38 @@ describe('the committed replays', () => {
     expect(line).toContain(replay.end!.route);
     // A run started from the riders' command never has the model's way on unless the line says so.
     expect(line.includes("the model's way")).toBe(replay.start.modelWay === true);
+  }, PACK_MS);
+
+  // What a line asks of the player beside the rider's own play (bots/record.ts: the Revive bought, the pauses, the
+  // stick let go after the rise), read in the file's own start and inputs.
+  it.each(names.map((n) => [n]))('%s: what its line asks more is what the file holds', (name) => {
+    const replay = JSON.parse(fs.readFileSync(path.join(FOLDER, name), 'utf8')) as ReplayFile;
+    const asked = readReplayLines(readme).find((l) => l.file === name)!;
+    // The Revive is the all-upgrades rider's by his start; another rider holds it only where the line says so.
+    expect(replay.start.purchases.revive).toBe(asked.revive || asked.rider === 'all');
+    const opened = replay.inputs.filter((input) => input.type === 'pause');
+    const left = replay.inputs.filter((input) => input.type === 'resume');
+    expect(opened.length).toBe(asked.pauses.length);
+    expect(left.length).toBe(asked.pauses.length);
+    asked.pauses.forEach((pause, i) => expect(left[i]!.tick - opened[i]!.tick).toBe(pause.forS * data.stepHz));
+    const rises = replay.inputs.filter((input) => input.type === 'prompt' && input.prompt === 'revive' && input.rise);
+    if (asked.rises !== null) expect(rises.length).toBe(asked.rises);
+    // The Revive prompt read: the rise is answered that many seconds of calls after the prompt's own checkpoint.
+    if (asked.promptS !== null) {
+      const shown = replay.checkpoints.filter((c) => c.why === 'revivePrompt');
+      expect(shown.length).toBe(rises.length);
+      // The checkpoint is written in the call that opens the prompt, and the first call that finds it open is the next: the answer comes no sooner than the seconds asked after that checkpoint.
+      rises.forEach((rise, i) => expect(rise.tick - shown[i]!.gateTick).toBeGreaterThanOrEqual(asked.promptS! * data.stepHz));
+    }
+    if (asked.letGo) {
+      // From the rise on: one steer at rest, and no other.
+      const after = replay.inputs.filter((input) => input.type === 'steer' && input.tick > rises[0]!.tick);
+      expect(after.map((input) => (input.type === 'steer' ? [input.x, input.y] : null))).toEqual([[0, 0]]);
+    }
+    // "Before its first hand", where a line's words say so: the first Pause is opened before the first card is picked.
+    if (asked.proves.includes('before its first hand')) {
+      const firstPick = replay.inputs.find((input) => input.type === 'pick')!;
+      expect(opened[0]!.tick).toBeLessThan(firstPick.tick);
+    }
   }, PACK_MS);
 });
