@@ -45,7 +45,7 @@ import { shapeTouches } from '../../../sim/enemies/hand';
 import { attackAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
-import { eliteLines, frozenOf, regularBody, regularPainter } from '../regular';
+import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
 import { bodyOfPlan, cardCooldownS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
@@ -1329,14 +1329,44 @@ function leveredEdge(name: string, share: number): Texture | null {
 }
 
 /**
+ * THE VETERAN RING'S LEVER (the lead's order of Dec 4, 2026, 10:49 PM MT, for Brandon's eye: "A SHEET AND NOTHING BUILT ... three ways
+ * side by side: (1) as built, the gold rim then the bone-white ring; (2) the second ring in the rim's own gold in place of the
+ * bone-white ...; (3) the bone-white ring at half its strength. ... No code of the game moves for it"). THE PAGE'S OWN, NOT BUILT:
+ * `built` the game's own lay; `gold` the ring's light line in the rim's gold (../plan.ts, eliteRim, by name); `half` the light line
+ * mixed half and half with the ring's own dark line, which lies under it (a line at half its strength over its dark, as the pale
+ * line's strength is a share of its coverage: assets-src/<part>/derive.py). The dark lines, the rim and every reach stay the game's.
+ */
+type RingHow = 'built' | 'gold' | 'half';
+/** The colour the veteran ring's light line is laid in under each word of the lever. */
+function ringLightAs(how: RingHow): number {
+  const ring = veteranRing();
+  return how === 'gold' ? eliteRim().goldRgb : how === 'half' ? mixRgb(ring.lightRgb, ring.darkRgb, HALF_UNIT) : ring.lightRgb;
+}
+/** What a sheet of the ring's lever says of the lines, every value the plan's by its name (../plan.ts): the colours, the widths in px, and the light line's colour under each word. */
+function ringLines(): { rim: { goldRgb: number; darkRgb: number; goldPx: number; darkPx: number }; ring: { lightRgb: number; darkRgb: number; lightPx: number; darkPx: number; fromLevel: number }; edgeDarkRgb: number; lightAs: Record<RingHow, number> } {
+  const rim = eliteRim(), ring = veteranRing();
+  return {
+    rim: { goldRgb: rim.goldRgb, darkRgb: rim.darkRgb, goldPx: rim.goldPx, darkPx: rim.darkPx },
+    ring: { lightRgb: ring.lightRgb, darkRgb: ring.darkRgb, lightPx: ring.lightPx, darkPx: ring.darkPx, fromLevel: ring.fromLevel },
+    edgeDarkRgb: edgeAndShadow().darkRgb,
+    lightAs: { built: ringLightAs('built'), gold: ringLightAs('gold'), half: ringLightAs('half') },
+  };
+}
+
+/**
  * LIVING BODIES ON A FLOOR with the outline's lever: each of `bodies` (a painted body of the bodies' painter by its part or id, or a big
  * one of the giants' painter by its look; `x`, `y` in L, `facing`, its `id`) as its own painter lays it free at tick 0, in the order
  * given, at `px` pixels a L. `floor`: a PNG's data address laid about the still's middle, or the words `black`, `white` (a flat ground:
  * a proof reads a still's own coverage from the two). `parts`: which pictures are laid, `s` the contact shadow, `b` the body's own
  * (its keys, an elite's rim), `e` the outline's frames; a measure's stills lay one or two of them. The stills of one list of bodies are
- * of one size whatever the lever and the parts: the room is the list's as built.
+ * of one size whatever the lever and the parts: the room is the list's as built. A body named `veteran` carries the veteran's bit
+ * on its item, as the scene sets it from the land's level of a veteran on; `ring`: the veteran ring's lever (RingHow).
  */
-async function outlineStill(bodies: { look: string; form: string; x: number; y: number; id?: number; facing?: 1 | -1 }[], px: number, floor: string, win: StripWindow, how: OutlineHow, parts = 'sbe'): Promise<{ url: string; width: number; height: number; place: { x: number; y: number }; edges: number; frames: string[] }> {
+async function outlineStill(bodies: { look: string; form: string; x: number; y: number; id?: number; facing?: 1 | -1; veteran?: boolean }[], px: number, floor: string, win: StripWindow, how: OutlineHow, parts = 'sbe', ring: RingHow = 'built'): Promise<{ url: string; width: number; height: number; place: { x: number; y: number }; edges: number; frames: string[]; ringLays: number }> {
+  const bit = veteranBit();
+  if (bit === 0 && bodies.some((b) => b.veteran === true)) throw new Error('the world\'s flags carry no veteran bit: no item can say a veteran');
+  const ringLight = veteranRing().lightRgb, ringAs = ringLightAs(ring);
+  let ringLays = 0;
   const painters = bodies.map((b) => {
     const big = BIG_LINES.find((l) => l.look === b.look && l.form === b.form);
     const small = big ? null : BODIES.find((x) => (x.part === b.look || x.id === b.look) && x.forms.includes(b.form)) ?? null;
@@ -1352,7 +1382,7 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
   } as unknown as WorldSink);
   const itemOf = (n: number, ox: number, oy: number): WorldItem => {
     const b = bodies[n]!;
-    return { kind: 'enemy', id: b.id ?? n, x: ox + b.x, y: oy + b.y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: b.facing ?? 1, look: painters[n]!.look, form: b.form, t: 0, value: 1, flags: 0 } as WorldItem;
+    return { kind: 'enemy', id: b.id ?? n, x: ox + b.x, y: oy + b.y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: b.facing ?? 1, look: painters[n]!.look, form: b.form, t: 0, value: 1, flags: b.veteran === true ? bit : 0 } as WorldItem;
   };
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   const reach = (x: number, y: number, r: number): void => { x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r); };
@@ -1386,19 +1416,23 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
     const t = edge ? leveredEdge(name, share) : frame(name);
     if (!t) return;
     if (edge) edges++;
+    // THE RING'S LEVER: the veteran ring's light line is the body's white shape laid in the ring's light colour (../regular.ts,
+    // eliteLines): the page lays the same shape at the same place in the colour the lever names, and counts what it laid so
+    const ringLine = name.includes('/flash-') && tint === ringLight;
+    if (ringLine) ringLays++;
     const s = new Sprite(t);
     s.anchor.set(ax, ay);
     s.position.set(x * px, y * px);
     s.scale.set((sx * px) / t.width, (sy * px) / t.height);
     s.rotation = rot;
-    s.tint = tint;
+    s.tint = ringLine ? ringAs : tint;
     s.alpha = alpha;
     row.addChild(s);
     if (!edge && !shadow && !name.includes('/flash-')) frames.push(name);
   }) as WorldSink['picture'];
   for (let n = 0; n < bodies.length; n++) painters[n]!.painter(itemOf(n, at.x, at.y), sinkOf(picture, () => { throw new Error('a free body laid a shape: the outline\'s still lays pictures alone'); }));
   app.renderer.render(app.stage);
-  return { url: alone.toDataURL('image/png'), width: w, height: h, place: { x: at.x * px, y: at.y * px }, edges, frames };
+  return { url: alone.toDataURL('image/png'), width: w, height: h, place: { x: at.x * px, y: at.y * px }, edges, frames, ringLays };
 }
 /** How far a body walks in one tick at its own pace of the plan, in L: its roster's gait (../plan.ts, bodyOfPlan) by the setting speed_<gait>. */
 function thawStepL(id: string, elite: boolean): number {
@@ -1422,7 +1456,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, standIn, where, show, png,
+  load, floorOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
