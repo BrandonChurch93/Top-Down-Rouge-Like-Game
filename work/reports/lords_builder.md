@@ -3,7 +3,7 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
-## Rev 34, O132 (THE SOFT SHOVE OF A LORD'S BODY) AND R113'S PART OF THE LORDS (enemyHit.from), branch agent/lords-shove (this section is the commit above 4da69d0cd3ee0b88cc48a336223c51ef47dd63cf), Dec 4, 2026, 5:49 PM MT
+## Rev 34, O132 (THE SOFT SHOVE OF A LORD'S BODY) AND R113'S PART OF THE LORDS (enemyHit.from), branch agent/lords-shove (this section is the commit above 223f70fb27b629520e325616857df4b863e6cb28), Dec 4, 2026, 6:30 PM MT
 
 THE ORDERS (the lead, 3:33 PM MT): "O132, the soft shove of the lord's body (the frame's read of
 rider.shoveWay; the rider's side landed long ago). RULED ... no lord's card changes; a lord who steps onto the
@@ -95,7 +95,25 @@ hit of the knight's, whatever its request holds (the contract's README, "The pla
   event can move no hash; and no stored ride is of a lord's fight with a Sapper in it (UNKNOWN beyond the
   rides the tests play: the other eight are the replay tool's, which I did not run).
 
-### MEASURED on 4da69d0cd3ee0b88cc48a336223c51ef47dd63cf (the union with origin/trial/t42 4948a563)
+### MEASURED on 223f70fb27b629520e325616857df4b863e6cb28 (the union with THE JOINED HEAD of trial/t42, 5e31edd518ab8d16a68fa4fbc59fb46dfb8a02d8, the lead's mail of 5:50 PM MT)
+
+223f70fb is 4fa69070 (4da69d0c and the first writing of this section) with origin/trial/t42 5e31edd5 merged
+in, no conflict: the round's packs, the nine stored rides made anew on the cut, the stored-rides test as its
+owner turned it. Against 5e31edd5 it differs by the same four files and this report.
+- THE WHOLE `npm test`, ALONE and niced, 5:50:10 to 6:29:18 PM MT: plan-values --check passed, tsc passed,
+  vitest 1,092 of 1,092 files passed, 0 failed; 17,419 tests: 17,321 passed, 0 failed, 6 expected fail,
+  77 skipped, 15 todo; 2,340 s. Exit 0.
+- In it: tests/sim/boss/lords 69 files, all passed (shove.test.ts 99, hit-from.test.ts 20);
+  tests/sim/integration/stored-rides.test.ts 2 of 2 (the shortest of the rides made anew, played anew, meets
+  every checkpoint of its file with the same hash and its end; not skipped);
+  tests/sim/boss/warlord-stored-rides.test.ts 4 of 4. The nine rides were made on the cut 4948a563, which
+  holds no line of this rev: the one of them the tests play stands with this rev in.
+- `npm run build`, alone and niced, after it: exit 0.
+- The five red files of the run below are green here, as the lead's mail of 5:50 PM MT says the join cures.
+- AT THE WRITE origin/trial/t42 reads 425af596: 5e31edd5 with main 1ef7bfec merged in, three files of record
+  (kit/CLOCK.json, kit/PROGRESS.md, kit/REQUESTS.md). NOT merged here: no mail names it.
+
+### MEASURED BEFORE IT on 4da69d0cd3ee0b88cc48a336223c51ef47dd63cf (the union with the bare cut, origin/trial/t42 4948a563)
 
 - THE WHOLE `npm test`, ALONE and niced, 5:04:36 to 5:45:50 PM MT: plan-values --check passed, tsc passed,
   vitest 1,092 files: 1,087 passed, 5 FAILED; 17,428 tests: 17,314 passed, 16 failed, 6 expected fail,
@@ -144,8 +162,7 @@ hit of the knight's, whatever its request holds (the contract's README, "The pla
 
 - Rule 6 of addendum 008 ("a rider who rides the check's way reaches the counted place before the strike,
   and is not hit") in the real loop at the four locks found with the knight over a lord's body.
-- The eight other stored rides played by the replay tool on this head (the capture's builder makes the
-  round's rides on the joined head).
+- The eight other stored rides played by the replay tool on this head (the tests play the shortest one).
 - The teeth T1 to T8 run again on the union with t42.
 - O132, O444, O374 are the mapper's to close, not mine.
 
