@@ -124,9 +124,18 @@ export const STOOD_FOR = {
  * EVERY state `states` names, whichever a carried moment shows, because a press turns it. `field` is the
  * element's field the composer reads the state from, `states` what it reads for the field true and not true.
  * The knob is BUILT's (below); the stepper names its parts there too.
+ *
+ * KIT 30, THE SLIDER'S TRACK IS THE GROOVE, A MARKED DEPARTURE FROM THE RECORD. The record's `slider.track` is a
+ * bright gold plate, and the gold fill laid on it does not read (the second screens helper's sheet of both
+ * tracks). The lead ruled on that sheet, Dec 4, 2026, 11:48 PM MT: "RULED: B, bar.groove.track, with the fill laid
+ * in the groove's well as the bars' fills are (compose's own well) ... The switch stays as it is. ... This departs
+ * from the record (compose.py l.1307 to l.1319), so it goes to Brandon once ... his word replaces it." So the
+ * role asks `bar.groove.track`, which is held as Settings is held (over a ride too) with its well's picture; and
+ * `slider.track`, asked by nothing now, is no row of the register and no file of the pack. Its redrawn picture
+ * and its row of the record (kit.json) stay, so that Brandon's word can put it back by one word here.
  */
 export const ROLED = {
-  slider: { part: 'slider.track', by: 'research/round7/compose/compose.py l.1312 to l.1319; research/round7/compose/look/settings/RULES.md l.194' },
+  slider: { part: 'bar.groove.track', by: 'a marked departure from the record (research/round7/compose/compose.py l.1312 to l.1319; research/round7/compose/look/settings/RULES.md l.194, which name slider.track): the lead\'s ruling of Dec 4, 2026, 11:48 PM MT, "B, bar.groove.track, with the fill laid in the groove\'s well as the bars\' fills are"; it goes to Brandon once and his word replaces it' },
   toggle: { part: 'toggle.track', field: 'on', states: { true: 'on', false: 'off' }, by: 'research/round7/compose/compose.py l.1307 to l.1311; research/round7/compose/look/settings/RULES.md l.193' },
 };
 /** The role's part an element asks by its role alone (ROLED), with the states it is asked in; null where it asks none so. */

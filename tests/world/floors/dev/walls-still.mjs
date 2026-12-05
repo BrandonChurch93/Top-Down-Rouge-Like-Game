@@ -18,6 +18,14 @@
 //                    the scene will under the floors' ask, so the game's painter lays the Bridge's deck (look.ts,
 //                    DECK); the files ...-deck-...; without it the same ride shows the field's floor
 //   --wait <s>       after the ride the knight stands for so many seconds of the rules' clock (what falls lies where it fell)
+//   --walk <n>       n stills of the place at n ticks one after the other, `...-walk-0` to `...-walk-<n-1>` (the knight
+//                    stands, the rules alone move what moves), and beside each `...-walk-<k>-bare`, that tick without the
+//                    rules' bodies (the scene's camera and shake are the tick's own in both);
+//                    --walk-from <tick>: the first of them is that tick's (the knight stands on until then)
+//                    --walk-then <tick>,<m>: after the walk the knight stands on until that tick and m ticks more are
+//                    kept the same way, `...-then-<k>` and `...-then-<k>-bare`
+//   --probe <s>      no still: after the ride and the wait the knight stands for so many seconds more and the rules' bodies
+//                    inside the view are printed every sixth tick (to find the tick at which a body walks over a place)
 //   --things         one more still, `...-with-things`: stand-in gems (--tiers, in rows --rows L from the view's middle) and
 //                    pickups (--kinds) laid into a copy of the state the scene is shown, drawn by the game's painters
 //   --no-walls       the stand-ins and the door alone (before a working picture exists)
@@ -122,12 +130,17 @@ const offer = typeof a.offer === 'string' ? a.offer.replace(/\/$/, '') : null;
 if (offer !== null && quiet) { console.error('walls still: --offer is not ridden with --quiet'); process.exit(1); }
 if (offer !== null) {
   if (!offer.startsWith('out/') || !existsSync(at(`${offer}/offer.json`))) { console.error('walls still: --offer names a folder under out/ that offer_gate.py wrote'); process.exit(1); }
+  // The part the offer speaks of: the walls' (an offer.json that names none) or the one its offer.json names
+  // (`part`: assets-src/floor-la1/offer_paving.py names the floor's).
+  const named = JSON.parse(readFileSync(at(`${offer}/offer.json`), 'utf8')).part;
+  const OFFER_PART = typeof named === 'string' ? `assets-src/${named}` : WALLS_PART;
+  if (!existsSync(at(`${OFFER_PART}/part.json`))) { console.error(`walls still: --offer: there is no part ${OFFER_PART}`); process.exit(1); }
   const SRC = `${offer}-src`;
   rmSync(at(SRC), { recursive: true, force: true });
-  mkdirSync(at(`${SRC}/${WALLS_PART.split('/')[1]}`), { recursive: true });
-  for (const n of readdirSync(at('assets-src'))) if (`assets-src/${n}` !== WALLS_PART) symlinkSync(at(`assets-src/${n}`), at(`${SRC}/${n}`));
+  mkdirSync(at(`${SRC}/${OFFER_PART.split('/')[1]}`), { recursive: true });
+  for (const n of readdirSync(at('assets-src'))) if (`assets-src/${n}` !== OFFER_PART) symlinkSync(at(`assets-src/${n}`), at(`${SRC}/${n}`));
   const offered = new Set(readdirSync(at(offer)).filter((n) => n.endsWith('.png') || n === 'part.json'));
-  for (const n of readdirSync(at(WALLS_PART))) symlinkSync(offered.has(n) ? at(`${offer}/${n}`) : at(`${WALLS_PART}/${n}`), at(`${SRC}/${WALLS_PART.split('/')[1]}/${n}`));
+  for (const n of readdirSync(at(OFFER_PART))) symlinkSync(offered.has(n) ? at(`${offer}/${n}`) : at(`${OFFER_PART}/${n}`), at(`${SRC}/${OFFER_PART.split('/')[1]}/${n}`));
   rmSync(at(`${offer}-pack`), { recursive: true, force: true });
   pack(['--src', SRC, '--out', `${offer}-pack`]);
 }
@@ -181,6 +194,16 @@ try {
     if (got.end !== 'reached') { failed = true; console.error(`walls still: ${name}: the rider did not reach his place (${got.end})`); }
     const stood = wait > 0 ? await page.evaluate(([w]) => window.wallsDev.stand(w), [wait]) : null;
     if (stood !== null) { got.tick = stood.tick; got.clockS = stood.clockS; got.enemies = stood.enemies; }
+    if (typeof a.probe === 'string') {
+      for (let i = 0; i < Number(a.probe) * 10; i++) {
+        const now = await page.evaluate(() => window.wallsDev.ticks(6));
+        const shook = await page.evaluate(() => window.wallsDev.shakeNow());
+        const seenNow = now.bodies.filter((q) => Math.abs(q.x - now.view.x) < now.view.w / 2 && Math.abs(q.y - now.view.y) < now.view.h / 2);
+        console.log(`walls still: probe: ${name}: tick ${now.tick}, view ${now.view.x.toFixed(2)}, ${now.view.y.toFixed(2)}, knight ${now.rider.x.toFixed(2)}, ${now.rider.y.toFixed(2)}, bodies ${now.bodies.length}, the shake's most ${shook.amplitudeL.toFixed(4)} L, in view:${seenNow.map((q) => ` ${q.id} ${q.body.replace('enemy_la1_', '')} (${(q.x - now.view.x).toFixed(2)}, ${(q.y - now.view.y).toFixed(2)})`).join('')}`);
+      }
+      await context.close();
+      continue;
+    }
     const held = a['own-view'] ? null : await page.evaluate(([r, g]) => window.wallsDev.hold(true, r, g), [right && !gate, gate]);
     const view = await page.evaluate(() => window.wallsDev.viewNow());
     const shots = [];
@@ -232,6 +255,61 @@ try {
       await page.evaluate(() => window.wallsDev.things(false));
       things = { laid: { gems, pickups, count }, rules: now };
     }
+    // --bodies <ids>: stand-in bodies (the data's ids, by commas) laid into a COPY of the state the scene is shown,
+    // at --bodies-at (`dx,dy;dx,dy` in L from the view's middle), drawn by the game's painter of bodies; one more
+    // still, `...-with-bodies`. The rules' own bodies at that picture are written beside them.
+    let standIns = null;
+    if (typeof a.bodies === 'string') {
+      const ids = a.bodies.split(',');
+      const places = String(a['bodies-at'] ?? ids.map((_, i) => `${(i - (ids.length - 1) / 2) * 3},2.5`).join(';')).split(';').map((q) => q.split(',').map(Number));
+      if (places.length !== ids.length || places.some((q) => q.length !== 2 || q.some((v) => !Number.isFinite(v)))) throw new Error('--bodies-at names one place `dx,dy` for each body of --bodies');
+      const laid = ids.map((body, i) => ({ body, x: view.x + places[i][0], y: view.y + places[i][1] }));
+      const rules = (await page.evaluate(() => window.wallsDev.thingsNow())).bodies;
+      const count = await page.evaluate(([l]) => window.wallsDev.bodies(l), [laid]);
+      shots.push(['with bodies', await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
+      await page.evaluate(() => window.wallsDev.bodies(false));
+      standIns = { laid, count, rules };
+    }
+    // --walk <n>: n stills of this place at n ticks one after the other (the first is this tick's), the knight
+    // standing, the rules alone moving what moves; beside each one still of that tick WITHOUT the rules' bodies (a
+    // copy of the state that holds no enemy), against which a sheet reads a walking body back from the drawn picture.
+    let walk = null;
+    if (typeof a.walk === 'string') {
+      const n = Number(a.walk);
+      if (!Number.isInteger(n) || n < 2) throw new Error('--walk names how many ticks, two or more');
+      walk = { ticks: [] };
+      // --walk-from <tick>: the knight stands on until the rules' clock holds that tick, and the first still is its
+      const from = typeof a['walk-from'] === 'string' ? Number(a['walk-from']) : got.tick;
+      if (!Number.isInteger(from) || from < got.tick) throw new Error(`--walk-from names a tick at or after this one (${got.tick})`);
+      // n ticks one after the other from the tick `first` on, the rules' clock holding `at` now: each tick's still
+      // and its bare still, under the kinds `<word> <k>` and `<word> <k> bare`
+      const stills = async (word, first, count, at) => {
+        const rows = [];
+        for (let k = 0; k < count; k++) {
+          const now = await page.evaluate(([t]) => window.wallsDev.ticks(t), [k === 0 ? first - at : 1]);
+          if (now.tick !== first + k) throw new Error(`--walk: the rules' clock holds tick ${now.tick}, not ${first + k} (the run is over, or a choice holds the clock?)`);
+          const kind = `${word} ${k}`;
+          shots.push([kind, await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
+          const shake = await page.evaluate(() => window.wallsDev.shake());
+          // the same tick WITHOUT the rules' bodies: the scene is drawn a copy of the state that holds no enemy and
+          // is not shown the tick again, so its camera and its shake are this tick's in both pictures
+          const held = await page.evaluate(() => window.wallsDev.bare(true));
+          shots.push([`${kind} bare`, await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
+          const shakeBare = await page.evaluate(() => window.wallsDev.shake());
+          await page.evaluate(() => window.wallsDev.bare(false));
+          rows.push({ kind, ...now, shake, bare: { kind: `${kind} bare`, bodiesOfTheRulesLeftOut: held, shake: shakeBare } });
+        }
+        return rows;
+      };
+      walk.ticks = await stills('walk', from, n, got.tick);
+      // --walk-then <tick>,<m>: after the walk the knight stands on until that tick, and m ticks more are kept the
+      // same way under `then <k>` and `then <k> bare` (a sheet's second reading at another moment of the same ride)
+      if (typeof a['walk-then'] === 'string') {
+        const [t2, m] = a['walk-then'].split(',').map(Number);
+        if (!Number.isInteger(t2) || !Number.isInteger(m) || m < 2 || t2 < from + n) throw new Error('--walk-then names a tick after the walk and how many ticks, two or more: <tick>,<m>');
+        walk.then = await stills('then', t2, m, from + n - 1);
+      }
+    }
     let walls = null;
     if (withWalls) {
       walls = await page.evaluate(([b, p]) => window.wallsDev.walls(b, p), [`/${WALLS_OUT}/`, wallsPack]);
@@ -247,7 +325,7 @@ try {
       const bytes = pngBytes(shot.url);
       const file = `${OUT}/walls-${name}-${where}${kind.replace(/ /g, '-')}.png`;
       writeFileSync(at(file), bytes);
-      facts.push({ file, window: name, width, height, seed, level: started.level, bounds: started.bounds, deck, things, gates, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view, held, alpha: ALPHA, corner: bridge ? `the Bridge's ${lower ? 'lower' : 'upper'} wall, ${along} L along` : side ? `the ${right ? 'right' : 'left'} wall's middle` : gate ? `the ${lower ? 'lower' : 'upper'} wall's middle` : `${lower ? 'lower' : 'upper'} ${right ? 'right' : 'left'}`, walls: shot.counts.walls, carried: shot.counts.carried, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standIns, standInIds: shot.counts.standInIds, sha256: createHash('sha256').update(bytes).digest('hex') });
+      facts.push({ file, window: name, width, height, seed, level: started.level, bounds: started.bounds, deck, things, standInBodies: standIns, walk, gates, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view, held, alpha: ALPHA, corner: bridge ? `the Bridge's ${lower ? 'lower' : 'upper'} wall, ${along} L along` : side ? `the ${right ? 'right' : 'left'} wall's middle` : gate ? `the ${lower ? 'lower' : 'upper'} wall's middle` : `${lower ? 'lower' : 'upper'} ${right ? 'right' : 'left'}`, walls: shot.counts.walls, carried: shot.counts.carried, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standIns, standInIds: shot.counts.standInIds, sha256: createHash('sha256').update(bytes).digest('hex') });
       console.log(`walls still: ${file}  ${width}x${height}  ${started.level}, seed ${seed}, tick ${got.tick} (${Number(got.clockS).toFixed(2)} s), rider at ${got.x.toFixed(2)}, ${got.y.toFixed(2)}, bodies ${got.enemies}; ${kind}: parts ${shot.counts.parts}, pictures ${shot.counts.pictures}, stand-ins ${shot.counts.standIns}`);
     }
     console.log(`walls still: ${name}: laid by the page (STATED until read from the still): ${JSON.stringify(held)}`);
@@ -257,7 +335,7 @@ try {
     await context.close();
   }
   const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/walls-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed}${right ? ' --corner right' : ''}${gate ? ' --gate' : ''}${lower ? ' --lower' : ''}${side ? ' --side' : ''}${bridge ? ` --bridge --along ${along}` : ''}${deck ? ' --deck' : ''}${a['own-view'] ? ' --own-view' : ''}${wait ? ` --wait ${wait}` : ''}${thingsAsked ? ' --things' : ''}${feet ? ' --feet' : ''}${earth !== null ? ` --earth ${earth}` : ''}${quiet ? ' --quiet' : ''}${offer !== null ? ` --offer ${offer}` : ''}${packed ? ' --packed' : ''}${fieldAsked ? ' --field' : ''}`, field: fieldAsked, feet, earth, quiet, offer, earthPatches, tree, browser: version, drawing, stills: facts }, null, 2));
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/walls-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed}${right ? ' --corner right' : ''}${gate ? ' --gate' : ''}${lower ? ' --lower' : ''}${side ? ' --side' : ''}${bridge ? ` --bridge --along ${along}` : ''}${deck ? ' --deck' : ''}${a['own-view'] ? ' --own-view' : ''}${wait ? ` --wait ${wait}` : ''}${thingsAsked ? ' --things' : ''}${typeof a.bodies === 'string' ? ` --bodies ${a.bodies}${typeof a['bodies-at'] === 'string' ? ` --bodies-at ${a['bodies-at']}` : ''}` : ''}${feet ? ' --feet' : ''}${earth !== null ? ` --earth ${earth}` : ''}${quiet ? ' --quiet' : ''}${offer !== null ? ` --offer ${offer}` : ''}${packed ? ' --packed' : ''}${fieldAsked ? ' --field' : ''}${typeof a.walk === 'string' ? ` --walk ${a.walk}${typeof a['walk-from'] === 'string' ? ` --walk-from ${a['walk-from']}` : ''}${typeof a['walk-then'] === 'string' ? ` --walk-then ${a['walk-then']}` : ''}` : ''}`, field: fieldAsked, feet, earth, quiet, offer, earthPatches, tree, browser: version, drawing, stills: facts }, null, 2));
   console.log(`walls still: ${version}, ${drawing}; the tree ${tree}`);
 } catch (e) {
   failed = true;

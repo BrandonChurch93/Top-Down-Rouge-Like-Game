@@ -17,6 +17,7 @@ import { regularBody, regularPainter } from './regular';
  * The form `elite` (work/SAMPLE-MAP.md l.42 and l.44: the elite versions of both stand in LA1.1) is the same
  * body from its elite part: the regular's keys at the Elite's length, with the elite rim by code (P8).
  * The Ogre-Knight is a regular of the Heavy row (plan.ts, bodyOfPlan: `heavy`): the Heavy column's 27 keys.
+ * The Brigand Crossbowman and the Warhorn Herald are 1x regulars from the knight's painter's parts.
  */
 export const PAINTED: readonly { readonly id: string; readonly pack: string; readonly part: string; readonly forms: readonly string[]; readonly elite?: true }[] = [
   { id: 'enemy_la1_boar_raider', pack: 'la1', part: 'body-la1-boar-raider', forms: ['regular', 'event', 'helper'] },
@@ -27,6 +28,18 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   { id: 'enemy_la1_ogre_knight', pack: 'la1', part: 'body-la1-ogre-knight', forms: ['regular'] },
   { id: 'enemy_la1_boar_raider', pack: 'la1', part: 'body-la1-boar-raider-elite', forms: ['elite'], elite: true },
   { id: 'enemy_la1_gargoyle_hound', pack: 'la1', part: 'body-la1-gargoyle-hound-elite', forms: ['elite'], elite: true },
+  // THE BRIGAND CROSSBOWMAN AND THE WARHORN HERALD, after the lines that stood (the places in this list are
+  // read by tests). The mapper's row O1183; the lead's word of Dec 5, 2026, 12:18 AM MT. Painted by the knight's painter, in its folders (part.json: 23 whole keys and their outline
+  // pair, no flash frame; BODIES 7, 863f81f8); their lines are this folder's. Each is a 1x regular of its
+  // class's own row of the size table and of the regular's column of the clip table, with one card of its role
+  // (`Single Bolt, Skirmisher`; `Rally, War Banner`), timed where the rules time it (plan.ts, cardTicks).
+  // PICK (game-plan/ENEMIES-rosters.md, Land 1, 4. Brigand Crossbowman, `First met: Level 2`, and 6. Warhorn
+  // Herald, `First met: Level 4`): the form `regular` alone, as the Ogre-Knight; in another form (an event's
+  // body, a boss's helper) no ride has measured the radius it stands on, and the scene's stand-in shows it.
+  // NOT THIS PAINTER'S: the quarrel in flight (the Crossbowman's keys hold it on the bow and off it; the shot
+  // is the scene's missile) and the Rally's ring and links (marks of the ground).
+  { id: 'enemy_la1_brigand_crossbowman', pack: 'la1', part: 'body-la1-brigand-crossbowman', forms: ['regular'] },
+  { id: 'enemy_la1_warhorn_herald', pack: 'la1', part: 'body-la1-warhorn-herald', forms: ['regular'] },
 ];
 
 /** One line of the register as a body's folder hands it over: the painter is made once the frames can be asked. */

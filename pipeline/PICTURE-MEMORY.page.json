@@ -2,26 +2,26 @@
   "what": "The textures the page makes itself (the words, and whatever else is of no picture file), in bytes, by judged window: `shown` while the menus stand with every screen shown, `ride` in a ride begun after that. Made by `node tests/doorways/picture-memory-check.mjs --write` on the built page; never edited by hand. pipeline/PICTURE-MEMORY.tsv counts the heaviest window of each state.",
   "windows": {
     "wide": {
-      "shown": 25474068,
+      "shown": 25536532,
       "ride": 1720340
     },
     "ipad": {
-      "shown": 28158996,
+      "shown": 28240916,
       "ride": 1867796
     },
     "phoneUpright": {
-      "shown": 10146824,
+      "shown": 10245128,
       "ride": 1769480
     },
     "phoneSideways": {
-      "shown": 27513864,
+      "shown": 27546632,
       "ride": 1835016
     }
   },
   "played_what": "What a ride begun after the menus were shown holds beside its land's own sheets, in bytes, at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), by judged window: `beside`, the moment of that count (`at`) and the canvas's size in px. The canvas's own buffers are the browser's and are NOT in the count. Made by the same command; never edited by hand. pipeline/PICTURE-MEMORY.tsv prints it as a row and judges the window ipad with the heaviest land against the tripwire of 290 MB; it moves no sum and no peak.",
   "played": {
     "wide": {
-      "beside": 127945984,
+      "beside": 127262192,
       "at": "end_run_confirm/end_run_confirm",
       "canvas": {
         "width": 1920,
@@ -29,7 +29,7 @@
       }
     },
     "ipad": {
-      "beside": 133271808,
+      "beside": 132588016,
       "at": "end_run_confirm/end_run_confirm",
       "canvas": {
         "width": 2048,
@@ -37,7 +37,7 @@
       }
     },
     "phoneUpright": {
-      "beside": 139480308,
+      "beside": 138796516,
       "at": "leave_prompt/leave_prompt",
       "canvas": {
         "width": 1179,
@@ -45,7 +45,7 @@
       }
     },
     "phoneSideways": {
-      "beside": 136498420,
+      "beside": 135814628,
       "at": "end_run_confirm/end_run_confirm",
       "canvas": {
         "width": 2556,

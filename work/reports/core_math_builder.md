@@ -1,5 +1,98 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 31, on main 739c642a (T45 landed): the rate of SOUND.md l.157 (row O1354), the Warchief's standard in an acted ride, the deaf rides beyond a land's first level (O362, its open half), and J2's 058b9cc9 joined with the owed list by the tool, 7 lines (Dec 5, 2026; written 2:47 AM MT)
+
+The lead's orders: 11:37 PM MT Dec 4, the rate ruled YES ("the data's builder adds the lines and the rate as one
+row read from the plan, then you build the rate in the sounds engine, red first, and the list falls to Split");
+11:50 PM, "YOURS: SOUND 29 is listed; O362s open half; O694 as you have it; the rate after the datas row";
+11:57 PM, "L001 and L002 take the regulars lines at the rate as well, and the elite Splitters death goes at the
+rate too"; J2's mail of 11:50 PM, "that ride is yours to build" (the Warchief's B051, B052); 2:20 AM Dec 5,
+"EVERY BUILDER merges this main into its branch now ... ONE sha that holds this main by a merge".
+
+Commits over SOUND 30 (fde4f47d), first parents: 001b5dcd (merge of the trial cut t45 646f04a8), bb7faea3 (RED:
+tests/sound/elite.test.ts), 32aecbf1 (the rate), 35c8922a (RED: the Warchief's acts), fbb6f979 (owed.json by the
+tool, 27 to 25), c252d94e (RED: the deaf rides beyond the first level), 382e08ae (deaf.json anew by the tool),
+c2b9812c (merge of main 739c642a, T45 landed), 74ee89b0 (merge of J2's 058b9cc9, owed.json by the tool on the
+joined tree), and this report. src/data/MANIFEST.json does not move.
+
+THIS SHA HOLDS TWO THINGS BY MERGES: main 739c642a and J2's 058b9cc9 (the sha of J2 on T46's list). Why J2's:
+MEASURED by `git merge-tree --write-tree c2b9812c 058b9cc9`, the two conflict in one file, mine,
+tests/sound/owed.json (J2 lowers it by its new senders, I take the Warchief's block out), and that file moves
+only by the sound's own tool on the tree that holds both. J2's sha brings ten files that are J2's (six of
+src/sim/boss, three of tests/sim/boss, its report); I edited none. c2b9812c, this sha's ancestor, is mine
+without J2's: its owed.json is at 25 lines and conflicts with J2's at a cut.
+
+WHAT IT HOLDS:
+- The rate (O1354). New src/sound/elite.ts: `ELITE_RATE` is `views.eliteMoveSounds.rate` (the data's row from
+  SOUND.md l.157), `eliteLines`, `eliteCuesFitting`. The pairing (`cuesOf`) asks for the regular's cue at an
+  elite's move as well; the counter carries the moves that go low (`Moves.low`, `SoundCounter.lowered()`); the
+  engine starts a low voice with the source's playback rate at the rate (`fire(cue, low)`, `hear({..., low})`).
+  A loop is never played low: no elite line is a loop's, and tests/sound/elite.test.ts holds that. L001 and L002
+  take the regular's lines at the rate as ruled.
+- The elite Splitter's fall at the rate: new src/sound/low.ts (`ELITE_FALL_CUES`, `lowOf(signals)`), keyed by
+  `enemyKilled.form` = `elite` in the moment of the fall. PICK 1 below.
+- tests/sound/elite.test.ts, 8 tests. Red first on bb7faea3: 7 failed, 1 passed.
+- The Warchief's standard struck: two acts, B051 (its topple) and B052 (its heave), in tests/sound/acts.ts (23
+  acts, 46 rides with the idle twins). Red first on 35c8922a: owed.test 1 failed, 8 passed over owed and acts.
+- O362, its open half: tests/sound/deaf.test.ts rides every land both ways at the levels the plan's review
+  samples (`DEEP_LEVELS` = `views.landRuleTargets.review.sampleLevels.levels`: 4, 7, 10) beside the first: 64
+  rides. PICK 2 below. tests/sound/deaf.json made anew by the tool: 13 words, 2 cards. Six words are new, each
+  a thing the rules send that no line of the pairing names: `enemySpawned.form 1 part`, `enemyHit.form 1 part`,
+  `attackBeat 2 Buck the Downdraft`, `attackBeat 2 Slab Shard`, `attackBeat 3 preview`,
+  `hazardEnded.owner 2 Slab Shard`. The two cards left are `Split, Splitter on death` and `Backlog Brood, elite
+  Splitter on death`.
+- tests/sound/owed.json, by the tool each time: 27 to 25 on my side (the Warchief's block out), then on the tree
+  joined with J2's 058b9cc9 (whose file stands at 9): 7 lines. They are: B114 `Briar Snags|tell` (Giant Briar
+  Thrall), B179 (Great Roc), B247 (Giant Glacial Ram), B347 and B611 (Giant Gloam Hound), B613 (Giant
+  Blackthorn Knight), B668 (Smoke-Chain Bearer).
+
+MEASURED:
+- Whole run ALONE on 382e08ae (the code of this rev over the trial cut 646f04a8), 1:22:45 to 2:21:20 AM MT,
+  nothing beside it: `nice -n 15 npm test` exit 1: 1,201 files, 1,197 passed, 4 failed; 19,786 tests: 19,675
+  passed, 8 failed, 6 expected fail, 82 skipped, 15 todo; 3,483.17 s. `nice -n 15 npm run build` exit 0 (dist
+  3,671 files, 122,564,386 bytes). `nice -n 15 npx tsc --noEmit` exit 0. The 4 red files were the cut's own,
+  none of the sounds': tests/data/assets-rows.test.ts, tests/sim/weapons/made_7b_under_ground.test.ts,
+  tests/ui/ride-list.test.ts (3), tests/ui/words-made.test.ts (3).
+- On the tree of 74ee89b0 (main 739c642a, this rev, J2's 058b9cc9), nothing beside it:
+  `nice -n 15 npx tsc --noEmit` exit 0 (between 2:22 and 2:24 AM MT; measured before the tool wrote owed.json, a list of lines).
+  `SOUND_OWED_WRITE=1 nice -n 15 npx vitest run tests/sound/owed.test.ts`: 1 file, 4 passed; 9 lines to 7.
+  `nice -n 15 npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts
+  tests/data/assets-rows.test.ts tests/sim/weapons/made_7b_under_ground.test.ts tests/ui/ride-list.test.ts
+  tests/ui/words-made.test.ts`, 2:24:45 to 2:46:45 AM MT: 22 of 22 files, 175 passed, 0 failed (1,318.81 s).
+  The 18 files of tests/sound are in it, and the four files that were the cut's own reds: green on this main.
+- Red of the deep rides (c252d94e): MEASURED on a scratch tree only (this rev's code over SOUND 30 and the
+  data's head, never pushed): deaf.test 1 failed, 6 passed, 1,098 s.
+- The tool that made deaf.json anew: 1:03:33 to 1:22:15 AM MT, 1,120.72 s.
+- Free disk: 9.3 GB (`df -h /home/user`, 2:46 AM MT).
+
+NOT RUN, named for the gate:
+- The whole npm test and npm run build on this sha's tree. The whole run stands on 382e08ae. Over it this sha
+  takes main 739c642a (18 files, none of src: ASSETS.md, bots/out, config/showcase.json, judged/, replays/,
+  pipeline/PICTURE-MEMORY.*, one weapons test, a report) and J2's 058b9cc9 (six files of src/sim/boss, three of
+  tests/sim/boss): J2's whole run is J2's to name; no whole run of anyone stands on the tree that holds both.
+- tests/sim/boss and every other folder's tests on the joined tree, beyond the list above.
+- No sound is played or made: no file, no call, ElevenLabs 0.
+
+PICKS new in this rev (2; 36 stand in all):
+1. src/sound/low.ts, `ELITE_FALL_CUES`: which cues go low at an elite's fall. Read from the data in three
+   steps (the card with no line of its own, its behaviour, the bodies that behaviour's other elite lines name,
+   the cues the pairing starts at `enemyKilled.body` of those bodies only: E076, E077). SOUND.md l.157,
+   ENEMIES-behaviours.md l.349 to 351. To undo: the data's row `views.eliteMoveSounds.onDeath` (its ff77e164,
+   on T46's list) read in its place, red first, the round after.
+2. tests/sound/deaf.test.ts, `DEEP_LEVELS`: the levels beyond the first that are ridden are the plan's review
+   sample (ENEMIES-behaviours.md l.535, "full portrait runs on levels 4, 7 and 10"). To undo: another list.
+
+NOT DONE:
+- The Backlog Brood's second, quieter cue (ENEMIES-behaviours.md l.352): no signal of the enemies' says it; the
+  data laid the row with the mapper.
+- O362 beyond the sample: the other levels, and a rider that lives. The scripted rider falls on most deep
+  levels before their length, so a word sent only late in a deep level is still unheard.
+- The six new deaf words have no line: `Buck the Downdraft` and `Slab Shard` are attack names of J2's bosses
+  with no line at attackBeat or hazardEnded; the beat `preview` and the form `part` are named by no line.
+- O361: B247 and B668 wait on the scene. The Wyrm's B429 is sent on J2's 058b9cc9 and is off the list.
+- tests/sound/deaf.test.ts costs about 18 to 19 minutes alone now (its rides run as the file loads); the whole
+  run grew from about 44 to about 58 minutes, part of it the cut's.
+
 ## SOUND 30, on main f66c178e (T44 landed): row O694, the 59 silent lines of the middle bosses placed owner by owner; three acted rides, and the owed list falls to 56 (Dec 4, 2026; written 11:55 PM MT)
 
 The lead's order of 11:37 PM MT: "NEXT: O694 as you have it, each silent line mailed to its owner."
