@@ -21,7 +21,8 @@ THE SCRIPT PROVES on the drawn stills, before it writes (it stops where a check 
   - THE BLAST: the two neighbouring ids laid on ONE spot at the same age are unlike pixel for pixel at every age (what
     is unlike is the id's doing alone), and their own shapes (the pixels unlike the bare still) are unlike, and unlike
     when one is mirrored too (not one picture flipped);
-  - THE FLASH: the three flashes are unlike each other and each unlike the still without;
+  - THE FLASH: the three flashes are unlike each other and each unlike the still without, and the built one's reach
+    (its pixels unlike the still without) is no broader than the ring;
   - THE ROLL: on each of sixteen ways the keg's own picture (`roll-alone` against `bare`) is measured ACROSS ITS WAY and
     is no broader than the lane the rules hurt with (the same name the rules read: kit card Bo2, Tell, wide_L; here
     from the page's own word `laneWidePx`), and its reach from the lane's middle line is said;
@@ -208,6 +209,8 @@ def main():
             assert (a != frings).any(), (window, n)
             got = own(a, frings, cx0, cy0, half)
             fm[n] = {'unlikeWithoutPx': int(len(got[0])), 'reachPx': [round(float(got[0].max() - got[0].min()) + 1, 1), round(float(got[1].max() - got[1].min()) + 1, 1)], 'ringAcrossPx': 2 * R}
+        # the built flash stays inside the ring (a pixel of the ring's own line allowed)
+        assert max(fm['warm']['reachPx']) <= 2 * R + 1, (window, 'the built flash reaches past the ring', fm['warm'])
         for x, y in (('warm', 'steel'), ('warm', 'fire'), ('steel', 'fire')):
             u = int((fl3[x][1] != fl3[y][1]).any(axis=2).sum())
             assert u > 0, (window, x, y)

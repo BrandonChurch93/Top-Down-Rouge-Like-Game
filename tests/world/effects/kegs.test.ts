@@ -268,12 +268,12 @@ describe('the rolling keg', () => {
 });
 
 describe('the blast\'s flash, by whose pieces (the lead, Dec 5, 2026, 9:10 AM MT)', () => {
-  const flash = (by: 'warm' | 'steel' | 'fire', flashing?: string): { parts: Part[]; pics: Pic[] } => {
+  const flash = (by: 'warm' | 'steel' | 'fire', flashing?: string, ago = 0): { parts: Part[]; pics: Pic[] } => {
     const was = KEG_FLASH.by;
     KEG_FLASH.by = by;
     const book: FrameBook = (name) => (name === 'fx-fireball/blast' ? { wL: 3, hL: 3, ax: 0.5, ay: 0.5 } : held(name));
     const s = sinkOf(0, flashing);
-    try { kegBlast(s.sink, book, { id: 1, at: { x: 0, y: 0 }, ringL: RING, ago: 0, strikeTicks: STRIKE }); } finally { KEG_FLASH.by = was; }
+    try { kegBlast(s.sink, book, { id: 1, at: { x: 0, y: 0 }, ringL: RING, ago, strikeTicks: STRIKE }); } finally { KEG_FLASH.by = was; }
     return s;
   };
   const glow = (p: Part[]): Part[] => p.filter((x) => x.shape === 'disc' && (x.colour === KEGS.flameWarm || x.colour === KEGS.flamePale));
@@ -285,9 +285,14 @@ describe('the blast\'s flash, by whose pieces (the lead, Dec 5, 2026, 9:10 AM MT
     expect(glow(w.parts).some((x) => x.colour === KEGS.flameWarm)).toBe(true);
     expect(glow(w.parts).some((x) => x.colour === KEGS.flamePale)).toBe(true);
     expect(w.pics.every((x) => x.frame.startsWith('fx-steel/') || x.frame.startsWith(`${KEG_PART}/`))).toBe(true);
-    // the glow is smaller than the spark over it and lies inside the ring
-    const across = Math.abs(sparks(w.pics)[0]!.sx);
-    for (const g of glow(w.parts)) { expect(Math.abs(g.sx)).toBeLessThan(across); expect(Math.abs(g.sx)).toBeLessThan(2 * RING); }
+  });
+
+  it('the glow never reaches past the ring\'s edge, on every tick of the strike (RED before: a disc\'s scale is its radius and the glow reached past the ring late in the strike)', () => {
+    for (let ago = 0; ago < STRIKE; ago++) {
+      const g = glow(flash('warm', undefined, ago).parts);
+      expect(g.length).toBeGreaterThan(0);
+      for (const d of g) { expect(Math.abs(d.sx)).toBeLessThanOrEqual(RING + 1e-9); expect(Math.abs(d.sy)).toBeLessThanOrEqual(RING + 1e-9); }
+    }
   });
 
   it('the steel spark alone lays no glow; the Fireball\'s blast lays neither (the sheet\'s two others, named by the dev page alone)', () => {

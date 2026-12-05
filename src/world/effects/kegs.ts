@@ -79,7 +79,7 @@ export const KEGS = {
   blastLives: 5,
   /** The flash, spent with the strike: this share of the ring's breadth across. */
   flashOfRing: 1.15, flashFrom: 0.6, flashUp: 0.1,
-  /** The powder's glow under the spark (KEG_FLASH `warm`): this share of the flash across, so flat, its warm disc of this much paint, its pale middle this share of it across and of this much paint. */
+  /** The powder's glow under the spark (KEG_FLASH `warm`): its reach (a disc's radius) this share of the flash across and never past the ring's edge, so flat, its warm disc of this much paint, its pale middle this share of it across and of this much paint. */
   flashGlow: 0.62, flashFlat: 0.8, flashWarm: 0.5, flashInner: 0.5, flashPale: 0.55,
   /** The smoke: the young puff stands in the middle and gives way to the old one; young puffs about it swell, rise and thin. */
   smokeYoung: 0.35, around: 4, aroundFrom: 0.1, aroundTo: 0.55, aroundSize: 0.55, aroundFlat: 0.6, middleFrom: 0.55, middleTo: 1.0, youngLarger: 1.3, rise: 0.3, smokeAlpha: 0.92,
@@ -274,7 +274,8 @@ export function kegBlast(sink: WorldSink, book: FrameBook, b: KegBurst): boolean
     const spark = book(`${STEEL}/spark-1`);
     if (KEG_FLASH.by === 'warm') {
       // the code's own flash, in the two colours of the fuse's light: paint, never added light
-      const glow = across * KEGS.flashGlow;
+      // the glow's reach (a disc's radius), never past the ring's edge: its outermost, faintest disc stops on it
+      const glow = Math.min(across * KEGS.flashGlow, R / (1 + KEGS.shadowSoft / 2));
       softDisc(sink, fx, fy, glow, glow * KEGS.flashFlat, KEGS.flameWarm, alpha * KEGS.flashWarm);
       softDisc(sink, fx, fy, glow * KEGS.flashInner, glow * KEGS.flashInner * KEGS.flashFlat, KEGS.flamePale, alpha * KEGS.flashPale);
       if (spark) {

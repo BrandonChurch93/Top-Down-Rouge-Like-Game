@@ -185,7 +185,7 @@
       41,
       42
      ],
-     "unlikePx": 18583,
+     "unlikePx": 18585,
      "ownPx": [
       69690,
       69690
@@ -248,10 +248,10 @@
    ],
    "flash": {
     "warm": {
-     "unlikeWithoutPx": 45069,
+     "unlikeWithoutPx": 31432,
      "reachPx": [
-      270.0,
-      216.0
+      224.0,
+      200.0
      ],
      "ringAcrossPx": 224
     },
@@ -271,8 +271,8 @@
      ],
      "ringAcrossPx": 224
     },
-    "warm unlike steel px": 45049,
-    "warm unlike fire px": 45067,
+    "warm unlike steel px": 31163,
+    "warm unlike fire px": 32141,
     "steel unlike fire px": 27011
    },
    "roll": {
@@ -922,13 +922,13 @@
       41,
       42
      ],
-     "unlikePx": 27007,
+     "unlikePx": 27018,
      "ownPx": [
-      96402,
-      96402
+      96031,
+      96031
      ],
      "ownShapesUnlikePx": 0,
-     "ownShapesUnlikeWhenOneIsMirroredPx": 7404,
+     "ownShapesUnlikeWhenOneIsMirroredPx": 8042,
      "ofPx": 163216
     },
     {
@@ -985,10 +985,10 @@
    ],
    "flash": {
     "warm": {
-     "unlikeWithoutPx": 65502,
+     "unlikeWithoutPx": 45660,
      "reachPx": [
-      325.0,
-      259.0
+      270.0,
+      241.0
      ],
      "ringAcrossPx": 270.04
     },
@@ -1008,8 +1008,8 @@
      ],
      "ringAcrossPx": 270.04
     },
-    "warm unlike steel px": 65482,
-    "warm unlike fire px": 65492,
+    "warm unlike steel px": 45280,
+    "warm unlike fire px": 46701,
     "steel unlike fire px": 39283
    },
    "roll": {
