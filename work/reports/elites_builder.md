@@ -2,6 +2,108 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 29 b, the measure of marks that leave the window after their tell began (Dec 4, 2026, 9:44 PM MT), branch agent/elites, the script 043a2d01f911b61dfc9a5fa568f19bb9dd808041 over ELITES 29 a2e29efa03afbd31b85a8191d8c420b5bcd6c646 (no file of src changed; nothing built)
+
+THE ORDER (the lead, Dec 4, 2026, 8:57 PM MT, point 4 of his ruling on ELITES 29): "A mark that leaves the window
+after its tell began: nothing built. MEASURE it now, your hands being free, in the 32 rides: the count of strikes
+that land while a part of the mark stands under the top strip or a HUD part, and of those the ones that hurt the
+knight, by card and by window. I rule on the count."
+
+THE COUNT, MEASURED (32 rides made anew on the tree of a2e29efa, which holds the cut trial/t43 af162fd8; LA1 to LA8,
+.4 in wide and phoneSideways, .6 in phoneUpright and ipad, seed 20261202, the test rider kept alive; 32 of 32 end
+clear; rides 8:59 to 9:29 PM MT, the measure 9:29 to 9:43 PM MT, nothing else of mine beside them but trials of
+the script itself on finished rides):
+- 1,176 marks of the second hand that hurt were laid; 1,140 went live (36 left the list in their tell; why
+  is not read here).
+- Hidden on the step their tell began: 0 of 1,176 (the gate of ELITES 29 holds).
+- Landed (the step the mark went live) with a part of the painted mark under the top strip or a part of the HUD:
+  133 of 1,140 (strip 121, a part of the HUD 24, both 12). Of those 133, hurt the knight: 0.
+- Landed with a part outside the rectangle shown (not in the order's words, kept beside them): 98. With any of
+  the three: 228 of 1,140. Of those 228, hurt the knight: 0.
+- How much was unseen as it landed, of the 228: a quarter or more of the painted footprint 98, a half or more 47;
+  7 of the 228 are hidden by the box round them alone, their own ground clear.
+- Hidden on some step of their live time (the first or a later one): 367 of 1,140. A hit that landed while its
+  mark was hidden by any of the three, on the step of the hit: 0. The knight's own hurt circle hidden on the step
+  of a hit: 0.
+- The knight took 888 hits in the 32 rides; 22 of them were by a mark of the second hand, given to 25 marks (15
+  by the knight's own reading of a touch, 10 to the marks the hit spent). No hit that names an attack of this
+  hand was left without a mark.
+- By cast (a card's one use, its marks together): 534 casts went live; 144 had a mark that landed hidden (88
+  under the strip or a part of the HUD); 22 hurt the knight; 2 had both (an Acid Stampede in phoneSideways, a
+  Resonant Chime-Staff in ipad), and in both the mark that hurt him was whole in the window.
+
+BY CARD and BY WINDOW, MEASURED ("landed hidden" = outside, strip or HUD part; "unseen" = the share of the painted
+footprint; "hurt him" = marks a hit of the knight was given to):
+
+| card | marks | went live | landed hidden | outside | strip | HUD part | strip or part | 1/4 or more unseen | 1/2 or more unseen | hidden while live | hurt him | strip or part, and hurt | hidden, and hurt |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Acid Stampede, Bile-Belly Troll | 58 | 58 | 9 | 3 | 6 | 0 | 6 | 5 | 3 | 21 | 2 | 0 | 0 |
+| Armillary Ring-Volley, Armillary Countess | 180 | 180 | 48 | 17 | 25 | 11 | 31 | 17 | 6 | 71 | 4 | 0 | 0 |
+| Belly Belch, Bile-Belly Troll | 14 | 14 | 4 | 1 | 2 | 1 | 3 | 3 | 1 | 8 | 1 | 0 | 0 |
+| Cardinal Bastion March, Judicator of the Gate | 40 | 40 | 9 | 2 | 7 | 0 | 7 | 3 | 0 | 17 | 1 | 0 | 0 |
+| Chain-Collar Lash, Houndmaster | 32 | 29 | 4 | 0 | 4 | 1 | 4 | 2 | 0 | 6 | 2 | 0 | 0 |
+| Chain-Snare Orbit, Huntsman of the Glade | 11 | 11 | 5 | 4 | 1 | 0 | 1 | 3 | 2 | 5 | 3 | 0 | 0 |
+| Crossed Hex-Wands, Elder Briar Witch | 62 | 60 | 15 | 9 | 5 | 2 | 7 | 4 | 2 | 30 | 1 | 0 | 0 |
+| Crystal Hail Fan, Blizzard Caller | 88 | 82 | 24 | 22 | 2 | 0 | 2 | 18 | 9 | 34 | 0 | 0 | 0 |
+| Fairy Ring Snare, Armillary Countess | 56 | 56 | 7 | 4 | 3 | 2 | 3 | 3 | 3 | 10 | 1 | 0 | 0 |
+| Frost-Wake Drag, Frost Giant Jarl | 14 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
+| Glacial Cleave, Frost Giant Jarl | 114 | 112 | 22 | 6 | 15 | 1 | 16 | 7 | 5 | 39 | 2 | 0 | 0 |
+| Glamour Spear-Vault, Huntsman of the Glade | 30 | 29 | 7 | 2 | 5 | 0 | 5 | 1 | 1 | 11 | 0 | 0 | 0 |
+| Heavy Cleave, Ironclad Captain | 19 | 19 | 3 | 1 | 2 | 0 | 2 | 0 | 0 | 3 | 2 | 0 | 0 |
+| Horn-Toss Fissure, Obsidian Scarab-Guard | 13 | 13 | 1 | 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 0 |
+| Judgement Halberd-Cross, Judicator of the Gate | 108 | 104 | 24 | 7 | 17 | 1 | 18 | 16 | 10 | 27 | 0 | 0 | 0 |
+| Mire Grasp, Coven Mire-Witch | 32 | 32 | 5 | 0 | 5 | 3 | 5 | 1 | 1 | 6 | 0 | 0 | 0 |
+| Obsidian Lance-Charge, Obsidian Scarab-Guard | 31 | 30 | 7 | 3 | 4 | 0 | 4 | 1 | 0 | 12 | 0 | 0 | 0 |
+| Resonant Chime-Staff, Chime Caller | 49 | 37 | 10 | 6 | 4 | 2 | 5 | 7 | 2 | 11 | 1 | 0 | 0 |
+| Sunburst Split-Orb, Sun-Priestess | 92 | 91 | 8 | 6 | 2 | 0 | 2 | 2 | 1 | 13 | 0 | 0 | 0 |
+| Tri-Orb Barrage, Brimstone Warlock | 44 | 44 | 4 | 2 | 2 | 0 | 2 | 0 | 0 | 23 | 0 | 0 | 0 |
+| Triple Briar Lunge, Alpha Dire Wolf | 26 | 24 | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 2 | 0 | 0 | 0 |
+| Twin-Blade Rush, Dread Champion | 28 | 28 | 8 | 2 | 6 | 0 | 6 | 4 | 1 | 11 | 0 | 0 | 0 |
+| X-Cleave Finish, Dread Champion | 35 | 35 | 3 | 1 | 2 | 0 | 2 | 0 | 0 | 5 | 4 | 0 | 0 |
+| ALL | 1176 | 1140 | 228 | 98 | 121 | 24 | 133 | 98 | 47 | 367 | 25 | 0 | 0 |
+
+| window | marks | went live | landed hidden | outside | strip | HUD part | strip or part | 1/4 or more unseen | 1/2 or more unseen | hidden while live | hurt him | strip or part, and hurt | hidden, and hurt |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ipad | 339 | 327 | 32 | 3 | 22 | 12 | 29 | 12 | 8 | 59 | 8 | 0 | 0 |
+| phoneSideways | 214 | 208 | 73 | 16 | 56 | 7 | 60 | 33 | 16 | 100 | 6 | 0 | 0 |
+| phoneUpright | 356 | 346 | 76 | 67 | 9 | 4 | 9 | 36 | 20 | 122 | 3 | 0 | 0 |
+| wide | 267 | 259 | 47 | 12 | 34 | 1 | 35 | 17 | 3 | 86 | 8 | 0 | 0 |
+| ALL | 1176 | 1140 | 228 | 98 | 121 | 24 | 133 | 98 | 47 | 367 | 25 | 0 | 0 |
+
+HOW IT IS READ (tests/sim/enemies/elites/measure/marks-window.mjs, a script, no test, nothing written but its
+--out file): the ride is played again by tools/lib/replay-run.mjs; every hazard with own.elite and own.harm is
+followed from the step it first stands. On each step the window is read as ./cards-window.mjs reads it: the
+rectangle shown (State.view), the strip (base.hudTop times the zoom under the view's top), the parts of the HUD
+over the field (the contract's hudOverGround). A mark is hidden by a kind when the box round it as painted (grown
+by mark_paint_outset_L) crosses that line: the shape it hurts with on that step, a hole filled, and the footprint
+it prints (Hazard.mark.shape). The share unseen is read on a grid over the painted footprint's own ground, a hole
+left out. A hit is the event riderHit that names the mark's body and attack on a step the mark could hurt; it is
+given to the marks whose shape touches the knight by his own reading (src/sim/rider/geometry.ts
+shapeTouchesRider), else to the marks the hit spent on that step (a lash's head and a shot leave with their hit
+and show their last shape no more), else to all of that body and attack that were live (0 times here).
+
+WHAT THIS DOES NOT SAY:
+- One seed, one rider: the test rider that is kept alive and steers by its own rule. No person rode. It took 22
+  hits of this hand in 32 rides, so "0 of 133 hurt" stands on few hits: 133 marks that landed part hidden found
+  no knight under them, which a person who rides toward the top of the window may not repeat. UNKNOWN for a person.
+- A hit the knight's safety turned away sends no riderHit and is not counted (UNKNOWN how many).
+- "Landed" is the step the mark went live. A moving mark (a lash's head, a shot, a rush) goes on after it; what hid
+  it later in its live time is in "hidden while live", not in "landed hidden".
+- For a part of the HUD the box may say hidden where the shape's own corner is clear (7 marks of 228): the count
+  is never less than the truth.
+- 17 marks went live and left within one step; what hid them is read on that step or the one before.
+- The riders' tables by window are not read here; nothing of the game was tuned, no number typed.
+
+THE STARTS, taken again on the same tree (the count by card of ELITES 29, which was on ELITES 28's base): 703
+starts, 621 on a tell's first tick and 82 later, 0 hidden, every card's count equal to stage 3's (MEASURED,
+cards-window.mjs over the same 32 rides). The lead's order stands: the count is owed again on T44's joined tree.
+
+THE RULINGS of 8:57 PM MT on ELITES 29, kept here: (1) a later tell the window hides is dropped and the card goes
+on, the pick stands; (2) O1100, the nine cards that say no shape at their place (4 rallies, 5 summons) and the
+Banner's Call are NOT bound by game-plan/ENEMIES-behaviours.md l.37; a later act of theirs that lays a shape that
+hurts is bound at that later tell, as built; (3) the stick binds no tell; (4) this measure, he rules on the count;
+(5) the cost is taken as it stands, goes to Brandon in plain words, and is judged again at the tuning.
+
 ## ELITES 29, O925: every tell of the second hand that hurts begins whole in the window (Dec 4, 2026, 8:52 PM MT), branch agent/elites, code rev 76fd4314fe346e010dfa28bdcf9fff31d981c10d
 
 THE ROW (the mapper's O925; the manager's BUILD-44, point 3, read as the lead's since the seat ended): the cards
