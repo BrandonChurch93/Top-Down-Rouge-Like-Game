@@ -3,6 +3,75 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 40, THE STILLS ANEW AT ALPHA 1 ON MAIN 739c642a; THE IPAD'S LORD BY PLAY. Report alone (no src, no test). Branch agent/lords-stills, on LORD 39b c0191c6f (holds main 739c642a)
+
+Written 2:37 AM MT, Dec 5 (clock read). THE ORDERS (the lead, Dec 5). 2:20 AM MT: "a still made by
+window.game.draw() alone is painted at alpha 0 and the view is one tick late (ask the capture builder for the
+door that draws true); and a figure of a builders own probe is STATED until a test holds it". 2:24 AM MT:
+"YOUR PICK, YES: the iPad's still of the lord in his ring made anew by the capture's builder's true door on
+main 739c642a, at its own size, to me by 4:30 AM with the step and what it shows". 2:34 AM MT: "YOUR PICK,
+YES: the five sheets of LORD 39 anew at alpha 1 on this page, a report-only rev for T47. One row to name to
+the mapper, no build".
+
+EVERY FIGURE OF THIS BLOCK IS STATED in the lead's sense of 2:20 AM MT: read by my own probes from State on
+the built page; no test holds any of them. What a test holds is LORD 39's (the iPad's lord: strip, zoom,
+markers, keeping). The probes are files of /tmp in my sandbox, not in the repo.
+
+THE PAGE: `npm run build` exit 0 on c0191c6f (tree c610a3b5), 2:24 AM MT; its src is main 739c642a's
+(MEASURED: git diff origin/main to c0191c6f is 3 files, none under src).
+
+THE DOOR. READ by me: core.onStep ticks the scene on every step (src/app/game.ts l.249); the model keeps the
+view of the tick before (src/scenes/level/model.ts l.600 to l.602); draw() with no alpha paints at alpha 0
+(game.ts l.767), where the camera is the view of the tick before. So every still drawn by draw() with no
+alpha is tick N-1's picture: all of LORD 37's, LORD 38's and LORD 39's but the wall's sheet. The capture's
+builder, 2:25 AM MT: his gamePng (src/capture/game-interface.ts l.532) calls game.draw with alpha 1 unless
+named and reads the canvas in the same task; so `await window.game.draw({ alpha: 1 })` and toDataURL of
+#stage is that picture. Every still of this block is drawn so.
+
+(1) THE IPAD'S LORD BY PLAY, the still for Play review 2 (mailed 2:32 AM MT, looked at by the lead 2:34 AM
+MT). Probe /tmp/play_far.mjs `ipad LA1.10 2 1500000 far`, alone on my machine. PICK as in LORD 39 (5): the
+level begun by core.rideAt('LA1.10', true), the knight kept alive; nothing else by hand: both giants by the
+level's clock, killed by the knight steered at them; 44 hands and chests pressed; the strip told by the app's
+rule; the lord's warning at tick 60436, his fight from 60616; in his fight the knight is steered to the
+ring's south side (0.5 L inside the rim). The lord's break at tick 66033, phase II from 66153.
+THE STILL: world tick 66399 (the probe's step 67249, the steps of hands counted), 2048 x 1536:
+- zoom 1.25, the view 25.98 x 19.49 L at (2.57, 3.43), hudTop 4.191 L, no tray; the ring (r 8 L, middle
+  (2.57, 0)) cut by the window's top (the ring's top -8.00, the window's top -6.31);
+- the knight at (2.57, 7.47): 0.53 L inside the rim, 5.71 L from the window's foot, 8.54 L under the block's
+  foot;
+- the lord, Castellan Vane, "Phase 2 of 3", hp 21640, at (2.57, -4.00): 2.93 L above the block's foot. SEEN:
+  his body is a dark shape behind the clock 15:00 and his own name plate; his marker (the skull plate with
+  the chevron up) stands under the block's foot, above the knight;
+- a player's own HUD: Level 32, 4 / 140, 613 coins, 8,055 kills, seven weapons; the fight's loot in the ring.
+SEEN by me whole at 1300 px and at 100 percent on two crops (the block; the knight).
+THE ROW THE LEAD NAMED (2:34 AM MT), mailed to the mapper: on the iPad the lord stands behind the clock and
+his own name plate at this moment, the cost of the ruling that keeps the view at 1.25 (work/CAMERA.md ruling
+6's line; BALANCE-feel.md l.144 writes "fits" and no markers). No build.
+A second still, not mailed: the same far side from the probe's ride (the lord called at once), tick 65415,
+alpha 1; its clock reads 00:01 and Level 1, which no player meets.
+
+(2) THE FIVE SHEETS OF LORD 39 ANEW, on this page, at alpha 1. The same rides by the same probes (their
+draw() given alpha 1; edge, phases and flips beside each other, 2:33 to 2:36 AM MT, ten rides, each exit 0):
+- EVERY FIGURE EQUAL TO LORD 39's, MEASURED by comparing the rides' records (JSON) of the two pages still by
+  still: phases (56 stills), edge markers (17, 21 and 9), flips (six rides of 22): every tick, strip, place
+  and gap the same. So the ticks and gaps of LORD 39 (3), (4) and (6) stand on main 739c642a as written.
+- lord40-phases-II-III ... phoneUpright--LA1.10--alpha-1; lord40-edge-markers ... phoneUpright--LA1.10-and-
+  LA1.3--alpha-1; lord40-flip ... ipad-and-phoneSideways--LA1.10--alpha-1; lord40-land2 ...
+  wide-and-phoneUpright--LA2.10--alpha-1; lord40-land2 ... ipad-and-phoneSideways--LA2.10--alpha-1. Each name
+  says main 739c642a and tree c610a3b5. They lie in /tmp/q40 of my sandbox.
+- LOOKED AT by me: phases, edge markers and the two of land 2 at 1700 px wide, the flip at 1900 px wide;
+  the captions' words (BOTH READ, ONE PLATE SEEN, NO CHEVRON, marker YES) fit what the alpha 1 pictures show
+  at that size; the bodies of the flips and of land 2 look PLAIN at that size. None was looked at at 100
+  percent but the edge sheet's own five crops.
+- SEEN in the edge sheet's panels C and D (upright phone, phase I): the lord's body shows in the band above
+  the strip's bar and behind the clock, the same thing as the row of (1) on another window. Not looked into.
+- NOT MADE ANEW: the wall's sheet of LORD 39 (it was drawn at alpha 1 on the page of tree 14a96d77; the
+  rider's field has the fault now).
+
+RUNS: none of the repo's tests for this block (a report alone). On tree c610a3b5, LORD 39b's, MEASURED 2:20 to
+2:23 AM MT: plan-values --check exit 0; tsc exit 0; the quick list 75 files, 1318 passed, 0 failed, 0 skipped.
+NOT RUN: the whole vitest; the page check.
+
 ## LORD 39, THE IPAD'S LORD ON HIS TRUE BLOCK; THE FAULT OF THE STRIP; THE CASES ANEW. Branch agent/lords-ipad, on LORD 37 d491699f (holds main f66c178e)
 
 Written 1:52 AM MT, Dec 5 (clock read). No src touched: one test, one line of work/CAMERA.md, this report.
