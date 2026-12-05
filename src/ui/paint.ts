@@ -39,7 +39,7 @@ import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed,
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
 import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
-import { HAIR_PX, iconIn, seatIn, seatOf, wordFrom } from './seat';
+import { HAIR_PX, iconIn, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
 import type { Rect } from './window-rule';
@@ -1105,7 +1105,7 @@ export class ScreenPainter {
       const item = items[i]!;
       turn(item.fade);
       (row as Faded | null)?.keep(item);
-      if (item.kind === 'text') { add(item, item.icon !== undefined ? this.seated(item, item.icon, items, i) ?? this.beside(item, item.icon) : this.dressed(item, this.word(item))); continue; }
+      if (item.kind === 'text') { add(item, item.icon !== undefined ? this.seated(item, item.icon, items, i) ?? this.beside(item, item.icon) : this.dressed(item, this.underSeat(item, items, i) ?? this.word(item))); continue; }
       // An item's own picture, where the kit has it: it stands for the item's plain plate.
       const art = item.kind === 'rect' && item.art !== undefined ? this.art(item, item.art) : null;
       if (art !== null) { add(item, [art]); continue; }
@@ -1424,6 +1424,56 @@ export class ScreenPainter {
   }
 
   /**
+   * The seat a word stands by: the register's seat laid on the word's plate (the last plate of the seat's drawn
+   * before the word whose box holds the word's middle), or null: no seat in the register, no such plate, or a
+   * seat the layout itself lays in that plate.
+   */
+  private seatUnder(item: Item & { kind: 'text' }, items: readonly Item[], at: number): { of: SeatOf; plate: Item; laid: Seated } | null {
+    const of = seatOf(this.kit.register);
+    if (of === null) return null;
+    const holds = (rect: Rect, inner: Rect): boolean => { const x = inner.x + inner.width / 2, y = inner.y + inner.height / 2; return x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height; };
+    let plate: Item | null = null;
+    for (let i = at - 1; i >= 0 && plate === null; i -= 1) {
+      const one = items[i]!;
+      if (one.kind !== 'text' && one.piece !== undefined && of.seat.on.includes(one.piece.part) && holds(one.rect, item.rect)) plate = one;
+    }
+    if (plate === null) return null;
+    const on = plate.rect;
+    if (items.some((one) => one.kind !== 'text' && one.piece?.part === of.part && holds(on, one.rect))) return null;
+    return { of, plate, laid: seatIn(on, of, HAIR_PX) };
+  }
+
+  /**
+   * The line under a seated word (UI5-1's RESUME: the socket and the rule stand left of both lines of a plate):
+   * a word with no icon whose plate carries a word the painter seats, wherever the two stand in the list. It is
+   * fitted in the room after the rule and stays where its own room lays it while that is clear of the rule.
+   * Null, and the word is laid as before: its plate has no seat, no word of the plate carries an icon at its
+   * left, the socket's picture is not loaded, or the rule's paint cannot be read (what `seated` draws nothing for).
+   */
+  private underSeat(item: Item & { kind: 'text' }, items: readonly Item[], at: number): Text | null {
+    const on = this.seatUnder(item, items, at);
+    if (on === null) return null;
+    const seats = (one: Item, i: number): boolean => one.kind === 'text' && one.icon?.side === 'left' && this.seatUnder(one, items, i)?.plate === on.plate;
+    if (!items.some(seats)) return null;
+    const fill = on.of.seat.rule_fill;
+    if (washOf(fill, on.laid.rule, { width: on.laid.rule.width, height: on.laid.rule.height }, false) === null && parsePaint(fill) === null) return null;
+    const socket = lay(this.kit.register, { part: on.of.part, pt: 1 }, on.laid.seat);
+    if (socket.kind === 'stand_in' || this.kit.texture(socket.address) === undefined) return null;
+    return this.after(item, on.laid.from);
+  }
+
+  /** A word fitted in the room after a seat's rule (`from`), standing where its own room lays it while that is clear of the rule (src/ui/seat.ts `wordFrom`). */
+  private after(item: Item & { kind: 'text' }, from: number): Text {
+    const text = this.word({ ...item, rect: { ...item.rect, x: from, width: Math.max(0, item.rect.x + item.rect.width - from) } });
+    const lines = this.boxOf(text);
+    const fit = text.scale.y;
+    const words = { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit };
+    const down = groupOf(item.rect, NO_ICON, words, item.align, item.valign).words.y;
+    text.position.set(Math.round(wordFrom(item.rect, from, words.width, item.align)), Math.round(down - lines.top * fit));
+    return text;
+  }
+
+  /**
    * A word and its icon on a plate with a seat (src/ui/seat.ts; the lead's ruling of Dec 5, 2026, 8:58 AM MT):
    * the socket at the plate's left end, the icon in it, the rule after it, the word after the rule, in that
    * order, the socket and the rule at the icon's strength. `at`: the word's place among `items`; its plate is
@@ -1434,19 +1484,9 @@ export class ScreenPainter {
    * read.
    */
   private seated(item: Item & { kind: 'text' }, icon: Beside, items: readonly Item[], at: number): Container[] | null {
-    const of = seatOf(this.kit.register);
-    if (of === null || icon.side !== 'left') return null;
-    const middle = { x: item.rect.x + item.rect.width / 2, y: item.rect.y + item.rect.height / 2 };
-    const holds = (rect: Rect, point: { x: number; y: number }): boolean => point.x >= rect.x && point.x <= rect.x + rect.width && point.y >= rect.y && point.y <= rect.y + rect.height;
-    let plate: (Item & { kind: 'rect' }) | null = null;
-    for (let i = at - 1; i >= 0 && plate === null; i -= 1) {
-      const one = items[i]!;
-      if (one.kind === 'rect' && one.piece !== undefined && of.seat.on.includes(one.piece.part) && holds(one.rect, middle)) plate = one as Item & { kind: 'rect' };
-    }
-    if (plate === null) return null;
-    const on = plate.rect;
-    if (items.some((one) => one.kind !== 'text' && one.piece?.part === of.part && holds(on, { x: one.rect.x + one.rect.width / 2, y: one.rect.y + one.rect.height / 2 }))) return null;
-    const laid = seatIn(on, of, HAIR_PX);
+    const on = icon.side === 'left' ? this.seatUnder(item, items, at) : null;
+    if (on === null) return null;
+    const { of, laid } = on;
     const fade = washOf(of.seat.rule_fill, laid.rule, { width: laid.rule.width, height: laid.rule.height }, false);
     const plain = fade === null ? parsePaint(of.seat.rule_fill) : null;
     if (fade === null && plain === null) return null;
@@ -1465,13 +1505,7 @@ export class ScreenPainter {
     }
     rule.label = `${of.part}:rule`;
     // The word is fitted in the room after the rule, so it can always stand clear of it.
-    const text = this.word({ ...item, rect: { ...item.rect, x: laid.from, width: Math.max(0, item.rect.x + item.rect.width - laid.from) } });
-    const lines = this.boxOf(text);
-    const fit = text.scale.y;
-    const words = { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit };
-    const down = groupOf(item.rect, NO_ICON, words, item.align, item.valign).words.y;
-    text.position.set(Math.round(wordFrom(item.rect, laid.from, words.width, item.align)), Math.round(down - lines.top * fit));
-    return [...socket, ...drawn, rule, ...this.dressed(item, text)];
+    return [...socket, ...drawn, rule, ...this.dressed(item, this.after(item, laid.from))];
   }
 
   /**
