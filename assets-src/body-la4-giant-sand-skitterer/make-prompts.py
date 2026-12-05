@@ -25,6 +25,7 @@ BODY = {
     'opening': {'line': 208, 'quote': OPENING,
                 'ideaLine': 618, 'ideaQuote': 'leans on its cleaver, snout down, sides heaving, shield dragging'},
     'apart': {'line': 205, 'quote': 'Painted apart: Twin gold-edged pincer mandibles'},
+    'toDraw': {'line': 203, 'quote': 'Giant 2.5x painting to be drawn separately (never bitmap-scaled)'},
     'counts': [(206, '3 poses', 'entry'), (207, '2 poses', 'rest'), (208, '2 poses', 'opening'), (209, '2 poses', 'flinch'),
                (210, '6 poses', 'death'), (212, 'Tell (3 poses)', 'hook-tell'), (212, 'Strike (1 impact pose', 'hook-strike'),
                (212, 'Recovery (3 poses', 'hook-recovery'), (216, 'Tell (3 poses)', 'cry-tell'),

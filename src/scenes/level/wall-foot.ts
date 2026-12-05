@@ -1,0 +1,22 @@
+// The foot of a map's wall (kit/REQUESTS.md R116; the lead's order of Dec 4, 2026, 8:22 PM MT): "each wall of
+// a map listed ONCE MORE, the same item with the form foot, AFTER the ground and BEFORE the danger marks; the
+// walls above stay where they are; no turning of the order for a strip."
+// Why: a wall is listed over every mark (R99), and what its picture laid on the ground's side of its face
+// (the cast shade, the stones and flowers at its foot) covered a mark on ground a body can stand on. The
+// floors' builder cut each wall's pictures into wall and foot (src/world/floors/walls.ts, "THE WALL AND ITS
+// FOOT"); the foot is painted by the painter named for the kind `solid`, the class of a map's wall and the
+// form MAP_WALL_FOOT (src/world/floors/solids.ts), and by nothing else.
+// The form's word is the floors' own (src/world/floors/walls.ts, MAP_WALL_FOOT). It is said here a second
+// time and not read from that file: the floors' keeper lets no code of src/ but the solids' painter name the
+// walls' file (tests/world/floors/walls.test.ts, "no code of src/ names the wall's painter"). The two are held
+// to one word by tests/scenes/level/wall-foot.test.ts, which reads the floors' own. A word, no number.
+import { MAP_WALL } from './kinds';
+import type { DrawItem } from './kinds';
+
+/** The form of a map wall's second item, its foot: the floors' word. */
+export const WALL_FOOT_FORM = 'foot';
+
+/** Whether an item is the foot of a map's wall: the wall's item listed once more, under the danger marks. */
+export function isWallFoot(it: Pick<DrawItem, 'kind' | 'look' | 'form'>): boolean {
+  return it.kind === 'solid' && it.look === MAP_WALL && it.form === WALL_FOOT_FORM;
+}
