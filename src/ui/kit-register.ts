@@ -211,13 +211,13 @@ function faultOf(row: unknown): string | null {
   if (row.rim !== undefined && !isFile(row.rim)) return 'names a rim that is no file of the pack';
   if (row.well_under !== undefined && !isFile(row.well_under)) return 'names a grown well shape that is no file of the pack';
   if (row.under !== undefined && !isSize(row.under)) return 'gives an `under` that is no length in px';
-  if (row.seat !== undefined && !isSeat(row.seat)) return 'gives a `seat` that is not well made (the plates it stands on, the icons it is for, its seven lengths, its rule\'s paint)';
   if (row.turned !== undefined && typeof row.turned !== 'boolean') return 'is turned by a word that is no yes or no';
   if (row.ink !== undefined && typeof row.ink !== 'boolean') return 'is in an ink by a word that is no yes or no';
   if (row.ink === true && !isHex(row.ink_colour)) return 'is drawn in one ink and gives no ink_colour of the form #RRGGBB';
   return null;
 }
 
+const SEAT_FAULT = 'gives a `seat` that is not well made (the plates it stands on, the icons it is for, its seven lengths, its rule\'s paint): the seat is not read, the row is';
 /** The lengths of a seat that may be nothing (a place, a room) and those that may not (a size). */
 const SEAT_PLACES = ['in', 'rule_in', 'gap'] as const;
 const SEAT_SIZES = ['across', 'icon', 'rule_tall', 'rule_thick'] as const;
@@ -274,8 +274,12 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
   const parts: Record<string, KitPart> = {};
   for (const [name, row] of Object.entries(isObject(raw.parts) ? raw.parts : {})) {
     const fault = faultOf(row);
-    if (fault === null) parts[name] = row as KitPart;
-    else faults.push(`${name} ${fault}`);
+    if (fault !== null) { faults.push(`${name} ${fault}`); continue; }
+    // A row is never lost for its `seat`: a `seat` the painter cannot lay by (ill made, or a word of another
+    // kind under that name) is said and left unread, and the row is drawn as it is without one.
+    const { seat, ...plain } = row as KitPart & { seat?: unknown };
+    if (seat === undefined || isSeat(seat)) parts[name] = row as KitPart;
+    else { parts[name] = plain; faults.push(`${name} ${SEAT_FAULT}`); }
   }
   for (const [name, row] of Object.entries(parts)) {
     for (const [state, to] of Object.entries(row.states ?? {})) if (parts[to] === undefined) faults.push(`${name} names ${to} for ${state}, which is no part of the register`);
