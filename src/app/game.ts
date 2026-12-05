@@ -42,6 +42,7 @@ import { frameClock, onePicture } from './frame-clock';
 import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
+import type { ReviewDoor } from './review-door';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
 import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
@@ -153,8 +154,10 @@ export const createGame: CreateGame = (options): AppGame => createAppGame(option
  * are held in memory, as `createGame` makes it for the capture's page and the tests.
  * `dev.standIns`: the page rides on stand-ins on purpose (src/app/mode.ts `GameAsk.standIns`, R119 (d)); a
  * press that starts a level then waits for no land.
+ * `dev.review`: the review door of the play copy (src/app/review-door.ts; the lead's order of Dec 5, 2026,
+ * 12:07 AM MT), given by the page only where the build was made with its word (src/app/main.ts).
  */
-export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean } = {}): AppGame {
+export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean; review?: ReviewDoor } = {}): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
   let followsPage = options.window === undefined;
@@ -163,7 +166,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const calm = options.window === undefined ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   // The doorways to what only a store build fills in, made once (game-plan/STORES.md section 4; src/app/doorways/index.ts).
   const doors = createDoorways();
-  const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages, ...(saves === undefined ? {} : { saves }) });
+  const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages, ...(saves === undefined ? {} : { saves }), ...(dev.review === undefined ? {} : { review: dev.review }) });
   // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one; a page without says nothing.
   // The page's answer goes back to the road: the line "Save code copied." is shown when the copy was made, and only then.
   core.onExport = (code) => {
@@ -405,6 +408,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       return held;
     };
     let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
+    // The review door of the play copy lays its line, and on a fresh save's Title the way to Main, after the
+    // screen's binder (src/app/review-door.ts); never on a screen opened from outside with its fixed state.
+    if (!plated && !core.fixed() && core.review !== null) laid = core.review.lay(laid, screen, sibling);
     if (owed) { stale = true; return; }
     // A binder that measures its own words asked for the widths' table before it had come (src/ui/own-words.ts,
     // G3's seam): the screen is not laid until it has, as with a sibling's file, and is laid again then.

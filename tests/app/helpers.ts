@@ -47,7 +47,9 @@ export function composed(core: Core, scroll?: Record<string, number>): Composed 
   // The chest's summary takes Redraw and the overflow's note from other composed files, as the page does (src/app/game.ts).
   const file = screen.id === 'chest' ? chestFile(own, state, (moment, scale) => layoutFile(screen.id, moment, lay.family, scale))! : own;
   const sibling = (moment: string): LayoutFile | null => { try { return layoutFile(screen.id, moment, lay.family, scale); } catch { return null; } };
-  const laid = bound(screen.id, file, state, core.ui(), !core.fixed(), sibling, core.view());
+  const bare = bound(screen.id, file, state, core.ui(), !core.fixed(), sibling, core.view());
+  // The review door of the play copy lays over the binder's work, as the page does (src/app/game.ts).
+  const laid = !core.fixed() && core.review !== null ? core.review.lay(bare, screen, sibling) : bare;
   return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut, ...(scroll === undefined ? {} : { scroll }) });
 }
 
