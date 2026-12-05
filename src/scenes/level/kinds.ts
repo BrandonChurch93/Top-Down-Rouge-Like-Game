@@ -237,15 +237,17 @@ export interface DrawItem {
  * the scene. With it off the scene lists no mark a second time and the picture is as addendum 025 has it. It
  * is on from the round in which the line lands"; rule 13: Brandon's word `no line over the bodies` turns it
  * off, "with no painting and no bake").
- * PICK (the same addendum, rule 12: "the marks' painter's line rides the same round or the next. Until it
- * lands a mark is as built"; rule 9 says the round and not who turns it): OFF in this rev. The marks'
- * painter of the tree this rev is built on does not read `line` yet (src/world/marks/paint.ts), and with the
- * switch on it would paint every such mark whole a second time, over the bodies; src/contracts/world.ts,
- * WorldItem.line, says so. To undo: this one word, on the tree that holds the marks' painter's reader.
- * Everything of the listing is built and tested with the switch on (tests/scenes/level/mark-line.test.ts
- * turns it on by SceneModel.markLine and LevelView.markLine).
+ * ON (the lead's rulings of Dec 5, 2026, 3:13 and 3:25 AM MT: "THE FLIP of MARK_LINE_LISTED: YES ... as ONE
+ * sha OF ITS OWN (the switch, its red-first test and your stills)"), on the main T46 landed (5c604899): the
+ * marks' painter of that tree reads `line` (src/world/marks/paint.ts, lineOf: of the second item it paints
+ * the pale edge alone, cut by the maker's `laidBox`; src/contracts/world.ts, WorldItem.line). It was OFF
+ * while the painter of the tree did not read the word (rule 12: "Until it lands a mark is as built"), since
+ * it would then have painted every such mark whole a second time, over the bodies.
+ * To undo (rule 13): this one word; tests/scenes/level/mark-line-on.test.ts holds it ON and
+ * mark-line.test.ts holds the listing with the switch either way (SceneModel.markLine, LevelView.markLine).
+ * Its cost on a real card is UNKNOWN: no measure of it is in the tree.
  */
-export const MARK_LINE_LISTED: boolean = false;
+export const MARK_LINE_LISTED: boolean = true;
 
 /**
  * Whether a mark of the rules is listed a second time as its line (addendum 029, rule 6: "A mark on the

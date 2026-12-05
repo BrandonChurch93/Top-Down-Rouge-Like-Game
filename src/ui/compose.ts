@@ -577,6 +577,67 @@ function stepperCell(rect: Rect, scale: number, family: Family): number {
 }
 
 /**
+ * How a slider and a switch are drawn. A composed file asks for each by its `role` alone and names no part; the
+ * record draws them by rule (research/round7/compose/compose.py l.1307 to l.1319).
+ * A switch, as the record has it: `toggle.track` over the whole box, in the state on or off by the element's
+ * `on`; the round knob as far from the track's left end when off, and from its right end when on, as it stands
+ * from the top.
+ * A slider: its track as high as the family's groove, in the middle of the box and as wide as it; the gold fill
+ * on it from its left end to the knob's middle; the round knob, its middle half a knob from the left end at the
+ * value none and half a knob from the right end at the value whole.
+ * The knob's side and the groove's height are the family's by name (rules.json shapes.<family>.sizes.toggle.knob,
+ * .slider.knob, .slider.groove). The element's own state (`disabled`) goes to every piece of it: the record lays
+ * the state's filter on the whole element (compose.py l.1351 to l.1354).
+ * THE SLIDER'S TRACK AND FILL DEPART FROM THE RECORD (the lead's ruling of Dec 4, 2026, 11:48 PM MT, on a sheet
+ * of both tracks at none, 35 in 100 and whole in the four windows: "RULED: B, bar.groove.track, with the fill
+ * laid in the groove's well as the bars' fills are (compose's own well)"; it goes to Brandon once with the sheet,
+ * and "his word replaces it"). The record draws the groove with `slider.track` (compose.py l.1314; the record's
+ * settings RULES.md l.193 to l.194) and the fill two units lower than the groove, one clear of its top
+ * (l.1316). SEEN on the sheet: `slider.track` is a bright gold tube, so at the value none the whole of it read
+ * as full and the part past the knob read brighter than the filled part. Here the track is the kit's dark
+ * groove, `bar.groove.track` (the name of SCHEMA.md l.189 to l.195 and of kit_parts.json), and the fill lies in
+ * the well of the groove's picture and names its track, so the painter cuts it to the well's shape as it cuts a
+ * bar's (Item `well`). To undo: SLIDER_TRACK is `slider.track`, and the fill is the record's box with no track
+ * named.
+ */
+export const TOGGLE_TRACK = 'toggle.track';
+/** The switch's two states, off first. */
+export const TOGGLE_STATES = ['off', 'on'] as const;
+export const SLIDER_TRACK = 'bar.groove.track';
+export const SLIDER_FILL = 'bar.fill.gold';
+export const ROUND_KNOB = 'knob.round';
+type RoledSizes = { toggle: { knob: number }; slider: { groove: number; knob: number } };
+const roledSizes = (family: Family): RoledSizes => (rules.shapes as unknown as Record<string, { sizes: RoledSizes }>)[family]!.sizes;
+/**
+ * The pieces of a switch or a slider in its box, in the order they are drawn; none for another role. `fills`: the
+ * piece is the fill of the piece before it, given here as that track's box as far as the fill reaches; the
+ * composer lays it in the track's well.
+ */
+function roledPieces(el: LayoutElement, rect: Rect, scale: number, family: Family): { part: string; rect: Rect; state?: string; face: Paint; fills?: true }[] {
+  if (el.role === 'toggle') {
+    const side = roledSizes(family).toggle.knob * scale;
+    const room = (rect.height - side) / 2;
+    const on = el.on === true;
+    return [
+      { part: TOGGLE_TRACK, rect, state: TOGGLE_STATES[on ? 1 : 0], face: on ? FACE.gold : FACE.dark },
+      { part: ROUND_KNOB, rect: { x: on ? rect.x + rect.width - side - room : rect.x + room, y: rect.y + room, width: side, height: side }, face: FACE.light },
+    ];
+  }
+  if (el.role === 'slider') {
+    const { groove, knob } = roledSizes(family).slider;
+    const side = knob * scale, high = groove * scale;
+    const top = rect.y + (rect.height - high) / 2;
+    const at = side / 2 + Math.max(0, Math.min(1, el.value ?? 0)) * (rect.width - side);
+    return [
+      { part: SLIDER_TRACK, rect: { x: rect.x, y: top, width: rect.width, height: high }, face: FACE.dark },
+      { part: SLIDER_FILL, rect: { x: rect.x, y: top, width: at, height: high }, face: FACE.gold, fills: true },
+      { part: ROUND_KNOB, rect: { x: rect.x + at - side / 2, y: rect.y + (rect.height - side) / 2, width: side, height: side }, face: FACE.light },
+    ];
+  }
+  return [];
+}
+
+/**
  * STAND-IN, PICK (the lead's ruling of Dec 3, 2026, 1:52 AM MT; the composed files
  * src/ui/layouts/remap_keys/controller_caps_playstation_<family>[_t125|_t150].json, the elements `cap ✕` and
  * `cap ○` of `key legend`): the two marks of a PlayStation controller's caps are in no face of the plan
@@ -925,6 +986,22 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           items.push({ kind: 'rect', rect: box, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: strength, piece: { part: icon, pt, unit: scale }, ink: FACE.light });
           if (options.cut?.(icon) !== true && !FILLED_ICONS.includes(icon)) items.push({ kind: 'ring', rect: box, fill: null, stroke: FACE.light, strokeW: Math.max(1, h / 8), radius: 0, alpha: strength });
         });
+      }
+      // A switch's and a slider's own pieces, where the file names no part (TOGGLE_TRACK's note). Each is told to
+      // the painter by its part; its face is the STAND-IN until the kit holds the picture, dim in a dead state as
+      // any other part is. A fill lies in the well of the track before it, as a bar's fill does (SCHEMA.md l.544):
+      // in the room inside the track's rims as the kit's picture gives it, as far as the fill reaches, and the
+      // track's whole height where the kit gives no well (the bars' STAND-IN, above).
+      if (el.part === undefined) {
+        let track: { piece: Piece; rect: Rect } | null = null;
+        for (const made of roledPieces(el, rect, scale, lay.family)) {
+          const told = state ?? made.state;
+          const mine: Piece = { part: made.part, ...(told !== undefined ? { state: told } : {}), pt, unit: scale };
+          const inner = made.fills === true && track !== null ? wellIn(track.piece, track.rect) : null;
+          const laid = inner === null ? made.rect : { x: inner.x, y: inner.y, width: Math.max(0, made.rect.x + made.rect.width - inner.x), height: inner.height };
+          items.push({ kind: 'rect', rect: laid, fill: made.face, stroke: FACE.rim, strokeW: scale, radius: Math.min(laid.width, laid.height) / 2, alpha: off && options.cut?.(made.part) !== true ? a / 2 : a, piece: mine, ...(made.fills === true && track !== null ? { well: { piece: track.piece, rect: { ...track.rect } } } : {}) });
+          track = { piece: mine, rect: made.rect };
+        }
       }
       let beside: Beside | null = null;
       if (el.icon !== undefined) {

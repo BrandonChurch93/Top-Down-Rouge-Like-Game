@@ -1,4 +1,4 @@
-// node tests/ui/programs-page-check.mjs [--ride=<name>] [--window=<name>|all] [--side=<px>] [--steps=<n>] [--every=<n>]
+// node tests/ui/programs-page-check.mjs [--ride=<name>] [--window=<name>|all] [--side=<px>] [--steps=<n>] [--every=<n>] [--net=told|judged]
 // NO WAIT INSIDE A RIDE, the card's programs, BY DISCOVERY (the lead's order of Dec 5, 2026, 12:51 AM MT): on
 // the BUILT PAGE, with the browser's own card, a stored ride is ridden in the driven drive, one picture drawn
 // after every step of the rules, and every program the page asks the card to link is kept with the step it was
@@ -6,25 +6,39 @@
 // stands still while the card makes it (measured Dec 5, 2026 on main f66c178e: 591 to 690 ms of one picture,
 // 2 to 4 s into a ride, the test machine's card). Each is told by the lengths of its texts and by the words no
 // program before it holds, so whose it is can be read from the line.
+// REV 2 (the lead's ruling of Dec 5, 2026, 1:47 AM MT, point (4)): the guard is not red on textures as such.
+// Two more clauses over the same ride: NO TEXTURE FROM A PICTURE FILE IS SENT to the card inside the ride (a
+// decoded picture, an image of the page, a packed texture: all of them go before the ride's first step), and
+// NO FILE IS ASKED OF THE NET inside the ride (measured on the page Dec 5, 2026, 1:53 AM MT: a ride's screen
+// asks its layout of the net at its first showing; with the net gone the level up hand is never laid). The
+// WORDS of each showing of a screen (textures sent from a canvas) are told with their bytes and NOT judged.
+// The clause of the net is TOLD AND NOT JUDGED until the app's cure lands (the lead's ruling of Dec 5, 2026,
+// 2:05 AM MT: "every layout a ride can show for the window's family and the widths' table are loaded before
+// the ride's first step ... TOLD and NOT JUDGED until the app's cure lands; then judged"): each file is named
+// in a line either way, and `--net=judged` makes each a fault (the cure's own red and green).
 //   --ride    a ride of the built page's replays/ by its name without the ending; without it the first of the folder, by name
 //   --window  a judged window of config/showcase.config.json, or `all`; without it the first of the list
 //   --side    the longer side, in pixels, of the small copy of the window the ride is drawn in (which programs
-//             are made does not hang on the size; the time of a picture on a card of software does)
+//             are made, which picture files are sent and which files are asked do not hang on the size; the time
+//             of a picture on a card of software does, and so do the bytes of the words: for the words' bytes
+//             of the window itself give its own longer side, with --steps)
 //   --steps   how many steps of the ride; without it the whole ride
 //   --every   a picture every so many steps; without it every step, as a player's page draws
+//   --net     `judged`: a file asked of the net inside the ride is a fault; without it, or `told`, it is told
 // It is a command, not a test of `npm test`: that has neither a built page nor a browser. What needs no page
 // (the recorder, the judge, the naming) is tests/ui/programs-made.mjs, held by tests/ui/programs-made.test.ts.
 // Last line: `programs: PASS` or `programs: FAIL`; exit code 0 only on PASS.
 import { readdirSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { KEEP, judge, lineOf, recorder, smallOf } from './programs-made.mjs';
+import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, smallOf, sortOf, wordsShown } from './programs-made.mjs';
 
 // The command's own numbers (none of the game's).
 const arg = (name, otherwise) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? otherwise;
 const SIDE = Number(arg('side', '240'));
 const EVERY = Math.max(1, Number(arg('every', '1')));
 const STEPS = arg('steps', null) === null ? null : Number(arg('steps', '0'));
+const NET_JUDGED = arg('net', 'told') === 'judged';
 const CHUNK = 1000;
 const AFTER_END = 3;
 const REPLAYS = 'replays';
@@ -73,6 +87,7 @@ async function ride(name) {
       const replay = await window.showcase.loadReplay(ride);
       window[keep].screen = window.showcase.screen().id;
       await window.showcase.renderGame();
+      window[keep].look();
       return { steps: replay.steps, at: window.showcase.run().step, layout: window.showcase.layout() };
     }, { ride: RIDE, keep: KEEP });
     const want = STEPS === null ? info.steps : Math.min(STEPS, info.steps);
@@ -80,6 +95,8 @@ async function ride(name) {
     while (now.step < want && !now.ended) {
       const chunk = await page.evaluate(async ({ keep, to, every, afterEnd }) => {
         const seen = window[keep];
+        // The screen told before a picture; a screen other than the one told last is another showing.
+        const tellScreen = () => { const id = window.showcase.screen().id; if (id !== seen.screen) seen.showing += 1; seen.screen = id; };
         let pictures = 0;
         let run = window.showcase.run();
         while (run.step < to && run.end === null) {
@@ -87,25 +104,48 @@ async function ride(name) {
           seen.step = run.step;
           seen.ended = run.end !== null;
           if (run.step % every !== 0 && run.end === null) continue;
-          seen.screen = window.showcase.screen().id;
+          tellScreen();
           await window.showcase.renderGame();
+          seen.look();
           pictures += 1;
         }
         // The ride's end: the pictures of the screen that follows are told apart, and are no fault of the ride.
-        if (run.end !== null) for (let n = 0; n < afterEnd; n += 1) { seen.screen = window.showcase.screen().id; await window.showcase.renderGame(); pictures += 1; }
+        if (run.end !== null) for (let n = 0; n < afterEnd; n += 1) { tellScreen(); await window.showcase.renderGame(); seen.look(); pictures += 1; }
         return { step: run.step, ended: run.end !== null, pictures };
       }, { keep: KEEP, to: Math.min(want, now.step + CHUNK), every: EVERY, afterEnd: AFTER_END });
       now = { step: chunk.step, ended: chunk.ended, pictures: now.pictures + chunk.pictures };
       tell(`${name}: step ${now.step} of ${want}, ${now.pictures} pictures, ${Math.round((Date.now() - from) / 1000)} s`);
     }
-    const list = await page.evaluate((keep) => window[keep].list, KEEP);
+    const { list, sends, asks } = await page.evaluate((keep) => ({ list: window[keep].list, sends: window[keep].sends, asks: window[keep].asks }), KEEP);
     const judged = judge(list);
+    const files = sortOf(sends.filter((row) => row.kind === FILE));
+    const net = sortOf(asks);
+    const bytesOf = (rows) => rows.reduce((sum, row) => sum + row.bytes, 0);
     const where = `${name} (${family.own}, ${info.layout.widthPx} by ${info.layout.heightPx}), ${now.step} steps of ${info.steps}${now.ended ? ', to the ride\'s end' : ''}, ${now.pictures} pictures, ${Math.round((Date.now() - from) / 1000)} s`;
     for (const p of judged.before) tell(`${name}: before the ride: ${lineOf(list, list.indexOf(p))}`);
     for (const p of judged.after) tell(`${name}: after the ride's end: ${lineOf(list, list.indexOf(p))}`);
     say(faults.length === 0, `${name}: the page threw nothing${faults.length ? `: ${faults.slice(0, 3).join(' | ')}` : ''}`);
     say(!judged.blind, `${name}: the recorder saw the card: ${judged.before.length} program${judged.before.length === 1 ? '' : 's'} made before the ride's first step${judged.blind ? ' (none: the count below proves nothing)' : ''}`);
     say(now.step >= want, `${name}: the ride was ridden as far as asked (${now.step} of ${want} steps)`);
+    // The words of each showing: told, not judged (the lead's ruling of Dec 5, 2026, 1:47 AM MT).
+    const shown = wordsShown(sends);
+    // The bytes of words are those of the window the ride is drawn in: the small copy's, unless --side is the window's own.
+    const sized = `in the window as drawn, ${info.layout.widthPx} by ${info.layout.heightPx}`;
+    for (const one of shown) tell(`${name}: words (${sized}): ${lineOfShowing(one)}`);
+    for (const screen of [...new Set(shown.map((one) => one.screen))]) {
+      const own = shown.filter((one) => one.screen === screen);
+      tell(`${name}: words of ${screen} in all (${sized}): ${own.length} showing${own.length === 1 ? '' : 's'}, ${own.reduce((sum, one) => sum + one.sends, 0)} textures sent, ${megabytes(bytesOf(own))}; the most of one showing ${megabytes(Math.max(...own.map((one) => one.bytes)))}`);
+    }
+    for (const row of files.after) tell(`${name}: after the ride's end: ${lineOfSend(row)}`);
+    for (const row of net.after) tell(`${name}: after the ride's end: ${lineOfAsk(row)}`);
+    say(files.before.length > 0, `${name}: the recorder saw the pictures: ${files.before.length} texture${files.before.length === 1 ? '' : 's'} from picture files, ${megabytes(bytesOf(files.before))}, sent before the ride's first step${files.before.length === 0 ? ' (none: the count below proves nothing)' : ''}`);
+    say(net.before.length > 0, `${name}: the recorder saw the net: ${net.before.length} file${net.before.length === 1 ? '' : 's'} asked before the ride's first step${net.before.length === 0 ? ' (none: the count below proves nothing)' : ''}`);
+    for (const row of files.inside) say(false, `${name}: A PICTURE FILE SENT INSIDE THE RIDE: ${lineOfSend(row)}`);
+    say(files.inside.length === 0, `${name}: ${files.inside.length === 0 ? 'no texture from a picture file is sent to the card inside the ride' : `${files.inside.length} texture${files.inside.length === 1 ? '' : 's'} from picture files, ${megabytes(bytesOf(files.inside))}, sent to the card inside the ride`}`);
+    // Told, and a fault only where the net is judged (--net=judged).
+    const sayNet = (ok, text) => (NET_JUDGED ? say(ok, text) : tell(`${text}${ok ? '' : ' (TOLD, NOT JUDGED: --net=judged makes it a fault)'}`));
+    for (const row of net.inside) sayNet(false, `${name}: ASKED OF THE NET INSIDE THE RIDE: ${lineOfAsk(row)}`);
+    sayNet(net.inside.length === 0, `${name}: ${net.inside.length === 0 ? 'no file is asked of the net inside the ride' : `${net.inside.length} file${net.inside.length === 1 ? '' : 's'}, ${bytesOf(net.inside)} bytes, asked of the net inside the ride`}`);
     for (const p of judged.inside) say(false, `${name}: MADE INSIDE THE RIDE: ${lineOf(list, list.indexOf(p))}`);
     say(judged.inside.length === 0, `${where}: ${judged.inside.length === 0 ? 'no program of the card is made inside the ride' : `${judged.inside.length} program${judged.inside.length === 1 ? '' : 's'} of the card made inside the ride`}`);
   } finally {
