@@ -883,8 +883,13 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
     const controls = await controlsNow(screen);
     await device.press(needControl(controls, id, `the way on from ${screen.id}`), controls, screen, look);
     // A press that the page takes only when asked for a step: one step, when nothing moved by itself.
-    const now = await call(page, 'screen');
-    if (now.id === screen.id && now.moment === screen.moment && (await call(page, 'clock')) === null) await call(page, 'advance', 1);
+    const stands = async () => { const now = await call(page, 'screen'); return now.id === screen.id && now.moment === screen.moment && (await call(page, 'clock')) === null; };
+    if (await stands()) await call(page, 'advance', 1);
+    // A press that starts a level asks the door for the level's land first, and the ride begins when the door
+    // has answered (src/app/core.ts, R119, the lead's ruling of Dec 4, 2026, 2:58 PM MT; in main since trial
+    // t43): until then the screen before stays and takes no press. A picture waits for what the page asked
+    // for (src/app/game.ts, draw), so one picture, where nothing has moved yet, and the screen is read after it.
+    if (await stands()) await picture(() => call(page, 'renderGame'));
     screen = await call(page, 'screen');
   }
 
