@@ -88,6 +88,16 @@ describe('the draw table of a level\'s scene', () => {
             expect(partsOf(it), `${it.kind} ${it.look}`).toEqual([]);
             continue;
           }
+          // A mark's second item, its pale line, lays nothing where its maker's box cannot be asked (R123:
+          // src/contracts/world.ts, laidBox "Absent") nor where the stand-in has no part for that edge
+          // (table.ts, hazardLine, its PICK); mark-line.test.ts holds what it lays and where. Here: what it
+          // lays is sound.
+          if (it.line === true) {
+            const line = partsOf(it);
+            if (it.maker !== undefined) expect(line, `${it.kind} ${it.id} line`).toEqual([]);
+            else if (line.length > 0) sound(line, `${it.kind} ${it.id} (${it.look}) line in ${name}`);
+            continue;
+          }
           sound(partsOf(it), `${it.kind} ${it.id} (${it.look}) in ${name}`);
         }
       }

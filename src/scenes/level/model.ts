@@ -10,7 +10,7 @@ import { hashUnit } from '../../core/rng';
 import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
-  ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
+  ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight,
   STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
@@ -369,6 +369,14 @@ export class SceneModel {
   /** The depths of a walled map's four walls for the view that stands (kinds.ts, mapWallDepths): one object, filled anew a picture. */
   private readonly wallDepths = { x0: 0, x1: 0, y0: 0, y1: 0 };
   private ringDiedAt = -1;
+  /** Where in the list of the picture being made the marks stand that are listed once more as their line (list; R123). */
+  private readonly lined: number[] = [];
+  /**
+   * The line's switch as this model reads it (kinds.ts, MARK_LINE_LISTED; addendum 029, rule 9): the game
+   * never turns it. A dev page and a test do, to set the two pictures side by side (rule 10: "beside the
+   * same without the line").
+   */
+  markLine: boolean = MARK_LINE_LISTED;
   /** The rules' view at the last tick shown to the model and at the one before it: a picture lies between the two. */
   private viewNow: ViewAt | null = null;
   private viewBefore: ViewAt | null = null;
@@ -1479,6 +1487,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined;
+    it.line = undefined; it.maker = undefined;
     this.out.push(it);
     return it;
   }
@@ -1720,7 +1729,15 @@ export class SceneModel {
     // layer (the manager's BUILD-47, point 4 (b)). The stain that stays is not this item: it is the line's
     // own shape, kept by `keptUntil` among the ground shapes. To undo: move this one line.
     for (const fx of this.effects) if (isSplash(fx)) this.effect(fx, flashNow, a, rx, ry);
-    for (const h of marks) this.hazard(h, now, a, false, state.enemies);
+    // Each mark of rule 6 is listed once more as its line, after the bodies (below; R123, addendum 029): where
+    // its items stand in the list is kept.
+    const lined = this.lined;
+    lined.length = 0;
+    for (const h of marks) {
+      const from = this.out.length;
+      this.hazard(h, now, a, false, state.enemies);
+      if (this.markLine && isLined(h)) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') lined.push(i);
+    }
     if (fight) this.wallMarks(state, fight, now, a);
 
     // The knight's weapons' shapes that lie on the ground (kit/REQUESTS.md R60; the lead's ruling of Dec 3,
@@ -1996,6 +2013,25 @@ export class SceneModel {
     }
     // The solids lower down than every body.
     layUpTo(true, 0);
+
+    // THE LINE of each danger mark (kit/REQUESTS.md R123; kit/addenda/029-the-pale-line-of-a-danger-mark.md,
+    // rule 5: "The line lies above every body and above a body's status marks and ice. It lies under every
+    // health mark, under the knight and under all that is drawn after him"): every mark of rule 6 (kinds.ts,
+    // isLined), once more, in the order the marks were laid in (the soonest last, on top), with every field
+    // of the first and the word `line` (src/contracts/world.ts, WorldItem.line: "every field of the mark
+    // stands on it as on the first, the same numbers of the same picture"). In every picture the mark is
+    // listed in, its tell and its strike alike, holed or whole (rule 7). With the switch off (markLine;
+    // kinds.ts, MARK_LINE_LISTED; rule 9) none is listed and the list is as it was.
+    // PICK (rule 5 says "above every body" and names no place against a solid that stands lower down than
+    // every body, which is laid right above; kit/02-SUBJECT.md l.82 orders what stands and not a mark's
+    // line): after those solids too, so the line is the last thing before the health marks, as it is over
+    // every solid that stands among the bodies. To undo: move this block above the `layUpTo(true, 0)` over it.
+    for (const i of this.lined) {
+      const first = this.out[i]!;
+      const it = this.item('hazard', first.id, first.x, first.y, first.size);
+      Object.assign(it, first);
+      it.line = true;
+    }
 
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
     // every body and under the rider. Its place is the bar's middle: clear of the body as drawn where a
@@ -2404,6 +2440,10 @@ export class SceneModel {
       }
     } else {
       it.look = hazardLook(shape, h.class);
+      // The body that laid it (kinds.ts, DrawItem.maker; R123): the rules' owner where a body of the row
+      // enemy made it (src/sim/contract/types.ts, Hazard.ownerId: "The enemy that made it (its id), or -1
+      // for one of the field"); none on a boss's mark.
+      if (!shot && h.owner === 'enemies' && h.ownerId >= 0) it.maker = h.ownerId;
     }
     if (h.phase !== 'tell') {
       it.t = 1;
