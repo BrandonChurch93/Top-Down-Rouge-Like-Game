@@ -158,7 +158,10 @@
    1000,
    790
   ],
-  "swoop-strike-2": [905, 1000],
+  "swoop-strike-2": [
+   905,
+   1000
+  ],
   "drop-recovery-2": [
    868,
    855
@@ -172,17 +175,17 @@
    960
   ]
  },
- "stoodBy": {
-  "perch-1": 600,
-  "perch-2": 660,
-  "perch-3": 700,
-  "call-tell-1": 825,
-  "call-tell-2": 835,
-  "call-tell-3": 815,
-  "call-strike-1": 660,
-  "call-recovery-1": 640,
-  "call-recovery-2": 700,
-  "open-1": 620,
-  "open-2": 600
- }
+ "stoodKeys": [
+  "perch-1",
+  "perch-2",
+  "perch-3",
+  "call-tell-1",
+  "call-tell-2",
+  "call-tell-3",
+  "call-strike-1",
+  "call-recovery-1",
+  "call-recovery-2",
+  "open-1",
+  "open-2"
+ ]
 }

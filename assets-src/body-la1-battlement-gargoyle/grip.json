@@ -178,80 +178,80 @@
  "stood": {
   "perch-1": {
    "footPx": [
-    600,
+    371,
     970
    ],
-   "marked": true
+   "hindmostCol": 501
   },
   "perch-2": {
    "footPx": [
-    660,
+    371,
     970
    ],
-   "marked": true
+   "hindmostCol": 495
   },
   "perch-3": {
    "footPx": [
-    700,
+    371,
     970
    ],
-   "marked": true
+   "hindmostCol": 481
   },
   "call-tell-1": {
    "footPx": [
-    825,
+    371,
     970
    ],
-   "marked": true
+   "hindmostCol": 487
   },
   "call-tell-2": {
    "footPx": [
-    835,
+    371,
     970
    ],
-   "marked": true
+   "hindmostCol": 564
   },
   "call-tell-3": {
    "footPx": [
-    815,
+    371,
     970
    ],
-   "marked": true
+   "hindmostCol": 535
   },
   "call-strike-1": {
    "footPx": [
-    660,
+    371,
     970
    ],
-   "marked": true
+   "hindmostCol": 520
   },
   "call-recovery-1": {
    "footPx": [
-    640,
+    371,
     970
    ],
-   "marked": true
+   "hindmostCol": 496
   },
   "call-recovery-2": {
    "footPx": [
-    700,
+    371,
     970
    ],
-   "marked": true
+   "hindmostCol": 516
   },
   "open-1": {
    "footPx": [
-    620,
+    371,
     969
    ],
-   "marked": true
+   "hindmostCol": 425
   },
   "open-2": {
    "footPx": [
-    600,
+    371,
     970
    ],
-   "marked": true
+   "hindmostCol": 457
   }
  }
 }

@@ -36,6 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BLOCK = 'original/t4_block.png'
 SCALE_KEY = 'move-1'   # the reference's own pose: its foot's width is the span the block's top is read under
 ALPHA_MIN = 24         # paint is above this alpha (cut-keys.py)
+STOOD_UNDER = 1 / 4    # PICK: so much of the stood block's width lies under the body's hindmost low paint
 MARK_REACH = 12        # px: a mark of keys.json must lie this near to paint of its key, or the run fails
 # the keys that carry the block are named in keys.json (`carried`: a key's whole name, or a set's name and '-')
 
@@ -120,16 +121,24 @@ def main():
                   'gripPx': [round(gx, 1), gy], 'gripShareOfWidth': round(share, 4), 'footSpanPx': span, 'topEdgeUnderFootRows': [int(under[under >= 0].min()), gy]},
         'keys': keys,
     }
-    # ON THE GROUND the block stands behind his hind feet: its picture's foot on the key's ground row (the lowest
-    # row of the key's paint) lifted by HALF THE DEPTH OF ITS OWN TOP FACE (the grip point's row: the block is drawn
-    # from the same height as the body, so its base is as deep as its top), its middle on the marked column.
+    # ON THE GROUND the block stands BEHIND HIS HIND FEET, clear of the body so that it is seen (the lead's working
+    # pick of Dec 5, 2026, 2:32 PM MT: "on the ground behind his hind feet"): its picture's foot on the key's ground
+    # row (the lowest row of the key's paint) lifted by HALF THE DEPTH OF ITS OWN TOP FACE (the grip point's row: the
+    # block is drawn from the same height as the body, so its base is as deep as its top); across, its near edge lies
+    # STOOD_UNDER of its width under the hindmost paint of the key's lowest rows (the rows the block is tall: the
+    # tail's tip or the hind foot), so the body overlaps it and it reads as behind him; the column is ONE for all the keys on the
+    # ground, by the hindmost of them. No column is typed.
     stood = {}
-    for name, col in spec.get('stoodBy', {}).items():
+    for name in spec.get('stoodKeys', []):
         if name not in index['keys']:
-            sys.exit(f'{name} of keys.json `stoodBy` is no key')
-        alpha = np.array(Image.open(os.path.join(HERE, 'keys', name + '.png')).convert('RGBA'))[:, :, 3]
-        low = int(np.where((alpha > ALPHA_MIN).any(1))[0][-1]) + 1
-        stood[name] = {'footPx': [col, low - gy // 2], 'marked': True}
+            sys.exit(f'{name} of keys.json `stoodKeys` is no key')
+        paint = np.array(Image.open(os.path.join(HERE, 'keys', name + '.png')).convert('RGBA'))[:, :, 3] > ALPHA_MIN
+        low = int(np.where(paint.any(1))[0][-1]) + 1
+        hind = int(np.where(paint[max(0, low - block.height):low].any(0))[0][0])
+        stood[name] = {'footPx': [0, low - gy // 2], 'hindmostCol': hind}
+    # ONE column for every key on the ground (a block that stands does not move as he changes his key): by the hindmost of them all
+    for v in stood.values():
+        v['footPx'][0] = round(min(u['hindmostCol'] for u in stood.values()) + STOOD_UNDER * block.width - block.width / 2)
     out['stood'] = stood
     out['note'] += ' `stood`: on the ground the block stands BEHIND the body (laid under it) with the middle of its lowest row on `footPx`.'
     json.dump(out, open(os.path.join(HERE, 'grip.json'), 'w'), indent=1)
