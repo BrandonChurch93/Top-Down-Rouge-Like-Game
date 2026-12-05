@@ -8,6 +8,9 @@
 //       drawn-back body) at --times (2) hundred percent; under each cell a bar: grey a tick of no act or of moving,
 //       yellow a wind-up, red a strike, blue a recovery, as long as the share of the act that has run.
 //   --still   one picture at --tick instead: the whole window at 100 percent and the body cut out at 400 percent.
+//   --line    the pale line of a danger mark is listed on the page's view (the game's own switch stays as it is).
+//   --draw-from N   every step from tick N on is drawn before the first cell: what the view keeps from picture to
+//       picture (the kept box of a mark's maker) holds only what was drawn. --out DIR: another folder under out/work/.
 // The names of the files end in the main the tree was made from (--main: the lead's rule of Dec 4, 10:32 PM, that a
 // still which shows a body says which main). No type is laid on a picture: every cell's facts are in the FACTS file.
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
@@ -34,7 +37,7 @@ if (!cfg.windows[windowName] || typeof cfg.windows[windowName] !== 'object') { c
 // The script's own framing: how many times larger a cell is, the room it keeps about the body in its radii, cells a row, the bar's band in px; the still's cut-out.
 const STRIP = { times: typeof a.times === 'string' ? Number(a.times) : 2, room: typeof a.room === 'string' ? Number(a.room) : 4.5, columns: typeof a.columns === 'string' ? Number(a.columns) : 10, band: 30, cells: typeof a.cells === 'string' ? Number(a.cells) : 60 };
 const STILL = { times: 4, room: 6 };
-const OUT = 'out/work/scene/turn';
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/scene/turn';
 const PAGE = '/src/scenes/level/dev/index.html';
 const file = JSON.parse(readFileSync(at(ride), 'utf8'));
 const level = file.start.level;
@@ -75,7 +78,11 @@ try {
   // The window must be the ride's: the view of the ride's start has the window's shape.
   const SAME = 1e-6;
   if (Math.abs(started.view.w / started.view.h - width / height) > SAME) fail(`the ride's view is ${started.view.w} by ${started.view.h}, not the shape of ${windowName} (${width} by ${height})`);
-  const got = await page.evaluate(([t, i]) => window.sceneDev.replayTo(t, i), [tick, id]);
+  // --line: the pale line of a danger mark listed on this page's view (the game's switch stays as it is).
+  const lineOn = a.line ? await page.evaluate(() => window.sceneDev.markLine(true)) : false;
+  // --draw-from: every step from that tick on is drawn before the first cell (what the view keeps from picture to picture).
+  const drawFrom = typeof a['draw-from'] === 'string' ? Number(a['draw-from']) : null;
+  const got = await page.evaluate(([t, i, d]) => window.sceneDev.replayTo(t, i, d === null ? Infinity : d), [tick, id, drawFrom]);
   if (got.gone) fail(`body ${id} does not stand at tick ${got.tick} of ${ride}`);
   if (!failed && a.still) {
     const shot = await page.evaluate(([g, o]) => {
@@ -141,7 +148,7 @@ try {
     const out = `${OUT}/${name}-${windowName}-main-${main}.${STILL_KIND}`;
     writeFileSync(at(out), bytes);
     const count = (st) => strip.cells.filter((k) => k.state === st).length;
-    const facts = { file: out, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, ride, window: windowName, width, height, percent: STRIP.times * 100, cellPx: strip.side, columns: STRIP.columns, id, body: got.body, form: got.form, fromTick: strip.cells[0].tick, toTick: strip.cells[strip.cells.length - 1].tick, cells: strip.cells.length, moveCells: count('move') + count('none'), tellCells: count('tell'), strikeCells: count('strike'), recoverCells: count('recover'), main, drawing, browser: version, errors, outside, each: strip.cells };
+    const facts = { file: out, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, line: lineOn, drawFrom, drawnBefore: got.drawn, ride, window: windowName, width, height, percent: STRIP.times * 100, cellPx: strip.side, columns: STRIP.columns, id, body: got.body, form: got.form, fromTick: strip.cells[0].tick, toTick: strip.cells[strip.cells.length - 1].tick, cells: strip.cells.length, moveCells: count('move') + count('none'), tellCells: count('tell'), strikeCells: count('strike'), recoverCells: count('recover'), main, drawing, browser: version, errors, outside, each: strip.cells };
     writeFileSync(at(`${OUT}/${name}-FACTS.json`), JSON.stringify(facts, null, 2) + '\n');
     console.log(`turn strip: ${out}  ${windowName} at ${STRIP.times * 100} percent, ${strip.cells.length} cells of ${strip.side} px, ${STRIP.columns} a row, ticks ${facts.fromTick} to ${facts.toTick} of ${ride}; body ${id} ${got.body}: ${facts.moveCells} moving, ${facts.tellCells} wind-up, ${facts.strikeCells} strike, ${facts.recoverCells} recovery`);
   }
