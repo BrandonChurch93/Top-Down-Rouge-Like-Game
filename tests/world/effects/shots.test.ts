@@ -228,7 +228,7 @@ describe('the shaft of an arrowed shot (the lead\'s ruling of Dec 5, 2026, 10:07
     expect(QUARREL.shaftWide).toBeLessThan(QUARREL.vaneWide);
   });
 
-  it('is built at a share the measure on sixteen ways passed in every window, for the Crossbowman\'s quarrel and for the Quarrelmaster\'s bolt (RED before the build: at the old share his bolt stood over the fit on one way of the wide window)', () => {
+  it('is built at a share the measure on sixteen ways passed in every window, for the Crossbowman\'s quarrel and for the Quarrelmaster\'s bolt (RED before the build: at the old share his bolt stood over the fit on one way of the wide window); NO PIXELS HERE: the sheet\'s script assets-src/fx-quarrel/ways16_measure.py is run again whenever the share or the shot\'s paint moves', () => {
     // the measure of the drawn stills (assets-src/fx-quarrel/ways16_measure.py): the rule of game-plan/BALANCE-feel.md,
     // `shot_fit_tolerance_L`, read on the picture; its numbers lie beside the sheet the lead ruled on
     for (const who of ['crossbowman', 'quarrelmaster']) {

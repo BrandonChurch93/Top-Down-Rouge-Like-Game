@@ -15,14 +15,16 @@ import type { FrameBook } from '../../../src/world/effects/steel';
 type Part = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number };
 type Pic = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; add: boolean };
 
-function sinkOf(now: number, flashing?: string, brightnessPct?: number): { sink: WorldSink; parts: Part[]; pics: Pic[] } {
+function sinkOf(now: number, flashing?: string, brightnessPct?: number): { sink: WorldSink; parts: Part[]; pics: Pic[]; order: string[] } {
   const parts: Part[] = [], pics: Pic[] = [];
+  // the order the pieces were laid in, shapes and pictures together: a picture by its frame, a shape by its colour
+  const order: string[] = [];
   const sink = {
     now, flashing, brightnessPct,
-    add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number) => { parts.push({ shape, x, y, sx, sy, rot, colour, alpha }); },
-    picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, _ax?: number, _ay?: number, add?: boolean) => { pics.push({ frame, x, y, sx, sy, rot, tint, alpha, add: add === true }); },
+    add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number) => { parts.push({ shape, x, y, sx, sy, rot, colour, alpha }); order.push(`shape:${colour}`); },
+    picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, _ax?: number, _ay?: number, add?: boolean) => { pics.push({ frame, x, y, sx, sy, rot, tint, alpha, add: add === true }); order.push(frame); },
   };
-  return { sink: sink as unknown as WorldSink, parts, pics };
+  return { sink: sink as unknown as WorldSink, parts, pics, order };
 }
 
 /** The paint of the discs of one colour together, where all of them lie over each other. */
@@ -211,6 +213,29 @@ describe('the blast', () => {
     // the two settings together: under reduced the flash's paint is the reduced share of the brightness, never more
     expect(sparks(at(0, 0.5, 'reduced').pics).map((p) => [p.add, p.alpha <= KEGS.flashReduced * 0.5 + 1e-12])).toEqual([[false, true]]);
     expect(sparks(at(0, 0.5, 'off').pics).length).toBe(0);
+  });
+
+  it('under flashing reduced nothing of the flash lies over the smoke or the splinters (the lead, Dec 5, 2026, 12:27 PM MT: "the smear goes: lay the reduced flash UNDER the smoke and the splinters, or in the bursts own warm rim colour and not its pale core, so that nothing grey lies over the smoke"; RED before: the reduced flash was laid last, pale core and all): it is laid FIRST, in the warm colour alone, and under on it lies over them as it did', () => {
+    const laidAt = (ago: number, flashing?: string): { order: string[]; parts: Part[]; pics: Pic[] } => { const s = sinkOf(0, flashing); kegBlast(s.sink, held, { id: 5, at: { x: 0, y: 0 }, ringL: RING, ago, strikeTicks: STRIKE }); return s; };
+    const isFlash = (o: string): boolean => o.startsWith('fx-steel/') || o.startsWith('shape:');
+    const isBody = (o: string): boolean => o.startsWith(`${KEG_PART}/`);
+    for (let ago = 0; ago < STRIKE; ago++) {
+      const red = laidAt(ago, 'reduced'), on = laidAt(ago);
+      const lastFlash = Math.max(...red.order.map((o, i) => (isFlash(o) ? i : -1))), firstBody = red.order.findIndex(isBody);
+      expect(lastFlash, `tick ${ago}: a reduced flash is laid`).toBeGreaterThanOrEqual(0);
+      expect(firstBody).toBeGreaterThan(lastFlash);
+      // no pale core, and the spark's picture is tinted the warm colour: plain paint, never added light, a fifth at most
+      expect(red.parts.some((p) => p.colour === KEGS.flamePale), `tick ${ago}: no pale core`).toBe(false);
+      expect(red.parts.some((p) => p.colour === KEGS.flameWarm)).toBe(true);
+      expect(sparks(red.pics).map((p) => [p.add, p.tint, p.alpha <= KEGS.flashReduced])).toEqual([[false, KEGS.flameWarm, true]]);
+      // under on: the flash over the smoke and the splinters, its pale core and its white spark as before
+      const firstFlashOn = on.order.findIndex(isFlash), lastBodyOn = Math.max(...on.order.map((o, i) => (isBody(o) ? i : -1)));
+      expect(firstFlashOn).toBeGreaterThan(lastBodyOn);
+      expect(on.parts.some((p) => p.colour === KEGS.flamePale)).toBe(true);
+      expect(sparks(on.pics).map((p) => [p.add, p.tint])).toEqual([[true, 0xffffff]]);
+      // the smoke and the splinters themselves are the same pieces under both words
+      expect(JSON.stringify(red.pics.filter((p) => isBody(p.frame)))).toBe(JSON.stringify(on.pics.filter((p) => isBody(p.frame))));
+    }
   });
 
   it('is at full strength on the strike\'s first tick alone and gone with the strike: the flash\'s paint falls by one share of the strike a tick', () => {

@@ -895,7 +895,7 @@ try {
         const at = (fx, fy) => ({ dx: fx * halfW, dy: fy * halfH });
         const shoot = async (what, opts, flash = '') => {
           // --kegspart settings: the stills of the player's two settings and of the casks alone (the others stand as made)
-          if (a.kegspart === 'settings' && !/^(bare$|set-|casks)/.test(what)) return;
+          if (a.kegspart === 'settings' && !/^(bare$|set-|casks|reduced-|badger)/.test(what)) return;
           const shot = await w.page.evaluate(([o, fl]) => { const flashBy = window.effectsDev.kegFlashAs(fl); const laid = window.effectsDev.kegsHere(o); const counts = window.effectsDev.show(1); return { laid, flashBy, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [opts, flash]);
           const file = save(`kegsbuilt-${name}-t${t}-${what}.png`, shot.url);
           facts.push({ ...base, file, what, laid: shot.laid, flashBy: shot.flashBy, unpainted: shot.unpainted, knight: shot.knight });
@@ -938,6 +938,20 @@ try {
           await shoot(`set-${word}-b${pct}`, { from, blasts: two });
         }
         await w.page.evaluate(([b, p, q]) => { window.effectsDev.set(b, p, q); window.effectsDev.sceneMotion(false, null); }, [blood, brightness, quality]);
+        // THE REDUCED FLASH, BEFORE AND AFTER (the lead, Dec 5, 2026, 12:27 PM MT: "the smear goes ... a strip of the first tick before and after"):
+        // the first tick and tick 3 under `flashing` reduced, laid as it stood at 9af3c3ea (`over`), by the game now (`under`) and with no flash (`none`)
+        for (const how of ['over', 'under', 'none']) {
+          await w.page.evaluate(([h]) => { window.effectsDev.kegReducedAs(h); window.effectsDev.sceneMotion(false, 'reduced'); }, [how]);
+          await shoot(`reduced-${how}`, { from, blasts: two });
+        }
+        await w.page.evaluate(() => { window.effectsDev.kegReducedAs(''); window.effectsDev.sceneMotion(false, null); });
+        // A KEG ON THE BADGER'S BACK AGAINST THE SET KEG (the same mail: "THE SET KEGS SIZE STANDS if it is a keg of the Badgers own frame at the games size"):
+        // one key of the giants painter's part laid as a picture at the pack's own size, a set keg (no ring) beside it
+        const B = 'body-la1-powder-badger/lob-tell-3';
+        const beside = { from, frames: [{ frame: B, ...at(-0.12, 0.1) }], sets: [{ ...at(0.12, 0.1), ring: false }] };
+        await shoot('badger', beside);
+        await shoot('badger-keg-alone', { ...beside, frames: [], alone: true });
+        await shoot('badger-alone', { from, frames: beside.frames });
         // A SET KEG BESIDE A FOOD BARREL (the same mail, fault 2: "both small brown casks"): the barrel a stand-in prop of the rules' kind food
         // drawn by the scene's own painter; the keg with its ring at the first tick it stands, with its ring half spent, and with no ring
         const pair = (fx, fy, o) => ({ sets: [{ ...at(fx + (tall ? 0.16 : 0.07), fy), ...o }], barrels: [at(fx - (tall ? 0.16 : 0.07), fy)] });

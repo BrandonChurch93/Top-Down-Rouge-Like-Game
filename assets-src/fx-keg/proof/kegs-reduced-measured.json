@@ -1,0 +1,189 @@
+{
+ "main": "1fe21cdc",
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "noFlashUnderReducedEqualsFlashingOff": true,
+   "noFlashUnderReducedUnlikeFlashingOffElsewherePx": 1511,
+   "reducedBeforeAndAfter": [
+    {
+     "agoTicks": 0,
+     "smokePx": 5019,
+     "stills": {
+      "BEFORE (over the smoke, pale core)": {
+       "unlikeRingsAlonePx": 30860,
+       "unlikeNoFlashPx": 30164,
+       "lightAddedMean": 2.22,
+       "smearOnTheSmokeMean": 30.23,
+       "smearOnTheSmokeMost": 74
+      },
+      "AFTER (under the smoke, warm alone)": {
+       "unlikeRingsAlonePx": 30860,
+       "unlikeNoFlashPx": 28423,
+       "lightAddedMean": 1.35,
+       "smearOnTheSmokeMean": 0.18,
+       "smearOnTheSmokeMost": 7
+      },
+      "no flash at all": {
+       "unlikeRingsAlonePx": 6122,
+       "unlikeNoFlashPx": 0,
+       "lightAddedMean": 0.05,
+       "smearOnTheSmokeMean": 0.0,
+       "smearOnTheSmokeMost": 0
+      }
+     }
+    },
+    {
+     "agoTicks": 3,
+     "smokePx": 5432,
+     "stills": {
+      "BEFORE (over the smoke, pale core)": {
+       "unlikeRingsAlonePx": 31336,
+       "unlikeNoFlashPx": 31336,
+       "lightAddedMean": 2.23,
+       "smearOnTheSmokeMean": 38.15,
+       "smearOnTheSmokeMost": 72
+      },
+      "AFTER (under the smoke, warm alone)": {
+       "unlikeRingsAlonePx": 31336,
+       "unlikeNoFlashPx": 28921,
+       "lightAddedMean": 1.27,
+       "smearOnTheSmokeMean": 0.19,
+       "smearOnTheSmokeMost": 8
+      },
+      "no flash at all": {
+       "unlikeRingsAlonePx": 6608,
+       "unlikeNoFlashPx": 0,
+       "lightAddedMean": 0.05,
+       "smearOnTheSmokeMean": 0.0,
+       "smearOnTheSmokeMost": 0
+      }
+     }
+    }
+   ],
+   "badger": {
+    "setKegPx": [
+     31.0,
+     35.0
+    ],
+    "setKegFootOffPx": [
+     0.3,
+     0.0
+    ],
+    "badgerFrame": "body-la1-powder-badger/lob-tell-3",
+    "badgerSaidPx": [
+     113.02,
+     165.05
+    ],
+    "badgerDrawnPx": [
+     113.0,
+     165.0
+    ],
+    "badgerFootOffPx": 0.0,
+    "kegOnHisShoulderBoxByEyePx": [
+     33.0,
+     32.0
+    ],
+    "kegOnHisShoulderBoxAt": [
+     801.0,
+     437.0,
+     834.0,
+     469.0
+    ],
+    "setKegOfHisBreadth": 0.94
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "noFlashUnderReducedEqualsFlashingOff": true,
+   "noFlashUnderReducedUnlikeFlashingOffElsewherePx": 0,
+   "reducedBeforeAndAfter": [
+    {
+     "agoTicks": 0,
+     "smokePx": 7250,
+     "stills": {
+      "BEFORE (over the smoke, pale core)": {
+       "unlikeRingsAlonePx": 44775,
+       "unlikeNoFlashPx": 43835,
+       "lightAddedMean": 2.28,
+       "smearOnTheSmokeMean": 30.65,
+       "smearOnTheSmokeMost": 74
+      },
+      "AFTER (under the smoke, warm alone)": {
+       "unlikeRingsAlonePx": 44775,
+       "unlikeNoFlashPx": 41292,
+       "lightAddedMean": 1.42,
+       "smearOnTheSmokeMean": 0.18,
+       "smearOnTheSmokeMost": 6
+      },
+      "no flash at all": {
+       "unlikeRingsAlonePx": 8799,
+       "unlikeNoFlashPx": 0,
+       "lightAddedMean": 0.05,
+       "smearOnTheSmokeMean": 0.0,
+       "smearOnTheSmokeMost": 0
+      }
+     }
+    },
+    {
+     "agoTicks": 3,
+     "smokePx": 6759,
+     "stills": {
+      "BEFORE (over the smoke, pale core)": {
+       "unlikeRingsAlonePx": 45510,
+       "unlikeNoFlashPx": 45510,
+       "lightAddedMean": 3.42,
+       "smearOnTheSmokeMean": 37.72,
+       "smearOnTheSmokeMost": 73
+      },
+      "AFTER (under the smoke, warm alone)": {
+       "unlikeRingsAlonePx": 45506,
+       "unlikeNoFlashPx": 42180,
+       "lightAddedMean": 1.82,
+       "smearOnTheSmokeMean": 0.2,
+       "smearOnTheSmokeMost": 9
+      },
+      "no flash at all": {
+       "unlikeRingsAlonePx": 9612,
+       "unlikeNoFlashPx": 0,
+       "lightAddedMean": 0.59,
+       "smearOnTheSmokeMean": 0.0,
+       "smearOnTheSmokeMost": 0
+      }
+     }
+    }
+   ],
+   "badger": {
+    "setKegPx": [
+     38.0,
+     42.0
+    ],
+    "setKegFootOffPx": [
+     -0.2,
+     0.2
+    ],
+    "badgerFrame": "body-la1-powder-badger/lob-tell-3",
+    "badgerSaidPx": [
+     136.25,
+     198.98
+    ],
+    "badgerDrawnPx": [
+     136.0,
+     199.0
+    ],
+    "badgerFootOffPx": 0.2,
+    "kegOnHisShoulderBoxByEyePx": [
+     39.8,
+     38.6
+    ],
+    "kegOnHisShoulderBoxAt": [
+     466.0,
+     1216.5,
+     505.7,
+     1255.1
+    ],
+    "setKegOfHisBreadth": 0.96
+   }
+  }
+ }
+}

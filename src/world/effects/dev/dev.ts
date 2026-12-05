@@ -301,6 +301,8 @@ type Kegged = {
   tick: number; hazards: unknown[]; shotWas: WorldPainter | null; kegs: boolean; alone?: boolean;
   /** Stand-in food barrels (`barrels` of kegsHere): props of the kind `food` in the copy of the state the scene is shown, so the scene's own painter of a prop draws each. */
   props?: unknown[];
+  /** Frames of the pack laid as pictures (`frames` of kegsHere, by the game's painters alone): the carrier's id to the frame and its place. */
+  frames?: Map<number, { frame: string; x: number; y: number }>;
   flights: Map<number, KegFlight>; blasts: Map<number, KegBlast>; rolls: Map<number, KegRoll>; views?: Map<number, KegView>;
   /** By the GAME's painters (`kegsAs('game')`): the item the scene will hand for the carrier's id, and its look. */
   game?: Map<number, { look: GameKegLook; item: KegItemOfScene }>;
@@ -315,12 +317,16 @@ let kegged: Kegged | null = null;
  */
 let kegsBy: 'draft' | 'game' = 'draft';
 const GAME_FLASH_BY = GAME_KEG_FLASH.by;
+const GAME_FLASH_REDUCED = GAME_KEG_FLASH.reduced;
 type KegItemOfScene = { id: number; x: number; y: number; x2: number; y2: number; size: number; angle: number; t: number; flown: number };
 const kegItem = (over: Partial<KegItemOfScene> & { id: number; x: number; y: number }): KegItemOfScene => ({ x2: 0, y2: 0, size: 0, angle: 0, t: 0, flown: 0, ...over });
 function kegsByGame(q: Kegged): WorldPainter {
   const by = (alone: boolean): Record<GameKegLook, ReturnType<typeof gameKegPainter>> => Object.fromEntries(GAME_KEG_LOOKS.map((l) => [l, gameKegPainter(l, frameInfo, kegFacts, alone, effects)])) as Record<GameKegLook, ReturnType<typeof gameKegPainter>>;
   const whole = by(false), alone = by(true);
   return (item, sink) => {
+    // a frame of the pack laid as a picture at the pack's own size and anchor (the Badger's key beside a set keg: no body of the rules)
+    const fr = q.frames?.get(item.id);
+    if (fr) { const f = frameInfo(fr.frame); if (f) sink.picture(fr.frame, fr.x, fr.y, f.wL, f.hL, 0, 0xffffff, 1, f.ax, f.ay); return; }
     const g = q.game?.get(item.id);
     if (!g) { q.shotWas?.(item, sink); return; }
     if (!q.kegs) return;
@@ -1252,7 +1258,7 @@ const effectsDev = {
    * spent (its ring live while the strike lasts). `rolls`: a rolling keg each, `rolled` L along `way`. `rings`
    * false: no ring; `kegs` false: the rings alone (a still to cut the kegs' pixels by). null: taken off again.
    */
-  kegsHere(opts: null | { from?: { dx: number; dy: number }; lobs?: { dx: number; dy: number; share: number }[]; sets?: { dx: number; dy: number; share?: number; ring?: boolean }[]; barrels?: { dx: number; dy: number }[]; blasts?: { dx: number; dy: number; share: number; id?: number }[]; rolls?: { dx: number; dy: number; way: number; rolled: number }[]; rings?: boolean; kegs?: boolean; alone?: boolean }): Record<string, unknown> {
+  kegsHere(opts: null | { from?: { dx: number; dy: number }; lobs?: { dx: number; dy: number; share: number }[]; sets?: { dx: number; dy: number; share?: number; ring?: boolean }[]; barrels?: { dx: number; dy: number }[]; frames?: { frame: string; dx: number; dy: number }[]; blasts?: { dx: number; dy: number; share: number; id?: number }[]; rolls?: { dx: number; dy: number; way: number; rolled: number }[]; rings?: boolean; kegs?: boolean; alone?: boolean }): Record<string, unknown> {
     if (kegged) { if (kegged.shotWas) register('shot', ANY, ANY, kegged.shotWas); else unregister('shot', ANY, ANY); }
     kegged = null;
     if (!opts) return {};
@@ -1314,6 +1320,14 @@ const effectsDev = {
       const id = carrier(to.x, to.y);
       q.game!.set(id, { look: 'keg_set', item: kegItem({ id, x: to.x, y: to.y, size: ringL }) });
       said.push({ what: 'set', groundPx: px(to.x, to.y), ringRPx: Math.round(ringL * k * 100) / 100, ring: k0.ring !== false, tellSpent: k0.ring !== false ? spent / tellTicks : null });
+    }
+    // a frame of the pack as a picture, at the pack's own size (in L) and anchor: read back from the drawn still
+    if (game) for (const f0 of opts.frames ?? []) {
+      const to = { x: at.x + f0.dx, y: at.y + f0.dy };
+      const info = frameInfo(f0.frame);
+      const id = carrier(to.x, to.y);
+      (q.frames ??= new Map()).set(id, { frame: f0.frame, x: to.x, y: to.y });
+      said.push({ what: 'frame', frame: f0.frame, held: info !== undefined, groundPx: px(to.x, to.y), sizePx: info ? [Math.round(info.wL * k * 100) / 100, Math.round(info.hL * k * 100) / 100] : null, anchor: info ? [info.ax, info.ay] : null });
     }
     // a stand-in food barrel: a prop of the rules' kind `food` at the data's own radius, drawn by the scene's own painter of a prop
     for (const b0 of opts.barrels ?? []) {
@@ -1413,6 +1427,8 @@ const effectsDev = {
   kegsAs(by: 'draft' | 'game'): string { kegsBy = by === 'game' ? 'game' : 'draft'; return kegsBy; },
   /** A sheet's word: the blast's flash of the game's painter by other pieces for the stills of THIS page (kegs.ts, KEG_FLASH); '' sets the game's own again. The game's file is not touched. */
   kegFlashAs(by: string): string { GAME_KEG_FLASH.by = by === 'steel' || by === 'fire' ? by : GAME_FLASH_BY; return GAME_KEG_FLASH.by; },
+  /** For a sheet alone: how the game's blast lays its flash under `flashing` reduced from the next still on: `over` (as it stood at 9af3c3ea) or `none`; anything else: the game's own (kegs.ts, KEG_FLASH.reduced). */
+  kegReducedAs(how: string): string { GAME_KEG_FLASH.reduced = how === 'over' || how === 'none' ? how : GAME_FLASH_REDUCED; return GAME_KEG_FLASH.reduced; },
   /** Every ring and every rolling keg the page saw of the Powder-Badger's bag so far (watchKegs): a sheet's way to its ticks. */
   kegsLog(): { tick: number; rings: KegSeen[]; rolls: RollSeen[]; boss: null | { card: string; id: number; x: number; y: number; state: string; actCard: string } } {
     const st = need().state;

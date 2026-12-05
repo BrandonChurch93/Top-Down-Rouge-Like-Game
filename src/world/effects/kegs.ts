@@ -104,8 +104,17 @@ export const KEGS = {
  * powder's warm burst, had with no take). `steel`: the steel spark alone (the sheets' draft: a white, cold middle,
  * a blade's spark made large). `fire`: the Fireball's blast (the knight's own weapon's picture: one thing read as
  * another). The game stands on `warm`; the dev page names another for a sheet's still.
+ *
+ * `reduced`, HOW THE FLASH IS LAID UNDER `flashing` REDUCED (the lead's ruling of Dec 5, 2026, 12:27 PM MT on sheet 5:
+ * "REDUCED stays paint of a fifth as you pick, BUT the smear goes: lay the reduced flash UNDER the smoke and the
+ * splinters, or in the bursts own warm rim colour and not its pale core, so that nothing grey lies over the smoke; if
+ * by your eye it still reads as dirt, then under reduced no flash at all ... Your call between the two on the sheet").
+ * `under` (the game's; PICK K11 on sheet 6): BOTH of his cures at once: the flash is laid FIRST, under the smoke and
+ * the splinters, and in the warm colour alone (no pale core; the spark's picture tinted the warm colour), plain paint
+ * of KEGS.flashReduced at most. `over`: as it stood at 9af3c3ea (the smear), and `none`: no flash at all under
+ * reduced; the dev page names those two for a sheet's still alone.
  */
-export const KEG_FLASH: { by: 'warm' | 'steel' | 'fire' } = { by: 'warm' };
+export const KEG_FLASH: { by: 'warm' | 'steel' | 'fire'; reduced: 'under' | 'over' | 'none' } = { by: 'warm', reduced: 'under' };
 
 /** A keg in the air. Places in L. */
 export interface KegLob {
@@ -240,7 +249,8 @@ export function kegBlastLife(strikeTicks: number): number {
  * THE PLAYER'S TWO SETTINGS (the lead, Dec 5, 2026, 12:11 PM MT: "does the kegs flash obey the Flashing setting (reduced
  * and off) and Effect brightness as the hit flashes do? If it does not, that is owed in the same sha"):
  *   `flashing` (game-plan/GAME-PLAN-settings.md l.36): off lays no flash at all; reduced lays it as plain paint of
- *     KEGS.flashReduced at most, never added light. The smoke and the splinters stand under every word of it.
+ *     KEGS.flashReduced at most, never added light, UNDER the smoke and the splinters and in the warm colour alone
+ *     (KEG_FLASH.reduced; the lead, 12:27 PM). The smoke and the splinters stand under every word of it.
  *   `vfx_brightness_pct` (l.34: "Dims player weapon, explosion and mutation layers without dimming enemy danger marks,
  *     enemy shots in flight ... pickups or the knight"; BALANCE-weapons.md l.1209: no floor). PICK K10: the blast is an
  *     explosion's layer, so EVERY piece of it, the flash, its glow, the smoke and the splinters, is multiplied by the
@@ -261,6 +271,37 @@ export function kegBlast(sink: WorldSink, book: FrameBook, b: KegBurst): boolean
   const young = book(PUFF_YOUNG), old = book(PUFF_OLD);
   // a pack that holds nothing of the kegs: nothing is laid and the answer is false
   if (!young && !old && !book(`${KEG_PART}/splinter-1`)) return false;
+  // THE FLASH, spent with the strike: over the smoke and the splinters; under `flashing` reduced UNDER them and warm alone (KEG_FLASH.reduced)
+  const reduced = sink.flashing === 'reduced';
+  const under = reduced && KEG_FLASH.reduced !== 'over';
+  const flash = (): void => {
+    if (b.ago >= b.strikeTicks || sink.flashing === 'off' || (reduced && KEG_FLASH.reduced === 'none')) return;
+    const spent = b.ago / b.strikeTicks;
+    const across = 2 * R * KEGS.flashOfRing * mix(KEGS.flashFrom, 1, spent);
+    const alpha = (reduced ? Math.min(KEGS.flashReduced, 1 - spent) : 1 - spent) * bright;
+    const fx = b.at.x, fy = b.at.y - R * KEGS.flashUp;
+    const spark = book(`${STEEL}/spark-1`);
+    // under reduced and laid under: the spark's picture in the warm colour, so that no pale paint stands about the smoke
+    const tint = under ? KEGS.flameWarm : WHITE;
+    if (KEG_FLASH.by === 'warm') {
+      // the code's own flash, in the two colours of the fuse's light: paint, never added light
+      // the glow's reach (a disc's radius), never past the ring's edge: its outermost, faintest disc stops on it
+      const glow = Math.min(across * KEGS.flashGlow, R / (1 + KEGS.shadowSoft / 2));
+      softDisc(sink, fx, fy, glow, glow * KEGS.flashFlat, KEGS.flameWarm, alpha * KEGS.flashWarm);
+      if (!under) softDisc(sink, fx, fy, glow * KEGS.flashInner, glow * KEGS.flashInner * KEGS.flashFlat, KEGS.flamePale, alpha * KEGS.flashPale);
+      if (spark) {
+        const fs = across / spark.wL;
+        sink.picture(`${STEEL}/spark-1`, fx, fy, spark.wL * fs, spark.hL * fs, seed.turn, tint, alpha, 0.5, 0.5, !reduced);
+      }
+    } else if (KEG_FLASH.by === 'fire') {
+      const fire = book('fx-fireball/blast');
+      if (fire) { const fs = across / fire.wL; sink.picture('fx-fireball/blast', fx, fy, seed.mirror * fire.wL * fs, fire.hL * fs, 0, tint, alpha, 0.5, 0.5, !reduced); }
+    } else if (spark) {
+      const fs = across / spark.wL;
+      sink.picture(`${STEEL}/spark-1`, fx, fy, spark.wL * fs, spark.hL * fs, seed.turn, tint, alpha, 0.5, 0.5, !reduced);
+    }
+  };
+  if (under) flash();
   const thin = clamp01(left * 1.5) * KEGS.smokeAlpha * bright;
   const up = R * KEGS.rise * out;
   // the puffs about the middle, behind the middle's own
@@ -284,32 +325,7 @@ export function kegBlast(sink: WorldSink, book: FrameBook, b: KegBurst): boolean
     const d = R * mix(KEGS.splinterFrom, KEGS.splinterTo * sp.far, out);
     sink.picture(name, b.at.x + Math.cos(sp.way) * d, b.at.y + Math.sin(sp.way) * d * KEGS.splinterFlat - hop, seed.mirror * p.wL, p.hL, sp.spin * TURN * KEGS.splinterTurns * out + sp.way, WHITE, clamp01(left * 2.2) * bright, 0.5, 0.5);
   }
-  // the flash: spent with the strike
-  if (b.ago < b.strikeTicks && sink.flashing !== 'off') {
-    const spent = b.ago / b.strikeTicks;
-    const across = 2 * R * KEGS.flashOfRing * mix(KEGS.flashFrom, 1, spent);
-    const reduced = sink.flashing === 'reduced';
-    const alpha = (reduced ? Math.min(KEGS.flashReduced, 1 - spent) : 1 - spent) * bright;
-    const fx = b.at.x, fy = b.at.y - R * KEGS.flashUp;
-    const spark = book(`${STEEL}/spark-1`);
-    if (KEG_FLASH.by === 'warm') {
-      // the code's own flash, in the two colours of the fuse's light: paint, never added light
-      // the glow's reach (a disc's radius), never past the ring's edge: its outermost, faintest disc stops on it
-      const glow = Math.min(across * KEGS.flashGlow, R / (1 + KEGS.shadowSoft / 2));
-      softDisc(sink, fx, fy, glow, glow * KEGS.flashFlat, KEGS.flameWarm, alpha * KEGS.flashWarm);
-      softDisc(sink, fx, fy, glow * KEGS.flashInner, glow * KEGS.flashInner * KEGS.flashFlat, KEGS.flamePale, alpha * KEGS.flashPale);
-      if (spark) {
-        const fs = across / spark.wL;
-        sink.picture(`${STEEL}/spark-1`, fx, fy, spark.wL * fs, spark.hL * fs, seed.turn, WHITE, alpha, 0.5, 0.5, !reduced);
-      }
-    } else if (KEG_FLASH.by === 'fire') {
-      const fire = book('fx-fireball/blast');
-      if (fire) { const fs = across / fire.wL; sink.picture('fx-fireball/blast', fx, fy, seed.mirror * fire.wL * fs, fire.hL * fs, 0, WHITE, alpha, 0.5, 0.5, !reduced); }
-    } else if (spark) {
-      const fs = across / spark.wL;
-      sink.picture(`${STEEL}/spark-1`, fx, fy, spark.wL * fs, spark.hL * fs, seed.turn, WHITE, alpha, 0.5, 0.5, !reduced);
-    }
-  }
+  if (!under) flash();
   return true;
 }
 
