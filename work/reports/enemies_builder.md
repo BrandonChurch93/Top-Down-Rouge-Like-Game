@@ -1,5 +1,51 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 5, 2026, 11:22 AM MT. D RIDGE 1 (agent/enemies-pack): a Heavy pushes a Light, merged over the first piece of T48; T49's first piece
+
+THE SHA of the tests: 5bcaa0c57f4a237e040d1e1335852b225d3c3b3c = 7d691d11 (the rule, handed in before)
+merged with agent/enemies-t48 6e3f8432 (the first piece of T48, which holds main 1fe21cdc); the sha handed
+in is its one child, this report alone. src/data/MANIFEST.json does NOT move. One conflict, in
+src/sim/enemies/pack.ts, of two comments at one place: both sides kept (the ridge's `oneWeight` and
+`weightOf`, the cure's order of `outOfCrowd`); no line of code of either side changed.
+It rides ONLY with the rider's way out ce278665 (the lead's ruling of 10:19 AM MT: T49, the rides made anew
+ahead on trial/t49-rides by their owners).
+
+MEASURED on 5bcaa0c5: tsc 0. 35 files, 11:09:36 to 11:21:53 AM MT (one run, niced, nothing beside it but
+two mails): 29 passed, 6 failed; 464 tests, 447 passed, 16 failed, 1 todo.
+- GREEN, the pack's own: tests/sim/enemies/pack.test.ts, pack-cost.test.ts, pack-reads.test.ts,
+  burrower-crowd.test.ts, sapper-boss-ride.test.ts; and clear-none, sapper-blast-beat, director/level-bodies.
+- GREEN, the four files that were red by D PACK 2 and are cured on main by T47: tests/sim/boss/elites-t0,
+  tests/sound/count, tests/sound/deaf, tests/sim/enemies/sapper-boss-wave.
+- RED, every one a reader of a stored ride, by the rule (the rides move; they are made anew at the join):
+  - tests/capture/players-ride.test.ts, 9 of 21: each of the nine stored and judged rides "passes the
+    guard, played whole" (the captures' builder's). So this rule alone moves ALL NINE.
+  - tests/ui/ride-list.test.ts, 2 of 15: la1-1-none-seed-0.json and seed-3.json in the window ipad.
+  - tests/ui/words-made.test.ts, 2 of 3: the same two rides.
+  - tests/ui/binders/results-line-row.test.ts, 1 of 2: la1-1-all-seed-0.json no longer plays to its Clear
+    ("at the Clear: expected null not to be null"; run again alone, the same).
+  - tests/sim/integration/stored-rides.test.ts, 1 of 2: the shortest stored ride at its checkpoints.
+  - tests/sim/director/walls-ride.test.ts, 1 of 5 (mine): replays/la1-1-none-seed-3.json at every
+    checkpoint; green again when the ride is made anew, no line of it to change.
+- GREEN among the readers of a stored ride (17 files): tests/bots (owed-view, replays, run), tests/capture
+  (game-interface, view, views), tests/config, tests/scenes/level (forms-held, marks-under-rider, no-wait),
+  tests/sim/boss (run-stop, warlord-stored-rides), tests/tools (gate-record, gate, gate2),
+  tests/ui/paint-warm, tests/world/effects/measure.
+- RED, NOT a reader of a stored ride, and missed by my first list of 35 (a slip, mended here): the
+  rider's field builder's tests/sim/rider/ridge-ride.test.ts, 2 of 2 (seeds 20261202 and 20261203: "no
+  solid in its tell, read by the way out as the solid it will be"; "expected null not to be null"). MEASURED
+  on 5bcaa0c5 alone, 11:23:15 to 11:23:18 AM. It is the red the lead ruled on at 8:24 AM: my rule stands
+  and the cure is the reader's (src/sim/rider/way-out.ts, his ce278665); STATED cured there, not run by me.
+NOT RUN on this sha: the whole npm test (the lead's ruling of 10:14 and 10:19 AM: the rule's own whole run
+of 7:07:13 to 8:14:51 AM on 7d691d11 stands: 1,236 files, 9 failed; 20,472 tests, 13 failed); npm run
+build; the bots' rides; the played check. The 13 of that run, read again from its log now: sound/count 1
+and sound/deaf 1 and boss/elites-t0 2 (D PACK 2's, cured on main by T47, green above);
+ui/ride-list 2, ui/words-made 2, scenes/level/marks-under-rider 1, director/walls-ride 1,
+integration/stored-rides 1 (readers of a stored ride); rider/ridge-ride 2. That run had no
+capture/players-ride and no results-line-row red: both are red above on main 1fe21cdc's tree;
+marks-under-rider is green above.
+STATED, as before: a mixed block of heavy and light no longer holds 0.90 at every tick; an anchored
+lighter body and a heavier walker overlap while its card lasts (PICK in pack.ts).
+
 ## Dec 5, 2026, 11:08 AM MT. D T48, the first piece (agent/enemies-t48): the pack's cost, clearAt, levelBodies, the Sapper's strike beat, on main 1fe21cdc
 
 Branch agent/enemies-t48. THE SHA of the whole run: dffab98c9a7ec6b947870eb5a54ff31101846ca2; the sha handed in is its one child,
