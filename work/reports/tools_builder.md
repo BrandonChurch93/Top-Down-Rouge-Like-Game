@@ -1,6 +1,6 @@
 # Reports of tools (/root/tools_builder), newest on top
 
-## T47: A GATE BY RECORDS, THE LINES PROGRAMS AND DEEP, M15 WITHOUT THE HOST'S LISTING, THE LIST OF WHAT THE STEPS READ FROM GIT (Dec 5, 2026, 2:05 to 6:52 AM MT)
+## T47: A GATE BY RECORDS, THE LINES PROGRAMS AND DEEP, M15 WITHOUT THE HOST'S LISTING, THE LIST OF WHAT THE STEPS READ FROM GIT (Dec 5, 2026, 2:05 to 6:49 AM MT)
 
 ### What it is (the lead's rulings of Dec 5: 1:08, 1:36, 1:43, 2:05, 3:19 and 4:14 AM MT; rows O1395, O1418, O1429)
 
@@ -81,7 +81,7 @@
   caller) on the merge, 6:01 AM: exit code 0, 126 files copied, 0 blobs missing, and the fresh report EQUALS the
   build's kept one (work/gate/m7-check_text_real_output.txt). The text did not move: nothing is laid again.
 - THE WHOLE RUN ON THE MERGE, alone, by the maker (`node tools/gate-record.mjs tests --maker tools_builder`),
-  begun 6:01 AM MT: npm run build exit 0; npm test NOT ENDED at the hand-in (6:52 AM MT), so it is no measure
+  begun 6:01 AM MT: npm run build exit 0; npm test NOT ENDED at the hand-in (6:49 AM MT), so it is no measure
   yet (see NOT DONE). Beside its last minutes: the commit and the push of this report, nothing else.
 - THE WHOLE RUN ALONE BEFORE THE MERGE, on 96cc18b2 (clean, on main 739c642a; nothing beside it; 4:43 to 5:36
   AM MT), by the maker itself, `node tools/gate-record.mjs tests --maker tools_builder`: npm run build exit 0;
