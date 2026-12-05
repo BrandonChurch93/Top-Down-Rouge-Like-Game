@@ -22,10 +22,12 @@
 //     the same state: the probe moves nothing.
 // THE SECOND RIDE (the lead's mail of Dec 5, 2026, 3:53 AM MT: "R114 on the real loop, named not done in your
 // last hand-in": a locked ring and a flier were met on made cases alone): the same ride on the last level of
-// the same land, where its boss locks a ring (the wall of a locked ring is the second thing that clips a
-// push, BALANCE-build.md l.112, "terrain or arena edges") and the land's Flier is on the roster. Asked of it:
+// a land, where its boss locks a ring (the wall of a locked ring is the second thing that clips a push,
+// BALANCE-build.md l.112, "terrain or arena edges") and the land's Flier is on the roster. Asked of it:
 // a body its owner stopped at the ring's wall and a body in the air are met, and every capsule ends where
 // its owner put the body.
+// WHICH LAND (the lead's order of Dec 5, 2026, 7:55 AM MT: "a seed or a level whose ride on 11bc7acd shows
+// both", "the test still demands BOTH witnesses on the real loop"): RING_LAND below. The asking is not moved.
 // No number of the game is typed here: every one is read from the data or from the ride.
 import { describe, expect, it, vi } from 'vitest';
 import { catalogue, levels, rosters, settingNumber } from '../../../src/data/index';
@@ -41,8 +43,11 @@ import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: at
 // least 240,000 for a test that rides the real loop; none stands on vitest's own 5,000). The first test that
-// asks for them rides the level twice, whole. No number of the game.
-const FILE_MS = 480_000;
+// asks for them rides the level twice, whole; the second ride's level is the longer one: 261 s alone on the
+// weapons' builder's machine at the picking of RING_LAND (the first two rides 195 s), and a ride under the
+// load of a whole run has taken near twice its lone time (212 s of a ride of some 110 s, the tools' builder's
+// run of Dec 5, 2026), so 480,000 left too little room. A limit is no asking of the game. No number of the game.
+const FILE_MS = 900_000;
 vi.setConfig({ testTimeout: FILE_MS });
 
 const SEED = BED_SEEDS[0];
@@ -62,12 +67,33 @@ function theLevel(): LevelId {
   throw new Error(`no roster of the data holds a ${ROLE}`);
 }
 
-/** The last level of the land of theLevel(): its boss's ring is the one this file asks of. */
+/**
+ * The land whose last level the second ride takes: where the test rides, as the seed is; no number of a rule.
+ * PICK of the bed (no line of the plan names a level for this; the lead's order of Dec 5, 2026, 7:55 AM MT):
+ * found by riding, on the rules of T47's join (11bc7acd), the last level of each of the data's eight lands
+ * with the bed's first seed, and the first ride's land with three seeds more: this one alone showed both a
+ * body stopped at the locked ring's wall (1) and bodies in the air (6); the land of the first ride, which
+ * showed both on the rules before (1 and 1), shows neither on these.
+ * AT THE PICKING THE WALL'S WITNESS STOOD ON ONE BODY (a helper Light Pack Flanker), of 16 pushed in the ring.
+ * So a later round's rules that move this ride may take the witness away with no rule failed: such a red is
+ * read as the ride's first (the made clauses of the rule are in mutation.test.ts), and is not to be cut.
+ * The eleven rides of the picking, on 11bc7acd; each: capsules; in a locked ring; stopped at its wall; in the
+ * air; every one with 0 capsules whose end is not the body's place:
+ *   LA7.10 seed 20261202: 315; 16; 1; 6.      LA2.10 seed 20261203: 41; 34; 0; 0.
+ *   LA2.10 seed 20261204: 35; 12; 0; 0.       LA2.10 seed 20261205: 93; 10; 0; 1.
+ *   LA1.10 seed 20261202: 41; 12; 0; 0.       LA3.10 seed 20261202: 68; 7; 0; 2.
+ *   LA3.10 seed 20261203: 0 (no body pushed). LA4.10 seed 20261202: 56; 0; 0; 0.
+ *   LA5.10 seed 20261202: 172; 1; 0; 2.       LA6.10 seed 20261202: 101; 0; 0; 2.
+ *   LA8.10 seed 20261202: 132; 6; 0; 0.
+ * (and the red that asked for the picking, LA2.10 seed 20261202: 25; 21; 0; 0.) To undo: the land of theLevel().
+ */
+const RING_LAND = 7;
+
+/** The last level of RING_LAND by the data: its boss's ring is the one this file asks of. */
 function theLastLevel(): LevelId {
-  const land = rosters.find((l) => `LA${l.number}.` === theLevel().slice(0, theLevel().indexOf('.') + 1));
-  const rows = levels.find((l) => l.number === land?.number)?.levels;
-  if (rows === undefined || rows.length === 0) throw new Error('the land of the first ride has no levels in the data');
-  return `LA${land!.number}.${rows[rows.length - 1]!.level}` as LevelId;
+  const rows = levels.find((l) => l.number === RING_LAND)?.levels;
+  if (rows === undefined || rows.length === 0) throw new Error(`land ${RING_LAND} has no levels in the data`);
+  return `LA${RING_LAND}.${rows[rows.length - 1]!.level}` as LevelId;
 }
 
 /** What the rounding may leave: a bound of the arithmetic, no number of the game. */
@@ -290,7 +316,7 @@ describe('R114 on the real loop: the Steel pulse\'s capsules against the bodies\
   });
 });
 
-describe('R114 on the real loop, in a boss\'s locked ring and with a flier: the same ride on the land\'s last level', () => {
+describe('R114 on the real loop, in a boss\'s locked ring and with a flier: the same ride on a land\'s last level', () => {
   // The probe is the first ride's own (its twin ride above shows that it moves nothing); no second twin is ridden.
   it('the ride has what is asked: a body its owner stopped at the wall of the locked ring, and a body in the air', () => {
     const r = inRing();

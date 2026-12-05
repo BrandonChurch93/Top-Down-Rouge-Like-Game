@@ -1,0 +1,271 @@
+// R88 (kit/REQUESTS.md; game-plan/BALANCE-weapons.md l.1208 to l.1210; src/contracts/world.ts,
+// WorldPainter.dimInMark): the view's own bookkeeping of the dim, with no canvas. Where a picture holds a
+// danger mark or a drawn enemy missile and a thing whose painter says the word, the view lays, before the
+// first such thing, the marks' own shapes and a round about each missile between the turns `write` and
+// `written` (dim.ts), and every run of listed things twice: between `out` and `in` as asked, between `in`
+// and `off` at the share `effect_in_mark_alpha`. A picture with no mark and no missile, a thing whose painter
+// does not say the word, and a stand-in are laid once, as before.
+// What the pixels look like is measured on the built dev page (work/reports/scene_builder.md).
+// No number of the game is typed: the share and the clear radius are read from the data.
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import type { Container } from 'pixi.js';
+import { settingNumber } from '../../../src/data/index';
+import { addHazard, ticksOf } from '../../../src/sim/contract/index';
+import type { AnyShape, Hazard, State, WeaponShape } from '../../../src/sim/contract/index';
+import type { WorldPainter } from '../../../src/contracts/world';
+import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { DIM_MODES, DIM_TURN } from '../../../src/scenes/level/dim';
+import { shotClearL } from '../../../src/scenes/level/in-mark';
+import { GROUND_SHAPE_LOOKS, riderRadius } from '../../../src/scenes/level/kinds';
+import { WASH_TURN } from '../../../src/scenes/level/wash';
+import { register, unregister } from '../../../src/world/index';
+import { PHASE_1_WINDOWS, aspectOf, windowPx } from './run';
+
+type ViewModule = typeof import('../../../src/scenes/level/view');
+let viewModule: ViewModule;
+
+beforeAll(async () => {
+  vi.stubGlobal('navigator', { userAgent: 'node', maxTouchPoints: 0 });
+  const pixi = await import('pixi.js');
+  pixi.DOMAdapter.set({ ...pixi.DOMAdapter.get(), createCanvas: () => ({ getContext: () => null }) as never });
+  viewModule = await import('../../../src/scenes/level/view');
+});
+
+/** A test's own limit: the view is built with no canvas and nothing rides the loop. */
+const TEST_MS = 60_000;
+const SHARE = settingNumber('effect_in_mark_alpha');
+const R = riderRadius();
+/** The strengths the test's painters ask: the test's own, no numbers of the game. */
+const ASKED = [1 / 2, 1 / 4] as const;
+/** Looks of the test's own: no weapon of the game bears them, so no painter of the game answers. */
+const LISTED = 'a listed test look';
+const PLAIN = 'a plain test look';
+const NOBODYS = 'a test look with no painter';
+
+const lines: [string, string][] = [];
+function paint(look: string, painter: WorldPainter): void {
+  register('shape', look, 'base', painter);
+  lines.push([look, 'base']);
+}
+afterEach(() => {
+  for (const [look, form] of lines.splice(0)) unregister('shape', look, form);
+  viewModule.setInMarkDim(true);
+  viewModule.setGroundCapped(true);
+});
+
+/** A painter that lays two discs at the thing's place, the second half as wide: the listed one says the word. */
+const twoDiscs: WorldPainter = (item, sink) => {
+  sink.add('disc', item.x, item.y, R, R, 0, 0xffffff, ASKED[0]);
+  sink.add('disc', item.x, item.y, R / 2, R / 2, 0, 0xffffff, ASKED[1]);
+};
+const listed = (): WorldPainter => Object.assign((item: Parameters<WorldPainter>[0], sink: Parameters<WorldPainter>[1]) => twoDiscs(item, sink), { dimInMark: true as const });
+
+function shape(state: State, id: number, weapon: string, x: number, y: number): WeaponShape {
+  const tick = state.clock.tick;
+  const circle: AnyShape = { kind: 'circle', x, y, r: R };
+  const sh: WeaponShape = { id, slot: 0, weapon, form: 'base', from: tick, until: tick + ticksOf(settingNumber('arrival_grace_s')), phase: 'live', shape: circle };
+  state.shapes.push(sh);
+  return sh;
+}
+
+function mark(state: State, more: Partial<Hazard> = {}): Hazard {
+  const tick = state.clock.tick;
+  const { x, y } = state.rider.pos;
+  return addHazard(state, {
+    ownerId: -1, owner: 'enemies', attack: 'a test mark', class: 'Hit', phase: 'live', shape: { kind: 'circle', x, y, r: R * 2 },
+    liveAt: tick, endAt: tick + 2, once: false, raw: 1, own: {}, ...more,
+  });
+}
+
+/** The demo scene with no mark and no weapon's shape of its own, then what `fill` lays into it. */
+function bed(fill: (state: State, x: number, y: number) => void) {
+  const name = PHASE_1_WINDOWS[0];
+  const dev = demoScene(aspectOf(name));
+  dev.state.hazards.length = 0;
+  dev.state.shapes = [];
+  fill(dev.state, dev.state.rider.pos.x, dev.state.rider.pos.y);
+  const size = windowPx(name);
+  const scene = new viewModule.LevelView();
+  scene.resize(size.width, size.height);
+  scene.tick(dev.state, dev.events);
+  scene.draw(dev.state, 0);
+  return { dev, scene };
+}
+
+const boxOf = (scene: { root: Container }): Container => scene.root.children[0] as Container;
+const isDim = (c: Container): boolean => typeof c.label === 'string' && c.label.startsWith(DIM_TURN);
+const modeOf = (c: Container): string => c.label.slice(DIM_TURN.length + 1);
+/** The visible children of a box in order, the wash's turns left out: the dim's turns by their word, a part as itself. */
+const orderOf = (box: Container): Container[] => (box.children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN);
+/** The words of the dim's turns of a box, in the picture's order. */
+const turnsOf = (box: Container): string[] => orderOf(box).filter(isDim).map(modeOf);
+/** The parts between the turn `from` (its `nth`) and the next turn after it. */
+function between(box: Container, from: string, nth = 0): Container[] {
+  const all = orderOf(box);
+  let seen = -1;
+  const out: Container[] = [];
+  let inside = false;
+  for (const c of all) {
+    if (isDim(c)) {
+      if (inside) break;
+      if (modeOf(c) === from && ++seen === nth) inside = true;
+    } else if (inside) out.push(c);
+  }
+  return out;
+}
+
+describe('the view lays a listed look twice about the dim\'s bit where the picture holds a mark (R88)', () => {
+  it('lays the marks for the bit, then a listed thing as asked outside and at the share inside, and clears the bit after the last part', () => {
+    paint(LISTED, listed());
+    const { dev, scene } = bed((state, x, y) => {
+      mark(state);
+      shape(state, 1, LISTED, x, y);
+    });
+    // Twice: the second picture finds the turns of the first in their places.
+    for (let round = 0; round < 2; round++) {
+      if (round > 0) scene.draw(dev.state, 0);
+      const box = boxOf(scene);
+      expect(turnsOf(box)).toEqual(['write', 'written', 'out', 'in', 'off', 'clear']);
+      // The marks laid for the bit: the mark's own shapes, whole, and no part of the layer's size.
+      const bit = between(box, 'write');
+      expect(bit.length).toBeGreaterThan(0);
+      for (const g of bit) {
+        expect(g.alpha).toBe(1);
+        expect(g.measurable).toBe(false);
+      }
+      const out = between(box, 'out');
+      const inside = between(box, 'in');
+      expect(out.map((g) => g.alpha)).toEqual([...ASKED]);
+      expect(inside.map((g) => g.alpha)).toEqual(ASKED.map((a) => a * SHARE));
+      inside.forEach((g, i) => {
+        const o = out[i]!;
+        expect(g.position.x).toBe(o.position.x);
+        expect(g.position.y).toBe(o.position.y);
+        expect(g.scale.x).toBe(o.scale.x);
+        expect(g.scale.y).toBe(o.scale.y);
+        expect(g.measurable).toBe(true);
+      });
+      // Nothing visible stands after the bit is cleared but what closes the picture.
+      expect(viewModule.dimFacts.runs).toBe(1);
+      expect(viewModule.dimFacts.relaid).toBe(ASKED.length);
+      expect(viewModule.dimFacts.stencilParts).toBe(bit.length);
+    }
+    // The share is a true dim.
+    expect(SHARE).toBeLessThan(1);
+    expect(SHARE).toBeGreaterThan(0);
+  }, TEST_MS);
+
+  it('RED CONTROL: with the dim off the listed thing is laid once, whole, and no turn stands', () => {
+    paint(LISTED, listed());
+    viewModule.setInMarkDim(false);
+    const { scene } = bed((state, x, y) => {
+      mark(state);
+      shape(state, 1, LISTED, x, y);
+    });
+    const box = boxOf(scene);
+    expect(turnsOf(box)).toEqual([]);
+    const whole = orderOf(box).filter((g) => ASKED.includes(g.alpha as never) && g.scale.x <= R);
+    expect(whole.length).toBeGreaterThanOrEqual(ASKED.length);
+  }, TEST_MS);
+
+  it('lays nothing twice in a picture with no mark and no missile', () => {
+    paint(LISTED, listed());
+    const { scene } = bed((state, x, y) => { shape(state, 1, LISTED, x, y); });
+    expect(turnsOf(boxOf(scene))).toEqual([]);
+    expect(viewModule.dimFacts.runs).toBe(0);
+  }, TEST_MS);
+
+  it('lays a thing whose painter does not say the word once, and a stand-in once', () => {
+    paint(PLAIN, twoDiscs);
+    const { scene } = bed((state, x, y) => {
+      mark(state);
+      shape(state, 1, PLAIN, x, y);
+      shape(state, 2, NOBODYS, x, y);
+    });
+    expect(turnsOf(boxOf(scene))).toEqual([]);
+    expect(viewModule.dimFacts.runs).toBe(0);
+    expect(viewModule.dimFacts.stencilParts).toBe(0);
+  }, TEST_MS);
+
+  it('lays two listed things that follow each other as one run, and a listed thing after a plain one as a run of its own, the bit written once', () => {
+    paint(LISTED, listed());
+    paint(PLAIN, twoDiscs);
+    const { scene } = bed((state, x, y) => {
+      mark(state);
+      shape(state, 1, LISTED, x, y);
+      shape(state, 2, LISTED, x + R, y);
+      shape(state, 3, PLAIN, x, y);
+      shape(state, 4, LISTED, x - R, y);
+    });
+    const box = boxOf(scene);
+    expect(turnsOf(box)).toEqual(['write', 'written', 'out', 'in', 'off', 'out', 'in', 'off', 'clear']);
+    expect(between(box, 'out', 0).length).toBe(2 * ASKED.length);
+    expect(between(box, 'in', 0).length).toBe(2 * ASKED.length);
+    expect(between(box, 'out', 1).length).toBe(ASKED.length);
+    expect(between(box, 'in', 1).map((g) => g.alpha)).toEqual(ASKED.map((a) => a * SHARE));
+    // The plain thing stands between the two runs, once.
+    expect(between(box, 'off', 0).length).toBe(ASKED.length);
+    expect(viewModule.dimFacts.runs).toBe(2);
+  }, TEST_MS);
+
+  it('lays a round of the clear radius about a drawn missile for the bit', () => {
+    paint(LISTED, listed());
+    const clear = shotClearL();
+    expect(clear).toBe(settingNumber('shot_clear_radius_L'));
+    const at = { x: 0, y: 0 };
+    const { dev, scene } = bed((state, x, y) => {
+      // A shot: a live capsule spent by its first hit (model.ts lists it as a missile).
+      mark(state, { shape: { kind: 'capsule', x0: x - clear, y0: y, x1: x, y1: y, r: clear / 4 }, once: true, own: { vx: clear, vy: 0 } });
+      shape(state, 1, LISTED, x, y);
+      at.x = x;
+      at.y = y;
+    });
+    const box = boxOf(scene);
+    expect(turnsOf(box)).toEqual(['write', 'written', 'out', 'in', 'off', 'clear']);
+    const bit = between(box, 'write');
+    expect(bit.length).toBe(1);
+    expect(bit[0]!.scale.x).toBe(clear);
+    expect(bit[0]!.scale.y).toBe(clear);
+    expect(bit[0]!.alpha).toBe(1);
+    // About the DRAWN missile: its flight height up the screen from its ground point (kinds.ts, shotLiftL).
+    // The shot flies level along the knight's own line, from a radius to his left to his place.
+    expect(bit[0]!.y).toBe(at.y - settingNumber('shot_flight_height_L'));
+    expect(bit[0]!.x).toBeGreaterThanOrEqual(at.x - clear);
+    expect(bit[0]!.x).toBeLessThanOrEqual(at.x);
+    void dev;
+  }, TEST_MS);
+
+  it('writes the bit in the ground looks\' own layer for a listed ground look, and clears it there', () => {
+    const ground = GROUND_SHAPE_LOOKS[0]!;
+    paint(ground, listed());
+    paint(LISTED, listed());
+    const { scene } = bed((state, x, y) => {
+      mark(state);
+      shape(state, 1, ground, x, y);
+      shape(state, 2, LISTED, x, y);
+    });
+    const box = boxOf(scene);
+    const layer = (box.children as Container[]).find((c) => c.label === viewModule.GROUND_LAYER && c.visible)!;
+    expect(layer).toBeDefined();
+    expect(turnsOf(layer)).toEqual(['write', 'written', 'out', 'in', 'off', 'clear']);
+    expect(turnsOf(box)).toEqual(['write', 'written', 'out', 'in', 'off', 'clear']);
+    // The marks laid for the bit do not grow the layer's own box (its texture is the size of its parts).
+    for (const g of between(layer, 'write')) expect(g.measurable).toBe(false);
+    expect(between(layer, 'in').length).toBe(ASKED.length);
+  }, TEST_MS);
+
+  it('hides the turns of a picture in the next one that holds no mark', () => {
+    paint(LISTED, listed());
+    const { dev, scene } = bed((state, x, y) => {
+      mark(state);
+      shape(state, 1, LISTED, x, y);
+    });
+    expect(turnsOf(boxOf(scene)).length).toBe(DIM_MODES.length);
+    dev.state.hazards.length = 0;
+    scene.tick(dev.state, dev.events);
+    scene.draw(dev.state, 0);
+    expect(turnsOf(boxOf(scene))).toEqual([]);
+    // And every part of the box is a part of the layer's size again.
+    for (const g of orderOf(boxOf(scene))) expect(g.measurable).toBe(true);
+  }, TEST_MS);
+});

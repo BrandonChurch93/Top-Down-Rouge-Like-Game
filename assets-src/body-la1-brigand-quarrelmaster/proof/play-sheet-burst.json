@@ -1,0 +1,111 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Brigand Quarrelmaster at play, burst, wide window, the frames of the game at 100 percent and 300 - 2640x2742.jpg",
+ "bytes": 2832768,
+ "main": "739c642a341e7e1b8c9d7a00e1d868af4a47ebbf",
+ "clip": {
+  "clip": "out/work/giants/qm/clip",
+  "window": "wide",
+  "width": 1920,
+  "height": 1080,
+  "frames": 300,
+  "perSecond": 60,
+  "fromStep": 13271,
+  "painter": "rules",
+  "phases": [
+   {
+    "frame": 0,
+    "now": "rest "
+   },
+   {
+    "frame": 17,
+    "now": "tell M2"
+   },
+   {
+    "frame": 83,
+    "now": "strike M2"
+   },
+   {
+    "frame": 158,
+    "now": "recovery M2"
+   },
+   {
+    "frame": 194,
+    "now": "tell M3"
+   },
+   {
+    "frame": 260,
+    "now": "strike M3"
+   },
+   {
+    "frame": 284,
+    "now": "recovery M3"
+   }
+  ],
+  "stepsTheRulesStood": 0
+ },
+ "framesAt100": [
+  4,
+  10,
+  17,
+  24,
+  32,
+  40,
+  50,
+  60,
+  70,
+  80,
+  83,
+  84,
+  86,
+  90,
+  98,
+  106,
+  110,
+  114,
+  118,
+  122,
+  130,
+  140,
+  150,
+  157,
+  158,
+  162,
+  170,
+  180,
+  190,
+  194,
+  200,
+  215,
+  230,
+  245,
+  258,
+  259,
+  260,
+  262,
+  266,
+  272,
+  278,
+  284,
+  287,
+  290,
+  294,
+  299
+ ],
+ "framesAt300": [
+  84,
+  114,
+  150,
+  170,
+  259,
+  262,
+  272,
+  290
+ ],
+ "replay": "out/work/giants/qm/la1-4-none-seed-0-wide.json",
+ "moment": [
+  "tell",
+  "M2",
+  "0.9"
+ ],
+ "factsSha256": "d803aa73c463346e46e8ba53f255a8e9d09d910c100ebe2061396e7c45b798a6"
+}

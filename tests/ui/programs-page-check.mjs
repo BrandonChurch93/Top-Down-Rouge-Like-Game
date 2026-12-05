@@ -1,4 +1,4 @@
-// node tests/ui/programs-page-check.mjs [--ride=<name>] [--window=<name>|all] [--side=<px>] [--steps=<n>] [--every=<n>] [--net=told|judged]
+// node tests/ui/programs-page-check.mjs [--ride=<name>|--file=<path>] [--window=<name>|all] [--side=<px>] [--steps=<n>] [--every=<n>] [--net=told|judged] [--gpu]
 // NO WAIT INSIDE A RIDE, the card's programs, BY DISCOVERY (the lead's order of Dec 5, 2026, 12:51 AM MT): on
 // the BUILT PAGE, with the browser's own card, a stored ride is ridden in the driven drive, one picture drawn
 // after every step of the rules, and every program the page asks the card to link is kept with the step it was
@@ -16,7 +16,22 @@
 // 2:05 AM MT: "every layout a ride can show for the window's family and the widths' table are loaded before
 // the ride's first step ... TOLD and NOT JUDGED until the app's cure lands; then judged"): each file is named
 // in a line either way, and `--net=judged` makes each a fault (the cure's own red and green).
+// THE CONSOLE (the lead's order of Dec 5, 2026, 2:18 AM MT: "on the page 0 console warnings at the first
+// drawing"): a warning or an error of the page's console, before the ride, inside it or after it, is a fault
+// and is told with its text.
+// THE TIME OF THE PICTURES, TOLD AND NEVER JUDGED (the lead's yes of Dec 5, 2026, 2:47 AM MT: "the guard gains
+// --gpu, names the card as the browser says it in its first line and TELLS by screen the median and the
+// longest driven picture; told, never judged, since a time on a card is not a rule of the plan"): each screen
+// the ride shows is told with the count of its pictures, their median, its longest picture with its step and
+// the median of the pictures around that one; a picture a program was made at is told the same way. A figure
+// of a real card, the window's own size, the first hand of the stored ride:
+//   node tests/ui/programs-page-check.mjs --gpu --window=phoneUpright --side=2556 --steps=440
+//   --gpu     the browser draws with the machine's own card where it has one (tools/browser.mjs, launch); without
+//             it the software card, as every gate. The card's name as the browser says it is in the first line.
 //   --ride    a ride of the built page's replays/ by its name without the ending; without it the first of the folder, by name
+//   --file    a ride's file by its path from the tree's root (a judged ride of judged/, which the built page does not
+//             hold: the lead's yes of Dec 5, 2026, 2:24 AM MT, "the fusion by --file= on the judged upright ride");
+//             it is read here and given to the page as the file's object; it goes before --ride
 //   --window  a judged window of config/showcase.config.json, or `all`; without it the first of the list
 //   --side    the longer side, in pixels, of the small copy of the window the ride is drawn in (which programs
 //             are made, which picture files are sent and which files are asked do not hang on the size; the time
@@ -28,10 +43,10 @@
 // It is a command, not a test of `npm test`: that has neither a built page nor a browser. What needs no page
 // (the recorder, the judge, the naming) is tests/ui/programs-made.mjs, held by tests/ui/programs-made.test.ts.
 // Last line: `programs: PASS` or `programs: FAIL`; exit code 0 only on PASS.
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, smallOf, sortOf, wordsShown } from './programs-made.mjs';
+import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, said, lineOfSaid, smallOf, sortOf, wordsShown, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, driverNote, softwareCard } from './programs-made.mjs';
 
 // The command's own numbers (none of the game's).
 const arg = (name, otherwise) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? otherwise;
@@ -39,6 +54,7 @@ const SIDE = Number(arg('side', '240'));
 const EVERY = Math.max(1, Number(arg('every', '1')));
 const STEPS = arg('steps', null) === null ? null : Number(arg('steps', '0'));
 const NET_JUDGED = arg('net', 'told') === 'judged';
+const GPU = process.argv.includes('--gpu');
 const CHUNK = 1000;
 const AFTER_END = 3;
 const REPLAYS = 'replays';
@@ -55,9 +71,26 @@ const tell = (text) => console.log(`programs: told  ${text}`);
 ensureBuilt();
 // The rides the built page itself holds.
 const rides = readdirSync(at('dist', REPLAYS)).filter((f) => f.endsWith(ENDING)).map((f) => f.slice(0, -ENDING.length)).sort();
-const RIDE = arg('ride', rides[0]);
+const PATH = arg('file', null);
+const RIDE = PATH ?? arg('ride', rides[0]);
+// The page takes a ride by its name under its own replays/, or as the file's object.
+const GIVEN = PATH === null ? RIDE : JSON.parse(readFileSync(at(PATH), 'utf8'));
 const site = await serveDist();
-const { browser, version } = await launch({});
+const { browser, version, drawing } = await launch({ gpu: GPU });
+// The card as the browser itself names it, asked on an empty page of its own (no context of the game's is touched).
+const card = await (async () => {
+  const page = await browser.newPage();
+  try {
+    return await page.evaluate(() => {
+      const gl = document.createElement('canvas').getContext('webgl2');
+      if (!gl) return null;
+      const names = gl.getExtension('WEBGL_debug_renderer_info');
+      return String(gl.getParameter(names ? names.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    });
+  } finally { await page.close(); }
+})();
+tell(`the card as the browser names it: ${card ?? 'none (the browser gave no drawing context)'}; drawing asked for: ${drawing}`);
+if (GPU && softwareCard(card)) tell('--gpu was asked for and the browser gave a SOFTWARE card: this machine has no other; every time below is the software card\'s');
 tell(`the built page of dist/, ${version ?? 'the machine\'s browser'}; the ride ${RIDE}; a picture every ${EVERY === 1 ? 'step' : `${EVERY} steps`}; the window's small copy ${SIDE} px the longer side`);
 
 async function ride(name) {
@@ -68,6 +101,17 @@ async function ride(name) {
   const page = await context.newPage();
   const faults = [];
   page.on('pageerror', (e) => faults.push(String(e.message)));
+  // What the console says, with when: before the ride's first step, inside the ride, after its end.
+  const lines = [];
+  let when = 'before the ride\'s first step';
+  // The library warns in a group: its head says of what, the warning under it is where. The heads are kept open in their order.
+  const heads = [];
+  page.on('console', (m) => {
+    const type = m.type();
+    if (type === 'endGroup') { heads.pop(); return; }
+    lines.push({ type, text: m.text(), when, under: heads.at(-1) });
+    if (type.startsWith('startGroup')) heads.push(m.text().replace(/%c/g, ''));
+  });
   const from = Date.now();
   try {
     await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
@@ -89,9 +133,12 @@ async function ride(name) {
       await window.showcase.renderGame();
       window[keep].look();
       return { steps: replay.steps, at: window.showcase.run().step, layout: window.showcase.layout() };
-    }, { ride: RIDE, keep: KEEP });
+    }, { ride: GIVEN, keep: KEEP });
     const want = STEPS === null ? info.steps : Math.min(STEPS, info.steps);
     let now = { step: info.at, ended: false, pictures: 1 };
+    // The console's lines come to the command a turn after the page said them: one turn is waited before the word changes.
+    await page.evaluate(() => new Promise((done) => { setTimeout(done, 0); }));
+    when = 'inside the ride';
     while (now.step < want && !now.ended) {
       const chunk = await page.evaluate(async ({ keep, to, every, afterEnd }) => {
         const seen = window[keep];
@@ -105,7 +152,10 @@ async function ride(name) {
           seen.ended = run.end !== null;
           if (run.step % every !== 0 && run.end === null) continue;
           tellScreen();
+          // The picture's time by the page's own clock, drawing and the card's end of it (told, never judged).
+          const from = performance.now();
           await window.showcase.renderGame();
+          (seen.times ??= []).push({ step: run.step, ms: Math.round(performance.now() - from), screen: seen.screen });
           seen.look();
           pictures += 1;
         }
@@ -116,7 +166,8 @@ async function ride(name) {
       now = { step: chunk.step, ended: chunk.ended, pictures: now.pictures + chunk.pictures };
       tell(`${name}: step ${now.step} of ${want}, ${now.pictures} pictures, ${Math.round((Date.now() - from) / 1000)} s`);
     }
-    const { list, sends, asks } = await page.evaluate((keep) => ({ list: window[keep].list, sends: window[keep].sends, asks: window[keep].asks }), KEEP);
+    when = 'at the ride\'s end or after it';
+    const { list, sends, asks, times } = await page.evaluate((keep) => ({ list: window[keep].list, sends: window[keep].sends, asks: window[keep].asks, times: window[keep].times ?? [] }), KEEP);
     const judged = judge(list);
     const files = sortOf(sends.filter((row) => row.kind === FILE));
     const net = sortOf(asks);
@@ -125,6 +176,10 @@ async function ride(name) {
     for (const p of judged.before) tell(`${name}: before the ride: ${lineOf(list, list.indexOf(p))}`);
     for (const p of judged.after) tell(`${name}: after the ride's end: ${lineOf(list, list.indexOf(p))}`);
     say(faults.length === 0, `${name}: the page threw nothing${faults.length ? `: ${faults.slice(0, 3).join(' | ')}` : ''}`);
+    const notes = lines.filter(driverNote);
+    if (notes.length > 0) tell(`${name}: ${notes.length} note${notes.length === 1 ? '' : 's'} of the card's driver on its own speed (no fault of the page), the first: ${lineOfSaid(notes[0])}`);
+    for (const row of said(lines)) say(false, `${name}: ${lineOfSaid(row)}`);
+    say(said(lines).length === 0, `${name}: the page's console warned of nothing and told of no error (${lines.length} line${lines.length === 1 ? '' : 's'} said in all)`);
     say(!judged.blind, `${name}: the recorder saw the card: ${judged.before.length} program${judged.before.length === 1 ? '' : 's'} made before the ride's first step${judged.blind ? ' (none: the count below proves nothing)' : ''}`);
     say(now.step >= want, `${name}: the ride was ridden as far as asked (${now.step} of ${want} steps)`);
     // The words of each showing: told, not judged (the lead's ruling of Dec 5, 2026, 1:47 AM MT).
@@ -146,7 +201,12 @@ async function ride(name) {
     const sayNet = (ok, text) => (NET_JUDGED ? say(ok, text) : tell(`${text}${ok ? '' : ' (TOLD, NOT JUDGED: --net=judged makes it a fault)'}`));
     for (const row of net.inside) sayNet(false, `${name}: ASKED OF THE NET INSIDE THE RIDE: ${lineOfAsk(row)}`);
     sayNet(net.inside.length === 0, `${name}: ${net.inside.length === 0 ? 'no file is asked of the net inside the ride' : `${net.inside.length} file${net.inside.length === 1 ? '' : 's'}, ${bytesOf(net.inside)} bytes, asked of the net inside the ride`}`);
-    for (const p of judged.inside) say(false, `${name}: MADE INSIDE THE RIDE: ${lineOf(list, list.indexOf(p))}`);
+    for (const p of judged.inside) {
+      say(false, `${name}: MADE INSIDE THE RIDE: ${lineOf(list, list.indexOf(p))}`);
+      const timed = timeAt(times, p.step);
+      if (timed !== null) tell(`${name}: the picture that made it: ${lineOfTimeAt(timed)}`);
+    }
+    for (const row of timesByScreen(times)) tell(`${name}: ${lineOfTimes(row)}`);
     say(judged.inside.length === 0, `${where}: ${judged.inside.length === 0 ? 'no program of the card is made inside the ride' : `${judged.inside.length} program${judged.inside.length === 1 ? '' : 's'} of the card made inside the ride`}`);
   } finally {
     await context.close();
