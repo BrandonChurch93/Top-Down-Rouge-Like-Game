@@ -151,6 +151,7 @@ export function gridPart(ctx: Ctx, e: Enemy): 'file' | 'bolt' | 'ram' | null {
 /**
  * The rule's note in a body's bag. `at`: the tick the rule gave it an axis (-1: none); `x`, `y`: the axis.
  * `file`: where the body stands with its file (FILE_STAGES); `hp`: its health when the rule last looked.
+ * A giant's note holds one word more, written for no other body (LANE_KEY).
  */
 interface Note extends JsonObject { at: number; x: number; y: number; file: number; hp: number }
 
@@ -161,6 +162,25 @@ const KEY = 'formation';
 const noteOf = (e: Enemy): Note => bagOf<Note>(e, KEY, () => ({ at: -1, x: 0, y: 0, file: FILE_STAGES.indexOf('new'), hp: e.hp }));
 
 const stageAt = (word: (typeof FILE_STAGES)[number]): number => FILE_STAGES.indexOf(word);
+
+/**
+ * A giant's Ram and the rule (FORMATION_GIANTS), kept in the giant's note under LANE_KEY and in no other
+ * body's: no axis of the rule's stands; the rule gave an axis on the note's tick and has not yet looked for
+ * the boss's lane; the boss told its card on that tick and has not said its end.
+ * WHY (l.605, "each announced or travelling axis Bolt or Ram, each through the end of its pattern"; MEASURED
+ * in the real loop, formation.giant.loop.test.ts: the boss's one hazard of a Giant Ram leaves the list
+ * part of the way through the run, and the Ram travels on with none): the hazards alone (ruleland.ts,
+ * giantInCard) end the pattern early. The boss says the end of its inherited attack as its recovery begins
+ * (EnemiesModule.landRuleEnded, R89; LandRule.ended), and the pattern stands until that word.
+ * PICK (l.605 names the end of the pattern and not who says it; the seam says an end "never for a cancelled
+ * one"): a Ram cut short says no end, and its pattern stands until the giant is gone or is asked its next
+ * aim with no hazard of its own standing (giantAim). To undo: the `laid` stage, and `ended` below.
+ */
+const LANE_STAGES = ['none', 'asked', 'laid'] as const;
+const LANE_KEY = 'lane';
+const laneAt = (word: (typeof LANE_STAGES)[number]): number => LANE_STAGES.indexOf(word);
+/** Where a giant's Ram stands with the rule, by its note; `none` for a note that holds no word of it. */
+const laneOf = (note: Note): number => (typeof note[LANE_KEY] === 'number' ? note[LANE_KEY] : laneAt('none'));
 
 /**
  * The key of a file's word in a body's bag: `{ id, x, y }`, written at the body's birth by the side that
@@ -215,8 +235,9 @@ export function inPattern(state: State, e: Enemy): boolean {
   const note = e.ai[KEY] as Note | undefined;
   if (!note || note.at < 0 || e.gone) return false;
   // A giant's (FORMATION_GIANTS): a hazard of the boss's that hurts stands for its body, told no earlier
-  // than the rule gave the axis. The boss lays the card it took the aim for from its tell on.
-  if (isGiant(e)) return giantInCard(state, e, note.at);
+  // than the rule gave the axis (the boss lays the card it took the aim for from its tell on), or the
+  // rule saw that card told and the boss has not said its end (LANE_STAGES: the Ram travels on).
+  if (isGiant(e)) return giantInCard(state, e, note.at) || laneOf(note) === laneAt('laid');
   const k = keysOf(e);
   if ((k.st === 'tell' || k.st === 'strike') && k.dx === note.x && k.dy === note.y) return true;
   return flies(state, e);
@@ -367,10 +388,13 @@ export function gridAim(state: State, ctx: Ctx, host: Host, e: Enemy, plain: Vec
  * read for it. To undo: the regular's `closing` test here.
  */
 function giantAim(state: State, ctx: Ctx, e: Enemy, plain: Vec): Vec {
-  // A giant whose own pattern is still in play starts nothing; nothing is noted.
-  if (inPattern(state, e)) return plain;
+  // A giant whose own card still stands on the field starts nothing; nothing is noted. A lane left open
+  // with no hazard standing is a Ram that was cut short (LANE_STAGES): this asking closes it.
+  const old = e.ai[KEY] as Note | undefined;
+  if (old && old.at >= 0 && !e.gone && giantInCard(state, e, old.at)) return plain;
   const note = noteOf(e);
   note.at = -1;
+  if (note[LANE_KEY] !== undefined) note[LANE_KEY] = laneAt('none');
   if (formationInPlay(state, e.id) >= ruleCap(state, ctx, 'LandRule.GeometricFormationCap')) return plain;
   const lanes = lanesInPlay(state, ctx, e.id);
   if (lanes.length >= parallelLancers()) return plain;
@@ -383,7 +407,35 @@ function giantAim(state: State, ctx: Ctx, e: Enemy, plain: Vec): Vec {
   note.at = state.clock.tick;
   note.x = axis.x;
   note.y = axis.y;
+  note[LANE_KEY] = laneAt('asked');
   return { x: axis.x, y: axis.y };
+}
+
+/**
+ * Once a tick, before any body thinks: the giants' lanes (LANE_STAGES). An axis the rule gave on an earlier
+ * tick is looked at once: where a card of the boss's stands for the body, told no earlier than the axis was
+ * given, the lane is laid and stands until its end is said; where none does, the start was refused (the
+ * boss tells its card on the tick it asks the aim: src/sim/boss/index.ts, ruledAim and startTell) and no
+ * lane is left.
+ */
+function giantLanes(state: State): void {
+  for (const e of state.enemies) {
+    if (!isGiant(e) || e.gone) continue;
+    const note = e.ai[KEY] as Note | undefined;
+    if (!note || laneOf(note) !== laneAt('asked') || state.clock.tick <= note.at) continue;
+    note[LANE_KEY] = giantInCard(state, e, note.at) ? laneAt('laid') : laneAt('none');
+  }
+}
+
+/**
+ * A giant's inherited attack ended (LandRule.ended; EnemiesModule.landRuleEnded, said by the boss as the
+ * strike ends and the recovery begins): its lane is closed. A body the rule holds no lane of is not
+ * written: a regular's pattern is read from its own keys and its shot (inPattern).
+ */
+function ended(state: State, ctx: Ctx, _host: Host, e: Enemy): void {
+  if (!onLand(state, ctx) || !isGiant(e)) return;
+  const note = e.ai[KEY] as Note | undefined;
+  if (note && note[LANE_KEY] !== undefined) note[LANE_KEY] = laneAt('none');
 }
 
 /**
@@ -476,6 +528,7 @@ function sendBeat(ctx: Ctx, h: Hazard, member: Enemy, beat: 'tell' | 'end'): voi
  */
 function tick(state: State, ctx: Ctx, host: Host): void {
   if (!onLand(state, ctx)) return;
+  giantLanes(state);
   const files = new Map<number, Enemy[]>();
   for (const e of state.enemies) {
     if (e.gone) continue;
@@ -606,14 +659,15 @@ function died(state: State, ctx: Ctx, _host: Host, e: Enemy): void {
 /**
  * The rule as the module's list holds it (rules.ts): its name, and the calls it answers. `aim`: asked by
  * the Skirmisher's hand and the Charger's where a card takes its aim, before the land's place; `heading` is
- * the card that would begin. `tick`, `march`, `died`, `spent`: the Acolytes' file. Each call is the frame's, placed
- * by its owner.
+ * the card that would begin. `tick`, `march`, `died`, `spent`: the Acolytes' file; `tick` and
+ * `ended`: a giant's lane (LANE_STAGES). Each call is the frame's, placed by its owner.
  */
 export const formation: LandRule & { aim(state: State, ctx: Ctx, host: Host, e: Enemy, heading: string, plain: Vec): Vec | null } = {
   rule: FORMATION_RULE,
   aim: (state, ctx, host, e, _heading, plain) => gridAim(state, ctx, host, e, plain),
   tick,
   march,
+  ended,
   died,
   spent,
 };

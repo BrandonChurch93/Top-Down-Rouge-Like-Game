@@ -12,6 +12,9 @@
 // of approved FX5-3 and FX7-1, and Brandon's eye is their only pass.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import type { FrameBook, FrameFacts, SettingsOf } from './steel';
+import { LOOK } from './steel';
+
+const FLASHING_REDUCED = 'reduced', FLASHING_OFF = 'off';
 
 /** The part of assets-src/ and of the pack (part.json). */
 export const RINGS_PART = 'fx-rings';
@@ -129,9 +132,19 @@ const fade = (t: number): number => { const left = 1 - clamp01(t); return left *
  */
 export const REDUCE_MOTION = 4096;
 
+/**
+ * One piece laid. A LIGHT (the star glints: a chest's rising flecks, the motes of a heal, a level and a revive,
+ * the starbursts of a level and a revive) reads the word of the player's `flashing` on the sink (O234; the
+ * lead's ruling of Dec 5, 2026, 4:33 AM MT: "the star glints of rings.ts dropped under off and capped under
+ * reduced"; the plan's line, game-plan/GAME-PLAN-settings.md l.36): no word or `on`, as painted; `reduced`, at
+ * or under the Steel death's own cap (steel.ts, LOOK.reducedCap); `off`, not laid. Paint is laid under every
+ * word: a gem's chips, a pickup's ticks, a chest's star and a revive's dashes keep their sign.
+ */
 function lay(sink: WorldSink, name: string, f: FrameFacts, x: number, y: number, k: number, rot: number, alpha: number, tint: number = WHITE, light = true): void {
   if (alpha <= 0 || !(k > 0)) return;
-  sink.picture(name, x, y, f.wL * k, f.hL * k, rot, tint, alpha, f.ax, f.ay, light);
+  if (light && sink.flashing === FLASHING_OFF) return;
+  const shown = light && sink.flashing === FLASHING_REDUCED ? Math.min(alpha, LOOK.reducedCap) : alpha;
+  sink.picture(name, x, y, f.wL * k, f.hL * k, rot, tint, shown, f.ax, f.ay, light);
 }
 
 /** A glint or the starburst laid `across` of the item's size from tip to tip (the piece's own width as packed). */

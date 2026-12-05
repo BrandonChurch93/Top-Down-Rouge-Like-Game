@@ -25,7 +25,7 @@
 // a rule of harmless cues (the lead's reading of 9:17 PM MT).
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import type { FrameBook, SettingsOf } from './steel';
-import { LOOK, shareOf } from './steel';
+import { shareOf, sparkAt } from './steel';
 import { REDUCE_MOTION, RINGS_PART } from './rings';
 
 /** The look of the scene's spark these rays answer (src/scenes/level/kinds.ts, SPARK_SMITE). */
@@ -106,10 +106,11 @@ export function smiteSpark(book: FrameBook, settings: SettingsOf, unitL: number)
     const light = left * (2 - left) * bright * weight;
     // The paint: whole while the rays are held, quickly gone after; dimmed by the slider as the light is.
     const paint = SMITE_LOOK.paint * clamp01(1 - (t - SMITE_LOOK.holds) / SMITE_LOOK.paintGone) * bright * weight;
-    const y = item.y - unitL * LOOK.hitLift;
+    // on a big body at its mid height on the blow's side, as the plain spark (steel.ts, sparkAt)
+    const { x, y } = sparkAt(item, unitL);
     const lay = (across: number, squeeze: number, turn: number, alpha: number, add: boolean): void => {
       const k = Math.min(1, (across * unitL * grown) / f.wL);
-      sink.picture(SMITE_FRAME, item.x, y, f.wL * k, f.hL * k * squeeze, turn, WHITE, alpha, f.ax, f.ay, add);
+      sink.picture(SMITE_FRAME, x, y, f.wL * k, f.hL * k * squeeze, turn, WHITE, alpha, f.ax, f.ay, add);
     };
     // the paint first, under every piece of light
     if (paint > 0) {
