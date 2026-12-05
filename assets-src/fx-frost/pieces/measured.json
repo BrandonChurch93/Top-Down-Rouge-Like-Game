@@ -1,0 +1,814 @@
+{
+ "madeBy": "assets-src/fx-frost/measure.py; never typed by hand",
+ "how": {
+  "seen": 8,
+  "strong": 128,
+  "binDeg": 0.5,
+  "halfBand": [
+   0.47,
+   0.53
+  ],
+  "farBand": [
+   0.9,
+   0.96
+  ]
+ },
+ "pieces": {
+  "breath-45": "8cfac2c080d2e6bd3ca8107697ffe1026b780bdcdb7603bf1b509266d0d30ea6",
+  "front-45": "0b970be8de26bcedcb1875716ddfe4c0a2f887a5a6569adf5fabbf62848a3709",
+  "tail-45": "fbe2d69569e46f24f64afc912ddb91924a70606734ad808b2e3b19bfc55453a7",
+  "fall-45": "4ee99e36e935ccf874863152f54ceeb31e81d8b053d55aa72d7a6e8f678404ad",
+  "breath-55": "4589ded9acba6eae78a0cc205e3a4f22cd6d57ad43547303bf1c95e645086f41",
+  "front-55": "cc302eb5aef878ff1a35e53cb644c2d9418fe22e290a22d8f5a8d9642c3e5086",
+  "tail-55": "5db33f65fe39c31b920b12450ba90b1a2b683463bd12bfb2fc27753646bc368a",
+  "fall-55": "7f992c8fee261fc64647cc2329c64c6a5ab5dc6e64aaa1023308e56da8d85fbd",
+  "breath-60": "1c91227238e1fc154f549d6d09f90e045f9de7aca2c2b77abb618b1276e9c53a",
+  "front-60": "b711b30f93733eb8a6b69ccfa2d38013bb6ccaf46d1b52cee7e4626998443fc2",
+  "tail-60": "3e44048c304185eb933ece05a5e6989c81ddc4d552449afbadce91bae9f0a529",
+  "fall-60": "2daaaea529cbeb404f01a590ec7a07e5acfe54ac2c84a175174cd54acd52e1e8"
+ },
+ "rows": [
+  {
+   "deg": 45,
+   "side": "right",
+   "lengthL": 1.6,
+   "spanHalf": 0.9556,
+   "widestGapHalfDeg": 1.5,
+   "spanFar": 0.9333,
+   "widestGapFarDeg": 1.5,
+   "outsideBeyondFallPx": 0,
+   "fallOutsidePx": 2429,
+   "fallOutsideAreaL2": 0.1171,
+   "fallFarthestFromMuzzleL": 0.447,
+   "fallFarthestFromKnightL": 1.1258,
+   "muzzleL": [
+    0.5105,
+    -0.5105
+   ],
+   "muzzleOffsetL": 0.0069,
+   "paintBehindMuzzleL": 0.007,
+   "mostTogether": 255,
+   "paintedPx": 19303
+  },
+  {
+   "deg": 45,
+   "side": "left",
+   "lengthL": 1.6,
+   "spanHalf": 0.9556,
+   "widestGapHalfDeg": 1.5,
+   "spanFar": 0.9333,
+   "widestGapFarDeg": 1.5,
+   "outsideBeyondFallPx": 0,
+   "fallOutsidePx": 2429,
+   "fallOutsideAreaL2": 0.1171,
+   "fallFarthestFromMuzzleL": 0.447,
+   "fallFarthestFromKnightL": 1.1258,
+   "muzzleL": [
+    -0.5105,
+    -0.5105
+   ],
+   "muzzleOffsetL": 0.0069,
+   "paintBehindMuzzleL": 0.007,
+   "mostTogether": 255,
+   "paintedPx": 19303
+  },
+  {
+   "deg": 55,
+   "side": "right",
+   "lengthL": 2.5,
+   "spanHalf": 0.9455,
+   "widestGapHalfDeg": 1.5,
+   "spanFar": 0.9455,
+   "widestGapFarDeg": 1.5,
+   "outsideBeyondFallPx": 0,
+   "fallOutsidePx": 2210,
+   "fallOutsideAreaL2": 0.1066,
+   "fallFarthestFromMuzzleL": 0.447,
+   "fallFarthestFromKnightL": 1.159,
+   "muzzleL": [
+    0.5105,
+    -0.5105
+   ],
+   "muzzleOffsetL": 0.0069,
+   "paintBehindMuzzleL": 0.007,
+   "mostTogether": 255,
+   "paintedPx": 55976
+  },
+  {
+   "deg": 55,
+   "side": "left",
+   "lengthL": 2.5,
+   "spanHalf": 0.9455,
+   "widestGapHalfDeg": 1.5,
+   "spanFar": 0.9455,
+   "widestGapFarDeg": 1.5,
+   "outsideBeyondFallPx": 0,
+   "fallOutsidePx": 2210,
+   "fallOutsideAreaL2": 0.1066,
+   "fallFarthestFromMuzzleL": 0.447,
+   "fallFarthestFromKnightL": 1.159,
+   "muzzleL": [
+    -0.5105,
+    -0.5105
+   ],
+   "muzzleOffsetL": 0.0069,
+   "paintBehindMuzzleL": 0.007,
+   "mostTogether": 255,
+   "paintedPx": 55976
+  },
+  {
+   "deg": 60,
+   "side": "right",
+   "lengthL": 3.6,
+   "spanHalf": 0.95,
+   "widestGapHalfDeg": 1.5,
+   "spanFar": 0.9417,
+   "widestGapFarDeg": 2.0,
+   "outsideBeyondFallPx": 0,
+   "fallOutsidePx": 2233,
+   "fallOutsideAreaL2": 0.1077,
+   "fallFarthestFromMuzzleL": 0.447,
+   "fallFarthestFromKnightL": 1.1653,
+   "muzzleL": [
+    0.5105,
+    -0.5105
+   ],
+   "muzzleOffsetL": 0.0069,
+   "paintBehindMuzzleL": 0.007,
+   "mostTogether": 255,
+   "paintedPx": 130015
+  },
+  {
+   "deg": 60,
+   "side": "left",
+   "lengthL": 3.6,
+   "spanHalf": 0.95,
+   "widestGapHalfDeg": 1.5,
+   "spanFar": 0.9417,
+   "widestGapFarDeg": 2.0,
+   "outsideBeyondFallPx": 0,
+   "fallOutsidePx": 2233,
+   "fallOutsideAreaL2": 0.1077,
+   "fallFarthestFromMuzzleL": 0.447,
+   "fallFarthestFromKnightL": 1.1653,
+   "muzzleL": [
+    -0.5105,
+    -0.5105
+   ],
+   "muzzleOffsetL": 0.0069,
+   "paintBehindMuzzleL": 0.007,
+   "mostTogether": 255,
+   "paintedPx": 130015
+  }
+ ],
+ "seam": [
+  {
+   "deg": 45,
+   "reach": 0.75,
+   "muzzleOf": "the keys' own",
+   "mostTogether": 257,
+   "overPx": 4,
+   "overAreaL2": 0.0002
+  },
+  {
+   "deg": 45,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-3",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-4",
+   "mostTogether": 257,
+   "overPx": 1,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-5",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-6",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 0.75,
+   "muzzleOf": "horse-halt-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 0.75,
+   "muzzleOf": "horse-halt-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.0,
+   "muzzleOf": "the keys' own",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-3",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-4",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-5",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-6",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.0,
+   "muzzleOf": "horse-halt-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.0,
+   "muzzleOf": "horse-halt-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.25,
+   "muzzleOf": "the keys' own",
+   "mostTogether": 257,
+   "overPx": 3,
+   "overAreaL2": 0.0001
+  },
+  {
+   "deg": 45,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-2",
+   "mostTogether": 257,
+   "overPx": 1,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-3",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-4",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-5",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-6",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.25,
+   "muzzleOf": "horse-halt-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 45,
+   "reach": 1.25,
+   "muzzleOf": "horse-halt-2",
+   "mostTogether": 259,
+   "overPx": 2,
+   "overAreaL2": 0.0001
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "the keys' own",
+   "mostTogether": 257,
+   "overPx": 4,
+   "overAreaL2": 0.0002
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-3",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-4",
+   "mostTogether": 256,
+   "overPx": 1,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-5",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-6",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-halt-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-halt-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.0,
+   "muzzleOf": "the keys' own",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-3",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-4",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-5",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-6",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.0,
+   "muzzleOf": "horse-halt-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.0,
+   "muzzleOf": "horse-halt-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.25,
+   "muzzleOf": "the keys' own",
+   "mostTogether": 261,
+   "overPx": 6,
+   "overAreaL2": 0.0003
+  },
+  {
+   "deg": 55,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-3",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-4",
+   "mostTogether": 258,
+   "overPx": 2,
+   "overAreaL2": 0.0001
+  },
+  {
+   "deg": 55,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-5",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-6",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.25,
+   "muzzleOf": "horse-halt-1",
+   "mostTogether": 257,
+   "overPx": 1,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.25,
+   "muzzleOf": "horse-halt-2",
+   "mostTogether": 256,
+   "overPx": 1,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "the keys' own",
+   "mostTogether": 260,
+   "overPx": 4,
+   "overAreaL2": 0.0002
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-3",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-4",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-5",
+   "mostTogether": 256,
+   "overPx": 1,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-6",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-halt-1",
+   "mostTogether": 256,
+   "overPx": 1,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-halt-2",
+   "mostTogether": 257,
+   "overPx": 1,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.0,
+   "muzzleOf": "the keys' own",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-3",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-4",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-5",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.0,
+   "muzzleOf": "horse-gallop-6",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.0,
+   "muzzleOf": "horse-halt-1",
+   "mostTogether": 257,
+   "overPx": 1,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.0,
+   "muzzleOf": "horse-halt-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.25,
+   "muzzleOf": "the keys' own",
+   "mostTogether": 260,
+   "overPx": 11,
+   "overAreaL2": 0.0005
+  },
+  {
+   "deg": 60,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-2",
+   "mostTogether": 256,
+   "overPx": 1,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-3",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-4",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-5",
+   "mostTogether": 257,
+   "overPx": 1,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.25,
+   "muzzleOf": "horse-gallop-6",
+   "mostTogether": 257,
+   "overPx": 1,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.25,
+   "muzzleOf": "horse-halt-1",
+   "mostTogether": 257,
+   "overPx": 1,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.25,
+   "muzzleOf": "horse-halt-2",
+   "mostTogether": 256,
+   "overPx": 1,
+   "overAreaL2": 0.0
+  }
+ ]
+}

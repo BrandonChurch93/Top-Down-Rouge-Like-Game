@@ -1,0 +1,80 @@
+// A tick as the measure of the stored rides reads it (src/world/marks/dev/tick-cover.ts; the lead's order
+// of Dec 4, 2026, 1:19 PM MT): the scene's own list, the bodies' own painters named from the pack's json
+// with no picture loaded, the mark as the marks' painter lays it. Held here on the one state whose drawn
+// stills the measure is set against: the densest pack's dev page (dev/pack-state.ts; BUILD-57, 7 (a)).
+// It reads the committed packs (public/assets); no size here is a number of the game.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it, vi } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
+import { SceneModel } from '../../../src/scenes/level/model';
+import type { PackJson } from '../../../src/world/sheets/pack';
+import type { Mask } from '../../../src/world/marks/dev/cover';
+import { packState } from '../../../src/world/marks/dev/pack-state';
+import type { Asked } from '../../../src/world/marks/dev/pack-state';
+import { standBodies, tickCover } from '../../../src/world/marks/dev/tick-cover';
+import { READ_LIMIT_MS } from './limits';
+
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
+
+const pack = (name: string): PackJson => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../public/assets/${name}/pack.json`, import.meta.url)), 'utf8')) as PackJson;
+// The test's own: the lattice's step, the wide window's shape, the length of a point.
+const STEP = 0.05;
+const WIDE = 16 / 9;
+const POINT_L = 1 / 80;
+const CLEAR: Mask = { w: 1, h: 1, bits: Uint8Array.from([0]) };
+
+/** The picture of the page's still: its state after the page's own two ticks, read between two ticks. */
+function read(asked: Asked, masks: (frame: string) => Mask | null) {
+  const { state, tick } = packState(asked, WIDE);
+  const model = new SceneModel();
+  model.reset();
+  state.clock.tick = 0;
+  model.tick(state, []);
+  state.clock.tick = tick;
+  state.clock.wave = tick;
+  state.run.gateTick = tick;
+  model.tick(state, []);
+  return tickCover(model, state, masks, STEP, POINT_L, 0.5);
+}
+
+describe('a tick as the rides\' measure reads it', () => {
+  const named = standBodies([pack('common'), pack('la1')]);
+  it('the bodies\' painters are named with no picture loaded', () => {
+    expect(named).toBeGreaterThan(0);
+  });
+  for (const marks of ['tell', 'live'] as const) {
+    it(`the densest pack over the smallest mark, ${marks}: every body has its painter, and their boxes leave no place of the mark`, () => {
+      const got = read({ land: 'LA1', pack: 'free', marks, lay: 'dense', cap: 'cap_computer' }, () => null);
+      expect(got.bodies).toBe(settingNumber('cap_computer'));
+      expect(got.standIns).toBe(0);
+      expect(got.marks).toHaveLength(1);
+      const m = got.marks[0]!;
+      expect(m.phase).toBe(marks);
+      expect(m.whole).toBeGreaterThan(0);
+      // The pack stands in the view: the whole mark is seen.
+      expect(m.seen.places).toBe(m.whole);
+      expect(m.seen.boxed).toBe(m.seen.places);
+      // With no mask a box hides whole.
+      expect(m.seen.covered).toBe(m.seen.places);
+    });
+  }
+  it('frames whose pixels are all clear hide nothing, and the boxes are counted all the same', () => {
+    const got = read({ land: 'LA1', pack: 'free', marks: 'tell', lay: 'dense', cap: 'cap_computer' }, () => CLEAR);
+    const m = got.marks[0]!;
+    expect(m.seen.covered).toBe(0);
+    expect(m.seen.boxed).toBe(m.seen.places);
+  });
+  it('with no body nothing of the mark is covered', () => {
+    const got = read({ land: 'LA1', pack: 'none', marks: 'tell', lay: 'dense', cap: 'cap_computer' }, () => null);
+    expect(got.bodies).toBe(0);
+    expect(got.marks).toHaveLength(1);
+    expect(got.marks[0]!.seen.covered).toBe(0);
+    expect(got.marks[0]!.seen.boxed).toBe(0);
+  });
+  it('with no mark there is nothing to read', () => {
+    const got = read({ land: 'LA1', pack: 'free', marks: 'none', lay: 'dense', cap: 'cap_computer' }, () => null);
+    expect(got.marks).toHaveLength(0);
+    expect(got.bodies).toBe(settingNumber('cap_computer'));
+  });
+});

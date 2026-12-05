@@ -19,7 +19,7 @@ import { levelId } from '../../../sim/contract/data';
 import { stepHz } from '../../../sim/contract/ticks';
 import { FLAG, install, lookFor, packOf } from '../../index';
 import type { WorldDoor } from '../../index';
-import { CAPE, FLASH_LINE, installRider, riderPlan } from '../index';
+import { CAPE, FLASH_LINE, FROST, installRider, riderPlan } from '../index';
 import type { Look, Proof } from '../index';
 import { settingNumber } from '../../../data/index';
 
@@ -78,6 +78,10 @@ const flashingWord = flashingAsked === 'reduced' || flashingAsked === 'off' ? fl
 const tell = (scene as { setFlashing?: (word: string | null) => void }).setFlashing;
 const flashingBy = flashingWord === null ? 'none asked' : typeof tell === 'function' ? "the scene's setFlashing" : "the page's hand";
 if (flashingWord !== null && typeof tell === 'function') tell.call(scene, flashingWord);
+// `?frost=<rank>`: THE FROST BY THE PAGE'S HAND (the scene tells the mount's mutation in no field of the rider's item
+// yet; asked for kit/REQUESTS.md): his item is made to say the frost rank in its `look`, as index.ts `frostRank` reads it.
+const frostAsked = Number(new URLSearchParams(window.location.search).get('frost'));
+const frostWord = Number.isInteger(frostAsked) && frostAsked > 0 ? `${FROST}${frostAsked}` : '';
 const proof: Proof = {
   ...(flashingWord !== null && typeof tell !== 'function' ? { flashing: flashingWord } : {}),
   alter: (given, now) => {
@@ -91,6 +95,7 @@ const proof: Proof = {
       // never none: at no speed the painter lays the standing horse, and the offer is of the loose parts alone
       item = { ...item, speed: item.speed * Math.max(1 - left * left, 1 / 1024) };
     }
+    if (frostWord !== '') item = { ...item, look: frostWord };
     if (moment.fall !== null) return { ...item, state: 'down', stateSince: now, flags: item.flags | FLAG.down };
     const until = moment.rise === null ? 0 : moment.rise + settingNumber('revive_safety_s') * stepHz();
     return moment.rise !== null && now >= moment.rise && now < until ? { ...item, state: 'risen', stateSince: moment.rise, until } : item;

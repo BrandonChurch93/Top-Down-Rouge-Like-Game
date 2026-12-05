@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { COLUMNS, NOT_SET, SETTER, WAY_OUT_COLUMNS, countLine, endWords, judgedRows, judgedText, rowCells, viewWord, wayOutLines } from '../../tools/lib/judged-list.mjs';
+import { COLUMNS, NOT_SET, PHASE_COLUMN, SETTER, WAY_OUT_COLUMNS, countLine, endWords, judgedRows, judgedText, rowCells, viewWord, wayOutLines } from '../../tools/lib/judged-list.mjs';
 import { configWindows, viewLacks, kindOf } from '../../tools/lib/views-read.mjs';
 
 /**
@@ -17,7 +17,7 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS, hookTimeout: READ_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '../..');
 type View = Record<string, unknown> | null;
-type Config = { windows: Record<string, { name?: string; width: number; height: number }>; units: Record<string, { views: Record<string, View>; viewsNote?: string }> };
+type Config = { windows: Record<string, { name?: string; width: number; height: number }>; units: Record<string, { builtInPhase?: number; views: Record<string, View>; viewsNote?: string }> };
 const real = (): Config => JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8')) as Config;
 const windows = configWindows(real()) as Record<string, { width: number; height: number }>;
 const names = Object.keys(windows);
@@ -71,6 +71,24 @@ describe('the judged list of the config as it stands', () => {
     expect(text).toContain(countLine(list));
     for (const w of list.waiting) expect(text).toContain(`\`${w.unit}\`: ${w.views} views, ${w.note}`);
   });
+
+  // The lead's rule of Dec 4, 2026, 3:27 PM MT, (d): "a view of a later phase that is not set is printed with the
+  // phase that sets it and what it waits on"; kit/07-QUALITY-BAR.md l.97: "in the phase that first builds the unit".
+  it('says of every row the phase that sets it, the unit\'s builtInPhase of the config, in a column of its own', () => {
+    const at = COLUMNS.indexOf(PHASE_COLUMN);
+    expect(at).toBeGreaterThan(-1);
+    expect(COLUMNS.at(-1)).toBe('Replay');
+    for (const row of list.rows) {
+      const phase = cfg.units[row.unit]!.builtInPhase;
+      expect(Number.isInteger(phase), row.unit).toBe(true);
+      expect(row.phase, `${row.unit}.${row.view}`).toBe(phase);
+      expect(rowCells(row)[at]).toBe(String(phase));
+    }
+    // A view that is not set says its phase all the same, beside what it waits on.
+    const waits = list.rows.filter((r) => !r.set);
+    expect(waits.length).toBeGreaterThan(0);
+    for (const row of waits) expect(rowCells(row)[at]).not.toBe('');
+  });
 });
 
 describe('a view of the judged list', () => {
@@ -91,7 +109,12 @@ describe('a view of the judged list', () => {
     const [row, clipRow] = list.rows as [typeof list.rows[number], typeof list.rows[number]];
     expect(row).toMatchObject({ unit: 'trial', view: 'still1', kind: 'still', seed: still.seed, level, second: still.second, window: firstWindow, replay: found.path, set: true });
     const cells = rowCells(row);
-    expect(cells).toEqual(['`trial`', 'still 1', still.shows, String(still.seed), level, String(still.second), `${real().windows[firstWindow]!.name} (\`${firstWindow}\`)`, `\`${found.path}\``]);
+    // The unit of this trial names no phase: the cell is empty, and a unit that names one shows it.
+    expect(cells).toEqual(['`trial`', 'still 1', still.shows, String(still.seed), level, String(still.second), `${real().windows[firstWindow]!.name} (\`${firstWindow}\`)`, '', `\`${found.path}\``]);
+    const phased = oneUnit({ still1: still });
+    phased.units.trial!.builtInPhase = Object.values(real().units)[0]!.builtInPhase!;
+    const [inPhase] = judgedRows(phased, { windows, find: () => found }).rows;
+    expect(rowCells(inPhase!)[COLUMNS.indexOf(PHASE_COLUMN)]).toBe(String(phased.units.trial!.builtInPhase));
     expect(rowCells(clipRow)[COLUMNS.indexOf('Second')]).toBe(`${clip.second}, for ${clip.lengthSeconds} s`);
   });
 
