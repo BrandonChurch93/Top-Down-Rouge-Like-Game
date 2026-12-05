@@ -30,7 +30,8 @@ const BODY = 'Siege Sapper';
  * fight's body comes within the blast of where a fuse lights and the knight's weapons leave the fight alive
  * that long; whether they do is the ride's, and a change of the crowd's walk moves every ride (MEASURED Dec 5,
  * 2026: with the crowd's room kept, ../../../src/sim/enemies/pack.ts, the Warlord's Lit Fuse held on the
- * second seed alone; with the heavier body's way kept as well the Skylord's Deep Fuse core on the first alone).
+ * second seed alone; a trial of one more clause of the walk, not kept, took the Skylord's Deep Fuse core from
+ * that seed and left it on the first).
  * So a case of a blast is sought on the bed's seeds in turn and is the first ride that holds it: what the
  * blast then does is asked on that ride as before. The second seed is tried first, and is the ride of the
  * cases that ask no luck of it (a Sapper killed against the body).
