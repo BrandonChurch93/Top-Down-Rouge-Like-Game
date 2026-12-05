@@ -167,9 +167,10 @@ def main():
     blocks = [P.under(grounds)]
     for name in ride['windows']:
         s0 = by[('five', 'today', name, FLOORS[0])]
-        highs = sorted({h for w in ('today', 'take') for h in measures[f'{name}/{FLOORS[0]}/five'][w]['highPx']})
-        high = f'{highs[0]:.0f}' if len(highs) == 1 else f'{highs[0]:.0f} to {highs[-1]:.0f}'
-        head = P.label(f"{S.WINDOWS.get(name, name)} {s0['windowWidthPx']}x{s0['windowHeightPx']}, {S.scale([s0])}; 100 percent. A Boar Raider's cluster stands {high} px high in both columns; "
+        def high_of(way):
+            highs = sorted(set(measures[f'{name}/{FLOORS[0]}/five'][way]['highPx']))
+            return f'{highs[0]:.1f}' if len(highs) == 1 else f'{highs[0]:.1f} to {highs[-1]:.1f}'
+        head = P.label(f"{S.WINDOWS.get(name, name)} {s0['windowWidthPx']}x{s0['windowHeightPx']}, {S.scale([s0])}; 100 percent. A Boar Raider's cluster stands, in px, today {high_of('today')} high, the take {high_of('take')} high; "
                        f"as broad, in px, today {measures[f'{name}/{FLOORS[0]}/five']['today']['widePx']}, the take {measures[f'{name}/{FLOORS[0]}/five']['take']['widePx']}.", size=P.SMALL + 2)
         rows = [head]
         for floor in FLOORS:
