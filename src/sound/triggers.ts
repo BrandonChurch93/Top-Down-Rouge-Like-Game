@@ -15,7 +15,9 @@ import type { SimEvent } from '../sim/contract/index';
 
 type EventType = SimEvent['type'];
 
-export type TriggerSource = 'rules' | 'contract3' | 'app' | 'scene';
+/** Every word of where a trigger comes from; tests/sound/count.test.ts holds that each is some trigger's. */
+export const TRIGGER_SOURCES = ['rules', 'contract3', 'app', 'scene'] as const;
+export type TriggerSource = (typeof TRIGGER_SOURCES)[number];
 
 export interface TriggerFacts {
   source: TriggerSource;

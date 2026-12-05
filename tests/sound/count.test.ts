@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { musicList, soundCues } from '../../src/data/index';
 import type { SimEvent } from '../../src/sim/index';
 import {
-  ANY, CUES_OF_TODAY, CUE_IDS, KEY_JOIN, OWN_TRACKS, SoundCounter, TRIGGERS, TRIGGER_NAMES, cueCounts, cuesFrom, cuesOf, cuesOfSignals, cuesWaiting, ends, isLoop, newMemory, pairing, reachOf, signalsOf, signalsOfStart, sourceOf, sourcesOf,
+  ANY, CUES_OF_TODAY, CUE_IDS, KEY_JOIN, OWN_TRACKS, SoundCounter, TRIGGERS, TRIGGER_NAMES, TRIGGER_SOURCES, cueCounts, cuesFrom, cuesOf, cuesOfSignals, cuesWaiting, ends, isLoop, newMemory, pairing, reachOf, signalsOf, signalsOfStart, sourceOf, sourcesOf,
 } from '../../src/sound/index';
 import type { TriggerFacts } from '../../src/sound/index';
 import { EVENT_NAMES, madeFor, theRest } from './events';
@@ -108,6 +108,11 @@ describe('the cues and their triggers', () => {
     // section 6.12): the run's clear. Phase 1's table (src/sound/cues.ts, gone with SOUND 3) paired it with
     // fieldCleared, which is the field's clearing at a boss warning (src/sim/boss/index.ts). PICK, in the report.
     expect(pairing.S023!.map((p) => p.trigger)).toEqual(['runEnded']);
+  });
+
+  it('names no source that no trigger comes from (the map\'s row O217: a dead word of the sound\'s files)', () => {
+    const dead = TRIGGER_SOURCES.filter((source) => !TRIGGER_NAMES.some((name) => sourceOf(name) === source));
+    expect(dead, `a source of src/sound/triggers.ts that no trigger has: ${dead.join(', ')}`).toEqual([]);
   });
 
   it('the sources of the cues add up, and a count is printed for the report', () => {
