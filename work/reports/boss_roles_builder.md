@@ -76,6 +76,90 @@ signature's own key (SIGNS B's Lost in the Dust key 3); it says the moment for t
 types the cue at one place of the folder. `Role.entry?(state, ctx, fight, body)` (`role.ts`): a tick of the
 entry, optional, called by the frame (the boss builder's one line) on every tick of the entry.
 
+## THE HART'S WALL IS A SOLID; O1407's stale words; the fallen block's two facts; main 5c604899 joined, for T47 (Dec 5, 2026, 6:53 AM MT)
+
+Shas, oldest first, all on `agent/boss-2` over 68eb324e (TAKEN for T47 at 4:14 AM MT):
+red bd11d0b6907de266661649880754b6951b3e3b90, mend 1f9224f229db25ed594489aa614273cf6afa6eab (the wall, the time out
+of reach, O1407); red 44f2eff6ab8a11606b72173a2a9b164e0328087f, mend 7e76c0122c33e43f1ef266c78b5e9a304a03a4e9 (the
+block's two facts); merge of main 5c6048991dc6201c6fff1fdd63265e876e0c529c (T46 landed): 7425e60875157d01a4b9644c7593bdf9e843ec17;
+this report's commit over it is the hand-in.
+
+### What it holds
+
+1. THE HART'S BRAMBLE WALL IS A SOLID (found while reading for O1407; not a row of OWED; LA2's Runner, so not a
+   fault of the first ten minutes). `game-plan/boss-cards/LA2-blackwood-weald.md` l.168: "they are solid to both
+   riders while live, for `hart.bramble.life_s`". Before: the role kept the rings in its bag (`solids`) and raised
+   nothing, so the wall stopped nobody. Now `raiseWall` (runner.ts) raises each ring as a barrier of the field
+   (`field.raise`, CONTRACT 3, S1; `passUntilClear`, owner the boss) on the first tick at or past the end of its
+   tell, to the wall's time; `rest()` lowers them. Everybody reads it through `solidsOf` (the contract's one
+   reader), so the Runner's own footing rounds it too. Proof: `tests/sim/boss/runner-wall.test.ts` (6 tests).
+   PICK (l.168 names no fate of a wall whose Runner dies or is through its gate): it stands to its time, as a
+   fallen block of the Skylord. UNKNOWN: whether the scene draws a barrier of the boss's (not read by me).
+   STATED, not mine to edit: `src/sim/boss/runner-la2.ts` l.44 to l.46 (SIGNS A's) still says the wall "stops
+   nobody until the role does"; told to SIGNS A.
+2. EVERY RUNNER'S TIME OUT OF REACH BY ITS NAME (LR63): `unreachableMaxS` was null for lands 2 and 3 (their cards
+   write no setting's name) and is now read for every land as `<runner>.unreachable_max_s`, `<runner>` from the
+   data's view `runnerLand`; the data holds all eight. One PICK gone with it. Proof: tests/sim/boss/runner.test.ts,
+   "the Runner's time out of reach, land by land (LR63)". STATED: nothing of src reads `kit.unreachableMaxS` yet.
+3. O1407, STALE WORDS (comments alone, each read against the code first): warlord.ts (the three names the data
+   holds since DV16; what `writeGuards` writes; what stands in the bag alone), runner.ts (the gate beyond a wall
+   is RULED, Dec 4, 10:11 PM MT; the weapon point still waits), runner-la1.ts (`runner.burst_s` named since DV15),
+   skylord.ts and skylord-la1.ts (the block is a solid, a block has a body where its signature asks a target),
+   bombardier.ts (the four names of DV17), role.ts (`namedOrNull`).
+   NOT in this sha: role.ts's comment on `isBig` (l.1408), which waits for the weapons' mend on main.
+4. THREE READERS WITH NO CALLER REMOVED from role.ts: `cardMeasure`, `cardWords`, `cardCount`. MEASURED by
+   `git grep` over src/sim/boss and tests/sim/boss: none on this branch, none on origin's agent/lords-ride,
+   agent/signs-b-b319, agent/boss-39, agent/signs-a-b093, agent/signs-a, agent/signs-a-needle, agent/signs-a-guard,
+   agent/signs-b, trial/t46 (at 4:53 AM MT); tsc 0 on the merge with main 5c604899.
+5. THE FALLEN BLOCK'S TWO FACTS FOR ITS PICTURE (the floors' ask of 5:20 AM MT, by the lead's ruling 4 of 5:15 AM
+   MT on WALLS 10). In the Skylord's bag, for the scene alone, no rule reads them:
+   - `Block.lanedAt?: Tick`: the first tick a lane locked that ends at the block; absent while none has.
+   - the bag's `gone?: GoneBlock[]`: `{ id, x, y, r, hx?, hy?, lanedAt?, at, ended }`, `ended` one of `shattered`
+     (a dive ended against it, or a weapon broke it), `spent` (its life ran out), `taken` (its signature took it
+     before an attack); absent while none went.
+   PICK (l.444 and LA1 l.122 name no time an end is shown): `gone` is kept for the fight's length.
+   Proof: `tests/sim/boss/skylord-block-ends.test.ts` (10 tests). One expect of mine moved with it, no check taken
+   away: tests/sim/boss/skylord-la1.test.ts, "the block never moves", now holds the block as it fell with
+   `lanedAt` of the lock.
+   THE HASH: both fields are state, so a fight of a Skylord hashes anew from the first lane that ends at a block
+   or the first block that goes. Level 1-1 holds a Giant and the Breaker (src/data/levels.json), so the nine
+   stored rides do not meet it (STATED by that read; the rides were not ridden on this sha).
+
+### The seams' list
+
+No seam added or changed. `RunnerSeams.spill`'s answer `{ neutral, solidS }` now makes real barriers.
+
+### MEASURED
+
+- On 7e76c0122c33e43f1ef266c78b5e9a304a03a4e9 (before the merge), ALONE, nothing beside it: `nice -n 15 npm test`
+  5:37:30 to 6:27:05 AM MT, EXIT 0: plan-values --check passed, tsc 0, vitest 1,206 files passed of 1,206;
+  19,755 passed, 0 failed, 6 expected fail, 80 skipped, 16 todo of 19,857. Then `nice -n 15 npm run build`,
+  EXIT 0 at 6:27:19 AM MT: dist 3,671 files, 122,565,906 bytes. Free disk before: 8.2 G.
+- On 7e76c012: the probe (never committed) 7 errors, 0 in src/sim/boss less lords/; picks 2,033 in 422 files
+  (2,032 before: one PICK gone with the time out of reach, one new at `raiseWall`, one new at `keepBlocks`);
+  tests/sound/owed.json by the sound's tool (`SOUND_OWED_WRITE=1`): unmoved (git status empty).
+- On the merge 7425e60875157d01a4b9644c7593bdf9e843ec17 (main 5c604899 joined; no conflict; the four files of
+  src/sim/boss and tests/sim/boss it moved are none of mine: skylord-la3.ts, skylord-la7.ts,
+  tests/sim/boss/lords/ipad-lord-camera.test.ts, tests/sim/boss/skylord-la7.test.ts): `npx tsc --noEmit` 0;
+  picks 2,063 in 433 files; the quick list (tests/sim/boss, tests/sim/weapons, tests/engine-math.test.ts,
+  tests/no-clock.test.ts, tests/sound; 318 files) begun 6:28:14 AM MT: 317 files passed and none failed when
+  this was written at 6:53 AM MT; tests/sound/deaf.test.ts (the sound's) was still running.
+- Reds before mends: bd11d0b6 (runner-wall.test.ts 3 failed, 3 passed; runner.test.ts 2 failed; tsc 4 errors);
+  44f2eff6 (skylord-block-ends.test.ts 7 failed, 3 passed of 10; tsc 14 errors, all in that file).
+
+### NOT RUN
+
+- A whole `npm test` and `npm run build` on the merge 7425e608 (the whole run stands on 7e76c012, its first parent).
+- The end of the quick list on the merge (tests/sound/deaf.test.ts), the probe and the sound's tool on the merge.
+- `npm run replay` on any sha of this rev (T47 records every ride anew at the join).
+- No scene, no picture, no sound was looked at or heard: the wall and the block's facts are rules alone.
+
+### For the lead, on other shas (mailed at the time)
+
+- The nine stored rides on T46's join 7e959ab6 (tree b7081901): PASS 9 of 9, EXIT 0, 4:15:27 to 4:47:21 AM MT.
+- The nine stored rides on T46's child 958ffeb0 (tree d93120f2): PASS 9 of 9, EXIT 0, 4:59:34 to 5:31:07 AM MT.
+  Log kept at /tmp/replay-t46child.log on my machine.
+
 ## CART_COINS THROUGH THE DATA'S VIEW; with O895 and the real-frame tick, for T47 (Dec 5, 2026, 3:38 AM MT)
 
 On the branch's head, which holds main `739c642a` (T45 landed) by the merge `6db476f4`. The code measured
