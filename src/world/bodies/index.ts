@@ -13,7 +13,8 @@ import { regularBody, regularPainter } from './regular';
  * forms that wear these keys at the regular's own size.
  * PICK (work/SAMPLE-MAP.md l.41 and l.43, MEASURED there in the replays of LA1.1): the Boar Raider comes as
  * `regular`, as `event` (stampede, ring, ambush) and as the `helper` of a boss, the Gargoyle Hound as `regular`
- * and `event`, each on the regular's radius: one body, one painter.
+ * and `event`, each on the regular's radius: one body, one painter. Since Dec 5, 2026 every painted regular is
+ * named in all three (THE FORMS below).
  * The form `elite` (work/SAMPLE-MAP.md l.42 and l.44: the elite versions of both stand in LA1.1) is the same
  * body from its elite part: the regular's keys at the Elite's length, with the elite rim by code (P8).
  * The Ogre-Knight is a regular of the Heavy row (plan.ts, bodyOfPlan: `heavy`): the Heavy column's 27 keys.
@@ -22,11 +23,15 @@ import { regularBody, regularPainter } from './regular';
  */
 export const PAINTED: readonly { readonly id: string; readonly pack: string; readonly part: string; readonly forms: readonly string[]; readonly elite?: true }[] = [
   { id: 'enemy_la1_boar_raider', pack: 'la1', part: 'body-la1-boar-raider', forms: ['regular', 'event', 'helper'] },
-  { id: 'enemy_la1_gargoyle_hound', pack: 'la1', part: 'body-la1-gargoyle-hound', forms: ['regular', 'event'] },
-  // PICK (game-plan/ENEMIES-rosters.md, Land 1, 3. Ogre-Knight: a regular first met at Level 2): the form
-  // `regular` alone. As a guard of the Keep's warlord (src/sim/boss/warlord.ts l.19) he is a `helper`, and no
-  // replay has measured that he stands on the regular's radius there: the scene's stand-in shows him then.
-  { id: 'enemy_la1_ogre_knight', pack: 'la1', part: 'body-la1-ogre-knight', forms: ['regular'] },
+  { id: 'enemy_la1_gargoyle_hound', pack: 'la1', part: 'body-la1-gargoyle-hound', forms: ['regular', 'event', 'helper'] },
+  // THE FORMS (the lead's word of Dec 5, 2026, 3:56 AM MT: "the forms' lines are YOURS, a line a form ... and no
+  // new picture"): every painted regular is named as `regular`, as `event` and as `helper`. The earlier pick (the
+  // form `regular` alone until a replay measured the radius of the others) is answered by the rules themselves:
+  // src/sim/enemies/bodies.ts, bodyDef, makes an event's body and a helper as the regular's whole (class, radii,
+  // gait, cards turn on `elite` alone), held by tests/world/bodies/forms.test.ts. As a guard of the Keep's
+  // Warlord (src/sim/boss/warlord.ts l.75: Swarmer, Pack Flanker, Heavy Shieldbearer) the Boar Raider, the Hound
+  // and the Ogre-Knight are `helper`s.
+  { id: 'enemy_la1_ogre_knight', pack: 'la1', part: 'body-la1-ogre-knight', forms: ['regular', 'event', 'helper'] },
   { id: 'enemy_la1_boar_raider', pack: 'la1', part: 'body-la1-boar-raider-elite', forms: ['elite'], elite: true },
   { id: 'enemy_la1_gargoyle_hound', pack: 'la1', part: 'body-la1-gargoyle-hound-elite', forms: ['elite'], elite: true },
   // THE BRIGAND CROSSBOWMAN AND THE WARHORN HERALD, after the lines that stood (the places in this list are
@@ -34,23 +39,22 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   // pair, no flash frame; BODIES 7, 863f81f8); their lines are this folder's. Each is a 1x regular of its
   // class's own row of the size table and of the regular's column of the clip table, with one card of its role
   // (`Single Bolt, Skirmisher`; `Rally, War Banner`), timed where the rules time it (plan.ts, cardTicks).
-  // PICK (game-plan/ENEMIES-rosters.md, Land 1, 4. Brigand Crossbowman, `First met: Level 2`, and 6. Warhorn
-  // Herald, `First met: Level 4`): the form `regular` alone, as the Ogre-Knight; in another form (an event's
-  // body, a boss's helper) no ride has measured the radius it stands on, and the scene's stand-in shows it.
+  // (game-plan/ENEMIES-rosters.md, Land 1, 4. Brigand Crossbowman, `First met: Level 2`, and 6. Warhorn Herald,
+  // `First met: Level 4`.) In the three forms, as the Ogre-Knight: THE FORMS above.
   // NOT THIS PAINTER'S: the quarrel in flight (the Crossbowman's keys hold it on the bow and off it; the shot
   // is the scene's missile) and the Rally's ring and links (marks of the ground).
-  { id: 'enemy_la1_brigand_crossbowman', pack: 'la1', part: 'body-la1-brigand-crossbowman', forms: ['regular'] },
-  { id: 'enemy_la1_warhorn_herald', pack: 'la1', part: 'body-la1-warhorn-herald', forms: ['regular'] },
+  { id: 'enemy_la1_brigand_crossbowman', pack: 'la1', part: 'body-la1-brigand-crossbowman', forms: ['regular', 'event', 'helper'] },
+  { id: 'enemy_la1_warhorn_herald', pack: 'la1', part: 'body-la1-warhorn-herald', forms: ['regular', 'event', 'helper'] },
   // THE REGULAR BATTERING RAMMER, after the lines that stood. The lead's order of Dec 5, 2026, 3:44 AM MT ("packed
   // (81 frames) and still a disc"); settled with the giants' painter at 3:52 AM MT: painted by the giants' painter,
   // in its folder (assets-src/body-la1-battering-rammer/), his line is this folder's. A regular of the Heavy row
   // by his roster Size (plan.ts, bodyOfPlan: `heavy`; game-plan/ENEMIES-rosters.md, Land 1, 7. Battering Rammer,
   // `Size: 1.4x`), as the Ogre-Knight: the Heavy column's 27 keys, his walk at the Walk rate, his one card
   // `Ram, Telegraphed Charger`.
-  // PICK (ENEMIES-rosters.md, the same entry, `First met: Level 3`): the form `regular` alone, as the Ogre-Knight.
+  // (ENEMIES-rosters.md, the same entry, `First met: Level 3`.) In the three forms, as the Ogre-Knight.
   // NOT THIS PAINTER'S: the charge lane and its band (marks of the ground) and the dust at his feet
   // (game-plan/ENEMIES-behaviours.md l.209: "Paint dust at the feet separately from the body").
-  { id: 'enemy_la1_battering_rammer', pack: 'la1', part: 'body-la1-battering-rammer', forms: ['regular'] },
+  { id: 'enemy_la1_battering_rammer', pack: 'la1', part: 'body-la1-battering-rammer', forms: ['regular', 'event', 'helper'] },
 ];
 
 /** One line of the register as a body's folder hands it over: the painter is made once the frames can be asked. */

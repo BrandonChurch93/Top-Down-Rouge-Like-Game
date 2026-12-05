@@ -48,9 +48,9 @@ const item = (look: string, over: Record<string, unknown> = {}): WorldItem =>
 
 for (const B of TWO) {
   describe(`the ${B.name}'s line of the register`, () => {
-    it('is named for the pack of his land, as a regular, on his own part', () => {
-      expect(PAINTED.filter((b) => b.id === B.id)).toEqual([{ id: B.id, pack: 'la1', part: B.part, forms: ['regular'] }]);
-      expect(bodyLines().filter((l) => l.look === B.id).map((l) => [l.pack, l.form])).toEqual([['la1', 'regular']]);
+    it('is named for the pack of his land, in the three forms a regular comes in, on his own part', () => {
+      expect(PAINTED.filter((b) => b.id === B.id)).toEqual([{ id: B.id, pack: 'la1', part: B.part, forms: ['regular', 'event', 'helper'] }]);
+      expect(bodyLines().filter((l) => l.look === B.id).map((l) => [l.pack, l.form])).toEqual([['la1', 'regular'], ['la1', 'event'], ['la1', 'helper']]);
     });
 
     it('stands on the part his painter names for that look, that form and that pack', () => {

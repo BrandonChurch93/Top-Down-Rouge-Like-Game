@@ -152,10 +152,10 @@ describe('the Ogre-Knight\'s body', () => {
 });
 
 describe('the Ogre-Knight\'s line of the register', () => {
-  it('is named for the pack of his land, as a regular, on his own part', () => {
+  it('is named for the pack of his land, in the three forms a regular comes in, on his own part', () => {
     const lines = PAINTED.filter((b) => b.id === OGRE.id);
-    expect(lines).toEqual([{ id: OGRE.id, pack: 'la1', part: OGRE.part, forms: ['regular'] }]);
-    expect(bodyLines().filter((l) => l.look === OGRE.id).map((l) => [l.pack, l.form])).toEqual([['la1', 'regular']]);
+    expect(lines).toEqual([{ id: OGRE.id, pack: 'la1', part: OGRE.part, forms: ['regular', 'event', 'helper'] }]);
+    expect(bodyLines().filter((l) => l.look === OGRE.id).map((l) => [l.pack, l.form])).toEqual([['la1', 'regular'], ['la1', 'event'], ['la1', 'helper']]);
   });
 
   it('lays his key of the moment, his outline pair over it and his shadow under it, and nothing of an elite', () => {
