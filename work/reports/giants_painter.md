@@ -1,5 +1,59 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 5, 2026, THE SIX GIANTS OF LANDS 4 AND 5 AT PLAY WITH THE DARK EDGE, ON MAIN 739c642a; THE HOUNDMASTER'S COST; THE WAITING ROW OUT (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 2:53 AM MT of Dec 5 (2,901 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+`src/data/MANIFEST.json` does not move. No picture was asked, no take made. `public/assets/` and `src/world/sheets/packs.json` are not in any commit of mine. This section covers 1:31 AM to 2:53 AM MT.
+
+### The shas since 41e00ca3 (the flash by shapeOf, handed, taken for T46)
+
+- 41ec03eaea2b28d8b137a2eeb8a3f9644b8e2289: the report of the flash rev.
+- ee02b51eab79910856e72543ae738d5b3feee14f: `dev/window-moments.mjs` knows the Houndmaster (Kennel Call tell, Chain-Collar Lash tell, frozen, hit).
+- 45d19a95515be7223ed29ab27657f7a1cc7b5697: HANDED to the sheets' builder and the lead at 2:16 AM MT by my clock; the lead's mail headed 2:15 AM MT says "taken, in time" for T46. The Houndmaster's row leaves `WAITING` of `src/world/bodies/big/index.ts`; no other file. It is green only on a land 1 pack that holds his frames (the sheets' builder's, in T46).
+- 9fbcb99214ac240aa58e0c53fef1e3ed1ced53cc: `dev/window-moments.mjs` knows the giants of lands 4 and 5 (a tell of any attack, a hit, a flinch; the hit's row says the fight's phase).
+- 936cb358a14f98b7963af280fedc31f6c93bfd43: the merge of main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf (T45) into the branch; `npx tsc --noEmit` 0.
+- This commit: `dev/play-proof.py`, six sheets with their `at-play.json`, this report.
+
+### The Houndmaster's cost in land 1 (MEASURED on scratch packs by `node pipeline/art/pack.mjs`; nothing committed, all restored)
+
+- Land 1 with the flash frames out and WITHOUT him: 1,168 frames, 3 sheets, 20,615,012 B of files, 101,649,552 B of memory. WITH him: 1,294 frames, 22,426,194 B, 110,693,520 B. His cost: 126 frames, 1,811,182 B of files, 9,043,968 B of memory; land 1 with him is 9,437,184 B lighter than the land 1 main f66c178e held (1,368 frames, 120,130,704 B). Land 4: 206 frames, 23,265,280 B either way.
+- With the WAITING row out on the scratch pack that holds him: tsc 0; `tests/world/bodies/big` and `tests/world/sheets` 29 files, 589 passed, 18 skipped.
+- The lead ruled at 1:38 AM MT: he goes into the committed pack of T46 and comes out only if the measured peak with him is over 290 MB in any window.
+
+### The six giants at play (MEASURED; `dev/window-moments.mjs --hits`, then `dev/play-proof.py`)
+
+Every still is of tree 936cb358 (main 739c642a by a merge, the packs as that main holds them, the dark edge alone), drawn by `tools/view.mjs` through `window.showcase.gamePng`, which draws at alpha 1 where no alpha is named (src/capture/game-interface.ts l.525); none is of `window.game.draw()` alone. Each ride is the rider none, seed 0, recorded and played again equal, in the window's own shape. `play-proof.py` reads the ride's table, refuses a still whose bytes are not the table's, cuts the body by one size of box a window and PROVES the cuts differ pixel for pixel; a moment whose still is an earlier moment's own file is laid once under both names.
+
+| body | level | sheet (under the part's `proof/`) | bytes | wide: steps of tell, hit, flinch | upright phone: steps | px that differ inside the box between Flashing on/reduced, on/off, reduced/off (wide; phone) |
+|---|---|---|---|---|---|---|
+| Giant Jackal Raider | LA4.1 | 4902x1910.jpg | 1,105,513 | 18525, 18445, none in this ride | 18545, 18426, 18473 | 4635, 4644, 4358 of 33635; 10214, 10225, 9629 of 74060 |
+| Giant Sand Skitterer | LA4.2 | 2952x1834.jpg | 844,755 | 39384, 39152, 39230 | 39541, 39101, none in this ride | 4556, 4566, 4210 of 23814; 10066, 10090, 9347 of 52779 |
+| Giant Sandstone Golem | LA4.4 | 5052x2306.jpg | 1,494,669 | 13165, 12992, 13040 | 13323, 13025, 13071 | 11679, 11679, 11385 of 43680; 21476, 21519, 21041 of 95948 |
+| Giant Frost Draugr | LA5.1 | 5652x2270.jpg | 1,375,804 | 18582, 18430, 18506 | 18570, 18492, the hit's own step | 6628, 6636, 6297 of 59783; 13021, 13027, 12332 of 132344 |
+| Giant Snow Stalker | LA5.2 | 3348x1502.jpg | 723,271 | 18586, 18447, 18490 | 18589, 18520, the hit's own step | 4662, 4673, 4490 of 20976; 9096, 9121, 8776 of 46306 |
+| Giant Glacial Ram | LA5.4 | 4077x1762.jpg | 1,005,615 | 13113, 12985, 13241 | 13190, 13131, 15393 | 6268, 6291, 6121 of 25200; 13785, 13811, 13429 of 55536 |
+
+Each sheet's whole name is `Dusk Knight - <body> at play, on main 739c642a, wide and upright phone, level <level>, 100 and 300 percent - <W>x<H>.jpg`, JPEG at quality 92, each under 3,000,000 B. The script was run from its committed place over the six folders and wrote the same six files byte for byte as the run before the copy (sha256 compared).
+
+SEEN by me on every sheet at 100 and 300 percent (my eyes, not a measure):
+- All six read with the dark edge on the sand of land 4 and on the ice of land 5; the white shape of a hit (Flashing on), the tint (reduced) and the plain body (off) are three pictures; a flinch key shows where the fight rests or walks.
+- The Golem's flinch (take 2) shows in a ride in both windows.
+- The Draugr, the two words that go with him: his skin reads blue-grey under brown furs at 300 percent, a quiet blue against the ice and not a strong one; the blade is clear of both legs in the tell and the flinch, and in the walk key under the hit it hangs along the outer side of the trailing leg and crosses neither leg.
+- A pale blue dome with a spark lies over the feet of the giant in most tells and flinches and in some hits. It is not a frame of a big body; UNKNOWN to me which effect it is and whose.
+
+This closes, for these six, the UNKNOWN of my last report that no still at edge strength 0 was made. The Houndmaster is not among them: main 739c642a's land 1 pack holds no frame of his (T46 brings them); he was SEEN at play only on a scratch pack (LA1.2, wide and upright phone, 12 stills, nothing committed).
+
+### The tests on this head (MEASURED at 2:50 AM MT)
+
+`npx vitest run tests/world/bodies/big` on 936cb358 with the packs main 739c642a holds: 20 files, 2 failed; 523 tests, 12 failed, 490 passed, 21 skipped. The 12: `packed.test.ts` 1 (the Houndmaster's frames are not in land 1's pack) and `top.test.ts` 11, "holds every frame of the committed sheet, and the sheet reaches it", for land 1's five, land 4's three and LAND 5's THREE: main 739c642a's committed `public/assets/la5` still holds the flash frames 41e00ca3 took out of their `part.json`. They end when lands 1, 4 and 5 are packed again in T46; said to the sheets' builder at 2:52 AM MT. Said to the bodies' builder at 2:29 AM MT on its question: 41e00ca3 holds no flash frame of land 5's three (0, against 29, 32 and 35 on main).
+
+### NOT RUN, NOT DONE
+
+- No whole `npm test` on 45d19a95, on 936cb358 or on this commit (the sheets' builder runs the union for T46; this commit adds a dev script, proof files and the report, no line of the game).
+- No scratch pack of land 5 on main 739c642a.
+- The Houndmaster's sheet at play on a committed pack; the regular Battering Rammer's 27 flash frames out of its `part.json` with its row off the bodies' builder's NOT_YET list (both wait for T46's main); `state.mjs` on the mended dev page; land 3's two faults; the Captain's ring; the thaw's `noteBody` words.
+
 ## Dec 5, 2026, THE FLASH OF THE BIG BODIES BY THE SINK'S shapeOf; THE 673 STORED FLASH FRAMES LEAVE part.json; THE WHOLE RUN OF 41e00ca3 (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 1:31 AM MT of Dec 5 (2,819 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
