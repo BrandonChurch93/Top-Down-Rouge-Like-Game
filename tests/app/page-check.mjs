@@ -1405,7 +1405,8 @@ try {
   // have landed; name it owed until then)." The presses are a mouse's and a key's own, through the page's
   // listeners: `pressControl` is a tool's door and is asked nothing (src/app/game.ts).
   if (only === null || only === 'refused') {
-    const name = windows[0][0];
+    /** The page by the clock, in its own window (the first four cases); the reference windows by their names (1b). */
+    const name = 'live';
     /** The largest side a picture may have on the device of this check (WebGL's own word for it, MAX_TEXTURE_SIZE). */
     const MAX_TEXTURE_SIZE = 0x0D33;
     const sides = packs.flatMap((pack) => JSON.parse(readFileSync(`${packsAt}/${pack}/pack.json`, 'utf8')).sheets.filter((sheet) => typeof sheet.width === 'number').map((sheet) => Math.max(sheet.width, sheet.height)));
@@ -1413,8 +1414,8 @@ try {
     /** A device that takes no sheet of the built site: half the largest sheet's side. */
     const HALF = 2;
     const small = largest / HALF;
-    const open = async ({ side = null, standIns = false, failFirst = false } = {}) => {
-      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    const open = async ({ side = null, standIns = false, failFirst = false, driven = null, view = { width: 1280, height: 720 } } = {}) => {
+      const context = await browser.newContext({ viewport: view, deviceScaleFactor: 1 });
       const page = await context.newPage();
       const faults = [];
       page.on('pageerror', (e) => faults.push(String(e.message)));
@@ -1457,8 +1458,10 @@ try {
           await route.continue();
         });
       }
-      await page.goto(`${site.url}?mode=live&window=${name}${standIns ? '&standins=ride' : ''}`);
+      // The page by the clock in its own window; or, driven, a reference window by its name (drawn when asked).
+      await page.goto(driven === null ? `${site.url}?mode=live${standIns ? '&standins=ride' : ''}` : `${site.url}?mode=capture&scene=game&window=${driven}`);
       await run(async () => { await window.showcase.ready; });
+      if (driven !== null) await run(async () => { await window.game.draw(); });
       await until(() => window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride' && c.enabled), 20000);
       return { context, page, faults, asks, run, until, click, stands };
     };
@@ -1474,7 +1477,8 @@ try {
         const p = await open({ side: small });
         const before = await p.stands();
         const clicked = await p.click(RIDE);
-        const plated = await p.until((id) => window.game.screen().id === id, 30000, PLATE);
+        // The plate stands when its form has come and its controls are laid.
+        const plated = await p.until((id) => window.game.screen().id === id && window.game.controls().some((c) => c.enabled), 30000, PLATE);
         const at = await p.stands();
         say(clicked && plated && at.tick === null && at.runs === before.runs && at.world.level === null && at.world.faults.length > 0,
           `${tag}: Ride by a click shows the plate, no run stands and none is counted, the land is left: ${JSON.stringify({ clicked, plated, screen: at.screen, tick: at.tick, runs: [before.runs, at.runs], level: at.world.level, faults: at.world.faults, seen: at.seen })}`);
@@ -1496,13 +1500,43 @@ try {
         say(titled && JSON.stringify(title.screen) === JSON.stringify(before.screen) && title.refused === null && title.tick === null && title.runs === before.runs,
           `${tag}: Escape on the plate gives the Title as it stood before the press: ${JSON.stringify({ before: before.screen, after: title.screen, runs: title.runs })}`);
         // And by a key: the focus on Ride, Enter: the plate again.
-        await p.page.keyboard.press('Tab');
-        const focused = await p.run(() => window.game.focus());
+        // The keys' focus is brought to Ride, a Tab a control, never more of them than the Title has controls.
+        let focused = await p.run(() => window.game.focus());
+        for (let n = 0; focused !== RIDE && n < title.controls.length; n++) { await p.page.keyboard.press('Tab'); focused = await p.run(() => window.game.focus()); }
         if (focused === 'menu.title.ride') await p.page.keyboard.press('Enter');
         const byKey = focused === 'menu.title.ride' && await p.until((id) => window.game.screen().id === id, 30000, PLATE);
         const keyed = await p.stands();
         say(byKey && keyed.tick === null && keyed.runs === before.runs, `${tag}: Ride by a key shows the plate too: ${JSON.stringify({ focused, screen: keyed.screen, tick: keyed.tick })}`);
+        // One action in focus on the plate, and it is taken by the key: TRY AGAIN asks the door again.
+        await p.until(() => window.game.controls().some((c) => c.enabled), 30000);
+        const on = await p.run(() => window.game.focus());
+        const asksBefore = p.asks.length;
+        await p.page.keyboard.press('Enter');
+        await p.until((n) => window.game.core.asking() === false && window.game.screen().id === 'land_refused' && n >= 0, 30000, 0);
+        say(on === AGAIN && p.asks.length > asksBefore, `${tag}: the keys' focus on the plate is TRY AGAIN, and Enter asks the door again: ${JSON.stringify({ on, asks: [asksBefore, p.asks.length] })}`);
+        if (stills) { await p.until(() => window.game.controls().some((c) => c.enabled), 30000); await p.run(() => window.game.draw?.()); await p.page.screenshot({ path: `${out}/refused--${name}--plate-keys.png` }); }
         say(p.faults.length === 0, `${tag}: page faults: ${p.faults.length}${p.faults.length ? ` ${p.faults.join(' | ').slice(0, 300)}` : ''}`);
+        await p.context.close();
+      }
+      // 1b. The plate in every reference window (driven: the page draws when asked): its two controls and no third, each whole inside the window.
+      for (const [other, size] of windows) {
+        const tag = `${other}: refused, a device of ${small} px against sheets of up to ${largest} px`;
+        // The page's window is the reference window's own size: a pixel of the still is a pixel of the window.
+        const p = await open({ side: small, driven: other, view: { width: size.width, height: size.height } });
+        const clicked = await p.click(RIDE);
+        // Each drawing waits for what the page asked for: the door's answer, then the plate's form.
+        const drawn = await p.run(async (id) => {
+          const g = window.game;
+          const LOOKS = 8;
+          for (let n = 0; n < LOOKS; n++) { await g.draw(); if (g.screen().id === id && g.controls().some((c) => c.enabled)) return true; }
+          return false;
+        }, PLATE);
+        const at = await p.stands();
+        const boxes = await p.run(() => window.game.controls().filter((c) => c.enabled).map((c) => ({ id: c.id, x: c.x, y: c.y, width: c.width, height: c.height })));
+        const inside = Array.isArray(boxes) && boxes.every((b) => b.x >= 0 && b.y >= 0 && b.x + b.width <= size.width && b.y + b.height <= size.height);
+        say(clicked && drawn === true && at.tick === null && JSON.stringify(at.controls) === JSON.stringify([AGAIN, 'back']) && inside && p.faults.length === 0,
+          `${tag}: the plate stands with TRY AGAIN and the way back, each whole in the window, and no run: ${JSON.stringify({ clicked, drawn, screen: at.screen, tick: at.tick, controls: at.controls, inside, boxes, faults: p.faults })}`);
+        if (stills) await p.page.screenshot({ path: `${out}/refused--${other}--plate.png` });
         await p.context.close();
       }
       // 2. The pack stands at the second asking: the ride begins and the player sees nothing of it.

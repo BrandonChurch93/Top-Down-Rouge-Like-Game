@@ -21,6 +21,7 @@ import type { BarKind } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
+import { PLATE_FORM, withPlate } from '../ui/land-refused';
 import { widthsOwed } from '../ui/own-words';
 import { committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import { iconWidth } from '../ui/beside';
@@ -141,8 +142,10 @@ export const createGame: CreateGame = (options): AppGame => createAppGame(option
  * The game with the save of the page behind it, where one is given: opened by the caller before this call
  * (src/app/main.ts; game-plan/GAME-PLAN-exact-rules.md l.141, I1). Without one the account and the settings
  * are held in memory, as `createGame` makes it for the capture's page and the tests.
+ * `dev.standIns`: the page rides on stand-ins on purpose (src/app/mode.ts `GameAsk.standIns`, R119 (d)); a
+ * press that starts a level then waits for no land.
  */
-export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves): AppGame {
+export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean } = {}): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
   let followsPage = options.window === undefined;
@@ -235,6 +238,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     calmTold = on;
   };
   core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); };
+  // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
+  // level's packs; the ride begins when they stand, and the plate of src/ui/land-refused.ts stands where they
+  // do not. Not asked on a page that rides on stand-ins on purpose (the one dev switch).
+  const asksLand = (level: string): void => {
+    const asked = world.ask(level).then((stands) => core.landAnswer(stands));
+    pending.add(asked);
+    void asked.finally(() => pending.delete(asked));
+  };
+  if (dev.standIns !== true) core.onLandAsk = asksLand;
   core.onRun = () => {
     scene.reset(); calmTold = null; tellCalm();
     // The land of the level that begins: asked for now, waited for before the scene shows (paint) and, by the clock, before the rules step (loop).
@@ -275,7 +287,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
       if (world.holding()) { stale = true; return; }
     }
-    const screen = core.screen();
+    // The land of a level pressed is asked for (R119): the picture that stands stays and nothing of it can be
+    // pressed, the look this page has for a screen that has not come (the PICK above).
+    if (core.asking()) { stale = true; return; }
+    // The plate of a land that did not load lies over the screen before, which is laid as it stands.
+    const plated = core.refused() !== null;
+    const screen = plated ? core.under() : core.screen();
     const lay = core.layout();
     const pct = core.store.textSizePct();
     const moment = screen.moment ?? screen.id;
@@ -316,6 +333,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     };
     let laid = bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
     if (owed) { stale = true; return; }
+    if (plated) {
+      const form = borrow(PLATE_FORM.id, PLATE_FORM.moment, pct);
+      if (form === null) { stale = true; return; }
+      laid = withPlate(laid, form);
+    }
     // A binder that measures its own words asked for the widths' table before it had come (src/ui/own-words.ts,
     // G3's seam): the screen is not laid until it has, as with a sibling's file, and is laid again then.
     const table = widthsOwed();
@@ -366,7 +388,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       drag = null;
     }
     // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
-    const key = JSON.stringify([screen, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
+    const key = JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
     if (key === composedKey) return;
     composedKey = key;
     composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
@@ -403,7 +425,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     if (!stage) return;
     refresh();
     const state = core.state();
-    // The run was left: its land's pictures are freed.
+    // The run was left: its land's pictures are freed (not those of a land asked for at a press: world.end).
     if (state === null) world.end();
     tellQuality();
     tellFlashing();
@@ -798,7 +820,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       }
       return out;
     },
-    pressControl(id) { refresh(); return core.pressed() && core.act(id) !== 'none'; },
+    // PICK (R119 says "the press that starts a level"; src/app/core.ts, the picks there): a tool's press is a
+    // tool's door, as `startRun` is. It waits for no land, so the ride stands when the call returns, as every
+    // check that presses and reads at once has it; the plate's own two controls are pressed as a player's.
+    pressControl(id) {
+      refresh();
+      if (!core.pressed()) return false;
+      const ask = core.onLandAsk;
+      if (core.refused() === null) core.onLandAsk = null;
+      try { return core.act(id) !== 'none'; } finally { core.onLandAsk = ask; }
+    },
     focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },
     destroy() {
       dead = true;

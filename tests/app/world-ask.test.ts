@@ -7,12 +7,13 @@ import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { failedPacks, WorldBoot } from '../../src/app/world';
 import type { Install } from '../../src/app/world';
-import { levels } from '../../src/data/index';
+import { firstRideStart } from '../../src/sim/index';
 import { READS_FILES_MS } from '../ui/fit/patience';
+import { makeCore } from './helpers';
 
-/** The first level of the first land, by the rules' way of naming a level. */
-const FIRST = `${levels[0]!.code}.${levels[0]!.bosses.indexOf(levels[0]!.bosses[0]!) + 1}`;
-const PACK = levels[0]!.code.toLowerCase();
+/** The level of the first ride, as the rules name it, and its land's pack: the land's code in small letters. */
+const FIRST: string = firstRideStart(makeCore().data).level;
+const PACK = FIRST.slice(0, FIRST.indexOf('.')).toLowerCase();
 
 /**
  * A door whose land's pack exists (`listed`) and loads or not by the answers given, one an asking, the last
