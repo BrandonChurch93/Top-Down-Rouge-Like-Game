@@ -1,3 +1,48 @@
+## THE VIEW'S CHOICE ON THE REVIEW DOOR (addendum 032; the lead's ruling of Dec 5, 3:01 PM MT), over the field rule's 031e0cc6. Written 3:45 PM MT, Dec 5, 2026 (clock read before this line was written).
+
+src/data/MANIFEST.json MOVES ONLY AS 031e0cc6's (no line of mine touches it). No layout, kit part or style moves by my lines: no sha owed to the sheets' painter.
+
+TWO SHAS, the lead takes one:
+- THE CHOICE ALONE over 031e0cc6304cf13cb5b1e1ded2713bc7dfb46b83: 5f6e0b33a9cbcf42019b24fce0fb2a767192f385 (the red 31cddc96af07916decea22012ea8bc83df10a4c6, then the cure). It holds no line of this report.
+- THE HAND-IN: the head of agent/screens-zoom, which is 5f6e0b33 and the held child ba34075ef3b300cb22b346191f12b416c31e4a54 (taken for T49) by the merge c9c3f91d7ffc2f5e5f31ab8d243ec69c04ec943e (a merge, no rebase, no force, no conflict, the trailer on it), then this report alone. WHY THE MERGE, SAID AS IT IS: the held child rewrote the top of this report, so a report written on 5f6e0b33 would have met it in a conflict at the cut; the merge brings nothing the lead has not already taken, and the tests below were run again on it.
+
+RED FIRST: 31cddc96a, tests/app/review-zoom.test.ts alone. MEASURED on 031e0cc6's src (`npx vitest run tests/app/review-zoom.test.ts`): 23 failed, 2 passed of 25. On the cure: 25 passed of 25.
+
+WHAT IT HOLDS (5f6e0b33; src/app/review-door.ts, src/app/core.ts, tests/app/page-check.mjs):
+- ONE choice on the door, under its line on the Title and on Main: the caption `Field view at a level start` and the rows of the data's list by the contract's `fieldZoomChoices(data)`, shown as hundredths: 67, 75, 83, 100 (today). No value is typed: the rows are the list's, `(today)` marks the row a start that carries none takes (`fieldZoomStart` of an empty start).
+- Rule 7: a row `fieldZoomRidden(data)` does not give is dim and takes no press. Today it gives all four (MEASURED in the built review pages: four rows, each enabled, in each of the four windows).
+- Rule 4: the door opens with none chosen and then no start carries one (MEASURED in the built pages: `'fieldZoomStart' in state.meta.start` is false on the plain page's ride and on the review page's). A row pressed is chosen; every start the core makes then carries it: `ride()` (first start, retry, next level, a level of Level Select) and the Restart of a ride ended or paused. 1.00 chosen is sent as 1.00. MEASURED in the built pages, each of the four windows: 67 pressed on the fresh Title, the Title stays, RIDE's start carries 0.67 and `state.view.zoom` is 0.67 at tick 0.
+- Rule 5: the choice is a field of the door's own object, in memory; the account's record is not touched (the test reads the account before and after). A ride given from outside (`startRun`: a replay, a stored ride) is not touched: it keeps what its start carried.
+- Rule 3: all of it lives in src/app/review-door.ts, which the page asks for only behind `VITE_REVIEW_COPY=1`. The page check's case `review` now also holds that no script of the plain dist holds the caption's name or the rows' control, and that the review dist holds both (MEASURED: 0 in dist/, both in review-door-*.js).
+- Rule 8: the words are constants of the door's file, no row of the plan's text.
+
+MEASURED ON 5f6e0b33 (the choice alone), 3:08 PM to 3:23 PM MT, alone as to runs (no test, build or browser of mine beside it; I read files and git objects):
+- `npx tsc --noEmit`: 0.
+- `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts tests/sim/contract tests/sim/rider/field-zoom-start.test.ts tests/sim/rider/field-zoom-ridden.test.ts tests/sim/integration/field-zoom-same.test.ts tests/sim/loop/field-zoom.test.ts tests/data/literal-reads.test.ts`: 525 files, 521 passed, 4 failed; 7,278 tests: 7,205 passed, 28 failed, 2 expected fail, 43 skipped; 899.71 s.
+- `npm run build`: 0. `npm run hostcheck -- --no-build`: 0, `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- `node tests/app/page-check.mjs only=review stills`: exit 0, `page-check: all passed`, 27 PASS, 0 FAIL.
+
+MEASURED ON THE MERGE c9c3f91d (the hand-in's tree), 3:28 PM to 3:44 PM MT, alone as to runs: tsc 0; the same vitest line: 528 files, 524 passed, 4 failed; 7,356 tests: 7,283 passed, 28 failed, 2 expected fail, 43 skipped; 855.81 s; build 0 (built in 4.10 s); hostcheck PASS (the same last line); page check `only=review`: all passed, 27 PASS, 0 FAIL. Free space after: 2.6 G of 25 G.
+
+THE FOUR RED FILES ARE THE BASE'S, NOT THE CHOICE'S. MEASURED on 031e0cc6 itself (`npx vitest run` of the four files, 3:24 PM to 3:27 PM MT): 4 files failed, 28 tests failed, 20 passed; the list of the 28 failed tests is line for line the child's and the merge's (`diff` of the sorted FAIL lines: none).
+- tests/capture/players-ride.test.ts (19), tests/ui/ride-list.test.ts (4), tests/ui/words-made.test.ts (4): `ReplayDataSetError: This replay was made on the data set d9acfedf...; the data set here is 19436012...`. The data moved on the base (addenda 031 and 032: the settings of the field's view) and the stored rides under replays/ are not yet recorded anew on that line. The captures builder's, at the round that records the rides anew.
+- tests/ui/binders/results-line-row.test.ts (1): `at the Clear: expected null not to be null`: its ride played to the Clear does not end on the base's data. Not read further by me: UNKNOWN whose; it is red on 031e0cc6 without a line of mine.
+
+PICKS (5; each the reading easiest to undo, marked in src/app/review-door.ts's head, pick 5, and at the lines):
+1. The rows are words alone, of the kit's own text styles (small; chosen small_gold; not ridden small_dim), on no plate: no new form is drawn (kit/addenda/032 l.31).
+2. The choice is laid as one block under the door's line where that holds it, else in the first of the line's bands that does; where none holds it, it is not laid and the line stands without it (l.31).
+3. A Restart is a start and carries what the door says at that press, not what the ride before carried (l.27: "every level started in that copy carries it"; l.28 keeps a ride RESUMED as it was, and a resumed ride is not touched).
+4. `(today)` marks the row a start that carries none takes, read from the contract, so it moves with `field_zoom_start` (l.31).
+5. A chosen row pressed again is let go (back to none chosen), and the caption says which: `none chosen` or `67 chosen` (l.27: "The door opens with no value chosen").
+
+NOT DONE, said as it is:
+- WHERE THE CHOICE IS NOT LAID. MEASURED by the test's own log: of the Title's files it is laid in 58 and no band holds it in 38; of Main's it is laid in 87 and not in 105. On the fresh Title, the door's first screen, it stands at Text size 100 percent in all four windows; at 125 and 150 percent it does not stand on the two phones (wide and iPad: all sizes); on the phones' cannot-save Titles it does not stand. A reviewer on a phone at a larger Text size has the line and no choice.
+- No whole run (the lead's ruling: the trial's stands for it). My whole page check runs on the trial head when the lead names it.
+- The Restart from Pause is not played through the page in a test: the test asks `atStart` on a copied start and a ride begun by the core.
+- No still sheet of the choice was made for a mail; the page check's stills of it lie under out/work/screens/review--<window>--field-view.png on my machine (not committed). SEEN by me: wide and upright phone, the caption and four rows under the line, 67 in gold.
+
+NAMED TO ME FOR T50 while this ran, not started: the four display doors on LevelView (damage numbers, screen shake, brightness, blood: scene 7953e4b0, contract 0176a20f), the calls from Settings and at a ride's start and the one test in tests/app.
+
 ## THE HELD CHILD ON MAIN c2535c66 (T48): THE WHOLE RUN AND THE PAGE CHECK. Written 2:58 PM MT, Dec 5, 2026 (clock read before this line was written).
 
 src/data/MANIFEST.json MOVES ONLY AS MAIN's (the merge brings main's; no line of mine touches it). No layout, kit part or style moves by my lines: no sha owed to the sheets' painter.
