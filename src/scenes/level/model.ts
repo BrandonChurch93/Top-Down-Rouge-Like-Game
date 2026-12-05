@@ -17,7 +17,7 @@ import {
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import type { BlastBody, DeadBody } from './bodies';
 import { BLAST_RECOVER, BLAST_STRIKE, BodyMoments, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
-import { figureTopOver, laidBoxOf, topOver, turnedBoxOf } from './measure';
+import { figureTopOver, laidBoxOf, laidStrongest, topOver, turnedBoxOf } from './measure';
 import type { LaidBox } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { BARRIER_SINK_TICKS, GoneBarriers, goneTicks, passesRider, sinks } from './gone-barriers';
@@ -31,7 +31,7 @@ import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, fallingBlock } from './skylord-blocks';
 import { MountLook } from './mount-look';
-import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, HIT_BY_ENEMY, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
@@ -108,7 +108,23 @@ interface Effect {
    */
   px?: number;
   py?: number;
+  /**
+   * A number: how far from its own place the stack laid it at its birth, in L (stackNumbers; 0, 0 at its own
+   * place), fixed for its life: "no number moves after it is born". `fresh`: born (or born again, number())
+   * in the tick being taken, not yet laid by the stack. `strength`: the strongest it was laid with at its
+   * birth (measure.ts, laidStrongest), what "half faded" is a share of.
+   */
+  ox: number;
+  oy: number;
+  fresh: boolean;
+  strength: number;
 }
+
+/** A number as the stack reads it (stackNumbers): the box it is laid in at this tick, in L on the ground; `gone`, let go in this tick. */
+interface StoodNumber { fx: Effect; x0: number; y0: number; x1: number; y1: number; gone: boolean }
+
+/** How near two boxes of the stack may come and not meet, in L (a rounding of the sums, no number of the game). */
+const STACK_EPS = 1e-9;
 
 /** The centre of the picture, in L. */
 export interface Camera {
@@ -439,6 +455,8 @@ export class SceneModel {
   private guideArrows = true;
   /** The window in points of the screen and the app's two sizes of a figure (setScreen); 0 and null: no screen told. */
   private screenWidePt = 0;
+  /** The pixels of the canvas in a point of the screen (setScreen): what the room between two stacked numbers is said in (kinds.ts, NUMBER_CLEAR_PX). */
+  private screenPxPerPt = 1;
   private screenTallPt = 0;
   private figuresPt: { big: number; plain: number } | null = null;
   private cutAt = -1;
@@ -476,6 +494,24 @@ export class SceneModel {
    * it was before O1633, standing at the blow's place and pushed straight down by the top strip.
    */
   numbersAsBefore = false;
+
+  /**
+   * The dev page's RED CONTROL alone (dev/number-stack-still.mjs; nothing of the game sets it): the numbers as
+   * they were before the stack, each at its own place whatever stands there.
+   */
+  numbersUnstacked = false;
+  /** How many numbers the stack's cap let go since reset() (stackNumbers; the ruling's (b) and (d)). */
+  numbersLetGo = 0;
+  /** The numbers born in the tick being taken, in the order of their hits (number; emptied by stackNumbers). */
+  private readonly bornNumbers: Effect[] = [];
+  /** The numbers the stack reads a newborn against, kept from tick to tick (none is made anew), and how many of them hold this tick. */
+  private readonly stoodNumbers: StoodNumber[] = [];
+  /** The numbers a newborn met on its way up (stackNumbers: "that stack"). */
+  private readonly metNumbers: StoodNumber[] = [];
+  /** The item a number is measured with by the stack: never listed. */
+  private readonly numberProbe: DrawItem = blankItem();
+  /** The box of a number about its own place as it is laid, measured by the stack. */
+  private readonly stackBox: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
 
   /** The boxes of a number and of its body's health mark as they are laid, measured anew at each use (keepUnder). */
   private readonly figureBox: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
@@ -618,6 +654,8 @@ export class SceneModel {
     this.cued.length = 0;
     this.roarGust.reset();
     this.worn.clear();
+    this.numbersLetGo = 0;
+    this.bornNumbers.length = 0;
     this.tickCount = 0;
     this.fadeHeld = false;
     this.effects = [];
@@ -697,8 +735,10 @@ export class SceneModel {
    * keep the whole of it under the top interface (keepUnder). Never called: a list drawn for no screen, a
    * figure sized as its painter sizes one for no screen. It is the window's word and stands through reset().
    */
-  setScreen(widthPt: number, heightPt: number, figuresPt?: { big: number; plain: number }): void {
+  setScreen(widthPt: number, heightPt: number, figuresPt?: { big: number; plain: number }, pxPerPt = 1): void {
     if (!(widthPt > 0) || !(heightPt > 0)) throw new Error(`The scene's window has a size above 0 points, got ${widthPt} by ${heightPt}`);
+    if (!(pxPerPt > 0)) throw new Error(`A point of the scene's window is more than 0 pixels, got ${pxPerPt}`);
+    this.screenPxPerPt = pxPerPt;
     this.screenWidePt = widthPt;
     this.screenTallPt = heightPt;
     this.figuresPt = figuresPt ? { big: figuresPt.big, plain: figuresPt.plain } : null;
@@ -883,6 +923,7 @@ export class SceneModel {
     }
     for (const e of events) this.onEvent(state, e);
     this.followBodies(state);
+    this.stackNumbers(state, flashTick);
     // A body that perished at its own live blast (Departure.blast, T48; O1608): kept for its card's strike
     // and recovery (bodies.ts, BlastBody), before the look below forgets the body. The record stays in the
     // state for two ticks; the keeper takes it once.
@@ -1385,9 +1426,13 @@ export class SceneModel {
       fx.overR = radius;
       if (crit) fx.flags |= FLAG.crit;
       if (big) fx.flags |= FLAG.big;
+      // Born again at this hit: the stack lays it anew, as a number of this tick (stackNumbers).
+      if (!fx.fresh) { fx.fresh = true; this.bornNumbers.push(fx); }
       return;
     }
     const fx = this.add('number', '', tick, this.life.number, x, y, 0, 0, this.loose, amount, (crit ? FLAG.crit : 0) | (big ? FLAG.big : 0), false);
+    fx.fresh = true;
+    this.bornNumbers.push(fx);
     fx.owner = enemyId;
     fx.overLook = look;
     fx.overForm = form;
@@ -1417,6 +1462,170 @@ export class SceneModel {
     }
   }
 
+  /**
+   * The box a number is laid in about its own place at `markNow` of the marks' count, into this.stackBox, by
+   * the painter registered or by the stand-in (measure.ts, laidBoxOf: no sum of a painter is copied); null
+   * where nothing is laid. `at`: that share of its life in place of the count's.
+   */
+  private numberBox(fx: Effect, markNow: number, pointL: number, at = clamp01((markNow - fx.born) / fx.life)): LaidBox | null {
+    const it = this.numberProbe;
+    it.kind = 'number';
+    it.id = fx.id;
+    it.size = fx.size;
+    it.value = fx.value;
+    it.flags = fx.flags;
+    it.look = fx.look;
+    it.size2 = numberLift(fx.overLook, fx.overForm, fx.overR);
+    it.t = at;
+    return laidBoxOf(it, pointL, this.figuresPt, this.stackBox);
+  }
+
+  /**
+   * THE NUMBERS' STACK (kinds.ts, NUMBER_CLEAR_PX, with the lead's ruling of Dec 5, 2026, 2:55 PM MT in
+   * full): every number born in this tick is laid once, in the order of the hits, against the numbers that
+   * stand and are not yet half faded, and against those of this tick laid before it. Everything is read from
+   * what is LAID at this tick (numberBox), in L of the rules' view of this tick, the strip's push with it
+   * (keepUnder: a number whose top would stand over the strip's edge is held under it).
+   *  (a) Where its box meets none, it stands at its own place. Where it meets one or more, it is laid above
+   *      the one of them whose top is lowest, its foot the ruling's pixels over that top, and never sideways:
+   *      a step clears one number and never leaps a stack.
+   *  (b) At most NUMBER_STEPS_MOST such steps. Where it still meets a number after them, the oldest of the
+   *      numbers it met on its way lets go at once (it is no longer listed), and the new one begins again at
+   *      its own place: so it takes the lowest place that is free.
+   *  (c) What it is laid by is kept (Effect.ox, oy) and never changes: it follows its body as before (O1633)
+   *      and rises as its painter says, and nothing else moves it. No number is summed with another body's.
+   *  (d) Where the numbers of that stack and the new one are not all big hits or all plain, the one let go is
+   *      the oldest PLAIN one; the new one itself where it is the only plain one (it is never listed).
+   *  (e) Where a step up would bring its top over the strip's edge at any moment of its rise, it is laid
+   *      beside instead: at the height it has, its box the ruling's pixels from the outermost box it met.
+   * PICKS (the ruling names none of these; each is the reading easiest to undo):
+   *  - "half faded" is read from what is laid: the strongest part of the number at this tick is laid at
+   *    NUMBER_HALF_FADED of the strongest at its birth, or under. To undo: the line of `strength`.
+   *  - a number of one body that is born again at a new hit (number(): one body wears one figure, the
+   *    standing PICK) is laid anew as a number of that tick, and is the youngest from then. The ruling's "none
+   *    is summed with another" is read of two bodies; whether the hits on ONE body stay one figure is asked of
+   *    the lead. To undo: `fresh` is not set in number()'s loop.
+   *  - (d) is read at the cap alone: under the cap a big hit and a plain one stand in one stack. To undo:
+   *    let the plain one go where `mixed` is first known.
+   *  - (e) is judged once, at the birth, by the view of that tick and the whole of the rise that is left (read
+   *    from what is laid at the birth and at the last tick of its life, and carried to the life's end in
+   *    proportion); a step beside counts as a step; to the right, to the left where the right would leave
+   *    the view. To undo: `side`.
+   *  - the room is kept in L as it was at the birth: a zoom that moves within a number's life moves the room
+   *    with it. To undo: keep ox, oy in points and turn them to L at each picture.
+   *  - the step beside its own body's health mark (keepUnder, O1633) is judged at each picture and is not
+   *    read here: a number that stands beside its mark is met where it would stand over its body.
+   * The dev page's two red controls (numbersUnstacked, numbersAsBefore) lay every number at its own place.
+   */
+  private stackNumbers(state: State, markNow: number): void {
+    const born = this.bornNumbers;
+    if (born.length === 0) return;
+    for (const fx of born) { fx.fresh = false; fx.ox = 0; fx.oy = 0; }
+    if (this.numbersUnstacked || this.numbersAsBefore) { born.length = 0; return; }
+    const v = state.view;
+    const pointL = this.screenWidePt > 0 ? 1 / Math.max(this.screenWidePt / v.w, this.screenTallPt / v.h) : 0;
+    const clear = (NUMBER_CLEAR_PX / this.screenPxPerPt) * pointL;
+    const viewTop = v.y - v.h / 2;
+    const edge = viewTop + v.base.hudTop * v.zoom;
+    const right = v.x + v.w / 2;
+    const stood = this.stoodNumbers;
+    let count = 0;
+    const stand = (fx: Effect, x: number, y: number, box: LaidBox): void => {
+      let s = stood[count];
+      if (!s) { s = { fx, x0: 0, y0: 0, x1: 0, y1: 0, gone: false }; stood.push(s); }
+      count++;
+      s.fx = fx; s.gone = false;
+      s.x0 = x + box.x0; s.y0 = y + box.y0; s.x1 = x + box.x1; s.y1 = y + box.y1;
+    };
+    // Held under the strip as a picture holds it (keepUnder): a place over the view's top is left.
+    const held = (y: number, box: LaidBox): number => (y >= viewTop && y + box.y0 < edge ? edge - box.y0 : y);
+    for (const fx of this.effects) {
+      if (fx.kind !== 'number' || markNow - fx.born >= fx.life || born.includes(fx)) continue;
+      const box = this.numberBox(fx, markNow, pointL);
+      if (!box || laidStrongest() <= fx.strength * NUMBER_HALF_FADED) continue;
+      stand(fx, fx.x + fx.ox, held(fx.y + fx.oy, box), box);
+    }
+    const met = this.metNumbers;
+    for (const fx of born) {
+      // Let go already (the cap of the marks, add()): nothing to lay.
+      if (!this.effects.includes(fx)) continue;
+      const at = clamp01((markNow - fx.born) / fx.life);
+      // How far its top still rises: read at the birth and at the last tick of its life, carried to the life's end.
+      const last = (fx.life - 1) / fx.life;
+      const late = last > at ? this.numberBox(fx, markNow, pointL, last) : null;
+      const lateTop = late ? late.y0 : 0;
+      const box = this.numberBox(fx, markNow, pointL);
+      if (!box) continue;
+      fx.strength = laidStrongest();
+      const rises = late ? ((box.y0 - lateTop) * (1 - at)) / (last - at) : 0;
+      const big = (fx.flags & FLAG.big) !== 0;
+      let steps = 0;
+      let side = 0;
+      let kept = true;
+      met.length = 0;
+      for (;;) {
+        const x = fx.x + fx.ox;
+        const y = held(fx.y + fx.oy, box);
+        const x0 = x + box.x0;
+        const y0 = y + box.y0;
+        const x1 = x + box.x1;
+        const y1 = y + box.y1;
+        // The numbers it meets at this place: the LOWEST top among them (the one a step up clears first: a
+        // step never leaps a whole stack), and their outermost sides.
+        let any = false;
+        let top = 0;
+        let outRight = 0;
+        let outLeft = 0;
+        for (let i = 0; i < count; i++) {
+          const s = stood[i]!;
+          if (s.gone || !(x0 < s.x1 - STACK_EPS && s.x0 < x1 - STACK_EPS && y0 < s.y1 - STACK_EPS && s.y0 < y1 - STACK_EPS)) continue;
+          if (!met.includes(s)) met.push(s);
+          if (!any || s.y0 > top) top = s.y0;
+          if (!any || s.x1 > outRight) outRight = s.x1;
+          if (!any || s.x0 < outLeft) outLeft = s.x0;
+          any = true;
+        }
+        if (!any) break;
+        if (steps >= NUMBER_STEPS_MOST) {
+          // The cap: one of that stack lets go at once. The oldest; a plain one where big and plain contest.
+          let mixed = false;
+          for (const s of met) if (((s.fx.flags & FLAG.big) !== 0) !== big) mixed = true;
+          let out: StoodNumber | null = null;
+          for (const s of met) {
+            if (mixed && (s.fx.flags & FLAG.big) !== 0) continue;
+            if (!out || s.fx.born < out.fx.born || (s.fx.born === out.fx.born && s.fx.id < out.fx.id)) out = s;
+          }
+          this.numbersLetGo++;
+          if (!out) {
+            // The new one is the only plain one among big hits: it is the one let go.
+            this.effects.splice(this.effects.indexOf(fx), 1);
+            kept = false;
+            break;
+          }
+          out.gone = true;
+          this.effects.splice(this.effects.indexOf(out.fx), 1);
+          fx.ox = 0;
+          fx.oy = 0;
+          steps = 0;
+          side = 0;
+          met.length = 0;
+          continue;
+        }
+        const up = top - clear - y1;
+        if (y0 + up - rises >= edge) {
+          fx.oy = y + up - fx.y;
+        } else {
+          // The side is taken once for a number: a second step beside goes on the same way, never back.
+          if (side === 0) side = outRight + clear + (x1 - x0) > right ? -1 : 1;
+          fx.ox += side > 0 ? outRight + clear - x0 : outLeft - clear - x1;
+        }
+        steps++;
+      }
+      if (kept) stand(fx, fx.x + fx.ox, held(fx.y + fx.oy, box), box);
+    }
+    born.length = 0;
+  }
+
   /** A ring of the scene's own. `life`: its ticks, the ring's one life where none is said (the chest's alone says one). */
   private ring(look: RingLook, tick: number, x: number, y: number, size: number, follow: boolean, life: number = this.life.ring): void {
     this.add('ring', look, tick, life, x, y, 0, 0, size, 0, 0, follow);
@@ -1428,7 +1637,7 @@ export class SceneModel {
   ): Effect {
     // At the cap the oldest gives way: the list is in the order the marks were made.
     if (this.effects.length >= EFFECT_CAP) this.effects.shift();
-    const fx: Effect = { kind, id: this.nextEffectId++, look, born, life, x, y, x2, y2, size, value, flags, follow, owner: -1, overLook: '', overForm: '', overR: 0, form: '', angle: 0 };
+    const fx: Effect = { kind, id: this.nextEffectId++, look, born, life, x, y, x2, y2, size, value, flags, follow, owner: -1, overLook: '', overForm: '', overR: 0, form: '', angle: 0, ox: 0, oy: 0, fresh: false, strength: 0 };
     this.effects.push(fx);
     return fx;
   }
@@ -2860,7 +3069,11 @@ export class SceneModel {
     for (const fx of this.effects) {
       if (fx.kind !== 'number') continue;
       const it = this.effect(fx, flashNow, a, rx, ry);
-      if (it) this.keepUnder(state, it, cam, fx);
+      if (!it) continue;
+      // Where the stack laid it at its birth (stackNumbers), before the strip's push.
+      it.x += fx.ox;
+      it.y += fx.oy;
+      this.keepUnder(state, it, cam, fx);
     }
 
     return this.out;

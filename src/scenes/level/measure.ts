@@ -83,13 +83,18 @@ class Laid implements PictureSink {
   pointL = 0;
   numbersPt?: { readonly big: number; readonly plain: number };
 
-  add(shape: WorldShape, x: number, y: number, sx: number, sy: number): void {
+  /** The strongest a part was laid with (its opacity), 0 where none was. */
+  strongest = 0;
+
+  add(shape: WorldShape, x: number, y: number, sx: number, sy: number, _rot: number, _colour: number, alpha: number): void {
     const rx = Math.abs(sx) * over(shape);
     const ry = Math.abs(sy) * over(shape);
+    if (alpha > this.strongest) this.strongest = alpha;
     this.reach(x - rx, y - ry, x + rx, y + ry);
   }
 
-  picture(_frame: string, x: number, y: number, sx: number, sy: number, _rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
+  picture(_frame: string, x: number, y: number, sx: number, sy: number, _rot: number, _tint: number, alpha: number, ax?: number, ay?: number): void {
+    if (alpha > this.strongest) this.strongest = alpha;
     const shareX = ax ?? 0.5;
     const shareY = ay ?? 0.5;
     const left = x - Math.abs(sx) * (sx < 0 ? 1 - shareX : shareX);
@@ -125,6 +130,7 @@ export function laidBoxOf(it: DrawItem, pointL: number, numbersPt: { readonly bi
   it.x = 0;
   it.y = 0;
   laid.any = false;
+  laid.strongest = 0;
   laid.pointL = pointL;
   if (numbersPt) laid.numbersPt = numbersPt;
   else delete laid.numbersPt;
@@ -137,6 +143,15 @@ export function laidBoxOf(it: DrawItem, pointL: number, numbersPt: { readonly bi
   if (!laid.any) return null;
   into.x0 = laid.box.x0; into.y0 = laid.box.y0; into.x1 = laid.box.x1; into.y1 = laid.box.y1;
   return into;
+}
+
+/**
+ * The strongest (the opacity) a part of the item measured last by laidBoxOf was laid with; 0 where nothing
+ * was laid. How far a damage figure has faded is read from this, never from a painter's sums (model.ts,
+ * stackNumbers: "a number not yet half faded").
+ */
+export function laidStrongest(): number {
+  return laid.strongest;
 }
 
 /**

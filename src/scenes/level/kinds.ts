@@ -1370,6 +1370,28 @@ export function riderRadius(): number {
 export const MOUNT_HALF_LENGTH_L = 1 / 2;
 
 /**
+ * THE NUMBERS' STACK (the lead's ruling of Dec 5, 2026, 2:55 PM MT, on the second eye's four crops of numbers
+ * laid over one another in a crowd): "(a) a number born where its laid box would meet the box of a number not
+ * yet half faded is laid above that number, clear of its box by 2 px; (b) at most two such steps, so a stack
+ * of three; where the third place is taken as well, the OLDEST of that stack lets go at once and the new one
+ * takes the lowest free place; (c) no number moves after it is born (no sliding) and none is summed with
+ * another ...; (d) where a big hit and a plain hit contest a place, the plain one is the one let go; (e) a
+ * number never climbs into the HUDs top strip: there it is laid beside, not above."
+ * PICK (the three numbers are the ruling's own and no row of the plan holds them: game-plan/BALANCE-feel.md
+ * l.153 to l.161 give a figure its floors and no place among other figures; game-plan/GAME-PLAN-settings.md
+ * l.38 says which hits get one): named here, each once, until the plan has rows for them (a need of the
+ * plan, in the report). To undo: the three lines.
+ *  - NUMBER_CLEAR_PX: "clear of its box by 2 px", read as pixels of the canvas (the stills the ruling was made
+ *    on are measured in them), so half as many points on a screen of two pixels a point.
+ *  - NUMBER_STEPS_MOST: "at most two such steps, so a stack of three".
+ *  - NUMBER_HALF_FADED: "not yet half faded", the share of the strength a figure is laid with at its birth
+ *    under which it is met by nothing.
+ */
+export const NUMBER_CLEAR_PX = 2;
+export const NUMBER_STEPS_MOST = 2;
+export const NUMBER_HALF_FADED = 1 / 2;
+
+/**
  * The three words of the setting damage_numbers (game-plan/GAME-PLAN-settings.md l.38: "`off` hides hit
  * numbers; `big_hits` shows crits, Smite hits, evolved hits and boss hits only; `all` shows every hit"), and
  * the three as a list: a word handed to the scene is one of them (model.ts, setDamageNumbers).
