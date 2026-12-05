@@ -16,7 +16,7 @@ import {
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import type { DeadBody } from './bodies';
-import { BodyMoments, POSE_ALOFT, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
+import { BodyMoments, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { figureTopOver, topOver, turnedBoxOf } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
@@ -2024,7 +2024,11 @@ export class SceneModel {
         st.facing = facing;
         st.flags = flags;
       }
-      if (frozen) {
+      // No ice for a body under ground (the mapper's row O1217, ruled by the lead on Dec 4, 2026, 10:49 PM
+      // MT: "no frozen item in the pose under ground"; the manager's BUILD-53 point 7 (c): "no ice is drawn
+      // where no body shows"). The stun's own mark stays away as on any body the rules show as frozen, so
+      // nothing of the hold is listed until the body comes up; then the ice says the hold's first tick.
+      if (frozen && e.pose !== POSE_UNDER) {
         const st = this.item('status', e.id, x, y, e.radius);
         st.look = STATUS_FROZEN;
         st.facing = facing;

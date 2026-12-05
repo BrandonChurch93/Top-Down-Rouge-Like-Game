@@ -217,6 +217,9 @@ interface Memo {
 /** The pose of a body aloft (src/sim/contract/types.ts, EnemyPose: "a Flier, a boss aloft"; its owner writes it each tick). */
 export const POSE_ALOFT: EnemyPose = 'air';
 
+/** The pose of a body under the ground (src/sim/contract/types.ts, EnemyPose: "'under' the ground (a Burrower)"). */
+export const POSE_UNDER: EnemyPose = 'under';
+
 /** A body that died, as the scene lists it for a painter. */
 export interface DeadBody {
   id: number;
