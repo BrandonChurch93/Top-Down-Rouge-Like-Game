@@ -14,7 +14,7 @@ import type { SimData } from './data';
 import type { SimEventBody } from './events';
 import type { InputEvent } from './inputs';
 import type { PlanDraw, RuleStream } from './streams';
-import type { AnyShape, Barrier, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, FieldGate, GroundChest, Json, RiderCarry, RiseSource, Solid, SolidShape, State, Tick, Vec } from './types';
+import type { AnyShape, Barrier, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, FieldGate, GroundChest, Json, RiderCarry, RiseSource, Solid, SolidShape, State, Tick, Vec, WeaponShape } from './types';
 
 /** What every function of a module is given beside the state. */
 export interface Ctx {
@@ -507,6 +507,24 @@ export interface WeaponsModule {
    * event, no hashed key. Absent = nothing ends, as before.
    */
   endDots?(state: State, ctx: Ctx, enemyId: number): void;
+  /**
+   * The reader of a weapon's shape (the mapper's row O580; the lead's ruling of Dec 5, 2026, 4:39 AM MT: "a
+   * READER behind a door of the contract ... you name ONE door's type in the contract (state and shape in;
+   * is a hit box out), its module fills it, and the glamour's rule and the land rules read it in place of
+   * their three guesses; no module of the rules imports another"): is this shape of state.shapes a box of
+   * a rider's weapon that hits, as it stands in the list? True for a box that hits; a field that stands
+   * between its beats stays true (the weapons' builder's word of Dec 5, 2026, 4:42 AM MT). False for a
+   * picture that hits nothing, whatever its `phase` says (a mutation line's pushed path, flash and
+   * searched circle; a thread of no width; a flight that hits nothing), and for a shape in its tell or
+   * armed. It is the weapons' because only they know which of their shapes is a box. It reads and writes
+   * nothing of the state, sends no event and draws from no stream; asked twice of one shape on one tick it
+   * answers the same.
+   * WHO ASKS IT: no module by this word. A rule that is not the weapons' asks `shapeHits(state, ctx,
+   * shape)` of shapes.ts, the one way to it, which says what an absent door reads as (the PICK there).
+   * Today: Fae Glamour's pop (src/sim/enemies/glamour.ts) and the land rules; a new asker needs no row,
+   * a new reader of state.shapes does (types.ts, WeaponShape).
+   */
+  shapeHits?(state: State, shape: WeaponShape): boolean;
 }
 
 /**
