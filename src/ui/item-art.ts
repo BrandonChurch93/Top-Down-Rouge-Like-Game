@@ -3,6 +3,7 @@
 // the address a screen's layout names as `art/cache/<id>.webp` (the binding is the screens' own rev)"). The ids
 // are the data's own; no list of them is typed here.
 import { fusions, relics, weapons } from '../data/index';
+import type { HandCard } from '../sim/contract/index';
 import type { LayoutElement } from './layouts';
 
 /** The folder a layout names an item's picture in (research/round7/compose/SCHEMA.md l.227: "give them as `picture`"). */
@@ -21,6 +22,20 @@ export const ITEM_IDS: ReadonlySet<string> = new Set([
   ...Object.keys(fusions),
   ...Object.keys(relics.items),
 ]);
+
+/**
+ * The cards that are no item's (src/sim/contract/types.ts, `HandCard.kind`; game-plan/SCREENS-run.md l.1037, LR24:
+ * "slot 3 fills with `Heal` ... slots 2 and 3 fill with `Heal` and `Gold`"), in the order a hand deals them.
+ */
+export const SUPPLY_KINDS = ['heal', 'gold'] as const satisfies readonly HandCard['kind'][];
+/** The head of the name the composed files give such a card's picture (`pickup_heal`, `pickup_gold`: SEEN in src/ui/layouts/level_up). */
+const SUPPLY_HEAD = 'pickup_';
+/**
+ * The name of such a card's picture. PICK (research/round7/compose/art/ART-INDEX.md l.107, l.116: "ids of mine
+ * where the catalogue has none (... `pickup_gold`, `pickup_heal` ...)"; no file of the plan names them): the
+ * composed files' own names are kept, so a file of the site stands for the name a layout gives, as an item's does.
+ */
+export const supplyOf = (kind: (typeof SUPPLY_KINDS)[number]): string => `${SUPPLY_HEAD}${kind}`;
 
 /** The address of an item's picture in the site. */
 export const itemAddress = (id: string): string => `${ITEMS_AT}${id}${KIND}`;
