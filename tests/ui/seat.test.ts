@@ -209,6 +209,113 @@ describe('the seat: where it, its rule and the word stand on a plate', () => {
   });
 });
 
+// KIT 41 (the kit builder's mail of Dec 5, 2026, 11:51 AM MT, on what the lead saw at 10:07 AM MT: the icon in its
+// seat near the limit of reading on the wide window's one-line plate): three words more on the row, each read by
+// name. `across_least`: the seat's least width as a share of the plate's drawn WIDTH (UI5-1 paints one socket
+// down a column of plates of two heights); the seat GROWS by k = the greater of 1 and across_least x the plate's
+// width over across x its height, and every length of the seat ALONG the plate is laid by it (`across`, `in`,
+// `rule_in`, `rule_thick`, `rule_edge_thick`, `gap`); the rule's height is not. `rule_edge`, `rule_edge_thick`:
+// a paint laid UNDER the rule, on the rule's middle, as tall as the rule, so a gold rule is read on a gold plate;
+// it moves no word. A row without them is laid as before. PICKS (the mail names none): (f) the two words of the
+// edge go together, one without the other is an ill-made seat; (g) an edge whose paint cannot be read is left
+// out alone, the seat is drawn; (h) the edge is never thinner than the rule as drawn.
+const MORE = { across_least: 0.07, rule_edge: '#261d14', rule_edge_thick: 0.06 };
+const GROWN = { ...WORD, ...MORE };
+describe('the seat grows by the plate\'s width, and its rule stands on an edge (KIT 41)', () => {
+  const grown = readRegister({ version: 1, fonts: {}, parts: rows(GROWN) });
+  const of = seatOf(grown.register)!;
+  const plain = seatOf(MADE)!;
+  /** A plate so wide for its height that the seat grows, and one so narrow that it does not. */
+  const WIDE: Rect = { x: 100, y: 60, width: 900, height: 80 };
+  const NARROW: Rect = { x: 100, y: 60, width: 400, height: 80 };
+  const k = (box: Rect): number => Math.max(1, (MORE.across_least * box.width) / (WORD.across * box.height));
+
+  it('the three words are read with the row, each kept by its name, without a fault', () => {
+    expect(grown.faults).toEqual([]);
+    expect(of.seat).toEqual(GROWN);
+  });
+
+  it('an ill-made word of the three is no seat and one fault: each wrong in turn, and one word of the edge without the other', () => {
+    const wrong: [string, unknown][] = [['rule_edge', ''], ['rule_edge', 3], ['rule_edge', null]];
+    for (const word of ['across_least', 'rule_edge_thick']) for (const bad of [-1, 0, 'a half', null, Number.NaN]) wrong.push([word, bad]);
+    for (const [word, bad] of wrong) {
+      const got = readRegister({ version: 1, fonts: {}, parts: rows({ ...GROWN, [word]: bad }) });
+      expect(got.faults.length, `${word} ${String(bad)}`).toBe(1);
+      expect(seatOf(got.register), `${word} ${String(bad)}`).toBeNull();
+    }
+    for (const word of ['rule_edge', 'rule_edge_thick']) {
+      const got = readRegister({ version: 1, fonts: {}, parts: rows(Object.fromEntries(Object.entries(GROWN).filter(([name]) => name !== word))) });
+      expect(got.faults.length, word).toBe(1);
+      expect(seatOf(got.register), word).toBeNull();
+    }
+    // The growth alone, or the edge alone, is a well-made seat.
+    for (const lacking of [['across_least'], ['rule_edge', 'rule_edge_thick']]) {
+      const got = readRegister({ version: 1, fonts: {}, parts: rows(Object.fromEntries(Object.entries(GROWN).filter(([name]) => !lacking.includes(name)))) });
+      expect(got.faults, lacking.join()).toEqual([]);
+      expect(seatOf(got.register), lacking.join()).not.toBeNull();
+    }
+  });
+
+  it('on a plate wide for its height the socket is `across_least` of the plate\'s WIDTH, and every length along the plate grows with it from the plate\'s left end', () => {
+    expect(k(WIDE)).toBeGreaterThan(1);
+    const h = WIDE.height;
+    const { seat, rule, from } = seatIn(WIDE, of, HAIR_PX);
+    near(seat.width, MORE.across_least * WIDE.width, 'socket');
+    near(seat.height, (seat.width * 100) / 120, 'shape');
+    near(mid(seat).x, WIDE.x + WORD.in * h * k(WIDE), 'in');
+    near(mid(rule).x, WIDE.x + WORD.rule_in * h * k(WIDE), 'rule_in');
+    near(rule.width, WORD.rule_thick * h * k(WIDE), 'rule_thick');
+    near(from, right(rule) + WORD.gap * h * k(WIDE), 'gap');
+  });
+
+  it('the rule\'s height does not grow, and the seat and the rule stay on the plate\'s middle line', () => {
+    const { seat, rule } = seatIn(WIDE, of, HAIR_PX);
+    near(rule.height, WORD.rule_tall * WIDE.height);
+    near(mid(rule).y, mid(WIDE).y);
+    near(mid(seat).y, mid(WIDE).y);
+  });
+
+  it('on a plate where `across` of the height is already `across_least` of the width or more, the seat is laid as without the word', () => {
+    expect((MORE.across_least * NARROW.width) / (WORD.across * NARROW.height)).toBeLessThan(1);
+    const [now, before] = [seatIn(NARROW, of, HAIR_PX), seatIn(NARROW, plain, HAIR_PX)];
+    expect(now.seat).toEqual(before.seat);
+    expect(now.rule).toEqual(before.rule);
+    expect(now.from).toBe(before.from);
+  });
+
+  it('a row without `across_least` never grows, however wide the plate', () => {
+    const { seat } = seatIn(WIDE, plain, HAIR_PX);
+    near(seat.width, WORD.across * WIDE.height);
+  });
+
+  it('the edge lies on the rule\'s middle, as tall as the rule, `rule_edge_thick` of the height wide, grown as the seat is', () => {
+    for (const box of [WIDE, NARROW]) {
+      const { rule, edge } = seatIn(box, of, HAIR_PX);
+      expect(edge).not.toBeNull();
+      near(edge!.width, MORE.rule_edge_thick * box.height * k(box), 'edge');
+      near(edge!.height, rule.height);
+      near(mid(edge!).x, mid(rule).x);
+      near(mid(edge!).y, mid(rule).y);
+    }
+  });
+
+  it('the edge moves no word: the word may start where it starts without the edge', () => {
+    const bare = seatOf(readRegister({ version: 1, fonts: {}, parts: rows({ ...WORD, across_least: MORE.across_least }) }).register)!;
+    for (const box of [WIDE, NARROW]) expect(seatIn(box, of, HAIR_PX).from).toBe(seatIn(box, bare, HAIR_PX).from);
+  });
+
+  it('a row without the edge\'s words has no edge', () => {
+    expect(seatIn(WIDE, plain, HAIR_PX).edge).toBeNull();
+  });
+
+  it('the edge is never thinner than the rule as drawn: on a low plate where the rule is a hair, the edge is the hair wide at the least', () => {
+    const low: Rect = { ...NARROW, height: 10 };
+    expect(MORE.rule_edge_thick * low.height * k(low)).toBeLessThan(HAIR_PX);
+    const { rule, edge } = seatIn(low, of, HAIR_PX);
+    near(edge!.width, rule.width);
+  });
+});
+
 describe('the seat: what the painter draws', () => {
   type Pixi = typeof import('pixi.js');
   type Paint = typeof import('../../src/ui/paint');
@@ -525,6 +632,58 @@ describe('the seat: what the painter draws', () => {
   it('a word with no icon on a plate of the seat\'s has no socket and no rule', () => {
     const painter = shown(MADE, [plate(), word(null)]);
     expect(labels(painter)).toEqual([PLATE, TEXT]);
+    painter.destroy();
+  });
+
+  // KIT 41: the edge under the rule, and the seat grown by the plate's width.
+  const EDGE = `${SEAT}:edge`;
+  const WIDE_PLATE: Rect = { x: 100, y: 60, width: 900, height: 80 };
+  const grownOf = (seat: object = GROWN): KitRegister => readRegister({ version: 1, fonts: {}, parts: rows(seat) }).register;
+
+  it('(KIT 41) a seat with an edge: the plate, the socket, the icon, the EDGE, then the rule over it, and the word', () => {
+    const painter = shown(grownOf(), [plate(), word()]);
+    expect(labels(painter)).toEqual([PLATE, SEAT, ICON, EDGE, RULE, TEXT]);
+    painter.destroy();
+  });
+
+  it('(KIT 41) the edge is drawn in its box, in the row\'s paint (a plain colour by a shape, a fading one by a picture of bytes), at the icon\'s strength', () => {
+    const register = grownOf();
+    const { edge } = seatIn(BOX, seatOf(register)!, HAIR_PX);
+    const plain = shown(register, [plate(), word()]);
+    const drawn = kids(plain).find((kid) => kid.label === EDGE)!;
+    expect(drawn.constructor).toBe(pixi.Graphics);
+    expect(drawn.alpha).toBe(ALPHA);
+    const box = drawn.getLocalBounds();
+    for (const [got, want] of [[box.x, edge!.x], [box.y, edge!.y], [box.width, edge!.width], [box.height, edge!.height]] as const) near(got, want, 'edge');
+    plain.destroy();
+    const painter = shown(grownOf({ ...GROWN, rule_edge: 'linear-gradient(#0000,#261d14,#0000)' }), [plate(), word()]);
+    const faded = kids(painter).find((kid) => kid.label === EDGE)!;
+    expect(faded.constructor).toBe(pixi.Sprite);
+    expect(faded.alpha).toBe(ALPHA);
+    for (const [got, want] of [[faded.x, edge!.x], [faded.y, edge!.y], [faded.width, edge!.width], [faded.height, edge!.height]] as const) near(got, want, 'faded edge');
+    painter.destroy();
+  });
+
+  it('(KIT 41, pick g) an edge whose paint cannot be read is left out alone: the socket, the icon, the rule and the word are drawn', () => {
+    const painter = shown(grownOf({ ...GROWN, rule_edge: 'dark' }), [plate(), word()]);
+    expect(labels(painter)).toEqual([PLATE, SEAT, ICON, RULE, TEXT]);
+    painter.destroy();
+  });
+
+  it('(KIT 41) on a plate wide for its height the socket, the icon and the rule are drawn grown, and the word is fitted after the grown rule', () => {
+    const register = grownOf();
+    const laid = seatIn(WIDE_PLATE, seatOf(register)!, HAIR_PX);
+    expect(laid.seat.width).toBeGreaterThan(seated(WIDE_PLATE).seat.width);
+    const painter = shown(register, [plate(PLATE, WIDE_PLATE), word(beside(), { rect: WIDE_PLATE })]);
+    const socket = kids(painter).find((kid) => kid.label === SEAT)!;
+    for (const [got, want] of [[socket.x, laid.seat.x], [socket.y, laid.seat.y], [socket.width, laid.seat.width], [socket.height, laid.seat.height]] as const) near(got, want, 'socket');
+    const want = iconIn(laid.seat, GROWN.icon, iconWidth(register, piece(ICON), 1));
+    const icon = kids(painter).find((kid) => kid.label === ICON)!;
+    for (const [got, wanted] of [[icon.x, want.x], [icon.y, want.y], [icon.width, want.width], [icon.height, want.height]] as const) near(got, wanted, 'icon');
+    const rule = kids(painter).find((kid) => kid.label === RULE)!.getLocalBounds();
+    near(rule.x, laid.rule.x, 'rule');
+    near(rule.width, laid.rule.width, 'rule');
+    expect(rooms[rooms.length - 1]!.x).toBe(laid.from);
     painter.destroy();
   });
 });
