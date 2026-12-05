@@ -1112,7 +1112,8 @@ export class ScreenPainter {
 
   /**
    * The items in their order: the shapes that follow one another share one Graphics; a word or a painted part
-   * stands between, and so does an item that carries a `clip`, alone in its holder (`Cut`). The items that follow
+   * stands between, and so does an item that carries a `clip`, alone in its holder (`Cut`), and one that carries
+   * a `turn`, alone in its (`turned`; K2 of O1280). The items that follow
    * one another with one window's `fade` are laid so in that window's holder (`Faded`), under its one mask.
    */
   private lay(items: readonly Item[]): void {
@@ -1152,7 +1153,8 @@ export class ScreenPainter {
       // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
       const stroked = item.kind === 'rect' ? this.stroked(item, items[i + 1]) : null;
       if (stroked !== null) { add(item, [stroked.drawn]); if (stroked.ring) i += 1; continue; }
-      if (item.clip !== undefined) {
+      // A plain shape that is cut or turned is drawn alone: a Graphics shared with its neighbours takes neither.
+      if (item.clip !== undefined || item.turn !== undefined) {
         const own = new Graphics();
         shape(own, item);
         add(item, [own]);

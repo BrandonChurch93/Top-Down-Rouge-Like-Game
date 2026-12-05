@@ -759,6 +759,21 @@ function carry(item: Item, dx: number, dy: number): void {
   if (item.wash !== undefined) item.wash = { ...item.wash, layers: item.wash.layers.map((layer) => 'centre' in layer ? { ...layer, centre: moved(layer.centre) } : { ...layer, from: moved(layer.from), to: moved(layer.to) }) };
 }
 
+/**
+ * The turn of an element told on the items it laid (from `from` on), about the middle of its box. A round mark
+ * that stands on that middle (the stand-in ring of an icon) is the same picture turned: it is told none.
+ */
+function tellTurn(items: Item[], from: number, degrees: number, about: { x: number; y: number }): void {
+  for (let i = from; i < items.length; i++) {
+    const item = items[i]!;
+    if (item.kind === 'text') continue;
+    const mid = { x: item.rect.x + item.rect.width / 2, y: item.rect.y + item.rect.height / 2 };
+    const onIt = Math.abs(mid.x - about.x) <= HAIR && Math.abs(mid.y - about.y) <= HAIR;
+    if (item.kind !== 'rect' && item.wash === undefined && onIt && Math.abs(item.rect.width - item.rect.height) <= HAIR) continue;
+    item.turn = degrees;
+  }
+}
+
 function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): void {
   const kept: Item[] = [];
   for (const item of items.splice(from)) {
@@ -865,6 +880,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
 
   function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; label: string | null; grey: boolean; piece: Piece | null; words: boolean } = { ink: null, label: null, grey: false, piece: null, words: false }): void {
     if (el.hidden === true) return;
+    const first = items.length;
     const [bx, by, bw, bh] = (el.box ?? [0, 0, 0, 0]) as [number, number, number, number];
     const box = { x: bx, y: by, width: bw, height: bh };
     let rect: Rect;
@@ -1035,14 +1051,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const iconAlpha = off || labelled ? a / 2 : a;
         // The icon's own box, told to the painter by its part (the kit's piece of that name, where one is cut).
         // It draws nothing as a stand-in; the faces below are the stand-in, left out where the kit has the piece.
-        // THE ICON'S TURN (src/ui/layouts.ts `rotate`: "in degrees clockwise from its own drawing"; R118, the
-        // lead, Dec 4, 2026, 2:47 PM MT: the boss's marker's arrow pointed up on every side, no file read the
-        // turn): told on the icon's own item, and the painter draws that item turned about its box's middle.
-        // PICK (research/round7/compose/SCHEMA.md gives `rotate` to any element; the carried files turn parts
-        // and pictures too: the chest's cards, a tooltip's pointer, the map's dashes): only an icon that stands
-        // alone is turned here, the least that R118 asks; the others are named to the lead and stay as they were.
-        const turn = alone && el.rotate !== undefined && el.rotate !== 0 ? { turn: el.rotate } : {};
-        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: iconAlpha, piece: { part: icon, pt, unit: scale }, ink: on, ...turn });
+        // An icon's turn is its element's, told with every other turned piece's at the walk's end (THE TURN, below).
+        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: iconAlpha, piece: { part: icon, pt, unit: scale }, ink: on });
         // An icon beside words rides on its word: the painter places the two as one group (Beside).
         // PICK (research/round7/compose/SCHEMA.md l.136, "`gap`: between icon and words (default 8)"; compose.py
         // l.1395): the default stands in no file of src/data/. Where the file names no gap, the label's inset
@@ -1215,6 +1225,14 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         f.drawn = seen;
       }
     }
+    // THE TURN (src/ui/layouts.ts `rotate`: "in degrees clockwise"; research/round7/compose/SCHEMA.md gives it to
+    // any element, and compose.py l.1287 writes it as `transform:rotate(<deg>)` on the element, so about the
+    // middle of its box). R118 (the lead, Dec 4, 2026, 2:47 PM MT) told the turn of an icon that stands alone;
+    // O1280 (the lead's ruling of Dec 5, 2026, 4:22 AM MT, K2): every piece that stands alone is turned: a part
+    // (the dashes of a land's way, a tooltip's pointer), a plain face (the points of the FALLEN ring, the marks
+    // of a land's rule), a picture's plate. The turn is told on each item the element lays and the painter
+    // draws that item turned about its box's middle; the boxes stay upright for every check of this file.
+    if (el.rotate !== undefined && el.rotate !== 0 && (el.children === undefined || el.children.length === 0)) tellTurn(items, first, el.rotate, { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 });
   }
 
   for (const el of file.elements) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
