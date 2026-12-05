@@ -44,7 +44,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { attackCards, kitCards, levels } from '../../src/data/index';
 import { buildModules, createSim, levelId, ticksOf } from '../../src/sim/index';
 import type { LevelId, RunStart } from '../../src/sim/index';
-import { KEY_JOIN, TRIGGER_NAMES, ends, newMemory, pairing, signalsOf, signalsOfStart } from '../../src/sound/index';
+import { KEY_JOIN, TRIGGER_NAMES, eliteLines, ends, newMemory, pairing, signalsOf, signalsOfStart } from '../../src/sound/index';
 import type { Pair, Signal } from '../../src/sound/index';
 import { readerOf } from '../../src/sound/match';
 import { BED_SEEDS, EveryTickRider, data, start } from '../sim/integration/bed';
@@ -59,8 +59,15 @@ const NOTE = 'What the rules say and the sound has no name for, when this list w
 
 type Lines = Readonly<Record<string, readonly Pair[]>>;
 
-/** The pairing and the ends as one table: a loop's end is a line of the sound as its start is. */
-const TABLE: Lines = { ...pairing, ...Object.fromEntries(Object.entries(ends).map(([cue, pairs]) => [`the end of ${cue}`, pairs])) };
+/**
+ * The pairing, the ends and the lines of the elite forms as one table: a loop's end is a line of the sound as its
+ * start is, and so is a regular's cue started at the rate of an elite's move (src/sound/elite.ts; game-plan/SOUND.md l.157).
+ */
+const TABLE: Lines = {
+  ...pairing,
+  ...Object.fromEntries(Object.entries(ends).map(([cue, pairs]) => [`the end of ${cue}`, pairs])),
+  ...Object.fromEntries(Object.entries(eliteLines).map(([cue, pairs]) => [`${cue} at the rate`, pairs])),
+};
 
 /** A table without the lines that name a word (the red control strikes a word out with it). */
 const without = (table: Lines, word: string): Lines =>
@@ -133,7 +140,7 @@ const heard = hearing(TABLE, sentKinds);
 
 /** The name a card's beat carries: a kit card's name, else the heading up to its first comma without a lord's code (tests/sound/pairing.test.ts). */
 const nameOfCard = (heading: string): string => (kitCards as Record<string, { name: string }>)[heading]?.name ?? heading.split(',')[0]!.replace(/^[A-Z]+\d+\. /, '').trim();
-const beatNames = new Set<string>(Object.values(pairing).flatMap((pairs) => pairs.filter((pair) => pair.trigger === 'attackBeat').map((pair) => pair.key.split(KEY_JOIN)[1]!)));
+const beatNames = new Set<string>([...Object.values(pairing), ...Object.values(eliteLines)].flatMap((pairs) => pairs.filter((pair) => pair.trigger === 'attackBeat').map((pair) => pair.key.split(KEY_JOIN)[1]!)));
 const allCards: string[] = attackCards.cards.map((card) => card.card);
 /** The cards no line of an attack's beat names, in the data's order. */
 const unnamedCards: string[] = allCards.filter((heading) => !beatNames.has(nameOfCard(heading)));

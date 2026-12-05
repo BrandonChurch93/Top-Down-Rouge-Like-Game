@@ -7,22 +7,10 @@
     "enemyHit.form 1 giant",
     "enemyKilled.form 1 event",
     "enemyKilled.form 1 giant",
-    "lastGone.form 1 giant",
-    "attackBeat 2 Crossing Pair",
-    "attackBeat 2 Raking Pair"
+    "lastGone.form 1 giant"
   ],
   "cards": [
-    "Raking Pair, elite Swarmer",
-    "Crossing Pair, elite Pack Flanker",
-    "Braced Shove, elite Heavy Shieldbearer",
-    "Fan Shot, elite Skirmisher",
-    "Deep Fuse, elite Sapper",
-    "Elite Shell Snap, elite Splitter",
     "Split, Splitter on death",
-    "Backlog Brood, elite Splitter on death",
-    "Rank Raise, elite Summoner",
-    "Fairy-ring Rank Raise, LA7 elite Summoner",
-    "Echo Dive, elite Flier",
-    "Double Break, elite Burrower"
+    "Backlog Brood, elite Splitter on death"
   ]
 }
