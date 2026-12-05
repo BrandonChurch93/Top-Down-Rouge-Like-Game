@@ -13,16 +13,19 @@
 // its times, its push); the rule gives the aim alone. The way out and the land's place stay the host's
 // (Host.place, asked by the hand of the shapes on the axis), and so does StartGap (l.606, "each lane starts
 // independently at least `StartGap` apart"; l.612, "Never synchronize the two damage beats").
+// THE GIANTS OF LA8 (R89; ENEMIES-bosses.md l.612) carry the rule as the body of a fight (FORMATION_GIANTS):
+// the Giant Dawn Lancer's Giant Ram takes the grid's axis by this file's `aim`, asked by the boss through
+// the contract's seam (EnemiesModule.landRuleAim), which the module's door hands on to the list of rules.
 import { CLOCKWISE, addHazard } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { hypot } from '../../core/math';
-import { enemyCardNumber } from '../../data/index';
+import { enemyCardNumber, proseNumber } from '../../data/index';
 import { measure, rosterBody } from './bodies';
 import type { Gait, Host, LandRule } from './frame';
 import { bagOf, inLesson, keysOf } from './hand';
 import { ruleCap } from './landrule';
 import { COUNT_WORDS, NEUTRAL_CLASS, cardOf } from './reads';
-import { onRuleLand } from './ruleland';
+import { giantInCard, giantName, giantWay, isGiant, onRuleLand } from './ruleland';
 
 const CARD = 'Geometric Formation, LA8 Swarmer, Skirmisher and Charger';
 /** The rule's name, as the plan's table has it (l.515). */
@@ -35,6 +38,23 @@ export const FORMATION_RULE = CARD.split(',')[0]!.trim();
 export const FORMATION_CARRIERS = { file: 'Marble Acolyte', bolt: 'Choir Cantor', ram: 'Dawn Lancer' } as const;
 /** The three names as one list: what the rule's land is asked by (ruleland.ts). */
 const CARRIER_NAMES: readonly string[] = Object.values(FORMATION_CARRIERS);
+
+/**
+ * The giants that carry the rule (ENEMIES-bosses.md l.612, LR74: "These giants carry it: ... Giant Marble
+ * Acolyte and Giant Dawn Lancer (Geometric Formation)"; ENEMIES-behaviours.md l.234, the Giant Ram: "Carry
+ * its regular's applicable land rule"), by the name the plan's catalogue shows for the body. Ordered by the
+ * lead on Dec 4, 2026, 10:49 PM MT (R89). A giant is the boss's body: the rule asks nothing of the enemies'
+ * own of it (ruleland.ts, isGiant), and keeps its note in the giant's bag under the rule's own name, the
+ * one key of that bag it reads or writes (the PICK of glamour.ts, GLAMOUR_GIANTS, THE NOTE).
+ * THE GIANT DAWN LANCER (`ram`): its Giant Ram goes down a floor axis as its regular's Ram does (gridAim).
+ * THE GIANT MARBLE ACOLYTE (`file`). PICK (l.605 gives the Acolyte a file, "the waves' rostered column
+ * budget", sent by the waves and taken at its bodies' arrival; l.608 lets each member go "to its usual
+ * chase", so that its Hook is the plain one; the seam of R89 asks a rule at an inherited attack and at no
+ * arrival): the rule has no say at the giant's Giant Hook, and a giant marches in no file. NOT BUILT: a
+ * file of one giant at its entrance; it would be the boss's own entrance and a call the seam does not hold.
+ * To undo: a part for it in `gridPart` and the call that asks it.
+ */
+export const FORMATION_GIANTS = { file: 'Giant Marble Acolyte', ram: 'Giant Dawn Lancer' } as const;
 /** The land first: on a level of another land no call of the rule asks anything of a body. */
 const onLand = (state: State, ctx: Ctx): boolean => onRuleLand(state, ctx, CARRIER_NAMES);
 
@@ -112,6 +132,8 @@ const parts = new WeakMap<Ctx['data'], Map<Enemy['body'], 'file' | 'bolt' | 'ram
 
 /** What a body does in the grid: an Acolyte's file, a Cantor's bolt, a Lancer's ram; null for a body that carries none. */
 export function gridPart(ctx: Ctx, e: Enemy): 'file' | 'bolt' | 'ram' | null {
+  // A giant of a fight: the Lancer's part for the Giant Dawn Lancer, none for another (FORMATION_GIANTS).
+  if (isGiant(e)) return giantName(ctx, e) === FORMATION_GIANTS.ram ? 'ram' : null;
   if (e.owner !== 'enemies' || (e.form !== 'regular' && e.form !== 'elite')) return null;
   let of = parts.get(ctx.data);
   if (!of) parts.set(ctx.data, (of = new Map()));
@@ -192,6 +214,9 @@ const flies = (state: State, e: Enemy): boolean => state.hazards.some((h) => h.o
 export function inPattern(state: State, e: Enemy): boolean {
   const note = e.ai[KEY] as Note | undefined;
   if (!note || note.at < 0 || e.gone) return false;
+  // A giant's (FORMATION_GIANTS): a hazard of the boss's that hurts stands for its body, told no earlier
+  // than the rule gave the axis. The boss lays the card it took the aim for from its tell on.
+  if (isGiant(e)) return giantInCard(state, e, note.at);
   const k = keysOf(e);
   if ((k.st === 'tell' || k.st === 'strike') && k.dx === note.x && k.dy === note.y) return true;
   return flies(state, e);
@@ -205,7 +230,7 @@ export function inPattern(state: State, e: Enemy): boolean {
  */
 export function formationInPlay(state: State, but = -1): number {
   let n = filesInPlay(state).size;
-  for (const o of state.enemies) if (o.id !== but && o.owner === 'enemies' && inPattern(state, o)) n += 1;
+  for (const o of state.enemies) if (o.id !== but && (o.owner === 'enemies' || isGiant(o)) && inPattern(state, o)) n += 1;
   return n;
 }
 
@@ -213,7 +238,7 @@ export function formationInPlay(state: State, but = -1): number {
 function lanesInPlay(state: State, ctx: Ctx, but: number): Vec[] {
   const out: Vec[] = [];
   for (const o of state.enemies) {
-    if (o.id === but || o.owner !== 'enemies' || !inPattern(state, o) || gridPart(ctx, o) !== 'ram') continue;
+    if (o.id === but || (o.owner !== 'enemies' && !isGiant(o)) || !inPattern(state, o) || gridPart(ctx, o) !== 'ram') continue;
     const note = o.ai[KEY] as Note;
     out.push({ x: note.x, y: note.y });
   }
@@ -295,6 +320,7 @@ export function gridAim(state: State, ctx: Ctx, host: Host, e: Enemy, plain: Vec
   if (!onLand(state, ctx)) return plain;
   const part = gridPart(ctx, e);
   if (part === null || part === 'file') return plain;
+  if (isGiant(e)) return giantAim(state, ctx, e, plain);
   // A body whose own pattern or shot is still in play starts nothing: the hand's own rule; nothing is noted.
   if (inPattern(state, e) || flies(state, e)) return plain;
   const note = noteOf(e);
@@ -318,6 +344,42 @@ export function gridAim(state: State, ctx: Ctx, host: Host, e: Enemy, plain: Vec
       return closing ? null : denied;
     }
   }
+  note.at = state.clock.tick;
+  note.x = axis.x;
+  note.y = axis.y;
+  return { x: axis.x, y: axis.y };
+}
+
+/**
+ * The Giant Dawn Lancer's axis (FORMATION_GIANTS; l.605, the Lancer's law, for the Giant Ram of l.227: "from
+ * 1.65 to 4.50 L with a passable straight path and safe route"): an axis is legal when the rider stands
+ * along it within the Giant Ram's own range and within the rule's bound to its side, the way to him along
+ * it is passable (the contract's clip of a ground body: ruleland.ts, giantWay), and it runs along the lanes
+ * already announced; the cap and the count of parallel lanes are the rule's own, shared with the regulars.
+ * PICK (l.605 names the regular's range, "from 1.10 to 3.00 L", which is its Ram's own When, l.205; l.612
+ * of the bosses' file: "Its size, caps and timing are as the behaviours file's shared giant cards set them"):
+ * the range asked of an axis is the giant card's, by the data's names of it (giant_ram_from_L,
+ * giant_ram_to_L); the sideways bound is the rule's. To undo: `formationMeasures().ramFrom` and `ramTo`.
+ * PICK (l.609, "a denied formation may fall back to the fully warned plain parent move if independently
+ * legal"; l.227, "Boss loop sets rest, not a regular cooldown"; ENEMIES-bosses.md l.614, the giant's loop,
+ * names no wait for a grid): with no legal axis, and with the cap or the lanes full, the answer is the
+ * plain Ram at once and never null: a giant holds no card to walk into an axis, and no lesson's beat is
+ * read for it. To undo: the regular's `closing` test here.
+ */
+function giantAim(state: State, ctx: Ctx, e: Enemy, plain: Vec): Vec {
+  // A giant whose own pattern is still in play starts nothing; nothing is noted.
+  if (inPattern(state, e)) return plain;
+  const note = noteOf(e);
+  note.at = -1;
+  if (formationInPlay(state, e.id) >= ruleCap(state, ctx, 'LandRule.GeometricFormationCap')) return plain;
+  const lanes = lanesInPlay(state, ctx, e.id);
+  if (lanes.length >= parallelLancers()) return plain;
+  const runsAlong = (a: Vec): boolean => lanes.every((l) => a.x * l.y - a.y * l.x === 0);
+  const side = formationMeasures().ramSide;
+  const from = proseNumber('giant_ram_from_L');
+  const to = proseNumber('giant_ram_to_L');
+  const axis = pickAxis(e, state.rider.pos, plain, (a, along, off) => along > 0 && along >= from && along <= to && off <= side && runsAlong(a) && giantWay(state, e, a.x * along, a.y * along) >= 1);
+  if (axis === null) return plain;
   note.at = state.clock.tick;
   note.x = axis.x;
   note.y = axis.y;

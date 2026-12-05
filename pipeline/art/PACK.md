@@ -150,6 +150,34 @@ MEASURED (`node src/world/sheets/dev/side.mjs --box 743,77,983,347`, facts in `p
 
 What it does not do: it does not cut a land's sheets smaller for such a device (one set of sheets, work/SAMPLE-MAP.md l.216), and it shows the player no word; `faults()` is the app's to read.
 
+## The lay
+
+RULED (the lead, Dec 4, 2026, 2:32 PM MT; kit/addenda/028): a sheet is 2048 px a side at most in EVERY pack, the shared one and the lands' alike, and a body's layers lie on ONE sheet, a kind's keys together. `MAX_SIDE` of `pipeline/art/pack.mjs` is the data's `shipped_picture_side_max_px`, read by name from `src/data/settings.json`; `PLAN_SIDE` is the plan's ceiling `sprite_sheet_side_max_px` (game-plan/STORES.md l.175), read by name too. The packer types neither (`tests/world/sheets/lay.test.ts`, red first on the two typed lines).
+
+How the frames are laid (`together` of `pipeline/art/lib/image.mjs`, `setOf` and `LAYERS` of `pack.mjs`):
+
+- A SET is a key and its layers: `<part>/<key>` with `<part>/edge-<key>`, `flash-`, `rim-`, `head-` and `nohead-` where such frames stand. A name is taken for a layer only where what is left of it is a frame of the same part.
+- A set is never cut: when a sheet is full, the next set goes to the next sheet with every frame of it.
+- A KIND is a part (the text before the `/`). A kind's sets follow each other, so its sheets are a row and no sheet begins a kind before the kind before it is ended.
+- Inside a sheet every frame is placed in a free rectangle, the lowest first and then the leftmost, the tallest frames first (`fill`): tighter than shelves where the frames of one sheet are of many heights.
+- A tile that joins itself (`repeat`) keeps a sheet of its own, as before.
+- TOLD BY ITS SIZE: no sheet takes the size of a sheet of a pack made before it (`told` of `pack.mjs`). The played check (`tests/doorways/picture-memory-check.mjs`, `land-held.mjs`) tells a land's sheets on the card by the sizes that are theirs and no other picture's; where two packs would lay a sheet of one size, the later one is made a clear row taller until its size is free. Two sheets of ONE pack may share a size. A sheet at the full side and a tile of its own cannot be made taller: such a pair is printed as a warning and the check is the one to be cured. MEASURED Dec 4, 2026, 8:50 PM MT: `la1-2` and `la4-0` were both 2048x2040 and the check was red in each window (8 of land 1's 9 sheets told); `la4-0` is now 2048x2041 (8,192 B more loaded, 4 B more in files) and `lay.test.ts` holds it (red first, 1 of 7).
+
+`tests/world/sheets/lay.test.ts` holds it on the packed files (7 tests, red first each): the packer at the data's named side, under WebGL 2's promise and under the plan's ceiling; no sheet of the game's packs over the promise; the layers' names; no frame of any pack with a layer of its key on another sheet; a kind's sheets a row; sets whole.
+
+MEASURED on the join's packs of trial/t43 (24523517, `npm run art`): `common` 255 frames on one sheet of 2048x1788 (3,732,162 B in files, 14,647,296 B loaded; at 4096: one sheet of 4096x1260, 20,643,840 B); `la1` 1,368 frames on 9 sheets (2048x2024, 2048x2048, 2048x2040, 2048x2028, 2048x2024, 2048x2032, 2048x2012, 1024x80 and the floor's repeating base 1094x1094; 20,987,428 B in files, 121,506,960 B loaded; at 4096: 3 sheets, 120,130,704 B); `la4` 309 frames on 3 sheets (2048x2040, 2048x2000, 1024x632; 4,602,982 B in files, 35,684,352 B loaded; at 4096: one sheet, 34,013,184 B). Frames with a layer on another sheet: 0 (the first cut at 2048 by shelves: 32 in `la1`).
+
+### A sheet and the card
+
+A sheet goes to the card the first time a picture is drawn from it, and PixiJS lets the card's copy go again when nothing drew from it for a minute of the machine's clock (`GCSystem`, `gcMaxUnusedTime`). With a land on eight sheets a sheet is first used, or used again, in mid play. Two things hold against it:
+
+- (a) A sheet is never let go while its pack stands. `loadPack` sets `autoGarbageCollect` false on each sheet's source after the load (a picture made from an image answers true whatever `data` asks: `ImageSource` writes it after its options). `release()` lets the sheet go with its pack. `tests/world/sheets/keep.test.ts`, red first.
+- (b) The door names the sheets that stand: `sheets(level)` of `install()`, the shared pack's first. The loader holds no renderer and sends nothing; the one who holds it sends each sheet after `enter(level)` and before the land's first step. `missing(level)` names the packs of a level that are on the door's list and do not stand.
+
+### The cost of the drawing
+
+`node pipeline/art/dev/draws.mjs --replay <stored ride> --from <step> --pictures 100 --blind [--packs <folder>] --label <name>` plays a stored ride on the built page in a window of `config/showcase.json` and reads, a picture: the draw calls and the time. The way to the step is not drawn (`--blind`: a draw call to the window is counted and not handed on) but for its last 120 steps. After each picture the tool waits for the card itself (the context's `finish` and one pixel read back). `--finish-only` is the clock as it was first built: on a software card `finish` returns before the picture is drawn, the page runs ahead of the card, and the wait for the whole queue falls on one later call (`msOwedAfterTheLast` of the record names what the card still owed). Every upload, every picture let go and every program made is logged with its step (`toTheCard`); every picture of the way and of the measure over 50 ms is named with the calls that held it. `--packs` answers `common` and `la1` from another folder, so that two lays are measured under one build. Records in `out/work/draws/` (not committed).
+
 ## The check
 
 `npm run art -- --check` exits 0 only when all of these hold. It reads; it encodes nothing.
@@ -159,7 +187,7 @@ What it does not do: it does not cut a land's sheets smaller for such a device (
 3. Every source's sha256 in `pack.json` is the source's sha256 now, and `pack.json` names no source that no manifest names.
 4. Every original a manifest names stands in `pack.json` with its sha256 of now (an original that has changed is named: it is never changed), and `pack.json` names no other.
 5. Every packed file is the one `pack.json` names (sha256), with the size it says.
-6. No sheet is over 4096 a side.
+6. No sheet is over the packer's side (`MAX_SIDE`, the data's `shipped_picture_side_max_px`: 2048 px).
 7. No file is of the limit of `config/showcase.json` `repo.maxFileMb` (50 MB) or more.
 8. No file lies in a pack's folder that `pack.json` does not name, and no pack is left that no part goes to.
 
@@ -327,7 +355,7 @@ What a layout draws (MEASURED over the 10,419 places where a layout of `src/ui/l
 | Pick | Rests on |
 | --- | --- |
 | Sheets are packed a land (`pack`), loaded and released as one | kit/05-ARCHITECTURE.md l.90; game-plan/STORES.md l.175 |
-| At most 4096 a side | game-plan/STORES.md l.175 |
+| At most 2048 px a side in every pack (`shipped_picture_side_max_px`, read by name), under the plan's 4096 (`sprite_sheet_side_max_px`) | kit/addenda/028 l.11; game-plan/STORES.md l.175 |
 | A pack with a sheet over the device's MAX_TEXTURE_SIZE is refused by name before a sheet is fetched; the device is asked on a context of the loader's own | game-plan/STORES.md l.174, l.175; the lead's ruling of Dec 3, 2026, 5:52 AM MT (WORLD 4, pick 1) |
 | Lossless WebP, one set | work/SAMPLE-MAP.md l.216 (D7); the measure above |
 | The pack scales down to the sharpest judged window (98.53 px a L) and never up | the four windows of config/showcase.json; the camera only zooms out (`boss_camera_max_zoom_out`, src/data/settings.json) |

@@ -1,5 +1,103 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 12:19 AM MT, Dec 5: HAND-IN, O511: TAKE OVER IN A SECOND BROWSER (Firefox 159.0), measured; no fault of the save found; WebKit NOT COVERED
+
+HAND-IN: agent/signs-b b83ad571941b897cb57bcd20ef1b263287aa0da2 (the measured sha; this report is the commit after it and moves no other file). It holds main f66c178ee9f7fc7c641195aee51167059aedc21a (the landed t44) by a merge. Over that main, ONE path and this report: tests/app/save/page-check.mjs. No file of src moved. src/data/MANIFEST.json NOT moved.
+
+### What was done
+
+- The second browser: playwright-core's own Firefox 159.0 (its build 1572), put into the machine's cache by hand (`npx playwright-core install firefox`, 113.5 MiB). Nothing of it is in the tree; the check downloads nothing.
+- tests/app/save/page-check.mjs: `SAVE_CHECK_BROWSER=firefox` (or `=webkit`) names the engine that drives the check. With no word it is Chromium through tools/browser.mjs, as before, line for line.
+- NO RED REV, said plainly: no fault of the save was found in Firefox, so no rev of src exists. The red is the three controls below, run in Firefox.
+
+### MEASURED on b83ad571, alone on this machine, 11:57:05 PM to 12:18:13 AM MT
+
+- tsc --noEmit: exit 0.
+- The check in Chromium 159.0.8154.6 (11:57:12 PM to 12:03:45 AM): ALL PASS, 39 of 39 lines, 500 takings in 9a, 0 LATE.
+- The check in Firefox 159.0 (12:03:45 to 12:09:55 AM): ALL PASS, 39 of 39 lines; 120 takings in 9a, 0 LATE; 52 takings in 9b, 0 LATE. Take over from a tab that never replies waited 4.01 s (Chromium 4.02 s; two counts of take_over_reply_s 2 s), took the claim, wrote a new token; the old tab, awake, wrote nothing and read "elsewhere".
+- Controls in Firefox (each one line of src/app/save/claim.ts changed, the file restored after), each RED:
+  C1 the claim is not taken from a silent tab (no `steal`): the Take over waited 6.02 s, line FAIL.
+  C2 the guard at the write answers yes without asking the browser: "the guard at the write" FAIL.
+  C3 (the check's own new branch) the silence shorter than the taking: 12 takings said and made again, then the line FAIL, as written.
+  One control did NOT bite and is named: `holds` stripped of its comparison of the two holders alone stayed green (28 lines, to the run's limit): by the time the browser has answered the page twice, the page has been told of the taking. The comparison is not proved needed by this check in Firefox.
+- tests/app/save, tests/core, tests/page, tests/sim/boss/skylord-la6-ride.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts: 14 of 14 files, 322 tests passed, 0 failed, 23.15 s, exit 0 (12:14:56 AM start).
+- NO WHOLE RUN: no file of src moved. NOT RUN: npm run build, hostcheck (the check builds its own small page).
+- Disk: 2.6 GB free of 25 GB. No new tree was made. Freed before the browser came: the npm cache and the node_modules of four old clones of Phase 0 (verify, verify-lead, final-clone, verify-approved; each clean and on origin/agent/scaffold).
+
+### All the Firefox runs of the night (17 that passed section 8; the file moved between them)
+
+- Sections 1 to 8 (the save across page loads, two tabs, Take over, J20, the silent tab, the guard, the hiding): 26 of 26 lines PASS in each of 17 runs, 0 FAIL in any.
+- 9a: 0 LATE of 2,685 takings (3 runs of 500, 9 of 120, 5 of 21).
+- 9b: 0 LATE of 52 takings in each of the 14 runs that reached its end.
+
+### What Firefox does differently (MEASURED), and what the check now says for it
+
+1. RULE 4'S WINDOW DOES NOT OPEN. A tab that falls silent with a wallet change under way, silent through the whole taking: in Chromium its change is answered true and lost whole in 16 of 26 takings (turns 5 to 12; addendum 021, rule 4, as known). In Firefox, 0 of 26, in every run: each change is refused when the tab runs again. Nothing is lost that way there. The old line asked for at least one such taking (Chromium's ground) and was red in Firefox for that alone; for another engine with none the check now says "NOTHING IS LOST THIS WAY" and holds that all were refused. For Chromium the line is unchanged.
+2. THE BROWSER'S MAIN PROCESS GROWS THROUGH 9a: 1,930 MB at 120 takings, falling back after; the save's pages stand at 106 to 162 MB each (sampled every 5 s by process). At 500 takings the system's out-of-memory killer ended Firefox at 6,923 MB (10:34:45 PM MT), in 9b; a run before it fell on a page that did not load in 30 s. Why it grows is UNKNOWN (pages opened and closed by the count; not the save's page, by its processes). PICK: another engine makes 120 takings where none is asked (`OTHER_ENGINE_TAKINGS`); `--takings=500` asks the whole. Chromium's default stays 500.
+3. ONE TAKING IN 26 MAY OUTLAST THE SILENCE. In 2 of 5 runs at that state of the file, one taking of the silence through, among the first after 9a, took longer than the old tab's 5 s of silence, so no silence through was measured in it; in the one caught with its row the guard held all the same (answered false, the taker's wallet, the launch offered it). Why the taker was slow is UNKNOWN. PICK: in another engine such a taking is said in a MEASURE line with its time and made again, three times at the most; then it stands and the line is red. In Chromium nothing is made again. In the four runs on the final file it did not happen (0 made again); control C3 runs the branch.
+4. No protocol minimises a window: the page is put away instead (the check's own second way, as it was).
+
+### NOT COVERED, said plainly
+
+- WebKit (Safari's engine). playwright's WebKit 27.2 (build 2388) is in the cache and does not start: the machine lacks 12 libraries (libgtk-4-1, libgstreamer-gl1.0-0, libsoup-3.0-0 and nine more). Installing them by apt would bring 42 packages and UPGRADE 8 of the machine's graphics stack (Mesa, libdrm, libgbm, LLVM), the stack the pictures of the proofs are drawn on. PICK: not installed. Next: the libraries unpacked into a folder of their own beside the browser (no change of the system), tried once; if it does not start so, it stays NOT COVERED on this machine.
+- A phone's frozen tab; a Firefox or Safari a person uses (this is playwright's patched Firefox, headless); the other page checks (hidden-page-check, frozen-tab-check: Chromium's own protocol; old-build-check, context-page-check: not run in Firefox).
+
+### Beside it
+
+- The lead's sweep of 10:32 PM MT (a standing white or pale line round a body): no hit in my files (src/app/save, src/core/context.ts, index.html, tests/page, my signature files: sim alone, no drawing).
+- J2's row of 11:52 PM MT (B319 at Lost in the Dust key 3, skylord-la7.ts): taken as mine; J2 asked for the export of `blink`; my pick for the tick is in my mail to J2 (the four keys share `deathshead.lost_open_s` evenly). NOT BUILT yet.
+
+## 9:55 PM MT, Dec 4: HAND-IN, O860: A WEAPON OF THE KNIGHT'S REACHES THE HOT SLAB IN THE GAME AS PLAYED (a test alone; the slab's code already stands on main)
+
+HAND-IN: agent/signs-b 8a92da38cd80c7f07b7fc180779a214b7dd6ead7 (the measured sha; this report is the commit after it and moves no other file). It holds main e72159e37b65f10ae78241cfa8d759b338da1fe3 by the merge 289d579a. Over 289d579a (TAKEN for T44): ONE new file, tests/sim/boss/skylord-la6-ride.test.ts. No file of src moved. src/data/MANIFEST.json NOT moved.
+
+### What O860 asked, and what stood
+
+- The mapper's row: "the hot slab reads the role's landed target; not built in a line I read". MEASURED: it IS built and is on main since b2451e1960ee0bfa6021aa253f094c497a8a4165 (mine, about 12:17 AM MT Dec 4; an ancestor of e72159e3): src/sim/boss/skylord-la6.ts l.119 to l.139, `landed` answers `{ target: { radiusL: block.r } }`; the role lays the part (BLOCK_PART, src/sim/boss/skylord.ts l.1140, J2's). The data names all six numbers (`ember_wyrm.slab_break_hits`, `slab_shard_width_L`, `slab_shard_length_L`, `shard_tell_s`, `slab_vent_range_L`, `slab_vent_open_s`). The fixture tests stand in tests/sim/boss/skylord-la6.test.ts l.358 to l.420.
+- What stood NOT RUN: a weapon of the knight reaching the slab in a game that is played (the fixture tells its hits by the test's own hand). That is what this rev measures.
+- NO RED REV EXISTS FOR IT, said plainly: the new test was green at its first whole form (16 of 16, 9:46:50 PM MT); no fault of the game was found, so there was nothing to mend. Its red is the six controls below.
+
+### The test: tests/sim/boss/skylord-la6-ride.test.ts (16 tests; time limit named, REAL_RIDE_MS 240,000)
+
+The real loop with every real module (createSim, buildModules); the level is the data's first whose fight is the Skylord's in land 6, in each form (fightOf); seeds BED_SEEDS. The rider `AtTheSlab` does what the card's "Can do" says (game-plan/boss-cards/LA6-ashen-citadel.md l.107, l.108): he rides in along the slab's diagonal to a corner and his weapons strike as the game has them strike. Per form and seed, four tests:
+- a weapon reaches the slab: at least three slabs broken, each at exactly `ember_wyrm.slab_break_hits` hits and at none before; the cue of the break (B590) once on that tick; its target gone; the block off the floor; no stray cue; a lying slab never holds the count.
+- the smoke: where the cue of the updraft (B261) is said, the slab broke on that tick, the Wyrm within `ember_wyrm.slab_vent_range_L`, open for `ember_wyrm.slab_vent_open_s`; no stray cue.
+- "Step cleanly between the four cardinal Slab Shard Bolt lines, then rush up": he stands on a corner and no Slab Shard hits him there.
+- the other rider (the bed's own, who seeks no slab) breaks fewer in as many ticks.
+No number of the game is typed: every count and length is read by its name.
+
+### Measured (tree = 8a92da38, alone on this machine, nothing beside)
+
+- tsc --noEmit: exit 0 (9:49:21 PM MT start).
+- Focused run (tests/sim/boss whole, tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts): 223 of 223 files passed; 4,143 tests passed, 10 skipped, 10 todo, 0 failed; 298.31 s; exit 0 (9:49:34 to 9:54:37 PM MT).
+- NO WHOLE RUN: no file of src moved since the whole run my last src rev stands on. NOT RUN: npm run build (nothing the site carries moved).
+- The six controls (each a one-line change of src/sim/boss/skylord-la6.ts, the file restored after; 9:47:02 to 9:49:01 PM MT), MEASURED:
+  S1 `landed` answers no target: 16 of 16 red.
+  S2 one hit more is needed: 7 red.
+  S3 the break is not said: 4 red.
+  S5 the smoke opens for another named time: 4 red.
+  S6 one hit fewer breaks it: 4 red.
+  S4 the smoke reaches at any range: 16 of 16 GREEN, so THIS TEST DOES NOT HOLD THE RANGE: in these four rides every slab broken under a hovering Wyrm lay within the range. The range is held by the fixture (skylord-la6.test.ts l.259 to l.271, one step beyond the range gives no smoke). The ride's line that reads the range stays as a statement, not as a guard.
+- A long measure, once, by a hook since removed (4 rides of 36,000 ticks; src as main e72159e3): 141 slabs lay as targets, 140 broke, 0 broke at another count than the named one; 25 smokes; Slab Shard hits on the knight 4 in 144,000 ticks, each on his way across a line as it fired, 0 on a corner (4,621 ticks stood on a corner). Status ticks (bleed, mutation steel) reach the target between swings and are counted as no hit (BUILD-57 point 4): three swings of the greatsword break it.
+- Disk: 2.5 GB free of 25 GB (below the 3 GB asked after a new tree: no new tree was made).
+
+### NOT measured
+
+- Any weapon but the start's greatsword and what a first ride holds; a human's hands on the stick; a film.
+- DV46 moves the data set in T44: the rides' counts may move with it. The asserts read names, not counts, and the two that count ("at least three", "fewer than the seeker") have room; NOT run on DV46's data.
+
+### Not mine: one line for its owner
+
+The sound's two owed lines `B261 bossBeat enemy_la6_ember_wyrm|B261` and `...|B590` (tests/sound/owed.json; rows O821, O223) want an acted ride in tests/sound/acts.ts: owner S1 (/root/core_math_builder). The slab has a body now and what such a ride needs is exported: `hotSlabOwn`, `HOT_SLAB_KEY`, `SLAB_SHARD` (skylord-la6.ts); `BLOCK_PART`, `skylordOwn` (skylord.ts); `partName` (role.ts). I add and move no sender, so SOUND_OWED_WRITE was not run.
+
+### favicon.ico: shipped, unnamed, and NOT at a root (the lead's ruling (3) of 9:45 PM MT, with one correction)
+
+`favicon.ico` stays shipped and stays unnamed, by the lead's ruling: the plan lists it (game-plan/SCREENS-menus.md l.441, a proposal of the plan) and the page's three icon lines name the PNGs. This is no fault. ONE CORRECTION to the sentence as ruled, MEASURED on the built site: the file stands at `assets/ui/icon/favicon.ico` and nowhere else (`find dist -name 'favicon*'`: favicon-16.png, favicon-32.png, favicon.ico, all three in dist/assets/ui/icon/); there is NONE at the site's root. A browser that asks a host's root for `/favicon.ico` would therefore NOT find it, where the game stands at a root or not. It asks so only of a page that names no icon (STATED, the browsers' rule; not measured), and this page names two. PICK: nothing built; a copy at public/favicon.ico is one file if the lead wants the root answered.
+
+### Tip b08b3115 (the report of O882)
+
+It moves the report alone and need not be listed by itself: it rides under this hand-in.
+
 ## 9:32 PM MT, Dec 4: HAND-IN, order O882: THE APP'S ICON IS ON ITS ROAD (the page names the kit's pictures; a web manifest of icons alone)
 
 HAND-IN: agent/signs-b 289d579ad1ef684d3f2f30ac24add476a02cd601 (the measured sha; this report is the commit after it and moves no other file). It holds main e72159e37b65f10ae78241cfa8d759b338da1fe3 (the landed t43) by a merge. Over that main, 3 paths and this report: index.html, public/manifest.webmanifest (new), tests/page/icon.test.ts (new). src/data/MANIFEST.json NOT moved. No picture of the kit repainted or moved: the eight files of public/assets/ui/icon/ are byte for byte the kit's (the test holds each against assets-src/ui-kit/icon/icon.json by sha256).

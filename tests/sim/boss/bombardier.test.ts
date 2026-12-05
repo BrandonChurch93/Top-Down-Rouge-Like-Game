@@ -11,14 +11,14 @@ import { describe, expect, it, vi } from 'vitest';
 // whole run on two cores has made a file many times slower. No number of the game.
 const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, levels } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
 import { leftOf, rightOf, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { AnyShape, Bounds, Enemy, Hazard, Shape, Solid, Vec } from '../../../src/sim/contract/index';
 import type { Ground } from '../../../src/sim/boss/beat';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierAttack, BombardierKit, BombardierSeams, Burst, Keg } from '../../../src/sim/boss/bombardier';
-import { at, boxOfLane, fightOf, hazardById, HEALTH, inside, NEAR, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import { at, boxOfLane, cueTicksNamed, fightOf, hazardById, HEALTH, inside, momentNamed, momentsNamed, momentsSince, NEAR, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, tickSaid, ticks, timesSaid, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture<BombardierKit>;
@@ -1949,5 +1949,144 @@ describe('the seams of a land\'s signature (BombardierSeams)', () => {
     expect(played).toBe(true);
     expect(f.calls.helpers).toHaveLength(cap + 1);
     expect(helpersOf(f)).toHaveLength(cap);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// The Bombardier's moments (the contract's `bossBeat`; the lead's order of Dec 4, 2026, 8:58 PM MT: a sender
+// for every line of the data's sound triggers that stands at a tick of this role). Each moment is named by
+// the plan's own words of its cue (game-plan/sound/cues.tsv); no cue's id is typed here.
+describe('the Bombardier\'s moments (game-plan/sound/cues.tsv; l.370, l.375)', () => {
+  /** The plan's words of the moments: a thing that falls (the family's whistle, a body's own), and the kegs' way back. */
+  const FALLS = /between the throw or drop and the landing/;
+  const RESUPPLY = /the kegs come back onto the frame/;
+  /** The lands whose levels hold a fight of the plain Bombardier. */
+  const lands = levels.filter((l) => l.levels.some((lv) => lv.fights.some((x) => x.role === 'Bombardier' && x.strongerForm === false))).map((l) => l.number);
+  /** The kit alone, no signature, in a land: the body is the land's own. */
+  const inLand = (land: number, strong = false): F => {
+    const f = roleFixture((frame) => bombardier(frame, []), 'Bombardier', strong, land);
+    Object.assign(f.kit, STILL);
+    return f;
+  };
+  /** The loop is played, the rider in the middle, until a thing holds: every tick's moments, with the phase it was said in and the tick. */
+  function play(f: F, stop: () => boolean): { tick: number; phase: string; moment: string }[] {
+    const out: { tick: number; phase: string; moment: string }[] = [];
+    // Long enough for many loops: a limit of the test, no number of the game.
+    const limit = f.ctx.ticks(f.data.number('level_length_s'));
+    for (let i = 0; i < limit; i++) {
+      if (stop()) return out;
+      park(f);
+      for (const moment of tickSaid(f)) out.push({ tick: f.state.clock.tick, phase: own(f).phase, moment });
+    }
+    throw new Error('never reached: the end of the play');
+  }
+
+  it('the data keys a falling thing\'s cue to the Bombardier of two lands at least, and the first land\'s is the family\'s whistle', () => {
+    const with_ = lands.filter((land) => momentsNamed(inLand(land).body.body, FALLS).length > 0);
+    expect(with_.length).toBeGreaterThan(1);
+    expect(with_[0]).toBe(lands[0]);
+    expect(momentNamed(fixture().body.body, /falls toward its mark/)).toBe(momentNamed(fixture().body.body, FALLS));
+  });
+
+  it.each(lands)('land %i, "the whistle of each falling keg" (l.375): each keg of a Keg Lob says the body\'s cue of a falling thing once, on the tick the cue has its own length left before the keg lands (it ends as the keg lands), and no other attack of the loop says it', (land) => {
+    const f = inLand(land);
+    const words = momentsNamed(f.body.body, FALLS);
+    const length = words.length > 0 ? cueTicksNamed(f, f.body.body, FALLS) : 0;
+    // Every ring of the Keg Lob, by its hazard: the tick it was thrown and the tick it lands.
+    const kegs = new Map<number, { thrown: number; lands: number }>();
+    const said: number[] = [];
+    const limit = f.ctx.ticks(f.data.number('level_length_s'));
+    for (let i = 0; i < limit && own(f).loop < 1; i++) {
+      park(f);
+      const heard = tickSaid(f);
+      for (const b of own(f).blasts) if (b.attack === 'lob' && !kegs.has(b.id)) kegs.set(b.id, { thrown: f.state.clock.tick, lands: b.liveAt });
+      for (const w of words) for (let k = 0; k < timesSaid(heard, w); k++) said.push(f.state.clock.tick);
+    }
+    expect(own(f).loop, 'the first loop was played').toBe(1);
+    expect(kegs.size).toBe(lobCount());
+    const want = [...kegs.values()].map((k) => Math.max(k.thrown, k.lands - length)).sort((a, b) => a - b);
+    expect(said).toEqual(words.length > 0 ? want : []);
+    // The fall is longer than the cue in the plan's numbers: it begins after the throw, in the keg's flight.
+    if (words.length > 0) for (const k of kegs.values()) expect(k.lands - length).toBeGreaterThan(k.thrown);
+  });
+
+  it('a keg whose ring a Rise again took says nothing more (LR34)', () => {
+    const f = fixture();
+    const word = momentNamed(f.body.body, FALLS);
+    park(f);
+    untilPhase(f, 'tell', 'lob');
+    expect(ringsOf(f, 'lob')).toHaveLength(1);
+    const lands_ = ringsOf(f, 'lob')[0]!.hazard.liveAt;
+    expect(lands_ - cueTicksNamed(f, f.body.body, FALLS)).toBeGreaterThan(f.state.clock.tick);
+    const from = f.ctx.events.length;
+    f.role.rest(f.state, f.ctx, f.fight, f.body, T.open);
+    until(f, () => f.state.clock.tick >= lands_, 'the tick the keg would have landed');
+    expect(timesSaid(momentsSince(f, from), word)).toBe(0);
+  });
+
+  it('the re-supply (LR106, l.370): the kegs a Keg Lob threw come back in the rest that follows, and the frame\'s whole after a Powder Ring in the opening, one at a time, each with its clink, spread evenly over the rest or the opening; a Fuse Roll leaves the frame full; none in a wind-up, a tell, a strike or a recovery', () => {
+    const f = fixture();
+    const word = momentNamed(f.body.body, RESUPPLY);
+    // The phases of the loop as they begin: where a rest or an opening starts and ends, and what went before.
+    const phases: { phase: string; attack: string; from: number; until: number }[] = [];
+    let last = '';
+    const said = play(f, () => {
+      const o = own(f);
+      const key = `${o.phase}/${o.attack}/${o.step}`;
+      if (key !== last) {
+        phases.push({ phase: o.phase, attack: o.attack, from: o.from, until: o.until });
+        last = key;
+      }
+      return o.loop >= 1;
+    }).filter((m) => m.moment === word);
+    const count = lobCount();
+    // Evenly: the k-th of n at the k-th of n + 1 equal parts of the phase.
+    const spread = (p: { from: number; until: number }, kegs: number) => Array.from({ length: kegs }, (_, k) => p.from + Math.floor(((k + 1) * (p.until - p.from)) / (kegs + 1)));
+    const rests = phases.filter((p) => p.phase === 'rest');
+    const opening = phases.filter((p) => p.phase === 'opening');
+    expect(rests).toHaveLength(2);
+    expect(opening).toHaveLength(1);
+    // The rest after the Keg Lob: its kegs. The rest after the Fuse Roll: none. The opening after the Powder Ring: the frame's whole.
+    expect(said.map((m) => m.tick)).toEqual([...spread(rests[0]!, count), ...spread(opening[0]!, count)]);
+    for (const m of said) expect(['rest', 'opening']).toContain(m.phase);
+    // Each on a tick of its own, the frame full again before the next tell.
+    expect(new Set(said.map((m) => m.tick)).size).toBe(said.length);
+    expect(own(f).kegs).toEqual({ out: 0, of: 0 });
+    expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+  });
+
+  it('a Keg Lob broken off after its first keg (l.158) brings one keg back, at the middle of its rest', () => {
+    const f = fixture();
+    const word = momentNamed(f.body.body, RESUPPLY);
+    // No way out of two rings together: the second keg cancels itself and those after it.
+    f.answer = (marks) => (marks.length > 1 ? false : undefined);
+    const before_ = play(f, () => own(f).phase === 'rest').filter((m) => m.moment === word);
+    expect(own(f).lob.thrown).toBe(1);
+    const rest = { from: own(f).from, until: own(f).until };
+    const said = play(f, () => own(f).phase !== 'rest').filter((m) => m.moment === word);
+    // The first tick of the rest was played with the last of the recovery: nothing was said on it.
+    expect([...before_, ...said].map((m) => m.tick)).toEqual([rest.from + Math.floor((rest.until - rest.from) / [f, f].length)]);
+  });
+
+  it('a Freeze holds the kegs\' way back with the rest (LR67): none rises on a held tick, and each rises once', () => {
+    const f = fixture();
+    const word = momentNamed(f.body.body, RESUPPLY);
+    const hold = 9;
+    park(f);
+    untilPhase(f, 'rest');
+    f.body.stunUntil = f.state.clock.tick + 1 + hold;
+    const from = f.ctx.events.length;
+    ticks(f, hold);
+    expect(timesSaid(momentsSince(f, from), word)).toBe(0);
+    const said = play(f, () => own(f).phase !== 'rest').filter((m) => m.moment === word);
+    expect(said).toHaveLength(lobCount());
+  });
+
+  it('the stronger form carries no small kegs in view (l.370): nothing comes back, and nothing is said', () => {
+    const f = fixture(true);
+    const word = momentNamed(f.body.body, RESUPPLY);
+    const said = play(f, () => own(f).loop >= 1).filter((m) => m.moment === word);
+    expect(said).toEqual([]);
+    expect(own(f).kegs).toEqual({ out: 0, of: 0 });
   });
 });

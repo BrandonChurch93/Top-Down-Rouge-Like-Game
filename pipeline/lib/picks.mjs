@@ -9,6 +9,9 @@
 // pipeline/OVERRIDES.tsv (the record's plan_value where a row changed it, the setting's own figures where none
 // did). The row's words must stand on that setting's own line of the plan, so that the row names the line it
 // reads. The pick then holds the plan's figures as its value, the number, its unit and the setting's name.
+// A pick may be a colour the plan names in words and gives no figures ("warm bone"): its name then ends as the
+// plan's colour settings end (_rgb) and its value is a colour as the plan writes one, # and six figures of
+// sixteen in capitals; a name that ends so with another value stops the build.
 import { parseTsv } from './util.mjs';
 
 export class PickError extends Error {}
@@ -16,6 +19,7 @@ export class PickError extends Error {}
 const HEADER = 'name\tvalue\tplan_file\tplan_words\tsource';
 const MARK = 'PICK: ';
 const READ = '=plan value of ';
+const COLOUR_NAME = /_rgb$/, COLOUR = /^#[0-9A-F]{6}$/;
 
 /**
  * @param where { path, text } of pipeline/picks.where.tsv
@@ -46,6 +50,7 @@ export function readPicks(where, plan, taken, record = { settings: {}, provenanc
       return { file: files[0], line: hits[0], words };
     });
     order.push(name);
+    if (COLOUR_NAME.test(name) && !COLOUR.test(value)) throw new PickError(`${at}: ${name} is named as a colour and "${value}" is no colour as the plan writes one (# and six figures of sixteen, in capitals)`);
     if (!value.startsWith('=')) {
       values[name] = { value, source };
       prov[name] = { file: where.path, line: r.line, plan: served };
