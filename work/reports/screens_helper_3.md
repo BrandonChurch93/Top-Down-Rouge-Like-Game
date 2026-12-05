@@ -2,6 +2,162 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE LOADER'S COUNT OF LATE ASKS: Kit.late, 5968fed87dab53e85621b713d47188d639f239db (Dec 4, 2026; written Fri Dec  4 19:26:00 MST 2026 by the machine's clock)
+
+Ruled by the lead, 6:32 PM MT: "a number in your loader of the single pictures FETCHED between a ride's telling and
+its end, each still served as today (never a hole); the played check and any test that plays a ride read it as
+zero. Red first, as its own commit AFTER the red check is pushed". Three paths over the red check 7c8b5c5c:
+src/ui/paint.ts, tests/ui/paint-late.test.ts (new), tests/ui/ride-list.test.ts (its fourth count). MANIFEST unmoved.
+
+- RED e0ee248aa: `Kit.late?(): readonly string[]` named in the kit's contract with what it counts and what it does
+  not, nothing built; tests/ui/paint-late.test.ts 15 of 16 red (the one green holds that a picture not of the list
+  is fetched and given all the same: never a hole, as before).
+- BUILT 5968fed8: in `kitOf`, `ask` notes the address when the word held is a ride's and the kit neither held the
+  picture nor had it on its way; `late()` gives the list. Seven lines. Nothing else of the loader moves: the
+  picture is fetched and served as before.
+- COUNTED: a fetch `ask` begins in a ride, by address, in their order, since the kit was made (what a ride counted
+  stays after it; the ride after counts on). NOT COUNTED: a row of the register; a picture of the ride's list (it
+  comes with the telling); a picture asked for in the menus or after `over` or `menus` was told; the card's copy
+  of a picture the kit holds, laid again by the library in the frame it is drawn (no fetch; the kit does not see
+  it). A ride told with NO list (the app of today) counts every single picture it shows first.
+- THE PLAYED CHECK reads it as its fourth count where the ride ends; Defeat and Victory are no longer painted by
+  the check, so the count is the ride's alone.
+
+MEASURED (my machine, niced; tsc 0):
+- tests/ui/paint-late.test.ts: 15 of 16 red on e0ee248aa, 16 of 16 on 5968fed8.
+- The paint tests and the played check in its control (`DK_RIDE_LIST=every`), nothing beside, 6:41:01 to 6:45:11 PM
+  MT: 7 files, 137 tests passed; the loader's count none in the three rides.
+- THE WHOLE `npm test` ALONE on 5968fed8 (nothing beside it on my machine), 6:45:19 to 7:25:14 PM MT: plan-values
+  and tsc passed; 1,093 files, 1 failed, 1,092 passed; tests 12 failed, 17,230 passed, 6 expected fail, 77
+  skipped, 15 todo. The one red file is tests/ui/ride-list.test.ts, red by its order (12 of its 15); no other.
+  In it the loader's count equals the check's own two counts in every ride: 34 = 33 standing + 1 going
+  (all-seed-0), 29 = 28 + 1 (none-seed-0), 28 = 27 + 1 (none-seed-3); hands painted twice 13, 10, 8.
+- Build after it: 0; 3,655 files, 115,473,030 B; hostcheck PASS.
+STATED: the page's doorway does not show the count yet (`window.game` is the app's); a page check of the app's can
+read it from the kit. A phone's numbers UNKNOWN.
+
+## THE RED CHECK OF THE RIDE'S LIST: tests/ui/ride-list.test.ts (Dec 4, 2026; written Fri Dec 4 18:38:10 MST 2026 by the machine's clock)
+
+Ruled by the lead, 6:25 PM MT (points 3 to 5): the app tells the ride with its list; nothing more is built in the
+loader for it; I write the played check, RED until the app tells the list, and it does NOT ride alone: the screens
+app builder merges it and turns it green, and one hand-in from the app holds both. One new file, nothing else
+moved; MANIFEST unmoved. On a head that holds the join (origin/trial/t42 425af596 is in it).
+
+WHAT IT PLAYS: every stored ride of replays/ (three today, read from the folder), by the app's own core from its
+file, a step a picture, in the iPad's window (`DK_RIDE_LIST_WINDOWS=all`: the four). WHAT IT RIDES: `kitOf` over the
+committed register on a stand-in for the network that notes each address asked; every step's screen composed as
+the page composes it and laid by the painter. The ride is told by the app's own line through `WorldBoot.holds`
+(`told`, THE ONE SEAM: my yes is given in the file for the app's builder to move that one line with the app's);
+the telling is awaited whole before the first step. WHAT IT COUNTS, from the telling's end to `run.end`: the
+pictures fetched while the ride stands (an overlay open), the standing pictures the page would paint twice
+(game.ts `draw`: the kit's count moved while what was asked came), the pictures fetched while the ride goes.
+
+MEASURED (my machine, niced, nothing beside; tsc 0):
+- RED, as it stands, 6:29:25 to 6:33:43 PM MT: 1 file, 12 tests, 9 failed, 3 passed (the three that hold the ride
+  is of this data and played whole). la1-1-all-seed-0: 39,096 pictures, 35 openings; the telling asked the network
+  for 0 pictures; 33 fetched while it stood (all at level_up/hand_standard), 13 standing pictures painted twice,
+  1 fetched while it went. la1-1-none-seed-0: 42,154 pictures, 26 openings; 28 fetched standing. la1-1-none-seed-3:
+  13,961 pictures, 16 openings; 27 fetched standing.
+- A FINDING OF THE CHECK, not known before: in all three rides ONE picture is fetched while the ride GOES:
+  assets/items/greatsword.webp at hud/hud_wave, step 0 (the HUD's own first picture asks the starting weapon's).
+  The list cures it with the rest.
+- THE CONTROL (`DK_RIDE_LIST=every`: the test tells the list itself, all 54 items' pictures), 6:33:58 to 6:38:02 PM
+  MT: 12 of 12 passed; the telling asked the network for 54; fetched standing none, painted twice none, fetched
+  going none, in the three rides.
+- The single pictures a ride's screens showed before its end: 34 (all-seed-0), 29 (none-seed-0), 28 (none-seed-3)
+  of the 54; standing pictures painted twice in the red run: 13, 10, 8. The lines are printed by name for the
+  app's builder.
+NOT RUN: the whole `npm test` (the check is red by its order and rides the app's hand-in), the build (no file of
+the site moved). STATED: a phone's time and whether the list has come by a phone's first frame are UNKNOWN; that
+is the page's check and the app builder's.
+
+## THREE FINDINGS AFTER THE HAND-IN afa2cbe4, NOTHING BUILT (Dec 4, 2026, written 6:23 PM MT by the machine's clock)
+
+Asked by the lead, 5:04 and 6:09 PM MT; mailed in three mails headed 6:19, 6:23 and 6:25 PM MT. THOSE HEADS ARE
+NOT CLOCK TIMES: all three were sent before 6:23:24 PM by the machine's clock (the second after 6:22:03 PM), each
+head typed ahead of the clock, as this entry's own first head was (6:26). The slip is the same one four times now:
+from here a time is pasted from `TZ=America/Boise date` run in the same step, never typed. All MEASURED on my machine, niced,
+nothing beside, headless Chromium with software GL (NO CARD), on the build of c950397a3 (the joined head of
+trial/t42 and my code); the probes are scratch (/tmp/zz-card-probe.mjs, /tmp/zz-levelup-probe.mjs), not in the
+tree. MY TWO CLOCK SLIPS, named by the lead's yes of 6:09 PM: the entry below was headed 5:22 PM and was written
+at 5:19:31 PM; its runs are said added 6:08 PM and were added at 6:07:32 PM. A time typed before the clock was
+read, twice.
+
+### 1. THE PROOF ON THE JOINED HEAD (6:08 to 6:11 PM the switch on; 6:18 to 6:21 PM the switch off)
+The switch off is the same tree built with `CARD_FREED_AT_RIDE = false` (a scratch edit, taken out; dist built
+again from the committed tree, 115,472,994 B). Stored ride la1-1-none-seed-3 of the joined head by loadReplay.
+              the ride's first count / after Level up's first frames / after Defeat's first frames (MB held =
+              the peak so far)
+  upright phone   off 213.9 / 221.6 / 234.8    on 190.9 / 201.3 / 217.3
+  iPad            off 225.4 / 232.2 / 237.6    on 191.5 / 201.6 / 210.4
+  wide            off 224.4 / 228.1 / 234.8    on 190.6 / 197.5 / 207.7
+  sideways phone  off 214.2 / 220.7 / 227.8    on 191.2 / 200.4 / 210.9
+At the first count, on: rows of over on the card 0 in all four (off 14 in 9.3, 16 in 18.4, 27 in 18.3, 13 in
+8.7 MB); singles 1 in 0.5 (off 25 in 14.3, 28 in 16.1, 28 in 16.1, 26 in 14.9); rows of run the same off and on
+(77 in 56.2, 80 in 56.3, 79 in 55.8, 80 in 56.3); the land 112.5; the common sheet 19.3. No page error.
+The join made the rows of run 6 MB heavier and the rows of over 6 MB lighter than on the bare cut (floor.iron
+is a ride's row now): the first count with the switch on is 190.6 to 191.5, 2 MB OVER THE AIM OF 189, where the
+cut's proof below read 184.8 to 185.7.
+First frames, ms, one sample each (upright, iPad, wide, sideways): Level up off 1,516 / 1,324 / 793 / 1,198,
+on 1,510 / 1,311 / 839 / 1,144; Defeat off 752 / 908 / 599 / 845, on 860 / 874 / 515 / 731. No cost seen over
+the spread of the still frames; a phone's time UNKNOWN.
+
+### 2. MY FINDING (b) OF 5:01 PM IS REFUTED, BY SOURCE AND BY MEASURE
+I had read: "a picture the library freed once and that was drawn again is not freed again", cause GCSystem
+`addResource`. WRONG.
+- BY SOURCE (node_modules/pixi.js 8.23.0, lib/): a GL picture is watched by a GCManagedHash
+  (rendering/renderers/gl/texture/GlTextureSystem.mjs l.33), not by GCSystem.addResource. Freed, its place in the
+  hash is null (utils/data/GCManagedHash.mjs l.32; rendering/renderers/shared/GCSystem.mjs l.270 to 275). Drawn
+  again, `getGlSource` (GlTextureSystem.mjs l.399) makes it anew by `_initSource`, which adds it back (l.192):
+  `add` takes a null place as absent (GCManagedHash.mjs l.18 to 21). `runOnHash` (GCSystem.mjs l.263 to 270)
+  frees it again when it was not bound for gcMaxUnusedTime (60 s).
+- WHY 70 s SHOWED NONE: the library's pass comes once in gcFrequency (30 s; GCSystem.mjs l.45 to 51,
+  SchedulerSystem.mjs l.61), so a picture goes 60 to 90 s after its last frame. My second wait ended 79.5 s
+  after Level up's last frame.
+- BY MEASURE (5:14 to 5:18 PM on the cut, 6:12 to 6:16 PM on the joined head; second wait 100 s): released
+  1,413 -> 1,422 in the second wait.
+- THE 13 KIT PICTURES THAT STAYED THROUGH THE 100 s ARE DRAWN: the place the probe waits at (step 13,661, 300
+  steps before the ride's end) is a moment where the stored ride's own Level up hand stands (the page says
+  level_up/hand_standard, laid). Stayed: floor.iron 6.0 MB, floor.parchment 5.7, panel.frame 5.0,
+  card.frame.default 1.5, well.art 1.2, button.small.gold 0.9, button.small.iron 0.8, slot 0.65, panel.crest
+  0.2, icon.reroll, icon.hold, icon.banish, icon.skip, with the hand's words and its item pictures. Went: what
+  that hand does not draw (seal.star; longbow, relic_fletching, iron_snares, relic_reliquary, plague_mire of the
+  first hand) and three of the HUD that lie under a hand (bar.xp.track, slot.hud, icon.boss_skull). The probe's
+  place was the fault.
+SO the lowest held of a window is reached whenever a ride goes 60 to 90 s with no hand, every time: 136.1 MB
+(upright phone, the HUD alone); with a hand standing 171.9.
+
+### 3. LEVEL UP'S FIRST FRAME (finding (a) of 5:01 PM): A SECOND PAINTING, NOT THE WORDS
+The first 8 hands of the stored ride (6:16 to 6:17 PM; a run of 12 at 6:11 PM read the same), upright phone,
+each hand's first four frames timed and the page's own calls counted (fetch, createImageBitmap, the canvas's 2D
+calls, the uploads to the card, the card's draws and clears):
+  step   pictures asked   first frame   still   over   card's draws (first/still)   words: 2D ms, to the card
+   430        7            1,676         716     960        22 / 11                  9.7, 18.3 ms (39 canvases, 6.0 MB)
+   906        6            1,593         756     838        38 / 19                  2.3, 6.7 (39, 6.2)
+  1686        3            1,584         750     834        50 / 25                  1.9, 4.6 (40, 5.9)
+  2533        0              706         712      -6        27 / 27                  3.8, 4.4 (38, 5.6)
+  3730        1            1,603         772     832        74 / 37                  4.1, 6.2 (41, 6.5)
+  4673        3            1,691         811     880        68 / 34                  7.7, 9.6 (43, 6.0)
+  5515        0              772         682      90        25 / 25                  1.5, 3.3 (43, 6.2)
+  6658        0              796         731      65        34 / 34                  1.6, 5.2 (44, 5.9)
+- A hand whose cards show an item picture not yet held: the page fetches the files (assets/items/<id>.webp),
+  makes the pictures, and the door `draw()` (src/app/game.ts l.740: "A picture the screen asked the kit for as
+  it was drawn ... is waited for and the screen drawn with it") paints again: exactly twice a still frame's
+  draws and clears. That second painting is the 800 ms.
+- A hand whose pictures were all held: one painting, -6 to +90 ms over a still frame (+4 to +131 in the run of
+  12), words and composing together.
+- The words: 168 to 178 text calls and 213 to 224 measurings a hand, 38 to 44 canvases written to the card,
+  under 30 ms together here. A phone's time for them UNKNOWN.
+- CAUSE, READ: the app tells a ride with no list (src/app/game.ts l.241, world.ts l.159 to 162), so a single
+  picture is held for a ride only if a screen asked for it before; the hand asks at its first drawing. In the
+  played loop (STATED from the code, not measured) the hand stands without its pictures until they have come.
+  By NO WAIT INSIDE A RIDE that is the fault.
+- THE WORDS MADE ONCE AND KEPT would take away under 30 ms of about 1,600 here and hold 6 MB a hand. NOT MY PICK.
+- MY PICK (mailed): the app tells the ride with its list (`kit.hold('run', list)`, named to the screens app
+  builder at 4:10 PM MT); nothing more in the loader. With the switch on a listed picture costs the card nothing
+  until a hand draws it. Cost named: all 54 held unpacked off the card, about 31 MB if every one is listed
+  (3.4 MB packed); whether a phone counts that against the page UNKNOWN.
+
 ## THE CARD'S COPY FREED AT A RIDE'S TELLING, BUILT ON ONE SWITCH (Dec 4, 2026, written 5:19 PM MT, the runs added 6:08 PM MT)
 
 (The head of this entry first read 5:22 PM MT: it was written at 5:19:31 PM by the machine's clock, a time typed
