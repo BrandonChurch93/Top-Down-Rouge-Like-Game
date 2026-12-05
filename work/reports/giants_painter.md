@@ -1,5 +1,83 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, O1101: THE ONE TOP OF A BIG BODY TIGHTENED TO ITS TALLEST KEY, KEY BY KEY; THE WHOLE RUN OF 444131fb (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 11:10 PM MT of Dec 4 (2,678 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+`src/data/MANIFEST.json` does not move. The sha handed in: 444131fbae8d4b62afdea63ee0469f85f0fe4c82 (O1101, d6ed69ba8c5f5245a0548e8e296607d1ca9d8ec3, with main aad6367d97d430eb96b43568613295a3f8cc0951 by a merge); this report is the commit on top of it and changes no other file. No picture was asked, no take made, nothing under `assets-src/`, `public/assets/` or `src/world/sheets/packs.json` moves. It rides T45.
+
+### Why
+
+- The lead's mail of 9:30 PM MT: "One small thing from the mappers row O1101, in your next rev: the bars place is as built on main, so the one top of your kept test is tightened to each bodys tallest key." My reading, said in the hand-in of 10:18 PM MT as a question with my pick and built on it: it is the NUMBER that is tightened (`bodyTopL` of a big body, which the scene lifts the small bar and the numbers over), and the kept test with it. My own report of Dec 3 said the number stood loose: "The one top stands 0.388 L over the Giant's highest key, 0.512 L over the Ogre's and 0.158 L over the Captain's. It is not tightened ... until the bar's place is ruled".
+
+### What this rev holds
+
+- `src/world/bodies/big/tops.mjs` and `tops.json`: beside a part's tallest and widest frame the file now keeps EACH KEY's corners, `[up, out]` in L (a key, its outline pair, its flash shape and an elite's rim; of them the corners no other reaches both higher and farther). 18 parts; 35,286 B. `tops.mjs --check` green.
+- `src/world/bodies/big/top.ts`: `keyMotion(key, keys, elite)` gives the rows of stretch and lean the two painters can give a key, as shares of the plan's two limits, read from `big.ts` and `elite.ts` by name (`BIG_SHARES`, `ELITE_SHARES`, two lines each, no law changed). `keyTopL(part, key)` and `partTopL(part)`: the one top is the highest corner of any key under its own rows. `drawnTopL` is now `tall * cos(a) + side * sin(a)` (before: `tall + side * sin(a)`).
+- The rows, each from a named line of the painters: the death as painted; a rest and an idle key by the breath's sine through the key's own share of the round, no lean; a walk key by the bob's, with the walk's lean; the opening's first key the breath in, its second the breath out; the entry the breath; a flinch and an elite's hit the recoil easing out key by key; a tell key by its load (`tellLoad`: through key k of n between k/(n-1) and (k+1)/(n-1)), its last key never nearer its painted height than the load less the tremble; a recovery never taller than painted; an elite's strike easing out key by key; a giant's strike, a crouch, a travel and a state of a body's own both limits whole. A hit throws a body back and lower at once, so those keys hold two rows.
+- `tests/world/bodies/big/top.test.ts`: the kept test now holds all 18 bodies (before: 11) and, with no pack read, walks both painters through every state of each, hit and not, and fails where a pose lies under no row of its key, where a key is never laid, or where the one top stands over the highest key laid by more than half the squash limit's share of it (the whole share where a giant's strike decides). Red controls: every row a tenth lower is caught by the last key of a tell; the number as it stood before stands above the new one.
+
+### MEASURED: the one top, body by body (L above the ground point; `GIANTS_SAY=1 npx vitest run tests/world/bodies/big/top.test.ts tests/world/bodies/big/mark.test.ts`, 105 passed, 30 skipped for the packs not in the tree)
+
+| Body | Before | Now | Decided by | Highest key the painter lays | Over it |
+|---|---|---|---|---|---|
+| Giant Boar Raider | 2.765 | 2.381 | hook-tell-3 | 2.377 (hook-tell-3) | 0.004 |
+| Siege-Breaker Ogre | 3.461 | 2.960 | smash-tell-3 | 2.950 (smash-tell-3) | 0.010 |
+| Ironclad Captain | 2.121 | 1.964 | rally-strike-3 | 1.964 (rally-strike-3) | 0.000 |
+| Giant Gargoyle Hound | 1.821 | 1.586 | entry-3 | 1.557 (entry-3) | 0.029 |
+| Giant Battering Rammer | 2.680 | 2.363 | breaker-tell-1 | 2.328 (breaker-tell-1) | 0.035 |
+| Giant Briar Thrall | 2.594 | 2.215 | hook-tell-4 | 2.211 (hook-tell-4) | 0.004 |
+| Giant Dire Wolf | 1.615 | 1.392 | pounce-tell-1 | 1.381 (rest-1) | 0.011 |
+| Giant Barkskin Treant | 3.234 | 2.787 | slam-tell-4 | 2.778 (slam-tell-4) | 0.009 |
+| Giant Bog Drowned | 2.811 | 2.424 | cry-tell-1 | 2.397 (cry-tell-1) | 0.027 |
+| Giant Marsh Leech | 2.019 | 1.682 | cutin-tell-2 | 1.659 (cutin-tell-2) | 0.023 |
+| Giant Mire Troll | 2.758 | 2.622 | shove-strike-1 | 2.575 (shove-strike-1) | 0.046 |
+| Houndmaster | 2.294 | 1.977 | lash-tell-3 | 1.950 (lash-tell-3) | 0.027 |
+| Giant Sand Skitterer | 2.049 | 1.789 | cry-tell-3 | 1.785 (cry-tell-3) | 0.003 |
+| Giant Jackal Raider | 2.238 | 2.051 | cutin-strike-2 | 1.946 (pace-3) | 0.105 |
+| Giant Sandstone Golem | 2.906 | 2.500 | slam-tell-3 | 2.491 (slam-tell-3) | 0.008 |
+| Giant Frost Draugr | 2.945 | 2.435 | hook-tell-3 | 2.430 (hook-tell-3) | 0.005 |
+| Giant Snow Stalker | 1.511 | 1.351 | cutin-recovery-1 | 1.351 (cutin-recovery-1) | 0.000 |
+| Giant Glacial Ram | 1.944 | 1.879 | ram-strike-2 | 1.810 (ram-strike-2) | 0.069 |
+
+- The gaps of Dec 3 are now 0.004 L (the Boar, then 0.388), 0.010 L (the Ogre, then 0.512) and 0.000 L (the Captain, then 0.158).
+- By `mark.test.ts` (MEASURED, wide screen): the mark's lower edge stands 0.145 L over the Boar's highest key, 0.151 L over the Ogre's, 0.102 L over the Captain's.
+
+### NOT TIGHT, named
+
+- Where a giant's strike decides the top, the number stands over the highest key laid by 0.105 L (the Jackal), 0.069 L (the Ram) and 0.046 L (the Troll). Cause, MEASURED by a trial I did not keep: a giant's strike shows the keys its body names in its body's order (the Ogre's run of a charge, a Flanker's lunges), so a later key can stand on the strike's first tick, and a key longer than a hold shakes on to the whole limit (`big.ts`, `attackPose`); a part does not know its body's clock. A row by the key's place in the strike was refuted by the walk on the Ogre, the Wolf and the Leech and is not in the sha.
+- The other gaps, 0.035 L and under, are the hair between a row and what the walk's ticks reach (the first key of a tell leaned by a hit, the entry's keys).
+- The veteran's ring (`elite.ts`) lays flash shapes round the body and is not in the one top, and never was.
+
+### What moves with it (not measured beyond the tests named)
+
+- The scene lifts a big body's small bar and its numbers over `bodyTopL`: both stand lower over every big body than on main, by the column Before less the column Now. A stored picture of a ride with a big body in it would move; UNKNOWN whether any stored one holds one, the whole run below says whether a test saw it.
+
+### Red first (MEASURED)
+
+- The kept test of this sha on the code as it stood at 72317780e3a3cbb785310b0e776264608b52177b (the six files of `src/world/bodies/big/` set back in the tree after the whole run, the test run, the six set forward again, `git status` clean): `npx vitest run tests/world/bodies/big/top.test.ts`: 47 failed, 54 passed, 30 skipped. The old code holds no key's corners and no row of a key.
+- On the way (10:20 PM MT, a row a key and no second row): 13 failed, 92 passed; eight bodies stood looser than the test allows (the Captain 0.101 L, the Jackal 0.105 L). With the rows of this sha: 105 passed.
+
+### The whole run of 444131fbae8d4b62afdea63ee0469f85f0fe4c82 (MEASURED)
+
+- 10:31:50 to 11:09:18 PM MT, alone and niced, the tree equal to the sha (`git status` before and after: only `node_modules` untracked). Files 1,127: 1,125 passed, 2 failed. Tests 17,884: 17,772 passed, 2 failed, 6 expected fail, 89 skipped, 15 todo. 2,239.86 s. Free disk 3.9 GB of 25 GB at the start, 3.8 GB at the end.
+- THE TWO REDS, and no third: `tests/world/sheets/held.test.ts` 1 and `tests/world/sheets/passed.test.ts` 1, the pack of land 5 that is not there; ruled by the lead at 9:45 PM MT (the sheets builder writes the three rows at the join of T45). No time-limit red.
+- 89 skipped where the run of 44114d38 skipped 77: the kept test's checks against a pack skip for the parts of lands 2, 3 and 5, whose packs are not in the tree, and it now holds 18 bodies.
+- Beside it ran: reads; scratch python under /tmp/golem, niced 15 (the Golem's flinch cut again in a copy of his folder, four times a few seconds; nothing of it in the tree); no vitest, no node.
+- Before it, on d6ed69ba (MEASURED): `npx tsc --noEmit` 0; `tops.mjs --check` green, 18 parts; `npx vitest run tests/world/bodies/big`: 19 files, 436 passed, 30 skipped; `npx vitest run tests/world tests/scenes/level`: 195 files, 193 passed, 2,701 tests passed, the same two red. After the merge of main: `npx tsc --noEmit` 0.
+
+### Picks
+
+- PICK (no line of the plan gives a share of the limits to a key; `game-plan/ENEMIES-animation.md` l.29 and l.71 give the two limits): the rows are read from the painters' own lines, and the kept test fails where the painters part from them. To undo: `keyMotion` answers both limits whole for every key and the number is the old one less the cosine.
+- PICK (the same lines): the test's room over the highest key laid is half the squash limit's share of it, the whole share where a giant's strike decides. To undo: one line of the test.
+- The lead's word of 10:32 PM MT on my question of 10:18 PM MT: "Q2 O1101: YES: the top proved key by key as one number a body, a sha of its own, red first, your whole run alone, T45."
+
+### Not done
+
+- A giant's strike is not tightened past both limits whole (above).
+- The Golem's flinch take 2 with a factor a key (the lead's yes of 10:32 PM MT) is the next sha, with its own whole run.
+- Still owed: the Houndmaster's WAITING row, the regular Rammer, the Captain's ring when named; land 3's two faults; thaw's `noteBody` words; `hit.mjs`, `ring.mjs`, `state.mjs` not run since the dev page's mend.
+
 ## Dec 4, 2026, LAND 5: THE THREE GIANTS' KEYS CUT AND IN CODE; THE WHOLE RUN OF 44114d38; THE GOLEM'S FLINCH TAKE 2 NOT KEPT BY THE MEASURE (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 10:17 PM MT of Dec 4 (2,625 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
