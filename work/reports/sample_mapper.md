@@ -6,6 +6,52 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LANDRULES rev 29, handed in for T49: Fae Glamour asks the contract's shapeHits which weapon shape hits (Dec 5, 2026, 2:52 PM MT)
+
+`src/data/MANIFEST.json` not moved by me. ONE sha, pushed: agent/land-rules-door
+efdb06dc4ea8bd37de66fe0e75b83688b11d46ba, on main c2535c667522c30a533a7c697ab913909764f26d (T48, which holds
+rev 28; no file of mine moved in T48). Red 8a321d105122d45121966c2f37a64f7b1ea9c42d (4 red), mend efdb06dc;
+the trailer once on each. Mailed 2:52 PM MT.
+
+- WHAT IT HOLDS, `src/sim/enemies/glamour.ts`: `hitbox(state, ctx, sh)` is a carried weapon's slot AND the
+  contract's `shapeHits(state, ctx, sh)` (src/sim/contract/shapes.ts; the lead's ruling of 4:39 AM MT on the
+  mapper's row O580; the contract's sha 461e781b, in T48). The rule's own guesses are gone: the phase read,
+  the capsule of no width, GLAMOUR_FLIGHT_NO_HIT and its export. `weaponTouched` stays the one reader of
+  state.shapes and now takes the ctx.
+- PICK (1; ENEMIES-behaviours.md l.597, "a swept rider weapon hitbox"; l.594, "a rider or weapon touch pops
+  it"): the slot test stays beside the door. A mutation line's shape is the mount's and pops no copy though
+  the door says it hits (the weapons' builder's word, 1:22 PM MT: the door answers TRUE for a line's area
+  that acts on every body in it). To undo: the left side of the `&&`. No time limit raised.
+- TESTS (mine): tests/sim/enemies/glamour.weapon.test.ts, 6 new (a live shape the weapons call no box pops
+  nothing; the weapons are asked of the state and the very shape of the list; a line of no width the weapons
+  call a box pops; a flight of any weapon of the data the weapons call a box pops; a line's shape pops
+  nothing though the door says yes; with no door a live shape pops and one in its tell does not). Removed,
+  because the list they held is gone: the thread of no width, the three of "a flight that hits nothing", the
+  real-loop "a flight the rule leaves out hits nothing". tests/sim/enemies/glamour.giant.loop.test.ts asks
+  the same reader in place of the list.
+- MEASURED, the whole run ALONE, 1:42:13 to 2:50:48 PM MT: npm test exit 0; 1,374 files (1,374 passed, 0
+  failed); 22,485 tests (22,363 passed, 0 failed, 101 skipped, 6 expected fail, 15 todo); 4,059 s; build 0;
+  tsc 0. Beside it: two git ls-remote and three reads of its log. Disk 9,611 MB free after it.
+- MEASURED before the run: tests/sim/enemies and tests/sim/contract, 201 files, 4,159 passed, 1 skipped; the
+  stored rides (tests/sim/integration/stored-rides, tests/sim/boss/warlord-stored-rides, tests/bots/replays,
+  tests/sim/director/walls-ride, tests/sim/boss/run-stop), 5 files, 22 passed, 1 todo, 0 red: no stored ride
+  moved.
+- MEASURED on a local join with agent/weapons 4319bef676c241f3c004908a479e9e6dcc0707f4 (the weapons' fill of
+  the door; the join never pushed, deleted): tsc 0; 65 files, 702 passed (my glamour and formation files, the
+  weapons' shape_hits, the contract's, three stored-ride files). NOT RUN: a whole run on the join; a browser.
+- THE WILD HUNT FAULT (the weapons' builder, 1:22 PM MT, STATED by him: a Wild Hunt dive in flight popped a
+  copy, since my list named the Storm Falcons alone): cured only where this sha and 4319bef6 stand on one
+  head. STATED, held by no test of mine: the weapons' own test names the dive; mine holds that the rule
+  obeys the door.
+- ON MAIN ALONE the door is unfilled and the contract reads the phase, so a falcon in flight and a Blight
+  Curse thread pop a copy that rev 28 let stand. QUESTION to the lead with my pick: land this in the same
+  round as 4319bef6; if that sha slips, hold mine. UNKNOWN until the lead rules.
+- OPEN ROWS: O1506 (a flail's ball inside one tick); O1509 (the plain-Ram fallback over-count); the boss
+  builder's ring-wall row (left this round by the lead); a field between its beats pops a copy (now the
+  door's word, not mine).
+- MY MACHINE: a fresh clone at 1:22 to 1:26 PM MT (the disk had fallen to 440 MB after T48's assets; the old
+  clone held 12 GB of packs); gc off. Lost by it: a local scratch branch never pushed.
+
 ## LANDRULES rev 28, handed in for T48 with a whole run that is NOT green: the giant's Ram counted to its end; rev 27 on T47's main (Dec 5, 2026, 11:27 AM MT)
 
 `src/data/MANIFEST.json` not moved by me. Two shas, both pushed, each holding main
