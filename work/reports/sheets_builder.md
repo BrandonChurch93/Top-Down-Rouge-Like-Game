@@ -12,6 +12,100 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## T49: THE BORDER AT 2 PX, THE WARCHIEF PACKED, THE MENUS' TWO PICTURES, THE DOOR JOINS THE SCENE'S LIST; AND LAND 1 WITH EVERY BODY PAINTED (the lead's mails of 1:19, 1:50 and 2:04 PM MT, Dec 5; written 2:13 PM MT, clock read, while the whole run rides alone; its result is in the hand-in mail and the section above this one when it is written)
+
+Branch `agent/world-sheets-t49`, sha **9112b759d859e73b6f65410a1ad0f008ff4fadd7** (pushed), on main c2535c66 (T48): 9f9452f9 (the menus' pictures) + merges of the giants' f925f736 and the knight's painter's 5bbb9062 and 723191b7 + 9112b759.
+
+WHAT IT HOLDS
+
+- THE MENUS' TWO PICTURES (O1501 to O1503): `public/assets/pictures/` (`pack.json`, `knight.webp` 710 by 501 lossless 208,128 B, `land1.webp` 1672 by 941 lossy 90 671,308 B), made by `pipeline/art/pictures.mjs` inside `npm run art` from `assets-src/pictures/recipe.json`; names `picture.knight`, `picture.LA1`; 1,422,840 and 6,293,408 B once loaded, counted with the menus' files. A row at the end of ASSETS.md for the byte copy of approved LA1. PACK.md, The menus' pictures.
+- A FAULT OF MINE FOUND AND CURED ON THE WAY: `encodeWebpLossy` named a variable `method` that did not exist; no lossy sheet had been written before the land's picture, so no test had met it. Now `LOSSY_METHOD = 6`, and the land's picture is written through it.
+- THE BORDER IS 2 PX (the lead's ruling of 1:50 PM MT on my pick of 1:47 PM): `FILTER_REACH = 1`, `PAD = 2 * FILTER_REACH` in `pipeline/art/pack.mjs`; the tests read `PAD` by name. PACK.md, The border, holds the why, the figures, the old 4 named as the planning's pick (pack_atlas.py l.25, l.76), and how to undo.
+- `tests/world/sheets/border.test.ts` holds the reason: the border is twice the reach or more AND the door's own load asks linear filtering and no mipmaps for every sheet of the shared pack and of a level's land. Taken red by hand twice (PAD = FILTER_REACH: 2 tests red; the door entering with mipmaps: 1 test red) and put back.
+- THE SEAM PROOF: `node src/world/sheets/dev/border.mjs` (with `border.py`), facts in `pipeline/art/proof/border.json`, the sheet `pipeline/art/proof/Dusk Knight - a frame's edge at 800 percent with no border, 2 px and 4 px, the closest view above and the widest ring below - 2320x872.jpg`.
+- THE WARCHIEF PACKED (the giants' f925f736: `body-la1-skull-banner-warchief` 84 frames 11,632,640 B, `body-la1-warchief-standard` 8 frames 933,888 B), Castellan Vane with the knight's painter's keys of 723191b7 (33,841,152 B; 36,503,552 B at 4 px before the three keys were cut anew).
+- THE DOOR JOINS THE SCENE'S LIST: `WorldDoor.enter(level, shown?)`, `Shown = { look, form, picture? }`, `groupsOf(json, level, shown)`, `partsOfShown` (`src/world/sheets/levels.ts`, `src/world/index.ts`); tests in `tests/world/sheets/groups.test.ts`. `pipeline/art/dev/levels.mjs` makes LEVELS.tsv with the director's own `levelBodies` (`shownOf`), until the scene's `levelLooks` (agent/scene-t49 f58369b8) is in main.
+
+MEASURED (Dec 5, 2026, on 9112b759's tree before it was committed; `npm run art` EXIT 0; `npm run art -- --check` whole: 54 parts, 4 packs, 33 sheets, 2,560 frames, 44,695,714 B; `node pipeline/art/dev/levels.mjs --write`; `node src/app/doorways/picture-memory.mjs` PASS)
+
+| What | At 4 px (same tree, vane 5bbb9062) | At 2 px (vane 5bbb9062) | At 2 px, the sha (vane 723191b7) |
+| --- | --- | --- | --- |
+| Land 1 once loaded (1,930 frames, 26 sheets) | 187,681,936 B | 175,414,416 B | 174,849,168 B |
+| Land 1's base | 31,394,960 B | 29,985,936 B | 29,985,936 B |
+| LA1.10, the heaviest level | 149.7 MB | 139,353,232 B | 138,787,984 B |
+| The shared pack (232 frames, 1 sheet) | 13,926,400 B | 13,172,736 B | 13,172,736 B |
+| The ledger's peak of 300 MB | 301.8, FAIL | 290.7 | 290.1 (the base 71.9) |
+| The iPad's played peak of 290 MB | 263.0 | 252.6 | 252.1 (113.3 beside the land) |
+
+la4 23,543,808 B, la5 22,446,080 B. THE FIRST LOAD's bytes, STATED from the files on disk, not from a page's requests: LA1.1 asks 10 sheets of land 1, 16,439,526 B, and its pack.json, 893,223 B (the land whole is 33,371,718 B in 26 files); the shared pack's one sheet 3,686,208 B and its pack.json 92,739 B. The menus' pictures (882,094 B with their pack.json) are asked by no code of this rev.
+
+THE SEAM PROOF, MEASURED (the machine's own Chromium 156.0.8078.48 at /opt/pplx-chromium/chrome named by SHOWCASE_BROWSER, software drawing; the Playwright Chromium was deleted for disk earlier in the day and nothing was installed; the test part in the real level, seed 20261202, tick 1800, the four windows by the closest view 0.67 and the widest ring 1.25; 71 to 189 pictures of the test pack a view):
+
+| Window, view | 4 against 8 px (the floor) | 2 against 4 px | No border against 2 px (the red control) |
+| --- | --- | --- | --- |
+| wide, closest | 23 px, 1 of 255 | 43 px, 1 | 315 px, 33 |
+| wide, widest | 3, 1 | 7, 1 | 182, 30 |
+| iPad, closest | 19, 1 | 21, 1 | 758, 32 |
+| iPad, widest | 33, 1 | 23, 1 | 299, 39 |
+| upright phone, closest | 15, 1 | 21, 1 | 998, 36 |
+| upright phone, widest | 29, 1 | 22, 1 | 368, 29 |
+| sideways phone, closest | 16, 1 | 16, 1 | 578, 48 |
+| sideways phone, widest | 56, 1 | 49, 1 | 303, 54 |
+
+Read: 2 px differs from 4 px by no more than 4 px differs from 8 px (one step of 255 on a few dozen pixels of a whole picture: a frame lies at another place of another sheet, and the read rounds there); a pack with no border is told from it in every view. NOT MEASURED: a card that is not software drawing; the real packs at 2 beside 4; the upright phone's own ring (`boss_camera_phone_portrait_max_zoom_out` is 1.00; the proof used the wider 1.25 in every window, which is the harder read).
+
+THE QUICK LISTS on the pack (before the whole run): `npx vitest run tests/world/sheets tests/doorways tests/world/bodies/big`: 58 files; 846 passed, 1 failed, 18 skipped. `tsc --noEmit` 0 errors (after a JSDoc of `tableOf` that the first tsc named). `npm run marks` PASS, 907 pictures.
+
+THE ONE RED, NOT MINE TO CURE: `tests/doorways/picture-forecast.test.ts` l.200 (the prober's) counts every look of kind `enemy` of land 1's pack as a body of the plan's list: 21 expected, 20 got. The Warchief's standard is a part of its own, form `part`. The forecast itself reads it right (PICTURE-MEMORY.tsv: "bodies of the pack the plan's list does not name, body-la1-warchief-standard, 8 frames, 0.6 MB"). Red on any tree that packs f925f736. The prober agreed at 2:10 PM (his stamp) that it is his: a commit of that file alone on c2535c66, at about 2:40 PM. My pick, mailed to the lead: the whole run started 2:10 PM on 9112b759 and names this red as it is.
+
+THE CLOSER VIEW (the lead's 1:50 and 2:04 PM): the pack stays at 98.53 px a L. The knight and his horse are cut for `field_zoom_start` read by name (DV64 26e5bcf2, in the trial's rides head, not in main c2535c66), so at 1.00 the pack is today's byte for byte. T50, not this sha. MEASURED in a scratch root at 0.75 and the 4 px border: +1.39 MB in the shared pack (the whole pack at 131.38 px a L would put the peak near 375.9 MB). STATED by area, not packed: 0.83 about +0.8 MB, 0.67 about +2.2 MB.
+
+THE TOUGHER FORM, SETTLED BY THREE MAILS (2:13 to 2:18 PM by their stamps): the knight's painter's f1a21e59 named his two new parts' look with the form `tougher` (the bodies' builder's O1438). The door, the level's list and the scene know a tougher form as form `regular` in the picture 2 (PACK.md, A body's form). The knight's painter changes his two part.json; the bodies' builder's line gains `picture?: number` with his tougher reader, and I then make `groupOfLine` read it. OWED BY ME for T50: `groupOfLine(json, kind, look, form, picture?)`.
+
+LAND 1 WITH EVERY BODY PAINTED, AT THE 2 PX BORDER (the lead's item 4; STATED: read from the rosters, the level table and the pack on disk; no build)
+
+How it is read: a level's groups are the door's (`needsOf` joined to the director's `levelBodies`). A built group stands at its MEASURED size in the pack of 9112b759. An unbuilt one at MY ESTIMATE: the Rookery Gargoyle 1.2 MB, the Carrion Crow-Swarm 0.6 MB, the Camp Looter 0.9 MB (47 frames each by the prober's forecast, at 0.7, 0.55 and 0.7 L, as sheets at today's fill; the built regulars of 46 frames are 0.57 to 1.60 MB); the Fox Plunder-Rider 12.5 MB (108 frames in his part.json at 1.85 L) and the Powder-Badger 10.0 MB (84 frames at 1.85 L), by the built bosses' 0.10 to 0.14 MB a frame at 2 px (neither has been packed in scratch yet: owed before they are packed); the Battlement Gargoyle 14.6 MB (the bodies' builder's about 16 MB at 4 px, less the 9% the Warchief lost at 2 px). The ledger beside a land is 151.3 MB (the peak 290.1 less LA1.10's 138.8); the iPad held 113.3 MB beside its land.
+
+| Level | Fights | Built today, MB | Unbuilt it will hold | With all painted, MB | Ledger of 300 | iPad of 290 |
+| --- | --- | --- | --- | --- | --- | --- |
+| LA1.1 | Giant Boar Raider, Siege-Breaker Ogre | 73.0 | none | 73.0 | 224.3 | 186.3 |
+| LA1.2 | Giant Gargoyle Hound, Quarrelmaster | 87.6 | none | 87.6 | 238.9 | 200.9 |
+| LA1.3 | Siege-Breaker Ogre, Fox, Powder-Badger | 85.7 | Fox 12.5, Badger 10.0 | 108.2 | 259.5 | 221.5 |
+| LA1.4 | Quarrelmaster, Giant Battering Rammer, Battlement Gargoyle | 92.0 | Battlement 14.6, Rookery 1.2 | 107.8 | 259.1 | 221.1 |
+| LA1.5 | Powder-Badger, Battlement Gargoyle, Siege-Breaker Ogre | 87.3 | Badger 10.0, Battlement 14.6, Rookery 1.2, Crows 0.6 | 113.7 | 265.0 | 227.0 |
+| LA1.6 | Fox, Quarrelmaster, Warchief | 95.5 | Fox 12.5, Rookery 1.2, Crows 0.6, Looter 0.9 | 110.7 | 262.0 | 224.0 |
+| LA1.7 | Battlement Gargoyle, Fox, Powder-Badger | 78.6 | Battlement 14.6, Fox 12.5, Badger 10.0, Rookery, Crows, Looter 2.7 | 118.4 | 269.7 | 231.7 |
+| LA1.8 | Warchief, Siege-Breaker Ogre, Quarrelmaster | 106.2 | Rookery, Crows, Looter 2.7 | 108.9 | 260.2 | 222.2 |
+| LA1.9 | Powder-Badger, Battlement Gargoyle, Warchief | 91.2 | Badger 10.0, Battlement 14.6, Rookery, Crows, Looter 2.7 | 118.5 | 269.8 | 231.8 |
+| LA1.10 | Warchief+ at 5:00, Siege-Breaker Ogre+ at 10:00, Castellan Vane at 15:00 | 138.8 | Rookery, Crows, Looter 2.7 | 141.5 | 292.8 | 254.8 |
+
+The built groups at 2 px, MB: battering-rammer 2.26, boar-raider 0.57, boar-raider-elite 7.90, brigand-crossbowman 1.04, brigand-crossbowman-elite 4.77, brigand-quarrelmaster 4.36, castellan-vane 33.84 (his pike row is in the base), gargoyle-hound 0.68, gargoyle-hound-elite 5.49, giant-battering-rammer 11.04, giant-boar-raider 9.18, giant-gargoyle-hound 6.72, houndmaster 10.16, ironclad-captain 8.55, ogre-knight 3.03, ogre-knight-elite 9.86, siege-breaker-ogre 10.65, siege-sapper 0.61, skull-banner-warchief 11.63, warchief-standard 0.93, warhorn-herald 1.60; the base 29.99.
+
+What the table leaves out, each named:
+- THE TOUGHER FORMS (from LA1.6 on). A tougher part has its regular's keys and size, so where the door loads it in the place of the plain one the level's sum does not move. But an event's body wears the plain picture on a tougher level too (the scene hands the further picture to the form `regular` alone): the Boar Raider, the Gargoyle Hound and the Warhorn Herald come as events on LA1.6 to LA1.10, so once those three have tougher parts both stand: about +2.9 MB on those levels. LA1.10 then about 144.4 MB, the ledger 295.7.
+- THE CLOSER VIEW: +1.39 MB beside every level at 0.75. The ledger on LA1.10 then about 297.1 of 300.
+- More menus' pictures, more item icons, a second land's picture: each is beside every level.
+- My estimates of six unbuilt groups (41.8 MB together) are no measure; three of them are on LA1.10 with 2.7 MB only, so LA1.10's figure rests almost wholly on measured groups, and LA1.7 and LA1.9 rest most on estimates.
+
+So with every body painted LA1.10 stays the heaviest level and the 300 MB of the ledger is what binds, not the iPad's 290 (35 MB of room there): 292.8 of 300 at best, 297.1 with the tougher forms and the closer view, on estimates that can be off by more than the 2.9 MB left.
+
+DO I AGREE THAT THE DOOR LETTING A DEAD BOSS'S GROUP GO AND BRINGING THE NEXT IS THE CURE LA1.10 NEEDS: YES. On LA1.10 the three fights' groups are 57.1 MB of the 138.8 (Warchief with his standard 12.57, the Ogre 10.65, Vane 33.84). Holding one fight's group at a time, the level's heaviest moment is Vane's: 115.6 MB today, 118.3 with the three unbuilt regulars, so the ledger near 269.6 of 300 and the iPad near 231.6. The other levels fall too (LA1.7 and LA1.9 to about 96 MB each by the estimates). ONE CONDITION, UNKNOWN to me and the rules' builder's to say: the ledger may count the lighter figure only if the rules never have two fights' bodies alive at once. If a boss of 5:00 can still live at 10:00, both groups stand and the worst case is today's.
+
+MY PICK OF WHO BUILDS WHICH PIECE FOR T50:
+- The door (mine): a level's list split in what stands the level long and what each fight brings; `enter(level, shown)` loads the standing groups and the FIRST fight's; a new call lets a fight's group go and brings the next one's, answering when it is decoded; the same call twice asks for nothing; a group whose body still lives is never let go (the caller says who lives). LEVELS.tsv gains the level's heaviest moment beside its whole sum.
+- The scene (the scene's builder): says when a fight's last body and its parts are off the field (the death played, the body gone), and which fights' bodies live.
+- The app (the screens' and app's builder, `WorldBoot` of src/app/world.ts): calls the door at a pause the player already has: the chest or the reward after a boss, so the decode of the next group (Vane: three sheets of 2048, 33.84 MB) is under a screen that stands still. The next fight is minutes away (5:00, 10:00, 15:00), so nothing waits on it.
+- The rules (the enemies' builder): the answer whether two fights' bodies can live at once, by the plan's line.
+- The ledger and the played check (the prober): the land's row reads the level's heaviest moment where the rules give the condition; the iPad's played check rides LA1.10 through all three fights and names the peak.
+
+NOT DONE in this sha: the closer-view cut (T50); `ahead` with the scene's list; the app's caller handing the list; `groupOfLine` with a picture; fx-keg (the effects' painter has not handed in); the Fox and the Powder-Badger packed in scratch.
+
+NOT RUN at the time of writing: the whole `npm test` (running alone since 2:10 PM), `npm run build`, the played check (the prober's), `npm run kit` (never mine).
+
+A WORD ON MY OWN STAMPS: three mails of mine to the other builders and one to the lead in this stretch carry clocks I did not read at sending (2:13, 2:15 and 2:18 PM); the machine's clock read 2:10 PM at the whole run's start and 2:13 PM after the last of them. They were stamped up to five minutes ahead. The times in this file are read.
+
+DISK: 1,109 MB free at 2:13 PM MT.
+
 ## T48: THE CHILD IS HANDED IN AND TAKEN; THE TRIAL MAKES THE PACK AT THE JOIN; THE SECOND CHILD IS STOPPED (the lead's mails of 11:09, 11:15, 11:19, 11:24 and 11:37 AM MT, Dec 5; written 11:42 AM MT, clock read; 3529 working minutes since 12:53 AM Dec 3; free disk 993 MB)
 
 - HANDED 11:36 AM, TAKEN by the lead 11:37 AM: agent/world-sheets-t48-child bd5e7705a3864b17a5bf231a39a43b357b6d32d9. The pack was made on the giants' 35c75fac.
