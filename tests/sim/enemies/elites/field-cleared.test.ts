@@ -248,6 +248,10 @@ const spoken = (ride: Ride, events: SimEvent[]): string[] => events.flatMap((e) 
 function withdrawsClean(name: string, form: string, phase: 'tell' | 'live', alone = false, noDenial = false): void {
   const ride = rideTo(name, alone);
   const stood = until(ride, form, phase, `a ${form} of his in its ${phase}`);
+  // A thing that lingers on the ground prints the contract's word 'patch' (types.ts, DANGER_MARK_KINDS), a pool
+  // of the Troll's wake and a snag alike, on the real loop too, where the land's rule is laid by the module's
+  // own follow-up: a copy of its own footprint, from the tick its tell began.
+  if (form === 'pool' || form === 'patch') expect(stood.mark, `the ${form} prints its footprint's word`).toEqual({ kind: 'patch', shape: stood.shape, from: stood.tellAt });
   const before = said(marks(ride));
   if (noDenial) {
     expect(ride.asked, 'a way out was asked on the way to it: the rider answers in this ride').toBeGreaterThan(0);
