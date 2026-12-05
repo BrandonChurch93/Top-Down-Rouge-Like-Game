@@ -9,7 +9,8 @@
 // file (tests/ui/fit/limit-files.ts), none stands on vitest's own.
 import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
-import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, said, lineOfSaid, SAID_LETTERS, driverNote, softwareCard, AROUND, middle, aroundOf, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, smallOf, sortOf, tailOf, wordsOf, wordsShown, type Asked, type Made, type Seen, type Sent } from './programs-made.mjs';
+import { layoutWindow, referenceSize, TOUCH_FAMILIES } from '../../src/ui/window-rule';
+import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, said, lineOfSaid, SAID_LETTERS, driverNote, softwareCard, AROUND, middle, aroundOf, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, scaleOf, smallOf, SMALL_SIDE, sortOf, tailOf, wordsOf, wordsShown, type Asked, type Made, type Seen, type Sent } from './programs-made.mjs';
 
 /** A stand-in of the card: its three calls answer what they were given, and count. */
 function card(): { scope: Record<string, unknown>; gl: Record<string, (...a: unknown[]) => unknown>; calls: string[] } {
@@ -161,6 +162,33 @@ describe('the small copy of a window', () => {
   it('is a whole number of pixels each way and never larger than the window', () => {
     expect(smallOf({ width: 1001, height: 2003 }, 250)).toEqual({ width: 125, height: 250 });
     expect(smallOf({ width: 300, height: 200 }, 900)).toEqual({ width: 300, height: 200 });
+  });
+
+  // FOUND Dec 5, 2026, 11:43 AM MT on the built page: `--window=ipad` rode nothing ("its small copy of 240 by 180 is
+  // of the family sideways_phone"): a small copy told at one pixel a point is a small WINDOW IN POINTS, and the
+  // rule gives the iPad's family only from a scale up (LR515, `ipad_from`). The copy keeps the window's points.
+  it('keeps the window\'s points: its pixels of a point are the window\'s, made smaller as its sides are', () => {
+    expect(scaleOf({ width: 2000, height: 1000 }, { width: 200, height: 100 }, 2)).toBeCloseTo(0.2, 12);
+    expect(scaleOf({ width: 1000, height: 2000 }, { width: 100, height: 200 }, 3)).toBeCloseTo(0.3, 12);
+    expect(scaleOf({ width: 300, height: 200 }, { width: 300, height: 200 }, 2)).toBe(2);
+  });
+
+  it('is of its window\'s family by the window rule, for every touch family, where a copy at one pixel a point is not the iPad\'s', () => {
+    const none = { top: 0, right: 0, bottom: 0, left: 0 };
+    for (const family of TOUCH_FAMILIES) {
+      const ref = referenceSize(family);
+      const win = { width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt };
+      const small = smallOf(win, SMALL_SIDE);
+      const kept = layoutWindow({ name: null, ...small, deviceScale: scaleOf(win, small, ref.pxPerPt), touch: true, insets: none });
+      expect(kept.family, family).toBe(family);
+    }
+    // The fault found: at one pixel a point a family's copy is another family's (the iPad's, by the rule's own word).
+    const lost = TOUCH_FAMILIES.filter((family) => {
+      const ref = referenceSize(family);
+      const small = smallOf({ width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt }, SMALL_SIDE);
+      return layoutWindow({ name: null, ...small, deviceScale: 1, touch: true, insets: none }).family !== family;
+    });
+    expect(lost.length).toBeGreaterThan(0);
   });
 });
 
