@@ -186,22 +186,32 @@ export const RALLIED_LOOK = 'rallied';
 // PICKS of the pennant, every one a share (of the overhead mark's size, of the body's radius, of a turn, of
 // a colour's way to another): no length, speed or time of the game stands here.
 export const PENNANT = {
-  /** l.417 "a small ragged pennant above it"; the size is an overhead status mark's (BALANCE-feel.md l.161): the cloth's length, of that size; its height at the staff, of its length; the staff, of that size. */
-  cloth: 0.8, high: 0.6, staff: 0.9,
+  /**
+   * l.417 "a small ragged pennant above it"; the size is an overhead status mark's (BALANCE-feel.md l.161): the cloth's length, of that size; its height at the staff, of its length; the staff, of that size.
+   * THE FLAG (the mapper's row O1416, pennants in a knot reading as white clutter; the lead's ruling of Dec 5, 2026, 4:33 AM MT on the sheet
+   * `assets-src/fx-banner/proof/Dusk Knight - Pennants in a knot the game and one cure flag nothing built - 2 windows - main 739c642a - 2240x2010.png`:
+   * "YES, TAKE IT ... no smaller than this in any window"): the cloth, the staff and the lozenges at three quarters of what they were
+   * (0.8, 0.9 and 0.42 before), and the staff in the cue's graphite. To undo: those three and staffLight 0.5.
+   */
+  cloth: 0.6, high: 0.6, staff: 0.675,
   /** The staff's foot over the body's place, in its radius (a painted body's head stands higher than its circle: STATUS.stunned.above), and behind its middle the way it looks. */
   above: 1.5, behind: 0.35,
   /** "ragged": the cloth is two tongues, the upper the whole length and `upper` of the height, the lower `lowerLong` of the length, hung `lowerAt` of the height down. */
   upper: 0.7, lowerLong: 0.62, lowerAt: 0.38,
   /** The cloth swings by this much of a turn, once in so many of the marks' beats. */
   swing: 0.035, beats: 1,
-  /** RULED 5 "a lighter staff": the staff's colour, this far from the cue's graphite to the plan's bone-white; its width, of the cue's dark edge. */
-  staffLight: 0.5, staffWide: 0.8,
+  /**
+   * The staff's colour, this far from the cue's graphite to the plan's bone-white; its width, of the cue's dark edge. RULED 5 asked "a lighter
+   * staff" and it stood at 0.5; THE FLAG (above; the lead: "The staff in the cue's graphite read by name: YES, that one, not the bodies' edge
+   * colour") sets it to none of the way: the graphite itself, NEUTRAL.outer (game-plan/GAME-PLAN-settings.md l.120), so a knot's staffs add no pale paint.
+   */
+  staffLight: 0, staffWide: 0.8,
   /** RULED 5 "a paler cloth": the cloth's colour, this far from the outline's warm bone to the plan's bone-white; the graphite round it, of the cue's dark edge (the sheet's cloth carried 0.8 and read as a letter). */
   clothPale: 0.6, clothEdge: 0.5,
   /** RULED 6 (l.428 "one harmless bone pulse"): in the pulse the cloth stands this much longer at its start and its colour goes this far toward white. */
   swell: 0.45, white: 0.7,
-  /** RULED 6 "over the cloth with larger lozenges": `motes` bone lozenges rise from the staff's top, each `mote` of the mark's size (the sheet's carried 0.28), parted by `apart` of it, climbing `rise` of it over the pulse and going out at its end; the outer ones climb `lag` less. */
-  motes: 3, mote: 0.42, apart: 0.5, rise: 0.9, lag: 0.25,
+  /** RULED 6 "over the cloth with larger lozenges": `motes` bone lozenges rise from the staff's top, each `mote` of the mark's size (the sheet's carried 0.28), parted by `apart` of it, climbing `rise` of it over the pulse and going out at its end; the outer ones climb `lag` less. THE FLAG: three quarters of the 0.42 it was. */
+  motes: 3, mote: 0.315, apart: 0.5, rise: 0.9, lag: 0.25,
 } as const;
 
 /** The numbers of the data the pennant needs beside the marks', read by name in index.ts. */

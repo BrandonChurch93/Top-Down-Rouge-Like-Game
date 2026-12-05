@@ -400,6 +400,8 @@ try {
       const w = await open(name);
       await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
       await w.page.evaluate(() => window.effectsDev.deaths());
+      /** The ticks of the hits a guard halved, in the view (O234: a still with a guarded hit in view). */
+      const guards = [];
       const kills = [];
       /** The ticks of the field's small lights in the view, by look (--rings' pieces in the real level). */
       const lights = {};
@@ -412,6 +414,7 @@ try {
         last = got.g;
         // a place of the window as it was when the list was asked: near enough for a search (the still says what it shows)
         for (const d of got.d) if (d.type === 'kill' && d.inView) kills.push(d.tick);
+        for (const d of got.d) if (d.type === 'hit' && d.guarded && d.inView) guards.push(d.tick);
         for (const d of got.d) if (d.type !== 'kill' && d.type !== 'hit' && d.inView) (lights[d.type] ??= []).push(d.tick);
       }
       // the tick with the most deaths in the `--young` ticks before it (the search's own window, default 12)
@@ -427,6 +430,12 @@ try {
       const rideEnd = await w.page.evaluate(() => window.effectsDev.rideEnd());
       if (replay) console.log(`effects still: ${name}: the ride ${rideAs[name]}; the run's end here: ${JSON.stringify(rideEnd)}; the file's own end: ${JSON.stringify(replay.end ?? null)}`);
       console.log(`effects still: ${name}: ridden to tick ${last.tick} (${last.end}), ${kills.length} deaths about the view; the ticks with the most young deaths: ${said.map((b) => `${b.tick} (${b.n})`).join(', ')}`);
+      {
+        const by = {};
+        for (const t of guards) by[t] = (by[t] ?? 0) + 1;
+        const most = Object.entries(by).sort((x, y) => y[1] - x[1] || Number(x[0]) - Number(y[0])).slice(0, 10);
+        console.log(`effects still: ${name}: guarded hits about the view: ${guards.length}; the ticks with the most: ${most.map(([t, n]) => `${t} (${n})`).join(', ')}; the first: ${guards.slice(0, 10).join(', ')}`);
+      }
       for (const [look, ticks] of Object.entries(lights)) console.log(`effects still: ${name}: ${look}: ${ticks.length} in the view; the first: ${ticks.slice(0, 12).join(', ')}${look === 'gem' ? `; the last: ${ticks.slice(-6).join(', ')}` : ''}`);
       // the Smite's hits: every tick with its count, into a file (the rays' sheet picks its ticks there)
       for (const kind of ['smite', 'bigHit']) {

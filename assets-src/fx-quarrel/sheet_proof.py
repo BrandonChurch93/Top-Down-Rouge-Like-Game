@@ -149,7 +149,18 @@ def measure_flight(still, bare, shot, px, shadow_rgb):
         # the missile without its tail: the tail is a blend (no pixel of it is far from the floor in every channel); the body and its lines are whole paint
         far = np.abs(s.astype(int) - b.astype(int)).max(axis=2)
         # the rule's word is `a drawn pixel of the shot`: for the fit a pixel is drawn where the still differs from the bare one AT ALL (the dark rim over a dark floor differs by less than what the eye's mask asks: seen Dec 5, 4.0 px read where 3.0 is drawn); the shadow's own box is left out
-        drawn = (np.abs(s.astype(int) - b.astype(int)).sum(axis=2) > 0) & ~sh
+        # the shadow is not of the shot, but the DARK RIM is, and where a flight stands over its own shadow (flying down the
+        # picture, one step old: its lead forward is its height up) the colour test took the rim for shadow: MEASURED Dec 5,
+        # 4.0 px for 3.2 allowed, by that mistake alone. A pixel of the rim's own colour, whole (within 12 a channel of the
+        # dark colour this crop shows most), is a drawn pixel of the shot wherever it lies.
+        changed = np.abs(s.astype(int) - b.astype(int)).sum(axis=2) > 0
+        darks = s[changed & (s.astype(int).sum(axis=2) <= 110)]
+        if len(darks):
+            vals, counts = np.unique(darks, axis=0, return_counts=True)
+            rim = np.abs(s.astype(int) - vals[counts.argmax()].astype(int)).max(axis=2) <= 12
+        else:
+            rim = np.zeros_like(changed)
+        drawn = changed & ~(sh & ~rim)
         away = ndimage.distance_transform_edt(~drawn)
         disk = np.hypot(*np.mgrid[y0:y1, x0:x1][::-1] - np.array([dx, dy])[:, None, None]) <= r
         out['fitFarthestPx'] = round(float(away[disk].max()), 2) if disk.any() else None
@@ -157,6 +168,34 @@ def measure_flight(still, bare, shot, px, shadow_rgb):
         out['fitWantedPx'] = round(setting('shot_fit_tolerance_L') * px, 2)
         out['box'] = [x0, y0, x1, y1]
     return out, piece, shadow, (x0, y0)
+
+
+def lines_across(still, bare, shot, px):
+    """The two lines across the shaft of a flight along the row: over the columns about the missile's middle, the pixels
+    of the bright colour and of the dark rim's on each side of the shaft. A pixel counts for a line where it is that
+    line's colour whole (within 10 a channel of the colour the still itself shows most); blended ones are said apart."""
+    dx, dy = shot['drawnPx']
+    r = int(np.ceil(shot['r'] * px)) + 6
+    x0, y0 = int(dx) - 3, int(dy) - r
+    s, b = still[y0:y0 + 2 * r, x0:x0 + 7].astype(int), bare[y0:y0 + 2 * r, x0:x0 + 7].astype(int)
+    own = np.abs(s - b).sum(axis=2) > 0
+    cols = s[own]
+    def most(mask):
+        vals, counts = np.unique(cols[mask], axis=0, return_counts=True)
+        return vals[counts.argmax()]
+    bright_rgb = most(cols[:, 0] >= 240)
+    dark_rgb = most(cols.sum(axis=1) <= 110)
+    is_bright = (np.abs(s - bright_rgb).max(axis=2) <= 10) & own
+    is_dark = (np.abs(s - dark_rgb).max(axis=2) <= 10) & own
+    blend_bright = (np.abs(s - bright_rgb).max(axis=2) <= 60) & own & ~is_bright
+    mid = dy - y0
+    rows_ = np.arange(s.shape[0])[:, None] + 0.5
+    up, down = np.broadcast_to(rows_ < mid, is_bright.shape), np.broadcast_to(rows_ >= mid, is_bright.shape)
+    med = lambda mask: float(np.median(mask.sum(axis=0)))
+    return {'brightRgb': '#%02x%02x%02x' % tuple(int(v) for v in bright_rgb), 'darkRgb': '#%02x%02x%02x' % tuple(int(v) for v in dark_rgb),
+            'brightPx': [med(is_bright & up), med(is_bright & down)], 'brightBlendedPx': [med(blend_bright & up), med(blend_bright & down)],
+            'darkPx': [med(is_dark & up), med(is_dark & down)], 'columns': int(s.shape[1]),
+            'wantedBrightPx': max(1, round(setting('shot_rim_bright_L') * px)), 'wantedDarkPx': max(2, round(setting('shot_rim_dark_L') * px))}
 
 
 def body_core(piece, s, b, way, dx, dy, x0, y0, px):
@@ -219,7 +258,7 @@ def main():
                 assert (a != b).any(), (window, what, why, 'equal pixel for pixel')
             s0 = ffirst['seen']['shots'][0]
             got, piece, shadow, (x0, y0) = measure_flight(first, bare, s0, px, shadow_rgb)
-            fm = {'way': what, 'first': {'travelledL': round(s0['travelled'], 4), 'drawnWantedPx': s0['drawnPx'], 'heightL': round(s0['drawn']['height'], 4), 'sideL': round(s0['drawn']['side'], 4), **got}}
+            fm = {'way': what, 'first': {'travelledL': round(s0['travelled'], 4), 'drawnWantedPx': s0['drawnPx'], 'heightL': round(s0['drawn']['height'], 4), 'sideL': round(s0['drawn']['side'], 4), 'leadL': round(s0['drawn'].get('lead', 0), 4), **got}}
             if piece.any():
                 yy, xx = np.nonzero(piece)
                 along, across, strong = body_core(piece, first[y0:, x0:][:piece.shape[0], :piece.shape[1]], bare[y0:, x0:][:piece.shape[0], :piece.shape[1]], s0['way'], s0['drawnPx'][0], s0['drawnPx'][1], x0, y0, px)
@@ -240,6 +279,26 @@ def main():
             fm['settled'] = settled
             m['flights'][what] = fm
             cells.append((what, bare, first, allf, game, fall, ffirst))
+        # THE TWO LINES across the shaft of the settled flight along the row: the pixels of the bright colour and of the dark rim's, a side
+        frow, rowstill = load(folder, facts, 's1-row')
+        _, rowbare = load(folder, facts, 's1-row-bare')
+        m['lines'] = lines_across(rowstill, rowbare, frow['seen']['shots'][1], px)
+        # THE THREE LOOKS along the row: the lines hugging the painted quarrel alone, the same with the fit's ring, the code arrow of the first sheet
+        m['looks'] = {}
+        lookcells = []
+        for look, tail in (('fitted', ''), ('hugged', '-hugged'), ('code', '-code')):
+            fl_, st_ = load(folder, facts, f's1-row{tail}')
+            ff_, fi_ = load(folder, facts, f's1-row-first{tail}')
+            assert (st_ != rowbare).any() and (fi_ != rowbare).any(), (window, look, 'equal to the bare still')
+            fits, seen_ = [], []
+            for s in fl_['seen']['shots'] + ff_['seen']['shots'][:1]:
+                g, pc, sh, _o = measure_flight(st_ if s in fl_['seen']['shots'] else fi_, rowbare, s, px, shadow_rgb)
+                if g.get('fitFarthestPx') is not None:
+                    fits.append(g['fitFarthestPx']); seen_.append(g['fitFarthestSeenPx'])
+            m['looks'][look] = {'fitFarthestPx': max(fits), 'fitFarthestSeenPx': max(seen_), 'fitWantedPx': round(setting('shot_fit_tolerance_L') * px, 2), 'passes': bool(max(fits) <= setting('shot_fit_tolerance_L') * px),
+                                'unlikeFittedPx': int((st_ != rowstill).any(axis=2).sum())}
+            lookcells.append((look, st_, fl_))
+        assert m['looks']['hugged']['unlikeFittedPx'] > 0 and m['looks']['code']['unlikeFittedPx'] > 0, (window, 'two looks are equal pixel for pixel')
         # THE GLINT
         m['glint'] = []
         gl = []
@@ -262,7 +321,7 @@ def main():
             gl.append((row, lit, unlit, bodyf))
         assert any(r['paintedPx'] > 0 for r in m['glint']), (window, 'no still holds a glint')
         out['windows'][window] = m
-        rows.append((window, m, cells, gl, man))
+        rows.append((window, m, cells, gl, man, lookcells))
         print(window, json.dumps(m)[:3000])
     # ON THE PALEST AND THE DARKEST FLOOR
     floors = []
@@ -322,12 +381,12 @@ def main():
             floors.append((tag, window, fm, bare, fl, game, per))
             print(tag, window, json.dumps(fm))
     os.makedirs(os.path.join(HERE, 'proof'), exist_ok=True)
-    json.dump(out, open(os.path.join(HERE, 'proof', 'quarrel-measured.json'), 'w'), indent=1)
+    json.dump(out, open(os.path.join(HERE, 'proof', 'quarrel-painted-measured.json'), 'w'), indent=1)
     f, small = font(19), font(15)
     made = []
     # SHEET 1: the release and the glint, a row a window, at 100 percent and at 300
     Z = 3
-    for window, m, cells, gl, man in rows:
+    for window, m, cells, gl, man, lookcells in rows:
         px = m['pxPerL']
         cw, ch = int(2.4 * px), int(1.8 * px)
         gx, gy = man['groundPx']
@@ -340,7 +399,7 @@ def main():
             cols.append((f'S1, flying {what}: the first step', first, ffirst['seen']['shots'][0]['drawnPx']))
         sheet = Image.new('RGB', (max(PAD + len(cols) * (cw * Z + PAD), 2300), 130 + ch * Z + 90), BG)
         d = ImageDraw.Draw(sheet)
-        d.text((PAD, PAD), f'O1398, the Crossbowman\'s SIGHT GLINT on W3 and his QUARREL LEAVING THE BOW on S1, {NAMES.get(window, window)}, {px:.1f} px a L, at 300 percent. A sheet, by code alone: nothing built in the game, no take, 0 bytes.', font=f, fill=INK)
+        d.text((PAD, PAD), f'O1398, the Crossbowman\'s SIGHT GLINT on W3 and his QUARREL LEAVING THE BOW on S1, {NAMES.get(window, window)}, {px:.1f} px a L, at 300 percent. THE MISSILE IS PAINTED (one take of fx-quarrel, kept); the two lines and the tail are code. A sheet: nothing built in the game.', font=f, fill=INK)
         d.text((PAD, PAD + 28), f'Main {main_sha}; the body and release.json of the knight\'s painter {bodies_sha}; {m["rideAs"] or "a stored ride"}; tick {m["tick"]}. The dev page shows the living Crossbowman nearest the knight in the act and lays stand-in shots as the rules lay them.', font=small, fill=DIM)
         r = m['release']
         d.text((PAD, PAD + 50), f'MEASURED on these stills: the outermost drawn pixel of the bow\'s front end (its dark outline with it) stands {r["frontForwardL"]} L forward, {r["frontUpL"]} L up of his ground point; release.json says {r["wantedForwardL"]}, {r["wantedUpL"]} on the key; the point laid, turned with the body\'s lean on {r["key"]} ({r["tiltRad"]} rad), lies {r["offsetPx"][0]:+g}, {r["offsetPx"][1]:+g} px from that pixel (0 wanted).', font=small, fill=INK)
@@ -357,10 +416,10 @@ def main():
                 said = [f'glint {g["w"]}x{g["h"]} px, {g["paintedPx"]} px painted', f'its middle {g["offsetPx"][0]:+g}, {g["offsetPx"][1]:+g} px from the sight\'s point (0 wanted)', f'contour contrast, 10th percentile: {g["contourP10"]}:1 ({"pass" if g["contourP10"] >= GAUGE else "FAIL"} of {GAUGE:g}:1)']
             if i >= 2:
                 fm = m['flights'][cells[i - 2][0]]['first']
-                said = [f'one step flown ({fm["travelledL"]} L): height {fm["heightL"]} L, beside its ground point {fm["sideL"]:+g} L', f'missile {fm["missilePx"]} px; its middle {fm.get("middleOffAcrossPx", "?")} px off the rule\'s line (0 wanted)', f'fit: the disk\'s farthest pixel {fm.get("fitFarthestPx")} px from paint ({fm.get("fitWantedPx")} allowed)']
+                said = [f'one step flown ({fm["travelledL"]} L): height {fm["heightL"]} L, {fm["leadL"]:+g} L ahead of its ground point along its way, {fm["sideL"]:+g} L beside it', f'missile {fm["missilePx"]} px; THE SLIDE: its middle {fm.get("middleOffAcrossPx", "?")} px off its way\'s line through the place the rule gives (0 wanted)', f'fit: the disk\'s farthest pixel {fm.get("fitFarthestPx")} px from paint ({fm.get("fitWantedPx")} allowed)']
             for k, line in enumerate(said):
                 d.text((x, 130 + ch * Z + 8 + k * 20), line, font=small, fill=INK)
-        path = os.path.join(HERE, 'proof', f'Dusk Knight - O1398 Crossbowman sight glint and quarrel leaving the bow, {window}, 300 percent - main {main_sha} - {sheet.width}x{sheet.height}.png')
+        path = os.path.join(HERE, 'proof', f'Dusk Knight - O1398 Crossbowman sight glint and PAINTED quarrel leaving the bow, {window}, 300 percent - main {main_sha} - {sheet.width}x{sheet.height}.png')
         sheet.save(path, optimize=True)
         made.append(path)
     # SHEET 2: the flights at 100 percent, a row a window: along the row, up, down, each beside the game's today
@@ -368,7 +427,7 @@ def main():
     for part in range(0, len(rows), 2):
         rows2 = rows[part:part + 2]
         tiles = []
-        for window, m, cells, gl, man in rows2:
+        for window, m, cells, gl, man, lookcells in rows2:
             px = m['pxPerL']
             gx, gy = man['groundPx']
             for what, bare, first, allf, game, fall, ffirst in cells:
@@ -383,7 +442,7 @@ def main():
         sheet = Image.new('RGB', (max(PAD * 3 + 2 * wmax, 1900), H), BG)
         d = ImageDraw.Draw(sheet)
         d.text((PAD, PAD), 'O1398, the QUARREL IN FLIGHT at 100 percent: three moments of one flight in one still, along the row, up and down the picture. LEFT the sheet\'s look, RIGHT what the game lays today.', font=f, fill=INK)
-        d.text((PAD, PAD + 28), f'Main {main_sha}; bodies {bodies_sha}. The keys only mirror: his bow points along the row whatever way he shoots (the lead\'s word of 2:43 AM MT: judged on this sheet). By code alone, nothing built.', font=small, fill=DIM)
+        d.text((PAD, PAD + 28), f'Main {main_sha}; bodies {bodies_sha}. The keys only mirror: his bow points along the row whatever way he shoots (the lead\'s word of 2:43 AM MT: judged on this sheet). The missile is the painted piece of fx-quarrel; lines and tail by code; nothing built in the game. B: laid from the release point turned about the bow\'s hub by the aim. C: the bright line never fewer whole pixels than the plain dark rim.', font=small, fill=DIM)
         d.text((PAD, PAD + 50), LINE, font=small, fill=DIM)
         y = 120
         for window, what, a, g, m in tiles:
@@ -397,9 +456,37 @@ def main():
             sheet.paste(Image.fromarray(a), (PAD, y + 44))
             sheet.paste(Image.fromarray(g), (PAD * 2 + wmax, y + 44))
             y += max(a.shape[0], 60) + 64
-        path = os.path.join(HERE, 'proof', f'Dusk Knight - O1398 quarrel in flight along the row, up and down, {' and '.join(r[0] for r in rows2)}, 100 percent - main {main_sha} - {sheet.width}x{sheet.height}.png')
+        path = os.path.join(HERE, 'proof', f'Dusk Knight - O1398 PAINTED quarrel in flight along the row, up and down, {' and '.join(r[0] for r in rows2)}, 100 percent - main {main_sha} - {sheet.width}x{sheet.height}.png')
         sheet.save(path, optimize=True)
         made.append(path)
+    # SHEET 4: the three looks along the row at 100 and 300 percent, a row a window
+    Z = 3
+    cw, ch = 150, 80
+    sheet = Image.new('RGB', (max(PAD + 3 * (cw + cw * Z + PAD * 2), 2100), 150 + len(rows) * (ch * Z + 110) + 10), BG)
+    d = ImageDraw.Draw(sheet)
+    d.text((PAD, PAD), 'O1398, THE FIT of the painted quarrel: the same settled flight along the row under three looks, at 100 and at 300 percent. Nothing built in the game.', font=f, fill=INK)
+    d.text((PAD, PAD + 28), f'Main {main_sha}; bodies {bodies_sha}. FITTED: the two lines hug the painted outline and also stand as a ring whose outer edge is shot_fit_tolerance_L inside the disk. HUGGED: the hugging lines alone. CODE: the arrow of the first sheet, no painted piece (the stand-in where no piece is cut).', font=small, fill=DIM)
+    d.text((PAD, PAD + 50), 'MEASURED on each still (BALANCE-feel.md l.202): the farthest point of the collision disk, lifted to the missile\'s middle, from a drawn pixel of the shot (missile, lines, tail), over the three settled flights and the first step; shot_fit_tolerance_L allowed. The stills are proved unlike pixel for pixel.', font=small, fill=INK)
+    d.text((PAD, PAD + 72), LINE, font=small, fill=DIM)
+    for j, (window, m, cells, gl, man, lookcells) in enumerate(rows):
+        y = 150 + j * (ch * Z + 110)
+        ln = m['lines']
+        d.text((PAD, y - 22), f'{NAMES.get(window, window)}, {m["pxPerL"]:.1f} px a L. THE LINES across the shaft (C), above and below it: bright {ln["brightPx"]} px whole and {ln["brightBlendedPx"]} blended ({ln["wantedBrightPx"]} by shot_rim_bright_L alone); dark rim {ln["darkPx"]} px ({ln["wantedDarkPx"]} by shot_rim_dark_L).', font=small, fill=INK)
+        for i, (look, arr, fl_) in enumerate(lookcells):
+            x = PAD + i * (cw + cw * Z + PAD * 2)
+            sx, sy = fl_['seen']['shots'][1]['drawnPx']
+            x0, y0 = max(0, min(arr.shape[1] - cw, int(sx - cw / 2))), max(0, min(arr.shape[0] - ch, int(sy - ch / 2)))
+            tile = Image.fromarray(arr[y0:y0 + ch, x0:x0 + cw])
+            sheet.paste(tile, (x, y))
+            sheet.paste(tile.resize((cw * Z, ch * Z), Image.NEAREST), (x + cw + 6, y))
+            lk = m['looks'][look]
+            for k, line in enumerate((f'{look.upper()}: the disk\'s farthest point {lk["fitFarthestPx"]} px from paint',
+                                      f'({lk["fitWantedPx"]} allowed): {"PASSES" if lk["passes"] else "FAILS"}',
+                                      f'unlike the fitted still on {lk["unlikeFittedPx"]} px' if look != 'fitted' else 'the sheets\' look')):
+                d.text((x, y + ch + 6 + k * 19), line, font=small, fill=INK)
+    path = os.path.join(HERE, 'proof', f'Dusk Knight - O1398 PAINTED quarrel the fit under three looks, {len(rows)} windows, 100 and 300 percent - main {main_sha} - {sheet.width}x{sheet.height}.png')
+    sheet.save(path, optimize=True)
+    made.append(path)
     # SHEET 3: the palest and the darkest floor, the four windows, at 100 percent
     if floors:
         cw, ch = 300, 150
@@ -422,7 +509,7 @@ def main():
             for k, line in enumerate((f'{tag.upper()} floor, level LA{fm["level"]}, {NAMES.get(window, window)}', f'{fm["pxPerL"]:.1f} px a L; floor {p["floorOf255"]:g} of 255', f'this flight: 10th percentile {p["p10"]}:1, median {p["median"]}:1',
                                       f'all {fm["flights"]} flights, worst: {fm["worstP10"]}:1 within 2 px ({"all pass" if fm["allPass"] else "NOT all"})', f'{fm["worstP10Lines"]}:1 within its two lines, {fm["linesPx"]} px ({"all pass" if fm["allPassLines"] else "NOT all"})', f'fit farthest {fm["fitFarthestPx"]} px ({fm["fitWantedPx"]} allowed); ' + (f'shadow {p["shadowW"]}x{p["shadowH"]} px' if p["shadowW"] else 'its shadow lies under its tail'))):
                 d.text((x, y + ch + 6 + k * 19), line, font=small, fill=INK)
-        path = os.path.join(HERE, 'proof', f'Dusk Knight - O1398 quarrel in flight on the palest and the darkest floor, four windows, 100 percent - main {main_sha} - {sheet.width}x{sheet.height}.png')
+        path = os.path.join(HERE, 'proof', f'Dusk Knight - O1398 PAINTED quarrel in flight on the palest and the darkest floor, four windows, 100 percent - main {main_sha} - {sheet.width}x{sheet.height}.png')
         sheet.save(path, optimize=True)
         made.append(path)
     for path in made:
