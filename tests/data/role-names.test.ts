@@ -6,14 +6,15 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { landRuleAttackNumber, settingNumber, settings, views } from '../../src/data';
-import type { LandRuleAttackCard, LandRuleAttackMeasure, SettingName } from '../../src/data';
+import { behaviourAttackHas, behaviourAttackNumber, landRuleAttackNumber, settingNumber, settings, views } from '../../src/data';
+import type { BehaviourAttackCard, BehaviourAttackMeasure, LandRuleAttackCard, LandRuleAttackMeasure, SettingName } from '../../src/data';
 import settingsProvenance from '../../src/data/provenance/settings.json';
 import viewsProvenance from '../../src/data/provenance/views.json';
 
 type NameProv = { field: string; read: string; file: string; line: number };
 const prov = settingsProvenance as unknown as Record<string, { file: string; line: number; source: string; words: string; nameIsAPick?: string; nameIsThePlans?: string } | undefined>;
 const vprov = viewsProvenance as unknown as {
+  behaviourAttacks: { file: string; cards: Record<string, { names: Record<string, NameProv> }>; behaviourField: { name: string; lines: Record<string, { line: number; cards: string[] }> } };
   landRuleAttacks: { cards: Record<string, { names: Record<string, NameProv> } | undefined> };
 };
 const figures = (t: string) => (t.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
@@ -74,5 +75,41 @@ describe('an enemy\'s mirror', () => {
     expect(settingNumber(dead)).toBeLessThan(1);
     expect(settings[hold].unitInValue).toBe(hold.slice(hold.lastIndexOf('_') + 1));
     expect(settingNumber(hold)).toBeGreaterThan(0);
+  }, READS_MADE_DATA_MS);
+});
+
+// The Plunderer's burst (game-plan/ENEMIES-behaviours.md l.488, the role's own line): the two times stand under
+// the plan's own names and the distance that starts it is a key of the role's card (src/sim/enemies/plunderer.ts
+// l.20, "the body runs with no burst until it does").
+describe('the Plunderer\'s burst', () => {
+  const burst = 'plunderer_burst_s' as SettingName, rest = 'plunderer_burst_rest_s' as SettingName;
+  const role = Object.entries(vprov.behaviourAttacks.behaviourField.lines).find(([, l]) => planLine(vprov.behaviourAttacks.file, l.line).includes(marked(burst)));
+
+  it('stands in one line of the plan, the role\'s own, and that line gives its cards the distance that starts it', () => {
+    expect(role, 'no behaviour\'s line bears the burst').toBeDefined();
+    const [, line] = role!;
+    holdsPlansName(burst);
+    holdsPlansName(rest);
+    expect(prov[burst]!.line).toBe(line.line);
+    expect(prov[rest]!.line).toBe(line.line);
+    for (const card of line.cards as BehaviourAttackCard[]) {
+      const within = 'burstWithin_L' as BehaviourAttackMeasure;
+      expect(behaviourAttackHas(card, within), card).toBe(true);
+      const p = vprov.behaviourAttacks.cards[card]!.names[within]!;
+      expect(p.field).toBe(vprov.behaviourAttacks.behaviourField.name);
+      expect(p.line).toBe(line.line);
+      expect(figures(planLine(p.file, p.line))).toContain(behaviourAttackNumber(card, within));
+    }
+  }, READS_MADE_DATA_MS);
+
+  it('runs shorter than it rests, and the tougher tier rests a shorter time (the card\'s Changes: "shortens")', () => {
+    const [, line] = role!;
+    expect(settingNumber(burst)).toBeGreaterThan(0);
+    expect(settingNumber(burst)).toBeLessThan(settingNumber(rest));
+    for (const card of line.cards as BehaviourAttackCard[]) {
+      const tougher = behaviourAttackNumber(card, 'tougher_burstRest_s' as BehaviourAttackMeasure);
+      expect(tougher).toBeGreaterThan(0);
+      expect(tougher).toBeLessThan(settingNumber(rest));
+    }
   }, READS_MADE_DATA_MS);
 });

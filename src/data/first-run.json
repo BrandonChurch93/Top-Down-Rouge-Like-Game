@@ -295,6 +295,8 @@
       "lord_hp_land_mult",
       "mark_paint_outset_L",
       "offscreen_arrows",
+      "plunderer_burst_rest_s",
+      "plunderer_burst_s",
       "rider_body_radius_L",
       "rider_hurt_radius_L",
       "route_probe_directions",

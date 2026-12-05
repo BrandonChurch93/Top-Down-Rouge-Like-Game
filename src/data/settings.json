@@ -4701,6 +4701,20 @@
     "unitInValue": "MB",
     "value": 300
   },
+  "plunderer_burst_rest_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.80 s",
+    "unitInValue": "s",
+    "value": 2.8
+  },
+  "plunderer_burst_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.70 s",
+    "unitInValue": "s",
+    "value": 0.7
+  },
   "post_boss_dip": {
     "cell": "30, 0.6",
     "kind": "number",

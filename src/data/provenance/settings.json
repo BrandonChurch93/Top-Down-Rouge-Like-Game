@@ -9664,6 +9664,30 @@
     },
     "words": "A written ledger of picture memory, with a danger line at about 300 MB"
   },
+  "plunderer_burst_rest_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 488,
+    "nameIsThePlans": "the plan's own name: how long the Plunderer runs, at the least, between two bursts, in code marks in the Plunderer's opening words (game-plan/ENEMIES-behaviours.md l.488); the tougher tier's shorter rest is the key tougher_burstRest_s of the card Back Kick, Plunderer (l.500); the Plunderer's hand asks the settings for it by this name (src/sim/enemies/plunderer.ts l.45)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 154
+    },
+    "words": "Run for at least `plunderer_burst_rest_s` 2.80 s"
+  },
+  "plunderer_burst_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 488,
+    "nameIsThePlans": "the plan's own name: how long the Plunderer's burst of Sprint runs, in code marks in the Plunderer's opening words (game-plan/ENEMIES-behaviours.md l.488); it stands in no setting table, and the Plunderer's hand asks the settings for it by this name (src/sim/enemies/plunderer.ts l.44: the body runs with no burst until the data names it)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 153
+    },
+    "words": "can Sprint for `plunderer_burst_s` 0.70 s"
+  },
   "post_boss_dip": {
     "also": [
       {
