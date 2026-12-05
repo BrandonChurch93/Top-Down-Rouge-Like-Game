@@ -2,6 +2,31 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 4, 2026, 10:11 PM MT: DV47, the view `runnerStrongerSpill`: what the stronger Runner's own card spills as it recovers, by land; on main e72159e3 (T43 landed)
+
+MOVES src/data/MANIFEST.json: data set 4a7e7e6b96764731cf319e87f77d0b8f3520b92d965912aecd586c26be4216d6 (before, DV46: c3806d43db8c1acad837e150093b2448d58c543cf01c38be113b73402ab7cc70).
+
+THE HAND-IN: b548b68e520c5e8e215c35bc6f89b8d30208437c, for T44 in the place of DV46 (mailed 10:11 PM, before the lead's cut of 10:15 PM). Its line over DV46's report commit 82057c88: 9fb72e455be866caf7e5e5411d94194d73efac3c (the view) and b548b68e (merge of origin/main e72159e37b65f10ae78241cfa8d759b338da1fe3, no conflict). Trailer once on each (MEASURED).
+
+- WHY. src/sim/boss/runner.ts l.70 holds `CART_COINS = { 1: 'fox.cart_thump.coins' }` typed by hand and l.308 gives `coins: 0` for every other land when the kit card R4 recovers (MEASURED by reading, on main e72159e3). The kit card says "thumps down, spilling extra coins" (game-plan/ENEMIES-bosses.md, the Recovery of R4) and gives no count; each land's Runner card gives it. The data had no place where a consumer could read which setting that is by land.
+- WHAT IS BUILT: pipeline/lib/runnerstrongerspill.mjs (reader), pipeline/runner-stronger-spill.where.tsv (the words looked for: rows kit, label, named, each, same), its block in pipeline/lib/build.mjs, the type and the accessor `runnerStrongerSpill(land)` in pipeline/lib/indexts.mjs (made into src/data/views.ts), a paragraph of pipeline/README.md, pipeline/tests/runnerstrongerspill.test.mjs (4 tests), tests/data/runner-stronger-spill.test.ts (4 tests, limit 60,000 ms each).
+- WHAT THE VIEW HOLDS (MEASURED, src/data/views.json): card R4, field Recovery (found by the words of the row `kit`, no code typed), order LA1 to LA8, and by land the names of settings, never a number:
+  - LA1 `fox.cart_thump.coins` (boss card l.181), LA4 `goldthief.sledge_thump.coins` (l.194): the sentence has two subjects that "each" drop; the name at the subject's place in the round brackets is taken.
+  - LA5 `sled.fishtail.coins` (l.164), LA6 `tithe_rider.whip.coins` (l.163), LA7 `horsethief.coffer_thump.coins` (l.198), LA8 `chariot.lid_slam.coins` (l.203): the one name in the brackets after "the stronger form's".
+  - LA2 `hart.spill.coins` and `hart.spill.pouches` (l.172, "Shrine Swing recovery uses the same spill."), LA3 `smuggler.spill.coins` and `smuggler.spill.pouches` (l.173, "Sea-Chest Swing recovery uses the same spill."): `same` true; the attack is checked to stand beside R4 in a row of the Runner's own tables.
+- A FAULT OF MY READER FOUND BY THE BUILD, cured before the commit: the words "the stronger form's" open the sentence with a capital on lands 5, 7 and 8; the first build stopped by name on LA5 l.164. The words of the row `named` are now looked for without regard to the case of letters, and the test holds a sentence of each kind.
+- ADDITIVE (MEASURED against a7b6fc99 by comparing the files): views 51 to 52; no other view's value or provenance changed; settings 1,274 and strings 803 unchanged; src/data/views.ts gains one interface, one entry of the views type and one function; no export renamed; `npm run data` 0 differing; 194 node tests pass, 0 fail.
+- RED FIRST (MEASURED 8:49:30 PM): the node file failed with ERR_MODULE_NOT_FOUND; the vitest file failed ("Cannot read properties of undefined (reading 'order')").
+- WHOLE RUN ALONE on b548b68e, 9:33:05 to 10:10:53 PM MT, niced; beside it only the reading of two mails and one line appended to my notes: 1,126 files, 1,125 passed, 1 failed; 17,766 tests: 17,663 passed, 3 failed, 6 expected fail, 79 skipped, 15 todo; 2,225.16 s. data:check OK (99 files), plan-values 0, touch-wordings current, tsc 0, build 0, hostcheck PASS.
+  - The one red file: tests/ui/words-made.test.ts, 3 tests (la1-1-all-seed-0, la1-1-none-seed-0, la1-1-none-seed-3, window ipad), each "expected '51ca9190…' to be '4a7e7e6b…'": the stored rides carry main's data set. Any rev that moves the data set reds it until the rides are made anew on the join (the lead, 9:30 PM, of DV46).
+  - tests/world/sheets/held.test.ts and passed.test.ts are green on this main (they were red on the bare cut of t43).
+- THROWN AWAY: a whole run on 9fb72e45 (before the merge of main), 8:53:51 to 9:31:45 PM MT: 1,124 files, 1,121 passed, 3 failed (words-made, held, passed: the bare cut's). I worked beside it: at 8:58 PM I deleted 1.5 GB of old scratch under /tmp (fresh3, fresh4, fresh5, fresh6, fresh10, dtree, dv17tree, old21) on the lead's word of 8:57 PM. It is not the hand-in's run.
+- THE DISK (MEASURED, df): 11 GB free of 25 after the run. My DV46 run ended 8:43:05 PM, inside the lead's window of 0 B free (8:42 to 8:43:40 PM); it ended with the expected reds alone, build 0 and hostcheck PASS, so it stands by the lead's own rule.
+- Addendum 029 (kit/addenda/029-the-pale-line-of-a-danger-mark.md): none ("No setting is made"; the lead, 9:30 PM: no row owed).
+- PICKS: 0 new.
+- MAILED: the lead (hand-in, 10:11 PM); the boss roles builder (the view, the gap at runner.ts l.70 and l.308, that lands 2 and 3 spill pouches too); the mapper.
+- NOT DONE: runner.ts is unchanged (the roles' builder's). STATED only: whether "the same spill" of lands 2 and 3 also means the health spill's scatter; the card says no more. The kit builder's line of 10:02 PM (ASSETS.md holds the rows of KIT 21 and KIT 23 three times each) is not yet looked at.
+
 ## Dec 4, 2026, 8:44 PM MT: DV46, the two words of the way back on the view of a land that did not load, as marked picks, on the cut of trial/t43; and what was taken back
 
 MOVES src/data/MANIFEST.json: data set c3806d43db8c1acad837e150093b2448d58c543cf01c38be113b73402ab7cc70 (before, DV45 and the cut: 51ca9190b72ed0083b78e8dff02190c5e8e7d1b4d1490f01a4f98c28b34143a4). Against the cut (MEASURED by comparing the made files): text.json 2 strings added, 0 changed, 0 gone (803); settings as they were (1,274); no export renamed.
