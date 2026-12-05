@@ -61,13 +61,24 @@ let origin = '';
 const git = (cwd: string, ...words: string[]) => execFileSync('git', words, { cwd, encoding: 'utf8', env: { ...process.env, GIT_NO_LAZY_FETCH: '1' }, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 /** Whether a clone holds the blob of a path of its HEAD, asked without fetching. */
 const holds = (clone: string, path: string) => spawnSync('git', ['cat-file', '-e', `HEAD:${path}`], { cwd: clone, env: { ...process.env, GIT_NO_LAZY_FETCH: '1' } }).status === 0;
+/**
+ * The environment of the test's own preparing steps, which must fetch: the caller's with GIT_NO_LAZY_FETCH taken
+ * out. The made clone's first checkout fetches README.md's blob by the way, and a run that exports the word (the
+ * gate rides its whole length with it) could not make the clone. What is under test keeps the word (`git` and
+ * `holds` above, and the tools' own calls).
+ */
+function preparing(): NodeJS.ProcessEnv {
+  const env = { ...process.env };
+  delete env.GIT_NO_LAZY_FETCH;
+  return env;
+}
 /** A clone of the made remote that holds no blob but README.md's: research/, game-plan/ and other/ are not checked out. */
 function clone(name: string) {
   const to = join(dir, name);
-  execFileSync('git', ['clone', '--quiet', '--filter=blob:none', '--no-checkout', `file://${origin}`, to], { stdio: 'ignore' });
+  execFileSync('git', ['clone', '--quiet', '--filter=blob:none', '--no-checkout', `file://${origin}`, to], { env: preparing(), stdio: 'ignore' });
   git(to, 'config', 'gc.auto', '0');
   git(to, 'sparse-checkout', 'set', '--no-cone', '/README.md');
-  execFileSync('git', ['checkout', '--quiet'], { cwd: to, stdio: 'ignore' });
+  execFileSync('git', ['checkout', '--quiet'], { cwd: to, env: preparing(), stdio: 'ignore' });
   return to;
 }
 
@@ -88,6 +99,19 @@ beforeAll(() => {
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 describe('the named paths of a commit, held by a clone that fetched no blob', () => {
+  it('makes its clone in a run that exports GIT_NO_LAZY_FETCH=1, as the gate\'s whole run does', () => {
+    const before = process.env.GIT_NO_LAZY_FETCH;
+    process.env.GIT_NO_LAZY_FETCH = '1';
+    try {
+      const c = clone('word');
+      expect(existsSync(join(c, 'README.md'))).toBe(true);
+      expect(holds(c, 'README.md')).toBe(true);
+      expect(holds(c, `${C.folder}/styles.json`)).toBe(false);
+    } finally {
+      if (before === undefined) delete process.env.GIT_NO_LAZY_FETCH;
+      else process.env.GIT_NO_LAZY_FETCH = before;
+    }
+  });
   it('lists the blobs of the named paths and says which the clone lacks, fetching none', () => {
     const c = clone('list');
     const { entries, fault } = entriesOf(c, 'HEAD', C.needs);

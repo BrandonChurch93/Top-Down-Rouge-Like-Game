@@ -255,7 +255,7 @@ function parted(lay: Lay, px: number, py: number, qx: number, qy: number, rx: nu
 }
 
 /** A triangle with its right corner at f: two with two equal sides, their points at the middle of the side from a to b. */
-function right(lay: Lay, fx: number, fy: number, ax: number, ay: number, bx: number, by: number, least: number): void {
+export function right(lay: Lay, fx: number, fy: number, ax: number, ay: number, bx: number, by: number, least: number): void {
   if (Math.abs((ax - fx) * (by - fy) - (bx - fx) * (ay - fy)) / 2 <= least) return;
   const mx = (ax + bx) / 2;
   const my = (ay + by) / 2;
@@ -264,7 +264,7 @@ function right(lay: Lay, fx: number, fy: number, ax: number, ay: number, bx: num
 }
 
 /** A triangle with two equal sides, its point at p. */
-function equalSided(lay: Lay, px: number, py: number, qx: number, qy: number, rx: number, ry: number): void {
+export function equalSided(lay: Lay, px: number, py: number, qx: number, qy: number, rx: number, ry: number): void {
   const mx = (qx + rx) / 2;
   const my = (qy + ry) / 2;
   const high = Math.hypot(px - mx, py - my);

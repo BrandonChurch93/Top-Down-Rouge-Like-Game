@@ -296,8 +296,11 @@ export const splitter: Hand = {
     });
   },
 
-  hold(): void {
-    // One hazard, the module's to shift (ai.hz); a child's grace runs on.
+  hold(_state: State, _ctx: Ctx, e: Enemy): void {
+    // One hazard, the module's to shift (ai.hz). A child's rise and its grace are clocks of the child and
+    // stand with it (BALANCE-build.md l.94, LR80; the lead's ruling of Dec 5, 2026, 4:49 AM MT).
+    const play = playOf(e);
+    if (play.child && play.bornAt >= 0) play.bornAt += 1;
   },
 
   leave(state: State, _ctx: Ctx, e: Enemy): void {

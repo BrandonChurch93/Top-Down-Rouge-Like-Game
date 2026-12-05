@@ -1,0 +1,230 @@
+{
+ "why": "The lead's ruling of Dec 5, 2026, 4:02 AM MT on the card's own line (game-plan/boss-cards/LA1-borderland-keep.md l.50): the crossbow WITH BOTH FOREARMS is one layer that turns at the shoulder; the body under it has no bow and no arms; the crank turns inside the level layer's four frames (see `crank`).",
+ "body": {
+  "sheet": "t1_body.png",
+  "figures": [
+   "cal",
+   "body"
+  ]
+ },
+ "bow": {
+  "sheet": "t1_arms.png",
+  "figures": [
+   "cal",
+   "bow"
+  ],
+  "placed": "where the layer's crossbow lies best over the scale figure's own (the right 70 percent of the layer matched over the scale figure by cut-layers.py; the shoulder cap is left out of the match because the scale figure's mantle covers it)",
+  "matchShare": 0.7,
+  "pivot": "the middle of the shoulder cap's green cloth (the green of the layer's left 40 percent), found by cut-layers.py",
+  "capShare": 0.4,
+  "line": {
+   "said": "the middle bolt of the five, in the layer's own pixels on the tool's sheet, picked by eye on a grid: where it leaves the stock and its tip. The lane's mark is laid from the tip along this line.",
+   "from": [
+    510,
+    175
+   ],
+   "tip": [
+    723,
+    149
+   ]
+  }
+ },
+ "breaks": "it STANDS at -30, 0 and 30: man and bow read as one and the bow lies on its lane. At 60 down the line still reads as an aim, but the crank stands up over his shoulder like a stick. It BREAKS at -60 and -90: the stock covers his hood and his face, and at -90 he holds the bow over his head like a banner. It BREAKS at 90: the bow hangs down across his own legs and its mouth is at his boots. No angle between 30 and 60 was laid either way: where a painted aim must take over is not yet found.",
+ "bowUp": {
+  "sheet": "t2_aim_up.png",
+  "figures": [
+   "cal",
+   "whole",
+   "bow"
+  ],
+  "placed": "where the layer's crossbow lies best over the whole man it was lifted off (the right 70 percent of the layer matched over the sheet's second figure by cut-layers.py), that man's boots on the canvas' foot; it turns about the level layer's pivot",
+  "capShare": 0.4,
+  "line": {
+   "said": "the middle of the row of bolts, in the layer's own pixels on the tool's sheet, picked by eye on a grid: the middle of the row of iron clips where the bolts leave the stock, and the middle of the heads' tips.",
+   "from": [
+    372,
+    113
+   ],
+   "tip": [
+    450,
+    33
+   ]
+  },
+  "faults": "FOUR bolt heads, not five (counted on the grid), as on the first take. The crank is in the layer, hanging from the bow's back end under the arm.",
+  "matchShare": 0.7,
+  "firstTake": "t1_aim_up.png (four heads, no crank, the bow's head 154 px across on the canvas): not in use since the second take."
+ },
+ "bowDown": {
+  "sheet": "t2_aim_down.png",
+  "figures": [
+   "cal",
+   "whole",
+   "bow"
+  ],
+  "placed": "where the layer's crossbow lies best over the whole man it was lifted off (the right 70 percent of the layer matched over the sheet's second figure by cut-layers.py), that man's boots on the canvas' foot; it turns about the level layer's pivot",
+  "capShare": 0.4,
+  "line": {
+   "said": "the middle bolt of the five, in the layer's own pixels on the tool's sheet, picked by eye on a grid: where it leaves the stock's iron clip, and its tip.",
+   "from": [
+    297,
+    270
+   ],
+   "tip": [
+    389,
+    332
+   ]
+  },
+  "faults": "No crank in the layer (the whole man's crank is painted on his body behind his shoulder). Its whole man holds a small white blot on the bow's limb; the layer does not.",
+  "matchShare": 0.7,
+  "firstTake": "t1_aim_down.png (no crank, the bow's head 166 px across on the canvas): not in use since the second take."
+ },
+ "hood": {
+  "why": "With the bow aimed up the arms cross where his head is: the hood is laid again OVER the up layer so that his face is seen (the whole man of original/t1_aim_up.png leans his head back clear of the arms; the body layer's head stands upright).",
+  "cut": "a polygon picked by eye on a grid of layers/body.png, in the canvas' pixels: the hood, mask and face down to the brooch. The body's pixels inside it, nothing painted in, no edge of its own.",
+  "polygon": [
+   [
+    700,
+    386
+   ],
+   [
+    730,
+    396
+   ],
+   [
+    754,
+    420
+   ],
+   [
+    760,
+    455
+   ],
+   [
+    748,
+    476
+   ],
+   [
+    722,
+    490
+   ],
+   [
+    700,
+    488
+   ],
+   [
+    676,
+    476
+   ],
+   [
+    662,
+    450
+   ],
+   [
+    660,
+    420
+   ],
+   [
+    676,
+    396
+   ]
+  ]
+ },
+ "handOverAt": {
+  "said": "where the level layer hands over to a painted aim, in degrees off the level (above 0 down the screen); RULED YES by the lead, Dec 5, 2026, 4:27 AM MT, on the second sheet; SINCE the lead's ruling of 4:34 AM MT on the third sheet `up` is NOT USED: up the screen the level layer is the one layer, from 45 down to 90 up",
+  "up": -30,
+  "down": 45
+ },
+ "ease": {
+  "said": "my pick, the lead's word of 4:27 AM MT (\"a jump a player sees as a pop is cured by easing the layer's place over the hand-over's few degrees, your pick how\"): AT the hand-over the painted layer is laid shifted so that its mouth lies where the level layer's mouth lies; the shift fades evenly to nothing over the next degrees named here",
+  "overDeg": 15
+ },
+ "thirdSheet": "UP, NO HAND-OVER IS NEEDED: the level layer with the hood over it (row 1) keeps his face, the bow at its full size and its five heads at every step to 90 up, and nothing pops because it is one layer. The second take of the up aim (row 2) has four heads again and a slimmer bow, and its crank is a stick behind him from 30 to 60 up: the painter's pick is row 1, the up layer not used. AT 75 AND 90 UP the bow stands above his hood in both rows; in row 1 it is the whole bow held up over his head, both arms behind the hood. DOWN, the hand-over at 45: the second take reads at 45 and 60; at 75 and 90 the bow lies across his shins, its heads at his boots. The jump there is small and eased; what still pops is the crank (the level layer's stands behind his elbow, the painted layer has none) until the crank is a layer of its own.",
+ "crank": {
+  "why": "The lead's ruling of Dec 5, 2026, 4:34 AM MT asks the crank's own layer, one take. PICK, mine, named to the lead: NO take. The handle is painted on the level layer already (t1_arms.png); turn-crank.py lifts it by the polygon below and lays it back as a handle that turns about that shaft looks from the side: its arm squashed across the shaft's own line (whole, half, half the other way, whole the other way) and its grip, which lies along the shaft and so keeps its thickness, moved with the arm's end. The four pictures are four frames of the level layer (bow-1 as painted, bow-2, bow-3, bow-4), so there is no seam between a crank and a bow; a turn shows them 1, 2, 3, 4, 3, 2. To undo: one take of a crank painted in its phases. The down layer shows no crank, as it was painted (t2_aim_down.png).",
+  "arm": [
+   [
+    558,
+    546
+   ],
+   [
+    583,
+    546
+   ],
+   [
+    588,
+    584
+   ],
+   [
+    594,
+    598
+   ],
+   [
+    592,
+    614
+   ],
+   [
+    560,
+    618
+   ],
+   [
+    558,
+    584
+   ]
+  ],
+  "grip": [
+   [
+    524,
+    546
+   ],
+   [
+    558,
+    546
+   ],
+   [
+    558,
+    584
+   ],
+   [
+    524,
+    584
+   ]
+  ],
+  "gripMiddle": [
+   551,
+   565
+  ],
+  "said": "the arm's outline, the grip's outline and the middle of the grip's own length, the knuckle where the arm meets the shaft and a second point of the shaft's line, on the keys' canvas, picked by eye on a grid of twenty pixels laid over layers/bow.png",
+  "knuckle": [
+   577,
+   602
+  ],
+  "shaftTo": [
+   640,
+   580
+  ],
+  "across": [
+   1,
+   0.5,
+   -0.5,
+   -1
+  ],
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   3,
+   2
+  ]
+ },
+ "aims": {
+  "why": "PICKS of the picture, mine, each named to the lead; none is a number of the rules. Degrees, 0 level toward his facing, above 0 down the screen.",
+  "restLowDeg": 30,
+  "restLowSaid": "the lead's ruling of Dec 5, 2026, 4:17 AM MT: 'AT REST THE BOW IS THE LEVEL LAYER held low ... so that rest to aim is one swing and no pop'. 30 down: the lowest step of the level layer that the second and third sheets showed standing, and under the hand-over at 45.",
+  "kickDeg": 12,
+  "kickSaid": "the card, l.56: the recovery's first key, 'the bow kicks up'. The bow turns up by this from its aim on the strike's first tick and comes back through the recovery's first key.",
+  "dipDeg": 15,
+  "dipSaid": "the card, l.54: the flinch's second key, 'the crossbow dips'. The bow turns down by this and steadies through the third key.",
+  "tipDeg": 40,
+  "tipSaid": "the card, l.67 (Crank Wind): 'the bow tips'. Held for the keys that are not painted whole yet."
+ }
+}

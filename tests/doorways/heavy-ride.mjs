@@ -42,15 +42,29 @@ export const DOORS = Object.freeze({
  * many times the app's own limit of a hand (`handLimitSteps`) the ride is stepped at most before it is given
  * up for want of a chest, `from` a moment of the page's clock (the showing before the ride began): `ms` is
  * the time from it to the ride's last count. The other words are DOORS.
+ * `oldMs`, where given: each count carries `old`, the textures and bytes given back since the ride's first
+ * count that were at least so old by the page's count of each texture's own clock
+ * (src/app/doorways/picture-memory.mjs, `gone`): what the canvas library may have freed under the ride.
+ * `rest`, where given, is A MACHINE MADE SLOW (the check's flag --slow, a check of the check): so many ms
+ * after every count. The check's own run gives none, and the rule above stands.
  */
-export async function heavyRide({ steps, live, level, far, stop, from, chest, pause, defeat, settings, tab, back, road }) {
+export async function heavyRide({ steps, live, level, far, stop, from, chest, pause, defeat, settings, tab, back, road, rest = 0, oldMs }) {
   const g = window.game;
   const counts = [];
   let stepped = 0;
   const count = async () => {
     await g.draw();
     const sc = g.screen();
-    counts.push({ screen: sc.id, at: `${sc.id}/${sc.moment}`, step: stepped, liveBytes: window.__pictureMemory.liveBytes, held: { ...window.__pictureMemory.held } });
+    const tally = window.__pictureMemory;
+    let old;
+    if (oldMs !== undefined) {
+      // The ride's first count empties the list: what the telling of the ride gave back is the kit's, before it.
+      if (counts.length === 0) tally.gone = {};
+      old = { textures: 0, bytes: 0 };
+      for (const list of Object.values(tally.gone ?? {})) for (const [age, bytes] of list) if (age === null || age >= oldMs) { old.textures += 1; old.bytes += bytes; }
+    }
+    counts.push({ screen: sc.id, at: `${sc.id}/${sc.moment}`, step: stepped, liveBytes: tally.liveBytes, held: { ...tally.held }, ...(old ? { old } : {}) });
+    if (rest > 0) await new Promise((done) => setTimeout(done, rest));
     return sc.id;
   };
   const told = (more = {}) => ({ counts, stepped, ms: Math.round(performance.now() - from), ...more });

@@ -141,7 +141,8 @@ describe('a tick of a status on a boss\'s part is damage and never a hit (BUILD-
     expect(part.hp).toBe(full - 2 - 3);
   });
 
-  it.todo('through the real frame: boss.damage hands its hit to Role.hit (the boss agent\'s three calls in src/sim/boss/index.ts), so a tick of a real Bleed on the Ember Wyrm\'s slab and on the Bell Captain\'s clapper counts nothing');
+  // Through the real frame (boss.damage hands its hit to Role.hit, src/sim/boss/index.ts): a tick on the Ember Wyrm's
+  // slab and on the Bell-Captain's clapper counts nothing. Built in tests/sim/boss/tick-no-hit-frame.test.ts.
 });
 
 // The same words of point 4 on the boss's own body: "Where a card ... asks for a hit made from a place, a

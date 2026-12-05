@@ -1717,6 +1717,20 @@ def build():
     assert not set(rail_files) & set(files), sorted(set(rail_files) & set(files))
     files.update(rail_files)
     facts['originals'][rail.TAKE_RAIL] = facts['rail']['sha256']
+    # The wall of a boss's ring (ring.py: three takes, each piece cut by script; the lead's word of Dec 5, 2026,
+    # 4:59 AM MT). The pieces of a ring say neither flat nor stands: no solid of the scene wears them.
+    import ring as ring_wall
+    ring_files, ring_frames, facts['ring'] = ring_wall.build(sys.modules[__name__], ppl)
+    assert not set(ring_files) & set(files), sorted(set(ring_files) & set(files))
+    files.update(ring_files)
+    facts['originals'].update(facts['ring']['sha256'])
+    # The Battlement Gargoyle's fallen block (block.py: two takes, the chunk whole and cracked and its three heaps;
+    # the lead's ruling of Dec 5, 2026, 9:02 AM MT: "the five pictures in land 1's pack").
+    import block as fallen
+    block_files, block_frames, facts['block'] = fallen.build(sys.modules[__name__], ppl)
+    assert not set(block_files) & set(files), sorted(set(block_files) & set(files))
+    files.update(block_files)
+    facts['originals'].update(facts['block']['sha256'])
 
     part = {
         'part': 'walls-la1',
@@ -1735,16 +1749,18 @@ def build():
             *rail_frames,
         ],
     }
-    part['frames'] = cut_at_face(files, part['frames'], facts)
+    part['frames'] = cut_at_face(files, part['frames'], facts) + ring_frames + block_frames     # a ring's piece and a block's have no face line: they are cut nowhere
     # THE TOP OF WHAT STANDS, BY COLUMN, and the word flat or stands (the lead's ruling of Dec 4, 2026, 3:53 PM MT;
     # the scene's question of 3:55 PM, "the map's edge walls of R116 (the wall over its foot): the same list on
     # the wall's frames", FLOORS' pick yes): a wall's and a rail's piece STANDS, with its list read on the piece
     # as it is written (made_whole; this part's alpha goes into the pack as it is); the part of a piece cut off
     # on the ground's side of its face line (cut_at_face) LIES FLAT; the river's tile is ground and says nothing.
     part['stand'] = STAND
+    # A fallen block STANDS (its tops for the mark under it; the scene thins it over no body: its ruling of Dec 5,
+    # 2026, 9:14 AM MT by its own stamp, a raised solid with no spine); a heap of it LIES FLAT.
     for f in part['frames']:
-        if any(f['name'].endswith(suffix) for suffix in FOOT.values()): f.update(FLAT)
-        elif f['name'] != RIVER_FRAME: f.update(stands(made_whole(files[f['file']])[..., 3], clean=False))
+        if any(f['name'].endswith(suffix) for suffix in FOOT.values()) or f['name'].startswith(fallen.GAME + 'heap'): f.update(FLAT)
+        elif f['name'] != RIVER_FRAME and not f['name'].startswith(ring_wall.GAME): f.update(stands(made_whole(files[f['file']])[..., 3], clean=False))
     facts['px_per_L'] = round(ppl, 6)
     facts['sharpest_px_per_L'] = round(ppl_want, 6)
     facts['run_L'] = run_l

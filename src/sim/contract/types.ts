@@ -78,6 +78,23 @@ export interface ViewSize {
    * AM MT): the screens reckon both from one layout, and a reader of the foot reads this one alone.
    */
   hudTray?: number;
+  /**
+   * O592 (the lead's ruling of Dec 5, 2026, 3:53 AM MT; the scene's need, work/reports/scene_builder.md
+   * l.2743; game-plan/BALANCE-feel.md l.405, "the bottom of the top HUD strip"): the foot of the top HUD's
+   * row alone (the experience bar, the plates, the clock, Pause), the strip as it stands in the field where
+   * no boss's block hangs under it, in L at 1.00x, measured from the window's top as `hudTop` is. `hudTop`
+   * stays the foot of the boss's block, the row with the boss's bar under it, and the camera's one number.
+   * It is a row of its own only where its foot is above the block's (greater than 0 and less than
+   * `hudTop`); a window that says none, or one at or under the block's foot, leaves the key off (absent is
+   * the one way to say none: never 0), and the start is hashed as it is handed (state.meta.start). A reader
+   * asks hudRowFoot of state.ts. No rule reads it today: the scene reads it for the far end of a coming
+   * cue, which it holds clear of the strip that stands in the field.
+   * PICK (game-plan/BALANCE-feel.md l.405 names one top strip and no second height of it for the field): a
+   * window that says no row is read as the block's foot (hudRowFoot gives base.hudTop), the deeper of the
+   * two, so a reader holds a thing clear of more of the window and never of less. To undo: the reader's
+   * else, one line of state.ts.
+   */
+  hudRow?: number;
 }
 
 /**
@@ -449,7 +466,21 @@ export interface Build {
  * Contract 3 (W1; BALANCE-weapons.md l.83 to l.86, l.122 to l.141; work/SAMPLE-MAP.md l.183, R3): one shape of
  * a weapon as it stands on this tick, for the scene: a swing, a field on the ground, a shot in flight. The
  * weapons write state.shapes whole at the end of step 7, in slot order; a shape gone from the list is ended.
- * No rule reads the list.
+ * No rule reads the list but one (O580; the lead's yes of Dec 5, 2026, 3:19 AM MT): Fae Glamour's pop,
+ * `weaponTouched` of src/sim/enemies/glamour.ts (game-plan/ENEMIES-behaviours.md l.597, "a swept rider
+ * weapon hitbox touching that circle ... pops it immediately, even if the hit would not damage the real
+ * carrier"; the copy is no body, so no weapon aims at it). It reads in step 6 and so meets the list the
+ * weapons wrote on the tick before, the same in every replay: the list is state, hashed when it holds a
+ * shape (hash.ts, rule 9), and stands until the next step 7. It writes nothing to the list. It reads a
+ * carried weapon's shape (`slot` 0 or more) whose `phase` is 'live' as a box that hits on that tick, which
+ * is the word of `phase` below. That word is not yet kept by every shape (the weapons' builder's word,
+ * by the land rules' builder's mail of Dec 5, 2026, 4:26 AM MT): some 'live' shapes are pictures and hit nothing (a
+ * mutation line's pushed path, flash and searched circle; a thread of no width; a dive in flight), and the
+ * record carries no word that says which shape hits. The lead's ruling of 4:39 AM MT: no word more on the
+ * record; a reader asks `shapeHits(state, ctx, shape)` of shapes.ts, which asks the weapons
+ * (WeaponsModule.shapeHits) and is the word of `phase` where they say nothing. Until the reader asks it,
+ * it keeps guards of its own (glamour.ts, `hitbox`). A second reader is named here before it reads
+ * (tests/sim/contract/shapes-one-reader.test.ts).
  *  - `id`: a whole number that is the shape's own for its whole life, so the scene follows a shot from tick
  *    to tick and keys a fade on it. The weapons give it; it is not one of NextIds.
  *  - `slot`: the index in build.weapons of the weapon that laid it (its rank and form are read there); -1 for
@@ -841,8 +872,25 @@ export type HazardShape = AnyShape | HoledShape;
  * events (Stampede, Crow Sweep)"; l.127, the attack-entry chevrons): the Crow Sweep's band carries it
  * (src/sim/enemies/crow.ts, lockSweep) and the Skylord's swoop (src/sim/boss/skylord.ts, laneMark), and the
  * screens' reader lays the HUD-safe attack-entry chevron by it (the lead's word of Dec 3, 2026, 9:56 PM MT).
+ * 'patch' and 'fuse' (the lead's rulings of Dec 5, 2026, 4:45 and 5:11 AM MT; the scene's builder's
+ * sentences of 6:06 and 6:23 AM MT, "a word the MAKER of a hazard writes (Hazard.mark.kind); the scene
+ * writes it on no hazard of its own choosing and reads no card to find one"):
+ *  - 'patch': lingering ground, printed as a disc. The word says the footprint and nothing of how it
+ *    lands: a patch that lands once (`once` true: a pool, a bile), one that stays and lands again
+ *    (Hazard.again) and one that never lands (effect 'slow') all carry it. The patches of one cast share
+ *    Hazard.group, and the scene hands a painter the cast's discs together (src/contracts/world.ts,
+ *    WorldItem.cast); a patch that is its cast alone leaves `group` absent.
+ *  - 'fuse': the Great Barrel's Landing ring (ENEMIES-bosses.md l.409), a round mark whose tell a painter
+ *    shows as three fuses burning down.
+ * Nobody writes either word in this cut: each is written by its hazard's maker, in the maker's own rev,
+ * and the hash moves with it there (a mark is state).
+ * PICK (ENEMIES-bosses.md l.409 and the patches' cards name the looks and no list of them; R71 above leaves
+ * "a danger word on it is not ruled here" for a hazard with an effect): both words stand in THIS list, at
+ * its end, and a patch that slows (an effect) carries 'patch' all the same, the one word for the footprint
+ * whether it hurts or not: whether a hazard can hurt is asked of Hazard.effect, never of the word. To
+ * undo: a third list for footprints that stand with or without an effect.
  */
-export const DANGER_MARK_KINDS = ['cone', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede'] as const;
+export const DANGER_MARK_KINDS = ['cone', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'patch', 'fuse'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 
 /**
@@ -941,6 +989,22 @@ export interface Departure {
    * it from SharedStatus.burning; the key is absent when the body did not burn.
    */
   burning?: boolean;
+  /**
+   * T48 (the lead's ruling of Dec 5, 2026, 8:29 AM MT, on the one answer of the enemies' builder and the
+   * scene's; the words agreed with the enemies' builder, 8:55 AM MT): the body perished AT ITS OWN LIVE
+   * BLAST (the Sapper's Lit Fuse and Deep Fuse, src/sim/enemies/sapper.ts), and these are the ticks of
+   * that blast's card, so that the scene keeps an item at `pos` for the strike and the recovery of a body
+   * that is no longer in the list. Both are world ticks, read as every `Until` of this contract: the
+   * card's strike is shown on every tick BEFORE `strikeUntil` (the blast ring's own Hazard.endAt: the
+   * blast's tick and the card's strike_s), its recovery on every tick from `strikeUntil` and before
+   * `recoverUntil` (strikeUntil and the card's recovery_s); so tick <= strikeUntil <= recoverUntil
+   * (blastStrays of state.ts says when not). Written by the body's owner on the record noteDeparture
+   * gave back, on the tick the body leaves; noteDeparture itself never writes it. Absent on every other
+   * leaving: a Sapper killed before its blast (the Dead Fuse) carries none. The record still leaves
+   * state.departed after its two ticks: a reader keeps the two ticks it read. A state key, hashed where
+   * given.
+   */
+  blast?: { strikeUntil: Tick; recoverUntil: Tick };
 }
 
 /** H4, H5 and contract 3B: the words of `Hazard.effect`, each worded on the field itself. */
@@ -1641,8 +1705,10 @@ export interface State {
    * none; a reader asks hudOverGround of state.ts.
    * R96: `base.hudTray` is the foot of the HUD's tray at 1.00x (ViewSize.hudTray), the key absent where no
    * tray hangs lower than the strip's foot; a reader asks hudFoot of state.ts.
+   * O592: `base.hudRow` is the foot of the top HUD's row alone at 1.00x (ViewSize.hudRow), the key absent
+   * where the window says no row above the block's foot; a reader asks hudRowFoot of state.ts.
    */
-  view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number; hudOver?: HudRect[]; hudTray?: number } };
+  view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number; hudOver?: HudRect[]; hudTray?: number; hudRow?: number } };
   /**
    * The player's options as the player gave them: from RunStart.options, then from each input `options`.
    * It holds a key only for what was given; no module reads it bare: `optionOn(state, data, name)` of

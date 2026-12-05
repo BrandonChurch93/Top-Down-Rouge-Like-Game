@@ -226,9 +226,12 @@ describe('Stone on Stone, Never (LA1 l.124)', () => {
   it('the block never moves, from the tick it fell to the tick it shatters', () => {
     const f = gargoyle();
     const { block } = bait(f);
+    // The block as it fell, and the one thing written on it since: the tick this lane locked, which ends at
+    // it (`Block.lanedAt`, for its picture). Nothing else of it changes to the tick it shatters.
+    const locked = f.state.clock.tick;
     until(f, () => {
       if (own(f).blocks.length === 0) return true;
-      expect(own(f).blocks).toEqual([block]);
+      expect(own(f).blocks).toEqual([{ ...block, lanedAt: locked }]);
       return false;
     }, 'the block shatters');
     expect(own(f).crashed).toBe(true);

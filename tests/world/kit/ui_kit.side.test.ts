@@ -28,7 +28,14 @@ type KitRow = { original?: string; sha256?: string; size?: [number, number]; tur
 type NarrowRow = { file: string; sha256: string; size: [number, number]; of: string; of_sha256: string; from: [number, number]; by: number; ends: [number, number]; run: [number, number]; rows: string[]; masks?: Record<string, { file: string; sha256: string; of: string; of_sha256: string }> };
 type Img = { width: number; height: number; data: Uint8Array };
 
-const made = build(ROOT) as { register: { parts: Record<string, Part> }; files: Map<string, Uint8Array>; faults: string[] };
+/**
+ * THE PICTURES AS NARROWED (KIT 32): this file holds each narrowed picture to its original and to the record's
+ * numbers, so it reads the kit before any trim; a narrowed picture no window draws as large as it is cut ships
+ * smaller still, made of the narrowed file (tests/world/kit/ui_kit.trim.test.ts holds that). The side's own rule
+ * is held on the kit as it ships as well: `shipped`.
+ */
+const made = build(ROOT, { trim: {} }) as { register: { parts: Record<string, Part> }; files: Map<string, Uint8Array>; faults: string[] };
+const shipped = build(ROOT) as { files: Map<string, Uint8Array>; faults: string[] };
 const parts = made.register.parts;
 const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, KitRow>;
 const narrow = JSON.parse(readFileSync(join(ROOT, SRC, NARROW), 'utf8')) as { side: number; rows: Record<string, NarrowRow> };
@@ -92,6 +99,8 @@ describe('the most a side of one picture of the kit may be', { timeout: READS_MS
   it('the build faults and names every picture over the side where none is narrowed, and has no fault as it stands', () => {
     expect(made.faults).toEqual([]);
     expect(overSide(made.files)).toEqual([]);
+    expect(shipped.faults).toEqual([]);
+    expect(overSide(shipped.files)).toEqual([]);
     expect(wide.length, 'the record holds pictures over the side: the guard has work').toBeGreaterThan(0);
     // The same build with no picture narrowed: the originals ship, and each is a fault by name.
     const bare = build(ROOT, { narrow: {} }) as { files: Map<string, Uint8Array>; faults: string[] };

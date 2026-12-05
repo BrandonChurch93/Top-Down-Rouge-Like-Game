@@ -28,8 +28,12 @@ const HOLD = 'enemy_mirror_hold_s';
 const STATES: readonly EnemyAct['state'][] = ['move', 'tell', 'strike', 'recover'];
 const LOCKED: readonly EnemyAct['state'][] = ['tell', 'strike'];
 const NONE: SimEvent[] = [];
+/** Three aims of a wind-up: clearly to each side, and straight down the screen, which leans to neither (its sideways part is none). */
+const RIGHT = { x: 1, y: 0 };
+const LEFT = { x: -1, y: 0 };
+const STRAIGHT = { x: 0, y: 1 };
 
-interface Bed { state: State; model: SceneModel; body: Enemy; hold: number; step(vx: number, vy: number): number; act(state: EnemyAct['state'] | undefined, lasts?: number): void; rest(): void }
+interface Bed { state: State; model: SceneModel; body: Enemy; hold: number; step(vx: number, vy: number): number; act(state: EnemyAct['state'] | undefined, lasts?: number, aim?: { x: number; y: number }): void; rest(): void }
 function bed(): Bed {
   const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
   const model = new SceneModel();
@@ -44,10 +48,10 @@ function bed(): Bed {
       model.tick(state, NONE);
       return facing();
     },
-    /** The act as its owner writes it on the coming tick: begun then, lasting `lasts` ticks, aimed as the body moved. */
-    act(s, lasts = hold) {
+    /** The act as its owner writes it on the coming tick: begun then, lasting `lasts` ticks, aimed at `aim` (not given: to the right, as the bed's body first looks). */
+    act(s, lasts = hold, aim = RIGHT) {
       if (s === undefined) delete body.act;
-      else body.act = { state: s, since: state.clock.tick + 1, until: state.clock.tick + 1 + lasts, card: '', dir: { x: 1, y: 0 } };
+      else body.act = { state: s, since: state.clock.tick + 1, until: state.clock.tick + 1 + lasts, card: '', dir: { x: aim.x, y: aim.y } };
     },
     /** Ticks enough that the hold stands in no turn's way. */
     rest() {
@@ -101,9 +105,9 @@ describe('an enemy\'s turn by the plan\'s line (ENEMIES-behaviours.md l.618)', (
     expect(b.step(-1, 0)).toBe(-1);
   }, TEST_MS);
 
-  it('the wind-up\'s first step is the last the ordinary rule runs: a turn that is due is made on it, and none after', () => {
+  it('a wind-up whose aim leans to no side: its first step is the last the ordinary rule runs: a turn that is due is made on it, and none after', () => {
     const b = bed();
-    b.act('tell', 2 * b.hold);
+    b.act('tell', 2 * b.hold, STRAIGHT);
     expect(b.step(-1, 0)).toBe(-1);
     for (let n = 1; n < 2 * b.hold; n++) expect(b.step(1, 0), `tell ${n}`).toBe(-1);
     b.act('strike', 2 * b.hold);
@@ -115,8 +119,9 @@ describe('an enemy\'s turn by the plan\'s line (ENEMIES-behaviours.md l.618)', (
   it('a turn the hold forbids on the wind-up\'s first step is not made later in it: the lock is not the hold\'s end', () => {
     const b = bed();
     expect(b.step(-1, 0)).toBe(-1);
-    // One tick after a turn the hold stands (it is longer than one tick): the wind-up begins against its side.
-    b.act('tell', 2 * b.hold);
+    // One tick after a turn the hold stands (it is longer than one tick): the wind-up begins against its side,
+    // and its aim leans to no side, so the ordinary rule runs on its first step.
+    b.act('tell', 2 * b.hold, STRAIGHT);
     expect(b.step(1, 0)).toBe(-1);
     for (let n = 1; n < 2 * b.hold; n++) expect(b.step(1, 0), `tell ${n}`).toBe(-1);
     b.act('strike', b.hold);
@@ -131,12 +136,64 @@ describe('an enemy\'s turn by the plan\'s line (ENEMIES-behaviours.md l.618)', (
     for (let n = 0; n < b.hold; n++) expect(b.step(1, 0)).toBe(1);
     b.act('strike', b.hold);
     for (let n = 0; n < b.hold; n++) expect(b.step(-1, 0)).toBe(1);
-    b.act('tell', b.hold);
+    b.act('tell', b.hold, STRAIGHT);
     expect(b.step(-1, 0)).toBe(-1);
     for (let n = 1; n < b.hold; n++) expect(b.step(1, 0)).toBe(-1);
     const c = bed();
     c.act('strike', 2 * c.hold);
     for (let n = 0; n < 2 * c.hold; n++) expect(c.step(-1, 0), `strike ${n}`).toBe(1);
+  }, TEST_MS);
+
+  // The lead's ruling of Dec 5, 2026, 3:24 AM MT: "On a wind-up's first step the side is taken from the aim where
+  // it leans past the dead share, the hold not waited for, and locked from there through wind-up and strike; NO
+  // lock through the recovery, as the plan's l.618 says."
+  it('a wind-up begun against its aim takes the aim\'s side on its first step, the hold not waited for, and keeps it to the strike\'s last', () => {
+    const b = bed();
+    // A turn to the left, and one tick after it (the hold stands, it is longer than one tick) a wind-up aimed right.
+    expect(b.step(-1, 0)).toBe(-1);
+    b.act('tell', 2 * b.hold, RIGHT);
+    expect(b.step(-1, 0)).toBe(1);
+    for (let n = 1; n < 2 * b.hold; n++) expect(b.step(-1, 0), `tell ${n}`).toBe(1);
+    b.act('strike', b.hold);
+    for (let n = 0; n < b.hold; n++) expect(b.step(-1, 0), `strike ${n}`).toBe(1);
+    // Free in the recovery, by the plan's line: it turns on its first tick (the hold since the aim's turn is long past).
+    b.act('recover', b.hold);
+    expect(b.step(-1, 0)).toBe(-1);
+  }, TEST_MS);
+
+  it('on a wind-up\'s first step the aim stands over the way the body moves, to either side', () => {
+    for (const [aim, side] of [[RIGHT, 1], [LEFT, -1]] as const) {
+      const b = bed();
+      b.act('tell', 2 * b.hold, aim);
+      // It moves clearly against its aim on every tick of the wind-up, the first too.
+      for (let n = 0; n < 2 * b.hold; n++) expect(b.step(-side, 0), `tell ${n}`).toBe(side);
+    }
+  }, TEST_MS);
+
+  it('an aim that leans less than the dead share takes no side: the ordinary rule runs on the first step', () => {
+    const share = facingDeadShare();
+    const b = bed();
+    // Leaning left by half the dead share: no side of the aim. The body moves clearly right, as it looks: it stays.
+    b.act('tell', 2 * b.hold, { x: -share / 2, y: 1 });
+    for (let n = 0; n < 2 * b.hold; n++) expect(b.step(1, 0), `tell ${n}`).toBe(1);
+    // And one that leans left by twice the share is a side: taken on the first step.
+    const c = bed();
+    c.act('tell', 2 * c.hold, { x: -share * 2, y: 1 });
+    for (let n = 0; n < 2 * c.hold; n++) expect(c.step(1, 0), `tell ${n}`).toBe(-1);
+  }, TEST_MS);
+
+  it('a body whose owner tells its way is turned by its aim on the wind-up\'s first step as every other is, the hold not waited for', () => {
+    // As the stored rides show it: the told way is the aim itself, and the hold alone kept the body from it.
+    const b = bed();
+    expect(b.step(-1, 0)).toBe(-1);
+    b.body.facing = { ...RIGHT };
+    b.act('tell', 2 * b.hold, RIGHT);
+    for (let n = 0; n < 2 * b.hold; n++) expect(b.step(0, 0), `tell ${n}`).toBe(1);
+    // And a told way against the aim does not stand over the aim on that step: the ruling names no exception.
+    const c = bed();
+    c.body.facing = { ...RIGHT };
+    c.act('tell', 2 * c.hold, LEFT);
+    for (let n = 0; n < 2 * c.hold; n++) expect(c.step(0, 0), `tell ${n}`).toBe(-1);
   }, TEST_MS);
 
   it('inside the dead zone the last clear side is kept, in every state', () => {

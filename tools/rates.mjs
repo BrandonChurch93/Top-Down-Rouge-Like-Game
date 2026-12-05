@@ -19,7 +19,7 @@ import { relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
 import { windowsAsked } from './lib/game-page.mjs';
-import { isRefusal, openRules, pictureRates, readReplay, sameEnd } from './lib/replay-run.mjs';
+import { isRefusal, knownWords, openRules, pictureRates, readReplay, sameEnd } from './lib/replay-run.mjs';
 import { ratesOf } from './replay.mjs';
 import { headlessHashes } from './views.mjs';
 
@@ -118,7 +118,13 @@ async function playRate(browser, baseUrl, window, replay, fps, toStep) {
   }
 }
 
+/** The command's words: the ones that take a value, and the one that is said alone. */
+export const WORDS = { seconds: 'value', fps: 'value', window: 'value', json: 'value', gpu: 'alone' };
+
+/** The command. @param {{ _?: string[], [word: string]: unknown }} [a] the words of the command line (tools/lib.mjs, args) */
 export async function main(a = args()) {
+  // Before anything is read or built: a word that is not the command's is refused (tools/lib/replay-run.mjs, knownWords).
+  knownWords(a, WORDS, { tool: 'node tools/rates.mjs', bare: 1, head: 'tools/rates.mjs' });
   const name = a._[0];
   if (!name) throw new Error('Usage: node tools/rates.mjs <replay> [--seconds N] [--fps 30,60,120] [--window name] [--json file]');
   const cfg = readJson('config/showcase.json');

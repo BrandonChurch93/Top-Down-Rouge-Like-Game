@@ -5,7 +5,8 @@ import type { Enemy } from '../../../src/sim/contract/index';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { classesOf, classOf, marked, num } from '../../../src/sim/enemies/reads';
 import { blastRadius, deadRadius, sapper } from '../../../src/sim/enemies/sapper';
-import { makeHandBed } from './handbed';
+import { NEUTRAL_MARK_KINDS } from '../../../src/sim/contract/index';
+import { RIDE_LIMIT_MS, makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
 
 const LIT = 'Lit Fuse, Sapper';
@@ -219,6 +220,27 @@ describe('Dead Fuse', () => {
     expect(bed.hurts.length).toBe(2);
     expect(bed.touches).toEqual([]);
     expect(state.hazards).toEqual([]);
+  });
+
+  it('names its neutral mark a spark, on the pop of a direct kill and on a link\'s wait (l.303; the contract\'s R71, HazardMark.kind)', { timeout: RIDE_LIMIT_MS }, () => {
+    const SPARK = NEUTRAL_MARK_KINDS.find((k) => k === 'spark')!;
+    const bed = makeHandBed([sapper]);
+    const { state } = bed;
+    const far = num(LIT, 'range_L') + num(LIT, 'radius_L');
+    bed.rider({ x: -far - far, y: 0 });
+    // Two in a row: the second in reach of the first one's pop, and weak enough to die by it.
+    const row = [0, 1].map((i) => bed.put(LAND, BODY, 'regular', { x: 0, y: i * num(DEAD, 'radius_L') }));
+    row[1]!.hp = bed.data.number('hp_fodder') / 2;
+    bed.step();
+    const t0 = state.clock.tick;
+    bed.kill(row[0]!);
+    for (const s of row) {
+      const pops = bed.hazardsOf(s).filter((h) => h.phase !== 'spent');
+      expect(pops.length).toBe(1);
+      // The rule of the neutral words (types.ts l.859): only on a hazard that has an effect.
+      expect(pops[0]!.effect).toBe('none');
+      expect(pops[0]!.mark).toEqual({ kind: SPARK, shape: { ...pops[0]!.shape }, from: t0 });
+    }
   });
 
   it('takes the elite\'s radius for an elite and the tougher tier\'s for a regular', () => {

@@ -76,3 +76,37 @@ export function lineOfSend(row: Sent): string;
 export function lineOfAsk(row: Asked): string;
 export function wordsShown(sends: readonly Sent[]): Shown[];
 export function lineOfShowing(shown: Shown): string;
+/** One line of the page's console, as the command kept it. */
+export interface Said {
+  type: string;
+  text: string;
+  when: string;
+  /** The head of the console's group it was said in, where it was said in one. */
+  under?: string;
+}
+export const SAID_LETTERS: number;
+export function said<T extends Said>(rows: readonly T[]): T[];
+export function lineOfSaid(row: Said): string;
+/** One driven picture of the ride: the step it was drawn after, the time it took, the screen that stood. */
+export interface Timed {
+  step: number;
+  ms: number;
+  screen: string;
+}
+/** A screen's pictures, told. */
+export interface ScreenTimes {
+  screen: string;
+  pictures: number;
+  median: number;
+  longest: { ms: number; step: number };
+  around: number;
+}
+export const AROUND: number;
+export function middle(list: readonly number[]): number;
+export function aroundOf(times: readonly Timed[], at: number): number[];
+export function timesByScreen(times: readonly Timed[]): ScreenTimes[];
+export function timeAt(times: readonly Timed[], step: number): (Timed & { around: number }) | null;
+export function lineOfTimes(row: ScreenTimes): string;
+export function lineOfTimeAt(row: Timed & { around: number }): string;
+export function driverNote(row: { text: string }): boolean;
+export function softwareCard(name: string | null): boolean;

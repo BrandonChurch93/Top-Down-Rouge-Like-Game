@@ -102,10 +102,14 @@ function expectInCard(s: HazardShape, card: Lane, what: string): void {
   }
 }
 
-/** The hazard's mark is the card's rectangle as the contract's box, for the paint. */
-function expectBox(h: Hazard, card: Lane, what: string): void {
+/**
+ * The hazard's mark is the card's rectangle as the contract's box, for the paint, under its word: lane for a
+ * lane that is told and run, patch for the ground a run leaves burning (the lead's ruling of Dec 5, 2026,
+ * 9:09 AM MT).
+ */
+function expectBox(h: Hazard, card: Lane, what: string, word: 'lane' | 'patch' = 'lane'): void {
   const m = h.mark;
-  expect(m?.kind, what).toBe('lane');
+  expect(m?.kind, what).toBe(word);
   const s = m!.shape;
   if (s.kind !== 'box') throw new Error(`${what}: the mark's shape is a ${s.kind}, no box`);
   const box = laneBox(card);
@@ -185,7 +189,7 @@ describe('Cracked Step Plates: the crack hurts nowhere beyond the Charge\'s rect
         const h = f.state.hazards.find((x) => x.id === c.hazard)!;
         expect(h.phase).toBe('live');
         expectInCard(h.shape, card!, `crack ${c.id}`);
-        expectBox(h, card!, `crack ${c.id}`);
+        expectBox(h, card!, `crack ${c.id}`, 'patch');
         // The crack the signature keeps is the rectangle itself: its middle line and its half width.
         const box = laneBox(c);
         const want = laneBox(card!);

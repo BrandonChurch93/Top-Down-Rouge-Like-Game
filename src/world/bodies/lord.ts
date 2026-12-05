@@ -1,0 +1,322 @@
+// A LORD'S BODY: which key of his part shows at a moment of his fight, and his painter. Pure arithmetic on the
+// tick of the rules: no picture is read, no clock of the machine, no memory; the same moment gives the same
+// key, live or in a replay. Asked by the sheets' builder in the lead's name (Dec 5, 2026, 9:02 AM MT) for
+// Castellan Vane, painted by the knight's painter (assets-src/body-la1-castellan-vane/).
+//
+// WHAT A LORD'S PART HOLDS (the knight's painter's names, assets-src/body-la1-castellan-vane/RECIPE.md):
+//   once in the fight      entry, gate1, gate2, death
+//   a phase N (p1, p2, p3) pN-move (the march's two weight transfers), pN-guard (the ready pose he returns to),
+//                          pN-rest, pN-open, pN-flinch
+//   a card vM of a phase   pN-vM-tell, pN-vM-strike, pN-vM-rec and, where the card lists an open recovery,
+//                          pN-vM-recopen
+// A frame is `<part>/<set>-<n>`, its outline frame `<part>/edge-<set>-<n>`. HOW MANY KEYS A SET HOLDS IS ASKED
+// OF THE PACK (the painter's book of frames), never typed here: the part is the one place that says it.
+//
+// THE RULES THIS FILE HOLDS (game-plan/ENEMIES-lords.md):
+//   l.33  a tell of the first pass is longer by a hold on its last wound-up pose, with no new key (LR79);
+//   l.38  a phase break: the three keys of its gate at their three times;
+//   l.43  the death: its six keys at their times, the last to the end;
+//   l.45  a tell's keys within the base tell; an impact key at a strike's onset; a plain recovery's keys at
+//         three shares of its time; an open one's exposed pose at onset, its second key, the pick-up to guard;
+//   l.840 the march: K1 and K2 a weight transfer each, the drawn step over his speed; K3 the ready pose.
+// and game-plan/ENEMIES-animation.md l.47: a tell's last key at a share of the tell, held to its end.
+import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/index';
+import { timesOf, nameOf } from '../../sim/boss/lords/cards';
+import { lordKit, lordSection } from '../../sim/boss/lords/numbers';
+import { buildData } from '../../sim/contract/data';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../index';
+import { noteBody } from './ice';
+import type { CodeMotion } from './plan';
+import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, hitLookOf, lineNumber, reducedHitTint } from './plan';
+import type { FrameBook } from './regular';
+import { SHADOW_FRAME } from './regular';
+
+/**
+ * The lords that have painted keys: the id of the data (the item's look), the pack, the part, the land he is
+ * the lord of. Each is named for the scene's form of a lord's body, `boss` (src/sim/boss/lords/frame.ts: the
+ * frame makes his body in that form).
+ */
+export const LORDS: readonly { readonly id: string; readonly pack: string; readonly part: string; readonly land: number }[] = [
+  // CASTELLAN VANE (game-plan/ENEMIES-lords.md l.48 to l.125; EN6). Packed once, as a group of land 1's pack
+  // that LA1.10 alone names (the sheets' builder, T48). NOT THIS PAINTER'S: his pike wall (a solid of the
+  // floors', assets-src/body-la1-castellan-vane-pikes/), his danger marks, the two Rammers he calls.
+  { id: 'enemy_la1_castellan_vane', pack: 'la1', part: 'body-la1-castellan-vane', land: 1 },
+];
+/** The form a lord's item carries. */
+export const LORD_FORM = 'boss';
+
+/**
+ * THE KEY OF HIS PHASE HE IS HELD IN through a step whose item does not say the card or the step's two ticks.
+ * The rules write `act` on a lord's body since the lords' builder's agent/lords-act 487ace88 (Dec 5, 2026,
+ * 10:10 AM MT; src/sim/boss/lords/frame.ts, showsAct: state, since, until, card, dir, from the warning's first
+ * tick to his last), and the scene's item carries them (`stateSince`, `until`, `card`; `state` is the fight's
+ * pose): his tells, strikes and recoveries play their cards' keys by those ticks (lordPoseAt).
+ * PICK (the lead's YES of 9:15 AM MT: "read the fields; where absent, hold the phase's guard key"): an item
+ * that says a step without them (a scene that does not hand them, a card his part holds no set of) shows him
+ * in his guard, so that he is never undrawn. tests/world/bodies/lord.test.ts holds this list and, by the real
+ * rules of his level, that his body's act is there.
+ */
+export const HELD_WITHOUT_ACT = { tell: 'guard', strike: 'guard', recovery: 'guard' } as const;
+
+/** One card of a lord as his painter needs it: the names the rules may say for it, its set's name, its base tell. */
+interface LordCardTimes {
+  readonly names: readonly string[];
+  /** The card's part of a set's name: `v1`. */
+  readonly set: string;
+  readonly tell: number;
+}
+
+export interface LordTimes {
+  /** A tell's last key is reached at this share of the base tell (ENEMIES-animation.md l.47). */
+  readonly tellLastKeyShare: number;
+  /** A plain recovery's second and third key, and an open one's second key and its pick-up to guard, as shares of its time (l.45). */
+  readonly recKey2: number;
+  readonly recKey3: number;
+  readonly openKey2: number;
+  readonly openGuard: number;
+  /** The ticks from one key of a gate to the next (l.38), and of the death (l.43). */
+  readonly gateKey: number;
+  readonly deathKey: number;
+  /** One weight transfer of the march at his walk: the drawn step over his speed (l.840). */
+  readonly marchStep: number;
+  /** The flinch, whole. */
+  readonly flinch: number;
+  /** One breath of a held key. */
+  readonly breath: number;
+}
+
+export interface LordBody {
+  /** The body's id in the data, the item's `look`. */
+  readonly id: string;
+  /** The part of the sheets that holds his keys. */
+  readonly part: string;
+  /** How many phases his fight has. */
+  readonly phases: number;
+  readonly cards: readonly LordCardTimes[];
+  readonly times: LordTimes;
+  readonly motion: CodeMotion;
+  /** The share of the shared shadow's frame he wears. */
+  readonly shadowShare: number;
+}
+
+/** Whole hundredths in one: a unit of share, not a number of the game. */
+const PER_CENT = 100;
+/**
+ * Longest holds in one breath of a key that stands. PICK (the giants' painter's of a boss, src/world/bodies/big/
+ * big.ts, HOLDS_A_BREATH; game-plan/ENEMIES-lords.md l.38 "moving cloth, weight or glow in every hold"): one
+ * breath in and out over four of the longest holds of a picture.
+ */
+const HOLDS_A_BREATH = 4;
+/** The breath's share of the squash limit: half, up and down (the regular's and the giants' share). */
+const BREATH_SHARE = 1 / 2;
+const TURN = 2 * Math.PI;
+/** The golden section: two bodies of neighbouring ids stand apart by it in a loop. The code's own, no number of the game. */
+const APART_SHARE = (Math.sqrt(5) - 1) / 2;
+
+/**
+ * A lord of the data as his painter needs him: his cards and their base tells from the rules' own readers of
+ * his section of the plan (src/sim/boss/lords/numbers.ts, cards.ts), the times of his keys from the plan's lines.
+ * PICK (game-plan/ENEMIES-lords.md names no time of a lord's flinch; l.40 "A small flinch inside a hold"): the
+ * boss's `boss_flinch_s`. To undo: another setting's name here.
+ */
+export function lordBody(id: string, part: string, land: number): LordBody {
+  const data = buildData(), section = lordSection(data, land), kit = lordKit(data, land), motion = codeMotionOfRegular();
+  const cards = Object.entries(section.cardHeading).map(([code, heading]): LordCardTimes => ({ names: [code, nameOf(heading)], set: code.toLowerCase(), tell: ticksOf(timesOf(heading).tellS) }));
+  return {
+    id, part, phases: kit.phases, cards, motion,
+    times: {
+      tellLastKeyShare: motion.tellLastKeyShare,
+      recKey2: lineNumber('lord_recovery_key_2_pct') / PER_CENT,
+      recKey3: lineNumber('lord_recovery_key_3_pct') / PER_CENT,
+      openKey2: lineNumber('lord_open_key_2_pct') / PER_CENT,
+      openGuard: lineNumber('lord_open_guard_pct') / PER_CENT,
+      gateKey: ticksOf(lineNumber('lord_gate_key_every_s')),
+      deathKey: ticksOf(lineNumber('lord_death_key_every_s')),
+      marchStep: ticksOf(kit.marchStepL / kit.walkLs),
+      flinch: ticksOf(settingNumber('boss_flinch_s')),
+      breath: HOLDS_A_BREATH * motion.holdTicks,
+    },
+    // PICK (game-plan/BALANCE-feel.md l.222 gives the one shadow of every enemy): as wide as the body is drawn,
+    // as the giants' painter lays a boss's (src/world/bodies/big/plan.ts, bossShadowShare); never smaller than the frame.
+    shadowShare: Math.max(1, drawnLengthL('Lord') / edgeAndShadow().shadowWL),
+  };
+}
+
+/** What the scene's item says of a lord's moment. Ticks are ticks of the rules. */
+export interface LordMoment {
+  readonly id: number;
+  /** The fight's pose (src/sim/boss/lords/seam.ts, POSE): entry, approach, tell, strike, recovery, rest, break, dying. */
+  readonly state?: string | undefined;
+  /** His phase, from 1 (the item's `picture`: absent = the first). */
+  readonly phase: number;
+  /** The first and the last tick of the step, and the card under way (the rules' body.act); absent: HELD_WITHOUT_ACT. */
+  readonly stateSince?: number | undefined;
+  readonly until?: number | undefined;
+  readonly card?: string | undefined;
+  readonly hitAt?: number | undefined;
+  readonly speed?: number | undefined;
+  /** He is open (the scene's flag `open`). */
+  readonly open: boolean;
+}
+
+export function lordMomentOf(item: WorldItem): LordMoment {
+  const picture = item.picture;
+  return {
+    id: item.id, state: item.state, phase: typeof picture === 'number' && picture >= 1 ? Math.floor(picture) : 1,
+    stateSince: item.stateSince, until: item.until, card: item.card !== undefined && item.card !== '' ? item.card : undefined,
+    hitAt: item.hitAt, speed: item.speed, open: (item.flags & FLAG.open) !== 0,
+  };
+}
+
+/** A pose: the frame's name within the part, and what the code adds. */
+export interface LordPose {
+  /** `<set>-<key from 1>`. */
+  readonly frame: string;
+  /** The height's change as a share of the height: the breath of a held key. Within the plan's limit. */
+  readonly squash: number;
+}
+
+/** How many keys a set holds, as the pack says it. */
+export type KeysOf = (set: string) => number;
+
+/** The key of a list of starts (ticks from the step's first) that stands at `t`: the last begun. */
+function begun(starts: readonly number[], t: number): number {
+  let k = 0;
+  for (let i = 1; i < starts.length; i++) if (t >= starts[i]!) k = i;
+  return k;
+}
+
+/**
+ * The pose of a lord at the moment `now` (ticks of the rules, with the share between two ticks).
+ * A key the pack does not hold is never named: the phase's guard key stands in its place.
+ */
+export function lordPoseAt(body: LordBody, keys: KeysOf, at: LordMoment, now: number): LordPose {
+  const T = body.times, phase = Math.min(Math.max(at.phase, 1), body.phases), P = `p${phase}`;
+  const breath = body.motion.squashShare * BREATH_SHARE * Math.sin((TURN * (now + ((at.id * APART_SHARE) % 1) * T.breath)) / T.breath);
+  const guard: LordPose = { frame: `${P}-guard-1`, squash: breath };
+  const held = (set: string, key = 0): LordPose => (keys(set) > key ? { frame: `${set}-${key + 1}`, squash: breath } : guard);
+  // the step's ticks, where the item says them
+  const timed = at.stateSince !== undefined && at.until !== undefined && at.until > at.stateSince;
+  const t = timed ? Math.min(Math.max(now - at.stateSince, 0), at.until - at.stateSince) : 0;
+  const whole = timed ? at.until - at.stateSince : 0;
+  const card = at.card !== undefined ? body.cards.find((c) => c.names.includes(at.card!)) : undefined;
+  // a hit's two flinch keys, where he rests or walks. PICK (l.40 "A small flinch inside a hold does not restart
+  // the schedule"; the giants' painter's of a boss, big.ts): in a tell, a strike, a recovery, a break and the
+  // death the key stays the step's own, and the hit shows as the flash.
+  const flinched = (): LordPose | null => {
+    const n = keys(`${P}-flinch`), since = at.hitAt !== undefined ? now - at.hitAt : -1;
+    return n > 0 && since >= 0 && since < T.flinch ? { frame: `${P}-flinch-${Math.min(Math.floor((since * n) / T.flinch), n - 1) + 1}`, squash: 0 } : null;
+  };
+  // a step that plays one set from a tick: each key stands `every` ticks, the last to the step's end. Where the
+  // item does not say the step's first tick, from the hit that began it: he is no target from that tick on
+  // (src/sim/boss/lords/frame.ts, gate, lock), so the last hit his item knows is that hit. PICK, to undo: the
+  // first key alone where `stateSince` is absent.
+  const fromHit = (set: string, every: number, squash: number): LordPose => {
+    const n = keys(set), since = at.stateSince ?? at.hitAt;
+    if (n <= 0) return guard;
+    const k = since === undefined || every <= 0 ? 0 : Math.min(Math.max(Math.floor((now - since) / every), 0), n - 1);
+    return { frame: `${set}-${k + 1}`, squash };
+  };
+  switch (at.state) {
+    case 'entry': return held('entry');
+    case 'rest': return flinched() ?? held(`${P}-rest`);
+    case 'approach': {
+      const hit = flinched(), n = keys(`${P}-move`);
+      if (hit) return hit;
+      // he stands in his guard where he does not move (K3, the ready pose); K1 and K2 a weight transfer each
+      if (n <= 0 || (at.speed !== undefined && at.speed <= 0)) return guard;
+      const loop = n * T.marchStep, own = ((at.id * APART_SHARE) % 1) * loop;
+      const k = Math.min(Math.floor((((now + own) % loop) + loop) % loop / T.marchStep), n - 1);
+      return { frame: `${P}-move-${k + 1}`, squash: 0 };
+    }
+    case 'tell': {
+      const set = card ? `${P}-${card.set}-tell` : '', n = card ? keys(set) : 0;
+      if (!timed || !card || n <= 0) return guard;
+      // the keys run on the card's base tell; what the step is longer by (the first pass) is held in the last (LR79)
+      const base = Math.min(card.tell, whole);
+      const starts = Array.from({ length: n }, (_, k) => (n > 1 ? (T.tellLastKeyShare * base * k) / (n - 1) : 0));
+      return { frame: `${set}-${begun(starts, t) + 1}`, squash: breath };
+    }
+    case 'strike': {
+      const set = card ? `${P}-${card.set}-strike` : '', n = card ? keys(set) : 0;
+      if (!timed || !card || n <= 0) return guard;
+      // PICK (l.45 "Each damaging beat has an impact key at its exact onset"; a card's own sub-beats are not in
+      // the data by name): the first key on the strike's first tick, the keys an even share of the strike each.
+      return { frame: `${set}-${Math.min(Math.floor((t * n) / whole), n - 1) + 1}`, squash: 0 };
+    }
+    case 'recovery': {
+      // the opening: the card's own open set where his part holds one, else the phase's open key
+      const open = at.open && card !== undefined && keys(`${P}-${card.set}-recopen`) > 0;
+      if (at.open && !open) return held(`${P}-open`);
+      if (!timed || !card) return guard;
+      const set = `${P}-${card.set}-${open ? 'recopen' : 'rec'}`, n = keys(set);
+      if (n <= 0) return guard;
+      // the plan's three places of a recovery (l.45): its onset, its second key, its last. PICK (the part holds
+      // fewer than three keys a set: the in-betweens are not made, RECIPE.md of the part): the painted keys take
+      // the first places, and at the last place he picks up the phase's guard, the pose he returns to.
+      const places = open ? [0, T.openKey2, T.openGuard] : [0, T.recKey2, T.recKey3];
+      const last = places.length - 1, share = t / whole;
+      if (n < places.length && share >= places[last]!) return guard;
+      const k = begun(places.slice(0, Math.min(n, places.length)), share);
+      return { frame: `${set}-${k + 1}`, squash: breath };
+    }
+    // the item's phase is the new one from the break's first tick (frame.ts, gate): the gate just reached is the one before it
+    case 'break': return fromHit(`gate${Math.max(phase - 1, 1)}`, T.gateKey, breath);
+    case 'dying': return fromHit('death', T.deathKey, 0);
+    default: return guard;
+  }
+}
+
+const WHITE = 0xffffff;
+const HALF = 1 / 2;
+
+/**
+ * The painter of a lord: his contact shadow, the key of his moment, its outline frame over it, the flash of a
+ * hit, as the painter of a regular lays them (regular.ts). It reads the item and the moment (`sink.now`) and
+ * changes nothing; it keeps no memory but the count of each set's keys in its own book of frames.
+ * He is drawn at his part's own size (the Lord's drawn length), whatever the item's radius.
+ */
+export function lordPainter(body: LordBody, frames: FrameBook): WorldPainter {
+  const look = edgeAndShadow(), tint = reducedHitTint();
+  const counts = new Map<string, number>();
+  const keys: KeysOf = (set) => {
+    let n = counts.get(set);
+    if (n === undefined) {
+      n = 0;
+      while (frames(`${body.part}/${set}-${n + 1}`)) n++;
+      counts.set(set, n);
+    }
+    return n;
+  };
+  return (item: WorldItem, sink: WorldSink): void => {
+    const at = lordMomentOf(item), now = sink.now ?? 0;
+    const pose = lordPoseAt(body, keys, at, now);
+    const name = `${body.part}/${pose.frame}`, f = frames(name);
+    if (!f) return;
+    // PICK (game-plan/ENEMIES-lords.md l.38 "the visible safe break", l.42 "A shield hatch and text cue signal
+    // invulnerability in breaks"): a lord who is no target (his entrance, a break, his death) is drawn whole:
+    // the keys of his gates and of his death are read there, and the HUD says the shield. A regular that is no
+    // target is drawn at the contour's alpha (regular.ts); to undo, that line here.
+    const alpha = 1;
+    const shadow = frames(SHADOW_FRAME);
+    if (shadow) sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * body.shadowShare, shadow.hL * body.shadowShare, 0, look.shadowRgb, look.shadowAlpha * alpha, shadow.ax, shadow.ay);
+    // the height alone takes the breath, about the feet
+    const w = f.wL * item.facing, h = f.hL * (1 + pose.squash);
+    sink.picture(name, item.x, item.y, w, h, 0, WHITE, alpha, f.ax, f.ay);
+    const edgeName = `${body.part}/edge-${pose.frame}`, edge = frames(edgeName);
+    if (edge) sink.picture(edgeName, item.x, item.y, edge.wL * item.facing, edge.hL * (1 + pose.squash), 0, WHITE, alpha, edge.ax, edge.ay);
+    // The hit (plan.ts, hitLookOf, reducedHitTint): the key's own shape in white, made at the draw where the
+    // sink has the word (the contract's WorldSink.shapeOf): his part holds no flash frame. Under `reduced` the
+    // bodies' tint for its own time; under `off` nothing.
+    if ((item.flags & FLAG.flash) !== 0 && sink.shapeOf !== undefined) {
+      const hit = hitLookOf(sink.flashing);
+      if (hit === 'white') sink.shapeOf(name, item.x, item.y, w, h, 0, WHITE, alpha, f.ax, f.ay);
+      else if (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks)) sink.shapeOf(name, item.x, item.y, w, h, 0, tint.rgb, tint.alpha * alpha, f.ax, f.ay);
+    }
+    // He tells the box of the key he stands in (ice.ts, noteBody), so that a status mark of the scene's laid
+    // right after him finds the body it is of.
+    noteBody(sink, item.id, item.x + (HALF - f.ax) * f.wL * item.facing, item.y + (HALF - f.ay) * h, f.wL, h, alpha, (item.flags & FLAG.stunned) !== 0);
+  };
+}

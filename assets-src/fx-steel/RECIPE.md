@@ -103,3 +103,11 @@ Bottom row, left to right:
 5. Blood spray, later moment: the same spray flown apart: only separate drops and small beads in a loose arc toward the upper right, thinner and smaller.
 6. Dark dust burst: a compact fan of dark grey-brown dust and grit thrown toward the upper right with a few small dark clods: the dry counterpart of piece 4, the same size and direction, with no red in it.
 ```
+
+## The clean glint (`pieces/glint.png`), cut Dec 5, 2026, 7:51 AM MT: no take
+
+- THE LEAD'S RULING of Dec 5, 2026, 7:43 AM MT: "The clean glint as a new cut of the kept take, no take: YES". On a big body (giant, boss, a part of one) a guarded hit lays the glint alone (ruled 2:58 AM MT); `guard-1` carries four small arcs and a dozen shards of its own, which read as a ring round the star.
+- `python3 assets-src/fx-steel/clean_glint.py` writes `pieces/glint.png` from `pieces/guard-1.png` (itself cut from `original/t1_glow.png` by `cut.py`): the paint over alpha 16 of 255 is split into joined pieces, the piece at the anchor is the star; kept are the star and its soft edge within 6 px that lies nearer to it than to any other piece. MEASURED by the script: 69 pieces in guard-1, the star 11,617 px, 15,749 px kept of 27,943; every kept pixel equal to guard-1's; the glint is one piece; its box 326x258 px in the 1024 px cell (guard-1's 327x271).
+- PICKS: 16 of 255 (at 8 one arc hangs on a ray by its soft edge: MEASURED, the star's piece holds 884 px in that arc's box at 8, 318 at 16); 6 px of soft edge.
+- FAULT, named: a nub of a few pixels on the upper right ray where that arc met it.
+- `part.json`: the frame `glint` (13 frames). ASSETS.md: a note row at the file's end.

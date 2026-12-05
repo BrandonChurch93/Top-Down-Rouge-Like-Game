@@ -83,16 +83,23 @@ export function hundredFrom(step, steps, hundred = RULE.hundred) {
  * picture is the game's own draw(), which returns when the card has drawn it (src/app/game.ts, `finish`).
  * Read for each picture from `first` on: the draw calls it made, the time of its step and of its drawing in
  * milliseconds, and the bodies that stood. The pictures before `first` warm the page and are not read.
- * @param {{ first: number, count: number, warm: number }} ask
+ * With `seek` false the ride is not taken anywhere: the page must stand at the step before the warming
+ * pictures (`startOf`), where the slowed measure took it at the machine's own pace; else a fault, and no step.
+ * @param {{ first: number, count: number, warm: number, seek?: boolean }} ask
  */
-export async function ridePictures({ first, count, warm }) {
+export async function ridePictures({ first, count, warm, seek = true }) {
   const g = window.game;
   const s = window.showcase;
   const cost = window.__drawCost;
   const out = { pictures: [], byName: {}, fault: null };
   if (!cost) return { ...out, fault: 'the count of draw calls is not laid under the page' };
+  // (the sum of `startOf`, written out: this function is sent to the page as its own text)
   const start = Math.max(0, first - 1 - warm);
-  s.toTick(start);
+  if (seek) s.toTick(start);
+  else {
+    const stands = s.clock();
+    if (stands === null || stands.step !== start) return { ...out, fault: `the ride stands at step ${stands === null ? 'none' : stands.step}, not at step ${start}, the step before the pictures that warm the page` };
+  }
   let base = null;
   for (let step = start + 1; step < first + count; step++) {
     const t0 = performance.now();
@@ -110,6 +117,77 @@ export async function ridePictures({ first, count, warm }) {
   // By name, the calls of the pictures read: the count now less the count before the first of them was drawn.
   for (const name of Object.keys(cost.byName)) out.byName[name] = cost.byName[name] - ((base ?? {})[name] ?? 0);
   return out;
+}
+
+/** The step at which the ride stands before the pictures that warm the page: `warm` pictures before the first one read, or the ride's start. */
+export function startOf(first, warm) {
+  return Math.max(0, first - 1 - warm);
+}
+
+/**
+ * THE SLOWED MEASURE (the lead's naming of Dec 5, 2026, 7:59 AM MT: "the machine slowed fourfold (the browsers
+ * own CPU throttle, Emulation.setCPUThrottlingRate 4 ...), the STEP alone read against the ... ms a step has at
+ * play: mean, 95th, worst, and how many of the 300 steps go over"; his order of 8:40 AM MT: "a flag of
+ * tests/doorways/draw-cost-check.mjs, committed, no gate"). The word of the browser's own protocol that slows
+ * the page's processor, and the rate at which nothing is slowed.
+ */
+export const SLOW_CALL = 'Emulation.setCPUThrottlingRate';
+export const PLAIN = 1;
+
+/** The rate of `--slow`: a number of one or more; without the word, the plain rate. Anything else is refused. */
+export function slowRate(given) {
+  if (given === undefined) return PLAIN;
+  const rate = typeof given === 'number' ? given : typeof given === 'string' && given.trim() !== '' ? Number(given) : Number.NaN;
+  if (!Number.isFinite(rate) || rate < PLAIN) throw new Error(`--slow is how many times the page's processor is slowed, a number of ${PLAIN} or more; given: ${String(given)}`);
+  return rate;
+}
+
+/** The thousandths of a second in a second: a unit, no number of the game. */
+const MS_A_SECOND = 1000;
+
+/**
+ * The steps of the rules in every run's pictures, read against the time a step has at play (a second over the
+ * steps of a second, which the check reads by name from the data): how many steps were read, the mean, the
+ * median, the 95th by the nearest rank and the worst of all of them, the mean of each run, and how many went
+ * over that time, in all and in each run. A step of exactly that time is not over.
+ * @param {readonly (readonly { stepMs: number }[])[]} runs
+ * @param {number} hz the steps of a second
+ */
+export function stepsOf(runs, hz) {
+  if (!(hz > 0)) throw new Error(`The steps of a second are ${hz}: no time of a step at play.`);
+  const all = runs.flatMap((run) => run.map((p) => p.stepMs));
+  if (all.length === 0) throw new Error('No step was read: there is no time of a step.');
+  const budgetMs = MS_A_SECOND / hz;
+  const of = summary(all);
+  const over = (run) => run.filter((p) => p.stepMs > budgetMs).length;
+  return {
+    budgetMs, steps: all.length,
+    meanMs: of.mean, medianMs: of.median, p95Ms: of.p95, worstMs: of.slowest,
+    meanMsOfRuns: runs.map((run) => summary(run.map((p) => p.stepMs)).mean),
+    over: all.filter((ms) => ms > budgetMs).length, overOfRuns: runs.map(over),
+  };
+}
+
+/**
+ * A time by the body: over the middle of the least and the most bodies that stood in the pictures (the lead's
+ * order of Dec 5, 2026, 8:13 AM MT: "the frame BY THE BODY (the 95th over the bodies at that step) ..., so that
+ * a fuller field and a dearer body are told apart").
+ * PICK (the order says "the bodies at that step"; the hundred holds a hundred steps): the middle of the least
+ * and the most of the hundred, as the lead's own sum of that mail reads it (154.5 of 153 to 156). To undo: the
+ * bodies of the picture at the 95th.
+ * @param {number} ms
+ * @param {{ least: number, most: number }} bodies
+ */
+export function byTheBody(ms, bodies) {
+  const middleOf = (bodies.least + bodies.most) / 2;
+  if (!(middleOf > 0)) throw new Error('In the pictures no body stood: there is no time by the body.');
+  return ms / middleOf;
+}
+
+/** The mean of a list of numbers (of the measures of a side). */
+export function meanOf(numbers) {
+  if (numbers.length === 0) throw new Error('No number: there is no mean.');
+  return numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
 }
 
 /**

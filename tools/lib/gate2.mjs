@@ -613,7 +613,7 @@ export function readPicture(m) {
  *   tests: { file: string, titles: string[], status: string }[], exists: (path: string) => boolean,
  *   commands: Record<string, { shown: string, code: number | null, missing?: string }>, lines: Record<string, string>, phase: number,
  * }} m
- * @returns {{ id: string, state: string, text: string }[]}
+ * @returns {{ id: string, state: string, text: string, reads?: { tests: boolean, lines: string[] } }[]}
  */
 export function readM12(m) {
   if (m.seams.length === 0) return [{ id: 'M12', state: 'FAIL', text: `${m.file} holds no list of seams in its section 4` }];
@@ -625,16 +625,19 @@ export function readM12(m) {
     const where = `seam ${s.n} (${m.file} l.${s.line}: "${s.opens}")`;
     const asks = s.provedBy ? `; the plan asks: ${s.provedBy}` : '';
     const moved = rows.find((r) => r.opens && !s.opens.startsWith(r.opens));
+    // What the line read of the tests of npm test and of another line of this gate (a gate by records marks by it).
+    const reads = { tests: false, lines: /** @type {string[]} */ ([]) };
     if (moved) {
-      out.push({ id, state: 'FAIL', text: `${where}: the ledger's row ${s.n} opens "${moved.opens}": the plan's list moved under the ledger` });
+      out.push({ id, state: 'FAIL', text: `${where}: the ledger's row ${s.n} opens "${moved.opens}": the plan's list moved under the ledger`, reads });
       continue;
     }
     const due = row && /^\d+$/.test(row.due ?? '') ? Number(row.due) : m.phase;
-    if (due > m.phase) { out.push({ id, state: 'NOT DUE', text: `${where}: proof none yet; it is Phase ${due}'s${asks}` }); continue; }
+    if (due > m.phase) { out.push({ id, state: 'NOT DUE', text: `${where}: proof none yet; it is Phase ${due}'s${asks}`, reads }); continue; }
     /** @type {{ state: string, words: string }[]} */
     const proofs = [];
     const own = testsOfMeasure(m.tests, id);
     if (own.length) {
+      reads.tests = true;
       const files = [...new Set(own.map((t) => t.file))].sort();
       const bad = own.filter((t) => t.status !== 'passed');
       proofs.push({ state: bad.length ? 'FAIL' : 'PASS', words: `${files.join(', ')} (${plural(own.length, 'test')} of npm test, ${own.length - bad.length} passed${bad.length ? `; not passed: ${list(bad.map((t) => `${t.titles.join(' > ')} (${t.status})`), 3)}` : ''})` });
@@ -650,19 +653,20 @@ export function readM12(m) {
       } else if (r.how === 'picture') {
         proofs.push(readPicture({ path: proof, asked: squareOf(s.text), picture: m.pictures?.[proof], note: r.note }));
       } else if (r.how === 'line') {
+        reads.lines.push(proof);
         const state = m.lines[proof];
         proofs.push({ state: state === 'PASS' ? 'PASS' : state === 'NOT GREEN' || state === 'NOT BUILT' ? state : 'FAIL', words: `the line ${proof} of this gate, which reads ${state ?? 'nothing'}${note}` });
       } else {
         proofs.push({ state: m.exists(proof) ? 'PASS' : 'MISSING', words: `${proof}${m.exists(proof) ? '' : ', which does not exist'}${note}` });
       }
     }
-    if (proofs.length === 0) { out.push({ id, state: 'NOT BUILT', text: `not built: ${where}: proof none${row?.owner ? `. Owner: ${row.owner}` : ''}${asks}` }); continue; }
+    if (proofs.length === 0) { out.push({ id, state: 'NOT BUILT', text: `not built: ${where}: proof none${row?.owner ? `. Owner: ${row.owner}` : ''}${asks}`, reads }); continue; }
     // A file that does not exist fails its seam; where a seam has several proofs and none of them is in the tree yet, it is not built.
     const nothingYet = proofs.length > 1 && proofs.every((p) => p.state === 'MISSING' || p.state === 'NOT BUILT');
     for (const p of proofs) if (p.state === 'MISSING') p.state = nothingYet ? 'NOT BUILT' : 'FAIL';
     const state = ['FAIL', 'NOT BUILT', 'NOT GREEN'].find((k) => proofs.some((p) => p.state === k)) ?? 'PASS';
     const owner = state === 'NOT BUILT' && row?.owner ? `. Owner: ${row.owner}` : '';
-    out.push({ id, state, text: `${state === 'NOT BUILT' ? 'not built: ' : ''}${where}: proof ${proofs.map((p) => p.words).join('; and ')}${owner}${asks}` });
+    out.push({ id, state, text: `${state === 'NOT BUILT' ? 'not built: ' : ''}${where}: proof ${proofs.map((p) => p.words).join('; and ')}${owner}${asks}`, reads });
   }
   return out;
 }
@@ -1065,6 +1069,57 @@ export function readMarks(m) {
     `; ${shipped.length === 0 ? 'no file ships yet, so none is traced' : `${traced.length} of ${plural(shipped.length, 'shipped file')} traced to marked originals or to code`}; the refused model: ${m.record.refused?.model ?? 'not named'}; record ${m.path}` +
     `${faults.length + own.length ? `; ${plural(faults.length + own.length, 'fault')}: ${list([...own, ...faults].map((f) => (f.length > 220 ? `${f.slice(0, 220)}...` : f)), 4)}. Owner of a fault: the painter of the part the file lies in, the packs' keeper (Q1) for a file that ships` : ''}`;
   return { state: faults.length + own.length ? 'FAIL' : 'PASS', text };
+}
+
+/**
+ * The deep rides: the steps of the gate's own after `npm test` (PHASE2.deep of tools/gate.mjs), each a run of
+ * vitest on one file with a variable set, which rides what `npm test` no longer rides whole (the lead's orders
+ * of Dec 5, 2026, 3:19 AM MT, the sound: "the gate must still ride them", and 4:14 AM MT, the lords: "the
+ * gate's deep step runs LORD_RIDE=all beside SOUND_DEEP=1").
+ * PICK (the same orders, which name the steps and no line, and no file of the plan names either): they are one
+ * line of their own, DEEP, each step read by its exit code and by the report of its tests by name; a step
+ * fails on an exit code other than 0, on a failed test, on no report and on a report with no test; a test that
+ * did not run is counted and named and fails nothing (the orders do not say that none may be skipped); a step
+ * whose file is not in the tree is named with its owner and fails nothing, and the line then reads NOT BUILT,
+ * never PASS, as FLOOR does for a land that is not painted yet; a red step reads FAIL whatever the others are.
+ * @param {{ steps: { built: boolean, file: string, of: string, owner: string, command: string, code: number | null, seconds?: number | null, report: string, tests: { titles: string[], status: string }[], fault?: string | null }[] }} m
+ */
+export function readDeep(m) {
+  const name = (t) => t.titles.join(' > ');
+  const named = (list) => (list.length ? ` (${list.map(name).join('; ')})` : '');
+  const read = m.steps.map((s) => {
+    if (!s.built) return { built: false, why: null, said: `not built: there is no ${s.file} in this tree (${s.of}). Owner: ${s.owner}` };
+    const passed = s.tests.filter((t) => t.status === 'passed');
+    const failed = s.tests.filter((t) => t.status === 'failed');
+    const notRun = s.tests.filter((t) => t.status !== 'passed' && t.status !== 'failed');
+    const said = `${s.command} exit code ${s.code ?? 'none'}${typeof s.seconds === 'number' ? ` (${s.seconds.toFixed(1)} s)` : ''}; ` +
+      (s.fault ? `its report ${s.report}: ${s.fault}` : `${s.tests.length} test${s.tests.length === 1 ? '' : 's'} in ${s.report}: ${passed.length} passed, ${failed.length} failed${named(failed)}, ${notRun.length} not run${named(notRun)}`);
+    const why = s.code !== 0 ? 'the step did not end with exit code 0' : s.fault ? 'the step left no report of its tests' : failed.length ? 'a test of the step failed' : s.tests.length === 0 ? 'the report names no test' : null;
+    return { built: true, why, said: why ? `${why}: ${said}. Run: ${s.command}` : `${s.of}: ${said}` };
+  });
+  const all = read.map((r) => r.said).join('; ');
+  if (read.some((r) => r.why !== null)) return { state: 'FAIL', text: all };
+  if (read.some((r) => !r.built)) return { state: 'NOT BUILT', text: all };
+  return { state: 'PASS', text: `the deep rides, each a step of its own: ${all}` };
+}
+
+/**
+ * No program is made inside a ride: the third screens helper's guard, on the built page in a browser, in
+ * every judged window (tests/ui/programs-page-check.mjs; the lead's mails of Dec 5, 2026, 1:36 and 1:43 AM
+ * MT: "the closing gate carries it as one line ... red closes no phase").
+ * PICK (the same mails; no file of the plan names the line): it is read by its exit code and its last line
+ * alone, `programs: PASS` or `programs: FAIL`, as the command's head says it ends; it reads NOT BUILT where
+ * the command's file is not in the tree; an exit code and a last line that do not agree read FAIL.
+ * @param {{ built: boolean, tool: string, command: string, code: number | null, lastLine: string, seconds?: number | null }} m
+ */
+export function readPrograms(m) {
+  if (!m.built) return { state: 'NOT BUILT', text: `not built: there is no ${m.tool} in this tree (the guard of the programs the page asks the card to link inside a ride). Owner: the screens' third helper` };
+  const said = `${m.command} exit code ${m.code ?? 'none'}${typeof m.seconds === 'number' ? ` (${m.seconds.toFixed(1)} s)` : ''}; its last line: ${m.lastLine || 'no line'}`;
+  const pass = m.code === 0 && m.lastLine === 'programs: PASS';
+  if (pass) return { state: 'PASS', text: `no program was made inside a ride, in every judged window, on the built page: ${said}` };
+  const why = m.lastLine === 'programs: FAIL' && m.code !== 0 ? 'the guard reads FAIL: its own lines name each program and the step it was made at'
+    : m.code === 0 ? 'the exit code is 0 and the last line is not `programs: PASS`' : 'the command did not end with a line of its own';
+  return { state: 'FAIL', text: `${why}: ${said}. Run: ${m.command}` };
 }
 
 /**

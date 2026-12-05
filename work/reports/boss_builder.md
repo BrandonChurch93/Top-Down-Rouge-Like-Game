@@ -1,5 +1,289 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 57: THE STEP CUT BY A RISE AGAIN, THE TURN ON THE STEP'S OWN TICK, THE REAL-LOOP TEST, AND THE PATCH WORD ON THE BEHEMOTH'S CRACK (Dec 5, 2026, 11:16 AM MT)
+
+HEAD OF THE CODE: agent/boss-39 608449dbdfce94380d6ec9eb5d51c09134214daa (this report is one commit on top and
+moves no code). J 57 without the patch word is fe71d959477b9b283d9b6e3dcfbfcb05d79f5f0b, under it. It HOLDS main
+1fe21cdc332245c9fd7e1812825e96689e230025 (T47, landed 9:53 AM) by the merge dc8ef4cb, and main 5c604899 (T46) by
+the merge f39a72bd. Of the two merges no file of mine moved (index.ts, kit.ts, beats.ts, lane.ts, breaker*.ts:
+MEASURED, `git diff --name-only f39a72bd dc8ef4cb -- src/sim/boss`, 7 files, all the roles'). Main 1fe21cdc
+holds J 56 (d407bace) and not J 57. It HOLDS the contract's agent/contract-t48 461e781b by the merge ae88465b.
+Against main, beside the contract's own files, this sha moves src/sim/boss/index.ts, src/sim/boss/breaker-la6.ts,
+tests/sim/boss/land-rule-ask.test.ts, breaker-la6.test.ts, lanes.test.ts and adds land-rule-real.test.ts
+(MEASURED, `git diff --name-only origin/main HEAD`).
+
+THE PATCH WORD (the lead's order of 7:12 AM and ruling of 9:09 AM, Dec 5): the Behemoth's burning crack
+(LA6-ashen-citadel.md l.28; src/sim/boss/breaker-la6.ts, the hazard laid in `struck` as Magma Rush's run ends)
+writes `patch` in Hazard.mark.kind where it wrote `lane`; its printed shape is the Charge's rectangle as
+before (a box), its hurt shape, class, times and `once` as before; it has no group (the crack is its cast
+alone: the contract's "a patch that is its cast alone leaves `group` absent"). It is written on the
+contract's sha agent/contract-t48 461e781b0cae4a9db5f65cb1a41830b628561fb8 (mailed by the contract's builder
+at 10:02 AM as the sha to write on, holding main 1fe21cdc; NOT yet handed in to the lead then: its whole run
+was going), held here by the merge ae88465b. RED FIRST 971f4c6e (MEASURED on it, `npx vitest run
+tests/sim/boss/breaker-la6.test.ts tests/sim/boss/lanes.test.ts`: 2 failed, 29 passed, "expected 'lane' to be
+'patch'"), then 608449db (one word and its comment). FUSE: none of mine (the Great Barrel is bombardier.ts,
+the roles'). My other six hazards are strikes and keep their words (index.ts l.845, l.1688, l.1998, l.2366;
+breaker-la4.ts l.183; breaker-la5.ts l.220: read at f39a72bd).
+WHAT READS THE WORD, STATED (read, src/scenes/level/model.ts l.2513 to l.2531 and footprint.ts l.38): the
+scene lists a printed box as a lane with square ends whatever its word; with `lane` a live one was cut behind
+the body that runs it (CUT_BEHIND) and kept whole only because the crack's hurt shape is the whole lane; with
+`patch` it is in no such list and is laid whole, with the word on the item.
+src/data/MANIFEST.json not moved against main (MEASURED, `git diff --quiet origin/main HEAD --
+src/data/MANIFEST.json`, exit 0).
+
+WHAT IT HOLDS:
+- 83141004, RED FIRST: tests/sim/boss/land-rule-ask.test.ts, 63 tests made 75. MEASURED on that sha (the code
+  of J 56): 23 failed, 52 passed: the step that a Rise again cuts (4), the carry asked first on every tick
+  between the cards (4, and the two tests that read a place's first tick, 4 and 3), the pose's clocks under
+  a held tick (4), the turn to the rule's mark on the 'step' tick (4).
+- b7a1eaff, src/sim/boss/index.ts (47 lines added, 12 removed against J 56's 22f587d7):
+  - THE CARRY IS ASKED ON EVERY TICK A GIANT IS BETWEEN ITS CARDS (carried, l.1890): at the head of every tick
+    of the walk up (of every place of the loop), the rest, the recovery and the opening, and on the tick the
+    entry ends (the first slot's first, so that no start is asked with no carry before it); never in a tell
+    or a strike, in the entry before that tick, or on a tick a Freeze holds. J 56 asked it only in the walk
+    up of the inherited slot and not on the slot's first tick. This is the contract's "once a tick for a
+    body between its cards" and the land rules' builder's "the carry first, each tick".
+  - EVERY CLOCK OF A HELD BODY STANDS (holdClocks, l.2671, the lead's ruling on J 56's picks): a carried tick and
+    the 'step' tick hold what a Freeze's tick holds: the place's end, the strike's start, the pose's shown
+    clock (act.since, act.until), a stun's end under it, an opening's end. One function, shared with the
+    Freeze. J 56 held the slot's end alone, so the shown pose's clock ran on under a step.
+  - A STEP THAT A RISE AGAIN CUTS IS CARRIED ON (the lead's row "the step cut by a Rise again, measured"):
+    boss.rest lays the rest and the body is still the rule's: the carry is asked on the rest's ticks, the
+    rule strides on, the rest's clock waits, and no card follows the landing there. MEASURED by the test, 4
+    giants: after `rest()` in mid-step the door is asked the carry alone on each tick, the body moves by the
+    rule's stride alone, the phase is 'rest' and its time left does not move; on the first false the rest
+    runs and nothing is told. WHAT IT WAS in J 56, STATED (read in glamour.ts, not run): the carry was not
+    asked in the rest, so the step waited with its count of ticks and went on at the next walk up from
+    wherever the body then stood (the land rules' builder says the same of his side, 5:21 AM).
+  - THE TURN ON THE STEP'S OWN TICK (stepBegan, l.1916): on the 'step' answer the body is turned to the
+    copy: the first hazard of owner 'enemies' with the body's number that is not spent, a circle. No such
+    mark: no turn. MEASURED by the test: own.face and the shown act.dir point at the mark; three marks that
+    are not the copy (another body's, a spent one, one of the boss's own), laid earlier and the other way,
+    are not turned to.
+- THE REAL-LOOP TEST, tests/sim/boss/land-rule-real.test.ts (2 tests, the module's own door wrapped, a fight
+  of the data from one tick before its mark, 90 s of it; limit PLAY_MS 600,000 ms): a carried step of
+  the Fae Glamour by the Giant Gloam Hound, and the Giant Ram of the Giant Dawn Lancer turned along an axis
+  for a rider who holds a post beside it. RED FIRST, MEASURED at 9:56 AM on this tree with main 1fe21cdc's
+  index.ts (J 56's code) in the place of mine (`npx vitest run tests/sim/boss/land-rule-real.test.ts`): 1
+  failed, 1 passed: the Hound's, "tick 226: the carry is asked where the start is: expected [ 'start' ] to
+  include 'carry'"; the Lancer's is green on both (J 56 turned the aim already). With J 57's index.ts: 2 passed.
+  The figures of the trial join of 7:00 AM (D PACK 2 and the land rules' loop tests, never pushed) are STATED,
+  from a log line taken out: the Hound's far rider, 5,400 ticks: the carry asked 3,726 times and true on 13
+  (ticks 387 to 399), the start asked 1,247 times, 'step' once (tick 386), aim 9, ended 8, blocked 1.
+
+THE LANCER'S AIM ASKED 8 TIMES AND TURNED 0 (the lead's question): IT IS THE RULE AS THE ENEMIES READ IT, NOT A
+TURN THAT NEVER COMES. STATED, my probe on the trial join (/tmp/j57/lancer.log; not in the tree): the bed's
+away rider ends pressed on the ring's wall. Of the 16 asks of the two riders (far 8, straight 8) he stood
+within the rule's bound to the side of an axis (0.6 L) on 5; on each of the 5 the way to him along that
+axis read 0.91 to 0.93 of its length (formation.ts giantAim asks `giantWay(...) >= 1`: the giant's body
+cannot be brought to the point a smaller body stands on at the wall), so the rule gave the plain Ram, as
+its own PICK says (l.609, the plain fallback). On the other 11 he stood 0.98 to 2.47 L to the side.
+For a rider who holds a post inside the ring beside an axis (the test's PostRider: the middle of the Giant
+Ram's range along it, half the bound to its side), STATED by a log line added for the reading and taken out:
+25 aims asked, 25 turned, each to one of the floor's axes; the test holds "at least one" and every turned one.
+A ROW FOR THE ENEMIES' SIDE, not mine: a rider on the wall is never given the grid's Ram by a giant
+(a regular's case I did not read). My pick: leave it, the plain Ram is fully warned.
+
+MUTANTS of the asking against the 75 tests (/tmp/mut61a.log, /tmp/mut62.log, /tmp/mut64.log): 37 written,
+one of them (M36, the 'step' tick's speed) lived because the two lines it took out did nothing (the loop's
+end reads the speed from the way gone), so the lines went; of the 36 left, 35 red. ALIVE, M24, as in J 56
+(the start asked for the added attack too: that place holds no walk up). M34, M35 and M37 (the turn to
+another body's mark, to a spent one, to one of the boss's own) were alive at first and are red since the
+test of the turn gained its three marks. The first 32 were run before that gain, which only adds lines.
+
+PICKS of J 57: 2 new, both in src/sim/boss/index.ts (82 in the file, 80 before; MEASURED, `grep -c PICK`):
+1. carried (l.1884; ENEMIES-bosses.md l.196; ENEMIES-behaviours.md l.598): a step that a Rise again cuts is
+   carried to its end in the rest, whose clock waits; no card follows it there. To undo: ask the carry in
+   the walk up alone.
+2. stepBegan (l.1912; ENEMIES-behaviours.md l.596, "turns its full body toward the copy"): the copy is the
+   first hazard of the enemies' with the body's number that is not spent. To undo: drop the turn; the body
+   turns with its first stride.
+The PICK of J 56 at l.1880 (a held tick is none of the slot's) now undoes by "the two `holdClocks`".
+
+MEASURED (every run niced; the whole run ALONE on this machine):
+- THE WHOLE RUN on 608449db, 10:12:27 to 11:15:30 AM MT (/tmp/g87.log): `npm test` exit 0: 1,293 of 1,293
+  files passed, 0 failed; 21,108 tests passed, 0 failed, 6 expected fail, 91 skipped, 16 todo (21,221),
+  3,740.75 s; `npx tsc --noEmit` exit 0; `npm run build` exit 0. `node tools/picks.mjs --check` exit 1
+  ("2115 picks in 448 files": work/PICKS.md is the lead's to write, not mine). Free space 6.3 GB before, 6.2
+  GB after, of 25.
+- THE STORED RIDES: no file of that whole run is red, so no stored ride that a test reads moves its end hash
+  by the patch word or by J 57. Which files read the nine stored rides I did not list: STATED so far, the
+  count of rides that meet a Behemoth UNKNOWN (the Behemoth stands in LA6 levels 3, 6, 7, 9 and 10 by
+  src/data/levels.json).
+- On fe71d959 (J 57 without the word), 9:57:05 to 10:11:28 AM, alone (/tmp/g86.log): `npx vitest run
+  tests/sim/boss tests/sound tests/sim/enemies/land-rule-door.test.ts tests/sim/contract/land-rule-seam.test.ts
+  tests/sim/enemies/glamour.giant.test.ts tests/sim/enemies/formation.giant.test.ts`: 248 of 248 files, 4,410
+  passed, 0 failed, 21 skipped, 12 todo, 861.69 s; tsc exit 0.
+- The six files of R89 on the same tree, 9:56 AM: 6 files, 141 tests passed (land-rule-real 2, land-rule-ask
+  75, land-rule-door 6, land-rule-seam 4, glamour.giant 34, formation.giant 20).
+- The patch word: red first 2 failed, 29 passed on 971f4c6e; on 608449db `npx vitest run` of breaker-la6,
+  lanes, tests/sim/contract/mark-patch-fuse, tests/world/marks/footprints, tests/scenes/level/lane-ride and
+  box-square: 6 files, 52 tests passed.
+- The whole run of J 57's code before the two mains came in (b7a1eaff, 5:40:37 to 6:32:25 AM, /tmp/g84.log):
+  1,204 of 1,204 files, 19,795 passed, 0 failed.
+- src/data/MANIFEST.json not moved against main (`git diff --quiet origin/main HEAD -- src/data/MANIFEST.json`,
+  exit 0).
+
+NOT DONE:
+- No start is asked where the inherited card is told in the place of the added attack (the land rules'
+  builder, 5:21 AM and 5:32 AM: it fits his rule as it is; leave it).
+- A turned aim that fails the boss's check and runs plain leaves the rule's note of an axis (his row, his
+  pick: leave it this round).
+- `npm run replay` and the flag's lattice: never run by me.
+- The land rules' builder's two loop tests (agent/land-rules-giant-loop 291d787d) are not on this main: on
+  this sha they were not run (on the trial join of 7:00 AM they were green, 4 tests, with J 57's code).
+- The crack's "Graze once per second inside" (l.28): still no clock of its own (the WAITS note of
+  breaker-la6.ts l.30: the data names no such second); the patch word moves nothing of how it lands.
+- The Warlord's inLiveMark (warlord-la8.ts l.226): the roles' builder's child by the lead's ruling of 9:09 AM;
+  my reading of it went by mail at 9:08 AM.
+- Waiting on others: O1300; the bossBeat lines of the 4 giants (B247, B613, B347, B611); J2's senders.
+
+## J 56: R89, A GIANT ASKS ITS LAND'S RULE AT ITS INHERITED ATTACK (Dec 5, 2026, 5:05 AM MT)
+
+HEAD OF THE CODE: agent/boss-39 22f587d7a00297ecab90bc97d40f09d1e391f2ad (this report is one commit on top and
+moves no code). It HOLDS main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf (T45) by the merge 9115af44 and J2's
+058b9cc96820e7efcf838ae279b99668c09d9727 by the merge fd9e9197, as J 55 did. It does NOT hold D's door (D PACK
+1, agent/enemies-pack de68bf27dd0f677f5de47fe11a4619f165f5d7f1, seen on origin at 4:49 AM, while this sha's whole run
+ran): D's sha carries reds that are not mine to mend (its report: the stored rides, the sound's count, the
+weapons' helper's Sapper wave), so this sha is handed in green alone and is NAMED WITH D's for T47; the join
+of the two is measured below on a trial that is not pushed. src/data/MANIFEST.json not moved against main
+(MEASURED, `git diff --quiet origin/main HEAD -- src/data/MANIFEST.json`, exit 0).
+
+WHAT IT HOLDS (MEASURED, `git diff --stat b01ec93e 22f587d7`: 2 files, 725 lines added, 38 removed):
+- e497acf1, RED FIRST: tests/sim/boss/land-rule-ask.test.ts, 63 tests, the boss's fixture with a double of
+  the door on ctx.modules.enemies (the boss imports nothing of the enemies). MEASURED on that sha, where the
+  boss asks nothing: 45 failed, 18 passed (the 18 hold with no asking: a Breaker asks nothing; through the
+  place of the added attack neither the start nor the carry is asked, 16; the giant made of the Swarmer is
+  not sent to its Hook in that place).
+- 22f587d7, src/sim/boss/index.ts (222 lines added, 38 removed), the four optional words of EnemiesModule,
+  asked by a giant alone and only at its inherited card (the Giant Hook, Cut-in, Ram, Shield Shove):
+  - landRuleCarry: at the head of the loop's tick, after the Freeze's hold and before the slot's timer, on
+    every tick the giant walks up in its inherited slot but the slot's first. While it answers true the
+    giant runs nothing of its own, is turned the way the rule moved it, its speed is the step's, and the
+    slot's end waits the tick.
+  - landRuleStart: on every tick of that walk up, the slot's first among them, before the giant's own try.
+    `ready()` reads the card's range and its run from where the body stands at the call, at the plain aim,
+    and gives the one shape its tell would lay ({shape, from: this tick + the tell's ticks, to: from + the
+    strike's ticks}), null where the card would not begin. 'step': nothing more on that tick and the slot
+    waits it; 'wait': no card begins and the giant walks on; 'none': the card is tried.
+  - landRuleAim: where the card's aim is taken, in its slot and where the card is told in the place of the
+    added attack (addendum 010, rule 4), with the card's heading as kit.ts holds it and the unit bearing.
+    null: no card on that tick. A turned aim is checked for its run and its way out as the plain one is; the
+    tell is laid on the tick the aim was taken.
+  - landRuleEnded: once as each completed inherited strike ends and its recovery begins: `at` the stopped
+    feet of a rush, the tip of the cone of the Hook and the Shove; `dir` the card's aim; never for the added
+    attack.
+  - No field of the state added. `own.until` of the slot grows by one for each held tick.
+- WITH NO DOOR, AND WITH A DOOR THAT ANSWERS AS IF NO RULE STOOD, THE FIGHT IS THE SAME: MEASURED by the
+  test, hashState equal on every tick of two loops, 4 giants x 4 places of the rider (0.9, 0.5, 0.3 and 1.5
+  of the card's far end), 16 of 16. On this sha the enemies' module holds no door, so no ride moves.
+- MUTANTS of the asking, /tmp/mut60.py, /tmp/mut60.log, against the 63 tests: 25 of 26 red. ALIVE, M24 (the
+  start asked for the added attack too): the same rule, the place of the added attack holds no walk up
+  (addendum 010, rule 4: the attack, the inherited card or a rest begins on its first tick), so the loop's
+  asking is never reached there; the test of that place holds it from outside (16 tests).
+
+PICKS of J 56: 3 new, all in src/sim/boss/index.ts (80 in the file, 77 before; MEASURED, `grep -c PICK`):
+1. ruledAim (l.1812; ENEMIES-behaviours.md l.609; the sample mapper's pick of 12:06 AM, agreed): where the
+   turned aim has no run or leaves no way out, the card is tried with the plain aim, checked in its turn; it
+   does not begin only where that fails too. To undo: `return null` there.
+2. carried (l.1877; ENEMIES-behaviours.md l.596, "The step adds time"; addendum 005, rule 1): a tick the rule
+   holds the body, the 'step' answer's own among them, is no tick of the slot. To undo: the two
+   `own.until += 1`.
+3. ruleEnded (l.1902; LandRuleEnd.blocked): blocked is a rush whose lane locked shorter than its card's
+   length (the wall and the solids cut a giant's lane at its lock, and nothing stops it after). To undo:
+   `blocked: false`.
+
+MEASURED, THE WHOLE RUN of 22f587d7, ALONE, niced (nice -n 15), 3:59:28 AM to 4:49:33 AM MST by the run's own
+two `date` lines (/tmp/g82.log): `npm test` exit 0: 1204 of 1204 files passed, 0 failed; 19,783 tests passed,
+0 failed, 6 expected fail, 81 skipped, 17 todo (19,887); 2970.30 s. `npx tsc --noEmit` exit 0. `npm run build`
+exit 0. `node tools/picks.mjs --check` exit 1, "2035 picks in 422 files" (work/PICKS.md is the lead's to
+write). Free space 7.2 GB of 25 before and after.
+
+MEASURED, THE JOIN WITH D's DOOR, on a TRIAL (local branch trial/j56-join, 812249e5, the merge of
+agent/enemies-pack de68bf27 into 22f587d7; NOT pushed, nobody builds on it), tsc 0, 4:50:15 to 5:04:32 AM MST
+(/tmp/g83.log), alone: `npx vitest run tests/sim/boss tests/sound tests/sim/enemies/glamour.giant.test.ts
+tests/sim/enemies/formation.giant.test.ts tests/sim/enemies/land-rule-door.test.ts
+tests/sim/contract/land-rule-seam.test.ts`: 239 files, 238 passed, 1 failed; 4290 tests passed, 1 failed, 10
+skipped, 13 todo.
+- THE ONE RED is D's named one, not of this rev: tests/sound/count.test.ts l.168 (the elite-form Gargoyle
+  Hound's "Crossing Pair"; it waits on the sound's builder's line, D's report).
+- tests/sim/boss/elites-t0.test.ts on D's pack mend: 5 of 5 passed (it was red 2 on D's sha alone; the mend
+  is 2cd8a1a0 of J 55).
+- land-rule-ask.test.ts 63 of 63; D's land-rule-door.test.ts 6 of 6; glamour.giant 34 of 34;
+  formation.giant 20 of 20; land-rule-seam 4 of 4.
+NOT RUN on the join: a whole run (the stored rides are red there by D's report and are the riders' builder's
+to make anew).
+
+STATED, A PROBE AND NO TEST (a file that is not in the tree: /tmp/j56/p.test.ts; run on the trial with D's
+OWN door, /tmp/g83.log, and before it on 22f587d7 with the sample mapper's four lines over the list of rules
+in the door's place, /tmp/probe56.log: the same figures both times): the real loop with every real module,
+90 s of a fight, the bed's AwayRider, seed 1:
+- Giant Gloam Hound (LA7.2), rider `far`: start asked 1247 times ('step' 1, 'wait' 0), carry asked 1251
+  (true 13), aim 9 (turned 0), ended 8 (blocked 1); one hazard of the rule's hand `landrule.glamour` was
+  laid; the boss's own tells 33, as with no door. Rider `straight`: 'step' 1, 'wait' 8, carry true 13, aim
+  9, ended 9.
+- Giant Dawn Lancer (LA8.2): aim 8, turned 0 (the rule gave no axis in these two rides), ended 8, blocked 8
+  of 8 (both riders end at the ring's wall, which cuts the Ram's lane).
+- Giant Marble Acolyte (LA8.4): the end state's hash is the same with the door and without it, both riders.
+What it does not show: a turned Ram on the real loop; more than one step in a fight; any of it in a test.
+MY PICK for what follows T47: a test of mine on the real loop with the module's own door (the Giant Gloam
+Hound's step carried; a Ram turned onto an axis), as J 57, once D's door is on main.
+
+NOT BUILT, each said in the code where it would stand:
+- the start asked in the place of the added attack, where the inherited card is told in its stead: that
+  place is no slot and holds no walk for a step to stand in; the aim is asked there, the step never begins
+  there. MY PICK: leave it so; it is the sample mapper's to say if the Giant Gloam Hound owes a step there.
+- the turn to the copy on the 'step' tick (the answer names no place to turn to): the body turns with its
+  first carried stride.
+NOT MEASURED: a step that a knight's fall and Rise again cuts (the loop begins anew; the rule is told
+nothing and, by its count of calls, would carry the rest of the step at the giant's next walk up); a
+stored ride on the join.
+NOT RUN on this head: `npm run replay`; the flag's whole lattice (STILL_KNIGHT=all).
+ON THE JOIN WITH D's DOOR the rides of the fights of the giants that carry a rule move (the lead's word of
+2:24 AM: "the stored rides made anew once on that join"); none moves on this sha alone.
+
+## J 55: THE FRAME ASKS A ROLE'S ENTRY; elites-t0's bed mended (Dec 5, 2026, 3:15 AM MT)
+
+HEAD OF THE CODE: agent/boss-39 2cd8a1a0fc7bf5136d33b30cd85580b161e781a7 (this report is one commit on top and
+moves no code). It HOLDS main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf (T45) by the merge 9115af44 and J2's
+058b9cc96820e7efcf838ae279b99668c09d9727 (agent/boss-2, taken for T46 as J2 states it) by the merge fd9e9197.
+src/data/MANIFEST.json not moved against main (MEASURED, `git diff --quiet origin/main HEAD --
+src/data/MANIFEST.json`, exit 0).
+
+WHAT IT HOLDS (MEASURED, `git diff --stat fd9e9197 2cd8a1a0`: 4 files, 174 lines added, 8 removed):
+- e0a23164, RED FIRST: tests/sim/boss/entry-call.test.ts, on the real loop, the data's first fight of each of
+  the five roles in each of the eight lands (40 fights). MEASURED before the build: 1 failed, `entry` asked on
+  0 ticks in 8 of 8 Skylords.
+- ed1ef532, src/sim/boss/index.ts, two calls of the role's optional word (role.ts, Role.entry, J2's):
+  `role.entry?.(state, ctx, fight, boss)` in runLoop inside the entry's block before its return, as J2 asked;
+  and the same right after `role.begin(...)` where the body is laid, because the loop is not played on that
+  tick (runLoop alone gave 59 of the 60 ticks of an entry). MEASURED by the test: 8 of the 40 fights hold an
+  `entry` (the Skylords); in each it is asked once a tick on 60 of 60 ticks, from the tick of `begin` (181)
+  to the tick before the first `move` (241), never before `begin` and never in the loop; wrong 0. The Great
+  Roc's B179 (LA4.3) is said on tick 30 of 60 of its entry.
+- ed1ef532, tests/sound/owed.json lowered by the tool in the same sha (`SOUND_OWED_WRITE=1 npx vitest run
+  tests/sound/owed.test.ts`): 0 lines added, 3 removed (the Great Roc's B179).
+- 2cd8a1a0, tests/sim/boss/elites-t0.test.ts (D's finding of 2:15 AM on its pack mend: an elite walks on the
+  warning's step, so `pos: stood` read before the step is not where it was taken off): both tests read
+  `stood` after the warning's step, as the contract's E13 words the event ("where it stood, as enemyKilled
+  has it"). No rule moved. MEASURED green on this head (main's code). NOT MEASURED on D's pack mend: D's sha
+  is local to D until its own whole run is over (D, 2:36 AM).
+- MUTANTS of the two calls, /tmp/mut58.py, /tmp/mut58.log: 6 of 6 red (no call in runLoop; no call on the
+  laying's tick; either call twice; asked in the loop too; asked before begin).
+
+MEASURED, THE WHOLE RUN of 2cd8a1a0, ALONE, niced (nice -n 15), 2:28:17 AM to 3:14:49 AM MST by the run's own
+two `date` lines (/tmp/g81.log): `npm test` exit 0: 1203 of 1203 files passed, 0 failed; 19,720 tests passed,
+0 failed, 6 expected fail, 81 skipped, 17 todo (19,824); 2756.23 s. `npx tsc --noEmit` exit 0. `npm run build`
+exit 0. `node tools/picks.mjs --check` exit 1, "2032 picks in 422 files" (work/PICKS.md is the lead's to
+write). Free space 7.2 GB of 25 before and after.
+PICKS of J 55: 0 new (index.ts holds one of mine from J 54, B429's tick).
+NOT RUN on this head: `npm run replay`; the flag's whole lattice (STILL_KNIGHT=all; last run on T44's union
+a3d67a98, green); elites-t0.test.ts on D's pack mend.
+
+NEXT, by the lead's word of 2:24 AM: R89's asking by the giants in src/sim/boss/index.ts (landRuleAim,
+landRuleStart, landRuleCarry, landRuleEnded), red first, on D's door sha once it is pushed; one sha of mine
+named with D's for T47.
+
 ## J 54 OVER THE LANDED MAIN f66c178e (T44), a merge and no code (Dec 4, 2026, 11:59 PM MT)
 
 ebed393f8506b0f1d41f809b1f5ba308ca4cd38e = d85666ab merged with main f66c178e (no conflict). MEASURED, `git

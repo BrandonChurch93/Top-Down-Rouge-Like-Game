@@ -1,4 +1,4 @@
-export interface RideCount { screen: string; at: string; step?: number; liveBytes: number; held: Record<string, number> }
+export interface RideCount { screen: string; at: string; step?: number; liveBytes: number; held: Record<string, number>; old?: { textures: number; bytes: number } }
 export interface BesideCount { at: string; step: number | null; beside: number; land: number; held: number }
 export interface BesideTheLand { highest: BesideCount; kinds: Record<string, BesideCount>; lacking: string[] }
 export const HEAVY: string[];

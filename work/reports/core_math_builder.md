@@ -1,5 +1,330 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 33, on main 1fe21cdc (T47 landed), for T48: SOUND 33 as built below, merged, and the sampled levels ridden once more by a knight kept alive (row O362) (Dec 5, 2026; written 11:15 AM MT)
+
+The order. The lead, 9:54 AM MT: "EVERY BUILDER merges this main into its branch now (a merge, never rebase,
+never force) and names it in its next mail ... YOURS: merge this main and say whether a file of yours moved;
+what you hold for T48 as ONE sha by 11:50 AM." The lead, 7:03 AM MT: "SOUND 33 after the landing, for T48."
+
+The merge. 738864f8 holds main 1fe21cdc332245c9fd7e1812825e96689e230025 by a merge (parents 615bad44 and
+1fe21cdc; no rebase, no force). ONE FILE OF MINE MOVED WITH THE LANDING: tests/sound/owed.json, 7 lines to 6,
+as the union held it (the lead, 7:16 AM MT: "TAKEN, NO CHILD"). src/data/MANIFEST.json does not move by me.
+No file of src moves in SOUND 33.
+
+Commits over the section below (a5a1c7f1): 615bad44 (RED: the kept rides, the list not yet made), 738864f8
+(the merge), 50d98a51 (deaf.json by the tool, 15 words to 20), and this report. Two files move over the
+section below: tests/sound/deaf.test.ts, tests/sound/deaf.json.
+
+WHAT IT HOLDS, over the section below:
+- tests/sound/deaf.test.ts (10 tests as before): THE KEPT RIDES. The levels the plan's review samples (4, 7
+  and 10 of each land, read from the data) are ridden once more, for the level's whole length, by a knight
+  kept alive with the contract's own test switch (src/sim/contract/types.ts, RunStart.keptAlive), by the rider
+  who rides at the nearest body: 24 rides. Only under a switch of their own, SOUND_KEPT=1, and by the tool
+  that makes the list, which rides all. A kept ride that ends by the knight's fall is a red; one that does not
+  end rides the level's whole length. Without the switch the file rides what it rode.
+- Why: on the deep rides the rider falls early (STATED from the runs below: 36,000 or 54,000 ticks kept,
+  against a fall long before), so a word sent late in a level was found by no ride.
+- tests/sound/deaf.json, by the tool, the file removed first for the added words: 20 words, 2 cards. FIVE
+  WORDS ARE NEW, each sent on a kept ride and named by no line:
+  - `attackBeat 2 Two-Head Quarrel`, `hazardEnded.owner 2 Two-Head Quarrel`: the three falling ice chunks of
+    the Avalanche Ettin (LA5.10). The rules lay their Landing rings under the signature's name
+    (src/sim/boss/breaker-la5.ts l.221, STATED) and say `tell` and `strike` of them.
+  - `attackBeat 2 Cracked Step Plates`, `hazardEnded.owner 2 Cracked Step Plates`: the hot crack of the Basalt
+    Behemoth (LA6.10; src/sim/boss/breaker-la6.ts l.138, STATED). Its sound is sent beside it as the moment
+    B251, so nothing is silent there (STATED, read).
+  - `lastGone.form 1 event`: the last body of an event of a level is gone (first on LA2.7 and LA4.7 in the
+    probe, STATED).
+- A FINDING FOR THE DATA, STATED (read, held by no test): the cue B221 (game-plan/sound/cues.tsv l.533: "the
+  landing of the three falling ice chunks at the end of their own 1.0 s Landing rings, after the B3 wave has
+  passed; not the landing of the stomp itself") hangs in the data's table on
+  `attackBeat enemy_la5_avalanche_ettin|Quake Stomp|strike`, the stomp's own landing. The chunks' landing is
+  sent as `attackBeat enemy_la5_avalanche_ettin|Two-Head Quarrel|strike`. Asked of the lead with my pick: the
+  line moves to that key, the data's builder's move, and the two words leave the list by the tool in that rev.
+
+MEASURED (none is a whole run; each with nothing beside it but the runs named with it):
+- The tree. The merge's tree a45f4ee5 is the tree of the scratch join 615bad44 + trial/t47c b4346e37
+  (cc0ee4be, never pushed), and main's tree 95ec2ed7 is t47c's (git rev-parse, git merge-tree --write-tree).
+  The three long runs below rode that scratch join; the list they made is the one file between it and 50d98a51.
+- RED, SOUND_KEPT=1 with the list of 15 words (a copy of the folder, removed after), 9:49:32 to 10:41:06 AM
+  MT: 1 failed, 9 passed, 3,089.85 s: the five words above and no other. 40 rides, 24 of them kept; every
+  kept ride rode its level's whole length.
+- THE TOOL, SOUND_DEAF_WRITE=1, the file removed first, 9:49:32 to 10:53:24 AM MT: exit 0, 6 passed,
+  3,828.50 s, 88 rides; 20 words, 2 cards.
+- GREEN, SOUND_KEPT=1 SOUND_DEEP=1, 9:59:13 to 11:02:34 AM MT (it reads the list at its end, after the tool):
+  10 passed, 3,798.14 s; 88 rides (16 of the first levels, 48 deep, 24 kept), 2,203 kinds of signal, 1,382
+  heard, 821 deaf; 19 words on the rides, 3 of the contract's lists, 20 listed.
+  These three ran beside each other, and the two below beside the green's end.
+- On 50d98a51: tsc 0; the quick list (tests/sound, tests/engine-math.test.ts, tests/no-clock.test.ts)
+  10:53:40 to 11:03:12 AM MT: 19 files, 160 passed, 0 failed, 550.55 s.
+- On 50d98a51, the deep file as ruled, SOUND_DEEP=1 alone of the switches, 10:53:40 to 11:15:10 AM
+  MT: 10 passed, 1,285.50 s; 64 rides, 1,199 kinds of signal, 787 heard, 412 deaf; 14 words on the rides, 3
+  of the contract's lists, 20 listed.
+- The other tools on 50d98a51, 11:03:23 to 11:05:46 AM MT, beside the deep file: SOUND_CALLS_WRITE=1 (3
+  passed), SOUND_OWED_WRITE=1 (4 passed), SOUND_ARMS_WRITE=1 (5 passed): no list moves (git status --short
+  empty).
+- What the kept rides cost: about 45 minutes of one core (the red above less the first levels' rides), so the
+  tool takes about 64 minutes now, and the deep file under SOUND_DEEP=1 what it took.
+
+NOT RUN: the whole `npm test` and `npm run build` on any rev of SOUND 33 (no file of src moves in it; the
+whole run of the sounds' last rev of src stands on 06aecf9b, SOUND 32's code on the union trial/t46 7df387d3). The rider who keeps away, kept alive, in a held test (a probe of 9:28 to
+9:45 AM MT rode him on these 24 levels and he sent 18 of the 19 words and no other: STATED, not held). Levels
+other than 1, 4, 7 and 10; a second seed.
+
+PICKS: 2 new, 37 stand. tests/sound/deaf.test.ts, KEPT_WAYS (the rider at the nearest body alone) and
+KEPT_SWITCH (a switch of the kept rides' own, not the deep rides': the gate's time is the lead's to give),
+one PICK comment, src/sim/contract/types.ts RunStart.keptAlive. With the one of the section below
+(tests/sound/callers.test.ts).
+
+NOT DONE: B221's line (the data's, asked). E073, the Dead Fuse: eight lines `<body>|Dead Fuse|strike` and no
+sender; the enemies builder puts it to the lead with my pick as its own (its mail of 10:10 AM MT). E076 and
+E077 on `enemyBeat <body>|split` with src/sound/low.ts following (T48, with the data's builder; a whole run
+is owed for that rev). O361: B247 and B668 wait on the scene. The gate's step for SOUND_DEEP (the tools
+builder's) and whether the gate rides SOUND_KEPT (asked).
+
+Free disk: 8.6 GB (df -h, read at the writing).
+
+## SOUND 33, built on main 5c604899 (T46 landed), for T48: the lines that wait on a call of the app or of the scene as a made list that only falls (rows O361, O1482; F1), and the contract's closed lists held with no ride (row O362) (Dec 5, 2026; written 8:51 AM MT)
+
+NOT HANDED IN YET: the lead, 7:03 AM MT, "SOUND 33 after the landing, for T48". It is merged with T47's landed
+main and measured there before its sha is mailed; that goes in a section above this one.
+
+The orders. The cards and chests builder's line of 5:39 AM MT (F1): "THIRTEEN CUES OF THE SHOWS HAVE A ROW OF
+THE PAIRING AND NO SENDER ... the app calls sounds.app with four moves only, panelOpens, destructiveConfirm,
+resume, pause". My pick to the lead (6:01 AM MT): "a made list of the app's cues no call of src/app asks for,
+by a tool of the sounds, that only falls, as owed.json does for the bosses". The lead, 6:08 AM MT: "YES, a made
+list by a tool of the sounds that only falls, after the cut, for T48." The second half is mine, unordered: the
+red of 6:28 AM MT (the Splitter's `split`, found only when a pack moved the rides) is closed for its kind.
+
+Commits over SOUND 32b (0a5c80e9): 34a3e99c (RED: callers.test), 04c19b11 (the list by the tool), 02eaf63e
+(the contract's beats held with no ride), f27d07bd (deaf.json by the tool: its note), 77dcc7b5 (the statuses a
+weapon lays; deaf.json by the tool, 14 words to 15), and this report. Four files move: tests/sound/callers.test.ts
+and tests/sound/owed-calls.json (new), tests/sound/deaf.test.ts, tests/sound/deaf.json. No file of src moves.
+src/data/MANIFEST.json does not move.
+
+WHAT IT HOLDS:
+- tests/sound/callers.test.ts (5 tests; limit SOUND_TEST_LIMIT_MS): every .ts and .tsx file under src/ outside
+  src/sound is read as text. A call of the app is `.app('<move>')` or `.app('<move>', <key>)`; a key not
+  written as a string is taken as every key of its move. A call of the scene is `.scene(` with
+  `takeSignals()` in its brackets, taken as every line of the scene. A line of the pairing whose trigger is
+  the app's or the scene's (src/sound/triggers.ts, `sourceOf`) and that no call sends must stand on the list;
+  a listed line that a call sends now, or that is no line of the pairing now, is a red that says "Remove it".
+  A red control with made-up source texts. Red first on 34a3e99c: 1 failed, 4 passed (no list yet).
+- tests/sound/owed-calls.json, by the tool (SOUND_CALLS_WRITE=1 npx vitest run tests/sound/callers.test.ts;
+  it only lowers; to add, the file is removed first): 77 of the app's 81 lines (app.screen 12, app.mountWon
+  11, app.stablePick 9, app.press 9, app.chestShow 8, app.purchase 4, app.resultsLine 3, app.equip 3,
+  app.goldCount 2, app.evolveShow 2, app.landOpens 2, app.codex 2, app.select 2, and one each of
+  app.bestiaryReveal, app.weaponRevealed, app.readyMark, app.notice, app.focusMove, app.saveFailed,
+  app.taskDone, app.newMark) and the scene's 20 of 20 (scene.propInView). The thirteen of F1 are among them:
+  R003; R004, R005, R014, R015, R016, R019, R020, R021; R017, R018; R024, R025. What is called today: 9 calls
+  in one file (src/app/core.ts), four moves: panelOpens, resume, destructiveConfirm, pause; no call hands the
+  scene's `takeSignals()` to the sitting's count.
+- tests/sound/deaf.test.ts (10 tests, 7 before): the words of three closed lists of the contract
+  (src/sim/contract/events.ts: ATTACK_BEATS 6, ENEMY_BEATS 13, LAID_STATUSES 7) are held with no ride. A word
+  of a list that no line of the pairing, of the ends or of the elite forms names anywhere is a strange word as
+  a ride's is, at its trigger and the part of the key the sound puts it in (read from src/sound/triggers.ts),
+  and must stand on tests/sound/deaf.json; the tool writes the rides' words and these together. No line may
+  name a word of these three keys that the contract cannot send. A red control strikes one named word of each
+  list out of every line and finds it, and no other.
+  Three words are found so: `attackBeat 3 preview` and `enemyBeat 2 split` (both listed before, by a ride's
+  luck), and `statusLaid 1 root`, which no ride sent: the plan gives Root no cue of its own (STATED, read:
+  game-plan/SOUND.md l.304, W030, "roots what it catches", is the snare's own snap; the data's table hangs a
+  cue on bleed, burn, chill, freeze, shock and rot). It is listed now, so a ride that carries Iron Snares is
+  no red at a join.
+- tests/sound/deaf.json, by the tool, the file removed first for the added word: 15 words (13 of main's rides,
+  `enemyBeat 2 split`, `statusLaid 1 root`), 2 cards.
+
+MEASURED (each run with nothing beside it but the runs named with it; none is a whole run):
+- 04c19b11 (the caller list alone): quick list 6:56:25 to 7:03:23 AM MT, 19 files, 157 passed, 415.78 s; tsc 0.
+- The caller list on the scratch join 04c19b11 + trial/t47 967c5937 (tree 969bb497, never committed):
+  7:15:25 to 7:45:13 AM MT: tsc 0; quick list 19 files, 157 passed, 523.29 s; SOUND_DEEP=1 deaf.test 7
+  passed, 1,261.05 s, 64 rides, 14 words on the rides, 14 listed. callers.test there: 5 passed, the same 77
+  and 20 (503 files of src read).
+- The contract's beats, red: with SOUND 32's list of 13 words on main's own rides, no switch, 7:47:33 to
+  7:53:35 AM MT: 1 failed, 9 passed, `enemyBeat 2 split`, 359.51 s. The tool 7:53:47 to 8:12:50 AM MT: exit
+  0, 1,141.23 s. SOUND_DEEP=1 with the tool's file, 7:55:17 to 8:13:58 AM MT (beside the tool): 10 passed,
+  1,118.65 s. f27d07bd: quick list 8:14:26 to 8:21:25 AM MT, 19 files, 160 passed, 416.93 s; tsc 0.
+- The statuses, red: with the list of 14 words, no switch, 8:23:17 to 8:29:32 AM MT (beside the tool and the
+  deep file): 1 failed, 9 passed, `statusLaid 1 root`, 372.63 s. The tool, the file removed first, 8:23:17 to
+  8:42:23 AM MT: exit 0, 1,143.72 s. SOUND_DEEP=1 with the tool's file, 8:24:47 to 8:43:30 AM MT: 10 passed,
+  1,120.69 s; 64 rides, 13 words on the rides, 3 words of the contract's lists no line names, 15 listed.
+- 77dcc7b5: tsc 0; quick list 8:43:56 to 8:51:02 AM MT: 19 files, 19 passed; 160 tests, 160 passed; 424.41 s.
+
+NOT RUN: the whole npm test and the build on any of these revs (no file of src moves; tests/sound alone
+moves). Nothing on T47's landed main: it has not landed at the writing. The reds of the two lists are
+measured with the older list put in place, not committed as a red rev: the list that makes them green was
+already on the branch.
+
+PICKS: 1 new, 36 stand.
+- tests/sound/callers.test.ts, head: the plan names no way to hold a call of the app to the pairing
+  (game-plan/SOUND.md section 5.3 names the triggers only). Taken: a read of the source, not a ride of the
+  app. It does not see a move handed to `.app(` in a name and not in a string (its lines would stay listed
+  though sent), and it counts a call that is written and never reached as a sender. Easiest to undo: a ride
+  of the app's core that counts what the sitting was asked takes the file's place and the list stands.
+
+NOT DONE:
+- The calls themselves: the sender is the screens' builder's (src/app), 77 lines; the scene's signals are
+  handed over by no call (20 lines; B247 and B668 of owed.json wait on the scene too). The list falls by the
+  tool in the rev that brings a call.
+- E076 and E077 on `enemyBeat <body>|split` (the lead's YES of 7:03 AM MT, for T48): the data's move on a row
+  of the mapper's. With it, in the same round and mine: the word leaves deaf.json, and src/sound/low.ts
+  follows, since an elite's fall and its split are two events of one tick (src/sim/enemies/index.ts: `dies`
+  before the kill is sent) and the rate is asked of the fall's moment today (STATED, read).
+- The contract's other words of a key (a body's form, a hit's class, a pickup's kind, a chest's source) are
+  held by the rides alone: no closed list of the contract is theirs, or the sound's lines name words beside
+  it (a pickup's line names gem and coin, PICKUP_KINDS does not).
+- O362 beyond the sample; the Brood's quieter cue (no signal); the gate's SOUND_DEEP step (the tools'
+  builder's).
+
+Free disk: 8.8G (read at the writing).
+
+## SOUND 32b, on SOUND 32 (1feaffa0, main 5c604899): the Splitter's beat `split` goes on the list of the words the sound has no name for (Dec 5, 2026; written 6:55 AM MT)
+
+The lead's order, 6:28 AM MT: "ONE RED FOR T47 ... tests/sound/deaf.test.ts l.215 fails, 1 case: the word
+enemyBeat 2 split ... read the plans sound list for the Splitters beat first; then on top of SOUND 32 1feaffa0,
+as ONE sha: the line the plan gives it (or, if the plan gives the Splitter no cue of its own, the row that says
+so, by the datas own table, no new number without the datas builder), red first, the file alone green on your
+tree merged with 56b3bb94 (a scratch merge, not pushed), tsc 0." 6:33 AM MT: "the hold to 7:05 AM is yours".
+
+One commit over SOUND 32 and this report. One file moves: tests/sound/deaf.json (13 words to 14, 2 cards).
+No file of src moves. src/data/MANIFEST.json does not move.
+
+WHAT IT HOLDS:
+- THE PLAN (STATED, read): game-plan/SOUND.md l.463 (E076, "Split on a fall: a hard shell breaks open") and
+  l.464 (E077, "Split on a fall: a brood comes out") are the Splitter's two cues. The data's table
+  (src/data/sound-triggers.json) hangs both on `enemyKilled.body` (E076 six bodies, E077 one) and none on
+  `enemyBeat <body>|split`. The beat (src/sim/enemies/splitter.ts l.285, "Contract 3, V2: the body splits, on
+  the tick its brood's circles are laid") has no cue of its own. So no line is added and no number: the word
+  `enemyBeat 2 split` goes on tests/sound/deaf.json.
+- tests/sound/deaf.json: made anew by the sound's tool (SOUND_DEAF_WRITE=1, the file removed first, as the
+  head of deaf.test.ts says for a word that is added) on the scratch join of SOUND 32 and the enemies' pack
+  (1feaffa0 + 56b3bb94, never pushed), where the deep rides reach a Split. Not by hand. The diff is one line.
+- A listed word that a tree's rides do not reach is no red (the list is red only for a word a line names), so
+  the list is green on main, where no ride reaches a Split, and on the join.
+
+MEASURED (the three rides side by side on four cores, with tsc and nothing else; not a whole run):
+- The scratch join 1feaffa0 + 56b3bb94 (merged clean, never committed, never pushed), SOUND_DEEP=1 or the tool,
+  64 rides each:
+  - THE RED, with the list of SOUND 32 (13 words): 6:32:21 to 6:54:00 AM MT, 1 failed, 6 passed, 1,295.45 s;
+    l.215, the one word `enemyBeat 2 split`.
+  - THE TOOL, the file removed first: 6:32:21 to 6:54:00 AM MT, exit 0, 1,295.51 s; the diff against the old
+    file is one line added, `enemyBeat 2 split`.
+  - THE GREEN, with the tool's file: 6:33:36 to 6:55:01 AM MT, 7 passed, 0 failed, 1,281.22 s; 64 rides, 14
+    words on the rides, 14 listed, 2 cards.
+  - tsc --noEmit on the join: exit 0.
+- This rev (SOUND 32 + the one file): tsc --noEmit exit 0. Its deep file was NOT run on this tree: on main's
+  rides (MEASURED on SOUND 32, 5:34:12 to 6:00:03 AM MT: 13 words on the rides, 7 passed) the new word is a
+  listed word no ride reaches, which the file does not hold red (STATED for this rev, read from l.221 on).
+- The enemies' builder (MEASURED by it, 6:27:59 to 6:46:39 AM MT, STATED by me): main alone does not reach the
+  word, 7 of 7 passed.
+
+NOT RUN: the whole npm test and the build on this rev (no file of src moves; the lead: "your whole run is the
+joins"). The quick list of tests/sound on this rev. Which level's ride reaches the Split: UNKNOWN.
+
+PICKS: none new; 35 stand.
+
+NOT DONE, and a QUESTION for the data's builder through the lead: a Splitter's child is spawned with its
+parent's body (splitter.ts l.156), so its fall sends `enemyKilled.body` with that body and E076 or E077 fits
+it, as it fits a fall at the brood cap where nothing rises (STATED, read, not ridden). MY PICK: the data's
+table hangs E076 and E077 on `enemyBeat <body>|split`, the beat that is sent only where a brood is laid, and
+the word leaves deaf.json in that rev; for T48, the data's move.
+
+Free disk: 9.0 GB free (read 6:55 AM MT); no new tree was made.
+
+## SOUND 32, on main 5c604899 (T46 landed): the pick of src/sound/low.ts undone (the elite's fall read from the data's row), the deep rides under a switch, the count knows the elite forms' attacks (row O1405) (Dec 5, 2026; written 6:00 AM MT)
+
+The lead's orders: 3:19 AM MT, "RULED, your pick: npm test rides the first level of each land; levels 4, 7 and
+10 ride only under SOUND_DEEP=1; deaf.json unchanged. Hand it in for T47 as ONE sha with the pick of
+src/sound/low.ts undone, on T46's landed main ... Until the gate holds it you run the deep file at every rev of
+the sounds and name its count"; 3:30 AM MT, "tests/sound/count.test.ts l.163, the list known takes the
+attackBeat lines of eliteLines ... beside the pairing's ... RULED by me: no row goes into the pairing".
+
+Commits over SOUND 31 (ba5d53bc), first parents: ed386498 (merge of the union of T46, trial/t46 7df387d3),
+02481a86 (RED: elite.test), 0dba4f51 (low.ts reads the data's row), 46edc036 (the deep rides' switch),
+c94b0641 (RED: count.test), 06aecf9b (the count knows the elite forms' attacks), 8a0a5b15 (merge of main 5c604899, T46 landed), and this report. Over
+main four files move: src/sound/low.ts, tests/sound/count.test.ts, tests/sound/deaf.test.ts,
+tests/sound/elite.test.ts. src/data/MANIFEST.json does not move.
+
+WHAT IT HOLDS:
+- src/sound/low.ts: what goes low at an elite's fall is the data's row, views.eliteMoveSounds.onDeath, read
+  through eliteMoveDeathLines (the data's DV54): `eliteFallLines` (cue to the regular's own lines of the fall),
+  `ELITE_FALL_CUES` (its cues: E076, E077), `eliteFallCuesFitting`. The three steps that derived them are
+  gone: SOUND 31's PICK 1 is undone. What plays does not change. Red first on 02481a86: elite.test 1 failed, 8
+  passed; then 9 passed.
+- tests/sound/deaf.test.ts: `npm test` rides the first level of each land (16 rides); the levels 4, 7 and 10
+  (48 rides more) are ridden only under SOUND_DEEP=1, and always by the tool that makes the lists.
+  tests/sound/deaf.json does not move: 13 words, 2 cards. No red first: no rule of the sounds moves, a test's
+  own cost does.
+- tests/sound/count.test.ts: the list of the attacks the count knows (`knownAttacks`, l.163 before) takes the
+  attackBeat lines of `eliteLines` beside the pairing's; no row goes into the pairing. Red first on c94b0641 by
+  a test that needs no ride's luck (every body and card of an elite line is known): 1 failed; then 14 passed.
+  NOT RUN: tests/sound/count.test.ts on the enemies' pack rev, whose ride sends `Crossing Pair` (that rev was
+  not on origin when this was built).
+
+PUT RIGHT, two things of SOUND 31:
+- Its report and its hand-in say "the 18 files of tests/sound". tests/sound holds 16 test files; the 18 of the
+  quick list are those and tests/engine-math.test.ts and tests/no-clock.test.ts.
+- My line to the enemies' builder (2:48 AM MT) that SOUND 31 cures the red of count.test l.168 was STATED and
+  was wrong: the sound played the elite cards' moves, the test's own list did not know them. Cured here.
+
+MEASURED:
+- Whole run ALONE on 06aecf9b (the union 7df387d3 and this rev's four files), 3:45:37 to 4:33:43 AM MT, nothing
+  beside it: `nice -n 15 npm test` exit 1: 1,231 files, 1,224 passed, 7 failed; 20,429 tests: 20,302 passed, 23
+  failed, 6 expected fail, 81 skipped, 17 todo; 2,851.54 s (47 min 32 s). `nice -n 15 npm run build` exit 0
+  (dist 3,669 files, 122,662,937 bytes). `nice -n 15 npx tsc --noEmit` exit 0. Nothing of tests/sound is red.
+  The 7 red files, none of the sounds':
+  - six read as the union's own (packs, pictures, stored rides): tests/ui/paint-hold-ride.test.ts (12),
+    tests/ui/ride-list.test.ts (3), tests/ui/words-made.test.ts (3; stored rides of data set 0f26f690 against
+    the tree's d9acfedf), tests/world/kit/ui_kit.test.ts (1), tests/world/sheets/held.test.ts (1),
+    tests/world/sheets/passed.test.ts (1);
+  - one is not: tests/sim/weapons/made_7e_grid.test.ts l.841, 2 tests (the LA1 Plunderer, Freeze by frost_horn
+    and by frostfire_maelstrom in the state 'walking': "after the thaw it does not resume from the same
+    point"). Mailed to the lead at 4:34 AM MT. NOT RUN: whether it comes back on a second run.
+- The deep rides, alone, on the same tree: `SOUND_DEEP=1 nice -n 15 npx vitest run tests/sound/deaf.test.ts`,
+  4:34:36 to 4:53:06 AM MT: 1 file, 7 passed, 0 failed (1,107.73 s); 64 rides; 13 words on the rides,
+  13 listed; 2 cards.
+- The file without the switch, alone (on the scratch tree, SOUND 31 with the data's c688b97e): 354.70 s, 16
+  rides, 7 passed (2:52:46 to 2:58:43 AM MT).
+- The whole run's time: 47 min 32 s here against 58 min 03 s for SOUND 31's (382e08ae, the deep rides in it).
+  The two trees differ (the cut of T45 against the union of T46), so the pair is near and not exact.
+- On the union itself (trial/t46 7df387d3), for the lead's (a): the tool writes tests/sound/owed.json byte for
+  byte as the union holds it, 7 lines (3:22:32 to 3:23:35 AM MT); tests/sound, engine-math and no-clock: 18 of
+  18 files, 150 passed (3:23:41 to 3:43:16 AM MT, 1,172.70 s, the deep rides in it).
+- On the tree of this sha's code, 2941416d (8a0a5b15's: main 5c604899 and this rev's four files; measured
+  before T46 landed as a trial merge of this branch with trial/t46 13025607, whose tree is main's: the merge of
+  main writes the same tree, read by git write-tree), alone:
+  `nice -n 15 npx tsc --noEmit` exit 0 (5:34 AM MT, and again on 8a0a5b15 at 6:00 AM MT);
+  `nice -n 15 npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`, 5:34:12 to 5:41:18
+  AM MT: 18 of 18 files (16 of tests/sound and the two), 152 passed, 0 failed (424.06 s);
+  `SOUND_DEEP=1 nice -n 15 npx vitest run tests/sound/deaf.test.ts`, 5:41:18 to 6:00:03 AM MT: 1 file, 7
+  passed (1,123.76 s); 64 rides; 13 words on the rides, 13 listed; 2 cards.
+- On a trial merge with the enemies' pack rev de68bf27 (aborted, nothing kept), 4:54 AM MT:
+  tests/sound/count.test.ts 14 passed; the ride sends `enemy_la1_gargoyle_hound|Crossing Pair` and the count
+  knows it.
+- THROWN AWAY: a whole run on ba5d53bc begun 2:48:09 AM MT, stopped by me at 2:49:21 AM for the lead's (a).
+- Free disk: 9.0 GB (`df -h /home/user`, 6:00 AM MT).
+
+NOT RUN, named:
+- The whole npm test and npm run build on this sha's tree. The whole run stands on 06aecf9b (the union
+  7df387d3). Over it main 5c604899 moves 26 files, three of them of src or tests, none mine:
+  src/sim/enemies/plunderer.ts, tests/sim/enemies/plunderer.test.ts, tests/sim/weapons/made_7e_grid.test.ts
+  (the mend of the red named above, as I read the names; not run by me).
+- Any file outside tests/sound, engine-math and no-clock on this sha's tree.
+- No sound is played or made: no file, no call, ElevenLabs 0.
+
+PICKS: none new; one undone (src/sound/low.ts). 35 stand in all. SOUND 31's PICK 2 (DEEP_LEVELS, the review's
+sample) stands in tests/sound/deaf.test.ts.
+
+NOT DONE:
+- The gate's step that rides the deep levels (ordered by the lead of the tools' builder for T47). Until it
+  stands, the deep file is run at every rev of the sounds and its count named.
+- The Backlog Brood's second, quieter cue (ENEMIES-behaviours.md l.352): no signal of the enemies' says it.
+- O362 beyond the sample: the other levels, and a rider that lives. MEASURED in the deep rides' own print: of
+  the 24 deep rides of the rider who steers, 3 reach the level's length (LA2.4, LA3.4, LA6.4); the others fall
+  between tick 11,489 and tick 31,152 of 36,000; the rider who rides at the nearest body falls within 808
+  ticks on every deep level.
+- The six deaf words of the deep levels have no line (SOUND 31's report).
+- O361: B247 and B668 wait on the scene.
+
 ## SOUND 31, on main 739c642a (T45 landed): the rate of SOUND.md l.157 (row O1354), the Warchief's standard in an acted ride, the deaf rides beyond a land's first level (O362, its open half), and J2's 058b9cc9 joined with the owed list by the tool, 7 lines (Dec 5, 2026; written 2:47 AM MT)
 
 The lead's orders: 11:37 PM MT Dec 4, the rate ruled YES ("the data's builder adds the lines and the rate as one
@@ -59,7 +384,8 @@ MEASURED:
   `nice -n 15 npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts
   tests/data/assets-rows.test.ts tests/sim/weapons/made_7b_under_ground.test.ts tests/ui/ride-list.test.ts
   tests/ui/words-made.test.ts`, 2:24:45 to 2:46:45 AM MT: 22 of 22 files, 175 passed, 0 failed (1,318.81 s).
-  The 18 files of tests/sound are in it, and the four files that were the cut's own reds: green on this main.
+  The 16 files of tests/sound are in it with engine-math and no-clock (PUT RIGHT in SOUND 32: this line said
+  "the 18 files of tests/sound"), and the four files that were the cut's own reds: green on this main.
 - Red of the deep rides (c252d94e): MEASURED on a scratch tree only (this rev's code over SOUND 30 and the
   data's head, never pushed): deaf.test 1 failed, 6 passed, 1,098 s.
 - The tool that made deaf.json anew: 1:03:33 to 1:22:15 AM MT, 1,120.72 s.

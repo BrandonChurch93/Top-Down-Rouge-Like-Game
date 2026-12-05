@@ -15,7 +15,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { AWAITED, HALVES, HOLDS, LAYOUTS, OFFERED, OVER_A_RUN, RIDE_OVER, ROOT, SRC, asksOver, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
+import { AWAITED, HALVES, HOLDS, LAYOUTS, OFFERED, OVER_A_RUN, PLACED, RIDE_OVER, ROOT, SRC, asksOver, build, holdsOf, picturesOf } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -99,9 +99,11 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
     for (const [name, row] of Object.entries(parts)) {
       expect(row.hold, name).toBe(holdOfFile.get(row.file));
       if (row.well_mask) expect(holdOfFile.get(row.well_mask), `${name}: its mask`).toBe(row.hold);
+      // Every picture a row names, its rim and the shape under it too, is held as the row is.
+      for (const f of picturesOf(row)) if (typeof f === 'string') expect(holdOfFile.get(f), `${name}: ${f}`).toBe(row.hold);
     }
     // And no picture of the pack is without a row.
-    const rowed = new Set(Object.values(parts).flatMap((r) => (r.well_mask ? [r.file, r.well_mask] : [r.file])));
+    const rowed = new Set(Object.values(parts).flatMap((r) => (picturesOf(r) as unknown[]).filter((f) => typeof f === 'string')));
     for (const f of holdOfFile.keys()) expect(rowed.has(f), f).toBe(true);
   });
 
@@ -211,7 +213,13 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
       expect(row, name).toBeDefined();
       expect((row!.awaited_by ?? []).length > 0 || (row!.asked_by ?? []).length > 0, name).toBe(true);
     }
-    expect(awaited).toBeLessThanOrEqual(Object.keys(AWAITED).length + Object.keys(OFFERED).length);
+    // KIT 39: and every name offered by the picture its place lays (PLACED) says who waits for it the same way.
+    for (const name of Object.keys(PLACED)) {
+      const row = parts[name];
+      expect(row, name).toBeDefined();
+      expect((row!.awaited_by ?? []).length > 0 || (row!.asked_by ?? []).length > 0, name).toBe(true);
+    }
+    expect(awaited).toBeLessThanOrEqual(Object.keys(AWAITED).length + Object.keys(OFFERED).length + Object.keys(PLACED).length);
   });
 });
 

@@ -8,7 +8,7 @@ import type { WorldPainter } from '../../../src/contracts/world';
 import { planTable, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
-import { BodyMoments, FIGHT_FORMS, deadBodyListedS, deadBodyListedTicks, deadFightBodyListedS, enemyTurnHoldS, facingDeadShare } from '../../../src/scenes/level/bodies';
+import { BodyMoments, FIGHT_FORMS, deadBodyListedS, deadBodyListedTicks, deadFightBodyListedTicks, enemyTurnHoldS, facingDeadShare } from '../../../src/scenes/level/bodies';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
@@ -59,9 +59,18 @@ describe('the moment of a body on the scene\'s item', () => {
     expect(ticksOf(enemyTurnHoldS())).toBeGreaterThan(1);
   }, HEAVY_TEST_MS);
 
-  it('lists a dead body of a fight, a giant or a boss, for the lord\'s death and never shorter than a regular\'s (R20)', () => {
-    expect(deadFightBodyListedS()).toBe(Math.max(settingNumber('lord_death_s'), deadBodyListedS()));
-    expect(deadFightBodyListedS()).toBeGreaterThan(deadBodyListedS());
+  it('lists a dead giant for its hitstop and its fall by the data\'s names, a dead boss for the lord\'s death where that is longer, and neither shorter than a regular\'s (R20, R21)', () => {
+    // game-plan/ENEMIES-bosses.md l.223: "0.12 s of hitstop ... then the body falls and fades in 1.0 s"; l.231:
+    // "the four keys take 0.25 s each of the 1.0 s fall": the three names of R21, read and never typed.
+    // The painter of the big bodies counts each in whole ticks (src/world/bodies/big/plan.ts): so the sum of the two.
+    const fall = ticksOf(settingNumber('boss_death_hitstop_s')) + ticksOf(settingNumber('boss_death_fall_s'));
+    const regular = ticksOf(deadBodyListedS());
+    expect(settingNumber('boss_death_fall_s') / settingNumber('boss_death_key_s')).toBe(Math.round(settingNumber('boss_death_fall_s') / settingNumber('boss_death_key_s')));
+    expect(deadFightBodyListedTicks('giant')).toBe(Math.max(fall, regular));
+    expect(deadFightBodyListedTicks('boss')).toBe(Math.max(fall, ticksOf(settingNumber('lord_death_s')), regular));
+    for (const form of FIGHT_FORMS) expect(deadFightBodyListedTicks(form), form).toBeGreaterThan(regular);
+    // A giant's listing ends with its own death, short of the lord's.
+    expect(deadFightBodyListedTicks('giant')).toBeLessThan(deadFightBodyListedTicks('boss'));
     const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
     const forms = [...new Set(state.enemies.map((e) => e.form))];
     for (const form of FIGHT_FORMS) expect(forms, form).toContain(form);
@@ -71,7 +80,7 @@ describe('the moment of a body on the scene\'s item', () => {
     for (const form of forms) {
       const body = state.enemies.find((e) => e.form === form)!;
       const dead = moments.killed(body.id, tick, body.pos.x, body.pos.y, body, state.rider.pos.x)!;
-      const ticks = ticksOf(FIGHT_FORMS.includes(form) ? deadFightBodyListedS() : deadBodyListedS());
+      const ticks = FIGHT_FORMS.includes(form) ? deadFightBodyListedTicks(form) : ticksOf(deadBodyListedS());
       expect(deadBodyListedTicks(form), form).toBe(ticks);
       expect([dead.form, dead.at, dead.until], form).toEqual([form, tick, tick + ticks]);
     }

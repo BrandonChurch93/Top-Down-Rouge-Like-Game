@@ -9,7 +9,7 @@
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
 import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, hudOverGround, insideBounds, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wholeOf } from '../contract/index';
-import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
+import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
 import { burrower, underground } from './burrower';
@@ -19,6 +19,7 @@ import { crowSweep } from './crow';
 import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
+import { glamourStage } from './glamour';
 import { shotsCleared, shotsEnded, shotsNoted, shotsOver } from './skirmisher';
 import { blastsCleared } from './sapper';
 import { broodsCleared } from './splitter';
@@ -30,6 +31,8 @@ import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnde
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, marked } from './reads';
+import { openPack, packMoved, packStep } from './pack';
+import type { Pack } from './pack';
 import { onPost, outward, postOf } from './post';
 import type { Post } from './post';
 import { holdSummon, inSummonGrace, isSummon } from './summoner';
@@ -350,6 +353,8 @@ interface Book {
 const ofLesson = (b: Book, e: Enemy): boolean => b.beat !== '' && e.role === b.beat && !isElite(e);
 
 let book: Book | null = null;
+/** The crowd of the tick's thought (./pack.ts): open while the bodies think, and for no longer. */
+let pack: Pack | null = null;
 
 /** True for a land rule's follow-up that holds a place of the land's count on a tick (Host.follow, l.519). */
 const holdsPlace = (h: Hazard, tick: number): boolean => h.owner === 'enemies' && h.own['place'] === true && h.phase !== 'spent' && tick < h.endAt;
@@ -763,8 +768,10 @@ function unlink(state: State, by: number, targets?: readonly Enemy[]): void {
       ai.rallyBy = -1;
       ai.rallyHit = 0;
       delete ai.rallyPush;
-      // Contract 3, E5: the scene's pennant falls with the link.
+      // Contract 3, E5: the scene's pennant falls with the link, and with it the tick of a refresh that
+      // passed over it (R130: "deleted where rallyUntil is deleted").
       delete e.rallyUntil;
+      delete e.rallyRefreshedAt;
     }
   }
 }
@@ -1323,6 +1330,17 @@ function standStill(state: State, ctx: Ctx, e: Enemy): void {
   // A land rule's step that the hold caught stands with the body (Fae Glamour, l.597, "Freeze pauses a
   // regular or elite's step at its current pose and progress"): its place is kept through the hold.
   if (ai.ruleStep === tick - 1) ai.ruleStep = tick;
+  // The far removal's delay (cleanUp, BALANCE-feel.md l.400) is a clock of the body: it stands with it (LR80).
+  if (ai.far >= 0) ai.far += 1;
+  // A rally's link on this body is a clock of the linked body (LR80; ENEMIES-behaviours.md l.414): its end
+  // stands with it, in the module's record, on the body for the scene (contract 3, E5) and in the Banner
+  // hand's record (ai.rally).
+  if (tick < ai.rallyUntil) {
+    ai.rallyUntil += 1;
+    if (e.rallyUntil !== undefined) e.rallyUntil = ai.rallyUntil;
+  }
+  const link = e.ai['rally'] as { until?: number } | undefined;
+  if (link && typeof link.until === 'number' && tick < link.until) link.until += 1;
   const h = hazardOf(state, ai);
   if (h && h.phase !== 'spent') {
     h.liveAt += 1;
@@ -1434,11 +1452,18 @@ function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
     const stepLen = Math.min(reach, d);
     // Straight at the goal where the way is clear; round a solid that stands in it (wayRound), sliding
     // along its edge (moveRound).
-    const way = wayRound(solids, e, ai, to, (to.x - e.pos.x) / d, (to.y - e.pos.y) / d, d);
+    const sx = (to.x - e.pos.x) / d;
+    const sy = (to.y - e.pos.y) / d;
+    const way = wayRound(solids, e, ai, to, sx, sy, d);
     const ux = way.x;
     const uy = way.y;
-    e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, ux * stepLen, uy * stepLen);
-    e.vel = { x: ux * stepLen / dt, y: uy * stepLen / dt };
+    const was = e.pos;
+    const laid = moveRound(solids, was.x, was.y, e.radius, ux * stepLen, uy * stepLen);
+    // The room of the crowd (./pack.ts): the stride as it was laid where it comes under no body's distance,
+    // else turned along the body ahead, or not taken where the turn has no room.
+    const held = pack ? packStep(pack, was, laid, solids, ux === sx && uy === sy ? to : null, way) : laid;
+    e.pos = held;
+    e.vel = held === laid ? { x: ux * stepLen / dt, y: uy * stepLen / dt } : { x: (held.x - was.x) / dt, y: (held.y - was.y) / dt };
     const r = dist(e.pos, state.rider.pos);
     if (r > 0) {
       ai.fx = (state.rider.pos.x - e.pos.x) / r;
@@ -1792,6 +1817,12 @@ export function hostOf(state: State, ctx: Ctx): Host {
       for (const o of targets) {
         if (o.owner !== 'enemies' || o.gone) continue;
         const ai = aiOf(o);
+        // R130 (Enemy.rallyRefreshedAt, "Absent = no refresh has passed over this link"). PICK
+        // (ENEMIES-behaviours.md l.428 and the word's own text name the link's end and the Banner's death,
+        // and not a link that ran out by its time and is laid anew, where rallyUntil is written over and
+        // never deleted): a link laid anew carries no refresh; the same body's link laid again while it
+        // lasts (a refresh) keeps it. To undo: drop the line.
+        if (ai.rallyBy !== by.id || !(state.clock.tick < ai.rallyUntil)) delete o.rallyRefreshedAt;
         ai.rallyUntil = until;
         // Contract 3, E5: the same tick on the body itself, for the scene's pennant; the rule reads the bag.
         o.rallyUntil = until;
@@ -2164,14 +2195,19 @@ export const enemies: EnemiesModule = {
           active.set(name, (active.get(name) ?? 0) + 1);
         }
       });
+      const crowd = openPack(ctx, all);
+      pack = crowd;
       all.forEach((e, i) => {
         // A body another body's card took from the field on this tick (a blast, a death) thinks no more.
         if (e.gone) return;
         const def = bodyDef(ctx.data, e.body, e.form);
         const hand = hands[i];
+        crowd.now = i;
         if (hand) thinkHand(state, ctx, e, def, hand, host);
         else think(state, ctx, e, def, active, host);
+        packMoved(crowd, i);
       });
+      pack = null;
       const mine = all.filter((e) => !e.gone);
       separate(ctx, mine);
       holdGap(state, ctx, mine);
@@ -2204,6 +2240,7 @@ export const enemies: EnemiesModule = {
       shotsNoted(state, 'move');
     } finally {
       book = null;
+      pack = null;
     }
   },
 
@@ -2492,5 +2529,32 @@ export const enemies: EnemiesModule = {
       // `+ 0`: a pull along an axis would leave a minus zero in the state (plainZeros says why none is kept).
       shared.push = { x: ux * d + 0, y: uy * d + 0, tick };
     }
+  },
+
+  // R89's door (src/sim/contract/modules.ts, EnemiesModule: "the four calls by which a boss's body asks its
+  // land's rule at an inherited attack ... the enemies' side fills them, each rule answering for the bodies
+  // that carry it (a body that carries none is answered as if no rule stood)"; ENEMIES-behaviours.md l.159):
+  // each call hands the boss's body on to the list of the land's rules (rules.ts), with the host a hand of
+  // this module is lent, and gives the list's answer back. No state is kept here: a rule keeps its own on
+  // the body. Which body carries a rule, and what the rule does at a giant, is the rule's own file's.
+  landRuleAim(state: State, ctx: Ctx, body: Enemy, card: string, plain: Vec): Vec | null {
+    return rulesAim(state, ctx, hostOf(state, ctx), body, card, plain);
+  },
+
+  // The answer's word: a rule that began one and is in its step carries the body ('step', the Fae Glamour's,
+  // l.595, read from the rule's own stage on the body); a rule that took the tick with no step yet waits.
+  // The seam's `ready` gives the contract's LaidShape, and a rule reads this module's Laid: every shape of
+  // the first is a shape of the second (a hazard's shape may hold a hole besides), so it is handed as it is.
+  landRuleStart(state: State, ctx: Ctx, body: Enemy, ready: () => readonly LaidShape[] | null): LandRuleStart {
+    if (!rulesStart(state, ctx, hostOf(state, ctx), body, ready)) return 'none';
+    return glamourStage(body) === 'step' ? 'step' : 'wait';
+  },
+
+  landRuleCarry(state: State, ctx: Ctx, body: Enemy): boolean {
+    return rulesStep(state, ctx, hostOf(state, ctx), body);
+  },
+
+  landRuleEnded(state: State, ctx: Ctx, body: Enemy, end: LandRuleEnd): void {
+    rulesEnded(state, ctx, hostOf(state, ctx), body, end);
   },
 };

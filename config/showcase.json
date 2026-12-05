@@ -153,7 +153,7 @@
           "shows": "upright phone: level 1 of Borderland Keep with its crowd at its densest",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 653.433,
+          "second": 676.067,
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         },
         "still2": {
@@ -161,7 +161,7 @@
           "shows": "wide screen: the level's last boss with its marks on the ground",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 711.683,
+          "second": 724.367,
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         },
         "still3": {
@@ -169,7 +169,7 @@
           "shows": "iPad: the Level up hand over the field",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 613.55,
+          "second": 510.833,
           "replay": "judged/la1-1-none-seed-20261202-ipad.json"
         },
         "still4": {
@@ -177,7 +177,7 @@
           "shows": "upright phone: a chest opening",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 405.6,
+          "second": 411.667,
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         },
         "clip": {
@@ -190,7 +190,7 @@
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 5, 2026, 3:50 AM MT on the data set d9acfedf692f by `node tools/judged.mjs --set sample`, recorded again: the data set moved from 0f26f690aa41 to d9acfedf692f, the build moved from 646f04a8c to 7df387d3a; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 5, 2026, 7:23 AM MT on the data set d9acfedf692f by `node tools/judged.mjs --set sample`, recorded again: the data set is the one of the replays before (d9acfedf692f), the build moved from 7df387d3a to 967c59379; views moved: still1: second 653.433 to 676.067; still2: second 711.683 to 724.367; still3: second 613.55 to 510.833; still4: second 405.6 to 411.667. First values: they may move until the unit's first round, not after."
     },
     "land-1": {
       "name": "Borderland Keep",
@@ -603,7 +603,7 @@
           "shows": "wide screen: the knight on the first horse at a gallop in a crowd",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 521.45,
+          "second": 681.65,
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         },
         "still2": {
@@ -620,7 +620,7 @@
           "shows": "upright phone: a mutation at its third stage in play",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 653.433,
+          "second": 676.067,
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         },
         "still4": {
@@ -636,12 +636,12 @@
           "shows": "a ride in which a mutation rises through its stages",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 533.283,
+          "second": 709.1,
           "lengthSeconds": 20,
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         }
       },
-      "viewsNote": "Set Dec 5, 2026, 3:50 AM MT on the data set d9acfedf692f by `node tools/judged.mjs --set rider`, recorded again: the data set moved from 0f26f690aa41 to d9acfedf692f, the build moved from 646f04a8c to 7df387d3a; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 5, 2026, 7:23 AM MT on the data set d9acfedf692f by `node tools/judged.mjs --set rider`, recorded again: the data set is the one of the replays before (d9acfedf692f), the build moved from 7df387d3a to 967c59379; views moved: still1: second 521.45 to 681.65; still3: second 653.433 to 676.067; clip: second 533.283 to 709.1. First values: they may move until the unit's first round, not after."
     },
     "arsenal": {
       "name": "The arsenal",
@@ -652,17 +652,17 @@
         "still1": {
           "window": "wide",
           "shows": "wide screen: several evolved weapons firing in a crowd",
-          "seed": 20261205,
+          "seed": 20261203,
           "level": "LA1.1",
-          "second": 512.383,
-          "replay": "judged/la1-1-none-seed-20261205-wide.json"
+          "second": 579.65,
+          "replay": "judged/la1-1-none-seed-20261203-wide.json"
         },
         "still2": {
           "window": "phoneUpright",
           "shows": "upright phone: a fusion firing",
           "seed": 20261203,
           "level": "LA1.1",
-          "second": 574.417,
+          "second": 575.833,
           "replay": "judged/la1-1-none-seed-20261203-phone-upright.json"
         },
         "still3": {
@@ -670,7 +670,7 @@
           "shows": "iPad: pickups and statuses in view",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 523.233,
+          "second": 536.1,
           "replay": "judged/la1-1-none-seed-20261202-ipad.json"
         },
         "still4": {
@@ -687,11 +687,11 @@
           "seed": 20261202,
           "level": "LA1.1",
           "second": 0,
-          "lengthSeconds": 563.267,
+          "lengthSeconds": 739.083,
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         }
       },
-      "viewsNote": "Set Dec 5, 2026, 3:50 AM MT on the data set d9acfedf692f by `node tools/judged.mjs --set arsenal`, recorded again: the data set moved from 0f26f690aa41 to d9acfedf692f, the build moved from 646f04a8c to 7df387d3a; every view was found again by its rule where it stood. By the manager's ruling BUILD-40, point 6 (Dec 4, 2026, 12:10 AM MT), still1 (seed 20261205, rider none) and still2 (seed 20261203, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 5, 2026, 7:23 AM MT on the data set d9acfedf692f by `node tools/judged.mjs --set arsenal`, recorded again: the data set is the one of the replays before (d9acfedf692f), the build moved from 7df387d3a to 967c59379; views moved: still1: seed 20261205 to 20261203, second 512.383 to 579.65, replay judged/la1-1-none-seed-20261205-wide.json to judged/la1-1-none-seed-20261203-wide.json; still2: second 574.417 to 575.833; still3: second 523.233 to 536.1; clip: lengthSeconds 563.267 to 739.083. By the manager's ruling BUILD-40, point 6 (Dec 4, 2026, 12:10 AM MT), still1 (seed 20261203, rider none) and still2 (seed 20261203, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
     },
     "screens-run": {
       "name": "The screens of a run",
@@ -704,7 +704,7 @@
           "shows": "wide screen: the HUD in a boss fight",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 724.367,
+          "second": 749.467,
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         },
         "still2": {
@@ -712,7 +712,7 @@
           "shows": "upright phone: Level up",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 680.917,
+          "second": 693.533,
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         },
         "still3": {
@@ -720,7 +720,7 @@
           "shows": "iPad: Chest",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 424.633,
+          "second": 403.15,
           "replay": "judged/la1-1-none-seed-20261202-ipad.json"
         },
         "still4": {
@@ -728,7 +728,7 @@
           "shows": "sideways phone: Results",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 784.05,
+          "second": 737.867,
           "replay": "judged/la1-1-none-seed-20261202-phone-sideways.json",
           "end": "Victory"
         },
@@ -737,12 +737,12 @@
           "shows": "a chest opening into an evolution",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 604.633,
+          "second": 708.567,
           "lengthSeconds": 20,
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         }
       },
-      "viewsNote": "Set Dec 5, 2026, 3:50 AM MT on the data set d9acfedf692f by `node tools/judged.mjs --set screens-run`, recorded again: the data set moved from 0f26f690aa41 to d9acfedf692f, the build moved from 646f04a8c to 7df387d3a; every view was found again by its rule where it stood. By the manager's ruling BUILD-41A, point 5 (b) (Dec 4, 2026, 12:42 AM MT), clip moved once, by its rule and by no hand: from the first chest of the ride that opens into an evolution to the one of them whose clip holds the most hands opened and closed, for the ruling's reason: a clip that shares its twenty seconds with the rider's shows the judge one thing twice; the move is logged as that ruling's. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 5, 2026, 7:23 AM MT on the data set d9acfedf692f by `node tools/judged.mjs --set screens-run`, recorded again: the data set is the one of the replays before (d9acfedf692f), the build moved from 7df387d3a to 967c59379; views moved: still1: second 724.367 to 749.467; still2: second 680.917 to 693.533; still3: second 424.633 to 403.15; still4: second 784.05 to 737.867; clip: second 604.633 to 708.567. By the manager's ruling BUILD-41A, point 5 (b) (Dec 4, 2026, 12:42 AM MT), clip moved once, by its rule and by no hand: from the first chest of the ride that opens into an evolution to the one of them whose clip holds the most hands opened and closed, for the ruling's reason: a clip that shares its twenty seconds with the rider's shows the judge one thing twice; the move is logged as that ruling's. First values: they may move until the unit's first round, not after."
     },
     "screens-menus": {
       "name": "The menu screens",
@@ -797,7 +797,7 @@
           "waitsOn": "the capture agent: the view tool draws a clip from a replay alone, and a clip of the menus (from Main through the World map and the Land view into a level) is not built"
         }
       },
-      "viewsNote": "Set Dec 5, 2026, 3:50 AM MT on the data set d9acfedf692f by `node tools/judged.mjs --set screens-menus`. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 5, 2026, 7:23 AM MT on the data set d9acfedf692f by `node tools/judged.mjs --set screens-menus`. First values: they may move until the unit's first round, not after."
     },
     "game": {
       "name": "The whole game",
@@ -827,7 +827,7 @@
           "shows": "wide screen: the first boss",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 308.467,
+          "second": 308,
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         },
         "still4": {
@@ -835,7 +835,7 @@
           "shows": "iPad: the Results of the first run",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 775.35,
+          "second": 752.25,
           "replay": "judged/la1-1-none-seed-20261202-ipad.json",
           "end": "Victory"
         },
@@ -849,7 +849,7 @@
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 5, 2026, 3:50 AM MT on the data set d9acfedf692f by `node tools/judged.mjs --set game`, recorded again: the data set moved from 0f26f690aa41 to d9acfedf692f, the build moved from 646f04a8c to 7df387d3a; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 5, 2026, 7:23 AM MT on the data set d9acfedf692f by `node tools/judged.mjs --set game`, recorded again: the data set is the one of the replays before (d9acfedf692f), the build moved from 7df387d3a to 967c59379; views moved: still3: second 308.467 to 308; still4: second 775.35 to 752.25. First values: they may move until the unit's first round, not after."
     },
     "film": {
       "name": "The showcase film",

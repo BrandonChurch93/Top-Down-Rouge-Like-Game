@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, FLASHING, ITEM_KINDS, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { BARRIER, FLAG, FLASHING, ITEM_KINDS, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
 import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -12,10 +12,10 @@ import { lookFor } from '../../world/index';
 import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
-import { gateWidthL } from './kinds';
+import { gateWidthL, shotLiftL, shotShadow } from './kinds';
 import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
 import type { GivePart, GiveWay } from './give-way';
-import { isWallFoot } from './wall-foot';
+import { isBarrierFoot, isWallFoot } from './wall-foot';
 
 /** The unit shapes drawn once by code (shapes.ts) and laid many times. */
 export const STATIC_SHAPES = [
@@ -799,9 +799,25 @@ function arena(it: DrawItem, s: PartSink): void {
   if (locked) markLine(s, 'arena', it.x, it.y, r, COLOUR.arena, ALPHA.arena * t);
 }
 
+/** A shot's height and its shadow, read once (kinds.ts, shotLiftL and shotShadow). */
+let shotLift = -1;
+let shotShade: ReturnType<typeof shotShadow> | undefined;
+
+/**
+ * A shot in flight: its shadow on the ground point (the item's place: where it can hit), then the missile
+ * and its tail the flight height up the screen (game-plan/BALANCE-feel.md l.198 and l.200;
+ * game-plan/ENEMIES-behaviours.md l.246, "Shoot at height visually but use a small ground shadow").
+ * PICK (game-plan/BALANCE-feel.md l.205, "the shadow is drawn with the other contact shadows, over floor and
+ * ground marks", the missile "above every body"): a stand-in's shadow is laid with its missile, in the shot's
+ * own place of the order, and so over a body it passes; a shadow under the bodies is a second item of the
+ * list, the painted shot's.
+ */
 function shot(it: DrawItem, s: PartSink): void {
-  capsule(s, it.x2, it.y2, it.x, it.y, it.size * 0.5, COLOUR.shot, ALPHA.trace);
-  s.add('disc', it.x, it.y, it.size, it.size, 0, COLOUR.shot, 1);
+  if (shotShade === undefined) { shotLift = shotLiftL(); shotShade = shotShadow(); }
+  s.add('disc', it.x, it.y, it.size * shotShade.wShare, it.size * shotShade.hShare, 0, shotShade.colour, shotShade.alpha);
+  const y = it.y - shotLift;
+  capsule(s, it.x2, it.y2 - shotLift, it.x, y, it.size * 0.5, COLOUR.shot, ALPHA.trace);
+  s.add('disc', it.x, y, it.size, it.size, 0, COLOUR.shot, 1);
 }
 
 /**
@@ -1094,6 +1110,17 @@ const SOLID_ROW: Record<(typeof SOLID_CLASSES)[number], (it: DrawItem, s: PartSi
 const EDGE_SOLIDS: readonly SolidClass[] = [MAP_WALL, MAP_GATE];
 
 /**
+ * The classes of a solid the stand-in draws by the shape alone: a walled map's edge (EDGE_SOLIDS) and a
+ * raised solid (kinds.ts, BARRIER; the lead's order of Dec 5, 2026, 3:56 AM MT: "a plain working look that
+ * reads as a solid is enough for the first round").
+ * PICK (game-plan/ENEMIES-bosses.md l.444, ENEMIES-lords.md l.87 and ENEMIES-behaviours.md l.510 name a
+ * drum, a wall and a ridge and no picture of any; a Barrier holds a shape, an owner and no card): every
+ * barrier is drawn as a Long solid where it has a spine and as a Small one where it is round, whoever laid
+ * it. To undo: a painter named for ('solid', BARRIER), or a row of its own here.
+ */
+const SHAPED_SOLIDS: readonly SolidClass[] = [...EDGE_SOLIDS, BARRIER];
+
+/**
  * What tells a gate from the wall it stands in (the lead's order of Dec 4, 2026, 6:17 AM MT: "a GATE's
  * stand-in is told from the wall it stands in, so that the eye sees where a Plunderer leaves ... the plainest
  * form that reads at 100 percent in the four windows"; the manager's BUILD-49 35, 1): over the wall's own
@@ -1126,7 +1153,7 @@ function gateOpening(it: DrawItem, s: PartSink): void {
 }
 
 function solid(it: DrawItem, s: PartSink): void {
-  const row = EDGE_SOLIDS.includes(it.look as SolidClass) ? (it.x2 !== 0 || it.y2 !== 0 ? SOLID_ROW.long : SOLID_ROW.small) : SOLID_ROW[it.look as (typeof SOLID_CLASSES)[number]];
+  const row = SHAPED_SOLIDS.includes(it.look as SolidClass) ? (it.x2 !== 0 || it.y2 !== 0 ? SOLID_ROW.long : SOLID_ROW.small) : SOLID_ROW[it.look as (typeof SOLID_CLASSES)[number]];
   if (!row) throw new Error(`The scene has no row for the solid class "${it.look}" (id ${it.id})`);
   const r = it.size;
   if (it.clearedAt !== undefined) {
@@ -1253,6 +1280,9 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   solid: { standIns: ['level.solid.small', 'level.solid.medium', 'level.solid.long'], parts: solid },
   prop: { standIns: ['level.prop'], parts: prop },
   arena: { standIns: ['level.arena'], parts: arena },
+  // The ring's wall as a kind of its own (kinds.ts, ARENA_WALL; the floors' painter's ask): no stand-in. With
+  // no painter nothing is laid: the stand-in's wall is the line of the row `arena`, as before the kind was.
+  arenaWall: { standIns: [], parts: nothing },
   warning: { standIns: ['level.warning'], parts: (it, s) => { warning(it, s); holeEdge(it, s); } },
   hazard: { standIns: ['level.hazard'], parts: (it, s) => { hazard(it, s); if (it.line !== true || (it.hole !== undefined && lineStands(it, s))) holeEdge(it, s); } },
   gem: { standIns: ['level.gem'], parts: gem },
@@ -1409,6 +1439,33 @@ function cutBy(s: PictureSink, g: GiveWay, part: GivePart): PictureSink {
   return t.sink;
 }
 
+/** A sink that lays every part at a share of its strength, and the sink it lays into. */
+interface Thinner { sink: PictureSink; into: PictureSink; left: number }
+const thinners = new WeakMap<PictureSink, Thinner>();
+
+/**
+ * The sink `s` with every part laid at `left` of its own strength (kinds.ts, DrawItem.thins; O1082): the
+ * shapes, a mark's wash, the pictures, their pieces and their shapes alike. Everything else of the sink is
+ * the sink's own. One is kept for each sink and used again.
+ */
+function thinBy(s: PictureSink, left: number): PictureSink {
+  let t = thinners.get(s);
+  if (!t) {
+    const made: Thinner = { sink: s, into: s, left };
+    const sink = Object.create(s) as { add: PictureSink['add']; wash: PictureSink['wash']; picture: PictureSink['picture']; part: PictureSink['part']; shapeOf: PictureSink['shapeOf'] };
+    sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.add(shape, x, y, sx, sy, rot, colour, alpha * made.left, p0, p1);
+    if (s.wash) sink.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.wash!(shape, x, y, sx, sy, rot, colour, alpha * made.left, p0, p1);
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => made.into.picture(frame, x, y, sx, sy, rot, tint, alpha * made.left, ax, ay, add);
+    if (s.part) sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1) => made.into.part!(frame, x, y, sx, sy, rot, tint, alpha * made.left, ax, ay, add, x0, y0, x1, y1);
+    if (s.shapeOf) sink.shapeOf = (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add) => made.into.shapeOf!(frame, x, y, sx, sy, rot, rgb, alpha * made.left, ax, ay, add);
+    made.sink = sink as PictureSink;
+    thinners.set(s, made);
+    t = made;
+  }
+  t.left = left;
+  return t.sink;
+}
+
 /**
  * Lays one thing: by its painter of src/world/ where one is registered for its kind, look and form; else by
  * its stand-in, exactly as before the seam. The scene lays nothing over a painted thing: what it once kept
@@ -1420,10 +1477,13 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   const row = DRAW_TABLE[it.kind];
   if (!row) throw new Error(`The scene's draw table has no row for the kind "${String(it.kind)}": its rows are ${ITEM_KINDS.join(', ')}`);
   const painter = lookFor(it.kind, it.look, it.form);
+  // A body that left through a gate (kinds.ts, DrawItem.thins; O1082): all that is laid for it thins.
+  if (it.thins !== undefined) s = thinBy(s, 1 - it.thins);
   // The foot of a map's wall (wall-foot.ts, R116) is laid by the painter named for the foot and by nothing
   // else: a stand-in is laid once, by the wall's own item, and the wall's painter of every form (a pack whose
   // code names no foot) is not handed the wall a second time, under the marks.
-  if (isWallFoot(it) && (!painter || painter === lookFor(it.kind, it.look, ''))) return false;
+  // The foot of a raised barrier (wall-foot.ts, BARRIER_FOOT_FORM) by the same rule.
+  if ((isWallFoot(it) || isBarrierFoot(it)) && (!painter || painter === lookFor(it.kind, it.look, ''))) return false;
   if (!painter) {
     // A stand-in is its foot alone: it never gives way, and is not laid a second time after the knight.
     if (it.givePart === 'over') return false;
@@ -1443,6 +1503,8 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
 
 const PHASES = ['tell', 'live'] as const;
 const ARENA_STAGES = ['warning', 'fight', 'dead'] as const;
+/** The stage with no wall (model.ts: the wall is listed only while the ring is locked or the fight is dead). */
+const ARENA_WARNING: (typeof ARENA_STAGES)[number] = 'warning';
 
 function pairs(looks: readonly string[], forms: readonly string[]): [string, string][] {
   const out: [string, string][] = [];
@@ -1484,6 +1546,7 @@ export function casesOf(kind: ItemKind, land?: string): [string, string][] {
     case 'solid': return pairs(land === undefined ? SOLID_CLASSES : SOLID_CLASSES.filter((cls) => cls !== UNLISTED_SOLID), ['']);
     case 'prop': return pairs(PROP_LOOKS, ['']);
     case 'arena': return pairs([''], ARENA_STAGES);
+    case 'arenaWall': return pairs([''], ARENA_STAGES.filter((stage) => stage !== ARENA_WARNING));
     case 'warning': return pairs(WARNING_LOOKS, PHASES);
     case 'hazard': return pairs([...HAZARD_ROWS.keys()], PHASES);
     case 'gem': return pairs(Array.from({ length: gemTiers() }, (_, tier) => gemLook(tier)), ['']);

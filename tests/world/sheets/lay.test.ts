@@ -11,7 +11,7 @@ import { LAYERS, MAX_SIDE, PAD, PLAN_SIDE, ROOT, setOf } from '../../../pipeline
 import { together } from '../../../pipeline/art/lib/image.mjs';
 import { settingNumber } from '../../../src/data/index';
 import { PACKS } from '../../../src/world/sheets/load';
-import { overSide, type PackJson } from '../../../src/world/sheets/pack';
+import { groupOfPart, overSide, type PackJson } from '../../../src/world/sheets/pack';
 
 /**
  * The time limit of every test of this file, a named number of its own (the lead's rule of
@@ -103,7 +103,11 @@ describe('the lay of the sheets: 2048 px a side, a key\'s layers on one sheet, a
       const laid = Object.entries(json.frames).filter(([, f]) => { const s = json.sheets[f.sheet]!; return !(perSheet.get(f.sheet) === 1 && s.width === f.w && s.height === f.h); });
       const of = new Map<string, number[]>();
       for (const [key, f] of laid) (of.get(partOf(key)) ?? of.set(partOf(key), []).get(partOf(key))!).push(f.sheet);
-      const rows = [...of].map(([part, sheets]) => ({ part, first: Math.min(...sheets), last: Math.max(...sheets), sheets: new Set(sheets) })).sort((a, b) => (a.part < b.part ? -1 : 1));
+      const rows = [...of].map(([part, sheets]) => ({ part, first: Math.min(...sheets), last: Math.max(...sheets), sheets: new Set(sheets) })).sort((a, b) => {
+        // the lay's order (PACK.md, The groups): the parts every level holds first, then the groups, each by name
+        const [ga, gb] = [groupOfPart(json, a.part) === null ? 0 : 1, groupOfPart(json, b.part) === null ? 0 : 1];
+        return ga !== gb ? ga - gb : a.part < b.part ? -1 : 1;
+      });
       for (const r of rows) expect(r.sheets.size, `${json.pack}: ${r.part} lies on sheets ${[...r.sheets].sort().join(', ')}`).toBe(r.last - r.first + 1);
       for (let i = 1; i < rows.length; i++) expect(rows[i]!.first, `${json.pack}: ${rows[i]!.part} begins before ${rows[i - 1]!.part} is ended`).toBeGreaterThanOrEqual(rows[i - 1]!.last);
     }

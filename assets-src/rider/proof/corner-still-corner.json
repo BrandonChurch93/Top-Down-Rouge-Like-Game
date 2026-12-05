@@ -1,0 +1,851 @@
+{
+ "mode": "corner",
+ "main": "f66c178e",
+ "tree": "The stills: the game's own page (npm run view) on a tree of main f66c178e alone, after npm run art. The rides: my own, by the rules of the same main (src/sim, src/ui and bots are main's), handed the app's view.",
+ "windows": [
+  {
+   "window": "wide",
+   "size": [
+    1920,
+    1080
+   ],
+   "pxPerL": 80.0,
+   "at": {
+    "x": -17.64,
+    "y": -17.64
+   },
+   "bounds": {
+    "x0": -18,
+    "y0": -18,
+    "x1": 18,
+    "y1": 18
+   },
+   "standOffL": [
+    0.36,
+    0.36
+   ],
+   "handed": {
+    "w": 24,
+    "h": 13.5,
+    "hudTop": 2.59375,
+    "hudTray": 3.4875000000000003,
+    "hudOverParts": 2
+   },
+   "onHim": [
+    {
+     "body": "enemy_la1_ironclad_captain",
+     "form": "namedElite",
+     "hp": 375,
+     "maxHp": 915,
+     "awayL": 0.1
+    }
+   ],
+   "riseTick": 10929,
+   "nearestAtPrompt": {
+    "tick": 10928,
+    "body": "enemy_la1_ironclad_captain",
+    "form": "namedElite",
+    "awayL": 0.099,
+    "at": {
+     "x": -17.57,
+     "y": -17.57
+    },
+    "st": "tell"
+   },
+   "nearestAfterRise": [
+    {
+     "tick": 10930,
+     "ticksAfterRise": 1,
+     "body": "enemy_la1_ironclad_captain",
+     "form": "namedElite",
+     "awayL": 0.099,
+     "at": {
+      "x": -17.57,
+      "y": -17.57
+     },
+     "st": "tell"
+    },
+    {
+     "tick": 10960,
+     "ticksAfterRise": 31,
+     "body": "enemy_la1_ironclad_captain",
+     "form": "namedElite",
+     "awayL": 0.099,
+     "at": {
+      "x": -17.57,
+      "y": -17.57
+     },
+     "st": "recover"
+    },
+    {
+     "tick": 10989,
+     "ticksAfterRise": 60,
+     "body": "enemy_la1_ironclad_captain",
+     "form": "namedElite",
+     "awayL": 0.1,
+     "at": {
+      "x": -17.57,
+      "y": -17.569
+     },
+     "st": "move"
+    }
+   ],
+   "leastNearestAfterRiseL": 0.099,
+   "mostNearestAfterRiseL": 0.101,
+   "risen": {
+    "step": 11251,
+    "tick": 10989,
+    "stillSha256": "eef43e3f20882fd6eb0da10c6fc6d694b38829db38922be31a16ca74e52d12cb",
+    "replaySha256": "ec16aec5dd76de00b6e519e48d15dc88764904f94da1c88f6fb538041a397d7b",
+    "groundPoint": [
+     148.8,
+     427.8
+    ],
+    "plume": [
+     150,
+     319
+    ],
+    "hisBox": [
+     44,
+     307,
+     252,
+     443
+    ],
+    "boxPx": 28288,
+    "differsInHisBoxPx": 0,
+    "hudFootRow": 279.0,
+    "groundUnderHudFootL": 1.86,
+    "plumeTopUnderHudFootPx": 40.0,
+    "plumePx": 41,
+    "plumePxChanged": 0,
+    "plumeRed": [
+     [
+      210.1,
+      56.1,
+      26.6
+     ],
+     [
+      210.1,
+      56.1,
+      26.6
+     ]
+    ],
+    "lumOnPlume": [
+     97.6,
+     97.6
+    ],
+    "lumInHisBox": [
+     93.0,
+     93.0
+    ],
+    "cut": [
+     0,
+     63,
+     422,
+     527
+    ],
+    "interfaceLowestRowInHisBoxsColumns": 278,
+    "interfaceUnderHisPlumesTopPx": -40,
+    "interfacePxInHisBox": 0
+   },
+   "risenStepsAfterTheRise": 60,
+   "prompt": {
+    "step": 11190,
+    "tick": 10928,
+    "stillSha256": "2388559738f690d08aa15004e639fd792070ac222061acddf4c52f220ce6e656",
+    "replaySha256": "ec16aec5dd76de00b6e519e48d15dc88764904f94da1c88f6fb538041a397d7b",
+    "groundPoint": [
+     148.8,
+     427.8
+    ],
+    "plume": [
+     143,
+     313
+    ],
+    "hisBox": [
+     44,
+     307,
+     252,
+     443
+    ],
+    "boxPx": 28288,
+    "differsInHisBoxPx": 28288,
+    "hudFootRow": 279.0,
+    "groundUnderHudFootL": 1.86,
+    "plumeTopUnderHudFootPx": 34.0,
+    "plumePx": 66,
+    "plumePxChanged": 66,
+    "plumeRed": [
+     [
+      200.0,
+      31.4,
+      17.3
+     ],
+     [
+      115.4,
+      16.4,
+      12.9
+     ]
+    ],
+    "lumOnPlume": [
+     82.9,
+     48.2
+    ],
+    "lumInHisBox": [
+     84.1,
+     53.8
+    ],
+    "cut": [
+     0,
+     57,
+     415,
+     521
+    ],
+    "interfaceLowestRowInHisBoxsColumns": 278,
+    "interfaceUnderHisPlumesTopPx": -34,
+    "interfacePxInHisBox": 0
+   },
+   "whole": {
+    "file": "Dusk Knight - The knight risen in the upper left corner of a walled map, the interface on, on main f66c178e, wide window - 1920x1080.jpg",
+    "bytes": 1069591,
+    "quality": 92
+   }
+  },
+  {
+   "window": "ipad",
+   "size": [
+    2048,
+    1536
+   ],
+   "pxPerL": 98.534,
+   "at": {
+    "x": -17.64,
+    "y": -17.64
+   },
+   "bounds": {
+    "x0": -18,
+    "y0": -18,
+    "x1": 18,
+    "y1": 18
+   },
+   "standOffL": [
+    0.36,
+    0.36
+   ],
+   "handed": {
+    "w": 20.784609690826528,
+    "h": 15.588457268119896,
+    "hudTop": 3.2070003233892495,
+    "hudTray": 4.018899139437161,
+    "hudOverParts": 2
+   },
+   "onHim": [
+    {
+     "body": "enemy_la1_ironclad_captain",
+     "form": "namedElite",
+     "hp": 251,
+     "maxHp": 915,
+     "awayL": 0.1
+    },
+    {
+     "body": "enemy_la1_gargoyle_hound",
+     "form": "regular",
+     "hp": 10,
+     "maxHp": 28,
+     "awayL": 0.4
+    }
+   ],
+   "riseTick": 10926,
+   "nearestAtPrompt": {
+    "tick": 10925,
+    "body": "enemy_la1_ironclad_captain",
+    "form": "namedElite",
+    "awayL": 0.099,
+    "at": {
+     "x": -17.57,
+     "y": -17.57
+    },
+    "st": "tell"
+   },
+   "nearestAfterRise": [
+    {
+     "tick": 10927,
+     "ticksAfterRise": 1,
+     "body": "enemy_la1_ironclad_captain",
+     "form": "namedElite",
+     "awayL": 0.099,
+     "at": {
+      "x": -17.57,
+      "y": -17.57
+     },
+     "st": "tell"
+    },
+    {
+     "tick": 10957,
+     "ticksAfterRise": 31,
+     "body": "enemy_la1_ironclad_captain",
+     "form": "namedElite",
+     "awayL": 0.099,
+     "at": {
+      "x": -17.57,
+      "y": -17.57
+     },
+     "st": "strike"
+    },
+    {
+     "tick": 10986,
+     "ticksAfterRise": 60,
+     "body": "enemy_la1_ironclad_captain",
+     "form": "namedElite",
+     "awayL": 0.099,
+     "at": {
+      "x": -17.57,
+      "y": -17.57
+     },
+     "st": "recover"
+    }
+   ],
+   "leastNearestAfterRiseL": 0.099,
+   "mostNearestAfterRiseL": 0.099,
+   "risen": {
+    "step": 11248,
+    "tick": 10986,
+    "stillSha256": "191fd42edb296482db940414aace7c528ee202f087ceb10b74a183b1ce86f82c",
+    "replaySha256": "bf0bf00d21b28c41fcdea460597f3ef63e09a39fe4fde3c5f7a71fdfdd5e2ca8",
+    "groundPoint": [
+     183.3,
+     579.3
+    ],
+    "plume": [
+     185,
+     445
+    ],
+    "hisBox": [
+     55,
+     431,
+     311,
+     598
+    ],
+    "boxPx": 42752,
+    "differsInHisBoxPx": 0,
+    "hudFootRow": 396.0,
+    "groundUnderHudFootL": 1.86,
+    "plumeTopUnderHudFootPx": 49.0,
+    "plumePx": 58,
+    "plumePxChanged": 0,
+    "plumeRed": [
+     [
+      209.1,
+      57.3,
+      27.0
+     ],
+     [
+      209.1,
+      57.3,
+      27.0
+     ]
+    ],
+    "lumOnPlume": [
+     97.8,
+     97.8
+    ],
+    "lumInHisBox": [
+     94.2,
+     94.2
+    ],
+    "cut": [
+     0,
+     129,
+     520,
+     701
+    ],
+    "interfaceLowestRowInHisBoxsColumns": 395,
+    "interfaceUnderHisPlumesTopPx": -49,
+    "interfacePxInHisBox": 0
+   },
+   "risenStepsAfterTheRise": 60,
+   "prompt": {
+    "step": 11187,
+    "tick": 10925,
+    "stillSha256": "9f8937f0c84e7bd024173bf1a1c1cd64a75004a2c9fb11317a72626b1e12b094",
+    "replaySha256": "bf0bf00d21b28c41fcdea460597f3ef63e09a39fe4fde3c5f7a71fdfdd5e2ca8",
+    "groundPoint": [
+     183.3,
+     579.3
+    ],
+    "plume": [
+     179,
+     440
+    ],
+    "hisBox": [
+     55,
+     431,
+     311,
+     598
+    ],
+    "boxPx": 42752,
+    "differsInHisBoxPx": 42752,
+    "hudFootRow": 396.0,
+    "groundUnderHudFootL": 1.86,
+    "plumeTopUnderHudFootPx": 44.0,
+    "plumePx": 101,
+    "plumePxChanged": 101,
+    "plumeRed": [
+     [
+      202.5,
+      32.1,
+      17.4
+     ],
+     [
+      119.8,
+      17.4,
+      13.3
+     ]
+    ],
+    "lumOnPlume": [
+     84.0,
+     50.2
+    ],
+    "lumInHisBox": [
+     85.7,
+     54.8
+    ],
+    "cut": [
+     0,
+     124,
+     514,
+     696
+    ],
+    "interfaceLowestRowInHisBoxsColumns": 395,
+    "interfaceUnderHisPlumesTopPx": -44,
+    "interfacePxInHisBox": 0
+   },
+   "whole": {
+    "file": "Dusk Knight - The knight risen in the upper left corner of a walled map, the interface on, on main f66c178e, iPad - 2048x1536.jpg",
+    "bytes": 1443532,
+    "quality": 92
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "size": [
+    1179,
+    2556
+   ],
+   "pxPerL": 96.442,
+   "at": {
+    "x": -17.64,
+    "y": -17.64
+   },
+   "bounds": {
+    "x0": -18,
+    "y0": -18,
+    "x1": 18,
+    "y1": 18
+   },
+   "standOffL": [
+    0.36,
+    0.36
+   ],
+   "handed": {
+    "w": 12.22500324030027,
+    "h": 26.503060459887607,
+    "hudTop": 5.956967227779902,
+    "hudTray": null,
+    "hudOverParts": 2
+   },
+   "onHim": [
+    {
+     "body": "enemy_la1_ironclad_captain",
+     "form": "namedElite",
+     "hp": 219,
+     "maxHp": 915,
+     "awayL": 0.15
+    }
+   ],
+   "riseTick": 10940,
+   "nearestAtPrompt": {
+    "tick": 10939,
+    "body": "enemy_la1_ironclad_captain",
+    "form": "namedElite",
+    "awayL": 0.099,
+    "at": {
+     "x": -17.57,
+     "y": -17.57
+    },
+    "st": "strike"
+   },
+   "nearestAfterRise": [
+    {
+     "tick": 10941,
+     "ticksAfterRise": 1,
+     "body": "enemy_la1_ironclad_captain",
+     "form": "namedElite",
+     "awayL": 0.099,
+     "at": {
+      "x": -17.57,
+      "y": -17.57
+     },
+     "st": "strike"
+    },
+    {
+     "tick": 10971,
+     "ticksAfterRise": 31,
+     "body": "enemy_la1_ironclad_captain",
+     "form": "namedElite",
+     "awayL": 0.099,
+     "at": {
+      "x": -17.57,
+      "y": -17.57
+     },
+     "st": "recover"
+    },
+    {
+     "tick": 11000,
+     "ticksAfterRise": 60,
+     "body": "enemy_la1_ironclad_captain",
+     "form": "namedElite",
+     "awayL": 0.151,
+     "at": {
+      "x": -17.57,
+      "y": -17.506
+     },
+     "st": "move"
+    }
+   ],
+   "leastNearestAfterRiseL": 0.099,
+   "mostNearestAfterRiseL": 0.151,
+   "risen": {
+    "step": 11281,
+    "tick": 11000,
+    "stillSha256": "73fdcaae12bffe302234f85aefedd02819029c0be28139b52a86260998c782d3",
+    "replaySha256": "41ecabebd11dde49fe9e6b550897521e607bd7758e5c08b99d0f33713e9e25b4",
+    "groundPoint": [
+     179.4,
+     753.9
+    ],
+    "plume": [
+     181,
+     622
+    ],
+    "hisBox": [
+     54,
+     609,
+     304,
+     773
+    ],
+    "boxPx": 41000,
+    "differsInHisBoxPx": 0,
+    "hudFootRow": 574.5,
+    "groundUnderHudFootL": 1.86,
+    "plumeTopUnderHudFootPx": 47.5,
+    "plumePx": 57,
+    "plumePxChanged": 0,
+    "plumeRed": [
+     [
+      213.3,
+      58.6,
+      27.6
+     ],
+     [
+      213.3,
+      58.6,
+      27.6
+     ]
+    ],
+    "lumOnPlume": [
+     99.8,
+     99.8
+    ],
+    "lumInHisBox": [
+     98.2,
+     98.2
+    ],
+    "cut": [
+     0,
+     313,
+     508,
+     872
+    ],
+    "interfaceLowestRowInHisBoxsColumns": 503,
+    "interfaceUnderHisPlumesTopPx": -118,
+    "interfacePxInHisBox": 0
+   },
+   "risenStepsAfterTheRise": 60,
+   "prompt": {
+    "step": 11220,
+    "tick": 10939,
+    "stillSha256": "25ef5a3c1e30e7f285a2f22ede6d015c6ffa4d27e65c1c9e511eca6321663b02",
+    "replaySha256": "41ecabebd11dde49fe9e6b550897521e607bd7758e5c08b99d0f33713e9e25b4",
+    "groundPoint": [
+     179.4,
+     753.9
+    ],
+    "plume": [
+     169,
+     631
+    ],
+    "hisBox": [
+     54,
+     609,
+     304,
+     773
+    ],
+    "boxPx": 41000,
+    "differsInHisBoxPx": 40743,
+    "hudFootRow": 574.5,
+    "groundUnderHudFootL": 1.86,
+    "plumeTopUnderHudFootPx": 56.5,
+    "plumePx": 94,
+    "plumePxChanged": 94,
+    "plumeRed": [
+     [
+      204.0,
+      41.7,
+      29.7
+     ],
+     [
+      149.4,
+      28.1,
+      21.9
+     ]
+    ],
+    "lumOnPlume": [
+     91.8,
+     66.5
+    ],
+    "lumInHisBox": [
+     92.3,
+     67.1
+    ],
+    "cut": [
+     0,
+     322,
+     496,
+     881
+    ],
+    "interfaceLowestRowInHisBoxsColumns": 503,
+    "interfaceUnderHisPlumesTopPx": -127,
+    "interfacePxInHisBox": 0
+   },
+   "whole": {
+    "file": "Dusk Knight - The knight risen in the upper left corner of a walled map, the interface on, on main f66c178e, upright phone - 1179x2556.jpg",
+    "bytes": 1422338,
+    "quality": 92
+   }
+  },
+  {
+   "window": "phoneSideways",
+   "size": [
+    2556,
+    1179
+   ],
+   "pxPerL": 96.442,
+   "at": {
+    "x": -17.64,
+    "y": -17.64
+   },
+   "bounds": {
+    "x0": -18,
+    "y0": -18,
+    "x1": 18,
+    "y1": 18
+   },
+   "standOffL": [
+    0.36,
+    0.36
+   ],
+   "handed": {
+    "w": 26.50306045988761,
+    "h": 12.225003240300271,
+    "hudTop": 2.9396000157973936,
+    "hudTray": 3.7017185384115323,
+    "hudOverParts": 2
+   },
+   "onHim": [
+    {
+     "body": "enemy_la1_boar_raider",
+     "form": "regular",
+     "hp": 2,
+     "maxHp": 11,
+     "awayL": 0.04
+    }
+   ],
+   "riseTick": 10964,
+   "nearestAtPrompt": {
+    "tick": 10963,
+    "body": "enemy_la1_ironclad_captain",
+    "form": "namedElite",
+    "awayL": 0.147,
+    "at": {
+     "x": -17.57,
+     "y": -17.511
+    },
+    "st": "recover"
+   },
+   "nearestAfterRise": [
+    {
+     "tick": 10965,
+     "ticksAfterRise": 1,
+     "body": "enemy_la1_ironclad_captain",
+     "form": "namedElite",
+     "awayL": 0.647,
+     "at": {
+      "x": -17.332,
+      "y": -17.071
+     },
+     "st": "recover"
+    },
+    {
+     "tick": 10995,
+     "ticksAfterRise": 31,
+     "body": "enemy_la1_ironclad_captain",
+     "form": "namedElite",
+     "awayL": 0.295,
+     "at": {
+      "x": -17.57,
+      "y": -17.353
+     },
+     "st": "move"
+    },
+    {
+     "tick": 11024,
+     "ticksAfterRise": 60,
+     "body": "enemy_la1_boar_raider",
+     "form": "regular",
+     "awayL": 0.041,
+     "at": {
+      "x": -17.646,
+      "y": -17.68
+     },
+     "st": "move"
+    }
+   ],
+   "leastNearestAfterRiseL": 0.041,
+   "mostNearestAfterRiseL": 0.647,
+   "risen": {
+    "step": 11286,
+    "tick": 11024,
+    "stillSha256": "7de12de23bdea622638e357db2aac892a6b84b1e5212bbcad85b0c1686179d83",
+    "replaySha256": "fb55757af77e4289a5d71d26e351473168dd5f4fb2a36fccb9422d9229326f4c",
+    "groundPoint": [
+     179.4,
+     536.4
+    ],
+    "plume": [
+     181,
+     405
+    ],
+    "hisBox": [
+     54,
+     391,
+     304,
+     555
+    ],
+    "boxPx": 41000,
+    "differsInHisBoxPx": 0,
+    "hudFootRow": 357.0,
+    "groundUnderHudFootL": 1.86,
+    "plumeTopUnderHudFootPx": 48.0,
+    "plumePx": 57,
+    "plumePxChanged": 0,
+    "plumeRed": [
+     [
+      211.7,
+      60.1,
+      28.2
+     ],
+     [
+      211.7,
+      60.1,
+      28.2
+     ]
+    ],
+    "lumOnPlume": [
+     100.0,
+     100.0
+    ],
+    "lumInHisBox": [
+     89.0,
+     89.0
+    ],
+    "cut": [
+     0,
+     96,
+     508,
+     655
+    ],
+    "interfaceLowestRowInHisBoxsColumns": 356,
+    "interfaceUnderHisPlumesTopPx": -48,
+    "interfacePxInHisBox": 0
+   },
+   "risenStepsAfterTheRise": 60,
+   "prompt": {
+    "step": 11225,
+    "tick": 10963,
+    "stillSha256": "fcef131eb352f8af2f52e19a67eb7d0124b85d483abaf71f39467f5490043007",
+    "replaySha256": "fb55757af77e4289a5d71d26e351473168dd5f4fb2a36fccb9422d9229326f4c",
+    "groundPoint": [
+     179.4,
+     536.4
+    ],
+    "plume": [
+     180,
+     396
+    ],
+    "hisBox": [
+     54,
+     391,
+     304,
+     555
+    ],
+    "boxPx": 41000,
+    "differsInHisBoxPx": 40999,
+    "hudFootRow": 357.0,
+    "groundUnderHudFootL": 1.86,
+    "plumeTopUnderHudFootPx": 39.0,
+    "plumePx": 102,
+    "plumePxChanged": 102,
+    "plumeRed": [
+     [
+      202.7,
+      45.2,
+      36.0
+     ],
+     [
+      125.7,
+      23.7,
+      22.3
+     ]
+    ],
+    "lumOnPlume": [
+     94.6,
+     57.2
+    ],
+    "lumInHisBox": [
+     93.4,
+     60.2
+    ],
+    "cut": [
+     0,
+     87,
+     507,
+     646
+    ],
+    "interfaceLowestRowInHisBoxsColumns": 356,
+    "interfaceUnderHisPlumesTopPx": -39,
+    "interfacePxInHisBox": 0
+   },
+   "whole": {
+    "file": "Dusk Knight - The knight risen in the upper left corner of a walled map, the interface on, on main f66c178e, sideways phone - 2556x1179.jpg",
+    "bytes": 1399417,
+    "quality": 92
+   }
+  }
+ ],
+ "sheet": {
+  "file": "Dusk Knight - The knight in the upper left corner, the interface on, risen and under the Revive prompt, close looks in the four windows on main f66c178e - 2148x2042.jpg",
+  "bytes": 2105997,
+  "quality": 92
+ }
+}

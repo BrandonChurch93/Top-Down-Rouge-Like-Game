@@ -19,6 +19,9 @@
 // ring in its ink (the STAND-IN of an icon the kit has not cut).
 // IN ITS TRACK'S WELL (SCHEMA.md l.544): a fill whose item names its track (`well`: the track's piece and rect) is
 // shown only inside the well's own shape, where the register gives the track one (`well_mask`).
+// UNDER ITS TRACK'S RIM (row O1446, the dark row along a fill; kit/REQUESTS.md, Q8's ask of Dec 5, 2026): where
+// the track's row holds a rim (src/ui/kit-register.ts `KitPart.rim`) the fill is drawn in a box grown toward the
+// well's walls and the rim over it, both in the one holder and shown inside the grown shape (`rimOver`).
 // MIRRORED (O539): a part whose item carries `flip` is drawn mirrored in its own box, before any `clip` cuts it.
 // BY STROKES: an icon the record draws by strokes in the label's colour (src/ui/icon-strokes.ts: icon.arrow,
 // icon.plus) is drawn from its glyph in the data, where the register has no picture of that name.
@@ -31,10 +34,10 @@ import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
-import { addressOf, addressesOf, codeOf, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
+import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
-import type { Rect } from './window-rule';
+import type { Family, Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
 export const STAND_IN_FACE = 'serif';
@@ -331,10 +334,27 @@ const QUARTER_TURN = Math.PI / 2;
 const SHADOW_STEPS = 12;
 
 /**
+ * THE ROW'S WORD OF ITS WINDOW (the lead's ruling of Dec 4, 2026, 11:30 PM MT: "a row of the kit's register may
+ * carry the word of a window's family, read in kit-register.ts and obeyed by the loader, and such a row is
+ * fetched and decoded in that family alone; a row without the word is as today"). The teller gives the family
+ * of the window the page is drawn in now, or null where it is not known yet. The kit reads it at boot and at
+ * EVERY telling (`Kit.hold`): a row of another family is not asked of the loader, so it is neither fetched nor
+ * decoded, and one held from a family the window has since left is let go at the next telling.
+ * PICKS: a kit given no teller, and one whose teller answers null, loads every row, as before the word (no
+ * painting is ever bare for a family not told); the family is read at a ride's telling and at the time over one
+ * as at the menus', so one rule holds for a painting of any time. NOT DONE HERE: a window that turns between two
+ * tellings (a phone laid on its side at a menu) shows the stand-in of its new family's row until the app tells
+ * the word again; the app tells (src/app, not this file's).
+ */
+export type WindowTeller = () => Family | null;
+
+/**
  * The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a
  * register with nothing, and nothing outside a browser unless `io` is given.
  */
-export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE): Kit {
+export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null): Kit {
+  // THE ROW'S WORD OF ITS WINDOW (`WindowTeller`): the family now, read at boot and at every telling; null where none is told.
+  const family = (): Family | null => (teller === null ? null : teller());
   const textures = new Map<string, Texture>();
   let face = STAND_IN_FACE;
   let stamp = 0;
@@ -359,7 +379,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     coming.set(address, comes);
     return comes;
   };
-  if (io !== null) for (const address of addressesOf(register)) waits.push(load(io, address));
+  if (io !== null) for (const address of addressesOf(register, family())) waits.push(load(io, address));
   if (typeof document !== 'undefined') {
     const display = register.fonts.display;
     if (display !== undefined && typeof FontFace !== 'undefined') {
@@ -391,11 +411,15 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       const turned = word !== at;
       // A RIDE LEFT (`RIDE_LEFT_FREES_SINGLES`): the word turns to the menus' from a ride's time.
       const left = RIDE_LEFT_FREES_SINGLES && turned && word === MENUS && at !== null;
+      // THE MENUS TOLD AT THE MENUS, or first (a window that turned to another family): what the family left
+      // held stays until the new family's has come, so the screen that stands is never drawn without its painting.
+      const stays = left || (word === MENUS && (at === null || at === MENUS));
       at = word;
       if (turned) turns += 1;
       if (io === null) { if (turned) spillAll(); return; }
       // A ride told with no list keeps the pictures of the time over it (the pick at `Kit.hold`).
-      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word));
+      const mine = family();
+      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine));
       // A ride told with its list: the single pictures follow the list, those of it loaded with the rest below.
       if (word === RIDE && asked !== undefined) {
         const list = new Set(asked);
@@ -414,17 +438,17 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; }
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
       };
-      if (!left) await letGo();
+      if (!stays) await letGo();
       // The words of the time before go with its pictures, before the pictures of this time are made.
       if (turned) spillAll();
       await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address)).map((address) => load(io, address)));
-      // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn.
-      if (left) await letGo();
+      // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn. A turn at the menus: the same of the family left.
+      if (stays) await letGo();
       // What the ride before held on the card is the library's to let go again, as it was (`Kit.card`).
       for (const [picture, was] of onCard) if (!picture.destroyed) picture.source.autoGarbageCollect = was;
       onCard.clear();
       if (word === RIDE) {
-        const rides = new Set(heldIn(register, RIDE));
+        const rides = new Set(heldIn(register, RIDE, mine));
         for (const [address, texture] of textures) {
           if (texture.destroyed) continue;
           // What the ride can show, the rows of a ride and the single pictures of its list, stays on the card through it.
@@ -473,9 +497,9 @@ function browserIo(register: KitRegister): KitIo {
 }
 
 let committed: Kit | null = null;
-/** The kit committed in the tree, loaded on its first use. */
-export function committedKit(): Kit {
-  committed ??= kitOf(COMMITTED);
+/** The kit committed in the tree, loaded on its first use; `teller` (heard at that first use alone) tells the family of the page's window (`WindowTeller`). */
+export function committedKit(teller: WindowTeller | null = null): Kit {
+  committed ??= kitOf(COMMITTED, undefined, undefined, teller);
   return committed;
 }
 
@@ -874,8 +898,18 @@ export function wordLabel(item: Item & { kind: 'text' }, face: string): string {
   return JSON.stringify([drawn, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast, spacing, item.unit ?? 0]);
 }
 
-/** A line of the focus ring: the rounded rectangle its middle runs on, and how wide it is drawn. */
-export interface RingLine { rect: Rect; radius: number; width: number }
+/** A line of the focus ring: the rounded rectangle its middle runs on, and how wide it is drawn. With `cut` the corners are cut and not rounded: so far in from each corner along both sides (`octagonOf`). */
+export interface RingLine { rect: Rect; radius: number; width: number; cut?: number }
+
+/** How much a corner's cut grows for each unit its box grows by, so that the cut's line moves out as far as the sides do (compose.py l.1402, `g = 2 - 2 ** 0.5`): plane geometry, no number of the game. */
+const CUT_GROWS = 2 - Math.SQRT2;
+
+/** The eight corners of a box whose four corners are cut at 45 degrees, `cut` in from each corner along both sides (compose.py `octagon`, the same order): x and y in turn, the first right of the top left corner. */
+export function octagonOf(rect: Rect, cut: number): number[] {
+  const c = Math.max(0, cut);
+  const [x0, y0, x1, y1] = [rect.x, rect.y, rect.x + rect.width, rect.y + rect.height];
+  return [x0 + c, y0, x1 - c, y0, x1, y0 + c, x1, y1 - c, x1 - c, y1, x0 + c, y1, x0, y1 - c, x0, y0 + c];
+}
 /**
  * THE TWO LINES OF THE FOCUS RING (the lead's order of Dec 4, 2026, 7:40 PM MT: "the focus ring's dark line of
  * 1 ... as the kit's style has it, drawn by your painter in src/ui/paint.ts from the rectangle and width the
@@ -890,8 +924,15 @@ export interface RingLine { rect: Rect; radius: number; width: number }
  * `round`: the control is a round one (the kit's `50%` of compose.py l.1399: a seal, an ellipse, a ring), and
  * each line turns by half its own shorter side: a circle round a square control. The page says it
  * (`ScreenPainter.show`, the ring's `round`); a rectangle alone does not tell it.
+ * `cut` (the lead's ruling of Dec 4, 2026, 11:12 PM MT, fault 4 of the ring's sheet; compose.py l.1400 to l.1406,
+ * ruling 25 (d): "the focus ring of an element with cut corners is cut with it: the same two lines at the same
+ * distances, each as thick along the cut as along the sides"): the control's own cut, in the units of `focus`,
+ * never more than half its shorter side. Each line's middle is then a box of eight corners, its cut the
+ * control's and what the middle lies outside the control times `CUT_GROWS`; the control is `focus` less what the
+ * page grew it by (the style's offset less half the line: src/app/focus-ring.ts `ringAt`). A cut comes before
+ * `round`, as in the kit (l.1400 is asked first). The page says it (`ScreenPainter.show`, the ring's `cut`).
  */
-export function ringLines(focus: Rect, width: number, round: boolean = false): { gold: RingLine; dark: RingLine & { color: number } } {
+export function ringLines(focus: Rect, width: number, round: boolean = false, cut: number = 0): { gold: RingLine; dark: RingLine & { color: number } } {
   const grown = (by: number): Rect => ({ x: focus.x - by, y: focus.y - by, width: focus.width + by * 2, height: focus.height + by * 2 });
   // The gold's corner is the kit's: its outer edge round by the style's radius, offset and gold_w (compose.py l.1399), in the units of the width given.
   const gold: RingLine = { rect: grown(width), radius: ((styles.focus_ring.radius + styles.focus_ring.offset + styles.focus_ring.gold_w) * width) / styles.focus_ring.gold_w - width / 2, width };
@@ -899,6 +940,13 @@ export function ringLines(focus: Rect, width: number, round: boolean = false): {
   // The dark line's middle: past the gold's outer half and its own inner half.
   const past = width / 2 + line / 2;
   const dark: RingLine & { color: number } = { rect: grown(width + past), radius: gold.radius + past, width: line, color: parsePaint(styles.focus_ring.dark)!.color };
+  if (cut > 0) {
+    // The control: the page's rectangle less what the page grew it by, so the gold's inner edge is the style's offset outside it.
+    const grew = (styles.focus_ring.offset * width) / styles.focus_ring.gold_w - width / 2;
+    const own = Math.min(cut, (Math.min(focus.width, focus.height) - grew * 2) / 2);
+    for (const one of [gold, dark]) one.cut = Math.max(0, own + (focus.x - one.rect.x + grew) * CUT_GROWS);
+    return { gold, dark };
+  }
   if (round) for (const one of [gold, dark]) one.radius = Math.min(one.rect.width, one.rect.height) / 2;
   return { gold, dark };
 }
@@ -946,9 +994,11 @@ export function warmPicture(): Container {
   };
   const inState = thing();
   inState.filters = [new ColorMatrixFilter(), new BlurFilter({ strength: 1 })];
-  const masked = thing();
+  // The thing and its mask are both children of a holder, as `Shaped` holds them: the library lets a child be
+  // added to a Container alone (a Sprite given one makes it warn of a leave it will take away).
+  const masked = new Container();
   const by = thing();
-  masked.addChild(by);
+  masked.addChild(thing(), by);
   masked.addEffect(new AlphaMask({ mask: by }));
   const shape = new Graphics();
   shape.context.batchMode = 'no-batch';
@@ -1022,7 +1072,7 @@ export class ScreenPainter {
    * the ring where a control's tags stand on its edge; game-plan/SCREENS-run.md l.1282, the ring's picture
    * is still to draw): the ring passes under the tags, as the card's own edge does.
    */
-  show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number; /** The control in focus is a round one: the ring is round (`ringLines`). */ round?: boolean } | null, over: readonly Item[] = []): void {
+  show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number; /** The control in focus is a round one: the ring is round (`ringLines`). */ round?: boolean; /** The control in focus has cut corners: its cut, in the units of `focus` (`ringLines`). */ cut?: number } | null, over: readonly Item[] = []): void {
     this.shown = [composed, focus, ring, over];
     const laid = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length]);
     // What the page says of the ring is a part of the drawing: another width, or none, round the same control is drawn again.
@@ -1052,10 +1102,13 @@ export class ScreenPainter {
     if (composed === null) { this.drain(); this.spill(laid); return; }
     this.lay(composed.items);
     if (focus !== null && ring !== null) {
-      const { gold, dark } = ringLines(focus, ring.width, ring.round === true);
+      const { gold, dark } = ringLines(focus, ring.width, ring.round === true, ring.cut ?? 0);
       const f = new Graphics();
-      if (dark.width > 0) f.roundRect(dark.rect.x, dark.rect.y, dark.rect.width, dark.rect.height, dark.radius).stroke({ color: dark.color, width: dark.width });
-      f.roundRect(gold.rect.x, gold.rect.y, gold.rect.width, gold.rect.height, gold.radius).stroke({ color: ring.color, width: gold.width });
+      // A line's middle: a box of eight corners where the control is cut (mitred, so the line is as thick along the cut as along the sides), else a rounded box.
+      const trace = (line: RingLine): Graphics => (line.cut !== undefined ? f.poly(octagonOf(line.rect, line.cut), true) : f.roundRect(line.rect.x, line.rect.y, line.rect.width, line.rect.height, line.radius));
+      const join = (line: RingLine): { join?: 'miter' } => (line.cut !== undefined ? { join: 'miter' } : {});
+      if (dark.width > 0) trace(dark).stroke({ color: dark.color, width: dark.width, ...join(dark) });
+      trace(gold).stroke({ color: ring.color, width: gold.width, ...join(gold) });
       this.root.addChild(f);
       this.lay(over);
     }
@@ -1065,7 +1118,8 @@ export class ScreenPainter {
 
   /**
    * The items in their order: the shapes that follow one another share one Graphics; a word or a painted part
-   * stands between, and so does an item that carries a `clip`, alone in its holder (`Cut`). The items that follow
+   * stands between, and so does an item that carries a `clip`, alone in its holder (`Cut`), and one that carries
+   * a `turn`, alone in its (`turned`; K2 of O1280). The items that follow
    * one another with one window's `fade` are laid so in that window's holder (`Faded`), under its one mask.
    */
   private lay(items: readonly Item[]): void {
@@ -1080,12 +1134,16 @@ export class ScreenPainter {
       into = row ?? this.root;
       g = null;
     };
-    const add = (item: Item, made: readonly Container[]): void => {
+    const add = (item: Item, made: readonly Container[], rim: Rimmed | null = null): void => {
       g = null;
       const shape = item.kind !== 'text' ? this.wellOver(item) : null;
-      const inWell = shape !== null ? [new Shaped(shape, made)] : made;
+      // Under a rim the fill and the rim are drawn whole and the shape carries the fill's strength: the canvas
+      // multiplies the holder by the shape's alpha, so the two are made clear as one picture (a fill made clear
+      // alone under a whole rim, or each made clear by itself, shows the track's dark row by the share it is clear).
+      if (shape !== null && rim !== null) shape.alpha = item.alpha;
+      const inWell = shape !== null ? [new Shaped(shape, rim !== null ? [...made, rim.over()] : made)] : made;
       const flipped = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, inWell)] : inWell;
-      const drawn = item.kind !== 'text' && item.turn !== undefined ? [turned(item.rect, item.turn, flipped)] : flipped;
+      const drawn = item.turn !== undefined ? [turned(item.about ?? { x: item.rect.x + item.rect.width / 2, y: item.rect.y + item.rect.height / 2 }, item.turn, flipped)] : flipped;
       if (item.clip !== undefined) into.addChild(new Cut(item.clip, drawn));
       else for (const one of drawn) into.addChild(one);
     };
@@ -1100,12 +1158,15 @@ export class ScreenPainter {
       // A ground that fades round a middle: its own picture, made of bytes.
       if (item.kind === 'rect' && item.glow !== undefined) { add(item, [this.glow(item.rect, item.glow, item.alpha)]); continue; }
       if ((item.kind === 'rect' || item.kind === 'ellipse') && item.wash !== undefined) { add(item, [this.glow(item.rect, item.wash, item.alpha)]); continue; }
-      const painted = item.kind === 'rect' ? this.painted(item) : null;
-      if (painted !== null) { add(item, painted); continue; }
+      // A fill under its track's rim is painted whole in its grown box; the rim goes into its holder with it.
+      const rim = item.kind === 'rect' ? this.rimOver(item) : null;
+      const painted = item.kind === 'rect' ? this.painted(rim !== null ? { ...item, rect: rim.rect, alpha: 1 } : item) : null;
+      if (painted !== null) { add(item, painted, rim); continue; }
       // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
       const stroked = item.kind === 'rect' ? this.stroked(item, items[i + 1]) : null;
       if (stroked !== null) { add(item, [stroked.drawn]); if (stroked.ring) i += 1; continue; }
-      if (item.clip !== undefined) {
+      // A plain shape that is cut or turned is drawn alone: a Graphics shared with its neighbours takes neither.
+      if (item.clip !== undefined || item.turn !== undefined) {
         const own = new Graphics();
         shape(own, item);
         add(item, [own]);
@@ -1364,16 +1425,49 @@ export class ScreenPainter {
     }
   }
 
-  /** The shape of the well of the track a fill names, laid over the track, or null: no track named, no shape in the register, its picture not loaded. */
+  /**
+   * The shape of the well of the track a fill names, laid over the track, or null: no track named, no shape in
+   * the register, its picture not loaded. A track with a rim has a grown shape, which is the rim's to cover: it
+   * is laid only while the rim's picture is loaded too, else a fill would stand over the track's edge.
+   */
   private wellOver(item: Item): Container | null {
     const track = trackOf(item);
     if (track === undefined) return null;
     const laid = wellShape(this.kit.register, track.piece, track.rect);
     const texture = laid === null ? undefined : this.kit.texture(laid.address);
-    if (laid === null || texture === undefined) return null;
+    const rim = rimOf(this.kit.register, track.piece, track.rect);
+    if (laid === null || texture === undefined || (rim !== null && this.kit.texture(rim.address) === undefined)) return null;
     const shape = pictureOf(laid, texture);
     shape.label = `${laid.part}:well`;
     return shape;
+  }
+
+  /**
+   * A fill under its track's rim (row O1446; src/ui/kit-register.ts `fillUnder`, `rimOf`), or null: no track
+   * named, a track with no rim, an empty fill, or the rim's or the grown shape's picture not loaded (the fill is
+   * then drawn as before). `rect`: the box the fill is painted in. `over`: the rim, made when the fill has been
+   * painted: the track's own laying with the rim's picture, the last thing drawn in the fill's holder; where the
+   * fill ends short of the well's wall the rim is shown no farther than the fill (`Cut`), so both end at the one
+   * place and the track stands alone beyond it.
+   */
+  private rimOver(item: Item): Rimmed | null {
+    const track = trackOf(item);
+    if (track === undefined) return null;
+    const under = fillUnder(this.kit.register, track.piece, track.rect, item.rect);
+    const laid = under === null ? null : rimOf(this.kit.register, track.piece, track.rect);
+    const shape = laid === null ? null : wellShape(this.kit.register, track.piece, track.rect);
+    if (under === null || laid === null || shape === null) return null;
+    const texture = this.kit.texture(laid.address);
+    if (texture === undefined || this.kit.texture(shape.address) === undefined) return null;
+    const whole = sameBox(under.span, boxOf(laid));
+    return {
+      rect: under.rect,
+      over: () => {
+        const rim = pictureOf(laid, texture);
+        rim.label = `${laid.part}:rim`;
+        return whole ? rim : new Cut(under.span, [rim]);
+      },
+    };
   }
 
   /**
@@ -1611,6 +1705,15 @@ function pictureOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>, texture:
   return part;
 }
 
+/** A fill under its track's rim, for the painter (`ScreenPainter.rimOver`): the box the fill is painted in, and the rim to lay over it. */
+interface Rimmed { rect: Rect; over(): Container }
+
+/** The box a laid picture covers on the canvas. */
+function boxOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>): Rect {
+  return laid.kind === 'slices' ? { x: laid.x, y: laid.y, width: laid.width * laid.scale, height: laid.height * laid.scale } : { x: laid.x, y: laid.y, width: laid.width, height: laid.height };
+}
+const sameBox = (a: Rect, b: Rect): boolean => a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
+
 /** The pictures of a part mirrored in its own box: left to right ('h') or top to bottom ('v'). */
 function mirrored(rect: Rect, flip: 'h' | 'v', drawn: readonly Container[]): Container {
   const holder = new Container();
@@ -1621,15 +1724,17 @@ function mirrored(rect: Rect, flip: 'h' | 'v', drawn: readonly Container[]): Con
 }
 
 /**
- * The pictures of an item turned about the middle of its box, by degrees clockwise on the screen (compose.ts
- * `turn`, a layout's `rotate`); an item mirrored too is mirrored first and the mirrored holder turned.
+ * The pictures of an item turned about a point, by degrees clockwise on the screen (compose.ts `turn`, a
+ * layout's `rotate`): the point the item names (`about`: the middle of the turned element that holds it), else
+ * the middle of its own box; a word is turned as any other item. An item mirrored too is mirrored first and
+ * the mirrored holder turned.
  */
-function turned(rect: Rect, degrees: number, drawn: readonly Container[]): Container {
+function turned(about: { x: number; y: number }, degrees: number, drawn: readonly Container[]): Container {
   const holder = new Container();
   holder.label = `turn:${degrees}`;
   for (const one of drawn) holder.addChild(one);
-  holder.pivot.set(rect.x + rect.width / 2, rect.y + rect.height / 2);
-  holder.position.set(rect.x + rect.width / 2, rect.y + rect.height / 2);
+  holder.pivot.set(about.x, about.y);
+  holder.position.set(about.x, about.y);
   holder.angle = degrees;
   return holder;
 }
@@ -1647,7 +1752,31 @@ function standIn(box: Item & { kind: 'rect' }, icon: Beside): Graphics {
   return g;
 }
 
+/**
+ * A line of the layouts (compose.ts `Line`; K3 of O1280): one stroke from its first point to its second, as
+ * thick as told, with the ends told; a dashed one is its dashes from the first point on, each as long as told
+ * with the gap told between, the last no further than the second point (the record's `stroke-dasharray`:
+ * research/round7/compose/compose.py l.1259 on). No box is drawn.
+ */
+function stroke(g: Graphics, item: Item & { kind: 'rect' | 'ellipse' | 'ring' }, line: NonNullable<(Item & { kind: 'rect' })['line']>): void {
+  if (item.stroke === null || item.strokeW <= 0) return;
+  const { from, to } = line;
+  const length = Math.hypot(to.x - from.x, to.y - from.y);
+  const [on, off] = line.dash ?? [];
+  if (on === undefined || on <= 0 || length <= 0) g.moveTo(from.x, from.y).lineTo(to.x, to.y);
+  else {
+    const step = on + Math.max(0, off ?? on);
+    const way = { x: (to.x - from.x) / length, y: (to.y - from.y) / length };
+    for (let i = 0; i < Math.ceil(length / step); i += 1) {
+      const [a, b] = [i * step, Math.min(length, i * step + on)];
+      g.moveTo(from.x + way.x * a, from.y + way.y * a).lineTo(from.x + way.x * b, from.y + way.y * b);
+    }
+  }
+  g.stroke({ color: item.stroke.color, alpha: item.stroke.alpha * item.alpha, width: item.strokeW, cap: line.cap });
+}
+
 function shape(g: Graphics, item: Item & { kind: 'rect' | 'ellipse' | 'ring' }): void {
+  if (item.line !== undefined) { stroke(g, item, item.line); return; }
   const r = item.rect;
   if (r.width <= 0 || r.height <= 0) return;
   if (item.kind === 'rect') {

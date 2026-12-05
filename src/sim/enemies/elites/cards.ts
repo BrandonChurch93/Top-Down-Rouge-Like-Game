@@ -10,7 +10,7 @@ import { atan2, cos, hypot, sin } from '../../../core/math';
 import { proseNumber, settingNumber } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import { shapeBox } from '../../contract/index';
-import type { AnyShape, BoxShape, DamageClass, Enemy, HazardClip, Shape, State, Vec } from '../../contract/index';
+import type { AnyShape, BoxShape, DamageClass, Enemy, HazardClip, NeutralMarkKind, Shape, State, Vec } from '../../contract/index';
 import { eliteClass, eliteHas, eliteNumber, eliteTrimOf } from './reads';
 import type { Trim } from './reads';
 
@@ -99,6 +99,13 @@ export interface Mark {
    * second shape.
    */
   clip?: HazardClip;
+  /**
+   * The look of a mark that never hurts (`cls` null), a word of the contract's neutral families (R71,
+   * ../../contract/types.ts, NEUTRAL_MARK_KINDS: "the maker of a hazard with an effect writes `mark` with one
+   * of these words and the shape that is drawn"): ../play `lay` prints it as Hazard.mark beside the effect
+   * 'none'. Absent: the mark is laid with no word and is drawn "plain in the neutral family", as before.
+   */
+  neutral?: NeutralMarkKind;
   make(l: Lock): Laid;
 }
 
@@ -514,6 +521,7 @@ interface MarkInit {
   ends?: number;
   asks?: boolean;
   clip?: HazardClip;
+  neutral?: NeutralMarkKind;
   make(l: Lock): Laid;
 }
 /** The one word of the walls' clip (the contract's HAZARD_CLIPS). */
@@ -521,7 +529,7 @@ const WALLS: HazardClip = 'walls';
 /** A mark's time of harm that is its impact alone: the hazard is live for the one step it lands on (../play `lay`). */
 const IMPACT = 0;
 function mark(m: MarkInit): Mark {
-  return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, ends: m.ends ?? 0, ...(m.asks ? { asks: true } : {}), ...(m.clip ? { clip: m.clip } : {}), make: m.make };
+  return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, ends: m.ends ?? 0, ...(m.asks ? { asks: true } : {}), ...(m.clip ? { clip: m.clip } : {}), ...(m.neutral ? { neutral: m.neutral } : {}), make: m.make };
 }
 
 /**
@@ -650,14 +658,18 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     };
   };
 
-  /** A rally: a neutral ring for the tell, the link at the strike's first tick. */
-  const rallyCard = (h: string, line: number, who: Whom, targets: number, seconds: number, speedOnly: boolean, other: number, forms: string, waits: string[], zone = false, refreshKey = '', pushCap: number | null = null): void => {
+  /**
+   * A rally: a neutral ring for the tell, the link at the strike's first tick. `look`: the contract's word for
+   * the ring's printed footprint (`Mark.neutral`), where the card's ring is one of the plan's neutral looks;
+   * null: no word, the ring is drawn plain in the neutral family as before.
+   */
+  const rallyCard = (h: string, line: number, who: Whom, targets: number, seconds: number, speedOnly: boolean, other: number, forms: string, waits: string[], zone = false, refreshKey = '', pushCap: number | null = null, look: NeutralMarkKind | null = null): void => {
     const n = (k: string): number => eliteNumber(h, k);
     add({
       heading: h, line, form: 'rally', forms, waits, stays: zone ? ticks(seconds) : 0,
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
-        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
+        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, ...(look ? { neutral: look } : {}), make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
       rally: { who, reach: n('reach_L'), targets, ticks: ticks(seconds), speedOnly, refresh: refreshKey ? ticks(n(refreshKey)) : 0, pushCap },
       when: (look) => (look.regulars(n('range_L'), who).length > 0 && (other < 0 || look.cool(other)) ? look.lock() : null),
@@ -691,8 +703,13 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   // 1. Ironclad Captain (l.32). Both cards are read by name from the view.
   {
     const h = 'Shield-Wall Rally, Ironclad Captain';
+    // The ring of its tell is the plan's neutral aura: "No red danger mark. Broken warm bone-gold circle,
+    // radius 3.00 L" (l.43), "broken bone-gold aura ring locks at 3.00 L" (l.44), "Bone-gold aura 3.00 L, 0.90 s,
+    // buff" (l.568), and its base's "None; broken neutral aura" (ENEMIES-behaviours.md l.784, l.785). The
+    // contract's word for it is 'aura' (R71, NEUTRAL_MARK_KINDS: "ENEMIES-elites.md l.568, the Captain's rally
+    // aura"); the lead's order of Dec 5, 2026, 4:20 AM MT.
     rallyCard(h, 40, WALKERS, proseNumber('CaptainRallyTargets'), eliteNumber(h, 'CaptainRallyDuration_s'), false, -1, 'rally',
-      ['the link on the bodies it reaches (l.45): host.link, the module keeps it and the push cap it is handed'], false, '', proseNumber('CaptainBraceKnockback'));
+      ['the link on the bodies it reaches (l.45): host.link, the module keeps it and the push cap it is handed'], false, '', proseNumber('CaptainBraceKnockback'), 'aura');
     // "Level 6 veteran trim adds Backhand Follow-Through: if the rider remains inside 1.90 L at the end of S4 and
     // a safe route holds, Captain skips straight to a fresh 0.80 s tell ..., then sweeps a narrower 1.90 L,
     // 70-degree Cone (Hit once, 0.14 s, 4 Strike keys) before entering an extended 0.90 s unguarded Recovery" (l.60).

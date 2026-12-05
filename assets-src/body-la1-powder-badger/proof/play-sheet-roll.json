@@ -1,0 +1,73 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Powder-Badger at play, roll, wide window, the frames of the game at 100 percent and 300 - 2640x2196.jpg",
+ "bytes": 2028616,
+ "main": "5c6048991dc6201c6fff1fdd63265e876e0c529c",
+ "clip": {
+  "clip": "out/work/giants/pb/clip",
+  "window": "wide",
+  "width": 1920,
+  "height": 1080,
+  "frames": 258,
+  "perSecond": 60,
+  "fromStep": 13318,
+  "painter": "rules",
+  "phases": [
+   {
+    "frame": 0,
+    "now": "rest "
+   },
+   {
+    "frame": 11,
+    "now": "tell Bo2"
+   },
+   {
+    "frame": 83,
+    "now": "strike Bo2"
+   },
+   {
+    "frame": 216,
+    "now": "recovery Bo2"
+   },
+   {
+    "frame": 252,
+    "now": "rest "
+   }
+  ],
+  "stepsTheRulesStood": 0
+ },
+ "framesAt100": [
+  2,
+  12,
+  36,
+  60,
+  84,
+  96,
+  104,
+  120,
+  150,
+  180,
+  210,
+  217,
+  229,
+  241,
+  253,
+  257
+ ],
+ "framesAt300": [
+  14,
+  40,
+  66,
+  90,
+  150,
+  220,
+  232,
+  244
+ ],
+ "replay": "out/work/giants/pb/la1-5-none-seed-0-wide.json",
+ "moment": [
+  "tell",
+  "Bo2",
+  "0.9"
+ ],
+ "factsSha256": "0682a9bb2cff8b48bfd00400b927fd0c9060abd2aecb121ebf5ff9a5bd756847"
+}

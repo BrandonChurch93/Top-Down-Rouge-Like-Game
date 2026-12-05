@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LEDGER, ledgerText, measure } from '../../src/app/doorways/picture-memory.mjs';
-import { FORECAST, MEASURED, UNKNOWN, forecastLines, forecastOfLand, lookOf, planOfLand } from '../../src/app/doorways/picture-forecast.mjs';
+import { FORECAST, KINDS, MEASURED, UNKNOWN, forecastLines, forecastOfLand, lookOf, planOfLand } from '../../src/app/doorways/picture-forecast.mjs';
 
 // The file's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on
 // the runner's default): this file reads a pack and the carried data.
@@ -72,6 +72,21 @@ describe('the forecast of a land whole in the ledger of picture memory', () => {
     expect(of('Yak', 'boss')).toMatchObject({ label: FORECAST, frames: 2, low: 4800, high: 4800, flashLow: 2400, flashHigh: 2400, like: ['Ox'] });
     // The lord has no kind of his own in a pack: he is forecast from the bosses, at the lord's drawn length.
     expect(of('Lord Zed', 'lord')).toMatchObject({ label: FORECAST, frames: 2, low: 19200, high: 19200, like: ['Ox'] });
+  }, OWN_MS);
+
+  it('a lord the pack holds is found by his look, which carries the form of a boss (as the Siege-Breaker Ogre is found), and is MEASURED', () => {
+    // The sheets' builder's mail of Dec 5, 2026, 9:26 AM MT: Castellan Vane's row of the pack reads the form `boss`.
+    const lorded = structuredClone(pack) as typeof pack & { parts: Record<string, { sizeL: number }>; frames: Record<string, unknown> };
+    lorded.parts['body-zz-lord-zed'] = { sizeL: 6 };
+    lorded.frames['body-zz-lord-zed/move-1'] = frame(60, 40);
+    lorded.frames['body-zz-lord-zed/flash-move-1'] = frame(60, 40);
+    lorded.looks.push({ kind: 'enemy', look: lookOf('ZZ', 'Lord Zed'), form: KINDS.boss, part: 'body-zz-lord-zed' });
+    const g = forecastOfLand(lorded, plan);
+    expect(KINDS.lord).toBe(KINDS.boss);
+    expect(g.bodies.find((b) => b.name === 'Lord Zed' && b.kind === 'lord')).toMatchObject({ label: MEASURED, part: 'body-zz-lord-zed', frames: 2, low: 19200, high: 19200, flashLow: 9600, flashHigh: 9600, packLengthL: 6 });
+    // The bosses stay as they were: the lord is no boss of the plan's list, and a boss the pack lacks is still forecast from the bosses alone.
+    expect(g.bodies.find((b) => b.name === 'Yak' && b.kind === 'boss')).toMatchObject({ label: FORECAST, like: ['Ox'] });
+    expect(g.bodies.filter((b) => b.label === MEASURED)).toHaveLength(lorded.looks.filter((l) => l.kind === 'enemy').length);
   }, OWN_MS);
 
   it('where the pack holds two of a kind, the forecast is a span: from the least share of its square to the most, at the mean of the frames', () => {

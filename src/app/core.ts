@@ -21,7 +21,9 @@ import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
 import { barMemoAtStart, barOwedNow, viewInputOf, windowView } from '../ui/hud-top';
 import type { BarKind, BarMemo } from '../ui/hud-top';
-import { changeAsksPause, layoutWindow } from '../ui/window-rule';
+import { changeAsksPause, layoutWindow, layoutWindowAs } from '../ui/window-rule';
+import type { Family } from '../ui/window-rule';
+import type { FormsState } from './forms';
 import type { WindowLayout } from '../ui/window-rule';
 import { windowRestS, windowSideChangeShare } from './open';
 import { buildModules, createSim, frame, frameRules } from './rules';
@@ -91,6 +93,14 @@ export interface CoreOptions {
    * O1357): its rows lie over the road's own. Absent in the plain build, and then the road is the road.
    */
   review?: ReviewDoor | null;
+  /**
+   * How the layouts a ride can show stand for a family at the Text size (src/app/forms.ts; row O1392, the lead's
+   * order of Dec 5, 2026, 2:05 AM MT, point 2: "a change of family inside a ride (a phone turned) never kills
+   * it: the other family's layouts are loaded when the turn comes and the ride waits on them drawn, and if they
+   * do not come the ride keeps the family it has"). `now`: asked at the turn itself, and they are asked for.
+   * Absent (Node, a tool): every family's layouts are held.
+   */
+  forms?: ((family: Family, textPct: number, now: boolean) => FormsState) | null;
 }
 
 /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */
@@ -404,6 +414,8 @@ export function createCore(options: CoreOptions): Core {
   let carry = 0;
   let oneSeed: number | null = null;
   let relay: { spec: WindowSpec; stepsLeft: number } | null = null;
+  /** How a family's layouts stand at the Text size (CoreOptions.forms); with no page asked, held. */
+  const formsOf = (family: Family, now: boolean): FormsState => options.forms?.(family, store.textSizePct(), now) ?? 'held';
   /** A Skip pressed on a chest's reveal that the rules have not taken yet. */
   let skipOwed = false;
   /** While the step of `away` runs: where its checkpoint's reason is kept, in place of the save's `checkpoint`. */
@@ -1268,10 +1280,11 @@ export function createCore(options: CoreOptions): Core {
     return control === BACK ? back() : 'none';
   }
 
-  function applyWindow(spec: WindowSpec): void {
+  /** The window laid. `keep`: laid as that family, the one the ride has, where the window's own family's layouts did not come (O1392, point 2). */
+  function applyWindow(spec: WindowSpec, keep?: Family): void {
     const before = lay;
     win = spec;
-    lay = layoutWindow(win);
+    lay = keep === undefined ? layoutWindow(win) : layoutWindowAs(win, keep);
     if (sim === null || sim.state.run.end !== null) return;
     held.push(viewInput());
     held.push({ type: 'thaw' });
@@ -1290,7 +1303,15 @@ export function createCore(options: CoreOptions): Core {
       return false;
     }
     if (relay !== null) {
-      if (relay.stepsLeft <= 0) { const spec = relay.spec; relay = null; applyWindow(spec); } else relay.stepsLeft -= 1;
+      if (relay.stepsLeft > 0) relay.stepsLeft -= 1;
+      else {
+        // O1392, point 2: the rest is over. A window of another family is laid when that family's layouts are
+        // held; while they are on their way the ride waits, frozen and drawn as it stands; where they did not
+        // come the window is laid as the family the ride has.
+        const family = layoutWindow(relay.spec).family;
+        const forms = family === lay.family ? 'held' : formsOf(family, false);
+        if (forms !== 'coming') { const spec = relay.spec; relay = null; applyWindow(spec, forms === 'held' ? undefined : lay.family); }
+      }
     }
     const tick = state.run.gateTick;
     const bodies: InputBody[] = [];
@@ -1549,6 +1570,9 @@ export function createCore(options: CoreOptions): Core {
       // LR515 (h): the run freezes at once; after the rest the window is laid again. A change during the rest starts the rest again.
       if (relay === null) held.push({ type: 'freeze' });
       relay = { spec, stepsLeft: Math.round(windowRestS() * data.stepHz) };
+      // O1392, point 2: "the other family's layouts are loaded when the turn comes": asked for now, through the rest.
+      const family = layoutWindow(spec).family;
+      if (family !== lay.family) formsOf(family, true);
     },
     setTextSize(pct) {
       store.setTextSizePct(pct);

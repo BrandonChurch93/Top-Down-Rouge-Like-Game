@@ -1,0 +1,212 @@
+{
+ "made_by": [
+  "cut-keys.py",
+  "derive.py"
+ ],
+ "files": {
+  "assets-src/body-la1-siege-sapper/keys/arrival-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_arrival.png",
+   "sha256": "a1d4df2c4c51edfdc1ab49667e5ed4ee037eb71b90d1b37e78c5d9ba80780aac"
+  },
+  "assets-src/body-la1-siege-sapper/edge/arrival-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_arrival.png",
+   "sha256": "a1d4df2c4c51edfdc1ab49667e5ed4ee037eb71b90d1b37e78c5d9ba80780aac"
+  },
+  "assets-src/body-la1-siege-sapper/flash/arrival-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_arrival.png",
+   "sha256": "a1d4df2c4c51edfdc1ab49667e5ed4ee037eb71b90d1b37e78c5d9ba80780aac"
+  },
+  "assets-src/body-la1-siege-sapper/keys/arrival-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_arrival.png",
+   "sha256": "a1d4df2c4c51edfdc1ab49667e5ed4ee037eb71b90d1b37e78c5d9ba80780aac"
+  },
+  "assets-src/body-la1-siege-sapper/edge/arrival-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_arrival.png",
+   "sha256": "a1d4df2c4c51edfdc1ab49667e5ed4ee037eb71b90d1b37e78c5d9ba80780aac"
+  },
+  "assets-src/body-la1-siege-sapper/flash/arrival-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_arrival.png",
+   "sha256": "a1d4df2c4c51edfdc1ab49667e5ed4ee037eb71b90d1b37e78c5d9ba80780aac"
+  },
+  "assets-src/body-la1-siege-sapper/keys/arrival-3.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_arrival.png",
+   "sha256": "a1d4df2c4c51edfdc1ab49667e5ed4ee037eb71b90d1b37e78c5d9ba80780aac"
+  },
+  "assets-src/body-la1-siege-sapper/edge/arrival-3.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_arrival.png",
+   "sha256": "a1d4df2c4c51edfdc1ab49667e5ed4ee037eb71b90d1b37e78c5d9ba80780aac"
+  },
+  "assets-src/body-la1-siege-sapper/flash/arrival-3.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_arrival.png",
+   "sha256": "a1d4df2c4c51edfdc1ab49667e5ed4ee037eb71b90d1b37e78c5d9ba80780aac"
+  },
+  "assets-src/body-la1-siege-sapper/keys/death-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_death.png",
+   "sha256": "ed6a313e3b6e33ac58dafa72673008888d486e92cf33c6e3a7e217d344824a29"
+  },
+  "assets-src/body-la1-siege-sapper/edge/death-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_death.png",
+   "sha256": "ed6a313e3b6e33ac58dafa72673008888d486e92cf33c6e3a7e217d344824a29"
+  },
+  "assets-src/body-la1-siege-sapper/flash/death-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_death.png",
+   "sha256": "ed6a313e3b6e33ac58dafa72673008888d486e92cf33c6e3a7e217d344824a29"
+  },
+  "assets-src/body-la1-siege-sapper/keys/death-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_death.png",
+   "sha256": "ed6a313e3b6e33ac58dafa72673008888d486e92cf33c6e3a7e217d344824a29"
+  },
+  "assets-src/body-la1-siege-sapper/edge/death-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_death.png",
+   "sha256": "ed6a313e3b6e33ac58dafa72673008888d486e92cf33c6e3a7e217d344824a29"
+  },
+  "assets-src/body-la1-siege-sapper/flash/death-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_death.png",
+   "sha256": "ed6a313e3b6e33ac58dafa72673008888d486e92cf33c6e3a7e217d344824a29"
+  },
+  "assets-src/body-la1-siege-sapper/keys/death-3.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_death.png",
+   "sha256": "ed6a313e3b6e33ac58dafa72673008888d486e92cf33c6e3a7e217d344824a29"
+  },
+  "assets-src/body-la1-siege-sapper/edge/death-3.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_death.png",
+   "sha256": "ed6a313e3b6e33ac58dafa72673008888d486e92cf33c6e3a7e217d344824a29"
+  },
+  "assets-src/body-la1-siege-sapper/flash/death-3.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_death.png",
+   "sha256": "ed6a313e3b6e33ac58dafa72673008888d486e92cf33c6e3a7e217d344824a29"
+  },
+  "assets-src/body-la1-siege-sapper/keys/hit-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_idlehit.png",
+   "sha256": "0c6773473f495bbc556659b1242c0d12a7701839a4ac4f440ffbe7ff6572014d"
+  },
+  "assets-src/body-la1-siege-sapper/edge/hit-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_idlehit.png",
+   "sha256": "0c6773473f495bbc556659b1242c0d12a7701839a4ac4f440ffbe7ff6572014d"
+  },
+  "assets-src/body-la1-siege-sapper/flash/hit-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_idlehit.png",
+   "sha256": "0c6773473f495bbc556659b1242c0d12a7701839a4ac4f440ffbe7ff6572014d"
+  },
+  "assets-src/body-la1-siege-sapper/keys/hit-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_idlehit.png",
+   "sha256": "0c6773473f495bbc556659b1242c0d12a7701839a4ac4f440ffbe7ff6572014d"
+  },
+  "assets-src/body-la1-siege-sapper/edge/hit-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_idlehit.png",
+   "sha256": "0c6773473f495bbc556659b1242c0d12a7701839a4ac4f440ffbe7ff6572014d"
+  },
+  "assets-src/body-la1-siege-sapper/flash/hit-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_idlehit.png",
+   "sha256": "0c6773473f495bbc556659b1242c0d12a7701839a4ac4f440ffbe7ff6572014d"
+  },
+  "assets-src/body-la1-siege-sapper/keys/idle-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_idlehit.png",
+   "sha256": "0c6773473f495bbc556659b1242c0d12a7701839a4ac4f440ffbe7ff6572014d"
+  },
+  "assets-src/body-la1-siege-sapper/edge/idle-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_idlehit.png",
+   "sha256": "0c6773473f495bbc556659b1242c0d12a7701839a4ac4f440ffbe7ff6572014d"
+  },
+  "assets-src/body-la1-siege-sapper/flash/idle-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_idlehit.png",
+   "sha256": "0c6773473f495bbc556659b1242c0d12a7701839a4ac4f440ffbe7ff6572014d"
+  },
+  "assets-src/body-la1-siege-sapper/keys/idle-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_idlehit.png",
+   "sha256": "0c6773473f495bbc556659b1242c0d12a7701839a4ac4f440ffbe7ff6572014d"
+  },
+  "assets-src/body-la1-siege-sapper/edge/idle-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_idlehit.png",
+   "sha256": "0c6773473f495bbc556659b1242c0d12a7701839a4ac4f440ffbe7ff6572014d"
+  },
+  "assets-src/body-la1-siege-sapper/flash/idle-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t1_idlehit.png",
+   "sha256": "0c6773473f495bbc556659b1242c0d12a7701839a4ac4f440ffbe7ff6572014d"
+  },
+  "assets-src/body-la1-siege-sapper/keys/move-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_move.png",
+   "sha256": "4aa44288c1a5d9086c0070ce841f932f47a7a93591309efe525fcd01821790c5"
+  },
+  "assets-src/body-la1-siege-sapper/edge/move-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_move.png",
+   "sha256": "4aa44288c1a5d9086c0070ce841f932f47a7a93591309efe525fcd01821790c5"
+  },
+  "assets-src/body-la1-siege-sapper/flash/move-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_move.png",
+   "sha256": "4aa44288c1a5d9086c0070ce841f932f47a7a93591309efe525fcd01821790c5"
+  },
+  "assets-src/body-la1-siege-sapper/keys/move-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_move.png",
+   "sha256": "4aa44288c1a5d9086c0070ce841f932f47a7a93591309efe525fcd01821790c5"
+  },
+  "assets-src/body-la1-siege-sapper/edge/move-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_move.png",
+   "sha256": "4aa44288c1a5d9086c0070ce841f932f47a7a93591309efe525fcd01821790c5"
+  },
+  "assets-src/body-la1-siege-sapper/flash/move-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_move.png",
+   "sha256": "4aa44288c1a5d9086c0070ce841f932f47a7a93591309efe525fcd01821790c5"
+  },
+  "assets-src/body-la1-siege-sapper/keys/move-3.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_move.png",
+   "sha256": "4aa44288c1a5d9086c0070ce841f932f47a7a93591309efe525fcd01821790c5"
+  },
+  "assets-src/body-la1-siege-sapper/edge/move-3.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_move.png",
+   "sha256": "4aa44288c1a5d9086c0070ce841f932f47a7a93591309efe525fcd01821790c5"
+  },
+  "assets-src/body-la1-siege-sapper/flash/move-3.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_move.png",
+   "sha256": "4aa44288c1a5d9086c0070ce841f932f47a7a93591309efe525fcd01821790c5"
+  },
+  "assets-src/body-la1-siege-sapper/keys/move-4.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_move.png",
+   "sha256": "4aa44288c1a5d9086c0070ce841f932f47a7a93591309efe525fcd01821790c5"
+  },
+  "assets-src/body-la1-siege-sapper/edge/move-4.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_move.png",
+   "sha256": "4aa44288c1a5d9086c0070ce841f932f47a7a93591309efe525fcd01821790c5"
+  },
+  "assets-src/body-la1-siege-sapper/flash/move-4.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_move.png",
+   "sha256": "4aa44288c1a5d9086c0070ce841f932f47a7a93591309efe525fcd01821790c5"
+  },
+  "assets-src/body-la1-siege-sapper/keys/windup-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_windup.png",
+   "sha256": "cbabe09ee319f6acb521faa0877bf989de56bc894e80b54ee0a7a0cfea07c580"
+  },
+  "assets-src/body-la1-siege-sapper/edge/windup-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_windup.png",
+   "sha256": "cbabe09ee319f6acb521faa0877bf989de56bc894e80b54ee0a7a0cfea07c580"
+  },
+  "assets-src/body-la1-siege-sapper/flash/windup-1.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_windup.png",
+   "sha256": "cbabe09ee319f6acb521faa0877bf989de56bc894e80b54ee0a7a0cfea07c580"
+  },
+  "assets-src/body-la1-siege-sapper/keys/windup-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_windup.png",
+   "sha256": "cbabe09ee319f6acb521faa0877bf989de56bc894e80b54ee0a7a0cfea07c580"
+  },
+  "assets-src/body-la1-siege-sapper/edge/windup-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_windup.png",
+   "sha256": "cbabe09ee319f6acb521faa0877bf989de56bc894e80b54ee0a7a0cfea07c580"
+  },
+  "assets-src/body-la1-siege-sapper/flash/windup-2.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_windup.png",
+   "sha256": "cbabe09ee319f6acb521faa0877bf989de56bc894e80b54ee0a7a0cfea07c580"
+  },
+  "assets-src/body-la1-siege-sapper/keys/windup-3.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_windup.png",
+   "sha256": "cbabe09ee319f6acb521faa0877bf989de56bc894e80b54ee0a7a0cfea07c580"
+  },
+  "assets-src/body-la1-siege-sapper/edge/windup-3.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_windup.png",
+   "sha256": "cbabe09ee319f6acb521faa0877bf989de56bc894e80b54ee0a7a0cfea07c580"
+  },
+  "assets-src/body-la1-siege-sapper/flash/windup-3.png": {
+   "original": "assets-src/body-la1-siege-sapper/original/t2_windup.png",
+   "sha256": "cbabe09ee319f6acb521faa0877bf989de56bc894e80b54ee0a7a0cfea07c580"
+  }
+ }
+}
