@@ -55,6 +55,21 @@ def font(size):
     return ImageFont.load_default()
 
 
+def wrapped(d, xy, text, fnt, fill, width, step=20):
+    """Text laid inside `width` pixels, broken at spaces; returns the y under it."""
+    x, y = xy
+    line = ''
+    for word in text.split(' '):
+        trial = (line + ' ' + word).strip()
+        if d.textlength(trial, font=fnt) > width and line:
+            d.text((x, y), line, font=fnt, fill=fill); y += step; line = word
+        else:
+            line = trial
+    if line:
+        d.text((x, y), line, font=fnt, fill=fill); y += step
+    return y
+
+
 def linear(rgb):
     c = rgb.astype(np.float64) / 255
     lin = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
@@ -397,7 +412,7 @@ def main():
         cols.append((f'W3, the glint (W3 share {best[0]["w3Share"]})', best[1], best[3]['sightPx']))
         for what, bare, first, allf, game, fall, ffirst in cells:
             cols.append((f'S1, flying {what}: the first step', first, ffirst['seen']['shots'][0]['drawnPx']))
-        sheet = Image.new('RGB', (max(PAD + len(cols) * (cw * Z + PAD), 2300), 130 + ch * Z + 90), BG)
+        sheet = Image.new('RGB', (max(PAD + len(cols) * (cw * Z + PAD), 2300), 130 + ch * Z + 190), BG)
         d = ImageDraw.Draw(sheet)
         d.text((PAD, PAD), f'O1398, the Crossbowman\'s SIGHT GLINT on W3 and his QUARREL LEAVING THE BOW on S1, {NAMES.get(window, window)}, {px:.1f} px a L, at 300 percent. THE MISSILE IS PAINTED (one take of fx-quarrel, kept); the two lines and the tail are code. A sheet: nothing built in the game.', font=f, fill=INK)
         d.text((PAD, PAD + 28), f'Main {main_sha}; the body and release.json of the knight\'s painter {bodies_sha}; {m["rideAs"] or "a stored ride"}; tick {m["tick"]}. The dev page shows the living Crossbowman nearest the knight in the act and lays stand-in shots as the rules lay them.', font=small, fill=DIM)
@@ -417,8 +432,9 @@ def main():
             if i >= 2:
                 fm = m['flights'][cells[i - 2][0]]['first']
                 said = [f'one step flown ({fm["travelledL"]} L): height {fm["heightL"]} L, {fm["leadL"]:+g} L ahead of its ground point along its way, {fm["sideL"]:+g} L beside it', f'missile {fm["missilePx"]} px; THE SLIDE: its middle {fm.get("middleOffAcrossPx", "?")} px off its way\'s line through the place the rule gives (0 wanted)', f'fit: the disk\'s farthest pixel {fm.get("fitFarthestPx")} px from paint ({fm.get("fitWantedPx")} allowed)']
-            for k, line in enumerate(said):
-                d.text((x, 130 + ch * Z + 8 + k * 20), line, font=small, fill=INK)
+            yy = 130 + ch * Z + 8
+            for line in said:
+                yy = wrapped(d, (x, yy), line, small, INK, cw * Z)
         path = os.path.join(HERE, 'proof', f'Dusk Knight - O1398 Crossbowman sight glint and PAINTED quarrel leaving the bow, {window}, 300 percent - main {main_sha} - {sheet.width}x{sheet.height}.png')
         sheet.save(path, optimize=True)
         made.append(path)
@@ -462,10 +478,10 @@ def main():
     # SHEET 4: the three looks along the row at 100 and 300 percent, a row a window
     Z = 3
     cw, ch = 150, 80
-    sheet = Image.new('RGB', (max(PAD + 3 * (cw + cw * Z + PAD * 2), 2100), 150 + len(rows) * (ch * Z + 110) + 10), BG)
+    sheet = Image.new('RGB', (max(PAD + 3 * (cw + cw * Z + PAD * 2), 2700), 150 + len(rows) * (ch * Z + 110) + 10), BG)
     d = ImageDraw.Draw(sheet)
     d.text((PAD, PAD), 'O1398, THE FIT of the painted quarrel: the same settled flight along the row under three looks, at 100 and at 300 percent. Nothing built in the game.', font=f, fill=INK)
-    d.text((PAD, PAD + 28), f'Main {main_sha}; bodies {bodies_sha}. FITTED: the two lines hug the painted outline and also stand as a ring whose outer edge is shot_fit_tolerance_L inside the disk. HUGGED: the hugging lines alone. CODE: the arrow of the first sheet, no painted piece (the stand-in where no piece is cut).', font=small, fill=DIM)
+    d.text((PAD, PAD + 28), f'Main {main_sha}; bodies {bodies_sha}. FITTED: the two lines hug the painted outline and also stand as a ring whose outer edge is one pixel short of shot_fit_tolerance_L inside the disk. HUGGED: the hugging lines alone. CODE: the arrow of the first sheet, no painted piece (the stand-in where no piece is cut).', font=small, fill=DIM)
     d.text((PAD, PAD + 50), 'MEASURED on each still (BALANCE-feel.md l.202): the farthest point of the collision disk, lifted to the missile\'s middle, from a drawn pixel of the shot (missile, lines, tail), over the three settled flights and the first step; shot_fit_tolerance_L allowed. The stills are proved unlike pixel for pixel.', font=small, fill=INK)
     d.text((PAD, PAD + 72), LINE, font=small, fill=DIM)
     for j, (window, m, cells, gl, man, lookcells) in enumerate(rows):
@@ -483,7 +499,7 @@ def main():
             for k, line in enumerate((f'{look.upper()}: the disk\'s farthest point {lk["fitFarthestPx"]} px from paint',
                                       f'({lk["fitWantedPx"]} allowed): {"PASSES" if lk["passes"] else "FAILS"}',
                                       f'unlike the fitted still on {lk["unlikeFittedPx"]} px' if look != 'fitted' else 'the sheets\' look')):
-                d.text((x, y + ch + 6 + k * 19), line, font=small, fill=INK)
+                d.text((x + cw + 6, y + ch * Z + 6 + k * 19), line, font=small, fill=INK)
     path = os.path.join(HERE, 'proof', f'Dusk Knight - O1398 PAINTED quarrel the fit under three looks, {len(rows)} windows, 100 and 300 percent - main {main_sha} - {sheet.width}x{sheet.height}.png')
     sheet.save(path, optimize=True)
     made.append(path)
