@@ -3,6 +3,267 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## THE SCENE'S ONE SHA FOR T48: THE LINE'S SWITCH WITH ITS CURE, THE ENTRY MARKS, THE BARRIERS, O1082 AND THE PAINTERS' ASKS (written Dec 5, 11:20 AM MT by my clock)
+
+### 1. THE HAND-IN: agent/scene-t48 `203d22b9f3df925195fc84c1371d096a1607549b`
+
+- It holds the landed main of T47, `1fe21cdc332245c9fd7e1812825e96689e230025`, by a merge (never rebased, never forced; the merge commit
+  ends with the trailer). src/data/MANIFEST.json is NOT moved by me. Written outside src/scenes/level/ and
+  tests/scenes/level/: ONE line, src/contracts/world.ts, WorldKind, the member `arenaWall` (lent by name,
+  the lead's ruling of 6:15 AM).
+- THE FLIP AND ITS CURE ARE IN THIS ONE SHA (the lead's ruling of 7:43 AM): `MARK_LINE_LISTED` true
+  (d0170d96, merged in) and "no line where a raised solid stands" (68c9a9c6), red first.
+- MEASURED, the quick list before the whole run (the eleven paths of my quick list by `npx vitest run ... --reporter=json`: on 5f352b75, the
+  merge, 9:54-9:59 AM: 186 files, 2,393 passed, 0 failed, 0 skipped; on the tree of 203d22b9 before its
+  commit, 10:06-10:11 AM: 187 files, 2,397 passed, 0 failed, 0 skipped; tsc 0 at each commit).
+- MEASURED, the whole run, ALONE (`nice -n 15 npm test`, then `nice -n 15 npm run build`, on 203d22b9, 10:12:34 to
+  11:18:37 AM: TEST EXIT 0; 1,300 files, 1,300 passed, 0 failed; 21,232 tests: 21,119 passed, 0 failed, 6
+  expected fail, 91 skipped, 16 todo; vitest's own duration 3,951.52 s; BUILD EXIT 0 at 11:18:52 AM. No
+  other run stood beside it on my machine. Beside it I did light work only, said plainly: reads by rg and
+  git (no fetch of a pack), writing this report, looking at stills, mails. The lead's mail of 10:14 AM
+  (the shared disk at 0 bytes, 10:08 to 10:10 AM): this run began after it; the quick list of 10:06-10:11
+  ran across it and ended green with its file written).
+- Free space of the disk: 5,526 MB free of 25,189 MB at 11:19 AM (`df -m .`). I deleted the worktree /tmp/cut-wt (2.7 GB)
+  at 10:01 AM; its work in hand (paintCut, R95, R128) is parked as agent/scene-paintcut
+  5a42ad9b79677b40f9161f58be68102944843484: not measured, not a hand-in.
+- PICKS: 157 lines of src/scenes/level and tests/scenes/level in work/PICKS.md as tools/picks.mjs writes it
+  on this sha (141 on d0170d96); the file restored by `git checkout -- work/PICKS.md` and not committed.
+
+### 2. WHAT IT HOLDS, A LINE A THING, EACH WITH ITS RED FIRST
+
+Red-first logs are scratch (out/work/scene/t48/*.log, not committed); each is MEASURED by me on the tree
+before its cure.
+
+1. O1082 (61bb56da, d3e24aed): the Plunderer's leaving through a gate is drawn on, thinning, on the escape
+   beat (gate-leaving.ts, DrawItem.thins; tests/scenes/level/gate-leaving.test.ts); the rally's aura held
+   by a test (neutral-aura.test.ts); the dev door `loadGateLeaving`.
+2. THE FLIP (d0170d96): reported in the section below this one; its whole run stands in the lead's ledger.
+3. THE CURE OF THE FLIP (68c9a9c6, 103a304f): a mark's pale line is laid less what the standing solids
+   laid at full strength (stood-cut.ts; view.ts). RED FIRST 8:13 AM: 2 failed of 3 with the view's wiring
+   taken out ("a line at (..), where a solid stands whole: expected 1 to be +0"); green 3 of 3. One switch
+   of the view, `lineCut` (the undo, rule 13, and the stills), held by the same test.
+   PICKS: what stands = the parts a standing solid laid at FULL strength (a part thinned because the solid
+   gives way to the mark keeps the line over it: BUILD-57, point 9, the mark is never hidden); a picture
+   is cut by its TRIM BOX, not its outline (the scene knows no outline); a round stand-in solid as a
+   16-gon about it (ROUND_SIDES); a half round is taken whole; the stand-in's `edge`/`edgeThin` ring near
+   a stood thing is laid as an annulus so that it can be cut.
+4. `cast` and the word `patch` (85fe0102): DrawItem.cast, the live discs of one cast on every item of it,
+   MARK_PATCH held as a plain string (tests/scenes/level/patch-cast.test.ts).
+5. `arenaWall` and `gates` (85fe0102): the ring's wall as a kind of its own, right after the ring's item,
+   with the rules' gates on both (arena-wall.test.ts). THE KIND IS NEW IN ITEM_KINDS AND WorldKind: told to
+   the marks', effects', bodies', floors' painters and the contract builder by mail (8:30 AM).
+6. A raised solid's END (85fe0102): kept as kind solid, look barrier, `brokenAt`, `t`, `state`
+   'shattered' | 'spent' (gone-barriers.ts; barrier-end.test.ts). PICKS: BARRIER_GONE_TICKS = 30
+   (CLEARED_SHOW_TICKS); spent = gone at or past its `until`; listed FLAT. `lanedAt`: NOT handed (a need).
+7. A missile's flight (85fe0102): `angle`, `from`, `flown` on a shot (shot-flights.ts; shot-flight.test.ts).
+8. THE ENTRY MARKS OF THE ROLES' CALLS (a4fddd60, reworked in afd46191): the lead's order of 7:30 AM. RED
+   FIRST 7:51 AM: 3 failed of 3, so the marks' painter's finding was TRUE: the game drew no entry mark at
+   Call to Arms nor at Rookery Call. Cure: wallMarks reads own.warlord.marks and own.skylord.marks while
+   the bag says phase `tell`, attack `call` (entry-marks.ts). MEASURED: role-entry-marks.test.ts rides
+   both on real modules (LA1.6 Warlord: 72 ticks of tell, 4 marks; LA1.4 Skylord: 66 ticks, 3 marks).
+   THE WORD OF THE ITEM is the ruling of 8:19 AM (which reached me first by the marks' painter's mail of
+   8:21 AM, then in the lead's mail of 8:24 AM): x, y the rules' point ON the wall, x2, y2 the ring's
+   middle, size2 the ring's radius, angle 0; "the painter shifts and turns; never both". The first build
+   (a4fddd60, by the ruling of 7:36 AM) moved the mark inward itself; that is taken out, and the tests
+   written red-first were REWRITTEN after the red, twice (said plainly). A giant's Warcry marks the same
+   way. Until the marks' painter's T48 lands, a ring-named mark is drawn on the wall as before.
+   THIS IS A NEW READING OF fight.own (the roles' bags), ordered by name; it needs a contract word (asked).
+9. THE LORDS' SPAWN MARKS (a4fddd60): a boss-owned plain neutral hazard of the printed kind `spot` is
+   handed as warning, look entry, `mark` 'spot', size the rules' radius, size2 0, angle the turning. RED
+   FIRST: 3 failed of 3 (spawn-red.log). PICK: the turn = 2 pi x SPOT.turn x t (the marks' part's word).
+10. A STATUS MARK SAYS ITS BODY'S FORM (a4fddd60): the lead's ruling of 7:43 AM. RED FIRST: 1 failed of 2.
+    The ice stays '' on this sha (the ice's painters were registered for '' alone). The bodies' builder
+    has since named them with ANY (ac50f646, agent/world-bodies-lines, his mail of 8:49 AM): the ice's
+    form follows in the rev after his lands. ON THIS MAIN the
+    bodies' ANY is not in (MEASURED: `git merge-base --is-ancestor ac50f646 e540cad4` says no, and main
+    1fe21cdc has e540cad4's tree): the ice stays ''.
+11. A RAISED BARRIER GIVES WAY, AND CARRIES ITS TICKS (05cdfedd): the lead's ruling of 8:29 AM. RED FIRST
+    8:31 AM: 3 failed of 4 (barrier-red.log); ONE line of the test's bed was changed after the red (the
+    knight is stood before the barrier at the start of the (b) test). `until` = Barrier.until; PICK:
+    `since` = the tick the scene first saw it (undefined on a state shown by hand). It moves NO picture on
+    this main: no painter answers for `barrier` (MEASURED by rg at 8:29 AM on 5c604899; again
+    by rg over src/world and src/app on 203d22b9 at 10:16 AM: no hit; the floors' builder's T48 hand-in
+    16d9ce3e brings the painters, his mail of 11:18 AM).
+12. THE PATCHES OF ONE CAST ARE ONE WASH (0bede973): the marks' painter's ask of 8:50 AM (the lead's word
+    of 5:37 AM: the join rides T48). view.ts washMark answers one number for the items that carry the same
+    `cast` array. RED FIRST 9:00 AM: 1 failed of 11 ("a wash part of the item 6: expected 0.00048828125 to
+    be 0.000244140625"; cast-wash-red.log); the test's first red, a minute before, was for a wrong reason
+    (the stand-in lays no wash for a LIVE mark, so the test now registers a painter of its own): said
+    plainly. STATED limit: another mark's wash listed BETWEEN two patches of a cast lets the cast lie twice
+    on a pixel all three cover (the gate knows the last mark alone); marks are listed by liveAt.
+13. The dev doors `loadLinedSolids` and `lineCut` (861a9846, 103a304f), for the stills alone.
+14. THE BARRIER'S WORDS (0bea158a): agreed with the floors' builder by mail, 9:05-9:10 AM, before he typed
+    one (the lead's thing 4 of 9:03 AM). Where the rules say the knight passes a locked barrier, its item
+    says `state` 'passing' and a `hole`, a square about his DRAWN place, new each picture; after he leaves,
+    `stateSince` with the hole kept as it last stood. The barrier is listed ONCE MORE with the form `foot`,
+    after the wall feet (R116's habit), under every mark and every body, ONLY where a painter registered
+    for (solid, barrier, 'foot') answers; a painter of every form is not one, and the stand-in lays none.
+    RED FIRST 9:10 AM: 6 failed, 4 passed of 10 (barrier-words-red.log). ONE of the six, the red control
+    ("expected 1 to be greater than 1"), was the fault of the test's bed (its solid stood out of view),
+    cured in the bed by one named word: said plainly. The early end with its sinking ticks: T49, by the
+    floors' builder's `PIKE_SINK_TICKS`.
+15. THE FALLEN BLOCK NEVER THINS OVER A BODY (0bea158a): the lead's thing 3. 05cdfedd did NOT tell the block
+    from the pike row. Now a raised solid with NO spine skips the rule that gives way to a body hidden
+    behind it; the pike row keeps it. PICK: it still gives way to a danger mark under it and to the knight
+    behind it. A stand-in: the lasting word is a word on the painter (asked of the contract builder, T49).
+16. THE SLOWED MARK UNDER ITS BODY (0bea158a): the lead's thing 1 (O1445). RED FIRST 9:12 AM: 1 failed of 8
+    ("under the body 27 in wide: expected [] to deeply equal [ 'slowed' ]"; slowed-red.log). PICK: right
+    before its OWN body, not under every body (kinds.ts, STATUS_UNDER); status.test.ts's helper was widened
+    to read both sides of the body.
+17. THE VIEW READS `cutFoot` (203d22b9): the twelfth number of a sink's `picture`, the contract's
+    builder's sentence on agent/contract-t48 461e781b (his mails of 9:59 and 10:02 AM; the lead's ruling of
+    9:15 AM, which I know by his sentence alone): "The sink of the draw reads it (the scene's,
+    src/scenes/level/view.ts)". Nobody ordered it of me by name; I built it because the sentence names my
+    view and an unread number shows a ring wall's foot whole. view.ts, cutFootOf: the frame's rows from its
+    top down to the cut, laid as a piece, so nothing is moved or stretched. RED FIRST 10:05 AM: 3 failed, 1
+    passed of 4 (cutfoot-red.log: "expected Texture not to be Texture", "expected 1 to be +0"); the one
+    green was the red control (absent, 0, under 0: the frame whole). Green 4 of 4.
+    NOT DONE of it, said plainly: the two wrappers of the scene that hand a painter's call on (table.ts: a
+    solid that gives way, a thing that thins as it leaves) do not say the number, and the frame is then
+    WHOLE (the contract's own leave: "more is seen, never less"); they cannot say it before the word's
+    type is on main. A frame that lies turned in its sheet is laid whole. No painter says the number on
+    this main: it moves no picture yet (STATED, rg cutFoot over src: the view alone).
+
+### 3. THE STILLS, AND WHAT I SAW
+
+All are scratch (out/work/scene/, git ignores it), made by the dev page's own door (sceneDev.png), NOT by
+window.game.draw(); every one was made on 5f352b75 (the merge of main 1fe21cdc into scene-t48), one commit
+under the hand-in; the commit over it (the reader of cutFoot) moves no picture, since no painter says the
+number (STATED, not measured by a second set of stills). Each name says the main: `main1fe21cdc`.
+
+- out/work/scene/t48/sheet-line-cut-main1fe21cdc.png: the pale line with the cure OFF | ON, three crops a
+  window, four windows, x4. MEASURED by the sheet's script (cut-sheet2.py asserts each whole pair and each
+  crop pair differ): pixels that differ: wide 1,389, ipad 1,890, phoneUpright 1,683, phoneSideways 2,188
+  (the same four counts as on main 5c604899).
+  WHAT I SEE: cure off, the pale pink line of a danger mark runs over the low wall, the pillar and the
+  round ruin; cure on, it stops where the solid's picture begins and goes on behind it. FAULTS: the line
+  is cut at the picture's TRIM BOX, not at the stones: beside the pillar and over the wall's flowers it
+  ends a few pixels short of the stone, in the air (the stated pick; the scene knows no outline).
+- out/work/scene/t48/sheet-line-off-on-main1fe21cdc.png: the line OFF | ON with its cure (what this
+  hand-in changes in the game), same form. MEASURED by the same script: pixels that differ: wide 1,574,
+  ipad 2,170, phoneUpright 1,029, phoneSideways 2,413.
+  WHAT I SEE: line off, a mark's rim is lost where another mark's wash lies over it; line on, each mark's
+  pale rim is drawn once more over the washes, so every ring reads whole where two overlap. Where a solid
+  is THINNED because it gives way to the mark (the pillar in the wide and ipad rows) the line is drawn
+  over the thinned stone (the stated pick: the mark is never hidden). FAULTS: two crops of the sheet show
+  a black bar at their left edge: the crop's box reaches past the picture's edge, a fault of my sheet,
+  not of the game. No body stands in these crops.
+- out/work/scene/t48/line-cut-main1fe21cdc-wide-cut.png (the whole picture, wide) and
+  look-slowed-main1fe21cdc.png (its crop x6 about three slowed bodies): WHAT I SEE: the ring with its
+  wall and banners, the knight in the middle, the crowd, bodies in ice, four danger marks at the left and
+  right over three solids. The slowed mark is a pale blue ring on the ground and each slowed body's legs
+  stand OVER its ring (thing 1 of 9:03 AM). FAULT, the painter's and not the list's: the ring's middle
+  sits at the feet, so most of it lies before the body like a puddle and little of it behind. I see no big
+  form slowed in this state: the big form of O1445 is NOT shown by any still of mine.
+- out/work/scene/gate/sheet-gate-leaving-main1fe21cdc-wide-x2.png (O1082): steps 0, 1, 3, 5, 7 of the
+  Plunderer's leaving, the gate's crop x2. MEASURED by its script: every pair of the five crops differs;
+  steps 7 and 12 are THE SAME in the crop (he is gone by 7), so 12 is left off the sheet.
+  WHAT I SEE: step 0, he stands at the gate's line with a gold spark at his feet; 1, moved up into the
+  gate; 3, fainter and further in; 5, a faint shape; 7, nothing. FAULTS: the gate is the stand-in, a block
+  of black and grey stripes in the map's wall (no painted gate on this main), and he walks OVER the
+  stripes, not behind anything.
+- NOT MADE: a still of a barrier with its band (no painter answers for `barrier` on this main), of an
+  entry mark at the roles' calls, of a lord's spawn mark, of a cut foot (no painter says it).
+
+### 4. THE LEAD'S QUESTION OF 7:30 AM: "which of these moves a judged still"
+
+STATED, none measured against the lead's list of judged stills (I do not hold it):
+- The entry marks: with the word of 8:19 the scene moves no mark itself. NEW marks appear in every picture
+  of the tell of Call to Arms (LA1.6) and of Rookery Call (LA1.4), where none was drawn.
+- The lords' spawn marks (V6, W4, G4): the look changes from the neutral `spot` to `entry` in every picture
+  that holds one.
+- The cure: a picture changes only where a standing solid's whole part lies on a danger mark's pale line.
+- The three stored rides (LA1.1) hold no call and no lord: no stored ride moves by these (STATED).
+
+### 5. NAMED AGAIN (picks I build on, new readings, needs)
+
+- PICKS, each marked in the code with its plan line: the cure's five (3 above); BARRIER_GONE_TICKS and
+  BARRIER_END, gone barriers flat; `since` of a barrier; the boss's `spot` as the entry look and
+  spawnMarkTurn; the shot's `from` (where the scene first saw it) and `flown` (the path, tick by tick);
+  the gate's leaving (way, speed, end). FORMS_OF_KIND stays a PICK.
+- NEW READING OF fight.own, ordered by name (7:30 AM): own.warlord, own.skylord (phase, attack, from,
+  until, marks). No other bag is read anew.
+- NEEDS: a contract word for the roles' bags; the bodies' ice painter registered with ANY; `lanedAt`; a
+  `from` on Barrier and the end's own word; ONE word on Barrier that says what it is (asked of the
+  contract builder in the lead's name, 8:41 AM); Departure.blast for the Sapper; the Bombardier's bag.
+- THE LEAD'S FIVE OF 9:03 AM, answered by mail at 9:26 AM: (1) built, 16 above; (2) the gust's hang: T49,
+  my pick that the count of ticks is the marks' painter's own named word, capped by the recovery's end;
+  (3) built, 15 above; (4) built, 14 above; (5) the block's drop: T49, my pick a solid item, look barrier,
+  state `falling`, stateSince the strike's first tick; a NEED: the rules' word that says which hazard is a
+  falling block (asked of the boss roles builder, 9:26 AM).
+- THE BOSS ROLES BUILDER'S ANSWER (his mail of 9:28 AM, STATED by him from reading skylord.ts at 2162ff7a,
+  nothing run by him or me): the falling block is told by fight.own.skylord (`attack` 'drop', `hazard` the
+  hazard's id; on that hazard liveAt = the strike's first tick, endAt = the landing); `lanedAt` stands on
+  fight.own.skylord.blocks[n], and a gone block in fight.own.skylord.gone[n] (`at`, `ended`). THESE ARE NEW
+  READINGS OF fight.own (hazard, blocks, gone), not ordered by name yet: NOT BUILT; asked of the lead with
+  my pick (read them, T49).
+- THE LEAD'S QUESTION OF 9:29 AM: "say whether any cast of land 1 can meet" the one wash's limit. NO, STATED
+  by reading, no ride run for it: (a) on this main no hazard is printed with the kind `patch` at all (the
+  word is not in HAZARD_MARK_KINDS, src/sim/contract/types.ts; rg over src/sim finds no maker of it), so
+  the one wash is reached by no ride yet; (b) when the word comes: land 1's casts of patches are the
+  Caltrop Spills (src/sim/boss/runner.ts l.649, marksman.ts l.711, beat.ts l.690), each made in ONE call
+  with ONE liveAt, so its patches stand in a row in state.hazards (addHazard pushes; the sweep of the
+  spent keeps the order), and the scene's sort by liveAt is a stable one: another mark with the same
+  liveAt lies before or after the whole row, never inside it. The limit is met only by a cast whose
+  patches go live on different ticks; I found none (UNKNOWN for the elites' patches, play.ts l.1454,
+  which print no `patch` today).
+- FOR T49's KEGS (the boss roles builder's mail of 9:34 AM, his 6fde56c8 on agent/boss-2, not on main):
+  fight.own.bombardier.roll: `heading`, `fx`, `fy`, `id` (read only while id is not -1); the picture's
+  middle is set back along the heading by the drawn radius. A NEW READING OF fight.own, ruled by the lead
+  at 8:49 AM by his word; NOT BUILT (the lead, 8:24 AM: no build of the kegs before this hand-in).
+- MY FAULT: a mail to the floors' builder stamped 9:14 AM was sent near 9:08 AM without a clock read.
+- RULED FOR T49 (costed by mail 8:29, 8:38 AM): the kegs (rows burst or spark, never shot or hazard); the
+  Sapper kept at its blast; a shattered barrier stands and sinks 9 ticks (the painter's word), a spent
+  one flat.
+- THE ROAR'S GUST (the lead, 7:54 AM, the round after): MY PICK of the row: `warning`, look `gust`. Why:
+  it is the row every mark that is no danger rides already (looks neutral, entry, solid); in the scene
+  only the kind `hazard` (and a shot) is a danger: for the dim (in-mark.ts), the pale line, the giving way
+  of a solid (model.ts, decideGives (a)) and the jolt; a warning is laid under every danger mark; and the
+  marks' painter's page is built on it. UNKNOWN: whether a guard of another part counts the kind
+  `warning` as a danger; I found none in tests/ outside the scene's (rg, STATED).
+
+### 6. NOT DONE
+
+- The standard's health item: NOT built. The Warlord's standard is a body of the form `part` with a health
+  of its own (warlord.ts, addPart with spec.full), but so are the clapper, the Bombardier's part and the
+  Skylord's block, whose health is the boss's (body.maxHp); the one word that tells them apart is in the
+  body's `ai` bag (ai.part), which the scene does not read. A NEED: a word of the rules for "this part
+  bears a bar of its own". MY PICK until then: no item.
+- The O1082 stills on this main: made, section 3.
+- The mapper's O1452 (three things the scene still makes on the card inside a ride): not begun.
+- Backlog, unchanged: paintCut (R95, R128), R129, B668, R112, R115, R120, R122, markOver's fill, O1194's
+  three picks, six stored rides for O1378's guard, the kept still under Level up, the Charge's armed
+  shape, O1336.
+
+### 7. NOT RUN, NAMED
+
+- No ride (npm run bots, the play proof): none was ordered of me.
+- No still on 203d22b9 itself: the stills are of 5f352b75, one commit under it.
+- THE UNION WITH THE CONTRACT'S 461e781b (the lead's mail of 10:27 AM): NOT MERGED into my sha. MEASURED
+  in a throwaway merge in my own clone at 11:19 AM (`git merge --no-ff --no-commit 461e781b`, then
+  aborted, the scratch branch deleted, nothing pushed): the merge is clean, tsc exit 0, and ten files, 45
+  tests, 45 passed (tests/sim/contract/world-cut-foot, world-cast-gates, world-shape-of, mark-patch-fuse;
+  tests/world/marks/footprints; tests/scenes/level/cut-foot, patch-cast, wash, arena-wall; no-clock). The
+  union's whole run: NOT RUN.
+- No ride of the Hart's wall (the mapper's O1547 was answered from the code, STATED).
+- The elites' patches against the one wash's limit: UNKNOWN.
+
+### 8. T49, AS IT STANDS ON MY LIST (nothing of it built)
+
+- The kegs (burst, never shot or hazard: the lead, 8:36 AM; the effects' painter's four shapes of 10:06
+  AM, my answer of 10:12 AM: looks keg_lob, keg_set, keg_blast, keg_roll on the kind `burst`), the
+  Sapper kept at its blast (Departure.blast, in the contract's 461e781b), the gust with its hang.
+- The gone barrier standing and sinking by the floors' `PIKE_SINK_TICKS` (his 16d9ce3e); the block's drop;
+  `lanedAt` on the fallen block's item (the floors' builder's line for kit/REQUESTS.md, 11:20 AM, the
+  lead's yes of 11:19 AM).
+- The two wrappers pass cutFoot (the lead, 10:27 AM).
+- The contract's T49 words (his mail of 11:13 AM: Barrier.what and from, the event barrierEnd,
+  the painter's word, Hazard.mouth and flown, BossFight.entryMarks): my answer goes to him before 12:30 PM;
+  with entryMarks the scene reads no bag of the roles any more.
+- The list of a level's bodies handed to the world (`levelBodies`, the enemies' builder's mail of 11:10
+  AM, the lead's yes of 11:09 AM).
+- The mapper's rows: O1546, O1519, O1524, O1452.
+
 ## THE LINE'S SWITCH ON, AS ONE SHA OF ITS OWN (FOR T48), AND THE JOIN OF T47 (written Dec 5, 7:37 AM MT by my clock)
 
 ### 1. THE HAND-IN: agent/scene-line-on `d0170d96cb859796944ac4ac2c5b04adccdb1146`
