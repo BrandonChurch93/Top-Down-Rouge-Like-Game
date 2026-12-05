@@ -6943,6 +6943,17 @@
     ],
     "status": "PROPOSAL (SCREENS-menus)"
   },
+  "menu.review.open_levels": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The line of the review door of the play copy, on the Title (the screen of `menu.title.logo`) and the Main menu (the screen of `menu.main.new`) while the build word of the review is given: it says that every level of the loaded lands is open on this copy; one sentence, one line",
+    "line": 10,
+    "pick": "PICK: the line of the review door of the play copy. No line of the plan gives these words: it is a review tool's line, in no plan file. They are the lead's, exactly, in its order to the data's builder of Dec 5, 2026, 12:06 AM MT, by its ruling of Dec 5, 2026, 12:03 AM MT (a Decision made by the Builder): \"a review door for the play copy alone\"; \"one build word opens every level of the loaded lands on a fresh account in memory; the line stands on the Title and the Main menu while the word is given\". The key's name is the lead's. One sentence, so it bears no mark of the sentence lines. It is no word of the game a player of the sold game meets: it stands only while the review's build word is given",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "menu.save.cannot_save": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "Banner while storage fails",

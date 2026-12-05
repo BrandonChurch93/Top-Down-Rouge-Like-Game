@@ -50,3 +50,27 @@ python3 assets-src/fx-banner/circle_proof.py out/work "<the tree, in words>"
 The stills were made on agent/world-effects at 4489b40c0 with the dev page's doors of the commit that holds this text. T44's join makes every stored ride anew (the pipeline's DV46), so the ticks of the stored ride of LA1.1 named here will not hold after it; the level-4 run is the page's own and holds while the rules and the data hold.
 
 MADE AGAIN on Dec 5, 2026, 12:22 AM MT on agent/world-effects 0e1ddb8d6 (main f66c178e, T44 landed, by a merge; `npm run art` first): the seven parts whose names end "on main f66c178e" replace the seven of 4489b40c0. The same commands; the ticks named above held (the real outlines begin at the same ticks; the stored rides of LA1.1, made anew by T44, play to those ticks). `circle_proof.py` changed in one thing: a moment at which nothing of the outline shows beside or under the mark gives a still equal to the mark's alone; the script now proves that case on the stills and says it in the cell (NEAR, 30 px) where it stopped before.
+
+## FX 34 (Dec 5, 2026): THE CUT STEPPED FINER, THE END GOING OUT, THE PENNANT, THE CLIP
+
+Made on agent/world-effects (main f66c178e by a merge), `npm run art` first; every sheet by script from stills of the dev page, no take. The trees are named on each sheet.
+
+```
+RW=judged/la1-1-none-seed-20261202-wide.json; RU=judged/la1-1-none-seed-20261202-phone-upright.json
+S=rally:circle:game:warm,march:octagon:game:warm
+# THE CUT: the same lines on the tree before (kept apart) and on the tree after; --maskhalf writes the scene's own word of every pixel's place
+node src/world/effects/dev/still.mjs --windows wide --replay $RW --out out/work/ban_m_wide --banner 12600,17850 --sets $S --shares 0.1,0.2,0.5 --at 2.0,-0.3 --mark sector,0.5,0,0.6 --maskhalf 4,8
+node src/world/effects/dev/still.mjs --windows phoneUpright --replay $RU --out out/work/ban_m_phoneUpright --banner 7200,13200 --sets $S --shares 0.1,0.2,0.5 --at 1.6,-1.2 --mark sector,0.5,0,0.6 --maskhalf 4,8
+# ban_h_<window>: the same two lines without --mark and without --maskhalf
+python3 assets-src/fx-banner/cut_proof.py <the folder of the stills before> out/work out/work "<the tree before>" "<the tree after>"
+# THE END GOING OUT: the real Banner of LA1.4, the last ticks of its first tell and the tick after
+node src/world/effects/dev/still.mjs --windows wide --level 1.4 --out out/work/lvl_fade_wide --ridden 3846,3848,3849,3850,3851,3852,3853
+python3 assets-src/fx-banner/fade_proof.py out/work/lvl_fade_wide "<the tree>"
+# THE CLIP (the lead, Dec 5, 12:24 AM MT: lifted ends beside flat ends, at the game's speed and at a quarter): 120 ticks from 3803, each tick twice (AURA.raised as built, and nothing)
+node src/world/effects/dev/still.mjs --windows wide --level 1.4 --out out/work/clip_wide --clip 3803,120
+python3 assets-src/fx-banner/clip_proof.py out/work/clip_wide out/work/clip_out "<the tree>"     # the film is NOT committed (out/); the strip of its stills and clip-measured.json are
+# THE PENNANT: see pennant_proof.py's head for its stills
+python3 assets-src/fx-banner/pennant_proof.py out/work "<the tree>"
+```
+
+`circle_proof.py` measures the whole outline before the tell's last ticks from this rev on (they go out: AURA.fade); the sheets of FX 33 were NOT made again for it.

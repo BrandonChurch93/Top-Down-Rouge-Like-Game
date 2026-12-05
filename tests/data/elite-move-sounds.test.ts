@@ -5,10 +5,10 @@
 // line to the line of the regular's move in the sound triggers.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { eliteMoveSoundLines, soundTriggerLines, soundTriggers, views, SOUND_KEY_JOIN } from '../../src/data/index';
+import { soundCues, eliteMoveDeathLines, eliteMoveSoundLines, soundTriggerLines, soundTriggers, views, SOUND_KEY_JOIN } from '../../src/data/index';
 import viewsProvenance from '../../src/data/provenance/views.json';
 
-interface Prov { file: string; line: number; words: string; where: string; cardsFile: string; cards: Record<string, { line: number; regularLine: number; behaviourLine: number }> }
+interface Prov { file: string; line: number; words: string; where: string; cardsFile: string; cards: Record<string, { line: number; regularLine: number; behaviourLine: number }>; onDeath: Record<string, { line: number }> }
 const prov = (viewsProvenance as unknown as { eliteMoveSounds: Prov }).eliteMoveSounds;
 const planLine = (file: string, line: number): string => readFileSync(file, 'utf8').split('\n')[line - 1]!;
 
@@ -71,6 +71,29 @@ describe('the sound of an elite form\'s move', () => {
     }
     expect(expected).toBe(view.counts.lines);
     expect(expected).toBeGreaterThan(0);
+  }, READS_MADE_DATA_MS);
+
+  it('gives an elite card played at the body\'s death the cues of the regular\'s move that a death starts, and the plan\'s words of its sound', () => {
+    const view = views.eliteMoveSounds;
+    expect(view.onDeath.order.length).toBeGreaterThan(0);
+    for (const card of view.onDeath.order) {
+      const d = view.onDeath.cards[card]!;
+      const c = view.cards[card];
+      expect(c.lines, card).toBe(0);
+      expect(planLine(prov.cardsFile, prov.onDeath[card]!.line).includes(d.words), card).toBe(true);
+      expect(prov.onDeath[card]!.line, card).toBeGreaterThan(prov.cards[card]!.line);
+      const ids = Object.keys(d.cues);
+      expect(ids.length, card).toBeGreaterThan(0);
+      for (const cue of ids) {
+        expect(String((soundCues as Record<string, Record<string, string | number | null>>)[cue]!['name']).startsWith(`${c.regularAttack} `), cue).toBe(true);
+        const own = soundTriggerLines(cue).filter((l) => l.trigger === d.trigger);
+        expect(own.length, cue).toBeGreaterThan(0);
+        expect(eliteMoveDeathLines(cue), cue).toEqual(own);
+      }
+    }
+    // a cue of no such move has none
+    const none = Object.keys(soundTriggers.cues).find((cue) => !view.onDeath.order.some((card) => cue in view.onDeath.cards[card]!.cues))!;
+    expect(eliteMoveDeathLines(none)).toEqual([]);
   }, READS_MADE_DATA_MS);
 
   it('marks the cards that add a sound of their own, as many as the plan\'s line counts', () => {
