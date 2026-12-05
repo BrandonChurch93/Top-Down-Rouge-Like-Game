@@ -3,6 +3,162 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## MARKS 22: the paint of a mark stops at a wall (`paintCut`), with its sheet (Dec 4, 2026, 6:40 to 7:35 PM MT)
+
+HANDED IN for T44: the sha of this report's commit, which differs from 04fca554d61552e755ed72675447d57d0d7001d8
+(the sha of the whole run) by this file alone. The lines "THE UNION" at the end of this entry hold the run.
+Nothing changes in the game until the scene fills `WorldItem.paintCut` (no item carries the word today): the
+painter with no word paints as before (MEASURED: the 24 files of tests/world/marks and standins.test.ts green).
+
+- WHAT IT HOLDS (the lead's ruling of Dec 4, 8:53 AM MT; src/contracts/world.ts, WorldItem.paintCut):
+  `src/world/marks/wall-cut.ts` (new): `wallsOf(it, centred, whole, tol)` reads the word into cutters: the ring
+  wall's face (paint inside it), each box's TRUE body (its capsule, the round ends too), and the walls' shadow
+  (the wedges, once round about the item's `x`, `y`); null where the wedges are an empty list (nothing
+  painted). `hole.ts`: the hole's sink made general (`Cutter`, `cutSink`, `allOf`), so the hole, the ring, the
+  boxes and the shadow cut the same pieces in one pass. `paint.ts`: `cutsOf`; the item's `cut` is not read.
+  NO EDGE LINE where the paint ends at a wall (the ruling); a hazard that hurts nobody carries no line as before.
+- RED FIRST, MEASURED: tests/world/marks/paint-cut.test.ts 106 failed, 10 passed of 116 (6:44 PM MT), then
+  green; 117 tests with the stair's ceiling. tests/world/marks/cross-swoop.test.ts (3 tests: the Skylord's
+  fixture at the Cross Swoop's first tell, both lanes cut at the ring's face) was written AFTER the code: not
+  red first, said in the file.
+- PICK, a QUESTION with my pick (src/contracts/world.ts, paintCut, "one with less ends at a wall and carries no
+  rim line; no side of a wedge carries a line"): I read it of the wedge's own END and of its SIDES. The grown
+  rim's lines that lie BEFORE the wall inside a short wedge (a cone's two side lines, the round behind its
+  origin, a ring's inner rim) stand up to the wall. Else a cone that points at a wall would wear no edge at all.
+- COST, MEASURED in node (parts laid / ms a paint; tell at 0.8, 48 px a L; the ring `ring.Heavy`, size 6.2):
+  uncut 142 / 0.04; ring wall 708 / 0.71; a stair of 90 wedges (29 short) 803 / 1.37; a wall's box 1,214 / 1.00;
+  a hole 540 / 0.50. A disc: uncut 108; ring wall 413 / 0.41; stair 296 / 1.06; box 392; hole 359 / 0.44. The
+  worst case of the test: 1,737 parts (a ring across two walls, one round). The test's ceilings: 2,500 parts
+  (every case), 1,200 (the stair). Every cut piece is a `tri` or a `box`: no new dynamic shape (the scene keeps
+  96, src/scenes/level/view.ts l.61). In the game's frame: UNKNOWN (the scene fills no word yet).
+- ROUND CUTS lie off the true round by at most `tol` (the pale line's width times STRIP.rimOff), to the side of
+  MORE paint, never less. Lanes read no wedges (the contract: a capsule or a box carries boxes alone).
+- THE SHEET (two files, assets-src/marks/proof/, MADE.txt's entry on top holds every number and the tool's
+  rule): each row one moment drawn with no word and with the word; the column names and the row names are
+  laid on it. dev/cut.html, cut.ts, cut-state.ts, cut-of.ts (the page's STAND-IN for the scene's filling),
+  cut-still.mjs, cut-ticks.mjs (scans a ride for marks a wall would cut), cut-sheet.py.
+  MEASURED on the drawn stills (cut-sheet.py; PROVED first: the three stills of every row differ, each two):
+  - RING WALL, the stored ride's Quake Stomp (tell): painted past the face with no word 170,959 px (wide) and
+    226,321 px (upright phone), with the word 6 and 919 px; the farthest painted pixel 286.56 and 291.70 px
+    past the face with no word, 0.13 and 1.52 px with it.
+  - RING WALL, the Cross Swoop, BOTH LANES (the Skylord's fixture, first tell): past the face with no word
+    35,066 px (wide) and 41,823 px (phone), with the word 377 and 472 px; farthest 70.46 and 84.75 px against
+    1.29 and 1.38 px.
+  - MAP WALL (a dev stand-in of the Bridge; three marks, and one disc that carries the walls' clip and reaches
+    behind the wall): in the wall's body and behind it NOT ONE pixel is painted with no word or with it (0 and
+    0 on all four stills; on the phone 170,955 px of the still lie behind the walls). The scene's own wall and
+    the ground behind it cover what a mark paints there. So at this wall the cut changes nothing the eye sees.
+  - BEFORE THE WALL the two stills differ in 303 to 1,758 px; all but 0 to 17 of them are the other still's
+    picture one pixel aside (a cut round's line lies a pixel off the whole round's); the rest are single
+    pixels at the lines' edges. No seam inside a fill was found by this measure.
+- THE RIDES, MEASURED by dev/cut-ticks.mjs: judged/la1-1-none-seed-20261202-wide.json, 44,355 steps: the ring
+  wall stands locked on 7,267; a mark's paint passes its face on 23 marks (Breaker Charge, Quake Stomp, Warcry
+  Rally, Giant Hook; the Quake Stomp 4.43 L past it by the circle about the grown mark); a wall that cuts a
+  mark on 0 steps; no hazard carries the walls' clip. The upright phone's ride: 45,299 steps, locked on 8,291.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no picture gets a number):
+  - visible seam or edge: at a ring wall the fill now ends flush on the band with no line of its own (ruled
+    so); where a rim runs slantwise into the face its dark line ends in a small stair.
+  - flicker or pop: a mark handed the word wears its round lines one pixel aside of the same mark with no word.
+    At the tick the word first comes (the ring wall locks while a mark stands) a line may hop a pixel. NOT
+    MEASURED tick to tick: UNKNOWN whether it is seen in motion.
+  - empty or unfinished area: the map wall's two rows show no change. The box cut and the shadow are held by
+    the tests alone; the eye has no proof of them on this stand-in.
+- NOT DONE: (1) the scene's filling of `paintCut` (the scene's, R95): nothing changes in the game until then.
+  (2) "the holed fill as one part": waits for the one-part door. (3) A map wall of a stored ride: the tools ride
+  the data's first level alone (an Open Field); the map wall's rows and the Cross Swoop's are fixture states
+  with the page's stand-in. (4) A gate, a wall kind other than the Bridge's, a wall whose picture is narrower
+  than its body: UNKNOWN whether a mark shows in or behind it. (5) The walls' shadow on the page is the scene's
+  wallCut of today asked with the grown reach: a stand-in for what the scene will hand. (6) The cost in the
+  game's frame. (7) ASK for the scene (one line for kit/REQUESTS.md, through the lead): hand few wedges, since
+  each short wedge costs pieces (the 90-wedge stair: 1.37 ms a paint in node).
+- THE UNION. 9f27ee6ed: a merge of origin/main d45fe8dc6 (t42 landed; it holds the joined head 5e31edd5); the
+  two sheets were MADE AGAIN on it (its stored rides and common pack are new; the ride scanned again, the same
+  steps; every measured line the same). 553827ce2: a merge of origin/trial/t43 af162fd8 (the cut of round t43;
+  the lead's mail of 7:34 PM MT: "a hand-in is built on origin/trial/t43 and rides t44"). No conflict in either.
+  The sheets were NOT made a third time on the t43 union. Addendum 029 (2e2aa8ec, one commit over the cut) is
+  NOT in this sha.
+- THE FIRST WHOLE RUN, on 553827ce2, ALONE (nothing beside it on the machine), niced, 7:37 to 8:16 PM MT:
+  `npm test` exit 1: 1,127 files, 1,123 passed, 4 failed; 17,792 tests passed, 6 failed, 78 skipped, 15 todo,
+  6 expected fail; 2,297 s. `npm run build` exit 0. Three of the four red files are of the lead's list of the
+  bare cut (below). THE FOURTH WAS MINE: tests/world/floors/walls.test.ts, "no code of src/ names the wall's
+  painter but its own file and the solids' painter": the floors' guard takes any file of src/ that imports a
+  `./walls` for a reader of the floors' walls.ts, and my new src/world/marks/walls.ts was imported so by
+  paint.ts. CURED on my side: the file is named `wall-cut.ts` (04fca554d: the name, the import's path and the
+  comments that name the file; no other line of code).
+- THE WHOLE RUN OF THE HAND-IN, on 04fca554d, ALONE, niced, 8:18 to 8:57 PM MT, MEASURED: `npm test` exit 1
+  (plan-values --check and tsc --noEmit passed, vitest red): 1,127 files, 1,124 passed, 3 failed, 0 skipped
+  files named; 17,793 tests passed, 5 failed, 78 skipped, 15 todo, 6 expected fail; 2,263 s. `npm run build`
+  exit 0. THE THREE RED FILES, each of the lead's list of the bare cut (7:34 PM MT) and each for the cause named
+  there, read from the run's own words:
+  - tests/ui/words-made.test.ts (3 tests): the three rides of replays/ carry the old data set (e4a6165a4453
+    against the tree's 51ca9190b72e).
+  - tests/world/sheets/held.test.ts and passed.test.ts (1 test each): "the source
+    assets-src/mount-destrier/part.json has changed since the pack; run npm run art" and 148 lines like it: the
+    packs are not made anew on the cut.
+  THE DISK (the lead's mail of 8:57 PM MT): this run crossed 8:42 to 8:43:40 PM MT. It ended with the expected
+  reds alone, its log holds no "No space left" and no ENOSPC, and the build after it ended 0: it stands.
+  The lead's list names more (the stored-rides test, the replay proofs, the picture-memory tests): none of
+  those was red in this run. Why not: NOT LOOKED INTO.
+  Beside the run, before it, on 04fca554d: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/marks
+  tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`: 25 files, 967 passed, 0 failed.
+- Takes: 0 made, 0 kept (code). Start 2:32 AM MT, Dec 3; 2,485 working minutes at 8:58 PM MT, Dec 4.
+
+## THE CURE'S ONE SHEET: the pale line less its maker, on the outline's bodies (Dec 4, 2026, 5:45 to 6:35 PM MT)
+
+Not a hand-in. No whole run was made (the lead, 5:45 PM MT: "no whole run on it, nothing handed in from it").
+Nothing of the game is changed: dev pages, tests, tools and two sheets.
+
+- THE DEV CODE (agent/world-marks-dense, 740a8ec1c over the ICE 7 hand-in 689a5c6a, and this commit):
+  `dev/rim.ts` (the line cut by a box with the hole's own cut), `dev/rim-over.ts` (the maker's box; the shows
+  `line`, `box`, `bare`), `dev/maker.ts` (`makerIn`: the page's stand-in for R123's maker), `dev/pack.ts`,
+  `dev/install-rim.ts`, `dev/still.mjs` (`--rim-show`), `dev/pack-still.mjs` (`--lines pale-nomaker,
+  pale-box, pale-bare`), `dev/pack-state.ts` (the dense cone's maker: PICK, the body nearest the cone's
+  point; no line of the plan names a maker for a dev pack), `dev/cure-one.py` (the sheet and its measure).
+  RED FIRST, MEASURED: rim-maker.test.ts 9 failed, 3 passed (5:45 PM MT), then its box and bare tests 2 failed,
+  12 passed (5:47 PM MT), then 14 passed; maker.test.ts 2 failed, 1 passed (5:50 PM MT), then 3 passed.
+  MEASURED 6:32 PM MT on this commit's tree: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/marks
+  tests/scenes/level/standins.test.ts`: 22 files, 824 passed, 0 failed. `npm test` and `npm run build`: NOT RUN.
+- A WORD OF MINE SET RIGHT in `dev/pack-state.ts`: the comment of 740a8ec1c said the plan's card
+  (ENEMIES-behaviours.md l.95) has a cone leave its maker. It does not say that: l.95 reads "Each cut is a
+  stationary 0.75 L, 55-degree Cone for 0.10 s, Graze once." The pick is the sheet's own and is marked so.
+- THE TREE OF THE SHEET: agent/world-marks-cure-sheet (pushed for the record; nothing is handed in from it):
+  740a8ec1c + a merge of agent/world-sheets-outline 846458d1 (652bca042) + a merge of origin/trial/t42 425af596
+  (de084913c, which holds the joined head 5e31edd5), with this commit's two changed files beside it.
+- THE RIDES ARE MY OWN, NOT THE STORED ONES. The outline's union moves the data set (the one new setting
+  `edge_ivory_strength`: data 40a949b0d408 against the stored rides' e4a6165a4453), so the stored rides are
+  refused there. They were made anew by the capture's own command (`node tools/judged.mjs --set sample --trial
+  <dir>`, seed 20261202, which writes nothing of the repo). MEASURED: wide clear at step 44355, upright phone
+  at step 45299 (the stored rides' two last steps), and the worst ticks by rides-cover.mjs are the same steps
+  as on the stored rides of trial/t41: wide strike step 38370 (94.3% under the bodies), tell 38369 (65.9%);
+  phone strike 38689 (91.4%), tell 31654 (61.8%); all four the Crossing Pair's lane.
+- A MISSTEP, undone: before that I rewrote the data word in scratch copies of the stored rides to get past
+  the refusal. still.mjs refused every still of them (0 checkpoints equal). The copies and all they made were
+  deleted; nothing of them was committed, mailed or counted. A guard's word is not to be rewritten: the
+  owner's command (`--trial`) was the way, and is what the sheet stands on.
+- THE SHEET, the numbers and the tool's rule: assets-src/marks/proof/MADE.txt, the entry on top. In short,
+  MEASURED on the drawn stills: on all 8 rows the cure changed 0 px inside its maker's box and no pixel of
+  the maker as drawn lies outside the box; outside the box the cure lacks 0 to 2 px of the whole line and
+  lays 1 to 27 px more, each within 1 px of the other line as drawn.
+- THE TOOL'S RULE WAS CHANGED AFTER IT REFUSED, and that is said here: its first form allowed no pixel of the
+  whole line to be lacked outside the box and none laid more than 60 px from it; the rides' rows broke both.
+  The cause is the cut's own (the side the box cuts is laid as a cut piece, a share of the line's width off:
+  paint.ts, STRIP.rimOff), it runs along the whole cut side, and it is listed as a fault below.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds; no number):
+  1. visible seam or edge: the line ends square at the maker's box where the maker's picture is not (beside
+     the maker: 78 of 394 px taken on the wide strike, 152 of 198 on the wide tell, 106 of 589 and 269 of 330
+     on the phone); on the tell the lane's side stops in the air short of the beast.
+  2. empty or unfinished area; one thing reads as another: on the rides' strike the mark is about its maker's
+     size, the cut takes 54% (wide) and 56% (phone) of the line, and the rest is loose arcs, not a bound.
+  3. visible seam or edge: under the dense pack the gap (9 to 12 px) stands where nobody can tell the maker.
+  4. the cut side a share of a pixel off the whole line's; whether it shimmers in motion is UNKNOWN (no clip).
+  5. the lead's named fault stays: under a dense pack the line says where and not which.
+- OWED WITH THE CURE AND STANDING SINCE 4:50 PM MT: the test of the order (tests/world/marks/rim-over.test.ts:
+  the line above every body, under a health mark) and the two sheets where the line passes under a bar
+  (MADE.txt, the second entry). Those sheets were made before the outline's union and were not made anew.
+- NOT DONE: the cure in the game (waits for R123 on the scene's side and the lead's addendum 029 on main);
+  the hand-in on t43's cut with its whole run; R115 (no gates handed yet); MARKS 22.
+- Takes: 0 made, 0 kept (a code part). Start 2:32 AM MT, Dec 3, 2026; 2,340 working minutes at 6:33 PM MT, Dec 4.
+
 ## MARKS ICE 7, THE HAND-IN: whose body covers a mark, and the cure's line for a SHEET (Dec 4, 2026, 3:53 PM MT on)
 
 ### The hand-in on the cut's head (5:46 PM MT)

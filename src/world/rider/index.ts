@@ -642,6 +642,12 @@ export interface Proof {
   ring?: boolean;
   /** A plan that is not the data's: the tests' own, and a proof page's where the data holds no width of the aura yet. */
   plan?: RiderPlan;
+  /**
+   * The white shapes laid as their stored `flash-` frames though the sink has `shapeOf`: a proof page's word, for
+   * the two ways side by side on one page (the lead's order of Dec 4, 2026, 6:56 PM MT: `Both ways stand this
+   * round`, the measure of the built page). The game gives none.
+   */
+  stored?: boolean;
 }
 
 /** A colour moved a share of the way from white to `to`, channel by channel: the gold of the ring and of a fleck, whose pieces are painted pale. */
@@ -774,21 +780,34 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     }
     // every layer's own shape (its `flash-` frame, the key in white) laid RING_LAYS times round its place, `far`
     // outside it, in one colour: the stuff of the aura and of the hurt's outline, on his own picture and under it
+    // THE WHITE SHAPE OF A LAYER, MADE AT THE DRAW WHERE THE SINK CAN (the lead's order of Dec 4, 2026, 6:56 PM MT:
+    // `lay sink.shapeOf where the sink has it and your stored flash frame where it has not ... Your 10 frost-horse
+    // flash frames stay stored. Both ways stand this round`; src/contracts/world.ts, `WorldSink.shapeOf`). The
+    // `flash-` frame of a WHOLE key is that key's own alpha in white, of the key's size and anchor (MEASURED by
+    // build-rig.py, assets-src/rider/proof/flash-shape.json), so a sink that has the word is given the key's own
+    // name and the same numbers; a sink without it, or one that names it undefined, is given the stored frame as
+    // before. `whole` false: a layer whose white shape is not its own alpha (the frost's: the horse-with-frost's
+    // shape less the horse's own), always the stored frame.
+    const shape = (part: string, key: string, x: number, y: number, rot: number, tint: number, share: number, add: boolean | undefined, whole: boolean): void => {
+      const made = whole && !proof.stored && sink.shapeOf ? frames(`${part}/${key}`) : null;
+      if (made && sink.shapeOf) { sink.shapeOf(`${part}/${key}`, x, y, made.wL * w, made.hL, rot * side, tint, share, made.ax, made.ay, add); return; }
+      const name = `${part}/flash-${key}`;
+      const f = frames(name);
+      if (f) sink.picture(name, x, y, f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add);
+    };
     const ring = (far: number, tint: number, share: number, add = false): void => {
-      const lay = (name: string, at: readonly number[], rot: number): void => {
-        const f = frames(name);
-        if (!f) return;
+      const lay = (part: string, key: string, at: readonly number[], rot: number, whole = true): void => {
         for (let i = 0; i < RING_LAYS; i++) {
           const a = (i / RING_LAYS) * TURN;
-          sink.picture(name, x0 + at[0]! * w + Math.cos(a) * far, y0 + at[1]! + Math.sin(a) * far, f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add);
+          shape(part, key, x0 + at[0]! * w + Math.cos(a) * far, y0 + at[1]! + Math.sin(a) * far, rot, tint, share, add, whole);
         }
       };
-      lay(`${MOUNT}/flash-${pose.tail}`, join.dock, pose.tailRot);
-      lay(`${MOUNT}/flash-horse-${pose.state}`, here, 0);
-      if (frost !== '') lay(`${MOUNT}/flash-${frost}`, here, 0);
-      lay(`${MOUNT}/flash-${pose.mane}`, join.poll, join.maneRot);
-      lay(`${KNIGHT}/flash-${pose.cape}`, collar, pose.capeRot);
-      lay(`${KNIGHT}/flash-knight`, seat, join.lean);
+      lay(MOUNT, pose.tail, join.dock, pose.tailRot);
+      lay(MOUNT, `horse-${pose.state}`, here, 0);
+      if (frost !== '') lay(MOUNT, frost, here, 0, false);
+      lay(MOUNT, pose.mane, join.poll, join.maneRot);
+      lay(KNIGHT, pose.cape, collar, pose.capeRot);
+      lay(KNIGHT, 'knight', seat, join.lean);
     };
     if (hurt && pose.hurt > 0) {
       // the hurt's outline: first in the dark line's colour as far out as the dark line ends, then in the pale
@@ -802,7 +821,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // what is laid over a layer: the hit's white shape at its share
     const over = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
       if (lit > 0) {
-        one(`${part}/flash-${key}`, at, rot, lit);
+        shape(part, key, x0 + at[0]! * w, y0 + at[1]!, rot, WHITE, lit, undefined, key !== frost);
         if (edged && line === 'edge' && hurt && pose.hurt > 0) one(`${part}/edge-${key}`, at, rot);
       }
     };

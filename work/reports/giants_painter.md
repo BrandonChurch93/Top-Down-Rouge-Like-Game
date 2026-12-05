@@ -1,5 +1,155 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, LAND 5: THE SNOW STALKER'S SECOND TAKE OF THE LOOK, KEPT; THE THREE KEPT LOOKS ON ONE SHEET; NO KEY IS CUT (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 8:19 PM MT of Dec 4 (2,507 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 7:43 PM MT: "Q1 RULED YES, your pick: ONE second take of the Stalkers look, tail low and close, the coat a shade darker, before any key of his. Q2 RULED NO, your pick: no second take of the Draugr; his sheets are asked with the blade clear of the legs". And: "after the Stalkers second take you send me ONE sheet of the three looks again (the new Stalker in), then the keys in your order".
+
+### What stands (0e190a9a4f4883bca9b516edd4a1d422942e6c63, with the sheet and this report laid on it)
+
+- THE SNOW STALKER, take 2 of the look: ONE take, `gpt_image_2_6_flare` named in the call, 7:47 PM MT, transparent, 1:1 asked. The tool's file as it came: `assets-src/body-la5-giant-snow-stalker/original/t2_look.png`, 1536x1024, 2,270,457 B, sha256 00d1ee3ce21b93a9ee49d53818ed1e4457e15ad77ebd69fe7805314a5433e293; its outline 1402x987, no paint on a canvas edge (MEASURED). Passed in: the parent's crop of the approved EN18 sheet, the approved EN18 sheet whole, and the Giant Boar's crop of the approved EN3 sheet as the measure of a giant; no rejected picture. KEPT as the look, a working picture. Take 1 stays in `original/` as the first look the lead saw, `kept: false` with its why. Takes of the Stalker: 2 made, 1 kept. The Draugr 1 made, 1 kept; the Ram 1 made, 1 kept.
+- `takes.json`, `prepared.json`, `RECIPE.md`, `original/prompts.json` and `passed-in/` of the Stalker are written again by `make-prompts.py`; MEASURED: the words of take 1 and of take 2 in `original/prompts.json` are the words each was sent with (`lookAsked`). ASSETS.md: the row of take 1 reworded (take 1 of 2, not the look), one row for take 2 at the END of table Pictures.
+- THE WORDS OF THE SHEETS TO COME (no take made of them):
+  - Stalker: every sheet asks the tail low and close unless a pose says where the tail is, the coat dark slate, the eyes painted large and bright enough to be seen from far off.
+  - Draugr (the lead's Q2): every sheet asks the broadsword held CLEAR OF THE LEGS. MEASURED: the look's prompt is unchanged, the 12 sheet prompts changed. If his first sheet of keys still tangles blade and legs, I say so and the look is taken again before more keys.
+  - Ram (the lead's pick (d), the bands stay as the approved picture wears them): every sheet names the bands and the cuffs rust-brown iron, as in image 1, and asks a clear empty margin above the highest spine and below the lowest hoof (the look stands whole in its canvas by one pixel). MEASURED: the look's prompt is unchanged, the 13 sheet prompts changed.
+- `assets-src/body-la5-giant-frost-draugr/own-ground.py kept`: a second mode of the sheet's script. It lays the KEPT look of each on the two cuts of the approved LA5, and a third ground, open snow again, with the Stalker's take 1 beside take 2. The first sheet and its measures stay as committed.
+
+### The sheet (looked at by me, whole in three cuts at its own size)
+
+- `assets-src/body-la5-giant-frost-draugr/proof/Dusk Knight - Work In Progress - Land 5 giants, the kept looks with the Snow Stalker's second take, on the approved Frostpeak Pass, a reference ground, 100 percent and 200 - 1590x4260.jpg`, 1,826,336 B, sha256 0bd1298fadd2ceaae5f8fbd50f9840e70f07d1c931bcd515fc90fabe996ecba5, JPEG quality 92; its measures in `proof/kept-looks-measures.json`. Built on a clean tree (its TREE line names 0e190a9a, no uncommitted file). The script proves, before it writes, that in each cell the ground with the look differs from the ground alone.
+- A REFERENCE GROUND, not the game's floor: land 5's floors are not painted. Working pictures, not approved.
+- SEEN: the Stalker of take 2 is clearly the larger and heavier animal beside take 1 and stands with the Ram as a giant; it is a dark mass on the snow where take 1 was the snow's grey.
+- MY FAULTS OF TAKE 2 (on the sheet): (1) at 100 percent the darker coat swallows the drawing inside it: the mane, the back and the far legs are one dark shape, and the amber eyes are two pixels, hardly seen; the pale ruff and muzzle and the pale paws carry the head and the feet. (2) The tucked tail and the hind legs make one dark clump behind, which at 100 percent can read as a fifth leg. (3) It reaches forward in a long stalking stride, more than it stands on four flat paws as asked. (4) The tool gave 1536x1024 where 1:1 was asked.
+- THE PAINTER'S ROUGH MEASURE (contour against the ground under it, the tenth part from below; NOT the judge of the bodies' builder, and by the lead's word a warning only until land 5's floor is painted): with the dark edge on open snow the Draugr 3.21, the Stalker (take 2) 2.99, the Ram 3.29; on the dark paving 2.41, 2.05, 1.97; on open snow again take 1 3.15, take 2 3.18. The measure says no more of take 2 than of take 1; what take 2 gains is seen, not measured.
+
+### The Giant Sandstone Golem's flinch-1 (the lead's ask of 8:03 PM MT), MEASURED on the tool's file `original/t1_flinch.png`, in its own px
+
+- Height, outline top to bottom at alpha 128: the sheet's first pose (the copy of the kept look, the pose every key of the sheet is scaled by) 629 px; flinch-1 623 px; flinch-2 598 px. In the cut keys (the sheet's factor 0.6233): 392, 389 and 373 px.
+- His chest has NO cut block to measure in either: in the look the chest is behind the scarf and the arm; in flinch-1 the chest is painted as small rounded rubble, stones of about 20 px, where the look's nearest cut blocks (the upper arm) are about 100 px across and flinch-1's shoulder blocks about 65 px.
+- What can be measured across both, read by me on a 50 px grid (within about 8 px): the head across 133 px in the look, 115 px in flinch-1 (0.86); the shield's long side about 383 px against about 334 px (0.87); the planted foot across 230 px against 212 px (0.92). The eyes stand as far apart in both (about 35 px), the straps and rivets are as broad in both.
+- SO: he is not drawn smaller as a whole (his height is within a hundredth), and it is not the pose alone: he is drawn LEANER and of finer stones, his head, shield and foot smaller by about an eighth, his limbs longer. That is more than a twentieth. flinch-2 on the same sheet is the look's build.
+- MY PICK: ONE new take of the flinch sheet, asked with the head, the shield and the cut blocks as large as in image 1 and no rubble; taken only on the lead's yes (his word of 6:52 PM MT: no further take of land 4's three without one line to him first; this is that line). Until then flinch-1 stands as it is.
+
+### Checks, MEASURED on 0e190a9a4f4883bca9b516edd4a1d422942e6c63
+
+- `npm run -s marks`: PASS, 649 pictures read, 649 named by a row of ASSETS.md, 0 with no row.
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/world/bodies/big`: 18 files, 333 passed, 18 skipped.
+- `git diff --quiet origin/trial/t43 HEAD -- src/data/MANIFEST.json`: exit 0, the MANIFEST does not move.
+- THE WHOLE RUN of this rev: started alone after this report is pushed; its result comes in the next block. This rev changes no file of `src/` or `tests/`: three `make-prompts.py`, one sheet script, the files they write, ASSETS.md, one tool's file, the proof and this report.
+
+### NOT DONE
+
+- No key of land 5. No `part.json`. Nothing of land 5 in a pack or in the game.
+- Land 5's looks are not judged on the game's floor (not painted).
+- The Golem's flinch sheet is not taken again (waits for the lead's word).
+
+## Dec 4, 2026, THE WHOLE RUN OF cd471f3d0fa74cb16f22d054d9dda1536842c54c (land 5's first looks, built on origin/trial/t43), handed in for T44
+
+Start: 2:32 AM MT of Dec 3. Written at 8:16 PM MT of Dec 4 (2,504 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- MEASURED: `nice -n 10 npm test` on cd471f3d0fa74cb16f22d054d9dda1536842c54c, the tree clean, ALONE as a run (no other test, build or ride of mine beside it), 7:38:12 PM to 8:15:51 PM MT of Dec 4: exit 1. Test files 1,124: 1,121 passed, 3 failed. Tests 17,763: 17,659 passed, 5 failed, 6 expected fail, 78 skipped, 15 todo. Duration 2,251.60 s by vitest.
+- Beside it ran, of mine: reads of the tree, text edits and picture cuts under /tmp, ONE call of the picture tool (the Snow Stalker's second take, a remote call), and the scratch prepares and sheet builds of land 5 under /tmp (Python, seconds each). Nothing was written into the tree under test. What other builders ran on the same machine is UNKNOWN to me.
+- THE THREE RED FILES, all three on the lead's list of 7:34 PM MT ("EXPECTED RED on the bare cut until the join"), each read for its cause:
+  - `tests/ui/words-made.test.ts`, 3 of 3 failed, no time limit hit: each is `expected 'e4a6165a…' to be '51ca9190…'` at l.106, the data set the three stored rides of `replays/` carry against the data set of the cut. The lead's named cause. Nothing of Q3B is in it.
+  - `tests/world/sheets/held.test.ts` (1 of 3) and `tests/world/sheets/passed.test.ts` (1 of 3): the packer's check gives 149 lines where none is wanted. MEASURED by reading all 149: every line names `public/assets/common` against `assets-src/mount-destrier` (the frost frames) or `public/assets/la1` against `assets-src/floor-la1`, `assets-src/walls-la1` or `assets-src/props-la1` (the quiet paving, the wall feet): the packs of the cut are older than those sources, and the packs are Q1's to commit at the join. NO line names a `body-` folder. Nothing of Q3B is in it.
+- NOT red here, though the lead's list names them as expected red on the bare cut: the stored-rides test, the replay proofs and the picture-memory tests. Why they pass on this tree is UNKNOWN to me; I did not run them apart.
+- No other file is red.
+
+## Dec 4, 2026, LAND 5'S THREE GIANTS: THE FIRST LOOKS, ONE TAKE EACH, ON THE APPROVED FROSTPEAK PASS; NO KEY IS CUT (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 7:38 PM MT of Dec 4 (2,466 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 6:52 PM MT: "then land 5's three, first looks on the approved picture of their land, one take each, one sheet to me before any key is cut."
+
+### What stands (ca5f3a0cf659f50a7aea29f9a9e032010d419383, with the sheet and this report laid on it)
+
+- Three new folders, each with `make-prompts.py` (the plan in the card's own words), `prepared.json`, `RECIPE.md`, `passed-in/`, `original/t1_look.png` (the tool's file as it came), `original/prompts.json` and `takes.json`. NO `part.json`, NO `keys/`: nothing of land 5 is in a pack or in the game.
+- `assets-src/body-la5-giant-frost-draugr/` (`enemy_la5_giant_frost_draugr`, Swarmer, parent `EN18-1`; `game-plan/boss-cards/LA5-frostpeak-pass.md` l.170 to 182): the plan names 13 takes and 29 keys.
+- `assets-src/body-la5-giant-snow-stalker/` (`enemy_la5_giant_snow_stalker`, Pack Flanker, parent `EN18-2`; l.184 to 196): 14 takes and 35 keys.
+- `assets-src/body-la5-giant-glacial-ram/` (`enemy_la5_giant_glacial_ram`, Telegraphed Charger, parent `EN19-1`; l.198 to 210): 14 takes and 32 keys.
+- TAKES: ONE of each look, made 7:04 to 7:05 PM MT, each with `model: "gpt_image_2_6_flare"` named in the call, transparent, 1:1 asked, and passed the parent cut off its approved sheet, the approved sheet whole and the Giant Boar Raider cut off approved `EN3`. All three KEPT as working pictures. Take count: Frost Draugr 1 made, 1 kept; Snow Stalker 1, 1; Glacial Ram 1, 1. The tripwire of 12 is far.
+- MEASURED on the tool's files: Frost Draugr 1145x1374, outline 942x1284, sha256 `176344190575cd96c143bbc9ab5670cc39e9a1fc5ff7beb5d21845bc036f3f96`; Snow Stalker 1536x1024, outline 1436x904, sha256 `7f84702ca1f8be05be33e299803f4e1d5b753874c30c28412a197c96f8042235`; Glacial Ram 1536x1024, outline 1398x1022, sha256 `6aef4cb675be5b279b83ccad3e38f487de1caa11ff42f2a89985ab7f9c40772a`. No solid pixel on a canvas edge of any; each file's own `caBX` block names `gpt-image-2.6-flare`.
+- Three rows at the END of table Pictures of ASSETS.md.
+
+### The sheet
+
+- `assets-src/body-la5-giant-frost-draugr/proof/Dusk Knight - Work In Progress - Land 5 giants as first looks on the approved Frostpeak Pass, a reference ground, 100 percent and 200 - 1590x3098.jpg` (1,477,593 bytes, JPEG quality 92), by `assets-src/body-la5-giant-frost-draugr/own-ground.py`, with `own-ground-measures.json` beside it.
+- A REFERENCE GROUND, NOT THE GAME'S FLOOR: two cuts of the approved LA5 at its own pixels, open snow (800, 270) 570x220 with the three side by side, and the dark paving (520, 390) 260x220 laid three times with one look each. Land 5's floors are not painted.
+- Each look is brought by one resampling to the class Giant's drawn length, 1.85 L (`game-plan/BALANCE-feel.md` l.240), at the wide window's px a L of land 4's first sheet. Left as taken; right with the dark edge as `build.py` lays it on a key and NO pale line (the lead's ruling of 2:47 PM MT); below each ground every look both ways at 200 percent.
+- The script refuses a cell where the ground with the look and the ground alone do not differ. MEASURED: by more than 15 of 255, open snow 5,394, 5,147 and 6,580 px as taken and 5,708, 5,409 and 6,805 px with the edge; the dark paving 5,354, 5,040 and 6,545 and 5,685, 5,298 and 6,750 px. A label wider than its cell is refused too.
+- THE PAINTER'S ROUGH MEASURE (contour against the ground under it, the tenth part from below / the middle; NOT the bodies' builder's judge): open snow with the dark edge, Frost Draugr 3.21 / 6.04, Snow Stalker 3.08 / 5.57, Glacial Ram 3.29 / 5.92; the dark paving with the dark edge, 2.41 / 4.28, 2.21 / 3.82, 1.97 / 3.94.
+
+### SEEN by me on the sheet (its two halves looked at, at their own size)
+
+- All three are laid with no rim and no shadow and lie flat. How they read on the game's floor of land 5 is UNKNOWN.
+- Giant Frost Draugr: stands tall and reads well on the snow. FAULT: his broadsword lies across both shins, so blade and legs are one tangle at 100 percent, and the blade's pale face is near the snow's lightness; his eyes are hardly seen; on the dark paving his boots sink into the stones.
+- Giant Snow Stalker: nearest to the snow of the three, held by its dark line, charcoal back and pale ruff; the eyes read. FAULT, NOT AS ASKED: the tail streams out behind (asked low and close), so by its longer side the body draws smaller than the other two and reads least like a giant: the fault of the Jackal's first take over again.
+- Giant Glacial Ram: reads best and largest. The horn bands and cuffs came copper-brown, as the approved regular wears them, where the card says iron. It stands whole in the tool's canvas by one pixel at top and bottom: every sheet of it is asked with a wider margin.
+- On the dark paving all three lose their feet by my rough measure (under 2.5 at the tenth part even with the dark edge); on the open snow none does. The Giant Glacial Ram on the dark paving, 1.97, is under the gate of a giant with the dark edge alone (`kit/addenda/027-the-outlines-pale-line.md`, rule 6, read by me at 7:35 PM MT) BY THIS ROUGH MEASURE ON A REFERENCE GROUND: not the judge, not a floor of the game, no rim, no shadow.
+
+### PICKS (built on, unless the lead says no)
+
+- (a) THE GAIT. The LA5 card paints each giant's stride and names no pace by word (l.173 "heavy, lurching dead-march strides", l.187 "silent, spring-loaded flanking lope", l.201 "stiff-legged, heavy-shouldered mountain trot"). PICK: the gait of the giant's kind, from `game-plan/ENEMIES-behaviours.md`: Frost Draugr Walk (l.76), Snow Stalker Run (l.125), rest at Walk, Glacial Ram Walk (l.201). `prepared.json` says that it is a pick.
+- (b) THE OPENING: two keys from the card's one held pose (l.177, l.191, l.205), as on land 4.
+- (c) THE DEATH: three keys from the card's line (l.179, l.193, l.207); the Ram's tell of four keys is asked on two sheets.
+- (d) The Ram's copper bands stay as the approved regular wears them.
+
+### What changed in the code
+
+- `src/world/bodies/big/dev/prepare.py`: a body may name `gait.file` and `gait.pick` (a gait quoted from the plan's behaviours, said as a pick in the plan and the recipe) and `toDraw` (the card's own words that the giant's painting is to be drawn). Every other giant's `make-prompts.py` was run again: no `prepared.json` or `RECIPE.md` moved but land 4's three (below) and the Giant Gargoyle Hound's, which had not been prepared since the ruling of Dec 4 and now carries the status line in place of the withdrawn one (one line of each file). `tests/world/bodies/big/prepared.test.ts`: the new quotes are held against the plan's files like every other, and a gait quoted from another file than the card must be from `game-plan/ENEMIES-behaviours.md` and say that it is a pick.
+- MY FAULT, FOUND NOW AND MENDED: land 4's three RECIPE.md said `the card: "parent art is not a drawn giant"`. Those words stand on the LA2 and LA3 cards, not on LA4's. So did a PICK line of theirs (`this card's "to be drawn independently at boss size, not upscaled"`). Each now quotes its own card's line in both places (`game-plan/boss-cards/LA4-scorched-wastes.md` l.203, l.224, l.245: "Giant 2.5x painting to be drawn separately (never bitmap-scaled)"). RED FIRST: the test that a recipe types those two phrases only where its card holds them was seen red on land 4's old recipes ("body-la4-giant-jackal-raider: the recipe quotes the card: parent art is not a drawn giant"), then green. No picture, key or `part.json` of land 4 moved.
+- THE BASE: origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017, merged (never rebased) into the branch after 301d7eb1, no conflict (the lead's mail of 7:34 PM MT: "From now a hand-in is built on origin/trial/t43 and rides t44"). src/data/MANIFEST.json DOES NOT MOVE against origin/trial/t43.
+- MEASURED on ca5f3a0c: tsc 0; `npx vitest run tests/world/bodies/big`: 18 files, 333 passed, 18 skipped; `npm run -s marks`: PASS, 648 pictures read, 648 named by a row, 0 with no row.
+- THE WHOLE RUN: NOT RUN when this was written. It is started alone on the pushed head after this block; its result stands in the block laid on top of this one. The sheet goes to the lead before it ends, as a picture to be seen; the sha is handed in with the run's result.
+
+### NOT DONE
+
+- No sheet of keys of land 5: none before the lead's word. No second take of any look. Land 5's floor is not painted: the looks are not judged on it.
+- (c) of the mail of 1:52 PM stays where it is. Land 3's two faults stay owed with land 3. Land 4's looks are judged again on land 4's floor when it stands. The thaw's two words on `noteBody`: nothing before the scene's sha is named.
+
+### QUESTIONS, each with my pick
+
+- Q1. A second take of the Snow Stalker's look for the tail (low and close, the coat a shade darker)? MY PICK: YES, one take, before its keys; the Jackal showed that a tail streaming behind costs the body its size on every sheet cut from the look.
+- Q2. A second take of the Frost Draugr's look for the blade (darker, held clear of the legs)? MY PICK: NO; the sheets of keys can be asked with the blade clear of the legs, and the look reads.
+
+## Dec 4, 2026, A BIG BODY LOOKED AT WITH THE PALE LINE AT STRENGTH 0; MY DEV PAGE ENTERS THE PACKS THAT STAND (branches agent/world-giants and agent/world-giants-outline)
+
+Start: 2:32 AM MT of Dec 3. Written at 7:30 PM MT of Dec 4 (2,458 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 3:53 PM MT: "A big body at edge strength 0: look at one when the bodies' builder's union stands and say what you see."
+- NOT DONE of the block below: `still.mjs` of my folder ended on "The pack .../la2/pack.json did not load" since the packer passes la2 and la3 by.
+
+### A. The dev page's mend (d1c3d60e8d16a6dc909ef8dac19b2868a332955e red first, then 11b164a71499d345b4b8cbc4f397c0d2a7918f52)
+
+- RED FIRST: `tests/world/bodies/big/dev-packs.test.ts`, seen red on d1c3d60e (the module not written). Then `src/world/bodies/big/dev/packs.ts` (`packsToEnter`: the common pack, the bodies' packs that stand, the further ones asked for; the others named; the common pack or a pack asked for by name absent: refused by name) and `dev/standing.mjs` (the folders that hold a pack.json). dev.ts `load` takes the standing packs and `pick` refuses a body of an absent pack by name; still.mjs, hit.mjs, ring.mjs and state.mjs tell the page.
+- MEASURED on 11b164a7: tsc 0; `npx vitest run tests/world/bodies/big`: 17 files, 315 passed, 18 skipped (7 new tests). `still.mjs --fight 0 --moment tell:hook:0.5 --nth seen`: exit 0, "packs entered common, la1, la4", la2 and la3 said absent. NOT RUN since the mend: hit.mjs, ring.mjs, state.mjs (their one changed line passes `node --check` and tsc; the page's side is the same `load`).
+
+### B. The look (f291128bf0263952ee6574aa571f66ea2338d903)
+
+- The outline's branch brought onto the union: agent/world-giants-outline 2a4555f13a71485119c4bcadb4e79d0298e0c6d3 = the sheets' builder's c156742063380ab7ee84b6f8370c5727a41b0e44 (it holds the bodies' union on the cut, its packs and my 83ee3bdb) with agent/world-giants 11b164a7 merged, no conflict. MEASURED on it: tsc 0; tests/world/bodies/big 18 files, 333 passed, 18 skipped; `edge_ivory_strength` 0 in its data. Sent to the bodies' builder. NOT RUN by me: a whole run of it, the outline's judge.
+- Two stills of the game itself, the Giant Boar Raider in his Giant Hook's tell, each with the packs made of its own tree's assets-src/: on 11b164a7 from the committed replay la1-1-none-seed-0; on 2a4555f1 from that tree's own ride (`node bots/run.mjs --level LA1.1 --seeds 1 --rider none`, seed 0, "equal at 117 of 117 checkpoints and at the end": the union's data set is another and the committed replay is refused there by name).
+- MEASURED by `src/world/bodies/big/dev/edge-proof.py` (new; it refuses two stills that are not of the same step, tick, body, place and view): both at step 18656, tick 18396; 4,803 pixels differ, all inside the body's box (356 by 357 px; the knight stands inside it), 0 outside. One sheet under the Giant's `proof/` (1,311,443 bytes), one bullet on top of "In the level" of his RECIPE.md.
+- SEEN by me on the sheet and on two cuts of it at their own size: at strength 0 the pale band is gone from the Giant and from the knight and the dark edge stands whole round both. On land 1's grass and inside the red mark of his own tell he reads at once at 100 percent: the cleaver, the shield's rim and his head part from the ground by the dark edge and their own light. His dark legs and boots part from the ground less than before where the weapon's ring lies over them. He no longer looks cut out and laid on. UNKNOWN: the same on a dark ground; the bodies' builder's judge on him; the other twelve big bodies, of which no still at strength 0 was made.
+
+### C. The whole run (f291128b)
+
+- f291128b = 7f74f851 (the hand-in of 6:37 PM MT), then d1c3d60e, 11b164a7 and the sheet with its script. Against origin/trial/t42 425af596 it differs in files of my folders and in ASSETS.md (my rows) alone. src/data/MANIFEST.json DOES NOT MOVE.
+- MEASURED, THE WHOLE RUN of f291128b (`nice -n 10 npm test` in /tmp/wt, alone, 6:51:49 PM to 7:29:39 PM MT): exit 1; 1,092 files, 1,090 passed, 2 failed; 17,344 tests: 17,244 passed, 2 failed, 6 expected fail, 77 skipped, 15 todo; 2,262.38 s. The two reds are `tests/world/sheets/held.test.ts` and `tests/world/sheets/passed.test.ts`, one test each: the two of the missing la4 pack, the same two as on 66817c37 and 7f74f851, RULED by the lead at 6:52 PM MT "nothing on your side". No other red, no time-limit red.
+- Beside it ran, nothing of it written into the run's tree: reads, text edits under /tmp, light reads of git blobs, small cuts of pictures by Python under /tmp, three remote calls of `generate_image` (land 5's looks, the block above this one when it stands) and scratch builds of their sheet under /tmp.
+
+### NOT DONE
+
+- (c) of the mail of 1:52 PM stays where it is. Land 3's two faults stay owed with land 3. No pack of land 4 on agent/world-giants; the looks are judged again on land 4's floor when it stands. The thaw's two words on `noteBody`: nothing before the scene's sha is named.
+
 ## Dec 4, 2026, LAND 4'S THREE GIANTS: EVERY KEY CUT, THE THREE IN CODE, THEIR EDGE FRAMES AT STRENGTH 0 ON THE OUTLINE'S BRANCH; THE QUAKE CLEAR IN THE IPAD AND THE UPRIGHT PHONE; THE UNION WITH THE JOINED HEAD OF trial/t42 (branches agent/world-giants and agent/world-giants-outline)
 
 Start: 2:32 AM MT of Dec 3. Written at 6:35 PM MT of Dec 4 (2,403 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. Every key of land 4 is a WORKING PICTURE: what Brandon has not seen is not approved.

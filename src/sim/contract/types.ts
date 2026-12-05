@@ -1189,8 +1189,11 @@ export interface FieldGate {
  * the field on a walled map (ENEMIES-behaviours.md l.25, "Walled Courtyard and Bridge have solid boundary
  * walls"), and it stops more than a prop does: SOLID_STOPS of solids.ts. What the field owes of a wall:
  *  - one or more for each edge of state.field.bounds that is not null, in state.field.solids and by
- *    solidsOf, field.solidsNear, freePlace and freePlaceAlong as any solid; none for an open way (the Bridge
- *    along its length) and none on an Open Field, whose states hash as before;
+ *    solidsOf and field.solidsNear as any solid; none for an open way (the Bridge along its length) and
+ *    none on an Open Field, whose states hash as before. The two placers do NOT read it as any solid (the
+ *    words of modules.ts, FieldModule, and the lead's order of Dec 4, 2026, 9:45 PM MT): freePlace does
+ *    not read a map's wall for its pad, and freePlaceAlong reads "NO wall, a map's or a ring's: its caller
+ *    holds the place to those", a map's gate with its walls;
  *  - its shape is a capsule whose flat inner face lies exactly ON the bound's line, never inside it (the
  *    boss's ring search holds on that alone), with its spine to the edge's ends or past them, so that the
  *    edge is covered whole (the flat face runs as far as the spine; a round end lies behind the line); the

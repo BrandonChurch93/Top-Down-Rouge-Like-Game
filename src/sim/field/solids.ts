@@ -682,14 +682,22 @@ function shapeEnd(shape: SolidShape, rho: number, px: number, py: number, wx: nu
  * of every solid by the knight's way: for a thing that must not come nearer the view than it was laid (a
  * breakable prop, BALANCE-feel.md l.404). A place that is free already comes back as it is. A way of no
  * length leads nowhere: the place comes back as it is, free or not.
+ * The map's own edge, a wall or a gate, is not read, as freePlace does not read it for its pad: a thing lies
+ * against a wall's face with no clear, and the contract leaves the walls to the caller (src/sim/contract/
+ * modules.ts, FieldModule.freePlaceAlong: "It reads the laid solids and the live barriers within one cell's
+ * side of `pos`, and NO wall, a map's or a ring's: its caller holds the place to those"; "a place it gives
+ * is one freePlace leaves as it is"). The lead's ruling of Dec 4, 2026, 8:31 PM MT, on the boss builder's
+ * finding (a gem beside a wall lay up to the pad farther in than the first place where one may, addendum
+ * 012, rule 10): "freePlaceAlong leaves the maps edge to its caller as freePlace does". His, not a pick.
  */
 export function freePlaceAlong(state: State, ctx: Ctx, pos: Vec, radius: number, wx: number, wy: number): Vec {
   const rho = radius + wayClear(ctx);
   const out = { x: pos.x, y: pos.y };
   if (wx === 0 && wy === 0) return out;
   const far = cellSide(ctx);
-  // Every solid the way can meet before it is past the first: those of the cells about the place.
-  const near = solidsNear(state, ctx, pos, rho + far);
+  // Every solid the way can meet before it is past the first: those of the cells about the place. The
+  // map's walls and gates are left to the caller.
+  const near = solidsNear(state, ctx, pos, rho + far).filter((s) => !ofMapEdge(s));
   for (let pass = 0; pass <= near.length; pass++) {
     let moved = false;
     for (const s of near) {
