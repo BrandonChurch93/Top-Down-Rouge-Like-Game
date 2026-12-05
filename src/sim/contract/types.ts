@@ -165,8 +165,9 @@ export interface RunStart {
   /**
    * The zoom this ride's field starts at, in the place of the setting `field_zoom_start` (the lead's order
    * of Dec 5, 2026, 1:06 PM MT, (2): the working copy lets Brandon pick the start by playing). Absent in a
-   * ride that gives none: the setting stands. Given: a row of the setting `field_zoom_start_choices`, else
-   * makeState throws; read by fieldZoomStart(start, data) of state.ts alone. It stands for the whole ride
+   * ride that gives none: the setting stands. Given: a row of the setting `field_zoom_start_choices` as the
+   * data holds it (kit/addenda/032, rule 2: never rounded or clamped), else makeState throws; read by
+   * fieldZoomStart(start, data) of state.ts alone. It stands for the whole ride
    * and has no input. The start is hashed whole, so a ride that gave a row says so by its hash; a ride that
    * gave none says the setting's value by its view.
    */
