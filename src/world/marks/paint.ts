@@ -268,7 +268,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
  * piece laid twice is darker). The stripes end under the pale edge, `tol` to either side of its middle,
  * as every translucent part of a mark ends under it.
  */
-export function paintPatch(card: Extract<Card, { kind: 'round' }>, spent: number, sink: WorldSink, accent = false, tol = 0): void {
+export function paintPatch(card: Extract<Card, { kind: 'round' }>, spent: number, sink: WorldSink, accent = false, tol = 0, about: { readonly x: number; readonly y: number } | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   const under = n.outsetL - w.dark - w.pale / 2;
@@ -317,7 +317,14 @@ export function paintPatch(card: Extract<Card, { kind: 'round' }>, spent: number
   const left = 1 - (spent > 0 ? (spent < 1 ? spent : 1) : 0);
   const line = w.pale;
   const at = card.r + n.outsetL - Math.max(PATCH.arcInsetL, w.dark + w.pale + w.surround) - line / 2;
-  if (left > 0 && at > 0) {
+  if (left > 0 && at > 0 && about) {
+    // A patch of a cast: its line stands where the hand of a clock about the cast's middle has not yet
+    // come, from 12 o'clock clockwise; the sink it is laid through keeps this patch's share of the field.
+    const cap = w.surround / at;
+    const runs = left < 1 ? wipeRuns(card.x, card.y, at, about.x, about.y, TURN * left) : [[-HALF, -HALF + TURN, 0] as const];
+    for (const [from, to, capped] of runs) arcLine(layer(sink, n.edge, 1), card.x, card.y, at, from - cap * capped, to + cap * capped, line + w.surround * 2);
+    for (const [from, to] of runs) arcLine(layer(sink, n.palette.bright, 1), card.x, card.y, at, from, to, line);
+  } else if (left > 0 && at > 0) {
     // From 12 o'clock clockwise on the screen (y down). The surround runs round the line's two ends.
     const from = -HALF;
     const to = from + TURN * left;
@@ -348,6 +355,127 @@ function segment(lay: Lay, x: number, y: number, r: number, ax: number, ay: numb
   equalSided(lay, px, py, ax, ay, bx, by);
   segment(lay, x, y, r, ax, ay, px, py, off, deep + 1);
   segment(lay, x, y, r, px, py, bx, by, off, deep + 1);
+}
+
+// The places of a circle a wipe is asked at, and the halvings that find where it ends between two of them.
+const WIPE_PLACES = 720;
+const WIPE_HALVINGS = 24;
+
+/**
+ * The pieces of the circle about x, y of the radius `r` that a clock's hand about mx, my has not yet come
+ * to: the places whose bearing about that middle, from 12 o'clock clockwise on the screen (y down), is less
+ * than `upTo`. Each as its two ways on the circle (growing clockwise, the first from -HALF on) and 1: both
+ * its ends are ends of the line (the surround runs round them). None where no place of the circle is left.
+ */
+function wipeRuns(x: number, y: number, r: number, mx: number, my: number, upTo: number): (readonly [number, number, number])[] {
+  const left = (a: number): boolean => {
+    const b = Math.atan2(x + Math.cos(a) * r - mx, -(y + Math.sin(a) * r - my));
+    return (b < 0 ? b + TURN : b) < upTo;
+  };
+  /** Between a place that is left and one that is not: the way where the line ends. */
+  const end = (yes: number, no: number): number => {
+    for (let i = 0; i < WIPE_HALVINGS; i++) {
+      const mid = (yes + no) / 2;
+      if (left(mid)) yes = mid; else no = mid;
+    }
+    return yes;
+  };
+  const step = TURN / WIPE_PLACES;
+  const at = (k: number): number => -HALF + k * step;
+  let first = -1;
+  for (let k = 0; k < WIPE_PLACES && first < 0; k++) if (!left(at(k))) first = k;
+  // Every place asked is left: the whole circle (a hand that has not started, or a middle far off).
+  if (first < 0) return [[-HALF, -HALF + TURN, 0]];
+  const runs: (readonly [number, number, number])[] = [];
+  let from = Number.NaN;
+  for (let i = 1; i <= WIPE_PLACES; i++) {
+    const k = first + i;
+    const now = left(at(k));
+    const was = left(at(k - 1));
+    if (now && !was) from = end(at(k), at(k - 1));
+    else if (!now && was) runs.push([from, end(at(k - 1), at(k)), 1]);
+  }
+  return runs;
+}
+
+/** A disc of a cast: a patch's card, not grown. */
+interface Disc { readonly x: number; readonly y: number; readonly r: number }
+// Two discs are one where their middles and radii differ by less than this, in L.
+const ONE_DISC = 1e-6;
+
+/**
+ * THE CAST OF A PATCH (the lead's ruling of Dec 5, 2026, 4:22 AM MT: "ONE outline about the union of the
+ * cast's discs, the wash laid ONCE over the union (an overlap no darker than the rest) ... The scene hands
+ * each patch the discs of its cast"; the field as the scene's builder said yes to it, 4:27 AM MT: `cast`,
+ * the card's discs of every live patch of the item's group, its own among them, the same list on each).
+ * The contract's item does not carry the word yet (src/contracts/world.ts is the contract's builder's), so
+ * it is read here as a thing that may not be there, and nothing of it is kept.
+ * Null where there is none of two discs or more, where a disc of it is no disc, or where the patch's own
+ * is not among them: the patch is then painted alone, as before.
+ */
+function castOf(it: WorldItem, card: Extract<Card, { kind: 'round' }>): { discs: Disc[]; own: number } | null {
+  const said: unknown = (it as { cast?: unknown }).cast;
+  if (!Array.isArray(said) || said.length < 2) return null;
+  const discs: Disc[] = [];
+  let own = -1;
+  for (const d of said as unknown[]) {
+    if (typeof d !== 'object' || d === null) return null;
+    const { x, y, r } = d as { x?: unknown; y?: unknown; r?: unknown };
+    if (typeof x !== 'number' || typeof y !== 'number' || typeof r !== 'number' || !Number.isFinite(x) || !Number.isFinite(y) || !(r > 0) || !Number.isFinite(r)) return null;
+    if (own < 0 && Math.abs(x - card.x) < ONE_DISC && Math.abs(y - card.y) < ONE_DISC && Math.abs(r - card.r) < ONE_DISC) own = discs.length;
+    discs.push({ x, y, r });
+  }
+  return own < 0 ? null : { discs, own };
+}
+
+/**
+ * A patch's share of its cast's field, as what cuts the rest of it away. PICK 37 (the lead's ruling of Dec
+ * 5, 2026, 4:22 AM MT says what is seen, "ONE outline about the union", not how four items lay it; card M3,
+ * game-plan/ENEMIES-bosses.md l.336, four rings "1.4 L apart"): each item lays a share. To undo: `shareOf`
+ * answers no cut and each patch is painted whole. The field is the union of the
+ * painted discs; it is parted among them by the straight lines on which two painted outlines cross (a
+ * place is the disc's whose painted outline it lies deepest in, by the square of the length), so the
+ * shares touch, none lies over another, and together they are the union: what each patch lays inside its
+ * share is laid once, and the two edges that are left are the union's outline. A straight cut is true.
+ * `grown`: how far a disc is painted beyond its card. Null: the whole patch lies in another's share.
+ */
+function shareOf(cast: { discs: readonly Disc[]; own: number }, grown: number): Cutter[] | null {
+  const me = cast.discs[cast.own]!;
+  const mine = me.r + grown;
+  const out: Cutter[] = [];
+  for (let j = 0; j < cast.discs.length; j++) {
+    if (j === cast.own) continue;
+    const d = cast.discs[j]!;
+    const theirs = d.r + grown;
+    const dx = d.x - me.x;
+    const dy = d.y - me.y;
+    const apart = Math.hypot(dx, dy);
+    if (apart < ONE_DISC) {
+      // One middle: the greater has it all; of two that are one disc, the first of the list.
+      if (theirs > mine + ONE_DISC || (Math.abs(theirs - mine) <= ONE_DISC && j < cast.own)) return null;
+      continue;
+    }
+    // Their painted outlines do not meet: nothing of this patch is the other's.
+    if (apart >= mine + theirs) continue;
+    // The other's: where 2 p.d is more than this (the line through the two places the outlines cross).
+    const k = d.x * d.x + d.y * d.y - me.x * me.x - me.y * me.y - theirs * theirs + mine * mine;
+    out.push(lessOf([[-dx, -dy, -k / 2]]));
+  }
+  return out;
+}
+
+/**
+ * The middle of a cast, about which its one arc drains. PICK 38 (the same ruling: "ONE arc for the cast,
+ * along the union's outline inside it"; it names no middle and no way of draining; the fixture's arc,
+ * research/round6/tools/mark_paint.py l.329, drains about its one disc's middle from 12 o'clock): the mean
+ * of the discs' middles, and the line wiped as by a clock's hand about it (`wipeRuns`), which for one disc
+ * is the fixture's own. The line's length does not drain evenly so. To undo: drain it by its length.
+ */
+function middleOf(discs: readonly Disc[]): { x: number; y: number } {
+  let x = 0;
+  let y = 0;
+  for (const d of discs) { x += d.x; y += d.y; }
+  return { x: x / discs.length, y: y / discs.length };
 }
 
 /**
@@ -612,17 +740,24 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const tol = w.pale * STRIP.rimOff;
   const { walls, hole, all } = cutsOf(it, card.kind !== 'lane', n, tol);
   if (!walls) return;
-  // A striped patch is cut as every mark is, by the same sink.
+  // A striped patch is cut as every mark is, by the same sink; a patch of a cast lays its share of the
+  // cast's field alone, and its arc drains about the cast's middle.
+  const patch = patchOf(it, card);
+  const cast = patch ? castOf(it, card) : null;
+  const share = cast ? shareOf(cast, n.outsetL) : NO_CUT;
+  if (!share) return;
+  const about = cast ? middleOf(cast.discs) : null;
   const paint = (into: WorldSink): void => {
-    if (patchOf(it, card)) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol);
+    if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
     else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink));
   };
-  if (all.length === 0) {
+  const cuts = share.length > 0 ? [...all, ...share] : all;
+  if (cuts.length === 0) {
     paint(sink);
     return;
   }
   const lap = lapOf(sink);
-  paint(cutSink(sink, allOf(all), tol, lap, lap * STRIP.lapMost));
+  paint(cutSink(sink, allOf(cuts), tol, lap, lap * STRIP.lapMost));
   if (hole) sideLines(layer(walls.length > 0 ? cutSink(sink, allOf(walls), tol, lap, lap * STRIP.lapMost) : sink, STRIP.line, 1), hole, card, n.outsetL, w.pale);
 }
 
@@ -666,10 +801,14 @@ function lineOf(it: WorldItem, sink: WorldSink): void {
   const tol = w.pale * STRIP.rimOff;
   const { walls, hole, all } = cutsOf(it, card.kind !== 'lane', n, tol);
   if (!walls) return;
+  // The line of a patch of a cast is the field's: its share of the union's outline alone (dangerOf).
+  const cast = patchOf(it, card) ? castOf(it, card) : null;
+  const share = cast ? shareOf(cast, n.outsetL) : NO_CUT;
+  if (!share) return;
   const lap = lapOf(sink);
   // What cuts the mark under the bodies cuts its line, in the same order; the maker's box after them.
   const less = (cutters: Cutter[]): WorldSink => {
-    const by = box ? [...cutters, box] : cutters;
+    const by = box || share.length > 0 ? [...cutters, ...share, ...(box ? [box] : [])] : cutters;
     return by.length > 0 ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost) : sink;
   };
   stroke(layer(less(all), n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);

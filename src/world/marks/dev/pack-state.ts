@@ -74,6 +74,16 @@ export interface Asked {
    */
   spent?: number;
   word?: boolean;
+  /**
+   * Of the lay `patch` alone: where the row's middle lies on the ground, in L from the window's middle (left
+   * out: where the first pack would stand, as before), so that a sheet can show the patches on a pale and
+   * on a dark piece of a land's floor; and two words the page reads, not the state (dev/patch-cast.ts):
+   * `cast`, the live patches are handed the discs of their cast by hand (the scene hands none yet); `offer`,
+   * the stripes are a sheet's offer and not the fixture's.
+   */
+  place?: { x: number; y: number };
+  cast?: boolean;
+  offer?: boolean;
 }
 
 /** What `packState` builds: the state, the tick of the still, and the middle of each pack on the ground. */
@@ -172,7 +182,8 @@ export function packState(asked: Asked, aspect: number): PackState {
     const card = patchCard();
     const c = at[0]!;
     const half = ((card.count - 1) * card.spacingL) / 2;
-    const row = v.w >= v.h ? patchRow(card, { x: c.x - half, y: c.y }, 0) : patchRow(card, { x: -half, y: c.y }, 0);
+    const mid = asked.place ?? (v.w >= v.h ? c : { x: 0, y: c.y });
+    const row = patchRow(card, { x: mid.x - half, y: mid.y }, 0);
     if (asked.marks !== 'none') layPatches(state, card, row, tick, asked.marks === 'live', asked.spent ?? 0, asked.word !== false);
     if (asked.pack !== 'none') {
       // A body on a patch's middle, one where two patches overlap and one on a patch's rim.

@@ -14,7 +14,7 @@ import type { WorldItem } from '../../../src/contracts/world';
 import { proseNumber } from '../../../src/data/index';
 import { paintNumbers, widths } from '../../../src/world/marks/index';
 import { hazard } from '../../../src/world/marks/paint';
-import { PATCH } from '../../../src/world/marks/numbers';
+import { PATCH, STRIP } from '../../../src/world/marks/numbers';
 import { item, reader, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
@@ -205,5 +205,198 @@ describe('what the word does not change', () => {
     const late = recorder(POINT_L, END_AT + 50);
     expect(() => hazard(patch(), late.sink)).not.toThrow();
     expect(cores(late.parts).length).toBeGreaterThan(0);
+  });
+});
+
+// THE PATCHES OF ONE CAST ARE ONE FIELD (the lead's ruling of Dec 5, 2026, 4:22 AM MT, on the first sheet:
+// "ONE outline about the union of the cast's discs, the wash laid ONCE over the union (an overlap no darker
+// than the rest), the stripes on the one lattice as now. The scene hands each patch the discs of its cast";
+// "do the four patches of one cast begin and end on the same step? If yes: ONE arc for the cast, along the
+// union's outline inside it": yes, src/sim/boss/marksman.ts, one `liveAt` and one `endAt` for the four).
+// The field as settled with the scene's builder (its yes of 4:27 AM MT): `cast`, the card's discs of every
+// live patch of the item's group, its own among them, in ascending hazard id, the same list on each. The
+// contract does not carry the word yet (its line is the contract's builder's), so it is laid on by hand.
+// Written BEFORE the painter read the word (red first).
+type Disc = { x: number; y: number; r: number };
+// The test's own cast: the four rings of card M3 as it lays them, in a row, twice their radius apart.
+const CAST: readonly Disc[] = [0, 1, 2, 3].map((k) => ({ x: AT.x + k * R * 2, y: AT.y, r: R }));
+const MIDDLE = { x: (CAST[0]!.x + CAST[3]!.x) / 2, y: AT.y };
+// The most pieces the stripes of one patch of a cast may be: its own and those the middle lines part.
+const CAST_PIECES_MOST = 320;
+const member = (k: number, more: Partial<WorldItem> = {}, cast: readonly unknown[] = CAST): WorldItem =>
+  ({ ...patch({ id: k + 1, x: CAST[k]!.x, y: CAST[k]!.y, ...more }), cast }) as WorldItem;
+/** What the painter lays for the whole cast at a share of its live time: each item's parts. */
+const castParts = (spent = 0.25, more: Partial<WorldItem> = {}): Part[][] => CAST.map((_, k) => paint(member(k, more), spent));
+const washes = (parts: readonly Part[]): Part[] => parts.filter((p) => p.colour === n.palette.fill);
+/** The patch of the cast whose middle a place is nearest (the discs are equal: the middle line parts them). */
+const nearest = (x: number, y: number): number => CAST.reduce((best, d, k) => (Math.hypot(x - d.x, y - d.y) < Math.hypot(x - CAST[best]!.x, y - CAST[best]!.y) ? k : best), 0);
+const fromNearest = (x: number, y: number): number => Math.hypot(x - CAST[nearest(x, y)]!.x, y - CAST[nearest(x, y)]!.y);
+/** How far a place lies from the nearest middle line between two neighbours of the row. */
+const fromSeam = (x: number): number => Math.min(...[0, 1, 2].map((k) => Math.abs(x - (CAST[k]!.x + CAST[k + 1]!.x) / 2)));
+/** The places of a lattice over the whole cast. */
+function* field(): Generator<[number, number]> {
+  for (let py = AT.y - painted + OFF_Y; py <= AT.y + painted; py += STEP) {
+    for (let px = CAST[0]!.x - painted + OFF_X; px <= CAST[3]!.x + painted; px += STEP) yield [px, py];
+  }
+}
+
+describe('the patches of one cast that overlap are one field', () => {
+  it('the wash is laid ONCE over the union: an overlap is no darker than the rest', () => {
+    const all = castParts().map((p) => reader(washes(p)));
+    let lens = 0;
+    for (const [x, y] of field()) {
+      const d = fromNearest(x, y);
+      if (Math.abs(d - (R + under)) < SEAM || fromSeam(x) < SEAM) continue;
+      const laid = all.reduce((sum, at) => sum + at(x, y), 0);
+      expect(laid).toBe(d < R + under ? 1 : 0);
+      if (CAST.filter((c) => Math.hypot(x - c.x, y - c.y) < R + under).length > 1) lens++;
+    }
+    expect(lens).toBeGreaterThan(1000);
+  });
+
+  it('no stripe is laid twice, and the stripes stand in the overlap as beside it', () => {
+    const all = castParts().map((p) => reader(cores(p)));
+    let striped = 0;
+    let bare = 0;
+    for (const [x, y] of field()) {
+      const d = fromNearest(x, y);
+      if (d > R + under - SEAM || fromSeam(x) < SEAM || Math.abs(across(x, y) - wide / 2) < SEAM) continue;
+      const laid = all.reduce((sum, at) => sum + at(x, y), 0);
+      const on = across(x, y) < wide / 2;
+      expect(laid).toBe(on ? 1 : 0);
+      if (on) striped++; else bare++;
+    }
+    expect(striped).toBeGreaterThan(2000);
+    expect(bare).toBeGreaterThan(4000);
+  });
+
+  it('ONE outline: the two edges stand on the union\'s outline alone, and no line of a patch is laid inside another', () => {
+    // Not on the strike's first tick, when the dark edge is laid pale (the rim's accent).
+    const parts = castParts();
+    const dark = parts.map((p) => reader(darks(p)));
+    const pale = parts.map((p) => reader(pales(p)));
+    const any = (of: ((x: number, y: number) => number)[], x: number, y: number): number => of.reduce((sum, at) => sum + at(x, y), 0);
+    let onRim = 0;
+    let inside = 0;
+    for (let k = 0; k < CAST.length; k++) {
+      for (let a = 0; a < TURN; a += TURN / 720) {
+        // A place on the middle of this patch's dark edge, and one on the middle of its pale edge.
+        const dx = CAST[k]!.x + Math.cos(a + 0.001) * (painted - w.dark / 2);
+        const dy = CAST[k]!.y + Math.sin(a + 0.001) * (painted - w.dark / 2);
+        const px = CAST[k]!.x + Math.cos(a + 0.001) * (painted - w.dark - w.pale / 2);
+        const py = CAST[k]!.y + Math.sin(a + 0.001) * (painted - w.dark - w.pale / 2);
+        if (fromSeam(dx) < SEAM * 4 || fromSeam(px) < SEAM * 4) continue;
+        if (nearest(dx, dy) === k && nearest(px, py) === k) {
+          // On the union's outline: the two edges, once each.
+          expect(any(dark, dx, dy)).toBe(1);
+          expect(any(pale, px, py)).toBe(1);
+          onRim++;
+        } else if (nearest(dx, dy) !== k && nearest(px, py) !== k && fromNearest(dx, dy) < arcMid - w.pale / 2 - w.surround - SEAM && fromNearest(px, py) < arcMid - w.pale / 2 - w.surround - SEAM) {
+          // Inside a neighbour, clear of that neighbour's own lines: nothing of this patch's edges.
+          expect(any(dark, dx, dy)).toBe(0);
+          expect(any(pale, px, py)).toBe(0);
+          inside++;
+        }
+      }
+    }
+    expect(onRim).toBeGreaterThan(1500);
+    expect(inside).toBeGreaterThan(200);
+  });
+
+  it('ONE arc for the cast: it runs inside the union\'s outline and drains about the cast\'s middle, clockwise from 12 o\'clock', () => {
+    /** Whether the cast's pale line stands on a patch's arc radius at the way `a` from that patch's middle. */
+    const lineAt = (parts: Part[][], k: number, a: number): boolean => {
+      const x = CAST[k]!.x + Math.cos(a) * arcMid;
+      const y = CAST[k]!.y + Math.sin(a) * arcMid;
+      return parts.reduce((sum, p) => sum + reader(pales(p))(x, y), 0) > 0;
+    };
+    /** A place's bearing about the cast's middle: 0 at 12 o'clock, growing clockwise, as a share of the turn. */
+    const bearing = (k: number, a: number): number => {
+      const b = Math.atan2(CAST[k]!.x + Math.cos(a) * arcMid - MIDDLE.x, -(CAST[k]!.y + Math.sin(a) * arcMid - MIDDLE.y));
+      return (b < 0 ? b + TURN : b) / TURN;
+    };
+    // The share of the turn a line's end may lie off by: the dark surround's cap and the test's step.
+    const END = 0.01;
+    for (const spent of [0, 0.25, 0.5, 0.9]) {
+      const parts = castParts(spent);
+      let shown = 0;
+      let gone = 0;
+      for (let k = 0; k < CAST.length; k++) {
+        for (let a = 0; a < TURN; a += TURN / 360) {
+          const x = CAST[k]!.x + Math.cos(a + 0.001) * arcMid;
+          const y = CAST[k]!.y + Math.sin(a + 0.001) * arcMid;
+          if (fromSeam(x) < SEAM * 6) continue;
+          const b = bearing(k, a + 0.001);
+          if (Math.abs(b - (1 - spent)) < END || b < END || b > 1 - END) continue;
+          // In a neighbour's share of the field no line of this patch stands; in its own, by the bearing.
+          const want = nearest(x, y) === k && b < 1 - spent;
+          expect(lineAt(parts, k, a + 0.001)).toBe(want);
+          if (want) shown++; else if (nearest(x, y) === k) gone++;
+        }
+      }
+      expect(shown).toBeGreaterThan(spent < 0.9 ? 300 : 20);
+      if (spent > 0) expect(gone).toBeGreaterThan(100);
+    }
+  });
+
+  it('a cast of one, and a patch that is handed no cast, are the patch alone, part for part', () => {
+    const alone = paint(patch());
+    expect(paint({ ...patch(), cast: [{ ...AT, r: R }] } as WorldItem)).toEqual(alone);
+    expect(paint({ ...patch(), cast: [] } as WorldItem)).toEqual(alone);
+  });
+
+  it('a cast that is no cast (no numbers, or the patch\'s own disc not in it) throws nothing and the patch is painted alone', () => {
+    const alone = paint(member(1, {}, []));
+    for (const broken of [[{ x: Number.NaN, y: 0, r: 1 }, CAST[1]], [CAST[0], CAST[2]], [null, CAST[1]], 'none' as unknown as unknown[]]) {
+      let got: Part[] = [];
+      expect(() => { got = paint(member(1, {}, broken as unknown[])); }).not.toThrow();
+      expect(got).toEqual(alone);
+    }
+  });
+
+  it('a wall cuts the field as it cuts a patch: nothing beyond it', () => {
+    const ring = { x: CAST[1]!.x, y: AT.y - 3, r: 3.2 };
+    const parts = castParts(0, { paintCut: { ring } }).flat();
+    const on = reader([...cores(parts), ...pales(parts), ...darks(parts), ...washes(parts)]);
+    let beyond = 0;
+    for (const [x, y] of field()) {
+      const d = Math.hypot(x - ring.x, y - ring.y) - ring.r;
+      // A round cut is laid with straight sides that may lie this hair into the wall, never short of it (wall-cut.ts; numbers.ts, STRIP.rimOff).
+      if (d > SEAM + w.pale * STRIP.rimOff) { beyond++; expect(on(x, y)).toBe(0); }
+    }
+    expect(beyond).toBeGreaterThan(1000);
+  });
+
+  // Written after the eight above, BEFORE the painter's line read the cast (red first): the scene lists a
+  // mark a second time with `line` (R123), above the bodies; of a cast that line is the field's too.
+  it('the pale line above the bodies (R123) stands on the union\'s outline alone: none of it inside another patch', () => {
+    const lines = CAST.map((_, k) => paint(member(k, { line: true })));
+    for (const parts of lines) expect(parts.every((p) => p.colour === n.palette.bright && p.alpha === 1)).toBe(true);
+    const at = lines.map((p) => reader(p));
+    const mid = painted - w.dark - w.pale / 2;
+    let outline = 0;
+    let inside = 0;
+    for (let k = 0; k < CAST.length; k++) {
+      for (let i = 0; i < 720; i++) {
+        const a = (i + 0.5) * (Math.PI / 360);
+        const x = CAST[k]!.x + Math.cos(a) * mid;
+        const y = CAST[k]!.y + Math.sin(a) * mid;
+        // How deep the place lies in another patch's painted disc.
+        const deep = Math.max(...CAST.map((c, j) => (j === k ? -Infinity : painted - Math.hypot(x - c.x, y - c.y))));
+        if (Math.abs(deep - (w.dark + w.pale / 2)) < w.pale / 2 + SEAM) continue;
+        const laid = at.reduce((sum, on) => sum + (on(x, y) > 0 ? 1 : 0), 0);
+        if (deep < w.dark + w.pale / 2) { expect(laid).toBe(1); outline++; } else { expect(laid).toBe(0); inside++; }
+      }
+    }
+    expect(outline).toBeGreaterThan(1500);
+    expect(inside).toBeGreaterThan(200);
+  });
+
+  it('what a patch of a cast costs is bounded', () => {
+    for (let k = 0; k < CAST.length; k++) {
+      const core = cores(paint(member(k)));
+      expect(core.length).toBeLessThanOrEqual(CAST_PIECES_MOST);
+      if (process.env['MARKS_PATCH_SAY']) console.log(`patch ${k} of a cast of ${CAST.length}: ${core.length} pieces of stripe, ${paint(member(k)).length} parts in all`);
+    }
   });
 });

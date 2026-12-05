@@ -3,6 +3,95 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## LAND 1, A2: the caltrop patches of one cast as ONE field, red first, on a dev lay; the second sheet to the lead first (Dec 5, 2026, 4:22 to 4:45 AM MT)
+
+For the lead's ruling of 4:22 AM MT on sheet 1 (Q1 yes: "ONE outline about the union of the cast's discs,
+the wash laid ONCE over the union (an overlap no darker than the rest), the stripes on the one lattice as
+now"; two facts first; one offer of stripes; F6 in one line). NOTHING IS WIRED INTO THE GAME: the words
+`patch` and `cast` reach a painter from the scene in T48 at the soonest (the scene's builder's mails of
+4:27 and 4:40 AM MT).
+
+**The two facts, as the rule is written (my reading of the files on the tree of main 739c642a; asked of
+`/root/boss_roles_builder` at 4:25 AM MT, no answer at the writing).**
+- (a) The four patches begin and end on the same step: YES. `src/sim/boss/marksman.ts` l.704 to l.707: one
+  `liveAt` and one `endAt` are reckoned once and written into all four hazards. So ONE arc for the cast.
+- (b) ONE Graze a second for the whole cast, not one a ring. `src/sim/boss/role.ts` l.458 to l.474
+  (`lingering`: the four are one group, the first patch's id, landing again at most once in
+  `lingering_ground_every_s`); `game-plan/ENEMIES-bosses.md` l.158 ("touching any number of patches of the
+  same attack is one Graze at most once a second, on one shared clock"). The card's own l.338 reads both
+  ways; the rule took l.158. One field promises what the rule does.
+- F6 in one line: `game-plan/ENEMIES-behaviours.md` l.55 has the tell be the attack's own and the stripes
+  and arc stand while live, and l.338 has the caltrops "land in the four rings": the plan begins stripes and
+  arc with the landing, on the first live frame, and names no fade between the two.
+
+**Settled with the scene's builder (its mails of 4:27 and 4:40 AM MT; all for T48, red first, nothing in
+its T47 sha).** `cast?: readonly { x, y, r }[]` on a hazard's item whose `mark` is `patch`: the card's discs
+(not grown) of every LIVE patch of its Hazard.group, its own among them, ascending hazard id, ONE array a
+group a picture (read, never kept), absent where a patch stands alone or is in its tell; the second item
+(`line`, R123) carries the same array; the items that carry the same `cast` array are ONE wash at the view's
+gate. The contract's line is the contract's builder's or the lead's.
+
+**Red first, MEASURED.** `tests/world/marks/patch.test.ts`, a second `describe` of 9 tests (limit
+`READ_LIMIT_MS`); the `cast` is laid on the item by hand (the contract lacks the field).
+4:27 AM MT, before a line of the painter: 5 failed, 14 passed of 19 (the wash laid twice in an overlap, a
+stripe laid twice, the edges inside a neighbour, one arc about the cast's middle, a wall's cut); green from
+the start: a cast of one or none is the patch alone, a broken cast throws nothing, the cost bound.
+4:36 AM MT, the ninth (the pale line above the bodies, R123): 1 failed, 19 passed of 20, then the mend.
+After the painter: 20 passed.
+Edits of the tests AFTER their red, each said: "ONE outline" reads the edges at a quarter of the time and not
+on the strike's first tick (there the dark edge is laid pale, the rim's accent: my test asked the dark
+colour of it); "ONE arc" asks more than 20 places of the line at nine tenths gone where I had typed 50 (37
+stood: the hand's last tenth is a short piece of a long line, see G3); "a wall cuts the field" lets a place
+lie the round cut's own hair (`STRIP.rimOff` of the pale edge) into the wall, as the cut of every mark does;
+a debugging print was put in and taken out.
+
+**What it holds.**
+- `src/world/marks/paint.ts`: `castOf` (the word read as a thing that may not be there; fewer than two
+  discs, a disc that is none, or the patch's own not among them: the patch alone, nothing thrown, nothing
+  kept), `shareOf` (PICK 37), `middleOf` and `wipeRuns` (PICK 38); `paintPatch` takes the middle the arc
+  drains about; `dangerOf` and `lineOf` add the share to what cuts the mark. A patch with no cast is laid
+  part for part as on d8f95746 (the eleven tests of sheet 1 stand unchanged).
+- `tests/world/marks/patch.test.ts`: the nine tests.
+- `src/world/marks/dev/`: `patch-cast.ts` (the cast by hand on the dev page; the offer), `pack.ts` and
+  `pack-state.ts` (the lay `patch` takes `cast`, `offer`, `place`), `patch-still.mjs` (ten more stills),
+  `field-sheet.py` (the measure, the sheet, `--places`), `field-faults.txt`.
+
+**PICKS (4).**
+- PICK 37 (paint.ts, `shareOf`; the ruling of 4:22 AM MT says what is seen, not how four items lay it): each
+  item paints its share of the union, parted at the straight lines through the crossings of two painted
+  outlines; wash, stripes, both edges, the arc and the line above the bodies are cut alike.
+- PICK 38 (paint.ts, `middleOf`, `wipeRuns`; the ruling names no middle and no way of draining;
+  mark_paint.py l.329): the arc is wiped as by a clock's hand about the mean of the discs' middles,
+  clockwise from 12 o'clock; for one disc that is the fixture's own. To undo: drain by length (G3).
+- PICK (paint.ts, `castOf`): a cast that is broken is no cast; a patch whole inside a greater one of its
+  cast lays nothing, of two that are one disc the first of the list lays it.
+- PICK (dev only, patch-cast.ts OFFER; patch-still.mjs PLACES): the offer is twice the fixture's step and
+  twice its width; the palest and darkest places are those `field-sheet.py --places` reads on the ground
+  both windows show about the lay's rider.
+
+**MEASURED.** tsc 0 (alone); the quick list `npx vitest run tests/world/marks
+tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`, niced, alone: 34 files, 1,144 tests
+passed, 0 failed, 0 skipped (1,135 on d8f95746 and these 9). Pieces by `MARKS_PATCH_SAY=1`: the four
+patches of the test's cast lay 100, 130, 151 and 120 pieces of stripe (190 to 354 parts in all; 71 for a
+patch alone); the bound `CAST_PIECES_MOST` 320 was typed before the build and stands.
+The sheets' figures are a tool's reading of stills: STATED (assets-src/marks/proof/MADE.txt, top entry;
+field-sheet-read.txt). The stills of each sheet were PROVED to differ before it was written (27 pairs a
+window, MEASURED by the script).
+
+**Faults, my own list (on each sheet, dev/field-faults.txt).** G1 a seam one device pixel wide, about 4 of
+255 darker, at each join, where the two shares' washes lap (cure settled with the scene: one wash a cast in
+T48, then the wash is laid whole and only stripes and lines are parted: one line of `dangerOf`, red first
+then); G2 the arc reads as a second outline when just laid; G3 the hand does not drain the line evenly by
+length (a twentieth left at nine tenths gone); G4 the tell is four crossing rings that become one field in
+one frame; G5 the outline keeps the four discs' cusps (it is the ground that hurts); G6 the offer reads as
+stripes at 100% but is broader than the dark edge and departs from the fixture; G7 flagstones under the
+wash are hard to read.
+
+**NOT RUN / NOT DONE.** No whole `npm test`, no `npm run build`, no ride (the dev ride's mend rides T47 with
+T46's main). Nothing wired; no cast aslant or cut by a wall in a still (tests hold the cut); the line above
+the bodies is in no still (the scene's switch is off); motion; other lands. The wash laid whole for T48 is
+not built (it would double on today's scene).
+
 ## LAND 1, A: the caltrop patch's stripes (FX8-4), red first, on a dev lay; the sheet to the lead first (Dec 5, 2026, 3:57 to 4:21 AM MT)
 
 For the lead's ruling of 3:56 AM MT, point 3 (the first of six, in the order a player meets them: the

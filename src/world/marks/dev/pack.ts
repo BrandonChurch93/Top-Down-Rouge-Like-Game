@@ -26,6 +26,7 @@ import type { RimShow } from './rim-over';
 import type { RimLine } from './rim';
 import { lineGame, linesSeen } from './line-game';
 import type { LineShow } from './line-game';
+import { castOver, stripesOffered } from './patch-cast';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -54,6 +55,9 @@ interface LineAsk { maker?: boolean; show?: RimShow }
 function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { land: string; enemies: number; hazards: number; makers: number; pxPerL: number; packs: { x: number; y: number }[] } {
   const { state, tick, at } = packState(asked, width / height);
   rimOver(line, how.maker === false ? null : (mark) => makerIn(state, mark), how.show ?? 'line');
+  // The patches' cast by hand and the sheet's offer of stripes (dev/patch-cast.ts): asked of the lay `patch` alone.
+  if (asked.lay === 'patch' && asked.cast) castOver(state);
+  stripesOffered(asked.lay === 'patch' && asked.offer === true);
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;

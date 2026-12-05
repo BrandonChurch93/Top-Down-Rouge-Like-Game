@@ -8,6 +8,12 @@
 //              of the fixture, research/round6/tools/mark_paint.py l.64, STEPS)
 //   today-50   live-50 with no word on the patches: as the game draws them today
 //   bodies-50  live-50 with three bodies of the pack standing on the patches
+// and, for the sheet of the cast as ONE field (dev/field-sheet.py; the lead's ruling of Dec 5, 2026, 4:22 AM
+// MT), the live patches handed the discs of their cast by hand (dev/patch-cast.ts):
+//   field-00, field-50, field-90   the three live moments; field-bodies-50, the three bodies on them
+//   pale-none, pale-fixture-50, pale-offer-50   the row on the palest ground both windows show about the
+//              rider: bare, the field with the fixture's stripes, the field with the sheet's OFFER of stripes
+//   dark-none, dark-fixture-50, dark-offer-50   the same on the darkest
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The PNGs go to out/work/marks/patch/ (git ignores it), with FACTS.json beside them: for each still the
 // window, the pixels to one L and the middle of each patch on the screen, for the sheet (dev/patch-sheet.py),
@@ -34,7 +40,21 @@ const SHOTS = [
   ['live-90', { marks: 'live', pack: 'none', spent: 0.9 }, 0.9],
   ['today-50', { marks: 'live', pack: 'none', spent: 0.5, word: false }, 0.5],
   ['bodies-50', { marks: 'live', pack: 'free', spent: 0.5 }, 0.5],
+  ['field-00', { marks: 'live', pack: 'none', spent: 0, cast: true }, 0],
+  ['field-50', { marks: 'live', pack: 'none', spent: 0.5, cast: true }, 0.5],
+  ['field-90', { marks: 'live', pack: 'none', spent: 0.9, cast: true }, 0.9],
+  ['field-bodies-50', { marks: 'live', pack: 'free', spent: 0.5, cast: true }, 0.5],
 ];
+// The row's middle on the ground, in L from the rider, for the offer's stills: the palest and the darkest
+// box of a row's size among the ground that the wide and the upright phone window both show about the
+// lay's rider on land 1, the rider's own place left out, as `field-sheet.py --places` read them off this
+// tool's `none` stills (STATED: a tool's reading; the sheet says each floor's lightness from its still).
+const PLACES = { pale: { x: 2.2, y: -2.4 }, dark: { x: -1.0, y: 4.2 } };
+for (const [name, place] of Object.entries(PLACES)) {
+  SHOTS.push([`${name}-none`, { marks: 'none', pack: 'none', place }, null]);
+  SHOTS.push([`${name}-fixture-50`, { marks: 'live', pack: 'none', spent: 0.5, cast: true, place }, 0.5]);
+  SHOTS.push([`${name}-offer-50`, { marks: 'live', pack: 'none', spent: 0.5, cast: true, offer: true, place }, 0.5]);
+}
 
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
@@ -76,7 +96,7 @@ try {
         const file = `${OUT}/${land}-${name}-${shot}.png`;
         writeFileSync(at(file), bytes);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
-        facts.push({ file, land, window: name, width, height, shot, spent, word: ask.word !== false && ask.marks !== 'none', enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, patches: loaded.packs, bytes: bytes.length, sha256: sha });
+        facts.push({ file, land, window: name, width, height, shot, spent, word: ask.word !== false && ask.marks !== 'none', cast: ask.cast === true, offer: ask.offer === true, enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, patches: loaded.packs, bytes: bytes.length, sha256: sha });
         console.log(`patch still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${loaded.hazards} hazards, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }
