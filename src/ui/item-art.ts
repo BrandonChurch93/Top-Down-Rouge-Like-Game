@@ -36,15 +36,20 @@ const SUPPLY_HEAD = 'pickup_';
  * composed files' own names are kept, so a file of the site stands for the name a layout gives, as an item's does.
  */
 export const supplyOf = (kind: (typeof SUPPLY_KINDS)[number]): string => `${SUPPLY_HEAD}${kind}`;
+/** The pictures of the cards that are no item's: single files beside the items', none of them an item's. */
+export const SUPPLY_IDS: ReadonlySet<string> = new Set(SUPPLY_KINDS.map(supplyOf));
 
 /** The address of an item's picture in the site. */
 export const itemAddress = (id: string): string => `${ITEMS_AT}${id}${KIND}`;
 
-/** The item a layout's picture names, or null where it names no item (a body, a look, a land: not single files). */
+/**
+ * The single picture a layout's picture names (an item's, or that of a card that is no item's: O1456), or null
+ * where it names none (a body, a look, a land: not single files).
+ */
 export function itemOf(picture: string): string | null {
   if (!picture.startsWith(COMPOSED_AT) || !picture.endsWith(KIND)) return null;
   const id = picture.slice(COMPOSED_AT.length, picture.length - KIND.length);
-  return ITEM_IDS.has(id) ? id : null;
+  return ITEM_IDS.has(id) || SUPPLY_IDS.has(id) ? id : null;
 }
 
 /** The picture a layout names for an item. */

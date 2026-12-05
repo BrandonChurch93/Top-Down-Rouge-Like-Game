@@ -8,7 +8,7 @@ import type { LayoutElement } from '../layouts';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
 import { bodyLines, partnerItems, partnerLine } from '../card-lines';
-import { showItem, shownItem } from '../item-art';
+import { showItem, shownItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 
 export const screens = ['level_up', 'banish_confirm'] as const;
@@ -239,10 +239,9 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   }
   if (p['footRule']) { if (foot === undefined) p['footRule'].hidden = true; else if (lower.rule !== undefined && p['footRule'].box !== undefined) p['footRule'].box = p['footRule'].box.map((v, i) => (i === Y ? lower.rule! : v)); }
   const fallback = c.kind === 'heal' || c.kind === 'gold';
-  // The card's own picture: its item's. PICK (the composed files name a fallback's picture `art/cache/pickup_heal`
-  // and `pickup_gold`, SEEN in src/ui/layouts/level_up; no file of the plan names them): a fallback's picture
-  // is named by that pattern, so a place whose sample is an item never shows that item on a Heal or a Gold card.
-  if (p['art']) showItem(p['art'], fallback ? `${FALLBACK_ART}${c.kind}` : c.item ?? '');
+  // The card's own picture: its item's; a fallback's is its own single picture (src/ui/item-art.ts, `supplyOf`:
+  // the composed files' names), so a place whose sample is an item never shows that item on a Heal or a Gold card.
+  if (p['art']) showItem(p['art'], c.kind === 'heal' || c.kind === 'gold' ? supplyOf(c.kind) : c.item ?? '');
   if (p['name']) setText(p['name'], fallback ? words(`run.card.fallback_${c.kind}_name`) : nameOf(c.item ?? ''));
   const element = c.kind === 'weapon' && c.item !== null ? (weapons[c.item] as unknown as { element?: string } | undefined)?.element : undefined;
   if (p['kind']) { if (element !== undefined) p['kind'].text_key = `card.element.${element.toLowerCase()}`; else p['kind'].hidden = true; }
@@ -258,9 +257,6 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   // plate of `New`, and no `New` in the row).
   bindTags(card, p.badges, [fallback ? 'run.card.fallback_badge' : `run.card.badge_${c.kind}`, ...(c.isNew && !fallback ? [found ? FOUND : 'run.card.badge_new'] : []), ...(c.held ? ['run.card.badge_held'] : [])], form);
 }
-
-/** The head of the name of a fallback card's picture in the composed files (`pickup_heal`, `pickup_gold`). */
-const FALLBACK_ART = 'pickup_';
 
 /** The tag of a found weapon's loan (game-plan/GAME-PLAN-text.md l.142). */
 export const FOUND = 'run.card.badge_found';
