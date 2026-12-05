@@ -16,7 +16,7 @@ import { num } from '../../../src/sim/enemies/reads';
 import { makeBed } from './driver';
 import { M9_ROWS as FORMATION } from './formation.m9';
 import { M9_ROWS as GLAMOUR } from './glamour.m9';
-import { makeHandBed } from './handbed';
+import { makeHandBed, spendBurst } from './handbed';
 import type { HandBed } from './handbed';
 import { none, watch } from './m9-row';
 import type { M9Laid, M9Row } from './m9-row';
@@ -42,7 +42,13 @@ const hexer = body('LA2', 'Coven Hexer', () => ORIGIN, (h) => ({ x: mid(h), y: 0
 const weaver = body('LA7', 'Ring-Weaver', () => ORIGIN, (h) => ({ x: mid(h), y: 0 }));
 const gargoyle = body('LA1', 'Rookery Gargoyle', () => ORIGIN, (h) => ({ x: mid(h), y: 0 }));
 const creeper = body('LA2', 'Root Creeper', () => ORIGIN, (h) => ({ x: (num(h, 'digFrom_L') + num(h, 'digTo_L')) / 2, y: 0 }));
-const looter = body('LA1', 'Camp Looter', () => ORIGIN, (h) => ({ x: 0 - num(h, 'range_L') / 2, y: 0 }));
+const runner = body('LA1', 'Camp Looter', () => ORIGIN, (h) => ({ x: 0 - num(h, 'range_L') / 2, y: 0 }));
+/** The Plunderer for its kick: its burst spent, since a body in a Sprint burst kicks at no one (l.492). */
+const looter = (form: EnemyForm) => (bed: HandBed, heading: string): Enemy => {
+  const e = runner(form)(bed, heading);
+  spendBurst(bed, e);
+  return e;
+};
 const herald = (form: EnemyForm) => (bed: HandBed, heading: string): Enemy => {
   bed.rider({ x: 0, y: num(heading, 'range_L') * 3 });
   const e = bed.put('LA1', 'Warhorn Herald', form, ORIGIN);
