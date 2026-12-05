@@ -9,7 +9,7 @@
 //      and never farther under it on any tick;
 //  (3) the window stands higher than the same window with no tray by the tray's hang, and no other way;
 //  (4) the manager's count (BUILD-53 point 3): on no tick of a ride at a top wall is any part of the painted
-//      knight above the tray's foot;
+//      knight above the tray's foot, the foot being the window's own by its layout (as in (6));
 //  (5) a window that says no tray holds at the strip's foot as before;
 //  (6) the guard of the corner (the lead's order of Dec 5, 2026, 1:15 AM MT, R135's reading; his "clause 5", the
 //      fifth of the knight's own: "in both upper corners of a walled map no part of the painted knight is
@@ -99,6 +99,13 @@ function stand(f: Fixture, x: number, y: number): void {
 }
 /** The lower of the two feet on the ground (the contract's hudFoot), and the strip's foot on the ground. */
 const footTop = (f: Fixture): number => f.state.view.y - f.state.view.h / TWO + hudFoot(f.state) * f.state.view.zoom;
+/**
+ * The foot of a window's OWN top interface on the ground, as its layout says it (the tray's where it hangs
+ * lower than the strip, else the strip's), whatever the rules were told: what the knight's paint is counted
+ * against (the lead's word of Dec 5, 2026, 1:23 AM MT: "the foot counted from the window's own layout and
+ * never from what the rules were told"), so that a view handed short of the tray shows.
+ */
+const ownFootTop = (f: Fixture, w: Window): number => f.state.view.y - f.state.view.h / TWO + (w.view.hudTray ?? w.view.hudTop!) * f.state.view.zoom;
 /** The height of the rectangle under that foot. */
 const underFootH = (f: Fixture): number => f.state.view.h - hudFoot(f.state) * f.state.view.zoom;
 /** The most the top wall's face may stand under the foot: the overscan, or the middle line's share where the rectangle is taller than the map. */
@@ -165,7 +172,7 @@ describe('R96 in the showcase\'s windows: at a top wall the hold is measured fro
           steer(f, x, y);
           for (let i = 0; i < STRETCH; i++) {
             tick(f);
-            least = Math.min(least, f.state.rider.pos.y - footTop(f));
+            least = Math.min(least, f.state.rider.pos.y - ownFootTop(f, w));
             if (Math.abs(f.state.rider.pos.y - (-half + BODY)) <= SMALL) atWall += 1;
           }
         }
@@ -226,8 +233,7 @@ describe('R96 in the showcase\'s windows: in both upper corners of a walled map,
     const cornerY = b.y0! + BODY;
     const inCorner = (): boolean => Math.abs(f.state.rider.pos.x - cornerX) <= SMALL && Math.abs(f.state.rider.pos.y - cornerY) <= SMALL;
     const out: CornerRide = { ridden: Infinity, prompt: Infinity, risen: Infinity, inCornerBefore: 0, inCornerAfter: 0 };
-    const ownFoot = win.view.hudTray ?? win.view.hudTop!;
-    const under = (): number => f.state.rider.pos.y - (f.state.view.y - f.state.view.h / TWO + ownFoot * f.state.view.zoom);
+    const under = (): number => f.state.rider.pos.y - ownFootTop(f, win);
     const before = (): void => { out.ridden = Math.min(out.ridden, under()); if (inCorner()) out.inCornerBefore += 1; };
     const after = (): void => { out.risen = Math.min(out.risen, under()); if (inCorner()) out.inCornerAfter += 1; };
     const stretch = (x: number, y: number, each: () => void): void => {
