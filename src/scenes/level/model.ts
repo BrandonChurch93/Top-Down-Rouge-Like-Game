@@ -17,7 +17,7 @@ import {
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import type { BlastBody, DeadBody } from './bodies';
 import { BLAST_RECOVER, BLAST_STRIKE, BodyMoments, POSE_ALOFT, blastOf, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
-import { figureTopOver, topOver, turnedBoxOf } from './measure';
+import { figureTopOver, halfWideOf, topOver, turnedBoxOf } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { BARRIER_SINK_TICKS, GoneBarriers, goneTicks, passesRider, sinks } from './gone-barriers';
 import { ShotFlights } from './shot-flights';
@@ -457,6 +457,8 @@ export class SceneModel {
   /** The item a standing solid's painter is asked with, to measure its picture (measure.ts, turnedBoxOf): never listed. */
   private readonly probe: DrawItem = blankItem();
   /** The dead and the goings that lie before a standing solid, each as its place in its own list and the solid's place in `standing`: laid right after that solid. */
+  /** A health mark of the scene's own, laid only to be measured (keepUnder). */
+  private readonly measuredMark = blankItem();
   private readonly beforeSolid: { dead: boolean; blast?: true; at: number; solid: number }[] = [];
   private readonly markOutset = markOutsetL();
   /** The share a standing solid's part over its foot is seen through at: behind it a mark or a body, and the knight. */
@@ -648,12 +650,40 @@ export class SceneModel {
    *    under it, has its figure kept. To undo: the first line below.
    *  - with no strip (hudTop 0) the edge is the view's own top. To undo: return where the strip is 0.
    */
-  private keepUnder(state: State, it: DrawItem, cam: Camera): void {
+  private keepUnder(state: State, it: DrawItem, cam: Camera, fx: Effect): void {
     const viewTop = cam.y - cam.h / 2;
     if (it.y < viewTop) return;
     const edge = viewTop + state.view.base.hudTop * state.view.zoom;
     const pointL = this.pointLOf(cam);
     const over = figureTopOver(it, pointL, this.figuresPt);
+    // Over a body with a health mark the figure that is pushed down goes BESIDE the mark, never onto it
+    // (O1633; the lead's ruling of Dec 5, 2026, 12:21 PM MT: "where the top strip pushes it down it goes
+    // beside the pill, never onto it"): moved sideways by half the mark's width and half its own, each read
+    // from what is LAID (measure.ts, halfWideOf), so the two only touch.
+    // PICKS (the ruling names no side and no moment):
+    //  - it stands beside the mark through its WHOLE life where the edge would push it at the END of its
+    //    rise (its highest reach, read by laying it at the last share of its life), so it never steps
+    //    sideways in the middle of its rise; a body that walks under the edge while its number stands moves
+    //    it once. To undo: judge by `over` alone.
+    //  - to the right of the mark; to the left where the right would leave the view. To undo: `side`.
+    if (FORMS_WITH_HEALTH.includes(fx.overForm as EnemyForm) && it.size2 > 0) {
+      const t = it.t;
+      it.t = 1;
+      const last = figureTopOver(it, pointL, this.figuresPt);
+      it.t = t;
+      if (it.y - Math.max(over, last) < edge) {
+        const own = halfWideOf(it, pointL, this.figuresPt);
+        const m = this.measuredMark;
+        m.kind = 'health';
+        m.look = fx.overLook;
+        m.form = fx.overForm;
+        m.size = fx.overR;
+        m.value = 1;
+        const by = own + halfWideOf(m, pointL, this.figuresPt);
+        const side = it.x + by + own > cam.x + cam.w / 2 ? -1 : 1;
+        it.x += side * by;
+      }
+    }
     if (it.y - over < edge) it.y = edge + over;
   }
 
@@ -2715,7 +2745,7 @@ export class SceneModel {
     for (const fx of this.effects) {
       if (fx.kind !== 'number') continue;
       const it = this.effect(fx, flashNow, a, rx, ry);
-      if (it) this.keepUnder(state, it, cam);
+      if (it) this.keepUnder(state, it, cam, fx);
     }
 
     return this.out;

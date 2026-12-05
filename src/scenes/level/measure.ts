@@ -73,6 +73,55 @@ export function figureTopOver(it: DrawItem, pointL: number, numbersPt: { readonl
   return figure.top;
 }
 
+/** A sink that keeps no part and reads how far to either side of x = 0 the parts reach, with the screen's two words. */
+class Wide implements PictureSink {
+  half = 0;
+  pointL = 0;
+  numbersPt?: { readonly big: number; readonly plain: number };
+
+  add(shape: WorldShape, x: number, _y: number, sx: number): void {
+    const reach = Math.abs(sx) * over(shape);
+    this.reach(x - reach, x + reach);
+  }
+
+  picture(_frame: string, x: number, _y: number, sx: number, _sy: number, _rot: number, _tint: number, _alpha: number, ax?: number): void {
+    const share = ax ?? 0.5;
+    const left = x - Math.abs(sx) * (sx < 0 ? 1 - share : share);
+    this.reach(left, left + Math.abs(sx));
+  }
+
+  private reach(left: number, right: number): void {
+    if (-left > this.half) this.half = -left;
+    if (right > this.half) this.half = right;
+  }
+}
+
+const wide = new Wide();
+
+/**
+ * How far to either side of its own place the parts of an item reach as it is LAID, in L (the farther side):
+ * by the painter registered for its row, else by the stand-in (table.ts, layItem), sized as the picture
+ * sizes it (figureTopOver's two words). A turned part is measured as if it were not turned. The item is left
+ * as it was handed.
+ */
+export function halfWideOf(it: DrawItem, pointL: number, numbersPt: { readonly big: number; readonly plain: number } | null): number {
+  const x = it.x;
+  const y = it.y;
+  it.x = 0;
+  it.y = 0;
+  wide.half = 0;
+  wide.pointL = pointL;
+  if (numbersPt) wide.numbersPt = numbersPt;
+  else delete wide.numbersPt;
+  try {
+    layItem(it, wide);
+  } finally {
+    it.x = x;
+    it.y = y;
+  }
+  return wide.half;
+}
+
 /**
  * How far over the item's place the highest part reaches that `painter` lays for it, in L; 0 where it lays
  * nothing, or nothing over the place. The item is laid at (0, 0) and is the caller's to fill (kind, look,
