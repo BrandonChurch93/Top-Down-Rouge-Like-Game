@@ -33,8 +33,10 @@ export const LINE_SHOWS: readonly LineShow[] = ['off', 'whole', 'box', 'bare'];
 let show: LineShow | null = null;
 let makerOf: MakerOf | null = null;
 let built: WorldPainter | null = null;
-/** The picture the notes below are of (the sink's `now`). */
+/** The moment of the picture the notes below are of (the sink's `now`). */
 let now: number | undefined;
+/** Whether a second item of this picture was seen: the next FIRST item then begins a new picture. */
+let closing = false;
 /** The makers of this picture's marks, by the body's id. */
 const makers = new Set<number>();
 /** The makers whose box was shown in this picture. */
@@ -45,10 +47,16 @@ const put = new Set<WorldPainter>();
 /** How many second items the page saw since it began: a page's stills are held against it. */
 let seen = 0;
 
-/** The notes are of one picture: a new picture begins them again. */
-function ofPicture(sink: WorldSink): void {
-  if (sink.now === now) return;
+/**
+ * The notes are of one picture: a new picture begins them again. A picture's first items are all listed
+ * before its bodies and its second items after the last body (the scene's order, src/scenes/level/model.ts),
+ * so a first item after a second one begins a picture; and so does another moment. A world that stands is
+ * drawn again and again with one `now` (a still of a held page): the moment alone does not say it.
+ */
+function ofPicture(sink: WorldSink, firstItem: boolean): void {
+  if (sink.now === now && !(firstItem && closing)) return;
   now = sink.now;
+  closing = false;
   makers.clear();
   shown.clear();
 }
@@ -58,7 +66,7 @@ function aboutBody(painter: WorldPainter): WorldPainter {
   const stands = about.get(painter);
   if (stands) return stands;
   const without = (it: WorldItem, sink: WorldSink): void => {
-    if (show !== 'bare' || sink.now !== now || !makers.has(it.id)) { painter(it, sink); return; }
+    if (show !== 'bare' || !makers.has(it.id)) { painter(it, sink); return; }
     const less = Object.create(sink) as { -readonly [K in keyof WorldSink]: WorldSink[K] };
     less.picture = () => { /* the maker's pictures are not laid */ };
     painter(it, less);
@@ -72,10 +80,10 @@ function aboutBody(painter: WorldPainter): WorldPainter {
 
 /** The mark's first item, listed before every body: `bare` notes its maker and puts a painter about that body's. */
 function first(it: WorldItem, sink: WorldSink): void {
+  ofPicture(sink, true);
   if (show !== 'bare' || makerOf === null) return;
   const maker = makerOf(it);
   if (maker === null) return;
-  ofPicture(sink);
   makers.add(maker.id);
   const body = lookFor('enemy', maker.look, maker.form);
   if (body !== null && !put.has(body)) register('enemy', maker.look, maker.form, aboutBody(body));
@@ -84,7 +92,6 @@ function first(it: WorldItem, sink: WorldSink): void {
 /** The maker's box as the sink says it, flat, once a maker a picture. */
 function box(it: WorldItem, sink: WorldSink): void {
   if (it.maker === undefined || !sink.laidBox) return;
-  ofPicture(sink);
   if (shown.has(it.maker)) return;
   shown.add(it.maker);
   const b = sink.laidBox(it.maker);
@@ -100,6 +107,8 @@ const overMark: WorldPainter = (it, sink) => {
     return;
   }
   seen++;
+  ofPicture(sink, false);
+  closing = true;
   if (show === 'whole') {
     const { maker: _maker, ...nobody } = it;
     built!(nobody as WorldItem, sink);
@@ -119,6 +128,7 @@ export function lineGame(which: LineShow | null, maker: MakerOf | null = null): 
   show = which;
   makerOf = maker;
   now = undefined;
+  closing = false;
   makers.clear();
   shown.clear();
   const stands = lookFor('hazard', ANY, ANY);
