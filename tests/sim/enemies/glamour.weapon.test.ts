@@ -1,0 +1,505 @@
+// Fae Glamour, a weapon's touch on the copy (game-plan/ENEMIES-behaviours.md l.594: "Check the swept copy on
+// each update: a rider or weapon touch pops it"; l.597: "Its pop-only circle is the carrier's body radius; a
+// swept rider weapon hitbox touching that circle or a rider body sweep through it pops it immediately, even
+// if the hit would not damage the real carrier. The copy does not absorb or deflect a weapon, trigger on-hit
+// or on-kill effects, or drop anything"; l.598: "At pop, use, source death or exit, drop the outline and
+// release its cap place immediately"; "No second copy for the same source"; l.600, the Rider answer: "Ride
+// through or strike the outline before the step finishes"). The map's row O580, open since the rule's first
+// rev: the weapons aim at bodies and the copy is none.
+// The weapons' hitboxes are the contract's State.shapes (contract 3, W1: "one shape of a weapon as it stands
+// on this tick ... a swing, a field on the ground, a shot in flight"; `phase`: "'tell' before it can hit,
+// 'armed' while it waits, 'live' while it hits"), written whole by the weapons at the end of their step,
+// which stands after the enemies' (src/sim/contract/modules.ts: step 6, step 7). So the rule reads on a tick
+// the list of the tick before, against where the copy stood then.
+// Played in the real enemies' module with the list written by the test's hand, and at the foot of the file
+// in the real loop with a real weapon. Every number of the game is read from the data; a shape's size here
+// is a share of the copy's own circle and no number of the game.
+import { describe, expect, it, vi } from 'vitest';
+import { shapeBox, stubModules } from '../../../src/sim/contract/index';
+import type { AnyShape, BossFight, DataId, Enemy, Hazard, LevelId, SimEvent, Vec, WeaponShape } from '../../../src/sim/contract/index';
+import { levels, weapons as weaponRows } from '../../../src/data/index';
+import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
+import type { Modules } from '../../../src/sim/index';
+import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
+import { COPY, GLAMOUR_CARRIERS, GLAMOUR_FIGHT_HOUNDS, GLAMOUR_FLIGHT_NO_HIT, GLAMOUR_RULE, copyOf, formed, glamourMeasures, glamourStage } from '../../../src/sim/enemies/glamour';
+import { ruleCap, ruleInPlay } from '../../../src/sim/enemies/landrule';
+import { LINE_SLOT } from '../../../src/sim/weapons/frame';
+import { makeBed } from './driver';
+import type { Bed } from './driver';
+
+/**
+ * The time limit of one test of this file, in the machine's milliseconds (the lead's rule of Dec 4, 2026,
+ * 1:22 AM MT: "at least 240,000 for a test that rides the real loop"). PICK (no line of the plan): the least
+ * the rule names. A limit of the clock only: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+
+const LAND = 'LA7';
+const CAP = 'LandRule.FaeGlamourCap';
+const [HOUND] = GLAMOUR_CARRIERS as [string, string, string];
+const landNumber = (code: string): number => Number(code.replace(/\D/g, ''));
+
+type BeatEvent = Extract<SimEvent, { type: 'attackBeat' }>;
+const idOf = (bed: Bed, name: string) => bodyId(bed.data, LAND, name);
+const graceTicks = (bed: Bed): number => bed.ctx.ticks(bed.data.number('arrival_grace_s'));
+const appearTicks = (bed: Bed): number => bed.ctx.ticks(glamourMeasures().appear);
+const at = (h: Hazard): Vec => (h.shape.kind === 'circle' ? { x: h.shape.x, y: h.shape.y } : { x: Number.NaN, y: Number.NaN });
+const radius = (h: Hazard): number => (h.shape.kind === 'circle' ? h.shape.r : Number.NaN);
+const gap = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
+const copies = (bed: Bed, e: Enemy): Hazard[] => bed.state.hazards.filter((h) => h.ownerId === e.id && h.own['hand'] === COPY);
+const words = (bed: Bed): BeatEvent[] => bed.events.filter((ev): ev is BeatEvent => ev.type === 'attackBeat' && ev.attack === GLAMOUR_RULE);
+
+/** A bed on the rule's land at the first level where the rule's own cap holds (l.523: levels 4 to 10). */
+function bedAt(): Bed {
+  const bed = makeBed();
+  bed.state.meta.level = { ...bed.state.meta.level, land: landNumber(LAND), level: 1 };
+  const own = bed.data.number(CAP);
+  for (let level = 1; ruleCap(bed.state, bed.ctx, CAP) !== own; level++) bed.state.meta.level = { ...bed.state.meta.level, level };
+  return bed;
+}
+
+/** A body of the land far enough from the rider that its copy is whole before its card is in range. */
+function put(bed: Bed, name: string, form: 'regular' | 'helper' = 'regular'): Enemy {
+  const rider = bed.state.rider.pos;
+  const probe = bed.put(idOf(bed, name), form, { x: rider.x, y: rider.y });
+  const far = (bodyDef(bed.data, probe.body, probe.form).cards[0]?.rangeL ?? 0) + bed.state.view.w / 6;
+  enemies.remove(bed.state, bed.ctx, probe.id, 'silent');
+  return bed.put(idOf(bed, name), form, { x: rider.x + far, y: rider.y });
+}
+
+/** Before a tick of a body that stands: its zero speed while the coming tick is of its grace, held from the first tick after. */
+function brace(bed: Bed, e: Enemy): void {
+  const next = bed.state.clock.tick + 1;
+  if (e.onScreenTick < 0 || next < e.onScreenTick + graceTicks(bed)) e.slowMult = 0;
+  else if (e.slowMult === 0) {
+    e.slowMult = 1;
+    e.stunUntil = Number.MAX_SAFE_INTEGER;
+  }
+}
+
+/** The ticks in which a copy that may begin has begun and stands whole: the grace, the appearance, and one. */
+const longEnough = (bed: Bed): number => graceTicks(bed) + appearTicks(bed) + 1;
+
+/** `ticks` steps of a body that stands where it is. */
+function stand(bed: Bed, e: Enemy, ticks: number): void {
+  for (let i = 0; i < ticks; i++) {
+    brace(bed, e);
+    bed.step(1);
+  }
+}
+
+/** Step until the body's copy stands whole; its hazard. The body stands (`held`), or goes its own way. */
+function shown(bed: Bed, e: Enemy, held = true): Hazard {
+  for (let i = 0; i <= longEnough(bed); i++) {
+    const h = copyOf(bed.state, e);
+    if (h && formed(bed.state, h)) return h;
+    if (held) stand(bed, e, 1);
+    else bed.step(1);
+  }
+  throw new Error('no whole copy');
+}
+
+/** A carrier of the land with a whole copy, standing (`held`) or free; nothing said yet. */
+function whole(held = true): { bed: Bed; e: Enemy; h: Hazard } {
+  const bed = bedAt();
+  const e = put(bed, HOUND);
+  const h = shown(bed, e, held);
+  bed.events.length = 0;
+  return { bed, e, h };
+}
+
+/** Set the rider down (no ride between) where the copy's point is in the card's range, on the far side of the copy from the body. */
+function lure(bed: Bed, e: Enemy): void {
+  const c = at(copyOf(bed.state, e)!);
+  const card = bodyDef(bed.data, e.body, e.form).cards[0]!;
+  const near = Math.max(card.minL, e.radius + bed.data.number('rider_body_radius_L'));
+  const d = (near + card.rangeL) / 2;
+  const len = gap(c, e.pos);
+  const to = { x: c.x + ((c.x - e.pos.x) / len) * d, y: c.y + ((c.y - e.pos.y) / len) * d };
+  bed.state.rider.pos = { ...to };
+  bed.state.rider.prev = { ...to };
+}
+
+/**
+ * The weapons' list as the weapons would have written it at the end of the tick that stands: one shape of
+ * the knight's first weapon. The ids are the list's own, no number of the game.
+ */
+function wrote(bed: Bed, shape: AnyShape, phase: WeaponShape['phase'] = 'live', flight = false): WeaponShape[] {
+  const tick = bed.state.clock.tick;
+  const one: WeaponShape = { id: 1, slot: 0, weapon: bed.state.meta.start.loadout.starter, form: 'base', from: tick, until: tick, phase, shape };
+  if (flight) one.flight = true;
+  bed.state.shapes = [one];
+  return bed.state.shapes;
+}
+
+/** A circle half the copy's own size on the copy's far side from its body: it touches the copy and not the body. */
+function onCopy(e: Enemy, h: Hazard): AnyShape {
+  const c = at(h);
+  const r = radius(h) / 2;
+  const len = gap(c, e.pos);
+  return { kind: 'circle', x: c.x + ((c.x - e.pos.x) / len) * r, y: c.y + ((c.y - e.pos.y) / len) * r, r };
+}
+
+/** The five kinds a weapon's shape may be (the contract's AnyShape), each laid through the copy's middle from a point `far` copy circles off, away from the body. */
+const KINDS: Record<AnyShape['kind'], (e: Enemy, h: Hazard, far: number) => AnyShape> = {
+  circle: (e, h, far) => ({ kind: 'circle', ...from(e, h, far), r: radius(h) * far }),
+  capsule: (e, h, far) => ({ kind: 'capsule', x0: from(e, h, far).x, y0: from(e, h, far).y, x1: at(h).x, y1: at(h).y, r: radius(h) / 4 }),
+  sector: (e, h, far) => ({ kind: 'sector', ...from(e, h, far), rInner: 0, rOuter: radius(h) * far, dir: Math.atan2(at(h).y - from(e, h, far).y, at(h).x - from(e, h, far).x), halfAngle: Math.PI / 8 }),
+  ring: (e, h, far) => ({ kind: 'ring', ...from(e, h, far), rInner: radius(h) * (far - 1 / 4), rOuter: radius(h) * (far + 1 / 4) }),
+  box: (e, h, far) => shapeBox(from(e, h, far).x, from(e, h, far).y, at(h).x, at(h).y, radius(h) / 4),
+};
+/** A point `far` copy circles from the copy's middle, on its far side from its body. */
+function from(e: Enemy, h: Hazard, far: number): Vec {
+  const c = at(h);
+  const len = gap(c, e.pos);
+  return { x: c.x + ((c.x - e.pos.x) / len) * radius(h) * far, y: c.y + ((c.y - e.pos.y) / len) * radius(h) * far };
+}
+const FAR = 3;
+
+describe('Fae Glamour, a weapon\'s touch: the pop', () => {
+  it('a weapon\'s live shape that touches the copy\'s circle pops it (l.597, "a swept rider weapon hitbox touching that circle ... pops it immediately")', () => {
+    const { bed, e, h } = whole();
+    wrote(bed, onCopy(e, h));
+    stand(bed, e, 1);
+    expect(h.own['out']).toBe('pop');
+    expect(glamourStage(e)).toBe('over');
+  });
+
+  it('with no shape in the list the same copy stands (the pop is the shape\'s)', () => {
+    const { bed, e, h } = whole();
+    bed.state.shapes = [];
+    stand(bed, e, 1);
+    expect(h.own['out']).toBeUndefined();
+    expect(h.phase).not.toBe('spent');
+    expect(glamourStage(e)).toBe('copy');
+  });
+
+  it('it pops though the carrier is not hit: the shape is off the body, its health is whole and no hit is told (l.597, "even if the hit would not damage the real carrier")', () => {
+    const { bed, e, h } = whole();
+    const shape = onCopy(e, h);
+    expect(shape.kind === 'circle' && gap(shape, e.pos) > shape.r + e.radius).toBe(true);
+    wrote(bed, shape);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBe('pop');
+    expect(e.hp).toBe(e.maxHp);
+    expect(bed.events.filter((ev) => ev.type === 'enemyHit')).toEqual([]);
+  });
+
+  it('the pop says its one word for the sound where the copy stood, as the rider\'s touch does (contract 3, V1; SOUND.md l.1617)', () => {
+    const { bed, e, h } = whole();
+    const stood = at(h);
+    wrote(bed, onCopy(e, h));
+    stand(bed, e, 1);
+    expect(words(bed)).toEqual([{ type: 'attackBeat', id: e.id, hazard: -1, body: e.body, attack: GLAMOUR_RULE, class: 'none', beat: 'strike', pos: stood, tick: bed.state.clock.tick }]);
+  });
+
+  it.each(['tell', 'armed'] as const)('a shape in its %s, which hits nothing yet, pops nothing (contract 3, W1: "\'tell\' before it can hit, \'armed\' while it waits, \'live\' while it hits")', (phase) => {
+    const { bed, e, h } = whole();
+    wrote(bed, onCopy(e, h), phase);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBeUndefined();
+    expect(glamourStage(e)).toBe('copy');
+  });
+
+  it('a live shape that does not reach the copy\'s circle pops nothing (l.597, "touching that circle")', () => {
+    const { bed, e, h } = whole();
+    const c = at(h);
+    const r = radius(h) / 2;
+    const off = from(e, h, FAR);
+    expect(gap(off, c)).toBeGreaterThan(r + radius(h));
+    wrote(bed, { kind: 'circle', x: off.x, y: off.y, r });
+    stand(bed, e, 1);
+    expect(h.own['out']).toBeUndefined();
+    expect(glamourStage(e)).toBe('copy');
+  });
+
+  it.each(Object.keys(KINDS) as AnyShape['kind'][])('a live %s laid through the copy pops it (every kind a weapon\'s shape may be: the contract\'s AnyShape)', (kind) => {
+    const { bed, e, h } = whole();
+    wrote(bed, KINDS[kind](e, h, FAR));
+    stand(bed, e, 1);
+    expect(h.own['out']).toBe('pop');
+  });
+
+  it('a shot in flight that crosses the copy pops it (contract 3, W1: "a shot in flight")', () => {
+    const { bed, e, h } = whole();
+    wrote(bed, KINDS.capsule(e, h, FAR), 'live', true);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBe('pop');
+  });
+});
+
+describe('Fae Glamour, a weapon\'s touch: whose shape', () => {
+  it('a shape of a mutation line of the mount, which is no slot\'s, pops nothing: the plan\'s word is the rider\'s weapon (l.597, "a swept rider weapon hitbox"; contract 3, W1: "-1 for a mutation line\'s shape")', () => {
+    const { bed, e, h } = whole();
+    const [one] = wrote(bed, onCopy(e, h));
+    one!.slot = LINE_SLOT;
+    one!.weapon = `mutation_${Object.keys(bed.state.build.mutation)[0] ?? 'line'}`;
+    stand(bed, e, 1);
+    expect(h.own['out']).toBeUndefined();
+    expect(h.phase).not.toBe('spent');
+  });
+
+  it('the same shape of a carried weapon, its slot the first, pops the copy', () => {
+    const { bed, e, h } = whole();
+    const [one] = wrote(bed, onCopy(e, h));
+    expect(one!.slot).toBeGreaterThan(LINE_SLOT);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBe('pop');
+  });
+
+  it('a line of no width through the copy pops nothing: it is a thread to a chosen body and no box (l.597, "hitbox")', () => {
+    const { bed, e, h } = whole();
+    const line = KINDS.capsule(e, h, FAR);
+    if (line.kind !== 'capsule') throw new Error('the bed laid no capsule');
+    wrote(bed, { ...line, r: 0 });
+    stand(bed, e, 1);
+    expect(h.own['out']).toBeUndefined();
+    expect(h.phase).not.toBe('spent');
+  });
+
+  it('the same line with a width pops the copy', () => {
+    const { bed, e, h } = whole();
+    const line = KINDS.capsule(e, h, FAR);
+    if (line.kind !== 'capsule') throw new Error('the bed laid no capsule');
+    expect(line.r).toBeGreaterThan(0);
+    wrote(bed, line);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBe('pop');
+  });
+});
+
+describe('Fae Glamour, a weapon\'s touch: a flight that hits nothing', () => {
+  it('each weapon the rule names for its flight is a weapon of the data', () => {
+    expect(GLAMOUR_FLIGHT_NO_HIT.length).toBeGreaterThan(0);
+    for (const id of GLAMOUR_FLIGHT_NO_HIT) expect(Object.keys(weaponRows), id).toContain(id);
+  });
+
+  it('a dive of such a weapon in flight over the copy pops nothing: the bird hits nothing until it lands (l.597, "a swept rider weapon hitbox")', () => {
+    for (const id of GLAMOUR_FLIGHT_NO_HIT) {
+      const { bed, e, h } = whole();
+      const [one] = wrote(bed, onCopy(e, h), 'live', true);
+      one!.weapon = id;
+      stand(bed, e, 1);
+      expect(h.own['out'], id).toBeUndefined();
+      expect(h.phase, id).not.toBe('spent');
+    }
+  });
+
+  it('the same dive landed, its flight over, pops the copy: the circle is the strike\'s own area', () => {
+    for (const id of GLAMOUR_FLIGHT_NO_HIT) {
+      const { bed, e, h } = whole();
+      const [one] = wrote(bed, onCopy(e, h), 'live', false);
+      one!.weapon = id;
+      stand(bed, e, 1);
+      expect(h.own['out'], id).toBe('pop');
+    }
+  });
+});
+
+describe('Fae Glamour, a weapon\'s touch: what the copy does not do', () => {
+  it('the copy takes nothing from the weapon: the list stands as the weapons wrote it (l.597, "The copy does not absorb or deflect a weapon")', () => {
+    const { bed, e, h } = whole();
+    const list = wrote(bed, KINDS.capsule(e, h, FAR), 'live', true);
+    const before = JSON.stringify(list);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBe('pop');
+    expect(bed.state.shapes).toBe(list);
+    expect(JSON.stringify(bed.state.shapes)).toBe(before);
+  });
+
+  it('the pop is no hit and no kill and drops nothing (l.597, "trigger on-hit or on-kill effects, or drop anything")', () => {
+    const { bed, e, h } = whole();
+    wrote(bed, onCopy(e, h));
+    stand(bed, e, 1);
+    expect(h.own['out']).toBe('pop');
+    expect(bed.events.filter((ev) => ev.type === 'enemyHit' || ev.type === 'enemyKilled')).toEqual([]);
+    expect(bed.calls.drops).toEqual([]);
+    expect(bed.calls.chests).toEqual([]);
+    expect(e.gone).toBe(false);
+  });
+
+  it('the cap\'s place is free on the tick of the pop (l.598, "release its cap place immediately")', () => {
+    const { bed, e, h } = whole();
+    expect(ruleInPlay(bed.state, GLAMOUR_RULE)).toBeGreaterThan(0);
+    wrote(bed, onCopy(e, h));
+    stand(bed, e, 1);
+    expect(ruleInPlay(bed.state, GLAMOUR_RULE)).toBe(0);
+  });
+
+  it('the body shows no second copy after a weapon popped its first (l.598, "No second copy for the same source")', () => {
+    const { bed, e, h } = whole();
+    wrote(bed, onCopy(e, h));
+    stand(bed, e, 1);
+    expect(h.own['out']).toBe('pop');
+    bed.state.shapes = [];
+    for (let i = 0; i < longEnough(bed); i++) {
+      stand(bed, e, 1);
+      expect(copies(bed, e).filter((c) => c.id !== h.id)).toHaveLength(0);
+    }
+    expect(glamourStage(e)).toBe('over');
+  });
+});
+
+describe('Fae Glamour, a weapon\'s touch: when and on whom', () => {
+  it('a body on the move: the list is read against where the copy stood when the weapons wrote it (the weapons\' step stands after the enemies\')', () => {
+    const { bed, e, h } = whole(false);
+    const stood = at(h);
+    const was = { ...e.pos };
+    wrote(bed, onCopy(e, h));
+    bed.step(1);
+    expect(gap(e.pos, was)).toBeGreaterThan(0);
+    expect(h.own['out']).toBe('pop');
+    expect(words(bed).at(-1)?.pos).toEqual(stood);
+  });
+
+  it('while the body steps to its copy a weapon\'s touch pops it and the step ends where the body stands (l.597, "If the copy pops ... while the step is running, end the step at the last legal foot point"; l.600, "strike the outline before the step finishes")', () => {
+    const { bed, e, h } = whole(false);
+    lure(bed, e);
+    bed.step(1);
+    expect(glamourStage(e)).toBe('step');
+    bed.step(1);
+    const point = at(h);
+    wrote(bed, onCopy(e, h));
+    const stood = { ...e.pos };
+    bed.step(1);
+    expect(h.own['out']).toBe('pop');
+    expect(glamourStage(e)).toBe('over');
+    expect(gap(stood, point)).toBeGreaterThan(e.radius);
+    expect(gap(e.pos, point)).toBeGreaterThan(gap(stood, point) / 2);
+  });
+
+  it('a hound of the Hob Horse-Thief\'s fight loses its copy to a weapon\'s touch as a regular does (LA7-gloaming-glade.md l.199, "the knight riding through the copy pops it"; ENEMIES-behaviours.md l.601, "the same ... cancellation rules")', () => {
+    const bed = bedAt();
+    const f: BossFight = { fight: 0, last: false, card: GLAMOUR_FIGHT_HOUNDS.fight, enemyId: -1, stage: 'fight', warningUntil: 0, ring: null, open: false, openUntil: 0, own: {} };
+    bed.state.boss = f;
+    const e = put(bed, HOUND, 'helper');
+    const h = shown(bed, e);
+    wrote(bed, onCopy(e, h));
+    stand(bed, e, 1);
+    expect(h.own['out']).toBe('pop');
+  });
+});
+
+/**
+ * The real loop (createSim, sim.step) with every module of the registry but the director, whose place the
+ * contract's stub takes, so that the one body of the ride is the one the test puts. The knight is handed no
+ * input and stands where the run starts him; he carries one weapon, or none. The enemies' module is the real
+ * one but for its `damage`, which deals nothing (l.597: "even if the hit would not damage the real
+ * carrier"): the body's health never falls, so a pop is never the landed hit's (the rule's older reading of
+ * a hit) and is the shape's or the knight's own body's alone. The knight's health is made whole before
+ * every step (the case asks what a weapon's shape does to the copy, not who lives).
+ */
+const data = buildData();
+const SEED = 20261205;
+const NO_SLOT = -1;
+/** A weapon as a new knight first carries it: its first rank (a count of ranks, no measure of the game). */
+const FIRST_RANK = 1;
+
+interface Ride {
+  /** What ended the copy ('pop', 'end', 'used'), or null if it never showed or never ended. */
+  out: string | null;
+  /** True when a copy showed. */
+  showed: boolean;
+  /** On the tick before the copy ended: whether a live shape of the list touched the copy's circle as it stood. */
+  touched: boolean;
+}
+
+/** The first level of the land where the rule's own cap holds. */
+function laterLevel(): LevelId {
+  const land = levels.find((l) => l.number === landNumber(LAND))!;
+  const lv = land.levels.find((x) => x.level > 1 && data.level(`${LAND}.${x.level}` as LevelId).fights.length === 0) ?? land.levels[1]!;
+  return `${LAND}.${lv.level}` as LevelId;
+}
+
+/** The module's own reading of a touch, for the measure: the enemies' hand's (src/sim/enemies/hand.ts). */
+/** A flight that hits nothing, by the rule's own list of names. */
+const idle = (sh: WeaponShape): boolean => sh.flight === true && GLAMOUR_FLIGHT_NO_HIT.includes(sh.weapon);
+/** A shape that hits: 'live', a carried weapon's, no flight that hits nothing and no line of no width. */
+const hitbox = (sh: WeaponShape): boolean => sh.phase === 'live' && sh.slot > LINE_SLOT && !idle(sh) && !(sh.shape.kind === 'capsule' && sh.shape.r === 0);
+
+/**
+ * The same ride with the enemies' real `damage` counted: the ticks on which a flight the rule leaves out
+ * covered the one body while no shape that hits did, and the hits dealt to the body on those ticks.
+ */
+async function flights(weapon: DataId): Promise<{ covered: number; hits: number }> {
+  const { shapeTouches } = await import('../../../src/sim/enemies/hand');
+  const real = buildModules();
+  let dealt = 0;
+  const modules: Modules = { ...real, director: stubModules().director, enemies: { ...real.enemies, damage: () => (dealt++, { dealt: 0, killed: false }) } };
+  const sim = createSim({ ...firstRideStart(data), level: laterLevel(), firstRun: false }, SEED, 'computer', modules);
+  const { state, ctx } = sim;
+  state.build.weapons = [{ item: weapon, rank: FIRST_RANK, form: 'base', since: state.clock.tick, own: {} }];
+  modules.weapons.rebuild(state, ctx);
+  const body = bodyId(data, LAND, HOUND);
+  const far = (bodyDef(data, body, 'regular').cards[0]?.rangeL ?? 0) + state.view.w / 6;
+  const e = modules.enemies.spawn(state, ctx, { body, form: 'regular', pos: { x: state.rider.pos.x + far, y: state.rider.pos.y }, hpMult: 1, hp: null, slot: NO_SLOT });
+  const limit = ctx.ticks(data.number('arrival_grace_s')) * 8;
+  let covered = 0;
+  let hits = 0;
+  for (let i = 0; i < limit; i++) {
+    state.rider.hp = state.rider.maxHp;
+    dealt = 0;
+    sim.step();
+    const on = state.shapes.filter((sh) => sh.phase === 'live' && shapeTouches(sh.shape, e.pos, e.radius));
+    if (on.length === 0 || !on.every(idle)) continue;
+    covered += 1;
+    hits += dealt;
+  }
+  return { covered, hits };
+}
+
+async function ride(weapon: DataId | null): Promise<Ride> {
+  const { shapeTouches } = await import('../../../src/sim/enemies/hand');
+  const real = buildModules();
+  const modules: Modules = { ...real, director: stubModules().director, enemies: { ...real.enemies, damage: () => ({ dealt: 0, killed: false }) } };
+  const sim = createSim({ ...firstRideStart(data), level: laterLevel(), firstRun: false }, SEED, 'computer', modules);
+  const { state, ctx } = sim;
+  state.build.weapons = weapon === null ? [] : [{ item: weapon, rank: FIRST_RANK, form: 'base', since: state.clock.tick, own: {} }];
+  modules.weapons.rebuild(state, ctx);
+  const body = bodyId(data, LAND, HOUND);
+  const far = (bodyDef(data, body, 'regular').cards[0]?.rangeL ?? 0) + state.view.w / 6;
+  const e = modules.enemies.spawn(state, ctx, { body, form: 'regular', pos: { x: state.rider.pos.x + far, y: state.rider.pos.y }, hpMult: 1, hp: null, slot: NO_SLOT });
+  const limit = ctx.ticks(data.number('arrival_grace_s')) * 8;
+  let h: Hazard | undefined;
+  let touched = false;
+  for (let i = 0; i < limit; i++) {
+    state.rider.hp = state.rider.maxHp;
+    h ??= copyOf(state, e);
+    if (h && h.phase !== 'spent' && h.shape.kind === 'circle') {
+      const c = h.shape;
+      touched = state.shapes.some((sh) => hitbox(sh) && shapeTouches(sh.shape, { x: c.x, y: c.y }, c.r));
+    }
+    sim.step();
+    if (h && h.own['out'] !== undefined) break;
+  }
+  return { out: h === undefined ? null : ((h.own['out'] as string | undefined) ?? null), showed: h !== undefined, touched };
+}
+
+describe('Fae Glamour, a weapon\'s touch: in the real loop', () => {
+  it('a knight who carries no weapon pops no copy standing still (the measure\'s ground)', async () => {
+    const r = await ride(null);
+    expect(r.showed).toBe(true);
+    expect(r.out).not.toBe('pop');
+  });
+
+  it('of the weapons of the data carried one at a time at their first rank, at least one pops the copy, and every pop comes on the tick after a live shape of the weapons\' own list touched it (l.600, "strike the outline")', async () => {
+    const popped: string[] = [];
+    for (const id of Object.keys(weaponRows)) {
+      const r = await ride(id);
+      expect(r.showed, id).toBe(true);
+      if (r.out !== 'pop') continue;
+      popped.push(id);
+      expect(r.touched, id).toBe(true);
+    }
+    expect(popped.length).toBeGreaterThan(0);
+  });
+
+  it('a flight the rule leaves out hits nothing in the real loop: on every tick such a flight alone covers the body, the weapons deal it no hit (the weapons\' own word, held here)', async () => {
+    for (const id of GLAMOUR_FLIGHT_NO_HIT) {
+      const r = await flights(id);
+      expect(r.covered, id).toBeGreaterThan(0);
+      expect(r.hits, id).toBe(0);
+    }
+  });
+});
