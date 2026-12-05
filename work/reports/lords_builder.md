@@ -3,6 +3,99 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 35, RULE 6 OF ADDENDUM 008 IN THE REAL LOOP AT THE LOCKS WITH THE KNIGHT OVER A LORD'S BODY, branch agent/lords-over (this section is the commit above 14462d4d138bb1552da4fa0597a5d681b0dd4ff6), Dec 4, 2026, 7:18 PM MT
+
+THE ORDER (the lead, 6:32 PM MT): "as LORD 35, its own sha on a head that holds the joined head: rule 6 of
+addendum 008 in the real loop at the four locks you found with the knight over a lord's body (three on land 1,
+one on land 2): a rider who rides the check's way reaches the counted place before the strike and is not hit.
+A kept test; if it is red, that is a finding: hand in the red with the measure and your pick, mend nothing of
+a card without my word. Also the third measure of rule 8: the count of hits in that test."
+
+THE ANSWER, MEASURED: the kept test is GREEN. 4 locks (3 on land 1, 1 on land 2, 0 on lands 3 to 8), 0 hits
+on the rider who rode the check's way. Nothing of a card, of the frame or of any src file is touched.
+
+WHAT IT HOLDS: one new file, tests/sim/boss/lords/over-loop.test.ts (9 tests, each with its own named limit
+of 240,000 ms; no number of the game typed). Against LORD 34 2bd22129 it is the only file that differs.
+- The ride: union-ride.ts's lordRide(land, 1), the real loop (createSim with buildModules()); from the lord's
+  lock the knight is steered at the lord's middle on every tick, 9,000 ticks a land, a gate struck after each
+  2,500 ticks while a phase is left: shove.test.ts's ride 'ridden in, hurt', the one that found the four.
+- A lock is taken where a tell began and the frame kept a way that begins in the body (LordOwn.way.clear not
+  null): "a lock that passed the check with the knight over the body". The locks are FOUND by the ride, not
+  typed; the count a land is printed and not held (a card moved by its owner moves it); held: there is one.
+- For each lock the ride is played again from its own beginning to that tick (held: the same tick, the same
+  card, the same way kept), and from there the knight rides the check's way: at way.clear.at while his circle
+  is over the body, then at way.place, and no thumb once he is nearer it than one stride; to the end of that
+  card's strike.
+- Held of each lock: the counted place's whole clear disk lay outside the lord's rim at the lock (addendum
+  007, rule 1); he is clear of the body no later than the check counted (addendum 008, rule 3); he is on the
+  counted place (within half way_out_clear_L of its middle) on a tick of the tell; the strike comes; no
+  riderHit is said from the lock to the strike's end; on no tick of the strike does his place lie inside a
+  live mark of the lord's.
+
+THE MEASURE (the test's own lines, from the whole run of this rev):
+    LORD OVER, the real loop, the knight steered at the lord's middle from the lock (9000 ticks a land, a gate
+    every 2500): locks that passed the check with the knight over the body: land 1: 3, land 2: 1, land 3: 0, land
+    4: 0, land 5: 0, land 6: 0, land 7: 0, land 8: 0; land 1 tick 3092 V2 phase 2, 0.400 L deep, in the grace of a
+    hit, counted clear in 6 ticks, the counted place 1.201 L outside his rim; land 1 tick 3766 V2 phase 2, 0.827 L
+    deep, outside a grace, counted clear in 13 ticks, the counted place 1.295 L outside his rim; land 1 tick 4440
+    V2 phase 2, 0.400 L deep, in the grace of a hit, counted clear in 6 ticks, the counted place 1.204 L outside
+    his rim; land 2 tick 3641 W2 phase 2, 0.177 L deep, outside a grace, counted clear in 3 ticks, the counted
+    place 1.091 L outside his rim
+    LORD OVER, rule 6 in the real loop, land 1: 3 locks, 0 hits on the rider who rode the check's way (rule 8, the
+    third measure); land 1, tick 3092, V2: clear of the body in 6 ticks (counted 6), on the counted place on tick
+    22 of a tell of 62, 18 ticks of strike, 0 of them inside a live mark, 0 riderHit, 24 ticks in a grace; land 1,
+    tick 3766, V2: clear of the body in 8 ticks (counted 13), on the counted place on tick 25 of a tell of 62, 18
+    ticks of strike, 0 of them inside a live mark, 0 riderHit, 0 ticks in a grace; land 1, tick 4440, V2: clear of
+    the body in 6 ticks (counted 6), on the counted place on tick 22 of a tell of 62, 18 ticks of strike, 0 of
+    them inside a live mark, 0 riderHit, 24 ticks in a grace
+    LORD OVER, rule 6 in the real loop, land 2: 1 locks, 0 hits on the rider who rode the check's way (rule 8, the
+    third measure); land 2, tick 3641, W2: clear of the body in 2 ticks (counted 3), on the counted place on tick
+    19 of a tell of 62, 21 ticks of strike, 0 of them inside a live mark, 0 riderHit, 0 ticks in a grace
+    lands 3 to 8: 0 locks, 0 hits each.
+Read off it: both cards are phase II cards (V2 of land 1, W2 of land 2). Two of the four locks fell inside
+the grace of a hit (land 1, ticks 3092 and 4440) and two outside any grace (land 1, tick 3766; land 2, tick
+3641). At the two in a grace the grace lasted 24 ticks of the ride of the way and the tell 62, so it had
+ended before the strike at all four: a hit could land at each, and none did; the count of ticks inside a live
+mark is 0 at all four as well, so no grace passed the rule for him.
+THE THIRD MEASURE OF RULE 8 (the count of hits in the test of rule 6): 0 in the real loop (this file: 0
+riderHit and 0 ticks of a strike inside a live mark, at 4 of 4 locks).
+
+THE TEETH (MEASURED, each a local change of src/sim/boss/lords/frame.ts, run on this file alone, then put
+back by git checkout; none committed):
+- T1, the check counts him clear two ticks sooner (ticks less 2): 2 of 9 red ("expected 6 to be less than or
+  equal to 4", land 1; "expected 2 to be less than or equal to 1", land 2).
+- T2, a place counts whatever marks lie on it (the marks dropped from `counts`): 1 of 9 red, a riderHit said
+  at land 1, tick 3092 ("expected 1 to be +0").
+- T3, the body is no solid of the check (`blocks` without the body): 2 of 9 red, the counted place nearer the
+  rim than half the clear disk (0.4495 and 0.3902 against 0.58).
+
+PICKS (2, both in tests/sim/boss/lords/over-loop.test.ts, marked there):
+1. "is not hit" names no measure (addendum 008, rule 6): BOTH are held, the loop's own word (riderHit) and his
+   place against the live marks on every tick of the strike, so that a grace cannot pass the rule for him. To
+   undo: drop the count of the marks.
+2. Rule 6 says "every lock" and no line names which rides: the locks are those of that one ride on each land
+   (steered at the lord's middle, a gate every 2,500 ticks). The count a land is a measure and not held.
+
+MEASURED (this machine):
+- The file alone on 14462d4d: 9 of 9 passed.
+- tsc --noEmit: exit 0.
+- The quick list on 14462d4d (tests/sim/boss/lords, tests/sim/boss/hit-from.test.ts, tests/sim/enemies,
+  tests/sim/contract, tests/sim/weapons/gate_dots.test.ts, tests/engine-math.test.ts,
+  tests/no-clock.test.ts): 244 files passed, 4,684 tests passed, 1 skipped, 0 failed.
+- THE WHOLE `npm test` on 14462d4d, niced, ALONE (nothing beside it on this machine; only polls and one read
+  of the clock), 6:39:53 PM to 7:17:59 PM MT: exit 0; 1,093 of 1,093 files passed; 17,330 tests passed, 0
+  failed, 6 expected fail, 77 skipped, 15 todo (17,428). No red file to name.
+- `npm run build` on 14462d4d, niced, alone, after the run: exit 0.
+- The head: 14462d4d holds the joined head 5e31edd518ab8d16a68fa4fbc59fb46dfb8a02d8 and LORD 34 2bd22129 as
+  ancestors (git merge-base --is-ancestor, both yes). src/data/MANIFEST.json: not moved (not in
+  git diff --name-only 5e31edd5 HEAD). At 7:18 PM MT origin's main was 1ef7bfec and trial/t42 425af596.
+
+NOT DONE:
+- No ride other than that one a land: a lock with the knight over the body that another ride comes to (a
+  different thumb, a rank of upgrades, a different seed) is not ridden here. UNKNOWN whether lands 3 to 8 have
+  such a lock on any ride; on this ride they have none (MEASURED).
+- No stored ride was run beyond the whole run's own files; no src file moved, so none can move by this rev.
+
 ## Rev 34, O132 (THE SOFT SHOVE OF A LORD'S BODY) AND R113'S PART OF THE LORDS (enemyHit.from), branch agent/lords-shove (this section is the commit above 223f70fb27b629520e325616857df4b863e6cb28), Dec 4, 2026, 6:30 PM MT
 
 THE ORDERS (the lead, 3:33 PM MT): "O132, the soft shove of the lord's body (the frame's read of
