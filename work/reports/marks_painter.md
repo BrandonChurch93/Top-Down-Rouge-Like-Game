@@ -3,6 +3,30 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## After MARKS 24: the aura's word against every land's floor as it stands (Dec 4, 2026, 11:36 to 11:38 PM MT)
+
+MARKS 24 64803d97 was TAKEN for T45 (the lead's mail of 11:36 PM MT; pick 33 yes; the slabs' look named,
+nothing built). No code of the game is changed here: one dev tool (`src/world/marks/dev/aura-floors.py`), its
+facts (`assets-src/marks/proof/aura-floors-stated.json`), MADE.txt's entry, this section. No whole run on it.
+
+- WHY: MARKS 24 said UNKNOWN for lands 2 to 8. The War Banner's Rally is a behaviour, not land 1's alone
+  (ENEMIES-behaviours.md l.784, l.785), so the aura stands on other floors too.
+- MEASURED: each land's bare floor as the dev page draws it (wide). ONLY LAND 1'S IS PAINTED; lands 2 to 8
+  are the scene's stand-in floors, one flat colour each.
+- STATED by arithmetic, off no drawn mark (the pick's word read from DV49 7de59484's data by git show):
+  the bone `#CABA9C` against the median floor: LA1 2.06:1 (inside LR290 (3)'s band 1.5 to 2.5:1); on the
+  DARK stand-ins LA2 4.68, LA3 4.03, LA6 3.94, LA7 3.21:1 (over the band; the off-white stands further over:
+  6.68, 5.74, 5.62, 4.58:1); on the PALE stand-ins LA4 1.25, LA5 1.23, LA8 1.32:1 (UNDER the band, where the
+  off-white sits inside it: 1.78, 1.76, 1.88:1).
+- SO: one word holds the band on one floor. That is as true of the off-white as of the bone (it is over the
+  band on land 1, where the effects painter measured it 2.8 to 3.1:1) and it is no fault of a land whose
+  floor is a stand-in. What the bone changes: on a pale floor the aura would read fainter than before.
+- QUESTION to the lead, my pick: NAMED, NOTHING BUILT NOW. When a land's painted floor lands, the aura is
+  measured on drawn stills of it (dev/aura-band.py) before that land's look sample; where it falls out of
+  the band the cure is a word of that land in the data's picks (the pipeline builder's row), read by name
+  by my painter (one read, red first), never a strength under 1 (the lead's answer 3) and no number of mine.
+- Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026; 2,645 working minutes at 11:38 PM MT, Dec 4 (the clock read at this writing).
+
 ## MARKS 24: the aura's own colour, the second listing counted once, the Archon's slabs seen (Dec 4, 2026, 10:33 PM to 11:35 PM MT)
 
 HAND-IN: the sha of this commit, mailed to the lead (branch agent/world-marks-dense), over the taken MARKS 23 261eda97 and holding main

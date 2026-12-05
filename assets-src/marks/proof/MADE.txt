@@ -1,3 +1,16 @@
+`aura-floors-stated.json` (no picture): made Dec 4, 2026, 11:36 to 11:38 PM MT, by src/world/marks/dev/pack-still.mjs --floors --lands all --windows wide and src/world/marks/dev/aura-floors.py --band 1.5,2.5 --ref 7de59484 (the pick's word read from DV49's views.json by git show, no fetch, no union made), on my tree 64803d97.
+MEASURED: each land's floor light as the page draws it. STATED by arithmetic, off no drawn mark: how the two words would read on it.
+ONLY LAND 1'S FLOOR IS PAINTED (5,175,351 B); lands 2 to 8 are the scene's stand-in floors (80,256 to 146,412 B, one flat colour and its lines), so their lines say what the stand-ins say and no more.
+  aura floors: neutral_aura_inner_rgb #CABA9C (src/data/views.json of 7de594844b24e747e9a81953d5308d7002e5cecf), light 0.5007; neutral_cue_inner_rgb #DEDFDD (src/data/settings.json), light 0.7353; the band 1.5:1 to 2.5:1
+  aura floors: LA1 (5175351 B): floor light 0.143 / 0.218 / 0.306 (tenth part, median, ninetieth); #CABA9C against the median 2.06:1, inside the band on 71% of the floor; #DEDFDD against the median 2.93:1, inside the band on 24% of the floor
+  aura floors: LA2 (146412 B): floor light 0.068 / 0.068 / 0.068; #CABA9C against the median 4.68:1, inside the band on 0% of the floor; #DEDFDD 6.68:1, 0%
+  aura floors: LA3 (141709 B): floor light 0.087 / 0.087 / 0.114; #CABA9C 4.03:1, 0%; #DEDFDD 5.74:1, 0%
+  aura floors: LA4 (112247 B): floor light 0.390 / 0.390 / 0.390; #CABA9C 1.25:1, 1%; #DEDFDD 1.78:1, 100%
+  aura floors: LA5 (117226 B): floor light 0.397 / 0.397 / 0.559; #CABA9C 1.23:1, 1%; #DEDFDD 1.76:1, 86%
+  aura floors: LA6 (80256 B): floor light 0.090 / 0.090 / 0.090; #CABA9C 3.94:1, 0%; #DEDFDD 5.62:1, 0%
+  aura floors: LA7 (123974 B): floor light 0.122 / 0.122 / 0.122; #CABA9C 3.21:1, 3%; #DEDFDD 4.58:1, 0%
+  aura floors: LA8 (100383 B): floor light 0.368 / 0.368 / 0.368; #CABA9C 1.32:1, 3%; #DEDFDD 1.88:1, 97%
+
 The sheet `Dusk Knight - Marks 24 Archon slabs as listed and painted dev lay LA8 wide main aad6367d - 1175x1408.png` (66,025 B) and `slab-sheet-measured.json`: made Dec 4, 2026, 10:51 to 10:55 PM MT,
 for the mapper's row O1313 (its mail of 10:33 PM MT), by src/world/marks/dev/pack-still.mjs --lay slabs --lands LA8 --windows wide and src/world/marks/dev/slab-sheet.py, on my tree over main aad6367d (no union with another's branch).
 A DEV LAY, not a ride of the Archon: the slabs are the rules' own boxes by the rules' own tools and the card's words (dev/slabs.ts mirrors archon.ts, marbleSentence; tests/world/marks/slabs.test.ts, 6 tests, holds it against the card), with no lord beside them (ownerId -1). The floor is the scene's own for LA8 on this page.
