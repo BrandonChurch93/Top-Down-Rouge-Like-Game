@@ -135,6 +135,26 @@ describe('the two lines of the focus ring (ringLines)', () => {
     expect(b.maxY - (FOCUS.y + FOCUS.height)).toBeCloseTo(out, NEAR);
   });
 
+  // One painter, one screen, one control in focus: what the page says of the ring alone is another drawing
+  // (the painter draws a screen again only when what it is given has changed).
+  it('draws the ring again where the page gives another width round the same control', () => {
+    const painter = new paint.ScreenPainter(kit);
+    const shown = screen([plate(FOCUS)]);
+    painter.show(shown, FOCUS, { color: GOLD, width: WIDTHS[0]! });
+    painter.show(shown, FOCUS, { color: GOLD, width: WIDTHS[1]! });
+    expect(stroked(painter)[1]).toEqual({ color: GOLD, width: WIDTHS[1]! });
+  });
+
+  it('takes the ring away where the page gives none any more round the same control, and draws it where the page gives one again', () => {
+    const painter = new paint.ScreenPainter(kit);
+    const shown = screen([plate(FOCUS)]);
+    painter.show(shown, FOCUS, { color: GOLD, width: WIDTHS[0]! });
+    painter.show(shown, FOCUS, null);
+    expect(stroked(painter).filter((line) => line.color === GOLD)).toEqual([]);
+    painter.show(shown, FOCUS, { color: GOLD, width: WIDTHS[0]! });
+    expect(stroked(painter)[1]).toEqual({ color: GOLD, width: WIDTHS[0]! });
+  });
+
   it('draws no line where the page gives no ring or no control in focus', () => {
     const bare = drawings([plate(FOCUS)], null, null);
     expect(drawings([plate(FOCUS)], null, { color: GOLD, width: WIDTHS[0]! })).toBe(bare);
