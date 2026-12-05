@@ -228,12 +228,16 @@ const SEAT_ICONS = ['icon.crossed_swords', 'icon.castle'];
  * painter, no layout moves, "every number of the seat ... as WORDS of the row button.seat, so that he reads them
  * by name and types none"). A bind's `seat` (assets-src/ui-kit/binds.json, with its `seat_why`): each length a
  * share of the plate's drawn height, `icon` a share of the seat's own width, `rule_fill` a paint as the layouts
- * write one. The script adds `on`, the plates a seat stands on (SEATED), and holds the words to their kinds and
- * to their order along the plate: the seat inside the plate from its tip, the rule after the seat.
+ * write one. The script adds `on`, the plates a seat stands on (SEATED), and `icons`, the icons a seat is for
+ * (SEAT_ICONS; the third screens helper's ask of Dec 5, 2026, 9:30 AM MT: the same plates carry an icon and a word
+ * with NO note on 1,200 more buttons, and a seat there is astray: a plate of `on` AND an icon of `icons` is the
+ * notes' set), and holds the words to their kinds and to their order along the plate: the seat inside the plate
+ * from its tip, the rule after the seat.
  */
 export const SEAT_SHARES = ['across', 'in', 'icon', 'rule_in', 'rule_tall', 'rule_thick', 'gap'];
 export const SEAT_PAINT = 'rule_fill';
 export const SEAT_ON = 'on';
+export const SEAT_FOR = 'icons';
 export function seatOf(name, seat) {
   const fault = (why) => new Error(`${BINDS}: ${name}: its seat ${why}`);
   if (seat === null || typeof seat !== 'object' || Array.isArray(seat)) throw fault('is no row of words');
@@ -245,7 +249,7 @@ export function seatOf(name, seat) {
   if (!(seat.in - seat.across / 2 > 0)) throw fault('reaches left of the plate\'s tip');
   if (!(seat.rule_in - seat.rule_thick / 2 > seat.in + seat.across / 2)) throw fault('has its rule on the seat, not after it');
   if (!(seat.icon < 1 && seat.across < 1 && seat.rule_tall < 1)) throw fault('is larger than what holds it (the icon in the seat; the seat and the rule in the plate\'s height)');
-  return { [SEAT_ON]: [...SEATED], ...seat };
+  return { [SEAT_ON]: [...SEATED], [SEAT_FOR]: [...SEAT_ICONS].sort(), ...seat };
 }
 /**
  * Names offered ahead of the layouts that will name them, where the planning record holds no row of the name
