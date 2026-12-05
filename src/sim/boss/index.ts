@@ -2782,6 +2782,17 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       if (own.attack === 'shove') sayMoment(ctx, boss, 'B120');
       if (own.attack === 'hook') sayMoment(ctx, boss, 'B203');
       if (own.attack === 'pounce' || own.attack === 'cutin') sayMoment(ctx, boss, 'B158');
+      // The loose chain worn on a body (game-plan/sound/cues.tsv, B429, the family chain_body: "the body coils,
+      // steps or flies"; SOUND.md l.1947: the Ogre's chain rattle, the Gargoyle Hound's chain clatter, the Iron
+      // Juggernaut's waist chain, and the Ember Wyrm's collar chains, which is a Skylord's and not this
+      // frame's). Said for the body whose cue is keyed to it (beats.ts).
+      // PICK (the cue's words name three things a body does and no tick; of the three the kit's rules hold a
+      // tick of this frame for one, "flies": the run of a strike, "a charging run with the club levelled and
+      // chains flying back", boss-cards/LA1-borderland-keep.md l.31; a step and a coil are poses of the
+      // picture, l.22 "the chains (sway with each step)"): the chain is said on the tick a run of the body
+      // begins, once a run: a Charge, each run of a Twin Charge, a Cut-in, each lunge of a Pounce Chain, a
+      // Ram, a Wall Breaker. To undo: take this line out, or say it at a tell's first tick too.
+      if (isLunge(own.attack) || own.attack === 'charge' || own.attack === 'twin') sayMoment(ctx, boss, 'B429');
       if (own.kind === 'breaker' && hazard) signOf(state)?.seams.live?.(state, ctx, fight, boss, nowOf(state, ctx, fight, own), hazard);
       return;
     }

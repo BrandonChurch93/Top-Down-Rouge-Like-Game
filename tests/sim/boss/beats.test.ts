@@ -596,7 +596,23 @@ describe('one sender, each cue named at one place', () => {
     for (const [moment, where] of named) expect(where, `the moment ${moment} is named at more than one place`).toHaveLength(1);
     // The lines of the 72 middle bosses, and of every body: named, or owed by the body's owner.
     const mine = lines.filter((l) => l.body === SOUND_KEY_ANY || bodies.some((b) => b.id === l.body));
-    const owedLines = mine.filter((l) => !named.has(l.moment));
+    // A file says a moment for the bodies it plays alone: a role's file (`<role>.ts`, `<role>-la<land>.ts`)
+    // for that role's, the frame (index.ts) for a Breaker's and a giant's, whose kits it plays itself. So a
+    // family's cue that one file names is still owed for its bodies of another file's (the chain worn on a
+    // body: the frame says it, and the Ember Wyrm is a Skylord).
+    const plays = (file: string, role: string): boolean => {
+      const word = /^([a-z]+)(?:-la[0-9]+)?\.ts$/.exec(file)?.[1] ?? '';
+      const roles = [...new Set(bodies.map((x) => x.role).filter((r) => !r.startsWith('giant')))];
+      const own = roles.find((r) => r.toLowerCase() === word);
+      if (own !== undefined) return role === own;
+      if (file === 'index.ts') return role === 'Breaker' || role.startsWith('giant');
+      return true;
+    };
+    const sent = (l: { body: string; moment: string }): boolean => {
+      const b = bodies.find((x) => x.id === l.body);
+      return (named.get(l.moment) ?? []).some((file) => b === undefined || plays(file, b.role));
+    };
+    const owedLines = mine.filter((l) => !sent(l));
     const by = new Map<string, string[]>();
     const byLand = new Map<string, number>();
     for (const l of owedLines) {
