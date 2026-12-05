@@ -43,7 +43,7 @@ import { ANY, enter, entered, frame, frameInfo, lookFor, register, unregister } 
 import { installField, installMarks } from '../../marks/index';
 import { bodyDef } from '../../../sim/enemies/bodies';
 import { shapeTouches } from '../../../sim/enemies/hand';
-import { attackAt } from '../clip';
+import { attackAt, poseAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
@@ -678,8 +678,10 @@ function rideToFrozen(seconds: number, into: number, part?: string, want?: 'regu
  * alone, no wash over it), and whose item the scene hands its painter WITH THE FLASH (FLAG.flash) on that very
  * tick. At most `seconds` more of the rules' clock. What was found, with the body's place in px of the window,
  * or null. The page sets no flag: the hit is the rules', the flash the scene's (flash-out-still.mjs).
+ * `aloft`: the hit must fall on a Flier in its flight (flier-hit-still.mjs); `liftL`: how high over its ground
+ * point the painter lays the body on that tick; `riderPx`: the knight's ground point in px of the window.
  */
-function rideToHit(seconds: number, part: string, form: 'regular' | 'elite'): { tick: number; clockS: number; id: number; look: string; form: string; part: string; px: number; py: number; pxPerL: number; tried: number } | null {
+function rideToHit(seconds: number, part: string, form: 'regular' | 'elite', aloft = false): { tick: number; clockS: number; id: number; look: string; form: string; part: string; px: number; py: number; pxPerL: number; tried: number; state: string | undefined; key: string; liftL: number; riderPx: [number, number] } | null {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
   const until = sim.state.clock.tick + seconds * hz;
@@ -698,8 +700,13 @@ function rideToHit(seconds: number, part: string, form: 'regular' | 'elite'): { 
       if (!inside(e) || Math.hypot(e.pos.x - v.x, e.pos.y - v.y) < Math.min(v.w, v.h) * CLEAR) continue;
       tried++;
       show(0);
-      if (handed.find((h) => h.id === e.id)?.flash !== true) continue;
-      return { tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, pxPerL: k, tried };
+      const h = handed.find((it) => it.id === e.id);
+      if (h?.flash !== true) continue;
+      // `aloft`: a Flier in its flight alone (the scene says no state of an attack: the wingbeats), by the
+      // word the scene handed its painter; how high the painter lays it then is its pose's own (clip.ts, flightOf)
+      const lift = poseAt(b.body.clips, { id: h.id, state: h.state as 'move' | 'tell' | 'strike' | 'recover' | undefined, until: h.until, card: h.card }, now).lift ?? 0;
+      if (aloft && (h.state === 'tell' || h.state === 'strike' || h.state === 'recover' || !(lift > 0))) continue;
+      return { tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, pxPerL: k, tried, state: h.state, key: h.key, liftL: lift * b.body.drawnL, riderPx: [width / 2 + (st.rider.pos.x - v.x) * k, height / 2 + (st.rider.pos.y - v.y) * k] };
     }
   }
   return null;
