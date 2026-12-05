@@ -266,6 +266,11 @@ export class SoundEngine {
     return [effectVoices, sameWeapon, sameEnemy, sameInterface, hitVoices, mountEffects].some((cap) => cap !== undefined);
   }
 
+  /** True where the budget holds a time between two voices of a cue: the window of one play, the gem ticks a second. */
+  private get timed(): boolean {
+    return this.budget.onceWindowS !== undefined || this.budget.gemTicksPerS !== undefined;
+  }
+
   /**
    * True for a firing that comes too soon after the last voice of its cue: inside the window of one play ("one
    * play for an attack inside 0.05 s however many bodies it strikes", game-plan/SOUND.md l.166), or, for a gem
@@ -363,8 +368,9 @@ export class SoundEngine {
       return this.fill().includes(cue);
     }
     if (this.covered || !this.buses || !this.buffers.has(cue)) return false;
-    const facts = factsOf(cue);
-    if (this.tooSoon(cue, facts) || (this.counted && !this.room(cue, facts))) return false;
+    // With no budget handed a cue is asked nothing: every firing is a voice, as it was.
+    const facts = this.counted || this.timed ? factsOf(cue) : null;
+    if (facts && (this.tooSoon(cue, facts) || (this.counted && !this.room(cue, facts)))) return false;
     const voice = this.voice(cue, false, low);
     if (voice === null) return false;
     this.keep(cue, voice, facts);
@@ -376,16 +382,17 @@ export class SoundEngine {
    * the voices the budget counts, and, for a cue a moment can cut short, among the voices of its cue. The time it
    * started at is kept where the budget holds a time.
    */
-  private keep(cue: string, voice: SourceLike, facts: CueFacts): void {
+  private keep(cue: string, voice: SourceLike, facts: CueFacts | null): void {
     const now = this.now();
-    if (now !== undefined && (this.budget.onceWindowS !== undefined || this.budget.gemTicksPerS !== undefined)) this.last.set(cue, now);
+    if (now !== undefined && this.timed) this.last.set(cue, now);
     const list = isCut(cue) ? this.shots.get(cue) ?? [] : null;
     if (list) {
       this.shots.set(cue, list);
       list.push(voice);
     }
-    if (this.counted) this.live.push({ cue, source: voice, facts });
-    if (!list && !this.counted) return;
+    const counted = facts !== null && this.counted;
+    if (counted) this.live.push({ cue, source: voice, facts });
+    if (!list && !counted) return;
     voice.onended = () => {
       const at = list?.indexOf(voice) ?? -1;
       if (at >= 0) list!.splice(at, 1);
