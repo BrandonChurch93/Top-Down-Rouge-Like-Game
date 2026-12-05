@@ -26,6 +26,7 @@ import { firstRideStart, stepHz } from '../../src/sim/index';
 import { emptyKept } from '../../src/ui/binders/g2/account';
 import { RIDE_OUT } from '../../src/ui/binders/loadout';
 import { BACK_LEADS, LAND_REFUSED, TRY_AGAIN } from '../../src/ui/land-refused';
+import { words } from '../../src/ui/words';
 import showcase from '../../config/showcase.json';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { composed, makeCore, SEED, WINDOW_NAMES, windowOf } from './helpers';
@@ -344,10 +345,11 @@ describe('R119, the view, BACK says where it leads: the app tells the view the s
     fromLoadout.landAnswer(false);
     const told = [fromTitle, fromLoadout].map((core) => {
       expect(core.screen().id).toBe(LAND_REFUSED);
-      const says = BACK_LEADS[core.under().id];
-      expect(says, core.under().id).toBeDefined();
+      const key = BACK_LEADS[core.under().id];
+      expect(key, core.under().id).toBeDefined();
+      const says = words(key!);
       expect(drawn(core), core.under().id).toContain(says);
-      return says!;
+      return says;
     });
     expect(new Set(told).size).toBe(told.length);
     expect(drawn(fromTitle)).not.toContain(told[1]);

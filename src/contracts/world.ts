@@ -534,9 +534,14 @@ export interface WorldSink {
    * the one colour every painted px of the frame is laid in, each at its own alpha times `alpha`. Nothing
    * of the frame's own colours is seen. No picture is made of it and none is kept. A frame the register
    * does not hold is not drawn.
-   * Absent: this sink cannot make it (a sink that measures; a sink that cuts a picture), and a painter then
-   * lays its stored frame by `picture`, as it did before the word. A painter asks `sink.shapeOf` before it
-   * calls it and never takes its absence for a fault.
+   * Absent: this sink cannot make it (a sink that measures; a sink that cuts a picture), and it is then
+   * laid NO flash that the draw can make (the lead's ruling of Dec 4, 2026, 11:12 PM MT, the flash frames
+   * the draw can make leave the packs; the bodies' builder's line of 11:45 PM MT): a body's painter lays
+   * such a flash (a hit's white, a wash, a rim line) by `shapeOf` of the PLAIN frame alone, and no pack
+   * holds a `flash-` frame for it. Only the frames the sheets keep (an elite's travelling-head layers,
+   * `flash-head-`, `flash-nohead-`) go by `picture`. Until a painter's rev of that ruling it lays its
+   * stored frame by `picture` on such a sink, as it did before the word. A painter asks `sink.shapeOf`
+   * before it calls it and never takes its absence for a fault.
    */
   shapeOf?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
   /**
@@ -648,6 +653,19 @@ export interface WorldSink {
    * shadow nor any other shape of `add`, and only what was laid before the asking: a body's painter that
    * has not yet laid, or lays more after, is not in it. As the scene lists a hazard's second item after
    * the last body's things, the box is whole by then.
+   * THE MAKER OF A MARK THAT STANDS (the lead's ruling of Dec 4, 2026, 11:03 PM MT, O1347: "For the maker
+   * of a mark that stands, laidBox answers the box about every picture laid for that body since its mark
+   * first stood, kept about the bodys place, grown and never shrunk, forgotten when the mark is gone and
+   * at a levels end"; the scene's builder's wording of 11:45 PM MT): for a body whose id an item of the
+   * kind hazard listed in this picture gives as its `maker`, once that body has laid in this picture, the
+   * answer is wider than this picture's own: the box about every picture laid for that body in every
+   * picture since a mark of it first stood, each taken about the body's place of its own picture and set
+   * about the body's place of this one, grown and never shrunk while a mark of it stands. It is forgotten
+   * in the first picture that lists no mark of that body, and at a level's end. So a line cut by it does
+   * not open and close with the body's poses. One box a body, not one a mark (the scene's builder's
+   * reading, marked in its own file; the ruling says "its mark"): a second mark of the same body laid
+   * while the first stands is cut by the box grown since the first. Every other body: this picture's box
+   * alone. The shape LaidBox and the word's form do not move, and no reader has to.
    * null: no picture was laid for a body with that id in this picture (it is gone, off the view, drawn by
    * the stand-in's shapes alone, or no body has that id). Absent: the one who lays cannot say, and the
    * marks' painter then lays NO line for an item with a `maker`; an item without one never asks.

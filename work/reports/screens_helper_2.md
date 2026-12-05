@@ -6,6 +6,159 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### T46: the seal's star (d) and Settings' Sound (g), with KIT 30 (Dec 5, 2026, 2:32 AM MT)
+
+THE FIRST LINES. Holds main `739c642a341e7e1b8c9d7a00e1d868af4a47ebbf` (the landing of T45) and the kit builder's
+KIT 30 `b59a9b46ce21a40eb0dff054334df1e068d23580` (on KIT 29 8d6a64a1), each by a merge; KIT 30 by the lead's
+ruling of 12:51 AM MT ("merge KIT 30's sha the moment the kit builder names it ... ONE sha for T46 with (d) and
+(g) together"). Code sha `a3d2a938285fa3cc782b65866a0013c96140dec3`; the handed sha adds this section alone.
+`src/data/MANIFEST.json` not moved.
+
+THE FILES OF MINE IN IT, over main: `src/ui/bind.ts` (the seal's clause), `src/ui/compose.ts` (the slider's and
+the switch's branch), `tests/ui/binders/hud-seal.test.ts`, `tests/ui/binders/slider-toggle.test.ts`,
+`tests/ui/binders/g2-kit.ts` and this report. The rest over main is KIT 30's (`pipeline/art/ui_kit.mjs`,
+`assets-src/ui-kit/RECIPE.md`, `assets-src/ui-kit/narrow/make.py`, `tests/world/kit/ui_kit.roled.test.ts`,
+`tests/world/kit/ui_kit.side.test.ts`, the kit's report) and ONE line of `ASSETS.md` (below). NO LINE OF MINE
+UNDER `src/` MOVED AFTER THE WHOLE RUN on 86f72cba: the merge of main 739c642a (d7cf0b89) moves neither of my two
+files of `src/ui` nor a test of mine, and a3d2a938 moves `ASSETS.md` alone.
+
+THE SHA IS GREEN ONLY WITH THREE MADE FILES MADE ANEW, which are not mine to commit and are not in it: the
+kit's register and pack (`node pipeline/art/ui_kit.mjs`; KIT 30 moves them, and takes
+`public/assets/ui/kit/slider.track.png` away) and the picture ledger (`node src/app/doorways/picture-memory.mjs`).
+Every run below stood on a tree with the three made so, uncommitted.
+
+`ASSETS.md`, A FAULT OF THE JOIN, CURED IN a3d2a938 (not my file; my merge made it). The file merges by union,
+and the join of main 739c642a laid three lines that differ in a word from their newer selves, so
+`node pipeline/assets-rows.mjs` (which takes out a line only when every byte is the same) printed "0 stand more
+than once": main's row of KIT 29 beside KIT 30's newer one (KIT 30 adds the words on `slider.track`), and the
+Giant Snow Stalker's older row (of main f66c178e) beside main's newer one. Now the file is main's with its one
+row of KIT 29 replaced by KIT 30's, the only line KIT 30 moves in it: `git diff --numstat origin/main` gives 1
+and 1. UNKNOWN whether the lead's own join of KIT 30 into the trial lays the same lines; the same two
+histories meet there.
+
+FOLLOWED, where SCHEMA.md and the record's compose.py differ: the switch is drawn as both have it (SCHEMA.md
+l.189, compose.py l.1308 to l.1311). The slider's track is SCHEMA.md's `bar.groove.track` (l.193 to l.195), not
+compose.py's `slider.track` (l.1314, its kit switch of Dec 1), and its fill lies in the track's well by SCHEMA.md
+l.544, not in compose.py's box (l.1316: two units lower than the groove, one clear of its top): the lead's ruling
+of Dec 4, 2026, 11:48 PM MT on a sheet of both ("RULED: B, bar.groove.track, with the fill laid in the groove's
+well as the bars' fills are"), because on `slider.track`, a bright gold tube, the filled part did not read as
+filled. It goes to Brandon once with that sheet, and his word replaces it.
+
+Both edits of mine are in files of G's, by the lead's ruling of Dec 4, 11:12 PM MT and G's yes of 11:14 PM MT
+(said again 12:17 AM MT), each inside its one clause. No layout, `kit_parts.json` or `styles.json` is touched
+by me; `assets-src/ui-kit/` and `pipeline/art/ui_kit.mjs` move by KIT 29 and 30 alone. The sheets' painter was
+told at 12:55 AM MT.
+
+(d) The level's seal under a hand with no level-up waiting (row O1342's first half). RULED by the lead on its
+sheet, 12:59 AM MT: "GOOD and accepted".
+- Red first: `tests/ui/binders/hud-seal.test.ts` (5 tests; a133b2cd), then the mend (95b47ca3).
+- `src/ui/bind.ts`: `laySealStar(elements, count)`, called from `bindHud`'s count clause when none waits. It
+  copies the HUD's own `level seal star` (the files `layouts/hud/hud_wave_*.json` of the same family, whose
+  `level seal` has the same part, box and pin) and lays it before the hidden count. No number is typed.
+- Nothing is laid where the file holds no seal, holds a star already, no HUD file of the family matches, or the
+  matches differ. MEASURED where nothing is laid as composed: the hands of the sideways phone (their HUD is the
+  health bar alone) and the upright phone's files of Text size 150 of the hand and of banish.
+
+(g) Settings, Sound: the slider and the switch (row O1340; O1353's sheet). RULED by the lead on its sheet,
+12:59 AM MT: it "reads well in the four windows"; "THE BUILT RIGHT END OF THE SLIDER STANDS (no mirror of the
+left end)".
+- Red first twice: `tests/ui/binders/slider-toggle.test.ts` as the record has it (d38d6e3f, mend 08349d16), then
+  red again by the ruling of 11:48 PM MT (9810dc3a, mend 04f82845). 4 tests.
+- `src/ui/compose.ts`, one branch beside the stepper's arrows, for an element with a `role` and no part:
+  `roledPieces` gives a switch its `toggle.track` in the state off or on and `knob.round` at its left or right;
+  a slider its `bar.groove.track` as high as the family's groove, `bar.fill.gold` in the groove's well from the
+  well's left end to the knob's middle, and `knob.round` at the value. The fill's item names its track (`well`),
+  so the painter cuts it to the well's shape as it cuts a bar's. Sizes by name from
+  `rules.json shapes.<family>.sizes`.
+- `tests/ui/binders/g2-kit.ts`: `composedOf` takes more options of `compose` (the kit's `well`).
+
+WHY KIT 30 IS IN IT. MEASURED on 018dd246 (my code on main f66c178e alone), whole `npm test` niced, alone,
+Dec 4, 11:57 PM to Dec 5, 12:37 AM MT, exit 1: 1,154 files, 1 failed; 18,373 passed, 12 FAILED, 6 expected fail,
+77 skipped, 15 todo; 2,401.73 s. The red: `tests/ui/paint-hold-ride.test.ts` 12 of 18: Settings, which stands
+over a pause, asked `assets/ui/kit/bar.groove.track.png` and its `.well.png`, which that main's register holds
+as "menus": in a ride the groove would have been its stand-in. A true fault of B on that main. KIT 30 names the
+groove for the role `slider` (`ROLED.slider.part`), so the register made anew holds it in a ride.
+
+THE DEPARTURE'S RECORD: `assets-src/ui-kit/RECIPE.md`, section "KIT 30: the slider's track is the groove, a
+marked departure from the record" (the kit builder's; none stood before), with the `by` of `ROLED.slider` in
+`pipeline/art/ui_kit.mjs` and `TOGGLE_TRACK`'s note in `src/ui/compose.ts`, which says how to undo it.
+
+FAULTS on the sheet of Settings' Sound, as ruled by the lead at 12:59 AM MT:
+1. A WART, NOT CURED (the lead: "cure it if it is cheap inside your one sha, else a row in your report with the
+   pixel named"). Under the fill lies one row of the track that the fill does not cover, between the fill's
+   last row and the groove's pale lower rim. MEASURED on the stills of 018dd246: wide, the slider at whole,
+   x 1164 to 1171 and x 1258, y 435, colour (91, 80, 54) between the fill's (212, 131, 27) at y 434 and the rim's
+   (246, 220, 151) at y 436; upright phone, x 399, y 1700, colour (150, 138, 95) between (210, 129, 26) at
+   y 1699 and (255, 239, 172) at y 1701. One dark pixel at the fill's lower left: upright phone x 154, y 1699,
+   colour (74, 53, 26). It is not cheap in my clause: the fill's box is the well's own (`wellIn`), and what is
+   shown of it is cut by the painter to the well's mask, whose last row falls on a part of a pixel at these
+   scales; both are the painter's and the kit's (`src/ui/paint.ts`, `src/ui/kit-register.ts`). UNKNOWN whether
+   the HUD's bars show the same row; not looked at.
+2. At the value none the knob hides the groove's left end: stands as composed (the lead).
+3. The built right end stands (the lead).
+4. Sideways phone: the switch's row lies under the list's window and is reached by scrolling: stands as composed.
+5. The switch's stand-in face on main f66c178e: cured by KIT 29's picture, which this sha holds.
+
+MEASURED, the register, the pack and the ledger made anew in the tree, uncommitted:
+- The whole `npm test` niced, ALONE (nothing beside it on my machine), on `86f72cba` (main f66c178e and KIT 30
+  by merges; my code as it stands in the handed sha), Dec 5, 1:40:01 to 2:20:22 AM MT, exit 0: 1,155 files,
+  1,155 passed, 0 failed; 18,389 passed, 0 failed, 6 expected fail, 77 skipped, 15 todo; 2,412.22 s.
+- The whole run before it, alone, on the same sha with the register and the pack made anew and the ledger not,
+  12:58:34 to 1:38:49 AM MT, exit 1: 1,155 files, 1,153 passed, 2 failed; 18,387 passed, 2 FAILED, 6 expected
+  fail, 77 skipped, 15 todo; 2,406.59 s. The reds: `tests/doorways/picture-forecast.test.ts` and
+  `tests/doorways/picture-memory.test.ts`, one test each: `pipeline/PICTURE-MEMORY.tsv` was not current once the
+  groove, its well and the switch's two pictures are held in a ride. `paint-hold-ride` green.
+- NOT RUN: the whole `npm test` on the merge head of main 739c642a (it would have ended after the cut of 3:10
+  AM; the lead's yes of 2:21 AM MT: "no second whole run for T46"). RUN on it instead, on `d7cf0b89` with the
+  three made files anew, niced, alone:
+  - `npx tsc --noEmit -p .`: 0. `node tools/plan-values.mjs --check`: 0.
+  - `npx vitest run tests/ui tests/app tests/tools tests/packs tests/world/kit tests/doorways
+    tests/engine-math.test.ts tests/no-clock.test.ts`, 2:21:51 to 2:31:11 AM MT, exit 0: 254 files, 254 passed;
+    2,858 passed, 1 expected fail, 2 skipped; 557.30 s.
+  - `npm run build` exit 0 and `node tools/hostcheck.mjs` PASS.
+  - With `ASSETS.md` as a3d2a938 has it: `npx vitest run tests/data/assets-rows.test.ts` 1 file, 3 of 3;
+    `node pipeline/assets-rows.mjs`: 632 table rows, 0 stand more than once.
+- The kit made anew: 205 parts on 198 pictures, 7 by code, 0 lacking, 203 files, 27,904,906 bytes;
+  `bar.groove.track` and `toggle.track` hold "run"; `slider.track` has no row.
+- The ledger made anew on the merge head: PASS, 267 pictures, peak 289.1 MB of 300 MB; the iPad's played row
+  254.8 MB of the tripwire of 290 MB (the script's own lines). On 86f72cba, before main 739c642a: 257 pictures,
+  peak 290.3 MB of 300 MB.
+- BUILD-27: `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints nothing.
+- Free disk: 3.1G free of 25G after the runs (3.1 GB when the whole run began).
+
+SHEETS (mailed to the lead, not committed; each script stops if a pair it calls different is the same picture):
+- The seal, before and after, four windows, main f66c178e: 469 (wide), 903 (iPad), 692 (upright phone) pixels
+  differ, all inside the seal; sideways phone 0, as it must be.
+- Settings' Sound, before and after, four windows, with ONE row of the right end mirrored (scratch, never in the
+  rev), main f66c178e; and the same with KIT 30's kit made anew, where the switch's track is the kit's picture.
+- The sheet of both tracks side by side (A `slider.track`, B `bar.groove.track`) is the one mailed to the lead
+  on Dec 4 at 11:47 PM MT, a scratch of main aad6367d with KIT 29; my copy of it is gone from my disk.
+
+PICKS: 0. NOT DONE: a cure of fault 1 (not mine; named above); a whole `npm test` on the merge head of main
+739c642a (named above).
+
+### The probe of T44, the reading (Dec 4, 2026, 11:12 PM MT); no rev, 5dd9cfd2 stands as handed
+
+The lead's job of 11:03 PM MT: eight things a fresh eye saw on the built page of trial/t44 a3d67a98; read each
+against the composed layouts and the plan, then mend the faults for T46. Read on main aad6367d with my O78
+(`git diff --name-only HEAD origin/trial/t44 -- src/ui` names my four binders alone). MEASURED where it says so,
+by two scratch tests that are not committed (a hand bound with `bound('level_up', ...)` as tests/app/card-fit
+does; `compose` of `settings/group_sound`).
+
+| | What was seen | Reading | Where it stands |
+|---|---|---|---|
+| a | A new card says New twice | AS COMPOSED | `level_up/hand_standard_*`: the card Whetstone holds the tag `run.card.badge_new` and the rank words `run.card.rank_new`; game-plan/GAME-PLAN-text.md l.145, l.146 ("the rank line still reads `New`") |
+| b | Evolves Censer beside Evolves with Gilded Spurs | AS COMPOSED | text.md l.148 `run.card.partner_evolve` (a weapon's card) and l.149 `run.card.partner_evolves_one` (a relic's card); `censer` is named Censer (catalogue l.192) |
+| c | Troll's Heart's four lines tight to the card's edge, both phones | AS COMPOSED in its room | MEASURED: bound in places 2 and 3 its lowest line ends 8.0 pt over the card's lower edge on both phones; every composed phone card leaves 8.0 pt (upright 157.5/129/128.5 high, sideways 96.5/78/80). The binder keeps the sample's height a place and sets the four lines smaller to hold them: 13.9 pt of 14 upright, 12.8 pt of 14 sideways (the foot 11.9 and 10.9 of 12) |
+| d | Under a hand the level seal is a blank red disc | DROPPED BY THE BUILD | The 24 composed hands of wide, iPad and upright phone hold `level seal` (part `seal`) with `level-ups waiting` (+2) on it and no star; `src/ui/bind.ts` l.117 hides the count when none waits and lays nothing in its place. The HUD's files without a count and Pause's hold `level seal star` (part `seal.star.pale`) |
+| e | Sideways phone: the hand and Pause leave one red bar with no label | AS COMPOSED | The 8 sideways hands and Pause's sideways files hold of the HUD `health bar` and `health` (`run.hud.health`, `{hp} / {max_hp}`) alone; SCREENS-run.md l.329 makes the composed file the layout of record |
+| f | iPad Title: RIDE off the axis of the centred title | AS COMPOSED | All 8 iPad files of `title`: `lettering word` x 24 to 1000 pt, `RIDE` or `MAIN MENU` x 24 to 480 pt, the rider's layer x 531 to 987 pt |
+| g | Settings, Sound: no slider, track or switch; upright phone rows half empty | DROPPED BY THE BUILD | The composed rows hold `... slider` (role `slider`, `value`) and `Mute in background toggle` (role `toggle`, `on`); on the upright phone the slider's box is the row's lower half ([12, 36, 287, 48] of a row 92 high). MEASURED: `compose` lays 0 items inside each of the three sliders' boxes and the toggle's, wide and upright phone; it makes the sliders' press things and the row's. `src/ui/binders/settings.ts` sets `value`, `control`, `on` and the words. research/round7/compose/SCHEMA.md l.189 to 195: a toggle is `toggle.track` (on or off) and `knob.round`; a slider is `bar.groove.track`, `bar.fill.gold` up to the value and `knob.round`. `assets-src/ui-kit/kit.json` holds `bar.groove.track`, `bar.fill.gold`, `knob.round`; it holds no `toggle.track` |
+| h | A dead tool's key chip keeps its bright letter | ruled by the lead, nothing to build | |
+
+Whose: `src/ui/bind.ts` (d) and `src/ui/compose.ts` (g) are G's. Asked G's yes at 11:12 PM MT with a pick for
+each; nothing of his is touched before his word. The toggle's track is art the kit does not hold.
+
 ### O78 (Dec 4, 2026, 11:06 PM MT): my four binders ask the data what opens a thing (`unlockOf`)
 
 Holds main `aad6367d97d430eb96b43568613295a3f8cc0951` by a merge (`a6bb46ab`; before it main e72159e3 by
