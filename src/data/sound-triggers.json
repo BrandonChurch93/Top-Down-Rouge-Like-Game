@@ -52,14 +52,14 @@
       "eliteArrived.veteran": 1,
       "eliteReturned": 1,
       "eliteWithdrawn": 1,
-      "enemyBeat": 14,
+      "enemyBeat": 16,
       "enemyHit.body": 39,
       "enemyHit.crit": 1,
       "enemyHit.form": 1,
       "enemyHit.guarded": 2,
       "enemyHit.smite": 1,
       "enemyHit.weapon": 3,
-      "enemyKilled.body": 14,
+      "enemyKilled.body": 12,
       "enemyKilled.form": 1,
       "enemyKilled.weapon": 6,
       "enemySpawned.body": 32,
@@ -8831,34 +8831,34 @@
     ],
     "E076": [
       {
-        "key": "enemy_la2_bramble_pod",
-        "trigger": "enemyKilled.body"
+        "key": "enemy_la2_bramble_pod|split",
+        "trigger": "enemyBeat"
       },
       {
-        "key": "enemy_la4_sand_wraith",
-        "trigger": "enemyKilled.body"
+        "key": "enemy_la4_sand_wraith|split",
+        "trigger": "enemyBeat"
       },
       {
-        "key": "enemy_la5_frost_revenant",
-        "trigger": "enemyKilled.body"
+        "key": "enemy_la5_frost_revenant|split",
+        "trigger": "enemyBeat"
       },
       {
-        "key": "enemy_la6_ember_husk",
-        "trigger": "enemyKilled.body"
+        "key": "enemy_la6_ember_husk|split",
+        "trigger": "enemyBeat"
       },
       {
-        "key": "enemy_la7_glamour_changeling",
-        "trigger": "enemyKilled.body"
+        "key": "enemy_la7_glamour_changeling|split",
+        "trigger": "enemyBeat"
       },
       {
-        "key": "enemy_la8_shattered_idol",
-        "trigger": "enemyKilled.body"
+        "key": "enemy_la8_shattered_idol|split",
+        "trigger": "enemyBeat"
       }
     ],
     "E077": [
       {
-        "key": "enemy_la3_leech_broodmother",
-        "trigger": "enemyKilled.body"
+        "key": "enemy_la3_leech_broodmother|split",
+        "trigger": "enemyBeat"
       }
     ],
     "E078": [

@@ -1,5 +1,7 @@
 // What fires each sound cue, as code reads it. Every expected value is read from the made data or its
 // provenance; none is typed here.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, soundCues, soundCueIsLoose, soundEnds, soundTrigger, soundTriggerLines, soundTriggers } from '../../src/data/index';
 import provenance from '../../src/data/provenance/sound-triggers.json';
@@ -114,6 +116,47 @@ describe('the sound triggers', () => {
       expect(prov.cues[id]!.whereLines!.length, id).toBe(1);
       expect(prov.cues[id]!.mapLines!.length, id).toBe(falls.length);
     }
+  }, READS_MADE_DATA_MS);
+
+  it('starts the cue of a body that splits at the beat of its split and at no fall, and the elite card played at a death carries those lines (O1548)', () => {
+    // Mapper's row O1548, the sound owner's lines of Dec 5, 2026, 11:17 AM MT: a body that dies and does not
+    // split tells no beat. The cues are the ones an atBeat row of the where file names; no id, body or beat is typed here.
+    const whereLines = readFileSync(join(process.cwd(), prov.where), 'utf8').split('\n');
+    const rows = whereLines.map((l, i) => ({ cells: l.split('\t'), line: i + 1 })).filter((r) => r.cells[0] === 'atBeat');
+    expect(rows.length).toBeGreaterThan(0);
+    const fall = soundTrigger('enemyKilled.body').name;
+    const atBeat = new Set<string>();
+    for (const row of rows) {
+      const [, id, name, trigger, beat] = row.cells as [string, string, string, string, string];
+      atBeat.add(id);
+      expect(String((soundCues as Record<string, Record<string, string | number | null>>)[id]!['name']), id).toBe(name);
+      const lines = soundTriggerLines(id);
+      expect(lines.length, id).toBeGreaterThan(0);
+      expect(lines.length, id).toBe(prov.cues[id]!.mapLines!.length);
+      expect(prov.cues[id]!.whereLines, id).toEqual([row.line]);
+      for (const l of lines) {
+        expect(l.trigger, id).toBe(trigger);
+        expect(l.trigger, id).not.toBe(fall);
+        const parts = l.key.split(SOUND_KEY_JOIN);
+        expect(parts.length, id).toBe(2);
+        expect(parts[1], id).toBe(beat);
+        expect(parts[0]!.length, id).toBeGreaterThan(0);
+      }
+      expect(new Set(lines.map((l) => l.key)).size, id).toBe(lines.length);
+    }
+    // the elite card played at a death: its cues are among these, with these lines and their trigger
+    const view = views.eliteMoveSounds;
+    let carried = 0;
+    for (const card of view.onDeath.order) {
+      const d = view.onDeath.cards[card as keyof typeof view.onDeath.cards]!;
+      for (const [cue, lines] of Object.entries(d.cues)) {
+        expect(atBeat.has(cue), `${card}: ${cue}`).toBe(true);
+        expect(lines, cue).toEqual(soundTriggerLines(cue));
+        for (const l of lines) expect(l.trigger, cue).toBe(d.trigger);
+        carried++;
+      }
+    }
+    expect(carried).toBe(atBeat.size);
   }, READS_MADE_DATA_MS);
 
   it('keys a signature named first, before a bracket with a kit card, by the signature; and a strike only when a signature marks it by the cue (O868, O881)', () => {

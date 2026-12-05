@@ -21,7 +21,7 @@
 // regular's): the regular's move is sounded at the body's death, not at a beat of an attack, so the card takes
 // no line of the kind above. The view holds for it (onDeath) the cues of the regular's move that a death
 // starts (the cues whose name opens with the name of the regular's attack, with their lines of the trigger of
-// the row `deathTrigger`: the key names the body alone, the form is the signal's) and the plan's words of the
+// the row `deathTrigger`: the key names the body and the beat of its split, the form is the signal's) and the plan's words of the
 // card's sound, which must stand once in the card's own block (the row `deathSound`). No line is made for a
 // second cue: no signal of the rules names it. It stops by name when the words no longer stand so, when no cue
 // of the regular's move is started at a death, and when the card before such a card is not played at a death.

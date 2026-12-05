@@ -7140,7 +7140,7 @@
     "E076": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a moment at the fall of the bodies the plan's map names",
+      "how": "by the atBeat row of the where file, that beat of the bodies the plan's map names, in the place of their fall",
       "line": 202,
       "mapLines": [
         1320,
@@ -7149,15 +7149,21 @@
         1323,
         1324,
         1325
+      ],
+      "whereLines": [
+        336
       ]
     },
     "E077": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a moment at the fall of the bodies the plan's map names",
+      "how": "by the atBeat row of the where file, that beat of the bodies the plan's map names, in the place of their fall",
       "line": 203,
       "mapLines": [
         1327
+      ],
+      "whereLines": [
+        337
       ]
     },
     "E078": {
